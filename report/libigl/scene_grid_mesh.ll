@@ -204,12 +204,10 @@ bb.a:
   %i.t = load i32, ptr %i.s, align 8              ; 3 uses
   %i.u = icmp eq i32 %i.d, 2
   %i.v = zext i32 %i.f to i64
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 256
-  %3 = load ptr, ptr %2, align 16
-  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 224
+  %. = select i1 %i.u, i64 256, i64 224
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 %.
   %i.x = load ptr, ptr %i.w, align 16
-  %.090.in.v = select i1 %i.u, ptr %3, ptr %i.x
-  %.090.in = getelementptr inbounds nuw [56 x i8], ptr %.090.in.v, i64 %i.v ; 2 uses
+  %.090.in = getelementptr inbounds nuw [56 x i8], ptr %i.x, i64 %i.v ; 2 uses
   %.089.in.in.in = getelementptr inbounds nuw i8, ptr %.090.in, i64 16
   %.089.in.in = load i64, ptr %.089.in.in.in, align 8
   %.090 = load ptr, ptr %.090.in, align 8         ; 4 uses

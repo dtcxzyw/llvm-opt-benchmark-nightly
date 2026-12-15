@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/velox/original/ConjunctExpr?download=true
-inline.NumInlined: 6694
-inline.NumDeleted: 2221
+inline.NumInlined: 6696
+inline.NumDeleted: 2222
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumRuntimeUnrolled: 6
 loop-unroll.NumUnrolled: 10
@@ -205,7 +205,7 @@ bb.cw:                                            ; preds = %._crit_edge
   %i.vx = getelementptr inbounds nuw i8, ptr %i.ed, i64 24
   %i.vy = load i32, ptr %i.vx, align 8, !tbaa !350
   %i.vz = getelementptr inbounds nuw i8, ptr %.val, i64 8 ; 3 uses
-  %i.wa = load i32, ptr %i.vz, align 8, !tbaa !349 ; 2 uses
+  %i.wa = load i32, ptr %i.vz, align 8, !tbaa !349
   %.sroa.speculated2.i = call i32 @llvm.smin.i32(i32 %i.vy, i32 %i.vw)
   %.sroa.speculated.i159 = call i32 @llvm.smin.i32(i32 %i.wa, i32 %.sroa.speculated2.i) ; 2 uses
   %i.wb = icmp sgt i32 %.sroa.speculated.i159, 0
@@ -272,8 +272,8 @@ _ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.us.i: ; preds = %
   br i1 %exitcond19.not.i, label %_ZN8facebook5velox4exec12_GLOBAL__N_114finalizeErrorsERKNS0_17SelectivityVectorES5_bRNS1_7EvalCtxE.exit, label %.lr.ph.split.us.i, !llvm.loop !474
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i
-  %14 = phi i32 [ %15, %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i ], [ %i.wa, %.lr.ph.i ] ; 5 uses
   %indvars.iv.i160 = phi i64 [ %indvars.iv.next.i161, %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i ], [ 0, %.lr.ph.i ] ; 6 uses
+  %14 = load i32, ptr %i.vz, align 8, !tbaa !349
   %i.xd = sext i32 %14 to i64
   %i.xe = icmp slt i64 %indvars.iv.i160, %i.xd
   br i1 %i.xe, label %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.i, label %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i
@@ -314,11 +314,9 @@ _ZN8facebook5velox4exec10EvalErrors10clearErrorEi.exit.i: ; preds = %bb.db
   %i.xz = load i8, ptr %i.xy, align 1, !tbaa !318
   %i.ya = and i8 %i.xz, %i.xw
   store i8 %i.ya, ptr %i.xy, align 1, !tbaa !318
-  %.pre.i = load i32, ptr %i.vz, align 8, !tbaa !349
   br label %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i
 
 _ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.thread.i: ; preds = %_ZN8facebook5velox4exec10EvalErrors10clearErrorEi.exit.i, %bb.db, %bb.da, %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.i, %.lr.ph.split.i
-  %15 = phi i32 [ %14, %bb.da ], [ %14, %bb.db ], [ %.pre.i, %_ZN8facebook5velox4exec10EvalErrors10clearErrorEi.exit.i ], [ %14, %.lr.ph.split.i ], [ %14, %_ZNK8facebook5velox4exec10EvalErrors10hasErrorAtEi.exit.i ]
   %indvars.iv.next.i161 = add nuw nsw i64 %indvars.iv.i160, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i161, %wide.trip.count18.i
   br i1 %exitcond.not.i, label %_ZN8facebook5velox4exec12_GLOBAL__N_114finalizeErrorsERKNS0_17SelectivityVectorES5_bRNS1_7EvalCtxE.exit, label %.lr.ph.split.i, !llvm.loop !474

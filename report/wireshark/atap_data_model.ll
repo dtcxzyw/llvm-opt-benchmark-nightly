@@ -202,20 +202,22 @@ bb.a:
   %33 = alloca %struct.timeline_span, align 8     ; 8 uses
   %34 = alloca %class.QList.10, align 8           ; 11 uses
   %i.a = load i32, ptr %2, align 8                ; 2 uses
-  %35 = icmp sgt i32 %i.a, -1
+  %i.b = icmp sgt i32 %i.a, -1
+  br i1 %i.b, label %35, label %_ZNK11QModelIndex7isValidEv.exit.thread
+
+35:                                               ; preds = %bb.a
   %36 = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
   %37 = load i32, ptr %36, align 4                ; 8 uses
-  %i.b = icmp sgt i32 %37, -1
-  %or.cond = select i1 %35, i1 %i.b, i1 false
-  br i1 %or.cond, label %_ZNK11QModelIndex7isValidEv.exit, label %_ZNK11QModelIndex7isValidEv.exit.thread
+  %38 = icmp sgt i32 %37, -1
+  br i1 %38, label %_ZNK11QModelIndex7isValidEv.exit, label %_ZNK11QModelIndex7isValidEv.exit.thread
 
-_ZNK11QModelIndex7isValidEv.exit:                 ; preds = %bb.a
+_ZNK11QModelIndex7isValidEv.exit:                 ; preds = %35
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.d = load ptr, ptr %i.c, align 8
   %.not841 = icmp eq ptr %i.d, null
   br i1 %.not841, label %_ZNK11QModelIndex7isValidEv.exit.thread, label %bb.b
 
-_ZNK11QModelIndex7isValidEv.exit.thread:          ; preds = %bb.a, %_ZNK11QModelIndex7isValidEv.exit
+_ZNK11QModelIndex7isValidEv.exit.thread:          ; preds = %bb.a, %35, %_ZNK11QModelIndex7isValidEv.exit
   tail call void @llvm.memset.p0.i64(ptr noundef align 8 dereferenceable(24) dereferenceable_or_null(32) %0, i8 0, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 2, ptr %i.e, align 8

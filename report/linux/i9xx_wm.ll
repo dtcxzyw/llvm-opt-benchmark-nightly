@@ -205,10 +205,16 @@ __drm_to_dev.exit22.i:                            ; preds = %bb.n, %__drm_to_dev
   %i.ci = zext i16 %i.ch to i32
   %spec.select.i = tail call i32 @llvm.smin.i32(i32 %i.cb, i32 %i.ci) ; 2 uses
   %i.cj = icmp slt i32 %spec.select.i, 1
-  %1 = getelementptr i8, ptr %.0, i64 4
-  %2 = load i8, ptr %1, align 2
-  %3 = zext i8 %2 to i32
-  %.1.i = select i1 %i.cj, i32 %3, i32 %spec.select.i
+  br i1 %i.cj, label %1, label %intel_calculate_wm.exit
+
+1:                                                ; preds = %__drm_to_dev.exit22.i
+  %2 = getelementptr i8, ptr %.0, i64 4
+  %3 = load i8, ptr %2, align 2
+  %4 = zext i8 %3 to i32
+  br label %intel_calculate_wm.exit
+
+intel_calculate_wm.exit:                          ; preds = %__drm_to_dev.exit22.i, %1
+  %.1.i = phi i32 [ %4, %1 ], [ %spec.select.i, %__drm_to_dev.exit22.i ]
   %spec.store.select.i = tail call range(i32 8, 65536) i32 @llvm.umax.i32(i32 %.1.i, i32 8)
   br label %bb.o
 
@@ -226,8 +232,8 @@ intel_crtc_active.exit.thread:                    ; preds = %intel_crtc_for_plan
   %spec.select = select i1 %i.cs, i32 %i.ct, i32 %i.cn
   br label %bb.o
 
-bb.o:                                             ; preds = %intel_crtc_active.exit.thread, %__drm_to_dev.exit22.i
-  %.0103 = phi i32 [ %spec.store.select.i, %__drm_to_dev.exit22.i ], [ %spec.select, %intel_crtc_active.exit.thread ] ; 3 uses
+bb.o:                                             ; preds = %intel_crtc_active.exit.thread, %intel_calculate_wm.exit
+  %.0103 = phi i32 [ %spec.store.select.i, %intel_calculate_wm.exit ], [ %spec.select, %intel_crtc_active.exit.thread ] ; 3 uses
   %i.cu = load i16, ptr %i.f, align 8
   %i.cv = icmp eq i16 %i.cu, 2                    ; 2 uses
   %spec.select113 = select i1 %i.cv, ptr @i830_bc_wm_info, ptr %.0 ; 8 uses
@@ -402,10 +408,16 @@ __drm_to_dev.exit22.i146:                         ; preds = %bb.ac, %__drm_to_de
   %i.gd = zext i16 %i.gc to i32
   %spec.select.i147 = tail call i32 @llvm.smin.i32(i32 %i.fw, i32 %i.gd) ; 2 uses
   %i.ge = icmp slt i32 %spec.select.i147, 1
-  %4 = getelementptr i8, ptr %spec.select113, i64 4
-  %5 = load i8, ptr %4, align 2
-  %6 = zext i8 %5 to i32
-  %.1.i148 = select i1 %i.ge, i32 %6, i32 %spec.select.i147
+  br i1 %i.ge, label %5, label %intel_calculate_wm.exit150
+
+5:                                                ; preds = %__drm_to_dev.exit22.i146
+  %6 = getelementptr i8, ptr %spec.select113, i64 4
+  %7 = load i8, ptr %6, align 2
+  %8 = zext i8 %7 to i32
+  br label %intel_calculate_wm.exit150
+
+intel_calculate_wm.exit150:                       ; preds = %__drm_to_dev.exit22.i146, %5
+  %.1.i148 = phi i32 [ %8, %5 ], [ %spec.select.i147, %__drm_to_dev.exit22.i146 ]
   %spec.store.select.i149 = tail call range(i32 8, 65536) i32 @llvm.umax.i32(i32 %.1.i148, i32 8)
   br label %bb.ad
 
@@ -423,8 +435,8 @@ intel_crtc_active.exit142.thread:                 ; preds = %intel_crtc_for_plan
   %spec.select114 = select i1 %i.gn, i32 %i.go, i32 %i.gi
   br label %bb.ad
 
-bb.ad:                                            ; preds = %intel_crtc_active.exit142.thread, %__drm_to_dev.exit22.i146
-  %.0102 = phi i32 [ %spec.store.select.i149, %__drm_to_dev.exit22.i146 ], [ %spec.select114, %intel_crtc_active.exit142.thread ] ; 3 uses
+bb.ad:                                            ; preds = %intel_crtc_active.exit142.thread, %intel_calculate_wm.exit150
+  %.0102 = phi i32 [ %spec.store.select.i149, %intel_calculate_wm.exit150 ], [ %spec.select114, %intel_crtc_active.exit142.thread ] ; 3 uses
   %i.gp = load ptr, ptr %0, align 8               ; 2 uses
   %.not.i151 = icmp eq ptr %i.gp, null
   br i1 %.not.i151, label %__drm_to_dev.exit, label %bb.ae

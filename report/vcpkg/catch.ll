@@ -205,64 +205,80 @@ _ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33:      ; preds = %bb.a
   %i.y = add i64 %i.s, %i.n
   %i.z = add i64 %i.y, %i.x                       ; 2 uses
   %i.aa = icmp ult i64 %i.z, 79
-  br i1 %i.aa, label %.lr.ph.a, label %.preheader
+  br i1 %i.aa, label %.lr.ph, label %.preheader
 
-.preheader:                                       ; preds = %.lr.ph.a, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33
-  %.pre-phi175 = phi i64 [ %i.z, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %18, %.lr.ph.a ]
-  %.0167 = phi i64 [ %i.s, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.2169, %.lr.ph.a ] ; 2 uses
-  %.0 = phi i64 [ %i.x, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.2165, %.lr.ph.a ] ; 2 uses
-  %.0.lcssa = phi i64 [ %i.n, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.3, %.lr.ph.a ] ; 2 uses
+.preheader:                                       ; preds = %.cont128.cont, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33
+  %.pre-phi175 = phi i64 [ %i.z, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %18, %.cont128.cont ]
+  %.0167 = phi i64 [ %i.s, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.2167, %.cont128.cont ] ; 2 uses
+  %.0 = phi i64 [ %i.x, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.2163, %.cont128.cont ] ; 2 uses
+  %.0.lcssa = phi i64 [ %i.n, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ], [ %.3, %.cont128.cont ] ; 2 uses
   %i.ab = icmp ugt i64 %.pre-phi175, 79
-  br i1 %i.ab, label %.lr.ph150, label %._crit_edge
+  br i1 %i.ab, label %.lr.ph.a, label %._crit_edge
 
-.lr.ph.a:                                         ; preds = %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33, %.lr.ph.a
-  %.1168 = phi i64 [ %.2169, %.lr.ph.a ], [ %i.s, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 4 uses
-  %.1.a = phi i64 [ %.2165, %.lr.ph.a ], [ %i.x, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 4 uses
-  %.0142 = phi i64 [ %.3, %.lr.ph.a ], [ %i.n, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 4 uses
+.lr.ph:                                           ; preds = %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33, %.cont128.cont
+  %.1166 = phi i64 [ %.2167, %.cont128.cont ], [ %i.s, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 5 uses
+  %.1 = phi i64 [ %.2163, %.cont128.cont ], [ %i.x, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 5 uses
+  %.0140 = phi i64 [ %.3, %.cont128.cont ], [ %i.n, %_ZN5Catch12_GLOBAL__N_19makeRatioEmm.exit33 ] ; 4 uses
+  %12 = icmp ugt i64 %.0140, %.1166
+  %13 = icmp ugt i64 %.0140, %.1
+  %or.cond.i34 = and i1 %12, %13
+  br i1 %or.cond.i34, label %.cont128.then, label %.cont128.else
+
+.cont128.then:                                    ; preds = %.lr.ph
+  %14 = add i64 %.0140, 1
+  br label %.cont128.cont
+
+.cont128.else:                                    ; preds = %.lr.ph
+  %15 = icmp ugt i64 %.1166, %.1                  ; 2 uses
+  %.else.val131.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.1166, i64 %.1)
+  %16 = add i64 %.else.val131.sroa.speculated, 1  ; 2 uses
+  %spec.select = select i1 %15, i64 %16, i64 %.1166
+  %spec.select207 = select i1 %15, i64 %.1, i64 %16
+  br label %.cont128.cont
+
+.cont128.cont:                                    ; preds = %.cont128.else, %.cont128.then
+  %.2167 = phi i64 [ %.1166, %.cont128.then ], [ %spec.select, %.cont128.else ] ; 3 uses
+  %.2163 = phi i64 [ %.1, %.cont128.then ], [ %spec.select207, %.cont128.else ] ; 3 uses
+  %.3 = phi i64 [ %14, %.cont128.then ], [ %.0140, %.cont128.else ] ; 3 uses
+  %17 = add i64 %.2167, %.3
+  %18 = add i64 %17, %.2163                       ; 2 uses
+  %19 = icmp ult i64 %18, 79
+  br i1 %19, label %.lr.ph, label %.preheader, !llvm.loop !2473
+
+.lr.ph.a:                                         ; preds = %.preheader, %.lr.ph150
+  %.1168 = phi i64 [ %.3170, %.lr.ph150 ], [ %.0167, %.preheader ] ; 5 uses
+  %.1.a = phi i64 [ %.3166, %.lr.ph150 ], [ %.0, %.preheader ] ; 5 uses
+  %.0142 = phi i64 [ %.1147, %.lr.ph150 ], [ %.0.lcssa, %.preheader ] ; 4 uses
   %i.ac = icmp ugt i64 %.0142, %.1168
   %i.ad = icmp ugt i64 %.0142, %.1.a
-  %or.cond.i34.a = and i1 %i.ac, %i.ad            ; 4 uses
-  %.sroa.speculate.load.false129.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.1168, i64 %.1.a)
-  %.sroa.speculated130 = select i1 %or.cond.i34.a, i64 %.0142, i64 %.sroa.speculate.load.false129.sroa.speculated
-  %12 = add i64 %.sroa.speculated130, 1           ; 3 uses
-  %13 = icmp ule i64 %.1168, %.1.a                ; 2 uses
-  %14 = or i1 %or.cond.i34.a, %13
-  %.2169 = select i1 %14, i64 %.1168, i64 %12     ; 3 uses
-  %15 = xor i1 %13, true
-  %16 = or i1 %or.cond.i34.a, %15
-  %.2165 = select i1 %16, i64 %.1.a, i64 %12      ; 3 uses
-  %.3 = select i1 %or.cond.i34.a, i64 %12, i64 %.0142 ; 3 uses
-  %17 = add i64 %.2169, %.3
-  %18 = add i64 %17, %.2165                       ; 2 uses
-  %19 = icmp ult i64 %18, 79
-  br i1 %19, label %.lr.ph.a, label %.preheader, !llvm.loop !2473
+  %or.cond.i34.a = and i1 %i.ac, %i.ad
+  br i1 %or.cond.i34.a, label %.cont.then, label %.cont.else
 
-.lr.ph150:                                        ; preds = %.preheader, %.lr.ph150
-  %.3170 = phi i64 [ %.4171, %.lr.ph150 ], [ %.0167, %.preheader ] ; 4 uses
-  %.3166 = phi i64 [ %.4, %.lr.ph150 ], [ %.0, %.preheader ] ; 4 uses
-  %.1147 = phi i64 [ %.2, %.lr.ph150 ], [ %.0.lcssa, %.preheader ] ; 4 uses
-  %20 = icmp ugt i64 %.1147, %.3170
-  %21 = icmp ugt i64 %.1147, %.3166
-  %or.cond.i35 = and i1 %20, %21                  ; 4 uses
-  %.sroa.speculate.load.false.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.3170, i64 %.3166)
-  %.sroa.speculated = select i1 %or.cond.i35, i64 %.1147, i64 %.sroa.speculate.load.false.sroa.speculated
-  %22 = add i64 %.sroa.speculated, -1             ; 3 uses
-  %23 = icmp ule i64 %.3170, %.3166               ; 2 uses
-  %24 = or i1 %or.cond.i35, %23
-  %.4171 = select i1 %24, i64 %.3170, i64 %22     ; 3 uses
-  %25 = xor i1 %23, true
-  %26 = or i1 %or.cond.i35, %25
-  %.4 = select i1 %26, i64 %.3166, i64 %22        ; 3 uses
-  %.2 = select i1 %or.cond.i35, i64 %22, i64 %.1147 ; 3 uses
-  %i.ae = add i64 %.4171, %.2
-  %i.af = add i64 %i.ae, %.4
+.cont.then:                                       ; preds = %.lr.ph.a
+  %20 = add i64 %.0142, -1
+  br label %.lr.ph150
+
+.cont.else:                                       ; preds = %.lr.ph.a
+  %21 = icmp ugt i64 %.1168, %.1.a                ; 2 uses
+  %.else.val.sroa.speculated = tail call i64 @llvm.umax.i64(i64 %.1168, i64 %.1.a)
+  %22 = add i64 %.else.val.sroa.speculated, -1    ; 2 uses
+  %spec.select208 = select i1 %21, i64 %22, i64 %.1168
+  %spec.select209 = select i1 %21, i64 %.1.a, i64 %22
+  br label %.lr.ph150
+
+.lr.ph150:                                        ; preds = %.cont.else, %.cont.then
+  %.3170 = phi i64 [ %.1168, %.cont.then ], [ %spec.select208, %.cont.else ] ; 3 uses
+  %.3166 = phi i64 [ %.1.a, %.cont.then ], [ %spec.select209, %.cont.else ] ; 3 uses
+  %.1147 = phi i64 [ %20, %.cont.then ], [ %.0142, %.cont.else ] ; 3 uses
+  %i.ae = add i64 %.3170, %.1147
+  %i.af = add i64 %i.ae, %.3166
   %i.ag = icmp ugt i64 %i.af, 79
-  br i1 %i.ag, label %.lr.ph150, label %._crit_edge, !llvm.loop !2474
+  br i1 %i.ag, label %.lr.ph.a, label %._crit_edge, !llvm.loop !2474
 
 ._crit_edge:                                      ; preds = %.lr.ph150, %.preheader
-  %.5172 = phi i64 [ %.0167, %.preheader ], [ %.4171, %.lr.ph150 ]
-  %.5 = phi i64 [ %.0, %.preheader ], [ %.4, %.lr.ph150 ] ; 2 uses
-  %.1.lcssa = phi i64 [ %.0.lcssa, %.preheader ], [ %.2, %.lr.ph150 ]
+  %.5172 = phi i64 [ %.0167, %.preheader ], [ %.3170, %.lr.ph150 ]
+  %.5 = phi i64 [ %.0, %.preheader ], [ %.3166, %.lr.ph150 ] ; 2 uses
+  %.1.lcssa = phi i64 [ %.0.lcssa, %.preheader ], [ %.1147, %.lr.ph150 ]
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !856, !nonnull !163, !align !187
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #56

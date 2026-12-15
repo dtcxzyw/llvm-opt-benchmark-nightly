@@ -202,7 +202,7 @@ bb.bn:                                            ; preds = %bb.bm
 
 bb.bo:                                            ; preds = %bb.bn
   %i.jn = load ptr, ptr %i.gi, align 8
-  %i.jo = call fastcc ptr @translate_xgt_address(ptr noundef %i.jn, ptr noundef %.2.i) ; 3 uses
+  %i.jo = call fastcc ptr @translate_xgt_address(ptr noundef %i.jn, ptr noundef nonnull %.2.i) ; 3 uses
   %.not185.i.i = icmp eq ptr %i.jo, null
   br i1 %.not185.i.i, label %bb.bs, label %bb.bp
 
@@ -504,14 +504,17 @@ declare void @proto_item_set_len(ptr noundef, i32 noundef) local_unnamed_addr #2
 declare void @proto_item_append_text(ptr noundef, ptr noundef, ...) local_unnamed_addr #2
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc noalias ptr @translate_xgt_address(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
-bb.a:
+define internal fastcc noalias ptr @translate_xgt_address(ptr noundef %0, ptr noundef %1) unnamed_addr #0 {
+  %.not = icmp eq ptr %1, null
+  br i1 %.not, label %bb.b, label %bb.a
+
+bb.a:                                             ; preds = %2
   %i.a = load i8, ptr %1, align 1
   %.not.a = icmp eq i8 %i.a, 37
   br i1 %.not.a, label %bb.c, label %bb.b
 
-bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noalias ptr @wmem_strdup(ptr noundef %0, ptr noundef nonnull %1)
+bb.b:                                             ; preds = %bb.a, %2
+  %i.b = tail call noalias ptr @wmem_strdup(ptr noundef %0, ptr noundef %1)
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.a

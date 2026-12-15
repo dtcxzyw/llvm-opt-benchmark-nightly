@@ -202,7 +202,7 @@ switch.lookup:                                    ; preds = %bb.a
   %spec.select15 = select i1 %i.g, ptr inttoptr (i64 1 to ptr), ptr null
   br label %bb.b
 
-bb.b:                                             ; preds = %switch.lookup, %bb.a
+bb.b:                                             ; preds = %bb.a, %switch.lookup
   %.sroa.4.0 = phi ptr [ @51, %switch.lookup ], [ @53, %bb.a ]
   %.sroa.0.0 = phi ptr [ %spec.select15, %switch.lookup ], [ inttoptr (i64 1 to ptr), %bb.a ]
   %i.h = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0

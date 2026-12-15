@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %Py_DECREF.exit.i.i
   br label %bb.f
 
 bb.f:                                             ; preds = %Py_DECREF.exit.i.i, %bb.e
-  %i.k = tail call fastcc ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef %i.d, ptr noundef %1, ptr noundef %2)
+  %i.k = tail call fastcc ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef %1, ptr noundef %2)
   br label %PyCodec_Encoder.exit
 
 PyCodec_Encoder.exit:                             ; preds = %bb.a, %bb.f
@@ -214,13 +214,13 @@ PyCodec_Encoder.exit:                             ; preds = %bb.a, %bb.f
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc noundef ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %2, ptr noundef %3) unnamed_addr #0 !guid !194 {
+define internal fastcc noundef ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) unnamed_addr #0 !guid !194 {
 bb.a:
   %.not.i30 = icmp eq ptr %3, null                ; 2 uses
   %i.a = select i1 %.not.i30, i64 1, i64 2
   %i.b = tail call ptr @PyTuple_New(i64 noundef %i.a) #10 ; 12 uses
   %i.c = icmp eq ptr %i.b, null
-  br i1 %i.c, label %Py_XDECREF.exit37.a, label %bb.b
+  br i1 %i.c, label %Py_XDECREF.exit37, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load i32, ptr %0, align 8, !tbaa !160    ; 2 uses
@@ -245,13 +245,13 @@ bb.d:                                             ; preds = %_Py_NewRef.exit.i
 bb.e:                                             ; preds = %bb.d
   %i.i = load i32, ptr %i.b, align 8, !tbaa !160  ; 2 uses
   %.not.i.i = icmp sgt i32 %i.i, -1
-  br i1 %.not.i.i, label %bb.f, label %Py_XDECREF.exit37.a
+  br i1 %.not.i.i, label %bb.f, label %Py_XDECREF.exit37
 
 bb.f:                                             ; preds = %bb.e
   %i.j = add nsw i32 %i.i, -1                     ; 2 uses
   store i32 %i.j, ptr %i.b, align 8, !tbaa !160
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %Py_XDECREF.exit37.sink.split, label %Py_XDECREF.exit37.a
+  br i1 %i.k, label %Py_XDECREF.exit37.sink.split, label %Py_XDECREF.exit37
 
 Py_DECREF.exit.i:                                 ; preds = %bb.d
   %i.l = getelementptr i8, ptr %i.b, i64 40
@@ -259,7 +259,7 @@ Py_DECREF.exit.i:                                 ; preds = %bb.d
   br label %args_tuple.exit
 
 args_tuple.exit:                                  ; preds = %Py_DECREF.exit.i, %_Py_NewRef.exit.i
-  %i.m = tail call ptr @PyObject_Call(ptr noundef nonnull %1, ptr noundef nonnull %i.b, ptr noundef null) #10 ; 10 uses
+  %i.m = tail call ptr @PyObject_Call(ptr noundef %1, ptr noundef nonnull %i.b, ptr noundef null) #10 ; 10 uses
   %i.n = icmp eq ptr %i.m, null
   br i1 %i.n, label %Py_XDECREF.exit, label %bb.g
 
@@ -355,19 +355,23 @@ Py_XDECREF.exit:                                  ; preds = %args_tuple.exit
 Py_XDECREF.exit.thread:                           ; preds = %bb.q, %bb.p, %bb.r, %Py_XDECREF.exit
   %i.ak = load i32, ptr %i.b, align 8, !tbaa !160 ; 2 uses
   %.not.i.i35 = icmp sgt i32 %i.ak, -1
-  br i1 %.not.i.i35, label %bb.s, label %Py_XDECREF.exit37.a
+  br i1 %.not.i.i35, label %bb.s, label %Py_XDECREF.exit37
 
 bb.s:                                             ; preds = %Py_XDECREF.exit.thread
   %i.al = add nsw i32 %i.ak, -1                   ; 2 uses
   store i32 %i.al, ptr %i.b, align 8, !tbaa !160
   %i.am = icmp eq i32 %i.al, 0
-  br i1 %i.am, label %Py_XDECREF.exit37.sink.split, label %Py_XDECREF.exit37.a
+  br i1 %i.am, label %Py_XDECREF.exit37.sink.split, label %Py_XDECREF.exit37
 
 Py_XDECREF.exit37.sink.split:                     ; preds = %bb.s, %bb.f
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.b) #10
-  br label %Py_XDECREF.exit37.a
+  br label %Py_XDECREF.exit37
 
-Py_XDECREF.exit37.a:                              ; preds = %Py_XDECREF.exit37.sink.split, %bb.a, %bb.f, %bb.e, %Py_XDECREF.exit.thread, %bb.s
+Py_XDECREF.exit37:                                ; preds = %Py_XDECREF.exit37.sink.split, %bb.a, %bb.f, %bb.e, %Py_XDECREF.exit.thread, %bb.s
+  %.not.i38 = icmp eq ptr %1, null
+  br i1 %.not.i38, label %Py_DECREF.exit, label %Py_XDECREF.exit37.a
+
+Py_XDECREF.exit37.a:                              ; preds = %Py_XDECREF.exit37
   %i.an = load i32, ptr %1, align 8, !tbaa !160   ; 2 uses
   %.not.i.i39 = icmp sgt i32 %i.an, -1
   br i1 %.not.i.i39, label %bb.t, label %Py_DECREF.exit
@@ -384,8 +388,8 @@ Py_DECREF.exit.sink.split:                        ; preds = %bb.t, %bb.o
   tail call void @_Py_Dealloc(ptr noundef nonnull %.sink) #10
   br label %Py_DECREF.exit
 
-Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit.sink.split, %bb.t, %Py_XDECREF.exit37.a, %bb.o, %Py_DECREF.exit23
-  %.018 = phi ptr [ null, %bb.t ], [ %i.t, %Py_DECREF.exit23 ], [ %i.t, %bb.o ], [ null, %Py_XDECREF.exit37.a ], [ %.018.ph, %Py_DECREF.exit.sink.split ]
+Py_DECREF.exit:                                   ; preds = %Py_DECREF.exit.sink.split, %bb.t, %Py_XDECREF.exit37.a, %Py_XDECREF.exit37, %bb.o, %Py_DECREF.exit23
+  %.018 = phi ptr [ null, %bb.t ], [ %i.t, %Py_DECREF.exit23 ], [ %i.t, %bb.o ], [ null, %Py_XDECREF.exit37 ], [ null, %Py_XDECREF.exit37.a ], [ %.018.ph, %Py_DECREF.exit.sink.split ]
   ret ptr %.018
 }
 
@@ -424,7 +428,7 @@ bb.e:                                             ; preds = %Py_DECREF.exit.i.i
   br label %bb.f
 
 bb.f:                                             ; preds = %Py_DECREF.exit.i.i, %bb.e
-  %i.k = tail call fastcc ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef %i.d, ptr noundef %1, ptr noundef %2)
+  %i.k = tail call fastcc ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef %1, ptr noundef %2)
   br label %PyCodec_Decoder.exit
 
 PyCodec_Decoder.exit:                             ; preds = %bb.a, %bb.f
@@ -433,13 +437,13 @@ PyCodec_Decoder.exit:                             ; preds = %bb.a, %bb.f
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc noundef ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %2, ptr noundef %3) unnamed_addr #0 !guid !196 {
+define internal fastcc noundef ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) unnamed_addr #0 !guid !196 {
 bb.a:
   %.not.i30 = icmp eq ptr %3, null                ; 2 uses
   %i.a = select i1 %.not.i30, i64 1, i64 2
   %i.b = tail call ptr @PyTuple_New(i64 noundef %i.a) #10 ; 12 uses
   %i.c = icmp eq ptr %i.b, null
-  br i1 %i.c, label %Py_XDECREF.exit.a, label %bb.b
+  br i1 %i.c, label %Py_XDECREF.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load i32, ptr %0, align 8, !tbaa !160    ; 2 uses
@@ -464,13 +468,13 @@ bb.d:                                             ; preds = %_Py_NewRef.exit.i
 bb.e:                                             ; preds = %bb.d
   %i.i = load i32, ptr %i.b, align 8, !tbaa !160  ; 2 uses
   %.not.i.i = icmp sgt i32 %i.i, -1
-  br i1 %.not.i.i, label %bb.f, label %Py_XDECREF.exit.a
+  br i1 %.not.i.i, label %bb.f, label %Py_XDECREF.exit
 
 bb.f:                                             ; preds = %bb.e
   %i.j = add nsw i32 %i.i, -1                     ; 2 uses
   store i32 %i.j, ptr %i.b, align 8, !tbaa !160
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %Py_XDECREF.exit.sink.split, label %Py_XDECREF.exit.a
+  br i1 %i.k, label %Py_XDECREF.exit.sink.split, label %Py_XDECREF.exit
 
 Py_DECREF.exit.i:                                 ; preds = %bb.d
   %i.l = getelementptr i8, ptr %i.b, i64 40
@@ -478,7 +482,7 @@ Py_DECREF.exit.i:                                 ; preds = %bb.d
   br label %args_tuple.exit
 
 args_tuple.exit:                                  ; preds = %Py_DECREF.exit.i, %_Py_NewRef.exit.i
-  %i.m = tail call ptr @PyObject_Call(ptr noundef nonnull %1, ptr noundef nonnull %i.b, ptr noundef null) #10 ; 10 uses
+  %i.m = tail call ptr @PyObject_Call(ptr noundef %1, ptr noundef nonnull %i.b, ptr noundef null) #10 ; 10 uses
   %i.n = icmp eq ptr %i.m, null
   br i1 %i.n, label %bb.g, label %bb.h
 
@@ -562,21 +566,25 @@ bb.q:                                             ; preds = %Py_DECREF.exit23
 bb.r:                                             ; preds = %bb.g, %bb.j
   %i.ah = load i32, ptr %i.b, align 8, !tbaa !160 ; 2 uses
   %.not.i.i32 = icmp sgt i32 %i.ah, -1
-  br i1 %.not.i.i32, label %bb.s, label %Py_XDECREF.exit.a
+  br i1 %.not.i.i32, label %bb.s, label %Py_XDECREF.exit
 
 bb.s:                                             ; preds = %bb.r
   %i.ai = add nsw i32 %i.ah, -1                   ; 2 uses
   store i32 %i.ai, ptr %i.b, align 8, !tbaa !160
   %i.aj = icmp eq i32 %i.ai, 0
-  br i1 %i.aj, label %Py_XDECREF.exit.sink.split, label %Py_XDECREF.exit.a
+  br i1 %i.aj, label %Py_XDECREF.exit.sink.split, label %Py_XDECREF.exit
 
 Py_XDECREF.exit.sink.split:                       ; preds = %bb.s, %bb.f
   %.048.ph = phi ptr [ null, %bb.f ], [ %i.m, %bb.s ]
   tail call void @_Py_Dealloc(ptr noundef nonnull %i.b) #10
-  br label %Py_XDECREF.exit.a
+  br label %Py_XDECREF.exit
 
-Py_XDECREF.exit.a:                                ; preds = %Py_XDECREF.exit.sink.split, %bb.e, %bb.f, %bb.a, %bb.r, %bb.s
+Py_XDECREF.exit:                                  ; preds = %Py_XDECREF.exit.sink.split, %bb.e, %bb.f, %bb.a, %bb.r, %bb.s
   %.048 = phi ptr [ null, %bb.f ], [ %i.m, %bb.r ], [ %i.m, %bb.s ], [ null, %bb.a ], [ null, %bb.e ], [ %.048.ph, %Py_XDECREF.exit.sink.split ] ; 4 uses
+  %.not.i34 = icmp eq ptr %1, null
+  br i1 %.not.i34, label %Py_XDECREF.exit37, label %Py_XDECREF.exit.a
+
+Py_XDECREF.exit.a:                                ; preds = %Py_XDECREF.exit
   %i.ak = load i32, ptr %1, align 8, !tbaa !160   ; 2 uses
   %.not.i.i35 = icmp sgt i32 %i.ak, -1
   br i1 %.not.i.i35, label %bb.t, label %Py_XDECREF.exit37
@@ -591,7 +599,7 @@ bb.u:                                             ; preds = %bb.t
   tail call void @_Py_Dealloc(ptr noundef nonnull %1) #10
   br label %Py_XDECREF.exit37
 
-Py_XDECREF.exit37:                                ; preds = %Py_XDECREF.exit.a, %bb.t, %bb.u
+Py_XDECREF.exit37:                                ; preds = %Py_XDECREF.exit, %Py_XDECREF.exit.a, %bb.t, %bb.u
   %.not.i38 = icmp eq ptr %.048, null
   br i1 %.not.i38, label %Py_DECREF.exit, label %bb.v
 
@@ -755,7 +763,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %_Py_NewRef.exit.i.i, %bb.d, %bb.e
-  %i.k = tail call fastcc ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef %i.d, ptr noundef %1, ptr noundef %2)
+  %i.k = tail call fastcc ptr @_PyCodec_EncodeInternal(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef %1, ptr noundef %2)
   br label %_PyCodec_TextEncoder.exit
 
 _PyCodec_TextEncoder.exit:                        ; preds = %bb.a, %bb.f
@@ -798,7 +806,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %_Py_NewRef.exit.i.i, %bb.d, %bb.e
-  %i.k = tail call fastcc ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef %i.d, ptr noundef %1, ptr noundef %2)
+  %i.k = tail call fastcc ptr @_PyCodec_DecodeInternal(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef %1, ptr noundef %2)
   br label %_PyCodec_TextDecoder.exit
 
 _PyCodec_TextDecoder.exit:                        ; preds = %bb.a, %bb.f

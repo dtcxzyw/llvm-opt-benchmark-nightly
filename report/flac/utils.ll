@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %.0.ph = phi ptr [ null, %bb.a ], [ %spec.store.select1, %bb.b ]
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.i = tail call fastcc i32 @local__parse_cue_(ptr noundef %0, ptr noundef %i.b, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h)
+  %i.i = tail call fastcc i32 @local__parse_cue_(ptr noundef nonnull %0, ptr noundef %i.b, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h)
   %.not25 = icmp eq i32 %i.i, 0
   br i1 %.not25, label %local__parse_cue_.exit.thread, label %bb.d
 
@@ -307,7 +307,7 @@ local__parse_cue_.exit.thread:                    ; preds = %.lr.ph96.i, %.split
 declare ptr @strchr(ptr noundef, i32 noundef) local_unnamed_addr #4
 
 ; Function Attrs: nofree norecurse nosync nounwind sspstrong memory(argmem: readwrite) uwtable
-define internal fastcc range(i32 0, 2) i32 @local__parse_cue_(ptr nofree noundef nonnull readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) unnamed_addr #16 {
+define internal fastcc range(i32 0, 2) i32 @local__parse_cue_(ptr nofree noundef readonly captures(address) %0, ptr nofree noundef readnone captures(address) %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) unnamed_addr #16 {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64
   %i.b = ptrtoaddr ptr %1 to i64

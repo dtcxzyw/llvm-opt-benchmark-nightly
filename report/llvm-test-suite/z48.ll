@@ -204,7 +204,7 @@ PDFFont_WriteFontResource.exit:                   ; preds = %.lr.ph, %bb.j
   br i1 %i.ak, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %.lr.ph141
-  tail call fastcc void @PDFSourceAnnot_Write(ptr noundef %0, ptr noundef %.082140)
+  tail call fastcc void @PDFSourceAnnot_Write(ptr noundef %0, ptr noundef nonnull %.082140)
   %.pre = load i32, ptr @g_page_object_num, align 4, !tbaa !9
   br label %bb.l
 
@@ -547,8 +547,16 @@ Assert.exit:                                      ; preds = %PDFObject_FindOffse
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @PDFSourceAnnot_Write(ptr nofree noundef captures(none) %0, ptr nofree noundef nonnull captures(none) %1) unnamed_addr #1 !guid !285 {
-bb.a:
+define internal fastcc void @PDFSourceAnnot_Write(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(address_is_null) %1) unnamed_addr #1 !guid !285 {
+  %.not = icmp eq ptr %1, null
+  br i1 %.not, label %3, label %bb.a
+
+3:                                                ; preds = %2
+  %4 = load ptr, ptr @no_fpos, align 8, !tbaa !174 ; 2 uses
+  %5 = tail call ptr (i32, i32, ptr, i32, ptr, ...) @Error(i32 noundef 1, i32 noundef 2, ptr noundef nonnull @.str.75, i32 noundef 0, ptr noundef %4, ptr noundef %4) #18 ; 0 uses
+  br label %bb.a
+
+bb.a:                                             ; preds = %2, %3
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !241  ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 60 ; 2 uses
@@ -751,7 +759,7 @@ bb.d:                                             ; preds = %bb.c
 
 PDFTargetAnnot_Find.exit:                         ; preds = %bb.d
   store ptr %.0.i, ptr %i.d, align 8, !tbaa !241
-  tail call fastcc void @PDFSourceAnnot_Write(ptr noundef %0, ptr noundef %.075138)
+  tail call fastcc void @PDFSourceAnnot_Write(ptr noundef %0, ptr noundef nonnull %.075138)
   br label %PDFTargetAnnot_Find.exit.thread
 
 PDFTargetAnnot_Find.exit.thread:                  ; preds = %bb.c, %PDFTargetAnnot_Find.exit

@@ -202,7 +202,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.ex, label %bb.af, label %zend_hash_str_find_ptr.exit.thread
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
-  call fastcc void @reflection_property_factory_str(ptr noundef %i.dp, ptr noundef %i.do, i64 noundef %i.dn, ptr noundef %i.er, ptr noundef %1)
+  call fastcc void @reflection_property_factory_str(ptr noundef %i.dp, ptr noundef %i.do, i64 noundef %i.dn, ptr noundef nonnull %i.er, ptr noundef %1)
   br label %zend_string_release_ex.exit61
 
 zend_hash_str_find_ptr.exit.thread:               ; preds = %instanceof_function.exit.thread, %bb.ae, %bb.t
@@ -224,7 +224,7 @@ zend_string_release_ex.exit61:                    ; preds = %bb.y, %bb.x, %bb.w,
 declare ptr @strstr(ptr noundef, ptr noundef captures(none)) local_unnamed_addr #6
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @reflection_property_factory_str(ptr noundef nonnull %0, ptr nofree noundef nonnull readonly captures(none) %1, i64 noundef %2, ptr noundef nonnull %3, ptr noundef %4) unnamed_addr #0 {
+define internal fastcc void @reflection_property_factory_str(ptr noundef nonnull %0, ptr nofree noundef nonnull readonly captures(none) %1, i64 noundef %2, ptr noundef %3, ptr noundef %4) unnamed_addr #0 {
 zend_string_alloc.exit:
   %i.a = and i64 %2, -8
   %i.b = add i64 %i.a, 32
@@ -273,25 +273,33 @@ zend_string_copy.exit.i:                          ; preds = %bb.a, %zend_string_
   %i.x = load i32, ptr %i.d, align 4, !tbaa !34
   %i.y = and i32 %i.x, 64
   %.not.i6 = icmp eq i32 %i.y, 0
-  br i1 %.not.i6, label %bb.b, label %bb.c
+  br i1 %.not.i6, label %bb.b, label %5
 
 bb.b:                                             ; preds = %zend_string_copy.exit.i
   %i.z = load i32, ptr %i.c, align 8, !tbaa !43
   %i.aa = add i32 %i.z, 1
   store i32 %i.aa, ptr %i.c, align 8, !tbaa !43
+  br label %5
+
+5:                                                ; preds = %bb.b, %zend_string_copy.exit.i
+  %.sink.i = phi i32 [ 262, %bb.b ], [ 6, %zend_string_copy.exit.i ]
+  %6 = getelementptr inbounds nuw i8, ptr %i.v, i64 48
+  store i32 %.sink.i, ptr %6, align 8, !tbaa !34
+  %7 = load ptr, ptr %4, align 8, !tbaa !34       ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 56
+  %.not30.i = icmp eq ptr %3, null
+  br i1 %.not30.i, label %bb.c, label %9
+
+9:                                                ; preds = %5
+  %10 = getelementptr inbounds nuw i8, ptr %3, i64 32
+  %11 = load ptr, ptr %10, align 8, !tbaa !197
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %zend_string_copy.exit.i
-  %.sink.i = phi i32 [ 262, %bb.b ], [ 6, %zend_string_copy.exit.i ]
-  %5 = getelementptr inbounds nuw i8, ptr %i.v, i64 48
-  store i32 %.sink.i, ptr %5, align 8, !tbaa !34
-  %6 = load ptr, ptr %4, align 8, !tbaa !34       ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 56
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %9 = load ptr, ptr %8, align 8, !tbaa !197
-  %.in.i = getelementptr inbounds nuw i8, ptr %9, i64 8
+bb.c:                                             ; preds = %9, %5
+  %.pn.i = phi ptr [ %11, %9 ], [ %0, %5 ]
+  %.in.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 8
   %i.ab = load ptr, ptr %.in.i, align 8, !tbaa !42 ; 4 uses
-  store ptr %i.ab, ptr %7, align 8, !tbaa !34
+  store ptr %i.ab, ptr %8, align 8, !tbaa !34
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 4
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !34
   %i.ae = and i32 %i.ad, 64
@@ -306,7 +314,7 @@ bb.d:                                             ; preds = %bb.c
 
 reflection_property_factory.exit:                 ; preds = %bb.c, %bb.d
   %.sink32.i = phi i32 [ 262, %bb.d ], [ 6, %bb.c ]
-  %i.ah = getelementptr inbounds nuw i8, ptr %6, i64 64
+  %i.ah = getelementptr inbounds nuw i8, ptr %7, i64 64
   store i32 %.sink32.i, ptr %i.ah, align 8, !tbaa !34
   %i.ai = load i32, ptr %i.d, align 4, !tbaa !34  ; 2 uses
   %i.aj = and i32 %i.ai, 64

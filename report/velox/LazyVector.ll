@@ -205,24 +205,23 @@ _ZN8facebook5velox10raw_vectorIiEC2EPNS0_6memory10MemoryPoolE.exit: ; preds = %b
 
 bb.ab:                                            ; preds = %_ZN8facebook5velox10raw_vectorIiEC2EPNS0_6memory10MemoryPoolE.exit
   %i.cj = getelementptr inbounds nuw i8, ptr %2, i64 28
-  %11 = load i32, ptr %i.cj, align 4, !tbaa !158
   %i.ck = getelementptr inbounds nuw i8, ptr %1, i64 58
   %i.cl = load i8, ptr %i.ck, align 2, !tbaa !224, !range !146, !noundef !147
+  %11 = trunc nuw i8 %i.cl to i1
   %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.cn = load i32, ptr %i.cm, align 8
+  %spec.select = select i1 %11, ptr %i.cj, ptr %i.cm
+  %i.cn = load i32, ptr %spec.select, align 4, !tbaa !175
   invoke void @_ZN8facebook5velox10raw_vectorIiE4growEl(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 1)
           to label %.noexc unwind label %bb.ay
 
 .noexc:                                           ; preds = %bb.ab
   %i.co = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
-  %12 = trunc nuw i8 %i.cl to i1
-  %.0.i = select i1 %12, i32 %11, i32 %i.cn
   %.pre118 = load ptr, ptr %i.cf, align 8, !tbaa !172 ; 3 uses
   %.pre.i = load i64, ptr %i.co, align 8, !tbaa !173 ; 2 uses
   %i.cp = add nsw i64 %.pre.i, 1                  ; 2 uses
   store i64 %i.cp, ptr %i.co, align 8, !tbaa !173
   %i.cq = getelementptr inbounds [4 x i8], ptr %.pre118, i64 %.pre.i
-  store i32 %.0.i, ptr %i.cq, align 4, !tbaa !175
+  store i32 %i.cn, ptr %i.cq, align 4, !tbaa !175
   %i.cr = getelementptr inbounds nuw [4 x i8], ptr %.pre118, i64 %i.cp
   br label %bb.az
 

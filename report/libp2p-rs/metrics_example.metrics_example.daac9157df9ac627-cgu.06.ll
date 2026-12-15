@@ -204,9 +204,7 @@ bb.bb:                                            ; preds = %bb.az
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bi)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bj)
-  %3 = insertvalue { ptr, ptr } poison, ptr %i.eg, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bd)
-  %4 = insertvalue { ptr, ptr } %3, ptr @75, 1
   br label %bb.gf
 
 bb.bc:                                            ; preds = %bb.lf, %.body252, %bb.bd
@@ -609,7 +607,7 @@ bb.ga:                                            ; preds = %bb.dc, %bb.de, %bb.
   br label %.body252
 
 bb.gb:                                            ; preds = %bb.gd, %bb.fi
-  %.pn135 = phi { ptr, ptr } [ %i.hx, %bb.gd ], [ %.pn129.pn, %bb.fi ]
+  %.pn135 = phi { ptr, ptr } [ %i.hx, %bb.gd ], [ %.pn129.pn, %bb.fi ] ; 2 uses
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsf6yrgnUmEzM_17prometheus_client8registry8RegistryECsiLZOIpitoQl_15metrics_example(ptr noalias nofree noundef align 8 dereferenceable(120) %1)
           to label %bb.ge unwind label %bb.bd
 
@@ -625,7 +623,9 @@ bb.gd:                                            ; preds = %bb.bu
   br label %bb.gb
 
 bb.ge:                                            ; preds = %bb.gb
+  %.sroa.712.3 = extractvalue { ptr, ptr } %.pn135, 1
   store i8 0, ptr %i.eb, align 8
+  %3 = extractvalue { ptr, ptr } %.pn135, 0
   br label %bb.gf
 
 common.ret:                                       ; preds = %bb.gm, %bb.gf
@@ -634,11 +634,10 @@ common.ret:                                       ; preds = %bb.gm, %bb.gf
   ret void
 
 bb.gf:                                            ; preds = %bb.bb, %bb.ge
-  %.pn142 = phi { ptr, ptr } [ %.pn135, %bb.ge ], [ %4, %bb.bb ] ; 2 uses
-  %.sroa.011.4 = extractvalue { ptr, ptr } %.pn142, 0
-  %.sroa.712.4 = extractvalue { ptr, ptr } %.pn142, 1
+  %.sroa.712.4 = phi ptr [ %.sroa.712.3, %bb.ge ], [ @75, %bb.bb ]
+  %.pn142 = phi ptr [ %3, %bb.ge ], [ %i.eg, %bb.bb ]
   %i.na = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.011.4, ptr %i.na, align 8
+  store ptr %.pn142, ptr %i.na, align 8
   %i.nb = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.712.4, ptr %i.nb, align 8
   store i64 0, ptr %0, align 8

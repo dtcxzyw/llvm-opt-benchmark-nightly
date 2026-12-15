@@ -204,8 +204,8 @@ bb.f:                                             ; preds = %bb.e
 
 .preheader114.lr.ph:                              ; preds = %bb.f
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %2 = load ptr, ptr %i.o, align 8                ; 3 uses
   %wide.trip.count139 = zext i16 %i.n to i64
+  %2 = load ptr, ptr %i.o, align 8                ; 3 uses
   br label %.preheader114
 
 .preheader114:                                    ; preds = %.preheader114.lr.ph, %.critedge
@@ -413,8 +413,8 @@ bb.w:                                             ; preds = %.thread, %bb.e
 
 .preheader115.lr.ph:                              ; preds = %bb.w
   %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %3 = load ptr, ptr %i.cg, align 8
   %wide.trip.count = zext i16 %i.cf to i64
+  %3 = load ptr, ptr %i.cg, align 8
   br label %.preheader115
 
 .preheader115:                                    ; preds = %.preheader115.lr.ph, %_ZN4ojph5local9param_nlt14get_nlt_objectEj.exit95.thread

@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.j
   %i.t = getelementptr inbounds nuw i8, ptr %.02126.i, i64 8 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8
   %.not.i = icmp eq ptr %i.u, null
-  br i1 %.not.i, label %_pattern_argv.exit, label %.lr.ph.i.a, !llvm.loop !21
+  br i1 %.not.i, label %_pattern_argv.exit, label %.lr.ph.i.a
 
 bb.l:                                             ; preds = %bb.j
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.39) #9
@@ -214,7 +214,7 @@ bb.m:                                             ; preds = %bb.l, %bb.j
   %i.w = sext i8 %i.v to i32
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.36, i32 noundef %i.w) #9
   %i.x = getelementptr inbounds nuw i8, ptr %.0.i, i64 1
-  br label %bb.j, !llvm.loop !22
+  br label %bb.j, !llvm.loop !21
 
 bb.n:                                             ; preds = %bb.f
   call void (ptr, ptr, ptr, ...) @_xstrfmtcatat(ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull @.str.32) #9
@@ -326,7 +326,7 @@ bb.af:                                            ; preds = %bb.b
 _pattern_argv.exit:                               ; preds = %bb.k, %bb.g, %bb.af, %bb.w, %bb.x, %bb.s, %bb.t, %bb.n, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.u, %bb.q, %bb.p, %bb.o, %bb.e
   %.1 = phi ptr [ %i.o, %bb.e ], [ %.0, %bb.af ], [ %i.o, %bb.n ], [ %i.o, %bb.o ], [ %i.o, %bb.p ], [ %i.o, %bb.q ], [ %i.o, %bb.s ], [ %i.o, %bb.t ], [ %i.o, %bb.u ], [ %i.o, %bb.w ], [ %i.o, %bb.x ], [ %i.o, %bb.y ], [ %i.o, %bb.z ], [ %i.o, %bb.aa ], [ %i.o, %bb.ab ], [ %i.o, %bb.ac ], [ %i.o, %bb.ad ], [ %i.o, %bb.g ], [ %i.o, %bb.k ]
   %i.be = getelementptr inbounds nuw i8, ptr %.1, i64 1
-  br label %bb.b, !llvm.loop !23
+  br label %bb.b, !llvm.loop !22
 
 bb.ag:                                            ; preds = %bb.a, %bb.c
   %.019 = phi ptr [ %i.n, %bb.c ], [ null, %bb.a ]
@@ -729,7 +729,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
   %i.ao = add nuw nsw i32 %.0715, 1               ; 2 uses
   %exitcond.not = icmp eq i32 %i.ao, 10
-  br i1 %exitcond.not, label %.loopexit, label %bb.g, !llvm.loop !24
+  br i1 %exitcond.not, label %.loopexit, label %bb.g, !llvm.loop !23
 
 .critedge:                                        ; preds = %bb.l, %bb.i, %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #9
@@ -852,5 +852,4 @@ attributes #12 = { nounwind willreturn memory(none) }
 !21 = distinct !{!21, !9, !10}
 !22 = distinct !{!22, !9, !10}
 !23 = distinct !{!23, !9, !10}
-!24 = distinct !{!24, !9, !10}
 end_hunk_1

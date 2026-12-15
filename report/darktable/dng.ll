@@ -205,7 +205,7 @@ bb.a:
   %i.i = load i32, ptr %i.h, align 4, !tbaa !86
   %i.j = and i32 %i.i, 255
   store i32 %i.j, ptr %i.a, align 4, !tbaa !85
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 40 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 41 uses
   %i.l = load i16, ptr %i.k, align 8, !tbaa !79
   %.not233 = icmp eq i16 %i.l, 0
   br i1 %.not233, label %._crit_edge229, label %.lr.ph228
@@ -608,11 +608,15 @@ bb.bd:                                            ; preds = %bb.at, %bb.as
   %i.ave = icmp sgt i32 %i.asx, 0
   %wide.trip.count.i121 = zext i32 %i.asx to i64  ; 4 uses
   %i.avf = load i32, ptr %i.x, align 4, !tbaa !101 ; 2 uses
-  %.pre303 = load i32, ptr %i.a, align 4          ; 2 uses
-  %.pre305 = load i16, ptr %i.k, align 8, !tbaa !79 ; 2 uses
-  br i1 %.not23.i109, label %.lr.ph.split.us.preheader, label %.lr.ph.split
+  br i1 %.not23.i109, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
+
+.lr.ph.split.preheader:                           ; preds = %.lr.ph
+  %.pre299 = load i32, ptr %i.a, align 4
+  %.pre301 = load i16, ptr %i.k, align 8, !tbaa !79
+  br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %.lr.ph
+  %.pre303 = load i16, ptr %i.k, align 8, !tbaa !79
   %xtraiter = and i64 %wide.trip.count.i121, 3    ; 3 uses
   %i.avg = icmp ult i32 %i.asx, 4
   %unroll_iter = and i64 %wide.trip.count.i121, 2147483644
@@ -621,26 +625,26 @@ bb.bd:                                            ; preds = %bb.at, %bb.as
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.bi
-  %i.avh = phi i16 [ %i.axy, %bb.bi ], [ %.pre305, %.lr.ph.split.us.preheader ] ; 3 uses
-  %i.avi = phi i32 [ %3, %bb.bi ], [ %.pre303, %.lr.ph.split.us.preheader ] ; 3 uses
-  %.3156.us = phi i32 [ %.4.us, %bb.bi ], [ %.059170, %.lr.ph.split.us.preheader ] ; 2 uses
-  %.363155.us = phi i32 [ %.464.us, %bb.bi ], [ %.060169, %.lr.ph.split.us.preheader ] ; 3 uses
-  %.268154.us = phi i32 [ %i.aye, %bb.bi ], [ 0, %.lr.ph.split.us.preheader ]
+  %i.avh = phi i16 [ %i.axy, %bb.bi ], [ %.pre303, %.lr.ph.split.us.preheader ] ; 3 uses
+  %i.avi = phi i32 [ %.4.us, %bb.bi ], [ %.059170, %.lr.ph.split.us.preheader ] ; 2 uses
+  %.3156.us = phi i32 [ %.464.us, %bb.bi ], [ %.060169, %.lr.ph.split.us.preheader ] ; 3 uses
+  %.363155.us = phi i32 [ %i.aye, %bb.bi ], [ 0, %.lr.ph.split.us.preheader ]
   %.3131153.us = phi ptr [ %spec.select.i114.us, %bb.bi ], [ %i.asw, %.lr.ph.split.us.preheader ]
-  %i.avj = add i32 %.363155.us, %.075223          ; 6 uses
-  %2 = add i32 %.3156.us, %.073225                ; 6 uses
-  %.not.i107.us = icmp eq i32 %i.avi, 0
+  %2 = add i32 %.3156.us, %.075223                ; 6 uses
+  %i.avj = add i32 %i.avi, %.073225               ; 6 uses
+  %3 = load i32, ptr %i.a, align 4
+  %.not.i107.us = icmp eq i32 %3, 0
   %or.cond.i108.us = select i1 %i.avc, i1 true, i1 %.not.i107.us ; 2 uses
   %spec.select139.idx.us = select i1 %or.cond.i108.us, i64 0, i64 2
   %spec.select139.us = getelementptr inbounds nuw i8, ptr %.3131153.us, i64 %spec.select139.idx.us ; 6 uses
   %i.avk = zext i16 %i.avh to i32
-  %i.avl = icmp ult i32 %i.avj, %i.avk
+  %i.avl = icmp ult i32 %2, %i.avk
   br i1 %i.avl, label %bb.be, label %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us
 
 bb.be:                                            ; preds = %.lr.ph.split.us
   %i.avm = load i16, ptr %i.t, align 2, !tbaa !80
   %i.avn = zext i16 %i.avm to i32
-  %i.avo = icmp ult i32 %2, %i.avn
+  %i.avo = icmp ult i32 %i.avj, %i.avn
   %or.cond29.i118.us = and i1 %i.ave, %i.avo
   br i1 %or.cond29.i118.us, label %.lr.ph.i120.us, label %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us
 
@@ -658,8 +662,8 @@ bb.be:                                            ; preds = %.lr.ph.split.us
   %i.avu = load i16, ptr %i.avt, align 2, !tbaa !81
   %i.avv = load i16, ptr %i.t, align 2, !tbaa !80
   %i.avw = zext i16 %i.avv to i32
-  %i.avx = mul nuw i32 %i.avj, %i.avw
-  %i.avy = add nuw i32 %i.avx, %2
+  %i.avx = mul nuw i32 %2, %i.avw
+  %i.avy = add nuw i32 %i.avx, %i.avj
   %i.avz = zext i32 %i.avy to i64
   %i.awa = getelementptr inbounds nuw [8 x i8], ptr %i.avp, i64 %i.avz
   %i.awb = getelementptr inbounds nuw [2 x i8], ptr %i.awa, i64 %indvars.iv.i122.us
@@ -672,8 +676,8 @@ bb.be:                                            ; preds = %.lr.ph.split.us
   %i.awg = load i16, ptr %i.awf, align 2, !tbaa !81
   %i.awh = load i16, ptr %i.t, align 2, !tbaa !80
   %i.awi = zext i16 %i.awh to i32
-  %i.awj = mul nuw i32 %i.avj, %i.awi
-  %i.awk = add nuw i32 %i.awj, %2
+  %i.awj = mul nuw i32 %2, %i.awi
+  %i.awk = add nuw i32 %i.awj, %i.avj
   %i.awl = zext i32 %i.awk to i64
   %i.awm = getelementptr inbounds nuw [8 x i8], ptr %i.avp, i64 %i.awl
   %i.awn = getelementptr inbounds nuw [2 x i8], ptr %i.awm, i64 %indvars.iv.next.i123.us
@@ -686,8 +690,8 @@ bb.be:                                            ; preds = %.lr.ph.split.us
   %i.aws = load i16, ptr %i.awr, align 2, !tbaa !81
   %i.awt = load i16, ptr %i.t, align 2, !tbaa !80
   %i.awu = zext i16 %i.awt to i32
-  %i.awv = mul nuw i32 %i.avj, %i.awu
-  %i.aww = add nuw i32 %i.awv, %2
+  %i.awv = mul nuw i32 %2, %i.awu
+  %i.aww = add nuw i32 %i.awv, %i.avj
   %i.awx = zext i32 %i.aww to i64
   %i.awy = getelementptr inbounds nuw [8 x i8], ptr %i.avp, i64 %i.awx
   %i.awz = getelementptr inbounds nuw [2 x i8], ptr %i.awy, i64 %indvars.iv.next.i123.us.1
@@ -700,8 +704,8 @@ bb.be:                                            ; preds = %.lr.ph.split.us
   %i.axe = load i16, ptr %i.axd, align 2, !tbaa !81
   %i.axf = load i16, ptr %i.t, align 2, !tbaa !80
   %i.axg = zext i16 %i.axf to i32
-  %i.axh = mul nuw i32 %i.avj, %i.axg
-  %i.axi = add nuw i32 %i.axh, %2
+  %i.axh = mul nuw i32 %2, %i.axg
+  %i.axi = add nuw i32 %i.axh, %i.avj
   %i.axj = zext i32 %i.axi to i64
   %i.axk = getelementptr inbounds nuw [8 x i8], ptr %i.avp, i64 %i.axj
   %i.axl = getelementptr inbounds nuw [2 x i8], ptr %i.axk, i64 %indvars.iv.next.i123.us.2
@@ -729,8 +733,8 @@ bb.bf:                                            ; preds = %bb.bf, %.epil.prehe
   %i.axq = load i16, ptr %i.axp, align 2, !tbaa !81
   %i.axr = load i16, ptr %i.t, align 2, !tbaa !80
   %i.axs = zext i16 %i.axr to i32
-  %i.axt = mul nuw i32 %i.avj, %i.axs
-  %i.axu = add nuw i32 %i.axt, %2
+  %i.axt = mul nuw i32 %2, %i.axs
+  %i.axu = add nuw i32 %i.axt, %i.avj
   %i.axv = zext i32 %i.axu to i64
   %i.axw = getelementptr inbounds nuw [8 x i8], ptr %i.avp, i64 %i.axv
   %i.axx = getelementptr inbounds nuw [2 x i8], ptr %i.axw, i64 %indvars.iv.i122.us.epil
@@ -741,17 +745,15 @@ bb.bf:                                            ; preds = %bb.bf, %.epil.prehe
   br i1 %epil.iter.cmp.not, label %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit, label %bb.bf, !llvm.loop !117
 
 _ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit: ; preds = %bb.bf, %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit.unr-lcssa
-  %.pre302 = load i32, ptr %i.a, align 4
   %.pre304 = load i16, ptr %i.k, align 8, !tbaa !79
   br label %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us
 
 _ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us:    ; preds = %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit, %bb.be, %.lr.ph.split.us
   %i.axy = phi i16 [ %.pre304, %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit ], [ %i.avh, %bb.be ], [ %i.avh, %.lr.ph.split.us ]
-  %3 = phi i32 [ %.pre302, %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us.loopexit ], [ %i.avi, %bb.be ], [ %i.avi, %.lr.ph.split.us ]
   %i.axz = getelementptr inbounds nuw [2 x i8], ptr %spec.select139.us, i64 %wide.trip.count.i121
   %spec.select.idx.i113.us = select i1 %or.cond.i108.us, i64 0, i64 -2
   %spec.select.i114.us = getelementptr inbounds i8, ptr %i.axz, i64 %spec.select.idx.i113.us
-  %i.aya = add i32 %.3156.us, 1                   ; 3 uses
+  %i.aya = add i32 %i.avi, 1                      ; 3 uses
   %.not83.us = icmp ult i32 %i.aya, %i.avf
   br i1 %.not83.us, label %bb.bg, label %bb.bh
 
@@ -762,23 +764,23 @@ bb.bg:                                            ; preds = %_ZN6LibRaw16adobe_c
   br i1 %.not84.us, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg, %_ZN6LibRaw16adobe_copy_pixelEjjPPt.exit125.us
-  %i.ayd = add i32 %.363155.us, 1
+  %i.ayd = add i32 %.3156.us, 1
   br label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh, %bb.bg
-  %.464.us = phi i32 [ %i.ayd, %bb.bh ], [ %.363155.us, %bb.bg ] ; 2 uses
+  %.464.us = phi i32 [ %i.ayd, %bb.bh ], [ %.3156.us, %bb.bg ] ; 2 uses
   %.4.us = phi i32 [ 0, %bb.bh ], [ %i.aya, %bb.bg ] ; 2 uses
-  %i.aye = add nuw i32 %.268154.us, 1             ; 2 uses
+  %i.aye = add nuw i32 %.363155.us, 1             ; 2 uses
   %exitcond254.not = icmp eq i32 %i.aye, %.172
   br i1 %exitcond254.not, label %.loopexit142, label %.lr.ph.split.us, !llvm.loop !118
 
-.lr.ph.split:                                     ; preds = %.lr.ph, %bb.bn
-  %i.ayf = phi i16 [ %i.ayw, %bb.bn ], [ %.pre305, %.lr.ph ] ; 3 uses
-  %i.ayg = phi i32 [ %i.ayx, %bb.bn ], [ %.pre303, %.lr.ph ] ; 3 uses
-  %.3156 = phi i32 [ %.4, %bb.bn ], [ %.059170, %.lr.ph ] ; 2 uses
-  %.363155 = phi i32 [ %.464, %bb.bn ], [ %.060169, %.lr.ph ] ; 3 uses
-  %.268154 = phi i32 [ %i.azd, %bb.bn ], [ 0, %.lr.ph ]
-  %.3131153 = phi ptr [ %spec.select.i114, %bb.bn ], [ %i.asw, %.lr.ph ]
+.lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %bb.bn
+  %i.ayf = phi i16 [ %i.ayw, %bb.bn ], [ %.pre301, %.lr.ph.split.preheader ] ; 3 uses
+  %i.ayg = phi i32 [ %i.ayx, %bb.bn ], [ %.pre299, %.lr.ph.split.preheader ] ; 3 uses
+  %.3156 = phi i32 [ %.4, %bb.bn ], [ %.059170, %.lr.ph.split.preheader ] ; 2 uses
+  %.363155 = phi i32 [ %.464, %bb.bn ], [ %.060169, %.lr.ph.split.preheader ] ; 3 uses
+  %.268154 = phi i32 [ %i.azd, %bb.bn ], [ 0, %.lr.ph.split.preheader ]
+  %.3131153 = phi ptr [ %spec.select.i114, %bb.bn ], [ %i.asw, %.lr.ph.split.preheader ]
   %i.ayh = add i32 %.363155, %.075223             ; 2 uses
   %i.ayi = add i32 %.3156, %.073225               ; 2 uses
   %.not.i107 = icmp eq i32 %i.ayg, 0

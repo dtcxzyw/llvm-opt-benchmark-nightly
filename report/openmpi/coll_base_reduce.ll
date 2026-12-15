@@ -204,7 +204,7 @@ bb.bq:                                            ; preds = %bb.bp, %bb.bp, %.lr
 .loopexit:                                        ; preds = %bb.bq, %bb.bp, %bb.bo
   %.10 = phi i32 [ %.9494, %bb.bo ], [ %i.hy, %bb.bp ], [ 18, %bb.bq ] ; 2 uses
   %i.hz = icmp sgt i32 %10, 0
-  br i1 %i.hz, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit321
+  br i1 %i.hz, label %.lr.ph.preheader.i, label %ompi_coll_base_free_reqs.exit321, !prof !105
 
 .lr.ph.preheader.i:                               ; preds = %.loopexit
   %wide.trip.count.i = zext nneg i32 %10 to i64
@@ -310,19 +310,19 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %7, i64 592
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !59   ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 112 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !105  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !106  ; 2 uses
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 120
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !106
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !107
   %i.g = icmp eq i32 %i.f, %5
   br i1 %i.g, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 124
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !107
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !108
   %i.j = icmp eq i32 %i.i, %9
   br i1 %i.j, label %bb.f, label %bb.d
 
@@ -332,11 +332,11 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 bb.e:                                             ; preds = %bb.a, %bb.d
   %i.l = tail call ptr @ompi_coll_base_topo_build_chain(i32 noundef %9, ptr noundef %6, i32 noundef %5) #9 ; 2 uses
-  store ptr %i.l, ptr %i.c, align 8, !tbaa !105
+  store ptr %i.l, ptr %i.c, align 8, !tbaa !106
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 120
-  store i32 %5, ptr %i.m, align 8, !tbaa !106
+  store i32 %5, ptr %i.m, align 8, !tbaa !107
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 124
-  store i32 %9, ptr %i.n, align 4, !tbaa !107
+  store i32 %9, ptr %i.n, align 4, !tbaa !108
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.c
@@ -381,13 +381,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %7, i64 592
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !59   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 128 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !108  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !109  ; 2 uses
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 136
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !109
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !110
   %i.g = icmp eq i32 %i.f, %5
   br i1 %i.g, label %bb.d, label %bb.c
 
@@ -397,9 +397,9 @@ bb.c:                                             ; preds = %bb.b
 
 .thread:                                          ; preds = %bb.a, %bb.c
   %i.i = tail call ptr @ompi_coll_base_topo_build_chain(i32 noundef 1, ptr noundef %6, i32 noundef %5) #9 ; 2 uses
-  store ptr %i.i, ptr %i.c, align 8, !tbaa !108
+  store ptr %i.i, ptr %i.c, align 8, !tbaa !109
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 136
-  store i32 %5, ptr %i.j, align 8, !tbaa !109
+  store i32 %5, ptr %i.j, align 8, !tbaa !110
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread, %bb.b
@@ -440,13 +440,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %7, i64 592
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !59   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !110  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !111  ; 2 uses
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !111
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !112
   %i.g = icmp eq i32 %i.f, %5
   br i1 %i.g, label %bb.d, label %bb.c
 
@@ -456,9 +456,9 @@ bb.c:                                             ; preds = %bb.b
 
 .thread:                                          ; preds = %bb.a, %bb.c
   %i.i = tail call ptr @ompi_coll_base_topo_build_tree(i32 noundef 2, ptr noundef %6, i32 noundef %5) #9 ; 2 uses
-  store ptr %i.i, ptr %i.c, align 8, !tbaa !110
+  store ptr %i.i, ptr %i.c, align 8, !tbaa !111
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 56
-  store i32 %5, ptr %i.j, align 8, !tbaa !111
+  store i32 %5, ptr %i.j, align 8, !tbaa !112
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread, %bb.b
@@ -501,13 +501,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %7, i64 592
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !59   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 80 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !112  ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !113  ; 2 uses
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 88
-  %i.f = load i32, ptr %i.e, align 8, !tbaa !113
+  %i.f = load i32, ptr %i.e, align 8, !tbaa !114
   %i.g = icmp eq i32 %i.f, %5
   br i1 %i.g, label %bb.d, label %bb.c
 
@@ -517,9 +517,9 @@ bb.c:                                             ; preds = %bb.b
 
 .thread:                                          ; preds = %bb.a, %bb.c
   %i.i = tail call ptr @ompi_coll_base_topo_build_in_order_bmtree(ptr noundef %6, i32 noundef %5) #9 ; 2 uses
-  store ptr %i.i, ptr %i.c, align 8, !tbaa !112
+  store ptr %i.i, ptr %i.c, align 8, !tbaa !113
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 88
-  store i32 %5, ptr %i.j, align 8, !tbaa !113
+  store i32 %5, ptr %i.j, align 8, !tbaa !114
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread, %bb.b
@@ -568,13 +568,13 @@ bb.a:
   %i.e = getelementptr i8, ptr %.val115, i64 16
   %.val115.val = load i32, ptr %i.e, align 8, !tbaa !66
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 144 ; 3 uses
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !114  ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !115  ; 2 uses
   %.not = icmp eq ptr %i.g, null
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.h = tail call ptr @ompi_coll_base_topo_build_in_order_bintree(ptr noundef nonnull %6) #9 ; 2 uses
-  store ptr %i.h, ptr %i.f, align 8, !tbaa !114
+  store ptr %i.h, ptr %i.f, align 8, !tbaa !115
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -688,7 +688,7 @@ bb.n:                                             ; preds = %bb.m
   br label %ompi_datatype_copy_content_same_ddt.exit
 
 ompi_datatype_copy_content_same_ddt.exit.loopexit: ; preds = %bb.k, %.lr.ph.i
-  %.pre = load ptr, ptr %i.f, align 8, !tbaa !114
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !115
   br label %ompi_datatype_copy_content_same_ddt.exit
 
 ompi_datatype_copy_content_same_ddt.exit:         ; preds = %ompi_datatype_copy_content_same_ddt.exit.loopexit, %bb.l, %bb.n, %bb.j
@@ -924,7 +924,7 @@ bb.w:                                             ; preds = %bb.r, %.lr.ph
   tail call fastcc void @ompi_op_reduce(ptr noundef %4, ptr noundef %.0, ptr noundef %.079, i64 noundef %i.g, ptr noundef %3)
   %i.aw = add nsw i32 %.076122, -1
   %i.ax = icmp sgt i32 %.076122, 0
-  br i1 %i.ax, label %.lr.ph, label %._crit_edge, !llvm.loop !115
+  br i1 %i.ax, label %.lr.ph, label %._crit_edge, !llvm.loop !116
 
 ._crit_edge:                                      ; preds = %bb.w, %ompi_datatype_copy_content_same_ddt.exit.thread
   %.not88 = icmp eq ptr %.072, null
@@ -981,7 +981,7 @@ bb.a:
   %i.c = getelementptr i8, ptr %6, i64 220
   %.val = load i32, ptr %i.c, align 4, !tbaa !50  ; 11 uses
   %i.d = getelementptr inbounds nuw i8, ptr %6, i64 252
-  %i.e = load i32, ptr %i.d, align 4, !tbaa !119
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !120
   %i.f = add nsw i32 %i.e, 1
   %notmask.i = shl nsw i32 -1, %i.f
   %i.g = xor i32 %notmask.i, -1
@@ -1257,7 +1257,7 @@ bb.aa:                                            ; preds = %bb.y, %bb.z
   %.2314.ph = phi i32 [ %.0312544, %bb.y ], [ %i.cx, %bb.z ]
   %i.dt = shl i32 %.0310545, 1                    ; 2 uses
   %i.du = icmp slt i32 %i.dt, %i.l
-  br i1 %i.du, label %.lr.ph, label %.thread444, !llvm.loop !116
+  br i1 %i.du, label %.lr.ph, label %.thread444, !llvm.loop !117
 
 .thread444:                                       ; preds = %bb.aa, %bb.s
   %i.dv = icmp sge i32 %5, %i.av                  ; 2 uses
@@ -1302,7 +1302,7 @@ bb.ac:                                            ; preds = %bb.ab
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.ej = shl nsw i32 %.0308548, 1                ; 2 uses
   %i.ek = icmp slt i32 %i.ej, %i.l
-  br i1 %i.ek, label %.lr.ph549, label %._crit_edge, !llvm.loop !117
+  br i1 %i.ek, label %.lr.ph549, label %._crit_edge, !llvm.loop !118
 
 bb.ad:                                            ; preds = %bb.ac
   %i.el = icmp eq i32 %.2321, 0
@@ -1389,7 +1389,7 @@ bb.al:                                            ; preds = %bb.aj
   %i.fy = sext i32 %i.fx to i64
   %i.fz = tail call i32 %i.fq(ptr noundef %i.fv, i64 noundef %i.fy, ptr noundef %3, i32 noundef %.0, i32 noundef -21, ptr noundef %6, ptr noundef null) #9 ; 2 uses
   %.not393 = icmp eq i32 %i.fz, 0
-  br i1 %.not393, label %bb.ai, label %ompi_datatype_copy_content_same_ddt.exit.thread466, !llvm.loop !118
+  br i1 %.not393, label %bb.ai, label %ompi_datatype_copy_content_same_ddt.exit.thread466, !llvm.loop !119
 
 ompi_datatype_copy_content_same_ddt.exit.thread466: ; preds = %.lr.ph.i, %ompi_coll_base_sendrecv.exit, %bb.ai, %bb.al, %._crit_edge, %bb.ah, %bb.r, %bb.ak, %bb.ae, %bb.m, %bb.o, %bb.l, %bb.n
   %.1325483 = phi ptr [ %.0324427, %bb.m ], [ %.0324427, %ompi_coll_base_sendrecv.exit ], [ %.0324427, %bb.ai ], [ %.0324427, %bb.n ], [ %.0324427, %bb.l ], [ %.0324427, %bb.o ], [ %.0324427, %bb.ah ], [ %.0324427, %bb.ae ], [ %.0324427, %bb.r ], [ %.0324427, %bb.ak ], [ %.0324427, %._crit_edge ], [ %.0324427, %bb.al ], [ %.0324426, %.lr.ph.i ] ; 2 uses
@@ -1604,19 +1604,20 @@ attributes #10 = { nounwind allocsize(0) }
 !102 = !{!101, !6, i64 72}
 !103 = !{!101, !9, i64 128}
 !104 = !{!101, !9, i64 120}
-!105 = !{!62, !61, i64 112}
-!106 = !{!62, !6, i64 120}
-!107 = !{!62, !6, i64 124}
-!108 = !{!62, !61, i64 128}
-!109 = !{!62, !6, i64 136}
-!110 = !{!62, !61, i64 48}
-!111 = !{!62, !6, i64 56}
-!112 = !{!62, !61, i64 80}
-!113 = !{!62, !6, i64 88}
-!114 = !{!62, !61, i64 144}
-!115 = distinct !{!115, !22}
+!105 = !{!"branch_weights", i32 1320867964, i32 826615684}
+!106 = !{!62, !61, i64 112}
+!107 = !{!62, !6, i64 120}
+!108 = !{!62, !6, i64 124}
+!109 = !{!62, !61, i64 128}
+!110 = !{!62, !6, i64 136}
+!111 = !{!62, !61, i64 48}
+!112 = !{!62, !6, i64 56}
+!113 = !{!62, !61, i64 80}
+!114 = !{!62, !6, i64 88}
+!115 = !{!62, !61, i64 144}
 !116 = distinct !{!116, !22}
 !117 = distinct !{!117, !22}
 !118 = distinct !{!118, !22}
-!119 = !{!49, !6, i64 252}
+!119 = distinct !{!119, !22}
+!120 = !{!49, !6, i64 252}
 end_hunk_0

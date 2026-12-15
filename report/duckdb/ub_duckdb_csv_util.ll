@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
   %i.f = load i8, ptr %i.e, align 1, !tbaa !343, !range !295, !noundef !296 ; 2 uses
   %i.g = trunc nuw i8 %i.f to i1                  ; 2 uses
   %.not76 = xor i1 %i.g, true
-  %i.h = load i8, ptr %i.d, align 2, !range !295  ; 3 uses
-  %i.i = trunc nuw i8 %i.h to i1
+  %i.h = load i8, ptr %i.d, align 2, !range !295  ; 2 uses
+  %i.i = trunc nuw i8 %i.h to i1                  ; 2 uses
   %or.cond = select i1 %.not76, i1 %i.i, i1 false
   br i1 %or.cond, label %bb.c, label %bb.g
 
@@ -264,21 +264,22 @@ bb.g:                                             ; preds = %bb.b
   %i.t = load i8, ptr %i.s, align 8, !tbaa !420, !range !295, !noundef !296
   %i.u = trunc nuw i8 %i.t to i1
   %.old = getelementptr inbounds nuw i8, ptr %0, i64 147
-  %.old80 = load i8, ptr %.old, align 1, !tbaa !343, !range !295 ; 2 uses
+  %.old80 = load i8, ptr %.old, align 1, !tbaa !343, !range !295 ; 3 uses
   br i1 %i.u, label %bb.h, label %_ZN6duckdb9CSVOptionIbE3SetEbb.exit
 
 bb.h:                                             ; preds = %.thread62
   %.old81 = trunc nuw i8 %.old80 to i1
+  %.old81.not = xor i1 %.old81, true
   %.phi.trans.insert83 = getelementptr inbounds nuw i8, ptr %0, i64 146
-  %.pre84 = load i8, ptr %.phi.trans.insert83, align 2, !tbaa !417, !range !295 ; 2 uses
-  br i1 %.old81, label %.thread, label %._crit_edge
+  %.pre84 = load i8, ptr %.phi.trans.insert83, align 2, !range !295 ; 2 uses
+  %14 = trunc nuw i8 %.pre84 to i1
+  %or.cond86 = select i1 %.old81.not, i1 %14, i1 false
+  br i1 %or.cond86, label %bb.i, label %.thread
 
-._crit_edge:                                      ; preds = %bb.h, %bb.g
-  %14 = phi i8 [ %i.h, %bb.g ], [ %.pre84, %bb.h ]
-  %15 = trunc nuw i8 %14 to i1
-  br i1 %15, label %bb.i, label %_ZN6duckdb9CSVOptionIbE3SetEbb.exit.thread
+._crit_edge:                                      ; preds = %bb.g
+  br i1 %i.i, label %bb.i, label %_ZN6duckdb9CSVOptionIbE3SetEbb.exit.thread
 
-bb.i:                                             ; preds = %._crit_edge
+bb.i:                                             ; preds = %bb.h, %._crit_edge
   %i.v = tail call ptr @__cxa_allocate_exception(i64 16) #28 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #28
@@ -320,8 +321,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit42: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #28
   br i1 %.015, label %.sink.split, label %bb.am
 
-.thread:                                          ; preds = %bb.h, %bb.g
-  %i.ab = phi i8 [ %i.f, %bb.g ], [ 1, %bb.h ]
+.thread:                                          ; preds = %bb.g, %bb.h
+  %i.ab = phi i8 [ %i.f, %bb.g ], [ %.old80, %bb.h ]
   %i.ac = phi i8 [ %i.h, %bb.g ], [ %.pre84, %bb.h ]
   %i.ad = trunc nuw i8 %i.ac to i1
   br i1 %i.ad, label %_ZN6duckdb9CSVOptionIbE3SetEbb.exit, label %_ZN6duckdb9CSVOptionIbE3SetEbb.exit.thread

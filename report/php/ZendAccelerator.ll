@@ -205,7 +205,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.al, %bb.ak
   call void @zend_shared_alloc_lock() #28
-  call fastcc void @zend_accel_add_key(ptr noundef %.0145209, ptr noundef %i.dg)
+  call fastcc void @zend_accel_add_key(ptr noundef nonnull %.0145209, ptr noundef %i.dg)
   call void @zend_shared_alloc_unlock() #28
   %i.dq = load i8, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 54), align 2, !tbaa !57, !range !49, !noundef !50
   %i.dr = trunc nuw i8 %i.dq to i1
@@ -562,7 +562,7 @@ bb.ck:                                            ; preds = %bb.cj
 
 bb.cl:                                            ; preds = %bb.cj, %bb.ck
   %i.il = call zeroext i1 @gc_enable(i1 noundef zeroext false) #28
-  %i.im = call fastcc ptr @cache_script_in_shared_memory(ptr noundef %i.ia, ptr noundef %.1146216, ptr noundef %i.a) ; 5 uses
+  %i.im = call fastcc ptr @cache_script_in_shared_memory(ptr noundef nonnull %i.ia, ptr noundef %.1146216, ptr noundef %i.a) ; 5 uses
   %i.in = call zeroext i1 @gc_enable(i1 noundef zeroext %i.il) #28 ; 0 uses
   %.not180 = icmp eq ptr %i.im, null
   br i1 %.not180, label %.thread231, label %bb.cq
@@ -965,11 +965,11 @@ declare void @zend_message_dispatcher(i64 noundef, ptr noundef) local_unnamed_ad
 declare ptr @zend_accel_hash_find_entry(ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @zend_accel_add_key(ptr noundef nonnull %0, ptr noundef nonnull %1) unnamed_addr #0 {
+define internal fastcc void @zend_accel_add_key(ptr noundef %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @accel_shared_globals, align 8, !tbaa !41
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %i.c = tail call ptr @zend_accel_hash_find(ptr noundef nonnull %i.b, ptr noundef nonnull %0) #28
+  %i.c = tail call ptr @zend_accel_hash_find(ptr noundef nonnull %i.b, ptr noundef %0) #28
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.b, label %zend_accel_schedule_restart_if_necessary.exit
 
@@ -1002,14 +1002,14 @@ bb.d:                                             ; preds = %bb.c
   br label %zend_accel_schedule_restart_if_necessary.exit
 
 bb.e:                                             ; preds = %bb.b
-  %i.r = tail call zeroext i1 @zend_accel_in_shm(ptr noundef nonnull %0) #28
-  br i1 %i.r, label %accel_new_interned_key.exit.thread.a, label %bb.f
+  %i.r = tail call zeroext i1 @zend_accel_in_shm(ptr noundef %0) #28
+  br i1 %i.r, label %accel_new_interned_key.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.s = load i32, ptr %0, align 4, !tbaa !76
   %i.t = add i32 %i.s, 1
   store i32 %i.t, ptr %0, align 4, !tbaa !76
-  %i.u = tail call ptr @accel_new_interned_string(ptr noundef nonnull %0) ; 3 uses
+  %i.u = tail call ptr @accel_new_interned_string(ptr noundef nonnull %0) ; 2 uses
   %i.v = icmp eq ptr %i.u, %0
   br i1 %i.v, label %bb.g, label %accel_new_interned_key.exit, !prof !65
 
@@ -1042,20 +1042,21 @@ bb.h:                                             ; preds = %bb.g
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.aj, ptr nonnull align 8 %i.ak, i64 %i.al, i1 false)
   br label %accel_new_interned_key.exit.thread.a
 
-accel_new_interned_key.exit:                      ; preds = %bb.f
-  %.not6 = icmp eq ptr %i.u, null
+accel_new_interned_key.exit:                      ; preds = %bb.e, %bb.f
+  %.020.i = phi ptr [ %0, %bb.e ], [ %i.u, %bb.f ] ; 2 uses
+  %.not6 = icmp eq ptr %.020.i, null
   br i1 %.not6, label %accel_new_interned_key.exit.thread13, label %accel_new_interned_key.exit.thread.a
 
-accel_new_interned_key.exit.thread.a:             ; preds = %bb.h, %bb.e, %accel_new_interned_key.exit
-  %.020.i12 = phi ptr [ %i.u, %accel_new_interned_key.exit ], [ %i.ad, %bb.h ], [ %0, %bb.e ] ; 2 uses
+accel_new_interned_key.exit.thread.a:             ; preds = %bb.h, %accel_new_interned_key.exit
+  %.020.i15 = phi ptr [ %i.ad, %bb.h ], [ %.020.i, %accel_new_interned_key.exit ] ; 2 uses
   %i.am = load ptr, ptr @accel_shared_globals, align 8, !tbaa !41
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 48
-  %i.ao = tail call ptr @zend_accel_hash_update(ptr noundef nonnull %i.an, ptr noundef nonnull %.020.i12, i1 noundef zeroext true, ptr noundef nonnull %1) #28
+  %i.ao = tail call ptr @zend_accel_hash_update(ptr noundef nonnull %i.an, ptr noundef nonnull %.020.i15, i1 noundef zeroext true, ptr noundef nonnull %1) #28
   %.not7 = icmp eq ptr %i.ao, null
   br i1 %.not7, label %zend_accel_schedule_restart_if_necessary.exit, label %bb.i
 
 bb.i:                                             ; preds = %accel_new_interned_key.exit.thread.a
-  %i.ap = getelementptr inbounds nuw i8, ptr %.020.i12, i64 24
+  %i.ap = getelementptr inbounds nuw i8, ptr %.020.i15, i64 24
   tail call void (i32, ptr, ...) @zend_accel_error(i32 noundef 3, ptr noundef nonnull @.str.18, ptr noundef nonnull %i.ap) #28
   br label %zend_accel_schedule_restart_if_necessary.exit
 
@@ -1458,7 +1459,7 @@ zend_string_hash_val.exit:                        ; preds = %bb.y, %bb.ah, %zend
 declare zeroext i1 @gc_enable(i1 noundef zeroext) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @cache_script_in_shared_memory(ptr noundef nonnull %0, ptr noundef %1, ptr nofree noundef nonnull writeonly captures(none) %2) unnamed_addr #0 {
+define internal fastcc ptr @cache_script_in_shared_memory(ptr noundef %0, ptr noundef %1, ptr nofree noundef nonnull writeonly captures(none) %2) unnamed_addr #0 {
 bb.a:
   %i.a = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 172), align 4, !tbaa !198 ; 2 uses
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 152), align 8, !tbaa !149
@@ -1473,8 +1474,8 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.d = load i64, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 104), align 8, !tbaa !199
   %i.e = load i64, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 112), align 8, !tbaa !200
-  tail call void @zend_optimize_script(ptr noundef nonnull %0, i64 noundef %i.d, i64 noundef %i.e) #28
-  tail call void @zend_accel_finalize_delayed_early_binding_list(ptr noundef nonnull %0) #28
+  tail call void @zend_optimize_script(ptr noundef %0, i64 noundef %i.d, i64 noundef %i.e) #28
+  tail call void @zend_accel_finalize_delayed_early_binding_list(ptr noundef %0) #28
   store i32 %i.a, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 172), align 4, !tbaa !198
   tail call void @zend_shared_alloc_lock() #28
   %i.f = load ptr, ptr @accel_shared_globals, align 8, !tbaa !41
@@ -1510,7 +1511,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.u, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  tail call fastcc void @zend_accel_add_key(ptr noundef %1, ptr noundef %i.i)
+  tail call fastcc void @zend_accel_add_key(ptr noundef nonnull %1, ptr noundef %i.i)
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.e
@@ -1553,7 +1554,7 @@ zend_accel_schedule_restart_if_necessary.exit:    ; preds = %bb.j, %bb.k
   br i1 %.not75, label %bb.ai, label %bb.l
 
 bb.l:                                             ; preds = %zend_accel_schedule_restart_if_necessary.exit
-  %i.ak = tail call fastcc ptr @store_script_in_file_cache(ptr noundef %0)
+  %i.ak = tail call fastcc ptr @store_script_in_file_cache(ptr noundef nonnull %0)
   br label %.sink.split
 
 bb.m:                                             ; preds = %.critedge
@@ -1594,7 +1595,7 @@ zend_accel_schedule_restart_if_necessary.exit79:  ; preds = %bb.n, %bb.o
   br i1 %.not68, label %bb.ai, label %bb.p
 
 bb.p:                                             ; preds = %zend_accel_schedule_restart_if_necessary.exit79
-  %i.bd = tail call fastcc ptr @store_script_in_file_cache(ptr noundef %0)
+  %i.bd = tail call fastcc ptr @store_script_in_file_cache(ptr noundef nonnull %0)
   br label %.sink.split
 
 bb.q:                                             ; preds = %bb.m
@@ -1997,10 +1998,10 @@ declare void @zend_optimize_script(ptr noundef, i64 noundef, i64 noundef) local_
 declare void @zend_accel_finalize_delayed_early_binding_list(ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @store_script_in_file_cache(ptr noundef nonnull %0) unnamed_addr #0 {
+define internal fastcc ptr @store_script_in_file_cache(ptr noundef %0) unnamed_addr #0 {
 bb.a:
   tail call void @zend_shared_alloc_init_xlat_table() #28
-  %i.a = tail call i32 @zend_accel_script_persist_calc(ptr noundef nonnull %0, i32 noundef 0) #28
+  %i.a = tail call i32 @zend_accel_script_persist_calc(ptr noundef %0, i32 noundef 0) #28
   %i.b = add i32 %i.a, 64
   %i.c = zext i32 %i.b to i64
   %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 360), align 8, !tbaa !258 ; 5 uses
@@ -2045,7 +2046,7 @@ zend_arena_alloc.exit:                            ; preds = %bb.b, %bb.c
   %i.y = inttoptr i64 %i.x to ptr
   store ptr %i.y, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 392), align 8, !tbaa !223
   tail call void @zend_shared_alloc_clear_xlat_table() #28
-  %i.z = tail call ptr @zend_accel_script_persist(ptr noundef nonnull %0, i32 noundef 0) #28 ; 6 uses
+  %i.z = tail call ptr @zend_accel_script_persist(ptr noundef %0, i32 noundef 0) #28 ; 6 uses
   tail call void @zend_shared_alloc_destroy_xlat_table() #28
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !138 ; 4 uses
   %.not.i15 = icmp eq ptr %i.aa, null
@@ -2448,7 +2449,7 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t, %bb.s
   tail call void @zend_shared_alloc_lock() #28
-  tail call fastcc void @zend_accel_add_key(ptr noundef %.030, ptr noundef %i.ao)
+  tail call fastcc void @zend_accel_add_key(ptr noundef nonnull %.030, ptr noundef %i.ao)
   tail call void @zend_shared_alloc_unlock() #28
   %i.ay = load i8, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 54), align 2, !tbaa !57, !range !49, !noundef !50
   %i.az = trunc nuw i8 %i.ay to i1

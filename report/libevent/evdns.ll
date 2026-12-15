@@ -204,7 +204,7 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
   %.10.i = phi i32 [ %.5210.i, %.loopexit326.i ], [ %.5210416.i, %.preheader.i ], [ %.4209.i.ph, %.loopexit326.i.thread ], [ %.9.i, %bb.cb ] ; 2 uses
   %i.hs = icmp eq i32 %.10.i, -1
   %spec.store.select.i = select i1 %i.hs, i32 0, i32 %.10.i
-  call fastcc void @reply_handle(ptr noundef %.0.i.i, i16 noundef zeroext %rev.i260.i, i32 noundef %spec.store.select.i, ptr noundef nonnull %1), !inline_history !55
+  call fastcc void @reply_handle(ptr noundef nonnull %.0.i.i, i16 noundef zeroext %rev.i260.i, i32 noundef %spec.store.select.i, ptr noundef nonnull %1), !inline_history !55
   br label %reply_parse.exit
 
 .thread286.i.sink.split:                          ; preds = %bb.o, %bb.y, %select.unfold.i35, %bb.t, %bb.v, %bb.r, %bb.q, %bb.w
@@ -225,7 +225,7 @@ bb.cb:                                            ; preds = %bb.ca, %bb.bz
   br label %.thread312.i
 
 .thread312.i:                                     ; preds = %bb.aw, %bb.ax, %bb.bl, %bb.bm, %.thread312.i.loopexit65, %.thread312.i.loopexit, %.thread.i.thread53, %.thread286.i, %bb.bc, %bb.m, %bb.l
-  call fastcc void @reply_handle(ptr noundef %.0.i.i, i16 noundef zeroext %rev.i260.i, i32 noundef 0, ptr noundef null), !inline_history !55
+  call fastcc void @reply_handle(ptr noundef nonnull %.0.i.i, i16 noundef zeroext %rev.i260.i, i32 noundef 0, ptr noundef null), !inline_history !55
   br label %reply_parse.exit
 
 reply_parse.exit:                                 ; preds = %bb.k, %.critedge, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %request_find_from_trans_id.exit.i, %.loopexit.i, %.thread286.i, %.thread312.i
@@ -252,7 +252,7 @@ declare i32 @evutil_sockaddr_cmp(ptr noundef, ptr noundef, i32 noundef) local_un
 declare i32 @evutil_ascii_strcasecmp(ptr noundef, ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @reply_handle(ptr noundef nonnull %0, i16 noundef zeroext %1, i32 noundef %2, ptr nofree noundef readonly captures(address_is_null) %3) unnamed_addr #3 {
+define internal fastcc void @reply_handle(ptr noundef %0, i16 noundef zeroext %1, i32 noundef %2, ptr nofree noundef readonly captures(address_is_null) %3) unnamed_addr #3 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 3 uses
   %i.b = alloca [128 x i8], align 16              ; 3 uses
@@ -419,7 +419,7 @@ bb.p:                                             ; preds = %bb.i
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
   %i.bm = call ptr @evutil_format_sockaddr_port_(ptr noundef nonnull %i.bl, ptr noundef nonnull %i.c, i64 noundef 128) #19
   call void (i32, ptr, ...) @evdns_log_(i32 noundef 0, ptr noundef nonnull @.str.37, ptr noundef %i.bm)
-  call void @evdns_request_timeout_callback(i32 poison, i16 signext poison, ptr noundef nonnull %0)
+  call void @evdns_request_timeout_callback(i32 poison, i16 signext poison, ptr noundef %0)
   br label %search_try_next.exit
 
 .thread:                                          ; preds = %bb.g, %bb.h, %bb.c, %bb.e, %bb.i
@@ -822,11 +822,11 @@ reply_schedule_callback.exit:                     ; preds = %bb.ap, %bb.as
   %i.ij = srem i32 %i.ig, %i.ii
   %i.ik = zext nneg i32 %i.ij to i64
   %i.il = getelementptr inbounds nuw [8 x i8], ptr %i.id, i64 %i.ik
-  call fastcc void @request_finished(ptr noundef nonnull %0, ptr noundef %i.il, i32 noundef 1)
+  call fastcc void @request_finished(ptr noundef %0, ptr noundef %i.il, i32 noundef 1)
   br label %search_try_next.exit
 
 bb.at:                                            ; preds = %bb.b
-  tail call fastcc void @reply_schedule_callback(ptr noundef nonnull %0, i32 noundef %2, i32 noundef 0, ptr noundef nonnull %3)
+  tail call fastcc void @reply_schedule_callback(ptr noundef %0, i32 noundef %2, i32 noundef 0, ptr noundef nonnull %3)
   %i.im = getelementptr inbounds nuw i8, ptr %0, i64 216
   %i.in = load ptr, ptr %i.im, align 8
   %i.io = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses

@@ -205,8 +205,8 @@ bb.c:                                             ; preds = %bb.a
 define internal fastcc void @"_ZN8smallvec17SmallVec$LT$A$GT$6retain17h2d7411208ec18d6aE"(ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(136) %0, ptr noalias nofree noundef nonnull align 1 captures(none) dereferenceable(1) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %2) unnamed_addr #8 personality ptr @rust_eh_personality !guid !65928 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 4 uses
-  %i.c = load i64, ptr %i.b, align 8, !alias.scope !65929, !noundef !64 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 5 uses
+  %i.c = load i64, ptr %i.b, align 8, !alias.scope !65929, !noundef !64 ; 3 uses
   %i.d = icmp ugt i64 %i.c, 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.f = load i64, ptr %i.e, align 8, !alias.scope !65929 ; 2 uses
@@ -220,9 +220,13 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 328
   br label %bb.b
 
-._crit_edge:                                      ; preds = %bb.h, %bb.a
-  %i.i = phi i64 [ %i.c, %bb.a ], [ %i.af, %bb.h ]
-  %.sroa.0.0.lcssa = phi i64 [ 0, %bb.a ], [ %.sroa.0.1, %bb.h ]
+._crit_edge.loopexit:                             ; preds = %bb.h
+  %.pre = load i64, ptr %i.b, align 8, !alias.scope !65930
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %i.i = phi i64 [ %i.c, %bb.a ], [ %.pre, %._crit_edge.loopexit ]
+  %.sroa.0.0.lcssa = phi i64 [ 0, %bb.a ], [ %.sroa.0.1, %._crit_edge.loopexit ]
   %i.j = sub i64 %.sink10.i, %.sroa.0.0.lcssa     ; 2 uses
   %i.k = icmp ugt i64 %i.i, 8                     ; 2 uses
   %i.l = load ptr, ptr %0, align 8, !alias.scope !65930, !nonnull !64
@@ -246,24 +250,24 @@ bb.a:
   ret void
 
 bb.b:                                             ; preds = %.lr.ph, %bb.h
-  %.val.i = phi i64 [ %i.f, %.lr.ph ], [ %.val.i46, %bb.h ] ; 3 uses
-  %i.t = phi i64 [ %i.c, %.lr.ph ], [ %i.af, %bb.h ] ; 4 uses
+  %i.t = phi i64 [ %i.f, %.lr.ph ], [ %i.af, %bb.h ] ; 3 uses
   %.sroa.0.032 = phi i64 [ 0, %.lr.ph ], [ %.sroa.0.1, %bb.h ] ; 4 uses
   %.sroa.05.031 = phi i64 [ 0, %.lr.ph ], [ %i.v, %bb.h ] ; 7 uses
   %i.u = phi i8 [ %.promoted, %.lr.ph ], [ %i.ag, %bb.h ]
   %i.v = add nuw i64 %.sroa.05.031, 1             ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !65932)
-  %i.w = icmp ugt i64 %i.t, 8                     ; 3 uses
-  %i.x = select i1 %i.w, i64 %.val.i, i64 %i.t    ; 2 uses
+  %3 = load i64, ptr %i.b, align 8, !alias.scope !65933, !noundef !64 ; 2 uses
+  %i.w = icmp ugt i64 %3, 8                       ; 3 uses
+  %i.x = select i1 %i.w, i64 %i.t, i64 %3         ; 2 uses
   %i.y = icmp ult i64 %.sroa.05.031, %i.x
   br i1 %i.y, label %"_ZN83_$LT$smallvec..SmallVec$LT$A$GT$$u20$as$u20$core..ops..index..IndexMut$LT$I$GT$$GT$9index_mut17h5d24856af20fd26cE.exit", label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %.sroa.05.031, i64 noundef %i.x, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3268) #70, !noalias !65933
+  tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %.sroa.05.031, i64 noundef %i.x, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @3268) #70, !noalias !65934
   unreachable
 
 "_ZN83_$LT$smallvec..SmallVec$LT$A$GT$$u20$as$u20$core..ops..index..IndexMut$LT$I$GT$$GT$9index_mut17h5d24856af20fd26cE.exit": ; preds = %bb.b
-  %i.z = load ptr, ptr %0, align 8, !alias.scope !65934, !nonnull !64
+  %i.z = load ptr, ptr %0, align 8, !alias.scope !65933, !nonnull !64
   %.sink10.i.i13 = select i1 %i.w, ptr %i.z, ptr %0 ; 2 uses
   %i.aa = getelementptr inbounds nuw [16 x i8], ptr %.sink10.i.i13, i64 %.sroa.05.031 ; 3 uses
   %i.ab = trunc nuw i8 %i.u to i1
@@ -290,12 +294,11 @@ bb.g:                                             ; preds = %bb.d, %bb.e
   br i1 %.not, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.l, %bb.g, %bb.f
-  %.val.i46 = phi i64 [ %.val.i.pre, %bb.l ], [ %.val.i, %bb.g ], [ %.val.i, %bb.f ]
-  %i.af = phi i64 [ %.pre, %bb.l ], [ %i.t, %bb.g ], [ %i.t, %bb.f ] ; 2 uses
+  %i.af = phi i64 [ %.val.i.pre, %bb.l ], [ %i.t, %bb.g ], [ %i.t, %bb.f ]
   %i.ag = phi i8 [ %i.ae, %bb.l ], [ %i.ae, %bb.g ], [ 1, %bb.f ]
   %.sroa.0.1 = phi i64 [ %.sroa.0.032, %bb.l ], [ 0, %bb.g ], [ %i.ad, %bb.f ] ; 2 uses
   %exitcond.not = icmp eq i64 %i.v, %.sink10.i
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %bb.b
 
 bb.i:                                             ; preds = %bb.g
   %.val = load i64, ptr %i.e, align 8
@@ -320,7 +323,6 @@ bb.l:                                             ; preds = %bb.j
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.al, ptr noundef nonnull align 8 dereferenceable(16) %i.aa, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aa, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %.pre = load i64, ptr %i.b, align 8, !alias.scope !65934
   %.val.i.pre = load i64, ptr %i.e, align 8, !alias.scope !65932
   br label %bb.h
 
@@ -723,10 +725,10 @@ begin_hunk_1_@llvm.ctpop.i32
 !65921 = distinct !{!65921, !65920, !"_ZN8smallvec17SmallVec$LT$A$GT$10triple_mut17h933ade92699121d7E: argument 1"}
 !65922 = distinct !{!65922, i1 true, !"_ZN83_$LT$smallvec..SmallVec$LT$A$GT$$u20$as$u20$core..ops..index..IndexMut$LT$I$GT$$GT$9index_mut17h5d24856af20fd26cE"}
 !65923 = distinct !{!65923, !65922, !"_ZN83_$LT$smallvec..SmallVec$LT$A$GT$$u20$as$u20$core..ops..index..IndexMut$LT$I$GT$$GT$9index_mut17h5d24856af20fd26cE: argument 0"}
-!65924 = distinct !{!65924, i1 true, !"_ZN75_$LT$usize$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17h7a6ea3588f778cbfE"}
-!65925 = distinct !{!65925, !65924, !"_ZN75_$LT$usize$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17h7a6ea3588f778cbfE: argument 0"}
-!65926 = distinct !{!65926, i1 true, !"_ZN8smallvec17SmallVec$LT$A$GT$10triple_mut17h933ade92699121d7E"}
-!65927 = distinct !{!65927, !65926, !"_ZN8smallvec17SmallVec$LT$A$GT$10triple_mut17h933ade92699121d7E: argument 1"}
+!65924 = distinct !{!65924, i1 true, !"_ZN8smallvec17SmallVec$LT$A$GT$10triple_mut17h933ade92699121d7E"}
+!65925 = distinct !{!65925, !65924, !"_ZN8smallvec17SmallVec$LT$A$GT$10triple_mut17h933ade92699121d7E: argument 1"}
+!65926 = distinct !{!65926, i1 true, !"_ZN75_$LT$usize$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17h7a6ea3588f778cbfE"}
+!65927 = distinct !{!65927, !65926, !"_ZN75_$LT$usize$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17h7a6ea3588f778cbfE: argument 0"}
 !65928 = !{i64 -5595643822718440213}
 !65929 = !{!65917}
 !65930 = !{!65921, !65919}

@@ -204,7 +204,7 @@ bb.dd:                                            ; preds = %bb.dc
 
 bb.de:                                            ; preds = %bb.dd
   %i.nq = getelementptr inbounds nuw i8, ptr %i.nn, i64 1
-  %i.nr = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef %i.nq, ptr noundef %7)
+  %i.nr = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef nonnull %i.nq, ptr noundef %7)
   br label %bb.df
 
 bb.df:                                            ; preds = %bb.de, %bb.dd, %bb.dc
@@ -224,7 +224,7 @@ bb.dg:                                            ; preds = %bb.da
   br i1 %isdigit288, label %bb.dh, label %bb.di
 
 bb.dh:                                            ; preds = %bb.dg
-  %i.nw = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef %.11718121323, ptr noundef %7)
+  %i.nw = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef nonnull %.11718121323, ptr noundef %7)
   br label %bb.di
 
 bb.di:                                            ; preds = %bb.dh, %bb.dg
@@ -302,7 +302,7 @@ bb.dr:                                            ; preds = %bb.dq
 
 .sink.split:                                      ; preds = %bb.dp, %bb.dr
   %.1171812.lcssa1132.sink = phi ptr [ %.11718121323, %bb.dr ], [ %i.on, %bb.dp ]
-  %i.or = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef %.1171812.lcssa1132.sink, ptr noundef %7)
+  %i.or = call fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr noundef nonnull %.1171812.lcssa1132.sink, ptr noundef %7)
   br label %bb.ds
 
 bb.ds:                                            ; preds = %.sink.split, %bb.dq, %bb.dn, %bb.do
@@ -705,8 +705,11 @@ _ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_18ParseIntIiEEPKcS
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define internal fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr nofree noundef nonnull readonly captures(address, ret: address, provenance) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #4 !guid !102 {
-bb.a:
+define internal fastcc noundef ptr @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_115ParseSubSecondsEPKcPNSt6chrono8durationIlSt5ratioILl1ELl1000000000000000EEEE(ptr nofree noundef readonly captures(address, ret: address, provenance) %0, ptr nofree noundef nonnull writeonly captures(none) %1) unnamed_addr #4 !guid !102 {
+  %.not = icmp eq ptr %0, null
+  br i1 %.not, label %._crit_edge.thread, label %bb.a
+
+bb.a:                                             ; preds = %2
   %i.a = load i8, ptr %0, align 1, !tbaa !36
   %i.b = sext i8 %i.a to i32
   %memchr37 = tail call ptr @memchr(ptr noundef nonnull dereferenceable(1) @_ZN4absl12lts_2024011613time_internal4cctz6detail12_GLOBAL__N_17kDigitsE, i32 %i.b, i64 11) ; 2 uses
@@ -760,9 +763,9 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   store i64 %i.r, ptr %1, align 8, !tbaa !52
   br label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge, %._crit_edge.thread53
-  %.321 = phi ptr [ %.018.lcssa.ph59, %._crit_edge.thread53 ], [ null, %._crit_edge ], [ null, %bb.a ]
-  ret ptr %.321
+._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge.thread53, %._crit_edge, %2
+  %.4 = phi ptr [ null, %2 ], [ %.018.lcssa.ph59, %._crit_edge.thread53 ], [ null, %._crit_edge ], [ null, %bb.a ]
+  ret ptr %.4
 }
 
 ; Function Attrs: mustprogress uwtable

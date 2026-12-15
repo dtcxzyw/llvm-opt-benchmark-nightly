@@ -204,16 +204,18 @@ bb.a:
   %i.x = icmp eq ptr %i.b, %i.w
   %or.cond51 = select i1 %or.cond48, i1 true, i1 %i.x
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %2 = load ptr, ptr %i.y, align 8
-  %3 = icmp eq ptr %i.b, %2
-  %or.cond54 = select i1 %or.cond51, i1 true, i1 %3
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 160
-  %i.z = load ptr, ptr %4, align 8
+  %i.z = load ptr, ptr %i.y, align 8
   %i.aa = icmp eq ptr %i.b, %i.z
-  %or.cond57 = select i1 %or.cond54, i1 true, i1 %i.aa
-  br i1 %or.cond57, label %bb.d, label %bb.b
+  %or.cond57 = select i1 %or.cond51, i1 true, i1 %i.aa
+  br i1 %or.cond57, label %bb.d, label %2
 
-bb.b:                                             ; preds = %bb.a
+2:                                                ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 160
+  %4 = load ptr, ptr %3, align 8, !tbaa !26
+  %5 = icmp eq ptr %i.b, %4
+  br i1 %5, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %2
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !26
   %i.ad = icmp eq ptr %i.b, %i.ac
@@ -225,9 +227,9 @@ bb.c:                                             ; preds = %bb.b
   %i.ag = icmp eq ptr %i.b, %i.af
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
-  %5 = phi i1 [ true, %bb.b ], [ true, %bb.a ], [ %i.ag, %bb.c ]
-  ret i1 %5
+bb.d:                                             ; preds = %bb.c, %bb.b, %2, %bb.a
+  %6 = phi i1 [ true, %bb.b ], [ true, %2 ], [ %i.ag, %bb.c ], [ true, %bb.a ]
+  ret i1 %6
 }
 
 ; Function Attrs: mustprogress uwtable

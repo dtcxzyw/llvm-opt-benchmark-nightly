@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %sigpipe_restore.exi
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %cpool_get_first.exit56
   %.065 = phi ptr [ %i.bm, %cpool_get_first.exit56 ], [ %i.aj, %.lr.ph.preheader ] ; 2 uses
-  call fastcc void @cpool_remove_conn(ptr noundef %0, ptr noundef nonnull %.065)
+  call fastcc void @cpool_remove_conn(ptr noundef nonnull %0, ptr noundef nonnull %.065)
   %i.bg = load ptr, ptr %i.d, align 8, !tbaa !19
   call fastcc void @cpool_discard_conn(ptr noundef nonnull %0, ptr noundef %i.bg, ptr noundef nonnull %.065, i1 noundef zeroext false)
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
@@ -281,7 +281,7 @@ declare void @Curl_trc_multi(ptr noundef, ptr noundef, ...) local_unnamed_addr #
 declare i32 @Curl_share_lock(ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @cpool_remove_conn(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #0 {
+define internal fastcc void @cpool_remove_conn(ptr noundef %0, ptr noundef %1) unnamed_addr #0 {
 bb.a:
   %i.a = tail call ptr @Curl_node_llist(ptr noundef %1) #7 ; 2 uses
   %.not = icmp eq ptr %i.a, null
@@ -292,7 +292,7 @@ bb.b:                                             ; preds = %bb.a
   %.val = load ptr, ptr %i.b, align 8, !tbaa !98  ; 2 uses
   %i.c = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.val) #8
   %i.d = add i64 %i.c, 1
-  %i.e = tail call ptr @Curl_hash_pick(ptr noundef nonnull %0, ptr noundef nonnull %.val, i64 noundef %i.d) #7 ; 4 uses
+  %i.e = tail call ptr @Curl_hash_pick(ptr noundef %0, ptr noundef nonnull %.val, i64 noundef %i.d) #7 ; 4 uses
   %i.f = icmp eq ptr %i.a, %i.e
   br i1 %i.f, label %bb.c, label %bb.f
 
@@ -303,8 +303,10 @@ bb.c:                                             ; preds = %bb.b
   %i.i = and i32 %i.h, -8388609
   store i32 %i.i, ptr %i.g, align 8
   %i.j = tail call i64 @Curl_llist_count(ptr noundef nonnull %i.e) #7
-  %.not16.a = icmp eq i64 %i.j, 0
-  br i1 %.not16.a, label %bb.d, label %bb.e
+  %.not16 = icmp ne i64 %i.j, 0
+  %.not16.a = icmp eq ptr %0, null
+  %or.cond = or i1 %.not16.a, %.not16
+  br i1 %or.cond, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 40
@@ -707,7 +709,7 @@ bb.ah:                                            ; preds = %bb.ag
 
 bb.ai:                                            ; preds = %bb.ag
   %i.ce = tail call ptr @Curl_pgrs_now(ptr noundef nonnull %0) #7
-  %i.cf = tail call fastcc ptr @cpool_get_oldest_idle(ptr noundef %.0.i.ph, ptr noundef %i.ce) ; 3 uses
+  %i.cf = tail call fastcc ptr @cpool_get_oldest_idle(ptr noundef nonnull %.0.i.ph, ptr noundef %i.ce) ; 3 uses
   %.not128 = icmp eq ptr %i.cf, null
   br i1 %.not128, label %._crit_edge.loopexit, label %bb.aj
 
@@ -885,7 +887,7 @@ bb.n:                                             ; preds = %bb.m, %bb.i
   br i1 %.not56, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  tail call fastcc void @cpool_remove_conn(ptr noundef %.0.i.ph, ptr noundef nonnull %1)
+  tail call fastcc void @cpool_remove_conn(ptr noundef nonnull %.0.i.ph, ptr noundef nonnull %1)
   %.pre70 = load i32, ptr %i.aa, align 8
   br label %bb.p
 
@@ -989,11 +991,11 @@ cpool_get_instance.exit:                          ; preds = %bb.g, %bb.a, %bb.aa
 declare i64 @Curl_cshutdn_count(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @cpool_get_oldest_idle(ptr noundef nonnull %0, ptr noundef %1) unnamed_addr #0 {
+define internal fastcc ptr @cpool_get_oldest_idle(ptr noundef %0, ptr noundef %1) unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.Curl_hash_iterator, align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
-  call void @Curl_hash_start_iterate(ptr noundef nonnull %0, ptr noundef nonnull %2) #7
+  call void @Curl_hash_start_iterate(ptr noundef %0, ptr noundef nonnull %2) #7
   %i.a = call ptr @Curl_hash_next_element(ptr noundef nonnull %2) #7 ; 2 uses
   %.not32 = icmp eq ptr %i.a, null
   br i1 %.not32, label %._crit_edge38, label %.lr.ph37
@@ -1354,7 +1356,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 
 bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r
   %i.av = tail call ptr @Curl_pgrs_now(ptr noundef nonnull %0) #7
-  %i.aw = tail call fastcc ptr @cpool_get_oldest_idle(ptr noundef %.0.i.ph, ptr noundef %i.av) ; 3 uses
+  %i.aw = tail call fastcc ptr @cpool_get_oldest_idle(ptr noundef nonnull %.0.i.ph, ptr noundef %i.av) ; 3 uses
   %i.ax = icmp ne ptr %i.aw, %1                   ; 2 uses
   %.not66 = icmp eq ptr %i.aw, null
   br i1 %.not66, label %bb.x, label %bb.w
@@ -1749,7 +1751,7 @@ bb.j:                                             ; preds = %bb.i
   %i.r = tail call i32 @Curl_share_lock(ptr noundef nonnull %0, i32 noundef 5, i32 noundef 2) #7 ; 0 uses
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 104 ; 4 uses
   %i.t = load i8, ptr %i.s, align 8
   %i.u = or i8 %i.t, 1
@@ -1864,7 +1866,7 @@ bb.j:                                             ; preds = %bb.i
   %i.r = tail call i32 @Curl_share_lock(ptr noundef nonnull %0, i32 noundef 5, i32 noundef 2) #7 ; 0 uses
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 104 ; 4 uses
   %i.t = load i8, ptr %i.s, align 8
   %i.u = or i8 %i.t, 1
@@ -1902,7 +1904,7 @@ cpool_find_conn.exit:                             ; preds = %.lr.ph.i, %bb.l
   br i1 %i.ae, label %cpool_foreach.exit, label %bb.l, !llvm.loop !1
 
 cpool_foreach.exit:                               ; preds = %.critedge.loopexit.i, %cpool_find_conn.exit, %bb.k
-  %.sroa.4.2 = phi ptr [ null, %bb.k ], [ %i.aa, %cpool_find_conn.exit ], [ null, %.critedge.loopexit.i ] ; 3 uses
+  %.sroa.4.2 = phi ptr [ %i.aa, %cpool_find_conn.exit ], [ null, %bb.k ], [ null, %.critedge.loopexit.i ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
   %i.af = load i8, ptr %i.s, align 8
   %i.ag = and i8 %i.af, -2
@@ -1986,7 +1988,7 @@ bb.j:                                             ; preds = %bb.i
   %i.r = tail call i32 @Curl_share_lock(ptr noundef nonnull %0, i32 noundef 5, i32 noundef 2) #7 ; 0 uses
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 104 ; 4 uses
   %i.t = load i8, ptr %i.s, align 8
   %i.u = or i8 %i.t, 1
@@ -2200,7 +2202,7 @@ bb.j:                                             ; preds = %bb.i
   %i.r = tail call i32 @Curl_share_lock(ptr noundef nonnull %0, i32 noundef 5, i32 noundef 2) #7 ; 0 uses
   br label %bb.k
 
-bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
   %i.s = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 104 ; 4 uses
   %i.t = load i8, ptr %i.s, align 8
   %i.u = or i8 %i.t, 1

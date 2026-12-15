@@ -204,12 +204,13 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   %i.i = load float, ptr %i.h, align 8            ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 92
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %1 = load <4 x float>, ptr %i.k, align 4        ; 4 uses
-  %i.m = load float, ptr %i.l, align 8
-  %i.n = load <2 x float>, ptr %i.f, align 8      ; 3 uses
-  %2 = load float, ptr %i.g, align 4
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 108 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %1 = load <2 x float>, ptr %i.k, align 4        ; 3 uses
+  %2 = load <2 x float>, ptr %i.f, align 8        ; 3 uses
+  %i.m = load float, ptr %i.g, align 4
+  %i.n = load <2 x float>, ptr %i.l, align 8      ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.p = load i32, ptr %0, align 8, !tbaa !83
   %i.q = mul nsw i32 %i.p, %i.d
   %i.r = icmp sgt i32 %i.q, 0
@@ -218,18 +219,16 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   br i1 %i.r, label %.lr.ph, label %._crit_edge.1
 
 .lr.ph:                                           ; preds = %.preheader326
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %4 = load <2 x float>, ptr %i.s, align 8        ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 108
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !86
   %i.v = load ptr, ptr %i.j, align 8, !tbaa !87
-  %i.w = load float, ptr %i.o, align 4, !tbaa !92
-  %i.x = load float, ptr %3, align 8, !tbaa !92
-  %5 = shufflevector <2 x float> %i.n, <2 x float> %4, <2 x i32> <i32 0, i32 2>
-  %6 = shufflevector <4 x float> %1, <4 x float> poison, <2 x i32> <i32 0, i32 poison>
-  %i.y = insertelement <2 x float> %4, float %i.i, i64 0
-  %i.z = shufflevector <2 x float> %6, <2 x float> %i.n, <2 x i32> <i32 3, i32 0>
+  %i.w = load float, ptr %3, align 8, !tbaa !92
+  %i.x = load float, ptr %i.s, align 4, !tbaa !92
+  %4 = load float, ptr %i.o, align 8, !tbaa !92
+  %5 = shufflevector <2 x float> %2, <2 x float> %i.n, <2 x i32> <i32 0, i32 2>
+  %i.y = insertelement <2 x float> %i.n, float %i.i, i64 0
+  %i.z = shufflevector <2 x float> %1, <2 x float> %2, <2 x i32> <i32 3, i32 0>
   br label %bb.b
 
 .lr.ph341:                                        ; preds = %._crit_edge.1
@@ -252,10 +251,12 @@ define void @_ZN4AAHD12evaluate_ahdEv(ptr nofree noundef nonnull readonly align 
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !86
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !87
-  %7 = load <4 x float>, ptr %i.o, align 4        ; 2 uses
-  %8 = shufflevector <4 x float> %1, <4 x float> %7, <2 x i32> <i32 0, i32 4>
-  %9 = shufflevector <4 x float> %1, <4 x float> %7, <2 x i32> <i32 2, i32 5>
-  %10 = shufflevector <4 x float> %1, <4 x float> poison, <2 x i32> <i32 1, i32 3>
+  %6 = load <2 x float>, ptr %3, align 8, !tbaa !92 ; 2 uses
+  %7 = load float, ptr %i.o, align 8, !tbaa !92
+  %8 = shufflevector <2 x float> %1, <2 x float> %6, <2 x i32> <i32 0, i32 3>
+  %9 = shufflevector <2 x float> %i.n, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %10 = shufflevector <2 x float> %6, <2 x float> %1, <2 x i32> <i32 3, i32 0>
+  %11 = insertelement <2 x float> %9, float %7, i64 1
   br label %bb.a
 
 bb.a:                                             ; preds = %bb.a, %.lr.ph.1
@@ -284,10 +285,10 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph.1
   %i.bi = insertelement <2 x float> %i.bh, float %i.aw, i64 1
   %i.bj = fptoui <2 x float> %i.bi to <2 x i16>
   %i.bk = uitofp <2 x i16> %i.bj to <2 x float>   ; 4 uses
-  %foldExtExtBinop = fmul reassoc nsz arcp contract afn <2 x float> %i.n, %i.bk
+  %foldExtExtBinop = fmul reassoc nsz arcp contract afn <2 x float> %2, %i.bk
   %i.bl = extractelement <2 x float> %foldExtExtBinop, i64 0
   %i.bm = extractelement <2 x float> %i.bk, i64 1
-  %i.bn = fmul reassoc nsz arcp contract afn float %2, %i.bm
+  %i.bn = fmul reassoc nsz arcp contract afn float %i.m, %i.bm
   %i.bo = fadd reassoc nsz arcp contract afn float %i.bn, %i.bl
   %i.bp = fadd reassoc nsz arcp contract afn float %i.bo, %i.be
   %i.bq = fptosi float %i.bp to i32
@@ -298,7 +299,7 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph.1
   %i.bu = fadd reassoc nsz arcp contract afn <2 x float> %i.bt, %i.bs
   %i.bv = insertelement <2 x float> poison, float %i.bd, i64 0
   %i.bw = shufflevector <2 x float> %i.bv, <2 x float> poison, <2 x i32> zeroinitializer
-  %i.bx = fmul reassoc nsz arcp contract afn <2 x float> %9, %i.bw
+  %i.bx = fmul reassoc nsz arcp contract afn <2 x float> %11, %i.bw
   %i.by = fadd reassoc nsz arcp contract afn <2 x float> %i.bu, %i.bx
   %i.bz = fptosi <2 x float> %i.by to <2 x i32>
   store <2 x i32> %i.bz, ptr %i.bg, align 4, !tbaa !96
@@ -353,11 +354,11 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.dn = fptosi <2 x float> %i.dm to <2 x i32>
   store <2 x i32> %i.dn, ptr %i.da, align 4, !tbaa !96
   %i.do = extractelement <2 x float> %i.de, i64 0
-  %i.dp = fmul reassoc nsz arcp contract afn float %i.m, %i.do
+  %i.dp = fmul reassoc nsz arcp contract afn float %i.w, %i.do
   %i.dq = extractelement <2 x float> %i.de, i64 1
-  %i.dr = fmul reassoc nsz arcp contract afn float %i.w, %i.dq
+  %i.dr = fmul reassoc nsz arcp contract afn float %i.x, %i.dq
   %i.ds = fadd reassoc nsz arcp contract afn float %i.dr, %i.dp
-  %i.dt = fmul reassoc nsz arcp contract afn float %i.x, %i.cz
+  %i.dt = fmul reassoc nsz arcp contract afn float %4, %i.cz
   %i.du = fadd reassoc nsz arcp contract afn float %i.ds, %i.dt
   %i.dv = fptosi float %i.du to i32
   %i.dw = getelementptr inbounds nuw i8, ptr %i.da, i64 8

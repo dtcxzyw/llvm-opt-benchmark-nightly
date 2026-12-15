@@ -205,20 +205,14 @@ _ZNK2c415basic_substringIcE5trimrENS0_IKcEE.exit.i: ; preds = %.loopexit25.i.i.i
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
   %.promoted.i = load i64, ptr %i.l, align 8, !tbaa !269, !alias.scope !883 ; 2 uses
   %i.m = icmp ult i64 %.promoted.i, %i.b
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
-  br i1 %i.m, label %.lr.ph.i, label %.preheader.i.._crit_edge.i_crit_edge
-
-.preheader.i.._crit_edge.i_crit_edge:             ; preds = %.preheader.i
-  %.pre = load i64, ptr %4, align 8, !tbaa !270, !alias.scope !883
-  br label %._crit_edge.i
+  br i1 %i.m, label %.lr.ph.i, label %._crit_edge.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.promoted = load i64, ptr %4, align 8
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 16
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.f, %.lr.ph.i
-  %5 = phi i64 [ %.promoted, %.lr.ph.i ], [ %6, %bb.f ] ; 4 uses
   %i.o = phi i64 [ %.promoted.i, %.lr.ph.i ], [ %i.y, %bb.f ] ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.o
   %i.q = load i8, ptr %i.p, align 1, !tbaa !85, !noalias !883
@@ -226,20 +220,21 @@ bb.b:                                             ; preds = %bb.f, %.lr.ph.i
   br i1 %i.r, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = load i64, ptr %i.n, align 8, !tbaa !233, !alias.scope !883
-  %i.t = icmp ult i64 %5, %i.s
+  %i.s = load i64, ptr %i.n, align 8, !tbaa !270, !alias.scope !883 ; 3 uses
+  %5 = load i64, ptr %4, align 8, !tbaa !233, !alias.scope !883
+  %i.t = icmp ult i64 %i.s, %5
   br i1 %i.t, label %bb.d, label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
 
 bb.d:                                             ; preds = %bb.c
-  %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 %5
+  %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.s
   store i8 10, ptr %i.u, align 1, !tbaa !85, !noalias !883
   br label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
 
 _ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i: ; preds = %bb.d, %bb.c
   %i.v = add nuw i64 %i.o, 1                      ; 2 uses
   store i64 %i.v, ptr %i.l, align 8, !tbaa !269, !alias.scope !883
-  %i.w = add i64 %5, 1                            ; 2 uses
-  store i64 %i.w, ptr %4, align 8, !tbaa !270, !alias.scope !883
+  %i.w = add i64 %i.s, 1
+  store i64 %i.w, ptr %i.n, align 8, !tbaa !270, !alias.scope !883
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.b
@@ -248,14 +243,13 @@ bb.e:                                             ; preds = %bb.b
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
-  %6 = phi i64 [ %5, %bb.e ], [ %i.w, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i ] ; 2 uses
   %i.y = phi i64 [ %i.x, %bb.e ], [ %i.v, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i ] ; 2 uses
   %i.z = icmp ult i64 %i.y, %i.b
   br i1 %i.z, label %bb.b, label %._crit_edge.i, !llvm.loop !34
 
-._crit_edge.i:                                    ; preds = %bb.f, %.preheader.i.._crit_edge.i_crit_edge
-  %7 = phi i64 [ %.pre, %.preheader.i.._crit_edge.i_crit_edge ], [ %6, %bb.f ]
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 32
+._crit_edge.i:                                    ; preds = %bb.f, %.preheader.i
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %7 = load i64, ptr %6, align 8, !tbaa !270, !alias.scope !883
   %.not11.i = icmp eq i64 %7, 0
   br i1 %.not11.i, label %bb.g, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit
 
@@ -270,7 +264,7 @@ bb.h:                                             ; preds = %bb.g
   br label %_ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i
 
 _ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i: ; preds = %bb.h, %bb.g
-  store i64 1, ptr %8, align 8, !tbaa !270, !alias.scope !883
+  store i64 1, ptr %6, align 8, !tbaa !270, !alias.scope !883
   br label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit
 
 _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit: ; preds = %_ZNK2c415basic_substringIcE5trimrENS0_IKcEE.exit.i, %._crit_edge.i, %_ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i
@@ -673,20 +667,14 @@ _ZNK2c415basic_substringIcE5trimrENS0_IKcEE.exit.i: ; preds = %.loopexit25.i.i.i
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
   %.promoted.i = load i64, ptr %i.l, align 8, !tbaa !269, !alias.scope !899 ; 2 uses
   %i.m = icmp ult i64 %.promoted.i, %i.b
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
-  br i1 %i.m, label %.lr.ph.i, label %.preheader.i.._crit_edge.i_crit_edge
-
-.preheader.i.._crit_edge.i_crit_edge:             ; preds = %.preheader.i
-  %.pre = load i64, ptr %4, align 8, !tbaa !270, !alias.scope !899
-  br label %._crit_edge.i
+  br i1 %i.m, label %.lr.ph.i, label %._crit_edge.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.promoted = load i64, ptr %4, align 8
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 16
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.f, %.lr.ph.i
-  %5 = phi i64 [ %.promoted, %.lr.ph.i ], [ %6, %bb.f ] ; 4 uses
   %i.o = phi i64 [ %.promoted.i, %.lr.ph.i ], [ %i.y, %bb.f ] ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.o
   %i.q = load i8, ptr %i.p, align 1, !tbaa !85, !noalias !899
@@ -694,20 +682,21 @@ bb.b:                                             ; preds = %bb.f, %.lr.ph.i
   br i1 %i.r, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = load i64, ptr %i.n, align 8, !tbaa !233, !alias.scope !899
-  %i.t = icmp ult i64 %5, %i.s
+  %i.s = load i64, ptr %i.n, align 8, !tbaa !270, !alias.scope !899 ; 3 uses
+  %5 = load i64, ptr %4, align 8, !tbaa !233, !alias.scope !899
+  %i.t = icmp ult i64 %i.s, %5
   br i1 %i.t, label %bb.d, label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
 
 bb.d:                                             ; preds = %bb.c
-  %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 %5
+  %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.s
   store i8 10, ptr %i.u, align 1, !tbaa !85, !noalias !899
   br label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
 
 _ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i: ; preds = %bb.d, %bb.c
   %i.v = add nuw i64 %i.o, 1                      ; 2 uses
   store i64 %i.v, ptr %i.l, align 8, !tbaa !269, !alias.scope !899
-  %i.w = add i64 %5, 1                            ; 2 uses
-  store i64 %i.w, ptr %4, align 8, !tbaa !270, !alias.scope !899
+  %i.w = add i64 %i.s, 1
+  store i64 %i.w, ptr %i.n, align 8, !tbaa !270, !alias.scope !899
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.b
@@ -716,14 +705,13 @@ bb.e:                                             ; preds = %bb.b
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i
-  %6 = phi i64 [ %5, %bb.e ], [ %i.w, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i ] ; 2 uses
   %i.y = phi i64 [ %i.x, %bb.e ], [ %i.v, %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit.i ] ; 2 uses
   %i.z = icmp ult i64 %i.y, %i.b
   br i1 %i.z, label %bb.b, label %._crit_edge.i, !llvm.loop !34
 
-._crit_edge.i:                                    ; preds = %bb.f, %.preheader.i.._crit_edge.i_crit_edge
-  %7 = phi i64 [ %.pre, %.preheader.i.._crit_edge.i_crit_edge ], [ %6, %bb.f ]
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 32
+._crit_edge.i:                                    ; preds = %bb.f, %.preheader.i
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %7 = load i64, ptr %6, align 8, !tbaa !270, !alias.scope !899
   %.not11.i = icmp eq i64 %7, 0
   br i1 %.not11.i, label %bb.g, label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit
 
@@ -738,7 +726,7 @@ bb.h:                                             ; preds = %bb.g
   br label %_ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i
 
 _ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i: ; preds = %bb.h, %bb.g
-  store i64 1, ptr %8, align 8, !tbaa !270, !alias.scope !899
+  store i64 1, ptr %6, align 8, !tbaa !270, !alias.scope !899
   br label %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit
 
 _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE22_handle_all_whitespaceINS0_34FilterProcessorInplaceEndExtendingEEEmRT_NS0_12BlockChomp_eE.exit: ; preds = %_ZNK2c415basic_substringIcE5trimrENS0_IKcEE.exit.i, %._crit_edge.i, %_ZN2c43yml34FilterProcessorInplaceEndExtending3setEc.exit.i
@@ -1141,10 +1129,9 @@ bb.d:                                             ; preds = %._crit_edge44, %_ZN
 .lr.ph:                                           ; preds = %bb.d
   %i.r = load ptr, ptr %1, align 8, !tbaa !99     ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 5 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.u = load i64, ptr %i.t, align 8              ; 2 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %5 = load ptr, ptr %i.v, align 8                ; 3 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %i.u = load i64, ptr %i.t, align 8              ; 3 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 8
   br label %bb.e
 
@@ -1173,6 +1160,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ad, label %bb.g, label %_ZN2c43yml21FilterProcessorSrcDst4copyEv.exit30
 
 bb.g:                                             ; preds = %bb.f
+  %5 = load ptr, ptr %i.v, align 8, !tbaa !267
   %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 %i.ac
   store i8 10, ptr %i.ae, align 1, !tbaa !85
   br label %_ZN2c43yml21FilterProcessorSrcDst4copyEv.exit30
@@ -1250,7 +1238,8 @@ bb.k:                                             ; preds = %_ZNK2c415basic_subs
   br i1 %.not.i, label %_ZN2c43yml21FilterProcessorSrcDst4copyEm.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.au = getelementptr inbounds nuw i8, ptr %5, i64 %i.af
+  %6 = load ptr, ptr %i.v, align 8, !tbaa !267
+  %i.au = getelementptr inbounds nuw i8, ptr %6, i64 %i.af
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.au, ptr nonnull align 1 %i.ao, i64 %.0710.i, i1 false)
   br label %_ZN2c43yml21FilterProcessorSrcDst4copyEm.exit
 
@@ -1265,12 +1254,12 @@ bb.m:                                             ; preds = %bb.e
 
 bb.n:                                             ; preds = %bb.e
   %i.ax = load i64, ptr %i.s, align 8, !tbaa !266 ; 3 uses
-  %6 = load i64, ptr %i.t, align 8, !tbaa !272
-  %i.ay = icmp ult i64 %i.ax, %6
+  %i.ay = icmp ult i64 %i.ax, %i.u
   br i1 %i.ay, label %bb.o, label %_ZN2c43yml21FilterProcessorSrcDst4copyEv.exit
 
 bb.o:                                             ; preds = %bb.n
-  %i.az = getelementptr inbounds nuw i8, ptr %5, i64 %i.ax
+  %7 = load ptr, ptr %i.v, align 8, !tbaa !267
+  %i.az = getelementptr inbounds nuw i8, ptr %7, i64 %i.ax
   store i8 %i.ab, ptr %i.az, align 1, !tbaa !85
   br label %_ZN2c43yml21FilterProcessorSrcDst4copyEv.exit
 
@@ -1673,8 +1662,7 @@ bb.f:                                             ; preds = %._crit_edge48, %_ZN
 .lr.ph:                                           ; preds = %bb.f
   %i.m = load ptr, ptr %1, align 8, !tbaa !139    ; 6 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 5 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %5 = load i64, ptr %i.o, align 8                ; 3 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
   br label %bb.g
 
@@ -1694,6 +1682,7 @@ bb.g:                                             ; preds = %.lr.ph, %.critedge
 
 bb.h:                                             ; preds = %bb.g
   %i.v = load i64, ptr %i.n, align 8, !tbaa !270  ; 3 uses
+  %5 = load i64, ptr %i.o, align 8, !tbaa !233    ; 2 uses
   %i.w = icmp ult i64 %i.v, %5
   br i1 %i.w, label %bb.i, label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit
 
@@ -1800,7 +1789,8 @@ bb.q:                                             ; preds = %bb.g
 
 bb.r:                                             ; preds = %bb.g
   %i.aq = load i64, ptr %i.n, align 8, !tbaa !270 ; 3 uses
-  %i.ar = icmp ult i64 %i.aq, %5
+  %6 = load i64, ptr %i.o, align 8, !tbaa !233
+  %i.ar = icmp ult i64 %i.aq, %6
   br i1 %i.ar, label %bb.s, label %_ZN2c43yml34FilterProcessorInplaceEndExtending4copyEv.exit36
 
 bb.s:                                             ; preds = %bb.r

@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %bb.ao
   %.42..42..42..sroa_idx691 = getelementptr inbounds nuw i8, ptr %i.c, i64 42
   store i32 -1, ptr %.42..42..42..sroa_idx691, align 2
   %.val489 = load i64, ptr %i.ih, align 8
-  %i.ii = call fastcc noundef i32 @_ZN12duckdb_minizL42mz_zip_writer_update_zip64_extension_blockEPNS_12mz_zip_arrayEPNS_14mz_zip_archiveEPKhjPmS6_S6_Pj(ptr noundef %4, ptr noundef %0, ptr noundef %i.if, i32 noundef %i.an, i64 %i.ci, i64 %.val489, i64 %i.eu)
+  %i.ii = call fastcc noundef i32 @_ZN12duckdb_minizL42mz_zip_writer_update_zip64_extension_blockEPNS_12mz_zip_arrayEPNS_14mz_zip_archiveEPKhjPmS6_S6_Pj(ptr noundef %4, ptr noundef %0, ptr noundef nonnull %i.if, i32 noundef %i.an, i64 %i.ci, i64 %.val489, i64 %i.eu)
   %.not358 = icmp eq i32 %i.ii, 0
   br i1 %.not358, label %bb.aq, label %bb.ar
 
@@ -608,7 +608,7 @@ _ZN12duckdb_minizL16mz_zip_set_errorEPNS_14mz_zip_archiveENS_12mz_zip_errorE.exi
 }
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc noundef range(i32 0, 2) i32 @_ZN12duckdb_minizL42mz_zip_writer_update_zip64_extension_blockEPNS_12mz_zip_arrayEPNS_14mz_zip_archiveEPKhjPmS6_S6_Pj(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef nonnull captures(none) %1, ptr nofree noundef nonnull readonly captures(none) %2, i32 noundef range(i32 0, 65536) %3, i64 %.0.val, i64 %.0.val1, i64 %.0.val3) unnamed_addr #9 !guid !477 {
+define internal fastcc noundef range(i32 0, 2) i32 @_ZN12duckdb_minizL42mz_zip_writer_update_zip64_extension_blockEPNS_12mz_zip_arrayEPNS_14mz_zip_archiveEPKhjPmS6_S6_Pj(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef nonnull captures(none) %1, ptr nofree noundef readonly captures(address_is_null) %2, i32 noundef range(i32 0, 65536) %3, i64 %.0.val, i64 %.0.val1, i64 %.0.val3) unnamed_addr #9 !guid !477 {
 bb.a:
   %i.a = alloca [64 x i8], align 16               ; 7 uses
   %i.b = add nuw nsw i32 %3, 64
@@ -654,8 +654,10 @@ bb.c:                                             ; preds = %_ZN12duckdb_minizL2
   %i.u = mul nuw nsw i64 %i.t, 28
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.pre, ptr nonnull align 16 %i.a, i64 %i.u, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %.not88 = icmp eq i32 %3, 0
-  br i1 %.not88, label %.thread34, label %.preheader
+  %4 = icmp ne ptr %2, null
+  %5 = icmp ne i32 %3, 0
+  %or.cond7 = and i1 %4, %5
+  br i1 %or.cond7, label %.preheader, label %.thread34
 
 .preheader:                                       ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 56

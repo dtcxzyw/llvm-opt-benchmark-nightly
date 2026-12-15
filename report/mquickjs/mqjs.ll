@@ -202,7 +202,7 @@ bb.bh:                                            ; preds = %.lr.ph470
 
 bb.bi:                                            ; preds = %._crit_edge
   %i.dy = or i32 %.0149.lcssa584, 2
-  %i.dz = tail call fastcc i32 @eval_buf(ptr noundef %i.dn, ptr noundef %.0168.lcssa582, i32 noundef 0, i32 noundef %i.dy) #28
+  %i.dz = tail call fastcc i32 @eval_buf(ptr noundef %i.dn, ptr noundef nonnull %.0168.lcssa582, i32 noundef 0, i32 noundef %i.dy) #28
   %.not222 = icmp eq i32 %i.dz, 0
   br i1 %.not222, label %bb.bl, label %.loopexit
 
@@ -238,7 +238,7 @@ bb.bl:                                            ; preds = %bb.bk, %bb.bi
 
 .lr.ph.i:                                         ; preds = %.thread266, %.lr.ph.i
   %i.eh = phi ptr [ %i.ej, %.lr.ph.i ], [ %i.eg, %.thread266 ]
-  %i.ei = tail call fastcc i32 @eval_buf(ptr noundef %i.dn, ptr noundef %i.eh, i32 noundef 1, i32 noundef 0) #28 ; 0 uses
+  %i.ei = tail call fastcc i32 @eval_buf(ptr noundef %i.dn, ptr noundef nonnull %i.eh, i32 noundef 1, i32 noundef 0) #28 ; 0 uses
   tail call fastcc void @run_timers(ptr noundef %i.dn) #28
   %i.ej = tail call ptr @readline_tty(ptr noundef nonnull @readline_state, ptr noundef nonnull @.str.31, i32 noundef 0) #21 ; 2 uses
   %.not.i230 = icmp eq ptr %i.ej, null
@@ -415,7 +415,7 @@ bb.m:                                             ; preds = %bb.k, %bb.l
 }
 
 ; Function Attrs: nounwind optsize uwtable
-define internal fastcc range(i32 0, 2) i32 @eval_buf(ptr noundef %0, ptr noundef nonnull %1, i32 noundef range(i32 0, 2) %2, i32 noundef range(i32 0, 8) %3) unnamed_addr #0 {
+define internal fastcc range(i32 0, 2) i32 @eval_buf(ptr noundef %0, ptr noundef %1, i32 noundef range(i32 0, 2) %2, i32 noundef range(i32 0, 8) %3) unnamed_addr #0 {
 bb.a:
   %.not = icmp eq i32 %2, 0                       ; 2 uses
   %i.a = or i32 %3, 3

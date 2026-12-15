@@ -204,21 +204,27 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !26937)
   %i.t = load i64, ptr %0, align 8, !range !104, !noalias !26937, !noundef !75
   %.not.i = icmp eq i64 %i.t, -1
-  %.sink2.i.sroa.gep.a = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
+  %.sink2.i.sroa.gep = getelementptr inbounds nuw i8, ptr %i.l, i64 8 ; 2 uses
+  %.sink2.i.sroa.gep.a = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   br i1 %.not.i, label %bb.b, label %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a
 
 _RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a: ; preds = %bb.a
-  %.sink2.i.sroa.gep35 = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.v = load i64, ptr %i.u, align 8, !noalias !26937, !noundef !75 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.x = load i64, ptr %i.w, align 8, !noalias !26938, !noundef !75
   %.not.i.i = icmp eq i64 %i.x, 0
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %3 = load i64, ptr %2, align 8
-  %.sink9.i.i = select i1 %.not.i.i, i64 0, i64 %3
-  %4 = sub i64 %.sink9.i.i, %i.v
-  store i64 %i.v, ptr %.sink2.i.sroa.gep.a, align 8, !alias.scope !26937
+  br i1 %.not.i.i, label %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i, label %2
+
+2:                                                ; preds = %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %4 = load i64, ptr %3, align 8, !noalias !26938, !noundef !75
+  br label %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i
+
+_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i: ; preds = %2, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a
+  %.sink9.i.i = phi i64 [ %4, %2 ], [ 0, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a ]
+  %5 = sub i64 %.sink9.i.i, %i.v
+  store i64 %i.v, ptr %.sink2.i.sroa.gep, align 8, !alias.scope !26937
   br label %_RNvMsg_NtNtCsoTR8nlGN3X_18ty_python_semantic5types5tupleINtB5_5TupleNtNtNtB7_13set_theoretic7builder12UnionBuilderE3lenB9_.exit
 
 bb.b:                                             ; preds = %bb.a
@@ -226,10 +232,10 @@ bb.b:                                             ; preds = %bb.a
   %i.z = load i64, ptr %i.y, align 8, !noalias !26937, !noundef !75
   br label %_RNvMsg_NtNtCsoTR8nlGN3X_18ty_python_semantic5types5tupleINtB5_5TupleNtNtNtB7_13set_theoretic7builder12UnionBuilderE3lenB9_.exit
 
-_RNvMsg_NtNtCsoTR8nlGN3X_18ty_python_semantic5types5tupleINtB5_5TupleNtNtNtB7_13set_theoretic7builder12UnionBuilderE3lenB9_.exit: ; preds = %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a, %bb.b
-  %.sink2.i.sroa.phi = phi ptr [ %.sink2.i.sroa.gep.a, %bb.b ], [ %.sink2.i.sroa.gep35, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a ]
-  %.sink.i = phi i64 [ %i.z, %bb.b ], [ %4, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a ]
-  %storemerge.i = phi i64 [ 0, %bb.b ], [ 1, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i.a ]
+_RNvMsg_NtNtCsoTR8nlGN3X_18ty_python_semantic5types5tupleINtB5_5TupleNtNtNtB7_13set_theoretic7builder12UnionBuilderE3lenB9_.exit: ; preds = %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i, %bb.b
+  %.sink2.i.sroa.phi = phi ptr [ %.sink2.i.sroa.gep, %bb.b ], [ %.sink2.i.sroa.gep.a, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i ]
+  %.sink.i = phi i64 [ %i.z, %bb.b ], [ %5, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i ]
+  %storemerge.i = phi i64 [ 0, %bb.b ], [ 1, %_RNvMsd_Csheqz6YZvxwl_8smallvecINtB5_8SmallVecANtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderj0_E6tripleBQ_.exit.i ]
   store i64 %.sink.i, ptr %.sink2.i.sroa.phi, align 8, !alias.scope !26937
   store i64 %storemerge.i, ptr %i.l, align 8, !alias.scope !26937
   call void @_RNvMsh_NtNtCsoTR8nlGN3X_18ty_python_semantic5types5tupleINtB5_5TupleNtB7_4TypeNtB5_15VariableSegmentE6resize(ptr noalias noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.m, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %1, ptr noundef nonnull %i.p, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.r, ptr noundef nonnull align 4 %i.s, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(24) %i.l)

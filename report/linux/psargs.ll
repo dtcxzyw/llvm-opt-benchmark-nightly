@@ -204,7 +204,7 @@ bb.ak:                                            ; preds = %bb.aj, %bb.ah
   br i1 %.not142, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %.loopexit
-  tail call fastcc void @acpi_ps_free_field_list(ptr noundef %.0112169) #4, !srcloc !19
+  tail call fastcc void @acpi_ps_free_field_list(ptr noundef nonnull %.0112169) #4, !srcloc !19
   br label %bb.am
 
 bb.am:                                            ; preds = %.loopexit, %bb.al
@@ -453,12 +453,13 @@ declare dso_local void @acpi_ut_trace_ptr(i32 noundef, ptr noundef, ptr noundef,
 declare dso_local ptr @acpi_ut_get_argument_type_name(i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define internal fastcc void @acpi_ps_free_field_list(ptr noundef nonnull %0) unnamed_addr #0 align 16 prefalign(16) {
+define internal fastcc void @acpi_ps_free_field_list(ptr noundef %0) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  br label %bb.b
+  %.not10 = icmp eq ptr %0, null
+  br i1 %.not10, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.d
-  %.010 = phi ptr [ %0, %bb.a ], [ %i.b, %bb.d ]  ; 3 uses
+  %.010 = phi ptr [ %i.b, %bb.d ], [ %0, %bb.a ]  ; 3 uses
   %i.a = getelementptr i8, ptr %.010, i64 24
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.c = tail call ptr @acpi_ps_get_arg(ptr noundef nonnull %.010, i32 noundef 0) #3 ; 2 uses
@@ -474,7 +475,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.e, label %bb.b, !llvm.loop !20
 
-bb.e:                                             ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.a
   ret void
 }
 

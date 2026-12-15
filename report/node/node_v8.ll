@@ -204,25 +204,34 @@ _ZNK2v85Value13QuickIsStringEv.exit:              ; preds = %_ZNK2v820FunctionCa
   %i.s = inttoptr i64 %i.r to ptr
   %i.t = load i16, ptr %i.s, align 2
   %i.u = icmp ult i16 %i.t, 128
-  br i1 %i.u, label %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit, label %_ZNK2v85Value13QuickIsStringEv.exit.thread, !prof !287
+  br i1 %i.u, label %2, label %_ZNK2v85Value13QuickIsStringEv.exit.thread, !prof !287
 
 _ZNK2v85Value13QuickIsStringEv.exit.thread:       ; preds = %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit4, %_ZNK2v85Value13QuickIsStringEv.exit
   tail call void @_ZN4node6AssertERKNS_13AssertionInfoE(ptr noundef nonnull align 8 dereferenceable(24) @_ZZN4node8v8_utils18SetFlagsFromStringERKN2v820FunctionCallbackInfoINS1_5ValueEEEE20error_and_abort_args) #25
   tail call void @abort() #26
   unreachable
 
-_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit: ; preds = %_ZNK2v85Value13QuickIsStringEv.exit
+2:                                                ; preds = %_ZNK2v85Value13QuickIsStringEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
-  %2 = load ptr, ptr %0, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %4 = load ptr, ptr %3, align 8                  ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %6 = load ptr, ptr %5, align 8
-  %7 = ptrtoint ptr %4 to i64
+  %3 = load ptr, ptr %0, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %5 = load ptr, ptr %4, align 8                  ; 2 uses
+  br i1 %.not.i3, label %10, label %6
+
+6:                                                ; preds = %2
+  %7 = ptrtoint ptr %5 to i64
   %8 = add i64 %7, 648
   %9 = inttoptr i64 %8 to ptr
-  %.sroa.05.0 = select i1 %.not.i3, ptr %6, ptr %9
-  call void @_ZN4node9Utf8ValueC1EPN2v87IsolateENS1_5LocalINS1_5ValueEEE(ptr noundef nonnull align 8 dereferenceable(1048) %1, ptr noundef %4, ptr %.sroa.05.0) #25
+  br label %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit
+
+10:                                               ; preds = %2
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %12 = load ptr, ptr %11, align 8
+  br label %_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit
+
+_ZNK2v820FunctionCallbackInfoINS_5ValueEEixEi.exit: ; preds = %6, %10
+  %.sroa.05.0 = phi ptr [ %12, %10 ], [ %9, %6 ]
+  call void @_ZN4node9Utf8ValueC1EPN2v87IsolateENS1_5LocalINS1_5ValueEEE(ptr noundef nonnull align 8 dereferenceable(1048) %1, ptr noundef %5, ptr %.sroa.05.0) #25
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.w = load ptr, ptr %i.v, align 8
   %i.x = load i64, ptr %1, align 8

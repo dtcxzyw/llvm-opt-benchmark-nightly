@@ -202,7 +202,7 @@ bb.ca:                                            ; preds = %bb.by
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   %.val84.i = load i32, ptr %i.p, align 4, !tbaa !33
   %.val85.val.i = load i32, ptr %i.r, align 4, !tbaa !37
-  call fastcc void @hwloc_calc_append_iodev(i32 %.val84.i, i32 %.val85.val.i, ptr %i.ai, ptr noundef %.0.i.i.i.i.i)
+  call fastcc void @hwloc_calc_append_iodev(i32 %.val84.i, i32 %.val85.val.i, ptr %i.ai, ptr noundef nonnull %.0.i.i.i.i.i)
   br label %hwloc_calc_process_location.exit.thread131
 
 .loopexit.i:                                      ; preds = %bb.bz, %hwloc_get_next_pcidev.exit.i.i.i, %bb.bt, %bb.br, %bb.bq
@@ -267,7 +267,7 @@ bb.ci:                                            ; preds = %hwloc_get_next_osde
 bb.cj:                                            ; preds = %bb.ci
   %.val81.i = load i32, ptr %i.p, align 4, !tbaa !33
   %.val82.val.i = load i32, ptr %i.r, align 4, !tbaa !37
-  tail call fastcc void @hwloc_calc_append_iodev(i32 %.val81.i, i32 %.val82.val.i, ptr %i.ai, ptr noundef %.0.i.i.i)
+  tail call fastcc void @hwloc_calc_append_iodev(i32 %.val81.i, i32 %.val82.val.i, ptr %i.ai, ptr noundef nonnull %.0.i.i.i)
   br label %hwloc_calc_process_location.exit.thread131
 
 hwloc_get_next_osdev.exit.thread.i:               ; preds = %hwloc_get_next_osdev.exit.i, %bb.cg, %bb.cd
@@ -304,7 +304,7 @@ bb.cn:                                            ; preds = %bb.cp, %.lr.ph.i
 bb.co:                                            ; preds = %bb.cn
   %.val.i = load i32, ptr %i.p, align 4, !tbaa !33
   %.val79.val.i = load i32, ptr %i.r, align 4, !tbaa !37
-  tail call fastcc void @hwloc_calc_append_iodev(i32 %.val.i, i32 %.val79.val.i, ptr %i.ai, ptr noundef %.120.i)
+  tail call fastcc void @hwloc_calc_append_iodev(i32 %.val.i, i32 %.val79.val.i, ptr %i.ai, ptr noundef nonnull %.120.i)
   br label %hwloc_calc_process_location.exit.thread131
 
 bb.cp:                                            ; preds = %bb.cn
@@ -707,11 +707,12 @@ bb.r:                                             ; preds = %bb.o, %bb.p, %bb.l,
 }
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal fastcc void @hwloc_calc_append_iodev(i32 %.20.val, i32 %.0.val.4.val, ptr %.8.val, ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #14 {
+define internal fastcc void @hwloc_calc_append_iodev(i32 %.20.val, i32 %.0.val.4.val, ptr %.8.val, ptr nofree noundef readonly captures(address_is_null) %0) unnamed_addr #14 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  br label %.lr.ph.i
+  %.not16.i = icmp eq ptr %0, null
+  br i1 %.not16.i, label %hwloc_calc_process_location_set_cb.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a, %bb.b
   %.017.i = phi ptr [ %i.f, %bb.b ], [ %0, %bb.a ] ; 3 uses
@@ -755,7 +756,7 @@ hwloc_calc_append_set.exit.i:                     ; preds = %bb.c, %.critedge.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   br label %hwloc_calc_process_location_set_cb.exit
 
-hwloc_calc_process_location_set_cb.exit:          ; preds = %bb.b, %hwloc_calc_append_set.exit.i
+hwloc_calc_process_location_set_cb.exit:          ; preds = %bb.b, %bb.a, %hwloc_calc_append_set.exit.i
   ret void
 }
 

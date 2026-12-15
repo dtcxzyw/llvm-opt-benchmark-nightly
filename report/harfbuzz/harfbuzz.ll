@@ -205,7 +205,7 @@ _ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.thread: ; preds = %bb.a, %bb.b, %_ZL
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define nonnull ptr @hb_blob_create_sub_blob(ptr noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
+define noundef ptr @hb_blob_create_sub_blob(ptr noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp ne i32 %2, 0
   %i.b = icmp ne ptr %0, null
@@ -608,7 +608,7 @@ _ZNK2OT3SVG13accelerator_t24get_document_glyph_rangeEjPjS2_.exit: ; preds = %_ZN
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define noundef nonnull ptr @hb_ot_color_glyph_reference_svg(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+define noundef ptr @hb_ot_color_glyph_reference_svg(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 424 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 104
@@ -1011,7 +1011,7 @@ _ZNK2OT4meta13accelerator_t11get_entriesEjPjP16hb_ot_meta_tag_t.exit: ; preds = 
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define noundef nonnull ptr @hb_ot_meta_reference_entry(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+define noundef ptr @hb_ot_meta_reference_entry(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 104
@@ -1414,7 +1414,7 @@ _ZNK2OT3SVG13accelerator_t24reference_blob_for_glyphEj.exit: ; preds = %bb.d, %b
   %i.ak = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   %i.al = load i32, ptr %i.ak, align 1, !tbaa !276
   %i.am = tail call noundef i32 @llvm.bswap.i32(i32 %i.al)
-  %i.an = tail call noundef ptr @hb_blob_create_sub_blob(ptr noundef %i.a, i32 noundef %i.aj, i32 noundef %i.am) ; 10 uses
+  %i.an = tail call noundef ptr @hb_blob_create_sub_blob(ptr noundef %i.a, i32 noundef %i.aj, i32 noundef %i.am) ; 11 uses
   %i.ao = icmp eq ptr %i.an, @_hb_NullPool
   br i1 %i.ao, label %hb_blob_destroy.exit, label %bb.e
 
@@ -1433,14 +1433,18 @@ bb.f:                                             ; preds = %bb.e
 
 _ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit: ; preds = %bb.e, %bb.f
   %i.av = phi ptr [ %i.au, %bb.f ], [ null, %bb.e ]
-  %i.aw = tail call noundef i32 %i.aq(ptr noundef nonnull align 8 dereferenceable(176) %3, ptr noundef %4, ptr noundef nonnull %i.an, i32 noundef 0, i32 noundef 0, i32 noundef 1937139488, float noundef 0.000000e+00, ptr noundef null, ptr noundef %i.av) #59, !inline_history !128
-  %i.ax = icmp ne i32 %i.aw, 0                    ; 3 uses
-  %5 = load atomic i32, ptr %i.an monotonic, align 4 ; 0 uses
-  %6 = load atomic i32, ptr %i.an monotonic, align 4
-  %.not.i7.i.i.i.a = icmp eq i32 %6, 0
-  br i1 %.not.i7.i.i.i.a, label %hb_blob_destroy.exit, label %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i, !prof !265
+  %i.aw = tail call noundef i32 %i.aq(ptr noundef nonnull align 8 dereferenceable(176) %3, ptr noundef %4, ptr noundef %i.an, i32 noundef 0, i32 noundef 0, i32 noundef 1937139488, float noundef 0.000000e+00, ptr noundef null, ptr noundef %i.av) #59, !inline_history !128
+  %i.ax = icmp ne i32 %i.aw, 0                    ; 4 uses
+  %.not.i7.i.i.i.a = icmp eq ptr %i.an, null
+  br i1 %.not.i7.i.i.i.a, label %hb_blob_destroy.exit, label %5
 
-_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i: ; preds = %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit
+5:                                                ; preds = %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit
+  %6 = load atomic i32, ptr %i.an monotonic, align 4 ; 0 uses
+  %7 = load atomic i32, ptr %i.an monotonic, align 4
+  %.not.i7.i.i.i = icmp eq i32 %7, 0
+  br i1 %.not.i7.i.i.i, label %hb_blob_destroy.exit, label %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i, !prof !265
+
+_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i: ; preds = %5
   %i.ay = atomicrmw add ptr %i.an, i32 -1 acq_rel, align 4
   %.not6.i.i.i = icmp eq i32 %i.ay, 1
   br i1 %.not6.i.i.i, label %bb.g, label %hb_blob_destroy.exit
@@ -1476,8 +1480,8 @@ _ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.i:    ; preds = %bb.i, %_ZL14hb_obje
   tail call void @free(ptr noundef nonnull %i.an) #59
   br label %hb_blob_destroy.exit
 
-hb_blob_destroy.exit:                             ; preds = %_ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.i, %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i, %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit, %_ZNK2OT3SVG13accelerator_t24reference_blob_for_glyphEj.exit, %bb.a
-  %.1 = phi i1 [ false, %bb.a ], [ false, %_ZNK2OT3SVG13accelerator_t24reference_blob_for_glyphEj.exit ], [ %i.ax, %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit ], [ %i.ax, %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i ], [ %i.ax, %_ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.i ]
+hb_blob_destroy.exit:                             ; preds = %_ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.i, %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i, %5, %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit, %_ZNK2OT3SVG13accelerator_t24reference_blob_for_glyphEj.exit, %bb.a
+  %.1 = phi i1 [ false, %bb.a ], [ false, %_ZNK2OT3SVG13accelerator_t24reference_blob_for_glyphEj.exit ], [ %i.ax, %_ZN16hb_paint_funcs_t5imageEPvP9hb_blob_tjjjfP18hb_glyph_extents_t.exit ], [ %i.ax, %5 ], [ %i.ax, %_ZL24hb_object_should_destroyI9hb_blob_tEbPT_.exit.i.i ], [ %i.ax, %_ZL17hb_object_destroyI9hb_blob_tEbPT_.exit.i ]
   ret i1 %.1
 }
 

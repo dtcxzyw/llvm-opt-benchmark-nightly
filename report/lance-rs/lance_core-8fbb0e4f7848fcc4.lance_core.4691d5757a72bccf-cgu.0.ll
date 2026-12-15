@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.d, %bb.c
 .lr.ph:                                           ; preds = %bb.f, %bb.e
   %.sroa.0.1.i.i.i.i.i.i.i6 = phi i64 [ %i.p, %bb.e ], [ %i.f, %bb.f ] ; 2 uses
   %i.t = getelementptr inbounds nuw [24 x i8], ptr %.val.i.i.i.i.i, i64 %.sroa.0.1.i.i.i.i.i.i.i6
-  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef align 8 dereferenceable(24) %i.t) #69
+  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.t) #69
           to label %bb.e unwind label %bb.g, !noalias !2768
 
 bb.g:                                             ; preds = %.lr.ph
@@ -608,7 +608,7 @@ bb.k:                                             ; preds = %bb.i, %bb.h
 .lr.ph:                                           ; preds = %bb.k, %bb.j
   %.sroa.0.1.i.i12 = phi i64 [ %i.an, %bb.j ], [ %i.ad, %bb.k ] ; 2 uses
   %i.ar = getelementptr inbounds nuw [24 x i8], ptr %i.ab, i64 %.sroa.0.1.i.i12
-  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef align 8 dereferenceable(24) %i.ar) #69
+  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ar) #69
           to label %bb.j unwind label %bb.l, !noalias !3481
 
 bb.l:                                             ; preds = %.lr.ph
@@ -1011,7 +1011,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs40k4W9msRzi
 }
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 !guid !6603 {
+define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef align 8 dereferenceable(24) %0) unnamed_addr #0 !guid !6603 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !noundef !55  ; 2 uses
   %i.b = icmp eq ptr %i.a, null
@@ -1414,7 +1414,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs7XvMS87LGBC_11quick_cache7rw_lock
 bb.ak:                                            ; preds = %bb.ab
   %i.en = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef align 8 dereferenceable(24) %i.b) #69
+  invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs7XvMS87LGBC_11quick_cache16sync_placeholder6WaiterECs63DIHKhvmTb_10lance_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b) #69
           to label %bb.ac unwind label %bb.al
 
 bb.al:                                            ; preds = %bb.ap, %bb.an, %bb.ad, %bb.i, %bb.ak

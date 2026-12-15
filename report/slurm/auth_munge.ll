@@ -90,7 +90,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not8, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.n = tail call fastcc i32 @_decode_cred(ptr noundef %i.m, ptr noundef %i.i, i1 noundef zeroext true)
+  %i.n = tail call fastcc i32 @_decode_cred(ptr noundef nonnull %i.m, ptr noundef %i.i, i1 noundef zeroext true)
   %.not9 = icmp eq i32 %i.n, 0
   br i1 %.not9, label %bb.g, label %bb.i
 
@@ -335,17 +335,21 @@ bb.v:                                             ; preds = %bb.u, %bb.j, %bb.g,
 declare i32 @slurm_error(ptr noundef, ...) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @_decode_cred(ptr noundef nonnull %0, ptr noundef %1, i1 noundef zeroext %2) unnamed_addr #0 {
+define internal fastcc range(i32 -1, 1) i32 @_decode_cred(ptr noundef %0, ptr noundef %1, i1 noundef zeroext %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [256 x i8], align 16              ; 4 uses
   %i.b = alloca i64, align 8                      ; 4 uses
   %i.c = alloca i64, align 8                      ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %4 = load i8, ptr %3, align 8, !range !8, !noundef !9
-  %5 = trunc nuw i8 %4 to i1
-  br i1 %5, label %bb.ad, label %bb.b
+  %3 = icmp eq ptr %0, null
+  br i1 %3, label %bb.ad, label %4
 
-bb.b:                                             ; preds = %bb.a
+4:                                                ; preds = %bb.a
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %6 = load i8, ptr %5, align 8, !range !8, !noundef !9
+  %7 = trunc nuw i8 %6 to i1
+  br i1 %7, label %bb.ad, label %bb.b
+
+bb.b:                                             ; preds = %4
   %i.d = tail call ptr @munge_ctx_create() #14    ; 16 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.c, label %bb.d
@@ -520,7 +524,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.bc, label %.loopexit, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  store i8 1, ptr %3, align 8
+  store i8 1, ptr %5, align 8
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.ab, %bb.aa, %bb.ac, %bb.w
@@ -528,8 +532,8 @@ bb.ac:                                            ; preds = %bb.ab
   call void @munge_ctx_destroy(ptr noundef nonnull %i.d) #14
   br label %bb.ad
 
-bb.ad:                                            ; preds = %bb.a, %.loopexit, %bb.f, %bb.c
-  %.033 = phi i32 [ %not..not43, %.loopexit ], [ -1, %bb.f ], [ -1, %bb.c ], [ 0, %bb.a ]
+bb.ad:                                            ; preds = %4, %bb.a, %.loopexit, %bb.f, %bb.c
+  %.033 = phi i32 [ %not..not43, %.loopexit ], [ -1, %bb.a ], [ -1, %bb.c ], [ -1, %bb.f ], [ 0, %4 ]
   ret i32 %.033
 }
 
@@ -646,7 +650,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.f = tail call ptr @slurm_auth_opts_to_socket(ptr noundef %1) #14 ; 2 uses
   store ptr %i.f, ptr %i.a, align 8
-  %i.g = tail call fastcc i32 @_decode_cred(ptr noundef %0, ptr noundef %i.f, i1 noundef zeroext false)
+  %i.g = tail call fastcc i32 @_decode_cred(ptr noundef nonnull %0, ptr noundef %i.f, i1 noundef zeroext false)
   call void @slurm_xfree(ptr noundef nonnull %i.a) #14
   br label %bb.e
 

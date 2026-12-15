@@ -205,25 +205,21 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.j = load ptr, ptr %i.i, align 16
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %8 = load <1 x float>, ptr %7, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.m = load <2 x float>, ptr %i.k, align 16     ; 2 uses
   %i.n = load <2 x float>, ptr %i.l, align 16     ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %10 = load <1 x float>, ptr %9, align 8
-  %11 = sext i32 %1 to i64                        ; 6 uses
-  %wide.trip.count136 = sext i32 %2 to i64        ; 4 uses
   br i1 %i.f, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader
 
 _ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader: ; preds = %.lr.ph
-  %i.o = sub nsw i64 %wide.trip.count136, %11
+  %7 = sext i32 %1 to i64                         ; 5 uses
+  %wide.trip.count = sext i32 %2 to i64           ; 3 uses
+  %i.o = sub nsw i64 %wide.trip.count, %7
   %xtraiter = and i64 %i.o, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol.loopexit, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol
 
 _ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol:     ; preds = %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader
-  %i.p = getelementptr inbounds [64 x i8], ptr %i.h, i64 %11 ; 4 uses
+  %i.p = getelementptr inbounds [64 x i8], ptr %i.h, i64 %7 ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %.sroa.0.0.copyload.i.prol = load <2 x float>, ptr %i.q, align 16, !tbaa !48
   %.sroa.3.0..sroa_idx.i.prol = getelementptr inbounds nuw i8, ptr %i.p, i64 24
@@ -237,26 +233,32 @@ _ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol:     ; preds = %_ZNK14b3QuantizedBv
   %i.u = fmul float %i.r, 5.000000e-01
   %i.v = fadd <2 x float> %i.t, zeroinitializer   ; 2 uses
   %i.w = fadd float %i.u, 0.000000e+00            ; 2 uses
-  %indvars.iv.next.prol = add nsw i64 %11, 1
+  %indvars.iv.next.prol = add nsw i64 %7, 1
   br label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol.loopexit
 
 _ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol.loopexit: ; preds = %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader
   %.lcssa164.unr = phi <2 x float> [ poison, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %i.v, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
   %.lcssa163.unr = phi float [ poison, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %i.w, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
-  %indvars.iv.unr = phi i64 [ %11, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %indvars.iv.next.prol, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
+  %indvars.iv.unr = phi i64 [ %7, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %indvars.iv.next.prol, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
   %.unr = phi float [ 0.000000e+00, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %i.w, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
   %.unr165 = phi <2 x float> [ zeroinitializer, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.preheader ], [ %i.v, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol ]
-  %i.x = add nsw i64 %wide.trip.count136, -1
-  %i.y = icmp eq i64 %i.x, %11
+  %i.x = add nsw i64 %wide.trip.count, -1
+  %i.y = icmp eq i64 %i.x, %7
   br i1 %i.y, label %._crit_edge, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit
 
 _ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader: ; preds = %.lr.ph
-  %i.z = shufflevector <1 x float> %8, <1 x float> poison, <2 x i32> zeroinitializer
-  %i.aa = shufflevector <1 x float> %10, <1 x float> poison, <2 x i32> zeroinitializer
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %9 = load <1 x float>, ptr %8, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %11 = load <1 x float>, ptr %10, align 8
+  %12 = sext i32 %1 to i64
+  %wide.trip.count136 = sext i32 %2 to i64
+  %i.z = shufflevector <1 x float> %9, <1 x float> poison, <2 x i32> zeroinitializer
+  %i.aa = shufflevector <1 x float> %11, <1 x float> poison, <2 x i32> zeroinitializer
   br label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us
 
-_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us:       ; preds = %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us
-  %indvars.iv133 = phi i64 [ %indvars.iv.next134, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us ], [ %11, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader ] ; 2 uses
+_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us:       ; preds = %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader
+  %indvars.iv133 = phi i64 [ %indvars.iv.next134, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us ], [ %12, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader ] ; 2 uses
   %i.ab = phi float [ %i.bb, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us ], [ 0.000000e+00, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader ]
   %i.ac = phi <2 x float> [ %i.ba, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us ], [ zeroinitializer, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us.preheader ]
   %i.ad = getelementptr inbounds [16 x i8], ptr %i.j, i64 %indvars.iv133 ; 4 uses
@@ -322,7 +324,7 @@ _ZNK14b3QuantizedBvh10getAabbMinEi.exit:          ; preds = %_ZNK14b3QuantizedBv
   %i.bt = fadd <2 x float> %i.bk, %i.br           ; 2 uses
   %i.bu = fadd float %i.bs, %i.bl                 ; 2 uses
   %indvars.iv.next.1 = add nsw i64 %indvars.iv, 2 ; 2 uses
-  %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, %wide.trip.count136
+  %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, %wide.trip.count
   br i1 %exitcond.not.1, label %._crit_edge, label %_ZNK14b3QuantizedBvh10getAabbMinEi.exit, !llvm.loop !77
 
 ._crit_edge:                                      ; preds = %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.prol.loopexit, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit, %_ZNK14b3QuantizedBvh10getAabbMinEi.exit.us, %bb.a

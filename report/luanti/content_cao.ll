@@ -204,22 +204,24 @@ bb.c:                                             ; preds = %bb.b
   %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 116
   %i.aj = load i8, ptr %i.ai, align 4, !range !46
   %i.ak = trunc nuw i8 %i.aj to i1
-  %or.cond18.i.i.i.i = select i1 %or.cond15.not19.i.i.i.i, i1 true, i1 %i.ak
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 88
-  %6 = load float, ptr %5, align 4
-  %7 = fcmp nsz une float %6, 0.000000e+00
-  %or.cond25.not.i.i.i.i = select i1 %or.cond18.i.i.i.i, i1 true, i1 %7
-  br i1 %or.cond25.not.i.i.i.i, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i, label %bb.d
+  %or.cond25.not.i.i.i.i = select i1 %or.cond15.not19.i.i.i.i, i1 true, i1 %i.ak
+  br i1 %or.cond25.not.i.i.i.i, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i, label %5
 
-bb.d:                                             ; preds = %bb.c
+5:                                                ; preds = %bb.c
+  %6 = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 88
+  %7 = load float, ptr %6, align 4, !tbaa !1005
+  %8 = fcmp nsz oeq float %7, 0.000000e+00
+  br i1 %8, label %bb.d, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i
+
+bb.d:                                             ; preds = %5
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 92
-  %i.am = load float, ptr %i.al, align 4, !tbaa !1005
+  %i.am = load float, ptr %i.al, align 4, !tbaa !1006
   %i.an = fcmp nsz oeq float %i.am, 0.000000e+00
   br i1 %i.an, label %bb.e, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i
 
 bb.e:                                             ; preds = %bb.d
   %i.ao = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 96
-  %i.ap = load float, ptr %i.ao, align 4, !tbaa !1006
+  %i.ap = load float, ptr %i.ao, align 4, !tbaa !1007
   %i.aq = fcmp nsz oeq float %i.ap, 0.000000e+00
   br i1 %i.aq, label %_ZNK4core10quaternioneqERKS0_.exit.i.i.i.i, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i
 
@@ -231,7 +233,7 @@ _ZNK4core10quaternioneqERKS0_.exit.i.i.i.i:       ; preds = %bb.e
 
 bb.f:                                             ; preds = %_ZNK4core10quaternioneqERKS0_.exit.i.i.i.i
   %i.au = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 148
-  %i.av = load i8, ptr %i.au, align 4, !tbaa !1007, !range !46, !noundef !47
+  %i.av = load i8, ptr %i.au, align 4, !tbaa !1008, !range !46, !noundef !47
   %i.aw = trunc nuw i8 %i.av to i1
   br i1 %i.aw, label %_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i, label %bb.g
 
@@ -338,7 +340,7 @@ _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE12BoneO
   store i64 %i.cg, ptr %i.e, align 8, !tbaa !676
   br label %bb.u, !llvm.loop !1001
 
-_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i: ; preds = %_ZNK12BoneOverride10isIdentityEv.exit.i.i.i, %bb.h, %bb.g, %bb.f, %_ZNK4core10quaternioneqERKS0_.exit.i.i.i.i, %bb.e, %bb.d, %bb.c, %bb.b
+_ZNK12BoneOverride10isIdentityEv.exit.thread.i.i.i: ; preds = %_ZNK12BoneOverride10isIdentityEv.exit.i.i.i, %bb.h, %bb.g, %bb.f, %_ZNK4core10quaternioneqERKS0_.exit.i.i.i.i, %bb.e, %bb.d, %5, %bb.c, %bb.b
   %i.ch = load ptr, ptr %i.f, align 8, !tbaa !289
   %i.ci = load ptr, ptr %i.g, align 8, !tbaa !135
   %i.cj = call noundef ptr @_ZN5scene21AnimatedMeshSceneNode12getJointNodeEPKc(ptr noundef nonnull align 8 dereferenceable(432) %i.ch, ptr noundef %i.ci) ; 13 uses
@@ -355,7 +357,7 @@ bb.s:                                             ; preds = %_ZNK12BoneOverride1
   %.sroa.224.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cn, i64 8
   %.sroa.224.0.copyload.i.i.i = load float, ptr %.sroa.224.0..sroa_idx.i.i.i, align 4, !tbaa !48
   %i.co = load float, ptr %i.i, align 4, !tbaa !674
-  %i.cp = load float, ptr %i.l, align 4, !tbaa !1008 ; 2 uses
+  %i.cp = load float, ptr %i.l, align 4, !tbaa !1009 ; 2 uses
   %i.cq = fdiv nsz float %i.co, %i.cp             ; 2 uses
   %i.cr = fcmp nsz ogt float %i.cq, 1.000000e+00
   %i.cs = fcmp nsz oeq float %i.cp, 0.000000e+00
@@ -373,7 +375,7 @@ bb.s:                                             ; preds = %_ZNK12BoneOverride1
   %i.dd = fmul nsz double %i.cv, %i.dc
   %i.de = call nsz double @llvm.fmuladd.f64(double %i.cz, double %i.cw, double %i.dd)
   %i.df = fptrunc nsz double %i.de to float
-  %i.dg = load i8, ptr %i.w, align 8, !tbaa !1009, !range !46, !noundef !47
+  %i.dg = load i8, ptr %i.w, align 8, !tbaa !1010, !range !46, !noundef !47
   %i.dh = trunc nuw i8 %i.dg to i1                ; 2 uses
   %.sroa.7.0.i.i.i.i = select nsz i1 %i.dh, float 0.000000e+00, float %.sroa.224.0.copyload.i.i.i
   %.sroa.0.0.i.i.i.i = select nsz i1 %i.dh, <2 x float> zeroinitializer, <2 x float> %.sroa.023.0.copyload.i.i.i
@@ -424,7 +426,7 @@ bb.s:                                             ; preds = %_ZNK12BoneOverride1
   %.sroa.24.0.copyload.i.i.i = load float, ptr %.sroa.24.0..sroa_idx.i.i.i, align 4, !tbaa !48
   %i.ek = load float, ptr %i.i, align 4, !tbaa !674
   %i.el = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 124
-  %i.em = load float, ptr %i.q, align 8, !tbaa !1010 ; 2 uses
+  %i.em = load float, ptr %i.q, align 8, !tbaa !1011 ; 2 uses
   %i.en = fdiv nsz float %i.ek, %i.em             ; 2 uses
   %i.eo = fcmp nsz ogt float %i.en, 1.000000e+00
   %i.ep = fcmp nsz oeq float %i.em, 0.000000e+00
@@ -443,7 +445,7 @@ bb.s:                                             ; preds = %_ZNK12BoneOverride1
   %i.fb = call nsz double @llvm.fmuladd.f64(double %i.ew, double %i.et, double %i.fa)
   %i.fc = fptrunc nsz double %i.fb to float
   %i.fd = getelementptr inbounds nuw i8, ptr %.sroa.01.07.i.i.i, i64 148
-  %i.fe = load i8, ptr %i.fd, align 4, !tbaa !1007, !range !46, !noundef !47
+  %i.fe = load i8, ptr %i.fd, align 4, !tbaa !1008, !range !46, !noundef !47
   %i.ff = trunc nuw i8 %i.fe to i1                ; 2 uses
   %.sroa.7.0.i42.i.i.i = select nsz i1 %i.ff, float 1.000000e+00, float %.sroa.24.0.copyload.i.i.i
   %.sroa.0.0.i43.i.i.i = select nsz i1 %i.ff, <2 x float> splat (float 1.000000e+00), <2 x float> %.sroa.03.0.copyload.i.i.i
@@ -492,7 +494,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZN10GenericCAO10addToSceneEP14ITextureSourcePN5scene13ISceneManagerEE3$_0", ptr %0, align 8, !tbaa !1012
+  store ptr @"_ZTIZN10GenericCAO10addToSceneEP14ITextureSourcePN5scene13ISceneManagerEE3$_0", ptr %0, align 8, !tbaa !1013
   br label %"_ZNSt14_Function_base13_Base_managerIZN10GenericCAO10addToSceneEP14ITextureSourcePN5scene13ISceneManagerEE3$_0E10_M_managerERSt9_Any_dataRKS9_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
@@ -515,7 +517,7 @@ bb.a:
   %i.b = load float, ptr %i.a, align 4, !tbaa !674
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.e = load float, ptr %i.d, align 4, !tbaa !1013 ; 2 uses
+  %i.e = load float, ptr %i.d, align 4, !tbaa !1014 ; 2 uses
   %i.f = fdiv nsz float %i.b, %i.e                ; 2 uses
   %i.g = fcmp nsz ogt float %i.f, 1.000000e+00
   %i.h = fcmp nsz oeq float %i.e, 0.000000e+00
@@ -606,7 +608,7 @@ _ZN4core10quaternion5slerpES0_S0_ff.exit:         ; preds = %bb.b, %bb.c
   %.sroa.0.4.vec.insert.i29.sink.i = phi <2 x float> [ %i.bk, %bb.c ], [ %i.ak, %bb.b ] ; 4 uses
   %.sroa.3.12.vec.insert.i31.sink.i = phi <2 x float> [ %i.bl, %bb.c ], [ %i.al, %bb.b ] ; 4 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 76
-  %i.bn = load i8, ptr %i.bm, align 4, !tbaa !1014, !range !46, !noundef !47
+  %i.bn = load i8, ptr %i.bm, align 4, !tbaa !1015, !range !46, !noundef !47
   %i.bo = trunc nuw i8 %i.bn to i1
   br i1 %i.bo, label %bb.e, label %bb.d
 
@@ -830,7 +832,7 @@ bb.b:                                             ; preds = %bb.a
 _ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_12BoneOverrideENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueISA_Lb1EEE.exit.thread10.us: ; preds = %.lr.ph.split.us
   %.sroa.06.0.us = load ptr, ptr %.sroa.06.018.us, align 8, !tbaa !40 ; 2 uses
   %.not11.us = icmp eq ptr %.sroa.06.0.us, null
-  br i1 %.not11.us, label %_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE12_M_find_nodeEmRS7_m.exit, label %.lr.ph.split.us, !llvm.loop !1015
+  br i1 %.not11.us, label %_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE12_M_find_nodeEmRS7_m.exit, label %.lr.ph.split.us, !llvm.loop !1016
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_12BoneOverrideENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueISA_Lb1EEE.exit.thread10
   %.sroa.06.018 = phi ptr [ %.sroa.06.0, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_12BoneOverrideENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueISA_Lb1EEE.exit.thread10 ], [ %.sroa.06.016, %.lr.ph ] ; 4 uses
@@ -849,7 +851,7 @@ _ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESa
 _ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_12BoneOverrideENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueISA_Lb1EEE.exit.thread10: ; preds = %.lr.ph.split, %_ZNKSt8__detail15_Hashtable_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS6_12BoneOverrideENS_10_Select1stESt8equal_toIS6_ESt4hashIS6_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE13_M_key_equalsERS8_RKNS_16_Hash_node_valueISA_Lb1EEE.exit
   %.sroa.06.0 = load ptr, ptr %.sroa.06.018, align 8, !tbaa !40 ; 2 uses
   %.not11 = icmp eq ptr %.sroa.06.0, null
-  br i1 %.not11, label %_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE12_M_find_nodeEmRS7_m.exit, label %.lr.ph.split, !llvm.loop !1015
+  br i1 %.not11, label %_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE12_M_find_nodeEmRS7_m.exit, label %.lr.ph.split, !llvm.loop !1016
 
 bb.c:                                             ; preds = %bb.a
   %i.q = load ptr, ptr %1, align 8, !tbaa !135
@@ -1044,7 +1046,7 @@ bb.g:                                             ; preds = %_ZNKSt8__detail15_H
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
   store ptr %1, ptr %3, align 8, !tbaa !536
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
-  store ptr %0, ptr %2, align 8, !tbaa !1016
+  store ptr %0, ptr %2, align 8, !tbaa !1017
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.am = call noundef ptr @_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE12BoneOverrideELb1EEEEE16_M_allocate_nodeIJRKSt21piecewise_construct_tSt5tupleIJRS9_EESJ_IJEEEEEPSC_DpOT_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 1 dereferenceable(1) @_ZSt19piecewise_construct, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 1 dereferenceable(1) %4) ; 2 uses
   store ptr %i.am, ptr %i.al, align 8, !tbaa !680
@@ -1304,7 +1306,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  store ptr null, ptr %i.b, align 8, !tbaa !1018
+  store ptr null, ptr %i.b, align 8, !tbaa !1019
   br label %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1373,7 +1375,7 @@ bb.g:                                             ; preds = %.lr.ph
 bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
   %.1 = phi i64 [ %.031, %bb.g ], [ %i.l, %bb.f ], [ %i.l, %bb.e ]
   %.not = icmp eq ptr %i.i, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1017
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1018
 
 ._crit_edge:                                      ; preds = %bb.h, %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12BoneOverrideESaIS9_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSB_18_Mod_range_hashingENSB_20_Default_ranged_hashENSB_20_Prime_rehash_policyENSB_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
   %i.t = load ptr, ptr %0, align 8, !tbaa !126    ; 2 uses
@@ -1494,7 +1496,7 @@ bb.g:                                             ; preds = %_ZNKSt8__detail15_H
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
   store ptr %1, ptr %3, align 8, !tbaa !536
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #28
-  store ptr %0, ptr %2, align 8, !tbaa !1019
+  store ptr %0, ptr %2, align 8, !tbaa !1020
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.am = call noundef ptr @_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiELb1EEEEE16_M_allocate_nodeIJRKSt21piecewise_construct_tSt5tupleIJRS9_EESI_IJEEEEEPSB_DpOT_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 1 dereferenceable(1) @_ZSt19piecewise_construct, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 1 dereferenceable(1) %4) ; 2 uses
   store ptr %i.am, ptr %i.al, align 8, !tbaa !684
@@ -1742,7 +1744,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  store ptr null, ptr %i.b, align 8, !tbaa !1021
+  store ptr null, ptr %i.b, align 8, !tbaa !1022
   br label %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_iESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1811,7 +1813,7 @@ bb.g:                                             ; preds = %.lr.ph
 bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
   %.1 = phi i64 [ %.031, %bb.g ], [ %i.l, %bb.f ], [ %i.l, %bb.e ]
   %.not = icmp eq ptr %i.i, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1020
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1021
 
 ._crit_edge:                                      ; preds = %bb.h, %_ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_iESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE19_M_allocate_bucketsEm.exit
   %i.t = load ptr, ptr %0, align 8, !tbaa !131    ; 2 uses
@@ -2214,21 +2216,22 @@ begin_hunk_1_@llvm.fmuladd.v2f32
 !1002 = distinct !{null, null, null}
 !1003 = !{!"_ZTSZN10GenericCAO10addToSceneEP14ITextureSourcePN5scene13ISceneManagerEE3$_0", !253, i64 0}
 !1004 = !{!1003, !253, i64 0}
-!1005 = !{!670, !37, i64 4}
-!1006 = !{!670, !37, i64 8}
-!1007 = !{!673, !45, i64 108}
-!1008 = !{!673, !37, i64 28}
-!1009 = !{!673, !45, i64 24}
-!1010 = !{!673, !37, i64 112}
-!1011 = !{!"p1 _ZTSSt9type_info", !31, i64 0}
-!1012 = !{!1011, !1011, i64 0}
-!1013 = !{!673, !37, i64 80}
-!1014 = !{!673, !45, i64 76}
-!1015 = distinct !{!1015, !41}
-!1016 = !{!679, !677, i64 0}
-!1017 = distinct !{!1017, !41}
-!1018 = !{!108, !35, i64 48}
-!1019 = !{!683, !681, i64 0}
-!1020 = distinct !{!1020, !41}
-!1021 = !{!112, !35, i64 48}
+!1005 = !{!670, !37, i64 0}
+!1006 = !{!670, !37, i64 4}
+!1007 = !{!670, !37, i64 8}
+!1008 = !{!673, !45, i64 108}
+!1009 = !{!673, !37, i64 28}
+!1010 = !{!673, !45, i64 24}
+!1011 = !{!673, !37, i64 112}
+!1012 = !{!"p1 _ZTSSt9type_info", !31, i64 0}
+!1013 = !{!1012, !1012, i64 0}
+!1014 = !{!673, !37, i64 80}
+!1015 = !{!673, !45, i64 76}
+!1016 = distinct !{!1016, !41}
+!1017 = !{!679, !677, i64 0}
+!1018 = distinct !{!1018, !41}
+!1019 = !{!108, !35, i64 48}
+!1020 = !{!683, !681, i64 0}
+!1021 = distinct !{!1021, !41}
+!1022 = !{!112, !35, i64 48}
 end_hunk_1

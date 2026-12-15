@@ -205,7 +205,7 @@ bb.cj:                                            ; preds = %bb.ci, %bb.ch
   br label %jsonplus_dissect_dict_object_field.exit
 
 bb.ck:                                            ; preds = %bb.av, %bb.au, %.thread614
-  call fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 bb.cl:                                            ; preds = %bb.av, %bb.au, %.thread614
@@ -247,7 +247,7 @@ bb.cq:                                            ; preds = %bb.cl
   br i1 %i.kt, label %bb.cr, label %.critedge546.thread
 
 bb.cr:                                            ; preds = %bb.cq, %bb.cp
-  call fastcc void @jsonplus_dissect_dict_boolean_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_boolean_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 .critedge546.thread:                              ; preds = %bb.cl, %bb.cp, %bb.cq
@@ -258,19 +258,19 @@ bb.cr:                                            ; preds = %bb.cq, %bb.cp
   ]
 
 bb.cs:                                            ; preds = %.critedge546.thread
-  call fastcc void @jsonplus_dissect_dict_integer_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_integer_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 bb.ct:                                            ; preds = %.critedge546.thread
-  call fastcc void @jsonplus_dissect_dict_unsigned_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_unsigned_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 bb.cu:                                            ; preds = %.critedge546.thread
-  call fastcc void @jsonplus_dissect_dict_float_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_float_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 bb.cv:                                            ; preds = %.critedge546.thread
-  call fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef %.4612613)
+  call fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %i.g, ptr noundef %6, ptr noundef nonnull %.4612613)
   br label %jsonplus_dissect_dict_object_field.exit
 
 .thread616thread-pre-split:                       ; preds = %.thread, %jsonplus_lookup_field_by_path.exit575.thread, %bb.ak, %bb.ac, %jsonplus_path_has_root_array_prefix.exit, %bb.aa, %bb.ab, %.critedge.i, %jsonplus_path_has_root_array_prefix.exit.thread
@@ -673,7 +673,7 @@ declare ptr @proto_tree_add_none_format(ptr noundef, i32 noundef, ptr noundef, i
 declare noalias ptr @wmem_strdup_printf(ptr noundef, ptr noundef, ...) local_unnamed_addr #1
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef nonnull readonly captures(none) %6) unnamed_addr #0 {
+define internal fastcc void @jsonplus_dissect_dict_string_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef readonly captures(address_is_null) %6) unnamed_addr #0 {
 bb.a:
   %7 = alloca %struct.case_insensitive_search_t, align 8 ; 5 uses
   %i.a = alloca ptr, align 8                      ; 8 uses
@@ -986,8 +986,10 @@ bb.ai:                                            ; preds = %bb.ah
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
   store ptr null, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #14
-  %.not158 = icmp eq ptr %i.ab, null
-  br i1 %.not158, label %.thread139, label %bb.aj
+  %.not.i129 = icmp ne ptr %6, null
+  %11 = icmp ne ptr %i.ab, null
+  %or.cond158 = select i1 %.not.i129, i1 %11, i1 false
+  br i1 %or.cond158, label %bb.aj, label %.thread139
 
 bb.aj:                                            ; preds = %bb.ai
   %i.em = tail call ptr @get_persconffile_path(ptr noundef @.str.15, i1 noundef zeroext false, ptr noundef null) ; 4 uses
@@ -1390,7 +1392,7 @@ jsonplus_dissect_dict_special_field.exit:         ; preds = %bb.cd, %bb.bj, %.th
 declare i32 @strncmp(ptr noundef captures(none), ptr noundef captures(none), i64 noundef) local_unnamed_addr #5
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @jsonplus_dissect_dict_boolean_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef readonly captures(none) %4, ptr nofree noundef nonnull readonly captures(none) %5) unnamed_addr #0 {
+define internal fastcc void @jsonplus_dissect_dict_boolean_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef readonly captures(none) %4, ptr nofree noundef readonly captures(none) %5) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr i8, ptr %3, i64 8
   %i.b = load i32, ptr %i.a, align 4
@@ -1441,7 +1443,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
 }
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @jsonplus_dissect_dict_integer_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef nonnull readonly captures(none) %6) unnamed_addr #0 {
+define internal fastcc void @jsonplus_dissect_dict_integer_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef readonly captures(none) %6) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 7 uses
   %7 = alloca %struct.nstime_t, align 8           ; 5 uses
@@ -1582,7 +1584,7 @@ bb.n:                                             ; preds = %bb.m, %bb.h, %bb.k,
 }
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @jsonplus_dissect_dict_unsigned_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef nonnull readonly captures(none) %6) unnamed_addr #0 {
+define internal fastcc void @jsonplus_dissect_dict_unsigned_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef readonly captures(none) %6) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 7 uses
   %7 = alloca %struct.nstime_t, align 8           ; 5 uses
@@ -1723,7 +1725,7 @@ bb.n:                                             ; preds = %bb.m, %bb.h, %bb.k,
 }
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
-define internal fastcc void @jsonplus_dissect_dict_float_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef nonnull readonly captures(none) %6) unnamed_addr #0 {
+define internal fastcc void @jsonplus_dissect_dict_float_field(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, ptr noundef %5, ptr nofree noundef readonly captures(none) %6) unnamed_addr #0 {
 bb.a:
   %i.a = alloca double, align 8                   ; 5 uses
   %i.b = getelementptr i8, ptr %4, i64 8

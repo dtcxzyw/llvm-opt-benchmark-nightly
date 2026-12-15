@@ -205,24 +205,25 @@ bb.f:                                             ; preds = %_ZN5boost9container
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN5boost9container8devectorIiSaIiEvE6assignINS0_4test22input_iterator_wrapperISt14_List_iteratorIiEEEEEvT_SA_PNS_11move_detail13disable_if_orIvNSB_14is_convertibleISA_mEENS0_3dtl21is_not_input_iteratorISA_EENSB_5bool_ILb0EEESJ_E4typeE(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr %1, ptr %2, ptr noundef %3) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !599    ; 7 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !599    ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.c = icmp eq ptr %1, %2
   %i.d = load i64, ptr %i.b, align 8
   %.not43.i = icmp eq i64 %i.d, 0
   %or.cond44.i = select i1 %i.c, i1 true, i1 %.not43.i
-  br i1 %or.cond44.i, label %.critedge.preheader.i.a, label %.lr.ph.i
+  br i1 %or.cond44.i, label %.critedge.preheader.i, label %.lr.ph.i
 
-.critedge.preheader.i.a:                          ; preds = %.lr.ph.i, %bb.a
-  %.0.lcssa.i = phi ptr [ %i.a, %bb.a ], [ %i.h, %.lr.ph.i ] ; 3 uses
+.critedge.preheader.i:                            ; preds = %.lr.ph.i, %bb.a
+  %.0.lcssa.i = phi ptr [ %i.a, %bb.a ], [ %i.h, %.lr.ph.i ] ; 2 uses
   %.sroa.034.0.lcssa.i = phi ptr [ %1, %bb.a ], [ %i.i, %.lr.ph.i ] ; 3 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
-  %.not3948.i = icmp eq ptr %.sroa.034.0.lcssa.i, %2
-  %i.f = load i64, ptr %i.e, align 8
-  %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.f
-  %.not1049.i = icmp eq ptr %.0.lcssa.i, %i.g
-  %or.cond4250.i = select i1 %.not3948.i, i1 true, i1 %.not1049.i
-  br i1 %or.cond4250.i, label %.critedge2.i, label %.critedge.i
+  %.not3945.i = icmp eq ptr %.sroa.034.0.lcssa.i, %2
+  br i1 %.not3945.i, label %.critedge2.i, label %.critedge.preheader.i.a
+
+.critedge.preheader.i.a:                          ; preds = %.critedge.preheader.i
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !597
+  %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.f ; 2 uses
+  br label %4
 
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
   %.sroa.034.046.i = phi ptr [ %i.i, %.lr.ph.i ], [ %1, %bb.a ] ; 2 uses
@@ -238,26 +239,26 @@ bb.a:
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.m
   %.not.i = icmp eq ptr %i.h, %i.n
   %or.cond.i = select i1 %i.l, i1 true, i1 %.not.i
-  br i1 %or.cond.i, label %.critedge.preheader.i.a, label %.lr.ph.i, !llvm.loop !2979
+  br i1 %or.cond.i, label %.critedge.preheader.i, label %.lr.ph.i, !llvm.loop !2979
 
-.critedge.i:                                      ; preds = %.critedge.preheader.i.a, %.critedge.i
-  %.sroa.034.152.i = phi ptr [ %i.o, %.critedge.i ], [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ] ; 2 uses
-  %.151.i = phi ptr [ %i.r, %.critedge.i ], [ %.0.lcssa.i, %.critedge.preheader.i.a ] ; 2 uses
-  %i.o = load ptr, ptr %.sroa.034.152.i, align 8, !tbaa !678 ; 3 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.034.152.i, i64 16
+4:                                                ; preds = %.critedge.i, %.critedge.preheader.i.a
+  %.sroa.034.147.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.o, %.critedge.i ] ; 3 uses
+  %.146.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.r, %.critedge.i ] ; 3 uses
+  %.not10.i = icmp eq ptr %.146.i, %i.g
+  br i1 %.not10.i, label %.critedge2.i, label %.critedge.i
+
+.critedge.i:                                      ; preds = %4
+  %i.o = load ptr, ptr %.sroa.034.147.i, align 8, !tbaa !678 ; 3 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.034.147.i, i64 16
   %i.q = load i32, ptr %i.p, align 8, !tbaa !260
-  %i.r = getelementptr inbounds nuw i8, ptr %.151.i, i64 4 ; 3 uses
-  store i32 %i.q, ptr %.151.i, align 4, !tbaa !260
-  %.not39.i = icmp eq ptr %i.o, %2
-  %4 = load i64, ptr %i.e, align 8
-  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %4
-  %.not10.i.a = icmp eq ptr %i.r, %5
-  %or.cond42.i = select i1 %.not39.i, i1 true, i1 %.not10.i.a
-  br i1 %or.cond42.i, label %.critedge2.i, label %.critedge.i, !llvm.loop !2980
+  %i.r = getelementptr inbounds nuw i8, ptr %.146.i, i64 4 ; 2 uses
+  store i32 %i.q, ptr %.146.i, align 4, !tbaa !260
+  %.not10.i.a = icmp eq ptr %i.o, %2
+  br i1 %.not10.i.a, label %.critedge2.i, label %4, !llvm.loop !2980
 
-.critedge2.i:                                     ; preds = %.critedge.i, %.critedge.preheader.i.a
-  %.1.lcssa.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.r, %.critedge.i ] ; 3 uses
-  %.sroa.034.1.lcssa.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.o, %.critedge.i ] ; 3 uses
+.critedge2.i:                                     ; preds = %.critedge.i, %4, %.critedge.preheader.i
+  %.1.lcssa.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i ], [ %i.g, %4 ], [ %i.r, %.critedge.i ] ; 3 uses
+  %.sroa.034.1.lcssa.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i ], [ %.sroa.034.147.i, %4 ], [ %i.o, %.critedge.i ] ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.t = load i64, ptr %i.s, align 8, !tbaa !600
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.t ; 2 uses
@@ -283,12 +284,13 @@ bb.a:
 _ZN5boost9container8devectorIiSaIiEvE21overwrite_buffer_implINS0_4test22input_iterator_wrapperISt14_List_iteratorIiEEEEET_SA_SA_NS_11move_detail5bool_ILb0EEE.exit: ; preds = %.lr.ph58.i, %.critedge2.i
   %.2.lcssa.i = phi ptr [ %.1.lcssa.i, %.critedge2.i ], [ %i.y, %.lr.ph58.i ]
   %.sroa.034.2.lcssa.i = phi ptr [ %.sroa.034.1.lcssa.i, %.critedge2.i ], [ %i.z, %.lr.ph58.i ] ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store i64 0, ptr %i.b, align 8, !tbaa !598
   %i.af = ptrtoint ptr %.2.lcssa.i to i64
   %i.ag = ptrtoint ptr %i.a to i64
   %i.ah = sub i64 %i.af, %i.ag
   %i.ai = ashr exact i64 %i.ah, 2
-  store i64 %i.ai, ptr %i.e, align 8, !tbaa !589
+  store i64 %i.ai, ptr %5, align 8, !tbaa !589
   %.not11 = icmp eq ptr %.sroa.034.2.lcssa.i, %2
   br i1 %.not11, label %._crit_edge, label %.lr.ph
 
@@ -297,7 +299,7 @@ _ZN5boost9container8devectorIiSaIiEvE21overwrite_buffer_implINS0_4test22input_it
   %i.aj = load ptr, ptr %.sroa.05.012, align 8, !tbaa !678 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.sroa.05.012, i64 16 ; 2 uses
   %i.al = load i64, ptr %i.s, align 8, !tbaa !600 ; 2 uses
-  %i.am = load i64, ptr %i.e, align 8, !tbaa !597 ; 3 uses
+  %i.am = load i64, ptr %5, align 8, !tbaa !597   ; 3 uses
   %.not.i3 = icmp eq i64 %i.al, %i.am
   %i.an = load ptr, ptr %0, align 8, !tbaa !599   ; 2 uses
   br i1 %.not.i3, label %bb.c, label %bb.b, !prof !268
@@ -307,7 +309,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.ap = load i32, ptr %i.ak, align 8, !tbaa !260
   store i32 %i.ap, ptr %i.ao, align 4, !tbaa !260
   %i.aq = add i64 %i.am, 1
-  store i64 %i.aq, ptr %i.e, align 8, !tbaa !597
+  store i64 %i.aq, ptr %5, align 8, !tbaa !597
   br label %_ZN5boost9container8devectorIiSaIiEvE12emplace_backIJRiEEES5_DpOT_.exit
 
 bb.c:                                             ; preds = %.lr.ph
@@ -710,24 +712,25 @@ bb.c:                                             ; preds = %bb.b, %_ZN5boost9co
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN5boost9container8devectorIiNS0_9allocatorIiLj2ELj0EEEvE6assignINS0_4test22input_iterator_wrapperISt14_List_iteratorIiEEEEEvT_SB_PNS_11move_detail13disable_if_orIvNSC_14is_convertibleISB_mEENS0_3dtl21is_not_input_iteratorISB_EENSC_5bool_ILb0EEESK_E4typeE(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr %1, ptr %2, ptr noundef %3) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !729    ; 7 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !729    ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.c = icmp eq ptr %1, %2
   %i.d = load i64, ptr %i.b, align 8
   %.not43.i = icmp eq i64 %i.d, 0
   %or.cond44.i = select i1 %i.c, i1 true, i1 %.not43.i
-  br i1 %or.cond44.i, label %.critedge.preheader.i.a, label %.lr.ph.i
+  br i1 %or.cond44.i, label %.critedge.preheader.i, label %.lr.ph.i
 
-.critedge.preheader.i.a:                          ; preds = %.lr.ph.i, %bb.a
-  %.0.lcssa.i = phi ptr [ %i.a, %bb.a ], [ %i.h, %.lr.ph.i ] ; 3 uses
+.critedge.preheader.i:                            ; preds = %.lr.ph.i, %bb.a
+  %.0.lcssa.i = phi ptr [ %i.a, %bb.a ], [ %i.h, %.lr.ph.i ] ; 2 uses
   %.sroa.034.0.lcssa.i = phi ptr [ %1, %bb.a ], [ %i.i, %.lr.ph.i ] ; 3 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
-  %.not3948.i = icmp eq ptr %.sroa.034.0.lcssa.i, %2
-  %i.f = load i64, ptr %i.e, align 8
-  %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.f
-  %.not1049.i = icmp eq ptr %.0.lcssa.i, %i.g
-  %or.cond4250.i = select i1 %.not3948.i, i1 true, i1 %.not1049.i
-  br i1 %or.cond4250.i, label %.critedge2.i, label %.critedge.i
+  %.not3945.i = icmp eq ptr %.sroa.034.0.lcssa.i, %2
+  br i1 %.not3945.i, label %.critedge2.i, label %.critedge.preheader.i.a
+
+.critedge.preheader.i.a:                          ; preds = %.critedge.preheader.i
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !727
+  %i.g = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.f ; 2 uses
+  br label %4
 
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i
   %.sroa.034.046.i = phi ptr [ %i.i, %.lr.ph.i ], [ %1, %bb.a ] ; 2 uses
@@ -743,26 +746,26 @@ bb.a:
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.m
   %.not.i = icmp eq ptr %i.h, %i.n
   %or.cond.i = select i1 %i.l, i1 true, i1 %.not.i
-  br i1 %or.cond.i, label %.critedge.preheader.i.a, label %.lr.ph.i, !llvm.loop !6049
+  br i1 %or.cond.i, label %.critedge.preheader.i, label %.lr.ph.i, !llvm.loop !6049
 
-.critedge.i:                                      ; preds = %.critedge.preheader.i.a, %.critedge.i
-  %.sroa.034.152.i = phi ptr [ %i.o, %.critedge.i ], [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ] ; 2 uses
-  %.151.i = phi ptr [ %i.r, %.critedge.i ], [ %.0.lcssa.i, %.critedge.preheader.i.a ] ; 2 uses
-  %i.o = load ptr, ptr %.sroa.034.152.i, align 8, !tbaa !678 ; 3 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.034.152.i, i64 16
+4:                                                ; preds = %.critedge.i, %.critedge.preheader.i.a
+  %.sroa.034.147.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.o, %.critedge.i ] ; 3 uses
+  %.146.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.r, %.critedge.i ] ; 3 uses
+  %.not10.i = icmp eq ptr %.146.i, %i.g
+  br i1 %.not10.i, label %.critedge2.i, label %.critedge.i
+
+.critedge.i:                                      ; preds = %4
+  %i.o = load ptr, ptr %.sroa.034.147.i, align 8, !tbaa !678 ; 3 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.034.147.i, i64 16
   %i.q = load i32, ptr %i.p, align 8, !tbaa !260
-  %i.r = getelementptr inbounds nuw i8, ptr %.151.i, i64 4 ; 3 uses
-  store i32 %i.q, ptr %.151.i, align 4, !tbaa !260
-  %.not39.i = icmp eq ptr %i.o, %2
-  %4 = load i64, ptr %i.e, align 8
-  %5 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %4
-  %.not10.i.a = icmp eq ptr %i.r, %5
-  %or.cond42.i = select i1 %.not39.i, i1 true, i1 %.not10.i.a
-  br i1 %or.cond42.i, label %.critedge2.i, label %.critedge.i, !llvm.loop !6050
+  %i.r = getelementptr inbounds nuw i8, ptr %.146.i, i64 4 ; 2 uses
+  store i32 %i.q, ptr %.146.i, align 4, !tbaa !260
+  %.not10.i.a = icmp eq ptr %i.o, %2
+  br i1 %.not10.i.a, label %.critedge2.i, label %4, !llvm.loop !6050
 
-.critedge2.i:                                     ; preds = %.critedge.i, %.critedge.preheader.i.a
-  %.1.lcssa.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.r, %.critedge.i ] ; 3 uses
-  %.sroa.034.1.lcssa.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i.a ], [ %i.o, %.critedge.i ] ; 3 uses
+.critedge2.i:                                     ; preds = %.critedge.i, %4, %.critedge.preheader.i
+  %.1.lcssa.i = phi ptr [ %.0.lcssa.i, %.critedge.preheader.i ], [ %i.g, %4 ], [ %i.r, %.critedge.i ] ; 3 uses
+  %.sroa.034.1.lcssa.i = phi ptr [ %.sroa.034.0.lcssa.i, %.critedge.preheader.i ], [ %.sroa.034.147.i, %4 ], [ %i.o, %.critedge.i ] ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.t = load i64, ptr %i.s, align 8, !tbaa !784
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.t ; 2 uses
@@ -788,12 +791,13 @@ bb.a:
 _ZN5boost9container8devectorIiNS0_9allocatorIiLj2ELj0EEEvE21overwrite_buffer_implINS0_4test22input_iterator_wrapperISt14_List_iteratorIiEEEEET_SB_SB_NS_11move_detail5bool_ILb0EEE.exit: ; preds = %.lr.ph58.i, %.critedge2.i
   %.2.lcssa.i = phi ptr [ %.1.lcssa.i, %.critedge2.i ], [ %i.y, %.lr.ph58.i ]
   %.sroa.034.2.lcssa.i = phi ptr [ %.sroa.034.1.lcssa.i, %.critedge2.i ], [ %i.z, %.lr.ph58.i ] ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store i64 0, ptr %i.b, align 8, !tbaa !728
   %i.af = ptrtoint ptr %.2.lcssa.i to i64
   %i.ag = ptrtoint ptr %i.a to i64
   %i.ah = sub i64 %i.af, %i.ag
   %i.ai = ashr exact i64 %i.ah, 2
-  store i64 %i.ai, ptr %i.e, align 8, !tbaa !720
+  store i64 %i.ai, ptr %5, align 8, !tbaa !720
   %.not11 = icmp eq ptr %.sroa.034.2.lcssa.i, %2
   br i1 %.not11, label %._crit_edge, label %.lr.ph
 
@@ -802,7 +806,7 @@ _ZN5boost9container8devectorIiNS0_9allocatorIiLj2ELj0EEEvE21overwrite_buffer_imp
   %i.aj = load ptr, ptr %.sroa.05.012, align 8, !tbaa !678 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.sroa.05.012, i64 16 ; 2 uses
   %i.al = load i64, ptr %i.s, align 8, !tbaa !784 ; 2 uses
-  %i.am = load i64, ptr %i.e, align 8, !tbaa !727 ; 3 uses
+  %i.am = load i64, ptr %5, align 8, !tbaa !727   ; 3 uses
   %.not.i3 = icmp eq i64 %i.al, %i.am
   %i.an = load ptr, ptr %0, align 8, !tbaa !729   ; 2 uses
   br i1 %.not.i3, label %bb.c, label %bb.b, !prof !268
@@ -812,7 +816,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.ap = load i32, ptr %i.ak, align 8, !tbaa !260
   store i32 %i.ap, ptr %i.ao, align 4, !tbaa !260
   %i.aq = add i64 %i.am, 1
-  store i64 %i.aq, ptr %i.e, align 8, !tbaa !727
+  store i64 %i.aq, ptr %5, align 8, !tbaa !727
   br label %_ZN5boost9container8devectorIiNS0_9allocatorIiLj2ELj0EEEvE12emplace_backIJRiEEES6_DpOT_.exit
 
 bb.c:                                             ; preds = %.lr.ph

@@ -205,7 +205,7 @@ declare void @_ZN2v88internal17SemiSpaceNewSpace14SwapSemiSpacesEv(ptr noundef n
 declare void @_ZN2v88internal19NewLargeObjectSpace4FlipEv(ptr noundef nonnull align 8 dereferenceable(280)) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef range(i32 1, -2147483648) i32 @_ZN2v88internal18ScavengerCollector21NumberOfScavengeTasksEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %0) local_unnamed_addr #0 align 2 !guid !320 {
+define hidden noundef range(i32 1, 9) i32 @_ZN2v88internal18ScavengerCollector21NumberOfScavengeTasksEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(96) %0) local_unnamed_addr #0 align 2 !guid !320 {
 bb.a:
   %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal8v8_flagsE, i64 1102), align 2, !range !140, !noundef !141
   %i.b = trunc nuw i8 %i.a to i1
@@ -608,16 +608,18 @@ bb.a:
   %.not.13 = icmp eq i32 %i.p, 0
   %or.cond32 = select i1 %or.cond30, i1 %.not.13, i1 false
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %1 = load i32, ptr %i.q, align 4
-  %.not.14 = icmp eq i32 %1, 0
-  %or.cond34 = select i1 %or.cond32, i1 %.not.14, i1 false
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 60
-  %i.r = load i32, ptr %2, align 4
+  %i.r = load i32, ptr %i.q, align 4
   %.not.15.a = icmp eq i32 %i.r, 0
-  %or.cond36 = select i1 %or.cond34, i1 %.not.15.a, i1 false
-  br i1 %or.cond36, label %bb.b, label %bb.r
+  %or.cond36 = select i1 %or.cond32, i1 %.not.15.a, i1 false
+  br i1 %or.cond36, label %1, label %bb.r
 
-bb.b:                                             ; preds = %bb.a
+1:                                                ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %3 = load i32, ptr %2, align 4
+  %.not.15 = icmp eq i32 %3, 0
+  br i1 %.not.15, label %bb.b, label %bb.r
+
+bb.b:                                             ; preds = %1
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.t = load i32, ptr %i.s, align 4
   %.not.16 = icmp eq i32 %i.t, 0
@@ -713,8 +715,8 @@ bb.q:                                             ; preds = %bb.p
   %.not.31 = icmp eq i32 %i.ax, 0
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.not.lcssa = phi i1 [ false, %bb.a ], [ false, %bb.g ], [ false, %bb.b ], [ %.not.31, %bb.q ], [ false, %bb.j ], [ false, %bb.f ], [ false, %bb.d ], [ false, %bb.p ], [ false, %bb.h ], [ false, %bb.c ], [ false, %bb.l ], [ false, %bb.o ], [ false, %bb.k ], [ false, %bb.i ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.e ]
+bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %1, %bb.a
+  %.not.lcssa = phi i1 [ false, %bb.a ], [ false, %bb.g ], [ false, %bb.b ], [ %.not.31, %bb.q ], [ false, %bb.j ], [ false, %bb.f ], [ false, %1 ], [ false, %bb.p ], [ false, %bb.h ], [ false, %bb.c ], [ false, %bb.l ], [ false, %bb.o ], [ false, %bb.k ], [ false, %bb.i ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.e ], [ false, %bb.d ]
   ret i1 %.not.lcssa
 }
 

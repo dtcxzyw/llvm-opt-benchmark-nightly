@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.g) #15 ; 0 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 412
   store i32 1, ptr %i.i, align 4, !tbaa !23
-  tail call fastcc void @_control_job_execute(ptr noundef %1)
+  tail call fastcc void @_control_job_execute(ptr noundef nonnull %1)
   %i.j = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.g) #15 ; 0 uses
   tail call void @dt_control_job_dispose(ptr noundef nonnull %1)
   br label %bb.bu
@@ -607,22 +607,26 @@ bb.bu:                                            ; preds = %_control_job_set_st
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @_control_job_execute(ptr noundef nonnull %0) unnamed_addr #0 {
+define internal fastcc void @_control_job_execute(ptr noundef %0) unnamed_addr #0 {
 bb.a:
   %i.a = tail call align 4 ptr @llvm.threadlocal.address.p0(ptr align 4 @threadid) ; 2 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !96   ; 2 uses
   %i.c = icmp sgt i32 %i.b, -1
-  br i1 %i.c, label %_control_get_threadid.exit.a, label %bb.b
+  br i1 %i.c, label %_control_get_threadid.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 88), align 8, !tbaa !69
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 3624
   %i.f = load i32, ptr %i.e, align 8, !tbaa !91
-  br label %_control_get_threadid.exit.a
+  br label %_control_get_threadid.exit
 
-_control_get_threadid.exit.a:                     ; preds = %bb.a, %bb.b
+_control_get_threadid.exit:                       ; preds = %bb.a, %bb.b
   %1 = phi i32 [ %i.f, %bb.b ], [ %i.b, %bb.a ]
   %2 = add nsw i32 %1, 3
+  %.not.i = icmp eq ptr %0, null
+  br i1 %.not.i, label %_control_job_set_state.exit, label %_control_get_threadid.exit.a
+
+_control_get_threadid.exit.a:                     ; preds = %_control_get_threadid.exit
   %i.g = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !72
   %i.h = and i32 %i.g, 2
   %.not6.i = icmp eq i32 %i.h, 0
@@ -668,27 +672,32 @@ _queuename.exit.i:                                ; preds = %bb.i, %bb.h, %bb.g,
   br label %_control_job_print.exit
 
 _control_job_print.exit:                          ; preds = %_control_get_threadid.exit.a, %_queuename.exit.i
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.p = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.o) #15 ; 0 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i32 2, ptr %i.q, align 8, !tbaa !17
-  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !25   ; 2 uses
   %.not17.i = icmp eq ptr %i.s, null
-  br i1 %.not17.i, label %_control_job_set_state.exit, label %bb.j
+  br i1 %.not17.i, label %3, label %bb.j
 
 bb.j:                                             ; preds = %_control_job_print.exit
   tail call void %i.s(ptr noundef nonnull %0, i32 noundef 2) #15, !inline_history !0
+  br label %3
+
+3:                                                ; preds = %bb.j, %_control_job_print.exit
+  %4 = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.o) #15 ; 0 uses
   br label %_control_job_set_state.exit
 
-_control_job_set_state.exit:                      ; preds = %_control_job_print.exit, %bb.j
-  %3 = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.o) #15 ; 0 uses
+_control_job_set_state.exit:                      ; preds = %3, %_control_get_threadid.exit
   %i.t = load ptr, ptr %0, align 8, !tbaa !21
   %i.u = tail call i32 %i.t(ptr noundef nonnull %0) #15
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 %i.u, ptr %i.v, align 8, !tbaa !97
-  %i.w = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %i.o) #15 ; 0 uses
-  %i.x = load i32, ptr %i.q, align 8, !tbaa !17
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %i.w = tail call i32 @pthread_mutex_lock(ptr noundef nonnull %5) #15 ; 0 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
+  %i.x = load i32, ptr %6, align 8, !tbaa !17
   %.not15.i = icmp eq i32 %i.x, 2
   br i1 %.not15.i, label %bb.m, label %bb.k
 
@@ -704,8 +713,9 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k, %_control_job_set_state.exit
-  store i32 3, ptr %i.q, align 8, !tbaa !17
-  %i.aa = load ptr, ptr %i.r, align 8, !tbaa !25  ; 2 uses
+  store i32 3, ptr %6, align 8, !tbaa !17
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 136
+  %i.aa = load ptr, ptr %7, align 8, !tbaa !25    ; 2 uses
   %.not17.i7 = icmp eq ptr %i.aa, null
   br i1 %.not17.i7, label %_control_job_set_state.exit8, label %bb.n
 
@@ -714,7 +724,7 @@ bb.n:                                             ; preds = %bb.m
   br label %_control_job_set_state.exit8
 
 _control_job_set_state.exit8:                     ; preds = %bb.m, %bb.n
-  %i.ab = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.o) #15 ; 0 uses
+  %i.ab = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull %5) #15 ; 0 uses
   %i.ac = load i32, ptr %i.a, align 4, !tbaa !96  ; 2 uses
   %i.ad = icmp sgt i32 %i.ac, -1
   br i1 %i.ad, label %_control_get_threadid.exit9, label %bb.o
@@ -725,7 +735,7 @@ bb.o:                                             ; preds = %_control_job_set_st
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !91
   br label %_control_get_threadid.exit9
 
-_control_get_threadid.exit9:                      ; preds = %_control_job_set_state.exit8, %bb.o
+_control_get_threadid.exit9:                      ; preds = %bb.o, %_control_job_set_state.exit8
   %i.ah = phi i32 [ %i.ag, %bb.o ], [ %i.ac, %_control_job_set_state.exit8 ]
   %i.ai = add nsw i32 %i.ah, 3
   %i.aj = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !72
@@ -1128,7 +1138,7 @@ dt_control_job_get_state.exit.i:                  ; preds = %bb.z, %.thread80.i.
   br i1 %i.dk, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %dt_control_job_get_state.exit.i
-  call fastcc void @_control_job_execute(ptr noundef %.245.475.i.i)
+  call fastcc void @_control_job_execute(ptr noundef nonnull %.245.475.i.i)
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa, %dt_control_job_get_state.exit.i

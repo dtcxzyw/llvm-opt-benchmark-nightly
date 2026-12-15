@@ -205,7 +205,7 @@ bb.ac:                                            ; preds = %bb.ab
   br label %.thread330
 
 bb.ad:                                            ; preds = %bb.ab
-  %i.ez = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef %i.ej, i64 noundef %i.eb)
+  %i.ez = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef nonnull %i.ej, i64 noundef %i.eb)
   %i.fa = icmp slt i32 %i.ez, 0
   br i1 %i.fa, label %bb.ae, label %bb.aw
 
@@ -608,7 +608,7 @@ bb.by:                                            ; preds = %bb.bx
   br i1 %.not303.peel, label %bb.ca, label %bb.bz
 
 bb.bz:                                            ; preds = %bb.by
-  %i.nt = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef %.6248.peel, i64 noundef %.5272.peel)
+  %i.nt = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef nonnull %.6248.peel, i64 noundef %.5272.peel)
   %i.nu = icmp slt i32 %i.nt, 0
   br i1 %i.nu, label %.loopexit503, label %bb.cd
 
@@ -876,7 +876,7 @@ bb.cw:                                            ; preds = %bb.cv
   br i1 %.not303, label %bb.cy, label %bb.cx
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.se = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef %.6248, i64 noundef %.5272)
+  %i.se = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext true, ptr noundef nonnull %.6248, i64 noundef %.5272)
   %i.sf = icmp slt i32 %i.se, 0
   br i1 %i.sf, label %.loopexit503, label %bb.db
 
@@ -972,7 +972,7 @@ bb.de:                                            ; preds = %.thread346, %bb.be
   br i1 %or.cond, label %bb.df, label %.thread355
 
 bb.df:                                            ; preds = %bb.de
-  %i.tj = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext %.7230, ptr noundef %.9251, i64 noundef %.7274)
+  %i.tj = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %1, ptr noundef %8, i1 noundef zeroext %.7230, ptr noundef nonnull %.9251, i64 noundef %.7274)
   %i.tk = icmp slt i32 %i.tj, 0
   br i1 %i.tk, label %bb.dg, label %.thread355
 
@@ -1375,7 +1375,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.au, label %.split129.us, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.av = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %4, ptr noundef %2, i1 noundef zeroext true, ptr noundef %i.at, i64 noundef 0)
+  %i.av = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %4, ptr noundef %2, i1 noundef zeroext true, ptr noundef nonnull %i.at, i64 noundef 0)
   %i.aw = icmp slt i32 %i.av, 0
   br i1 %i.aw, label %.split131.us, label %.split133.us.us
 
@@ -1505,7 +1505,7 @@ bb.p:                                             ; preds = %.lr.ph182
   br label %H5D__chunk_cinfo_cache_reset.exit108
 
 bb.q:                                             ; preds = %bb.p
-  %i.cw = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %4, ptr noundef %2, i1 noundef zeroext true, ptr noundef %i.cr, i64 noundef 0)
+  %i.cw = call fastcc i32 @H5D__chunk_unlock(ptr noundef nonnull %4, ptr noundef %2, i1 noundef zeroext true, ptr noundef nonnull %i.cr, i64 noundef 0)
   %i.cx = icmp slt i32 %i.cw, 0
   br i1 %i.cx, label %.split131.us, label %.lr.ph122.preheader
 
@@ -1908,7 +1908,7 @@ H5D__chunk_mem_xfree.exit293:                     ; preds = %bb.em, %bb.el, %bb.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @H5D__chunk_unlock(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i1 noundef zeroext %2, ptr noundef nonnull %3, i64 noundef %4) unnamed_addr #0 {
+define internal fastcc range(i32 -1, 1) i32 @H5D__chunk_unlock(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef nonnull readonly captures(none) %1, i1 noundef zeroext %2, ptr noundef %3, i64 noundef %4) unnamed_addr #0 {
 bb.a:
   %5 = alloca %struct.H5D_rdcc_ent_t, align 8     ; 14 uses
   %i.a = load i8, ptr @H5D_init_g, align 1, !tbaa !11, !range !12, !noundef !13
@@ -1974,10 +1974,10 @@ bb.e:                                             ; preds = %bb.d
 
 H5D__chunk_is_partial_edge_chunk.exit:            ; preds = %.lr.ph.i, %bb.e, %bb.d
   %.043 = phi i1 [ false, %bb.d ], [ false, %bb.e ], [ %i.ah, %.lr.ph.i ] ; 2 uses
-  br i1 %2, label %bb.f, label %bb.m
+  br i1 %2, label %bb.f, label %6
 
 H5D__chunk_is_partial_edge_chunk.exit.thread:     ; preds = %bb.c
-  br i1 %2, label %.thread7, label %.thread
+  br i1 %2, label %.thread7, label %.thread10
 
 .thread7:                                         ; preds = %H5D__chunk_is_partial_edge_chunk.exit.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
@@ -2041,7 +2041,15 @@ bb.l:                                             ; preds = %bb.j, %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #15
   br label %H5D__chunk_mem_xfree.exit
 
-bb.m:                                             ; preds = %H5D__chunk_is_partial_edge_chunk.exit
+6:                                                ; preds = %H5D__chunk_is_partial_edge_chunk.exit
+  %.not53 = icmp eq ptr %3, null
+  br i1 %.not53, label %H5D__chunk_mem_xfree.exit, label %bb.m
+
+.thread10:                                        ; preds = %H5D__chunk_is_partial_edge_chunk.exit.thread
+  %.not5312 = icmp eq ptr %3, null
+  br i1 %.not5312, label %H5D__chunk_mem_xfree.exit, label %.thread
+
+bb.m:                                             ; preds = %6
   br i1 %.043, label %.thread, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
@@ -2054,7 +2062,7 @@ bb.o:                                             ; preds = %bb.n
   %i.bi = tail call ptr @H5MM_xfree(ptr noundef nonnull %3) #15 ; 0 uses
   br label %H5D__chunk_mem_xfree.exit
 
-.thread:                                          ; preds = %H5D__chunk_is_partial_edge_chunk.exit.thread, %bb.m, %bb.n
+.thread:                                          ; preds = %.thread10, %bb.m, %bb.n
   %i.bj = tail call ptr @H5FL_blk_free(ptr noundef nonnull @H5_chunk_blk_free_list, ptr noundef nonnull %3) #15 ; 0 uses
   br label %H5D__chunk_mem_xfree.exit
 
@@ -2080,8 +2088,8 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   store i8 0, ptr %i.bo, align 8, !tbaa !173
   br label %H5D__chunk_mem_xfree.exit
 
-H5D__chunk_mem_xfree.exit:                        ; preds = %.thread, %bb.o, %bb.l, %bb.a, %bb.r
-  %.3 = phi i32 [ 0, %bb.a ], [ 0, %bb.r ], [ %.044, %bb.l ], [ 0, %bb.o ], [ 0, %.thread ]
+H5D__chunk_mem_xfree.exit:                        ; preds = %.thread10, %.thread, %bb.o, %bb.l, %bb.a, %bb.r, %6
+  %.3 = phi i32 [ 0, %bb.a ], [ 0, %bb.r ], [ %.044, %bb.l ], [ 0, %6 ], [ 0, %bb.o ], [ 0, %.thread ], [ 0, %.thread10 ]
   ret i32 %.3
 }
 
@@ -2484,7 +2492,7 @@ bb.at:                                            ; preds = %bb.as
   %i.ln = load i64, ptr %i.ld, align 8, !tbaa !24
   %i.lo = mul i64 %i.ln, %i.kn
   %i.lp = load ptr, ptr %i.ck, align 8, !tbaa !376
-  %i.lq = call fastcc i32 @H5D__chunk_unlock(ptr noundef %i.lp, ptr noundef %2, i1 noundef zeroext true, ptr noundef %i.kh, i64 noundef %i.lo)
+  %i.lq = call fastcc i32 @H5D__chunk_unlock(ptr noundef %i.lp, ptr noundef %2, i1 noundef zeroext true, ptr noundef nonnull %i.kh, i64 noundef %i.lo)
   %i.lr = icmp slt i32 %i.lq, 0
   br i1 %i.lr, label %.thread.sink.split.i, label %.thread.i
 

@@ -204,7 +204,7 @@ bb.bg:                                            ; preds = %bb.be
   br i1 %.0280, label %bb.bh, label %.thread441
 
 bb.bh:                                            ; preds = %bb.bg
-  call fastcc void @SDL_ConvertColorkeyToAlpha(ptr noundef %.0296430)
+  call fastcc void @SDL_ConvertColorkeyToAlpha(ptr noundef nonnull %.0296430)
   br label %.thread441
 
 .thread441:                                       ; preds = %bb.bh, %bb.bg
@@ -607,8 +607,11 @@ declare void @SDL_DetectPalette(ptr noundef, ptr noundef, ptr noundef) local_unn
 declare i32 @SDL_memcmp_REAL(ptr noundef, ptr noundef, i64 noundef) local_unnamed_addr #4
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @SDL_ConvertColorkeyToAlpha(ptr noundef nonnull %0) unnamed_addr #2 {
-bb.a:
+define internal fastcc void @SDL_ConvertColorkeyToAlpha(ptr noundef %0) unnamed_addr #2 {
+  %.not.i = icmp eq ptr %0, null
+  br i1 %.not.i, label %SDL_SetSurfaceBlendMode_REAL.exit, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = icmp eq ptr %i.b, @SDL_surface_magic
@@ -662,8 +665,8 @@ bb.g:                                             ; preds = %bb.f
     i32 5, label %bb.h
   ]
 
-bb.h:                                             ; preds = %bb.g, %bb.g, %bb.g, %bb.g, %bb.e, %bb.e, %bb.e, %bb.e
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 5 uses
+bb.h:                                             ; preds = %bb.e, %bb.e, %bb.e, %bb.e, %bb.g, %bb.g, %bb.g, %bb.g
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
   %i.p = load i32, ptr %i.o, align 8              ; 2 uses
   %.not.i.a = icmp eq i32 %i.p, 0
   br i1 %.not.i.a, label %bb.i, label %SDL_LockSurface_REAL.exit
@@ -1066,13 +1069,14 @@ bb.p:                                             ; preds = %bb.o, %.lr.ph
   br i1 %i.fq, label %bb.q, label %SDL_SurfaceValid.exit.thread.i141
 
 bb.q:                                             ; preds = %.loopexit
-  %i.fr = load i32, ptr %i.o, align 8             ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
+  %i.fr = load i32, ptr %2, align 8               ; 3 uses
   %.not.i139 = icmp eq i32 %i.fr, 0
   br i1 %.not.i139, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.fs = add nsw i32 %i.fr, -1
-  store i32 %i.fs, ptr %i.o, align 8
+  store i32 %i.fs, ptr %2, align 8
   %i.ft = icmp sgt i32 %i.fr, 1
   br i1 %i.ft, label %bb.s, label %SDL_UpdateSurfaceLockFlag.exit.i140
 
@@ -1091,7 +1095,7 @@ SDL_SurfaceValid.exit.thread.i141:                ; preds = %.loopexit
   %i.ga = tail call zeroext i1 (ptr, ...) @SDL_SetError_REAL(ptr noundef nonnull @.str, ptr noundef nonnull @.str.6) #10 ; 0 uses
   br label %SDL_SetSurfaceColorKey_REAL.exit
 
-bb.s:                                             ; preds = %bb.q, %bb.r, %SDL_UpdateSurfaceLockFlag.exit.i140
+bb.s:                                             ; preds = %SDL_UpdateSurfaceLockFlag.exit.i140, %bb.r, %bb.q
   %i.gb = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.gc = load ptr, ptr %i.gb, align 8            ; 2 uses
   %.not.i143 = icmp eq ptr %i.gc, null
@@ -1118,7 +1122,7 @@ bb.w:                                             ; preds = %bb.v
   tail call void @SDL_InvalidateMap(ptr noundef nonnull %i.gh) #10
   br label %SDL_SetSurfaceColorKey_REAL.exit
 
-SDL_SetSurfaceColorKey_REAL.exit:                 ; preds = %SDL_SurfaceValid.exit.thread.i141, %bb.u, %bb.v, %bb.w
+SDL_SetSurfaceColorKey_REAL.exit:                 ; preds = %bb.w, %bb.v, %bb.u, %SDL_SurfaceValid.exit.thread.i141
   %i.gi = load ptr, ptr %i.a, align 8
   %i.gj = icmp eq ptr %i.gi, @SDL_surface_magic
   br i1 %i.gj, label %bb.x, label %SDL_SurfaceValid.exit.thread.i144
@@ -1140,7 +1144,7 @@ bb.y:                                             ; preds = %bb.x
   tail call void @SDL_InvalidateMap(ptr noundef nonnull %i.go) #10
   br label %SDL_SetSurfaceBlendMode_REAL.exit
 
-SDL_SetSurfaceBlendMode_REAL.exit:                ; preds = %bb.e, %bb.y, %bb.x, %SDL_SurfaceValid.exit.thread.i144, %bb.c, %bb.f, %bb.b, %bb.g, %bb.a
+SDL_SetSurfaceBlendMode_REAL.exit:                ; preds = %bb.e, %1, %bb.y, %bb.x, %SDL_SurfaceValid.exit.thread.i144, %bb.c, %bb.f, %bb.b, %bb.g, %bb.a
   ret void
 }
 

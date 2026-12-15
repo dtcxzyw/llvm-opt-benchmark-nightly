@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %.not133.i, label %bb.ar, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.cy = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef %.0101308.i)
+  %i.cy = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef nonnull %.0101308.i)
   %i.cz = icmp eq i32 %i.cy, 0
   br i1 %i.cz, label %bb.aq, label %bb.ar
 
@@ -358,7 +358,7 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %i.ez, label %.loopexit117.sink.split.sink.split.i.i, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk
-  %i.fa = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef %i.ey)
+  %i.fa = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef nonnull %i.ey)
   %.not.i.i.i = icmp eq i32 %i.fa, 0
   br i1 %.not.i.i.i, label %bb.bm, label %.loopexit117.sink.split.sink.split.sink.split.i.i
 
@@ -473,7 +473,7 @@ bb.bx:                                            ; preds = %bb.bw, %bb.an
   br i1 %.not135.i, label %bb.ca, label %bb.by
 
 bb.by:                                            ; preds = %bb.bx
-  %i.fs = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef %.0101.lcssa.i)
+  %i.fs = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef nonnull %.0101.lcssa.i)
   %i.ft = icmp eq i32 %i.fs, 0
   br i1 %i.ft, label %bb.bz, label %bb.ca
 
@@ -493,7 +493,7 @@ bb.cb:                                            ; preds = %bb.ca
   br i1 %i.fy, label %.sink.split.i, label %bb.cc
 
 bb.cc:                                            ; preds = %bb.cb
-  %i.fz = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef %i.fx)
+  %i.fz = call fastcc i32 @update_string_node_case_fold(ptr noundef readonly %1, ptr noundef nonnull %i.fx)
   %.not.i146.i = icmp eq i32 %i.fz, 0
   br i1 %.not.i146.i, label %bb.ce, label %bb.cd
 
@@ -896,7 +896,7 @@ declare i32 @onigenc_ascii_is_code_ctype(i32 noundef, i32 noundef, ptr noundef) 
 declare i32 @onigenc_mbclen(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc i32 @update_string_node_case_fold(ptr nofree noundef readonly captures(none) %0, ptr noundef nonnull %1) unnamed_addr #4 !guid !300 {
+define internal fastcc i32 @update_string_node_case_fold(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) unnamed_addr #4 !guid !300 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca [18 x i8], align 16               ; 4 uses
@@ -987,7 +987,7 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph
 ._crit_edge:                                      ; preds = %.loopexit, %bb.b
   %.048.lcssa = phi ptr [ %i.k, %bb.b ], [ %.149.lcssa, %.loopexit ] ; 2 uses
   %.040.lcssa = phi ptr [ %i.k, %bb.b ], [ %.141.lcssa, %.loopexit ]
-  %i.af = call i32 @onig_node_str_set(ptr noundef nonnull %1, ptr noundef %.048.lcssa, ptr noundef %.040.lcssa) #22
+  %i.af = call i32 @onig_node_str_set(ptr noundef %1, ptr noundef %.048.lcssa, ptr noundef %.040.lcssa) #22
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.d, %._crit_edge

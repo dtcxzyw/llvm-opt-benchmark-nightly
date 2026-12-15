@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %bb.g
 bb.k:                                             ; preds = %.sink.split, %bb.h
   %.025 = phi ptr [ @H5T__copy_all, %bb.h ], [ %.025.ph, %.sink.split ]
   %i.ab = icmp eq i32 %1, 0
-  %i.ac = tail call fastcc i32 @H5T__complete_copy(ptr noundef %i.m, ptr noundef %0, ptr noundef null, i1 noundef zeroext %i.ab, ptr noundef nonnull %.025)
+  %i.ac = tail call fastcc i32 @H5T__complete_copy(ptr noundef nonnull %i.m, ptr noundef %0, ptr noundef null, i1 noundef zeroext %i.ab, ptr noundef nonnull %.025)
   %i.ad = icmp slt i32 %i.ac, 0
   br i1 %i.ad, label %bb.l, label %.thread
 
@@ -607,7 +607,7 @@ bb.g:                                             ; preds = %bb.e
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !26
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 12
   store i32 %0, ptr %i.t, align 4, !tbaa !32
-  %i.u = tail call fastcc i32 @H5T__set_size(ptr noundef %i.m, i64 noundef %1)
+  %i.u = tail call fastcc i32 @H5T__set_size(ptr noundef nonnull %i.m, i64 noundef %1)
   %i.v = icmp slt i32 %i.u, 0
   br i1 %i.v, label %bb.h, label %bb.z
 
@@ -1010,7 +1010,7 @@ bb.v:                                             ; preds = %.thread59
   br label %.thread53
 
 .thread:                                          ; preds = %bb.o, %bb.r, %bb.s, %.thread59
-  %i.bk = call fastcc i32 @H5T__set_size(ptr noundef %i.aa, i64 noundef %1)
+  %i.bk = call fastcc i32 @H5T__set_size(ptr noundef nonnull %i.aa, i64 noundef %1)
   %i.bl = icmp slt i32 %i.bk, 0
   br i1 %i.bl, label %bb.w, label %bb.x
 
@@ -1039,7 +1039,7 @@ bb.y:                                             ; preds = %bb.x, %.thread47
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc noundef range(i32 -1, 1) i32 @H5T__set_size(ptr noundef nonnull %0, i64 noundef %1) unnamed_addr #0 {
+define internal fastcc noundef range(i32 -1, 1) i32 @H5T__set_size(ptr noundef %0, i64 noundef %1) unnamed_addr #0 {
 bb.a:
   %i.a = load i8, ptr @H5T_init_g, align 1, !tbaa !11, !range !12, !noundef !13
   %i.b = trunc nuw i8 %i.a to i1
@@ -1058,7 +1058,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.e, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.k = tail call fastcc i32 @H5T__set_size(ptr noundef %i.j, i64 noundef %1)
+  %i.k = tail call fastcc i32 @H5T__set_size(ptr noundef nonnull %i.j, i64 noundef %1)
   %i.l = icmp slt i32 %i.k, 0
   br i1 %i.l, label %bb.d, label %.thread130
 
@@ -1461,7 +1461,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 4 uses
   %.not63 = icmp eq ptr %5, null                  ; 5 uses
   %i.v = zext nneg i32 %.04769 to i64             ; 5 uses
-  br i1 %.not, label %.lr.ph.split.us, label %.lr.ph.split.a
+  br i1 %.not, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph
   br i1 %.not59, label %.lr.ph.split.us.split.us, label %.lr.ph.split.us.split
@@ -1603,15 +1603,18 @@ bb.t:                                             ; preds = %bb.s, %bb.r, %bb.p,
   %i.cb = trunc nuw nsw i64 %indvars.iv93 to i32
   br i1 %i.ca, label %.lr.ph.split.us.split.split, label %.loopexit68, !llvm.loop !131
 
-.lr.ph.split.a:                                   ; preds = %.lr.ph
-  %.pre109 = load i8, ptr %1, align 1, !tbaa !31  ; 2 uses
-  br i1 %.not59, label %.lr.ph.split.split.us, label %.lr.ph.split.split
+.lr.ph.split:                                     ; preds = %.lr.ph
+  br i1 %.not59, label %.lr.ph.split.a, label %.lr.ph.split.split
+
+.lr.ph.split.a:                                   ; preds = %.lr.ph.split
+  %.pre109 = load i8, ptr %1, align 1, !tbaa !31
+  br label %.lr.ph.split.split.us
 
 .lr.ph.split.split.us:                            ; preds = %.lr.ph.split.a, %bb.aa
-  %i.cc = phi i8 [ %i.cs, %bb.aa ], [ %.pre109, %.lr.ph.split.a ] ; 4 uses
-  %indvars.iv90 = phi i64 [ %indvars.iv.next91, %bb.aa ], [ %i.v, %.lr.ph.split.a ] ; 4 uses
-  %.047.in70.us73 = phi i32 [ %i.cv, %bb.aa ], [ %i.q, %.lr.ph.split.a ]
-  %i.cd = phi i32 [ %i.ct, %bb.aa ], [ %i.q, %.lr.ph.split.a ] ; 5 uses
+  %i.cc = phi i8 [ %.pre109, %.lr.ph.split.a ], [ %i.cs, %bb.aa ] ; 4 uses
+  %indvars.iv90 = phi i64 [ %i.v, %.lr.ph.split.a ], [ %indvars.iv.next91, %bb.aa ] ; 4 uses
+  %.047.in70.us73 = phi i32 [ %i.q, %.lr.ph.split.a ], [ %i.cv, %bb.aa ]
+  %i.cd = phi i32 [ %i.q, %.lr.ph.split.a ], [ %i.ct, %bb.aa ] ; 5 uses
   %i.ce = getelementptr inbounds nuw [56 x i8], ptr %i.s, i64 %indvars.iv90 ; 5 uses
   %.not57.us = icmp eq i8 %i.cc, 0
   br i1 %.not57.us, label %bb.v, label %bb.u
@@ -1661,12 +1664,12 @@ bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.w,
   %i.cv = trunc nuw nsw i64 %indvars.iv90 to i32
   br i1 %i.cu, label %.lr.ph.split.split.us, label %.loopexit68, !llvm.loop !131
 
-.lr.ph.split.split:                               ; preds = %.lr.ph.split.a, %bb.ai
-  %7 = phi i8 [ %8, %bb.ai ], [ %.pre109, %.lr.ph.split.a ] ; 5 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.ai ], [ %i.v, %.lr.ph.split.a ] ; 4 uses
-  %.047.in70 = phi i32 [ %i.ds, %bb.ai ], [ %i.q, %.lr.ph.split.a ]
-  %i.cw = phi i32 [ %i.dq, %bb.ai ], [ %i.q, %.lr.ph.split.a ] ; 6 uses
+.lr.ph.split.split:                               ; preds = %.lr.ph.split, %bb.ai
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.ai ], [ %i.v, %.lr.ph.split ] ; 4 uses
+  %.047.in70 = phi i32 [ %i.ds, %bb.ai ], [ %i.q, %.lr.ph.split ]
+  %i.cw = phi i32 [ %i.dq, %bb.ai ], [ %i.q, %.lr.ph.split ] ; 6 uses
   %i.cx = getelementptr inbounds nuw [56 x i8], ptr %i.s, i64 %indvars.iv ; 6 uses
+  %7 = load i8, ptr %1, align 1, !tbaa !31
   %.not57 = icmp eq i8 %7, 0
   br i1 %.not57, label %bb.ac, label %bb.ab
 
@@ -1713,11 +1716,9 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.cx, ptr nonnull align 8 %i.dl, i64 %i.do, i1 false)
   %i.dp = add nsw i32 %i.cw, -1                   ; 2 uses
   store i32 %i.dp, ptr @H5T_g.3, align 8, !tbaa !57
-  %.pre106 = load i8, ptr %1, align 1, !tbaa !31
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ag, %bb.ae, %bb.ac, %bb.ab, %bb.ah
-  %8 = phi i8 [ %7, %bb.ag ], [ %7, %bb.ae ], [ %7, %bb.ac ], [ %7, %bb.ab ], [ %.pre106, %bb.ah ]
   %i.dq = phi i32 [ %i.cw, %bb.ag ], [ %i.cw, %bb.ae ], [ %i.cw, %bb.ac ], [ %i.cw, %bb.ab ], [ %i.dp, %bb.ah ]
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
   %i.dr = icmp sgt i64 %indvars.iv, 0
@@ -2120,7 +2121,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 -1, 1) i32 @H5T__complete_copy(ptr noundef nonnull %0, ptr noundef %1, ptr nofree noundef readnone captures(address_is_null) %2, i1 noundef zeroext %3, ptr nofree noundef readonly captures(none) %4) unnamed_addr #0 {
+define internal fastcc range(i32 -1, 1) i32 @H5T__complete_copy(ptr noundef %0, ptr noundef %1, ptr nofree noundef readnone captures(address_is_null) %2, i1 noundef zeroext %3, ptr nofree noundef readonly captures(none) %4) unnamed_addr #0 {
 bb.a:
   %i.a = load i8, ptr @H5T_init_g, align 1, !tbaa !11, !range !12, !noundef !13
   %i.b = trunc nuw i8 %i.a to i1
@@ -2523,7 +2524,7 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %.sink.split, %bb.x
   %.048 = phi ptr [ null, %bb.x ], [ %.048.ph, %.sink.split ]
-  %i.cj = tail call fastcc i32 @H5T__complete_copy(ptr noundef %i.m, ptr noundef nonnull %0, ptr noundef %.048, i1 noundef zeroext true, ptr noundef nonnull @H5T_copy_reopen)
+  %i.cj = tail call fastcc i32 @H5T__complete_copy(ptr noundef nonnull %i.m, ptr noundef nonnull %0, ptr noundef %.048, i1 noundef zeroext true, ptr noundef nonnull @H5T_copy_reopen)
   %i.ck = icmp slt i32 %i.cj, 0
   br i1 %i.ck, label %bb.aa, label %.thread
 

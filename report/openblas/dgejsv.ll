@@ -202,15 +202,14 @@ bb.hi:                                            ; preds = %.lr.ph2723, %bb.hm
   %i.azn = trunc nuw nsw i64 %indvars.iv3072 to i32
   %i.azo = mul i32 %i.azk, %i.azn
   %i.azp = sext i32 %i.azo to i64
-  %i.azq = getelementptr inbounds [8 x i8], ptr %i.aa, i64 %i.azp ; 2 uses
+  %i.azq = getelementptr inbounds [8 x i8], ptr %i.aa, i64 %i.azp
   %i.azr = mul nsw i64 %indvars.iv3072, %i.azl
-  %.pre3170 = load double, ptr %i.azq, align 8, !tbaa !116
   %invariant.gep3462.a = getelementptr [8 x i8], ptr %i.aa, i64 %i.azr
   br label %bb.hj
 
 bb.hj:                                            ; preds = %bb.hi, %bb.hl
-  %19 = phi double [ %.pre3170, %bb.hi ], [ %20, %bb.hl ] ; 4 uses
   %indvars.iv3067 = phi i64 [ 1, %bb.hi ], [ %indvars.iv.next3068, %bb.hl ] ; 3 uses
+  %19 = load double, ptr %i.azq, align 8, !tbaa !116 ; 3 uses
   %i.azs = fcmp oge double %19, 0.000000e+00
   %i.azt = fneg double %19
   %i.azu = select i1 %i.azs, double %19, double %i.azt ; 2 uses
@@ -238,11 +237,9 @@ bb.hk:                                            ; preds = %bb.hj
   %i.bal = xor i1 %i.bak, %i.baj
   %i.bam = select i1 %i.bal, double %i.baf, double %.neg2239
   store double %i.bam, ptr %gep3463.a, align 8, !tbaa !116
-  %.pre3169 = load double, ptr %i.azq, align 8, !tbaa !116
   br label %bb.hl
 
 bb.hl:                                            ; preds = %bb.hj, %bb.hk
-  %20 = phi double [ %19, %bb.hj ], [ %.pre3169, %bb.hk ]
   %indvars.iv.next3068 = add nuw nsw i64 %indvars.iv3067, 1 ; 2 uses
   %exitcond3071.not = icmp eq i64 %indvars.iv.next3068, %indvars.iv3072
   br i1 %exitcond3071.not, label %bb.hm, label %bb.hj, !llvm.loop !52
@@ -438,18 +435,17 @@ bb.hs:                                            ; preds = %.lr.ph2699, %bb.hw
   %i.bdu = trunc nuw nsw i64 %indvars.iv3052 to i32
   %i.bdv = mul i32 %i.bdr, %i.bdu
   %i.bdw = sext i32 %i.bdv to i64
-  %i.bdx = getelementptr inbounds [8 x i8], ptr %i.aa, i64 %i.bdw ; 2 uses
+  %i.bdx = getelementptr inbounds [8 x i8], ptr %i.aa, i64 %i.bdw
   %i.bdy = mul nsw i64 %indvars.iv3052, %i.bds
-  %.pre3166 = load double, ptr %i.bdx, align 8, !tbaa !116
   %invariant.gep3456.a = getelementptr [8 x i8], ptr %i.aa, i64 %i.bdy
   br label %bb.ht
 
 bb.ht:                                            ; preds = %bb.hs, %bb.hv
-  %21 = phi double [ %.pre3166, %bb.hs ], [ %22, %bb.hv ] ; 4 uses
   %indvars.iv3047 = phi i64 [ 1, %bb.hs ], [ %indvars.iv.next3048, %bb.hv ] ; 3 uses
-  %i.bdz = fcmp oge double %21, 0.000000e+00
-  %i.bea = fneg double %21
-  %i.beb = select i1 %i.bdz, double %21, double %i.bea ; 2 uses
+  %20 = load double, ptr %i.bdx, align 8, !tbaa !116 ; 3 uses
+  %i.bdz = fcmp oge double %20, 0.000000e+00
+  %i.bea = fneg double %20
+  %i.beb = select i1 %i.bdz, double %20, double %i.bea ; 2 uses
   %i.bec = trunc nuw nsw i64 %indvars.iv3047 to i32
   %i.bed = mul i32 %i.bdr, %i.bec
   %i.bee = sext i32 %i.bed to i64
@@ -474,11 +470,9 @@ bb.hu:                                            ; preds = %bb.ht
   %i.bes = xor i1 %i.ber, %i.beq
   %i.bet = select i1 %i.bes, double %i.bem, double %.neg2207
   store double %i.bet, ptr %gep3457.a, align 8, !tbaa !116
-  %.pre3165 = load double, ptr %i.bdx, align 8, !tbaa !116
   br label %bb.hv
 
 bb.hv:                                            ; preds = %bb.ht, %bb.hu
-  %22 = phi double [ %21, %bb.ht ], [ %.pre3165, %bb.hu ]
   %indvars.iv.next3048 = add nuw nsw i64 %indvars.iv3047, 1 ; 2 uses
   %exitcond3051.not = icmp eq i64 %indvars.iv.next3048, %indvars.iv3052
   br i1 %exitcond3051.not, label %bb.hw, label %bb.ht, !llvm.loop !57

@@ -205,13 +205,15 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 296
   %i.j = load i8, ptr %i.i, align 8, !tbaa !62, !range !74, !noundef !75
   %i.k = trunc nuw i8 %i.j to i1
-  %27 = getelementptr inbounds nuw i8, ptr %0, i64 288
-  %28 = load i32, ptr %27, align 8
-  %29 = icmp eq i32 %28, 1
-  %or.cond = select i1 %i.k, i1 true, i1 %29
-  br i1 %or.cond, label %bb.dq, label %bb.b
+  br i1 %i.k, label %bb.dq, label %27
 
-bb.b:                                             ; preds = %bb.a
+27:                                               ; preds = %bb.a
+  %28 = getelementptr inbounds nuw i8, ptr %0, i64 288
+  %29 = load i32, ptr %28, align 8, !tbaa !64
+  %30 = icmp eq i32 %29, 1
+  br i1 %30, label %bb.dq, label %bb.b
+
+bb.b:                                             ; preds = %27
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 6 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !61
   %i.n = tail call noundef zeroext i1 @_ZNK17cmGeneratorTarget13IsChrpathUsedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(3187) %i.m, ptr noundef nonnull align 8 dereferenceable(32) %3)
@@ -614,7 +616,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit367: ; preds = %_Z
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #22
   br label %bb.dq
 
-bb.dq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit355, %bb.c, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit278, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit367, %bb.a, %bb.b
+bb.dq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit355, %bb.c, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit278, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit367, %bb.a, %27, %bb.b
   ret void
 
 bb.dr:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit361, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit284, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit169

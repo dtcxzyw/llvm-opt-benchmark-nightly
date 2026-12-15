@@ -205,14 +205,16 @@ bb.a:
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !96
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !96
-  %1 = icmp ne ptr %i.ab, %i.ad
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 152
-  %3 = load i8, ptr %2, align 8, !range !97
-  %4 = trunc nuw i8 %3 to i1
-  %or.cond = select i1 %1, i1 true, i1 %4
-  br i1 %or.cond, label %bb.e, label %bb.b
+  %1 = icmp eq ptr %i.ab, %i.ad
+  br i1 %1, label %2, label %bb.e
 
-bb.b:                                             ; preds = %bb.a
+2:                                                ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 152
+  %4 = load i8, ptr %3, align 8, !tbaa !86, !range !97, !noundef !98
+  %5 = trunc nuw i8 %4 to i1
+  br i1 %5, label %bb.e, label %bb.b
+
+bb.b:                                             ; preds = %2
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
   %i.af = load i32, ptr %i.ae, align 8, !tbaa !85
   %i.ag = icmp slt i32 %i.af, 0
@@ -379,7 +381,7 @@ bb.d:                                             ; preds = %bb.d, %.epil.prehea
   tail call void (i32, ptr, ...) @_ZN8rawspeed8writeLogENS_10DEBUG_PRIOEPKcz(i32 noundef 4096, ptr noundef nonnull @.str.2, i32 noundef %.018.lcssa)
   br label %bb.e
 
-bb.e:                                             ; preds = %._crit_edge27, %bb.b, %bb.a
+bb.e:                                             ; preds = %._crit_edge27, %bb.b, %2, %bb.a
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 152
   %i.cw = load i8, ptr %i.cv, align 8, !tbaa !86, !range !97, !noundef !98
   %i.cx = trunc nuw i8 %i.cw to i1

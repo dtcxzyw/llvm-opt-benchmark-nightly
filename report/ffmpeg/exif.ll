@@ -204,16 +204,19 @@ bb.ar:                                            ; preds = %bb.a, %bb.a
   %.not.i90 = icmp eq i32 %1, 0
   %i.ii = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 7 uses
   %i.ij = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
-  %.pre172 = load i32, ptr %i.ii, align 8, !tbaa !36 ; 2 uses
-  br i1 %.not.i90, label %.lr.ph.split.us, label %.lr.ph.split
+  br i1 %.not.i90, label %.lr.ph.split.us, label %.lr.ph.split.preheader
+
+.lr.ph.split.preheader:                           ; preds = %.lr.ph
+  %.pre146 = load i32, ptr %i.ii, align 8, !tbaa !36
+  br label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %tput32.exit95.us
-  %3 = phi i32 [ %4, %tput32.exit95.us ], [ %.pre172, %.lr.ph ]
   %.0113.us = phi i64 [ %i.ji, %tput32.exit95.us ], [ 0, %.lr.ph ] ; 3 uses
   %i.ik = load ptr, ptr %i.ih, align 8, !tbaa !31
   %i.il = getelementptr inbounds nuw [8 x i8], ptr %i.ik, i64 %.0113.us
-  %i.im = load i32, ptr %i.il, align 4, !tbaa !52
-  %.not.i.i91.us = icmp eq i32 %3, 0
+  %3 = load i32, ptr %i.il, align 4, !tbaa !52
+  %i.im = load i32, ptr %i.ii, align 8, !tbaa !36
+  %.not.i.i91.us = icmp eq i32 %i.im, 0
   br i1 %.not.i.i91.us, label %bb.as, label %.thread100.us
 
 bb.as:                                            ; preds = %.lr.ph.split.us
@@ -226,7 +229,7 @@ bb.as:                                            ; preds = %.lr.ph.split.us
   br i1 %i.is, label %bb.at, label %.thread100.us
 
 bb.at:                                            ; preds = %bb.as
-  %i.it = tail call i32 @llvm.bswap.i32(i32 %i.im)
+  %i.it = tail call i32 @llvm.bswap.i32(i32 %3)
   store i32 %i.it, ptr %i.io, align 1, !tbaa !31
   %i.iu = load ptr, ptr %0, align 8, !tbaa !33
   %i.iv = getelementptr inbounds nuw i8, ptr %i.iu, i64 4 ; 3 uses
@@ -257,20 +260,18 @@ bb.av:                                            ; preds = %bb.au
   %i.jg = load ptr, ptr %0, align 8, !tbaa !33
   %i.jh = getelementptr inbounds nuw i8, ptr %i.jg, i64 4
   store ptr %i.jh, ptr %0, align 8, !tbaa !33
-  %.pre171 = load i32, ptr %i.ii, align 8, !tbaa !36
   br label %tput32.exit95.us
 
 tput32.exit95.us:                                 ; preds = %bb.av, %.thread100.us
-  %4 = phi i32 [ %.pre171, %bb.av ], [ 1, %.thread100.us ]
   %i.ji = add nuw nsw i64 %.0113.us, 1            ; 2 uses
   %i.jj = load i32, ptr %i.if, align 8, !tbaa !42
   %i.jk = zext i32 %i.jj to i64
   %i.jl = icmp samesign ult i64 %i.ji, %i.jk
   br i1 %i.jl, label %.lr.ph.split.us, label %bytestream2_put_buffer.exit76, !llvm.loop !114
 
-.lr.ph.split:                                     ; preds = %.lr.ph, %tput32.exit95
-  %i.jm = phi i32 [ %i.kj, %tput32.exit95 ], [ %.pre172, %.lr.ph ]
-  %.0113 = phi i64 [ %i.kk, %tput32.exit95 ], [ 0, %.lr.ph ] ; 3 uses
+.lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %tput32.exit95
+  %i.jm = phi i32 [ %i.kj, %tput32.exit95 ], [ %.pre146, %.lr.ph.split.preheader ]
+  %.0113 = phi i64 [ %i.kk, %tput32.exit95 ], [ 0, %.lr.ph.split.preheader ] ; 3 uses
   %i.jn = load ptr, ptr %i.ih, align 8, !tbaa !31
   %i.jo = getelementptr inbounds nuw [8 x i8], ptr %i.jn, i64 %.0113
   %i.jp = load i32, ptr %i.jo, align 4, !tbaa !52

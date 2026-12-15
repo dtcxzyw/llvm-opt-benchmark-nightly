@@ -205,6 +205,7 @@ bb.af:                                            ; preds = %CompressorSerialize
 
 GenericVector_destroy.exit.i45:                   ; preds = %bb.af, %bb.ae
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.cw, i8 0, i64 32, i1 false)
+  %1 = getelementptr inbounds nuw i8, ptr %.sroa.5.097, i64 48
   %i.db = getelementptr inbounds nuw i8, ptr %.sroa.5.097, i64 72
   %i.dc = load ptr, ptr %i.db, align 8, !tbaa !39 ; 2 uses
   %.not.i.i3.i = icmp eq ptr %i.dc, null
@@ -221,7 +222,6 @@ bb.ah:                                            ; preds = %GenericVector_destr
   br label %CompressorSerializer_ParamSet_destroy.exit
 
 CompressorSerializer_ParamSet_destroy.exit:       ; preds = %bb.ag, %bb.ah
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.5.097, i64 48
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
   %i.df = icmp eq ptr %.sroa.5.277, null
   br i1 %i.df, label %CompressorSerializer_ParamSetMap_IterMut_next.exit.thread78.loopexit, label %bb.z, !llvm.loop !119

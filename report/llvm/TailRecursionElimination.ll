@@ -204,7 +204,7 @@ bb.eo:                                            ; preds = %bb.en
   br label %bb.ep
 
 bb.ep:                                            ; preds = %bb.eo, %bb.en
-  %i.aft = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %18, ptr noundef %i.afm) ; 0 uses
+  %i.aft = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %18, ptr noundef nonnull %i.afm) ; 0 uses
   br label %_ZN12_GLOBAL__N_123TailRecursionEliminator12processBlockERN4llvm10BasicBlockE.exit
 
 bb.eq:                                            ; preds = %.lr.ph
@@ -213,7 +213,7 @@ bb.eq:                                            ; preds = %.lr.ph
   br i1 %.not27.i, label %_ZN12_GLOBAL__N_123TailRecursionEliminator12processBlockERN4llvm10BasicBlockE.exit, label %bb.er
 
 bb.er:                                            ; preds = %bb.eq
-  %i.afv = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %18, ptr noundef %i.afu)
+  %i.afv = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %18, ptr noundef nonnull %i.afu)
   %i.afw = or i1 %.020.in84, %i.afv
   br label %_ZN12_GLOBAL__N_123TailRecursionEliminator12processBlockERN4llvm10BasicBlockE.exit
 
@@ -616,7 +616,7 @@ declare noundef ptr @_ZN4llvm26FoldReturnIntoUncondBranchEPNS_10ReturnInstEPNS_1
 declare void @_ZN4llvm14DomTreeUpdater8deleteBBEPNS_10BasicBlockE(ptr noundef nonnull align 8 dereferenceable(688), ptr noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %0, ptr noundef nonnull %1) unnamed_addr #3 align 2 {
+define internal fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_123TailRecursionEliminator13eliminateCallEPN4llvm8CallInstE(ptr noundef nonnull align 8 dereferenceable(264) %0, ptr noundef %1) unnamed_addr #3 align 2 {
 bb.a:
   %2 = alloca %"class.llvm::Twine", align 8       ; 6 uses
   %3 = alloca %"class.llvm::AttributeList", align 8 ; 4 uses
@@ -993,7 +993,7 @@ _ZNK4llvm25OptimizationRemarkEmitter7enabledEv.exit.thread.i: ; preds = %_ZNK4ll
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #19
   call void @llvm.experimental.noalias.scope.decl(metadata !411)
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #19, !noalias !411
-  call void @_ZN4llvm18OptimizationRemarkC1EPKcNS_9StringRefEPKNS_11InstructionE(ptr noundef nonnull align 8 dereferenceable(432) %17, ptr noundef nonnull @.str.3, ptr nonnull @.str.8, i64 18, ptr noundef nonnull %1) #19, !noalias !411
+  call void @_ZN4llvm18OptimizationRemarkC1EPKcNS_9StringRefEPKNS_11InstructionE(ptr noundef nonnull align 8 dereferenceable(432) %17, ptr noundef nonnull @.str.3, ptr nonnull @.str.8, i64 18, ptr noundef %1) #19, !noalias !411
   call void @_ZN4llvm30DiagnosticInfoOptimizationBase6insertENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(432) %17, ptr nonnull @.str.9, i64 37) #19, !noalias !411
   %i.el = getelementptr inbounds nuw i8, ptr %18, i64 8
   %i.em = getelementptr inbounds nuw i8, ptr %17, i64 8
@@ -1396,7 +1396,9 @@ bb.dy:                                            ; preds = %bb.dx
   br i1 %.not.i146, label %_ZNK4llvm10ReturnInst14getReturnValueEv.exit, label %_ZNK4llvm10ReturnInst14getReturnValueEv.exit.thread
 
 _ZNK4llvm10ReturnInst14getReturnValueEv.exit:     ; preds = %bb.dy
-  br i1 %i.ub, label %bb.dz, label %_ZNK4llvm10ReturnInst14getReturnValueEv.exit164
+  %23 = icmp eq ptr %1, null
+  %or.cond = or i1 %23, %i.ub
+  br i1 %or.cond, label %bb.dz, label %_ZNK4llvm10ReturnInst14getReturnValueEv.exit164
 
 _ZNK4llvm10ReturnInst14getReturnValueEv.exit.thread: ; preds = %bb.dy
   %i.adq = zext nneg i32 %i.adp to i64

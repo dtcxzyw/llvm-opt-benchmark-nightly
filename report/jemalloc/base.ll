@@ -190,7 +190,7 @@ bb.i:                                             ; preds = %bb.h
   br label %malloc_mutex_lock.exit
 
 malloc_mutex_lock.exit:                           ; preds = %bb.h, %bb.i
-  call fastcc void @base_extent_bump_alloc_post(ptr noundef nonnull %i.l, ptr noundef %i.f, i64 noundef %i.k, ptr noundef nonnull %i.l, i64 noundef 3968)
+  call fastcc void @base_extent_bump_alloc_post(ptr noundef nonnull %i.l, ptr noundef nonnull %i.f, i64 noundef %i.k, ptr noundef nonnull %i.l, i64 noundef 3968)
   %i.ba = getelementptr inbounds nuw i8, ptr %i.l, i64 96
   store atomic i8 0, ptr %i.ba monotonic, align 8
   %i.bb = call i32 @pthread_mutex_unlock(ptr noundef nonnull %i.ao) #10 ; 0 uses
@@ -593,7 +593,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 declare void @je_edata_avail_new(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc void @base_extent_bump_alloc_post(ptr noundef %0, ptr noundef nonnull %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) unnamed_addr #1 {
+define internal fastcc void @base_extent_bump_alloc_post(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr i8, ptr %1, i64 16
   %.val = load i64, ptr %i.a, align 8, !tbaa !21  ; 4 uses

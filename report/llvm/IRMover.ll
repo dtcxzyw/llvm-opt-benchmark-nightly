@@ -204,14 +204,16 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !366  ; 2 uses
   %i.h = load ptr, ptr %0, align 8, !tbaa !173, !nonnull !26, !align !27 ; 2 uses
-  %23 = icmp ne ptr %i.g, %i.h
-  %24 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %25 = load ptr, ptr %24, align 8
-  %.not65.a = icmp eq ptr %i.g, %25
-  %or.cond = select i1 %23, i1 %.not65.a, i1 false
-  br i1 %or.cond, label %bb.c, label %_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit
+  %.not65.a = icmp eq ptr %i.g, %i.h
+  br i1 %.not65.a, label %_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit, label %23
 
-bb.c:                                             ; preds = %bb.b
+23:                                               ; preds = %bb.b
+  %24 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %25 = load ptr, ptr %24, align 8, !tbaa !64
+  %.not65 = icmp eq ptr %i.g, %25
+  br i1 %.not65, label %bb.c, label %_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit
+
+bb.c:                                             ; preds = %23
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.j = load i32, ptr %i.i, align 4, !noalias !949
   %i.k = and i32 %i.j, 536870912
@@ -614,8 +616,8 @@ _ZN4llvm5ErrorD2Ev.exit94:                        ; preds = %.thread140, %_ZNSt8
   call fastcc void @_ZN12_GLOBAL__N_18IRLinker16updateAttributesERN4llvm11GlobalValueE(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.099.1.ph132)
   br label %_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit
 
-_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit:       ; preds = %_ZN4llvm8ExpectedIPNS_8ConstantEE9takeErrorEv.exit, %_ZNSt8optionalIN4llvm5ErrorEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.i, %.thread156.i, %.critedge80, %bb.ck, %bb.cm, %bb.co, %bb.cn, %bb.cp, %bb.cq, %_ZN4llvm5ErrorD2Ev.exit94, %bb.cv, %bb.cj, %bb.b, %bb.a
-  %.9 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ null, %_ZNSt8optionalIN4llvm5ErrorEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.i ], [ null, %.thread156.i ], [ %.sroa.099.1.ph132, %.critedge80 ], [ %.sroa.099.1.ph132, %bb.ck ], [ %.sroa.099.1.ph132, %bb.cq ], [ %.sroa.099.1.ph132, %bb.cp ], [ %.sroa.099.1.ph132, %bb.co ], [ %.sroa.099.1.ph132, %bb.cn ], [ null, %bb.cj ], [ %.sroa.099.1.ph132, %_ZN4llvm5ErrorD2Ev.exit94 ], [ %.sroa.099.1.ph132, %bb.cm ], [ %.sroa.099.1.ph132, %bb.cv ], [ null, %_ZN4llvm8ExpectedIPNS_8ConstantEE9takeErrorEv.exit ]
+_ZN4llvm8ExpectedIPNS_8ConstantEED2Ev.exit:       ; preds = %_ZN4llvm8ExpectedIPNS_8ConstantEE9takeErrorEv.exit, %_ZNSt8optionalIN4llvm5ErrorEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.i, %.thread156.i, %.critedge80, %bb.ck, %bb.cm, %bb.co, %bb.cn, %bb.cp, %bb.cq, %_ZN4llvm5ErrorD2Ev.exit94, %bb.cv, %bb.cj, %23, %bb.b, %bb.a
+  %.9 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ null, %23 ], [ null, %.thread156.i ], [ %.sroa.099.1.ph132, %.critedge80 ], [ %.sroa.099.1.ph132, %bb.ck ], [ %.sroa.099.1.ph132, %bb.cq ], [ %.sroa.099.1.ph132, %bb.cp ], [ %.sroa.099.1.ph132, %bb.co ], [ %.sroa.099.1.ph132, %bb.cn ], [ null, %bb.cj ], [ %.sroa.099.1.ph132, %_ZN4llvm5ErrorD2Ev.exit94 ], [ %.sroa.099.1.ph132, %bb.cm ], [ %.sroa.099.1.ph132, %bb.cv ], [ null, %_ZN4llvm8ExpectedIPNS_8ConstantEE9takeErrorEv.exit ], [ null, %_ZNSt8optionalIN4llvm5ErrorEEaSIS1_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS2_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES5_ISt6__and_IJSt9is_scalarIS1_ES6_IS1_NSt5decayIS9_E4typeEEEEESt16is_constructibleIS1_JS9_EESt13is_assignableIRS1_S9_EEERS2_E4typeEOS9_.exit.i ]
   ret ptr %.9
 }
 

@@ -205,7 +205,7 @@ sdefl_put.exit186.i:                              ; preds = %.lr.ph.i190.i, %.lr
   %i.acr = phi i32 [ %i.aid, %sdefl_match.exit.i ], [ %i.aae, %.preheader214.i ] ; 4 uses
   %indvars.iv258.i = phi i64 [ %indvars.iv.next259.i, %sdefl_match.exit.i ], [ 0, %.preheader214.i ] ; 2 uses
   %i.acs = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %indvars.iv258.i ; 4 uses
-  %i.act = load i32, ptr %i.acs, align 4          ; 5 uses
+  %i.act = load i32, ptr %i.acs, align 4          ; 4 uses
   %i.acu = icmp sgt i32 %i.act, -1
   br i1 %i.acu, label %.preheader.i, label %bb.db
 
@@ -216,13 +216,13 @@ sdefl_put.exit186.i:                              ; preds = %.lr.ph.i190.i, %.lr
   br i1 %i.acx, label %.lr.ph234.i, label %sdefl_match.exit.i
 
 .lr.ph234.i:                                      ; preds = %.preheader.i, %sdefl_put.exit204.i
-  %5 = phi i32 [ %6, %sdefl_put.exit204.i ], [ %i.act, %.preheader.i ] ; 2 uses
   %.27 = phi ptr [ %.28, %sdefl_put.exit204.i ], [ %.18, %.preheader.i ] ; 2 uses
-  %i.acy = phi i32 [ %i.ady, %sdefl_put.exit204.i ], [ %i.acw, %.preheader.i ]
-  %i.acz = phi i32 [ %i.adx, %sdefl_put.exit204.i ], [ %.pre269.i, %.preheader.i ]
-  %i.ada = phi i32 [ %i.adz, %sdefl_put.exit204.i ], [ %i.acr, %.preheader.i ] ; 2 uses
-  %.0118233.i = phi i32 [ %i.aea, %sdefl_put.exit204.i ], [ 0, %.preheader.i ] ; 2 uses
-  %i.adb = add nsw i32 %5, %.0118233.i
+  %5 = phi i32 [ %i.ady, %sdefl_put.exit204.i ], [ %i.acw, %.preheader.i ]
+  %i.acy = phi i32 [ %i.adx, %sdefl_put.exit204.i ], [ %.pre269.i, %.preheader.i ]
+  %i.acz = phi i32 [ %i.adz, %sdefl_put.exit204.i ], [ %i.acr, %.preheader.i ] ; 2 uses
+  %i.ada = phi i32 [ %i.aea, %sdefl_put.exit204.i ], [ 0, %.preheader.i ] ; 2 uses
+  %6 = load i32, ptr %i.acs, align 4
+  %i.adb = add nsw i32 %6, %i.ada
   %i.adc = sext i32 %i.adb to i64
   %i.add = getelementptr inbounds i8, ptr %2, i64 %i.adc
   %i.ade = load i8, ptr %i.add, align 1
@@ -232,10 +232,10 @@ sdefl_put.exit186.i:                              ; preds = %.lr.ph.i190.i, %.lr
   %i.adi = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.adf
   %i.adj = load i8, ptr %i.adi, align 1
   %i.adk = zext i8 %i.adj to i32
-  %i.adl = shl i32 %i.adh, %i.ada
-  %i.adm = or i32 %i.adl, %i.acz                  ; 3 uses
+  %i.adl = shl i32 %i.adh, %i.acz
+  %i.adm = or i32 %i.adl, %i.acy                  ; 3 uses
   store i32 %i.adm, ptr %0, align 4
-  %i.adn = add nsw i32 %i.ada, %i.adk             ; 3 uses
+  %i.adn = add nsw i32 %i.acz, %i.adk             ; 3 uses
   store i32 %i.adn, ptr %i.dp, align 4
   %i.ado = icmp sgt i32 %i.adn, 7
   br i1 %i.ado, label %.lr.ph.i202.i, label %sdefl_put.exit204.i
@@ -257,16 +257,14 @@ sdefl_put.exit186.i:                              ; preds = %.lr.ph.i190.i, %.lr
 
 sdefl_put.exit204.loopexit.i:                     ; preds = %.lr.ph.i202.i
   %.pre270.i = load i32, ptr %i.acv, align 4
-  %.pre354 = load i32, ptr %i.acs, align 4
   br label %sdefl_put.exit204.i
 
 sdefl_put.exit204.i:                              ; preds = %sdefl_put.exit204.loopexit.i, %.lr.ph234.i
-  %6 = phi i32 [ %.pre354, %sdefl_put.exit204.loopexit.i ], [ %5, %.lr.ph234.i ]
   %i.adx = phi i32 [ %i.ads, %sdefl_put.exit204.loopexit.i ], [ %i.adm, %.lr.ph234.i ] ; 2 uses
   %.28 = phi ptr [ %i.adv, %sdefl_put.exit204.loopexit.i ], [ %.27, %.lr.ph234.i ] ; 2 uses
-  %i.ady = phi i32 [ %.pre270.i, %sdefl_put.exit204.loopexit.i ], [ %i.acy, %.lr.ph234.i ] ; 2 uses
+  %i.ady = phi i32 [ %.pre270.i, %sdefl_put.exit204.loopexit.i ], [ %5, %.lr.ph234.i ] ; 2 uses
   %i.adz = phi i32 [ %i.adu, %sdefl_put.exit204.loopexit.i ], [ %i.adn, %.lr.ph234.i ] ; 2 uses
-  %i.aea = add nuw nsw i32 %.0118233.i, 1         ; 2 uses
+  %i.aea = add nuw nsw i32 %i.ada, 1              ; 2 uses
   %i.aeb = icmp slt i32 %i.aea, %i.ady
   br i1 %i.aeb, label %.lr.ph234.i, label %sdefl_match.exit.i
 

@@ -205,22 +205,21 @@ bb.c:                                             ; preds = %bb.b
 
 .preheader:                                       ; preds = %bb.c
   %i.y = zext nneg i32 %.03563 to i64
-  %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.y ; 3 uses
+  %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.y ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 2 ; 2 uses
-  %.pre78 = load i16, ptr %i.aa, align 2, !tbaa !300
   %.pre79.a = load i32, ptr %i.f, align 8, !tbaa !349
   %.pre80.a = load i16, ptr %i.g, align 4, !tbaa !350
-  %.pre82 = load i16, ptr %i.z, align 4, !tbaa !301
+  %.pre82 = load i16, ptr %i.aa, align 2, !tbaa !300
   br label %bb.d
 
 bb.d:                                             ; preds = %.preheader, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit
-  %i.ab = phi i16 [ %4, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %.pre82, %.preheader ] ; 2 uses
+  %i.ab = phi i16 [ %i.bf, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %.pre82, %.preheader ] ; 2 uses
   %i.ac = phi i16 [ %.sink, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %.pre80.a, %.preheader ]
   %i.ad = phi i32 [ %storemerge.i.i, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %.pre79.a, %.preheader ] ; 3 uses
-  %3 = phi i16 [ %i.bf, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %.pre78, %.preheader ] ; 2 uses
   %.133 = phi i32 [ %i.bg, %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit ], [ %i.u, %.preheader ]
-  %i.ae = zext i16 %i.ab to i32                   ; 2 uses
-  %i.af = zext i16 %3 to i32                      ; 3 uses
+  %3 = load i16, ptr %i.z, align 4, !tbaa !301
+  %i.ae = zext i16 %3 to i32                      ; 2 uses
+  %i.af = zext i16 %i.ab to i32                   ; 3 uses
   %i.ag = sub nsw i32 16, %i.af
   %i.ah = icmp sgt i32 %i.ad, %i.ag
   %i.ai = shl i32 %i.ae, %i.ad
@@ -253,7 +252,6 @@ bb.e:                                             ; preds = %bb.d
   %i.bc = add nsw i32 %i.af, -16
   %i.bd = add nsw i32 %i.bc, %i.ay
   %.pre77 = load i16, ptr %i.aa, align 2, !tbaa !300
-  %.pre81 = load i16, ptr %i.z, align 4, !tbaa !301
   br label %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit
 
 bb.f:                                             ; preds = %bb.d
@@ -261,8 +259,7 @@ bb.f:                                             ; preds = %bb.d
   br label %_ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit
 
 _ZN5boost5beast4zlib6detail14deflate_stream9send_codeEiPKNS3_7ct_dataE.exit: ; preds = %bb.e, %bb.f
-  %4 = phi i16 [ %.pre81, %bb.e ], [ %i.ab, %bb.f ]
-  %i.bf = phi i16 [ %.pre77, %bb.e ], [ %3, %bb.f ]
+  %i.bf = phi i16 [ %.pre77, %bb.e ], [ %i.ab, %bb.f ]
   %.sink = phi i16 [ %i.bb, %bb.e ], [ %i.ak, %bb.f ] ; 2 uses
   %storemerge.i.i = phi i32 [ %i.bd, %bb.e ], [ %i.be, %bb.f ] ; 2 uses
   store i16 %.sink, ptr %i.g, align 4, !tbaa !350

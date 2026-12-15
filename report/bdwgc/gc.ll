@@ -205,7 +205,7 @@ GC_release_mark_lock.exit143:                     ; preds = %bb.bf
   %.b106 = load i1, ptr @GC_debugging_started, align 4
   %i.fv = select i1 %i.fu, i1 true, i1 %.b106
   %i.fw = zext i1 %i.fv to i32
-  %i.fx = tail call fastcc ptr @GC_build_fl(ptr noundef %i.ec, i64 noundef %i.ag, i32 noundef %i.fw, ptr noundef null)
+  %i.fx = tail call fastcc ptr @GC_build_fl(ptr noundef nonnull %i.ec, i64 noundef %i.ag, i32 noundef %i.fw, ptr noundef null)
   store ptr %i.fx, ptr %2, align 8
   tail call fastcc void @GC_generic_lock(ptr noundef nonnull @mark_mutex)
   %i.fy = load i64, ptr @GC_fl_builder_count, align 8
@@ -257,7 +257,7 @@ GC_clear_stack.exit147:                           ; preds = %bb.bc
   %.b105 = load i1, ptr @GC_debugging_started, align 4
   %i.gq = select i1 %i.gp, i1 true, i1 %.b105
   %i.gr = zext i1 %i.gq to i32
-  %i.gs = tail call fastcc ptr @GC_build_fl(ptr noundef %i.ec, i64 noundef %i.ag, i32 noundef %i.gr, ptr noundef null)
+  %i.gs = tail call fastcc ptr @GC_build_fl(ptr noundef nonnull %i.ec, i64 noundef %i.ag, i32 noundef %i.gr, ptr noundef null)
   br label %bb.bn
 
 bb.bl:                                            ; preds = %bb.av
@@ -660,9 +660,9 @@ bb.m:                                             ; preds = %.lr.ph
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite, inaccessiblemem: readwrite) uwtable
-define internal fastcc nonnull ptr @GC_build_fl(ptr noundef nonnull %0, i64 noundef range(i64 0, -1) %1, i32 noundef %2, ptr noundef %3) unnamed_addr #20 {
+define internal fastcc ptr @GC_build_fl(ptr noundef %0, i64 noundef range(i64 0, -1) %1, i32 noundef %2, ptr noundef %3) unnamed_addr #20 {
 bb.a:
-  tail call void @llvm.prefetch.p0(ptr nonnull %0, i32 1, i32 3, i32 1)
+  tail call void @llvm.prefetch.p0(ptr %0, i32 1, i32 3, i32 1)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 3 uses
   tail call void @llvm.prefetch.p0(ptr nonnull %i.a, i32 1, i32 3, i32 1)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 3 uses
@@ -1065,7 +1065,7 @@ bb.q:                                             ; preds = %GC_set_hdr_marks.ex
   %i.cy = load ptr, ptr %i.b, align 16
   %i.cz = getelementptr inbounds nuw [8 x i8], ptr %i.cy, i64 %0
   %i.da = load ptr, ptr %i.cz, align 8
-  %i.db = tail call fastcc ptr @GC_build_fl(ptr noundef %i.bs, i64 noundef %i.m, i32 noundef %spec.store.select.i, ptr noundef %i.da)
+  %i.db = tail call fastcc ptr @GC_build_fl(ptr noundef nonnull %i.bs, i64 noundef %i.m, i32 noundef %spec.store.select.i, ptr noundef %i.da)
   %i.dc = load ptr, ptr %i.b, align 16
   %i.dd = getelementptr inbounds nuw [8 x i8], ptr %i.dc, i64 %0
   store ptr %i.db, ptr %i.dd, align 8

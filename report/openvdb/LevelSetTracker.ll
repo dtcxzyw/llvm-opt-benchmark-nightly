@@ -205,16 +205,18 @@ bb.a:
   %i.m = load i32, ptr %i.h, align 4, !tbaa !203
   %i.n = icmp eq i32 %i.m, 0
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %10 = load i32, ptr %i.o, align 8
-  %11 = icmp eq i32 %10, 0
-  %or.cond = select i1 %i.n, i1 %11, i1 false
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 60
-  %i.p = load i32, ptr %12, align 4
+  %i.p = load i32, ptr %i.o, align 8
   %.not.a = icmp eq i32 %i.p, 0
-  %or.cond56 = select i1 %or.cond, i1 %.not.a, i1 false
-  br i1 %or.cond56, label %bb.k, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
+  %or.cond56 = select i1 %i.n, i1 %.not.a, i1 false
+  br i1 %or.cond56, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
 
-_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread: ; preds = %bb.a
+_ZNK7openvdb5v13_04math5CoordneERKS2_.exit:       ; preds = %bb.a
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %11 = load i32, ptr %10, align 4, !tbaa !203
+  %.not = icmp eq i32 %11, 0
+  br i1 %.not, label %bb.k, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
+
+_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread: ; preds = %bb.a, %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
   %i.q = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
   store ptr %i.q, ptr %6, align 8, !tbaa !275
@@ -306,7 +308,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
   br label %bb.ae
 
-bb.k:                                             ; preds = %bb.a
+bb.k:                                             ; preds = %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit
   invoke void @_ZN7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeINS0_9ValueMaskELj3EEELj4EEELj5EEEE24enforceSameConfigurationINS3_INS3_INS4_IfLj3EEELj4EEELj5EEEEEvRKNS2_IT_EE(ptr noundef nonnull align 8 dereferenceable(68) %1)
           to label %bb.l unwind label %bb.m
 
@@ -709,19 +711,19 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 270336
   %i.b = load i32, ptr %i.a, align 8, !tbaa !203, !noalias !2725 ; 2 uses
   %i.c = add nsw i32 %i.b, 4095
-  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 270340
-  %.sroa.4.0.copyload.a = load i32, ptr %.sroa.4.0..sroa_idx.a, align 4, !tbaa !224 ; 2 uses
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 270344
-  %.sroa.5.0.copyload = load i32, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !224 ; 2 uses
+  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 270344
+  %.sroa.4.0.copyload.a = load i32, ptr %.sroa.4.0..sroa_idx.a, align 8, !tbaa !203, !noalias !2725 ; 2 uses
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 270340
+  %.sroa.5.0.copyload = load i32, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !224 ; 2 uses
   %i.d = load i32, ptr %1, align 4, !tbaa !203
   %i.e = icmp slt i32 %i.b, %i.d
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 3 uses
   %i.g = load i32, ptr %i.f, align 4
-  %i.h = icmp slt i32 %.sroa.4.0.copyload.a, %i.g
+  %i.h = icmp slt i32 %.sroa.5.0.copyload, %i.g
   %or.cond = select i1 %i.e, i1 true, i1 %i.h
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.j = load i32, ptr %i.i, align 4
-  %i.k = icmp slt i32 %.sroa.5.0.copyload, %i.j
+  %i.k = icmp slt i32 %.sroa.4.0.copyload.a, %i.j
   %or.cond34 = select i1 %or.cond, i1 true, i1 %i.k
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 3 uses
   %i.m = load i32, ptr %i.l, align 4
@@ -730,8 +732,8 @@ bb.a:
   br i1 %or.cond37, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.o = add nsw i32 %.sroa.5.0.copyload, 4095
-  %i.p = add nsw i32 %.sroa.4.0.copyload.a, 4095
+  %i.o = add nsw i32 %.sroa.4.0.copyload.a, 4095
+  %i.p = add nsw i32 %.sroa.5.0.copyload, 4095
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.r = load i32, ptr %i.q, align 4, !tbaa !203
   %i.s = icmp slt i32 %i.r, %i.p
@@ -1054,19 +1056,19 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 33792
   %i.b = load i32, ptr %i.a, align 8, !tbaa !203, !noalias !2738 ; 2 uses
   %i.c = add nsw i32 %i.b, 127
-  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 33796
-  %.sroa.4.0.copyload.a = load i32, ptr %.sroa.4.0..sroa_idx.a, align 4, !tbaa !224 ; 2 uses
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 33800
-  %.sroa.5.0.copyload = load i32, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !224 ; 2 uses
+  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 33800
+  %.sroa.4.0.copyload.a = load i32, ptr %.sroa.4.0..sroa_idx.a, align 8, !tbaa !203, !noalias !2738 ; 2 uses
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 33796
+  %.sroa.5.0.copyload = load i32, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !224 ; 2 uses
   %i.d = load i32, ptr %1, align 4, !tbaa !203
   %i.e = icmp slt i32 %i.b, %i.d
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 3 uses
   %i.g = load i32, ptr %i.f, align 4
-  %i.h = icmp slt i32 %.sroa.4.0.copyload.a, %i.g
+  %i.h = icmp slt i32 %.sroa.5.0.copyload, %i.g
   %or.cond = select i1 %i.e, i1 true, i1 %i.h
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.j = load i32, ptr %i.i, align 4
-  %i.k = icmp slt i32 %.sroa.5.0.copyload, %i.j
+  %i.k = icmp slt i32 %.sroa.4.0.copyload.a, %i.j
   %or.cond29 = select i1 %or.cond, i1 true, i1 %i.k
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 3 uses
   %i.m = load i32, ptr %i.l, align 4
@@ -1075,8 +1077,8 @@ bb.a:
   br i1 %or.cond32, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.o = add nsw i32 %.sroa.5.0.copyload, 127
-  %i.p = add nsw i32 %.sroa.4.0.copyload.a, 127
+  %i.o = add nsw i32 %.sroa.4.0.copyload.a, 127
+  %i.p = add nsw i32 %.sroa.5.0.copyload, 127
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.r = load i32, ptr %i.q, align 4, !tbaa !203
   %i.s = icmp slt i32 %i.r, %i.p
@@ -1432,8 +1434,8 @@ bb.a:
   %i.s = load i32, ptr %i.r, align 4              ; 2 uses
   %i.t = icmp slt i32 %i.s, %i.c
   %or.cond63 = select i1 %or.cond60, i1 true, i1 %i.t
-  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.v = load i32, ptr %i.u, align 4              ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.v = load i32, ptr %i.u, align 4
   %i.w = icmp slt i32 %i.v, %i.f
   %or.cond67 = select i1 %or.cond63, i1 true, i1 %i.w
   br i1 %or.cond67, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit.thread, label %_ZNK7openvdb5v13_04math9CoordBBox8isInsideERKS2_.exit
@@ -1673,10 +1675,12 @@ bb.l:                                             ; preds = %_ZN7openvdb5v13_04t
   %.sroa.23.12.extract.trunc38 = trunc i64 %.sroa.23.1 to i32
   %i.cq = tail call i32 @llvm.smax.i32(i32 %i.s, i32 %.sroa.23.12.extract.trunc38)
   store i32 %i.cq, ptr %i.r, align 4, !tbaa !203
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
+  %4 = load i32, ptr %3, align 4, !tbaa !203
   %.sroa.23.16.extract.shift51 = lshr i64 %.sroa.23.1, 32
   %.sroa.23.16.extract.trunc52 = trunc nuw i64 %.sroa.23.16.extract.shift51 to i32
-  %i.cr = tail call i32 @llvm.smax.i32(i32 %i.v, i32 %.sroa.23.16.extract.trunc52)
-  store i32 %i.cr, ptr %i.u, align 4, !tbaa !203
+  %i.cr = tail call i32 @llvm.smax.i32(i32 %4, i32 %.sroa.23.16.extract.trunc52)
+  store i32 %i.cr, ptr %3, align 4, !tbaa !203
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
   %i.ct = load i32, ptr %i.cs, align 4, !tbaa !203
   %i.cu = tail call i32 @llvm.smax.i32(i32 %i.ct, i32 %.sroa.37.1)
@@ -2079,16 +2083,18 @@ bb.a:
   %i.m = load i32, ptr %i.h, align 4, !tbaa !203
   %i.n = icmp eq i32 %i.m, 0
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %10 = load i32, ptr %i.o, align 8
-  %11 = icmp eq i32 %10, 0
-  %or.cond = select i1 %i.n, i1 %11, i1 false
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 60
-  %i.p = load i32, ptr %12, align 4
+  %i.p = load i32, ptr %i.o, align 8
   %.not.a = icmp eq i32 %i.p, 0
-  %or.cond56 = select i1 %or.cond, i1 %.not.a, i1 false
-  br i1 %or.cond56, label %bb.k, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
+  %or.cond56 = select i1 %i.n, i1 %.not.a, i1 false
+  br i1 %or.cond56, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
 
-_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread: ; preds = %bb.a
+_ZNK7openvdb5v13_04math5CoordneERKS2_.exit:       ; preds = %bb.a
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %11 = load i32, ptr %10, align 4, !tbaa !203
+  %.not = icmp eq i32 %11, 0
+  br i1 %.not, label %bb.k, label %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread
+
+_ZNK7openvdb5v13_04math5CoordneERKS2_.exit.thread: ; preds = %bb.a, %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
   %i.q = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
   store ptr %i.q, ptr %6, align 8, !tbaa !275
@@ -2180,7 +2186,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
   br label %bb.ae
 
-bb.k:                                             ; preds = %bb.a
+bb.k:                                             ; preds = %_ZNK7openvdb5v13_04math5CoordneERKS2_.exit
   invoke void @_ZN7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeINS0_9ValueMaskELj3EEELj4EEELj5EEEE24enforceSameConfigurationINS3_INS3_INS4_IdLj3EEELj4EEELj5EEEEEvRKNS2_IT_EE(ptr noundef nonnull align 8 dereferenceable(72) %1)
           to label %bb.l unwind label %bb.m
 

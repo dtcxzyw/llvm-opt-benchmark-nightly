@@ -204,15 +204,23 @@ define weak_odr dso_local noundef zeroext i1 @_ZNK4pbrt12SquareMatrixILi4EE10IsI
   %i.v = fcmp une float %i.u, 0.000000e+00
   %or.cond87 = select i1 %or.cond84, i1 true, i1 %i.v
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %1 = load float, ptr %i.w, align 4
-  %2 = fcmp une float %1, 0.000000e+00
-  %or.cond90 = select i1 %or.cond87, i1 true, i1 %2
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 60
-  %i.x = load float, ptr %3, align 4
-  %i.y = fcmp une float %i.x, 1.000000e+00
-  %or.cond93 = select i1 %or.cond90, i1 true, i1 %i.y
-  %spec.select = select i1 %or.cond93, i1 false, i1 true
-  ret i1 %spec.select
+  %i.x = load float, ptr %i.w, align 4
+  %i.y = fcmp une float %i.x, 0.000000e+00
+  %spec.select = select i1 %or.cond87, i1 true, i1 %i.y
+  br i1 %spec.select, label %.thread.loopexit, label %1
+
+1:                                                ; preds = %.thread.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %3 = load float, ptr %2, align 4, !tbaa !10
+  %4 = fcmp une float %3, 1.000000e+00
+  br i1 %4, label %.thread.loopexit, label %.thread
+
+.thread.loopexit:                                 ; preds = %1, %.thread.a
+  br label %.thread
+
+.thread:                                          ; preds = %1, %.thread.loopexit
+  %5 = phi i1 [ false, %.thread.loopexit ], [ true, %1 ]
+  ret i1 %5
 }
 
 ; Function Attrs: mustprogress uwtable

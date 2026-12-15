@@ -204,7 +204,7 @@ bb.ab:                                            ; preds = %bb.aa
   unreachable
 
 bb.ac:                                            ; preds = %bb.aa
-  %i.gm = tail call fastcc i32 @count_distance(ptr noundef %.1279.i)
+  %i.gm = tail call fastcc i32 @count_distance(ptr noundef nonnull %.1279.i)
   %.1.val.i = load ptr, ptr %.1279.i, align 8, !tbaa !19
   %i.gn = getelementptr i8, ptr %.1.val.i, i64 72
   %.1.val.val.i = load i32, ptr %i.gn, align 8, !tbaa !143 ; 2 uses
@@ -607,8 +607,11 @@ declare i32 @unlink_or_warn(ptr noundef) local_unnamed_addr #3
 declare void @BUG_fl(ptr noundef, i32 noundef, ptr noundef, ...) local_unnamed_addr #7
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc i32 @count_distance(ptr nofree noundef nonnull readonly captures(none) %0) unnamed_addr #10 {
-bb.a:
+define internal fastcc i32 @count_distance(ptr nofree noundef readonly captures(address_is_null) %0) unnamed_addr #10 {
+  %.not32 = icmp eq ptr %0, null
+  br i1 %.not32, label %.thread, label %bb.a
+
+bb.a:                                             ; preds = %1
   %i.a = load ptr, ptr %0, align 8, !tbaa !19     ; 2 uses
   %i.b = load i64, ptr %i.a, align 8              ; 2 uses
   %i.c = lshr i64 %i.b, 32
@@ -642,7 +645,7 @@ bb.a:
 .lr.ph:                                           ; preds = %.preheader, %.lr.ph
   %.01531 = phi ptr [ %.015, %.lr.ph ], [ %.01528, %.preheader ] ; 2 uses
   %.230 = phi i32 [ %i.p, %.lr.ph ], [ %spec.select, %.preheader ]
-  %i.o = tail call fastcc i32 @count_distance(ptr noundef %.01531)
+  %i.o = tail call fastcc i32 @count_distance(ptr noundef nonnull %.01531)
   %i.p = add nsw i32 %i.o, %.230                  ; 2 uses
   %.015.in = getelementptr inbounds nuw i8, ptr %.01531, i64 8
   %.015 = load ptr, ptr %.015.in, align 8, !tbaa !20 ; 2 uses
@@ -659,8 +662,8 @@ bb.a:
   %.not20 = icmp eq i32 %i.u, 0
   br i1 %.not20, label %.lr.ph39, label %.thread
 
-.thread:                                          ; preds = %.loopexit, %.lr.ph39, %bb.a
-  %.016.lcssa = phi i32 [ 0, %bb.a ], [ %.4, %.loopexit ], [ %spec.select, %.lr.ph39 ]
+.thread:                                          ; preds = %.loopexit, %.lr.ph39, %bb.a, %1
+  %.016.lcssa = phi i32 [ 0, %1 ], [ 0, %bb.a ], [ %spec.select, %.lr.ph39 ], [ %.4, %.loopexit ]
   ret i32 %.016.lcssa
 }
 

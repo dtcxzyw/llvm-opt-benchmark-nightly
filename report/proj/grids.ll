@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.al, %bb.y
   %i.em = phi <2 x double> [ %i.ei, %bb.y ], [ %i.gw, %bb.al ] ; 2 uses
   %i.en = extractelement <2 x double> %i.el, i64 0 ; 2 uses
   %i.eo = extractelement <2 x double> %i.el, i64 1 ; 2 uses
-  %i.ep = tail call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %i.en, double %i.eo, ptr noundef %.0.i, i1 noundef zeroext true) ; 2 uses
+  %i.ep = tail call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %i.en, double %i.eo, ptr noundef nonnull %.0.i, i1 noundef zeroext true) ; 2 uses
   %i.eq = extractvalue { double, double } %i.ep, 0 ; 2 uses
   %i.er = extractvalue { double, double } %i.ep, 1
   %i.es = load ptr, ptr %.0.i, align 8, !tbaa !63
@@ -493,7 +493,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 64
   %i.ag = load double, ptr %i.af, align 8, !tbaa !60
   %i.ah = fsub double %3, %i.ag                   ; 2 uses
-  %i.ai = call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %.sroa.0.0, double %i.ah, ptr noundef %i.c, i1 noundef zeroext false) ; 3 uses
+  %i.ai = call fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %.sroa.0.0, double %i.ah, ptr noundef nonnull %i.c, i1 noundef zeroext false) ; 3 uses
   %i.aj = load ptr, ptr %i.c, align 8, !tbaa !63
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 32
   %i.al = load ptr, ptr %i.ak, align 8
@@ -537,7 +537,7 @@ bb.m:                                             ; preds = %bb.d, %.thread, %bb
 declare void @_Z16proj_coord_errorv(ptr dead_on_unwind writable sret(%union.PJ_COORD) align 8) local_unnamed_addr #11
 
 ; Function Attrs: mustprogress uwtable
-define internal fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %0, double %1, ptr noundef nonnull %2, i1 noundef zeroext %3) unnamed_addr #2 {
+define internal fastcc { double, double } @_ZN5osgeo4projL20pj_hgrid_interpolateE5PJ_LPPKNS0_19HorizontalShiftGridEb(double %0, double %1, ptr noundef %2, i1 noundef zeroext %3) unnamed_addr #2 {
 bb.a:
   %i.a = alloca float, align 4                    ; 5 uses
   %i.b = alloca float, align 4                    ; 5 uses

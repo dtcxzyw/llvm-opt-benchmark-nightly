@@ -204,14 +204,16 @@ bb.d:                                             ; preds = %bb.c
   %i.t = and i32 %1, 255                          ; 3 uses
   %i.u = lshr i32 %i.t, 1                         ; 3 uses
   %i.v = icmp eq i32 %i.s, 15
-  br i1 %i.v, label %bb.e, label %bb.f
+  br i1 %i.v, label %7, label %bb.f
 
-bb.e:                                             ; preds = %bb.d
+7:                                                ; preds = %bb.d
+  br i1 %i.l, label %.critedge, label %bb.e
+
+bb.e:                                             ; preds = %7
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 188
-  %i.x = load i32, ptr %i.w, align 4
-  %.not131 = icmp ne i32 %i.x, 0
-  %or.cond169.not = select i1 %i.l, i1 true, i1 %.not131
-  br i1 %or.cond169.not, label %.critedge, label %bb.f
+  %i.x = load i32, ptr %i.w, align 4, !tbaa !45
+  %.not131 = icmp eq i32 %i.x, 0
+  br i1 %.not131, label %bb.f, label %.critedge
 
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.y = icmp eq i32 %i.u, 0
@@ -465,8 +467,8 @@ bb.z:                                             ; preds = %bb.y, %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.sink.split, %bb.g, %bb.c, %bb.a, %bb.j, %bb.i, %bb.e, %bb.f, %bb.b
-  %.12 = phi i1 [ false, %bb.j ], [ true, %bb.a ], [ false, %bb.b ], [ false, %bb.i ], [ %.12.ph, %.critedge.sink.split ], [ false, %bb.g ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.c ]
+.critedge:                                        ; preds = %.critedge.sink.split, %bb.g, %bb.c, %bb.a, %bb.j, %bb.i, %7, %bb.f, %bb.e, %bb.b
+  %.12 = phi i1 [ false, %bb.j ], [ true, %bb.a ], [ false, %bb.b ], [ %.12.ph, %.critedge.sink.split ], [ false, %bb.e ], [ false, %bb.g ], [ false, %bb.f ], [ false, %7 ], [ false, %bb.c ], [ false, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   ret i1 %.12
 }

@@ -204,7 +204,7 @@ bb.a:                                             ; preds = %.preheader104
 
 bb.b:                                             ; preds = %bb.a, %.preheader104
   %.9 = phi i32 [ 13, %bb.a ], [ %.194107, %.preheader104 ]
-  %i.by = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.234, ptr noundef nonnull %i.bv) ; 0 uses
+  %i.by = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.234, ptr noundef %i.bv) ; 0 uses
   %i.bz = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bv) #19
   %i.ca = trunc i64 %i.bz to i32
   %i.cb = add nsw i32 %.9, 1

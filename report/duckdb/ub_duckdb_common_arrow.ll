@@ -204,11 +204,10 @@ _ZN13duckdb_yyjsonL25unsafe_yyjson_equals_strnEPvPKcm.exit: ; preds = %.lr.ph306
 bb.z:                                             ; preds = %_ZN13duckdb_yyjsonL25unsafe_yyjson_equals_strnEPvPKcm.exit
   %i.dp = getelementptr inbounds nuw i8, ptr %.011.i108305, i64 16 ; 2 uses
   %i.dq = load i64, ptr %i.dp, align 8, !tbaa !572
-  %26 = trunc i64 %i.dq to i8
-  %27 = and i8 %26, 7
-  switch i8 %27, label %_ZN13duckdb_yyjsonL14yyjson_obj_getEPNS_10yyjson_valEPKc.exit.thread [
-    i8 5, label %bb.aa
-    i8 7, label %bb.al
+  %26 = and i64 %i.dq, 7
+  switch i64 %26, label %_ZN13duckdb_yyjsonL14yyjson_obj_getEPNS_10yyjson_valEPKc.exit.thread [
+    i64 5, label %bb.aa
+    i64 7, label %bb.al
   ]
 
 bb.aa:                                            ; preds = %bb.z

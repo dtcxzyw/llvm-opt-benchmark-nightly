@@ -205,7 +205,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc330, %_ZNSt6v
   %i.wd = getelementptr inbounds nuw i8, ptr %6, i64 4
   %i.we = getelementptr inbounds nuw i8, ptr %6, i64 24
   %i.wf = load ptr, ptr %i.we, align 8
-  %i.wg = getelementptr inbounds nuw i8, ptr %6, i64 128 ; 2 uses
+  %i.wg = getelementptr inbounds nuw i8, ptr %6, i64 128
   %i.wh = getelementptr inbounds nuw i8, ptr %0, i64 1716
   %i.wi = getelementptr inbounds nuw i8, ptr %0, i64 1736
   %i.wj = getelementptr inbounds nuw i8, ptr %0, i64 1840
@@ -281,7 +281,6 @@ bb.cd:                                            ; preds = %_ZNSt3mapIiiSt4less
   br i1 %i.xj, label %.lr.ph471, label %._crit_edge472
 
 .lr.ph471:                                        ; preds = %.preheader
-  %.pre526 = load i64, ptr %i.wg, align 8
   %i.xk = trunc nuw nsw i64 %indvars.iv511 to i32
   br label %bb.ch
 
@@ -341,10 +340,10 @@ _ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED2Ev.exit362: ; preds = %_ZNSt3mapIiiSt4l
 
 bb.ch:                                            ; preds = %.lr.ph471, %bb.ck
   %i.xy = phi i32 [ %i.xh, %.lr.ph471 ], [ %i.yx, %bb.ck ] ; 2 uses
-  %14 = phi i64 [ %.pre526, %.lr.ph471 ], [ %15, %bb.ck ] ; 3 uses
   %indvars.iv508 = phi i64 [ 0, %.lr.ph471 ], [ %indvars.iv.next509, %bb.ck ] ; 3 uses
   %i.xz = load i32, ptr %i.wd, align 4, !tbaa !64
   %i.ya = icmp slt i32 %i.xz, 2
+  %14 = load i64, ptr %i.wg, align 8
   %i.yb = mul i64 %14, %indvars.iv511
   %.sink.idx.i363 = select i1 %i.ya, i64 0, i64 %i.yb
   %.sink.i364 = getelementptr inbounds nuw i8, ptr %i.wf, i64 %.sink.idx.i363
@@ -380,13 +379,11 @@ bb.cj:                                            ; preds = %bb.ci
   %i.yv = sext i32 %i.yo to i64
   %i.yw = getelementptr inbounds [4 x i8], ptr %.sink.i368, i64 %i.yv
   store i32 %i.bt, ptr %i.yw, align 4, !tbaa !44
-  %.pre525 = load i64, ptr %i.wg, align 8
   %.pre527 = load i32, ptr %i.wc, align 4, !tbaa !131
   br label %bb.ck
 
 bb.ck:                                            ; preds = %bb.ch, %bb.ci, %bb.cj
   %i.yx = phi i32 [ %i.xy, %bb.ch ], [ %i.xy, %bb.ci ], [ %.pre527, %bb.cj ] ; 4 uses
-  %15 = phi i64 [ %14, %bb.ch ], [ %14, %bb.ci ], [ %.pre525, %bb.cj ]
   %indvars.iv.next509 = add nuw nsw i64 %indvars.iv508, 1 ; 2 uses
   %i.yy = sext i32 %i.yx to i64
   %i.yz = icmp slt i64 %indvars.iv.next509, %i.yy
@@ -423,7 +420,7 @@ bb.a:
   %i.c = load i32, ptr %i.b, align 8              ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 13 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 13 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 128 ; 13 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 128 ; 17 uses
   %i.g = add nsw i32 %2, -2                       ; 2 uses
   %i.h = icmp sgt i32 %2, 1                       ; 5 uses
   %i.i = icmp sgt i32 %2, 0                       ; 5 uses
@@ -451,7 +448,6 @@ bb.a:
   %i.ab = load i32, ptr %i.d, align 4
   %i.ac = icmp slt i32 %i.ab, 2                   ; 5 uses
   %i.ad = load ptr, ptr %i.e, align 8
-  %4 = load i64, ptr %i.f, align 8                ; 5 uses
   %i.ae = zext nneg i32 %2 to i64
   %invariant.gep49 = getelementptr i8, ptr %i.ad, i64 %i.ae ; 5 uses
   %i.af = add nuw nsw i32 %2, 1                   ; 10 uses
@@ -499,6 +495,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.aa, label %bb.g, label %.thread44
 
 bb.g:                                             ; preds = %.thread42
+  %4 = load i64, ptr %i.f, align 8
   %i.aq = mul i64 %4, %i.ak
   %.sink.idx.i.2 = select i1 %i.ac, i64 0, i64 %i.aq
   %gep50 = getelementptr i8, ptr %invariant.gep49, i64 %.sink.idx.i.2
@@ -602,7 +599,8 @@ bb.r:                                             ; preds = %.thread.1
   br i1 %i.aa, label %bb.s, label %.thread44.1
 
 bb.s:                                             ; preds = %.thread42.1
-  %i.bx = mul i64 %4, %i.br
+  %5 = load i64, ptr %i.f, align 8
+  %i.bx = mul i64 %5, %i.br
   %.sink.idx.i.2.1 = select i1 %i.ac, i64 0, i64 %i.bx
   %gep50.1 = getelementptr i8, ptr %invariant.gep49, i64 %.sink.idx.i.2.1
   %i.by = load i8, ptr %gep50.1, align 1, !tbaa !29
@@ -698,7 +696,8 @@ bb.ab:                                            ; preds = %.thread.2
   br i1 %i.aa, label %bb.ac, label %.thread44.2
 
 bb.ac:                                            ; preds = %.thread42.2
-  %i.dd = mul i64 %4, %i.cx
+  %6 = load i64, ptr %i.f, align 8
+  %i.dd = mul i64 %6, %i.cx
   %.sink.idx.i.2.2 = select i1 %i.ac, i64 0, i64 %i.dd
   %gep50.2 = getelementptr i8, ptr %invariant.gep49, i64 %.sink.idx.i.2.2
   %i.de = load i8, ptr %gep50.2, align 1, !tbaa !29
@@ -795,7 +794,8 @@ bb.al:                                            ; preds = %.thread.3
   br i1 %i.aa, label %bb.am, label %.thread44.3
 
 bb.am:                                            ; preds = %.thread42.3
-  %i.ek = mul i64 %4, %i.ee
+  %7 = load i64, ptr %i.f, align 8
+  %i.ek = mul i64 %7, %i.ee
   %.sink.idx.i.2.3 = select i1 %i.ac, i64 0, i64 %i.ek
   %gep50.3 = getelementptr i8, ptr %invariant.gep49, i64 %.sink.idx.i.2.3
   %i.el = load i8, ptr %gep50.3, align 1, !tbaa !29
@@ -892,7 +892,8 @@ bb.av:                                            ; preds = %.thread.4
   br i1 %i.aa, label %bb.aw, label %.thread44.4
 
 bb.aw:                                            ; preds = %.thread42.4
-  %i.fr = mul i64 %4, %i.fl
+  %8 = load i64, ptr %i.f, align 8
+  %i.fr = mul i64 %8, %i.fl
   %.sink.idx.i.2.4 = select i1 %i.ac, i64 0, i64 %i.fr
   %gep50.4 = getelementptr i8, ptr %invariant.gep49, i64 %.sink.idx.i.2.4
   %i.fs = load i8, ptr %gep50.4, align 1, !tbaa !29

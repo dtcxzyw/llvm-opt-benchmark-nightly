@@ -205,7 +205,7 @@ bb.ds:                                            ; preds = %bb.dr, %bb.dq
 
 bb.dt:                                            ; preds = %bb.ds
   %i.qj = load ptr, ptr %i.bl, align 8, !tbaa !126
-  %i.qk = call fastcc i32 @and_cclass(ptr noundef %.0218.ph, ptr noundef %.0221.ph, ptr noundef %i.qj) ; 2 uses
+  %i.qk = call fastcc i32 @and_cclass(ptr noundef nonnull %.0218.ph, ptr noundef %.0221.ph, ptr noundef %i.qj) ; 2 uses
   %.not296 = icmp eq i32 %i.qk, 0
   br i1 %.not296, label %bb.du, label %prs_posix_bracket.exit.thread
 
@@ -271,7 +271,7 @@ bb.ec:                                            ; preds = %bb.eb, %bb.ea
 
 bb.ed:                                            ; preds = %bb.ec
   %i.qy = load ptr, ptr %i.bl, align 8, !tbaa !126
-  %i.qz = call fastcc i32 @and_cclass(ptr noundef %.0218.ph, ptr noundef %.0221.ph, ptr noundef %i.qy) ; 2 uses
+  %i.qz = call fastcc i32 @and_cclass(ptr noundef nonnull %.0218.ph, ptr noundef %.0221.ph, ptr noundef %i.qy) ; 2 uses
   %.not288 = icmp eq i32 %i.qz, 0
   br i1 %.not288, label %bb.ee, label %prs_posix_bracket.exit.thread
 
@@ -674,7 +674,7 @@ add_code_range.exit.thread:                       ; preds = %bb.p, %bb.l, %add_c
 }
 
 ; Function Attrs: nounwind memory(readwrite, target_mem: none) uwtable
-define internal fastcc range(i32 -205, 1) i32 @and_cclass(ptr nofree noundef nonnull captures(address) %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #14 {
+define internal fastcc range(i32 -205, 1) i32 @and_cclass(ptr nofree noundef captures(address) %0, ptr nofree noundef nonnull readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #14 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 12 uses
   %i.b = alloca [8 x i32], align 16               ; 5 uses
