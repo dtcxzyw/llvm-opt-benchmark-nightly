@@ -205,7 +205,7 @@ _RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs4wP2HXfJTCR
 define void @_RNvNtNtCsa5QsYiPB8Gl_5image6images8dynimage16load_from_memory(ptr dead_on_unwind noalias nofree noundef writable sret([64 x i8]) align 8 captures(address) dereferenceable(64) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef range(i64 0, -9223372036854775808) %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [80 x i8], align 8                ; 4 uses
-  %i.b = alloca [80 x i8], align 8                ; 11 uses
+  %i.b = alloca [80 x i8], align 16               ; 10 uses
   %i.c = alloca [80 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
@@ -213,16 +213,14 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store ptr %1, ptr %i.d, align 8, !alias.scope !1394
   %.sroa.4.0..sroa_idx6 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i64 %2, ptr %.sroa.4.0..sroa_idx6, align 8, !alias.scope !1394
+  store i64 %2, ptr %.sroa.4.0..sroa_idx6, align 16, !alias.scope !1394
   %.sroa.58.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 72
   store i64 0, ptr %.sroa.58.0..sroa_idx, align 8, !alias.scope !1394
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store i64 -2, ptr %i.e, align 8, !alias.scope !1395
-  store i64 1, ptr %i.b, align 8, !alias.scope !1395
-  %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 536870912, ptr %.sroa.42.0..sroa_idx.i, align 8, !alias.scope !1395
+  store i64 -2, ptr %i.e, align 16, !alias.scope !1395
+  store <2 x i64> <i64 1, i64 536870912>, ptr %i.b, align 16, !alias.scope !1395
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !1395
+  store i32 0, ptr %.sroa.5.0..sroa_idx.i, align 16, !alias.scope !1395
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i32 0, ptr %.sroa.7.0..sroa_idx.i, align 8, !alias.scope !1395
   call void @_RNvMNtNtCsa5QsYiPB8Gl_5image2io17image_reader_typeINtB2_11ImageReaderINtNtNtCsj6eKBz9Db1c_4core2io6cursor6CursorRShEE19with_guessed_formatB6_(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.c, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(80) %i.b)

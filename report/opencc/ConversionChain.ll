@@ -202,14 +202,12 @@ _ZNSt10shared_ptrIN6opencc8SegmentsEEC2ERKS2_.exit: ; preds = %_ZNKSt6vectorISt1
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt10shared_ptrIN6opencc8SegmentsEEC2ERKS2_.exit, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %i.ab, %.lr.ph.i.i.i ], [ %i.p, %_ZNSt10shared_ptrIN6opencc8SegmentsEEC2ERKS2_.exit ] ; 2 uses
-  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN6opencc8SegmentsEEC2ERKS2_.exit ] ; 4 uses
+  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN6opencc8SegmentsEEC2ERKS2_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !66)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !67)
-  %3 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
   %i.z = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !22, !alias.scope !67
-  store ptr null, ptr %3, align 8, !tbaa !21, !alias.scope !67
   store <2 x ptr> %i.z, ptr %.012.i.i.i, align 8, !tbaa !22, !alias.scope !66
-  store ptr null, ptr %.0911.i.i.i, align 8, !tbaa !70, !alias.scope !67
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i, align 8, !tbaa !22, !alias.scope !67
   %i.aa = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i16 = icmp eq ptr %i.aa, %1
@@ -223,14 +221,12 @@ _ZNSt6vectorISt10shared_ptrIN6opencc8SegmentsEESaIS3_EE11_S_relocateEPS3_S6_S6_R
 
 .lr.ph.i.i.i18:                                   ; preds = %_ZNSt6vectorISt10shared_ptrIN6opencc8SegmentsEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit, %.lr.ph.i.i.i18
   %.012.i.i.i19 = phi ptr [ %i.af, %.lr.ph.i.i.i18 ], [ %i.ac, %_ZNSt6vectorISt10shared_ptrIN6opencc8SegmentsEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit ] ; 2 uses
-  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN6opencc8SegmentsEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit ] ; 4 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !71)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !72)
-  %4 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 8
-  %i.ad = load <2 x ptr>, ptr %.0911.i.i.i20, align 8, !tbaa !22, !alias.scope !72
-  store ptr null, ptr %4, align 8, !tbaa !21, !alias.scope !72
-  store <2 x ptr> %i.ad, ptr %.012.i.i.i19, align 8, !tbaa !22, !alias.scope !71
-  store ptr null, ptr %.0911.i.i.i20, align 8, !tbaa !70, !alias.scope !72
+  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN6opencc8SegmentsEESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit ] ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !68)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !69)
+  %i.ad = load <2 x ptr>, ptr %.0911.i.i.i20, align 8, !tbaa !22, !alias.scope !69
+  store <2 x ptr> %i.ad, ptr %.012.i.i.i19, align 8, !tbaa !22, !alias.scope !68
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i20, align 8, !tbaa !22, !alias.scope !69
   %i.ae = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 16 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.012.i.i.i19, i64 16 ; 2 uses
   %.not.i.i.i21 = icmp eq ptr %i.ae, %i.b
@@ -264,10 +260,10 @@ bb.a:
   %i.b = alloca i64, align 8                      ; 5 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, i64 16), ptr @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, align 8, !tbaa !42
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
-  store i64 24, ptr %i.b, align 8, !tbaa !73
+  store i64 24, ptr %i.b, align 8, !tbaa !70
   %i.c = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) ; 2 uses
   store ptr %i.c, ptr @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, align 8, !tbaa !43
-  %i.d = load i64, ptr %i.b, align 8, !tbaa !73   ; 3 uses
+  %i.d = load i64, ptr %i.b, align 8, !tbaa !70   ; 3 uses
   store i64 %i.d, ptr getelementptr inbounds nuw (i8, ptr @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, i64 16), align 8, !tbaa !23
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.c, ptr noundef nonnull align 1 dereferenceable(24) @.str, i64 24, i1 false)
   store i64 %i.d, ptr getelementptr inbounds nuw (i8, ptr @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, i64 8), align 8, !tbaa !41
@@ -278,10 +274,10 @@ bb.a:
   %i.g = call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL22PACKAGE_DATA_DIRECTORYB5cxx11, ptr nonnull @__dso_handle) #17 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, i64 16), ptr @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, align 8, !tbaa !42
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
-  store i64 30, ptr %i.a, align 8, !tbaa !73
+  store i64 30, ptr %i.a, align 8, !tbaa !70
   %i.h = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) ; 2 uses
   store ptr %i.h, ptr @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, align 8, !tbaa !43
-  %i.i = load i64, ptr %i.a, align 8, !tbaa !73   ; 3 uses
+  %i.i = load i64, ptr %i.a, align 8, !tbaa !70   ; 3 uses
   store i64 %i.i, ptr getelementptr inbounds nuw (i8, ptr @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, i64 16), align 8, !tbaa !23
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(30) %i.h, ptr noundef nonnull align 1 dereferenceable(30) @.str.2, i64 30, i1 false)
   store i64 %i.i, ptr getelementptr inbounds nuw (i8, ptr @_ZL37PACKAGE_SEGMENTATION_PLUGIN_DIRECTORYB5cxx11, i64 8), align 8, !tbaa !41
@@ -401,10 +397,7 @@ attributes #19 = { builtin nounwind }
 !65 = distinct !{!65, !63, !"_ZSt19__relocate_object_aISt10shared_ptrIN6opencc8SegmentsEES3_SaIS3_EEvPT_PT0_RT1_: argument 1"}
 !66 = !{!60}
 !67 = !{!61}
-!68 = !{!"p1 _ZTSN6opencc8SegmentsE", !12, i64 0}
-!69 = !{!"_ZTSSt12__shared_ptrIN6opencc8SegmentsELN9__gnu_cxx12_Lock_policyE2EE", !68, i64 0, !20, i64 8}
-!70 = !{!69, !68, i64 0}
-!71 = !{!64}
-!72 = !{!65}
-!73 = !{!17, !17, i64 0}
+!68 = !{!64}
+!69 = !{!65}
+!70 = !{!17, !17, i64 0}
 end_hunk_0

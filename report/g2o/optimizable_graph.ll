@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.m = load i64, ptr %i.l, align 8, !tbaa !217
   %.not.i.i.i.i.i.i.i.i = icmp eq i64 %i.m, %i.j
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.o = load i64, ptr %i.n, align 8
   %.not8.i.i.i.i.i.i.i.i = icmp eq i64 %i.o, %i.k
   %or.cond.i.i.i.i.i.i.i.i = select i1 %.not.i.i.i.i.i.i.i.i, i1 %.not8.i.i.i.i.i.i.i.i, i1 false
@@ -374,8 +374,7 @@ bb.h:                                             ; preds = %bb.g
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i:                 ; preds = %.sink.split.i, %bb.f
   %i.by = phi ptr [ %i.bv, %.sink.split.i ], [ %i.bp, %bb.f ]
-  store i64 1, ptr %i.l, align 8, !tbaa !217
-  store i64 1, ptr %i.n, align 8, !tbaa !218
+  store <2 x i64> splat (i64 1), ptr %i.l, align 8, !tbaa !163
   store double 1.000000e+00, ptr %i.by, align 8, !tbaa !213
   br label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE7setOnesEll.exit
 
@@ -778,7 +777,7 @@ bb.a:
   %8 = alloca %"class.Eigen::internal::generic_dense_assignment_kernel.639", align 8 ; 7 uses
   %9 = alloca %"struct.Eigen::internal::mul_assign_op", align 1 ; 3 uses
   %10 = alloca %"class.Eigen::Map.503", align 8   ; 8 uses
-  %11 = alloca %"class.Eigen::Block.580", align 8 ; 12 uses
+  %11 = alloca %"class.Eigen::Block.580", align 8 ; 11 uses
   %12 = alloca %"class.Eigen::Product.591", align 8 ; 5 uses
   %13 = alloca %"class.Eigen::Product.619", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -842,10 +841,8 @@ bb.d:                                             ; preds = %bb.c
   store i64 %i.s, ptr %i.aa, align 8, !tbaa !211
   %i.ab = getelementptr inbounds nuw i8, ptr %11, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ab, ptr noundef nonnull align 8 dereferenceable(56) %0, i64 56, i1 false)
-  %14 = getelementptr inbounds nuw i8, ptr %11, i64 80
-  store i64 0, ptr %14, align 8, !tbaa !211
-  %i.ac = getelementptr inbounds nuw i8, ptr %11, i64 88
-  store i64 1, ptr %i.ac, align 8, !tbaa !211
+  %i.ac = getelementptr inbounds nuw i8, ptr %11, i64 80
+  store <2 x i64> <i64 0, i64 1>, ptr %i.ac, align 8, !tbaa !211
   %i.ad = getelementptr inbounds nuw i8, ptr %11, i64 48
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !253, !nonnull !106, !align !244
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
@@ -1248,7 +1245,7 @@ bb.a:
   %10 = alloca %"struct.Eigen::internal::evaluator.634", align 8 ; 5 uses
   %11 = alloca %"class.Eigen::internal::generic_dense_assignment_kernel.639", align 8 ; 7 uses
   %12 = alloca %"struct.Eigen::internal::mul_assign_op", align 1 ; 3 uses
-  %13 = alloca %"class.Eigen::Block.580", align 8 ; 11 uses
+  %13 = alloca %"class.Eigen::Block.580", align 8 ; 10 uses
   %.sroa.537 = alloca [48 x i8], align 8          ; 5 uses
   %14 = alloca %"class.Eigen::Product.811", align 8 ; 8 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1305,10 +1302,8 @@ bb.d:                                             ; preds = %bb.c
   store i64 %i.r, ptr %i.x, align 8, !tbaa !211
   %i.y = getelementptr inbounds nuw i8, ptr %13, i64 24 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.y, ptr noundef nonnull align 8 dereferenceable(56) %0, i64 56, i1 false)
-  %15 = getelementptr inbounds nuw i8, ptr %13, i64 80
-  store i64 1, ptr %15, align 8, !tbaa !211
-  %i.z = getelementptr inbounds nuw i8, ptr %13, i64 88
-  store i64 0, ptr %i.z, align 8, !tbaa !211
+  %i.z = getelementptr inbounds nuw i8, ptr %13, i64 80
+  store <2 x i64> <i64 1, i64 0>, ptr %i.z, align 8, !tbaa !211
   %i.aa = getelementptr inbounds nuw i8, ptr %13, i64 48
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !253, !nonnull !106, !align !244
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8

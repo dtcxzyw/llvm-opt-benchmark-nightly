@@ -205,7 +205,7 @@ bb.a:
   %i.p = alloca i32, align 4                      ; 5 uses
   %i.q = alloca i64, align 8                      ; 7 uses
   %14 = alloca %struct.EncoderSession, align 8    ; 173 uses
-  %i.r = alloca [8 x i64], align 16               ; 15 uses
+  %i.r = alloca [8 x i64], align 16               ; 11 uses
   %i.s = alloca ptr, align 8                      ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #18
@@ -318,21 +318,13 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.bf, label %bb.g, label %EncoderSession_construct.exit.preheader
 
 EncoderSession_construct.exit.preheader:          ; preds = %bb.f
-  store i64 0, ptr %i.r, align 16, !tbaa !34
-  %15 = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  store i64 1, ptr %15, align 8, !tbaa !34
+  store <2 x i64> <i64 0, i64 1>, ptr %i.r, align 16, !tbaa !34
   %i.bg = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  store i64 2, ptr %i.bg, align 16, !tbaa !34
-  %16 = getelementptr inbounds nuw i8, ptr %i.r, i64 24
-  store i64 3, ptr %16, align 8, !tbaa !34
+  store <2 x i64> <i64 2, i64 3>, ptr %i.bg, align 16, !tbaa !34
   %i.bh = getelementptr inbounds nuw i8, ptr %i.r, i64 32
-  store i64 4, ptr %i.bh, align 16, !tbaa !34
-  %17 = getelementptr inbounds nuw i8, ptr %i.r, i64 40
-  store i64 5, ptr %17, align 8, !tbaa !34
+  store <2 x i64> <i64 4, i64 5>, ptr %i.bh, align 16, !tbaa !34
   %i.bi = getelementptr inbounds nuw i8, ptr %i.r, i64 48
-  store i64 6, ptr %i.bi, align 16, !tbaa !34
-  %18 = getelementptr inbounds nuw i8, ptr %i.r, i64 56
-  store i64 7, ptr %18, align 8, !tbaa !34
+  store <2 x i64> <i64 6, i64 7>, ptr %i.bi, align 16, !tbaa !34
   %i.bj = add nsw i32 %.sroa.7481.0.copyload, -1
   %narrow.i = icmp ult i32 %i.bj, 5
   %i.bk = load ptr, ptr %.sroa.8.0..sroa_idx, align 8 ; 4 uses

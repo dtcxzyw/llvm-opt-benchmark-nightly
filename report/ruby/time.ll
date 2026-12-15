@@ -204,7 +204,7 @@ define internal fastcc void @init_leap_second_info() unnamed_addr #1 !guid !400 
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %0 = alloca %struct.tm, align 8                 ; 11 uses
-  %1 = alloca %struct.vtm, align 8                ; 7 uses
+  %1 = alloca %struct.vtm, align 8                ; 6 uses
   %i.b = load i64, ptr @this_year, align 8, !tbaa !234
   %i.c = icmp eq i64 %i.b, 0
   br i1 %i.c, label %bb.b, label %bb.p
@@ -269,10 +269,8 @@ rb_long2num_inline.exit:                          ; preds = %bb.c
   %i.ar = shl nuw nsw i64 %i.aq, 32
   %i.as = or disjoint i64 %i.ar, %i.an
   store i64 %i.as, ptr %i.u, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 1, ptr %2, align 8, !tbaa !274
-  %i.at = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 1, ptr %i.at, align 8, !tbaa !278
+  %i.at = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store <2 x i64> splat (i64 1), ptr %i.at, align 8, !tbaa !234
   %i.au = call fastcc i64 @timegmw_noleapsecond(ptr noundef nonnull %1) ; 3 uses
   %i.av = load i64, ptr @known_leap_seconds_limit, align 8, !tbaa !234 ; 3 uses
   %i.aw = add i64 %i.av, 4611686018427387904
@@ -675,11 +673,9 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   store i64 1, ptr %i.a, align 8, !tbaa !234
-  store i64 1, ptr %2, align 8, !tbaa !276
   %i.c = getelementptr i8, ptr %2, i64 32         ; 18 uses
   %i.d = load i64, ptr %i.c, align 8
-  %3 = getelementptr i8, ptr %2, i64 8            ; 2 uses
-  store i64 1, ptr %3, align 8, !tbaa !274
+  store <2 x i64> splat (i64 1), ptr %2, align 8, !tbaa !234
   %i.e = getelementptr i8, ptr %2, i64 16
   store i64 4, ptr %i.e, align 8, !tbaa !278
   %i.f = and i64 %i.d, -8792334925824             ; 3 uses
@@ -1082,6 +1078,7 @@ bb.bt:                                            ; preds = %bb.br
 
 bb.bu:                                            ; preds = %bb.bs, %bb.bt, %usec2subsecx.exit
   %i.jv = phi i64 [ 1, %bb.bs ], [ %.pre118, %bb.bt ], [ %.0.i7.i, %usec2subsecx.exit ]
+  %3 = getelementptr i8, ptr %2, i64 8
   store i64 %i.jv, ptr %3, align 8, !tbaa !274
   tail call fastcc void @validate_vtm(ptr noundef nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18

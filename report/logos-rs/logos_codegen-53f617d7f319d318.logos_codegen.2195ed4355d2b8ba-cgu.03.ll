@@ -203,7 +203,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [3 x i8], align 1                 ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %bb.n, label %bb.b
 
@@ -312,11 +312,9 @@ bb.h:                                             ; preds = %bb.e
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
   %.sroa.0.0 = phi i64 [ 8, %bb.f ], [ 4, %bb.g ], [ 1, %bb.h ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.bw = sub nuw i64 %1, %i.h
@@ -455,7 +453,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [24 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %bb.l, label %bb.b
 
@@ -551,11 +549,9 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %.sroa.0.0 = phi i64 [ 4, %bb.e ], [ 1, %bb.f ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.br = sub nuw i64 %1, %i.h
@@ -694,7 +690,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %_RINvNtNtNtNtCskKLDkoKarTP_4core5slice4sort6shared9smallsort19bidirectional_mergeNtNtCs2SM5xCHwwDm_13logos_codegen5graph5StateNvYB1g_NtNtBa_3cmp10PartialOrd2ltEB1k_.exit, label %bb.b
 
@@ -813,11 +809,9 @@ bb.h:                                             ; preds = %bb.e
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
   %.sroa.0.0 = phi i64 [ 8, %bb.f ], [ 4, %bb.g ], [ 1, %bb.h ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.cg = sub nuw i64 %1, %i.h
@@ -1036,7 +1030,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %_RINvNtNtNtNtCskKLDkoKarTP_4core5slice4sort6shared9smallsort19bidirectional_mergeRNtCsgSMwPvzVUxY_11proc_macro25IdentNvYB1g_NtNtBa_3cmp10PartialOrd2ltECs2SM5xCHwwDm_13logos_codegen.exit, label %bb.b
 
@@ -1155,11 +1149,9 @@ bb.h:                                             ; preds = %bb.e
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
   %.sroa.0.0 = phi i64 [ 8, %bb.f ], [ 4, %bb.g ], [ 1, %bb.h ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.cg = sub nuw i64 %1, %i.h
@@ -1378,7 +1370,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [32 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %bb.l, label %bb.b
 
@@ -1474,11 +1466,9 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %.sroa.0.0 = phi i64 [ 4, %bb.e ], [ 1, %bb.f ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.br = sub nuw i64 %1, %i.h
@@ -1617,7 +1607,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [16 x i8], align 16               ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
-  %i.d = alloca [32 x i8], align 8                ; 7 uses
+  %i.d = alloca [32 x i8], align 16               ; 6 uses
   %i.e = icmp ult i64 %1, 2
   br i1 %i.e, label %bb.n, label %bb.b
 
@@ -1726,11 +1716,9 @@ bb.h:                                             ; preds = %bb.e
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
   %.sroa.0.0 = phi i64 [ 8, %bb.f ], [ 4, %bb.g ], [ 1, %bb.h ] ; 2 uses
-  store i64 0, ptr %i.d, align 8
-  %.sroa.223.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i64 2, ptr %.sroa.223.0..sroa_idx, align 8
+  store <2 x i64> <i64 0, i64 2>, ptr %i.d, align 16
   %.sroa.324.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store i64 0, ptr %.sroa.324.0..sroa_idx, align 8
+  store i64 0, ptr %.sroa.324.0..sroa_idx, align 16
   %.sroa.425.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   store i64 %i.h, ptr %.sroa.425.0..sroa_idx, align 8
   %i.bw = sub nuw i64 %1, %i.h

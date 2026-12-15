@@ -205,19 +205,17 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.thread.i, %_PyFreeList_PopMem.exit.i
   %.pre-phi.i = phi i64 [ 80, %_PyFreeList_PopMem.exit.i ], [ %i.k, %.thread.i ]
-  %.1.i = phi ptr [ %i.f, %_PyFreeList_PopMem.exit.i ], [ %i.m, %.thread.i ] ; 10 uses
+  %.1.i = phi ptr [ %i.f, %_PyFreeList_PopMem.exit.i ], [ %i.m, %.thread.i ] ; 9 uses
   store i64 1, ptr %.1.i, align 8, !tbaa !187
   %i.v = getelementptr i8, ptr %.1.i, i64 8       ; 2 uses
   store i8 3, ptr %i.v, align 8, !tbaa !186
   %i.w = getelementptr i8, ptr %.1.i, i64 9       ; 2 uses
   store i8 3, ptr %i.w, align 1, !tbaa !186
   %i.x = zext i1 %i.b to i8
-  %4 = getelementptr i8, ptr %.1.i, i64 10
-  store i8 %i.x, ptr %4, align 2, !tbaa !186
-  %i.y = getelementptr i8, ptr %.1.i, i64 24
-  store i64 0, ptr %i.y, align 8, !tbaa !187
+  %i.y = getelementptr i8, ptr %.1.i, i64 10
+  store i8 %i.x, ptr %i.y, align 2, !tbaa !186
   %i.z = getelementptr i8, ptr %.1.i, i64 16      ; 3 uses
-  store i64 5, ptr %i.z, align 8, !tbaa !187
+  store <2 x i64> <i64 5, i64 0>, ptr %i.z, align 8, !tbaa !187
   %i.aa = getelementptr i8, ptr %.1.i, i64 12
   store i32 0, ptr %i.aa, align 4, !tbaa !19
   %i.ab = getelementptr i8, ptr %.1.i, i64 32     ; 6 uses
@@ -620,7 +618,7 @@ dictiter_new.exit:                                ; preds = %bb.e, %_Py_NewRef.e
 ; Function Attrs: nounwind uwtable
 define hidden ptr @_PyDict_NewKeysForClass(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 !guid !520 {
 bb.a:
-  %i.a = tail call ptr @PyMem_Malloc(i64 noundef 768) #21 ; 12 uses
+  %i.a = tail call ptr @PyMem_Malloc(i64 noundef 768) #21 ; 11 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -636,8 +634,6 @@ bb.c:                                             ; preds = %bb.a
   %i.e = getelementptr i8, ptr %i.a, i64 9
   store i8 6, ptr %i.e, align 1, !tbaa !186
   %i.f = getelementptr i8, ptr %i.a, i64 10
-  %1 = getelementptr i8, ptr %i.a, i64 24
-  store i64 0, ptr %1, align 8, !tbaa !187
   %i.g = getelementptr i8, ptr %i.a, i64 16
   %i.h = getelementptr i8, ptr %i.a, i64 12
   store i32 0, ptr %i.h, align 4, !tbaa !19
@@ -645,7 +641,7 @@ bb.c:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.i, i8 -1, i64 64, i1 false)
   %i.j = getelementptr i8, ptr %i.a, i64 96
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(672) %i.j, i8 0, i64 672, i1 false)
-  store i64 30, ptr %i.g, align 8, !tbaa !187
+  store <2 x i64> <i64 30, i64 0>, ptr %i.g, align 8, !tbaa !187
   store i8 2, ptr %i.f, align 2, !tbaa !186
   br label %bb.d
 
@@ -1048,11 +1044,10 @@ bb.m:                                             ; preds = %.critedge2.i
 
 _PyDict_NotifyEvent.exit73.i:                     ; preds = %bb.m, %.critedge2.i
   %i.bj = load i64, ptr %i.bc, align 8, !tbaa !196
-  %i.bk = getelementptr i8, ptr %i.bc, i64 16     ; 2 uses
+  %i.bk = getelementptr i8, ptr %i.bc, i64 16
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !197
-  store ptr null, ptr %i.bd, align 8, !tbaa !195
   store i64 -1, ptr %i.bc, align 8, !tbaa !196
-  store ptr null, ptr %i.bk, align 8, !tbaa !197
+  store <2 x ptr> splat (ptr null), ptr %i.bd, align 8, !tbaa !205
   br label %bb.n
 
 bb.n:                                             ; preds = %_PyDict_NotifyEvent.exit73.i, %_PyDict_NotifyEvent.exit.i

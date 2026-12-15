@@ -32,8 +32,8 @@ target triple = "x86_64-pc-linux-gnu"
 define dso_local void @test_types() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [100 x i8], align 16              ; 41 uses
-  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 5 uses
-  %1 = alloca [1 x %struct.fmt_arg], align 16     ; 5 uses
+  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
+  %1 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
   %2 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
   %3 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
   %4 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
@@ -45,10 +45,8 @@ bb.a:
   store i32 1, ptr %0, align 16, !tbaa !11, !alias.scope !34
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.b, i8 0, i64 12, i1 false), !alias.scope !34
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 42, ptr %9, align 16, !tbaa !12, !alias.scope !34
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %i.c, align 8, !alias.scope !34
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> <i64 42, i64 0>, ptr %i.c, align 16, !alias.scope !34
   %i.d = call i32 @fmt_vformat(ptr noundef nonnull %i.a, i64 noundef 100, ptr noundef nonnull @.str, ptr noundef nonnull %0, i64 noundef 1) #8
   %narrow.i = call i32 @llvm.umin.i32(i32 %i.d, i32 99)
   %.sink10.i = zext nneg i32 %narrow.i to i64
@@ -75,10 +73,8 @@ bb.c:                                             ; preds = %bb.a
   store i32 2, ptr %1, align 16, !tbaa !11, !alias.scope !35
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.p, i8 0, i64 12, i1 false), !alias.scope !35
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 123, ptr %10, align 16, !tbaa !12, !alias.scope !35
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 0, ptr %i.q, align 8, !alias.scope !35
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store <2 x i64> <i64 123, i64 0>, ptr %i.q, align 16, !alias.scope !35
   %i.r = call i32 @fmt_vformat(ptr noundef nonnull %i.a, i64 noundef 100, ptr noundef nonnull @.str, ptr noundef nonnull %1, i64 noundef 1) #8
   %narrow.i22 = call i32 @llvm.umin.i32(i32 %i.r, i32 99)
   %.sink10.i23 = zext nneg i32 %narrow.i22 to i64
@@ -312,14 +308,12 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nounwind uwtable
 define dso_local void @test_buffer_size_query() local_unnamed_addr #0 {
 bb.a:
-  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 5 uses
+  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 4 uses
   store i32 1, ptr %0, align 16, !tbaa !11, !alias.scope !45
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, i8 0, i64 12, i1 false), !alias.scope !45
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 42, ptr %1, align 16, !tbaa !12, !alias.scope !45
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %i.b, align 8, !alias.scope !45
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> <i64 42, i64 0>, ptr %i.b, align 16, !alias.scope !45
   %i.c = call i32 @fmt_vformat(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.11, ptr noundef nonnull %0, i64 noundef 1) #8 ; 2 uses
   %.not = icmp eq i32 %i.c, 15
   br i1 %.not, label %bb.c, label %bb.b
@@ -337,7 +331,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nounwind uwtable
 define dso_local void @test_print() local_unnamed_addr #0 {
 bb.a:
-  %0 = alloca [2 x %struct.fmt_arg], align 16     ; 9 uses
+  %0 = alloca [2 x %struct.fmt_arg], align 16     ; 8 uses
   %i.a = alloca [100 x i8], align 16              ; 7 uses
   %i.b = tail call noalias ptr @tmpfile()         ; 5 uses
   %.not = icmp eq ptr %i.b, null
@@ -353,10 +347,8 @@ bb.c:                                             ; preds = %bb.a
   store i32 1, ptr %0, align 16, !tbaa !11, !alias.scope !50
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.d, i8 0, i64 12, i1 false), !alias.scope !50
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 42, ptr %1, align 16, !tbaa !12, !alias.scope !50
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %i.e, align 8, !alias.scope !50
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> <i64 42, i64 0>, ptr %i.e, align 16, !alias.scope !50
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 12, ptr %i.f, align 16, !tbaa !11, !alias.scope !51
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 36
@@ -421,7 +413,7 @@ declare noundef i32 @fclose(ptr noundef captures(none)) local_unnamed_addr #3
 ; Function Attrs: nounwind uwtable
 define dso_local noundef i32 @main() local_unnamed_addr #0 {
 bb.a:
-  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 7 uses
+  %0 = alloca [1 x %struct.fmt_arg], align 16     ; 6 uses
   %i.a = alloca [100 x i8], align 16              ; 7 uses
   %puts = tail call i32 @puts(ptr nonnull dereferenceable(1) @str) ; 0 uses
   tail call void @test_types()
@@ -454,10 +446,8 @@ test_zero_arguments.exit:                         ; preds = %bb.a
   store i32 1, ptr %0, align 16, !tbaa !11, !alias.scope !54
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.n, i8 0, i64 12, i1 false), !alias.scope !54
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 42, ptr %1, align 16, !tbaa !12, !alias.scope !54
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 0, ptr %i.o, align 8, !alias.scope !54
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store <2 x i64> <i64 42, i64 0>, ptr %i.o, align 16, !alias.scope !54
   %i.p = call i32 @fmt_vformat(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.11, ptr noundef nonnull %0, i64 noundef 1) #8 ; 2 uses
   %.not.i2 = icmp eq i32 %i.p, 15
   br i1 %.not.i2, label %test_buffer_size_query.exit, label %bb.c

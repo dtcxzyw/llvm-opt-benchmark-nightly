@@ -202,14 +202,12 @@ _ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit: ; preds = 
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit, %.lr.ph.i.i.i
   %.012.i.i.i = phi ptr [ %i.ab, %.lr.ph.i.i.i ], [ %i.p, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 2 uses
-  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 4 uses
+  %.0911.i.i.i = phi ptr [ %i.aa, %.lr.ph.i.i.i ], [ %i.c, %_ZNSt10shared_ptrIN7testing8internal15ExpectationBaseEEC2ERKS3_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !482)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !483)
-  %3 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
   %i.z = load <2 x ptr>, ptr %.0911.i.i.i, align 8, !tbaa !48, !alias.scope !483
-  store ptr null, ptr %3, align 8, !tbaa !78, !alias.scope !483
   store <2 x ptr> %i.z, ptr %.012.i.i.i, align 8, !tbaa !48, !alias.scope !482
-  store ptr null, ptr %.0911.i.i.i, align 8, !tbaa !126, !alias.scope !483
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i, align 8, !tbaa !48, !alias.scope !483
   %i.aa = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 16 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i16 = icmp eq ptr %i.aa, %1
@@ -223,14 +221,12 @@ _ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_re
 
 .lr.ph.i.i.i18:                                   ; preds = %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit, %.lr.ph.i.i.i18
   %.012.i.i.i19 = phi ptr [ %i.af, %.lr.ph.i.i.i18 ], [ %i.ac, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 2 uses
-  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 4 uses
+  %.0911.i.i.i20 = phi ptr [ %i.ae, %.lr.ph.i.i.i18 ], [ %1, %_ZNSt6vectorISt10shared_ptrIN7testing8internal15ExpectationBaseEESaIS4_EE11_S_relocateEPS4_S7_S7_RS5_.exit ] ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !484)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !485)
-  %4 = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 8
   %i.ad = load <2 x ptr>, ptr %.0911.i.i.i20, align 8, !tbaa !48, !alias.scope !485
-  store ptr null, ptr %4, align 8, !tbaa !78, !alias.scope !485
   store <2 x ptr> %i.ad, ptr %.012.i.i.i19, align 8, !tbaa !48, !alias.scope !484
-  store ptr null, ptr %.0911.i.i.i20, align 8, !tbaa !126, !alias.scope !485
+  store <2 x ptr> splat (ptr null), ptr %.0911.i.i.i20, align 8, !tbaa !48, !alias.scope !485
   %i.ae = getelementptr inbounds nuw i8, ptr %.0911.i.i.i20, i64 16 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.012.i.i.i19, i64 16 ; 2 uses
   %.not.i.i.i21 = icmp eq ptr %i.ae, %i.b
@@ -633,7 +629,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit11: ; preds = %_ZN
 define linkonce_odr hidden noundef nonnull align 8 dereferenceable(400) ptr @_ZN7testing8internal16TypedExpectationIFvN5nglog11LogSeverityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EE8WillOnceENS_10OnceActionISC_EE(ptr noundef nonnull align 8 dereferenceable(400) %0, ptr nofreeobj noundef align 8 dereferenceable(32) %1) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.testing::Action", align 8   ; 10 uses
-  %3 = alloca %"struct.testing::internal::TypedExpectation<void (nglog::LogSeverity, const std::__cxx11::basic_string<char> &, const std::__cxx11::basic_string<char> &)>::ActionAdaptor", align 8 ; 7 uses
+  %3 = alloca %"struct.testing::internal::TypedExpectation<void (nglog::LogSeverity, const std::__cxx11::basic_string<char> &, const std::__cxx11::basic_string<char> &)>::ActionAdaptor", align 16 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   tail call void @llvm.experimental.noalias.scope.decl(metadata !552)
   %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #29, !noalias !553 ; 8 uses
@@ -661,9 +657,9 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZSt11make_sharedIN7testing10OnceActionIFvN5nglog11LogSeverityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EEEJSD_EESt10shared_ptrINSt9enable_ifIXntsr8is_arrayIT_EE5valueESG_E4typeEEDpOT0_.exit
 
 _ZSt11make_sharedIN7testing10OnceActionIFvN5nglog11LogSeverityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EEEJSD_EESt10shared_ptrINSt9enable_ifIXntsr8is_arrayIT_EE5valueESG_E4typeEEDpOT0_.exit: ; preds = %bb.a, %bb.b
-  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %3, i64 8
   store ptr %i.a, ptr %i.k, align 8, !tbaa !78, !alias.scope !552
-  store ptr %i.d, ptr %3, align 8, !tbaa !554, !alias.scope !552
+  store ptr %i.d, ptr %3, align 16, !tbaa !554, !alias.scope !552
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 32, i1 false)
   %i.l = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #29
           to label %bb.c unwind label %bb.g       ; 3 uses
@@ -671,9 +667,8 @@ _ZSt11make_sharedIN7testing10OnceActionIFvN5nglog11LogSeverityERKNSt7__cxx1112ba
 bb.c:                                             ; preds = %_ZSt11make_sharedIN7testing10OnceActionIFvN5nglog11LogSeverityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EEEJSD_EESt10shared_ptrINSt9enable_ifIXntsr8is_arrayIT_EE5valueESG_E4typeEEDpOT0_.exit
   store ptr %i.d, ptr %i.l, align 8, !tbaa !207
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  store ptr null, ptr %i.k, align 8, !tbaa !78
   store ptr %i.a, ptr %i.m, align 8, !tbaa !78
-  store ptr null, ptr %3, align 8, !tbaa !207
+  store <2 x ptr> splat (ptr null), ptr %3, align 16, !tbaa !48
   store ptr %i.l, ptr %2, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %.sroa.4.0..sroa_idx, align 8

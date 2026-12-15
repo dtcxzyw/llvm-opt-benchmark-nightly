@@ -74,9 +74,7 @@ gv_calloc.exit:                                   ; preds = %bb.c
   store ptr null, ptr %i.r, align 8, !tbaa !25
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   store ptr %i.n, ptr %i.s, align 8, !tbaa !26
-  %i.t = tail call ptr @gv_arena_alloc(ptr noundef nonnull %0, i64 noundef 8, i64 noundef 56) #13 ; 8 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.t, i64 16
-  store ptr null, ptr %1, align 8, !tbaa !22
+  %i.t = tail call ptr @gv_arena_alloc(ptr noundef nonnull %0, i64 noundef 8, i64 noundef 56) #13 ; 7 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   store i8 0, ptr %i.u, align 8, !tbaa !23
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 48
@@ -91,7 +89,7 @@ gv_calloc.exit:                                   ; preds = %bb.c
   store ptr %i.t, ptr %i.z, align 8, !tbaa !29
   store ptr %i.y, ptr %i.t, align 8, !tbaa !28
   %i.aa = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  store ptr null, ptr %i.aa, align 8, !tbaa !29
+  store <2 x ptr> splat (ptr null), ptr %i.aa, align 8, !tbaa !45
   %i.ab = load ptr, ptr %i.m, align 8, !tbaa !16  ; 2 uses
   store ptr %i.y, ptr %i.ab, align 8, !tbaa !30
   %i.ac = load ptr, ptr %i.x, align 8, !tbaa !27
@@ -375,7 +373,7 @@ ELgethash.exit57._crit_edge:                      ; preds = %ELgethash.exit57._c
 bb.p:                                             ; preds = %ELgethash.exit57._crit_edge
   %i.ax = tail call fastcc i32 @right_of(ptr noundef %i.aw, ptr noundef nonnull %1)
   %.not52 = icmp eq i32 %i.ax, 0
-  br i1 %.not52, label %.critedge, label %ELgethash.exit57._crit_edge, !llvm.loop !45
+  br i1 %.not52, label %.critedge, label %ELgethash.exit57._crit_edge, !llvm.loop !46
 
 .critedge:                                        ; preds = %ELgethash.exit57._crit_edge, %bb.p
   %i.ay = load ptr, ptr %i.aw, align 8, !tbaa !28
@@ -390,7 +388,7 @@ bb.q:                                             ; preds = %.preheader, %bb.r
 bb.r:                                             ; preds = %bb.q
   %i.ba = tail call fastcc i32 @right_of(ptr noundef %i.az, ptr noundef nonnull %1)
   %.not50 = icmp eq i32 %i.ba, 0
-  br i1 %.not50, label %bb.q, label %.critedge2, !llvm.loop !46
+  br i1 %.not50, label %bb.q, label %.critedge2, !llvm.loop !47
 
 .critedge2:                                       ; preds = %bb.q, %bb.r, %.critedge
   %.3 = phi ptr [ %i.ay, %.critedge ], [ %i.az, %bb.r ], [ %i.az, %bb.q ] ; 2 uses
@@ -444,7 +442,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.thread
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.r = load double, ptr %i.q, align 8, !tbaa !48 ; 2 uses
+  %i.r = load double, ptr %i.q, align 8, !tbaa !49 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.t = load double, ptr %i.s, align 8, !tbaa !39
   %i.u = fsub double %i.r, %i.t                   ; 2 uses
@@ -456,7 +454,7 @@ bb.d:                                             ; preds = %.thread
 
 .critedge66:                                      ; preds = %bb.c
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.aa = load double, ptr %i.z, align 8, !tbaa !48 ; 2 uses
+  %i.aa = load double, ptr %i.z, align 8, !tbaa !49 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.ac = load double, ptr %i.ab, align 8, !tbaa !39
   %i.ad = fsub double %i.aa, %i.ac                ; 2 uses
@@ -521,7 +519,7 @@ bb.g:                                             ; preds = %.thread, %bb.c
   %i.bw = fneg double %i.bt
   %i.bx = tail call double @llvm.fmuladd.f64(double %i.bw, double %i.f, double %i.bv) ; 2 uses
   %i.by = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.bz = load double, ptr %i.by, align 8, !tbaa !48
+  %i.bz = load double, ptr %i.by, align 8, !tbaa !49
   %i.ca = fsub double %i.bz, %i.bx                ; 2 uses
   %i.cb = fsub double %i.f, %i.g                  ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -708,8 +706,9 @@ attributes #17 = { cold noreturn nounwind }
 !42 = !{!5, !5, i64 0}
 !43 = !{!"p1 _ZTS8_IO_FILE", !8, i64 0}
 !44 = !{!43, !43, i64 0}
-!45 = distinct !{!45, !47}
-!46 = distinct !{!46, !47}
-!47 = !{!"llvm.loop.mustprogress"}
-!48 = !{!37, !20, i64 8}
+!45 = !{!8, !8, i64 0}
+!46 = distinct !{!46, !48}
+!47 = distinct !{!47, !48}
+!48 = !{!"llvm.loop.mustprogress"}
+!49 = !{!37, !20, i64 8}
 end_hunk_0

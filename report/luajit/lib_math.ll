@@ -14,14 +14,10 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local noundef i32 @luaopen_math(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @lua_newuserdata(ptr noundef %0, i64 noundef 32) #6 ; 4 uses
-  store i64 -6858288066814780532, ptr %i.a, align 8, !tbaa !10
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 8523670790150465103, ptr %1, align 8, !tbaa !10
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 5846242980159741610, ptr %2, align 8, !tbaa !10
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 3037422542655043879, ptr %i.b, align 8, !tbaa !10
+  %i.a = tail call ptr @lua_newuserdata(ptr noundef %0, i64 noundef 32) #6 ; 2 uses
+  store <2 x i64> <i64 -6858288066814780532, i64 8523670790150465103>, ptr %i.a, align 8, !tbaa !10
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store <2 x i64> <i64 5846242980159741610, i64 3037422542655043879>, ptr %i.b, align 8, !tbaa !10
   tail call void @lj_lib_register(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @lj_lib_init_math, ptr noundef nonnull @lj_lib_cf_math) #6
   ret i32 1
 }

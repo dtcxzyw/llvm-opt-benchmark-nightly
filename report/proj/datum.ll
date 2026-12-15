@@ -202,7 +202,7 @@ bb.a:
   %16 = alloca %"class.dropbox::oxygen::nn.168", align 8 ; 9 uses
   %17 = alloca %"class.osgeo::proj::util::optional", align 8 ; 9 uses
   %18 = alloca %"class.dropbox::oxygen::nn.181", align 16 ; 8 uses
-  %19 = alloca %"class.dropbox::oxygen::nn.235", align 16 ; 7 uses
+  %19 = alloca %"class.dropbox::oxygen::nn.235", align 16 ; 6 uses
   %20 = alloca %"class.osgeo::proj::util::optional.261", align 8 ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !160
@@ -605,11 +605,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
           to label %_ZN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj5datum22VerticalReferenceFrameEEED2Ev.exit112 unwind label %bb.cm
 
 _ZN7dropbox6oxygen2nnISt10shared_ptrIN5osgeo4proj5datum22VerticalReferenceFrameEEED2Ev.exit112: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i
-  %21 = getelementptr inbounds nuw i8, ptr %19, i64 8
   %i.hv = load <2 x ptr>, ptr %19, align 16, !tbaa !72
-  store ptr null, ptr %21, align 8, !tbaa !60
   store <2 x ptr> %i.hv, ptr %0, align 8, !tbaa !72
-  store ptr null, ptr %19, align 16, !tbaa !170
+  store <2 x ptr> splat (ptr null), ptr %19, align 16, !tbaa !72
   call void @_ZN5osgeo4proj4util8CodeListD2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %i.hj) #32
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #32
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #32
@@ -1012,11 +1010,10 @@ bb.ah:                                            ; preds = %bb.ak, %_ZNSt7__cxx
 
 bb.ai:                                            ; preds = %_ZNSt10shared_ptrIN5osgeo4proj5datum22GeodeticReferenceFrameEEC2INS2_5DatumEEERKS_IT_EPS3_.exit.i, %bb.ae, %_ZSt20dynamic_pointer_castIN5osgeo4proj5datum22GeodeticReferenceFrameENS2_5DatumEESt10shared_ptrIT_ERKS5_IT0_E.exitthread-pre-split
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #32
-  %i.cy = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 6 uses
+  %i.cy = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 5 uses
   store ptr %i.cy, ptr %9, align 8, !tbaa !50
-  store i64 8746942045507248993, ptr %i.cy, align 8
   %i.cz = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 8, ptr %i.cz, align 8, !tbaa !51
+  store <2 x i64> <i64 8, i64 8746942045507248993>, ptr %i.cz, align 8
   %i.da = getelementptr inbounds nuw i8, ptr %9, i64 24
   store i8 0, ptr %i.da, align 8, !tbaa !52
   invoke void @_ZN5osgeo4proj22CPLJSonStreamingWriter9AddObjKeyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(153) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %9)
@@ -1419,11 +1416,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.c,
 
 bb.d:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #32
-  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
   store ptr %i.o, ptr %4, align 8, !tbaa !50
-  store i64 8241979218375500131, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 8, ptr %i.p, align 8, !tbaa !51
+  store <2 x i64> <i64 8, i64 8241979218375500131>, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i8 0, ptr %i.q, align 8, !tbaa !52
   invoke void @_ZN5osgeo4proj22CPLJSonStreamingWriter9AddObjKeyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(153) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %4)

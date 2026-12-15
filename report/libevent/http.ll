@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.c = tail call ptr @event_mm_calloc_(i64 noundef 1, i64 noundef 384) #15 ; 20 uses
+  %i.c = tail call ptr @event_mm_calloc_(i64 noundef 1, i64 noundef 384) #15 ; 19 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %bb.k, label %bb.d
 
@@ -244,9 +244,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 280
   store ptr %i.p, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 240
-  store i64 2, ptr %i.r, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 248
-  store i64 0, ptr %5, align 8
+  store <2 x i64> <i64 2, i64 0>, ptr %i.r, align 8
   %.not47 = icmp eq ptr %0, null
   br i1 %.not47, label %bb.j, label %bb.h
 
@@ -649,9 +647,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 248
-  store i64 0, ptr %2, align 8
-  store i64 2, ptr %i.a, align 8
+  store <2 x i64> <i64 2, i64 0>, ptr %i.a, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b

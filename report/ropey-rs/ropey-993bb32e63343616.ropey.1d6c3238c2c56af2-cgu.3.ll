@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 4 uses
+  %.sroa.0.0.i.i.i.i = phi ptr [ %i.e, %bb.b ], [ %i.f, %bb.c ] ; 3 uses
   %i.g = icmp eq ptr %.sroa.0.0.i.i.i.i, null
   br i1 %i.g, label %bb.d, label %_RINvMso_NtCsexYYUdYSQU6_5alloc4syncINtB6_3ArcNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeE19allocate_for_layoutNCNvMs1m_B6_INtB6_15UniqueArcUninitBH_NtNtB8_5alloc6GlobalE3new0NCB1K_s_0EBN_.exit, !prof !11
 
@@ -213,14 +213,10 @@ bb.d:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 _RINvMso_NtCsexYYUdYSQU6_5alloc4syncINtB6_3ArcNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeE19allocate_for_layoutNCNvMs1m_B6_INtB6_15UniqueArcUninitBH_NtNtB8_5alloc6GlobalE3new0NCB1K_s_0EBN_.exit: ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i, i64 8
-  store i64 1, ptr %2, align 8
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.0.0.i.i.i.i, ptr %i.h, align 8
-  store i64 8, ptr %0, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1008, ptr %3, align 8
+  store <2 x i64> <i64 8, i64 1008>, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i8 1, ptr %i.i, align 8
   ret void
@@ -426,7 +422,7 @@ bb.h:                                             ; preds = %.noexc6
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i: ; preds = %bb.h, %bb.g
-  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.o, %bb.g ], [ %i.p, %bb.h ] ; 8 uses
+  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.o, %bb.g ], [ %i.p, %bb.h ] ; 7 uses
   %i.q = icmp eq ptr %.sroa.0.0.i.i.i.i.i, null
   br i1 %i.q, label %bb.i, label %bb.j, !prof !11
 
@@ -438,9 +434,7 @@ bb.i:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 bb.j:                                             ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !376
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 8
-  store i64 1, ptr %1, align 8, !noalias !376
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !376
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.s = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1008) %i.s, ptr noundef nonnull align 8 dereferenceable(1008) %i.r, i64 1008, i1 false)
@@ -489,7 +483,7 @@ define hidden noundef nonnull ptr @_RNvMsk_NtCsexYYUdYSQU6_5alloc4syncINtB5_3Arc
 bb.a:
   %i.a = alloca [1000 x i8], align 8              ; 7 uses
   %i.b = alloca [1008 x i8], align 8              ; 6 uses
-  %i.c = alloca [32 x i8], align 8                ; 7 uses
+  %i.c = alloca [32 x i8], align 16               ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !395)
   %i.d = tail call { i64, i64 } @_RNvNtCsexYYUdYSQU6_5alloc4sync32arcinner_layout_for_value_layout(i64 noundef 8, i64 noundef 1008), !noalias !395 ; 2 uses
@@ -508,7 +502,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
 
 _RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i: ; preds = %bb.c, %bb.b
-  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 6 uses
+  %.sroa.0.0.i.i.i.i.i = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ] ; 5 uses
   %i.j = icmp eq ptr %.sroa.0.0.i.i.i.i.i, null
   br i1 %i.j, label %bb.d, label %_RNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB6_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtB8_5alloc6GlobalE3newB10_.exit, !prof !11
 
@@ -517,14 +511,10 @@ bb.d:                                             ; preds = %_RNCNvMs1m_NtCsexYY
   unreachable
 
 _RNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB6_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtB8_5alloc6GlobalE3newB10_.exit: ; preds = %_RNCNvMs1m_NtCsexYYUdYSQU6_5alloc4syncINtB8_15UniqueArcUninitNtNtNtCs2wCc12Mnjqg_5ropey4tree4node4NodeNtNtBa_5alloc6GlobalE3new0B12_.exit.i.i
-  store i64 1, ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !395
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i, i64 8
-  store i64 1, ptr %1, align 8, !noalias !395
+  store <2 x i64> splat (i64 1), ptr %.sroa.0.0.i.i.i.i.i, align 8, !noalias !395
   %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store ptr %.sroa.0.0.i.i.i.i.i, ptr %i.k, align 8, !alias.scope !395
-  store i64 8, ptr %i.c, align 8, !alias.scope !395
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 1008, ptr %2, align 8, !alias.scope !395
+  store ptr %.sroa.0.0.i.i.i.i.i, ptr %i.k, align 16, !alias.scope !395
+  store <2 x i64> <i64 8, i64 1008>, ptr %i.c, align 16, !alias.scope !395
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store i8 1, ptr %i.l, align 8, !alias.scope !395
   tail call void @llvm.experimental.noalias.scope.decl(metadata !396)

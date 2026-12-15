@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
 define hidden noalias noundef nonnull ptr @_RNvXsX_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcINtNtNtCs4NRVxsYgnAr_4core4sync6atomic6AtomichEENtNtBM_7default7Default7defaultCsC8CapfvpQ1_5salsa() unnamed_addr #1 personality ptr @rust_eh_personality !guid !245 {
 bb.a:
   tail call void @_RNvCs9wFQrvczXsK_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #27
-  %i.a = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef 24, i64 noundef 8) #27 ; 5 uses
+  %i.a = tail call noundef align 8 dereferenceable_or_null(24) ptr @_RNvCs9wFQrvczXsK_7___rustc12___rust_alloc(i64 noundef 24, i64 noundef 8) #27 ; 4 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.b, label %_RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit, !prof !8
 
@@ -211,9 +211,7 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 _RNvNtCscdodAO9FK5_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.a
-  store i64 1, ptr %i.a, align 8
-  %.sroa.413.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 1, ptr %.sroa.413.0..sroa_idx, align 8
+  store <2 x i64> splat (i64 1), ptr %i.a, align 8
   %.sroa.514.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i8 0, ptr %.sroa.514.0..sroa_idx, align 8
   ret ptr %i.a

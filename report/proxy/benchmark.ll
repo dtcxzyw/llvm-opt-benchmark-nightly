@@ -204,8 +204,8 @@ bb.e:                                             ; preds = %_ZNSt12_Vector_base
 define linkonce_odr dso_local void @_ZSt7shuffleIN9__gnu_cxx17__normal_iteratorIPmSt6vectorImSaImEEEERSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEvT_SA_OT0_(ptr %0, ptr %1, ptr noundef nonnull align 8 dereferenceable(5000) %2) local_unnamed_addr #0 comdat {
 bb.a:
   %3 = alloca %"class.std::uniform_int_distribution", align 8 ; 6 uses
-  %4 = alloca %"class.std::uniform_int_distribution", align 8 ; 6 uses
-  %5 = alloca %"class.std::uniform_int_distribution", align 8 ; 5 uses
+  %4 = alloca %"class.std::uniform_int_distribution", align 16 ; 5 uses
+  %5 = alloca %"class.std::uniform_int_distribution", align 16 ; 4 uses
   %6 = alloca %"struct.std::uniform_int_distribution<unsigned long>::param_type", align 8 ; 5 uses
   %i.a = icmp eq ptr %0, %1
   br i1 %i.a, label %.loopexit, label %bb.b
@@ -227,9 +227,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
-  store i64 0, ptr %4, align 8, !tbaa !176
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i64 1, ptr %7, align 8, !tbaa !177
+  store <2 x i64> <i64 0, i64 1>, ptr %4, align 16, !tbaa !23
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.k = call noundef i64 @_ZNSt24uniform_int_distributionImEclISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEEmRT_RKNS0_10param_typeE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(5000) %2, ptr noundef nonnull align 8 dereferenceable(16) %4)
   %i.l = getelementptr inbounds [8 x i8], ptr %0, i64 %i.k ; 2 uses
@@ -282,9 +280,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.f
 
 bb.g:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #31
-  store i64 0, ptr %5, align 8, !tbaa !176
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 -1, ptr %8, align 8, !tbaa !177
+  store <2 x i64> <i64 0, i64 -1>, ptr %5, align 16, !tbaa !23
   %.sroa.0.041 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %.not3842 = icmp eq ptr %.sroa.0.041, %1
   br i1 %.not3842, label %._crit_edge, label %.lr.ph44

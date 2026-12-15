@@ -205,7 +205,7 @@ _ZN3fmt3v126detail4copyIcPcNS0_14basic_appenderIcEETnNSt9enable_ifIXaasr23is_bac
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local noundef zeroext i1 @_ZZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEETnNSt9enable_ifIXsr3std7is_sameIT_cEE5valueEiE4typeELi0EEET0_S9_NS0_17basic_string_viewIS6_EERKNS0_12format_specsEENKUljNSA_IcEEE_clEjSF_(ptr noundef nonnull align 8 dereferenceable(40) %0, i32 noundef %1, ptr %2, i64 %3) local_unnamed_addr #5 comdat align 2 {
 bb.a:
-  %4 = alloca %"class.fmt::v12::detail::counting_buffer", align 8 ; 9 uses
+  %4 = alloca %"class.fmt::v12::detail::counting_buffer", align 8 ; 8 uses
   %5 = alloca %"struct.fmt::v12::detail::find_escape_result", align 8 ; 6 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !748, !nonnull !92
   %i.b = load i8, ptr %i.a, align 1, !tbaa !320, !range !91, !noundef !92
@@ -229,12 +229,10 @@ _ZN3fmt3v126detail12needs_escapeEj.exit:          ; preds = %switch.early.test.i
 
 _ZN3fmt3v126detail12needs_escapeEj.exit.thread:   ; preds = %bb.b, %switch.early.test.i, %switch.early.test.i, %switch.early.test.i, %_ZN3fmt3v126detail12needs_escapeEj.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store ptr %6, ptr %4, align 8, !tbaa !326
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  store i64 0, ptr %i.f, align 8, !tbaa !323
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i64 256, ptr %i.g, align 8, !tbaa !324
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 32
+  store ptr %i.f, ptr %4, align 8, !tbaa !326
+  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
+  store <2 x i64> <i64 0, i64 256>, ptr %i.g, align 8, !tbaa !59
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 24
   store ptr @_ZN3fmt3v126detail15counting_bufferIcE4growERNS1_6bufferIcEEm, ptr %i.h, align 8, !tbaa !325
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 288 ; 2 uses
@@ -249,7 +247,7 @@ _ZN3fmt3v126detail12needs_escapeEj.exit.thread:   ; preds = %bb.b, %switch.early
   %i.m = call ptr @_ZN3fmt3v126detail16write_escaped_cpINS0_14basic_appenderIcEEcEET_S5_RKNS1_18find_escape_resultIT0_EE(ptr nonnull %4, ptr noundef nonnull align 8 dereferenceable(24) %5) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24
   %i.n = load i64, ptr %i.i, align 8, !tbaa !345
-  %i.o = load i64, ptr %i.f, align 8, !tbaa !323
+  %i.o = load i64, ptr %i.g, align 8, !tbaa !323
   %i.p = add i64 %i.o, %i.n                       ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !749, !nonnull !92, !align !108 ; 5 uses

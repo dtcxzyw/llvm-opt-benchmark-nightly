@@ -205,18 +205,17 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8
   tail call void %i.c(ptr dead_on_unwind writable sret(%"struct.absl::lts_20260526::time_internal::cctz::time_zone::civil_lookup") align 8 %0, ptr noundef nonnull align 8 dereferenceable(192) %1, ptr noundef nonnull align 8 dereferenceable(16) %2)
   %i.d = icmp sgt i64 %3, 730692561
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   br i1 %i.d, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372036854775807, ptr %i.e, align 8, !tbaa !64
-  store i64 9223372036854775807, ptr %4, align 8, !tbaa !64
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 9223372036854775807, ptr %i.f, align 8, !tbaa !64
+  store <2 x i64> splat (i64 9223372036854775807), ptr %i.f, align 8, !tbaa !64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.g = mul nsw i64 %3, 12622780800              ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -619,9 +618,7 @@ _ZN4absl12lts_2026052613time_internal4cctz6detailltINS3_10second_tagES5_EEbRKNS3
   store i32 0, ptr %0, align 8, !tbaa !223, !alias.scope !224
   %i.iw = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 -9223372036854775808, ptr %i.iw, align 8, !tbaa !64, !alias.scope !224
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 -9223372036854775808, ptr %4, align 8, !tbaa !64, !alias.scope !224
-  store i64 -9223372036854775808, ptr %i.iv, align 8, !tbaa !64, !alias.scope !224
+  store <2 x i64> splat (i64 -9223372036854775808), ptr %i.iv, align 8, !tbaa !64, !alias.scope !224
   br label %bb.dg
 
 _ZN4absl12lts_2026052613time_internal4cctz6detailltINS3_10second_tagES5_EEbRKNS3_10civil_timeIT_EERKNS6_IT0_EE.exit75.thread215: ; preds = %bb.bj, %bb.bh, %bb.bl, %bb.bf, %bb.bn, %_ZN4absl12lts_2026052613time_internal4cctz6detailltINS3_10second_tagES5_EEbRKNS3_10civil_timeIT_EERKNS6_IT0_EE.exit75
@@ -873,27 +870,26 @@ bb.ca:                                            ; preds = %bb.bz
   %i.of = load ptr, ptr %i.oe, align 8, !noalias !227
   call void %i.of(ptr dead_on_unwind writable sret(%"struct.absl::lts_20260526::time_internal::cctz::time_zone::civil_lookup") align 8 %0, ptr noundef nonnull align 8 dereferenceable(192) %1, ptr noundef nonnull align 8 dereferenceable(16) %3), !inline_history !228
   %i.og = icmp sgt i64 %i.ng, 292277024399
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   br i1 %i.og, label %bb.cb, label %bb.cc
 
 bb.cb:                                            ; preds = %bb.ca
   %i.oh = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372036854775807, ptr %i.oh, align 8, !tbaa !64, !alias.scope !227
-  store i64 9223372036854775807, ptr %5, align 8, !tbaa !64, !alias.scope !227
   %i.oi = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 9223372036854775807, ptr %i.oi, align 8, !tbaa !64, !alias.scope !227
+  store <2 x i64> splat (i64 9223372036854775807), ptr %i.oi, align 8, !tbaa !64, !alias.scope !227
   br label %_ZNK4absl12lts_2026052613time_internal4cctz12TimeZoneInfo9TimeLocalERKNS2_6detail10civil_timeINS4_10second_tagEEEl.exit
 
 bb.cc:                                            ; preds = %bb.ca
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.oj = mul nsw i64 %i.ni, 12622780800          ; 3 uses
   %i.ok = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ol = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %.sroa.0.0.copyload.i2.i.i.i = load i64, ptr %i.ok, align 8, !tbaa !64, !alias.scope !227
   %storemerge.i = call i64 @llvm.sadd.sat.i64(i64 %i.oj, i64 %.sroa.0.0.copyload.i2.i.i.i)
   store i64 %storemerge.i, ptr %i.ok, align 8, !tbaa !64, !alias.scope !227
-  %.sroa.0.0.copyload.i2.i.i.1.i = load i64, ptr %5, align 8, !tbaa !64, !alias.scope !227
+  %.sroa.0.0.copyload.i2.i.i.1.i = load i64, ptr %4, align 8, !tbaa !64, !alias.scope !227
   %storemerge.1.i = call i64 @llvm.sadd.sat.i64(i64 %i.oj, i64 %.sroa.0.0.copyload.i2.i.i.1.i)
-  store i64 %storemerge.1.i, ptr %5, align 8, !tbaa !64, !alias.scope !227
+  store i64 %storemerge.1.i, ptr %4, align 8, !tbaa !64, !alias.scope !227
   %.sroa.0.0.copyload.i2.i.i.2.i = load i64, ptr %i.ol, align 8, !tbaa !64, !alias.scope !227
   %storemerge.2.i = call i64 @llvm.sadd.sat.i64(i64 %i.oj, i64 %.sroa.0.0.copyload.i2.i.i.2.i)
   store i64 %storemerge.2.i, ptr %i.ol, align 8, !tbaa !64, !alias.scope !227
@@ -980,9 +976,7 @@ _ZN4absl12lts_2026052613time_internal4cctz6detailgtINS3_10second_tagES5_EEbRKNS3
   store i32 0, ptr %0, align 8, !tbaa !223, !alias.scope !229
   %i.qa = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 9223372036854775807, ptr %i.qa, align 8, !tbaa !64, !alias.scope !229
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 9223372036854775807, ptr %6, align 8, !tbaa !64, !alias.scope !229
-  store i64 9223372036854775807, ptr %i.pz, align 8, !tbaa !64, !alias.scope !229
+  store <2 x i64> splat (i64 9223372036854775807), ptr %i.pz, align 8, !tbaa !64, !alias.scope !229
   br label %bb.dg
 
 _ZN4absl12lts_2026052613time_internal4cctz6detailgtINS3_10second_tagES5_EEbRKNS3_10civil_timeIT_EERKNS6_IT0_EE.exit81.thread219: ; preds = %bb.ci, %bb.cg, %bb.ck, %bb.ce, %bb.cm, %_ZN4absl12lts_2026052613time_internal4cctz6detailgtINS3_10second_tagES5_EEbRKNS3_10civil_timeIT_EERKNS6_IT0_EE.exit81

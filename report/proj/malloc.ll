@@ -202,10 +202,9 @@ bb.a:
   br i1 %.not, label %_ZN14projCppContext7closeDbEv.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  store ptr null, ptr %i.d, align 8, !tbaa !136
-  %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !55   ; 8 uses
-  store ptr null, ptr %i.e, align 8, !tbaa !55
+  store <2 x ptr> splat (ptr null), ptr %i.d, align 8, !tbaa !42
   %.not.i.i.i.i.i = icmp eq ptr %i.f, null
   br i1 %.not.i.i.i.i.i, label %_ZN14projCppContext7closeDbEv.exit, label %bb.c
 
@@ -289,7 +288,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !54
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #18, !inline_history !137
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #18, !inline_history !135
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !41
   %.not.i = icmp eq i8 %i.e, 0
@@ -314,7 +313,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !54
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #18, !inline_history !137
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #18, !inline_history !135
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -482,7 +481,5 @@ attributes #20 = { builtin nounwind allocsize(0) }
 !132 = !{!"_ZTS6pj_ctx", !27, i64 0, !6, i64 32, !6, i64 36, !24, i64 40, !24, i64 41, !9, i64 48, !9, i64 56, !110, i64 64, !6, i64 72, !24, i64 76, !6, i64 80, !27, i64 88, !115, i64 120, !117, i64 144, !9, i64 152, !9, i64 160, !126, i64 168, !24, i64 216, !127, i64 224, !27, i64 312, !27, i64 344, !24, i64 376, !27, i64 384, !128, i64 416, !27, i64 464, !24, i64 496, !130, i64 504, !131, i64 560, !6, i64 564, !6, i64 568}
 !133 = !{!132, !24, i64 376}
 !134 = !{!132, !110, i64 64}
-!135 = !{!"p1 _ZTSN5osgeo4proj2io15DatabaseContextE", !9, i64 0}
-!136 = !{!135, !135, i64 0}
-!137 = distinct !{null}
+!135 = distinct !{null}
 end_hunk_0

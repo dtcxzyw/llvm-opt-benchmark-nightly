@@ -89,21 +89,17 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 132
   store i32 0, ptr %i.a, align 4, !tbaa !41
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 280
-  store i64 16777216, ptr %i.b, align 8, !tbaa !24
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 288
-  store i64 16777216, ptr %1, align 8, !tbaa !24
+  store <2 x i64> splat (i64 16777216), ptr %i.b, align 8, !tbaa !24
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 296
   store i64 16777216, ptr %i.c, align 8, !tbaa !24
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 312
-  store <4 x i64> splat (i64 1), ptr %i.d, align 8, !tbaa !24
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 344
-  store i64 0, ptr %i.e, align 8, !tbaa !24
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 352
-  store i64 1, ptr %i.f, align 8, !tbaa !24
+  store <2 x i64> splat (i64 1), ptr %i.d, align 8, !tbaa !24
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 328
+  store <2 x i64> splat (i64 1), ptr %i.e, align 8, !tbaa !24
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 344
+  store <2 x i64> <i64 0, i64 1>, ptr %i.f, align 8, !tbaa !24
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 360
-  store i64 0, ptr %i.g, align 8, !tbaa !24
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 368
-  store i64 1, ptr %2, align 8, !tbaa !24
+  store <2 x i64> <i64 0, i64 1>, ptr %i.g, align 8, !tbaa !24
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 376
   store i64 0, ptr %i.h, align 8, !tbaa !24
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 784

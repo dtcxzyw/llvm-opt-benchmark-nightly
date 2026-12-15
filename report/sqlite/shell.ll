@@ -206,10 +206,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %i.n, align 8
   store ptr @apnd_io_methods, ptr %2, align 8, !tbaa !273
-  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  store i64 -1, ptr %i.o, align 8, !tbaa !550
+  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.n, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !247
   %i.r = tail call i32 %i.q(ptr noundef %i.h, ptr noundef %1, ptr noundef nonnull %i.f, i32 noundef %3, ptr noundef %4) #45 ; 2 uses
@@ -442,16 +441,16 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #45
   %i.fb = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 %i.ex, ptr %i.fb, align 8, !tbaa !551
+  store i64 %i.ex, ptr %i.fb, align 8, !tbaa !550
   %i.fc = load i64, ptr %i.e, align 8, !tbaa !131
   %i.fd = add nsw i64 %i.fc, -25
-  store i64 %i.fd, ptr %i.o, align 8, !tbaa !550
+  store i64 %i.fd, ptr %i.o, align 8, !tbaa !551
   br label %bb.v
 
 bb.s:                                             ; preds = %bb.q, %bb.n, %bb.o, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #45
   %i.fe = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  store i64 -1, ptr %i.fe, align 8, !tbaa !551
+  store i64 -1, ptr %i.fe, align 8, !tbaa !550
   %i.ff = and i32 %3, 4
   %i.fg = icmp eq i32 %i.ff, 0
   br i1 %i.fg, label %bb.t, label %bb.u
@@ -468,7 +467,7 @@ bb.u:                                             ; preds = %bb.s
   %i.fl = load i64, ptr %i.e, align 8, !tbaa !131
   %i.fm = add nsw i64 %i.fl, 4095
   %i.fn = and i64 %i.fm, -4096
-  store i64 %i.fn, ptr %i.fe, align 8, !tbaa !551
+  store i64 %i.fn, ptr %i.fe, align 8, !tbaa !550
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.t, %bb.u, %bb.r, %bb.m, %bb.f, %bb.b
@@ -661,7 +660,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !277
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !551
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !550
   %i.g = add nsw i64 %i.f, %3
   %i.h = tail call i32 %i.d(ptr noundef nonnull %i.a, ptr noundef %1, i32 noundef %2, i64 noundef %i.g) #45
   ret i32 %i.h
@@ -679,10 +678,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !550  ; 2 uses
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !551  ; 2 uses
   %i.h = icmp slt i64 %i.g, 0
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !551 ; 3 uses
+  %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !550 ; 3 uses
   %.pre26 = add nsw i64 %.pre, %i.c               ; 3 uses
   %i.i = icmp sgt i64 %.pre26, %i.g
   %or.cond = select i1 %i.h, i1 true, i1 %i.i
@@ -703,9 +702,9 @@ bb.b:                                             ; preds = %bb.a
 
 apndWriteMark.exit.thread:                        ; preds = %._crit_edge
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.pre26, ptr %i.f, align 8, !tbaa !550
+  store i64 %.pre26, ptr %i.f, align 8, !tbaa !551
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #45
-  %.pre25 = load i64, ptr %i.q, align 8, !tbaa !551
+  %.pre25 = load i64, ptr %i.q, align 8, !tbaa !550
   br label %bb.c
 
 apndWriteMark.exit:                               ; preds = %._crit_edge
@@ -732,7 +731,7 @@ bb.a:
   %i.a = alloca [25 x i8], align 16               ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !551  ; 2 uses
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !550  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #45
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(17) %i.a, ptr noundef nonnull align 1 dereferenceable(17) @.str.60, i64 17, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 17
@@ -752,7 +751,7 @@ apndWriteMark.exit:                               ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %i.g, ptr %i.m, align 8, !tbaa !550
+  store i64 %i.g, ptr %i.m, align 8, !tbaa !551
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #45
   %i.n = load ptr, ptr %i.b, align 8, !tbaa !273
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
@@ -781,13 +780,13 @@ bb.a:
 define internal noundef i32 @apndFileSize(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1) #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !550  ; 2 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !551  ; 2 uses
   %i.c = icmp sgt i64 %i.b, -1
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !551
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !550
   %i.f = sub nsw i64 %i.b, %i.e
   br label %bb.c
 
@@ -839,7 +838,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !551
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !550
   %i.e = load i64, ptr %2, align 8, !tbaa !131
   %i.f = add nsw i64 %i.e, %i.d
   store i64 %i.f, ptr %2, align 8, !tbaa !131
@@ -857,7 +856,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.n = load i64, ptr %i.m, align 8, !tbaa !551
+  %i.n = load i64, ptr %i.m, align 8, !tbaa !550
   %i.o = load ptr, ptr %2, align 8, !tbaa !89
   %i.p = tail call ptr (ptr, ...) @sqlite3_mprintf(ptr noundef nonnull @.str.357, i64 noundef %i.n, ptr noundef %i.o) #45
   store ptr %i.p, ptr %2, align 8, !tbaa !89
@@ -937,7 +936,7 @@ bb.a:
 define internal i32 @apndFetch(ptr noundef %0, i64 noundef %1, i32 noundef %2, ptr noundef %3) #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !550  ; 2 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !551  ; 2 uses
   %i.c = icmp slt i64 %i.b, 0
   br i1 %i.c, label %bb.d, label %bb.b
 
@@ -953,7 +952,7 @@ bb.c:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 136
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !555
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.l = load i64, ptr %i.k, align 8, !tbaa !551
+  %i.l = load i64, ptr %i.k, align 8, !tbaa !550
   %i.m = add nsw i64 %i.l, %1
   %i.n = tail call i32 %i.j(ptr noundef nonnull %i.g, i64 noundef %i.m, i32 noundef %2, ptr noundef %3) #45
   br label %bb.d
@@ -971,7 +970,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 144
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !556
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !551
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !550
   %i.g = add nsw i64 %i.f, %1
   %i.h = tail call i32 %i.d(ptr noundef nonnull %i.a, i64 noundef %i.g, ptr noundef %2) #45
   ret i32 %i.h
@@ -1374,8 +1373,8 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !547 = !{!537, !64, i64 40}
 !548 = !{!537, !45, i64 48}
 !549 = !{!"ApndFile", !266, i64 0, !60, i64 8, !60, i64 16}
-!550 = !{!549, !60, i64 16}
-!551 = !{!549, !60, i64 8}
+!550 = !{!549, !60, i64 8}
+!551 = !{!549, !60, i64 16}
 !552 = !{!274, !54, i64 112}
 !553 = !{!274, !54, i64 120}
 !554 = !{!274, !54, i64 128}

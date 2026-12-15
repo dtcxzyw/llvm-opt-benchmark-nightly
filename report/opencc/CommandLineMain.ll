@@ -205,7 +205,7 @@ _ZNSt6vectorIS_IPN5TCLAP3ArgESaIS2_EESaIS4_EEC2ERKS6_.exit: ; preds = %.noexc60
   %i.bs = getelementptr inbounds nuw i8, ptr %8, i64 19
   %i.bt = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 4 uses
-  %i.bv = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 6 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 5 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.bx = getelementptr inbounds nuw i8, ptr %10, i64 24
   br label %bb.r
@@ -370,8 +370,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit72: ; preds = %bb.
 bb.y:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit72
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #34
   store ptr %i.bv, ptr %10, align 8, !tbaa !47
-  store i64 3255293643545652525, ptr %i.bv, align 8
-  store i64 8, ptr %i.bw, align 8, !tbaa !44
+  store <2 x i64> <i64 8, i64 3255293643545652525>, ptr %i.bw, align 8
   store i8 0, ptr %i.bx, align 8, !tbaa !46
   invoke void @_ZNK5TCLAP9StdOutput10spacePrintERSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiii(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(32) %10, i32 noundef 75, i32 noundef 9, i32 noundef 0)
           to label %bb.z unwind label %bb.ae
@@ -774,11 +773,10 @@ bb.e:                                             ; preds = %.noexc.i248
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 %i.bj
   store i8 0, ptr %i.bm, align 1, !tbaa !46
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y) #34
-  %i.bn = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 6 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 5 uses
   store ptr %i.bn, ptr %9, align 8, !tbaa !47
-  store i64 7957705966470050419, ptr %i.bn, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store i64 8, ptr %i.bo, align 8, !tbaa !44
+  store <2 x i64> <i64 8, i64 7957705966470050419>, ptr %i.bo, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %9, i64 24
   store i8 0, ptr %i.bp, align 8, !tbaa !46
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #34
@@ -1178,11 +1176,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36
   store i64 0, ptr %i.go, align 8, !tbaa !44
   store i8 0, ptr %i.gn, align 8, !tbaa !46
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #34
-  %i.gp = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 6 uses
+  %i.gp = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 5 uses
   store ptr %i.gp, ptr %30, align 8, !tbaa !47
-  store i64 7305790138891464297, ptr %i.gp, align 8
   %i.gq = getelementptr inbounds nuw i8, ptr %30, i64 8
-  store i64 8, ptr %i.gq, align 8, !tbaa !44
+  store <2 x i64> <i64 8, i64 7305790138891464297>, ptr %i.gq, align 8
   %i.gr = getelementptr inbounds nuw i8, ptr %30, i64 24
   store i8 0, ptr %i.gr, align 8, !tbaa !46
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #34
@@ -1585,11 +1582,10 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %._cri
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 104
   store i8 %i.d, ptr %i.av, align 8, !tbaa !219
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 4 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 3 uses
   store ptr %i.ax, ptr %i.aw, align 8, !tbaa !47
-  store i64 7234314173708068210, ptr %i.ax, align 8
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i64 8, ptr %i.ay, align 8, !tbaa !44
+  store <2 x i64> <i64 8, i64 7234314173708068210>, ptr %i.ay, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 136
   store i8 0, ptr %i.az, align 8, !tbaa !46
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 144

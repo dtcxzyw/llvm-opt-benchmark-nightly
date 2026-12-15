@@ -204,14 +204,12 @@ begin_hunk_0_@pk__add_module_vmath:bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.fo, i8 0, i64 16, i1 false), !tbaa !13
   %i.fp = tail call ptr @py_tpobject(i16 noundef signext 76) #16
   %i.fq = tail call ptr @py_name(ptr noundef nonnull @.str.22) #16
-  %i.fr = tail call ptr @py_emplacedict(ptr noundef %i.fp, ptr noundef %i.fq) #16 ; 4 uses
+  %i.fr = tail call ptr @py_emplacedict(ptr noundef %i.fp, ptr noundef %i.fq) #16 ; 3 uses
   store i16 76, ptr %i.fr, align 8, !tbaa !11
-  %0 = getelementptr inbounds nuw i8, ptr %i.fr, i64 2
-  store i8 0, ptr %0, align 2, !tbaa !12
-  %i.fs = getelementptr inbounds nuw i8, ptr %i.fr, i64 8
-  store i64 4294967297, ptr %i.fs, align 8, !tbaa !13
-  %.sroa.2.0..sroa_idx.i237 = getelementptr inbounds nuw i8, ptr %i.fr, i64 16
-  store i64 4294967297, ptr %.sroa.2.0..sroa_idx.i237, align 8, !tbaa !13
+  %i.fs = getelementptr inbounds nuw i8, ptr %i.fr, i64 2
+  store i8 0, ptr %i.fs, align 2, !tbaa !12
+  %.sroa.2.0..sroa_idx.i237 = getelementptr inbounds nuw i8, ptr %i.fr, i64 8
+  store <2 x i64> splat (i64 4294967297), ptr %.sroa.2.0..sroa_idx.i237, align 8, !tbaa !13
   %i.ft = load ptr, ptr @__new__, align 8, !tbaa !27
   tail call void @py_bindmagic(i16 noundef signext 73, ptr noundef %i.ft, ptr noundef nonnull @vec3__new__) #16
   %i.fu = load ptr, ptr @__add__, align 8, !tbaa !27

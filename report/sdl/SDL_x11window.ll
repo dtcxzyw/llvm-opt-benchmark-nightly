@@ -204,7 +204,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 define hidden zeroext i1 @X11_CreateWindow(ptr noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
-  %3 = alloca %struct.anon.9, align 8             ; 7 uses
+  %3 = alloca %struct.anon.9, align 16            ; 6 uses
   %i.b = alloca i64, align 8                      ; 5 uses
   %4 = alloca %struct.XSetWindowAttributes, align 8 ; 8 uses
   %i.c = alloca i64, align 8                      ; 4 uses
@@ -607,14 +607,12 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %bb.am
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #12
-  store i64 2, ptr %3, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 0, ptr %6, align 8
+  store <2 x i64> <i64 2, i64 0>, ptr %3, align 16
   %i.hj = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.hk = lshr i64 %i.hg, 4
   %.lobit = and i64 %i.hk, 1
   %i.hl = xor i64 %.lobit, 1
-  store i64 %i.hl, ptr %i.hj, align 8
+  store i64 %i.hl, ptr %i.hj, align 16
   %i.hm = getelementptr inbounds nuw i8, ptr %3, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.hm, i8 0, i64 16, i1 false)
   %i.hn = load ptr, ptr @X11_XChangeProperty, align 8
@@ -1017,7 +1015,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 ; Function Attrs: nounwind uwtable
 define hidden void @X11_SetWindowBordered(ptr noundef %0, ptr noundef %1, i1 noundef zeroext %2) local_unnamed_addr #0 {
 bb.a:
-  %3 = alloca %struct.anon.9, align 8             ; 7 uses
+  %3 = alloca %struct.anon.9, align 16            ; 6 uses
   %4 = alloca %union._XEvent, align 8             ; 4 uses
   %5 = alloca %struct.XWindowAttributes, align 8  ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
@@ -1071,12 +1069,10 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #12
-  store i64 2, ptr %3, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 0, ptr %6, align 8
+  store <2 x i64> <i64 2, i64 0>, ptr %3, align 16
   %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ab = zext i1 %2 to i64
-  store i64 %i.ab, ptr %i.aa, align 8
+  store i64 %i.ab, ptr %i.aa, align 16
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, i8 0, i64 16, i1 false)
   %i.ad = load ptr, ptr @X11_XChangeProperty, align 8
@@ -1479,7 +1475,7 @@ declare void @X11_Xinput2UngrabTouch(ptr noundef, ptr noundef) local_unnamed_add
 ; Function Attrs: nounwind uwtable
 define hidden zeroext i1 @X11_SetWindowKeyboardGrab(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i1 noundef zeroext %2) local_unnamed_addr #0 {
 bb.a:
-  %3 = alloca %struct.XClientMessageEvent, align 8 ; 9 uses
+  %3 = alloca %struct.XClientMessageEvent, align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 392
   %i.b = load ptr, ptr %i.a, align 8              ; 4 uses
   %.not = icmp eq ptr %i.b, null
@@ -1521,16 +1517,14 @@ bb.g:                                             ; preds = %bb.f
   store i32 33, ptr %3, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.r = load i64, ptr %i.q, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 %i.r, ptr %4, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 48
-  store i32 32, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store i64 %i.p, ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %3, i64 56
-  store i64 1, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %3, i64 64
-  store i64 0, ptr %i.v, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 32
+  store i64 %i.r, ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %3, i64 48
+  store i32 32, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i64 %i.p, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %3, i64 56
+  store <2 x i64> <i64 1, i64 0>, ptr %i.v, align 8
   %i.w = load ptr, ptr @X11_XSendEvent, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.f, i64 232
   %i.y = load ptr, ptr %i.x, align 8

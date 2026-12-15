@@ -205,7 +205,7 @@ bb.a:
 define dso_local void @_ZN22b3GpuRigidBodyPipeline14stepSimulationEf(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, float noundef %1) local_unnamed_addr #12 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca [3 x i64], align 16               ; 6 uses
-  %i.b = alloca [3 x i64], align 16               ; 6 uses
+  %i.b = alloca [3 x i64], align 16               ; 5 uses
   %i.c = alloca i32, align 4                      ; 12 uses
   %2 = alloca %class.b3Vector3, align 16          ; 6 uses
   %3 = alloca %class.b3Vector3, align 16          ; 6 uses
@@ -608,9 +608,7 @@ _ZN12b3LauncherCL8setConstIiEEvRKT_.exit:         ; preds = %bb.al
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.b, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
-  store i64 64, ptr %i.b, align 16, !tbaa !153
-  %11 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %11, align 8, !tbaa !153
+  store <2 x i64> <i64 64, i64 1>, ptr %i.b, align 16, !tbaa !153
   %i.hi = sext i32 %i.hh to i64
   %i.hj = lshr i64 %i.hi, 6
   %i.hk = and i32 %i.hh, 63
@@ -1013,7 +1011,7 @@ _ZN13b3ProfileZoneD2Ev.exit116:                   ; preds = %bb.f, %_ZN13b3Profi
 define dso_local void @_ZN22b3GpuRigidBodyPipeline17setupGpuAabbsFullEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca [3 x i64], align 16               ; 6 uses
-  %i.b = alloca [3 x i64], align 16               ; 6 uses
+  %i.b = alloca [3 x i64], align 16               ; 5 uses
   %i.c = alloca i32, align 4                      ; 6 uses
   %1 = alloca %class.b3LauncherCL, align 8        ; 22 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #21
@@ -1416,9 +1414,7 @@ bb.ae:                                            ; preds = %bb.ad
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.b, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
-  store i64 64, ptr %i.b, align 16, !tbaa !153
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %2, align 8, !tbaa !153
+  store <2 x i64> <i64 64, i64 1>, ptr %i.b, align 16, !tbaa !153
   %i.jb = sext i32 %i.ja to i64
   %i.jc = lshr i64 %i.jb, 6
   %i.jd = and i32 %i.ja, 63
@@ -1821,7 +1817,7 @@ declare void @_ZN21b3GpuPgsContactSolver13solveContactsEiP7_cl_memS1_iS1_RK8b3Co
 define dso_local void @_ZN22b3GpuRigidBodyPipeline9integrateEf(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, float noundef %1) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca [3 x i64], align 16               ; 6 uses
-  %i.b = alloca [3 x i64], align 16               ; 6 uses
+  %i.b = alloca [3 x i64], align 16               ; 5 uses
   %.sroa.6104 = alloca [20 x i8], align 4         ; 4 uses
   %i.c = alloca float, align 4                    ; 3 uses
   %i.d = alloca i32, align 4                      ; 7 uses
@@ -2224,9 +2220,7 @@ _ZN12b3LauncherCL8setConstI9b3Vector3EEvRKT_.exit: ; preds = %bb.ad
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.b, ptr noundef nonnull align 16 dereferenceable(24) @__const._ZN12b3LauncherCL8launch2DEiiii.lRange, i64 24, i1 false)
-  store i64 64, ptr %i.b, align 16, !tbaa !153
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 1, ptr %3, align 8, !tbaa !153
+  store <2 x i64> <i64 64, i64 1>, ptr %i.b, align 16, !tbaa !153
   %i.ig = sext i32 %i.if to i64
   %i.ih = lshr i64 %i.ig, 6
   %i.ii = and i32 %i.if, 63

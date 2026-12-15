@@ -205,8 +205,8 @@ bb.a:
   %48 = alloca %"class.std::shared_ptr.3", align 16 ; 8 uses
   %49 = alloca %"class.std::shared_ptr.13", align 16 ; 6 uses
   %50 = alloca %"class.std::shared_ptr.16", align 16 ; 4 uses
-  %51 = alloca %"class.std::shared_ptr.3", align 8 ; 3 uses
-  %52 = alloca %"class.std::shared_ptr.3", align 8 ; 3 uses
+  %51 = alloca %"class.std::shared_ptr.3", align 16 ; 2 uses
+  %52 = alloca %"class.std::shared_ptr.3", align 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #33
   %i.f = getelementptr inbounds nuw i8, ptr %26, i64 16
   %i.g = getelementptr inbounds nuw i8, ptr %26, i64 24 ; 2 uses
@@ -609,7 +609,7 @@ bb.hw:                                            ; preds = %bb.hu
 
 _ZN6opencc20SingleStageConverterC2ESt10shared_ptrINS_12SegmentationEES1_INS_15ConversionChainEE.exit: ; preds = %_ZNSt10shared_ptrIN6opencc12SegmentationEEC2ERKS2_.exit.i, %bb.hv, %bb.hw
   store ptr %i.adi, ptr %44, align 16, !tbaa !177
-  %i.aer = getelementptr inbounds nuw i8, ptr %44, i64 8 ; 3 uses
+  %i.aer = getelementptr inbounds nuw i8, ptr %44, i64 8 ; 2 uses
   %i.aes = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #34
           to label %bb.ib unwind label %bb.hx     ; 5 uses
 
@@ -925,7 +925,6 @@ bb.jb:                                            ; preds = %bb.iz
 
 _ZN6opencc20SingleStageConverterC2ESt10shared_ptrINS_12SegmentationEES1_INS_15ConversionChainEE.exit143: ; preds = %_ZNSt10shared_ptrIN6opencc12SegmentationEEC2ERKS2_.exit.i140, %bb.ja, %bb.jb
   store ptr %i.aid, ptr %48, align 16, !tbaa !177
-  %53 = getelementptr inbounds nuw i8, ptr %48, i64 8 ; 2 uses
   %i.ajg = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #34
           to label %bb.jg unwind label %bb.jc     ; 5 uses
 
@@ -958,6 +957,7 @@ bb.jf:                                            ; preds = %bb.jc
   unreachable
 
 bb.jg:                                            ; preds = %_ZN6opencc20SingleStageConverterC2ESt10shared_ptrINS_12SegmentationEES1_INS_15ConversionChainEE.exit143
+  %53 = getelementptr inbounds nuw i8, ptr %48, i64 8
   %i.ajq = getelementptr inbounds nuw i8, ptr %i.ajg, i64 8
   store i32 1, ptr %i.ajq, align 8, !tbaa !74
   %i.ajr = getelementptr inbounds nuw i8, ptr %i.ajg, i64 12
@@ -1068,23 +1068,17 @@ _ZNSt12__shared_ptrIN6opencc12SegmentationELN9__gnu_cxx12_Lock_policyE2EED2Ev.ex
           to label %bb.jt unwind label %bb.ki     ; 7 uses
 
 bb.jt:                                            ; preds = %_ZNSt12__shared_ptrIN6opencc12SegmentationELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit156
-  %54 = getelementptr inbounds nuw i8, ptr %51, i64 8
-  %55 = getelementptr inbounds nuw i8, ptr %52, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN6opencc20ConfigBasedConverterE, i64 16), ptr %i.akz, align 8, !tbaa !63
   %i.ala = getelementptr inbounds nuw i8, ptr %i.akz, i64 8
-  store ptr null, ptr %54, align 8, !tbaa !72
   %i.alb = load <2 x ptr>, ptr %48, align 16, !tbaa !64
-  store ptr null, ptr %53, align 8, !tbaa !72
-  store ptr null, ptr %48, align 16, !tbaa !177
+  store <2 x ptr> splat (ptr null), ptr %48, align 16, !tbaa !64
   store <2 x ptr> %i.alb, ptr %i.ala, align 8, !tbaa !64
-  store ptr null, ptr %51, align 8, !tbaa !177
+  store <2 x ptr> splat (ptr null), ptr %51, align 16, !tbaa !64
   %i.alc = getelementptr inbounds nuw i8, ptr %i.akz, i64 24
-  store ptr null, ptr %55, align 8, !tbaa !72
   %i.ald = load <2 x ptr>, ptr %44, align 16, !tbaa !64
-  store ptr null, ptr %i.aer, align 8, !tbaa !72
-  store ptr null, ptr %44, align 16, !tbaa !177
+  store <2 x ptr> splat (ptr null), ptr %44, align 16, !tbaa !64
   store <2 x ptr> %i.ald, ptr %i.alc, align 8, !tbaa !64
-  store ptr null, ptr %52, align 8, !tbaa !177
+  store <2 x ptr> splat (ptr null), ptr %52, align 16, !tbaa !64
   store ptr %i.akz, ptr %0, align 8, !tbaa !177
   %i.ale = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   store ptr null, ptr %i.ale, align 8, !tbaa !72
@@ -1487,7 +1481,7 @@ bb.aa:                                            ; preds = %.critedge33.i
           to label %_ZNSt12__shared_ptrIN6opencc9DartsDictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i unwind label %bb.aq, !noalias !752
 
 _ZNSt12__shared_ptrIN6opencc9DartsDictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i: ; preds = %bb.aa
-  %i.cg = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 3 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 2 uses
   %i.ch = load <2 x ptr>, ptr %22, align 16, !tbaa !64, !noalias !752
   store <2 x ptr> %i.ch, ptr %21, align 16, !tbaa !64, !noalias !752
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #33, !noalias !752
@@ -1651,9 +1645,8 @@ bb.as:                                            ; preds = %_ZN6opencc12_GLOBAL
 bb.at:                                            ; preds = %bb.ao, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i
   store ptr %i.cz, ptr %i.co, align 8, !tbaa !256, !noalias !752
   %i.dv = load <2 x ptr>, ptr %21, align 16, !tbaa !64, !noalias !752
-  store ptr null, ptr %i.cg, align 8, !tbaa !72, !noalias !752
   store <2 x ptr> %i.dv, ptr %0, align 8, !tbaa !64, !alias.scope !752
-  store ptr null, ptr %21, align 16, !tbaa !219, !noalias !752
+  store <2 x ptr> splat (ptr null), ptr %21, align 16, !tbaa !64, !noalias !752
   %.not.i.i60.i = icmp eq ptr %.sroa.6.013.i, null
   br i1 %.not.i.i60.i, label %_ZNSt12__shared_ptrIN6opencc4DictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit64.i, label %bb.au
 
@@ -2056,7 +2049,7 @@ bb.cs:                                            ; preds = %_ZN9__gnu_cxx27__ex
   br label %bb.dz
 
 _ZNSt12__shared_ptrIN6opencc9DartsDictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i62: ; preds = %.critedge31.i
-  %i.kb = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 3 uses
+  %i.kb = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 2 uses
   %i.kc = load <2 x ptr>, ptr %17, align 16, !tbaa !64, !noalias !763
   store <2 x ptr> %i.kc, ptr %16, align 16, !tbaa !64, !noalias !763
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #33, !noalias !763
@@ -2218,9 +2211,8 @@ bb.dj:                                            ; preds = %_ZN6opencc12_GLOBAL
 bb.dk:                                            ; preds = %bb.dg, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i69, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i66
   store ptr %i.ku, ptr %i.kj, align 8, !tbaa !256, !noalias !763
   %i.lp = load <2 x ptr>, ptr %16, align 16, !tbaa !64, !noalias !763
-  store ptr null, ptr %i.kb, align 8, !tbaa !72, !noalias !763
   store <2 x ptr> %i.lp, ptr %0, align 8, !tbaa !64, !alias.scope !763
-  store ptr null, ptr %16, align 16, !tbaa !219, !noalias !763
+  store <2 x ptr> splat (ptr null), ptr %16, align 16, !tbaa !64, !noalias !763
   %.not.i.i58.i = icmp eq ptr %.sroa.6.013.i65, null
   br i1 %.not.i.i58.i, label %_ZNSt12__shared_ptrIN6opencc4DictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit62.i, label %bb.dl
 
@@ -2623,7 +2615,7 @@ _ZNKSt8weak_ptrIN6opencc4DictEE4lockEv.exit53.thread.i: ; preds = %bb.fx, %_ZNKS
   %.sroa.6.013.i103 = phi ptr [ %i.rm, %_ZNKSt8weak_ptrIN6opencc4DictEE4lockEv.exit53.i ], [ null, %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8weak_ptrIN6opencc4DictEESt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_S9_EEEixERSF_.exit.i100 ], [ %i.rm, %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i50.i ], [ null, %bb.fx ] ; 8 uses
   %i.rv = load ptr, ptr %13, align 16, !tbaa !259, !noalias !770
   store ptr %i.rv, ptr %i.rk, align 8, !tbaa !759, !noalias !770
-  %i.rw = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 2 uses
+  %i.rw = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.rx = load ptr, ptr %i.rw, align 8, !tbaa !72, !noalias !770 ; 3 uses
   %.not.i.i.i55.i = icmp eq ptr %i.rx, null
   br i1 %.not.i.i.i55.i, label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i104, label %bb.fz
@@ -2697,9 +2689,8 @@ bb.gh:                                            ; preds = %_ZN6opencc12_GLOBAL
 bb.gi:                                            ; preds = %bb.gf, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i107, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i104
   store ptr %i.rx, ptr %i.rl, align 8, !tbaa !256, !noalias !770
   %i.sr = load <2 x ptr>, ptr %13, align 16, !tbaa !64, !noalias !770
-  store ptr null, ptr %i.rw, align 8, !tbaa !72, !noalias !770
   store <2 x ptr> %i.sr, ptr %0, align 8, !tbaa !64, !alias.scope !770
-  store ptr null, ptr %13, align 16, !tbaa !259, !noalias !770
+  store <2 x ptr> splat (ptr null), ptr %13, align 16, !tbaa !64, !noalias !770
   %.not.i.i57.i = icmp eq ptr %.sroa.6.013.i103, null
   br i1 %.not.i.i57.i, label %_ZNSt12__shared_ptrIN6opencc4DictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit61.i, label %bb.gj
 
@@ -3102,7 +3093,7 @@ bb.hy:                                            ; preds = %_ZN9__gnu_cxx27__ex
   br label %bb.jf
 
 _ZNSt12__shared_ptrIN6opencc10MarisaDictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i: ; preds = %.critedge31.i162
-  %i.yg = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
+  %i.yg = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
   %i.yh = load <2 x ptr>, ptr %10, align 16, !tbaa !64, !noalias !774
   store <2 x ptr> %i.yh, ptr %9, align 16, !tbaa !64, !noalias !774
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #33, !noalias !774
@@ -3264,9 +3255,8 @@ bb.ip:                                            ; preds = %_ZN6opencc12_GLOBAL
 bb.iq:                                            ; preds = %bb.im, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i191, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i188
   store ptr %i.yz, ptr %i.yo, align 8, !tbaa !256, !noalias !774
   %i.zu = load <2 x ptr>, ptr %9, align 16, !tbaa !64, !noalias !774
-  store ptr null, ptr %i.yg, align 8, !tbaa !72, !noalias !774
   store <2 x ptr> %i.zu, ptr %0, align 8, !tbaa !64, !alias.scope !774
-  store ptr null, ptr %9, align 16, !tbaa !219, !noalias !774
+  store <2 x ptr> splat (ptr null), ptr %9, align 16, !tbaa !64, !noalias !774
   %.not.i.i58.i193 = icmp eq ptr %.sroa.6.013.i185, null
   br i1 %.not.i.i58.i193, label %_ZNSt12__shared_ptrIN6opencc4DictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit62.i178, label %bb.ir
 
@@ -3669,7 +3659,7 @@ _ZNKSt8weak_ptrIN6opencc4DictEE4lockEv.exit53.thread.i270: ; preds = %bb.ld, %_Z
   %.sroa.6.013.i271 = phi ptr [ %i.afr, %_ZNKSt8weak_ptrIN6opencc4DictEE4lockEv.exit53.i261 ], [ null, %_ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8weak_ptrIN6opencc4DictEESt4hashIS5_ESt8equal_toIS5_ESaISt4pairIKS5_S9_EEEixERSF_.exit.i255 ], [ %i.afr, %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i50.i259 ], [ null, %bb.ld ] ; 8 uses
   %i.aga = load ptr, ptr %6, align 16, !tbaa !262, !noalias !781
   store ptr %i.aga, ptr %i.afp, align 8, !tbaa !759, !noalias !781
-  %i.agb = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %i.agb = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.agc = load ptr, ptr %i.agb, align 8, !tbaa !72, !noalias !781 ; 3 uses
   %.not.i.i.i55.i272 = icmp eq ptr %i.agc, null
   br i1 %.not.i.i.i55.i272, label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i274, label %bb.lf
@@ -3743,9 +3733,8 @@ bb.ln:                                            ; preds = %_ZN6opencc12_GLOBAL
 bb.lo:                                            ; preds = %bb.ll, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i277, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv.exit.i.i.i.i274
   store ptr %i.agc, ptr %i.afq, align 8, !tbaa !256, !noalias !781
   %i.agw = load <2 x ptr>, ptr %6, align 16, !tbaa !64, !noalias !781
-  store ptr null, ptr %i.agb, align 8, !tbaa !72, !noalias !781
   store <2 x ptr> %i.agw, ptr %0, align 8, !tbaa !64, !alias.scope !781
-  store ptr null, ptr %6, align 16, !tbaa !262, !noalias !781
+  store <2 x ptr> splat (ptr null), ptr %6, align 16, !tbaa !64, !noalias !781
   %.not.i.i57.i279 = icmp eq ptr %.sroa.6.013.i271, null
   br i1 %.not.i.i57.i279, label %_ZNSt12__shared_ptrIN6opencc4DictELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit61.i264, label %bb.lp
 
@@ -4148,7 +4137,7 @@ bb.f:                                             ; preds = %bb.c
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES6_EENS_17BaseReaderHandlerIS4_vEES6_E29EndMissingDependentPropertiesERKNS2_IS4_S6_EE(ptr noundef nonnull align 8 dereferenceable(220) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.rapidjson::GenericValue.12", align 8 ; 7 uses
+  %2 = alloca %"class.rapidjson::GenericValue.12", align 16 ; 6 uses
   %3 = alloca %"class.rapidjson::GenericValue.12", align 8 ; 8 uses
   %i.a = alloca [21 x i8], align 16               ; 6 uses
   %4 = alloca %"struct.rapidjson::GenericPointer<rapidjson::GenericValue<rapidjson::UTF8<>>>::Token", align 8 ; 6 uses
@@ -4319,9 +4308,7 @@ _ZN9rapidjson22GenericSchemaValidatorINS_21GenericSchemaDocumentINS_12GenericVal
   store ptr %i.bs, ptr %i.bm, align 8, !tbaa !60
   store i32 %i.bh, ptr %3, align 8, !tbaa !60
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #33
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 141300438308749312, ptr %15, align 8
-  store i64 15, ptr %2, align 8, !tbaa !60
+  store <2 x i64> <i64 15, i64 141300438308749312>, ptr %2, align 16
   %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 14
   %i.bu = load i32, ptr %6, align 8, !tbaa !392   ; 3 uses
   %i.bv = load i32, ptr %i.y, align 4, !tbaa !393 ; 5 uses
@@ -4371,7 +4358,7 @@ bb.l:                                             ; preds = %_ZN9rapidjson22Gene
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ct, ptr noundef nonnull align 8 dereferenceable(16) %3, i64 16, i1 false), !tbaa.struct !372
   store i16 0, ptr %i.bl, align 2, !tbaa !60
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 8 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !372
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cu, ptr noundef nonnull align 16 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !372
   store i16 0, ptr %i.bt, align 2, !tbaa !60
   %i.cv = load i32, ptr %6, align 8, !tbaa !392
   %i.cw = add i32 %i.cv, 1

@@ -204,16 +204,14 @@ define internal void @print_string_should_print_empty_strings() #8 {
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 4 uses
   %i.b = alloca [1024 x i8], align 16             ; 4 uses
-  %0 = alloca %struct.printbuffer, align 8        ; 9 uses
+  %0 = alloca %struct.printbuffer, align 8        ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #28
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i8 0, i64 16, i1 false)
   store ptr %i.b, ptr %0, align 8, !tbaa !57
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1024, ptr %1, align 8, !tbaa !58
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %i.d, align 8, !tbaa !60
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.d, align 8, !tbaa !47
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.e, align 8, !tbaa !61
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -241,7 +239,7 @@ assert_print_string.exit2:                        ; preds = %bb.a, %bb.b
 define internal void @print_string_should_print_ascii() #8 {
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 4 uses
-  %0 = alloca %struct.printbuffer, align 8        ; 9 uses
+  %0 = alloca %struct.printbuffer, align 8        ; 8 uses
   %i.b = alloca [127 x i8], align 16              ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   store <16 x i8> <i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8, i8 9, i8 10, i8 11, i8 12, i8 13, i8 14, i8 15, i8 16>, ptr %i.b, align 16, !tbaa !45
@@ -272,10 +270,8 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.n, i8 0, i64 16, i1 false)
   store ptr %i.a, ptr %0, align 8, !tbaa !57
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1024, ptr %1, align 8, !tbaa !58
-  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %i.o, align 8, !tbaa !60
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.o, align 8, !tbaa !47
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.p, align 8, !tbaa !61
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -300,16 +296,14 @@ assert_print_string.exit:                         ; preds = %bb.a, %bb.b
 define internal void @print_string_should_print_utf8() #8 {
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 4 uses
-  %0 = alloca %struct.printbuffer, align 8        ; 9 uses
+  %0 = alloca %struct.printbuffer, align 8        ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #28
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
   store ptr %i.a, ptr %0, align 8, !tbaa !57
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 1024, ptr %1, align 8, !tbaa !58
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 0, ptr %i.c, align 8, !tbaa !60
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x i64> <i64 1024, i64 0>, ptr %i.c, align 8, !tbaa !47
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.d, align 8, !tbaa !61
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40

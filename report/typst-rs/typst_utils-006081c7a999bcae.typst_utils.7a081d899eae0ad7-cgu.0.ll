@@ -205,7 +205,7 @@ bb.a:
   %i.p = alloca [32 x i8], align 8                ; 4 uses
   %i.q = alloca [16 x i8], align 16               ; 4 uses
   %i.r = alloca [16 x i8], align 16               ; 4 uses
-  %i.s = alloca [56 x i8], align 8                ; 10 uses
+  %i.s = alloca [56 x i8], align 8                ; 9 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.v = load i64, ptr %i.u, align 8              ; 2 uses
@@ -347,9 +347,7 @@ _RINvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capac
   %.sroa.019.0 = phi ptr [ %i.cg, %_RINvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB6_13RawTableInner17new_uninitializedNtNtCs1xwejQucwHj_5alloc5alloc6GlobalECsatzsiS36G5T_11typst_utils.exit ], [ @6, %bb.d ]
   store ptr %i.t, ptr %i.s, align 8
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 8
-  store i64 24, ptr %.sroa.2.0..sroa_idx.i.i, align 8
-  %.sroa.320.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  store i64 16, ptr %.sroa.320.0..sroa_idx.i.i, align 8
+  store <2 x i64> <i64 24, i64 16>, ptr %.sroa.2.0..sroa_idx.i.i, align 8
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 24 ; 5 uses
   store ptr %.sroa.019.0, ptr %.sroa.4.0..sroa_idx.i.i, align 8
   %.sroa.4.sroa.2.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 32 ; 3 uses

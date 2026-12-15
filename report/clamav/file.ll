@@ -202,7 +202,7 @@ bb.a:
 define void @_ZN4File22SetCloseFileTimeByNameEPKwP7RarTimeS3_(ptr noundef %0, ptr noundef %1, ptr noundef %2) local_unnamed_addr #2 align 2 {
 bb.a:
   %i.a = alloca [2048 x i8], align 16             ; 6 uses
-  %3 = alloca [2 x %struct.timespec], align 16    ; 13 uses
+  %3 = alloca [2 x %struct.timespec], align 16    ; 11 uses
   %.not = icmp eq ptr %1, null
   br i1 %.not, label %.thread21, label %bb.b
 
@@ -230,9 +230,7 @@ bb.c:                                             ; preds = %.thread21, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   %i.g = call noundef zeroext i1 @_Z10WideToCharPKwPcm(ptr noundef %0, ptr noundef nonnull %i.a, i64 noundef 2048) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  store i64 0, ptr %3, align 16, !tbaa !57
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 1073741823, ptr %4, align 8, !tbaa !58
+  store <2 x i64> <i64 0, i64 1073741823>, ptr %3, align 16, !tbaa !57
   br label %bb.f
 
 bb.d:                                             ; preds = %bb.c
@@ -243,36 +241,34 @@ bb.d:                                             ; preds = %bb.c
 
 .split:                                           ; preds = %bb.d
   %i.i = call noundef i64 @_ZN7RarTime7GetUnixEv(ptr noundef nonnull align 8 dereferenceable(8) %2)
-  store i64 %i.i, ptr %3, align 16, !tbaa !57
+  store i64 %i.i, ptr %3, align 16, !tbaa !58
   %i.j = call noundef i64 @_ZN7RarTime9GetUnixNSEv(ptr noundef nonnull align 8 dereferenceable(8) %2)
   %i.k = urem i64 %i.j, 1000000000
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %i.k, ptr %i.l, align 8, !tbaa !58
+  store i64 %i.k, ptr %i.l, align 8, !tbaa !59
   br i1 %i.d, label %bb.f, label %.critedge18
 
 bb.e:                                             ; preds = %bb.d
-  store i64 0, ptr %3, align 16, !tbaa !57
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 1073741823, ptr %5, align 8, !tbaa !58
+  store <2 x i64> <i64 0, i64 1073741823>, ptr %3, align 16, !tbaa !57
   br i1 %i.d, label %bb.f, label %.critedge18
 
 bb.f:                                             ; preds = %.thread24, %.split, %bb.e
   %i.m = call noundef i64 @_ZN7RarTime7GetUnixEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 %i.m, ptr %i.n, align 16, !tbaa !57
+  store i64 %i.m, ptr %i.n, align 16, !tbaa !58
   %i.o = call noundef i64 @_ZN7RarTime9GetUnixNSEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
   %i.p = urem i64 %i.o, 1000000000
   br label %bb.g
 
 .critedge18:                                      ; preds = %.split, %bb.e
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 0, ptr %i.q, align 16, !tbaa !57
+  store i64 0, ptr %i.q, align 16, !tbaa !58
   br label %bb.g
 
 bb.g:                                             ; preds = %.critedge18, %bb.f
   %i.r = phi i64 [ %i.p, %bb.f ], [ 1073741823, %.critedge18 ]
   %i.s = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 %i.r, ptr %i.s, align 8, !tbaa !58
+  store i64 %i.r, ptr %i.s, align 8, !tbaa !59
   %i.t = call i32 @utimensat(i32 noundef -100, ptr noundef nonnull %i.a, ptr noundef nonnull %3, i32 noundef 0) #19 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
@@ -629,6 +625,7 @@ attributes #22 = { nounwind willreturn memory(read) }
 !54 = !{ptr @_ZN4File10FileLengthEv}
 !55 = !{!"_ZTS7RarTime", !10, i64 0}
 !56 = !{!55, !10, i64 0}
-!57 = !{!36, !10, i64 0}
-!58 = !{!36, !10, i64 8}
+!57 = !{!10, !10, i64 0}
+!58 = !{!36, !10, i64 0}
+!59 = !{!36, !10, i64 8}
 end_hunk_0

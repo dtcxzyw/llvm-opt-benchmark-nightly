@@ -205,13 +205,13 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
-  %i.e = alloca [64 x i8], align 8                ; 7 uses
+  %i.e = alloca [64 x i8], align 16               ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 5 uses
-  %i.g = alloca [64 x i8], align 8                ; 7 uses
+  %i.g = alloca [64 x i8], align 16               ; 6 uses
   %i.h = alloca [24 x i8], align 8                ; 5 uses
-  %i.i = alloca [64 x i8], align 8                ; 7 uses
+  %i.i = alloca [64 x i8], align 16               ; 6 uses
   %i.j = alloca [24 x i8], align 8                ; 5 uses
-  %i.k = alloca [64 x i8], align 8                ; 7 uses
+  %i.k = alloca [64 x i8], align 16               ; 6 uses
   %i.l = alloca [24 x i8], align 8                ; 5 uses
   %i.m = alloca [64 x i8], align 8                ; 7 uses
   %i.n = alloca [24 x i8], align 8                ; 5 uses
@@ -441,11 +441,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtBG_6
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 6 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   call void @_RINvMs_NtCscdodAO9FK5_5alloc3vecINtB5_3VecINtNtCs4NRVxsYgnAr_4core6option6OptionmEE5drainNtNtNtBJ_3ops5range9RangeFullECs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.bp, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.bo)
-  store i64 1, ptr %i.k, align 8, !alias.scope !1095
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !1095
+  store <2 x i64> <i64 1, i64 0>, ptr %i.k, align 16, !alias.scope !1095
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !1095
+  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i, align 16, !alias.scope !1095
   call void @_RNvXs_NtNtCscdodAO9FK5_5alloc3vec21spec_from_iter_nestedINtB6_3VecINtNtCs4NRVxsYgnAr_4core6option6OptionmEEINtB4_18SpecFromIterNestedB12_INtNtNtNtB17_4iter8adapters5chain5ChainINtNtB2g_3map3MapINtNtNtB17_3ops5range5RangejENCNvMNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encodingNtB3D_8Encoding3pads2_0EINtNtB6_5drain5DrainB12_EEE9from_iterB3H_(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.l, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(64) %i.k)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecINtNtCs4NRVxsYgnAr_4core6option6OptionmEENtNtNtBJ_3ops4drop4Drop4dropCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.bo)
@@ -485,11 +483,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecINtNtB4_
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 6 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.i, i64 24
   call void @_RINvMs_NtCscdodAO9FK5_5alloc3vecINtB5_3VecmE5drainNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullECs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.bu, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.bt)
-  store i64 1, ptr %i.i, align 8, !alias.scope !1096
-  %.sroa.4.0..sroa_idx.i10 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i10, align 8, !alias.scope !1096
+  store <2 x i64> <i64 1, i64 0>, ptr %i.i, align 16, !alias.scope !1096
   %.sroa.5.0..sroa_idx.i11 = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i11, align 8, !alias.scope !1096
+  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i11, align 16, !alias.scope !1096
   call void @_RNvXs_NtNtCscdodAO9FK5_5alloc3vec21spec_from_iter_nestedINtB6_3VecmEINtB4_18SpecFromIterNestedmINtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters5chain5ChainINtNtB1A_3map3MapINtNtNtB1E_3ops5range5RangejENCNvMNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encodingNtB3c_8Encoding3pads3_0EINtNtB6_5drain5DrainmEEE9from_iterB3g_(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.j, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(64) %i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecmENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.bt)
@@ -529,11 +525,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecmEECs2Ji
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 6 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   call void @_RINvMs_NtCscdodAO9FK5_5alloc3vecINtB5_3VecmE5drainNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullECs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.bz, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.by)
-  store i64 1, ptr %i.g, align 8, !alias.scope !1097
-  %.sroa.4.0..sroa_idx.i16 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i16, align 8, !alias.scope !1097
+  store <2 x i64> <i64 1, i64 0>, ptr %i.g, align 16, !alias.scope !1097
   %.sroa.5.0..sroa_idx.i17 = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i17, align 8, !alias.scope !1097
+  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i17, align 16, !alias.scope !1097
   call void @_RNvXs_NtNtCscdodAO9FK5_5alloc3vec21spec_from_iter_nestedINtB6_3VecmEINtB4_18SpecFromIterNestedmINtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters5chain5ChainINtNtB1A_3map3MapINtNtNtB1E_3ops5range5RangejENCNvMNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encodingNtB3c_8Encoding3pads4_0EINtNtB6_5drain5DrainmEEE9from_iterB3g_(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.h, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(64) %i.g)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecmENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.by)
@@ -573,11 +567,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecmEECs2Ji
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 6 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   call void @_RINvMs_NtCscdodAO9FK5_5alloc3vecINtB5_3VecTjjEE5drainNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullECs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.ce, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.cd)
-  store i64 1, ptr %i.e, align 8, !alias.scope !1098
-  %.sroa.4.0..sroa_idx.i22 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 0, ptr %.sroa.4.0..sroa_idx.i22, align 8, !alias.scope !1098
+  store <2 x i64> <i64 1, i64 0>, ptr %i.e, align 16, !alias.scope !1098
   %.sroa.5.0..sroa_idx.i23 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i23, align 8, !alias.scope !1098
+  store i64 %i.al, ptr %.sroa.5.0..sroa_idx.i23, align 16, !alias.scope !1098
   call void @_RNvXs_NtNtCscdodAO9FK5_5alloc3vec21spec_from_iter_nestedINtB6_3VecTjjEEINtB4_18SpecFromIterNestedB12_INtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters5chain5ChainINtNtB1G_3map3MapINtNtNtB1K_3ops5range5RangejENCNvMNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encodingNtB3i_8Encoding3pads5_0EINtNtB6_5drain5DrainB12_EEE9from_iterB3m_(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.f, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(64) %i.e)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecTjjEENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.cd)
@@ -980,7 +972,7 @@ define void @_RNvXs4_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram5modelNtB5_7
 bb.a:
   %i.a = alloca [1 x i8], align 1                 ; 4 uses
   %i.b = alloca [16 x i8], align 8                ; 10 uses
-  %i.c = alloca [40 x i8], align 8                ; 9 uses
+  %i.c = alloca [40 x i8], align 8                ; 8 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
   %i.e = alloca [24 x i8], align 8                ; 13 uses
   %i.f = alloca [8 x i8], align 8                 ; 4 uses
@@ -1104,15 +1096,13 @@ bb.j:                                             ; preds = %.noexc
   %i.ai = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @10, ptr %i.ai, align 8, !noalias !1577
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i64 2, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !1577
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   call void @llvm.experimental.noalias.scope.decl(metadata !1578)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1579
   call void @llvm.experimental.noalias.scope.decl(metadata !1580)
   call void @llvm.experimental.noalias.scope.decl(metadata !1581)
   call void @llvm.experimental.noalias.scope.decl(metadata !1582)
-  store i64 1, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !1583, !noalias !1577
+  store <2 x i64> <i64 2, i64 1>, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !1577
   store i8 0, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !alias.scope !1583, !noalias !1577
   invoke void @_RNvMs1_NtCscdodAO9FK5_5alloc3vecINtB5_3VechE17extend_from_sliceCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e, ptr noalias noundef nonnull readonly captures(address, read_provenance) @70, i64 noundef range(i64 0, -9223372036854775808) 1)
           to label %.noexc.i unwind label %bb.o, !noalias !1584

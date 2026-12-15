@@ -202,7 +202,7 @@ bb.a:
   %7 = alloca %"class.arrow::Status", align 8     ; 7 uses
   %8 = alloca %"class.std::vector.39", align 8    ; 14 uses
   %9 = alloca %"class.std::shared_ptr.56", align 16 ; 7 uses
-  %10 = alloca %"class.std::shared_ptr", align 8  ; 6 uses
+  %10 = alloca %"class.std::shared_ptr", align 16 ; 6 uses
   %11 = alloca %"class.std::shared_ptr.72", align 16 ; 7 uses
   %12 = alloca %"class.std::shared_ptr", align 8  ; 4 uses
   %13 = alloca %"class.std::vector.20", align 16  ; 7 uses
@@ -605,13 +605,12 @@ _ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN5arrow6SchemaESaIvELN9__g
   br label %.body
 
 bb.ao:                                            ; preds = %.noexc78
-  %i.el = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 2 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %10, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
   store ptr %i.ej, ptr %12, align 8, !tbaa !91
   %i.em = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
-  store ptr null, ptr %i.el, align 8, !tbaa !54
   store ptr %i.eg, ptr %i.em, align 8, !tbaa !54
-  store ptr null, ptr %10, align 8, !tbaa !91
+  store <2 x ptr> splat (ptr null), ptr %10, align 16, !tbaa !55
   %i.en = getelementptr inbounds nuw i8, ptr %13, i64 8
   %i.eo = load <2 x ptr>, ptr %4, align 16, !tbaa !198
   store <2 x ptr> %i.eo, ptr %13, align 16, !tbaa !198

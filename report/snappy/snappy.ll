@@ -74,7 +74,7 @@ $_ZTVN6snappy17SnappyIOVecReaderE = comdat any
 @_ZTVN6snappy22UncheckedByteArraySinkE = external unnamed_addr constant { [8 x ptr] }, align 8
 @_ZTVN6snappy17SnappyIOVecReaderE = linkonce_odr dso_local unnamed_addr constant { [7 x ptr] } { [7 x ptr] [ptr null, ptr null, ptr @_ZN6snappy6SourceD2Ev, ptr @_ZN6snappy17SnappyIOVecReaderD0Ev, ptr @_ZNK6snappy17SnappyIOVecReader9AvailableEv, ptr @_ZN6snappy17SnappyIOVecReader4PeekEPm, ptr @_ZN6snappy17SnappyIOVecReader4SkipEm] }, comdat, align 8
 @_ZN6snappy12_GLOBAL__N_118kLengthMinusOffsetE = internal unnamed_addr constant %"struct.std::array" { [256 x i16] [i16 -255, i16 4, i16 1, i16 255, i16 -254, i16 5, i16 2, i16 255, i16 -253, i16 6, i16 3, i16 255, i16 -252, i16 7, i16 4, i16 255, i16 -251, i16 8, i16 5, i16 255, i16 -250, i16 9, i16 6, i16 255, i16 -249, i16 10, i16 7, i16 255, i16 -248, i16 11, i16 8, i16 255, i16 -247, i16 -252, i16 9, i16 255, i16 -246, i16 -251, i16 10, i16 255, i16 -245, i16 -250, i16 11, i16 255, i16 -244, i16 -249, i16 12, i16 255, i16 -243, i16 -248, i16 13, i16 255, i16 -242, i16 -247, i16 14, i16 255, i16 -241, i16 -246, i16 15, i16 255, i16 -240, i16 -245, i16 16, i16 255, i16 -239, i16 -508, i16 17, i16 255, i16 -238, i16 -507, i16 18, i16 255, i16 -237, i16 -506, i16 19, i16 255, i16 -236, i16 -505, i16 20, i16 255, i16 -235, i16 -504, i16 21, i16 255, i16 -234, i16 -503, i16 22, i16 255, i16 -233, i16 -502, i16 23, i16 255, i16 -232, i16 -501, i16 24, i16 255, i16 -231, i16 -764, i16 25, i16 255, i16 -230, i16 -763, i16 26, i16 255, i16 -229, i16 -762, i16 27, i16 255, i16 -228, i16 -761, i16 28, i16 255, i16 -227, i16 -760, i16 29, i16 255, i16 -226, i16 -759, i16 30, i16 255, i16 -225, i16 -758, i16 31, i16 255, i16 -224, i16 -757, i16 32, i16 255, i16 -223, i16 -1020, i16 33, i16 255, i16 -222, i16 -1019, i16 34, i16 255, i16 -221, i16 -1018, i16 35, i16 255, i16 -220, i16 -1017, i16 36, i16 255, i16 -219, i16 -1016, i16 37, i16 255, i16 -218, i16 -1015, i16 38, i16 255, i16 -217, i16 -1014, i16 39, i16 255, i16 -216, i16 -1013, i16 40, i16 255, i16 -215, i16 -1276, i16 41, i16 255, i16 -214, i16 -1275, i16 42, i16 255, i16 -213, i16 -1274, i16 43, i16 255, i16 -212, i16 -1273, i16 44, i16 255, i16 -211, i16 -1272, i16 45, i16 255, i16 -210, i16 -1271, i16 46, i16 255, i16 -209, i16 -1270, i16 47, i16 255, i16 -208, i16 -1269, i16 48, i16 255, i16 -207, i16 -1532, i16 49, i16 255, i16 -206, i16 -1531, i16 50, i16 255, i16 -205, i16 -1530, i16 51, i16 255, i16 -204, i16 -1529, i16 52, i16 255, i16 -203, i16 -1528, i16 53, i16 255, i16 -202, i16 -1527, i16 54, i16 255, i16 -201, i16 -1526, i16 55, i16 255, i16 -200, i16 -1525, i16 56, i16 255, i16 -199, i16 -1788, i16 57, i16 255, i16 -198, i16 -1787, i16 58, i16 255, i16 -197, i16 -1786, i16 59, i16 255, i16 -196, i16 -1785, i16 60, i16 255, i16 255, i16 -1784, i16 61, i16 255, i16 255, i16 -1783, i16 62, i16 255, i16 255, i16 -1782, i16 63, i16 255, i16 255, i16 -1781, i16 64, i16 255] }, align 64
-@_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes = internal unnamed_addr global %"struct.std::array.10" zeroinitializer, align 8
+@_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes = internal unnamed_addr global %"struct.std::array.10" zeroinitializer, align 16
 @_ZGVZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes = internal global i64 0, align 8
 @.str.2 = private unnamed_addr constant [20 x i8] c"basic_string::erase\00", align 1
 @.str.3 = private unnamed_addr constant [55 x i8] c"%s: __pos (which is %zu) > this->size() (which is %zu)\00", align 1
@@ -477,9 +477,8 @@ _ZN6snappy17SnappyIOVecWriterC2EPK5iovecm.exit.i: ; preds = %bb.b, %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 24
   store i64 %i.i, ptr %i.k, align 8, !tbaa !63
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
-  store i64 0, ptr %i.l, align 8, !tbaa !64
-  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
-  store i64 -1, ptr %i.m, align 8, !tbaa !65
+  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 2 uses
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.l, align 8, !tbaa !18
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   store ptr %6, ptr %4, align 8, !tbaa !45
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -500,15 +499,15 @@ bb.c:                                             ; preds = %_ZN6snappy17SnappyI
   %i.u = call noundef i64 %i.t(ptr noundef nonnull align 8 dereferenceable(8) %6) #24, !inline_history !143 ; 0 uses
   %i.v = load i32, ptr %i.a, align 4, !tbaa !25
   %i.w = zext i32 %i.v to i64
-  store i64 %i.w, ptr %i.m, align 8, !tbaa !65
+  store i64 %i.w, ptr %i.m, align 8, !tbaa !64
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_17SnappyIOVecWriterEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %4, ptr noundef nonnull %5)
-  %i.x = load i8, ptr %i.p, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.x = load i8, ptr %i.p, align 8, !tbaa !49, !range !65, !noundef !66
   %i.y = trunc nuw i8 %i.x to i1
   br i1 %i.y, label %bb.d, label %_ZN6snappy20RawUncompressToIOVecEPNS_6SourceEPK5iovecm.exit
 
 bb.d:                                             ; preds = %bb.c
-  %i.z = load i64, ptr %i.l, align 8, !tbaa !64
-  %i.aa = load i64, ptr %i.m, align 8, !tbaa !65
+  %i.z = load i64, ptr %i.l, align 8, !tbaa !67
+  %i.aa = load i64, ptr %i.m, align 8, !tbaa !64
   %i.ab = icmp eq i64 %i.z, %i.aa
   br label %_ZN6snappy20RawUncompressToIOVecEPNS_6SourceEPK5iovecm.exit
 
@@ -556,9 +555,8 @@ _ZN6snappy17SnappyIOVecWriterC2EPK5iovecm.exit:   ; preds = %bb.a, %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i64 %i.g, ptr %i.i, align 8, !tbaa !63
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
-  store i64 0, ptr %i.j, align 8, !tbaa !64
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 3 uses
-  store i64 -1, ptr %i.k, align 8, !tbaa !65
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 40 ; 2 uses
+  store <2 x i64> <i64 0, i64 -1>, ptr %i.j, align 8, !tbaa !18
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   store ptr %0, ptr %3, align 8, !tbaa !45
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -579,15 +577,15 @@ bb.c:                                             ; preds = %_ZN6snappy17SnappyI
   %i.s = call noundef i64 %i.r(ptr noundef nonnull align 8 dereferenceable(8) %0) #24, !inline_history !145 ; 0 uses
   %i.t = load i32, ptr %i.a, align 4, !tbaa !25
   %i.u = zext i32 %i.t to i64
-  store i64 %i.u, ptr %i.k, align 8, !tbaa !65
+  store i64 %i.u, ptr %i.k, align 8, !tbaa !64
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_17SnappyIOVecWriterEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %3, ptr noundef nonnull %4)
-  %i.v = load i8, ptr %i.n, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.v = load i8, ptr %i.n, align 8, !tbaa !49, !range !65, !noundef !66
   %i.w = trunc nuw i8 %i.v to i1
   br i1 %i.w, label %bb.d, label %_ZN6snappyL18InternalUncompressINS_17SnappyIOVecWriterEEEbPNS_6SourceEPT_.exit
 
 bb.d:                                             ; preds = %bb.c
-  %i.x = load i64, ptr %i.j, align 8, !tbaa !64
-  %i.y = load i64, ptr %i.k, align 8, !tbaa !65
+  %i.x = load i64, ptr %i.j, align 8, !tbaa !67
+  %i.y = load i64, ptr %i.k, align 8, !tbaa !64
   %i.z = icmp eq i64 %i.x, %i.y
   br label %_ZN6snappyL18InternalUncompressINS_17SnappyIOVecWriterEEEbPNS_6SourceEPT_.exit
 
@@ -656,7 +654,7 @@ bb.b:                                             ; preds = %bb.a
   %i.s = getelementptr inbounds i8, ptr %i.q, i64 %i.r
   store ptr %i.s, ptr %i.f, align 8, !tbaa !72
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_17SnappyArrayWriterEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %3, ptr noundef nonnull %4)
-  %i.t = load i8, ptr %i.i, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.t = load i8, ptr %i.i, align 8, !tbaa !49, !range !65, !noundef !66
   %i.u = trunc nuw i8 %i.t to i1
   br i1 %i.u, label %bb.c, label %_ZN6snappy13RawUncompressEPNS_6SourceEPc.exit
 
@@ -723,7 +721,7 @@ bb.b:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds i8, ptr %i.o, i64 %i.p
   store ptr %i.q, ptr %i.d, align 8, !tbaa !72
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_17SnappyArrayWriterEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %2, ptr noundef nonnull %3)
-  %i.r = load i8, ptr %i.g, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.r = load i8, ptr %i.g, align 8, !tbaa !49, !range !65, !noundef !66
   %i.s = trunc nuw i8 %i.r to i1
   br i1 %i.s, label %bb.c, label %_ZN6snappyL18InternalUncompressINS_17SnappyArrayWriterEEEbPNS_6SourceEPT_.exit
 
@@ -875,7 +873,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = zext i32 %i.l to i64
   store i64 %i.m, ptr %4, align 8, !tbaa !78
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_28SnappyDecompressionValidatorEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %2, ptr noundef nonnull %4)
-  %i.n = load i8, ptr %i.f, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.n = load i8, ptr %i.f, align 8, !tbaa !49, !range !65, !noundef !66
   %i.o = trunc nuw i8 %i.n to i1
   br i1 %i.o, label %bb.c, label %_ZN6snappyL18InternalUncompressINS_28SnappyDecompressionValidatorEEEbPNS_6SourceEPT_.exit
 
@@ -932,7 +930,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = zext i32 %i.j to i64
   store i64 %i.k, ptr %2, align 8, !tbaa !78
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_28SnappyDecompressionValidatorEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %1, ptr noundef nonnull %2)
-  %i.l = load i8, ptr %i.d, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.l = load i8, ptr %i.d, align 8, !tbaa !49, !range !65, !noundef !66
   %i.m = trunc nuw i8 %i.l to i1
   br i1 %i.m, label %bb.c, label %_ZN6snappyL18InternalUncompressINS_28SnappyDecompressionValidatorEEEbPNS_6SourceEPT_.exit
 
@@ -1335,7 +1333,7 @@ _ZN6snappyL25InternalUncompressAllTagsINS_17SnappyArrayWriterEEEbPNS_18SnappyDec
   %i.z = getelementptr inbounds i8, ptr %i.x, i64 %i.y
   store ptr %i.z, ptr %i.w, align 8, !tbaa !72
   call void @_ZN6snappy18SnappyDecompressor17DecompressAllTagsINS_17SnappyArrayWriterEEEvPT_(ptr noundef nonnull align 8 dereferenceable(46) %2, ptr noundef nonnull %3)
-  %i.aa = load i8, ptr %i.f, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.aa = load i8, ptr %i.f, align 8, !tbaa !49, !range !65, !noundef !66
   %i.ab = trunc nuw i8 %i.aa to i1
   %i.ac = load ptr, ptr %i.u, align 8             ; 2 uses
   %i.ad = load ptr, ptr %i.v, align 8
@@ -1411,7 +1409,7 @@ bb.c:                                             ; preds = %._crit_edge.i.i.i
 
 _ZN6snappy21SnappyScatteredWriterINS_19SnappySinkAllocatorEE5FlushEv.exit.i: ; preds = %bb.c, %._crit_edge.i.i.i, %_ZN6snappy21SnappyScatteredWriterINS_19SnappySinkAllocatorEEC2ERKS1_.exit
   %i.bo = phi ptr [ %.pre.i.i.i, %bb.c ], [ %.pre.i.i.i, %._crit_edge.i.i.i ], [ %i.as, %_ZN6snappy21SnappyScatteredWriterINS_19SnappySinkAllocatorEEC2ERKS1_.exit ]
-  %i.bp = load i8, ptr %i.f, align 8, !tbaa !49, !range !66, !noundef !67
+  %i.bp = load i8, ptr %i.f, align 8, !tbaa !49, !range !65, !noundef !66
   %i.bq = trunc nuw i8 %i.bp to i1
   br i1 %i.bq, label %bb.d, label %_ZN6snappyL25InternalUncompressAllTagsINS_21SnappyScatteredWriterINS_19SnappySinkAllocatorEEEEEbPNS_18SnappyDecompressorEPT_jj.exit
 
@@ -1717,9 +1715,9 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %.0163 = phi i64 [ %i.cl, %bb.o ], [ %i.bd, %bb.i ] ; 4 uses
   %.7162 = phi ptr [ %i.ck, %bb.o ], [ %.6, %bb.i ]
   %.193161 = phi i64 [ %i.cm, %bb.o ], [ %.092, %bb.i ]
-  %i.bf = load i64, ptr %i.w, align 8, !tbaa !64
+  %i.bf = load i64, ptr %i.w, align 8, !tbaa !67
   %i.bg = add i64 %i.bf, %.0163
-  %i.bh = load i64, ptr %i.x, align 8, !tbaa !65
+  %i.bh = load i64, ptr %i.x, align 8, !tbaa !64
   %i.bi = icmp ugt i64 %i.bg, %i.bh
   br i1 %i.bi, label %.thread148, label %bb.j
 
@@ -1769,9 +1767,9 @@ bb.n:                                             ; preds = %bb.m, %._crit_edge2
   %i.bv = load i64, ptr %i.z, align 8, !tbaa !63
   %i.bw = sub i64 %i.bv, %.sroa.speculated.i.i    ; 2 uses
   store i64 %i.bw, ptr %i.z, align 8, !tbaa !63
-  %i.bx = load i64, ptr %i.w, align 8, !tbaa !64
+  %i.bx = load i64, ptr %i.w, align 8, !tbaa !67
   %i.by = add i64 %i.bx, %.sroa.speculated.i.i
-  store i64 %i.by, ptr %i.w, align 8, !tbaa !64
+  store i64 %i.by, ptr %i.w, align 8, !tbaa !67
   %i.bz = getelementptr inbounds nuw i8, ptr %.0917.i.i, i64 %.sroa.speculated.i.i
   %i.ca = sub nuw nsw i64 %storemerge16.i.i, %.sroa.speculated.i.i ; 2 uses
   %.not.i.i = icmp eq i64 %i.ca, 0
@@ -2101,8 +2099,7 @@ bb.i:                                             ; preds = %.preheader
   br i1 %.not.i, label %_ZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcm.exit.thread133.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  store i64 1518298100812353792, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, align 8
-  store i64 2169637811237687832, ptr getelementptr inbounds nuw (i8, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, i64 8), align 8
+  store <2 x i64> <i64 1518298100812353792, i64 2169637811237687832>, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, align 16
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes) #24
   br label %_ZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcm.exit.thread133.loopexit
 
@@ -2359,8 +2356,7 @@ bb.ab:                                            ; preds = %.preheader.1
   br i1 %.not.i.1, label %_ZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcm.exit.thread133.loopexit.1, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  store i64 1518298100812353792, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, align 8
-  store i64 2169637811237687832, ptr getelementptr inbounds nuw (i8, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, i64 8), align 8
+  store <2 x i64> <i64 1518298100812353792, i64 2169637811237687832>, ptr @_ZZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes, align 16
   tail call void @__cxa_guard_release(ptr nonnull @_ZGVZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcmE13pattern_sizes) #24
   br label %_ZN6snappy12_GLOBAL__N_131Copy64BytesWithPatternExtensionEPcm.exit.thread133.loopexit.1
 
@@ -2439,9 +2435,9 @@ _ZN6snappy9MemCopy64EPcPKvm.exit61:               ; preds = %bb.ad, %bb.ae
 define linkonce_odr dso_local noundef zeroext i1 @_ZN6snappy17SnappyIOVecWriter13TryFastAppendEPKcmmPPc(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1, i64 noundef %2, i64 noundef %3, ptr noundef %4) local_unnamed_addr #15 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !65
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !64
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !67
   %i.e = sub i64 %i.b, %i.d
   %i.f = icmp ult i64 %3, 17
   %i.g = icmp ugt i64 %2, 20
@@ -2466,9 +2462,9 @@ bb.c:                                             ; preds = %bb.b
   %i.p = load i64, ptr %i.i, align 8, !tbaa !63
   %i.q = sub i64 %i.p, %3
   store i64 %i.q, ptr %i.i, align 8, !tbaa !63
-  %i.r = load i64, ptr %i.c, align 8, !tbaa !64
+  %i.r = load i64, ptr %i.c, align 8, !tbaa !67
   %i.s = add i64 %i.r, %3
-  store i64 %i.s, ptr %i.c, align 8, !tbaa !64
+  store i64 %i.s, ptr %i.c, align 8, !tbaa !67
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
@@ -2480,10 +2476,10 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 define linkonce_odr dso_local noundef zeroext i1 @_ZN6snappy17SnappyIOVecWriter6AppendEPKcmPPc(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) local_unnamed_addr #15 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !64
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !67
   %i.c = add i64 %i.b, %2
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !65
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !64
   %i.f = icmp ugt i64 %i.c, %i.e
   br i1 %i.f, label %_ZN6snappy17SnappyIOVecWriter13AppendNoCheckEPKcm.exit, label %bb.b
 
@@ -2536,9 +2532,9 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge2
   %i.v = load i64, ptr %i.h, align 8, !tbaa !63
   %i.w = sub i64 %i.v, %.sroa.speculated.i        ; 2 uses
   store i64 %i.w, ptr %i.h, align 8, !tbaa !63
-  %i.x = load i64, ptr %i.a, align 8, !tbaa !64
+  %i.x = load i64, ptr %i.a, align 8, !tbaa !67
   %i.y = add i64 %i.x, %.sroa.speculated.i
-  store i64 %i.y, ptr %i.a, align 8, !tbaa !64
+  store i64 %i.y, ptr %i.a, align 8, !tbaa !67
   %i.z = getelementptr inbounds nuw i8, ptr %.0917.i, i64 %.sroa.speculated.i
   %i.aa = sub nuw i64 %storemerge16.i, %.sroa.speculated.i ; 2 uses
   %.not.i = icmp eq i64 %i.aa, 0
@@ -2554,13 +2550,13 @@ define linkonce_odr dso_local noundef zeroext i1 @_ZN6snappy17SnappyIOVecWriter1
 bb.a:
   %i.a = add i64 %1, -1
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 5 uses
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !64   ; 2 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !67   ; 2 uses
   %.not = icmp ult i64 %i.a, %i.c
   br i1 %.not, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !65
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !64
   %i.f = sub i64 %i.e, %i.c
   %i.g = icmp ugt i64 %2, %i.f
   br i1 %i.g, label %.thread, label %.lr.ph.preheader
@@ -2667,9 +2663,9 @@ bb.h:                                             ; preds = %bb.g, %._crit_edge2
   %i.ak = load i64, ptr %i.l, align 8, !tbaa !63
   %i.al = sub i64 %i.ak, %.sroa.speculated.i      ; 4 uses
   store i64 %i.al, ptr %i.l, align 8, !tbaa !63
-  %i.am = load i64, ptr %i.b, align 8, !tbaa !64
+  %i.am = load i64, ptr %i.b, align 8, !tbaa !67
   %i.an = add i64 %i.am, %.sroa.speculated.i
-  store i64 %i.an, ptr %i.b, align 8, !tbaa !64
+  store i64 %i.an, ptr %i.b, align 8, !tbaa !67
   %i.ao = getelementptr inbounds nuw i8, ptr %.0917.i, i64 %.sroa.speculated.i
   %i.ap = sub nuw i64 %storemerge16.i, %.sroa.speculated.i ; 2 uses
   %.not.i = icmp eq i64 %i.ap, 0
@@ -3025,9 +3021,9 @@ vec.epilog.middle.block218:                       ; preds = %vec.epilog.vector.b
   %i.eb = sub i64 %i.ea, %spec.select57           ; 3 uses
   store i64 %i.eb, ptr %i.l, align 8, !tbaa !63
   %i.ec = add i64 %spec.select57, %.2.ph107
-  %i.ed = load i64, ptr %i.b, align 8, !tbaa !64
+  %i.ed = load i64, ptr %i.b, align 8, !tbaa !67
   %i.ee = add i64 %i.ed, %spec.select57
-  store i64 %i.ee, ptr %i.b, align 8, !tbaa !64
+  store i64 %i.ee, ptr %i.b, align 8, !tbaa !67
   br label %.outer
 
 bb.v:                                             ; preds = %bb.i
@@ -3430,10 +3426,10 @@ attributes #25 = { noreturn nounwind }
 !61 = !{!59, !17, i64 8}
 !62 = !{!56, !20, i64 16}
 !63 = !{!56, !17, i64 24}
-!64 = !{!56, !17, i64 32}
-!65 = !{!56, !17, i64 40}
-!66 = !{i8 0, i8 2}
-!67 = !{}
+!64 = !{!56, !17, i64 40}
+!65 = !{i8 0, i8 2}
+!66 = !{}
+!67 = !{!56, !17, i64 32}
 !68 = !{!"_ZTSN6snappy17SnappyArrayWriterE", !20, i64 0, !20, i64 8, !20, i64 16, !20, i64 24}
 !69 = !{!68, !20, i64 0}
 !70 = !{!68, !20, i64 8}
