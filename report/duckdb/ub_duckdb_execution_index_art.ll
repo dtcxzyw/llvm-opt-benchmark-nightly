@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %.noexc103
 
 bb.y:                                             ; preds = %.noexc103
   store ptr %i.bx, ptr %i.bw, align 8, !tbaa !297, !alias.scope !955
-  %i.bz = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 4 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 5 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !956)
   %i.ca = invoke noalias noundef nonnull dereferenceable(240) ptr @_Znwm(i64 noundef 240) #32
           to label %.noexc106 unwind label %bb.bc, !noalias !956 ; 3 uses
@@ -273,7 +273,7 @@ bb.af:                                            ; preds = %.noexc118
 
 bb.ag:                                            ; preds = %.noexc118
   store ptr %i.cj, ptr %i.ci, align 8, !tbaa !297, !alias.scope !959
-  %i.cl = getelementptr inbounds nuw i8, ptr %12, i64 48 ; 4 uses
+  %i.cl = getelementptr inbounds nuw i8, ptr %12, i64 48 ; 5 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !960)
   %i.cm = invoke noalias noundef nonnull dereferenceable(240) ptr @_Znwm(i64 noundef 240) #32
           to label %.noexc122 unwind label %bb.bg, !noalias !960 ; 3 uses
@@ -336,17 +336,19 @@ bb.am:                                            ; preds = %.noexc130
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cu, i64 16 ; 2 uses
   %i.cy = load <2 x i64>, ptr %12, align 16, !tbaa !297, !noalias !964
   store <2 x i64> %i.cy, ptr %i.cx, align 8, !tbaa !297, !noalias !964
+  store <2 x ptr> splat (ptr null), ptr %12, align 16, !tbaa !297, !noalias !964
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cu, i64 32
   %i.da = load <2 x i64>, ptr %i.bz, align 16, !tbaa !297, !noalias !964
   store <2 x i64> %i.da, ptr %i.cz, align 8, !tbaa !297, !noalias !964
-  store <4 x ptr> splat (ptr null), ptr %12, align 16, !tbaa !297, !noalias !964
+  store <2 x ptr> splat (ptr null), ptr %i.bz, align 16, !tbaa !297, !noalias !964
   %i.db = getelementptr inbounds nuw i8, ptr %i.cu, i64 48
   %i.dc = load <2 x i64>, ptr %i.cf, align 16, !tbaa !297, !noalias !964
   store <2 x i64> %i.dc, ptr %i.db, align 8, !tbaa !297, !noalias !964
+  store <2 x ptr> splat (ptr null), ptr %i.cf, align 16, !tbaa !297, !noalias !964
   %i.dd = getelementptr inbounds nuw i8, ptr %i.cu, i64 64
   %i.de = load <2 x i64>, ptr %i.cl, align 16, !tbaa !297, !noalias !964
   store <2 x i64> %i.de, ptr %i.dd, align 8, !tbaa !297, !noalias !964
-  store <4 x ptr> splat (ptr null), ptr %i.cf, align 16, !tbaa !297, !noalias !964
+  store <2 x ptr> splat (ptr null), ptr %i.cl, align 16, !tbaa !297, !noalias !964
   %i.df = getelementptr inbounds nuw i8, ptr %i.cu, i64 80
   %i.dg = load i64, ptr %i.cr, align 16, !tbaa !297, !noalias !964
   store i64 %i.dg, ptr %i.df, align 8, !tbaa !297, !noalias !964

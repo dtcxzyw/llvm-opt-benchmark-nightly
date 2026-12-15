@@ -205,15 +205,25 @@ vector.body.3:                                    ; preds = %vector.body
   %.06.i.i.i.i.ptr.i = getelementptr inbounds nuw i8, ptr %0, i64 3384
   store i64 1, ptr %.06.i.i.i.i.ptr.i, align 8, !tbaa !11
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 3392 ; 2 uses
-  store <4 x i64> splat (i64 1), ptr %i.x, align 8, !tbaa !11
+  store <2 x i64> splat (i64 1), ptr %i.x, align 8, !tbaa !11
+  %.06.i.i.i.i.ptr.2.i = getelementptr inbounds nuw i8, ptr %0, i64 3408
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.2.i, align 8, !tbaa !11
   %.06.i.i.i.i.ptr.4.i = getelementptr inbounds nuw i8, ptr %0, i64 3424
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.4.i, align 8, !tbaa !11
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.4.i, align 8, !tbaa !11
+  %.06.i.i.i.i.ptr.6.i = getelementptr inbounds nuw i8, ptr %0, i64 3440
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.6.i, align 8, !tbaa !11
   %.06.i.i.i.i.ptr.8.i = getelementptr inbounds nuw i8, ptr %0, i64 3456
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.8.i, align 8, !tbaa !11
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.8.i, align 8, !tbaa !11
+  %.06.i.i.i.i.ptr.10.i = getelementptr inbounds nuw i8, ptr %0, i64 3472
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.10.i, align 8, !tbaa !11
   %.06.i.i.i.i.ptr.12.i = getelementptr inbounds nuw i8, ptr %0, i64 3488
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.12.i, align 8, !tbaa !11
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.12.i, align 8, !tbaa !11
+  %.06.i.i.i.i.ptr.14.i = getelementptr inbounds nuw i8, ptr %0, i64 3504
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.14.i, align 8, !tbaa !11
   %.06.i.i.i.i.ptr.16.i = getelementptr inbounds nuw i8, ptr %0, i64 3520
-  store <4 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.16.i, align 8, !tbaa !11
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.16.i, align 8, !tbaa !11
+  %.06.i.i.i.i.ptr.18.i = getelementptr inbounds nuw i8, ptr %0, i64 3536
+  store <2 x i64> splat (i64 1), ptr %.06.i.i.i.i.ptr.18.i, align 8, !tbaa !11
   %i.y = load ptr, ptr %0, align 8, !tbaa !54, !nonnull !55, !align !56
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 224
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !240, !nonnull !55, !align !56 ; 2 uses

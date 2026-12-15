@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN6embree4sse223BVHNHairMBlurBuilderSAHILi4ENS
 bb.a:
   %1 = alloca %"struct.embree::sse2::BVHBuilderHairMSMBlur::BuildRecord", align 16 ; 13 uses
   %2 = alloca %"struct.embree::FastAllocator::CachedAllocator", align 8 ; 4 uses
-  %3 = alloca %"class.embree::sse2::BVHBuilderHairMSMBlur::BuilderT", align 8 ; 20 uses
+  %3 = alloca %"class.embree::sse2::BVHBuilderHairMSMBlur::BuilderT", align 8 ; 19 uses
   %4 = alloca %"struct.embree::LBBox", align 16   ; 7 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -463,14 +463,12 @@ bb.m:                                             ; preds = %bb.l
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 608
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11, !noalias !69
   store i64 4, ptr %3, align 8, !noalias !69
-  %.sroa.470.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 40, ptr %.sroa.470.0..sroa_idx, align 8, !noalias !69
-  %.sroa.571.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i64 %i.ck, ptr %.sroa.571.0..sroa_idx.a, align 8, !noalias !69
-  %.sroa.672.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %3, i64 24
-  store i64 4, ptr %.sroa.672.0..sroa_idx.a, align 8, !noalias !69
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i64 4, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !69
+  %.sroa.571.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 40, ptr %.sroa.571.0..sroa_idx.a, align 8, !noalias !69
+  %.sroa.672.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i64 %i.ck, ptr %.sroa.672.0..sroa_idx.a, align 8, !noalias !69
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store <2 x i64> splat (i64 4), ptr %.sroa.7.0..sroa_idx, align 8, !noalias !69
   %i.cs = getelementptr inbounds nuw i8, ptr %3, i64 40
   store ptr %i.cl, ptr %i.cs, align 8, !noalias !69
   %i.ct = getelementptr inbounds nuw i8, ptr %3, i64 48
@@ -873,7 +871,7 @@ bb.bs:                                            ; preds = %bb.br, %bb.bq, %bb.
   br label %.noexc167
 
 .noexc167:                                        ; preds = %bb.bs, %bb.bk, %bb.bm
-  %.1.i.i249 = phi ptr [ %i.rm, %bb.bk ], [ %.0.i.i251, %bb.bs ], [ %i.rr, %bb.bm ] ; 26 uses
+  %.1.i.i249 = phi ptr [ %i.rm, %bb.bk ], [ %.0.i.i251, %bb.bs ], [ %i.rr, %bb.bm ] ; 27 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.sl = getelementptr inbounds nuw i8, ptr %.1.i.i249, i64 224
   store <4 x float> splat (float +inf), ptr %i.sl, align 16
@@ -893,7 +891,9 @@ bb.bs:                                            ; preds = %bb.br, %bb.bq, %bb.
   store <4 x float> splat (float -inf), ptr %i.ss, align 16
   %i.st = getelementptr inbounds nuw i8, ptr %.1.i.i249, i64 128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.st, i8 0, i64 96, i1 false)
-  store <4 x i64> splat (i64 8), ptr %.1.i.i249, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i249, align 16
+  %54 = getelementptr inbounds nuw i8, ptr %.1.i.i249, i64 16
+  store <2 x i64> splat (i64 8), ptr %54, align 16
   %i.su = ptrtoint ptr %.1.i.i249 to i64
   %i.sv = or i64 %i.su, 6
   %i.sw = load i64, ptr %i.cj, align 8
@@ -1296,7 +1296,7 @@ bb.dh:                                            ; preds = %bb.dg, %bb.df, %bb.
   br label %.noexc164
 
 .noexc164:                                        ; preds = %bb.dh, %bb.cz, %bb.db
-  %.1.i.i267 = phi ptr [ %i.aee, %bb.cz ], [ %.0.i.i269, %bb.dh ], [ %i.aej, %bb.db ] ; 41 uses
+  %.1.i.i267 = phi ptr [ %i.aee, %bb.cz ], [ %.0.i.i269, %bb.dh ], [ %i.aej, %bb.db ] ; 42 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.afd = getelementptr inbounds nuw i8, ptr %.1.i.i267, i64 224
   store <4 x float> splat (float +inf), ptr %i.afd, align 16
@@ -1316,7 +1316,9 @@ bb.dh:                                            ; preds = %bb.dg, %bb.df, %bb.
   store <4 x float> splat (float -inf), ptr %i.afk, align 16
   %i.afl = getelementptr inbounds nuw i8, ptr %.1.i.i267, i64 128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.afl, i8 0, i64 96, i1 false)
-  store <4 x i64> splat (i64 8), ptr %.1.i.i267, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i267, align 16
+  %55 = getelementptr inbounds nuw i8, ptr %.1.i.i267, i64 16
+  store <2 x i64> splat (i64 8), ptr %55, align 16
   %i.afm = ptrtoint ptr %.1.i.i267 to i64
   %i.afn = or i64 %i.afm, 6                       ; 2 uses
   %i.afo = load i64, ptr %i.cj, align 8
@@ -1719,7 +1721,7 @@ bb.ep:                                            ; preds = %bb.eo, %bb.en, %bb.
   br label %.noexc385
 
 .noexc385:                                        ; preds = %bb.ep, %bb.eh, %bb.ej
-  %.1.i.i = phi ptr [ %i.atz, %bb.eh ], [ %.0.i.i, %bb.ep ], [ %i.aue, %bb.ej ] ; 14 uses
+  %.1.i.i = phi ptr [ %i.atz, %bb.eh ], [ %.0.i.i, %bb.ep ], [ %i.aue, %bb.ej ] ; 15 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.auy = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 32
   store <4 x float> splat (float 1.000000e+00), ptr %i.auy, align 16
@@ -1745,7 +1747,9 @@ bb.ep:                                            ; preds = %bb.eo, %bb.en, %bb.
   store <4 x float> splat (float +qnan), ptr %i.avi, align 16
   %i.avj = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 256
   store <4 x float> splat (float +qnan), ptr %i.avj, align 16
-  store <4 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i, align 16
+  %56 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
+  store <2 x i64> splat (i64 8), ptr %56, align 16
   %i.avk = ptrtoint ptr %.1.i.i to i64
   %i.avl = or i64 %i.avk, 3
   store i64 %i.avl, ptr %48, align 8
@@ -2148,7 +2152,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond598.not, label %._crit_edge537, label %scalar.ph, !llvm.loop !327
 
 _ZN6embree5LBBoxINS_6Vec3faEEC2ENS_7EmptyTyE.exit: ; preds = %.noexc127, %.noexc124
-  %.1.i.i.sink748 = phi ptr [ %.1.i.i, %.noexc127 ], [ %.1.i.i175, %.noexc124 ] ; 37 uses
+  %.1.i.i.sink748 = phi ptr [ %.1.i.i, %.noexc127 ], [ %.1.i.i175, %.noexc124 ] ; 38 uses
   %.sink732 = phi i64 [ 1, %.noexc127 ], [ 6, %.noexc124 ]
   %.080.lcssa668 = phi i1 [ false, %.noexc127 ], [ true, %.noexc124 ]
   %i.zc = getelementptr inbounds nuw i8, ptr %.1.i.i.sink748, i64 96
@@ -2165,7 +2169,9 @@ _ZN6embree5LBBoxINS_6Vec3faEEC2ENS_7EmptyTyE.exit: ; preds = %.noexc127, %.noexc
   store <4 x float> splat (float -inf), ptr %i.zh, align 16
   %i.zi = getelementptr inbounds nuw i8, ptr %.1.i.i.sink748, i64 128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %i.zi, i8 0, i64 96, i1 false)
-  store <4 x i64> splat (i64 8), ptr %.1.i.i.sink748, align 16
+  store <2 x i64> splat (i64 8), ptr %.1.i.i.sink748, align 16
+  %22 = getelementptr inbounds nuw i8, ptr %.1.i.i.sink748, i64 16
+  store <2 x i64> splat (i64 8), ptr %22, align 16
   %i.zj = ptrtoint ptr %.1.i.i.sink748 to i64
   %i.zk = or i64 %.sink732, %i.zj                 ; 2 uses
   %i.zl = load i64, ptr %i.cd, align 16
@@ -2568,7 +2574,7 @@ bb.e:                                             ; preds = %.split46
   br label %_ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59
 
 _ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59: ; preds = %bb.e, %bb.d, %.split
-  %phi.call = phi ptr [ %i.k, %.split ], [ %i.s, %bb.e ], [ %i.r, %bb.d ] ; 9 uses
+  %phi.call = phi ptr [ %i.k, %.split ], [ %i.s, %bb.e ], [ %i.r, %bb.d ] ; 8 uses
   %i.t = ptrtoint ptr %phi.call to i64
   %i.u = and i64 %i.t, -2097152                   ; 3 uses
   %i.v = inttoptr i64 %i.u to ptr
@@ -2580,10 +2586,8 @@ _ZN6embree13FastAllocator5Block18blockAlignedMallocEPNS_6DeviceEbmm.exit59: ; pr
   %i.z = inttoptr i64 %i.y to ptr
   tail call void @_ZN6embree9os_adviseEPvm(ptr noundef %i.z, i64 noundef 2097152)
   store i64 0, ptr %phi.call, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %phi.call, i64 8
-  store i64 4194240, ptr %6, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %phi.call, i64 16
-  store i64 4194240, ptr %i.aa, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %phi.call, i64 8
+  store <2 x i64> splat (i64 4194240), ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %phi.call, i64 24
   store ptr %4, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %phi.call, i64 32

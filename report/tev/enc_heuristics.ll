@@ -205,10 +205,14 @@ _ZN3jxl8StatusOrINS_6Image3IfEEED2Ev.exit256:     ; preds = %_ZN3jxl8StatusOrINS
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.lc, ptr noundef nonnull align 8 dereferenceable(64) %i.js, i64 64, i1 false)
   store ptr %i.ld, ptr %i.la, align 8, !tbaa !99
   call void @_ZdlPvm(ptr noundef nonnull %i.js, i64 noundef 64) #25
-  %i.le = call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #26 ; 6 uses
-  store <4 x i64> splat (i64 1), ptr %i.le, align 8, !tbaa !96
-  %.sroa.4.08.i.i.ptr.4.a = getelementptr inbounds nuw i8, ptr %i.le, i64 32
-  store <4 x i64> splat (i64 1), ptr %.sroa.4.08.i.i.ptr.4.a, align 8, !tbaa !96
+  %i.le = call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #26 ; 8 uses
+  store <2 x i64> splat (i64 1), ptr %i.le, align 8, !tbaa !96
+  %.sroa.4.08.i.i.ptr.2 = getelementptr inbounds nuw i8, ptr %i.le, i64 16
+  store <2 x i64> splat (i64 1), ptr %.sroa.4.08.i.i.ptr.2, align 8, !tbaa !96
+  %.sroa.4.08.i.i.ptr.4 = getelementptr inbounds nuw i8, ptr %i.le, i64 32
+  store <2 x i64> splat (i64 1), ptr %.sroa.4.08.i.i.ptr.4, align 8, !tbaa !96
+  %.sroa.4.08.i.i.ptr.4.a = getelementptr inbounds nuw i8, ptr %i.le, i64 48
+  store <2 x i64> splat (i64 1), ptr %.sroa.4.08.i.i.ptr.4.a, align 8, !tbaa !96
   %.sroa.4.08.i.i.ptr.8 = getelementptr inbounds nuw i8, ptr %i.le, i64 64
   store i64 1, ptr %.sroa.4.08.i.i.ptr.8, align 8, !tbaa !96
   %i.lf = getelementptr inbounds nuw i8, ptr %1, i64 88 ; 3 uses

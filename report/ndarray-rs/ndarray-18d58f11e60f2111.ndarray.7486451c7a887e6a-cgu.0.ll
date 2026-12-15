@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c
 define void @_RNvMs8_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplNtB5_9IxDynImpl6insert(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([40 x i8]) align 8 captures(none) dereferenceable(40) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(40) %1, i64 noundef %2) unnamed_addr #3 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 12 uses
-  %i.b = alloca [32 x i8], align 8                ; 8 uses
+  %i.b = alloca [32 x i8], align 16               ; 8 uses
   %.sroa.9 = alloca [16 x i8], align 8            ; 4 uses
   %i.c = load i32, ptr %1, align 8, !range !9, !noundef !5
   %i.d = trunc nuw i32 %i.c to i1                 ; 3 uses
@@ -245,8 +245,9 @@ bb.d:                                             ; preds = %_RNvXs1_NtCsgCecv3e
 bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store <4 x i64> splat (i64 1), ptr %i.b, align 8
+  store <2 x i64> splat (i64 1), ptr %i.b, align 16
+  %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store <2 x i64> splat (i64 1), ptr %i.t, align 16
   %i.u = icmp ult i64 %2, 5
   br i1 %i.u, label %bb.x, label %bb.w, !prof !10
 
@@ -470,7 +471,7 @@ _RNvXsb_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplNtB5_9IxDynImplINtNtNt
   %i.br = load ptr, ptr %i.bq, align 8, !alias.scope !66, !nonnull !5
   %.sroa.0.0.i25 = select i1 %i.d, ptr %i.br, ptr %i.bq ; 2 uses
   %i.bs = shl nuw nsw i64 %2, 3
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.b, ptr nonnull readonly align 8 %.sroa.0.0.i25, i64 %i.bs, i1 false), !alias.scope !68
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull readonly align 8 %.sroa.0.0.i25, i64 %i.bs, i1 false), !alias.scope !68
   %i.bt = sub nuw nsw i64 %.sroa.3.0, %2
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %.sroa.0.0.i25, i64 %2
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %2
@@ -479,9 +480,9 @@ _RNvXsb_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplNtB5_9IxDynImplINtNtNt
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.bw, ptr nonnull readonly align 8 %i.bu, i64 %i.bx, i1 false), !alias.scope !69
   %i.by = trunc nuw nsw i64 %.sroa.3.0 to i32
   %i.bz = add nuw nsw i32 %i.by, 1
-  %.sroa.02.0.copyload = load ptr, ptr %i.b, align 8
+  %.sroa.02.0.copyload = load ptr, ptr %i.b, align 16
   %.sroa.4.0.copyload = load i64, ptr %i.s, align 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(16) %i.t, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.9, ptr noundef nonnull align 16 dereferenceable(16) %i.t, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %bb.t
 }

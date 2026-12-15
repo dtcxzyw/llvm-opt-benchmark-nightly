@@ -205,11 +205,12 @@ _ZNSt10unique_ptrIN4llvm15FunctionSummaryESt14default_deleteIS1_EED2Ev.exit: ; p
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.aa = load <2 x i64>, ptr %i.z, align 8, !tbaa !190, !noalias !744
   store <2 x i64> %i.aa, ptr %i.s, align 8, !tbaa !190, !noalias !744
+  store <2 x ptr> splat (ptr null), ptr %i.z, align 8, !tbaa !190, !noalias !744
   %i.ab = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 96
+  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 2 uses
   %i.ad = load <2 x i64>, ptr %i.ac, align 8, !tbaa !190, !noalias !744
   store <2 x i64> %i.ad, ptr %i.ab, align 8, !tbaa !190, !noalias !744
-  store <4 x ptr> splat (ptr null), ptr %i.z, align 8, !tbaa !190, !noalias !744
+  store <2 x ptr> splat (ptr null), ptr %i.ac, align 8, !tbaa !190, !noalias !744
   call void @_ZN4llvm15FunctionSummaryD2Ev(ptr noundef nonnull align 8 dead_on_return(112) dereferenceable(112) %1) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #21
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 3 uses

@@ -205,7 +205,7 @@ bb.bt:                                            ; preds = %.thread
   %i.awc = shl <2 x i64> %i.awb, splat (i64 8)
   %i.awd = add <2 x i64> %i.awc, %i.avp
   store <2 x i64> %i.awd, ptr %i.awa, align 16, !tbaa !68
-  %i.awe = getelementptr inbounds nuw i8, ptr %i.ak, i64 32 ; 2 uses
+  %i.awe = getelementptr inbounds nuw i8, ptr %i.ak, i64 32 ; 3 uses
   %i.awf = load <2 x i64>, ptr %i.awe, align 16, !tbaa !68
   %i.awg = shl <2 x i64> %i.awf, splat (i64 8)
   %i.awh = add <2 x i64> %i.awg, %i.avq
@@ -215,7 +215,7 @@ bb.bt:                                            ; preds = %.thread
   %i.awk = shl <2 x i64> %i.awj, splat (i64 8)
   %i.awl = add <2 x i64> %i.awk, %i.avr
   store <2 x i64> %i.awl, ptr %i.awi, align 16, !tbaa !68
-  %i.awm = getelementptr inbounds nuw i8, ptr %i.ak, i64 64 ; 2 uses
+  %i.awm = getelementptr inbounds nuw i8, ptr %i.ak, i64 64 ; 3 uses
   %i.awn = load <2 x i64>, ptr %i.awm, align 16, !tbaa !68
   %i.awo = shl <2 x i64> %i.awn, splat (i64 8)
   %i.awp = add <2 x i64> %i.awo, %i.avs
@@ -407,8 +407,10 @@ bb.bt:                                            ; preds = %.thread
   %i.bcg = load i64, ptr %i.bce, align 8, !tbaa !68
   %.sroa.speculated.i112.1 = call i64 @llvm.umax.i64(i64 %i.bcg, i64 1)
   store i64 %.sroa.speculated.i112.1, ptr %i.bce, align 8, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.awa, align 16, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.awi, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.awa, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.awe, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.awi, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.awm, align 16, !tbaa !68
   br label %.preheader.i116
 
 .preheader.i116:                                  ; preds = %.preheader253.i93, %.lr.ph305.i110.preheader
@@ -811,7 +813,7 @@ bb.do:                                            ; preds = %bb.dm
   %i.cco = shl <2 x i64> %i.ccn, splat (i64 8)
   %i.ccp = add <2 x i64> %i.cco, <i64 1270, i64 1214>
   store <2 x i64> %i.ccp, ptr %i.ccm, align 16, !tbaa !68
-  %i.ccq = getelementptr inbounds nuw i8, ptr %i.x, i64 32 ; 2 uses
+  %i.ccq = getelementptr inbounds nuw i8, ptr %i.x, i64 32 ; 3 uses
   %i.ccr = load <2 x i64>, ptr %i.ccq, align 16, !tbaa !68
   %i.ccs = shl <2 x i64> %i.ccr, splat (i64 8)
   %i.cct = add <2 x i64> %i.ccs, <i64 1014, i64 727>
@@ -821,7 +823,7 @@ bb.do:                                            ; preds = %bb.dm
   %i.ccw = shl <2 x i64> %i.ccv, splat (i64 8)
   %i.ccx = add <2 x i64> %i.ccw, <i64 481, i64 300>
   store <2 x i64> %i.ccx, ptr %i.ccu, align 16, !tbaa !68
-  %i.ccy = getelementptr inbounds nuw i8, ptr %i.x, i64 64 ; 2 uses
+  %i.ccy = getelementptr inbounds nuw i8, ptr %i.x, i64 64 ; 3 uses
   %i.ccz = load <2 x i64>, ptr %i.ccy, align 16, !tbaa !68
   %i.cda = shl <2 x i64> %i.ccz, splat (i64 8)
   %i.cdb = or disjoint <2 x i64> %i.cda, <i64 159, i64 51>
@@ -1000,8 +1002,10 @@ bb.do:                                            ; preds = %bb.dm
   %i.cif = load i64, ptr %i.cid, align 8, !tbaa !68
   %.sroa.speculated.1.i = call i64 @llvm.umax.i64(i64 %i.cif, i64 1)
   store i64 %.sroa.speculated.1.i, ptr %i.cid, align 8, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.ccm, align 16, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.ccu, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.ccm, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.ccq, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.ccu, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.ccy, align 16, !tbaa !68
   br label %.preheader.i357
 
 .preheader.i357:                                  ; preds = %.loopexit247.i, %.lr.ph298.preheader.i
@@ -1404,7 +1408,7 @@ bb.fh:                                            ; preds = %.thread707
   %i.dik = shl <2 x i64> %i.dij, splat (i64 8)
   %i.dil = add <2 x i64> %i.dik, <i64 1270, i64 1214>
   store <2 x i64> %i.dil, ptr %i.dii, align 16, !tbaa !68
-  %i.dim = getelementptr inbounds nuw i8, ptr %i.k, i64 32 ; 2 uses
+  %i.dim = getelementptr inbounds nuw i8, ptr %i.k, i64 32 ; 3 uses
   %i.din = load <2 x i64>, ptr %i.dim, align 16, !tbaa !68
   %i.dio = shl <2 x i64> %i.din, splat (i64 8)
   %i.dip = add <2 x i64> %i.dio, <i64 1014, i64 727>
@@ -1414,7 +1418,7 @@ bb.fh:                                            ; preds = %.thread707
   %i.dis = shl <2 x i64> %i.dir, splat (i64 8)
   %i.dit = add <2 x i64> %i.dis, <i64 481, i64 300>
   store <2 x i64> %i.dit, ptr %i.diq, align 16, !tbaa !68
-  %i.diu = getelementptr inbounds nuw i8, ptr %i.k, i64 64 ; 2 uses
+  %i.diu = getelementptr inbounds nuw i8, ptr %i.k, i64 64 ; 3 uses
   %i.div = load <2 x i64>, ptr %i.diu, align 16, !tbaa !68
   %i.diw = shl <2 x i64> %i.div, splat (i64 8)
   %i.dix = or disjoint <2 x i64> %i.diw, <i64 159, i64 51>
@@ -1595,8 +1599,10 @@ bb.fh:                                            ; preds = %.thread707
   %i.dod = load i64, ptr %i.dob, align 8, !tbaa !68
   %.sroa.speculated.i514.1 = call i64 @llvm.umax.i64(i64 %i.dod, i64 1)
   store i64 %.sroa.speculated.i514.1, ptr %i.dob, align 8, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.dii, align 16, !tbaa !68
-  store <4 x i64> splat (i64 1), ptr %i.diq, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.dii, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.dim, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.diq, align 16, !tbaa !68
+  store <2 x i64> splat (i64 1), ptr %i.diu, align 16, !tbaa !68
   br label %.preheader.i516
 
 .preheader.i516:                                  ; preds = %.loopexit253.i, %.lr.ph300.i.preheader

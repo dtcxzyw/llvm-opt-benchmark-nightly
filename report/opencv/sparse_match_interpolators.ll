@@ -205,7 +205,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define hidden void @_ZN2cv8ximgproc25EdgeAwareInterpolatorImpl6createEv(ptr dead_on_unwind noalias writable sret(%"struct.cv::Ptr") align 8 %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"class.cv::Mat", align 8           ; 7 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(928) ptr @_Znwm(i64 noundef 928) #28 ; 17 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(928) ptr @_Znwm(i64 noundef 928) #28 ; 18 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(928) %i.a, i8 0, i64 928, i1 false)
   invoke void @_ZN2cv9AlgorithmC2Ev(ptr noundef nonnull align 8 dereferenceable(928) %i.a)
           to label %bb.b unwind label %bb.d
@@ -221,7 +221,9 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 656 ; 2 uses
   tail call void @_ZN2cv3MatC1Ev(ptr noundef nonnull align 8 dereferenceable(208) %i.e) #27
   %.ptr.i = getelementptr inbounds nuw i8, ptr %i.a, i64 896
-  store <4 x i64> splat (i64 4294967295), ptr %.ptr.i, align 16, !tbaa !43
+  store <2 x i64> splat (i64 4294967295), ptr %.ptr.i, align 16, !tbaa !43
+  %.ptr.2.i = getelementptr inbounds nuw i8, ptr %i.a, i64 912
+  store <2 x i64> splat (i64 4294967295), ptr %.ptr.2.i, align 16, !tbaa !43
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 864
   store float 9.990000e+02, ptr %i.f, align 16, !tbaa !33
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 868
@@ -624,7 +626,9 @@ middle.block:                                     ; preds = %vector.body
 
 .preheader64:                                     ; preds = %.lr.ph, %middle.block, %.loopexit65
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 896
-  store <4 x i64> splat (i64 4294967295), ptr %i.an, align 8, !tbaa !81
+  store <2 x i64> splat (i64 4294967295), ptr %i.an, align 8, !tbaa !81
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 912
+  store <2 x i64> splat (i64 4294967295), ptr %8, align 8, !tbaa !81
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27
   store i32 0, ptr %4, align 4, !tbaa !91
   %i.ao = getelementptr inbounds nuw i8, ptr %4, i64 4
