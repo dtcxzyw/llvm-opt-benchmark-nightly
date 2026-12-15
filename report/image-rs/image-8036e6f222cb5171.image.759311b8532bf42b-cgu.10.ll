@@ -205,10 +205,10 @@ bb.ak:                                            ; preds = %bb.af
 
 .lr.ph.i.i277.preheader:                          ; preds = %bb.ak
   switch i8 %.sroa.11182.0.copyload, label %_RNvXsg_NtNtCsj6eKBz9Db1c_4core5slice3cmphNtB5_13SliceContains14slice_containsCsa5QsYiPB8Gl_5image.exit281 [
-    i8 32, label %bb.an
-    i8 24, label %bb.an
-    i8 16, label %bb.an
     i8 15, label %bb.an
+    i8 16, label %bb.an
+    i8 24, label %bb.an
+    i8 32, label %bb.an
   ]
 
 _RNvXsg_NtNtCsj6eKBz9Db1c_4core5slice3cmphNtB5_13SliceContains14slice_containsCsa5QsYiPB8Gl_5image.exit281: ; preds = %.lr.ph.i.i277.preheader
@@ -328,7 +328,7 @@ bb.ay:                                            ; preds = %bb.ax
           to label %bb.be unwind label %bb.am
 
 .lr.ph.i.i282:                                    ; preds = %bb.ax, %bb.ax
-  %i.ci = add i8 %.sroa.11182.0.copyload, -15
+  %i.ci = add nsw i8 %.sroa.11182.0.copyload, -15
   %i.cj = icmp ult i8 %i.ci, 2
   br i1 %i.cj, label %bb.ba, label %_RNvXsg_NtNtCsj6eKBz9Db1c_4core5slice3cmphNtB5_13SliceContains14slice_containsCsa5QsYiPB8Gl_5image.exit286
 

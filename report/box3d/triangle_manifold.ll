@@ -28,7 +28,6 @@ target triple = "x86_64-pc-linux-gnu"
 @b3_triangleConvexCalls = hidden local_unnamed_addr global %struct.b3AtomicInt zeroinitializer, align 4
 @b3_triangleCacheHits = hidden local_unnamed_addr global %struct.b3AtomicInt zeroinitializer, align 4
 @s_triangleFeatures = internal unnamed_addr constant [8 x i32] [i32 0, i32 6, i32 7, i32 3, i32 8, i32 5, i32 4, i32 1], align 16
-@__const.b3CollideTriangleAndHullEdges.edgesFeatures = private unnamed_addr constant [3 x i32] [i32 3, i32 4, i32 5], align 4
 @__const.b3QueryTriangleAndHullEdges.result = private unnamed_addr constant %struct.b3SeparatingAxis { %struct.b3Vec3 zeroinitializer, float -inf, i32 -1, i32 -1, i32 4 }, align 4
 
 ; Function Attrs: nounwind uwtable
@@ -431,8 +430,8 @@ bb.a:
   %i.b = fsub <2 x float> %.sroa.0118.0.copyload, %.sroa.0120.0.copyload ; 5 uses
   %i.c = fsub float %.sroa.4119.0.copyload, %.sroa.6123.0.copyload ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !40   ; 3 uses
-  %i.f = sext i32 %i.e to i64                     ; 2 uses
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !40   ; 5 uses
+  %i.f = sext i32 %i.e to i64
   %i.g = getelementptr inbounds [12 x i8], ptr %1, i64 %i.f ; 2 uses
   %.sroa.0100.0.copyload = load <2 x float>, ptr %i.g, align 4, !tbaa !15 ; 4 uses
   %.sroa.6103.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 8
@@ -561,8 +560,9 @@ bb.d:                                             ; preds = %bb.c
   store float %.sroa.6.0.copyload, ptr %.sroa.6.0..sroa_idx53, align 8, !tbaa !15
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.cf, align 8, !tbaa !14
-  %7 = getelementptr inbounds [4 x i8], ptr @__const.b3CollideTriangleAndHullEdges.edgesFeatures, i64 %i.f
-  %8 = load i32, ptr %7, align 4, !tbaa !24
+  %7 = icmp ult i32 %i.e, 3
+  call void @llvm.assume(i1 %7)
+  %8 = add nuw nsw i32 %i.e, 3
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i32 %8, ptr %i.cg, align 8, !tbaa !16
   %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -965,13 +965,13 @@ bb.c:                                             ; preds = %bb.a
   store float %i.ar, ptr %i.az, align 4, !tbaa !20
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ay, i64 16
   %i.bb = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.bc = load i32, ptr %i.bb, align 8, !tbaa !40 ; 3 uses
+  %i.bc = load i32, ptr %i.bb, align 8, !tbaa !40 ; 4 uses
   %i.bd = call i32 @b3MakeFeaturePair(i32 noundef 0, i32 noundef %i.bc, i32 noundef 1, i32 noundef %i.o) #9
   store i32 %i.bd, ptr %i.ba, align 4, !tbaa !21
   store float %i.ar, ptr %7, align 4, !tbaa !45
   %i.be = getelementptr inbounds nuw i8, ptr %7, i64 4
   store i8 4, ptr %i.be, align 4, !tbaa !44
-  %i.bf = trunc i32 %i.bc to i8
+  %i.bf = trunc nuw nsw i32 %i.bc to i8
   %i.bg = getelementptr inbounds nuw i8, ptr %7, i64 5
   store i8 %i.bf, ptr %i.bg, align 1, !tbaa !53
   %i.bh = trunc i32 %i.o to i8
@@ -980,11 +980,11 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %0, ptr noundef nonnull align 8 dereferenceable(12) %6, i64 12, i1 false), !tbaa.struct !30
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.bj, align 8, !tbaa !14
-  %9 = sext i32 %i.bc to i64
-  %10 = getelementptr inbounds [4 x i8], ptr @__const.b3CollideTriangleAndHullEdges.edgesFeatures, i64 %9
-  %11 = load i32, ptr %10, align 4, !tbaa !24
+  %9 = icmp ult i32 %i.bc, 3
+  call void @llvm.assume(i1 %9)
+  %10 = add nuw nsw i32 %i.bc, 3
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %11, ptr %i.bk, align 8, !tbaa !16
+  store i32 %10, ptr %i.bk, align 8, !tbaa !16
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -1387,26 +1387,26 @@ declare i32 @b3ClipPolygon(ptr noundef, ptr noundef, i32 noundef, <2 x float>, <
 
 declare i32 @b3FlipPair(i32) local_unnamed_addr #2
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #6
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
+declare void @llvm.assume(i1 noundef) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.sqrt.f32(float) #6
+declare i32 @llvm.smin.i32(i32, i32) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.sqrt.f32(float) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #7
+declare void @llvm.experimental.noalias.scope.decl(metadata) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.fabs.f32(float) #6
+declare float @llvm.fabs.f32(float) #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #1
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #8
-
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #6
+declare float @llvm.vector.reduce.fadd.v2f32(float, <2 x float>) #7
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -1414,9 +1414,9 @@ attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "t
 attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="64" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #9 = { nounwind }
 
 !llvm.module.flags = !{!1, !2}
