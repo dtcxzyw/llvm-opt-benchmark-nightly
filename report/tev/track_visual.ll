@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/tev/original/track_visual?download=true
-inline.NumInlined: 1913
+inline.NumInlined: 1914
 inline.NumDeleted: 1119
 begin_hunk_0_@_ZN12Track_Visual20process_encoded_dataEP12heif_encoder:bb.a
   %i.lg = load ptr, ptr %i.lf, align 8
@@ -202,7 +202,15 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #22
-  call void @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2B8ne180100ILi0EEEPKc(ptr noundef nonnull align 8 dereferenceable(24) %8, ptr noundef nonnull @.str.8)
+  %23 = tail call noalias noundef nonnull dereferenceable(72) ptr @_Znwm(i64 noundef 72) #25 ; 3 uses
+  %24 = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
+  store ptr %23, ptr %24, align 8, !tbaa !111
+  store i64 73, ptr %8, align 8
+  %25 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store i64 67, ptr %25, align 8, !tbaa !111
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(67) %23, ptr noundef nonnull align 1 dereferenceable(67) @.str.8, i64 67, i1 false)
+  %26 = getelementptr inbounds nuw i8, ptr %23, i64 67
+  store i8 0, ptr %26, align 1, !tbaa !111
   invoke void @_ZN5ErrorC1E15heif_error_code18heif_suberror_codeRKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE(ptr noundef nonnull align 8 dereferenceable(32) %0, i32 noundef 5, i32 noundef 0, ptr noundef nonnull align 8 dereferenceable(24) %8)
           to label %bb.m unwind label %bb.o
 
@@ -212,8 +220,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.ai, label %bb.n, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit112
 
 bb.n:                                             ; preds = %bb.m
-  %23 = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %i.aj = load ptr, ptr %23, align 8, !tbaa !111
+  %i.aj = load ptr, ptr %24, align 8, !tbaa !111
   %i.ak = load i64, ptr %8, align 8
   %i.al = and i64 %i.ak, -2
   call void @_ZdlPvm(ptr noundef %i.aj, i64 noundef %i.al) #23
@@ -231,7 +238,6 @@ bb.o:                                             ; preds = %bb.l
   br i1 %i.ao, label %bb.p, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit113
 
 bb.p:                                             ; preds = %bb.o
-  %24 = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.ap = load ptr, ptr %24, align 8, !tbaa !111
   %i.aq = load i64, ptr %8, align 8
   %i.ar = and i64 %i.aq, -2

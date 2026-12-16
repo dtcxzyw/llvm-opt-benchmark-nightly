@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/hermes/original/Runtime?download=true
-inline.NumInlined: 3791
+inline.NumInlined: 3792
 inline.NumDeleted: 2147
 loop-unroll.NumCompletelyUnrolled: 5
 loop-unroll.NumRuntimeUnrolled: 3
@@ -205,11 +205,12 @@ _ZN6hermes2vm7Runtime20raiseEvalUnsupportedEN4llvh9StringRefE.exit: ; preds = %b
 ; Function Attrs: mustprogress nounwind uwtable
 define hidden { i32, i64 } @_ZN6hermes2vm7Runtime11runBytecodeEOSt10shared_ptrINS_3hbc20BCProviderFromBufferEENS0_18RuntimeModuleFlagsEN4llvh9StringRefENS0_6HandleINS0_11EnvironmentEEENSA_INS0_11HermesValueEEE(ptr noundef nonnull align 8 dereferenceable(9816) initializes((720, 728)) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, i8 %2, ptr %3, i64 %4, ptr %5, i64 %6) local_unnamed_addr #0 align 2 !guid !988 {
 bb.a:
-  %7 = alloca %"class.hermes::vm::GCScope", align 8 ; 14 uses
-  %8 = alloca %"class.std::function.386", align 8 ; 9 uses
-  %9 = alloca %"class.hermes::vm::TwineChar16", align 8 ; 8 uses
-  %10 = alloca %"class.hermes::vm::GCScope", align 8 ; 14 uses
-  %11 = alloca %"class.llvh::StringRef", align 8  ; 3 uses
+  %7 = alloca %"class.hermes::vm::TwineChar16", align 8 ; 8 uses
+  %8 = alloca %"class.hermes::vm::GCScope", align 8 ; 14 uses
+  %9 = alloca %"class.std::function.386", align 8 ; 9 uses
+  %10 = alloca %"class.hermes::vm::TwineChar16", align 8 ; 8 uses
+  %11 = alloca %"class.hermes::vm::GCScope", align 8 ; 14 uses
+  %12 = alloca %"class.llvh::StringRef", align 8  ; 3 uses
   %i.a = inttoptr i64 %6 to ptr
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 720
   store i64 -1970324836974592, ptr %i.b, align 8, !tbaa !553
@@ -227,50 +228,50 @@ bb.a:
   br i1 %or.cond, label %.critedge, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #29
-  store ptr %0, ptr %7, align 8, !tbaa !554
-  %i.k = getelementptr inbounds nuw i8, ptr %7, i64 8
+  call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
+  store ptr %0, ptr %8, align 8, !tbaa !554
+  %i.k = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !286
   store ptr %i.m, ptr %i.k, align 8, !tbaa !555
-  %i.n = getelementptr inbounds nuw i8, ptr %7, i64 144 ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %7, i64 160 ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %8, i64 144 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %8, i64 160 ; 2 uses
   store ptr %i.p, ptr %i.n, align 8, !tbaa !302
-  %i.q = getelementptr inbounds nuw i8, ptr %7, i64 152
-  %i.r = getelementptr inbounds nuw i8, ptr %7, i64 156
+  %i.q = getelementptr inbounds nuw i8, ptr %8, i64 152
+  %i.r = getelementptr inbounds nuw i8, ptr %8, i64 156
   store i32 4, ptr %i.r, align 4, !tbaa !304
   store ptr %i.o, ptr %i.p, align 8
   store i32 1, ptr %i.q, align 8, !tbaa !303
-  %i.s = getelementptr inbounds nuw i8, ptr %7, i64 192
+  %i.s = getelementptr inbounds nuw i8, ptr %8, i64 192
   store ptr %i.o, ptr %i.s, align 8, !tbaa !296
-  %i.t = getelementptr inbounds nuw i8, ptr %7, i64 200
+  %i.t = getelementptr inbounds nuw i8, ptr %8, i64 200
   store ptr %i.n, ptr %i.t, align 8, !tbaa !297
-  %i.u = getelementptr inbounds nuw i8, ptr %7, i64 208
+  %i.u = getelementptr inbounds nuw i8, ptr %8, i64 208
   store i32 0, ptr %i.u, align 8, !tbaa !556
-  store ptr %7, ptr %i.l, align 8, !tbaa !286
-  call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
+  store ptr %8, ptr %i.l, align 8, !tbaa !286
+  call void @llvm.lifetime.start.p0(ptr nonnull %9) #29
   %i.v = ptrtoint ptr %0 to i64
-  %i.w = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %8, i64 24
-  %i.y = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.w = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 2 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %9, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %9, i64 8
   store i64 0, ptr %i.y, align 8
-  store i64 %i.v, ptr %8, align 8, !tbaa !542
+  store i64 %i.v, ptr %9, align 8, !tbaa !542
   store ptr @"_ZNSt17_Function_handlerIFN6hermes2vm15ExecutionStatusEjNS1_10Predefined3StrERNS1_6HandleINS1_8JSObjectEEENS1_8SymbolIDEEZNS1_7Runtime24assertBuiltinsUnmodifiedEvE3$_0E9_M_invokeERKSt9_Any_dataOjOS4_S8_OS9_", ptr %i.x, align 8, !tbaa !597
   store ptr @"_ZNSt17_Function_handlerIFN6hermes2vm15ExecutionStatusEjNS1_10Predefined3StrERNS1_6HandleINS1_8JSObjectEEENS1_8SymbolIDEEZNS1_7Runtime24assertBuiltinsUnmodifiedEvE3$_0E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation", ptr %i.w, align 8, !tbaa !236
-  %i.z = call noundef i32 @_ZN6hermes2vm7Runtime26forEachPublicNativeBuiltinERKSt8functionIFNS0_15ExecutionStatusEjNS0_10Predefined3StrERNS0_6HandleINS0_8JSObjectEEENS0_8SymbolIDEEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr noundef nonnull align 8 dereferenceable(32) %8)
+  %i.z = call noundef i32 @_ZN6hermes2vm7Runtime26forEachPublicNativeBuiltinERKSt8functionIFNS0_15ExecutionStatusEjNS0_10Predefined3StrERNS0_6HandleINS0_8JSObjectEEENS0_8SymbolIDEEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr noundef nonnull align 8 dereferenceable(32) %9)
   %i.aa = load ptr, ptr %i.w, align 8, !tbaa !236 ; 2 uses
   %.not.i.i = icmp eq ptr %i.aa, null
   br i1 %.not.i.i, label %_ZN6hermes2vm7Runtime24assertBuiltinsUnmodifiedEv.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.ab = call noundef zeroext i1 %i.aa(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull align 8 dereferenceable(32) %8, i32 noundef 3) #29, !inline_history !987 ; 0 uses
+  %i.ab = call noundef zeroext i1 %i.aa(ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull align 8 dereferenceable(32) %9, i32 noundef 3) #29, !inline_history !987 ; 0 uses
   br label %_ZN6hermes2vm7Runtime24assertBuiltinsUnmodifiedEv.exit
 
 _ZN6hermes2vm7Runtime24assertBuiltinsUnmodifiedEv.exit: ; preds = %bb.b, %bb.c
+  call void @llvm.lifetime.end.p0(ptr nonnull %9) #29
+  call void @_ZN6hermes2vm7GCScopeD1Ev(ptr noundef nonnull align 8 dereferenceable(212) %8) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #29
-  call void @_ZN6hermes2vm7GCScopeD1Ev(ptr noundef nonnull align 8 dereferenceable(212) %7) #29
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #29
   %i.ac = icmp eq i32 %i.z, 0
   br i1 %i.ac, label %bb.ao, label %bb.d
 
@@ -295,19 +296,19 @@ bb.e:                                             ; preds = %.critedge
   br i1 %i.ah, label %.critedge2, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit
 
 _ZN6hermes2vm11TwineChar16C2EPKc.exit:            ; preds = %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %9) #29
-  %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 24
+  call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
+  %i.ai = getelementptr inbounds nuw i8, ptr %10, i64 24
   store i32 1, ptr %i.ai, align 8, !tbaa !660
-  %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 32
+  %i.aj = getelementptr inbounds nuw i8, ptr %10, i64 32
   store i64 74, ptr %i.aj, align 8, !tbaa !661
-  %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 40
+  %i.ak = getelementptr inbounds nuw i8, ptr %10, i64 40
   store i64 0, ptr %i.ak, align 8, !tbaa !662
-  store ptr @.str.114, ptr %9, align 8, !tbaa !231
-  %i.al = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store ptr @.str.114, ptr %10, align 8, !tbaa !231
+  %i.al = getelementptr inbounds nuw i8, ptr %10, i64 8
   store i32 3, ptr %i.al, align 8, !tbaa !646
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.an = call fastcc noundef i32 @_ZN6hermes2vmL16raisePlaceholderERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERKNS0_11TwineChar16E(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nonnull %i.am, ptr noundef nonnull align 8 dereferenceable(48) %9)
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #29
+  %i.an = call fastcc noundef i32 @_ZN6hermes2vmL16raisePlaceholderERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERKNS0_11TwineChar16E(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nonnull %i.am, ptr noundef nonnull align 8 dereferenceable(48) %10)
+  call void @llvm.lifetime.end.p0(ptr nonnull %10) #29
   br label %bb.ao
 
 .critedge2:                                       ; preds = %.critedge, %bb.e
@@ -442,28 +443,28 @@ bb.v:                                             ; preds = %bb.u
   br label %.critedge4
 
 .critedge4:                                       ; preds = %bb.s, %.critedge2, %bb.u, %bb.v, %bb.t
-  call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
-  store ptr %0, ptr %10, align 8, !tbaa !554
-  %i.cj = getelementptr inbounds nuw i8, ptr %10, i64 8
+  call void @llvm.lifetime.start.p0(ptr nonnull %11) #29
+  store ptr %0, ptr %11, align 8, !tbaa !554
+  %i.cj = getelementptr inbounds nuw i8, ptr %11, i64 8
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !286
   store ptr %i.cl, ptr %i.cj, align 8, !tbaa !555
-  %i.cm = getelementptr inbounds nuw i8, ptr %10, i64 144 ; 2 uses
-  %i.cn = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
-  %i.co = getelementptr inbounds nuw i8, ptr %10, i64 160 ; 2 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %11, i64 144 ; 2 uses
+  %i.cn = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
+  %i.co = getelementptr inbounds nuw i8, ptr %11, i64 160 ; 2 uses
   store ptr %i.co, ptr %i.cm, align 8, !tbaa !302
-  %i.cp = getelementptr inbounds nuw i8, ptr %10, i64 152
-  %i.cq = getelementptr inbounds nuw i8, ptr %10, i64 156
+  %i.cp = getelementptr inbounds nuw i8, ptr %11, i64 152
+  %i.cq = getelementptr inbounds nuw i8, ptr %11, i64 156
   store i32 4, ptr %i.cq, align 4, !tbaa !304
   store ptr %i.cn, ptr %i.co, align 8
   store i32 1, ptr %i.cp, align 8, !tbaa !303
-  %i.cr = getelementptr inbounds nuw i8, ptr %10, i64 192
+  %i.cr = getelementptr inbounds nuw i8, ptr %11, i64 192
   store ptr %i.cn, ptr %i.cr, align 8, !tbaa !296
-  %i.cs = getelementptr inbounds nuw i8, ptr %10, i64 200
+  %i.cs = getelementptr inbounds nuw i8, ptr %11, i64 200
   store ptr %i.cm, ptr %i.cs, align 8, !tbaa !297
-  %i.ct = getelementptr inbounds nuw i8, ptr %10, i64 208
+  %i.ct = getelementptr inbounds nuw i8, ptr %11, i64 208
   store i32 0, ptr %i.ct, align 8, !tbaa !556
-  store ptr %10, ptr %i.ck, align 8, !tbaa !286
+  store ptr %11, ptr %i.ck, align 8, !tbaa !286
   %i.cu = call ptr @_ZN6hermes2vm6Domain6createERNS0_7RuntimeE(ptr noundef nonnull align 8 dereferenceable(9816) %0) #29
   %i.cv = ptrtoint ptr %i.cu to i64
   %i.cw = or i64 %i.cv, -281474976710656          ; 2 uses
@@ -491,10 +492,10 @@ _ZN6hermes2vm15HandleRootOwner10makeHandleINS0_6DomainEEENS0_6HandleIT_EEONS0_12
   %i.dg = load i32, ptr %i.df, align 8, !tbaa !540 ; 2 uses
   %i.dh = add i32 %i.dg, 1
   store i32 %i.dh, ptr %i.df, align 8, !tbaa !540
-  store ptr %3, ptr %11, align 8, !tbaa !576
-  %.sroa.244.0..sroa_idx = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store ptr %3, ptr %12, align 8, !tbaa !576
+  %.sroa.244.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8
   store i64 %4, ptr %.sroa.244.0..sroa_idx, align 8, !tbaa !230
-  %i.di = call ptr @_ZN6hermes2vm13RuntimeModule6createERNS0_7RuntimeENS0_6HandleINS0_6DomainEEEjOSt10shared_ptrINS_3hbc20BCProviderFromBufferEENS0_18RuntimeModuleFlagsEN4llvh9StringRefE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr %.0.i.i.i.i.i.i, i32 noundef %i.dg, ptr noundef nonnull align 8 dereferenceable(16) %1, i8 %2, ptr noundef nonnull byval(%"class.llvh::StringRef") align 8 %11) #29 ; 4 uses
+  %i.di = call ptr @_ZN6hermes2vm13RuntimeModule6createERNS0_7RuntimeENS0_6HandleINS0_6DomainEEEjOSt10shared_ptrINS_3hbc20BCProviderFromBufferEENS0_18RuntimeModuleFlagsEN4llvh9StringRefE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr %.0.i.i.i.i.i.i, i32 noundef %i.dg, ptr noundef nonnull align 8 dereferenceable(16) %1, i8 %2, ptr noundef nonnull byval(%"class.llvh::StringRef") align 8 %12) #29 ; 4 uses
   %.not94 = icmp eq ptr %i.di, inttoptr (i64 -1 to ptr)
   br i1 %.not94, label %bb.an, label %bb.y, !prof !255
 
@@ -649,7 +650,19 @@ bb.ah:                                            ; preds = %bb.ae
   br i1 %.not31.i, label %bb.ai, label %bb.aj, !prof !255
 
 bb.ai:                                            ; preds = %bb.ah
-  %12 = call noundef i32 @_ZN6hermes2vm7Runtime18raiseStackOverflowENS1_17StackOverflowKindE(ptr noundef nonnull align 8 dereferenceable(9816) %0, i32 noundef 1)
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #29
+  %13 = getelementptr inbounds nuw i8, ptr %7, i64 24
+  store i32 1, ptr %13, align 8, !tbaa !660
+  %14 = getelementptr inbounds nuw i8, ptr %7, i64 32
+  store i64 53, ptr %14, align 8, !tbaa !661
+  %15 = getelementptr inbounds nuw i8, ptr %7, i64 40
+  store i64 0, ptr %15, align 8, !tbaa !662
+  store ptr @.str.139, ptr %7, align 8, !tbaa !231
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %17 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i32 3, ptr %17, align 8, !tbaa !646
+  %18 = call fastcc noundef i32 @_ZN6hermes2vmL16raisePlaceholderERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERKNS0_11TwineChar16E(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nonnull %16, ptr noundef nonnull align 8 dereferenceable(48) %7)
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #29
   br label %bb.am
 
 bb.aj:                                            ; preds = %bb.ah
@@ -689,7 +702,7 @@ bb.al:                                            ; preds = %bb.aj
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.ak, %bb.al, %bb.ai
-  %.sroa.090.0 = phi i32 [ %12, %bb.ai ], [ %i.gz, %bb.ak ], [ %i.hc, %bb.al ]
+  %.sroa.090.0 = phi i32 [ %18, %bb.ai ], [ %i.gz, %bb.ak ], [ %i.hc, %bb.al ]
   %.sroa.9.0 = phi i64 [ undef, %bb.ai ], [ %i.ha, %bb.ak ], [ %i.hd, %bb.al ]
   %i.he = load i64, ptr %i.fy, align 8, !tbaa !1009
   %i.hf = add i64 %i.he, -1
@@ -700,8 +713,8 @@ bb.am:                                            ; preds = %bb.ak, %bb.al, %bb.
 bb.an:                                            ; preds = %_ZN6hermes2vm15HandleRootOwner10makeHandleINS0_6DomainEEENS0_6HandleIT_EEONS0_12PseudoHandleIS5_EE.exit, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit71, %bb.am
   %.sroa.090.1 = phi i32 [ %.sroa.090.0, %bb.am ], [ %i.ex, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit ], [ %i.fs, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit71 ], [ 0, %_ZN6hermes2vm15HandleRootOwner10makeHandleINS0_6DomainEEENS0_6HandleIT_EEONS0_12PseudoHandleIS5_EE.exit ]
   %.sroa.9.1 = phi i64 [ %.sroa.9.0, %bb.am ], [ %i.ey, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit ], [ %i.ft, %_ZNK6hermes2vm6Domain18getCJSModuleOffsetERNS0_7RuntimeEj.exit71 ], [ undef, %_ZN6hermes2vm15HandleRootOwner10makeHandleINS0_6DomainEEENS0_6HandleIT_EEONS0_12PseudoHandleIS5_EE.exit ]
-  call void @_ZN6hermes2vm7GCScopeD1Ev(ptr noundef nonnull align 8 dereferenceable(212) %10) #29
-  call void @llvm.lifetime.end.p0(ptr nonnull %10) #29
+  call void @_ZN6hermes2vm7GCScopeD1Ev(ptr noundef nonnull align 8 dereferenceable(212) %11) #29
+  call void @llvm.lifetime.end.p0(ptr nonnull %11) #29
   br label %bb.ao
 
 bb.ao:                                            ; preds = %_ZN6hermes2vm7Runtime24assertBuiltinsUnmodifiedEv.exit, %bb.an, %_ZN6hermes2vm11TwineChar16C2EPKc.exit

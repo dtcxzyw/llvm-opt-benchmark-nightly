@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/graphviz/original/strmatch?download=true
-inline.NumInlined: 30
-inline.NumDeleted: 16
+inline.NumInlined: 38
+inline.NumDeleted: 17
 loop-unroll.NumRuntimeUnrolled: 1
 loop-unroll.NumUnrolled: 1
 begin_hunk_0
@@ -27,8 +27,8 @@ target triple = "x86_64-pc-linux-gnu"
 define i32 @strgrpmatch(ptr noundef %0, ptr noundef %1, ptr nofree noundef writeonly captures(address_is_null) %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #0 {
 bb.a:
   %5 = alloca %struct.Match_t, align 8            ; 21 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
-  %i.a = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #8 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
+  %i.a = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #7 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %i.a ; 10 uses
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 352
   store ptr %i.b, ptr %i.c, align 8, !tbaa !12
@@ -245,7 +245,7 @@ bb.n:                                             ; preds = %.epil.preheader
 
 .loopexit:                                        ; preds = %bb.e, %.lr.ph, %.loopexit.loopexit.epilog-lcssa, %.loopexit.loopexit.unr-lcssa, %.lr.ph.preheader, %.split.us, %bb.b, %bb.h, %bb.g, %bb.d
   %.038 = phi i32 [ %spec.select, %bb.h ], [ 1, %bb.g ], [ 0, %bb.d ], [ 0, %.split.us ], [ 0, %.lr.ph.preheader ], [ %spec.select, %.loopexit.loopexit.epilog-lcssa ], [ 0, %bb.b ], [ 0, %.lr.ph ], [ %spec.select, %.loopexit.loopexit.unr-lcssa ], [ 0, %bb.e ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   ret i32 %.038
 }
 
@@ -402,8 +402,8 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define range(i32 0, 2) i32 @strmatch(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.Match_t, align 8            ; 10 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
-  %i.a = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
+  %i.a = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #7
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %i.a ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 352
   store ptr %i.b, ptr %i.c, align 8, !tbaa !12
@@ -436,7 +436,7 @@ bb.b:                                             ; preds = %bb.a
 strgrpmatch.exit:                                 ; preds = %bb.a, %bb.b
   %.038.i.in = phi i1 [ %not.or.cond, %bb.a ], [ %i.n, %bb.b ]
   %.038.i = zext i1 %.038.i.in to i32
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
   ret i32 %.038.i
 }
 
@@ -839,7 +839,7 @@ bb.cf:                                            ; preds = %bb.ce, %bb.ce, %bb.
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
   %.5292542.lcssa = phi ptr [ %i.ew, %.lr.ph.preheader ], [ %i.ff, %.lr.ph ] ; 2 uses
-  %.sroa.15.0541.lcssa = phi i64 [ 0, %.lr.ph.preheader ], [ %i.fb, %.lr.ph ] ; 10 uses
+  %.sroa.15.0541.lcssa = phi i64 [ 0, %.lr.ph.preheader ], [ %i.fb, %.lr.ph ] ; 4 uses
   %i.fg = sext i8 %i.ev to i32
   %i.fh = getelementptr inbounds nuw i8, ptr %.5292542.lcssa, i64 2 ; 18 uses
   %.not366 = icmp eq i32 %.0307, 0
@@ -850,54 +850,66 @@ bb.cg:                                            ; preds = %.lr.ph._crit_edge
   br i1 %i.fi, label %bb.ch, label %bb.cv
 
 bb.ch:                                            ; preds = %bb.cg
-  %i.fj = tail call i64 @llvm.umin.i64(i64 %.sroa.15.0541.lcssa, i64 5) ; 4 uses
-  %i.fk = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str, i64 noundef %i.fj) #8
+  %i.fj = tail call i64 @llvm.umin.i64(i64 %.sroa.15.0541.lcssa, i64 5) ; 11 uses
+  %i.fk = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str, i64 noundef %i.fj) #7
   %.not.i.i.i = icmp eq i32 %i.fk, 0
-  %i.fl = icmp eq i64 %.sroa.15.0541.lcssa, 5     ; 4 uses
+  %i.fl = icmp eq i64 %.sroa.15.0541.lcssa, 5     ; 11 uses
   %spec.select.i.i = and i1 %i.fl, %.not.i.i.i
   br i1 %spec.select.i.i, label %gv_isspace.exit.thread446.backedge, label %bb.ci
 
 bb.ci:                                            ; preds = %bb.ch
-  %i.fm = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.1, i64 noundef %i.fj) #8
+  %i.fm = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.1, i64 noundef %i.fj) #7
   %.not.i.i.i418 = icmp eq i32 %i.fm, 0
   %spec.select.i.i419 = and i1 %i.fl, %.not.i.i.i418
   br i1 %spec.select.i.i419, label %gv_isspace.exit.thread446.backedge, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
-  %i.fn = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.2, i64 noundef %i.fj) #8
+  %i.fn = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.2, i64 noundef %i.fj) #7
   %.not.i.i.i421 = icmp eq i32 %i.fn, 0
   %spec.select.i.i422 = and i1 %i.fl, %.not.i.i.i421
   br i1 %spec.select.i.i422, label %gv_isspace.exit.thread446.backedge, label %bb.ck
 
 bb.ck:                                            ; preds = %bb.cj
-  %i.fo = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.3, i64 noundef %i.fj) #8
+  %i.fo = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.3, i64 noundef %i.fj) #7
   %.not.i.i.i424 = icmp eq i32 %i.fo, 0
   %spec.select.i.i425 = and i1 %i.fl, %.not.i.i.i424
   br i1 %spec.select.i.i425, label %gv_isspace.exit.thread446.backedge, label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck
-  %6 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.4)
-  br i1 %6, label %gv_isspace.exit.thread446.backedge, label %bb.cm
+  %6 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.4, i64 noundef %i.fj) #7
+  %.not.i.i.i427 = icmp eq i32 %6, 0
+  %spec.select.i.i428 = and i1 %i.fl, %.not.i.i.i427
+  br i1 %spec.select.i.i428, label %gv_isspace.exit.thread446.backedge, label %bb.cm
 
 bb.cm:                                            ; preds = %bb.cl
-  %7 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.5)
-  br i1 %7, label %gv_isspace.exit.thread446.backedge, label %bb.cn
+  %7 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.5, i64 noundef %i.fj) #7
+  %.not.i.i.i430 = icmp eq i32 %7, 0
+  %spec.select.i.i431 = and i1 %i.fl, %.not.i.i.i430
+  br i1 %spec.select.i.i431, label %gv_isspace.exit.thread446.backedge, label %bb.cn
 
 bb.cn:                                            ; preds = %bb.cm
-  %8 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.6)
-  br i1 %8, label %gv_isspace.exit.thread446.backedge, label %bb.co
+  %8 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.6, i64 noundef %i.fj) #7
+  %.not.i.i.i433 = icmp eq i32 %8, 0
+  %spec.select.i.i434 = and i1 %i.fl, %.not.i.i.i433
+  br i1 %spec.select.i.i434, label %gv_isspace.exit.thread446.backedge, label %bb.co
 
 bb.co:                                            ; preds = %bb.cn
-  %9 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.7)
-  br i1 %9, label %gv_isspace.exit.thread446.backedge, label %bb.cp
+  %9 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.7, i64 noundef %i.fj) #7
+  %.not.i.i.i436 = icmp eq i32 %9, 0
+  %spec.select.i.i437 = and i1 %i.fl, %.not.i.i.i436
+  br i1 %spec.select.i.i437, label %gv_isspace.exit.thread446.backedge, label %bb.cp
 
 bb.cp:                                            ; preds = %bb.co
-  %10 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.8)
-  br i1 %10, label %gv_isspace.exit.thread446.backedge, label %bb.cq
+  %10 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.8, i64 noundef %i.fj) #7
+  %.not.i.i.i439 = icmp eq i32 %10, 0
+  %spec.select.i.i440 = and i1 %i.fl, %.not.i.i.i439
+  br i1 %spec.select.i.i440, label %gv_isspace.exit.thread446.backedge, label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp
-  %11 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.9)
-  br i1 %11, label %bb.cr, label %bb.ct
+  %11 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.9, i64 noundef %i.fj) #7
+  %.not.i.i.i443 = icmp eq i32 %11, 0
+  %spec.select.i.i444 = and i1 %i.fl, %.not.i.i.i443
+  br i1 %spec.select.i.i444, label %bb.cr, label %bb.ct
 
 bb.cr:                                            ; preds = %bb.cq
   switch i32 %i.f, label %gv_isspace.exit.thread446.backedge [
@@ -913,12 +925,18 @@ bb.cs:                                            ; preds = %bb.cr, %bb.cr, %bb.
   br label %gv_isspace.exit.thread446.backedge
 
 bb.ct:                                            ; preds = %bb.cq
-  %12 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.10)
-  br i1 %12, label %gv_isspace.exit.thread446.backedge, label %bb.cu
+  %12 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.10, i64 noundef %i.fj) #7
+  %.not.i.i.i447 = icmp eq i32 %12, 0
+  %spec.select.i.i448 = and i1 %i.fl, %.not.i.i.i447
+  br i1 %spec.select.i.i448, label %gv_isspace.exit.thread446.backedge, label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct
-  %13 = tail call fastcc zeroext i1 @strview_str_eq(ptr nonnull %i.ew, i64 %.sroa.15.0541.lcssa, ptr noundef nonnull @.str.11)
-  %narrow = select i1 %13, i1 %.0.i429, i1 false
+  %13 = tail call i64 @llvm.umin.i64(i64 %.sroa.15.0541.lcssa, i64 6)
+  %14 = tail call i32 @strncmp(ptr noundef nonnull readonly %i.ew, ptr noundef nonnull readonly @.str.11, i64 noundef %13) #7
+  %.not.i.i.i450 = icmp eq i32 %14, 0
+  %15 = icmp eq i64 %.sroa.15.0541.lcssa, 6
+  %spec.select.i.i451 = and i1 %15, %.not.i.i.i450
+  %narrow = select i1 %spec.select.i.i451, i1 %.0.i429, i1 false
   %spec.select544 = zext i1 %narrow to i32
   br label %gv_isspace.exit.thread446.backedge
 
@@ -960,7 +978,7 @@ bb.cz:                                            ; preds = %bb.cy
   br i1 %i.gb, label %bb.da, label %bb.db
 
 bb.da:                                            ; preds = %bb.cz
-  %i.gc = tail call ptr @__ctype_tolower_loc() #9
+  %i.gc = tail call ptr @__ctype_tolower_loc() #8
   %i.gd = load ptr, ptr %i.gc, align 8, !tbaa !33 ; 2 uses
   %i.ge = sext i8 %i.ex to i64
   %i.gf = getelementptr inbounds [4 x i8], ptr %i.gd, i64 %i.ge
@@ -1124,45 +1142,33 @@ gobble.exit.thread:                               ; preds = %bb.dd, %bb.cc, %.lo
   ret i32 %.8
 }
 
-; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define internal fastcc zeroext i1 @strview_str_eq(ptr nofree readonly captures(none) %0, i64 %1, ptr nofree noundef readonly captures(none) %2) unnamed_addr #3 {
-  %strlen.i = tail call i64 @strlen(ptr nonnull dereferenceable(1) %2) ; 2 uses
-  %4 = tail call i64 @llvm.umin.i64(i64 %1, i64 %strlen.i)
-  %5 = tail call i32 @strncmp(ptr noundef readonly %0, ptr noundef nonnull readonly %2, i64 noundef %4) #8
-  %.not.i.i = icmp eq i32 %5, 0
-  %6 = icmp eq i64 %1, %strlen.i
-  %spec.select.i = and i1 %6, %.not.i.i
-  ret i1 %spec.select.i
-}
-
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
-declare ptr @__ctype_tolower_loc() local_unnamed_addr #4
+declare ptr @__ctype_tolower_loc() local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare i32 @strncmp(ptr noundef captures(none), ptr noundef captures(none), i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #5
+declare i64 @llvm.umin.i64(i64, i64) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #5
+declare i64 @llvm.usub.sat.i64(i64, i64) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.smin.i32(i32, i32) #5
+declare i32 @llvm.smin.i32(i32, i32) #4
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #6
+declare void @llvm.assume(i1 noundef) #5
 
 attributes #0 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { inlinehint mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #7 = { nounwind }
-attributes #8 = { nounwind willreturn memory(read) }
-attributes #9 = { nounwind willreturn memory(none) }
+attributes #3 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #6 = { nounwind }
+attributes #7 = { nounwind willreturn memory(read) }
+attributes #8 = { nounwind willreturn memory(none) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

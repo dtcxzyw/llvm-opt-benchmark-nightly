@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cmake/original/cmGeneratorTarget_Sources?download=true
-inline.NumInlined: 2078
-inline.NumDeleted: 1032
+inline.NumInlined: 2083
+inline.NumDeleted: 1033
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
 begin_hunk_0
@@ -145,8 +145,6 @@ $_ZN17cmGeneratorTarget13KindedSourcesD2Ev = comdat any
 
 $_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN17cmGeneratorTarget13KindedSourcesESt4lessIS5_ESaISt4pairIKS5_S7_EEEixERSB_ = comdat any
 
-$_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_ = comdat any
-
 $_ZN17cmGeneratorTarget13SourceAndKindD2Ev = comdat any
 
 $_ZNSt3setIP12cmSourceFileSt4lessIS1_ESaIS1_EED2Ev = comdat any
@@ -257,12 +255,7 @@ $_ZSt19piecewise_construct = comdat any
 @_ZN2cm15FileSetMetadata11CXX_MODULESE = external local_unnamed_addr global %"class.std::basic_string_view", align 8
 @.str.8 = private unnamed_addr constant [17 x i8] c"HEADER_FILE_ONLY\00", align 1
 @.str.9 = private unnamed_addr constant [16 x i8] c"EXTERNAL_OBJECT\00", align 1
-@.str.13 = private unnamed_addr constant [5 x i8] c"resx\00", align 1
-@.str.14 = private unnamed_addr constant [13 x i8] c"appxmanifest\00", align 1
-@.str.15 = private unnamed_addr constant [9 x i8] c"manifest\00", align 1
 @.str.16 = private unnamed_addr constant [22 x i8] c"VS_DEPLOYMENT_CONTENT\00", align 1
-@.str.17 = private unnamed_addr constant [4 x i8] c"pfx\00", align 1
-@.str.18 = private unnamed_addr constant [5 x i8] c"xaml\00", align 1
 @.str.19 = private unnamed_addr constant [17 x i8] c"OBJECT library \22\00", align 1
 @.str.20 = private unnamed_addr constant [13 x i8] c"\22 contains:\0A\00", align 1
 @.str.21 = private unnamed_addr constant [3 x i8] c"  \00", align 1
@@ -665,7 +658,7 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %7 = alloca %"class.std::set.785", align 8      ; 10 uses
   %i.d = alloca ptr, align 8                      ; 19 uses
-  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
+  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -1068,11 +1061,15 @@ bb.bb:                                            ; preds = %bb.ba
 
 bb.bc:                                            ; preds = %bb.av
   %i.fu = load i64, ptr %i.am, align 8, !tbaa !179
-  %19 = icmp eq i64 %i.fu, 3
-  br i1 %19, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit105, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread
+  switch i64 %i.fu, label %bb.bs [
+    i64 3, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit105
+    i64 4, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread
+    i64 12, label %bb.bj
+    i64 8, label %bb.bk
+  ]
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit105: ; preds = %bb.bc
-  %i.fv = load ptr, ptr %8, align 8, !tbaa !177   ; 4 uses
+  %i.fv = load ptr, ptr %8, align 8, !tbaa !177   ; 6 uses
   %i.fw = load i16, ptr %i.fv, align 1
   %i.fx = xor i16 %i.fw, 25956
   %i.fy = getelementptr i8, ptr %i.fv, i64 2
@@ -1108,7 +1105,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.gp = icmp ne i16 %i.go, 0
   %i.gq = zext i1 %i.gp to i32
   %i.gr = icmp eq i32 %i.gq, 0
-  br i1 %i.gr, label %bb.bg, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread
+  br i1 %i.gr, label %bb.bg, label %bb.bq
 
 bb.bg:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107
   %i.gs = invoke noundef i32 @_ZNK17cmGeneratorTarget7GetTypeEv(ptr noundef nonnull align 8 dereferenceable(3187) %0)
@@ -1122,17 +1119,35 @@ bb.bi:                                            ; preds = %bb.bh
   invoke void @_ZNSt6vectorIP12cmSourceFileSaIS1_EE9push_backERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %5, ptr noundef nonnull align 8 dereferenceable(8) %i.d)
           to label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit unwind label %bb.z
 
-_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread: ; preds = %bb.bc, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107
-  %20 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.13)
-  br i1 %20, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bj
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread: ; preds = %bb.bc
+  %19 = load ptr, ptr %8, align 8, !tbaa !177     ; 2 uses
+  %20 = load i32, ptr %19, align 1
+  %21 = icmp ne i32 %20, 2020828530
+  %22 = zext i1 %21 to i32
+  %23 = icmp eq i32 %22, 0
+  br i1 %23, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.br
 
-bb.bj:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread
-  %21 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.14)
-  br i1 %21, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bk
+bb.bj:                                            ; preds = %bb.bc
+  %24 = load ptr, ptr %8, align 8, !tbaa !177     ; 2 uses
+  %25 = load i64, ptr %24, align 1
+  %26 = xor i64 %25, 7597116744220569697
+  %27 = getelementptr i8, ptr %24, i64 8
+  %28 = load i32, ptr %27, align 1
+  %29 = zext i32 %28 to i64
+  %30 = xor i64 %29, 1953719654
+  %31 = or i64 %26, %30
+  %32 = icmp ne i64 %31, 0
+  %33 = zext i1 %32 to i32
+  %34 = icmp eq i32 %33, 0
+  br i1 %34, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bs
 
-bb.bk:                                            ; preds = %bb.bj
-  %22 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.15)
-  br i1 %22, label %bb.bl, label %bb.bq
+bb.bk:                                            ; preds = %bb.bc
+  %35 = load ptr, ptr %8, align 8, !tbaa !177
+  %36 = load i64, ptr %35, align 1
+  %37 = icmp ne i64 %36, 8391162021251277165
+  %38 = zext i1 %37 to i32
+  %39 = icmp eq i32 %38, 0
+  br i1 %39, label %bb.bl, label %bb.bs
 
 bb.bl:                                            ; preds = %bb.bk
   %i.gu = load ptr, ptr %i.d, align 8, !tbaa !257
@@ -1186,15 +1201,27 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit113: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #22
   br label %bb.cn
 
-bb.bq:                                            ; preds = %bb.bk
-  %23 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.17)
-  br i1 %23, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.br
+bb.bq:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107
+  %40 = load i16, ptr %i.fv, align 1
+  %41 = xor i16 %40, 26224
+  %42 = getelementptr i8, ptr %i.fv, i64 2
+  %43 = load i8, ptr %42, align 1
+  %44 = zext i8 %43 to i16
+  %45 = xor i16 %44, 120
+  %46 = or i16 %41, %45
+  %47 = icmp ne i16 %46, 0
+  %48 = zext i1 %47 to i32
+  %49 = icmp eq i32 %48, 0
+  br i1 %49, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bs
 
-bb.br:                                            ; preds = %bb.bq
-  %24 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.18)
-  br i1 %24, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bs
+bb.br:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit107.thread
+  %50 = load i32, ptr %19, align 1
+  %51 = icmp ne i32 %50, 1819107704
+  %52 = zext i1 %51 to i32
+  %53 = icmp eq i32 %52, 0
+  br i1 %53, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit, label %bb.bs
 
-bb.bs:                                            ; preds = %bb.br
+bb.bs:                                            ; preds = %bb.bq, %bb.bc, %bb.bj, %bb.bk, %bb.br
   %i.hg = load ptr, ptr %i.d, align 8, !tbaa !257
   %i.hh = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN12cmSourceFile15ResolveFullPathEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_(ptr noundef nonnull align 8 dereferenceable(376) %i.hg, ptr noundef null, ptr noundef null)
           to label %bb.bt unwind label %bb.z
@@ -1595,29 +1622,6 @@ declare noundef nonnull align 8 dereferenceable(32) ptr @_ZN12cmSourceFile15Reso
 declare noundef zeroext i1 @_ZNK12cmSourceFile17GetPropertyAsBoolERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(376), ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #0
 
 declare noundef nonnull align 8 dereferenceable(32) ptr @_ZN12cmSourceFile22GetOrDetermineLanguageB5cxx11Ev(ptr noundef nonnull align 8 dereferenceable(376)) local_unnamed_addr #0
-
-; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr dso_local noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #6 comdat {
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !179      ; 3 uses
-  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #22
-  %6 = icmp eq i64 %4, %5
-  br i1 %6, label %7, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-7:                                                ; preds = %2
-  %8 = icmp eq i64 %4, 0
-  br i1 %8, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = load ptr, ptr %0, align 8, !tbaa !177
-  %bcmp = tail call i32 @bcmp(ptr %10, ptr nonnull %1, i64 %4)
-  %11 = icmp eq i32 %bcmp, 0
-  br label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit:       ; preds = %9, %7, %2
-  %12 = phi i1 [ false, %2 ], [ %11, %9 ], [ true, %7 ]
-  ret i1 %12
-}
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
 define linkonce_odr dso_local void @_ZN17cmGeneratorTarget13SourceAndKindD2Ev(ptr noundef nonnull align 8 dead_on_return(28) dereferenceable(28) %0) unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 {

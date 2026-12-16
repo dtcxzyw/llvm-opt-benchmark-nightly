@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/LLLexer?download=true
-inline.NumInlined: 1627
-inline.NumDeleted: 191
+inline.NumInlined: 1632
+inline.NumDeleted: 192
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumUnrolled: 3
 begin_hunk_0_@_ZN4llvm7LLLexer13LexIdentifierEv:bb.a
@@ -204,7 +204,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit3251:            ; preds = %_ZNK4llvm9StringRef
 
 bb.ed:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3251
   %i.axv = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %6 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.axv, ptr noundef nonnull @.str.542) ; 0 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %7 = load i64, ptr %6, align 8, !tbaa !48
+  %8 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.axv, i64 noundef 0, i64 noundef %7, ptr noundef nonnull @.str.542, i64 noundef 5) #15 ; 0 uses
   br label %bb.fq
 
 _ZN4llvmeqENS_9StringRefES0_.exit3251.thread:     ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit3247.thread, %_ZN4llvmeqENS_9StringRefES0_.exit3251
@@ -217,7 +219,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit3255:            ; preds = %_ZN4llvmeqENS_9Stri
 
 bb.ee:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3255
   %i.axx = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %7 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.axx, ptr noundef nonnull @.str.11) ; 0 uses
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %10 = load i64, ptr %9, align 8, !tbaa !48
+  %11 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.axx, i64 noundef 0, i64 noundef %10, ptr noundef nonnull @.str.11, i64 noundef 7) #15 ; 0 uses
   br label %bb.fq
 
 _ZN4llvmeqENS_9StringRefES0_.exit3255.thread:     ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3251.thread, %_ZN4llvmeqENS_9StringRefES0_.exit3255
@@ -230,7 +234,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit3259:            ; preds = %_ZN4llvmeqENS_9Stri
 
 bb.ef:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3259
   %i.axz = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %8 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.axz, ptr noundef nonnull @.str.545) ; 0 uses
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %13 = load i64, ptr %12, align 8, !tbaa !48
+  %14 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.axz, i64 noundef 0, i64 noundef %13, ptr noundef nonnull @.str.545, i64 noundef 6) #15 ; 0 uses
   br label %bb.fq
 
 _ZN4llvmeqENS_9StringRefES0_.exit3259.thread:     ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3255.thread, %_ZN4llvmeqENS_9StringRefES0_.exit3259
@@ -243,7 +249,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit3263:            ; preds = %_ZN4llvmeqENS_9Stri
 
 bb.eg:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3263
   %i.ayb = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %9 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.ayb, ptr noundef nonnull @.str.461) ; 0 uses
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %16 = load i64, ptr %15, align 8, !tbaa !48
+  %17 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.ayb, i64 noundef 0, i64 noundef %16, ptr noundef nonnull @.str.461, i64 noundef 5) #15 ; 0 uses
   br label %bb.fq
 
 _ZN4llvmeqENS_9StringRefES0_.exit3263.thread:     ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3259.thread, %_ZN4llvmeqENS_9StringRefES0_.exit3263
@@ -256,7 +264,9 @@ _ZN4llvmeqENS_9StringRefES0_.exit3267:            ; preds = %_ZN4llvmeqENS_9Stri
 
 bb.eh:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3267
   %i.ayd = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %10 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.ayd, ptr noundef nonnull @.str.548) ; 0 uses
+  %18 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %19 = load i64, ptr %18, align 8, !tbaa !48
+  %20 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.ayd, i64 noundef 0, i64 noundef %19, ptr noundef nonnull @.str.548, i64 noundef 13) #15 ; 0 uses
   br label %bb.fq
 
 _ZN4llvmeqENS_9StringRefES0_.exit3267.thread:     ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit3263.thread, %_ZN4llvmeqENS_9StringRefES0_.exit3267
@@ -658,9 +668,6 @@ declare noundef ptr @_ZN4llvm4Type13getMetadataTyERNS_11LLVMContextE(ptr noundef
 declare noundef ptr @_ZN4llvm4Type12getX86_AMXTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8)) local_unnamed_addr #2
 
 declare noundef ptr @_ZN4llvm4Type10getTokenTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8)) local_unnamed_addr #2
-
-; Function Attrs: mustprogress nounwind uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: mustprogress nofree nounwind willreturn memory(read)
 declare i32 @isxdigit(i32 noundef) local_unnamed_addr #6

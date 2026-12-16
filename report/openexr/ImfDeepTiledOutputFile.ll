@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openexr/original/ImfDeepTiledOutputFile?download=true
-inline.NumInlined: 1001
+inline.NumInlined: 1002
 inline.NumDeleted: 476
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumRuntimeUnrolled: 3
@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %_ZNSt6vectorImSaImE
   %i.ov = call i32 @llvm.eh.typeid.for.p0(ptr nonnull @_ZTISt9exception) #24
   %i.ow = icmp eq i32 %.877, %i.ov
   %i.ox = call ptr @__cxa_begin_catch(ptr %.8) #24 ; 2 uses
-  %i.oy = load ptr, ptr %i.p, align 8, !tbaa !170 ; 2 uses
+  %i.oy = load ptr, ptr %i.p, align 8, !tbaa !170 ; 3 uses
   %i.oz = getelementptr inbounds nuw i8, ptr %i.oy, i64 104
   %i.pa = load i8, ptr %i.oz, align 8, !tbaa !178, !range !153, !noundef !154
   %i.pb = trunc nuw i8 %i.pa to i1                ; 2 uses
@@ -235,7 +235,9 @@ bb.au:                                            ; preds = %bb.aq
 
 bb.av:                                            ; preds = %bb.au
   %i.pl = getelementptr inbounds nuw i8, ptr %i.oy, i64 112
-  %6 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.pl, ptr noundef nonnull @.str.50)
+  %6 = getelementptr inbounds nuw i8, ptr %i.oy, i64 120
+  %7 = load i64, ptr %6, align 8, !tbaa !151
+  %8 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.pl, i64 noundef 0, i64 noundef %7, ptr noundef nonnull @.str.50, i64 noundef 22)
           to label %bb.aw unwind label %bb.ax     ; 0 uses
 
 bb.aw:                                            ; preds = %bb.av
@@ -292,6 +294,8 @@ declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_st
 declare void @_ZSt20__throw_length_errorPKc(ptr noundef) local_unnamed_addr #18
 
 declare void @_ZN7Imf_3_414convertInPlaceERPcRPKcNS_9PixelTypeEm(ptr noundef nonnull align 8 dereferenceable(8), ptr noundef nonnull align 8 dereferenceable(8), i32 noundef, i64 noundef) local_unnamed_addr #4
+
+declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #4
 
 declare void @_ZN13IlmThread_3_49Semaphore4waitEv(ptr noundef nonnull align 8 dereferenceable(40)) local_unnamed_addr #4
 

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/grpc/original/possible_match_test?download=true
-inline.NumInlined: 346
+inline.NumInlined: 347
 inline.NumDeleted: 110
 begin_hunk_0_@_ZN3re219PossibleMatchTester12HandleRegexpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE:bb.a
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i29: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28
@@ -202,17 +202,40 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.ex
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23
   invoke void @_ZN3re215RegexpGenerator8GenerateEv(ptr noundef nonnull align 8 dereferenceable(72) %0)
-          to label %bb.h unwind label %bb.x
+          to label %7 unwind label %bb.x
 
-bb.h:                                             ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit26
+7:                                                ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit26
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
-  invoke void @_ZN10LogMessageC2EPKci(ptr noundef nonnull align 8 dereferenceable(384) %6, ptr noundef nonnull @.str.3, i32 noundef 243)
-          to label %bb.i unwind label %bb.y
+  store i8 0, ptr %6, align 8, !tbaa !28
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 8 uses
+  invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %8)
+          to label %.noexc27 unwind label %bb.y
 
-bb.i:                                             ; preds = %bb.h
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
+.noexc27:                                         ; preds = %7
+  %9 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %8, ptr noundef nonnull @.str.3, i64 noundef 76)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i unwind label %bb.h ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i: ; preds = %.noexc27
+  %10 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %8, ptr noundef nonnull @.str.49, i64 noundef 1)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i unwind label %bb.h ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i
+  %11 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %8, i32 noundef 243)
+          to label %12 unwind label %bb.h
+
+12:                                               ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i
+  %13 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %11, ptr noundef nonnull @.str.50, i64 noundef 2)
+          to label %bb.i unwind label %bb.h       ; 0 uses
+
+bb.h:                                             ; preds = %12, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i, %.noexc27
+  %14 = landingpad { ptr, i32 }
+          cleanup
+  call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(ptr noundef nonnull align 8 dereferenceable(112) %8) #23
+  br label %bb.aa
+
+bb.i:                                             ; preds = %12
   %i.am = load i32, ptr %i.g, align 8, !tbaa !62
-  %i.an = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %7, i32 noundef %i.am)
+  %i.an = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %8, i32 noundef %i.am)
           to label %bb.j unwind label %bb.z       ; 2 uses
 
 bb.j:                                             ; preds = %bb.i
@@ -239,11 +262,11 @@ bb.l:                                             ; preds = %_ZStlsISt11char_tra
 
 bb.m:                                             ; preds = %bb.l, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit29
   %i.au = load ptr, ptr @_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE, align 8 ; 2 uses
-  store ptr %i.au, ptr %7, align 8, !tbaa !30
+  store ptr %i.au, ptr %8, align 8, !tbaa !30
   %i.av = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE, i64 24), align 8
   %i.aw = getelementptr i8, ptr %i.au, i64 -24
   %i.ax = load i64, ptr %i.aw, align 8
-  %i.ay = getelementptr inbounds i8, ptr %7, i64 %i.ax
+  %i.ay = getelementptr inbounds i8, ptr %8, i64 %i.ax
   store ptr %i.av, ptr %i.ay, align 8, !tbaa !30
   %i.az = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE, i64 16), ptr %i.az, align 8, !tbaa !30
@@ -477,7 +500,7 @@ bb.x:                                             ; preds = %_ZNSt6vectorINSt7__
           cleanup
   br label %bb.ab
 
-bb.y:                                             ; preds = %bb.h
+bb.y:                                             ; preds = %7
   %i.dx = landingpad { ptr, i32 }
           cleanup
   br label %bb.aa
@@ -488,8 +511,8 @@ bb.z:                                             ; preds = %bb.k, %bb.j, %_ZStl
   call void @_ZN10LogMessageD2Ev(ptr noundef nonnull align 8 dead_on_return(384) dereferenceable(384) %6) #23
   br label %bb.aa
 
-bb.aa:                                            ; preds = %bb.z, %bb.y
-  %.pn11 = phi { ptr, i32 } [ %i.dy, %bb.z ], [ %i.dx, %bb.y ]
+bb.aa:                                            ; preds = %bb.y, %bb.h, %bb.z
+  %.pn11 = phi { ptr, i32 } [ %i.dy, %bb.z ], [ %i.dx, %bb.y ], [ %14, %bb.h ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #23
   br label %bb.ab
 

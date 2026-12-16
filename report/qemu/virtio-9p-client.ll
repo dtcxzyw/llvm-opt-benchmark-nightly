@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/qemu/original/virtio-9p-client?download=true
-inline.NumInlined: 220
+inline.NumInlined: 222
 inline.NumDeleted: 14
 begin_hunk_0_@v9fs_tversion:bb.a
   %.not49 = icmp eq ptr %i.k, null
@@ -202,13 +202,15 @@ declare void @g_assertion_message(ptr noundef, ptr noundef, i32 noundef, ptr nou
 define dso_local noundef ptr @v9fs_tattach(ptr nofree noundef readonly byval(%struct.TAttachOpt) align 8 captures(none) %0) local_unnamed_addr #1 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
+  %1 = alloca i16, align 2                        ; 4 uses
+  %2 = alloca i16, align 2                        ; 4 uses
   %i.b = alloca i32, align 4                      ; 4 uses
   %i.c = alloca i32, align 4                      ; 4 uses
-  %1 = alloca %struct.P9Hdr, align 4              ; 6 uses
+  %3 = alloca %struct.P9Hdr, align 4              ; 6 uses
   %i.d = alloca i32, align 4                      ; 5 uses
-  %2 = alloca %struct.TVersionOpt, align 8        ; 3 uses
+  %4 = alloca %struct.TVersionOpt, align 8        ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
-  %i.e = load ptr, ptr %0, align 8                ; 3 uses
+  %i.e = load ptr, ptr %0, align 8                ; 6 uses
   %.not = icmp eq ptr %i.e, null
   br i1 %.not, label %bb.b, label %bb.c, !prof !10
 
@@ -238,10 +240,10 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.n, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
-  store ptr %i.e, ptr %2, align 8
-  %i.p = tail call ptr @v9fs_tversion(ptr noundef nonnull byval(%struct.TVersionOpt) align 8 %2) ; 0 uses
+  store ptr %i.e, ptr %4, align 8
+  %i.p = tail call ptr @v9fs_tversion(ptr noundef nonnull byval(%struct.TVersionOpt) align 8 %4) ; 0 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -258,31 +260,31 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.t = phi i32 [ %i.s, %bb.h ], [ %i.r, %bb.g ]
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.v = load i16, ptr %i.u, align 8              ; 2 uses
-  %i.w = tail call noalias dereferenceable_or_null(72) ptr @g_malloc0(i64 noundef 72) #16 ; 20 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #14
-  %i.x = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %i.w = tail call noalias dereferenceable_or_null(72) ptr @g_malloc0(i64 noundef 72) #16 ; 17 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
+  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i8 104, ptr %i.x, align 4
-  %i.y = getelementptr inbounds nuw i8, ptr %1, i64 5
+  %i.y = getelementptr inbounds nuw i8, ptr %3, i64 5
   store i16 %i.v, ptr %i.y, align 1
-  store i32 23, ptr %1, align 4
-  %i.z = load ptr, ptr @global_qtest, align 8     ; 4 uses
+  store i32 23, ptr %3, align 4
+  %i.z = load ptr, ptr @global_qtest, align 8     ; 13 uses
   store ptr %i.z, ptr %i.w, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.w, i64 8 ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   store ptr %i.e, ptr %i.aa, align 8
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 32 ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 32
   store i32 23, ptr %i.ab, align 8
   %i.ac = load ptr, ptr @alloc, align 8
-  %i.ad = tail call i64 @guest_alloc(ptr noundef %i.ac, i64 noundef 23) #14 ; 4 uses
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.w, i64 24 ; 4 uses
+  %i.ad = tail call i64 @guest_alloc(ptr noundef %i.ac, i64 noundef 23) #14 ; 8 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.w, i64 24 ; 3 uses
   store i64 %i.ad, ptr %i.ae, align 8
-  %i.af = getelementptr inbounds nuw i8, ptr %i.w, i64 48 ; 4 uses
-  %i.ag = load i64, ptr %i.af, align 8            ; 4 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %i.w, i64 48 ; 2 uses
+  %i.ag = load i64, ptr %i.af, align 8            ; 6 uses
   %i.ah = add i64 %i.ag, %i.ad
-  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %i.ah, ptr noundef nonnull %1, i64 noundef 7) #14
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %i.ah, ptr noundef nonnull %3, i64 noundef 7) #14
   %i.ai = add i64 %i.ag, 7
   %i.aj = getelementptr inbounds nuw i8, ptr %i.w, i64 16
   store i16 %i.v, ptr %i.aj, align 8
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.al = load i32, ptr %i.ak, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
@@ -296,41 +298,47 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.ao = add i64 %i.ad, %i.an
   call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %i.ao, ptr noundef nonnull %i.b, i64 noundef 4) #14
   %i.ap = add i64 %i.ag, 15
-  store i64 %i.ap, ptr %i.af, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #14
-  call void @v9fs_string_write(ptr noundef nonnull %i.w, ptr noundef nonnull @.str.23)
-  call void @v9fs_string_write(ptr noundef nonnull %i.w, ptr noundef nonnull @.str.23)
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
+  store i16 0, ptr %2, align 2
+  %5 = add i64 %i.ad, %i.ap
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %5, ptr noundef nonnull %2, i64 noundef 2) #14
+  %6 = add i64 %i.ag, 17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  %7 = add i64 %i.ad, %6                          ; 2 uses
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %7, ptr noundef nonnull @.str.23, i64 noundef 0) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #14
+  store i16 0, ptr %1, align 2
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %7, ptr noundef nonnull %1, i64 noundef 2) #14
+  %8 = add i64 %i.ag, 19
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #14
+  %i.aq = add i64 %i.ad, %8                       ; 2 uses
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %i.aq, ptr noundef nonnull @.str.23, i64 noundef 0) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   store i32 %i.t, ptr %i.a, align 4
-  %3 = load ptr, ptr %i.w, align 8                ; 5 uses
-  %4 = load i64, ptr %i.ae, align 8               ; 2 uses
-  %5 = load i64, ptr %i.af, align 8
-  %i.aq = add i64 %5, %4
-  call void @qtest_memwrite(ptr noundef %3, i64 noundef %i.aq, ptr noundef nonnull %i.a, i64 noundef 4) #14
+  call void @qtest_memwrite(ptr noundef %i.z, i64 noundef %i.aq, ptr noundef nonnull %i.a, i64 noundef 4) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  %6 = load ptr, ptr %i.aa, align 8               ; 3 uses
   %i.ar = load ptr, ptr @alloc, align 8
   %i.as = call i64 @guest_alloc(ptr noundef %i.ar, i64 noundef 32768) #14 ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %i.w, i64 40 ; 5 uses
   store i64 %i.as, ptr %i.at, align 8
-  %i.au = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 4 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 4 uses
   %i.av = load ptr, ptr %i.au, align 8
-  %7 = load i32, ptr %i.ab, align 8
-  %i.aw = call i32 @qvirtqueue_add(ptr noundef %3, ptr noundef %i.av, i64 noundef %4, i32 noundef %7, i1 noundef zeroext false, i1 noundef zeroext true) #14 ; 3 uses
+  %i.aw = call i32 @qvirtqueue_add(ptr noundef %i.z, ptr noundef %i.av, i64 noundef %i.ad, i32 noundef 23, i1 noundef zeroext false, i1 noundef zeroext true) #14 ; 3 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.w, i64 64
   store i32 %i.aw, ptr %i.ax, align 8
   %i.ay = load ptr, ptr %i.au, align 8
-  %i.az = call i32 @qvirtqueue_add(ptr noundef %3, ptr noundef %i.ay, i64 noundef %i.as, i32 noundef 32768, i1 noundef zeroext true, i1 noundef zeroext false) #14 ; 0 uses
-  %i.ba = load ptr, ptr %6, align 8
+  %i.az = call i32 @qvirtqueue_add(ptr noundef %i.z, ptr noundef %i.ay, i64 noundef %i.as, i32 noundef 32768, i1 noundef zeroext true, i1 noundef zeroext false) #14 ; 0 uses
+  %i.ba = load ptr, ptr %i.e, align 8
   %i.bb = load ptr, ptr %i.au, align 8
-  call void @qvirtqueue_kick(ptr noundef %3, ptr noundef %i.ba, ptr noundef %i.bb, i32 noundef %i.aw) #14
+  call void @qvirtqueue_kick(ptr noundef %i.z, ptr noundef %i.ba, ptr noundef %i.bb, i32 noundef %i.aw) #14
   store i64 0, ptr %i.af, align 8
   br i1 %i.n, label %bb.o, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.bc = load ptr, ptr %6, align 8
+  %i.bc = load ptr, ptr %i.e, align 8
   %i.bd = load ptr, ptr %i.au, align 8
-  call void @qvirtio_wait_used_elem(ptr noundef %3, ptr noundef %i.bc, ptr noundef %i.bd, i32 noundef %i.aw, ptr noundef null, i64 noundef 10000000) #14
+  call void @qvirtio_wait_used_elem(ptr noundef %i.z, ptr noundef %i.bc, ptr noundef %i.bd, i32 noundef %i.aw, ptr noundef null, i64 noundef 10000000) #14
   br i1 %i.h, label %bb.k, label %bb.m
 
 bb.k:                                             ; preds = %bb.j

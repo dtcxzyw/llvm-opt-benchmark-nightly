@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/gtest-death-test?download=true
-inline.NumInlined: 756
+inline.NumInlined: 758
 inline.NumDeleted: 300
 begin_hunk_0_@_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_M_realloc_insertIJRKS5_EEEvN9__gnu_cxx17__normal_iteratorIPS5_S7_EEDpOT_:bb.a
   %i.w = icmp slt i64 %i.u, 0
@@ -202,17 +202,15 @@ bb.a:
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
-  %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
-  %14 = alloca %"class.std::allocator", align 1   ; 2 uses
+  %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
-  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
+  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
-  %22 = alloca %"class.std::allocator", align 1   ; 2 uses
-  %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   br label %bb.b
 
@@ -270,13 +268,18 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #33
-  call void @llvm.lifetime.start.p0(ptr nonnull %14) #33
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %13, ptr noundef nonnull @.str.89, ptr noundef nonnull align 1 dereferenceable(1) %14)
+  %22 = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 2 uses
+  store ptr %22, ptr %13, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %22, ptr noundef nonnull align 1 dereferenceable(7) @.str.89, i64 7, i1 false)
+  %23 = getelementptr inbounds nuw i8, ptr %13, i64 8
+  store i64 7, ptr %23, align 8
+  %24 = getelementptr inbounds nuw i8, ptr %13, i64 23
+  store i8 0, ptr %24, align 1
   call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %12, ptr noundef nonnull align 8 dereferenceable(32) %13, ptr noundef %i.k)
   call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %11, ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull @.str.90)
-  call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
-  call void @_ZN7testing8internal23GetLastErrnoDescriptionB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %15)
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %10, ptr noundef nonnull align 8 dereferenceable(32) %11, ptr noundef nonnull align 8 dereferenceable(32) %15)
+  call void @llvm.lifetime.start.p0(ptr nonnull %14) #33
+  call void @_ZN7testing8internal23GetLastErrnoDescriptionB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %14)
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %10, ptr noundef nonnull align 8 dereferenceable(32) %11, ptr noundef nonnull align 8 dereferenceable(32) %14)
   call fastcc void @_ZN7testing8internalL14DeathTestAbortERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32) %10) #37
   unreachable
 
@@ -284,24 +287,29 @@ bb.f:                                             ; preds = %bb.d
   %i.m = load ptr, ptr %0, align 8                ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8
   %i.o = tail call i32 @execv(ptr noundef %i.n, ptr noundef nonnull %i.m) #33 ; 0 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #33
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #33
-  call void @llvm.lifetime.start.p0(ptr nonnull %21) #33
-  call void @llvm.lifetime.start.p0(ptr nonnull %22) #33
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %21, ptr noundef nonnull @.str.91, ptr noundef nonnull align 1 dereferenceable(1) %22)
+  %25 = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 2 uses
+  store ptr %25, ptr %20, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %25, ptr noundef nonnull align 1 dereferenceable(6) @.str.91, i64 6, i1 false)
+  %26 = getelementptr inbounds nuw i8, ptr %20, i64 8
+  store i64 6, ptr %26, align 8
+  %27 = getelementptr inbounds nuw i8, ptr %20, i64 22
+  store i8 0, ptr %27, align 2
   %i.p = load ptr, ptr %0, align 8
   %i.q = load ptr, ptr %i.p, align 8
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %20, ptr noundef nonnull align 8 dereferenceable(32) %21, ptr noundef %i.q)
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %19, ptr noundef nonnull align 8 dereferenceable(32) %20, ptr noundef nonnull @.str.92)
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %18, ptr noundef nonnull align 8 dereferenceable(32) %19, ptr noundef %i.k)
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %17, ptr noundef nonnull align 8 dereferenceable(32) %18, ptr noundef nonnull @.str.93)
-  call void @llvm.lifetime.start.p0(ptr nonnull %23) #33
-  call void @_ZN7testing8internal23GetLastErrnoDescriptionB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %23)
-  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %16, ptr noundef nonnull align 8 dereferenceable(32) %17, ptr noundef nonnull align 8 dereferenceable(32) %23)
-  call fastcc void @_ZN7testing8internalL14DeathTestAbortERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32) %16) #37
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %19, ptr noundef nonnull align 8 dereferenceable(32) %20, ptr noundef %i.q)
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %18, ptr noundef nonnull align 8 dereferenceable(32) %19, ptr noundef nonnull @.str.92)
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %17, ptr noundef nonnull align 8 dereferenceable(32) %18, ptr noundef %i.k)
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %16, ptr noundef nonnull align 8 dereferenceable(32) %17, ptr noundef nonnull @.str.93)
+  call void @llvm.lifetime.start.p0(ptr nonnull %21) #33
+  call void @_ZN7testing8internal23GetLastErrnoDescriptionB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %21)
+  call void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %15, ptr noundef nonnull align 8 dereferenceable(32) %16, ptr noundef nonnull align 8 dereferenceable(32) %21)
+  call fastcc void @_ZN7testing8internalL14DeathTestAbortERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32) %15) #37
   unreachable
 }
 

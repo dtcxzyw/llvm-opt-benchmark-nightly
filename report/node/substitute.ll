@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/substitute?download=true
-inline.NumInlined: 156
+inline.NumInlined: 157
 inline.NumDeleted: 79
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
@@ -51,8 +51,7 @@ bb.a:
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 5 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 4 uses
   %9 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 5 uses
-  %11 = alloca %"class.std::allocator", align 1   ; 3 uses
+  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %.not88 = icmp eq i64 %1, 0
   br i1 %.not88, label %._crit_edge.thread, label %.lr.ph
 
@@ -148,11 +147,15 @@ bb.l:                                             ; preds = %bb.k
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.4, ptr noundef nonnull align 1 dereferenceable(1) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #12
-  call void @llvm.lifetime.start.p0(ptr nonnull %11) #12
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %10, ptr noundef nonnull @.str.5, ptr noundef nonnull align 1 dereferenceable(1) %11)
-  %12 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull align 8 dereferenceable(32) %10) ; 0 uses
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
+  store ptr %11, ptr %10, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %11, ptr noundef nonnull align 1 dereferenceable(15) @.str.5, i64 15, i1 false)
+  %12 = getelementptr inbounds nuw i8, ptr %10, i64 8
+  store i64 15, ptr %12, align 8
+  %13 = getelementptr inbounds nuw i8, ptr %10, i64 31
+  store i8 0, ptr %13, align 1
+  %14 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull align 8 dereferenceable(32) %10) ; 0 uses
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %10) #12
-  call void @llvm.lifetime.end.p0(ptr nonnull %11) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #12
   %i.y = load atomic ptr, ptr @_ZN4absl16raw_log_internal21internal_log_functionB5cxx11E acquire, align 8
   call void %i.y(i32 noundef 3, ptr noundef nonnull @.str, i32 noundef 91, ptr noundef nonnull align 8 dereferenceable(32) %8) #12, !inline_history !23

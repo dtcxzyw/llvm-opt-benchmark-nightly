@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/luanti/original/clientlauncher?download=true
-inline.NumInlined: 1515
+inline.NumInlined: 1516
 inline.NumDeleted: 695
 loop-unroll.NumRuntimeUnrolled: 1
 loop-unroll.NumUnrolled: 1
@@ -204,7 +204,7 @@ bb.cq:                                            ; preds = %bb.cp
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #27
   %i.mp = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 6 uses
   store ptr %i.mp, ptr %23, align 8, !tbaa !122
-  %i.mq = getelementptr inbounds nuw i8, ptr %23, i64 8 ; 2 uses
+  %i.mq = getelementptr inbounds nuw i8, ptr %23, i64 8 ; 3 uses
   store i64 0, ptr %i.mq, align 8, !tbaa !124
   store i8 0, ptr %i.mp, align 8, !tbaa !61
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #27
@@ -607,7 +607,8 @@ bb.ej:                                            ; preds = %bb.ei, %bb.eh, %bb.
 bb.ek:                                            ; preds = %bb.ej
   %.25 = extractvalue { ptr, i32 } %.pn130, 0
   %i.wu = call ptr @__cxa_begin_catch(ptr %.25) #27
-  %37 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %23, ptr noundef nonnull @.str.12)
+  %37 = load i64, ptr %i.mq, align 8, !tbaa !124
+  %38 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %23, i64 noundef 0, i64 noundef %37, ptr noundef nonnull @.str.12, i64 noundef 16)
           to label %bb.el unwind label %bb.fb     ; 0 uses
 
 bb.el:                                            ; preds = %bb.ek
@@ -737,7 +738,7 @@ bb.fa:                                            ; preds = %bb.ez
   invoke void @_Z8the_gamePViP12InputHandlerP15RenderingEngineRK13GameStartDataRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER11ChatBackendPb(ptr noundef nonnull %i.mr, ptr noundef %i.yj, ptr noundef %i.yk, ptr noundef nonnull align 8 dereferenceable(616) %1, ptr noundef nonnull align 8 dereferenceable(32) %23, ptr noundef nonnull align 8 dereferenceable(360) %22, ptr noundef nonnull %i.j)
           to label %bb.et unwind label %bb.ei
 
-bb.fb:                                            ; preds = %bb.es, %bb.er, %_ZTW11errorstream.exit358, %bb.ek
+bb.fb:                                            ; preds = %bb.es, %bb.er, %bb.ek, %_ZTW11errorstream.exit358
   %i.yl = landingpad { ptr, i32 }
           cleanup
   br label %bb.fe

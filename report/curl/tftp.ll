@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/curl/original/tftp?download=true
-inline.NumInlined: 30
+inline.NumInlined: 33
 inline.NumDeleted: 13
 begin_hunk_0_@tftp_multi_statemach:bb.a
   br i1 %.not70.i.i, label %bb.au, label %bb.at
@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
 ; Function Attrs: nounwind uwtable
 define internal fastcc i32 @tftp_state_machine(ptr noundef nonnull %0, i32 noundef %1) unnamed_addr #1 {
 bb.a:
-  %i.a = alloca i64, align 8                      ; 15 uses
+  %i.a = alloca i64, align 8                      ; 12 uses
   %i.b = alloca ptr, align 8                      ; 6 uses
   %i.c = alloca [64 x i8], align 16               ; 11 uses
   %i.d = alloca [256 x i8], align 16              ; 3 uses
@@ -317,7 +317,7 @@ bb.n:                                             ; preds = %bb.l
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 2
   %i.ar = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.aq, i64 noundef %i.al, ptr noundef nonnull @.str.10, ptr noundef nonnull %i.af, i32 noundef 0, ptr noundef nonnull %spec.select.i, i32 noundef 0) #11
   %i.as = add nsw i32 %i.ar, 2
-  %i.at = sext i32 %i.as to i64                   ; 2 uses
+  %i.at = sext i32 %i.as to i64                   ; 5 uses
   store i64 %i.at, ptr %i.a, align 8, !tbaa !102
   %i.au = load ptr, ptr @Curl_cfree, align 8, !tbaa !82
   %i.av = load ptr, ptr %i.b, align 8, !tbaa !101
@@ -347,21 +347,29 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   %i.be = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.c, i64 noundef 64, ptr noundef nonnull @.str.11, i64 noundef %i.bd) #11 ; 0 uses
   %.val101.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val102.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %2 = call fastcc i32 @tftp_option_add(ptr %.val101.i, i32 %.val102.i, ptr noundef %i.a, i64 noundef %i.at, ptr noundef nonnull @.str.12)
-  %3 = icmp eq i32 %2, 0
-  br i1 %3, label %bb.r, label %.thread.i
+  %2 = getelementptr inbounds nuw i8, ptr %.val101.i, i64 %i.at
+  %3 = zext i32 %.val102.i to i64                 ; 2 uses
+  %.not.i.i = icmp ult i64 %i.at, %3
+  br i1 %.not.i.i, label %4, label %.thread.i
 
-.thread.i:                                        ; preds = %bb.q
+4:                                                ; preds = %bb.q
+  %5 = sub nuw nsw i64 %3, %i.at                  ; 2 uses
+  %6 = icmp samesign ult i64 %5, 6
+  br i1 %6, label %.thread.i, label %bb.r
+
+.thread.i:                                        ; preds = %4, %bb.q
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 340
   %i.bg = load i32, ptr %i.bf, align 4, !tbaa !89
   %i.bh = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.c, i64 noundef 64, ptr noundef nonnull @.str.13, i32 noundef %i.bg) #11 ; 0 uses
   br label %.thread124.i
 
-bb.r:                                             ; preds = %bb.q
-  %4 = load i64, ptr %i.a, align 8, !tbaa !102
+bb.r:                                             ; preds = %4
+  call void @curlx_strcopy(ptr noundef %2, i64 noundef %5, ptr noundef nonnull @.str.12, i64 noundef 5) #11
+  %7 = add nuw nsw i64 %i.at, 6                   ; 2 uses
+  store i64 %7, ptr %i.a, align 8, !tbaa !102
   %.val99.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val100.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %i.bi = call fastcc i32 @tftp_option_add(ptr %.val99.i, i32 %.val100.i, ptr noundef %i.a, i64 noundef %4, ptr noundef nonnull %i.c)
+  %i.bi = call fastcc i32 @tftp_option_add(ptr %.val99.i, i32 %.val100.i, ptr noundef %i.a, i64 noundef %7, ptr noundef nonnull %i.c)
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 340
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !89
   %i.bl = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.c, i64 noundef 64, ptr noundef nonnull @.str.13, i32 noundef %i.bk) #11 ; 0 uses
@@ -369,24 +377,32 @@ bb.r:                                             ; preds = %bb.q
   br i1 %i.bm, label %bb.s, label %.thread124.i
 
 bb.s:                                             ; preds = %bb.r
-  %i.bn = load i64, ptr %i.a, align 8, !tbaa !102
+  %i.bn = load i64, ptr %i.a, align 8, !tbaa !102 ; 4 uses
   %.val97.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val98.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %5 = call fastcc i32 @tftp_option_add(ptr %.val97.i, i32 %.val98.i, ptr noundef %i.a, i64 noundef %i.bn, ptr noundef nonnull @.str.14)
-  %6 = icmp eq i32 %5, 0
-  br i1 %6, label %bb.t, label %.thread124.i
+  %8 = getelementptr inbounds nuw i8, ptr %.val97.i, i64 %i.bn
+  %9 = zext i32 %.val98.i to i64                  ; 2 uses
+  %.not.i103.i = icmp ult i64 %i.bn, %9
+  br i1 %.not.i103.i, label %10, label %.thread124.i
 
-.thread124.i:                                     ; preds = %bb.s, %bb.r, %.thread.i
+10:                                               ; preds = %bb.s
+  %11 = sub nuw nsw i64 %9, %i.bn                 ; 2 uses
+  %12 = icmp samesign ult i64 %11, 8
+  br i1 %12, label %.thread124.i, label %bb.t
+
+.thread124.i:                                     ; preds = %10, %bb.s, %bb.r, %.thread.i
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 304
   %i.bp = load i32, ptr %i.bo, align 8, !tbaa !93
   %i.bq = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.c, i64 noundef 64, ptr noundef nonnull @.str.15, i32 noundef %i.bp) #11 ; 0 uses
   br label %.thread130.i
 
-bb.t:                                             ; preds = %bb.s
-  %7 = load i64, ptr %i.a, align 8, !tbaa !102
+bb.t:                                             ; preds = %10
+  call void @curlx_strcopy(ptr noundef %8, i64 noundef %11, ptr noundef nonnull @.str.14, i64 noundef 7) #11
+  %13 = add nuw nsw i64 %i.bn, 8                  ; 2 uses
+  store i64 %13, ptr %i.a, align 8, !tbaa !102
   %.val95.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val96.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %i.br = call fastcc i32 @tftp_option_add(ptr %.val95.i, i32 %.val96.i, ptr noundef %i.a, i64 noundef %7, ptr noundef nonnull %i.c)
+  %i.br = call fastcc i32 @tftp_option_add(ptr %.val95.i, i32 %.val96.i, ptr noundef %i.a, i64 noundef %13, ptr noundef nonnull %i.c)
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 304
   %i.bt = load i32, ptr %i.bs, align 8, !tbaa !93
   %i.bu = call i32 (ptr, i64, ptr, ...) @curl_msnprintf(ptr noundef nonnull %i.c, i64 noundef 64, ptr noundef nonnull @.str.15, i32 noundef %i.bt) #11 ; 0 uses
@@ -394,22 +410,30 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.bv, label %bb.u, label %.thread130.i
 
 bb.u:                                             ; preds = %bb.t
-  %i.bw = load i64, ptr %i.a, align 8, !tbaa !102
+  %i.bw = load i64, ptr %i.a, align 8, !tbaa !102 ; 4 uses
   %.val93.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val94.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %8 = call fastcc i32 @tftp_option_add(ptr %.val93.i, i32 %.val94.i, ptr noundef %i.a, i64 noundef %i.bw, ptr noundef nonnull @.str.16)
-  %9 = icmp eq i32 %8, 0
-  br i1 %9, label %bb.v, label %.thread130.i
+  %14 = getelementptr inbounds nuw i8, ptr %.val93.i, i64 %i.bw
+  %15 = zext i32 %.val94.i to i64                 ; 2 uses
+  %.not.i106.i = icmp ult i64 %i.bw, %15
+  br i1 %.not.i106.i, label %16, label %.thread130.i
 
-bb.v:                                             ; preds = %bb.u
-  %10 = load i64, ptr %i.a, align 8, !tbaa !102
+16:                                               ; preds = %bb.u
+  %17 = sub nuw nsw i64 %15, %i.bw                ; 2 uses
+  %18 = icmp samesign ult i64 %17, 8
+  br i1 %18, label %.thread130.i, label %bb.v
+
+bb.v:                                             ; preds = %16
+  call void @curlx_strcopy(ptr noundef %14, i64 noundef %17, ptr noundef nonnull @.str.16, i64 noundef 7) #11
+  %19 = add nuw nsw i64 %i.bw, 8                  ; 2 uses
+  store i64 %19, ptr %i.a, align 8, !tbaa !102
   %.val.i = load ptr, ptr %i.t, align 8, !tbaa !84
   %.val92.i = load i32, ptr %i.aj, align 8, !tbaa !88
-  %i.bx = call fastcc i32 @tftp_option_add(ptr %.val.i, i32 %.val92.i, ptr noundef %i.a, i64 noundef %10, ptr noundef nonnull %i.c)
+  %i.bx = call fastcc i32 @tftp_option_add(ptr %.val.i, i32 %.val92.i, ptr noundef %i.a, i64 noundef %19, ptr noundef nonnull %i.c)
   %.not88.i = icmp eq i32 %i.bx, 0
   br i1 %.not88.i, label %.critedge.i, label %.thread130.i
 
-.thread130.i:                                     ; preds = %bb.v, %bb.u, %bb.t, %.thread124.i
+.thread130.i:                                     ; preds = %bb.v, %16, %bb.u, %bb.t, %.thread124.i
   call void (ptr, ptr, ...) @Curl_failf(ptr noundef nonnull %i.f, ptr noundef nonnull @.str.17) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #11
   br label %tftp_send_first.exit

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ruby/original/gc?download=true
-inline.NumInlined: 2136
+inline.NumInlined: 2137
 inline.NumDeleted: 500
 loop-unroll.NumCompletelyUnrolled: 43
 loop-unroll.NumRuntimeUnrolled: 6
@@ -205,7 +205,7 @@ begin_hunk_0
 @.str.370 = private unnamed_addr constant [57 x i8] c"%+li\0B is the id of an unshareable object on multi-ractor\00", align 1, !guid !401
 @object_id_hash_type = internal constant %struct.st_hash_type { ptr @object_id_cmp, ptr @object_id_hash }, align 8, !guid !402
 @id2ref_tbl_type = internal constant %struct.rb_data_type_struct { ptr @.str.376, %struct.anon.17 { ptr @id2ref_tbl_mark, ptr @id2ref_tbl_free, ptr @id2ref_tbl_memsize, ptr null, [1 x ptr] zeroinitializer }, ptr null, ptr null, i64 33 }, align 8, !guid !403
-@object_id_to_ref.rbimpl_id = internal global i64 0, align 8, !guid !404
+@object_id_to_ref.rbimpl_id = internal unnamed_addr global i64 0, align 8, !guid !404
 @.str.371 = private unnamed_addr constant [3 x i8] c">=\00", align 1, !guid !405
 @object_id_to_ref.rbimpl_id.372 = internal global i64 0, align 8, !guid !406
 @.str.373 = private unnamed_addr constant [5 x i8] c"to_s\00", align 1, !guid !407
@@ -608,7 +608,7 @@ bb.aa:                                            ; preds = %rb_gc_impl_garbage_
 
 rb_gc_vm_unlock.exit.i.i:                         ; preds = %bb.aa, %rb_gc_impl_garbage_object_p.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  br i1 %.011.i.i.i, label %object_id_to_ref.exit.i, label %bb.ac
+  br i1 %.011.i.i.i, label %object_id_to_ref.exit.i, label %2
 
 .critedge.i.i:                                    ; preds = %bb.u
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -623,10 +623,21 @@ bb.ab:                                            ; preds = %.critedge.i.i
 
 rb_gc_vm_unlock.exit25.i.i:                       ; preds = %bb.ab, %.critedge.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  br label %bb.ac
+  br label %2
 
-bb.ac:                                            ; preds = %rb_gc_vm_unlock.exit25.i.i, %rb_gc_vm_unlock.exit.i.i
-  %2 = call fastcc i64 @rbimpl_intern_const(ptr noundef @object_id_to_ref.rbimpl_id, ptr noundef @.str.371) #72
+2:                                                ; preds = %rb_gc_vm_unlock.exit25.i.i, %rb_gc_vm_unlock.exit.i.i
+  %.pr.i.i.i = load i64, ptr @object_id_to_ref.rbimpl_id, align 8, !tbaa !571 ; 2 uses
+  %.not4.i.i.i = icmp eq i64 %.pr.i.i.i, 0
+  br i1 %.not4.i.i.i, label %.lr.ph.i.i.i, label %bb.ac
+
+.lr.ph.i.i.i:                                     ; preds = %2, %.lr.ph.i.i.i
+  %3 = call i64 @rb_intern2(ptr noundef nonnull @.str.371, i64 noundef 2) #46 ; 3 uses
+  store i64 %3, ptr @object_id_to_ref.rbimpl_id, align 8, !tbaa !571
+  %.not.i27.i.i = icmp eq i64 %3, 0
+  br i1 %.not.i27.i.i, label %.lr.ph.i.i.i, label %bb.ac, !llvm.loop !1
+
+bb.ac:                                            ; preds = %.lr.ph.i.i.i, %2
+  %.lcssa.i.i.i = phi i64 [ %.pr.i.i.i, %2 ], [ %3, %.lr.ph.i.i.i ]
   %i.ea = load i64, ptr @object_id_counter, align 8, !tbaa !571 ; 2 uses
   %i.eb = shl i64 %i.ea, 3                        ; 2 uses
   %i.ec = icmp ult i64 %i.eb, 4611686018427387904
@@ -643,7 +654,7 @@ bb.ae:                                            ; preds = %bb.ac
 
 rb_ull2num_inline.exit.i.i:                       ; preds = %bb.ae, %bb.ad
   %.0.i.i.i = phi i64 [ %i.ee, %bb.ad ], [ %i.ef, %bb.ae ]
-  %i.eg = call i64 (i64, i64, i32, ...) @rb_funcall(i64 noundef %i.f, i64 noundef %2, i32 noundef 1, i64 noundef %.0.i.i.i) #46
+  %i.eg = call i64 (i64, i64, i32, ...) @rb_funcall(i64 noundef %i.f, i64 noundef %.lcssa.i.i.i, i32 noundef 1, i64 noundef %.0.i.i.i) #46
   %.not16.i.i = icmp eq i64 %i.eg, 0
   %i.eh = load i64, ptr @rb_eRangeError, align 8, !tbaa !571 ; 2 uses
   br i1 %.not16.i.i, label %bb.ag, label %bb.af

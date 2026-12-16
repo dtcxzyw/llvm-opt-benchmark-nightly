@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/luau/original/Lexer?download=true
-inline.NumInlined: 468
+inline.NumInlined: 472
 inline.NumDeleted: 113
 loop-unroll.NumCompletelyUnrolled: 7
 loop-unroll.NumRuntimeUnrolled: 5
@@ -205,10 +205,6 @@ bb.a:
   %4 = alloca %"class.std::allocator", align 1    ; 3 uses
   %5 = alloca %"class.std::allocator", align 1    ; 3 uses
   %6 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %7 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %8 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %9 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %10 = alloca %"class.std::allocator", align 1   ; 3 uses
   %i.d = load i32, ptr %1, align 8, !tbaa !19     ; 5 uses
   switch i32 %i.d, label %bb.ay [
     i32 0, label %bb.b
@@ -524,34 +520,42 @@ bb.ai:                                            ; preds = %bb.a
   %i.cd = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !22 ; 2 uses
   %.not69 = icmp eq ptr %i.ce, null
-  br i1 %.not69, label %bb.aj, label %bb.ak
+  br i1 %.not69, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #20
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.88, ptr noundef nonnull align 1 dereferenceable(1) %6)
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %8 = load i32, ptr %7, align 4, !tbaa !21
+  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.87, i32 noundef %8, ptr noundef nonnull %i.ce)
   br label %.critedge
 
 bb.ak:                                            ; preds = %bb.ai
-  %i.cf = getelementptr inbounds nuw i8, ptr %1, i64 20
-  %11 = load i32, ptr %i.cf, align 4, !tbaa !21
-  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.87, i32 noundef %11, ptr noundef nonnull %i.ce)
+  %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %i.cf, ptr %0, align 8, !tbaa !26
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.cf, ptr noundef nonnull align 1 dereferenceable(6) @.str.88, i64 6, i1 false)
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 6, ptr %9, align 8, !tbaa !29
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 22
+  store i8 0, ptr %10, align 2, !tbaa !22
   br label %.critedge
 
 bb.al:                                            ; preds = %bb.a
   %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !22 ; 2 uses
   %.not68 = icmp eq ptr %i.ch, null
-  br i1 %.not68, label %bb.am, label %bb.an
+  br i1 %.not68, label %bb.an, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #20
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.90, ptr noundef nonnull align 1 dereferenceable(1) %7)
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #20
+  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.89, ptr noundef nonnull %i.ch)
   br label %.critedge
 
 bb.an:                                            ; preds = %bb.al
-  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.89, ptr noundef nonnull %i.ch)
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %11, ptr %0, align 8, !tbaa !26
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %11, ptr noundef nonnull align 1 dereferenceable(10) @.str.90, i64 10, i1 false)
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 10, ptr %12, align 8, !tbaa !29
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 26
+  store i8 0, ptr %13, align 2, !tbaa !22
   br label %.critedge
 
 bb.ao:                                            ; preds = %bb.a
@@ -568,16 +572,20 @@ bb.ap:                                            ; preds = %bb.a
   %i.cl = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.cm = load ptr, ptr %i.cl, align 8, !tbaa !22 ; 2 uses
   %.not67 = icmp eq ptr %i.cm, null
-  br i1 %.not67, label %bb.aq, label %bb.ar
+  br i1 %.not67, label %bb.ar, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  call void @llvm.lifetime.start.p0(ptr nonnull %8) #20
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.92, ptr noundef nonnull align 1 dereferenceable(1) %8)
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #20
+  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.89, ptr noundef nonnull %i.cm)
   br label %.critedge
 
 bb.ar:                                            ; preds = %bb.ap
-  tail call void (ptr, ptr, ...) @_ZN4Luau6formatB5cxx11EPKcz(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull @.str.89, ptr noundef nonnull %i.cm)
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %14, ptr %0, align 8, !tbaa !26
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %14, ptr noundef nonnull align 1 dereferenceable(9) @.str.92, i64 9, i1 false)
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 9, ptr %15, align 8, !tbaa !29
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 25
+  store i8 0, ptr %16, align 1, !tbaa !22
   br label %.critedge
 
 bb.as:                                            ; preds = %bb.a
@@ -664,9 +672,9 @@ bb.aw:                                            ; preds = %bb.au
   br label %.critedge
 
 bb.ax:                                            ; preds = %bb.at
-  call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.99, ptr noundef nonnull align 1 dereferenceable(1) %9)
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #20
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #20
+  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.99, ptr noundef nonnull align 1 dereferenceable(1) %6)
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   br label %.critedge
 
 bb.ay:                                            ; preds = %bb.a
@@ -691,12 +699,16 @@ bb.bb:                                            ; preds = %bb.ba
   br label %.critedge
 
 bb.bc:                                            ; preds = %bb.ba
-  call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.101, ptr noundef nonnull align 1 dereferenceable(1) %10)
-  call void @llvm.lifetime.end.p0(ptr nonnull %10) #20
+  %17 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %17, ptr %0, align 8, !tbaa !26
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %17, ptr noundef nonnull align 1 dereferenceable(9) @.str.101, i64 9, i1 false)
+  %18 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 9, ptr %18, align 8, !tbaa !29
+  %19 = getelementptr inbounds nuw i8, ptr %0, i64 25
+  store i8 0, ptr %19, align 1, !tbaa !22
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.av, %bb.ar, %bb.an, %bb.ak, %bb.ah, %bb.ae, %bb.ab, %bb.y, %bb.u, %bb.aq, %bb.am, %bb.aj, %bb.ag, %bb.ad, %bb.aa, %bb.x, %bb.v, %bb.bc, %bb.bb, %bb.az, %bb.ax, %bb.aw, %.noexc.i179, %.noexc.i175, %.noexc.i171, %bb.as, %bb.ao, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
+.critedge:                                        ; preds = %bb.av, %bb.aq, %bb.am, %bb.aj, %bb.ah, %bb.ae, %bb.ab, %bb.y, %bb.u, %bb.ar, %bb.an, %bb.ak, %bb.ag, %bb.ad, %bb.aa, %bb.x, %bb.v, %bb.bc, %bb.bb, %bb.az, %bb.ax, %bb.aw, %.noexc.i179, %.noexc.i175, %.noexc.i171, %bb.as, %bb.ao, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
   ret void
 }
 

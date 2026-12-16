@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/opencv/original/perf_filter2d?download=true
-inline.NumInlined: 3056
+inline.NumInlined: 3057
 inline.NumDeleted: 1277
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumUnrolled: 4
@@ -204,8 +204,7 @@ declare void @_ZN2cv3MatC2Eiii(ptr noundef nonnull align 8 dereferenceable(208),
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr hidden void @_ZN2cv16MatConstIteratorC2EPKNS_3MatE(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef %1) unnamed_addr #18 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
-  %3 = alloca %"class.std::allocator.5", align 1  ; 3 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   store ptr %1, ptr %0, align 8, !tbaa !246
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load i32, ptr %1, align 8, !tbaa !256    ; 3 uses
@@ -235,8 +234,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #29
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.80, ptr noundef nonnull align 1 dereferenceable(1) %3)
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
+  store ptr %3, ptr %2, align 8, !tbaa !76
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %3, ptr noundef nonnull align 1 dereferenceable(11) @.str.80, i64 11, i1 false)
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i64 11, ptr %4, align 8, !tbaa !82
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 27
+  store i8 0, ptr %5, align 1, !tbaa !81
   invoke void @_ZN2cv5errorENS_5Error4CodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcSB_i(i32 noundef -215, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @__func__._ZN2cv16MatConstIteratorC2EPKNS_3MatE, ptr noundef nonnull @.str.81, i32 noundef 2491) #33
           to label %bb.d unwind label %bb.e
 
@@ -247,18 +251,16 @@ bb.e:                                             ; preds = %bb.c
   %i.s = landingpad { ptr, i32 }
           cleanup
   %i.t = load ptr, ptr %2, align 8, !tbaa !80     ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %i.u = icmp eq ptr %i.t, %4
+  %i.u = icmp eq ptr %i.t, %3
   br i1 %i.u, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.e
-  %i.v = load i64, ptr %4, align 8, !tbaa !81
+  %i.v = load i64, ptr %3, align 8, !tbaa !81
   %i.w = add i64 %i.v, 1
   call void @_ZdlPvm(ptr noundef %i.t, i64 noundef %i.w) #32
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.e, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   resume { ptr, i32 } %i.s
 

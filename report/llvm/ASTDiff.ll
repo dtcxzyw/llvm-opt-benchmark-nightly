@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/ASTDiff?download=true
-inline.NumInlined: 18098
+inline.NumInlined: 18099
 inline.NumDeleted: 9323
 loop-unroll.NumCompletelyUnrolled: 6
 loop-unroll.NumRuntimeUnrolled: 4
@@ -205,7 +205,6 @@ bb.a:
   %7 = alloca %"class.llvm::StringRef", align 8   ; 5 uses
   %8 = alloca %"class.std::allocator.154", align 1 ; 3 uses
   %9 = alloca %"class.std::allocator.154", align 1 ; 3 uses
-  %10 = alloca %"class.std::allocator.154", align 1 ; 3 uses
   %i.d = load i16, ptr %2, align 8                ; 2 uses
   %i.e = and i16 %i.d, 511                        ; 2 uses
   %i.f = icmp eq i16 %i.e, 4
@@ -546,9 +545,11 @@ bb.am:                                            ; preds = %bb.q
   br label %bb.ao
 
 bb.an:                                            ; preds = %bb.q
-  call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.5, ptr noundef nonnull align 1 dereferenceable(1) %10)
-  call void @llvm.lifetime.end.p0(ptr nonnull %10) #25
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %10, ptr %0, align 8, !tbaa !523
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 0, ptr %11, align 8, !tbaa !524
+  store i8 0, ptr %10, align 8, !tbaa !476
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ag, %bb.u, %bb.p, %bb.h, %bb.an

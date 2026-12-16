@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/velox/original/QueryCtx?download=true
-inline.NumInlined: 1144
+inline.NumInlined: 1145
 inline.NumDeleted: 653
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
@@ -204,6 +204,7 @@ bb.c:                                             ; preds = %bb.b
 ; Function Attrs: mustprogress uwtable
 define noundef zeroext i1 @_ZN8facebook5velox4core8QueryCtx21checkUnderArbitrationEPN5folly10SemiFutureINS3_4UnitEEE(ptr noundef nonnull align 8 dereferenceable(376) %0, ptr nofree noundef captures(address_is_null) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !394 {
 bb.a:
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %.not = icmp eq ptr %1, null
   br i1 %.not, label %bb.b, label %bb.c, !prof !178
 
@@ -253,13 +254,56 @@ bb.i:                                             ; preds = %_ZNSt10lock_guardIS
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 240
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !235
   %.not.i = icmp eq ptr %i.n, %i.p
-  br i1 %.not.i, label %bb.k, label %bb.j
+  br i1 %.not.i, label %bb.k, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i
 
-bb.j:                                             ; preds = %bb.i
-  %2 = invoke noundef ptr @_ZSt12construct_atIN8facebook5velox12VeloxPromiseIN5folly4UnitEEEJRA26_KcEEDTgsnwcvPvLi0E_T_pispclsr3stdE7declvalIT0_EEEEPSA_DpOSB_(ptr noundef %i.n, ptr noundef nonnull align 1 dereferenceable(26) @.str.20)
-          to label %.noexc unwind label %bb.s     ; 0 uses
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i: ; preds = %bb.i
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
+  store ptr %3, ptr %2, align 8, !tbaa !195
+  %4 = invoke noalias noundef nonnull dereferenceable(26) ptr @_Znwm(i64 noundef 26) #27
+          to label %5 unwind label %bb.s          ; 3 uses
 
-.noexc:                                           ; preds = %bb.j
+5:                                                ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i
+  store ptr %4, ptr %2, align 8, !tbaa !196
+  store i64 25, ptr %3, align 8, !tbaa !176
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(25) %4, ptr noundef nonnull align 1 dereferenceable(25) @.str.20, i64 25, i1 false)
+  %6 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i64 25, ptr %6, align 8, !tbaa !197
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 25
+  store i8 0, ptr %7, align 1, !tbaa !176
+  invoke void @_ZN8facebook5velox12VeloxPromiseIN5folly4UnitEEC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(48) %i.n, ptr noundef nonnull align 8 dereferenceable(32) %2)
+          to label %8 unwind label %13
+
+8:                                                ; preds = %5
+  %9 = load ptr, ptr %2, align 8, !tbaa !196      ; 2 uses
+  %10 = icmp eq ptr %9, %3
+  br i1 %10, label %.noexc, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %8
+  %11 = load i64, ptr %3, align 8, !tbaa !176
+  %12 = add i64 %11, 1
+  call void @_ZdlPvm(ptr noundef %9, i64 noundef %12) #26
+  br label %.noexc
+
+13:                                               ; preds = %5
+  %14 = landingpad { ptr, i32 }
+          cleanup
+  %15 = load ptr, ptr %2, align 8, !tbaa !196     ; 2 uses
+  %16 = icmp eq ptr %15, %3
+  br i1 %16, label %bb.j, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i7.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i7.i: ; preds = %13
+  %17 = load i64, ptr %3, align 8, !tbaa !176
+  %18 = add i64 %17, 1
+  call void @_ZdlPvm(ptr noundef %15, i64 noundef %18) #26
+  br label %bb.j
+
+bb.j:                                             ; preds = %13, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i7.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #24
+  br label %.body
+
+.noexc:                                           ; preds = %8, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #24
   %i.q = load ptr, ptr %i.m, align 8, !tbaa !234
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 48 ; 2 uses
   store ptr %i.r, ptr %i.m, align 8, !tbaa !234
@@ -313,7 +357,7 @@ bb.o:                                             ; preds = %_ZN5folly7PromiseIN
   br i1 %.not.i.i.i11, label %_ZN5folly10SemiFutureINS_4UnitEEaSEOS2_.exit, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  tail call void @_ZN5folly7futures6detail8CoreBase9detachOneEv(ptr noundef nonnull align 16 dereferenceable(136) %i.aa) #24
+  call void @_ZN5folly7futures6detail8CoreBase9detachOneEv(ptr noundef nonnull align 16 dereferenceable(136) %i.aa) #24
   store ptr null, ptr %1, align 8, !tbaa !397
   br label %_ZN5folly10SemiFutureINS_4UnitEEaSEOS2_.exit
 
@@ -321,7 +365,7 @@ bb.q:                                             ; preds = %_ZN5folly7PromiseIN
   %i.ab = landingpad { ptr, i32 }
           catch ptr null
   %i.ac = extractvalue { ptr, i32 } %i.ab, 0
-  tail call void @__clang_call_terminate(ptr %i.ac) #25
+  call void @__clang_call_terminate(ptr %i.ac) #25
   unreachable
 
 _ZN5folly10SemiFutureINS_4UnitEEaSEOS2_.exit:     ; preds = %bb.o, %bb.p
@@ -333,18 +377,22 @@ bb.r:                                             ; preds = %_ZN5folly10SemiFutu
   %i.ad = landingpad { ptr, i32 }
           catch ptr null
   %i.ae = extractvalue { ptr, i32 } %i.ad, 0
-  tail call void @__clang_call_terminate(ptr %i.ae) #25
+  call void @__clang_call_terminate(ptr %i.ae) #25
   unreachable
 
-bb.s:                                             ; preds = %bb.g, %bb.j, %bb.k, %bb.n, %bb.l
+bb.s:                                             ; preds = %bb.g, %bb.k, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i, %bb.n, %bb.l
   %i.af = landingpad { ptr, i32 }
           cleanup
-  %3 = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #24 ; 0 uses
-  resume { ptr, i32 } %i.af
+  br label %.body
 
 _ZN5folly10SemiFutureINS_4UnitEED2Ev.exit:        ; preds = %_ZN5folly10SemiFutureINS_4UnitEEaSEOS2_.exit, %bb.f
-  %4 = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #24 ; 0 uses
+  %19 = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #24 ; 0 uses
   br label %bb.t
+
+.body:                                            ; preds = %bb.j, %bb.s
+  %.pn = phi { ptr, i32 } [ %i.af, %bb.s ], [ %14, %bb.j ]
+  %20 = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #24 ; 0 uses
+  resume { ptr, i32 } %.pn
 
 bb.t:                                             ; preds = %bb.c, %_ZN5folly10SemiFutureINS_4UnitEED2Ev.exit
   %.1 = phi i1 [ %i.g, %_ZN5folly10SemiFutureINS_4UnitEED2Ev.exit ], [ false, %bb.c ]

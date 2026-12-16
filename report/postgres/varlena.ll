@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/postgres/original/varlena?download=true
-inline.NumInlined: 556
+inline.NumInlined: 557
 inline.NumDeleted: 75
 loop-unroll.NumCompletelyUnrolled: 7
 loop-unroll.NumRuntimeUnrolled: 3
@@ -205,7 +205,8 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.cg, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v
-  %i.ch = tail call ptr @cstring_to_text(ptr noundef nonnull @.str.5)
+  %i.ch = tail call ptr @palloc(i64 noundef 4) #18 ; 2 uses
+  store i32 16, ptr %i.ch, align 4
   br label %.thread
 
 bb.x:                                             ; preds = %bb.v

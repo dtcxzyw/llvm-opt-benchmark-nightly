@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/flatbuffers/original/idl_gen_dart?download=true
-inline.NumInlined: 3175
+inline.NumInlined: 3176
 inline.NumDeleted: 503
 begin_hunk_0_@_ZN11flatbuffers4dart13DartGenerator16GenObjectBuilderERKNS_9StructDefERKSt6vectorISt4pairIiPNS_8FieldDefEESaIS9_EERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSJ_:bb.a
   br label %bb.de
@@ -202,7 +202,6 @@ define linkonce_odr dso_local void @_ZNK11flatbuffers4dart13DartGenerator15getDe
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::allocator", align 1    ; 3 uses
-  %4 = alloca %"class.std::allocator", align 1    ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !28   ; 3 uses
@@ -327,9 +326,13 @@ _ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_string
   br i1 %i.bm, label %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread42
 
 _ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i19, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit5.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit7.i, %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.189, ptr noundef nonnull align 1 dereferenceable(1) %3)
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %4, ptr %0, align 8, !tbaa !22
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %4, ptr noundef nonnull align 1 dereferenceable(15) @.str.189, i64 15, i1 false)
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 15, ptr %5, align 8, !tbaa !28
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 31
+  store i8 0, ptr %6, align 1, !tbaa !27
   br label %bb.n
 
 _ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread42: ; preds = %bb.d, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i19, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit5.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit7.i, %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
@@ -341,9 +344,9 @@ _ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_string
   br label %bb.f
 
 bb.e:                                             ; preds = %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread42
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.190, ptr noundef nonnull align 1 dereferenceable(1) %4)
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
+  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.190, ptr noundef nonnull align 1 dereferenceable(1) %3)
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
   br label %bb.n
 
 bb.f:                                             ; preds = %_ZN11flatbuffers34StringIsFlatbufferPositiveInfinityERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread42._crit_edge, %bb.c
