@@ -204,22 +204,18 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.h
   tail call void @llvm.experimental.noalias.scope.decl(metadata !288)
   %i.k = icmp samesign ugt i64 %2, 3
-  br i1 %i.k, label %.lr.ph.i.preheader, label %._crit_edge.i
-
-.lr.ph.i.preheader:                               ; preds = %bb.i
-  %3 = and i64 %2, -4
-  br label %.lr.ph.i
+  br i1 %i.k, label %.lr.ph.i, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.u, %bb.i
-  %.sroa.013.0.lcssa.i = phi i64 [ 0, %bb.i ], [ %3, %bb.u ] ; 3 uses
+  %.sroa.013.0.lcssa.i = phi i64 [ 0, %bb.i ], [ %i.as, %bb.u ] ; 3 uses
   %.sroa.0.0.lcssa.i = phi i32 [ 0, %bb.i ], [ %i.ar, %bb.u ] ; 3 uses
   %.lcssa.i = phi i64 [ %2, %bb.i ], [ %i.at, %bb.u ]
   %i.l = icmp samesign ugt i64 %.lcssa.i, 1
   br i1 %i.l, label %bb.k, label %bb.j
 
-.lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %bb.u
-  %.sroa.0.057.i = phi i32 [ %i.ar, %bb.u ], [ 0, %.lr.ph.i.preheader ] ; 2 uses
-  %.sroa.013.056.i = phi i64 [ %i.as, %bb.u ], [ 0, %.lr.ph.i.preheader ] ; 7 uses
+.lr.ph.i:                                         ; preds = %bb.i, %bb.u
+  %.sroa.0.057.i = phi i32 [ %i.ar, %bb.u ], [ 0, %bb.i ] ; 2 uses
+  %.sroa.013.056.i = phi i64 [ %i.as, %bb.u ], [ 0, %bb.i ] ; 7 uses
   %i.m = icmp samesign ult i64 %.sroa.013.056.i, %2
   br i1 %i.m, label %bb.o, label %bb.p
 
@@ -305,7 +301,7 @@ bb.u:                                             ; preds = %bb.s
   %i.ap = tail call noundef i32 @llvm.fshl.i32(i32 %.sroa.0.057.i, i32 %.sroa.0.057.i, i32 5)
   %i.aq = xor i32 %.sroa.027.0.insert.insert.i, %i.ap
   %i.ar = mul i32 %i.aq, -1640531527              ; 2 uses
-  %i.as = add nuw nsw i64 %.sroa.013.056.i, 4     ; 2 uses
+  %i.as = add nuw nsw i64 %.sroa.013.056.i, 4     ; 3 uses
   %i.at = sub nuw nsw i64 %2, %i.as               ; 2 uses
   %i.au = icmp ugt i64 %i.at, 3
   br i1 %i.au, label %.lr.ph.i, label %._crit_edge.i

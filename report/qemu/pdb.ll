@@ -55,19 +55,19 @@ bb.b:                                             ; preds = %.lr.ph
 
 bb.c:                                             ; preds = %bb.b
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 14
-  %i.x = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.w) #8
+  %i.x = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.w) #7
   %.not = icmp eq i32 %i.x, 0
   br i1 %.not, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.y = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   %i.z = load i16, ptr %i.y, align 4              ; 3 uses
-  %i.aa = zext i16 %i.z to i64                    ; 3 uses
+  %i.aa = zext i16 %i.z to i64                    ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 4160
-  %i.ac = load ptr, ptr %i.ab, align 8            ; 7 uses
+  %i.ac = load ptr, ptr %i.ab, align 8            ; 4 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 4168
   %i.ae = load i64, ptr %i.ad, align 8            ; 2 uses
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.ae ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %i.ac, i64 %i.ae
   %.not.i31 = icmp eq i64 %i.ae, 0
   br i1 %.not.i31, label %get_seg_by_num.exit, label %.lr.ph.preheader.i
 
@@ -75,74 +75,26 @@ bb.d:                                             ; preds = %bb.c
   %i.ag = mul nuw nsw i64 %i.aa, 40
   %i.ah = getelementptr i8, ptr %i.ac, i64 %i.ag
   %i.ai = icmp eq i16 %i.z, 1
-  br i1 %i.ai, label %.split.loop.exit.i, label %.lr.ph49
-
-.lr.ph49:                                         ; preds = %.lr.ph.preheader.i
-  %2 = add nsw i64 %i.aa, -1                      ; 3 uses
-  %min.iters.check = icmp ult i64 %2, 32
-  br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
-
-vector.ph:                                        ; preds = %.lr.ph49
-  %n.vec = and i64 %2, -16                        ; 4 uses
-  %3 = or disjoint i64 %n.vec, 1
-  %4 = mul nsw i64 %n.vec, 40
-  %5 = getelementptr i8, ptr %i.ac, i64 %4
-  %broadcast.splatinsert = insertelement <16 x ptr> poison, ptr %i.af, i64 0
-  %broadcast.splat = shufflevector <16 x ptr> %broadcast.splatinsert, <16 x ptr> poison, <16 x i32> zeroinitializer
-  br label %vector.body
-
-vector.body:                                      ; preds = %vector.body.interim, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 2 uses
-  %pointer.phi = phi ptr [ %i.ac, %vector.ph ], [ %ptr.ind, %vector.body.interim ] ; 2 uses
-  %vector.gep = getelementptr i8, ptr %pointer.phi, <16 x i64> <i64 0, i64 40, i64 80, i64 120, i64 160, i64 200, i64 240, i64 280, i64 320, i64 360, i64 400, i64 440, i64 480, i64 520, i64 560, i64 600>
-  %wide.gep = getelementptr inbounds nuw i8, <16 x ptr> %vector.gep, i64 40
-  %6 = icmp uge <16 x ptr> %wide.gep, %broadcast.splat
-  %7 = freeze <16 x i1> %6                        ; 2 uses
-  %8 = bitcast <16 x i1> %7 to i16
-  %.not51 = icmp eq i16 %8, 0
-  br i1 %.not51, label %vector.body.interim, label %vector.early.exit
-
-vector.body.interim:                              ; preds = %vector.body
-  %ptr.ind = getelementptr i8, ptr %pointer.phi, i64 640
-  %index.next = add nuw i64 %index, 16            ; 2 uses
-  %9 = icmp eq i64 %index.next, %n.vec
-  br i1 %9, label %middle.block, label %vector.body, !llvm.loop !8
-
-middle.block:                                     ; preds = %vector.body.interim
-  %cmp.n = icmp eq i64 %2, %n.vec
-  br i1 %cmp.n, label %.split.loop.exit.i, label %scalar.ph.preheader
-
-scalar.ph.preheader:                              ; preds = %.lr.ph49, %middle.block
-  %.ph = phi i64 [ 1, %.lr.ph49 ], [ %3, %middle.block ]
-  %.014.i48.ph = phi ptr [ %i.ac, %.lr.ph49 ], [ %5, %middle.block ]
-  br label %scalar.ph
-
-vector.early.exit:                                ; preds = %vector.body
-  %10 = tail call i64 @llvm.experimental.cttz.elts.i64.v16i1(<16 x i1> %7, i1 false)
-  %11 = add i64 %index, %10
-  %12 = mul i64 %11, 40
-  %13 = getelementptr i8, ptr %i.ac, i64 %12
-  %14 = getelementptr i8, ptr %13, i64 40
-  br label %get_seg_by_num.exit
+  br i1 %i.ai, label %.split.loop.exit.i, label %scalar.ph
 
 .lr.ph.i:                                         ; preds = %scalar.ph
   %i.aj = add i64 %i.al, 1                        ; 2 uses
   %i.ak = icmp eq i64 %i.aj, %i.aa
-  br i1 %i.ak, label %.split.loop.exit.i, label %scalar.ph, !llvm.loop !9
+  br i1 %i.ak, label %.split.loop.exit.i, label %scalar.ph, !llvm.loop !8
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %.lr.ph.i
-  %i.al = phi i64 [ %i.aj, %.lr.ph.i ], [ %.ph, %scalar.ph.preheader ]
-  %.014.i48 = phi ptr [ %i.am, %.lr.ph.i ], [ %.014.i48.ph, %scalar.ph.preheader ]
+scalar.ph:                                        ; preds = %.lr.ph.preheader.i, %.lr.ph.i
+  %i.al = phi i64 [ %i.aj, %.lr.ph.i ], [ 1, %.lr.ph.preheader.i ]
+  %.014.i48 = phi ptr [ %i.am, %.lr.ph.i ], [ %i.ac, %.lr.ph.preheader.i ]
   %i.am = getelementptr inbounds nuw i8, ptr %.014.i48, i64 40 ; 3 uses
   %i.an = icmp ult ptr %i.am, %i.af
-  br i1 %i.an, label %.lr.ph.i, label %get_seg_by_num.exit, !llvm.loop !10
+  br i1 %i.an, label %.lr.ph.i, label %get_seg_by_num.exit, !llvm.loop !8
 
-.split.loop.exit.i:                               ; preds = %.lr.ph.i, %middle.block, %.lr.ph.preheader.i
+.split.loop.exit.i:                               ; preds = %.lr.ph.i, %.lr.ph.preheader.i
   %i.ao = getelementptr i8, ptr %i.ah, i64 -32
   br label %get_seg_by_num.exit
 
-get_seg_by_num.exit:                              ; preds = %scalar.ph, %vector.early.exit, %bb.d, %.split.loop.exit.i
-  %.1.i = phi ptr [ %i.ao, %.split.loop.exit.i ], [ %i.ac, %bb.d ], [ %14, %vector.early.exit ], [ %i.am, %scalar.ph ] ; 2 uses
+get_seg_by_num.exit:                              ; preds = %scalar.ph, %bb.d, %.split.loop.exit.i
+  %.1.i = phi ptr [ %i.ao, %.split.loop.exit.i ], [ %i.ac, %bb.d ], [ %i.am, %scalar.ph ] ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %.1.i, i64 4
   %i.aq = load i32, ptr %i.ap, align 1            ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.o, i64 8
@@ -151,14 +103,14 @@ get_seg_by_num.exit:                              ; preds = %scalar.ph, %vector.
   %i.au = zext i32 %i.at to i64                   ; 2 uses
   %i.av = zext i16 %i.z to i32
   %i.aw = getelementptr inbounds i8, ptr %.1.i, i64 -8
-  %i.ax = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str, ptr noundef nonnull %1, i32 noundef %i.aq, i32 noundef %i.av, ptr noundef nonnull %i.aw, i32 noundef %i.as, i64 noundef %i.au) #9 ; 0 uses
+  %i.ax = tail call i32 (i32, ptr, ...) @__printf_chk(i32 noundef 1, ptr noundef nonnull @.str, ptr noundef nonnull %1, i32 noundef %i.aq, i32 noundef %i.av, ptr noundef nonnull %i.aw, i32 noundef %i.as, i64 noundef %i.au) #8 ; 0 uses
   br label %.loopexit
 
 bb.e:                                             ; preds = %bb.b, %bb.c
   %i.ay = add nuw nsw i64 %.02833, 2
   %i.az = add nuw nsw i64 %i.ay, %i.q             ; 2 uses
   %i.ba = icmp samesign ult i64 %i.az, %i.l
-  br i1 %i.ba, label %.lr.ph, label %.loopexit, !llvm.loop !11
+  br i1 %i.ba, label %.lr.ph, label %.loopexit, !llvm.loop !9
 
 .loopexit:                                        ; preds = %.lr.ph, %bb.e, %bb.a, %pdb_get_file_size.exit, %get_seg_by_num.exit
   %.0 = phi i64 [ %i.au, %get_seg_by_num.exit ], [ 0, %pdb_get_file_size.exit ], [ 0, %bb.a ], [ 0, %bb.e ], [ 0, %.lr.ph ]
@@ -190,9 +142,9 @@ bb.a:
 define dso_local noundef zeroext i1 @pdb_init_from_file(ptr noundef %0, ptr noundef initializes((0, 8)) %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store ptr null, ptr %i.a, align 8
-  %i.b = call ptr @g_mapped_file_new(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.a) #9 ; 2 uses
+  %i.b = call ptr @g_mapped_file_new(ptr noundef %0, i32 noundef 1, ptr noundef nonnull %i.a) #8 ; 2 uses
   store ptr %i.b, ptr %1, align 8
   %i.c = load ptr, ptr %i.a, align 8
   %.not = icmp eq ptr %i.c, null
@@ -200,17 +152,17 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr @stderr, align 8
-  %i.e = call i32 (ptr, i32, ptr, ...) @__fprintf_chk(ptr noundef %i.d, i32 noundef 1, ptr noundef nonnull @.str.1, ptr noundef %0) #9 ; 0 uses
+  %i.e = call i32 (ptr, i32, ptr, ...) @__fprintf_chk(ptr noundef %i.d, i32 noundef 1, ptr noundef nonnull @.str.1, ptr noundef %0) #8 ; 0 uses
   %i.f = load ptr, ptr %i.a, align 8
-  call void @g_error_free(ptr noundef %i.f) #9
+  call void @g_error_free(ptr noundef %i.f) #8
   br label %pdb_reader_init.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.g = call i64 @g_mapped_file_get_length(ptr noundef %i.b) #9
+  %i.g = call i64 @g_mapped_file_get_length(ptr noundef %i.b) #8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 %i.g, ptr %i.h, align 8
   %i.i = load ptr, ptr %1, align 8
-  %i.j = call ptr @g_mapped_file_get_contents(ptr noundef %i.i) #9 ; 10 uses
+  %i.j = call ptr @g_mapped_file_get_contents(ptr noundef %i.i) #8 ; 10 uses
   %i.k = load i128, ptr %i.j, align 1
   %i.l = xor i128 %i.k, 42759442096561097752935893770883524941
   %i.m = getelementptr i8, ptr %i.j, i64 16
@@ -231,7 +183,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 7 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4096) %i.w, i8 noundef 0, i64 noundef 4096, i1 noundef false) #9
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4096) %i.w, i8 noundef 0, i64 noundef 4096, i1 noundef false) #8
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
   store ptr %i.j, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.j, i64 52
@@ -256,7 +208,7 @@ bb.f:                                             ; preds = %bb.e
   %i.aj = udiv i32 %i.ai, %i.aa                   ; 5 uses
   %i.ak = mul i32 %i.aj, %i.aa
   %i.al = zext i32 %i.ak to i64
-  %i.am = call noalias ptr @g_malloc(i64 noundef %i.al) #10 ; 9 uses
+  %i.am = call noalias ptr @g_malloc(i64 noundef %i.al) #9 ; 9 uses
   %i.an = icmp sgt i32 %i.aj, 0
   br i1 %i.an, label %.lr.ph.i.i.i, label %pdb_reader_ds_init.exit.i
 
@@ -284,7 +236,7 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.i.i.i
   %i.ay = mul i32 %i.ax, %i.ao
   %i.az = zext i32 %i.ay to i64
   %i.ba = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.az
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.av, ptr noundef nonnull readonly align 1 %i.ba, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.av, ptr noundef nonnull readonly align 1 %i.ba, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #8
   %indvars.iv.next.i.i.i = or disjoint i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %i.bb = trunc nuw nsw i64 %indvars.iv.next.i.i.i to i32
   %i.bc = mul i32 %i.ao, %i.bb
@@ -295,11 +247,11 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.i.i.i
   %i.bh = mul i32 %i.bg, %i.ao
   %i.bi = zext i32 %i.bh to i64
   %i.bj = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.bi
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.be, ptr noundef nonnull readonly align 1 %i.bj, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.be, ptr noundef nonnull readonly align 1 %i.bj, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #8
   %indvars.iv.next.i.i.i.1 = add nuw nsw i64 %indvars.iv.i.i.i, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1.not = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1.not, label %pdb_reader_ds_init.exit.thread38.i.unr-lcssa, label %bb.g, !llvm.loop !14
+  br i1 %niter.ncmp.1.not, label %pdb_reader_ds_init.exit.thread38.i.unr-lcssa, label %bb.g, !llvm.loop !10
 
 pdb_reader_ds_init.exit.thread38.i.unr-lcssa:     ; preds = %bb.g
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -318,7 +270,7 @@ pdb_reader_ds_init.exit.thread38.i.unr-lcssa:     ; preds = %bb.g
   %i.bq = mul i32 %i.bp, %i.ao
   %i.br = zext i32 %i.bq to i64
   %i.bs = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.br
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.bn, ptr noundef nonnull readonly align 1 %i.bs, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.bn, ptr noundef nonnull readonly align 1 %i.bs, i64 noundef range(i64 0, 4294967296) %i.ap, i1 noundef false) #8
   br label %pdb_reader_ds_init.exit.thread38.i
 
 pdb_reader_ds_init.exit.thread38.i:               ; preds = %pdb_reader_ds_init.exit.thread38.i.unr-lcssa, %.epil.preheader
@@ -365,7 +317,7 @@ bb.i:                                             ; preds = %bb.h
   %i.co = udiv i32 %i.cn, %i.cg                   ; 5 uses
   %i.cp = mul i32 %i.co, %i.cg
   %i.cq = zext i32 %i.cp to i64
-  %i.cr = call noalias ptr @g_malloc(i64 noundef %i.cq) #10 ; 6 uses
+  %i.cr = call noalias ptr @g_malloc(i64 noundef %i.cq) #9 ; 6 uses
   %i.cs = icmp sgt i32 %i.co, 0
   br i1 %i.cs, label %.lr.ph.i.i15.i, label %pdb_ds_read_file.exit.i
 
@@ -393,7 +345,7 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph.i.i15
   %i.dd = mul i32 %i.dc, %i.ct
   %i.de = zext i32 %i.dd to i64
   %i.df = getelementptr inbounds nuw i8, ptr %i.ce, i64 %i.de
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.da, ptr noundef nonnull readonly align 1 %i.df, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.da, ptr noundef nonnull readonly align 1 %i.df, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #8
   %indvars.iv.next.i.i17.i = or disjoint i64 %indvars.iv.i.i16.i, 1 ; 2 uses
   %i.dg = trunc nuw nsw i64 %indvars.iv.next.i.i17.i to i32
   %i.dh = mul i32 %i.ct, %i.dg
@@ -404,11 +356,11 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph.i.i15
   %i.dm = mul i32 %i.dl, %i.ct
   %i.dn = zext i32 %i.dm to i64
   %i.do = getelementptr inbounds nuw i8, ptr %i.ce, i64 %i.dn
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.dj, ptr noundef nonnull readonly align 1 %i.do, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.dj, ptr noundef nonnull readonly align 1 %i.do, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #8
   %indvars.iv.next.i.i17.i.1 = add nuw nsw i64 %indvars.iv.i.i16.i, 2 ; 2 uses
   %niter35.next.1 = add i64 %niter35, 2           ; 2 uses
   %niter35.ncmp.1.not = icmp eq i64 %niter35.next.1, %unroll_iter34
-  br i1 %niter35.ncmp.1.not, label %pdb_ds_read_file.exit.thread46.i.unr-lcssa, label %bb.j, !llvm.loop !14
+  br i1 %niter35.ncmp.1.not, label %pdb_ds_read_file.exit.thread46.i.unr-lcssa, label %bb.j, !llvm.loop !10
 
 pdb_ds_read_file.exit.thread46.i.unr-lcssa:       ; preds = %bb.j
   %lcmp.mod32.not = icmp eq i64 %xtraiter31, 0
@@ -427,7 +379,7 @@ pdb_ds_read_file.exit.thread46.i.unr-lcssa:       ; preds = %bb.j
   %i.dv = mul i32 %i.du, %i.ct
   %i.dw = zext i32 %i.dv to i64
   %i.dx = getelementptr inbounds nuw i8, ptr %i.ce, i64 %i.dw
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.ds, ptr noundef nonnull readonly align 1 %i.dx, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.ds, ptr noundef nonnull readonly align 1 %i.dx, i64 noundef range(i64 0, 4294967296) %i.cu, i1 noundef false) #8
   br label %pdb_ds_read_file.exit.thread46.i
 
 pdb_ds_read_file.exit.thread46.i:                 ; preds = %pdb_ds_read_file.exit.thread46.i.unr-lcssa, %.epil.preheader29
@@ -497,7 +449,7 @@ bb.m:                                             ; preds = %bb.l
   %i.fi = udiv i32 %i.fh, %i.eo                   ; 5 uses
   %i.fj = mul i32 %i.fi, %i.eo
   %i.fk = zext i32 %i.fj to i64
-  %i.fl = call noalias ptr @g_malloc(i64 noundef %i.fk) #10 ; 15 uses
+  %i.fl = call noalias ptr @g_malloc(i64 noundef %i.fk) #9 ; 15 uses
   %i.fm = icmp sgt i32 %i.fi, 0
   br i1 %i.fm, label %.lr.ph.i.i.i.i, label %pdb_ds_read_file.exit.i.i
 
@@ -525,7 +477,7 @@ bb.n:                                             ; preds = %bb.n, %.lr.ph.i.i.i
   %i.fx = mul i32 %i.fw, %i.fn
   %i.fy = zext i32 %i.fx to i64
   %i.fz = getelementptr inbounds nuw i8, ptr %i.em, i64 %i.fy
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.fu, ptr noundef nonnull readonly align 1 %i.fz, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.fu, ptr noundef nonnull readonly align 1 %i.fz, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #8
   %indvars.iv.next.i.i.i.i = or disjoint i64 %indvars.iv.i.i.i.i, 1 ; 2 uses
   %i.ga = trunc nuw nsw i64 %indvars.iv.next.i.i.i.i to i32
   %i.gb = mul i32 %i.fn, %i.ga
@@ -536,11 +488,11 @@ bb.n:                                             ; preds = %bb.n, %.lr.ph.i.i.i
   %i.gg = mul i32 %i.gf, %i.fn
   %i.gh = zext i32 %i.gg to i64
   %i.gi = getelementptr inbounds nuw i8, ptr %i.em, i64 %i.gh
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.gd, ptr noundef nonnull readonly align 1 %i.gi, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.gd, ptr noundef nonnull readonly align 1 %i.gi, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #8
   %indvars.iv.next.i.i.i.i.1 = add nuw nsw i64 %indvars.iv.i.i.i.i, 2 ; 2 uses
   %niter42.next.1 = add i64 %niter42, 2           ; 2 uses
   %niter42.ncmp.1.not = icmp eq i64 %niter42.next.1, %unroll_iter41
-  br i1 %niter42.ncmp.1.not, label %pdb_ds_read_file.exit.thread35.i.i.loopexit.unr-lcssa, label %bb.n, !llvm.loop !14
+  br i1 %niter42.ncmp.1.not, label %pdb_ds_read_file.exit.thread35.i.i.loopexit.unr-lcssa, label %bb.n, !llvm.loop !10
 
 pdb_ds_read_file.exit.i.i:                        ; preds = %._crit_edge.i.i.i
   %.not.i20.i = icmp eq ptr %i.fl, null
@@ -563,7 +515,7 @@ pdb_ds_read_file.exit.thread35.i.i.loopexit.unr-lcssa: ; preds = %bb.n
   %i.gp = mul i32 %i.go, %i.fn
   %i.gq = zext i32 %i.gp to i64
   %i.gr = getelementptr inbounds nuw i8, ptr %i.em, i64 %i.gq
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.gm, ptr noundef nonnull readonly align 1 %i.gr, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.gm, ptr noundef nonnull readonly align 1 %i.gr, i64 noundef range(i64 0, 4294967296) %i.fo, i1 noundef false) #8
   br label %pdb_ds_read_file.exit.thread35.i.i
 
 pdb_ds_read_file.exit.thread35.i.i:               ; preds = %.epil.preheader36, %pdb_ds_read_file.exit.thread35.i.i.loopexit.unr-lcssa, %pdb_ds_read_file.exit.i.i
@@ -680,7 +632,7 @@ bb.r:                                             ; preds = %bb.r, %.lr.ph.i.i21
   %i.js = add nuw nsw i64 %.033.i25.i.i, 4        ; 2 uses
   %niter49.next.3 = add i64 %niter49, 4           ; 2 uses
   %niter49.ncmp.3 = icmp eq i64 %niter49.next.3, %unroll_iter48
-  br i1 %niter49.ncmp.3, label %._crit_edge.i28.i.i.loopexit.unr-lcssa, label %bb.r, !llvm.loop !15
+  br i1 %niter49.ncmp.3, label %._crit_edge.i28.i.i.loopexit.unr-lcssa, label %bb.r, !llvm.loop !11
 
 ._crit_edge.i28.i.i.loopexit.unr-lcssa:           ; preds = %bb.r
   %lcmp.mod45.not = icmp eq i64 %xtraiter44, 0
@@ -706,7 +658,7 @@ bb.s:                                             ; preds = %bb.s, %.epil.prehea
   %i.jz = add nuw nsw i64 %.033.i25.i.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter44
-  br i1 %epil.iter.cmp.not, label %._crit_edge.i28.i.i, label %bb.s, !llvm.loop !16
+  br i1 %epil.iter.cmp.not, label %._crit_edge.i28.i.i, label %bb.s, !llvm.loop !12
 
 ._crit_edge.i28.i.i:                              ; preds = %._crit_edge.i28.i.i.loopexit.unr-lcssa, %bb.s, %bb.q
   %.026.lcssa.i.i.i = phi ptr [ %i.il, %bb.q ], [ %i.jr, %._crit_edge.i28.i.i.loopexit.unr-lcssa ], [ %i.jy, %bb.s ] ; 3 uses
@@ -714,7 +666,7 @@ bb.s:                                             ; preds = %bb.s, %.epil.prehea
   %i.kb = udiv i32 %i.ka, %i.io                   ; 5 uses
   %i.kc = mul i32 %i.kb, %i.io
   %i.kd = zext i32 %i.kc to i64
-  %i.ke = call noalias ptr @g_malloc(i64 noundef %i.kd) #10 ; 6 uses
+  %i.ke = call noalias ptr @g_malloc(i64 noundef %i.kd) #9 ; 6 uses
   %i.kf = icmp sgt i32 %i.kb, 0
   br i1 %i.kf, label %.lr.ph.i.i29.i.i, label %pdb_ds_read_file.exit32.i.i
 
@@ -742,7 +694,7 @@ bb.t:                                             ; preds = %bb.t, %.lr.ph.i.i29
   %i.kq = mul i32 %i.kp, %i.kg
   %i.kr = zext i32 %i.kq to i64
   %i.ks = getelementptr inbounds nuw i8, ptr %i.im, i64 %i.kr
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.kn, ptr noundef nonnull readonly align 1 %i.ks, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.kn, ptr noundef nonnull readonly align 1 %i.ks, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #8
   %indvars.iv.next.i.i31.i.i = or disjoint i64 %indvars.iv.i.i30.i.i, 1 ; 2 uses
   %i.kt = trunc nuw nsw i64 %indvars.iv.next.i.i31.i.i to i32
   %i.ku = mul i32 %i.kg, %i.kt
@@ -753,11 +705,11 @@ bb.t:                                             ; preds = %bb.t, %.lr.ph.i.i29
   %i.kz = mul i32 %i.ky, %i.kg
   %i.la = zext i32 %i.kz to i64
   %i.lb = getelementptr inbounds nuw i8, ptr %i.im, i64 %i.la
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.kw, ptr noundef nonnull readonly align 1 %i.lb, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.kw, ptr noundef nonnull readonly align 1 %i.lb, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #8
   %indvars.iv.next.i.i31.i.i.1 = add nuw nsw i64 %indvars.iv.i.i30.i.i, 2 ; 2 uses
   %niter57.next.1 = add i64 %niter57, 2           ; 2 uses
   %niter57.ncmp.1.not = icmp eq i64 %niter57.next.1, %unroll_iter56
-  br i1 %niter57.ncmp.1.not, label %pdb_ds_read_file.exit32.thread41.i.i.unr-lcssa, label %bb.t, !llvm.loop !14
+  br i1 %niter57.ncmp.1.not, label %pdb_ds_read_file.exit32.thread41.i.i.unr-lcssa, label %bb.t, !llvm.loop !10
 
 pdb_ds_read_file.exit32.thread41.i.i.unr-lcssa:   ; preds = %bb.t
   %lcmp.mod54.not = icmp eq i64 %xtraiter52, 0
@@ -776,7 +728,7 @@ pdb_ds_read_file.exit32.thread41.i.i.unr-lcssa:   ; preds = %bb.t
   %i.li = mul i32 %i.lh, %i.kg
   %i.lj = zext i32 %i.li to i64
   %i.lk = getelementptr inbounds nuw i8, ptr %i.im, i64 %i.lj
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.lf, ptr noundef nonnull readonly align 1 %i.lk, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.lf, ptr noundef nonnull readonly align 1 %i.lk, i64 noundef range(i64 0, 4294967296) %i.kh, i1 noundef false) #8
   br label %pdb_ds_read_file.exit32.thread41.i.i
 
 pdb_ds_read_file.exit32.thread41.i.i:             ; preds = %pdb_ds_read_file.exit32.thread41.i.i.unr-lcssa, %.epil.preheader50
@@ -878,7 +830,7 @@ bb.x:                                             ; preds = %bb.x, %.lr.ph.i.i28
   %i.nm = add nuw nsw i64 %.033.i.i.i, 4          ; 2 uses
   %niter65.next.3 = add i64 %niter65, 4           ; 2 uses
   %niter65.ncmp.3 = icmp eq i64 %niter65.next.3, %unroll_iter64
-  br i1 %niter65.ncmp.3, label %._crit_edge.i.i29.i.loopexit.unr-lcssa, label %bb.x, !llvm.loop !15
+  br i1 %niter65.ncmp.3, label %._crit_edge.i.i29.i.loopexit.unr-lcssa, label %bb.x, !llvm.loop !11
 
 ._crit_edge.i.i29.i.loopexit.unr-lcssa:           ; preds = %bb.x
   %lcmp.mod61.not = icmp eq i64 %xtraiter59, 0
@@ -904,7 +856,7 @@ bb.y:                                             ; preds = %bb.y, %.epil.prehea
   %i.nt = add nuw nsw i64 %.033.i.i.i.epil, 1
   %epil.iter60.next = add i64 %epil.iter60, 1     ; 2 uses
   %epil.iter60.cmp.not = icmp eq i64 %epil.iter60.next, %xtraiter59
-  br i1 %epil.iter60.cmp.not, label %._crit_edge.i.i29.i, label %bb.y, !llvm.loop !17
+  br i1 %epil.iter60.cmp.not, label %._crit_edge.i.i29.i, label %bb.y, !llvm.loop !13
 
 ._crit_edge.i.i29.i:                              ; preds = %._crit_edge.i.i29.i.loopexit.unr-lcssa, %bb.y, %bb.w
   %.026.lcssa.i.i30.i = phi ptr [ %i.mf, %bb.w ], [ %i.nl, %._crit_edge.i.i29.i.loopexit.unr-lcssa ], [ %i.ns, %bb.y ] ; 3 uses
@@ -912,7 +864,7 @@ bb.y:                                             ; preds = %bb.y, %.epil.prehea
   %i.nv = udiv i32 %i.nu, %i.mi                   ; 5 uses
   %i.nw = mul i32 %i.nv, %i.mi
   %i.nx = zext i32 %i.nw to i64
-  %i.ny = call noalias ptr @g_malloc(i64 noundef %i.nx) #10 ; 6 uses
+  %i.ny = call noalias ptr @g_malloc(i64 noundef %i.nx) #9 ; 6 uses
   %i.nz = icmp sgt i32 %i.nv, 0
   br i1 %i.nz, label %.lr.ph.i.i.i34.i, label %pdb_ds_read_file.exit.i31.i
 
@@ -940,7 +892,7 @@ bb.z:                                             ; preds = %bb.z, %.lr.ph.i.i.i
   %i.ok = mul i32 %i.oj, %i.oa
   %i.ol = zext i32 %i.ok to i64
   %i.om = getelementptr inbounds nuw i8, ptr %i.mg, i64 %i.ol
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oh, ptr noundef nonnull readonly align 1 %i.om, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oh, ptr noundef nonnull readonly align 1 %i.om, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #8
   %indvars.iv.next.i.i.i36.i = or disjoint i64 %indvars.iv.i.i.i35.i, 1 ; 2 uses
   %i.on = trunc nuw nsw i64 %indvars.iv.next.i.i.i36.i to i32
   %i.oo = mul i32 %i.oa, %i.on
@@ -951,11 +903,11 @@ bb.z:                                             ; preds = %bb.z, %.lr.ph.i.i.i
   %i.ot = mul i32 %i.os, %i.oa
   %i.ou = zext i32 %i.ot to i64
   %i.ov = getelementptr inbounds nuw i8, ptr %i.mg, i64 %i.ou
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oq, ptr noundef nonnull readonly align 1 %i.ov, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oq, ptr noundef nonnull readonly align 1 %i.ov, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #8
   %indvars.iv.next.i.i.i36.i.1 = add nuw nsw i64 %indvars.iv.i.i.i35.i, 2 ; 2 uses
   %niter73.next.1 = add i64 %niter73, 2           ; 2 uses
   %niter73.ncmp.1.not = icmp eq i64 %niter73.next.1, %unroll_iter72
-  br i1 %niter73.ncmp.1.not, label %pdb_ds_read_file.exit.thread13.i.i.unr-lcssa, label %bb.z, !llvm.loop !14
+  br i1 %niter73.ncmp.1.not, label %pdb_ds_read_file.exit.thread13.i.i.unr-lcssa, label %bb.z, !llvm.loop !10
 
 pdb_ds_read_file.exit.thread13.i.i.unr-lcssa:     ; preds = %bb.z
   %lcmp.mod70.not = icmp eq i64 %xtraiter68, 0
@@ -974,7 +926,7 @@ pdb_ds_read_file.exit.thread13.i.i.unr-lcssa:     ; preds = %bb.z
   %i.pc = mul i32 %i.pb, %i.oa
   %i.pd = zext i32 %i.pc to i64
   %i.pe = getelementptr inbounds nuw i8, ptr %i.mg, i64 %i.pd
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oz, ptr noundef nonnull readonly align 1 %i.pe, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #9
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 %i.oz, ptr noundef nonnull readonly align 1 %i.pe, i64 noundef range(i64 0, 4294967296) %i.ob, i1 noundef false) #8
   br label %pdb_ds_read_file.exit.thread13.i.i
 
 pdb_ds_read_file.exit.thread13.i.i:               ; preds = %pdb_ds_read_file.exit.thread13.i.i.unr-lcssa, %.epil.preheader66
@@ -1018,33 +970,33 @@ pdb_get_file_size.exit.i.i:                       ; preds = %bb.aa
 bb.ab:                                            ; preds = %pdb_get_file_size.exit.i.i, %pdb_get_file_size.exit.thread.i.i, %pdb_ds_read_file.exit.i31.i, %pdb_ds_read_file.exit.thread.i.i
   %i.pp = getelementptr inbounds nuw i8, ptr %1, i64 4152
   %i.pq = load ptr, ptr %i.pp, align 8
-  call void @g_free(ptr noundef %i.pq) #9
+  call void @g_free(ptr noundef %i.pq) #8
   %i.pr = load ptr, ptr %i.gs, align 8
   br label %pdb_init_symbols.exit.thread.sink.split.i
 
 pdb_init_symbols.exit.thread.sink.split.i:        ; preds = %bb.ab, %pdb_ds_read_file.exit32.i.i, %pdb_ds_read_file.exit32.thread.i.i
   %.sink.i = phi ptr [ %i.pr, %bb.ab ], [ %i.fl, %pdb_ds_read_file.exit32.i.i ], [ %i.fl, %pdb_ds_read_file.exit32.thread.i.i ]
-  call void @g_free(ptr noundef %.sink.i) #9
+  call void @g_free(ptr noundef %.sink.i) #8
   br label %pdb_init_symbols.exit.thread.i
 
 pdb_init_symbols.exit.thread.i:                   ; preds = %pdb_init_symbols.exit.thread.sink.split.i, %pdb_ds_read_file.exit.i.i, %bb.m, %bb.l, %bb.k
   %i.ps = load ptr, ptr %i.eb, align 8
-  call void @g_free(ptr noundef %i.ps) #9
+  call void @g_free(ptr noundef %i.ps) #8
   br label %bb.ac
 
 bb.ac:                                            ; preds = %pdb_init_symbols.exit.thread.i, %pdb_ds_read_file.exit.i, %pdb_ds_read_file.exit.thread.i
   %.val.i = load ptr, ptr %i.bv, align 8
-  call void @g_free(ptr noundef %.val.i) #9
+  call void @g_free(ptr noundef %.val.i) #8
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.c, %pdb_reader_ds_init.exit.i, %bb.ac, %pdb_reader_ds_init.exit.thread41.i, %bb.d
   %i.pt = load ptr, ptr %1, align 8
-  call void @g_mapped_file_unref(ptr noundef %i.pt) #9
+  call void @g_mapped_file_unref(ptr noundef %i.pt) #8
   br label %pdb_reader_init.exit
 
 pdb_reader_init.exit:                             ; preds = %pdb_get_file_size.exit.i.i, %bb.ad, %bb.b
   %.0 = phi i1 [ false, %bb.b ], [ false, %bb.ad ], [ true, %pdb_get_file_size.exit.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i1 %.0
 }
 
@@ -1064,22 +1016,22 @@ declare void @g_mapped_file_unref(ptr noundef) local_unnamed_addr #3
 define dso_local void @pdb_exit(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8
-  tail call void @g_mapped_file_unref(ptr noundef %i.a) #9
+  tail call void @g_mapped_file_unref(ptr noundef %i.a) #8
   %i.b = getelementptr i8, ptr %0, i64 4160
   %.val4.i = load ptr, ptr %i.b, align 8
-  tail call void @g_free(ptr noundef %.val4.i) #9
+  tail call void @g_free(ptr noundef %.val4.i) #8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 4152
   %i.d = load ptr, ptr %i.c, align 8
-  tail call void @g_free(ptr noundef %i.d) #9
+  tail call void @g_free(ptr noundef %i.d) #8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4136
   %i.f = load ptr, ptr %i.e, align 8
-  tail call void @g_free(ptr noundef %i.f) #9
+  tail call void @g_free(ptr noundef %i.f) #8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.h = load ptr, ptr %i.g, align 8
-  tail call void @g_free(ptr noundef %i.h) #9
+  tail call void @g_free(ptr noundef %i.h) #8
   %i.i = getelementptr i8, ptr %0, i64 24
   %.val.i = load ptr, ptr %i.i, align 8
-  tail call void @g_free(ptr noundef %.val.i) #9
+  tail call void @g_free(ptr noundef %.val.i) #8
   ret void
 }
 
@@ -1088,29 +1040,25 @@ declare void @g_free(ptr noundef) local_unnamed_addr #3
 ; Function Attrs: allocsize(0)
 declare noalias ptr @g_malloc(i64 noundef) local_unnamed_addr #4
 
-; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.experimental.cttz.elts.i64.v16i1(<16 x i1>, i1 immarg) #5
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #6
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
+declare void @llvm.assume(i1 noundef) #6
 
 attributes #0 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #4 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #8 = { nounwind willreturn memory(read) }
-attributes #9 = { nounwind }
-attributes #10 = { nounwind allocsize(0) }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
+attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #7 = { nounwind willreturn memory(read) }
+attributes #8 = { nounwind }
+attributes #9 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5}
 !llvm.ident = !{!6}
@@ -1123,15 +1071,11 @@ attributes #10 = { nounwind allocsize(0) }
 !5 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
 !7 = !{!"llvm.loop.mustprogress"}
-!8 = distinct !{!8, !7, !12, !13}
-!9 = distinct !{!9, !7, !13, !12}
+!8 = distinct !{!8, !7}
+!9 = distinct !{!9, !7}
 !10 = distinct !{!10, !7}
 !11 = distinct !{!11, !7}
-!12 = !{!"llvm.loop.isvectorized", i32 1}
-!13 = !{!"llvm.loop.unroll.runtime.disable"}
-!14 = distinct !{!14, !7}
-!15 = distinct !{!15, !7}
-!16 = distinct !{!16, !18}
-!17 = distinct !{!17, !18}
-!18 = !{!"llvm.loop.unroll.disable"}
+!12 = distinct !{!12, !14}
+!13 = distinct !{!13, !14}
+!14 = !{!"llvm.loop.unroll.disable"}
 end_hunk_0
