@@ -202,9 +202,8 @@ rb_array_len.exit.i:                              ; preds = %bb.a
   br i1 %.not.i1.i, label %bb.c, label %bb.b
 
 rb_array_len.exit.i.thread:                       ; preds = %bb.a
-  %4 = trunc i64 %i.f to i32
-  %5 = lshr i32 %4, 15
-  %6 = and i32 %5, 127
+  %4 = lshr i64 %i.f, 15
+  %5 = and i64 %4, 127
   %i.k = getelementptr i8, ptr %i.e, i64 16
   br label %rb_array_const_ptr.exit
 
@@ -213,13 +212,12 @@ bb.b:                                             ; preds = %rb_array_len.exit.i
   unreachable
 
 bb.c:                                             ; preds = %rb_array_len.exit.i
-  %7 = trunc nsw i64 %i.i to i32
   %i.l = getelementptr i8, ptr %i.e, i64 32
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !254
   br label %rb_array_const_ptr.exit
 
 rb_array_const_ptr.exit:                          ; preds = %rb_array_len.exit.i.thread, %bb.c
-  %8 = phi i32 [ %6, %rb_array_len.exit.i.thread ], [ %7, %bb.c ] ; 2 uses
+  %.0.i.i911 = phi i64 [ %5, %rb_array_len.exit.i.thread ], [ %i.i, %bb.c ] ; 2 uses
   %.0.i = phi ptr [ %i.k, %rb_array_len.exit.i.thread ], [ %i.m, %bb.c ]
   %i.n = load i64, ptr @rb_cRactorSelector, align 8, !tbaa !181
   %i.o = tail call i64 @rb_data_typed_object_zalloc(i64 noundef %i.n, i64 noundef 8, ptr noundef nonnull @ractor_selector_data_type) #21 ; 3 uses
@@ -238,20 +236,16 @@ ractor_selector_create.exit.i:                    ; preds = %bb.d, %rb_array_con
   %i.v = phi ptr [ %i.u, %bb.d ], [ %i.t, %rb_array_const_ptr.exit ]
   %i.w = tail call ptr @rb_st_init_numtable() #21
   store ptr %i.w, ptr %i.v, align 8, !tbaa !187
-  %i.x = icmp sgt i32 %8, 0
-  br i1 %i.x, label %.lr.ph.preheader.i, label %ractor_selector_new.exit
+  %i.x = icmp sgt i64 %.0.i.i911, 0
+  br i1 %i.x, label %.lr.ph.i, label %ractor_selector_new.exit
 
-.lr.ph.preheader.i:                               ; preds = %ractor_selector_create.exit.i
-  %wide.trip.count.i = zext nneg i32 %8 to i64
-  br label %.lr.ph.i
-
-.lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 2 uses
+.lr.ph.i:                                         ; preds = %ractor_selector_create.exit.i, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 0, %ractor_selector_create.exit.i ] ; 2 uses
   %i.y = getelementptr [8 x i8], ptr %.0.i, i64 %indvars.iv.i
   %i.z = load i64, ptr %i.y, align 8, !tbaa !181
   %i.aa = tail call i64 @ractor_selector_add(i64 noundef %i.o, i64 noundef %i.z) ; 0 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %.0.i.i911
   br i1 %exitcond.not.i, label %ractor_selector_new.exit, label %.lr.ph.i, !llvm.loop !0
 
 ractor_selector_new.exit:                         ; preds = %.lr.ph.i, %ractor_selector_create.exit.i

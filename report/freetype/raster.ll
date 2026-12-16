@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.j, %bb.g
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 100 ; 2 uses
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !79 ; 4 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
-  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !92 ; 6 uses
+  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !92 ; 5 uses
   %i.bc = icmp eq i32 %i.az, 0
   %.pre.i = sext i32 %.0 to i64                   ; 2 uses
   br i1 %i.bc, label %._crit_edge.i, label %bb.l
@@ -237,25 +237,20 @@ bb.n:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.m, %bb.n
   %indvars.iv.i67 = phi i64 [ %indvars.iv.next.i, %bb.n ], [ %.pre-phi.i, %bb.m ] ; 2 uses
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.i67, -1 ; 6 uses
+  %indvars.iv.next.i = add nsw i64 %indvars.iv.i67, -1 ; 4 uses
   %i.bo = getelementptr inbounds [8 x i8], ptr %i.bb, i64 %indvars.iv.next.i
-  %i.bp = load i64, ptr %i.bo, align 8, !tbaa !93
+  %i.bp = load i64, ptr %i.bo, align 8, !tbaa !93 ; 2 uses
   %i.bq = icmp sgt i64 %i.bp, %i.bi
-  br i1 %i.bq, label %bb.n, label %.critedge.i, !llvm.loop !145
+  br i1 %i.bq, label %bb.n, label %bb.o, !llvm.loop !145
 
-.critedge.i:                                      ; preds = %.lr.ph
+bb.o:                                             ; preds = %.lr.ph
   %1 = icmp slt i64 %indvars.iv.i67, 1
-  br i1 %1, label %.critedge.thread.i, label %bb.o
+  %2 = icmp slt i64 %i.bp, %i.bi
+  %or.cond.i = or i1 %1, %2
+  br i1 %or.cond.i, label %.critedge.thread.i, label %bb.q
 
-bb.o:                                             ; preds = %.critedge.i
-  %2 = and i64 %indvars.iv.next.i, 4294967295
-  %3 = getelementptr inbounds nuw [8 x i8], ptr %i.bb, i64 %2
-  %4 = load i64, ptr %3, align 8, !tbaa !93
-  %5 = icmp slt i64 %4, %i.bi
-  br i1 %5, label %.critedge.thread.i, label %bb.q
-
-.critedge.thread.i:                               ; preds = %bb.n, %bb.m, %bb.o, %.critedge.i
-  %.in.i = phi i64 [ %indvars.iv.next.i, %.critedge.i ], [ %indvars.iv.next.i, %bb.o ], [ %i.bl, %bb.m ], [ %i.bl, %bb.n ]
+.critedge.thread.i:                               ; preds = %bb.n, %bb.m, %bb.o
+  %.in.i = phi i64 [ %indvars.iv.next.i, %bb.o ], [ %i.bl, %bb.m ], [ %i.bl, %bb.n ]
   %i.br = getelementptr inbounds i8, ptr %i.bb, i64 -8 ; 2 uses
   store ptr %i.br, ptr %i.ba, align 8, !tbaa !92
   %.not33.i = icmp ugt ptr %i.br, %i.d

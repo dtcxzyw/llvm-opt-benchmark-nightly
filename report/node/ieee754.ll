@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.t
 
 bb.w:                                             ; preds = %bb.w, %bb.v
   %indvar = phi i35 [ %indvar.next, %bb.w ], [ 0, %bb.v ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.w ], [ 3, %bb.v ] ; 35 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.w ], [ 3, %bb.v ] ; 37 uses
   %i.cy = getelementptr [8 x i8], ptr %i.e, i64 %indvars.iv
   %i.cz = getelementptr i8, ptr %i.cy, i64 -8
   %i.da = load double, ptr %i.cz, align 8
@@ -273,21 +273,19 @@ bb.y:                                             ; preds = %.lr.ph.i.epil.prehe
   %.not273.not30.i = icmp sgt i64 %indvars.iv, 0
   br i1 %.not273.not30.i, label %.preheader16.us.preheader.i.a, label %.preheader16.preheader.i
 
-.preheader16.preheader.i:                         ; preds = %.preheader17.i, %bb.x
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %i.d, i8 0, i64 40, i1 false)
-  %.pre177 = and i64 %indvars.iv, 4294967295
-  br label %.preheader15.i
-
 .preheader16.us.preheader.i.a:                    ; preds = %.preheader17.i
-  %wide.trip.count102.i = and i64 %indvars.iv, 4294967295 ; 2 uses
-  %i.ds = add nsw i64 %wide.trip.count102.i, -1   ; 5 uses
+  %i.ds = add nsw i64 %indvars.iv, -1             ; 5 uses
   %xtraiter271 = and i64 %indvars.iv, 1
   %i.dt = icmp eq i64 %i.ds, 0
   br i1 %i.dt, label %.epil.preheader.a, label %.preheader16.us.preheader.i.new
 
 .preheader16.us.preheader.i.new:                  ; preds = %.preheader16.us.preheader.i.a
-  %unroll_iter275 = and i64 %indvars.iv, 4294967294
+  %unroll_iter275 = and i64 %indvars.iv, 9223372036854775806
   br label %bb.z
+
+.preheader16.preheader.i:                         ; preds = %.preheader17.i, %bb.x
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %i.d, i8 0, i64 40, i1 false)
+  br label %.preheader15.i
 
 bb.z:                                             ; preds = %bb.z, %.preheader16.us.preheader.i.new
   %indvars.iv99.i = phi i64 [ 0, %.preheader16.us.preheader.i.new ], [ %indvars.iv.next100.i.1, %bb.z ] ; 4 uses
@@ -342,7 +340,7 @@ bb.z:                                             ; preds = %bb.z, %.preheader16
   br i1 %i.es, label %.epil.preheader277, label %._crit_edge.us.i.new
 
 ._crit_edge.us.i.new:                             ; preds = %._crit_edge.us.i
-  %unroll_iter282 = and i64 %indvars.iv, 4294967294
+  %unroll_iter282 = and i64 %indvars.iv, 9223372036854775806
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.aa, %._crit_edge.us.i.new
@@ -397,7 +395,7 @@ bb.aa:                                            ; preds = %bb.aa, %._crit_edge
   br i1 %i.fq, label %.epil.preheader284, label %._crit_edge.us.1.i.new
 
 ._crit_edge.us.1.i.new:                           ; preds = %._crit_edge.us.1.i
-  %unroll_iter289 = and i64 %indvars.iv, 4294967294
+  %unroll_iter289 = and i64 %indvars.iv, 9223372036854775806
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.ab, %._crit_edge.us.1.i.new
@@ -455,7 +453,7 @@ bb.ab:                                            ; preds = %bb.ab, %._crit_edge
   br i1 %i.gp, label %.epil.preheader291, label %._crit_edge.us.2.i.new
 
 ._crit_edge.us.2.i.new:                           ; preds = %._crit_edge.us.2.i
-  %unroll_iter296 = and i64 %indvars.iv, 4294967294
+  %unroll_iter296 = and i64 %indvars.iv, 9223372036854775806
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ac, %._crit_edge.us.2.i.new
@@ -512,7 +510,7 @@ bb.ac:                                            ; preds = %bb.ac, %._crit_edge
   br i1 %i.hm, label %.epil.preheader298, label %._crit_edge.us.3.i.new
 
 ._crit_edge.us.3.i.new:                           ; preds = %._crit_edge.us.3.i
-  %unroll_iter303 = and i64 %indvars.iv, 4294967294
+  %unroll_iter303 = and i64 %indvars.iv, 9223372036854775806
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ad, %._crit_edge.us.3.i.new
@@ -604,8 +602,7 @@ bb.ag:                                            ; preds = %bb.af, %.lr.ph.i.1
   br i1 %niter.ncmp.1, label %.preheader17.i.unr-lcssa, label %.lr.ph.i, !llvm.loop !34
 
 .preheader15.i:                                   ; preds = %._crit_edge.us.4.i, %.preheader16.preheader.i
-  %wide.trip.count132.i.pre-phi = phi i64 [ %wide.trip.count102.i, %._crit_edge.us.4.i ], [ %.pre177, %.preheader16.preheader.i ] ; 3 uses
-  %.not273.not30171.i = phi i1 [ true, %._crit_edge.us.4.i ], [ false, %.preheader16.preheader.i ]
+  %.not273.not30171.i = phi i1 [ false, %.preheader16.preheader.i ], [ true, %._crit_edge.us.4.i ]
   %i.ja = icmp sgt i32 %.neg266.i, 24             ; 2 uses
   %i.jb = icmp eq i32 %i.dg, 0
   %i.jc = sub nsw i32 48, %.neg266.i              ; 2 uses
@@ -616,10 +613,10 @@ bb.ag:                                            ; preds = %bb.af, %.lr.ph.i.1
   %i.jh = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %invariant.gep.i = getelementptr inbounds nuw [4 x i8], ptr @_ZZN2v84base7ieee75412_GLOBAL__N_118__ieee754_rem_pio2EdPdE11two_over_pi, i64 %i.je ; 3 uses
   %scevgep = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.ji = add nsw i64 %wide.trip.count132.i.pre-phi, -1
-  %xtraiter318 = and i64 %wide.trip.count132.i.pre-phi, 3 ; 3 uses
+  %i.ji = add i64 %indvars.iv, -1
+  %xtraiter318 = and i64 %indvars.iv, 3           ; 3 uses
   %i.jj = icmp ult i64 %i.ji, 3
-  %unroll_iter322 = and i64 %wide.trip.count132.i.pre-phi, 4294967292
+  %unroll_iter322 = and i64 %indvars.iv, -4
   %lcmp.mod319.not = icmp eq i64 %xtraiter318, 0
   %lcmp.mod321 = icmp ne i64 %xtraiter318, 0
   br label %.lr.ph38.preheader.i

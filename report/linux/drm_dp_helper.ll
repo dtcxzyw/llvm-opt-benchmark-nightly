@@ -204,8 +204,7 @@ bb.a:
   %i.h = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef 448, ptr noundef nonnull %i.b, i64 noundef 3) #17 ; 3 uses
   %i.i = icmp slt i64 %i.h, 0
   %i.j = trunc nsw i64 %i.h to i32
-  %4 = and i64 %i.h, 4294967295
-  %i.k = icmp samesign ult i64 %4, 3
+  %i.k = icmp ult i64 %i.h, 3
   %..i = select i1 %i.k, i32 -71, i32 0
   %.0.i = select i1 %i.i, i32 %i.j, i32 %..i      ; 3 uses
   %i.l = icmp slt i32 %.0.i, 0
@@ -589,13 +588,10 @@ __drm_to_dev.exit31:                              ; preds = %bb.f, %bb.g
 bb.h:                                             ; preds = %drm_dp_dpcd_read_byte.exit27.thread48
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i8 %i.af, ptr %i.c, align 1
-  %i.ao = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 513, ptr noundef nonnull %i.c, i64 noundef 1) #17 ; 2 uses
-  %2 = icmp slt i64 %i.ao, 0
-  %3 = and i64 %i.ao, 4294967295
-  %4 = icmp eq i64 %3, 0
+  %i.ao = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 513, ptr noundef nonnull %i.c, i64 noundef 1) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %5 = or i1 %2, %4
-  br i1 %5, label %bb.i, label %bb.k
+  %2 = icmp slt i64 %i.ao, 1
+  br i1 %2, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
   %i.ap = getelementptr i8, ptr %0, i64 1080
@@ -617,13 +613,10 @@ __drm_to_dev.exit34:                              ; preds = %bb.i, %bb.j
 bb.k:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   store i8 %1, ptr %i.b, align 1
-  %i.av = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 609, ptr noundef nonnull %i.b, i64 noundef 1) #17 ; 2 uses
-  %6 = icmp slt i64 %i.av, 0
-  %7 = and i64 %i.av, 4294967295
-  %8 = icmp eq i64 %7, 0
+  %i.av = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 609, ptr noundef nonnull %i.b, i64 noundef 1) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %9 = or i1 %6, %8
-  br i1 %9, label %bb.l, label %bb.n
+  %3 = icmp slt i64 %i.av, 1
+  br i1 %3, label %bb.l, label %bb.n
 
 bb.l:                                             ; preds = %bb.k
   %i.aw = getelementptr i8, ptr %0, i64 1080
@@ -645,13 +638,10 @@ __drm_to_dev.exit38:                              ; preds = %bb.l, %bb.m
 bb.n:                                             ; preds = %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i8 4, ptr %i.a, align 1
-  %i.bc = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 608, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 2 uses
-  %10 = icmp slt i64 %i.bc, 0
-  %11 = and i64 %i.bc, 4294967295
-  %12 = icmp eq i64 %11, 0
+  %i.bc = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 608, ptr noundef nonnull %i.a, i64 noundef 1) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %13 = or i1 %10, %12
-  br i1 %13, label %bb.o, label %bb.q
+  %4 = icmp slt i64 %i.bc, 1
+  br i1 %4, label %bb.o, label %bb.q
 
 bb.o:                                             ; preds = %bb.n
   %i.bd = getelementptr i8, ptr %0, i64 1080
@@ -1054,8 +1044,7 @@ drm_dp_dpcd_read_byte.exit.thread14:              ; preds = %bb.b, %drm_dp_dpcd_
   %i.j = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 624, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.k = icmp slt i64 %i.j, 0
   %i.l = trunc nsw i64 %i.j to i32
-  %2 = and i64 %i.j, 4294967295
-  %i.m = icmp eq i64 %2, 0
+  %i.m = icmp eq i64 %i.j, 0
   %..i.i12 = select i1 %i.m, i32 -71, i32 0
   %.0.i.i = select i1 %i.k, i32 %i.l, i32 %..i.i12 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -1107,8 +1096,7 @@ drm_dp_dpcd_read_byte.exit.thread12:              ; preds = %bb.b, %drm_dp_dpcd_
   %i.j = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 624, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.k = icmp slt i64 %i.j, 0
   %i.l = trunc nsw i64 %i.j to i32
-  %1 = and i64 %i.j, 4294967295
-  %i.m = icmp eq i64 %1, 0
+  %i.m = icmp eq i64 %i.j, 0
   %..i.i10 = select i1 %i.m, i32 -71, i32 0
   %.0.i.i = select i1 %i.k, i32 %i.l, i32 %..i.i10 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -1511,8 +1499,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 258, ptr noundef nonnull %i.b, i64 noundef 1) #17 ; 3 uses
   %i.k = icmp slt i64 %i.j, 0
   %i.l = trunc nsw i64 %i.j to i32
-  %3 = and i64 %i.j, 4294967295
-  %i.m = icmp eq i64 %3, 0
+  %i.m = icmp eq i64 %i.j, 0
   %..i.i = select i1 %i.m, i32 -71, i32 0
   %.0.i.i = select i1 %i.k, i32 %i.l, i32 %..i.i  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -1534,8 +1521,7 @@ bb.c:                                             ; preds = %.lr.ph
   %i.t = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12380) %i.s, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.u = icmp slt i64 %i.t, 0
   %i.v = trunc nsw i64 %i.t to i32
-  %4 = and i64 %i.t, 4294967295
-  %i.w = icmp eq i64 %4, 0
+  %i.w = icmp eq i64 %i.t, 0
   %..i.i18 = select i1 %i.w, i32 -71, i32 0
   %.0.i.i19 = select i1 %i.u, i32 %i.v, i32 %..i.i18 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -1938,8 +1924,7 @@ bb.a:
   %i.c = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12378, ptr noundef nonnull %i.b, i64 noundef 1) #17 ; 3 uses
   %i.d = icmp slt i64 %i.c, 0
   %i.e = trunc nsw i64 %i.c to i32
-  %2 = and i64 %i.c, 4294967295
-  %i.f = icmp eq i64 %2, 0
+  %i.f = icmp eq i64 %i.c, 0
   %..i.i = select i1 %i.f, i32 -71, i32 0
   %.0.i.i = select i1 %i.d, i32 %i.e, i32 %..i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -1951,8 +1936,7 @@ bb.a:
   %i.g = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12378, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.h = icmp slt i64 %i.g, 0
   %i.i = trunc nsw i64 %i.g to i32
-  %3 = and i64 %i.g, 4294967295
-  %i.j = icmp eq i64 %3, 0
+  %i.j = icmp eq i64 %i.g, 0
   %..i.i4 = select i1 %i.j, i32 -71, i32 0
   %.0.i.i5 = select i1 %i.h, i32 %i.i, i32 %..i.i4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2059,8 +2043,7 @@ bb.h:                                             ; preds = %.sink.split, %drm_d
   %i.m = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12378, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.n = icmp slt i64 %i.m, 0
   %i.o = trunc nsw i64 %i.m to i32
-  %3 = and i64 %i.m, 4294967295
-  %i.p = icmp eq i64 %3, 0
+  %i.p = icmp eq i64 %i.m, 0
   %..i.i7 = select i1 %i.p, i32 -71, i32 0
   %.0.i.i = select i1 %i.n, i32 %i.o, i32 %..i.i7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2086,8 +2069,7 @@ bb.a:
   %i.e = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12379, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.f = icmp slt i64 %i.e, 0
   %i.g = trunc nsw i64 %i.e to i32
-  %3 = and i64 %i.e, 4294967295
-  %i.h = icmp eq i64 %3, 0
+  %i.h = icmp eq i64 %i.e, 0
   %..i.i = select i1 %i.h, i32 -71, i32 0
   %.0.i.i = select i1 %i.f, i32 %i.g, i32 %..i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2103,8 +2085,7 @@ bb.a:
   %i.b = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12378, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.c = icmp slt i64 %i.b, 0
   %i.d = trunc nsw i64 %i.b to i32
-  %1 = and i64 %i.b, 4294967295
-  %i.e = icmp eq i64 %1, 0
+  %i.e = icmp eq i64 %i.b, 0
   %..i.i = select i1 %i.e, i32 -71, i32 0
   %.0.i.i = select i1 %i.c, i32 %i.d, i32 %..i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2163,8 +2144,7 @@ bb.e:                                             ; preds = %drm_dp_dpcd_read_by
   %i.q = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12378, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.r = icmp slt i64 %i.q, 0
   %i.s = trunc nsw i64 %i.q to i32
-  %1 = and i64 %i.q, 4294967295
-  %i.t = icmp eq i64 %1, 0
+  %i.t = icmp eq i64 %i.q, 0
   %..i.i7 = select i1 %i.t, i32 -71, i32 0
   %.0.i.i = select i1 %i.r, i32 %i.s, i32 %..i.i7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2462,8 +2442,7 @@ drm_dp_dpcd_read_byte.exit.thread10.i:            ; preds = %drm_dp_dpcd_read_by
   %i.k = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12370, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.l = icmp slt i64 %i.k, 0
   %i.m = trunc nsw i64 %i.k to i32
-  %1 = and i64 %i.k, 4294967295
-  %i.n = icmp eq i64 %1, 0
+  %i.n = icmp eq i64 %i.k, 0
   %..i.i8.i = select i1 %i.n, i32 -71, i32 0
   %.0.i.i.i = select i1 %i.l, i32 %i.m, i32 %..i.i8.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2485,9 +2464,8 @@ bb.a:
   %i.d = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef 12544, ptr noundef nonnull %i.c, i64 noundef 128) #17 ; 3 uses
   %i.e = icmp slt i64 %i.d, 0
   %i.f = trunc nsw i64 %i.d to i32
-  %2 = and i64 %i.d, 4294967168
-  %3 = icmp eq i64 %2, 0
-  %..i = select i1 %3, i32 -71, i32 0
+  %2 = icmp ult i64 %i.d, 128
+  %..i = select i1 %2, i32 -71, i32 0
   %.0.i = select i1 %i.e, i32 %i.f, i32 %..i      ; 2 uses
   %i.g = icmp slt i32 %.0.i, 0
   br i1 %i.g, label %bb.d, label %bb.b
@@ -2519,8 +2497,7 @@ drm_dp_dpcd_read_byte.exit.thread10.i:            ; preds = %drm_dp_dpcd_read_by
   %i.p = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12370, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.q = icmp slt i64 %i.p, 0
   %i.r = trunc nsw i64 %i.p to i32
-  %4 = and i64 %i.p, 4294967295
-  %i.s = icmp eq i64 %4, 0
+  %i.s = icmp eq i64 %i.p, 0
   %..i.i8.i = select i1 %i.s, i32 -71, i32 0
   %.0.i.i.i = select i1 %i.q, i32 %i.r, i32 %..i.i8.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2544,9 +2521,8 @@ bb.a:
   %i.c = tail call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef 12672, ptr noundef %1, i64 noundef 2) #17 ; 3 uses
   %i.d = icmp slt i64 %i.c, 0
   %i.e = trunc nsw i64 %i.c to i32
-  %2 = and i64 %i.c, 4294967294
-  %3 = icmp eq i64 %2, 0
-  %..i = select i1 %3, i32 -71, i32 0
+  %2 = icmp ult i64 %i.c, 2
+  %..i = select i1 %2, i32 -71, i32 0
   %.0.i = select i1 %i.d, i32 %i.e, i32 %..i      ; 2 uses
   %i.f = icmp slt i32 %.0.i, 0
   br i1 %i.f, label %bb.f, label %bb.b
@@ -2556,9 +2532,8 @@ bb.b:                                             ; preds = %bb.a
   %i.h = tail call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef 12674, ptr noundef %i.g, i64 noundef 2) #17 ; 3 uses
   %i.i = icmp slt i64 %i.h, 0
   %i.j = trunc nsw i64 %i.h to i32
-  %4 = and i64 %i.h, 4294967294
-  %5 = icmp eq i64 %4, 0
-  %..i16 = select i1 %5, i32 -71, i32 0
+  %3 = icmp ult i64 %i.h, 2
+  %..i16 = select i1 %3, i32 -71, i32 0
   %.0.i17 = select i1 %i.i, i32 %i.j, i32 %..i16  ; 2 uses
   %i.k = icmp slt i32 %.0.i17, 0
   br i1 %i.k, label %bb.f, label %bb.c
@@ -2568,9 +2543,8 @@ bb.c:                                             ; preds = %bb.b
   %i.m = tail call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef 12676, ptr noundef %i.l, i64 noundef 2) #17 ; 3 uses
   %i.n = icmp slt i64 %i.m, 0
   %i.o = trunc nsw i64 %i.m to i32
-  %6 = and i64 %i.m, 4294967294
-  %7 = icmp eq i64 %6, 0
-  %..i18 = select i1 %7, i32 -71, i32 0
+  %4 = icmp ult i64 %i.m, 2
+  %..i18 = select i1 %4, i32 -71, i32 0
   %.0.i19 = select i1 %i.n, i32 %i.o, i32 %..i18  ; 2 uses
   %i.p = icmp slt i32 %.0.i19, 0
   br i1 %i.p, label %bb.f, label %bb.d
@@ -2602,8 +2576,7 @@ drm_dp_dpcd_read_byte.exit.thread10.i:            ; preds = %drm_dp_dpcd_read_by
   %i.y = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12370, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.z = icmp slt i64 %i.y, 0
   %i.aa = trunc nsw i64 %i.y to i32
-  %8 = and i64 %i.y, 4294967295
-  %i.ab = icmp eq i64 %8, 0
+  %i.ab = icmp eq i64 %i.y, 0
   %..i.i8.i = select i1 %i.ab, i32 -71, i32 0
   %.0.i.i.i = select i1 %i.z, i32 %i.aa, i32 %..i.i8.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2653,8 +2626,7 @@ drm_dp_dpcd_read_byte.exit.thread10:              ; preds = %bb.b, %drm_dp_dpcd_
   %i.l = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 12370, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.m = icmp slt i64 %i.l, 0
   %i.n = trunc nsw i64 %i.l to i32
-  %2 = and i64 %i.l, 4294967295
-  %i.o = icmp eq i64 %2, 0
+  %i.o = icmp eq i64 %i.l, 0
   %..i.i8 = select i1 %i.o, i32 -71, i32 0
   %.0.i.i = select i1 %i.m, i32 %i.n, i32 %..i.i8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -2721,8 +2693,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.c
   %i.t = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) %.020, ptr noundef nonnull %i.a, i64 noundef range(i64 1, 129) %.0) #17 ; 3 uses
   %i.u = icmp slt i64 %i.t, 0
   %i.v = trunc nsw i64 %i.t to i32
-  %3 = and i64 %i.t, 4294967295
-  %i.w = icmp samesign ult i64 %3, %.0
+  %i.w = icmp ult i64 %i.t, %.0
   %..i = select i1 %i.w, i32 -71, i32 0
   %.0.i = select i1 %i.u, i32 %i.v, i32 %..i      ; 3 uses
   %i.x = icmp slt i32 %.0.i, 0
@@ -2775,8 +2746,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 1828, ptr noundef nonnull %i.d, i64 noundef 1) #17 ; 3 uses
   %i.l = icmp slt i64 %i.k, 0
   %i.m = trunc nsw i64 %i.k to i32
-  %3 = and i64 %i.k, 4294967295
-  %i.n = icmp eq i64 %3, 0
+  %i.n = icmp eq i64 %i.k, 0
   %..i.i = select i1 %i.n, i32 -71, i32 0
   %.0.i.i = select i1 %i.l, i32 %i.m, i32 %..i.i  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
@@ -2812,8 +2782,7 @@ bb.f:                                             ; preds = %bb.e
   %i.x = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 1832, ptr noundef nonnull %i.c, i64 noundef 1) #17 ; 3 uses
   %i.y = icmp slt i64 %i.x, 0
   %i.z = trunc nsw i64 %i.x to i32
-  %4 = and i64 %i.x, 4294967295
-  %i.aa = icmp eq i64 %4, 0
+  %i.aa = icmp eq i64 %i.x, 0
   %..i.i47 = select i1 %i.aa, i32 -71, i32 0
   %.0.i.i48 = select i1 %i.y, i32 %i.z, i32 %..i.i47 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
@@ -2848,8 +2817,7 @@ bb.j:                                             ; preds = %__drm_to_dev.exit50
   %i.aj = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 1825, ptr noundef nonnull %i.b, i64 noundef 1) #17 ; 3 uses
   %i.ak = icmp slt i64 %i.aj, 0
   %i.al = trunc nsw i64 %i.aj to i32
-  %5 = and i64 %i.aj, 4294967295
-  %i.am = icmp eq i64 %5, 0
+  %i.am = icmp eq i64 %i.aj, 0
   %..i.i51 = select i1 %i.am, i32 -71, i32 0
   %.0.i.i52 = select i1 %i.ak, i32 %i.al, i32 %..i.i51 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -2924,8 +2892,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.o
   %i.bl = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) %.020.i, ptr noundef nonnull %i.a, i64 noundef range(i64 1, 129) %.0.i) #17 ; 3 uses
   %i.bm = icmp slt i64 %i.bl, 0
   %i.bn = trunc nsw i64 %i.bl to i32
-  %6 = and i64 %i.bl, 4294967295
-  %i.bo = icmp samesign ult i64 %6, %.0.i
+  %i.bo = icmp ult i64 %i.bl, %.0.i
   %..i.i55 = select i1 %i.bo, i32 -71, i32 0
   %.0.i.i56 = select i1 %i.bm, i32 %i.bn, i32 %..i.i55 ; 3 uses
   %i.bp = icmp slt i32 %.0.i.i56, 0
@@ -3019,8 +2986,7 @@ drm_dp_dpcd_read_byte.exit.thread3:               ; preds = %bb.c, %drm_dp_dpcd_
   %i.q = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 1824, ptr noundef nonnull %i.a, i64 noundef 1) #17 ; 3 uses
   %i.r = icmp slt i64 %i.q, 0
   %i.s = trunc nsw i64 %i.q to i32
-  %2 = and i64 %i.q, 4294967295
-  %i.t = icmp eq i64 %2, 0
+  %i.t = icmp eq i64 %i.q, 0
   %..i.i16 = select i1 %i.t, i32 -71, i32 0
   %.0.i.i = select i1 %i.r, i32 %i.s, i32 %..i.i16 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -3412,8 +3378,7 @@ bb.af:                                            ; preds = %.lr.ph.i
   %i.ee = call i64 @drm_dp_dpcd_write(ptr noundef %0, i32 noundef range(i32 -2147483381, 12677) 1828, ptr noundef nonnull %i.c, i64 noundef 1) #17 ; 3 uses
   %i.ef = icmp slt i64 %i.ee, 0
   %i.eg = trunc nsw i64 %i.ee to i32
-  %8 = and i64 %i.ee, 4294967295
-  %i.eh = icmp eq i64 %8, 0
+  %i.eh = icmp eq i64 %i.ee, 0
   %..i.i167.i = select i1 %i.eh, i32 -71, i32 0
   %.0.i.i.i = select i1 %i.ef, i32 %i.eg, i32 %..i.i167.i ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
@@ -3816,8 +3781,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.f
   %i.ai = call i64 @drm_dp_dpcd_write(ptr noundef %i.n, i32 noundef range(i32 -2147483381, 12677) %.020.i, ptr noundef nonnull %i.a, i64 noundef range(i64 1, 129) %.0.i18) #17 ; 3 uses
   %i.aj = icmp slt i64 %i.ai, 0
   %i.ak = trunc nsw i64 %i.ai to i32
-  %1 = and i64 %i.ai, 4294967295
-  %i.al = icmp samesign ult i64 %1, %.0.i18
+  %i.al = icmp ult i64 %i.ai, %.0.i18
   %..i.i = select i1 %i.al, i32 -71, i32 0
   %.0.i.i = select i1 %i.aj, i32 %i.ak, i32 %..i.i ; 3 uses
   %i.am = icmp slt i32 %.0.i.i, 0

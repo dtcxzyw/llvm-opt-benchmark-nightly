@@ -204,16 +204,14 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %i.au, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %.loopexit
-  %1 = trunc nuw nsw i64 %indvars.iv44.i.lcssa to i32
-  %2 = and i64 %indvars.iv.next45.i.lcssa, 4294967295
-  %i.av = getelementptr inbounds nuw i8, ptr @s1, i64 %2
+  %1 = getelementptr inbounds nuw i8, ptr @s1, i64 %indvars.iv44.i.lcssa ; 2 uses
+  %2 = trunc nuw nsw i64 %indvars.iv44.i.lcssa to i32
+  %i.av = getelementptr inbounds nuw i8, ptr @s1, i64 %indvars.iv.next45.i.lcssa
   store i8 46, ptr %i.av, align 1, !tbaa !35
-  %3 = and i64 %indvars.iv44.i.lcssa, 4294967295
-  %4 = getelementptr inbounds nuw i8, ptr @s1, i64 %3 ; 2 uses
-  %i.aw = getelementptr inbounds nuw i8, ptr %4, i64 2
+  %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 2
   store i8 46, ptr %i.aw, align 1, !tbaa !35
-  %i.ax = add nuw nsw i32 %1, 4
-  %i.ay = getelementptr inbounds nuw i8, ptr %4, i64 3
+  %i.ax = add nuw nsw i32 %2, 4
+  %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 3
   store i8 46, ptr %i.ay, align 1, !tbaa !35
   br label %ps1.exit
 
@@ -616,16 +614,14 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %i.ap, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %.loopexit62
-  %1 = trunc nsw i64 %indvars.iv44.lcssa to i32
-  %2 = and i64 %indvars.iv.next45.lcssa, 4294967295
-  %i.aq = getelementptr inbounds nuw i8, ptr @s1, i64 %2
+  %1 = getelementptr inbounds nuw i8, ptr @s1, i64 %indvars.iv44.lcssa ; 2 uses
+  %2 = trunc nsw i64 %indvars.iv44.lcssa to i32
+  %i.aq = getelementptr inbounds nuw i8, ptr @s1, i64 %indvars.iv.next45.lcssa
   store i8 46, ptr %i.aq, align 1, !tbaa !35
-  %3 = and i64 %indvars.iv44.lcssa, 4294967295
-  %4 = getelementptr inbounds nuw i8, ptr @s1, i64 %3 ; 2 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 2
+  %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 2
   store i8 46, ptr %i.ar, align 1, !tbaa !35
-  %i.as = add nuw nsw i32 %1, 4
-  %i.at = getelementptr inbounds nuw i8, ptr %4, i64 3
+  %i.as = add nuw nsw i32 %2, 4
+  %i.at = getelementptr inbounds nuw i8, ptr %1, i64 3
   store i8 46, ptr %i.at, align 1, !tbaa !35
   br label %.loopexit
 

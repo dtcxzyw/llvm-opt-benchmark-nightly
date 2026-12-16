@@ -204,7 +204,7 @@ bb.gd:                                            ; preds = %bb.gc, %bb.gb
   %i.aap = load i32, ptr %i.v, align 4, !tbaa !7  ; 2 uses
   %i.aaq = shl nsw i32 %i.aap, 1
   %i.aar = sext i32 %i.aaq to i64                 ; 2 uses
-  %i.aas = call noalias ptr @malloc(i64 noundef %i.aar) #14 ; 6 uses
+  %i.aas = call noalias ptr @malloc(i64 noundef %i.aar) #14 ; 5 uses
   %i.aat = call noalias ptr @malloc(i64 noundef %i.aar) #14 ; 5 uses
   %i.aau = sext i32 %i.aap to i64
   %i.aav = shl nsw i64 %i.aau, 1
@@ -380,9 +380,9 @@ bb.gs:                                            ; preds = %bb.gr, %._crit_edge
 
 .lr.ph608.i:                                      ; preds = %bb.gt, %.lr.ph608.preheader.i
   %indvars.iv674.i = phi i64 [ %i.add, %.lr.ph608.preheader.i ], [ %indvars.iv.next675.i, %bb.gt ] ; 4 uses
-  %indvars.iv.next675.i = add nsw i64 %indvars.iv674.i, -1 ; 6 uses
+  %indvars.iv.next675.i = add nsw i64 %indvars.iv674.i, -1 ; 5 uses
   %i.adf = getelementptr inbounds nuw i8, ptr %i.aas, i64 %indvars.iv.next675.i
-  %i.adg = load i8, ptr %i.adf, align 1, !tbaa !157 ; 2 uses
+  %i.adg = load i8, ptr %i.adf, align 1, !tbaa !157 ; 3 uses
   %i.adh = icmp ult i8 %i.adg, %i.abr
   br i1 %i.adh, label %bb.gt, label %bb.gu
 
@@ -398,10 +398,7 @@ bb.gt:                                            ; preds = %.lr.ph608.i
 
 bb.gu:                                            ; preds = %.lr.ph608.i
   %i.adm = trunc nuw nsw i64 %indvars.iv674.i to i32 ; 2 uses
-  %3 = and i64 %indvars.iv.next675.i, 4294967295
-  %4 = getelementptr inbounds nuw i8, ptr %i.aas, i64 %3
-  %5 = load i8, ptr %4, align 1, !tbaa !157
-  %i.adn = icmp eq i8 %5, %i.abr
+  %i.adn = icmp eq i8 %i.adg, %i.abr
   br i1 %i.adn, label %bb.gv, label %.critedge13.i
 
 bb.gv:                                            ; preds = %bb.gu

@@ -202,9 +202,9 @@ bb.r:                                             ; preds = %bb.q
   br label %mmap_lock.exit
 
 mmap_lock.exit:                                   ; preds = %bb.q, %bb.r
-  %i.ac = tail call i32 @getpagesize() #15        ; 7 uses
-  %i.ad = sext i32 %i.ac to i64                   ; 4 uses
-  %i.ae = sub nsw i64 0, %i.ad
+  %i.ac = tail call i32 @getpagesize() #15        ; 6 uses
+  %i.ad = sext i32 %i.ac to i64                   ; 7 uses
+  %i.ae = sub nsw i64 0, %i.ad                    ; 2 uses
   %i.af = load i64, ptr @reserved_va, align 8
   %.not.i40 = icmp eq i64 %i.af, 0
   br i1 %.not.i40, label %bb.z, label %bb.s
@@ -607,17 +607,15 @@ bb.cd:                                            ; preds = %bb.cb, %bb.ca
   %i.gi = add i64 %i.k, -1
   %i.gj = add i64 %i.gi, %.157.i                  ; 8 uses
   %i.gk = and i64 %.157.i, %i.fe                  ; 4 uses
-  %7 = zext nneg i32 %i.ac to i64                 ; 4 uses
-  %i.gl = add nsw i64 %7, -1
+  %i.gl = add nsw i64 %i.ad, -1
   %i.gm = add i64 %i.gl, %i.gj
-  %8 = sub nsw i64 0, %7
-  %i.gn = and i64 %i.gm, %8
+  %i.gn = and i64 %i.gm, %i.ae
   %i.go = add i64 %i.gn, -1                       ; 3 uses
   %.not164.i.i = icmp eq i64 %i.gk, %.157.i
   br i1 %.not164.i.i, label %bb.ci, label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cd
-  %i.gp = add i64 %i.gk, %7                       ; 2 uses
+  %i.gp = add i64 %i.gk, %i.ad                    ; 2 uses
   %i.gq = add i64 %i.gp, -1                       ; 2 uses
   %.not165.i.i = icmp ugt i64 %i.gj, %i.gq
   br i1 %.not165.i.i, label %bb.ch, label %bb.cf
@@ -640,7 +638,7 @@ bb.ci:                                            ; preds = %bb.ch, %bb.cd
   br i1 %i.gu, label %bb.cj, label %bb.ck
 
 bb.cj:                                            ; preds = %bb.ci
-  %i.gv = sub i64 %i.go, %7                       ; 2 uses
+  %i.gv = sub i64 %i.go, %i.ad                    ; 2 uses
   %i.gw = add i64 %i.gv, 1                        ; 3 uses
   %i.gx = sub i64 %5, %.157.i
   %i.gy = add i64 %i.gx, %i.gw

@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.p
 
 bb.p:                                             ; preds = %.lr.ph, %bb.o
   %indvars.iv142159 = phi i64 [ %i.bg, %.lr.ph ], [ %indvars.iv.next143, %bb.o ] ; 2 uses
-  %indvars.iv.next143 = add nsw i64 %indvars.iv142159, -1 ; 4 uses
+  %indvars.iv.next143 = add nsw i64 %indvars.iv142159, -1 ; 5 uses
   %i.bi = load ptr, ptr %i.s, align 8, !tbaa !52
   %i.bj = getelementptr inbounds [160 x i8], ptr %i.bi, i64 %indvars.iv.next143
   %i.bk = call i32 @fits_strcasecmp(ptr noundef nonnull %i.a, ptr noundef %i.bj) #16
@@ -216,11 +216,10 @@ bb.q:                                             ; preds = %bb.p
   br i1 %i.bl, label %bb.r, label %.thread
 
 bb.r:                                             ; preds = %bb.q
-  %5 = and i64 %indvars.iv.next143, 4294967295    ; 2 uses
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.c, i64 %5
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv.next143
   store i8 1, ptr %i.bm, align 1, !tbaa !24
   %i.bn = load ptr, ptr %i.q, align 8, !tbaa !30
-  %i.bo = getelementptr inbounds nuw [272 x i8], ptr %i.bn, i64 %5 ; 4 uses
+  %i.bo = getelementptr inbounds nuw [272 x i8], ptr %i.bn, i64 %indvars.iv.next143 ; 4 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 84
   %i.bq = load i32, ptr %i.bp, align 4, !tbaa !64
   switch i32 %i.bq, label %bb.v [

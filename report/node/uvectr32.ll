@@ -204,14 +204,10 @@ bb.c:                                             ; preds = %bb.b
   %i.t = trunc nuw nsw i64 %indvars.iv.i to i32
   %i.u = add nsw i32 %i.j, -1                     ; 2 uses
   %i.v = icmp sgt i32 %i.u, %i.t
-  br i1 %i.v, label %.lr.ph.i10, label %_ZN6icu_789UVector3215removeElementAtEi.exit
+  br i1 %i.v, label %bb.d, label %_ZN6icu_789UVector3215removeElementAtEi.exit
 
-.lr.ph.i10:                                       ; preds = %.preheader.i
-  %2 = and i64 %indvars.iv.i, 4294967295
-  br label %bb.d
-
-bb.d:                                             ; preds = %bb.d, %.lr.ph.i10
-  %indvars.iv.i11 = phi i64 [ %2, %.lr.ph.i10 ], [ %indvars.iv.next.i12, %bb.d ] ; 2 uses
+bb.d:                                             ; preds = %.preheader.i, %bb.d
+  %indvars.iv.i11 = phi i64 [ %indvars.iv.next.i12, %bb.d ], [ %indvars.iv.i, %.preheader.i ] ; 2 uses
   %i.w = load ptr, ptr %i.f, align 8              ; 2 uses
   %indvars.iv.next.i12 = add nuw nsw i64 %indvars.iv.i11, 1 ; 3 uses
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.w, i64 %indvars.iv.next.i12

@@ -202,8 +202,8 @@ bb.aq:                                            ; preds = %bb.am
   %i.hj = add nuw nsw i64 %i.hi, 4294967295
   %i.hk = and i64 %i.hj, 4294967295               ; 2 uses
   %i.hl = getelementptr inbounds nuw i8, ptr @_upb_FieldType_SizeLg2_dont_copy_me__upb_internal_use_only.size, i64 %i.hk
-  %i.hm = load i8, ptr %i.hl, align 1, !tbaa !25  ; 2 uses
-  %5 = zext nneg i8 %i.hm to i64
+  %i.hm = load i8, ptr %i.hl, align 1, !tbaa !25
+  %5 = sext i8 %i.hm to i64                       ; 2 uses
   %i.hn = shl i64 4, %5
   %i.ho = add nuw i64 %i.hn, 28
   %i.hp = and i64 %i.ho, -8                       ; 3 uses
@@ -233,11 +233,10 @@ bb.ar:                                            ; preds = %upb_Arena_Malloc.ex
 
 _upb_Decoder_CreateArray.exit:                    ; preds = %upb_Arena_Malloc.exit.thread.i.i.i91, %upb_Arena_Malloc.exit.i.i.i92
   %.0.i19.i.i.i = phi ptr [ %.val.i.i.i.i89, %upb_Arena_Malloc.exit.thread.i.i.i91 ], [ %i.hv, %upb_Arena_Malloc.exit.i.i.i92 ] ; 6 uses
-  %6 = sext i8 %i.hm to i64
   %i.hx = getelementptr inbounds nuw i8, ptr %.0.i19.i.i.i, i64 24
   %i.hy = icmp ne i64 %i.hk, 7
   %.neg.i.i.i.i = sext i1 %i.hy to i64
-  %i.hz = add nsw i64 %.neg.i.i.i.i, %6
+  %i.hz = add nsw i64 %.neg.i.i.i.i, %5
   %i.ia = ptrtoint ptr %i.hx to i64
   %i.ib = or i64 %i.hz, %i.ia
   store i64 %i.ib, ptr %.0.i19.i.i.i, align 8, !tbaa !45

@@ -204,12 +204,8 @@ Gia_ObjIsHead.exit:                               ; preds = %bb.b
   %i.s = trunc nuw nsw i64 %indvars.iv.next125 to i32
   br label %bb.c
 
-.lr.ph107:                                        ; preds = %bb.v
-  %wide.trip.count = and i64 %indvars.iv.next, 4294967295
-  br label %bb.w
-
 bb.c:                                             ; preds = %.lr.ph96, %bb.v
-  %indvars.iv = phi i64 [ 0, %.lr.ph96 ], [ %indvars.iv.next, %bb.v ] ; 7 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph96 ], [ %indvars.iv.next, %bb.v ] ; 8 uses
   %storemerge104 = phi ptr [ %.promoted103, %.lr.ph96 ], [ %storemerge105, %bb.v ] ; 6 uses
   %spec.select.sink.i102 = phi i32 [ %.promoted100, %.lr.ph96 ], [ %spec.select.sink.i101, %bb.v ] ; 3 uses
   %.15495 = phi i32 [ %.053111, %.lr.ph96 ], [ %i.t, %bb.v ]
@@ -262,7 +258,7 @@ bb.k:                                             ; preds = %bb.i
 Vec_IntPush.exit:                                 ; preds = %bb.g, %bb.f, %bb.k, %bb.j, %bb.c, %bb.h
   %storemerge105 = phi ptr [ %storemerge104, %bb.c ], [ %storemerge104, %bb.h ], [ %i.y, %bb.g ], [ %i.x, %bb.f ], [ %i.ae, %bb.j ], [ %i.af, %bb.k ] ; 7 uses
   %spec.select.sink.i101 = phi i32 [ %spec.select.sink.i102, %bb.c ], [ %spec.select.sink.i102, %bb.h ], [ 16, %bb.g ], [ 16, %bb.f ], [ %spec.select.i, %bb.j ], [ %spec.select.i, %bb.k ] ; 3 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.ag = getelementptr inbounds nuw [4 x i8], ptr %storemerge105, i64 %indvars.iv
   store i32 %.06193, ptr %i.ag, align 4, !tbaa !45
   %.val75 = load ptr, ptr %i.h, align 8, !tbaa !57
@@ -349,10 +345,10 @@ bb.v:                                             ; preds = %Vec_IntPush.exit84,
   %i.bd = getelementptr inbounds nuw [4 x i8], ptr %.val73, i64 %i.ah
   %i.be = load i32, ptr %i.bd, align 4, !tbaa !45 ; 2 uses
   %i.bf = icmp sgt i32 %i.be, 0
-  br i1 %i.bf, label %bb.c, label %.lr.ph107, !llvm.loop !176
+  br i1 %i.bf, label %bb.c, label %bb.w, !llvm.loop !176
 
-bb.w:                                             ; preds = %.lr.ph107, %bb.w
-  %indvars.iv121 = phi i64 [ 0, %.lr.ph107 ], [ %indvars.iv.next122, %bb.w ] ; 2 uses
+bb.w:                                             ; preds = %bb.v, %bb.w
+  %indvars.iv121 = phi i64 [ %indvars.iv.next122, %bb.w ], [ 0, %bb.v ] ; 3 uses
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %storemerge105, i64 %indvars.iv121
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !45
   %i.bi = load ptr, ptr %i.h, align 8, !tbaa !57
@@ -374,8 +370,8 @@ bb.w:                                             ; preds = %.lr.ph107, %bb.w
   %i.bv = load ptr, ptr %i.i, align 8, !tbaa !58
   %i.bw = getelementptr inbounds [4 x i8], ptr %i.bv, i64 %i.bj
   store i32 0, ptr %i.bw, align 4, !tbaa !45
-  %indvars.iv.next122 = add nuw nsw i64 %indvars.iv121, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next122, %wide.trip.count
+  %indvars.iv.next122 = add nuw nsw i64 %indvars.iv121, 1
+  %exitcond.not = icmp eq i64 %indvars.iv121, %indvars.iv
   br i1 %exitcond.not, label %.critedge2, label %bb.w, !llvm.loop !177
 
 .critedge2:                                       ; preds = %bb.w

@@ -205,7 +205,7 @@ _ZN5clang10LazyVectorIPNS_15TypedefNameDeclENS_18ExternalSemaSourceEXadL_ZNS3_18
   br label %bb.af
 
 bb.af:                                            ; preds = %.lr.ph282, %bb.al
-  %indvars.iv = phi i64 [ %i.fn, %.lr.ph282 ], [ %indvars.iv.next, %bb.al ] ; 5 uses
+  %indvars.iv = phi i64 [ %i.fn, %.lr.ph282 ], [ %indvars.iv.next, %bb.al ] ; 4 uses
   %i.fo = icmp slt i64 %indvars.iv, 0             ; 2 uses
   br i1 %i.fo, label %bb.ag, label %bb.ah
 
@@ -239,19 +239,17 @@ bb.ai:                                            ; preds = %_ZNK5clang10LazyVec
 
 bb.aj:                                            ; preds = %bb.ai
   %i.fz = load ptr, ptr %i.fa, align 8, !tbaa !53
-  %22 = getelementptr inbounds nuw [8 x i8], ptr %i.fz, i64 %i.fm
-  %i.ga = getelementptr inbounds [8 x i8], ptr %22, i64 %indvars.iv
+  %i.ga = getelementptr inbounds nuw [8 x i8], ptr %i.fz, i64 %i.fm
   br label %_ZNK5clang10LazyVectorIPNS_15TypedefNameDeclENS_18ExternalSemaSourceEXadL_ZNS3_18ReadExtVectorDeclsERN4llvm15SmallVectorImplIS2_EEEELj2ELj2EE8iteratordeEv.exit153
 
 bb.ak:                                            ; preds = %bb.ai
   %i.gb = load ptr, ptr %i.fl, align 8, !tbaa !53
-  %23 = and i64 %indvars.iv, 4294967295
-  %24 = getelementptr inbounds nuw [8 x i8], ptr %i.gb, i64 %23
   br label %_ZNK5clang10LazyVectorIPNS_15TypedefNameDeclENS_18ExternalSemaSourceEXadL_ZNS3_18ReadExtVectorDeclsERN4llvm15SmallVectorImplIS2_EEEELj2ELj2EE8iteratordeEv.exit153
 
 _ZNK5clang10LazyVectorIPNS_15TypedefNameDeclENS_18ExternalSemaSourceEXadL_ZNS3_18ReadExtVectorDeclsERN4llvm15SmallVectorImplIS2_EEEELj2ELj2EE8iteratordeEv.exit153: ; preds = %bb.aj, %bb.ak
-  %.0.i152.a = phi ptr [ %i.ga, %bb.aj ], [ %24, %bb.ak ]
-  %i.gc = load ptr, ptr %.0.i152.a, align 8, !tbaa !2007
+  %.0.i152.a = phi ptr [ %i.ga, %bb.aj ], [ %i.gb, %bb.ak ]
+  %.0.i152 = getelementptr inbounds [8 x i8], ptr %.0.i152.a, i64 %indvars.iv
+  %i.gc = load ptr, ptr %.0.i152, align 8, !tbaa !2007
   %i.gd = call i64 @_ZNK5clang10ASTContext14getTypedefTypeENS_21ElaboratedTypeKeywordENS_19NestedNameSpecifierEPKNS_15TypedefNameDeclENS_8QualTypeESt8optionalIbE(ptr noundef nonnull align 8 dereferenceable(23904) %i.fy, i32 noundef 6, i64 0, ptr noundef %i.gc, i64 0, i16 0) #23
   br label %.critedge143
 

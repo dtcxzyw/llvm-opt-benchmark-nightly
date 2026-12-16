@@ -205,15 +205,11 @@ bb.a:
   %i.g = trunc nsw i64 %indvars.iv.next to i32    ; 7 uses
   %i.h = sdiv i32 %i.g, 2
   %.not125 = icmp eq i64 %indvars.iv, 0
-  br i1 %.not125, label %Vec_IntFree.exit65.sink.split, label %.preheader68.preheader
-
-.preheader68.preheader:                           ; preds = %.critedge.preheader
-  %2 = and i64 %indvars.iv.next, 4294967295       ; 2 uses
-  br label %.preheader68
+  br i1 %.not125, label %Vec_IntFree.exit65.sink.split, label %.preheader68
 
 bb.b:                                             ; preds = %.lr.ph, %Vec_IntPush.exit
   %indvars.iv94 = phi i64 [ 1, %.lr.ph ], [ %indvars.iv.next95, %Vec_IntPush.exit ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %Vec_IntPush.exit ] ; 8 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %Vec_IntPush.exit ] ; 10 uses
   %storemerge75 = phi ptr [ %i.a, %.lr.ph ], [ %storemerge76, %Vec_IntPush.exit ] ; 6 uses
   %spec.select.sink.i73 = phi i32 [ 100, %.lr.ph ], [ %spec.select.sink.i72, %Vec_IntPush.exit ] ; 3 uses
   %i.i = phi ptr [ %i.c, %.lr.ph ], [ %i.ac, %Vec_IntPush.exit ]
@@ -270,7 +266,7 @@ bb.j:                                             ; preds = %bb.h
 Vec_IntPush.exit:                                 ; preds = %bb.f, %bb.e, %bb.j, %bb.i, %bb.b, %bb.g
   %storemerge76 = phi ptr [ %storemerge75, %bb.b ], [ %storemerge75, %bb.g ], [ %i.t, %bb.f ], [ %i.s, %bb.e ], [ %i.z, %bb.i ], [ %i.aa, %bb.j ] ; 14 uses
   %spec.select.sink.i72 = phi i32 [ %spec.select.sink.i73, %bb.b ], [ %spec.select.sink.i73, %bb.g ], [ 16, %bb.f ], [ 16, %bb.e ], [ %spec.select.i, %bb.i ], [ %spec.select.i, %bb.j ]
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %storemerge76, i64 %indvars.iv
   store i32 %i.o, ptr %i.ab, align 4, !tbaa !69
   %indvars.iv.next95 = add nuw nsw i64 %indvars.iv94, 1 ; 2 uses
@@ -281,8 +277,8 @@ Vec_IntPush.exit:                                 ; preds = %bb.f, %bb.e, %bb.j,
   %i.af = icmp slt i64 %indvars.iv.next95, %i.ae
   br i1 %i.af, label %bb.b, label %.critedge.preheader, !llvm.loop !107
 
-.preheader68:                                     ; preds = %.preheader68.preheader, %.critedge
-  %.090 = phi i32 [ %i.az, %.critedge ], [ 0, %.preheader68.preheader ] ; 3 uses
+.preheader68:                                     ; preds = %.critedge.preheader, %.critedge
+  %.090 = phi i32 [ %i.az, %.critedge ], [ 0, %.critedge.preheader ] ; 3 uses
   %i.ag = icmp slt i32 %.090, %i.g
   br i1 %i.ag, label %.lr.ph78, label %.critedge2
 
@@ -291,15 +287,15 @@ Vec_IntPush.exit:                                 ; preds = %bb.f, %bb.e, %bb.j,
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph78, %bb.l
-  %indvars.iv99 = phi i64 [ %i.ah, %.lr.ph78 ], [ %indvars.iv.next100, %bb.l ] ; 3 uses
+  %indvars.iv99 = phi i64 [ %i.ah, %.lr.ph78 ], [ %indvars.iv.next100, %bb.l ] ; 4 uses
   %i.ai = getelementptr inbounds [4 x i8], ptr %storemerge76, i64 %indvars.iv99
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !69
   %.not = icmp eq i32 %i.aj, 1
   br i1 %.not, label %bb.l, label %.critedge2.loopexit
 
 bb.l:                                             ; preds = %bb.k
-  %indvars.iv.next100 = add nsw i64 %indvars.iv99, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next100, %2
+  %indvars.iv.next100 = add nsw i64 %indvars.iv99, 1
+  %exitcond.not = icmp eq i64 %indvars.iv99, %indvars.iv
   br i1 %exitcond.not, label %.critedge4._crit_edge, label %bb.k, !llvm.loop !108
 
 .critedge2.loopexit:                              ; preds = %bb.k
@@ -320,15 +316,15 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.m
 
 bb.m:                                             ; preds = %.lr.ph82, %bb.n
-  %indvars.iv102 = phi i64 [ %i.an, %.lr.ph82 ], [ %indvars.iv.next103, %bb.n ] ; 3 uses
+  %indvars.iv102 = phi i64 [ %i.an, %.lr.ph82 ], [ %indvars.iv.next103, %bb.n ] ; 4 uses
   %i.ao = getelementptr inbounds [4 x i8], ptr %storemerge76, i64 %indvars.iv102
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !69
   %.not66 = icmp eq i32 %i.ap, 1
   br i1 %.not66, label %.critedge4.loopexit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %indvars.iv.next103 = add nsw i64 %indvars.iv102, 1 ; 2 uses
-  %exitcond105.not = icmp eq i64 %indvars.iv.next103, %2
+  %indvars.iv.next103 = add nsw i64 %indvars.iv102, 1
+  %exitcond105.not = icmp eq i64 %indvars.iv102, %indvars.iv
   br i1 %exitcond105.not, label %.critedge4._crit_edge, label %bb.m, !llvm.loop !109
 
 .critedge4.loopexit:                              ; preds = %bb.m

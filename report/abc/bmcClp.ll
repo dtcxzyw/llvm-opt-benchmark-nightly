@@ -205,7 +205,6 @@ Vec_IntPush.exit190:                              ; preds = %bb.t, %bb.s, %bb.x,
   %.promoted357 = load i32, ptr %i.s, align 8, !tbaa !44
   %.promoted360 = load ptr, ptr %i.y, align 8, !tbaa !33
   %i.ci = sext i32 %.promoted355 to i64
-  %wide.trip.count = and i64 %indvars.iv.next.lcssa.sink, 4294967295
   br label %bb.y
 
 ..critedge.preheader_crit_edge:                   ; preds = %Vec_IntPush.exit198
@@ -292,7 +291,7 @@ Vec_IntPush.exit198:                              ; preds = %bb.ac, %bb.ab, %bb.
   %i.dg = getelementptr inbounds [4 x i8], ptr %storemerge329362, i64 %indvars.iv407
   store i32 %i.ct, ptr %i.dg, align 4, !tbaa !34
   %indvars.iv.next410 = add nuw nsw i64 %indvars.iv409, 1 ; 2 uses
-  %exitcond414.not = icmp eq i64 %indvars.iv.next410, %wide.trip.count
+  %exitcond414.not = icmp eq i64 %indvars.iv.next410, %indvars.iv.next.lcssa.sink
   br i1 %exitcond414.not, label %..critedge.preheader_crit_edge, label %bb.y, !llvm.loop !142
 
 bb.ah:                                            ; preds = %.lr.ph364, %.critedge

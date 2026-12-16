@@ -205,12 +205,11 @@ bb.a:
   br label %.preheader
 
 .loopexit:                                        ; preds = %_ZNK3gmx8internal30AnalysisNeighborhoodSearchImpl13initCellRangeEPKfPiS4_i.exit
-  %6 = and i64 %indvars.iv48, 4294967295          ; 2 uses
-  %i.z = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %6 ; 2 uses
+  %i.z = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv48 ; 2 uses
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !48  ; 2 uses
   %i.ab = add nsw i32 %i.aa, 1
   store i32 %i.ab, ptr %i.z, align 4, !tbaa !48
-  %i.ac = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %6
+  %i.ac = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv48
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !48
   %.not = icmp slt i32 %i.aa, %i.ad
   br i1 %.not, label %.preheader, label %._crit_edge.loopexit, !llvm.loop !187
@@ -258,7 +257,7 @@ bb.b:                                             ; preds = %_ZNK3gmx8internal30
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.b
   %indvar = phi i64 [ 0, %.lr.ph.preheader ], [ %indvar.next, %bb.b ] ; 3 uses
-  %indvars.iv48 = phi i64 [ %.133, %.lr.ph.preheader ], [ %indvars.iv.next49, %bb.b ] ; 11 uses
+  %indvars.iv48 = phi i64 [ %.133, %.lr.ph.preheader ], [ %indvars.iv.next49, %bb.b ] ; 12 uses
   %reass.sub53 = sub i64 %indvar, %.133
   %indvars.iv.next49 = add nsw i64 %indvars.iv48, -1 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #35

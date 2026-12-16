@@ -205,7 +205,7 @@ Vec_WrdAlloc.exit:                                ; preds = %Vec_IntAlloc.exit.t
 
 bb.c:                                             ; preds = %.lr.ph, %Vec_WrdPush.exit
   %indvars.iv59 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next60, %Vec_WrdPush.exit ] ; 3 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %Vec_WrdPush.exit ] ; 7 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %Vec_WrdPush.exit ] ; 8 uses
   %storemerge3946 = phi ptr [ %.promoted45, %.lr.ph ], [ %storemerge3947, %Vec_WrdPush.exit ] ; 6 uses
   %spec.select.sink.i44 = phi i32 [ %spec.store.select.i, %.lr.ph ], [ %spec.select.sink.i43, %Vec_WrdPush.exit ] ; 3 uses
   %.val24 = load ptr, ptr %i.q, align 8, !tbaa !107
@@ -261,7 +261,7 @@ bb.k:                                             ; preds = %bb.i
 Vec_WrdPush.exit:                                 ; preds = %bb.g, %bb.f, %bb.k, %bb.j, %bb.c, %bb.h
   %storemerge3947 = phi ptr [ %storemerge3946, %bb.c ], [ %storemerge3946, %bb.h ], [ %i.aa, %bb.g ], [ %i.z, %bb.f ], [ %i.ag, %bb.j ], [ %i.ah, %bb.k ] ; 5 uses
   %spec.select.sink.i43 = phi i32 [ %spec.select.sink.i44, %bb.c ], [ %spec.select.sink.i44, %bb.h ], [ 16, %bb.g ], [ 16, %bb.f ], [ %spec.select.i, %bb.j ], [ %spec.select.i, %bb.k ]
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ai = getelementptr inbounds nuw [8 x i8], ptr %storemerge3947, i64 %indvars.iv
   store i64 %i.v, ptr %i.ai, align 8, !tbaa !109
   %indvars.iv.next60 = add nuw nsw i64 %indvars.iv59, 1 ; 2 uses
@@ -277,11 +277,10 @@ Vec_WrdPush.exit:                                 ; preds = %bb.g, %bb.f, %bb.k,
   %.promoted52 = load i32, ptr %i.c, align 8, !tbaa !58
   %.promoted55 = load ptr, ptr %i.n, align 8, !tbaa !29
   %i.am = sext i32 %.promoted50 to i64
-  %wide.trip.count = and i64 %indvars.iv.next, 4294967295
   br label %bb.l
 
 bb.l:                                             ; preds = %.critedge, %Vec_IntPush.exit
-  %indvars.iv66 = phi i64 [ 0, %.critedge ], [ %indvars.iv.next67, %Vec_IntPush.exit ] ; 2 uses
+  %indvars.iv66 = phi i64 [ 0, %.critedge ], [ %indvars.iv.next67, %Vec_IntPush.exit ] ; 3 uses
   %indvars.iv64 = phi i64 [ %i.am, %.critedge ], [ %indvars.iv.next65, %Vec_IntPush.exit ] ; 7 uses
   %storemerge56 = phi ptr [ %.promoted55, %.critedge ], [ %storemerge57, %Vec_IntPush.exit ] ; 6 uses
   %spec.select.sink.i3654 = phi i32 [ %.promoted52, %.critedge ], [ %spec.select.sink.i3653, %Vec_IntPush.exit ] ; 3 uses
@@ -338,8 +337,8 @@ Vec_IntPush.exit:                                 ; preds = %bb.p, %bb.o, %bb.t,
   %indvars.iv.next65 = add nsw i64 %indvars.iv64, 1 ; 2 uses
   %i.bd = getelementptr inbounds [4 x i8], ptr %storemerge57, i64 %indvars.iv64
   store i32 %i.aq, ptr %i.bd, align 4, !tbaa !30
-  %indvars.iv.next67 = add nuw nsw i64 %indvars.iv66, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next67, %wide.trip.count
+  %indvars.iv.next67 = add nuw nsw i64 %indvars.iv66, 1
+  %exitcond.not = icmp eq i64 %indvars.iv66, %indvars.iv
   br i1 %exitcond.not, label %..critedge2_crit_edge, label %bb.l, !llvm.loop !560
 
 ..critedge2_crit_edge:                            ; preds = %Vec_IntPush.exit
@@ -742,8 +741,7 @@ Vec_PtrPush.exit:                                 ; preds = %bb.s, %bb.r, %bb.w,
   br i1 %i.co, label %Vec_PtrSort.exit, label %.sink.split.i
 
 .sink.split.i:                                    ; preds = %.critedge2
-  %2 = and i64 %indvars.iv.next156, 4294967295
-  tail call void @qsort(ptr noundef nonnull %storemerge137, i64 noundef %2, i64 noundef 8, ptr noundef nonnull @Gia_ManSortByValue) #34
+  tail call void @qsort(ptr noundef nonnull %storemerge137, i64 noundef %indvars.iv.next156, i64 noundef 8, ptr noundef nonnull @Gia_ManSortByValue) #34
   br label %Vec_PtrSort.exit
 
 Vec_PtrSort.exit:                                 ; preds = %Vec_PtrAlloc.exit, %.critedge2, %.sink.split.i

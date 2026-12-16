@@ -202,8 +202,7 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.q
   %.sroa.6.0.insert.ext.i.i.i.i.i.i.i = shl nuw nsw i64 %i.cm, 32
-  %.sroa.06.0.insert.ext.i.i.i.i.i.i.i = and i64 %i.cf, 4294967295
-  %.sroa.06.0.insert.insert.i.i.i.i.i.i.i = or disjoint i64 %.sroa.6.0.insert.ext.i.i.i.i.i.i.i, %.sroa.06.0.insert.ext.i.i.i.i.i.i.i
+  %.sroa.06.0.insert.insert.i.i.i.i.i.i.i = or i64 %.sroa.6.0.insert.ext.i.i.i.i.i.i.i, %i.cf
   call void @llvm.lifetime.end.p0(ptr nonnull %6), !noalias !77
   store i32 2, ptr %7, align 8, !tbaa !80, !noalias !77
   store i64 %.sroa.06.0.insert.insert.i.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !30, !noalias !77
@@ -551,8 +550,7 @@ bb.at:                                            ; preds = %bb.ar
 
 .thread139.i.i.i.i.i.i:                           ; preds = %bb.at
   %.sroa.6.0.insert.ext.i83.i.i.i.i.i.i = shl nuw nsw i64 %i.fs, 32
-  %.sroa.06.0.insert.ext.i84.i.i.i.i.i.i = and i64 %i.fl, 4294967295
-  %.sroa.06.0.insert.insert.i85.i.i.i.i.i.i = or disjoint i64 %.sroa.6.0.insert.ext.i83.i.i.i.i.i.i, %.sroa.06.0.insert.ext.i84.i.i.i.i.i.i
+  %.sroa.06.0.insert.insert.i85.i.i.i.i.i.i = or i64 %.sroa.6.0.insert.ext.i83.i.i.i.i.i.i, %i.fl
   call void @llvm.lifetime.end.p0(ptr nonnull %5), !noalias !77
   store i32 2, ptr %7, align 8, !tbaa !80, !noalias !77
   store i64 %.sroa.06.0.insert.insert.i85.i.i.i.i.i.i, ptr %i.aa, align 8, !tbaa !30, !noalias !77

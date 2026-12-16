@@ -205,9 +205,8 @@ bb.bs:                                            ; preds = %.lr.ph
   store i32 %i.nd, ptr %i.ai, align 4
   %i.ne = sub nuw nsw i32 16, %i.nd
   %i.nf = lshr i32 %i.mp, %i.ne
-  %8 = and i64 %indvars.iv, 4294967295
   %i.ng = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %i.nh = getelementptr inbounds nuw [4 x i8], ptr %i.ng, i64 %8
+  %i.nh = getelementptr inbounds nuw [4 x i8], ptr %i.ng, i64 %indvars.iv
   %i.ni = load i32, ptr %i.nh, align 4, !alias.scope !200, !noundef !5
   %i.nj = add i32 %i.ni, %i.nf
   %i.nk = and i32 %i.nj, 255
@@ -610,8 +609,7 @@ bb.fk:                                            ; preds = %.lr.ph697
   store i32 %i.abe, ptr %i.av, align 4
   %i.abf = sub nuw nsw i32 16, %i.abe
   %i.abg = lshr i32 %i.aaq, %i.abf
-  %9 = and i64 %indvars.iv876, 4294967295
-  %i.abh = getelementptr inbounds nuw [4 x i8], ptr %i.ph, i64 %9
+  %i.abh = getelementptr inbounds nuw [4 x i8], ptr %i.ph, i64 %indvars.iv876
   %i.abi = load i32, ptr %i.abh, align 4, !noundef !5
   %i.abj = add i32 %i.abi, %i.abg
   %i.abk = and i32 %i.abj, 255
@@ -1014,9 +1012,8 @@ bb.bs:                                            ; preds = %.lr.ph
   store i32 %i.nd, ptr %i.ai, align 4
   %i.ne = sub nuw nsw i32 16, %i.nd
   %i.nf = lshr i32 %i.mp, %i.ne
-  %8 = and i64 %indvars.iv, 4294967295
   %i.ng = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %i.nh = getelementptr inbounds nuw [4 x i8], ptr %i.ng, i64 %8
+  %i.nh = getelementptr inbounds nuw [4 x i8], ptr %i.ng, i64 %indvars.iv
   %i.ni = load i32, ptr %i.nh, align 4, !alias.scope !451, !noundef !5
   %i.nj = add i32 %i.ni, %i.nf
   %i.nk = and i32 %i.nj, 255
@@ -1419,8 +1416,7 @@ bb.fk:                                            ; preds = %.lr.ph697
   store i32 %i.abe, ptr %i.av, align 4
   %i.abf = sub nuw nsw i32 16, %i.abe
   %i.abg = lshr i32 %i.aaq, %i.abf
-  %9 = and i64 %indvars.iv876, 4294967295
-  %i.abh = getelementptr inbounds nuw [4 x i8], ptr %i.ph, i64 %9
+  %i.abh = getelementptr inbounds nuw [4 x i8], ptr %i.ph, i64 %indvars.iv876
   %i.abi = load i32, ptr %i.abh, align 4, !noundef !5
   %i.abj = add i32 %i.abi, %i.abg
   %i.abk = and i32 %i.abj, 255
@@ -1823,9 +1819,8 @@ bb.cp:                                            ; preds = %.lr.ph.i
   store i32 %i.mi, ptr %i.w, align 4, !noalias !741
   %i.mj = sub nuw nsw i32 16, %i.mi
   %i.mk = lshr i32 %i.lv, %i.mj
-  %5 = and i64 %indvars.iv.i, 4294967295
   %i.ml = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %i.mm = getelementptr inbounds nuw [4 x i8], ptr %i.ml, i64 %5
+  %i.mm = getelementptr inbounds nuw [4 x i8], ptr %i.ml, i64 %indvars.iv.i
   %i.mn = load i32, ptr %i.mm, align 4, !alias.scope !740, !noundef !5
   %i.mo = add i32 %i.mn, %i.mk
   %i.mp = and i32 %i.mo, 255
@@ -2228,8 +2223,7 @@ bb.gk:                                            ; preds = %.lr.ph
   store i32 %i.aaa, ptr %i.au, align 4
   %i.aab = sub nuw nsw i32 16, %i.aaa
   %i.aac = lshr i32 %i.zm, %i.aab
-  %6 = and i64 %indvars.iv, 4294967295
-  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %i.nq, i64 %6
+  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %i.nq, i64 %indvars.iv
   %i.aae = load i32, ptr %i.aad, align 4, !noundef !5
   %i.aaf = add i32 %i.aae, %i.aac
   %i.aag = and i32 %i.aaf, 255
@@ -2632,9 +2626,8 @@ bb.cp:                                            ; preds = %.lr.ph.i
   store i32 %i.mi, ptr %i.w, align 4, !noalias !1061
   %i.mj = sub nuw nsw i32 16, %i.mi
   %i.mk = lshr i32 %i.lv, %i.mj
-  %5 = and i64 %indvars.iv.i, 4294967295
   %i.ml = getelementptr inbounds nuw i8, ptr %3, i64 72
-  %i.mm = getelementptr inbounds nuw [4 x i8], ptr %i.ml, i64 %5
+  %i.mm = getelementptr inbounds nuw [4 x i8], ptr %i.ml, i64 %indvars.iv.i
   %i.mn = load i32, ptr %i.mm, align 4, !alias.scope !1060, !noundef !5
   %i.mo = add i32 %i.mn, %i.mk
   %i.mp = and i32 %i.mo, 255
@@ -3037,8 +3030,7 @@ bb.gk:                                            ; preds = %.lr.ph
   store i32 %i.aaa, ptr %i.au, align 4
   %i.aab = sub nuw nsw i32 16, %i.aaa
   %i.aac = lshr i32 %i.zm, %i.aab
-  %6 = and i64 %indvars.iv, 4294967295
-  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %i.nq, i64 %6
+  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %i.nq, i64 %indvars.iv
   %i.aae = load i32, ptr %i.aad, align 4, !noundef !5
   %i.aaf = add i32 %i.aae, %i.aac
   %i.aag = and i32 %i.aaf, 255
@@ -3441,8 +3433,7 @@ bb.ct:                                            ; preds = %.lr.ph
   store i32 %i.lp, ptr %i.w, align 4
   %i.lq = sub nuw nsw i32 16, %i.lp
   %i.lr = lshr i32 %i.lc, %i.lq
-  %5 = and i64 %indvars.iv, 4294967295
-  %i.ls = getelementptr inbounds nuw [4 x i8], ptr %i.as, i64 %5
+  %i.ls = getelementptr inbounds nuw [4 x i8], ptr %i.as, i64 %indvars.iv
   %i.lt = load i32, ptr %i.ls, align 4, !noundef !5
   %i.lu = add i32 %i.lt, %i.lr
   %i.lv = and i32 %i.lu, 255
@@ -3845,8 +3836,7 @@ bb.ct:                                            ; preds = %.lr.ph
   store i32 %i.lr, ptr %i.w, align 4
   %i.ls = sub nuw nsw i32 16, %i.lr
   %i.lt = lshr i32 %i.ld, %i.ls
-  %5 = and i64 %indvars.iv, 4294967295
-  %i.lu = getelementptr inbounds nuw [4 x i8], ptr %i.as, i64 %5
+  %i.lu = getelementptr inbounds nuw [4 x i8], ptr %i.as, i64 %indvars.iv
   %i.lv = load i32, ptr %i.lu, align 4, !noundef !5
   %i.lw = add i32 %i.lv, %i.lt
   %i.lx = and i32 %i.lw, 255
@@ -4249,8 +4239,7 @@ bb.ce:                                            ; preds = %.lr.ph
   store i32 %i.om, ptr %i.bz, align 4
   %i.on = sub nuw nsw i32 16, %i.om
   %i.oo = lshr i32 %i.ny, %i.on
-  %5 = and i64 %indvars.iv, 4294967295
-  %i.op = getelementptr inbounds nuw [4 x i8], ptr %i.ct, i64 %5
+  %i.op = getelementptr inbounds nuw [4 x i8], ptr %i.ct, i64 %indvars.iv
   %i.oq = load i32, ptr %i.op, align 4, !noundef !5
   %i.or = add i32 %i.oq, %i.oo
   %i.os = and i32 %i.or, 255
@@ -4653,8 +4642,7 @@ bb.ce:                                            ; preds = %.lr.ph
   store i32 %i.om, ptr %i.bz, align 4
   %i.on = sub nuw nsw i32 16, %i.om
   %i.oo = lshr i32 %i.ny, %i.on
-  %5 = and i64 %indvars.iv, 4294967295
-  %i.op = getelementptr inbounds nuw [4 x i8], ptr %i.ct, i64 %5
+  %i.op = getelementptr inbounds nuw [4 x i8], ptr %i.ct, i64 %indvars.iv
   %i.oq = load i32, ptr %i.op, align 4, !noundef !5
   %i.or = add i32 %i.oq, %i.oo
   %i.os = and i32 %i.or, 255

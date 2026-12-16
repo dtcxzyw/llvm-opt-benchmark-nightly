@@ -205,8 +205,7 @@ bb.n:                                             ; preds = %.split139.us
 bb.o:                                             ; preds = %bb.n
   %i.df = load i32, ptr %i.e, align 8, !tbaa !202
   %i.dg = load ptr, ptr %.pre.i129, align 8, !tbaa !102 ; 2 uses
-  %3 = and i64 %indvars.iv154, 4294967295
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 %3
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.dg, i64 %indvars.iv154
   invoke void @_ZN26ImGuiInputTextCallbackData11InsertCharsEiPKcS1_(ptr noundef nonnull align 8 dereferenceable(68) %1, i32 noundef %i.df, ptr noundef nonnull %i.dg, ptr noundef nonnull %i.dh)
           to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
