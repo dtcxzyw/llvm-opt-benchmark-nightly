@@ -205,7 +205,7 @@ _ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit.thread: ; preds = %_ZNK5clang
   br label %.critedge
 
 .critedge:                                        ; preds = %_ZNK5clang8QualType13hasQualifiersEv.exit.i, %_ZNK5clang4Type10isVoidTypeEv.exit.i, %_ZNK5clang4Type10isVoidTypeEv.exit.thread, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit.thread, %bb.h, %_ZNK5clang4Type5getAsINS_21ObjCObjectPointerTypeEEEPKT_v.exit.thread, %.thread
-  %.sroa.074.1 = phi i64 [ 0, %_ZNK5clang4Type5getAsINS_21ObjCObjectPointerTypeEEEPKT_v.exit.thread ], [ 0, %.thread ], [ %i.an, %bb.h ], [ %.sroa.068.0, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit.thread ], [ %.sroa.068.0, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit ], [ %.sroa.068.0, %_ZNK5clang4Type10isVoidTypeEv.exit.thread ], [ %.sroa.068.0, %_ZNK5clang4Type10isVoidTypeEv.exit.i ], [ %.sroa.068.0, %_ZNK5clang8QualType13hasQualifiersEv.exit.i ]
+  %.sroa.074.1 = phi i64 [ 0, %_ZNK5clang4Type5getAsINS_21ObjCObjectPointerTypeEEEPKT_v.exit.thread ], [ 0, %.thread ], [ %i.an, %bb.h ], [ %.sroa.068.0, %_ZNK5clang4Type10isVoidTypeEv.exit.thread ], [ %.sroa.068.0, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit.thread ], [ %.sroa.068.0, %_ZNK5clang8QualType22isCForbiddenLValueTypeEv.exit ], [ %.sroa.068.0, %_ZNK5clang4Type10isVoidTypeEv.exit.i ], [ %.sroa.068.0, %_ZNK5clang8QualType13hasQualifiersEv.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #30
   br label %bb.o
 

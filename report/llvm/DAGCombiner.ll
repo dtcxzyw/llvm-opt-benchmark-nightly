@@ -205,7 +205,7 @@ _ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427: ; preds = %_Z
   %i.dj = icmp eq i8 %i.di, 0
   br i1 %i.dj, label %bb.g, label %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427.thread
 
-_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427.thread: ; preds = %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit394, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i399, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit419.thread641, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit411.thread631, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit403.thread621
+_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427.thread: ; preds = %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit427, %_ZNK4llvm18TargetLoweringBase24isOperationLegalOrCustomEjNS_3EVTEb.exit394, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.i399, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit419.thread641, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit411.thread631, %_ZNK4llvm18TargetLoweringBase16isOperationLegalEjNS_3EVTE.exit403.thread621
   %i.dk = add i16 %.sroa.0.0.copyload.i.i, -12
   %or.cond.i.i429 = icmp ult i16 %i.dk, 7
   %i.dl = add i16 %.sroa.0.0.copyload.i.i, -105
