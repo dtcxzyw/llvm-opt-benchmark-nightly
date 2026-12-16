@@ -1,0 +1,312 @@
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..b2888cd26fa78 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -9285,6 +9285,11 @@ ScalarEvolution::ExitLimit ScalarEvolution::computeExitLimitFromICmp(
+     const Loop *L, CmpPredicate Pred, SCEVUse LHS, SCEVUse RHS,
+     bool ControlsOnlyExit, bool AllowPredicates) {
+ 
++  // Signed and unsigned order agree if both operands are non-negative.
++  if (ICmpInst::isSigned(Pred) && isKnownNonNegative(LHS) &&
++      isKnownNonNegative(RHS))
++    Pred = ICmpInst::getUnsignedPredicate(Pred);
++
+   // Try to evaluate any dependencies out of the loop.
+   LHS = getSCEVAtScope(LHS, L);
+   RHS = getSCEVAtScope(RHS, L);
+@@ -10942,9 +10947,10 @@ bool ScalarEvolution::SimplifyICmpOperands(CmpPredicate &Pred, SCEVUse &LHS,
+                                            SCEVUse &RHS, unsigned Depth) {
+   bool Changed = false;
+   // Simplifies ICMP to trivial true or false by turning it into '0 == 0' or
+-  // '0 != 0'.
++  // '0 != 0'. Keep the type of the operands, as exit counts computed from the
++  // compare take their type.
+   auto TrivialCase = [&](bool TriviallyTrue) {
+-    LHS = RHS = getConstant(ConstantInt::getFalse(getContext()));
++    LHS = RHS = getZero(LHS->getType());
+     Pred = TriviallyTrue ? ICmpInst::ICMP_EQ : ICmpInst::ICMP_NE;
+     return true;
+   };
+diff --git a/llvm/test/Analysis/ScalarEvolution/backedge-taken-count-guard-info-with-multiple-predecessors.ll b/llvm/test/Analysis/ScalarEvolution/backedge-taken-count-guard-info-with-multiple-predecessors.ll
+index d51d44c822a45..f902189e84d54 100644
+--- a/llvm/test/Analysis/ScalarEvolution/backedge-taken-count-guard-info-with-multiple-predecessors.ll
++++ b/llvm/test/Analysis/ScalarEvolution/backedge-taken-count-guard-info-with-multiple-predecessors.ll
+@@ -353,9 +353,9 @@ exit:
+ define void @pr122913() {
+ ; CHECK-LABEL: 'pr122913'
+ ; CHECK-NEXT:  Determining loop execution counts for: @pr122913
+-; CHECK-NEXT:  Loop %header: backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %header: constant max backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %header: symbolic max backedge-taken count is i1 false
++; CHECK-NEXT:  Loop %header: backedge-taken count is i32 0
++; CHECK-NEXT:  Loop %header: constant max backedge-taken count is i32 0
++; CHECK-NEXT:  Loop %header: symbolic max backedge-taken count is i32 0
+ ; CHECK-NEXT:  Loop %header: Trip multiple is 1
+ ;
+ entry:
+@@ -380,9 +380,9 @@ exit:
+ define void @hang_due_to_unreachable_phi_inblock() personality ptr null {
+ ; CHECK-LABEL: 'hang_due_to_unreachable_phi_inblock'
+ ; CHECK-NEXT:  Determining loop execution counts for: @hang_due_to_unreachable_phi_inblock
+-; CHECK-NEXT:  Loop %bb8: backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %bb8: constant max backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %bb8: symbolic max backedge-taken count is i1 false
++; CHECK-NEXT:  Loop %bb8: backedge-taken count is i64 0
++; CHECK-NEXT:  Loop %bb8: constant max backedge-taken count is i64 0
++; CHECK-NEXT:  Loop %bb8: symbolic max backedge-taken count is i64 0
+ ; CHECK-NEXT:  Loop %bb8: Trip multiple is 1
+ ;
+ bb:
+diff --git a/llvm/test/Analysis/ScalarEvolution/different-loops-recs.ll b/llvm/test/Analysis/ScalarEvolution/different-loops-recs.ll
+index dd4cdb9f6d3cc..2c773222f51a8 100644
+--- a/llvm/test/Analysis/ScalarEvolution/different-loops-recs.ll
++++ b/llvm/test/Analysis/ScalarEvolution/different-loops-recs.ll
+@@ -393,7 +393,7 @@ define void @test_04(i1 %arg) {
+ ; CHECK-NEXT:    %tmp4 = add nuw nsw i64 %tmp, 1
+ ; CHECK-NEXT:    --> {3,+,1}<nuw><%loop1> U: [3,0) S: [3,0) Exits: <<Unknown>> LoopDispositions: { %loop1: Computable }
+ ; CHECK-NEXT:    %tmp7 = phi i64 [ %tmp15, %loop2 ], [ 2, %loop1 ]
+-; CHECK-NEXT:    --> {2,+,1}<nuw><nsw><%loop2> U: [2,9223372036854775807) S: [2,9223372036854775807) Exits: (-1 + (3 smax {2,+,1}<nuw><nsw><%loop1>))<nsw> LoopDispositions: { %loop2: Computable }
++; CHECK-NEXT:    --> {2,+,1}<nuw><nsw><%loop2> U: [2,9223372036854775807) S: [2,9223372036854775807) Exits: (-1 + (3 umax {2,+,1}<nuw><nsw><%loop1>))<nsw> LoopDispositions: { %loop2: Computable }
+ ; CHECK-NEXT:    %tmp8 = load i8, ptr addrspace(1) undef, align 1
+ ; CHECK-NEXT:    --> %tmp8 U: full-set S: full-set Exits: <<Unknown>> LoopDispositions: { %loop2: Variant }
+ ; CHECK-NEXT:    %tmp9 = sext i8 %tmp8 to i64
+@@ -407,11 +407,11 @@ define void @test_04(i1 %arg) {
+ ; CHECK-NEXT:    %tmp14 = sub i32 %tmp13, %tmp2
+ ; CHECK-NEXT:    --> ((sext i8 %tmp8 to i32) + {{\{\{}}(-4 + (trunc i64 undef to i32)),+,-1}<%loop1>,+,-1}<%loop2>) U: full-set S: full-set Exits: <<Unknown>> LoopDispositions: { %loop2: Variant }
+ ; CHECK-NEXT:    %tmp15 = add nuw nsw i64 %tmp7, 1
+-; CHECK-NEXT:    --> {3,+,1}<nuw><nsw><%loop2> U: [3,-9223372036854775808) S: [3,-9223372036854775808) Exits: (3 smax {2,+,1}<nuw><nsw><%loop1>) LoopDispositions: { %loop2: Computable }
++; CHECK-NEXT:    --> {3,+,1}<nuw><nsw><%loop2> U: [3,-9223372036854775808) S: [3,-9223372036854775808) Exits: (3 umax {2,+,1}<nuw><nsw><%loop1>) LoopDispositions: { %loop2: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_04
+-; CHECK-NEXT:  Loop %loop2: backedge-taken count is (-3 + (3 smax {2,+,1}<nuw><nsw><%loop1>))<nsw>
++; CHECK-NEXT:  Loop %loop2: backedge-taken count is (-3 + (3 umax {2,+,1}<nuw><nsw><%loop1>))<nsw>
+ ; CHECK-NEXT:  Loop %loop2: constant max backedge-taken count is i64 9223372036854775804
+-; CHECK-NEXT:  Loop %loop2: symbolic max backedge-taken count is (-3 + (3 smax {2,+,1}<nuw><nsw><%loop1>))<nsw>
++; CHECK-NEXT:  Loop %loop2: symbolic max backedge-taken count is (-3 + (3 umax {2,+,1}<nuw><nsw><%loop1>))<nsw>
+ ; CHECK-NEXT:  Loop %loop2: Trip multiple is 1
+ ; CHECK-NEXT:  Loop %loop1: Unpredictable backedge-taken count.
+ ; CHECK-NEXT:  Loop %loop1: Unpredictable constant max backedge-taken count.
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count-implied-addrec.ll b/llvm/test/Analysis/ScalarEvolution/trip-count-implied-addrec.ll
+index 2ee2ec53f6c9e..50a14a3ed0ada 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count-implied-addrec.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count-implied-addrec.ll
+@@ -471,6 +471,30 @@ for.end:                                          ; preds = %for.body, %entry
+   ret void
+ }
+ 
++define void @slt_constant_rhs_start_add_nuw(i8 %a) {
++; CHECK-LABEL: 'slt_constant_rhs_start_add_nuw'
++; CHECK-NEXT:  Determining loop execution counts for: @slt_constant_rhs_start_add_nuw
++; CHECK-NEXT:  Loop %for.body: backedge-taken count is i9 0
++; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i9 0
++; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i9 0
++; CHECK-NEXT:  Loop %for.body: Trip multiple is 1
++;
++entry:
++  %start = add nuw i8 %a, 100
++  %start.zero = icmp eq i8 %start, 0
++  br i1 %start.zero, label %for.end, label %for.body
++
++for.body:                                         ; preds = %entry, %for.body
++  %iv = phi i8 [ %iv.next, %for.body ], [ %start, %entry ]
++  %iv.next = add i8 %iv, 1
++  %zext = zext i8 %iv to i9
++  %cmp = icmp slt i9 %zext, 100
++  br i1 %cmp, label %for.body, label %for.end
++
++for.end:                                          ; preds = %for.body, %entry
++  ret void
++}
++
+ 
+ 
+ declare void @llvm.assume(i1)
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count-negative-stride.ll b/llvm/test/Analysis/ScalarEvolution/trip-count-negative-stride.ll
+index cc8fbf961462e..22e984f6e93a0 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count-negative-stride.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count-negative-stride.ll
+@@ -425,9 +425,9 @@ for.end:                                          ; preds = %for.body, %entry
+ define void @slt_ub1() {
+ ; CHECK-LABEL: 'slt_ub1'
+ ; CHECK-NEXT:  Determining loop execution counts for: @slt_ub1
+-; CHECK-NEXT:  Loop %for.body: backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i1 false
++; CHECK-NEXT:  Loop %for.body: backedge-taken count is i8 0
++; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i8 0
++; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i8 0
+ ; CHECK-NEXT:  Loop %for.body: Trip multiple is 1
+ ;
+ entry:
+@@ -448,9 +448,9 @@ for.end:                                          ; preds = %for.body, %entry
+ define void @slt_ub2() {
+ ; CHECK-LABEL: 'slt_ub2'
+ ; CHECK-NEXT:  Determining loop execution counts for: @slt_ub2
+-; CHECK-NEXT:  Loop %for.body: backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i1 false
++; CHECK-NEXT:  Loop %for.body: backedge-taken count is i8 0
++; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i8 0
++; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i8 0
+ ; CHECK-NEXT:  Loop %for.body: Trip multiple is 1
+ ;
+ entry:
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count.ll b/llvm/test/Analysis/ScalarEvolution/trip-count.ll
+index 8fc5b9b409612..7e7e336a38371 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count.ll
+@@ -211,3 +211,45 @@ for.body:
+ exit:
+   ret void
+ }
++
++define void @ult_zero_exit_cmp() {
++; CHECK-LABEL: 'ult_zero_exit_cmp'
++; CHECK-NEXT:  Determining loop execution counts for: @ult_zero_exit_cmp
++; CHECK-NEXT:  Loop %for.body: backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: Trip multiple is 1
++;
++entry:
++  br label %for.body
++
++for.body:
++  %iv = phi i16 [ 0, %entry ], [ %iv.next, %for.body ]
++  %iv.next = add nsw i16 %iv, 1
++  %cmp = icmp ult i16 %iv, 0
++  br i1 %cmp, label %for.body, label %exit
++
++exit:
++  ret void
++}
++
++define void @slt_smin_exit_cmp() {
++; CHECK-LABEL: 'slt_smin_exit_cmp'
++; CHECK-NEXT:  Determining loop execution counts for: @slt_smin_exit_cmp
++; CHECK-NEXT:  Loop %for.body: backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: constant max backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: symbolic max backedge-taken count is i16 0
++; CHECK-NEXT:  Loop %for.body: Trip multiple is 1
++;
++entry:
++  br label %for.body
++
++for.body:
++  %iv = phi i16 [ 0, %entry ], [ %iv.next, %for.body ]
++  %iv.next = add nsw i16 %iv, 1
++  %cmp = icmp slt i16 %iv, -32768
++  br i1 %cmp, label %for.body, label %exit
++
++exit:
++  ret void
++}
+diff --git a/llvm/test/Transforms/IndVarSimplify/AArch64/widen-loop-comp.ll b/llvm/test/Transforms/IndVarSimplify/AArch64/widen-loop-comp.ll
+index d4498baf0577a..d1666d2e6b7ea 100644
+--- a/llvm/test/Transforms/IndVarSimplify/AArch64/widen-loop-comp.ll
++++ b/llvm/test/Transforms/IndVarSimplify/AArch64/widen-loop-comp.ll
+@@ -99,7 +99,7 @@ define void @test2(ptr %a, ptr %b, i8 %limit, i1 %arg) {
+ ; CHECK-NEXT:    [[CONV:%.*]] = zext i8 [[LIMIT:%.*]] to i32
+ ; CHECK-NEXT:    br i1 [[ARG:%.*]], label [[FOR_COND1_PREHEADER_PREHEADER:%.*]], label [[FOR_COND1_PREHEADER_US_PREHEADER:%.*]]
+ ; CHECK:       for.cond1.preheader.us.preheader:
+-; CHECK-NEXT:    [[SMAX:%.*]] = call i32 @llvm.smax.i32(i32 [[CONV]], i32 1)
++; CHECK-NEXT:    [[SMAX:%.*]] = call i32 @llvm.umax.i32(i32 [[CONV]], i32 1)
+ ; CHECK-NEXT:    br label [[FOR_COND1_PREHEADER_US:%.*]]
+ ; CHECK:       for.cond1.preheader.preheader:
+ ; CHECK-NEXT:    br label [[FOR_COND1_PREHEADER:%.*]]
+diff --git a/llvm/test/Transforms/IndVarSimplify/finite-exit-comparisons.ll b/llvm/test/Transforms/IndVarSimplify/finite-exit-comparisons.ll
+index e006d9f6696ca..194899366c762 100644
+--- a/llvm/test/Transforms/IndVarSimplify/finite-exit-comparisons.ll
++++ b/llvm/test/Transforms/IndVarSimplify/finite-exit-comparisons.ll
+@@ -129,7 +129,7 @@ define void @slt_non_constant_rhs_no_mustprogress(i16 %n.raw) {
+ ; CHECK-LABEL: @slt_non_constant_rhs_no_mustprogress(
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    [[N:%.*]] = and i16 [[N_RAW:%.*]], 255
+-; CHECK-NEXT:    [[SMAX:%.*]] = call i16 @llvm.smax.i16(i16 [[N]], i16 1)
++; CHECK-NEXT:    [[SMAX:%.*]] = call i16 @llvm.umax.i16(i16 [[N]], i16 1)
+ ; CHECK-NEXT:    br label [[FOR_BODY:%.*]]
+ ; CHECK:       for.body:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i16 [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY]] ], [ 0, [[ENTRY:%.*]] ]
+@@ -994,7 +994,7 @@ define void @slt_restricted_rhs(i16 %n.raw) mustprogress {
+ ; CHECK-LABEL: @slt_restricted_rhs(
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    [[N:%.*]] = and i16 [[N_RAW:%.*]], 255
+-; CHECK-NEXT:    [[SMAX:%.*]] = call i16 @llvm.smax.i16(i16 [[N]], i16 1)
++; CHECK-NEXT:    [[SMAX:%.*]] = call i16 @llvm.umax.i16(i16 [[N]], i16 1)
+ ; CHECK-NEXT:    br label [[FOR_BODY:%.*]]
+ ; CHECK:       for.body:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i16 [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY]] ], [ 0, [[ENTRY:%.*]] ]
+diff --git a/llvm/test/Transforms/LoopFlatten/invalidate-scev-pr203176.ll b/llvm/test/Transforms/LoopFlatten/invalidate-scev-pr203176.ll
+index 9f450b6b31a95..5df844050ea47 100644
+--- a/llvm/test/Transforms/LoopFlatten/invalidate-scev-pr203176.ll
++++ b/llvm/test/Transforms/LoopFlatten/invalidate-scev-pr203176.ll
+@@ -47,9 +47,9 @@ define i64 @f(i64 %n) {
+ ; CHECK-NEXT:  Loop %inner.loop: constant max backedge-taken count is i64 4294967294
+ ; CHECK-NEXT:  Loop %inner.loop: symbolic max backedge-taken count is (-1 + (zext i32 {0,+,1}<%outer.loop> to i64))<nsw>
+ ; CHECK-NEXT:  Loop %inner.loop: Trip multiple is 1
+-; CHECK-NEXT:  Loop %mid.loop: backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %mid.loop: constant max backedge-taken count is i1 false
+-; CHECK-NEXT:  Loop %mid.loop: symbolic max backedge-taken count is i1 false
++; CHECK-NEXT:  Loop %mid.loop: backedge-taken count is i64 0
++; CHECK-NEXT:  Loop %mid.loop: constant max backedge-taken count is i64 0
++; CHECK-NEXT:  Loop %mid.loop: symbolic max backedge-taken count is i64 0
+ ; CHECK-NEXT:  Loop %mid.loop: Trip multiple is 1
+ ; CHECK-NEXT:  Loop %outer.loop: backedge-taken count is %n
+ ; CHECK-NEXT:  Loop %outer.loop: constant max backedge-taken count is i64 -1
+diff --git a/llvm/test/Transforms/LoopFlatten/pr58865.ll b/llvm/test/Transforms/LoopFlatten/pr58865.ll
+index 9b5eb2f48a650..59a4ed604e4d9 100644
+--- a/llvm/test/Transforms/LoopFlatten/pr58865.ll
++++ b/llvm/test/Transforms/LoopFlatten/pr58865.ll
+@@ -49,3 +49,53 @@ outer.latch:                                         ; preds = %inner
+ exit:                                         ; preds = %outer.latch
+   ret void
+ }
++
++; The exit compare of the inner loop is always false, so the inner loop has a
++; trip count of 1.
++define void @inner_exit_cmp_always_false(ptr %p) {
++; CHECK-LABEL: @inner_exit_cmp_always_false(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[FLATTEN_TRIPCOUNT:%.*]] = mul i16 1, 3
++; CHECK-NEXT:    br label [[OUTER:%.*]]
++; CHECK:       outer:
++; CHECK-NEXT:    [[OUTER_IV:%.*]] = phi i16 [ 0, [[ENTRY:%.*]] ], [ [[OUTER_IV_NEXT:%.*]], [[OUTER_LATCH:%.*]] ]
++; CHECK-NEXT:    br label [[INNER:%.*]]
++; CHECK:       inner:
++; CHECK-NEXT:    [[INNER_IV:%.*]] = phi i16 [ 0, [[OUTER]] ]
++; CHECK-NEXT:    [[L:%.*]] = load i16, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[ADD:%.*]] = add i16 [[L]], 1
++; CHECK-NEXT:    store i16 [[ADD]], ptr [[P]], align 1
++; CHECK-NEXT:    [[INNER_IV_NEXT:%.*]] = add nsw i16 [[INNER_IV]], 1
++; CHECK-NEXT:    [[CMP2:%.*]] = icmp ult i16 [[INNER_IV]], 0
++; CHECK-NEXT:    br label [[OUTER_LATCH]]
++; CHECK:       outer.latch:
++; CHECK-NEXT:    [[OUTER_IV_NEXT]] = add nsw i16 [[OUTER_IV]], 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp slt i16 [[OUTER_IV_NEXT]], [[FLATTEN_TRIPCOUNT]]
++; CHECK-NEXT:    br i1 [[CMP]], label [[OUTER]], label [[EXIT:%.*]]
++; CHECK:       exit:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %outer
++
++outer:
++  %outer.iv = phi i16 [ 0, %entry ], [ %outer.iv.next, %outer.latch ]
++  br label %inner
++
++inner:
++  %inner.iv = phi i16 [ 0, %outer ], [ %inner.iv.next, %inner ]
++  %l = load i16, ptr %p, align 1
++  %add = add i16 %l, 1
++  store i16 %add, ptr %p, align 1
++  %inner.iv.next = add nsw i16 %inner.iv, 1
++  %cmp2 = icmp ult i16 %inner.iv, 0
++  br i1 %cmp2, label %inner, label %outer.latch
++
++outer.latch:
++  %outer.iv.next = add nsw i16 %outer.iv, 1
++  %cmp = icmp slt i16 %outer.iv.next, 3
++  br i1 %cmp, label %outer, label %exit
++
++exit:
++  ret void
++}
