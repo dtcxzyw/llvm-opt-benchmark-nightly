@@ -205,7 +205,7 @@ _ZNK2cv11_InputArray6getMatEi.exit19.i:           ; preds = %bb.u, %bb.t
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !54 ; 7 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %16, i64 128
   %i.ay = getelementptr inbounds nuw i8, ptr %19, i64 24
-  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !54 ; 11 uses
+  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !54 ; 10 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %19, i64 128
   %i.bb = load i64, ptr %i.ax, align 8, !tbaa !55 ; 2 uses
   %i.bc = load i64, ptr %i.ba, align 8, !tbaa !55 ; 7 uses
@@ -608,7 +608,7 @@ bb.az:                                            ; preds = %.epil.preheader
   br i1 %exitcond191.not.i.i, label %._crit_edge163.i.i, label %.lr.ph162.split.us.i.i, !llvm.loop !123
 
 .lr.ph.i.i:                                       ; preds = %bb.bc, %.lr.ph.preheader.i.i.new
-  %indvars.iv181.i.i = phi i64 [ 1, %.lr.ph.preheader.i.i.new ], [ %indvars.iv.next182.i.i.1, %bb.bc ] ; 6 uses
+  %indvars.iv181.i.i = phi i64 [ 1, %.lr.ph.preheader.i.i.new ], [ %indvars.iv.next182.i.i.1, %bb.bc ] ; 5 uses
   %niter55 = phi i64 [ 0, %.lr.ph.preheader.i.i.new ], [ %niter55.next.1, %bb.bc ]
   %i.gw = getelementptr inbounds nuw i8, ptr %i.aw, i64 %indvars.iv181.i.i
   %i.gx = load i8, ptr %i.gw, align 1, !tbaa !24
@@ -625,7 +625,7 @@ bb.ba:                                            ; preds = %.lr.ph.i.i
   br label %.lr.ph.i.i.1
 
 .lr.ph.i.i.1:                                     ; preds = %bb.ba, %.lr.ph.i.i
-  %i.hf = phi i8 [ %i.he, %bb.ba ], [ 0, %.lr.ph.i.i ]
+  %i.hf = phi i8 [ %i.he, %bb.ba ], [ 0, %.lr.ph.i.i ] ; 2 uses
   %i.hg = getelementptr inbounds nuw i8, ptr %i.az, i64 %indvars.iv181.i.i
   store i8 %i.hf, ptr %i.hg, align 1, !tbaa !24
   %indvars.iv.next182.i.i = add nuw nsw i64 %indvars.iv181.i.i, 1 ; 2 uses
@@ -635,9 +635,7 @@ bb.ba:                                            ; preds = %.lr.ph.i.i
   br i1 %i.hj, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %.lr.ph.i.i.1
-  %21 = getelementptr i8, ptr %i.az, i64 %indvars.iv181.i.i
-  %22 = load i8, ptr %21, align 1, !tbaa !24
-  %i.hk = zext i8 %22 to i64
+  %i.hk = zext i8 %i.hf to i64
   %i.hl = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.hk
   %i.hm = load i8, ptr %i.hl, align 1, !tbaa !24
   br label %bb.bc

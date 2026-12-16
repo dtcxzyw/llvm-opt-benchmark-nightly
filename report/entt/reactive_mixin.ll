@@ -205,7 +205,7 @@ bb.a:
   %11 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
   %12 = alloca %"class.testing::Message", align 8 ; 7 uses
   %13 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
-  %14 = alloca %"class.entt::basic_reactive_mixin.52", align 8 ; 26 uses
+  %14 = alloca %"class.entt::basic_reactive_mixin.52", align 8 ; 25 uses
   %15 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %16 = alloca %"class.testing::Message", align 8 ; 7 uses
   %17 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -389,7 +389,7 @@ _ZN4entt14basic_registryINS_6entityESaIS1_EE7emplaceIN4test8internal10empty_type
   %i.bb = and i32 %i.v, 1048575
   %i.bc = zext nneg i32 %i.bb to i64              ; 2 uses
   %i.bd = lshr i64 %i.bc, 12                      ; 5 uses
-  %i.be = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.be = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !210
   %i.bg = load ptr, ptr %i.o, align 8, !tbaa !209 ; 2 uses
   %i.bh = ptrtoint ptr %i.bf to i64
@@ -734,17 +734,16 @@ bb.al:                                            ; preds = %_ZN7testing7Message
 bb.am:                                            ; preds = %.critedge166, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i226
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #28
-  %62 = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 11 uses
-  %i.ep = getelementptr inbounds nuw i8, ptr %14, i64 16
+  %i.ep = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 12 uses
   %i.eq = load <2 x ptr>, ptr %i.o, align 8, !tbaa !212
-  store <2 x ptr> %i.eq, ptr %62, align 8, !tbaa !212
-  %i.er = getelementptr inbounds nuw i8, ptr %14, i64 24 ; 7 uses
-  %i.es = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 6 uses
+  store <2 x ptr> %i.eq, ptr %i.ep, align 8, !tbaa !212
+  %i.er = getelementptr inbounds nuw i8, ptr %14, i64 24 ; 8 uses
+  %i.es = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 7 uses
   %i.et = load ptr, ptr %i.es, align 8, !tbaa !211
   store ptr %i.et, ptr %i.er, align 8, !tbaa !211
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false), !tbaa !212
   %i.eu = getelementptr inbounds nuw i8, ptr %14, i64 32 ; 9 uses
-  %i.ev = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 6 uses
+  %i.ev = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 5 uses
   %i.ew = load ptr, ptr %i.ev, align 8, !tbaa !213 ; 2 uses
   store ptr %i.ew, ptr %i.eu, align 8, !tbaa !213
   %i.ex = getelementptr inbounds nuw i8, ptr %14, i64 40 ; 13 uses
@@ -1098,7 +1097,7 @@ bb.bp:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
-  %i.iv = load ptr, ptr %62, align 8, !tbaa !209
+  %i.iv = load ptr, ptr %i.ep, align 8, !tbaa !209
   %i.iw = getelementptr inbounds nuw [8 x i8], ptr %i.iv, i64 %i.bd
   %i.ix = load ptr, ptr %i.iw, align 8, !tbaa !179
   %i.iy = getelementptr inbounds nuw [4 x i8], ptr %i.ix, i64 %i.bp
@@ -1501,8 +1500,8 @@ bb.du:                                            ; preds = %bb.di
   store <2 x ptr> %i.qb, ptr %i.s, align 8, !tbaa !252
   store ptr %i.pn, ptr %i.fn, align 8, !tbaa !254
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.pm, i8 0, i64 24, i1 false), !tbaa !252
-  %i.qc = load <2 x ptr>, ptr %62, align 8, !tbaa !212
-  store <2 x ptr> %i.pw, ptr %62, align 8, !tbaa !212
+  %i.qc = load <2 x ptr>, ptr %i.ep, align 8, !tbaa !212
+  store <2 x ptr> %i.pw, ptr %i.ep, align 8, !tbaa !212
   store <2 x ptr> %i.qc, ptr %i.o, align 8, !tbaa !212
   store ptr %i.pe, ptr %i.es, align 8, !tbaa !211
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.pd, i8 0, i64 24, i1 false), !tbaa !212
@@ -1539,18 +1538,18 @@ _ZSt4swapIN4entt20basic_reactive_mixinINS0_13basic_storageIbNS0_6entityESaIbEEEN
   store <2 x ptr> %i.qj, ptr %i.s, align 8, !tbaa !252
   store <2 x ptr> %i.ql, ptr %i.fk, align 8, !tbaa !252
   store ptr %i.qi, ptr %i.fm, align 8, !tbaa !254
-  %63 = load ptr, ptr %62, align 8, !tbaa !209    ; 2 uses
-  %64 = load <2 x ptr>, ptr %i.ep, align 8, !tbaa !212
+  %62 = load <2 x ptr>, ptr %i.ep, align 8, !tbaa !212
+  %63 = load ptr, ptr %i.ep, align 8, !tbaa !209
   %i.qm = load <2 x ptr>, ptr %i.o, align 8, !tbaa !212
-  store ptr %63, ptr %i.o, align 8, !tbaa !209
-  store <2 x ptr> %i.qm, ptr %62, align 8, !tbaa !212
-  %i.qn = load ptr, ptr %i.eu, align 8, !tbaa !213 ; 2 uses
+  store <2 x ptr> %62, ptr %i.o, align 8, !tbaa !212
+  store <2 x ptr> %i.qm, ptr %i.ep, align 8, !tbaa !212
+  %i.qn = load ptr, ptr %i.eu, align 8, !tbaa !213
+  %64 = load <2 x ptr>, ptr %i.er, align 8, !tbaa !179
   %i.qo = load <2 x ptr>, ptr %i.ex, align 8, !tbaa !179
   %i.qp = load ptr, ptr %i.ex, align 8, !tbaa !225
   %i.qq = load ptr, ptr %i.ev, align 8, !tbaa !213
   %i.qr = load <2 x ptr>, ptr %i.es, align 8, !tbaa !179
-  store <2 x ptr> %64, ptr %i.be, align 8, !tbaa !212
-  store ptr %i.qn, ptr %i.ev, align 8, !tbaa !213
+  store <2 x ptr> %64, ptr %i.es, align 8, !tbaa !179
   store <2 x ptr> %i.qr, ptr %i.er, align 8, !tbaa !179
   %i.qs = load <2 x ptr>, ptr %i.ey, align 8, !tbaa !179
   %i.qt = load ptr, ptr %i.ey, align 8, !tbaa !225
@@ -1953,9 +1952,9 @@ _ZN4entt20basic_reactive_mixinINS_13basic_storageIbNS_6entityESaIbEEENS_14basic_
   store <2 x ptr> %i.we, ptr %i.wa, align 8, !tbaa !252
   store ptr %i.wc, ptr %i.wd, align 8, !tbaa !254
   %i.wf = getelementptr inbounds nuw i8, ptr %50, i64 24
-  %i.wg = load <2 x ptr>, ptr %62, align 8, !tbaa !212
+  %i.wg = load <2 x ptr>, ptr %i.ep, align 8, !tbaa !212
   %i.wh = load ptr, ptr %i.er, align 8, !tbaa !211
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %62, i8 0, i64 24, i1 false), !tbaa !212
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ep, i8 0, i64 24, i1 false), !tbaa !212
   store <2 x ptr> %i.wg, ptr %i.vw, align 8, !tbaa !212
   %i.wi = load ptr, ptr %i.eu, align 8, !tbaa !213
   %i.wj = load <2 x ptr>, ptr %i.ex, align 8, !tbaa !179
@@ -2147,8 +2146,8 @@ _ZN4entt14basic_registryINS_6entityESaIS1_EE7emplaceIN4test8internal10empty_type
   store <2 x ptr> %i.zj, ptr %i.s, align 8, !tbaa !252
   store ptr %i.zg, ptr %i.fn, align 8, !tbaa !254
   %i.zk = load <2 x ptr>, ptr %i.o, align 8, !tbaa !212
-  %i.zl = load <2 x ptr>, ptr %62, align 8, !tbaa !212
-  store <2 x ptr> %i.zk, ptr %62, align 8, !tbaa !212
+  %i.zl = load <2 x ptr>, ptr %i.ep, align 8, !tbaa !212
+  store <2 x ptr> %i.zk, ptr %i.ep, align 8, !tbaa !212
   store <2 x ptr> %i.zl, ptr %i.o, align 8, !tbaa !212
   %i.zm = load <2 x ptr>, ptr %i.es, align 8, !tbaa !179
   %i.zn = load <2 x ptr>, ptr %i.ey, align 8, !tbaa !179
@@ -2426,7 +2425,7 @@ bb.hd:                                            ; preds = %bb.gs
   call void @llvm.lifetime.end.p0(ptr nonnull %55) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %59) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #28
-  %i.aca = load ptr, ptr %62, align 8, !tbaa !209
+  %i.aca = load ptr, ptr %i.ep, align 8, !tbaa !209
   %i.acb = getelementptr inbounds nuw [8 x i8], ptr %i.aca, i64 %i.bd
   %i.acc = load ptr, ptr %i.acb, align 8, !tbaa !179
   %i.acd = getelementptr inbounds nuw [4 x i8], ptr %i.acc, i64 %i.bp

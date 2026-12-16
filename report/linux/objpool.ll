@@ -197,15 +197,14 @@ bb.e:                                             ; preds = %.thread.i, %bb.d
   %i.ci = getelementptr [8 x i8], ptr %i.bp, i64 %i.ch
   store ptr %.02530.us.i.i, ptr %i.ci, align 1
   %i.cj = getelementptr i8, ptr %.02530.us.i.i, i64 %i.cb ; 2 uses
-  %7 = add i32 %i.ce, 1
-  %i.ck = add i32 %i.cd, 1
-  %i.cl = and i32 %i.cf, %7
+  %i.ck = add i32 %i.ce, 1
+  %i.cl = and i32 %i.cf, %i.ck
   %i.cm = zext i32 %i.cl to i64
   %i.cn = getelementptr [8 x i8], ptr %i.bp, i64 %i.cm
   store ptr %i.cj, ptr %i.cn, align 1
   %i.co = getelementptr i8, ptr %i.cj, i64 %i.cc  ; 2 uses
   %i.cp = add i32 %i.ce, 2                        ; 3 uses
-  %i.cq = add i32 %i.ck, 1                        ; 2 uses
+  %i.cq = add i32 %i.cd, 2                        ; 2 uses
   %niter.next.1 = add i32 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %select.unfold.i.loopexit.unr-lcssa, label %.lr.ph.split.us.i.i, !llvm.loop !16

@@ -205,22 +205,22 @@ _ZN4absl12lts_2026052623inlined_vector_internal23ConstructionTransactionISaIN12_
   %unroll_iter1293 = and i64 %i.lt, -2
   br label %.lr.ph.i201
 
-.lr.ph.i201:                                      ; preds = %56, %.lr.ph.i201.preheader.new
-  %.val.i.i202 = phi ptr [ %i.lv, %.lr.ph.i201.preheader.new ], [ %59, %56 ] ; 5 uses
-  %.02.i203 = phi i64 [ 0, %.lr.ph.i201.preheader.new ], [ %60, %56 ] ; 4 uses
-  %niter1294 = phi i64 [ 0, %.lr.ph.i201.preheader.new ], [ %niter1294.next.1, %56 ]
+.lr.ph.i201:                                      ; preds = %.lr.ph.i201.1, %.lr.ph.i201.preheader.new
+  %.val.i.i202 = phi ptr [ %i.lv, %.lr.ph.i201.preheader.new ], [ %i.nf, %.lr.ph.i201.1 ] ; 4 uses
+  %.02.i203 = phi i64 [ 0, %.lr.ph.i201.preheader.new ], [ %58, %.lr.ph.i201.1 ] ; 4 uses
+  %niter1294 = phi i64 [ 0, %.lr.ph.i201.preheader.new ], [ %niter1294.next.1, %.lr.ph.i201.1 ]
   %i.lx = getelementptr inbounds nuw [16 x i8], ptr %i.lr, i64 %.02.i203 ; 2 uses
   %.val3.i.i204 = load i32, ptr %.val.i.i202, align 8, !tbaa !309
   %i.ly = getelementptr i8, ptr %.val.i.i202, i64 8
-  %.val4.i.i205 = load ptr, ptr %i.ly, align 8, !tbaa !308 ; 4 uses
+  %.val4.i.i205 = load ptr, ptr %i.ly, align 8, !tbaa !308 ; 7 uses
   store i32 %.val3.i.i204, ptr %i.lx, align 8, !tbaa !309
   %i.lz = getelementptr inbounds nuw i8, ptr %i.lx, i64 8
   store ptr %.val4.i.i205, ptr %i.lz, align 8, !tbaa !308
   %.not.i.i.i.i.i206 = icmp eq ptr %.val4.i.i205, null
   br i1 %.not.i.i.i.i.i206, label %.loopexit1295, label %.lr.ph.i201.1, !prof !214
 
-.loopexit1295:                                    ; preds = %.lr.ph.i201.epil.preheader, %.lr.ph.i201, %.lr.ph.i201.1
-  %.02.i203.lcssa = phi i64 [ %54, %.lr.ph.i201.1 ], [ %.02.i203, %.lr.ph.i201 ], [ %.02.i203.epil.init, %.lr.ph.i201.epil.preheader ]
+.loopexit1295:                                    ; preds = %.lr.ph.i201.epil.preheader, %.lr.ph.i201
+  %.02.i203.lcssa = phi i64 [ %.02.i203, %.lr.ph.i201 ], [ %.02.i203.epil.init, %.lr.ph.i201.epil.preheader ]
   %i.ma = freeze i64 %.02.i203.lcssa              ; 5 uses
   %i.mb = invoke noundef nonnull ptr @_ZN4absl12lts_2026052612log_internal17MakeCheckOpStringIPKvS4_EEPKcT_T0_S6_(ptr noundef null, ptr noundef null, ptr noundef nonnull @.str.281)
           to label %.noexc.i213 unwind label %bb.cj
@@ -346,26 +346,20 @@ bb.cm:                                            ; preds = %_ZN4absl12lts_20260
   %i.nc = add nsw i32 %i.nb, 1
   store i32 %i.nc, ptr %.val4.i.i205, align 4, !tbaa !213
   %i.nd = getelementptr inbounds nuw i8, ptr %.val.i.i202, i64 16
-  %54 = or disjoint i64 %.02.i203, 1              ; 2 uses
-  %55 = getelementptr inbounds nuw [16 x i8], ptr %i.lr, i64 %54 ; 2 uses
+  %54 = getelementptr inbounds nuw [16 x i8], ptr %i.lr, i64 %.02.i203 ; 2 uses
+  %55 = getelementptr inbounds nuw i8, ptr %54, i64 16
   %.val3.i.i204.1 = load i32, ptr %i.nd, align 8, !tbaa !309
-  %i.ne = getelementptr i8, ptr %.val.i.i202, i64 24
-  %.val4.i.i205.1 = load ptr, ptr %i.ne, align 8, !tbaa !308 ; 4 uses
   store i32 %.val3.i.i204.1, ptr %55, align 8, !tbaa !309
-  %i.nf = getelementptr inbounds nuw i8, ptr %55, i64 8
-  store ptr %.val4.i.i205.1, ptr %i.nf, align 8, !tbaa !308
-  %.not.i.i.i.i.i206.1 = icmp eq ptr %.val4.i.i205.1, null
-  br i1 %.not.i.i.i.i.i206.1, label %.loopexit1295, label %56, !prof !214
-
-56:                                               ; preds = %.lr.ph.i201.1
-  %57 = load i32, ptr %.val4.i.i205.1, align 4, !tbaa !213
-  %58 = add nsw i32 %57, 1
-  store i32 %58, ptr %.val4.i.i205.1, align 4, !tbaa !213
-  %59 = getelementptr inbounds nuw i8, ptr %.val.i.i202, i64 32 ; 2 uses
-  %60 = add nuw i64 %.02.i203, 2                  ; 2 uses
+  %i.ne = getelementptr inbounds nuw i8, ptr %54, i64 24
+  store ptr %.val4.i.i205, ptr %i.ne, align 8, !tbaa !308
+  %56 = load i32, ptr %.val4.i.i205, align 4, !tbaa !213
+  %57 = add nsw i32 %56, 1
+  store i32 %57, ptr %.val4.i.i205, align 4, !tbaa !213
+  %i.nf = getelementptr inbounds nuw i8, ptr %.val.i.i202, i64 32 ; 2 uses
+  %58 = add nuw i64 %.02.i203, 2                  ; 2 uses
   %niter1294.next.1 = add i64 %niter1294, 2       ; 2 uses
-  %niter1294.ncmp.1 = icmp eq i64 %niter1294.next.1, %unroll_iter1293
-  br i1 %niter1294.ncmp.1, label %.noexc.i.i.loopexit.unr-lcssa, label %.lr.ph.i201, !llvm.loop !24
+  %.not.i.i.i.i.i206.1 = icmp eq i64 %niter1294.next.1, %unroll_iter1293
+  br i1 %.not.i.i.i.i.i206.1, label %.noexc.i.i.loopexit.unr-lcssa, label %.lr.ph.i201, !llvm.loop !24
 
 bb.cn:                                            ; preds = %bb.cm
   %i.ng = landingpad { ptr, i32 }
@@ -377,13 +371,13 @@ bb.cn:                                            ; preds = %bb.cm
 bb.co:                                            ; preds = %_ZN4absl12lts_2026052623inlined_vector_internal14DestroyAdapterISaIN12_GLOBAL__N_110RefCountedEELb0EE15DestroyElementsERS5_PS4_m.exit.i212
   unreachable
 
-.noexc.i.i.loopexit.unr-lcssa:                    ; preds = %56
+.noexc.i.i.loopexit.unr-lcssa:                    ; preds = %.lr.ph.i201.1
   %lcmp.mod1291.not = icmp eq i64 %xtraiter1290, 0
   br i1 %lcmp.mod1291.not, label %.noexc.i.i, label %.lr.ph.i201.epil.preheader
 
 .lr.ph.i201.epil.preheader:                       ; preds = %.noexc.i.i.loopexit.unr-lcssa, %.lr.ph.i201.preheader
-  %.val.i.i202.epil.init = phi ptr [ %i.lv, %.lr.ph.i201.preheader ], [ %59, %.noexc.i.i.loopexit.unr-lcssa ] ; 2 uses
-  %.02.i203.epil.init = phi i64 [ 0, %.lr.ph.i201.preheader ], [ %60, %.noexc.i.i.loopexit.unr-lcssa ] ; 2 uses
+  %.val.i.i202.epil.init = phi ptr [ %i.lv, %.lr.ph.i201.preheader ], [ %i.nf, %.noexc.i.i.loopexit.unr-lcssa ] ; 2 uses
+  %.02.i203.epil.init = phi i64 [ 0, %.lr.ph.i201.preheader ], [ %58, %.noexc.i.i.loopexit.unr-lcssa ] ; 2 uses
   %lcmp.mod1292 = trunc i64 %i.lt to i1
   call void @llvm.assume(i1 %lcmp.mod1292)
   %i.ni = getelementptr inbounds nuw [16 x i8], ptr %i.lr, i64 %.02.i203.epil.init ; 2 uses

@@ -205,12 +205,12 @@ bb.ab:                                            ; preds = %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i
   %.01522.i.i.i.i.i = phi ptr [ %.015.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i ], [ %.01522.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 3 uses
-  %.021.i.i.i.i.i = phi ptr [ %i.ey, %.lr.ph.i.i.i.i.i ], [ %.021.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 12 uses
+  %.021.i.i.i.i.i = phi ptr [ %i.ey, %.lr.ph.i.i.i.i.i ], [ %.021.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 11 uses
   %i.en = load ptr, ptr %.021.i.i.i.i.i, align 8, !tbaa !710
   store ptr %i.en, ptr %.01522.i.i.i.i.i, align 8, !tbaa !710
   %i.eo = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 40
   %i.ep = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 8
-  %i.eq = load ptr, ptr %i.ep, align 8, !tbaa !730, !nonnull !124, !align !125
+  %i.eq = load ptr, ptr %i.ep, align 8, !tbaa !730, !nonnull !124, !align !125 ; 2 uses
   store ptr %i.eq, ptr %i.eo, align 8, !tbaa !709
   store ptr null, ptr %.021.i.i.i.i.i, align 8, !tbaa !710
   %i.er = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 48
@@ -220,10 +220,8 @@ bb.ab:                                            ; preds = %.lr.ph.i.i.i.i
   %.015.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.01522.i.i.i.i.i, i64 32
   %i.eu = load ptr, ptr %i.et, align 8, !tbaa !710
   store ptr %i.eu, ptr %.015.i.i.i.i.i, align 8, !tbaa !710
-  %6 = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 72
-  %i.ev = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 40
-  %7 = load ptr, ptr %i.ev, align 8, !tbaa !730, !nonnull !124, !align !125
-  store ptr %7, ptr %6, align 8, !tbaa !709
+  %i.ev = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 72
+  store ptr %i.eq, ptr %i.ev, align 8, !tbaa !709
   store ptr null, ptr %i.et, align 8, !tbaa !710
   %i.ew = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 80
   %i.ex = getelementptr inbounds nuw i8, ptr %.021.i.i.i.i.i, i64 48

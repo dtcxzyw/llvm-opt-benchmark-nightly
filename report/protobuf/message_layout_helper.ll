@@ -205,16 +205,16 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i
   %.01321.i.i.i.i.i = phi ptr [ %.013.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i ], [ %.01321.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 3 uses
-  %.020.i.i.i.i.i = phi ptr [ %i.bj, %.lr.ph.i.i.i.i.i ], [ %.020.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 16 uses
+  %.020.i.i.i.i.i = phi ptr [ %i.bj, %.lr.ph.i.i.i.i.i ], [ %.020.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 14 uses
   %i.as = load ptr, ptr %.020.i.i.i.i.i, align 8, !tbaa !52
   store ptr %i.as, ptr %.01321.i.i.i.i.i, align 8, !tbaa !52
   %i.at = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 40
   %i.au = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 8
-  %i.av = load ptr, ptr %i.au, align 8, !tbaa !51
+  %i.av = load ptr, ptr %i.au, align 8, !tbaa !51 ; 3 uses
   store ptr %i.av, ptr %i.at, align 8, !tbaa !51
   %i.aw = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 48
   %i.ax = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 16
-  %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !88
+  %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !88 ; 3 uses
   store ptr %i.ay, ptr %i.aw, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.020.i.i.i.i.i, i8 0, i64 24, i1 false), !tbaa !43
   %i.az = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56
@@ -225,14 +225,10 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i
   %.013.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i, i64 32
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !52
   store ptr %i.bd, ptr %.013.i.i.i.i.i, align 8, !tbaa !52
-  %6 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 72
-  %i.be = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 40
-  %7 = load ptr, ptr %i.be, align 8, !tbaa !51    ; 2 uses
-  store ptr %7, ptr %6, align 8, !tbaa !51
-  %8 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 80
-  %i.bf = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 48
-  %9 = load ptr, ptr %i.bf, align 8, !tbaa !88    ; 2 uses
-  store ptr %9, ptr %8, align 8, !tbaa !88
+  %i.be = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 72
+  store ptr %i.av, ptr %i.be, align 8, !tbaa !51
+  %i.bf = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 80
+  store ptr %i.ay, ptr %i.bf, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.bc, i8 0, i64 24, i1 false), !tbaa !43
   %i.bg = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 88
   %i.bh = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56
@@ -244,8 +240,8 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i
   br i1 %.not.i.i.i.i.i.1, label %_ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !3
 
 _ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i.i.i: ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %.lcssa239 = phi ptr [ %.lcssa239.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %7, %.lr.ph.i.i.i.i.i ]
-  %.lcssa238 = phi ptr [ %.lcssa238.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %9, %.lr.ph.i.i.i.i.i ]
+  %.lcssa239 = phi ptr [ %.lcssa239.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.av, %.lr.ph.i.i.i.i.i ]
+  %.lcssa238 = phi ptr [ %.lcssa238.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ay, %.lr.ph.i.i.i.i.i ]
   %.lcssa237 = phi i64 [ %.lcssa237.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.bi, %.lr.ph.i.i.i.i.i ]
   %.lcssa236 = phi ptr [ %.lcssa236.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.bj, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.pre.i.i.i = load ptr, ptr %.lcssa236, align 8, !tbaa !52
@@ -428,16 +424,16 @@ bb.l:                                             ; preds = %.lr.ph.i.i.i.i44
 
 .lr.ph.i.i.i.i.i50:                               ; preds = %.lr.ph.i.i.i.i.i50.prol.loopexit, %.lr.ph.i.i.i.i.i50
   %.01321.i.i.i.i.i51 = phi ptr [ %.013.i.i.i.i.i53.1, %.lr.ph.i.i.i.i.i50 ], [ %.01321.i.i.i.i.i51.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ] ; 3 uses
-  %.020.i.i.i.i.i52 = phi ptr [ %i.ek, %.lr.ph.i.i.i.i.i50 ], [ %.020.i.i.i.i.i52.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ] ; 16 uses
+  %.020.i.i.i.i.i52 = phi ptr [ %i.ek, %.lr.ph.i.i.i.i.i50 ], [ %.020.i.i.i.i.i52.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ] ; 14 uses
   %i.dt = load ptr, ptr %.020.i.i.i.i.i52, align 8, !tbaa !52
   store ptr %i.dt, ptr %.01321.i.i.i.i.i51, align 8, !tbaa !52
   %i.du = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 40
   %i.dv = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 8
-  %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !51
+  %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !51 ; 3 uses
   store ptr %i.dw, ptr %i.du, align 8, !tbaa !51
   %i.dx = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 48
   %i.dy = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 16
-  %i.dz = load ptr, ptr %i.dy, align 8, !tbaa !88
+  %i.dz = load ptr, ptr %i.dy, align 8, !tbaa !88 ; 3 uses
   store ptr %i.dz, ptr %i.dx, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.020.i.i.i.i.i52, i8 0, i64 24, i1 false), !tbaa !43
   %i.ea = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 56
@@ -448,14 +444,10 @@ bb.l:                                             ; preds = %.lr.ph.i.i.i.i44
   %.013.i.i.i.i.i53 = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i51, i64 32
   %i.ee = load ptr, ptr %i.ed, align 8, !tbaa !52
   store ptr %i.ee, ptr %.013.i.i.i.i.i53, align 8, !tbaa !52
-  %10 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 72
-  %i.ef = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 40
-  %11 = load ptr, ptr %i.ef, align 8, !tbaa !51   ; 2 uses
-  store ptr %11, ptr %10, align 8, !tbaa !51
-  %12 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 80
-  %i.eg = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 48
-  %13 = load ptr, ptr %i.eg, align 8, !tbaa !88   ; 2 uses
-  store ptr %13, ptr %12, align 8, !tbaa !88
+  %i.ef = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 72
+  store ptr %i.dw, ptr %i.ef, align 8, !tbaa !51
+  %i.eg = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 80
+  store ptr %i.dz, ptr %i.eg, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ed, i8 0, i64 24, i1 false), !tbaa !43
   %i.eh = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 88
   %i.ei = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i52, i64 56
@@ -467,8 +459,8 @@ bb.l:                                             ; preds = %.lr.ph.i.i.i.i44
   br i1 %.not.i.i.i.i.i54.1, label %_ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i.i.i55, label %.lr.ph.i.i.i.i.i50, !llvm.loop !3
 
 _ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i.i.i55: ; preds = %.lr.ph.i.i.i.i.i50, %.lr.ph.i.i.i.i.i50.prol.loopexit
-  %.lcssa230 = phi ptr [ %.lcssa230.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %11, %.lr.ph.i.i.i.i.i50 ]
-  %.lcssa229 = phi ptr [ %.lcssa229.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %13, %.lr.ph.i.i.i.i.i50 ]
+  %.lcssa230 = phi ptr [ %.lcssa230.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %i.dw, %.lr.ph.i.i.i.i.i50 ]
+  %.lcssa229 = phi ptr [ %.lcssa229.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %i.dz, %.lr.ph.i.i.i.i.i50 ]
   %.lcssa228 = phi i64 [ %.lcssa228.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %i.ej, %.lr.ph.i.i.i.i.i50 ]
   %.lcssa227 = phi ptr [ %.lcssa227.unr, %.lr.ph.i.i.i.i.i50.prol.loopexit ], [ %i.ek, %.lr.ph.i.i.i.i.i50 ] ; 2 uses
   %.pre.i.i.i56 = load ptr, ptr %.lcssa227, align 8, !tbaa !52
@@ -871,16 +863,16 @@ bb.c:                                             ; preds = %.lr.ph.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i
   %.01321.i.i.i = phi ptr [ %.013.i.i.i.1, %.lr.ph.i.i.i ], [ %.01321.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 3 uses
-  %.020.i.i.i = phi ptr [ %i.be, %.lr.ph.i.i.i ], [ %.020.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 16 uses
+  %.020.i.i.i = phi ptr [ %i.be, %.lr.ph.i.i.i ], [ %.020.i.i.i.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 14 uses
   %i.an = load ptr, ptr %.020.i.i.i, align 8, !tbaa !52
   store ptr %i.an, ptr %.01321.i.i.i, align 8, !tbaa !52
   %i.ao = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 40
   %i.ap = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 8
-  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !51
+  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !51 ; 3 uses
   store ptr %i.aq, ptr %i.ao, align 8, !tbaa !51
   %i.ar = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 48
   %i.as = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 16
-  %i.at = load ptr, ptr %i.as, align 8, !tbaa !88
+  %i.at = load ptr, ptr %i.as, align 8, !tbaa !88 ; 3 uses
   store ptr %i.at, ptr %i.ar, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.020.i.i.i, i8 0, i64 24, i1 false), !tbaa !43
   %i.au = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 56
@@ -891,14 +883,10 @@ bb.c:                                             ; preds = %.lr.ph.i.i
   %.013.i.i.i = getelementptr inbounds nuw i8, ptr %.01321.i.i.i, i64 32
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !52
   store ptr %i.ay, ptr %.013.i.i.i, align 8, !tbaa !52
-  %3 = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 72
-  %i.az = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 40
-  %4 = load ptr, ptr %i.az, align 8, !tbaa !51    ; 2 uses
-  store ptr %4, ptr %3, align 8, !tbaa !51
-  %5 = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 80
-  %i.ba = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 48
-  %6 = load ptr, ptr %i.ba, align 8, !tbaa !88    ; 2 uses
-  store ptr %6, ptr %5, align 8, !tbaa !88
+  %i.az = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 72
+  store ptr %i.aq, ptr %i.az, align 8, !tbaa !51
+  %i.ba = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 80
+  store ptr %i.at, ptr %i.ba, align 8, !tbaa !88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ax, i8 0, i64 24, i1 false), !tbaa !43
   %i.bb = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 88
   %i.bc = getelementptr inbounds nuw i8, ptr %.020.i.i.i, i64 56
@@ -910,8 +898,8 @@ bb.c:                                             ; preds = %.lr.ph.i.i
   br i1 %.not.i.i.i.1, label %_ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i, label %.lr.ph.i.i.i, !llvm.loop !3
 
 _ZN6google8protobuf8compiler3cpp10FieldGroupaSEOS3_.exit.i.i.loopexit.i: ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.prol.loopexit
-  %.lcssa56 = phi ptr [ %.lcssa56.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %4, %.lr.ph.i.i.i ]
-  %.lcssa55 = phi ptr [ %.lcssa55.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %6, %.lr.ph.i.i.i ]
+  %.lcssa56 = phi ptr [ %.lcssa56.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %i.aq, %.lr.ph.i.i.i ]
+  %.lcssa55 = phi ptr [ %.lcssa55.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %i.at, %.lr.ph.i.i.i ]
   %.lcssa54 = phi i64 [ %.lcssa54.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %i.bd, %.lr.ph.i.i.i ]
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %i.be, %.lr.ph.i.i.i ] ; 2 uses
   %.pre.i = load ptr, ptr %.lcssa, align 8, !tbaa !52

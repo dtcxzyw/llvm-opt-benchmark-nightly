@@ -205,7 +205,7 @@ bb.bq:                                            ; preds = %.lr.ph319, %._crit_
   %i.tn = getelementptr [4 x i8], ptr %i.mi, i64 %indvars.iv506 ; 2 uses
   %i.to = getelementptr i8, ptr %i.tn, i64 -4
   %i.tp = load float, ptr %i.to, align 4, !tbaa !30
-  %i.tq = fadd float %i.tm, %i.tp
+  %i.tq = fadd float %i.tm, %i.tp                 ; 2 uses
   store float %i.tq, ptr %i.tn, align 4, !tbaa !30
   %indvars.iv.next507 = add nuw nsw i64 %indvars.iv506, 1 ; 2 uses
   %i.tr = load i64, ptr %i.md, align 8
@@ -213,10 +213,8 @@ bb.bq:                                            ; preds = %.lr.ph319, %._crit_
   %.sink.i219.us310.1 = getelementptr inbounds nuw i8, ptr %i.mc, i64 %i.ts
   %i.tt = getelementptr inbounds nuw [4 x i8], ptr %.sink.i219.us310.1, i64 %indvars.iv.next507
   %i.tu = load float, ptr %i.tt, align 4, !tbaa !30
-  %i.tv = getelementptr [4 x i8], ptr %i.mi, i64 %indvars.iv.next507 ; 2 uses
-  %35 = getelementptr i8, ptr %i.tv, i64 -4
-  %36 = load float, ptr %35, align 4, !tbaa !30
-  %i.tw = fadd float %i.tu, %36
+  %i.tv = getelementptr [4 x i8], ptr %i.mi, i64 %indvars.iv.next507
+  %i.tw = fadd float %i.tu, %i.tq
   store float %i.tw, ptr %i.tv, align 4, !tbaa !30
   %indvars.iv.next507.1 = add nuw nsw i64 %indvars.iv506, 2 ; 2 uses
   %niter683.next.1 = add nuw i64 %niter683, 2     ; 2 uses

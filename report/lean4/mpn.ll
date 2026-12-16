@@ -204,7 +204,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   br i1 %i.fw, label %.lr.ph48.split.us.i.i.1, label %.preheader.us.i.i
 
 .lr.ph48.split.us.i.i.1:                          ; preds = %.preheader.us.i.i, %.lr.ph48.split.us.i.i
-  %.sink.i.i = phi i32 [ %i.gq, %.preheader.us.i.i ], [ 0, %.lr.ph48.split.us.i.i ]
+  %.sink.i.i = phi i32 [ %i.gq, %.preheader.us.i.i ], [ 0, %.lr.ph48.split.us.i.i ] ; 2 uses
   %gep46.us.i.i = getelementptr [4 x i8], ptr %invariant.gep4359.i.i, i64 %.03447.us.i.i
   store i32 %.sink.i.i, ptr %gep46.us.i.i, align 4, !tbaa !12
   %i.fx = or disjoint i64 %.03447.us.i.i, 1       ; 3 uses
@@ -214,11 +214,10 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   br i1 %i.ga, label %bb.w, label %.preheader.us.i.i.1
 
 .preheader.us.i.i.1:                              ; preds = %.lr.ph48.split.us.i.i.1
-  %invariant.gep.us.i.i.1 = getelementptr [4 x i8], ptr %i.fs, i64 %i.fx ; 2 uses
+  %invariant.gep.us.i.i.1 = getelementptr [4 x i8], ptr %i.fs, i64 %i.fx
   %i.gb = zext i32 %i.fz to i64
   %i.gc = mul nuw i64 %i.ft, %i.gb
-  %10 = load i32, ptr %invariant.gep.us.i.i.1, align 4, !tbaa !12
-  %i.gd = zext i32 %10 to i64
+  %i.gd = zext i32 %.sink.i.i to i64
   %i.ge = add nuw i64 %i.gc, %i.gd                ; 2 uses
   %i.gf = trunc i64 %i.ge to i32
   store i32 %i.gf, ptr %invariant.gep.us.i.i.1, align 4, !tbaa !12

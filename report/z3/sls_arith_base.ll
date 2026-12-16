@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i
   store i32 %i.ad, ptr %.01522.i.i.i, align 8, !tbaa !317
   %i.ae = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 24
   %i.af = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 8 ; 2 uses
-  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !301
+  %i.ag = load ptr, ptr %i.af, align 8, !tbaa !301 ; 4 uses
   store ptr %i.ag, ptr %i.ae, align 8, !tbaa !301
   store ptr null, ptr %i.af, align 8, !tbaa !301
   %i.ah = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 16
@@ -213,27 +213,24 @@ bb.c:                                             ; preds = %.lr.ph.i.i
   %i.ai = load i32, ptr %i.ah, align 8, !tbaa !317
   store i32 %i.ai, ptr %.015.i.i.i, align 8, !tbaa !317
   %i.aj = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 40
-  %i.ak = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 24 ; 2 uses
-  %3 = load ptr, ptr %i.ak, align 8, !tbaa !301
-  store ptr %3, ptr %i.aj, align 8, !tbaa !301
+  %i.ak = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 24
+  store ptr %i.ag, ptr %i.aj, align 8, !tbaa !301
   store ptr null, ptr %i.ak, align 8, !tbaa !301
   %i.al = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 32
   %.015.i.i.i.1 = getelementptr inbounds nuw i8, ptr %.01522.i.i.i, i64 32
   %i.am = load i32, ptr %i.al, align 8, !tbaa !317
   store i32 %i.am, ptr %.015.i.i.i.1, align 8, !tbaa !317
   %i.an = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 56
-  %i.ao = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 40 ; 2 uses
-  %4 = load ptr, ptr %i.ao, align 8, !tbaa !301
-  store ptr %4, ptr %i.an, align 8, !tbaa !301
+  %i.ao = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 40
+  store ptr %i.ag, ptr %i.an, align 8, !tbaa !301
   store ptr null, ptr %i.ao, align 8, !tbaa !301
   %i.ap = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 48
   %.015.i.i.i.2 = getelementptr inbounds nuw i8, ptr %.01522.i.i.i, i64 48
   %i.aq = load i32, ptr %i.ap, align 8, !tbaa !317
   store i32 %i.aq, ptr %.015.i.i.i.2, align 8, !tbaa !317
   %i.ar = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 72
-  %i.as = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 56 ; 2 uses
-  %5 = load ptr, ptr %i.as, align 8, !tbaa !301
-  store ptr %5, ptr %i.ar, align 8, !tbaa !301
+  %i.as = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 56
+  store ptr %i.ag, ptr %i.ar, align 8, !tbaa !301
   store ptr null, ptr %i.as, align 8, !tbaa !301
   %i.at = getelementptr inbounds nuw i8, ptr %.021.i.i.i, i64 64 ; 2 uses
   %.015.i.i.i.3 = getelementptr inbounds nuw i8, ptr %.01522.i.i.i, i64 64 ; 2 uses

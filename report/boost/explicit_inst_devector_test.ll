@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ct = load i32, ptr %.0819.i.i, align 4, !tbaa !66
   store i32 %i.ct, ptr %.01618.i.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i.i, align 4, !tbaa !66
-  %i.cu = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.cu = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.cv = add i32 %i.cu, 1
   store i32 %i.cv, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.cw = getelementptr inbounds nuw i8, ptr %.0819.i.i, i64 4 ; 2 uses
@@ -213,8 +213,7 @@ bb.k:                                             ; preds = %bb.j
   %i.cz = load i32, ptr %i.cw, align 4, !tbaa !66
   store i32 %i.cz, ptr %i.cx, align 4, !tbaa !66
   store i32 0, ptr %i.cw, align 4, !tbaa !66
-  %6 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.da = add i32 %6, 1
+  %i.da = add i32 %i.cu, 2
   store i32 %i.da, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.db = getelementptr inbounds nuw i8, ptr %.0819.i.i, i64 8
   %i.dc = getelementptr inbounds nuw i8, ptr %.01618.i.i, i64 8
@@ -506,7 +505,7 @@ bb.m:                                             ; preds = %bb.l
   %i.gn = load i32, ptr %.0919.i.i, align 4, !tbaa !66
   store i32 %i.gn, ptr %.01618.i.i78, align 4, !tbaa !66
   store i32 0, ptr %.0919.i.i, align 4, !tbaa !66
-  %i.go = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.go = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.gp = add i32 %i.go, 1
   store i32 %i.gp, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.gq = getelementptr inbounds nuw i8, ptr %.0919.i.i, i64 4 ; 2 uses
@@ -514,8 +513,7 @@ bb.m:                                             ; preds = %bb.l
   %i.gs = load i32, ptr %i.gq, align 4, !tbaa !66
   store i32 %i.gs, ptr %i.gr, align 4, !tbaa !66
   store i32 0, ptr %i.gq, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.gt = add i32 %7, 1
+  %i.gt = add i32 %i.go, 2
   store i32 %i.gt, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.gu = getelementptr inbounds nuw i8, ptr %.0919.i.i, i64 8 ; 3 uses
   %i.gv = getelementptr inbounds nuw i8, ptr %.01618.i.i78, i64 8 ; 2 uses
@@ -918,7 +916,7 @@ bb.d:                                             ; preds = %.loopexit356
   %i.ah = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.ah, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.ai = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ai = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.aj = add i32 %i.ai, 1
   store i32 %i.aj, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ak = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -927,8 +925,7 @@ bb.d:                                             ; preds = %.loopexit356
   %i.an = load i32, ptr %i.ak, align 4, !tbaa !66
   store i32 %i.an, ptr %i.al, align 4, !tbaa !66
   store i32 0, ptr %i.ak, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.ao = add i32 %7, 1
+  %i.ao = add i32 %i.ai, 2
   store i32 %i.ao, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ap = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.aq = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -1130,7 +1127,7 @@ bb.g:                                             ; preds = %bb.f
   %i.dc = load i32, ptr %.0819.i230, align 4, !tbaa !66
   store i32 %i.dc, ptr %.01618.i231, align 4, !tbaa !66
   store i32 0, ptr %.0819.i230, align 4, !tbaa !66
-  %i.dd = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.dd = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.de = add i32 %i.dd, 1
   store i32 %i.de, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.df = getelementptr inbounds nuw i8, ptr %.0819.i230, i64 4 ; 2 uses
@@ -1139,8 +1136,7 @@ bb.g:                                             ; preds = %bb.f
   %i.di = load i32, ptr %i.df, align 4, !tbaa !66
   store i32 %i.di, ptr %i.dg, align 4, !tbaa !66
   store i32 0, ptr %i.df, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.dj = add i32 %8, 1
+  %i.dj = add i32 %i.dd, 2
   store i32 %i.dj, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.dk = getelementptr inbounds nuw i8, ptr %.0819.i230, i64 8
   %i.dl = getelementptr inbounds nuw i8, ptr %.01618.i231, i64 8
@@ -1543,7 +1539,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.ap = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.ap, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.aq = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.aq = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ar = add i32 %i.aq, 1
   store i32 %i.ar, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.as = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -1552,8 +1548,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.av = load i32, ptr %i.as, align 4, !tbaa !66
   store i32 %i.av, ptr %i.at, align 4, !tbaa !66
   store i32 0, ptr %i.as, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.aw = add i32 %7, 1
+  %i.aw = add i32 %i.aq, 2
   store i32 %i.aw, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ax = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.ay = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -1875,7 +1870,7 @@ bb.h:                                             ; preds = %bb.e
   %i.ev = load i32, ptr %.0819.i184, align 4, !tbaa !66
   store i32 %i.ev, ptr %.01618.i185, align 4, !tbaa !66
   store i32 0, ptr %.0819.i184, align 4, !tbaa !66
-  %i.ew = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ew = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ex = add i32 %i.ew, 1
   store i32 %i.ex, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ey = getelementptr inbounds nuw i8, ptr %.0819.i184, i64 4 ; 2 uses
@@ -1884,8 +1879,7 @@ bb.h:                                             ; preds = %bb.e
   %i.fb = load i32, ptr %i.ey, align 4, !tbaa !66
   store i32 %i.fb, ptr %i.ez, align 4, !tbaa !66
   store i32 0, ptr %i.ey, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.fc = add i32 %8, 1
+  %i.fc = add i32 %i.ew, 2
   store i32 %i.fc, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.fd = getelementptr inbounds nuw i8, ptr %.0819.i184, i64 8
   %i.fe = getelementptr inbounds nuw i8, ptr %.01618.i185, i64 8
@@ -2288,7 +2282,7 @@ bb.d:                                             ; preds = %.loopexit362
   %i.ah = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.ah, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.ai = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ai = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.aj = add i32 %i.ai, 1
   store i32 %i.aj, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ak = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -2297,8 +2291,7 @@ bb.d:                                             ; preds = %.loopexit362
   %i.an = load i32, ptr %i.ak, align 4, !tbaa !66
   store i32 %i.an, ptr %i.al, align 4, !tbaa !66
   store i32 0, ptr %i.ak, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.ao = add i32 %7, 1
+  %i.ao = add i32 %i.ai, 2
   store i32 %i.ao, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ap = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.aq = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -2500,7 +2493,7 @@ bb.g:                                             ; preds = %bb.f
   %i.dc = load i32, ptr %.0819.i235, align 4, !tbaa !66
   store i32 %i.dc, ptr %.01618.i236, align 4, !tbaa !66
   store i32 0, ptr %.0819.i235, align 4, !tbaa !66
-  %i.dd = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.dd = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.de = add i32 %i.dd, 1
   store i32 %i.de, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.df = getelementptr inbounds nuw i8, ptr %.0819.i235, i64 4 ; 2 uses
@@ -2509,8 +2502,7 @@ bb.g:                                             ; preds = %bb.f
   %i.di = load i32, ptr %i.df, align 4, !tbaa !66
   store i32 %i.di, ptr %i.dg, align 4, !tbaa !66
   store i32 0, ptr %i.df, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.dj = add i32 %8, 1
+  %i.dj = add i32 %i.dd, 2
   store i32 %i.dj, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.dk = getelementptr inbounds nuw i8, ptr %.0819.i235, i64 8
   %i.dl = getelementptr inbounds nuw i8, ptr %.01618.i236, i64 8
@@ -2913,7 +2905,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.ap = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.ap, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.aq = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.aq = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ar = add i32 %i.aq, 1
   store i32 %i.ar, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.as = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -2922,8 +2914,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.av = load i32, ptr %i.as, align 4, !tbaa !66
   store i32 %i.av, ptr %i.at, align 4, !tbaa !66
   store i32 0, ptr %i.as, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.aw = add i32 %7, 1
+  %i.aw = add i32 %i.aq, 2
   store i32 %i.aw, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ax = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.ay = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -3246,7 +3237,7 @@ bb.h:                                             ; preds = %bb.e
   %i.ev = load i32, ptr %.0819.i186, align 4, !tbaa !66
   store i32 %i.ev, ptr %.01618.i187, align 4, !tbaa !66
   store i32 0, ptr %.0819.i186, align 4, !tbaa !66
-  %i.ew = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ew = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ex = add i32 %i.ew, 1
   store i32 %i.ex, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ey = getelementptr inbounds nuw i8, ptr %.0819.i186, i64 4 ; 2 uses
@@ -3255,8 +3246,7 @@ bb.h:                                             ; preds = %bb.e
   %i.fb = load i32, ptr %i.ey, align 4, !tbaa !66
   store i32 %i.fb, ptr %i.ez, align 4, !tbaa !66
   store i32 0, ptr %i.ey, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.fc = add i32 %8, 1
+  %i.fc = add i32 %i.ew, 2
   store i32 %i.fc, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.fd = getelementptr inbounds nuw i8, ptr %.0819.i186, i64 8
   %i.fe = getelementptr inbounds nuw i8, ptr %.01618.i187, i64 8
@@ -3659,7 +3649,7 @@ bb.d:                                             ; preds = %._crit_edge.loopexi
   %i.ay = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.ay, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.az = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.az = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ba = add i32 %i.az, 1
   store i32 %i.ba, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bb = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -3668,8 +3658,7 @@ bb.d:                                             ; preds = %._crit_edge.loopexi
   %i.be = load i32, ptr %i.bb, align 4, !tbaa !66
   store i32 %i.be, ptr %i.bc, align 4, !tbaa !66
   store i32 0, ptr %i.bb, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.bf = add i32 %7, 1
+  %i.bf = add i32 %i.az, 2
   store i32 %i.bf, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bg = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.bh = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -3871,7 +3860,7 @@ bb.g:                                             ; preds = %bb.f
   %i.dt = load i32, ptr %.0819.i237, align 4, !tbaa !66
   store i32 %i.dt, ptr %.01618.i238, align 4, !tbaa !66
   store i32 0, ptr %.0819.i237, align 4, !tbaa !66
-  %i.du = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.du = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.dv = add i32 %i.du, 1
   store i32 %i.dv, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.dw = getelementptr inbounds nuw i8, ptr %.0819.i237, i64 4 ; 2 uses
@@ -3880,8 +3869,7 @@ bb.g:                                             ; preds = %bb.f
   %i.dz = load i32, ptr %i.dw, align 4, !tbaa !66
   store i32 %i.dz, ptr %i.dx, align 4, !tbaa !66
   store i32 0, ptr %i.dw, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.ea = add i32 %8, 1
+  %i.ea = add i32 %i.du, 2
   store i32 %i.ea, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.eb = getelementptr inbounds nuw i8, ptr %.0819.i237, i64 8
   %i.ec = getelementptr inbounds nuw i8, ptr %.01618.i238, i64 8
@@ -4284,7 +4272,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.be = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.be, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.bf = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.bf = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.bg = add i32 %i.bf, 1
   store i32 %i.bg, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bh = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -4293,8 +4281,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.bk = load i32, ptr %i.bh, align 4, !tbaa !66
   store i32 %i.bk, ptr %i.bi, align 4, !tbaa !66
   store i32 0, ptr %i.bh, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.bl = add i32 %7, 1
+  %i.bl = add i32 %i.bf, 2
   store i32 %i.bl, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bm = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.bn = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -4697,7 +4684,7 @@ bb.h:                                             ; preds = %bb.e
   %i.gm = load i32, ptr %.0819.i206, align 4, !tbaa !66
   store i32 %i.gm, ptr %.01618.i207, align 4, !tbaa !66
   store i32 0, ptr %.0819.i206, align 4, !tbaa !66
-  %i.gn = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.gn = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.go = add i32 %i.gn, 1
   store i32 %i.go, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.gp = getelementptr inbounds nuw i8, ptr %.0819.i206, i64 4 ; 2 uses
@@ -4706,8 +4693,7 @@ bb.h:                                             ; preds = %bb.e
   %i.gs = load i32, ptr %i.gp, align 4, !tbaa !66
   store i32 %i.gs, ptr %i.gq, align 4, !tbaa !66
   store i32 0, ptr %i.gp, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.gt = add i32 %8, 1
+  %i.gt = add i32 %i.gn, 2
   store i32 %i.gt, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.gu = getelementptr inbounds nuw i8, ptr %.0819.i206, i64 8
   %i.gv = getelementptr inbounds nuw i8, ptr %.01618.i207, i64 8
@@ -5105,7 +5091,7 @@ bb.k:                                             ; preds = %bb.j
   %i.br = load i32, ptr %.0819.i.i, align 4, !tbaa !66
   store i32 %i.br, ptr %.01618.i.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i.i, align 4, !tbaa !66
-  %i.bs = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.bs = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.bt = add i32 %i.bs, 1
   store i32 %i.bt, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bu = getelementptr inbounds nuw i8, ptr %.0819.i.i, i64 4 ; 2 uses
@@ -5114,8 +5100,7 @@ bb.k:                                             ; preds = %bb.j
   %i.bx = load i32, ptr %i.bu, align 4, !tbaa !66
   store i32 %i.bx, ptr %i.bv, align 4, !tbaa !66
   store i32 0, ptr %i.bu, align 4, !tbaa !66
-  %4 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.by = add i32 %4, 1
+  %i.by = add i32 %i.bs, 2
   store i32 %i.by, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bz = getelementptr inbounds nuw i8, ptr %.0819.i.i, i64 8
   %i.ca = getelementptr inbounds nuw i8, ptr %.01618.i.i, i64 8
@@ -5518,7 +5503,7 @@ bb.m:                                             ; preds = %bb.l
   %i.hu = load i32, ptr %.0919.i.i, align 4, !tbaa !66
   store i32 %i.hu, ptr %.01618.i.i61, align 4, !tbaa !66
   store i32 0, ptr %.0919.i.i, align 4, !tbaa !66
-  %i.hv = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.hv = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.hw = add i32 %i.hv, 1
   store i32 %i.hw, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.hx = getelementptr inbounds nuw i8, ptr %.0919.i.i, i64 4 ; 2 uses
@@ -5526,8 +5511,7 @@ bb.m:                                             ; preds = %bb.l
   %i.hz = load i32, ptr %i.hx, align 4, !tbaa !66
   store i32 %i.hz, ptr %i.hy, align 4, !tbaa !66
   store i32 0, ptr %i.hx, align 4, !tbaa !66
-  %5 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.ia = add i32 %5, 1
+  %i.ia = add i32 %i.hv, 2
   store i32 %i.ia, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ib = getelementptr inbounds nuw i8, ptr %.0919.i.i, i64 8 ; 3 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %.01618.i.i61, i64 8 ; 2 uses
@@ -5930,7 +5914,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.be = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.be, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.bf = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.bf = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.bg = add i32 %i.bf, 1
   store i32 %i.bg, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bh = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -5939,8 +5923,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.bk = load i32, ptr %i.bh, align 4, !tbaa !66
   store i32 %i.bk, ptr %i.bi, align 4, !tbaa !66
   store i32 0, ptr %i.bh, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.bl = add i32 %7, 1
+  %i.bl = add i32 %i.bf, 2
   store i32 %i.bl, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bm = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.bn = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -6142,7 +6125,7 @@ bb.g:                                             ; preds = %bb.f
   %i.dz = load i32, ptr %.0819.i237, align 4, !tbaa !66
   store i32 %i.dz, ptr %.01618.i238, align 4, !tbaa !66
   store i32 0, ptr %.0819.i237, align 4, !tbaa !66
-  %i.ea = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ea = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.eb = add i32 %i.ea, 1
   store i32 %i.eb, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ec = getelementptr inbounds nuw i8, ptr %.0819.i237, i64 4 ; 2 uses
@@ -6151,8 +6134,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ef = load i32, ptr %i.ec, align 4, !tbaa !66
   store i32 %i.ef, ptr %i.ed, align 4, !tbaa !66
   store i32 0, ptr %i.ec, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.eg = add i32 %8, 1
+  %i.eg = add i32 %i.ea, 2
   store i32 %i.eg, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.eh = getelementptr inbounds nuw i8, ptr %.0819.i237, i64 8
   %i.ei = getelementptr inbounds nuw i8, ptr %.01618.i238, i64 8
@@ -6555,7 +6537,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.bk = load i32, ptr %.0819.i, align 4, !tbaa !66
   store i32 %i.bk, ptr %.01618.i, align 4, !tbaa !66
   store i32 0, ptr %.0819.i, align 4, !tbaa !66
-  %i.bl = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.bl = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.bm = add i32 %i.bl, 1
   store i32 %i.bm, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bn = getelementptr inbounds nuw i8, ptr %.0819.i, i64 4 ; 2 uses
@@ -6564,8 +6546,7 @@ bb.d:                                             ; preds = %_ZN5boost9container
   %i.bq = load i32, ptr %i.bn, align 4, !tbaa !66
   store i32 %i.bq, ptr %i.bo, align 4, !tbaa !66
   store i32 0, ptr %i.bn, align 4, !tbaa !66
-  %7 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.br = add i32 %7, 1
+  %i.br = add i32 %i.bl, 2
   store i32 %i.br, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.bs = getelementptr inbounds nuw i8, ptr %.0819.i, i64 8
   %i.bt = getelementptr inbounds nuw i8, ptr %.01618.i, i64 8
@@ -6968,7 +6949,7 @@ bb.h:                                             ; preds = %bb.e
   %i.ig = load i32, ptr %.0819.i200, align 4, !tbaa !66
   store i32 %i.ig, ptr %.01618.i201, align 4, !tbaa !66
   store i32 0, ptr %.0819.i200, align 4, !tbaa !66
-  %i.ih = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
+  %i.ih = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67 ; 2 uses
   %i.ii = add i32 %i.ih, 1
   store i32 %i.ii, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.ij = getelementptr inbounds nuw i8, ptr %.0819.i200, i64 4 ; 2 uses
@@ -6977,8 +6958,7 @@ bb.h:                                             ; preds = %bb.e
   %i.im = load i32, ptr %i.ij, align 4, !tbaa !66
   store i32 %i.im, ptr %i.ik, align 4, !tbaa !66
   store i32 0, ptr %i.ij, align 4, !tbaa !66
-  %8 = load i32, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
-  %i.in = add i32 %8, 1
+  %i.in = add i32 %i.ih, 2
   store i32 %i.in, ptr @_ZN5boost9container4test24movable_and_copyable_int5countE, align 4, !tbaa !67
   %i.io = getelementptr inbounds nuw i8, ptr %.0819.i200, i64 8
   %i.ip = getelementptr inbounds nuw i8, ptr %.01618.i201, i64 8

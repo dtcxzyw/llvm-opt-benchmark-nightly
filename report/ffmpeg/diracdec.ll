@@ -205,7 +205,7 @@ bb.a:
 .lr.ph47:                                         ; preds = %._crit_edge
   %.043 = getelementptr inbounds [2 x i8], ptr %i.b, i64 %i.ag ; 5 uses
   %i.ak = sub nsw i32 0, %i.af
-  %i.al = sext i32 %i.ak to i64                   ; 6 uses
+  %i.al = sext i32 %i.ak to i64                   ; 3 uses
   br i1 %i.e, label %.lr.ph41.us.preheader, label %.lr.ph47.split.lver.check
 
 .lr.ph47.split.lver.check:                        ; preds = %.lr.ph47
@@ -229,27 +229,21 @@ bb.a:
   %i.ap = getelementptr inbounds [2 x i8], ptr %.045.lver.orig, i64 %i.al
   %i.aq = load i16, ptr %i.ap, align 2, !tbaa !73
   %i.ar = load i16, ptr %.045.lver.orig, align 2, !tbaa !73
-  %i.as = add i16 %i.ar, %i.aq
+  %i.as = add i16 %i.ar, %i.aq                    ; 2 uses
   store i16 %i.as, ptr %.045.lver.orig, align 2, !tbaa !73
-  %.0.lver.orig = getelementptr inbounds [2 x i8], ptr %.045.lver.orig, i64 %i.ag ; 4 uses
-  %i.at = getelementptr inbounds [2 x i8], ptr %.0.lver.orig, i64 %i.al
-  %1 = load i16, ptr %i.at, align 2, !tbaa !73
-  %i.au = load i16, ptr %.0.lver.orig, align 2, !tbaa !73
-  %i.av = add i16 %i.au, %1
-  store i16 %i.av, ptr %.0.lver.orig, align 2, !tbaa !73
-  %.0.lver.orig.1 = getelementptr inbounds [2 x i8], ptr %.0.lver.orig, i64 %i.ag ; 4 uses
-  %i.aw = getelementptr inbounds [2 x i8], ptr %.0.lver.orig.1, i64 %i.al
-  %2 = load i16, ptr %i.aw, align 2, !tbaa !73
-  %i.ax = load i16, ptr %.0.lver.orig.1, align 2, !tbaa !73
-  %i.ay = add i16 %i.ax, %2
-  store i16 %i.ay, ptr %.0.lver.orig.1, align 2, !tbaa !73
-  %.0.lver.orig.2 = getelementptr inbounds [2 x i8], ptr %.0.lver.orig.1, i64 %i.ag ; 4 uses
-  %i.az = getelementptr inbounds [2 x i8], ptr %.0.lver.orig.2, i64 %i.al
-  %3 = load i16, ptr %i.az, align 2, !tbaa !73
-  %i.ba = load i16, ptr %.0.lver.orig.2, align 2, !tbaa !73
-  %i.bb = add i16 %i.ba, %3
-  store i16 %i.bb, ptr %.0.lver.orig.2, align 2, !tbaa !73
-  %.0.lver.orig.3 = getelementptr inbounds [2 x i8], ptr %.0.lver.orig.2, i64 %i.ag ; 2 uses
+  %i.at = getelementptr inbounds [2 x i8], ptr %.045.lver.orig, i64 %i.ag ; 3 uses
+  %i.au = load i16, ptr %i.at, align 2, !tbaa !73
+  %i.av = add i16 %i.au, %i.as                    ; 2 uses
+  store i16 %i.av, ptr %i.at, align 2, !tbaa !73
+  %i.aw = getelementptr inbounds [2 x i8], ptr %i.at, i64 %i.ag ; 3 uses
+  %i.ax = load i16, ptr %i.aw, align 2, !tbaa !73
+  %i.ay = add i16 %i.ax, %i.av                    ; 2 uses
+  store i16 %i.ay, ptr %i.aw, align 2, !tbaa !73
+  %i.az = getelementptr inbounds [2 x i8], ptr %i.aw, i64 %i.ag ; 3 uses
+  %i.ba = load i16, ptr %i.az, align 2, !tbaa !73
+  %i.bb = add i16 %i.ba, %i.ay
+  store i16 %i.bb, ptr %i.az, align 2, !tbaa !73
+  %.0.lver.orig.3 = getelementptr inbounds [2 x i8], ptr %i.az, i64 %i.ag ; 2 uses
   %niter76.next.3 = add i32 %niter76, 4           ; 2 uses
   %niter76.ncmp.3 = icmp eq i32 %niter76.next.3, %unroll_iter75
   br i1 %niter76.ncmp.3, label %._crit_edge48.loopexit69.unr-lcssa, label %.lr.ph47.split.lver.orig, !llvm.loop !265

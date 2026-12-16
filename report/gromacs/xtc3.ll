@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %base_bytes.exit101.
   %i.dg = and i64 %i.dc, 1073741823
   %i.dh = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.dg ; 2 uses
   %i.di = load i32, ptr %i.dh, align 4, !tbaa !10
-  %i.dj = or i32 %i.di, %i.df
+  %i.dj = or i32 %i.di, %i.df                     ; 2 uses
   store i32 %i.dj, ptr %i.dh, align 4, !tbaa !10
   %i.dk = lshr exact i64 %indvars.iv.i, 2
   %i.dl = getelementptr inbounds nuw i8, ptr %.2.i, i64 %indvars.iv.i
@@ -214,9 +214,8 @@ bb.j:                                             ; preds = %base_bytes.exit101.
   %i.do = zext i8 %i.dn to i32
   %i.dp = shl nuw nsw i32 %i.do, 8
   %i.dq = and i64 %i.dk, 1073741823
-  %i.dr = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.dq ; 2 uses
-  %3 = load i32, ptr %i.dr, align 4, !tbaa !10
-  %i.ds = or i32 %i.dp, %3
+  %i.dr = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.dq
+  %i.ds = or i32 %i.dp, %i.dj                     ; 2 uses
   store i32 %i.ds, ptr %i.dr, align 4, !tbaa !10
   %i.dt = lshr exact i64 %indvars.iv.i, 2
   %i.du = getelementptr inbounds nuw i8, ptr %.2.i, i64 %indvars.iv.i
@@ -225,9 +224,8 @@ bb.j:                                             ; preds = %base_bytes.exit101.
   %i.dx = zext i8 %i.dw to i32
   %i.dy = shl nuw nsw i32 %i.dx, 16
   %i.dz = and i64 %i.dt, 1073741823
-  %i.ea = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.dz ; 2 uses
-  %4 = load i32, ptr %i.ea, align 4, !tbaa !10
-  %i.eb = or i32 %i.dy, %4
+  %i.ea = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.dz
+  %i.eb = or i32 %i.dy, %i.ds                     ; 2 uses
   store i32 %i.eb, ptr %i.ea, align 4, !tbaa !10
   %i.ec = lshr exact i64 %indvars.iv.i, 2
   %i.ed = getelementptr inbounds nuw i8, ptr %.2.i, i64 %indvars.iv.i
@@ -236,9 +234,8 @@ bb.j:                                             ; preds = %base_bytes.exit101.
   %i.eg = zext i8 %i.ef to i32
   %i.eh = shl nuw i32 %i.eg, 24
   %i.ei = and i64 %i.ec, 1073741823
-  %i.ej = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.ei ; 2 uses
-  %5 = load i32, ptr %i.ej, align 4, !tbaa !10
-  %i.ek = or i32 %i.eh, %5
+  %i.ej = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.ei
+  %i.ek = or i32 %i.eh, %i.eb
   store i32 %i.ek, ptr %i.ej, align 4, !tbaa !10
   %indvars.iv.next.i.3 = add nuw nsw i64 %indvars.iv.i, 4 ; 2 uses
   %niter27.next.3 = add i64 %niter27, 4           ; 2 uses

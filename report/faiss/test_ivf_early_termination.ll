@@ -205,15 +205,14 @@ bb.av:                                            ; preds = %bb.av, %bb.ar
   %i.ck = lshr i64 %.0169, 3
   %i.cl = getelementptr inbounds nuw i8, ptr %i.cf, i64 %i.ck ; 2 uses
   %i.cm = load i8, ptr %i.cl, align 1, !tbaa !53
-  %i.cn = or i8 %i.cm, %i.cj
+  %i.cn = or i8 %i.cm, %i.cj                      ; 2 uses
   store i8 %i.cn, ptr %i.cl, align 1, !tbaa !53
   %i.co = trunc i64 %.0169 to i8
   %i.cp = and i8 %i.co, 4
   %i.cq = shl nuw nsw i8 4, %i.cp
   %i.cr = lshr i64 %.0169, 3
-  %i.cs = getelementptr inbounds nuw i8, ptr %i.cf, i64 %i.cr ; 2 uses
-  %17 = load i8, ptr %i.cs, align 1, !tbaa !53
-  %i.ct = or i8 %17, %i.cq
+  %i.cs = getelementptr inbounds nuw i8, ptr %i.cf, i64 %i.cr
+  %i.ct = or i8 %i.cn, %i.cq
   store i8 %i.ct, ptr %i.cs, align 1, !tbaa !53
   %i.cu = add nuw nsw i64 %.0169, 4
   %i.cv = icmp samesign ult i64 %.0169, 496
@@ -616,15 +615,14 @@ bb.as:                                            ; preds = %bb.as, %bb.ao
   %i.ce = lshr i64 %.0134, 3
   %i.cf = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.ce ; 2 uses
   %i.cg = load i8, ptr %i.cf, align 1, !tbaa !53
-  %i.ch = or i8 %i.cg, %i.cd
+  %i.ch = or i8 %i.cg, %i.cd                      ; 2 uses
   store i8 %i.ch, ptr %i.cf, align 1, !tbaa !53
   %i.ci = trunc i64 %.0134 to i8
   %i.cj = and i8 %i.ci, 4
   %i.ck = shl nuw nsw i8 4, %i.cj
   %i.cl = lshr i64 %.0134, 3
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.cl ; 2 uses
-  %19 = load i8, ptr %i.cm, align 1, !tbaa !53
-  %i.cn = or i8 %19, %i.ck
+  %i.cm = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.cl
+  %i.cn = or i8 %i.ch, %i.ck
   store i8 %i.cn, ptr %i.cm, align 1, !tbaa !53
   %i.co = add nuw nsw i64 %.0134, 4
   %i.cp = icmp samesign ult i64 %.0134, 496

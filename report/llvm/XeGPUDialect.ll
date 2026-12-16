@@ -205,7 +205,7 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i..lr.ph.preheader.i.i_crit_edge.i
   br label %_ZN4llvm11SmallVectorIlLj6EEC2Em.exit
 
 _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %"_ZN4llvm4sortIRNS_11SmallVectorIiLj4EEEZN4mlir5xegpu11MemDescType14getStrideShapeEvE3$_0EEvOT_T0_.exit", %.sink.split.i.i.i
-  %i.dm = phi ptr [ %i.dd, %"_ZN4llvm4sortIRNS_11SmallVectorIiLj4EEEZN4mlir5xegpu11MemDescType14getStrideShapeEvE3$_0EEvOT_T0_.exit" ], [ %.pre, %.sink.split.i.i.i ] ; 7 uses
+  %i.dm = phi ptr [ %i.dd, %"_ZN4llvm4sortIRNS_11SmallVectorIiLj4EEEZN4mlir5xegpu11MemDescType14getStrideShapeEvE3$_0EEvOT_T0_.exit" ], [ %.pre, %.sink.split.i.i.i ] ; 6 uses
   %i.dn = load ptr, ptr %7, align 8, !tbaa !99    ; 4 uses
   %i.do = load i32, ptr %i.dn, align 4, !tbaa !104
   %i.dp = sext i32 %i.do to i64
@@ -399,19 +399,17 @@ bb.x:                                             ; preds = %bb.x, %.lr.ph108.ne
   %i.gf = load i64, ptr %i.ge, align 8, !tbaa !94
   %i.gg = getelementptr inbounds nuw [8 x i8], ptr %i.du, i64 %i.gd
   %i.gh = load i64, ptr %i.gg, align 8, !tbaa !94
-  %i.gi = mul nsw i64 %i.gh, %i.gf
+  %i.gi = mul nsw i64 %i.gh, %i.gf                ; 2 uses
   %i.gj = load i32, ptr %i.ga, align 4, !tbaa !104 ; 2 uses
   %i.gk = sext i32 %i.gj to i64
   %i.gl = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.gk
   store i64 %i.gi, ptr %i.gl, align 8, !tbaa !94
   %i.gm = getelementptr [4 x i8], ptr %i.dn, i64 %.038107
   %i.gn = getelementptr i8, ptr %i.gm, i64 4
-  %i.go = sext i32 %i.gj to i64                   ; 2 uses
-  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.go
-  %13 = load i64, ptr %12, align 8, !tbaa !94
+  %i.go = sext i32 %i.gj to i64
   %i.gp = getelementptr inbounds nuw [8 x i8], ptr %i.du, i64 %i.go
   %i.gq = load i64, ptr %i.gp, align 8, !tbaa !94
-  %i.gr = mul nsw i64 %i.gq, %13
+  %i.gr = mul nsw i64 %i.gq, %i.gi
   %i.gs = load i32, ptr %i.gn, align 4, !tbaa !104
   %i.gt = sext i32 %i.gs to i64
   %i.gu = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %i.gt

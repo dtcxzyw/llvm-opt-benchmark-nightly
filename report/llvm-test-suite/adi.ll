@@ -203,7 +203,7 @@ init_array.exit:                                  ; preds = %middle.block
 
 .lver.check:                                      ; preds = %bb.h, %.preheader154.i
   %indvar = phi i64 [ %indvar.next, %bb.h ], [ 0, %.preheader154.i ] ; 2 uses
-  %indvars.iv166.i = phi i64 [ %indvars.iv.next167.i, %bb.h ], [ 1, %.preheader154.i ] ; 10 uses
+  %indvars.iv166.i = phi i64 [ %indvars.iv.next167.i, %bb.h ], [ 1, %.preheader154.i ] ; 9 uses
   %i.an = mul nuw nsw i64 %indvar, 8000
   %i.ao = add nuw i64 %i.an, 15992                ; 2 uses
   %scevgep = getelementptr i8, ptr %i.p, i64 %i.ao
@@ -288,6 +288,7 @@ bb.f:                                             ; preds = %bb.f, %.ph
 .loopexit:                                        ; preds = %bb.f, %.ph.lver.orig
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.am, i64 %indvars.iv166.i
   store double 1.000000e+00, ptr %i.cg, align 8, !tbaa !17
+  %invariant.gep = getelementptr [8 x i8], ptr %i.k, i64 %indvars.iv166.i
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.g, %.loopexit
@@ -301,22 +302,18 @@ bb.g:                                             ; preds = %bb.g, %.loopexit
   %i.cn = fmul double %i.ci, %i.cm
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.as, i64 %indvars.iv163.i
   %i.cp = load double, ptr %i.co, align 8, !tbaa !17
-  %i.cq = fadd double %i.cn, %i.cp
+  %i.cq = fadd double %i.cn, %i.cp                ; 2 uses
   %i.cr = getelementptr inbounds nuw [8 x i8], ptr %i.cj, i64 %indvars.iv166.i
   store double %i.cq, ptr %i.cr, align 8, !tbaa !17
   %indvars.iv.next164.i = add nsw i64 %indvars.iv163.i, -1 ; 4 uses
-  %2 = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %indvars.iv.next164.i
-  %3 = load double, ptr %2, align 8, !tbaa !17
-  %4 = getelementptr inbounds nuw [8000 x i8], ptr %i.k, i64 %indvars.iv.next164.i ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8000
-  %i.cs = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv166.i
+  %i.cs = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %indvars.iv.next164.i
   %i.ct = load double, ptr %i.cs, align 8, !tbaa !17
-  %i.cu = fmul double %3, %i.ct
+  %i.cu = fmul double %i.ct, %i.cq
   %i.cv = getelementptr inbounds nuw [8 x i8], ptr %i.as, i64 %indvars.iv.next164.i
   %i.cw = load double, ptr %i.cv, align 8, !tbaa !17
   %i.cx = fadd double %i.cu, %i.cw
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv166.i
-  store double %i.cx, ptr %6, align 8, !tbaa !17
+  %gep = getelementptr [8000 x i8], ptr %invariant.gep, i64 %indvars.iv.next164.i
+  store double %i.cx, ptr %gep, align 8, !tbaa !17
   %indvars.iv.next164.i.1 = add nsw i64 %indvars.iv163.i, -2
   %.not = icmp eq i64 %indvars.iv.next164.i, 1
   br i1 %.not, label %bb.h, label %bb.g, !llvm.loop !32

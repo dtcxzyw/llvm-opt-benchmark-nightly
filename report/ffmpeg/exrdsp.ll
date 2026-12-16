@@ -202,22 +202,20 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.ab = add i8 %i.aa, %i.y                      ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 1 ; 2 uses
   %i.ad = load i8, ptr %i.ac, align 1, !tbaa !9
-  %i.ae = add i8 %i.ad, %i.ab
+  %i.ae = add i8 %i.ad, %i.ab                     ; 2 uses
   store i8 %i.ae, ptr %i.ac, align 1, !tbaa !9
   %i.af = xor i8 %i.ab, -128
   store i8 %i.af, ptr %i.x, align 1, !tbaa !9
-  %2 = getelementptr inbounds nuw i8, ptr %.0, i64 %.01921 ; 3 uses
-  %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 2 ; 2 uses
-  %3 = load i8, ptr %i.ag, align 1, !tbaa !9
-  %i.ah = getelementptr i8, ptr %2, i64 1
+  %i.ag = getelementptr inbounds nuw i8, ptr %.0, i64 %.01921 ; 2 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 2 ; 2 uses
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !9
-  %i.aj = add i8 %i.ai, %3                        ; 2 uses
-  %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 3 ; 2 uses
+  %i.aj = add i8 %i.ae, %i.ai                     ; 2 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.ag, i64 3 ; 2 uses
   %i.al = load i8, ptr %i.ak, align 1, !tbaa !9
   %i.am = add i8 %i.al, %i.aj
   store i8 %i.am, ptr %i.ak, align 1, !tbaa !9
   %i.an = xor i8 %i.aj, -128
-  store i8 %i.an, ptr %i.ag, align 1, !tbaa !9
+  store i8 %i.an, ptr %i.ah, align 1, !tbaa !9
   %i.ao = add nuw nsw i64 %.01921, 4              ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1.not = icmp eq i64 %niter.next.1, %unroll_iter

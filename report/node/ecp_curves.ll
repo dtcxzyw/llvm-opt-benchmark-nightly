@@ -205,10 +205,8 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %i.fc = and i64 %i.fb, -4294967296
   store i64 %i.fc, ptr %i.fa, align 8, !tbaa !574
   %i.fd = lshr exact i64 %i.ey, 1
-  %i.fe = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %i.fd ; 2 uses
-  %1 = load i64, ptr %i.fe, align 8, !tbaa !574
-  %2 = and i64 %1, 4294967295
-  store i64 %2, ptr %i.fe, align 8, !tbaa !574
+  %i.fe = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %i.fd
+  store i64 0, ptr %i.fe, align 8, !tbaa !574
   %i.ff = add nuw nsw i64 %i.ey, 2                ; 2 uses
   %exitcond.not.1 = icmp eq i64 %i.ff, %i.ew
   br i1 %exitcond.not.1, label %._crit_edge, label %.lr.ph, !llvm.loop !588

@@ -39,7 +39,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define range(i32 -22, 1) i32 @av_aes_init(ptr nofree noundef captures(none) initializes((272, 276), (280, 288)) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [8 x [4 x i8]], align 16          ; 35 uses
+  %i.a = alloca [8 x [4 x i8]], align 16          ; 34 uses
   %.sroa.0 = alloca [2 x i64], align 8            ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.b = ashr i32 %2, 5                           ; 7 uses
@@ -66,8 +66,7 @@ bb.a:
   %i.k = shl nuw nsw i32 %i.j, 4
   %i.l = zext i32 %i.b to i64                     ; 2 uses
   %i.m = getelementptr [4 x i8], ptr %i.a, i64 %i.l ; 7 uses
-  %4 = getelementptr i8, ptr %i.m, i64 -4         ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
+  %i.n = getelementptr i8, ptr %i.m, i64 -4       ; 2 uses
   %.not75 = icmp eq i32 %i.b, 8
   %i.o = zext nneg i32 %i.k to i64                ; 2 uses
   br i1 %.not75, label %.preheader84.us.us.preheader, label %.preheader84.us.preheader
@@ -100,8 +99,8 @@ bb.a:
   %i.af = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.ag = getelementptr inbounds nuw i8, ptr %i.a, i64 6
   %i.ah = getelementptr inbounds nuw i8, ptr %i.a, i64 11 ; 2 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 11
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 15 ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 15 ; 2 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 19 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.a, i64 20 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
@@ -126,7 +125,7 @@ bb.a:
   %i.az = zext i8 %i.ay to i64
   %i.ba = getelementptr inbounds nuw i8, ptr @sbox, i64 %i.az
   %i.bb = load i8, ptr %i.ba, align 1, !tbaa !13
-  %i.bc = load i8, ptr %4, align 4, !tbaa !13
+  %i.bc = load i8, ptr %i.n, align 4, !tbaa !13
   %i.bd = zext i8 %i.bc to i64
   %i.be = getelementptr inbounds nuw i8, ptr @sbox, i64 %i.bd
   %i.bf = getelementptr inbounds nuw i8, ptr @rcon, i64 %indvars.iv173
@@ -159,34 +158,33 @@ bb.a:
   %i.cc = xor <4 x i8> %i.bx, %i.cb               ; 2 uses
   store <4 x i8> %i.cc, ptr %i.ae, align 1, !tbaa !13
   %i.cd = load <4 x i8>, ptr %i.ah, align 1, !tbaa !13
-  %i.ce = xor <4 x i8> %i.cd, %i.cc               ; 4 uses
+  %i.ce = xor <4 x i8> %i.cd, %i.cc               ; 5 uses
   store <4 x i8> %i.ce, ptr %i.ah, align 1, !tbaa !13
-  %5 = load i8, ptr %i.ai, align 1, !tbaa !13
-  %6 = load i8, ptr %i.aj, align 1, !tbaa !13
-  %7 = xor i8 %6, %5                              ; 2 uses
-  store i8 %7, ptr %i.aj, align 1, !tbaa !13
-  %i.cf = extractelement <4 x i8> %i.ce, i64 1
+  %4 = extractelement <4 x i8> %i.ce, i64 1
+  %5 = zext i8 %4 to i64
+  %6 = getelementptr inbounds nuw i8, ptr @sbox, i64 %5
+  %7 = load i8, ptr %6, align 1, !tbaa !13
+  %i.cf = extractelement <4 x i8> %i.ce, i64 2
   %i.cg = zext i8 %i.cf to i64
   %i.ch = getelementptr inbounds nuw i8, ptr @sbox, i64 %i.cg
   %i.ci = load i8, ptr %i.ch, align 1, !tbaa !13
-  %i.cj = extractelement <4 x i8> %i.ce, i64 2
+  %i.cj = extractelement <4 x i8> %i.ce, i64 3
   %i.ck = zext i8 %i.cj to i64
   %i.cl = getelementptr inbounds nuw i8, ptr @sbox, i64 %i.ck
   %i.cm = load i8, ptr %i.cl, align 1, !tbaa !13
-  %8 = extractelement <4 x i8> %i.ce, i64 3
-  %9 = zext i8 %8 to i64
-  %10 = getelementptr inbounds nuw i8, ptr @sbox, i64 %9
-  %11 = load i8, ptr %10, align 1, !tbaa !13
-  %12 = zext i8 %7 to i64
-  %13 = getelementptr inbounds nuw i8, ptr @sbox, i64 %12
-  %14 = load i8, ptr %13, align 1, !tbaa !13
-  %15 = load <4 x i8>, ptr %i.n, align 16, !tbaa !13
-  %16 = insertelement <4 x i8> poison, i8 %i.ci, i64 0
-  %17 = insertelement <4 x i8> %16, i8 %i.cm, i64 1
-  %18 = insertelement <4 x i8> %17, i8 %11, i64 2
-  %19 = insertelement <4 x i8> %18, i8 %14, i64 3
-  %20 = xor <4 x i8> %15, %19
-  store <4 x i8> %20, ptr %i.n, align 16, !tbaa !13
+  %8 = load <4 x i8>, ptr %i.ai, align 1, !tbaa !13
+  %9 = insertelement <4 x i8> %i.ce, i8 %7, i64 1
+  %10 = insertelement <4 x i8> %9, i8 %i.ci, i64 2
+  %11 = insertelement <4 x i8> %10, i8 %i.cm, i64 3
+  %12 = xor <4 x i8> %8, %11                      ; 2 uses
+  store <4 x i8> %12, ptr %i.ai, align 1, !tbaa !13
+  %13 = extractelement <4 x i8> %12, i64 0
+  %14 = zext i8 %13 to i64
+  %15 = getelementptr inbounds nuw i8, ptr @sbox, i64 %14
+  %16 = load i8, ptr %15, align 1, !tbaa !13
+  %17 = load i8, ptr %i.aj, align 1, !tbaa !13
+  %18 = xor i8 %17, %16
+  store i8 %18, ptr %i.aj, align 1, !tbaa !13
   %i.cn = load <4 x i8>, ptr %i.al, align 16, !tbaa !13
   %i.co = load <4 x i8>, ptr %i.ak, align 4, !tbaa !13
   %i.cp = xor <4 x i8> %i.co, %i.cn               ; 2 uses
@@ -229,7 +227,7 @@ bb.a:
   %i.dm = load i8, ptr %i.t, align 2, !tbaa !13
   %i.dn = xor i8 %i.dm, %i.dl
   store i8 %i.dn, ptr %i.t, align 2, !tbaa !13
-  %i.do = load i8, ptr %4, align 4, !tbaa !13
+  %i.do = load i8, ptr %i.n, align 4, !tbaa !13
   %i.dp = zext i8 %i.do to i64
   %i.dq = getelementptr inbounds nuw i8, ptr @sbox, i64 %i.dp
   %i.dr = load i8, ptr %i.dq, align 1, !tbaa !13
@@ -254,22 +252,18 @@ bb.a:
   %i.ec = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv118
   %i.ed = getelementptr i8, ptr %i.ec, i64 4      ; 2 uses
   %i.ee = load <4 x i8>, ptr %i.ed, align 4, !tbaa !13
-  %i.ef = xor <4 x i8> %i.ee, %i.eb
+  %i.ef = xor <4 x i8> %i.ee, %i.eb               ; 2 uses
   store <4 x i8> %i.ef, ptr %i.ed, align 4, !tbaa !13
-  %i.eg = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv118 ; 2 uses
-  %21 = getelementptr i8, ptr %i.eg, i64 8        ; 2 uses
-  %i.eh = getelementptr i8, ptr %i.eg, i64 4
-  %22 = load <4 x i8>, ptr %i.eh, align 4, !tbaa !13
-  %i.ei = load <4 x i8>, ptr %21, align 4, !tbaa !13
-  %i.ej = xor <4 x i8> %i.ei, %22
-  store <4 x i8> %i.ej, ptr %21, align 4, !tbaa !13
-  %i.ek = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv118 ; 2 uses
-  %23 = getelementptr i8, ptr %i.ek, i64 12       ; 2 uses
-  %i.el = getelementptr i8, ptr %i.ek, i64 8
-  %24 = load <4 x i8>, ptr %i.el, align 4, !tbaa !13
-  %i.em = load <4 x i8>, ptr %23, align 4, !tbaa !13
-  %i.en = xor <4 x i8> %i.em, %24
-  store <4 x i8> %i.en, ptr %23, align 4, !tbaa !13
+  %i.eg = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv118
+  %i.eh = getelementptr i8, ptr %i.eg, i64 8      ; 2 uses
+  %i.ei = load <4 x i8>, ptr %i.eh, align 4, !tbaa !13
+  %i.ej = xor <4 x i8> %i.ei, %i.ef               ; 2 uses
+  store <4 x i8> %i.ej, ptr %i.eh, align 4, !tbaa !13
+  %i.ek = getelementptr [4 x i8], ptr %i.a, i64 %indvars.iv118
+  %i.el = getelementptr i8, ptr %i.ek, i64 12     ; 2 uses
+  %i.em = load <4 x i8>, ptr %i.el, align 4, !tbaa !13
+  %i.en = xor <4 x i8> %i.em, %i.ej
+  store <4 x i8> %i.en, ptr %i.el, align 4, !tbaa !13
   %indvars.iv.next119.3 = add nuw nsw i64 %indvars.iv118, 4 ; 2 uses
   %niter.next.3 = add nuw i64 %niter, 4           ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter

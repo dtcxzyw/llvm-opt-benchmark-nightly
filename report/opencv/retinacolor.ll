@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %.not.i = icmp eq i32 %i.e, 0
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 40
   %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !tbaa !44 ; 2 uses
-  %.pre48.i = trunc i64 %.pre.i to i32            ; 20 uses
+  %.pre48.i = trunc i64 %.pre.i to i32            ; 19 uses
   br i1 %.not.i, label %.preheader31.i, label %.preheader32.lr.ph.i
 
 .preheader32.lr.ph.i:                             ; preds = %bb.b
@@ -232,7 +232,7 @@ bb.b:                                             ; preds = %bb.a
 
 .preheader32.i:                                   ; preds = %._crit_edge.i, %.preheader32.preheader.i
   %.034.i = phi i32 [ %i.cd, %._crit_edge.i ], [ 0, %.preheader32.preheader.i ] ; 3 uses
-  %i.q = mul i32 %.034.i, %.pre48.i               ; 8 uses
+  %i.q = mul i32 %.034.i, %.pre48.i               ; 7 uses
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %.preheader32.i
@@ -384,19 +384,15 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
   %i.cq = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cp
   %i.cr = load float, ptr %i.cq, align 4, !tbaa !38
   %i.cs = fadd float %i.cn, %i.cr
-  %i.ct = fdiv float %i.cs, 3.000000e+00
+  %i.ct = fdiv float %i.cs, 3.000000e+00          ; 2 uses
   store float %i.ct, ptr %i.cl, align 4, !tbaa !38
-  %i.cu = trunc i64 %indvars.iv.i to i32          ; 2 uses
-  %.reass = add i32 %i.cu, %invariant.op          ; 2 uses
-  %i.cv = add i32 %i.q, %i.cu
-  %2 = zext i32 %i.cv to i64
-  %3 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %2
-  %4 = load float, ptr %3, align 4, !tbaa !38
-  %i.cw = zext i32 %.reass to i64
+  %i.cu = trunc i64 %indvars.iv.i to i32
+  %i.cv = add i32 %i.cu, %invariant.op            ; 2 uses
+  %i.cw = zext i32 %i.cv to i64
   %i.cx = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cw ; 2 uses
   %i.cy = load float, ptr %i.cx, align 4, !tbaa !38
-  %i.cz = fadd float %4, %i.cy
-  %i.da = add i32 %.reass, 1
+  %i.cz = fadd float %i.ct, %i.cy
+  %i.da = add i32 %i.cv, 1
   %i.db = zext i32 %i.da to i64
   %i.dc = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.db
   %i.dd = load float, ptr %i.dc, align 4, !tbaa !38
@@ -440,20 +436,16 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
   %i.dy = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.dx
   %i.dz = load float, ptr %i.dy, align 4, !tbaa !38
   %i.ea = fadd float %i.dv, %i.dz
-  %i.eb = fdiv float %i.ea, 3.000000e+00
+  %i.eb = fdiv float %i.ea, 3.000000e+00          ; 2 uses
   store float %i.eb, ptr %i.dt, align 4, !tbaa !38
   %i.ec = trunc i64 %indvars.iv42.i.lver.orig to i32
   %i.ed = add i32 %i.ec, 1
   %i.ee = mul i32 %i.ed, %.pre48.i
-  %i.ef = add i32 %i.ee, %.02937.i                ; 3 uses
-  %5 = sub i32 %i.ef, %.pre48.i
-  %6 = zext i32 %5 to i64
-  %7 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %6
-  %8 = load float, ptr %7, align 4, !tbaa !38
+  %i.ef = add i32 %i.ee, %.02937.i                ; 2 uses
   %i.eg = zext i32 %i.ef to i64
   %i.eh = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.eg ; 2 uses
   %i.ei = load float, ptr %i.eh, align 4, !tbaa !38
-  %i.ej = fadd float %8, %i.ei
+  %i.ej = fadd float %i.eb, %i.ei
   %i.ek = add i32 %i.ef, %.pre48.i
   %i.el = zext i32 %i.ek to i64
   %i.em = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.el
@@ -856,7 +848,7 @@ bb.a:
   %.not = icmp eq i32 %i.c, 0
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 40
   %.pre = load i64, ptr %.phi.trans.insert, align 8, !tbaa !44 ; 2 uses
-  %.pre48 = trunc i64 %.pre to i32                ; 20 uses
+  %.pre48 = trunc i64 %.pre to i32                ; 19 uses
   br i1 %.not, label %.preheader31, label %.preheader32.lr.ph
 
 .preheader32.lr.ph:                               ; preds = %bb.a
@@ -884,7 +876,7 @@ bb.a:
 
 .preheader32:                                     ; preds = %.preheader32.preheader, %._crit_edge
   %.034 = phi i32 [ %i.cb, %._crit_edge ], [ 0, %.preheader32.preheader ] ; 3 uses
-  %i.o = mul i32 %.034, %.pre48                   ; 8 uses
+  %i.o = mul i32 %.034, %.pre48                   ; 7 uses
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %.preheader32
@@ -1036,19 +1028,15 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
   %i.co = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cn
   %i.cp = load float, ptr %i.co, align 4, !tbaa !38
   %i.cq = fadd float %i.cl, %i.cp
-  %i.cr = fdiv float %i.cq, 3.000000e+00
+  %i.cr = fdiv float %i.cq, 3.000000e+00          ; 2 uses
   store float %i.cr, ptr %i.cj, align 4, !tbaa !38
-  %i.cs = trunc i64 %indvars.iv to i32            ; 2 uses
-  %.reass = add i32 %i.cs, %invariant.op          ; 2 uses
-  %i.ct = add i32 %i.o, %i.cs
-  %2 = zext i32 %i.ct to i64
-  %3 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %2
-  %4 = load float, ptr %3, align 4, !tbaa !38
-  %i.cu = zext i32 %.reass to i64
+  %i.cs = trunc i64 %indvars.iv to i32
+  %i.ct = add i32 %i.cs, %invariant.op            ; 2 uses
+  %i.cu = zext i32 %i.ct to i64
   %i.cv = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cu ; 2 uses
   %i.cw = load float, ptr %i.cv, align 4, !tbaa !38
-  %i.cx = fadd float %4, %i.cw
-  %i.cy = add i32 %.reass, 1
+  %i.cx = fadd float %i.cr, %i.cw
+  %i.cy = add i32 %i.ct, 1
   %i.cz = zext i32 %i.cy to i64
   %i.da = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.cz
   %i.db = load float, ptr %i.da, align 4, !tbaa !38
@@ -1092,20 +1080,16 @@ scalar.ph:                                        ; preds = %scalar.ph, %scalar.
   %i.dw = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.dv
   %i.dx = load float, ptr %i.dw, align 4, !tbaa !38
   %i.dy = fadd float %i.dt, %i.dx
-  %i.dz = fdiv float %i.dy, 3.000000e+00
+  %i.dz = fdiv float %i.dy, 3.000000e+00          ; 2 uses
   store float %i.dz, ptr %i.dr, align 4, !tbaa !38
   %i.ea = trunc i64 %indvars.iv42.lver.orig to i32
   %i.eb = add i32 %i.ea, 1
   %i.ec = mul i32 %i.eb, %.pre48
-  %i.ed = add i32 %i.ec, %.02937                  ; 3 uses
-  %5 = sub i32 %i.ed, %.pre48
-  %6 = zext i32 %5 to i64
-  %7 = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %6
-  %8 = load float, ptr %7, align 4, !tbaa !38
+  %i.ed = add i32 %i.ec, %.02937                  ; 2 uses
   %i.ee = zext i32 %i.ed to i64
   %i.ef = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ee ; 2 uses
   %i.eg = load float, ptr %i.ef, align 4, !tbaa !38
-  %i.eh = fadd float %8, %i.eg
+  %i.eh = fadd float %i.dz, %i.eg
   %i.ei = add i32 %i.ed, %.pre48
   %i.ej = zext i32 %i.ei to i64
   %i.ek = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.ej

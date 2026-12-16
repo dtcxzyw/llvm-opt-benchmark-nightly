@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.preheader
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1160 ; 3 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1192 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1192 ; 6 uses
   %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
   %.pre = load i32, ptr %i.j, align 8             ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 1
@@ -232,7 +232,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
   store i8 %i.q, ptr %i.s, align 1
   %i.t = load <2 x i32>, ptr %i.j, align 8
   %i.u = add <2 x i32> %i.t, splat (i32 1)
-  %i.v = and <2 x i32> %i.u, <i32 15, i32 -1>     ; 2 uses
+  %i.v = and <2 x i32> %i.u, <i32 15, i32 -1>     ; 3 uses
   store <2 x i32> %i.v, ptr %i.j, align 8
   %i.w = extractelement <2 x i32> %i.v, i64 0
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv
@@ -241,8 +241,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
   %i.aa = zext nneg i32 %i.w to i64
   %i.ab = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.aa
   store i8 %i.z, ptr %i.ab, align 1
-  %3 = load <2 x i32>, ptr %i.j, align 8
-  %i.ac = add <2 x i32> %3, splat (i32 1)
+  %i.ac = add <2 x i32> %i.v, splat (i32 1)
   %i.ad = and <2 x i32> %i.ac, <i32 15, i32 -1>   ; 2 uses
   store <2 x i32> %i.ad, ptr %i.j, align 8
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses

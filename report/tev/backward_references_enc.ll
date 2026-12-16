@@ -205,9 +205,9 @@ bb.ba:                                            ; preds = %.lr.ph.i133.i.prol
   %.0170228.i.i.unr = phi ptr [ %i.jt, %.lr.ph.i133.i.preheader ], [ %i.kd, %.lr.ph.i133.i.prol.loopexit.unr-lcssa ]
   br i1 %i.el, label %.peel.next320.i.i, label %.lr.ph.i133.i
 
-.lr.ph.i133.i:                                    ; preds = %.lr.ph.i133.i.prol.loopexit, %24
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i.1, %24 ], [ %indvars.iv.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 4 uses
-  %.0170228.i.i = phi ptr [ %25, %24 ], [ %.0170228.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 5 uses
+.lr.ph.i133.i:                                    ; preds = %.lr.ph.i133.i.prol.loopexit, %.lr.ph.i133.i.1
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i.1, %.lr.ph.i133.i.1 ], [ %indvars.iv.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 4 uses
+  %.0170228.i.i = phi ptr [ %22, %.lr.ph.i133.i.1 ], [ %.0170228.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 4 uses
   %i.ke = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.i.i ; 2 uses
   %i.kf = load i32, ptr %i.ke, align 4, !tbaa !34 ; 2 uses
   %i.kg = getelementptr inbounds nuw i8, ptr %i.ke, i64 4
@@ -224,31 +224,24 @@ bb.bb:                                            ; preds = %.lr.ph.i133.i
   br label %.lr.ph.i133.i.1
 
 .lr.ph.i133.i.1:                                  ; preds = %bb.bb, %.lr.ph.i133.i
-  %storemerge.i.i = phi i16 [ %i.kn, %bb.bb ], [ 1, %.lr.ph.i133.i ]
+  %storemerge.i.i = phi i16 [ %i.kn, %bb.bb ], [ 1, %.lr.ph.i133.i ] ; 3 uses
   store i16 %storemerge.i.i, ptr %.0170228.i.i, align 2, !tbaa !88
   %i.ko = getelementptr inbounds i8, ptr %.0170228.i.i, i64 -2
   %i.kp = getelementptr [4 x i8], ptr %2, i64 %indvars.iv.i.i
   %i.kq = getelementptr i8, ptr %i.kp, i64 -4
   %i.kr = load i32, ptr %i.kq, align 4, !tbaa !34
   %i.ks = icmp eq i32 %i.kr, %i.kf
-  br i1 %i.ks, label %19, label %24
-
-19:                                               ; preds = %.lr.ph.i133.i.1
-  %20 = load i16, ptr %.0170228.i.i, align 2, !tbaa !88 ; 2 uses
-  %21 = icmp ne i16 %20, 4095
-  %22 = zext i1 %21 to i16
-  %23 = add i16 %20, %22
-  br label %24
-
-24:                                               ; preds = %19, %.lr.ph.i133.i.1
-  %storemerge.i.i.1 = phi i16 [ %23, %19 ], [ 1, %.lr.ph.i133.i.1 ]
+  %19 = icmp ne i16 %storemerge.i.i, 4095
+  %20 = zext i1 %19 to i16
+  %21 = add i16 %storemerge.i.i, %20
+  %storemerge.i.i.1 = select i1 %i.ks, i16 %21, i16 1
   store i16 %storemerge.i.i.1, ptr %i.ko, align 2, !tbaa !88
   %indvars.iv.next.i.i.1 = add nsw i64 %indvars.iv.i.i, -2
-  %25 = getelementptr inbounds i8, ptr %.0170228.i.i, i64 -4
-  %26 = icmp sgt i64 %indvars.iv.i.i, 1
-  br i1 %26, label %.lr.ph.i133.i, label %.peel.next320.i.i, !llvm.loop !50
+  %22 = getelementptr inbounds i8, ptr %.0170228.i.i, i64 -4
+  %23 = icmp sgt i64 %indvars.iv.i.i, 1
+  br i1 %23, label %.lr.ph.i133.i, label %.peel.next320.i.i, !llvm.loop !50
 
-.peel.next320.i.i:                                ; preds = %.lr.ph.i133.i.prol.loopexit, %24, %bb.az
+.peel.next320.i.i:                                ; preds = %.lr.ph.i133.i.prol.loopexit, %.lr.ph.i133.i.1, %bb.az
   br i1 %brmerge.i, label %VP8LDistanceToPlaneCode.exit.i.i46, label %VP8LDistanceToPlaneCode.exit.thread.i.i
 
 VP8LDistanceToPlaneCode.exit.i.i46:               ; preds = %.peel.next320.i.i

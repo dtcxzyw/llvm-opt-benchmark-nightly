@@ -205,17 +205,16 @@ bb.a:
   %i.l = xor i32 %i.k, -1
   %i.m = and i32 %i.j, %i.l
   %i.n = shl nuw nsw i32 2, %i.f
-  %i.o = or i32 %i.m, %i.n
+  %i.o = or i32 %i.m, %i.n                        ; 2 uses
   store i32 %i.o, ptr %i.i, align 4, !tbaa !259
   %i.p = shl nuw i32 %.09.i, 1
   %i.q = and i32 %i.p, 28                         ; 2 uses
   %i.r = lshr i32 %.09.i, 4
   %i.s = zext nneg i32 %i.r to i64
-  %i.t = getelementptr inbounds nuw [4 x i8], ptr @_ZL37g_CharClassifierIsSeparator_0000_007f, i64 %i.s ; 2 uses
-  %0 = load i32, ptr %i.t, align 4, !tbaa !259
+  %i.t = getelementptr inbounds nuw [4 x i8], ptr @_ZL37g_CharClassifierIsSeparator_0000_007f, i64 %i.s
   %i.u = shl nuw i32 12, %i.q
   %i.v = xor i32 %i.u, -1
-  %i.w = and i32 %0, %i.v
+  %i.w = and i32 %i.o, %i.v
   %i.x = shl nuw i32 8, %i.q
   %i.y = or i32 %i.w, %i.x
   store i32 %i.y, ptr %i.t, align 4, !tbaa !259

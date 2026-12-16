@@ -204,7 +204,7 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 4 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 7 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 6 uses
   %i.x = getelementptr [16 x i8], ptr %i.e, i64 %2
   br label %bb.h
 
@@ -482,7 +482,7 @@ _ZN6duckdb6vectorIjLb1ESaIjEEixEm.exit:           ; preds = %.lr.ph62.new
   %i.cu = getelementptr inbounds nuw [4 x i8], ptr %i.bq, i64 %i.cj
   %i.cv = load i32, ptr %i.cu, align 4, !tbaa !14
   %i.cw = load i32, ptr %i.w, align 8, !tbaa !324
-  %i.cx = add i32 %i.cw, %i.cv
+  %i.cx = add i32 %i.cw, %i.cv                    ; 2 uses
   store i32 %i.cx, ptr %i.w, align 8, !tbaa !324
   %i.cy = add i64 %i.cj, 1                        ; 4 uses
   store i64 %i.cy, ptr %i.t, align 8, !tbaa !323
@@ -497,9 +497,8 @@ _ZN6duckdb6vectorIjLb1ESaIjEEixEm.exit.1:         ; preds = %_ZN6duckdb6vectorIj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.cz = getelementptr inbounds nuw [4 x i8], ptr %i.bq, i64 %i.cy
-  %8 = load i32, ptr %i.cz, align 4, !tbaa !14
-  %i.da = load i32, ptr %i.w, align 8, !tbaa !324
-  %i.db = add i32 %i.da, %8                       ; 2 uses
+  %i.da = load i32, ptr %i.cz, align 4, !tbaa !14
+  %i.db = add i32 %i.cx, %i.da                    ; 2 uses
   store i32 %i.db, ptr %i.w, align 8, !tbaa !324
   %i.dc = add i64 %i.cj, 2                        ; 3 uses
   store i64 %i.dc, ptr %i.t, align 8, !tbaa !323
@@ -550,7 +549,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 120
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 7 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 6 uses
   %i.k = add i64 %2, 1
   br label %bb.b
 
@@ -745,7 +744,7 @@ _ZN6duckdb6vectorIjLb1ESaIjEEixEm.exit:           ; preds = %.lr.ph.new
   %i.ba = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %i.ap
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !14
   %i.bc = load i32, ptr %i.j, align 8, !tbaa !324
-  %i.bd = add i32 %i.bc, %i.bb
+  %i.bd = add i32 %i.bc, %i.bb                    ; 2 uses
   store i32 %i.bd, ptr %i.j, align 8, !tbaa !324
   %i.be = add i64 %i.ap, 1                        ; 4 uses
   store i64 %i.be, ptr %i.g, align 8, !tbaa !323
@@ -760,9 +759,8 @@ _ZN6duckdb6vectorIjLb1ESaIjEEixEm.exit.1:         ; preds = %_ZN6duckdb6vectorIj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %i.be
-  %8 = load i32, ptr %i.bf, align 4, !tbaa !14
-  %i.bg = load i32, ptr %i.j, align 8, !tbaa !324
-  %i.bh = add i32 %i.bg, %8                       ; 2 uses
+  %i.bg = load i32, ptr %i.bf, align 4, !tbaa !14
+  %i.bh = add i32 %i.bd, %i.bg                    ; 2 uses
   store i32 %i.bh, ptr %i.j, align 8, !tbaa !324
   %i.bi = add i64 %i.ap, 2                        ; 3 uses
   store i64 %i.bi, ptr %i.g, align 8, !tbaa !323

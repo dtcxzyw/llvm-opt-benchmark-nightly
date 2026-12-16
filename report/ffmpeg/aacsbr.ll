@@ -205,18 +205,16 @@ bb.bw:                                            ; preds = %.lr.ph966.i.1, %.lr
 .lr.ph966.i.1:                                    ; preds = %.lr.ph966.i
   %i.pc = getelementptr i8, ptr %i.ov, i64 -2
   %i.pd = load i16, ptr %i.pc, align 2, !tbaa !74
-  %i.pe = add i16 %i.pd, %i.ow
+  %i.pe = add i16 %i.pd, %i.ow                    ; 2 uses
   store i16 %i.pe, ptr %i.ov, align 2, !tbaa !74
   %indvars.iv.next1067.i = add nuw nsw i64 %indvars.iv1066.i, 1 ; 2 uses
-  %i.pf = getelementptr inbounds nuw [2 x i8], ptr %i.c, i64 %indvars.iv.next1067.i ; 3 uses
+  %i.pf = getelementptr inbounds nuw [2 x i8], ptr %i.c, i64 %indvars.iv.next1067.i ; 2 uses
   %i.pg = load i16, ptr %i.pf, align 2, !tbaa !74 ; 3 uses
   %i.ph = icmp slt i16 %i.pg, 1
   br i1 %i.ph, label %bb.bw, label %bb.bx
 
 bb.bx:                                            ; preds = %.lr.ph966.i.1
-  %2 = getelementptr i8, ptr %i.pf, i64 -2
-  %3 = load i16, ptr %2, align 2, !tbaa !74
-  %i.pi = add i16 %3, %i.pg
+  %i.pi = add i16 %i.pe, %i.pg
   store i16 %i.pi, ptr %i.pf, align 2, !tbaa !74
   %indvars.iv.next1067.i.1 = add nuw nsw i64 %indvars.iv1066.i, 2 ; 2 uses
   %exitcond1071.not.i.1 = icmp eq i64 %indvars.iv.next1067.i.1, %wide.trip.count1070.i
@@ -619,18 +617,16 @@ bb.dv:                                            ; preds = %.lr.ph1013.i.1, %.l
 .lr.ph1013.i.1:                                   ; preds = %.lr.ph1013.i
   %i.xi = getelementptr i8, ptr %i.xb, i64 -2
   %i.xj = load i16, ptr %i.xi, align 2, !tbaa !74
-  %i.xk = add i16 %i.xj, %i.xc
+  %i.xk = add i16 %i.xj, %i.xc                    ; 2 uses
   store i16 %i.xk, ptr %i.xb, align 2, !tbaa !74
   %indvars.iv.next1081.i = add nuw nsw i64 %indvars.iv1080.i, 1 ; 2 uses
-  %i.xl = getelementptr inbounds nuw [2 x i8], ptr %i.e, i64 %indvars.iv.next1081.i ; 3 uses
+  %i.xl = getelementptr inbounds nuw [2 x i8], ptr %i.e, i64 %indvars.iv.next1081.i ; 2 uses
   %i.xm = load i16, ptr %i.xl, align 2, !tbaa !74 ; 3 uses
   %i.xn = icmp slt i16 %i.xm, 1
   br i1 %i.xn, label %bb.dv, label %bb.dw
 
 bb.dw:                                            ; preds = %.lr.ph1013.i.1
-  %4 = getelementptr i8, ptr %i.xl, i64 -2
-  %5 = load i16, ptr %4, align 2, !tbaa !74
-  %i.xo = add i16 %5, %i.xm
+  %i.xo = add i16 %i.xk, %i.xm
   store i16 %i.xo, ptr %i.xl, align 2, !tbaa !74
   %indvars.iv.next1081.i.1 = add nuw nsw i64 %indvars.iv1080.i, 2 ; 2 uses
   %exitcond1085.not.i.1 = icmp eq i64 %indvars.iv.next1081.i.1, %wide.trip.count1084.i

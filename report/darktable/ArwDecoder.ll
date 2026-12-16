@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.e, %_ZNK8rawspee
   %i.ba = getelementptr i8, ptr %i.au, i64 -12
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !34 ; 2 uses
   %i.bc = xor i32 %store_forwarded206, %i.bb
-  %i.bd = tail call i32 @llvm.fshl.i32(i32 %i.az, i32 %i.bc, i32 1) ; 2 uses
+  %i.bd = tail call i32 @llvm.fshl.i32(i32 %i.az, i32 %i.bc, i32 1) ; 3 uses
   store i32 %i.bd, ptr %i.au, align 4, !tbaa !34
   %i.be = getelementptr [4 x i8], ptr %3, i64 %indvars.iv.i ; 2 uses
   %i.bf = getelementptr i8, ptr %i.be, i64 4
@@ -215,10 +215,9 @@ bb.e:                                             ; preds = %bb.e, %_ZNK8rawspee
   %i.bj = xor i32 %i.bd, %i.ay
   %i.bk = tail call i32 @llvm.fshl.i32(i32 %i.bi, i32 %i.bj, i32 1) ; 2 uses
   store i32 %i.bk, ptr %i.bf, align 4, !tbaa !34
-  %i.bl = getelementptr [4 x i8], ptr %3, i64 %indvars.iv.i ; 2 uses
+  %i.bl = getelementptr [4 x i8], ptr %3, i64 %indvars.iv.i
   %i.bm = getelementptr i8, ptr %i.bl, i64 8
-  %8 = load i32, ptr %i.bl, align 4, !tbaa !34
-  %i.bn = xor i32 %8, %i.ay
+  %i.bn = xor i32 %i.bd, %i.ay
   %i.bo = xor i32 %i.bk, %i.bh
   %i.bp = tail call i32 @llvm.fshl.i32(i32 %i.bn, i32 %i.bo, i32 1) ; 2 uses
   store i32 %i.bp, ptr %i.bm, align 4, !tbaa !34
@@ -382,7 +381,7 @@ bb.i:                                             ; preds = %bb.i, %bb.h
   %i.eo = getelementptr i8, ptr %i.ei, i64 -12
   %i.ep = load i32, ptr %i.eo, align 4, !tbaa !34 ; 2 uses
   %i.eq = xor i32 %store_forwarded, %i.ep
-  %i.er = tail call i32 @llvm.fshl.i32(i32 %i.en, i32 %i.eq, i32 1) ; 2 uses
+  %i.er = tail call i32 @llvm.fshl.i32(i32 %i.en, i32 %i.eq, i32 1) ; 3 uses
   store i32 %i.er, ptr %i.ei, align 4, !tbaa !34
   %i.es = getelementptr [4 x i8], ptr %2, i64 %indvars.iv.i101 ; 2 uses
   %i.et = getelementptr i8, ptr %i.es, i64 4
@@ -392,10 +391,9 @@ bb.i:                                             ; preds = %bb.i, %bb.h
   %i.ex = xor i32 %i.er, %i.em
   %i.ey = tail call i32 @llvm.fshl.i32(i32 %i.ew, i32 %i.ex, i32 1) ; 2 uses
   store i32 %i.ey, ptr %i.et, align 4, !tbaa !34
-  %i.ez = getelementptr [4 x i8], ptr %2, i64 %indvars.iv.i101 ; 2 uses
+  %i.ez = getelementptr [4 x i8], ptr %2, i64 %indvars.iv.i101
   %i.fa = getelementptr i8, ptr %i.ez, i64 8
-  %9 = load i32, ptr %i.ez, align 4, !tbaa !34
-  %i.fb = xor i32 %9, %i.em
+  %i.fb = xor i32 %i.er, %i.em
   %i.fc = xor i32 %i.ey, %i.ev
   %i.fd = tail call i32 @llvm.fshl.i32(i32 %i.fb, i32 %i.fc, i32 1) ; 2 uses
   store i32 %i.fd, ptr %i.fa, align 4, !tbaa !34
@@ -798,7 +796,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.u = getelementptr i8, ptr %i.o, i64 -12
   %i.v = load i32, ptr %i.u, align 4, !tbaa !34   ; 2 uses
   %i.w = xor i32 %store_forwarded, %i.v
-  %i.x = tail call i32 @llvm.fshl.i32(i32 %i.t, i32 %i.w, i32 1) ; 2 uses
+  %i.x = tail call i32 @llvm.fshl.i32(i32 %i.t, i32 %i.w, i32 1) ; 3 uses
   store i32 %i.x, ptr %i.o, align 4, !tbaa !34
   %i.y = getelementptr [4 x i8], ptr %6, i64 %indvars.iv ; 2 uses
   %i.z = getelementptr i8, ptr %i.y, i64 4
@@ -808,10 +806,9 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.ad = xor i32 %i.x, %i.s
   %i.ae = tail call i32 @llvm.fshl.i32(i32 %i.ac, i32 %i.ad, i32 1) ; 2 uses
   store i32 %i.ae, ptr %i.z, align 4, !tbaa !34
-  %i.af = getelementptr [4 x i8], ptr %6, i64 %indvars.iv ; 2 uses
+  %i.af = getelementptr [4 x i8], ptr %6, i64 %indvars.iv
   %i.ag = getelementptr i8, ptr %i.af, i64 8
-  %7 = load i32, ptr %i.af, align 4, !tbaa !34
-  %i.ah = xor i32 %7, %i.s
+  %i.ah = xor i32 %i.x, %i.s
   %i.ai = xor i32 %i.ae, %i.ab
   %i.aj = tail call i32 @llvm.fshl.i32(i32 %i.ah, i32 %i.ai, i32 1) ; 2 uses
   store i32 %i.aj, ptr %i.ag, align 4, !tbaa !34
@@ -1214,7 +1211,7 @@ bb.o:                                             ; preds = %bb.o, %_ZNSt6vector
   %i.bq = getelementptr i8, ptr %i.bk, i64 -12
   %i.br = load i32, ptr %i.bq, align 4, !tbaa !34 ; 2 uses
   %i.bs = xor i32 %store_forwarded, %i.br
-  %i.bt = call i32 @llvm.fshl.i32(i32 %i.bp, i32 %i.bs, i32 1) ; 2 uses
+  %i.bt = call i32 @llvm.fshl.i32(i32 %i.bp, i32 %i.bs, i32 1) ; 3 uses
   store i32 %i.bt, ptr %i.bk, align 4, !tbaa !34
   %i.bu = getelementptr [4 x i8], ptr %1, i64 %indvars.iv.i ; 2 uses
   %i.bv = getelementptr i8, ptr %i.bu, i64 4
@@ -1224,10 +1221,9 @@ bb.o:                                             ; preds = %bb.o, %_ZNSt6vector
   %i.bz = xor i32 %i.bt, %i.bo
   %i.ca = call i32 @llvm.fshl.i32(i32 %i.by, i32 %i.bz, i32 1) ; 2 uses
   store i32 %i.ca, ptr %i.bv, align 4, !tbaa !34
-  %i.cb = getelementptr [4 x i8], ptr %1, i64 %indvars.iv.i ; 2 uses
+  %i.cb = getelementptr [4 x i8], ptr %1, i64 %indvars.iv.i
   %i.cc = getelementptr i8, ptr %i.cb, i64 8
-  %7 = load i32, ptr %i.cb, align 4, !tbaa !34
-  %i.cd = xor i32 %7, %i.bo
+  %i.cd = xor i32 %i.bt, %i.bo
   %i.ce = xor i32 %i.ca, %i.bx
   %i.cf = call i32 @llvm.fshl.i32(i32 %i.cd, i32 %i.ce, i32 1) ; 2 uses
   store i32 %i.cf, ptr %i.cc, align 4, !tbaa !34

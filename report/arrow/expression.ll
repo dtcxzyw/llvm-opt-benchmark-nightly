@@ -205,7 +205,7 @@ bb.az:                                            ; preds = %.lr.ph.i.i.i.i
   store ptr %i.ij, ptr %.01321.i.i.i.i.i, align 8, !tbaa !288
   %i.ik = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 24
   %i.il = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 8 ; 2 uses
-  %i.im = load ptr, ptr %i.il, align 8, !tbaa !300
+  %i.im = load ptr, ptr %i.il, align 8, !tbaa !300 ; 5 uses
   store ptr null, ptr %i.il, align 8, !tbaa !300
   store ptr %i.im, ptr %i.ik, align 8, !tbaa !300
   store ptr null, ptr %.020.i.i.i.i.i, align 8, !tbaa !288
@@ -214,30 +214,27 @@ bb.az:                                            ; preds = %.lr.ph.i.i.i.i
   %i.io = load ptr, ptr %i.in, align 8, !tbaa !288
   store ptr %i.io, ptr %.013.i.i.i.i.i, align 8, !tbaa !288
   %i.ip = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 40
-  %i.iq = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 24 ; 2 uses
-  %35 = load ptr, ptr %i.iq, align 8, !tbaa !300
+  %i.iq = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 24
   store ptr null, ptr %i.iq, align 8, !tbaa !300
-  store ptr %35, ptr %i.ip, align 8, !tbaa !300
+  store ptr %i.im, ptr %i.ip, align 8, !tbaa !300
   store ptr null, ptr %i.in, align 8, !tbaa !288
   %i.ir = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 32 ; 2 uses
   %.013.i.i.i.i.i.1 = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i, i64 32
   %i.is = load ptr, ptr %i.ir, align 8, !tbaa !288
   store ptr %i.is, ptr %.013.i.i.i.i.i.1, align 8, !tbaa !288
   %i.it = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56
-  %i.iu = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 40 ; 2 uses
-  %36 = load ptr, ptr %i.iu, align 8, !tbaa !300
+  %i.iu = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 40
   store ptr null, ptr %i.iu, align 8, !tbaa !300
-  store ptr %36, ptr %i.it, align 8, !tbaa !300
+  store ptr %i.im, ptr %i.it, align 8, !tbaa !300
   store ptr null, ptr %i.ir, align 8, !tbaa !288
   %i.iv = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 48 ; 2 uses
   %.013.i.i.i.i.i.2 = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i, i64 48
   %i.iw = load ptr, ptr %i.iv, align 8, !tbaa !288
   store ptr %i.iw, ptr %.013.i.i.i.i.i.2, align 8, !tbaa !288
   %i.ix = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 72
-  %i.iy = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56 ; 2 uses
-  %37 = load ptr, ptr %i.iy, align 8, !tbaa !300  ; 2 uses
+  %i.iy = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56
   store ptr null, ptr %i.iy, align 8, !tbaa !300
-  store ptr %37, ptr %i.ix, align 8, !tbaa !300
+  store ptr %i.im, ptr %i.ix, align 8, !tbaa !300
   store ptr null, ptr %i.iv, align 8, !tbaa !288
   %i.iz = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 64 ; 2 uses
   %.013.i.i.i.i.i.3 = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i, i64 64 ; 2 uses
@@ -245,7 +242,7 @@ bb.az:                                            ; preds = %.lr.ph.i.i.i.i
   br i1 %.not.i.i.i.i.i64.3, label %._crit_edge.i.i.loopexit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !2216
 
 ._crit_edge.i.i.loopexit.i.i.i:                   ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %.lcssa271 = phi ptr [ %.lcssa271.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %37, %.lr.ph.i.i.i.i.i ]
+  %.lcssa271 = phi ptr [ %.lcssa271.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.im, %.lr.ph.i.i.i.i.i ]
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.iz, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.pre.i.i.i = load ptr, ptr %.lcssa, align 8, !tbaa !288
   br label %_ZSt29__uninitialized_construct_bufIPN5arrow7compute10ExpressionEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i

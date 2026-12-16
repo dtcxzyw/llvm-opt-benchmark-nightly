@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %decode_colskip.exit
 .lr.ph266.thread:                                 ; preds = %.preheader239.thread
   %i.lo = sext i32 %i.j to i64                    ; 10 uses
   %i.lp = sub nsw i32 0, %i.j
-  %i.lq = sext i32 %i.lp to i64                   ; 5 uses
+  %i.lq = sext i32 %i.lp to i64                   ; 2 uses
   %ident.check363.not = icmp eq i32 %i.j, 1
   br i1 %ident.check363.not, label %.lr.ph266.split.ph, label %.lr.ph266.split.lver.orig.preheader
 
@@ -232,32 +232,26 @@ bb.x:                                             ; preds = %decode_colskip.exit
   br label %.lr.ph263.us
 
 .lr.ph266.split.lver.orig:                        ; preds = %.lr.ph266.split.lver.orig, %.lr.ph266.split.lver.orig.preheader.new
-  %.6265.lver.orig = phi ptr [ %0, %.lr.ph266.split.lver.orig.preheader.new ], [ %7, %.lr.ph266.split.lver.orig ]
+  %.6265.lver.orig = phi ptr [ %0, %.lr.ph266.split.lver.orig.preheader.new ], [ %i.mj, %.lr.ph266.split.lver.orig ]
   %niter381 = phi i32 [ 0, %.lr.ph266.split.lver.orig.preheader.new ], [ %niter381.next.3, %.lr.ph266.split.lver.orig ]
   %i.ly = getelementptr inbounds i8, ptr %.6265.lver.orig, i64 %i.lo ; 4 uses
   %i.lz = getelementptr inbounds i8, ptr %i.ly, i64 %i.lq
   %i.ma = load i8, ptr %i.lz, align 1, !tbaa !17
   %i.mb = load i8, ptr %i.ly, align 1, !tbaa !17
-  %i.mc = xor i8 %i.mb, %i.ma
+  %i.mc = xor i8 %i.mb, %i.ma                     ; 2 uses
   store i8 %i.mc, ptr %i.ly, align 1, !tbaa !17
-  %3 = getelementptr inbounds i8, ptr %i.ly, i64 %i.lo ; 4 uses
-  %i.md = getelementptr inbounds i8, ptr %3, i64 %i.lq
-  %4 = load i8, ptr %i.md, align 1, !tbaa !17
-  %i.me = load i8, ptr %3, align 1, !tbaa !17
-  %i.mf = xor i8 %i.me, %4
-  store i8 %i.mf, ptr %3, align 1, !tbaa !17
-  %5 = getelementptr inbounds i8, ptr %3, i64 %i.lo ; 4 uses
-  %i.mg = getelementptr inbounds i8, ptr %5, i64 %i.lq
-  %6 = load i8, ptr %i.mg, align 1, !tbaa !17
-  %i.mh = load i8, ptr %5, align 1, !tbaa !17
-  %i.mi = xor i8 %i.mh, %6
-  store i8 %i.mi, ptr %5, align 1, !tbaa !17
-  %7 = getelementptr inbounds i8, ptr %5, i64 %i.lo ; 5 uses
-  %i.mj = getelementptr inbounds i8, ptr %7, i64 %i.lq
-  %8 = load i8, ptr %i.mj, align 1, !tbaa !17
-  %i.mk = load i8, ptr %7, align 1, !tbaa !17
-  %i.ml = xor i8 %i.mk, %8
-  store i8 %i.ml, ptr %7, align 1, !tbaa !17
+  %i.md = getelementptr inbounds i8, ptr %i.ly, i64 %i.lo ; 3 uses
+  %i.me = load i8, ptr %i.md, align 1, !tbaa !17
+  %i.mf = xor i8 %i.me, %i.mc                     ; 2 uses
+  store i8 %i.mf, ptr %i.md, align 1, !tbaa !17
+  %i.mg = getelementptr inbounds i8, ptr %i.md, i64 %i.lo ; 3 uses
+  %i.mh = load i8, ptr %i.mg, align 1, !tbaa !17
+  %i.mi = xor i8 %i.mh, %i.mf                     ; 2 uses
+  store i8 %i.mi, ptr %i.mg, align 1, !tbaa !17
+  %i.mj = getelementptr inbounds i8, ptr %i.mg, i64 %i.lo ; 4 uses
+  %i.mk = load i8, ptr %i.mj, align 1, !tbaa !17
+  %i.ml = xor i8 %i.mk, %i.mi
+  store i8 %i.ml, ptr %i.mj, align 1, !tbaa !17
   %niter381.next.3 = add i32 %niter381, 4         ; 2 uses
   %niter381.ncmp.3 = icmp eq i32 %niter381.next.3, %unroll_iter380
   br i1 %niter381.ncmp.3, label %.loopexit.loopexit369.unr-lcssa, label %.lr.ph266.split.lver.orig, !llvm.loop !195
@@ -495,7 +489,7 @@ vec.epilog.middle.block358:                       ; preds = %vec.epilog.vector.b
   br i1 %lcmp.mod378.not, label %.loopexit, label %.lr.ph266.split.lver.orig.epil.preheader
 
 .lr.ph266.split.lver.orig.epil.preheader:         ; preds = %.loopexit.loopexit369.unr-lcssa, %.lr.ph266.split.lver.orig.preheader
-  %.6265.lver.orig.epil.init = phi ptr [ %0, %.lr.ph266.split.lver.orig.preheader ], [ %7, %.loopexit.loopexit369.unr-lcssa ]
+  %.6265.lver.orig.epil.init = phi ptr [ %0, %.lr.ph266.split.lver.orig.preheader ], [ %i.mj, %.loopexit.loopexit369.unr-lcssa ]
   %lcmp.mod379 = icmp ne i32 %xtraiter376, 0
   tail call void @llvm.assume(i1 %lcmp.mod379)
   br label %.lr.ph266.split.lver.orig.epil

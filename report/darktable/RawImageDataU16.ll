@@ -205,11 +205,11 @@ vec.epilog.scalar.ph.preheader.new:               ; preds = %vec.epilog.scalar.p
   %i.og = or disjoint i32 %i.nx, %i.ib
   %i.oh = shl nuw nsw i32 %i.og, 16
   %i.oi = zext nneg i32 %i.oh to i64
-  %gep344.2 = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep343, i64 %i.oi ; 2 uses
+  %gep344.2 = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep343, i64 %i.oi
   %i.oj = or disjoint i32 %i.nz, %i.ib
   %i.ok = shl nuw nsw i32 %i.oj, 16
   %i.ol = zext nneg i32 %i.ok to i64
-  %gep344.3 = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep343, i64 %i.ol ; 2 uses
+  %gep344.3 = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep343, i64 %i.ol
   br label %vec.epilog.scalar.ph
 
 ._crit_edge342:                                   ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
@@ -221,17 +221,15 @@ vec.epilog.scalar.ph.preheader.new:               ; preds = %vec.epilog.scalar.p
 
 vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.ph, %vec.epilog.scalar.ph.preheader.new
   %.0105340 = phi i32 [ %.0105340.unr, %vec.epilog.scalar.ph.preheader.new ], [ %i.ou, %vec.epilog.scalar.ph ]
-  %i.oo = load i16, ptr %gep344, align 2, !tbaa !99
+  %i.oo = load i16, ptr %gep344, align 2, !tbaa !99 ; 2 uses
   %i.op = add i16 %i.oo, 1
   store i16 %i.op, ptr %gep344, align 2, !tbaa !99
-  %i.oq = load i16, ptr %gep344.1, align 2, !tbaa !99
+  %i.oq = load i16, ptr %gep344.1, align 2, !tbaa !99 ; 2 uses
   %i.or = add i16 %i.oq, 1
   store i16 %i.or, ptr %gep344.1, align 2, !tbaa !99
-  %1 = load i16, ptr %gep344.2, align 2, !tbaa !99
-  %i.os = add i16 %1, 1
+  %i.os = add i16 %i.oo, 2
   store i16 %i.os, ptr %gep344.2, align 2, !tbaa !99
-  %2 = load i16, ptr %gep344.3, align 2, !tbaa !99
-  %i.ot = add i16 %2, 1
+  %i.ot = add i16 %i.oq, 2
   store i16 %i.ot, ptr %gep344.3, align 2, !tbaa !99
   %i.ou = add nuw i32 %.0105340, 4                ; 2 uses
   %exitcond380.not.3 = icmp eq i32 %i.ou, %i.ac

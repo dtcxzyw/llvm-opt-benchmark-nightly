@@ -204,21 +204,17 @@ bb.a:
   %i.j = load i32, ptr %i.i, align 4, !tbaa !18
   %i.k = getelementptr i8, ptr %i.h, i64 -4
   %i.l = load i32, ptr %i.k, align 4, !tbaa !15
-  %i.m = add i32 %i.l, %i.j
+  %i.m = add i32 %i.l, %i.j                       ; 2 uses
   store i32 %i.m, ptr %i.h, align 4, !tbaa !18
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %.024.i
   %i.o = load i64, ptr %i.n, align 8, !tbaa !21   ; 2 uses
-  %i.p = trunc i64 %i.o to i32
+  %i.p = trunc i64 %i.o to i32                    ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.h, i64 4
   store i32 %i.p, ptr %i.q, align 4, !tbaa !15
   %spec.select.i = tail call i64 @llvm.umax.i64(i64 %i.o, i64 %.02123.i)
   %i.r = add nuw i64 %.024.i, 1                   ; 2 uses
-  %i.s = getelementptr [8 x i8], ptr %10, i64 %i.r ; 4 uses
-  %12 = getelementptr i8, ptr %i.s, i64 -8
-  %13 = load i32, ptr %12, align 4, !tbaa !18
-  %14 = getelementptr i8, ptr %i.s, i64 -4
-  %15 = load i32, ptr %14, align 4, !tbaa !15
-  %i.t = add i32 %15, %13
+  %i.s = getelementptr [8 x i8], ptr %10, i64 %i.r ; 2 uses
+  %i.t = add i32 %i.m, %i.p
   store i32 %i.t, ptr %i.s, align 4, !tbaa !18
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %8, i64 %i.r
   %i.v = load i64, ptr %i.u, align 8, !tbaa !21   ; 2 uses

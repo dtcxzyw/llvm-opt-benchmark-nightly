@@ -205,15 +205,14 @@ bb.o:                                             ; preds = %bb.m
   %i.ak = zext nneg i32 %i.aj to i64
   %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.ak ; 2 uses
   %i.am = load i32, ptr %i.al, align 4, !tbaa !9
-  %i.an = or i32 %i.ai, %i.am
+  %i.an = or i32 %i.ai, %i.am                     ; 2 uses
   store i32 %i.an, ptr %i.al, align 4, !tbaa !9
   %i.ao = and i32 %.054.i, 30
   %i.ap = lshr exact i32 1073741824, %i.ao
   %i.aq = lshr i32 %.054.i, 5
   %i.ar = zext nneg i32 %i.aq to i64
-  %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.ar ; 2 uses
-  %1 = load i32, ptr %i.as, align 4, !tbaa !9
-  %i.at = or i32 %i.ap, %1
+  %i.as = getelementptr inbounds nuw [4 x i8], ptr %i.af, i64 %i.ar
+  %i.at = or i32 %i.ap, %i.an
   store i32 %i.at, ptr %i.as, align 4, !tbaa !9
   %i.au = add nuw i32 %.054.i, 2                  ; 2 uses
   %niter.next.1 = add nuw i32 %niter, 2           ; 2 uses

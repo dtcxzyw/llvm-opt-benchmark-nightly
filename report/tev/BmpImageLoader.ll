@@ -205,10 +205,8 @@ bb.a:
   store i8 %i.p, ptr %i.n, align 1, !tbaa !81
   %i.q = lshr exact i32 %.012.i, 1
   %i.r = zext nneg i32 %i.q to i64
-  %i.s = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.r ; 2 uses
-  %5 = load i8, ptr %i.s, align 1, !tbaa !81
-  %6 = and i8 %5, -16
-  store i8 %6, ptr %i.s, align 1, !tbaa !81
+  %i.s = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.r
+  store i8 0, ptr %i.s, align 1, !tbaa !81
   %i.t = add nuw nsw i32 %.012.i, 2               ; 2 uses
   %niter.next.1 = add nuw nsw i32 %niter, 2       ; 2 uses
   %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter
@@ -382,10 +380,8 @@ bb.i:                                             ; preds = %bb.h
   %i.cf = lshr exact i32 %.012.i152, 1
   %i.cg = add nsw i32 %i.cf, %i.by
   %i.ch = sext i32 %i.cg to i64
-  %i.ci = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ch ; 2 uses
-  %7 = load i8, ptr %i.ci, align 1, !tbaa !81
-  %8 = and i8 %7, -16
-  store i8 %8, ptr %i.ci, align 1, !tbaa !81
+  %i.ci = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ch
+  store i8 0, ptr %i.ci, align 1, !tbaa !81
   %i.cj = add nuw nsw i32 %.012.i152, 2           ; 2 uses
   %niter491.next.1 = add nuw nsw i32 %niter491, 2 ; 2 uses
   %niter491.ncmp.1 = icmp eq i32 %niter491.next.1, %unroll_iter490
@@ -456,10 +452,8 @@ bb.j:                                             ; preds = %bb.h
   %i.df = lshr exact i32 %.012.i166, 1
   %i.dg = add nsw i32 %i.df, %i.cy
   %i.dh = sext i32 %i.dg to i64
-  %i.di = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.dh ; 2 uses
-  %9 = load i8, ptr %i.di, align 1, !tbaa !81
-  %10 = and i8 %9, -16
-  store i8 %10, ptr %i.di, align 1, !tbaa !81
+  %i.di = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.dh
+  store i8 0, ptr %i.di, align 1, !tbaa !81
   %i.dj = add nuw nsw i32 %.012.i166, 2           ; 2 uses
   %niter496.next.1 = add nuw nsw i32 %niter496, 2 ; 2 uses
   %niter496.ncmp.1 = icmp eq i32 %niter496.next.1, %unroll_iter495
@@ -594,10 +588,8 @@ bb.l:                                             ; preds = %bb.k
   %i.ez = lshr exact i32 %.012.i173, 1
   %i.fa = add nsw i32 %i.ez, %i.es
   %i.fb = sext i32 %i.fa to i64
-  %i.fc = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.fb ; 2 uses
-  %11 = load i8, ptr %i.fc, align 1, !tbaa !81
-  %12 = and i8 %11, -16
-  store i8 %12, ptr %i.fc, align 1, !tbaa !81
+  %i.fc = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.fb
+  store i8 0, ptr %i.fc, align 1, !tbaa !81
   %i.fd = add nuw nsw i32 %.012.i173, 2           ; 2 uses
   %niter481.next.1 = add nuw nsw i32 %niter481, 2 ; 2 uses
   %niter481.ncmp.1 = icmp eq i32 %niter481.next.1, %unroll_iter480
@@ -639,10 +631,8 @@ bb.l:                                             ; preds = %bb.k
   %i.fr = lshr exact i32 %.095378, 1
   %i.fs = add nsw i32 %i.fr, %i.ep
   %i.ft = sext i32 %i.fs to i64
-  %i.fu = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ft ; 2 uses
-  %13 = load i8, ptr %i.fu, align 1, !tbaa !81
-  %.sink.i.i182.1 = and i8 %13, -16
-  store i8 %.sink.i.i182.1, ptr %i.fu, align 1, !tbaa !81
+  %i.fu = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.ft
+  store i8 0, ptr %i.fu, align 1, !tbaa !81
   %i.fv = add nuw nsw i32 %.095378, 2             ; 2 uses
   %niter486.next.1 = add i32 %niter486, 2         ; 2 uses
   %niter486.ncmp.1 = icmp eq i32 %niter486.next.1, %unroll_iter485
@@ -830,10 +820,8 @@ bb.q:                                             ; preds = %bb.o
   %i.il = lshr exact i32 %.012.i200, 1
   %i.im = add nsw i32 %i.il, %i.ie
   %i.in = sext i32 %i.im to i64
-  %i.io = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.in ; 2 uses
-  %14 = load i8, ptr %i.io, align 1, !tbaa !81
-  %15 = and i8 %14, -16
-  store i8 %15, ptr %i.io, align 1, !tbaa !81
+  %i.io = getelementptr inbounds nuw i8, ptr %i.h, i64 %i.in
+  store i8 0, ptr %i.io, align 1, !tbaa !81
   %i.ip = add nuw nsw i32 %.012.i200, 2           ; 2 uses
   %niter501.next.1 = add nuw nsw i32 %niter501, 2 ; 2 uses
   %niter501.ncmp.1 = icmp eq i32 %niter501.next.1, %unroll_iter500

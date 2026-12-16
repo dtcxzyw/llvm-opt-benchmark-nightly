@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ag = load i8, ptr %i.af, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ag, ptr %i.ae, align 4, !tbaa !1429
   store i8 0, ptr %i.af, align 4, !tbaa !1429
-  %i.ah = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ah = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ai = add nsw i32 %i.ah, 1
   store i32 %i.ai, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.aj = getelementptr inbounds nuw i8, ptr %.01214.i, i64 8
@@ -217,8 +217,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ao = load i8, ptr %i.an, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ao, ptr %i.am, align 4, !tbaa !1429
   store i8 0, ptr %i.an, align 4, !tbaa !1429
-  %4 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.ap = add nsw i32 %4, 1
+  %i.ap = add nsw i32 %i.ah, 2
   store i32 %i.ap, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.aq = getelementptr inbounds nuw i8, ptr %.01214.i, i64 16 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.015.i, i64 16
@@ -621,7 +620,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ag = load i8, ptr %i.af, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ag, ptr %i.ae, align 4, !tbaa !1429
   store i8 0, ptr %i.af, align 4, !tbaa !1429
-  %i.ah = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ah = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ai = add nsw i32 %i.ah, 1
   store i32 %i.ai, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.aj = getelementptr inbounds nuw i8, ptr %.01214.i, i64 8
@@ -633,8 +632,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ao = load i8, ptr %i.an, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ao, ptr %i.am, align 4, !tbaa !1429
   store i8 0, ptr %i.an, align 4, !tbaa !1429
-  %4 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.ap = add nsw i32 %4, 1
+  %i.ap = add nsw i32 %i.ah, 2
   store i32 %i.ap, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.aq = getelementptr inbounds nuw i8, ptr %.01214.i, i64 16 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.015.i, i64 16
@@ -1037,7 +1035,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.ht = load i8, ptr %i.hs, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ht, ptr %i.hr, align 4, !tbaa !1429
   store i8 0, ptr %i.hs, align 4, !tbaa !1429
-  %i.hu = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.hu = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hv = add nsw i32 %i.hu, 1
   store i32 %i.hv, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hw = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -1049,8 +1047,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.ib = load i8, ptr %i.ia, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ib, ptr %i.hz, align 4, !tbaa !1429
   store i8 0, ptr %i.ia, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.ic = add nsw i32 %3, 1
+  %i.ic = add nsw i32 %i.hu, 2
   store i32 %i.ic, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.id = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.ie = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -1453,7 +1450,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -1465,8 +1462,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -1869,7 +1865,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hd = load i8, ptr %i.hc, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hd, ptr %i.hb, align 4, !tbaa !1429
   store i8 0, ptr %i.hc, align 4, !tbaa !1429
-  %i.he = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.he = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hf = add nsw i32 %i.he, 1
   store i32 %i.hf, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hg = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -1881,8 +1877,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hl = load i8, ptr %i.hk, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hl, ptr %i.hj, align 4, !tbaa !1429
   store i8 0, ptr %i.hk, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.hm = add nsw i32 %3, 1
+  %i.hm = add nsw i32 %i.he, 2
   store i32 %i.hm, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hn = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -2285,7 +2280,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -2297,8 +2292,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -2701,7 +2695,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.he = load i8, ptr %i.hd, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.he, ptr %i.hc, align 4, !tbaa !1429
   store i8 0, ptr %i.hd, align 4, !tbaa !1429
-  %i.hf = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.hf = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hg = add nsw i32 %i.hf, 1
   store i32 %i.hg, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hh = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -2713,8 +2707,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hm = load i8, ptr %i.hl, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hm, ptr %i.hk, align 4, !tbaa !1429
   store i8 0, ptr %i.hl, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.hn = add nsw i32 %3, 1
+  %i.hn = add nsw i32 %i.hf, 2
   store i32 %i.hn, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.ho = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.hp = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -3117,7 +3110,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -3129,8 +3122,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -3533,7 +3525,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.ht = load i8, ptr %i.hs, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ht, ptr %i.hr, align 4, !tbaa !1429
   store i8 0, ptr %i.hs, align 4, !tbaa !1429
-  %i.hu = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.hu = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hv = add nsw i32 %i.hu, 1
   store i32 %i.hv, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hw = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -3545,8 +3537,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.ib = load i8, ptr %i.ia, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ib, ptr %i.hz, align 4, !tbaa !1429
   store i8 0, ptr %i.ia, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.ic = add nsw i32 %3, 1
+  %i.ic = add nsw i32 %i.hu, 2
   store i32 %i.ic, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.id = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.ie = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -3949,7 +3940,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -3961,8 +3952,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -4365,7 +4355,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hd = load i8, ptr %i.hc, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hd, ptr %i.hb, align 4, !tbaa !1429
   store i8 0, ptr %i.hc, align 4, !tbaa !1429
-  %i.he = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.he = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hf = add nsw i32 %i.he, 1
   store i32 %i.hf, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hg = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -4377,8 +4367,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hl = load i8, ptr %i.hk, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hl, ptr %i.hj, align 4, !tbaa !1429
   store i8 0, ptr %i.hk, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.hm = add nsw i32 %3, 1
+  %i.hm = add nsw i32 %i.he, 2
   store i32 %i.hm, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hn = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -4781,7 +4770,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -4793,8 +4782,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -5197,7 +5185,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.he = load i8, ptr %i.hd, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.he, ptr %i.hc, align 4, !tbaa !1429
   store i8 0, ptr %i.hd, align 4, !tbaa !1429
-  %i.hf = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.hf = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.hg = add nsw i32 %i.hf, 1
   store i32 %i.hg, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.hh = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 8
@@ -5209,8 +5197,7 @@ _ZN4absl12lts_2026052618container_internal10btree_nodeINS1_15set_params_implINS0
   %i.hm = load i8, ptr %i.hl, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.hm, ptr %i.hk, align 4, !tbaa !1429
   store i8 0, ptr %i.hl, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.hn = add nsw i32 %3, 1
+  %i.hn = add nsw i32 %i.hf, 2
   store i32 %i.hn, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.ho = getelementptr inbounds nuw i8, ptr %.0122.i.i127, i64 16 ; 2 uses
   %i.hp = getelementptr inbounds nuw i8, ptr %.03.i63.i, i64 16
@@ -5613,7 +5600,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ac = load i8, ptr %i.ab, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ac, ptr %i.aa, align 4, !tbaa !1429
   store i8 0, ptr %i.ab, align 4, !tbaa !1429
-  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.ad = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.ae = add nsw i32 %i.ad, 1
   store i32 %i.ae, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.af = getelementptr inbounds nuw i8, ptr %.0122.i, i64 8
@@ -5625,8 +5612,7 @@ bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b
   %i.ak = load i8, ptr %i.aj, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.ak, ptr %i.ai, align 4, !tbaa !1429
   store i8 0, ptr %i.aj, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.al = add nsw i32 %3, 1
+  %i.al = add nsw i32 %i.ad, 2
   store i32 %i.al, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.am = getelementptr inbounds nuw i8, ptr %.0122.i, i64 16 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.03.i, i64 16
@@ -6029,7 +6015,7 @@ bb.c:                                             ; preds = %_ZN4absl12lts_20260
   %i.bm = load i8, ptr %i.bl, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.bm, ptr %i.bk, align 4, !tbaa !1429
   store i8 0, ptr %i.bl, align 4, !tbaa !1429
-  %i.bn = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.bn = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.bo = add nsw i32 %i.bn, 1
   store i32 %i.bo, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.bp = getelementptr inbounds nuw i8, ptr %.01214.i, i64 8
@@ -6041,8 +6027,7 @@ bb.c:                                             ; preds = %_ZN4absl12lts_20260
   %i.bu = load i8, ptr %i.bt, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.bu, ptr %i.bs, align 4, !tbaa !1429
   store i8 0, ptr %i.bt, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.bv = add nsw i32 %3, 1
+  %i.bv = add nsw i32 %i.bn, 2
   store i32 %i.bv, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.bw = getelementptr inbounds nuw i8, ptr %.01214.i, i64 16 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %.015.i, i64 16
@@ -6445,7 +6430,7 @@ bb.c:                                             ; preds = %_ZN4absl12lts_20260
   %i.bm = load i8, ptr %i.bl, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.bm, ptr %i.bk, align 4, !tbaa !1429
   store i8 0, ptr %i.bl, align 4, !tbaa !1429
-  %i.bn = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
+  %i.bn = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796 ; 2 uses
   %i.bo = add nsw i32 %i.bn, 1
   store i32 %i.bo, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.bp = getelementptr inbounds nuw i8, ptr %.01214.i, i64 8
@@ -6457,8 +6442,7 @@ bb.c:                                             ; preds = %_ZN4absl12lts_20260
   %i.bu = load i8, ptr %i.bt, align 4, !tbaa !1429, !range !838, !noundef !839
   store i8 %i.bu, ptr %i.bs, align 4, !tbaa !1429
   store i8 0, ptr %i.bt, align 4, !tbaa !1429
-  %3 = load i32, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
-  %i.bv = add nsw i32 %3, 1
+  %i.bv = add nsw i32 %i.bn, 2
   store i32 %i.bv, ptr @_ZN4absl12lts_2026052613test_internal19BaseCountedInstance10num_moves_E, align 4, !tbaa !796
   %i.bw = getelementptr inbounds nuw i8, ptr %.01214.i, i64 16 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %.015.i, i64 16

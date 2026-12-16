@@ -204,7 +204,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i.i: ; preds = %_ZNK6duck
   %i.el = shl nuw nsw i64 1, %i.ek
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.ej ; 2 uses
   %i.en = load i64, ptr %i.em, align 8, !tbaa !69
-  %i.eo = or i64 %i.en, %i.el
+  %i.eo = or i64 %i.en, %i.el                     ; 2 uses
   store i64 %i.eo, ptr %i.em, align 8, !tbaa !69
   %i.ep = or disjoint i64 %.059147.us.us153.i.i, 1 ; 2 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.ep
@@ -212,9 +212,8 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i.i: ; preds = %_ZNK6duck
   %i.er = lshr i64 %.059147.us.us153.i.i, 6
   %i.es = and i64 %i.ep, 63
   %i.et = shl nuw i64 1, %i.es
-  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er ; 2 uses
-  %12 = load i64, ptr %i.eu, align 8, !tbaa !69
-  %i.ev = or i64 %12, %i.et
+  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er
+  %i.ev = or i64 %i.eo, %i.et
   store i64 %i.ev, ptr %i.eu, align 8, !tbaa !69
   %i.ew = add nuw i64 %.059147.us.us153.i.i, 2    ; 2 uses
   %niter61.next.1 = add nuw i64 %niter61, 2       ; 2 uses
@@ -617,7 +616,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i.i: ; preds = %_ZNK6duck
   %i.el = shl nuw nsw i64 1, %i.ek
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.ej ; 2 uses
   %i.en = load i64, ptr %i.em, align 8, !tbaa !69
-  %i.eo = or i64 %i.en, %i.el
+  %i.eo = or i64 %i.en, %i.el                     ; 2 uses
   store i64 %i.eo, ptr %i.em, align 8, !tbaa !69
   %i.ep = or disjoint i64 %.059147.us.us153.i.i, 1 ; 2 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.ep
@@ -625,9 +624,8 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i.i: ; preds = %_ZNK6duck
   %i.er = lshr i64 %.059147.us.us153.i.i, 6
   %i.es = and i64 %i.ep, 63
   %i.et = shl nuw i64 1, %i.es
-  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er ; 2 uses
-  %12 = load i64, ptr %i.eu, align 8, !tbaa !69
-  %i.ev = or i64 %12, %i.et
+  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er
+  %i.ev = or i64 %i.eo, %i.et
   store i64 %i.ev, ptr %i.eu, align 8, !tbaa !69
   %i.ew = add nuw i64 %.059147.us.us153.i.i, 2    ; 2 uses
   %niter61.next.1 = add nuw i64 %niter61, 2       ; 2 uses
@@ -1030,7 +1028,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i: ; preds = %_ZNK6duckdb
   %i.el = shl nuw nsw i64 1, %i.ek
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.ej ; 2 uses
   %i.en = load i64, ptr %i.em, align 8, !tbaa !69
-  %i.eo = or i64 %i.en, %i.el
+  %i.eo = or i64 %i.en, %i.el                     ; 2 uses
   store i64 %i.eo, ptr %i.em, align 8, !tbaa !69
   %i.ep = or disjoint i64 %.059147.us.us153.i, 1  ; 2 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.ep
@@ -1038,9 +1036,8 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i: ; preds = %_ZNK6duckdb
   %i.er = lshr i64 %.059147.us.us153.i, 6
   %i.es = and i64 %i.ep, 63
   %i.et = shl nuw i64 1, %i.es
-  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er ; 2 uses
-  %12 = load i64, ptr %i.eu, align 8, !tbaa !69
-  %i.ev = or i64 %12, %i.et
+  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er
+  %i.ev = or i64 %i.eo, %i.et
   store i64 %i.ev, ptr %i.eu, align 8, !tbaa !69
   %i.ew = add nuw i64 %.059147.us.us153.i, 2      ; 2 uses
   %niter129.next.1 = add nuw i64 %niter129, 2     ; 2 uses
@@ -1443,7 +1440,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i: ; preds = %_ZNK6duckdb
   %i.el = shl nuw nsw i64 1, %i.ek
   %i.em = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.ej ; 2 uses
   %i.en = load i64, ptr %i.em, align 8, !tbaa !69
-  %i.eo = or i64 %i.en, %i.el
+  %i.eo = or i64 %i.en, %i.el                     ; 2 uses
   store i64 %i.eo, ptr %i.em, align 8, !tbaa !69
   %i.ep = or disjoint i64 %.059147.us.us153.i, 1  ; 2 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.ep
@@ -1451,9 +1448,8 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit.us.us154.i: ; preds = %_ZNK6duckdb
   %i.er = lshr i64 %.059147.us.us153.i, 6
   %i.es = and i64 %i.ep, 63
   %i.et = shl nuw i64 1, %i.es
-  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er ; 2 uses
-  %12 = load i64, ptr %i.eu, align 8, !tbaa !69
-  %i.ev = or i64 %12, %i.et
+  %i.eu = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %i.er
+  %i.ev = or i64 %i.eo, %i.et
   store i64 %i.ev, ptr %i.eu, align 8, !tbaa !69
   %i.ew = add nuw i64 %.059147.us.us153.i, 2      ; 2 uses
   %niter129.next.1 = add nuw i64 %niter129, 2     ; 2 uses

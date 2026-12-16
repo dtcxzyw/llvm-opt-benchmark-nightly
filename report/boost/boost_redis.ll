@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %.lr.ph.i.i4.i.i
   store ptr %i.fq, ptr %.01320.i.i.i.i.i, align 8, !tbaa !631, !noalias !2558
   %i.fr = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   %i.fs = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 8 ; 2 uses
-  %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !612, !noalias !2558
+  %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !612, !noalias !2558 ; 5 uses
   store ptr null, ptr %i.fs, align 8, !tbaa !612, !noalias !2558
   store ptr %i.ft, ptr %i.fr, align 8, !tbaa !612, !noalias !2558
   store ptr null, ptr %.019.i.i.i.i.i, align 8, !tbaa !631, !noalias !2558
@@ -214,30 +214,27 @@ bb.j:                                             ; preds = %.lr.ph.i.i4.i.i
   %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !631, !noalias !2558
   store ptr %i.fv, ptr %.013.i.i.i.i.i, align 8, !tbaa !631, !noalias !2558
   %i.fw = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
-  %i.fx = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24 ; 2 uses
-  %8 = load ptr, ptr %i.fx, align 8, !tbaa !612, !noalias !2558
+  %i.fx = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   store ptr null, ptr %i.fx, align 8, !tbaa !612, !noalias !2558
-  store ptr %8, ptr %i.fw, align 8, !tbaa !612, !noalias !2558
+  store ptr %i.ft, ptr %i.fw, align 8, !tbaa !612, !noalias !2558
   store ptr null, ptr %i.fu, align 8, !tbaa !631, !noalias !2558
   %i.fy = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 32 ; 2 uses
   %.013.i.i.i.i.i.1 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 32
   %i.fz = load ptr, ptr %i.fy, align 8, !tbaa !631, !noalias !2558
   store ptr %i.fz, ptr %.013.i.i.i.i.i.1, align 8, !tbaa !631, !noalias !2558
   %i.ga = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
-  %i.gb = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40 ; 2 uses
-  %9 = load ptr, ptr %i.gb, align 8, !tbaa !612, !noalias !2558
+  %i.gb = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
   store ptr null, ptr %i.gb, align 8, !tbaa !612, !noalias !2558
-  store ptr %9, ptr %i.ga, align 8, !tbaa !612, !noalias !2558
+  store ptr %i.ft, ptr %i.ga, align 8, !tbaa !612, !noalias !2558
   store ptr null, ptr %i.fy, align 8, !tbaa !631, !noalias !2558
   %i.gc = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 48 ; 2 uses
   %.013.i.i.i.i.i.2 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 48
   %i.gd = load ptr, ptr %i.gc, align 8, !tbaa !631, !noalias !2558
   store ptr %i.gd, ptr %.013.i.i.i.i.i.2, align 8, !tbaa !631, !noalias !2558
   %i.ge = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 72
-  %i.gf = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56 ; 2 uses
-  %10 = load ptr, ptr %i.gf, align 8, !tbaa !612, !noalias !2558 ; 2 uses
+  %i.gf = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
   store ptr null, ptr %i.gf, align 8, !tbaa !612, !noalias !2558
-  store ptr %10, ptr %i.ge, align 8, !tbaa !612, !noalias !2558
+  store ptr %i.ft, ptr %i.ge, align 8, !tbaa !612, !noalias !2558
   store ptr null, ptr %i.gc, align 8, !tbaa !631, !noalias !2558
   %i.gg = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 64 ; 2 uses
   %.013.i.i.i.i.i.3 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 64 ; 2 uses
@@ -245,7 +242,7 @@ bb.j:                                             ; preds = %.lr.ph.i.i4.i.i
   br i1 %.not.i.i.i.i.i.3, label %._crit_edge.i.i.loopexit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !18
 
 ._crit_edge.i.i.loopexit.i.i.i:                   ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %.lcssa90 = phi ptr [ %.lcssa90.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %10, %.lr.ph.i.i.i.i.i ]
+  %.lcssa90 = phi ptr [ %.lcssa90.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ft, %.lr.ph.i.i.i.i.i ]
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.gg, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.pre.i5.i.i = load ptr, ptr %.lcssa, align 8, !tbaa !631, !noalias !2558
   br label %_ZSt29__uninitialized_construct_bufIPSt10shared_ptrIN5boost5redis6detail11multiplexer4elemEESt15_Deque_iteratorIS6_RS6_S7_EEvT_SB_T0_.exit.i.i.i
@@ -648,7 +645,7 @@ bb.p:                                             ; preds = %.lr.ph.i.i4.i.i
   store ptr %i.eh, ptr %.01320.i.i.i.i.i, align 8, !tbaa !631, !noalias !2635
   %i.ei = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   %i.ej = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 8 ; 2 uses
-  %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !612, !noalias !2635
+  %i.ek = load ptr, ptr %i.ej, align 8, !tbaa !612, !noalias !2635 ; 5 uses
   store ptr null, ptr %i.ej, align 8, !tbaa !612, !noalias !2635
   store ptr %i.ek, ptr %i.ei, align 8, !tbaa !612, !noalias !2635
   store ptr null, ptr %.019.i.i.i.i.i, align 8, !tbaa !631, !noalias !2635
@@ -657,30 +654,27 @@ bb.p:                                             ; preds = %.lr.ph.i.i4.i.i
   %i.em = load ptr, ptr %i.el, align 8, !tbaa !631, !noalias !2635
   store ptr %i.em, ptr %.013.i.i.i.i.i, align 8, !tbaa !631, !noalias !2635
   %i.en = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
-  %i.eo = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24 ; 2 uses
-  %8 = load ptr, ptr %i.eo, align 8, !tbaa !612, !noalias !2635
+  %i.eo = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   store ptr null, ptr %i.eo, align 8, !tbaa !612, !noalias !2635
-  store ptr %8, ptr %i.en, align 8, !tbaa !612, !noalias !2635
+  store ptr %i.ek, ptr %i.en, align 8, !tbaa !612, !noalias !2635
   store ptr null, ptr %i.el, align 8, !tbaa !631, !noalias !2635
   %i.ep = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 32 ; 2 uses
   %.013.i.i.i.i.i.1 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 32
   %i.eq = load ptr, ptr %i.ep, align 8, !tbaa !631, !noalias !2635
   store ptr %i.eq, ptr %.013.i.i.i.i.i.1, align 8, !tbaa !631, !noalias !2635
   %i.er = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
-  %i.es = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40 ; 2 uses
-  %9 = load ptr, ptr %i.es, align 8, !tbaa !612, !noalias !2635
+  %i.es = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
   store ptr null, ptr %i.es, align 8, !tbaa !612, !noalias !2635
-  store ptr %9, ptr %i.er, align 8, !tbaa !612, !noalias !2635
+  store ptr %i.ek, ptr %i.er, align 8, !tbaa !612, !noalias !2635
   store ptr null, ptr %i.ep, align 8, !tbaa !631, !noalias !2635
   %i.et = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 48 ; 2 uses
   %.013.i.i.i.i.i.2 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 48
   %i.eu = load ptr, ptr %i.et, align 8, !tbaa !631, !noalias !2635
   store ptr %i.eu, ptr %.013.i.i.i.i.i.2, align 8, !tbaa !631, !noalias !2635
   %i.ev = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 72
-  %i.ew = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56 ; 2 uses
-  %10 = load ptr, ptr %i.ew, align 8, !tbaa !612, !noalias !2635 ; 2 uses
+  %i.ew = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
   store ptr null, ptr %i.ew, align 8, !tbaa !612, !noalias !2635
-  store ptr %10, ptr %i.ev, align 8, !tbaa !612, !noalias !2635
+  store ptr %i.ek, ptr %i.ev, align 8, !tbaa !612, !noalias !2635
   store ptr null, ptr %i.et, align 8, !tbaa !631, !noalias !2635
   %i.ex = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 64 ; 2 uses
   %.013.i.i.i.i.i.3 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 64 ; 2 uses
@@ -688,7 +682,7 @@ bb.p:                                             ; preds = %.lr.ph.i.i4.i.i
   br i1 %.not.i.i.i5.i.i.3, label %._crit_edge.i.i.loopexit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !18
 
 ._crit_edge.i.i.loopexit.i.i.i:                   ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %.lcssa109 = phi ptr [ %.lcssa109.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %10, %.lr.ph.i.i.i.i.i ]
+  %.lcssa109 = phi ptr [ %.lcssa109.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ek, %.lr.ph.i.i.i.i.i ]
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.ex, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.pre.i6.i.i = load ptr, ptr %.lcssa, align 8, !tbaa !631, !noalias !2635
   br label %_ZSt29__uninitialized_construct_bufIPSt10shared_ptrIN5boost5redis6detail11multiplexer4elemEESt15_Deque_iteratorIS6_RS6_S7_EEvT_SB_T0_.exit.i.i.i
@@ -1091,7 +1085,7 @@ bb.w:                                             ; preds = %.lr.ph.i.i4.i.i
   store ptr %i.gn, ptr %.01320.i.i.i.i.i, align 8, !tbaa !631, !noalias !2684
   %i.go = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   %i.gp = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 8 ; 2 uses
-  %i.gq = load ptr, ptr %i.gp, align 8, !tbaa !612, !noalias !2684
+  %i.gq = load ptr, ptr %i.gp, align 8, !tbaa !612, !noalias !2684 ; 5 uses
   store ptr null, ptr %i.gp, align 8, !tbaa !612, !noalias !2684
   store ptr %i.gq, ptr %i.go, align 8, !tbaa !612, !noalias !2684
   store ptr null, ptr %.019.i.i.i.i.i, align 8, !tbaa !631, !noalias !2684
@@ -1100,30 +1094,27 @@ bb.w:                                             ; preds = %.lr.ph.i.i4.i.i
   %i.gs = load ptr, ptr %i.gr, align 8, !tbaa !631, !noalias !2684
   store ptr %i.gs, ptr %.013.i.i.i.i.i, align 8, !tbaa !631, !noalias !2684
   %i.gt = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
-  %i.gu = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24 ; 2 uses
-  %8 = load ptr, ptr %i.gu, align 8, !tbaa !612, !noalias !2684
+  %i.gu = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 24
   store ptr null, ptr %i.gu, align 8, !tbaa !612, !noalias !2684
-  store ptr %8, ptr %i.gt, align 8, !tbaa !612, !noalias !2684
+  store ptr %i.gq, ptr %i.gt, align 8, !tbaa !612, !noalias !2684
   store ptr null, ptr %i.gr, align 8, !tbaa !631, !noalias !2684
   %i.gv = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 32 ; 2 uses
   %.013.i.i.i.i.i.1 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 32
   %i.gw = load ptr, ptr %i.gv, align 8, !tbaa !631, !noalias !2684
   store ptr %i.gw, ptr %.013.i.i.i.i.i.1, align 8, !tbaa !631, !noalias !2684
   %i.gx = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
-  %i.gy = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40 ; 2 uses
-  %9 = load ptr, ptr %i.gy, align 8, !tbaa !612, !noalias !2684
+  %i.gy = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 40
   store ptr null, ptr %i.gy, align 8, !tbaa !612, !noalias !2684
-  store ptr %9, ptr %i.gx, align 8, !tbaa !612, !noalias !2684
+  store ptr %i.gq, ptr %i.gx, align 8, !tbaa !612, !noalias !2684
   store ptr null, ptr %i.gv, align 8, !tbaa !631, !noalias !2684
   %i.gz = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 48 ; 2 uses
   %.013.i.i.i.i.i.2 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 48
   %i.ha = load ptr, ptr %i.gz, align 8, !tbaa !631, !noalias !2684
   store ptr %i.ha, ptr %.013.i.i.i.i.i.2, align 8, !tbaa !631, !noalias !2684
   %i.hb = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 72
-  %i.hc = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56 ; 2 uses
-  %10 = load ptr, ptr %i.hc, align 8, !tbaa !612, !noalias !2684 ; 2 uses
+  %i.hc = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 56
   store ptr null, ptr %i.hc, align 8, !tbaa !612, !noalias !2684
-  store ptr %10, ptr %i.hb, align 8, !tbaa !612, !noalias !2684
+  store ptr %i.gq, ptr %i.hb, align 8, !tbaa !612, !noalias !2684
   store ptr null, ptr %i.gz, align 8, !tbaa !631, !noalias !2684
   %i.hd = getelementptr inbounds nuw i8, ptr %.019.i.i.i.i.i, i64 64 ; 2 uses
   %.013.i.i.i.i.i.3 = getelementptr inbounds nuw i8, ptr %.01320.i.i.i.i.i, i64 64 ; 2 uses
@@ -1131,7 +1122,7 @@ bb.w:                                             ; preds = %.lr.ph.i.i4.i.i
   br i1 %.not.i.i.i.i.i.3, label %._crit_edge.i.i.loopexit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !18
 
 ._crit_edge.i.i.loopexit.i.i.i:                   ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
-  %.lcssa115 = phi ptr [ %.lcssa115.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %10, %.lr.ph.i.i.i.i.i ]
+  %.lcssa115 = phi ptr [ %.lcssa115.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.gq, %.lr.ph.i.i.i.i.i ]
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.hd, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %.pre.i5.i.i = load ptr, ptr %.lcssa, align 8, !tbaa !631, !noalias !2684
   br label %_ZSt29__uninitialized_construct_bufIPSt10shared_ptrIN5boost5redis6detail11multiplexer4elemEESt15_Deque_iteratorIS6_RS6_S7_EEvT_SB_T0_.exit.i.i.i

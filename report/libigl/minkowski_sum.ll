@@ -205,19 +205,18 @@ bb.e:                                             ; preds = %..loopexit_crit_edg
   %indvars.iv.next.lver.orig = or disjoint i64 %indvars.iv.lver.orig, 1 ; 2 uses
   %i.fj = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
   %i.fk = getelementptr [4 x i8], ptr %i.fd, i64 %i.fj ; 2 uses
-  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94
+  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94 ; 2 uses
   %i.fm = load i32, ptr %i.fk, align 4, !tbaa !94
   store i32 %i.fm, ptr %i.fi, align 4, !tbaa !94
   store i32 %i.fl, ptr %i.fk, align 4, !tbaa !94
   %i.fn = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
-  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn ; 2 uses
+  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn
   %indvars.iv.next.lver.orig.1 = add nuw nsw i64 %indvars.iv.lver.orig, 2 ; 3 uses
   %i.fp = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig.1
   %i.fq = getelementptr [4 x i8], ptr %i.fd, i64 %i.fp ; 2 uses
-  %17 = load i32, ptr %i.fo, align 4, !tbaa !94
   %i.fr = load i32, ptr %i.fq, align 4, !tbaa !94
   store i32 %i.fr, ptr %i.fo, align 4, !tbaa !94
-  store i32 %17, ptr %i.fq, align 4, !tbaa !94
+  store i32 %i.fl, ptr %i.fq, align 4, !tbaa !94
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %..loopexit_crit_edge.us.us.loopexit248.unr-lcssa, label %.preheader130.us.us.lver.orig, !llvm.loop !649
@@ -620,19 +619,18 @@ bb.e:                                             ; preds = %..loopexit_crit_edg
   %indvars.iv.next.lver.orig = or disjoint i64 %indvars.iv.lver.orig, 1 ; 2 uses
   %i.fj = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
   %i.fk = getelementptr [4 x i8], ptr %i.fd, i64 %i.fj ; 2 uses
-  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94
+  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94 ; 2 uses
   %i.fm = load i32, ptr %i.fk, align 4, !tbaa !94
   store i32 %i.fm, ptr %i.fi, align 4, !tbaa !94
   store i32 %i.fl, ptr %i.fk, align 4, !tbaa !94
   %i.fn = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
-  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn ; 2 uses
+  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn
   %indvars.iv.next.lver.orig.1 = add nuw nsw i64 %indvars.iv.lver.orig, 2 ; 3 uses
   %i.fp = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig.1
   %i.fq = getelementptr [4 x i8], ptr %i.fd, i64 %i.fp ; 2 uses
-  %17 = load i32, ptr %i.fo, align 4, !tbaa !94
   %i.fr = load i32, ptr %i.fq, align 4, !tbaa !94
   store i32 %i.fr, ptr %i.fo, align 4, !tbaa !94
-  store i32 %17, ptr %i.fq, align 4, !tbaa !94
+  store i32 %i.fl, ptr %i.fq, align 4, !tbaa !94
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %..loopexit_crit_edge.us.us.loopexit248.unr-lcssa, label %.preheader130.us.us.lver.orig, !llvm.loop !1397
@@ -1035,19 +1033,18 @@ bb.e:                                             ; preds = %..loopexit_crit_edg
   %indvars.iv.next.lver.orig = or disjoint i64 %indvars.iv.lver.orig, 1 ; 2 uses
   %i.fj = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
   %i.fk = getelementptr [4 x i8], ptr %i.fd, i64 %i.fj ; 2 uses
-  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94
+  %i.fl = load i32, ptr %i.fi, align 4, !tbaa !94 ; 2 uses
   %i.fm = load i32, ptr %i.fk, align 4, !tbaa !94
   store i32 %i.fm, ptr %i.fi, align 4, !tbaa !94
   store i32 %i.fl, ptr %i.fk, align 4, !tbaa !94
   %i.fn = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig
-  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn ; 2 uses
+  %i.fo = getelementptr [4 x i8], ptr %i.fd, i64 %i.fn
   %indvars.iv.next.lver.orig.1 = add nuw nsw i64 %indvars.iv.lver.orig, 2 ; 3 uses
   %i.fp = mul nsw i64 %i.fc, %indvars.iv.next.lver.orig.1
   %i.fq = getelementptr [4 x i8], ptr %i.fd, i64 %i.fp ; 2 uses
-  %17 = load i32, ptr %i.fo, align 4, !tbaa !94
   %i.fr = load i32, ptr %i.fq, align 4, !tbaa !94
   store i32 %i.fr, ptr %i.fo, align 4, !tbaa !94
-  store i32 %17, ptr %i.fq, align 4, !tbaa !94
+  store i32 %i.fl, ptr %i.fq, align 4, !tbaa !94
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %..loopexit_crit_edge.us.us.loopexit248.unr-lcssa, label %.preheader130.us.us.lver.orig, !llvm.loop !1813

@@ -204,7 +204,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc26, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val24, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph40.split, label %.lr.ph40.split.us
@@ -463,7 +463,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph40.split.us.split.split
   %.122.us = phi ptr [ %.02137.us, %.lr.ph40.split.us.split.split ], [ %i.da, %.loopexit.us ] ; 3 uses
-  %i.db = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.db = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.dc = add nsw i64 %i.db, 1
   store i64 %i.dc, ptr %i.af, align 8, !tbaa !51
   %i.dd = load ptr, ptr %i.z, align 8
@@ -478,8 +478,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.df, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.dg = add nsw i64 %3, 1
+  %i.dg = add nsw i64 %i.db, 2
   store i64 %i.dg, ptr %i.af, align 8, !tbaa !51
   %i.dh = add nsw i64 %.039.us, -2
   %i.di = icmp sgt i64 %.039.us, 2
@@ -829,7 +828,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc27, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val25, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph41.split, label %.lr.ph41.split.us
@@ -1088,7 +1087,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph41.split.us.split.split
   %.122.us = phi ptr [ %.02138.us, %.lr.ph41.split.us.split.split ], [ %i.da, %.loopexit.us ] ; 3 uses
-  %i.db = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.db = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.dc = add nsw i64 %i.db, 1
   store i64 %i.dc, ptr %i.af, align 8, !tbaa !51
   %i.dd = load ptr, ptr %i.z, align 8
@@ -1103,8 +1102,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.df, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.dg = add nsw i64 %3, 1
+  %i.dg = add nsw i64 %i.db, 2
   store i64 %i.dg, ptr %i.af, align 8, !tbaa !51
   %i.dh = add nsw i64 %.040.us, -2
   %i.di = icmp sgt i64 %.040.us, 2
@@ -1507,7 +1505,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc26, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val24, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph40.split, label %.lr.ph40.split.us
@@ -1766,7 +1764,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph40.split.us.split.split
   %.122.us = phi ptr [ %.02137.us, %.lr.ph40.split.us.split.split ], [ %i.da, %.loopexit.us ] ; 3 uses
-  %i.db = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.db = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.dc = add nsw i64 %i.db, 1
   store i64 %i.dc, ptr %i.af, align 8, !tbaa !51
   %i.dd = load ptr, ptr %i.z, align 8
@@ -1781,8 +1779,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.df, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.dg = add nsw i64 %3, 1
+  %i.dg = add nsw i64 %i.db, 2
   store i64 %i.dg, ptr %i.af, align 8, !tbaa !51
   %i.dh = add nsw i64 %.039.us, -2
   %i.di = icmp sgt i64 %.039.us, 2
@@ -2132,7 +2129,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc27, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val25, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph41.split, label %.lr.ph41.split.us
@@ -2391,7 +2388,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph41.split.us.split.split
   %.122.us = phi ptr [ %.02138.us, %.lr.ph41.split.us.split.split ], [ %i.da, %.loopexit.us ] ; 3 uses
-  %i.db = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.db = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.dc = add nsw i64 %i.db, 1
   store i64 %i.dc, ptr %i.af, align 8, !tbaa !51
   %i.dd = load ptr, ptr %i.z, align 8
@@ -2406,8 +2403,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.df, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.dg = add nsw i64 %3, 1
+  %i.dg = add nsw i64 %i.db, 2
   store i64 %i.dg, ptr %i.af, align 8, !tbaa !51
   %i.dh = add nsw i64 %.040.us, -2
   %i.di = icmp sgt i64 %.040.us, 2
@@ -2810,7 +2806,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc26, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.029.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val24, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph40.split, label %.lr.ph40.split.us
@@ -3189,7 +3185,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph40.split.us.split.split
   %.122.us = phi ptr [ %.02137.us, %.lr.ph40.split.us.split.split ], [ %i.fo, %.loopexit.us ] ; 3 uses
-  %i.fp = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.fp = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.fq = add nsw i64 %i.fp, 1
   store i64 %i.fq, ptr %i.af, align 8, !tbaa !51
   %i.fr = load ptr, ptr %i.z, align 8
@@ -3204,8 +3200,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.ft, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.fu = add nsw i64 %3, 1
+  %i.fu = add nsw i64 %i.fp, 2
   store i64 %i.fu, ptr %i.af, align 8, !tbaa !51
   %i.fv = add nsw i64 %.039.us, -2
   %i.fw = icmp sgt i64 %.039.us, 2
@@ -3608,7 +3603,7 @@ _ZNSt6vectorIlSaIlEEC2EmRKlRKS0_.exit:            ; preds = %.noexc27, %_ZNSt6ve
   %.fr = freeze i64 %i.ac
   %i.ad = ashr i64 %.fr, 3                        ; 2 uses
   %i.ae = add nsw i64 %i.ad, -1                   ; 4 uses
-  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 14 uses
+  %i.af = getelementptr inbounds nuw [8 x i8], ptr %.sroa.030.0, i64 %i.ae ; 13 uses
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %.val25, i64 %i.ae ; 2 uses
   %i.ah = icmp sgt i64 %i.ad, 1
   br i1 %i.ah, label %.lr.ph41.split, label %.lr.ph41.split.us
@@ -3987,7 +3982,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us: ; preds = %.loopexit.us, %.lr.ph41.split.us.split.split
   %.122.us = phi ptr [ %.02138.us, %.lr.ph41.split.us.split.split ], [ %i.fo, %.loopexit.us ] ; 3 uses
-  %i.fp = load i64, ptr %i.af, align 8, !tbaa !51
+  %i.fp = load i64, ptr %i.af, align 8, !tbaa !51 ; 2 uses
   %i.fq = add nsw i64 %i.fp, 1
   store i64 %i.fq, ptr %i.af, align 8, !tbaa !51
   %i.fr = load ptr, ptr %i.z, align 8
@@ -4002,8 +3997,7 @@ _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_
 
 _ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us.1: ; preds = %.loopexit.us.1, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us
   %.122.us.1 = phi ptr [ %.122.us, %_ZN5arrow8internal12_GLOBAL__N_122IncrementRowMajorIndexIlEEvRSt6vectorIT_SaIS4_EERKS3_IlSaIlEE.exit.us ], [ %i.ft, %.loopexit.us.1 ]
-  %3 = load i64, ptr %i.af, align 8, !tbaa !51
-  %i.fu = add nsw i64 %3, 1
+  %i.fu = add nsw i64 %i.fp, 2
   store i64 %i.fu, ptr %i.af, align 8, !tbaa !51
   %i.fv = add nsw i64 %.040.us, -2
   %i.fw = icmp sgt i64 %.040.us, 2

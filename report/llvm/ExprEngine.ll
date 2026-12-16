@@ -204,7 +204,7 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2158)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2159)
   %i.a = load ptr, ptr %1, align 8, !tbaa !1174, !noalias !2160 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1175, !noalias !2160 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
   %i.e = load i32, ptr %i.d, align 4, !tbaa !1176, !noalias !2160 ; 4 uses
@@ -267,7 +267,7 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapIPKN5clang4DeclENS2_4ento19FunctionSummariesT
   store ptr %.sink.i.i, ptr %i.al, align 8, !tbaa !2162, !alias.scope !2161
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.a, ptr %i.am, align 8, !tbaa !2163, !alias.scope !2161
-  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %i.c, ptr %i.an, align 8, !tbaa !2164, !alias.scope !2161
   %i.ao = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %.pre-phi
   %.not = icmp eq ptr %.lcssa.sink.i.i, %i.ao
@@ -284,15 +284,14 @@ bb.e:                                             ; preds = %_ZN4llvm12DenseMapB
   store i8 0, ptr %.sroa.82.8..sroa_idx, align 4
   %i.ar = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIPKN5clang4DeclENS2_4ento19FunctionSummariesTy15FunctionSummaryENS_12DenseMapInfoIS5_vEENS_6detail12DenseMapPairIS5_S8_EEEES5_S8_SA_SD_E24lookupOrInsertIntoBucketIS5_JS8_EEESt4pairIPSD_bEOT_DpOT0_(ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(24) %i.ap), !noalias !2172
   %.fca.0.extract.i.i = extractvalue { ptr, i8 } %i.ar, 0
-  %4 = load ptr, ptr %1, align 8, !tbaa !1174, !noalias !2173 ; 2 uses
-  %5 = load ptr, ptr %i.b, align 8, !tbaa !1175, !noalias !2173
   %i.as = load i32, ptr %i.d, align 4, !tbaa !1176, !noalias !2173
   %i.at = zext i32 %i.as to i64
-  %6 = getelementptr inbounds nuw [32 x i8], ptr %4, i64 %i.at
   store ptr %.fca.0.extract.i.i, ptr %0, align 8
+  %4 = load <2 x ptr>, ptr %1, align 8, !tbaa !762, !noalias !2173
+  %5 = load ptr, ptr %1, align 8, !tbaa !1174, !noalias !2173
+  %6 = getelementptr inbounds nuw [32 x i8], ptr %5, i64 %i.at
   store ptr %6, ptr %i.al, align 8
-  store ptr %4, ptr %i.am, align 8
-  store ptr %5, ptr %i.an, align 8
+  store <2 x ptr> %4, ptr %i.am, align 8
   %i.au = load i64, ptr %i.ap, align 8, !tbaa !1179 ; 3 uses
   %i.av = trunc i64 %i.au to i1
   br i1 %i.av, label %_ZN5clang4ento19FunctionSummariesTy15FunctionSummaryD2Ev.exit, label %bb.f

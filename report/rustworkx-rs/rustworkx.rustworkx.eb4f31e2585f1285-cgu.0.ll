@@ -205,7 +205,7 @@ bb.ac:                                            ; preds = %bb.aa
   %i.hg = call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %i.hf)
   %i.hh = call nsz double @llvm.maximumnum.f64(double %i.hg, double f0x3C9CD2B297D889BD) ; 2 uses
   %i.hi = call double @llvm.sqrt.f64(double %i.hh) ; 2 uses
-  %i.hj = fmul double %i.hh, %i.hi                ; 2 uses
+  %i.hj = fmul nnan double %i.hh, %i.hi           ; 2 uses
   %i.hk = insertelement <2 x double> <double 1.000000e+00, double poison>, double %i.gw, i64 1
   %i.hl = insertelement <2 x double> %i.gn, double %i.gz, i64 0
   %i.hm = fdiv <2 x double> %i.hk, %i.hl          ; 4 uses
@@ -608,7 +608,7 @@ bb.m:                                             ; preds = %bb.l
 _RNvXs1_NtCshByAT0BfsDP_7ndarray11arraytraitsINtB7_9ArrayBaseINtB7_8ViewReprQdEINtNtNtB7_9dimension3dim3DimAjj1_EdEINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutB1G_E9index_mutCskcxRuJ53GpR_9rustworkx.exit.us.i: ; preds = %bb.m
   %i.ax = sub i64 %i.as, %i.ar                    ; 3 uses
   %i.ay = select i1 %.sroa.0.0.i.v.i.i.i, i64 %.sroa.1168.0155.us.i, i64 0
-  %i.az = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %i.ay ; 6 uses
+  %i.az = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %i.ay ; 5 uses
   %.not176.i = icmp eq i64 %i.as, %i.ar
   br i1 %.not176.i, label %.loopexit.us.i, label %.lr.ph.us.i.preheader
 
@@ -638,7 +638,7 @@ _RNvXNtCshByAT0BfsDP_7ndarray11arraytraitsINtB4_8ArrayRefdINtNtNtB4_9dimension3d
   %.val12.us.i = load double, ptr %i.bg, align 8, !noalias !173633, !noundef !89
   %i.bh = fmul double %.val11.us.i, %.val12.us.i
   %i.bi = load double, ptr %i.az, align 8, !alias.scope !173638, !noalias !173633, !noundef !89
-  %i.bj = fadd double %i.bh, %i.bi
+  %i.bj = fadd double %i.bh, %i.bi                ; 2 uses
   store double %i.bj, ptr %i.az, align 8, !alias.scope !173638, !noalias !173633
   %i.bk = getelementptr inbounds nuw [8 x i8], ptr %i.au, i64 %i.bf
   %i.bl = load i64, ptr %i.bk, align 8, !noalias !173637, !noundef !89 ; 2 uses
@@ -652,8 +652,7 @@ _RNvXNtCshByAT0BfsDP_7ndarray11arraytraitsINtB4_8ArrayRefdINtNtNtB4_9dimension3d
   %.val11.us.i.1 = load double, ptr %i.bn, align 8, !noalias !173633, !noundef !89
   %.val12.us.i.1 = load double, ptr %i.bp, align 8, !noalias !173633, !noundef !89
   %i.bq = fmul double %.val11.us.i.1, %.val12.us.i.1
-  %3 = load double, ptr %i.az, align 8, !alias.scope !173638, !noalias !173633, !noundef !89
-  %i.br = fadd double %i.bq, %3
+  %i.br = fadd double %i.bq, %i.bj
   store double %i.br, ptr %i.az, align 8, !alias.scope !173638, !noalias !173633
   %niter423.next.1 = add i64 %niter423, 2         ; 2 uses
   %niter423.ncmp.1 = icmp eq i64 %niter423.next.1, %unroll_iter422
@@ -742,7 +741,7 @@ bb.o:                                             ; preds = %bb.n
 _RNvXs1_NtCshByAT0BfsDP_7ndarray11arraytraitsINtB7_9ArrayBaseINtB7_8ViewReprQdEINtNtNtB7_9dimension3dim3DimAjj1_EdEINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutB1G_E9index_mutCskcxRuJ53GpR_9rustworkx.exit.i: ; preds = %bb.o
   %i.cr = sub i64 %i.cm, %i.ck                    ; 3 uses
   %i.cs = select i1 %.sroa.0.0.i.v.i.i.i, i64 %.sroa.1168.0155.i, i64 0
-  %i.ct = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %i.cs ; 6 uses
+  %i.ct = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %i.cs ; 5 uses
   %.not.i = icmp eq i64 %i.cl, %i.cj
   br i1 %.not.i, label %.loopexit.i, label %.lr.ph.i.preheader
 
@@ -772,7 +771,7 @@ _RNvXNtCshByAT0BfsDP_7ndarray11arraytraitsINtB4_8ArrayRefdINtNtNtB4_9dimension3d
   %.val12.i = load double, ptr %i.da, align 8, !noalias !173633, !noundef !89
   %i.db = fmul double %.val11.i, %.val12.i
   %i.dc = load double, ptr %i.ct, align 8, !alias.scope !173638, !noalias !173633, !noundef !89
-  %i.dd = fadd double %i.db, %i.dc
+  %i.dd = fadd double %i.db, %i.dc                ; 2 uses
   store double %i.dd, ptr %i.ct, align 8, !alias.scope !173638, !noalias !173633
   %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.co, i64 %i.cz
   %i.df = load i64, ptr %i.de, align 8, !noalias !173637, !noundef !89 ; 2 uses
@@ -786,8 +785,7 @@ _RNvXNtCshByAT0BfsDP_7ndarray11arraytraitsINtB4_8ArrayRefdINtNtNtB4_9dimension3d
   %.val11.i.1 = load double, ptr %i.dh, align 8, !noalias !173633, !noundef !89
   %.val12.i.1 = load double, ptr %i.dj, align 8, !noalias !173633, !noundef !89
   %i.dk = fmul double %.val11.i.1, %.val12.i.1
-  %4 = load double, ptr %i.ct, align 8, !alias.scope !173638, !noalias !173633, !noundef !89
-  %i.dl = fadd double %i.dk, %4
+  %i.dl = fadd double %i.dk, %i.dd
   store double %i.dl, ptr %i.ct, align 8, !alias.scope !173638, !noalias !173633
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter

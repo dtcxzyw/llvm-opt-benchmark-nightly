@@ -205,18 +205,17 @@ _ZNK7AstNode5widthEv.exit55:                      ; preds = %_ZNK7AstNode5widthE
   %i.ea = shl nuw nsw i64 1, %i.dz
   %i.eb = xor i64 %i.ea, -1
   %i.ec = load i64, ptr %i.dx, align 8, !tbaa !110
-  %i.ed = and i64 %i.ec, %i.eb
+  %i.ed = and i64 %i.ec, %i.eb                    ; 2 uses
   store i64 %i.ed, ptr %i.dx, align 8, !tbaa !110
   %i.ee = lshr i32 %.06667, 6
   %.zext.1 = zext nneg i32 %i.ee to i64
-  %i.ef = getelementptr inbounds nuw [8 x i8], ptr %i.dl, i64 %.zext.1 ; 2 uses
+  %i.ef = getelementptr inbounds nuw [8 x i8], ptr %i.dl, i64 %.zext.1
   %i.eg = and i32 %.06667, 62
   %i.eh = or disjoint i32 %i.eg, 1
   %i.ei = zext nneg i32 %i.eh to i64
   %i.ej = shl nuw i64 1, %i.ei
   %i.ek = xor i64 %i.ej, -1
-  %7 = load i64, ptr %i.ef, align 8, !tbaa !110
-  %i.el = and i64 %7, %i.ek
+  %i.el = and i64 %i.ed, %i.ek
   store i64 %i.el, ptr %i.ef, align 8, !tbaa !110
   %i.em = add nuw nsw i32 %.06667, 2              ; 2 uses
   %niter.next.1 = add i32 %niter, 2               ; 2 uses
