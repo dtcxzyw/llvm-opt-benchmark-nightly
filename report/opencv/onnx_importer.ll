@@ -205,8 +205,8 @@ bb.ae:                                            ; preds = %.noexc171
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %28) #28
   %i.ec = add nuw nsw i64 %indvars.iv, 2          ; 2 uses
   %i.ed = load i32, ptr %i.l, align 8, !tbaa !54, !noalias !1396
-  %59 = trunc nuw i64 %i.ec to i32
-  %60 = icmp sgt i32 %i.ed, %59
+  %59 = sext i32 %i.ed to i64
+  %60 = icmp slt i64 %i.ec, %59
   br i1 %60, label %bb.ai, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae

@@ -205,15 +205,17 @@ bb.a:
   %i.h = call fastcc noundef i64 @_ZN6brotli3enc17compress_fragment30BuildAndStoreLiteralPrefixCode17h8fa20e6563afe892E(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %0, i64 noundef %1, i64 noundef %.sroa.0.0.i, ptr noalias noundef nonnull align 1 %i.d, ptr noalias noundef nonnull align 2 %i.c, ptr noalias noundef align 8 dereferenceable(8) %11, ptr noalias noundef nonnull align 1 %12, i64 noundef %13)
   %i.i = load i64, ptr %9, align 8, !noundef !79  ; 5 uses
   %i.j = icmp ugt i64 %i.i, 7
-  br i1 %i.j, label %.lr.ph.preheader, label %._crit_edge.thread
+  br i1 %i.j, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge:                                      ; preds = %.lr.ph.preheader
   %i.k = lshr i64 %i.i, 3                         ; 2 uses
   %i.l = icmp samesign ult i64 %i.i, 4096
   br i1 %i.l, label %._crit_edge.thread, label %bb.b
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader
-  %i.m = icmp samesign ult i64 %.sroa.065.0522419, 4088
+.lr.ph:                                           ; preds = %bb.a, %.lr.ph.preheader
+  %.sroa.065.0522 = phi i64 [ %i.jl, %.lr.ph.preheader ], [ 0, %bb.a ] ; 3 uses
+  %14 = lshr exact i64 %.sroa.065.0522, 3         ; 2 uses
+  %i.m = icmp samesign ult i64 %.sroa.065.0522, 4096
   br i1 %i.m, label %.lr.ph.preheader, label %bb.cu
 
 ._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge
@@ -616,20 +618,18 @@ bb.ct:                                            ; preds = %bb.cp
   call void @_ZN4core5slice5index16slice_index_fail17hfe436548ecebea33E(i64 noundef %.sroa.052.2.jt2, i64 noundef %1, i64 noundef %1, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1698) #43
   unreachable
 
-.lr.ph.preheader:                                 ; preds = %bb.a, %.lr.ph
-  %.sroa.065.0522419 = phi i64 [ %i.jl, %.lr.ph ], [ 0, %bb.a ] ; 3 uses
-  %14 = lshr exact i64 %.sroa.065.0522419, 3
+.lr.ph.preheader:                                 ; preds = %.lr.ph
   %i.ji = getelementptr inbounds nuw i8, ptr %10, i64 %14
   %i.jj = load i8, ptr %i.ji, align 1, !noundef !79
   %i.jk = zext i8 %i.jj to i64
   call void @_ZN6brotli3enc26compress_fragment_two_pass15BrotliWriteBits17he01f177c2434efb8E(i64 noundef 8, i64 noundef %i.jk, ptr noalias noundef nonnull align 8 dereferenceable(8) %11, ptr noalias noundef nonnull align 1 %12, i64 noundef %13)
-  %i.jl = add nuw nsw i64 %.sroa.065.0522419, 8   ; 2 uses
+  %i.jl = add nuw nsw i64 %.sroa.065.0522, 8      ; 2 uses
   %i.jm = or disjoint i64 %i.jl, 7
   %i.jn = icmp ult i64 %i.jm, %i.i
   br i1 %i.jn, label %.lr.ph, label %._crit_edge
 
 bb.cu:                                            ; preds = %.lr.ph
-  call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef 512, i64 noundef 512, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1699) #43
+  call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef %14, i64 noundef 512, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1699) #43
   unreachable
 }
 
