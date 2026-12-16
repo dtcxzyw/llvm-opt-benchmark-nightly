@@ -204,22 +204,23 @@ bb.d:                                             ; preds = %bb.a
   br i1 %.not116, label %bb.ab, label %bb.x
 
 switch.lookup202:                                 ; preds = %bb.a
-  %i.br = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %.sroa.0187.0.copyload = load i32, ptr %i.br, align 4 ; 2 uses
-  %.sroa.5189.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %6 = zext nneg i32 %.sroa.0187.0.copyload to i64
-  %switch.gep203 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCslLuZgPVt6hg_3ide19syntax_highlighting9highlight13highlight_def.533, i64 %6
-  %switch.load204 = load i64, ptr %switch.gep203, align 8, !range !2397, !noundef !11
+  %i.br = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 2 uses
+  %.sroa.5189.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 12
+  %.sroa.6190.0.copyload = load i32, ptr %.sroa.5189.0..sroa_idx, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2398
-  store i32 1, ptr %i.c, align 4, !noalias !2398
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !2397
+  store i32 1, ptr %i.c, align 4, !noalias !2397
   %.sroa.9.4..sroa_idx.i149 = getelementptr inbounds nuw i8, ptr %i.c, i64 4
-  store i32 %.sroa.0187.0.copyload, ptr %.sroa.9.4..sroa_idx.i149, align 4, !noalias !2398
-  %.sroa.10.4..sroa_idx.i150 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %7 = load <2 x i32>, ptr %.sroa.5189.0..sroa_idx, align 8
-  store <2 x i32> %7, ptr %.sroa.10.4..sroa_idx.i150, align 4, !noalias !2398
+  %6 = load <2 x i32>, ptr %i.br, align 4
+  %.sroa.0187.0.copyload = load i32, ptr %i.br, align 4
+  %7 = zext nneg i32 %.sroa.0187.0.copyload to i64
+  %switch.gep203 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCslLuZgPVt6hg_3ide19syntax_highlighting9highlight13highlight_def.533, i64 %7
+  %switch.load204 = load i64, ptr %switch.gep203, align 8, !range !2398, !noundef !11
+  store <2 x i32> %6, ptr %.sroa.9.4..sroa_idx.i149, align 4, !noalias !2397
+  %.sroa.11.4..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 12
+  store i32 %.sroa.6190.0.copyload, ptr %.sroa.11.4..sroa_idx.i, align 4, !noalias !2397
   call void @_RNvMs_NtCs8Xq8PKFYOms_3hir5attrsNtB4_14AttrsWithOwner3new(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.ai, ptr noundef nonnull %i.at, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(560) @38, ptr noalias nofree noundef nonnull readonly align 4 captures(none) dereferenceable(16) %i.c), !noalias !2399
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2398
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2397
   %.sroa.045.0.copyload52 = load i64, ptr %i.ai, align 8
   %.sroa.13.0..sroa_idx69 = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
   %.sroa.13.0.copyload70 = load i32, ptr %.sroa.13.0..sroa_idx69, align 8
@@ -622,8 +623,8 @@ begin_hunk_1_@llvm.umin.i64
 !2394 = !{!2365}
 !2395 = !{!2369, !2367}
 !2396 = !{!2367}
-!2397 = !{i64 7696581394432, i64 29686813949953}
-!2398 = !{!2372, !2371}
+!2397 = !{!2372, !2371}
+!2398 = !{i64 7696581394432, i64 29686813949953}
 !2399 = !{!2371}
 !2400 = !{!2374}
 !2401 = !{!2376}

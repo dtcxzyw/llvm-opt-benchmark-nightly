@@ -204,23 +204,41 @@ vector.ph777:                                     ; preds = %.lr.ph105.preheader
   br label %vector.body781
 
 vector.body781:                                   ; preds = %pred.store.continue796, %vector.ph777
-  %index782 = phi i64 [ 0, %vector.ph777 ], [ %index.next797, %pred.store.continue796 ] ; 3 uses
+  %index782 = phi i64 [ 0, %vector.ph777 ], [ %index.next797, %pred.store.continue796 ] ; 7 uses
+  %13 = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
+  %14 = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 8
+  %16 = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 12
+  %18 = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
+  %19 = getelementptr inbounds nuw i8, ptr %18, i64 16
   %i.gq = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
+  %20 = getelementptr inbounds nuw i8, ptr %i.gq, i64 24
   %i.gr = getelementptr inbounds nuw [4 x i8], ptr %6, i64 %index782
-  %i.gs = getelementptr inbounds nuw i8, ptr %i.gr, i64 16
-  %13 = load <4 x i32>, ptr %i.gq, align 4, !tbaa !39 ; 6 uses
-  %14 = load <4 x i32>, ptr %i.gs, align 4, !tbaa !39 ; 6 uses
-  %i.gt = icmp sgt <4 x i32> %13, splat (i32 -1)
-  %i.gu = icmp sgt <4 x i32> %14, splat (i32 -1)
-  %i.gv = icmp slt <4 x i32> %13, %broadcast.splat780
-  %i.gw = icmp slt <4 x i32> %14, %broadcast.splat780
+  %i.gs = getelementptr inbounds nuw i8, ptr %i.gr, i64 28
+  %21 = load <2 x i32>, ptr %13, align 4, !tbaa !39 ; 3 uses
+  %22 = load i32, ptr %15, align 4, !tbaa !39     ; 2 uses
+  %23 = load i32, ptr %17, align 4, !tbaa !39     ; 2 uses
+  %24 = shufflevector <2 x i32> %21, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %25 = insertelement <4 x i32> %24, i32 %22, i64 2
+  %26 = insertelement <4 x i32> %25, i32 %23, i64 3 ; 2 uses
+  %27 = load <2 x i32>, ptr %19, align 4, !tbaa !39 ; 3 uses
+  %28 = load i32, ptr %20, align 4, !tbaa !39     ; 2 uses
+  %29 = load i32, ptr %i.gs, align 4, !tbaa !39   ; 2 uses
+  %30 = shufflevector <2 x i32> %27, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %31 = insertelement <4 x i32> %30, i32 %28, i64 2
+  %32 = insertelement <4 x i32> %31, i32 %29, i64 3 ; 2 uses
+  %i.gt = icmp sgt <4 x i32> %26, splat (i32 -1)
+  %i.gu = icmp sgt <4 x i32> %32, splat (i32 -1)
+  %i.gv = icmp slt <4 x i32> %26, %broadcast.splat780
+  %i.gw = icmp slt <4 x i32> %32, %broadcast.splat780
   %i.gx = and <4 x i1> %i.gt, %i.gv               ; 4 uses
   %i.gy = and <4 x i1> %i.gu, %i.gw               ; 4 uses
   %i.gz = extractelement <4 x i1> %i.gx, i64 0
   br i1 %i.gz, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body781
-  %i.ha = extractelement <4 x i32> %13, i64 0
+  %i.ha = extractelement <2 x i32> %21, i64 0
   %i.hb = zext nneg i32 %i.ha to i64
   %i.hc = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hb
   store i32 -1, ptr %i.hc, align 4, !tbaa !39
@@ -231,7 +249,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.hd, label %pred.store.if783, label %pred.store.continue784
 
 pred.store.if783:                                 ; preds = %pred.store.continue
-  %i.he = extractelement <4 x i32> %13, i64 1
+  %i.he = extractelement <2 x i32> %21, i64 1
   %i.hf = zext nneg i32 %i.he to i64
   %i.hg = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hf
   store i32 -1, ptr %i.hg, align 4, !tbaa !39
@@ -242,8 +260,7 @@ pred.store.continue784:                           ; preds = %pred.store.if783, %
   br i1 %i.hh, label %pred.store.if785, label %pred.store.continue786
 
 pred.store.if785:                                 ; preds = %pred.store.continue784
-  %15 = extractelement <4 x i32> %13, i64 2
-  %i.hi = zext nneg i32 %15 to i64
+  %i.hi = zext nneg i32 %22 to i64
   %i.hj = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hi
   store i32 -1, ptr %i.hj, align 4, !tbaa !39
   br label %pred.store.continue786
@@ -253,8 +270,7 @@ pred.store.continue786:                           ; preds = %pred.store.if785, %
   br i1 %i.hk, label %pred.store.if787, label %pred.store.continue788
 
 pred.store.if787:                                 ; preds = %pred.store.continue786
-  %16 = extractelement <4 x i32> %13, i64 3
-  %i.hl = zext nneg i32 %16 to i64
+  %i.hl = zext nneg i32 %23 to i64
   %i.hm = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hl
   store i32 -1, ptr %i.hm, align 4, !tbaa !39
   br label %pred.store.continue788
@@ -264,7 +280,7 @@ pred.store.continue788:                           ; preds = %pred.store.if787, %
   br i1 %i.hn, label %pred.store.if789, label %pred.store.continue790
 
 pred.store.if789:                                 ; preds = %pred.store.continue788
-  %i.ho = extractelement <4 x i32> %14, i64 0
+  %i.ho = extractelement <2 x i32> %27, i64 0
   %i.hp = zext nneg i32 %i.ho to i64
   %i.hq = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hp
   store i32 -1, ptr %i.hq, align 4, !tbaa !39
@@ -275,7 +291,7 @@ pred.store.continue790:                           ; preds = %pred.store.if789, %
   br i1 %i.hr, label %pred.store.if791, label %pred.store.continue792
 
 pred.store.if791:                                 ; preds = %pred.store.continue790
-  %i.hs = extractelement <4 x i32> %14, i64 1
+  %i.hs = extractelement <2 x i32> %27, i64 1
   %i.ht = zext nneg i32 %i.hs to i64
   %i.hu = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.ht
   store i32 -1, ptr %i.hu, align 4, !tbaa !39
@@ -286,8 +302,7 @@ pred.store.continue792:                           ; preds = %pred.store.if791, %
   br i1 %i.hv, label %pred.store.if793, label %pred.store.continue794
 
 pred.store.if793:                                 ; preds = %pred.store.continue792
-  %17 = extractelement <4 x i32> %14, i64 2
-  %i.hw = zext nneg i32 %17 to i64
+  %i.hw = zext nneg i32 %28 to i64
   %i.hx = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hw
   store i32 -1, ptr %i.hx, align 4, !tbaa !39
   br label %pred.store.continue794
@@ -297,8 +312,7 @@ pred.store.continue794:                           ; preds = %pred.store.if793, %
   br i1 %i.hy, label %pred.store.if795, label %pred.store.continue796
 
 pred.store.if795:                                 ; preds = %pred.store.continue794
-  %18 = extractelement <4 x i32> %14, i64 3
-  %i.hz = zext nneg i32 %18 to i64
+  %i.hz = zext nneg i32 %29 to i64
   %i.ia = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.hz
   store i32 -1, ptr %i.ia, align 4, !tbaa !39
   br label %pred.store.continue796

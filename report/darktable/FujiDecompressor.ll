@@ -204,68 +204,73 @@ bb.ef:                                            ; preds = %bb.ef, %.preheader6
   %i.cai = shufflevector <4 x i32> %i.cah, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.caj = or disjoint <4 x i32> %i.cai, <i32 0, i32 2, i32 0, i32 0>
   %i.cak = add <4 x i32> %i.caj, <i32 0, i32 0, i32 4, i32 6>
-  %i.cal = udiv <4 x i32> %i.cak, splat (i32 3)   ; 2 uses
-  %12 = add nuw nsw i64 %i.bzy, 3                 ; 7 uses
-  %13 = icmp samesign ule i64 %12, %i.bxd
-  %14 = getelementptr inbounds nuw [2 x i8], ptr %i.bxk, i64 %12
-  %15 = add nuw nsw i64 %i.bzy, 4                 ; 7 uses
-  %16 = icmp samesign ule i64 %15, %i.bxd
-  %17 = getelementptr inbounds nuw [2 x i8], ptr %i.bxk, i64 %15
-  %18 = insertelement <2 x i32> poison, i32 %i.cag, i64 0
-  %19 = shufflevector <2 x i32> %18, <2 x i32> poison, <2 x i32> zeroinitializer
-  %20 = add <2 x i32> %19, <i32 8, i32 10>
-  %21 = udiv <2 x i32> %20, splat (i32 3)
-  %22 = shufflevector <2 x i32> %21, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
-  %23 = shufflevector <4 x i32> %i.cal, <4 x i32> %22, <4 x i32> <i32 0, i32 1, i32 3, i32 4>
-  %24 = and <4 x i32> %23, splat (i32 1073741822)
-  %25 = add nuw nsw <4 x i32> %24, <i32 1, i32 2, i32 1, i32 2> ; 4 uses
-  %26 = extractelement <4 x i32> %25, i64 0       ; 2 uses
-  %i.cam = icmp samesign ult i32 %26, %i.bxl
+  %i.cal = udiv <4 x i32> %i.cak, splat (i32 3)   ; 4 uses
+  %12 = extractelement <4 x i32> %i.cal, i64 0
+  %13 = and i32 %12, 1073741822
+  %14 = or disjoint i32 %13, 1                    ; 2 uses
+  %15 = icmp samesign ult i32 %14, %i.bxl
+  call void @llvm.assume(i1 %15)
+  %16 = zext nneg i32 %14 to i64                  ; 6 uses
+  %17 = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %16
+  %18 = load i16, ptr %17, align 2, !tbaa !94
+  call void @llvm.assume(i1 %i.bzx)
+  store i16 %18, ptr %i.bzz, align 2, !tbaa !94
+  %19 = extractelement <4 x i32> %i.cal, i64 1
+  %20 = and i32 %19, 1073741822
+  %21 = add nuw nsw i32 %20, 2                    ; 2 uses
+  %i.cam = icmp samesign ult i32 %21, %i.bxl
   call void @llvm.assume(i1 %i.cam)
-  %i.can = zext nneg i32 %26 to i64               ; 6 uses
+  %i.can = zext nneg i32 %21 to i64               ; 6 uses
   %i.cao = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %i.can
   %i.cap = load i16, ptr %i.cao, align 2, !tbaa !94
-  call void @llvm.assume(i1 %i.bzx)
-  store i16 %i.cap, ptr %i.bzz, align 2, !tbaa !94
-  %i.caq = extractelement <4 x i32> %25, i64 1    ; 2 uses
-  %i.car = icmp samesign ult i32 %i.caq, %i.bxl
-  call void @llvm.assume(i1 %i.car)
-  %i.cas = zext nneg i32 %i.caq to i64            ; 6 uses
-  %i.cat = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %i.cas
-  %i.cau = load i16, ptr %i.cat, align 2, !tbaa !94
   call void @llvm.assume(i1 %i.cab)
-  store i16 %i.cau, ptr %i.cac, align 2, !tbaa !94
-  %i.cav = extractelement <4 x i32> %25, i64 2    ; 2 uses
-  %i.caw = icmp samesign ult i32 %i.cav, %i.bxl
-  %i.cax = zext nneg i32 %i.cav to i64            ; 6 uses
-  %i.cay = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %i.cax
-  %27 = extractelement <4 x i32> %25, i64 3       ; 2 uses
-  %28 = icmp samesign ult i32 %27, %i.bxl
-  %29 = zext nneg i32 %27 to i64                  ; 6 uses
-  %30 = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %29
-  %31 = shufflevector <4 x i32> %i.cal, <4 x i32> %22, <2 x i32> <i32 2, i32 5>
-  %32 = and <2 x i32> %31, splat (i32 1073741822)
-  %33 = add nuw nsw <2 x i32> %32, splat (i32 2)  ; 2 uses
-  %34 = extractelement <2 x i32> %33, i64 0       ; 2 uses
-  %35 = icmp samesign ult i32 %34, %i.bxl
-  %36 = zext nneg i32 %34 to i64                  ; 6 uses
-  %37 = getelementptr inbounds nuw [2 x i8], ptr %i.bxt, i64 %36
-  call void @llvm.assume(i1 %35)
-  %38 = load i16, ptr %37, align 2, !tbaa !94
+  store i16 %i.cap, ptr %i.cac, align 2, !tbaa !94
+  %i.caq = extractelement <4 x i32> %i.cal, i64 2
+  %22 = and i32 %i.caq, 1073741822
+  %23 = add nuw nsw i32 %22, 2                    ; 2 uses
+  %i.car = icmp samesign ult i32 %23, %i.bxl
+  call void @llvm.assume(i1 %i.car)
+  %i.cas = zext nneg i32 %23 to i64               ; 6 uses
+  %i.cat = getelementptr inbounds nuw [2 x i8], ptr %i.bxt, i64 %i.cas
+  %i.cau = load i16, ptr %i.cat, align 2, !tbaa !94
   call void @llvm.assume(i1 %i.cae)
-  store i16 %38, ptr %i.caf, align 2, !tbaa !94
+  store i16 %i.cau, ptr %i.caf, align 2, !tbaa !94
+  %i.cav = extractelement <4 x i32> %i.cal, i64 3
+  %24 = and i32 %i.cav, 1073741822
+  %25 = or disjoint i32 %24, 1                    ; 2 uses
+  %i.caw = icmp samesign ult i32 %25, %i.bxl
   call void @llvm.assume(i1 %i.caw)
-  %39 = load i16, ptr %i.cay, align 2, !tbaa !94
-  call void @llvm.assume(i1 %13)
-  store i16 %39, ptr %14, align 2, !tbaa !94
+  %i.cax = zext nneg i32 %25 to i64               ; 6 uses
+  %i.cay = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %i.cax
+  %26 = load i16, ptr %i.cay, align 2, !tbaa !94
+  %27 = add nuw nsw i64 %i.bzy, 3                 ; 7 uses
+  %28 = icmp samesign ule i64 %27, %i.bxd
   call void @llvm.assume(i1 %28)
-  %i.caz = load i16, ptr %30, align 2, !tbaa !94
-  call void @llvm.assume(i1 %16)
-  store i16 %i.caz, ptr %17, align 2, !tbaa !94
-  %i.cba = extractelement <2 x i32> %33, i64 1    ; 2 uses
-  %i.cbb = icmp samesign ult i32 %i.cba, %i.bxl
+  %29 = getelementptr inbounds nuw [2 x i8], ptr %i.bxk, i64 %27
+  store i16 %26, ptr %29, align 2, !tbaa !94
+  %30 = add nuw nsw i64 %i.bzy, 4                 ; 7 uses
+  %31 = icmp samesign ule i64 %30, %i.bxd
+  %32 = getelementptr inbounds nuw [2 x i8], ptr %i.bxk, i64 %30
+  %33 = insertelement <2 x i32> poison, i32 %i.cag, i64 0
+  %34 = shufflevector <2 x i32> %33, <2 x i32> poison, <2 x i32> zeroinitializer
+  %35 = add <2 x i32> %34, <i32 8, i32 10>
+  %36 = udiv <2 x i32> %35, splat (i32 3)         ; 2 uses
+  %37 = extractelement <2 x i32> %36, i64 0
+  %38 = and i32 %37, 1073741822
+  %39 = add nuw nsw i32 %38, 2                    ; 2 uses
+  %40 = icmp samesign ult i32 %39, %i.bxl
+  call void @llvm.assume(i1 %40)
+  %41 = zext nneg i32 %39 to i64                  ; 6 uses
+  %42 = getelementptr inbounds nuw [2 x i8], ptr %i.bxq, i64 %41
+  %i.caz = load i16, ptr %42, align 2, !tbaa !94
+  call void @llvm.assume(i1 %31)
+  store i16 %i.caz, ptr %32, align 2, !tbaa !94
+  %i.cba = extractelement <2 x i32> %36, i64 1
+  %43 = and i32 %i.cba, 1073741822
+  %44 = add nuw nsw i32 %43, 2                    ; 2 uses
+  %i.cbb = icmp samesign ult i32 %44, %i.bxl
   call void @llvm.assume(i1 %i.cbb)
-  %i.cbc = zext nneg i32 %i.cba to i64            ; 6 uses
+  %i.cbc = zext nneg i32 %44 to i64               ; 6 uses
   %i.cbd = getelementptr inbounds nuw [2 x i8], ptr %i.bxw, i64 %i.cbc
   %i.cbe = load i16, ptr %i.cbd, align 2, !tbaa !94
   %i.cbf = add nuw nsw i64 %i.bzy, 5              ; 7 uses
@@ -273,121 +278,121 @@ bb.ef:                                            ; preds = %bb.ef, %.preheader6
   call void @llvm.assume(i1 %i.cbg)
   %i.cbh = getelementptr inbounds nuw [2 x i8], ptr %i.bxk, i64 %i.cbf
   store i16 %i.cbe, ptr %i.cbh, align 2, !tbaa !94
-  %i.cbi = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %i.can
+  %i.cbi = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %16
   %i.cbj = load i16, ptr %i.cbi, align 2, !tbaa !94
   %i.cbk = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %i.bzy
   store i16 %i.cbj, ptr %i.cbk, align 2, !tbaa !94
-  %i.cbl = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %i.cas
+  %i.cbl = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %i.can
   %i.cbm = load i16, ptr %i.cbl, align 2, !tbaa !94
   %i.cbn = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %i.caa
   store i16 %i.cbm, ptr %i.cbn, align 2, !tbaa !94
-  %i.cbo = getelementptr inbounds nuw [2 x i8], ptr %i.bxw, i64 %36
+  %i.cbo = getelementptr inbounds nuw [2 x i8], ptr %i.bxw, i64 %i.cas
   %i.cbp = load i16, ptr %i.cbo, align 2, !tbaa !94
   %i.cbq = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %i.cad
   store i16 %i.cbp, ptr %i.cbq, align 2, !tbaa !94
   %i.cbr = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %i.cax
   %i.cbs = load i16, ptr %i.cbr, align 2, !tbaa !94
-  %i.cbt = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %12
+  %i.cbt = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %27
   store i16 %i.cbs, ptr %i.cbt, align 2, !tbaa !94
-  %i.cbu = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %29
+  %i.cbu = getelementptr inbounds nuw [2 x i8], ptr %i.byc, i64 %41
   %i.cbv = load i16, ptr %i.cbu, align 2, !tbaa !94
-  %i.cbw = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %15
+  %i.cbw = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %30
   store i16 %i.cbv, ptr %i.cbw, align 2, !tbaa !94
   %i.cbx = getelementptr inbounds nuw [2 x i8], ptr %i.bxt, i64 %i.cbc
   %i.cby = load i16, ptr %i.cbx, align 2, !tbaa !94
   %i.cbz = getelementptr inbounds nuw [2 x i8], ptr %i.bxz, i64 %i.cbf
   store i16 %i.cby, ptr %i.cbz, align 2, !tbaa !94
-  %i.cca = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %i.can
+  %i.cca = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %16
   %i.ccb = load i16, ptr %i.cca, align 2, !tbaa !94
   %i.ccc = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %i.bzy
   store i16 %i.ccb, ptr %i.ccc, align 2, !tbaa !94
-  %i.ccd = getelementptr inbounds nuw [2 x i8], ptr %i.bym, i64 %i.cas
+  %i.ccd = getelementptr inbounds nuw [2 x i8], ptr %i.bym, i64 %i.can
   %i.cce = load i16, ptr %i.ccd, align 2, !tbaa !94
   %i.ccf = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %i.caa
   store i16 %i.cce, ptr %i.ccf, align 2, !tbaa !94
-  %i.ccg = getelementptr inbounds nuw [2 x i8], ptr %i.byp, i64 %36
+  %i.ccg = getelementptr inbounds nuw [2 x i8], ptr %i.byp, i64 %i.cas
   %i.cch = load i16, ptr %i.ccg, align 2, !tbaa !94
   %i.cci = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %i.cad
   store i16 %i.cch, ptr %i.cci, align 2, !tbaa !94
   %i.ccj = getelementptr inbounds nuw [2 x i8], ptr %i.bym, i64 %i.cax
   %i.cck = load i16, ptr %i.ccj, align 2, !tbaa !94
-  %i.ccl = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %12
+  %i.ccl = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %27
   store i16 %i.cck, ptr %i.ccl, align 2, !tbaa !94
-  %i.ccm = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %29
+  %i.ccm = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %41
   %i.ccn = load i16, ptr %i.ccm, align 2, !tbaa !94
-  %i.cco = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %15
+  %i.cco = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %30
   store i16 %i.ccn, ptr %i.cco, align 2, !tbaa !94
   %i.ccp = getelementptr inbounds nuw [2 x i8], ptr %i.byp, i64 %i.cbc
   %i.ccq = load i16, ptr %i.ccp, align 2, !tbaa !94
   %i.ccr = getelementptr inbounds nuw [2 x i8], ptr %i.byg, i64 %i.cbf
   store i16 %i.ccq, ptr %i.ccr, align 2, !tbaa !94
-  %i.ccs = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %i.can
+  %i.ccs = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %16
   %i.cct = load i16, ptr %i.ccs, align 2, !tbaa !94
   %i.ccu = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %i.bzy
   store i16 %i.cct, ptr %i.ccu, align 2, !tbaa !94
-  %i.ccv = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %i.cas
+  %i.ccv = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %i.can
   %i.ccw = load i16, ptr %i.ccv, align 2, !tbaa !94
   %i.ccx = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %i.caa
   store i16 %i.ccw, ptr %i.ccx, align 2, !tbaa !94
-  %i.ccy = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %36
+  %i.ccy = getelementptr inbounds nuw [2 x i8], ptr %i.byj, i64 %i.cas
   %i.ccz = load i16, ptr %i.ccy, align 2, !tbaa !94
   %i.cda = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %i.cad
   store i16 %i.ccz, ptr %i.cda, align 2, !tbaa !94
   %i.cdb = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %i.cax
   %i.cdc = load i16, ptr %i.cdb, align 2, !tbaa !94
-  %i.cdd = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %12
+  %i.cdd = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %27
   store i16 %i.cdc, ptr %i.cdd, align 2, !tbaa !94
-  %i.cde = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %29
+  %i.cde = getelementptr inbounds nuw [2 x i8], ptr %i.byv, i64 %41
   %i.cdf = load i16, ptr %i.cde, align 2, !tbaa !94
-  %i.cdg = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %15
+  %i.cdg = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %30
   store i16 %i.cdf, ptr %i.cdg, align 2, !tbaa !94
   %i.cdh = getelementptr inbounds nuw [2 x i8], ptr %i.bym, i64 %i.cbc
   %i.cdi = load i16, ptr %i.cdh, align 2, !tbaa !94
   %i.cdj = getelementptr inbounds nuw [2 x i8], ptr %i.bys, i64 %i.cbf
   store i16 %i.cdi, ptr %i.cdj, align 2, !tbaa !94
-  %i.cdk = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %i.can
+  %i.cdk = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %16
   %i.cdl = load i16, ptr %i.cdk, align 2, !tbaa !94
   %i.cdm = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %i.bzy
   store i16 %i.cdl, ptr %i.cdm, align 2, !tbaa !94
-  %i.cdn = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %i.cas
+  %i.cdn = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %i.can
   %i.cdo = load i16, ptr %i.cdn, align 2, !tbaa !94
   %i.cdp = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %i.caa
   store i16 %i.cdo, ptr %i.cdp, align 2, !tbaa !94
-  %i.cdq = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %36
+  %i.cdq = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %i.cas
   %i.cdr = load i16, ptr %i.cdq, align 2, !tbaa !94
   %i.cds = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %i.cad
   store i16 %i.cdr, ptr %i.cds, align 2, !tbaa !94
   %i.cdt = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %i.cax
   %i.cdu = load i16, ptr %i.cdt, align 2, !tbaa !94
-  %i.cdv = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %12
+  %i.cdv = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %27
   store i16 %i.cdu, ptr %i.cdv, align 2, !tbaa !94
-  %i.cdw = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %29
+  %i.cdw = getelementptr inbounds nuw [2 x i8], ptr %i.bzc, i64 %41
   %i.cdx = load i16, ptr %i.cdw, align 2, !tbaa !94
-  %i.cdy = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %15
+  %i.cdy = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %30
   store i16 %i.cdx, ptr %i.cdy, align 2, !tbaa !94
   %i.cdz = getelementptr inbounds nuw [2 x i8], ptr %i.bzi, i64 %i.cbc
   %i.cea = load i16, ptr %i.cdz, align 2, !tbaa !94
   %i.ceb = getelementptr inbounds nuw [2 x i8], ptr %i.byz, i64 %i.cbf
   store i16 %i.cea, ptr %i.ceb, align 2, !tbaa !94
-  %i.cec = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %i.can
+  %i.cec = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %16
   %i.ced = load i16, ptr %i.cec, align 2, !tbaa !94
   %i.cee = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %i.bzy
   store i16 %i.ced, ptr %i.cee, align 2, !tbaa !94
-  %i.cef = getelementptr inbounds nuw [2 x i8], ptr %i.bzi, i64 %i.cas
+  %i.cef = getelementptr inbounds nuw [2 x i8], ptr %i.bzi, i64 %i.can
   %i.ceg = load i16, ptr %i.cef, align 2, !tbaa !94
   %i.ceh = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %i.caa
   store i16 %i.ceg, ptr %i.ceh, align 2, !tbaa !94
-  %i.cei = getelementptr inbounds nuw [2 x i8], ptr %i.bzp, i64 %36
+  %i.cei = getelementptr inbounds nuw [2 x i8], ptr %i.bzp, i64 %i.cas
   %i.cej = load i16, ptr %i.cei, align 2, !tbaa !94
   %i.cek = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %i.cad
   store i16 %i.cej, ptr %i.cek, align 2, !tbaa !94
   %i.cel = getelementptr inbounds nuw [2 x i8], ptr %i.bzi, i64 %i.cax
   %i.cem = load i16, ptr %i.cel, align 2, !tbaa !94
-  %i.cen = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %12
+  %i.cen = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %27
   store i16 %i.cem, ptr %i.cen, align 2, !tbaa !94
-  %i.ceo = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %29
+  %i.ceo = getelementptr inbounds nuw [2 x i8], ptr %i.bzf, i64 %41
   %i.cep = load i16, ptr %i.ceo, align 2, !tbaa !94
-  %i.ceq = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %15
+  %i.ceq = getelementptr inbounds nuw [2 x i8], ptr %i.bzm, i64 %30
   store i16 %i.cep, ptr %i.ceq, align 2, !tbaa !94
   %i.cer = getelementptr inbounds nuw [2 x i8], ptr %i.bzp, i64 %i.cbc
   %i.ces = load i16, ptr %i.cer, align 2, !tbaa !94

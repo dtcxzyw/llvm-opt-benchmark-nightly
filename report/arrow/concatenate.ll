@@ -204,7 +204,7 @@ bb.a:
   %39 = alloca %"class.std::vector.35", align 16  ; 10 uses
   %40 = alloca %"class.arrow::Result.57", align 8 ; 13 uses
   %41 = alloca %"class.arrow::Result.102", align 8 ; 15 uses
-  %42 = alloca %"class.std::vector.35", align 8   ; 9 uses
+  %42 = alloca %"class.std::vector.35", align 16  ; 9 uses
   %43 = alloca %"class.arrow::Result.57", align 8 ; 16 uses
   %44 = alloca %"class.arrow::Result.144", align 8 ; 14 uses
   %45 = alloca %"class.std::vector.9", align 16   ; 12 uses
@@ -607,15 +607,16 @@ bb.agg:                                           ; preds = %bb.agd
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #20, !noalias !750
   call void @llvm.experimental.noalias.scope.decl(metadata !771)
   call void @llvm.experimental.noalias.scope.decl(metadata !772)
-  %i.dao = getelementptr inbounds nuw i8, ptr %41, i64 8 ; 2 uses
-  %118 = load ptr, ptr %i.dao, align 8, !tbaa !171, !noalias !773 ; 2 uses
-  store ptr %118, ptr %42, align 8, !tbaa !171, !alias.scope !774, !noalias !750
-  %119 = getelementptr inbounds nuw i8, ptr %42, i64 8 ; 2 uses
-  %i.dap = getelementptr inbounds nuw i8, ptr %41, i64 16
-  %i.daq = getelementptr inbounds nuw i8, ptr %42, i64 16
-  %120 = load <2 x ptr>, ptr %i.dap, align 8, !tbaa !220, !noalias !773
-  store <2 x ptr> %120, ptr %119, align 8, !tbaa !220, !alias.scope !774, !noalias !750
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dao, i8 0, i64 24, i1 false), !tbaa !220, !noalias !773
+  %118 = getelementptr inbounds nuw i8, ptr %41, i64 8 ; 3 uses
+  %i.dao = getelementptr inbounds nuw i8, ptr %42, i64 8
+  %119 = load <2 x ptr>, ptr %118, align 8, !tbaa !220, !noalias !773
+  %120 = load ptr, ptr %118, align 8, !tbaa !171, !noalias !773
+  store <2 x ptr> %119, ptr %42, align 16, !tbaa !220, !alias.scope !774, !noalias !750
+  %i.dap = getelementptr inbounds nuw i8, ptr %42, i64 16 ; 2 uses
+  %i.daq = getelementptr inbounds nuw i8, ptr %41, i64 24
+  %121 = load ptr, ptr %i.daq, align 8, !tbaa !221, !noalias !773
+  store ptr %121, ptr %i.dap, align 16, !tbaa !221, !alias.scope !774, !noalias !750
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %118, i8 0, i64 24, i1 false), !tbaa !220, !noalias !773
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #20, !noalias !750
   call void @llvm.experimental.noalias.scope.decl(metadata !775)
   %i.dar = load ptr, ptr %i.ckd, align 8, !tbaa !119, !noalias !775
@@ -703,7 +704,7 @@ bb.agj:                                           ; preds = %bb.ahl, %.lr.ph153.
   %.060151.i.i = phi i64 [ 0, %.lr.ph153.i.i ], [ %i.dhv, %bb.ahl ] ; 3 uses
   %.061149.i.i = phi ptr [ %i.dcd, %.lr.ph153.i.i ], [ %i.dhu, %bb.ahl ] ; 4 uses
   %i.dcj = getelementptr inbounds nuw [16 x i8], ptr %i.dci, i64 %.060151.i.i ; 5 uses
-  %i.dck = getelementptr inbounds nuw [16 x i8], ptr %118, i64 %.060151.i.i
+  %i.dck = getelementptr inbounds nuw [16 x i8], ptr %120, i64 %.060151.i.i
   %i.dcl = load ptr, ptr %i.dck, align 8, !tbaa !208, !noalias !775 ; 2 uses
   %i.dcm = getelementptr inbounds nuw i8, ptr %i.dcl, i64 9
   %i.dcn = load i8, ptr %i.dcm, align 1, !tbaa !215, !range !140, !noalias !775, !noundef !141
@@ -1106,8 +1107,8 @@ bb.aij:                                           ; preds = %_ZN5arrow6ResultISt
 
 _ZN5arrow6ResultISt10shared_ptrINS_6BufferEEED2Ev.exit96.i: ; preds = %bb.aij, %_ZN5arrow6ResultISt10shared_ptrINS_6BufferEEE7DestroyEv.exit.thread.i87.i, %_ZN5arrow6ResultISt10shared_ptrINS_6BufferEEE7DestroyEv.exit.i93.i
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #20, !noalias !750
-  %i.dky = load ptr, ptr %42, align 8, !tbaa !171, !noalias !750 ; 3 uses
-  %i.dkz = load ptr, ptr %119, align 8, !tbaa !170, !noalias !750 ; 2 uses
+  %i.dky = load ptr, ptr %42, align 16, !tbaa !171, !noalias !750 ; 3 uses
+  %i.dkz = load ptr, ptr %i.dao, align 8, !tbaa !170, !noalias !750 ; 2 uses
   %.not4.i.i.i.i409 = icmp eq ptr %i.dky, %i.dkz
   br i1 %.not4.i.i.i.i409, label %_ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exit.i.i417, label %.lr.ph.i.i.i.i410
 
@@ -1168,7 +1169,7 @@ _ZSt8_DestroyISt10shared_ptrIN5arrow6BufferEEEvPT_.exit.i.i.i.i415: ; preds = %b
   br i1 %.not.i.i.i98.i, label %_ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i416, label %.lr.ph.i.i.i.i410, !llvm.loop !10
 
 _ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i416: ; preds = %_ZSt8_DestroyISt10shared_ptrIN5arrow6BufferEEEvPT_.exit.i.i.i.i415
-  %.pr.i99.i = load ptr, ptr %42, align 8, !tbaa !171, !noalias !750
+  %.pr.i99.i = load ptr, ptr %42, align 16, !tbaa !171, !noalias !750
   br label %_ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exit.i.i417
 
 _ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exit.i.i417: ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exitthread-pre-split.i.i416, %_ZN5arrow6ResultISt10shared_ptrINS_6BufferEEED2Ev.exit96.i
@@ -1177,7 +1178,7 @@ _ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exit.i.i417: ; 
   br i1 %.not.i.i1.i.i418, label %_ZNSt6vectorISt10shared_ptrIN5arrow6BufferEESaIS3_EED2Ev.exit.i419, label %bb.aiq
 
 bb.aiq:                                           ; preds = %_ZSt8_DestroyIPSt10shared_ptrIN5arrow6BufferEES3_EvT_S5_RSaIT0_E.exit.i.i417
-  %i.dlt = load ptr, ptr %i.daq, align 8, !tbaa !221, !noalias !750
+  %i.dlt = load ptr, ptr %i.dap, align 16, !tbaa !221, !noalias !750
   %i.dlu = ptrtoint ptr %i.dlt to i64
   %i.dlv = ptrtoint ptr %i.dls to i64
   %i.dlw = sub i64 %i.dlu, %i.dlv

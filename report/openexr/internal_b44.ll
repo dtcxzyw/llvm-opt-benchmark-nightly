@@ -204,6 +204,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ce = getelementptr inbounds nuw i8, ptr %.2173340.us, i64 11
   %i.cf = getelementptr inbounds nuw i8, ptr %.2173340.us, i64 12 ; 2 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %.2173340.us, i64 13 ; 2 uses
+  %5 = insertelement <8 x i16> poison, i16 %i.ay, i64 0
   %i.ch = trunc i32 %i.bw to i16                  ; 2 uses
   store i16 %i.ch, ptr %.16..16..16..sroa_idx501, align 16, !tbaa !26
   %i.ci = load i8, ptr %i.bp, align 1, !tbaa !27
@@ -330,31 +331,48 @@ bb.g:                                             ; preds = %bb.f
   %i.gk = add nsw i32 %i.fc, %.neg106.i.us
   %i.gl = add nsw i32 %i.gk, %i.gj
   %i.gm = trunc i32 %i.gl to i16
-  %5 = insertelement <16 x i16> poison, i16 %i.ay, i64 0
-  %6 = insertelement <16 x i16> %5, i16 %i.cu, i64 1
-  %7 = insertelement <16 x i16> %6, i16 %i.eb, i64 2
-  %8 = insertelement <16 x i16> %7, i16 %i.fk, i64 3
-  %9 = insertelement <16 x i16> %8, i16 %i.bl, i64 4
-  %10 = insertelement <16 x i16> %9, i16 %i.dd, i64 5
-  %11 = insertelement <16 x i16> %10, i16 %i.el, i64 6
-  %12 = insertelement <16 x i16> %11, i16 %i.fu, i64 7
-  %13 = insertelement <16 x i16> %12, i16 %i.ch, i64 8
-  %14 = insertelement <16 x i16> %13, i16 %i.dn, i64 9
-  %15 = insertelement <16 x i16> %14, i16 %i.ew, i64 10
-  %16 = insertelement <16 x i16> %15, i16 %i.gf, i64 11
-  %17 = insertelement <16 x i16> %16, i16 %i.co, i64 12
-  %18 = insertelement <16 x i16> %17, i16 %i.du, i64 13
-  %19 = insertelement <16 x i16> %18, i16 %i.fd, i64 14
-  %20 = insertelement <16 x i16> %19, i16 %i.gm, i64 15 ; 3 uses
-  %21 = xor <16 x i16> %20, splat (i16 -1)
-  %22 = and <16 x i16> %20, splat (i16 32767)
-  %23 = insertelement <16 x i16> %20, i16 %i.au, i64 0
-  %24 = icmp slt <16 x i16> %23, zeroinitializer
-  %25 = select <16 x i1> %24, <16 x i16> %22, <16 x i16> %21 ; 3 uses
-  %26 = shufflevector <16 x i16> %25, <16 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  store <8 x i16> %26, ptr %i.a, align 16, !tbaa !26
-  %27 = shufflevector <16 x i16> %25, <16 x i16> poison, <8 x i32> <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  store <8 x i16> %27, ptr %.16..16..16..sroa_idx500, align 16, !tbaa !26
+  %6 = insertelement <8 x i16> %5, i16 %i.cu, i64 1
+  %7 = insertelement <8 x i16> %6, i16 %i.eb, i64 2
+  %8 = insertelement <8 x i16> %7, i16 %i.fk, i64 3
+  %9 = insertelement <8 x i16> %8, i16 %i.bl, i64 4
+  %10 = insertelement <8 x i16> %9, i16 %i.dd, i64 5
+  %11 = insertelement <8 x i16> %10, i16 %i.el, i64 6
+  %12 = insertelement <8 x i16> %11, i16 %i.fu, i64 7 ; 3 uses
+  %13 = xor <8 x i16> %12, splat (i16 -1)
+  %14 = and <8 x i16> %12, splat (i16 32767)
+  %15 = insertelement <8 x i16> %12, i16 %i.au, i64 0
+  %16 = icmp slt <8 x i16> %15, zeroinitializer
+  %17 = select <8 x i1> %16, <8 x i16> %14, <8 x i16> %13 ; 9 uses
+  store <8 x i16> %17, ptr %i.a, align 16, !tbaa !26
+  %18 = insertelement <8 x i16> poison, i16 %i.ch, i64 0
+  %19 = insertelement <8 x i16> %18, i16 %i.dn, i64 1
+  %20 = insertelement <8 x i16> %19, i16 %i.ew, i64 2
+  %21 = insertelement <8 x i16> %20, i16 %i.gf, i64 3
+  %22 = insertelement <8 x i16> %21, i16 %i.co, i64 4
+  %23 = insertelement <8 x i16> %22, i16 %i.du, i64 5
+  %24 = insertelement <8 x i16> %23, i16 %i.fd, i64 6
+  %25 = insertelement <8 x i16> %24, i16 %i.gm, i64 7 ; 3 uses
+  %26 = xor <8 x i16> %25, splat (i16 -1)
+  %27 = and <8 x i16> %25, splat (i16 32767)
+  %28 = icmp slt <8 x i16> %25, zeroinitializer
+  %29 = select <8 x i1> %28, <8 x i16> %27, <8 x i16> %26 ; 9 uses
+  store <8 x i16> %29, ptr %.16..16..16..sroa_idx500, align 16, !tbaa !26
+  %30 = extractelement <8 x i16> %17, i64 0
+  %31 = extractelement <8 x i16> %17, i64 1
+  %32 = extractelement <8 x i16> %17, i64 2
+  %33 = extractelement <8 x i16> %17, i64 3
+  %34 = extractelement <8 x i16> %17, i64 4
+  %35 = extractelement <8 x i16> %17, i64 5
+  %36 = extractelement <8 x i16> %17, i64 6
+  %37 = extractelement <8 x i16> %17, i64 7
+  %38 = extractelement <8 x i16> %29, i64 0
+  %39 = extractelement <8 x i16> %29, i64 1
+  %40 = extractelement <8 x i16> %29, i64 2
+  %41 = extractelement <8 x i16> %29, i64 3
+  %42 = extractelement <8 x i16> %29, i64 4
+  %43 = extractelement <8 x i16> %29, i64 5
+  %44 = extractelement <8 x i16> %29, i64 6
+  %45 = extractelement <8 x i16> %29, i64 7
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.e
@@ -368,19 +386,32 @@ bb.h:                                             ; preds = %bb.e
   %i.gs = xor i16 %i.gr, -1
   %i.gt = and i16 %i.gr, 32767
   %.not1.i.us = icmp slt i16 %i.gp, 0
-  %storemerge.i.us = select i1 %.not1.i.us, i16 %i.gt, i16 %i.gs ; 2 uses
+  %storemerge.i.us = select i1 %.not1.i.us, i16 %i.gt, i16 %i.gs ; 17 uses
   %i.gu = insertelement <8 x i16> poison, i16 %storemerge.i.us, i64 0
   %i.gv = shufflevector <8 x i16> %i.gu, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   store <8 x i16> %i.gv, ptr %i.a, align 16, !tbaa !26
   store <8 x i16> %i.gv, ptr %.16..16..16..sroa_idx499, align 16, !tbaa !26
-  %28 = insertelement <16 x i16> poison, i16 %storemerge.i.us, i64 0
-  %29 = shufflevector <16 x i16> %28, <16 x i16> poison, <16 x i32> zeroinitializer
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %.sink = phi i64 [ 3, %bb.h ], [ 14, %bb.g ]
+  %.30..30..us = phi i16 [ %storemerge.i.us, %bb.h ], [ %45, %bb.g ]
+  %.28..28.291.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %44, %bb.g ]
+  %.26..26.285.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %43, %bb.g ]
+  %.24..24.279.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %42, %bb.g ]
+  %.22..22..us = phi i16 [ %storemerge.i.us, %bb.h ], [ %41, %bb.g ]
+  %.20..20.268.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %40, %bb.g ]
+  %.18..18.262.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %39, %bb.g ]
+  %.16..16.256.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %38, %bb.g ]
+  %.14..14..us = phi i16 [ %storemerge.i.us, %bb.h ], [ %37, %bb.g ]
+  %.12..12.244.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %36, %bb.g ]
+  %.10..10.238.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %35, %bb.g ]
+  %.8..8.232.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %34, %bb.g ]
+  %.6..6..us = phi i16 [ %storemerge.i.us, %bb.h ], [ %33, %bb.g ]
+  %.4..4.220.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %32, %bb.g ]
+  %.2..2.214.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %31, %bb.g ]
+  %.0..0.209.us = phi i16 [ %storemerge.i.us, %bb.h ], [ %30, %bb.g ]
   %.3154.us = phi i64 [ %i.al, %bb.h ], [ %i.aq, %bb.g ] ; 3 uses
-  %30 = phi <16 x i16> [ %29, %bb.h ], [ %25, %bb.g ] ; 16 uses
   %i.gw = getelementptr inbounds nuw i8, ptr %.2173340.us, i64 %.sink ; 3 uses
   %i.gx = load i8, ptr %i.ac, align 8, !tbaa !23
   %.not197.us = icmp eq i8 %i.gx, 0
@@ -388,83 +419,67 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 
 bb.j:                                             ; preds = %bb.i
   %i.gy = load ptr, ptr @exrcore_logTable, align 8, !tbaa !25 ; 16 uses
-  %31 = extractelement <16 x i16> %30, i64 0
-  %i.gz = zext i16 %31 to i64
+  %i.gz = zext i16 %.0..0.209.us to i64
   %i.ha = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.gz
   %i.hb = load i16, ptr %i.ha, align 2, !tbaa !26
   store i16 %i.hb, ptr %i.a, align 16, !tbaa !26
-  %32 = extractelement <16 x i16> %30, i64 1
-  %i.hc = zext i16 %32 to i64
+  %i.hc = zext i16 %.2..2.214.us to i64
   %i.hd = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hc
   %i.he = load i16, ptr %i.hd, align 2, !tbaa !26
   store i16 %i.he, ptr %.2..2..2..sroa_idx, align 2, !tbaa !26
-  %33 = extractelement <16 x i16> %30, i64 2
-  %i.hf = zext i16 %33 to i64
+  %i.hf = zext i16 %.4..4.220.us to i64
   %i.hg = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hf
   %i.hh = load i16, ptr %i.hg, align 2, !tbaa !26
   store i16 %i.hh, ptr %.4..4..4..sroa_idx, align 4, !tbaa !26
-  %34 = extractelement <16 x i16> %30, i64 3
-  %i.hi = zext i16 %34 to i64
+  %i.hi = zext i16 %.6..6..us to i64
   %i.hj = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hi
   %i.hk = load i16, ptr %i.hj, align 2, !tbaa !26
   store i16 %i.hk, ptr %.6..6..6..sroa_idx, align 2, !tbaa !26
-  %35 = extractelement <16 x i16> %30, i64 4
-  %i.hl = zext i16 %35 to i64
+  %i.hl = zext i16 %.8..8.232.us to i64
   %i.hm = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hl
   %i.hn = load i16, ptr %i.hm, align 2, !tbaa !26
   store i16 %i.hn, ptr %.8..8..8..sroa_idx494, align 8, !tbaa !26
-  %36 = extractelement <16 x i16> %30, i64 5
-  %i.ho = zext i16 %36 to i64
+  %i.ho = zext i16 %.10..10.238.us to i64
   %i.hp = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.ho
   %i.hq = load i16, ptr %i.hp, align 2, !tbaa !26
   store i16 %i.hq, ptr %.10..10..10..sroa_idx495, align 2, !tbaa !26
-  %37 = extractelement <16 x i16> %30, i64 6
-  %i.hr = zext i16 %37 to i64
+  %i.hr = zext i16 %.12..12.244.us to i64
   %i.hs = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hr
   %i.ht = load i16, ptr %i.hs, align 2, !tbaa !26
   store i16 %i.ht, ptr %.12..12..12..sroa_idx496, align 4, !tbaa !26
-  %38 = extractelement <16 x i16> %30, i64 7
-  %i.hu = zext i16 %38 to i64
+  %i.hu = zext i16 %.14..14..us to i64
   %i.hv = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hu
   %i.hw = load i16, ptr %i.hv, align 2, !tbaa !26
   store i16 %i.hw, ptr %.14..14..14..sroa_idx497, align 2, !tbaa !26
-  %39 = extractelement <16 x i16> %30, i64 8
-  %i.hx = zext i16 %39 to i64
+  %i.hx = zext i16 %.16..16.256.us to i64
   %i.hy = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.hx
   %i.hz = load i16, ptr %i.hy, align 2, !tbaa !26
   store i16 %i.hz, ptr %.16..16..16..sroa_idx502, align 16, !tbaa !26
-  %40 = extractelement <16 x i16> %30, i64 9
-  %i.ia = zext i16 %40 to i64
+  %i.ia = zext i16 %.18..18.262.us to i64
   %i.ib = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.ia
   %i.ic = load i16, ptr %i.ib, align 2, !tbaa !26
   store i16 %i.ic, ptr %.18..18..18..sroa_idx503, align 2, !tbaa !26
-  %41 = extractelement <16 x i16> %30, i64 10
-  %i.id = zext i16 %41 to i64
+  %i.id = zext i16 %.20..20.268.us to i64
   %i.ie = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.id
   %i.if = load i16, ptr %i.ie, align 2, !tbaa !26
   store i16 %i.if, ptr %.20..20..20..sroa_idx504, align 4, !tbaa !26
-  %42 = extractelement <16 x i16> %30, i64 11
-  %i.ig = zext i16 %42 to i64
+  %i.ig = zext i16 %.22..22..us to i64
   %i.ih = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.ig
   %i.ii = load i16, ptr %i.ih, align 2, !tbaa !26
   store i16 %i.ii, ptr %.22..22..22..sroa_idx505, align 2, !tbaa !26
-  %43 = extractelement <16 x i16> %30, i64 12
-  %i.ij = zext i16 %43 to i64
+  %i.ij = zext i16 %.24..24.279.us to i64
   %i.ik = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.ij
   %i.il = load i16, ptr %i.ik, align 2, !tbaa !26
   store i16 %i.il, ptr %.24..24..24..sroa_idx507, align 8, !tbaa !26
-  %44 = extractelement <16 x i16> %30, i64 13
-  %i.im = zext i16 %44 to i64
+  %i.im = zext i16 %.26..26.285.us to i64
   %i.in = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.im
   %i.io = load i16, ptr %i.in, align 2, !tbaa !26
   store i16 %i.io, ptr %.26..26..26..sroa_idx508, align 2, !tbaa !26
-  %45 = extractelement <16 x i16> %30, i64 14
-  %i.ip = zext i16 %45 to i64
+  %i.ip = zext i16 %.28..28.291.us to i64
   %i.iq = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.ip
   %i.ir = load i16, ptr %i.iq, align 2, !tbaa !26
   store i16 %i.ir, ptr %.28..28..28..sroa_idx509, align 4, !tbaa !26
-  %46 = extractelement <16 x i16> %30, i64 15
-  %i.is = zext i16 %46 to i64
+  %i.is = zext i16 %.30..30..us to i64
   %i.it = getelementptr inbounds nuw [2 x i8], ptr %i.gy, i64 %i.is
   %i.iu = load i16, ptr %i.it, align 2, !tbaa !26
   store i16 %i.iu, ptr %.30..30..30..sroa_idx, align 2, !tbaa !26

@@ -205,7 +205,7 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !46   ; 3 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !46   ; 7 uses
   %wide.trip.count = zext nneg i32 %.val52.val to i64 ; 3 uses
   %min.iters.check = icmp ult i32 %.val52.val, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
@@ -215,20 +215,38 @@ vector.ph:                                        ; preds = %.lr.ph
   br label %vector.body
 
 vector.body:                                      ; preds = %pred.store.continue93, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %pred.store.continue93 ] ; 4 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %pred.store.continue93 ] ; 8 uses
   %i.o = trunc i64 %index to i32                  ; 8 uses
+  %1 = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
+  %2 = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 12
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
+  %8 = getelementptr inbounds nuw i8, ptr %i.p, i64 24
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %index
-  %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  %1 = load <4 x i32>, ptr %i.p, align 4, !tbaa !48 ; 5 uses
-  %2 = load <4 x i32>, ptr %i.r, align 4, !tbaa !48 ; 5 uses
-  %i.s = icmp sgt <4 x i32> %1, splat (i32 -1)    ; 4 uses
-  %i.t = icmp sgt <4 x i32> %2, splat (i32 -1)    ; 4 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 28
+  %9 = load <2 x i32>, ptr %1, align 4, !tbaa !48 ; 3 uses
+  %10 = load i32, ptr %3, align 4, !tbaa !48      ; 2 uses
+  %11 = load i32, ptr %5, align 4, !tbaa !48      ; 2 uses
+  %12 = shufflevector <2 x i32> %9, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %13 = insertelement <4 x i32> %12, i32 %10, i64 2
+  %14 = insertelement <4 x i32> %13, i32 %11, i64 3
+  %15 = load <2 x i32>, ptr %7, align 4, !tbaa !48 ; 3 uses
+  %16 = load i32, ptr %8, align 4, !tbaa !48      ; 2 uses
+  %17 = load i32, ptr %i.r, align 4, !tbaa !48    ; 2 uses
+  %18 = shufflevector <2 x i32> %15, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %19 = insertelement <4 x i32> %18, i32 %16, i64 2
+  %20 = insertelement <4 x i32> %19, i32 %17, i64 3
+  %i.s = icmp sgt <4 x i32> %14, splat (i32 -1)   ; 4 uses
+  %i.t = icmp sgt <4 x i32> %20, splat (i32 -1)   ; 4 uses
   %i.u = extractelement <4 x i1> %i.s, i64 0
   br i1 %i.u, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
-  %i.v = extractelement <4 x i32> %1, i64 0
+  %i.v = extractelement <2 x i32> %9, i64 0
   %i.w = zext nneg i32 %i.v to i64
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.w
   store i32 %i.o, ptr %i.x, align 4, !tbaa !48
@@ -239,7 +257,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.y, label %pred.store.if80, label %pred.store.continue81
 
 pred.store.if80:                                  ; preds = %pred.store.continue
-  %i.z = extractelement <4 x i32> %1, i64 1
+  %i.z = extractelement <2 x i32> %9, i64 1
   %i.aa = zext nneg i32 %i.z to i64
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.aa
   %i.ac = or disjoint i32 %i.o, 1
@@ -251,8 +269,7 @@ pred.store.continue81:                            ; preds = %pred.store.if80, %p
   br i1 %i.ad, label %pred.store.if82, label %pred.store.continue83
 
 pred.store.if82:                                  ; preds = %pred.store.continue81
-  %3 = extractelement <4 x i32> %1, i64 2
-  %i.ae = zext nneg i32 %3 to i64
+  %i.ae = zext nneg i32 %10 to i64
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.ae
   %i.ag = or disjoint i32 %i.o, 2
   store i32 %i.ag, ptr %i.af, align 4, !tbaa !48
@@ -263,8 +280,7 @@ pred.store.continue83:                            ; preds = %pred.store.if82, %p
   br i1 %i.ah, label %pred.store.if84, label %pred.store.continue85
 
 pred.store.if84:                                  ; preds = %pred.store.continue83
-  %4 = extractelement <4 x i32> %1, i64 3
-  %i.ai = zext nneg i32 %4 to i64
+  %i.ai = zext nneg i32 %11 to i64
   %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.ai
   %i.ak = or disjoint i32 %i.o, 3
   store i32 %i.ak, ptr %i.aj, align 4, !tbaa !48
@@ -275,7 +291,7 @@ pred.store.continue85:                            ; preds = %pred.store.if84, %p
   br i1 %i.al, label %pred.store.if86, label %pred.store.continue87
 
 pred.store.if86:                                  ; preds = %pred.store.continue85
-  %i.am = extractelement <4 x i32> %2, i64 0
+  %i.am = extractelement <2 x i32> %15, i64 0
   %i.an = zext nneg i32 %i.am to i64
   %i.ao = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.an
   %i.ap = or disjoint i32 %i.o, 4
@@ -287,7 +303,7 @@ pred.store.continue87:                            ; preds = %pred.store.if86, %p
   br i1 %i.aq, label %pred.store.if88, label %pred.store.continue89
 
 pred.store.if88:                                  ; preds = %pred.store.continue87
-  %i.ar = extractelement <4 x i32> %2, i64 1
+  %i.ar = extractelement <2 x i32> %15, i64 1
   %i.as = zext nneg i32 %i.ar to i64
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.as
   %i.au = or disjoint i32 %i.o, 5
@@ -299,8 +315,7 @@ pred.store.continue89:                            ; preds = %pred.store.if88, %p
   br i1 %i.av, label %pred.store.if90, label %pred.store.continue91
 
 pred.store.if90:                                  ; preds = %pred.store.continue89
-  %5 = extractelement <4 x i32> %2, i64 2
-  %i.aw = zext nneg i32 %5 to i64
+  %i.aw = zext nneg i32 %16 to i64
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.aw
   %i.ay = or disjoint i32 %i.o, 6
   store i32 %i.ay, ptr %i.ax, align 4, !tbaa !48
@@ -311,8 +326,7 @@ pred.store.continue91:                            ; preds = %pred.store.if90, %p
   br i1 %i.az, label %pred.store.if92, label %pred.store.continue93
 
 pred.store.if92:                                  ; preds = %pred.store.continue91
-  %6 = extractelement <4 x i32> %2, i64 3
-  %i.ba = zext nneg i32 %6 to i64
+  %i.ba = zext nneg i32 %17 to i64
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %i.g, i64 %i.ba
   %i.bc = or disjoint i32 %i.o, 7
   store i32 %i.bc, ptr %i.bb, align 4, !tbaa !48
@@ -693,7 +707,7 @@ Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
 
 .lr.ph:                                           ; preds = %Abc_Clock.exit
   %i.u = getelementptr inbounds nuw i8, ptr %i.l, i64 32
-  %i.v = load ptr, ptr %i.u, align 8, !tbaa !46   ; 3 uses
+  %i.v = load ptr, ptr %i.u, align 8, !tbaa !46   ; 7 uses
   %wide.trip.count = zext nneg i32 %.val69.val to i64 ; 3 uses
   %min.iters.check = icmp ult i32 %.val69.val, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
@@ -703,20 +717,38 @@ vector.ph:                                        ; preds = %.lr.ph
   br label %vector.body
 
 vector.body:                                      ; preds = %pred.store.continue118, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %pred.store.continue118 ] ; 4 uses
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %pred.store.continue118 ] ; 8 uses
   %i.w = trunc i64 %index to i32                  ; 8 uses
+  %3 = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 12
+  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
+  %10 = getelementptr inbounds nuw i8, ptr %i.x, i64 24
   %i.y = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %index
-  %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 16
-  %3 = load <4 x i32>, ptr %i.x, align 4, !tbaa !48 ; 5 uses
-  %4 = load <4 x i32>, ptr %i.z, align 4, !tbaa !48 ; 5 uses
-  %i.aa = icmp sgt <4 x i32> %3, splat (i32 -1)   ; 4 uses
-  %i.ab = icmp sgt <4 x i32> %4, splat (i32 -1)   ; 4 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 28
+  %11 = load <2 x i32>, ptr %3, align 4, !tbaa !48 ; 3 uses
+  %12 = load i32, ptr %5, align 4, !tbaa !48      ; 2 uses
+  %13 = load i32, ptr %7, align 4, !tbaa !48      ; 2 uses
+  %14 = shufflevector <2 x i32> %11, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %15 = insertelement <4 x i32> %14, i32 %12, i64 2
+  %16 = insertelement <4 x i32> %15, i32 %13, i64 3
+  %17 = load <2 x i32>, ptr %9, align 4, !tbaa !48 ; 3 uses
+  %18 = load i32, ptr %10, align 4, !tbaa !48     ; 2 uses
+  %19 = load i32, ptr %i.z, align 4, !tbaa !48    ; 2 uses
+  %20 = shufflevector <2 x i32> %17, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %21 = insertelement <4 x i32> %20, i32 %18, i64 2
+  %22 = insertelement <4 x i32> %21, i32 %19, i64 3
+  %i.aa = icmp sgt <4 x i32> %16, splat (i32 -1)  ; 4 uses
+  %i.ab = icmp sgt <4 x i32> %22, splat (i32 -1)  ; 4 uses
   %i.ac = extractelement <4 x i1> %i.aa, i64 0
   br i1 %i.ac, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
-  %i.ad = extractelement <4 x i32> %3, i64 0
+  %i.ad = extractelement <2 x i32> %11, i64 0
   %i.ae = zext nneg i32 %i.ad to i64
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.ae
   store i32 %i.w, ptr %i.af, align 4, !tbaa !48
@@ -727,7 +759,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.ag, label %pred.store.if105, label %pred.store.continue106
 
 pred.store.if105:                                 ; preds = %pred.store.continue
-  %i.ah = extractelement <4 x i32> %3, i64 1
+  %i.ah = extractelement <2 x i32> %11, i64 1
   %i.ai = zext nneg i32 %i.ah to i64
   %i.aj = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.ai
   %i.ak = or disjoint i32 %i.w, 1
@@ -739,8 +771,7 @@ pred.store.continue106:                           ; preds = %pred.store.if105, %
   br i1 %i.al, label %pred.store.if107, label %pred.store.continue108
 
 pred.store.if107:                                 ; preds = %pred.store.continue106
-  %5 = extractelement <4 x i32> %3, i64 2
-  %i.am = zext nneg i32 %5 to i64
+  %i.am = zext nneg i32 %12 to i64
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.am
   %i.ao = or disjoint i32 %i.w, 2
   store i32 %i.ao, ptr %i.an, align 4, !tbaa !48
@@ -751,8 +782,7 @@ pred.store.continue108:                           ; preds = %pred.store.if107, %
   br i1 %i.ap, label %pred.store.if109, label %pred.store.continue110
 
 pred.store.if109:                                 ; preds = %pred.store.continue108
-  %6 = extractelement <4 x i32> %3, i64 3
-  %i.aq = zext nneg i32 %6 to i64
+  %i.aq = zext nneg i32 %13 to i64
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.aq
   %i.as = or disjoint i32 %i.w, 3
   store i32 %i.as, ptr %i.ar, align 4, !tbaa !48
@@ -763,7 +793,7 @@ pred.store.continue110:                           ; preds = %pred.store.if109, %
   br i1 %i.at, label %pred.store.if111, label %pred.store.continue112
 
 pred.store.if111:                                 ; preds = %pred.store.continue110
-  %i.au = extractelement <4 x i32> %4, i64 0
+  %i.au = extractelement <2 x i32> %17, i64 0
   %i.av = zext nneg i32 %i.au to i64
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.av
   %i.ax = or disjoint i32 %i.w, 4
@@ -775,7 +805,7 @@ pred.store.continue112:                           ; preds = %pred.store.if111, %
   br i1 %i.ay, label %pred.store.if113, label %pred.store.continue114
 
 pred.store.if113:                                 ; preds = %pred.store.continue112
-  %i.az = extractelement <4 x i32> %4, i64 1
+  %i.az = extractelement <2 x i32> %17, i64 1
   %i.ba = zext nneg i32 %i.az to i64
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.ba
   %i.bc = or disjoint i32 %i.w, 5
@@ -787,8 +817,7 @@ pred.store.continue114:                           ; preds = %pred.store.if113, %
   br i1 %i.bd, label %pred.store.if115, label %pred.store.continue116
 
 pred.store.if115:                                 ; preds = %pred.store.continue114
-  %7 = extractelement <4 x i32> %4, i64 2
-  %i.be = zext nneg i32 %7 to i64
+  %i.be = zext nneg i32 %18 to i64
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.be
   %i.bg = or disjoint i32 %i.w, 6
   store i32 %i.bg, ptr %i.bf, align 4, !tbaa !48
@@ -799,8 +828,7 @@ pred.store.continue116:                           ; preds = %pred.store.if115, %
   br i1 %i.bh, label %pred.store.if117, label %pred.store.continue118
 
 pred.store.if117:                                 ; preds = %pred.store.continue116
-  %8 = extractelement <4 x i32> %4, i64 3
-  %i.bi = zext nneg i32 %8 to i64
+  %i.bi = zext nneg i32 %19 to i64
   %i.bj = getelementptr inbounds nuw [4 x i8], ptr %calloc, i64 %i.bi
   %i.bk = or disjoint i32 %i.w, 7
   store i32 %i.bk, ptr %i.bj, align 4, !tbaa !48

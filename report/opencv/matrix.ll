@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %5 = alloca %"class.std::allocator", align 1    ; 3 uses
   %6 = alloca %"struct.cv::MatShape", align 4     ; 8 uses
-  %7 = alloca %"class.cv::Mat", align 16          ; 18 uses
+  %7 = alloca %"class.cv::Mat", align 16          ; 19 uses
   %8 = alloca %"class.cv::Mat", align 8           ; 7 uses
   %9 = alloca %"class.cv::_OutputArray", align 8  ; 7 uses
   %i.a = trunc i64 %1 to i32                      ; 2 uses
@@ -608,10 +608,13 @@ bb.ac:                                            ; preds = %.loopexit.loopexit.
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.fs, ptr noundef nonnull readonly align 16 dereferenceable(80) %i.fr, i64 80, i1 false), !tbaa.struct !83
   %i.ft = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.fv = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %10 = load <4 x ptr>, ptr %i.ft, align 8, !tbaa !62
+  %10 = load <2 x ptr>, ptr %i.ft, align 8, !tbaa !62
   %11 = load ptr, ptr %i.ft, align 8, !tbaa !75
-  store <4 x ptr> %10, ptr %i.fu, align 8, !tbaa !62
+  store <2 x ptr> %10, ptr %i.fu, align 8, !tbaa !62
+  %i.fv = getelementptr inbounds nuw i8, ptr %7, i64 40
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
+  %13 = load <2 x ptr>, ptr %i.fv, align 8, !tbaa !62
+  store <2 x ptr> %13, ptr %12, align 8, !tbaa !62
   %i.fw = getelementptr inbounds nuw i8, ptr %7, i64 56
   %i.fx = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.fy = load <2 x ptr>, ptr %i.fw, align 8, !tbaa !80
@@ -641,7 +644,7 @@ bb.ag:                                            ; preds = %bb.ac, %bb.af, %bb.
   %i.gc = load i64, ptr %i.fs, align 8, !tbaa !22
   %i.gd = mul i64 %i.gc, %i.v
   %i.ge = getelementptr inbounds nuw i8, ptr %11, i64 %i.gd
-  store ptr %i.ge, ptr %i.fv, align 8, !tbaa !78
+  store ptr %i.ge, ptr %12, align 8, !tbaa !78
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %7) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #24

@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 10042
 inline.NumDeleted: 332
 loop-unroll.NumCompletelyUnrolled: 1215
-loop-unroll.NumRuntimeUnrolled: 403
-loop-unroll.NumUnrolled: 1633
+loop-unroll.NumRuntimeUnrolled: 405
+loop-unroll.NumUnrolled: 1635
 begin_hunk_0_@helper_sve_smulh_zpzz_h:bb.a
   %i.aw = load i16, ptr %i.av, align 2
   %i.ax = getelementptr inbounds i8, ptr %2, i64 %i.as
@@ -205,35 +205,85 @@ bb.a:
   %i.b = and i32 %i.a, 3                          ; 2 uses
   %i.c = and i32 %4, 255
   %i.d = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.d, i32 %i.c, i32 %i.b
-  %.v.i = add nuw nsw i32 %.v.v.i, 1
-  %i.e = zext nneg i32 %.v.i to i64
+  %.v.v.i = select i1 %i.d, i32 %i.c, i32 %i.b    ; 2 uses
+  %.v.i = add nuw nsw i32 %.v.v.i, 1              ; 2 uses
+  %i.e = zext nneg i32 %.v.i to i64               ; 2 uses
+  %xtraiter = and i64 %i.e, 1
+  %5 = icmp eq i32 %.v.v.i, 0
+  br i1 %5, label %.epil.preheader, label %.new
+
+.new:                                             ; preds = %bb.a
+  %unroll_iter = and i64 %i.e, 510
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.a, %bb.d
-  %.017.a = phi i64 [ 0, %bb.a ], [ %i.o, %bb.d ] ; 5 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 %.017.a
+bb.b:                                             ; preds = %bb.d, %.new
+  %.017 = phi i64 [ 0, %.new ], [ %18, %bb.d ]    ; 6 uses
+  %.017.a = phi i64 [ 0, %.new ], [ %i.o, %bb.d ]
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 %.017
   %i.g = load i8, ptr %i.f, align 1
   %i.h = and i8 %i.g, 1
   %.not = icmp eq i8 %i.h, 0
-  br i1 %.not, label %bb.d, label %bb.c
+  br i1 %.not, label %13, label %6
 
-bb.c:                                             ; preds = %bb.b
-  %i.i = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017.a
+6:                                                ; preds = %bb.b
+  %7 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017
+  %8 = load i64, ptr %7, align 8
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017
+  %10 = load i64, ptr %9, align 8
+  %11 = tail call noundef i64 @llvm.smulh.i64(i64 %10, i64 %8)
+  %12 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017
+  store i64 %11, ptr %12, align 8
+  br label %13
+
+13:                                               ; preds = %bb.b, %6
+  %14 = or disjoint i64 %.017, 1                  ; 4 uses
+  %15 = getelementptr inbounds nuw i8, ptr %3, i64 %14
+  %16 = load i8, ptr %15, align 1
+  %17 = and i8 %16, 1
+  %.not.1 = icmp eq i8 %17, 0
+  br i1 %.not.1, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %13
+  %i.i = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %14
   %i.j = load i64, ptr %i.i, align 8
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017.a
+  %i.k = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %14
   %i.l = load i64, ptr %i.k, align 8
   %i.m = tail call noundef i64 @llvm.smulh.i64(i64 %i.l, i64 %i.j)
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017.a
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %14
   store i64 %i.m, ptr %i.n, align 8
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.b, %bb.c
-  %i.o = add nuw nsw i64 %.017.a, 1               ; 2 uses
-  %exitcond.not = icmp eq i64 %i.o, %i.e
-  br i1 %exitcond.not, label %bb.e, label %bb.b, !llvm.loop !161
+bb.d:                                             ; preds = %bb.c, %13
+  %18 = add nuw nsw i64 %.017, 2                  ; 2 uses
+  %i.o = add i64 %.017.a, 2                       ; 2 uses
+  %exitcond.not = icmp eq i64 %i.o, %unroll_iter
+  br i1 %exitcond.not, label %.unr-lcssa, label %bb.b, !llvm.loop !161
 
-bb.e:                                             ; preds = %bb.d
+.unr-lcssa:                                       ; preds = %bb.d
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %bb.e, label %.epil.preheader
+
+.epil.preheader:                                  ; preds = %.unr-lcssa, %bb.a
+  %.017.epil.init = phi i64 [ 0, %bb.a ], [ %18, %.unr-lcssa ] ; 4 uses
+  %lcmp.mod18 = trunc i32 %.v.i to i1
+  tail call void @llvm.assume(i1 %lcmp.mod18)
+  %19 = getelementptr inbounds nuw i8, ptr %3, i64 %.017.epil.init
+  %20 = load i8, ptr %19, align 1
+  %21 = and i8 %20, 1
+  %.not.epil = icmp eq i8 %21, 0
+  br i1 %.not.epil, label %bb.e, label %22
+
+22:                                               ; preds = %.epil.preheader
+  %23 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017.epil.init
+  %24 = load i64, ptr %23, align 8
+  %25 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017.epil.init
+  %26 = load i64, ptr %25, align 8
+  %27 = tail call noundef i64 @llvm.smulh.i64(i64 %26, i64 %24)
+  %28 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017.epil.init
+  store i64 %27, ptr %28, align 8
+  br label %bb.e
+
+bb.e:                                             ; preds = %.epil.preheader, %22, %.unr-lcssa
   ret void
 }
 
@@ -599,35 +649,85 @@ bb.a:
   %i.b = and i32 %i.a, 3                          ; 2 uses
   %i.c = and i32 %4, 255
   %i.d = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.d, i32 %i.c, i32 %i.b
-  %.v.i = add nuw nsw i32 %.v.v.i, 1
-  %i.e = zext nneg i32 %.v.i to i64
+  %.v.v.i = select i1 %i.d, i32 %i.c, i32 %i.b    ; 2 uses
+  %.v.i = add nuw nsw i32 %.v.v.i, 1              ; 2 uses
+  %i.e = zext nneg i32 %.v.i to i64               ; 2 uses
+  %xtraiter = and i64 %i.e, 1
+  %5 = icmp eq i32 %.v.v.i, 0
+  br i1 %5, label %.epil.preheader, label %.new
+
+.new:                                             ; preds = %bb.a
+  %unroll_iter = and i64 %i.e, 510
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.a, %bb.d
-  %.017.a = phi i64 [ 0, %bb.a ], [ %i.o, %bb.d ] ; 5 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 %.017.a
+bb.b:                                             ; preds = %bb.d, %.new
+  %.017 = phi i64 [ 0, %.new ], [ %18, %bb.d ]    ; 6 uses
+  %.017.a = phi i64 [ 0, %.new ], [ %i.o, %bb.d ]
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 %.017
   %i.g = load i8, ptr %i.f, align 1
   %i.h = and i8 %i.g, 1
   %.not = icmp eq i8 %i.h, 0
-  br i1 %.not, label %bb.d, label %bb.c
+  br i1 %.not, label %13, label %6
 
-bb.c:                                             ; preds = %bb.b
-  %i.i = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017.a
+6:                                                ; preds = %bb.b
+  %7 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017
+  %8 = load i64, ptr %7, align 8
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017
+  %10 = load i64, ptr %9, align 8
+  %11 = tail call range(i64 0, -1) i64 @llvm.umulh.i64(i64 %10, i64 %8)
+  %12 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017
+  store i64 %11, ptr %12, align 8
+  br label %13
+
+13:                                               ; preds = %bb.b, %6
+  %14 = or disjoint i64 %.017, 1                  ; 4 uses
+  %15 = getelementptr inbounds nuw i8, ptr %3, i64 %14
+  %16 = load i8, ptr %15, align 1
+  %17 = and i8 %16, 1
+  %.not.1 = icmp eq i8 %17, 0
+  br i1 %.not.1, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %13
+  %i.i = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %14
   %i.j = load i64, ptr %i.i, align 8
-  %i.k = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017.a
+  %i.k = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %14
   %i.l = load i64, ptr %i.k, align 8
   %i.m = tail call range(i64 0, -1) i64 @llvm.umulh.i64(i64 %i.l, i64 %i.j)
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017.a
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %14
   store i64 %i.m, ptr %i.n, align 8
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.b, %bb.c
-  %i.o = add nuw nsw i64 %.017.a, 1               ; 2 uses
-  %exitcond.not = icmp eq i64 %i.o, %i.e
-  br i1 %exitcond.not, label %bb.e, label %bb.b, !llvm.loop !166
+bb.d:                                             ; preds = %bb.c, %13
+  %18 = add nuw nsw i64 %.017, 2                  ; 2 uses
+  %i.o = add i64 %.017.a, 2                       ; 2 uses
+  %exitcond.not = icmp eq i64 %i.o, %unroll_iter
+  br i1 %exitcond.not, label %.unr-lcssa, label %bb.b, !llvm.loop !166
 
-bb.e:                                             ; preds = %bb.d
+.unr-lcssa:                                       ; preds = %bb.d
+  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
+  br i1 %lcmp.mod.not, label %bb.e, label %.epil.preheader
+
+.epil.preheader:                                  ; preds = %.unr-lcssa, %bb.a
+  %.017.epil.init = phi i64 [ 0, %bb.a ], [ %18, %.unr-lcssa ] ; 4 uses
+  %lcmp.mod18 = trunc i32 %.v.i to i1
+  tail call void @llvm.assume(i1 %lcmp.mod18)
+  %19 = getelementptr inbounds nuw i8, ptr %3, i64 %.017.epil.init
+  %20 = load i8, ptr %19, align 1
+  %21 = and i8 %20, 1
+  %.not.epil = icmp eq i8 %21, 0
+  br i1 %.not.epil, label %bb.e, label %22
+
+22:                                               ; preds = %.epil.preheader
+  %23 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %.017.epil.init
+  %24 = load i64, ptr %23, align 8
+  %25 = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %.017.epil.init
+  %26 = load i64, ptr %25, align 8
+  %27 = tail call range(i64 0, -1) i64 @llvm.umulh.i64(i64 %26, i64 %24)
+  %28 = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.017.epil.init
+  store i64 %27, ptr %28, align 8
+  br label %bb.e
+
+bb.e:                                             ; preds = %.epil.preheader, %22, %.unr-lcssa
   ret void
 }
 

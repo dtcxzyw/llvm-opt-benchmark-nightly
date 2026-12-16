@@ -205,7 +205,7 @@ Vec_PtrFree.exit347:                              ; preds = %Vec_PtrFree.exit345
   %.val20.i = load i32, ptr %i.jm, align 4, !tbaa !56 ; 7 uses
   %i.jn = icmp eq i32 %.val20.i, 0
   %.phi.trans.insert = getelementptr i8, ptr %.0218, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !58 ; 8 uses
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !58 ; 12 uses
   br i1 %i.jn, label %Vec_IntInvert.exit, label %bb.t
 
 bb.t:                                             ; preds = %Vec_PtrFree.exit347
@@ -290,20 +290,38 @@ vector.ph592:                                     ; preds = %.lr.ph.i348
   br label %vector.body594
 
 vector.body594:                                   ; preds = %pred.store.continue609, %vector.ph592
-  %index595 = phi i64 [ 0, %vector.ph592 ], [ %index.next610, %pred.store.continue609 ] ; 4 uses
+  %index595 = phi i64 [ 0, %vector.ph592 ], [ %index.next610, %pred.store.continue609 ] ; 8 uses
   %i.kh = trunc i64 %index595 to i32              ; 8 uses
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
+  %8 = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %10 = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 12
+  %12 = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 16
   %i.ki = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
+  %14 = getelementptr inbounds nuw i8, ptr %i.ki, i64 24
   %i.kj = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %index595
-  %i.kk = getelementptr inbounds nuw i8, ptr %i.kj, i64 16
-  %7 = load <4 x i32>, ptr %i.ki, align 4, !tbaa !48 ; 5 uses
-  %8 = load <4 x i32>, ptr %i.kk, align 4, !tbaa !48 ; 5 uses
-  %i.kl = icmp ne <4 x i32> %7, splat (i32 -1)    ; 4 uses
-  %i.km = icmp ne <4 x i32> %8, splat (i32 -1)    ; 4 uses
+  %i.kk = getelementptr inbounds nuw i8, ptr %i.kj, i64 28
+  %15 = load <2 x i32>, ptr %7, align 4, !tbaa !48 ; 3 uses
+  %16 = load i32, ptr %9, align 4, !tbaa !48      ; 2 uses
+  %17 = load i32, ptr %11, align 4, !tbaa !48     ; 2 uses
+  %18 = shufflevector <2 x i32> %15, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %19 = insertelement <4 x i32> %18, i32 %16, i64 2
+  %20 = insertelement <4 x i32> %19, i32 %17, i64 3
+  %21 = load <2 x i32>, ptr %13, align 4, !tbaa !48 ; 3 uses
+  %22 = load i32, ptr %14, align 4, !tbaa !48     ; 2 uses
+  %23 = load i32, ptr %i.kk, align 4, !tbaa !48   ; 2 uses
+  %24 = shufflevector <2 x i32> %21, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %25 = insertelement <4 x i32> %24, i32 %22, i64 2
+  %26 = insertelement <4 x i32> %25, i32 %23, i64 3
+  %i.kl = icmp ne <4 x i32> %20, splat (i32 -1)   ; 4 uses
+  %i.km = icmp ne <4 x i32> %26, splat (i32 -1)   ; 4 uses
   %i.kn = extractelement <4 x i1> %i.kl, i64 0
   br i1 %i.kn, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body594
-  %i.ko = extractelement <4 x i32> %7, i64 0
+  %i.ko = extractelement <2 x i32> %15, i64 0
   %i.kp = sext i32 %i.ko to i64
   %i.kq = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.kp
   store i32 %i.kh, ptr %i.kq, align 4, !tbaa !48
@@ -314,7 +332,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.kr, label %pred.store.if596, label %pred.store.continue597
 
 pred.store.if596:                                 ; preds = %pred.store.continue
-  %i.ks = extractelement <4 x i32> %7, i64 1
+  %i.ks = extractelement <2 x i32> %15, i64 1
   %i.kt = sext i32 %i.ks to i64
   %i.ku = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.kt
   %i.kv = or disjoint i32 %i.kh, 1
@@ -326,8 +344,7 @@ pred.store.continue597:                           ; preds = %pred.store.if596, %
   br i1 %i.kw, label %pred.store.if598, label %pred.store.continue599
 
 pred.store.if598:                                 ; preds = %pred.store.continue597
-  %9 = extractelement <4 x i32> %7, i64 2
-  %i.kx = sext i32 %9 to i64
+  %i.kx = sext i32 %16 to i64
   %i.ky = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.kx
   %i.kz = or disjoint i32 %i.kh, 2
   store i32 %i.kz, ptr %i.ky, align 4, !tbaa !48
@@ -338,8 +355,7 @@ pred.store.continue599:                           ; preds = %pred.store.if598, %
   br i1 %i.la, label %pred.store.if600, label %pred.store.continue601
 
 pred.store.if600:                                 ; preds = %pred.store.continue599
-  %10 = extractelement <4 x i32> %7, i64 3
-  %i.lb = sext i32 %10 to i64
+  %i.lb = sext i32 %17 to i64
   %i.lc = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.lb
   %i.ld = or disjoint i32 %i.kh, 3
   store i32 %i.ld, ptr %i.lc, align 4, !tbaa !48
@@ -350,7 +366,7 @@ pred.store.continue601:                           ; preds = %pred.store.if600, %
   br i1 %i.le, label %pred.store.if602, label %pred.store.continue603
 
 pred.store.if602:                                 ; preds = %pred.store.continue601
-  %i.lf = extractelement <4 x i32> %8, i64 0
+  %i.lf = extractelement <2 x i32> %21, i64 0
   %i.lg = sext i32 %i.lf to i64
   %i.lh = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.lg
   %i.li = or disjoint i32 %i.kh, 4
@@ -362,7 +378,7 @@ pred.store.continue603:                           ; preds = %pred.store.if602, %
   br i1 %i.lj, label %pred.store.if604, label %pred.store.continue605
 
 pred.store.if604:                                 ; preds = %pred.store.continue603
-  %i.lk = extractelement <4 x i32> %8, i64 1
+  %i.lk = extractelement <2 x i32> %21, i64 1
   %i.ll = sext i32 %i.lk to i64
   %i.lm = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.ll
   %i.ln = or disjoint i32 %i.kh, 5
@@ -374,8 +390,7 @@ pred.store.continue605:                           ; preds = %pred.store.if604, %
   br i1 %i.lo, label %pred.store.if606, label %pred.store.continue607
 
 pred.store.if606:                                 ; preds = %pred.store.continue605
-  %11 = extractelement <4 x i32> %8, i64 2
-  %i.lp = sext i32 %11 to i64
+  %i.lp = sext i32 %22 to i64
   %i.lq = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.lp
   %i.lr = or disjoint i32 %i.kh, 6
   store i32 %i.lr, ptr %i.lq, align 4, !tbaa !48
@@ -386,8 +401,7 @@ pred.store.continue607:                           ; preds = %pred.store.if606, %
   br i1 %i.ls, label %pred.store.if608, label %pred.store.continue609
 
 pred.store.if608:                                 ; preds = %pred.store.continue607
-  %12 = extractelement <4 x i32> %8, i64 3
-  %i.lt = sext i32 %12 to i64
+  %i.lt = sext i32 %23 to i64
   %i.lu = getelementptr inbounds [4 x i8], ptr %.val18.i, i64 %i.lt
   %i.lv = or disjoint i32 %i.kh, 7
   store i32 %i.lv, ptr %i.lu, align 4, !tbaa !48
