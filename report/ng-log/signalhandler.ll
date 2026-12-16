@@ -204,7 +204,7 @@ _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i21.loopexit.i: 
 
 _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.i.i: ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i21.loopexit.i, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.loopexit.i.i
   %.sroa.5.0.idx.i.i = phi i64 [ %i.eu, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.loopexit.i.i ], [ %i.fk, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit.i21.loopexit.i ] ; 8 uses
-  %exitcond277.not.i.i = icmp sgt i64 %.sroa.5.0.idx.i.i, 255
+  %exitcond277.not.i.i = icmp ugt i64 %.sroa.5.0.idx.i.i, 255
   br i1 %exitcond277.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i, label %bb.bp
 
 bb.bp:                                            ; preds = %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.i.i

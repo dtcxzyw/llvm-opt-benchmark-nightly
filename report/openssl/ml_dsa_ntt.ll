@@ -168,7 +168,7 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge4
 .lr.ph47:                                         ; preds = %bb.b
   %reass.add = and i32 %.03750, 510
   %i.b = shl nsw i32 %.03849, 1                   ; 2 uses
-  %1 = zext i32 %i.b to i64                       ; 2 uses
+  %1 = sext i32 %i.b to i64
   %i.c = sext i32 %.03849 to i64                  ; 2 uses
   %i.d = zext nneg i32 %reass.add to i64
   %wide.trip.count66 = zext nneg i32 %i.a to i64
@@ -178,8 +178,8 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge4
 
 .lr.ph:                                           ; preds = %._crit_edge, %.lr.ph47
   %indvars.iv59 = phi i64 [ 0, %.lr.ph47 ], [ %indvars.iv.next60, %._crit_edge ] ; 2 uses
-  %indvars.iv57 = phi i64 [ %i.c, %.lr.ph47 ], [ %indvars.iv.next58, %._crit_edge ] ; 2 uses
-  %indvars.iv = phi i64 [ 0, %.lr.ph47 ], [ %indvars.iv.next, %._crit_edge ] ; 2 uses
+  %indvars.iv57 = phi i64 [ 0, %.lr.ph47 ], [ %indvars.iv.next, %._crit_edge ] ; 3 uses
+  %2 = add nsw i64 %indvars.iv57, %i.c
   %i.f = xor i64 %indvars.iv59, -1
   %i.g = getelementptr [4 x i8], ptr %i.e, i64 %i.f
   %i.h = load i32, ptr %i.g, align 4, !tbaa !8
@@ -188,8 +188,8 @@ bb.b:                                             ; preds = %bb.a, %._crit_edge4
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.c
-  %indvars.iv52 = phi i64 [ %indvars.iv, %.lr.ph ], [ %indvars.iv.next53, %bb.c ] ; 3 uses
-  %i.k = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %indvars.iv52 ; 2 uses
+  %indvars.iv52 = phi i64 [ %indvars.iv57, %.lr.ph ], [ %indvars.iv.next53, %bb.c ] ; 3 uses
+  %i.k = getelementptr inbounds [4 x i8], ptr %0, i64 %indvars.iv52 ; 2 uses
   %i.l = load i32, ptr %i.k, align 4, !tbaa !8    ; 2 uses
   %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %indvars.iv52 ; 2 uses
   %i.m = load i32, ptr %gep, align 4, !tbaa !8    ; 2 uses
@@ -226,14 +226,13 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.ao = and i32 %i.ah, %i.an
   %i.ap = or i32 %i.ao, %i.al
   store i32 %i.ap, ptr %gep, align 4, !tbaa !8
-  %indvars.iv.next53 = add nuw nsw i64 %indvars.iv52, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next53, %indvars.iv57
-  br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !15
+  %indvars.iv.next53 = add nsw i64 %indvars.iv52, 1 ; 2 uses
+  %3 = icmp slt i64 %indvars.iv.next53, %2
+  br i1 %3, label %bb.c, label %._crit_edge, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.c
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, %1
+  %indvars.iv.next = add nsw i64 %indvars.iv57, %1
   %indvars.iv.next60 = add nuw nsw i64 %indvars.iv59, 1 ; 2 uses
-  %indvars.iv.next58 = add nuw nsw i64 %indvars.iv57, %1
   %exitcond67.not = icmp eq i64 %indvars.iv.next60, %wide.trip.count66
   br i1 %exitcond67.not, label %._crit_edge48, label %.lr.ph, !llvm.loop !16
 
