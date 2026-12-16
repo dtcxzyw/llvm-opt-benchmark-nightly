@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/sqlite/original/shell?download=true
-inline.NumInlined: 1512
+inline.NumInlined: 1514
 inline.NumDeleted: 270
 loop-unroll.NumCompletelyUnrolled: 76
 loop-unroll.NumRuntimeUnrolled: 39
@@ -206,13 +206,60 @@ bb.a:
   br i1 %i.a, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !438
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 8 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !438  ; 4 uses
   %.not = icmp eq i64 %i.c, 0
-  br i1 %.not, label %bb.d, label %bb.c
+  br i1 %.not, label %bb.d, label %4
 
-bb.c:                                             ; preds = %bb.b
-  tail call fastcc void @appendText(ptr noundef nonnull %0, ptr noundef nonnull @.str.158, i8 noundef signext 0)
+4:                                                ; preds = %bb.b
+  %5 = load ptr, ptr %0, align 8, !tbaa !439      ; 3 uses
+  %6 = icmp eq ptr %5, null
+  br i1 %6, label %.loopexit._crit_edge.i, label %7
+
+.loopexit._crit_edge.i:                           ; preds = %4
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !tbaa !671
+  br label %11
+
+7:                                                ; preds = %4
+  %reass.add = shl i64 %i.c, 1
+  %8 = add i64 %reass.add, 2
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %10 = load i64, ptr %9, align 8, !tbaa !671     ; 2 uses
+  %.not58.i = icmp slt i64 %8, %10
+  br i1 %.not58.i, label %bb.c, label %11
+
+11:                                               ; preds = %7, %.loopexit._crit_edge.i
+  %12 = phi i64 [ %.pre.i, %.loopexit._crit_edge.i ], [ %10, %7 ]
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %14 = shl nsw i64 %12, 1
+  %15 = add i64 %i.c, 22
+  %16 = add i64 %15, %14                          ; 2 uses
+  store i64 %16, ptr %13, align 8, !tbaa !671
+  %17 = tail call ptr @sqlite3_realloc64(ptr noundef %5, i64 noundef %16) #45 ; 3 uses
+  store ptr %17, ptr %0, align 8, !tbaa !439
+  %18 = icmp eq ptr %17, null
+  br i1 %18, label %19, label %.appendText.exit_crit_edge
+
+.appendText.exit_crit_edge:                       ; preds = %11
+  %.pre = load i64, ptr %i.b, align 8, !tbaa !438
+  br label %bb.c
+
+19:                                               ; preds = %11
+  tail call fastcc void @shell_out_of_memory()
+  unreachable
+
+bb.c:                                             ; preds = %.appendText.exit_crit_edge, %7
+  %20 = phi i64 [ %.pre, %.appendText.exit_crit_edge ], [ %i.c, %7 ]
+  %21 = phi ptr [ %17, %.appendText.exit_crit_edge ], [ %5, %7 ]
+  %22 = getelementptr inbounds i8, ptr %21, i64 %20
+  store i8 124, ptr %22, align 1
+  %23 = load i64, ptr %i.b, align 8, !tbaa !438
+  %24 = add nsw i64 %23, 1                        ; 2 uses
+  store i64 %24, ptr %i.b, align 8, !tbaa !438
+  %25 = load ptr, ptr %0, align 8, !tbaa !439
+  %26 = getelementptr inbounds i8, ptr %25, i64 %24
+  store i8 0, ptr %26, align 1, !tbaa !52
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -220,6 +267,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %i.d, label %bb.e, label %.loopexit
 
 bb.e:                                             ; preds = %bb.d
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %wide.trip.count = zext nneg i32 %1 to i64
   %.pre.a = load ptr, ptr %2, align 8, !tbaa !89  ; 2 uses
   %.not18.peel = icmp eq ptr %.pre.a, null
@@ -231,24 +279,69 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %exitcond.peel.not = icmp eq i32 %1, 1
-  br i1 %exitcond.peel.not, label %.loopexit, label %.lr.ph.peel.next
+  br i1 %exitcond.peel.not, label %.loopexit, label %.peel.next
 
-.lr.ph.peel.next:                                 ; preds = %bb.g, %bb.i
-  %indvars.iv.a = phi i64 [ %indvars.iv.next, %bb.i ], [ 1, %bb.g ] ; 2 uses
-  tail call fastcc void @appendText(ptr noundef %0, ptr noundef nonnull @.str.163, i8 noundef signext 0)
-  %i.e = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv.a
+.peel.next:                                       ; preds = %bb.g, %bb.i
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.i ], [ 1, %bb.g ] ; 2 uses
+  %28 = load i64, ptr %i.b, align 8, !tbaa !438   ; 3 uses
+  %29 = load ptr, ptr %0, align 8, !tbaa !439     ; 3 uses
+  %30 = icmp eq ptr %29, null
+  br i1 %30, label %.loopexit._crit_edge.i20, label %31
+
+.loopexit._crit_edge.i20:                         ; preds = %.peel.next
+  %.pre.i22 = load i64, ptr %27, align 8, !tbaa !671
+  br label %34
+
+31:                                               ; preds = %.peel.next
+  %reass.add24 = shl i64 %28, 1
+  %32 = add i64 %reass.add24, 2
+  %33 = load i64, ptr %27, align 8, !tbaa !671    ; 2 uses
+  %.not58.i19 = icmp slt i64 %32, %33
+  br i1 %.not58.i19, label %.lr.ph.peel.next, label %34
+
+34:                                               ; preds = %31, %.loopexit._crit_edge.i20
+  %35 = phi i64 [ %.pre.i22, %.loopexit._crit_edge.i20 ], [ %33, %31 ]
+  %36 = shl nsw i64 %35, 1
+  %37 = add i64 %28, 22
+  %38 = add i64 %37, %36                          ; 2 uses
+  store i64 %38, ptr %27, align 8, !tbaa !671
+  %39 = tail call ptr @sqlite3_realloc64(ptr noundef %29, i64 noundef %38) #45 ; 3 uses
+  store ptr %39, ptr %0, align 8, !tbaa !439
+  %40 = icmp eq ptr %39, null
+  br i1 %40, label %.loopexit28, label %.appendText.exit23_crit_edge
+
+.appendText.exit23_crit_edge:                     ; preds = %34
+  %.pre31 = load i64, ptr %i.b, align 8, !tbaa !438
+  br label %.lr.ph.peel.next
+
+.loopexit28:                                      ; preds = %34
+  tail call fastcc void @shell_out_of_memory()
+  unreachable
+
+.lr.ph.peel.next:                                 ; preds = %31, %.appendText.exit23_crit_edge
+  %indvars.iv.a = phi i64 [ %.pre31, %.appendText.exit23_crit_edge ], [ %28, %31 ]
+  %41 = phi ptr [ %39, %.appendText.exit23_crit_edge ], [ %29, %31 ]
+  %42 = getelementptr inbounds i8, ptr %41, i64 %indvars.iv.a
+  store i8 44, ptr %42, align 1
+  %43 = load i64, ptr %i.b, align 8, !tbaa !438
+  %44 = add nsw i64 %43, 1                        ; 2 uses
+  store i64 %44, ptr %i.b, align 8, !tbaa !438
+  %45 = load ptr, ptr %0, align 8, !tbaa !439
+  %46 = getelementptr inbounds i8, ptr %45, i64 %44
+  store i8 0, ptr %46, align 1, !tbaa !52
+  %i.e = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !89   ; 2 uses
   %.not18 = icmp eq ptr %i.f, null
   br i1 %.not18, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph.peel.next
-  tail call fastcc void @appendText(ptr noundef %0, ptr noundef nonnull %i.f, i8 noundef signext 0)
+  tail call fastcc void @appendText(ptr noundef nonnull %0, ptr noundef nonnull %i.f, i8 noundef signext 0)
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph.peel.next, %bb.h
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv.a, 1 ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph.peel.next, !llvm.loop !1281
+  br i1 %exitcond.not, label %.loopexit, label %.peel.next, !llvm.loop !1281
 
 .loopexit:                                        ; preds = %bb.i, %bb.g, %bb.d, %bb.a
   ret i32 0

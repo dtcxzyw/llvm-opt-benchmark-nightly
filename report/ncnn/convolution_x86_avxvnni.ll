@@ -205,8 +205,8 @@ bb.z:                                             ; preds = %.loopexit192.i.i, %
   %.decomposed = sub <2 x i32> %.frozen, %i.bpg
   %i.bph = mul nsw <2 x i32> %.decomposed, %i.aut
   %i.bpi = mul <2 x i32> %i.bpf, %i.aux           ; 3 uses
-  %i.bpj = add nsw <2 x i32> %i.bph, %i.bpi       ; 10 uses
-  %12 = shufflevector <2 x i32> %i.bpj, <2 x i32> poison, <8 x i32> <i32 0, i32 1, i32 0, i32 1, i32 0, i32 1, i32 0, i32 1>
+  %i.bpj = add nsw <2 x i32> %i.bph, %i.bpi       ; 12 uses
+  %12 = shufflevector <2 x i32> %i.bpj, <2 x i32> poison, <4 x i32> <i32 1, i32 0, i32 0, i32 1>
   %shift422 = shufflevector <2 x i32> %i.bpi, <2 x i32> poison, <2 x i32> <i32 1, i32 poison>
   %i.bpk = icmp eq <2 x i32> %i.bpi, %shift422
   %i.bpl = extractelement <2 x i1> %i.bpk, i64 0
@@ -428,7 +428,12 @@ bb.af:                                            ; preds = %bb.z
   br i1 %i.atv, label %.preheader202.i.i, label %.loopexit200.i.i
 
 .preheader202.i.i:                                ; preds = %bb.af
-  br i1 %i.atw, label %.lr.ph311.i.i, label %.preheader201.i.i
+  br i1 %i.atw, label %.lr.ph311.i.i.preheader, label %.preheader201.i.i
+
+.lr.ph311.i.i.preheader:                          ; preds = %.preheader202.i.i
+  %13 = extractelement <2 x i32> %i.bpj, i64 0    ; 2 uses
+  %14 = extractelement <2 x i32> %i.bpj, i64 1    ; 2 uses
+  br label %.lr.ph311.i.i
 
 .preheader201.i.i:                                ; preds = %.lr.ph311.i.i, %.preheader202.i.i
   %.01275.lcssa.i.i = phi i32 [ 0, %.preheader202.i.i ], [ %i.byo, %.lr.ph311.i.i ] ; 3 uses
@@ -438,12 +443,12 @@ bb.af:                                            ; preds = %bb.z
   br i1 %i.bvh, label %.lr.ph316.i.i.preheader, label %.preheader199.i.i
 
 .lr.ph316.i.i.preheader:                          ; preds = %.preheader201.i.i
-  %13 = shufflevector <2 x i32> %i.bpj, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %15 = shufflevector <2 x i32> %i.bpj, <2 x i32> poison, <4 x i32> <i32 1, i32 0, i32 1, i32 0>
   br label %.lr.ph316.i.i
 
-.lr.ph311.i.i:                                    ; preds = %.preheader202.i.i, %.lr.ph311.i.i
-  %.33310.i.i = phi ptr [ %i.byn, %.lr.ph311.i.i ], [ %.26347.i.i, %.preheader202.i.i ] ; 9 uses
-  %.01275309.i.i = phi i32 [ %i.byo, %.lr.ph311.i.i ], [ 0, %.preheader202.i.i ] ; 2 uses
+.lr.ph311.i.i:                                    ; preds = %.lr.ph311.i.i.preheader, %.lr.ph311.i.i
+  %.33310.i.i = phi ptr [ %i.byn, %.lr.ph311.i.i ], [ %.26347.i.i, %.lr.ph311.i.i.preheader ] ; 9 uses
+  %.01275309.i.i = phi i32 [ %i.byo, %.lr.ph311.i.i ], [ 0, %.lr.ph311.i.i.preheader ] ; 2 uses
   %i.bvi = add nsw i32 %.01275309.i.i, %4
   %i.bvj = insertelement <4 x i32> poison, i32 %i.bvi, i64 0
   %i.bvk = shufflevector <4 x i32> %i.bvj, <4 x i32> poison, <4 x i32> zeroinitializer
@@ -486,58 +491,60 @@ bb.af:                                            ; preds = %bb.z
   %i.bwv = mul <4 x i32> %i.bwt, %i.aul
   %i.bww = mul <4 x i32> %i.bwr, %i.aun
   %i.bwx = add <4 x i32> %i.bww, %i.bwu
-  %i.bwy = add <4 x i32> %i.bwx, %i.bwv
-  %14 = shufflevector <4 x i32> %i.bwy, <4 x i32> poison, <8 x i32> <i32 0, i32 0, i32 1, i32 1, i32 2, i32 2, i32 3, i32 3>
-  %15 = load ptr, ptr %0, align 8, !tbaa !28      ; 8 uses
-  %16 = add nsw <8 x i32> %14, %12                ; 8 uses
-  %i.bwz = extractelement <8 x i32> %16, i64 0
-  %17 = sext i32 %i.bwz to i64
-  %18 = getelementptr inbounds i8, ptr %15, i64 %17
-  %19 = extractelement <8 x i32> %16, i64 1
-  %20 = sext i32 %19 to i64
-  %21 = getelementptr inbounds i8, ptr %15, i64 %20
-  %i.bxa = extractelement <8 x i32> %16, i64 2
+  %i.bwy = add <4 x i32> %i.bwx, %i.bwv           ; 3 uses
+  %.sroa.09.8.vec.extract.i.i = extractelement <4 x i32> %i.bwy, i64 2 ; 2 uses
+  %16 = add nsw i32 %.sroa.09.8.vec.extract.i.i, %13
+  %17 = add nsw i32 %.sroa.09.8.vec.extract.i.i, %14
+  %i.bwz = extractelement <4 x i32> %i.bwy, i64 3 ; 2 uses
+  %18 = add nsw i32 %i.bwz, %13
+  %19 = add nsw i32 %i.bwz, %14
+  %20 = load ptr, ptr %0, align 8, !tbaa !28      ; 8 uses
+  %21 = shufflevector <4 x i32> %i.bwy, <4 x i32> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
+  %22 = add nsw <4 x i32> %21, %12                ; 4 uses
+  %i.bxa = extractelement <4 x i32> %22, i64 1
   %i.bxb = sext i32 %i.bxa to i64
-  %i.bxc = getelementptr inbounds i8, ptr %15, i64 %i.bxb
-  %i.bxd = extractelement <8 x i32> %16, i64 3
+  %i.bxc = getelementptr inbounds i8, ptr %20, i64 %i.bxb
+  %i.bxd = extractelement <4 x i32> %22, i64 0
   %i.bxe = sext i32 %i.bxd to i64
-  %i.bxf = getelementptr inbounds i8, ptr %15, i64 %i.bxe
-  %i.bxg = extractelement <8 x i32> %16, i64 4
+  %i.bxf = getelementptr inbounds i8, ptr %20, i64 %i.bxe
+  %i.bxg = extractelement <4 x i32> %22, i64 2
   %i.bxh = sext i32 %i.bxg to i64
-  %i.bxi = getelementptr inbounds i8, ptr %15, i64 %i.bxh
-  %i.bxj = extractelement <8 x i32> %16, i64 5
+  %i.bxi = getelementptr inbounds i8, ptr %20, i64 %i.bxh
+  %i.bxj = extractelement <4 x i32> %22, i64 3
   %i.bxk = sext i32 %i.bxj to i64
-  %i.bxl = getelementptr inbounds i8, ptr %15, i64 %i.bxk
-  %22 = extractelement <8 x i32> %16, i64 6
-  %i.bxm = sext i32 %22 to i64
-  %i.bxn = getelementptr inbounds i8, ptr %15, i64 %i.bxm
-  %23 = extractelement <8 x i32> %16, i64 7
-  %i.bxo = sext i32 %23 to i64
-  %i.bxp = getelementptr inbounds i8, ptr %15, i64 %i.bxo
-  %i.bxq = load i8, ptr %18, align 1, !tbaa !30
+  %i.bxl = getelementptr inbounds i8, ptr %20, i64 %i.bxk
+  %23 = sext i32 %16 to i64
+  %24 = getelementptr inbounds i8, ptr %20, i64 %23
+  %i.bxm = sext i32 %17 to i64
+  %i.bxn = getelementptr inbounds i8, ptr %20, i64 %i.bxm
+  %25 = sext i32 %18 to i64
+  %26 = getelementptr inbounds i8, ptr %20, i64 %25
+  %i.bxo = sext i32 %19 to i64
+  %i.bxp = getelementptr inbounds i8, ptr %20, i64 %i.bxo
+  %i.bxq = load i8, ptr %i.bxc, align 1, !tbaa !30
   %i.bxr = add i8 %i.bxq, 127
   store i8 %i.bxr, ptr %.33310.i.i, align 1, !tbaa !30
-  %i.bxs = load i8, ptr %i.bxc, align 1, !tbaa !30
+  %i.bxs = load i8, ptr %i.bxi, align 1, !tbaa !30
   %i.bxt = add i8 %i.bxs, 127
   %i.bxu = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 1
   store i8 %i.bxt, ptr %i.bxu, align 1, !tbaa !30
-  %i.bxv = load i8, ptr %i.bxi, align 1, !tbaa !30
+  %i.bxv = load i8, ptr %24, align 1, !tbaa !30
   %i.bxw = add i8 %i.bxv, 127
   %i.bxx = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 2
   store i8 %i.bxw, ptr %i.bxx, align 1, !tbaa !30
-  %i.bxy = load i8, ptr %i.bxn, align 1, !tbaa !30
+  %i.bxy = load i8, ptr %26, align 1, !tbaa !30
   %i.bxz = add i8 %i.bxy, 127
   %i.bya = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 3
   store i8 %i.bxz, ptr %i.bya, align 1, !tbaa !30
-  %i.byb = load i8, ptr %21, align 1, !tbaa !30
+  %i.byb = load i8, ptr %i.bxf, align 1, !tbaa !30
   %i.byc = add i8 %i.byb, 127
   %i.byd = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 4
   store i8 %i.byc, ptr %i.byd, align 1, !tbaa !30
-  %i.bye = load i8, ptr %i.bxf, align 1, !tbaa !30
+  %i.bye = load i8, ptr %i.bxl, align 1, !tbaa !30
   %i.byf = add i8 %i.bye, 127
   %i.byg = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 5
   store i8 %i.byf, ptr %i.byg, align 1, !tbaa !30
-  %i.byh = load i8, ptr %i.bxl, align 1, !tbaa !30
+  %i.byh = load i8, ptr %i.bxn, align 1, !tbaa !30
   %i.byi = add i8 %i.byh, 127
   %i.byj = getelementptr inbounds nuw i8, ptr %.33310.i.i, i64 6
   store i8 %i.byi, ptr %i.byj, align 1, !tbaa !30
@@ -587,17 +594,17 @@ bb.af:                                            ; preds = %bb.z
   %i.bzn = add <2 x i32> %i.bzl, %i.bzm
   %i.bzo = add <2 x i32> %i.bzn, %i.bzd
   %i.bzp = shufflevector <2 x i32> %i.bzo, <2 x i32> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %i.bzq = add <4 x i32> %i.bzp, %13              ; 4 uses
-  %i.bzr = extractelement <4 x i32> %i.bzq, i64 0
+  %i.bzq = add <4 x i32> %i.bzp, %15              ; 4 uses
+  %i.bzr = extractelement <4 x i32> %i.bzq, i64 1
   %i.bzs = sext i32 %i.bzr to i64
   %i.bzt = getelementptr inbounds i8, ptr %i.byy, i64 %i.bzs
-  %i.bzu = extractelement <4 x i32> %i.bzq, i64 1
+  %i.bzu = extractelement <4 x i32> %i.bzq, i64 0
   %i.bzv = sext i32 %i.bzu to i64
   %i.bzw = getelementptr inbounds i8, ptr %i.byy, i64 %i.bzv
-  %i.bzx = extractelement <4 x i32> %i.bzq, i64 2
+  %i.bzx = extractelement <4 x i32> %i.bzq, i64 3
   %i.bzy = sext i32 %i.bzx to i64
   %i.bzz = getelementptr inbounds i8, ptr %i.byy, i64 %i.bzy
-  %i.caa = extractelement <4 x i32> %i.bzq, i64 3
+  %i.caa = extractelement <4 x i32> %i.bzq, i64 2
   %i.cab = sext i32 %i.caa to i64
   %i.cac = getelementptr inbounds i8, ptr %i.byy, i64 %i.cab
   %i.cad = load i8, ptr %i.bzt, align 1, !tbaa !30

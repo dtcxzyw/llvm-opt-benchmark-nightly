@@ -204,13 +204,13 @@ _ZN9QtPrivate16QGenericArrayOpsI21profile_switch_filterE8Inserter5setupExx.exitt
   %niter = phi i64 [ 0, %.lr.ph.i.preheader.new ], [ %niter.next.1, %.lr.ph.i ]
   %i.cu = getelementptr [32 x i8], ptr %i.ca, i64 %.09.i ; 7 uses
   %i.cv = getelementptr i8, ptr %i.cu, i64 -32    ; 2 uses
-  %i.cw = load <2 x ptr>, ptr %i.cu, align 8
+  %i.cw = load <2 x ptr>, ptr %i.cu, align 8      ; 2 uses
   %i.cx = load <2 x ptr>, ptr %i.cv, align 8
   store <2 x ptr> %i.cx, ptr %i.cu, align 8
   store <2 x ptr> %i.cw, ptr %i.cv, align 8
   %i.cy = getelementptr i8, ptr %i.cu, i64 16     ; 2 uses
   %i.cz = getelementptr i8, ptr %i.cu, i64 -16    ; 2 uses
-  %i.da = load i64, ptr %i.cy, align 8
+  %i.da = load i64, ptr %i.cy, align 8            ; 2 uses
   %i.db = load i64, ptr %i.cz, align 8
   store i64 %i.db, ptr %i.cy, align 8
   store i64 %i.da, ptr %i.cz, align 8
@@ -219,18 +219,16 @@ _ZN9QtPrivate16QGenericArrayOpsI21profile_switch_filterE8Inserter5setupExx.exitt
   %i.de = getelementptr i8, ptr %i.cu, i64 24
   store ptr %i.dd, ptr %i.de, align 8
   %i.df = getelementptr [32 x i8], ptr %i.ca, i64 %.09.i ; 6 uses
-  %i.dg = getelementptr i8, ptr %i.df, i64 -32    ; 2 uses
+  %i.dg = getelementptr i8, ptr %i.df, i64 -32
   %i.dh = getelementptr i8, ptr %i.df, i64 -64    ; 2 uses
-  %3 = load <2 x ptr>, ptr %i.dg, align 8
   %i.di = load <2 x ptr>, ptr %i.dh, align 8
   store <2 x ptr> %i.di, ptr %i.dg, align 8
-  store <2 x ptr> %3, ptr %i.dh, align 8
-  %i.dj = getelementptr i8, ptr %i.df, i64 -16    ; 2 uses
+  store <2 x ptr> %i.cw, ptr %i.dh, align 8
+  %i.dj = getelementptr i8, ptr %i.df, i64 -16
   %i.dk = getelementptr i8, ptr %i.df, i64 -48    ; 2 uses
-  %4 = load i64, ptr %i.dj, align 8
   %i.dl = load i64, ptr %i.dk, align 8
   store i64 %i.dl, ptr %i.dj, align 8
-  store i64 %4, ptr %i.dk, align 8
+  store i64 %i.da, ptr %i.dk, align 8
   %i.dm = getelementptr i8, ptr %i.df, i64 -40
   %i.dn = load ptr, ptr %i.dm, align 8
   %i.do = getelementptr i8, ptr %i.df, i64 -8

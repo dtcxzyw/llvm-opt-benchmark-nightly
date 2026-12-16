@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ocio/original/XMLReaderHelper?download=true
-inline.NumInlined: 699
+inline.NumInlined: 700
 inline.NumDeleted: 274
 begin_hunk_0_@_ZNK16OpenColorIO_v2_516XmlReaderElement19logParameterWarningEPKc:bb.a
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -202,10 +202,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit36: ; preds = %bb.
 
 declare void @_ZN16OpenColorIO_v2_510LogWarningERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #8
 
-; Function Attrs: mustprogress uwtable
-define hidden noundef nonnull align 8 dereferenceable(32) ptr @_ZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11Ev(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
+; Function Attrs: mustprogress nounwind uwtable
+define hidden noundef nonnull align 8 dereferenceable(32) ptr @_ZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11Ev(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::allocator", align 1    ; 4 uses
   %i.a = load atomic i8, ptr @_ZGVZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11 acquire, align 8
   %i.b = icmp eq i8 %i.a, 0
   br i1 %i.b, label %bb.b, label %bb.d, !prof !30
@@ -213,28 +212,19 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11) #29
   %.not = icmp eq i32 %i.c, 0
-  br i1 %.not, label %bb.d, label %2
+  br i1 %.not, label %bb.d, label %bb.c
 
-2:                                                ; preds = %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #29
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, ptr noundef nonnull @.str.8, ptr noundef nonnull align 1 dereferenceable(1) %1)
-          to label %bb.c unwind label %4
-
-bb.c:                                             ; preds = %2
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #29
-  %3 = call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
-  call void @__cxa_guard_release(ptr nonnull @_ZGVZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11) #29
+bb.c:                                             ; preds = %bb.b
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, i64 16), ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, align 8, !tbaa !21
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, i64 16), ptr noundef nonnull align 1 dereferenceable(7) @.str.8, i64 7, i1 false)
+  store i64 7, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, i64 8), align 8, !tbaa !25
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, i64 23), align 1, !tbaa !27
+  %1 = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11) #29
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   ret ptr @_ZZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11
-
-4:                                                ; preds = %2
-  %5 = landingpad { ptr, i32 }
-          cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #29
-  call void @__cxa_guard_abort(ptr nonnull @_ZGVZNK16OpenColorIO_v2_517XmlReaderDummyElt11DummyParent13getIdentifierB5cxx11EvE10identifierB5cxx11) #29
-  resume { ptr, i32 } %5
 }
 
 ; Function Attrs: mustprogress uwtable

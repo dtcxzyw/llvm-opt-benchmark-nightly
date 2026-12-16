@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/sentencepiece/original/marshalling?download=true
-inline.NumInlined: 675
-inline.NumDeleted: 330
+inline.NumInlined: 676
+inline.NumDeleted: 331
 loop-unroll.NumRuntimeUnrolled: 2
 loop-unroll.NumUnrolled: 2
 begin_hunk_0_@_ZN4absl12lts_2026052613AbslParseFlagESt17basic_string_viewIcSt11char_traitsIcEEPNS0_11LogSeverityEPNSt7__cxx1112basic_stringIcS3_SaIcEEE:bb.a
@@ -204,7 +204,9 @@ bb.y:                                             ; preds = %bb.x
   br label %bb.aa
 
 bb.z:                                             ; preds = %bb.x
-  %4 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.10) ; 0 uses
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %5 = load i64, ptr %4, align 8, !tbaa !24
+  %6 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef 0, i64 noundef %5, ptr noundef nonnull @.str.10, i64 noundef 69) ; 0 uses
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.y
@@ -215,9 +217,6 @@ bb.ab:                                            ; preds = %bb.aa, %bb.w, %bb.u
   %.1 = phi i1 [ false, %bb.i ], [ true, %bb.k ], [ true, %bb.m ], [ true, %bb.q ], [ true, %bb.s ], [ true, %bb.u ], [ true, %bb.w ], [ %i.bu, %bb.aa ]
   ret i1 %.1
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: nounwind
 declare noundef zeroext i1 @_ZN4absl12lts_2026052616EqualsIgnoreCaseESt17basic_string_viewIcSt11char_traitsIcEES4_(i64, ptr, i64, ptr) local_unnamed_addr #6

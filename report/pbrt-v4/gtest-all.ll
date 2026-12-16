@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/pbrt-v4/original/gtest-all?download=true
-inline.NumInlined: 5401
-inline.NumDeleted: 1176
+inline.NumInlined: 5409
+inline.NumDeleted: 1177
 loop-unroll.NumRuntimeUnrolled: 13
 loop-unroll.NumUnrolled: 13
 begin_hunk_0
@@ -175,8 +175,6 @@ $_ZN7testing8internal29ParameterizedTestCaseRegistryD2Ev = comdat any
 $_ZN7testing8internal11ThreadLocalIPNS_31TestPartResultReporterInterfaceEED2Ev = comdat any
 
 $_ZN7testing31TestPartResultReporterInterfaceD2Ev = comdat any
-
-$_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_ = comdat any
 
 $_ZN7testing8internal17StreamingListenerC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ = comdat any
 
@@ -580,10 +578,6 @@ begin_hunk_1
 @_ZN7testing8internalL20kStackTraceDepthFlagE = internal constant [18 x i8] c"stack_trace_depth\00", align 16
 @_ZN7testing8internalL19kStreamResultToFlagE = internal constant [17 x i8] c"stream_result_to\00", align 16
 @_ZN7testing8internalL19kThrowOnFailureFlagE = internal constant [17 x i8] c"throw_on_failure\00", align 16
-@.str.418 = private unnamed_addr constant [7 x i8] c"--help\00", align 1
-@.str.419 = private unnamed_addr constant [3 x i8] c"-h\00", align 1
-@.str.420 = private unnamed_addr constant [3 x i8] c"-?\00", align 1
-@.str.421 = private unnamed_addr constant [3 x i8] c"/?\00", align 1
 @_ZN7testing8internalL24kColorEncodedHelpMessageE = internal constant [2463 x i8] c"This program contains tests written using Google Test. You can use the\0Afollowing command line flags to control its behavior:\0A\0ATest Selection:\0A  @G--gtest_list_tests@D\0A      List the names of all tests instead of running them. The name of\0A      TEST(Foo, Bar) is \22Foo.Bar\22.\0A  @G--gtest_filter=@YPOSTIVE_PATTERNS[@G-@YNEGATIVE_PATTERNS]@D\0A      Run only the tests whose name matches one of the positive patterns but\0A      none of the negative patterns. '?' matches any single character; '*'\0A      matches any substring; ':' separates two patterns.\0A  @G--gtest_also_run_disabled_tests@D\0A      Run all disabled tests too.\0A\0ATest Execution:\0A  @G--gtest_repeat=@Y[COUNT]@D\0A      Run the tests repeatedly; use a negative count to repeat forever.\0A  @G--gtest_shuffle@D\0A      Randomize tests' orders on every iteration.\0A  @G--gtest_random_seed=@Y[NUMBER]@D\0A      Random number seed to use for shuffling test orders (between 1 and\0A      99999, or 0 to use a seed based on the current time).\0A\0ATest Output:\0A  @G--gtest_color=@Y(@Gyes@Y|@Gno@Y|@Gauto@Y)@D\0A      Enable/disable colored output. The default is @Gauto@D.\0A  -@G-gtest_print_time=0@D\0A      Don't print the elapsed time of each test.\0A  @G--gtest_output=xml@Y[@G:@YDIRECTORY_PATH@G/@Y|@G:@YFILE_PATH]@D\0A      Generate an XML report in the given directory or with the given file\0A      name. @YFILE_PATH@D defaults to @Gtest_details.xml@D.\0A  @G--gtest_stream_result_to=@YHOST@G:@YPORT@D\0A      Stream test results to the given server.\0A\0AAssertion Behavior:\0A  @G--gtest_death_test_style=@Y(@Gfast@Y|@Gthreadsafe@Y)@D\0A      Set the default death test style.\0A  @G--gtest_break_on_failure@D\0A      Turn assertion failures into debugger break-points.\0A  @G--gtest_throw_on_failure@D\0A      Turn assertion failures into C++ exceptions.\0A  @G--gtest_catch_exceptions=0@D\0A      Do not report exceptions as test failures. Instead, allow them\0A      to crash the program or throw a pop-up (on Windows).\0A\0AExcept for @G--gtest_list_tests@D, you can alternatively set the corresponding\0Aenvironment variable of a flag (all letters in upper-case). For example, to\0Adisable colored text output, you can either specify @G--gtest_color=no@D or set\0Athe @GGTEST_COLOR@D environment variable to @Gno@D.\0A\0AFor more information, please read the Google Test documentation at\0A@Ghttp://code.google.com/p/googletest/@D. If you find a bug in Google Test\0A(not one in your own code or tests), please report it to\0A@G<googletestframework@@googlegroups.com>@D.\0A\00", align 16
 @.str.423 = private unnamed_addr constant [16 x i8] c"gtest_internal_\00", align 1
 @.str.424 = private unnamed_addr constant [7 x i8] c"gtest-\00", align 1
@@ -984,29 +978,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i18
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit20: ; preds = %bb.j, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i18
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #53
   resume { ptr, i32 } %.pn.pn
-}
-
-; Function Attrs: inlinehint mustprogress uwtable
-define linkonce_odr dso_local noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #25 comdat {
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !58       ; 3 uses
-  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #53
-  %6 = icmp eq i64 %4, %5
-  br i1 %6, label %7, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-7:                                                ; preds = %2
-  %8 = icmp eq i64 %4, 0
-  br i1 %8, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = load ptr, ptr %0, align 8, !tbaa !41
-  %bcmp = tail call i32 @bcmp(ptr %10, ptr nonnull %1, i64 %4)
-  %11 = icmp eq i32 %bcmp, 0
-  br label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit:       ; preds = %9, %7, %2
-  %12 = phi i1 [ false, %2 ], [ %11, %9 ], [ true, %7 ]
-  ret i1 %12
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1411,12 +1382,13 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN7testing8internal28ParseGoogleTestFlagsOnlyImplIcEEvPiPPT_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.a = load i32, ptr %0, align 4, !tbaa !43
   %i.b = icmp sgt i32 %i.a, 1
   br i1 %i.b, label %.lr.ph78, label %._crit_edge79
 
 .lr.ph78:                                         ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   br label %bb.b
 
@@ -1759,7 +1731,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.ca = add nsw i32 %.03476, -1
   br label %bb.ah
 
-bb.z:                                             ; preds = %.invoke, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit52, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit49, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit, %bb.b, %8, %6, %4, %bb.aa, %bb.x, %bb.v, %bb.t, %bb.r, %bb.p, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
+bb.z:                                             ; preds = %.invoke, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit52, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit49, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit, %bb.b, %bb.x, %bb.v, %bb.t, %bb.r, %bb.p, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
   %i.cb = landingpad { ptr, i32 }
           cleanup
   %i.cc = load ptr, ptr %2, align 8, !tbaa !41    ; 2 uses
@@ -1788,34 +1760,49 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.z,
   br i1 %exitcond, label %._crit_edge, label %.lr.ph, !llvm.loop !896
 
 bb.aa:                                            ; preds = %bb.y
-  %3 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.418)
-          to label %bb.ab unwind label %bb.z
+  %4 = load i64, ptr %3, align 8, !tbaa !58
+  switch i64 %4, label %bb.af [
+    i64 6, label %bb.ab
+    i64 2, label %bb.ac
+  ]
 
 bb.ab:                                            ; preds = %bb.aa
-  br i1 %3, label %bb.ag, label %4
+  %5 = load ptr, ptr %2, align 8, !tbaa !41       ; 2 uses
+  %6 = load i32, ptr %5, align 1
+  %7 = xor i32 %6, 1701326125
+  %8 = getelementptr i8, ptr %5, i64 4
+  %9 = load i16, ptr %8, align 1
+  %10 = zext i16 %9 to i32
+  %11 = xor i32 %10, 28780
+  %12 = or i32 %7, %11
+  %13 = icmp ne i32 %12, 0
+  %14 = zext i1 %13 to i32
+  %15 = icmp eq i32 %14, 0
+  br i1 %15, label %bb.ag, label %bb.af
 
-4:                                                ; preds = %bb.ab
-  %5 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.419)
-          to label %bb.ac unwind label %bb.z
+bb.ac:                                            ; preds = %bb.aa
+  %16 = load ptr, ptr %2, align 8, !tbaa !41      ; 3 uses
+  %17 = load i16, ptr %16, align 1
+  %18 = icmp ne i16 %17, 26669
+  %19 = zext i1 %18 to i32
+  %20 = icmp eq i32 %19, 0
+  br i1 %20, label %bb.ag, label %bb.ad
 
-bb.ac:                                            ; preds = %4
-  br i1 %5, label %bb.ag, label %6
+bb.ad:                                            ; preds = %bb.ac
+  %21 = load i16, ptr %16, align 1
+  %22 = icmp ne i16 %21, 16173
+  %23 = zext i1 %22 to i32
+  %24 = icmp eq i32 %23, 0
+  br i1 %24, label %bb.ag, label %bb.ae
 
-6:                                                ; preds = %bb.ac
-  %7 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.420)
-          to label %bb.ad unwind label %bb.z
+bb.ae:                                            ; preds = %bb.ad
+  %25 = load i16, ptr %16, align 1
+  %26 = icmp ne i16 %25, 16175
+  %27 = zext i1 %26 to i32
+  %28 = icmp eq i32 %27, 0
+  br i1 %28, label %bb.ag, label %bb.af
 
-bb.ad:                                            ; preds = %6
-  br i1 %7, label %bb.ag, label %8
-
-8:                                                ; preds = %bb.ad
-  %9 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.421)
-          to label %bb.ae unwind label %bb.z
-
-bb.ae:                                            ; preds = %8
-  br i1 %9, label %bb.ag, label %bb.af
-
-bb.af:                                            ; preds = %bb.ae
+bb.af:                                            ; preds = %bb.aa, %bb.ab, %bb.ae
   %i.cj = call fastcc noundef zeroext i1 @_ZN7testing8internalL23HasGoogleTestFlagPrefixEPKc(ptr noundef %i.h)
   br i1 %i.cj, label %bb.ag, label %bb.ah
 
@@ -1860,12 +1847,13 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN7testing8internal28ParseGoogleTestFlagsOnlyImplIwEEvPiPPT_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.a = load i32, ptr %0, align 4, !tbaa !43
   %i.b = icmp sgt i32 %i.a, 1
   br i1 %i.b, label %.lr.ph78, label %._crit_edge79
 
 .lr.ph78:                                         ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   br label %bb.b
 
@@ -2208,7 +2196,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.ca = add nsw i32 %.03476, -1
   br label %bb.ah
 
-bb.z:                                             ; preds = %.invoke, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit52, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit49, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit, %bb.b, %8, %6, %4, %bb.aa, %bb.x, %bb.v, %bb.t, %bb.r, %bb.p, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
+bb.z:                                             ; preds = %.invoke, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit52, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit49, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit, %bb.b, %bb.x, %bb.v, %bb.t, %bb.r, %bb.p, %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
   %i.cb = landingpad { ptr, i32 }
           cleanup
   %i.cc = load ptr, ptr %2, align 8, !tbaa !41    ; 2 uses
@@ -2237,34 +2225,49 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.z,
   br i1 %exitcond, label %._crit_edge, label %.lr.ph, !llvm.loop !900
 
 bb.aa:                                            ; preds = %bb.y
-  %3 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.418)
-          to label %bb.ab unwind label %bb.z
+  %4 = load i64, ptr %3, align 8, !tbaa !58
+  switch i64 %4, label %bb.af [
+    i64 6, label %bb.ab
+    i64 2, label %bb.ac
+  ]
 
 bb.ab:                                            ; preds = %bb.aa
-  br i1 %3, label %bb.ag, label %4
+  %5 = load ptr, ptr %2, align 8, !tbaa !41       ; 2 uses
+  %6 = load i32, ptr %5, align 1
+  %7 = xor i32 %6, 1701326125
+  %8 = getelementptr i8, ptr %5, i64 4
+  %9 = load i16, ptr %8, align 1
+  %10 = zext i16 %9 to i32
+  %11 = xor i32 %10, 28780
+  %12 = or i32 %7, %11
+  %13 = icmp ne i32 %12, 0
+  %14 = zext i1 %13 to i32
+  %15 = icmp eq i32 %14, 0
+  br i1 %15, label %bb.ag, label %bb.af
 
-4:                                                ; preds = %bb.ab
-  %5 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.419)
-          to label %bb.ac unwind label %bb.z
+bb.ac:                                            ; preds = %bb.aa
+  %16 = load ptr, ptr %2, align 8, !tbaa !41      ; 3 uses
+  %17 = load i16, ptr %16, align 1
+  %18 = icmp ne i16 %17, 26669
+  %19 = zext i1 %18 to i32
+  %20 = icmp eq i32 %19, 0
+  br i1 %20, label %bb.ag, label %bb.ad
 
-bb.ac:                                            ; preds = %4
-  br i1 %5, label %bb.ag, label %6
+bb.ad:                                            ; preds = %bb.ac
+  %21 = load i16, ptr %16, align 1
+  %22 = icmp ne i16 %21, 16173
+  %23 = zext i1 %22 to i32
+  %24 = icmp eq i32 %23, 0
+  br i1 %24, label %bb.ag, label %bb.ae
 
-6:                                                ; preds = %bb.ac
-  %7 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.420)
-          to label %bb.ad unwind label %bb.z
+bb.ae:                                            ; preds = %bb.ad
+  %25 = load i16, ptr %16, align 1
+  %26 = icmp ne i16 %25, 16175
+  %27 = zext i1 %26 to i32
+  %28 = icmp eq i32 %27, 0
+  br i1 %28, label %bb.ag, label %bb.af
 
-bb.ad:                                            ; preds = %6
-  br i1 %7, label %bb.ag, label %8
-
-8:                                                ; preds = %bb.ad
-  %9 = invoke noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull @.str.421)
-          to label %bb.ae unwind label %bb.z
-
-bb.ae:                                            ; preds = %8
-  br i1 %9, label %bb.ag, label %bb.af
-
-bb.af:                                            ; preds = %bb.ae
+bb.af:                                            ; preds = %bb.aa, %bb.ab, %bb.ae
   %i.cj = call fastcc noundef zeroext i1 @_ZN7testing8internalL23HasGoogleTestFlagPrefixEPKc(ptr noundef %i.h)
   br i1 %i.cj, label %bb.ag, label %bb.ah
 

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/bitwuzla/original/bitwuzla?download=true
-inline.NumInlined: 7820
+inline.NumInlined: 7821
 inline.NumDeleted: 2178
 loop-unroll.NumCompletelyUnrolled: 48
 loop-unroll.NumUnrolled: 48
@@ -204,7 +204,6 @@ bb.a:
   %6 = alloca %"struct.bitwuzla::OptionInfo::Mode", align 8 ; 21 uses
   %7 = alloca %"struct.bitwuzla::OptionInfo::String", align 8 ; 17 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
-  %9 = alloca %"class.std::allocator.122", align 1 ; 5 uses
   store i32 %2, ptr %0, align 8, !tbaa !452
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 15 uses
   store i16 0, ptr %i.e, align 8
@@ -607,59 +606,48 @@ bb.bx:                                            ; preds = %bb.bw
   %i.lj = call ptr @__cxa_begin_catch(ptr %.341) #30 ; 0 uses
   %i.lk = call ptr @__cxa_allocate_exception(i64 40) #30 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #30
-  call void @llvm.lifetime.start.p0(ptr nonnull %9) #30
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull @.str.51, ptr noundef nonnull align 1 dereferenceable(1) %9)
-          to label %10 unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118.thread
-
-10:                                               ; preds = %bb.bx
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 4 uses
+  store ptr %9, ptr %8, align 8, !tbaa !96
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %9, ptr noundef nonnull align 1 dereferenceable(14) @.str.51, i64 14, i1 false)
+  %10 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store i64 14, ptr %10, align 8, !tbaa !98
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 30
+  store i8 0, ptr %11, align 2, !tbaa !65
   invoke void @_ZN8bitwuzla9ExceptionC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(40) %i.lk, ptr noundef nonnull align 8 dereferenceable(32) %8)
           to label %bb.by unwind label %bb.bz
 
-bb.by:                                            ; preds = %10
+bb.by:                                            ; preds = %bb.bx
   invoke void @__cxa_throw(ptr nonnull %i.lk, ptr nonnull @_ZTIN8bitwuzla9ExceptionE, ptr nonnull @_ZN8bitwuzla9ExceptionD2Ev) #31
           to label %bb.ce unwind label %bb.bz
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118.thread: ; preds = %bb.bx
-  %11 = landingpad { ptr, i32 }
-          cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #30
-  br label %bb.ca
-
-bb.bz:                                            ; preds = %bb.by, %10
-  %.0 = phi i1 [ false, %bb.by ], [ true, %10 ]   ; 2 uses
+bb.bz:                                            ; preds = %bb.by, %bb.bx
+  %.0 = phi i1 [ false, %bb.by ], [ true, %bb.bx ]
   %i.ll = landingpad { ptr, i32 }
-          cleanup                                 ; 4 uses
+          cleanup
   %i.lm = load ptr, ptr %8, align 8, !tbaa !95    ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
-  %i.ln = icmp eq ptr %i.lm, %12
+  %i.ln = icmp eq ptr %i.lm, %9
   br i1 %i.ln, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116: ; preds = %bb.bz
-  %i.lo = load i64, ptr %12, align 8, !tbaa !65
+  %i.lo = load i64, ptr %9, align 8, !tbaa !65
   %i.lp = add i64 %i.lo, 1
   call void @_ZdlPvm(ptr noundef %i.lm, i64 noundef %i.lp) #29
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #30
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118
+
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118: ; preds = %bb.bz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #30
   br i1 %.0, label %bb.ca, label %bb.cb
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118: ; preds = %bb.bz
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #30
-  br i1 %.0, label %bb.ca, label %bb.cb
-
-bb.ca:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118.thread, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118
-  %.pn50147 = phi { ptr, i32 } [ %11, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118.thread ], [ %i.ll, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118 ], [ %i.ll, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116 ]
-  call void @__cxa_free_exception(ptr %i.lk) #30
+bb.ca:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118
+  call void @__cxa_free_exception(ptr nonnull %i.lk) #30
   br label %bb.cb
 
-bb.cb:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116, %bb.ca, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118
-  %.pn50146 = phi { ptr, i32 } [ %.pn50147, %bb.ca ], [ %i.ll, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118 ], [ %i.ll, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i116 ]
+bb.cb:                                            ; preds = %bb.ca, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118
   invoke void @__cxa_end_catch()
           to label %bb.cc unwind label %bb.cd
 
 bb.cc:                                            ; preds = %bb.cb, %bb.bw
-  %.merged = phi { ptr, i32 } [ %.pn48, %bb.bw ], [ %.pn50146, %bb.cb ]
+  %.merged = phi { ptr, i32 } [ %.pn48, %bb.bw ], [ %i.ll, %bb.cb ]
   call void @_ZNSt8__detail9__variant16_Variant_storageILb0EJN8bitwuzla10OptionInfo4BoolENS3_7NumericENS3_4ModeENS3_6StringEEED2Ev(ptr noundef nonnull align 8 dead_on_return(89) dereferenceable(89) %i.e) #30
   resume { ptr, i32 } %.merged
 

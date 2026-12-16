@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/slurm/original/http_con?download=true
-inline.NumInlined: 14
-inline.NumDeleted: 8
+inline.NumInlined: 13
+inline.NumDeleted: 7
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -84,7 +84,7 @@ bb.a:
   %i.a = alloca [80 x i8], align 16               ; 6 uses
   %i.b = alloca [1024 x i8], align 16             ; 7 uses
   %6 = alloca %struct.write_each_header_args_t, align 8 ; 6 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8              ; 12 uses
   %i.e = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
   %i.f = and i64 %i.e, 1024
@@ -175,11 +175,8 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br i1 %3, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %7 = load ptr, ptr %i.c, align 8
-  call void @conmgr_con_queue_close(ptr noundef %7) #7
-  %8 = load ptr, ptr %i.c, align 8
-  %9 = call fastcc i32 @_write_fmt_header(ptr noundef %8, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15) ; 2 uses
-  %.not66 = icmp eq i32 %9, 0
+  %7 = call fastcc i32 @_send_http_connection_close(ptr noundef nonnull %0) ; 2 uses
+  %.not66 = icmp eq i32 %7, 0
   br i1 %.not66, label %bb.n, label %.thread
 
 bb.n:                                             ; preds = %bb.m, %bb.l
@@ -295,7 +292,7 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab
   br label %.thread
 
 .thread:                                          ; preds = %_send_content_length.exit.thread84, %bb.u, %_send_content_length.exit, %bb.v, %_send_http_status_response.exit.thread, %bb.ac, %bb.m, %_send_http_status_response.exit, %bb.k, %bb.ab, %bb.ad
-  %.3 = phi i32 [ %i.af, %bb.k ], [ %i.aa, %_send_http_status_response.exit ], [ 0, %bb.ad ], [ %i.bj, %bb.ab ], [ %9, %bb.m ], [ %i.bk, %bb.ac ], [ 12, %_send_http_status_response.exit.thread ], [ 12, %_send_content_length.exit.thread84 ], [ %i.au, %bb.u ], [ %i.at, %_send_content_length.exit ], [ %i.av, %bb.v ]
+  %.3 = phi i32 [ %i.af, %bb.k ], [ %i.aa, %_send_http_status_response.exit ], [ 0, %bb.ad ], [ %i.bj, %bb.ab ], [ %7, %bb.m ], [ %i.bk, %bb.ac ], [ 12, %_send_http_status_response.exit.thread ], [ 12, %_send_content_length.exit.thread84 ], [ %i.au, %bb.u ], [ %i.at, %_send_content_length.exit ], [ %i.av, %bb.v ]
   ret i32 %.3
 }
 
@@ -331,6 +328,41 @@ bb.a:
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
+
+; Function Attrs: nounwind uwtable
+define internal fastcc i32 @_send_http_connection_close(ptr nofree noundef readonly captures(none) %0) unnamed_addr #1 {
+  %2 = alloca [80 x i8], align 16                 ; 5 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %4 = load ptr, ptr %3, align 8
+  tail call void @conmgr_con_queue_close(ptr noundef %4) #7
+  %5 = load ptr, ptr %3, align 8                  ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %2, i8 0, i64 80, i1 false)
+  %6 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %2, i64 noundef 80, ptr noundef nonnull @.str.19, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15, ptr noundef nonnull @.str.2) #7 ; 3 uses
+  %7 = icmp ugt i32 %6, 79
+  br i1 %7, label %8, label %13
+
+8:                                                ; preds = %1
+  %9 = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
+  %10 = and i64 %9, 1024
+  %.not.i = icmp eq i64 %10, 0
+  br i1 %.not.i, label %_write_fmt_header.exit, label %11
+
+11:                                               ; preds = %8
+  %12 = tail call ptr @conmgr_con_get_name(ptr noundef %5) #7
+  tail call void (ptr, i64, i64, i64, ptr, ...) @_log_flag_hex(ptr noundef nonnull @.str.15, i64 noundef 5, i64 noundef -1, i64 noundef -1, ptr noundef nonnull @.str.20, ptr noundef nonnull @__func__._write_fmt_header, ptr noundef %12, ptr noundef nonnull @.str.14, i32 noundef %6, i64 noundef 80) #7
+  br label %_write_fmt_header.exit
+
+13:                                               ; preds = %1
+  %14 = zext nneg i32 %6 to i64
+  %15 = call i32 @conmgr_con_queue_write_data(ptr noundef %5, ptr noundef nonnull %2, i64 noundef %14) #7
+  br label %_write_fmt_header.exit
+
+_write_fmt_header.exit:                           ; preds = %8, %11, %13
+  %.0.i = phi i32 [ %15, %13 ], [ 12, %11 ], [ 12, %8 ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  ret i32 %.0.i
+}
 
 ; Function Attrs: nounwind uwtable
 define internal fastcc i32 @_write_fmt_header(ptr noundef %0, ptr noundef %1, ptr noundef %2) unnamed_addr #1 {
@@ -735,7 +767,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.o = load ptr, ptr %i.n, align 8
   %i.p = load ptr, ptr %i.o, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8
   %i.s = tail call ptr @conmgr_con_get_name(ptr noundef %i.r) #7
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -747,10 +779,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a
   br i1 %i.y, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %1 = load ptr, ptr %i.q, align 8
-  tail call void @conmgr_con_queue_close(ptr noundef %1) #7
-  %2 = load ptr, ptr %i.q, align 8
-  %3 = tail call fastcc i32 @_write_fmt_header(ptr noundef %2, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.15) ; 0 uses
+  %1 = tail call fastcc i32 @_send_http_connection_close(ptr noundef nonnull %0) ; 0 uses
   %i.z = load ptr, ptr %i.q, align 8
   tail call void @conmgr_con_queue_close(ptr noundef %i.z) #7
   br label %bb.f

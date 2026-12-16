@@ -205,7 +205,7 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %.not706, label %"_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit.thread", label %.critedge278
 
 "_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit.thread": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.i.i.i.i.i.i", %._crit_edge.i.i.i.i.i.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.thread.i.i.i.i.i.i", %bb.ax, %"_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit"
-  %.15677 = phi i32 [ %.15, %"_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit" ], [ %.5, %._crit_edge.i.i.i.i.i.i ], [ %.2.val.i.i.i.i.i.i, %bb.ax ], [ %.6, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.thread.i.i.i.i.i.i" ], [ %.6, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.i.i.i.i.i.i" ] ; 8 uses
+  %.15677 = phi i32 [ %.15, %"_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit" ], [ %.5, %._crit_edge.i.i.i.i.i.i ], [ %.2.val.i.i.i.i.i.i, %bb.ax ], [ %.6, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.thread.i.i.i.i.i.i" ], [ %.6, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.i.i.i.i.i.i" ] ; 15 uses
   %.13656676 = phi i32 [ %.13656, %"_ZN4llvm6any_ofINS_8ArrayRefIiEEZNS_13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EEbOT_T0_.exit" ], [ %.4647, %._crit_edge.i.i.i.i.i.i ], [ %.5648, %bb.ax ], [ %i.lj, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.thread.i.i.i.i.i.i" ], [ %.5648, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN4llvm13slpvectorizer7BoUpSLP17getReorderingDataERKNS4_9TreeEntryEbbE3$_0EclIPKiEEbT_.exit64.i.i.i.i.i.i" ] ; 2 uses
   %i.lk = icmp sge i32 %.15677, %i.ho
   %i.ll = icmp eq i32 %.15677, -1
@@ -275,25 +275,40 @@ vector.scevcheck:                                 ; preds = %.lr.ph
 
 vector.ph977:                                     ; preds = %vector.scevcheck
   %broadcast.splatinsert981 = insertelement <4 x i32> poison, i32 %.0253729, i64 0
-  %broadcast.splat982 = shufflevector <4 x i32> %broadcast.splatinsert981, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %30 = insertelement <4 x i32> poison, i32 %.15677, i64 0
-  %i.ms = shufflevector <4 x i32> %30, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %invariant.op = add <4 x i32> splat (i32 4), %broadcast.splat982
+  %i.ms = shufflevector <4 x i32> %broadcast.splatinsert981, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
+  %invariant.op = add <4 x i32> splat (i32 4), %i.ms
   br label %vector.body983
 
 vector.body983:                                   ; preds = %pred.store.continue1000, %vector.ph977
   %index984 = phi i64 [ 0, %vector.ph977 ], [ %index.next1001, %pred.store.continue1000 ] ; 2 uses
   %vec.ind985 = phi <4 x i32> [ <i32 0, i32 1, i32 2, i32 3>, %vector.ph977 ], [ %vec.ind.next1002, %pred.store.continue1000 ] ; 3 uses
-  %i.mt = trunc i64 %index984 to i32
-  %i.mu = insertelement <4 x i32> poison, i32 %i.mt, i64 0
-  %31 = shufflevector <4 x i32> %i.mu, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
-  %32 = or disjoint <4 x i32> %31, <i32 0, i32 1, i32 2, i32 3>
-  %33 = add <4 x i32> %i.ms, %32                  ; 5 uses
-  %34 = or disjoint <4 x i32> %31, <i32 4, i32 5, i32 6, i32 7>
-  %35 = add <4 x i32> %34, %i.ms                  ; 5 uses
-  %i.mv = icmp ult <4 x i32> %33, %broadcast.splat980
-  %i.mw = icmp ult <4 x i32> %35, %broadcast.splat980
-  %i.mx = add <4 x i32> %broadcast.splat982, %vec.ind985 ; 5 uses
+  %i.mt = trunc i64 %index984 to i32              ; 8 uses
+  %30 = or disjoint i32 %i.mt, 1
+  %31 = or disjoint i32 %i.mt, 2
+  %32 = or disjoint i32 %i.mt, 3
+  %33 = or disjoint i32 %i.mt, 4
+  %34 = or disjoint i32 %i.mt, 5
+  %35 = or disjoint i32 %i.mt, 6
+  %36 = or disjoint i32 %i.mt, 7
+  %37 = add i32 %.15677, %i.mt                    ; 2 uses
+  %38 = add i32 %30, %.15677                      ; 2 uses
+  %39 = add i32 %31, %.15677                      ; 2 uses
+  %40 = add i32 %32, %.15677                      ; 2 uses
+  %41 = insertelement <4 x i32> poison, i32 %37, i64 0
+  %42 = insertelement <4 x i32> %41, i32 %38, i64 1
+  %43 = insertelement <4 x i32> %42, i32 %39, i64 2
+  %i.mu = insertelement <4 x i32> %43, i32 %40, i64 3
+  %44 = add i32 %33, %.15677                      ; 2 uses
+  %45 = add i32 %34, %.15677                      ; 2 uses
+  %46 = add i32 %35, %.15677                      ; 2 uses
+  %47 = add i32 %36, %.15677                      ; 2 uses
+  %48 = insertelement <4 x i32> poison, i32 %44, i64 0
+  %49 = insertelement <4 x i32> %48, i32 %45, i64 1
+  %50 = insertelement <4 x i32> %49, i32 %46, i64 2
+  %51 = insertelement <4 x i32> %50, i32 %47, i64 3
+  %i.mv = icmp ult <4 x i32> %i.mu, %broadcast.splat980
+  %i.mw = icmp ult <4 x i32> %51, %broadcast.splat980
+  %i.mx = add <4 x i32> %i.ms, %vec.ind985        ; 5 uses
   %.reass = add <4 x i32> %vec.ind985, %invariant.op ; 5 uses
   %i.my = icmp ult <4 x i32> %i.mx, %broadcast.splat980
   %i.mz = icmp ult <4 x i32> %.reass, %broadcast.splat980
@@ -303,8 +318,7 @@ vector.body983:                                   ; preds = %pred.store.continue
   br i1 %i.nc, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body983
-  %36 = extractelement <4 x i32> %33, i64 0
-  %i.nd = zext i32 %36 to i64
+  %i.nd = zext i32 %37 to i64
   %i.ne = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.nd
   %i.nf = extractelement <4 x i32> %i.mx, i64 0
   store i32 %i.nf, ptr %i.ne, align 4, !tbaa !380
@@ -315,8 +329,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.ng, label %pred.store.if987, label %pred.store.continue988
 
 pred.store.if987:                                 ; preds = %pred.store.continue
-  %37 = extractelement <4 x i32> %33, i64 1
-  %i.nh = zext i32 %37 to i64
+  %i.nh = zext i32 %38 to i64
   %i.ni = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.nh
   %i.nj = extractelement <4 x i32> %i.mx, i64 1
   store i32 %i.nj, ptr %i.ni, align 4, !tbaa !380
@@ -327,8 +340,7 @@ pred.store.continue988:                           ; preds = %pred.store.if987, %
   br i1 %i.nk, label %pred.store.if989, label %pred.store.continue990
 
 pred.store.if989:                                 ; preds = %pred.store.continue988
-  %38 = extractelement <4 x i32> %33, i64 2
-  %i.nl = zext i32 %38 to i64
+  %i.nl = zext i32 %39 to i64
   %i.nm = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.nl
   %i.nn = extractelement <4 x i32> %i.mx, i64 2
   store i32 %i.nn, ptr %i.nm, align 4, !tbaa !380
@@ -339,8 +351,7 @@ pred.store.continue990:                           ; preds = %pred.store.if989, %
   br i1 %i.no, label %pred.store.if991, label %pred.store.continue992
 
 pred.store.if991:                                 ; preds = %pred.store.continue990
-  %39 = extractelement <4 x i32> %33, i64 3
-  %i.np = zext i32 %39 to i64
+  %i.np = zext i32 %40 to i64
   %i.nq = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.np
   %i.nr = extractelement <4 x i32> %i.mx, i64 3
   store i32 %i.nr, ptr %i.nq, align 4, !tbaa !380
@@ -351,8 +362,7 @@ pred.store.continue992:                           ; preds = %pred.store.if991, %
   br i1 %i.ns, label %pred.store.if993, label %pred.store.continue994
 
 pred.store.if993:                                 ; preds = %pred.store.continue992
-  %40 = extractelement <4 x i32> %35, i64 0
-  %i.nt = zext i32 %40 to i64
+  %i.nt = zext i32 %44 to i64
   %i.nu = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.nt
   %i.nv = extractelement <4 x i32> %.reass, i64 0
   store i32 %i.nv, ptr %i.nu, align 4, !tbaa !380
@@ -363,8 +373,7 @@ pred.store.continue994:                           ; preds = %pred.store.if993, %
   br i1 %i.nw, label %pred.store.if995, label %pred.store.continue996
 
 pred.store.if995:                                 ; preds = %pred.store.continue994
-  %41 = extractelement <4 x i32> %35, i64 1
-  %i.nx = zext i32 %41 to i64
+  %i.nx = zext i32 %45 to i64
   %i.ny = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.nx
   %i.nz = extractelement <4 x i32> %.reass, i64 1
   store i32 %i.nz, ptr %i.ny, align 4, !tbaa !380
@@ -375,8 +384,7 @@ pred.store.continue996:                           ; preds = %pred.store.if995, %
   br i1 %i.oa, label %pred.store.if997, label %pred.store.continue998
 
 pred.store.if997:                                 ; preds = %pred.store.continue996
-  %42 = extractelement <4 x i32> %35, i64 2
-  %i.ob = zext i32 %42 to i64
+  %i.ob = zext i32 %46 to i64
   %i.oc = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.ob
   %i.od = extractelement <4 x i32> %.reass, i64 2
   store i32 %i.od, ptr %i.oc, align 4, !tbaa !380
@@ -387,8 +395,7 @@ pred.store.continue998:                           ; preds = %pred.store.if997, %
   br i1 %i.oe, label %pred.store.if999, label %pred.store.continue1000
 
 pred.store.if999:                                 ; preds = %pred.store.continue998
-  %43 = extractelement <4 x i32> %35, i64 3
-  %i.of = zext i32 %43 to i64
+  %i.of = zext i32 %47 to i64
   %i.og = getelementptr inbounds nuw [4 x i8], ptr %i.mp, i64 %i.of
   %i.oh = extractelement <4 x i32> %.reass, i64 3
   store i32 %i.oh, ptr %i.og, align 4, !tbaa !380

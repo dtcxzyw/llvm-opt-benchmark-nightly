@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/sentencepiece/original/escaping?download=true
-inline.NumInlined: 483
-inline.NumDeleted: 143
+inline.NumInlined: 485
+inline.NumDeleted: 144
 loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 5
 loop-unroll.NumUnrolled: 7
@@ -205,7 +205,9 @@ bb.at:                                            ; preds = %bb.as
   br i1 %.not299, label %.thread580, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %21 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull @.str.3) ; 0 uses
+  %21 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %22 = load i64, ptr %21, align 8, !tbaa !14
+  %23 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %4, i64 noundef 0, i64 noundef %22, ptr noundef nonnull @.str.3, i64 noundef 25) ; 0 uses
   br label %.thread580
 
 bb.av:                                            ; preds = %bb.as
@@ -229,7 +231,9 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %.not294, label %.thread580, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
-  %22 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull @.str.4) ; 0 uses
+  %24 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %25 = load i64, ptr %24, align 8, !tbaa !14
+  %26 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %4, i64 noundef 0, i64 noundef %25, ptr noundef nonnull @.str.4, i64 noundef 40) ; 0 uses
   br label %.thread580
 
 .preheader:                                       ; preds = %bb.ay
@@ -631,9 +635,6 @@ bb.f:                                             ; preds = %"_ZZN4absl12lts_202
   store i8 0, ptr %i.ay, align 1, !tbaa !17
   ret void
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: inlinehint mustprogress uwtable
 define internal fastcc noundef zeroext i1 @_ZN4absl12lts_2026052612_GLOBAL__N_111IsSurrogateEDiSt17basic_string_viewIcSt11char_traitsIcEEPNSt7__cxx1112basic_stringIcS4_SaIcEEE(i32 noundef zeroext %0, i64 %1, ptr %2, ptr nofree noundef captures(address) %3) unnamed_addr #3 personality ptr @__gxx_personality_v0 {

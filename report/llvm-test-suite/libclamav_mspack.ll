@@ -205,29 +205,23 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.dl = load i16, ptr %i.dk, align 2, !tbaa !132
   %i.dm = getelementptr inbounds nuw i8, ptr %i.dj, i64 2 ; 2 uses
   %i.dn = load i16, ptr %i.dm, align 2, !tbaa !132
-  %i.do = add i16 %i.dn, %i.dl
+  %i.do = add i16 %i.dn, %i.dl                    ; 2 uses
   store i16 %i.do, ptr %i.dm, align 2, !tbaa !132
-  %i.dp = getelementptr [4 x i8], ptr %i.by, i64 %indvars.iv88 ; 2 uses
-  %1 = getelementptr i8, ptr %i.dp, i64 2
-  %2 = load i16, ptr %1, align 2, !tbaa !132
+  %i.dp = getelementptr [4 x i8], ptr %i.by, i64 %indvars.iv88
   %i.dq = getelementptr i8, ptr %i.dp, i64 -2     ; 2 uses
   %i.dr = load i16, ptr %i.dq, align 2, !tbaa !132
-  %i.ds = add i16 %i.dr, %2
+  %i.ds = add i16 %i.dr, %i.do                    ; 2 uses
   store i16 %i.ds, ptr %i.dq, align 2, !tbaa !132
-  %i.dt = getelementptr [4 x i8], ptr %i.by, i64 %indvars.iv88 ; 2 uses
-  %3 = getelementptr i8, ptr %i.dt, i64 -2
-  %4 = load i16, ptr %3, align 2, !tbaa !132
+  %i.dt = getelementptr [4 x i8], ptr %i.by, i64 %indvars.iv88
   %i.du = getelementptr i8, ptr %i.dt, i64 -6     ; 2 uses
   %i.dv = load i16, ptr %i.du, align 2, !tbaa !132
-  %i.dw = add i16 %i.dv, %4
+  %i.dw = add i16 %i.dv, %i.ds                    ; 2 uses
   store i16 %i.dw, ptr %i.du, align 2, !tbaa !132
   %indvars.iv.next89.2 = add nsw i64 %indvars.iv88, -3 ; 2 uses
-  %i.dx = getelementptr inbounds nuw [4 x i8], ptr %i.by, i64 %indvars.iv.next89.2 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.dx, i64 6
-  %6 = load i16, ptr %5, align 2, !tbaa !132
+  %i.dx = getelementptr inbounds nuw [4 x i8], ptr %i.by, i64 %indvars.iv.next89.2
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dx, i64 2 ; 2 uses
   %i.dz = load i16, ptr %i.dy, align 2, !tbaa !132
-  %i.ea = add i16 %i.dz, %6
+  %i.ea = add i16 %i.dz, %i.dw
   store i16 %i.ea, ptr %i.dy, align 2, !tbaa !132
   %indvars.iv.next89.3 = add nsw i64 %indvars.iv88, -4
   %.not103.3 = icmp eq i64 %indvars.iv.next89.2, 0

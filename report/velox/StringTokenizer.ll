@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/velox/original/StringTokenizer?download=true
-inline.NumInlined: 158
-inline.NumDeleted: 65
+inline.NumInlined: 159
+inline.NumDeleted: 66
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -183,7 +183,9 @@ bb.k:                                             ; preds = %_ZNSt7__cxx1112basi
 
 bb.l:                                             ; preds = %bb.k
   store double %i.bg, ptr %i.bk, align 8, !tbaa !29
-  %2 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.bl, ptr noundef nonnull @.str)
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %3 = load i64, ptr %2, align 8, !tbaa !19
+  %4 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.bl, i64 noundef 0, i64 noundef %3, ptr noundef nonnull @.str, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit unwind label %bb.m ; 0 uses
 
 bb.m:                                             ; preds = %bb.n, %bb.l
@@ -230,9 +232,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit32: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #10
   resume { ptr, i32 } %.pn.pn
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #4 align 2
 
 ; Function Attrs: mustprogress uwtable
 define noundef range(i32 0, 45) i32 @_ZN4geos2io15StringTokenizer13peekNextTokenEv(ptr noundef nonnull align 8 dereferenceable(56) %0) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 !guid !35 {

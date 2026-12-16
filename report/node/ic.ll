@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/node/original/ic?download=true
-inline.NumInlined: 5609
+inline.NumInlined: 5610
 inline.NumDeleted: 1806
 begin_hunk_0
 @.str.35 = private unnamed_addr constant [34 x i8] c"unhandled internalized string key\00", align 1, !guid !39
@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %_ZN2v88internal12_G
   %i.ap = load i32, ptr %i.ao, align 8
   %i.aq = sext i32 %i.ap to i64
   %i.ar = load ptr, ptr %i.an, align 8
-  %i.as = getelementptr inbounds nuw [152 x i8], ptr %i.ar, i64 %i.aq ; 8 uses
+  %i.as = getelementptr inbounds nuw [152 x i8], ptr %i.ar, i64 %i.aq ; 9 uses
   %i.at = select i1 %i.q, ptr @.str.2, ptr @.str.1
   %i.au = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.as, ptr noundef nonnull %i.at) ; 0 uses
   %i.av = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.as, ptr noundef %1) ; 0 uses
@@ -216,7 +216,9 @@ bb.g:                                             ; preds = %_ZN2v88internal12_G
   call void @_ZN2v88internal15JavaScriptFrame34CollectFunctionAndOffsetForICStatsEPNS0_7IsolateENS0_6TaggedINS0_10JSFunctionEEENS4_INS0_12AbstractCodeEEEi(ptr noundef %i.az, i64 %i.ak, i64 %i.ax, i32 noundef %i.ay) #22
   %i.ba = getelementptr inbounds nuw i8, ptr %i.as, i64 72 ; 7 uses
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm(ptr noundef nonnull align 8 dereferenceable(32) %i.ba, i64 noundef 17)
-  %8 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.ba, ptr noundef nonnull @.str.3) ; 0 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.as, i64 80
+  %9 = load i64, ptr %8, align 8
+  %10 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.ba, i64 noundef 0, i64 noundef %9, ptr noundef nonnull @.str.3, i64 noundef 1) ; 0 uses
   %i.bb = call noundef signext i8 @_ZN2v88internal2IC23TransitionMarkFromStateENS0_16InlineCacheStateE(ptr nonnull align 8 poison, i32 noundef %3)
   %i.bc = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEc(ptr noundef nonnull align 8 dereferenceable(32) %i.ba, i8 noundef signext %i.bb) ; 0 uses
   %i.bd = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.ba, ptr noundef nonnull @.str.4) ; 0 uses

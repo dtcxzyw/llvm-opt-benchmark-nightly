@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/proj/original/grids?download=true
-inline.NumInlined: 4615
-inline.NumDeleted: 2095
+inline.NumInlined: 4622
+inline.NumDeleted: 2097
 loop-unroll.NumCompletelyUnrolled: 19
 loop-unroll.NumRuntimeUnrolled: 9
 loop-unroll.NumUnrolled: 28
@@ -161,8 +161,6 @@ $__clang_call_terminate = comdat any
 $_ZN5osgeo4proj5lru115CacheImSt6vectorIhSaIhEENS1_8NullLockESt13unordered_mapImSt14_List_iteratorINS1_12KeyValuePairImS5_EEESt4hashImESt8equal_toImESaISt4pairIKmSB_EEEE6insertERSH_RKS5_ = comdat any
 
 $_ZNSt3mapISt4pairIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEES6_St4lessIS7_ESaIS0_IKS7_S6_EEEixEOS7_ = comdat any
-
-$_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_ = comdat any
 
 $_ZNSt3mapISt4pairIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEES6_St4lessIS7_ESaIS0_IKS7_S6_EEED2Ev = comdat any
 
@@ -538,14 +536,8 @@ $_ZSt19piecewise_construct = comdat any
 @.str.67 = private unnamed_addr constant [56 x i8] c"Found latitude_offset channel, but not longitude_offset\00", align 1
 @.str.68 = private unnamed_addr constant [56 x i8] c"Found longitude_offset channel, but not latitude_offset\00", align 1
 @.str.69 = private unnamed_addr constant [15 x i8] c"positive_value\00", align 1
-@.str.70 = private unnamed_addr constant [5 x i8] c"west\00", align 1
-@.str.71 = private unnamed_addr constant [5 x i8] c"east\00", align 1
 @.str.72 = private unnamed_addr constant [42 x i8] c"Unsupported value %s for 'positive_value'\00", align 1
 @.str.74 = private unnamed_addr constant [49 x i8] c"Different unit for longitude and latitude offset\00", align 1
-@.str.75 = private unnamed_addr constant [11 x i8] c"arc-second\00", align 1
-@.str.76 = private unnamed_addr constant [21 x i8] c"arc-seconds per year\00", align 1
-@.str.77 = private unnamed_addr constant [7 x i8] c"radian\00", align 1
-@.str.78 = private unnamed_addr constant [7 x i8] c"degree\00", align 1
 @.str.79 = private unnamed_addr constant [20 x i8] c"Unsupported unit %s\00", align 1
 @.str.80 = private unnamed_addr constant [48 x i8] c"pj_gridinfo_init: short header read of %d bytes\00", align 1
 @.str.84 = private unnamed_addr constant [5 x i8] c"ntv1\00", align 1
@@ -946,29 +938,6 @@ _ZNKSt4lessISt4pairIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERK
   %.sroa.06.0 = phi ptr [ %i.ai, %.critedge ], [ %.19.i.i.i, %_ZNKSt4lessISt4pairIiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit ], [ %.19.i.i.i, %bb.f ]
   %i.aj = getelementptr inbounds nuw i8, ptr %.sroa.06.0, i64 72
   ret ptr %i.aj
-}
-
-; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #20 comdat {
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !71       ; 3 uses
-  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #31
-  %6 = icmp eq i64 %4, %5
-  br i1 %6, label %7, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-7:                                                ; preds = %2
-  %8 = icmp eq i64 %4, 0
-  br i1 %8, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = load ptr, ptr %0, align 8, !tbaa !70
-  %bcmp = tail call i32 @bcmp(ptr %10, ptr nonnull %1, i64 %4)
-  %11 = icmp eq i32 %bcmp, 0
-  br label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit:       ; preds = %9, %7, %2
-  %12 = phi i1 [ false, %2 ], [ %11, %9 ], [ true, %7 ]
-  ret i1 %12
 }
 
 declare noundef double @_ZN5osgeo4proj8internal13c_locale_stodERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #11
@@ -1373,9 +1342,6 @@ bb.bq:                                            ; preds = %_ZNSt10unique_ptrIN
   resume { ptr, i32 } %.pn68.pn.pn.pn
 }
 
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #2 align 2
-
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN5osgeo4proj10GTiffVGridESt4lessIS5_ESaISt4pairIKS5_S9_EEED2Ev(ptr noundef nonnull align 8 dead_on_return(48) dereferenceable(48) %0) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
@@ -1778,7 +1744,7 @@ bb.v:                                             ; preds = %bb.u
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dv, i64 16
   %i.dx = load ptr, ptr %i.dw, align 8
   %i.dy = invoke noundef nonnull align 8 dereferenceable(32) ptr %i.dx(ptr noundef nonnull align 8 dereferenceable(340) %i.bu, ptr noundef nonnull align 8 dereferenceable(32) %9, i32 noundef %i.du)
-          to label %bb.w unwind label %bb.y       ; 4 uses
+          to label %bb.w unwind label %bb.y       ; 3 uses
 
 bb.w:                                             ; preds = %bb.v
   %i.dz = load ptr, ptr %9, align 8, !tbaa !70    ; 2 uses
@@ -1795,12 +1761,22 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #31
   %i.ed = getelementptr inbounds nuw i8, ptr %i.dy, i64 8
   %i.ee = load i64, ptr %i.ed, align 8, !tbaa !71
-  %15 = icmp eq i64 %i.ee, 0
-  br i1 %15, label %bb.aa, label %bb.x
+  switch i64 %i.ee, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit152.thread_crit_edge [
+    i64 0, label %bb.aa
+    i64 4, label %bb.x
+  ]
+
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit152.thread_crit_edge: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145
+  %.pre = load ptr, ptr %i.dy, align 8, !tbaa !70
+  br label %.invoke667
 
 bb.x:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145
-  %16 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.dy, ptr noundef nonnull @.str.70)
-  br i1 %16, label %bb.aa, label %bb.z
+  %15 = load ptr, ptr %i.dy, align 8, !tbaa !70   ; 3 uses
+  %16 = load i32, ptr %15, align 1
+  %17 = icmp ne i32 %16, 1953719671
+  %18 = zext i1 %17 to i32
+  %19 = icmp eq i32 %18, 0
+  br i1 %19, label %bb.aa, label %bb.z
 
 bb.y:                                             ; preds = %bb.v
   %i.ef = landingpad { ptr, i32 }
@@ -1820,10 +1796,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit148: ; preds = %bb
   br label %_ZNKSt14default_deleteIN5osgeo4proj9GTiffGridEEclEPS2_.exit.i209
 
 bb.z:                                             ; preds = %bb.x
-  %17 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.dy, ptr noundef nonnull @.str.71)
-  br i1 %17, label %bb.aa, label %.invoke667
+  %20 = load i32, ptr %15, align 1
+  %21 = icmp ne i32 %20, 1953718629
+  %22 = zext i1 %21 to i32
+  %23 = icmp eq i32 %22, 0
+  br i1 %23, label %bb.aa, label %.invoke667
 
-bb.aa:                                            ; preds = %bb.z, %bb.x, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145, %bb.u
+bb.aa:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145, %bb.z, %bb.x, %bb.u
   %.1253 = phi i8 [ %.0252, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145 ], [ %.0252, %bb.u ], [ 0, %bb.x ], [ 1, %bb.z ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #31
   store ptr %i.ba, ptr %10, align 8, !tbaa !67
@@ -1835,7 +1814,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.x, %_ZNSt
   %i.em = getelementptr inbounds nuw i8, ptr %i.el, i64 16
   %i.en = load ptr, ptr %i.em, align 8
   %i.eo = invoke noundef nonnull align 8 dereferenceable(32) ptr %i.en(ptr noundef nonnull align 8 dereferenceable(340) %i.bu, ptr noundef nonnull align 8 dereferenceable(32) %10, i32 noundef %i.ek)
-          to label %bb.ab unwind label %bb.ae     ; 7 uses
+          to label %bb.ab unwind label %bb.ae     ; 2 uses
 
 bb.ab:                                            ; preds = %bb.aa
   %i.ep = load ptr, ptr %10, align 8, !tbaa !70   ; 2 uses
@@ -1876,7 +1855,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i16
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162: ; preds = %bb.ac, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i160
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #31
   %i.fc = getelementptr inbounds nuw i8, ptr %i.eo, i64 8
-  %i.fd = load i64, ptr %i.fc, align 8, !tbaa !71 ; 3 uses
+  %i.fd = load i64, ptr %i.fc, align 8, !tbaa !71 ; 4 uses
   %i.fe = getelementptr inbounds nuw i8, ptr %i.ex, i64 8
   %i.ff = load i64, ptr %i.fe, align 8, !tbaa !71
   %i.fg = icmp eq i64 %i.fd, %i.ff
@@ -1888,10 +1867,10 @@ bb.ad:                                            ; preds = %_ZNSt7__cxx1112basi
 
 _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit: ; preds = %bb.ad
   %i.fi = load ptr, ptr %i.ex, align 8, !tbaa !70
-  %i.fj = load ptr, ptr %i.eo, align 8, !tbaa !70
+  %i.fj = load ptr, ptr %i.eo, align 8, !tbaa !70 ; 13 uses
   %bcmp.i.i = call i32 @bcmp(ptr %i.fj, ptr %i.fi, i64 %i.fd)
   %.not285 = icmp eq i32 %bcmp.i.i, 0
-  br i1 %.not285, label %bb.ag, label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.invoke
+  br i1 %.not285, label %24, label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.invoke
 
 _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread.invoke: ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162, %bb.t, %bb.s, %bb.r, %bb.p, %bb.m, %bb.k
   %i.fk = phi i32 [ 1, %bb.t ], [ 1, %bb.m ], [ 2, %bb.p ], [ 1, %bb.r ], [ 1, %bb.s ], [ 1, %bb.k ], [ 1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ], [ 1, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ]
@@ -1938,27 +1917,69 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit168: ; preds = %bb
           cleanup
   br label %_ZNKSt14default_deleteIN5osgeo4proj9GTiffGridEEclEPS2_.exit.i209
 
-bb.ag:                                            ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
-  %18 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.eo, ptr noundef nonnull @.str.75)
-  br i1 %18, label %.thread256, label %bb.ah
+24:                                               ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
+  switch i64 %i.fd, label %.invoke667 [
+    i64 10, label %bb.ag
+    i64 20, label %bb.ah
+    i64 6, label %bb.ai
+  ]
 
-bb.ah:                                            ; preds = %bb.ag
-  %19 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.eo, ptr noundef nonnull @.str.76)
-  br i1 %19, label %.thread256, label %bb.ai
+bb.ag:                                            ; preds = %24
+  %25 = load i64, ptr %i.fj, align 1
+  %26 = xor i64 %25, 8026370506261492321
+  %27 = getelementptr i8, ptr %i.fj, i64 8
+  %28 = load i16, ptr %27, align 1
+  %29 = zext i16 %28 to i64
+  %30 = xor i64 %29, 25710
+  %31 = or i64 %26, %30
+  %32 = icmp ne i64 %31, 0
+  %33 = zext i1 %32 to i32
+  %34 = icmp eq i32 %33, 0
+  br i1 %34, label %.thread256, label %.invoke667
 
-bb.ai:                                            ; preds = %bb.ah
-  %20 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.eo, ptr noundef nonnull @.str.77)
-  br i1 %20, label %.thread256, label %bb.aj
+bb.ah:                                            ; preds = %24
+  %35 = load i128, ptr %i.fj, align 1
+  %36 = xor i128 %35, 43129275113957469756248161792922186337
+  %37 = getelementptr i8, ptr %i.fj, i64 16
+  %38 = load i32, ptr %37, align 1
+  %39 = zext i32 %38 to i128
+  %40 = xor i128 %39, 1918985593
+  %41 = or i128 %36, %40
+  %42 = icmp ne i128 %41, 0
+  %43 = zext i1 %42 to i32
+  %44 = icmp eq i32 %43, 0
+  br i1 %44, label %.thread256, label %.invoke667
+
+bb.ai:                                            ; preds = %24
+  %45 = load i32, ptr %i.fj, align 1
+  %46 = xor i32 %45, 1768186226
+  %47 = getelementptr i8, ptr %i.fj, i64 4
+  %48 = load i16, ptr %47, align 1
+  %49 = zext i16 %48 to i32
+  %50 = xor i32 %49, 28257
+  %51 = or i32 %46, %50
+  %52 = icmp ne i32 %51, 0
+  %53 = zext i1 %52 to i32
+  %54 = icmp eq i32 %53, 0
+  br i1 %54, label %.thread256, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %21 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %i.eo, ptr noundef nonnull @.str.78)
-  br i1 %21, label %.thread256, label %.invoke667
+  %55 = load i32, ptr %i.fj, align 1
+  %56 = xor i32 %55, 1919378788
+  %57 = getelementptr i8, ptr %i.fj, i64 4
+  %58 = load i16, ptr %57, align 1
+  %59 = zext i16 %58 to i32
+  %60 = xor i32 %59, 25957
+  %61 = or i32 %56, %60
+  %62 = icmp ne i32 %61, 0
+  %63 = zext i1 %62 to i32
+  %64 = icmp eq i32 %63, 0
+  br i1 %64, label %.thread256, label %.invoke667
 
-.invoke667:                                       ; preds = %bb.aj, %bb.z
-  %.sink = phi ptr [ %i.dy, %bb.z ], [ %i.eo, %bb.aj ]
-  %22 = phi ptr [ @.str.72, %bb.z ], [ @.str.79, %bb.aj ]
-  %23 = load ptr, ptr %.sink, align 8, !tbaa !70
-  invoke void (ptr, i32, ptr, ...) @_Z6pj_logP6pj_ctxiPKcz(ptr noundef %1, i32 noundef 1, ptr noundef nonnull %22, ptr noundef %23)
+.invoke667:                                       ; preds = %bb.z, %bb.aj, %bb.ag, %bb.ah, %24, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit152.thread_crit_edge
+  %65 = phi ptr [ @.str.72, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit152.thread_crit_edge ], [ @.str.72, %bb.z ], [ @.str.79, %bb.ag ], [ @.str.79, %bb.ah ], [ @.str.79, %24 ], [ @.str.79, %bb.aj ]
+  %66 = phi ptr [ %.pre, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit145._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit152.thread_crit_edge ], [ %15, %bb.z ], [ %i.fj, %bb.ag ], [ %i.fj, %bb.ah ], [ %i.fj, %24 ], [ %i.fj, %bb.aj ]
+  invoke void (ptr, i32, ptr, ...) @_Z6pj_logP6pj_ctxiPKcz(ptr noundef %1, i32 noundef 1, ptr noundef nonnull %65, ptr noundef %66)
           to label %_ZNKSt14default_deleteIN5osgeo4proj9GTiffGridEEclEPS2_.exit.i.jt1 unwind label %.loopexit.split-lp.loopexit.split-lp
 
 .thread256:                                       ; preds = %bb.ad, %bb.aj, %bb.ai, %bb.ag, %bb.ah
@@ -2361,7 +2382,7 @@ _ZNKSt14default_deleteIN5osgeo4proj4FileEEclEPS2_.exit.i73: ; preds = %bb.v
 
 bb.w:                                             ; preds = %_ZNSt10unique_ptrIN5osgeo4proj4FileESt14default_deleteIS2_EED2Ev.exit
   %i.dt = invoke noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #34
-          to label %bb.x unwind label %_ZNSt10unique_ptrIN5osgeo4proj22HorizontalShiftGridSetESt14default_deleteIS2_EED2Ev.exit124 ; 8 uses
+          to label %bb.x unwind label %_ZNSt10unique_ptrIN5osgeo4proj22HorizontalShiftGridSetESt14default_deleteIS2_EED2Ev.exit124 ; 9 uses
 
 bb.x:                                             ; preds = %bb.w
   invoke void @_ZN5osgeo4proj22HorizontalShiftGridSetC1Ev(ptr noundef nonnull align 8 dereferenceable(96) %i.dt)
@@ -2375,7 +2396,9 @@ bb.y:                                             ; preds = %bb.x
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit76: ; preds = %bb.y
   %i.dv = getelementptr inbounds nuw i8, ptr %i.dt, i64 40
-  %12 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.dv, ptr noundef nonnull @.str.84)
+  %12 = getelementptr inbounds nuw i8, ptr %i.dt, i64 48
+  %13 = load i64, ptr %12, align 8, !tbaa !71
+  %14 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.dv, i64 noundef 0, i64 noundef %13, ptr noundef nonnull @.str.84, i64 noundef 4)
           to label %bb.z unwind label %bb.ac      ; 0 uses
 
 bb.z:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit76
@@ -2407,7 +2430,7 @@ bb.ab:                                            ; preds = %bb.x
   call void @_ZdlPvm(ptr noundef nonnull %i.dt, i64 noundef 96) #32
   br label %_ZNSt10unique_ptrIN5osgeo4proj4FileESt14default_deleteIS2_EED2Ev.exit74
 
-bb.ac:                                            ; preds = %bb.y, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit76
+bb.ac:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit76, %bb.y
   %i.ec = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt10unique_ptrIN5osgeo4proj22HorizontalShiftGridSetESt14default_deleteIS2_EED2Ev.exit85

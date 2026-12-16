@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/opencv/original/cap_mjpeg_encoder?download=true
-inline.NumInlined: 516
+inline.NumInlined: 517
 inline.NumDeleted: 271
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 1
@@ -172,7 +172,6 @@ $_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = comdat any
 @.str.7 = private unnamed_addr constant [5 x i8] c".avi\00", align 1
 @.str.8 = private unnamed_addr constant [5 x i8] c".AVI\00", align 1
 @.str.9 = private unnamed_addr constant [5 x i8] c".Avi\00", align 1
-@.str.10 = private unnamed_addr constant [9 x i8] c"fps >= 1\00", align 1
 @__func__._ZN2cv5mjpeg16MotionJpegWriter4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdNS_5Size_IiEEb = private unnamed_addr constant [5 x i8] c"open\00", align 1
 @.str.11 = private unnamed_addr constant [51 x i8] c"imgWidth == frameWidth && imgHeight == frameHeight\00", align 1
 @__func__._ZN2cv5mjpeg16MotionJpegWriter5writeERKNS_11_InputArrayE = private unnamed_addr constant [6 x i8] c"write\00", align 1
@@ -575,8 +574,7 @@ declare void @_ZN2cv17AVIWriteContainerC1Ev(ptr noundef nonnull align 8 derefere
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden noundef zeroext i1 @_ZN2cv5mjpeg16MotionJpegWriter4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdNS_5Size_IiEEb(ptr noundef nonnull align 8 dereferenceable(280) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, double noundef %2, i64 %3, i1 noundef zeroext %4) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
-  %6 = alloca %"class.std::allocator.8", align 1  ; 3 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 7 uses
   %i.b = tail call noundef zeroext i1 @_ZNK2cv17AVIWriteContainer14isOpenedStreamEv(ptr noundef nonnull align 8 dereferenceable(136) %i.a)
   br i1 %i.b, label %bb.b, label %_ZN2cv5mjpeg16MotionJpegWriter5closeEv.exit
@@ -638,8 +636,13 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.10, ptr noundef nonnull align 1 dereferenceable(1) %6)
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
+  store ptr %6, ptr %5, align 8, !tbaa !84
+  store i64 3539896644154912870, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 8, ptr %7, align 8, !tbaa !86
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store i8 0, ptr %8, align 8, !tbaa !10
   invoke void @_ZN2cv5errorENS_5Error4CodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKcSB_i(i32 noundef -215, ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @__func__._ZN2cv5mjpeg16MotionJpegWriter4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEdNS_5Size_IiEEb, ptr noundef nonnull @.str.1, i32 noundef 441) #20
           to label %bb.l unwind label %bb.m
 
@@ -650,18 +653,16 @@ bb.m:                                             ; preds = %bb.k
   %i.u = landingpad { ptr, i32 }
           cleanup
   %i.v = load ptr, ptr %5, align 8, !tbaa !33     ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.w = icmp eq ptr %i.v, %7
+  %i.w = icmp eq ptr %i.v, %6
   br i1 %i.w, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.m
-  %i.x = load i64, ptr %7, align 8, !tbaa !10
+  %i.x = load i64, ptr %6, align 8, !tbaa !10
   %i.y = add i64 %i.x, 1
   call void @_ZdlPvm(ptr noundef %i.v, i64 noundef %i.y) #21
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.m, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   resume { ptr, i32 } %i.u
 

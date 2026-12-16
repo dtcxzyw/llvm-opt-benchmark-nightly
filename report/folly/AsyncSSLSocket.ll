@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/folly/original/AsyncSSLSocket?download=true
-inline.NumInlined: 2912
-inline.NumDeleted: 1314
+inline.NumInlined: 2913
+inline.NumDeleted: 1315
 loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 1
 loop-unroll.NumUnrolled: 3
@@ -71,7 +71,6 @@ target triple = "x86_64-pc-linux-gnu"
 %"class.std::tuple.212" = type { %"struct.std::_Tuple_impl.213" }
 %"struct.std::_Tuple_impl.213" = type { %"struct.std::_Head_base.216" }
 %"struct.std::_Head_base.216" = type { ptr }
-%"class.std::allocator" = type { i8 }
 %"class.fmt::v9::format_arg_store" = type { %"struct.fmt::v9::detail::arg_data" }
 %"struct.fmt::v9::detail::arg_data" = type { [2 x %"class.fmt::v9::detail::value"] }
 %"class.fmt::v9::detail::value" = type { %union.anon.439 }
@@ -133,6 +132,7 @@ target triple = "x86_64-pc-linux-gnu"
 %"union.folly::detail::function::Data" = type { %"struct.folly::detail::function::Data::BigTrivialLayout", [24 x i8] }
 %"struct.folly::detail::function::Data::BigTrivialLayout" = type { ptr, i64, i64 }
 %"class.folly::Function.517" = type { %"union.folly::detail::function::Data", ptr, ptr }
+%"class.std::allocator" = type { i8 }
 %"class.folly::basic_fbstring" = type { %"class.folly::fbstring_core" }
 %"class.folly::fbstring_core" = type { %union.anon.548 }
 %union.anon.548 = type { %"struct.folly::fbstring_core<char>::MediumLarge" }
@@ -282,8 +282,6 @@ $_ZNSt10unique_ptrI13bio_method_stN5folly23static_function_deleterIS0_XadL_Z13BI
 $_ZN5folly22DelayedDestructionBase15DestructorGuardD2Ev = comdat any
 
 $_ZN5folly14IndestructibleINS_20AsyncSocketExceptionEE7StorageC2IJNS1_24AsyncSocketExceptionTypeERA30_KcES1_EESt10in_place_tDpOT_ = comdat any
-
-$_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_ = comdat any
 
 $_ZN5folly20AsyncSocketExceptionC2ENS0_24AsyncSocketExceptionTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi = comdat any
 
@@ -687,8 +685,7 @@ bb.ai:                                            ; preds = %bb.q, %bb.r, %bb.ah
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK5folly14AsyncSSLSocket23getSelectedNextProtocolEPPKhPj(ptr noundef nonnull align 8 dereferenceable(1960) %0, ptr noundef %1, ptr noundef %2) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
-  %4 = alloca %"class.std::allocator", align 1    ; 5 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !455
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 976
   %i.c = load ptr, ptr %i.b, align 8
@@ -698,11 +695,19 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call ptr @__cxa_allocate_exception(i64 24) #37 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #37
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #37
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.48, ptr noundef nonnull align 1 dereferenceable(1) %4)
-          to label %bb.c unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
+  store ptr %4, ptr %3, align 8, !tbaa !11261
+  %5 = invoke noalias noundef nonnull dereferenceable(19) ptr @_Znwm(i64 noundef 19) #40
+          to label %bb.c unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread ; 3 uses
 
 bb.c:                                             ; preds = %bb.b
+  store ptr %5, ptr %3, align 8, !tbaa !11258
+  store i64 18, ptr %4, align 8, !tbaa !11260
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(18) %5, ptr noundef nonnull align 1 dereferenceable(18) @.str.48, i64 18, i1 false)
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 18, ptr %6, align 8, !tbaa !11259
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 18
+  store i8 0, ptr %7, align 1, !tbaa !11260
   invoke void @_ZN5folly20AsyncSocketExceptionC2ENS0_24AsyncSocketExceptionTypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i32 noundef 9, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 0)
           to label %bb.d unwind label %bb.e
 
@@ -713,7 +718,6 @@ bb.d:                                             ; preds = %bb.c
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread: ; preds = %bb.b
   %i.f = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #37
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #37
   br label %bb.f
 
@@ -722,20 +726,17 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.g = landingpad { ptr, i32 }
           cleanup                                 ; 4 uses
   %i.h = load ptr, ptr %3, align 8, !tbaa !11258  ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %i.i = icmp eq ptr %i.h, %5
+  %i.i = icmp eq ptr %i.h, %4
   br i1 %i.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.e
-  %i.j = load i64, ptr %5, align 8, !tbaa !11260
+  %i.j = load i64, ptr %4, align 8, !tbaa !11260
   %i.k = add i64 %i.j, 1
   call void @_ZdlPvm(ptr noundef %i.h, i64 noundef %i.k) #38
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #37
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #37
   br i1 %.0, label %bb.f, label %bb.h
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.e
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #37
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #37
   br i1 %.0, label %bb.f, label %bb.h
 
@@ -1135,69 +1136,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i9:
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit11: ; preds = %.body, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #37
   resume { ptr, i32 } %eh.lpad-body
-}
-
-; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(1) %2) unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store ptr %4, ptr %0, align 8, !tbaa !11261
-  %5 = icmp eq ptr %1, null
-  br i1 %5, label %6, label %7
-
-6:                                                ; preds = %3
-  tail call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.11) #41
-  unreachable
-
-7:                                                ; preds = %3
-  %8 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #37 ; 8 uses
-  %9 = icmp ugt i64 %8, 15
-  br i1 %9, label %10, label %._crit_edge.i
-
-10:                                               ; preds = %7
-  %11 = icmp slt i64 %8, 0
-  br i1 %11, label %.noexc, label %12
-
-.noexc:                                           ; preds = %10
-  tail call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str) #41
-  unreachable
-
-12:                                               ; preds = %10
-  %13 = add nuw i64 %8, 1                         ; 2 uses
-  %14 = icmp slt i64 %13, 0
-  br i1 %14, label %.noexc11, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i, !prof !11297
-
-.noexc11:                                         ; preds = %12
-  tail call void @_ZSt17__throw_bad_allocv() #41
-  unreachable
-
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i: ; preds = %12
-  %15 = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %13) #40 ; 2 uses
-  store ptr %15, ptr %0, align 8, !tbaa !11258
-  store i64 %8, ptr %4, align 8, !tbaa !11260
-  br label %._crit_edge.i
-
-._crit_edge.i:                                    ; preds = %7, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i
-  %16 = phi ptr [ %15, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i ], [ %4, %7 ] ; 3 uses
-  switch i64 %8, label %19 [
-    i64 1, label %17
-    i64 0, label %20
-  ]
-
-17:                                               ; preds = %._crit_edge.i
-  %18 = load i8, ptr %1, align 1, !tbaa !11260
-  store i8 %18, ptr %16, align 1, !tbaa !11260
-  br label %20
-
-19:                                               ; preds = %._crit_edge.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %16, ptr nonnull align 1 %1, i64 %8, i1 false)
-  br label %20
-
-20:                                               ; preds = %19, %17, %._crit_edge.i
-  %21 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %8, ptr %21, align 8, !tbaa !11259
-  %22 = getelementptr inbounds nuw i8, ptr %16, i64 %8
-  store i8 0, ptr %22, align 1, !tbaa !11260
-  ret void
 }
 
 ; Function Attrs: mustprogress uwtable

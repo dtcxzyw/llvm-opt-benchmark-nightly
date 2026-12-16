@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/tev/original/shader_gl?download=true
-inline.NumInlined: 686
+inline.NumInlined: 688
 inline.NumDeleted: 322
 loop-unroll.NumCompletelyUnrolled: 5
 loop-unroll.NumRuntimeUnrolled: 1
@@ -205,7 +205,15 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
-  call void @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2B8ne180100ILi0EEEPKc(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull @.str.29)
+  %14 = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #20 ; 3 uses
+  %15 = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
+  store ptr %14, ptr %15, align 8, !tbaa !37
+  store i64 41, ptr %11, align 8
+  %16 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store i64 39, ptr %16, align 8, !tbaa !37
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(39) %14, ptr noundef nonnull align 1 dereferenceable(39) @.str.29, i64 39, i1 false)
+  %17 = getelementptr inbounds nuw i8, ptr %14, i64 39
+  store i8 0, ptr %17, align 1, !tbaa !37
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #21
   invoke void @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2B8ne180100ILi0EEEPKc(ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull %.020)
           to label %bb.d unwind label %bb.s
@@ -327,8 +335,7 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit38: ; pr
   br i1 %i.ay, label %bb.q, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit39
 
 bb.q:                                             ; preds = %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit38
-  %14 = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.az = load ptr, ptr %14, align 8, !tbaa !37
+  %i.az = load ptr, ptr %15, align 8, !tbaa !37
   %i.ba = load i64, ptr %11, align 8
   %i.bb = and i64 %i.ba, -2
   call void @_ZdlPvm(ptr noundef %i.az, i64 noundef %i.bb) #23
@@ -472,7 +479,6 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit45: ; pr
   br i1 %i.cv, label %bb.af, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit46
 
 bb.af:                                            ; preds = %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit45
-  %15 = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.cw = load ptr, ptr %15, align 8, !tbaa !37
   %i.cx = load i64, ptr %11, align 8
   %i.cy = and i64 %i.cx, -2
@@ -875,7 +881,7 @@ bb.a:
   %8 = alloca %"class.std::__1::basic_string_view", align 8 ; 5 uses
   %9 = alloca %"class.std::__1::basic_string", align 8 ; 9 uses
   %10 = alloca %"class.std::__1::basic_string", align 8 ; 9 uses
-  %11 = alloca %"class.std::__1::basic_string", align 8 ; 10 uses
+  %11 = alloca %"class.std::__1::basic_string", align 8 ; 11 uses
   %12 = alloca %"class.std::__1::basic_string", align 8 ; 8 uses
   %13 = alloca %"struct.nanogui::Buffer", align 8 ; 11 uses
   %14 = alloca %"class.std::__1::basic_string", align 8 ; 9 uses
@@ -972,10 +978,18 @@ bb.c:                                             ; preds = %_ZN3tsl17detail_rob
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #21
-  invoke void @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2B8ne180100ILi0EEEPKc(ptr noundef nonnull align 8 dereferenceable(24) %11, ptr noundef nonnull @.str.4)
-          to label %bb.d unwind label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit134.thread
+  %22 = invoke noalias noundef nonnull dereferenceable(56) ptr @_Znwm(i64 noundef 56) #20
+          to label %bb.d unwind label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit134.thread ; 3 uses
 
 bb.d:                                             ; preds = %bb.c
+  %23 = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
+  store ptr %22, ptr %23, align 8, !tbaa !37
+  store i64 57, ptr %11, align 8
+  %24 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  store i64 53, ptr %24, align 8, !tbaa !37
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(53) %22, ptr noundef nonnull align 1 dereferenceable(53) @.str.4, i64 53, i1 false)
+  %25 = getelementptr inbounds nuw i8, ptr %22, i64 53
+  store i8 0, ptr %25, align 1, !tbaa !37
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #21
   invoke void @_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2INS_17basic_string_viewIcS2_EETnNS_9enable_ifIXaasr33__can_be_converted_to_string_viewIcS2_T_EE5valuentsr17__is_same_uncvrefISA_S5_EE5valueEiE4typeELi0EEERKSA_(ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull align 8 dereferenceable(16) %8)
           to label %bb.e unwind label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133.thread
@@ -1076,8 +1090,7 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133.thre
 .split:                                           ; preds = %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133.thread, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133
   %.pn126.pn.pn183 = phi { ptr, i32 } [ %i.br, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133.thread ], [ %.pn126.pn, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133 ] ; 2 uses
   %.3106181 = phi i1 [ true, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133.thread ], [ %.2105, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit133 ]
-  %22 = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.bu = load ptr, ptr %22, align 8, !tbaa !37
+  %i.bu = load ptr, ptr %23, align 8, !tbaa !37
   %i.bv = load i64, ptr %11, align 8
   %i.bw = and i64 %i.bv, -2
   call void @_ZdlPvm(ptr noundef %i.bu, i64 noundef %i.bw) #23

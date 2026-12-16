@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cmake/original/cmDocumentation?download=true
-inline.NumInlined: 1999
-inline.NumDeleted: 599
+inline.NumInlined: 2000
+inline.NumDeleted: 600
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumUnrolled: 4
 begin_hunk_0_@_ZN15cmDocumentation12CheckOptionsEiPKPKcS1_:bb.a
@@ -204,7 +204,7 @@ _ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i271:  ; preds = %_ZN12_GLOBAL__N_18i
   %i.dt = add nsw i32 %.0.i268, %i.db
   br label %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread"
 
-bb.q:                                             ; preds = %bb.er, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i329, %bb.as, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i313, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i306, %bb.aa, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i297, %bb.x, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i288, %bb.u, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i279, %bb.r, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i271, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i, %bb.bc, %bb.bf, %bb.bu, %bb.bv, %bb.cc, %bb.cd, %bb.ck, %bb.cl, %bb.co, %bb.cp, %bb.cs, %bb.ct, %bb.cw, %bb.cx, %bb.da, %bb.db, %bb.de, %bb.dh, %bb.dk, %bb.dn, %bb.dq, %bb.dt, %bb.dw, %bb.eg, %bb.em, %bb.dc, %bb.cy, %bb.cu, %bb.cq, %bb.cm, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit365, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit356, %bb.bg, %bb.bd, %bb.bb, %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit332", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit309", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit300", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit291", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit282"
+bb.q:                                             ; preds = %bb.er, %bb.bb, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i329, %bb.as, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i313, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i306, %bb.aa, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i297, %bb.x, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i288, %bb.u, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i279, %bb.r, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i271, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread.i, %bb.bc, %bb.bf, %bb.bu, %bb.bv, %bb.cc, %bb.cd, %bb.ck, %bb.cl, %bb.co, %bb.cp, %bb.cs, %bb.ct, %bb.cw, %bb.cx, %bb.da, %bb.db, %bb.de, %bb.dh, %bb.dk, %bb.dn, %bb.dq, %bb.dt, %bb.dw, %bb.eg, %bb.em, %bb.dc, %bb.cy, %bb.cu, %bb.cq, %bb.cm, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit365, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit356, %bb.bg, %bb.bd, %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit332", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit309", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit300", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit291", %"_ZZN15cmDocumentation12CheckOptionsEiPKPKcS1_ENK3$_0clEiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit282"
   %i.du = landingpad { ptr, i32 }
           cleanup
   br label %bb.es
@@ -607,7 +607,7 @@ bb.ba:                                            ; preds = %bb.au
 
 bb.bb:                                            ; preds = %bb.ba
   store i32 15, ptr %5, align 8, !tbaa !87
-  %20 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.as, ptr noundef nonnull @.str.122)
+  %20 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.as, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @.str.122, i64 noundef 19)
           to label %bb.bc unwind label %bb.q      ; 0 uses
 
 bb.bc:                                            ; preds = %bb.bb
@@ -1009,9 +1009,6 @@ _ZN12_GLOBAL__N_18isOptionEPKc.exit.thread3:      ; preds = %bb.b, %.tail.i, %bb
   %.0 = phi i1 [ true, %_ZN12_GLOBAL__N_18isOptionEPKc.exit.thread ], [ false, %_ZN12_GLOBAL__N_18isOptionEPKc.exit ], [ false, %bb.a ], [ false, %.tail.i ], [ false, %bb.b ]
   ret i1 %.0
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #4 align 2
 
 declare void @_ZN5cmsys11SystemTools15GetFilenameNameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8, ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #0
 

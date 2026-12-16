@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/ELFYAML?download=true
-inline.NumInlined: 17526
+inline.NumInlined: 17529
 inline.NumDeleted: 6986
 loop-unroll.NumRuntimeUnrolled: 8
 loop-unroll.NumUnrolled: 8
@@ -204,9 +204,6 @@ bb.a:
   %8 = alloca %"class.std::allocator.222", align 1 ; 3 uses
   %9 = alloca %"class.std::allocator.222", align 1 ; 3 uses
   %10 = alloca %"class.std::allocator.222", align 1 ; 3 uses
-  %11 = alloca %"class.std::allocator.222", align 1 ; 3 uses
-  %12 = alloca %"class.std::allocator.222", align 1 ; 3 uses
-  %13 = alloca %"class.std::allocator.222", align 1 ; 3 uses
   %i.c = load ptr, ptr %2, align 8, !tbaa !185    ; 18 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load i32, ptr %i.d, align 8, !tbaa !191  ; 2 uses
@@ -545,9 +542,11 @@ bb.ab:                                            ; preds = %bb.aa
   br label %bb.ai
 
 bb.ac:                                            ; preds = %bb.aa
-  call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2363, ptr noundef nonnull align 1 dereferenceable(1) %9)
-  call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %11, ptr %0, align 8, !tbaa !102
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 0, ptr %12, align 8, !tbaa !105
+  store i8 0, ptr %11, align 8, !tbaa !74
   br label %bb.ai
 
 .critedge59:                                      ; preds = %.critedge57
@@ -562,9 +561,9 @@ bb.ad:                                            ; preds = %.critedge59
   br i1 %i.dz, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad
-  call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2385, ptr noundef nonnull align 1 dereferenceable(1) %10)
-  call void @llvm.lifetime.end.p0(ptr nonnull %10) #19
+  call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
+  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2385, ptr noundef nonnull align 1 dereferenceable(1) %9)
+  call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
   br label %bb.ai
 
 bb.af:                                            ; preds = %bb.ad
@@ -574,21 +573,25 @@ bb.af:                                            ; preds = %bb.ad
   br i1 %i.ec, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %bb.af
-  call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2386, ptr noundef nonnull align 1 dereferenceable(1) %11)
-  call void @llvm.lifetime.end.p0(ptr nonnull %11) #19
+  call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
+  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2386, ptr noundef nonnull align 1 dereferenceable(1) %10)
+  call void @llvm.lifetime.end.p0(ptr nonnull %10) #19
   br label %bb.ai
 
 bb.ah:                                            ; preds = %bb.af
-  call void @llvm.lifetime.start.p0(ptr nonnull %12) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2363, ptr noundef nonnull align 1 dereferenceable(1) %12)
-  call void @llvm.lifetime.end.p0(ptr nonnull %12) #19
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %13, ptr %0, align 8, !tbaa !102
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 0, ptr %14, align 8, !tbaa !105
+  store i8 0, ptr %13, align 8, !tbaa !74
   br label %bb.ai
 
 .critedge61:                                      ; preds = %.critedge59
-  call void @llvm.lifetime.start.p0(ptr nonnull %13) #19
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.2363, ptr noundef nonnull align 1 dereferenceable(1) %13)
-  call void @llvm.lifetime.end.p0(ptr nonnull %13) #19
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %15, ptr %0, align 8, !tbaa !102
+  %16 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 0, ptr %16, align 8, !tbaa !105
+  store i8 0, ptr %15, align 8, !tbaa !74
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ae, %bb.ag, %bb.ah, %bb.ab, %bb.ac, %bb.z, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit77, %.critedge61, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit74, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit

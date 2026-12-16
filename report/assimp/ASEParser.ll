@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/assimp/original/ASEParser?download=true
-inline.NumInlined: 2104
+inline.NumInlined: 2105
 inline.NumDeleted: 836
 loop-unroll.NumCompletelyUnrolled: 11
 loop-unroll.NumRuntimeUnrolled: 4
@@ -20,7 +20,6 @@ target triple = "x86_64-pc-linux-gnu"
 %"class.std::basic_ios" = type { %"class.std::ios_base", ptr, i8, i8, ptr, ptr, ptr, ptr }
 %"class.std::ios_base" = type { ptr, i64, i64, i32, i32, i32, ptr, %"struct.std::ios_base::_Words", [8 x %"struct.std::ios_base::_Words"], i32, ptr, %"class.std::locale" }
 %"struct.std::ios_base::_Words" = type { ptr, i64 }
-%"class.std::allocator.30" = type { i8 }
 %"struct.Assimp::ASE::Material" = type <{ %"struct.Assimp::D3DS::Material.base", [7 x i8], %"class.std::vector", ptr, i8, [7 x i8] }>
 %"struct.Assimp::D3DS::Material.base" = type <{ ptr, %"class.std::__cxx11::basic_string", %struct.aiColor3D, float, float, %struct.aiColor3D, %struct.aiColor3D, i32, float, [4 x i8], %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", %"struct.Assimp::D3DS::Texture", float, %struct.aiColor3D, %"struct.Assimp::D3DS::Texture", i8 }>
 %struct.aiColor3D = type { float, float, float }
@@ -30,6 +29,7 @@ target triple = "x86_64-pc-linux-gnu"
 %"struct.std::_Vector_base<Assimp::ASE::Material, std::allocator<Assimp::ASE::Material>>::_Vector_impl" = type { %"struct.std::_Vector_base<Assimp::ASE::Material, std::allocator<Assimp::ASE::Material>>::_Vector_impl_data" }
 %"struct.std::_Vector_base<Assimp::ASE::Material, std::allocator<Assimp::ASE::Material>>::_Vector_impl_data" = type { ptr, ptr, ptr }
 %"struct.std::pair" = type { i32, float }
+%"class.std::allocator.30" = type { i8 }
 %class.aiVector3t = type { float, float, float }
 %"struct.Assimp::ASE::Face" = type { %struct.FaceWithSmoothingGroup, [8 x [3 x i32]], [3 x i32], i32, i32 }
 %struct.FaceWithSmoothingGroup = type { [3 x i32], i32 }
@@ -432,9 +432,8 @@ _ZN6Assimp3ASE6Parser15SkipToNextTokenEv.exit:    ; preds = %bb.h, %_ZN6Assimp9I
 define hidden void @_ZN6Assimp3ASE6Parser5ParseEv(ptr noundef nonnull align 8 dereferenceable(188) %0) local_unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !291 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %2 = alloca %"class.std::allocator.30", align 1 ; 3 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -445,8 +444,10 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.l = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 25
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 180 ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 4 uses
   br label %.backedge
@@ -778,41 +779,42 @@ bb.ag:                                            ; preds = %bb.af, %bb.af, %bb.
   %storemerge.i54 = select i1 %.not11.i53, ptr %i.ck, ptr %i.cm
   store ptr %storemerge.i54, ptr %0, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #27
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #27
-  call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.13, ptr noundef nonnull align 1 dereferenceable(1) %2)
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #27
+  store ptr %3, ptr %1, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %3, ptr noundef nonnull align 1 dereferenceable(9) @.str.13, i64 9, i1 false)
+  store i64 9, ptr %4, align 8
+  store i8 0, ptr %i.l, align 1
   %i.cn = invoke noundef zeroext i1 @_ZN6Assimp3ASE6Parser11ParseStringERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPKc(ptr noundef nonnull align 8 dereferenceable(188) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull @.str.14)
           to label %bb.ah unwind label %bb.ak     ; 0 uses
 
 bb.ah:                                            ; preds = %bb.ag
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #27
-  invoke void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, ptr noundef nonnull @.str.15, ptr noundef nonnull align 8 dereferenceable(32) %1)
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #27
+  invoke void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, ptr noundef nonnull @.str.15, ptr noundef nonnull align 8 dereferenceable(32) %1)
           to label %bb.ai unwind label %bb.al
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.co = load ptr, ptr %3, align 8
+  %i.co = load ptr, ptr %2, align 8
   invoke void @_ZN6Assimp3ASE6Parser7LogInfoEPKc(ptr noundef nonnull align 8 dereferenceable(188) %0, ptr noundef %i.co)
           to label %bb.aj unwind label %bb.am
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.cp = load ptr, ptr %3, align 8               ; 2 uses
-  %i.cq = icmp eq ptr %i.cp, %i.l
+  %i.cp = load ptr, ptr %2, align 8               ; 2 uses
+  %i.cq = icmp eq ptr %i.cp, %i.m
   br i1 %i.cq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %bb.aj
-  %i.cr = load i64, ptr %i.l, align 8
+  %i.cr = load i64, ptr %i.m, align 8
   %i.cs = add i64 %i.cr, 1
   call void @_ZdlPvm(ptr noundef %i.cp, i64 noundef %i.cs) #28
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.aj, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #27
   %i.ct = load ptr, ptr %1, align 8               ; 2 uses
-  %i.cu = icmp eq ptr %i.ct, %i.m
+  %i.cu = icmp eq ptr %i.ct, %3
   br i1 %i.cu, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.cv = load i64, ptr %i.m, align 8
+  %i.cv = load i64, ptr %3, align 8
   %i.cw = add i64 %i.cv, 1
   call void @_ZdlPvm(ptr noundef %i.ct, i64 noundef %i.cw) #28
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58
@@ -834,29 +836,29 @@ bb.al:                                            ; preds = %bb.ah
 bb.am:                                            ; preds = %bb.ai
   %i.cz = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.da = load ptr, ptr %3, align 8               ; 2 uses
-  %i.db = icmp eq ptr %i.da, %i.l
+  %i.da = load ptr, ptr %2, align 8               ; 2 uses
+  %i.db = icmp eq ptr %i.da, %i.m
   br i1 %i.db, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59: ; preds = %bb.am
-  %i.dc = load i64, ptr %i.l, align 8
+  %i.dc = load i64, ptr %i.m, align 8
   %i.dd = add i64 %i.dc, 1
   call void @_ZdlPvm(ptr noundef %i.da, i64 noundef %i.dd) #28
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61: ; preds = %bb.am, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59, %bb.al
   %.pn = phi { ptr, i32 } [ %i.cy, %bb.al ], [ %i.cz, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59 ], [ %i.cz, %bb.am ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #27
   br label %bb.an
 
 bb.an:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61, %bb.ak
   %.pn.pn = phi { ptr, i32 } [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61 ], [ %i.cx, %bb.ak ]
   %i.de = load ptr, ptr %1, align 8               ; 2 uses
-  %i.df = icmp eq ptr %i.de, %i.m
+  %i.df = icmp eq ptr %i.de, %3
   br i1 %i.df, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i62
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i62: ; preds = %bb.an
-  %i.dg = load i64, ptr %i.m, align 8
+  %i.dg = load i64, ptr %3, align 8
   %i.dh = add i64 %i.dg, 1
   call void @_ZdlPvm(ptr noundef %i.de, i64 noundef %i.dh) #28
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64

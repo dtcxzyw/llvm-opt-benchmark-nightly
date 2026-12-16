@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/lief/original/MetadataARM64?download=true
-inline.NumInlined: 3562
-inline.NumDeleted: 1094
+inline.NumInlined: 3582
+inline.NumDeleted: 1095
 loop-unroll.NumCompletelyUnrolled: 5
 loop-unroll.NumRuntimeUnrolled: 43
 loop-unroll.NumUnrolled: 48
@@ -119,8 +119,6 @@ target triple = "x86_64-pc-linux-gnu"
 $_ZN3fmt3v1212format_facetISt6localeE2idE = comdat any
 
 $_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv = comdat any
-
-$_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_ = comdat any
 
 $_ZNK4LIEF2PE17CHPEMetadataARM645cloneEv = comdat any
 
@@ -524,16 +522,36 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ; Function Attrs: mustprogress nounwind uwtable
 define void @_ZN4LIEF2PE17CHPEMetadataARM645parseERNS0_6ParserERNS_12BinaryStreamEj(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::unique_ptr.38") align 8 captures(none) initializes((0, 8)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(232) %1, ptr noundef nonnull align 8 dereferenceable(24) %2, i32 noundef %3) local_unnamed_addr #2 align 2 {
 bb.a:
-  %i.a = alloca i32, align 4                      ; 7 uses
   %4 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
-  %i.b = alloca i32, align 4                      ; 7 uses
   %5 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
-  %i.c = alloca i32, align 4                      ; 7 uses
   %6 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
-  %i.d = alloca i32, align 4                      ; 7 uses
   %7 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
-  %i.e = alloca i32, align 4                      ; 7 uses
   %8 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %9 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %10 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %11 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %12 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %13 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %14 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %15 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %16 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %17 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %18 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %19 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %20 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %21 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %22 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %23 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %i.a = alloca i32, align 4                      ; 7 uses
+  %24 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %i.b = alloca i32, align 4                      ; 7 uses
+  %25 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %i.c = alloca i32, align 4                      ; 7 uses
+  %26 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %i.d = alloca i32, align 4                      ; 7 uses
+  %27 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
+  %i.e = alloca i32, align 4                      ; 7 uses
+  %28 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
   %i.f = alloca i32, align 4                      ; 7 uses
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 19 uses
   %i.h = load i64, ptr %i.g, align 8, !tbaa !48   ; 3 uses
@@ -552,10 +570,10 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit.thread: ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #24
   %i.n = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !57
-  call void @llvm.lifetime.start.p0(ptr nonnull %8)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false)
-  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.o, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %8, i32 noundef 1, ptr nonnull @.str, i64 55)
-  call void @llvm.lifetime.end.p0(ptr nonnull %8)
+  call void @llvm.lifetime.start.p0(ptr nonnull %28)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %28, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.o, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %28, i32 noundef 1, ptr nonnull @.str, i64 55)
+  call void @llvm.lifetime.end.p0(ptr nonnull %28)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -591,10 +609,10 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit33.thread: ; preds = %_ZNK4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #24
   %i.aa = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !57
-  call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false)
-  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.ab, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %7, i32 noundef 1, ptr nonnull @.str.1, i64 60)
-  call void @llvm.lifetime.end.p0(ptr nonnull %7)
+  call void @llvm.lifetime.start.p0(ptr nonnull %27)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %27, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.ab, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %27, i32 noundef 1, ptr nonnull @.str.1, i64 60)
+  call void @llvm.lifetime.end.p0(ptr nonnull %27)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -629,10 +647,10 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit39.thread: ; preds = %_ZNK4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #24
   %i.am = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !57
-  call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false)
-  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.an, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %6, i32 noundef 1, ptr nonnull @.str.2, i64 71)
-  call void @llvm.lifetime.end.p0(ptr nonnull %6)
+  call void @llvm.lifetime.start.p0(ptr nonnull %26)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %26, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.an, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %26, i32 noundef 1, ptr nonnull @.str.2, i64 71)
+  call void @llvm.lifetime.end.p0(ptr nonnull %26)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -667,10 +685,10 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit45.thread: ; preds = %_ZNK4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #24
   %i.ay = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !57
-  call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false)
-  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.az, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %5, i32 noundef 1, ptr nonnull @.str.3, i64 67)
-  call void @llvm.lifetime.end.p0(ptr nonnull %5)
+  call void @llvm.lifetime.start.p0(ptr nonnull %25)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %25, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.az, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %25, i32 noundef 1, ptr nonnull @.str.3, i64 67)
+  call void @llvm.lifetime.end.p0(ptr nonnull %25)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -705,10 +723,10 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit51.thread: ; preds = %_ZNK4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24
   %i.bk = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !57
-  call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
-  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.bl, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %4, i32 noundef 1, ptr nonnull @.str.4, i64 85)
-  call void @llvm.lifetime.end.p0(ptr nonnull %4)
+  call void @llvm.lifetime.start.p0(ptr nonnull %24)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %24, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %i.bl, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %24, i32 noundef 1, ptr nonnull @.str.4, i64 85)
+  call void @llvm.lifetime.end.p0(ptr nonnull %24)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -742,7 +760,11 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit51: ; preds = %bb.j, %bb.k
 _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit57.thread: ; preds = %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit51
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #24
   %i.bw = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.bw, ptr noundef nonnull @.str.5)
+  %29 = load ptr, ptr %i.bw, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %23)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %23, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %29, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %23, i32 noundef 1, ptr nonnull @.str.5, i64 72)
+  call void @llvm.lifetime.end.p0(ptr nonnull %23)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -769,7 +791,11 @@ _ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit57: ; preds = %bb.l, %bb.m
 
 bb.n:                                             ; preds = %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit57
   %i.ce = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ce, ptr noundef nonnull @.str.6)
+  %30 = load ptr, ptr %i.ce, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %22)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %22, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %30, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %22, i32 noundef 1, ptr nonnull @.str.6, i64 73)
+  call void @llvm.lifetime.end.p0(ptr nonnull %22)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -781,7 +807,11 @@ bb.o:                                             ; preds = %_ZNK4LIEF12BinarySt
 
 bb.p:                                             ; preds = %bb.o
   %i.ch = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ch, ptr noundef nonnull @.str.7)
+  %31 = load ptr, ptr %i.ch, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %21)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %21, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %31, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %21, i32 noundef 1, ptr nonnull @.str.7, i64 74)
+  call void @llvm.lifetime.end.p0(ptr nonnull %21)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -793,7 +823,11 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.q
   %i.ck = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ck, ptr noundef nonnull @.str.8)
+  %32 = load ptr, ptr %i.ck, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %20)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %20, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %32, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %20, i32 noundef 1, ptr nonnull @.str.8, i64 78)
+  call void @llvm.lifetime.end.p0(ptr nonnull %20)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -805,7 +839,11 @@ bb.s:                                             ; preds = %bb.q
 
 bb.t:                                             ; preds = %bb.s
   %i.cn = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.cn, ptr noundef nonnull @.str.9)
+  %33 = load ptr, ptr %i.cn, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %19)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %19, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %33, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %19, i32 noundef 1, ptr nonnull @.str.9, i64 67)
+  call void @llvm.lifetime.end.p0(ptr nonnull %19)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -817,7 +855,11 @@ bb.u:                                             ; preds = %bb.s
 
 bb.v:                                             ; preds = %bb.u
   %i.cq = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.cq, ptr noundef nonnull @.str.10)
+  %34 = load ptr, ptr %i.cq, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %18)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %18, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %34, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %18, i32 noundef 1, ptr nonnull @.str.10, i64 60)
+  call void @llvm.lifetime.end.p0(ptr nonnull %18)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -829,7 +871,11 @@ bb.w:                                             ; preds = %bb.u
 
 bb.x:                                             ; preds = %bb.w
   %i.ct = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ct, ptr noundef nonnull @.str.11)
+  %35 = load ptr, ptr %i.ct, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %17)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %17, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %35, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %17, i32 noundef 1, ptr nonnull @.str.11, i64 76)
+  call void @llvm.lifetime.end.p0(ptr nonnull %17)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -841,7 +887,11 @@ bb.y:                                             ; preds = %bb.w
 
 bb.z:                                             ; preds = %bb.y
   %i.cw = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.cw, ptr noundef nonnull @.str.12)
+  %36 = load ptr, ptr %i.cw, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %16)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %16, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %36, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %16, i32 noundef 1, ptr nonnull @.str.12, i64 72)
+  call void @llvm.lifetime.end.p0(ptr nonnull %16)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -853,7 +903,11 @@ bb.aa:                                            ; preds = %bb.y
 
 bb.ab:                                            ; preds = %bb.aa
   %i.cz = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.cz, ptr noundef nonnull @.str.13)
+  %37 = load ptr, ptr %i.cz, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %15)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %15, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %37, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %15, i32 noundef 1, ptr nonnull @.str.13, i64 80)
+  call void @llvm.lifetime.end.p0(ptr nonnull %15)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -865,7 +919,11 @@ bb.ac:                                            ; preds = %bb.aa
 
 bb.ad:                                            ; preds = %bb.ac
   %i.dc = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.dc, ptr noundef nonnull @.str.14)
+  %38 = load ptr, ptr %i.dc, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %14)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %14, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %38, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %14, i32 noundef 1, ptr nonnull @.str.14, i64 80)
+  call void @llvm.lifetime.end.p0(ptr nonnull %14)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -877,7 +935,11 @@ bb.ae:                                            ; preds = %bb.ac
 
 bb.af:                                            ; preds = %bb.ae
   %i.df = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.df, ptr noundef nonnull @.str.15)
+  %39 = load ptr, ptr %i.df, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %13)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %13, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %39, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %13, i32 noundef 1, ptr nonnull @.str.15, i64 61)
+  call void @llvm.lifetime.end.p0(ptr nonnull %13)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -889,7 +951,11 @@ bb.ag:                                            ; preds = %bb.ae
 
 bb.ah:                                            ; preds = %bb.ag
   %i.di = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.di, ptr noundef nonnull @.str.16)
+  %40 = load ptr, ptr %i.di, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %12)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %12, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %40, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %12, i32 noundef 1, ptr nonnull @.str.16, i64 65)
+  call void @llvm.lifetime.end.p0(ptr nonnull %12)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -901,7 +967,11 @@ bb.ai:                                            ; preds = %bb.ag
 
 bb.aj:                                            ; preds = %bb.ai
   %i.dl = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.dl, ptr noundef nonnull @.str.17)
+  %41 = load ptr, ptr %i.dl, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %11)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %41, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %11, i32 noundef 1, ptr nonnull @.str.17, i64 73)
+  call void @llvm.lifetime.end.p0(ptr nonnull %11)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -913,7 +983,11 @@ bb.ak:                                            ; preds = %bb.ai
 
 bb.al:                                            ; preds = %bb.ak
   %i.do = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.do, ptr noundef nonnull @.str.18)
+  %42 = load ptr, ptr %i.do, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %10)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %10, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %42, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %10, i32 noundef 1, ptr nonnull @.str.18, i64 64)
+  call void @llvm.lifetime.end.p0(ptr nonnull %10)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -925,7 +999,11 @@ bb.am:                                            ; preds = %bb.ak
 
 bb.an:                                            ; preds = %bb.am
   %i.dr = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.dr, ptr noundef nonnull @.str.19)
+  %43 = load ptr, ptr %i.dr, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %9)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %9, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %43, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %9, i32 noundef 1, ptr nonnull @.str.19, i64 68)
+  call void @llvm.lifetime.end.p0(ptr nonnull %9)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -937,7 +1015,11 @@ bb.ao:                                            ; preds = %bb.am
 
 bb.ap:                                            ; preds = %bb.ao
   %i.du = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.du, ptr noundef nonnull @.str.20)
+  %44 = load ptr, ptr %i.du, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %8)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %44, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %8, i32 noundef 1, ptr nonnull @.str.20, i64 72)
+  call void @llvm.lifetime.end.p0(ptr nonnull %8)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -949,7 +1031,11 @@ bb.aq:                                            ; preds = %bb.ao
 
 bb.ar:                                            ; preds = %bb.aq
   %i.dx = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.dx, ptr noundef nonnull @.str.21)
+  %45 = load ptr, ptr %i.dx, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %7)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %45, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %7, i32 noundef 1, ptr nonnull @.str.21, i64 60)
+  call void @llvm.lifetime.end.p0(ptr nonnull %7)
   store ptr null, ptr %0, align 8, !tbaa !289
   br label %bb.bb
 
@@ -1034,7 +1120,11 @@ bb.at:                                            ; preds = %bb.as
 
 bb.au:                                            ; preds = %bb.at
   %i.ez = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ez, ptr noundef nonnull @.str.22)
+  %46 = load ptr, ptr %i.ez, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %6)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %46, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %6, i32 noundef 1, ptr nonnull @.str.22, i64 36)
+  call void @llvm.lifetime.end.p0(ptr nonnull %6)
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.at, %bb.au, %bb.as
@@ -1049,7 +1139,11 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.aw
   %i.fc = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.fc, ptr noundef nonnull @.str.23)
+  %47 = load ptr, ptr %i.fc, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %5, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %47, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %5, i32 noundef 1, ptr nonnull @.str.23, i64 48)
+  call void @llvm.lifetime.end.p0(ptr nonnull %5)
   br label %bb.ay
 
 bb.ay:                                            ; preds = %bb.aw, %bb.ax, %bb.av
@@ -1064,7 +1158,11 @@ bb.az:                                            ; preds = %bb.ay
 
 bb.ba:                                            ; preds = %bb.az
   %i.ff = call noundef nonnull align 8 dereferenceable(16) ptr @_ZN4LIEF7logging6Logger8instanceEPKc(ptr noundef nonnull @.str.162) #24
-  call void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %i.ff, ptr noundef nonnull @.str.24)
+  %48 = load ptr, ptr %i.ff, align 8, !tbaa !57
+  call void @llvm.lifetime.start.p0(ptr nonnull %4)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
+  call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %48, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %4, i32 noundef 1, ptr nonnull @.str.24, i64 53)
+  call void @llvm.lifetime.end.p0(ptr nonnull %4)
   br label %bb.bb
 
 bb.bb:                                            ; preds = %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit33.thread, %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit45.thread, %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit57.thread, %bb.p, %bb.t, %bb.x, %bb.ab, %bb.af, %bb.aj, %bb.an, %bb.ar, %bb.az, %bb.ba, %bb.ay, %bb.ap, %bb.al, %bb.ah, %bb.ad, %bb.z, %bb.v, %bb.r, %bb.n, %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit51.thread, %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit39.thread, %_ZNK4LIEF12BinaryStream4readIjEENS_6resultIT_EEv.exit.thread
@@ -1116,18 +1214,6 @@ _ZNK4LIEF12BinaryStream4peekIjEENS_6resultIT_EEv.exit: ; preds = %bb.b, %bb.c
 bb.d:                                             ; preds = %_ZNK4LIEF12BinaryStream4peekIjEENS_6resultIT_EEv.exit.thread, %_ZNK4LIEF12BinaryStream4peekIjEENS_6resultIT_EEv.exit
   %.sroa.0.sroa.2.0.extract.trunc6 = phi i64 [ 1, %_ZNK4LIEF12BinaryStream4peekIjEENS_6resultIT_EEv.exit.thread ], [ %i.p, %_ZNK4LIEF12BinaryStream4peekIjEENS_6resultIT_EEv.exit ]
   ret i64 %.sroa.0.sroa.2.0.extract.trunc6
-}
-
-; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN4LIEF7logging6Logger5debugIJEEEvPKcDpRKT_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef %1) local_unnamed_addr #2 comdat align 2 {
-  %3 = alloca %"struct.spdlog::source_loc", align 8 ; 4 uses
-  %4 = load ptr, ptr %0, align 8, !tbaa !57
-  %5 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #24
-  call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
-  tail call void @_ZN6spdlog6logger4log_IJEEEvNS_10source_locENS_5level10level_enumEN3fmt3v1217basic_string_viewIcEEDpOT_(ptr noundef nonnull align 8 dereferenceable(208) %4, ptr noundef nonnull byval(%"struct.spdlog::source_loc") align 8 %3, i32 noundef 1, ptr nonnull %1, i64 %5)
-  call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable

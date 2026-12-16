@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/z07?download=true
-inline.NumInlined: 5
+inline.NumInlined: 6
 inline.NumDeleted: 1
 loop-unroll.NumRuntimeUnrolled: 1
 loop-unroll.NumUnrolled: 1
@@ -204,8 +204,8 @@ bb.ce:                                            ; preds = %bb.cc
   store ptr %i.pi, ptr %i.pd, align 8, !tbaa !36
   br label %bb.cf
 
-bb.cf:                                            ; preds = %bb.cd, %bb.ce
-  %i.pj = phi ptr [ %i.ph, %bb.cd ], [ %i.pe, %bb.ce ] ; 23 uses
+bb.cf:                                            ; preds = %bb.ce, %bb.cd
+  %i.pj = phi ptr [ %i.pe, %bb.ce ], [ %i.ph, %bb.cd ] ; 23 uses
   %i.pk = getelementptr inbounds nuw i8, ptr %i.pj, i64 32 ; 2 uses
   store i8 1, ptr %i.pk, align 8, !tbaa !31
   %i.pl = getelementptr inbounds nuw i8, ptr %i.pj, i64 16 ; 3 uses
@@ -222,12 +222,12 @@ bb.cf:                                            ; preds = %bb.cd, %bb.ce
   %i.pq = load ptr, ptr @no_fpos, align 8, !tbaa !33 ; 2 uses
   %i.pr = getelementptr inbounds nuw i8, ptr %i.pq, i64 2
   %i.ps = load i16, ptr %i.pr, align 2, !tbaa !39
-  %i.pt = getelementptr inbounds nuw i8, ptr %i.pj, i64 34
+  %i.pt = getelementptr inbounds nuw i8, ptr %i.pj, i64 34 ; 2 uses
   store i16 %i.ps, ptr %i.pt, align 2, !tbaa !31
   %i.pu = getelementptr inbounds nuw i8, ptr %i.pq, i64 4 ; 2 uses
   %i.pv = load i32, ptr %i.pu, align 4
   %i.pw = and i32 %i.pv, 1048575                  ; 2 uses
-  %i.px = getelementptr inbounds nuw i8, ptr %i.pj, i64 36 ; 3 uses
+  %i.px = getelementptr inbounds nuw i8, ptr %i.pj, i64 36 ; 5 uses
   %i.py = load i32, ptr %i.px, align 4
   %i.pz = and i32 %i.py, -1048576
   %i.qa = or disjoint i32 %i.pz, %i.pw
@@ -244,29 +244,76 @@ bb.cf:                                            ; preds = %bb.cd, %bb.ce
   %i.qi = load i16, ptr %i.ib, align 2, !tbaa !31
   %i.qj = getelementptr inbounds nuw i8, ptr %i.pj, i64 46
   store i16 %i.qi, ptr %i.qj, align 2, !tbaa !31
-  %2 = tail call ptr @MakeWord(i32 noundef 11, ptr noundef nonnull @.str.14, ptr noundef nonnull %i.pk) ; 4 uses
-  %3 = load i8, ptr @zz_lengths, align 1, !tbaa !31 ; 2 uses
-  %4 = zext i8 %3 to i32                          ; 2 uses
-  store i32 %4, ptr @zz_size, align 4, !tbaa !9
-  %5 = zext i8 %3 to i64
-  %6 = getelementptr inbounds nuw [8 x i8], ptr @zz_free, i64 %5 ; 2 uses
-  %i.qk = load ptr, ptr %6, align 8, !tbaa !36    ; 4 uses
+  store i32 9, ptr @zz_size, align 4, !tbaa !9
+  %i.qk = load ptr, ptr getelementptr inbounds nuw (i8, ptr @zz_free, i64 72), align 8, !tbaa !36 ; 4 uses
   %i.ql = icmp eq ptr %i.qk, null
-  br i1 %i.ql, label %bb.cg, label %bb.ch
+  br i1 %i.ql, label %2, label %5
 
-bb.cg:                                            ; preds = %bb.cf
+2:                                                ; preds = %bb.cf
+  %3 = tail call ptr @GetMemory(i32 noundef 9, ptr noundef nonnull %i.pk) #7 ; 2 uses
+  store ptr %3, ptr @zz_hold, align 8, !tbaa !36
+  %.pre579 = load i32, ptr @zz_size, align 4, !tbaa !9
+  %4 = trunc i32 %.pre579 to i8
+  br label %MakeWord.exit
+
+5:                                                ; preds = %bb.cf
+  store ptr %i.qk, ptr @zz_hold, align 8, !tbaa !36
+  %6 = load ptr, ptr %i.qk, align 8, !tbaa !31
+  store ptr %6, ptr getelementptr inbounds nuw (i8, ptr @zz_free, i64 72), align 8, !tbaa !36
+  br label %MakeWord.exit
+
+MakeWord.exit:                                    ; preds = %2, %5
+  %7 = phi i8 [ %4, %2 ], [ 9, %5 ]
+  %8 = phi ptr [ %3, %2 ], [ %i.qk, %5 ]          ; 15 uses
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 33
+  store i8 %7, ptr %9, align 1, !tbaa !31
+  %10 = getelementptr inbounds nuw i8, ptr %8, i64 32
+  store i8 11, ptr %10, align 8, !tbaa !31
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 24
+  store ptr %8, ptr %11, align 8, !tbaa !31
+  %12 = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 3 uses
+  store ptr %8, ptr %12, align 8, !tbaa !31
+  %13 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store ptr %8, ptr %13, align 8, !tbaa !31
+  store ptr %8, ptr %8, align 8, !tbaa !31
+  %14 = getelementptr inbounds nuw i8, ptr %8, i64 64
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %14, ptr noundef nonnull align 1 dereferenceable(3) @.str.14, i64 3, i1 false) #7
+  %15 = load i16, ptr %i.pt, align 2, !tbaa !39
+  %16 = getelementptr inbounds nuw i8, ptr %8, i64 34
+  store i16 %15, ptr %16, align 2, !tbaa !31
+  %17 = load i32, ptr %i.px, align 4
+  %18 = and i32 %17, 1048575                      ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %8, i64 36 ; 3 uses
+  %20 = load i32, ptr %19, align 4
+  %21 = and i32 %20, -1048576
+  %22 = or disjoint i32 %21, %18
+  store i32 %22, ptr %19, align 4
+  %23 = load i32, ptr %i.px, align 4
+  %24 = and i32 %23, -1048576
+  %25 = or disjoint i32 %24, %18
+  store i32 %25, ptr %19, align 4
+  %26 = load i8, ptr @zz_lengths, align 1, !tbaa !31 ; 2 uses
+  %27 = zext i8 %26 to i32                        ; 2 uses
+  store i32 %27, ptr @zz_size, align 4, !tbaa !9
+  %28 = zext i8 %26 to i64
+  %29 = getelementptr inbounds nuw [8 x i8], ptr @zz_free, i64 %28 ; 2 uses
+  %30 = load ptr, ptr %29, align 8, !tbaa !36     ; 4 uses
+  %31 = icmp eq ptr %30, null
+  br i1 %31, label %bb.cg, label %bb.ch
+
+bb.cg:                                            ; preds = %MakeWord.exit
   %i.qm = load ptr, ptr @no_fpos, align 8, !tbaa !33
-  %i.qn = tail call ptr @GetMemory(i32 noundef %4, ptr noundef %i.qm) #7
+  %i.qn = tail call ptr @GetMemory(i32 noundef %27, ptr noundef %i.qm) #7
   br label %bb.ci
 
-bb.ch:                                            ; preds = %bb.cf
-  store ptr %i.qk, ptr @zz_hold, align 8, !tbaa !36
-  %i.qo = load ptr, ptr %i.qk, align 8, !tbaa !31
-  store ptr %i.qo, ptr %6, align 8, !tbaa !36
+bb.ch:                                            ; preds = %MakeWord.exit
+  store ptr %30, ptr @zz_hold, align 8, !tbaa !36
+  %i.qo = load ptr, ptr %30, align 8, !tbaa !31
+  store ptr %i.qo, ptr %29, align 8, !tbaa !36
   br label %bb.ci
 
 bb.ci:                                            ; preds = %bb.cg, %bb.ch
-  %i.qp = phi ptr [ %i.qn, %bb.cg ], [ %i.qk, %bb.ch ] ; 12 uses
+  %i.qp = phi ptr [ %i.qn, %bb.cg ], [ %30, %bb.ch ] ; 12 uses
   %i.qq = getelementptr inbounds nuw i8, ptr %i.qp, i64 32
   store i8 0, ptr %i.qq, align 8, !tbaa !31
   %i.qr = getelementptr inbounds nuw i8, ptr %i.qp, i64 24
@@ -295,21 +342,18 @@ bb.ci:                                            ; preds = %bb.cg, %bb.ch
   store ptr %i.rb, ptr %i.rc, align 8, !tbaa !31
   %i.rd = load ptr, ptr @xx_link, align 8, !tbaa !36 ; 4 uses
   store ptr %i.rd, ptr @zz_res, align 8, !tbaa !36
-  store ptr %2, ptr @zz_hold, align 8, !tbaa !36
-  %7 = icmp eq ptr %2, null
+  store ptr %8, ptr @zz_hold, align 8, !tbaa !36
   %i.re = icmp eq ptr %i.rd, null
-  %or.cond21 = select i1 %7, i1 true, i1 %i.re
-  br i1 %or.cond21, label %bb.ck, label %bb.cj
+  br i1 %i.re, label %bb.ck, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
-  %8 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %i.rf = load ptr, ptr %8, align 8, !tbaa !31    ; 3 uses
+  %i.rf = load ptr, ptr %12, align 8, !tbaa !31   ; 3 uses
   store ptr %i.rf, ptr @zz_tmp, align 8, !tbaa !36
   %i.rg = getelementptr inbounds nuw i8, ptr %i.rd, i64 16 ; 2 uses
   %i.rh = load ptr, ptr %i.rg, align 8, !tbaa !31 ; 2 uses
-  store ptr %i.rh, ptr %8, align 8, !tbaa !31
+  store ptr %i.rh, ptr %12, align 8, !tbaa !31
   %i.ri = getelementptr inbounds nuw i8, ptr %i.rh, i64 24
-  store ptr %2, ptr %i.ri, align 8, !tbaa !31
+  store ptr %8, ptr %i.ri, align 8, !tbaa !31
   store ptr %i.rf, ptr %i.rg, align 8, !tbaa !31
   %i.rj = getelementptr inbounds nuw i8, ptr %i.rf, i64 24
   store ptr %i.rd, ptr %i.rj, align 8, !tbaa !31
@@ -516,6 +560,9 @@ bb.cy:                                            ; preds = %bb.bb
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #3
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #5

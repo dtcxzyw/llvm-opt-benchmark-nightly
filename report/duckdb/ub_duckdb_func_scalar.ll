@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/duckdb/original/ub_duckdb_func_scalar?download=true
-inline.NumInlined: 4066
-inline.NumDeleted: 1631
+inline.NumInlined: 4080
+inline.NumDeleted: 1632
 loop-unroll.NumCompletelyUnrolled: 24
 loop-unroll.NumRuntimeUnrolled: 17
 loop-unroll.NumUnrolled: 41
@@ -203,9 +203,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit: ; preds = %bb
   store i8 0, ptr %i.e, align 8, !tbaa !172
   ret void
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN6duckdb17InternalExceptionC2IJRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_EEERKS7_DpOT_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %3) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !664 {
@@ -610,7 +607,9 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.gy, label %bb.at, label %bb.au
 
 bb.at:                                            ; preds = %bb.as
-  %49 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.23) ; 0 uses
+  %49 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %50 = load i64, ptr %49, align 8, !tbaa !173
+  %51 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %50, ptr noundef nonnull @.str.23, i64 noundef 68) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %13, i64 noundef %i.eu)
   %i.gz = load i64, ptr %13, align 8, !tbaa !169
@@ -682,7 +681,9 @@ bb.bd:                                            ; preds = %bb.bb, %bb.bb
   br i1 %i.hm, label %bb.be, label %bb.bg
 
 bb.be:                                            ; preds = %bb.bd
-  %50 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.24) ; 0 uses
+  %52 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %53 = load i64, ptr %52, align 8, !tbaa !173
+  %54 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %53, ptr noundef nonnull @.str.24, i64 noundef 35) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %14, i64 noundef %i.eu)
   %i.hn = load i64, ptr %14, align 8, !tbaa !169
@@ -691,7 +692,9 @@ bb.be:                                            ; preds = %bb.bd
   br label %.thread660
 
 bb.bf:                                            ; preds = %bb.bb
-  %51 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.25) ; 0 uses
+  %55 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %56 = load i64, ptr %55, align 8, !tbaa !173
+  %57 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %56, ptr noundef nonnull @.str.25, i64 noundef 38) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %15, i64 noundef %i.eu)
   %i.ho = load i64, ptr %15, align 8, !tbaa !169
@@ -705,7 +708,9 @@ bb.bg:                                            ; preds = %bb.bd, %bb.bb, %bb.
   br i1 %i.hp, label %bb.bh, label %bb.fa
 
 bb.bh:                                            ; preds = %bb.bg
-  %52 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.26) ; 0 uses
+  %58 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %59 = load i64, ptr %58, align 8, !tbaa !173
+  %60 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %59, ptr noundef nonnull @.str.26, i64 noundef 61) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %16, i64 noundef %i.eu)
   %i.hq = load i64, ptr %16, align 8, !tbaa !169
@@ -862,7 +867,9 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bu, %bb.
   br label %bb.bx
 
 bb.bw:                                            ; preds = %bb.bu
-  %53 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.31) ; 0 uses
+  %61 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %62 = load i64, ptr %61, align 8, !tbaa !173
+  %63 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %62, ptr noundef nonnull @.str.31, i64 noundef 31) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %21, i64 noundef %i.eu)
   %i.jl = load i64, ptr %21, align 8, !tbaa !169
@@ -891,7 +898,9 @@ bb.bz:                                            ; preds = %bb.ai
   br i1 %i.jr, label %bb.ca, label %bb.fa
 
 bb.ca:                                            ; preds = %bb.bz
-  %54 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.33) ; 0 uses
+  %64 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %65 = load i64, ptr %64, align 8, !tbaa !173
+  %66 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %65, ptr noundef nonnull @.str.33, i64 noundef 54) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %23, i64 noundef %i.eu)
   %i.js = load i64, ptr %23, align 8, !tbaa !169
@@ -914,7 +923,9 @@ bb.cb:                                            ; preds = %bb.ai
   ]
 
 bb.cc:                                            ; preds = %bb.cb, %bb.cb, %bb.cb
-  %55 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.34) ; 0 uses
+  %67 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %68 = load i64, ptr %67, align 8, !tbaa !173
+  %69 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %68, ptr noundef nonnull @.str.34, i64 noundef 80) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %24, i64 noundef %i.eu)
   %i.jt = load i64, ptr %24, align 8, !tbaa !169
@@ -932,7 +943,9 @@ bb.ce:                                            ; preds = %bb.cb, %bb.cb
   br i1 %i.jw, label %bb.cf, label %bb.ch
 
 bb.cf:                                            ; preds = %bb.ce
-  %56 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.35) ; 0 uses
+  %70 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %71 = load i64, ptr %70, align 8, !tbaa !173
+  %72 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %71, ptr noundef nonnull @.str.35, i64 noundef 35) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %25, i64 noundef %i.eu)
   %i.jx = load i64, ptr %25, align 8, !tbaa !169
@@ -941,7 +954,9 @@ bb.cf:                                            ; preds = %bb.ce
   br label %.thread660
 
 bb.cg:                                            ; preds = %bb.cb
-  %57 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.36) ; 0 uses
+  %73 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %74 = load i64, ptr %73, align 8, !tbaa !173
+  %75 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %74, ptr noundef nonnull @.str.36, i64 noundef 38) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %26, i64 noundef %i.eu)
   %i.jy = load i64, ptr %26, align 8, !tbaa !169
@@ -956,7 +971,9 @@ bb.ch:                                            ; preds = %bb.ce, %bb.cb, %bb.
   br i1 %or.cond25, label %bb.ci, label %bb.fa
 
 bb.ci:                                            ; preds = %bb.ch
-  %58 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.37) ; 0 uses
+  %76 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %77 = load i64, ptr %76, align 8, !tbaa !173
+  %78 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %77, ptr noundef nonnull @.str.37, i64 noundef 63) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %27) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %27, i64 noundef %i.eu)
   %i.ka = load i64, ptr %27, align 8, !tbaa !169
@@ -969,7 +986,9 @@ bb.cj:                                            ; preds = %bb.ai
   br i1 %i.kb, label %bb.ck, label %bb.cl
 
 bb.ck:                                            ; preds = %bb.cj
-  %59 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.38) ; 0 uses
+  %79 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %80 = load i64, ptr %79, align 8, !tbaa !173
+  %81 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %80, ptr noundef nonnull @.str.38, i64 noundef 38) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %28, i64 noundef %i.eu)
   %i.kc = load i64, ptr %28, align 8, !tbaa !169
@@ -983,7 +1002,9 @@ bb.cl:                                            ; preds = %bb.cj
   br i1 %or.cond27, label %bb.cm, label %bb.fa
 
 bb.cm:                                            ; preds = %bb.cl
-  %60 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.39) ; 0 uses
+  %82 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %83 = load i64, ptr %82, align 8, !tbaa !173
+  %84 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %83, ptr noundef nonnull @.str.39, i64 noundef 65) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %29, i64 noundef %i.eu)
   %i.ke = load i64, ptr %29, align 8, !tbaa !169
@@ -1009,7 +1030,9 @@ bb.co:                                            ; preds = %bb.cn, %bb.cn, %bb.
   br label %bb.cq
 
 bb.cp:                                            ; preds = %bb.cn
-  %61 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.40) ; 0 uses
+  %85 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %86 = load i64, ptr %85, align 8, !tbaa !173
+  %87 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %86, ptr noundef nonnull @.str.40, i64 noundef 31) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #29
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %30, i64 noundef %i.eu)
   %i.kh = load i64, ptr %30, align 8, !tbaa !169
@@ -1153,7 +1176,9 @@ bb.dd:                                            ; preds = %bb.dc
   br label %bb.df
 
 bb.de:                                            ; preds = %bb.dc
-  %62 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull @.str.43) ; 0 uses
+  %88 = getelementptr inbounds nuw i8, ptr %3, i64 72
+  %89 = load i64, ptr %88, align 8, !tbaa !173
+  %90 = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.o, i64 noundef 0, i64 noundef %89, ptr noundef nonnull @.str.43, i64 noundef 14) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %36) #29
   %i.lr = load i64, ptr %i.a, align 8, !tbaa !169
   call void @_ZN6duckdb12optional_idxC2Em(ptr noundef nonnull align 8 dereferenceable(8) %36, i64 noundef %i.lr)

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cvc5/original/sygus_inference?download=true
-inline.NumInlined: 1780
-inline.NumDeleted: 705
+inline.NumInlined: 1806
+inline.NumDeleted: 724
 begin_hunk_0_@_ZN4cvc58internal13preprocessing6passes14SygusInference10solveSygusERKSt6vectorINS0_12NodeTemplateILb1EEESaIS6_EERS8_SB_:bb.a
   store i64 %i.lh, ptr %i.lb, align 8
   %i.li = icmp eq i64 %i.lf, 0
@@ -202,7 +202,13 @@ bb.dc:                                            ; preds = %bb.db
   %.not1369 = icmp eq ptr %i.nf, @_ZN4cvc58internal7null_osE
   %.not.i280 = icmp eq ptr %i.nf, null
   %or.cond1375 = or i1 %.not1369, %.not.i280
-  br i1 %or.cond1375, label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305.thread, label %bb.dd
+  br i1 %or.cond1375, label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit346.thread, label %bb.dd
+
+_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit346.thread: ; preds = %bb.dc
+  call void @_ZN4cvc58internal6theory11quantifiers11QAttributesD2Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %45) #19
+  call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
+  %.pre22142482 = load ptr, ptr %39, align 8, !tbaa !33
+  br label %.critedge
 
 bb.dd:                                            ; preds = %bb.dc
   %i.ng = load ptr, ptr %i.nf, align 8, !tbaa !22
@@ -605,19 +611,11 @@ bb.hi:                                            ; preds = %bb.hb, %bb.gy
   call void @llvm.lifetime.end.p0(ptr nonnull %52) #19
   br label %.loopexit.split-lp1418
 
-_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305.thread: ; preds = %bb.dc
-  call void @_ZN4cvc58internal6theory11quantifiers11QAttributesD2Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %45) #19
-  call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
-  br label %.critedge
-
 _ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305: ; preds = %.noexc1062, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit423, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit434
   call void @_ZN4cvc58internal6theory11quantifiers11QAttributesD2Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80) %45) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
-  br i1 %i.ne, label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305._ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449_crit_edge, label %.critedge
-
-_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305._ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449_crit_edge: ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305
-  %.pre1954 = load ptr, ptr %39, align 8, !tbaa !33
-  br label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449
+  %.pre2214 = load ptr, ptr %39, align 8, !tbaa !33 ; 2 uses
+  br i1 %i.ne, label %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449, label %.critedge
 
 .loopexit.split-lp1418:                           ; preds = %.loopexit.split-lp1418.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.gh, %.body424, %bb.hh, %bb.dk
   %.pn180.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %i.ot, %bb.dk ], [ %.pn132, %.body424 ], [ %.pn130, %bb.hh ], [ %.pn180.pn.pn.pn.pn, %bb.gh ], [ %lpad.loopexit.split-lp2829, %.loopexit.split-lp1418.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
@@ -629,8 +627,8 @@ bb.hj:                                            ; preds = %.loopexit.split-lp1
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
   br label %bb.kq
 
-_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449: ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305._ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449_crit_edge, %bb.cr
-  %i.ado = phi ptr [ %.pre1954, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305._ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449_crit_edge ], [ %i.me, %bb.cr ] ; 2 uses
+_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit449: ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305, %bb.cr
+  %i.ado = phi ptr [ %.pre2214, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305 ], [ %i.me, %bb.cr ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %53) #19
   store ptr %i.ado, ptr %53, align 8, !tbaa !49
   %.not.i450 = icmp eq ptr %.sroa.131317.01721, %.sroa.26.01720
@@ -1033,9 +1031,9 @@ _ZNSt6vectorIN4cvc58internal12NodeTemplateILb1EEESaIS3_EED2Ev.exit572: ; preds =
   br i1 %.not1364, label %.critedge202, label %bb.au
 
 .loopexit.split-lp1403:                           ; preds = %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp1391.loopexit.split-lp, %.loopexit.split-lp1403.loopexit.split-lp, %.loopexit.split-lp1403.loopexit, %bb.jt, %bb.ix, %bb.ig
-  %.sroa.26.7 = phi ptr [ %.sroa.26.3, %bb.jt ], [ %.sroa.26.1, %bb.ig ], [ %.sroa.26.1, %bb.ix ], [ %.sroa.131317.01721, %.loopexit.split-lp1403.loopexit.split-lp ], [ %.sroa.131317.31712, %.loopexit.split-lp1391.loopexit.split-lp ], [ %.sroa.26.2.ph.ph, %.loopexit.split-lp1403.loopexit ], [ %.sroa.26.1, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  %.sroa.01311.7 = phi ptr [ %.sroa.01311.3, %bb.jt ], [ %.sroa.01311.1, %bb.ig ], [ %.sroa.01311.1, %bb.ix ], [ %.sroa.01311.01722, %.loopexit.split-lp1403.loopexit.split-lp ], [ %.sroa.01311.41713, %.loopexit.split-lp1391.loopexit.split-lp ], [ %.sroa.01311.2.ph.ph, %.loopexit.split-lp1403.loopexit ], [ %.sroa.01311.1, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  %.pn173.pn.pn.pn = phi { ptr, i32 } [ %i.anv, %bb.jt ], [ %.pn136, %bb.ig ], [ %.pn134, %bb.ix ], [ %lpad.loopexit.split-lp1426, %.loopexit.split-lp1403.loopexit.split-lp ], [ %lpad.loopexit.split-lp2810, %.loopexit.split-lp1391.loopexit.split-lp ], [ %lpad.loopexit1425, %.loopexit.split-lp1403.loopexit ], [ %lpad.loopexit.split-lp2817, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.26.7 = phi ptr [ %.sroa.26.1, %bb.ix ], [ %.sroa.26.1, %bb.ig ], [ %.sroa.26.3, %bb.jt ], [ %.sroa.131317.01721, %.loopexit.split-lp1403.loopexit.split-lp ], [ %.sroa.131317.31712, %.loopexit.split-lp1391.loopexit.split-lp ], [ %.sroa.26.2.ph.ph, %.loopexit.split-lp1403.loopexit ], [ %.sroa.26.1, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.sroa.01311.7 = phi ptr [ %.sroa.01311.1, %bb.ix ], [ %.sroa.01311.1, %bb.ig ], [ %.sroa.01311.3, %bb.jt ], [ %.sroa.01311.01722, %.loopexit.split-lp1403.loopexit.split-lp ], [ %.sroa.01311.41713, %.loopexit.split-lp1391.loopexit.split-lp ], [ %.sroa.01311.2.ph.ph, %.loopexit.split-lp1403.loopexit ], [ %.sroa.01311.1, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn173.pn.pn.pn = phi { ptr, i32 } [ %.pn134, %bb.ix ], [ %.pn136, %bb.ig ], [ %i.anv, %bb.jt ], [ %lpad.loopexit.split-lp1426, %.loopexit.split-lp1403.loopexit.split-lp ], [ %lpad.loopexit.split-lp2810, %.loopexit.split-lp1391.loopexit.split-lp ], [ %lpad.loopexit1425, %.loopexit.split-lp1403.loopexit ], [ %lpad.loopexit.split-lp2817, %.loopexit.split-lp1386.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @llvm.lifetime.end.p0(ptr nonnull %53) #19
   br label %bb.kq
 
@@ -1059,9 +1057,9 @@ bb.kr:                                            ; preds = %bb.kq, %bb.cc
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #19
   br label %.loopexit.split-lp
 
-.critedge:                                        ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305.thread
-  %78 = load ptr, ptr %39, align 8, !tbaa !33     ; 3 uses
-  %i.arr = load i64, ptr %78, align 8             ; 3 uses
+.critedge:                                        ; preds = %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit346.thread
+  %.pre22142483 = phi ptr [ %.pre22142482, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit346.thread ], [ %.pre2214, %_ZN4cvc58internal11Cvc5ostreamlsEPFRSoS2_E.exit305 ] ; 3 uses
+  %i.arr = load i64, ptr %.pre22142483, align 8   ; 3 uses
   %i.ars = and i64 %i.arr, 1152920405095219200
   %.not.i.i573 = icmp eq i64 %i.ars, 1152920405095219200
   br i1 %.not.i.i573, label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit575, label %bb.ks, !prof !35
@@ -1071,12 +1069,12 @@ bb.ks:                                            ; preds = %.critedge
   %i.aru = and i64 %i.art, 1152920405095219200    ; 2 uses
   %i.arv = and i64 %i.arr, -1152920405095219201
   %i.arw = or disjoint i64 %i.aru, %i.arv
-  store i64 %i.arw, ptr %78, align 8
+  store i64 %i.arw, ptr %.pre22142483, align 8
   %i.arx = icmp eq i64 %i.aru, 0
   br i1 %i.arx, label %bb.kt, label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit575, !prof !35
 
 bb.kt:                                            ; preds = %bb.ks
-  invoke void @_ZN4cvc58internal4expr9NodeValue15markForDeletionEv(ptr noundef nonnull align 8 dereferenceable(24) %78)
+  invoke void @_ZN4cvc58internal4expr9NodeValue15markForDeletionEv(ptr noundef nonnull align 8 dereferenceable(24) %.pre22142483)
           to label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit575 unwind label %bb.ku
 
 bb.ku:                                            ; preds = %bb.kt

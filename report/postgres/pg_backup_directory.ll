@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/postgres/original/pg_backup_directory?download=true
-inline.NumInlined: 1
+inline.NumInlined: 4
 inline.NumDeleted: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
@@ -11,7 +11,6 @@ target triple = "x86_64-pc-linux-gnu"
 
 @.str = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.1 = private unnamed_addr constant [30 x i8] c"no output directory specified\00", align 1
-@.str.2 = private unnamed_addr constant [8 x i8] c"toc.dat\00", align 1
 @.str.3 = private unnamed_addr constant [2 x i8] c"r\00", align 1
 @.str.4 = private unnamed_addr constant [35 x i8] c"could not open input file \22%s\22: %m\00", align 1
 @.str.5 = private unnamed_addr constant [29 x i8] c"could not close TOC file: %m\00", align 1
@@ -44,7 +43,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local void @InitArchiveFmt_Directory(ptr noundef initializes((216, 360), (368, 408), (592, 600)) %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [1024 x i8], align 16             ; 5 uses
+  %i.a = alloca [1024 x i8], align 16             ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 216
   store ptr @_ArchiveEntry, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 224
@@ -125,25 +124,42 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %.val = load ptr, ptr %i.z, align 8
-  %.val.val = load ptr, ptr %.val, align 8
-  call fastcc void @setFilePath(ptr %.val.val, ptr noundef %i.a, ptr noundef nonnull @.str.2)
-  %1 = call ptr @InitDiscoverCompressFileHandle(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.3) #12 ; 3 uses
-  %2 = icmp eq ptr %1, null
-  br i1 %2, label %bb.g, label %bb.h
+  %.val.val = load ptr, ptr %.val, align 8        ; 3 uses
+  %1 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.val.val) #14
+  %2 = add i64 %1, -1016
+  %3 = icmp ult i64 %2, -1025
+  br i1 %3, label %4, label %setFilePath.exit
 
-bb.g:                                             ; preds = %bb.f
+4:                                                ; preds = %bb.f
+  tail call void (i32, i32, ptr, ...) @pg_log_generic(i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.27, ptr noundef nonnull %.val.val) #12
+  tail call void @exit_nicely(i32 noundef 1) #13
+  unreachable
+
+setFilePath.exit:                                 ; preds = %bb.f
+  %5 = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) %.val.val) #12 ; 0 uses
+  %strlen.i = call i64 @strlen(ptr nonnull dereferenceable(1) %i.a)
+  %endptr.i = getelementptr inbounds i8, ptr %i.a, i64 %strlen.i
+  store i16 47, ptr %endptr.i, align 1
+  %strlen = call i64 @strlen(ptr nonnull dereferenceable(1) %i.a)
+  %endptr = getelementptr inbounds i8, ptr %i.a, i64 %strlen
+  store i64 32758180201328500, ptr %endptr, align 1
+  %6 = call ptr @InitDiscoverCompressFileHandle(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.3) #12 ; 3 uses
+  %7 = icmp eq ptr %6, null
+  br i1 %7, label %bb.g, label %bb.h
+
+bb.g:                                             ; preds = %setFilePath.exit
   call void (i32, i32, ptr, ...) @pg_log_generic(i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.4, ptr noundef nonnull %i.a) #12
   call void @exit_nicely(i32 noundef 1) #13
   unreachable
 
-bb.h:                                             ; preds = %bb.f
-  store ptr %1, ptr %i.aa, align 8
+bb.h:                                             ; preds = %setFilePath.exit
+  store ptr %6, ptr %i.aa, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 2 uses
   store i32 3, ptr %i.ah, align 8
   call void @ReadHead(ptr noundef nonnull %0) #12
   store i32 5, ptr %i.ah, align 8
   call void @ReadToc(ptr noundef nonnull %0) #12
-  %i.ai = call zeroext i1 @EndCompressFileHandle(ptr noundef nonnull %1) #12
+  %i.ai = call zeroext i1 @EndCompressFileHandle(ptr noundef nonnull %6) #12
   br i1 %i.ai, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
@@ -339,20 +355,37 @@ bb.c:                                             ; preds = %bb.a
 define internal void @_CloseArchive(ptr noundef %0) #0 {
 bb.a:
   %1 = alloca %struct.pg_compress_specification, align 8 ; 5 uses
-  %i.a = alloca [1024 x i8], align 16             ; 5 uses
+  %i.a = alloca [1024 x i8], align 16             ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 592
   %i.c = load ptr, ptr %i.b, align 8              ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 584
   %i.e = load i32, ptr %i.d, align 8
   %i.f = icmp eq i32 %i.e, 1
-  br i1 %i.f, label %bb.b, label %bb.i
+  br i1 %i.f, label %2, label %bb.i
 
-bb.b:                                             ; preds = %bb.a
+2:                                                ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
-  %.val.val = load ptr, ptr %i.c, align 8
-  call fastcc void @setFilePath(ptr %.val.val, ptr noundef %i.a, ptr noundef nonnull @.str.2)
+  %.val.val = load ptr, ptr %i.c, align 8         ; 3 uses
+  %3 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.val.val) #14
+  %4 = add i64 %3, -1016
+  %5 = icmp ult i64 %4, -1025
+  br i1 %5, label %6, label %bb.b
+
+6:                                                ; preds = %2
+  tail call void (i32, i32, ptr, ...) @pg_log_generic(i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.27, ptr noundef nonnull %.val.val) #12
+  tail call void @exit_nicely(i32 noundef 1) #13
+  unreachable
+
+bb.b:                                             ; preds = %2
+  %7 = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) %.val.val) #12 ; 0 uses
+  %strlen.i = call i64 @strlen(ptr nonnull dereferenceable(1) %i.a)
+  %endptr.i = getelementptr inbounds i8, ptr %i.a, i64 %strlen.i
+  store i16 47, ptr %endptr.i, align 1
+  %strlen = call i64 @strlen(ptr nonnull dereferenceable(1) %i.a)
+  %endptr = getelementptr inbounds i8, ptr %i.a, i64 %strlen
+  store i64 32758180201328500, ptr %endptr, align 1
   %i.g = call ptr @ParallelBackupStart(ptr noundef nonnull %0) #12
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 3 uses
   store ptr %i.g, ptr %i.h, align 8
@@ -422,7 +455,7 @@ bb.a:
 define internal void @_PrintTocData(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
-  %i.b = alloca [1024 x i8], align 16             ; 8 uses
+  %i.b = alloca [1024 x i8], align 16             ; 13 uses
   %i.c = alloca [1024 x i8], align 16             ; 6 uses
   %i.d = alloca [1025 x i8], align 16             ; 4 uses
   %i.e = alloca [1024 x i8], align 16             ; 4 uses
@@ -438,7 +471,7 @@ bb.b:                                             ; preds = %bb.a
   %i.k = load ptr, ptr %i.j, align 8
   %i.l = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.k, ptr noundef nonnull dereferenceable(6) @.str.6) #14
   %i.m = icmp eq i32 %i.l, 0
-  %i.n = getelementptr i8, ptr %0, i64 592        ; 3 uses
+  %i.n = getelementptr i8, ptr %0, i64 592        ; 4 uses
   br i1 %i.m, label %bb.c, label %bb.m
 
 bb.c:                                             ; preds = %bb.b
@@ -450,27 +483,49 @@ bb.c:                                             ; preds = %bb.b
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.q = load i32, ptr %i.p, align 8
   %i.r = icmp slt i32 %i.q, 69632
-  br i1 %i.r, label %bb.e, label %bb.d
+  br i1 %i.r, label %bb.d, label %7
 
 bb.d:                                             ; preds = %bb.c
-  %i.s = load ptr, ptr %i.h, align 8
-  br label %bb.e
+  %.val22.i = load ptr, ptr %i.n, align 8
+  %i.s = load ptr, ptr %.val22.i, align 8         ; 3 uses
+  %2 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.s) #14
+  %3 = add i64 %2, -1014
+  %4 = icmp ult i64 %3, -1025
+  br i1 %4, label %5, label %bb.e
 
-bb.e:                                             ; preds = %bb.d, %bb.c
-  %.sink.i = phi ptr [ %i.s, %bb.d ], [ @.str.13, %bb.c ]
+5:                                                ; preds = %bb.d
+  tail call void (i32, i32, ptr, ...) @pg_log_generic(i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.27, ptr noundef nonnull %i.s) #12
+  tail call void @exit_nicely(i32 noundef 1) #13
+  unreachable
+
+bb.e:                                             ; preds = %bb.d
+  %6 = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.b, ptr noundef nonnull dereferenceable(1) %i.s) #12 ; 0 uses
+  %strlen.i.i = call i64 @strlen(ptr nonnull dereferenceable(1) %i.b)
+  %endptr.i.i = getelementptr inbounds i8, ptr %i.b, i64 %strlen.i.i
+  store i16 47, ptr %endptr.i.i, align 1
+  %strlen.i = call i64 @strlen(ptr nonnull dereferenceable(1) %i.b)
+  %i.t = getelementptr inbounds i8, ptr %i.b, i64 %strlen.i
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.t, ptr noundef nonnull align 1 dereferenceable(10) @.str.13, i64 10, i1 false)
+  br label %9
+
+7:                                                ; preds = %bb.c
+  %8 = load ptr, ptr %i.h, align 8
   %.val.i = load ptr, ptr %i.n, align 8
   %.val.val.i = load ptr, ptr %.val.i, align 8
-  call fastcc void @setFilePath(ptr %.val.val.i, ptr noundef %i.b, ptr noundef %.sink.i)
-  %2 = call ptr @InitDiscoverCompressFileHandle(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.3) #12 ; 7 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %i.o, i64 16 ; 3 uses
-  store ptr %2, ptr %i.t, align 8
-  %3 = icmp eq ptr %2, null
-  br i1 %3, label %bb.f, label %.preheader.i
+  call fastcc void @setFilePath(ptr %.val.val.i, ptr noundef %i.b, ptr noundef %8)
+  br label %9
 
-.preheader.i:                                     ; preds = %bb.e
-  %i.u = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+9:                                                ; preds = %7, %bb.e
+  %10 = call ptr @InitDiscoverCompressFileHandle(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.3) #12 ; 7 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.o, i64 16 ; 3 uses
+  store ptr %10, ptr %11, align 8
+  %12 = icmp eq ptr %10, null
+  br i1 %12, label %bb.f, label %.preheader.i
+
+.preheader.i:                                     ; preds = %9
+  %i.u = getelementptr inbounds nuw i8, ptr %10, i64 32 ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8
-  %i.w = call ptr %i.v(ptr noundef nonnull %i.c, i32 noundef 1024, ptr noundef nonnull %2) #12, !inline_history !7
+  %i.w = call ptr %i.v(ptr noundef nonnull %i.c, i32 noundef 1024, ptr noundef nonnull %10) #12, !inline_history !7
   %.not1.i = icmp eq ptr %i.w, null
   br i1 %.not1.i, label %._crit_edge.i, label %.lr.ph.i
 
@@ -478,7 +533,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   br label %bb.g
 
-bb.f:                                             ; preds = %bb.e
+bb.f:                                             ; preds = %9
   call void (i32, i32, ptr, ...) @pg_log_generic(i32 noundef 4, i32 noundef 0, ptr noundef nonnull @.str.14, ptr noundef nonnull %i.b) #12
   call void @exit_nicely(i32 noundef 1) #13
   unreachable
@@ -510,14 +565,14 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #12
   %i.ah = load ptr, ptr %i.u, align 8
-  %i.ai = call ptr %i.ah(ptr noundef nonnull %i.c, i32 noundef 1024, ptr noundef nonnull %2) #12, !inline_history !7
+  %i.ai = call ptr %i.ah(ptr noundef nonnull %i.c, i32 noundef 1024, ptr noundef nonnull %10) #12, !inline_history !7
   %.not.i = icmp eq ptr %i.ai, null
   br i1 %.not.i, label %._crit_edge.i, label %bb.g, !llvm.loop !8
 
 ._crit_edge.i:                                    ; preds = %bb.i, %.preheader.i
-  %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 48
+  %i.aj = getelementptr inbounds nuw i8, ptr %10, i64 48
   %i.ak = load ptr, ptr %i.aj, align 8
-  %i.al = call zeroext i1 %i.ak(ptr noundef nonnull %2) #12, !inline_history !7
+  %i.al = call zeroext i1 %i.ak(ptr noundef nonnull %10) #12, !inline_history !7
   br i1 %i.al, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge.i
@@ -526,7 +581,7 @@ bb.j:                                             ; preds = %._crit_edge.i
   unreachable
 
 bb.k:                                             ; preds = %._crit_edge.i
-  %i.am = load ptr, ptr %i.t, align 8
+  %i.am = load ptr, ptr %11, align 8
   %i.an = call zeroext i1 @EndCompressFileHandle(ptr noundef %i.am) #12
   br i1 %i.an, label %_LoadLOs.exit, label %bb.l
 
@@ -536,7 +591,7 @@ bb.l:                                             ; preds = %bb.k
   unreachable
 
 _LoadLOs.exit:                                    ; preds = %bb.k
-  store ptr null, ptr %i.t, align 8
+  store ptr null, ptr %11, align 8
   call void @EndRestoreLOs(ptr noundef nonnull %0) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #12

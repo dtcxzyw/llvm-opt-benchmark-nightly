@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/velox/original/process?download=true
-inline.NumInlined: 4081
-inline.NumDeleted: 1972
+inline.NumInlined: 4083
+inline.NumDeleted: 1973
 loop-unroll.NumCompletelyUnrolled: 7
 loop-unroll.NumRuntimeUnrolled: 3
 loop-unroll.NumUnrolled: 10
@@ -204,9 +204,6 @@ _ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i: 
 _ZNSt12_Destroy_auxILb0EE9__destroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvT_S9_.exit: ; preds = %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i, %bb.a
   ret void
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #3 align 2
 
 declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #15
 
@@ -610,7 +607,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #30
   br label %bb.ai
 
-bb.d:                                             ; preds = %bb.s, %bb.r, %_ZN5boost6fusion8for_eachINS0_10joint_viewINS0_5tupleIJNS_7process6detail5posix12exe_cmd_initIcEENS6_8env_initIcEENS6_9group_refEEEENS0_11filter_viewIKNS3_IJRNS_10filesystem4pathERNS5_11arg_setter_IcLb1EEERNS4_17basic_environmentIcEERNS4_5groupEEEENS5_14is_initializerIN4mpl_3argILin1EEEEEEEEENS6_10on_setup_tINS6_8executorISX_EEEEEENS_9enable_ifINS0_6traits11is_sequenceIT_EEvE4typeERS15_T0_.exit.thread, %bb.m, %_ZN5boost7process6detail5posix8executorINS_6fusion10joint_viewINS4_5tupleIJNS2_12exe_cmd_initIcEENS2_8env_initIcEENS2_9group_refEEEENS4_11filter_viewIKNS6_IJRNS_10filesystem4pathERNS1_11arg_setter_IcLb1EEERNS0_17basic_environmentIcEERNS0_5groupEEEENS1_14is_initializerIN4mpl_3argILin1EEEEEEEEEE9set_errorERKSt10error_codePKc.exit, %bb.aa, %bb.z, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.p, %bb.e
+bb.d:                                             ; preds = %bb.u, %bb.s, %bb.r, %_ZN5boost6fusion8for_eachINS0_10joint_viewINS0_5tupleIJNS_7process6detail5posix12exe_cmd_initIcEENS6_8env_initIcEENS6_9group_refEEEENS0_11filter_viewIKNS3_IJRNS_10filesystem4pathERNS5_11arg_setter_IcLb1EEERNS4_17basic_environmentIcEERNS4_5groupEEEENS5_14is_initializerIN4mpl_3argILin1EEEEEEEEENS6_10on_setup_tINS6_8executorISX_EEEEEENS_9enable_ifINS0_6traits11is_sequenceIT_EEvE4typeERS15_T0_.exit.thread, %bb.m, %_ZN5boost7process6detail5posix8executorINS_6fusion10joint_viewINS4_5tupleIJNS2_12exe_cmd_initIcEENS2_8env_initIcEENS2_9group_refEEEENS4_11filter_viewIKNS6_IJRNS_10filesystem4pathERNS1_11arg_setter_IcLb1EEERNS0_17basic_environmentIcEERNS0_5groupEEEENS1_14is_initializerIN4mpl_3argILin1EEEEEEEEEE9set_errorERKSt10error_codePKc.exit, %bb.aa, %bb.z, %bb.x, %bb.w, %bb.v, %bb.t, %bb.p, %bb.e
   %i.q = landingpad { ptr, i32 }
           cleanup
   br label %bb.ai
@@ -848,7 +845,9 @@ bb.u:                                             ; preds = %bb.t
   store i32 %i.dg, ptr %i.ah, align 8, !tbaa !188
   store ptr %i.dh, ptr %i.aj, align 8, !tbaa !206
   %i.di = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %7 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.di, ptr noundef nonnull @.str.62)
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %8 = load i64, ptr %7, align 8, !tbaa !113
+  %9 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.di, i64 noundef 0, i64 noundef %8, ptr noundef nonnull @.str.62, i64 noundef 13)
           to label %bb.v unwind label %bb.d       ; 0 uses
 
 bb.v:                                             ; preds = %bb.u
@@ -1251,7 +1250,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #30
   br label %bb.aj
 
-bb.d:                                             ; preds = %bb.s, %bb.r, %_ZN5boost6fusion8for_eachINS0_10joint_viewINS0_5tupleIJNS_7process6detail5posix12exe_cmd_initIcEENS6_8env_initIcEENS6_9group_refEEEENS0_11filter_viewIKNS3_IJRNS_10filesystem4pathERNS5_11arg_setter_IcLb1EEERNS4_17basic_environmentIcEERNS4_5groupERNS6_8null_outILi2ELin1EEEEEENS5_14is_initializerIN4mpl_3argILin1EEEEEEEEENS6_10on_setup_tINS6_8executorIS10_EEEEEENS_9enable_ifINS0_6traits11is_sequenceIT_EEvE4typeERS18_T0_.exit.thread, %bb.m, %_ZN5boost7process6detail5posix8executorINS_6fusion10joint_viewINS4_5tupleIJNS2_12exe_cmd_initIcEENS2_8env_initIcEENS2_9group_refEEEENS4_11filter_viewIKNS6_IJRNS_10filesystem4pathERNS1_11arg_setter_IcLb1EEERNS0_17basic_environmentIcEERNS0_5groupERNS2_8null_outILi2ELin1EEEEEENS1_14is_initializerIN4mpl_3argILin1EEEEEEEEEE9set_errorERKSt10error_codePKc.exit, %bb.ab, %bb.aa, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.p, %bb.e
+bb.d:                                             ; preds = %bb.v, %bb.s, %bb.r, %_ZN5boost6fusion8for_eachINS0_10joint_viewINS0_5tupleIJNS_7process6detail5posix12exe_cmd_initIcEENS6_8env_initIcEENS6_9group_refEEEENS0_11filter_viewIKNS3_IJRNS_10filesystem4pathERNS5_11arg_setter_IcLb1EEERNS4_17basic_environmentIcEERNS4_5groupERNS6_8null_outILi2ELin1EEEEEENS5_14is_initializerIN4mpl_3argILin1EEEEEEEEENS6_10on_setup_tINS6_8executorIS10_EEEEEENS_9enable_ifINS0_6traits11is_sequenceIT_EEvE4typeERS18_T0_.exit.thread, %bb.m, %_ZN5boost7process6detail5posix8executorINS_6fusion10joint_viewINS4_5tupleIJNS2_12exe_cmd_initIcEENS2_8env_initIcEENS2_9group_refEEEENS4_11filter_viewIKNS6_IJRNS_10filesystem4pathERNS1_11arg_setter_IcLb1EEERNS0_17basic_environmentIcEERNS0_5groupERNS2_8null_outILi2ELin1EEEEEENS1_14is_initializerIN4mpl_3argILin1EEEEEEEEEE9set_errorERKSt10error_codePKc.exit, %bb.ab, %bb.aa, %bb.y, %bb.x, %bb.w, %bb.u, %bb.t, %bb.p, %bb.e
   %i.q = landingpad { ptr, i32 }
           cleanup
   br label %bb.aj
@@ -1486,7 +1485,9 @@ bb.v:                                             ; preds = %bb.u
   store i32 %i.da, ptr %i.ah, align 8, !tbaa !188
   store ptr %i.db, ptr %i.aj, align 8, !tbaa !206
   %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %7 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.dc, ptr noundef nonnull @.str.62)
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %8 = load i64, ptr %7, align 8, !tbaa !113
+  %9 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.dc, i64 noundef 0, i64 noundef %8, ptr noundef nonnull @.str.62, i64 noundef 13)
           to label %bb.w unwind label %bb.d       ; 0 uses
 
 bb.w:                                             ; preds = %bb.v

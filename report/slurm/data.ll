@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/slurm/original/data?download=true
-inline.NumInlined: 237
+inline.NumInlined: 238
 inline.NumDeleted: 20
 begin_hunk_0_@data_copy:bb.a
   br i1 %.not40, label %bb.h, label %bb.f
@@ -202,13 +202,13 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.g = load i32, ptr %i.f, align 4
   switch i32 %i.g, label %.preheader.i33 [
     i32 65284, label %bb.g
     i32 65287, label %bb.f
     i32 65288, label %bb.d
-    i32 65281, label %bb.e
+    i32 65281, label %2
   ]
 
 bb.d:                                             ; preds = %bb.c
@@ -219,8 +219,18 @@ bb.d:                                             ; preds = %bb.c
   %i.l = tail call ptr @data_set_string(ptr noundef nonnull %0, ptr noundef nonnull %i.k) ; 0 uses
   br label %.preheader.i33
 
-bb.e:                                             ; preds = %bb.c
-  %2 = tail call ptr @data_set_string(ptr noundef nonnull %0, ptr noundef nonnull @.str.16) ; 0 uses
+2:                                                ; preds = %bb.c
+  tail call fastcc void @_release(ptr noundef nonnull %0)
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  store i8 0, ptr %3, align 8
+  store i32 65286, ptr %i.f, align 4
+  %4 = load i64, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 336), align 8
+  %5 = and i64 %4, 256
+  %.not.i.i.i = icmp eq i64 %5, 0
+  br i1 %.not.i.i.i, label %.preheader.i33, label %bb.e
+
+bb.e:                                             ; preds = %2
+  tail call void (ptr, i64, i64, i64, ptr, ...) @_log_flag_hex(ptr noundef nonnull %3, i64 noundef range(i64 0, 8) 0, i64 noundef -1, i64 noundef -1, ptr noundef nonnull @.str.70, ptr noundef nonnull @__func__._set_data_string_inline, ptr noundef nonnull %0) #14
   br label %.preheader.i33
 
 bb.f:                                             ; preds = %bb.c
@@ -562,7 +572,7 @@ bb.as:                                            ; preds = %bb.b
   tail call void (ptr, ...) @fatal_abort(ptr noundef nonnull @.str.38, ptr noundef nonnull @__func__.data_convert_type) #16
   unreachable
 
-.preheader.i33:                                   ; preds = %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %_convert_data_list_dict.exit, %_convert_data_dict_list.exit, %bb.v, %bb.w, %bb.ag, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.k, %bb.j, %bb.i, %bb.h, %bb.l, %bb.m, %bb.n
+.preheader.i33:                                   ; preds = %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %_convert_data_list_dict.exit, %_convert_data_dict_list.exit, %bb.v, %bb.w, %bb.ag, %bb.c, %bb.d, %2, %bb.e, %bb.f, %bb.g, %bb.k, %bb.j, %bb.i, %bb.h, %bb.l, %bb.m, %bb.n
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.dl = load i32, ptr %i.dk, align 4
   br label %bb.au

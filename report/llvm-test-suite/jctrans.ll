@@ -205,17 +205,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store ptr %i.da, ptr %i.db, align 8, !tbaa !43
   %i.dc = getelementptr i8, ptr %i.db, i64 -8
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !43
-  %i.de = load i16, ptr %i.dd, align 2, !tbaa !46
+  %i.de = load i16, ptr %i.dd, align 2, !tbaa !46 ; 2 uses
   store i16 %i.de, ptr %i.da, align 2, !tbaa !46
   %indvars.iv.next146 = add nsw i64 %indvars.iv145, 1 ; 2 uses
   %i.df = getelementptr inbounds [8 x i8], ptr %i.au, i64 %indvars.iv.next146
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !43 ; 2 uses
-  %i.dh = getelementptr inbounds [8 x i8], ptr %i.b, i64 %indvars.iv.next146 ; 2 uses
+  %i.dh = getelementptr inbounds [8 x i8], ptr %i.b, i64 %indvars.iv.next146
   store ptr %i.dg, ptr %i.dh, align 8, !tbaa !43
-  %2 = getelementptr i8, ptr %i.dh, i64 -8
-  %3 = load ptr, ptr %2, align 8, !tbaa !43
-  %4 = load i16, ptr %3, align 2, !tbaa !46
-  store i16 %4, ptr %i.dg, align 2, !tbaa !46
+  store i16 %i.de, ptr %i.dg, align 2, !tbaa !46
   %indvars.iv.next146.1 = add nsw i64 %indvars.iv145, 2 ; 2 uses
   %i.di = add nuw nsw i32 %.291.us, 2             ; 2 uses
   %exitcond148.not.1 = icmp eq i32 %i.di, %i.bh
@@ -259,17 +256,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   store ptr %i.do, ptr %i.dp, align 8, !tbaa !43
   %i.dq = getelementptr i8, ptr %i.dp, i64 -8
   %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !43
-  %i.ds = load i16, ptr %i.dr, align 2, !tbaa !46
+  %i.ds = load i16, ptr %i.dr, align 2, !tbaa !46 ; 2 uses
   store i16 %i.ds, ptr %i.do, align 2, !tbaa !46
   %indvars.iv.next138 = add nsw i64 %indvars.iv137, 1 ; 2 uses
   %i.dt = getelementptr inbounds [8 x i8], ptr %i.au, i64 %indvars.iv.next138
   %i.du = load ptr, ptr %i.dt, align 8, !tbaa !43 ; 2 uses
-  %i.dv = getelementptr inbounds [8 x i8], ptr %i.b, i64 %indvars.iv.next138 ; 2 uses
+  %i.dv = getelementptr inbounds [8 x i8], ptr %i.b, i64 %indvars.iv.next138
   store ptr %i.du, ptr %i.dv, align 8, !tbaa !43
-  %5 = getelementptr i8, ptr %i.dv, i64 -8
-  %6 = load ptr, ptr %5, align 8, !tbaa !43
-  %7 = load i16, ptr %6, align 2, !tbaa !46
-  store i16 %7, ptr %i.du, align 2, !tbaa !46
+  store i16 %i.ds, ptr %i.du, align 2, !tbaa !46
   %indvars.iv.next138.1 = add nsw i64 %indvars.iv137, 2 ; 3 uses
   %niter.next.1 = add nuw nsw i32 %niter, 2       ; 2 uses
   %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/clamav/original/message?download=true
-inline.NumInlined: 53
-inline.NumDeleted: 8
+inline.NumInlined: 55
+inline.NumDeleted: 9
 loop-unroll.NumCompletelyUnrolled: 2
 loop-unroll.NumRuntimeUnrolled: 1
 loop-unroll.NumUnrolled: 3
@@ -205,91 +205,126 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 ; Function Attrs: nounwind uwtable
 define range(i32 0, 2) i32 @messageHasFilename(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #3 {
-bb.a:
-  %1 = tail call fastcc i32 @messageHasArgument(ptr noundef %0, ptr noundef nonnull @.str.18)
-  %.not = icmp eq i32 %1, 0
-  br i1 %.not, label %bb.b, label %bb.c
+  %2 = icmp eq ptr %0, null
+  br i1 %2, label %.thread, label %3
 
-bb.b:                                             ; preds = %bb.a
-  %2 = tail call fastcc i32 @messageHasArgument(ptr noundef %0, ptr noundef nonnull @.str.36)
+.thread:                                          ; preds = %1
+  tail call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.82) #20
+  tail call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.82) #20
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %bb.a
-  %3 = phi i32 [ 1, %bb.a ], [ %2, %bb.b ]
-  ret i32 %3
-}
+3:                                                ; preds = %1
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
+  %5 = load i64, ptr %4, align 8, !tbaa !20       ; 3 uses
+  %.not39.i = icmp eq i64 %5, 0
+  br i1 %.not39.i, label %bb.c, label %.lr.ph.i
 
-; Function Attrs: nounwind uwtable
-define internal fastcc range(i32 0, 2) i32 @messageHasArgument(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1) unnamed_addr #3 {
-  %3 = icmp eq ptr %0, null
-  %4 = icmp eq ptr %1, null
-  %or.cond = or i1 %3, %4
-  br i1 %or.cond, label %5, label %6
+.lr.ph.i:                                         ; preds = %3
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %7 = load ptr, ptr %6, align 8, !tbaa !19
+  br label %8
 
-5:                                                ; preds = %2
-  tail call void (ptr, ...) @cli_errmsg(ptr noundef nonnull @.str.82) #20
-  br label %.thread
+8:                                                ; preds = %28, %.lr.ph.i
+  %.02438.i = phi i64 [ 0, %.lr.ph.i ], [ %29, %28 ] ; 2 uses
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %7, i64 %.02438.i
+  %10 = load ptr, ptr %9, align 8, !tbaa !21      ; 2 uses
+  %.not10.i.i = icmp eq ptr %10, null
+  %spec.select.i.i = select i1 %.not10.i.i, ptr @.str.13, ptr %10 ; 4 uses
+  %11 = load i8, ptr %spec.select.i.i, align 1, !tbaa !28
+  %12 = icmp eq i8 %11, 0
+  br i1 %12, label %28, label %13
 
-6:                                                ; preds = %2
-  %7 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #22 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %9 = load i64, ptr %8, align 8, !tbaa !20       ; 2 uses
-  %.not39 = icmp eq i64 %9, 0
-  br i1 %.not39, label %.thread, label %.lr.ph
+13:                                               ; preds = %8
+  %14 = tail call i32 @strncasecmp(ptr noundef nonnull %spec.select.i.i, ptr noundef nonnull @.str.18, i64 noundef 8) #22
+  %15 = icmp eq i32 %14, 0
+  br i1 %15, label %16, label %28
 
-.lr.ph:                                           ; preds = %6
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %11 = load ptr, ptr %10, align 8, !tbaa !19
-  br label %12
+16:                                               ; preds = %13
+  %17 = getelementptr inbounds nuw i8, ptr %spec.select.i.i, i64 8
+  %18 = tail call ptr @__ctype_b_loc() #21
+  %19 = load ptr, ptr %18, align 8, !tbaa !27
+  br label %20
 
-12:                                               ; preds = %.lr.ph, %32
-  %.02438 = phi i64 [ 0, %.lr.ph ], [ %33, %32 ]  ; 2 uses
-  %13 = getelementptr inbounds nuw [8 x i8], ptr %11, i64 %.02438
-  %14 = load ptr, ptr %13, align 8, !tbaa !21     ; 2 uses
-  %.not10.i = icmp eq ptr %14, null
-  %spec.select.i = select i1 %.not10.i, ptr @.str.13, ptr %14 ; 4 uses
-  %15 = load i8, ptr %spec.select.i, align 1, !tbaa !28
-  %16 = icmp eq i8 %15, 0
-  br i1 %16, label %32, label %17
+20:                                               ; preds = %20, %16
+  %.0.i = phi ptr [ %17, %16 ], [ %26, %20 ]      ; 2 uses
+  %21 = load i8, ptr %.0.i, align 1, !tbaa !28    ; 2 uses
+  %22 = sext i8 %21 to i64
+  %23 = getelementptr inbounds [2 x i8], ptr %19, i64 %22
+  %24 = load i16, ptr %23, align 2, !tbaa !30
+  %25 = and i16 %24, 8192
+  %.not.i = icmp eq i16 %25, 0
+  %26 = getelementptr inbounds nuw i8, ptr %.0.i, i64 1
+  br i1 %.not.i, label %27, label %20
 
-17:                                               ; preds = %12
-  %18 = tail call i32 @strncasecmp(ptr noundef nonnull %spec.select.i, ptr noundef nonnull %1, i64 noundef %7) #22
-  %19 = icmp eq i32 %18, 0
-  br i1 %19, label %20, label %32
+27:                                               ; preds = %20
+  %.not29.i = icmp eq i8 %21, 61
+  br i1 %.not29.i, label %bb.c, label %.thread16
 
-20:                                               ; preds = %17
-  %21 = getelementptr inbounds nuw i8, ptr %spec.select.i, i64 %7
-  %22 = tail call ptr @__ctype_b_loc() #21
-  %23 = load ptr, ptr %22, align 8, !tbaa !27
-  br label %24
+28:                                               ; preds = %13, %8
+  %29 = add nuw i64 %.02438.i, 1                  ; 2 uses
+  %exitcond.not.i = icmp eq i64 %29, %5
+  br i1 %exitcond.not.i, label %.lr.ph.i3, label %8
 
-24:                                               ; preds = %24, %20
-  %.0 = phi ptr [ %21, %20 ], [ %30, %24 ]        ; 2 uses
-  %25 = load i8, ptr %.0, align 1, !tbaa !28      ; 2 uses
-  %26 = sext i8 %25 to i64
-  %27 = getelementptr inbounds [2 x i8], ptr %23, i64 %26
-  %28 = load i16, ptr %27, align 2, !tbaa !30
-  %29 = and i16 %28, 8192
-  %.not = icmp eq i16 %29, 0
-  %30 = getelementptr inbounds nuw i8, ptr %.0, i64 1
-  br i1 %.not, label %31, label %24
+.thread16:                                        ; preds = %27
+  tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.83, ptr noundef nonnull @.str.18, ptr noundef nonnull %spec.select.i.i) #20
+  %.pre = load i64, ptr %4, align 8, !tbaa !20    ; 2 uses
+  %.not39.i2 = icmp eq i64 %.pre, 0
+  br i1 %.not39.i2, label %bb.c, label %.lr.ph.i3
 
-31:                                               ; preds = %24
-  %.not29 = icmp eq i8 %25, 61
-  br i1 %.not29, label %.thread, label %messageGetArgument.exit34
+.lr.ph.i3:                                        ; preds = %28, %.thread16
+  %30 = phi i64 [ %.pre, %.thread16 ], [ %5, %28 ]
+  %31 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %32 = load ptr, ptr %31, align 8, !tbaa !19
+  br label %33
 
-messageGetArgument.exit34:                        ; preds = %31
-  tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.83, ptr noundef nonnull %1, ptr noundef nonnull %spec.select.i) #20
-  br label %.thread
+33:                                               ; preds = %52, %.lr.ph.i3
+  %.02438.i4 = phi i64 [ 0, %.lr.ph.i3 ], [ %53, %52 ] ; 2 uses
+  %34 = getelementptr inbounds nuw [8 x i8], ptr %32, i64 %.02438.i4
+  %35 = load ptr, ptr %34, align 8, !tbaa !21     ; 2 uses
+  %.not10.i.i5 = icmp eq ptr %35, null
+  %spec.select.i.i6 = select i1 %.not10.i.i5, ptr @.str.13, ptr %35 ; 4 uses
+  %36 = load i8, ptr %spec.select.i.i6, align 1, !tbaa !28
+  %37 = icmp eq i8 %36, 0
+  br i1 %37, label %52, label %38
 
-32:                                               ; preds = %12, %17
-  %33 = add nuw i64 %.02438, 1                    ; 2 uses
-  %exitcond.not = icmp eq i64 %33, %9
-  br i1 %exitcond.not, label %.thread, label %12
+38:                                               ; preds = %33
+  %39 = tail call i32 @strncasecmp(ptr noundef nonnull %spec.select.i.i6, ptr noundef nonnull @.str.36, i64 noundef 4) #22
+  %40 = icmp eq i32 %39, 0
+  br i1 %40, label %41, label %52
 
-.thread:                                          ; preds = %32, %6, %messageGetArgument.exit34, %31, %5
-  %.2 = phi i32 [ 0, %5 ], [ 1, %31 ], [ 0, %messageGetArgument.exit34 ], [ 0, %6 ], [ 0, %32 ]
-  ret i32 %.2
+41:                                               ; preds = %38
+  %42 = getelementptr inbounds nuw i8, ptr %spec.select.i.i6, i64 4
+  %43 = tail call ptr @__ctype_b_loc() #21
+  %44 = load ptr, ptr %43, align 8, !tbaa !27
+  br label %bb.a
+
+bb.a:                                             ; preds = %bb.a, %41
+  %.0.i9 = phi ptr [ %42, %41 ], [ %50, %bb.a ]   ; 2 uses
+  %45 = load i8, ptr %.0.i9, align 1, !tbaa !28   ; 2 uses
+  %46 = sext i8 %45 to i64
+  %47 = getelementptr inbounds [2 x i8], ptr %44, i64 %46
+  %48 = load i16, ptr %47, align 2, !tbaa !30
+  %49 = and i16 %48, 8192
+  %.not = icmp eq i16 %49, 0
+  %50 = getelementptr inbounds nuw i8, ptr %.0.i9, i64 1
+  br i1 %.not, label %51, label %bb.a
+
+51:                                               ; preds = %bb.a
+  %.not29.i11 = icmp eq i8 %45, 61
+  br i1 %.not29.i11, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %51
+  tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.83, ptr noundef nonnull @.str.36, ptr noundef nonnull %spec.select.i.i6) #20
+  br label %bb.c
+
+52:                                               ; preds = %38, %33
+  %53 = add nuw i64 %.02438.i4, 1                 ; 2 uses
+  %exitcond.not.i7 = icmp eq i64 %53, %30
+  br i1 %exitcond.not.i7, label %bb.c, label %33
+
+bb.c:                                             ; preds = %52, %3, %bb.b, %51, %.thread16, %.thread, %27
+  %54 = phi i32 [ 1, %27 ], [ 0, %.thread ], [ 1, %51 ], [ 0, %bb.b ], [ 0, %.thread16 ], [ 0, %3 ], [ 0, %52 ]
+  ret i32 %54
 }
 
 ; Function Attrs: nounwind uwtable

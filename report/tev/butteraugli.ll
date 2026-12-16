@@ -205,15 +205,14 @@ bb.a:
   %i.bm = lshr exact i64 %.04770.us, 1
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %i.jy, i64 %i.bm ; 2 uses
   %i.bo = load float, ptr %i.bn, align 4, !tbaa !58
-  %i.bp = call float @llvm.fmuladd.f32(float %i.bl, float 2.500000e-01, float %i.bo)
+  %i.bp = call float @llvm.fmuladd.f32(float %i.bl, float 2.500000e-01, float %i.bo) ; 2 uses
   store float %i.bp, ptr %i.bn, align 4, !tbaa !58
   %i.bq = getelementptr inbounds nuw [4 x i8], ptr %i.jv, i64 %.04770.us
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 4
   %i.bs = load float, ptr %i.br, align 4, !tbaa !58
   %i.bt = lshr exact i64 %.04770.us, 1
-  %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.jy, i64 %i.bt ; 2 uses
-  %4 = load float, ptr %i.bu, align 4, !tbaa !58
-  %i.bv = call float @llvm.fmuladd.f32(float %i.bs, float 2.500000e-01, float %4)
+  %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.jy, i64 %i.bt
+  %i.bv = call float @llvm.fmuladd.f32(float %i.bs, float 2.500000e-01, float %i.bp)
   store float %i.bv, ptr %i.bu, align 4, !tbaa !58
   %i.bw = add nuw nsw i64 %.04770.us, 2           ; 2 uses
   %niter321.next.1 = add i64 %niter321, 2         ; 2 uses
@@ -342,15 +341,14 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.dy = lshr exact i64 %.04770.us.1, 1
   %i.dz = getelementptr inbounds nuw [4 x i8], ptr %i.dv, i64 %i.dy ; 2 uses
   %i.ea = load float, ptr %i.dz, align 4, !tbaa !58
-  %i.eb = call float @llvm.fmuladd.f32(float %i.dx, float 2.500000e-01, float %i.ea)
+  %i.eb = call float @llvm.fmuladd.f32(float %i.dx, float 2.500000e-01, float %i.ea) ; 2 uses
   store float %i.eb, ptr %i.dz, align 4, !tbaa !58
   %i.ec = getelementptr inbounds nuw [4 x i8], ptr %i.ds, i64 %.04770.us.1
   %i.ed = getelementptr inbounds nuw i8, ptr %i.ec, i64 4
   %i.ee = load float, ptr %i.ed, align 4, !tbaa !58
   %i.ef = lshr exact i64 %.04770.us.1, 1
-  %i.eg = getelementptr inbounds nuw [4 x i8], ptr %i.dv, i64 %i.ef ; 2 uses
-  %5 = load float, ptr %i.eg, align 4, !tbaa !58
-  %i.eh = call float @llvm.fmuladd.f32(float %i.ee, float 2.500000e-01, float %5)
+  %i.eg = getelementptr inbounds nuw [4 x i8], ptr %i.dv, i64 %i.ef
+  %i.eh = call float @llvm.fmuladd.f32(float %i.ee, float 2.500000e-01, float %i.eb)
   store float %i.eh, ptr %i.eg, align 4, !tbaa !58
   %i.ei = add nuw nsw i64 %.04770.us.1, 2         ; 2 uses
   %niter338.next.1 = add i64 %niter338, 2         ; 2 uses
@@ -548,15 +546,14 @@ scalar.ph162:                                     ; preds = %scalar.ph162.prehea
   %i.hd = lshr exact i64 %.04770.us.2, 1
   %i.he = getelementptr inbounds nuw [4 x i8], ptr %i.ha, i64 %i.hd ; 2 uses
   %i.hf = load float, ptr %i.he, align 4, !tbaa !58
-  %i.hg = call float @llvm.fmuladd.f32(float %i.hc, float 2.500000e-01, float %i.hf)
+  %i.hg = call float @llvm.fmuladd.f32(float %i.hc, float 2.500000e-01, float %i.hf) ; 2 uses
   store float %i.hg, ptr %i.he, align 4, !tbaa !58
   %i.hh = getelementptr inbounds nuw [4 x i8], ptr %i.gx, i64 %.04770.us.2
   %i.hi = getelementptr inbounds nuw i8, ptr %i.hh, i64 4
   %i.hj = load float, ptr %i.hi, align 4, !tbaa !58
   %i.hk = lshr exact i64 %.04770.us.2, 1
-  %i.hl = getelementptr inbounds nuw [4 x i8], ptr %i.ha, i64 %i.hk ; 2 uses
-  %6 = load float, ptr %i.hl, align 4, !tbaa !58
-  %i.hm = call float @llvm.fmuladd.f32(float %i.hj, float 2.500000e-01, float %6)
+  %i.hl = getelementptr inbounds nuw [4 x i8], ptr %i.ha, i64 %i.hk
+  %i.hm = call float @llvm.fmuladd.f32(float %i.hj, float 2.500000e-01, float %i.hg)
   store float %i.hm, ptr %i.hl, align 4, !tbaa !58
   %i.hn = add nuw nsw i64 %.04770.us.2, 2         ; 2 uses
   %niter352.next.1 = add i64 %niter352, 2         ; 2 uses

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/grpc/original/regexp_benchmark?download=true
-inline.NumInlined: 2043
+inline.NumInlined: 2044
 inline.NumDeleted: 482
 begin_hunk_0_@_ZN3re24TestEv:bb.a
 
@@ -202,12 +202,39 @@ _ZN3re2eqERKNS_11StringPieceES2_.exit28.thread:   ; preds = %bb.ae, %_ZN3re2eqER
   call void @_ZdlPvm(ptr noundef nonnull %i.f, i64 noundef 432) #25
   call void @_ZN3re26Regexp6DecrefEv(ptr noundef nonnull align 8 dereferenceable(40) %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #23
-  call void @_ZN10LogMessageC2EPKci(ptr noundef nonnull align 8 dereferenceable(384) %13, ptr noundef nonnull @.str.1, i32 noundef 52)
-  %i.cl = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 3 uses
-  %i.cm = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cl, ptr noundef nonnull @.str.15, i64 noundef 12)
+  store i8 0, ptr %13, align 8, !tbaa !32
+  %i.cl = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 8 uses
+  call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %i.cl)
+  %i.cm = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cl, ptr noundef nonnull @.str.1, i64 noundef 73)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i unwind label %18 ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i: ; preds = %_ZN3re2eqERKNS_11StringPieceES2_.exit28.thread
+  %14 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cl, ptr noundef nonnull @.str.323, i64 noundef 1)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i unwind label %18 ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i
+  %15 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %i.cl, i32 noundef 52)
+          to label %16 unwind label %18
+
+16:                                               ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i
+  %17 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %15, ptr noundef nonnull @.str.324, i64 noundef 2)
+          to label %_ZN10LogMessageC2EPKci.exit unwind label %18 ; 0 uses
+
+common.resume:                                    ; preds = %bb.ak, %18
+  %common.resume.op = phi { ptr, i32 } [ %19, %18 ], [ %i.df, %bb.ak ]
+  resume { ptr, i32 } %common.resume.op
+
+18:                                               ; preds = %16, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i, %_ZN3re2eqERKNS_11StringPieceES2_.exit28.thread
+  %19 = landingpad { ptr, i32 }
+          cleanup
+  call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(ptr noundef nonnull align 8 dereferenceable(112) %i.cl) #23
+  br label %common.resume
+
+_ZN10LogMessageC2EPKci.exit:                      ; preds = %16
+  %20 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cl, ptr noundef nonnull @.str.15, i64 noundef 12)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit unwind label %bb.ak ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %_ZN3re2eqERKNS_11StringPieceES2_.exit28.thread
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %_ZN10LogMessageC2EPKci.exit
   %i.cn = load i8, ptr %13, align 8, !tbaa !32, !range !33, !noundef !34
   %i.co = trunc nuw i8 %i.cn to i1
   br i1 %i.co, label %bb.ai, label %bb.ah
@@ -255,13 +282,13 @@ _ZN10LogMessageD2Ev.exit:                         ; preds = %bb.ai, %_ZNKSt7__cx
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #23
   ret void
 
-bb.ak:                                            ; preds = %_ZN3re2eqERKNS_11StringPieceES2_.exit28.thread
+bb.ak:                                            ; preds = %_ZN10LogMessageC2EPKci.exit
   %i.df = landingpad { ptr, i32 }
           cleanup
   call void @_ZN10LogMessageD2Ev(ptr noundef nonnull align 8 dead_on_return(384) dereferenceable(384) %13) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #23
-  resume { ptr, i32 } %i.df
+  br label %common.resume
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)

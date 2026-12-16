@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/faiss/original/test_callback?download=true
-inline.NumInlined: 265
-inline.NumDeleted: 132
+inline.NumInlined: 267
+inline.NumDeleted: 133
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -53,8 +53,6 @@ $_ZN7testing8internal15TestFactoryBaseD2Ev = comdat any
 $_ZN7testing8internal15TestFactoryImplI25TestCallback_timeout_TestED0Ev = comdat any
 
 $_ZN7testing8internal15TestFactoryImplI25TestCallback_timeout_TestE10CreateTestEv = comdat any
-
-$_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc = comdat any
 
 $_ZN7testing8internal11GetTypeNameB5cxx11ERKSt9type_info = comdat any
 
@@ -194,7 +192,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.n, i8 0, i64 16, i1 false)
   %i.o = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.o, ptr %3, align 8, !tbaa !14
-  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   store i64 0, ptr %i.p, align 8, !tbaa !16
   %i.q = invoke noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
           to label %bb.g unwind label %bb.m
@@ -252,10 +250,11 @@ bb.o:                                             ; preds = %bb.m
   %i.ad = call i32 @llvm.eh.typeid.for.p0(ptr nonnull @_ZTISt9exception) #21
   %i.ae = icmp eq i32 %i.x, %i.ad
   %i.af = call ptr @__cxa_begin_catch(ptr %i.w) #21 ; 3 uses
+  %7 = load i64, ptr %i.p, align 8, !tbaa !16     ; 2 uses
   br i1 %i.ae, label %bb.p, label %bb.v
 
 bb.p:                                             ; preds = %bb.o
-  %7 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.11)
+  %8 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef 0, i64 noundef %7, ptr noundef nonnull @.str.11, i64 noundef 118)
           to label %bb.q unwind label %bb.x       ; 0 uses
 
 bb.q:                                             ; preds = %bb.p
@@ -300,7 +299,7 @@ bb.u:                                             ; preds = %bb.t
           to label %.invoke unwind label %bb.x    ; 0 uses
 
 bb.v:                                             ; preds = %bb.o
-  %8 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.10)
+  %9 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef 0, i64 noundef %7, ptr noundef nonnull @.str.10, i64 noundef 135)
           to label %.invoke unwind label %bb.w    ; 0 uses
 
 .invoke:                                          ; preds = %bb.v, %bb.u
@@ -313,7 +312,7 @@ bb.w:                                             ; preds = %bb.v
   invoke void @__cxa_end_catch()
           to label %bb.am unwind label %bb.ap
 
-bb.x:                                             ; preds = %bb.u, %bb.t, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.p
+bb.x:                                             ; preds = %bb.p, %bb.u, %bb.t, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %i.ax = landingpad { ptr, i32 }
           cleanup
   br label %bb.ab
@@ -715,15 +714,6 @@ declare void @_ZN5faiss10Clustering5trainElPKfRNS_5IndexES2_(ptr noundef nonnull
 
 ; Function Attrs: nounwind memory(none)
 declare i32 @llvm.eh.typeid.for.p0(ptr) #13
-
-; Function Attrs: mustprogress uwtable
-define linkonce_odr dso_local noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #3 comdat align 2 {
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !16
-  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #21
-  %6 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %4, ptr noundef nonnull %1, i64 noundef %5)
-  ret ptr %6
-}
 
 declare void @__cxa_end_catch() local_unnamed_addr
 

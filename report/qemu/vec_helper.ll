@@ -205,7 +205,7 @@ bb.a:
   %.v.i = add nuw nsw i32 %.v.v.i, 8
   %i.g = zext nneg i32 %.v.i to i64               ; 4 uses
   %i.h = lshr exact i64 %i.g, 3                   ; 4 uses
-  %min.iters.check = icmp samesign ult i32 %.v.v.i, 56
+  %min.iters.check = icmp samesign ult i32 %.v.v.i, 120
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.a
@@ -213,26 +213,33 @@ vector.memcheck:                                  ; preds = %bb.a
   %i.j = ptrtoaddr ptr %1 to i64
   %i.k = ptrtoaddr ptr %2 to i64
   %i.l = sub i64 %i.j, %i.i
-  %diff.check = icmp ugt i64 %i.l, -16
+  %diff.check = icmp ugt i64 %i.l, -32
   %i.m = sub i64 %i.k, %i.i
-  %diff.check17 = icmp ugt i64 %i.m, -16
+  %diff.check17 = icmp ugt i64 %i.m, -32
   %conflict.rdx = or i1 %diff.check, %diff.check17
   br i1 %conflict.rdx, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.h, 268435454                ; 3 uses
+  %n.vec = and i64 %i.h, 268435452                ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 4 uses
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index
-  %i.o = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %index
-  %wide.load.a = load <2 x i64>, ptr %i.o, align 8
-  %i.p = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %index
-  %wide.load18 = load <2 x i64>, ptr %i.p, align 8
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 2 uses
+  %i.o = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %index ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 16
+  %wide.load = load <2 x i64>, ptr %i.o, align 8
+  %wide.load.a = load <2 x i64>, ptr %4, align 8
+  %i.p = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %index ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
+  %wide.load19 = load <2 x i64>, ptr %i.p, align 8
+  %wide.load18 = load <2 x i64>, ptr %5, align 8
+  %6 = tail call <2 x i64> @llvm.smulh.v2i64(<2 x i64> %wide.load19, <2 x i64> %wide.load)
   %i.q = tail call <2 x i64> @llvm.smulh.v2i64(<2 x i64> %wide.load18, <2 x i64> %wide.load.a)
-  store <2 x i64> %i.q, ptr %i.n, align 8
-  %index.next = add nuw i64 %index, 2             ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.n, i64 16
+  store <2 x i64> %6, ptr %i.n, align 8
+  store <2 x i64> %i.q, ptr %7, align 8
+  %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.r = icmp eq i64 %index.next, %n.vec
   br i1 %i.r, label %middle.block, label %vector.body, !llvm.loop !1104
 
@@ -635,7 +642,7 @@ bb.a:
   %.v.i = add nuw nsw i32 %.v.v.i, 8
   %i.g = zext nneg i32 %.v.i to i64               ; 4 uses
   %i.h = lshr exact i64 %i.g, 3                   ; 4 uses
-  %min.iters.check = icmp samesign ult i32 %.v.v.i, 56
+  %min.iters.check = icmp samesign ult i32 %.v.v.i, 120
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.a
@@ -643,26 +650,33 @@ vector.memcheck:                                  ; preds = %bb.a
   %i.j = ptrtoaddr ptr %1 to i64
   %i.k = ptrtoaddr ptr %2 to i64
   %i.l = sub i64 %i.j, %i.i
-  %diff.check = icmp ugt i64 %i.l, -16
+  %diff.check = icmp ugt i64 %i.l, -32
   %i.m = sub i64 %i.k, %i.i
-  %diff.check17 = icmp ugt i64 %i.m, -16
+  %diff.check17 = icmp ugt i64 %i.m, -32
   %conflict.rdx = or i1 %diff.check, %diff.check17
   br i1 %conflict.rdx, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.h, 268435454                ; 3 uses
+  %n.vec = and i64 %i.h, 268435452                ; 3 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 4 uses
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index
-  %i.o = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %index
-  %wide.load.a = load <2 x i64>, ptr %i.o, align 8
-  %i.p = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %index
-  %wide.load18 = load <2 x i64>, ptr %i.p, align 8
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %index ; 2 uses
+  %i.o = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %index ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.o, i64 16
+  %wide.load = load <2 x i64>, ptr %i.o, align 8
+  %wide.load.a = load <2 x i64>, ptr %4, align 8
+  %i.p = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %index ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
+  %wide.load19 = load <2 x i64>, ptr %i.p, align 8
+  %wide.load18 = load <2 x i64>, ptr %5, align 8
+  %6 = tail call <2 x i64> @llvm.umulh.v2i64(<2 x i64> %wide.load19, <2 x i64> %wide.load)
   %i.q = tail call <2 x i64> @llvm.umulh.v2i64(<2 x i64> %wide.load18, <2 x i64> %wide.load.a)
-  store <2 x i64> %i.q, ptr %i.n, align 8
-  %index.next = add nuw i64 %index, 2             ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.n, i64 16
+  store <2 x i64> %6, ptr %i.n, align 8
+  store <2 x i64> %i.q, ptr %7, align 8
+  %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.r = icmp eq i64 %index.next, %n.vec
   br i1 %i.r, label %middle.block, label %vector.body, !llvm.loop !1114
 

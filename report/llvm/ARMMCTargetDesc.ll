@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/ARMMCTargetDesc?download=true
-inline.NumInlined: 2049
-inline.NumDeleted: 532
+inline.NumInlined: 2052
+inline.NumDeleted: 533
 loop-unroll.NumCompletelyUnrolled: 8
 loop-unroll.NumRuntimeUnrolled: 8
 loop-unroll.NumUnrolled: 16
@@ -205,11 +205,15 @@ bb.k:                                             ; preds = %bb.j
   ]
 
 bb.l:                                             ; preds = %bb.k
-  %1 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.6) ; 0 uses
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %2 = load i64, ptr %1, align 8, !tbaa !26
+  %3 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %2, ptr noundef nonnull @.str.6, i64 noundef 30) #19 ; 0 uses
   br label %.thread4
 
 bb.m:                                             ; preds = %bb.k
-  %2 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.7) ; 0 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %5 = load i64, ptr %4, align 8, !tbaa !26
+  %6 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %5, ptr noundef nonnull @.str.7, i64 noundef 30) #19 ; 0 uses
   br label %.thread4
 
 bb.n:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h
@@ -232,7 +236,9 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.ak, label %bb.q, label %.thread4
 
 bb.q:                                             ; preds = %bb.p
-  %3 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.8) ; 0 uses
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %8 = load i64, ptr %7, align 8, !tbaa !26
+  %9 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %8, ptr noundef nonnull @.str.8, i64 noundef 30) #19 ; 0 uses
   br label %.thread4
 
 bb.r:                                             ; preds = %bb.c, %bb.c
@@ -634,9 +640,6 @@ declare noundef zeroext i1 @_ZNK4llvm15MCSubtargetInfo22enableWritePrefetchingEv
 declare noundef i32 @_ZNK4llvm15MCSubtargetInfo20getMinPrefetchStrideEjjjb(ptr noundef nonnull align 8 dereferenceable(320), i32 noundef, i32 noundef, i32 noundef, i1 noundef zeroext) unnamed_addr #4
 
 declare noundef zeroext i1 @_ZNK4llvm15MCSubtargetInfo26shouldPrefetchAddressSpaceEj(ptr noundef nonnull align 8 dereferenceable(320), i32 noundef) unnamed_addr #4
-
-; Function Attrs: mustprogress nounwind uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #1 align 2
 
 declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #4
 

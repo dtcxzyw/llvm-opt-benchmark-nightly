@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/vcpkg/original/vcpkg?download=true
-inline.NumInlined: 826
+inline.NumInlined: 827
 inline.NumDeleted: 364
 loop-unroll.NumCompletelyUnrolled: 5
 loop-unroll.NumRuntimeUnrolled: 6
@@ -205,7 +205,7 @@ bb.cw:                                            ; preds = %bb.cr
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #25
   %i.hq = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 4 uses
   store ptr %i.hq, ptr %30, align 8, !tbaa !52
-  %i.hr = getelementptr inbounds nuw i8, ptr %30, i64 8
+  %i.hr = getelementptr inbounds nuw i8, ptr %30, i64 8 ; 2 uses
   store i64 0, ptr %i.hr, align 8, !tbaa !32
   store i8 0, ptr %i.hq, align 8, !tbaa !26
   invoke fastcc void @_ZN12_GLOBAL__N_15innerERKN5vcpkg10FilesystemERKNS0_17VcpkgCmdArgumentsERKNS0_14BundleSettingsE(ptr noundef nonnull align 8 dereferenceable(8) %i.bg, ptr noundef nonnull align 8 dereferenceable(1752) %13, ptr noundef nonnull align 8 dereferenceable(96) %23)
@@ -350,7 +350,8 @@ _ZN5vcpkg15LocalizedStringD2Ev.exit198:           ; preds = %_ZN5vcpkg15Localize
           to label %bb.ds unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.dk:                                            ; preds = %bb.db
-  %36 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %30, ptr noundef nonnull @.str.19)
+  %36 = load i64, ptr %i.hr, align 8, !tbaa !32
+  %37 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %30, i64 noundef 0, i64 noundef %36, ptr noundef nonnull @.str.19, i64 noundef 18)
           to label %.invoke unwind label %bb.dl   ; 0 uses
 
 .invoke:                                          ; preds = %bb.dk, %bb.dc

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cvc5/original/proof_equality_engine?download=true
-inline.NumInlined: 1926
-inline.NumDeleted: 660
+inline.NumInlined: 1980
+inline.NumDeleted: 682
 begin_hunk_0_@_ZN4cvc58internal6theory2eq13ProofEqEngine16explainWithProofENS0_12NodeTemplateILb1EEERSt6vectorINS4_ILb0EEESaIS7_EEPNS0_11LazyCDProofE:bb.a
           to label %bb.bc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.c
   tail call void @__cxa_guard_abort(ptr nonnull @_ZGVZN4cvc58internal4expr9NodeValue4nullEvE6s_null) #23
   br label %.body
 
-bb.f:                                             ; preds = %bb.d, %bb.b, %bb.a
+bb.f:                                             ; preds = %bb.a, %bb.b, %bb.d
   %i.l = load ptr, ptr @_ZZN4cvc58internal4expr9NodeValue4nullEvE6s_null, align 8, !tbaa !32
   store ptr %i.l, ptr %10, align 8, !tbaa !34
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #23
@@ -401,7 +401,7 @@ bb.ae:                                            ; preds = %_ZN9__gnu_cxx27__ex
   call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.bj) #23
   br label %bb.af
 
-bb.af:                                            ; preds = %_ZNSt10shared_ptrIN4cvc58internal9ProofNodeEEaSEOS3_.exit, %bb.aa, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.ae
+bb.af:                                            ; preds = %bb.ae, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.aa, %_ZNSt10shared_ptrIN4cvc58internal9ProofNodeEEaSEOS3_.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #23
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %14, i8 0, i64 24, i1 false), !tbaa !111
@@ -804,7 +804,6 @@ bb.fr:                                            ; preds = %bb.fq
 
 .critedge:                                        ; preds = %bb.fq, %bb.fp, %_ZN4cvc58internal12NodeTemplateILb1EEaSERKS2_.exit248
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #23
-  %38 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   switch i32 %4, label %bb.hv [
     i32 2, label %bb.hd
     i32 1, label %bb.gl
@@ -828,7 +827,6 @@ bb.fs:                                            ; preds = %bb.fe, %bb.fc, %bb.
 
 bb.ft:                                            ; preds = %bb.eu, %bb.eo, %bb.es, %bb.et
   %i.ri = phi ptr [ %i.ol, %bb.et ], [ %i.ol, %bb.es ], [ %i.ob, %bb.eo ], [ %i.ol, %bb.eu ] ; 5 uses
-  %39 = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %i.ri, ptr %26, align 8, !tbaa !34
   %i.rj = load i64, ptr %i.ri, align 8            ; 3 uses
   %i.rk = lshr i64 %i.rj, 40
@@ -1231,6 +1229,7 @@ bb.ia:                                            ; preds = %_ZStlsISt11char_tra
   unreachable
 
 bb.ib:                                            ; preds = %bb.gi, %bb.gh, %_ZNSt12__shared_ptrIN4cvc58internal9ProofNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit319
+  %38 = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.xc = load ptr, ptr %24, align 8, !tbaa !34   ; 5 uses
   store ptr %i.xc, ptr %34, align 8, !tbaa !34
   %i.xd = load i64, ptr %i.xc, align 8            ; 3 uses
@@ -1260,7 +1259,7 @@ bb.ie:                                            ; preds = %bb.id
           to label %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit359 unwind label %bb.jb
 
 _ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit359: ; preds = %bb.id, %bb.ic, %bb.ie
-  invoke void @_ZN4cvc58internal9TrustNode15mkTrustConflictENS0_12NodeTemplateILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %34, ptr noundef nonnull %39)
+  invoke void @_ZN4cvc58internal9TrustNode15mkTrustConflictENS0_12NodeTemplateILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %34, ptr noundef nonnull %38)
           to label %bb.if unwind label %bb.ij
 
 bb.if:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit359
@@ -1297,6 +1296,7 @@ bb.ij:                                            ; preds = %_ZN4cvc58internal12
   br label %bb.jk
 
 bb.ik:                                            ; preds = %bb.ha, %bb.gz, %_ZNSt12__shared_ptrIN4cvc58internal9ProofNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit332
+  %39 = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ya = load ptr, ptr %24, align 8, !tbaa !34   ; 5 uses
   store ptr %i.ya, ptr %35, align 8, !tbaa !34
   %i.yb = load i64, ptr %i.ya, align 8            ; 3 uses
@@ -1326,7 +1326,7 @@ bb.in:                                            ; preds = %bb.im
           to label %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit364 unwind label %bb.jb
 
 _ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit364: ; preds = %bb.im, %bb.il, %bb.in
-  invoke void @_ZN4cvc58internal9TrustNode12mkTrustLemmaENS0_12NodeTemplateILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %35, ptr noundef nonnull %38)
+  invoke void @_ZN4cvc58internal9TrustNode12mkTrustLemmaENS0_12NodeTemplateILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %35, ptr noundef nonnull %39)
           to label %bb.io unwind label %bb.is
 
 bb.io:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit364
@@ -1363,6 +1363,7 @@ bb.is:                                            ; preds = %_ZN4cvc58internal12
   br label %bb.jk
 
 bb.it:                                            ; preds = %_ZNSt12__shared_ptrIN4cvc58internal9ProofNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit345, %bb.hr, %bb.hs
+  %40 = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.yy = load ptr, ptr %2, align 8, !tbaa !34
   store ptr %i.yy, ptr %36, align 8, !tbaa !59
   %i.yz = load ptr, ptr %10, align 8, !tbaa !34   ; 5 uses
@@ -1394,7 +1395,7 @@ bb.iw:                                            ; preds = %bb.iv
           to label %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit369 unwind label %bb.jb
 
 _ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit369: ; preds = %bb.iv, %bb.iu, %bb.iw
-  invoke void @_ZN4cvc58internal9TrustNode14mkTrustPropExpENS0_12NodeTemplateILb0EEENS2_ILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %36, ptr noundef nonnull align 8 %37, ptr noundef nonnull %38)
+  invoke void @_ZN4cvc58internal9TrustNode14mkTrustPropExpENS0_12NodeTemplateILb0EEENS2_ILb1EEEPNS0_14ProofGeneratorE(ptr dead_on_unwind writable sret(%"class.cvc5::internal::TrustNode") align 8 %0, ptr noundef nonnull align 8 %36, ptr noundef nonnull align 8 %37, ptr noundef nonnull %40)
           to label %bb.ix unwind label %bb.jc
 
 bb.ix:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EEC2ERKS2_.exit369
@@ -1678,7 +1679,7 @@ bb.kb:                                            ; preds = %.loopexit.split-lp,
   call void @_ZNSt12__shared_ptrIN4cvc58internal9ProofNodeELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %11) #23
   br label %bb.kc
 
-bb.kc:                                            ; preds = %bb.o, %bb.p, %bb.kb
+bb.kc:                                            ; preds = %bb.kb, %bb.p, %bb.o
   %.pn116.pn = phi { ptr, i32 } [ %.pn116, %bb.kb ], [ %i.ao, %bb.p ], [ %i.an, %bb.o ]
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #23
   call void @_ZN4cvc58internal12NodeTemplateILb1EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %10) #23

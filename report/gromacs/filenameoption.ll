@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/gromacs/original/filenameoption?download=true
-inline.NumInlined: 1042
+inline.NumInlined: 1043
 inline.NumDeleted: 570
 begin_hunk_0_@_ZNK3gmx26OptionValueConverterSimpleINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7convertERKNS_3AnyE:bb.a
   br i1 %i.af, label %_ZNKSt3mapISt10type_indexSt8functionIFNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN3gmx3AnyEEESt4lessIS0_ESaISt4pairIKS0_SD_EEE4findERSH_.exit.thread, label %bb.v
@@ -202,7 +202,7 @@ define linkonce_odr void @_ZN3gmx21OptionStorageTemplateINSt7__cxx1112basic_stri
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %2 = alloca %"class.gmx::InvalidInputError", align 8 ; 4 uses
-  %3 = alloca %"class.gmx::ExceptionInitializer", align 8 ; 7 uses
+  %3 = alloca %"class.gmx::ExceptionInitializer", align 8 ; 10 uses
   %4 = alloca %"class.gmx::ExceptionInfo", align 8 ; 8 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 92
   %i.c = load i32, ptr %i.b, align 4, !tbaa !129  ; 2 uses
@@ -230,14 +230,17 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.n = tail call ptr @__cxa_allocate_exception(i64 24) #27 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #27
-  invoke void @_ZN3gmx20ExceptionInitializerC2EPKc(ptr noundef nonnull align 8 dereferenceable(56) %3, ptr noundef nonnull @.str.44)
-          to label %5 unwind label %.thread
-
-5:                                                ; preds = %bb.c
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  store ptr %5, ptr %3, align 8, !tbaa !76
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %5, ptr noundef nonnull align 1 dereferenceable(15) @.str.44, i64 15, i1 false)
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 15, ptr %6, align 8, !tbaa !79
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 31
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(25) %7, i8 0, i64 25, i1 false), !tbaa !74
   invoke void @_ZN3gmx16GromacsExceptionC2ERKNS_20ExceptionInitializerE(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(56) %3)
           to label %bb.d unwind label %.thread14
 
-bb.d:                                             ; preds = %5
+bb.d:                                             ; preds = %bb.c
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN3gmx17InvalidInputErrorE, i64 16), ptr %2, align 8, !tbaa !59
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN3gmx13ExceptionInfoINS_22ExceptionInfoLocation_ENS_13ThrowLocationEEE, i64 16), ptr %4, align 8, !tbaa !59
@@ -254,16 +257,12 @@ bb.e:                                             ; preds = %bb.d
   invoke void @__cxa_throw(ptr %i.n, ptr nonnull @_ZTIN3gmx17InvalidInputErrorE, ptr nonnull @_ZN3gmx16GromacsExceptionD2Ev) #26
           to label %bb.n unwind label %bb.f
 
-.thread:                                          ; preds = %bb.c
-  %6 = landingpad { ptr, i32 }
-          cleanup
-  br label %.sink.split
-
-.thread14:                                        ; preds = %5
+.thread14:                                        ; preds = %bb.c
   %i.p = landingpad { ptr, i32 }
           cleanup
   call void @_ZN3gmx20ExceptionInitializerD2Ev(ptr noundef nonnull align 8 dead_on_return(56) dereferenceable(56) %3) #27
-  br label %.sink.split
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
+  br label %bb.g
 
 bb.f:                                             ; preds = %bb.d, %bb.e
   %.0 = phi i1 [ false, %bb.e ], [ true, %bb.d ]
@@ -276,13 +275,8 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
   br i1 %.0, label %bb.g, label %bb.m
 
-.sink.split:                                      ; preds = %.thread, %.thread14
-  %.pn.pn13.ph = phi { ptr, i32 } [ %i.p, %.thread14 ], [ %6, %.thread ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
-  br label %bb.g
-
-bb.g:                                             ; preds = %.sink.split, %bb.f
-  %.pn.pn13 = phi { ptr, i32 } [ %i.q, %bb.f ], [ %.pn.pn13.ph, %.sink.split ]
+bb.g:                                             ; preds = %.thread14, %bb.f
+  %.pn.pn13 = phi { ptr, i32 } [ %i.p, %.thread14 ], [ %i.q, %bb.f ]
   call void @__cxa_free_exception(ptr %i.n) #27
   br label %bb.m
 

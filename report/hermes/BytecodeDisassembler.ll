@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/hermes/original/BytecodeDisassembler?download=true
-inline.NumInlined: 1739
-inline.NumDeleted: 636
+inline.NumInlined: 1740
+inline.NumDeleted: 637
 loop-unroll.NumCompletelyUnrolled: 6
 loop-unroll.NumUnrolled: 6
 begin_hunk_0_@_ZN6hermes3hbc20BytecodeDisassembler24disassembleBigIntStorageERN4llvh11raw_ostreamE:bb.a
@@ -204,7 +204,7 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   store ptr %i.b, ptr %0, align 8, !tbaa !218
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
   store i64 0, ptr %i.c, align 8, !tbaa !179
   store i8 0, ptr %i.b, align 8, !tbaa !161
   %i.d = tail call noundef i32 @_ZN6hermes6bigint8toStringERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN4llvh8ArrayRefIhEEh(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr %1, i64 %2, i8 noundef zeroext 10) #18
@@ -212,7 +212,8 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b, !prof !223
 
 bb.b:                                             ; preds = %bb.a
-  %6 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.115) ; 0 uses
+  %6 = load i64, ptr %i.c, align 8, !tbaa !179
+  %7 = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 0, i64 noundef %6, ptr noundef nonnull @.str.115, i64 noundef 21) #18 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -614,9 +615,6 @@ declare void @llvm.va_start.p0(ptr) #13
 declare void @llvm.va_end.p0(ptr) #13
 
 declare noundef i32 @_ZN6hermes6bigint8toStringERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN4llvh8ArrayRefIhEEh(ptr noundef nonnull align 8 dereferenceable(32), ptr, i64, i8 noundef zeroext) local_unnamed_addr #3
-
-; Function Attrs: mustprogress nounwind uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #2 align 2
 
 declare noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8), ptr noundef, i64 noundef) local_unnamed_addr #3
 

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/grpc/original/required_prefix_test?download=true
-inline.NumInlined: 270
+inline.NumInlined: 271
 inline.NumDeleted: 83
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumUnrolled: 4
@@ -204,32 +204,59 @@ _ZN3re24Prog11PrefixAccelEPKvm.exit43:            ; preds = %bb.x, %bb.u, %bb.w
 
 .loopexit71:                                      ; preds = %_ZN3re24Prog11PrefixAccelEPKvm.exit43, %_ZN3re24Prog11PrefixAccelEPKvm.exit43.1
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
-  invoke void @_ZN10LogMessageC2EPKci(ptr noundef nonnull align 8 dereferenceable(384) %6, ptr noundef nonnull @.str.1, i32 noundef 191)
-          to label %_ZN15LogMessageFatalC2EPKci.exit45.a unwind label %bb.z
+  store i8 0, ptr %6, align 8, !tbaa !38
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 6 uses
+  invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %7)
+          to label %.noexc49 unwind label %15
 
-_ZN15LogMessageFatalC2EPKci.exit45.a:             ; preds = %.loopexit71
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %8 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %7, ptr noundef nonnull @.str.30)
+.noexc49:                                         ; preds = %.loopexit71
+  %8 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %7, ptr noundef nonnull @.str.1, i64 noundef 77)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i unwind label %_ZN15LogMessageFatalC2EPKci.exit45.a ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i: ; preds = %.noexc49
+  %9 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %7, ptr noundef nonnull @.str.50, i64 noundef 1)
+          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i unwind label %_ZN15LogMessageFatalC2EPKci.exit45.a ; 0 uses
+
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i: ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i
+  %10 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %7, i32 noundef 191)
+          to label %11 unwind label %_ZN15LogMessageFatalC2EPKci.exit45.a
+
+11:                                               ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i
+  %12 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %10, ptr noundef nonnull @.str.51, i64 noundef 2)
+          to label %_ZN15LogMessageFatalC2EPKci.exit45 unwind label %_ZN15LogMessageFatalC2EPKci.exit45.a ; 0 uses
+
+_ZN15LogMessageFatalC2EPKci.exit45.a:             ; preds = %11, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit6.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i, %.noexc49
+  %13 = landingpad { ptr, i32 }
+          cleanup
+  call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEED1Ev(ptr noundef nonnull align 8 dereferenceable(112) %7) #18
+  br label %bb.z
+
+_ZN15LogMessageFatalC2EPKci.exit45:               ; preds = %11
+  %14 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %7, ptr noundef nonnull @.str.30)
           to label %bb.y unwind label %bb.aa      ; 0 uses
 
-bb.y:                                             ; preds = %_ZN15LogMessageFatalC2EPKci.exit45.a
+bb.y:                                             ; preds = %_ZN15LogMessageFatalC2EPKci.exit45
   call void @_ZN15LogMessageFatalD2Ev(ptr noundef nonnull align 8 dead_on_return(384) dereferenceable(384) %6) #21
   unreachable
 
-bb.z:                                             ; preds = %.loopexit71
-  %9 = landingpad { ptr, i32 }
+15:                                               ; preds = %.loopexit71
+  %16 = landingpad { ptr, i32 }
           cleanup
+  br label %bb.z
+
+bb.z:                                             ; preds = %_ZN15LogMessageFatalC2EPKci.exit45.a, %15
+  %eh.lpad-body = phi { ptr, i32 } [ %16, %15 ], [ %13, %_ZN15LogMessageFatalC2EPKci.exit45.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #18
   br label %.loopexit.split-lp
 
-bb.aa:                                            ; preds = %_ZN15LogMessageFatalC2EPKci.exit45.a
+bb.aa:                                            ; preds = %_ZN15LogMessageFatalC2EPKci.exit45
   %i.bd = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
   call void @_ZN15LogMessageFatalD2Ev(ptr noundef nonnull align 8 dead_on_return(384) dereferenceable(384) %6) #21
   unreachable
 
 .loopexit.split-lp:                               ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.z, %bb.q
-  %.pn.pn = phi { ptr, i32 } [ %i.ae, %bb.q ], [ %9, %bb.z ], [ %lpad.loopexit.split-lp112, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn.pn = phi { ptr, i32 } [ %i.ae, %bb.q ], [ %eh.lpad-body, %bb.z ], [ %lpad.loopexit.split-lp112, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %i.be = load ptr, ptr %4, align 8, !tbaa !25    ; 2 uses
   %i.bf = icmp eq ptr %i.be, %i.b
   br i1 %i.bf, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit48, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i46

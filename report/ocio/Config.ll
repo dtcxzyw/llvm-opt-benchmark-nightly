@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ocio/original/Config?download=true
-inline.NumInlined: 10699
-inline.NumDeleted: 2975
+inline.NumInlined: 10701
+inline.NumDeleted: 2976
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 14
 loop-unroll.NumUnrolled: 18
@@ -204,9 +204,6 @@ declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_st
 
 ; Function Attrs: nounwind
 declare noundef ptr @_ZN16OpenColorIO_v2_517ResolveConfigPathEPKc(ptr noundef) local_unnamed_addr #8
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #2 align 2
 
 ; Function Attrs: nounwind
 declare noundef nonnull align 8 dereferenceable(8) ptr @_ZN16OpenColorIO_v2_521BuiltinConfigRegistry3GetEv() local_unnamed_addr #8
@@ -610,7 +607,7 @@ bb.rv:                                            ; preds = %_ZNSt7__cxx1119basi
   br i1 %.not1662, label %._crit_edge2270, label %bb.qe
 
 ._crit_edge2273:                                  ; preds = %bb.tt, %_ZNSt6vectorISt10shared_ptrIKN16OpenColorIO_v2_59TransformEESaIS4_EED2Ev.exit
-  %.lcssa = phi ptr [ %i.bid, %_ZNSt6vectorISt10shared_ptrIKN16OpenColorIO_v2_59TransformEESaIS4_EED2Ev.exit ], [ %i.btw, %bb.tt ] ; 4 uses
+  %.lcssa = phi ptr [ %i.bid, %_ZNSt6vectorISt10shared_ptrIKN16OpenColorIO_v2_59TransformEESaIS4_EED2Ev.exit ], [ %i.btw, %bb.tt ] ; 5 uses
   %i.boh = getelementptr inbounds nuw i8, ptr %.lcssa, i64 592
   %i.boi = load ptr, ptr %i.boh, align 8, !tbaa !272
   %i.boj = getelementptr inbounds nuw i8, ptr %.lcssa, i64 600
@@ -817,7 +814,7 @@ bb.sq:                                            ; preds = %_ZNSt7__cxx1112basi
   invoke void @__cxa_throw(ptr nonnull %i.bqi, ptr nonnull @_ZTIN16OpenColorIO_v2_59ExceptionE, ptr nonnull @_ZN16OpenColorIO_v2_59ExceptionD1Ev) #32
           to label %bb.aaz unwind label %bb.ss
 
-.loopexit.split-lp1697.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.sx, %bb.rx, %bb.sk, %.noexc.i.i, %bb.mr, %._crit_edge2288, %bb.ul, %bb.uj
+.loopexit.split-lp1697.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.sx, %bb.rx, %bb.sk, %.noexc.i.i, %bb.mr, %bb.uj, %._crit_edge2288, %bb.ul
   %lpad.loopexit.split-lp3481 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp1697.loopexit.split-lp
@@ -1176,9 +1173,11 @@ bb.tu:                                            ; preds = %._crit_edge2273
   br i1 %.not1663, label %bb.tv, label %bb.ua
 
 bb.tv:                                            ; preds = %bb.tu
-  %i.buh = load ptr, ptr %0, align 8, !tbaa !106
-  %i.bui = getelementptr inbounds nuw i8, ptr %i.buh, i64 840
-  %121 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.bui, ptr noundef nonnull @.str.84)
+  %i.buh = load ptr, ptr %0, align 8, !tbaa !106  ; 2 uses
+  %121 = getelementptr inbounds nuw i8, ptr %i.buh, i64 840
+  %i.bui = getelementptr inbounds nuw i8, ptr %i.buh, i64 848
+  %122 = load i64, ptr %i.bui, align 8, !tbaa !100
+  %123 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %121, i64 noundef 0, i64 noundef %122, ptr noundef nonnull @.str.84, i64 noundef 104)
           to label %bb.tw unwind label %bb.ty     ; 0 uses
 
 bb.tw:                                            ; preds = %bb.tv
@@ -1193,7 +1192,7 @@ bb.tx:                                            ; preds = %bb.tw
   invoke void @__cxa_throw(ptr nonnull %i.buj, ptr nonnull @_ZTIN16OpenColorIO_v2_59ExceptionE, ptr nonnull @_ZN16OpenColorIO_v2_59ExceptionD1Ev) #32
           to label %bb.aaz unwind label %bb.ty
 
-bb.ty:                                            ; preds = %bb.tx, %bb.tv
+bb.ty:                                            ; preds = %bb.tv, %bb.tx
   %i.bun = landingpad { ptr, i32 }
           cleanup
   br label %bb.uh
@@ -1271,7 +1270,9 @@ bb.ui:                                            ; preds = %._crit_edge2273
 
 bb.uj:                                            ; preds = %bb.ui
   %i.bvh = getelementptr inbounds nuw i8, ptr %.lcssa, i64 840
-  %122 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.bvh, ptr noundef nonnull @.str.85)
+  %124 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 848
+  %125 = load i64, ptr %124, align 8, !tbaa !100
+  %126 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.bvh, i64 noundef 0, i64 noundef %125, ptr noundef nonnull @.str.85, i64 noundef 100)
           to label %bb.uk unwind label %.loopexit.split-lp1697.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.uk:                                            ; preds = %bb.uj

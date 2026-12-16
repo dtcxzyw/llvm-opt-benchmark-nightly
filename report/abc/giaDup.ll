@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/abc/original/giaDup?download=true
-inline.NumInlined: 4042
-inline.NumDeleted: 213
+inline.NumInlined: 4044
+inline.NumDeleted: 214
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumRuntimeUnrolled: 44
 loop-unroll.NumUnrolled: 48
@@ -205,17 +205,49 @@ bb.x:                                             ; preds = %Vec_PtrPush.exit
   br i1 %.not185, label %.critedge10, label %.lr.ph419, !llvm.loop !817
 
 .lr.ph419:                                        ; preds = %.lr.ph332, %bb.x
-  %.5331418 = phi i32 [ %4, %bb.x ], [ 0, %.lr.ph332 ] ; 3 uses
+  %indvars.iv364435 = phi i64 [ %indvars.iv.next365, %bb.x ], [ 0, %.lr.ph332 ] ; 4 uses
   %i.gy = phi i32 [ %i.hr, %bb.x ], [ 0, %.lr.ph332 ] ; 2 uses
   %i.gz = phi i32 [ %i.hq, %bb.x ], [ %spec.store.select.i, %.lr.ph332 ] ; 8 uses
   %i.ha = phi ptr [ %i.hp, %bb.x ], [ %i.ga, %.lr.ph332 ] ; 6 uses
   %i.hb = phi i32 [ %i.hn, %bb.x ], [ %spec.store.select.i, %.lr.ph332 ] ; 2 uses
-  %i.hc = load ptr, ptr %i.gx, align 8, !tbaa !74
-  %3 = tail call fastcc ptr @Gia_ManDupPipelineNameCopy(ptr noundef %i.hc, i32 noundef %.5331418, ptr noundef nonnull @.str.77, i32 noundef %.5331418)
-  %i.hd = icmp eq i32 %i.gy, %i.gz
-  br i1 %i.hd, label %bb.y, label %Vec_PtrPush.exit
+  %i.hc = load ptr, ptr %i.gx, align 8, !tbaa !74 ; 3 uses
+  %i.hd = icmp eq ptr %i.hc, null
+  br i1 %i.hd, label %.thread.i, label %3
 
-bb.y:                                             ; preds = %.lr.ph419
+3:                                                ; preds = %.lr.ph419
+  %4 = getelementptr i8, ptr %i.hc, i64 4
+  %.val.i266 = load i32, ptr %4, align 4, !tbaa !77
+  %5 = sext i32 %.val.i266 to i64
+  %6 = icmp slt i64 %indvars.iv364435, %5
+  br i1 %6, label %7, label %.thread.i
+
+7:                                                ; preds = %3
+  %8 = getelementptr i8, ptr %i.hc, i64 8
+  %.val11.i = load ptr, ptr %8, align 8, !tbaa !79
+  %9 = getelementptr inbounds nuw [8 x i8], ptr %.val11.i, i64 %indvars.iv364435
+  %10 = load ptr, ptr %9, align 8, !tbaa !80      ; 3 uses
+  %.not10.i = icmp eq ptr %10, null
+  br i1 %.not10.i, label %.thread.i, label %Abc_UtilStrsav.exit.i
+
+Abc_UtilStrsav.exit.i:                            ; preds = %7
+  %11 = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %10) #35
+  %12 = add i64 %11, 1
+  %13 = tail call noalias ptr @malloc(i64 noundef %12) #32 ; 2 uses
+  %14 = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %13, ptr noundef nonnull readonly dereferenceable(1) %10) #34 ; 0 uses
+  br label %Gia_ManDupPipelineNameCopy.exit
+
+.thread.i:                                        ; preds = %7, %3, %.lr.ph419
+  %15 = tail call noalias dereferenceable_or_null(15) ptr @malloc(i64 noundef 15) #32 ; 2 uses
+  %16 = trunc nuw nsw i64 %indvars.iv364435 to i32
+  %17 = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %15, i64 noundef 15, ptr noundef nonnull @.str.103, ptr noundef nonnull @.str.77, i32 noundef %16) #34 ; 0 uses
+  br label %Gia_ManDupPipelineNameCopy.exit
+
+Gia_ManDupPipelineNameCopy.exit:                  ; preds = %Abc_UtilStrsav.exit.i, %.thread.i
+  %18 = phi ptr [ %13, %Abc_UtilStrsav.exit.i ], [ %15, %.thread.i ]
+  %19 = icmp eq i32 %i.gy, %i.gz
+  br i1 %19, label %bb.y, label %Vec_PtrPush.exit
+
+bb.y:                                             ; preds = %Gia_ManDupPipelineNameCopy.exit
   %i.he = icmp slt i32 %i.gz, 16
   br i1 %i.he, label %bb.z, label %bb.ac
 
@@ -260,23 +292,24 @@ Vec_PtrGrow.exit12.sink.split.i:                  ; preds = %bb.ae, %bb.af, %bb.
   %.pre370 = load i32, ptr %i.fw, align 4, !tbaa !77
   br label %Vec_PtrPush.exit
 
-Vec_PtrPush.exit:                                 ; preds = %.lr.ph419, %bb.ac, %Vec_PtrGrow.exit12.sink.split.i
-  %i.hn = phi i32 [ %i.hb, %.lr.ph419 ], [ %i.hb, %bb.ac ], [ %spec.select.sink.i, %Vec_PtrGrow.exit12.sink.split.i ] ; 3 uses
-  %i.ho = phi i32 [ %i.gy, %.lr.ph419 ], [ %i.gz, %bb.ac ], [ %.pre370, %Vec_PtrGrow.exit12.sink.split.i ] ; 2 uses
-  %i.hp = phi ptr [ %i.ha, %.lr.ph419 ], [ %i.ha, %bb.ac ], [ %storemerge, %Vec_PtrGrow.exit12.sink.split.i ] ; 2 uses
-  %i.hq = phi i32 [ %i.gz, %.lr.ph419 ], [ %i.gz, %bb.ac ], [ %spec.select.sink.i, %Vec_PtrGrow.exit12.sink.split.i ]
+Vec_PtrPush.exit:                                 ; preds = %Gia_ManDupPipelineNameCopy.exit, %bb.ac, %Vec_PtrGrow.exit12.sink.split.i
+  %i.hn = phi i32 [ %i.hb, %Gia_ManDupPipelineNameCopy.exit ], [ %i.hb, %bb.ac ], [ %spec.select.sink.i, %Vec_PtrGrow.exit12.sink.split.i ] ; 3 uses
+  %i.ho = phi i32 [ %i.gy, %Gia_ManDupPipelineNameCopy.exit ], [ %i.gz, %bb.ac ], [ %.pre370, %Vec_PtrGrow.exit12.sink.split.i ] ; 2 uses
+  %i.hp = phi ptr [ %i.ha, %Gia_ManDupPipelineNameCopy.exit ], [ %i.ha, %bb.ac ], [ %storemerge, %Vec_PtrGrow.exit12.sink.split.i ] ; 2 uses
+  %i.hq = phi i32 [ %i.gz, %Gia_ManDupPipelineNameCopy.exit ], [ %i.gz, %bb.ac ], [ %spec.select.sink.i, %Vec_PtrGrow.exit12.sink.split.i ]
   %i.hr = add nsw i32 %i.ho, 1                    ; 4 uses
   store i32 %i.hr, ptr %i.fw, align 4, !tbaa !77
   %i.hs = sext i32 %i.ho to i64
   %i.ht = getelementptr inbounds [8 x i8], ptr %i.hp, i64 %i.hs
-  store ptr %3, ptr %i.ht, align 8, !tbaa !80
-  %4 = add nuw nsw i32 %.5331418, 1               ; 2 uses
+  store ptr %18, ptr %i.ht, align 8, !tbaa !80
+  %indvars.iv.next365 = add nuw nsw i64 %indvars.iv364435, 1 ; 2 uses
   %.val221 = load i32, ptr %i.d, align 8, !tbaa !62 ; 3 uses
   %.val222 = load ptr, ptr %i.bf, align 8, !tbaa !56
   %i.hu = getelementptr i8, ptr %.val222, i64 4
   %.val222.val = load i32, ptr %i.hu, align 4, !tbaa !28
   %i.hv = sub nsw i32 %.val222.val, %.val221
-  %i.hw = icmp slt i32 %4, %i.hv
+  %20 = sext i32 %i.hv to i64
+  %i.hw = icmp slt i64 %indvars.iv.next365, %20
   br i1 %i.hw, label %bb.x, label %Vec_PtrPush.exit..critedge10.loopexit_crit_edge, !llvm.loop !817
 
 Vec_PtrPush.exit..critedge10.loopexit_crit_edge:  ; preds = %Vec_PtrPush.exit
@@ -294,17 +327,49 @@ Vec_PtrPush.exit..critedge10.loopexit_crit_edge:  ; preds = %Vec_PtrPush.exit
 
 .lr.ph338:                                        ; preds = %.critedge10
   %i.ib = getelementptr inbounds nuw i8, ptr %0, i64 648
-  br label %bb.ag
+  br label %21
 
-bb.ag:                                            ; preds = %.lr.ph338, %Vec_PtrPush.exit272
-  %.6337 = phi i32 [ 0, %.lr.ph338 ], [ %7, %Vec_PtrPush.exit272 ] ; 3 uses
-  %.val212.a = load ptr, ptr %i.ap, align 8, !tbaa !49
+21:                                               ; preds = %.lr.ph338, %Vec_PtrPush.exit272
+  %indvars.iv367 = phi i64 [ 0, %.lr.ph338 ], [ %indvars.iv.next368, %Vec_PtrPush.exit272 ] ; 4 uses
+  %.val212 = load ptr, ptr %i.ap, align 8, !tbaa !49
+  %.not186 = icmp eq ptr %.val212, null
+  br i1 %.not186, label %.critedge12, label %22
+
+22:                                               ; preds = %21
+  %23 = load ptr, ptr %i.ib, align 8, !tbaa !81   ; 3 uses
+  %.not.i267 = icmp eq ptr %23, null
+  br i1 %.not.i267, label %.thread.i269, label %24
+
+24:                                               ; preds = %22
+  %25 = getelementptr i8, ptr %23, i64 4
+  %.val.i268 = load i32, ptr %25, align 4, !tbaa !77
+  %26 = sext i32 %.val.i268 to i64
+  %27 = icmp slt i64 %indvars.iv367, %26
+  br i1 %27, label %bb.ag, label %.thread.i269
+
+bb.ag:                                            ; preds = %24
+  %28 = getelementptr i8, ptr %23, i64 8
+  %.val11.i270 = load ptr, ptr %28, align 8, !tbaa !79
+  %29 = getelementptr inbounds nuw [8 x i8], ptr %.val11.i270, i64 %indvars.iv367
+  %.val212.a = load ptr, ptr %29, align 8, !tbaa !80 ; 3 uses
   %.not186.a = icmp eq ptr %.val212.a, null
-  br i1 %.not186.a, label %.critedge12, label %bb.ah
+  br i1 %.not186.a, label %.thread.i269, label %Abc_UtilStrsav.exit.i272
 
-bb.ah:                                            ; preds = %bb.ag
-  %5 = load ptr, ptr %i.ib, align 8, !tbaa !81
-  %6 = tail call fastcc ptr @Gia_ManDupPipelineNameCopy(ptr noundef %5, i32 noundef %.6337, ptr noundef nonnull @.str.78, i32 noundef %.6337)
+Abc_UtilStrsav.exit.i272:                         ; preds = %bb.ag
+  %30 = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.val212.a) #35
+  %31 = add i64 %30, 1
+  %32 = tail call noalias ptr @malloc(i64 noundef %31) #32 ; 2 uses
+  %33 = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %32, ptr noundef nonnull readonly dereferenceable(1) %.val212.a) #34 ; 0 uses
+  br label %bb.ah
+
+.thread.i269:                                     ; preds = %bb.ag, %24, %22
+  %34 = tail call noalias dereferenceable_or_null(15) ptr @malloc(i64 noundef 15) #32 ; 2 uses
+  %35 = trunc nuw nsw i64 %indvars.iv367 to i32
+  %36 = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %34, i64 noundef 15, ptr noundef nonnull @.str.103, ptr noundef nonnull @.str.78, i32 noundef %35) #34 ; 0 uses
+  br label %bb.ah
+
+bb.ah:                                            ; preds = %Abc_UtilStrsav.exit.i272, %.thread.i269
+  %37 = phi ptr [ %32, %Abc_UtilStrsav.exit.i272 ], [ %34, %.thread.i269 ]
   %i.ic = load i32, ptr %i.gg, align 4, !tbaa !77 ; 7 uses
   %i.id = load i32, ptr %i.ge, align 8, !tbaa !78
   %i.ie = icmp eq i32 %i.ic, %i.id
@@ -366,17 +431,18 @@ Vec_PtrPush.exit272:                              ; preds = %.Vec_PtrPush.exit27
   store i32 %i.iq, ptr %i.gg, align 4, !tbaa !77
   %i.ir = sext i32 %i.ic to i64
   %i.is = getelementptr inbounds [8 x i8], ptr %i.ip, i64 %i.ir
-  store ptr %6, ptr %i.is, align 8, !tbaa !80
-  %7 = add nuw nsw i32 %.6337, 1                  ; 2 uses
+  store ptr %37, ptr %i.is, align 8, !tbaa !80
+  %indvars.iv.next368 = add nuw nsw i64 %indvars.iv367, 1 ; 2 uses
   %.val225 = load i32, ptr %i.d, align 8, !tbaa !62
   %.val226 = load ptr, ptr %i.bi, align 8, !tbaa !57
   %i.it = getelementptr i8, ptr %.val226, i64 4
   %.val226.val = load i32, ptr %i.it, align 4, !tbaa !28
   %i.iu = sub nsw i32 %.val226.val, %.val225
-  %i.iv = icmp slt i32 %7, %i.iu
-  br i1 %i.iv, label %bb.ag, label %.critedge12, !llvm.loop !818
+  %38 = sext i32 %i.iu to i64
+  %i.iv = icmp slt i64 %indvars.iv.next368, %38
+  br i1 %i.iv, label %21, label %.critedge12, !llvm.loop !818
 
-.critedge12:                                      ; preds = %bb.ag, %Vec_PtrPush.exit272, %.critedge10
+.critedge12:                                      ; preds = %21, %Vec_PtrPush.exit272, %.critedge10
   %.val = load i32, ptr %i.am, align 4, !tbaa !28 ; 2 uses
   %i.iw = icmp sgt i32 %.val, 0
   br i1 %i.iw, label %.lr.ph341, label %.critedge14
@@ -777,51 +843,6 @@ Vec_IntPush.exit38:                               ; preds = %Vec_IntPush.exit, %
 bb.v:                                             ; preds = %bb.b, %bb.a, %Vec_IntPush.exit38
   %.0 = phi i32 [ %i.k, %Vec_IntPush.exit38 ], [ 0, %bb.a ], [ %i.g, %bb.b ]
   ret i32 %.0
-}
-
-; Function Attrs: nofree nounwind uwtable
-define internal fastcc noundef ptr @Gia_ManDupPipelineNameCopy(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1, ptr noundef %2, i32 noundef %3) unnamed_addr #8 {
-  %.not = icmp eq ptr %0, null
-  br i1 %.not, label %.thread, label %5
-
-5:                                                ; preds = %4
-  %6 = getelementptr i8, ptr %0, i64 4
-  %.val = load i32, ptr %6, align 4, !tbaa !77
-  %7 = icmp slt i32 %1, %.val
-  br i1 %7, label %8, label %.thread
-
-8:                                                ; preds = %5
-  %9 = getelementptr i8, ptr %0, i64 8
-  %.val11 = load ptr, ptr %9, align 8, !tbaa !79
-  %10 = sext i32 %1 to i64
-  %11 = getelementptr inbounds [8 x i8], ptr %.val11, i64 %10
-  %12 = load ptr, ptr %11, align 8, !tbaa !80     ; 3 uses
-  %.not10 = icmp eq ptr %12, null
-  br i1 %.not10, label %.thread, label %Abc_UtilStrsav.exit
-
-Abc_UtilStrsav.exit:                              ; preds = %8
-  %13 = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %12) #35
-  %14 = add i64 %13, 1
-  %15 = tail call noalias ptr @malloc(i64 noundef %14) #32 ; 2 uses
-  %16 = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %15, ptr noundef nonnull readonly dereferenceable(1) %12) #34 ; 0 uses
-  br label %Abc_UtilStrsavNum.exit
-
-.thread:                                          ; preds = %4, %5, %8
-  %.not.i12 = icmp eq ptr %2, null
-  br i1 %.not.i12, label %Abc_UtilStrsavNum.exit, label %17
-
-17:                                               ; preds = %.thread
-  %18 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #35
-  %19 = add i64 %18, 13
-  %20 = tail call noalias ptr @malloc(i64 noundef %19) #32 ; 2 uses
-  %21 = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #35
-  %22 = add i64 %21, 13
-  %23 = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef %20, i64 noundef %22, ptr noundef nonnull @.str.103, ptr noundef nonnull %2, i32 noundef %3) #34 ; 0 uses
-  br label %Abc_UtilStrsavNum.exit
-
-Abc_UtilStrsavNum.exit:                           ; preds = %17, %.thread, %Abc_UtilStrsav.exit
-  %24 = phi ptr [ %15, %Abc_UtilStrsav.exit ], [ %20, %17 ], [ null, %.thread ]
-  ret ptr %24
 }
 
 ; Function Attrs: nofree nounwind
