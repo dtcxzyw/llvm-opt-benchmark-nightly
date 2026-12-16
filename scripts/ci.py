@@ -50,6 +50,9 @@ ARTIFACT_DIR = os.path.join(ROOT_DIR, "work", "artifacts")
 ARTIFACT_SIZE_LIMIT_BYTES = 100 * 1024 * 1024
 RUN_OPT_TIME_BUDGET_SECONDS = 100 * 60
 REPRODUCE_OPT_ERROR_TIMEOUT_SECONDS = 2 * 60
+SYNC_HTTP_TIMEOUT_SECONDS = int(
+    os.environ.get("OPT_BENCH_SYNC_HTTP_TIMEOUT_SECONDS", str(60))
+)
 OPT_LOG_REPRODUCE_PREFIX = "Reproduce first opt error with backtrace:"
 MAX_OPT_LOG_PREVIEW_LINES = 25
 MAX_OPT_REPRODUCE_PREVIEW_HEAD_LINES = 10
@@ -75,8 +78,17 @@ LLVM_FUNCTION_RE = re.compile(
 LLVM_BLOCK_RE = re.compile(r'^((?:"[^"]+"|[-a-zA-Z$._0-9]+)):$')
 
 
+def _configure_hf_http_timeout():
+    # huggingface_hub's default HTTP client has no timeout. A hung request
+    # (e.g. Xet token refresh) would otherwise block forever and never trigger
+    # the tenacity exponential-backoff retry below.
+    session = huggingface_hub.get_session()
+    session.timeout = SYNC_HTTP_TIMEOUT_SECONDS
+
+
 @retry(stop=stop_after_attempt(5), wait=wait_exponential_jitter(initial=1, max=10))
 def sync_dataset_from_remote():
+    _configure_hf_http_timeout()
     plan_file = os.path.join(ROOT_DIR, "work/sync-plan.jsonl")
     huggingface_hub.sync_bucket(
         HF_URL, DATA_DIR, delete=True, plan=plan_file, quiet=True
@@ -100,6 +112,7 @@ def sync_dataset_from_remote():
 
 @retry(stop=stop_after_attempt(5), wait=wait_exponential_jitter(initial=1, max=10))
 def sync_dataset_to_remote():
+    _configure_hf_http_timeout()
     huggingface_hub.sync_bucket(
         DATA_DIR,
         HF_URL,
