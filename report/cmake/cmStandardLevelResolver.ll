@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cmake/original/cmStandardLevelResolver?download=true
-inline.NumInlined: 1687
-inline.NumDeleted: 500
+inline.NumInlined: 1688
+inline.NumDeleted: 501
 loop-unroll.NumCompletelyUnrolled: 14
 loop-unroll.NumUnrolled: 14
 begin_hunk_0_@_ZNK23cmStandardLevelResolver20GetEffectiveStandardEPK17cmGeneratorTargetRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_:bb.a
@@ -204,7 +204,7 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i137.i: ; preds = %_ZNSt11char_trai
   br i1 %i.ey, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit140.i, label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit.thread.i
 
 _ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit140.i: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i137.i
-  %14 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull @.str.16)
+  %14 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, i64 noundef 0, i64 noundef 2, ptr noundef nonnull @.str.16, i64 noundef 2)
           to label %_ZSteqIcSt11char_traitsIcEEbNSt15__type_identityISt17basic_string_viewIT_T0_EE4typeES6_.exit.thread.i unwind label %bb.bp ; 0 uses
 
 bb.ai:                                            ; preds = %.noexc.i131.i
@@ -605,9 +605,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN8cmStrCmpD2Ev.exit10:                          ; preds = %_ZN9__gnu_cxx5__ops10_Iter_predI8cmStrCmpED2Ev.exit7, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i8
   resume { ptr, i32 } %.pn
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #5 align 2
 
 ; Function Attrs: mustprogress uwtable
 define dso_local { i64, i8 } @_ZNK23cmStandardLevelResolver27CompileFeatureStandardLevelERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) local_unnamed_addr #5 align 2 {

@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/vcpkg/original/issue_body?download=true
-inline.NumInlined: 301
-inline.NumDeleted: 113
+inline.NumInlined: 303
+inline.NumDeleted: 114
 loop-unroll.NumCompletelyUnrolled: 6
 loop-unroll.NumUnrolled: 6
 begin_hunk_0
@@ -53,8 +53,6 @@ $_ZN5Catch10BinaryExprIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_
 $_ZNSt6vectorISt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaIS9_EED2Ev = comdat any
 
 $_ZNSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev = comdat any
-
-$_ZNSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC2IRA5_KcSC_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISE_SF_EEEbE4typeELb1EEEOSE_OSF_ = comdat any
 
 $_ZSt8_DestroyIPSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvT_SB_ = comdat any
 
@@ -114,7 +112,6 @@ $_ZTSN5Catch10BinaryExprIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
 @.str.19 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
 @.str.20 = private unnamed_addr constant [15 x i8] c"not_included_1\00", align 1
 @.str.21 = private unnamed_addr constant [67 x i8] c"out == block_prefix + file_content + block_postfix + expected_body\00", align 1
-@.str.22 = private unnamed_addr constant [5 x i8] c"smal\00", align 1
 @.str.23 = private unnamed_addr constant [95 x i8] c"out == fmt::format(\22{0}smal{1}{0}smal{1}{0}{2}{1}\22, block_prefix, block_postfix, file_content)\00", align 1
 @.str.24 = private unnamed_addr constant [30 x i8] c"{0}smal{1}{0}smal{1}{0}{2}{1}\00", align 1
 @llvm.global_ctors = appending global [1 x { i32, ptr, ptr }] [{ i32, ptr, ptr } { i32 65535, ptr @_GLOBAL__sub_I_issue_body.cpp, ptr null }]
@@ -517,7 +514,7 @@ bb.a:
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %23 = alloca %"class.std::vector", align 8      ; 13 uses
-  %24 = alloca [3 x %"struct.std::pair"], align 8 ; 28 uses
+  %24 = alloca [3 x %"struct.std::pair"], align 8 ; 36 uses
   %25 = alloca %"class.Catch::AssertionHandler", align 8 ; 11 uses
   %26 = alloca %"class.Catch::StringRef", align 8 ; 6 uses
   %27 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 6 uses
@@ -920,15 +917,31 @@ bb.bn:                                            ; preds = %bb.bl, %bb.bk, %._c
   store i8 0, ptr %i.md, align 1, !tbaa !17
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   %i.me = getelementptr inbounds nuw i8, ptr %24, i64 64 ; 3 uses
-  invoke void @_ZNSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC2IRA5_KcSC_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISE_SF_EEEbE4typeELb1EEEOSE_OSF_(ptr noundef nonnull align 8 dereferenceable(64) %i.me, ptr noundef nonnull align 1 dereferenceable(5) @.str.9, ptr noundef nonnull align 1 dereferenceable(5) @.str.22)
+  invoke void @_ZN5vcpkg4PathC1EPKc(ptr noundef nonnull align 8 dereferenceable(64) %i.me, ptr noundef nonnull @.str.9)
           to label %bb.bo unwind label %.body137
 
 bb.bo:                                            ; preds = %bb.bn
+  %31 = getelementptr inbounds nuw i8, ptr %24, i64 96
+  %32 = getelementptr inbounds nuw i8, ptr %24, i64 112 ; 2 uses
+  store ptr %32, ptr %31, align 8, !tbaa !13
+  store i32 1818324339, ptr %32, align 8
+  %33 = getelementptr inbounds nuw i8, ptr %24, i64 104
+  store i64 4, ptr %33, align 8, !tbaa !16
+  %34 = getelementptr inbounds nuw i8, ptr %24, i64 116
+  store i8 0, ptr %34, align 4, !tbaa !17
   %i.mf = getelementptr inbounds nuw i8, ptr %24, i64 128 ; 3 uses
-  invoke void @_ZNSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC2IRA5_KcSC_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISE_SF_EEEbE4typeELb1EEEOSE_OSF_(ptr noundef nonnull align 8 dereferenceable(64) %i.mf, ptr noundef nonnull align 1 dereferenceable(5) @.str.9, ptr noundef nonnull align 1 dereferenceable(5) @.str.22)
+  invoke void @_ZN5vcpkg4PathC1EPKc(ptr noundef nonnull align 8 dereferenceable(64) %i.mf, ptr noundef nonnull @.str.9)
           to label %bb.bp unwind label %.body137
 
 bb.bp:                                            ; preds = %bb.bo
+  %35 = getelementptr inbounds nuw i8, ptr %24, i64 160
+  %36 = getelementptr inbounds nuw i8, ptr %24, i64 176 ; 2 uses
+  store ptr %36, ptr %35, align 8, !tbaa !13
+  store i32 1818324339, ptr %36, align 8
+  %37 = getelementptr inbounds nuw i8, ptr %24, i64 168
+  store i64 4, ptr %37, align 8, !tbaa !16
+  %38 = getelementptr inbounds nuw i8, ptr %24, i64 180
+  store i8 0, ptr %38, align 4, !tbaa !17
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %23, i8 0, i64 24, i1 false), !tbaa !88
   %i.mg = invoke noalias noundef nonnull dereferenceable(192) ptr @_Znwm(i64 noundef 192) #23
           to label %.noexc195 unwind label %bb.bv ; 8 uses
@@ -1329,73 +1342,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 _ZN5vcpkg4PathD2Ev.exit:                          ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   ret void
-}
-
-; Function Attrs: mustprogress uwtable
-define linkonce_odr dso_local void @_ZNSt4pairIN5vcpkg4PathENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC2IRA5_KcSC_TnNSt9enable_ifIXaaclsr5_PCCPE22_MoveConstructiblePairIT_T0_EEclsr5_PCCPE30_ImplicitlyMoveConvertiblePairISE_SF_EEEbE4typeELb1EEEOSE_OSF_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 1 dereferenceable(5) %1, ptr noundef nonnull align 1 dereferenceable(5) %2) unnamed_addr #4 comdat align 2 personality ptr @__gxx_personality_v0 {
-  %4 = alloca i64, align 8                        ; 6 uses
-  tail call void @_ZN5vcpkg4PathC1EPKc(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %1)
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
-  store ptr %6, ptr %5, align 8, !tbaa !13
-  %7 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #19 ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
-  store i64 %7, ptr %4, align 8, !tbaa !31
-  %8 = icmp ugt i64 %7, 15
-  br i1 %8, label %.noexc.i, label %._crit_edge.i.i
-
-.noexc.i:                                         ; preds = %3
-  %9 = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(8) %4, i64 noundef 0)
-          to label %.noexc unwind label %20       ; 2 uses
-
-.noexc:                                           ; preds = %.noexc.i
-  store ptr %9, ptr %5, align 8, !tbaa !18
-  %10 = load i64, ptr %4, align 8, !tbaa !31
-  store i64 %10, ptr %6, align 8, !tbaa !17
-  br label %._crit_edge.i.i
-
-._crit_edge.i.i:                                  ; preds = %.noexc, %3
-  %11 = phi ptr [ %9, %.noexc ], [ %6, %3 ]       ; 2 uses
-  switch i64 %7, label %14 [
-    i64 1, label %12
-    i64 0, label %15
-  ]
-
-12:                                               ; preds = %._crit_edge.i.i
-  %13 = load i8, ptr %2, align 1, !tbaa !17
-  store i8 %13, ptr %11, align 1, !tbaa !17
-  br label %15
-
-14:                                               ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %11, ptr nonnull align 1 %2, i64 %7, i1 false)
-  br label %15
-
-15:                                               ; preds = %14, %12, %._crit_edge.i.i
-  %16 = load i64, ptr %4, align 8, !tbaa !31      ; 2 uses
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i64 %16, ptr %17, align 8, !tbaa !16
-  %18 = load ptr, ptr %5, align 8, !tbaa !18
-  %19 = getelementptr inbounds nuw i8, ptr %18, i64 %16
-  store i8 0, ptr %19, align 1, !tbaa !17
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
-  ret void
-
-20:                                               ; preds = %.noexc.i
-  %21 = landingpad { ptr, i32 }
-          cleanup
-  %22 = load ptr, ptr %0, align 8, !tbaa !18      ; 2 uses
-  %23 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %24 = icmp eq ptr %22, %23
-  br i1 %24, label %_ZN5vcpkg4PathD2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %20
-  %25 = load i64, ptr %23, align 8, !tbaa !17
-  %26 = add i64 %25, 1
-  call void @_ZdlPvm(ptr noundef %22, i64 noundef %26) #20
-  br label %_ZN5vcpkg4PathD2Ev.exit
-
-_ZN5vcpkg4PathD2Ev.exit:                          ; preds = %20, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  resume { ptr, i32 } %21
 }
 
 ; Function Attrs: inlinehint mustprogress uwtable

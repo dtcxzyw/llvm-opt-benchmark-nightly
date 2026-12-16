@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/nlohmann_json/original/main?download=true
-inline.NumInlined: 4107
+inline.NumInlined: 4108
 inline.NumDeleted: 1184
 loop-unroll.NumCompletelyUnrolled: 13
 loop-unroll.NumUnrolled: 13
@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.g
   invoke void @_ZN7doctest6StringC2EPKc(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef %i.aa)
           to label %.invoke unwind label %bb.n
 
-.invoke:                                          ; preds = %2, %bb.h, %bb.f
+.invoke:                                          ; preds = %bb.h, %bb.f, %bb.l
   invoke void @__cxa_end_catch()
           to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -212,7 +212,7 @@ bb.i:                                             ; preds = %bb.g
   %i.ab = call i32 @llvm.eh.typeid.for.p0(ptr nonnull @_ZTIPKc) #49
   %i.ac = icmp eq i32 %i.p, %i.ab
   %i.ad = call ptr @__cxa_begin_catch(ptr %i.o) #49
-  br i1 %i.ac, label %bb.j, label %2
+  br i1 %i.ac, label %bb.j, label %bb.l
 
 bb.j:                                             ; preds = %bb.i
   invoke void @_ZN7doctest6StringC2EPKc(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef %i.ad)
@@ -222,15 +222,13 @@ bb.k:                                             ; preds = %bb.j
   call void @__cxa_end_catch() #49
   br label %bb.p
 
-2:                                                ; preds = %bb.i
-  invoke void @_ZN7doctest6StringC2EPKc(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull @.str.222)
-          to label %.invoke unwind label %bb.l
-
-bb.l:                                             ; preds = %2
-  %3 = landingpad { ptr, i32 }
-          cleanup
-  invoke void @__cxa_end_catch()
-          to label %.loopexit.split-lp unwind label %bb.u
+bb.l:                                             ; preds = %bb.i
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 17
+  store i8 0, ptr %2, align 1, !tbaa !52
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 23
+  store i8 6, ptr %3, align 1, !tbaa !52
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %0, ptr noundef nonnull readonly align 1 dereferenceable(17) @.str.222, i64 17, i1 false)
+  br label %.invoke
 
 bb.m:                                             ; preds = %bb.j
   %i.ae = landingpad { ptr, i32 }
@@ -273,8 +271,8 @@ _ZN7doctest6StringD2Ev.exit:                      ; preds = %.thread, %bb.p, %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #49
   ret void
 
-.loopexit.split-lp:                               ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.o, %bb.n, %bb.l, %bb.m
-  %.pn23.pn = phi { ptr, i32 } [ %i.af, %bb.n ], [ %3, %bb.l ], [ %i.ae, %bb.m ], [ %i.ag, %bb.o ], [ %lpad.loopexit.split-lp40, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.loopexit.split-lp:                               ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.o, %bb.n, %bb.m
+  %.pn23.pn = phi { ptr, i32 } [ %i.af, %bb.n ], [ %i.ag, %bb.o ], [ %i.ae, %bb.m ], [ %lpad.loopexit.split-lp40, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   %i.ak = load i8, ptr %i.a, align 1, !tbaa !52
   %i.al = icmp sgt i8 %i.ak, -1
   br i1 %i.al, label %_ZN7doctest6StringD2Ev.exit28, label %bb.s
@@ -292,7 +290,7 @@ _ZN7doctest6StringD2Ev.exit28:                    ; preds = %.loopexit.split-lp,
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #49
   resume { ptr, i32 } %.pn23.pn
 
-bb.u:                                             ; preds = %bb.o, %bb.n, %bb.l
+bb.u:                                             ; preds = %bb.o, %bb.n
   %i.ao = landingpad { ptr, i32 }
           catch ptr null
   %i.ap = extractvalue { ptr, i32 } %i.ao, 0

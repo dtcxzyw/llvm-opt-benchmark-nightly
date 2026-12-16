@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/sundials/original/ark_damped_harmonic_symplectic?download=true
-inline.NumInlined: 19
-inline.NumDeleted: 4
+inline.NumInlined: 20
+inline.NumDeleted: 5
 begin_hunk_0
 @.str.19 = private unnamed_addr constant [78 x i8] c"  --dt <Real>                 the fixed-time step size to use (default 0.01)\0A\00", align 1
 @.str.20 = private unnamed_addr constant [72 x i8] c"  --nout <int>                the number of output times (default 100)\0A\00", align 1
@@ -202,8 +202,12 @@ bb.r:                                             ; preds = %bb.q
   %i.bv = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.bw = load double, ptr %i.ay, align 8, !tbaa !13
   %i.bx = fpext double %i.bw to x86_fp80
-  %2 = call fastcc double @Hamiltonian(ptr noundef %i.aw, double noundef 0.000000e+00)
-  %i.by = fpext double %2 to x86_fp80
+  %2 = call ptr @N_VGetArrayPointer(ptr noundef %i.aw) #10
+  %3 = load <2 x double>, ptr %2, align 8, !tbaa !13 ; 2 uses
+  %4 = fmul <2 x double> %3, %3
+  %5 = fmul <2 x double> %4, splat (double 5.000000e-01)
+  %6 = call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %5)
+  %i.by = fpext double %6 to x86_fp80
   %i.bz = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.bv, ptr noundef nonnull @.str.6, x86_fp80 noundef 0.000000e+00, x86_fp80 noundef %i.bx, x86_fp80 noundef %i.by) #10 ; 0 uses
   %i.ca = icmp sgt i32 %.sroa.5.2.ph, 0
   br i1 %i.ca, label %.lr.ph, label %.loopexit
@@ -347,26 +351,6 @@ declare double @llvm.ceil.f64(double) #3
 
 ; Function Attrs: nofree nounwind
 declare noundef i32 @fprintf(ptr noundef captures(none), ptr noundef readonly captures(none), ...) local_unnamed_addr #4
-
-; Function Attrs: nounwind uwtable
-define internal fastcc double @Hamiltonian(ptr noundef %0, double noundef nofpclass(nan inf nzero sub norm) %1) unnamed_addr #0 {
-  %3 = tail call ptr @N_VGetArrayPointer(ptr noundef %0) #10
-  %4 = fdiv double %1, f0x400921FB54442D18        ; 2 uses
-  %5 = tail call double @sin(double noundef %4) #10
-  %6 = fmul double %5, -1.800000e-02
-  %7 = tail call double @exp(double noundef %6) #10
-  %8 = tail call double @sin(double noundef %4) #10
-  %9 = fmul double %8, 1.800000e-02
-  %10 = tail call double @exp(double noundef %9) #10
-  %11 = load <2 x double>, ptr %3, align 8, !tbaa !13 ; 2 uses
-  %12 = fmul <2 x double> %11, %11
-  %13 = insertelement <2 x double> poison, double %7, i64 0
-  %14 = insertelement <2 x double> %13, double %10, i64 1
-  %15 = fmul <2 x double> %12, %14
-  %16 = fmul <2 x double> %15, splat (double 5.000000e-01)
-  %17 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %16)
-  ret double %17
-}
 
 declare i32 @ARKodeSetStopTime(ptr noundef, double noundef) local_unnamed_addr #2
 

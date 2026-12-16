@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llama-cpp/original/common?download=true
-inline.NumInlined: 6727
-inline.NumDeleted: 2718
+inline.NumInlined: 6728
+inline.NumDeleted: 2719
 loop-unroll.NumCompletelyUnrolled: 6
 loop-unroll.NumRuntimeUnrolled: 23
 loop-unroll.NumUnrolled: 31
@@ -204,8 +204,6 @@ begin_hunk_0
 $__clang_call_terminate = comdat any
 
 $_ZNSt13unordered_setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS5_ESt8equal_toIS5_ESaIS5_EED2Ev = comdat any
-
-$_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_ = comdat any
 
 $_ZNSt6vectorIS_ImSaImEESaIS1_EED2Ev = comdat any
 
@@ -607,29 +605,6 @@ bb.h:                                             ; preds = %bb.g
 .critedge70:                                      ; preds = %.critedge68, %.critedge.thread, %bb.g, %bb.h
   %.not79 = phi i1 [ false, %bb.h ], [ false, %bb.g ], [ true, %.critedge.thread ], [ true, %.critedge68 ]
   ret i1 %.not79
-}
-
-; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #7 comdat {
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !69       ; 3 uses
-  %5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #47
-  %6 = icmp eq i64 %4, %5
-  br i1 %6, label %7, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-7:                                                ; preds = %2
-  %8 = icmp eq i64 %4, 0
-  br i1 %8, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = load ptr, ptr %0, align 8, !tbaa !68
-  %bcmp = tail call i32 @bcmp(ptr %10, ptr nonnull %1, i64 %4)
-  %11 = icmp eq i32 %bcmp, 0
-  br label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit
-
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit:       ; preds = %9, %7, %2
-  %12 = phi i1 [ false, %2 ], [ %11, %9 ], [ true, %7 ]
-  ret i1 %12
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1034,7 +1009,7 @@ bb.w:                                             ; preds = %.thread65
 define noundef zeroext i1 @_Z20fs_validate_filenameRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr noundef nonnull align 8 dereferenceable(32) %0, i1 noundef zeroext %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.utf8_parse_result, align 8  ; 7 uses
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !69   ; 2 uses
   %i.c = add i64 %i.b, -256
   %or.cond85 = icmp ult i64 %i.c, -255
@@ -1135,19 +1110,26 @@ bb.k:                                             ; preds = %._crit_edge
 bb.l:                                             ; preds = %bb.k
   %i.aj = call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.51, i64 noundef 0, i64 noundef 2) #47
   %.not83 = icmp eq i64 %i.aj, -1
-  br i1 %.not83, label %bb.m, label %bb.n
+  br i1 %.not83, label %3, label %bb.n
 
-bb.m:                                             ; preds = %bb.l
-  %3 = call noundef zeroext i1 @_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull @.str.27)
-  %not. = xor i1 %3, true
+3:                                                ; preds = %bb.l
+  %4 = load i64, ptr %i.a, align 8, !tbaa !69
+  %5 = icmp eq i64 %4, 1
+  br i1 %5, label %bb.m, label %bb.n
+
+bb.m:                                             ; preds = %3
+  %6 = load ptr, ptr %0, align 8, !tbaa !68
+  %lhsc = load i8, ptr %6, align 1
+  %lhsc.fr = freeze i8 %lhsc
+  %7 = icmp ne i8 %lhsc.fr, 46
   br label %bb.n
 
 .critedge:                                        ; preds = %bb.i, %bb.i, %bb.g, %switch.early.test, %switch.early.test, %switch.early.test, %bb.d, %bb.e, %bb.c, %bb.f, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #47
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.k, %bb.k, %.critedge, %._crit_edge, %bb.l, %bb.m, %bb.a
-  %.4 = phi i1 [ false, %bb.a ], [ false, %bb.k ], [ false, %.critedge ], [ false, %bb.l ], [ false, %._crit_edge ], [ %not., %bb.m ], [ false, %bb.k ]
+bb.n:                                             ; preds = %bb.m, %bb.k, %bb.k, %3, %.critedge, %._crit_edge, %bb.l, %bb.a
+  %.4 = phi i1 [ false, %bb.a ], [ true, %3 ], [ false, %.critedge ], [ false, %bb.l ], [ false, %._crit_edge ], [ false, %bb.k ], [ false, %bb.k ], [ %7, %bb.m ]
   ret i1 %.4
 }
 

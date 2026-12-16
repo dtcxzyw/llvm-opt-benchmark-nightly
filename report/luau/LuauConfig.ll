@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/luau/original/LuauConfig?download=true
-inline.NumInlined: 783
-inline.NumDeleted: 368
+inline.NumInlined: 784
+inline.NumDeleted: 369
 loop-unroll.NumRuntimeUnrolled: 3
 loop-unroll.NumUnrolled: 3
 begin_hunk_0_@_ZN4Luau13extractConfigERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_18InterruptCallbacksEPS5_:bb.a
@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %bb.r
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit unwind label %bb.u
 
-bb.t:                                             ; preds = %bb.am, %bb.ai, %bb.af, %bb.aa, %bb.as, %bb.aq, %bb.an, %bb.aj, %bb.ah, %bb.ac, %bb.ab, %bb.y, %bb.b, %bb.a
+bb.t:                                             ; preds = %bb.aq, %bb.am, %bb.ai, %bb.af, %bb.aa, %bb.as, %bb.an, %bb.aj, %bb.ah, %bb.ac, %bb.ab, %bb.y, %bb.b, %bb.a
   %i.bc = landingpad { ptr, i32 }
           cleanup
   br label %bb.aw
@@ -376,7 +376,9 @@ bb.ap:                                            ; preds = %bb.ao
   br i1 %.not39, label %bb.ar, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  %8 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.63)
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %9 = load i64, ptr %8, align 8, !tbaa !54
+  %10 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef 0, i64 noundef %9, ptr noundef nonnull @.str.63, i64 noundef 36)
           to label %bb.ar unwind label %bb.t      ; 0 uses
 
 bb.ar:                                            ; preds = %bb.aq, %bb.ap
@@ -556,9 +558,6 @@ bb.r:                                             ; preds = %bb.q, %bb.p, %bb.l,
 declare noundef ptr @_Z13lua_callbacksP9lua_State(ptr noundef) local_unnamed_addr #3
 
 declare noundef i32 @_Z10lua_resumeP9lua_StateS0_i(ptr noundef, ptr noundef, i32 noundef) local_unnamed_addr #3
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #2 align 2
 
 declare noundef ptr @_Z13lua_tolstringP9lua_StateiPm(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #3
 

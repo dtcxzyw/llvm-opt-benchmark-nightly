@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/duckdb/original/ub_duckdb_main_capi?download=true
-inline.NumInlined: 10463
-inline.NumDeleted: 4637
+inline.NumInlined: 10464
+inline.NumDeleted: 4638
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 16
 loop-unroll.NumUnrolled: 19
@@ -203,9 +203,6 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a, %bb.b
   ret void
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #1 align 2
 
 ; Function Attrs: mustprogress uwtable
 define void @duckdb_aggregate_function_add_parameter(ptr noundef %0, ptr noundef %1) local_unnamed_addr #1 !guid !1153 {
@@ -610,7 +607,7 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 24 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.d, i8 0, i64 40, i1 false)
   store ptr %i.f, ptr %i.e, align 8, !tbaa !293
-  %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 16
+  %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 2 uses
   store i8 0, ptr %i.f, align 8, !tbaa !295
   store ptr %i.d, ptr %4, align 8, !tbaa !868
   %i.h = icmp ne ptr %0, null
@@ -890,7 +887,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
   br label %bb.ac
 
 bb.u:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64
-  %10 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %i.e, ptr noundef nonnull @.str.16)
+  %10 = load i64, ptr %i.g, align 8, !tbaa !294
+  %11 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.e, i64 noundef 0, i64 noundef %10, ptr noundef nonnull @.str.16, i64 noundef 35)
           to label %bb.v unwind label %bb.w       ; 0 uses
 
 bb.v:                                             ; preds = %bb.u

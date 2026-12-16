@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/sentencepiece/original/time_zone_format?download=true
-inline.NumInlined: 515
-inline.NumDeleted: 152
+inline.NumInlined: 518
+inline.NumDeleted: 153
 begin_hunk_0_@_ZN4absl12lts_2026052613time_internal4cctz6detail5parseERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKNS2_9time_zoneEPNSt6chrono10time_pointINSF_3_V212system_clockENSF_8durationIlSt5ratioILl1ELl1EEEEEEPNSJ_IlSK_ILl1ELl1000000000000000EEEEPS9_:bb.a
   br label %bb.gg
 
@@ -202,15 +202,9 @@ bb.gh:                                            ; preds = %bb.gg
 
 bb.gi:                                            ; preds = %bb.gh, %bb.gg
   %.not301 = icmp eq ptr %5, null
-  br i1 %.not301, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858, label %21
+  br i1 %.not301, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858, label %bb.gp
 
-21:                                               ; preds = %bb.gi
-  %22 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %23 = load i64, ptr %22, align 8, !tbaa !17
-  %24 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, i64 noundef 0, i64 noundef %23, ptr noundef nonnull @.str.13, i64 noundef 18)
-          to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858 unwind label %bb.gj ; 0 uses
-
-bb.gj:                                            ; preds = %21, %bb.gp
+bb.gj:                                            ; preds = %bb.gp
   %i.abv = landingpad { ptr, i32 }
           cleanup
   br label %bb.hk
@@ -262,8 +256,10 @@ bb.go:                                            ; preds = %.critedge, %bb.gn
   %.not300 = icmp eq ptr %5, null
   br i1 %.not300, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858, label %bb.gp
 
-bb.gp:                                            ; preds = %bb.go
-  %25 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.13)
+bb.gp:                                            ; preds = %bb.go, %bb.gi
+  %21 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %22 = load i64, ptr %21, align 8, !tbaa !17
+  %23 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, i64 noundef 0, i64 noundef %22, ptr noundef nonnull @.str.13, i64 noundef 18)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858 unwind label %bb.gj ; 0 uses
 
 .critedge11:                                      ; preds = %bb.gl, %bb.gm
@@ -310,7 +306,9 @@ bb.gu:                                            ; preds = %bb.gt
   br i1 %.not294, label %bb.gz, label %bb.gv
 
 bb.gv:                                            ; preds = %bb.gu
-  %26 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.13)
+  %24 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %25 = load i64, ptr %24, align 8, !tbaa !17
+  %26 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, i64 noundef 0, i64 noundef %25, ptr noundef nonnull @.str.13, i64 noundef 18)
           to label %bb.gz unwind label %bb.gy     ; 0 uses
 
 bb.gw:                                            ; preds = %bb.gq
@@ -330,7 +328,7 @@ bb.gy:                                            ; preds = %bb.gv
           cleanup
   br label %bb.ha
 
-bb.gz:                                            ; preds = %bb.gu, %bb.gv
+bb.gz:                                            ; preds = %bb.gv, %bb.gu
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858
 
@@ -360,7 +358,9 @@ bb.hd:                                            ; preds = %bb.hc
   br i1 %.not296, label %bb.hh, label %bb.he
 
 bb.he:                                            ; preds = %bb.hd
-  %27 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.13)
+  %27 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %28 = load i64, ptr %27, align 8, !tbaa !17
+  %29 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, i64 noundef 0, i64 noundef %28, ptr noundef nonnull @.str.13, i64 noundef 18)
           to label %bb.hh unwind label %bb.hg     ; 0 uses
 
 bb.hf:                                            ; preds = %bb.hb
@@ -374,7 +374,7 @@ bb.hg:                                            ; preds = %bb.he
           cleanup
   br label %bb.hi
 
-bb.hh:                                            ; preds = %bb.hd, %bb.he
+bb.hh:                                            ; preds = %bb.he, %bb.hd
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858
 
@@ -393,8 +393,8 @@ bb.hj:                                            ; preds = %bb.gr, %.thread932,
   store i64 %i.ada, ptr %4, align 8, !tbaa !32
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858: ; preds = %bb.hj, %bb.gz, %bb.hh, %21, %bb.go, %bb.gp, %bb.gi
-  %.4 = phi i1 [ false, %21 ], [ false, %bb.gi ], [ false, %bb.go ], [ false, %bb.gp ], [ true, %bb.hj ], [ false, %bb.hh ], [ false, %bb.gz ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit858: ; preds = %bb.gp, %bb.hj, %bb.gz, %bb.hh, %bb.go, %bb.gi
+  %.4 = phi i1 [ false, %bb.gp ], [ false, %bb.gi ], [ false, %bb.go ], [ false, %bb.gz ], [ true, %bb.hj ], [ false, %bb.hh ]
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit856
 
@@ -796,9 +796,6 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %.4 = phi ptr [ null, %bb.a ], [ %.018.lcssa.ph61, %._crit_edge.thread55 ], [ null, %._crit_edge ], [ null, %.preheader ]
   ret ptr %.4
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #2

@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/luanti/original/mapgen?download=true
-inline.NumInlined: 1329
+inline.NumInlined: 1330
 inline.NumDeleted: 633
 loop-unroll.NumCompletelyUnrolled: 4
 loop-unroll.NumRuntimeUnrolled: 1
@@ -205,8 +205,7 @@ define linkonce_odr dso_local noundef i32 @_ZN12PseudoRandom5rangeEii(ptr nounde
 bb.a:
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %4 = alloca %"class.std::allocator.5", align 1  ; 4 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
-  %6 = alloca %"class.std::allocator.5", align 1  ; 4 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.a = icmp slt i32 %2, %1
   br i1 %i.a, label %bb.b, label %bb.f
 
@@ -255,42 +254,34 @@ bb.f:                                             ; preds = %bb.a
   br i1 %i.k, label %bb.g, label %bb.j
 
 bb.g:                                             ; preds = %bb.f
-  %i.l = tail call ptr @__cxa_allocate_exception(i64 40) #30 ; 3 uses
+  %i.l = tail call ptr @__cxa_allocate_exception(i64 40) #30 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #30
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.52, ptr noundef nonnull align 1 dereferenceable(1) %6)
-          to label %7 unwind label %bb.i
-
-7:                                                ; preds = %bb.g
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
+  store ptr %6, ptr %5, align 8, !tbaa !88
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %6, ptr noundef nonnull align 1 dereferenceable(15) @.str.52, i64 15, i1 false)
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 15, ptr %7, align 8, !tbaa !81
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 31
+  store i8 0, ptr %8, align 1, !tbaa !16
   call void @_ZN13PrngExceptionC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(40) %i.l, ptr noundef nonnull align 8 dereferenceable(32) %5)
   invoke void @__cxa_throw(ptr nonnull %i.l, ptr nonnull @_ZTI13PrngException, ptr nonnull @_ZN13BaseExceptionD2Ev) #33
           to label %bb.l unwind label %bb.h
 
-bb.h:                                             ; preds = %7
+bb.h:                                             ; preds = %bb.g
   %i.m = landingpad { ptr, i32 }
           cleanup
   %i.n = load ptr, ptr %5, align 8, !tbaa !89     ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.o = icmp eq ptr %i.n, %8
-  br i1 %i.o, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.thread, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i23
+  %i.o = icmp eq ptr %i.n, %6
+  br i1 %i.o, label %bb.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i23
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i23: ; preds = %bb.h
-  %i.p = load i64, ptr %8, align 8, !tbaa !16
+  %i.p = load i64, ptr %6, align 8, !tbaa !16
   %i.q = add i64 %i.p, 1
   call void @_ZdlPvm(ptr noundef %i.n, i64 noundef %i.q) #31
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.thread
+  br label %bb.i
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.thread: ; preds = %bb.h, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i23
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #30
+bb.i:                                             ; preds = %bb.h, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i23
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #30
-  br label %bb.k
-
-bb.i:                                             ; preds = %bb.g
-  %9 = landingpad { ptr, i32 }
-          cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #30
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #30
-  call void @__cxa_free_exception(ptr %i.l) #30
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.f
@@ -308,11 +299,11 @@ bb.j:                                             ; preds = %bb.f
   %i.y = add i32 %1, %.zext
   ret i32 %i.y
 
-bb.k:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.thread, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread, %bb.i, %bb.e
-  %.pn20.pn = phi { ptr, i32 } [ %i.i, %bb.e ], [ %i.c, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread ], [ %9, %bb.i ], [ %i.m, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.thread ]
+bb.k:                                             ; preds = %bb.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread, %bb.e
+  %.pn20.pn = phi { ptr, i32 } [ %i.i, %bb.e ], [ %i.c, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread ], [ %i.m, %bb.i ]
   resume { ptr, i32 } %.pn20.pn
 
-bb.l:                                             ; preds = %7, %bb.c
+bb.l:                                             ; preds = %bb.g, %bb.c
   unreachable
 }
 

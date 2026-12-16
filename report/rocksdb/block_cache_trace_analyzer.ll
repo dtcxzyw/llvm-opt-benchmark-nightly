@@ -205,7 +205,7 @@ bb.a:
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %12 = alloca %"class.std::__cxx11::basic_stringstream", align 8 ; 21 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 17 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %15 = alloca %"class.std::vector.70", align 8   ; 10 uses
   %16 = alloca %"class.std::vector.70", align 8   ; 9 uses
   %17 = alloca %"class.std::__cxx11::basic_stringstream", align 8 ; 21 uses
@@ -608,6 +608,7 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd, %._c
   store i64 %i.gd, ptr %i.ga, align 8, !tbaa !56
   %i.gl = getelementptr inbounds nuw i8, ptr %i.gj, i64 %i.gd
   store i8 0, ptr %i.gl, align 1, !tbaa !47
+  %.val = load ptr, ptr %14, align 8              ; 24 uses
   %i.gm = load i64, ptr %i.ga, align 8, !tbaa !56
   switch i64 %i.gm, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread [
     i64 3, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i
@@ -624,10 +625,9 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd, %._c
   ]
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i: ; preds = %bb.bf
-  %33 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.gn = load i16, ptr %33, align 1
+  %i.gn = load i16, ptr %.val, align 1
   %i.go = xor i16 %i.gn, 25927
-  %i.gp = getelementptr i8, ptr %33, i64 2
+  %i.gp = getelementptr i8, ptr %.val, i64 2
   %i.gq = load i8, ptr %i.gp, align 1
   %i.gr = zext i8 %i.gq to i16
   %i.gs = xor i16 %i.gr, 116
@@ -638,25 +638,23 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.gw, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit2.i: ; preds = %bb.bf
-  %34 = load ptr, ptr %14, align 8, !tbaa !46     ; 3 uses
-  %i.gx = load i64, ptr %34, align 1
+  %i.gx = load i64, ptr %.val, align 1
   %i.gy = icmp ne i64 %i.gx, 8387188399297819981
   %i.gz = zext i1 %i.gy to i32
   %i.ha = icmp eq i32 %i.gz, 0
   br i1 %i.ha, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit2.i
-  %i.hb = load i64, ptr %34, align 1
+  %i.hb = load i64, ptr %.val, align 1
   %i.hc = icmp ne i64 %i.hb, 8245937404618568777
   %i.hd = zext i1 %i.hc to i32
   %i.he = icmp eq i32 %i.hd, 0
   br i1 %i.he, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i: ; preds = %bb.bf
-  %35 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.hf = load i64, ptr %35, align 1
+  %i.hf = load i64, ptr %.val, align 1
   %i.hg = xor i64 %i.hf, 7883965042745438273
-  %i.hh = getelementptr i8, ptr %35, i64 7
+  %i.hh = getelementptr i8, ptr %.val, i64 7
   %i.hi = load i64, ptr %i.hh, align 1
   %i.hj = xor i64 %i.hi, 7312272751894749549
   %i.hk = or i64 %i.hg, %i.hj
@@ -666,10 +664,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.hn, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i: ; preds = %bb.bf
-  %36 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.ho = load i64, ptr %36, align 1
+  %i.ho = load i64, ptr %.val, align 1
   %i.hp = xor i64 %i.ho, 7512982084146849110
-  %i.hq = getelementptr i8, ptr %36, i64 6
+  %i.hq = getelementptr i8, ptr %.val, i64 6
   %i.hr = load i64, ptr %i.hq, align 1
   %i.hs = xor i64 %i.hr, 7887337227475576899
   %i.ht = or i64 %i.hp, %i.hs
@@ -679,10 +676,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.hw, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i: ; preds = %bb.bf
-  %37 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.hx = load i64, ptr %37, align 1
+  %i.hx = load i64, ptr %.val, align 1
   %i.hy = xor i64 %i.hx, 6084483447002518355
-  %i.hz = getelementptr i8, ptr %37, i64 3
+  %i.hz = getelementptr i8, ptr %.val, i64 3
   %i.ia = load i64, ptr %i.hz, align 1
   %i.ib = xor i64 %i.ia, 7813586286965257540
   %i.ic = or i64 %i.hy, %i.ib
@@ -692,10 +688,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.if, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228: ; preds = %bb.bf
-  %38 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.ig = load i128, ptr %38, align 1
+  %i.ig = load i128, ptr %.val, align 1
   %i.ih = xor i128 %i.ig, 153387739323958744646663493750682318917
-  %i.ii = getelementptr i8, ptr %38, i64 16
+  %i.ii = getelementptr i8, ptr %.val, i64 16
   %i.ij = load i32, ptr %i.ii, align 1
   %i.ik = zext i32 %i.ij to i128
   %i.il = xor i128 %i.ik, 1852795252
@@ -706,10 +701,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.ip, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226: ; preds = %bb.bf
-  %39 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.iq = load i32, ptr %39, align 1
+  %i.iq = load i32, ptr %.val, align 1
   %i.ir = xor i32 %i.iq, 1634755922
-  %i.is = getelementptr i8, ptr %39, i64 4
+  %i.is = getelementptr i8, ptr %.val, i64 4
   %i.it = load i16, ptr %i.is, align 1
   %i.iu = zext i16 %i.it to i32
   %i.iv = xor i32 %i.iu, 29289
@@ -720,17 +714,16 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.iz, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i
-  %i.ja = load i64, ptr %34, align 1
+  %i.ja = load i64, ptr %.val, align 1
   %i.jb = icmp ne i64 %i.ja, 7521983781497303632
   %i.jc = zext i1 %i.jb to i32
   %i.jd = icmp eq i32 %i.jc, 0
   br i1 %i.jd, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222: ; preds = %bb.bf
-  %40 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.je = load i64, ptr %40, align 1
+  %i.je = load i64, ptr %.val, align 1
   %i.jf = xor i64 %i.je, 7598807741430067011
-  %i.jg = getelementptr i8, ptr %40, i64 8
+  %i.jg = getelementptr i8, ptr %.val, i64 8
   %i.jh = load i16, ptr %i.jg, align 1
   %i.ji = zext i16 %i.jh to i64
   %i.jj = xor i64 %i.ji, 28271
@@ -741,18 +734,16 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.jn, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220: ; preds = %bb.bf
-  %41 = load ptr, ptr %14, align 8, !tbaa !46
-  %i.jo = load i128, ptr %41, align 1
+  %i.jo = load i128, ptr %.val, align 1
   %i.jp = icmp ne i128 %i.jo, 144119529371131274962514172234393546563
   %i.jq = zext i1 %i.jp to i32
   %i.jr = icmp eq i32 %i.jq, 0
   br i1 %i.jr, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218: ; preds = %bb.bf
-  %42 = load ptr, ptr %14, align 8, !tbaa !46     ; 2 uses
-  %i.js = load i32, ptr %42, align 1
+  %i.js = load i32, ptr %.val, align 1
   %i.jt = xor i32 %i.js, 1937075270
-  %i.ju = getelementptr i8, ptr %42, i64 4
+  %i.ju = getelementptr i8, ptr %.val, i64 4
   %i.jv = load i8, ptr %i.ju, align 1
   %i.jw = zext i8 %i.jv to i32
   %i.jx = xor i32 %i.jw, 104
@@ -763,10 +754,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.kb, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit216: ; preds = %bb.bf
-  %43 = load ptr, ptr %14, align 8, !tbaa !46     ; 4 uses
-  %i.kc = load i64, ptr %43, align 1
+  %i.kc = load i64, ptr %.val, align 1
   %i.kd = xor i64 %i.kc, 5937270883165164371
-  %i.ke = getelementptr i8, ptr %43, i64 5
+  %i.ke = getelementptr i8, ptr %.val, i64 5
   %i.kf = load i64, ptr %i.ke, align 1
   %i.kg = xor i64 %i.kf, 8243105062446065004
   %i.kh = or i64 %i.kd, %i.kg
@@ -775,13 +765,13 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %i.kk = icmp eq i32 %i.kj, 0
   br i1 %i.kk, label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit
 
-_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread: ; preds = %bb.bf, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i, %bb.bf
   br label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit216
-  %i.kl = load i64, ptr %43, align 1
+  %i.kl = load i64, ptr %.val, align 1
   %i.km = xor i64 %i.kl, 8027496411335716437
-  %i.kn = getelementptr i8, ptr %43, i64 5
+  %i.kn = getelementptr i8, ptr %.val, i64 5
   %i.ko = load i64, ptr %i.kn, align 1
   %i.kp = xor i64 %i.ko, 7234322969750628197
   %i.kq = or i64 %i.km, %i.kp
@@ -792,7 +782,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   %spec.select = select i1 %i.kt, i8 14, i8 15
   br label %_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
-_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit216, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit2.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread
+_ZN7rocksdb12_GLOBAL__N_116string_to_callerENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit216, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit2.i, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i
   %.0.i = phi i8 [ 13, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit216 ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.i ], [ 2, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit2.i ], [ 3, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit4.i ], [ 4, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit6.i ], [ 5, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit8.i ], [ 6, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit10.i ], [ 7, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit228 ], [ 8, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit226 ], [ 9, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit224 ], [ 10, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit222 ], [ 11, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit220 ], [ 12, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit218 ], [ 15, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ], [ %spec.select, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
   invoke void @_ZNK7rocksdb23BlockCacheTraceAnalyzer38WriteDetailedPercentAccessSummaryStatsENS_17TableReaderCallerE(ptr noundef nonnull align 8 dereferenceable(1049088) %6, i8 noundef signext %.0.i)
           to label %bb.bg unwind label %bb.bi

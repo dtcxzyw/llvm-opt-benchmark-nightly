@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/duckdb/original/ub_duckdb_bind_query_node?download=true
-inline.NumInlined: 7150
-inline.NumDeleted: 3643
+inline.NumInlined: 7151
+inline.NumDeleted: 3644
 begin_hunk_0_@_ZN6duckdb6Binder14BindSelectNodeERNS_10SelectNodeENS_14BoundStatementE:bb.a
   %i.ars = sub i64 %i.arq, %i.arr
   %i.art = ashr exact i64 %i.ars, 3
@@ -202,7 +202,7 @@ bb.ll:                                            ; preds = %._crit_edge1046
   %i.aue = getelementptr inbounds nuw i8, ptr %67, i64 8
   store i64 0, ptr %i.aue, align 8, !tbaa !299
   store i8 0, ptr %i.aud, align 8, !tbaa !295
-  %71 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull @.str.23)
+  %71 = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %67, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @.str.23, i64 noundef 88)
           to label %bb.lm unwind label %bb.lr     ; 0 uses
 
 bb.lm:                                            ; preds = %bb.ll
@@ -229,7 +229,7 @@ bb.lq:                                            ; preds = %bb.lp
   invoke void @_ZN6duckdb15BinderExceptionC2IJRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEENS_12optional_idxERKS7_DpOT_(ptr noundef nonnull align 8 dereferenceable(16) %i.aui, i64 %.sroa.03.0.copyload, ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull align 8 dereferenceable(32) %i.aul)
           to label %.invoke unwind label %bb.ls
 
-bb.lr:                                            ; preds = %.invoke, %bb.lt, %bb.ln, %bb.ll
+bb.lr:                                            ; preds = %.invoke, %bb.ll, %bb.lt, %bb.ln
   %i.aum = landingpad { ptr, i32 }
           cleanup
   br label %bb.ma
@@ -630,9 +630,6 @@ _ZN6duckdb6vectorINS_10unique_ptrINS_10ExpressionESt14default_deleteIS2_ELb1EEEL
   %i.p = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %1
   ret ptr %i.p
 }
-
-; Function Attrs: mustprogress uwtable
-declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
 
 ; Function Attrs: mustprogress uwtable
 declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef) local_unnamed_addr #0 align 2
@@ -1036,6 +1033,8 @@ bb.k:                                             ; preds = %bb.g
 declare noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef nonnull align 8 dereferenceable(8), i64 noundef) local_unnamed_addr #2
 
 declare void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #2
+
+declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32), i64 noundef, i64 noundef, ptr noundef, i64 noundef) local_unnamed_addr #2
 
 declare void @_ZN6duckdb9Exception19InitializeExtraInfoB5cxx11ENS_12optional_idxE(ptr dead_on_unwind writable sret(%"class.std::unordered_map.1440") align 8, i64) local_unnamed_addr #2
 

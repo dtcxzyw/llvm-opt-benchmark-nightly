@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %i.q = shl nuw nsw i128 1, %i.p, !dbg !15761
   %i.r = getelementptr inbounds nuw [16 x i8], ptr %i.c, i64 %i.n, !dbg !15762 ; 2 uses
   %i.s = load i128, ptr %i.r, align 16, !dbg !15762, !noalias !15731, !noundef !1285
-  %i.t = or i128 %i.q, %i.s, !dbg !15762
+  %i.t = or i128 %i.q, %i.s, !dbg !15762          ; 2 uses
   store i128 %i.t, ptr %i.r, align 16, !dbg !15762, !noalias !15731
     #dbg_value(i8 poison, !4653, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !15575)
     #dbg_value(ptr undef, !4640, !DIExpression(), !15559)
@@ -231,9 +231,8 @@ bb.f:                                             ; preds = %bb.e
     #dbg_value(i8 %i.y, !4709, !DIExpression(), !15585)
   %i.z = zext nneg i8 %i.y to i128, !dbg !15761
   %i.aa = shl nuw i128 1, %i.z, !dbg !15761
-  %i.ab = getelementptr inbounds nuw [16 x i8], ptr %i.c, i64 %i.w, !dbg !15762 ; 2 uses
-  %3 = load i128, ptr %i.ab, align 16, !dbg !15762, !noalias !15731, !noundef !1285
-  %i.ac = or i128 %i.aa, %3, !dbg !15762
+  %i.ab = getelementptr inbounds nuw [16 x i8], ptr %i.c, i64 %i.w, !dbg !15762
+  %i.ac = or i128 %i.aa, %i.t, !dbg !15762
   store i128 %i.ac, ptr %i.ab, align 16, !dbg !15762, !noalias !15731
     #dbg_value(i8 poison, !4653, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !15575)
     #dbg_value(i8 %i.v, !4653, !DIExpression(DW_OP_LLVM_fragment, 8, 8), !15575)
@@ -636,7 +635,7 @@ bb.f:                                             ; preds = %bb.e
   %i.s = shl nuw nsw i128 1, %i.r, !dbg !16688
   %i.t = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %i.p, !dbg !16689 ; 2 uses
   %i.u = load i128, ptr %i.t, align 16, !dbg !16689, !noalias !16559, !noundef !1285
-  %i.v = or i128 %i.s, %i.u, !dbg !16689
+  %i.v = or i128 %i.s, %i.u, !dbg !16689          ; 2 uses
   store i128 %i.v, ptr %i.t, align 16, !dbg !16689, !noalias !16559
     #dbg_value(i8 poison, !4653, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !16214)
     #dbg_value(ptr undef, !4640, !DIExpression(), !16198)
@@ -662,9 +661,8 @@ bb.f:                                             ; preds = %bb.e
     #dbg_value(i8 %i.aa, !4709, !DIExpression(), !16224)
   %i.ab = zext nneg i8 %i.aa to i128, !dbg !16688
   %i.ac = shl nuw i128 1, %i.ab, !dbg !16688
-  %i.ad = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %i.y, !dbg !16689 ; 2 uses
-  %3 = load i128, ptr %i.ad, align 16, !dbg !16689, !noalias !16559, !noundef !1285
-  %i.ae = or i128 %i.ac, %3, !dbg !16689
+  %i.ad = getelementptr inbounds nuw [16 x i8], ptr %i.d, i64 %i.y, !dbg !16689
+  %i.ae = or i128 %i.ac, %i.v, !dbg !16689
   store i128 %i.ae, ptr %i.ad, align 16, !dbg !16689, !noalias !16559
     #dbg_value(i8 poison, !4653, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !16214)
     #dbg_value(i8 %i.x, !4653, !DIExpression(DW_OP_LLVM_fragment, 8, 8), !16214)

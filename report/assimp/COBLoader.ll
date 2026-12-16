@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/assimp/original/COBLoader?download=true
-inline.NumInlined: 2279
+inline.NumInlined: 2280
 inline.NumDeleted: 963
 loop-unroll.NumCompletelyUnrolled: 14
 loop-unroll.NumUnrolled: 14
@@ -204,10 +204,9 @@ bb.a:
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %16 = alloca %"class.std::unique_ptr", align 8  ; 5 uses
   %i.a = alloca [32 x i8], align 16               ; 9 uses
-  %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
-  %18 = alloca %"class.std::allocator", align 1   ; 3 uses
+  %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  %19 = alloca %"class.Assimp::FlipWindingOrderProcess", align 8 ; 6 uses
+  %18 = alloca %"class.Assimp::FlipWindingOrderProcess", align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %13, i8 0, i64 80, i1 false)
   call void @_ZNSt11_Deque_baseISt10shared_ptrIN6Assimp3COB4NodeEESaIS4_EE17_M_initialize_mapEm(ptr noundef nonnull align 8 dereferenceable(168) %13, i64 noundef 0)
@@ -568,39 +567,33 @@ bb.al:                                            ; preds = %bb.ak, %_ZN6AssimpL
 
 bb.am:                                            ; preds = %bb.al
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #25
-  call void @llvm.lifetime.start.p0(ptr nonnull %18) #25
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %17, ptr noundef nonnull @.str.5, ptr noundef nonnull align 1 dereferenceable(1) %18)
-          to label %20 unwind label %21
-
-20:                                               ; preds = %bb.am
+  %19 = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 4 uses
+  store ptr %19, ptr %17, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %19, ptr noundef nonnull align 1 dereferenceable(15) @.str.5, i64 15, i1 false)
+  %20 = getelementptr inbounds nuw i8, ptr %17, i64 8
+  store i64 15, ptr %20, align 8
+  %21 = getelementptr inbounds nuw i8, ptr %17, i64 31
+  store i8 0, ptr %21, align 1
   invoke void @_ZN6Assimp11COBImporter14ThrowExceptionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(32) %17) #26
           to label %bb.an unwind label %bb.ao
 
-bb.an:                                            ; preds = %20
+bb.an:                                            ; preds = %bb.am
   unreachable
 
-21:                                               ; preds = %bb.am
-  %22 = landingpad { ptr, i32 }
-          cleanup
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107
-
-bb.ao:                                            ; preds = %20
+bb.ao:                                            ; preds = %bb.am
   %i.cx = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   %i.cy = load ptr, ptr %17, align 8              ; 2 uses
-  %23 = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 2 uses
-  %i.cz = icmp eq ptr %i.cy, %23
+  %i.cz = icmp eq ptr %i.cy, %19
   br i1 %i.cz, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105: ; preds = %bb.ao
-  %i.da = load i64, ptr %23, align 8
+  %i.da = load i64, ptr %19, align 8
   %i.db = add i64 %i.da, 1
   call void @_ZdlPvm(ptr noundef %i.cy, i64 noundef %i.db) #27
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb.ao, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105, %21
-  %.pn89 = phi { ptr, i32 } [ %22, %21 ], [ %i.cx, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105 ], [ %i.cx, %bb.ao ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %18) #25
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107: ; preds = %bb.ao, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i105
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #25
   br label %.body
 
@@ -1003,14 +996,14 @@ _ZNSt5dequeIPKN6Assimp3COB4NodeESaIS4_EE9push_backEOS4_.exit120: ; preds = %_ZNS
 bb.dz:                                            ; preds = %._crit_edge348
   %i.ua = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr %i.mh, ptr %i.ua, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %19) #25
-  call void @_ZN6Assimp11BaseProcessC2Ev(ptr noundef nonnull align 8 dereferenceable(24) %19) #25
-  store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN6Assimp23FlipWindingOrderProcessE, i64 16), ptr %19, align 8
-  invoke void @_ZN6Assimp23FlipWindingOrderProcess7ExecuteEP7aiScene(ptr noundef nonnull align 8 dereferenceable(24) %19, ptr noundef nonnull %2)
+  call void @llvm.lifetime.start.p0(ptr nonnull %18) #25
+  call void @_ZN6Assimp11BaseProcessC2Ev(ptr noundef nonnull align 8 dereferenceable(24) %18) #25
+  store ptr getelementptr inbounds nuw inrange(-16, 48) (i8, ptr @_ZTVN6Assimp23FlipWindingOrderProcessE, i64 16), ptr %18, align 8
+  invoke void @_ZN6Assimp23FlipWindingOrderProcess7ExecuteEP7aiScene(ptr noundef nonnull align 8 dereferenceable(24) %18, ptr noundef nonnull %2)
           to label %bb.ea unwind label %bb.el
 
 bb.ea:                                            ; preds = %bb.dz
-  call void @llvm.lifetime.end.p0(ptr nonnull %19) #25
+  call void @llvm.lifetime.end.p0(ptr nonnull %18) #25
   %i.ub = load ptr, ptr %i.la, align 8
   %i.uc = getelementptr inbounds nuw i8, ptr %i.ub, i64 8
   %i.ud = load ptr, ptr %i.uc, align 8
@@ -1139,7 +1132,7 @@ _ZN6Assimp3COB5SceneD2Ev.exit:                    ; preds = %_ZSt8_DestroyIPN6As
 bb.el:                                            ; preds = %bb.dz
   %i.vq = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %19) #25
+  call void @llvm.lifetime.end.p0(ptr nonnull %18) #25
   br label %_ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128
 
 _ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.cv, %bb.el
@@ -1151,7 +1144,7 @@ _ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128: ; pred
   br label %.body
 
 .body:                                            ; preds = %.loopexit.split-lp184.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.cm, %_ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128, %bb.m, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit31.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107
-  %.pn89.pn = phi { ptr, i32 } [ %.pn89, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107 ], [ %i.ce, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28.i ], [ %i.mi, %bb.cm ], [ %i.ap, %bb.m ], [ %.pn81.pn, %_ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128 ], [ %.pn17.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %.pn15.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22.i ], [ %.pn13.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit31.i ], [ %lpad.loopexit.split-lp375, %.loopexit.split-lp184.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn89.pn = phi { ptr, i32 } [ %i.cx, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit107 ], [ %i.ce, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit28.i ], [ %i.mi, %bb.cm ], [ %i.ap, %bb.m ], [ %.pn81.pn, %_ZNSt10unique_ptrIN6Assimp3COB4NodeESt14default_deleteIS2_EED2Ev.exit128 ], [ %.pn17.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i ], [ %.pn15.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22.i ], [ %.pn13.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit31.i ], [ %lpad.loopexit.split-lp375, %.loopexit.split-lp184.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   call void @_ZNSt10unique_ptrIN6Assimp12StreamReaderILb0ELb0EEESt14default_deleteIS2_EED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %16) #25
   br label %bb.em

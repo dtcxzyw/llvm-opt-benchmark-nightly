@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/boost/original/read3?download=true
-inline.NumInlined: 77326
-inline.NumDeleted: 23614
+inline.NumInlined: 77328
+inline.NumDeleted: 23615
 loop-unroll.NumCompletelyUnrolled: 157
 loop-unroll.NumRuntimeUnrolled: 30
 loop-unroll.NumUnrolled: 187
@@ -204,8 +204,6 @@ $_ZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_exec
 $_ZN5boost5beast4http7messageILb0ENS1_17basic_string_bodyIcSt11char_traitsIcESaIcEEENS1_12basic_fieldsIS6_EEED2Ev = comdat any
 
 $_ZZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb1EE9impl_type14build_responseINS0_4http10empty_bodyESaIcEPFvRNSC_7messageILb0ENSC_17basic_string_bodyIcSt11char_traitsIcESE_EENSC_12basic_fieldsISE_EEEEEEESM_RKNSF_ILb1ET_NSK_IT0_EEEERKT1_RNS_6system10error_codeEENKUlNS1_5errorEE_clES12_ = comdat any
-
-$_ZN5boost4coreneENS0_17basic_string_viewIcEEPKc = comdat any
 
 $_ZN5boost6system10error_codeaSINS_5beast9websocket5errorEEERNSt9enable_ifIXsr18is_error_code_enumIT_EE5valueES1_E4typeES7_ = comdat any
 
@@ -609,25 +607,31 @@ bb.q:                                             ; preds = %bb.p
   call void @_ZNK5boost5beast4http12basic_fieldsISaIcEE4findENS1_5fieldE(ptr dead_on_unwind nonnull writable sret(%"class.boost::intrusive::list_iterator.173") align 8 %18, ptr noundef nonnull align 8 dereferenceable(80) %2, i16 noundef zeroext 92)
   %i.bo = load ptr, ptr %18, align 8, !tbaa !2492 ; 4 uses
   %i.bp = icmp eq ptr %i.bo, %i.o
-  br i1 %i.bp, label %bb.r, label %bb.s
+  br i1 %i.bp, label %bb.r, label %21
 
 bb.r:                                             ; preds = %bb.q
   call void @_ZZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb1EE9impl_type14build_responseINS0_4http10empty_bodyESaIcEPFvRNSC_7messageILb0ENSC_17basic_string_bodyIcSt11char_traitsIcESE_EENSC_12basic_fieldsISE_EEEEEEESM_RKNSF_ILb1ET_NSK_IT0_EEEERKT1_RNS_6system10error_codeEENKUlNS1_5errorEE_clES12_(ptr dead_on_unwind writable sret(%"class.boost::beast::http::message.176") align 8 %0, ptr noundef nonnull align 8 dereferenceable(24) %12, i32 noundef 16)
   br label %.critedge56
 
-bb.s:                                             ; preds = %bb.q
+21:                                               ; preds = %bb.q
+  %22 = getelementptr inbounds nuw i8, ptr %i.bo, i64 50
+  %23 = load i16, ptr %22, align 2, !tbaa !2459
+  %24 = icmp eq i16 %23, 2
+  br i1 %24, label %bb.s, label %bb.t
+
+bb.s:                                             ; preds = %21
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 48
   %i.br = getelementptr inbounds nuw i8, ptr %i.bo, i64 56
   %i.bs = load i16, ptr %i.bq, align 2, !tbaa !2458
   %i.bt = zext i16 %i.bs to i64
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.bt
-  %21 = getelementptr inbounds nuw i8, ptr %i.bo, i64 50
-  %22 = load i16, ptr %21, align 2, !tbaa !2459
-  %23 = zext i16 %22 to i64
-  %24 = call noundef zeroext i1 @_ZN5boost4coreneENS0_17basic_string_viewIcEEPKc(ptr nonnull %i.bu, i64 %23, ptr noundef nonnull @.str.88) #35
-  br i1 %24, label %bb.t, label %bb.z
+  %25 = load i16, ptr %i.bu, align 1
+  %26 = icmp ne i16 %25, 13105
+  %27 = zext i1 %26 to i32
+  %.not81 = icmp eq i32 %27, 0
+  br i1 %.not81, label %bb.z, label %bb.t
 
-bb.t:                                             ; preds = %bb.s
+bb.t:                                             ; preds = %21, %bb.s
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %0, i8 0, i64 32, i1 false)
   store ptr %0, ptr %i.bv, align 8, !tbaa !2425
@@ -1027,26 +1031,6 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   call void @_ZN5boost5beast4http7messageILb0ENS1_17basic_string_bodyIcSt11char_traitsIcESaIcEEENS1_12basic_fieldsIS6_EEED2Ev(ptr noundef nonnull align 8 dead_on_return(120) dereferenceable(120) %6) #35
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #35
   resume { ptr, i32 } %.pn
-}
-
-; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef zeroext i1 @_ZN5boost4coreneENS0_17basic_string_viewIcEEPKc(ptr %0, i64 %1, ptr noundef %2) local_unnamed_addr #10 comdat {
-  %4 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #35
-  %5 = icmp eq i64 %1, %4
-  br i1 %5, label %6, label %_ZN5boost4coreeqENS0_17basic_string_viewIcEEPKc.exit
-
-6:                                                ; preds = %3
-  %7 = icmp eq i64 %1, 0
-  br i1 %7, label %_ZN5boost4coreeqENS0_17basic_string_viewIcEEPKc.exit, label %8
-
-8:                                                ; preds = %6
-  %bcmp.i.i = tail call i32 @bcmp(ptr %0, ptr nonnull %2, i64 %1)
-  %9 = icmp ne i32 %bcmp.i.i, 0
-  br label %_ZN5boost4coreeqENS0_17basic_string_viewIcEEPKc.exit
-
-_ZN5boost4coreeqENS0_17basic_string_viewIcEEPKc.exit: ; preds = %3, %6, %8
-  %10 = phi i1 [ true, %3 ], [ %9, %8 ], [ false, %6 ]
-  ret i1 %10
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -1452,25 +1436,31 @@ bb.q:                                             ; preds = %bb.p
   call void @_ZNK5boost5beast4http12basic_fieldsISaIcEE4findENS1_5fieldE(ptr dead_on_unwind nonnull writable sret(%"class.boost::intrusive::list_iterator.173") align 8 %18, ptr noundef nonnull align 8 dereferenceable(80) %2, i16 noundef zeroext 92)
   %i.bo = load ptr, ptr %18, align 8, !tbaa !2492 ; 4 uses
   %i.bp = icmp eq ptr %i.bo, %i.o
-  br i1 %i.bp, label %bb.r, label %bb.s
+  br i1 %i.bp, label %bb.r, label %21
 
 bb.r:                                             ; preds = %bb.q
   call void @_ZZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb1EE9impl_type14build_responseINS0_4http10empty_bodyESaIcEPFvRNSB_7messageILb0ENSB_17basic_string_bodyIcSt11char_traitsIcESD_EENSB_12basic_fieldsISD_EEEEEEESL_RKNSE_ILb1ET_NSJ_IT0_EEEERKT1_RNS_6system10error_codeEENKUlNS1_5errorEE_clES11_(ptr dead_on_unwind writable sret(%"class.boost::beast::http::message.176") align 8 %0, ptr noundef nonnull align 8 dereferenceable(24) %12, i32 noundef 16)
   br label %.critedge56
 
-bb.s:                                             ; preds = %bb.q
+21:                                               ; preds = %bb.q
+  %22 = getelementptr inbounds nuw i8, ptr %i.bo, i64 50
+  %23 = load i16, ptr %22, align 2, !tbaa !2459
+  %24 = icmp eq i16 %23, 2
+  br i1 %24, label %bb.s, label %bb.t
+
+bb.s:                                             ; preds = %21
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 48
   %i.br = getelementptr inbounds nuw i8, ptr %i.bo, i64 56
   %i.bs = load i16, ptr %i.bq, align 2, !tbaa !2458
   %i.bt = zext i16 %i.bs to i64
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.bt
-  %21 = getelementptr inbounds nuw i8, ptr %i.bo, i64 50
-  %22 = load i16, ptr %21, align 2, !tbaa !2459
-  %23 = zext i16 %22 to i64
-  %24 = call noundef zeroext i1 @_ZN5boost4coreneENS0_17basic_string_viewIcEEPKc(ptr nonnull %i.bu, i64 %23, ptr noundef nonnull @.str.88) #35
-  br i1 %24, label %bb.t, label %bb.z
+  %25 = load i16, ptr %i.bu, align 1
+  %26 = icmp ne i16 %25, 13105
+  %27 = zext i1 %26 to i32
+  %.not81 = icmp eq i32 %27, 0
+  br i1 %.not81, label %bb.z, label %bb.t
 
-bb.t:                                             ; preds = %bb.s
+bb.t:                                             ; preds = %21, %bb.s
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %0, i8 0, i64 32, i1 false)
   store ptr %0, ptr %i.bv, align 8, !tbaa !2425

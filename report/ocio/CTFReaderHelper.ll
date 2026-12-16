@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/ocio/original/CTFReaderHelper?download=true
-inline.NumInlined: 5814
+inline.NumInlined: 5815
 inline.NumDeleted: 1972
 loop-unroll.NumCompletelyUnrolled: 3
 loop-unroll.NumRuntimeUnrolled: 2
@@ -205,7 +205,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_515ReferenceOpDataESaIvELN9__
 @.str.25 = private unnamed_addr constant [48 x i8] c"Required attribute 'compCLFversion' is missing.\00", align 1
 @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11 = internal global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
 @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11 = internal global i64 0, align 8
-@_ZN16OpenColorIO_v2_5L16TAG_PROCESS_LISTE = internal constant [12 x i8] c"ProcessList\00", align 1
+@_ZN16OpenColorIO_v2_5L16TAG_PROCESS_LISTE = internal unnamed_addr constant [12 x i8] c"ProcessList\00", align 1
 @_ZTVN16OpenColorIO_v2_517CTFReaderArrayEltE = hidden constant { [11 x ptr] } { [11 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_517CTFReaderArrayEltE, ptr @_ZN16OpenColorIO_v2_517CTFReaderArrayEltD2Ev, ptr @_ZN16OpenColorIO_v2_517CTFReaderArrayEltD0Ev, ptr @_ZN16OpenColorIO_v2_517CTFReaderArrayElt5startEPPKc, ptr @_ZN16OpenColorIO_v2_517CTFReaderArrayElt3endEv, ptr @_ZNK16OpenColorIO_v2_517XmlReaderPlainElt11isContainerEv, ptr @_ZNK16OpenColorIO_v2_517XmlReaderPlainElt13getIdentifierB5cxx11Ev, ptr @_ZNK16OpenColorIO_v2_517CTFReaderArrayElt11getTypeNameEv, ptr @_ZNK16OpenColorIO_v2_516XmlReaderElement7isDummyEv, ptr @_ZN16OpenColorIO_v2_517CTFReaderArrayElt10setRawDataEPKcmj] }, align 8
 @_ZN16OpenColorIO_v2_5L14ATTR_DIMENSIONE = internal constant [4 x i8] c"dim\00", align 1
 @.str.26 = private unnamed_addr constant [10 x i8] c"Illegal '\00", align 1
@@ -608,10 +608,9 @@ bb.a:
   ret ptr %i.a
 }
 
-; Function Attrs: mustprogress uwtable
-define hidden noundef ptr @_ZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
+; Function Attrs: mustprogress nounwind uwtable
+define hidden noundef ptr @_ZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::allocator", align 1    ; 4 uses
   %i.a = load atomic i8, ptr @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11 acquire, align 8
   %i.b = icmp eq i8 %i.a, 0
   br i1 %i.b, label %bb.b, label %bb.d, !prof !353
@@ -619,36 +618,24 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11) #31
   %.not = icmp eq i32 %i.c, 0
-  br i1 %.not, label %bb.d, label %2
+  br i1 %.not, label %bb.d, label %bb.c
 
-2:                                                ; preds = %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #31
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L16TAG_PROCESS_LISTE, ptr noundef nonnull align 1 dereferenceable(1) %1)
-          to label %bb.c unwind label %4
-
-bb.c:                                             ; preds = %2
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #31
-  %3 = call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, ptr nonnull @__dso_handle) #31 ; 0 uses
-  call void @__cxa_guard_release(ptr nonnull @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11) #31
+bb.c:                                             ; preds = %bb.b
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, i64 16), ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, align 8, !tbaa !73
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, i64 16), ptr noundef nonnull align 1 dereferenceable(11) @_ZN16OpenColorIO_v2_5L16TAG_PROCESS_LISTE, i64 11, i1 false)
+  store i64 11, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, i64 8), align 8, !tbaa !76
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, i64 27), align 1, !tbaa !63
+  %1 = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, ptr nonnull @__dso_handle) #31 ; 0 uses
+  tail call void @__cxa_guard_release(ptr nonnull @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11) #31
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.d = load ptr, ptr @_ZZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11, align 8, !tbaa !75
   ret ptr %i.d
-
-4:                                                ; preds = %2
-  %5 = landingpad { ptr, i32 }
-          cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #31
-  call void @__cxa_guard_abort(ptr nonnull @_ZGVZNK16OpenColorIO_v2_521CTFReaderTransformElt11getTypeNameEvE1nB5cxx11) #31
-  resume { ptr, i32 } %5
 }
 
 ; Function Attrs: nofree nounwind
 declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #1
-
-; Function Attrs: nofree nounwind
-declare void @__cxa_guard_abort(ptr) local_unnamed_addr #1
 
 ; Function Attrs: nofree nounwind
 declare void @__cxa_guard_release(ptr) local_unnamed_addr #1

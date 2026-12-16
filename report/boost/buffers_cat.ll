@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/boost/original/buffers_cat?download=true
-inline.NumInlined: 2573
+inline.NumInlined: 2574
 inline.NumDeleted: 984
 loop-unroll.NumCompletelyUnrolled: 11
 loop-unroll.NumUnrolled: 11
@@ -77,7 +77,6 @@ target triple = "x86_64-pc-linux-gnu"
 %"class.boost::beast::detail::variant" = type { %"struct.boost::detail::aligned_storage::aligned_storage_imp", i8, [7 x i8] }
 %"struct.boost::detail::aligned_storage::aligned_storage_imp" = type { %"union.boost::detail::aligned_storage::aligned_storage_imp<8, 8>::data_t" }
 %"union.boost::detail::aligned_storage::aligned_storage_imp<8, 8>::data_t" = type { [8 x i8] }
-%"class.std::allocator.0" = type { i8 }
 %"struct.boost::beast::buffers_cat_view<empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence>::const_iterator::increment" = type { ptr }
 %"class.boost::beast::buffers_cat_view<empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence, std::array<boost::asio::const_buffer, 3>, empty_sequence>::const_iterator" = type { ptr, %"class.boost::beast::detail::variant.67" }
 %"class.boost::beast::detail::variant.67" = type { %"struct.boost::detail::aligned_storage::aligned_storage_imp", i8, [7 x i8] }
@@ -142,6 +141,7 @@ target triple = "x86_64-pc-linux-gnu"
 %"struct.boost::beast::buffers_cat_view<boost::beast::buffers_suffix<std::array<boost::asio::const_buffer, 2>>, boost::beast::buffers_suffix<std::array<boost::asio::const_buffer, 2>>>::const_iterator::dereference" = type { ptr }
 %"struct.boost::beast::buffers_cat_view<boost::beast::buffers_prefix_view<net::const_buffer>, boost::beast::buffers_suffix<boost::asio::const_buffer>>::const_iterator::increment" = type { ptr }
 %"struct.boost::beast::buffers_cat_view<boost::beast::buffers_prefix_view<net::const_buffer>, boost::beast::buffers_suffix<boost::asio::const_buffer>>::const_iterator::dereference" = type { ptr }
+%"class.std::allocator.0" = type { i8 }
 
 $_ZN5boost5beast9unit_test10suite_list6insertINS0_16buffers_cat_testEEEvPKcS6_S6_b = comdat any
 
@@ -544,7 +544,6 @@ _ZNK5boost5beast16buffers_cat_viewIJNS_4asio12const_bufferES3_EE14const_iterator
   %i.h = alloca i8, align 1                       ; 4 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %6 = alloca %"class.std::allocator.0", align 1  ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #27
   store i16 0, ptr %i.a, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #27
@@ -696,54 +695,44 @@ bb.h:                                             ; preds = %bb.g, %_ZNSt7__cxx1
 
 bb.i:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #27
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull @.str.3, ptr noundef nonnull align 1 dereferenceable(1) %6)
-          to label %7 unwind label %9
-
-7:                                                ; preds = %bb.i
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
+  store ptr %6, ptr %5, align 8, !tbaa !26
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 0, ptr %7, align 8, !tbaa !32
+  store i8 0, ptr %6, align 8, !tbaa !31
   invoke void @_ZN5boost5beast9unit_test5suite4failIvEEvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(808) %0, ptr noundef nonnull align 8 dereferenceable(32) %5)
           to label %bb.j unwind label %bb.k
 
-bb.j:                                             ; preds = %7
+bb.j:                                             ; preds = %bb.i
   %i.as = load ptr, ptr %5, align 8, !tbaa !30    ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.at = icmp eq ptr %i.as, %8
+  %i.at = icmp eq ptr %i.as, %6
   br i1 %i.at, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i75
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i75: ; preds = %bb.j
-  %i.au = load i64, ptr %8, align 8, !tbaa !31
+  %i.au = load i64, ptr %6, align 8, !tbaa !31
   %i.av = add i64 %i.au, 1
   call void @_ZdlPvm(ptr noundef %i.as, i64 noundef %i.av) #30
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77: ; preds = %bb.j, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i75
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #27
   call void @__cxa_end_catch()
   br label %bb.h
 
-9:                                                ; preds = %bb.i
-  %10 = landingpad { ptr, i32 }
-          cleanup
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80
-
-bb.k:                                             ; preds = %7
+bb.k:                                             ; preds = %bb.i
   %i.aw = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
+          cleanup
   %i.ax = load ptr, ptr %5, align 8, !tbaa !30    ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.ay = icmp eq ptr %i.ax, %11
+  %i.ay = icmp eq ptr %i.ax, %6
   br i1 %i.ay, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78: ; preds = %bb.k
-  %i.az = load i64, ptr %11, align 8, !tbaa !31
+  %i.az = load i64, ptr %6, align 8, !tbaa !31
   %i.ba = add i64 %i.az, 1
   call void @_ZdlPvm(ptr noundef %i.ax, i64 noundef %i.ba) #30
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80: ; preds = %bb.k, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78, %9
-  %.pn23 = phi { ptr, i32 } [ %10, %9 ], [ %i.aw, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78 ], [ %i.aw, %bb.k ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #27
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80: ; preds = %bb.k, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #27
   invoke void @__cxa_end_catch()
           to label %bb.m unwind label %bb.n
@@ -755,7 +744,7 @@ bb.l:                                             ; preds = %bb.f
           to label %bb.m unwind label %bb.n
 
 bb.m:                                             ; preds = %bb.l, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80
-  %.pn25.pn.pn.pn = phi { ptr, i32 } [ %i.bb, %bb.l ], [ %.pn23, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80 ]
+  %.pn25.pn.pn.pn = phi { ptr, i32 } [ %i.bb, %bb.l ], [ %i.aw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27

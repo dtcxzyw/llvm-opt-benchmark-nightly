@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.d
   %i.bo = shl nuw nsw i128 1, %i.bn
   %i.bp = getelementptr inbounds nuw [16 x i8], ptr %i.bd, i64 %i.bl ; 2 uses
   %i.bq = load i128, ptr %i.bp, align 16, !alias.scope !662, !noundef !5
-  %i.br = or i128 %i.bq, %i.bo
+  %i.br = or i128 %i.bq, %i.bo                    ; 2 uses
   store i128 %i.br, ptr %i.bp, align 16, !alias.scope !662
   %i.bs = icmp eq i8 %.sroa.5.0169, -2
   %i.bt = add nuw nsw i8 %.sroa.5.0169, 2
@@ -214,9 +214,8 @@ bb.e:                                             ; preds = %bb.d
   %i.bw = or disjoint i8 %i.bv, 1
   %i.bx = zext nneg i8 %i.bw to i128
   %i.by = shl nuw i128 1, %i.bx
-  %i.bz = getelementptr inbounds nuw [16 x i8], ptr %i.bd, i64 %i.bu ; 2 uses
-  %3 = load i128, ptr %i.bz, align 16, !alias.scope !662, !noundef !5
-  %i.ca = or i128 %3, %i.by
+  %i.bz = getelementptr inbounds nuw [16 x i8], ptr %i.bd, i64 %i.bu
+  %i.ca = or i128 %i.br, %i.by
   store i128 %i.ca, ptr %i.bz, align 16, !alias.scope !662
   br i1 %i.bs, label %.loopexit, label %.preheader
 
