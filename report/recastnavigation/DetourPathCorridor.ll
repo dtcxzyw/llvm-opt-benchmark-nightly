@@ -204,14 +204,10 @@ bb.c:                                             ; preds = %bb.b
   %.lcssa = phi i32 [ %.promoted, %.lr.ph ], [ %i.z, %bb.c ], [ %i.p, %.lr.ph48 ] ; 2 uses
   %indvars.iv.lcssa = phi i64 [ %i.m, %.lr.ph ], [ %indvars.iv.next, %bb.c ], [ %indvars.iv47, %.lr.ph48 ] ; 2 uses
   %i.ae = icmp sgt i64 %indvars.iv.lcssa, 0
-  br i1 %i.ae, label %.lr.ph30.preheader, label %.loopexit
+  br i1 %i.ae, label %.lr.ph30, label %.loopexit
 
-.lr.ph30.preheader:                               ; preds = %._crit_edge
-  %wide.trip.count = and i64 %indvars.iv.lcssa, 4294967295
-  br label %.lr.ph30
-
-.lr.ph30:                                         ; preds = %.lr.ph30.preheader, %bb.e
-  %indvars.iv33 = phi i64 [ 0, %.lr.ph30.preheader ], [ %indvars.iv.next34, %bb.e ] ; 3 uses
+.lr.ph30:                                         ; preds = %._crit_edge, %bb.e
+  %indvars.iv33 = phi i64 [ %indvars.iv.next34, %bb.e ], [ 0, %._crit_edge ] ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 %indvars.iv33
   %i.ag = load i8, ptr %i.af, align 1, !tbaa !15
   %i.ah = and i8 %i.ag, 4
@@ -225,7 +221,7 @@ bb.d:                                             ; preds = %.lr.ph30
 
 bb.e:                                             ; preds = %.lr.ph30
   %indvars.iv.next34 = add nuw nsw i64 %indvars.iv33, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next34, %wide.trip.count
+  %exitcond.not = icmp eq i64 %indvars.iv.next34, %indvars.iv.lcssa
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph30
 
 .loopexit:                                        ; preds = %bb.b, %bb.e, %bb.a, %._crit_edge, %bb.d

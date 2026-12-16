@@ -205,7 +205,7 @@ _ZNSt10filesystem7__cxx114pathD2Ev.exit209:       ; preds = %_ZNSt10filesystem7_
   br label %bb.cg
 
 bb.cg:                                            ; preds = %.noexc235, %.noexc218
-  %indvar.i = phi i64 [ %indvar.next.i, %.noexc235 ], [ 0, %.noexc218 ] ; 20 uses
+  %indvar.i = phi i64 [ %indvar.next.i, %.noexc235 ], [ 0, %.noexc218 ] ; 22 uses
   %.0505.i = phi ptr [ %.2507.i, %.noexc235 ], [ null, %.noexc218 ] ; 4 uses
   %.0503.i = phi ptr [ %.1504.i, %.noexc235 ], [ null, %.noexc218 ] ; 2 uses
   %.0499.i = phi ptr [ %.3502.i, %.noexc235 ], [ null, %.noexc218 ] ; 4 uses
@@ -235,7 +235,7 @@ bb.cg:                                            ; preds = %.noexc235, %.noexc2
   %i.sc = shl nuw nsw i64 %indvar.i, 2            ; 2 uses
   %i.sd = trunc nuw nsw i64 %indvar.i to i32      ; 5 uses
   %i.se = mul nuw nsw i64 %indvar.i, 12           ; 3 uses
-  %indvar.next.i = add nuw i64 %indvar.i, 1       ; 5 uses
+  %indvar.next.i = add nuw i64 %indvar.i, 1       ; 2 uses
   %i.sf = trunc nuw nsw i64 %indvar.next.i to i32 ; 3 uses
   %i.sg = uitofp nneg i32 %i.sf to float          ; 6 uses
   %i.sh = sext i32 %.0306.i to i64
@@ -638,6 +638,7 @@ _ZL7calc_mj10t_topology7PbcTypePA3_fbiPKiS2_PfS5_S5_.exit.i: ; preds = %bb.cs, %
 .preheader508.i:                                  ; preds = %._crit_edge.i210
   %i.aff = getelementptr inbounds nuw i8, ptr %i.yw, i64 4 ; 2 uses
   %i.afg = getelementptr inbounds nuw i8, ptr %i.yw, i64 8 ; 2 uses
+  %31 = add nuw i64 %indvar.i, 1                  ; 2 uses
   %min.iters.check753 = icmp ult i64 %indvar.i, 7
   br i1 %min.iters.check753, label %scalar.ph752.preheader, label %vector.memcheck754
 
@@ -667,7 +668,7 @@ vector.memcheck754:                               ; preds = %.preheader508.i
   br i1 %conflict.rdx771, label %scalar.ph752.preheader, label %vector.ph772
 
 vector.ph772:                                     ; preds = %vector.memcheck754
-  %n.vec773 = and i64 %indvar.next.i, -8          ; 3 uses
+  %n.vec773 = and i64 %31, -8                     ; 3 uses
   %i.afs = sub i64 %indvar.i, %n.vec773
   %i.aft = load float, ptr %i.yw, align 4, !tbaa !24, !alias.scope !135
   %broadcast.splatinsert780 = insertelement <8 x float> poison, float %i.aft, i64 0
@@ -708,7 +709,7 @@ vector.body774:                                   ; preds = %vector.body774, %ve
   br i1 %i.agj, label %middle.block788, label %vector.body774, !llvm.loop !63
 
 middle.block788:                                  ; preds = %vector.body774
-  %cmp.n789 = icmp eq i64 %indvar.next.i, %n.vec773
+  %cmp.n789 = icmp eq i64 %31, %n.vec773
   br i1 %cmp.n789, label %.loopexit509.i, label %scalar.ph752.preheader
 
 scalar.ph752.preheader:                           ; preds = %vector.memcheck754, %.preheader508.i, %middle.block788
@@ -1058,11 +1059,10 @@ bb.di:                                            ; preds = %.noexc235
   %i.aoq = fpext float %i.aoo to double           ; 7 uses
   %i.aor = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.aop, ptr noundef nonnull @.str.98, double noundef %i.aoq) #21 ; 0 uses
   %i.aos = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.px, ptr noundef nonnull @.str.127, double noundef %i.aoq) #18 ; 0 uses
-  %wide.trip.count.i342.i = and i64 %indvar.next.i, 4294967295
   br label %.lr.ph.i343.i
 
 .lr.ph.i343.i:                                    ; preds = %bb.dk, %.noexc236
-  %indvars.iv.i344.i = phi i64 [ 0, %.noexc236 ], [ %indvars.iv.next.i345.i, %bb.dk ] ; 4 uses
+  %indvars.iv.i344.i = phi i64 [ 0, %.noexc236 ], [ %indvars.iv.next.i345.i, %bb.dk ] ; 5 uses
   %i.aot = getelementptr inbounds nuw [4 x i8], ptr %.1.i, i64 %indvars.iv.i344.i
   %i.aou = load float, ptr %i.aot, align 4, !tbaa !24 ; 2 uses
   %i.aov = fcmp une float %i.aou, 0.000000e+00
@@ -1082,8 +1082,8 @@ bb.dj:                                            ; preds = %.lr.ph.i343.i
   br label %bb.dk
 
 bb.dk:                                            ; preds = %bb.dj, %.lr.ph.i343.i
-  %indvars.iv.next.i345.i = add nuw nsw i64 %indvars.iv.i344.i, 1 ; 2 uses
-  %exitcond.not.i346.i = icmp eq i64 %indvars.iv.next.i345.i, %wide.trip.count.i342.i
+  %indvars.iv.next.i345.i = add nuw nsw i64 %indvars.iv.i344.i, 1
+  %exitcond.not.i346.i = icmp eq i64 %indvars.iv.i344.i, %indvar.i
   br i1 %exitcond.not.i346.i, label %_ZL10calc_mjdspP8_IO_FILEfPfS1_iPKf.exit.i, label %.lr.ph.i343.i, !llvm.loop !68
 
 _ZL10calc_mjdspP8_IO_FILEfPfS1_iPKf.exit.i:       ; preds = %bb.dk

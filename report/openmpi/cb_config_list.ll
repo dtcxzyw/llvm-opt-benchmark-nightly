@@ -204,13 +204,12 @@ find_name.exit.i.i:                               ; preds = %bb.ac
   br i1 %i.dw, label %find_name.exit.thread.loopexit82.i.i, label %bb.ae
 
 bb.ae:                                            ; preds = %find_name.exit.i.i
+  %4 = getelementptr inbounds nuw i8, ptr %i.l, i64 %indvars.iv.i.i.i
   %i.dx = trunc nuw nsw i64 %indvars.iv.i.i.i to i32 ; 2 uses
   %i.dy = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.i.i
   store i32 %i.dx, ptr %i.dy, align 4, !tbaa !11
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 2 uses
-  %4 = and i64 %indvars.iv.i.i.i, 4294967295
-  %5 = getelementptr inbounds nuw i8, ptr %i.l, i64 %4
-  store i8 1, ptr %5, align 1, !tbaa !58
+  store i8 1, ptr %4, align 1, !tbaa !58
   %i.dz = add nuw nsw i32 %i.dx, 1                ; 2 uses
   %i.ea = add nsw i32 %.066.i.i, -1
   %i.eb = icmp sgt i32 %.066.i.i, 1
@@ -242,10 +241,9 @@ bb.ag:                                            ; preds = %bb.af, %.lr.ph.i44.
   br i1 %exitcond.not.i49.i.i, label %match_this_proc.exit.i, label %.lr.ph.i44.i.i, !llvm.loop !52
 
 find_name.exit52.thread.i.i:                      ; preds = %bb.af
+  %5 = getelementptr inbounds nuw i8, ptr %i.l, i64 %indvars.iv.i45.i.i
   %6 = trunc nuw nsw i64 %indvars.iv.i45.i.i to i32
-  %7 = and i64 %indvars.iv.i45.i.i, 4294967295
-  %8 = getelementptr inbounds nuw i8, ptr %i.l, i64 %7
-  store i8 1, ptr %8, align 1, !tbaa !58
+  store i8 1, ptr %5, align 1, !tbaa !58
   %i.ei = add nuw nsw i32 %6, 1                   ; 2 uses
   %i.ej = icmp slt i32 %i.ei, %i.c
   br i1 %i.ej, label %.lr.ph.preheader.i43.i.i, label %match_this_proc.exit.i
@@ -324,13 +322,12 @@ find_name.exit.i95.i:                             ; preds = %bb.ai
   br i1 %i.fc, label %find_name.exit.thread.loopexit82.i85.i, label %bb.ak
 
 bb.ak:                                            ; preds = %find_name.exit.i95.i
+  %7 = getelementptr inbounds nuw i8, ptr %i.l, i64 %indvars.iv.i.i88.i
   %i.fd = trunc nuw nsw i64 %indvars.iv.i.i88.i to i32 ; 2 uses
   %i.fe = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.i82.i
   store i32 %i.fd, ptr %i.fe, align 4, !tbaa !11
   %indvars.iv.next.i96.i = add nuw nsw i64 %indvars.iv.i82.i, 1 ; 2 uses
-  %9 = and i64 %indvars.iv.i.i88.i, 4294967295
-  %10 = getelementptr inbounds nuw i8, ptr %i.l, i64 %9
-  store i8 1, ptr %10, align 1, !tbaa !58
+  store i8 1, ptr %7, align 1, !tbaa !58
   %i.ff = add nuw nsw i32 %i.fd, 1                ; 2 uses
   %i.fg = add nsw i32 %.066.i83.i, -1
   %i.fh = icmp sgt i32 %.066.i83.i, 1
@@ -362,11 +359,10 @@ bb.am:                                            ; preds = %bb.al, %.lr.ph.i44.
   br i1 %exitcond.not.i49.i77.i, label %match_this_proc.exit98.i, label %.lr.ph.i44.i72.i, !llvm.loop !52
 
 find_name.exit52.thread.i79.i:                    ; preds = %bb.al
-  %11 = trunc nuw nsw i64 %indvars.iv.i45.i73.i to i32
-  %12 = and i64 %indvars.iv.i45.i73.i, 4294967295
-  %13 = getelementptr inbounds nuw i8, ptr %i.l, i64 %12
-  store i8 1, ptr %13, align 1, !tbaa !58
-  %i.fo = add nuw nsw i32 %11, 1                  ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.l, i64 %indvars.iv.i45.i73.i
+  %9 = trunc nuw nsw i64 %indvars.iv.i45.i73.i to i32
+  store i8 1, ptr %8, align 1, !tbaa !58
+  %i.fo = add nuw nsw i32 %9, 1                   ; 2 uses
   %i.fp = icmp slt i32 %i.fo, %i.c
   br i1 %i.fp, label %.lr.ph.preheader.i43.i71.i, label %match_this_proc.exit98.i
 

@@ -205,8 +205,8 @@ alf_get_subblock.exit.i:                          ; preds = %alf_get_edges.exit.
   store i32 %.sroa.30.3.i, ptr %.sroa.30.0..sroa_idx.i, align 4
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %alf_get_subblock.exit.us.us.i, %alf_get_subblock.exit.i, %alf_get_subblock.exit.us.us.us.us.i.us, %alf_get_subblock.exit.us114.us.i.us
-  %.us-phi122.i232 = phi i64 [ 4, %alf_get_subblock.exit.us.us.us.us.i.us ], [ 1, %alf_get_subblock.exit.i ], [ 2, %alf_get_subblock.exit.us114.us.i.us ], [ 2, %alf_get_subblock.exit.us.us.i ]
+.lr.ph:                                           ; preds = %alf_get_subblock.exit.us.us.i, %alf_get_subblock.exit.us.us.us.us.i.us, %alf_get_subblock.exit.i, %alf_get_subblock.exit.us114.us.i.us
+  %.us-phi122.i232 = phi i64 [ 1, %alf_get_subblock.exit.i ], [ 4, %alf_get_subblock.exit.us.us.us.us.i.us ], [ 2, %alf_get_subblock.exit.us114.us.i.us ], [ 2, %alf_get_subblock.exit.us.us.i ]
   %i.hv = getelementptr inbounds nuw i8, ptr %i.g, i64 2048
   %i.hw = getelementptr inbounds nuw i8, ptr %i.ak, i64 6
   %i.hx = getelementptr inbounds nuw i8, ptr %i.ak, i64 7

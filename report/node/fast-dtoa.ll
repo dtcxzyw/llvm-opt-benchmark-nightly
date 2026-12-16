@@ -202,15 +202,11 @@ bb.ax:                                            ; preds = %bb.aw
   %i.kf = add i8 %i.jl, 49                        ; 2 uses
   store i8 %i.kf, ptr %i.ju, align 1
   %.not = icmp eq i64 %indvars.iv133, 0
-  br i1 %.not, label %._crit_edge.i46.i.i, label %.lr.ph.preheader.i47.i.i
+  br i1 %.not, label %._crit_edge.i46.i.i, label %.lr.ph.i51.i.i
 
-.lr.ph.preheader.i47.i.i:                         ; preds = %bb.ax
-  %.phi.trans.insert.i48.i.i = and i64 %indvars.iv133, 4294967295
-  br label %.lr.ph.i51.i.i
-
-.lr.ph.i51.i.i:                                   ; preds = %bb.ay, %.lr.ph.preheader.i47.i.i
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.ay ], [ %.phi.trans.insert.i48.i.i, %.lr.ph.preheader.i47.i.i ] ; 3 uses
-  %i.kg = phi i8 [ %i.kk, %bb.ay ], [ %i.kf, %.lr.ph.preheader.i47.i.i ]
+.lr.ph.i51.i.i:                                   ; preds = %bb.ax, %bb.ay
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %bb.ay ], [ %indvars.iv133, %bb.ax ] ; 3 uses
+  %i.kg = phi i8 [ %i.kk, %bb.ay ], [ %i.kf, %bb.ax ]
   %.not33.i53.i.i = icmp eq i8 %i.kg, 58
   br i1 %.not33.i53.i.i, label %bb.ay, label %._crit_edge.i46.i.i
 

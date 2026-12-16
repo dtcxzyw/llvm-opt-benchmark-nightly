@@ -197,15 +197,13 @@ Vec_PtrPush.exit:                                 ; preds = %bb.h, %bb.g, %bb.l,
   br i1 %i.bg, label %.lr.ph89, label %Vec_PtrSort.exit.thread
 
 Vec_PtrSort.exit.thread:                          ; preds = %.critedge
-  %2 = and i64 %indvars.iv.next, 4294967295
-  tail call void @qsort(ptr noundef nonnull %storemerge7887, i64 noundef %2, i64 noundef 8, ptr noundef nonnull @Iso_ObjCompareByData) #24
+  tail call void @qsort(ptr noundef nonnull %storemerge7887, i64 noundef %indvars.iv.next, i64 noundef 8, ptr noundef nonnull @Iso_ObjCompareByData) #24
   %.pre117.pre = load ptr, ptr %i.y, align 8, !tbaa !32
-  %3 = and i64 %indvars.iv.next, 4294967295
   br label %.lr.ph89
 
 .lr.ph89:                                         ; preds = %.critedge, %Vec_PtrSort.exit.thread
   %.pre117130 = phi ptr [ %.pre117.pre, %Vec_PtrSort.exit.thread ], [ %storemerge7887, %.critedge ]
-  %wide.trip.count = phi i64 [ %3, %Vec_PtrSort.exit.thread ], [ 1, %.critedge ]
+  %wide.trip.count = phi i64 [ %indvars.iv.next, %Vec_PtrSort.exit.thread ], [ 1, %.critedge ]
   %.promoted90 = load i32, ptr %i.d, align 4, !tbaa !12
   %.promoted92 = load i32, ptr %i.b, align 8, !tbaa !13
   %.promoted95 = load ptr, ptr %i.r, align 8, !tbaa !14

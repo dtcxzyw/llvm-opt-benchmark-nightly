@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
 
 .lr.ph:                                           ; preds = %bb.e, %Vec_IntPush.exit
   %indvars.iv107 = phi i64 [ %indvars.iv.next108, %Vec_IntPush.exit ], [ 0, %bb.e ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %Vec_IntPush.exit ], [ 0, %bb.e ] ; 7 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %Vec_IntPush.exit ], [ 0, %bb.e ] ; 8 uses
   %storemerge100 = phi ptr [ %storemerge101, %Vec_IntPush.exit ], [ %.val77120, %bb.e ] ; 6 uses
   %spec.select.sink.i98 = phi i32 [ %spec.select.sink.i97, %Vec_IntPush.exit ], [ %.promoted96, %bb.e ] ; 3 uses
   %i.ag = add nsw i64 %indvars.iv107, %i.ab       ; 2 uses
@@ -263,7 +263,7 @@ bb.m:                                             ; preds = %bb.k
 Vec_IntPush.exit:                                 ; preds = %bb.i, %bb.h, %bb.m, %bb.l, %.lr.ph, %bb.j
   %storemerge101 = phi ptr [ %storemerge100, %.lr.ph ], [ %storemerge100, %bb.j ], [ %i.ar, %bb.i ], [ %i.aq, %bb.h ], [ %i.ax, %bb.l ], [ %i.ay, %bb.m ] ; 5 uses
   %spec.select.sink.i97 = phi i32 [ %spec.select.sink.i98, %.lr.ph ], [ %spec.select.sink.i98, %bb.j ], [ 16, %bb.i ], [ 16, %bb.h ], [ %spec.select.i, %bb.l ], [ %spec.select.i, %bb.m ] ; 3 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 4 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.az = getelementptr inbounds nuw [4 x i8], ptr %storemerge101, i64 %indvars.iv
   store i32 %i.am, ptr %i.az, align 4, !tbaa !17
   %indvars.iv.next108 = add nuw nsw i64 %indvars.iv107, 1 ; 2 uses
@@ -288,18 +288,17 @@ bb.n:                                             ; preds = %Vec_IntPush.exit
 
 .lr.ph104:                                        ; preds = %bb.n
   %i.bf = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.24, i32 noundef %.055) ; 0 uses
-  %wide.trip.count = and i64 %indvars.iv.next, 4294967295
   br label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph104, %bb.o
-  %indvars.iv112 = phi i64 [ 0, %.lr.ph104 ], [ %indvars.iv.next113, %bb.o ] ; 2 uses
+  %indvars.iv112 = phi i64 [ 0, %.lr.ph104 ], [ %indvars.iv.next113, %bb.o ] ; 3 uses
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %storemerge101, i64 %indvars.iv112
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !17
   %i.bi = and i32 %i.bh, 1
   %i.bj = xor i32 %i.bi, 1
   %i.bk = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.25, i32 noundef %i.bj) ; 0 uses
-  %indvars.iv.next113 = add nuw nsw i64 %indvars.iv112, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next113, %wide.trip.count
+  %indvars.iv.next113 = add nuw nsw i64 %indvars.iv112, 1
+  %exitcond.not = icmp eq i64 %indvars.iv112, %indvars.iv
   br i1 %exitcond.not, label %.critedge, label %bb.o, !llvm.loop !137
 
 .critedge:                                        ; preds = %bb.o, %.thread133

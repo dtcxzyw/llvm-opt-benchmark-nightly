@@ -204,8 +204,7 @@ bb.e:                                             ; preds = %bb.d
 
 RSTRING_PTR.exit:                                 ; preds = %bb.d, %bb.e
   %i.o = phi ptr [ %i.n, %bb.e ], [ %i.m, %bb.d ]
-  %5 = and i64 %i.d, 4294967295
-  %i.p = call i64 @rb_str_cat(i64 noundef %1, ptr noundef %i.o, i64 noundef %5) #11 ; 0 uses
+  %i.p = call i64 @rb_str_cat(i64 noundef %1, ptr noundef %i.o, i64 noundef %i.d) #11 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
   ret i64 4
 }

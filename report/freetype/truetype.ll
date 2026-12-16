@@ -205,13 +205,13 @@ bb.b:                                             ; preds = %.preheader, %.crite
   br i1 %.not5268, label %.critedge56, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.b
-  %i.j = sext i32 %.048 to i64                    ; 2 uses
+  %i.j = sext i32 %.048 to i64                    ; 3 uses
   %i.k = zext i16 %i.h to i64                     ; 2 uses
   %i.l = add nuw nsw i32 %i.i, 1
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.c
-  %indvar = phi i64 [ 0, %.lr.ph.preheader ], [ %indvar.next, %bb.c ] ; 2 uses
+  %indvar = phi i64 [ 0, %.lr.ph.preheader ], [ %indvar.next, %bb.c ] ; 3 uses
   %indvars.iv82.in = phi i32 [ %.048, %.lr.ph.preheader ], [ %indvars.iv82, %bb.c ]
   %indvars.iv = phi i64 [ %i.j, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.c ] ; 11 uses
   %indvars.iv82 = add i32 %indvars.iv82.in, 1     ; 2 uses
@@ -441,14 +441,14 @@ tt_delta_interpolate.exit:                        ; preds = %bb.t, %.lr.ph75.tt_
 
 .lr.ph.preheader.i:                               ; preds = %.preheader30.i
   %i.cx = zext i32 %.048 to i64                   ; 4 uses
-  %wide.trip.count.i = and i64 %indvars.iv, 4294967295 ; 2 uses
-  %4 = sub nsw i64 %wide.trip.count.i, %i.cx      ; 3 uses
-  %min.iters.check114 = icmp ult i64 %4, 4
+  %4 = sub nsw i64 %i.j, %i.cx
+  %5 = add i64 %4, %indvar                        ; 3 uses
+  %min.iters.check114 = icmp ult i64 %5, 4
   br i1 %min.iters.check114, label %.lr.ph.i58.preheader, label %vector.ph115
 
 vector.ph115:                                     ; preds = %.lr.ph.preheader.i
-  %n.vec116 = and i64 %4, -2                      ; 3 uses
-  %i.cy = add nsw i64 %n.vec116, %i.cx
+  %n.vec116 = and i64 %5, -2                      ; 3 uses
+  %i.cy = add i64 %n.vec116, %i.cx
   br label %vector.body117
 
 vector.body117:                                   ; preds = %vector.body117, %vector.ph115
@@ -468,7 +468,7 @@ vector.body117:                                   ; preds = %vector.body117, %ve
   br i1 %i.df, label %middle.block122, label %vector.body117, !llvm.loop !867
 
 middle.block122:                                  ; preds = %vector.body117
-  %cmp.n123 = icmp eq i64 %4, %n.vec116
+  %cmp.n123 = icmp eq i64 %5, %n.vec116
   br i1 %cmp.n123, label %.preheader.i, label %.lr.ph.i58.preheader
 
 .lr.ph.i58.preheader:                             ; preds = %.lr.ph.preheader.i, %middle.block122
@@ -522,7 +522,7 @@ middle.block:                                     ; preds = %vector.body
   %i.dt = add nsw <2 x i64> %i.ds, %i.cs
   store <2 x i64> %i.dt, ptr %i.dr, align 8, !tbaa !137
   %indvars.iv.next.i60 = add nuw nsw i64 %indvars.iv.i59, 1 ; 2 uses
-  %exitcond.not.i61 = icmp eq i64 %indvars.iv.next.i60, %wide.trip.count.i
+  %exitcond.not.i61 = icmp eq i64 %indvars.iv.next.i60, %indvars.iv
   br i1 %exitcond.not.i61, label %.preheader.i, label %.lr.ph.i58, !llvm.loop !869
 
 .lr.ph34.i:                                       ; preds = %.lr.ph34.i.preheader, %.lr.ph34.i

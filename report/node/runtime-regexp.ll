@@ -205,8 +205,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ai, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %.critedge.us
-  %4 = and i64 %indvars.iv, 4294967295
-  %i.aj = getelementptr [4 x i8], ptr %i.l, i64 %4
+  %i.aj = getelementptr [4 x i8], ptr %i.l, i64 %indvars.iv
   %i.ak = getelementptr i8, ptr %i.aj, i64 61460
   %i.al = load i32, ptr %i.ak, align 4
   %i.am = zext i8 %i.ae to i64
@@ -609,8 +608,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.al, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %.critedge.us
-  %4 = and i64 %indvars.iv, 4294967295
-  %i.am = getelementptr [4 x i8], ptr %i.l, i64 %4
+  %i.am = getelementptr [4 x i8], ptr %i.l, i64 %indvars.iv
   %i.an = getelementptr i8, ptr %i.am, i64 61460
   %i.ao = load i32, ptr %i.an, align 4
   %i.ap = icmp ugt i16 %i.ag, 255
@@ -1013,8 +1011,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.al, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %.critedge.us
-  %4 = and i64 %indvars.iv, 4294967295
-  %i.am = getelementptr [4 x i8], ptr %i.l, i64 %4
+  %i.am = getelementptr [4 x i8], ptr %i.l, i64 %indvars.iv
   %i.an = getelementptr i8, ptr %i.am, i64 61460
   %i.ao = load i32, ptr %i.an, align 4
   %i.ap = zext i8 %i.ag to i64
@@ -1417,8 +1414,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ak, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %.critedge.us
-  %4 = and i64 %indvars.iv, 4294967295
-  %i.al = getelementptr [4 x i8], ptr %i.l, i64 %4
+  %i.al = getelementptr [4 x i8], ptr %i.l, i64 %indvars.iv
   %i.am = getelementptr i8, ptr %i.al, i64 61460
   %i.an = load i32, ptr %i.am, align 4
   %i.ao = and i16 %i.ag, 255

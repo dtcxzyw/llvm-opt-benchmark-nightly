@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j
   br label %bb.n
 
 bb.n:                                             ; preds = %.lr.ph138, %Vec_IntPush.exit
-  %indvars.iv157 = phi i64 [ 0, %.lr.ph138 ], [ %indvars.iv.next158, %Vec_IntPush.exit ] ; 11 uses
+  %indvars.iv157 = phi i64 [ 0, %.lr.ph138 ], [ %indvars.iv.next158, %Vec_IntPush.exit ] ; 13 uses
   %storemerge129143 = phi ptr [ %.promoted142, %.lr.ph138 ], [ %storemerge129144, %Vec_IntPush.exit ] ; 6 uses
   %spec.select.sink.i141 = phi i32 [ %.promoted139, %.lr.ph138 ], [ %spec.select.sink.i140, %Vec_IntPush.exit ] ; 3 uses
   %.0137 = phi i32 [ %i.ff, %.lr.ph138 ], [ %i.gc, %Vec_IntPush.exit ] ; 3 uses
@@ -255,7 +255,7 @@ bb.v:                                             ; preds = %bb.t
 Vec_IntPush.exit:                                 ; preds = %bb.r, %bb.q, %bb.v, %bb.u, %bb.n, %bb.s
   %storemerge129144 = phi ptr [ %storemerge129143, %bb.n ], [ %storemerge129143, %bb.s ], [ %i.fl, %bb.r ], [ %i.fk, %bb.q ], [ %i.fr, %bb.u ], [ %i.fs, %bb.v ] ; 15 uses
   %spec.select.sink.i140 = phi i32 [ %spec.select.sink.i141, %bb.n ], [ %spec.select.sink.i141, %bb.s ], [ 16, %bb.r ], [ 16, %bb.q ], [ %spec.select.i, %bb.u ], [ %spec.select.i, %bb.v ] ; 2 uses
-  %indvars.iv.next158 = add nuw nsw i64 %indvars.iv157, 1 ; 7 uses
+  %indvars.iv.next158 = add nuw i64 %indvars.iv157, 1 ; 7 uses
   %i.ft = getelementptr inbounds nuw [4 x i8], ptr %storemerge129144, i64 %indvars.iv157
   store i32 %.0137, ptr %i.ft, align 4, !tbaa !38
   %i.fu = and i32 %.0137, 1
@@ -339,12 +339,11 @@ bb.x:                                             ; preds = %bb.x, %.lr.ph.i.new
 .lr.ph146.preheader:                              ; preds = %.lr.ph146.preheader.unr-lcssa, %.epil.preheader
   %i.hc = load i32, ptr %storemerge129144, align 4, !tbaa !38
   %i.hd = and i32 %i.hc, 2                        ; 2 uses
-  %wide.trip.count = and i64 %indvars.iv.next158, 4294967295 ; 3 uses
-  %min.iters.check = icmp samesign ult i64 %wide.trip.count, 8
+  %min.iters.check = icmp ult i64 %indvars.iv157, 7
   br i1 %min.iters.check, label %.lr.ph146.preheader204, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph146.preheader
-  %n.vec = and i64 %indvars.iv.next158, 4294967288 ; 3 uses
+  %n.vec = and i64 %indvars.iv.next158, -8        ; 3 uses
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.hd, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body
@@ -364,7 +363,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.hi, label %middle.block, label %vector.body, !llvm.loop !99
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %wide.trip.count, %n.vec
+  %cmp.n = icmp eq i64 %indvars.iv.next158, %n.vec
   br i1 %cmp.n, label %.critedge6, label %.lr.ph146.preheader204
 
 .lr.ph146.preheader204:                           ; preds = %.lr.ph146.preheader, %middle.block
@@ -372,13 +371,13 @@ middle.block:                                     ; preds = %vector.body
   br label %.lr.ph146
 
 .lr.ph146:                                        ; preds = %.lr.ph146.preheader204, %.lr.ph146
-  %indvars.iv160 = phi i64 [ %indvars.iv.next161, %.lr.ph146 ], [ %indvars.iv160.ph, %.lr.ph146.preheader204 ] ; 2 uses
+  %indvars.iv160 = phi i64 [ %indvars.iv.next161, %.lr.ph146 ], [ %indvars.iv160.ph, %.lr.ph146.preheader204 ] ; 3 uses
   %i.hj = getelementptr inbounds nuw [4 x i8], ptr %storemerge129144, i64 %indvars.iv160 ; 2 uses
   %i.hk = load i32, ptr %i.hj, align 4, !tbaa !38
   %i.hl = xor i32 %i.hk, %i.hd
   store i32 %i.hl, ptr %i.hj, align 4, !tbaa !38
-  %indvars.iv.next161 = add nuw nsw i64 %indvars.iv160, 1 ; 2 uses
-  %exitcond163.not = icmp eq i64 %indvars.iv.next161, %wide.trip.count
+  %indvars.iv.next161 = add nuw nsw i64 %indvars.iv160, 1
+  %exitcond163.not = icmp eq i64 %indvars.iv160, %indvars.iv157
   br i1 %exitcond163.not, label %.critedge6, label %.lr.ph146, !llvm.loop !100
 
 .critedge6:                                       ; preds = %.lr.ph146, %middle.block

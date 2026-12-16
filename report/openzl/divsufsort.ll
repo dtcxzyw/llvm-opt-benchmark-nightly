@@ -204,7 +204,7 @@ bb.gk:                                            ; preds = %bb.gj
 
 .lr.ph.i568.i.i:                                  ; preds = %tr_fixdown.exit.i.i.i, %.lr.ph.preheader.i.i.i
   %indvars.iv.i.i.i = phi i64 [ %i.asm, %.lr.ph.preheader.i.i.i ], [ %indvars.iv.next.i.i.i, %tr_fixdown.exit.i.i.i ] ; 2 uses
-  %indvars.iv.next.i.i.i = add nsw i64 %indvars.iv.i.i.i, -1 ; 4 uses
+  %indvars.iv.next.i.i.i = add nsw i64 %indvars.iv.i.i.i, -1 ; 5 uses
   %i.aso = getelementptr inbounds nuw [4 x i8], ptr %.0462.ph.i.i, i64 %indvars.iv.next.i.i.i
   %i.asp = load i32, ptr %i.aso, align 4, !tbaa !12 ; 2 uses
   %i.asq = sext i32 %i.asp to i64
@@ -213,10 +213,10 @@ bb.gk:                                            ; preds = %bb.gj
   %i.ast = shl nuw nsw i64 %indvars.iv.next.i.i.i, 1 ; 2 uses
   %i.asu = or disjoint i64 %i.ast, 1              ; 2 uses
   %i.asv = icmp samesign ult i64 %i.asu, %i.asn
-  %6 = trunc nsw i64 %indvars.iv.next.i.i.i to i32 ; 2 uses
   br i1 %i.asv, label %.lr.ph.i.preheader.i.i.i, label %tr_fixdown.exit.i.i.i
 
 .lr.ph.i.preheader.i.i.i:                         ; preds = %.lr.ph.i568.i.i
+  %6 = trunc nsw i64 %indvars.iv.next.i.i.i to i32
   %i.asw = trunc nuw nsw i64 %i.asu to i32
   %i.asx = trunc nuw nsw i64 %i.ast to i32
   br label %.lr.ph.i.i.i.i304
@@ -240,12 +240,16 @@ bb.gk:                                            ; preds = %bb.gj
   %i.atm = load i32, ptr %i.atl, align 4, !tbaa !12 ; 2 uses
   %spec.select29.i.i.i.i = tail call i32 @llvm.smax.i32(i32 %i.atg, i32 %i.atm)
   %.not.i.i.i.i = icmp sgt i32 %spec.select29.i.i.i.i, %i.ass
-  br i1 %.not.i.i.i.i, label %bb.gl, label %tr_fixdown.exit.i.i.i
+  br i1 %.not.i.i.i.i, label %bb.gl, label %.lr.ph.i.i.tr_fixdown.exit.loopexit.i_crit_edge.i.i
+
+.lr.ph.i.i.tr_fixdown.exit.loopexit.i_crit_edge.i.i: ; preds = %.lr.ph.i.i.i.i304
+  %.pre689.i.i = zext nneg i32 %.02530.i.i.i.i to i64
+  br label %tr_fixdown.exit.i.i.i
 
 bb.gl:                                            ; preds = %.lr.ph.i.i.i.i304
   %i.atn = icmp slt i32 %i.atg, %i.atm
-  %spec.select.i.i.i.i = select i1 %i.atn, i32 %i.ata, i32 %i.asy ; 4 uses
-  %i.ato = zext nneg i32 %spec.select.i.i.i.i to i64
+  %spec.select.i.i.i.i = select i1 %i.atn, i32 %i.ata, i32 %i.asy ; 3 uses
+  %i.ato = zext nneg i32 %spec.select.i.i.i.i to i64 ; 2 uses
   %i.atp = getelementptr inbounds nuw [4 x i8], ptr %.0462.ph.i.i, i64 %i.ato
   %i.atq = load i32, ptr %i.atp, align 4, !tbaa !12
   %i.atr = zext nneg i32 %.02530.i.i.i.i to i64
@@ -256,10 +260,9 @@ bb.gl:                                            ; preds = %.lr.ph.i.i.i.i304
   %i.atv = icmp slt i32 %i.atu, %.0.i565.i.i
   br i1 %i.atv, label %.lr.ph.i.i.i.i304, label %tr_fixdown.exit.i.i.i, !llvm.loop !74
 
-tr_fixdown.exit.i.i.i:                            ; preds = %bb.gl, %.lr.ph.i.i.i.i304, %.lr.ph.i568.i.i
-  %.025.lcssa.i.i.i.i = phi i32 [ %6, %.lr.ph.i568.i.i ], [ %.02530.i.i.i.i, %.lr.ph.i.i.i.i304 ], [ %spec.select.i.i.i.i, %bb.gl ]
-  %7 = zext nneg i32 %.025.lcssa.i.i.i.i to i64
-  %i.atw = getelementptr inbounds nuw [4 x i8], ptr %.0462.ph.i.i, i64 %7
+tr_fixdown.exit.i.i.i:                            ; preds = %bb.gl, %.lr.ph.i.i.tr_fixdown.exit.loopexit.i_crit_edge.i.i, %.lr.ph.i568.i.i
+  %.025.lcssa.i.i.i.i = phi i64 [ %indvars.iv.next.i.i.i, %.lr.ph.i568.i.i ], [ %.pre689.i.i, %.lr.ph.i.i.tr_fixdown.exit.loopexit.i_crit_edge.i.i ], [ %i.ato, %bb.gl ]
+  %i.atw = getelementptr inbounds nuw [4 x i8], ptr %.0462.ph.i.i, i64 %.025.lcssa.i.i.i.i
   store i32 %i.asp, ptr %i.atw, align 4, !tbaa !12
   %i.atx = icmp sgt i64 %indvars.iv.i.i.i, 1
   br i1 %i.atx, label %.lr.ph.i568.i.i, label %._crit_edge.i566.i.i, !llvm.loop !75
@@ -662,7 +665,7 @@ bb.p:                                             ; preds = %bb.o
 
 .lr.ph.i503:                                      ; preds = %ss_fixdown.exit.i, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ %i.dh, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %ss_fixdown.exit.i ] ; 2 uses
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 4 uses
+  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 5 uses
   %i.dj = getelementptr inbounds nuw [4 x i8], ptr %.0432, i64 %indvars.iv.next.i
   %i.dk = load i32, ptr %i.dj, align 4, !tbaa !12 ; 2 uses
   %i.dl = sext i32 %i.dk to i64
@@ -674,10 +677,10 @@ bb.p:                                             ; preds = %bb.o
   %i.dr = shl nuw nsw i64 %indvars.iv.next.i, 1   ; 2 uses
   %i.ds = or disjoint i64 %i.dr, 1                ; 2 uses
   %i.dt = icmp samesign ult i64 %i.ds, %i.di
-  %5 = trunc nsw i64 %indvars.iv.next.i to i32    ; 2 uses
   br i1 %i.dt, label %.lr.ph.i.preheader.i, label %ss_fixdown.exit.i
 
 .lr.ph.i.preheader.i:                             ; preds = %.lr.ph.i503
+  %5 = trunc nsw i64 %indvars.iv.next.i to i32
   %i.du = trunc nuw nsw i64 %i.ds to i32
   %i.dv = trunc nuw nsw i64 %i.dr to i32
   br label %.lr.ph.i.i504
@@ -707,12 +710,16 @@ bb.p:                                             ; preds = %bb.o
   %i.eq = load i8, ptr %i.ep, align 1, !tbaa !13  ; 2 uses
   %spec.select32.i.i = tail call i8 @llvm.umax.i8(i8 %i.eh, i8 %i.eq)
   %.not.i.i = icmp ugt i8 %spec.select32.i.i, %i.dq
-  br i1 %.not.i.i, label %bb.q, label %ss_fixdown.exit.i
+  br i1 %.not.i.i, label %bb.q, label %.lr.ph.i.i504.ss_fixdown.exit.loopexit.i_crit_edge
+
+.lr.ph.i.i504.ss_fixdown.exit.loopexit.i_crit_edge: ; preds = %.lr.ph.i.i504
+  %.pre702 = zext nneg i32 %.02833.i.i to i64
+  br label %ss_fixdown.exit.i
 
 bb.q:                                             ; preds = %.lr.ph.i.i504
   %i.er = icmp ult i8 %i.eh, %i.eq
-  %spec.select.i.i = select i1 %i.er, i32 %i.dy, i32 %i.dw ; 4 uses
-  %i.es = zext nneg i32 %spec.select.i.i to i64
+  %spec.select.i.i = select i1 %i.er, i32 %i.dy, i32 %i.dw ; 3 uses
+  %i.es = zext nneg i32 %spec.select.i.i to i64   ; 2 uses
   %i.et = getelementptr inbounds nuw [4 x i8], ptr %.0432, i64 %i.es
   %i.eu = load i32, ptr %i.et, align 4, !tbaa !12
   %i.ev = zext nneg i32 %.02833.i.i to i64
@@ -723,10 +730,9 @@ bb.q:                                             ; preds = %.lr.ph.i.i504
   %i.ez = icmp slt i32 %i.ey, %.0.i501
   br i1 %i.ez, label %.lr.ph.i.i504, label %ss_fixdown.exit.i, !llvm.loop !139
 
-ss_fixdown.exit.i:                                ; preds = %bb.q, %.lr.ph.i.i504, %.lr.ph.i503
-  %.028.lcssa.i.i = phi i32 [ %5, %.lr.ph.i503 ], [ %.02833.i.i, %.lr.ph.i.i504 ], [ %spec.select.i.i, %bb.q ]
-  %6 = zext nneg i32 %.028.lcssa.i.i to i64
-  %i.fa = getelementptr inbounds nuw [4 x i8], ptr %.0432, i64 %6
+ss_fixdown.exit.i:                                ; preds = %bb.q, %.lr.ph.i.i504.ss_fixdown.exit.loopexit.i_crit_edge, %.lr.ph.i503
+  %.028.lcssa.i.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i503 ], [ %.pre702, %.lr.ph.i.i504.ss_fixdown.exit.loopexit.i_crit_edge ], [ %i.es, %bb.q ]
+  %i.fa = getelementptr inbounds nuw [4 x i8], ptr %.0432, i64 %.028.lcssa.i.i
   store i32 %i.dk, ptr %i.fa, align 4, !tbaa !12
   %i.fb = icmp sgt i64 %indvars.iv.i, 1
   br i1 %i.fb, label %.lr.ph.i503, label %._crit_edge.i, !llvm.loop !140

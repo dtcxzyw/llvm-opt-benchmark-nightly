@@ -204,14 +204,10 @@ bb.ap:                                            ; preds = %bb.gg, %.lr.ph3606.
   %.08873603 = phi i32 [ 0, %.lr.ph3606.split.split.preheader ], [ %.pre-phi, %bb.gg ] ; 21 uses
   %indvars.iv.next6627 = add nsw i64 %indvars.iv6626, 2
   %exitcond6631 = icmp eq i32 %.08873603, %i.hn
-  br i1 %exitcond6631, label %.split3613.us.loopexit, label %bb.aq, !prof !20, !nosanitize !9
+  br i1 %exitcond6631, label %.split3613.us, label %bb.aq, !prof !20, !nosanitize !9
 
-.split3613.us.loopexit:                           ; preds = %bb.ap
-  %7 = and i64 %indvars.iv6626, 4294967294
-  br label %.split3613.us
-
-.split3613.us:                                    ; preds = %.split3613.us.loopexit, %.lr.ph3606.split.us
-  %.us-phi3614 = phi i64 [ 2147483646, %.lr.ph3606.split.us ], [ %7, %.split3613.us.loopexit ]
+.split3613.us:                                    ; preds = %bb.ap, %.lr.ph3606.split.us
+  %.us-phi3614 = phi i64 [ 2147483646, %.lr.ph3606.split.us ], [ %indvars.iv6626, %bb.ap ]
   call void @__ubsan_handle_add_overflow_abort(ptr nonnull @40, i64 %.us-phi3614, i64 2) #12, !nosanitize !9
   unreachable, !nosanitize !9
 

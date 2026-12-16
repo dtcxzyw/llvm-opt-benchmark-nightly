@@ -205,7 +205,7 @@ Gia_ObjIsHead.exit:                               ; preds = %bb.c
   br i1 %i.q, label %Gia_ObjIsHead.exit.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %Gia_ObjIsHead.exit, %Vec_IntPush.exit
-  %indvars.iv = phi i64 [ %indvars.iv.next, %Vec_IntPush.exit ], [ 0, %Gia_ObjIsHead.exit ] ; 7 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %Vec_IntPush.exit ], [ 0, %Gia_ObjIsHead.exit ] ; 8 uses
   %storemerge80 = phi ptr [ %storemerge81, %Vec_IntPush.exit ], [ %.promoted79, %Gia_ObjIsHead.exit ] ; 6 uses
   %spec.select.sink.i78 = phi i32 [ %spec.select.sink.i77, %Vec_IntPush.exit ], [ %.promoted76, %Gia_ObjIsHead.exit ] ; 3 uses
   %.05175 = phi i32 [ %.051, %Vec_IntPush.exit ], [ %i.p, %Gia_ObjIsHead.exit ] ; 2 uses
@@ -255,7 +255,7 @@ bb.k:                                             ; preds = %bb.i
 Vec_IntPush.exit:                                 ; preds = %bb.g, %bb.f, %bb.k, %bb.j, %.lr.ph, %bb.h
   %storemerge81 = phi ptr [ %storemerge80, %.lr.ph ], [ %storemerge80, %bb.h ], [ %i.v, %bb.g ], [ %i.u, %bb.f ], [ %i.ab, %bb.j ], [ %i.ac, %bb.k ] ; 7 uses
   %spec.select.sink.i77 = phi i32 [ %spec.select.sink.i78, %.lr.ph ], [ %spec.select.sink.i78, %bb.h ], [ 16, %bb.g ], [ 16, %bb.f ], [ %spec.select.i, %bb.j ], [ %spec.select.i, %bb.k ] ; 3 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.ad = getelementptr inbounds nuw [4 x i8], ptr %storemerge81, i64 %indvars.iv
   store i32 %.05175, ptr %i.ad, align 4, !tbaa !52
   %.val59 = load ptr, ptr %i.i, align 8, !tbaa !137
@@ -287,14 +287,13 @@ bb.l:                                             ; preds = %._crit_edge
   br label %.lr.ph86.a
 
 .lr.ph86.a:                                       ; preds = %bb.l, %._crit_edge
-  %.0 = phi i32 [ -1, %bb.l ], [ %i.ak, %._crit_edge ] ; 2 uses
-  %wide.trip.count = and i64 %indvars.iv.next, 4294967295
+  %.0 = phi i32 [ %i.ak, %._crit_edge ], [ -1, %bb.l ] ; 2 uses
   br label %bb.m
 
 bb.m:                                             ; preds = %.lr.ph86.a, %bb.r
-  %indvars.iv93 = phi i64 [ 0, %.lr.ph86.a ], [ %indvars.iv.next94, %bb.r ] ; 2 uses
-  %.184 = phi i32 [ %.0, %.lr.ph86.a ], [ %.2, %bb.r ] ; 2 uses
-  %.14983 = phi i32 [ %.0, %.lr.ph86.a ], [ %.250, %bb.r ] ; 4 uses
+  %indvars.iv93 = phi i64 [ %indvars.iv.next94, %bb.r ], [ 0, %.lr.ph86.a ] ; 3 uses
+  %.184 = phi i32 [ %.2, %bb.r ], [ %.0, %.lr.ph86.a ] ; 2 uses
+  %.14983 = phi i32 [ %.250, %bb.r ], [ %.0, %.lr.ph86.a ] ; 4 uses
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %storemerge81, i64 %indvars.iv93
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !52 ; 5 uses
   %.val69 = load ptr, ptr %i.j, align 8, !tbaa !190
@@ -343,8 +342,8 @@ bb.q:                                             ; preds = %bb.o
 bb.r:                                             ; preds = %bb.p, %bb.q, %bb.n
   %.250 = phi i32 [ %i.aq, %bb.p ], [ %.14983, %bb.q ], [ %.14983, %bb.n ] ; 2 uses
   %.2 = phi i32 [ %i.aq, %bb.p ], [ %i.aq, %bb.q ], [ %.184, %bb.n ] ; 2 uses
-  %indvars.iv.next94 = add nuw nsw i64 %indvars.iv93, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next94, %wide.trip.count
+  %indvars.iv.next94 = add nuw nsw i64 %indvars.iv93, 1
+  %exitcond.not = icmp eq i64 %indvars.iv93, %indvars.iv
   br i1 %exitcond.not, label %.critedge, label %bb.m, !llvm.loop !381
 
 .critedge:                                        ; preds = %bb.r

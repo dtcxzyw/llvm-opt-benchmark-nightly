@@ -2,8 +2,8 @@ Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchm
 inline.NumInlined: 140
 inline.NumDeleted: 28
 loop-unroll.NumCompletelyUnrolled: 30
-loop-unroll.NumRuntimeUnrolled: 6
-loop-unroll.NumUnrolled: 36
+loop-unroll.NumRuntimeUnrolled: 7
+loop-unroll.NumUnrolled: 37
 begin_hunk_0_@Abc_ZddPermCombTest:.preheader.i.6.1
   store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %i.a, align 16, !tbaa !17
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -205,15 +205,16 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: nofree nounwind uwtable
 define void @Abc_ZddPrint_rec(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, ptr nofree noundef captures(none) %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [24 x i32], align 16              ; 7 uses
-  %i.b = alloca [24 x i32], align 16              ; 7 uses
+  %i.a = alloca [24 x i32], align 16              ; 11 uses
+  %i.b = alloca [24 x i32], align 16              ; 9 uses
   %i.c = getelementptr i8, ptr %0, i64 48
-  %i.d = sext i32 %3 to i64
+  %i.d = sext i32 %3 to i64                       ; 2 uses
   br label %tailrecurse
 
 tailrecurse:                                      ; preds = %bb.d, %bb.a
+  %indvar = phi i64 [ %indvar.next, %bb.d ], [ 0, %bb.a ] ; 2 uses
   %indvars.iv53 = phi i32 [ %indvars.iv.next54, %bb.d ], [ %3, %bb.a ] ; 4 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ %i.d, %bb.a ] ; 7 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.d ], [ %i.d, %bb.a ] ; 9 uses
   %.tr43 = phi i32 [ %i.bx, %bb.d ], [ %1, %bb.a ] ; 2 uses
   switch i32 %.tr43, label %bb.d [
     i32 0, label %.loopexit
@@ -271,17 +272,9 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.lr.ph.preheader.i.unr-lcssa, label %bb.c, !llvm.loop !66
 
-._crit_edge:                                      ; preds = %bb.b
-  %4 = icmp eq i64 %indvars.iv, 0
-  br i1 %4, label %.thread.i, label %Abc_ZddCombPrint.exit
-
-.thread.i:                                        ; preds = %._crit_edge
-  %5 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.5) ; 0 uses
-  br label %Abc_ZddCombPrint.exit
-
 .lr.ph.preheader.i.unr-lcssa:                     ; preds = %bb.c
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.lr.ph.preheader.i, label %.epil.preheader
+  br i1 %lcmp.mod.not, label %.lr.ph.i.preheader, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %.lr.ph.preheader.i.unr-lcssa, %.lr.ph
   %indvars.iv50.epil.init = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next51.1, %.lr.ph.preheader.i.unr-lcssa ] ; 2 uses
@@ -298,29 +291,36 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.new
   %i.am = or i32 %i.al, %i.aj
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv50.epil.init
   store i32 %i.am, ptr %i.an, align 4, !tbaa !17
-  br label %.lr.ph.preheader.i
+  br label %.lr.ph.i.preheader
 
-.lr.ph.preheader.i:                               ; preds = %.lr.ph.preheader.i.unr-lcssa, %.epil.preheader
-  %wide.trip.count.i = and i64 %indvars.iv, 4294967295
+.lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i.unr-lcssa, %.epil.preheader
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.b
+  %4 = icmp eq i64 %indvars.iv, 0
+  br i1 %4, label %.lr.ph.preheader.i, label %Abc_ZddCombPrint.exit
+
+.lr.ph.preheader.i:                               ; preds = %._crit_edge
+  %5 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.5) ; 0 uses
+  br label %Abc_ZddCombPrint.exit
+
+.lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.lr.ph.i ], [ 0, %.lr.ph.i.preheader ] ; 2 uses
   %i.ao = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv.i
   %i.ap = load i32, ptr %i.ao, align 4, !tbaa !17 ; 2 uses
   %i.aq = ashr i32 %i.ap, 16
   %i.ar = and i32 %i.ap, 65535
   %i.as = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.6, i32 noundef %i.aq, i32 noundef %i.ar) ; 0 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
-  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
+  %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %indvars.iv
   br i1 %exitcond.not.i, label %Abc_ZddCombPrint.exit, label %.lr.ph.i, !llvm.loop !5
 
-Abc_ZddCombPrint.exit:                            ; preds = %.lr.ph.i, %._crit_edge, %.thread.i
+Abc_ZddCombPrint.exit:                            ; preds = %.lr.ph.i, %._crit_edge, %.lr.ph.preheader.i
   %putchar.i = tail call i32 @putchar(i32 10)     ; 0 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.au = load i32, ptr %i.at, align 4, !tbaa !41 ; 4 uses
   %i.av = icmp sgt i32 %i.au, 0                   ; 2 uses
-  br i1 %i.av, label %.lr.ph.preheader.i30, label %.preheader.i.a
+  br i1 %i.av, label %.lr.ph.preheader.i30, label %.preheader.i
 
 .lr.ph.preheader.i30:                             ; preds = %Abc_ZddCombPrint.exit
   %wide.trip.count.i31 = zext nneg i32 %i.au to i64 ; 3 uses
@@ -346,18 +346,41 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i31
-  br i1 %cmp.n, label %.preheader.i.a, label %.lr.ph.i32.preheader
+  br i1 %cmp.n, label %.preheader.i, label %.lr.ph.i32.preheader
 
 .lr.ph.i32.preheader:                             ; preds = %.lr.ph.preheader.i30, %middle.block
   %indvars.iv.i33.ph = phi i64 [ 0, %.lr.ph.preheader.i30 ], [ %n.vec, %middle.block ]
   br label %.lr.ph.i32
 
-.preheader.i.a:                                   ; preds = %.lr.ph.i32, %middle.block, %Abc_ZddCombPrint.exit
-  br i1 %i.e, label %.lr.ph23.preheader.i, label %Abc_ZddComb2Perm.exit
+.preheader.i:                                     ; preds = %.lr.ph.i32, %middle.block, %Abc_ZddCombPrint.exit
+  br i1 %i.e, label %.preheader.i.a, label %Abc_ZddComb2Perm.exit
+
+.preheader.i.a:                                   ; preds = %.preheader.i
+  %xtraiter64 = and i64 %indvars.iv, 1
+  %lcmp.mod65.not = icmp eq i64 %xtraiter64, 0
+  br i1 %lcmp.mod65.not, label %.lr.ph23.i.prol.loopexit, label %.lr.ph23.preheader.i
 
 .lr.ph23.preheader.i:                             ; preds = %.preheader.i.a
-  %6 = and i64 %indvars.iv, 4294967295
-  br label %.lr.ph23.i
+  %indvars.iv.next26.i.prol = add nsw i64 %indvars.iv, -1 ; 2 uses
+  %6 = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv.next26.i.prol
+  %7 = load i32, ptr %6, align 8, !tbaa !17       ; 2 uses
+  %8 = ashr i32 %7, 16
+  %9 = sext i32 %8 to i64
+  %10 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %9 ; 2 uses
+  %11 = load i32, ptr %10, align 4, !tbaa !17
+  %12 = and i32 %7, 65535
+  %13 = zext nneg i32 %12 to i64
+  %14 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %13 ; 2 uses
+  %15 = load i32, ptr %14, align 4, !tbaa !17
+  store i32 %15, ptr %10, align 4, !tbaa !17
+  store i32 %11, ptr %14, align 4, !tbaa !17
+  br label %.lr.ph23.i.prol.loopexit
+
+.lr.ph23.i.prol.loopexit:                         ; preds = %.lr.ph23.preheader.i, %.preheader.i.a
+  %indvars.iv25.i.unr = phi i64 [ %indvars.iv, %.preheader.i.a ], [ %indvars.iv.next26.i.prol, %.lr.ph23.preheader.i ]
+  %16 = sub nsw i64 1, %i.d
+  %17 = icmp eq i64 %indvar, %16
+  br i1 %17, label %Abc_ZddComb2Perm.exit, label %.lr.ph23.i
 
 .lr.ph.i32:                                       ; preds = %.lr.ph.i32.preheader, %.lr.ph.i32
   %indvars.iv.i33 = phi i64 [ %indvars.iv.next.i34, %.lr.ph.i32 ], [ %indvars.iv.i33.ph, %.lr.ph.i32.preheader ] ; 3 uses
@@ -366,11 +389,24 @@ middle.block:                                     ; preds = %vector.body
   store i32 %i.ba, ptr %i.az, align 4, !tbaa !17
   %indvars.iv.next.i34 = add nuw nsw i64 %indvars.iv.i33, 1 ; 2 uses
   %exitcond.not.i35 = icmp eq i64 %indvars.iv.next.i34, %wide.trip.count.i31
-  br i1 %exitcond.not.i35, label %.preheader.i.a, label %.lr.ph.i32, !llvm.loop !68
+  br i1 %exitcond.not.i35, label %.preheader.i, label %.lr.ph.i32, !llvm.loop !68
 
-.lr.ph23.i:                                       ; preds = %.lr.ph23.i, %.lr.ph23.preheader.i
-  %indvars.iv25.i = phi i64 [ %6, %.lr.ph23.preheader.i ], [ %indvars.iv.next26.i, %.lr.ph23.i ] ; 2 uses
-  %indvars.iv.next26.i = add nsw i64 %indvars.iv25.i, -1 ; 2 uses
+.lr.ph23.i:                                       ; preds = %.lr.ph23.i.prol.loopexit, %.lr.ph23.i
+  %indvars.iv25.i = phi i64 [ %indvars.iv.next26.i, %.lr.ph23.i ], [ %indvars.iv25.i.unr, %.lr.ph23.i.prol.loopexit ] ; 3 uses
+  %18 = getelementptr [4 x i8], ptr %i.b, i64 %indvars.iv25.i
+  %19 = getelementptr i8, ptr %18, i64 -4
+  %20 = load i32, ptr %19, align 4, !tbaa !17     ; 2 uses
+  %21 = ashr i32 %20, 16
+  %22 = sext i32 %21 to i64
+  %23 = getelementptr inbounds [4 x i8], ptr %i.a, i64 %22 ; 2 uses
+  %24 = load i32, ptr %23, align 4, !tbaa !17
+  %25 = and i32 %20, 65535
+  %26 = zext nneg i32 %25 to i64
+  %27 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %26 ; 2 uses
+  %28 = load i32, ptr %27, align 4, !tbaa !17
+  store i32 %28, ptr %23, align 4, !tbaa !17
+  store i32 %24, ptr %27, align 4, !tbaa !17
+  %indvars.iv.next26.i = add nsw i64 %indvars.iv25.i, -2 ; 2 uses
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %indvars.iv.next26.i
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !17 ; 2 uses
   %i.bd = ashr i32 %i.bc, 16
@@ -383,10 +419,10 @@ middle.block:                                     ; preds = %vector.body
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !17
   store i32 %i.bk, ptr %i.bf, align 4, !tbaa !17
   store i32 %i.bg, ptr %i.bj, align 4, !tbaa !17
-  %7 = icmp samesign ugt i64 %indvars.iv25.i, 1
-  br i1 %7, label %.lr.ph23.i, label %Abc_ZddComb2Perm.exit, !llvm.loop !8
+  %29 = icmp sgt i64 %indvars.iv25.i, 2
+  br i1 %29, label %.lr.ph23.i, label %Abc_ZddComb2Perm.exit, !llvm.loop !8
 
-Abc_ZddComb2Perm.exit:                            ; preds = %.lr.ph23.i, %.preheader.i.a
+Abc_ZddComb2Perm.exit:                            ; preds = %.lr.ph23.i.prol.loopexit, %.lr.ph23.i, %.preheader.i
   %putchar.i36 = tail call i32 @putchar(i32 123)  ; 0 uses
   br i1 %i.av, label %.lr.ph.preheader.i37, label %Abc_ZddPermPrint.exit
 
@@ -425,6 +461,7 @@ bb.d:                                             ; preds = %tailrecurse
   %i.bx = load i32, ptr %i.bw, align 4, !tbaa !30
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
   %indvars.iv.next54 = add i32 %indvars.iv53, 1
+  %indvar.next = add i64 %indvar, 1
   br label %tailrecurse
 
 .loopexit:                                        ; preds = %tailrecurse, %Abc_ZddPermPrint.exit

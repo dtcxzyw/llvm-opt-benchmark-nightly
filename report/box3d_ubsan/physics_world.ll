@@ -204,8 +204,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %exitcond4630.i, label %bb.bj, label %bb.be, !prof !78, !nosanitize !10
 
 bb.bj:                                            ; preds = %bb.bi
-  %8 = and i64 %indvars.iv4625.i, 4294967295
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @472, i64 %8, i64 1) #15, !nosanitize !10
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @472, i64 %indvars.iv4625.i, i64 1) #15, !nosanitize !10
   unreachable, !nosanitize !10
 
 ._crit_edge.i:                                    ; preds = %bb.be, %bb.bc
@@ -313,8 +312,7 @@ bb.bp:                                            ; preds = %bb.bo
   br i1 %exitcond4640.i, label %bb.bq, label %bb.bl, !prof !78, !nosanitize !10
 
 bb.bq:                                            ; preds = %bb.bp
-  %9 = and i64 %indvars.iv4634.i, 4294967295
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @478, i64 %9, i64 1) #15, !nosanitize !10
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @478, i64 %indvars.iv4634.i, i64 1) #15, !nosanitize !10
   unreachable, !nosanitize !10
 
 ._crit_edge2523.i:                                ; preds = %bb.bl, %._crit_edge.i
@@ -717,8 +715,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.cj, label %bb.o, label %bb.p, !prof !78, !nosanitize !10
 
 bb.o:                                             ; preds = %bb.n
-  %6 = and i64 %indvars.iv6495, 4294967295
-  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @529, i64 %6, i64 4) #15, !nosanitize !10
+  tail call void @__ubsan_handle_add_overflow_abort(ptr nonnull @529, i64 %indvars.iv6495, i64 4) #15, !nosanitize !10
   unreachable, !nosanitize !10
 
 bb.p:                                             ; preds = %bb.n

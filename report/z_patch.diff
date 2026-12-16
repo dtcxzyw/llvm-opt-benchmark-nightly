@@ -1,0 +1,197 @@
+diff --git a/llvm/include/llvm/Analysis/InstructionSimplify.h b/llvm/include/llvm/Analysis/InstructionSimplify.h
+index d13a360b22702..97e55b2910d3f 100644
+--- a/llvm/include/llvm/Analysis/InstructionSimplify.h
++++ b/llvm/include/llvm/Analysis/InstructionSimplify.h
+@@ -204,7 +204,7 @@ LLVM_ABI Value *simplifyBitExtractInst(Type *Ty, Value *Src, Value *Offset,
+ 
+ /// Given operands for a CastInst, fold the result or return null.
+ LLVM_ABI Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+-                                 const SimplifyQuery &Q);
++                                 const SimplifyQuery &Q, bool IsNonNeg = false);
+ 
+ /// Given operands for an AddrSpaceCastInst, fold the result or return null.
+ LLVM_ABI Value *simplifyAddrSpaceCastInst(Value *Op, Type *Ty, bool IsNonNull,
+diff --git a/llvm/lib/Analysis/InstructionSimplify.cpp b/llvm/lib/Analysis/InstructionSimplify.cpp
+index fb626cfd655a0..20e31aa274b25 100644
+--- a/llvm/lib/Analysis/InstructionSimplify.cpp
++++ b/llvm/lib/Analysis/InstructionSimplify.cpp
+@@ -76,7 +76,7 @@ static Value *simplifyOrInst(Value *, Value *, const SimplifyQuery &, unsigned);
+ static Value *simplifyXorInst(Value *, Value *, const SimplifyQuery &,
+                               unsigned);
+ static Value *simplifyCastInst(unsigned, Value *, Type *, const SimplifyQuery &,
+-                               unsigned);
++                               unsigned, bool IsNonNeg = false);
+ static Value *simplifyGEPInst(Type *, Value *, ArrayRef<Value *>,
+                               GEPNoWrapFlags, const SimplifyQuery &, unsigned);
+ static Value *
+@@ -5800,7 +5800,8 @@ static Value *simplifyPHINode(PHINode *PN, ArrayRef<Value *> IncomingValues,
+ }
+ 
+ static Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+-                               const SimplifyQuery &Q, unsigned MaxRecurse) {
++                               const SimplifyQuery &Q, unsigned MaxRecurse,
++                               bool IsNonNeg) {
+   if (auto *C = dyn_cast<Constant>(Op))
+     return ConstantFoldCastOperand(CastOpc, C, Ty, Q.DL);
+ 
+@@ -5838,8 +5839,10 @@ static Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+   if (CastOpc == Instruction::ZExt || CastOpc == Instruction::SExt) {
+     if (auto *Trunc = dyn_cast<TruncInst>(Op)) {
+       Value *Src = Trunc->getOperand(0);
+-      bool NoWrap = CastOpc == Instruction::ZExt ? Trunc->hasNoUnsignedWrap()
+-                                                 : Trunc->hasNoSignedWrap();
++      bool NoWrap = CastOpc == Instruction::ZExt
++                        ? Trunc->hasNoUnsignedWrap() ||
++                              (IsNonNeg && Trunc->hasNoSignedWrap())
++                        : Trunc->hasNoSignedWrap();
+       if (Src->getType() == Ty && NoWrap)
+         return Src;
+     }
+@@ -5849,8 +5852,8 @@ static Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+ }
+ 
+ Value *llvm::simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+-                              const SimplifyQuery &Q) {
+-  return ::simplifyCastInst(CastOpc, Op, Ty, Q, RecursionLimit);
++                              const SimplifyQuery &Q, bool IsNonNeg) {
++  return ::simplifyCastInst(CastOpc, Op, Ty, Q, RecursionLimit, IsNonNeg);
+ }
+ 
+ static Value *simplifyAddrSpaceCastInst(Value *Op, Type *Ty, bool IsNonNull,
+@@ -7400,8 +7403,8 @@ static Value *simplifyBinaryIntrinsic(Intrinsic::ID IID, Type *ReturnType,
+     // fptrunc_round ( fpext X, rm ) --> X, like fptrunc (fpext X).
+     // Only match with the default rounding mode.
+     if (match(Op0, m_FPExt(m_Value())))
+-      return simplifyCastInst(Instruction::FPTrunc, Op0, ReturnType, Q,
+-                              RecursionLimit);
++      return ::simplifyCastInst(Instruction::FPTrunc, Op0, ReturnType, Q,
++                                RecursionLimit);
+     break;
+   case Intrinsic::copysign:
+     // copysign X, X --> X
+@@ -8080,8 +8083,9 @@ static Value *simplifyInstructionWithOperands(
+           MaxRecurse);
+     }
+ 
+-    return simplifyCastInst(I->getOpcode(), NewOps[0], I->getType(), Q,
+-                            MaxRecurse);
++    return simplifyCastInst(
++        I->getOpcode(), NewOps[0], I->getType(), Q, MaxRecurse,
++        Q.IIQ.UseInstrInfo && isa<PossiblyNonNegInst>(I) && I->hasNonNeg());
+   case Instruction::Alloca:
+     // No simplifications for Alloca and it can't be constant folded.
+     return nullptr;
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp b/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
+index b353b6edfb987..6264ae1f69ebe 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
+@@ -228,7 +228,8 @@ Instruction *InstCombinerImpl::commonCastTransforms(CastInst &CI) {
+   Type *Ty = CI.getType();
+ 
+   if (Value *Res =
+-          simplifyCastInst(CI.getOpcode(), Src, Ty, SQ.getWithInstruction(&CI)))
++          simplifyCastInst(CI.getOpcode(), Src, Ty, SQ.getWithInstruction(&CI),
++                           isa<PossiblyNonNegInst>(CI) && CI.hasNonNeg()))
+     return replaceInstUsesWith(CI, Res);
+ 
+   // Try to eliminate a cast of a cast.
+diff --git a/llvm/test/Transforms/InstCombine/zext-nneg.ll b/llvm/test/Transforms/InstCombine/zext-nneg.ll
+index 20188f605652e..2a3fdfd0ef5d8 100644
+--- a/llvm/test/Transforms/InstCombine/zext-nneg.ll
++++ b/llvm/test/Transforms/InstCombine/zext-nneg.ll
+@@ -261,3 +261,58 @@ define i32 @zext_of_trunc_nsw(i64 %arg) {
+   %zext = zext nneg i16 %trunc to i32
+   ret i32 %zext
+ }
++
++define i64 @zext_nneg_of_trunc_nsw_same_size(i64 %arg) {
++; CHECK-LABEL: define i64 @zext_nneg_of_trunc_nsw_same_size(
++; CHECK-SAME: i64 [[ARG:%.*]]) {
++; CHECK-NEXT:    ret i64 [[ARG]]
++;
++  %trunc = trunc nsw i64 %arg to i32
++  %zext = zext nneg i32 %trunc to i64
++  ret i64 %zext
++}
++
++define <2 x i64> @zext_nneg_of_trunc_nsw_same_size_vec(<2 x i64> %arg) {
++; CHECK-LABEL: define <2 x i64> @zext_nneg_of_trunc_nsw_same_size_vec(
++; CHECK-SAME: <2 x i64> [[ARG:%.*]]) {
++; CHECK-NEXT:    ret <2 x i64> [[ARG]]
++;
++  %trunc = trunc nsw <2 x i64> %arg to <2 x i32>
++  %zext = zext nneg <2 x i32> %trunc to <2 x i64>
++  ret <2 x i64> %zext
++}
++
++define void @zext_nneg_of_phi_of_trunc_nsw(ptr %p, i32 %start, i64 %iv.start, i64 %n) {
++; CHECK-LABEL: define void @zext_nneg_of_phi_of_trunc_nsw(
++; CHECK-SAME: ptr [[P:%.*]], i32 [[START:%.*]], i64 [[IV_START:%.*]], i64 [[N:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:    [[TMP0:%.*]] = zext nneg i32 [[START]] to i64
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ [[IV_START]], %[[ENTRY]] ], [ [[IV_NEXT:%.*]], %[[LOOP]] ]
++; CHECK-NEXT:    [[PREV:%.*]] = phi i64 [ [[TMP0]], %[[ENTRY]] ], [ [[IV]], %[[LOOP]] ]
++; CHECK-NEXT:    [[GEP:%.*]] = getelementptr inbounds [4 x i8], ptr [[P]], i64 [[PREV]]
++; CHECK-NEXT:    store i32 0, ptr [[GEP]], align 4
++; CHECK-NEXT:    [[IV_NEXT]] = add nsw i64 [[IV]], 1
++; CHECK-NEXT:    [[CMP_NOT:%.*]] = icmp eq i64 [[IV_NEXT]], [[N]]
++; CHECK-NEXT:    br i1 [[CMP_NOT]], label %[[EXIT:.*]], label %[[LOOP]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %loop
++
++loop:
++  %iv = phi i64 [ %iv.start, %entry ], [ %iv.next, %loop ]
++  %prev = phi i32 [ %start, %entry ], [ %trunc, %loop ]
++  %zext = zext nneg i32 %prev to i64
++  %gep = getelementptr inbounds i32, ptr %p, i64 %zext
++  store i32 0, ptr %gep, align 4
++  %trunc = trunc nsw i64 %iv to i32
++  %iv.next = add nsw i64 %iv, 1
++  %cmp = icmp ne i64 %iv.next, %n
++  br i1 %cmp, label %loop, label %exit
++
++exit:
++  ret void
++}
+diff --git a/llvm/test/Transforms/InstSimplify/cast.ll b/llvm/test/Transforms/InstSimplify/cast.ll
+index 8de8d0e0e013f..18e966177c81e 100644
+--- a/llvm/test/Transforms/InstSimplify/cast.ll
++++ b/llvm/test/Transforms/InstSimplify/cast.ll
+@@ -122,3 +122,32 @@ define i64 @sext_of_trunc_nuw_only(i64 %x) {
+   %s = sext i32 %t to i64
+   ret i64 %s
+ }
++
++define i64 @zext_nneg_of_trunc_nsw(i64 %x) {
++; CHECK-LABEL: @zext_nneg_of_trunc_nsw(
++; CHECK-NEXT:    ret i64 [[X:%.*]]
++;
++  %t = trunc nsw i64 %x to i32
++  %z = zext nneg i32 %t to i64
++  ret i64 %z
++}
++
++define <2 x i64> @zext_nneg_of_trunc_nsw_vec(<2 x i64> %x) {
++; CHECK-LABEL: @zext_nneg_of_trunc_nsw_vec(
++; CHECK-NEXT:    ret <2 x i64> [[X:%.*]]
++;
++  %t = trunc nsw <2 x i64> %x to <2 x i32>
++  %z = zext nneg <2 x i32> %t to <2 x i64>
++  ret <2 x i64> %z
++}
++
++define i64 @zext_nneg_of_trunc_no_flag(i64 %x) {
++; CHECK-LABEL: @zext_nneg_of_trunc_no_flag(
++; CHECK-NEXT:    [[T:%.*]] = trunc i64 [[X:%.*]] to i32
++; CHECK-NEXT:    [[Z:%.*]] = zext nneg i32 [[T]] to i64
++; CHECK-NEXT:    ret i64 [[Z]]
++;
++  %t = trunc i64 %x to i32
++  %z = zext nneg i32 %t to i64
++  ret i64 %z
++}

@@ -204,7 +204,6 @@ bb.dr:                                            ; preds = %_ZN4llvm9StringRefC
 bb.ds:                                            ; preds = %bb.dr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #28
   %i.yz = icmp sgt i64 %i.yx, 0
-  %128 = and i64 %i.yx, 4294967295
   %spec.select504 = zext i1 %i.yz to i8
   br label %.thread445
 
@@ -222,7 +221,7 @@ bb.du:                                            ; preds = %bb.do
   br label %_ZNSt10unique_ptrIN4llvm11raw_ostreamESt14default_deleteIS1_EED2Ev.exit
 
 .thread445:                                       ; preds = %bb.ds, %bb.dn
-  %.sroa.0303.1.ph = phi i64 [ undef, %bb.dn ], [ %128, %bb.ds ]
+  %.sroa.0303.1.ph = phi i64 [ undef, %bb.dn ], [ %i.yx, %bb.ds ]
   %.sroa.4304.1.ph = phi i8 [ 0, %bb.dn ], [ %spec.select504, %bb.ds ]
   %i.zg = call fastcc noundef ptr @_ZNK4llvm3opt7ArgList10getLastArgIJN12_GLOBAL__N_12IDEEEEPNS0_3ArgEDpT_(ptr noundef nonnull align 8 dereferenceable(176) %70, i32 noundef 23)
   %.not510 = icmp eq ptr %i.zg, null

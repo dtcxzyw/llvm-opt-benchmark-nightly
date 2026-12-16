@@ -204,8 +204,8 @@ _ZNK6icu_7813UnicodeString6charAtEi.exit38.i.i:   ; preds = %bb.h, %_ZNK6icu_781
   br i1 %.not.i.i, label %bb.h, label %_ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit.thread
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.preheader.i.i, %.critedge.i.i
-  %indvars.iv56.i.i = phi i64 [ %i.be, %.lr.ph.preheader.i.i ], [ %indvars.iv.next57.i.i, %.critedge.i.i ] ; 5 uses
-  %.in.i.i = getelementptr inbounds [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %indvars.iv56.i.i
+  %indvars.iv56.i.i = phi i64 [ %i.be, %.lr.ph.preheader.i.i ], [ %indvars.iv.next57.i.i, %.critedge.i.i ] ; 4 uses
+  %.in.i.i = getelementptr inbounds [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %indvars.iv56.i.i ; 4 uses
   %i.au = load i16, ptr %.in.i.i, align 16, !tbaa !103
   %.not33.i.i = icmp eq i16 %i.au, %i.aq
   br i1 %.not33.i.i, label %bb.i, label %.critedge.i.i
@@ -246,28 +246,24 @@ _ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit: ; preds 
   br i1 %i.bf, label %_ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit.thread, label %_ZN6icu_7814SkeletonFields8populateEiRKNS_13UnicodeStringE.exit
 
 _ZN6icu_7814SkeletonFields8populateEiRKNS_13UnicodeStringE.exit: ; preds = %_ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit
-  %6 = and i64 %indvars.iv56.i.i, 4294967295
-  %7 = getelementptr inbounds nuw [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %6 ; 4 uses
-  %i.bg = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %i.bg = getelementptr inbounds nuw i8, ptr %.in.i.i, i64 4
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !105
-  %i.bi = trunc i16 %i.aq to i8
+  %i.bi = trunc i16 %i.aq to i8                   ; 2 uses
   %i.bj = sext i32 %i.bh to i64                   ; 5 uses
   %i.bk = getelementptr inbounds i8, ptr %i.d, i64 %i.bj
   store i8 %i.bi, ptr %i.bk, align 1, !tbaa !32
   %i.bl = trunc i32 %i.ak to i8
   %i.bm = getelementptr inbounds i8, ptr %i.y, i64 %i.bj
   store i8 %i.bl, ptr %i.bm, align 1, !tbaa !32
-  %8 = load i16, ptr %7, align 16, !tbaa !103
-  %i.bn = getelementptr inbounds nuw i8, ptr %7, i64 10
+  %i.bn = getelementptr inbounds nuw i8, ptr %.in.i.i, i64 10
   %i.bo = load i16, ptr %i.bn, align 2, !tbaa !104
-  %9 = trunc i16 %8 to i8
   %i.bp = getelementptr inbounds i8, ptr %i.e, i64 %i.bj
-  store i8 %9, ptr %i.bp, align 1, !tbaa !32
+  store i8 %i.bi, ptr %i.bp, align 1, !tbaa !32
   %i.bq = trunc i16 %i.bo to i8
   %i.br = getelementptr inbounds i8, ptr %i.z, i64 %i.bj
   store i8 %i.bq, ptr %i.br, align 1, !tbaa !32
-  %i.bs = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %i.bt = load i16, ptr %i.bs, align 8, !tbaa !106 ; 3 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %.in.i.i, i64 8
+  %i.bt = load i16, ptr %i.bs, align 4, !tbaa !106 ; 3 uses
   %i.bu = icmp sgt i16 %i.bt, 0
   br i1 %i.bu, label %bb.k, label %bb.l
 
@@ -670,8 +666,8 @@ _ZNK6icu_7813UnicodeString6charAtEi.exit38.i.i:   ; preds = %_ZNK6icu_7813Unicod
   br i1 %.not.i.i, label %bb.n, label %_ZNK6icu_7814SkeletonFields13appendFieldToEiRNS_13UnicodeStringE.exit.invoke
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph.preheader.i.i, %.critedge.i.i
-  %indvars.iv56.i.i = phi i64 [ %i.dc, %.lr.ph.preheader.i.i ], [ %indvars.iv.next57.i.i, %.critedge.i.i ] ; 6 uses
-  %.in.i.i = getelementptr inbounds [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %indvars.iv56.i.i
+  %indvars.iv56.i.i = phi i64 [ %i.dc, %.lr.ph.preheader.i.i ], [ %indvars.iv.next57.i.i, %.critedge.i.i ] ; 5 uses
+  %.in.i.i = getelementptr inbounds [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %indvars.iv56.i.i ; 3 uses
   %i.cs = load i16, ptr %.in.i.i, align 16, !tbaa !103
   %.not33.i.i = icmp eq i16 %i.cs, %i.bk
   br i1 %.not33.i.i, label %bb.o, label %.critedge.i.i
@@ -712,8 +708,6 @@ _ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit: ; preds 
   br i1 %i.dd, label %bb.q, label %_ZNK6icu_7814SkeletonFields13appendFieldToEiRNS_13UnicodeStringE.exit.invoke
 
 bb.q:                                             ; preds = %_ZN6icu_7812FormatParser17getCanonicalIndexERKNS_13UnicodeStringE.exit
-  %9 = and i64 %indvars.iv56.i.i, 4294967295
-  %10 = getelementptr inbounds nuw [16 x i8], ptr @_ZN6icu_78L7dtTypesE, i64 %9 ; 2 uses
   %i.de = and i32 %i.cu, 2147483646
   %i.df = icmp eq i32 %i.de, 64                   ; 2 uses
   %or.cond = and i1 %i.df, %i.ag
@@ -754,7 +748,7 @@ _ZN6icu_7813UnicodeStringpLERKS0_.exit130:        ; preds = %bb.r
   br i1 %exitcond.not.i131, label %_ZNK6icu_7814SkeletonFields13appendFieldToEiRNS_13UnicodeStringE.exit, label %.lr.ph.i, !llvm.loop !10
 
 bb.s:                                             ; preds = %bb.q
-  %i.dx = getelementptr inbounds nuw i8, ptr %10, i64 4
+  %i.dx = getelementptr inbounds nuw i8, ptr %.in.i.i, i64 4
   %i.dy = load i32, ptr %i.dx, align 4, !tbaa !105
   %i.dz = load ptr, ptr %i.ah, align 8, !tbaa !49 ; 3 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 16
@@ -798,8 +792,8 @@ bb.u:                                             ; preds = %switch.early.test
   %i.er = getelementptr inbounds i8, ptr %i.ao, i64 %i.eb
   %i.es = load i8, ptr %i.er, align 1, !tbaa !32
   %i.et = sext i8 %i.es to i32
-  %i.eu = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %i.ev = load i16, ptr %i.eu, align 8, !tbaa !106
+  %i.eu = getelementptr inbounds nuw i8, ptr %.in.i.i, i64 8
+  %i.ev = load i16, ptr %i.eu, align 4, !tbaa !106
   %i.ew = icmp slt i16 %i.ev, 1                   ; 2 uses
   %i.ex = icmp sgt i32 %i.ed, 0                   ; 2 uses
   %i.ey = icmp ne i32 %spec.store.select, %i.et
