@@ -204,7 +204,7 @@ bb.at:                                            ; preds = %.loopexit.split-lp.
   call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #25, !noalias !2359
   unreachable
 
-.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.by, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit22.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit.i74.i, %.thread26.i.i, %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit43.thread.i.i, %.noexc75.i, %bb.hr, %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.thread.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECskEUeM34gmJU_6ty_ide.exit219.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECskEUeM34gmJU_6ty_ide.exit.i.i, %bb.ch, %_RNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtB5_13ContextCursor22is_in_definition_place.exit.i, %.invoke.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit.i.i, %bb.ak, %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtCskLngH8kgpZI_15ruff_python_ast5token5TokenENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtB2t_13ContextCursor19incomplete_keywordss0_0EB2v_.exit.i.i, %bb.aa, %.noexc39.i, %.noexc.i, %_RNCNCNCNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtBb_13ContextCursor19incomplete_keywords000Bd_.exit.i.i.i
+.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.by, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit22.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit.i74.i, %.thread26.i.i, %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.i.thread, %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit43.thread.i.i, %.noexc75.i, %bb.hr, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECskEUeM34gmJU_6ty_ide.exit219.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscdodAO9FK5_5alloc6string6StringECskEUeM34gmJU_6ty_ide.exit.i.i, %bb.ch, %_RNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtB5_13ContextCursor22is_in_definition_place.exit.i, %.invoke.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCskLngH8kgpZI_15ruff_python_ast9find_node12CoveringNodeECskEUeM34gmJU_6ty_ide.exit.i.i, %bb.ak, %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtCskLngH8kgpZI_15ruff_python_ast5token5TokenENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtB2t_13ContextCursor19incomplete_keywordss0_0EB2v_.exit.i.i, %bb.aa, %.noexc39.i, %.noexc.i, %_RNCNCNCNvMs8_NtCskEUeM34gmJU_6ty_ide10completionNtBb_13ContextCursor19incomplete_keywords000Bd_.exit.i.i.i
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %.body.i
@@ -607,7 +607,7 @@ bb.ci:                                            ; preds = %bb.ch
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.049.i.sroa.4.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dw), !noalias !2342
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.28.i)
-  br label %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.thread.i
+  br label %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.i.thread
 
 bb.cj:                                            ; preds = %bb.ci
   %.idx.i = mul i64 %i.pt, 12                     ; 2 uses
@@ -1010,7 +1010,7 @@ bb.hk:                                            ; preds = %.noexc63.i
   %.val36.pre.i = load i64, ptr %i.kj, align 8, !noalias !2342 ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.28.i)
   %i.vv = icmp eq i64 %.val36.pre.i, 0
-  br i1 %i.vv, label %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.thread.i, label %bb.hl
+  br i1 %i.vv, label %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.i.thread, label %bb.hl
 
 bb.hl:                                            ; preds = %bb.hk
   %.idx953 = mul i64 %.val36.pre.i, 12            ; 4 uses
@@ -1029,6 +1029,11 @@ _RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit.i.i
   %.not.i69.i = icmp eq ptr %i.wa, null
   br i1 %.not.i69.i, label %.thread358, label %bb.hn
 
+_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.i.thread: ; preds = %.thread253.i, %bb.hk
+  call void @llvm.experimental.noalias.scope.decl(metadata !2391)
+  %8 = invoke { i64, ptr } @_RNvMNtCskLngH8kgpZI_15ruff_python_ast9find_nodeNtB2_12CoveringNode4node(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %i.dx)
+          to label %.noexc78.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2392 ; 2 uses
+
 bb.hm:                                            ; preds = %.lr.ph917
   %i.wb = icmp ugt i64 %.val36.pre.i, 2
   br i1 %i.wb, label %bb.hp, label %.thread367
@@ -1044,11 +1049,6 @@ bb.hn:                                            ; preds = %_RINvNtCskEUeM34gmJ
 bb.ho:                                            ; preds = %bb.hn
   %i.wd = getelementptr i8, ptr %i.vw, i64 -24
   br label %bb.hr
-
-_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.thread.i: ; preds = %.thread253.i, %bb.hk
-  call void @llvm.experimental.noalias.scope.decl(metadata !2391)
-  %8 = invoke { i64, ptr } @_RNvMNtCskLngH8kgpZI_15ruff_python_ast9find_nodeNtB2_12CoveringNode4node(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %i.dx)
-          to label %.noexc78.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2392 ; 2 uses
 
 .thread367:                                       ; preds = %bb.hm, %bb.hp, %bb.hq, %.thread358
   %i.we = icmp eq i64 %.idx953, 0
@@ -1150,7 +1150,7 @@ _RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit43.t
   %i.xm = invoke { i64, ptr } @_RNvMNtCskLngH8kgpZI_15ruff_python_ast9find_nodeNtB2_12CoveringNode4node(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.cy)
           to label %bb.if unwind label %bb.ie, !noalias !2396 ; 2 uses
 
-.noexc78.i:                                       ; preds = %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.thread.i
+.noexc78.i:                                       ; preds = %_RINvNtCskEUeM34gmJU_6ty_ide10completion21token_suffix_by_kindsKj1_EB4_.exit36.thread.i.i.thread
   %i.xn = extractvalue { i64, ptr } %8, 0
   %i.xo = extractvalue { i64, ptr } %8, 1
   %i.xp = ptrtoint ptr %i.xo to i64

@@ -204,7 +204,7 @@ bb.ar:                                            ; preds = %.thread393.i.i, %.t
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %.thread393.i.i
-  %.sroa.131.27439445452.i.i = phi i64 [ %.sroa.131.27439445453.i.i, %bb.ar ], [ %.sroa.131.27439445454.i.i, %.thread393.i.i ] ; 5 uses
+  %.sroa.131.27439445452.i.i = phi i64 [ %.sroa.131.27439445453.i.i, %bb.ar ], [ %.sroa.131.27439445454.i.i, %.thread393.i.i ] ; 3 uses
   %.sroa.0.49.i.i = phi i64 [ %i.qp, %bb.ar ], [ %.sroa.0.48456.i.i, %.thread393.i.i ] ; 3 uses
   br i1 %i.nk, label %bb.at, label %bb.bc
 
@@ -242,7 +242,7 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
-  %.sroa.0.51.i.i = phi i64 [ %i.rd, %bb.ay ], [ %.sroa.0.50.ph.i.i, %bb.ax ] ; 3 uses
+  %.sroa.0.51.i.i = phi i64 [ %i.rd, %bb.ay ], [ %.sroa.0.50.ph.i.i, %bb.ax ] ; 2 uses
   br i1 %i.cs, label %bb.ba, label %.thread473.i.i
 
 bb.ba:                                            ; preds = %bb.az
@@ -260,11 +260,7 @@ _ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.i.i: ; preds = %bb.bb
   %i.rj = trunc nuw i8 %i.ri to i1
   %.not654.i.i = xor i1 %i.qs, true
   %brmerge655.i.i = or i1 %.not654.i.i, %i.rj
-  br i1 %brmerge655.i.i, label %.thread473.i.i, label %.split.i.thread.i
-
-.split.i.thread.i:                                ; preds = %_ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.i.i
-  %3 = or i64 %.sroa.0.51.i.i, 4503599627370496
-  br label %bb.bg
+  br i1 %brmerge655.i.i, label %.thread473.i.i, label %.split.i.i
 
 _ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.thread469.i.i: ; preds = %bb.ba
   br i1 %i.qs, label %.split.i.i, label %.thread473.i.i
@@ -275,16 +271,15 @@ _ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.thread469.i.i: ; preds = %
   %i.rm = trunc nuw i8 %i.rl to i1
   br i1 %i.rm, label %.split.i.i, label %bb.bc
 
-.split.i.i:                                       ; preds = %.thread473.i.i, %_ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.thread469.i.i
-  %i.rn = or i64 %.sroa.0.51.i.i, 4503599627370496 ; 2 uses
+.split.i.i:                                       ; preds = %.thread473.i.i, %_ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.thread469.i.i, %_ZNK4llvm16AArch64Subtarget14isSVEAvailableEv.exit185.i.i
+  %i.rn = or i64 %.sroa.0.51.i.i, 4503599627370496
+  br label %bb.bc
+
+bb.bc:                                            ; preds = %.split.i.i, %.thread473.i.i, %bb.as
+  %.sroa.0.52.i.i = phi i64 [ %i.rn, %.split.i.i ], [ %.sroa.0.51.i.i, %.thread473.i.i ], [ %.sroa.0.49.i.i, %bb.as ] ; 3 uses
   br i1 %i.gw, label %bb.bd, label %bb.bg
 
-bb.bc:                                            ; preds = %.thread473.i.i, %bb.as
-  %.sroa.0.52.i.i = phi i64 [ %.sroa.0.49.i.i, %bb.as ], [ %.sroa.0.51.i.i, %.thread473.i.i ] ; 2 uses
-  br i1 %i.gw, label %bb.bd, label %bb.bg
-
-bb.bd:                                            ; preds = %bb.bc, %.split.i.i
-  %.sroa.0.52640.i.i = phi i64 [ %i.rn, %.split.i.i ], [ %.sroa.0.52.i.i, %bb.bc ] ; 2 uses
+bb.bd:                                            ; preds = %bb.bc
   %i.ro = getelementptr inbounds nuw i8, ptr %1, i64 494
   %i.rp = load i8, ptr %i.ro, align 2, !tbaa !807, !range !238, !noundef !239
   %i.rq = trunc nuw i8 %i.rp to i1
@@ -300,21 +295,19 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd
   %i.ru = or i64 %.sroa.131.27439445452.i.i, 2251799813685248
   br label %bb.bg
 
-bb.bg:                                            ; preds = %bb.bf, %bb.be, %bb.bc, %.split.i.i, %.split.i.thread.i
-  %.sroa.0.52639.i.i = phi i64 [ %.sroa.0.52640.i.i, %bb.bf ], [ %.sroa.0.52640.i.i, %bb.be ], [ %.sroa.0.52.i.i, %bb.bc ], [ %i.rn, %.split.i.i ], [ %3, %.split.i.thread.i ] ; 3 uses
-  %4 = phi i1 [ true, %bb.bf ], [ true, %bb.be ], [ false, %bb.bc ], [ false, %.split.i.i ], [ false, %.split.i.thread.i ]
-  %.sroa.131.28.i.i = phi i64 [ %i.ru, %bb.bf ], [ %.sroa.131.27439445452.i.i, %bb.be ], [ %.sroa.131.27439445452.i.i, %bb.bc ], [ %.sroa.131.27439445452.i.i, %.split.i.i ], [ %.sroa.131.27439445452.i.i, %.split.i.thread.i ]
+bb.bg:                                            ; preds = %bb.bf, %bb.be, %bb.bc
+  %.sroa.131.28.i.i = phi i64 [ %i.ru, %bb.bf ], [ %.sroa.131.27439445452.i.i, %bb.be ], [ %.sroa.131.27439445452.i.i, %bb.bc ]
   br i1 %i.aj, label %bb.bh, label %_ZNK12_GLOBAL__N_126AArch64InstructionSelector30computeAvailableModuleFeaturesEPKN4llvm16AArch64SubtargetE.exit.i
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.rv = or i64 %.sroa.0.52639.i.i, 32           ; 2 uses
+  %i.rv = or i64 %.sroa.0.52.i.i, 32              ; 2 uses
   %i.rw = getelementptr inbounds nuw i8, ptr %1, i64 498
   %i.rx = load i8, ptr %i.rw, align 2, !tbaa !783, !range !238, !noundef !239
   %i.ry = trunc nuw i8 %i.rx to i1
   br i1 %i.ry, label %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  br i1 %4, label %.thread491.i.i, label %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i
+  br i1 %i.gw, label %.thread491.i.i, label %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i
 
 _ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i: ; preds = %bb.bi
   %i.rz = getelementptr inbounds nuw i8, ptr %1, i64 866
@@ -328,11 +321,11 @@ _ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i: ; preds = %bb.bi
   br i1 %i.kc, label %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i, label %_ZNK12_GLOBAL__N_126AArch64InstructionSelector30computeAvailableModuleFeaturesEPKN4llvm16AArch64SubtargetE.exit.i
 
 _ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i: ; preds = %.thread491.i.i, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i, %bb.bh
-  %i.sd = or i64 %.sroa.0.52639.i.i, 131104
+  %i.sd = or i64 %.sroa.0.52.i.i, 131104
   br label %_ZNK12_GLOBAL__N_126AArch64InstructionSelector30computeAvailableModuleFeaturesEPKN4llvm16AArch64SubtargetE.exit.i
 
 _ZNK12_GLOBAL__N_126AArch64InstructionSelector30computeAvailableModuleFeaturesEPKN4llvm16AArch64SubtargetE.exit.i: ; preds = %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i, %.thread491.i.i, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i, %bb.bg
-  %.sroa.0.54.i.i = phi i64 [ %i.sd, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i ], [ %i.rv, %.thread491.i.i ], [ %.sroa.0.52639.i.i, %bb.bg ], [ %i.rv, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i ]
+  %.sroa.0.54.i.i = phi i64 [ %i.sd, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.thread486.i.i ], [ %i.rv, %.thread491.i.i ], [ %.sroa.0.52.i.i, %bb.bg ], [ %i.rv, %_ZNK4llvm16AArch64Subtarget15isNeonAvailableEv.exit186.i.i ]
   %i.se = getelementptr inbounds nuw i8, ptr %1, i64 477
   %i.sf = load i8, ptr %i.se, align 1, !tbaa !242, !range !238, !noundef !239
   %i.sg = zext nneg i8 %i.sf to i64

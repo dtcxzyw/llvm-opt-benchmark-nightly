@@ -205,12 +205,12 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %bb.al, %_ZN7CaDiCaL13gate_containsEPNS_4GateEi.exit214.thread
   %i.gc = icmp slt i8 %i.v, 0
-  %or.cond508 = and i1 %i.fu, %i.gc
+  %or.cond508 = and i1 %i.gc, %i.fu
   br i1 %or.cond508, label %.split, label %.critedge
 
 bb.ao:                                            ; preds = %bb.am
   %.old = icmp slt i8 %i.v, 0
-  br i1 %.old, label %.split, label %.critedge
+  br i1 %.old, label %.split, label %.critedge.thread
 
 .split:                                           ; preds = %bb.an, %bb.ao
   %i.gd = getelementptr inbounds nuw i8, ptr %1, i64 48
@@ -426,11 +426,11 @@ bb.bg:                                            ; preds = %bb.bf
   tail call void @_ZNSt6vectorIlSaIlEE9push_backERKl(ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(8) %i.jd)
   br label %_ZN7CaDiCaL7Closure16push_id_on_chainERSt6vectorIlSaIlEEPNS_6ClauseE.exit
 
-.critedge:                                        ; preds = %.split, %bb.ao, %bb.an
+.critedge:                                        ; preds = %.split, %bb.an
   %or.cond3 = or i1 %i.bk, %i.fu
   br i1 %or.cond3, label %.critedge.thread, label %bb.cp
 
-.critedge.thread:                                 ; preds = %bb.ap, %.critedge
+.critedge.thread:                                 ; preds = %bb.ao, %bb.ap, %.critedge
   %i.je = select i1 %i.bk, ptr %1, ptr %2         ; 4 uses
   %i.jf = select i1 %i.bk, ptr %2, ptr %1         ; 7 uses
   %i.jg = select i1 %i.bk, ptr %4, ptr %3         ; 4 uses

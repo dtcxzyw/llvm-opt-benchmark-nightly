@@ -205,10 +205,8 @@ bb.i:                                             ; preds = %_ZNK15ref_vector_co
   br i1 %.not, label %._crit_edge, label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph250, %bb.i
-  %6 = phi ptr [ null, %.lr.ph250 ], [ %17, %bb.i ] ; 7 uses
-  %7 = phi ptr [ null, %.lr.ph250 ], [ %16, %bb.i ] ; 6 uses
   %i.ah = phi ptr [ %i.m, %.lr.ph250 ], [ %i.fl, %bb.i ] ; 10 uses
-  %i.ai = phi ptr [ null, %.lr.ph250 ], [ %i.fk, %bb.i ] ; 6 uses
+  %i.ai = phi ptr [ null, %.lr.ph250 ], [ %i.fk, %bb.i ] ; 7 uses
   %i.aj = phi ptr [ null, %.lr.ph250 ], [ %i.fj, %bb.i ] ; 9 uses
   %.098249 = phi ptr [ %i.n, %.lr.ph250 ], [ %i.ag, %bb.i ] ; 2 uses
   %i.ak = load ptr, ptr %.098249, align 8, !tbaa !28 ; 6 uses
@@ -381,8 +379,6 @@ thread-pre-split.i.i.preheader:                   ; preds = %_ZNK6vectorIjLb0EjE
   br label %thread-pre-split.i.i
 
 thread-pre-split.i.i:                             ; preds = %thread-pre-split.i.i.backedge, %thread-pre-split.i.i.preheader
-  %8 = phi ptr [ %6, %thread-pre-split.i.i.preheader ], [ %.be427, %thread-pre-split.i.i.backedge ] ; 2 uses
-  %9 = phi ptr [ %7, %thread-pre-split.i.i.preheader ], [ %.be427, %thread-pre-split.i.i.backedge ] ; 2 uses
   %i.db = phi ptr [ %i.ai, %thread-pre-split.i.i.preheader ], [ %.be427, %thread-pre-split.i.i.backedge ] ; 4 uses
   %i.dc = phi ptr [ %.ph, %thread-pre-split.i.i.preheader ], [ %.be427, %thread-pre-split.i.i.backedge ] ; 6 uses
   %i.dd = icmp eq ptr %i.dc, null
@@ -411,7 +407,7 @@ bb.p:                                             ; preds = %_ZNK6vectorIjLb0EjE
   br label %thread-pre-split.i.i.backedge
 
 thread-pre-split.i.i.backedge:                    ; preds = %.noexc190, %.noexc191
-  %.be427 = phi ptr [ %i.ej, %.noexc191 ], [ %i.dj, %.noexc190 ] ; 4 uses
+  %.be427 = phi ptr [ %i.ej, %.noexc191 ], [ %i.dj, %.noexc190 ] ; 2 uses
   br label %thread-pre-split.i.i, !llvm.loop !10
 
 bb.q:                                             ; preds = %_ZNK6vectorIjLb0EjE8capacityEv.exit.thread.i.i
@@ -513,8 +509,6 @@ bb.w:                                             ; preds = %_ZNK6vectorIjLb0EjE
 bb.x:                                             ; preds = %.lr.ph.preheader.i.i, %bb.w, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137
   %.us-phi234356 = phi i32 [ %.us-phi234354.ph, %.lr.ph.preheader.i.i ], [ %.us-phi234354.ph, %bb.w ], [ %.us-phi234357, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ] ; 2 uses
   %.us-phi352 = phi i32 [ %.us-phi350.ph, %.lr.ph.preheader.i.i ], [ %.us-phi350.ph, %bb.w ], [ %.us-phi353, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ]
-  %10 = phi ptr [ %8, %.lr.ph.preheader.i.i ], [ %8, %bb.w ], [ %6, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ]
-  %11 = phi ptr [ %9, %.lr.ph.preheader.i.i ], [ %9, %bb.w ], [ %7, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ]
   %i.eq = phi ptr [ %i.db, %.lr.ph.preheader.i.i ], [ %i.db, %bb.w ], [ %i.ai, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ]
   %i.er = phi ptr [ %i.dc, %.lr.ph.preheader.i.i ], [ %i.dc, %bb.w ], [ %i.aj, %_ZNK6vectorIjLb0EjE4sizeEv.exit.i137 ] ; 2 uses
   %i.es = and i32 %.us-phi234356, 31
@@ -534,8 +528,6 @@ _ZNK8seq_util3str7is_unitEPK4expr.exit136.thread: ; preds = %_ZNK8uint_set8conta
   br i1 %.not109, label %.loopexit219, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i
 
 .loopexit219:                                     ; preds = %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us, %bb.x
-  %12 = phi ptr [ %10, %bb.x ], [ %6, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241 ], [ %6, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us ], [ %6, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread ] ; 2 uses
-  %13 = phi ptr [ %11, %bb.x ], [ %7, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241 ], [ %7, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us ], [ %7, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread ] ; 2 uses
   %i.fa = phi ptr [ %.pre291, %bb.x ], [ %i.ah, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241 ], [ %i.ah, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us ], [ %i.ah, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread ] ; 2 uses
   %i.fb = phi ptr [ %i.eq, %bb.x ], [ %i.ai, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241 ], [ %i.ai, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us ], [ %i.ai, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread ] ; 2 uses
   %i.fc = phi ptr [ %i.er, %bb.x ], [ null, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us241 ], [ %i.aj, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread.us ], [ %i.aj, %_ZNK8seq_util3str7is_unitEPK4expr.exit136.thread ] ; 2 uses
@@ -548,8 +540,6 @@ _ZNK8seq_util3str7is_unitEPK4expr.exit136.thread: ; preds = %_ZNK8uint_set8conta
   %i.fe = phi ptr [ %i.fc, %.loopexit219 ], [ %i.aj, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit134 ]
   %i.ff = phi ptr [ %i.fb, %.loopexit219 ], [ %i.ai, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit134 ]
   %i.fg = phi ptr [ %i.fa, %.loopexit219 ], [ %i.ah, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit134 ] ; 2 uses
-  %14 = phi ptr [ %13, %.loopexit219 ], [ %7, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit134 ]
-  %15 = phi ptr [ %12, %.loopexit219 ], [ %6, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit134 ]
   %i.fh = getelementptr inbounds i8, ptr %i.fg, i64 -4
   %i.fi = load i32, ptr %i.fh, align 4, !tbaa !89
   br label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139
@@ -557,17 +547,14 @@ _ZNK8seq_util3str7is_unitEPK4expr.exit136.thread: ; preds = %_ZNK8uint_set8conta
 _ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139: ; preds = %.loopexit219, %.loopexit219.thread360
   %.075226359 = phi i32 [ %.075226362, %.loopexit219.thread360 ], [ %.075226, %.loopexit219 ]
   %i.fj = phi ptr [ %i.fe, %.loopexit219.thread360 ], [ %i.fc, %.loopexit219 ]
-  %i.fk = phi ptr [ %i.ff, %.loopexit219.thread360 ], [ %i.fb, %.loopexit219 ]
+  %i.fk = phi ptr [ %i.ff, %.loopexit219.thread360 ], [ %i.fb, %.loopexit219 ] ; 3 uses
   %i.fl = phi ptr [ %i.fg, %.loopexit219.thread360 ], [ null, %.loopexit219 ] ; 2 uses
-  %16 = phi ptr [ %14, %.loopexit219.thread360 ], [ %13, %.loopexit219 ] ; 2 uses
-  %17 = phi ptr [ %15, %.loopexit219.thread360 ], [ %12, %.loopexit219 ] ; 3 uses
   %.0.i.i138 = phi i32 [ %i.fi, %.loopexit219.thread360 ], [ 0, %.loopexit219 ]
   %.not115 = icmp eq i32 %.075226359, %.0.i.i138
   br i1 %.not115, label %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit187, label %bb.i
 
 ._crit_edge:                                      ; preds = %bb.i, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit132.thread, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit
-  %18 = phi ptr [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit132.thread ], [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit ], [ %17, %bb.i ] ; 8 uses
-  %i.fm = phi ptr [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit132.thread ], [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit ], [ %16, %bb.i ] ; 3 uses
+  %i.fm = phi ptr [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit132.thread ], [ null, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit ], [ %i.fk, %bb.i ] ; 11 uses
   %i.fn = phi ptr [ %i.m, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit132.thread ], [ %i.m, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit ], [ %i.fl, %bb.i ] ; 5 uses
   %i.fo = icmp eq ptr %i.fn, null
   br i1 %i.fo, label %._crit_edge256, label %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE3endEv.exit141
@@ -970,7 +957,7 @@ _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_re
   br label %.body
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit187: ; preds = %bb.m, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE6shrinkEj.exit, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i185, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i182, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146.thread, %.split262.us, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit150
-  %i.ll = phi ptr [ %18, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit150 ], [ %18, %.split262.us ], [ %18, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146 ], [ %18, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i185 ], [ %18, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE6shrinkEj.exit ], [ %18, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146.thread ], [ %18, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ], [ %18, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i182 ], [ %6, %bb.m ], [ %17, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139 ] ; 2 uses
+  %i.ll = phi ptr [ %i.fm, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit150 ], [ %i.fm, %.split262.us ], [ %i.fm, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146 ], [ %i.fm, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i185 ], [ %i.fm, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE6shrinkEj.exit ], [ %i.fm, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146.thread ], [ %i.fm, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ], [ %i.fm, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i182 ], [ %i.ai, %bb.m ], [ %i.fk, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139 ] ; 2 uses
   %.7106 = phi i1 [ true, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit150 ], [ false, %.split262.us ], [ true, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146 ], [ true, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i185 ], [ true, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE6shrinkEj.exit ], [ true, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit146.thread ], [ true, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5resetEv.exit ], [ true, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i182 ], [ true, %_ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.exit139 ], [ true, %bb.m ]
   %.not.i.i188 = icmp eq ptr %i.ll, null
   br i1 %.not.i.i188, label %_ZN6vectorIjLb0EjED2Ev.exit, label %bb.ay

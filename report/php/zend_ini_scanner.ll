@@ -202,7 +202,7 @@ zend_ini_copy_typed_value.exit2284:               ; preds = %bb.ow, %bb.ov, %bb.
   %i.aje = getelementptr inbounds nuw i8, ptr %.sink3743, i64 16
   store i64 %.sink3735, ptr %i.aje, align 8, !tbaa !53
   %i.ajf = getelementptr inbounds nuw i8, ptr %.sink3743, i64 24 ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.ajf, ptr align 1 %.promoted2755, i64 range(i64 -2147483648, 4294967296) %.sink3735, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.ajf, ptr nonnull align 1 %.promoted2755, i64 range(i64 -2147483648, 4294967296) %.sink3735, i1 false)
   %i.ajg = getelementptr inbounds nuw i8, ptr %i.ajf, i64 %.sink3735
   store i8 0, ptr %i.ajg, align 1, !tbaa !19
   store ptr %.sink3743, ptr %0, align 8, !tbaa !19

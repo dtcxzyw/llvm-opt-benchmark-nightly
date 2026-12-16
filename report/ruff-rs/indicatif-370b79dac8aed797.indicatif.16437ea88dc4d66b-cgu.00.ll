@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %_RNvXs2K_NtNtCs4NRV
 
 bb.e:                                             ; preds = %bb.c, %bb.b
   %.sroa.2.3.ph.i.i.i.i.i = phi ptr [ %.sroa.2.1.i.i.i.i.i, %bb.c ], [ %i.g, %bb.b ] ; 2 uses
-  %spec.select.i.ph.i.i.i.i.i = phi i32 [ %i.z, %bb.c ], [ %i.p, %bb.b ] ; 82 uses
+  %spec.select.i.ph.i.i.i.i.i = phi i32 [ %i.z, %bb.c ], [ %i.p, %bb.b ] ; 76 uses
   %.not.i.i.i.i.i.i.i = icmp sgt i16 %.sroa.6.023.i.i.i.i.i, -1
   br i1 %.not.i.i.i.i.i.i.i, label %bb.p, label %bb.f
 
@@ -281,8 +281,7 @@ bb.q:                                             ; preds = %bb.o
   br i1 %cond25.i.i.i.i.i.i.i, label %bb.ak, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i
 
 .thread121.i.i.i.i.i.i.i:                         ; preds = %bb.dj, %bb.dn, %bb.di, %bb.dh, %bb.dg, %bb.df, %bb.de, %.thread137.i.i.i.i.i.i.i, %bb.dc, %bb.co, %bb.bs, %bb.bs, %bb.bs, %bb.bs, %bb.bp, %bb.bo, %bb.bn, %bb.bm, %bb.al, %bb.o
-  %spec.select.i19.i.i.i.i.i = phi i32 [ %spec.select.i.ph.i.i.i.i.i, %bb.dn ], [ %spec.select.i.ph.i.i.i.i.i, %bb.dj ], [ %spec.select.i.ph.i.i.i.i.i, %bb.di ], [ 127988, %bb.dh ], [ %spec.select.i.ph.i.i.i.i.i, %bb.dg ], [ %spec.select.i.ph.i.i.i.i.i, %bb.df ], [ %spec.select.i.ph.i.i.i.i.i, %bb.de ], [ %spec.select.i.ph.i.i.i.i.i, %.thread137.i.i.i.i.i.i.i ], [ %spec.select.i.ph.i.i.i.i.i, %bb.dc ], [ %spec.select.i.ph.i.i.i.i.i, %bb.co ], [ 11647, %bb.bs ], [ 11647, %bb.bs ], [ 11647, %bb.bs ], [ %spec.select.i.ph.i.i.i.i.i, %bb.bp ], [ %spec.select.i.ph.i.i.i.i.i, %bb.bo ], [ %spec.select.i.ph.i.i.i.i.i, %bb.bn ], [ %spec.select.i.ph.i.i.i.i.i, %bb.bm ], [ %spec.select.i.ph.i.i.i.i.i, %bb.al ], [ %spec.select.i.ph.i.i.i.i.i, %bb.o ], [ 11647, %bb.bs ] ; 9 uses
-  %i.be = zext nneg i32 %spec.select.i19.i.i.i.i.i to i64 ; 3 uses
+  %i.be = zext nneg i32 %spec.select.i.ph.i.i.i.i.i to i64 ; 3 uses
   %i.bf = lshr i64 %i.be, 13
   %i.bg = getelementptr inbounds nuw i8, ptr @_RNvNtCsly1OcjGFjsJ_13unicode_width6tables10WIDTH_ROOT, i64 %i.bf
   %i.bh = load i8, ptr %i.bg, align 1, !noalias !219, !noundef !4 ; 2 uses
@@ -314,7 +313,7 @@ bb.u:                                             ; preds = %bb.s
   %i.bt = getelementptr inbounds nuw [32 x i8], ptr @_RNvNtCsly1OcjGFjsJ_13unicode_width6tables12WIDTH_LEAVES, i64 %i.bp
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 %i.bs
   %i.bv = load i8, ptr %i.bu, align 1, !noalias !219, !noundef !4
-  %.tr.i.i = trunc i32 %spec.select.i19.i.i.i.i.i to i8
+  %.tr.i.i = trunc i32 %spec.select.i.ph.i.i.i.i.i to i8
   %i.bw = shl i8 %.tr.i.i, 1
   %i.bx = and i8 %i.bw, 6
   %i.by = lshr i8 %i.bv, %i.bx
@@ -323,7 +322,7 @@ bb.u:                                             ; preds = %bb.s
   br i1 %.not.i.i, label %bb.v, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i
 
 bb.v:                                             ; preds = %bb.u
-  switch i32 %spec.select.i19.i.i.i.i.i, label %bb.w [
+  switch i32 %spec.select.i.ph.i.i.i.i.i, label %bb.w [
     i32 93544, label %bb.ae
     i32 1500, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i
     i32 6104, label %bb.x
@@ -336,7 +335,7 @@ bb.v:                                             ; preds = %bb.u
   ]
 
 bb.w:                                             ; preds = %bb.v
-  %i.ca = add nsw i32 %spec.select.i19.i.i.i.i.i, -1570
+  %i.ca = add nsw i32 %spec.select.i.ph.i.i.i.i.i, -1570
   %or.cond.i.i = icmp ult i32 %i.ca, 609
   br i1 %or.cond.i.i, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i, label %bb.af
 
@@ -365,27 +364,27 @@ bb.ae:                                            ; preds = %bb.v
   br label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i
 
 bb.af:                                            ; preds = %bb.w
-  %i.cb = add nsw i32 %spec.select.i19.i.i.i.i.i, -6016
+  %i.cb = add nsw i32 %spec.select.i.ph.i.i.i.i.i, -6016
   %or.cond1.i.i = icmp ult i32 %i.cb, 48
   br i1 %or.cond1.i.i, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %i.cc = add nsw i32 %spec.select.i19.i.i.i.i.i, -11569
+  %i.cc = add nsw i32 %spec.select.i.ph.i.i.i.i.i, -11569
   %or.cond2.i.i = icmp ult i32 %i.cc, 63
   br i1 %or.cond2.i.i, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
-  %i.cd = and i32 %spec.select.i19.i.i.i.i.i, 2097150
+  %i.cd = and i32 %spec.select.i.ph.i.i.i.i.i, 2097150
   %or.cond3.i.i = icmp eq i32 %i.cd, 42236
   br i1 %or.cond3.i.i, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.ce = add nsw i32 %spec.select.i19.i.i.i.i.i, -127462
+  %i.ce = add nsw i32 %spec.select.i.ph.i.i.i.i.i, -127462
   %or.cond4.i.i = icmp ult i32 %i.ce, 26
   br i1 %or.cond4.i.i, label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.cf = add nsw i32 %spec.select.i19.i.i.i.i.i, -127995
+  %i.cf = add nsw i32 %spec.select.i.ph.i.i.i.i.i, -127995
   %or.cond5.i.i = icmp ult i32 %i.cf, 5
   %..i.i = select i1 %or.cond5.i.i, i16 2, i16 5
   br label %_RNCNvNtCsly1OcjGFjsJ_13unicode_width6tables9str_width0Cs1UvybGPDVxf_9indicatif.exit.i.i.i.i.i
