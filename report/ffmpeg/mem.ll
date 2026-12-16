@@ -204,38 +204,29 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph43.i:                                       ; preds = %.lr.ph43.i.prol.loopexit, %.lr.ph43.i
   %.342.i = phi i32 [ %i.cg, %.lr.ph43.i ], [ %.342.i.unr, %.lr.ph43.i.prol.loopexit ]
-  %.33441.i = phi ptr [ %i.ch, %.lr.ph43.i ], [ %.33441.i.unr, %.lr.ph43.i.prol.loopexit ] ; 17 uses
+  %.33441.i = phi ptr [ %i.ch, %.lr.ph43.i ], [ %.33441.i.unr, %.lr.ph43.i.prol.loopexit ] ; 12 uses
   %i.bt = getelementptr inbounds i8, ptr %.33441.i, i64 -3
-  %i.bu = load i8, ptr %i.bt, align 1, !tbaa !13
+  %i.bu = load i8, ptr %i.bt, align 1, !tbaa !13  ; 3 uses
   store i8 %i.bu, ptr %.33441.i, align 1, !tbaa !13
   %i.bv = getelementptr inbounds nuw i8, ptr %.33441.i, i64 1
   %i.bw = getelementptr inbounds i8, ptr %.33441.i, i64 -2
-  %i.bx = load i8, ptr %i.bw, align 1, !tbaa !13
+  %i.bx = load i8, ptr %i.bw, align 1, !tbaa !13  ; 3 uses
   store i8 %i.bx, ptr %i.bv, align 1, !tbaa !13
   %i.by = getelementptr inbounds nuw i8, ptr %.33441.i, i64 2
   %i.bz = getelementptr inbounds i8, ptr %.33441.i, i64 -1
-  %i.ca = load i8, ptr %i.bz, align 1, !tbaa !13
+  %i.ca = load i8, ptr %i.bz, align 1, !tbaa !13  ; 2 uses
   store i8 %i.ca, ptr %i.by, align 1, !tbaa !13
   %i.cb = getelementptr inbounds nuw i8, ptr %.33441.i, i64 3
-  %3 = load i8, ptr %.33441.i, align 1, !tbaa !13
-  store i8 %3, ptr %i.cb, align 1, !tbaa !13
-  %4 = getelementptr inbounds nuw i8, ptr %.33441.i, i64 4
-  %i.cc = getelementptr inbounds nuw i8, ptr %.33441.i, i64 1
-  %5 = load i8, ptr %i.cc, align 1, !tbaa !13
-  store i8 %5, ptr %4, align 1, !tbaa !13
-  %6 = getelementptr inbounds nuw i8, ptr %.33441.i, i64 5
-  %i.cd = getelementptr inbounds nuw i8, ptr %.33441.i, i64 2
-  %7 = load i8, ptr %i.cd, align 1, !tbaa !13
-  store i8 %7, ptr %6, align 1, !tbaa !13
-  %8 = getelementptr inbounds nuw i8, ptr %.33441.i, i64 6
-  %i.ce = getelementptr inbounds nuw i8, ptr %.33441.i, i64 3
-  %9 = load i8, ptr %i.ce, align 1, !tbaa !13
-  store i8 %9, ptr %8, align 1, !tbaa !13
+  store i8 %i.bu, ptr %i.cb, align 1, !tbaa !13
+  %i.cc = getelementptr inbounds nuw i8, ptr %.33441.i, i64 4
+  store i8 %i.bx, ptr %i.cc, align 1, !tbaa !13
+  %i.cd = getelementptr inbounds nuw i8, ptr %.33441.i, i64 5
+  store i8 %i.ca, ptr %i.cd, align 1, !tbaa !13
+  %i.ce = getelementptr inbounds nuw i8, ptr %.33441.i, i64 6
+  store i8 %i.bu, ptr %i.ce, align 1, !tbaa !13
   %i.cf = getelementptr inbounds nuw i8, ptr %.33441.i, i64 7
   %i.cg = add nsw i32 %.342.i, -8                 ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %.33441.i, i64 4
-  %11 = load i8, ptr %10, align 1, !tbaa !13
-  store i8 %11, ptr %i.cf, align 1, !tbaa !13
+  store i8 %i.bx, ptr %i.cf, align 1, !tbaa !13
   %i.ch = getelementptr inbounds nuw i8, ptr %.33441.i, i64 8
   %.not.i66.7 = icmp eq i32 %i.cg, 0
   br i1 %.not.i66.7, label %fill16.exit, label %.lr.ph43.i, !llvm.loop !21

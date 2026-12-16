@@ -204,7 +204,7 @@ _ZN2cv10AutoBufferIiLm264EEC2Em.exit106:          ; preds = %.noexc103
 
 ._crit_edge:                                      ; preds = %_ZN2cv10AutoBufferIiLm264EEC2Em.exit106.thread201, %.lr.ph
   %i.bj = phi ptr [ %i.bf, %.lr.ph ], [ %i.ao, %_ZN2cv10AutoBufferIiLm264EEC2Em.exit106.thread201 ] ; 2 uses
-  %i.bk = phi ptr [ %i.bg, %.lr.ph ], [ %i.ao, %_ZN2cv10AutoBufferIiLm264EEC2Em.exit106.thread201 ] ; 8 uses
+  %i.bk = phi ptr [ %i.bg, %.lr.ph ], [ %i.ao, %_ZN2cv10AutoBufferIiLm264EEC2Em.exit106.thread201 ] ; 9 uses
   %i.bl = phi ptr [ %i.ar, %.lr.ph ], [ null, %_ZN2cv10AutoBufferIiLm264EEC2Em.exit106.thread201 ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #31
   %i.bm = sext i32 %3 to i64                      ; 2 uses
@@ -475,24 +475,20 @@ _ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155: ; preds = %_ZNK7cvflann10Hamm
   %i.fw = phi i32 [ %.promoted213, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.preheader.new ], [ %i.fz, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1 ] ; 2 uses
   %indvars.iv165 = phi i64 [ 0, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.preheader.new ], [ %indvars.iv.next166.1, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1 ] ; 3 uses
   %niter231 = phi i64 [ 0, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.preheader.new ], [ %niter231.next.1, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1 ]
-  %i.fx = getelementptr inbounds nuw [4 x i8], ptr %i.bt, i64 %indvars.iv165 ; 2 uses
+  %i.fx = getelementptr inbounds nuw [4 x i8], ptr %i.bt, i64 %indvars.iv165
   store i32 0, ptr %i.fx, align 4, !tbaa !138
   %i.fy = icmp slt i32 %i.fw, 0
   br i1 %i.fy, label %bb.y, label %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1
 
 bb.y:                                             ; preds = %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155
   store i32 0, ptr %i.bl, align 4, !tbaa !138
-  %.pre183 = load i32, ptr %i.fx, align 4, !tbaa !138
-  %10 = sext i32 %.pre183 to i64
   br label %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1
 
 _ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155.1: ; preds = %bb.y, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155
   %i.fz = phi i32 [ 0, %bb.y ], [ %i.fw, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155 ] ; 2 uses
-  %11 = phi i64 [ %10, %bb.y ], [ 0, %_ZNK7cvflann10HammingLUTclIPhEEiPKhT_m.exit.us155 ]
-  %12 = getelementptr inbounds [4 x i8], ptr %i.bk, i64 %11 ; 2 uses
-  %i.ga = load i32, ptr %12, align 4, !tbaa !138
+  %i.ga = load i32, ptr %i.bk, align 4, !tbaa !138
   %i.gb = add nsw i32 %i.ga, 1
-  store i32 %i.gb, ptr %12, align 4, !tbaa !138
+  store i32 %i.gb, ptr %i.bk, align 4, !tbaa !138
   %i.gc = getelementptr inbounds nuw [4 x i8], ptr %i.bt, i64 %indvars.iv165
   %i.gd = getelementptr inbounds nuw i8, ptr %i.gc, i64 4
   store i32 0, ptr %i.gd, align 4, !tbaa !138

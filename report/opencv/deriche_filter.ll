@@ -205,16 +205,15 @@ bb.j:                                             ; preds = %._crit_edge133.i, %
   %i.ek = fsub double %i.ef, %i.ej
   %i.el = getelementptr i8, ptr %i.eg, i64 -16
   %i.em = load double, ptr %i.el, align 8, !tbaa !89
-  %i.en = call double @llvm.fmuladd.f64(double %i.cm, double %i.em, double %i.ek)
+  %i.en = call double @llvm.fmuladd.f64(double %i.cm, double %i.em, double %i.ek) ; 2 uses
   store double %i.en, ptr %i.eg, align 8, !tbaa !89
   %.0115.i.lver.orig.1 = getelementptr inbounds i8, ptr %.0115.i.lver.orig, i64 %i.ch
   %i.eo = getelementptr inbounds i8, ptr %.0115.i.lver.orig.1, i64 %i.cj
   %i.ep = load i8, ptr %i.eo, align 1, !tbaa !33
   %i.eq = uitofp i8 %i.ep to double
-  %i.er = getelementptr [8 x i8], ptr %i.ay, i64 %indvars.iv.i.lver.orig ; 2 uses
+  %i.er = getelementptr [8 x i8], ptr %i.ay, i64 %indvars.iv.i.lver.orig
   %i.es = getelementptr i8, ptr %i.er, i64 8
-  %12 = load double, ptr %i.er, align 8, !tbaa !89
-  %i.et = fmul double %i.bx, %12
+  %i.et = fmul double %i.bx, %i.en
   %i.eu = fsub double %i.eq, %i.et
   %i.ev = call double @llvm.fmuladd.f64(double %i.cm, double %i.ei, double %i.eu)
   store double %i.ev, ptr %i.es, align 8, !tbaa !89
@@ -351,16 +350,14 @@ bb.j:                                             ; preds = %._crit_edge133.i, %
   %i.hi = fsub double %i.hd, %i.hh
   %i.hj = getelementptr inbounds nuw i8, ptr %i.he, i64 16
   %i.hk = load double, ptr %i.hj, align 8, !tbaa !89
-  %i.hl = call double @llvm.fmuladd.f64(double %i.cm, double %i.hk, double %i.hi)
+  %i.hl = call double @llvm.fmuladd.f64(double %i.cm, double %i.hk, double %i.hi) ; 2 uses
   store double %i.hl, ptr %i.he, align 8, !tbaa !89
   %indvars.iv.next140.i.lver.orig = add nsw i64 %indvars.iv139.i.lver.orig, -1 ; 2 uses
   %.pn122.i.lver.orig.1 = getelementptr inbounds i8, ptr %.pn122.i.lver.orig, i64 %i.cr ; 2 uses
   %i.hm = load i8, ptr %.pn122.i.lver.orig.1, align 1, !tbaa !33
   %i.hn = uitofp i8 %i.hm to double
-  %i.ho = getelementptr inbounds nuw [8 x i8], ptr %i.ba, i64 %indvars.iv.next140.i.lver.orig ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.ho, i64 8
-  %14 = load double, ptr %13, align 8, !tbaa !89
-  %i.hp = fmul double %i.bx, %14
+  %i.ho = getelementptr inbounds nuw [8 x i8], ptr %i.ba, i64 %indvars.iv.next140.i.lver.orig
+  %i.hp = fmul double %i.bx, %i.hl
   %i.hq = fsub double %i.hn, %i.hp
   %i.hr = call double @llvm.fmuladd.f64(double %i.cm, double %i.hg, double %i.hq)
   store double %i.hr, ptr %i.ho, align 8, !tbaa !89
@@ -654,16 +651,15 @@ bb.n:                                             ; preds = %._crit_edge133.i19,
   %i.no = fsub double %i.nj, %i.nn
   %i.np = getelementptr i8, ptr %i.nk, i64 -16
   %i.nq = load double, ptr %i.np, align 8, !tbaa !89
-  %i.nr = call double @llvm.fmuladd.f64(double %i.lq, double %i.nq, double %i.no)
+  %i.nr = call double @llvm.fmuladd.f64(double %i.lq, double %i.nq, double %i.no) ; 2 uses
   store double %i.nr, ptr %i.nk, align 8, !tbaa !89
   %.0115.i31.lver.orig.1 = getelementptr inbounds i8, ptr %.0115.i31.lver.orig, i64 %i.ll
   %i.ns = getelementptr inbounds i8, ptr %.0115.i31.lver.orig.1, i64 %i.ln
   %i.nt = load i8, ptr %i.ns, align 1, !tbaa !33
   %i.nu = sitofp i8 %i.nt to double
-  %i.nv = getelementptr [8 x i8], ptr %i.kc, i64 %indvars.iv.i29.lver.orig ; 2 uses
+  %i.nv = getelementptr [8 x i8], ptr %i.kc, i64 %indvars.iv.i29.lver.orig
   %i.nw = getelementptr i8, ptr %i.nv, i64 8
-  %15 = load double, ptr %i.nv, align 8, !tbaa !89
-  %i.nx = fmul double %i.lb, %15
+  %i.nx = fmul double %i.lb, %i.nr
   %i.ny = fsub double %i.nu, %i.nx
   %i.nz = call double @llvm.fmuladd.f64(double %i.lq, double %i.nm, double %i.ny)
   store double %i.nz, ptr %i.nw, align 8, !tbaa !89
@@ -800,16 +796,14 @@ bb.n:                                             ; preds = %._crit_edge133.i19,
   %i.qm = fsub double %i.qh, %i.ql
   %i.qn = getelementptr inbounds nuw i8, ptr %i.qi, i64 16
   %i.qo = load double, ptr %i.qn, align 8, !tbaa !89
-  %i.qp = call double @llvm.fmuladd.f64(double %i.lq, double %i.qo, double %i.qm)
+  %i.qp = call double @llvm.fmuladd.f64(double %i.lq, double %i.qo, double %i.qm) ; 2 uses
   store double %i.qp, ptr %i.qi, align 8, !tbaa !89
   %indvars.iv.next140.i40.lver.orig = add nsw i64 %indvars.iv139.i37.lver.orig, -1 ; 2 uses
   %.pn122.i39.lver.orig.1 = getelementptr inbounds i8, ptr %.pn122.i39.lver.orig, i64 %i.lv ; 2 uses
   %i.qq = load i8, ptr %.pn122.i39.lver.orig.1, align 1, !tbaa !33
   %i.qr = sitofp i8 %i.qq to double
-  %i.qs = getelementptr inbounds nuw [8 x i8], ptr %i.ke, i64 %indvars.iv.next140.i40.lver.orig ; 2 uses
-  %16 = getelementptr inbounds nuw i8, ptr %i.qs, i64 8
-  %17 = load double, ptr %16, align 8, !tbaa !89
-  %i.qt = fmul double %i.lb, %17
+  %i.qs = getelementptr inbounds nuw [8 x i8], ptr %i.ke, i64 %indvars.iv.next140.i40.lver.orig
+  %i.qt = fmul double %i.lb, %i.qp
   %i.qu = fsub double %i.qr, %i.qt
   %i.qv = call double @llvm.fmuladd.f64(double %i.lq, double %i.qk, double %i.qu)
   store double %i.qv, ptr %i.qs, align 8, !tbaa !89

@@ -205,7 +205,7 @@ bb.gc:                                            ; preds = %bb.gb, %.loopexit25
 
 iter.check:                                       ; preds = %bb.gc
   %i.ars = mul i32 %.019972758, %i.arc
-  %i.art = add i32 %i.arg, %i.ars                 ; 6 uses
+  %i.art = add i32 %i.arg, %i.ars                 ; 9 uses
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %iter.check
@@ -422,28 +422,32 @@ vec.epilog.iter.check:                            ; preds = %middle.block
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
-  %17 = insertelement <4 x i32> poison, i32 %i.art, i64 0
-  %18 = shufflevector <4 x i32> %17, <4 x i32> poison, <4 x i32> zeroinitializer
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %pred.store.continue3361, %vec.epilog.ph
   %index3353 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next3362, %pred.store.continue3361 ] ; 2 uses
-  %i.auu = trunc i64 %index3353 to i32
-  %i.auv = insertelement <4 x i32> poison, i32 %i.auu, i64 0
-  %19 = shufflevector <4 x i32> %i.auv, <4 x i32> poison, <4 x i32> zeroinitializer
-  %20 = or disjoint <4 x i32> %19, <i32 0, i32 1, i32 2, i32 3>
-  %21 = add <4 x i32> %18, %20                    ; 7 uses
-  %i.auw = icmp ult <4 x i32> %21, splat (i32 273)
-  %i.aux = icmp uge <4 x i32> %21, %broadcast.splat3350
+  %i.auu = trunc i64 %index3353 to i32            ; 4 uses
+  %17 = or disjoint i32 %i.auu, 1
+  %18 = or disjoint i32 %i.auu, 2
+  %19 = or disjoint i32 %i.auu, 3
+  %20 = add i32 %i.art, %i.auu                    ; 2 uses
+  %21 = add i32 %i.art, %17                       ; 2 uses
+  %22 = add i32 %i.art, %18                       ; 2 uses
+  %23 = add i32 %i.art, %19                       ; 2 uses
+  %i.auv = insertelement <4 x i32> poison, i32 %20, i64 0
+  %24 = insertelement <4 x i32> %i.auv, i32 %21, i64 1
+  %25 = insertelement <4 x i32> %24, i32 %22, i64 2
+  %26 = insertelement <4 x i32> %25, i32 %23, i64 3 ; 3 uses
+  %i.auw = icmp ult <4 x i32> %26, splat (i32 273)
+  %i.aux = icmp uge <4 x i32> %26, %broadcast.splat3350
   %.not3462 = and <4 x i1> %i.auw, %i.aux
-  %i.auy = icmp ule <4 x i32> %21, %broadcast.splat3352
+  %i.auy = icmp ule <4 x i32> %26, %broadcast.splat3352
   %.not3459 = select <4 x i1> %.not3462, <4 x i1> %i.auy, <4 x i1> zeroinitializer ; 4 uses
   %i.auz = extractelement <4 x i1> %.not3459, i64 0
   br i1 %i.auz, label %pred.store.if3354, label %pred.store.continue3355
 
 pred.store.if3354:                                ; preds = %vec.epilog.vector.body
-  %22 = extractelement <4 x i32> %21, i64 0
-  %i.ava = zext nneg i32 %22 to i64
+  %i.ava = zext nneg i32 %20 to i64
   %i.avb = getelementptr i8, ptr %i.cr, i64 %i.ava
   store i8 1, ptr %i.avb, align 1
   br label %pred.store.continue3355
@@ -453,8 +457,7 @@ pred.store.continue3355:                          ; preds = %pred.store.if3354, 
   br i1 %i.avc, label %pred.store.if3356, label %pred.store.continue3357
 
 pred.store.if3356:                                ; preds = %pred.store.continue3355
-  %23 = extractelement <4 x i32> %21, i64 1
-  %i.avd = zext nneg i32 %23 to i64
+  %i.avd = zext nneg i32 %21 to i64
   %i.ave = getelementptr i8, ptr %i.cr, i64 %i.avd
   store i8 1, ptr %i.ave, align 1
   br label %pred.store.continue3357
@@ -464,8 +467,7 @@ pred.store.continue3357:                          ; preds = %pred.store.if3356, 
   br i1 %i.avf, label %pred.store.if3358, label %pred.store.continue3359
 
 pred.store.if3358:                                ; preds = %pred.store.continue3357
-  %24 = extractelement <4 x i32> %21, i64 2
-  %i.avg = zext nneg i32 %24 to i64
+  %i.avg = zext nneg i32 %22 to i64
   %i.avh = getelementptr i8, ptr %i.cr, i64 %i.avg
   store i8 1, ptr %i.avh, align 1
   br label %pred.store.continue3359
@@ -475,8 +477,7 @@ pred.store.continue3359:                          ; preds = %pred.store.if3358, 
   br i1 %i.avi, label %pred.store.if3360, label %pred.store.continue3361
 
 pred.store.if3360:                                ; preds = %pred.store.continue3359
-  %25 = extractelement <4 x i32> %21, i64 3
-  %i.avj = zext nneg i32 %25 to i64
+  %i.avj = zext nneg i32 %23 to i64
   %i.avk = getelementptr i8, ptr %i.cr, i64 %i.avj
   store i8 1, ptr %i.avk, align 1
   br label %pred.store.continue3361

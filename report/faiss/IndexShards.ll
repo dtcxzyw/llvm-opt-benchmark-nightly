@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %_ZNSt6vectorIlSaIlE
   br label %.loopexit78
 
 .loopexit78:                                      ; preds = %.noexc60, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58
-  %i.be = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.ba, %.noexc60 ] ; 7 uses
+  %i.be = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.ba, %.noexc60 ] ; 6 uses
   %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.bd, %.noexc60 ]
   %i.bf = getelementptr inbounds nuw i8, ptr %10, i64 8
   store ptr %.0.i.i.i.i.i.i.i, ptr %i.bf, align 8, !tbaa !80
@@ -255,17 +255,15 @@ bb.w:                                             ; preds = %bb.w, %.lr.ph.new
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !51
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 16
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !68
-  %i.bw = add nsw i64 %i.bv, %i.br
+  %i.bw = add nsw i64 %i.bv, %i.br                ; 2 uses
   %i.bx = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv
   store i64 %i.bw, ptr %i.bx, align 8, !tbaa !52
-  %indvars.iv.next81 = or disjoint i64 %indvars.iv80, 1 ; 2 uses
-  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv.next81
-  %13 = load i64, ptr %12, align 8, !tbaa !52
-  %14 = getelementptr inbounds nuw [16 x i8], ptr %i.bk, i64 %indvars.iv.next81
-  %i.by = load ptr, ptr %14, align 8, !tbaa !51
+  %12 = getelementptr inbounds nuw [16 x i8], ptr %i.bk, i64 %indvars.iv80
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 16
+  %i.by = load ptr, ptr %13, align 8, !tbaa !51
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 16
   %i.ca = load i64, ptr %i.bz, align 8, !tbaa !68
-  %i.cb = add nsw i64 %i.ca, %13
+  %i.cb = add nsw i64 %i.ca, %i.bw
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   store i64 %i.cb, ptr %i.cd, align 8, !tbaa !52
@@ -668,7 +666,7 @@ bb.r:                                             ; preds = %_ZNSt6vectorIlSaIlE
   br label %.loopexit78
 
 .loopexit78:                                      ; preds = %.noexc60, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58
-  %i.be = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.ba, %.noexc60 ] ; 7 uses
+  %i.be = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.ba, %.noexc60 ] ; 6 uses
   %.0.i.i.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIlSaIlEEC2EmRKS0_.exit.thread.i58 ], [ %i.bd, %.noexc60 ]
   %i.bf = getelementptr inbounds nuw i8, ptr %10, i64 8
   store ptr %.0.i.i.i.i.i.i.i, ptr %i.bf, align 8, !tbaa !80
@@ -719,17 +717,15 @@ bb.w:                                             ; preds = %bb.w, %.lr.ph.new
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !107
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 16
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !113
-  %i.bw = add nsw i64 %i.bv, %i.br
+  %i.bw = add nsw i64 %i.bv, %i.br                ; 2 uses
   %i.bx = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv
   store i64 %i.bw, ptr %i.bx, align 8, !tbaa !52
-  %indvars.iv.next81 = or disjoint i64 %indvars.iv80, 1 ; 2 uses
-  %12 = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv.next81
-  %13 = load i64, ptr %12, align 8, !tbaa !52
-  %14 = getelementptr inbounds nuw [16 x i8], ptr %i.bk, i64 %indvars.iv.next81
-  %i.by = load ptr, ptr %14, align 8, !tbaa !107
+  %12 = getelementptr inbounds nuw [16 x i8], ptr %i.bk, i64 %indvars.iv80
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 16
+  %i.by = load ptr, ptr %13, align 8, !tbaa !107
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 16
   %i.ca = load i64, ptr %i.bz, align 8, !tbaa !113
-  %i.cb = add nsw i64 %i.ca, %13
+  %i.cb = add nsw i64 %i.ca, %i.bw
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   store i64 %i.cb, ptr %i.cd, align 8, !tbaa !52

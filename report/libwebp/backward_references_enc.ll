@@ -205,7 +205,7 @@ bb.ay:                                            ; preds = %bb.ax
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.c, i8 0, i64 128, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.d, i8 0, i64 128, i1 false)
-  %i.jr = call ptr @WebPSafeMalloc(i64 noundef %i.bk, i64 noundef 2) #11 ; 11 uses
+  %i.jr = call ptr @WebPSafeMalloc(i64 noundef %i.bk, i64 noundef 2) #11 ; 10 uses
   %i.js = icmp eq ptr %i.jr, null
   br i1 %i.js, label %BackwardReferencesLz77Box.exit.i, label %bb.az
 
@@ -242,8 +242,8 @@ bb.ba:                                            ; preds = %.lr.ph.i133.i.prol
   %indvars.iv.i.i.unr = phi i64 [ %i.bo, %.lr.ph.i133.i.preheader ], [ %indvars.iv.next.i.i.prol, %.lr.ph.i133.i.prol.loopexit.unr-lcssa ]
   br i1 %i.el, label %.peel.next319.i.i, label %.lr.ph.i133.i
 
-.lr.ph.i133.i:                                    ; preds = %.lr.ph.i133.i.prol.loopexit, %25
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i.1, %25 ], [ %indvars.iv.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 7 uses
+.lr.ph.i133.i:                                    ; preds = %.lr.ph.i133.i.prol.loopexit, %.lr.ph.i133.i.1
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i.1, %.lr.ph.i133.i.1 ], [ %indvars.iv.i.i.unr, %.lr.ph.i133.i.prol.loopexit ] ; 6 uses
   %i.ke = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.i.i
   %i.kf = load i32, ptr %i.ke, align 4, !tbaa !34 ; 2 uses
   %i.kg = add nuw nsw i64 %indvars.iv.i.i, 1      ; 2 uses
@@ -261,32 +261,24 @@ bb.bb:                                            ; preds = %.lr.ph.i133.i
   br label %.lr.ph.i133.i.1
 
 .lr.ph.i133.i.1:                                  ; preds = %bb.bb, %.lr.ph.i133.i
-  %.sink.i.i = phi i16 [ %i.ko, %bb.bb ], [ 1, %.lr.ph.i133.i ]
+  %.sink.i.i = phi i16 [ %i.ko, %bb.bb ], [ 1, %.lr.ph.i133.i ] ; 3 uses
   %i.kp = getelementptr inbounds nuw [2 x i8], ptr %i.jr, i64 %indvars.iv.i.i
   store i16 %.sink.i.i, ptr %i.kp, align 2, !tbaa !88
   %indvars.iv.next.i.i = add nsw i64 %indvars.iv.i.i, -1 ; 2 uses
   %i.kq = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.next.i.i
   %i.kr = load i32, ptr %i.kq, align 4, !tbaa !34
   %i.ks = icmp eq i32 %i.kr, %i.kf
-  br i1 %i.ks, label %19, label %25
-
-19:                                               ; preds = %.lr.ph.i133.i.1
-  %20 = getelementptr inbounds nuw [2 x i8], ptr %i.jr, i64 %indvars.iv.i.i
-  %21 = load i16, ptr %20, align 2, !tbaa !88     ; 2 uses
-  %22 = icmp ne i16 %21, 4095
-  %23 = zext i1 %22 to i16
-  %24 = add i16 %21, %23
-  br label %25
-
-25:                                               ; preds = %19, %.lr.ph.i133.i.1
-  %.sink.i.i.1 = phi i16 [ %24, %19 ], [ 1, %.lr.ph.i133.i.1 ]
-  %26 = getelementptr inbounds nuw [2 x i8], ptr %i.jr, i64 %indvars.iv.next.i.i
-  store i16 %.sink.i.i.1, ptr %26, align 2, !tbaa !88
+  %19 = icmp ne i16 %.sink.i.i, 4095
+  %20 = zext i1 %19 to i16
+  %21 = add i16 %.sink.i.i, %20
+  %.sink.i.i.1 = select i1 %i.ks, i16 %21, i16 1
+  %22 = getelementptr inbounds nuw [2 x i8], ptr %i.jr, i64 %indvars.iv.next.i.i
+  store i16 %.sink.i.i.1, ptr %22, align 2, !tbaa !88
   %indvars.iv.next.i.i.1 = add nsw i64 %indvars.iv.i.i, -2
-  %27 = icmp sgt i64 %indvars.iv.i.i, 1
-  br i1 %27, label %.lr.ph.i133.i, label %.peel.next319.i.i, !llvm.loop !50
+  %23 = icmp sgt i64 %indvars.iv.i.i, 1
+  br i1 %23, label %.lr.ph.i133.i, label %.peel.next319.i.i, !llvm.loop !50
 
-.peel.next319.i.i:                                ; preds = %.lr.ph.i133.i.prol.loopexit, %25, %bb.az
+.peel.next319.i.i:                                ; preds = %.lr.ph.i133.i.prol.loopexit, %.lr.ph.i133.i.1, %bb.az
   br i1 %brmerge.i, label %VP8LDistanceToPlaneCode.exit.i.i46, label %VP8LDistanceToPlaneCode.exit.thread.i.i
 
 VP8LDistanceToPlaneCode.exit.i.i46:               ; preds = %.peel.next319.i.i

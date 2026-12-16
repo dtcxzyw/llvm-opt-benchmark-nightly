@@ -205,9 +205,9 @@ vec.epilog.scalar.ph.preheader.new:               ; preds = %vec.epilog.scalar.p
   %.sroa.sel346.idx = select i1 %i.er, i64 0, i64 4
   %.sroa.sel346 = getelementptr inbounds nuw i8, ptr %invariant.gep228, i64 %.sroa.sel346.idx ; 2 uses
   %.sroa.sel349.idx = select i1 %i.er, i64 4, i64 0
-  %.sroa.sel349 = getelementptr inbounds nuw i8, ptr %invariant.gep228, i64 %.sroa.sel349.idx ; 2 uses
+  %.sroa.sel349 = getelementptr inbounds nuw i8, ptr %invariant.gep228, i64 %.sroa.sel349.idx
   %.sroa.sel352.idx = select i1 %i.er, i64 0, i64 4
-  %.sroa.sel352 = getelementptr inbounds nuw i8, ptr %invariant.gep228, i64 %.sroa.sel352.idx ; 2 uses
+  %.sroa.sel352 = getelementptr inbounds nuw i8, ptr %invariant.gep228, i64 %.sroa.sel352.idx
   br label %vec.epilog.scalar.ph
 
 ._crit_edge180:                                   ; preds = %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
@@ -221,27 +221,25 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.eu = getelementptr inbounds nuw [4 x i8], ptr %i.do, i64 %indvars.iv207
   %i.ev = load float, ptr %i.eu, align 4, !tbaa !95
   %i.ew = load float, ptr %.sroa.sel, align 4, !tbaa !95
-  %i.ex = fadd float %i.ev, %i.ew
+  %i.ex = fadd float %i.ev, %i.ew                 ; 2 uses
   store float %i.ex, ptr %.sroa.sel, align 4, !tbaa !95
   %i.ey = getelementptr inbounds nuw [4 x i8], ptr %i.do, i64 %indvars.iv207
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 4
   %i.fa = load float, ptr %i.ez, align 4, !tbaa !95
   %i.fb = load float, ptr %.sroa.sel346, align 4, !tbaa !95
-  %i.fc = fadd float %i.fa, %i.fb
+  %i.fc = fadd float %i.fa, %i.fb                 ; 2 uses
   store float %i.fc, ptr %.sroa.sel346, align 4, !tbaa !95
   %i.fd = getelementptr inbounds nuw [4 x i8], ptr %i.do, i64 %indvars.iv207
   %i.fe = getelementptr inbounds nuw i8, ptr %i.fd, i64 8
-  %2 = load float, ptr %i.fe, align 4, !tbaa !95
-  %i.ff = load float, ptr %.sroa.sel349, align 4, !tbaa !95
-  %i.fg = fadd float %2, %i.ff
+  %i.ff = load float, ptr %i.fe, align 4, !tbaa !95
+  %i.fg = fadd float %i.ff, %i.ex
   store float %i.fg, ptr %.sroa.sel349, align 4, !tbaa !95
   %indvars.iv.next208.2 = add nuw nsw i64 %indvars.iv207, 3 ; 2 uses
   %i.fh = icmp samesign ult i64 %indvars.iv.next208.2, %i.y
   tail call void @llvm.assume(i1 %i.fh)
   %i.fi = getelementptr inbounds nuw [4 x i8], ptr %i.do, i64 %indvars.iv.next208.2
-  %3 = load float, ptr %i.fi, align 4, !tbaa !95
-  %i.fj = load float, ptr %.sroa.sel352, align 4, !tbaa !95
-  %i.fk = fadd float %3, %i.fj
+  %i.fj = load float, ptr %i.fi, align 4, !tbaa !95
+  %i.fk = fadd float %i.fj, %i.fc
   store float %i.fk, ptr %.sroa.sel352, align 4, !tbaa !95
   %indvars.iv.next208.3 = add nuw nsw i64 %indvars.iv207, 4 ; 2 uses
   %exitcond211.not.3 = icmp eq i64 %indvars.iv.next208.3, %wide.trip.count210

@@ -205,23 +205,41 @@ _ZN5Eigen6MatrixIbLin1ELi1ELi0ELin1ELi1EEC2INS_14CwiseNullaryOpINS_8internal18sc
 
 .preheader51:                                     ; preds = %.preheader51.lr.ph.split, %._crit_edge
   %indvars.iv59 = phi i64 [ 0, %.preheader51.lr.ph.split ], [ %indvars.iv.next60, %._crit_edge ] ; 2 uses
-  %i.k = getelementptr [4 x i8], ptr %i.j, i64 %indvars.iv59 ; 5 uses
+  %i.k = getelementptr [4 x i8], ptr %i.j, i64 %indvars.iv59 ; 9 uses
   br i1 %or.cond, label %vector.body, label %scalar.ph.preheader
 
 vector.body:                                      ; preds = %.preheader51, %pred.store.continue85
-  %index = phi i64 [ %index.next, %pred.store.continue85 ], [ 0, %.preheader51 ] ; 3 uses
+  %index = phi i64 [ %index.next, %pred.store.continue85 ], [ 0, %.preheader51 ] ; 7 uses
+  %4 = getelementptr [4 x i8], ptr %i.k, i64 %index
+  %5 = getelementptr [4 x i8], ptr %i.k, i64 %index
+  %6 = getelementptr i8, ptr %5, i64 8
+  %7 = getelementptr [4 x i8], ptr %i.k, i64 %index
+  %8 = getelementptr i8, ptr %7, i64 12
+  %9 = getelementptr [4 x i8], ptr %i.k, i64 %index
+  %10 = getelementptr i8, ptr %9, i64 16
   %i.l = getelementptr [4 x i8], ptr %i.k, i64 %index
+  %11 = getelementptr i8, ptr %i.l, i64 24
   %i.m = getelementptr [4 x i8], ptr %i.k, i64 %index
-  %i.n = getelementptr i8, ptr %i.m, i64 16
-  %4 = load <4 x i32>, ptr %i.l, align 4, !tbaa !24 ; 5 uses
-  %5 = load <4 x i32>, ptr %i.n, align 4, !tbaa !24 ; 5 uses
-  %i.o = icmp ne <4 x i32> %4, splat (i32 -1)     ; 4 uses
-  %i.p = icmp ne <4 x i32> %5, splat (i32 -1)     ; 4 uses
+  %i.n = getelementptr i8, ptr %i.m, i64 28
+  %12 = load <2 x i32>, ptr %4, align 4, !tbaa !24 ; 3 uses
+  %13 = load i32, ptr %6, align 4, !tbaa !24      ; 2 uses
+  %14 = load i32, ptr %8, align 4, !tbaa !24      ; 2 uses
+  %15 = shufflevector <2 x i32> %12, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %16 = insertelement <4 x i32> %15, i32 %13, i64 2
+  %17 = insertelement <4 x i32> %16, i32 %14, i64 3
+  %18 = load <2 x i32>, ptr %10, align 4, !tbaa !24 ; 3 uses
+  %19 = load i32, ptr %11, align 4, !tbaa !24     ; 2 uses
+  %20 = load i32, ptr %i.n, align 4, !tbaa !24    ; 2 uses
+  %21 = shufflevector <2 x i32> %18, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %22 = insertelement <4 x i32> %21, i32 %19, i64 2
+  %23 = insertelement <4 x i32> %22, i32 %20, i64 3
+  %i.o = icmp ne <4 x i32> %17, splat (i32 -1)    ; 4 uses
+  %i.p = icmp ne <4 x i32> %23, splat (i32 -1)    ; 4 uses
   %i.q = extractelement <4 x i1> %i.o, i64 0
   br i1 %i.q, label %pred.store.if, label %pred.store.continue
 
 pred.store.if:                                    ; preds = %vector.body
-  %i.r = extractelement <4 x i32> %4, i64 0
+  %i.r = extractelement <2 x i32> %12, i64 0
   %i.s = sext i32 %i.r to i64
   %i.t = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.s
   store i8 1, ptr %i.t, align 1, !tbaa !68
@@ -232,7 +250,7 @@ pred.store.continue:                              ; preds = %pred.store.if, %vec
   br i1 %i.u, label %pred.store.if72, label %pred.store.continue73
 
 pred.store.if72:                                  ; preds = %pred.store.continue
-  %i.v = extractelement <4 x i32> %4, i64 1
+  %i.v = extractelement <2 x i32> %12, i64 1
   %i.w = sext i32 %i.v to i64
   %i.x = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.w
   store i8 1, ptr %i.x, align 1, !tbaa !68
@@ -243,8 +261,7 @@ pred.store.continue73:                            ; preds = %pred.store.if72, %p
   br i1 %i.y, label %pred.store.if74, label %pred.store.continue75
 
 pred.store.if74:                                  ; preds = %pred.store.continue73
-  %6 = extractelement <4 x i32> %4, i64 2
-  %i.z = sext i32 %6 to i64
+  %i.z = sext i32 %13 to i64
   %i.aa = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.z
   store i8 1, ptr %i.aa, align 1, !tbaa !68
   br label %pred.store.continue75
@@ -254,8 +271,7 @@ pred.store.continue75:                            ; preds = %pred.store.if74, %p
   br i1 %i.ab, label %pred.store.if76, label %pred.store.continue77
 
 pred.store.if76:                                  ; preds = %pred.store.continue75
-  %7 = extractelement <4 x i32> %4, i64 3
-  %i.ac = sext i32 %7 to i64
+  %i.ac = sext i32 %14 to i64
   %i.ad = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.ac
   store i8 1, ptr %i.ad, align 1, !tbaa !68
   br label %pred.store.continue77
@@ -265,7 +281,7 @@ pred.store.continue77:                            ; preds = %pred.store.if76, %p
   br i1 %i.ae, label %pred.store.if78, label %pred.store.continue79
 
 pred.store.if78:                                  ; preds = %pred.store.continue77
-  %i.af = extractelement <4 x i32> %5, i64 0
+  %i.af = extractelement <2 x i32> %18, i64 0
   %i.ag = sext i32 %i.af to i64
   %i.ah = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.ag
   store i8 1, ptr %i.ah, align 1, !tbaa !68
@@ -276,7 +292,7 @@ pred.store.continue79:                            ; preds = %pred.store.if78, %p
   br i1 %i.ai, label %pred.store.if80, label %pred.store.continue81
 
 pred.store.if80:                                  ; preds = %pred.store.continue79
-  %i.aj = extractelement <4 x i32> %5, i64 1
+  %i.aj = extractelement <2 x i32> %18, i64 1
   %i.ak = sext i32 %i.aj to i64
   %i.al = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.ak
   store i8 1, ptr %i.al, align 1, !tbaa !68
@@ -287,8 +303,7 @@ pred.store.continue81:                            ; preds = %pred.store.if80, %p
   br i1 %i.am, label %pred.store.if82, label %pred.store.continue83
 
 pred.store.if82:                                  ; preds = %pred.store.continue81
-  %8 = extractelement <4 x i32> %5, i64 2
-  %i.an = sext i32 %8 to i64
+  %i.an = sext i32 %19 to i64
   %i.ao = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.an
   store i8 1, ptr %i.ao, align 1, !tbaa !68
   br label %pred.store.continue83
@@ -298,8 +313,7 @@ pred.store.continue83:                            ; preds = %pred.store.if82, %p
   br i1 %i.ap, label %pred.store.if84, label %pred.store.continue85
 
 pred.store.if84:                                  ; preds = %pred.store.continue83
-  %9 = extractelement <4 x i32> %5, i64 3
-  %i.aq = sext i32 %9 to i64
+  %i.aq = sext i32 %20 to i64
   %i.ar = getelementptr inbounds i8, ptr %.sroa.044.0, i64 %i.aq
   store i8 1, ptr %i.ar, align 1, !tbaa !68
   br label %pred.store.continue85

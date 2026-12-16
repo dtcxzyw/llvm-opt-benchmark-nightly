@@ -205,7 +205,7 @@ bb.di:                                            ; preds = %bb.di, %.preheader.
   %i.rb = and i64 %i.ra, 1073741823
   %i.rc = getelementptr [4 x i8], ptr %i.qn, i64 %i.rb ; 2 uses
   %i.rd = load i32, ptr %i.rc, align 4
-  %i.re = add i32 %i.qz, %i.rd
+  %i.re = add i32 %i.qz, %i.rd                    ; 2 uses
   store i32 %i.re, ptr %i.rc, align 4
   %indvars.iv.next47.i = or disjoint i64 %indvars.iv46.i, 1 ; 2 uses
   %i.rf = getelementptr i8, ptr %i.qq, i64 %indvars.iv.next47.i
@@ -217,9 +217,8 @@ bb.di:                                            ; preds = %bb.di, %.preheader.
   %i.rk = shl nuw i32 %i.rh, %i.rj
   %i.rl = lshr i64 %indvars.iv46.i, 2
   %i.rm = and i64 %i.rl, 1073741823
-  %i.rn = getelementptr [4 x i8], ptr %i.qn, i64 %i.rm ; 2 uses
-  %2 = load i32, ptr %i.rn, align 4
-  %i.ro = add i32 %i.rk, %2
+  %i.rn = getelementptr [4 x i8], ptr %i.qn, i64 %i.rm
+  %i.ro = add i32 %i.rk, %i.re
   store i32 %i.ro, ptr %i.rn, align 4
   %indvars.iv.next47.i.1 = add nuw nsw i64 %indvars.iv46.i, 2 ; 2 uses
   %niter556.next.1 = add i64 %niter556, 2         ; 2 uses

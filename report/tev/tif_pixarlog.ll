@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 bb.r:                                             ; preds = %.lr.ph, %horizontalAccumulateF.exit
   %indvar = phi i64 [ 0, %.lr.ph ], [ %indvar.next, %horizontalAccumulateF.exit ] ; 2 uses
-  %.0121260 = phi ptr [ %i.as, %.lr.ph ], [ %i.agt, %horizontalAccumulateF.exit ] ; 59 uses
+  %.0121260 = phi ptr [ %i.as, %.lr.ph ], [ %i.agt, %horizontalAccumulateF.exit ] ; 68 uses
   %.0123259 = phi i64 [ 0, %.lr.ph ], [ %i.ags, %horizontalAccumulateF.exit ]
   %.0126258 = phi ptr [ %1, %.lr.ph ], [ %i.agr, %horizontalAccumulateF.exit ] ; 65 uses
   %.0126258430 = ptrtoaddr ptr %.0126258 to i64
@@ -304,22 +304,27 @@ bb.u:                                             ; preds = %bb.t
   br i1 %i.dk, label %.lr.ph156.i, label %horizontalAccumulateF.exit
 
 bb.v:                                             ; preds = %bb.t
-  %4 = load <4 x i16>, ptr %.0121260, align 2, !tbaa !40
-  %5 = and <4 x i16> %4, splat (i16 2047)         ; 5 uses
-  %6 = extractelement <4 x i16> %5, i64 0
-  %i.dl = zext nneg i16 %6 to i64
+  %4 = load i16, ptr %.0121260, align 2, !tbaa !40
+  %5 = and i16 %4, 2047                           ; 2 uses
+  %i.dl = zext nneg i16 %5 to i64
   %i.dm = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.dl
   %i.dn = load float, ptr %i.dm, align 4, !tbaa !37
-  %7 = extractelement <4 x i16> %5, i64 1
-  %i.do = zext nneg i16 %7 to i64
+  %6 = getelementptr inbounds nuw i8, ptr %.0121260, i64 2
+  %7 = load i16, ptr %6, align 2, !tbaa !40
+  %8 = and i16 %7, 2047                           ; 2 uses
+  %i.do = zext nneg i16 %8 to i64
   %i.dp = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.do
   %i.dq = load float, ptr %i.dp, align 4, !tbaa !37
-  %8 = extractelement <4 x i16> %5, i64 2
-  %i.dr = zext nneg i16 %8 to i64
+  %9 = getelementptr inbounds nuw i8, ptr %.0121260, i64 4
+  %10 = load i16, ptr %9, align 2, !tbaa !40
+  %11 = and i16 %10, 2047                         ; 2 uses
+  %i.dr = zext nneg i16 %11 to i64
   %i.ds = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.dr
   %i.dt = load float, ptr %i.ds, align 4, !tbaa !37
-  %9 = extractelement <4 x i16> %5, i64 3
-  %i.du = zext nneg i16 %9 to i64
+  %12 = getelementptr inbounds nuw i8, ptr %.0121260, i64 6
+  %13 = load i16, ptr %12, align 2, !tbaa !40
+  %14 = and i16 %13, 2047                         ; 2 uses
+  %i.du = zext nneg i16 %14 to i64
   %i.dv = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.du
   %i.dw = load float, ptr %i.dv, align 4, !tbaa !37
   store float %i.dn, ptr %.0126258, align 4, !tbaa !37
@@ -332,48 +337,62 @@ bb.v:                                             ; preds = %bb.t
   br i1 %i.bc, label %.lr.ph.preheader.i, label %horizontalAccumulateF.exit
 
 .lr.ph.preheader.i:                               ; preds = %bb.v
-  %10 = zext nneg <4 x i16> %5 to <4 x i32>
+  %15 = zext nneg i16 %14 to i32
+  %16 = zext nneg i16 %11 to i32
+  %17 = zext nneg i16 %8 to i32
+  %18 = zext nneg i16 %5 to i32
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
-  %.1124145.i = phi ptr [ %12, %.lr.ph.i ], [ %.0121260, %.lr.ph.preheader.i ]
-  %.1126144.i = phi ptr [ %i.ea, %.lr.ph.i ], [ %.0126258, %.lr.ph.preheader.i ] ; 4 uses
-  %.1131.in143.i.a = phi i32 [ %.1131.i, %.lr.ph.i ], [ %i.o, %.lr.ph.preheader.i ] ; 2 uses
-  %11 = phi <4 x i32> [ %15, %.lr.ph.i ], [ %10, %.lr.ph.preheader.i ]
-  %.1131.i = add nsw i32 %.1131.in143.i.a, -4
-  %12 = getelementptr inbounds nuw i8, ptr %.1124145.i, i64 8 ; 2 uses
-  %i.ea = getelementptr inbounds nuw i8, ptr %.1126144.i, i64 16 ; 2 uses
-  %13 = load <4 x i16>, ptr %12, align 2, !tbaa !40
-  %14 = zext <4 x i16> %13 to <4 x i32>
-  %15 = add <4 x i32> %11, %14                    ; 5 uses
-  %16 = extractelement <4 x i32> %15, i64 0
-  %i.eb = and i32 %16, 2047
+  %.0117149.i = phi i32 [ %34, %.lr.ph.i ], [ %15, %.lr.ph.preheader.i ]
+  %.1148.i = phi i32 [ %30, %.lr.ph.i ], [ %16, %.lr.ph.preheader.i ]
+  %.1120147.i = phi i32 [ %26, %.lr.ph.i ], [ %17, %.lr.ph.preheader.i ]
+  %.1131.in143.i.a = phi i32 [ %22, %.lr.ph.i ], [ %18, %.lr.ph.preheader.i ]
+  %.1124145.i = phi ptr [ %i.ea, %.lr.ph.i ], [ %.0121260, %.lr.ph.preheader.i ] ; 4 uses
+  %.1126144.i = phi ptr [ %19, %.lr.ph.i ], [ %.0126258, %.lr.ph.preheader.i ] ; 4 uses
+  %.1131.in143.i = phi i32 [ %.1131.i, %.lr.ph.i ], [ %i.o, %.lr.ph.preheader.i ] ; 2 uses
+  %.1131.i = add nsw i32 %.1131.in143.i, -4
+  %i.ea = getelementptr inbounds nuw i8, ptr %.1124145.i, i64 8 ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %.1126144.i, i64 16 ; 2 uses
+  %20 = load i16, ptr %i.ea, align 2, !tbaa !40
+  %21 = zext i16 %20 to i32
+  %22 = add i32 %.1131.in143.i.a, %21             ; 2 uses
+  %i.eb = and i32 %22, 2047
   %i.ec = zext nneg i32 %i.eb to i64
   %i.ed = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.ec
   %i.ee = load float, ptr %i.ed, align 4, !tbaa !37
-  %17 = extractelement <4 x i32> %15, i64 1
-  %i.ef = and i32 %17, 2047
+  %23 = getelementptr inbounds nuw i8, ptr %.1124145.i, i64 10
+  %24 = load i16, ptr %23, align 2, !tbaa !40
+  %25 = zext i16 %24 to i32
+  %26 = add i32 %.1120147.i, %25                  ; 2 uses
+  %i.ef = and i32 %26, 2047
   %i.eg = zext nneg i32 %i.ef to i64
   %i.eh = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.eg
   %i.ei = load float, ptr %i.eh, align 4, !tbaa !37
-  %18 = extractelement <4 x i32> %15, i64 2
-  %i.ej = and i32 %18, 2047
+  %27 = getelementptr inbounds nuw i8, ptr %.1124145.i, i64 12
+  %28 = load i16, ptr %27, align 2, !tbaa !40
+  %29 = zext i16 %28 to i32
+  %30 = add i32 %.1148.i, %29                     ; 2 uses
+  %i.ej = and i32 %30, 2047
   %i.ek = zext nneg i32 %i.ej to i64
   %i.el = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.ek
   %i.em = load float, ptr %i.el, align 4, !tbaa !37
-  %19 = extractelement <4 x i32> %15, i64 3
-  %i.en = and i32 %19, 2047
+  %31 = getelementptr inbounds nuw i8, ptr %.1124145.i, i64 14
+  %32 = load i16, ptr %31, align 2, !tbaa !40
+  %33 = zext i16 %32 to i32
+  %34 = add i32 %.0117149.i, %33                  ; 2 uses
+  %i.en = and i32 %34, 2047
   %i.eo = zext nneg i32 %i.en to i64
   %i.ep = getelementptr inbounds nuw [4 x i8], ptr %i.bm, i64 %i.eo
   %i.eq = load float, ptr %i.ep, align 4, !tbaa !37
-  store float %i.ee, ptr %i.ea, align 4, !tbaa !37
+  store float %i.ee, ptr %19, align 4, !tbaa !37
   %i.er = getelementptr inbounds nuw i8, ptr %.1126144.i, i64 20
   store float %i.ei, ptr %i.er, align 4, !tbaa !37
   %i.es = getelementptr inbounds nuw i8, ptr %.1126144.i, i64 24
   store float %i.em, ptr %i.es, align 4, !tbaa !37
   %i.et = getelementptr inbounds nuw i8, ptr %.1126144.i, i64 28
   store float %i.eq, ptr %i.et, align 4, !tbaa !37
-  %i.eu = icmp samesign ugt i32 %.1131.in143.i.a, 8
+  %i.eu = icmp samesign ugt i32 %.1131.in143.i, 8
   br i1 %i.eu, label %.lr.ph.i, label %horizontalAccumulateF.exit
 
 .preheader137.i:                                  ; preds = %bb.t, %.preheader137.i
@@ -769,22 +788,27 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.nz, label %.lr.ph175.i, label %horizontalAccumulateF.exit
 
 bb.af:                                            ; preds = %bb.ad
-  %20 = load <4 x i16>, ptr %.0121260, align 2, !tbaa !40
-  %21 = and <4 x i16> %20, splat (i16 2047)       ; 5 uses
-  %22 = extractelement <4 x i16> %21, i64 0
-  %i.oa = zext nneg i16 %22 to i64
+  %35 = load i16, ptr %.0121260, align 2, !tbaa !40
+  %36 = and i16 %35, 2047                         ; 2 uses
+  %i.oa = zext nneg i16 %36 to i64
   %i.ob = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.oa
   %i.oc = load float, ptr %i.ob, align 4, !tbaa !37
-  %23 = extractelement <4 x i16> %21, i64 1
-  %i.od = zext nneg i16 %23 to i64
+  %37 = getelementptr inbounds nuw i8, ptr %.0121260, i64 2
+  %38 = load i16, ptr %37, align 2, !tbaa !40
+  %39 = and i16 %38, 2047                         ; 2 uses
+  %i.od = zext nneg i16 %39 to i64
   %i.oe = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.od
   %i.of = load float, ptr %i.oe, align 4, !tbaa !37
-  %24 = extractelement <4 x i16> %21, i64 2
-  %i.og = zext nneg i16 %24 to i64
+  %40 = getelementptr inbounds nuw i8, ptr %.0121260, i64 4
+  %41 = load i16, ptr %40, align 2, !tbaa !40
+  %42 = and i16 %41, 2047                         ; 2 uses
+  %i.og = zext nneg i16 %42 to i64
   %i.oh = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.og
   %i.oi = load float, ptr %i.oh, align 4, !tbaa !37
-  %25 = extractelement <4 x i16> %21, i64 3
-  %i.oj = zext nneg i16 %25 to i64
+  %43 = getelementptr inbounds nuw i8, ptr %.0121260, i64 6
+  %44 = load i16, ptr %43, align 2, !tbaa !40
+  %45 = and i16 %44, 2047                         ; 2 uses
+  %i.oj = zext nneg i16 %45 to i64
   %i.ok = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.oj
   %i.ol = load float, ptr %i.ok, align 4, !tbaa !37
   %i.om = insertelement <4 x float> poison, float %i.oc, i64 0
@@ -799,37 +823,51 @@ bb.af:                                            ; preds = %bb.ad
   br i1 %i.bc, label %.lr.ph.preheader.i153, label %horizontalAccumulateF.exit
 
 .lr.ph.preheader.i153:                            ; preds = %bb.af
-  %26 = zext nneg <4 x i16> %21 to <4 x i32>
+  %46 = zext nneg i16 %45 to i32
+  %47 = zext nneg i16 %42 to i32
+  %48 = zext nneg i16 %39 to i32
+  %49 = zext nneg i16 %36 to i32
   br label %.lr.ph.i154
 
 .lr.ph.i154:                                      ; preds = %.lr.ph.i154, %.lr.ph.preheader.i153
-  %.1143164.i = phi ptr [ %28, %.lr.ph.i154 ], [ %.0121260, %.lr.ph.preheader.i153 ]
-  %.1145163.i = phi ptr [ %i.ou, %.lr.ph.i154 ], [ %.0126258, %.lr.ph.preheader.i153 ]
-  %.1150.in162.i.a = phi i32 [ %.1150.i, %.lr.ph.i154 ], [ %i.o, %.lr.ph.preheader.i153 ] ; 2 uses
-  %27 = phi <4 x i32> [ %31, %.lr.ph.i154 ], [ %26, %.lr.ph.preheader.i153 ]
-  %.1150.i = add nsw i32 %.1150.in162.i.a, -4
-  %28 = getelementptr inbounds nuw i8, ptr %.1143164.i, i64 8 ; 2 uses
-  %i.ou = getelementptr inbounds nuw i8, ptr %.1145163.i, i64 8 ; 2 uses
-  %29 = load <4 x i16>, ptr %28, align 2, !tbaa !40
-  %30 = zext <4 x i16> %29 to <4 x i32>
-  %31 = add <4 x i32> %27, %30                    ; 5 uses
-  %32 = extractelement <4 x i32> %31, i64 0
-  %i.ov = and i32 %32, 2047
+  %.0136168.i = phi i32 [ %65, %.lr.ph.i154 ], [ %46, %.lr.ph.preheader.i153 ]
+  %.1167.i = phi i32 [ %61, %.lr.ph.i154 ], [ %47, %.lr.ph.preheader.i153 ]
+  %.1139166.i = phi i32 [ %57, %.lr.ph.i154 ], [ %48, %.lr.ph.preheader.i153 ]
+  %.1150.in162.i.a = phi i32 [ %53, %.lr.ph.i154 ], [ %49, %.lr.ph.preheader.i153 ]
+  %.1143164.i = phi ptr [ %i.ou, %.lr.ph.i154 ], [ %.0121260, %.lr.ph.preheader.i153 ] ; 4 uses
+  %.1145163.i = phi ptr [ %50, %.lr.ph.i154 ], [ %.0126258, %.lr.ph.preheader.i153 ]
+  %.1150.in162.i = phi i32 [ %.1150.i, %.lr.ph.i154 ], [ %i.o, %.lr.ph.preheader.i153 ] ; 2 uses
+  %.1150.i = add nsw i32 %.1150.in162.i, -4
+  %i.ou = getelementptr inbounds nuw i8, ptr %.1143164.i, i64 8 ; 2 uses
+  %50 = getelementptr inbounds nuw i8, ptr %.1145163.i, i64 8 ; 2 uses
+  %51 = load i16, ptr %i.ou, align 2, !tbaa !40
+  %52 = zext i16 %51 to i32
+  %53 = add i32 %.1150.in162.i.a, %52             ; 2 uses
+  %i.ov = and i32 %53, 2047
   %i.ow = zext nneg i32 %i.ov to i64
   %i.ox = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.ow
   %i.oy = load float, ptr %i.ox, align 4, !tbaa !37
-  %33 = extractelement <4 x i32> %31, i64 1
-  %i.oz = and i32 %33, 2047
+  %54 = getelementptr inbounds nuw i8, ptr %.1143164.i, i64 10
+  %55 = load i16, ptr %54, align 2, !tbaa !40
+  %56 = zext i16 %55 to i32
+  %57 = add i32 %.1139166.i, %56                  ; 2 uses
+  %i.oz = and i32 %57, 2047
   %i.pa = zext nneg i32 %i.oz to i64
   %i.pb = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.pa
   %i.pc = load float, ptr %i.pb, align 4, !tbaa !37
-  %34 = extractelement <4 x i32> %31, i64 2
-  %i.pd = and i32 %34, 2047
+  %58 = getelementptr inbounds nuw i8, ptr %.1143164.i, i64 12
+  %59 = load i16, ptr %58, align 2, !tbaa !40
+  %60 = zext i16 %59 to i32
+  %61 = add i32 %.1167.i, %60                     ; 2 uses
+  %i.pd = and i32 %61, 2047
   %i.pe = zext nneg i32 %i.pd to i64
   %i.pf = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.pe
   %i.pg = load float, ptr %i.pf, align 4, !tbaa !37
-  %35 = extractelement <4 x i32> %31, i64 3
-  %i.ph = and i32 %35, 2047
+  %62 = getelementptr inbounds nuw i8, ptr %.1143164.i, i64 14
+  %63 = load i16, ptr %62, align 2, !tbaa !40
+  %64 = zext i16 %63 to i32
+  %65 = add i32 %.0136168.i, %64                  ; 2 uses
+  %i.ph = and i32 %65, 2047
   %i.pi = zext nneg i32 %i.ph to i64
   %i.pj = getelementptr inbounds nuw [4 x i8], ptr %i.lj, i64 %i.pi
   %i.pk = load float, ptr %i.pj, align 4, !tbaa !37
@@ -841,8 +879,8 @@ bb.af:                                            ; preds = %bb.ad
   %i.pq = fcmp olt <4 x float> %i.pp, splat (float 3.071000e+03)
   %i.pr = select <4 x i1> %i.pq, <4 x float> %i.pp, <4 x float> splat (float 3.071000e+03)
   %i.ps = fptoui <4 x float> %i.pr to <4 x i16>
-  store <4 x i16> %i.ps, ptr %i.ou, align 2, !tbaa !40
-  %i.pt = icmp samesign ugt i32 %.1150.in162.i.a, 8
+  store <4 x i16> %i.ps, ptr %50, align 2, !tbaa !40
+  %i.pt = icmp samesign ugt i32 %.1150.in162.i, 8
   br i1 %i.pt, label %.lr.ph.i154, label %horizontalAccumulateF.exit
 
 .preheader156.i:                                  ; preds = %bb.ad, %.preheader156.i
@@ -1245,22 +1283,27 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.aee, label %.lr.ph158.i, label %horizontalAccumulateF.exit
 
 bb.at:                                            ; preds = %bb.ar
-  %36 = load <4 x i16>, ptr %.0121260, align 2, !tbaa !40
-  %37 = and <4 x i16> %36, splat (i16 2047)       ; 5 uses
-  %38 = extractelement <4 x i16> %37, i64 3
-  %i.aef = zext nneg i16 %38 to i64
+  %66 = getelementptr inbounds nuw i8, ptr %.0121260, i64 6
+  %67 = load i16, ptr %66, align 2, !tbaa !40
+  %68 = and i16 %67, 2047                         ; 2 uses
+  %i.aef = zext nneg i16 %68 to i64
   %i.aeg = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.aef
   %i.aeh = load i8, ptr %i.aeg, align 1, !tbaa !41
-  %39 = extractelement <4 x i16> %37, i64 2
-  %i.aei = zext nneg i16 %39 to i64
+  %69 = getelementptr inbounds nuw i8, ptr %.0121260, i64 4
+  %70 = load i16, ptr %69, align 2, !tbaa !40
+  %71 = and i16 %70, 2047                         ; 2 uses
+  %i.aei = zext nneg i16 %71 to i64
   %i.aej = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.aei
   %i.aek = load i8, ptr %i.aej, align 1, !tbaa !41
-  %40 = extractelement <4 x i16> %37, i64 1
-  %i.ael = zext nneg i16 %40 to i64
+  %72 = getelementptr inbounds nuw i8, ptr %.0121260, i64 2
+  %73 = load i16, ptr %72, align 2, !tbaa !40
+  %74 = and i16 %73, 2047                         ; 2 uses
+  %i.ael = zext nneg i16 %74 to i64
   %i.aem = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.ael
   %i.aen = load i8, ptr %i.aem, align 1, !tbaa !41
-  %41 = extractelement <4 x i16> %37, i64 0
-  %i.aeo = zext nneg i16 %41 to i64
+  %75 = load i16, ptr %.0121260, align 2, !tbaa !40
+  %76 = and i16 %75, 2047                         ; 2 uses
+  %i.aeo = zext nneg i16 %76 to i64
   %i.aep = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.aeo
   %i.aeq = load i8, ptr %i.aep, align 1, !tbaa !41
   store i8 %i.aeh, ptr %.0126258, align 1, !tbaa !41
@@ -1273,46 +1316,60 @@ bb.at:                                            ; preds = %bb.ar
   br i1 %i.bc, label %.lr.ph.preheader.i207, label %horizontalAccumulateF.exit
 
 .lr.ph.preheader.i207:                            ; preds = %bb.at
-  %42 = zext nneg <4 x i16> %37 to <4 x i32>
+  %77 = zext nneg i16 %76 to i32
+  %78 = zext nneg i16 %74 to i32
+  %79 = zext nneg i16 %71 to i32
+  %80 = zext nneg i16 %68 to i32
   br label %.lr.ph.i208
 
 .lr.ph.i208:                                      ; preds = %.lr.ph.i208, %.lr.ph.preheader.i207
-  %.1126147.i = phi ptr [ %i.aeu, %.lr.ph.i208 ], [ %.0121260, %.lr.ph.preheader.i207 ]
-  %.1128146.i.a = phi ptr [ %i.aev, %.lr.ph.i208 ], [ %.0126258, %.lr.ph.preheader.i207 ] ; 4 uses
+  %.0119151.i = phi i32 [ %84, %.lr.ph.i208 ], [ %80, %.lr.ph.preheader.i207 ]
+  %.1150.i209 = phi i32 [ %88, %.lr.ph.i208 ], [ %79, %.lr.ph.preheader.i207 ]
+  %.1122149.i = phi i32 [ %92, %.lr.ph.i208 ], [ %78, %.lr.ph.preheader.i207 ]
+  %.1124148.i = phi i32 [ %95, %.lr.ph.i208 ], [ %77, %.lr.ph.preheader.i207 ]
+  %.1128146.i.a = phi ptr [ %i.aeu, %.lr.ph.i208 ], [ %.0121260, %.lr.ph.preheader.i207 ] ; 4 uses
+  %.1128146.i = phi ptr [ %i.aev, %.lr.ph.i208 ], [ %.0126258, %.lr.ph.preheader.i207 ] ; 4 uses
   %.1133.in145.i = phi i32 [ %.1133.i, %.lr.ph.i208 ], [ %i.o, %.lr.ph.preheader.i207 ] ; 2 uses
-  %43 = phi <4 x i32> [ %46, %.lr.ph.i208 ], [ %42, %.lr.ph.preheader.i207 ]
   %.1133.i = add nsw i32 %.1133.in145.i, -4
-  %i.aeu = getelementptr inbounds nuw i8, ptr %.1126147.i, i64 8 ; 2 uses
-  %i.aev = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 4 ; 2 uses
-  %44 = load <4 x i16>, ptr %i.aeu, align 2, !tbaa !40
-  %45 = zext <4 x i16> %44 to <4 x i32>
-  %46 = add <4 x i32> %43, %45                    ; 5 uses
-  %47 = extractelement <4 x i32> %46, i64 3
-  %i.aew = and i32 %47, 2047
+  %i.aeu = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 8 ; 2 uses
+  %i.aev = getelementptr inbounds nuw i8, ptr %.1128146.i, i64 4 ; 2 uses
+  %81 = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 14
+  %82 = load i16, ptr %81, align 2, !tbaa !40
+  %83 = zext i16 %82 to i32
+  %84 = add i32 %.0119151.i, %83                  ; 2 uses
+  %i.aew = and i32 %84, 2047
   %i.aex = zext nneg i32 %i.aew to i64
   %i.aey = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.aex
   %i.aez = load i8, ptr %i.aey, align 1, !tbaa !41
-  %48 = extractelement <4 x i32> %46, i64 2
-  %i.afa = and i32 %48, 2047
+  %85 = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 12
+  %86 = load i16, ptr %85, align 2, !tbaa !40
+  %87 = zext i16 %86 to i32
+  %88 = add i32 %.1150.i209, %87                  ; 2 uses
+  %i.afa = and i32 %88, 2047
   %i.afb = zext nneg i32 %i.afa to i64
   %i.afc = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.afb
   %i.afd = load i8, ptr %i.afc, align 1, !tbaa !41
-  %49 = extractelement <4 x i32> %46, i64 1
-  %i.afe = and i32 %49, 2047
+  %89 = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 10
+  %90 = load i16, ptr %89, align 2, !tbaa !40
+  %91 = zext i16 %90 to i32
+  %92 = add i32 %.1122149.i, %91                  ; 2 uses
+  %i.afe = and i32 %92, 2047
   %i.aff = zext nneg i32 %i.afe to i64
   %i.afg = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.aff
   %i.afh = load i8, ptr %i.afg, align 1, !tbaa !41
-  %50 = extractelement <4 x i32> %46, i64 0
-  %i.afi = and i32 %50, 2047
+  %93 = load i16, ptr %i.aeu, align 2, !tbaa !40
+  %94 = zext i16 %93 to i32
+  %95 = add i32 %.1124148.i, %94                  ; 2 uses
+  %i.afi = and i32 %95, 2047
   %i.afj = zext nneg i32 %i.afi to i64
   %i.afk = getelementptr inbounds nuw i8, ptr %i.ace, i64 %i.afj
   %i.afl = load i8, ptr %i.afk, align 1, !tbaa !41
   store i8 %i.aez, ptr %i.aev, align 1, !tbaa !41
-  %i.afm = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 5
+  %i.afm = getelementptr inbounds nuw i8, ptr %.1128146.i, i64 5
   store i8 %i.afd, ptr %i.afm, align 1, !tbaa !41
-  %i.afn = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 6
+  %i.afn = getelementptr inbounds nuw i8, ptr %.1128146.i, i64 6
   store i8 %i.afh, ptr %i.afn, align 1, !tbaa !41
-  %i.afo = getelementptr inbounds nuw i8, ptr %.1128146.i.a, i64 7
+  %i.afo = getelementptr inbounds nuw i8, ptr %.1128146.i, i64 7
   store i8 %i.afl, ptr %i.afo, align 1, !tbaa !41
   %i.afp = icmp samesign ugt i32 %.1133.in145.i, 8
   br i1 %i.afp, label %.lr.ph.i208, label %horizontalAccumulateF.exit

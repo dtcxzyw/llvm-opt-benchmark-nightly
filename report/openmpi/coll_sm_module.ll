@@ -204,25 +204,19 @@ bb.h:                                             ; preds = %bb.e
   %i.be = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv ; 2 uses
   %i.bf = getelementptr i8, ptr %i.be, i64 -8
   %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !122
-  %i.bh = getelementptr inbounds [8 x i8], ptr %i.bg, i64 %i.w
+  %i.bh = getelementptr inbounds [8 x i8], ptr %i.bg, i64 %i.w ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.be, i64 24
   store ptr %i.bh, ptr %i.bi, align 8, !tbaa !122
-  %i.bj = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv ; 2 uses
-  %3 = getelementptr i8, ptr %i.bj, i64 24
-  %4 = load ptr, ptr %3, align 8, !tbaa !122
-  %i.bk = getelementptr inbounds [8 x i8], ptr %4, i64 %i.w
+  %i.bj = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv
+  %i.bk = getelementptr inbounds [8 x i8], ptr %i.bh, i64 %i.w ; 2 uses
   %i.bl = getelementptr i8, ptr %i.bj, i64 56
   store ptr %i.bk, ptr %i.bl, align 8, !tbaa !122
-  %i.bm = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv ; 2 uses
-  %5 = getelementptr i8, ptr %i.bm, i64 56
-  %6 = load ptr, ptr %5, align 8, !tbaa !122
-  %i.bn = getelementptr inbounds [8 x i8], ptr %6, i64 %i.w
+  %i.bm = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv
+  %i.bn = getelementptr inbounds [8 x i8], ptr %i.bk, i64 %i.w ; 2 uses
   %i.bo = getelementptr i8, ptr %i.bm, i64 88
   store ptr %i.bn, ptr %i.bo, align 8, !tbaa !122
-  %i.bp = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv ; 2 uses
-  %7 = getelementptr i8, ptr %i.bp, i64 88
-  %8 = load ptr, ptr %7, align 8, !tbaa !122
-  %i.bq = getelementptr inbounds [8 x i8], ptr %8, i64 %i.w
+  %i.bp = getelementptr [32 x i8], ptr %i.an, i64 %indvars.iv
+  %i.bq = getelementptr inbounds [8 x i8], ptr %i.bn, i64 %i.w
   %i.br = getelementptr i8, ptr %i.bp, i64 120
   store ptr %i.bq, ptr %i.br, align 8, !tbaa !122
   %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses

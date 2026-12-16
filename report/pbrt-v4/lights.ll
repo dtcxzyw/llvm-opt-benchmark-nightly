@@ -205,9 +205,9 @@ define linkonce_odr dso_local void @_ZN4pbrt15SummedAreaTableC2ERKNS_7Array2DIfE
   %i.q = load ptr, ptr %2, align 8, !tbaa !51
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.s = load ptr, ptr %i.r, align 8
-  %i.t = tail call noundef ptr %i.s(ptr noundef nonnull align 8 dereferenceable(8) %2, i64 noundef %i.p, i64 noundef 8), !inline_history !1384 ; 35 uses
+  %i.t = tail call noundef ptr %i.s(ptr noundef nonnull align 8 dereferenceable(8) %2, i64 noundef %i.p, i64 noundef 8), !inline_history !1384 ; 32 uses
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.t, i8 0, i64 %i.p, i1 false), !tbaa !393
-  %.pre = load i32, ptr %0, align 8, !tbaa !170   ; 27 uses
+  %.pre = load i32, ptr %0, align 8, !tbaa !170   ; 26 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 4
   %.pre65 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !171 ; 14 uses
   %.pre66 = load i32, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !170
@@ -225,7 +225,7 @@ define linkonce_odr dso_local void @_ZN4pbrt15SummedAreaTableC2ERKNS_7Array2DIfE
   %i.ae = sext i32 %i.ad to i64
   %i.af = getelementptr inbounds [4 x i8], ptr %i.y, i64 %i.ae
   %i.ag = load float, ptr %i.af, align 4, !tbaa !86
-  %i.ah = sub nsw i32 %.pre66, %.pre              ; 23 uses
+  %i.ah = sub nsw i32 %.pre66, %.pre              ; 22 uses
   %i.ai = mul i32 %i.ah, %.pre65                  ; 6 uses
   %i.aj = add i32 %.pre, %i.ai                    ; 6 uses
   %i.ak = sub i32 0, %i.aj
@@ -238,7 +238,7 @@ define linkonce_odr dso_local void @_ZN4pbrt15SummedAreaTableC2ERKNS_7Array2DIfE
 
 iter.check:                                       ; preds = %.lr.ph.preheader.i.i
   %i.ap = xor i32 %.pre, -1
-  %i.aq = sub i32 %i.ap, %i.ai                    ; 5 uses
+  %i.aq = sub i32 %i.ap, %i.ai                    ; 4 uses
   %wide.trip.count = zext nneg i32 %i.ah to i64   ; 5 uses
   %i.ar = add nsw i64 %wide.trip.count, -1        ; 5 uses
   %min.iters.check = icmp ult i32 %i.ah, 5
@@ -415,7 +415,7 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
   br i1 %i.ej, label %.lr.ph48, label %._crit_edge52.split
 
 .lr.ph48:                                         ; preds = %.preheader45
-  %i.ek = xor i32 %.pre65, -1                     ; 3 uses
+  %i.ek = xor i32 %.pre65, -1                     ; 2 uses
   %wide.trip.count57 = zext nneg i32 %i.ei to i64
   %i.el = add nsw i64 %wide.trip.count57, -1      ; 3 uses
   %xtraiter110 = and i64 %i.el, 1
@@ -441,23 +441,19 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.ex = sext i32 %i.ew to i64
   %i.ey = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.ex
   %i.ez = fpext float %i.er to double
-  %i.fa = fadd double %i.ev, %i.ez
+  %i.fa = fadd double %i.ev, %i.ez                ; 2 uses
   store double %i.fa, ptr %i.ey, align 8, !tbaa !393
   %i.fb = trunc i64 %indvars.iv to i32
-  %i.fc = add i32 %i.fb, 1                        ; 3 uses
+  %i.fc = add i32 %i.fb, 1                        ; 2 uses
   %i.fd = sub i32 %i.fc, %i.ac
   %i.fe = sext i32 %i.fd to i64
   %i.ff = getelementptr inbounds [4 x i8], ptr %i.y, i64 %i.fe
   %i.fg = load float, ptr %i.ff, align 4, !tbaa !86
-  %3 = add i32 %i.aq, %i.fc
-  %4 = sext i32 %3 to i64
-  %5 = getelementptr inbounds [8 x i8], ptr %i.t, i64 %4
-  %6 = load double, ptr %5, align 8, !tbaa !393
   %i.fh = sub i32 %i.fc, %i.aj
   %i.fi = sext i32 %i.fh to i64
   %i.fj = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.fi
   %i.fk = fpext float %i.fg to double
-  %i.fl = fadd double %6, %i.fk
+  %i.fl = fadd double %i.fa, %i.fk
   store double %i.fl, ptr %i.fj, align 8, !tbaa !393
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, %wide.trip.count
@@ -562,9 +558,9 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph48.new
   %i.id = sext i32 %i.ic to i64
   %i.ie = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.id
   %i.if = fpext float %i.hr to double
-  %i.ig = fadd double %i.hy, %i.if
+  %i.ig = fadd double %i.hy, %i.if                ; 2 uses
   store double %i.ig, ptr %i.ie, align 8, !tbaa !393
-  %indvars.iv.next55 = add nuw nsw i64 %indvars.iv54, 1 ; 3 uses
+  %indvars.iv.next55 = add nuw nsw i64 %indvars.iv54, 1 ; 2 uses
   %i.ih = trunc i64 %indvars.iv.next55 to i32
   %i.ii = sub i32 %i.ih, %i.w
   %i.ij = mul nsw i32 %i.ii, %i.aa
@@ -572,13 +568,6 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph48.new
   %i.il = sext i32 %i.ik to i64
   %i.im = getelementptr inbounds [4 x i8], ptr %i.y, i64 %i.il
   %i.in = load float, ptr %i.im, align 4, !tbaa !86
-  %7 = trunc nuw nsw i64 %indvars.iv.next55 to i32
-  %8 = add i32 %7, %i.ek
-  %9 = mul nsw i32 %8, %i.ah
-  %10 = sub i32 %9, %.pre
-  %11 = sext i32 %10 to i64
-  %12 = getelementptr inbounds [8 x i8], ptr %i.t, i64 %11
-  %13 = load double, ptr %12, align 8, !tbaa !393
   %i.io = trunc i64 %indvars.iv.next55 to i32
   %i.ip = sub i32 %i.io, %.pre65
   %i.iq = mul nsw i32 %i.ip, %i.ah
@@ -586,7 +575,7 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph48.new
   %i.is = sext i32 %i.ir to i64
   %i.it = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.is
   %i.iu = fpext float %i.in to double
-  %i.iv = fadd double %13, %i.iu
+  %i.iv = fadd double %i.ig, %i.iu
   store double %i.iv, ptr %i.it, align 8, !tbaa !393
   %indvars.iv.next55.1 = add nuw nsw i64 %indvars.iv54, 2 ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
@@ -600,7 +589,7 @@ bb.a:                                             ; preds = %bb.a, %.lr.ph48.new
   %i.ix = mul nsw i32 %i.iw, %i.aa
   %i.iy = sub i32 %i.ix, %i.v                     ; 4 uses
   %i.iz = sub nsw i32 %.03351, %.pre65
-  %i.ja = mul nsw i32 %i.iz, %i.ah                ; 8 uses
+  %i.ja = mul nsw i32 %i.iz, %i.ah                ; 7 uses
   %i.jb = add i32 %.03351, %i.gj
   %i.jc = mul nsw i32 %i.jb, %i.ah                ; 8 uses
   br i1 %min.iters.check91, label %scalar.ph.preheader, label %vector.scevcheck85
@@ -730,7 +719,11 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
 scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %scalar.ph.preheader
   %indvars.iv59.unr = phi i64 [ %indvars.iv59.ph, %scalar.ph.preheader ], [ %indvars.iv.next60.prol, %scalar.ph.prol ]
   %i.mm = icmp eq i64 %indvars.iv59.ph, %i.hk
-  br i1 %i.mm, label %._crit_edge, label %scalar.ph
+  br i1 %i.mm, label %._crit_edge, label %scalar.ph.preheader.new
+
+scalar.ph.preheader.new:                          ; preds = %scalar.ph.prol.loopexit
+  %invariant.op = sub i32 %i.jc, %.pre
+  br label %scalar.ph
 
 ._crit_edge52.split:                              ; preds = %._crit_edge, %.preheader45, %.preheader.lr.ph
   ret void
@@ -741,8 +734,8 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   %indvar.next = add i32 %indvar, 1
   br i1 %exitcond64.not, label %._crit_edge52.split, label %.preheader, !llvm.loop !1390
 
-scalar.ph:                                        ; preds = %scalar.ph.prol.loopexit, %scalar.ph
-  %indvars.iv59 = phi i64 [ %indvars.iv.next60.1, %scalar.ph ], [ %indvars.iv59.unr, %scalar.ph.prol.loopexit ] ; 3 uses
+scalar.ph:                                        ; preds = %scalar.ph, %scalar.ph.preheader.new
+  %indvars.iv59 = phi i64 [ %indvars.iv59.unr, %scalar.ph.preheader.new ], [ %indvars.iv.next60.1, %scalar.ph ] ; 3 uses
   %i.mo = trunc nuw nsw i64 %indvars.iv59 to i32  ; 3 uses
   %i.mp = add i32 %i.iy, %i.mo
   %i.mq = sext i32 %i.mp to i64
@@ -768,7 +761,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.nk = fpext float %i.ms to double
   %i.nl = fadd double %i.mx, %i.nk
   %i.nm = fadd double %i.nl, %i.nc
-  %i.nn = fsub double %i.nm, %i.ng
+  %i.nn = fsub double %i.nm, %i.ng                ; 2 uses
   store double %i.nn, ptr %i.nj, align 8, !tbaa !393
   %i.no = trunc i64 %indvars.iv59 to i32          ; 2 uses
   %i.np = add i32 %i.no, 1                        ; 2 uses
@@ -776,17 +769,12 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.nr = sext i32 %i.nq to i64
   %i.ns = getelementptr inbounds [4 x i8], ptr %i.y, i64 %i.nr
   %i.nt = load float, ptr %i.ns, align 4, !tbaa !86
-  %14 = sub i32 %i.no, %.pre                      ; 2 uses
-  %15 = add nsw i32 %14, %i.ja
-  %16 = sext i32 %15 to i64
-  %17 = getelementptr inbounds [8 x i8], ptr %i.t, i64 %16
-  %18 = load double, ptr %17, align 8, !tbaa !393
   %i.nu = sub i32 %i.np, %.pre                    ; 2 uses
   %i.nv = add nsw i32 %i.nu, %i.jc
   %i.nw = sext i32 %i.nv to i64
   %i.nx = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.nw
   %i.ny = load double, ptr %i.nx, align 8, !tbaa !393
-  %i.nz = add nsw i32 %14, %i.jc
+  %i.nz = add i32 %i.no, %invariant.op
   %i.oa = sext i32 %i.nz to i64
   %i.ob = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.oa
   %i.oc = load double, ptr %i.ob, align 8, !tbaa !393
@@ -794,7 +782,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.oe = sext i32 %i.od to i64
   %i.of = getelementptr inbounds [8 x i8], ptr %i.t, i64 %i.oe
   %i.og = fpext float %i.nt to double
-  %i.oh = fadd double %18, %i.og
+  %i.oh = fadd double %i.nn, %i.og
   %i.oi = fadd double %i.oh, %i.ny
   %i.oj = fsub double %i.oi, %i.oc
   store double %i.oj, ptr %i.of, align 8, !tbaa !393

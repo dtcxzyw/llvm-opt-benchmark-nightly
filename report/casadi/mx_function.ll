@@ -205,21 +205,20 @@ bb.kx:                                            ; preds = %bb.kg, %bb.kw, %bb.
 
 .lr.ph1390.1:                                     ; preds = %.split279, %.lr.ph1390
   %i.bfr = phi i64 [ %i.bfq, %.split279 ], [ %i.bfn, %.lr.ph1390 ]
-  %i.bfs = add i64 %i.bfr, %.0941.lcssa
+  %i.bfs = add i64 %i.bfr, %.0941.lcssa           ; 3 uses
   store i64 %i.bfs, ptr %i.bfm, align 8, !tbaa !171
-  %i.bft = getelementptr [8 x i8], ptr %i.bcj, i64 %.01651387 ; 2 uses
+  %i.bft = getelementptr [8 x i8], ptr %i.bcj, i64 %.01651387
   %i.bfu = getelementptr i8, ptr %i.bft, i64 8    ; 3 uses
   %i.bfv = load i64, ptr %i.bfu, align 8, !tbaa !171 ; 2 uses
   %i.bfw = icmp slt i64 %i.bfv, 0
   br i1 %i.bfw, label %.split279.1, label %bb.ky
 
 .split279.1:                                      ; preds = %.lr.ph1390.1
-  %59 = load i64, ptr %i.bft, align 8, !tbaa !171 ; 2 uses
-  store i64 %59, ptr %i.bfu, align 8, !tbaa !171
+  store i64 %i.bfs, ptr %i.bfu, align 8, !tbaa !171
   br label %bb.ky
 
 bb.ky:                                            ; preds = %.split279.1, %.lr.ph1390.1
-  %i.bfx = phi i64 [ %59, %.split279.1 ], [ %i.bfv, %.lr.ph1390.1 ]
+  %i.bfx = phi i64 [ %i.bfs, %.split279.1 ], [ %i.bfv, %.lr.ph1390.1 ]
   %i.bfy = add i64 %i.bfx, %.0941.lcssa
   store i64 %i.bfy, ptr %i.bfu, align 8, !tbaa !171
   %i.bfz = add nuw nsw i64 %.01651387, 2          ; 2 uses

@@ -205,7 +205,7 @@ declare void @__kmpc_dispatch_deinit(ptr, i32) local_unnamed_addr #16
 define linkonce_odr void @_ZN5faiss31HeapWithBucketsGenericCMaxFloatILj16ELj1EE7bs_addnEjjPKfjPfPi(i32 noundef %0, i32 noundef %1, ptr noalias noundef %2, i32 noundef %3, ptr noalias noundef %4, ptr noalias noundef %5) local_unnamed_addr #1 comdat align 2 {
 bb.a:
   %i.a = alloca [1 x [16 x float]], align 16      ; 8 uses
-  %i.b = alloca [1 x [16 x i32]], align 16        ; 7 uses
+  %i.b = alloca [1 x [16 x i32]], align 16        ; 21 uses
   %.not = icmp eq i32 %0, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph102
 
@@ -221,7 +221,21 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %i.b, i64 20 ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %i.b, i64 28 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
+  %13 = getelementptr inbounds nuw i8, ptr %i.b, i64 36 ; 2 uses
+  %14 = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 2 uses
+  %15 = getelementptr inbounds nuw i8, ptr %i.b, i64 44 ; 2 uses
+  %16 = getelementptr inbounds nuw i8, ptr %i.b, i64 48 ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %i.b, i64 52 ; 2 uses
+  %18 = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
+  %19 = getelementptr inbounds nuw i8, ptr %i.b, i64 60 ; 2 uses
   br label %.critedge
 
 ._crit_edge:                                      ; preds = %.critedge78._crit_edge, %bb.a
@@ -242,137 +256,214 @@ bb.a:
   br label %.preheader95
 
 .preheader.lr.ph:                                 ; preds = %.critedge
-  %i.l = mul i32 %.072101, %1
-  %6 = load <8 x i32>, ptr %i.b, align 16
-  %7 = load <8 x i32>, ptr %i.k, align 16
-  %8 = insertelement <8 x i32> poison, i32 %i.l, i64 0
-  %9 = shufflevector <8 x i32> %8, <8 x i32> poison, <8 x i32> zeroinitializer ; 2 uses
+  %i.l = mul i32 %.072101, %1                     ; 16 uses
+  %.promoted162 = load i32, ptr %i.b, align 16
+  %.promoted166 = load i32, ptr %6, align 4
+  %.promoted170 = load i32, ptr %7, align 8
+  %.promoted174 = load i32, ptr %8, align 4
+  %.promoted178 = load i32, ptr %9, align 16
+  %.promoted182 = load i32, ptr %10, align 4
+  %.promoted186 = load i32, ptr %11, align 8
+  %.promoted190 = load i32, ptr %12, align 4
+  %.promoted194 = load i32, ptr %i.k, align 16
+  %.promoted198 = load i32, ptr %13, align 4
+  %.promoted202 = load i32, ptr %14, align 8
+  %.promoted206 = load i32, ptr %15, align 4
+  %.promoted210 = load i32, ptr %16, align 16
+  %.promoted214 = load i32, ptr %17, align 4
+  %.promoted218 = load i32, ptr %18, align 8
+  %.promoted222 = load i32, ptr %19, align 4
   br label %.preheader
 
 .preheader95.loopexit:                            ; preds = %.preheader
+  store i32 %49, ptr %i.b, align 16
+  store i32 %51, ptr %6, align 4
+  store i32 %53, ptr %7, align 8
   store <4 x float> %i.af, ptr %i.a, align 16
-  store <4 x float> %32, ptr %i.h, align 16
-  store <8 x i32> %31, ptr %i.b, align 16
+  store i32 %55, ptr %8, align 4
+  store i32 %65, ptr %9, align 16
+  store i32 %67, ptr %10, align 4
+  store i32 %69, ptr %11, align 8
+  store <4 x float> %i.ay, ptr %i.h, align 16
+  store i32 %71, ptr %12, align 4
+  store i32 %82, ptr %i.k, align 16
+  store i32 %84, ptr %13, align 4
+  store i32 %86, ptr %14, align 8
   store <4 x float> %i.bq, ptr %i.i, align 16
+  store i32 %88, ptr %15, align 4
+  store i32 %98, ptr %16, align 16
+  store i32 %100, ptr %17, align 4
+  store i32 %102, ptr %18, align 8
   store <4 x float> %i.cj, ptr %i.j, align 16
-  store <8 x i32> %44, ptr %i.k, align 16
+  store i32 %104, ptr %19, align 4
   br label %.preheader95.preheader
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %.preheader
-  %.06998.a = phi i32 [ 0, %.preheader.lr.ph ], [ %i.cl, %.preheader ] ; 2 uses
-  %10 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ag, %.preheader ] ; 2 uses
-  %11 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.af, %.preheader ]
-  %12 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ay, %.preheader ] ; 2 uses
-  %13 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %32, %.preheader ]
-  %14 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.br, %.preheader ] ; 2 uses
-  %15 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.bq, %.preheader ]
-  %i.m = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ck, %.preheader ] ; 2 uses
-  %i.n = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.cj, %.preheader ]
-  %16 = phi <8 x i32> [ %6, %.preheader.lr.ph ], [ %31, %.preheader ]
-  %17 = phi <8 x i32> [ %7, %.preheader.lr.ph ], [ %44, %.preheader ]
-  %18 = insertelement <8 x i32> poison, i32 %.06998.a, i64 0
-  %19 = shufflevector <8 x i32> %18, <8 x i32> poison, <8 x i32> zeroinitializer ; 2 uses
-  %20 = or disjoint <8 x i32> %19, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %21 = add <8 x i32> %20, %9                     ; 9 uses
-  %22 = extractelement <8 x i32> %21, i64 0
-  %i.o = sext i32 %22 to i64
+  %20 = phi i32 [ %.promoted222, %.preheader.lr.ph ], [ %104, %.preheader ]
+  %21 = phi i32 [ %.promoted218, %.preheader.lr.ph ], [ %102, %.preheader ]
+  %22 = phi i32 [ %.promoted214, %.preheader.lr.ph ], [ %100, %.preheader ]
+  %23 = phi i32 [ %.promoted210, %.preheader.lr.ph ], [ %98, %.preheader ]
+  %24 = phi i32 [ %.promoted206, %.preheader.lr.ph ], [ %88, %.preheader ]
+  %25 = phi i32 [ %.promoted202, %.preheader.lr.ph ], [ %86, %.preheader ]
+  %26 = phi i32 [ %.promoted198, %.preheader.lr.ph ], [ %84, %.preheader ]
+  %27 = phi i32 [ %.promoted194, %.preheader.lr.ph ], [ %82, %.preheader ]
+  %28 = phi i32 [ %.promoted190, %.preheader.lr.ph ], [ %71, %.preheader ]
+  %29 = phi i32 [ %.promoted186, %.preheader.lr.ph ], [ %69, %.preheader ]
+  %.06998.a = phi i32 [ %.promoted182, %.preheader.lr.ph ], [ %67, %.preheader ]
+  %30 = phi i32 [ %.promoted178, %.preheader.lr.ph ], [ %65, %.preheader ]
+  %31 = phi i32 [ %.promoted174, %.preheader.lr.ph ], [ %55, %.preheader ]
+  %32 = phi i32 [ %.promoted170, %.preheader.lr.ph ], [ %53, %.preheader ]
+  %33 = phi i32 [ %.promoted166, %.preheader.lr.ph ], [ %51, %.preheader ]
+  %34 = phi i32 [ %.promoted162, %.preheader.lr.ph ], [ %49, %.preheader ]
+  %.06998 = phi i32 [ 0, %.preheader.lr.ph ], [ %i.cl, %.preheader ] ; 17 uses
+  %i.m = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ag, %.preheader ] ; 2 uses
+  %i.n = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.af, %.preheader ]
+  %35 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %72, %.preheader ] ; 2 uses
+  %36 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ay, %.preheader ]
+  %37 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.br, %.preheader ] ; 2 uses
+  %38 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.bq, %.preheader ]
+  %39 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.ck, %.preheader ] ; 2 uses
+  %40 = phi <4 x float> [ splat (float f0x7F7FFFFF), %.preheader.lr.ph ], [ %i.cj, %.preheader ]
+  %41 = add i32 %.06998, %i.l                     ; 2 uses
+  %i.o = sext i32 %41 to i64
   %i.p = getelementptr inbounds [4 x i8], ptr %2, i64 %i.o
   %i.q = load float, ptr %i.p, align 4, !tbaa !95
-  %23 = extractelement <8 x i32> %21, i64 1
-  %i.r = sext i32 %23 to i64
+  %42 = or disjoint i32 %.06998, 1
+  %43 = add i32 %42, %i.l                         ; 2 uses
+  %i.r = sext i32 %43 to i64
   %i.s = getelementptr inbounds [4 x i8], ptr %2, i64 %i.r
   %i.t = load float, ptr %i.s, align 4, !tbaa !95
-  %24 = extractelement <8 x i32> %21, i64 2
-  %i.u = sext i32 %24 to i64
+  %44 = or disjoint i32 %.06998, 2
+  %45 = add i32 %44, %i.l                         ; 2 uses
+  %i.u = sext i32 %45 to i64
   %i.v = getelementptr inbounds [4 x i8], ptr %2, i64 %i.u
   %i.w = load float, ptr %i.v, align 4, !tbaa !95
-  %25 = extractelement <8 x i32> %21, i64 3
-  %i.x = sext i32 %25 to i64
+  %46 = or disjoint i32 %.06998, 3
+  %47 = add i32 %46, %i.l                         ; 2 uses
+  %i.x = sext i32 %47 to i64
   %i.y = getelementptr inbounds [4 x i8], ptr %2, i64 %i.x
   %i.z = load float, ptr %i.y, align 4, !tbaa !95
   %i.aa = insertelement <4 x float> poison, float %i.q, i64 0
   %i.ab = insertelement <4 x float> %i.aa, float %i.t, i64 1
   %i.ac = insertelement <4 x float> %i.ab, float %i.w, i64 2
   %i.ad = insertelement <4 x float> %i.ac, float %i.z, i64 3 ; 3 uses
-  %i.ae = fcmp olt <4 x float> %i.ad, %10         ; 3 uses
-  %i.af = select <4 x i1> %i.ae, <4 x float> %i.ad, <4 x float> %11 ; 2 uses
-  %i.ag = select <4 x i1> %i.ae, <4 x float> %i.ad, <4 x float> %10
-  %26 = extractelement <8 x i32> %21, i64 4
-  %i.ah = sext i32 %26 to i64
+  %i.ae = fcmp olt <4 x float> %i.ad, %i.m        ; 6 uses
+  %48 = extractelement <4 x i1> %i.ae, i64 0
+  %49 = select i1 %48, i32 %41, i32 %34           ; 2 uses
+  %50 = extractelement <4 x i1> %i.ae, i64 1
+  %51 = select i1 %50, i32 %43, i32 %33           ; 2 uses
+  %52 = extractelement <4 x i1> %i.ae, i64 2
+  %53 = select i1 %52, i32 %45, i32 %32           ; 2 uses
+  %54 = extractelement <4 x i1> %i.ae, i64 3
+  %55 = select i1 %54, i32 %47, i32 %31           ; 2 uses
+  %i.af = select <4 x i1> %i.ae, <4 x float> %i.ad, <4 x float> %i.n ; 2 uses
+  %i.ag = select <4 x i1> %i.ae, <4 x float> %i.ad, <4 x float> %i.m
+  %56 = or disjoint i32 %.06998, 4
+  %57 = add i32 %56, %i.l                         ; 2 uses
+  %i.ah = sext i32 %57 to i64
   %i.ai = getelementptr inbounds [4 x i8], ptr %2, i64 %i.ah
   %i.aj = load float, ptr %i.ai, align 4, !tbaa !95
-  %27 = extractelement <8 x i32> %21, i64 5
-  %i.ak = sext i32 %27 to i64
+  %58 = or disjoint i32 %.06998, 5
+  %59 = add i32 %58, %i.l                         ; 2 uses
+  %i.ak = sext i32 %59 to i64
   %i.al = getelementptr inbounds [4 x i8], ptr %2, i64 %i.ak
   %i.am = load float, ptr %i.al, align 4, !tbaa !95
-  %28 = extractelement <8 x i32> %21, i64 6
-  %i.an = sext i32 %28 to i64
+  %60 = or disjoint i32 %.06998, 6
+  %61 = add i32 %60, %i.l                         ; 2 uses
+  %i.an = sext i32 %61 to i64
   %i.ao = getelementptr inbounds [4 x i8], ptr %2, i64 %i.an
   %i.ap = load float, ptr %i.ao, align 4, !tbaa !95
-  %29 = extractelement <8 x i32> %21, i64 7
-  %i.aq = sext i32 %29 to i64
+  %62 = or disjoint i32 %.06998, 7
+  %63 = add i32 %62, %i.l                         ; 2 uses
+  %i.aq = sext i32 %63 to i64
   %i.ar = getelementptr inbounds [4 x i8], ptr %2, i64 %i.aq
   %i.as = load float, ptr %i.ar, align 4, !tbaa !95
   %i.at = insertelement <4 x float> poison, float %i.aj, i64 0
   %i.au = insertelement <4 x float> %i.at, float %i.am, i64 1
   %i.av = insertelement <4 x float> %i.au, float %i.ap, i64 2
   %i.aw = insertelement <4 x float> %i.av, float %i.as, i64 3 ; 3 uses
-  %i.ax = fcmp olt <4 x float> %i.aw, %12         ; 3 uses
-  %30 = shufflevector <4 x i1> %i.ae, <4 x i1> %i.ax, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %31 = select <8 x i1> %30, <8 x i32> %21, <8 x i32> %16 ; 2 uses
-  %32 = select <4 x i1> %i.ax, <4 x float> %i.aw, <4 x float> %13 ; 2 uses
-  %i.ay = select <4 x i1> %i.ax, <4 x float> %i.aw, <4 x float> %12
-  %33 = or disjoint <8 x i32> %19, <i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %34 = add <8 x i32> %33, %9                     ; 9 uses
-  %35 = extractelement <8 x i32> %34, i64 0
-  %i.az = sext i32 %35 to i64
+  %i.ax = fcmp olt <4 x float> %i.aw, %35         ; 6 uses
+  %64 = extractelement <4 x i1> %i.ax, i64 0
+  %65 = select i1 %64, i32 %57, i32 %30           ; 2 uses
+  %66 = extractelement <4 x i1> %i.ax, i64 1
+  %67 = select i1 %66, i32 %59, i32 %.06998.a     ; 2 uses
+  %68 = extractelement <4 x i1> %i.ax, i64 2
+  %69 = select i1 %68, i32 %61, i32 %29           ; 2 uses
+  %70 = extractelement <4 x i1> %i.ax, i64 3
+  %71 = select i1 %70, i32 %63, i32 %28           ; 2 uses
+  %i.ay = select <4 x i1> %i.ax, <4 x float> %i.aw, <4 x float> %36 ; 2 uses
+  %72 = select <4 x i1> %i.ax, <4 x float> %i.aw, <4 x float> %35
+  %73 = or disjoint i32 %.06998, 8
+  %74 = add i32 %73, %i.l                         ; 2 uses
+  %i.az = sext i32 %74 to i64
   %i.ba = getelementptr inbounds [4 x i8], ptr %2, i64 %i.az
   %i.bb = load float, ptr %i.ba, align 4, !tbaa !95
-  %36 = extractelement <8 x i32> %34, i64 1
-  %i.bc = sext i32 %36 to i64
+  %75 = or disjoint i32 %.06998, 9
+  %76 = add i32 %75, %i.l                         ; 2 uses
+  %i.bc = sext i32 %76 to i64
   %i.bd = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bc
   %i.be = load float, ptr %i.bd, align 4, !tbaa !95
-  %37 = extractelement <8 x i32> %34, i64 2
-  %i.bf = sext i32 %37 to i64
+  %77 = or disjoint i32 %.06998, 10
+  %78 = add i32 %77, %i.l                         ; 2 uses
+  %i.bf = sext i32 %78 to i64
   %i.bg = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bf
   %i.bh = load float, ptr %i.bg, align 4, !tbaa !95
-  %38 = extractelement <8 x i32> %34, i64 3
-  %i.bi = sext i32 %38 to i64
+  %79 = or disjoint i32 %.06998, 11
+  %80 = add i32 %79, %i.l                         ; 2 uses
+  %i.bi = sext i32 %80 to i64
   %i.bj = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bi
   %i.bk = load float, ptr %i.bj, align 4, !tbaa !95
   %i.bl = insertelement <4 x float> poison, float %i.bb, i64 0
   %i.bm = insertelement <4 x float> %i.bl, float %i.be, i64 1
   %i.bn = insertelement <4 x float> %i.bm, float %i.bh, i64 2
   %i.bo = insertelement <4 x float> %i.bn, float %i.bk, i64 3 ; 3 uses
-  %i.bp = fcmp olt <4 x float> %i.bo, %14         ; 3 uses
-  %i.bq = select <4 x i1> %i.bp, <4 x float> %i.bo, <4 x float> %15 ; 2 uses
-  %i.br = select <4 x i1> %i.bp, <4 x float> %i.bo, <4 x float> %14
-  %39 = extractelement <8 x i32> %34, i64 4
-  %i.bs = sext i32 %39 to i64
+  %i.bp = fcmp olt <4 x float> %i.bo, %37         ; 6 uses
+  %81 = extractelement <4 x i1> %i.bp, i64 0
+  %82 = select i1 %81, i32 %74, i32 %27           ; 2 uses
+  %83 = extractelement <4 x i1> %i.bp, i64 1
+  %84 = select i1 %83, i32 %76, i32 %26           ; 2 uses
+  %85 = extractelement <4 x i1> %i.bp, i64 2
+  %86 = select i1 %85, i32 %78, i32 %25           ; 2 uses
+  %87 = extractelement <4 x i1> %i.bp, i64 3
+  %88 = select i1 %87, i32 %80, i32 %24           ; 2 uses
+  %i.bq = select <4 x i1> %i.bp, <4 x float> %i.bo, <4 x float> %38 ; 2 uses
+  %i.br = select <4 x i1> %i.bp, <4 x float> %i.bo, <4 x float> %37
+  %89 = or disjoint i32 %.06998, 12
+  %90 = add i32 %89, %i.l                         ; 2 uses
+  %i.bs = sext i32 %90 to i64
   %i.bt = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bs
   %i.bu = load float, ptr %i.bt, align 4, !tbaa !95
-  %40 = extractelement <8 x i32> %34, i64 5
-  %i.bv = sext i32 %40 to i64
+  %91 = or disjoint i32 %.06998, 13
+  %92 = add i32 %91, %i.l                         ; 2 uses
+  %i.bv = sext i32 %92 to i64
   %i.bw = getelementptr inbounds [4 x i8], ptr %2, i64 %i.bv
   %i.bx = load float, ptr %i.bw, align 4, !tbaa !95
-  %41 = extractelement <8 x i32> %34, i64 6
-  %i.by = sext i32 %41 to i64
+  %93 = or disjoint i32 %.06998, 14
+  %94 = add i32 %93, %i.l                         ; 2 uses
+  %i.by = sext i32 %94 to i64
   %i.bz = getelementptr inbounds [4 x i8], ptr %2, i64 %i.by
   %i.ca = load float, ptr %i.bz, align 4, !tbaa !95
-  %42 = extractelement <8 x i32> %34, i64 7
-  %i.cb = sext i32 %42 to i64
+  %95 = or disjoint i32 %.06998, 15
+  %96 = add i32 %95, %i.l                         ; 2 uses
+  %i.cb = sext i32 %96 to i64
   %i.cc = getelementptr inbounds [4 x i8], ptr %2, i64 %i.cb
   %i.cd = load float, ptr %i.cc, align 4, !tbaa !95
   %i.ce = insertelement <4 x float> poison, float %i.bu, i64 0
   %i.cf = insertelement <4 x float> %i.ce, float %i.bx, i64 1
   %i.cg = insertelement <4 x float> %i.cf, float %i.ca, i64 2
   %i.ch = insertelement <4 x float> %i.cg, float %i.cd, i64 3 ; 3 uses
-  %i.ci = fcmp olt <4 x float> %i.ch, %i.m        ; 3 uses
-  %43 = shufflevector <4 x i1> %i.bp, <4 x i1> %i.ci, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
-  %44 = select <8 x i1> %43, <8 x i32> %34, <8 x i32> %17 ; 2 uses
-  %i.cj = select <4 x i1> %i.ci, <4 x float> %i.ch, <4 x float> %i.n ; 2 uses
-  %i.ck = select <4 x i1> %i.ci, <4 x float> %i.ch, <4 x float> %i.m
-  %i.cl = add nuw i32 %.06998.a, 16               ; 2 uses
+  %i.ci = fcmp olt <4 x float> %i.ch, %39         ; 6 uses
+  %97 = extractelement <4 x i1> %i.ci, i64 0
+  %98 = select i1 %97, i32 %90, i32 %23           ; 2 uses
+  %99 = extractelement <4 x i1> %i.ci, i64 1
+  %100 = select i1 %99, i32 %92, i32 %22          ; 2 uses
+  %101 = extractelement <4 x i1> %i.ci, i64 2
+  %102 = select i1 %101, i32 %94, i32 %21         ; 2 uses
+  %103 = extractelement <4 x i1> %i.ci, i64 3
+  %104 = select i1 %103, i32 %96, i32 %20         ; 2 uses
+  %i.cj = select <4 x i1> %i.ci, <4 x float> %i.ch, <4 x float> %40 ; 2 uses
+  %i.ck = select <4 x i1> %i.ci, <4 x float> %i.ch, <4 x float> %39
+  %i.cl = add nuw i32 %.06998, 16                 ; 2 uses
   %i.cm = icmp ult i32 %i.cl, %i.c
   br i1 %i.cm, label %.preheader, label %.preheader95.loopexit, !llvm.loop !225
 

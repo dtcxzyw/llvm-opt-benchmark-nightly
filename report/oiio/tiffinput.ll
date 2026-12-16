@@ -205,7 +205,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit29:   ; preds = %bb.n
 
 .preheader.lr.ph.split.i:                         ; preds = %.preheader.lr.ph.i
   %i.bh = icmp sgt i32 %6, 1
-  %i.bi = zext nneg i32 %5 to i64                 ; 12 uses
+  %i.bi = zext nneg i32 %5 to i64                 ; 11 uses
   br i1 %i.bh, label %.preheader.us.preheader.i, label %_ZN11OpenImageIO4v3_19TIFFInput25undo_horizontal_predictorIhEEvPT_PKS3_iii.exit
 
 .preheader.us.preheader.i:                        ; preds = %.preheader.lr.ph.split.i
@@ -236,7 +236,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit29:   ; preds = %bb.n
 
 .lver.check:                                      ; preds = %._crit_edge.us.us.i, %.preheader.us.i
   %indvars.iv54.i = phi i64 [ %indvars.iv.next55.i, %._crit_edge.us.us.i ], [ 0, %.preheader.us.i ] ; 4 uses
-  %i.bq = getelementptr inbounds nuw i8, ptr %.03241.us.i, i64 %indvars.iv54.i ; 3 uses
+  %i.bq = getelementptr inbounds nuw i8, ptr %.03241.us.i, i64 %indvars.iv54.i ; 2 uses
   %invariant.gep90 = getelementptr inbounds nuw i8, ptr %.03241.us.i, i64 %indvars.iv54.i ; 8 uses
   br i1 %ident.check.not, label %.ph, label %.ph.lver.orig.preheader
 
@@ -244,7 +244,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit29:   ; preds = %bb.n
   br i1 %i.bm, label %.ph.lver.orig.epil.preheader, label %.ph.lver.orig
 
 .ph.lver.orig:                                    ; preds = %.ph.lver.orig.preheader, %.ph.lver.orig
-  %indvars.iv49.i.lver.orig = phi i64 [ %indvars.iv.next50.i.lver.orig.1, %.ph.lver.orig ], [ 1, %.ph.lver.orig.preheader ] ; 5 uses
+  %indvars.iv49.i.lver.orig = phi i64 [ %indvars.iv.next50.i.lver.orig.1, %.ph.lver.orig ], [ 1, %.ph.lver.orig.preheader ] ; 4 uses
   %niter119 = phi i64 [ %niter119.next.1, %.ph.lver.orig ], [ 0, %.ph.lver.orig.preheader ]
   %i.br = add nsw i64 %indvars.iv49.i.lver.orig, -1
   %i.bs = mul nuw nsw i64 %i.br, %i.bi
@@ -253,16 +253,13 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit29:   ; preds = %bb.n
   %i.bu = mul nuw nsw i64 %indvars.iv49.i.lver.orig, %i.bi
   %gep91.lver.orig = getelementptr inbounds nuw i8, ptr %invariant.gep90, i64 %i.bu ; 2 uses
   %i.bv = load i8, ptr %gep91.lver.orig, align 1, !tbaa !309
-  %i.bw = add i8 %i.bv, %i.bt
+  %i.bw = add i8 %i.bv, %i.bt                     ; 2 uses
   store i8 %i.bw, ptr %gep91.lver.orig, align 1, !tbaa !309
   %indvars.iv.next50.i.lver.orig = add nuw nsw i64 %indvars.iv49.i.lver.orig, 1
-  %9 = mul nuw nsw i64 %indvars.iv49.i.lver.orig, %i.bi
-  %gep.i.lver.orig.1 = getelementptr i8, ptr %i.bq, i64 %9
-  %10 = load i8, ptr %gep.i.lver.orig.1, align 1, !tbaa !309
   %i.bx = mul nuw nsw i64 %indvars.iv.next50.i.lver.orig, %i.bi
   %gep91.lver.orig.1 = getelementptr inbounds nuw i8, ptr %invariant.gep90, i64 %i.bx ; 2 uses
   %i.by = load i8, ptr %gep91.lver.orig.1, align 1, !tbaa !309
-  %i.bz = add i8 %i.by, %10
+  %i.bz = add i8 %i.by, %i.bw
   store i8 %i.bz, ptr %gep91.lver.orig.1, align 1, !tbaa !309
   %indvars.iv.next50.i.lver.orig.1 = add nuw nsw i64 %indvars.iv49.i.lver.orig, 2 ; 2 uses
   %niter119.next.1 = add nuw i64 %niter119, 2     ; 2 uses
@@ -386,7 +383,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit30:   ; preds = %bb.q
 
 .preheader.lr.ph.split.i32:                       ; preds = %.preheader.lr.ph.i31
   %i.dk = icmp sgt i32 %6, 1
-  %i.dl = zext nneg i32 %5 to i64                 ; 12 uses
+  %i.dl = zext nneg i32 %5 to i64                 ; 11 uses
   br i1 %i.dk, label %.preheader.us.preheader.i42, label %_ZN11OpenImageIO4v3_19TIFFInput25undo_horizontal_predictorIhEEvPT_PKS3_iii.exit
 
 .preheader.us.preheader.i42:                      ; preds = %.preheader.lr.ph.split.i32
@@ -418,7 +415,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit30:   ; preds = %bb.q
 
 .lver.check97:                                    ; preds = %._crit_edge.us.us.i56, %.preheader.us.i45
   %indvars.iv54.i50 = phi i64 [ %indvars.iv.next55.i57, %._crit_edge.us.us.i56 ], [ 0, %.preheader.us.i45 ] ; 4 uses
-  %i.du = getelementptr inbounds nuw [2 x i8], ptr %.03241.us.i47, i64 %indvars.iv54.i50 ; 3 uses
+  %i.du = getelementptr inbounds nuw [2 x i8], ptr %.03241.us.i47, i64 %indvars.iv54.i50 ; 2 uses
   %invariant.gep = getelementptr inbounds nuw [2 x i8], ptr %.03241.us.i47, i64 %indvars.iv54.i50 ; 8 uses
   br i1 %ident.check96.not, label %.ph98, label %.ph98.lver.orig.preheader
 
@@ -426,7 +423,7 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit30:   ; preds = %bb.q
   br i1 %i.dq, label %.ph98.lver.orig.epil.preheader, label %.ph98.lver.orig
 
 .ph98.lver.orig:                                  ; preds = %.ph98.lver.orig.preheader, %.ph98.lver.orig
-  %indvars.iv49.i52.lver.orig = phi i64 [ %indvars.iv.next50.i54.lver.orig.1, %.ph98.lver.orig ], [ 1, %.ph98.lver.orig.preheader ] ; 5 uses
+  %indvars.iv49.i52.lver.orig = phi i64 [ %indvars.iv.next50.i54.lver.orig.1, %.ph98.lver.orig ], [ 1, %.ph98.lver.orig.preheader ] ; 4 uses
   %niter = phi i64 [ %niter.next.1, %.ph98.lver.orig ], [ 0, %.ph98.lver.orig.preheader ]
   %i.dv = add nsw i64 %indvars.iv49.i52.lver.orig, -1
   %i.dw = mul nuw nsw i64 %i.dv, %i.dl
@@ -435,16 +432,13 @@ _ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit30:   ; preds = %bb.q
   %i.dy = mul nuw nsw i64 %indvars.iv49.i52.lver.orig, %i.dl
   %gep.lver.orig = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep, i64 %i.dy ; 2 uses
   %i.dz = load i16, ptr %gep.lver.orig, align 2, !tbaa !386
-  %i.ea = add i16 %i.dz, %i.dx
+  %i.ea = add i16 %i.dz, %i.dx                    ; 2 uses
   store i16 %i.ea, ptr %gep.lver.orig, align 2, !tbaa !386
   %indvars.iv.next50.i54.lver.orig = add nuw nsw i64 %indvars.iv49.i52.lver.orig, 1
-  %11 = mul nuw nsw i64 %indvars.iv49.i52.lver.orig, %i.dl
-  %gep.i53.lver.orig.1 = getelementptr [2 x i8], ptr %i.du, i64 %11
-  %12 = load i16, ptr %gep.i53.lver.orig.1, align 2, !tbaa !386
   %i.eb = mul nuw nsw i64 %indvars.iv.next50.i54.lver.orig, %i.dl
   %gep.lver.orig.1 = getelementptr inbounds nuw [2 x i8], ptr %invariant.gep, i64 %i.eb ; 2 uses
   %i.ec = load i16, ptr %gep.lver.orig.1, align 2, !tbaa !386
-  %i.ed = add i16 %i.ec, %12
+  %i.ed = add i16 %i.ec, %i.ea
   store i16 %i.ed, ptr %gep.lver.orig.1, align 2, !tbaa !386
   %indvars.iv.next50.i54.lver.orig.1 = add nuw nsw i64 %indvars.iv49.i52.lver.orig, 2 ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses

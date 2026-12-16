@@ -204,17 +204,15 @@ _ZNSt12_Vector_baseISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1
   br i1 %.not14.i.i.i, label %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt12_Vector_baseISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_M_allocateEm.exit, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i
-  %.016.i.i.i = phi ptr [ %i.as, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.o, %_ZNSt12_Vector_baseISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_M_allocateEm.exit ] ; 6 uses
+  %.016.i.i.i = phi ptr [ %i.as, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.o, %_ZNSt12_Vector_baseISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_M_allocateEm.exit ] ; 5 uses
   %.0915.i.i.i = phi ptr [ %i.ar, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.p, %_ZNSt12_Vector_baseISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_M_allocateEm.exit ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !850)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !851)
-  %2 = load i64, ptr %.0915.i.i.i, align 8, !alias.scope !851
-  store i64 %2, ptr %.016.i.i.i, align 8, !alias.scope !850
-  %i.r = getelementptr inbounds nuw i8, ptr %.016.i.i.i, i64 8
-  %3 = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 8 ; 2 uses
-  %4 = load i64, ptr %3, align 8, !tbaa !198, !alias.scope !851 ; 2 uses
-  store i64 %4, ptr %i.r, align 8, !tbaa !198, !alias.scope !850
-  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %4
+  %i.r = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 8 ; 2 uses
+  %2 = load i64, ptr %i.r, align 8, !tbaa !198, !alias.scope !851
+  %3 = load <2 x i64>, ptr %.0915.i.i.i, align 8, !alias.scope !851
+  store <2 x i64> %3, ptr %.016.i.i.i, align 8, !alias.scope !850
+  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %2
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !62, !noalias !852
   %i.u = getelementptr inbounds nuw i8, ptr %.016.i.i.i, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 16 ; 2 uses
@@ -262,7 +260,7 @@ bb.f:                                             ; preds = %_ZNSt4pairIN2cv5gim
   unreachable
 
 _ZN2cv4util7variantIJPNS_4UMatEPNS_3MatEPNS_4RMatEPNS_7Scalar_IdEEPNS_10MediaFrameENS_6detail9VectorRefENSD_9OpaqueRefEEED2Ev.exit.i.i.i.i.i: ; preds = %_ZNSt4pairIN2cv5gimpl6RcDescENS0_4util7variantIJPNS0_4UMatEPNS0_3MatEPNS0_4RMatEPNS0_7Scalar_IdEEPNS0_10MediaFrameENS0_6detail9VectorRefENSG_9OpaqueRefEEEEEC2EOSK_.exit.i.i.i.i
-  %i.am = load i64, ptr %3, align 8, !tbaa !198, !alias.scope !851
+  %i.am = load i64, ptr %i.r, align 8, !tbaa !198, !alias.scope !851
   %i.an = getelementptr inbounds nuw [8 x i8], ptr @constinit.57, i64 %i.am
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !62, !noalias !852
   invoke void %i.ao(ptr noundef nonnull %i.v)
@@ -665,14 +663,12 @@ _ZNKSt6vectorIN2cv5gimpl4DataESaIS2_EE12_M_check_lenEmPKc.exit: ; preds = %bb.a
   tail call void @llvm.assume(i1 %.not.i)
   %i.o = mul nuw nsw i64 %i.l, 112
   %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #29 ; 4 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n ; 6 uses
-  %3 = load i64, ptr %2, align 8
-  store i64 %3, ptr %i.q, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load i64, ptr %4, align 8, !tbaa !196      ; 2 uses
-  store i64 %5, ptr %i.r, align 8, !tbaa !196
-  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.62, i64 %5
+  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.n ; 5 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %3 = load i64, ptr %i.r, align 8, !tbaa !196
+  %4 = load <2 x i64>, ptr %2, align 8
+  store <2 x i64> %4, ptr %i.q, align 8
+  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.62, i64 %3
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !62
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -842,17 +838,15 @@ bb.a:
   br i1 %.not14.i.i, label %_ZSt12__relocate_aIPN2cv5gimpl4DataES3_SaIS2_EET0_T_S6_S5_RT1_.exit, label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %_ZSt19__relocate_object_aIN2cv5gimpl4DataES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i
-  %.016.i.i = phi ptr [ %i.ae, %_ZSt19__relocate_object_aIN2cv5gimpl4DataES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i ], [ %2, %bb.a ] ; 7 uses
+  %.016.i.i = phi ptr [ %i.ae, %_ZSt19__relocate_object_aIN2cv5gimpl4DataES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i ], [ %2, %bb.a ] ; 6 uses
   %.0915.i.i = phi ptr [ %i.ad, %_ZSt19__relocate_object_aIN2cv5gimpl4DataES2_SaIS2_EEvPT_PT0_RT1_.exit.i.i ], [ %0, %bb.a ] ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !942)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !943)
-  %4 = load i64, ptr %.0915.i.i, align 8, !alias.scope !943
-  store i64 %4, ptr %.016.i.i, align 8, !alias.scope !942
-  %i.a = getelementptr inbounds nuw i8, ptr %.016.i.i, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.0915.i.i, i64 8 ; 2 uses
-  %6 = load i64, ptr %5, align 8, !tbaa !196, !alias.scope !943 ; 2 uses
-  store i64 %6, ptr %i.a, align 8, !tbaa !196, !alias.scope !942
-  %i.b = getelementptr inbounds nuw [8 x i8], ptr @constinit.62, i64 %6
+  %i.a = getelementptr inbounds nuw i8, ptr %.0915.i.i, i64 8 ; 2 uses
+  %4 = load i64, ptr %i.a, align 8, !tbaa !196, !alias.scope !943
+  %5 = load <2 x i64>, ptr %.0915.i.i, align 8, !alias.scope !943
+  store <2 x i64> %5, ptr %.016.i.i, align 8, !alias.scope !942
+  %i.b = getelementptr inbounds nuw [8 x i8], ptr @constinit.62, i64 %4
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !62, !noalias !944
   %i.d = getelementptr inbounds nuw i8, ptr %.016.i.i, i64 16
   %i.e = getelementptr inbounds nuw i8, ptr %.0915.i.i, i64 16 ; 2 uses
@@ -904,7 +898,7 @@ bb.d:                                             ; preds = %_ZN2cv5gimpl4DataC2
   unreachable
 
 _ZN2cv4util7variantIJNS0_9monostateESt8functionIFvRNS_6detail9VectorRefEEES3_IFvRNS4_9OpaqueRefEEEEED2Ev.exit.i.i.i.i: ; preds = %_ZN2cv5gimpl4DataC2EOS1_.exit.i.i.i
-  %i.y = load i64, ptr %5, align 8, !tbaa !196, !alias.scope !943
+  %i.y = load i64, ptr %i.a, align 8, !tbaa !196, !alias.scope !943
   %i.z = getelementptr inbounds nuw [8 x i8], ptr @constinit.58, i64 %i.y
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !62, !noalias !944
   invoke void %i.aa(ptr noundef nonnull %i.e)
@@ -1307,17 +1301,15 @@ _ZNSt16allocator_traitsISaISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UM
   br i1 %.not14.i.i.i, label %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_ZNSt16allocator_traitsISaISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEEEE9constructISL_JRKS3_SK_EEEvRSM_PT_DpOT0_.exit, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i
-  %.016.i.i.i = phi ptr [ %i.as, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.p, %_ZNSt16allocator_traitsISaISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEEEE9constructISL_JRKS3_SK_EEEvRSM_PT_DpOT0_.exit ] ; 6 uses
+  %.016.i.i.i = phi ptr [ %i.as, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.p, %_ZNSt16allocator_traitsISaISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEEEE9constructISL_JRKS3_SK_EEEvRSM_PT_DpOT0_.exit ] ; 5 uses
   %.0915.i.i.i = phi ptr [ %i.ar, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i ], [ %i.c, %_ZNSt16allocator_traitsISaISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEEEE9constructISL_JRKS3_SK_EEEvRSM_PT_DpOT0_.exit ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !993)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !994)
-  %4 = load i64, ptr %.0915.i.i.i, align 8, !alias.scope !994
-  store i64 %4, ptr %.016.i.i.i, align 8, !alias.scope !993
-  %i.r = getelementptr inbounds nuw i8, ptr %.016.i.i.i, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 8 ; 2 uses
-  %6 = load i64, ptr %5, align 8, !tbaa !198, !alias.scope !994 ; 2 uses
-  store i64 %6, ptr %i.r, align 8, !tbaa !198, !alias.scope !993
-  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %6
+  %i.r = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 8 ; 2 uses
+  %4 = load i64, ptr %i.r, align 8, !tbaa !198, !alias.scope !994
+  %5 = load <2 x i64>, ptr %.0915.i.i.i, align 8, !alias.scope !994
+  store <2 x i64> %5, ptr %.016.i.i.i, align 8, !alias.scope !993
+  %i.s = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %4
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !62, !noalias !995
   %i.u = getelementptr inbounds nuw i8, ptr %.016.i.i.i, i64 16
   %i.v = getelementptr inbounds nuw i8, ptr %.0915.i.i.i, i64 16 ; 2 uses
@@ -1365,7 +1357,7 @@ bb.e:                                             ; preds = %_ZNSt4pairIN2cv5gim
   unreachable
 
 _ZN2cv4util7variantIJPNS_4UMatEPNS_3MatEPNS_4RMatEPNS_7Scalar_IdEEPNS_10MediaFrameENS_6detail9VectorRefENSD_9OpaqueRefEEED2Ev.exit.i.i.i.i.i: ; preds = %_ZNSt4pairIN2cv5gimpl6RcDescENS0_4util7variantIJPNS0_4UMatEPNS0_3MatEPNS0_4RMatEPNS0_7Scalar_IdEEPNS0_10MediaFrameENS0_6detail9VectorRefENSG_9OpaqueRefEEEEEC2EOSK_.exit.i.i.i.i
-  %i.am = load i64, ptr %5, align 8, !tbaa !198, !alias.scope !994
+  %i.am = load i64, ptr %i.r, align 8, !tbaa !198, !alias.scope !994
   %i.an = getelementptr inbounds nuw [8 x i8], ptr @constinit.57, i64 %i.am
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !62, !noalias !995
   invoke void %i.ao(ptr noundef nonnull %i.v)
@@ -1391,17 +1383,15 @@ _ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEP
   br i1 %.not14.i.i.i27, label %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit37, label %.lr.ph.i.i.i28
 
 .lr.ph.i.i.i28:                                   ; preds = %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i34
-  %.016.i.i.i29 = phi ptr [ %i.bv, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i34 ], [ %i.at, %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit ] ; 6 uses
+  %.016.i.i.i29 = phi ptr [ %i.bv, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i34 ], [ %i.at, %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit ] ; 5 uses
   %.0915.i.i.i30 = phi ptr [ %i.bu, %_ZSt19__relocate_object_aISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESL_SaISL_EEvPT_PT0_RT1_.exit.i.i.i34 ], [ %1, %_ZNSt6vectorISt4pairIN2cv5gimpl6RcDescENS1_4util7variantIJPNS1_4UMatEPNS1_3MatEPNS1_4RMatEPNS1_7Scalar_IdEEPNS1_10MediaFrameENS1_6detail9VectorRefENSH_9OpaqueRefEEEEESaISL_EE11_S_relocateEPSL_SO_SO_RSM_.exit ] ; 6 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !996)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !997)
-  %7 = load i64, ptr %.0915.i.i.i30, align 8, !alias.scope !997
-  store i64 %7, ptr %.016.i.i.i29, align 8, !alias.scope !996
-  %i.au = getelementptr inbounds nuw i8, ptr %.016.i.i.i29, i64 8
-  %8 = getelementptr inbounds nuw i8, ptr %.0915.i.i.i30, i64 8 ; 2 uses
-  %9 = load i64, ptr %8, align 8, !tbaa !198, !alias.scope !997 ; 2 uses
-  store i64 %9, ptr %i.au, align 8, !tbaa !198, !alias.scope !996
-  %i.av = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %9
+  %i.au = getelementptr inbounds nuw i8, ptr %.0915.i.i.i30, i64 8 ; 2 uses
+  %6 = load i64, ptr %i.au, align 8, !tbaa !198, !alias.scope !997
+  %7 = load <2 x i64>, ptr %.0915.i.i.i30, align 8, !alias.scope !997
+  store <2 x i64> %7, ptr %.016.i.i.i29, align 8, !alias.scope !996
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr @constinit.63, i64 %6
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !62, !noalias !998
   %i.ax = getelementptr inbounds nuw i8, ptr %.016.i.i.i29, i64 16
   %i.ay = getelementptr inbounds nuw i8, ptr %.0915.i.i.i30, i64 16 ; 2 uses
@@ -1449,7 +1439,7 @@ bb.i:                                             ; preds = %_ZNSt4pairIN2cv5gim
   unreachable
 
 _ZN2cv4util7variantIJPNS_4UMatEPNS_3MatEPNS_4RMatEPNS_7Scalar_IdEEPNS_10MediaFrameENS_6detail9VectorRefENSD_9OpaqueRefEEED2Ev.exit.i.i.i.i.i33: ; preds = %_ZNSt4pairIN2cv5gimpl6RcDescENS0_4util7variantIJPNS0_4UMatEPNS0_3MatEPNS0_4RMatEPNS0_7Scalar_IdEEPNS0_10MediaFrameENS0_6detail9VectorRefENSG_9OpaqueRefEEEEEC2EOSK_.exit.i.i.i.i32
-  %i.bp = load i64, ptr %8, align 8, !tbaa !198, !alias.scope !997
+  %i.bp = load i64, ptr %i.au, align 8, !tbaa !198, !alias.scope !997
   %i.bq = getelementptr inbounds nuw [8 x i8], ptr @constinit.57, i64 %i.bp
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !62, !noalias !998
   invoke void %i.br(ptr noundef nonnull %i.ay)

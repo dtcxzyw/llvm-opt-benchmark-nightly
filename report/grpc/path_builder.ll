@@ -204,7 +204,7 @@ bb.ch:                                            ; preds = %.lr.ph.i.i.i.i.i72.
   store ptr %i.po, ptr %.01321.i.i.i.i.i.i.i, align 8, !tbaa !273
   %i.pp = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 40
   %i.pq = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 8 ; 2 uses
-  %i.pr = load ptr, ptr %i.pq, align 8, !tbaa !303
+  %i.pr = load ptr, ptr %i.pq, align 8, !tbaa !303 ; 3 uses
   store ptr null, ptr %i.pq, align 8, !tbaa !303
   store ptr %i.pr, ptr %i.pp, align 8, !tbaa !303
   store ptr null, ptr %.020.i.i.i.i.i.i.i, align 8, !tbaa !273
@@ -216,10 +216,9 @@ bb.ch:                                            ; preds = %.lr.ph.i.i.i.i.i72.
   %i.pv = load ptr, ptr %i.pu, align 8, !tbaa !273
   store ptr %i.pv, ptr %.013.i.i.i.i.i.i.i, align 8, !tbaa !273
   %i.pw = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 72
-  %i.px = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 40 ; 2 uses
-  %32 = load ptr, ptr %i.px, align 8, !tbaa !303  ; 2 uses
+  %i.px = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 40
   store ptr null, ptr %i.px, align 8, !tbaa !303
-  store ptr %32, ptr %i.pw, align 8, !tbaa !303
+  store ptr %i.pr, ptr %i.pw, align 8, !tbaa !303
   store ptr null, ptr %i.pu, align 8, !tbaa !273
   %i.py = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 80
   %i.pz = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i.i.i, i64 48
@@ -230,7 +229,7 @@ bb.ch:                                            ; preds = %.lr.ph.i.i.i.i.i72.
   br i1 %.not.i.i.i.i.i.i74.i.1, label %._crit_edge.i.i.loopexit.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !5839
 
 ._crit_edge.i.i.loopexit.i.i.i.i.i:               ; preds = %.lr.ph.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit
-  %.lcssa644 = phi ptr [ %.lcssa644.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ], [ %32, %.lr.ph.i.i.i.i.i.i.i ]
+  %.lcssa644 = phi ptr [ %.lcssa644.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ], [ %i.pr, %.lr.ph.i.i.i.i.i.i.i ]
   %.lcssa643 = phi ptr [ %.lcssa643.unr, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ], [ %i.qa, %.lr.ph.i.i.i.i.i.i.i ] ; 2 uses
   %.pre.i.i.i.i.i = load ptr, ptr %.lcssa643, align 8, !tbaa !273
   br label %_ZSt29__uninitialized_construct_bufIPN4bssl12_GLOBAL__N_111IssuerEntryEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.i.i

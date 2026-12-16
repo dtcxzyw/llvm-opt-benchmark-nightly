@@ -204,9 +204,9 @@ vext_ldst_stride.exit:                            ; preds = %.lr.ph.i.i, %._crit
 define dso_local void @helper_vse64_v(ptr noundef %0, ptr nofree noundef readnone captures(none) %1, i64 noundef %2, ptr noundef %3, i32 noundef %4) local_unnamed_addr #2 {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64                  ; 2 uses
-  %i.b = alloca ptr, align 8                      ; 12 uses
+  %i.b = alloca ptr, align 8                      ; 11 uses
   %i.c = alloca i32, align 4                      ; 5 uses
-  %i.d = alloca ptr, align 8                      ; 12 uses
+  %i.d = alloca ptr, align 8                      ; 11 uses
   %i.e = alloca i32, align 4                      ; 5 uses
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 4616
   %i.g = load i32, ptr %i.f, align 8              ; 12 uses
@@ -503,7 +503,7 @@ bb.p:                                             ; preds = %bb.p, %.preheader47
   %i.dx = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.dw
   %i.dy = load i64, ptr %i.dx, align 8
   store i64 %i.dy, ptr %i.ds, align 1
-  %i.dz = load ptr, ptr %i.b, align 8
+  %i.dz = load ptr, ptr %i.b, align 8             ; 2 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 8 ; 2 uses
   store ptr %i.ea, ptr %i.b, align 8
   %i.eb = trunc i64 %indvars.iv107 to i32
@@ -514,8 +514,7 @@ bb.p:                                             ; preds = %bb.p, %.preheader47
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ef
   %i.eh = load i64, ptr %i.eg, align 8
   store i64 %i.eh, ptr %i.ea, align 1
-  %5 = load ptr, ptr %i.b, align 8
-  %i.ei = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
+  %i.ei = getelementptr inbounds nuw i8, ptr %i.dz, i64 16 ; 4 uses
   store ptr %i.ei, ptr %i.b, align 8
   %indvars.iv.next108.1 = add nuw nsw i64 %indvars.iv107, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
@@ -891,7 +890,7 @@ bb.ah:                                            ; preds = %bb.ah, %.preheader
   %i.jn = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.jm
   %i.jo = load i64, ptr %i.jn, align 8
   store i64 %i.jo, ptr %i.ji, align 1
-  %i.jp = load ptr, ptr %i.d, align 8
+  %i.jp = load ptr, ptr %i.d, align 8             ; 2 uses
   %i.jq = getelementptr inbounds nuw i8, ptr %i.jp, i64 8 ; 2 uses
   store ptr %i.jq, ptr %i.d, align 8
   %i.jr = trunc i64 %indvars.iv130 to i32
@@ -902,8 +901,7 @@ bb.ah:                                            ; preds = %bb.ah, %.preheader
   %i.jw = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.jv
   %i.jx = load i64, ptr %i.jw, align 8
   store i64 %i.jx, ptr %i.jq, align 1
-  %6 = load ptr, ptr %i.d, align 8
-  %i.jy = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 4 uses
+  %i.jy = getelementptr inbounds nuw i8, ptr %i.jp, i64 16 ; 4 uses
   store ptr %i.jy, ptr %i.d, align 8
   %indvars.iv.next131.1 = add nuw nsw i64 %indvars.iv130, 2 ; 2 uses
   %niter234.next.1 = add i64 %niter234, 2         ; 2 uses

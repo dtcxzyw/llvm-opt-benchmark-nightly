@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.bw = load float, ptr %i.bv, align 4, !tbaa !12
   %i.bx = load float, ptr %i.bu, align 4, !tbaa !12
   %i.by = fmul reassoc nsz arcp contract afn float %i.bx, %i.bt
-  %i.bz = fsub reassoc nsz arcp contract afn float %i.bw, %i.by
+  %i.bz = fsub reassoc nsz arcp contract afn float %i.bw, %i.by ; 2 uses
   store float %i.bz, ptr %i.bv, align 4, !tbaa !12
   %i.ca = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %indvars.iv82 ; 2 uses
   %i.cb = load float, ptr %i.ca, align 4, !tbaa !12
@@ -213,12 +213,10 @@ bb.b:                                             ; preds = %.lr.ph
   store float %i.cd, ptr %i.ca, align 4, !tbaa !12
   %indvars.iv.next83 = add nuw nsw i64 %indvars.iv82, 1 ; 3 uses
   %i.ce = mul i64 %indvars.iv.next83, 12
-  %3 = getelementptr i8, ptr %1, i64 %i.ce        ; 2 uses
-  %i.cf = getelementptr i8, ptr %3, i64 -4
-  %4 = load float, ptr %i.cf, align 4, !tbaa !12
-  %i.cg = getelementptr i8, ptr %3, i64 -8
+  %i.cf = getelementptr i8, ptr %1, i64 %i.ce
+  %i.cg = getelementptr i8, ptr %i.cf, i64 -4
   %i.ch = load float, ptr %i.cg, align 4, !tbaa !12
-  %i.ci = fdiv reassoc nsz arcp contract afn float %4, %i.ch ; 2 uses
+  %i.ci = fdiv reassoc nsz arcp contract afn float %i.ch, %i.bz ; 2 uses
   %.idx92.1 = mul nuw nsw i64 %indvars.iv.next83, 12
   %i.cj = getelementptr inbounds nuw i8, ptr %1, i64 %.idx92.1 ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 4 ; 2 uses

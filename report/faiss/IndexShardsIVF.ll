@@ -204,7 +204,7 @@ bb.ap:                                            ; preds = %_ZNSt6vectorIlSaIlE
   br label %.loopexit129
 
 .loopexit129:                                     ; preds = %_ZNSt6vectorIlSaIlEE17_S_check_init_lenEmRKS0_.exit.i100, %.noexc104
-  %i.er = phi ptr [ %i.en, %.noexc104 ], [ null, %_ZNSt6vectorIlSaIlEE17_S_check_init_lenEmRKS0_.exit.i100 ] ; 7 uses
+  %i.er = phi ptr [ %i.en, %.noexc104 ], [ null, %_ZNSt6vectorIlSaIlEE17_S_check_init_lenEmRKS0_.exit.i100 ] ; 6 uses
   %.0.i.i.i.i.i.i.i = phi ptr [ %i.eq, %.noexc104 ], [ null, %_ZNSt6vectorIlSaIlEE17_S_check_init_lenEmRKS0_.exit.i100 ]
   %i.es = getelementptr inbounds nuw i8, ptr %14, i64 8
   store ptr %.0.i.i.i.i.i.i.i, ptr %i.es, align 8, !tbaa !70
@@ -270,17 +270,15 @@ bb.ax:                                            ; preds = %bb.ax, %.lr.ph.new
   %i.fj = load ptr, ptr %i.fi, align 8, !tbaa !47
   %i.fk = getelementptr inbounds nuw i8, ptr %i.fj, i64 16
   %i.fl = load i64, ptr %i.fk, align 8, !tbaa !62
-  %i.fm = add nsw i64 %i.fl, %i.fh
+  %i.fm = add nsw i64 %i.fl, %i.fh                ; 2 uses
   %i.fn = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %indvars.iv
   store i64 %i.fm, ptr %i.fn, align 8, !tbaa !63
-  %indvars.iv.next132 = or disjoint i64 %indvars.iv131, 1 ; 2 uses
-  %16 = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %indvars.iv.next132
-  %17 = load i64, ptr %16, align 8, !tbaa !63
-  %18 = getelementptr inbounds nuw [16 x i8], ptr %i.ex, i64 %indvars.iv.next132
-  %i.fo = load ptr, ptr %18, align 8, !tbaa !47
+  %16 = getelementptr inbounds nuw [16 x i8], ptr %i.ex, i64 %indvars.iv131
+  %17 = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %i.fo = load ptr, ptr %17, align 8, !tbaa !47
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fo, i64 16
   %i.fq = load i64, ptr %i.fp, align 8, !tbaa !62
-  %i.fr = add nsw i64 %i.fq, %17
+  %i.fr = add nsw i64 %i.fq, %i.fm
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %i.er, i64 %indvars.iv
   %i.ft = getelementptr inbounds nuw i8, ptr %i.fs, i64 8
   store i64 %i.fr, ptr %i.ft, align 8, !tbaa !63

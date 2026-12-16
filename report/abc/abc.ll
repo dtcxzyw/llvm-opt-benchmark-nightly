@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge.
   %i.ao = zext nneg i32 %i.an to i64
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %i.ao ; 2 uses
   %i.aq = load i64, ptr %i.ap, align 8, !tbaa !100
-  %i.ar = xor i64 %i.aq, %i.am
+  %i.ar = xor i64 %i.aq, %i.am                    ; 2 uses
   store i64 %i.ar, ptr %i.ap, align 8, !tbaa !100
   %i.as = and i32 %.01518, 62
   %i.at = or disjoint i32 %i.as, 1
@@ -213,9 +213,8 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge.
   %i.av = shl nuw i64 1, %i.au
   %i.aw = lshr i32 %.01518, 6
   %i.ax = zext nneg i32 %i.aw to i64
-  %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %i.ax ; 2 uses
-  %2 = load i64, ptr %i.ay, align 8, !tbaa !100
-  %i.az = xor i64 %2, %i.av
+  %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %i.ax
+  %i.az = xor i64 %i.ar, %i.av
   store i64 %i.az, ptr %i.ay, align 8, !tbaa !100
   %i.ba = add nuw nsw i32 %.01518, 2              ; 2 uses
   %niter.next.1 = add i32 %niter, 2               ; 2 uses

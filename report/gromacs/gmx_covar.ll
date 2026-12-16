@@ -205,7 +205,7 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit.epil:     ; preds = %bb.ak, %.peel.next.
   %i.if = load i32, ptr %i.l, align 4, !tbaa !10
   %i.ig = sext i32 %i.if to i64
   %i.ih = invoke noundef ptr @_Z11save_callocPKcS0_imm(ptr noundef nonnull @.str.55, ptr noundef nonnull @.str.50, i32 noundef 260, i64 noundef range(i64 -4611686016279904256, 4611686018427387905) %i.ig, i64 noundef 4)
-          to label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 31 uses
+          to label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 29 uses
 
 _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader: ; preds = %.loopexit875
   %i.ii = load i32, ptr %i.l, align 4, !tbaa !10  ; 8 uses
@@ -217,8 +217,8 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.preheader: ; preds = %.loopexit875
   %i.il = load i8, ptr @_ZZ9gmx_covariPPcE2bM, align 1, !tbaa !130, !range !131, !noundef !132
   %i.im = trunc nuw i8 %i.il to i1
   %i.in = getelementptr inbounds nuw i8, ptr %3, i64 2352
-  %i.io = load ptr, ptr %i.in, align 8            ; 9 uses
-  %i.ip = load ptr, ptr %i.x, align 8             ; 9 uses
+  %i.io = load ptr, ptr %i.in, align 8            ; 7 uses
+  %i.ip = load ptr, ptr %i.x, align 8             ; 7 uses
   br i1 %i.im, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.peel, label %iter.check
 
 iter.check:                                       ; preds = %.lr.ph891
@@ -300,65 +300,51 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.peel: ; preds = %.lr.ph891
 
 .lr.ph891.split.us.peel.next:                     ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3, %.lr.ph891.split.us.peel.next.preheader.new
   %.0378890.us = phi i8 [ 0, %.lr.ph891.split.us.peel.next.preheader.new ], [ %.1379.us.3, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3 ]
-  %.1399889.us = phi i64 [ 1, %.lr.ph891.split.us.peel.next.preheader.new ], [ %i.ku, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3 ] ; 9 uses
+  %.1399889.us = phi i64 [ 1, %.lr.ph891.split.us.peel.next.preheader.new ], [ %i.ku, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3 ] ; 7 uses
   %niter1641 = phi i64 [ 0, %.lr.ph891.split.us.peel.next.preheader.new ], [ %niter1641.next.3, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3 ]
   %i.jg = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %.1399889.us
   %i.jh = load i32, ptr %i.jg, align 4, !tbaa !10
   %i.ji = sext i32 %i.jh to i64
   %i.jj = getelementptr inbounds [36 x i8], ptr %i.io, i64 %i.ji
   %i.jk = load float, ptr %i.jj, align 4, !tbaa !147
-  %i.jl = call noundef float @sqrtf(float noundef %i.jk) #24 ; 2 uses
+  %i.jl = call noundef float @sqrtf(float noundef %i.jk) #24 ; 3 uses
   %i.jm = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %.1399889.us ; 2 uses
   store float %i.jl, ptr %i.jm, align 4, !tbaa !128
   %i.jn = trunc nuw i8 %.0378890.us to i1
-  br i1 %i.jn, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1.critedge, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a
+  br i1 %i.jn, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a
 
 _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a:  ; preds = %.lr.ph891.split.us.peel.next
   %i.jo = getelementptr i8, ptr %i.jm, i64 -4
   %i.jp = load float, ptr %i.jo, align 4, !tbaa !128
   %i.jq = fcmp une float %i.jl, %i.jp
+  br label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1
+
+_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1:  ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a, %.lr.ph891.split.us.peel.next
+  %.1379.us = phi i1 [ %i.jq, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a ], [ true, %.lr.ph891.split.us.peel.next ]
   %42 = add nuw nsw i64 %.1399889.us, 1           ; 2 uses
   %43 = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %42
   %44 = load i32, ptr %43, align 4, !tbaa !10
   %45 = sext i32 %44 to i64
   %46 = getelementptr inbounds [36 x i8], ptr %i.io, i64 %45
-  %47 = load float, ptr %46, align 4, !tbaa !147
-  %48 = call noundef float @sqrtf(float noundef %47) #24 ; 2 uses
-  %49 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %42 ; 2 uses
-  store float %48, ptr %49, align 4, !tbaa !128
-  br i1 %i.jq, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2.critedge, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1
-
-_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1:  ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a
-  %50 = getelementptr i8, ptr %49, i64 -4
-  %i.jr = load float, ptr %50, align 4, !tbaa !128
-  %i.js = fcmp une float %48, %i.jr
+  %i.jr = load float, ptr %46, align 4, !tbaa !147
+  %47 = call noundef float @sqrtf(float noundef %i.jr) #24 ; 3 uses
+  %48 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %42
+  store float %47, ptr %48, align 4, !tbaa !128
+  %i.js = fcmp une float %47, %i.jl
+  %spec.select1772 = select i1 %.1379.us, i1 true, i1 %i.js
   %i.jt = add nuw nsw i64 %.1399889.us, 2         ; 2 uses
   %i.ju = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %i.jt
   %i.jv = load i32, ptr %i.ju, align 4, !tbaa !10
   %i.jw = sext i32 %i.jv to i64
   %i.jx = getelementptr inbounds [36 x i8], ptr %i.io, i64 %i.jw
   %i.jy = load float, ptr %i.jx, align 4, !tbaa !147
-  %i.jz = call noundef float @sqrtf(float noundef %i.jy) #24 ; 2 uses
-  %i.ka = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %i.jt ; 2 uses
+  %i.jz = call noundef float @sqrtf(float noundef %i.jy) #24 ; 3 uses
+  %i.ka = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %i.jt
   store float %i.jz, ptr %i.ka, align 4, !tbaa !128
-  br i1 %i.js, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3.critedge, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2
-
-_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1.critedge: ; preds = %.lr.ph891.split.us.peel.next
-  %51 = add nuw nsw i64 %.1399889.us, 1           ; 2 uses
-  %52 = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %51
-  %53 = load i32, ptr %52, align 4, !tbaa !10
-  %54 = sext i32 %53 to i64
-  %55 = getelementptr inbounds [36 x i8], ptr %i.io, i64 %54
-  %56 = load float, ptr %55, align 4, !tbaa !147
-  %57 = call noundef float @sqrtf(float noundef %56) #24
-  %58 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %51
-  store float %57, ptr %58, align 4, !tbaa !128
-  br label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2.critedge
+  br i1 %spec.select1772, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3.critedge, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2
 
 _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2:  ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1
-  %59 = getelementptr i8, ptr %i.ka, i64 -4
-  %60 = load float, ptr %59, align 4, !tbaa !128
-  %i.kb = fcmp une float %i.jz, %60
+  %i.kb = fcmp une float %i.jz, %47
   %i.kc = add nuw nsw i64 %.1399889.us, 3         ; 2 uses
   %i.kd = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %i.kc
   %i.ke = load i32, ptr %i.kd, align 4, !tbaa !10
@@ -366,30 +352,16 @@ _ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2:  ; preds = %_ZL13gmx_snew_implI
   %i.kg = getelementptr inbounds [36 x i8], ptr %i.io, i64 %i.kf
   %i.kh = load float, ptr %i.kg, align 4, !tbaa !147
   %i.ki = call noundef float @sqrtf(float noundef %i.kh) #24 ; 2 uses
-  %i.kj = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %i.kc ; 2 uses
+  %i.kj = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %i.kc
   store float %i.ki, ptr %i.kj, align 4, !tbaa !128
   br i1 %i.kb, label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3, label %bb.al
 
-_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2.critedge: ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1.critedge, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.a
-  %61 = add nuw nsw i64 %.1399889.us, 2           ; 2 uses
-  %62 = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %61
-  %63 = load i32, ptr %62, align 4, !tbaa !10
-  %64 = sext i32 %63 to i64
-  %65 = getelementptr inbounds [36 x i8], ptr %i.io, i64 %64
-  %66 = load float, ptr %65, align 4, !tbaa !147
-  %67 = call noundef float @sqrtf(float noundef %66) #24
-  %68 = getelementptr inbounds nuw [4 x i8], ptr %i.ih, i64 %61
-  store float %67, ptr %68, align 4, !tbaa !128
-  br label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3.critedge
-
 bb.al:                                            ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2
-  %69 = getelementptr i8, ptr %i.kj, i64 -4
-  %70 = load float, ptr %69, align 4, !tbaa !128
-  %i.kk = fcmp une float %i.ki, %70
+  %i.kk = fcmp une float %i.ki, %i.jz
   %i.kl = zext i1 %i.kk to i8
   br label %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3
 
-_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3.critedge: ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.2.critedge, %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1
+_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.3.critedge: ; preds = %_ZL13gmx_snew_implIfEvPKcS1_iRPT_m.exit539.us.1
   %i.km = add nuw nsw i64 %.1399889.us, 3         ; 2 uses
   %i.kn = getelementptr inbounds nuw [4 x i8], ptr %i.ip, i64 %i.km
   %i.ko = load i32, ptr %i.kn, align 4, !tbaa !10

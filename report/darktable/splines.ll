@@ -204,7 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !73
-  %i.e = load ptr, ptr %1, align 8, !tbaa !72     ; 35 uses
+  %i.e = load ptr, ptr %1, align 8, !tbaa !72     ; 34 uses
   %i.f = ptrtoint ptr %i.d to i64
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = sub i64 %i.f, %i.g
@@ -335,7 +335,7 @@ bb.d:                                             ; preds = %bb.c
 
 .preheader.new:                                   ; preds = %.prol.loopexit, %_ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77.1
   %.067.in = phi i64 [ %.067.1, %_ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77.1 ], [ %.067.in.unr, %.prol.loopexit ] ; 4 uses
-  %.067 = add i64 %.067.in, -1                    ; 7 uses
+  %.067 = add i64 %.067.in, -1                    ; 6 uses
   %i.ba = icmp ult i64 %.067.in, %i.a
   br i1 %i.ba, label %_ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit74, label %._ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77_crit_edge
 
@@ -361,7 +361,7 @@ _ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77: ; preds = %._ZNK8inter
   %gep98 = getelementptr [4 x i8], ptr %invariant.gep97, i64 %.067
   %i.bk = load float, ptr %gep98, align 4, !tbaa !34
   %i.bl = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.067
-  %i.bm = fdiv reassoc nsz arcp contract afn float %i.bj, %i.bk
+  %i.bm = fdiv reassoc nsz arcp contract afn float %i.bj, %i.bk ; 2 uses
   store float %i.bm, ptr %i.bl, align 4, !tbaa !34
   %.067.1 = add i64 %.067.in, -2                  ; 7 uses
   %i.bn = icmp ult i64 %.067, %i.a
@@ -374,10 +374,8 @@ _ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77: ; preds = %._ZNK8inter
 
 _ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit74.1: ; preds = %_ZNK8interpol19smooth_cubic_splineIfE6matrixclEmm.exit77
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr %i.n, i64 %.067.1
-  %2 = load float, ptr %i.bo, align 4, !tbaa !34
-  %3 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.067
-  %i.bp = load float, ptr %3, align 4, !tbaa !34
-  %i.bq = fmul reassoc nsz arcp contract afn float %i.bp, %2
+  %i.bp = load float, ptr %i.bo, align 4, !tbaa !34
+  %i.bq = fmul reassoc nsz arcp contract afn float %i.bm, %i.bp
   %i.br = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.067.1 ; 2 uses
   %i.bs = load float, ptr %i.br, align 4, !tbaa !34
   %i.bt = fsub reassoc nsz arcp contract afn float %i.bs, %i.bq ; 2 uses

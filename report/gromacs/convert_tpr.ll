@@ -204,26 +204,24 @@ bb.u:                                             ; preds = %.lr.ph63.peel.next.
   br label %.lr.ph63.peel.next.i.1
 
 .lr.ph63.peel.next.i.1:                           ; preds = %bb.u, %.lr.ph63.peel.next.i
-  %.1.i = phi i32 [ %i.nz, %bb.u ], [ %.062.i, %.lr.ph63.peel.next.i ] ; 3 uses
+  %.1.i = phi i32 [ %i.nz, %bb.u ], [ %.062.i, %.lr.ph63.peel.next.i ] ; 4 uses
   store i32 %.1.i, ptr %i.nv, align 4, !tbaa !339
   %indvars.iv.next69.i = add nuw nsw i64 %indvars.iv68.i, 1 ; 4 uses
   %i.oe = getelementptr inbounds nuw [36 x i8], ptr %i.kk, i64 %indvars.iv.next69.i
-  %i.of = getelementptr inbounds nuw [36 x i8], ptr %i.ke, i64 %indvars.iv.next69.i ; 3 uses
+  %i.of = getelementptr inbounds nuw [36 x i8], ptr %i.ke, i64 %indvars.iv.next69.i ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %i.of, ptr noundef nonnull align 4 dereferenceable(36) %i.oe, i64 36, i1 false), !tbaa.struct !342
   %i.og = getelementptr inbounds nuw [8 x i8], ptr %i.kl, i64 %indvars.iv.next69.i
   %i.oh = load ptr, ptr %i.og, align 8, !tbaa !343
   %i.oi = getelementptr inbounds nuw [8 x i8], ptr %i.kg, i64 %indvars.iv.next69.i
   store ptr %i.oh, ptr %i.oi, align 8, !tbaa !343
-  %9 = getelementptr inbounds nuw i8, ptr %i.of, i64 24 ; 2 uses
-  %10 = load i32, ptr %9, align 4, !tbaa !339     ; 2 uses
-  %i.oj = getelementptr i8, ptr %i.of, i64 -12
-  %i.ok = load i32, ptr %i.oj, align 4, !tbaa !339
-  %.not50.i.1 = icmp eq i32 %10, %i.ok
+  %i.oj = getelementptr inbounds nuw i8, ptr %i.of, i64 24 ; 2 uses
+  %i.ok = load i32, ptr %i.oj, align 4, !tbaa !339 ; 2 uses
+  %.not50.i.1 = icmp eq i32 %i.ok, %.1.i
   br i1 %.not50.i.1, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %.lr.ph63.peel.next.i.1
   %i.ol = add nsw i32 %.1.i, 1                    ; 2 uses
-  %i.om = sext i32 %10 to i64
+  %i.om = sext i32 %i.ok to i64
   %i.on = getelementptr inbounds [32 x i8], ptr %i.kj, i64 %i.om
   %i.oo = sext i32 %i.ol to i64
   %i.op = getelementptr inbounds [32 x i8], ptr %i.kv, i64 %i.oo
@@ -232,7 +230,7 @@ bb.v:                                             ; preds = %.lr.ph63.peel.next.
 
 bb.w:                                             ; preds = %bb.v, %.lr.ph63.peel.next.i.1
   %.1.i.1 = phi i32 [ %i.ol, %bb.v ], [ %.1.i, %.lr.ph63.peel.next.i.1 ] ; 4 uses
-  store i32 %.1.i.1, ptr %9, align 4, !tbaa !339
+  store i32 %.1.i.1, ptr %i.oj, align 4, !tbaa !339
   %indvars.iv.next69.i.1 = add nuw nsw i64 %indvars.iv68.i, 2 ; 2 uses
   %niter468.next.1 = add i64 %niter468, 2         ; 2 uses
   %niter468.ncmp.1 = icmp eq i64 %niter468.next.1, %unroll_iter467

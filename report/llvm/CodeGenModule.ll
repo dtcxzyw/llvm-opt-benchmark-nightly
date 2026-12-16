@@ -205,20 +205,17 @@ _ZN4llvm12DenseMapBaseINS_8DenseMapINS_9StringRefEN5clang10GlobalDeclENS_12Dense
   %.sroa.0.0.i = phi ptr [ %i.n, %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_9StringRefEN5clang10GlobalDeclENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EEEES2_S4_S6_S9_E22findBucketForInsertionIS2_EEPS9_RKT_SD_.exit.i ], [ %i.d, %bb.a ]
   %.sroa.3.0.i = phi i8 [ 1, %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_9StringRefEN5clang10GlobalDeclENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S4_EEEES2_S4_S6_S9_E22findBucketForInsertionIS2_EEPS9_RKT_SD_.exit.i ], [ 0, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #28
-  %4 = load ptr, ptr %1, align 8, !tbaa !1165, !noalias !3547 ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !1250, !noalias !3547
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 20
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !1164, !noalias !3547
   %i.ah = zext i32 %i.ag to i64
-  %7 = getelementptr inbounds nuw [32 x i8], ptr %4, i64 %i.ah
   store ptr %.sroa.0.0.i, ptr %0, align 8
-  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %7, ptr %.sroa.4.0..sroa_idx.a, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %4, ptr %.sroa.5.0..sroa_idx, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %6, ptr %.sroa.6.0..sroa_idx, align 8
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.sroa.4.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %4 = load <2 x ptr>, ptr %1, align 8, !tbaa !1025, !noalias !3547
+  %5 = load ptr, ptr %1, align 8, !tbaa !1165, !noalias !3547
+  %6 = getelementptr inbounds nuw [32 x i8], ptr %5, i64 %i.ah
+  store ptr %6, ptr %.sroa.4.0..sroa_idx, align 8
+  store <2 x ptr> %4, ptr %.sroa.4.0..sroa_idx.a, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 %.sroa.3.0.i, ptr %i.ai, align 8, !tbaa !3550
   ret void

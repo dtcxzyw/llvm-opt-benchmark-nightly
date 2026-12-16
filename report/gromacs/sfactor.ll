@@ -205,27 +205,21 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.new
   store ptr %i.ck, ptr %i.ci, align 8, !tbaa !22
   %i.cl = getelementptr [8 x i8], ptr %i.b, i64 %indvars.iv46
   %i.cm = getelementptr i8, ptr %i.cl, i64 8
-  %i.cn = getelementptr inbounds [8 x i8], ptr %i.ci, i64 %i.s ; 2 uses
+  %i.cn = getelementptr inbounds [8 x i8], ptr %i.ci, i64 %i.s ; 3 uses
   store ptr %i.cn, ptr %i.cm, align 8, !tbaa !20
-  %i.co = getelementptr inbounds [8 x i8], ptr %i.ck, i64 %i.u
+  %i.co = getelementptr inbounds [8 x i8], ptr %i.ck, i64 %i.u ; 2 uses
   store ptr %i.co, ptr %i.cn, align 8, !tbaa !22
-  %i.cp = getelementptr [8 x i8], ptr %i.b, i64 %indvars.iv46 ; 2 uses
-  %3 = getelementptr i8, ptr %i.cp, i64 16
-  %i.cq = getelementptr i8, ptr %i.cp, i64 8
-  %4 = load ptr, ptr %i.cq, align 8, !tbaa !20    ; 2 uses
-  %i.cr = getelementptr inbounds [8 x i8], ptr %4, i64 %i.s ; 2 uses
-  store ptr %i.cr, ptr %3, align 8, !tbaa !20
-  %5 = load ptr, ptr %4, align 8, !tbaa !22
-  %i.cs = getelementptr inbounds [8 x i8], ptr %5, i64 %i.u
+  %i.cp = getelementptr [8 x i8], ptr %i.b, i64 %indvars.iv46
+  %i.cq = getelementptr i8, ptr %i.cp, i64 16
+  %i.cr = getelementptr inbounds [8 x i8], ptr %i.cn, i64 %i.s ; 3 uses
+  store ptr %i.cr, ptr %i.cq, align 8, !tbaa !20
+  %i.cs = getelementptr inbounds [8 x i8], ptr %i.co, i64 %i.u ; 2 uses
   store ptr %i.cs, ptr %i.cr, align 8, !tbaa !22
-  %i.ct = getelementptr [8 x i8], ptr %i.b, i64 %indvars.iv46 ; 2 uses
-  %6 = getelementptr i8, ptr %i.ct, i64 24
-  %i.cu = getelementptr i8, ptr %i.ct, i64 16
-  %7 = load ptr, ptr %i.cu, align 8, !tbaa !20    ; 2 uses
-  %i.cv = getelementptr inbounds [8 x i8], ptr %7, i64 %i.s ; 2 uses
-  store ptr %i.cv, ptr %6, align 8, !tbaa !20
-  %8 = load ptr, ptr %7, align 8, !tbaa !22
-  %i.cw = getelementptr inbounds [8 x i8], ptr %8, i64 %i.u
+  %i.ct = getelementptr [8 x i8], ptr %i.b, i64 %indvars.iv46
+  %i.cu = getelementptr i8, ptr %i.ct, i64 24
+  %i.cv = getelementptr inbounds [8 x i8], ptr %i.cr, i64 %i.s ; 2 uses
+  store ptr %i.cv, ptr %i.cu, align 8, !tbaa !20
+  %i.cw = getelementptr inbounds [8 x i8], ptr %i.cs, i64 %i.u
   store ptr %i.cw, ptr %i.cv, align 8, !tbaa !22
   %indvars.iv.next47.3 = add nuw nsw i64 %indvars.iv46, 4 ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
