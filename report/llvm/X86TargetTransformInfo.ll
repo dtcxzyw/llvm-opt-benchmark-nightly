@@ -205,7 +205,7 @@ bb.hh:                                            ; preds = %bb.hf
 
 .critedge871:                                     ; preds = %.critedge863.thread, %.critedge867, %bb.gj, %bb.hb, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1347, %bb.ha
   %i.ty = phi ptr [ %i.ti, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1347 ], [ %i.ti, %bb.hb ], [ %i.ti, %.critedge867 ], [ %i.ln, %bb.gj ], [ %i.ti, %bb.ha ], [ %i.sa, %.critedge863.thread ] ; 15 uses
-  %spec.select.i117922882299231223192327233523482493 = phi i1 [ %spec.select.i117922882299231223192327233523482494, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1347 ], [ %spec.select.i117922882299231223192327233523482494, %bb.hb ], [ %spec.select.i117922882299231223192327233523482494, %.critedge867 ], [ true, %bb.gj ], [ %spec.select.i117922882299231223192327233523482494, %bb.ha ], [ false, %.critedge863.thread ] ; 9 uses
+  %spec.select.i117922882299231223192327233523482493 = phi i1 [ %spec.select.i117922882299231223192327233523482494, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1347 ], [ %spec.select.i117922882299231223192327233523482494, %bb.hb ], [ %spec.select.i117922882299231223192327233523482494, %.critedge867 ], [ true, %bb.gj ], [ %spec.select.i117922882299231223192327233523482494, %bb.ha ], [ false, %.critedge863.thread ] ; 4 uses
   %i.tz = load ptr, ptr %i.ty, align 8, !tbaa !24
   %i.ua = getelementptr inbounds nuw i8, ptr %i.tz, i64 360
   %i.ub = load i32, ptr %i.ua, align 8, !tbaa !175
@@ -608,7 +608,7 @@ bb.kg:                                            ; preds = %bb.jz
   br label %.thread2413
 
 .thread2413:                                      ; preds = %bb.jy, %.thread2413.fold.split, %bb.kf, %.lr.ph.i.1.i1486, %_ZN4llvm15CostTableLookupILm10E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE.exit, %bb.kg
-  %phi.call2416 = phi ptr [ %i.abn, %bb.kg ], [ %.028.i.i1490, %_ZN4llvm15CostTableLookupILm10E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE.exit ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 180), %bb.kf ], [ @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, %bb.jy ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 80), %.lr.ph.i.1.i1486 ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 160), %.thread2413.fold.split ] ; 4 uses
+  %phi.call2416 = phi ptr [ %i.abn, %bb.kg ], [ %.028.i.i1490, %_ZN4llvm15CostTableLookupILm10E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE.exit ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 180), %bb.kf ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 80), %.lr.ph.i.1.i1486 ], [ @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, %bb.jy ], [ getelementptr inbounds nuw (i8, ptr @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE18AVX2ShiftCostTable, i64 160), %.thread2413.fold.split ] ; 4 uses
   %i.abo = getelementptr inbounds nuw i8, ptr %phi.call2416, i64 4
   switch i32 %3, label %.critedge901 [
     i32 0, label %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1503
@@ -655,7 +655,6 @@ bb.km:                                            ; preds = %bb.kk
   br label %_ZN4llvmmlERKNS_15InstructionCostES2_.exit1061
 
 .critedge901:                                     ; preds = %bb.jy, %.critedge98.thread, %bb.kf, %.thread2413, %_ZN4llvm15CostTableLookupILm10E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE.exit, %.critedge98, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1503, %bb.kg
-  %spec.select.i117922882299231223192327233523482496 = phi i1 [ %spec.select.i117922882299231223192327233523482493, %.critedge98 ], [ %spec.select.i117922882299231223192327233523482493, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1503 ], [ %spec.select.i117922882299231223192327233523482493, %_ZN4llvm15CostTableLookupILm10E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE.exit ], [ %spec.select.i117922882299231223192327233523482493, %.critedge98.thread ], [ false, %bb.kg ], [ %spec.select.i117922882299231223192327233523482493, %.thread2413 ], [ %spec.select.i117922882299231223192327233523482493, %bb.kf ], [ %spec.select.i117922882299231223192327233523482493, %bb.jy ] ; 2 uses
   %i.abz = load ptr, ptr %i.ty, align 8, !tbaa !24
   %i.aca = getelementptr inbounds nuw i8, ptr %i.abz, i64 513
   %i.acb = load i8, ptr %i.aca, align 1, !tbaa !220, !range !173, !noundef !174
@@ -665,7 +664,7 @@ bb.km:                                            ; preds = %bb.kk
 bb.kn:                                            ; preds = %.critedge901
   %i.acd = add i32 %.2220722182738, -199
   %or.cond104 = icmp ult i32 %i.acd, 2
-  %i.ace = and i1 %or.cond104, %spec.select.i117922882299231223192327233523482496
+  %i.ace = and i1 %or.cond104, %spec.select.i117922882299231223192327233523482493
   %spec.select2546 = select i1 %i.ace, i32 198, i32 %.2220722182738
   %i.acf = call noundef ptr @_ZN4llvm15CostTableLookupILm24E13CostKindCostsEEPKNS_13CostTblEntryTIT0_EERAT__S5_iNS_3MVTE(ptr noundef nonnull align 4 dereferenceable(480) @_ZZNK4llvm10X86TTIImpl22getArithmeticInstrCostEjPNS_4TypeENS_19TargetTransformInfo14TargetCostKindENS3_16OperandValueInfoES5_NS_8ArrayRefIPKNS_5ValueEEEPKNS_11InstructionEE17XOPShiftCostTable, i32 noundef %spec.select2546, i16 %.sroa.852054.1220522192737) ; 5 uses
   %.not794 = icmp eq ptr %i.acf, null
@@ -719,7 +718,7 @@ bb.kt:                                            ; preds = %.critedge951
 
 .critedge904:                                     ; preds = %bb.ko, %_ZNK13CostKindCostsixEN4llvm19TargetTransformInfo14TargetCostKindE.exit1520, %bb.kn, %.critedge901
   %i.acr = icmp ne i32 %.2220722182738, 198
-  %spec.select.i117922882299231223192327233523482496.not = xor i1 %spec.select.i117922882299231223192327233523482496, true
+  %spec.select.i117922882299231223192327233523482496.not = xor i1 %spec.select.i117922882299231223192327233523482493, true
   %i.acs = or i1 %i.acr, %spec.select.i117922882299231223192327233523482496.not
   %brmerge2549 = or i1 %spec.select.i1046, %i.acs
   br i1 %brmerge2549, label %.critedge108, label %bb.ku
