@@ -138,6 +138,7 @@ bb.b:                                             ; preds = %._crit_edge
   %i.ah = load double, ptr @D3, align 8, !tbaa !69
   %i.ai = load double, ptr @E2, align 8, !tbaa !69
   %i.aj = load double, ptr @E3, align 8, !tbaa !69
+  %umax = tail call i64 @llvm.umax.i64(i64 %i.u, i64 2)
   %i.ak = insertelement <2 x double> poison, double %i.ah, i64 0
   %i.al = insertelement <2 x double> poison, double %i.ag, i64 0
   %i.am = insertelement <2 x double> %i.al, double %i.af, i64 1
@@ -162,7 +163,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.c
   %i.az = fdiv double %i.ax, %i.ay
   %i.ba = fadd double %.1283308, %i.az            ; 3 uses
   %i.bb = add nuw nsw i64 %.0272310, 1            ; 2 uses
-  %exitcond.not = icmp eq i64 %i.bb, %i.u
+  %exitcond.not = icmp eq i64 %i.bb, %umax
   br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !75
 
 ._crit_edge:                                      ; preds = %bb.c
@@ -563,6 +564,9 @@ declare noundef i32 @putchar(i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nofree nounwind
 declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_addr #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #2

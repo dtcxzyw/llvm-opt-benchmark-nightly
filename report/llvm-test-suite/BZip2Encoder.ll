@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.x
 bb.aa:                                            ; preds = %bb.z, %bb.y
   %.pre16.i.i348 = phi i8 [ %i.nn, %bb.y ], [ %.pre16.i.i348.pre, %bb.z ]
   %.pre.i.i347 = phi i32 [ %i.nv, %bb.y ], [ %.pre.i.i347597, %bb.z ]
-  %.0269 = phi i32 [ %.0276..0272, %bb.y ], [ %spec.select481, %bb.z ] ; 7 uses
+  %.0269 = phi i32 [ %.0276..0272, %bb.y ], [ %spec.select481, %bb.z ] ; 8 uses
   %i.oi = getelementptr inbounds nuw i8, ptr %i.oe, i64 4 ; 2 uses
   %i.oj = getelementptr inbounds nuw i8, ptr %i.oe, i64 8 ; 2 uses
   %i.ok = getelementptr inbounds nuw i8, ptr %i.oe, i64 16
@@ -297,7 +297,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   br i1 %i.qc, label %bb.ae, label %_ZN9NCompress6NBZip211CThreadInfo10WriteBits2Ejj.exit360.preheader, !llvm.loop !1
 
 _ZN9NCompress6NBZip211CThreadInfo10WriteBits2Ejj.exit360.preheader: ; preds = %bb.ag
-  %i.qd = zext nneg i32 %.0269 to i64
+  %i.qd = zext i32 %.0269 to i64                  ; 2 uses
   %i.qe = sext i32 %.0269 to i64
   br label %_ZN9NCompress6NBZip211CThreadInfo10WriteBits2Ejj.exit360
 
@@ -445,10 +445,12 @@ vec.epilog.scalar.ph831:                          ; preds = %vec.epilog.scalar.p
   br i1 %i.rt, label %.preheader423.preheader, label %_ZN9NCompress6NBZip211CThreadInfo10WriteBits2Ejj.exit360, !llvm.loop !182
 
 .preheader423.preheader:                          ; preds = %.loopexit854
-  %smax530 = tail call i32 @llvm.smax.i32(i32 %.0269, i32 1)
-  %4 = zext nneg i32 %smax530 to i64              ; 16 uses
-  %5 = mul nuw nsw i64 %4, 1032                   ; 4 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %5, i1 false)
+  %umax530 = tail call i64 @llvm.umax.i64(i64 %i.qd, i64 1)
+  %4 = mul nuw nsw i64 %umax530, 1032             ; 4 uses
+  %smax530 = tail call i32 @llvm.umax.i32(i32 %.0269, i32 1)
+  %smax564 = tail call i32 @llvm.smax.i32(i32 %.0269, i32 1)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %4, i1 false)
+  %wide.trip.count548 = zext i32 %smax530 to i64  ; 11 uses
   br label %.preheader422
 
 .preheader422:                                    ; preds = %.preheader423.preheader, %.epilog-lcssa899
@@ -585,7 +587,7 @@ bb.ap:                                            ; preds = %.epilog-lcssa
 bb.aq:                                            ; preds = %bb.ap, %.epilog-lcssa
   %.1252 = phi i32 [ %.lcssa857, %bb.ap ], [ %.0251, %.epilog-lcssa ]
   %indvars.iv.next545 = add nuw nsw i64 %indvars.iv544, 1 ; 2 uses
-  %exitcond549.not = icmp eq i64 %indvars.iv.next545, %4
+  %exitcond549.not = icmp eq i64 %indvars.iv.next545, %wide.trip.count548
   br i1 %exitcond549.not, label %bb.ar, label %bb.an, !llvm.loop !186
 
 bb.ar:                                            ; preds = %bb.aq
@@ -667,10 +669,14 @@ bb.at:                                            ; preds = %bb.at, %.epil.prehe
 .epilog-lcssa899:                                 ; preds = %bb.at, %.unr-lcssa894
   %i.vn = add i32 %.0255, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #20
-  br i1 %i.si, label %.preheader422, label %.preheader421, !llvm.loop !189
+  br i1 %i.si, label %.preheader422, label %.preheader421.preheader, !llvm.loop !189
 
-.preheader421:                                    ; preds = %.epilog-lcssa899, %.loopexit853
-  %indvars.iv561 = phi i64 [ %indvars.iv.next562, %.loopexit853 ], [ 0, %.epilog-lcssa899 ] ; 4 uses
+.preheader421.preheader:                          ; preds = %.epilog-lcssa899
+  %wide.trip.count565 = zext nneg i32 %smax564 to i64 ; 4 uses
+  br label %.preheader421
+
+.preheader421:                                    ; preds = %.preheader421.preheader, %.loopexit853
+  %indvars.iv561 = phi i64 [ 0, %.preheader421.preheader ], [ %indvars.iv.next562, %.loopexit853 ] ; 4 uses
   %i.vo = getelementptr inbounds nuw [1032 x i8], ptr %i.nz, i64 %indvars.iv561 ; 10 uses
   br i1 %min.iters.check785, label %scalar.ph784.preheader, label %vector.body788
 
@@ -792,11 +798,11 @@ bb.av:                                            ; preds = %scalar.ph784, %bb.a
   %i.wu = getelementptr inbounds nuw [258 x i8], ptr %i.ny, i64 %indvars.iv561
   tail call void @Huffman_Generate(ptr noundef nonnull %i.vo, ptr noundef nonnull %i.wt, ptr noundef nonnull %i.wu, i32 noundef 258, i32 noundef 16)
   %indvars.iv.next562 = add nuw nsw i64 %indvars.iv561, 1 ; 2 uses
-  %exitcond565.not = icmp eq i64 %indvars.iv.next562, %4
+  %exitcond565.not = icmp eq i64 %indvars.iv.next562, %wide.trip.count565
   br i1 %exitcond565.not, label %.preheader423.1, label %.preheader421, !llvm.loop !192
 
 .preheader423.1:                                  ; preds = %.loopexit853
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %5, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %4, i1 false)
   br label %.preheader422.1
 
 .preheader422.1:                                  ; preds = %.epilog-lcssa926, %.preheader423.1
@@ -933,7 +939,7 @@ bb.bb:                                            ; preds = %.epilog-lcssa915
 bb.bc:                                            ; preds = %bb.bb, %.epilog-lcssa915
   %.1252.1 = phi i32 [ %.lcssa859, %bb.bb ], [ %.0251.1, %.epilog-lcssa915 ]
   %indvars.iv.next545.1 = add nuw nsw i64 %indvars.iv544.1, 1 ; 2 uses
-  %exitcond549.1.not = icmp eq i64 %indvars.iv.next545.1, %4
+  %exitcond549.1.not = icmp eq i64 %indvars.iv.next545.1, %wide.trip.count548
   br i1 %exitcond549.1.not, label %bb.bd, label %bb.az, !llvm.loop !186
 
 bb.bd:                                            ; preds = %bb.bc
@@ -1140,11 +1146,11 @@ bb.bh:                                            ; preds = %bb.bg, %scalar.ph75
   %i.abv = getelementptr inbounds nuw [258 x i8], ptr %i.ny, i64 %indvars.iv561.1
   tail call void @Huffman_Generate(ptr noundef nonnull %i.aap, ptr noundef nonnull %i.abu, ptr noundef nonnull %i.abv, i32 noundef 258, i32 noundef 16)
   %indvars.iv.next562.1 = add nuw nsw i64 %indvars.iv561.1, 1 ; 2 uses
-  %exitcond565.1.not = icmp eq i64 %indvars.iv.next562.1, %4
+  %exitcond565.1.not = icmp eq i64 %indvars.iv.next562.1, %wide.trip.count565
   br i1 %exitcond565.1.not, label %.preheader423.2, label %.preheader421.1, !llvm.loop !192
 
 .preheader423.2:                                  ; preds = %.loopexit852
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %5, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %4, i1 false)
   br label %.preheader422.2
 
 .preheader422.2:                                  ; preds = %.epilog-lcssa947, %.preheader423.2
@@ -1281,7 +1287,7 @@ bb.bn:                                            ; preds = %.epilog-lcssa936
 bb.bo:                                            ; preds = %bb.bn, %.epilog-lcssa936
   %.1252.2 = phi i32 [ %.lcssa861, %bb.bn ], [ %.0251.2, %.epilog-lcssa936 ]
   %indvars.iv.next545.2 = add nuw nsw i64 %indvars.iv544.2, 1 ; 2 uses
-  %exitcond549.2.not = icmp eq i64 %indvars.iv.next545.2, %4
+  %exitcond549.2.not = icmp eq i64 %indvars.iv.next545.2, %wide.trip.count548
   br i1 %exitcond549.2.not, label %bb.bp, label %bb.bl, !llvm.loop !186
 
 bb.bp:                                            ; preds = %bb.bo
@@ -1488,11 +1494,11 @@ bb.bt:                                            ; preds = %bb.bs, %scalar.ph72
   %i.agw = getelementptr inbounds nuw [258 x i8], ptr %i.ny, i64 %indvars.iv561.2
   tail call void @Huffman_Generate(ptr noundef nonnull %i.afq, ptr noundef nonnull %i.agv, ptr noundef nonnull %i.agw, i32 noundef 258, i32 noundef 16)
   %indvars.iv.next562.2 = add nuw nsw i64 %indvars.iv561.2, 1 ; 2 uses
-  %exitcond565.2.not = icmp eq i64 %indvars.iv.next562.2, %4
+  %exitcond565.2.not = icmp eq i64 %indvars.iv.next562.2, %wide.trip.count565
   br i1 %exitcond565.2.not, label %.preheader423.3, label %.preheader421.2, !llvm.loop !192
 
 .preheader423.3:                                  ; preds = %.loopexit851
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %5, i1 false)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.nz, i8 0, i64 %4, i1 false)
   br label %.preheader422.3
 
 .preheader422.3:                                  ; preds = %.epilog-lcssa968, %.preheader423.3
@@ -1629,7 +1635,7 @@ bb.bz:                                            ; preds = %.epilog-lcssa957
 bb.ca:                                            ; preds = %bb.bz, %.epilog-lcssa957
   %.1252.3 = phi i32 [ %.lcssa863, %bb.bz ], [ %.0251.3, %.epilog-lcssa957 ]
   %indvars.iv.next545.3 = add nuw nsw i64 %indvars.iv544.3, 1 ; 2 uses
-  %exitcond549.3.not = icmp eq i64 %indvars.iv.next545.3, %4
+  %exitcond549.3.not = icmp eq i64 %indvars.iv.next545.3, %wide.trip.count548
   br i1 %exitcond549.3.not, label %bb.cb, label %bb.bx, !llvm.loop !186
 
 bb.cb:                                            ; preds = %bb.ca
@@ -1836,21 +1842,21 @@ bb.cf:                                            ; preds = %bb.ce, %scalar.ph70
   %i.alx = getelementptr inbounds nuw [258 x i8], ptr %i.ny, i64 %indvars.iv561.3
   tail call void @Huffman_Generate(ptr noundef nonnull %i.akr, ptr noundef nonnull %i.alw, ptr noundef nonnull %i.alx, i32 noundef 258, i32 noundef 16)
   %indvars.iv.next562.3 = add nuw nsw i64 %indvars.iv561.3, 1 ; 2 uses
-  %exitcond565.3.not = icmp eq i64 %indvars.iv.next562.3, %4
+  %exitcond565.3.not = icmp eq i64 %indvars.iv.next562.3, %wide.trip.count565
   br i1 %exitcond565.3.not, label %iter.check, label %.preheader421.3, !llvm.loop !192
 
 iter.check:                                       ; preds = %.loopexit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #20
-  %min.iters.check = icmp slt i32 %.0269, 8
+  %min.iters.check = icmp ult i32 %.0269, 8
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
 
 vector.main.loop.iter.check:                      ; preds = %iter.check
-  %min.iters.check690 = icmp slt i32 %.0269, 32
+  %min.iters.check690 = icmp ult i32 %.0269, 32
   br i1 %min.iters.check690, label %vec.epilog.ph, label %vector.ph691
 
 vector.ph691:                                     ; preds = %vector.main.loop.iter.check
-  %i.aly = and i64 %4, 24
-  %n.vec = and i64 %4, 2147483616                 ; 4 uses
+  %i.aly = and i64 %wide.trip.count548, 24
+  %n.vec = and i64 %wide.trip.count548, 4294967264 ; 4 uses
   br label %vector.body692
 
 vector.body692:                                   ; preds = %vector.ph691, %vector.body692
@@ -1867,7 +1873,7 @@ vector.body692:                                   ; preds = %vector.ph691, %vect
   br i1 %i.amb, label %middle.block695, label %vector.body692, !llvm.loop !205
 
 middle.block695:                                  ; preds = %vector.body692
-  %cmp.n = icmp eq i64 %n.vec, %4
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count548
   br i1 %cmp.n, label %.preheader425, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block695
@@ -1876,7 +1882,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block695
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ] ; 2 uses
-  %n.vec696 = and i64 %4, 2147483640              ; 3 uses
+  %n.vec696 = and i64 %wide.trip.count548, 4294967288 ; 3 uses
   %i.amc = trunc i64 %vec.epilog.resume.val to i8
   %broadcast.splatinsert = insertelement <8 x i8> poison, i8 %i.amc, i64 0
   %broadcast.splat = shufflevector <8 x i8> %broadcast.splatinsert, <8 x i8> poison, <8 x i32> zeroinitializer
@@ -1894,7 +1900,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   br i1 %i.ame, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !206
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
-  %cmp.n701 = icmp eq i64 %n.vec696, %4
+  %cmp.n701 = icmp eq i64 %n.vec696, %wide.trip.count548
   br i1 %cmp.n701, label %.preheader425, label %vec.epilog.scalar.ph.preheader
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
@@ -1907,7 +1913,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.amg = getelementptr inbounds nuw i8, ptr %i.e, i64 %indvars.iv567
   store i8 %i.amf, ptr %i.amg, align 1, !tbaa !74
   %indvars.iv.next568 = add nuw nsw i64 %indvars.iv567, 1 ; 2 uses
-  %exitcond571.not = icmp eq i64 %indvars.iv.next568, %4
+  %exitcond571.not = icmp eq i64 %indvars.iv.next568, %wide.trip.count548
   br i1 %exitcond571.not, label %.preheader425, label %vec.epilog.scalar.ph, !llvm.loop !207
 
 .preheader425:                                    ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block695
@@ -2308,7 +2314,7 @@ _ZN9NCompress6NBZip211CThreadInfo9WriteBit2Eb.exit409: ; preds = %bb.db
 
 bb.dc:                                            ; preds = %_ZN9NCompress6NBZip211CThreadInfo9WriteBit2Eb.exit409
   %indvars.iv.next591 = add nuw nsw i64 %indvars.iv590, 1 ; 2 uses
-  %exitcond594.not = icmp eq i64 %indvars.iv.next591, %4
+  %exitcond594.not = icmp eq i64 %indvars.iv.next591, %wide.trip.count548
   br i1 %exitcond594.not, label %.preheader424, label %bb.co, !llvm.loop !212
 
 .preheader424:                                    ; preds = %bb.dc, %_ZN9NCompress6NBZip216CMsbfEncoderTemp9WriteBitsEji.exit
@@ -2710,6 +2716,9 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #18
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #18
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #19
