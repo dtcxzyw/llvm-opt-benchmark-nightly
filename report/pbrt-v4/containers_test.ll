@@ -205,7 +205,7 @@ bb.bt:                                            ; preds = %_ZN7testing7Message
   %i.hj = load ptr, ptr %i.m, align 8, !tbaa !82  ; 4 uses
   %i.hk = load i64, ptr %i.o, align 8, !tbaa !85  ; 3 uses
   %.idx.i = mul nuw nsw i64 %i.hk, 12
-  %i.hl = getelementptr inbounds nuw i8, ptr %i.hj, i64 %.idx.i ; 2 uses
+  %i.hl = getelementptr inbounds nuw i8, ptr %i.hj, i64 %.idx.i ; 3 uses
   %.not.i = icmp eq i64 %i.hk, 0
   br i1 %.not.i, label %.loopexit, label %.lr.ph.i142
 
@@ -233,7 +233,7 @@ bb.bu:                                            ; preds = %.lr.ph.i142
   br label %bb.bv
 
 bb.bv:                                            ; preds = %.lr.ph, %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit
-  %.sroa.0207.0235 = phi ptr [ %.sroa.0.0.lcssa.i, %.lr.ph ], [ %i.li, %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit ] ; 5 uses
+  %.sroa.0207.0235 = phi ptr [ %.sroa.0.0.lcssa.i, %.lr.ph ], [ %.lcssa302, %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit ] ; 6 uses
   %i.hu = load i32, ptr %i.f, align 4, !tbaa !19
   %i.hv = add nsw i32 %i.hu, 1
   store i32 %i.hv, ptr %i.f, align 4, !tbaa !19
@@ -636,25 +636,32 @@ bb.dv:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.lh = add i64 %i.lg, -1
   store i64 %i.lh, ptr %i.ag, align 8, !tbaa !169
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #24
-  br label %bb.dw
+  %27 = getelementptr inbounds nuw i8, ptr %.sroa.0207.0235, i64 12 ; 3 uses
+  %28 = icmp ult ptr %27, %i.hl
+  br i1 %28, label %bb.dx, label %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit
 
-bb.dw:                                            ; preds = %bb.dx, %bb.dv
-  %27 = phi ptr [ %i.li, %bb.dx ], [ %.sroa.0207.0235, %bb.dv ] ; 2 uses
-  %i.li = getelementptr inbounds nuw i8, ptr %27, i64 12 ; 4 uses
+bb.dw:                                            ; preds = %bb.dx
+  %i.li = getelementptr inbounds nuw i8, ptr %29, i64 12 ; 3 uses
   %i.lj = icmp ult ptr %i.li, %i.hl
-  br i1 %i.lj, label %bb.dx, label %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit
+  br i1 %i.lj, label %bb.dx, label %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit, !llvm.loop !163
 
-bb.dx:                                            ; preds = %bb.dw
-  %i.lk = getelementptr inbounds nuw i8, ptr %27, i64 20
+bb.dx:                                            ; preds = %bb.dv, %bb.dw
+  %29 = phi ptr [ %i.li, %bb.dw ], [ %27, %bb.dv ] ; 3 uses
+  %30 = phi ptr [ %29, %bb.dw ], [ %.sroa.0207.0235, %bb.dv ]
+  %i.lk = getelementptr inbounds nuw i8, ptr %30, i64 20
   %i.ll = load i8, ptr %i.lk, align 4, !tbaa !84, !range !39, !noundef !40
   %i.lm = trunc nuw i8 %i.ll to i1
-  br i1 %i.lm, label %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit, label %bb.dw, !llvm.loop !163
+  br i1 %i.lm, label %._ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit_crit_edge308, label %bb.dw, !llvm.loop !163
 
-_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit: ; preds = %bb.dw, %bb.dx
+._ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit_crit_edge308: ; preds = %bb.dx
+  br label %_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit, !llvm.loop !163
+
+_ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit: ; preds = %bb.dw, %._ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit_crit_edge308, %bb.dv
+  %.lcssa302 = phi ptr [ %27, %bb.dv ], [ %29, %._ZN4pbrt7HashMapIiiSt4hashIiEN4pstd3pmr21polymorphic_allocatorINS3_8optionalISt4pairIiiEEEEEE8IteratorppEv.exit_crit_edge308 ], [ %i.li, %bb.dw ] ; 2 uses
   %i.ln = load ptr, ptr %i.m, align 8, !tbaa !82
   %i.lo = load i64, ptr %i.o, align 8, !tbaa !85
   %i.lp = getelementptr inbounds nuw [12 x i8], ptr %i.ln, i64 %i.lo
-  %.not = icmp eq ptr %i.li, %i.lp
+  %.not = icmp eq ptr %.lcssa302, %i.lp
   br i1 %.not, label %.critedge101, label %bb.bv, !llvm.loop !164
 
 bb.dy:                                            ; preds = %bb.dq, %bb.cy

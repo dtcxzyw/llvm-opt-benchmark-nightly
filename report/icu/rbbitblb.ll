@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %_ZN6icu_7815MaybeSt
   %i.r = phi ptr [ %i.n, %_ZN6icu_7815MaybeStackArrayIPvLi16EE6resizeEii.exit ], [ %i.e, %bb.a ] ; 4 uses
   %i.s = sext i32 %i.b to i64
   %.idx92 = shl nsw i64 %i.s, 3
-  %i.t = getelementptr inbounds i8, ptr %i.r, i64 %.idx92 ; 2 uses
+  %i.t = getelementptr inbounds i8, ptr %i.r, i64 %.idx92 ; 3 uses
   %i.u = icmp sgt i32 %i.d, %i.q
   br i1 %i.u, label %bb.f, label %._crit_edge
 
@@ -246,7 +246,7 @@ bb.j:                                             ; preds = %._crit_edge, %_ZN6i
   %i.ab = phi ptr [ %.pre101, %._crit_edge ], [ %i.y, %_ZN6icu_7815MaybeStackArrayIPvLi16EE6resizeEii.exit67 ] ; 4 uses
   %i.ac = sext i32 %i.d to i64
   %.idx = shl nsw i64 %i.ac, 3
-  %i.ad = getelementptr inbounds i8, ptr %i.ab, i64 %.idx ; 2 uses
+  %i.ad = getelementptr inbounds i8, ptr %i.ab, i64 %.idx ; 3 uses
   %i.ae = invoke noundef ptr @_ZNK6icu_787UVector7toArrayEPPv(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef nonnull %i.r)
           to label %bb.k unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
@@ -274,10 +274,11 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.ao, label %.lr.ph, label %.preheader75
 
 .preheader75:                                     ; preds = %bb.s, %.preheader79
-  %.052.lcssa = phi i32 [ 0, %.preheader79 ], [ %.153, %bb.s ]
-  %.049.lcssa = phi ptr [ %i.r, %.preheader79 ], [ %.150, %bb.s ]
-  %.0.lcssa = phi ptr [ %i.ab, %.preheader79 ], [ %.1, %bb.s ]
-  br label %bb.t
+  %.052.lcssa = phi i32 [ 0, %.preheader79 ], [ %.153, %bb.s ] ; 2 uses
+  %.049.lcssa = phi ptr [ %i.r, %.preheader79 ], [ %.150, %bb.s ] ; 2 uses
+  %.0.lcssa = phi ptr [ %i.ab, %.preheader79 ], [ %.1, %bb.s ] ; 2 uses
+  %5 = icmp ult ptr %.049.lcssa, %i.t
+  br i1 %5, label %bb.u, label %.preheader.preheader
 
 .lr.ph:                                           ; preds = %.preheader79, %bb.s
   %.089 = phi ptr [ %.1, %bb.s ], [ %i.ab, %.preheader79 ] ; 5 uses
@@ -324,35 +325,41 @@ bb.s:                                             ; preds = %bb.q, %bb.r, %bb.o
   %i.bd = select i1 %i.bb, i1 %i.bc, i1 false
   br i1 %i.bd, label %.lr.ph, label %.preheader75, !llvm.loop !116
 
-bb.t:                                             ; preds = %.preheader75, %bb.u
-  %.254 = phi i32 [ %7, %bb.u ], [ %.052.lcssa, %.preheader75 ] ; 3 uses
-  %.251 = phi ptr [ %5, %bb.u ], [ %.049.lcssa, %.preheader75 ] ; 3 uses
-  %i.be = icmp ult ptr %.251, %i.t
-  br i1 %i.be, label %bb.u, label %.preheader
+bb.t:                                             ; preds = %bb.u
+  %6 = getelementptr inbounds nuw i8, ptr %.251118, i64 8 ; 2 uses
+  %7 = add nuw nsw i32 %.254117, 1                ; 2 uses
+  %i.be = icmp ult ptr %6, %i.t
+  br i1 %i.be, label %bb.u, label %.preheader.preheader, !llvm.loop !117
 
-bb.u:                                             ; preds = %bb.t
-  %5 = getelementptr inbounds nuw i8, ptr %.251, i64 8
-  %6 = load ptr, ptr %.251, align 8, !tbaa !17
-  %7 = add nuw nsw i32 %.254, 1
-  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %6, i32 noundef %.254)
+.preheader.preheader:                             ; preds = %bb.t, %.preheader75
+  %.254.lcssa = phi i32 [ %.052.lcssa, %.preheader75 ], [ %7, %bb.t ] ; 2 uses
+  %8 = icmp ult ptr %.0.lcssa, %i.ad
+  br i1 %8, label %bb.v, label %bb.w
+
+bb.u:                                             ; preds = %.preheader75, %bb.t
+  %.251118 = phi ptr [ %6, %bb.t ], [ %.049.lcssa, %.preheader75 ] ; 2 uses
+  %.254117 = phi i32 [ %7, %bb.t ], [ %.052.lcssa, %.preheader75 ] ; 2 uses
+  %9 = load ptr, ptr %.251118, align 8, !tbaa !17
+  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %9, i32 noundef %.254117)
           to label %bb.t unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.loop !117
 
-.preheader:                                       ; preds = %bb.t, %bb.v
-  %.3 = phi i32 [ %10, %bb.v ], [ %.254, %bb.t ]  ; 3 uses
-  %.2 = phi ptr [ %8, %bb.v ], [ %.0.lcssa, %bb.t ] ; 3 uses
-  %i.bf = icmp ult ptr %.2, %i.ad
-  br i1 %i.bf, label %bb.v, label %bb.w
+.preheader:                                       ; preds = %bb.v
+  %10 = getelementptr inbounds nuw i8, ptr %.2121, i64 8 ; 2 uses
+  %11 = add nuw nsw i32 %.3120, 1                 ; 2 uses
+  %i.bf = icmp ult ptr %10, %i.ad
+  br i1 %i.bf, label %bb.v, label %bb.w, !llvm.loop !118
 
-bb.v:                                             ; preds = %.preheader
-  %8 = getelementptr inbounds nuw i8, ptr %.2, i64 8
-  %9 = load ptr, ptr %.2, align 8, !tbaa !17
-  %10 = add nuw nsw i32 %.3, 1
-  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %9, i32 noundef %.3)
+bb.v:                                             ; preds = %.preheader.preheader, %.preheader
+  %.2121 = phi ptr [ %10, %.preheader ], [ %.0.lcssa, %.preheader.preheader ] ; 2 uses
+  %.3120 = phi i32 [ %11, %.preheader ], [ %.254.lcssa, %.preheader.preheader ] ; 2 uses
+  %12 = load ptr, ptr %.2121, align 8, !tbaa !17
+  invoke void @_ZN6icu_787UVector12setElementAtEPvi(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %12, i32 noundef %.3120)
           to label %.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.loop !118
 
-bb.w:                                             ; preds = %.preheader
+bb.w:                                             ; preds = %.preheader, %.preheader.preheader
+  %.3.lcssa = phi i32 [ %.254.lcssa, %.preheader.preheader ], [ %11, %.preheader ]
   %i.bg = load ptr, ptr %i.ah, align 8, !tbaa !16
-  invoke void @_ZN6icu_787UVector7setSizeEiR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %.3, ptr noundef nonnull align 4 dereferenceable(4) %i.bg)
+  invoke void @_ZN6icu_787UVector7setSizeEiR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %.3.lcssa, ptr noundef nonnull align 4 dereferenceable(4) %i.bg)
           to label %_ZN6icu_7815MaybeStackArrayIPvLi16EE6resizeEii.exit.thread unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN6icu_7815MaybeStackArrayIPvLi16EE6resizeEii.exit.thread: ; preds = %bb.f, %.noexc65, %.noexc, %bb.w, %bb.m

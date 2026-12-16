@@ -20,7 +20,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr i8, ptr %1, i64 264
   %.val = load ptr, ptr %i.b, align 8, !tbaa !36
   %i.c = getelementptr i8, ptr %.val, i64 16
-  %.val.val = load i32, ptr %i.c, align 8, !tbaa !39 ; 5 uses
+  %.val.val = load i32, ptr %i.c, align 8, !tbaa !39 ; 6 uses
   %i.d = getelementptr i8, ptr %1, i64 220
   %.val73 = load i32, ptr %i.d, align 4, !tbaa !40
   %i.e = tail call noalias dereferenceable_or_null(148) ptr @malloc(i64 noundef 148) #12 ; 10 uses
@@ -28,7 +28,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.l, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.b
-  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 4
   store i32 %0, ptr %i.g, align 4, !tbaa !41
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -189,16 +189,80 @@ pown.exit.fold.split:                             ; preds = %bb.d
 .lr.ph96:                                         ; preds = %.lr.ph.i, %middle.block129, %.thread89, %bb.c, %.preheader.split.us.peel.next.i, %pown.exit.fold.split, %bb.d
   %.010.i84 = phi i32 [ %.0912.i, %bb.d ], [ %.0912.i, %pown.exit.fold.split ], [ %.010.i.ph8691, %.thread89 ], [ 1, %.preheader.split.us.peel.next.i ], [ -1, %bb.c ], [ %.0912.i, %middle.block129 ], [ %.0912.i, %.lr.ph.i ] ; 8 uses
   %.014.i = phi i32 [ %0, %bb.d ], [ 1, %pown.exit.fold.split ], [ %i.ah, %.thread89 ], [ 2, %.preheader.split.us.peel.next.i ], [ 0, %bb.c ], [ %i.ag, %middle.block129 ], [ %i.ai, %.lr.ph.i ] ; 2 uses
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.e, i64 20
-  %i.al = sext i32 %.014.i to i64
-  %i.am = sext i32 %spec.select to i64
-  %i.an = zext nneg i32 %.val.val to i64
-  %wide.trip.count = zext nneg i32 %0 to i64
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.e, i64 20 ; 2 uses
+  %i.al = sext i32 %.014.i to i64                 ; 4 uses
+  %i.am = sext i32 %spec.select to i64            ; 3 uses
+  %i.an = zext nneg i32 %.val.val to i64          ; 3 uses
+  %wide.trip.count = zext nneg i32 %0 to i64      ; 2 uses
+  %3 = add nsw i64 %i.al, %i.am                   ; 3 uses
+  %4 = tail call i64 @llvm.smax.i64(i64 %3, i64 %i.an)
+  %5 = icmp slt i64 %3, %i.an
+  %6 = zext i1 %5 to i64                          ; 2 uses
+  %7 = add nsw i64 %3, %6
+  %8 = sub i64 %4, %7
+  %9 = tail call i64 @llvm.umax.i64(i64 %i.al, i64 1)
+  %10 = udiv i64 %8, %9
+  %11 = add i64 %10, %6
+  %12 = add nsw i64 %wide.trip.count, -1
+  %13 = tail call i64 @llvm.umin.i64(i64 %11, i64 %12)
+  %14 = add i64 %13, 1                            ; 3 uses
+  %min.iters.check135 = icmp ult i64 %14, 9
+  br i1 %min.iters.check135, label %scalar.ph134.preheader, label %vector.ph136
+
+vector.ph136:                                     ; preds = %.lr.ph96
+  %15 = and i64 %14, 7                            ; 2 uses
+  %16 = icmp eq i64 %15, 0
+  %17 = select i1 %16, i64 8, i64 %15
+  %n.vec137 = sub i64 %14, %17                    ; 2 uses
+  %broadcast.splatinsert138 = insertelement <4 x i64> poison, i64 %i.al, i64 0
+  %broadcast.splat139 = shufflevector <4 x i64> %broadcast.splatinsert138, <4 x i64> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert140 = insertelement <4 x i64> poison, i64 %i.am, i64 0
+  %broadcast.splat141 = shufflevector <4 x i64> %broadcast.splatinsert140, <4 x i64> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert142 = insertelement <4 x i32> poison, i32 %2, i64 0
+  %broadcast.splat143 = shufflevector <4 x i32> %broadcast.splatinsert142, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
+  %broadcast.splatinsert144 = insertelement <4 x i32> poison, i32 %.val.val, i64 0
+  %broadcast.splat145 = shufflevector <4 x i32> %broadcast.splatinsert144, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
+  br label %vector.body146
+
+vector.body146:                                   ; preds = %vector.body146, %vector.ph136
+  %index147 = phi i64 [ 0, %vector.ph136 ], [ %index.next150, %vector.body146 ] ; 2 uses
+  %reduced.phi = phi <4 x i32> [ zeroinitializer, %vector.ph136 ], [ %bin.rdx152, %vector.body146 ]
+  %vec.ind = phi <4 x i64> [ <i64 0, i64 1, i64 2, i64 3>, %vector.ph136 ], [ %vec.ind.next, %vector.body146 ] ; 3 uses
+  %18 = add nuw nsw <4 x i64> %vec.ind, splat (i64 1)
+  %19 = add nuw <4 x i64> %vec.ind, splat (i64 5)
+  %20 = mul nsw <4 x i64> %18, %broadcast.splat139
+  %21 = mul nsw <4 x i64> %19, %broadcast.splat139
+  %22 = add nsw <4 x i64> %20, %broadcast.splat141
+  %23 = add nsw <4 x i64> %21, %broadcast.splat141
+  %24 = trunc <4 x i64> %22 to <4 x i32>
+  %25 = trunc <4 x i64> %23 to <4 x i32>
+  %26 = add <4 x i32> %broadcast.splat143, %24
+  %27 = add <4 x i32> %broadcast.splat143, %25
+  %28 = srem <4 x i32> %26, %broadcast.splat145
+  %29 = srem <4 x i32> %27, %broadcast.splat145
+  %30 = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %index147 ; 2 uses
+  %31 = getelementptr inbounds nuw i8, ptr %30, i64 16
+  store <4 x i32> %28, ptr %30, align 4, !tbaa !41
+  store <4 x i32> %29, ptr %31, align 4, !tbaa !41
+  %bin.rdx152 = add <4 x i32> %reduced.phi, splat (i32 2) ; 2 uses
+  %index.next150 = add nuw i64 %index147, 8       ; 2 uses
+  %vec.ind.next = add nuw <4 x i64> %vec.ind, splat (i64 8)
+  %32 = icmp eq i64 %index.next150, %n.vec137
+  br i1 %32, label %middle.block151, label %vector.body146, !llvm.loop !49
+
+middle.block151:                                  ; preds = %vector.body146
+  %33 = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx152) ; 2 uses
+  store i32 %33, ptr %i.f, align 4, !tbaa !41
+  br label %scalar.ph134.preheader
+
+scalar.ph134.preheader:                           ; preds = %.lr.ph96, %middle.block151
+  %.ph = phi i32 [ 0, %.lr.ph96 ], [ %33, %middle.block151 ]
+  %indvars.iv.ph = phi i64 [ 0, %.lr.ph96 ], [ %n.vec137, %middle.block151 ]
   br label %bb.e
 
-bb.e:                                             ; preds = %.lr.ph96, %bb.f
-  %i.ao = phi i32 [ 0, %.lr.ph96 ], [ %i.aw, %bb.f ]
-  %indvars.iv = phi i64 [ 0, %.lr.ph96 ], [ %indvars.iv.next, %bb.f ] ; 2 uses
+bb.e:                                             ; preds = %scalar.ph134.preheader, %bb.f
+  %i.ao = phi i32 [ %i.aw, %bb.f ], [ %.ph, %scalar.ph134.preheader ]
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.f ], [ %indvars.iv.ph, %scalar.ph134.preheader ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
   %i.ap = mul nsw i64 %indvars.iv.next, %i.al
   %i.aq = add nsw i64 %i.ap, %i.am                ; 2 uses
@@ -214,7 +278,7 @@ bb.f:                                             ; preds = %bb.e
   %i.aw = add nuw nsw i32 %i.ao, 1                ; 2 uses
   store i32 %i.aw, ptr %i.f, align 4, !tbaa !41
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge97, label %bb.e, !llvm.loop !49
+  br i1 %exitcond.not, label %._crit_edge97, label %bb.e, !llvm.loop !50
 
 ._crit_edge97:                                    ; preds = %bb.f, %bb.e
   %i.ax = icmp eq i32 %0, 1
@@ -253,7 +317,7 @@ vector.body140:                                   ; preds = %vector.body140, %ve
   %i.bb = mul <4 x i32> %vec.phi143, %broadcast.splat139.a ; 2 uses
   %index.next144 = add nuw i32 %index141, 8       ; 2 uses
   %i.bc = icmp eq i32 %index.next144, %n.vec137.a
-  br i1 %i.bc, label %middle.block145, label %vector.body140, !llvm.loop !50
+  br i1 %i.bc, label %middle.block145, label %vector.body140, !llvm.loop !51
 
 middle.block145:                                  ; preds = %vector.body140
   %bin.rdx146 = mul <4 x i32> %i.bb, %i.ba
@@ -276,7 +340,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bf = mul nuw nsw i32 %.018.i.i77, %0         ; 2 uses
   %i.bg = add nuw nsw i32 %.01317.i.i78, 1        ; 2 uses
   %exitcond.not.i.i79 = icmp eq i32 %i.bg, %.010.i84
-  br i1 %exitcond.not.i.i79, label %pown.exit.i80, label %.lr.ph.i.i76, !llvm.loop !51
+  br i1 %exitcond.not.i.i79, label %pown.exit.i80, label %.lr.ph.i.i76, !llvm.loop !52
 
 pown.exit.i80:                                    ; preds = %.lr.ph.i.i76, %middle.block145, %bb.j, %.preheader.i.i, %bb.h, %bb.g
   %.014.i.i81 = phi i32 [ %0, %bb.h ], [ 0, %bb.g ], [ %i.be, %bb.j ], [ 1, %.preheader.i.i ], [ %i.bd, %middle.block145 ], [ %i.bf, %.lr.ph.i.i76 ]
@@ -302,7 +366,7 @@ bb.k:                                             ; preds = %.lr.ph101, %bb.k
   %.063100 = phi i32 [ %spec.select, %.lr.ph101 ], [ %i.bm, %bb.k ]
   %i.bm = sub nsw i32 %.063100, %i.bl             ; 3 uses
   %.not72 = icmp slt i32 %i.bm, %.0.i
-  br i1 %.not72, label %.loopexit, label %bb.k, !llvm.loop !52
+  br i1 %.not72, label %.loopexit, label %bb.k, !llvm.loop !53
 
 .loopexit:                                        ; preds = %bb.k, %.preheader, %calculate_num_nodes_up_to_level.exit
   %.164 = phi i32 [ 0, %calculate_num_nodes_up_to_level.exit ], [ %spec.select, %.preheader ], [ %i.bm, %bb.k ]
@@ -451,13 +515,13 @@ bb.a:
   br i1 %.not, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = load ptr, ptr %0, align 8, !tbaa !57     ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !58     ; 2 uses
   %.not6 = icmp eq ptr %i.a, null
   br i1 %.not6, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   tail call void @free(ptr noundef nonnull %i.a) #13
-  store ptr null, ptr %0, align 8, !tbaa !57
+  store ptr null, ptr %0, align 8, !tbaa !58
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
@@ -556,7 +620,7 @@ bb.h:                                             ; preds = %.lr.ph.1
   %i.ae = shl i32 %.05578, 2                      ; 2 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %i.af = icmp slt i32 %i.ae, %.val.val
-  br i1 %i.af, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !58
+  br i1 %i.af, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !59
 
 ._crit_edge.loopexit:                             ; preds = %bb.h, %.lr.ph.1, %.lr.ph, %bb.g
   %.056.lcssa.ph.in = phi i64 [ %indvars.iv.next, %bb.g ], [ %indvars.iv, %.lr.ph ], [ %indvars.iv.next, %.lr.ph.1 ], [ %indvars.iv.next.1, %bb.h ]
@@ -646,7 +710,7 @@ bb.i:                                             ; preds = %bb.f, %bb.g
   %.1 = phi i32 [ %i.x, %bb.g ], [ %.04559, %bb.f ] ; 2 uses
   %i.z = shl i32 %.04460, 1                       ; 2 uses
   %i.aa = icmp slt i32 %i.z, %.val.val
-  br i1 %i.aa, label %.lr.ph, label %.loopexit, !llvm.loop !59
+  br i1 %i.aa, label %.lr.ph, label %.loopexit, !llvm.loop !60
 
 .loopexit:                                        ; preds = %bb.i, %bb.d, %bb.e
   %.04556 = phi i32 [ %.04559, %bb.e ], [ 0, %bb.d ], [ %.1, %bb.i ]
@@ -692,7 +756,7 @@ bb.a:
   %i.o = add nuw nsw i32 %.06475, 1               ; 2 uses
   %i.p = mul nsw i32 %.06376, %2                  ; 2 uses
   %i.q = icmp slt i32 %i.p, %.val.val
-  br i1 %i.q, label %.lr.ph, label %._crit_edge, !llvm.loop !60
+  br i1 %i.q, label %.lr.ph, label %._crit_edge, !llvm.loop !61
 
 bb.b:                                             ; preds = %._crit_edge
   %i.r = getelementptr inbounds nuw i8, ptr %i.m, i64 8
@@ -712,7 +776,7 @@ bb.d:                                             ; preds = %bb.c
   %i.v = mul nsw i32 %.061, %2                    ; 2 uses
   %i.w = srem i32 %.fr, %i.v                      ; 2 uses
   %.not = icmp eq i32 %i.w, 0
-  br i1 %.not, label %bb.c, label %bb.e, !llvm.loop !61
+  br i1 %.not, label %bb.c, label %bb.e, !llvm.loop !62
 
 bb.e:                                             ; preds = %bb.d
   %i.x = add i32 %.fr, %1
@@ -785,7 +849,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.aw = add nuw nsw i32 %.078.us, 2             ; 2 uses
   %niter.next.1 = add i32 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i32 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %..loopexit_crit_edge.us.unr-lcssa, label %.preheader.us.new, !llvm.loop !62
+  br i1 %niter.ncmp.1, label %..loopexit_crit_edge.us.unr-lcssa, label %.preheader.us.new, !llvm.loop !63
 
 ..loopexit_crit_edge.us.unr-lcssa:                ; preds = %bb.i
   br i1 %lcmp.mod.not, label %..loopexit_crit_edge.us, label %.epil.preheader
@@ -812,7 +876,7 @@ bb.j:                                             ; preds = %.epil.preheader
   %.2.us.lcssa = phi i32 [ %.2.us.1, %..loopexit_crit_edge.us.unr-lcssa ], [ %i.be, %bb.j ], [ %.177.us.epil.init, %.epil.preheader ] ; 2 uses
   %.162.us = udiv i32 %.16283.us, %2              ; 2 uses
   %i.bf = icmp sgt i32 %.162.us, 0
-  br i1 %i.bf, label %.preheader.us, label %._crit_edge84, !llvm.loop !63
+  br i1 %i.bf, label %.preheader.us, label %._crit_edge84, !llvm.loop !64
 
 ._crit_edge84:                                    ; preds = %..loopexit_crit_edge.us, %.preheader.lr.ph, %.loopexit72
   %.060.lcssa = phi i32 [ 0, %.loopexit72 ], [ 0, %.preheader.lr.ph ], [ %.2.us.lcssa, %..loopexit_crit_edge.us ]
@@ -837,7 +901,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.e = load ptr, ptr @stdout, align 8, !tbaa !66
+  %i.e = load ptr, ptr @stdout, align 8, !tbaa !67
   %i.f = tail call i32 @fflush(ptr noundef %i.e)  ; 0 uses
   br label %bb.t
 
@@ -1015,7 +1079,7 @@ bb.s:                                             ; preds = %bb.k
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !64
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !65
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %.lr.ph
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -1069,6 +1133,18 @@ declare i32 @llvm.smin.i32(i32, i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.mul.v4i32(<4 x i32>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umin.i64(i64, i64) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #11
@@ -1135,28 +1211,29 @@ attributes #13 = { nounwind }
 !40 = !{!35, !5, i64 220}
 !41 = !{!5, !5, i64 0}
 !42 = !{!"llvm.loop.mustprogress"}
-!43 = distinct !{!43, !42, !53}
-!44 = distinct !{!44, !42, !54, !55}
-!45 = distinct !{!45, !42, !55, !54}
+!43 = distinct !{!43, !42, !54}
+!44 = distinct !{!44, !42, !55, !56}
+!45 = distinct !{!45, !42, !56, !55}
 !46 = distinct !{!46, !42}
-!47 = distinct !{!47, !42, !54, !55}
-!48 = distinct !{!48, !42, !55, !54}
-!49 = distinct !{!49, !42}
-!50 = distinct !{!50, !42, !54, !55}
-!51 = distinct !{!51, !42, !55, !54}
-!52 = distinct !{!52, !42}
-!53 = !{!"llvm.loop.peeled.count", i32 2}
-!54 = !{!"llvm.loop.isvectorized", i32 1}
-!55 = !{!"llvm.loop.unroll.runtime.disable"}
-!56 = !{!"p1 _ZTS16ompi_coll_tree_t", !8, i64 0}
-!57 = !{!56, !56, i64 0}
-!58 = distinct !{!58, !42}
+!47 = distinct !{!47, !42, !55, !56}
+!48 = distinct !{!48, !42, !56, !55}
+!49 = distinct !{!49, !42, !55, !56}
+!50 = distinct !{!50, !42, !56, !55}
+!51 = distinct !{!51, !42, !55, !56}
+!52 = distinct !{!52, !42, !56, !55}
+!53 = distinct !{!53, !42}
+!54 = !{!"llvm.loop.peeled.count", i32 2}
+!55 = !{!"llvm.loop.isvectorized", i32 1}
+!56 = !{!"llvm.loop.unroll.runtime.disable"}
+!57 = !{!"p1 _ZTS16ompi_coll_tree_t", !8, i64 0}
+!58 = !{!57, !57, i64 0}
 !59 = distinct !{!59, !42}
 !60 = distinct !{!60, !42}
 !61 = distinct !{!61, !42}
 !62 = distinct !{!62, !42}
 !63 = distinct !{!63, !42}
 !64 = distinct !{!64, !42}
-!65 = !{!"p1 _ZTS8_IO_FILE", !8, i64 0}
-!66 = !{!65, !65, i64 0}
+!65 = distinct !{!65, !42}
+!66 = !{!"p1 _ZTS8_IO_FILE", !8, i64 0}
+!67 = !{!66, !66, i64 0}
 end_hunk_0

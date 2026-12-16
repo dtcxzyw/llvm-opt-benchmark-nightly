@@ -204,8 +204,8 @@ bb.a:
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %9, i64 %i.d ; 4 uses
   %i.g = load i64, ptr %i.b, align 8, !tbaa !17   ; 5 uses
   %i.h = load i64, ptr %i.e, align 8, !tbaa !17   ; 4 uses
-  %i.i = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %1 ; 2 uses
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr %9, i64 %6 ; 2 uses
+  %i.i = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %1 ; 3 uses
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr %9, i64 %6 ; 3 uses
   %i.k = load i64, ptr %i.c, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 %i.k ; 3 uses
   %i.m = load i64, ptr %i.f, align 8, !tbaa !17
@@ -214,51 +214,57 @@ bb.a:
   br i1 %i.o, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.p, %bb.l, %bb.a
-  %.0147 = phi ptr [ %i.l, %bb.a ], [ %i.am, %bb.l ], [ %i.ba, %bb.p ]
+  %.0147 = phi ptr [ %i.l, %bb.a ], [ %i.am, %bb.l ], [ %i.ba, %bb.p ] ; 2 uses
   %.0141 = phi ptr [ %i.n, %bb.a ], [ %i.ai, %bb.l ], [ %i.aw, %bb.p ]
-  %.0135 = phi ptr [ %i.c, %bb.a ], [ %i.af, %bb.l ], [ %i.as, %bb.p ] ; 5 uses
+  %.0135 = phi ptr [ %i.c, %bb.a ], [ %17, %bb.l ], [ %i.as, %bb.p ] ; 5 uses
   %.0129 = phi ptr [ %i.f, %bb.a ], [ %.2131, %bb.l ], [ %i.ar, %bb.p ]
   %.0124 = phi ptr [ %i.b, %bb.a ], [ %i.aj, %bb.l ], [ %i.ax, %bb.p ] ; 3 uses
   %.0119 = phi ptr [ %i.e, %bb.a ], [ %.2121, %bb.l ], [ %i.at, %bb.p ]
   %.0115 = phi i64 [ %i.g, %bb.a ], [ %i.ak, %bb.l ], [ %i.ay, %bb.p ]
-  %.0111 = phi i64 [ %i.h, %bb.a ], [ %i.ae, %bb.l ], [ %i.au, %bb.p ]
+  %.0111 = phi i64 [ %i.h, %bb.a ], [ %18, %bb.l ], [ %i.au, %bb.p ] ; 5 uses
   %.0 = phi i64 [ 0, %bb.a ], [ %i.ao, %bb.l ], [ %i.bc, %bb.p ] ; 2 uses
-  br label %bb.c
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.0147, ptr align 1 %.0141, i64 %.0111, i1 false)
+  %10 = sub i64 %.0115, %.0111                    ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %.0129, i64 8 ; 3 uses
+  %.not324 = icmp ult ptr %11, %i.j
+  br i1 %.not324, label %bb.e, label %bb.d
 
-bb.c:                                             ; preds = %bb.e, %bb.b
-  %.1148 = phi ptr [ %.0147, %bb.b ], [ %i.u, %bb.e ] ; 2 uses
-  %.1142 = phi ptr [ %.0141, %bb.b ], [ %i.y, %bb.e ]
-  %.1130 = phi ptr [ %.0129, %bb.b ], [ %i.r, %bb.e ]
-  %.1120 = phi ptr [ %.0119, %bb.b ], [ %i.v, %bb.e ]
-  %.1116 = phi i64 [ %.0115, %bb.b ], [ %i.q, %bb.e ]
-  %.1112 = phi i64 [ %.0111, %bb.b ], [ %i.w, %bb.e ] ; 4 uses
-  %.0107 = phi i64 [ 0, %bb.b ], [ %i.p, %bb.e ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.1148, ptr align 1 %.1142, i64 %.1112, i1 false)
-  %i.p = add i64 %.0107, %.1112                   ; 4 uses
-  %i.q = sub i64 %.1116, %.1112                   ; 6 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %.1130, i64 8 ; 6 uses
+bb.c:                                             ; preds = %bb.e
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.u, ptr align 1 %i.y, i64 %i.w, i1 false)
+  %i.p = add i64 %14, %i.w                        ; 2 uses
+  %i.q = sub nuw i64 %13, %i.w                    ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 3 uses
   %.not = icmp ult ptr %i.r, %i.j
-  br i1 %.not, label %bb.e, label %bb.d
+  br i1 %.not, label %bb.e, label %bb.d, !llvm.loop !54
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.c, %bb.b
+  %.lcssa318 = phi i64 [ %.0111, %bb.b ], [ %i.p, %bb.c ] ; 2 uses
+  %.lcssa316 = phi i64 [ %10, %bb.b ], [ %i.q, %bb.c ]
+  %.lcssa314 = phi ptr [ %11, %bb.b ], [ %i.r, %bb.c ]
   %i.s = load i64, ptr %.0135, align 8, !tbaa !17
-  %i.t = add i64 %i.s, %i.p
+  %i.t = add i64 %i.s, %.lcssa318
   store i64 %i.t, ptr %.0135, align 8, !tbaa !17
-  store i64 %i.q, ptr %.0124, align 8, !tbaa !17
+  store i64 %.lcssa316, ptr %.0124, align 8, !tbaa !17
   br label %.loopexit
 
-bb.e:                                             ; preds = %bb.c
-  %i.u = getelementptr inbounds nuw i8, ptr %.1148, i64 %.1112 ; 3 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %.1120, i64 8 ; 4 uses
-  %i.w = load i64, ptr %i.v, align 8, !tbaa !17   ; 4 uses
-  %i.x = load i64, ptr %i.r, align 8, !tbaa !17
+bb.e:                                             ; preds = %bb.b, %bb.c
+  %12 = phi ptr [ %i.r, %bb.c ], [ %11, %bb.b ]   ; 4 uses
+  %13 = phi i64 [ %i.q, %bb.c ], [ %10, %bb.b ]   ; 5 uses
+  %14 = phi i64 [ %i.p, %bb.c ], [ %.0111, %bb.b ] ; 2 uses
+  %.1112327 = phi i64 [ %i.w, %bb.c ], [ %.0111, %bb.b ]
+  %.1120326 = phi ptr [ %i.v, %bb.c ], [ %.0119, %bb.b ]
+  %.1148325 = phi ptr [ %i.u, %bb.c ], [ %.0147, %bb.b ]
+  %i.u = getelementptr inbounds nuw i8, ptr %.1148325, i64 %.1112327 ; 4 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %.1120326, i64 8 ; 4 uses
+  %i.w = load i64, ptr %i.v, align 8, !tbaa !17   ; 7 uses
+  %i.x = load i64, ptr %12, align 8, !tbaa !17
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 %i.x ; 3 uses
-  %i.z = icmp ult i64 %i.w, %i.q
+  %i.z = icmp ult i64 %i.w, %13
   br i1 %i.z, label %bb.c, label %bb.f, !llvm.loop !54
 
 bb.f:                                             ; preds = %bb.e
-  %i.aa = add nsw i64 %i.p, %.0                   ; 2 uses
-  %i.ab = icmp ult i64 %i.q, %i.w
+  %i.aa = add nsw i64 %14, %.0                    ; 2 uses
+  %i.ab = icmp ult i64 %13, %i.w
   br i1 %i.ab, label %bb.h, label %bb.m
 
 bb.g:                                             ; preds = %bb.a
@@ -267,60 +273,66 @@ bb.g:                                             ; preds = %bb.a
 
 bb.h:                                             ; preds = %bb.p, %bb.g, %bb.f
   %.2149 = phi ptr [ %i.u, %bb.f ], [ %i.ba, %bb.p ], [ %i.l, %bb.g ]
-  %.2143 = phi ptr [ %i.y, %bb.f ], [ %i.aw, %bb.p ], [ %i.n, %bb.g ]
+  %.2143 = phi ptr [ %i.y, %bb.f ], [ %i.aw, %bb.p ], [ %i.n, %bb.g ] ; 2 uses
   %.1136 = phi ptr [ %.0135, %bb.f ], [ %i.as, %bb.p ], [ %i.c, %bb.g ]
-  %.2131 = phi ptr [ %i.r, %bb.f ], [ %i.ar, %bb.p ], [ %i.f, %bb.g ] ; 5 uses
+  %.2131 = phi ptr [ %12, %bb.f ], [ %i.ar, %bb.p ], [ %i.f, %bb.g ] ; 5 uses
   %.1125 = phi ptr [ %.0124, %bb.f ], [ %i.ax, %bb.p ], [ %i.b, %bb.g ]
   %.2121 = phi ptr [ %i.v, %bb.f ], [ %i.at, %bb.p ], [ %i.e, %bb.g ] ; 3 uses
-  %.2117 = phi i64 [ %i.q, %bb.f ], [ %i.ay, %bb.p ], [ %i.g, %bb.g ]
+  %.2117 = phi i64 [ %13, %bb.f ], [ %i.ay, %bb.p ], [ %i.g, %bb.g ] ; 5 uses
   %.2113 = phi i64 [ %i.w, %bb.f ], [ %i.au, %bb.p ], [ %i.h, %bb.g ]
   %.1 = phi i64 [ %i.aa, %bb.f ], [ %i.bc, %bb.p ], [ 0, %bb.g ] ; 2 uses
-  br label %bb.i
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.2149, ptr align 1 %.2143, i64 %.2117, i1 false)
+  %15 = sub i64 %.2113, %.2117                    ; 2 uses
+  %16 = getelementptr inbounds nuw i8, ptr %.1136, i64 8 ; 3 uses
+  %.not176330 = icmp ult ptr %16, %i.i
+  br i1 %.not176330, label %bb.k, label %bb.j
 
-bb.i:                                             ; preds = %bb.k, %bb.h
-  %.3150 = phi ptr [ %.2149, %bb.h ], [ %i.am, %bb.k ]
-  %.3144 = phi ptr [ %.2143, %bb.h ], [ %i.ai, %bb.k ] ; 2 uses
-  %.2137 = phi ptr [ %.1136, %bb.h ], [ %i.af, %bb.k ]
-  %.2126 = phi ptr [ %.1125, %bb.h ], [ %i.aj, %bb.k ]
-  %.3118 = phi i64 [ %.2117, %bb.h ], [ %i.ak, %bb.k ] ; 4 uses
-  %.3114 = phi i64 [ %.2113, %bb.h ], [ %i.ae, %bb.k ]
-  %.1108 = phi i64 [ 0, %bb.h ], [ %i.ad, %bb.k ]
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.3150, ptr align 1 %.3144, i64 %.3118, i1 false)
-  %i.ad = add i64 %.1108, %.3118                  ; 4 uses
-  %i.ae = sub i64 %.3114, %.3118                  ; 5 uses
-  %i.af = getelementptr inbounds nuw i8, ptr %.2137, i64 8 ; 6 uses
+bb.i:                                             ; preds = %bb.k
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.am, ptr align 1 %i.ai, i64 %i.ak, i1 false)
+  %i.ad = add i64 %19, %i.ak                      ; 2 uses
+  %i.ae = sub nuw i64 %18, %i.ak                  ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 3 uses
   %.not176 = icmp ult ptr %i.af, %i.i
-  br i1 %.not176, label %bb.k, label %bb.j
+  br i1 %.not176, label %bb.k, label %bb.j, !llvm.loop !55
 
-bb.j:                                             ; preds = %bb.i
+bb.j:                                             ; preds = %bb.i, %bb.h
+  %.lcssa308 = phi i64 [ %.2117, %bb.h ], [ %i.ad, %bb.i ] ; 2 uses
+  %.lcssa306 = phi i64 [ %15, %bb.h ], [ %i.ae, %bb.i ]
+  %.lcssa304 = phi ptr [ %16, %bb.h ], [ %i.af, %bb.i ]
   %i.ag = load i64, ptr %.2131, align 8, !tbaa !17
-  %i.ah = add i64 %i.ag, %i.ad
+  %i.ah = add i64 %i.ag, %.lcssa308
   store i64 %i.ah, ptr %.2131, align 8, !tbaa !17
-  store i64 %i.ae, ptr %.2121, align 8, !tbaa !17
+  store i64 %.lcssa306, ptr %.2121, align 8, !tbaa !17
   br label %.loopexit
 
-bb.k:                                             ; preds = %bb.i
-  %i.ai = getelementptr inbounds nuw i8, ptr %.3144, i64 %.3118 ; 3 uses
-  %i.aj = getelementptr inbounds nuw i8, ptr %.2126, i64 8 ; 4 uses
-  %i.ak = load i64, ptr %i.aj, align 8, !tbaa !17 ; 5 uses
-  %i.al = load i64, ptr %i.af, align 8, !tbaa !17
+bb.k:                                             ; preds = %bb.h, %bb.i
+  %17 = phi ptr [ %i.af, %bb.i ], [ %16, %bb.h ]  ; 4 uses
+  %18 = phi i64 [ %i.ae, %bb.i ], [ %15, %bb.h ]  ; 4 uses
+  %19 = phi i64 [ %i.ad, %bb.i ], [ %.2117, %bb.h ] ; 2 uses
+  %.3118333 = phi i64 [ %i.ak, %bb.i ], [ %.2117, %bb.h ]
+  %.2126332 = phi ptr [ %i.aj, %bb.i ], [ %.1125, %bb.h ]
+  %.3144331 = phi ptr [ %i.ai, %bb.i ], [ %.2143, %bb.h ]
+  %i.ai = getelementptr inbounds nuw i8, ptr %.3144331, i64 %.3118333 ; 4 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %.2126332, i64 8 ; 4 uses
+  %i.ak = load i64, ptr %i.aj, align 8, !tbaa !17 ; 8 uses
+  %i.al = load i64, ptr %17, align 8, !tbaa !17
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 %i.al ; 3 uses
-  %i.an = icmp ult i64 %i.ak, %i.ae
+  %i.an = icmp ult i64 %i.ak, %18
   br i1 %i.an, label %bb.i, label %bb.l, !llvm.loop !55
 
 bb.l:                                             ; preds = %bb.k
-  %i.ao = add nsw i64 %i.ad, %.1                  ; 2 uses
-  %i.ap = icmp ult i64 %i.ae, %i.ak
+  %i.ao = add nsw i64 %19, %.1                    ; 2 uses
+  %i.ap = icmp ult i64 %18, %i.ak
   br i1 %i.ap, label %bb.b, label %bb.m
 
 bb.m:                                             ; preds = %bb.g, %bb.l, %bb.f
   %.4151 = phi ptr [ %i.am, %bb.l ], [ %i.u, %bb.f ], [ %i.l, %bb.g ]
   %.4145 = phi ptr [ %i.ai, %bb.l ], [ %i.y, %bb.f ], [ %i.n, %bb.g ]
-  %.3138 = phi ptr [ %i.af, %bb.l ], [ %.0135, %bb.f ], [ %i.c, %bb.g ]
-  %.3132 = phi ptr [ %.2131, %bb.l ], [ %i.r, %bb.f ], [ %i.f, %bb.g ]
+  %.3138 = phi ptr [ %17, %bb.l ], [ %.0135, %bb.f ], [ %i.c, %bb.g ]
+  %.3132 = phi ptr [ %.2131, %bb.l ], [ %12, %bb.f ], [ %i.f, %bb.g ]
   %.3127 = phi ptr [ %i.aj, %bb.l ], [ %.0124, %bb.f ], [ %i.b, %bb.g ]
   %.3122 = phi ptr [ %.2121, %bb.l ], [ %i.v, %bb.f ], [ %i.e, %bb.g ]
-  %.4 = phi i64 [ %i.ak, %bb.l ], [ %i.q, %bb.f ], [ %i.g, %bb.g ]
+  %.4 = phi i64 [ %i.ak, %bb.l ], [ %13, %bb.f ], [ %i.g, %bb.g ]
   %.2 = phi i64 [ %i.ao, %bb.l ], [ %i.aa, %bb.f ], [ 0, %bb.g ] ; 2 uses
   br label %bb.n
 
@@ -360,9 +372,9 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.bd, label %bb.h, label %bb.b
 
 .loopexit:                                        ; preds = %bb.n, %bb.j, %bb.d
-  %.5140 = phi ptr [ %.0135, %bb.d ], [ %i.af, %bb.j ], [ %i.as, %bb.n ]
-  %.5134 = phi ptr [ %i.r, %bb.d ], [ %.2131, %bb.j ], [ %i.ar, %bb.n ]
-  %.3110 = phi i64 [ %i.p, %bb.d ], [ %i.ad, %bb.j ], [ %i.aq, %bb.n ]
+  %.5140 = phi ptr [ %.0135, %bb.d ], [ %.lcssa304, %bb.j ], [ %i.as, %bb.n ]
+  %.5134 = phi ptr [ %.lcssa314, %bb.d ], [ %.2131, %bb.j ], [ %i.ar, %bb.n ]
+  %.3110 = phi i64 [ %.lcssa318, %bb.d ], [ %.lcssa308, %bb.j ], [ %i.aq, %bb.n ]
   %.3 = phi i64 [ %.0, %bb.d ], [ %.1, %bb.j ], [ %.2, %bb.n ]
   %i.be = add nsw i64 %.3, %.3110
   %i.bf = ptrtoint ptr %.5140 to i64

@@ -205,16 +205,15 @@ bb.i:                                             ; preds = %bb.g
   br i1 %or.cond.i, label %bb.j, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAfj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i
 
 .lr.ph348.i:                                      ; preds = %.lr.ph348.i.preheader, %bb.v
-  %.sroa.0144.0343.i = phi i64 [ %i.bq, %bb.v ], [ 0, %.lr.ph348.i.preheader ] ; 3 uses
+  %.sroa.0144.0343.i = phi i64 [ %i.bq, %bb.v ], [ 0, %.lr.ph348.i.preheader ] ; 4 uses
   %i.bp = phi <4 x float> [ %i.dy, %bb.v ], [ %.lcssa227, %.lr.ph348.i.preheader ] ; 2 uses
   %i.bq = add nuw nsw i64 %.sroa.0144.0343.i, 1   ; 2 uses
   %i.br = add nuw i64 %.sroa.0144.0343.i, %i.p
   %..i217.i = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.s, i64 %i.br)
   %i.bs = shl nuw nsw i64 %..i217.i, 2            ; 4 uses
-  %i.bt = shl nuw nsw i64 %.sroa.0144.0343.i, 2   ; 4 uses
-  %8 = or disjoint i64 %i.bt, 3
-  %or.cond181.not.i = icmp ult i64 %8, %i.be
-  br i1 %or.cond181.not.i, label %bb.s, label %bb.t, !prof !21
+  %i.bt = shl nuw nsw i64 %.sroa.0144.0343.i, 2   ; 3 uses
+  %exitcond.not = icmp eq i64 %.sroa.0144.0343.i, %8
+  br i1 %exitcond.not, label %bb.t, label %bb.s, !prof !19
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAfj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i: ; preds = %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAfj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %bb.k, %._crit_edge349.i
   %.sroa.0149.0.i = phi i64 [ %i.o, %._crit_edge349.i ], [ %i.ag, %bb.k ], [ %i.ag, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAfj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i ] ; 2 uses
@@ -405,6 +404,7 @@ bb.w:                                             ; preds = %.lr.ph.i.1
 
 .lr.ph348.i.preheader:                            ; preds = %.lr.ph348.i.preheader.unr-lcssa, %.lr.ph348.i.preheader.epilog-lcssa
   %.lcssa227 = phi <4 x float> [ %i.ei, %.lr.ph348.i.preheader.unr-lcssa ], [ %i.en, %.lr.ph348.i.preheader.epilog-lcssa ]
+  %8 = lshr i64 %i.be, 2
   br label %.lr.ph348.i
 
 _RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur29box_blur_horizontal_pass_implfKj4_EB6_.exit: ; preds = %.loopexit.i, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMutfEINtBZ_11ChunksExactfEEINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %_RNvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur16test_radius_size.exit.i
@@ -591,16 +591,15 @@ bb.i:                                             ; preds = %bb.g
   br i1 %or.cond.i, label %bb.j, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAhj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i
 
 .lr.ph455.i:                                      ; preds = %.lr.ph455.i.preheader, %bb.ah
-  %.sroa.0144.0450.i = phi i64 [ %i.bm, %bb.ah ], [ 0, %.lr.ph455.i.preheader ] ; 3 uses
+  %.sroa.0144.0450.i = phi i64 [ %i.bm, %bb.ah ], [ 0, %.lr.ph455.i.preheader ] ; 4 uses
   %i.bl = phi <4 x float> [ %i.hg, %bb.ah ], [ %.lcssa432, %.lr.ph455.i.preheader ] ; 5 uses
   %i.bm = add nuw nsw i64 %.sroa.0144.0450.i, 1   ; 2 uses
   %i.bn = add nuw i64 %.sroa.0144.0450.i, %i.q
   %..i217.i = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %i.bn)
   %i.bo = shl nuw nsw i64 %..i217.i, 2            ; 4 uses
-  %i.bp = shl nuw nsw i64 %.sroa.0144.0450.i, 2   ; 4 uses
-  %8 = or disjoint i64 %i.bp, 3
-  %or.cond181.not.i = icmp ult i64 %8, %i.az
-  br i1 %or.cond181.not.i, label %bb.aa, label %bb.af, !prof !21
+  %i.bp = shl nuw nsw i64 %.sroa.0144.0450.i, 2   ; 3 uses
+  %exitcond.not = icmp eq i64 %.sroa.0144.0450.i, %8
+  br i1 %exitcond.not, label %bb.af, label %bb.aa, !prof !19
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAhj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i: ; preds = %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_mulhEB6_.exit224.i, %bb.k, %._crit_edge456.i
   %.sroa.0149.0.i = phi i64 [ %i.p, %._crit_edge456.i ], [ %i.ah, %bb.k ], [ %i.ah, %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_mulhEB6_.exit224.i ] ; 2 uses
@@ -977,6 +976,7 @@ bb.ai:                                            ; preds = %.lr.ph.i.1
 
 .lr.ph455.i.preheader:                            ; preds = %.lr.ph455.i.preheader.unr-lcssa, %.lr.ph455.i.preheader.epilog-lcssa
   %.lcssa432 = phi <4 x float> [ %i.hs, %.lr.ph455.i.preheader.unr-lcssa ], [ %i.hy, %.lr.ph455.i.preheader.epilog-lcssa ]
+  %8 = lshr i64 %i.az, 2
   br label %.lr.ph455.i
 
 _RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur29box_blur_horizontal_pass_implhKj4_EB6_.exit: ; preds = %.loopexit.i, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMuthEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %_RNvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur16test_radius_size.exit.i
@@ -1164,16 +1164,15 @@ bb.i:                                             ; preds = %bb.g
   br i1 %or.cond.i, label %bb.j, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAtj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i
 
 .lr.ph455.i:                                      ; preds = %.lr.ph455.i.preheader, %bb.ah
-  %.sroa.0144.0450.i = phi i64 [ %i.bm, %bb.ah ], [ 0, %.lr.ph455.i.preheader ] ; 3 uses
+  %.sroa.0144.0450.i = phi i64 [ %i.bm, %bb.ah ], [ 0, %.lr.ph455.i.preheader ] ; 4 uses
   %i.bl = phi <4 x float> [ %i.hg, %bb.ah ], [ %.lcssa432, %.lr.ph455.i.preheader ] ; 5 uses
   %i.bm = add nuw nsw i64 %.sroa.0144.0450.i, 1   ; 2 uses
   %i.bn = add nuw i64 %.sroa.0144.0450.i, %i.q
   %..i217.i = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %i.bn)
   %i.bo = shl nuw nsw i64 %..i217.i, 2            ; 4 uses
-  %i.bp = shl nuw nsw i64 %.sroa.0144.0450.i, 2   ; 4 uses
-  %8 = or disjoint i64 %i.bp, 3
-  %or.cond181.not.i = icmp ult i64 %8, %i.az
-  br i1 %or.cond181.not.i, label %bb.aa, label %bb.af, !prof !21
+  %i.bp = shl nuw nsw i64 %.sroa.0144.0450.i, 2   ; 3 uses
+  %exitcond.not = icmp eq i64 %.sroa.0144.0450.i, %8
+  br i1 %exitcond.not, label %bb.af, label %bb.aa, !prof !19
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAtj4_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i: ; preds = %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_multEB6_.exit224.i, %bb.k, %._crit_edge456.i
   %.sroa.0149.0.i = phi i64 [ %i.p, %._crit_edge456.i ], [ %i.ah, %bb.k ], [ %i.ah, %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_multEB6_.exit224.i ] ; 2 uses
@@ -1550,6 +1549,7 @@ bb.ai:                                            ; preds = %.lr.ph.i.1
 
 .lr.ph455.i.preheader:                            ; preds = %.lr.ph455.i.preheader.unr-lcssa, %.lr.ph455.i.preheader.epilog-lcssa
   %.lcssa432 = phi <4 x float> [ %i.hs, %.lr.ph455.i.preheader.unr-lcssa ], [ %i.hy, %.lr.ph455.i.preheader.epilog-lcssa ]
+  %8 = lshr i64 %i.az, 2
   br label %.lr.ph455.i
 
 _RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur29box_blur_horizontal_pass_impltKj4_EB6_.exit: ; preds = %.loopexit.i, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMuttEINtBZ_11ChunksExacttEEINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %_RNvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur16test_radius_size.exit.i
@@ -1731,22 +1731,46 @@ bb.i:                                             ; preds = %bb.g
   %or.cond118.not.i = icmp ult i64 %i.bj, %i.bc
   br i1 %or.cond118.not.i, label %.lr.ph.i.1, label %.loopexit, !prof !21
 
+.lr.ph300.i.unr-lcssa:                            ; preds = %bb.ac
+  br i1 %lcmp.mod.not, label %.lr.ph300.i, label %.lr.ph.i.epil.preheader
+
+.lr.ph.i.epil.preheader:                          ; preds = %bb.i, %.lr.ph300.i.unr-lcssa
+  %.sroa.0155.0292.i.epil.init = phi i64 [ 1, %bb.i ], [ %i.ft, %.lr.ph300.i.unr-lcssa ]
+  %.epil.init = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fx, %.lr.ph300.i.unr-lcssa ]
+  call void @llvm.assume(i1 %lcmp.mod382)
+  %..i.i.epil = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %.sroa.0155.0292.i.epil.init)
+  %8 = shl nuw nsw i64 %..i.i.epil, 1             ; 3 uses
+  %9 = or disjoint i64 %8, 1
+  %or.cond118.not.i.epil = icmp ult i64 %9, %i.bc
+  br i1 %or.cond118.not.i.epil, label %.lr.ph300.i.epilog-lcssa, label %.loopexit, !prof !21
+
+.lr.ph300.i.epilog-lcssa:                         ; preds = %.lr.ph.i.epil.preheader
+  %10 = getelementptr inbounds nuw i8, ptr %i.bb, i64 %8
+  %11 = load <2 x i8>, ptr %10, align 1
+  %12 = uitofp <2 x i8> %11 to <2 x float>
+  %13 = fadd <2 x float> %.epil.init, %12
+  br label %.lr.ph300.i
+
+.lr.ph300.i:                                      ; preds = %.lr.ph300.i.unr-lcssa, %.lr.ph300.i.epilog-lcssa
+  %.lcssa312 = phi <2 x float> [ %i.fx, %.lr.ph300.i.unr-lcssa ], [ %13, %.lr.ph300.i.epilog-lcssa ]
+  %14 = lshr i64 %i.az, 1
+  br label %.lr.ph300.i.a
+
 ._crit_edge301.i:                                 ; preds = %bb.ab, %bb.i
   %i.bk = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fl, %bb.ab ] ; 3 uses
   %or.cond.i = icmp ugt i64 %i.bc, %invariant.umax.i
   br i1 %or.cond.i, label %bb.j, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAhj2_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i
 
-.lr.ph300.i.a:                                    ; preds = %.lr.ph300.i.preheader, %bb.ab
-  %.sroa.078.0296.i = phi i64 [ %i.bm, %bb.ab ], [ 0, %.lr.ph300.i.preheader ] ; 3 uses
-  %i.bl = phi <2 x float> [ %i.fl, %bb.ab ], [ %.lcssa312, %.lr.ph300.i.preheader ] ; 3 uses
+.lr.ph300.i.a:                                    ; preds = %bb.ab, %.lr.ph300.i
+  %.sroa.078.0296.i = phi i64 [ 0, %.lr.ph300.i ], [ %i.bm, %bb.ab ] ; 4 uses
+  %i.bl = phi <2 x float> [ %.lcssa312, %.lr.ph300.i ], [ %i.fl, %bb.ab ] ; 3 uses
   %i.bm = add nuw nsw i64 %.sroa.078.0296.i, 1    ; 2 uses
   %i.bn = add nuw i64 %.sroa.078.0296.i, %i.q
   %..i135.i = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %i.bn)
   %i.bo = shl nuw nsw i64 %..i135.i, 1            ; 4 uses
-  %i.bp = shl nuw nsw i64 %.sroa.078.0296.i, 1    ; 4 uses
-  %8 = or disjoint i64 %i.bp, 1
-  %or.cond115.not.i = icmp ult i64 %8, %i.az
-  br i1 %or.cond115.not.i, label %bb.w, label %bb.z, !prof !21
+  %i.bp = shl nuw nsw i64 %.sroa.078.0296.i, 1    ; 3 uses
+  %exitcond391.not.i = icmp eq i64 %.sroa.078.0296.i, %14
+  br i1 %exitcond391.not.i, label %bb.z, label %bb.w, !prof !19
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAhj2_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i: ; preds = %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_mulhEB6_.exit140.i, %bb.k, %._crit_edge301.i
   %.sroa.083.0.i = phi i64 [ %i.p, %._crit_edge301.i ], [ %i.ah, %bb.k ], [ %i.ah, %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_mulhEB6_.exit140.i ] ; 2 uses
@@ -1980,7 +2004,7 @@ bb.ab:                                            ; preds = %_RINvNtNtCsa5QsYiPB
   br i1 %exitcond391.not.i.a, label %._crit_edge301.i, label %.lr.ph300.i.a
 
 .loopexit:                                        ; preds = %.lr.ph.i.epil.preheader, %.lr.ph.i, %.lr.ph.i.1
-  %.lcssa = phi i64 [ %i.fo, %.lr.ph.i.1 ], [ %i.bi, %.lr.ph.i ], [ %9, %.lr.ph.i.epil.preheader ] ; 2 uses
+  %.lcssa = phi i64 [ %i.fo, %.lr.ph.i.1 ], [ %i.bi, %.lr.ph.i ], [ %8, %.lr.ph.i.epil.preheader ] ; 2 uses
   %i.fm = add nuw nsw i64 %.lcssa, 2
   call void @_RNvNtNtCsj6eKBz9Db1c_4core5slice5index16slice_index_fail(i64 noundef %.lcssa, i64 noundef %i.fm, i64 noundef %i.bc, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #20
   unreachable
@@ -2004,31 +2028,7 @@ bb.ac:                                            ; preds = %.lr.ph.i.1
   %i.fx = fadd <2 x float> %i.fs, %i.fw           ; 3 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.lr.ph300.i.preheader.unr-lcssa, label %.lr.ph.i
-
-.lr.ph300.i.preheader.unr-lcssa:                  ; preds = %bb.ac
-  br i1 %lcmp.mod.not, label %.lr.ph300.i.preheader, label %.lr.ph.i.epil.preheader
-
-.lr.ph.i.epil.preheader:                          ; preds = %bb.i, %.lr.ph300.i.preheader.unr-lcssa
-  %.sroa.0155.0292.i.epil.init = phi i64 [ 1, %bb.i ], [ %i.ft, %.lr.ph300.i.preheader.unr-lcssa ]
-  %.epil.init = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fx, %.lr.ph300.i.preheader.unr-lcssa ]
-  call void @llvm.assume(i1 %lcmp.mod382)
-  %..i.i.epil = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %.sroa.0155.0292.i.epil.init)
-  %9 = shl nuw nsw i64 %..i.i.epil, 1             ; 3 uses
-  %10 = or disjoint i64 %9, 1
-  %or.cond118.not.i.epil = icmp ult i64 %10, %i.bc
-  br i1 %or.cond118.not.i.epil, label %.lr.ph300.i.preheader.epilog-lcssa, label %.loopexit, !prof !21
-
-.lr.ph300.i.preheader.epilog-lcssa:               ; preds = %.lr.ph.i.epil.preheader
-  %11 = getelementptr inbounds nuw i8, ptr %i.bb, i64 %9
-  %12 = load <2 x i8>, ptr %11, align 1
-  %13 = uitofp <2 x i8> %12 to <2 x float>
-  %14 = fadd <2 x float> %.epil.init, %13
-  br label %.lr.ph300.i.preheader
-
-.lr.ph300.i.preheader:                            ; preds = %.lr.ph300.i.preheader.unr-lcssa, %.lr.ph300.i.preheader.epilog-lcssa
-  %.lcssa312 = phi <2 x float> [ %i.fx, %.lr.ph300.i.preheader.unr-lcssa ], [ %14, %.lr.ph300.i.preheader.epilog-lcssa ]
-  br label %.lr.ph300.i.a
+  br i1 %niter.ncmp.1, label %.lr.ph300.i.unr-lcssa, label %.lr.ph.i
 
 _RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur29box_blur_horizontal_pass_implhKj2_EB6_.exit: ; preds = %.loopexit.i, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMuthEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %_RNvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur16test_radius_size.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !472
@@ -2209,22 +2209,46 @@ bb.i:                                             ; preds = %bb.g
   %or.cond118.not.i = icmp ult i64 %i.bj, %i.bc
   br i1 %or.cond118.not.i, label %.lr.ph.i.1, label %.loopexit, !prof !21
 
+.lr.ph300.i.unr-lcssa:                            ; preds = %bb.ac
+  br i1 %lcmp.mod.not, label %.lr.ph300.i, label %.lr.ph.i.epil.preheader
+
+.lr.ph.i.epil.preheader:                          ; preds = %bb.i, %.lr.ph300.i.unr-lcssa
+  %.sroa.0155.0292.i.epil.init = phi i64 [ 1, %bb.i ], [ %i.ft, %.lr.ph300.i.unr-lcssa ]
+  %.epil.init = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fx, %.lr.ph300.i.unr-lcssa ]
+  call void @llvm.assume(i1 %lcmp.mod382)
+  %..i.i.epil = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %.sroa.0155.0292.i.epil.init)
+  %8 = shl nuw nsw i64 %..i.i.epil, 1             ; 3 uses
+  %9 = or disjoint i64 %8, 1
+  %or.cond118.not.i.epil = icmp ult i64 %9, %i.bc
+  br i1 %or.cond118.not.i.epil, label %.lr.ph300.i.epilog-lcssa, label %.loopexit, !prof !21
+
+.lr.ph300.i.epilog-lcssa:                         ; preds = %.lr.ph.i.epil.preheader
+  %10 = getelementptr inbounds nuw [2 x i8], ptr %i.bb, i64 %8
+  %11 = load <2 x i16>, ptr %10, align 2
+  %12 = uitofp <2 x i16> %11 to <2 x float>
+  %13 = fadd <2 x float> %.epil.init, %12
+  br label %.lr.ph300.i
+
+.lr.ph300.i:                                      ; preds = %.lr.ph300.i.unr-lcssa, %.lr.ph300.i.epilog-lcssa
+  %.lcssa312 = phi <2 x float> [ %i.fx, %.lr.ph300.i.unr-lcssa ], [ %13, %.lr.ph300.i.epilog-lcssa ]
+  %14 = lshr i64 %i.az, 1
+  br label %.lr.ph300.i.a
+
 ._crit_edge301.i:                                 ; preds = %bb.ab, %bb.i
   %i.bk = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fl, %bb.ab ] ; 3 uses
   %or.cond.i = icmp ugt i64 %i.bc, %invariant.umax.i
   br i1 %or.cond.i, label %bb.j, label %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAtj2_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i
 
-.lr.ph300.i.a:                                    ; preds = %.lr.ph300.i.preheader, %bb.ab
-  %.sroa.078.0296.i = phi i64 [ %i.bm, %bb.ab ], [ 0, %.lr.ph300.i.preheader ] ; 3 uses
-  %i.bl = phi <2 x float> [ %i.fl, %bb.ab ], [ %.lcssa312, %.lr.ph300.i.preheader ] ; 3 uses
+.lr.ph300.i.a:                                    ; preds = %bb.ab, %.lr.ph300.i
+  %.sroa.078.0296.i = phi i64 [ 0, %.lr.ph300.i ], [ %i.bm, %bb.ab ] ; 4 uses
+  %i.bl = phi <2 x float> [ %.lcssa312, %.lr.ph300.i ], [ %i.fl, %bb.ab ] ; 3 uses
   %i.bm = add nuw nsw i64 %.sroa.078.0296.i, 1    ; 2 uses
   %i.bn = add nuw i64 %.sroa.078.0296.i, %i.q
   %..i135.i = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %i.bn)
   %i.bo = shl nuw nsw i64 %..i135.i, 1            ; 4 uses
-  %i.bp = shl nuw nsw i64 %.sroa.078.0296.i, 1    ; 4 uses
-  %8 = or disjoint i64 %i.bp, 1
-  %or.cond115.not.i = icmp ult i64 %8, %i.az
-  br i1 %or.cond115.not.i, label %bb.w, label %bb.z, !prof !21
+  %i.bp = shl nuw nsw i64 %.sroa.078.0296.i, 1    ; 3 uses
+  %exitcond391.not.i = icmp eq i64 %.sroa.078.0296.i, %14
+  br i1 %exitcond391.not.i, label %bb.z, label %bb.w, !prof !19
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipIBN_INtNtNtBb_5slice4iter7IterMutAtj2_EINtB13_4IterB1t_EEB1z_EINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.thread.i: ; preds = %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_multEB6_.exit140.i, %bb.k, %._crit_edge301.i
   %.sroa.083.0.i = phi i64 [ %i.p, %._crit_edge301.i ], [ %i.ah, %bb.k ], [ %i.ah, %_RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur23rounding_saturating_multEB6_.exit140.i ] ; 2 uses
@@ -2458,7 +2482,7 @@ bb.ab:                                            ; preds = %_RINvNtNtCsa5QsYiPB
   br i1 %exitcond391.not.i.a, label %._crit_edge301.i, label %.lr.ph300.i.a
 
 .loopexit:                                        ; preds = %.lr.ph.i.epil.preheader, %.lr.ph.i, %.lr.ph.i.1
-  %.lcssa = phi i64 [ %i.fo, %.lr.ph.i.1 ], [ %i.bi, %.lr.ph.i ], [ %9, %.lr.ph.i.epil.preheader ] ; 2 uses
+  %.lcssa = phi i64 [ %i.fo, %.lr.ph.i.1 ], [ %i.bi, %.lr.ph.i ], [ %8, %.lr.ph.i.epil.preheader ] ; 2 uses
   %i.fm = add nuw nsw i64 %.lcssa, 2
   call void @_RNvNtNtCsj6eKBz9Db1c_4core5slice5index16slice_index_fail(i64 noundef %.lcssa, i64 noundef %i.fm, i64 noundef %i.bc, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #20
   unreachable
@@ -2482,31 +2506,7 @@ bb.ac:                                            ; preds = %.lr.ph.i.1
   %i.fx = fadd <2 x float> %i.fs, %i.fw           ; 3 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %.lr.ph300.i.preheader.unr-lcssa, label %.lr.ph.i
-
-.lr.ph300.i.preheader.unr-lcssa:                  ; preds = %bb.ac
-  br i1 %lcmp.mod.not, label %.lr.ph300.i.preheader, label %.lr.ph.i.epil.preheader
-
-.lr.ph.i.epil.preheader:                          ; preds = %bb.i, %.lr.ph300.i.preheader.unr-lcssa
-  %.sroa.0155.0292.i.epil.init = phi i64 [ 1, %bb.i ], [ %i.ft, %.lr.ph300.i.preheader.unr-lcssa ]
-  %.epil.init = phi <2 x float> [ %i.bg, %bb.i ], [ %i.fx, %.lr.ph300.i.preheader.unr-lcssa ]
-  call void @llvm.assume(i1 %lcmp.mod382)
-  %..i.i.epil = call noundef range(i64 0, -1) i64 @llvm.umin.i64(i64 range(i64 0, -1) %i.t, i64 %.sroa.0155.0292.i.epil.init)
-  %9 = shl nuw nsw i64 %..i.i.epil, 1             ; 3 uses
-  %10 = or disjoint i64 %9, 1
-  %or.cond118.not.i.epil = icmp ult i64 %10, %i.bc
-  br i1 %or.cond118.not.i.epil, label %.lr.ph300.i.preheader.epilog-lcssa, label %.loopexit, !prof !21
-
-.lr.ph300.i.preheader.epilog-lcssa:               ; preds = %.lr.ph.i.epil.preheader
-  %11 = getelementptr inbounds nuw [2 x i8], ptr %i.bb, i64 %9
-  %12 = load <2 x i16>, ptr %11, align 2
-  %13 = uitofp <2 x i16> %12 to <2 x float>
-  %14 = fadd <2 x float> %.epil.init, %13
-  br label %.lr.ph300.i.preheader
-
-.lr.ph300.i.preheader:                            ; preds = %.lr.ph300.i.preheader.unr-lcssa, %.lr.ph300.i.preheader.epilog-lcssa
-  %.lcssa312 = phi <2 x float> [ %i.fx, %.lr.ph300.i.preheader.unr-lcssa ], [ %14, %.lr.ph300.i.preheader.epilog-lcssa ]
-  br label %.lr.ph300.i.a
+  br i1 %niter.ncmp.1, label %.lr.ph300.i.unr-lcssa, label %.lr.ph.i
 
 _RINvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur29box_blur_horizontal_pass_impltKj2_EB6_.exit: ; preds = %.loopexit.i, %_RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMuttEINtBZ_11ChunksExacttEEINtB5_7ZipImplBW_B1z_E4nextCsa5QsYiPB8Gl_5image.exit.i, %_RNvNtNtCsa5QsYiPB8Gl_5image8imageops9fast_blur16test_radius_size.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !498

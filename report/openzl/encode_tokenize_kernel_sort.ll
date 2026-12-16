@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %.lr.ph, %insertion_
   %i.cn = phi i64 [ %i.d, %.lr.ph ], [ %.pre-phi, %insertion_sort.exit ]
   %.0107203 = phi i1 [ %3, %.lr.ph ], [ false, %insertion_sort.exit ] ; 2 uses
   %.0110202 = phi i32 [ %2, %.lr.ph ], [ %.4, %insertion_sort.exit ] ; 5 uses
-  %.0114200 = phi ptr [ %0, %.lr.ph ], [ %.3117, %insertion_sort.exit ] ; 35 uses
+  %.0114200 = phi ptr [ %0, %.lr.ph ], [ %.3117, %insertion_sort.exit ] ; 37 uses
   %i.co = lshr i64 %i.cm, 1                       ; 3 uses
   %i.cp = icmp ugt i64 %i.cm, 128
   %i.cq = getelementptr inbounds nuw [16 x i8], ptr %.0114200, i64 %i.co ; 7 uses
@@ -279,7 +279,7 @@ bb.y:                                             ; preds = %vsfComparator.exit
 
 bb.z:                                             ; preds = %vsfComparator.exit35.i, %bb.y
   %.021.i = phi ptr [ %1, %bb.y ], [ %i.dp, %vsfComparator.exit35.i ] ; 3 uses
-  %i.dp = getelementptr inbounds i8, ptr %.021.i, i64 -16 ; 7 uses
+  %i.dp = getelementptr inbounds i8, ptr %.021.i, i64 -16 ; 8 uses
   %i.dq = getelementptr inbounds i8, ptr %.021.i, i64 -8
   %i.dr = load i32, ptr %i.dq, align 8, !tbaa !14 ; 3 uses
   %i.ds = icmp eq i32 %i.cz, %i.dr
@@ -308,16 +308,20 @@ vsfComparator.exit35.i:                           ; preds = %bb.ab, %bb.aa
 
 bb.ac:                                            ; preds = %vsfComparator.exit35.i
   %i.ed = icmp eq ptr %.021.i, %1
-  br i1 %i.ed, label %.preheader52.i, label %.preheader53.i
+  br i1 %i.ed, label %.preheader52.i.preheader, label %.preheader53.i
 
-.preheader52.i:                                   ; preds = %bb.ac, %vsfComparator.exit32.i
-  %.0.i142 = phi ptr [ %i.ef, %vsfComparator.exit32.i ], [ %.0114200, %bb.ac ] ; 4 uses
-  %i.ee = icmp ult ptr %.0.i142, %i.dp
-  br i1 %i.ee, label %bb.ad, label %.critedge.i137
+.preheader52.i.preheader:                         ; preds = %bb.ac
+  %24 = icmp ult ptr %.0114200, %i.dp
+  br i1 %24, label %bb.ad, label %.critedge.i137
 
-bb.ad:                                            ; preds = %.preheader52.i
-  %i.ef = getelementptr inbounds nuw i8, ptr %.0.i142, i64 16 ; 4 uses
-  %i.eg = getelementptr inbounds nuw i8, ptr %.0.i142, i64 24
+.preheader52.i:                                   ; preds = %vsfComparator.exit32.i
+  %i.ee = icmp ult ptr %i.ef, %i.dp
+  br i1 %i.ee, label %bb.ad, label %.critedge.i137, !llvm.loop !25
+
+bb.ad:                                            ; preds = %.preheader52.i.preheader, %.preheader52.i
+  %.0.i14239 = phi ptr [ %i.ef, %.preheader52.i ], [ %.0114200, %.preheader52.i.preheader ] ; 2 uses
+  %i.ef = getelementptr inbounds nuw i8, ptr %.0.i14239, i64 16 ; 6 uses
+  %i.eg = getelementptr inbounds nuw i8, ptr %.0.i14239, i64 24
   %i.eh = load i32, ptr %i.eg, align 8, !tbaa !14 ; 3 uses
   %i.ei = icmp eq i32 %i.cz, %i.eh
   br i1 %i.ei, label %bb.ae, label %bb.af
@@ -341,7 +345,7 @@ bb.af:                                            ; preds = %bb.ad
 vsfComparator.exit32.i:                           ; preds = %bb.af, %bb.ae
   %.1.i31.i = phi i32 [ %i.ek, %bb.ae ], [ %.0.i30.i, %bb.af ]
   %i.es = icmp sgt i32 %.1.i31.i, -1
-  br i1 %i.es, label %.preheader52.i, label %.critedge.i137, !llvm.loop !25
+  br i1 %i.es, label %.preheader52.i, label %vsfComparator.exit32.i..critedge.i137.loopexit_crit_edge, !llvm.loop !25
 
 .preheader53.i:                                   ; preds = %bb.ac, %vsfComparator.exit29.i
   %.1.i136 = phi ptr [ %i.et, %vsfComparator.exit29.i ], [ %.0114200, %bb.ac ] ; 2 uses
@@ -372,8 +376,11 @@ vsfComparator.exit29.i:                           ; preds = %bb.ah, %bb.ag
   %i.fg = icmp sgt i32 %.1.i28.i, -1
   br i1 %i.fg, label %.preheader53.i, label %.critedge.i137, !llvm.loop !26
 
-.critedge.i137:                                   ; preds = %vsfComparator.exit29.i, %vsfComparator.exit32.i, %.preheader52.i
-  %.2.i = phi ptr [ %i.ef, %vsfComparator.exit32.i ], [ %.0.i142, %.preheader52.i ], [ %i.et, %vsfComparator.exit29.i ] ; 2 uses
+vsfComparator.exit32.i..critedge.i137.loopexit_crit_edge: ; preds = %vsfComparator.exit32.i
+  br label %.critedge.i137, !llvm.loop !25
+
+.critedge.i137:                                   ; preds = %vsfComparator.exit29.i, %.preheader52.i, %.preheader52.i.preheader, %vsfComparator.exit32.i..critedge.i137.loopexit_crit_edge
+  %.2.i = phi ptr [ %i.ef, %.preheader52.i ], [ %.0114200, %.preheader52.i.preheader ], [ %i.ef, %vsfComparator.exit32.i..critedge.i137.loopexit_crit_edge ], [ %i.et, %vsfComparator.exit29.i ] ; 2 uses
   %i.fh = icmp ult ptr %.2.i, %i.dp
   br i1 %i.fh, label %.lr.ph.i138, label %partition_left.exit
 

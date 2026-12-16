@@ -205,24 +205,30 @@ bb.rd:                                            ; preds = %bb.rc
   %_ZZL16DemoWindowTablesvE5items_0.val = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZL16DemoWindowTablesvE5items_0, i64 8), align 8, !tbaa !144
   %i.bso = getelementptr inbounds [24 x i8], ptr %_ZZL16DemoWindowTablesvE5items_0.val, i64 %indvars.iv921 ; 9 uses
   %i.bsp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZL16DemoWindowTablesvE9selection, i64 8), align 8, !tbaa !141 ; 2 uses
-  %i.bsq = load i32, ptr @_ZZL16DemoWindowTablesvE9selection, align 8, !tbaa !139
+  %i.bsq = load i32, ptr @_ZZL16DemoWindowTablesvE9selection, align 8, !tbaa !139 ; 2 uses
   %i.bsr = sext i32 %i.bsq to i64
-  %70 = getelementptr inbounds [4 x i8], ptr %i.bsp, i64 %i.bsr
+  %.idx = shl nsw i64 %i.bsr, 2
+  %70 = getelementptr inbounds i8, ptr %i.bsp, i64 %.idx
   %i.bss = load i32, ptr %i.bso, align 4          ; 2 uses
-  br label %bb.re
+  %71 = icmp sgt i32 %i.bsq, 0
+  br i1 %71, label %bb.rf, label %_ZNK8ImVectorIiE8containsERKi.exit
 
-bb.re:                                            ; preds = %bb.rf, %.lr.ph803
-  %.0.i = phi ptr [ %i.bsp, %.lr.ph803 ], [ %71, %bb.rf ] ; 3 uses
-  %i.bst = icmp ult ptr %.0.i, %70                ; 3 uses
-  br i1 %i.bst, label %bb.rf, label %_ZNK8ImVectorIiE8containsERKi.exit
+bb.re:                                            ; preds = %bb.rf
+  %72 = getelementptr inbounds nuw i8, ptr %.0.i992, i64 4 ; 2 uses
+  %i.bst = icmp ult ptr %72, %70
+  br i1 %i.bst, label %bb.rf, label %_ZNK8ImVectorIiE8containsERKi.exit, !llvm.loop !416
 
-bb.rf:                                            ; preds = %bb.re
-  %71 = getelementptr inbounds nuw i8, ptr %.0.i, i64 4
-  %i.bsu = load i32, ptr %.0.i, align 4, !tbaa !51
+bb.rf:                                            ; preds = %.lr.ph803, %bb.re
+  %.0.i992 = phi ptr [ %72, %bb.re ], [ %i.bsp, %.lr.ph803 ] ; 2 uses
+  %i.bsu = load i32, ptr %.0.i992, align 4, !tbaa !51
   %i.bsv = icmp eq i32 %i.bsu, %i.bss
-  br i1 %i.bsv, label %_ZNK8ImVectorIiE8containsERKi.exit, label %bb.re, !llvm.loop !416
+  br i1 %i.bsv, label %._ZNK8ImVectorIiE8containsERKi.exit_crit_edge994, label %bb.re, !llvm.loop !416
 
-_ZNK8ImVectorIiE8containsERKi.exit:               ; preds = %bb.re, %bb.rf
+._ZNK8ImVectorIiE8containsERKi.exit_crit_edge994: ; preds = %bb.rf
+  br label %_ZNK8ImVectorIiE8containsERKi.exit, !llvm.loop !416
+
+_ZNK8ImVectorIiE8containsERKi.exit:               ; preds = %bb.re, %._ZNK8ImVectorIiE8containsERKi.exit_crit_edge994, %.lr.ph803
+  %.lcssa = phi i1 [ false, %.lr.ph803 ], [ true, %._ZNK8ImVectorIiE8containsERKi.exit_crit_edge994 ], [ false, %bb.re ] ; 2 uses
   invoke void @_ZN5ImGui6PushIDEi(i32 noundef %i.bss)
           to label %bb.rg unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -299,7 +305,7 @@ bb.rs:                                            ; preds = %bb.rr
   %i.btj = load float, ptr @_ZZL16DemoWindowTablesvE14row_min_height, align 4, !tbaa !46
   store float 0.000000e+00, ptr %69, align 4, !tbaa !44
   store float %i.btj, ptr %i.bsi, align 4, !tbaa !45
-  %i.btk = invoke noundef zeroext i1 @_ZN5ImGui10SelectableEPKcbiRK6ImVec2(ptr noundef nonnull %i.j, i1 noundef zeroext %i.bst, i32 noundef %i.bti, ptr noundef nonnull align 4 dereferenceable(8) %69)
+  %i.btk = invoke noundef zeroext i1 @_ZN5ImGui10SelectableEPKcbiRK6ImVec2(ptr noundef nonnull %i.j, i1 noundef zeroext %.lcssa, i32 noundef %i.bti, ptr noundef nonnull align 4 dereferenceable(8) %69)
           to label %bb.rt unwind label %bb.sc
 
 bb.rt:                                            ; preds = %bb.rs
@@ -317,7 +323,7 @@ bb.rv:                                            ; preds = %bb.ru
   br i1 %i.bto, label %bb.rw, label %bb.si
 
 bb.rw:                                            ; preds = %bb.rv
-  br i1 %i.bst, label %bb.rx, label %bb.se
+  br i1 %.lcssa, label %bb.rx, label %bb.se
 
 bb.rx:                                            ; preds = %bb.rw
   %i.btp = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZZL16DemoWindowTablesvE9selection, i64 8), align 8, !tbaa !141 ; 6 uses

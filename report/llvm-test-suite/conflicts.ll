@@ -183,7 +183,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ao = load i16, ptr %i.an, align 2, !tbaa !55 ; 4 uses
   %i.ap = sext i16 %i.ao to i32
   %i.aq = sext i32 %i.ai to i64                   ; 3 uses
-  %i.ar = getelementptr inbounds [4 x i8], ptr %i.aj, i64 %i.aq ; 4 uses
+  %i.ar = getelementptr inbounds [4 x i8], ptr %i.aj, i64 %i.aq ; 5 uses
   %i.as = load i16, ptr %i.am, align 2, !tbaa !55 ; 3 uses
   %i.at = icmp slt i16 %i.as, %i.ao
   br i1 %i.at, label %.lr.ph69.preheader, label %._crit_edge70
@@ -196,8 +196,8 @@ bb.e:                                             ; preds = %bb.d
   br label %.lr.ph69
 
 .lr.ph69:                                         ; preds = %.lr.ph69.preheader, %.loopexit59
-  %i.av = phi ptr [ %.pre97, %.lr.ph69.preheader ], [ %5, %.loopexit59 ] ; 3 uses
-  %i.aw = phi ptr [ %.pre95, %.lr.ph69.preheader ], [ %6, %.loopexit59 ] ; 3 uses
+  %i.av = phi ptr [ %.pre97, %.lr.ph69.preheader ], [ %7, %.loopexit59 ] ; 4 uses
+  %i.aw = phi ptr [ %.pre95, %.lr.ph69.preheader ], [ %8, %.loopexit59 ] ; 4 uses
   %indvars.iv86 = phi i64 [ %i.au, %.lr.ph69.preheader ], [ %indvars.iv.next87, %.loopexit59 ] ; 4 uses
   %i.ax = getelementptr inbounds [2 x i8], ptr %i.av, i64 %indvars.iv86
   %i.ay = load i16, ptr %i.ax, align 2, !tbaa !55
@@ -205,29 +205,33 @@ bb.e:                                             ; preds = %bb.d
   %i.ba = getelementptr inbounds [2 x i8], ptr %i.aw, i64 %i.az
   %i.bb = load i16, ptr %i.ba, align 2, !tbaa !55
   %.not57 = icmp eq i16 %i.bb, 0
-  br i1 %.not57, label %.loopexit59, label %bb.f
+  br i1 %.not57, label %.loopexit59, label %1
 
-bb.f:                                             ; preds = %.lr.ph69
+1:                                                ; preds = %.lr.ph69
+  %2 = load ptr, ptr @lookaheadset, align 8, !tbaa !40 ; 2 uses
+  %3 = icmp ult ptr %2, %i.ar
+  br i1 %3, label %bb.f, label %.loopexit59
+
+bb.f:                                             ; preds = %1
   %i.bc = load ptr, ptr @LA, align 8, !tbaa !40
   %i.bd = load i32, ptr @tokensetsize, align 4, !tbaa !10
   %i.be = sext i32 %i.bd to i64
   %i.bf = mul nsw i64 %indvars.iv86, %i.be
   %i.bg = getelementptr inbounds [4 x i8], ptr %i.bc, i64 %i.bf
-  %1 = load ptr, ptr @lookaheadset, align 8, !tbaa !40
-  br label %bb.g
+  br label %bb.h
 
-bb.g:                                             ; preds = %bb.h, %bb.f
-  %.044 = phi ptr [ %i.bg, %bb.f ], [ %2, %bb.h ] ; 2 uses
-  %.0 = phi ptr [ %1, %bb.f ], [ %4, %bb.h ]      ; 3 uses
-  %i.bh = icmp ult ptr %.0, %i.ar
-  br i1 %i.bh, label %bb.h, label %.loopexit59
+bb.g:                                             ; preds = %bb.h
+  %4 = getelementptr inbounds nuw i8, ptr %.0110, i64 4 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %.044109, i64 4
+  %i.bh = icmp ult ptr %4, %i.ar
+  br i1 %i.bh, label %bb.h, label %.loopexit59, !llvm.loop !71
 
-bb.h:                                             ; preds = %bb.g
-  %2 = getelementptr inbounds nuw i8, ptr %.044, i64 4
-  %3 = load i32, ptr %.044, align 4, !tbaa !10
-  %4 = getelementptr inbounds nuw i8, ptr %.0, i64 4
-  %i.bi = load i32, ptr %.0, align 4, !tbaa !10
-  %i.bj = and i32 %i.bi, %3
+bb.h:                                             ; preds = %bb.f, %bb.g
+  %.0110 = phi ptr [ %2, %bb.f ], [ %4, %bb.g ]   ; 2 uses
+  %.044109 = phi ptr [ %i.bg, %bb.f ], [ %5, %bb.g ] ; 2 uses
+  %6 = load i32, ptr %.044109, align 4, !tbaa !10
+  %i.bi = load i32, ptr %.0110, align 4, !tbaa !10
+  %i.bj = and i32 %i.bi, %6
   %.not58 = icmp eq i32 %i.bj, 0
   br i1 %.not58, label %bb.g, label %bb.i, !llvm.loop !71
 
@@ -238,9 +242,9 @@ bb.i:                                             ; preds = %bb.h
   %.pre96 = load ptr, ptr @LAruleno, align 8, !tbaa !54
   br label %.loopexit59
 
-.loopexit59:                                      ; preds = %bb.g, %.lr.ph69, %bb.i
-  %5 = phi ptr [ %.pre96, %bb.i ], [ %i.av, %.lr.ph69 ], [ %i.av, %bb.g ]
-  %6 = phi ptr [ %.pre94, %bb.i ], [ %i.aw, %.lr.ph69 ], [ %i.aw, %bb.g ]
+.loopexit59:                                      ; preds = %bb.g, %1, %.lr.ph69, %bb.i
+  %7 = phi ptr [ %.pre96, %bb.i ], [ %i.av, %.lr.ph69 ], [ %i.av, %1 ], [ %i.av, %bb.g ]
+  %8 = phi ptr [ %.pre94, %bb.i ], [ %i.aw, %.lr.ph69 ], [ %i.aw, %1 ], [ %i.aw, %bb.g ]
   %indvars.iv.next87 = add nsw i64 %indvars.iv86, 1 ; 2 uses
   %exitcond90.not = icmp eq i64 %indvars.iv.next87, %wide.trip.count89
   br i1 %exitcond90.not, label %._crit_edge70.loopexit, label %.lr.ph69, !llvm.loop !72

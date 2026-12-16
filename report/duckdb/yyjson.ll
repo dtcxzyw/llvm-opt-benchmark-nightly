@@ -204,7 +204,7 @@ bb.abo:                                           ; preds = %bb.abm
   %.01599.ph.be = phi i8 [ %i.jnj, %bb.abo ], [ %i.jqu, %bb.abz ]
   %.0371.i.ph.be = phi ptr [ %i.jns, %bb.abo ], [ %i.jqk, %bb.abz ]
   %.0360.i.ph.be = phi ptr [ %.3363.i, %bb.abo ], [ %.7367.i, %bb.abz ]
-  %.0351.i.ph.be = phi ptr [ %i.jnr, %bb.abo ], [ %i.jqp, %bb.abz ]
+  %.0351.i.ph.be = phi ptr [ %i.jnr, %bb.abo ], [ %11, %bb.abz ]
   %.0343.i.ph.be = phi ptr [ %.3346.i, %bb.abo ], [ %.7350.i, %bb.abz ]
   %.0335.i.ph.be = phi ptr [ %i.jnk, %bb.abo ], [ %i.jqq, %bb.abz ]
   %.0.i36.ph.be = phi i64 [ %.3.i50, %bb.abo ], [ %.7.i38, %bb.abz ]
@@ -355,31 +355,40 @@ bb.abx:                                           ; preds = %bb.abw, %bb.abv
 
 bb.aby:                                           ; preds = %bb.abx, %bb.abu, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit, %bb.abn, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188
   %.7367.i = phi ptr [ %.1361.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2362.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3363.i, %bb.abn ], [ %.4364.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5365.i, %bb.abu ], [ %.6366.i, %bb.abx ] ; 7 uses
-  %.8359.i = phi ptr [ %i.hhv, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %i.jme, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %i.jni, %bb.abn ], [ %i.joq, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %i.jpk, %bb.abu ], [ %i.jqj, %bb.abx ] ; 2 uses
-  %.7350.i = phi ptr [ %.1344.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2345.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3346.i, %bb.abn ], [ %.4347.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5348.i, %bb.abu ], [ %.6349.i, %bb.abx ] ; 4 uses
-  %.7342.i = phi ptr [ %.1336.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2337.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3338.i, %bb.abn ], [ %.4339.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5340.i, %bb.abu ], [ %.6341.i, %bb.abx ] ; 2 uses
+  %.8359.i = phi ptr [ %i.hhv, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %i.jme, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %i.jni, %bb.abn ], [ %i.joq, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %i.jpk, %bb.abu ], [ %i.jqj, %bb.abx ] ; 5 uses
+  %.7350.i = phi ptr [ %.1344.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2345.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3346.i, %bb.abn ], [ %.4347.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5348.i, %bb.abu ], [ %.6349.i, %bb.abx ] ; 5 uses
+  %.7342.i = phi ptr [ %.1336.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2337.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3338.i, %bb.abn ], [ %.4339.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5340.i, %bb.abu ], [ %.6341.i, %bb.abx ] ; 4 uses
   %.7.i38 = phi i64 [ %.1.i44, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit188 ], [ %.2.i37, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.thread ], [ %.3.i50, %bb.abn ], [ %.4.i49, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit ], [ %.5.i48, %bb.abu ], [ %.6.i47, %bb.abx ] ; 5 uses
   %i.jqk = getelementptr inbounds nuw i8, ptr %.0371.i, i64 16 ; 2 uses
   %i.jql = add i64 %.01601, -1                    ; 2 uses
   %i.jqm = icmp eq i64 %i.jql, 0
-  br i1 %i.jqm, label %.preheader1917.a, label %bb.sr, !prof !132
+  br i1 %i.jqm, label %.preheader1917, label %bb.sr, !prof !132
 
-.preheader1917.a:                                 ; preds = %bb.aby, %bb.abz
-  %.11600 = phi i8 [ %i.jqu, %bb.abz ], [ %.01599.ph, %bb.aby ]
-  %.9.i39 = phi ptr [ %i.jqp, %bb.abz ], [ %.8359.i, %bb.aby ] ; 5 uses
-  %.8.i40 = phi ptr [ %i.jqq, %bb.abz ], [ %.7342.i, %bb.aby ] ; 5 uses
-  %i.jqn = getelementptr inbounds i8, ptr %.9.i39, i64 -1
-  %i.jqo = shl nuw nsw i8 %.11600, 5
-  %6 = add nuw nsw i8 %i.jqo, 93
-  store i8 %6, ptr %i.jqn, align 1, !tbaa !187
-  %i.jqp = getelementptr inbounds nuw i8, ptr %.9.i39, i64 1 ; 4 uses
-  store i8 44, ptr %.9.i39, align 1, !tbaa !187
-  %.not398.i = icmp ult ptr %.8.i40, %.7350.i
-  br i1 %.not398.i, label %bb.abz, label %bb.aca, !prof !149
+.preheader1917:                                   ; preds = %bb.aby
+  %6 = getelementptr inbounds i8, ptr %.8359.i, i64 -1
+  %7 = shl nuw nsw i8 %.01599.ph, 5
+  %8 = or disjoint i8 %7, 93
+  store i8 %8, ptr %6, align 1, !tbaa !187
+  %9 = getelementptr inbounds nuw i8, ptr %.8359.i, i64 1 ; 2 uses
+  store i8 44, ptr %.8359.i, align 1, !tbaa !187
+  %.not398.i5928 = icmp ult ptr %.7342.i, %.7350.i
+  br i1 %.not398.i5928, label %bb.abz, label %bb.aca, !prof !223
 
-bb.abz:                                           ; preds = %.preheader1917.a
-  %i.jqq = getelementptr inbounds nuw i8, ptr %.8.i40, i64 8 ; 2 uses
-  %i.jqr = load i64, ptr %.8.i40, align 8, !tbaa !522 ; 2 uses
+.preheader1917.a:                                 ; preds = %bb.abz
+  %i.jqn = getelementptr inbounds i8, ptr %11, i64 -1
+  %i.jqo = shl nuw nsw i8 %i.jqu, 5
+  %10 = or disjoint i8 %i.jqo, 93
+  store i8 %10, ptr %i.jqn, align 1, !tbaa !187
+  %i.jqp = getelementptr inbounds nuw i8, ptr %11, i64 1 ; 2 uses
+  store i8 44, ptr %11, align 1, !tbaa !187
+  %.not398.i = icmp ult ptr %i.jqq, %.7350.i
+  br i1 %.not398.i, label %bb.abz, label %bb.aca, !prof !224
+
+bb.abz:                                           ; preds = %.preheader1917, %.preheader1917.a
+  %11 = phi ptr [ %i.jqp, %.preheader1917.a ], [ %9, %.preheader1917 ] ; 5 uses
+  %.8.i405929 = phi ptr [ %i.jqq, %.preheader1917.a ], [ %.7342.i, %.preheader1917 ] ; 2 uses
+  %i.jqq = getelementptr inbounds nuw i8, ptr %.8.i405929, i64 8 ; 4 uses
+  %i.jqr = load i64, ptr %.8.i405929, align 8, !tbaa !522 ; 2 uses
   %i.jqs = lshr i64 %i.jqr, 1
   %i.jqt = trunc i64 %i.jqr to i8
   %i.jqu = and i8 %i.jqt, 1                       ; 2 uses
@@ -387,12 +396,15 @@ bb.abz:                                           ; preds = %.preheader1917.a
   %.not399.i = icmp eq i64 %i.jqv, 0
   br i1 %.not399.i, label %.preheader1917.a, label %.outer.backedge, !prof !132
 
-bb.aca:                                           ; preds = %.preheader1917.a
+bb.aca:                                           ; preds = %.preheader1917, %.preheader1917.a
+  %.9.i39.lcssa = phi ptr [ %11, %.preheader1917.a ], [ %.8359.i, %.preheader1917 ] ; 2 uses
+  %.8.i40.lcssa = phi ptr [ %i.jqq, %.preheader1917.a ], [ %.7342.i, %.preheader1917 ] ; 2 uses
+  %.lcssa5691 = phi ptr [ %i.jqp, %.preheader1917.a ], [ %9, %.preheader1917 ] ; 2 uses
   br i1 %.not1793, label %bb.ace, label %bb.acb
 
 bb.acb:                                           ; preds = %bb.aca
-  %i.jqw = getelementptr inbounds nuw i8, ptr %.9.i39, i64 3
-  %.not400.i = icmp ult ptr %i.jqw, %.8.i40
+  %i.jqw = getelementptr inbounds nuw i8, ptr %.9.i39.lcssa, i64 3
+  %.not400.i = icmp ult ptr %i.jqw, %.8.i40.lcssa
   br i1 %.not400.i, label %bb.acd, label %_ZN13duckdb_yyjsonL13size_align_upEmm.exit.i41, !prof !149
 
 _ZN13duckdb_yyjsonL13size_align_upEmm.exit.i41:   ; preds = %bb.acb
@@ -407,7 +419,7 @@ _ZN13duckdb_yyjsonL13size_align_upEmm.exit.i41:   ; preds = %bb.acb
 
 bb.acc:                                           ; preds = %_ZN13duckdb_yyjsonL13size_align_upEmm.exit.i41
   %i.jrd = ptrtoint ptr %.7350.i to i64
-  %i.jre = ptrtoint ptr %.8.i40 to i64            ; 2 uses
+  %i.jre = ptrtoint ptr %.8.i40.lcssa to i64      ; 2 uses
   %i.jrf = sub i64 %i.jrd, %i.jre                 ; 2 uses
   %i.jrg = sub i64 %i.jrb, %i.jrf
   %i.jrh = getelementptr inbounds nuw i8, ptr %i.jrc, i64 %i.jrg
@@ -415,21 +427,21 @@ bb.acc:                                           ; preds = %_ZN13duckdb_yyjsonL
   %i.jrj = sub i64 %i.jre, %i.jri
   %i.jrk = getelementptr inbounds i8, ptr %i.jrc, i64 %i.jrj
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.jrh, ptr nonnull align 1 %i.jrk, i64 %i.jrf, i1 false)
-  %i.jrl = ptrtoint ptr %i.jqp to i64
+  %i.jrl = ptrtoint ptr %.lcssa5691 to i64
   %i.jrm = sub i64 %i.jrl, %i.jri
   %i.jrn = getelementptr inbounds i8, ptr %i.jrc, i64 %i.jrm
   br label %bb.acd
 
 bb.acd:                                           ; preds = %bb.acc, %bb.acb
   %.8368.i = phi ptr [ %i.jrc, %bb.acc ], [ %.7367.i, %bb.acb ]
-  %.10.i43 = phi ptr [ %i.jrn, %bb.acc ], [ %i.jqp, %bb.acb ] ; 2 uses
+  %.10.i43 = phi ptr [ %i.jrn, %bb.acc ], [ %.lcssa5691, %bb.acb ] ; 2 uses
   %i.jro = getelementptr inbounds i8, ptr %.10.i43, i64 -1
   store i8 10, ptr %i.jro, align 1, !tbaa !187
   br label %bb.ace
 
 bb.ace:                                           ; preds = %bb.acd, %bb.aca
   %.9369.i = phi ptr [ %.8368.i, %bb.acd ], [ %.7367.i, %bb.aca ] ; 2 uses
-  %i.jrp = phi ptr [ %.10.i43, %bb.acd ], [ %.9.i39, %bb.aca ] ; 2 uses
+  %i.jrp = phi ptr [ %.10.i43, %bb.acd ], [ %.9.i39.lcssa, %bb.aca ] ; 2 uses
   store i8 0, ptr %i.jrp, align 1, !tbaa !187
   br i1 %.not27, label %.cont1234, label %.else1236
 
@@ -832,9 +844,9 @@ bb.ach:                                           ; preds = %bb.acf
   %.0780.ph.be = phi i8 [ 0, %bb.ach ], [ 1, %bb.aci ], [ %i.jrt, %bb.acw ]
   %.0779.ph.be = phi i64 [ %i.jom, %bb.ach ], [ %i.jom, %bb.aci ], [ %i.jrw, %bb.acw ]
   %.0777.ph.be = phi ptr [ %.0376.i, %bb.ach ], [ %.0376.i, %bb.aci ], [ %i.jrv, %bb.acw ]
-  %.pn.i200.pn.be = phi ptr [ %i.joq, %bb.ach ], [ %i.jos, %bb.aci ], [ %.1778, %bb.acw ]
+  %.pn.i200.pn.be = phi ptr [ %i.joq, %bb.ach ], [ %i.jos, %bb.aci ], [ %.17785126, %bb.acw ]
   %.0365.i.ph.be = phi ptr [ %.3368.i, %bb.ach ], [ %.3368.i, %bb.aci ], [ %.7372.i, %bb.acw ]
-  %.0356.i.ph.be = phi ptr [ %i.joo, %bb.ach ], [ %i.joo, %bb.aci ], [ %i.jro, %bb.acw ]
+  %.0356.i.ph.be = phi ptr [ %i.joo, %bb.ach ], [ %i.joo, %bb.aci ], [ %12, %bb.acw ]
   %.0348.i.ph.be = phi ptr [ %.3351.i, %bb.ach ], [ %.3351.i, %bb.aci ], [ %.7355.i, %bb.acw ]
   %.0340.i.ph.be = phi ptr [ %i.jog, %bb.ach ], [ %i.jog, %bb.aci ], [ %i.jrp, %bb.acw ]
   %.0.i202.ph.be = phi i64 [ %.3.i378, %bb.ach ], [ %.3.i378, %bb.aci ], [ %.7.i211, %bb.acw ]
@@ -990,46 +1002,58 @@ bb.acu:                                           ; preds = %bb.act, %bb.acr
 
 bb.acv:                                           ; preds = %bb.acu, %bb.acq, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376, %bb.acg, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i
   %.7372.i = phi ptr [ %.1366.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2367.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3368.i, %bb.acg ], [ %.4369.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5370.i, %bb.acq ], [ %.6371.i, %bb.acu ] ; 7 uses
-  %.8364.i = phi ptr [ %i.hio, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %i.jnb, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %i.jof, %bb.acg ], [ %i.jpq, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %i.jqk, %bb.acq ], [ %i.jrj, %bb.acu ] ; 2 uses
-  %.7355.i = phi ptr [ %.1349.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2350.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3351.i, %bb.acg ], [ %.4352.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5353.i, %bb.acq ], [ %.6354.i, %bb.acu ] ; 4 uses
-  %.7347.i = phi ptr [ %.1341.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2342.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3343.i, %bb.acg ], [ %.4344.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5345.i, %bb.acq ], [ %.6346.i, %bb.acu ] ; 2 uses
+  %.8364.i = phi ptr [ %i.hio, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %i.jnb, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %i.jof, %bb.acg ], [ %i.jpq, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %i.jqk, %bb.acq ], [ %i.jrj, %bb.acu ] ; 5 uses
+  %.7355.i = phi ptr [ %.1349.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2350.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3351.i, %bb.acg ], [ %.4352.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5353.i, %bb.acq ], [ %.6354.i, %bb.acu ] ; 5 uses
+  %.7347.i = phi ptr [ %.1341.i, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2342.i, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3343.i, %bb.acg ], [ %.4344.i, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5345.i, %bb.acq ], [ %.6346.i, %bb.acu ] ; 4 uses
   %.7.i211 = phi i64 [ %.1.i271, %_ZN13duckdb_yyjsonL12write_stringEPhbbPKhmS2_.exit517.i ], [ %.2.i203, %_ZN13duckdb_yyjsonL12write_numberEPhPNS_10yyjson_valEj.exit.i210.thread ], [ %.3.i378, %bb.acg ], [ %.4.i375, %_ZN13duckdb_yyjsonL10write_boolEPhb.exit.i376 ], [ %.5.i374, %bb.acq ], [ %.6.i373, %bb.acu ] ; 5 uses
   %i.jrk = add i64 %.0779, -1                     ; 2 uses
   %i.jrl = icmp eq i64 %i.jrk, 0
-  br i1 %i.jrl, label %.preheader1096.a, label %bb.th, !prof !132
+  br i1 %i.jrl, label %.preheader1096, label %bb.th, !prof !132
 
-.preheader1096.a:                                 ; preds = %bb.acv, %bb.acw
-  %.1781 = phi i8 [ %i.jrt, %bb.acw ], [ %.0780.ph, %bb.acv ]
-  %.1778 = phi ptr [ %i.jrv, %bb.acw ], [ %.0777.ph, %bb.acv ]
-  %.9.i212 = phi ptr [ %i.jro, %bb.acw ], [ %.8364.i, %bb.acv ] ; 5 uses
-  %.8.i213 = phi ptr [ %i.jrp, %bb.acw ], [ %.7347.i, %bb.acv ] ; 6 uses
-  %i.jrm = getelementptr inbounds i8, ptr %.9.i212, i64 -1
-  %i.jrn = shl nuw nsw i8 %.1781, 5
-  %7 = add nuw nsw i8 %i.jrn, 93
-  store i8 %7, ptr %i.jrm, align 1, !tbaa !187
-  %i.jro = getelementptr inbounds nuw i8, ptr %.9.i212, i64 1 ; 4 uses
-  store i8 44, ptr %.9.i212, align 1, !tbaa !187
-  %.not405.i = icmp ult ptr %.8.i213, %.7355.i
-  br i1 %.not405.i, label %bb.acw, label %bb.acx, !prof !149
+.preheader1096:                                   ; preds = %bb.acv
+  %7 = getelementptr inbounds i8, ptr %.8364.i, i64 -1
+  %8 = shl nuw nsw i8 %.0780.ph, 5
+  %9 = or disjoint i8 %8, 93
+  store i8 %9, ptr %7, align 1, !tbaa !187
+  %10 = getelementptr inbounds nuw i8, ptr %.8364.i, i64 1 ; 2 uses
+  store i8 44, ptr %.8364.i, align 1, !tbaa !187
+  %.not405.i5125 = icmp ult ptr %.7347.i, %.7355.i
+  br i1 %.not405.i5125, label %bb.acw, label %bb.acx, !prof !223
 
-bb.acw:                                           ; preds = %.preheader1096.a
-  %i.jrp = getelementptr inbounds nuw i8, ptr %.8.i213, i64 16 ; 2 uses
-  %i.jrq = load i64, ptr %.8.i213, align 8, !tbaa !566 ; 2 uses
+.preheader1096.a:                                 ; preds = %bb.acw
+  %i.jrm = getelementptr inbounds i8, ptr %12, i64 -1
+  %i.jrn = shl nuw nsw i8 %i.jrt, 5
+  %11 = or disjoint i8 %i.jrn, 93
+  store i8 %11, ptr %i.jrm, align 1, !tbaa !187
+  %i.jro = getelementptr inbounds nuw i8, ptr %12, i64 1 ; 2 uses
+  store i8 44, ptr %12, align 1, !tbaa !187
+  %.not405.i = icmp ult ptr %i.jrp, %.7355.i
+  br i1 %.not405.i, label %bb.acw, label %bb.acx, !prof !224
+
+bb.acw:                                           ; preds = %.preheader1096, %.preheader1096.a
+  %12 = phi ptr [ %i.jro, %.preheader1096.a ], [ %10, %.preheader1096 ] ; 5 uses
+  %.8.i2135127 = phi ptr [ %i.jrp, %.preheader1096.a ], [ %.7347.i, %.preheader1096 ] ; 3 uses
+  %.17785126 = phi ptr [ %i.jrv, %.preheader1096.a ], [ %.0777.ph, %.preheader1096 ]
+  %i.jrp = getelementptr inbounds nuw i8, ptr %.8.i2135127, i64 16 ; 4 uses
+  %i.jrq = load i64, ptr %.8.i2135127, align 8, !tbaa !566 ; 2 uses
   %i.jrr = lshr i64 %i.jrq, 1
   %i.jrs = trunc i64 %i.jrq to i8
   %i.jrt = and i8 %i.jrs, 1                       ; 2 uses
-  %i.jru = getelementptr inbounds nuw i8, ptr %.8.i213, i64 8
+  %i.jru = getelementptr inbounds nuw i8, ptr %.8.i2135127, i64 8
   %i.jrv = load ptr, ptr %i.jru, align 8, !tbaa !567 ; 2 uses
   %i.jrw = add nsw i64 %i.jrr, -1                 ; 2 uses
   %.not406.i = icmp eq i64 %i.jrw, 0
   br i1 %.not406.i, label %.preheader1096.a, label %.outer.backedge, !prof !132
 
-bb.acx:                                           ; preds = %.preheader1096.a
+bb.acx:                                           ; preds = %.preheader1096, %.preheader1096.a
+  %.9.i212.lcssa = phi ptr [ %12, %.preheader1096.a ], [ %.8364.i, %.preheader1096 ] ; 2 uses
+  %.8.i213.lcssa = phi ptr [ %i.jrp, %.preheader1096.a ], [ %.7347.i, %.preheader1096 ] ; 2 uses
+  %.lcssa4885 = phi ptr [ %i.jro, %.preheader1096.a ], [ %10, %.preheader1096 ] ; 2 uses
   br i1 %.not972, label %bb.adc, label %bb.acy
 
 bb.acy:                                           ; preds = %bb.acx
-  %i.jrx = getelementptr inbounds nuw i8, ptr %.9.i212, i64 3
-  %.not407.i = icmp ult ptr %i.jrx, %.8.i213
+  %i.jrx = getelementptr inbounds nuw i8, ptr %.9.i212.lcssa, i64 3
+  %.not407.i = icmp ult ptr %i.jrx, %.8.i213.lcssa
   br i1 %.not407.i, label %bb.adb, label %bb.acz, !prof !149
 
 bb.acz:                                           ; preds = %bb.acy
@@ -1044,7 +1068,7 @@ bb.acz:                                           ; preds = %bb.acy
 
 bb.ada:                                           ; preds = %bb.acz
   %i.jse = ptrtoint ptr %.7355.i to i64
-  %i.jsf = ptrtoint ptr %.8.i213 to i64           ; 2 uses
+  %i.jsf = ptrtoint ptr %.8.i213.lcssa to i64     ; 2 uses
   %i.jsg = sub i64 %i.jse, %i.jsf                 ; 2 uses
   %i.jsh = sub i64 %i.jsc, %i.jsg
   %i.jsi = getelementptr inbounds nuw i8, ptr %i.jsd, i64 %i.jsh
@@ -1052,21 +1076,21 @@ bb.ada:                                           ; preds = %bb.acz
   %i.jsk = sub i64 %i.jsf, %i.jsj
   %i.jsl = getelementptr inbounds i8, ptr %i.jsd, i64 %i.jsk
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.jsi, ptr nonnull align 1 %i.jsl, i64 %i.jsg, i1 false)
-  %i.jsm = ptrtoint ptr %i.jro to i64
+  %i.jsm = ptrtoint ptr %.lcssa4885 to i64
   %i.jsn = sub i64 %i.jsm, %i.jsj
   %i.jso = getelementptr inbounds i8, ptr %i.jsd, i64 %i.jsn
   br label %bb.adb
 
 bb.adb:                                           ; preds = %bb.ada, %bb.acy
   %.8373.i = phi ptr [ %i.jsd, %bb.ada ], [ %.7372.i, %bb.acy ]
-  %.10.i215 = phi ptr [ %i.jso, %bb.ada ], [ %i.jro, %bb.acy ] ; 2 uses
+  %.10.i215 = phi ptr [ %i.jso, %bb.ada ], [ %.lcssa4885, %bb.acy ] ; 2 uses
   %i.jsp = getelementptr inbounds i8, ptr %.10.i215, i64 -1
   store i8 10, ptr %i.jsp, align 1, !tbaa !187
   br label %bb.adc
 
 bb.adc:                                           ; preds = %bb.adb, %bb.acx
   %.9374.i = phi ptr [ %.8373.i, %bb.adb ], [ %.7372.i, %bb.acx ] ; 2 uses
-  %i.jsq = phi ptr [ %.10.i215, %bb.adb ], [ %.9.i212, %bb.acx ] ; 2 uses
+  %i.jsq = phi ptr [ %.10.i215, %bb.adb ], [ %.9.i212.lcssa, %bb.acx ] ; 2 uses
   store i8 0, ptr %i.jsq, align 1, !tbaa !187
   br i1 %.not29, label %.cont389, label %.else391
 

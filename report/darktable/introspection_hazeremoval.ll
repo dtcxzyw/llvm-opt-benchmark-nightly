@@ -205,53 +205,56 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %.preheader.us, %bb.l
-  %.039.i.us = phi ptr [ %6, %bb.l ], [ %.040.us, %.preheader.us ] ; 2 uses
-  %.3.i.us = phi ptr [ %i.p, %bb.l ], [ %.039.us, %.preheader.us ]
-  br label %bb.i
+  %.039.i.us = phi ptr [ %i.t, %bb.l ], [ %.040.us, %.preheader.us ] ; 3 uses
+  %.3.i.us = phi ptr [ %.lcssa, %bb.l ], [ %.039.us, %.preheader.us ] ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %.3.i.us, i64 4 ; 3 uses
+  %5 = icmp ult ptr %4, %.039.i.us
+  br i1 %5, label %bb.j, label %.critedge.i.us
 
-bb.i:                                             ; preds = %bb.j, %bb.h
-  %.4.i.us = phi ptr [ %.3.i.us, %bb.h ], [ %i.p, %bb.j ] ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.4.i.us, i64 4 ; 14 uses
+bb.i:                                             ; preds = %bb.j
+  %i.p = getelementptr inbounds nuw i8, ptr %6, i64 4 ; 3 uses
   %i.q = icmp ult ptr %i.p, %.039.i.us
   br i1 %i.q, label %bb.j, label %.critedge.i.us
 
-bb.j:                                             ; preds = %bb.i
-  %i.r = load float, ptr %i.p, align 4, !tbaa !53
+bb.j:                                             ; preds = %bb.h, %bb.i
+  %6 = phi ptr [ %i.p, %bb.i ], [ %4, %bb.h ]     ; 5 uses
+  %.4.i.us112 = phi ptr [ %6, %bb.i ], [ %.3.i.us, %bb.h ]
+  %i.r = load float, ptr %6, align 4, !tbaa !53
   %i.s = fcmp reassoc nsz arcp contract afn olt float %i.r, %i.o
   br i1 %i.s, label %bb.i, label %.critedge.i.us
 
-.critedge.i.us:                                   ; preds = %bb.j, %bb.i
-  %4 = getelementptr inbounds i8, ptr %.039.i.us, i64 -4 ; 2 uses
-  %5 = icmp ult ptr %i.p, %4
-  br i1 %5, label %.lr.ph, label %_partition.exit.loopexit.us
+.critedge.i.us:                                   ; preds = %bb.i, %bb.j, %bb.h
+  %.4.i.us.lcssa = phi ptr [ %.3.i.us, %bb.h ], [ %6, %bb.i ], [ %.4.i.us112, %bb.j ]
+  %.lcssa = phi ptr [ %4, %bb.h ], [ %i.p, %bb.i ], [ %6, %bb.j ] ; 10 uses
+  br label %bb.k
 
-bb.k:                                             ; preds = %.lr.ph
-  %i.t = getelementptr inbounds i8, ptr %6, i64 -4 ; 2 uses
-  %i.u = icmp ult ptr %i.p, %i.t
+bb.k:                                             ; preds = %.lr.ph, %.critedge.i.us
+  %.140.i.us = phi ptr [ %.039.i.us, %.critedge.i.us ], [ %i.t, %.lr.ph ]
+  %i.t = getelementptr inbounds i8, ptr %.140.i.us, i64 -4 ; 5 uses
+  %i.u = icmp ult ptr %.lcssa, %i.t
   br i1 %i.u, label %.lr.ph, label %_partition.exit.loopexit.us
 
-.lr.ph:                                           ; preds = %.critedge.i.us, %bb.k
-  %6 = phi ptr [ %i.t, %bb.k ], [ %4, %.critedge.i.us ] ; 4 uses
-  %i.v = load float, ptr %6, align 4, !tbaa !53   ; 2 uses
+.lr.ph:                                           ; preds = %bb.k
+  %i.v = load float, ptr %i.t, align 4, !tbaa !53 ; 2 uses
   %i.w = fcmp reassoc nsz arcp contract afn ogt float %i.v, %i.o
   br i1 %i.w, label %bb.k, label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph
-  %i.x = load float, ptr %i.p, align 4, !tbaa !53
-  store float %i.v, ptr %i.p, align 4, !tbaa !53
-  store float %i.x, ptr %6, align 4, !tbaa !53
+  %i.x = load float, ptr %.lcssa, align 4, !tbaa !53
+  store float %i.v, ptr %.lcssa, align 4, !tbaa !53
+  store float %i.x, ptr %i.t, align 4, !tbaa !53
   br label %bb.h
 
-_partition.exit.loopexit.us:                      ; preds = %.critedge.i.us, %bb.k
+_partition.exit.loopexit.us:                      ; preds = %bb.k
   %i.y = load float, ptr %i.d, align 4, !tbaa !53
-  %i.z = load float, ptr %i.p, align 4, !tbaa !53
+  %i.z = load float, ptr %.lcssa, align 4, !tbaa !53
   store float %i.z, ptr %i.d, align 4, !tbaa !53
-  store float %i.y, ptr %i.p, align 4, !tbaa !53
-  %.not48.us = icmp eq ptr %1, %i.p
-  %.not46.us = icmp ult ptr %1, %i.p
-  %i.aa = getelementptr inbounds nuw i8, ptr %.4.i.us, i64 8
-  %.242.us = select i1 %.not46.us, ptr %i.p, ptr %.040.us
-  %.not47.us = icmp ugt ptr %1, %i.p
+  store float %i.y, ptr %.lcssa, align 4, !tbaa !53
+  %.not48.us = icmp eq ptr %1, %.lcssa
+  %.not46.us = icmp ult ptr %1, %.lcssa
+  %i.aa = getelementptr inbounds nuw i8, ptr %.4.i.us.lcssa, i64 8
+  %.242.us = select i1 %.not46.us, ptr %.lcssa, ptr %.040.us
+  %.not47.us = icmp ugt ptr %1, %.lcssa
   %.2.us = select i1 %.not47.us, ptr %i.aa, ptr %.039.us
   br i1 %.not48.us, label %.loopexit, label %.preheader51.split.us
 

@@ -1,7 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/git/original/xdiff-interface?download=true
 inline.NumInlined: 19
 inline.NumDeleted: 10
-loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -76,73 +75,63 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   %i.l = load i64, ptr %i.k, align 8, !tbaa !21   ; 3 uses
   %i.m = load ptr, ptr %5, align 8, !tbaa !25
-  %i.n = getelementptr inbounds i8, ptr %i.m, i64 %i.l
+  %i.n = getelementptr inbounds i8, ptr %i.m, i64 %i.l ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   %i.p = load i64, ptr %i.o, align 8, !tbaa !21   ; 3 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !25
-  %8 = getelementptr inbounds i8, ptr %7, i64 %i.p
-  %..i = tail call i64 @llvm.smin.i64(i64 %i.l, i64 %i.p)
-  br label %bb.f
+  %..i = tail call i64 @llvm.smin.i64(i64 %i.l, i64 %i.p) ; 3 uses
+  %smax.i = tail call i64 @llvm.smax.i64(i64 %..i, i64 1023)
+  %7 = and i64 %smax.i, 9223372036854774784       ; 2 uses
+  %.not37.i11 = icmp slt i64 %..i, 1024
+  br i1 %.not37.i11, label %.lr.ph.3, label %bb.f
 
-bb.f:                                             ; preds = %bb.g, %bb.e
-  %.030.i = phi i64 [ 0, %bb.e ], [ %9, %bb.g ]   ; 6 uses
-  %.028.i = phi ptr [ %i.n, %bb.e ], [ %10, %bb.g ] ; 5 uses
-  %.0.i = phi ptr [ %8, %bb.e ], [ %11, %bb.g ]
-  %9 = add nuw nsw i64 %.030.i, 1024              ; 2 uses
-  %.not37.i = icmp sgt i64 %9, %..i
-  br i1 %.not37.i, label %.critedge.i, label %bb.g
+bb.f:                                             ; preds = %bb.e
+  %8 = load ptr, ptr %6, align 8, !tbaa !25
+  %9 = getelementptr inbounds i8, ptr %8, i64 %i.p
+  br label %.lr.ph.1
 
-bb.g:                                             ; preds = %bb.f
-  %10 = getelementptr inbounds i8, ptr %.028.i, i64 -1024 ; 2 uses
-  %11 = getelementptr inbounds i8, ptr %.0.i, i64 -1024 ; 2 uses
-  %bcmp.i = tail call i32 @bcmp(ptr noundef nonnull dereferenceable(1024) %10, ptr noundef nonnull dereferenceable(1024) %11, i64 1024)
-  %.not38.i = icmp eq i32 %bcmp.i, 0
-  br i1 %.not38.i, label %bb.f, label %.critedge.i, !llvm.loop !0
+bb.g:                                             ; preds = %.lr.ph.1
+  %10 = add nuw nsw i64 %11, 1024                 ; 2 uses
+  %.not37.i = icmp sgt i64 %10, %..i
+  br i1 %.not37.i, label %.lr.ph.3, label %.lr.ph.1, !llvm.loop !0
 
-.critedge.i:                                      ; preds = %bb.g, %bb.f
-  %exitcond.not.i11 = icmp eq i64 %.030.i, 0
-  br i1 %exitcond.not.i11, label %trim_common_tail.exit, label %.lr.ph
-
-.lr.ph.1:                                         ; preds = %.lr.ph
-  %12 = or disjoint i64 %.029.i12, 2              ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %.028.i, i64 %21
-  %13 = load i8, ptr %i.q, align 1, !tbaa !27
-  %i.r = icmp eq i8 %13, 10
-  br i1 %i.r, label %.trim_common_tail.exit_crit_edge13, label %.lr.ph.2, !llvm.loop !1
+.lr.ph.1:                                         ; preds = %bb.f, %bb.g
+  %11 = phi i64 [ 1024, %bb.f ], [ %10, %bb.g ]   ; 2 uses
+  %.0.i14 = phi ptr [ %9, %bb.f ], [ %i.q, %bb.g ]
+  %.028.i13 = phi ptr [ %i.n, %bb.f ], [ %12, %bb.g ] ; 2 uses
+  %.030.i12 = phi i64 [ 0, %bb.f ], [ %11, %bb.g ]
+  %12 = getelementptr inbounds i8, ptr %.028.i13, i64 -1024 ; 3 uses
+  %i.q = getelementptr inbounds i8, ptr %.0.i14, i64 -1024 ; 2 uses
+  %bcmp.i = tail call i32 @bcmp(ptr noundef nonnull dereferenceable(1024) %12, ptr noundef nonnull dereferenceable(1024) %i.q, i64 1024)
+  %i.r = icmp eq i32 %bcmp.i, 0
+  br i1 %i.r, label %bb.g, label %.lr.ph.2, !llvm.loop !0
 
 .lr.ph.2:                                         ; preds = %.lr.ph.1
-  %14 = or disjoint i64 %.029.i12, 3              ; 2 uses
-  %15 = getelementptr inbounds nuw i8, ptr %.028.i, i64 %12
-  %16 = load i8, ptr %15, align 1, !tbaa !27
-  %17 = icmp eq i8 %16, 10
-  br i1 %17, label %.trim_common_tail.exit_crit_edge13, label %.lr.ph.3, !llvm.loop !1
+  br label %.lr.ph.3, !llvm.loop !0
 
-.lr.ph.3:                                         ; preds = %.lr.ph.2
-  %18 = add nuw nsw i64 %.029.i12, 4              ; 3 uses
-  %19 = getelementptr inbounds nuw i8, ptr %.028.i, i64 %14
-  %20 = load i8, ptr %19, align 1, !tbaa !27
-  %i.s = icmp eq i8 %20, 10
-  br i1 %i.s, label %.trim_common_tail.exit_crit_edge13, label %bb.h, !llvm.loop !1
+.lr.ph.3:                                         ; preds = %bb.g, %.lr.ph.2, %bb.e
+  %.028.i.lcssa = phi ptr [ %.028.i13, %.lr.ph.2 ], [ %i.n, %bb.e ], [ %12, %bb.g ]
+  %.030.lcssa.i = phi i64 [ %.030.i12, %.lr.ph.2 ], [ %7, %bb.e ], [ %7, %bb.g ] ; 5 uses
+  %i.s = icmp eq i64 %.030.lcssa.i, 0
+  br i1 %i.s, label %trim_common_tail.exit, label %.lr.ph
 
-bb.h:                                             ; preds = %.lr.ph.3
-  %exitcond.not.i.3 = icmp eq i64 %18, %.030.i
+bb.h:                                             ; preds = %.lr.ph
+  %exitcond.not.i.3 = icmp eq i64 %13, %.030.lcssa.i
   br i1 %exitcond.not.i.3, label %trim_common_tail.exit, label %.lr.ph, !llvm.loop !1
 
-.lr.ph:                                           ; preds = %.critedge.i, %bb.h
-  %.029.i12 = phi i64 [ %18, %bb.h ], [ 0, %.critedge.i ] ; 5 uses
-  %21 = or disjoint i64 %.029.i12, 1              ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %.028.i, i64 %.029.i12
+.lr.ph:                                           ; preds = %.lr.ph.3, %bb.h
+  %.029.i12 = phi i64 [ %13, %bb.h ], [ 0, %.lr.ph.3 ] ; 2 uses
+  %13 = add nuw nsw i64 %.029.i12, 1              ; 3 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %.028.i.lcssa, i64 %.029.i12
   %i.u = load i8, ptr %i.t, align 1, !tbaa !27
   %i.v = icmp eq i8 %i.u, 10
-  br i1 %i.v, label %.trim_common_tail.exit_crit_edge13, label %.lr.ph.1, !llvm.loop !1
+  br i1 %i.v, label %.trim_common_tail.exit_crit_edge13, label %bb.h, !llvm.loop !1
 
-.trim_common_tail.exit_crit_edge13:               ; preds = %.lr.ph.3, %.lr.ph.2, %.lr.ph.1, %.lr.ph
-  %.lcssa = phi i64 [ %21, %.lr.ph ], [ %12, %.lr.ph.1 ], [ %14, %.lr.ph.2 ], [ %18, %.lr.ph.3 ]
+.trim_common_tail.exit_crit_edge13:               ; preds = %.lr.ph
   br label %trim_common_tail.exit, !llvm.loop !1
 
-trim_common_tail.exit:                            ; preds = %bb.h, %.trim_common_tail.exit_crit_edge13, %.critedge.i
-  %.1.i = phi i64 [ %.lcssa, %.trim_common_tail.exit_crit_edge13 ], [ %.030.i, %.critedge.i ], [ %.030.i, %bb.h ]
-  %i.w = sub nsw i64 %.030.i, %.1.i               ; 2 uses
+trim_common_tail.exit:                            ; preds = %bb.h, %.trim_common_tail.exit_crit_edge13, %.lr.ph.3
+  %.1.i = phi i64 [ %13, %.trim_common_tail.exit_crit_edge13 ], [ %.030.lcssa.i, %.lr.ph.3 ], [ %.030.lcssa.i, %bb.h ]
+  %i.w = sub nsw i64 %.030.lcssa.i, %.1.i         ; 2 uses
   %i.x = sub nsw i64 %i.l, %i.w
   store i64 %i.x, ptr %i.k, align 8, !tbaa !21
   %i.y = sub nsw i64 %i.p, %i.w
@@ -234,73 +223,63 @@ bb.g:                                             ; preds = %bb.f
   %i.r = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
   %i.s = load i64, ptr %i.r, align 8, !tbaa !21   ; 3 uses
   %i.t = load ptr, ptr %7, align 8, !tbaa !25
-  %i.u = getelementptr inbounds i8, ptr %i.t, i64 %i.s
+  %i.u = getelementptr inbounds i8, ptr %i.t, i64 %i.s ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 2 uses
   %i.w = load i64, ptr %i.v, align 8, !tbaa !21   ; 3 uses
-  %11 = load ptr, ptr %8, align 8, !tbaa !25
-  %12 = getelementptr inbounds i8, ptr %11, i64 %i.w
-  %..i.i = call i64 @llvm.smin.i64(i64 %i.s, i64 %i.w)
-  br label %bb.h
+  %..i.i = call i64 @llvm.smin.i64(i64 %i.s, i64 %i.w) ; 3 uses
+  %smax.i.i = call i64 @llvm.smax.i64(i64 %..i.i, i64 1023)
+  %11 = and i64 %smax.i.i, 9223372036854774784    ; 2 uses
+  %.not37.i.i8 = icmp slt i64 %..i.i, 1024
+  br i1 %.not37.i.i8, label %.lr.ph.3, label %bb.h
 
-bb.h:                                             ; preds = %bb.i, %bb.g
-  %.030.i.i = phi i64 [ 0, %bb.g ], [ %13, %bb.i ] ; 6 uses
-  %.028.i.i = phi ptr [ %i.u, %bb.g ], [ %14, %bb.i ] ; 5 uses
-  %.0.i.i = phi ptr [ %12, %bb.g ], [ %15, %bb.i ]
-  %13 = add nuw nsw i64 %.030.i.i, 1024           ; 2 uses
-  %.not37.i.i = icmp sgt i64 %13, %..i.i
-  br i1 %.not37.i.i, label %.critedge.i.i, label %bb.i
+bb.h:                                             ; preds = %bb.g
+  %12 = load ptr, ptr %8, align 8, !tbaa !25
+  %13 = getelementptr inbounds i8, ptr %12, i64 %i.w
+  br label %.lr.ph.1
 
-bb.i:                                             ; preds = %bb.h
-  %14 = getelementptr inbounds i8, ptr %.028.i.i, i64 -1024 ; 2 uses
-  %15 = getelementptr inbounds i8, ptr %.0.i.i, i64 -1024 ; 2 uses
-  %bcmp.i.i = call i32 @bcmp(ptr noundef nonnull dereferenceable(1024) %14, ptr noundef nonnull dereferenceable(1024) %15, i64 1024)
-  %.not38.i.i = icmp eq i32 %bcmp.i.i, 0
-  br i1 %.not38.i.i, label %bb.h, label %.critedge.i.i, !llvm.loop !0
+bb.i:                                             ; preds = %.lr.ph.1
+  %14 = add nuw nsw i64 %15, 1024                 ; 2 uses
+  %.not37.i.i = icmp sgt i64 %14, %..i.i
+  br i1 %.not37.i.i, label %.lr.ph.3, label %.lr.ph.1, !llvm.loop !0
 
-.critedge.i.i:                                    ; preds = %bb.i, %bb.h
-  %exitcond.not.i.i8 = icmp eq i64 %.030.i.i, 0
-  br i1 %exitcond.not.i.i8, label %trim_common_tail.exit.i, label %.lr.ph
-
-.lr.ph.1:                                         ; preds = %.lr.ph
-  %16 = or disjoint i64 %.029.i.i9, 2             ; 2 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %.028.i.i, i64 %25
-  %17 = load i8, ptr %i.x, align 1, !tbaa !27
-  %i.y = icmp eq i8 %17, 10
-  br i1 %i.y, label %.trim_common_tail.exit.i_crit_edge, label %.lr.ph.2, !llvm.loop !1
+.lr.ph.1:                                         ; preds = %bb.h, %bb.i
+  %15 = phi i64 [ 1024, %bb.h ], [ %14, %bb.i ]   ; 2 uses
+  %.0.i.i11 = phi ptr [ %13, %bb.h ], [ %i.x, %bb.i ]
+  %.028.i.i10 = phi ptr [ %i.u, %bb.h ], [ %16, %bb.i ] ; 2 uses
+  %.030.i.i9 = phi i64 [ 0, %bb.h ], [ %15, %bb.i ]
+  %16 = getelementptr inbounds i8, ptr %.028.i.i10, i64 -1024 ; 3 uses
+  %i.x = getelementptr inbounds i8, ptr %.0.i.i11, i64 -1024 ; 2 uses
+  %bcmp.i.i = call i32 @bcmp(ptr noundef nonnull dereferenceable(1024) %16, ptr noundef nonnull dereferenceable(1024) %i.x, i64 1024)
+  %i.y = icmp eq i32 %bcmp.i.i, 0
+  br i1 %i.y, label %bb.i, label %.lr.ph.2, !llvm.loop !0
 
 .lr.ph.2:                                         ; preds = %.lr.ph.1
-  %18 = or disjoint i64 %.029.i.i9, 3             ; 2 uses
-  %19 = getelementptr inbounds nuw i8, ptr %.028.i.i, i64 %16
-  %20 = load i8, ptr %19, align 1, !tbaa !27
-  %21 = icmp eq i8 %20, 10
-  br i1 %21, label %.trim_common_tail.exit.i_crit_edge, label %.lr.ph.3, !llvm.loop !1
+  br label %.lr.ph.3, !llvm.loop !0
 
-.lr.ph.3:                                         ; preds = %.lr.ph.2
-  %22 = add nuw nsw i64 %.029.i.i9, 4             ; 3 uses
-  %23 = getelementptr inbounds nuw i8, ptr %.028.i.i, i64 %18
-  %24 = load i8, ptr %23, align 1, !tbaa !27
-  %i.z = icmp eq i8 %24, 10
-  br i1 %i.z, label %.trim_common_tail.exit.i_crit_edge, label %bb.j, !llvm.loop !1
+.lr.ph.3:                                         ; preds = %bb.i, %.lr.ph.2, %bb.g
+  %.028.i.i.lcssa = phi ptr [ %.028.i.i10, %.lr.ph.2 ], [ %i.u, %bb.g ], [ %16, %bb.i ]
+  %.030.lcssa.i.i = phi i64 [ %.030.i.i9, %.lr.ph.2 ], [ %11, %bb.g ], [ %11, %bb.i ] ; 5 uses
+  %i.z = icmp eq i64 %.030.lcssa.i.i, 0
+  br i1 %i.z, label %trim_common_tail.exit.i, label %.lr.ph
 
-bb.j:                                             ; preds = %.lr.ph.3
-  %exitcond.not.i.i.3 = icmp eq i64 %22, %.030.i.i
+bb.j:                                             ; preds = %.lr.ph
+  %exitcond.not.i.i.3 = icmp eq i64 %17, %.030.lcssa.i.i
   br i1 %exitcond.not.i.i.3, label %trim_common_tail.exit.i, label %.lr.ph, !llvm.loop !1
 
-.lr.ph:                                           ; preds = %.critedge.i.i, %bb.j
-  %.029.i.i9 = phi i64 [ %22, %bb.j ], [ 0, %.critedge.i.i ] ; 5 uses
-  %25 = or disjoint i64 %.029.i.i9, 1             ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %.028.i.i, i64 %.029.i.i9
+.lr.ph:                                           ; preds = %.lr.ph.3, %bb.j
+  %.029.i.i9 = phi i64 [ %17, %bb.j ], [ 0, %.lr.ph.3 ] ; 2 uses
+  %17 = add nuw nsw i64 %.029.i.i9, 1             ; 3 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %.028.i.i.lcssa, i64 %.029.i.i9
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !27
   %i.ac = icmp eq i8 %i.ab, 10
-  br i1 %i.ac, label %.trim_common_tail.exit.i_crit_edge, label %.lr.ph.1, !llvm.loop !1
+  br i1 %i.ac, label %.trim_common_tail.exit.i_crit_edge, label %bb.j, !llvm.loop !1
 
-.trim_common_tail.exit.i_crit_edge:               ; preds = %.lr.ph.3, %.lr.ph.2, %.lr.ph.1, %.lr.ph
-  %.lcssa = phi i64 [ %25, %.lr.ph ], [ %16, %.lr.ph.1 ], [ %18, %.lr.ph.2 ], [ %22, %.lr.ph.3 ]
+.trim_common_tail.exit.i_crit_edge:               ; preds = %.lr.ph
   br label %trim_common_tail.exit.i, !llvm.loop !1
 
-trim_common_tail.exit.i:                          ; preds = %bb.j, %.trim_common_tail.exit.i_crit_edge, %.critedge.i.i
-  %.1.i.i = phi i64 [ %.lcssa, %.trim_common_tail.exit.i_crit_edge ], [ %.030.i.i, %.critedge.i.i ], [ %.030.i.i, %bb.j ]
-  %i.ad = sub nsw i64 %.030.i.i, %.1.i.i          ; 2 uses
+trim_common_tail.exit.i:                          ; preds = %bb.j, %.trim_common_tail.exit.i_crit_edge, %.lr.ph.3
+  %.1.i.i = phi i64 [ %17, %.trim_common_tail.exit.i_crit_edge ], [ %.030.lcssa.i.i, %.lr.ph.3 ], [ %.030.lcssa.i.i, %bb.j ]
+  %i.ad = sub nsw i64 %.030.lcssa.i.i, %.1.i.i    ; 2 uses
   %i.ae = sub nsw i64 %i.s, %i.ad
   store i64 %i.ae, ptr %i.r, align 8, !tbaa !21
   %i.af = sub nsw i64 %i.w, %i.ad
@@ -702,6 +681,9 @@ declare i64 @llvm.umin.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smin.i64(i64, i64) #13
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #13
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

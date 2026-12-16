@@ -29,23 +29,22 @@ target triple = "x86_64-unknown-linux-gnu"
 @18 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\00/\00\00\00\1E\00\00\00" }>, align 8
 @19 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\00/\00\00\00\0C\00\00\00" }>, align 8
 @20 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\000\00\00\00\22\00\00\00" }>, align 8
-@21 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\000\00\00\00\0C\00\00\00" }>, align 8
-@22 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\002\00\00\00(\00\00\00" }>, align 8
-@23 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\002\00\00\00\0C\00\00\00" }>, align 8
-@24 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\003\00\00\00,\00\00\00" }>, align 8
-@25 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\003\00\00\00\0C\00\00\00" }>, align 8
-@26 = private unnamed_addr constant [137 x i8] c"/home/opt-bench/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/sort/stable/quicksort.rs\00", align 1
-@27 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @26, [16 x i8] c"\88\00\00\00\00\00\00\00M\00\00\00\1F\00\00\00" }>, align 8
-@28 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @26, [16 x i8] c"\88\00\00\00\00\00\00\00G\00\00\00\17\00\00\00" }>, align 8
-@29 = private unnamed_addr constant [4 x i8] c"type", align 1
-@30 = private unnamed_addr constant [5 x i8] c"vocab", align 1
-@31 = private unnamed_addr constant [9 x i8] c"unk_token", align 1
-@32 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @29, [8 x i8] c"\04\00\00\00\00\00\00\00", ptr @30, [8 x i8] c"\05\00\00\00\00\00\00\00", ptr @31, [8 x i8] c"\09\00\00\00\00\00\00\00" }>, align 8
-@33 = private unnamed_addr constant [9 x i8] c"WordLevel", align 1
-@34 = private unnamed_addr constant [9 x i8] c"mid > len", align 1
-@35 = private unnamed_addr constant [8 x i8] zeroinitializer, align 1
-@36 = private unnamed_addr constant [96 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.9.5/src/lib.rs\00", align 1
-@37 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @36, [16 x i8] c"_\00\00\00\00\00\00\00\E7\01\00\00\13\00\00\00" }>, align 8
+@21 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\002\00\00\00(\00\00\00" }>, align 8
+@22 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\002\00\00\00\0C\00\00\00" }>, align 8
+@23 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\003\00\00\00,\00\00\00" }>, align 8
+@24 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2, [16 x i8] c")\00\00\00\00\00\00\003\00\00\00\0C\00\00\00" }>, align 8
+@25 = private unnamed_addr constant [137 x i8] c"/home/opt-bench/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/sort/stable/quicksort.rs\00", align 1
+@26 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @25, [16 x i8] c"\88\00\00\00\00\00\00\00M\00\00\00\1F\00\00\00" }>, align 8
+@27 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @25, [16 x i8] c"\88\00\00\00\00\00\00\00G\00\00\00\17\00\00\00" }>, align 8
+@28 = private unnamed_addr constant [4 x i8] c"type", align 1
+@29 = private unnamed_addr constant [5 x i8] c"vocab", align 1
+@30 = private unnamed_addr constant [9 x i8] c"unk_token", align 1
+@31 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @28, [8 x i8] c"\04\00\00\00\00\00\00\00", ptr @29, [8 x i8] c"\05\00\00\00\00\00\00\00", ptr @30, [8 x i8] c"\09\00\00\00\00\00\00\00" }>, align 8
+@32 = private unnamed_addr constant [9 x i8] c"WordLevel", align 1
+@33 = private unnamed_addr constant [9 x i8] c"mid > len", align 1
+@34 = private unnamed_addr constant [8 x i8] zeroinitializer, align 1
+@35 = private unnamed_addr constant [96 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.9.5/src/lib.rs\00", align 1
+@36 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @35, [16 x i8] c"_\00\00\00\00\00\00\00\E7\01\00\00\13\00\00\00" }>, align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden { ptr, i64 } @_RINvMs6_Cs8wKfQdtF1Hn_4zmijNtB6_6Buffer13format_finitedECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef dereferenceable(24) %0, double noundef %1) unnamed_addr #0 {
@@ -448,7 +447,7 @@ _RINvNtCsfh9HxMbthk9_27candle_wasm_example_whisper5audio3dftfEB4_.exit: ; preds 
 
 bb.n:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
-  %i.bz = shl nuw nsw i64 %2, 1                   ; 10 uses
+  %i.bz = shl nuw nsw i64 %2, 1                   ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !350)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !350
   call void @_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.a, i64 noundef %i.bz, i1 noundef zeroext true, i64 noundef 4, i64 noundef 4), !noalias !350
@@ -714,7 +713,7 @@ bb.am:                                            ; preds = %bb.al
   unreachable
 
 bb.an:                                            ; preds = %.lr.ph145, %bb.aw
-  %.sroa.018.0143 = phi i64 [ 0, %.lr.ph145 ], [ %i.ef, %bb.aw ] ; 4 uses
+  %.sroa.018.0143 = phi i64 [ 0, %.lr.ph145 ], [ %i.ef, %bb.aw ] ; 5 uses
   %i.ef = add nuw nsw i64 %.sroa.018.0143, 1      ; 2 uses
   %i.eg = uitofp nneg i64 %.sroa.018.0143 to float
   %i.eh = fmul nnan float %i.eg, f0x40C90FDB
@@ -723,7 +722,7 @@ bb.an:                                            ; preds = %.lr.ph145, %bb.aw
   %sin = extractvalue { float, float } %sincos, 0
   %cos = extractvalue { float, float } %sincos, 1 ; 2 uses
   %i.ej = fneg float %sin                         ; 2 uses
-  %i.ek = shl nuw nsw i64 %.sroa.018.0143, 1      ; 13 uses
+  %i.ek = shl nuw nsw i64 %.sroa.018.0143, 1      ; 12 uses
   %i.el = load ptr, ptr %i.dt, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.em = load i64, ptr %i.du, align 8, !noundef !4 ; 4 uses
   %i.en = icmp ult i64 %i.ek, %i.em
@@ -732,7 +731,7 @@ bb.an:                                            ; preds = %.lr.ph145, %bb.aw
 bb.ao:                                            ; preds = %bb.an
   %i.eo = getelementptr inbounds nuw [4 x i8], ptr %i.el, i64 %i.ek
   %i.ep = load float, ptr %i.eo, align 4, !noundef !4 ; 2 uses
-  %i.eq = or disjoint i64 %i.ek, 1                ; 12 uses
+  %i.eq = or disjoint i64 %i.ek, 1                ; 10 uses
   %i.er = icmp ult i64 %i.eq, %i.em
   br i1 %i.er, label %bb.ap, label %.invoke
 
@@ -746,8 +745,8 @@ bb.ap:                                            ; preds = %bb.ao
 bb.aq:                                            ; preds = %bb.ap
   %i.ew = fmul float %cos, %i.ep                  ; 2 uses
   %i.ex = fmul float %i.et, %i.ej                 ; 2 uses
-  %3 = icmp samesign ult i64 %i.ek, %i.bz
-  br i1 %3, label %bb.ar, label %.invoke
+  %exitcond.not = icmp eq i64 %.sroa.018.0143, %2
+  br i1 %exitcond.not, label %.invoke, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
   %i.ey = load ptr, ptr %i.dv, align 8, !nonnull !4, !noundef !4
@@ -759,20 +758,16 @@ bb.ar:                                            ; preds = %bb.aq
   store float %i.fc, ptr %i.fd, align 4
   %i.fe = load i64, ptr %i.dw, align 8, !noundef !4 ; 2 uses
   %i.ff = icmp ult i64 %i.eq, %i.fe
-  br i1 %i.ff, label %4, label %.invoke
+  br i1 %i.ff, label %bb.as, label %.invoke
 
-4:                                                ; preds = %bb.ar
-  %5 = fmul float %cos, %i.et                     ; 2 uses
-  %6 = fmul float %i.ep, %i.ej                    ; 2 uses
-  %7 = icmp samesign ult i64 %i.eq, %i.bz
-  br i1 %7, label %bb.as, label %.invoke
-
-bb.as:                                            ; preds = %4
+bb.as:                                            ; preds = %bb.ar
+  %3 = fmul float %cos, %i.et                     ; 2 uses
+  %4 = fmul float %i.ep, %i.ej                    ; 2 uses
   %i.fg = load ptr, ptr %i.dv, align 8, !nonnull !4, !noundef !4
   %i.fh = getelementptr inbounds nuw [4 x i8], ptr %i.fg, i64 %i.eq
   %i.fi = load float, ptr %i.fh, align 4, !noundef !4
-  %i.fj = fadd float %5, %i.fi
-  %i.fk = fadd float %6, %i.fj
+  %i.fj = fadd float %3, %i.fi
+  %i.fk = fadd float %4, %i.fj
   %i.fl = getelementptr inbounds nuw [4 x i8], ptr %i.cg, i64 %i.eq
   store float %i.fk, ptr %i.fl, align 4
   %i.fm = load i64, ptr %i.dw, align 8, !noundef !4 ; 2 uses
@@ -806,18 +801,18 @@ bb.aw:                                            ; preds = %bb.av
   %i.gb = load ptr, ptr %i.dv, align 8, !nonnull !4, !noundef !4
   %i.gc = getelementptr inbounds nuw [4 x i8], ptr %i.gb, i64 %i.eq
   %i.gd = load float, ptr %i.gc, align 4, !noundef !4
-  %i.ge = fsub float %i.gd, %5
-  %i.gf = fsub float %i.ge, %6
+  %i.ge = fsub float %i.gd, %3
+  %i.gf = fsub float %i.ge, %4
   %i.gg = getelementptr inbounds nuw [4 x i8], ptr %i.cg, i64 %i.fz
   store float %i.gf, ptr %i.gg, align 4
   %exitcond.not.a = icmp eq i64 %i.ef, %i.cj
   br i1 %exitcond.not.a, label %._crit_edge146, label %bb.an
 
-.invoke:                                          ; preds = %bb.av, %bb.au, %bb.at, %bb.as, %4, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an
-  %8 = phi i64 [ %i.eq, %bb.au ], [ %i.fp, %bb.at ], [ %i.ek, %bb.as ], [ %i.eq, %4 ], [ %i.eq, %bb.ar ], [ %i.ek, %bb.aq ], [ %i.ek, %bb.ap ], [ %i.eq, %bb.ao ], [ %i.ek, %bb.an ], [ %i.fz, %bb.av ]
-  %9 = phi i64 [ %i.fx, %bb.au ], [ %i.bz, %bb.at ], [ %i.fm, %bb.as ], [ %i.bz, %4 ], [ %i.fe, %bb.ar ], [ %i.bz, %bb.aq ], [ %i.eu, %bb.ap ], [ %i.em, %bb.ao ], [ %i.em, %bb.an ], [ %i.bz, %bb.av ]
-  %10 = phi ptr [ @24, %bb.au ], [ @23, %bb.at ], [ @22, %bb.as ], [ @21, %4 ], [ @20, %bb.ar ], [ @19, %bb.aq ], [ @18, %bb.ap ], [ @17, %bb.ao ], [ @16, %bb.an ], [ @25, %bb.av ]
-  invoke void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %8, i64 noundef %9, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %10) #30
+.invoke:                                          ; preds = %bb.av, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an
+  %5 = phi i64 [ %i.eq, %bb.au ], [ %i.fp, %bb.at ], [ %i.ek, %bb.as ], [ %i.eq, %bb.ar ], [ %i.ek, %bb.aq ], [ %i.ek, %bb.ap ], [ %i.eq, %bb.ao ], [ %i.ek, %bb.an ], [ %i.fz, %bb.av ]
+  %6 = phi i64 [ %i.fx, %bb.au ], [ %i.bz, %bb.at ], [ %i.fm, %bb.as ], [ %i.fe, %bb.ar ], [ %i.bz, %bb.aq ], [ %i.eu, %bb.ap ], [ %i.em, %bb.ao ], [ %i.em, %bb.an ], [ %i.bz, %bb.av ]
+  %7 = phi ptr [ @23, %bb.au ], [ @22, %bb.at ], [ @21, %bb.as ], [ @20, %bb.ar ], [ @19, %bb.aq ], [ @18, %bb.ap ], [ @17, %bb.ao ], [ @16, %bb.an ], [ @24, %bb.av ]
+  invoke void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %5, i64 noundef %6, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %7) #30
           to label %.cont unwind label %bb.aa
 
 .cont:                                            ; preds = %.invoke
@@ -1220,7 +1215,7 @@ bb.ac:                                            ; preds = %.loopexit
   br i1 %.not.i41, label %bb.ad, label %_RNvMNtCsf3Ta7LF998c_4core5sliceSTRTReBx_ERfE12split_at_mutCsfh9HxMbthk9_27candle_wasm_example_whisper.exit, !prof !6
 
 bb.ad:                                            ; preds = %bb.ac
-  call void @_RNvNtCsf3Ta7LF998c_4core9panicking9panic_fmt(ptr noundef nonnull @34, ptr noundef nonnull inttoptr (i64 19 to ptr), ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @27) #31, !noalias !481
+  call void @_RNvNtCsf3Ta7LF998c_4core9panicking9panic_fmt(ptr noundef nonnull @33, ptr noundef nonnull inttoptr (i64 19 to ptr), ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @26) #31, !noalias !481
   unreachable
 
 _RNvMNtCsf3Ta7LF998c_4core5sliceSTRTReBx_ERfE12split_at_mutCsfh9HxMbthk9_27candle_wasm_example_whisper.exit: ; preds = %bb.ac
@@ -1436,7 +1431,7 @@ _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6stable9quicksort16stable_partitionTR
   br i1 %i.sg, label %.outer._crit_edge, label %.lr.ph
 
 bb.ak:                                            ; preds = %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6stable9quicksort16stable_partitionTRTReB1g_ERfENCINvB2_9quicksortB1d_NCINvMNtCsgCecv3eZDcN_5alloc5sliceSB1d_7sort_byNCNvNtCsfh9HxMbthk9_27candle_wasm_example_whisper6worker15detect_languages0_0E0E0EB2D_.exit
-  call void @_RNvNtNtCsf3Ta7LF998c_4core5slice5index16slice_index_fail(i64 noundef %.sroa.27.2.lcssa.i54, i64 noundef %.sroa.16.0120295, i64 noundef %.sroa.16.0120295, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @28) #31
+  call void @_RNvNtNtCsf3Ta7LF998c_4core5slice5index16slice_index_fail(i64 noundef %.sroa.27.2.lcssa.i54, i64 noundef %.sroa.16.0120295, i64 noundef %.sroa.16.0120295, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @27) #31
   unreachable
 }
 
@@ -1454,14 +1449,14 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs_NtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serializationNtB7_9WordLevelNtNtCseZbltJ5Yqe_10serde_core2de11Deserialize11deserializeINtNtNtNtCsiOg657KYfD4_5serde7private2de7content22ContentRefDeserializerNtNtCsaPlfBUY5LAj_10serde_json5error5ErrorEECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr dead_on_unwind noalias nofree noundef writable sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %1) unnamed_addr #0 {
 bb.a:
-  tail call void @_RINvXsD_NtNtNtCsiOg657KYfD4_5serde7private2de7contentINtB6_22ContentRefDeserializerNtNtCsaPlfBUY5LAj_10serde_json5error5ErrorENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_structNtNtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serialization16WordLevelVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @33, i64 noundef 9, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) @32, i64 noundef 3)
+  tail call void @_RINvXsD_NtNtNtCsiOg657KYfD4_5serde7private2de7contentINtB6_22ContentRefDeserializerNtNtCsaPlfBUY5LAj_10serde_json5error5ErrorENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_structNtNtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serialization16WordLevelVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @32, i64 noundef 9, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) @31, i64 noundef 3)
   ret void
 }
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs_NtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serializationNtB7_9WordLevelNtNtCseZbltJ5Yqe_10serde_core2de11Deserialize11deserializeNtNtCsaPlfBUY5LAj_10serde_json5value5ValueECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr dead_on_unwind noalias nofree noundef writable sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(32) %1) unnamed_addr #0 {
 bb.a:
-  tail call void @_RINvXs2_NtNtCsaPlfBUY5LAj_10serde_json5value2deNtB8_5ValueNtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_structNtNtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serialization16WordLevelVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @33, i64 noundef 9, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) @32, i64 noundef 3)
+  tail call void @_RINvXs2_NtNtCsaPlfBUY5LAj_10serde_json5value2deNtB8_5ValueNtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_structNtNtNtNtCshBhMCGs0DAb_10tokenizers6models9wordlevel13serialization16WordLevelVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([152 x i8]) align 8 captures(address) dereferenceable(152) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @32, i64 noundef 9, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) @31, i64 noundef 3)
   ret void
 }
 
@@ -1864,7 +1859,7 @@ bb.a:
   %i.n = trunc nuw nsw i64 %i.m to i32
   %i.o = tail call noundef i32 @llvm.fshr.i32(i32 %i.l, i32 %i.l, i32 range(i32 0, 32) %i.n)
   store i32 %i.o, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.e, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.e, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1878,7 +1873,7 @@ bb.a:
   %i.x = trunc nuw nsw i64 %i.w to i32
   %i.y = call noundef i32 @llvm.fshr.i32(i32 %i.v, i32 %i.v, i32 range(i32 0, 32) %i.x)
   store i32 %i.y, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.f, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.f, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.z = getelementptr inbounds nuw i8, ptr %i.e, i64 12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1892,7 +1887,7 @@ bb.a:
   %i.ah = trunc nuw nsw i64 %i.ag to i32
   %i.ai = call noundef i32 @llvm.fshr.i32(i32 %i.af, i32 %i.af, i32 range(i32 0, 32) %i.ah)
   store i32 %i.ai, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.p, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.p, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.aj = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1906,7 +1901,7 @@ bb.a:
   %i.ar = trunc nuw nsw i64 %i.aq to i32
   %i.as = call noundef i32 @llvm.fshr.i32(i32 %i.ap, i32 %i.ap, i32 range(i32 0, 32) %i.ar)
   store i32 %i.as, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.z, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.z, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.at = getelementptr inbounds nuw i8, ptr %i.e, i64 20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1920,7 +1915,7 @@ bb.a:
   %i.bb = trunc nuw nsw i64 %i.ba to i32
   %i.bc = call noundef i32 @llvm.fshr.i32(i32 %i.az, i32 %i.az, i32 range(i32 0, 32) %i.bb)
   store i32 %i.bc, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.aj, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.aj, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.bd = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1934,7 +1929,7 @@ bb.a:
   %i.bl = trunc nuw nsw i64 %i.bk to i32
   %i.bm = call noundef i32 @llvm.fshr.i32(i32 %i.bj, i32 %i.bj, i32 range(i32 0, 32) %i.bl)
   store i32 %i.bm, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.at, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.at, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.bn = getelementptr inbounds nuw i8, ptr %i.e, i64 28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -1948,7 +1943,7 @@ bb.a:
   %i.bv = trunc nuw nsw i64 %i.bu to i32
   %i.bw = call noundef i32 @llvm.fshr.i32(i32 %i.bt, i32 %i.bt, i32 range(i32 0, 32) %i.bv)
   store i32 %i.bw, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.bd, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.bd, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   %i.bx = mul i64 %i.bp, 6364136223846793005
@@ -1961,12 +1956,12 @@ bb.a:
   %i.ce = trunc nuw nsw i64 %i.cd to i32
   %i.cf = call noundef i32 @llvm.fshr.i32(i32 %i.cc, i32 %i.cc, i32 range(i32 0, 32) %i.ce)
   store i32 %i.cf, ptr %i.d, align 4
-  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.bn, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37)
+  call void @_RINvNtCsf3Ta7LF998c_4core5slice20copy_from_slice_implhECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull %i.bn, i64 noundef 4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.d, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @36)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !706
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.b, ptr noundef nonnull align 1 dereferenceable(32) %i.e, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !706
-  call void @_RNvNtCscHeDkCj8TjV_11rand_chacha4guts11init_chacha(ptr noalias nofree noundef nonnull sret([48 x i8]) align 16 captures(address) dereferenceable(48) %i.c, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(32) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @35, i64 noundef 8), !noalias !706
+  call void @_RNvNtCscHeDkCj8TjV_11rand_chacha4guts11init_chacha(ptr noalias nofree noundef nonnull sret([48 x i8]) align 16 captures(address) dereferenceable(48) %i.c, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(32) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @34, i64 noundef 8), !noalias !706
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !706
   call void @_RNvXNtCscHeDkCj8TjV_11rand_chacha6chachaINtB2_7Array64mENtNtCsf3Ta7LF998c_4core7default7Default7defaultCsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull sret([256 x i8]) align 16 captures(none) dereferenceable(320) %i.a)
   %i.cg = getelementptr inbounds nuw i8, ptr %i.a, i64 304

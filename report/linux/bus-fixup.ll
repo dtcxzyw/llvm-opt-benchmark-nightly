@@ -204,20 +204,26 @@ bb.c:                                             ; preds = %bb.a
   %i.n = trunc i64 %i.m to i32                    ; 2 uses
   %i.o = icmp slt i32 %i.n, 0
   %sext = shl i64 %i.m, 32
-  %i.p = ashr exact i64 %sext, 32                 ; 3 uses
+  %i.p = ashr exact i64 %sext, 32                 ; 2 uses
   %i.q = icmp ult i64 %i.p, 12
   %or.cond = select i1 %i.o, i1 true, i1 %i.q
-  br i1 %or.cond, label %bb.d, label %bb.e
+  br i1 %or.cond, label %bb.d, label %2
 
 bb.d:                                             ; preds = %bb.c
   %i.r = getelementptr i8, ptr %0, i64 24
   call void (ptr, ptr, ...) @_dev_info(ptr noundef %i.r, ptr noundef @.str.16, i32 noundef %i.n) #10
   br label %bb.i
 
-bb.e:                                             ; preds = %bb.c
-  %2 = load ptr, ptr %i.i, align 8
-  %3 = getelementptr i8, ptr %2, i64 4004
-  call void @llvm.memset.p0.i64(ptr noundef align 4 dereferenceable(24) %3, i8 0, i64 24, i1 false)
+2:                                                ; preds = %bb.c
+  %3 = load ptr, ptr %i.i, align 8
+  %4 = getelementptr i8, ptr %3, i64 4004
+  call void @llvm.memset.p0.i64(ptr noundef align 4 dereferenceable(24) %4, i8 0, i64 24, i1 false)
+  %5 = add nsw i64 %i.p, -4
+  %6 = lshr i64 %5, 3                             ; 3 uses
+  %exitcond = icmp eq i64 %6, 0
+  br i1 %exitcond, label %bb.h, label %bb.e
+
+bb.e:                                             ; preds = %2
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 7
   %i.u = load i8, ptr %i.t, align 1
@@ -243,8 +249,8 @@ bb.e:                                             ; preds = %bb.c
   %i.ak = load ptr, ptr %i.i, align 8
   %i.al = getelementptr i8, ptr %i.ak, i64 4008
   store i16 %i.aj, ptr %i.al, align 4
-  %4 = icmp ult i64 %i.p, 20
-  br i1 %4, label %bb.h, label %bb.f
+  %exitcond.1 = icmp eq i64 %6, 1
+  br i1 %exitcond.1, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 12
@@ -272,8 +278,8 @@ bb.f:                                             ; preds = %bb.e
   %i.be = load ptr, ptr %i.i, align 8
   %i.bf = getelementptr i8, ptr %i.be, i64 4016
   store i16 %i.bd, ptr %i.bf, align 4
-  %5 = icmp ult i64 %i.p, 28
-  br i1 %5, label %bb.h, label %bb.g
+  %exitcond.2 = icmp eq i64 %6, 2
+  br i1 %exitcond.2, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.bg = getelementptr inbounds nuw i8, ptr %i.a, i64 20
@@ -303,7 +309,7 @@ bb.g:                                             ; preds = %bb.f
   store i16 %i.bx, ptr %i.bz, align 4
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
+bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e, %2
   %i.ca = load ptr, ptr %i.i, align 8
   %i.cb = getelementptr i8, ptr %i.ca, i64 4028   ; 2 uses
   %i.cc = load i8, ptr %i.cb, align 4

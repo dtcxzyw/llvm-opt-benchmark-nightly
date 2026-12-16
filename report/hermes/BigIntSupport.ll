@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %switch.early.test.i
   br i1 %i.q, label %.lr.ph16.i, label %_ZN6hermes6bigint12_GLOBAL__N_126StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEC2ES5_RhRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_10ParsedSignEPSD_.exit, !llvm.loop !97
 
 _ZN6hermes6bigint12_GLOBAL__N_126StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEC2ES5_RhRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERNS0_10ParsedSignEPSD_.exit: ; preds = %switch.early.test.i12.i, %bb.g, %.critedge.i
-  %.sroa.30.2 = phi ptr [ %.sroa.30.0, %.critedge.i ], [ %.sroa.30.1, %switch.early.test.i12.i ], [ %i.n, %bb.g ] ; 16 uses
+  %.sroa.30.2 = phi ptr [ %.sroa.30.0, %.critedge.i ], [ %.sroa.30.1, %switch.early.test.i12.i ], [ %i.n, %bb.g ] ; 17 uses
   %i.r = icmp ult ptr %.sroa.0.0, %.sroa.30.2
   br i1 %i.r, label %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i, label %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.thread.i
 
@@ -598,21 +598,22 @@ _ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringInteger
 _ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i: ; preds = %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE22lookaheadAndEatIfAnyOfIJLDs43ELDs45EEEENS_8OptValueIDsEEv.exit.thread.i
   %i.ev = load i16, ptr %.sroa.0.3, align 2, !tbaa !104
   %i.ew = icmp eq i16 %i.ev, 48
-  br i1 %i.ew, label %.lr.ph.i.i, label %.critedge.i.i
+  %7 = getelementptr inbounds nuw i8, ptr %.sroa.0.3, i64 2 ; 2 uses
+  %8 = icmp ult ptr %7, %.sroa.30.2
+  %or.cond = select i1 %i.ew, i1 %8, i1 false
+  br i1 %or.cond, label %.lr.ph.i.i, label %.critedge.i.i
 
-.lr.ph.i.i:                                       ; preds = %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i
-  %.sroa.0.6 = phi ptr [ %i.ex, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i ], [ %.sroa.0.3, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i ] ; 2 uses
-  %i.ex = getelementptr inbounds nuw i8, ptr %.sroa.0.6, i64 2 ; 4 uses
+.lr.ph.i.i:                                       ; preds = %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i, %.lr.ph.i.i
+  %.sroa.0.6 = phi ptr [ %i.ex, %.lr.ph.i.i ], [ %7, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i ] ; 3 uses
+  %9 = load i16, ptr %.sroa.0.6, align 2, !tbaa !104
+  %10 = icmp eq i16 %9, 48
+  %i.ex = getelementptr inbounds nuw i8, ptr %.sroa.0.6, i64 2 ; 2 uses
   %i.ey = icmp ult ptr %i.ex, %.sroa.30.2
-  br i1 %i.ey, label %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i, label %.critedge.i.i
+  %or.cond49 = select i1 %10, i1 %i.ey, i1 false
+  br i1 %or.cond49, label %.lr.ph.i.i, label %.critedge.i.i
 
-_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i: ; preds = %.lr.ph.i.i
-  %7 = load i16, ptr %i.ex, align 2, !tbaa !104
-  %8 = icmp eq i16 %7, 48
-  br i1 %8, label %.lr.ph.i.i, label %.critedge.i.i
-
-.critedge.i.i:                                    ; preds = %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i, %.lr.ph.i.i, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i, %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE22lookaheadAndEatIfAnyOfIJLDs43ELDs45EEEENS_8OptValueIDsEEv.exit.thread.i
-  %.sroa.0.4 = phi ptr [ %.sroa.0.3, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i ], [ %.sroa.0.3, %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE22lookaheadAndEatIfAnyOfIJLDs43ELDs45EEEENS_8OptValueIDsEEv.exit.thread.i ], [ %.sroa.0.6, %.lr.ph.i.i ], [ %i.ex, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit9.i.i ] ; 5 uses
+.critedge.i.i:                                    ; preds = %.lr.ph.i.i, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i, %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE22lookaheadAndEatIfAnyOfIJLDs43ELDs45EEEENS_8OptValueIDsEEv.exit.thread.i
+  %.sroa.0.4 = phi ptr [ %.sroa.0.3, %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i13.i ], [ %.sroa.0.3, %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE22lookaheadAndEatIfAnyOfIJLDs43ELDs45EEEENS_8OptValueIDsEEv.exit.thread.i ], [ %.sroa.0.6, %.lr.ph.i.i ] ; 5 uses
   %i.ez = icmp ult ptr %.sroa.0.4, %.sroa.30.2
   br i1 %i.ez, label %_ZNK6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE4peekEl.exit.i10.i.i, label %_ZN6hermes6bigint12_GLOBAL__N_127BigIntLiteralParsingToolBoxINS1_26StringIntegerLiteralParserIN4llvh8ArrayRefIDsEEEEE13decimalDigitsEv.exit.thread.i
 

@@ -205,7 +205,7 @@ bb.a:
   %i.a = load i8, ptr %0, align 1, !tbaa !181
   %i.b = zext i8 %i.a to i64
   %i.c = mul nuw i64 %i.b, 72340172838076673      ; 4 uses
-  %i.d = and i64 %1, 31                           ; 5 uses
+  %i.d = and i64 %1, 31                           ; 6 uses
   %i.e = icmp eq i64 %1, 1
   br i1 %i.e, label %.loopexit, label %bb.b
 
@@ -214,7 +214,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.o, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 5 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 %i.d ; 4 uses
   %i.h = getelementptr inbounds i8, ptr %i.g, i64 -7
   %i.i = icmp samesign ugt i64 %i.d, 8
@@ -224,7 +224,13 @@ bb.d:                                             ; preds = %bb.c
   %.val60.i = load i64, ptr %0, align 1, !tbaa !132 ; 2 uses
   %.val.i = load i64, ptr %i.f, align 1, !tbaa !132 ; 2 uses
   %.not.i = icmp eq i64 %.val60.i, %.val.i
-  br i1 %.not.i, label %.preheader.i, label %bb.e
+  br i1 %.not.i, label %.preheader.i.preheader, label %bb.e
+
+.preheader.i.preheader:                           ; preds = %bb.d
+  %.045.i46 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %.049.i47 = getelementptr inbounds nuw i8, ptr %0, i64 9 ; 2 uses
+  %2 = icmp samesign ugt i64 %i.d, 16
+  br i1 %2, label %bb.f, label %.loopexit.i
 
 bb.e:                                             ; preds = %bb.d
   %i.j = xor i64 %.val.i, %.val60.i
@@ -232,17 +238,17 @@ bb.e:                                             ; preds = %bb.d
   %i.l = lshr i64 %i.k, 3
   br label %ZSTD_count.exit
 
-.preheader.i:                                     ; preds = %bb.d, %bb.f
-  %.pn.i = phi ptr [ %.049.i, %bb.f ], [ %i.f, %bb.d ]
-  %.pn67.i = phi ptr [ %.045.i, %bb.f ], [ %0, %bb.d ]
-  %.045.i = getelementptr inbounds nuw i8, ptr %.pn67.i, i64 8 ; 3 uses
-  %.049.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 8 ; 5 uses
+.preheader.i:                                     ; preds = %bb.f
+  %.045.i = getelementptr inbounds nuw i8, ptr %.045.i48, i64 8 ; 2 uses
+  %.049.i = getelementptr inbounds nuw i8, ptr %.049.i49, i64 8 ; 3 uses
   %i.m = icmp ult ptr %.049.i, %i.h
   br i1 %i.m, label %bb.f, label %.loopexit.i
 
-bb.f:                                             ; preds = %.preheader.i
-  %.045.val.i = load i64, ptr %.045.i, align 1, !tbaa !132 ; 2 uses
-  %.049.val.i = load i64, ptr %.049.i, align 1, !tbaa !132 ; 2 uses
+bb.f:                                             ; preds = %.preheader.i.preheader, %.preheader.i
+  %.049.i49 = phi ptr [ %.049.i, %.preheader.i ], [ %.049.i47, %.preheader.i.preheader ] ; 3 uses
+  %.045.i48 = phi ptr [ %.045.i, %.preheader.i ], [ %.045.i46, %.preheader.i.preheader ] ; 2 uses
+  %.045.val.i = load i64, ptr %.045.i48, align 1, !tbaa !132 ; 2 uses
+  %.049.val.i = load i64, ptr %.049.i49, align 1, !tbaa !132 ; 2 uses
   %.not59.i = icmp eq i64 %.045.val.i, %.049.val.i
   br i1 %.not59.i, label %.preheader.i, label %.thread63.i
 
@@ -250,15 +256,15 @@ bb.f:                                             ; preds = %.preheader.i
   %i.n = xor i64 %.049.val.i, %.045.val.i
   %i.o = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.n, i1 true)
   %i.p = lshr i64 %i.o, 3
-  %i.q = getelementptr inbounds nuw i8, ptr %.049.i, i64 %i.p
+  %i.q = getelementptr inbounds nuw i8, ptr %.049.i49, i64 %i.p
   %i.r = ptrtoint ptr %i.q to i64
   %i.s = ptrtoint ptr %i.f to i64
   %i.t = sub i64 %i.r, %i.s
   br label %ZSTD_count.exit
 
-.loopexit.i:                                      ; preds = %.preheader.i, %bb.c
-  %.251.i = phi ptr [ %i.f, %bb.c ], [ %.049.i, %.preheader.i ] ; 5 uses
-  %.247.i = phi ptr [ %0, %bb.c ], [ %.045.i, %.preheader.i ] ; 4 uses
+.loopexit.i:                                      ; preds = %.preheader.i, %.preheader.i.preheader, %bb.c
+  %.251.i = phi ptr [ %i.f, %bb.c ], [ %.049.i47, %.preheader.i.preheader ], [ %.049.i, %.preheader.i ] ; 5 uses
+  %.247.i = phi ptr [ %0, %bb.c ], [ %.045.i46, %.preheader.i.preheader ], [ %.045.i, %.preheader.i ] ; 4 uses
   %i.u = getelementptr inbounds i8, ptr %i.g, i64 -3
   %i.v = icmp ult ptr %.251.i, %i.u
   br i1 %i.v, label %bb.g, label %bb.i

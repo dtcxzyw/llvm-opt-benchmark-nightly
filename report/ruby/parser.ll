@@ -205,6 +205,10 @@ bb.a:
 .lr.ph60:                                         ; preds = %bb.a
   %i.b = add nsw i32 %i.a, -1
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %smax = tail call i64 @llvm.smax.i64(i64 %2, i64 7)
+  %3 = and i64 %smax, 9223372036854775800         ; 2 uses
+  %4 = icmp slt i64 %3, %2
+  %.not.i93 = icmp slt i64 %2, 8
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph60, %rstring_cache_cmp.exit.thread
@@ -232,22 +236,25 @@ RSTRING_PTR.exit:                                 ; preds = %bb.b, %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.q = load i64, ptr %i.p, align 8, !tbaa !131  ; 2 uses
   %i.r = icmp eq i64 %2, %i.q
-  br i1 %i.r, label %.preheader47, label %rstring_cache_cmp.exit
+  br i1 %i.r, label %.preheader47.preheader, label %rstring_cache_cmp.exit
 
-.preheader47:                                     ; preds = %RSTRING_PTR.exit, %bb.d
-  %.026.i = phi i64 [ %i.s, %bb.d ], [ 0, %RSTRING_PTR.exit ] ; 5 uses
-  %i.s = add nuw nsw i64 %.026.i, 8               ; 2 uses
+.preheader47.preheader:                           ; preds = %RSTRING_PTR.exit
+  br i1 %.not.i93, label %.preheader, label %bb.d
+
+.preheader47:                                     ; preds = %bb.d
+  %i.s = add nuw nsw i64 %5, 8                    ; 2 uses
   %.not.i = icmp sgt i64 %i.s, %2
   br i1 %.not.i, label %.preheader, label %bb.d
 
-.preheader:                                       ; preds = %.preheader47
-  %3 = icmp slt i64 %.026.i, %2
-  br i1 %3, label %.lr.ph, label %.thread42
+.preheader:                                       ; preds = %.preheader47, %.preheader47.preheader
+  br i1 %4, label %.lr.ph, label %.thread42
 
-bb.d:                                             ; preds = %.preheader47
-  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 %.026.i
+bb.d:                                             ; preds = %.preheader47.preheader, %.preheader47
+  %5 = phi i64 [ %i.s, %.preheader47 ], [ 8, %.preheader47.preheader ] ; 2 uses
+  %.026.i94 = phi i64 [ %5, %.preheader47 ], [ 0, %.preheader47.preheader ] ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %1, i64 %.026.i94
   %.0.copyload4.i = load i64, ptr %i.t, align 1   ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %i.o, i64 %.026.i
+  %i.u = getelementptr inbounds nuw i8, ptr %i.o, i64 %.026.i94
   %.0.copyload.i = load i64, ptr %i.u, align 1    ; 2 uses
   %.not33.i = icmp eq i64 %.0.copyload4.i, %.0.copyload.i
   br i1 %.not33.i, label %.preheader47, label %.thread
@@ -260,12 +267,12 @@ bb.d:                                             ; preds = %.preheader47
   br label %rstring_cache_cmp.exit.thread
 
 bb.e:                                             ; preds = %.lr.ph
-  %i.z = add nuw i64 %.1.i55, 1                   ; 2 uses
-  %exitcond.not = icmp eq i64 %i.z, %2
-  br i1 %exitcond.not, label %.thread42, label %.lr.ph
+  %i.z = add nuw nsw i64 %.1.i55, 1               ; 2 uses
+  %6 = icmp slt i64 %i.z, %2
+  br i1 %6, label %.lr.ph, label %.thread42
 
 .lr.ph:                                           ; preds = %.preheader, %bb.e
-  %.1.i55 = phi i64 [ %i.z, %bb.e ], [ %.026.i, %.preheader ] ; 3 uses
+  %.1.i55 = phi i64 [ %i.z, %bb.e ], [ %3, %.preheader ] ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 %.1.i55
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !129 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.o, i64 %.1.i55
@@ -667,6 +674,9 @@ declare i64 @llvm.umulh.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #17
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.smax.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.cttz.i16(i16, i1 immarg) #12

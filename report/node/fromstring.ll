@@ -204,7 +204,7 @@ bb.a:
   %i.k = load i32, ptr %i.a, align 8
   %.sroa.speculated.i = tail call noundef i32 @llvm.umax.i32(i32 %i.k, i32 %i.j) ; 7 uses
   %i.l = icmp eq ptr %i.e, %i.d
-  %spec.select = select i1 %i.l, ptr %3, ptr %i.e ; 10 uses
+  %spec.select = select i1 %i.l, ptr %3, ptr %i.e ; 11 uses
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 117
   %i.n = load i8, ptr %i.m, align 1
   %i.o = zext i8 %i.n to i32
@@ -216,7 +216,7 @@ bb.a:
   %i.u = trunc nuw nsw i32 %i.q to i8
   %.rhs.trunc = sub nuw nsw i8 32, %i.u
   %i.v = urem i8 64, %.rhs.trunc
-  %.zext = zext nneg i8 %i.v to i32               ; 2 uses
+  %.zext = zext nneg i8 %i.v to i32               ; 3 uses
   %i.w = sub nuw nsw i32 64, %.zext               ; 2 uses
   %i.x = add i32 %.sroa.speculated.i, -1          ; 3 uses
   %i.y = icmp eq i32 %i.t, 0
@@ -345,46 +345,62 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.bn, label %.preheader93, label %._crit_edge
 
 .preheader93:                                     ; preds = %bb.b, %.thread
-  %.051108 = phi i32 [ %.3, %.thread ], [ %i.bm, %bb.b ] ; 2 uses
+  %.051108 = phi i32 [ %.3, %.thread ], [ %i.bm, %bb.b ] ; 5 uses
   %.055107 = phi i64 [ %.350, %.thread ], [ %.0.copyload.i.i71, %bb.b ] ; 2 uses
-  %.160106 = phi i32 [ %.362, %.thread ], [ %i.bj, %bb.b ] ; 2 uses
+  %.160106 = phi i32 [ %.362, %.thread ], [ %i.bj, %bb.b ] ; 4 uses
   %.265105 = phi i32 [ %i.cd, %.thread ], [ 0, %bb.b ] ; 3 uses
   %i.bo = icmp slt i32 %.051108, 64
-  br i1 %i.bo, label %.lr.ph, label %.thread
+  br i1 %i.bo, label %.lr.ph.preheader, label %.thread
 
-.lr.ph:                                           ; preds = %.preheader93, %bb.d
-  %.15296 = phi i32 [ %i.cb, %bb.d ], [ %.051108, %.preheader93 ] ; 4 uses
-  %.15695 = phi i64 [ %i.bu, %bb.d ], [ %.055107, %.preheader93 ]
-  %.26194 = phi i32 [ %i.bp, %bb.d ], [ %.160106, %.preheader93 ] ; 3 uses
-  %i.bp = add nsw i32 %.26194, -1                 ; 3 uses
-  %i.bq = zext i32 %.26194 to i64
+.lr.ph.preheader:                                 ; preds = %.preheader93
+  %4 = add nsw i32 %.160106, -1                   ; 2 uses
+  %5 = zext nneg i32 %.160106 to i64
+  %6 = getelementptr inbounds nuw [8 x i8], ptr %spec.select, i64 %5
+  %.0.copyload.i.i72179 = load i64, ptr %6, align 1 ; 2 uses
+  %7 = zext nneg i32 %.051108 to i64
+  %8 = shl i64 %.0.copyload.i.i72179, %7
+  %9 = or i64 %8, %.055107                        ; 2 uses
+  %10 = icmp slt i32 %.051108, %.zext
+  br i1 %10, label %bb.c, label %.thread138
+
+.lr.ph:                                           ; preds = %bb.d
+  %i.bp = add nsw i32 %12, -1                     ; 2 uses
+  %i.bq = zext i32 %12 to i64
   %i.br = getelementptr inbounds nuw [8 x i8], ptr %spec.select, i64 %i.bq
   %.0.copyload.i.i72 = load i64, ptr %i.br, align 1 ; 2 uses
-  %i.bs = zext nneg i32 %.15296 to i64
+  %i.bs = zext nneg i32 %i.cb to i64
   %i.bt = shl i64 %.0.copyload.i.i72, %i.bs
-  %i.bu = or i64 %i.bt, %.15695                   ; 4 uses
-  %i.bv = icmp slt i32 %.15296, %.zext
+  %i.bu = or i64 %i.bt, %11                       ; 2 uses
+  %i.bv = icmp slt i32 %i.cb, %.zext
   br i1 %i.bv, label %bb.c, label %.thread138
 
-bb.c:                                             ; preds = %.lr.ph
-  %i.bw = icmp slt i32 %.26194, 1
+bb.c:                                             ; preds = %.lr.ph.preheader, %.lr.ph
+  %11 = phi i64 [ %i.bu, %.lr.ph ], [ %9, %.lr.ph.preheader ] ; 3 uses
+  %12 = phi i32 [ %i.bp, %.lr.ph ], [ %4, %.lr.ph.preheader ] ; 4 uses
+  %.26194181 = phi i32 [ %12, %.lr.ph ], [ %.160106, %.lr.ph.preheader ]
+  %.15296180 = phi i32 [ %i.cb, %.lr.ph ], [ %.051108, %.lr.ph.preheader ]
+  %i.bw = icmp slt i32 %.26194181, 1
   br i1 %i.bw, label %.sink.split, label %bb.d
 
-.thread138:                                       ; preds = %.lr.ph
-  %i.bx = sub nuw nsw i32 64, %.15296             ; 2 uses
+.thread138:                                       ; preds = %.lr.ph, %.lr.ph.preheader
+  %.15296.lcssa = phi i32 [ %.051108, %.lr.ph.preheader ], [ %i.cb, %.lr.ph ]
+  %.lcssa172 = phi i32 [ %4, %.lr.ph.preheader ], [ %i.bp, %.lr.ph ]
+  %.0.copyload.i.i72.lcssa = phi i64 [ %.0.copyload.i.i72179, %.lr.ph.preheader ], [ %.0.copyload.i.i72, %.lr.ph ]
+  %.lcssa = phi i64 [ %9, %.lr.ph.preheader ], [ %i.bu, %.lr.ph ]
+  %i.bx = sub nuw nsw i32 64, %.15296.lcssa       ; 2 uses
   %i.by = zext nneg i32 %i.bx to i64
-  %i.bz = lshr i64 %.0.copyload.i.i72, %i.by
+  %i.bz = lshr i64 %.0.copyload.i.i72.lcssa, %i.by
   %i.ca = sub nsw i32 %i.w, %i.bx
   br label %.thread
 
 bb.d:                                             ; preds = %bb.c
-  %i.cb = add nsw i32 %.15296, %i.w               ; 2 uses
+  %i.cb = add nsw i32 %.15296180, %i.w            ; 5 uses
   %i.cc = icmp slt i32 %i.cb, 64
   br i1 %i.cc, label %.lr.ph, label %.thread
 
 .thread:                                          ; preds = %bb.d, %.thread138, %.preheader93
-  %.362 = phi i32 [ %.160106, %.preheader93 ], [ %i.bp, %.thread138 ], [ %i.bp, %bb.d ] ; 2 uses
-  %.257 = phi i64 [ %.055107, %.preheader93 ], [ %i.bu, %.thread138 ], [ %i.bu, %bb.d ]
+  %.362 = phi i32 [ %.160106, %.preheader93 ], [ %.lcssa172, %.thread138 ], [ %12, %bb.d ] ; 2 uses
+  %.257 = phi i64 [ %.055107, %.preheader93 ], [ %.lcssa, %.thread138 ], [ %11, %bb.d ]
   %.350 = phi i64 [ undef, %.preheader93 ], [ %i.bz, %.thread138 ], [ 0, %bb.d ] ; 2 uses
   %.3 = phi i32 [ undef, %.preheader93 ], [ %i.ca, %.thread138 ], [ 0, %bb.d ] ; 2 uses
   %i.cd = add i32 %.265105, 1                     ; 2 uses
@@ -403,7 +419,7 @@ bb.d:                                             ; preds = %bb.c
 
 .sink.split:                                      ; preds = %bb.c, %._crit_edge
   %.265105.lcssa.sink163 = phi i32 [ %.265.lcssa, %._crit_edge ], [ %.265105, %bb.c ] ; 2 uses
-  %.lcssa151.sink = phi i64 [ %.055.lcssa, %._crit_edge ], [ %i.bu, %bb.c ]
+  %.lcssa151.sink = phi i64 [ %.055.lcssa, %._crit_edge ], [ %11, %bb.c ]
   %i.ci = add i32 %.265105.lcssa.sink163, 1
   %i.cj = zext i32 %.265105.lcssa.sink163 to i64
   %i.ck = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.cj

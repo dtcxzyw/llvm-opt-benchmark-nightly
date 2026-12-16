@@ -205,7 +205,7 @@ _ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit39: ; preds = %_ZN
   %i.dm = getelementptr inbounds i8, ptr %i.dk, i64 -4
   %i.dn = load i32, ptr %i.dm, align 4, !tbaa !119 ; 4 uses
   %i.do = zext i32 %i.dn to i64
-  %i.dp = icmp ult i64 %i.dl, %i.do
+  %i.dp = icmp samesign ult i64 %i.dl, %i.do
   br i1 %i.dp, label %bb.x, label %_ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit41
 
 _ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit41: ; preds = %_ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit39
@@ -424,7 +424,7 @@ bb.an:                                            ; preds = %bb.al
 
 _ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEED2Ev.exit55: ; preds = %_ZN6vectorIjLb0EjED2Ev.exit44, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.i51, %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE13dec_range_refEPKPS0_S7_.exit.thread7.i54
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #22
-  %indvars.iv.next132 = add nuw i64 %indvars.iv131, 2
+  %indvars.iv.next132 = add nuw nsw i64 %indvars.iv131, 2
   %i.gf = load ptr, ptr %5, align 8, !tbaa !249   ; 2 uses
   %i.gg = icmp eq ptr %i.gf, null
   br i1 %i.gg, label %_ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit65, label %_ZNK6vectorI10ref_vectorI4expr11ast_managerELb1EjE4sizeEv.exit39, !llvm.loop !422

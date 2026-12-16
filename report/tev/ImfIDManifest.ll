@@ -205,7 +205,12 @@ bb.a:
   %i.g = load i32, ptr %i.f, align 4
   %i.h = icmp sgt i32 %i.g, %.sroa.10.0.extract.trunc
   %.sroa.04.0.i.i = select i1 %i.d, i1 %i.h, i1 %i.e
-  br i1 %.sroa.04.0.i.i, label %.preheader48, label %.preheader49
+  br i1 %.sroa.04.0.i.i, label %.preheader48, label %.preheader49.preheader
+
+.preheader49.preheader:                           ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %4 = icmp ult ptr %3, %1
+  br i1 %4, label %bb.b, label %.critedge
 
 .preheader48:                                     ; preds = %bb.a, %.preheader48
   %.043 = phi ptr [ %i.i, %.preheader48 ], [ %0, %bb.a ] ; 2 uses
@@ -219,24 +224,28 @@ bb.a:
   %.sroa.04.0.i.i9 = select i1 %i.k, i1 %i.o, i1 %i.l
   br i1 %.sroa.04.0.i.i9, label %.critedge, label %.preheader48, !llvm.loop !391
 
-.preheader49:                                     ; preds = %bb.a, %bb.b
-  %.144 = phi ptr [ %i.p, %bb.b ], [ %0, %bb.a ]  ; 2 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %.144, i64 8 ; 5 uses
+.preheader49:                                     ; preds = %bb.b
+  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.q = icmp ult ptr %i.p, %1
-  br i1 %i.q, label %bb.b, label %.critedge
+  br i1 %i.q, label %bb.b, label %.critedge, !llvm.loop !392
 
-bb.b:                                             ; preds = %.preheader49
-  %i.r = load i32, ptr %i.p, align 4, !tbaa !48   ; 2 uses
+bb.b:                                             ; preds = %.preheader49.preheader, %.preheader49
+  %5 = phi ptr [ %i.p, %.preheader49 ], [ %3, %.preheader49.preheader ] ; 4 uses
+  %.14485 = phi ptr [ %5, %.preheader49 ], [ %0, %.preheader49.preheader ]
+  %i.r = load i32, ptr %5, align 4, !tbaa !48     ; 2 uses
   %i.s = icmp eq i32 %i.r, %.sroa.0.0.extract.trunc
   %i.t = icmp sgt i32 %i.r, %.sroa.0.0.extract.trunc
-  %i.u = getelementptr inbounds nuw i8, ptr %.144, i64 12
+  %i.u = getelementptr inbounds nuw i8, ptr %.14485, i64 12
   %i.v = load i32, ptr %i.u, align 4
   %i.w = icmp sgt i32 %i.v, %.sroa.10.0.extract.trunc
   %.sroa.04.0.i.i10 = select i1 %i.s, i1 %i.w, i1 %i.t
-  br i1 %.sroa.04.0.i.i10, label %.critedge, label %.preheader49, !llvm.loop !392
+  br i1 %.sroa.04.0.i.i10, label %..critedge.loopexit78_crit_edge, label %.preheader49, !llvm.loop !392
 
-.critedge:                                        ; preds = %bb.b, %.preheader49, %.preheader48
-  %.245 = phi ptr [ %i.i, %.preheader48 ], [ %i.p, %.preheader49 ], [ %i.p, %bb.b ] ; 5 uses
+..critedge.loopexit78_crit_edge:                  ; preds = %bb.b
+  br label %.critedge, !llvm.loop !392
+
+.critedge:                                        ; preds = %.preheader49, %.preheader48, %.preheader49.preheader, %..critedge.loopexit78_crit_edge
+  %.245 = phi ptr [ %i.i, %.preheader48 ], [ %3, %.preheader49.preheader ], [ %5, %..critedge.loopexit78_crit_edge ], [ %i.p, %.preheader49 ] ; 5 uses
   %i.x = icmp ult ptr %.245, %1
   br i1 %i.x, label %.preheader47, label %.loopexit
 

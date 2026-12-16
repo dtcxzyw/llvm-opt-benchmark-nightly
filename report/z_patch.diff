@@ -1,0 +1,269 @@
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolution.h b/llvm/include/llvm/Analysis/ScalarEvolution.h
+index 20286afcc5568..d777e9bc18cbf 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolution.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolution.h
+@@ -2271,7 +2271,7 @@ class ScalarEvolution {
+   ///
+   /// \p ControlsOnlyExit is true when the LHS < RHS condition directly controls
+   /// the branch (loops exits only if condition is true). In this case, we can
+-  /// use no-wrap flags to skip overflow checks.
++  /// infer no-wrap flags to use.
+   ///
+   /// If \p AllowPredicates is set, this call will try to use a minimal set of
+   /// SCEV predicates in order to return an exact answer.
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index f71463732a9a0..d53a34ceaee70 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -13433,8 +13433,8 @@ ScalarEvolution::ExitLimit ScalarEvolution::howManyLessThans(
+   // the nowrap specification if there is another exit (either explicit or
+   // implicit/exceptional) which causes the loop to execute before the
+   // exiting instruction we're analyzing would trigger UB.
+-  auto WrapType = IsSigned ? SCEV::FlagNSW : SCEV::FlagNUW;
+-  bool NoWrap = ControlsOnlyExit && any(IV->getNoWrapFlags(WrapType));
++  bool NoWrap =
++      hasFlags(IV->getNoWrapFlags(), IsSigned ? SCEV::FlagNSW : SCEV::FlagNUW);
+   // Reverse the ordering for greater-than comparisons.
+   ICmpInst::Predicate Cond = IsSigned ? ICmpInst::ICMP_SLT : ICmpInst::ICMP_ULT;
+   if (Invert)
+diff --git a/llvm/test/Analysis/ScalarEvolution/exit-count-non-strict-rhs-below-max.ll b/llvm/test/Analysis/ScalarEvolution/exit-count-non-strict-rhs-below-max.ll
+index 5b8657902e120..e237981653b5e 100644
+--- a/llvm/test/Analysis/ScalarEvolution/exit-count-non-strict-rhs-below-max.ll
++++ b/llvm/test/Analysis/ScalarEvolution/exit-count-non-strict-rhs-below-max.ll
+@@ -36,24 +36,27 @@ define void @sle_rhs_ne_smax_iv_may_wrap(i64 %n, i64 %m) {
+ ; CHECK-LABEL: 'sle_rhs_ne_smax_iv_may_wrap'
+ ; CHECK-NEXT:  Determining loop execution counts for: @sle_rhs_ne_smax_iv_may_wrap
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((3 + %n) /u 4)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+ ; CHECK-NEXT:    predicated exit count for latch: ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
+ ; CHECK-NEXT:     Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-EMPTY:
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387903
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((3 + %n) /u 4)
++; CHECK-NEXT:    symbolic max exit count for loop: ((3 + %n) /u 4)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ; CHECK-NEXT:    predicated symbolic max exit count for latch: ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
+ ; CHECK-NEXT:     Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-EMPTY:
++; CHECK-NEXT:  Loop %loop: Predicated backedge-taken count is (((zext i64 (3 + %n) to i128) /u 4) umin ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4))
++; CHECK-NEXT:   Predicates:
++; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-NEXT:  Loop %loop: Predicated constant max backedge-taken count is i128 2305843009213693951
+ ; CHECK-NEXT:   Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+-; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
++; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is (((zext i64 (3 + %n) to i128) /u 4) umin ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4))
+ ; CHECK-NEXT:   Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ;
+@@ -112,24 +115,27 @@ define void @sle_rhs_may_be_smax(i64 %n, i64 %m) {
+ ; CHECK-LABEL: 'sle_rhs_may_be_smax'
+ ; CHECK-NEXT:  Determining loop execution counts for: @sle_rhs_may_be_smax
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((3 + %n) /u 4)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+ ; CHECK-NEXT:    predicated exit count for latch: ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
+ ; CHECK-NEXT:     Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-EMPTY:
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387903
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((3 + %n) /u 4)
++; CHECK-NEXT:    symbolic max exit count for loop: ((3 + %n) /u 4)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ; CHECK-NEXT:    predicated symbolic max exit count for latch: ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
+ ; CHECK-NEXT:     Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-EMPTY:
++; CHECK-NEXT:  Loop %loop: Predicated backedge-taken count is (((zext i64 (3 + %n) to i128) /u 4) umin_seq ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4))
++; CHECK-NEXT:   Predicates:
++; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ; CHECK-NEXT:  Loop %loop: Predicated constant max backedge-taken count is i128 2305843009213693951
+ ; CHECK-NEXT:   Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+-; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4)
++; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is (((zext i64 (3 + %n) to i128) /u 4) umin_seq ((-1 + (4 smax (1 + (sext i64 %m to i128))<nsw>))<nsw> /u 4))
+ ; CHECK-NEXT:   Predicates:
+ ; CHECK-NEXT:      {4,+,4}<nuw><%loop> Added Flags: <nssw>
+ ;
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count-non-unit-stride.ll b/llvm/test/Analysis/ScalarEvolution/trip-count-non-unit-stride.ll
+index b52b4a984296c..ebcba935ab318 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count-non-unit-stride.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count-non-unit-stride.ll
+@@ -13,11 +13,11 @@ define void @test_preinc_ult(i64 %len) {
+ ; CHECK-NEXT:    --> {2,+,2}<nw><%loop> U: [0,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_preinc_ult
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((1 + %len) /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 9223372036854775807
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((1 + %len) /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((1 + %len) /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ;
+ start:
+@@ -48,11 +48,11 @@ define void @test_postinc_ult(i64 %len) {
+ ; CHECK-NEXT:    --> {2,+,2}<nw><%loop> U: [0,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_postinc_ult
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((1 umax %len) /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 9223372036854775807
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((1 umax %len) /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((1 umax %len) /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ;
+ start:
+@@ -77,16 +77,16 @@ define void @test_preinc_slt(i64 %len) {
+ ; CHECK-LABEL: 'test_preinc_slt'
+ ; CHECK-NEXT:  Classifying expressions for: @test_preinc_slt
+ ; CHECK-NEXT:    %iv = phi i64 [ 0, %start ], [ %iv.inc2, %latch ]
+-; CHECK-NEXT:    --> {0,+,2}<nuw><nsw><%loop> U: [0,-9223372036854775808) S: [0,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {0,+,2}<nuw><nsw><%loop> U: [0,9223372036854775807) S: [0,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc2 = add nsw i64 %iv, 2
+-; CHECK-NEXT:    --> {2,+,2}<nuw><%loop> U: [2,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {2,+,2}<nuw><%loop> U: [2,-9223372036854775807) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_preinc_slt
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((1 + (0 smax %len))<nuw> /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387903
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((1 + (0 smax %len))<nuw> /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((1 + (0 smax %len))<nuw> /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ;
+ start:
+@@ -110,18 +110,18 @@ define void @test_postinc_slt(i64 %len) {
+ ; CHECK-LABEL: 'test_postinc_slt'
+ ; CHECK-NEXT:  Classifying expressions for: @test_postinc_slt
+ ; CHECK-NEXT:    %iv = phi i64 [ 0, %start ], [ %iv.inc2, %latch ]
+-; CHECK-NEXT:    --> {0,+,2}<nuw><nsw><%loop> U: [0,-9223372036854775808) S: [0,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {0,+,2}<nuw><nsw><%loop> U: [0,9223372036854775807) S: [0,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc = add nsw i64 %iv, 1
+ ; CHECK-NEXT:    --> {1,+,2}<nuw><nsw><%loop> U: [1,-9223372036854775808) S: [1,-9223372036854775808) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc2 = add nsw i64 %iv, 2
+-; CHECK-NEXT:    --> {2,+,2}<nuw><%loop> U: [2,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {2,+,2}<nuw><%loop> U: [2,-9223372036854775807) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_postinc_slt
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((1 smax %len) /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387903
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((1 smax %len) /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((1 smax %len) /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ;
+ start:
+@@ -148,14 +148,14 @@ define void @test_preinc_sgt(i64 %lim) {
+ ; CHECK-NEXT:    %iv = phi i64 [ 0, %start ], [ %iv.inc2, %latch ]
+ ; CHECK-NEXT:    --> {0,+,-2}<nsw><%loop> U: [0,-1) S: [-9223372036854775808,1) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc2 = add nsw i64 %iv, -2
+-; CHECK-NEXT:    --> {-2,+,-2}<nw><%loop> U: [0,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {-2,+,-2}<nw><%loop> U: [9223372036854775806,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_preinc_sgt
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((1 + (-1 * (0 smin %lim)))<nuw> /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387904
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((1 + (-1 * (0 smin %lim)))<nuw> /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((1 + (-1 * (0 smin %lim)))<nuw> /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
+ ;
+ start:
+@@ -179,19 +179,29 @@ define void @test_postinc_sgt(i64 %lim) {
+ ; CHECK-LABEL: 'test_postinc_sgt'
+ ; CHECK-NEXT:  Classifying expressions for: @test_postinc_sgt
+ ; CHECK-NEXT:    %iv = phi i64 [ 0, %start ], [ %iv.inc2, %latch ]
+-; CHECK-NEXT:    --> {0,+,-2}<nsw><%loop> U: [0,-1) S: [-9223372036854775808,1) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {0,+,-2}<nsw><%loop> U: [0,-1) S: [-9223372036854775806,1) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc = add nsw i64 %iv, -1
+-; CHECK-NEXT:    --> {-1,+,-2}<nsw><%loop> U: [-9223372036854775808,0) S: [-9223372036854775808,0) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {-1,+,-2}<nsw><%loop> U: [-9223372036854775807,0) S: [-9223372036854775807,0) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:    %iv.inc2 = add nsw i64 %iv, -2
+-; CHECK-NEXT:    --> {-2,+,-2}<nw><%loop> U: [0,-1) S: [-9223372036854775808,9223372036854775807) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
++; CHECK-NEXT:    --> {-2,+,-2}<nsw><%loop> U: [-9223372036854775808,-1) S: [-9223372036854775808,-1) Exits: <<Unknown>> LoopDispositions: { %loop: Computable }
+ ; CHECK-NEXT:  Determining loop execution counts for: @test_postinc_sgt
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+-; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    exit count for loop: ((-1 * (-1 smin %lim)) /u 2)
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+-; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+-; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+-; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    predicated exit count for latch: ((-1 + (-1 * (-2 smin %lim))) /u 2)
++; CHECK-NEXT:     Predicates:
++; CHECK-EMPTY:
++; CHECK-NEXT:  Loop %loop: constant max backedge-taken count is i64 4611686018427387903
++; CHECK-NEXT:  Loop %loop: symbolic max backedge-taken count is ((-1 * (-1 smin %lim)) /u 2)
++; CHECK-NEXT:    symbolic max exit count for loop: ((-1 * (-1 smin %lim)) /u 2)
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    predicated symbolic max exit count for latch: ((-1 + (-1 * (-2 smin %lim))) /u 2)
++; CHECK-NEXT:     Predicates:
++; CHECK-EMPTY:
++; CHECK-NEXT:  Loop %loop: Predicated backedge-taken count is (((-1 + (-1 * (-2 smin %lim))) /u 2) umin ((-1 * (-1 smin %lim)) /u 2))
++; CHECK-NEXT:   Predicates:
++; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is (((-1 + (-1 * (-2 smin %lim))) /u 2) umin ((-1 * (-1 smin %lim)) /u 2))
++; CHECK-NEXT:   Predicates:
+ ;
+ start:
+   br label %loop
+diff --git a/llvm/test/Analysis/ScalarEvolution/trip-count-stride-positive-from-guard.ll b/llvm/test/Analysis/ScalarEvolution/trip-count-stride-positive-from-guard.ll
+index b1a7188c277f7..fb6dfdd1e7f4c 100644
+--- a/llvm/test/Analysis/ScalarEvolution/trip-count-stride-positive-from-guard.ll
++++ b/llvm/test/Analysis/ScalarEvolution/trip-count-stride-positive-from-guard.ll
+@@ -59,11 +59,25 @@ define void @no_guard(i32 %n, i32 %s, i32 %bound, ptr %p) {
+ ; CHECK-NEXT:  Determining loop execution counts for: @no_guard
+ ; CHECK-NEXT:  Loop %loop: <multiple exits> Unpredictable backedge-taken count.
+ ; CHECK-NEXT:    exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    predicated exit count for loop: ((((-1 * (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))<nuw><nsw> + (0 smax (1 + (sext i32 %bound to i64))<nsw>)) /u (1 umax (sext i32 %s to i64))) + (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))
++; CHECK-NEXT:     Predicates:
++; CHECK-NEXT:      Compare predicate: (sext i32 %s to i64) sgt) 0
++; CHECK-EMPTY:
+ ; CHECK-NEXT:    exit count for latch: ***COULDNOTCOMPUTE***
+ ; CHECK-NEXT:  Loop %loop: Unpredictable constant max backedge-taken count.
+ ; CHECK-NEXT:  Loop %loop: Unpredictable symbolic max backedge-taken count.
+ ; CHECK-NEXT:    symbolic max exit count for loop: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:    predicated symbolic max exit count for loop: ((((-1 * (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))<nuw><nsw> + (0 smax (1 + (sext i32 %bound to i64))<nsw>)) /u (1 umax (sext i32 %s to i64))) + (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))
++; CHECK-NEXT:     Predicates:
++; CHECK-NEXT:      Compare predicate: (sext i32 %s to i64) sgt) 0
++; CHECK-EMPTY:
+ ; CHECK-NEXT:    symbolic max exit count for latch: ***COULDNOTCOMPUTE***
++; CHECK-NEXT:  Loop %loop: Predicated constant max backedge-taken count is i64 2147483648
++; CHECK-NEXT:   Predicates:
++; CHECK-NEXT:      Compare predicate: (sext i32 %s to i64) sgt) 0
++; CHECK-NEXT:  Loop %loop: Predicated symbolic max backedge-taken count is ((((-1 * (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))<nuw><nsw> + (0 smax (1 + (sext i32 %bound to i64))<nsw>)) /u (1 umax (sext i32 %s to i64))) + (1 umin (0 smax (1 + (sext i32 %bound to i64))<nsw>)))
++; CHECK-NEXT:   Predicates:
++; CHECK-NEXT:      Compare predicate: (sext i32 %s to i64) sgt) 0
+ ;
+ entry:
+   br label %loop

@@ -205,7 +205,7 @@ bb.a:
 
 .preheader16:                                     ; preds = %bb.a, %.loopexit14
   %i.f = phi i16 [ %i.d, %.loopexit14 ], [ %.pr, %bb.a ]
-  %.04943 = phi ptr [ %.150.lcssa, %.loopexit14 ], [ %1, %bb.a ] ; 8 uses
+  %.04943 = phi ptr [ %.150.lcssa, %.loopexit14 ], [ %1, %bb.a ] ; 10 uses
   %.05142 = phi ptr [ %.152.lcssa, %.loopexit14 ], [ %3, %bb.a ] ; 3 uses
   br label %bb.u
 
@@ -502,6 +502,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
 
 .lr.ph47:                                         ; preds = %bb.ag
   %i.dd = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %7 = icmp ult ptr %.04943, %2
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.lr.ph47, %select.unfold
@@ -537,25 +538,28 @@ bb.al:                                            ; preds = %bb.ak
   br i1 %.not63.i, label %.preheader151, label %select.unfold, !llvm.loop !87
 
 .preheader151:                                    ; preds = %bb.al, %bb.ak
-  br label %bb.am
+  br i1 %7, label %bb.an, label %.critedge.i
 
-bb.am:                                            ; preds = %.preheader151, %bb.an
-  %.047.i = phi ptr [ %7, %bb.an ], [ %i.dl, %.preheader151 ] ; 2 uses
-  %.0.i65 = phi ptr [ %i.ds, %bb.an ], [ %.04943, %.preheader151 ] ; 4 uses
-  %i.dp = icmp ult ptr %.0.i65, %2
-  br i1 %i.dp, label %bb.an, label %.critedge.i
+bb.am:                                            ; preds = %bb.an
+  %8 = getelementptr inbounds nuw i8, ptr %.047.i143, i64 1
+  %i.dp = icmp ult ptr %i.ds, %2
+  br i1 %i.dp, label %bb.an, label %.critedge.i, !llvm.loop !88
 
-bb.an:                                            ; preds = %bb.am
-  %7 = getelementptr inbounds nuw i8, ptr %.047.i, i64 1
-  %i.dq = load i8, ptr %.047.i, align 1, !tbaa !25 ; 2 uses
+bb.an:                                            ; preds = %.preheader151, %bb.am
+  %.0.i65144 = phi ptr [ %i.ds, %bb.am ], [ %.04943, %.preheader151 ] ; 2 uses
+  %.047.i143 = phi ptr [ %8, %bb.am ], [ %i.dl, %.preheader151 ] ; 2 uses
+  %i.dq = load i8, ptr %.047.i143, align 1, !tbaa !25 ; 2 uses
   %i.dr = zext i8 %i.dq to i16
-  %i.ds = getelementptr inbounds nuw i8, ptr %.0.i65, i64 2 ; 2 uses
-  store i16 %i.dr, ptr %.0.i65, align 2, !tbaa !27
+  %i.ds = getelementptr inbounds nuw i8, ptr %.0.i65144, i64 2 ; 4 uses
+  store i16 %i.dr, ptr %.0.i65144, align 2, !tbaa !27
   %.not64.i = icmp eq i8 %i.dq, 0
-  br i1 %.not64.i, label %.critedge.i, label %bb.am, !llvm.loop !88
+  br i1 %.not64.i, label %..critedge.i_crit_edge, label %bb.am, !llvm.loop !88
 
-.critedge.i:                                      ; preds = %bb.an, %bb.am
-  %.1.i = phi ptr [ %i.ds, %bb.an ], [ %.0.i65, %bb.am ] ; 3 uses
+..critedge.i_crit_edge:                           ; preds = %bb.an
+  br label %.critedge.i, !llvm.loop !88
+
+.critedge.i:                                      ; preds = %bb.am, %..critedge.i_crit_edge, %.preheader151
+  %.1.i = phi ptr [ %i.ds, %..critedge.i_crit_edge ], [ %.04943, %.preheader151 ], [ %i.ds, %bb.am ] ; 3 uses
   %.not65.i = icmp ult ptr %.1.i, %2
   br i1 %.not65.i, label %.preheader10, label %bb.ao
 

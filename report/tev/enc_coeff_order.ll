@@ -205,7 +205,7 @@ bb.a:
   br label %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer"
 
 "_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer": ; preds = %bb.cy, %bb.a
-  %.020.ph = phi ptr [ %i.gu, %bb.cy ], [ %1, %bb.a ] ; 28 uses
+  %.020.ph = phi ptr [ %i.gu, %bb.cy ], [ %1, %bb.a ] ; 29 uses
   %.017.ph = phi ptr [ %.017, %bb.cy ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph248, %bb.cy ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.dt, %bb.cy ], [ %2, %bb.a ]
@@ -227,7 +227,7 @@ bb.a:
   br label %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit"
 
 "_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit": ; preds = %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer246", %bb.cz
-  %.017 = phi ptr [ %.120.lcssa.i, %bb.cz ], [ %.017.ph247, %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer246" ] ; 81 uses
+  %.017 = phi ptr [ %.120.lcssa.i, %bb.cz ], [ %.017.ph247, %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer246" ] ; 82 uses
   %.046 = phi i64 [ %i.dt, %bb.cz ], [ %.046.ph249, %"_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN3jxl17ComputeCoeffOrderENS2_9SpeedTierERKNS2_7ACImageERKNS2_15AcStrategyImageERKNS2_15FrameDimensionsERjjjjPjE3$_1PZNS2_17ComputeCoeffOrderES3_S6_S9_SC_SD_jjjSE_E11PosAndCountTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSL_SL_SL_SK_.exit.outer246" ] ; 2 uses
   %i.k = ptrtoint ptr %.017 to i64                ; 2 uses
   %i.l = sub i64 %i.b, %i.k
@@ -630,7 +630,12 @@ bb.cl:                                            ; preds = %bb.ck
   %i.fg = load <2 x i64>, ptr %.017, align 8
   %.val19.i = load i64, ptr %i.i, align 8, !tbaa !34
   %i.fh = icmp ult i64 %.val54, %.val19.i
-  br i1 %i.fh, label %.preheader26.i, label %.preheader27.i
+  br i1 %i.fh, label %.preheader26.i, label %.preheader27.i.preheader
+
+.preheader27.i.preheader:                         ; preds = %bb.cl
+  %43 = getelementptr inbounds nuw i8, ptr %.017, i64 16 ; 3 uses
+  %44 = icmp ult ptr %43, %.020.ph
+  br i1 %44, label %bb.cm, label %.critedge.i119
 
 .preheader26.i:                                   ; preds = %bb.cl, %.preheader26.i
   %.021.i = phi ptr [ %i.fi, %.preheader26.i ], [ %.017, %bb.cl ] ; 2 uses
@@ -640,20 +645,24 @@ bb.cl:                                            ; preds = %bb.ck
   %i.fk = icmp ult i64 %.val54, %.val17.i126
   br i1 %i.fk, label %.critedge.i119, label %.preheader26.i, !llvm.loop !239
 
-.preheader27.i:                                   ; preds = %bb.cl, %bb.cm
-  %.122.i = phi ptr [ %i.fl, %bb.cm ], [ %.017, %bb.cl ] ; 2 uses
-  %i.fl = getelementptr inbounds nuw i8, ptr %.122.i, i64 16 ; 4 uses
+.preheader27.i:                                   ; preds = %bb.cm
+  %i.fl = getelementptr inbounds nuw i8, ptr %45, i64 16 ; 3 uses
   %i.fm = icmp ult ptr %i.fl, %.020.ph
-  br i1 %i.fm, label %bb.cm, label %.critedge.i119
+  br i1 %i.fm, label %bb.cm, label %.critedge.i119, !llvm.loop !240
 
-bb.cm:                                            ; preds = %.preheader27.i
-  %i.fn = getelementptr i8, ptr %.122.i, i64 24
+bb.cm:                                            ; preds = %.preheader27.i.preheader, %.preheader27.i
+  %45 = phi ptr [ %i.fl, %.preheader27.i ], [ %43, %.preheader27.i.preheader ] ; 3 uses
+  %.122.i236 = phi ptr [ %45, %.preheader27.i ], [ %.017, %.preheader27.i.preheader ]
+  %i.fn = getelementptr i8, ptr %.122.i236, i64 24
   %.val15.i = load i64, ptr %i.fn, align 8, !tbaa !34
   %i.fo = icmp ult i64 %.val54, %.val15.i
-  br i1 %i.fo, label %.critedge.i119, label %.preheader27.i, !llvm.loop !240
+  br i1 %i.fo, label %..critedge.i119.loopexit194_crit_edge, label %.preheader27.i, !llvm.loop !240
 
-.critedge.i119:                                   ; preds = %bb.cm, %.preheader27.i, %.preheader26.i
-  %.223.i = phi ptr [ %i.fi, %.preheader26.i ], [ %i.fl, %.preheader27.i ], [ %i.fl, %bb.cm ] ; 4 uses
+..critedge.i119.loopexit194_crit_edge:            ; preds = %bb.cm
+  br label %.critedge.i119, !llvm.loop !240
+
+.critedge.i119:                                   ; preds = %.preheader27.i, %.preheader26.i, %.preheader27.i.preheader, %..critedge.i119.loopexit194_crit_edge
+  %.223.i = phi ptr [ %i.fi, %.preheader26.i ], [ %43, %.preheader27.i.preheader ], [ %45, %..critedge.i119.loopexit194_crit_edge ], [ %i.fl, %.preheader27.i ] ; 4 uses
   %i.fp = icmp ult ptr %.223.i, %.020.ph
   br i1 %i.fp, label %.preheader25.i, label %.loopexit.i
 

@@ -204,11 +204,13 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   br label %split, !llvm.loop !22
 
 split:                                            ; preds = %bb.d, %.preheader.preheader._crit_edge
-  %i.w = phi i32 [ %.pre139, %.preheader.preheader._crit_edge ], [ %i.h, %bb.d ] ; 2 uses
+  %i.w = phi i32 [ %.pre139, %.preheader.preheader._crit_edge ], [ %i.h, %bb.d ] ; 3 uses
   %i.x = phi ptr [ %.pre, %.preheader.preheader._crit_edge ], [ %i.c, %bb.d ] ; 6 uses
   %i.y = sext i32 %i.w to i64
+  %smax138 = tail call i32 @llvm.smax.i32(i32 %i.w, i32 1)
+  %1 = and i32 %smax138, 2147483646               ; 2 uses
   %i.z = icmp sgt i32 %i.w, 1
-  br i1 %i.z, label %.lr.ph196.preheader, label %.thread.split.loop.exit
+  br i1 %i.z, label %.lr.ph196.preheader, label %.thread
 
 .lr.ph196.preheader:                              ; preds = %split
   %invariant.op = sub nsw i64 %i.y, 1
@@ -227,22 +229,22 @@ bb.e:                                             ; preds = %.lr.ph196
   %i.ae = icmp sgt i32 %i.ad, 128
   br i1 %i.ae, label %.thread.split.loop.exit179, label %bb.e, !llvm.loop !23
 
-.thread.split.loop.exit:                          ; preds = %bb.e, %split
-  %indvars.iv.lcssa = phi i64 [ 0, %split ], [ %indvars.iv.next, %bb.e ] ; 2 uses
-  %indvars138.le = trunc i64 %indvars.iv.lcssa to i32
+.thread.split.loop.exit:                          ; preds = %bb.e
+  %indvars138.le = trunc i64 %indvars.iv.next to i32
   %i.af = or disjoint i32 %indvars138.le, 1
   br label %.thread
 
 .thread.split.loop.exit179:                       ; preds = %.lr.ph196
+  %indvars139.le184 = trunc i64 %indvars.iv195 to i32
   %i.ag = trunc nuw i64 %indvars.iv.next to i32
   br label %.thread
 
-.thread:                                          ; preds = %.thread.split.loop.exit179, %.thread.split.loop.exit
-  %indvars.iv189 = phi i64 [ %indvars.iv.lcssa, %.thread.split.loop.exit ], [ %indvars.iv195, %.thread.split.loop.exit179 ]
-  %.3110 = phi i32 [ %i.af, %.thread.split.loop.exit ], [ %i.ag, %.thread.split.loop.exit179 ] ; 2 uses
-  %.156109 = phi i32 [ 1114112, %.thread.split.loop.exit ], [ %i.ad, %.thread.split.loop.exit179 ] ; 2 uses
-  %1 = and i64 %indvars.iv189, 4294967294
-  %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %1
+.thread:                                          ; preds = %split, %.thread.split.loop.exit, %.thread.split.loop.exit179
+  %.254.lcssa = phi i32 [ %indvars139.le184, %.thread.split.loop.exit179 ], [ %1, %.thread.split.loop.exit ], [ %1, %split ]
+  %.3110 = phi i32 [ %i.ag, %.thread.split.loop.exit179 ], [ %i.af, %.thread.split.loop.exit ], [ 1, %split ] ; 2 uses
+  %.156109 = phi i32 [ %i.ad, %.thread.split.loop.exit179 ], [ 1114112, %.thread.split.loop.exit ], [ 1114112, %split ] ; 2 uses
+  %2 = zext nneg i32 %.254.lcssa to i64
+  %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %2
   %i.ai = load i32, ptr %i.ah, align 4, !tbaa !15 ; 2 uses
   %spec.store.select = tail call i32 @llvm.smax.i32(i32 %i.ai, i32 128) ; 2 uses
   %i.aj = icmp slt i32 %i.ai, 2048

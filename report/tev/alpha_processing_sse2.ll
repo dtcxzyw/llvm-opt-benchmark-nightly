@@ -203,6 +203,9 @@ middle.block:                                     ; preds = %vector.body
 define internal range(i32 0, 2) i32 @HasAlpha8b_SSE2(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) #3 {
 bb.a:
   %i.a = sext i32 %1 to i64
+  %smax = tail call i32 @llvm.smax.i32(i32 %1, i32 15)
+  %2 = and i32 %smax, 2147483632                  ; 2 uses
+  %3 = zext nneg i32 %2 to i64
   %.not37 = icmp slt i32 %1, 16
   br i1 %.not37, label %.preheader, label %.lr.ph40
 
@@ -212,17 +215,15 @@ bb.b:                                             ; preds = %.lr.ph40
   br i1 %.not, label %.preheader, label %.lr.ph40, !llvm.loop !39
 
 .preheader:                                       ; preds = %bb.b, %bb.a
-  %indvars.iv.lcssa = phi i64 [ 0, %bb.a ], [ %indvars.iv.next39, %bb.b ] ; 2 uses
-  %2 = trunc nuw nsw i64 %indvars.iv.lcssa to i32
-  %3 = icmp sgt i32 %1, %2
-  br i1 %3, label %.lr.ph.preheader, label %.loopexit
+  %4 = icmp slt i32 %2, %1
+  br i1 %4, label %.lr.ph.preheader, label %.loopexit
 
 .lr.ph.preheader:                                 ; preds = %.preheader
-  %wide.trip.count = zext i32 %1 to i64
+  %wide.trip.count = zext nneg i32 %1 to i64
   br label %.lr.ph
 
 .lr.ph40:                                         ; preds = %bb.a, %bb.b
-  %indvars.iv.next39 = phi i64 [ %indvars.iv.next, %bb.b ], [ 16, %bb.a ] ; 3 uses
+  %indvars.iv.next39 = phi i64 [ %indvars.iv.next, %bb.b ], [ 16, %bb.a ] ; 2 uses
   %indvars.iv38 = phi i64 [ %indvars.iv.next39, %bb.b ], [ 0, %bb.a ]
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv38
   %i.c = load <16 x i8>, ptr %i.b, align 1, !tbaa !8
@@ -237,7 +238,7 @@ bb.c:                                             ; preds = %.lr.ph
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !40
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.c
-  %indvars.iv30 = phi i64 [ %indvars.iv.lcssa, %.lr.ph.preheader ], [ %indvars.iv.next31, %bb.c ] ; 2 uses
+  %indvars.iv30 = phi i64 [ %3, %.lr.ph.preheader ], [ %indvars.iv.next31, %bb.c ] ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv30
   %i.g = load i8, ptr %i.f, align 1, !tbaa !8
   %.not19 = icmp eq i8 %i.g, -1
@@ -531,6 +532,9 @@ declare <8 x i16> @llvm.x86.sse2.packssdw.128(<4 x i32>, <4 x i32>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i16> @llvm.umulh.v8i16(<8 x i16>, <8 x i16>) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #7

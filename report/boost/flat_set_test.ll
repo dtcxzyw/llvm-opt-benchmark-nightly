@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.critedge.i, %.lr.p
   %i.s = phi i64 [ %i.nb, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.f, %bb.a ] ; 3 uses
   %i.t = phi i64 [ %.pre-phi, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.d, %bb.a ]
   %i.u = phi i64 [ %i.mz, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.c, %bb.a ]
-  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 49 uses
+  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 51 uses
   %i.w = phi ptr [ %i.my, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.a, %bb.a ] ; 17 uses
   %.038244 = phi i1 [ false, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %3, %bb.a ] ; 2 uses
   %.041243 = phi i64 [ %.4, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test11movable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %2, %bb.a ] ; 5 uses
@@ -549,25 +549,29 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.x, %bb.w
   %.sroa.03.0.i = phi ptr [ %i.w, %bb.w ], [ %i.fg, %bb.x ] ; 2 uses
-  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 6 uses
+  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 7 uses
   %i.fh = load i32, ptr %i.fg, align 4, !tbaa !424, !noalias !8784 ; 2 uses
   %i.fi = icmp slt i32 %.pre, %i.fh
   br i1 %i.fi, label %bb.x, label %bb.y, !llvm.loop !8767
 
 bb.y:                                             ; preds = %bb.x
   %i.fj = icmp eq ptr %.sroa.03.0.i, %i.w
-  br i1 %i.fj, label %.preheader27.i, label %.preheader28.i
+  br i1 %i.fj, label %.preheader27.i.preheader, label %.preheader28.i
 
-.preheader27.i:                                   ; preds = %bb.y, %bb.z
-  %.sroa.012.0.i = phi ptr [ %i.fl, %bb.z ], [ %i.v, %bb.y ] ; 3 uses
-  %i.fk = icmp ult ptr %.sroa.012.0.i, %i.fg
-  br i1 %i.fk, label %bb.z, label %.critedge.i70
+.preheader27.i.preheader:                         ; preds = %bb.y
+  %8 = icmp ult ptr %i.v, %i.fg
+  br i1 %8, label %bb.z, label %.critedge.i70
 
-bb.z:                                             ; preds = %.preheader27.i
-  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i, i64 4 ; 3 uses
+.preheader27.i:                                   ; preds = %bb.z
+  %i.fk = icmp ult ptr %i.fl, %i.fg
+  br i1 %i.fk, label %bb.z, label %.critedge.i70, !llvm.loop !8768
+
+bb.z:                                             ; preds = %.preheader27.i.preheader, %.preheader27.i
+  %.sroa.012.0.i373 = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ]
+  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i373, i64 4 ; 5 uses
   %i.fm = load i32, ptr %i.fl, align 4, !tbaa !424, !noalias !8784
   %i.fn = icmp slt i32 %.pre, %i.fm
-  br i1 %i.fn, label %.critedge.i70, label %.preheader27.i, !llvm.loop !8768
+  br i1 %i.fn, label %..critedge.i70.loopexit_crit_edge, label %.preheader27.i, !llvm.loop !8768
 
 .preheader28.i:                                   ; preds = %bb.y, %.preheader28.i
   %.sroa.012.1.i = phi ptr [ %i.fo, %.preheader28.i ], [ %i.v, %bb.y ]
@@ -576,8 +580,11 @@ bb.z:                                             ; preds = %.preheader27.i
   %i.fq = icmp slt i32 %.pre, %i.fp
   br i1 %i.fq, label %.critedge.i70, label %.preheader28.i, !llvm.loop !8769
 
-.critedge.i70:                                    ; preds = %.preheader28.i, %bb.z, %.preheader27.i
-  %.sroa.012.2.i = phi ptr [ %i.fl, %bb.z ], [ %.sroa.012.0.i, %.preheader27.i ], [ %i.fo, %.preheader28.i ] ; 3 uses
+..critedge.i70.loopexit_crit_edge:                ; preds = %bb.z
+  br label %.critedge.i70, !llvm.loop !8768
+
+.critedge.i70:                                    ; preds = %.preheader28.i, %.preheader27.i, %.preheader27.i.preheader, %..critedge.i70.loopexit_crit_edge
+  %.sroa.012.2.i = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ], [ %i.fl, %..critedge.i70.loopexit_crit_edge ], [ %i.fo, %.preheader28.i ] ; 3 uses
   %i.fr = icmp ult ptr %.sroa.012.2.i, %i.fg
   br i1 %i.fr, label %.lr.ph.preheader.i, label %_ZN5boost7movelib14pdqsort_detail14partition_leftINS_9container12vec_iteratorIPNS3_4test11movable_intELb0EEENS3_3dtl23flat_tree_value_compareISt4lessIS6_ES6_NS_11move_detail8identityIS6_EEEEEET_SH_SH_T0_.exit
 
@@ -980,7 +987,7 @@ bb.d:                                             ; preds = %.critedge.i, %.lr.p
   %i.s = phi i64 [ %i.mb, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.f, %bb.a ] ; 3 uses
   %i.t = phi i64 [ %.pre-phi, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.d, %bb.a ]
   %i.u = phi i64 [ %i.lz, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.c, %bb.a ]
-  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 43 uses
+  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 45 uses
   %i.w = phi ptr [ %i.ly, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.a, %bb.a ] ; 17 uses
   %.038245 = phi i1 [ false, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %3, %bb.a ] ; 2 uses
   %.041244 = phi i64 [ %.4, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test12copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %2, %bb.a ] ; 5 uses
@@ -1311,25 +1318,29 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.x, %bb.w
   %.sroa.03.0.i = phi ptr [ %i.w, %bb.w ], [ %i.et, %bb.x ] ; 2 uses
-  %i.et = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 6 uses
+  %i.et = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 7 uses
   %i.eu = load i32, ptr %i.et, align 4, !tbaa !504, !noalias !11223 ; 2 uses
   %i.ev = icmp slt i32 %.pre268, %i.eu
   br i1 %i.ev, label %bb.x, label %bb.y, !llvm.loop !11207
 
 bb.y:                                             ; preds = %bb.x
   %i.ew = icmp eq ptr %.sroa.03.0.i, %i.w
-  br i1 %i.ew, label %.preheader27.i, label %.preheader28.i
+  br i1 %i.ew, label %.preheader27.i.preheader, label %.preheader28.i
 
-.preheader27.i:                                   ; preds = %bb.y, %bb.z
-  %.sroa.012.0.i = phi ptr [ %i.ey, %bb.z ], [ %i.v, %bb.y ] ; 3 uses
-  %i.ex = icmp ult ptr %.sroa.012.0.i, %i.et
-  br i1 %i.ex, label %bb.z, label %.critedge.i70
+.preheader27.i.preheader:                         ; preds = %bb.y
+  %8 = icmp ult ptr %i.v, %i.et
+  br i1 %8, label %bb.z, label %.critedge.i70
 
-bb.z:                                             ; preds = %.preheader27.i
-  %i.ey = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i, i64 4 ; 3 uses
+.preheader27.i:                                   ; preds = %bb.z
+  %i.ex = icmp ult ptr %i.ey, %i.et
+  br i1 %i.ex, label %bb.z, label %.critedge.i70, !llvm.loop !11208
+
+bb.z:                                             ; preds = %.preheader27.i.preheader, %.preheader27.i
+  %.sroa.012.0.i390 = phi ptr [ %i.ey, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ]
+  %i.ey = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i390, i64 4 ; 5 uses
   %i.ez = load i32, ptr %i.ey, align 4, !tbaa !504, !noalias !11223
   %i.fa = icmp slt i32 %.pre268, %i.ez
-  br i1 %i.fa, label %.critedge.i70, label %.preheader27.i, !llvm.loop !11208
+  br i1 %i.fa, label %..critedge.i70.loopexit_crit_edge, label %.preheader27.i, !llvm.loop !11208
 
 .preheader28.i:                                   ; preds = %bb.y, %.preheader28.i
   %.sroa.012.1.i = phi ptr [ %i.fb, %.preheader28.i ], [ %i.v, %bb.y ]
@@ -1338,8 +1349,11 @@ bb.z:                                             ; preds = %.preheader27.i
   %i.fd = icmp slt i32 %.pre268, %i.fc
   br i1 %i.fd, label %.critedge.i70, label %.preheader28.i, !llvm.loop !11209
 
-.critedge.i70:                                    ; preds = %.preheader28.i, %bb.z, %.preheader27.i
-  %.sroa.012.2.i = phi ptr [ %i.ey, %bb.z ], [ %.sroa.012.0.i, %.preheader27.i ], [ %i.fb, %.preheader28.i ] ; 3 uses
+..critedge.i70.loopexit_crit_edge:                ; preds = %bb.z
+  br label %.critedge.i70, !llvm.loop !11208
+
+.critedge.i70:                                    ; preds = %.preheader28.i, %.preheader27.i, %.preheader27.i.preheader, %..critedge.i70.loopexit_crit_edge
+  %.sroa.012.2.i = phi ptr [ %i.ey, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ], [ %i.ey, %..critedge.i70.loopexit_crit_edge ], [ %i.fb, %.preheader28.i ] ; 3 uses
   %i.fe = icmp ult ptr %.sroa.012.2.i, %i.et
   br i1 %i.fe, label %.lr.ph.preheader.i, label %_ZN5boost7movelib14pdqsort_detail14partition_leftINS_9container12vec_iteratorIPNS3_4test12copyable_intELb0EEENS3_3dtl23flat_tree_value_compareISt4lessIS6_ES6_NS_11move_detail8identityIS6_EEEEEET_SH_SH_T0_.exit
 
@@ -1742,7 +1756,7 @@ bb.d:                                             ; preds = %.critedge.i, %.lr.p
   %i.s = phi i64 [ %i.nb, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.f, %bb.a ] ; 3 uses
   %i.t = phi i64 [ %.pre-phi, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.d, %bb.a ]
   %i.u = phi i64 [ %i.mz, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.c, %bb.a ]
-  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 49 uses
+  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.b, %bb.a ] ; 51 uses
   %i.w = phi ptr [ %i.my, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %i.a, %bb.a ] ; 17 uses
   %.038244 = phi i1 [ false, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %3, %bb.a ] ; 2 uses
   %.041243 = phi i64 [ %.4, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareISt4lessINS2_4test24movable_and_copyable_intEES7_NS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SG_T_.exit ], [ %2, %bb.a ] ; 5 uses
@@ -2086,25 +2100,29 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.x, %bb.w
   %.sroa.03.0.i = phi ptr [ %i.w, %bb.w ], [ %i.fg, %bb.x ] ; 2 uses
-  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 6 uses
+  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 7 uses
   %i.fh = load i32, ptr %i.fg, align 4, !tbaa !527, !noalias !13299 ; 2 uses
   %i.fi = icmp slt i32 %.pre, %i.fh
   br i1 %i.fi, label %bb.x, label %bb.y, !llvm.loop !13282
 
 bb.y:                                             ; preds = %bb.x
   %i.fj = icmp eq ptr %.sroa.03.0.i, %i.w
-  br i1 %i.fj, label %.preheader27.i, label %.preheader28.i
+  br i1 %i.fj, label %.preheader27.i.preheader, label %.preheader28.i
 
-.preheader27.i:                                   ; preds = %bb.y, %bb.z
-  %.sroa.012.0.i = phi ptr [ %i.fl, %bb.z ], [ %i.v, %bb.y ] ; 3 uses
-  %i.fk = icmp ult ptr %.sroa.012.0.i, %i.fg
-  br i1 %i.fk, label %bb.z, label %.critedge.i70
+.preheader27.i.preheader:                         ; preds = %bb.y
+  %8 = icmp ult ptr %i.v, %i.fg
+  br i1 %8, label %bb.z, label %.critedge.i70
 
-bb.z:                                             ; preds = %.preheader27.i
-  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i, i64 4 ; 3 uses
+.preheader27.i:                                   ; preds = %bb.z
+  %i.fk = icmp ult ptr %i.fl, %i.fg
+  br i1 %i.fk, label %bb.z, label %.critedge.i70, !llvm.loop !13283
+
+bb.z:                                             ; preds = %.preheader27.i.preheader, %.preheader27.i
+  %.sroa.012.0.i373 = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ]
+  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i373, i64 4 ; 5 uses
   %i.fm = load i32, ptr %i.fl, align 4, !tbaa !527, !noalias !13299
   %i.fn = icmp slt i32 %.pre, %i.fm
-  br i1 %i.fn, label %.critedge.i70, label %.preheader27.i, !llvm.loop !13283
+  br i1 %i.fn, label %..critedge.i70.loopexit_crit_edge, label %.preheader27.i, !llvm.loop !13283
 
 .preheader28.i:                                   ; preds = %bb.y, %.preheader28.i
   %.sroa.012.1.i = phi ptr [ %i.fo, %.preheader28.i ], [ %i.v, %bb.y ]
@@ -2113,8 +2131,11 @@ bb.z:                                             ; preds = %.preheader27.i
   %i.fq = icmp slt i32 %.pre, %i.fp
   br i1 %i.fq, label %.critedge.i70, label %.preheader28.i, !llvm.loop !13284
 
-.critedge.i70:                                    ; preds = %.preheader28.i, %bb.z, %.preheader27.i
-  %.sroa.012.2.i = phi ptr [ %i.fl, %bb.z ], [ %.sroa.012.0.i, %.preheader27.i ], [ %i.fo, %.preheader28.i ] ; 3 uses
+..critedge.i70.loopexit_crit_edge:                ; preds = %bb.z
+  br label %.critedge.i70, !llvm.loop !13283
+
+.critedge.i70:                                    ; preds = %.preheader28.i, %.preheader27.i, %.preheader27.i.preheader, %..critedge.i70.loopexit_crit_edge
+  %.sroa.012.2.i = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ], [ %i.fl, %..critedge.i70.loopexit_crit_edge ], [ %i.fo, %.preheader28.i ] ; 3 uses
   %i.fr = icmp ult ptr %.sroa.012.2.i, %i.fg
   br i1 %i.fr, label %.lr.ph.preheader.i, label %_ZN5boost7movelib14pdqsort_detail14partition_leftINS_9container12vec_iteratorIPNS3_4test24movable_and_copyable_intELb0EEENS3_3dtl23flat_tree_value_compareISt4lessIS6_ES6_NS_11move_detail8identityIS6_EEEEEET_SH_SH_T0_.exit
 
@@ -2517,7 +2538,7 @@ bb.d:                                             ; preds = %.critedge.i, %.lr.p
   %i.s = phi i64 [ %i.nb, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.f, %bb.a ] ; 3 uses
   %i.t = phi i64 [ %.pre-phi, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.d, %bb.a ]
   %i.u = phi i64 [ %i.mz, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.c, %bb.a ]
-  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.b, %bb.a ] ; 49 uses
+  %i.v = phi ptr [ %storemerge, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.b, %bb.a ] ; 51 uses
   %i.w = phi ptr [ %i.my, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %i.a, %bb.a ] ; 17 uses
   %.038244 = phi i1 [ false, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %3, %bb.a ] ; 2 uses
   %.041243 = phi i64 [ %.4, %_ZN5boost7movelib14insertion_sortINS_9container3dtl23flat_tree_value_compareINS2_4test16less_transparentENS5_24movable_and_copyable_intENS_11move_detail8identityIS7_EEEENS2_12vec_iteratorIPS7_Lb0EEEEEvT0_SF_T_.exit ], [ %2, %bb.a ] ; 5 uses
@@ -2861,25 +2882,29 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.x, %bb.w
   %.sroa.03.0.i = phi ptr [ %i.w, %bb.w ], [ %i.fg, %bb.x ] ; 2 uses
-  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 6 uses
+  %i.fg = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -4 ; 7 uses
   %i.fh = load i32, ptr %i.fg, align 4, !tbaa !527, !noalias !15855 ; 2 uses
   %i.fi = icmp slt i32 %.pre, %i.fh
   br i1 %i.fi, label %bb.x, label %bb.y, !llvm.loop !15838
 
 bb.y:                                             ; preds = %bb.x
   %i.fj = icmp eq ptr %.sroa.03.0.i, %i.w
-  br i1 %i.fj, label %.preheader27.i, label %.preheader28.i
+  br i1 %i.fj, label %.preheader27.i.preheader, label %.preheader28.i
 
-.preheader27.i:                                   ; preds = %bb.y, %bb.z
-  %.sroa.012.0.i = phi ptr [ %i.fl, %bb.z ], [ %i.v, %bb.y ] ; 3 uses
-  %i.fk = icmp ult ptr %.sroa.012.0.i, %i.fg
-  br i1 %i.fk, label %bb.z, label %.critedge.i70
+.preheader27.i.preheader:                         ; preds = %bb.y
+  %8 = icmp ult ptr %i.v, %i.fg
+  br i1 %8, label %bb.z, label %.critedge.i70
 
-bb.z:                                             ; preds = %.preheader27.i
-  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i, i64 4 ; 3 uses
+.preheader27.i:                                   ; preds = %bb.z
+  %i.fk = icmp ult ptr %i.fl, %i.fg
+  br i1 %i.fk, label %bb.z, label %.critedge.i70, !llvm.loop !15839
+
+bb.z:                                             ; preds = %.preheader27.i.preheader, %.preheader27.i
+  %.sroa.012.0.i373 = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ]
+  %i.fl = getelementptr inbounds nuw i8, ptr %.sroa.012.0.i373, i64 4 ; 5 uses
   %i.fm = load i32, ptr %i.fl, align 4, !tbaa !527, !noalias !15855
   %i.fn = icmp slt i32 %.pre, %i.fm
-  br i1 %i.fn, label %.critedge.i70, label %.preheader27.i, !llvm.loop !15839
+  br i1 %i.fn, label %..critedge.i70.loopexit_crit_edge, label %.preheader27.i, !llvm.loop !15839
 
 .preheader28.i:                                   ; preds = %bb.y, %.preheader28.i
   %.sroa.012.1.i = phi ptr [ %i.fo, %.preheader28.i ], [ %i.v, %bb.y ]
@@ -2888,8 +2913,11 @@ bb.z:                                             ; preds = %.preheader27.i
   %i.fq = icmp slt i32 %.pre, %i.fp
   br i1 %i.fq, label %.critedge.i70, label %.preheader28.i, !llvm.loop !15840
 
-.critedge.i70:                                    ; preds = %.preheader28.i, %bb.z, %.preheader27.i
-  %.sroa.012.2.i = phi ptr [ %i.fl, %bb.z ], [ %.sroa.012.0.i, %.preheader27.i ], [ %i.fo, %.preheader28.i ] ; 3 uses
+..critedge.i70.loopexit_crit_edge:                ; preds = %bb.z
+  br label %.critedge.i70, !llvm.loop !15839
+
+.critedge.i70:                                    ; preds = %.preheader28.i, %.preheader27.i, %.preheader27.i.preheader, %..critedge.i70.loopexit_crit_edge
+  %.sroa.012.2.i = phi ptr [ %i.fl, %.preheader27.i ], [ %i.v, %.preheader27.i.preheader ], [ %i.fl, %..critedge.i70.loopexit_crit_edge ], [ %i.fo, %.preheader28.i ] ; 3 uses
   %i.fr = icmp ult ptr %.sroa.012.2.i, %i.fg
   br i1 %i.fr, label %.lr.ph.preheader.i, label %_ZN5boost7movelib14pdqsort_detail14partition_leftINS_9container12vec_iteratorIPNS3_4test24movable_and_copyable_intELb0EEENS3_3dtl23flat_tree_value_compareINS5_16less_transparentES6_NS_11move_detail8identityIS6_EEEEEET_SG_SG_T0_.exit
 

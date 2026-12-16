@@ -204,7 +204,7 @@ bb.a:
   br label %_ZNSt3__124__sort3_maybe_branchlessB8ne180100INS_17_ClassicAlgPolicyERPFbP8XMP_NodeS3_EPS3_TnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSA_SA_SA_S9_.exit.outer
 
 _ZNSt3__124__sort3_maybe_branchlessB8ne180100INS_17_ClassicAlgPolicyERPFbP8XMP_NodeS3_EPS3_TnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSA_SA_SA_S9_.exit.outer: ; preds = %bb.cf, %bb.a
-  %.0105.ph = phi ptr [ %i.jz, %bb.cf ], [ %1, %bb.a ] ; 23 uses
+  %.0105.ph = phi ptr [ %i.jz, %bb.cf ], [ %1, %bb.a ] ; 24 uses
   %.0102.ph = phi ptr [ %.0102, %bb.cf ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph269, %bb.cf ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.cv, %bb.cf ], [ %3, %bb.a ]
@@ -607,7 +607,12 @@ bb.bs:                                            ; preds = %bb.br
   %i.hu = load ptr, ptr %2, align 8, !tbaa !46
   %i.hv = load ptr, ptr %i.f, align 8, !tbaa !52
   %i.hw = tail call noundef zeroext i1 %i.hu(ptr noundef %.pre188, ptr noundef %i.hv), !inline_history !222
-  br i1 %i.hw, label %.preheader38.i, label %.preheader39.i
+  br i1 %i.hw, label %.preheader38.i, label %.preheader39.i.preheader
+
+.preheader39.i.preheader:                         ; preds = %bb.bs
+  %5 = getelementptr inbounds nuw i8, ptr %.0102, i64 8 ; 3 uses
+  %6 = icmp ult ptr %5, %.0105.ph
+  br i1 %6, label %bb.bt, label %.critedge.i68
 
 .preheader38.i:                                   ; preds = %bb.bs, %.preheader38.i
   %.033.i = phi ptr [ %i.hx, %.preheader38.i ], [ %.0102, %bb.bs ]
@@ -617,20 +622,23 @@ bb.bs:                                            ; preds = %bb.br
   %i.ia = tail call noundef zeroext i1 %i.hy(ptr noundef %.pre188, ptr noundef %i.hz), !inline_history !222
   br i1 %i.ia, label %.critedge.i68, label %.preheader38.i, !llvm.loop !223
 
-.preheader39.i:                                   ; preds = %bb.bs, %bb.bt
-  %.134.i = phi ptr [ %i.ib, %bb.bt ], [ %.0102, %bb.bs ]
-  %i.ib = getelementptr inbounds nuw i8, ptr %.134.i, i64 8 ; 5 uses
+.preheader39.i:                                   ; preds = %bb.bt
+  %i.ib = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
   %i.ic = icmp ult ptr %i.ib, %.0105.ph
-  br i1 %i.ic, label %bb.bt, label %.critedge.i68
+  br i1 %i.ic, label %bb.bt, label %.critedge.i68, !llvm.loop !224
 
-bb.bt:                                            ; preds = %.preheader39.i
+bb.bt:                                            ; preds = %.preheader39.i.preheader, %.preheader39.i
+  %7 = phi ptr [ %i.ib, %.preheader39.i ], [ %5, %.preheader39.i.preheader ] ; 3 uses
   %i.id = load ptr, ptr %2, align 8, !tbaa !46
-  %i.ie = load ptr, ptr %i.ib, align 8, !tbaa !52
+  %i.ie = load ptr, ptr %7, align 8, !tbaa !52
   %i.if = tail call noundef zeroext i1 %i.id(ptr noundef %.pre188, ptr noundef %i.ie), !inline_history !222
-  br i1 %i.if, label %.critedge.i68, label %.preheader39.i, !llvm.loop !224
+  br i1 %i.if, label %..critedge.i68.loopexit230_crit_edge, label %.preheader39.i, !llvm.loop !224
 
-.critedge.i68:                                    ; preds = %bb.bt, %.preheader39.i, %.preheader38.i
-  %.235.i = phi ptr [ %i.hx, %.preheader38.i ], [ %i.ib, %.preheader39.i ], [ %i.ib, %bb.bt ] ; 4 uses
+..critedge.i68.loopexit230_crit_edge:             ; preds = %bb.bt
+  br label %.critedge.i68, !llvm.loop !224
+
+.critedge.i68:                                    ; preds = %.preheader39.i, %.preheader38.i, %.preheader39.i.preheader, %..critedge.i68.loopexit230_crit_edge
+  %.235.i = phi ptr [ %i.hx, %.preheader38.i ], [ %5, %.preheader39.i.preheader ], [ %7, %..critedge.i68.loopexit230_crit_edge ], [ %i.ib, %.preheader39.i ] ; 4 uses
   %i.ig = icmp ult ptr %.235.i, %.0105.ph
   br i1 %i.ig, label %.preheader37.i, label %.loopexit.i
 

@@ -202,7 +202,7 @@ _ZN2v88internal8compiler23CompilationDependencies14PrepareInstallEv.exit.thread:
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %i.ad = load ptr, ptr %0, align 8               ; 4 uses
   store ptr %i.ad, ptr %2, align 8
-  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
   %i.ag = load i64, ptr %i.af, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ad, i64 16 ; 3 uses
@@ -230,7 +230,7 @@ bb.h:                                             ; preds = %_ZN2v88internal4Zon
   unreachable
 
 _ZN2v88internal8compiler12_GLOBAL__N_119PendingDependenciesC2EPNS0_4ZoneE.exit: ; preds = %_ZN2v88internal4Zone13AllocateArrayINS_4base20TemplateHashMapEntryINS0_6HandleINS0_10HeapObjectEEENS3_5FlagsINS0_13DependentCode15DependencyGroupEjjEEEEA_SC_EEPT_m.exit.i.i.i
-  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
+  %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   store i32 8, ptr %i.ap, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.am, i8 0, i64 128, i1 false)
   %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 20
@@ -292,7 +292,7 @@ _ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7Is
 .critedge:                                        ; preds = %bb.l, %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependenciesC2EPNS0_4ZoneE.exit
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bs = load ptr, ptr %i.br, align 8
-  %i.bt = load ptr, ptr %i.bs, align 8            ; 2 uses
+  %i.bt = load ptr, ptr %i.bs, align 8            ; 3 uses
   %i.bu = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal8v8_flagsE, i64 1963), align 1, !range !95, !noundef !96
   %i.bv = trunc nuw i8 %i.bu to i1
   br i1 %i.bv, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit.thread, label %bb.m, !prof !93
@@ -302,53 +302,77 @@ _ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7Is
   br label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit
 
 bb.m:                                             ; preds = %.critedge
-  %.val12.i = load ptr, ptr %i.ae, align 8        ; 2 uses
-  %.val13.i = load i32, ptr %i.ap, align 8
-  %3 = getelementptr inbounds i8, ptr %.val12.i, i64 -16
-  %4 = zext i32 %.val13.i to i64
-  %5 = getelementptr inbounds nuw [16 x i8], ptr %.val12.i, i64 %4
-  br label %bb.n
+  %.val12.i = load ptr, ptr %i.ae, align 8        ; 3 uses
+  %.val13.i = load i32, ptr %i.ap, align 8        ; 2 uses
+  %3 = zext i32 %.val13.i to i64
+  %.idx = shl nuw nsw i64 %3, 4
+  %4 = getelementptr inbounds nuw i8, ptr %.val12.i, i64 %.idx
+  %.not = icmp eq i32 %.val13.i, 0
+  br i1 %.not, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit, label %.lr.ph54
 
-bb.n:                                             ; preds = %bb.o, %bb.m
-  %.pn.i.i.i = phi ptr [ %3, %bb.m ], [ %.0.i.i.i, %bb.o ] ; 2 uses
-  %.0.i.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i, i64 16 ; 3 uses
-  %i.bw = icmp ult ptr %.0.i.i.i, %5
-  br i1 %i.bw, label %bb.o, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit
+.lr.ph54:                                         ; preds = %bb.m
+  %5 = getelementptr inbounds i8, ptr %.val12.i, i64 -16
+  br label %bb.o
 
-bb.o:                                             ; preds = %bb.n
-  %i.bx = getelementptr inbounds nuw i8, ptr %.pn.i.i.i, i64 28
+bb.n:                                             ; preds = %bb.o
+  %.0.i.i.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i53, i64 16 ; 2 uses
+  %i.bw = icmp ult ptr %.0.i.i.i, %4
+  br i1 %i.bw, label %bb.o, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit, !llvm.loop !0
+
+bb.o:                                             ; preds = %.lr.ph54, %bb.n
+  %.0.i.i.i53 = phi ptr [ %.val12.i, %.lr.ph54 ], [ %.0.i.i.i, %bb.n ] ; 6 uses
+  %.pn.i.i.i52 = phi ptr [ %5, %.lr.ph54 ], [ %.0.i.i.i53, %bb.n ]
+  %i.bx = getelementptr inbounds nuw i8, ptr %.pn.i.i.i52, i64 28
   %i.by = load i32, ptr %i.bx, align 4
   %i.bz = icmp slt i32 %i.by, 0
   br i1 %i.bz, label %.lr.ph.i14, label %bb.n, !llvm.loop !0
 
-.lr.ph.i14:                                       ; preds = %bb.o, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i
-  %.015.i = phi ptr [ %.0.i.i, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i ], [ %.0.i.i.i, %bb.o ] ; 3 uses
-  %.sroa.01.0.copyload.i.a = load ptr, ptr %.015.i, align 8
-  %i.ca = getelementptr inbounds nuw i8, ptr %.015.i, i64 8
+.lr.ph.i14:                                       ; preds = %bb.o
+  %.sroa.01.0.copyload.i.a = load ptr, ptr %.0.i.i.i53, align 8
+  %i.ca = getelementptr inbounds nuw i8, ptr %.0.i.i.i53, i64 8
   %.sroa.0.0.copyload.i.a = load i32, ptr %i.ca, align 8
   call void @_ZN2v88internal13DependentCode17InstallDependencyEPNS0_7IsolateENS0_6HandleINS0_4CodeEEENS4_INS0_10HeapObjectEEENS_4base5FlagsINS1_15DependencyGroupEjjEE(ptr noundef %i.bt, ptr %1, ptr %.sroa.01.0.copyload.i.a, i32 %.sroa.0.0.copyload.i.a) #21
   %.val.i.a = load ptr, ptr %i.ae, align 8
   %.val11.i.a = load i32, ptr %i.ap, align 8
   %i.cb = zext i32 %.val11.i.a to i64
-  %i.cc = getelementptr inbounds nuw [16 x i8], ptr %.val.i.a, i64 %i.cb
-  br label %bb.p
+  %i.cc = getelementptr inbounds nuw [16 x i8], ptr %.val.i.a, i64 %i.cb ; 2 uses
+  %.0.i.i5563 = getelementptr inbounds nuw i8, ptr %.0.i.i.i53, i64 16 ; 2 uses
+  %6 = icmp ult ptr %.0.i.i5563, %i.cc
+  br i1 %6, label %.lr.ph58, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit
 
-bb.p:                                             ; preds = %bb.q, %.lr.ph.i14
-  %.pn.i.i = phi ptr [ %.015.i, %.lr.ph.i14 ], [ %.0.i.i, %bb.q ] ; 2 uses
-  %.0.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 16 ; 3 uses
-  %i.cd = icmp ult ptr %.0.i.i, %i.cc
-  br i1 %i.cd, label %bb.q, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit
+.lr.ph58:                                         ; preds = %.lr.ph.i14, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i
+  %.0.i.i5565 = phi ptr [ %.0.i.i55, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i ], [ %.0.i.i5563, %.lr.ph.i14 ]
+  %7 = phi ptr [ %10, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i ], [ %i.cc, %.lr.ph.i14 ]
+  %.015.i64 = phi ptr [ %.0.i.i57, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i ], [ %.0.i.i.i53, %.lr.ph.i14 ]
+  br label %bb.q
 
-bb.q:                                             ; preds = %bb.p
-  %i.ce = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 28
+bb.p:                                             ; preds = %bb.q
+  %.0.i.i = getelementptr inbounds nuw i8, ptr %.0.i.i57, i64 16 ; 2 uses
+  %i.cd = icmp ult ptr %.0.i.i, %7
+  br i1 %i.cd, label %bb.q, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit, !llvm.loop !0
+
+bb.q:                                             ; preds = %.lr.ph58, %bb.p
+  %.0.i.i57 = phi ptr [ %.0.i.i5565, %.lr.ph58 ], [ %.0.i.i, %bb.p ] ; 6 uses
+  %.pn.i.i56 = phi ptr [ %.015.i64, %.lr.ph58 ], [ %.0.i.i57, %bb.p ]
+  %i.ce = getelementptr inbounds nuw i8, ptr %.pn.i.i56, i64 28
   %i.cf = load i32, ptr %i.ce, align 4
   %i.cg = icmp slt i32 %i.cf, 0
   br i1 %i.cg, label %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i, label %bb.p, !llvm.loop !0
 
 _ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i: ; preds = %bb.q
-  br label %.lr.ph.i14, !llvm.loop !139
+  %.sroa.01.0.copyload.i = load ptr, ptr %.0.i.i57, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %.0.i.i57, i64 8
+  %.sroa.0.0.copyload.i = load i32, ptr %8, align 8
+  call void @_ZN2v88internal13DependentCode17InstallDependencyEPNS0_7IsolateENS0_6HandleINS0_4CodeEEENS4_INS0_10HeapObjectEEENS_4base5FlagsINS1_15DependencyGroupEjjEE(ptr noundef %i.bt, ptr %1, ptr %.sroa.01.0.copyload.i, i32 %.sroa.0.0.copyload.i) #21
+  %.val.i = load ptr, ptr %i.ae, align 8
+  %.val11.i = load i32, ptr %i.ap, align 8
+  %9 = zext i32 %.val11.i to i64
+  %10 = getelementptr inbounds nuw [16 x i8], ptr %.val.i, i64 %9 ; 2 uses
+  %.0.i.i55 = getelementptr inbounds nuw i8, ptr %.0.i.i57, i64 16 ; 2 uses
+  %11 = icmp ult ptr %.0.i.i55, %10
+  br i1 %11, label %.lr.ph58, label %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit, !llvm.loop !139
 
-_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit: ; preds = %bb.n, %bb.p, %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit.thread
+_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit: ; preds = %bb.n, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit.i, %bb.p, %bb.m, %.lr.ph.i14, %_ZN2v88internal8compiler12_GLOBAL__N_119PendingDependencies10InstallAllEPNS0_7IsolateENS0_6HandleINS0_4CodeEEE.exit.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
   %i.ch = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN2v88internal8v8_flagsE, i64 670), align 2, !range !95, !noundef !96
   %i.ci = trunc nuw i8 %i.ch to i1
@@ -751,30 +775,36 @@ _ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_1
   br label %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit
 
 _ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit: ; preds = %bb.c, %_ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE13_M_deallocateEPSD_m.exit.i
-  %.sroa.11.1 = phi ptr [ %i.f, %_ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE13_M_deallocateEPSD_m.exit.i ], [ null, %bb.c ] ; 3 uses
-  %.sroa.20.1 = phi ptr [ %i.g, %_ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE13_M_deallocateEPSD_m.exit.i ], [ null, %bb.c ] ; 2 uses
+  %.sroa.11.1 = phi ptr [ %i.f, %_ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE13_M_deallocateEPSD_m.exit.i ], [ null, %bb.c ] ; 4 uses
+  %.sroa.20.1 = phi ptr [ %i.g, %_ZNSt12_Vector_baseIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE13_M_deallocateEPSD_m.exit.i ], [ null, %bb.c ] ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %.val13 = load ptr, ptr %i.h, align 8           ; 2 uses
+  %.val13 = load ptr, ptr %i.h, align 8           ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %.val14 = load i32, ptr %i.i, align 8
-  %3 = getelementptr inbounds i8, ptr %.val13, i64 -16
-  %4 = zext i32 %.val14 to i64
-  %5 = getelementptr inbounds nuw [16 x i8], ptr %.val13, i64 %4
-  br label %bb.d
+  %.val14 = load i32, ptr %i.i, align 8           ; 2 uses
+  %3 = zext i32 %.val14 to i64
+  %.idx = shl nuw nsw i64 %3, 4
+  %4 = getelementptr inbounds nuw i8, ptr %.val13, i64 %.idx
+  %.not = icmp eq i32 %.val14, 0
+  br i1 %.not, label %._crit_edge51, label %.lr.ph89
 
-bb.d:                                             ; preds = %bb.e, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit
-  %.pn.i.i = phi ptr [ %3, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit ], [ %.0.i.i, %bb.e ] ; 2 uses
-  %.0.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 16 ; 3 uses
-  %i.j = icmp ult ptr %.0.i.i, %5
-  br i1 %i.j, label %bb.e, label %._crit_edge51
+.lr.ph89:                                         ; preds = %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit
+  %5 = getelementptr inbounds i8, ptr %.val13, i64 -16
+  br label %bb.e
 
-bb.e:                                             ; preds = %bb.d
-  %i.k = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 28
+bb.d:                                             ; preds = %bb.e
+  %.0.i.i = getelementptr inbounds nuw i8, ptr %.0.i.i88, i64 16 ; 2 uses
+  %i.j = icmp ult ptr %.0.i.i, %4
+  br i1 %i.j, label %bb.e, label %._crit_edge51, !llvm.loop !0
+
+bb.e:                                             ; preds = %.lr.ph89, %bb.d
+  %.0.i.i88 = phi ptr [ %.val13, %.lr.ph89 ], [ %.0.i.i, %bb.d ] ; 3 uses
+  %.pn.i.i87 = phi ptr [ %5, %.lr.ph89 ], [ %.0.i.i88, %bb.d ]
+  %i.k = getelementptr inbounds nuw i8, ptr %.pn.i.i87, i64 28
   %i.l = load i32, ptr %i.k, align 4
   %i.m = icmp slt i32 %i.l, 0
   br i1 %i.m, label %.lr.ph, label %bb.d, !llvm.loop !0
 
-._crit_edge:                                      ; preds = %bb.y
+._crit_edge:                                      ; preds = %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit, %bb.y
   %i.n = icmp eq ptr %.sroa.022.2, %.sroa.11.2
   br i1 %i.n, label %._crit_edge51, label %bb.f
 
@@ -979,7 +1009,7 @@ bb.s:                                             ; preds = %_ZSt25__unguarded_l
   br i1 %i.bl, label %.lr.ph50.preheader, label %bb.m, !llvm.loop !158
 
 .lr.ph:                                           ; preds = %bb.e, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit
-  %storemerge46 = phi ptr [ %.0.i, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit ], [ %.0.i.i, %bb.e ] ; 3 uses
+  %storemerge46 = phi ptr [ %.0.i92, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit ], [ %.0.i.i88, %bb.e ] ; 4 uses
   %.sroa.022.045 = phi ptr [ %.sroa.022.2, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit ], [ %.sroa.11.1, %bb.e ] ; 5 uses
   %.sroa.20.044 = phi ptr [ %.sroa.20.2, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit ], [ %.sroa.20.1, %bb.e ] ; 3 uses
   %.sroa.11.043 = phi ptr [ %.sroa.11.2, %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit ], [ %.sroa.11.1, %bb.e ] ; 3 uses
@@ -1041,17 +1071,20 @@ _ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapOb
   %.val11 = load ptr, ptr %i.h, align 8
   %.val12 = load i32, ptr %i.i, align 8
   %i.ca = zext i32 %.val12 to i64
-  %i.cb = getelementptr inbounds nuw [16 x i8], ptr %.val11, i64 %i.ca
-  br label %bb.y
+  %i.cb = getelementptr inbounds nuw [16 x i8], ptr %.val11, i64 %i.ca ; 2 uses
+  %.0.i90 = getelementptr inbounds nuw i8, ptr %storemerge46, i64 16 ; 2 uses
+  %6 = icmp ult ptr %.0.i90, %i.cb
+  br i1 %6, label %bb.z, label %._crit_edge
 
-bb.y:                                             ; preds = %bb.z, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit
-  %.pn.i = phi ptr [ %storemerge46, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit ], [ %.0.i, %bb.z ] ; 2 uses
-  %.0.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 16 ; 3 uses
+bb.y:                                             ; preds = %bb.z
+  %.0.i = getelementptr inbounds nuw i8, ptr %.0.i92, i64 16 ; 2 uses
   %i.cc = icmp ult ptr %.0.i, %i.cb
-  br i1 %i.cc, label %bb.z, label %._crit_edge
+  br i1 %i.cc, label %bb.z, label %._crit_edge, !llvm.loop !0
 
-bb.z:                                             ; preds = %bb.y
-  %i.cd = getelementptr inbounds nuw i8, ptr %.pn.i, i64 28
+bb.z:                                             ; preds = %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit, %bb.y
+  %.0.i92 = phi ptr [ %.0.i, %bb.y ], [ %.0.i90, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit ] ; 3 uses
+  %.pn.i91 = phi ptr [ %.0.i92, %bb.y ], [ %storemerge46, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE9push_backERKSD_.exit ]
+  %i.cd = getelementptr inbounds nuw i8, ptr %.pn.i91, i64 28
   %i.ce = load i32, ptr %i.cd, align 4
   %i.cf = icmp slt i32 %i.ce, 0
   br i1 %i.cf, label %_ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit, label %bb.y, !llvm.loop !0
@@ -1059,9 +1092,9 @@ bb.z:                                             ; preds = %bb.y
 _ZNK2v84base19TemplateHashMapImplINS_8internal6HandleINS2_10HeapObjectEEENS0_5FlagsINS2_13DependentCode15DependencyGroupEjjEENS2_8compiler12_GLOBAL__N_119PendingDependencies16HandleValueEqualENS2_20ZoneAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS5_S9_EE.exit: ; preds = %bb.z
   br label %.lr.ph, !llvm.loop !160
 
-._crit_edge51:                                    ; preds = %bb.d, %.lr.ph50, %._crit_edge
-  %.sroa.20.0.lcssa6268 = phi ptr [ %.sroa.20.2, %._crit_edge ], [ %.sroa.20.2, %.lr.ph50 ], [ %.sroa.20.1, %bb.d ]
-  %.sroa.022.0.lcssa6367 = phi ptr [ %.sroa.022.2, %._crit_edge ], [ %.sroa.022.2, %.lr.ph50 ], [ %.sroa.11.1, %bb.d ] ; 3 uses
+._crit_edge51:                                    ; preds = %bb.d, %.lr.ph50, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit, %._crit_edge
+  %.sroa.20.0.lcssa6268 = phi ptr [ %.sroa.20.2, %._crit_edge ], [ %.sroa.20.1, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit ], [ %.sroa.20.2, %.lr.ph50 ], [ %.sroa.20.1, %bb.d ]
+  %.sroa.022.0.lcssa6367 = phi ptr [ %.sroa.022.2, %._crit_edge ], [ %.sroa.11.1, %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EE7reserveEm.exit ], [ %.sroa.022.2, %.lr.ph50 ], [ %.sroa.11.1, %bb.d ] ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   %.not.i.i.i15 = icmp eq ptr %.sroa.022.0.lcssa6367, null
   br i1 %.not.i.i.i15, label %_ZNSt6vectorIPKN2v84base20TemplateHashMapEntryINS0_8internal6HandleINS3_10HeapObjectEEENS1_5FlagsINS3_13DependentCode15DependencyGroupEjjEEEESaISD_EED2Ev.exit, label %bb.aa

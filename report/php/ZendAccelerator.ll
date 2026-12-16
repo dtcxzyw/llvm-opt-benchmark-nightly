@@ -205,13 +205,17 @@ define internal void @preload_sort_classes(ptr nofree noundef captures(address) 
 bb.a:
   %5 = alloca %struct._Bucket, align 8            ; 4 uses
   %.idx = shl nuw nsw i64 %1, 5
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 3 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %.not58 = icmp eq i64 %1, 0
   br i1 %.not58, label %._crit_edge, label %.preheader51
 
 .preheader51:                                     ; preds = %bb.a, %.thread
   %.04156 = phi ptr [ %i.aa, %.thread ], [ %0, %bb.a ] ; 6 uses
+  %.04073 = getelementptr inbounds nuw i8, ptr %.04156, i64 32 ; 2 uses
+  %6 = icmp ult ptr %.04073, %i.a
+  %.175 = getelementptr inbounds nuw i8, ptr %.04156, i64 32 ; 2 uses
+  %7 = icmp ult ptr %.175, %i.a
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %.preheader51
@@ -231,21 +235,22 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.h = load i8, ptr %i.d, align 8, !tbaa !253
   %i.i = icmp eq i8 %i.h, 2
-  br i1 %i.i, label %.preheader49, label %.loopexit50
+  %or.cond = select i1 %i.i, i1 %6, i1 false
+  br i1 %or.cond, label %bb.e, label %.loopexit50
 
-.preheader49:                                     ; preds = %bb.d, %bb.e
-  %.041.pn46 = phi ptr [ %.040, %bb.e ], [ %.04156, %bb.d ]
-  %.040 = getelementptr inbounds nuw i8, ptr %.041.pn46, i64 32 ; 4 uses
+.preheader49:                                     ; preds = %bb.e
+  %.040 = getelementptr inbounds nuw i8, ptr %.04074, i64 32 ; 2 uses
   %i.j = icmp ult ptr %.040, %i.a
-  br i1 %i.j, label %bb.e, label %.loopexit50
+  br i1 %i.j, label %bb.e, label %.loopexit50, !llvm.loop !556
 
-bb.e:                                             ; preds = %.preheader49
-  %i.k = load ptr, ptr %.040, align 8, !tbaa !77
+bb.e:                                             ; preds = %bb.d, %.preheader49
+  %.04074 = phi ptr [ %.040, %.preheader49 ], [ %.04073, %bb.d ] ; 3 uses
+  %i.k = load ptr, ptr %.04074, align 8, !tbaa !77
   %i.l = icmp eq ptr %i.d, %i.k
   br i1 %i.l, label %.backedge, label %.preheader49, !llvm.loop !556
 
 .backedge:                                        ; preds = %bb.e, %bb.h
-  %.040.lcssa66.sink68 = phi ptr [ %.1, %bb.h ], [ %.040, %bb.e ] ; 2 uses
+  %.040.lcssa66.sink68 = phi ptr [ %.176, %bb.h ], [ %.04074, %bb.e ] ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %.04156, i64 32, i1 false)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.04156, ptr noundef nonnull align 8 dereferenceable(32) %.040.lcssa66.sink68, i64 32, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.040.lcssa66.sink68, ptr noundef nonnull align 8 dereferenceable(32) %5, i64 32, i1 false)
@@ -276,16 +281,17 @@ bb.g:                                             ; preds = %.preheader48, %.loo
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !205  ; 2 uses
   %i.v = load i8, ptr %i.u, align 8, !tbaa !253
   %i.w = icmp eq i8 %i.v, 2
-  br i1 %i.w, label %.preheader, label %.loopexit
+  %or.cond78 = select i1 %i.w, i1 %7, i1 false
+  br i1 %or.cond78, label %bb.h, label %.loopexit
 
-.preheader:                                       ; preds = %bb.g, %bb.h
-  %.041.pn = phi ptr [ %.1, %bb.h ], [ %.04156, %bb.g ]
-  %.1 = getelementptr inbounds nuw i8, ptr %.041.pn, i64 32 ; 4 uses
+.preheader:                                       ; preds = %bb.h
+  %.1 = getelementptr inbounds nuw i8, ptr %.176, i64 32 ; 2 uses
   %i.x = icmp ult ptr %.1, %i.a
-  br i1 %i.x, label %bb.h, label %.loopexit
+  br i1 %i.x, label %bb.h, label %.loopexit, !llvm.loop !557
 
-bb.h:                                             ; preds = %.preheader
-  %i.y = load ptr, ptr %.1, align 8, !tbaa !77
+bb.h:                                             ; preds = %bb.g, %.preheader
+  %.176 = phi ptr [ %.1, %.preheader ], [ %.175, %bb.g ] ; 3 uses
+  %i.y = load ptr, ptr %.176, align 8, !tbaa !77
   %i.z = icmp eq ptr %i.u, %i.y
   br i1 %i.z, label %.backedge, label %.preheader, !llvm.loop !557
 

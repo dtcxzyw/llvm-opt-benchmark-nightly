@@ -205,7 +205,7 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !93
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %i.x = load ptr, ptr %i.w, align 8, !tbaa !94
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !94   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #21
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 40
@@ -455,7 +455,7 @@ bb.g:                                             ; preds = %.lr.ph429, %._crit_
 .lr.ph378:                                        ; preds = %.lr.ph390, %bb.ai
   %indvars.iv457 = phi i64 [ %indvars.iv.next458, %bb.ai ], [ 0, %.lr.ph390 ] ; 3 uses
   %.0276375 = phi i8 [ %.2278.ph, %bb.ai ], [ 1, %.lr.ph390 ]
-  %.2311374 = phi ptr [ %i.eg, %bb.ai ], [ %.1310385, %.lr.ph390 ]
+  %.2311374 = phi ptr [ %i.eg, %bb.ai ], [ %.1310385, %.lr.ph390 ] ; 2 uses
   %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv457
   %i.do = load ptr, ptr %i.dn, align 8, !tbaa !82 ; 27 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %i.do, i64 256 ; 3 uses
@@ -471,18 +471,19 @@ bb.g:                                             ; preds = %.lr.ph429, %._crit_
   %i.dw = load i64, ptr %i.cc, align 8, !tbaa !100
   %i.dx = add i64 %i.dw, 1
   store i64 %i.dx, ptr %i.cc, align 8, !tbaa !100
-  br label %bb.h
+  %.not.i560 = icmp ult ptr %.2311374, %i.x
+  br i1 %.not.i560, label %bb.i, label %.sink.split
 
-bb.h:                                             ; preds = %bb.l, %.lr.ph378
-  %.02334.i = phi i64 [ 0, %.lr.ph378 ], [ %i.ef, %bb.l ]
-  %.02433.i = phi i32 [ 0, %.lr.ph378 ], [ %.1.i, %bb.l ]
-  %.02532.i = phi ptr [ %.2311374, %.lr.ph378 ], [ %i.eg, %bb.l ] ; 3 uses
-  %.02631.i = phi i32 [ 1, %.lr.ph378 ], [ %.127.i, %bb.l ] ; 3 uses
-  %.not.i = icmp ult ptr %.02532.i, %i.x
-  br i1 %.not.i, label %bb.i, label %.sink.split
+bb.h:                                             ; preds = %bb.l
+  %.not.i = icmp ult ptr %i.eg, %i.x
+  br i1 %.not.i, label %bb.i, label %.sink.split, !llvm.loop !265
 
-bb.i:                                             ; preds = %bb.h
-  %i.dy = load i16, ptr %.02532.i, align 2, !tbaa !62 ; 3 uses
+bb.i:                                             ; preds = %.lr.ph378, %bb.h
+  %.02631.i564 = phi i32 [ %.127.i, %bb.h ], [ 1, %.lr.ph378 ] ; 3 uses
+  %.02532.i563 = phi ptr [ %i.eg, %bb.h ], [ %.2311374, %.lr.ph378 ] ; 2 uses
+  %.02433.i562 = phi i32 [ %.1.i, %bb.h ], [ 0, %.lr.ph378 ]
+  %.02334.i561 = phi i64 [ %i.ef, %bb.h ], [ 0, %.lr.ph378 ]
+  %i.dy = load i16, ptr %.02532.i563, align 2, !tbaa !62 ; 3 uses
   %i.dz = icmp ugt i16 %i.dy, -257
   br i1 %i.dz, label %bb.j, label %bb.k
 
@@ -494,17 +495,17 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  %i.ed = zext nneg i32 %.02631.i to i64
+  %i.ed = zext nneg i32 %.02631.i564 to i64
   %i.ee = getelementptr inbounds nuw [2 x i8], ptr %i.dp, i64 %i.ed
   store i16 %i.dy, ptr %i.ee, align 2, !tbaa !62
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
   %.pn.i = phi i32 [ %i.ec, %bb.j ], [ 1, %bb.k ]
-  %.1.i = phi i32 [ %.02433.i, %bb.j ], [ %.02631.i, %bb.k ] ; 9 uses
-  %.127.i = add nuw nsw i32 %.pn.i, %.02631.i     ; 2 uses
-  %i.ef = add i64 %.02334.i, 1                    ; 2 uses
-  %i.eg = getelementptr inbounds nuw i8, ptr %.02532.i, i64 2 ; 4 uses
+  %.1.i = phi i32 [ %.02433.i562, %bb.j ], [ %.02631.i564, %bb.k ] ; 9 uses
+  %.127.i = add nuw nsw i32 %.pn.i, %.02631.i564  ; 2 uses
+  %i.ef = add nuw i64 %.02334.i561, 1             ; 2 uses
+  %i.eg = getelementptr inbounds nuw i8, ptr %.02532.i563, i64 2 ; 5 uses
   %i.eh = icmp samesign ult i32 %.127.i, 64
   br i1 %i.eh, label %bb.h, label %bb.m, !llvm.loop !265
 
@@ -907,8 +908,8 @@ half_to_float.exit307:                            ; preds = %bb.bc, %bb.bd, %bb.
   %exitcond507.not = icmp eq i64 %indvars.iv.next504, %wide.trip.count506
   br i1 %exitcond507.not, label %.sink.split, label %.lr.ph441, !llvm.loop !281
 
-.sink.split:                                      ; preds = %bb.h, %.loopexit, %.preheader349
-  %.7.ph = phi i32 [ 0, %.loopexit ], [ 0, %.preheader349 ], [ 23, %bb.h ]
+.sink.split:                                      ; preds = %.lr.ph378, %bb.h, %.loopexit, %.preheader349
+  %.7.ph = phi i32 [ 0, %.loopexit ], [ 0, %.preheader349 ], [ 23, %bb.h ], [ 23, %.lr.ph378 ]
   tail call void %1(ptr noundef nonnull %i.am) #21
   br label %bb.bg
 

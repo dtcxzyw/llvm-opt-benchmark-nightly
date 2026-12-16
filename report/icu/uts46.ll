@@ -202,18 +202,19 @@ bb.f:                                             ; preds = %bb.d
 
 _ZNK6icu_7813UnicodeString9getBufferEv.exit.i:    ; preds = %bb.f, %bb.e, %bb.c
   %.0.i.i = phi ptr [ %i.r, %bb.f ], [ %i.p, %bb.e ], [ null, %bb.c ] ; 2 uses
-  %i.s = zext nneg i32 %i.i to i64
-  %5 = getelementptr inbounds nuw [2 x i8], ptr %.0.i.i, i64 %i.s
-  br label %bb.g
+  %5 = shl nuw i32 %i.i, 1
+  %i.s = zext i32 %5 to i64
+  %6 = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 %i.s
+  br label %bb.h
 
-bb.g:                                             ; preds = %bb.h, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i
-  %.0.i = phi ptr [ %.0.i.i, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i ], [ %6, %bb.h ] ; 3 uses
-  %i.t = icmp ult ptr %.0.i, %5
-  br i1 %i.t, label %bb.h, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit
+bb.g:                                             ; preds = %bb.h
+  %7 = getelementptr inbounds nuw i8, ptr %.0.i18, i64 2 ; 2 uses
+  %i.t = icmp ult ptr %7, %6
+  br i1 %i.t, label %bb.h, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit, !llvm.loop !0
 
-bb.h:                                             ; preds = %bb.g
-  %6 = getelementptr inbounds nuw i8, ptr %.0.i, i64 2
-  %i.u = load i16, ptr %.0.i, align 2, !tbaa !24
+bb.h:                                             ; preds = %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i, %bb.g
+  %.0.i18 = phi ptr [ %.0.i.i, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i ], [ %7, %bb.g ] ; 2 uses
+  %i.u = load i16, ptr %.0.i18, align 2, !tbaa !24
   %i.v = icmp ugt i16 %i.u, 127
   br i1 %i.v, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit.thread, label %bb.g, !llvm.loop !0
 
@@ -616,7 +617,7 @@ bb.dw:                                            ; preds = %bb.dv
   %i.js = sext i16 %i.jr to i32
   %i.jt = getelementptr inbounds nuw i8, ptr %9, i64 12
   %i.ju = load i32, ptr %i.jt, align 4
-  %i.jv = select i1 %i.jq, i32 %i.ju, i32 %i.js   ; 2 uses
+  %i.jv = select i1 %i.jq, i32 %i.ju, i32 %i.js   ; 3 uses
   %i.jw = add nsw i32 %i.jv, %.5133               ; 2 uses
   %i.jx = icmp sgt i32 %i.jw, 253
   br i1 %i.jx, label %bb.dx, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit.thread
@@ -643,21 +644,23 @@ bb.ea:                                            ; preds = %bb.dy
 _ZNK6icu_7813UnicodeString9getBufferEv.exit.i:    ; preds = %bb.ea, %bb.dz, %bb.dx
   %.0.i.i = phi ptr [ %i.kc, %bb.ea ], [ %i.ka, %bb.dz ], [ null, %bb.dx ] ; 2 uses
   %i.kd = sext i32 %i.jv to i64
-  %14 = getelementptr inbounds [2 x i8], ptr %.0.i.i, i64 %i.kd
-  br label %bb.eb
+  %.idx = shl nsw i64 %i.kd, 1
+  %14 = getelementptr inbounds i8, ptr %.0.i.i, i64 %.idx
+  %15 = icmp sgt i32 %i.jv, 0
+  br i1 %15, label %bb.ec, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit
 
-bb.eb:                                            ; preds = %bb.ec, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i
-  %.0.i = phi ptr [ %.0.i.i, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i ], [ %15, %bb.ec ] ; 3 uses
-  %i.ke = icmp ult ptr %.0.i, %14
-  br i1 %i.ke, label %bb.ec, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit
+bb.eb:                                            ; preds = %bb.ec
+  %16 = getelementptr inbounds nuw i8, ptr %.0.i253, i64 2 ; 2 uses
+  %i.ke = icmp ult ptr %16, %14
+  br i1 %i.ke, label %bb.ec, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit, !llvm.loop !0
 
-bb.ec:                                            ; preds = %bb.eb
-  %15 = getelementptr inbounds nuw i8, ptr %.0.i, i64 2
-  %i.kf = load i16, ptr %.0.i, align 2, !tbaa !24
+bb.ec:                                            ; preds = %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i, %bb.eb
+  %.0.i253 = phi ptr [ %16, %bb.eb ], [ %.0.i.i, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i ] ; 2 uses
+  %i.kf = load i16, ptr %.0.i253, align 2, !tbaa !24
   %i.kg = icmp ugt i16 %i.kf, 127
   br i1 %i.kg, label %_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit.thread, label %bb.eb, !llvm.loop !0
 
-_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit: ; preds = %bb.eb
+_ZN6icu_78L13isASCIIStringERKNS_13UnicodeStringE.exit: ; preds = %bb.eb, %_ZNK6icu_7813UnicodeString9getBufferEv.exit.i
   %.not151 = icmp eq i32 %i.jw, 254
   br i1 %.not151, label %bb.ed, label %_ZNK6icu_7813UnicodeStringixEi.exit.thread
 

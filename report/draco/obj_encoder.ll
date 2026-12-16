@@ -204,23 +204,24 @@ bb.aa:                                            ; preds = %bb.b
   %i.kg = getelementptr i8, ptr %i.kb, i64 %i.kf
   %i.kh = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ki = load i64, ptr %i.kh, align 8, !tbaa !158
-  %i.kj = getelementptr i8, ptr %i.kg, i64 %i.ki
+  %i.kj = getelementptr i8, ptr %i.kg, i64 %i.ki  ; 2 uses
   %i.kk = getelementptr inbounds nuw i8, ptr %i.ka, i64 8
-  %i.kl = load ptr, ptr %i.kk, align 8, !tbaa !73
-  br label %bb.ab
+  %i.kl = load ptr, ptr %i.kk, align 8, !tbaa !73 ; 2 uses
+  %4 = icmp ugt ptr %i.kl, %i.kj
+  br i1 %4, label %bb.ac, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.ab:                                            ; preds = %bb.ac, %.lr.ph.i188
-  %indvars.iv.i189 = phi i64 [ 0, %.lr.ph.i188 ], [ %indvars.iv.next.i191, %bb.ac ] ; 2 uses
-  %.01731.i = phi ptr [ %i.kj, %.lr.ph.i188 ], [ %4, %bb.ac ] ; 3 uses
-  %i.km = icmp ugt ptr %i.kl, %.01731.i
-  br i1 %i.km, label %bb.ac, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.ab:                                            ; preds = %bb.ac
+  %5 = getelementptr inbounds nuw i8, ptr %.01731.i534, i64 4 ; 2 uses
+  %i.km = icmp ugt ptr %i.kl, %5
+  br i1 %i.km, label %bb.ac, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !265
 
-bb.ac:                                            ; preds = %bb.ab
-  %i.kn = load float, ptr %.01731.i, align 4, !tbaa !140
-  %i.ko = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i189
+bb.ac:                                            ; preds = %.lr.ph.i188, %bb.ab
+  %.01731.i534 = phi ptr [ %5, %bb.ab ], [ %i.kj, %.lr.ph.i188 ] ; 2 uses
+  %indvars.iv.i189533 = phi i64 [ %indvars.iv.next.i191, %bb.ab ], [ 0, %.lr.ph.i188 ] ; 2 uses
+  %i.kn = load float, ptr %.01731.i534, align 4, !tbaa !140
+  %i.ko = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i189533
   store float %i.kn, ptr %i.ko, align 4, !tbaa !140
-  %4 = getelementptr inbounds nuw i8, ptr %.01731.i, i64 4
-  %indvars.iv.next.i191 = add nuw nsw i64 %indvars.iv.i189, 1 ; 2 uses
+  %indvars.iv.next.i191 = add nuw nsw i64 %indvars.iv.i189533, 1 ; 2 uses
   %i.kp = load i8, ptr %i.jx, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i192 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.kp)
   %i.kq = zext i8 %.sroa.speculated.i192 to i64
@@ -250,24 +251,25 @@ bb.ad:                                            ; preds = %bb.b
   %i.lb = getelementptr i8, ptr %i.kw, i64 %i.la
   %i.lc = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ld = load i64, ptr %i.lc, align 8, !tbaa !158
-  %i.le = getelementptr i8, ptr %i.lb, i64 %i.ld
+  %i.le = getelementptr i8, ptr %i.lb, i64 %i.ld  ; 2 uses
   %i.lf = getelementptr inbounds nuw i8, ptr %i.kv, i64 8
-  %i.lg = load ptr, ptr %i.lf, align 8, !tbaa !73
-  br label %bb.ae
+  %i.lg = load ptr, ptr %i.lf, align 8, !tbaa !73 ; 2 uses
+  %6 = icmp ugt ptr %i.lg, %i.le
+  br i1 %6, label %bb.af, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.ae:                                            ; preds = %bb.af, %.lr.ph.i199
-  %indvars.iv.i200 = phi i64 [ 0, %.lr.ph.i199 ], [ %indvars.iv.next.i203, %bb.af ] ; 2 uses
-  %.01731.i201 = phi ptr [ %i.le, %.lr.ph.i199 ], [ %5, %bb.af ] ; 3 uses
-  %i.lh = icmp ugt ptr %i.lg, %.01731.i201
-  br i1 %i.lh, label %bb.af, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.ae:                                            ; preds = %bb.af
+  %7 = getelementptr inbounds nuw i8, ptr %.01731.i201531, i64 8 ; 2 uses
+  %i.lh = icmp ugt ptr %i.lg, %7
+  br i1 %i.lh, label %bb.af, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !266
 
-bb.af:                                            ; preds = %bb.ae
-  %i.li = load double, ptr %.01731.i201, align 8, !tbaa !166
-  %i.lj = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i200
+bb.af:                                            ; preds = %.lr.ph.i199, %bb.ae
+  %.01731.i201531 = phi ptr [ %7, %bb.ae ], [ %i.le, %.lr.ph.i199 ] ; 2 uses
+  %indvars.iv.i200530 = phi i64 [ %indvars.iv.next.i203, %bb.ae ], [ 0, %.lr.ph.i199 ] ; 2 uses
+  %i.li = load double, ptr %.01731.i201531, align 8, !tbaa !166
+  %i.lj = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i200530
   %i.lk = fptrunc double %i.li to float
   store float %i.lk, ptr %i.lj, align 4, !tbaa !140
-  %5 = getelementptr inbounds nuw i8, ptr %.01731.i201, i64 8
-  %indvars.iv.next.i203 = add nuw nsw i64 %indvars.iv.i200, 1 ; 2 uses
+  %indvars.iv.next.i203 = add nuw nsw i64 %indvars.iv.i200530, 1 ; 2 uses
   %i.ll = load i8, ptr %i.ks, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i204 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.ll)
   %i.lm = zext i8 %.sroa.speculated.i204 to i64
@@ -342,8 +344,8 @@ _ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29Attrib
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i222, i8 0, i64 range(i64 0, 1021) %i.mu, i1 false), !tbaa !140
   br label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit: ; preds = %bb.ah, %bb.ae, %bb.ab, %bb.z, %bb.y, %bb.w, %bb.v, %bb.t, %bb.s, %bb.q, %bb.p, %bb.n, %bb.m, %bb.k, %bb.j, %bb.h, %bb.g, %bb.e, %bb.d, %.lr.ph.i212, %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit.sink.split, %.critedge.i219, %.critedge.i206, %.critedge.i194, %.critedge.i175, %.lr.ph.split.i167, %.lr.ph.split.us.i179, %.critedge.i152, %.lr.ph.split.i144, %.lr.ph.split.us.i156, %.critedge.i129, %.lr.ph.split.i121, %.lr.ph.split.us.i133, %.critedge.i106, %.lr.ph.split.i98, %.lr.ph.split.us.i110, %.critedge.i83, %.lr.ph.split.i75, %.lr.ph.split.us.i87, %.critedge.i60, %.lr.ph.split.i52, %.lr.ph.split.us.i64, %.critedge.i37, %.lr.ph.split.i29, %.lr.ph.split.us.i41, %.critedge.i, %.lr.ph.split.i, %.lr.ph.split.us.i, %bb.b, %bb.a
-  %.0 = phi i1 [ false, %bb.n ], [ false, %bb.a ], [ false, %bb.b ], [ false, %bb.q ], [ false, %bb.t ], [ false, %bb.w ], [ false, %bb.z ], [ false, %bb.ae ], [ false, %bb.e ], [ false, %bb.h ], [ false, %bb.k ], [ false, %bb.m ], [ true, %.critedge.i ], [ false, %bb.p ], [ false, %bb.j ], [ false, %.lr.ph.split.us.i ], [ false, %.lr.ph.split.i ], [ true, %.critedge.i37 ], [ false, %bb.s ], [ false, %bb.y ], [ false, %.lr.ph.split.us.i41 ], [ false, %.lr.ph.split.i29 ], [ true, %.critedge.i60 ], [ false, %bb.v ], [ false, %.lr.ph.split.us.i179 ], [ false, %.lr.ph.split.us.i64 ], [ false, %.lr.ph.split.i52 ], [ true, %.critedge.i83 ], [ true, %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit.sink.split ], [ false, %.lr.ph.split.i167 ], [ false, %.lr.ph.split.us.i87 ], [ false, %.lr.ph.split.i75 ], [ true, %.critedge.i106 ], [ false, %.lr.ph.i212 ], [ true, %.critedge.i194 ], [ false, %.lr.ph.split.us.i110 ], [ false, %.lr.ph.split.i98 ], [ true, %.critedge.i129 ], [ false, %bb.d ], [ true, %.critedge.i219 ], [ false, %.lr.ph.split.us.i133 ], [ false, %.lr.ph.split.i121 ], [ true, %.critedge.i152 ], [ false, %bb.g ], [ true, %.critedge.i206 ], [ false, %.lr.ph.split.us.i156 ], [ false, %.lr.ph.split.i144 ], [ true, %.critedge.i175 ], [ false, %bb.ab ], [ false, %bb.ah ]
+_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit: ; preds = %bb.ah, %bb.ae, %bb.ab, %bb.z, %bb.y, %bb.w, %bb.v, %bb.t, %bb.s, %bb.q, %bb.p, %bb.n, %bb.m, %bb.k, %bb.j, %bb.h, %bb.g, %bb.e, %bb.d, %.lr.ph.i212, %.lr.ph.i199, %.lr.ph.i188, %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit.sink.split, %.critedge.i219, %.critedge.i206, %.critedge.i194, %.critedge.i175, %.lr.ph.split.i167, %.lr.ph.split.us.i179, %.critedge.i152, %.lr.ph.split.i144, %.lr.ph.split.us.i156, %.critedge.i129, %.lr.ph.split.i121, %.lr.ph.split.us.i133, %.critedge.i106, %.lr.ph.split.i98, %.lr.ph.split.us.i110, %.critedge.i83, %.lr.ph.split.i75, %.lr.ph.split.us.i87, %.critedge.i60, %.lr.ph.split.i52, %.lr.ph.split.us.i64, %.critedge.i37, %.lr.ph.split.i29, %.lr.ph.split.us.i41, %.critedge.i, %.lr.ph.split.i, %.lr.ph.split.us.i, %bb.b, %bb.a
+  %.0 = phi i1 [ false, %bb.n ], [ false, %bb.a ], [ false, %bb.b ], [ false, %bb.q ], [ false, %bb.t ], [ false, %bb.w ], [ false, %.lr.ph.i199 ], [ false, %bb.ae ], [ false, %bb.e ], [ false, %bb.h ], [ false, %bb.k ], [ false, %bb.m ], [ true, %.critedge.i ], [ false, %bb.p ], [ false, %bb.j ], [ false, %.lr.ph.split.us.i ], [ false, %.lr.ph.split.i ], [ true, %.critedge.i37 ], [ false, %bb.s ], [ false, %.lr.ph.i188 ], [ false, %.lr.ph.split.us.i41 ], [ false, %.lr.ph.split.i29 ], [ true, %.critedge.i60 ], [ false, %bb.v ], [ false, %.lr.ph.split.us.i179 ], [ false, %.lr.ph.split.us.i64 ], [ false, %.lr.ph.split.i52 ], [ true, %.critedge.i83 ], [ true, %_ZNK5draco17GeometryAttribute17ConvertTypedValueIafEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit.sink.split ], [ false, %.lr.ph.split.i167 ], [ false, %.lr.ph.split.us.i87 ], [ false, %.lr.ph.split.i75 ], [ true, %.critedge.i106 ], [ false, %.lr.ph.i212 ], [ true, %.critedge.i194 ], [ false, %.lr.ph.split.us.i110 ], [ false, %.lr.ph.split.i98 ], [ true, %.critedge.i129 ], [ false, %bb.d ], [ true, %.critedge.i219 ], [ false, %.lr.ph.split.us.i133 ], [ false, %.lr.ph.split.i121 ], [ true, %.critedge.i152 ], [ false, %bb.g ], [ true, %.critedge.i206 ], [ false, %.lr.ph.split.us.i156 ], [ false, %.lr.ph.split.i144 ], [ true, %.critedge.i175 ], [ false, %bb.y ], [ false, %bb.z ], [ false, %bb.ab ], [ false, %bb.ah ]
   ret i1 %.0
 }
 
@@ -746,24 +748,25 @@ bb.g:                                             ; preds = %bb.b
   %i.by = getelementptr i8, ptr %i.bt, i64 %i.bx
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ca = load i64, ptr %i.bz, align 8, !tbaa !158
-  %i.cb = getelementptr i8, ptr %i.by, i64 %i.ca
+  %i.cb = getelementptr i8, ptr %i.by, i64 %i.ca  ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bs, i64 8
-  %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !73
-  br label %bb.h
+  %i.cd = load ptr, ptr %i.cc, align 8, !tbaa !73 ; 2 uses
+  %6 = icmp ugt ptr %i.cd, %i.cb
+  br i1 %6, label %bb.i, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.h:                                             ; preds = %bb.i, %.lr.ph.i40
-  %indvars.iv.i41 = phi i64 [ 0, %.lr.ph.i40 ], [ %indvars.iv.next.i44, %bb.i ] ; 2 uses
-  %.01731.i42 = phi ptr [ %i.cb, %.lr.ph.i40 ], [ %6, %bb.i ] ; 3 uses
-  %i.ce = icmp ugt ptr %i.cd, %.01731.i42
-  br i1 %i.ce, label %bb.i, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.h:                                             ; preds = %bb.i
+  %7 = getelementptr inbounds nuw i8, ptr %.01731.i42221, i64 2 ; 2 uses
+  %i.ce = icmp ugt ptr %i.cd, %7
+  br i1 %i.ce, label %bb.i, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !282
 
-bb.i:                                             ; preds = %bb.h
-  %i.cf = load i16, ptr %.01731.i42, align 2, !tbaa !164
-  %i.cg = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i41
+bb.i:                                             ; preds = %.lr.ph.i40, %bb.h
+  %.01731.i42221 = phi ptr [ %7, %bb.h ], [ %i.cb, %.lr.ph.i40 ] ; 2 uses
+  %indvars.iv.i41220 = phi i64 [ %indvars.iv.next.i44, %bb.h ], [ 0, %.lr.ph.i40 ] ; 2 uses
+  %i.cf = load i16, ptr %.01731.i42221, align 2, !tbaa !164
+  %i.cg = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i41220
   %i.ch = sext i16 %i.cf to i32
   store i32 %i.ch, ptr %i.cg, align 4, !tbaa !76
-  %6 = getelementptr inbounds nuw i8, ptr %.01731.i42, i64 2
-  %indvars.iv.next.i44 = add nuw nsw i64 %indvars.iv.i41, 1 ; 2 uses
+  %indvars.iv.next.i44 = add nuw nsw i64 %indvars.iv.i41220, 1 ; 2 uses
   %i.ci = load i8, ptr %i.bp, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i45 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.ci)
   %i.cj = zext i8 %.sroa.speculated.i45 to i64
@@ -806,24 +809,25 @@ bb.j:                                             ; preds = %bb.b
   %i.dc = getelementptr i8, ptr %i.cx, i64 %i.db
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.de = load i64, ptr %i.dd, align 8, !tbaa !158
-  %i.df = getelementptr i8, ptr %i.dc, i64 %i.de
+  %i.df = getelementptr i8, ptr %i.dc, i64 %i.de  ; 2 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.cw, i64 8
-  %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !73
-  br label %bb.k
+  %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !73 ; 2 uses
+  %8 = icmp ugt ptr %i.dh, %i.df
+  br i1 %8, label %bb.l, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.k:                                             ; preds = %bb.l, %.lr.ph.i53
-  %indvars.iv.i54 = phi i64 [ 0, %.lr.ph.i53 ], [ %indvars.iv.next.i57, %bb.l ] ; 2 uses
-  %.01731.i55 = phi ptr [ %i.df, %.lr.ph.i53 ], [ %7, %bb.l ] ; 3 uses
-  %i.di = icmp ugt ptr %i.dh, %.01731.i55
-  br i1 %i.di, label %bb.l, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.k:                                             ; preds = %bb.l
+  %9 = getelementptr inbounds nuw i8, ptr %.01731.i55218, i64 2 ; 2 uses
+  %i.di = icmp ugt ptr %i.dh, %9
+  br i1 %i.di, label %bb.l, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !283
 
-bb.l:                                             ; preds = %bb.k
-  %i.dj = load i16, ptr %.01731.i55, align 2, !tbaa !164
-  %i.dk = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i54
+bb.l:                                             ; preds = %.lr.ph.i53, %bb.k
+  %.01731.i55218 = phi ptr [ %9, %bb.k ], [ %i.df, %.lr.ph.i53 ] ; 2 uses
+  %indvars.iv.i54217 = phi i64 [ %indvars.iv.next.i57, %bb.k ], [ 0, %.lr.ph.i53 ] ; 2 uses
+  %i.dj = load i16, ptr %.01731.i55218, align 2, !tbaa !164
+  %i.dk = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i54217
   %i.dl = zext i16 %i.dj to i32
   store i32 %i.dl, ptr %i.dk, align 4, !tbaa !76
-  %7 = getelementptr inbounds nuw i8, ptr %.01731.i55, i64 2
-  %indvars.iv.next.i57 = add nuw nsw i64 %indvars.iv.i54, 1 ; 2 uses
+  %indvars.iv.next.i57 = add nuw nsw i64 %indvars.iv.i54217, 1 ; 2 uses
   %i.dm = load i8, ptr %i.ct, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i58 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.dm)
   %i.dn = zext i8 %.sroa.speculated.i58 to i64
@@ -866,23 +870,24 @@ bb.m:                                             ; preds = %bb.b
   %i.eg = getelementptr i8, ptr %i.eb, i64 %i.ef
   %i.eh = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ei = load i64, ptr %i.eh, align 8, !tbaa !158
-  %i.ej = getelementptr i8, ptr %i.eg, i64 %i.ei
+  %i.ej = getelementptr i8, ptr %i.eg, i64 %i.ei  ; 2 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ea, i64 8
-  %i.el = load ptr, ptr %i.ek, align 8, !tbaa !73
-  br label %bb.n
+  %i.el = load ptr, ptr %i.ek, align 8, !tbaa !73 ; 2 uses
+  %10 = icmp ugt ptr %i.el, %i.ej
+  br i1 %10, label %bb.o, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.n:                                             ; preds = %bb.o, %.lr.ph.i66
-  %indvars.iv.i67 = phi i64 [ 0, %.lr.ph.i66 ], [ %indvars.iv.next.i70, %bb.o ] ; 2 uses
-  %.01731.i68 = phi ptr [ %i.ej, %.lr.ph.i66 ], [ %8, %bb.o ] ; 3 uses
-  %i.em = icmp ugt ptr %i.el, %.01731.i68
-  br i1 %i.em, label %bb.o, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.n:                                             ; preds = %bb.o
+  %11 = getelementptr inbounds nuw i8, ptr %.01731.i68215, i64 4 ; 2 uses
+  %i.em = icmp ugt ptr %i.el, %11
+  br i1 %i.em, label %bb.o, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !284
 
-bb.o:                                             ; preds = %bb.n
-  %i.en = load i32, ptr %.01731.i68, align 4, !tbaa !76
-  %i.eo = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i67
+bb.o:                                             ; preds = %.lr.ph.i66, %bb.n
+  %.01731.i68215 = phi ptr [ %11, %bb.n ], [ %i.ej, %.lr.ph.i66 ] ; 2 uses
+  %indvars.iv.i67214 = phi i64 [ %indvars.iv.next.i70, %bb.n ], [ 0, %.lr.ph.i66 ] ; 2 uses
+  %i.en = load i32, ptr %.01731.i68215, align 4, !tbaa !76
+  %i.eo = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i67214
   store i32 %i.en, ptr %i.eo, align 4, !tbaa !76
-  %8 = getelementptr inbounds nuw i8, ptr %.01731.i68, i64 4
-  %indvars.iv.next.i70 = add nuw nsw i64 %indvars.iv.i67, 1 ; 2 uses
+  %indvars.iv.next.i70 = add nuw nsw i64 %indvars.iv.i67214, 1 ; 2 uses
   %i.ep = load i8, ptr %i.dx, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i71 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.ep)
   %i.eq = zext i8 %.sroa.speculated.i71 to i64
@@ -925,27 +930,28 @@ bb.p:                                             ; preds = %bb.b
   %i.fj = getelementptr i8, ptr %i.fe, i64 %i.fi
   %i.fk = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.fl = load i64, ptr %i.fk, align 8, !tbaa !158
-  %i.fm = getelementptr i8, ptr %i.fj, i64 %i.fl
+  %i.fm = getelementptr i8, ptr %i.fj, i64 %i.fl  ; 2 uses
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fd, i64 8
-  %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !73
-  br label %bb.q
+  %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !73 ; 2 uses
+  %12 = icmp ugt ptr %i.fo, %i.fm
+  br i1 %12, label %bb.r, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.q:                                             ; preds = %bb.s, %.lr.ph.i77
-  %indvars.iv.i78 = phi i64 [ 0, %.lr.ph.i77 ], [ %indvars.iv.next.i79, %bb.s ] ; 2 uses
-  %.01733.i = phi ptr [ %i.fm, %.lr.ph.i77 ], [ %9, %bb.s ] ; 3 uses
-  %i.fp = icmp ugt ptr %i.fo, %.01733.i
-  br i1 %i.fp, label %bb.r, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.q:                                             ; preds = %bb.s
+  %13 = getelementptr inbounds nuw i8, ptr %.01733.i211, i64 4 ; 2 uses
+  %i.fp = icmp ugt ptr %i.fo, %13
+  br i1 %i.fp, label %bb.r, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !285
 
-bb.r:                                             ; preds = %bb.q
-  %i.fq = load i32, ptr %.01733.i, align 4, !tbaa !76 ; 2 uses
+bb.r:                                             ; preds = %.lr.ph.i77, %bb.q
+  %.01733.i211 = phi ptr [ %13, %bb.q ], [ %i.fm, %.lr.ph.i77 ] ; 2 uses
+  %indvars.iv.i78210 = phi i64 [ %indvars.iv.next.i79, %bb.q ], [ 0, %.lr.ph.i77 ] ; 2 uses
+  %i.fq = load i32, ptr %.01733.i211, align 4, !tbaa !76 ; 2 uses
   %i.fr = icmp sgt i32 %i.fq, -1
   br i1 %i.fr, label %bb.s, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
 bb.s:                                             ; preds = %bb.r
-  %i.fs = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i78
+  %i.fs = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i78210
   store i32 %i.fq, ptr %i.fs, align 4, !tbaa !76
-  %9 = getelementptr inbounds nuw i8, ptr %.01733.i, i64 4
-  %indvars.iv.next.i79 = add nuw nsw i64 %indvars.iv.i78, 1 ; 2 uses
+  %indvars.iv.next.i79 = add nuw nsw i64 %indvars.iv.i78210, 1 ; 2 uses
   %i.ft = load i8, ptr %i.fa, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i80 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.ft)
   %i.fu = zext i8 %.sroa.speculated.i80 to i64
@@ -988,29 +994,30 @@ bb.t:                                             ; preds = %bb.b
   %i.gn = getelementptr i8, ptr %i.gi, i64 %i.gm
   %i.go = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.gp = load i64, ptr %i.go, align 8, !tbaa !158
-  %i.gq = getelementptr i8, ptr %i.gn, i64 %i.gp
+  %i.gq = getelementptr i8, ptr %i.gn, i64 %i.gp  ; 2 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %i.gh, i64 8
-  %i.gs = load ptr, ptr %i.gr, align 8, !tbaa !73
-  br label %bb.u
+  %i.gs = load ptr, ptr %i.gr, align 8, !tbaa !73 ; 2 uses
+  %14 = icmp ugt ptr %i.gs, %i.gq
+  br i1 %14, label %bb.v, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.u:                                             ; preds = %bb.w, %.lr.ph.i87
-  %indvars.iv.i88 = phi i64 [ 0, %.lr.ph.i87 ], [ %indvars.iv.next.i91, %bb.w ] ; 2 uses
-  %.01733.i89 = phi ptr [ %i.gq, %.lr.ph.i87 ], [ %10, %bb.w ] ; 3 uses
-  %i.gt = icmp ugt ptr %i.gs, %.01733.i89
-  br i1 %i.gt, label %bb.v, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.u:                                             ; preds = %bb.w
+  %15 = getelementptr inbounds nuw i8, ptr %.01733.i89207, i64 8 ; 2 uses
+  %i.gt = icmp ugt ptr %i.gs, %15
+  br i1 %i.gt, label %bb.v, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !286
 
-bb.v:                                             ; preds = %bb.u
-  %i.gu = load i64, ptr %.01733.i89, align 8, !tbaa !152 ; 2 uses
+bb.v:                                             ; preds = %.lr.ph.i87, %bb.u
+  %.01733.i89207 = phi ptr [ %15, %bb.u ], [ %i.gq, %.lr.ph.i87 ] ; 2 uses
+  %indvars.iv.i88206 = phi i64 [ %indvars.iv.next.i91, %bb.u ], [ 0, %.lr.ph.i87 ] ; 2 uses
+  %i.gu = load i64, ptr %.01733.i89207, align 8, !tbaa !152 ; 2 uses
   %i.gv = add i64 %i.gu, 2147483648
   %or.cond.i.i = icmp ult i64 %i.gv, 4294967296
   br i1 %or.cond.i.i, label %bb.w, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
 bb.w:                                             ; preds = %bb.v
-  %i.gw = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i88
+  %i.gw = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i88206
   %i.gx = trunc nsw i64 %i.gu to i32
   store i32 %i.gx, ptr %i.gw, align 4, !tbaa !76
-  %10 = getelementptr inbounds nuw i8, ptr %.01733.i89, i64 8
-  %indvars.iv.next.i91 = add nuw nsw i64 %indvars.iv.i88, 1 ; 2 uses
+  %indvars.iv.next.i91 = add nuw nsw i64 %indvars.iv.i88206, 1 ; 2 uses
   %i.gy = load i8, ptr %i.ge, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i92 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.gy)
   %i.gz = zext i8 %.sroa.speculated.i92 to i64
@@ -1053,28 +1060,29 @@ bb.x:                                             ; preds = %bb.b
   %i.hs = getelementptr i8, ptr %i.hn, i64 %i.hr
   %i.ht = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.hu = load i64, ptr %i.ht, align 8, !tbaa !158
-  %i.hv = getelementptr i8, ptr %i.hs, i64 %i.hu
+  %i.hv = getelementptr i8, ptr %i.hs, i64 %i.hu  ; 2 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %i.hm, i64 8
-  %i.hx = load ptr, ptr %i.hw, align 8, !tbaa !73
-  br label %bb.y
+  %i.hx = load ptr, ptr %i.hw, align 8, !tbaa !73 ; 2 uses
+  %16 = icmp ugt ptr %i.hx, %i.hv
+  br i1 %16, label %bb.z, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-bb.y:                                             ; preds = %bb.aa, %.lr.ph.i100
-  %indvars.iv.i101 = phi i64 [ 0, %.lr.ph.i100 ], [ %indvars.iv.next.i104, %bb.aa ] ; 2 uses
-  %.01733.i102 = phi ptr [ %i.hv, %.lr.ph.i100 ], [ %11, %bb.aa ] ; 3 uses
-  %i.hy = icmp ugt ptr %i.hx, %.01733.i102
-  br i1 %i.hy, label %bb.z, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
+bb.y:                                             ; preds = %bb.aa
+  %17 = getelementptr inbounds nuw i8, ptr %.01733.i102203, i64 8 ; 2 uses
+  %i.hy = icmp ugt ptr %i.hx, %17
+  br i1 %i.hy, label %bb.z, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit, !llvm.loop !287
 
-bb.z:                                             ; preds = %bb.y
-  %i.hz = load i64, ptr %.01733.i102, align 8, !tbaa !152 ; 2 uses
+bb.z:                                             ; preds = %.lr.ph.i100, %bb.y
+  %.01733.i102203 = phi ptr [ %17, %bb.y ], [ %i.hv, %.lr.ph.i100 ] ; 2 uses
+  %indvars.iv.i101202 = phi i64 [ %indvars.iv.next.i104, %bb.y ], [ 0, %.lr.ph.i100 ] ; 2 uses
+  %i.hz = load i64, ptr %.01733.i102203, align 8, !tbaa !152 ; 2 uses
   %i.ia = icmp ult i64 %i.hz, 2147483648
   br i1 %i.ia, label %bb.aa, label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
 bb.aa:                                            ; preds = %bb.z
-  %i.ib = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i101
+  %i.ib = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %indvars.iv.i101202
   %i.ic = trunc nuw nsw i64 %i.hz to i32
   store i32 %i.ic, ptr %i.ib, align 4, !tbaa !76
-  %11 = getelementptr inbounds nuw i8, ptr %.01733.i102, i64 8
-  %indvars.iv.next.i104 = add nuw nsw i64 %indvars.iv.i101, 1 ; 2 uses
+  %indvars.iv.next.i104 = add nuw nsw i64 %indvars.iv.i101202, 1 ; 2 uses
   %i.id = load i8, ptr %i.hj, align 8, !tbaa !27  ; 2 uses
   %.sroa.speculated.i105 = tail call i8 @llvm.umin.i8(i8 %2, i8 %i.id)
   %i.ie = zext i8 %.sroa.speculated.i105 to i64
@@ -1172,8 +1180,8 @@ bb.ae:                                            ; preds = %.lr.ph
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %scevgep.i123, i8 0, i64 range(i64 0, 1021) %i.jx, i1 false), !tbaa !76
   br label %_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit
 
-_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit: ; preds = %bb.ae, %bb.z, %bb.y, %bb.v, %bb.u, %bb.r, %bb.q, %bb.n, %bb.k, %bb.h, %bb.f, %bb.d, %.lr.ph.i113, %.lr.ph.i27, %.lr.ph.i, %.lr.ph36.preheader.i122, %.critedge.i120, %.lr.ph38.preheader.i109, %.critedge.i107, %.lr.ph38.preheader.i96, %.critedge.i94, %.lr.ph38.preheader.i, %.critedge.i82, %.lr.ph36.preheader.i75, %.critedge.i73, %.lr.ph36.preheader.i62, %.critedge.i60, %.lr.ph36.preheader.i49, %.critedge.i47, %.lr.ph36.preheader.i36, %.critedge.i34, %.lr.ph36.preheader.i, %.critedge.i, %bb.b, %bb.a, %bb.ac, %bb.ab
-  %.0 = phi i1 [ false, %bb.n ], [ false, %bb.a ], [ false, %bb.b ], [ false, %.lr.ph.i ], [ false, %.lr.ph.i27 ], [ false, %bb.d ], [ false, %bb.f ], [ false, %bb.h ], [ true, %.lr.ph36.preheader.i122 ], [ true, %.critedge.i120 ], [ %i.ip, %bb.ab ], [ %i.ir, %bb.ac ], [ true, %.critedge.i ], [ true, %.lr.ph36.preheader.i ], [ true, %.critedge.i34 ], [ true, %.lr.ph36.preheader.i36 ], [ true, %.critedge.i47 ], [ true, %.lr.ph36.preheader.i49 ], [ true, %.critedge.i60 ], [ true, %.lr.ph36.preheader.i62 ], [ true, %.critedge.i73 ], [ true, %.lr.ph36.preheader.i75 ], [ true, %.critedge.i82 ], [ true, %.lr.ph38.preheader.i ], [ false, %bb.v ], [ true, %.critedge.i94 ], [ true, %.lr.ph38.preheader.i96 ], [ false, %bb.r ], [ true, %.critedge.i107 ], [ true, %.lr.ph38.preheader.i109 ], [ false, %.lr.ph.i113 ], [ false, %bb.z ], [ false, %bb.k ], [ false, %bb.q ], [ false, %bb.u ], [ false, %bb.y ], [ false, %bb.ae ]
+_ZNK5draco17GeometryAttribute17ConvertTypedValueIaiEEbNS_9IndexTypeIjNS_29AttributeValueIndex_tag_type_EEEhPT0_.exit: ; preds = %bb.ae, %bb.y, %bb.z, %bb.u, %bb.v, %bb.q, %bb.r, %bb.n, %bb.k, %bb.h, %bb.f, %bb.d, %.lr.ph.i113, %.lr.ph.i100, %.lr.ph.i87, %.lr.ph.i77, %.lr.ph.i66, %.lr.ph.i53, %.lr.ph.i40, %.lr.ph.i27, %.lr.ph.i, %.lr.ph36.preheader.i122, %.critedge.i120, %.lr.ph38.preheader.i109, %.critedge.i107, %.lr.ph38.preheader.i96, %.critedge.i94, %.lr.ph38.preheader.i, %.critedge.i82, %.lr.ph36.preheader.i75, %.critedge.i73, %.lr.ph36.preheader.i62, %.critedge.i60, %.lr.ph36.preheader.i49, %.critedge.i47, %.lr.ph36.preheader.i36, %.critedge.i34, %.lr.ph36.preheader.i, %.critedge.i, %bb.b, %bb.a, %bb.ac, %bb.ab
+  %.0 = phi i1 [ false, %.lr.ph.i100 ], [ false, %bb.a ], [ false, %bb.b ], [ false, %.lr.ph.i ], [ false, %.lr.ph.i27 ], [ false, %.lr.ph.i40 ], [ false, %.lr.ph.i53 ], [ false, %.lr.ph.i66 ], [ true, %.lr.ph36.preheader.i122 ], [ true, %.critedge.i120 ], [ %i.ip, %bb.ab ], [ %i.ir, %bb.ac ], [ true, %.critedge.i ], [ true, %.lr.ph36.preheader.i ], [ true, %.critedge.i34 ], [ true, %.lr.ph36.preheader.i36 ], [ true, %.critedge.i47 ], [ true, %.lr.ph36.preheader.i49 ], [ true, %.critedge.i60 ], [ true, %.lr.ph36.preheader.i62 ], [ true, %.critedge.i73 ], [ true, %.lr.ph36.preheader.i75 ], [ true, %.critedge.i82 ], [ true, %.lr.ph38.preheader.i ], [ false, %.lr.ph.i77 ], [ true, %.critedge.i94 ], [ true, %.lr.ph38.preheader.i96 ], [ false, %.lr.ph.i87 ], [ true, %.critedge.i107 ], [ true, %.lr.ph38.preheader.i109 ], [ false, %.lr.ph.i113 ], [ false, %bb.y ], [ false, %bb.d ], [ false, %bb.f ], [ false, %bb.h ], [ false, %bb.u ], [ false, %bb.k ], [ false, %bb.q ], [ false, %bb.n ], [ false, %bb.r ], [ false, %bb.v ], [ false, %bb.z ], [ false, %bb.ae ]
   ret i1 %.0
 }
 

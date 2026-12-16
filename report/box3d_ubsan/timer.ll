@@ -204,6 +204,8 @@ bb.a:
 
 .split.preheader:                                 ; preds = %bb.a
   %i.b = sext i32 %2 to i64                       ; 2 uses
+  %smax = tail call i32 @llvm.smax.i32(i32 %2, i32 7)
+  %3 = and i32 %smax, 2147483640                  ; 2 uses
   %invariant.op = sub nsw i64 %i.b, 8
   br label %.split
 
@@ -216,18 +218,15 @@ bb.b:                                             ; preds = %bb.d
   unreachable, !nosanitize !12
 
 .split:                                           ; preds = %bb.f, %.split.preheader
-  %indvars.iv76 = phi i64 [ 0, %.split.preheader ], [ %indvars.iv.next77.1, %bb.f ] ; 5 uses
+  %indvars.iv76 = phi i64 [ 0, %.split.preheader ], [ %indvars.iv.next77.1, %bb.f ] ; 4 uses
   %indvars.iv = phi i64 [ 8, %.split.preheader ], [ %indvars.iv.next.1, %bb.f ] ; 4 uses
   %.01740 = phi i32 [ %0, %.split.preheader ], [ %i.af, %bb.f ] ; 2 uses
   %.not = icmp sgt i64 %indvars.iv, %i.b
   br i1 %.not, label %.preheader, label %bb.c
 
 .preheader:                                       ; preds = %.split.1, %.split
-  %indvars.iv76.lcssa = phi i64 [ %indvars.iv76, %.split ], [ %indvars.iv.next77, %.split.1 ]
   %.01740.lcssa = phi i32 [ %.01740, %.split ], [ %i.u, %.split.1 ] ; 3 uses
-  %indvars.iv76.lcssa.fr = freeze i64 %indvars.iv76.lcssa ; 6 uses
-  %3 = trunc nuw nsw i64 %indvars.iv76.lcssa.fr to i32
-  %4 = icmp sgt i32 %2, %3
+  %4 = icmp slt i32 %3, %2
   br i1 %4, label %.lr.ph.split.preheader, label %._crit_edge
 
 .preheader.thread:                                ; preds = %.split.us
@@ -235,21 +234,23 @@ bb.b:                                             ; preds = %bb.d
   br i1 %i.c, label %.split56.us, label %._crit_edge
 
 .lr.ph.split.preheader:                           ; preds = %.preheader
-  %wide.trip.count = zext i32 %2 to i64           ; 2 uses
-  %i.d = sub i64 %wide.trip.count, %indvars.iv76.lcssa.fr ; 2 uses
-  %xtraiter = and i64 %i.d, 1
+  %5 = zext nneg i32 %3 to i64                    ; 5 uses
+  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
+  %i.d = sub nsw i64 %wide.trip.count, %5
+  %6 = freeze i64 %i.d                            ; 2 uses
+  %xtraiter = and i64 %6, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.split.prol.loopexit, label %.lr.ph.split.prol
 
 .lr.ph.split.prol:                                ; preds = %.lr.ph.split.preheader
-  %i.e = add i64 %indvars.iv76.lcssa.fr, %i.a, !nosanitize !12 ; 2 uses
+  %i.e = add i64 %5, %i.a, !nosanitize !12        ; 2 uses
   %.not59.prol = icmp ult i64 %i.e, %i.a, !nosanitize !12
   br i1 %.not59.prol, label %.split52.us, label %.lr.ph.split.prol.loopexit.unr-lcssa, !prof !13, !nosanitize !12
 
 .lr.ph.split.prol.loopexit.unr-lcssa:             ; preds = %.lr.ph.split.prol
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv76.lcssa.fr
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 %5
   %i.g = mul i32 %.01740.lcssa, 33
-  %indvars.iv.next82.prol = add nuw nsw i64 %indvars.iv76.lcssa.fr, 1
+  %indvars.iv.next82.prol = or disjoint i64 %5, 1
   %i.h = load i8, ptr %i.f, align 1, !tbaa !22
   %i.i = zext i8 %i.h to i32
   %i.j = add i32 %i.g, %i.i                       ; 2 uses
@@ -257,9 +258,9 @@ bb.b:                                             ; preds = %bb.d
 
 .lr.ph.split.prol.loopexit:                       ; preds = %.lr.ph.split.prol.loopexit.unr-lcssa, %.lr.ph.split.preheader
   %.lcssa117.unr = phi i32 [ poison, %.lr.ph.split.preheader ], [ %i.j, %.lr.ph.split.prol.loopexit.unr-lcssa ]
-  %indvars.iv81.unr = phi i64 [ %indvars.iv76.lcssa.fr, %.lr.ph.split.preheader ], [ %indvars.iv.next82.prol, %.lr.ph.split.prol.loopexit.unr-lcssa ]
+  %indvars.iv81.unr = phi i64 [ %5, %.lr.ph.split.preheader ], [ %indvars.iv.next82.prol, %.lr.ph.split.prol.loopexit.unr-lcssa ]
   %.11849.unr = phi i32 [ %.01740.lcssa, %.lr.ph.split.preheader ], [ %i.j, %.lr.ph.split.prol.loopexit.unr-lcssa ]
-  %i.k = icmp eq i64 %i.d, 1
+  %i.k = icmp eq i64 %6, 1
   br i1 %i.k, label %._crit_edge, label %.lr.ph.split
 
 bb.c:                                             ; preds = %.split
@@ -283,7 +284,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = trunc nuw i64 %i.s to i32
   %i.u = add i32 %i.r, %i.t                       ; 2 uses
   %i.v = icmp eq i64 %indvars.iv, 2147483640
-  %indvars.iv.next77 = or disjoint i64 %indvars.iv76, 8 ; 3 uses
+  %indvars.iv.next77 = or disjoint i64 %indvars.iv76, 8 ; 2 uses
   br i1 %i.v, label %bb.b, label %.split.1, !prof !37, !nosanitize !12
 
 .split.1:                                         ; preds = %bb.d
@@ -366,6 +367,9 @@ declare i32 @pthread_setname_np(i64 noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
 declare i64 @pthread_self() local_unnamed_addr #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #4
 
 attributes #0 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

@@ -206,7 +206,7 @@ bb.c:                                             ; preds = %.lr.ph, %.loopexit
   %.02043 = phi i64 [ %2, %.lr.ph ], [ %i.cj, %.loopexit ] ; 2 uses
   %.not = icmp ult i64 %.02043, %1
   %spec.store.select = select i1 %.not, i64 %.02043, i64 0 ; 4 uses
-  %i.g = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %spec.store.select ; 16 uses
+  %i.g = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %spec.store.select ; 17 uses
   %i.h = load atomic i64, ptr %i.g monotonic, align 8 ; 2 uses
   %i.i = tail call noundef range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.h, i1 false) ; 2 uses
   %i.j = icmp eq i64 %i.i, 0
@@ -214,6 +214,7 @@ bb.c:                                             ; preds = %.lr.ph, %.loopexit
 
 .lr.ph160.i:                                      ; preds = %bb.c
   %i.k = sub i64 %1, %spec.store.select
+  %5 = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   br label %bb.d
 
 tailrecurse.i:                                    ; preds = %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit108.thread.i
@@ -291,7 +292,7 @@ bb.j:                                             ; preds = %_ZL15mi_bitmap_mask
 
 .lr.ph.i:                                         ; preds = %bb.i, %bb.j
   %.070148.i = phi i64 [ %i.aj, %bb.j ], [ %i.p, %bb.i ] ; 3 uses
-  %.072147.i = phi ptr [ %i.al, %bb.j ], [ %i.g, %bb.i ] ; 2 uses
+  %.072147.i = phi ptr [ %i.al, %bb.j ], [ %i.g, %bb.i ] ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %.072147.i, i64 8 ; 2 uses
   %i.am = load atomic i64, ptr %i.al monotonic, align 8
   %i.an = add i64 %.070148.i, 64
@@ -333,7 +334,11 @@ _ZL15mi_bitmap_mask_mm.exit96.i:                  ; preds = %bb.j
   %i.ba = or i64 %.0116151.i, %.0.i95.i
   %i.bb = cmpxchg ptr %i.g, i64 %.0116151.i, i64 %i.ba acq_rel acquire, align 8 ; 2 uses
   %i.bc = extractvalue { i64, i1 } %i.bb, 1
-  br i1 %i.bc, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i, label %_ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i, !llvm.loop !296
+  br i1 %i.bc, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader, label %_ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i, !llvm.loop !296
+
+_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader: ; preds = %.lr.ph152.i
+  %6 = icmp ult ptr %i.g, %.072147.i
+  br i1 %6, label %bb.m, label %bb.n
 
 _ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i: ; preds = %.lr.ph152.i
   %i.bd = extractvalue { i64, i1 } %i.bb, 0       ; 2 uses
@@ -341,19 +346,20 @@ _ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sin
   %.not88.i = icmp eq i64 %i.be, 0
   br i1 %.not88.i, label %.lr.ph152.i, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit100.thread.i, !llvm.loop !296
 
-_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i: ; preds = %.lr.ph152.i, %bb.m
-  %.173.i = phi ptr [ %i.bf, %bb.m ], [ %i.g, %.lr.ph152.i ] ; 2 uses
-  %i.bf = getelementptr inbounds nuw i8, ptr %.173.i, i64 8 ; 7 uses
-  %i.bg = icmp ult ptr %.173.i, %.072147.i
-  br i1 %i.bg, label %bb.m, label %bb.n
+_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i: ; preds = %bb.m
+  %i.bf = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.bg = icmp ult ptr %7, %.072147.i
+  br i1 %i.bg, label %bb.m, label %bb.n, !llvm.loop !297
 
-bb.m:                                             ; preds = %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i
-  %i.bh = cmpxchg ptr %i.bf, i64 0, i64 -1 acq_rel acquire, align 8
+bb.m:                                             ; preds = %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i
+  %7 = phi ptr [ %i.bf, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i ], [ %5, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader ] ; 4 uses
+  %i.bh = cmpxchg ptr %7, i64 0, i64 -1 acq_rel acquire, align 8
   %i.bi = extractvalue { i64, i1 } %i.bh, 1
   br i1 %i.bi, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit100.thread.i, !llvm.loop !297
 
-bb.n:                                             ; preds = %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i
-  %i.bj = load atomic i64, ptr %i.bf monotonic, align 8 ; 2 uses
+bb.n:                                             ; preds = %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader
+  %.lcssa = phi ptr [ %5, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i.preheader ], [ %i.bf, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit.i ] ; 4 uses
+  %i.bj = load atomic i64, ptr %.lcssa monotonic, align 8 ; 2 uses
   %i.bk = and i64 %i.bj, %.0.i.i
   %.not89153.i = icmp eq i64 %i.bk, 0
   br i1 %.not89153.i, label %.lr.ph155.i, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit100.thread.i
@@ -361,7 +367,7 @@ bb.n:                                             ; preds = %_ZSt39atomic_compar
 .lr.ph155.i:                                      ; preds = %bb.n, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i
   %.1117154.i = phi i64 [ %i.bo, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i ], [ %i.bj, %bb.n ] ; 2 uses
   %i.bl = or i64 %.1117154.i, %.0.i.i
-  %i.bm = cmpxchg ptr %i.bf, i64 %.1117154.i, i64 %i.bl acq_rel acquire, align 8 ; 2 uses
+  %i.bm = cmpxchg ptr %.lcssa, i64 %.1117154.i, i64 %i.bl acq_rel acquire, align 8 ; 2 uses
   %i.bn = extractvalue { i64, i1 } %i.bm, 1
   br i1 %i.bn, label %_ZL37mi_bitmap_try_find_claim_field_acrossPSt6atomicImEmmmmPm.exit, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i
 
@@ -372,7 +378,7 @@ _ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_iden
   br i1 %.not89.i, label %.lr.ph155.i, label %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit100.thread.i, !llvm.loop !298
 
 _ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit100.thread.i: ; preds = %_ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i, %bb.m, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i, %bb.n, %_ZL15mi_bitmap_mask_mm.exit96.i
-  %.2.i = phi ptr [ %i.bf, %bb.n ], [ %i.bf, %bb.m ], [ %i.g, %_ZL15mi_bitmap_mask_mm.exit96.i ], [ %i.bf, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i ], [ %i.g, %_ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i ]
+  %.2.i = phi ptr [ %.lcssa, %bb.n ], [ %7, %bb.m ], [ %i.g, %_ZL15mi_bitmap_mask_mm.exit96.i ], [ %.lcssa, %_ZSt39atomic_compare_exchange_strong_explicitImEbPSt6atomicIT_EPNSt15__type_identityIS1_E4typeES6_St12memory_orderS8_.exit104.i ], [ %i.g, %_ZNSt13__atomic_baseImE23compare_exchange_strongERmmSt12memory_orderS2_.exit.sink.split.i.i ]
   %i.bq = getelementptr inbounds i8, ptr %.2.i, i64 -8 ; 3 uses
   %i.br = icmp ugt ptr %i.bq, %i.g
   br i1 %i.br, label %.lr.ph156.i, label %._crit_edge.i

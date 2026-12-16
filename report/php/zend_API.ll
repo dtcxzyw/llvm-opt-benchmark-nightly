@@ -205,7 +205,7 @@ define internal void @zend_sort_modules(ptr nofree noundef captures(address) %0,
 bb.a:
   %5 = alloca %struct._Bucket, align 8            ; 4 uses
   %.idx = shl nuw nsw i64 %1, 5
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %.not42 = icmp eq i64 %1, 0
   br i1 %.not42, label %._crit_edge, label %.preheader33
@@ -216,10 +216,15 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 136
   %i.d = load i32, ptr %i.c, align 8, !tbaa !173
   %.not38 = icmp eq i32 %i.d, 0
-  br i1 %.not38, label %.lr.ph39, label %.thread
+  br i1 %.not38, label %.lr.ph39.preheader, label %.thread
 
-.lr.ph39:                                         ; preds = %.preheader33, %bb.d
-  %i.e = phi ptr [ %i.t, %bb.d ], [ %i.b, %.preheader33 ]
+.lr.ph39.preheader:                               ; preds = %.preheader33
+  %.02652 = getelementptr inbounds nuw i8, ptr %.02741, i64 32 ; 2 uses
+  %6 = icmp ult ptr %.02652, %i.a
+  br label %.lr.ph39
+
+.lr.ph39:                                         ; preds = %.lr.ph39.preheader, %bb.d
+  %i.e = phi ptr [ %i.t, %bb.d ], [ %i.b, %.lr.ph39.preheader ]
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !174  ; 3 uses
   %.not30 = icmp eq ptr %i.g, null
@@ -241,23 +246,23 @@ bb.a:
   ]
 
 .preheader52:                                     ; preds = %.lr.ph, %.lr.ph
-  br label %bb.b
+  br i1 %6, label %bb.c, label %.loopexit
 
-bb.b:                                             ; preds = %.preheader52, %bb.c
-  %.027.pn = phi ptr [ %.026, %bb.c ], [ %.02741, %.preheader52 ]
-  %.026 = getelementptr inbounds nuw i8, ptr %.027.pn, i64 32 ; 5 uses
+bb.b:                                             ; preds = %bb.c
+  %.026 = getelementptr inbounds nuw i8, ptr %.02653, i64 32 ; 2 uses
   %i.l = icmp ult ptr %.026, %i.a
-  br i1 %i.l, label %bb.c, label %.loopexit
+  br i1 %i.l, label %bb.c, label %.loopexit, !llvm.loop !278
 
-bb.c:                                             ; preds = %bb.b
-  %i.m = load ptr, ptr %.026, align 8, !tbaa !58
+bb.c:                                             ; preds = %.preheader52, %bb.b
+  %.02653 = phi ptr [ %.026, %bb.b ], [ %.02652, %.preheader52 ] ; 4 uses
+  %i.m = load ptr, ptr %.02653, align 8, !tbaa !58
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 32
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !178
   %i.p = tail call i32 @strcasecmp(ptr noundef nonnull %i.i, ptr noundef %i.o) #33
   %i.q = icmp eq i32 %i.p, 0
   br i1 %i.q, label %bb.d, label %bb.b, !llvm.loop !278
 
-.loopexit:                                        ; preds = %bb.b, %.lr.ph
+.loopexit:                                        ; preds = %bb.b, %.preheader52, %.lr.ph
   %i.r = getelementptr inbounds nuw i8, ptr %.02537, i64 32 ; 2 uses
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !176  ; 2 uses
   %.not31 = icmp eq ptr %i.s, null
@@ -265,8 +270,8 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %.02741, i64 32, i1 false), !tbaa.struct !281
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.02741, ptr noundef nonnull align 8 dereferenceable(32) %.026, i64 32, i1 false), !tbaa.struct !281
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.026, ptr noundef nonnull align 8 dereferenceable(32) %5, i64 32, i1 false), !tbaa.struct !281
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.02741, ptr noundef nonnull align 8 dereferenceable(32) %.02653, i64 32, i1 false), !tbaa.struct !281
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.02653, ptr noundef nonnull align 8 dereferenceable(32) %5, i64 32, i1 false), !tbaa.struct !281
   %i.t = load ptr, ptr %.02741, align 8, !tbaa !58 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 136
   %i.v = load i32, ptr %i.u, align 8, !tbaa !173

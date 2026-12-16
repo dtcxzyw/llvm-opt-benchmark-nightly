@@ -204,8 +204,8 @@ bb.m:                                             ; preds = %bb.l, %.thread
 
 .lr.ph355:                                        ; preds = %.lr.ph355.preheader, %bb.af
   %indvars.iv391 = phi i64 [ %i.at, %.lr.ph355.preheader ], [ %indvars.iv.next392, %bb.af ] ; 6 uses
-  %.0185349 = phi ptr [ %i.aq, %.lr.ph355.preheader ], [ %.1186, %bb.af ] ; 29 uses
-  %.0188345 = phi ptr [ %i.ao, %.lr.ph355.preheader ], [ %.1189, %bb.af ] ; 27 uses
+  %.0185349 = phi ptr [ %i.aq, %.lr.ph355.preheader ], [ %.1186, %bb.af ] ; 30 uses
+  %.0188345 = phi ptr [ %i.ao, %.lr.ph355.preheader ], [ %.1189, %bb.af ] ; 31 uses
   %i.au = getelementptr inbounds i8, ptr %.0185349, i64 -16 ; 7 uses
   %i.av = icmp ult ptr %.0188345, %i.au
   br i1 %i.av, label %bb.n, label %bb.ag
@@ -523,54 +523,73 @@ bb.ab:                                            ; preds = %._crit_edge
   br i1 %or.cond223, label %.preheader263, label %bb.ac
 
 .preheader263:                                    ; preds = %bb.ab
+  %13 = icmp ult ptr %.0188345, %.0185349         ; 3 uses
   switch i32 %.2201, label %default.unreachable502 [
-    i32 0, label %.preheader263.split.us
-    i32 1, label %.preheader263.split.us326
-    i32 2, label %.preheader263.split.us331
+    i32 0, label %.preheader263.split.us.preheader
+    i32 1, label %.preheader263.split.us326.preheader
+    i32 2, label %.preheader263.split.us331.preheader
   ], !prof !119
 
-.preheader263.split.us:                           ; preds = %.preheader263, %call.0255.us
-  %.0.us = phi ptr [ %i.ej, %call.0255.us ], [ %.0188345, %.preheader263 ] ; 5 uses
-  %i.ei = icmp ult ptr %.0.us, %.0185349
-  br i1 %i.ei, label %call.0255.us, label %.critedge6
+.preheader263.split.us331.preheader:              ; preds = %.preheader263
+  br i1 %13, label %call.2257.us, label %.critedge6
 
-call.0255.us:                                     ; preds = %.preheader263.split.us
-  %i.ej = getelementptr inbounds nuw i8, ptr %.0.us, i64 16 ; 2 uses
-  %i.ek = load i32, ptr %.0.us, align 4, !tbaa !120
+.preheader263.split.us326.preheader:              ; preds = %.preheader263
+  br i1 %13, label %call.1256.us, label %.critedge6
+
+.preheader263.split.us.preheader:                 ; preds = %.preheader263
+  br i1 %13, label %call.0255.us, label %.critedge6
+
+.preheader263.split.us:                           ; preds = %call.0255.us
+  %i.ei = icmp ult ptr %i.ej, %.0185349
+  br i1 %i.ei, label %call.0255.us, label %.critedge6, !llvm.loop !114
+
+call.0255.us:                                     ; preds = %.preheader263.split.us.preheader, %.preheader263.split.us
+  %.0.us569 = phi ptr [ %i.ej, %.preheader263.split.us ], [ %.0188345, %.preheader263.split.us.preheader ] ; 3 uses
+  %i.ej = getelementptr inbounds nuw i8, ptr %.0.us569, i64 16 ; 4 uses
+  %i.ek = load i32, ptr %.0.us569, align 4, !tbaa !120
   %i.el = load i32, ptr %i.ej, align 4, !tbaa !120
   %.not427 = icmp sgt i32 %i.ek, %i.el
-  br i1 %.not427, label %.critedge6, label %.preheader263.split.us, !llvm.loop !114
+  br i1 %.not427, label %call.0255.us..critedge6.loopexit_crit_edge, label %.preheader263.split.us, !llvm.loop !114
 
-.preheader263.split.us326:                        ; preds = %.preheader263, %call.1256.us
-  %.0.us327 = phi ptr [ %13, %call.1256.us ], [ %.0188345, %.preheader263 ] ; 6 uses
-  %i.em = icmp ult ptr %.0.us327, %.0185349
-  br i1 %i.em, label %call.1256.us, label %.critedge6
+.preheader263.split.us326:                        ; preds = %call.1256.us
+  %14 = getelementptr inbounds nuw i8, ptr %.0.us327566, i64 16 ; 3 uses
+  %i.em = icmp ult ptr %14, %.0185349
+  br i1 %i.em, label %call.1256.us, label %.critedge6, !llvm.loop !114
 
-call.1256.us:                                     ; preds = %.preheader263.split.us326
-  %13 = getelementptr inbounds nuw i8, ptr %.0.us327, i64 16
-  %i.en = getelementptr inbounds nuw i8, ptr %.0.us327, i64 4
+call.1256.us:                                     ; preds = %.preheader263.split.us326.preheader, %.preheader263.split.us326
+  %.0.us327566 = phi ptr [ %14, %.preheader263.split.us326 ], [ %.0188345, %.preheader263.split.us326.preheader ] ; 4 uses
+  %i.en = getelementptr inbounds nuw i8, ptr %.0.us327566, i64 4
   %i.eo = load i32, ptr %i.en, align 4, !tbaa !122
-  %i.ep = getelementptr inbounds nuw i8, ptr %.0.us327, i64 20
+  %i.ep = getelementptr inbounds nuw i8, ptr %.0.us327566, i64 20
   %i.eq = load i32, ptr %i.ep, align 4, !tbaa !122
   %.not426 = icmp sgt i32 %i.eo, %i.eq
-  br i1 %.not426, label %.critedge6, label %.preheader263.split.us326, !llvm.loop !114
+  br i1 %.not426, label %call.1256.us..critedge6.loopexit547_crit_edge, label %.preheader263.split.us326, !llvm.loop !114
 
-.preheader263.split.us331:                        ; preds = %.preheader263, %call.2257.us
-  %.0.us332 = phi ptr [ %14, %call.2257.us ], [ %.0188345, %.preheader263 ] ; 6 uses
-  %i.er = icmp ult ptr %.0.us332, %.0185349
-  br i1 %i.er, label %call.2257.us, label %.critedge6
+.preheader263.split.us331:                        ; preds = %call.2257.us
+  %15 = getelementptr inbounds nuw i8, ptr %.0.us332564, i64 16 ; 3 uses
+  %i.er = icmp ult ptr %15, %.0185349
+  br i1 %i.er, label %call.2257.us, label %.critedge6, !llvm.loop !114
 
-call.2257.us:                                     ; preds = %.preheader263.split.us331
-  %14 = getelementptr inbounds nuw i8, ptr %.0.us332, i64 16
-  %i.es = getelementptr inbounds nuw i8, ptr %.0.us332, i64 8
+call.2257.us:                                     ; preds = %.preheader263.split.us331.preheader, %.preheader263.split.us331
+  %.0.us332564 = phi ptr [ %15, %.preheader263.split.us331 ], [ %.0188345, %.preheader263.split.us331.preheader ] ; 4 uses
+  %i.es = getelementptr inbounds nuw i8, ptr %.0.us332564, i64 8
   %i.et = load i32, ptr %i.es, align 4, !tbaa !121
-  %i.eu = getelementptr inbounds nuw i8, ptr %.0.us332, i64 24
+  %i.eu = getelementptr inbounds nuw i8, ptr %.0.us332564, i64 24
   %i.ev = load i32, ptr %i.eu, align 4, !tbaa !121
   %.not425 = icmp sgt i32 %i.et, %i.ev
-  br i1 %.not425, label %.critedge6, label %.preheader263.split.us331, !llvm.loop !114
+  br i1 %.not425, label %call.2257.us..critedge6.loopexit548_crit_edge, label %.preheader263.split.us331, !llvm.loop !114
 
-.critedge6:                                       ; preds = %.preheader263.split.us331, %call.2257.us, %call.1256.us, %.preheader263.split.us326, %.preheader263.split.us, %call.0255.us
-  %.us-phi325 = phi ptr [ %.0.us327, %call.1256.us ], [ %.0.us, %.preheader263.split.us ], [ %.0.us, %call.0255.us ], [ %.0.us327, %.preheader263.split.us326 ], [ %.0.us332, %call.2257.us ], [ %.0.us332, %.preheader263.split.us331 ]
+call.0255.us..critedge6.loopexit_crit_edge:       ; preds = %call.0255.us
+  br label %.critedge6, !llvm.loop !114
+
+call.1256.us..critedge6.loopexit547_crit_edge:    ; preds = %call.1256.us
+  br label %.critedge6, !llvm.loop !114
+
+call.2257.us..critedge6.loopexit548_crit_edge:    ; preds = %call.2257.us
+  br label %.critedge6, !llvm.loop !114
+
+.critedge6:                                       ; preds = %.preheader263.split.us331, %.preheader263.split.us326, %.preheader263.split.us, %.preheader263.split.us331.preheader, %call.2257.us..critedge6.loopexit548_crit_edge, %.preheader263.split.us326.preheader, %call.1256.us..critedge6.loopexit547_crit_edge, %.preheader263.split.us.preheader, %call.0255.us..critedge6.loopexit_crit_edge
+  %.us-phi325 = phi ptr [ %14, %.preheader263.split.us326 ], [ %i.ej, %.preheader263.split.us ], [ %.0.us569, %call.0255.us..critedge6.loopexit_crit_edge ], [ %.0188345, %.preheader263.split.us.preheader ], [ %.0188345, %.preheader263.split.us326.preheader ], [ %.0.us327566, %call.1256.us..critedge6.loopexit547_crit_edge ], [ %.0.us332564, %call.2257.us..critedge6.loopexit548_crit_edge ], [ %.0188345, %.preheader263.split.us331.preheader ], [ %15, %.preheader263.split.us331 ]
   %i.ew = icmp eq ptr %.us-phi325, %.0185349
   br i1 %i.ew, label %.thread.loopexit, label %bb.ac
 

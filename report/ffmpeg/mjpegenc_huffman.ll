@@ -71,8 +71,8 @@ bb.c:                                             ; preds = %.thread.i, %bb.b
 
 .lr.ph270.i:                                      ; preds = %bb.v, %.lr.ph270.preheader.i
   %indvars.iv.i = phi i64 [ %i.q, %.lr.ph270.preheader.i ], [ %indvars.iv.next.i, %bb.v ] ; 6 uses
-  %.0194268.i = phi ptr [ %i.n, %.lr.ph270.preheader.i ], [ %.1195.i, %bb.v ] ; 16 uses
-  %.0197267.i = phi ptr [ %i.l, %.lr.ph270.preheader.i ], [ %.1198.i, %bb.v ] ; 15 uses
+  %.0194268.i = phi ptr [ %i.n, %.lr.ph270.preheader.i ], [ %.1195.i, %bb.v ] ; 17 uses
+  %.0197267.i = phi ptr [ %i.l, %.lr.ph270.preheader.i ], [ %.1198.i, %bb.v ] ; 17 uses
   %i.r = getelementptr inbounds i8, ptr %.0194268.i, i64 -8 ; 5 uses
   %i.s = icmp ult ptr %.0197267.i, %i.r
   br i1 %i.s, label %bb.d, label %bb.w
@@ -232,24 +232,32 @@ bb.q:                                             ; preds = %._crit_edge.i
   %i.bh = icmp eq ptr %i.z, %i.bg
   %i.bi = icmp eq ptr %i.z, %.0188.lcssa.i
   %or.cond.i = or i1 %i.bi, %i.bh
-  br i1 %or.cond.i, label %.preheader252.i, label %bb.s
+  br i1 %or.cond.i, label %.preheader252.i.preheader, label %bb.s
 
-.preheader252.i:                                  ; preds = %bb.q, %bb.r
-  %.0187.i = phi ptr [ %7, %bb.r ], [ %.0197267.i, %bb.q ] ; 5 uses
-  %i.bj = icmp ult ptr %.0187.i, %.0194268.i
-  br i1 %i.bj, label %bb.r, label %.critedge4.i
+.preheader252.i.preheader:                        ; preds = %bb.q
+  %7 = icmp ult ptr %.0197267.i, %.0194268.i
+  br i1 %7, label %bb.r, label %.critedge4.i
 
-bb.r:                                             ; preds = %.preheader252.i
-  %7 = getelementptr inbounds nuw i8, ptr %.0187.i, i64 8
-  %i.bk = getelementptr i8, ptr %.0187.i, i64 4
+.preheader252.i:                                  ; preds = %bb.r
+  %8 = getelementptr inbounds nuw i8, ptr %.0187.i72, i64 8 ; 3 uses
+  %i.bj = icmp ult ptr %8, %.0194268.i
+  br i1 %i.bj, label %bb.r, label %.critedge4.i, !llvm.loop !12
+
+bb.r:                                             ; preds = %.preheader252.i.preheader, %.preheader252.i
+  %.0187.i72 = phi ptr [ %8, %.preheader252.i ], [ %.0197267.i, %.preheader252.i.preheader ] ; 4 uses
+  %i.bk = getelementptr i8, ptr %.0187.i72, i64 4
   %.0187.val.i = load i32, ptr %i.bk, align 4, !tbaa !27
-  %i.bl = getelementptr i8, ptr %.0187.i, i64 12
+  %i.bl = getelementptr i8, ptr %.0187.i72, i64 12
   %.val.i = load i32, ptr %i.bl, align 4, !tbaa !27
   %.not251.i = icmp sgt i32 %.0187.val.i, %.val.i
-  br i1 %.not251.i, label %.critedge4.i, label %.preheader252.i, !llvm.loop !12
+  br i1 %.not251.i, label %..critedge4.i_crit_edge, label %.preheader252.i, !llvm.loop !12
 
-.critedge4.i:                                     ; preds = %bb.r, %.preheader252.i
-  %i.bm = icmp eq ptr %.0187.i, %.0194268.i
+..critedge4.i_crit_edge:                          ; preds = %bb.r
+  br label %.critedge4.i, !llvm.loop !12
+
+.critedge4.i:                                     ; preds = %.preheader252.i, %..critedge4.i_crit_edge, %.preheader252.i.preheader
+  %.0187.i.lcssa = phi ptr [ %.0187.i72, %..critedge4.i_crit_edge ], [ %.0197267.i, %.preheader252.i.preheader ], [ %8, %.preheader252.i ]
+  %i.bm = icmp eq ptr %.0187.i.lcssa, %.0194268.i
   br i1 %i.bm, label %.thread.loopexit.i, label %bb.s
 
 bb.s:                                             ; preds = %.critedge4.i, %bb.q, %._crit_edge.i

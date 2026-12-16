@@ -205,34 +205,39 @@ bb.aq:                                            ; preds = %bb.ap
 .thread:                                          ; preds = %GC_lock.exit137, %GC_clear_stack.exit, %bb.s
   %i.dt = load ptr, ptr %i.f, align 16
   %i.du = getelementptr inbounds nuw [8 x i8], ptr %i.dt, i64 %i.ah ; 3 uses
-  %i.dv = load ptr, ptr %i.du, align 8            ; 3 uses
+  %i.dv = load ptr, ptr %i.du, align 8            ; 4 uses
   %.not118 = icmp eq ptr %i.dv, null
   br i1 %.not118, label %bb.av, label %bb.ar
 
 bb.ar:                                            ; preds = %.thread
   store ptr null, ptr %i.du, align 8
-  br label %bb.as
+  %3 = icmp ugt i64 %0, 4095
+  br i1 %3, label %bb.at, label %bb.au
 
-bb.as:                                            ; preds = %bb.ar, %bb.au
-  %.081178 = phi ptr [ %i.dv, %bb.ar ], [ %4, %bb.au ] ; 2 uses
-  %3 = phi i64 [ 0, %bb.ar ], [ %i.dw, %bb.au ]
-  %i.dw = add nuw nsw i64 %3, %0                  ; 3 uses
+bb.as:                                            ; preds = %bb.au
+  %i.dw = add nuw nsw i64 %5, %0                  ; 3 uses
   %i.dx = icmp ugt i64 %i.dw, 4095
-  %4 = load ptr, ptr %.081178, align 8            ; 3 uses
-  br i1 %i.dx, label %bb.at, label %bb.au
+  br i1 %i.dx, label %bb.at, label %bb.au, !llvm.loop !132
 
-bb.at:                                            ; preds = %bb.as
+bb.at:                                            ; preds = %bb.as, %bb.ar
+  %.081178.lcssa = phi ptr [ %i.dv, %bb.ar ], [ %6, %bb.as ] ; 2 uses
+  %.lcssa = phi i64 [ %0, %bb.ar ], [ %i.dw, %bb.as ]
+  %4 = load ptr, ptr %.081178.lcssa, align 8
   store ptr %4, ptr %i.du, align 8
-  store ptr null, ptr %.081178, align 8
+  store ptr null, ptr %.081178.lcssa, align 8
   br label %.loopexit
 
-bb.au:                                            ; preds = %bb.as
-  %.not122 = icmp eq ptr %4, null
+bb.au:                                            ; preds = %bb.ar, %bb.as
+  %5 = phi i64 [ %i.dw, %bb.as ], [ %0, %bb.ar ]  ; 2 uses
+  %.081178232 = phi ptr [ %6, %bb.as ], [ %i.dv, %bb.ar ]
+  %6 = load ptr, ptr %.081178232, align 8         ; 3 uses
+  %.not122 = icmp eq ptr %6, null
   br i1 %.not122, label %.loopexit, label %bb.as, !llvm.loop !132
 
 .loopexit:                                        ; preds = %bb.au, %bb.at
+  %7 = phi i64 [ %.lcssa, %bb.at ], [ %5, %bb.au ]
   %i.dy = load i64, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 64), align 8
-  %i.dz = add i64 %i.dy, %i.dw
+  %i.dz = add i64 %i.dy, %7
   store i64 %i.dz, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 64), align 8
   br label %bb.bn
 

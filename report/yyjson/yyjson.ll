@@ -205,7 +205,7 @@ bb.sv:                                            ; preds = %bb.st
   %.01042.ph.be = phi i8 [ %i.eqy, %bb.sv ], [ %i.euj, %bb.td ]
   %.0418.i.ph.be = phi ptr [ %i.erh, %bb.sv ], [ %i.etz, %bb.td ]
   %.0400.i.ph.be = phi ptr [ %.6406.i, %bb.sv ], [ %.13413.i, %bb.td ]
-  %.0385.i.ph.be = phi ptr [ %i.erg, %bb.sv ], [ %i.eue, %bb.td ]
+  %.0385.i.ph.be = phi ptr [ %i.erg, %bb.sv ], [ %11, %bb.td ]
   %.0371.i.ph.be = phi ptr [ %.6377.i, %bb.sv ], [ %.13384.i, %bb.td ]
   %.0363.i.ph.be = phi ptr [ %i.eqz, %bb.sv ], [ %i.euf, %bb.td ]
   %.0356.i.ph.be = phi i64 [ %.3359.i, %bb.sv ], [ %.7.i38, %bb.td ]
@@ -356,31 +356,40 @@ bb.tb:                                            ; preds = %.thread1266, %bb.ta
 
 bb.tc:                                            ; preds = %bb.tb, %bb.sz, %write_bool.exit, %bb.su, %write_num.exit.thread, %write_str.exit209
   %.13413.i = phi ptr [ %.2402.i, %write_str.exit209 ], [ %.4404.i, %write_num.exit.thread ], [ %.6406.i, %bb.su ], [ %.8408.i, %write_bool.exit ], [ %.10410.i, %bb.sz ], [ %.12412.i, %bb.tb ] ; 7 uses
-  %.14399.i = phi ptr [ %i.ebz, %write_str.exit209 ], [ %i.ept, %write_num.exit.thread ], [ %i.eqx, %bb.su ], [ %i.esf, %write_bool.exit ], [ %i.esz, %bb.sz ], [ %i.ety, %bb.tb ] ; 2 uses
-  %.13384.i = phi ptr [ %.2373.i, %write_str.exit209 ], [ %.4375.i, %write_num.exit.thread ], [ %.6377.i, %bb.su ], [ %.8379.i, %write_bool.exit ], [ %.10381.i, %bb.sz ], [ %.12383.i, %bb.tb ] ; 4 uses
-  %.13.i37 = phi ptr [ %.2365.i, %write_str.exit209 ], [ %.4367.i, %write_num.exit.thread ], [ %.6369.i, %bb.su ], [ %.8.i56, %write_bool.exit ], [ %.10.i54, %bb.sz ], [ %.12.i51, %bb.tb ] ; 2 uses
+  %.14399.i = phi ptr [ %i.ebz, %write_str.exit209 ], [ %i.ept, %write_num.exit.thread ], [ %i.eqx, %bb.su ], [ %i.esf, %write_bool.exit ], [ %i.esz, %bb.sz ], [ %i.ety, %bb.tb ] ; 5 uses
+  %.13384.i = phi ptr [ %.2373.i, %write_str.exit209 ], [ %.4375.i, %write_num.exit.thread ], [ %.6377.i, %bb.su ], [ %.8379.i, %write_bool.exit ], [ %.10381.i, %bb.sz ], [ %.12383.i, %bb.tb ] ; 5 uses
+  %.13.i37 = phi ptr [ %.2365.i, %write_str.exit209 ], [ %.4367.i, %write_num.exit.thread ], [ %.6369.i, %bb.su ], [ %.8.i56, %write_bool.exit ], [ %.10.i54, %bb.sz ], [ %.12.i51, %bb.tb ] ; 4 uses
   %.7.i38 = phi i64 [ %.1357.i, %write_str.exit209 ], [ %.2358.i, %write_num.exit.thread ], [ %.3359.i, %bb.su ], [ %.4360.i, %write_bool.exit ], [ %.5361.i, %bb.sz ], [ %.6362.i, %bb.tb ] ; 5 uses
   %i.etz = getelementptr inbounds nuw i8, ptr %.0418.i, i64 16 ; 2 uses
   %i.eua = add i64 %.01044, -1                    ; 2 uses
   %i.eub = icmp eq i64 %i.eua, 0
-  br i1 %i.eub, label %.preheader1364.a, label %bb.mw, !prof !45
+  br i1 %i.eub, label %.preheader1364, label %bb.mw, !prof !45
 
-.preheader1364.a:                                 ; preds = %bb.tc, %bb.td
-  %.11043 = phi i8 [ %i.euj, %bb.td ], [ %.01042.ph, %bb.tc ]
-  %.15.i39 = phi ptr [ %i.eue, %bb.td ], [ %.14399.i, %bb.tc ] ; 5 uses
-  %.14.i40 = phi ptr [ %i.euf, %bb.td ], [ %.13.i37, %bb.tc ] ; 5 uses
-  %i.euc = getelementptr inbounds i8, ptr %.15.i39, i64 -1
-  %i.eud = shl nuw nsw i8 %.11043, 5
-  %6 = add nuw nsw i8 %i.eud, 93
-  store i8 %6, ptr %i.euc, align 1, !tbaa !100
-  %i.eue = getelementptr inbounds nuw i8, ptr %.15.i39, i64 1 ; 4 uses
-  store i8 44, ptr %.15.i39, align 1, !tbaa !100
-  %.not445.i = icmp ult ptr %.14.i40, %.13384.i
-  br i1 %.not445.i, label %bb.td, label %bb.te, !prof !62
+.preheader1364:                                   ; preds = %bb.tc
+  %6 = getelementptr inbounds i8, ptr %.14399.i, i64 -1
+  %7 = shl nuw nsw i8 %.01042.ph, 5
+  %8 = or disjoint i8 %7, 93
+  store i8 %8, ptr %6, align 1, !tbaa !100
+  %9 = getelementptr inbounds nuw i8, ptr %.14399.i, i64 1 ; 2 uses
+  store i8 44, ptr %.14399.i, align 1, !tbaa !100
+  %.not445.i5155 = icmp ult ptr %.13.i37, %.13384.i
+  br i1 %.not445.i5155, label %bb.td, label %bb.te, !prof !117
 
-bb.td:                                            ; preds = %.preheader1364.a
-  %i.euf = getelementptr inbounds nuw i8, ptr %.14.i40, i64 8 ; 2 uses
-  %i.eug = load i64, ptr %.14.i40, align 8, !tbaa !488 ; 2 uses
+.preheader1364.a:                                 ; preds = %bb.td
+  %i.euc = getelementptr inbounds i8, ptr %11, i64 -1
+  %i.eud = shl nuw nsw i8 %i.euj, 5
+  %10 = or disjoint i8 %i.eud, 93
+  store i8 %10, ptr %i.euc, align 1, !tbaa !100
+  %i.eue = getelementptr inbounds nuw i8, ptr %11, i64 1 ; 2 uses
+  store i8 44, ptr %11, align 1, !tbaa !100
+  %.not445.i = icmp ult ptr %i.euf, %.13384.i
+  br i1 %.not445.i, label %bb.td, label %bb.te, !prof !118
+
+bb.td:                                            ; preds = %.preheader1364, %.preheader1364.a
+  %11 = phi ptr [ %i.eue, %.preheader1364.a ], [ %9, %.preheader1364 ] ; 5 uses
+  %.14.i405156 = phi ptr [ %i.euf, %.preheader1364.a ], [ %.13.i37, %.preheader1364 ] ; 2 uses
+  %i.euf = getelementptr inbounds nuw i8, ptr %.14.i405156, i64 8 ; 4 uses
+  %i.eug = load i64, ptr %.14.i405156, align 8, !tbaa !488 ; 2 uses
   %i.euh = lshr i64 %i.eug, 1
   %i.eui = trunc i64 %i.eug to i8
   %i.euj = and i8 %i.eui, 1                       ; 2 uses
@@ -388,12 +397,15 @@ bb.td:                                            ; preds = %.preheader1364.a
   %.not446.i = icmp eq i64 %i.euk, 0
   br i1 %.not446.i, label %.preheader1364.a, label %.outer.backedge, !prof !45
 
-bb.te:                                            ; preds = %.preheader1364.a
+bb.te:                                            ; preds = %.preheader1364, %.preheader1364.a
+  %.15.i39.lcssa = phi ptr [ %11, %.preheader1364.a ], [ %.14399.i, %.preheader1364 ] ; 2 uses
+  %.14.i40.lcssa = phi ptr [ %i.euf, %.preheader1364.a ], [ %.13.i37, %.preheader1364 ] ; 2 uses
+  %.lcssa4919 = phi ptr [ %i.eue, %.preheader1364.a ], [ %9, %.preheader1364 ] ; 2 uses
   br i1 %.not1295, label %bb.th, label %bb.tf
 
 bb.tf:                                            ; preds = %bb.te
-  %i.eul = getelementptr inbounds nuw i8, ptr %.15.i39, i64 3
-  %.not447.i = icmp ult ptr %i.eul, %.14.i40
+  %i.eul = getelementptr inbounds nuw i8, ptr %.15.i39.lcssa, i64 3
+  %.not447.i = icmp ult ptr %i.eul, %.14.i40.lcssa
   br i1 %.not447.i, label %bb.tg, label %size_align_up.exit.i41, !prof !62
 
 size_align_up.exit.i41:                           ; preds = %bb.tf
@@ -408,9 +420,9 @@ size_align_up.exit.i41:                           ; preds = %bb.tf
 
 .thread1272:                                      ; preds = %size_align_up.exit.i41
   %i.eus = ptrtoint ptr %.13384.i to i64
-  %i.eut = ptrtoint ptr %.14.i40 to i64           ; 2 uses
+  %i.eut = ptrtoint ptr %.14.i40.lcssa to i64     ; 2 uses
   %i.euu = sub i64 %i.eus, %i.eut                 ; 2 uses
-  %i.euv = ptrtoint ptr %i.eue to i64
+  %i.euv = ptrtoint ptr %.lcssa4919 to i64
   %i.euw = ptrtoint ptr %.13413.i to i64          ; 2 uses
   %i.eux = sub i64 %i.euv, %i.euw
   %i.euy = sub i64 %i.eut, %i.euw
@@ -423,14 +435,14 @@ size_align_up.exit.i41:                           ; preds = %bb.tf
 
 bb.tg:                                            ; preds = %.thread1272, %bb.tf
   %.15415.i = phi ptr [ %i.eur, %.thread1272 ], [ %.13413.i, %bb.tf ]
-  %.17.i45 = phi ptr [ %i.evc, %.thread1272 ], [ %i.eue, %bb.tf ] ; 2 uses
+  %.17.i45 = phi ptr [ %i.evc, %.thread1272 ], [ %.lcssa4919, %bb.tf ] ; 2 uses
   %i.evd = getelementptr inbounds i8, ptr %.17.i45, i64 -1
   store i8 10, ptr %i.evd, align 1, !tbaa !100
   br label %bb.th
 
 bb.th:                                            ; preds = %bb.tg, %bb.te
   %.16416.i = phi ptr [ %.15415.i, %bb.tg ], [ %.13413.i, %bb.te ] ; 2 uses
-  %i.eve = phi ptr [ %.17.i45, %bb.tg ], [ %.15.i39, %bb.te ] ; 2 uses
+  %i.eve = phi ptr [ %.17.i45, %bb.tg ], [ %.15.i39.lcssa, %bb.te ] ; 2 uses
   store i8 0, ptr %i.eve, align 1, !tbaa !100
   br i1 %.not27, label %.cont757, label %.else759
 
@@ -833,9 +845,9 @@ bb.to:                                            ; preds = %bb.tm
   %.0694.ph.be = phi ptr [ %.0423.i, %bb.to ], [ %.0423.i, %bb.tp ], [ %i.euy, %bb.ua ]
   %.0693.ph.be = phi i64 [ %i.erp, %bb.to ], [ %i.erp, %bb.tp ], [ %i.euz, %bb.ua ]
   %.0691.ph.be = phi i8 [ 0, %bb.to ], [ 1, %bb.tp ], [ %i.euw, %bb.ua ]
-  %.pn.i198.pn.be = phi ptr [ %i.ert, %bb.to ], [ %i.erv, %bb.tp ], [ %.1695, %bb.ua ]
+  %.pn.i198.pn.be = phi ptr [ %i.ert, %bb.to ], [ %i.erv, %bb.tp ], [ %.16954819, %bb.ua ]
   %.0405.i.ph.be = phi ptr [ %.6411.i, %bb.to ], [ %.6411.i, %bb.tp ], [ %.13418.i, %bb.ua ]
-  %.0390.i.ph.be = phi ptr [ %i.err, %bb.to ], [ %i.err, %bb.tp ], [ %i.eur, %bb.ua ]
+  %.0390.i.ph.be = phi ptr [ %i.err, %bb.to ], [ %i.err, %bb.tp ], [ %12, %bb.ua ]
   %.0376.i.ph.be = phi ptr [ %.6382.i, %bb.to ], [ %.6382.i, %bb.tp ], [ %.13389.i, %bb.ua ]
   %.0368.i.ph.be = phi ptr [ %i.erj, %bb.to ], [ %i.erj, %bb.tp ], [ %i.eus, %bb.ua ]
   %.0361.i.ph.be = phi i64 [ %.3364.i, %bb.to ], [ %.3364.i, %bb.tp ], [ %.7.i206, %bb.ua ]
@@ -991,46 +1003,58 @@ bb.ty:                                            ; preds = %.thread917, %bb.tw
 
 bb.tz:                                            ; preds = %bb.ty, %bb.tv, %write_bool.exit.i377, %bb.tn, %write_num.exit.i204.thread, %write_str.exit581.i
   %.13418.i = phi ptr [ %.2407.i, %write_str.exit581.i ], [ %.4409.i, %write_num.exit.i204.thread ], [ %.6411.i, %bb.tn ], [ %.8413.i, %write_bool.exit.i377 ], [ %.10415.i, %bb.tv ], [ %.12417.i, %bb.ty ] ; 7 uses
-  %.14404.i = phi ptr [ %i.eck, %write_str.exit581.i ], [ %i.eqe, %write_num.exit.i204.thread ], [ %i.eri, %bb.tn ], [ %i.est, %write_bool.exit.i377 ], [ %i.etn, %bb.tv ], [ %i.eum, %bb.ty ] ; 2 uses
-  %.13389.i = phi ptr [ %.2378.i, %write_str.exit581.i ], [ %.4380.i, %write_num.exit.i204.thread ], [ %.6382.i, %bb.tn ], [ %.8384.i, %write_bool.exit.i377 ], [ %.10386.i, %bb.tv ], [ %.12388.i, %bb.ty ] ; 4 uses
-  %.13.i205 = phi ptr [ %.2370.i, %write_str.exit581.i ], [ %.4372.i, %write_num.exit.i204.thread ], [ %.6374.i, %bb.tn ], [ %.8.i376, %write_bool.exit.i377 ], [ %.10.i374, %bb.tv ], [ %.12.i371, %bb.ty ] ; 2 uses
+  %.14404.i = phi ptr [ %i.eck, %write_str.exit581.i ], [ %i.eqe, %write_num.exit.i204.thread ], [ %i.eri, %bb.tn ], [ %i.est, %write_bool.exit.i377 ], [ %i.etn, %bb.tv ], [ %i.eum, %bb.ty ] ; 5 uses
+  %.13389.i = phi ptr [ %.2378.i, %write_str.exit581.i ], [ %.4380.i, %write_num.exit.i204.thread ], [ %.6382.i, %bb.tn ], [ %.8384.i, %write_bool.exit.i377 ], [ %.10386.i, %bb.tv ], [ %.12388.i, %bb.ty ] ; 5 uses
+  %.13.i205 = phi ptr [ %.2370.i, %write_str.exit581.i ], [ %.4372.i, %write_num.exit.i204.thread ], [ %.6374.i, %bb.tn ], [ %.8.i376, %write_bool.exit.i377 ], [ %.10.i374, %bb.tv ], [ %.12.i371, %bb.ty ] ; 4 uses
   %.7.i206 = phi i64 [ %.1362.i, %write_str.exit581.i ], [ %.2363.i, %write_num.exit.i204.thread ], [ %.3364.i, %bb.tn ], [ %.4365.i, %write_bool.exit.i377 ], [ %.5366.i, %bb.tv ], [ %.6367.i, %bb.ty ] ; 5 uses
   %i.eun = add i64 %.0693, -1                     ; 2 uses
   %i.euo = icmp eq i64 %i.eun, 0
-  br i1 %i.euo, label %.preheader1015.a, label %bb.nm, !prof !45
+  br i1 %i.euo, label %.preheader1015, label %bb.nm, !prof !45
 
-.preheader1015.a:                                 ; preds = %bb.tz, %bb.ua
-  %.1695 = phi ptr [ %i.euy, %bb.ua ], [ %.0694.ph, %bb.tz ]
-  %.1692 = phi i8 [ %i.euw, %bb.ua ], [ %.0691.ph, %bb.tz ]
-  %.15.i207 = phi ptr [ %i.eur, %bb.ua ], [ %.14404.i, %bb.tz ] ; 5 uses
-  %.14.i208 = phi ptr [ %i.eus, %bb.ua ], [ %.13.i205, %bb.tz ] ; 6 uses
-  %i.eup = getelementptr inbounds i8, ptr %.15.i207, i64 -1
-  %i.euq = shl nuw nsw i8 %.1692, 5
-  %7 = add nuw nsw i8 %i.euq, 93
-  store i8 %7, ptr %i.eup, align 1, !tbaa !100
-  %i.eur = getelementptr inbounds nuw i8, ptr %.15.i207, i64 1 ; 4 uses
-  store i8 44, ptr %.15.i207, align 1, !tbaa !100
-  %.not452.i = icmp ult ptr %.14.i208, %.13389.i
-  br i1 %.not452.i, label %bb.ua, label %bb.ub, !prof !62
+.preheader1015:                                   ; preds = %bb.tz
+  %7 = getelementptr inbounds i8, ptr %.14404.i, i64 -1
+  %8 = shl nuw nsw i8 %.0691.ph, 5
+  %9 = or disjoint i8 %8, 93
+  store i8 %9, ptr %7, align 1, !tbaa !100
+  %10 = getelementptr inbounds nuw i8, ptr %.14404.i, i64 1 ; 2 uses
+  store i8 44, ptr %.14404.i, align 1, !tbaa !100
+  %.not452.i4818 = icmp ult ptr %.13.i205, %.13389.i
+  br i1 %.not452.i4818, label %bb.ua, label %bb.ub, !prof !117
 
-bb.ua:                                            ; preds = %.preheader1015.a
-  %i.eus = getelementptr inbounds nuw i8, ptr %.14.i208, i64 16 ; 2 uses
-  %i.eut = load i64, ptr %.14.i208, align 8, !tbaa !526 ; 2 uses
+.preheader1015.a:                                 ; preds = %bb.ua
+  %i.eup = getelementptr inbounds i8, ptr %12, i64 -1
+  %i.euq = shl nuw nsw i8 %i.euw, 5
+  %11 = or disjoint i8 %i.euq, 93
+  store i8 %11, ptr %i.eup, align 1, !tbaa !100
+  %i.eur = getelementptr inbounds nuw i8, ptr %12, i64 1 ; 2 uses
+  store i8 44, ptr %12, align 1, !tbaa !100
+  %.not452.i = icmp ult ptr %i.eus, %.13389.i
+  br i1 %.not452.i, label %bb.ua, label %bb.ub, !prof !118
+
+bb.ua:                                            ; preds = %.preheader1015, %.preheader1015.a
+  %12 = phi ptr [ %i.eur, %.preheader1015.a ], [ %10, %.preheader1015 ] ; 5 uses
+  %.14.i2084820 = phi ptr [ %i.eus, %.preheader1015.a ], [ %.13.i205, %.preheader1015 ] ; 3 uses
+  %.16954819 = phi ptr [ %i.euy, %.preheader1015.a ], [ %.0694.ph, %.preheader1015 ]
+  %i.eus = getelementptr inbounds nuw i8, ptr %.14.i2084820, i64 16 ; 4 uses
+  %i.eut = load i64, ptr %.14.i2084820, align 8, !tbaa !526 ; 2 uses
   %i.euu = lshr i64 %i.eut, 1
   %i.euv = trunc i64 %i.eut to i8
   %i.euw = and i8 %i.euv, 1                       ; 2 uses
-  %i.eux = getelementptr inbounds nuw i8, ptr %.14.i208, i64 8
+  %i.eux = getelementptr inbounds nuw i8, ptr %.14.i2084820, i64 8
   %i.euy = load ptr, ptr %i.eux, align 8, !tbaa !527 ; 2 uses
   %i.euz = add nsw i64 %i.euu, -1                 ; 2 uses
   %.not453.i = icmp eq i64 %i.euz, 0
   br i1 %.not453.i, label %.preheader1015.a, label %.outer.backedge, !prof !45
 
-bb.ub:                                            ; preds = %.preheader1015.a
+bb.ub:                                            ; preds = %.preheader1015, %.preheader1015.a
+  %.15.i207.lcssa = phi ptr [ %12, %.preheader1015.a ], [ %.14404.i, %.preheader1015 ] ; 2 uses
+  %.14.i208.lcssa = phi ptr [ %i.eus, %.preheader1015.a ], [ %.13.i205, %.preheader1015 ] ; 2 uses
+  %.lcssa4579 = phi ptr [ %i.eur, %.preheader1015.a ], [ %10, %.preheader1015 ] ; 2 uses
   br i1 %.not946, label %bb.uf, label %bb.uc
 
 bb.uc:                                            ; preds = %bb.ub
-  %i.eva = getelementptr inbounds nuw i8, ptr %.15.i207, i64 3
-  %.not454.i = icmp ult ptr %i.eva, %.14.i208
+  %i.eva = getelementptr inbounds nuw i8, ptr %.15.i207.lcssa, i64 3
+  %.not454.i = icmp ult ptr %i.eva, %.14.i208.lcssa
   br i1 %.not454.i, label %bb.ue, label %bb.ud, !prof !62
 
 bb.ud:                                            ; preds = %bb.uc
@@ -1045,9 +1069,9 @@ bb.ud:                                            ; preds = %bb.uc
 
 .thread923:                                       ; preds = %bb.ud
   %i.evh = ptrtoint ptr %.13389.i to i64
-  %i.evi = ptrtoint ptr %.14.i208 to i64          ; 2 uses
+  %i.evi = ptrtoint ptr %.14.i208.lcssa to i64    ; 2 uses
   %i.evj = sub i64 %i.evh, %i.evi                 ; 2 uses
-  %i.evk = ptrtoint ptr %i.eur to i64
+  %i.evk = ptrtoint ptr %.lcssa4579 to i64
   %i.evl = ptrtoint ptr %.13418.i to i64          ; 2 uses
   %i.evm = sub i64 %i.evk, %i.evl
   %i.evn = sub i64 %i.evi, %i.evl
@@ -1060,14 +1084,14 @@ bb.ud:                                            ; preds = %bb.uc
 
 bb.ue:                                            ; preds = %.thread923, %bb.uc
   %.15420.i = phi ptr [ %i.evg, %.thread923 ], [ %.13418.i, %bb.uc ]
-  %.17.i212 = phi ptr [ %i.evr, %.thread923 ], [ %i.eur, %bb.uc ] ; 2 uses
+  %.17.i212 = phi ptr [ %i.evr, %.thread923 ], [ %.lcssa4579, %bb.uc ] ; 2 uses
   %i.evs = getelementptr inbounds i8, ptr %.17.i212, i64 -1
   store i8 10, ptr %i.evs, align 1, !tbaa !100
   br label %bb.uf
 
 bb.uf:                                            ; preds = %bb.ue, %bb.ub
   %.16421.i = phi ptr [ %.15420.i, %bb.ue ], [ %.13418.i, %bb.ub ] ; 2 uses
-  %i.evt = phi ptr [ %.17.i212, %bb.ue ], [ %.15.i207, %bb.ub ] ; 2 uses
+  %i.evt = phi ptr [ %.17.i212, %bb.ue ], [ %.15.i207.lcssa, %bb.ub ] ; 2 uses
   store i8 0, ptr %i.evt, align 1, !tbaa !100
   br i1 %.not29, label %.cont387, label %.else389
 

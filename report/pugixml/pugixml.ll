@@ -205,9 +205,9 @@ define void @_ZN4pugi14xpath_node_set4sortEb(ptr nofree noundef nonnull align 8 
 bb.a:
   %2 = alloca %"class.pugi::xpath_node", align 8  ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !195  ; 5 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !195  ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !196  ; 4 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !196  ; 5 uses
   %i.e = load i32, ptr %0, align 8, !tbaa !197    ; 2 uses
   %i.f = select i1 %1, i32 2, i32 1               ; 2 uses
   %i.g = icmp eq i32 %i.e, 0
@@ -223,20 +223,23 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   %i.m = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.l) ; 2 uses
-  br label %bb.d
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
+  %.not.i.i3 = icmp ult ptr %3, %i.d
+  br i1 %.not.i.i3, label %bb.e, label %bb.f
 
-bb.d:                                             ; preds = %bb.e, %bb.c
-  %.013.i.i = phi ptr [ %i.l, %bb.c ], [ %i.n, %bb.e ] ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 16 ; 3 uses
+bb.d:                                             ; preds = %bb.e
+  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   %.not.i.i = icmp ult ptr %i.n, %i.d
-  br i1 %.not.i.i, label %bb.e, label %bb.f
+  br i1 %.not.i.i, label %bb.e, label %bb.f, !llvm.loop !30
 
-bb.e:                                             ; preds = %bb.d
-  %i.o = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %.013.i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.n)
+bb.e:                                             ; preds = %bb.c, %bb.d
+  %4 = phi ptr [ %i.n, %bb.d ], [ %3, %bb.c ]     ; 3 uses
+  %.013.i.i4 = phi ptr [ %4, %bb.d ], [ %i.l, %bb.c ]
+  %i.o = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %.013.i.i4, ptr noundef nonnull align 8 dereferenceable(16) %4)
   %i.p = xor i1 %i.m, %i.o
   br i1 %i.p, label %_ZN4pugi4impl12_GLOBAL__N_115xpath_get_orderEPKNS_10xpath_nodeES4_.exit.i, label %bb.d, !llvm.loop !30
 
-bb.f:                                             ; preds = %bb.d
+bb.f:                                             ; preds = %bb.d, %bb.c
   %i.q = select i1 %i.m, i32 1, i32 2
   br label %_ZN4pugi4impl12_GLOBAL__N_115xpath_get_orderEPKNS_10xpath_nodeES4_.exit.thread.i
 
@@ -639,9 +642,9 @@ bb.k:                                             ; preds = %bb.a
 
 bb.l:                                             ; preds = %bb.k
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !275 ; 5 uses
+  %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !275 ; 6 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !276 ; 4 uses
+  %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !276 ; 5 uses
   %i.ak = icmp eq i32 %.val72.pre.fr, 0
   %i.al = ptrtoint ptr %i.aj to i64
   %i.am = ptrtoint ptr %i.ah to i64
@@ -655,20 +658,23 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ah, i64 16 ; 2 uses
   %i.aq = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, ptr noundef nonnull align 8 dereferenceable(16) %i.ap) ; 2 uses
-  br label %bb.o
+  %23 = getelementptr inbounds nuw i8, ptr %i.ah, i64 32 ; 2 uses
+  %.not.i.i.i119 = icmp ult ptr %23, %i.aj
+  br i1 %.not.i.i.i119, label %bb.p, label %bb.q
 
-bb.o:                                             ; preds = %bb.p, %bb.n
-  %.013.i.i.i = phi ptr [ %i.ap, %bb.n ], [ %i.ar, %bb.p ] ; 2 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %.013.i.i.i, i64 16 ; 3 uses
+bb.o:                                             ; preds = %bb.p
+  %i.ar = getelementptr inbounds nuw i8, ptr %24, i64 16 ; 2 uses
   %.not.i.i.i = icmp ult ptr %i.ar, %i.aj
-  br i1 %.not.i.i.i, label %bb.p, label %bb.q
+  br i1 %.not.i.i.i, label %bb.p, label %bb.q, !llvm.loop !30
 
-bb.p:                                             ; preds = %bb.o
-  %i.as = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %.013.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.ar)
+bb.p:                                             ; preds = %bb.n, %bb.o
+  %24 = phi ptr [ %i.ar, %bb.o ], [ %23, %bb.n ]  ; 3 uses
+  %.013.i.i.i120 = phi ptr [ %24, %bb.o ], [ %i.ap, %bb.n ]
+  %i.as = tail call fastcc noundef zeroext i1 @_ZNK4pugi4impl12_GLOBAL__N_125document_order_comparatorclERKNS_10xpath_nodeES5_(ptr noundef nonnull align 8 dereferenceable(16) %.013.i.i.i120, ptr noundef nonnull align 8 dereferenceable(16) %24)
   %i.at = xor i1 %i.aq, %i.as
   br i1 %i.at, label %_ZN4pugi4impl12_GLOBAL__N_115xpath_get_orderEPKNS_10xpath_nodeES4_.exit.thread.i.thread.i, label %bb.o, !llvm.loop !30
 
-bb.q:                                             ; preds = %bb.o
+bb.q:                                             ; preds = %bb.o, %bb.n
   %i.au = select i1 %i.aq, i32 1, i32 2
   br label %_ZN4pugi4impl12_GLOBAL__N_115xpath_get_orderEPKNS_10xpath_nodeES4_.exit.thread.i.i
 

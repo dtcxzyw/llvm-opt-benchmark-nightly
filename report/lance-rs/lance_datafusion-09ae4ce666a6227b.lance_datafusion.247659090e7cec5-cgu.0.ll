@@ -205,7 +205,7 @@ _RNvMsF_NtCs40k4W9msRzi_5alloc3vecINtB5_3VechE8push_mutCsc85D0lJ81Z_16lance_data
   %i.bw = load ptr, ptr %i.av, align 8, !alias.scope !86474, !noalias !86470, !nonnull !330, !noundef !330
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 %i.aw
   store i8 %i.bt, ptr %i.bx, align 1, !noalias !86470
-  %i.by = add i64 %i.aw, 1                        ; 2 uses
+  %i.by = add nuw i64 %i.aw, 1                    ; 2 uses
   store i64 %i.by, ptr %i.au, align 8, !alias.scope !86474, !noalias !86470
   %.not50.i = icmp eq i64 %i.ay, 0
   br i1 %.not50.i, label %._crit_edge.i.loopexit, label %bb.s

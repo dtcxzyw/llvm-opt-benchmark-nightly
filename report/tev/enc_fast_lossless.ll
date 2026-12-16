@@ -205,7 +205,7 @@ bb.a:
   br label %_ZNSt3__124__sort4_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN4AVX212_GLOBAL__N_19LLPrepareINS3_9UpTo8BitsEEEP25JxlFastLosslessFrameState26JxlChunkedFrameInputSourcemmT_mbiiEUljjE_PjTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSF_SF_SF_SF_SE_.exit.outer
 
 _ZNSt3__124__sort4_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERZN4AVX212_GLOBAL__N_19LLPrepareINS3_9UpTo8BitsEEEP25JxlFastLosslessFrameState26JxlChunkedFrameInputSourcemmT_mbiiEUljjE_PjTnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSF_SF_SF_SF_SE_.exit.outer: ; preds = %bb.ay, %bb.a
-  %.0116.ph = phi ptr [ %i.fv, %bb.ay ], [ %1, %bb.a ] ; 22 uses
+  %.0116.ph = phi ptr [ %i.fv, %bb.ay ], [ %1, %bb.a ] ; 23 uses
   %.0113.ph = phi ptr [ %.0113, %bb.ay ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph361, %bb.ay ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.dp, %bb.ay ], [ %3, %bb.a ]
@@ -608,7 +608,12 @@ bb.al:                                            ; preds = %bb.ak
 bb.am:                                            ; preds = %bb.al
   %i.ec = load i32, ptr %i.f, align 4, !tbaa !94
   %i.ed = tail call fastcc noundef zeroext i1 @_ZZN4AVX212_GLOBAL__N_19LLPrepareINS0_9UpTo8BitsEEEP25JxlFastLosslessFrameState26JxlChunkedFrameInputSourcemmT_mbiiENKUljjE_clEjj(ptr %.val19.i73.pre, i32 noundef %.pre, i32 noundef %i.ec) #38
-  br i1 %i.ed, label %.preheader42.i, label %.preheader43.i
+  br i1 %i.ed, label %.preheader42.i, label %.preheader43.i.preheader
+
+.preheader43.i.preheader:                         ; preds = %bb.am
+  %5 = getelementptr inbounds nuw i8, ptr %.0113, i64 4 ; 3 uses
+  %6 = icmp ult ptr %5, %.0116.ph
+  br i1 %6, label %bb.an, label %.critedge.i66
 
 .preheader42.i:                                   ; preds = %bb.am, %.preheader42.i
   %.037.i = phi ptr [ %i.ee, %.preheader42.i ], [ %.0113, %bb.am ]
@@ -617,19 +622,22 @@ bb.am:                                            ; preds = %bb.al
   %i.eg = tail call fastcc noundef zeroext i1 @_ZZN4AVX212_GLOBAL__N_19LLPrepareINS0_9UpTo8BitsEEEP25JxlFastLosslessFrameState26JxlChunkedFrameInputSourcemmT_mbiiENKUljjE_clEjj(ptr %.val19.i73.pre, i32 noundef %.pre, i32 noundef %i.ef) #38
   br i1 %i.eg, label %.critedge.i66, label %.preheader42.i, !llvm.loop !453
 
-.preheader43.i:                                   ; preds = %bb.am, %bb.an
-  %.138.i = phi ptr [ %i.eh, %bb.an ], [ %.0113, %bb.am ]
-  %i.eh = getelementptr inbounds nuw i8, ptr %.138.i, i64 4 ; 5 uses
+.preheader43.i:                                   ; preds = %bb.an
+  %i.eh = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 3 uses
   %i.ei = icmp ult ptr %i.eh, %.0116.ph
-  br i1 %i.ei, label %bb.an, label %.critedge.i66
+  br i1 %i.ei, label %bb.an, label %.critedge.i66, !llvm.loop !454
 
-bb.an:                                            ; preds = %.preheader43.i
-  %i.ej = load i32, ptr %i.eh, align 4, !tbaa !94
+bb.an:                                            ; preds = %.preheader43.i.preheader, %.preheader43.i
+  %7 = phi ptr [ %i.eh, %.preheader43.i ], [ %5, %.preheader43.i.preheader ] ; 3 uses
+  %i.ej = load i32, ptr %7, align 4, !tbaa !94
   %i.ek = tail call fastcc noundef zeroext i1 @_ZZN4AVX212_GLOBAL__N_19LLPrepareINS0_9UpTo8BitsEEEP25JxlFastLosslessFrameState26JxlChunkedFrameInputSourcemmT_mbiiENKUljjE_clEjj(ptr %.val19.i73.pre, i32 noundef %.pre, i32 noundef %i.ej) #38
-  br i1 %i.ek, label %.critedge.i66, label %.preheader43.i, !llvm.loop !454
+  br i1 %i.ek, label %..critedge.i66.loopexit303_crit_edge, label %.preheader43.i, !llvm.loop !454
 
-.critedge.i66:                                    ; preds = %bb.an, %.preheader43.i, %.preheader42.i
-  %.239.i = phi ptr [ %i.ee, %.preheader42.i ], [ %i.eh, %.preheader43.i ], [ %i.eh, %bb.an ] ; 5 uses
+..critedge.i66.loopexit303_crit_edge:             ; preds = %bb.an
+  br label %.critedge.i66, !llvm.loop !454
+
+.critedge.i66:                                    ; preds = %.preheader43.i, %.preheader42.i, %.preheader43.i.preheader, %..critedge.i66.loopexit303_crit_edge
+  %.239.i = phi ptr [ %i.ee, %.preheader42.i ], [ %5, %.preheader43.i.preheader ], [ %7, %..critedge.i66.loopexit303_crit_edge ], [ %i.eh, %.preheader43.i ] ; 5 uses
   %i.el = icmp ult ptr %.239.i, %.0116.ph
   br i1 %i.el, label %.preheader41.i, label %.loopexit.i
 

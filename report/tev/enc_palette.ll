@@ -205,7 +205,7 @@ bb.a:
   br label %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer
 
 _ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer: ; preds = %bb.ak, %bb.a
-  %.0106.ph = phi ptr [ %i.fr, %bb.ak ], [ %1, %bb.a ] ; 25 uses
+  %.0106.ph = phi ptr [ %i.fr, %bb.ak ], [ %1, %bb.a ] ; 26 uses
   %.0103.ph = phi ptr [ %.0103, %bb.ak ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph279, %bb.ak ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.bq, %bb.ak ], [ %3, %bb.a ]
@@ -224,7 +224,7 @@ _ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIte
   br label %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit
 
 _ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit: ; preds = %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer277, %bb.al
-  %.0103 = phi ptr [ %.134.lcssa.i, %bb.al ], [ %.0103.ph278, %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer277 ] ; 51 uses
+  %.0103 = phi ptr [ %.134.lcssa.i, %bb.al ], [ %.0103.ph278, %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer277 ] ; 52 uses
   %.046 = phi i64 [ %i.bq, %bb.al ], [ %.046.ph280, %_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl20PaletteIterationData23FindFrequentColorDeltasEiiEUlRKNS_4pairINS_5arrayIiLm3EEEdEES9_E_PS7_EEvT1_SD_T0_.exit.outer277 ] ; 2 uses
   %i.h = ptrtoint ptr %.0103 to i64
   %i.i = sub i64 %i.b, %i.h                       ; 3 uses
@@ -470,7 +470,12 @@ bb.x:                                             ; preds = %bb.w
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i63, ptr noundef nonnull align 8 dereferenceable(16) %.0103, i64 16, i1 false), !tbaa.struct !154
   %i.cs = load double, ptr %i.f, align 8, !tbaa !150
   %i.ct = fcmp ogt double %i.cp, %i.cs
-  br i1 %i.ct, label %.preheader37.i, label %.preheader38.i
+  br i1 %i.ct, label %.preheader37.i, label %.preheader38.i.preheader
+
+.preheader38.i.preheader:                         ; preds = %bb.x
+  %5 = getelementptr inbounds nuw i8, ptr %.0103, i64 24 ; 3 uses
+  %6 = icmp ult ptr %5, %.0106.ph
+  br i1 %6, label %bb.y, label %.critedge.i64
 
 .preheader37.i:                                   ; preds = %bb.x, %.preheader37.i
   %.032.i = phi ptr [ %i.cu, %.preheader37.i ], [ %.0103, %bb.x ] ; 2 uses
@@ -480,20 +485,24 @@ bb.x:                                             ; preds = %bb.w
   %i.cx = fcmp ogt double %i.cp, %i.cw
   br i1 %i.cx, label %.critedge.i64, label %.preheader37.i, !llvm.loop !347
 
-.preheader38.i:                                   ; preds = %bb.x, %bb.y
-  %.133.i = phi ptr [ %i.cy, %bb.y ], [ %.0103, %bb.x ] ; 2 uses
-  %i.cy = getelementptr inbounds nuw i8, ptr %.133.i, i64 24 ; 4 uses
+.preheader38.i:                                   ; preds = %bb.y
+  %i.cy = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 3 uses
   %i.cz = icmp ult ptr %i.cy, %.0106.ph
-  br i1 %i.cz, label %bb.y, label %.critedge.i64
+  br i1 %i.cz, label %bb.y, label %.critedge.i64, !llvm.loop !348
 
-bb.y:                                             ; preds = %.preheader38.i
-  %i.da = getelementptr inbounds nuw i8, ptr %.133.i, i64 40
+bb.y:                                             ; preds = %.preheader38.i.preheader, %.preheader38.i
+  %7 = phi ptr [ %i.cy, %.preheader38.i ], [ %5, %.preheader38.i.preheader ] ; 3 uses
+  %.133.i267 = phi ptr [ %7, %.preheader38.i ], [ %.0103, %.preheader38.i.preheader ]
+  %i.da = getelementptr inbounds nuw i8, ptr %.133.i267, i64 40
   %i.db = load double, ptr %i.da, align 8, !tbaa !150
   %i.dc = fcmp ogt double %i.cp, %i.db
-  br i1 %i.dc, label %.critedge.i64, label %.preheader38.i, !llvm.loop !348
+  br i1 %i.dc, label %..critedge.i64.loopexit239_crit_edge, label %.preheader38.i, !llvm.loop !348
 
-.critedge.i64:                                    ; preds = %bb.y, %.preheader38.i, %.preheader37.i
-  %.234.i = phi ptr [ %i.cu, %.preheader37.i ], [ %i.cy, %.preheader38.i ], [ %i.cy, %bb.y ] ; 4 uses
+..critedge.i64.loopexit239_crit_edge:             ; preds = %bb.y
+  br label %.critedge.i64, !llvm.loop !348
+
+.critedge.i64:                                    ; preds = %.preheader38.i, %.preheader37.i, %.preheader38.i.preheader, %..critedge.i64.loopexit239_crit_edge
+  %.234.i = phi ptr [ %i.cu, %.preheader37.i ], [ %5, %.preheader38.i.preheader ], [ %7, %..critedge.i64.loopexit239_crit_edge ], [ %i.cy, %.preheader38.i ] ; 4 uses
   %i.dd = icmp ult ptr %.234.i, %.0106.ph
   br i1 %i.dd, label %.preheader36.i, label %.loopexit.i
 
