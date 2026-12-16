@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %bb.j, %bb.i, %bb.p,
   store ptr %i.db, ptr %i.a, align 8, !tbaa !30
   br label %bb.ab
 
-expand_atom.exit:                                 ; preds = %bb.e, %is_atom.exit73.i, %is_atom.exit14, %is_atom.exit18, %is_atom.exit, %bb.d
+expand_atom.exit:                                 ; preds = %is_atom.exit, %is_atom.exit14, %is_atom.exit18, %is_atom.exit73.i, %bb.e, %bb.d
   call void @strbuf_expand_bad_format(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.74) #14
   br label %bb.ab
 
