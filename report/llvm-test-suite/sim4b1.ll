@@ -205,19 +205,19 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 6 uses
   %.not64 = icmp eq i32 %3, 0
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 4 uses
-  br i1 %.not64, label %.lr.ph.split.us.preheader.a, label %.lr.ph.split.preheader
+  br i1 %.not64, label %.lr.ph.split.preheader, label %.lr.ph.split.us.preheader.a
 
 .lr.ph.split.us.preheader.a:                      ; preds = %.lr.ph
-  %i.d = zext nneg i32 %1 to i64
-  br label %.lr.ph.split.us
-
-.lr.ph.split.preheader:                           ; preds = %.lr.ph
   %.pre = load i32, ptr %i.b, align 8, !tbaa !25
-  %i.e = zext nneg i32 %1 to i64
+  %i.d = zext nneg i32 %1 to i64
   br label %.lr.ph.split
 
-.lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader.a, %bb.f
-  %.067.us = phi i64 [ %.2.in.us, %bb.f ], [ %i.d, %.lr.ph.split.us.preheader.a ]
+.lr.ph.split.preheader:                           ; preds = %.lr.ph
+  %i.e = zext nneg i32 %1 to i64
+  br label %.lr.ph.split.us
+
+.lr.ph.split.us:                                  ; preds = %.lr.ph.split.preheader, %bb.f
+  %.067.us = phi i64 [ %.2.in.us, %bb.f ], [ %i.e, %.lr.ph.split.preheader ]
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.067.us
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !35   ; 7 uses
   %i.h = load i32, ptr %i.b, align 8, !tbaa !25   ; 4 uses
@@ -295,9 +295,9 @@ bb.f:                                             ; preds = %add_col_elt.exit.us
   %i.as = icmp sgt i64 %.2.in.us, -1
   br i1 %i.as, label %.lr.ph.split.us, label %._crit_edge
 
-.lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %add_col_elt.exit
-  %i.at = phi i32 [ %i.bd, %add_col_elt.exit ], [ %.pre, %.lr.ph.split.preheader ] ; 2 uses
-  %.067 = phi i64 [ %.2.in, %add_col_elt.exit ], [ %i.e, %.lr.ph.split.preheader ]
+.lr.ph.split:                                     ; preds = %.lr.ph.split.us.preheader.a, %add_col_elt.exit
+  %i.at = phi i32 [ %i.bd, %add_col_elt.exit ], [ %.pre, %.lr.ph.split.us.preheader.a ] ; 2 uses
+  %.067 = phi i64 [ %.2.in, %add_col_elt.exit ], [ %i.d, %.lr.ph.split.us.preheader.a ]
   %i.au = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %.067
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !35 ; 2 uses
   %i.aw = load i32, ptr %i.c, align 4, !tbaa !24  ; 2 uses

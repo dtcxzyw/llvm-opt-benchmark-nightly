@@ -204,7 +204,7 @@ b3MeshMap_cleanup.exit:                           ; preds = %._crit_edge2195, %b
   br label %bb.db
 
 .lr.ph2194.split:                                 ; preds = %.lr.ph2194, %bb.da
-  %indvars.iv3720 = phi i64 [ %i.ja, %.lr.ph2194 ], [ %indvars.iv.next3721, %bb.da ] ; 3 uses
+  %indvars.iv3720 = phi i64 [ %i.ja, %.lr.ph2194 ], [ %indvars.iv.next3721, %bb.da ] ; 4 uses
   %indvars.iv3718 = phi i64 [ 0, %.lr.ph2194 ], [ %indvars.iv.next3719, %bb.da ] ; 9 uses
   %.03352192 = phi i32 [ 0, %.lr.ph2194 ], [ %.1336, %bb.da ] ; 7 uses
   %.52191 = phi i32 [ %.4, %.lr.ph2194 ], [ %.6.lcssa, %bb.da ] ; 4 uses
@@ -250,7 +250,7 @@ bb.bq:                                            ; preds = %bb.bo
   br i1 %i.jx, label %bb.br, label %.split1908, !prof !20, !nosanitize !9
 
 bb.br:                                            ; preds = %bb.bq
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @80, i64 2147483647, i64 1) #12, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @80, i64 %indvars.iv3720, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split1908:                                       ; preds = %bb.bq
@@ -653,7 +653,7 @@ bb.db:                                            ; preds = %b3MeshMap_cleanup.e
   br label %.lr.ph2221.split
 
 .lr.ph2203.split.split:                           ; preds = %.lr.ph2203.split.split.preheader, %bb.ds
-  %indvars.iv3731 = phi i64 [ %i.rc, %.lr.ph2203.split.split.preheader ], [ %indvars.iv.next3732, %bb.ds ] ; 3 uses
+  %indvars.iv3731 = phi i64 [ %i.rc, %.lr.ph2203.split.split.preheader ], [ %indvars.iv.next3732, %bb.ds ] ; 4 uses
   %indvars.iv3727 = phi i64 [ 0, %.lr.ph2203.split.split.preheader ], [ %indvars.iv.next3728, %bb.ds ] ; 5 uses
   %.92200 = phi i32 [ %.8, %.lr.ph2203.split.split.preheader ], [ %.10, %bb.ds ] ; 7 uses
   %i.ry = load ptr, ptr %i.qw, align 8, !tbaa !189 ; 3 uses
@@ -782,7 +782,7 @@ bb.dq:                                            ; preds = %bb.dp, %bb.di
   br i1 %i.tw, label %bb.dr, label %bb.ds, !prof !20, !nosanitize !9
 
 bb.dr:                                            ; preds = %bb.dq
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @114, i64 2147483647, i64 1) #12, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @114, i64 %indvars.iv3731, i64 1) #12, !nosanitize !9
   unreachable, !nosanitize !9
 
 bb.ds:                                            ; preds = %bb.dq
