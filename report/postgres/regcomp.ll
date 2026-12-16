@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 6 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 11 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 15 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 34 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 36 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 8 uses
   br label %bb.b
 
@@ -244,14 +244,11 @@ bb.f:                                             ; preds = %bb.e, %bb.e, %bb.e,
   %.pre.i = load ptr, ptr %i.h, align 8           ; 3 uses
   br label %.critedge2.i
 
-.critedge2.i.loopexit:                            ; preds = %.lr.ph31.i.preheader, %.lr.ph31thread-pre-split.i
-  br label %.critedge2.i
-
-.critedge2.i:                                     ; preds = %.critedge2.i.loopexit, %bb.f
-  %.pre36.pre62.i = phi ptr [ %.pre.i, %bb.f ], [ %.pre36.pre63.i, %.critedge2.i.loopexit ] ; 2 uses
-  %.pre35.pre54.i = phi ptr [ %i.o, %bb.f ], [ %i.aj, %.critedge2.i.loopexit ] ; 3 uses
-  %.pre3649.i = phi ptr [ %.pre.i, %bb.f ], [ %.pre3650.i, %.critedge2.i.loopexit ] ; 2 uses
-  %i.p = phi ptr [ %.pre.i, %bb.f ], [ %i.ah, %.critedge2.i.loopexit ] ; 2 uses
+.critedge2.i:                                     ; preds = %.critedge2.i.backedge, %bb.f
+  %.pre36.pre62.i = phi ptr [ %.pre.i, %bb.f ], [ %.pre36.pre63.i, %.critedge2.i.backedge ] ; 2 uses
+  %.pre35.pre54.i = phi ptr [ %i.o, %bb.f ], [ %.pre35.pre54.i.be, %.critedge2.i.backedge ] ; 3 uses
+  %.pre3649.i = phi ptr [ %.pre.i, %bb.f ], [ %.pre3650.i, %.critedge2.i.backedge ] ; 2 uses
+  %i.p = phi ptr [ %.pre.i, %bb.f ], [ %i.ah, %.critedge2.i.backedge ] ; 2 uses
   %.not28.i = icmp ult ptr %.pre35.pre54.i, %i.p
   br i1 %.not28.i, label %.lr.ph.preheader.i, label %.critedge.i
 
@@ -305,26 +302,36 @@ bb.h:                                             ; preds = %regc_wc_isspace.exi
   %.pre36.pre63.i = phi ptr [ %.pre36.pre62.i, %.critedge2.i ], [ %.pre36.pre61.i, %bb.g ], [ %.pre36.pre71.i, %bb.h ], [ %.pre36.pre61.i, %regc_wc_isspace.exit.i ], [ %.pre36.pre.pre.i, %.split.i ]
   %.pre3650.i = phi ptr [ %.pre3649.i, %.critedge2.i ], [ %.pre3652.i, %bb.g ], [ %.pre36.pre71.i, %bb.h ], [ %.pre36.pre61.i, %regc_wc_isspace.exit.i ], [ %.pre36.pre.pre.i, %.split.i ]
   %.promoted.i = phi ptr [ %.pre35.pre54.i, %.critedge2.i ], [ %.pre35.pre53.i, %bb.g ], [ %i.ag, %bb.h ], [ %.pre35.pre53.i, %regc_wc_isspace.exit.i ], [ %.pre35.pre.pre.i, %.split.i ] ; 4 uses
-  %i.ah = phi ptr [ %i.p, %.critedge2.i ], [ %.pre3652.i, %bb.g ], [ %.pre36.pre71.i, %bb.h ], [ %.pre36.pre61.i, %regc_wc_isspace.exit.i ], [ %.pre36.pre.pre.i, %.split.i ] ; 3 uses
+  %i.ah = phi ptr [ %i.p, %.critedge2.i ], [ %.pre3652.i, %bb.g ], [ %.pre36.pre71.i, %bb.h ], [ %.pre36.pre61.i, %regc_wc_isspace.exit.i ], [ %.pre36.pre.pre.i, %.split.i ] ; 4 uses
   %.not20.i = icmp ult ptr %.promoted.i, %i.ah
   br i1 %.not20.i, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %.critedge.i
   %i.ai = load i32, ptr %.promoted.i, align 4
   %.not21.i = icmp eq i32 %i.ai, 35
-  br i1 %.not21.i, label %.lr.ph31.i.preheader, label %bb.j
+  br i1 %.not21.i, label %.lr.ph31.i.preheader.preheader, label %bb.j
 
-.lr.ph31thread-pre-split.i:                       ; preds = %.lr.ph31.i.preheader
-  %.pr.i = load i32, ptr %i.aj, align 4
+.lr.ph31.i.preheader.preheader:                   ; preds = %bb.i
+  %1 = getelementptr inbounds nuw i8, ptr %.promoted.i, i64 4 ; 4 uses
+  store ptr %1, ptr %i.g, align 8
+  %.not22.i1295 = icmp ult ptr %1, %i.ah
+  br i1 %.not22.i1295, label %.lr.ph31thread-pre-split.i, label %.critedge2.i.backedge, !llvm.loop !12
+
+.lr.ph31thread-pre-split.i:                       ; preds = %.lr.ph31.i.preheader.preheader, %.lr.ph31.i.preheader
+  %2 = phi ptr [ %i.aj, %.lr.ph31.i.preheader ], [ %1, %.lr.ph31.i.preheader.preheader ] ; 3 uses
+  %.pr.i = load i32, ptr %2, align 4
   %.not23.i = icmp eq i32 %.pr.i, 10
-  br i1 %.not23.i, label %.critedge2.i.loopexit, label %.lr.ph31.i.preheader
+  br i1 %.not23.i, label %.critedge2.i.backedge, label %.lr.ph31.i.preheader
 
-.lr.ph31.i.preheader:                             ; preds = %bb.i, %.lr.ph31thread-pre-split.i
-  %.promoted40.i766 = phi ptr [ %i.aj, %.lr.ph31thread-pre-split.i ], [ %.promoted.i, %bb.i ]
-  %i.aj = getelementptr inbounds nuw i8, ptr %.promoted40.i766, i64 4 ; 5 uses
+.lr.ph31.i.preheader:                             ; preds = %.lr.ph31thread-pre-split.i
+  %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 4 uses
   store ptr %i.aj, ptr %i.g, align 8
   %.not22.i = icmp ult ptr %i.aj, %i.ah
-  br i1 %.not22.i, label %.lr.ph31thread-pre-split.i, label %.critedge2.i.loopexit, !llvm.loop !12
+  br i1 %.not22.i, label %.lr.ph31thread-pre-split.i, label %.critedge2.i.backedge, !llvm.loop !12
+
+.critedge2.i.backedge:                            ; preds = %.lr.ph31.i.preheader, %.lr.ph31thread-pre-split.i, %.lr.ph31.i.preheader.preheader
+  %.pre35.pre54.i.be = phi ptr [ %1, %.lr.ph31.i.preheader.preheader ], [ %2, %.lr.ph31thread-pre-split.i ], [ %i.aj, %.lr.ph31.i.preheader ]
+  br label %.critedge2.i
 
 bb.j:                                             ; preds = %bb.i, %.critedge.i
   %.not24.i = icmp eq ptr %.promoted.i, %i.o
@@ -543,14 +550,11 @@ bb.al:                                            ; preds = %bb.q
   %.not100.i = icmp eq i32 %i.cj, 0
   br i1 %.not100.i, label %skip.exit.i, label %.preheader
 
-.preheader.loopexit:                              ; preds = %.lr.ph31.i.preheader.i, %.lr.ph31thread-pre-split.i.i
-  br label %.preheader
-
-.preheader:                                       ; preds = %bb.al, %.preheader.loopexit
-  %.pre36.pre62.i.i = phi ptr [ %.pre36.pre63.i.i, %.preheader.loopexit ], [ %i.ap, %bb.al ] ; 2 uses
-  %.pre35.pre54.i.i = phi ptr [ %i.de, %.preheader.loopexit ], [ %i.as, %bb.al ] ; 3 uses
-  %.pre3649.i.i = phi ptr [ %.pre3650.i.i, %.preheader.loopexit ], [ %i.ap, %bb.al ] ; 2 uses
-  %i.ck = phi ptr [ %i.dc, %.preheader.loopexit ], [ %i.ap, %bb.al ] ; 2 uses
+.preheader:                                       ; preds = %bb.al, %.preheader.backedge
+  %.pre36.pre62.i.i = phi ptr [ %.pre36.pre63.i.i, %.preheader.backedge ], [ %i.ap, %bb.al ] ; 2 uses
+  %.pre35.pre54.i.i = phi ptr [ %.pre35.pre54.i.i.be, %.preheader.backedge ], [ %i.as, %bb.al ] ; 3 uses
+  %.pre3649.i.i = phi ptr [ %.pre3650.i.i, %.preheader.backedge ], [ %i.ap, %bb.al ] ; 2 uses
+  %i.ck = phi ptr [ %i.dc, %.preheader.backedge ], [ %i.ap, %bb.al ] ; 2 uses
   %.not28.i.i = icmp ult ptr %.pre35.pre54.i.i, %i.ck
   br i1 %.not28.i.i, label %.lr.ph.preheader.i.i, label %.critedge.i.i
 
@@ -604,26 +608,36 @@ bb.an:                                            ; preds = %regc_wc_isspace.exi
   %.pre36.pre63.i.i = phi ptr [ %.pre36.pre62.i.i, %.preheader ], [ %.pre36.pre.pre.i.i, %.split.i.i ], [ %.pre36.pre61.i.i, %regc_wc_isspace.exit.i.i ], [ %.pre36.pre71.i.i, %bb.an ], [ %.pre36.pre61.i.i, %bb.am ] ; 2 uses
   %.pre3650.i.i = phi ptr [ %.pre3649.i.i, %.preheader ], [ %.pre36.pre.pre.i.i, %.split.i.i ], [ %.pre36.pre61.i.i, %regc_wc_isspace.exit.i.i ], [ %.pre36.pre71.i.i, %bb.an ], [ %.pre3652.i.i, %bb.am ]
   %.promoted.i.i = phi ptr [ %.pre35.pre54.i.i, %.preheader ], [ %.pre35.pre.pre.i.i, %.split.i.i ], [ %.pre35.pre53.i.i, %regc_wc_isspace.exit.i.i ], [ %i.db, %bb.an ], [ %.pre35.pre53.i.i, %bb.am ] ; 5 uses
-  %i.dc = phi ptr [ %i.ck, %.preheader ], [ %.pre36.pre.pre.i.i, %.split.i.i ], [ %.pre36.pre61.i.i, %regc_wc_isspace.exit.i.i ], [ %.pre36.pre71.i.i, %bb.an ], [ %.pre3652.i.i, %bb.am ] ; 3 uses
+  %i.dc = phi ptr [ %i.ck, %.preheader ], [ %.pre36.pre.pre.i.i, %.split.i.i ], [ %.pre36.pre61.i.i, %regc_wc_isspace.exit.i.i ], [ %.pre36.pre71.i.i, %bb.an ], [ %.pre3652.i.i, %bb.am ] ; 4 uses
   %.not20.i.i = icmp ult ptr %.promoted.i.i, %i.dc
   br i1 %.not20.i.i, label %bb.ao, label %bb.ap
 
 bb.ao:                                            ; preds = %.critedge.i.i
   %i.dd = load i32, ptr %.promoted.i.i, align 4
   %.not21.i.i = icmp eq i32 %i.dd, 35
-  br i1 %.not21.i.i, label %.lr.ph31.i.preheader.i, label %bb.ap
+  br i1 %.not21.i.i, label %.lr.ph31.i.preheader.i.preheader, label %bb.ap
 
-.lr.ph31thread-pre-split.i.i:                     ; preds = %.lr.ph31.i.preheader.i
-  %.pr.i.i = load i32, ptr %i.de, align 4
+.lr.ph31.i.preheader.i.preheader:                 ; preds = %bb.ao
+  %3 = getelementptr inbounds nuw i8, ptr %.promoted.i.i, i64 4 ; 4 uses
+  store ptr %3, ptr %i.g, align 8
+  %.not22.i.i1297 = icmp ult ptr %3, %i.dc
+  br i1 %.not22.i.i1297, label %.lr.ph31thread-pre-split.i.i, label %.preheader.backedge, !llvm.loop !12
+
+.lr.ph31thread-pre-split.i.i:                     ; preds = %.lr.ph31.i.preheader.i.preheader, %.lr.ph31.i.preheader.i
+  %4 = phi ptr [ %i.de, %.lr.ph31.i.preheader.i ], [ %3, %.lr.ph31.i.preheader.i.preheader ] ; 3 uses
+  %.pr.i.i = load i32, ptr %4, align 4
   %.not23.i.i = icmp eq i32 %.pr.i.i, 10
-  br i1 %.not23.i.i, label %.preheader.loopexit, label %.lr.ph31.i.preheader.i
+  br i1 %.not23.i.i, label %.preheader.backedge, label %.lr.ph31.i.preheader.i
 
-.lr.ph31.i.preheader.i:                           ; preds = %bb.ao, %.lr.ph31thread-pre-split.i.i
-  %.promoted40.i106.i = phi ptr [ %i.de, %.lr.ph31thread-pre-split.i.i ], [ %.promoted.i.i, %bb.ao ]
-  %i.de = getelementptr inbounds nuw i8, ptr %.promoted40.i106.i, i64 4 ; 5 uses
+.lr.ph31.i.preheader.i:                           ; preds = %.lr.ph31thread-pre-split.i.i
+  %i.de = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 4 uses
   store ptr %i.de, ptr %i.g, align 8
   %.not22.i.i = icmp ult ptr %i.de, %i.dc
-  br i1 %.not22.i.i, label %.lr.ph31thread-pre-split.i.i, label %.preheader.loopexit, !llvm.loop !12
+  br i1 %.not22.i.i, label %.lr.ph31thread-pre-split.i.i, label %.preheader.backedge, !llvm.loop !12
+
+.preheader.backedge:                              ; preds = %.lr.ph31.i.preheader.i, %.lr.ph31thread-pre-split.i.i, %.lr.ph31.i.preheader.i.preheader
+  %.pre35.pre54.i.i.be = phi ptr [ %4, %.lr.ph31thread-pre-split.i.i ], [ %3, %.lr.ph31.i.preheader.i.preheader ], [ %i.de, %.lr.ph31.i.preheader.i ]
+  br label %.preheader
 
 bb.ap:                                            ; preds = %bb.ao, %.critedge.i.i
   %.not24.i.i = icmp eq ptr %.promoted.i.i, %i.as

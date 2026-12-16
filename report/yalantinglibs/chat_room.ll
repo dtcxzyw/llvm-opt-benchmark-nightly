@@ -205,7 +205,7 @@ _ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79.from..noexc85: ; preds = %.noexc85
   br label %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79, !llvm.loop !8853
 
 _ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79:        ; preds = %bb.ag, %.preheader844, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79.from..noexc85
-  %.lcssa903 = phi ptr [ %.promoted15061509, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79.from..noexc85 ], [ %.promoted1507, %.preheader844 ], [ %.promoted150615081516, %bb.ag ] ; 10 uses
+  %.lcssa903 = phi ptr [ %.promoted15061509, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i79.from..noexc85 ], [ %.promoted1507, %.preheader844 ], [ %.promoted150615081516, %bb.ag ] ; 11 uses
   %i.gi = icmp eq ptr %i.cf, %.lcssa903
   br i1 %i.gi, label %bb.an, label %bb.ao, !prof !430
 
@@ -305,7 +305,7 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.hf, label %bb.at, label %.thread743, !prof !723
 
 bb.at:                                            ; preds = %.noexc86
-  %i.hg = getelementptr inbounds i8, ptr %i.cf, i64 -7 ; 2 uses
+  %i.hg = getelementptr inbounds i8, ptr %i.cf, i64 -7 ; 3 uses
   %i.hh = icmp ult ptr %.ptr2340, %i.hg
   br i1 %i.hh, label %.noexc201.preheader, label %.thread743
 
@@ -320,10 +320,20 @@ bb.at:                                            ; preds = %.noexc86
   %i.hp = xor i64 %i.ho, -9187201950435737472
   %i.hq = and i64 %i.hp, %i.hn                    ; 2 uses
   %.not.i200326 = icmp eq i64 %i.hq, 0
-  br i1 %.not.i200326, label %.critedge.i, label %.noexc87.from.
+  br i1 %.not.i200326, label %.critedge.i.preheader, label %.noexc87.from.
 
-.noexc201:                                        ; preds = %.critedge.i
-  %i.hr = load i64, ptr %.ptr2341, align 8, !tbaa !431 ; 3 uses
+.critedge.i.preheader:                            ; preds = %.noexc201.preheader
+  %.ptr23411521 = getelementptr inbounds nuw i8, ptr %.lcssa903, i64 9 ; 3 uses
+  %8 = icmp ult ptr %.ptr23411521, %i.hg
+  br i1 %8, label %.noexc201.lr.ph, label %.thread743.from..critedge.i, !llvm.loop !8854
+
+.noexc201.lr.ph:                                  ; preds = %.critedge.i.preheader
+  br label %.noexc201, !llvm.loop !8854
+
+.noexc201:                                        ; preds = %.noexc201.lr.ph, %.critedge.i
+  %.ptr23411523 = phi ptr [ %.ptr23411521, %.noexc201.lr.ph ], [ %.ptr2341, %.critedge.i ] ; 2 uses
+  %.add23351522 = phi i64 [ 9, %.noexc201.lr.ph ], [ %.add2335, %.critedge.i ] ; 2 uses
+  %i.hr = load i64, ptr %.ptr23411523, align 8, !tbaa !431 ; 3 uses
   %i.hs = xor i64 %i.hr, 2459565876494606882
   %i.ht = add i64 %i.hs, -72340172838076673
   %i.hu = xor i64 %i.hr, 6655295901103053916
@@ -335,23 +345,27 @@ bb.at:                                            ; preds = %.noexc86
   %.not.i200 = icmp eq i64 %i.hz, 0
   br i1 %.not.i200, label %.critedge.i, label %.noexc201..noexc87.from._crit_edge, !llvm.loop !8854
 
-.critedge.i:                                      ; preds = %.noexc201.preheader, %.noexc201
-  %.idx2332327 = phi i64 [ %.add2335, %.noexc201 ], [ 1, %.noexc201.preheader ]
-  %.add2335 = add nuw nsw i64 %.idx2332327, 8     ; 4 uses
-  %.ptr2341 = getelementptr inbounds nuw i8, ptr %.lcssa903, i64 %.add2335 ; 4 uses
+.critedge.i:                                      ; preds = %.noexc201
+  %.add2335 = add nuw nsw i64 %.add23351522, 8    ; 3 uses
+  %.ptr2341 = getelementptr inbounds nuw i8, ptr %.lcssa903, i64 %.add2335 ; 3 uses
   %i.ia = icmp ult ptr %.ptr2341, %i.hg
-  br i1 %i.ia, label %.noexc201, label %.thread743.from..critedge.i, !llvm.loop !8854
+  br i1 %i.ia, label %.noexc201, label %.critedge.i..thread743.from..critedge.i_crit_edge, !llvm.loop !8854
 
-.thread743.from..critedge.i:                      ; preds = %.critedge.i
-  store ptr %.ptr2341, ptr %.reload.addr3403, align 8, !tbaa !1150
+.critedge.i..thread743.from..critedge.i_crit_edge: ; preds = %.critedge.i
+  br label %.thread743.from..critedge.i, !llvm.loop !8854
+
+.thread743.from..critedge.i:                      ; preds = %.critedge.i..thread743.from..critedge.i_crit_edge, %.critedge.i.preheader
+  %.add2335.lcssa = phi i64 [ %.add2335, %.critedge.i..thread743.from..critedge.i_crit_edge ], [ 9, %.critedge.i.preheader ]
+  %.ptr2341.lcssa = phi ptr [ %.ptr2341, %.critedge.i..thread743.from..critedge.i_crit_edge ], [ %.ptr23411521, %.critedge.i.preheader ]
+  store ptr %.ptr2341.lcssa, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.thread743, !llvm.loop !8854
 
 .noexc201..noexc87.from._crit_edge:               ; preds = %.noexc201
-  store ptr %.ptr2341, ptr %.reload.addr3403, align 8, !tbaa !1150
+  store ptr %.ptr23411523, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.noexc87.from.
 
 .noexc87.from.:                                   ; preds = %.noexc201..noexc87.from._crit_edge, %.noexc201.preheader
-  %.idx2332.lcssa = phi i64 [ %.add2335, %.noexc201..noexc87.from._crit_edge ], [ 1, %.noexc201.preheader ]
+  %.idx2332.lcssa = phi i64 [ %.add23351522, %.noexc201..noexc87.from._crit_edge ], [ 1, %.noexc201.preheader ]
   %.lcssa254 = phi i64 [ %i.hz, %.noexc201..noexc87.from._crit_edge ], [ %i.hq, %.noexc201.preheader ]
   %i.ib = tail call range(i64 7, 65) i64 @llvm.cttz.i64(i64 %.lcssa254, i1 true)
   %i.ic = lshr i64 %i.ib, 3
@@ -362,7 +376,7 @@ bb.at:                                            ; preds = %.noexc86
   br label %.noexc87
 
 .thread743:                                       ; preds = %bb.at, %.noexc86, %.thread743.from..critedge.i
-  %.promoted1521.idx = phi i64 [ %.add2335, %.thread743.from..critedge.i ], [ 1, %.noexc86 ], [ 1, %bb.at ] ; 3 uses
+  %.promoted1521.idx = phi i64 [ %.add2335.lcssa, %.thread743.from..critedge.i ], [ 1, %.noexc86 ], [ 1, %bb.at ] ; 3 uses
   %.promoted1521.ptr = getelementptr inbounds nuw i8, ptr %.lcssa903, i64 %.promoted1521.idx ; 2 uses
   %i.id = icmp ult ptr %.promoted1521.ptr, %i.cf
   br i1 %i.id, label %.lr.ph1522.from..lr.ph1522.preheader, label %.thread743._crit_edge
@@ -442,7 +456,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   br i1 %i.iy, label %bb.ax, label %.thread744, !prof !723
 
 bb.ax:                                            ; preds = %.lr.ph1538
-  %i.iz = getelementptr inbounds i8, ptr %i.iu, i64 -7 ; 2 uses
+  %i.iz = getelementptr inbounds i8, ptr %i.iu, i64 -7 ; 3 uses
   %i.ja = icmp ult ptr %.promoted1527, %i.iz
   br i1 %i.ja, label %.noexc214.preheader, label %.thread744
 
@@ -457,10 +471,19 @@ bb.ax:                                            ; preds = %.lr.ph1538
   %i.ji = xor i64 %i.jh, -9187201950435737472
   %i.jj = and i64 %i.ji, %i.jg                    ; 2 uses
   %.not.i.i213331 = icmp eq i64 %i.jj, 0
-  br i1 %.not.i.i213331, label %.critedge.i.i, label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from.
+  br i1 %.not.i.i213331, label %.critedge.i.i.preheader, label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from.
 
-.noexc214:                                        ; preds = %.critedge.i.i
-  %i.jk = load i64, ptr %i.jt, align 8, !tbaa !431 ; 3 uses
+.critedge.i.i.preheader:                          ; preds = %.noexc214.preheader
+  %9 = getelementptr inbounds nuw i8, ptr %.promoted1527, i64 8 ; 3 uses
+  %10 = icmp ult ptr %9, %i.iz
+  br i1 %10, label %.noexc214.lr.ph, label %.thread744.from..critedge.i.i, !llvm.loop !8854
+
+.noexc214.lr.ph:                                  ; preds = %.critedge.i.i.preheader
+  br label %.noexc214, !llvm.loop !8854
+
+.noexc214:                                        ; preds = %.noexc214.lr.ph, %.critedge.i.i
+  %11 = phi ptr [ %9, %.noexc214.lr.ph ], [ %i.jt, %.critedge.i.i ] ; 4 uses
+  %i.jk = load i64, ptr %11, align 8, !tbaa !431  ; 3 uses
   %i.jl = xor i64 %i.jk, 2459565876494606882
   %i.jm = add i64 %i.jl, -72340172838076673
   %i.jn = xor i64 %i.jk, 6655295901103053916
@@ -472,22 +495,25 @@ bb.ax:                                            ; preds = %.lr.ph1538
   %.not.i.i213 = icmp eq i64 %i.js, 0
   br i1 %.not.i.i213, label %.critedge.i.i, label %.noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge, !llvm.loop !8854
 
-.critedge.i.i:                                    ; preds = %.noexc214.preheader, %.noexc214
-  %8 = phi ptr [ %i.jt, %.noexc214 ], [ %.promoted1527, %.noexc214.preheader ]
-  %i.jt = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 7 uses
+.critedge.i.i:                                    ; preds = %.noexc214
+  %i.jt = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   %i.ju = icmp ult ptr %i.jt, %i.iz
-  br i1 %i.ju, label %.noexc214, label %.thread744.from..critedge.i.i, !llvm.loop !8854
+  br i1 %i.ju, label %.noexc214, label %.critedge.i.i..thread744.from..critedge.i.i_crit_edge, !llvm.loop !8854
 
-.thread744.from..critedge.i.i:                    ; preds = %.critedge.i.i
-  store ptr %i.jt, ptr %.reload.addr3403, align 8, !tbaa !1150
+.critedge.i.i..thread744.from..critedge.i.i_crit_edge: ; preds = %.critedge.i.i
+  br label %.thread744.from..critedge.i.i, !llvm.loop !8854
+
+.thread744.from..critedge.i.i:                    ; preds = %.critedge.i.i..thread744.from..critedge.i.i_crit_edge, %.critedge.i.i.preheader
+  %.lcssa1430 = phi ptr [ %i.jt, %.critedge.i.i..thread744.from..critedge.i.i_crit_edge ], [ %9, %.critedge.i.i.preheader ] ; 2 uses
+  store ptr %.lcssa1430, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.thread744, !llvm.loop !8854
 
 .noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge: ; preds = %.noexc214
-  store ptr %i.jt, ptr %.reload.addr3403, align 8, !tbaa !1150
+  store ptr %11, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from.
 
 _ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from.: ; preds = %.noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge, %.noexc214.preheader
-  %.lcssa225 = phi ptr [ %i.jt, %.noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge ], [ %.promoted1527, %.noexc214.preheader ]
+  %.lcssa225 = phi ptr [ %11, %.noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge ], [ %.promoted1527, %.noexc214.preheader ]
   %.lcssa223 = phi i64 [ %i.js, %.noexc214._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from._crit_edge ], [ %i.jj, %.noexc214.preheader ]
   %i.jv = tail call range(i64 7, 65) i64 @llvm.cttz.i64(i64 %.lcssa223, i1 true)
   %i.jw = lshr i64 %i.jv, 3
@@ -497,7 +523,7 @@ _ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i.from.: ; preds = %.no
   br label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i
 
 .thread744:                                       ; preds = %bb.ax, %.lr.ph1538, %.thread744.from..critedge.i.i
-  %.promoted1528 = phi ptr [ %i.jt, %.thread744.from..critedge.i.i ], [ %.promoted1527, %.lr.ph1538 ], [ %.promoted1527, %bb.ax ] ; 2 uses
+  %.promoted1528 = phi ptr [ %.lcssa1430, %.thread744.from..critedge.i.i ], [ %.promoted1527, %.lr.ph1538 ], [ %.promoted1527, %bb.ax ] ; 2 uses
   %i.jy = icmp ult ptr %.promoted1528, %i.iu
   br i1 %i.jy, label %.lr.ph1529, label %.thread744._crit_edge
 
@@ -900,7 +926,7 @@ _ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i.from..noexc73: ; preds = %.noexc73
   br label %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i, !llvm.loop !8853
 
 _ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i:          ; preds = %bb.dv, %.noexc55.preheader, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i.from..noexc73
-  %.lcssa980 = phi ptr [ %.promoted16741677, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i.from..noexc73 ], [ %i.zr, %.noexc55.preheader ], [ %.promoted167416761684, %bb.dv ] ; 10 uses
+  %.lcssa980 = phi ptr [ %.promoted16741677, %_ZN6iguana7skip_wsIRPKcEEvOT_S5_.exit.i.from..noexc73 ], [ %i.zr, %.noexc55.preheader ], [ %.promoted167416761684, %bb.dv ] ; 11 uses
   %i.abl = icmp eq ptr %i.yi, %.lcssa980
   br i1 %i.abl, label %bb.ec, label %bb.ed, !prof !430
 
@@ -1000,7 +1026,7 @@ bb.eh:                                            ; preds = %bb.eg
   br i1 %i.aci, label %bb.ei, label %.thread755, !prof !723
 
 bb.ei:                                            ; preds = %.noexc74
-  %i.acj = getelementptr inbounds i8, ptr %i.yi, i64 -7 ; 2 uses
+  %i.acj = getelementptr inbounds i8, ptr %i.yi, i64 -7 ; 3 uses
   %i.ack = icmp ult ptr %.ptr2353, %i.acj
   br i1 %i.ack, label %.noexc207.preheader, label %.thread755
 
@@ -1015,10 +1041,20 @@ bb.ei:                                            ; preds = %.noexc74
   %i.acs = xor i64 %i.acr, -9187201950435737472
   %i.act = and i64 %i.acs, %i.acq                 ; 2 uses
   %.not.i205353 = icmp eq i64 %i.act, 0
-  br i1 %.not.i205353, label %.critedge.i206, label %.noexc75.from.
+  br i1 %.not.i205353, label %.critedge.i206.preheader, label %.noexc75.from.
 
-.noexc207:                                        ; preds = %.critedge.i206
-  %i.acu = load i64, ptr %.ptr2354, align 8, !tbaa !431 ; 3 uses
+.critedge.i206.preheader:                         ; preds = %.noexc207.preheader
+  %.ptr23541529 = getelementptr inbounds nuw i8, ptr %.lcssa980, i64 9 ; 3 uses
+  %12 = icmp ult ptr %.ptr23541529, %i.acj
+  br i1 %12, label %.noexc207.lr.ph, label %.thread755.from..critedge.i206, !llvm.loop !8854
+
+.noexc207.lr.ph:                                  ; preds = %.critedge.i206.preheader
+  br label %.noexc207, !llvm.loop !8854
+
+.noexc207:                                        ; preds = %.noexc207.lr.ph, %.critedge.i206
+  %.ptr23541531 = phi ptr [ %.ptr23541529, %.noexc207.lr.ph ], [ %.ptr2354, %.critedge.i206 ] ; 2 uses
+  %.add23471530 = phi i64 [ 9, %.noexc207.lr.ph ], [ %.add2347, %.critedge.i206 ] ; 2 uses
+  %i.acu = load i64, ptr %.ptr23541531, align 8, !tbaa !431 ; 3 uses
   %i.acv = xor i64 %i.acu, 2459565876494606882
   %i.acw = add i64 %i.acv, -72340172838076673
   %i.acx = xor i64 %i.acu, 6655295901103053916
@@ -1030,23 +1066,27 @@ bb.ei:                                            ; preds = %.noexc74
   %.not.i205 = icmp eq i64 %i.adc, 0
   br i1 %.not.i205, label %.critedge.i206, label %.noexc207..noexc75.from._crit_edge, !llvm.loop !8854
 
-.critedge.i206:                                   ; preds = %.noexc207.preheader, %.noexc207
-  %.idx2343354 = phi i64 [ %.add2347, %.noexc207 ], [ 1, %.noexc207.preheader ]
-  %.add2347 = add nuw nsw i64 %.idx2343354, 8     ; 4 uses
-  %.ptr2354 = getelementptr inbounds nuw i8, ptr %.lcssa980, i64 %.add2347 ; 4 uses
+.critedge.i206:                                   ; preds = %.noexc207
+  %.add2347 = add nuw nsw i64 %.add23471530, 8    ; 3 uses
+  %.ptr2354 = getelementptr inbounds nuw i8, ptr %.lcssa980, i64 %.add2347 ; 3 uses
   %i.add = icmp ult ptr %.ptr2354, %i.acj
-  br i1 %i.add, label %.noexc207, label %.thread755.from..critedge.i206, !llvm.loop !8854
+  br i1 %i.add, label %.noexc207, label %.critedge.i206..thread755.from..critedge.i206_crit_edge, !llvm.loop !8854
 
-.thread755.from..critedge.i206:                   ; preds = %.critedge.i206
-  store ptr %.ptr2354, ptr %.reload.addr3403, align 8, !tbaa !1150
+.critedge.i206..thread755.from..critedge.i206_crit_edge: ; preds = %.critedge.i206
+  br label %.thread755.from..critedge.i206, !llvm.loop !8854
+
+.thread755.from..critedge.i206:                   ; preds = %.critedge.i206..thread755.from..critedge.i206_crit_edge, %.critedge.i206.preheader
+  %.add2347.lcssa = phi i64 [ %.add2347, %.critedge.i206..thread755.from..critedge.i206_crit_edge ], [ 9, %.critedge.i206.preheader ]
+  %.ptr2354.lcssa = phi ptr [ %.ptr2354, %.critedge.i206..thread755.from..critedge.i206_crit_edge ], [ %.ptr23541529, %.critedge.i206.preheader ]
+  store ptr %.ptr2354.lcssa, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.thread755, !llvm.loop !8854
 
 .noexc207..noexc75.from._crit_edge:               ; preds = %.noexc207
-  store ptr %.ptr2354, ptr %.reload.addr3403, align 8, !tbaa !1150
+  store ptr %.ptr23541531, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.noexc75.from.
 
 .noexc75.from.:                                   ; preds = %.noexc207..noexc75.from._crit_edge, %.noexc207.preheader
-  %.idx2343.lcssa = phi i64 [ %.add2347, %.noexc207..noexc75.from._crit_edge ], [ 1, %.noexc207.preheader ]
+  %.idx2343.lcssa = phi i64 [ %.add23471530, %.noexc207..noexc75.from._crit_edge ], [ 1, %.noexc207.preheader ]
   %.lcssa187 = phi i64 [ %i.adc, %.noexc207..noexc75.from._crit_edge ], [ %i.act, %.noexc207.preheader ]
   %i.ade = tail call range(i64 7, 65) i64 @llvm.cttz.i64(i64 %.lcssa187, i1 true)
   %i.adf = lshr i64 %i.ade, 3
@@ -1057,7 +1097,7 @@ bb.ei:                                            ; preds = %.noexc74
   br label %.noexc75
 
 .thread755:                                       ; preds = %bb.ei, %.noexc74, %.thread755.from..critedge.i206
-  %.promoted1689.idx = phi i64 [ %.add2347, %.thread755.from..critedge.i206 ], [ 1, %.noexc74 ], [ 1, %bb.ei ] ; 2 uses
+  %.promoted1689.idx = phi i64 [ %.add2347.lcssa, %.thread755.from..critedge.i206 ], [ 1, %.noexc74 ], [ 1, %bb.ei ] ; 2 uses
   %.promoted1689.ptr = getelementptr inbounds nuw i8, ptr %.lcssa980, i64 %.promoted1689.idx
   %i.adg = icmp ult ptr %.promoted1689.ptr, %i.yi
   br i1 %i.adg, label %.lr.ph1690, label %.thread755._crit_edge
@@ -1128,7 +1168,7 @@ bb.el:                                            ; preds = %bb.ek, %bb.ej
   br i1 %i.adw, label %bb.em, label %.thread756, !prof !723
 
 bb.em:                                            ; preds = %.from..lr.ph1707
-  %i.adx = getelementptr inbounds i8, ptr %i.ads, i64 -7 ; 2 uses
+  %i.adx = getelementptr inbounds i8, ptr %i.ads, i64 -7 ; 3 uses
   %i.ady = icmp ult ptr %.promoted1696, %i.adx
   br i1 %i.ady, label %.noexc225.preheader, label %.thread756
 
@@ -1143,10 +1183,19 @@ bb.em:                                            ; preds = %.from..lr.ph1707
   %i.aeg = xor i64 %i.aef, -9187201950435737472
   %i.aeh = and i64 %i.aeg, %i.aee                 ; 2 uses
   %.not.i.i223358 = icmp eq i64 %i.aeh, 0
-  br i1 %.not.i.i223358, label %.critedge.i.i224, label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from.
+  br i1 %.not.i.i223358, label %.critedge.i.i224.preheader, label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from.
 
-.noexc225:                                        ; preds = %.critedge.i.i224
-  %i.aei = load i64, ptr %i.aer, align 8, !tbaa !431 ; 3 uses
+.critedge.i.i224.preheader:                       ; preds = %.noexc225.preheader
+  %13 = getelementptr inbounds nuw i8, ptr %.promoted1696, i64 8 ; 3 uses
+  %14 = icmp ult ptr %13, %i.adx
+  br i1 %14, label %.noexc225.lr.ph, label %.thread756.from..critedge.i.i224, !llvm.loop !8854
+
+.noexc225.lr.ph:                                  ; preds = %.critedge.i.i224.preheader
+  br label %.noexc225, !llvm.loop !8854
+
+.noexc225:                                        ; preds = %.noexc225.lr.ph, %.critedge.i.i224
+  %15 = phi ptr [ %13, %.noexc225.lr.ph ], [ %i.aer, %.critedge.i.i224 ] ; 4 uses
+  %i.aei = load i64, ptr %15, align 8, !tbaa !431 ; 3 uses
   %i.aej = xor i64 %i.aei, 2459565876494606882
   %i.aek = add i64 %i.aej, -72340172838076673
   %i.ael = xor i64 %i.aei, 6655295901103053916
@@ -1158,22 +1207,25 @@ bb.em:                                            ; preds = %.from..lr.ph1707
   %.not.i.i223 = icmp eq i64 %i.aeq, 0
   br i1 %.not.i.i223, label %.critedge.i.i224, label %.noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge, !llvm.loop !8854
 
-.critedge.i.i224:                                 ; preds = %.noexc225.preheader, %.noexc225
-  %9 = phi ptr [ %i.aer, %.noexc225 ], [ %.promoted1696, %.noexc225.preheader ]
-  %i.aer = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 7 uses
+.critedge.i.i224:                                 ; preds = %.noexc225
+  %i.aer = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 3 uses
   %i.aes = icmp ult ptr %i.aer, %i.adx
-  br i1 %i.aes, label %.noexc225, label %.thread756.from..critedge.i.i224, !llvm.loop !8854
+  br i1 %i.aes, label %.noexc225, label %.critedge.i.i224..thread756.from..critedge.i.i224_crit_edge, !llvm.loop !8854
 
-.thread756.from..critedge.i.i224:                 ; preds = %.critedge.i.i224
-  store ptr %i.aer, ptr %.reload.addr3403, align 8, !tbaa !1150
+.critedge.i.i224..thread756.from..critedge.i.i224_crit_edge: ; preds = %.critedge.i.i224
+  br label %.thread756.from..critedge.i.i224, !llvm.loop !8854
+
+.thread756.from..critedge.i.i224:                 ; preds = %.critedge.i.i224..thread756.from..critedge.i.i224_crit_edge, %.critedge.i.i224.preheader
+  %.lcssa1402 = phi ptr [ %i.aer, %.critedge.i.i224..thread756.from..critedge.i.i224_crit_edge ], [ %13, %.critedge.i.i224.preheader ] ; 2 uses
+  store ptr %.lcssa1402, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %.thread756, !llvm.loop !8854
 
 .noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge: ; preds = %.noexc225
-  store ptr %i.aer, ptr %.reload.addr3403, align 8, !tbaa !1150
+  store ptr %15, ptr %.reload.addr3403, align 8, !tbaa !1150
   br label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from.
 
 _ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from.: ; preds = %.noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge, %.noexc225.preheader
-  %.lcssa195 = phi ptr [ %i.aer, %.noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge ], [ %.promoted1696, %.noexc225.preheader ]
+  %.lcssa195 = phi ptr [ %15, %.noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge ], [ %.promoted1696, %.noexc225.preheader ]
   %.lcssa193 = phi i64 [ %i.aeq, %.noexc225._ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from._crit_edge ], [ %i.aeh, %.noexc225.preheader ]
   %i.aet = tail call range(i64 7, 65) i64 @llvm.cttz.i64(i64 %.lcssa193, i1 true)
   %i.aeu = lshr i64 %i.aet, 3
@@ -1183,7 +1235,7 @@ _ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222.from.: ; preds = %
   br label %_ZN6iguana25skip_till_escape_or_qouteIRPKcEEvOT_S5_.exit.i222
 
 .thread756:                                       ; preds = %bb.em, %.from..lr.ph1707, %.thread756.from..critedge.i.i224
-  %.promoted1697 = phi ptr [ %i.aer, %.thread756.from..critedge.i.i224 ], [ %.promoted1696, %.from..lr.ph1707 ], [ %.promoted1696, %bb.em ] ; 2 uses
+  %.promoted1697 = phi ptr [ %.lcssa1402, %.thread756.from..critedge.i.i224 ], [ %.promoted1696, %.from..lr.ph1707 ], [ %.promoted1696, %bb.em ] ; 2 uses
   %i.aew = icmp ult ptr %.promoted1697, %i.ads
   br i1 %i.aew, label %.lr.ph1698, label %.thread756._crit_edge
 

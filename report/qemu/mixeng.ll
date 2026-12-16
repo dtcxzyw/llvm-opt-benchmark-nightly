@@ -204,7 +204,7 @@ define dso_local void @st_rate_flow_mix(ptr nofree noundef captures(none) %0, pt
 bb.a:
   %i.a = load i64, ptr %3, align 8                ; 3 uses
   %.idx = shl nuw nsw i64 %i.a, 4
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 %.idx ; 2 uses
   %i.c = load i64, ptr %4, align 8                ; 2 uses
   %i.d = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -335,19 +335,16 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %.sroa.015.0.copyload = load i64, ptr %i.ba, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
-  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %5 = load <2 x i64>, ptr %i.ba, align 8
+  %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %.pre = load i64, ptr %0, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.j, %bb.e
   %i.bc = phi i64 [ %.pre, %bb.e ], [ %i.cc, %bb.j ] ; 3 uses
   %.070 = phi ptr [ %2, %bb.e ], [ %i.bz, %bb.j ] ; 6 uses
-  %.069 = phi ptr [ %1, %bb.e ], [ %.1.lcssa, %bb.j ] ; 2 uses
-  %.sroa.015.0 = phi i64 [ %.sroa.015.0.copyload, %bb.e ], [ %.sroa.015.1.lcssa, %bb.j ]
-  %.sroa.7.0 = phi i64 [ %.sroa.7.0.copyload, %bb.e ], [ %.sroa.7.1.lcssa, %bb.j ]
+  %.069 = phi ptr [ %1, %bb.e ], [ %.1.lcssa, %bb.j ] ; 3 uses
+  %6 = phi <2 x i64> [ %5, %bb.e ], [ %14, %bb.j ]
   %i.bd = lshr i64 %i.bc, 32                      ; 2 uses
   %.promoted = load i32, ptr %i.bb, align 8       ; 3 uses
   %i.be = zext i32 %.promoted to i64
@@ -356,29 +353,35 @@ bb.f:                                             ; preds = %bb.j, %bb.e
 
 .lr.ph.preheader:                                 ; preds = %bb.f
   %i.bf = trunc nuw i64 %i.bd to i32
-  br label %.lr.ph
+  %7 = getelementptr inbounds nuw i8, ptr %.069, i64 16 ; 3 uses
+  %8 = load <2 x i64>, ptr %.069, align 8         ; 2 uses
+  %9 = add i32 %.promoted, 1                      ; 2 uses
+  store i32 %9, ptr %i.bb, align 8
+  %.not79135 = icmp ult ptr %7, %i.b
+  br i1 %.not79135, label %.lr.ph138, label %.lr.ph.preheader..loopexit.loopexit_crit_edge, !llvm.loop !128
 
-bb.g:                                             ; preds = %.lr.ph
-  %.not = icmp ugt i32 %i.bg, %i.bf
+.lr.ph138:                                        ; preds = %.lr.ph.preheader
+  br label %bb.g, !llvm.loop !128
+
+bb.g:                                             ; preds = %.lr.ph138, %.lr.ph
+  %10 = phi i32 [ %9, %.lr.ph138 ], [ %i.bg, %.lr.ph ] ; 3 uses
+  %11 = phi ptr [ %7, %.lr.ph138 ], [ %.sroa.7.0..sroa_idx18, %.lr.ph ] ; 3 uses
+  %12 = phi <2 x i64> [ %8, %.lr.ph138 ], [ %13, %.lr.ph ]
+  %.not = icmp ugt i32 %10, %i.bf
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !128
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.g
-  %.193 = phi ptr [ %6, %bb.g ], [ %.069, %.lr.ph.preheader ] ; 3 uses
-  %5 = phi i32 [ %i.bg, %bb.g ], [ %.promoted, %.lr.ph.preheader ]
-  %6 = getelementptr inbounds nuw i8, ptr %.193, i64 16 ; 4 uses
-  %.sroa.015.0.copyload16 = load i64, ptr %.193, align 8 ; 2 uses
-  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %.193, i64 8
-  %.sroa.7.0.copyload19 = load i64, ptr %.sroa.7.0..sroa_idx18, align 8 ; 2 uses
-  %i.bg = add i32 %5, 1                           ; 4 uses
+.lr.ph:                                           ; preds = %bb.g
+  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
+  %13 = load <2 x i64>, ptr %11, align 8          ; 2 uses
+  %i.bg = add i32 %10, 1                          ; 2 uses
   store i32 %i.bg, ptr %i.bb, align 8
-  %.not79 = icmp ult ptr %6, %i.b
-  br i1 %.not79, label %bb.g, label %.loopexit, !llvm.loop !128
+  %.not79 = icmp ult ptr %.sroa.7.0..sroa_idx18, %i.b
+  br i1 %.not79, label %bb.g, label %.lr.ph..loopexit.loopexit_crit_edge, !llvm.loop !128
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.f
-  %.1.lcssa = phi ptr [ %.069, %bb.f ], [ %6, %bb.g ] ; 4 uses
-  %.sroa.015.1.lcssa = phi i64 [ %.sroa.015.0, %bb.f ], [ %.sroa.015.0.copyload16, %bb.g ] ; 3 uses
-  %.sroa.7.1.lcssa = phi i64 [ %.sroa.7.0, %bb.f ], [ %.sroa.7.0.copyload19, %bb.g ] ; 3 uses
-  %.lcssa82 = phi i32 [ %.promoted, %bb.f ], [ %i.bg, %bb.g ]
+  %.1.lcssa = phi ptr [ %.069, %bb.f ], [ %11, %bb.g ] ; 4 uses
+  %.lcssa82 = phi i32 [ %.promoted, %bb.f ], [ %10, %bb.g ]
+  %14 = phi <2 x i64> [ %6, %bb.f ], [ %12, %bb.g ] ; 4 uses
   %.not78 = icmp ult ptr %.070, %i.d
   br i1 %.not78, label %bb.h, label %.loopexit
 
@@ -399,11 +402,13 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.bj = phi i64 [ %i.bi, %bb.i ], [ %i.bc, %bb.h ]
   %i.bk = and i64 %i.bj, 4294967295               ; 3 uses
   %i.bl = xor i64 %i.bk, 4294967295               ; 2 uses
-  %i.bm = mul i64 %i.bl, %.sroa.015.1.lcssa
+  %15 = extractelement <2 x i64> %14, i64 0
+  %i.bm = mul i64 %i.bl, %15
   %i.bn = mul i64 %i.bk, %.sroa.013.0.copyload
   %i.bo = add i64 %i.bm, %i.bn
   %i.bp = ashr i64 %i.bo, 32
-  %i.bq = mul i64 %i.bl, %.sroa.7.1.lcssa
+  %16 = extractelement <2 x i64> %14, i64 1
+  %i.bq = mul i64 %i.bl, %16
   %i.br = mul i64 %i.bk, %.sroa.514.0.copyload
   %i.bs = add i64 %i.bq, %i.br
   %i.bt = ashr i64 %i.bs, 32
@@ -421,10 +426,15 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   store i64 %i.cc, ptr %0, align 8
   br label %bb.f
 
-.loopexit:                                        ; preds = %._crit_edge, %.lr.ph
-  %.2 = phi ptr [ %6, %.lr.ph ], [ %.1.lcssa, %._crit_edge ]
-  %.sroa.015.2 = phi i64 [ %.sroa.015.0.copyload16, %.lr.ph ], [ %.sroa.015.1.lcssa, %._crit_edge ]
-  %.sroa.7.2 = phi i64 [ %.sroa.7.0.copyload19, %.lr.ph ], [ %.sroa.7.1.lcssa, %._crit_edge ]
+.lr.ph.preheader..loopexit.loopexit_crit_edge:    ; preds = %.lr.ph.preheader
+  br label %.loopexit, !llvm.loop !128
+
+.lr.ph..loopexit.loopexit_crit_edge:              ; preds = %.lr.ph
+  br label %.loopexit, !llvm.loop !128
+
+.loopexit:                                        ; preds = %._crit_edge, %.lr.ph.preheader..loopexit.loopexit_crit_edge, %.lr.ph..loopexit.loopexit_crit_edge
+  %.2 = phi ptr [ %7, %.lr.ph.preheader..loopexit.loopexit_crit_edge ], [ %.sroa.7.0..sroa_idx18, %.lr.ph..loopexit.loopexit_crit_edge ], [ %.1.lcssa, %._crit_edge ]
+  %17 = phi <2 x i64> [ %8, %.lr.ph.preheader..loopexit.loopexit_crit_edge ], [ %13, %.lr.ph..loopexit.loopexit_crit_edge ], [ %14, %._crit_edge ]
   %i.cd = ptrtoint ptr %.2 to i64
   %i.ce = ptrtoint ptr %1 to i64
   %i.cf = sub i64 %i.cd, %i.ce
@@ -435,8 +445,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.cj = sub i64 %i.ch, %i.ci
   %i.ck = ashr exact i64 %i.cj, 4
   store i64 %i.ck, ptr %4, align 8
-  store i64 %.sroa.015.2, ptr %i.ba, align 8
-  store i64 %.sroa.7.2, ptr %.sroa.7.0..sroa_idx, align 8
+  store <2 x i64> %17, ptr %i.ba, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %.loopexit, %bb.d, %._crit_edge102
@@ -448,7 +457,7 @@ define dso_local void @st_rate_flow(ptr nofree noundef captures(none) %0, ptr no
 bb.a:
   %i.a = load i64, ptr %3, align 8                ; 3 uses
   %.idx = shl nuw nsw i64 %i.a, 4
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 %.idx ; 2 uses
   %i.c = load i64, ptr %4, align 8                ; 2 uses
   %i.d = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -563,19 +572,16 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %.sroa.015.0.copyload = load i64, ptr %i.am, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
-  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %5 = load <2 x i64>, ptr %i.am, align 8
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %.pre = load i64, ptr %0, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.j, %bb.e
   %i.ao = phi i64 [ %.pre, %bb.e ], [ %i.bk, %bb.j ] ; 3 uses
   %.070 = phi ptr [ %2, %bb.e ], [ %i.bh, %bb.j ] ; 5 uses
-  %.069 = phi ptr [ %1, %bb.e ], [ %.1.lcssa, %bb.j ] ; 2 uses
-  %.sroa.015.0 = phi i64 [ %.sroa.015.0.copyload, %bb.e ], [ %.sroa.015.1.lcssa, %bb.j ]
-  %.sroa.7.0 = phi i64 [ %.sroa.7.0.copyload, %bb.e ], [ %.sroa.7.1.lcssa, %bb.j ]
+  %.069 = phi ptr [ %1, %bb.e ], [ %.1.lcssa, %bb.j ] ; 3 uses
+  %6 = phi <2 x i64> [ %5, %bb.e ], [ %14, %bb.j ]
   %i.ap = lshr i64 %i.ao, 32                      ; 2 uses
   %.promoted = load i32, ptr %i.an, align 8       ; 3 uses
   %i.aq = zext i32 %.promoted to i64
@@ -584,29 +590,35 @@ bb.f:                                             ; preds = %bb.j, %bb.e
 
 .lr.ph.preheader:                                 ; preds = %bb.f
   %i.ar = trunc nuw i64 %i.ap to i32
-  br label %.lr.ph
+  %7 = getelementptr inbounds nuw i8, ptr %.069, i64 16 ; 3 uses
+  %8 = load <2 x i64>, ptr %.069, align 8         ; 2 uses
+  %9 = add i32 %.promoted, 1                      ; 2 uses
+  store i32 %9, ptr %i.an, align 8
+  %.not79135 = icmp ult ptr %7, %i.b
+  br i1 %.not79135, label %.lr.ph138, label %.lr.ph.preheader..loopexit.loopexit_crit_edge, !llvm.loop !136
 
-bb.g:                                             ; preds = %.lr.ph
-  %.not = icmp ugt i32 %i.as, %i.ar
+.lr.ph138:                                        ; preds = %.lr.ph.preheader
+  br label %bb.g, !llvm.loop !136
+
+bb.g:                                             ; preds = %.lr.ph138, %.lr.ph
+  %10 = phi i32 [ %9, %.lr.ph138 ], [ %i.as, %.lr.ph ] ; 3 uses
+  %11 = phi ptr [ %7, %.lr.ph138 ], [ %.sroa.7.0..sroa_idx18, %.lr.ph ] ; 3 uses
+  %12 = phi <2 x i64> [ %8, %.lr.ph138 ], [ %13, %.lr.ph ]
+  %.not = icmp ugt i32 %10, %i.ar
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !136
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.g
-  %.193 = phi ptr [ %6, %bb.g ], [ %.069, %.lr.ph.preheader ] ; 3 uses
-  %5 = phi i32 [ %i.as, %bb.g ], [ %.promoted, %.lr.ph.preheader ]
-  %6 = getelementptr inbounds nuw i8, ptr %.193, i64 16 ; 4 uses
-  %.sroa.015.0.copyload16 = load i64, ptr %.193, align 8 ; 2 uses
-  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %.193, i64 8
-  %.sroa.7.0.copyload19 = load i64, ptr %.sroa.7.0..sroa_idx18, align 8 ; 2 uses
-  %i.as = add i32 %5, 1                           ; 4 uses
+.lr.ph:                                           ; preds = %bb.g
+  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 3 uses
+  %13 = load <2 x i64>, ptr %11, align 8          ; 2 uses
+  %i.as = add i32 %10, 1                          ; 2 uses
   store i32 %i.as, ptr %i.an, align 8
-  %.not79 = icmp ult ptr %6, %i.b
-  br i1 %.not79, label %bb.g, label %.loopexit, !llvm.loop !136
+  %.not79 = icmp ult ptr %.sroa.7.0..sroa_idx18, %i.b
+  br i1 %.not79, label %bb.g, label %.lr.ph..loopexit.loopexit_crit_edge, !llvm.loop !136
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.f
-  %.1.lcssa = phi ptr [ %.069, %bb.f ], [ %6, %bb.g ] ; 4 uses
-  %.sroa.015.1.lcssa = phi i64 [ %.sroa.015.0, %bb.f ], [ %.sroa.015.0.copyload16, %bb.g ] ; 3 uses
-  %.sroa.7.1.lcssa = phi i64 [ %.sroa.7.0, %bb.f ], [ %.sroa.7.0.copyload19, %bb.g ] ; 3 uses
-  %.lcssa82 = phi i32 [ %.promoted, %bb.f ], [ %i.as, %bb.g ]
+  %.1.lcssa = phi ptr [ %.069, %bb.f ], [ %11, %bb.g ] ; 4 uses
+  %.lcssa82 = phi i32 [ %.promoted, %bb.f ], [ %10, %bb.g ]
+  %14 = phi <2 x i64> [ %6, %bb.f ], [ %12, %bb.g ] ; 4 uses
   %.not78 = icmp ult ptr %.070, %i.d
   br i1 %.not78, label %bb.h, label %.loopexit
 
@@ -627,11 +639,13 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.av = phi i64 [ %i.au, %bb.i ], [ %i.ao, %bb.h ]
   %i.aw = and i64 %i.av, 4294967295               ; 3 uses
   %i.ax = xor i64 %i.aw, 4294967295               ; 2 uses
-  %i.ay = mul i64 %i.ax, %.sroa.015.1.lcssa
+  %15 = extractelement <2 x i64> %14, i64 0
+  %i.ay = mul i64 %i.ax, %15
   %i.az = mul i64 %i.aw, %.sroa.013.0.copyload
   %i.ba = add i64 %i.ay, %i.az
   %i.bb = ashr i64 %i.ba, 32
-  %i.bc = mul i64 %i.ax, %.sroa.7.1.lcssa
+  %16 = extractelement <2 x i64> %14, i64 1
+  %i.bc = mul i64 %i.ax, %16
   %i.bd = mul i64 %i.aw, %.sroa.514.0.copyload
   %i.be = add i64 %i.bc, %i.bd
   %i.bf = ashr i64 %i.be, 32
@@ -645,10 +659,15 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   store i64 %i.bk, ptr %0, align 8
   br label %bb.f
 
-.loopexit:                                        ; preds = %._crit_edge, %.lr.ph
-  %.2 = phi ptr [ %6, %.lr.ph ], [ %.1.lcssa, %._crit_edge ]
-  %.sroa.015.2 = phi i64 [ %.sroa.015.0.copyload16, %.lr.ph ], [ %.sroa.015.1.lcssa, %._crit_edge ]
-  %.sroa.7.2 = phi i64 [ %.sroa.7.0.copyload19, %.lr.ph ], [ %.sroa.7.1.lcssa, %._crit_edge ]
+.lr.ph.preheader..loopexit.loopexit_crit_edge:    ; preds = %.lr.ph.preheader
+  br label %.loopexit, !llvm.loop !136
+
+.lr.ph..loopexit.loopexit_crit_edge:              ; preds = %.lr.ph
+  br label %.loopexit, !llvm.loop !136
+
+.loopexit:                                        ; preds = %._crit_edge, %.lr.ph.preheader..loopexit.loopexit_crit_edge, %.lr.ph..loopexit.loopexit_crit_edge
+  %.2 = phi ptr [ %7, %.lr.ph.preheader..loopexit.loopexit_crit_edge ], [ %.sroa.7.0..sroa_idx18, %.lr.ph..loopexit.loopexit_crit_edge ], [ %.1.lcssa, %._crit_edge ]
+  %17 = phi <2 x i64> [ %8, %.lr.ph.preheader..loopexit.loopexit_crit_edge ], [ %13, %.lr.ph..loopexit.loopexit_crit_edge ], [ %14, %._crit_edge ]
   %i.bl = ptrtoint ptr %.2 to i64
   %i.bm = ptrtoint ptr %1 to i64
   %i.bn = sub i64 %i.bl, %i.bm
@@ -659,8 +678,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   %i.br = sub i64 %i.bp, %i.bq
   %i.bs = ashr exact i64 %i.br, 4
   store i64 %i.bs, ptr %4, align 8
-  store i64 %.sroa.015.2, ptr %i.am, align 8
-  store i64 %.sroa.7.2, ptr %.sroa.7.0..sroa_idx, align 8
+  store <2 x i64> %17, ptr %i.am, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %.loopexit, %bb.d, %._crit_edge102

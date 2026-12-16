@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %.lr.ph1637, %bb.em
 
 bb.j:                                             ; preds = %.lr.ph1615, %.loopexit1050
   %.0836.neg1614 = phi i32 [ 0, %.lr.ph1615 ], [ %.0836.neg, %.loopexit1050 ] ; 4 uses
-  %.07321613 = phi ptr [ %i.bd, %.lr.ph1615 ], [ %.10, %.loopexit1050 ] ; 11 uses
+  %.07321613 = phi ptr [ %i.bd, %.lr.ph1615 ], [ %.10, %.loopexit1050 ] ; 16 uses
   %.07341612 = phi i32 [ %i.bc, %.lr.ph1615 ], [ %.10744, %.loopexit1050 ] ; 17 uses
   %.07481611 = phi ptr [ %i.bb, %.lr.ph1615 ], [ %.8756, %.loopexit1050 ] ; 29 uses
   %.17601610 = phi ptr [ %.07591634, %.lr.ph1615 ], [ %.17, %.loopexit1050 ] ; 6 uses
@@ -284,17 +284,17 @@ bb.q:                                             ; preds = %bb.p
   br i1 %or.cond, label %.lr.ph1603, label %.loopexit
 
 .lr.ph1603:                                       ; preds = %bb.q
-  %i.ci = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg
-  br label %bb.r
+  %i.ci = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %.07321613, i64 4 ; 2 uses
+  %.not9632990 = icmp ult ptr %4, %i.ci
+  br i1 %.not9632990, label %bb.t, label %bb.s
 
-bb.r:                                             ; preds = %.lr.ph1603, %bb.t
-  %.17331602 = phi ptr [ %.07321613, %.lr.ph1603 ], [ %i.ct, %bb.t ] ; 3 uses
-  %.17351601 = phi i32 [ %.07341612, %.lr.ph1603 ], [ %i.cs, %bb.t ]
-  %i.cj = getelementptr inbounds nuw i8, ptr %.17331602, i64 4 ; 2 uses
+bb.r:                                             ; preds = %bb.t
+  %i.cj = getelementptr inbounds nuw i8, ptr %.173316022991, i64 12 ; 2 uses
   %.not963 = icmp ult ptr %i.cj, %i.ci
   br i1 %.not963, label %bb.t, label %bb.s
 
-bb.s:                                             ; preds = %bb.r
+bb.s:                                             ; preds = %.lr.ph1603, %bb.r
   %i.ck = load i32, ptr %i.ap, align 8, !tbaa !124
   %i.cl = load i32, ptr %i.aw, align 8, !tbaa !101
   %i.cm = and i32 %i.cl, 1024
@@ -306,12 +306,15 @@ bb.s:                                             ; preds = %bb.r
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax4Decode.module, ptr noundef nonnull @.str.33, i32 noundef %i.ck, ptr noundef nonnull %i.cn, i32 noundef %i.co) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.t:                                             ; preds = %bb.r
-  %i.cp = load i32, ptr %.17331602, align 4, !tbaa !6
-  %i.cq = load i32, ptr %i.cj, align 4, !tbaa !6
-  %i.cr = add i32 %i.cp, %.17351601
+bb.t:                                             ; preds = %.lr.ph1603, %bb.r
+  %5 = phi ptr [ %i.cj, %bb.r ], [ %4, %.lr.ph1603 ]
+  %.173516012992 = phi i32 [ %i.cs, %bb.r ], [ %.07341612, %.lr.ph1603 ]
+  %.173316022991 = phi ptr [ %i.ct, %bb.r ], [ %.07321613, %.lr.ph1603 ] ; 3 uses
+  %i.cp = load i32, ptr %.173316022991, align 4, !tbaa !6
+  %i.cq = load i32, ptr %5, align 4, !tbaa !6
+  %i.cr = add i32 %i.cp, %.173516012992
   %i.cs = add i32 %i.cr, %i.cq                    ; 3 uses
-  %i.ct = getelementptr inbounds nuw i8, ptr %.17331602, i64 8 ; 2 uses
+  %i.ct = getelementptr inbounds nuw i8, ptr %.173316022991, i64 8 ; 2 uses
   %.not1657 = icmp sgt i32 %i.cs, %.08361606
   br i1 %.not1657, label %.loopexit, label %bb.r
 
@@ -714,17 +717,17 @@ bb.bj:                                            ; preds = %bb.ao, %bb.bh
 .lr.ph1598:                                       ; preds = %.preheader1049
   %i.kc = load i32, ptr %i.av, align 8, !tbaa !127
   %i.kd = zext i32 %i.kc to i64
-  %i.ke = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.kd
-  br label %bb.bk
+  %i.ke = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.kd ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %.07321613, i64 4 ; 2 uses
+  %.not9522985 = icmp ult ptr %6, %i.ke
+  br i1 %.not9522985, label %bb.bm, label %bb.bl
 
-bb.bk:                                            ; preds = %.lr.ph1598, %bb.bm
-  %.31597 = phi ptr [ %.07321613, %.lr.ph1598 ], [ %i.kp, %bb.bm ] ; 3 uses
-  %.37371596 = phi i32 [ %.07341612, %.lr.ph1598 ], [ %i.ko, %bb.bm ]
-  %i.kf = getelementptr inbounds nuw i8, ptr %.31597, i64 4 ; 2 uses
+bb.bk:                                            ; preds = %bb.bm
+  %i.kf = getelementptr inbounds nuw i8, ptr %.315972986, i64 12 ; 2 uses
   %.not952 = icmp ult ptr %i.kf, %i.ke
   br i1 %.not952, label %bb.bm, label %bb.bl
 
-bb.bl:                                            ; preds = %bb.bk
+bb.bl:                                            ; preds = %.lr.ph1598, %bb.bk
   %i.kg = load i32, ptr %i.ap, align 8, !tbaa !124
   %i.kh = load i32, ptr %i.aw, align 8, !tbaa !101
   %i.ki = and i32 %i.kh, 1024
@@ -736,12 +739,15 @@ bb.bl:                                            ; preds = %bb.bk
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax4Decode.module, ptr noundef nonnull @.str.33, i32 noundef %i.kg, ptr noundef nonnull %i.kj, i32 noundef %i.kk) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.bm:                                            ; preds = %bb.bk
-  %i.kl = load i32, ptr %.31597, align 4, !tbaa !6
-  %i.km = load i32, ptr %i.kf, align 4, !tbaa !6
-  %i.kn = add i32 %i.kl, %.37371596
+bb.bm:                                            ; preds = %.lr.ph1598, %bb.bk
+  %7 = phi ptr [ %i.kf, %bb.bk ], [ %6, %.lr.ph1598 ]
+  %.373715962987 = phi i32 [ %i.ko, %bb.bk ], [ %.07341612, %.lr.ph1598 ]
+  %.315972986 = phi ptr [ %i.kp, %bb.bk ], [ %.07321613, %.lr.ph1598 ] ; 3 uses
+  %i.kl = load i32, ptr %.315972986, align 4, !tbaa !6
+  %i.km = load i32, ptr %7, align 4, !tbaa !6
+  %i.kn = add i32 %i.kl, %.373715962987
   %i.ko = add i32 %i.kn, %i.km                    ; 4 uses
-  %i.kp = getelementptr inbounds nuw i8, ptr %.31597, i64 8 ; 2 uses
+  %i.kp = getelementptr inbounds nuw i8, ptr %.315972986, i64 8 ; 2 uses
   %i.kq = icmp sle i32 %i.ko, %.5841
   %i.kr = icmp slt i32 %i.ko, %i.d
   %i.ks = select i1 %i.kq, i1 %i.kr, i1 false
@@ -754,17 +760,17 @@ bb.bn:                                            ; preds = %bb.p
   br i1 %or.cond1651, label %.lr.ph1593, label %.loopexit1062
 
 .lr.ph1593:                                       ; preds = %bb.bn
-  %i.ku = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg
-  br label %bb.bo
+  %i.ku = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %.07321613, i64 4 ; 2 uses
+  %.not9312980 = icmp ult ptr %8, %i.ku
+  br i1 %.not9312980, label %bb.bq, label %bb.bp
 
-bb.bo:                                            ; preds = %.lr.ph1593, %bb.bq
-  %.41592 = phi ptr [ %.07321613, %.lr.ph1593 ], [ %i.lf, %bb.bq ] ; 3 uses
-  %.47381591 = phi i32 [ %.07341612, %.lr.ph1593 ], [ %i.le, %bb.bq ]
-  %i.kv = getelementptr inbounds nuw i8, ptr %.41592, i64 4 ; 2 uses
+bb.bo:                                            ; preds = %bb.bq
+  %i.kv = getelementptr inbounds nuw i8, ptr %.415922981, i64 12 ; 2 uses
   %.not931 = icmp ult ptr %i.kv, %i.ku
   br i1 %.not931, label %bb.bq, label %bb.bp
 
-bb.bp:                                            ; preds = %bb.bo
+bb.bp:                                            ; preds = %.lr.ph1593, %bb.bo
   %i.kw = load i32, ptr %i.ap, align 8, !tbaa !124
   %i.kx = load i32, ptr %i.aw, align 8, !tbaa !101
   %i.ky = and i32 %i.kx, 1024
@@ -776,12 +782,15 @@ bb.bp:                                            ; preds = %bb.bo
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax4Decode.module, ptr noundef nonnull @.str.33, i32 noundef %i.kw, ptr noundef nonnull %i.kz, i32 noundef %i.la) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.bq:                                            ; preds = %bb.bo
-  %i.lb = load i32, ptr %.41592, align 4, !tbaa !6
-  %i.lc = load i32, ptr %i.kv, align 4, !tbaa !6
-  %i.ld = add i32 %i.lb, %.47381591
+bb.bq:                                            ; preds = %.lr.ph1593, %bb.bo
+  %9 = phi ptr [ %i.kv, %bb.bo ], [ %8, %.lr.ph1593 ]
+  %.473815912982 = phi i32 [ %i.le, %bb.bo ], [ %.07341612, %.lr.ph1593 ]
+  %.415922981 = phi ptr [ %i.lf, %bb.bo ], [ %.07321613, %.lr.ph1593 ] ; 3 uses
+  %i.lb = load i32, ptr %.415922981, align 4, !tbaa !6
+  %i.lc = load i32, ptr %9, align 4, !tbaa !6
+  %i.ld = add i32 %i.lb, %.473815912982
   %i.le = add i32 %i.ld, %i.lc                    ; 3 uses
-  %i.lf = getelementptr inbounds nuw i8, ptr %.41592, i64 8 ; 2 uses
+  %i.lf = getelementptr inbounds nuw i8, ptr %.415922981, i64 8 ; 2 uses
   %.not1656 = icmp sgt i32 %i.le, %.08361606
   br i1 %.not1656, label %.loopexit1062, label %bb.bo
 
@@ -823,17 +832,17 @@ bb.bt:                                            ; preds = %bb.p
   br i1 %or.cond1652, label %.lr.ph1588, label %.loopexit1064
 
 .lr.ph1588:                                       ; preds = %bb.bt
-  %i.lv = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg
-  br label %bb.bu
+  %i.lv = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %.07321613, i64 4 ; 2 uses
+  %.not9212975 = icmp ult ptr %10, %i.lv
+  br i1 %.not9212975, label %bb.bw, label %bb.bv
 
-bb.bu:                                            ; preds = %.lr.ph1588, %bb.bw
-  %.61587 = phi ptr [ %.07321613, %.lr.ph1588 ], [ %i.mg, %bb.bw ] ; 3 uses
-  %.67401586 = phi i32 [ %.07341612, %.lr.ph1588 ], [ %i.mf, %bb.bw ]
-  %i.lw = getelementptr inbounds nuw i8, ptr %.61587, i64 4 ; 2 uses
+bb.bu:                                            ; preds = %bb.bw
+  %i.lw = getelementptr inbounds nuw i8, ptr %.615872976, i64 12 ; 2 uses
   %.not921 = icmp ult ptr %i.lw, %i.lv
   br i1 %.not921, label %bb.bw, label %bb.bv
 
-bb.bv:                                            ; preds = %bb.bu
+bb.bv:                                            ; preds = %.lr.ph1588, %bb.bu
   %i.lx = load i32, ptr %i.ap, align 8, !tbaa !124
   %i.ly = load i32, ptr %i.aw, align 8, !tbaa !101
   %i.lz = and i32 %i.ly, 1024
@@ -845,12 +854,15 @@ bb.bv:                                            ; preds = %bb.bu
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax4Decode.module, ptr noundef nonnull @.str.33, i32 noundef %i.lx, ptr noundef nonnull %i.ma, i32 noundef %i.mb) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.bw:                                            ; preds = %bb.bu
-  %i.mc = load i32, ptr %.61587, align 4, !tbaa !6
-  %i.md = load i32, ptr %i.lw, align 4, !tbaa !6
-  %i.me = add i32 %i.mc, %.67401586
+bb.bw:                                            ; preds = %.lr.ph1588, %bb.bu
+  %11 = phi ptr [ %i.lw, %bb.bu ], [ %10, %.lr.ph1588 ]
+  %.674015862977 = phi i32 [ %i.mf, %bb.bu ], [ %.07341612, %.lr.ph1588 ]
+  %.615872976 = phi ptr [ %i.mg, %bb.bu ], [ %.07321613, %.lr.ph1588 ] ; 3 uses
+  %i.mc = load i32, ptr %.615872976, align 4, !tbaa !6
+  %i.md = load i32, ptr %11, align 4, !tbaa !6
+  %i.me = add i32 %i.mc, %.674015862977
   %i.mf = add i32 %i.me, %i.md                    ; 3 uses
-  %i.mg = getelementptr inbounds nuw i8, ptr %.61587, i64 8 ; 2 uses
+  %i.mg = getelementptr inbounds nuw i8, ptr %.615872976, i64 8 ; 2 uses
   %.not1655 = icmp sgt i32 %i.mf, %.08361606
   br i1 %.not1655, label %.loopexit1064, label %bb.bu
 
@@ -896,17 +908,17 @@ bb.bz:                                            ; preds = %bb.p
   br i1 %or.cond1653, label %.lr.ph, label %.loopexit1066
 
 .lr.ph:                                           ; preds = %bb.bz
-  %i.na = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg
-  br label %bb.ca
+  %i.na = getelementptr inbounds nuw [4 x i8], ptr %i.ba, i64 %i.bg ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %.07321613, i64 4 ; 2 uses
+  %.not9112970 = icmp ult ptr %12, %i.na
+  br i1 %.not9112970, label %bb.cc, label %bb.cb
 
-bb.ca:                                            ; preds = %.lr.ph, %bb.cc
-  %.81584 = phi ptr [ %.07321613, %.lr.ph ], [ %i.nl, %bb.cc ] ; 3 uses
-  %.87421583 = phi i32 [ %.07341612, %.lr.ph ], [ %i.nk, %bb.cc ]
-  %i.nb = getelementptr inbounds nuw i8, ptr %.81584, i64 4 ; 2 uses
+bb.ca:                                            ; preds = %bb.cc
+  %i.nb = getelementptr inbounds nuw i8, ptr %.815842971, i64 12 ; 2 uses
   %.not911 = icmp ult ptr %i.nb, %i.na
   br i1 %.not911, label %bb.cc, label %bb.cb
 
-bb.cb:                                            ; preds = %bb.ca
+bb.cb:                                            ; preds = %.lr.ph, %bb.ca
   %i.nc = load i32, ptr %i.ap, align 8, !tbaa !124
   %i.nd = load i32, ptr %i.aw, align 8, !tbaa !101
   %i.ne = and i32 %i.nd, 1024
@@ -918,12 +930,15 @@ bb.cb:                                            ; preds = %bb.ca
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax4Decode.module, ptr noundef nonnull @.str.33, i32 noundef %i.nc, ptr noundef nonnull %i.nf, i32 noundef %i.ng) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.cc:                                            ; preds = %bb.ca
-  %i.nh = load i32, ptr %.81584, align 4, !tbaa !6
-  %i.ni = load i32, ptr %i.nb, align 4, !tbaa !6
-  %i.nj = add i32 %i.nh, %.87421583
+bb.cc:                                            ; preds = %.lr.ph, %bb.ca
+  %13 = phi ptr [ %i.nb, %bb.ca ], [ %12, %.lr.ph ]
+  %.874215832972 = phi i32 [ %i.nk, %bb.ca ], [ %.07341612, %.lr.ph ]
+  %.815842971 = phi ptr [ %i.nl, %bb.ca ], [ %.07321613, %.lr.ph ] ; 3 uses
+  %i.nh = load i32, ptr %.815842971, align 4, !tbaa !6
+  %i.ni = load i32, ptr %13, align 4, !tbaa !6
+  %i.nj = add i32 %i.nh, %.874215832972
   %i.nk = add i32 %i.nj, %i.ni                    ; 3 uses
-  %i.nl = getelementptr inbounds nuw i8, ptr %.81584, i64 8 ; 2 uses
+  %i.nl = getelementptr inbounds nuw i8, ptr %.815842971, i64 8 ; 2 uses
   %.not1654 = icmp sgt i32 %i.nk, %.08361606
   br i1 %.not1654, label %.loopexit1066, label %bb.ca
 
@@ -1326,7 +1341,7 @@ bb.ch:                                            ; preds = %bb.cf
 
 bb.ci:                                            ; preds = %.lr.ph2648, %.loopexit1609
   %.131291.neg2647 = phi i32 [ 0, %.lr.ph2648 ], [ %.131291.neg, %.loopexit1609 ] ; 4 uses
-  %.011162646 = phi ptr [ %i.ed, %.lr.ph2648 ], [ %.10, %.loopexit1609 ] ; 11 uses
+  %.011162646 = phi ptr [ %i.ed, %.lr.ph2648 ], [ %.10, %.loopexit1609 ] ; 16 uses
   %.011172645 = phi i32 [ %i.ee, %.lr.ph2648 ], [ %.101127, %.loopexit1609 ] ; 17 uses
   %.1011452644 = phi ptr [ %i.bd, %.lr.ph2648 ], [ %.18, %.loopexit1609 ] ; 29 uses
   %.1511612643 = phi ptr [ %.71153, %.lr.ph2648 ], [ %.31, %.loopexit1609 ] ; 6 uses
@@ -1406,17 +1421,17 @@ bb.cp:                                            ; preds = %bb.co
   br i1 %or.cond, label %.lr.ph2636, label %.loopexit
 
 .lr.ph2636:                                       ; preds = %bb.cp
-  %i.ot = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr
-  br label %bb.cq
+  %i.ot = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %.011162646, i64 4 ; 2 uses
+  %.not14554643 = icmp ult ptr %4, %i.ot
+  br i1 %.not14554643, label %bb.cs, label %bb.cr
 
-bb.cq:                                            ; preds = %.lr.ph2636, %bb.cs
-  %.12635 = phi ptr [ %.011162646, %.lr.ph2636 ], [ %i.pe, %bb.cs ] ; 3 uses
-  %.111182634 = phi i32 [ %.011172645, %.lr.ph2636 ], [ %i.pd, %bb.cs ]
-  %i.ou = getelementptr inbounds nuw i8, ptr %.12635, i64 4 ; 2 uses
+bb.cq:                                            ; preds = %bb.cs
+  %i.ou = getelementptr inbounds nuw i8, ptr %.126354644, i64 12 ; 2 uses
   %.not1455 = icmp ult ptr %i.ou, %i.ot
   br i1 %.not1455, label %bb.cs, label %bb.cr
 
-bb.cr:                                            ; preds = %bb.cq
+bb.cr:                                            ; preds = %.lr.ph2636, %bb.cq
   %i.ov = load i32, ptr %i.aq, align 8, !tbaa !124
   %i.ow = load i32, ptr %i.ar, align 8, !tbaa !101
   %i.ox = and i32 %i.ow, 1024
@@ -1428,12 +1443,15 @@ bb.cr:                                            ; preds = %bb.cq
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax3Decode2D.module, ptr noundef nonnull @.str.33, i32 noundef %i.ov, ptr noundef nonnull %i.oy, i32 noundef %i.oz) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.cs:                                            ; preds = %bb.cq
-  %i.pa = load i32, ptr %.12635, align 4, !tbaa !6
-  %i.pb = load i32, ptr %i.ou, align 4, !tbaa !6
-  %i.pc = add i32 %i.pa, %.111182634
+bb.cs:                                            ; preds = %.lr.ph2636, %bb.cq
+  %5 = phi ptr [ %i.ou, %bb.cq ], [ %4, %.lr.ph2636 ]
+  %.1111826344645 = phi i32 [ %i.pd, %bb.cq ], [ %.011172645, %.lr.ph2636 ]
+  %.126354644 = phi ptr [ %i.pe, %bb.cq ], [ %.011162646, %.lr.ph2636 ] ; 3 uses
+  %i.pa = load i32, ptr %.126354644, align 4, !tbaa !6
+  %i.pb = load i32, ptr %5, align 4, !tbaa !6
+  %i.pc = add i32 %i.pa, %.1111826344645
   %i.pd = add i32 %i.pc, %i.pb                    ; 3 uses
-  %i.pe = getelementptr inbounds nuw i8, ptr %.12635, i64 8 ; 2 uses
+  %i.pe = getelementptr inbounds nuw i8, ptr %.126354644, i64 8 ; 2 uses
   %.not2732 = icmp sgt i32 %i.pd, %.1312912639
   br i1 %.not2732, label %.loopexit, label %bb.cq
 
@@ -1836,17 +1854,17 @@ bb.ei:                                            ; preds = %bb.dn, %bb.eg
 .lr.ph2631:                                       ; preds = %.preheader1608
   %i.wn = load i32, ptr %i.ap, align 8, !tbaa !127
   %i.wo = zext i32 %i.wn to i64
-  %i.wp = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.wo
-  br label %bb.ej
+  %i.wp = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.wo ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %.011162646, i64 4 ; 2 uses
+  %.not14444638 = icmp ult ptr %6, %i.wp
+  br i1 %.not14444638, label %bb.el, label %bb.ek
 
-bb.ej:                                            ; preds = %.lr.ph2631, %bb.el
-  %.32630 = phi ptr [ %.011162646, %.lr.ph2631 ], [ %i.xa, %bb.el ] ; 3 uses
-  %.311202629 = phi i32 [ %.011172645, %.lr.ph2631 ], [ %i.wz, %bb.el ]
-  %i.wq = getelementptr inbounds nuw i8, ptr %.32630, i64 4 ; 2 uses
+bb.ej:                                            ; preds = %bb.el
+  %i.wq = getelementptr inbounds nuw i8, ptr %.326304639, i64 12 ; 2 uses
   %.not1444 = icmp ult ptr %i.wq, %i.wp
   br i1 %.not1444, label %bb.el, label %bb.ek
 
-bb.ek:                                            ; preds = %bb.ej
+bb.ek:                                            ; preds = %.lr.ph2631, %bb.ej
   %i.wr = load i32, ptr %i.aq, align 8, !tbaa !124
   %i.ws = load i32, ptr %i.ar, align 8, !tbaa !101
   %i.wt = and i32 %i.ws, 1024
@@ -1858,12 +1876,15 @@ bb.ek:                                            ; preds = %bb.ej
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax3Decode2D.module, ptr noundef nonnull @.str.33, i32 noundef %i.wr, ptr noundef nonnull %i.wu, i32 noundef %i.wv) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.el:                                            ; preds = %bb.ej
-  %i.ww = load i32, ptr %.32630, align 4, !tbaa !6
-  %i.wx = load i32, ptr %i.wq, align 4, !tbaa !6
-  %i.wy = add i32 %i.ww, %.311202629
+bb.el:                                            ; preds = %.lr.ph2631, %bb.ej
+  %7 = phi ptr [ %i.wq, %bb.ej ], [ %6, %.lr.ph2631 ]
+  %.3112026294640 = phi i32 [ %i.wz, %bb.ej ], [ %.011172645, %.lr.ph2631 ]
+  %.326304639 = phi ptr [ %i.xa, %bb.ej ], [ %.011162646, %.lr.ph2631 ] ; 3 uses
+  %i.ww = load i32, ptr %.326304639, align 4, !tbaa !6
+  %i.wx = load i32, ptr %7, align 4, !tbaa !6
+  %i.wy = add i32 %i.ww, %.3112026294640
   %i.wz = add i32 %i.wy, %i.wx                    ; 4 uses
-  %i.xa = getelementptr inbounds nuw i8, ptr %.32630, i64 8 ; 2 uses
+  %i.xa = getelementptr inbounds nuw i8, ptr %.326304639, i64 8 ; 2 uses
   %i.xb = icmp sle i32 %i.wz, %.181296
   %i.xc = icmp slt i32 %i.wz, %i.d
   %i.xd = select i1 %i.xb, i1 %i.xc, i1 false
@@ -1876,17 +1897,17 @@ bb.em:                                            ; preds = %bb.co
   br i1 %or.cond2726, label %.lr.ph2626, label %.loopexit1621
 
 .lr.ph2626:                                       ; preds = %bb.em
-  %i.xf = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr
-  br label %bb.en
+  %i.xf = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %.011162646, i64 4 ; 2 uses
+  %.not14234633 = icmp ult ptr %8, %i.xf
+  br i1 %.not14234633, label %bb.ep, label %bb.eo
 
-bb.en:                                            ; preds = %.lr.ph2626, %bb.ep
-  %.42625 = phi ptr [ %.011162646, %.lr.ph2626 ], [ %i.xq, %bb.ep ] ; 3 uses
-  %.411212624 = phi i32 [ %.011172645, %.lr.ph2626 ], [ %i.xp, %bb.ep ]
-  %i.xg = getelementptr inbounds nuw i8, ptr %.42625, i64 4 ; 2 uses
+bb.en:                                            ; preds = %bb.ep
+  %i.xg = getelementptr inbounds nuw i8, ptr %.426254634, i64 12 ; 2 uses
   %.not1423 = icmp ult ptr %i.xg, %i.xf
   br i1 %.not1423, label %bb.ep, label %bb.eo
 
-bb.eo:                                            ; preds = %bb.en
+bb.eo:                                            ; preds = %.lr.ph2626, %bb.en
   %i.xh = load i32, ptr %i.aq, align 8, !tbaa !124
   %i.xi = load i32, ptr %i.ar, align 8, !tbaa !101
   %i.xj = and i32 %i.xi, 1024
@@ -1898,12 +1919,15 @@ bb.eo:                                            ; preds = %bb.en
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax3Decode2D.module, ptr noundef nonnull @.str.33, i32 noundef %i.xh, ptr noundef nonnull %i.xk, i32 noundef %i.xl) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.ep:                                            ; preds = %bb.en
-  %i.xm = load i32, ptr %.42625, align 4, !tbaa !6
-  %i.xn = load i32, ptr %i.xg, align 4, !tbaa !6
-  %i.xo = add i32 %i.xm, %.411212624
+bb.ep:                                            ; preds = %.lr.ph2626, %bb.en
+  %9 = phi ptr [ %i.xg, %bb.en ], [ %8, %.lr.ph2626 ]
+  %.4112126244635 = phi i32 [ %i.xp, %bb.en ], [ %.011172645, %.lr.ph2626 ]
+  %.426254634 = phi ptr [ %i.xq, %bb.en ], [ %.011162646, %.lr.ph2626 ] ; 3 uses
+  %i.xm = load i32, ptr %.426254634, align 4, !tbaa !6
+  %i.xn = load i32, ptr %9, align 4, !tbaa !6
+  %i.xo = add i32 %i.xm, %.4112126244635
   %i.xp = add i32 %i.xo, %i.xn                    ; 3 uses
-  %i.xq = getelementptr inbounds nuw i8, ptr %.42625, i64 8 ; 2 uses
+  %i.xq = getelementptr inbounds nuw i8, ptr %.426254634, i64 8 ; 2 uses
   %.not2731 = icmp sgt i32 %i.xp, %.1312912639
   br i1 %.not2731, label %.loopexit1621, label %bb.en
 
@@ -1945,17 +1969,17 @@ bb.es:                                            ; preds = %bb.co
   br i1 %or.cond2727, label %.lr.ph2621, label %.loopexit1623
 
 .lr.ph2621:                                       ; preds = %bb.es
-  %i.yg = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr
-  br label %bb.et
+  %i.yg = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %.011162646, i64 4 ; 2 uses
+  %.not14134628 = icmp ult ptr %10, %i.yg
+  br i1 %.not14134628, label %bb.ev, label %bb.eu
 
-bb.et:                                            ; preds = %.lr.ph2621, %bb.ev
-  %.62620 = phi ptr [ %.011162646, %.lr.ph2621 ], [ %i.yr, %bb.ev ] ; 3 uses
-  %.611232619 = phi i32 [ %.011172645, %.lr.ph2621 ], [ %i.yq, %bb.ev ]
-  %i.yh = getelementptr inbounds nuw i8, ptr %.62620, i64 4 ; 2 uses
+bb.et:                                            ; preds = %bb.ev
+  %i.yh = getelementptr inbounds nuw i8, ptr %.626204629, i64 12 ; 2 uses
   %.not1413 = icmp ult ptr %i.yh, %i.yg
   br i1 %.not1413, label %bb.ev, label %bb.eu
 
-bb.eu:                                            ; preds = %bb.et
+bb.eu:                                            ; preds = %.lr.ph2621, %bb.et
   %i.yi = load i32, ptr %i.aq, align 8, !tbaa !124
   %i.yj = load i32, ptr %i.ar, align 8, !tbaa !101
   %i.yk = and i32 %i.yj, 1024
@@ -1967,12 +1991,15 @@ bb.eu:                                            ; preds = %bb.et
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax3Decode2D.module, ptr noundef nonnull @.str.33, i32 noundef %i.yi, ptr noundef nonnull %i.yl, i32 noundef %i.ym) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.ev:                                            ; preds = %bb.et
-  %i.yn = load i32, ptr %.62620, align 4, !tbaa !6
-  %i.yo = load i32, ptr %i.yh, align 4, !tbaa !6
-  %i.yp = add i32 %i.yn, %.611232619
+bb.ev:                                            ; preds = %.lr.ph2621, %bb.et
+  %11 = phi ptr [ %i.yh, %bb.et ], [ %10, %.lr.ph2621 ]
+  %.6112326194630 = phi i32 [ %i.yq, %bb.et ], [ %.011172645, %.lr.ph2621 ]
+  %.626204629 = phi ptr [ %i.yr, %bb.et ], [ %.011162646, %.lr.ph2621 ] ; 3 uses
+  %i.yn = load i32, ptr %.626204629, align 4, !tbaa !6
+  %i.yo = load i32, ptr %11, align 4, !tbaa !6
+  %i.yp = add i32 %i.yn, %.6112326194630
   %i.yq = add i32 %i.yp, %i.yo                    ; 3 uses
-  %i.yr = getelementptr inbounds nuw i8, ptr %.62620, i64 8 ; 2 uses
+  %i.yr = getelementptr inbounds nuw i8, ptr %.626204629, i64 8 ; 2 uses
   %.not2730 = icmp sgt i32 %i.yq, %.1312912639
   br i1 %.not2730, label %.loopexit1623, label %bb.et
 
@@ -2018,17 +2045,17 @@ bb.ey:                                            ; preds = %bb.co
   br i1 %or.cond2728, label %.lr.ph2616, label %.loopexit1625
 
 .lr.ph2616:                                       ; preds = %bb.ey
-  %i.zl = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr
-  br label %bb.ez
+  %i.zl = getelementptr inbounds nuw [4 x i8], ptr %i.ec, i64 %i.nr ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %.011162646, i64 4 ; 2 uses
+  %.not14034623 = icmp ult ptr %12, %i.zl
+  br i1 %.not14034623, label %bb.fb, label %bb.fa
 
-bb.ez:                                            ; preds = %.lr.ph2616, %bb.fb
-  %.82615 = phi ptr [ %.011162646, %.lr.ph2616 ], [ %i.zw, %bb.fb ] ; 3 uses
-  %.811252614 = phi i32 [ %.011172645, %.lr.ph2616 ], [ %i.zv, %bb.fb ]
-  %i.zm = getelementptr inbounds nuw i8, ptr %.82615, i64 4 ; 2 uses
+bb.ez:                                            ; preds = %bb.fb
+  %i.zm = getelementptr inbounds nuw i8, ptr %.826154624, i64 12 ; 2 uses
   %.not1403 = icmp ult ptr %i.zm, %i.zl
   br i1 %.not1403, label %bb.fb, label %bb.fa
 
-bb.fa:                                            ; preds = %bb.ez
+bb.fa:                                            ; preds = %.lr.ph2616, %bb.ez
   %i.zn = load i32, ptr %i.aq, align 8, !tbaa !124
   %i.zo = load i32, ptr %i.ar, align 8, !tbaa !101
   %i.zp = and i32 %i.zo, 1024
@@ -2040,12 +2067,15 @@ bb.fa:                                            ; preds = %bb.ez
   tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef %0, ptr noundef nonnull @Fax3Decode2D.module, ptr noundef nonnull @.str.33, i32 noundef %i.zn, ptr noundef nonnull %i.zq, i32 noundef %i.zr) #8
   br label %CheckReachedCounters.exit.thread
 
-bb.fb:                                            ; preds = %bb.ez
-  %i.zs = load i32, ptr %.82615, align 4, !tbaa !6
-  %i.zt = load i32, ptr %i.zm, align 4, !tbaa !6
-  %i.zu = add i32 %i.zs, %.811252614
+bb.fb:                                            ; preds = %.lr.ph2616, %bb.ez
+  %13 = phi ptr [ %i.zm, %bb.ez ], [ %12, %.lr.ph2616 ]
+  %.8112526144625 = phi i32 [ %i.zv, %bb.ez ], [ %.011172645, %.lr.ph2616 ]
+  %.826154624 = phi ptr [ %i.zw, %bb.ez ], [ %.011162646, %.lr.ph2616 ] ; 3 uses
+  %i.zs = load i32, ptr %.826154624, align 4, !tbaa !6
+  %i.zt = load i32, ptr %13, align 4, !tbaa !6
+  %i.zu = add i32 %i.zs, %.8112526144625
   %i.zv = add i32 %i.zu, %i.zt                    ; 3 uses
-  %i.zw = getelementptr inbounds nuw i8, ptr %.82615, i64 8 ; 2 uses
+  %i.zw = getelementptr inbounds nuw i8, ptr %.826154624, i64 8 ; 2 uses
   %.not2729 = icmp sgt i32 %i.zv, %.1312912639
   br i1 %.not2729, label %.loopexit1625, label %bb.ez
 

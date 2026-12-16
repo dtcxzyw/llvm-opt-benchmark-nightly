@@ -205,28 +205,34 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.g = load ptr, ptr %i.f, align 8              ; 4 uses
-  %1 = getelementptr inbounds i8, ptr %i.g, i64 -24
+  %i.g = load ptr, ptr %i.f, align 8              ; 6 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.i = load i32, ptr %i.h, align 8              ; 2 uses
+  %i.i = load i32, ptr %i.h, align 8              ; 3 uses
   %i.j = zext i32 %i.i to i64
-  %2 = getelementptr inbounds nuw [24 x i8], ptr %i.g, i64 %i.j
-  br label %bb.d
+  %.idx = mul nuw nsw i64 %i.j, 24
+  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 %.idx
+  %.not = icmp eq i32 %i.i, 0
+  br i1 %.not, label %._crit_edge.i, label %.lr.ph
 
-bb.d:                                             ; preds = %bb.e, %bb.c
-  %.pn.i.i.i = phi ptr [ %1, %bb.c ], [ %.0.i.i.i, %bb.e ] ; 2 uses
-  %.0.i.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i, i64 24 ; 3 uses
-  %i.k = icmp ult ptr %.0.i.i.i, %2
-  br i1 %i.k, label %bb.e, label %._crit_edge.i
+.lr.ph:                                           ; preds = %bb.c
+  %2 = getelementptr inbounds i8, ptr %i.g, i64 -24
+  br label %bb.e
 
-bb.e:                                             ; preds = %bb.d
-  %i.l = getelementptr inbounds nuw i8, ptr %.pn.i.i.i, i64 40
+bb.d:                                             ; preds = %bb.e
+  %.0.i.i.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i16, i64 24 ; 2 uses
+  %i.k = icmp ult ptr %.0.i.i.i, %1
+  br i1 %i.k, label %bb.e, label %._crit_edge.i, !llvm.loop !565
+
+bb.e:                                             ; preds = %.lr.ph, %bb.d
+  %.0.i.i.i16 = phi ptr [ %i.g, %.lr.ph ], [ %.0.i.i.i, %bb.d ] ; 3 uses
+  %.pn.i.i.i15 = phi ptr [ %2, %.lr.ph ], [ %.0.i.i.i16, %bb.d ]
+  %i.l = getelementptr inbounds nuw i8, ptr %.pn.i.i.i15, i64 40
   %i.m = load i32, ptr %i.l, align 8
   %i.n = icmp slt i32 %i.m, 0
   br i1 %i.n, label %.lr.ph.i, label %bb.d, !llvm.loop !565
 
-._crit_edge.i:                                    ; preds = %bb.d, %bb.h
-  %3 = phi ptr [ %i.u, %bb.h ], [ %i.g, %bb.d ]   ; 2 uses
+._crit_edge.i:                                    ; preds = %bb.d, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i, %bb.h, %bb.c
+  %3 = phi ptr [ %i.u, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i ], [ %i.g, %bb.c ], [ %i.u, %bb.h ], [ %i.g, %bb.d ] ; 2 uses
   %.not.i.i = icmp eq ptr %3, null
   br i1 %.not.i.i, label %_ZN2v88internal14CodeAddressMap7NameMapD2Ev.exit, label %bb.f
 
@@ -237,7 +243,7 @@ bb.f:                                             ; preds = %._crit_edge.i
 .lr.ph.i:                                         ; preds = %bb.e, %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i
   %i.o = phi i32 [ %i.t, %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i ], [ %i.i, %bb.e ]
   %i.p = phi ptr [ %i.u, %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i ], [ %i.g, %bb.e ]
-  %.05.i = phi ptr [ %.0.i.i, %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i ], [ %.0.i.i.i, %bb.e ] ; 2 uses
+  %.05.i = phi ptr [ %.0.i.i19, %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i ], [ %.0.i.i.i16, %bb.e ] ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.05.i, i64 8
   %i.r = load ptr, ptr %i.q, align 8              ; 2 uses
   %i.s = icmp eq ptr %i.r, null
@@ -251,19 +257,22 @@ bb.g:                                             ; preds = %.lr.ph.i
 
 _ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i:     ; preds = %bb.g, %.lr.ph.i
   %i.t = phi i32 [ %i.o, %.lr.ph.i ], [ %.pre6.i, %bb.g ] ; 2 uses
-  %i.u = phi ptr [ %i.p, %.lr.ph.i ], [ %.pre.i, %bb.g ] ; 3 uses
+  %i.u = phi ptr [ %i.p, %.lr.ph.i ], [ %.pre.i, %bb.g ] ; 4 uses
   %i.v = zext i32 %i.t to i64
-  %i.w = getelementptr inbounds nuw [24 x i8], ptr %i.u, i64 %i.v
-  br label %bb.h
+  %i.w = getelementptr inbounds nuw [24 x i8], ptr %i.u, i64 %i.v ; 2 uses
+  %.0.i.i17 = getelementptr inbounds nuw i8, ptr %.05.i, i64 24 ; 2 uses
+  %4 = icmp ult ptr %.0.i.i17, %i.w
+  br i1 %4, label %bb.i, label %._crit_edge.i
 
-bb.h:                                             ; preds = %bb.i, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i
-  %.pn.i.i = phi ptr [ %.05.i, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i ], [ %.0.i.i, %bb.i ] ; 2 uses
-  %.0.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 24 ; 3 uses
+bb.h:                                             ; preds = %bb.i
+  %.0.i.i = getelementptr inbounds nuw i8, ptr %.0.i.i19, i64 24 ; 2 uses
   %i.x = icmp ult ptr %.0.i.i, %i.w
-  br i1 %i.x, label %bb.i, label %._crit_edge.i
+  br i1 %i.x, label %bb.i, label %._crit_edge.i, !llvm.loop !565
 
-bb.i:                                             ; preds = %bb.h
-  %i.y = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 40
+bb.i:                                             ; preds = %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i, %bb.h
+  %.0.i.i19 = phi ptr [ %.0.i.i, %bb.h ], [ %.0.i.i17, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i ] ; 3 uses
+  %.pn.i.i18 = phi ptr [ %.0.i.i19, %bb.h ], [ %.05.i, %_ZN2v88internal11DeleteArrayIKcEEvPT_.exit.i ]
+  %i.y = getelementptr inbounds nuw i8, ptr %.pn.i.i18, i64 40
   %i.z = load i32, ptr %i.y, align 8
   %i.aa = icmp slt i32 %i.z, 0
   br i1 %i.aa, label %_ZNK2v84base19TemplateHashMapImplIPvS2_NS0_18KeyEqualityMatcherIS2_EENS0_23DefaultAllocationPolicyEE4NextEPNS0_20TemplateHashMapEntryIS2_S2_EE.exit.i, label %bb.h, !llvm.loop !565

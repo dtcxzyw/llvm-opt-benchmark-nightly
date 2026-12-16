@@ -205,9 +205,11 @@ _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i91.i: ; preds = %bb.au
   br i1 %.not103.i.i, label %._crit_edge98.i.i, label %.lr.ph97.preheader.i.i
 
 .lr.ph97.preheader.i.i:                           ; preds = %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i91.i
-  %.promoted87.i.i = load ptr, ptr %i.qm, align 8
-  %.pre.i97.i = load ptr, ptr %i.qn, align 8, !tbaa !1334 ; 4 uses
-  br label %.lr.ph97.i.i
+  %.promoted87.i.i = load ptr, ptr %i.qm, align 8 ; 3 uses
+  %.pre.i97.i = load ptr, ptr %i.qn, align 8, !tbaa !1334 ; 5 uses
+  %137 = getelementptr inbounds nuw i8, ptr %.promoted87.i.i, i64 1 ; 2 uses
+  %138 = icmp ugt ptr %137, %.pre.i97.i
+  br i1 %138, label %bb.ax, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i
 
 .lr.ph.i88.i:                                     ; preds = %.lr.ph.i88.i.preheader2260, %.lr.ph.i88.i
   %.04082.i.i = phi i32 [ %i.rw, %.lr.ph.i88.i ], [ %.04082.i.i.ph, %.lr.ph.i88.i.preheader2260 ]
@@ -245,15 +247,13 @@ _ZN6duckdb8string_t8FinalizeEv.exit.i101.i:       ; preds = %bb.aw, %bb.av
   call void @llvm.lifetime.end.p0(ptr nonnull %119) #46
   br label %bb.bm
 
-.lr.ph97.i.i:                                     ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i, %.lr.ph97.preheader.i.i
-  %137 = phi i64 [ %i.ub, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i ], [ 0, %.lr.ph97.preheader.i.i ] ; 2 uses
-  %.03996.i.i = phi i32 [ %i.ua, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i ], [ 0, %.lr.ph97.preheader.i.i ]
-  %.lcssa838895.i.i = phi ptr [ %i.tv, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i ], [ %.promoted87.i.i, %.lr.ph97.preheader.i.i ] ; 6 uses
-  %i.si = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i, i64 1 ; 3 uses
+.lr.ph97.i.i:                                     ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i
+  %i.si = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i2058, i64 22 ; 2 uses
   %i.sj = icmp ugt ptr %i.si, %.pre.i97.i
-  br i1 %i.sj, label %bb.ax, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i
+  br i1 %i.sj, label %bb.ax, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i, !llvm.loop !5233
 
-bb.ax:                                            ; preds = %.lr.ph97.i.i
+bb.ax:                                            ; preds = %.lr.ph97.preheader.i.i, %.lr.ph97.i.i
+  %.lcssa838895.i.i.lcssa = phi ptr [ %i.tv, %.lr.ph97.i.i ], [ %.promoted87.i.i, %.lr.ph97.preheader.i.i ]
   %i.sk = call ptr @__cxa_allocate_exception(i64 16) #46 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %117) #46
   call void @llvm.lifetime.start.p0(ptr nonnull %118) #46
@@ -263,7 +263,7 @@ bb.ax:                                            ; preds = %.lr.ph97.i.i
 bb.ay:                                            ; preds = %bb.ax
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bb) #46
   %i.sl = load ptr, ptr %120, align 8, !tbaa !1332
-  %i.sm = ptrtoint ptr %.lcssa838895.i.i to i64
+  %i.sm = ptrtoint ptr %.lcssa838895.i.i.lcssa to i64
   %i.sn = ptrtoint ptr %i.sl to i64
   %i.so = sub i64 %i.sm, %i.sn
   store i64 %i.so, ptr %i.bb, align 8, !tbaa !833
@@ -311,9 +311,13 @@ common.resume.sink.split.i103.i:                  ; preds = %_ZNSt7__cxx1112basi
 bb.bb:                                            ; preds = %bb.az
   unreachable
 
-_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i: ; preds = %.lr.ph97.i.i
-  store i8 1, ptr %.lcssa838895.i.i, align 1
-  %i.su = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i, i64 5 ; 3 uses
+_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i: ; preds = %.lr.ph97.preheader.i.i, %.lr.ph97.i.i
+  %139 = phi ptr [ %i.si, %.lr.ph97.i.i ], [ %137, %.lr.ph97.preheader.i.i ] ; 2 uses
+  %.lcssa838895.i.i2058 = phi ptr [ %i.tv, %.lr.ph97.i.i ], [ %.promoted87.i.i, %.lr.ph97.preheader.i.i ] ; 5 uses
+  %.03996.i.i2057 = phi i32 [ %i.ua, %.lr.ph97.i.i ], [ 0, %.lr.ph97.preheader.i.i ]
+  %140 = phi i64 [ %i.ub, %.lr.ph97.i.i ], [ 0, %.lr.ph97.preheader.i.i ] ; 2 uses
+  store i8 1, ptr %.lcssa838895.i.i2058, align 1
+  %i.su = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i2058, i64 5 ; 3 uses
   %i.sv = icmp ugt ptr %i.su, %.pre.i97.i
   br i1 %i.sv, label %bb.bc, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i98.i
 
@@ -327,7 +331,7 @@ bb.bc:                                            ; preds = %_ZN6duckdb12_GLOBAL
 bb.bd:                                            ; preds = %bb.bc
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ba) #46
   %i.sx = load ptr, ptr %120, align 8, !tbaa !1332
-  %i.sy = ptrtoint ptr %i.si to i64
+  %i.sy = ptrtoint ptr %139 to i64
   %i.sz = ptrtoint ptr %i.sx to i64
   %i.ta = sub i64 %i.sy, %i.sz
   store i64 %i.ta, ptr %i.ba, align 8, !tbaa !833
@@ -370,8 +374,8 @@ bb.bg:                                            ; preds = %bb.be
   unreachable
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i98.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i
-  store i32 1, ptr %i.si, align 1
-  %i.tg = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i, i64 13 ; 3 uses
+  store i32 1, ptr %139, align 1
+  %i.tg = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i2058, i64 13 ; 3 uses
   %i.th = icmp ugt ptr %i.tg, %.pre.i97.i
   br i1 %i.th, label %bb.bh, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i99.i
 
@@ -431,20 +435,20 @@ bb.bl:                                            ; preds = %bb.bj
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i99.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i98.i
   %i.ts = load i64, ptr %i.qy, align 8, !tbaa !1073
   %i.tt = getelementptr [8 x i8], ptr %i.qe, i64 %i.ts
-  %i.tu = getelementptr [8 x i8], ptr %i.tt, i64 %137
+  %i.tu = getelementptr [8 x i8], ptr %i.tt, i64 %140
   %.val50.i.i = load double, ptr %i.tu, align 8
   store double %.val50.i.i, ptr %i.su, align 1
-  %i.tv = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i, i64 21 ; 2 uses
+  %i.tv = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i2058, i64 21 ; 3 uses
   %i.tw = icmp ugt ptr %i.tv, %.pre.i97.i
   br i1 %i.tw, label %bb.bh, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i100.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i99.i
   %i.tx = load i64, ptr %i.qy, align 8, !tbaa !1073
   %i.ty = getelementptr [8 x i8], ptr %i.qi, i64 %i.tx
-  %i.tz = getelementptr [8 x i8], ptr %i.ty, i64 %137
+  %i.tz = getelementptr [8 x i8], ptr %i.ty, i64 %140
   %.val50.1.i.i = load double, ptr %i.tz, align 8
   store double %.val50.1.i.i, ptr %i.tg, align 1
-  %i.ua = add i32 %.03996.i.i, 1                  ; 2 uses
+  %i.ua = add i32 %.03996.i.i2057, 1              ; 2 uses
   %i.ub = zext i32 %i.ua to i64                   ; 2 uses
   %i.uc = icmp ugt i64 %i.ra, %i.ub
   br i1 %i.uc, label %.lr.ph97.i.i, label %._crit_edge98.i.i, !llvm.loop !5233
@@ -847,9 +851,11 @@ _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i93.i: ; preds = %bb.gp
   br i1 %.not103.i.i144, label %._crit_edge98.i.i155, label %.lr.ph97.preheader.i.i147
 
 .lr.ph97.preheader.i.i147:                        ; preds = %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i93.i
-  %.promoted87.i.i148 = load ptr, ptr %i.bcm, align 8
-  %.pre.i99.i = load ptr, ptr %i.bcn, align 8, !tbaa !1334 ; 5 uses
-  br label %.lr.ph97.i.i149
+  %.promoted87.i.i148 = load ptr, ptr %i.bcm, align 8 ; 3 uses
+  %.pre.i99.i = load ptr, ptr %i.bcn, align 8, !tbaa !1334 ; 6 uses
+  %141 = getelementptr inbounds nuw i8, ptr %.promoted87.i.i148, i64 1 ; 2 uses
+  %142 = icmp ugt ptr %141, %.pre.i99.i
+  br i1 %142, label %bb.gs, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152
 
 .lr.ph.i90.i:                                     ; preds = %.lr.ph.i90.i.preheader2355, %.lr.ph.i90.i
   %.04082.i.i145 = phi i32 [ %i.bdw, %.lr.ph.i90.i ], [ %.04082.i.i145.ph, %.lr.ph.i90.i.preheader2355 ]
@@ -887,15 +893,13 @@ _ZN6duckdb8string_t8FinalizeEv.exit.i104.i:       ; preds = %bb.gr, %bb.gq
   call void @llvm.lifetime.end.p0(ptr nonnull %76) #46
   br label %bb.hh
 
-.lr.ph97.i.i149:                                  ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i, %.lr.ph97.preheader.i.i147
-  %138 = phi i64 [ %i.bgg, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i ], [ 0, %.lr.ph97.preheader.i.i147 ] ; 3 uses
-  %.03996.i.i150 = phi i32 [ %i.bgf, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i ], [ 0, %.lr.ph97.preheader.i.i147 ]
-  %.lcssa838895.i.i151 = phi ptr [ %i.bga, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i ], [ %.promoted87.i.i148, %.lr.ph97.preheader.i.i147 ] ; 7 uses
-  %i.bei = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i151, i64 1 ; 3 uses
+.lr.ph97.i.i149:                                  ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i
+  %i.bei = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i1512054, i64 30 ; 2 uses
   %i.bej = icmp ugt ptr %i.bei, %.pre.i99.i
-  br i1 %i.bej, label %bb.gs, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152
+  br i1 %i.bej, label %bb.gs, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152, !llvm.loop !5257
 
-bb.gs:                                            ; preds = %.lr.ph97.i.i149
+bb.gs:                                            ; preds = %.lr.ph97.preheader.i.i147, %.lr.ph97.i.i149
+  %.lcssa838895.i.i151.lcssa = phi ptr [ %i.bga, %.lr.ph97.i.i149 ], [ %.promoted87.i.i148, %.lr.ph97.preheader.i.i147 ]
   %i.bek = call ptr @__cxa_allocate_exception(i64 16) #46 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %74) #46
   call void @llvm.lifetime.start.p0(ptr nonnull %75) #46
@@ -905,7 +909,7 @@ bb.gs:                                            ; preds = %.lr.ph97.i.i149
 bb.gt:                                            ; preds = %bb.gs
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah) #46
   %i.bel = load ptr, ptr %77, align 8, !tbaa !1332
-  %i.bem = ptrtoint ptr %.lcssa838895.i.i151 to i64
+  %i.bem = ptrtoint ptr %.lcssa838895.i.i151.lcssa to i64
   %i.ben = ptrtoint ptr %i.bel to i64
   %i.beo = sub i64 %i.bem, %i.ben
   store i64 %i.beo, ptr %i.ah, align 8, !tbaa !833
@@ -953,9 +957,13 @@ common.resume.sink.split.i106.i:                  ; preds = %_ZNSt7__cxx1112basi
 bb.gw:                                            ; preds = %bb.gu
   unreachable
 
-_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152: ; preds = %.lr.ph97.i.i149
-  store i8 1, ptr %.lcssa838895.i.i151, align 1
-  %i.beu = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i151, i64 5 ; 3 uses
+_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152: ; preds = %.lr.ph97.preheader.i.i147, %.lr.ph97.i.i149
+  %143 = phi ptr [ %i.bei, %.lr.ph97.i.i149 ], [ %141, %.lr.ph97.preheader.i.i147 ] ; 2 uses
+  %.lcssa838895.i.i1512054 = phi ptr [ %i.bga, %.lr.ph97.i.i149 ], [ %.promoted87.i.i148, %.lr.ph97.preheader.i.i147 ] ; 6 uses
+  %.03996.i.i1502053 = phi i32 [ %i.bgf, %.lr.ph97.i.i149 ], [ 0, %.lr.ph97.preheader.i.i147 ]
+  %144 = phi i64 [ %i.bgg, %.lr.ph97.i.i149 ], [ 0, %.lr.ph97.preheader.i.i147 ] ; 3 uses
+  store i8 1, ptr %.lcssa838895.i.i1512054, align 1
+  %i.beu = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i1512054, i64 5 ; 3 uses
   %i.bev = icmp ugt ptr %i.beu, %.pre.i99.i
   br i1 %i.bev, label %bb.gx, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i
 
@@ -969,7 +977,7 @@ bb.gx:                                            ; preds = %_ZN6duckdb12_GLOBAL
 bb.gy:                                            ; preds = %bb.gx
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag) #46
   %i.bex = load ptr, ptr %77, align 8, !tbaa !1332
-  %i.bey = ptrtoint ptr %i.bei to i64
+  %i.bey = ptrtoint ptr %143 to i64
   %i.bez = ptrtoint ptr %i.bex to i64
   %i.bfa = sub i64 %i.bey, %i.bez
   store i64 %i.bfa, ptr %i.ag, align 8, !tbaa !833
@@ -1012,8 +1020,8 @@ bb.hb:                                            ; preds = %bb.gz
   unreachable
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i152
-  store i32 1001, ptr %i.bei, align 1
-  %i.bfg = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i151, i64 13 ; 3 uses
+  store i32 1001, ptr %143, align 1
+  %i.bfg = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i1512054, i64 13 ; 3 uses
   %i.bfh = icmp ugt ptr %i.bfg, %.pre.i99.i
   br i1 %i.bfh, label %bb.hc, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i
 
@@ -1073,30 +1081,30 @@ bb.hg:                                            ; preds = %bb.he
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i
   %i.bfs = load i64, ptr %i.bcy, align 8, !tbaa !1073
   %i.bft = getelementptr [8 x i8], ptr %i.bca, i64 %i.bfs
-  %i.bfu = getelementptr [8 x i8], ptr %i.bft, i64 %138
+  %i.bfu = getelementptr [8 x i8], ptr %i.bft, i64 %144
   %.val50.i.i153 = load double, ptr %i.bfu, align 8
   store double %.val50.i.i153, ptr %i.beu, align 1
-  %i.bfv = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i151, i64 21 ; 3 uses
+  %i.bfv = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i1512054, i64 21 ; 3 uses
   %i.bfw = icmp ugt ptr %i.bfv, %.pre.i99.i
   br i1 %i.bfw, label %bb.hc, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i
   %i.bfx = load i64, ptr %i.bcy, align 8, !tbaa !1073
   %i.bfy = getelementptr [8 x i8], ptr %i.bce, i64 %i.bfx
-  %i.bfz = getelementptr [8 x i8], ptr %i.bfy, i64 %138
+  %i.bfz = getelementptr [8 x i8], ptr %i.bfy, i64 %144
   %.val50.1.i.i154 = load double, ptr %i.bfz, align 8
   store double %.val50.1.i.i154, ptr %i.bfg, align 1
-  %i.bga = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i151, i64 29 ; 2 uses
+  %i.bga = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i1512054, i64 29 ; 3 uses
   %i.bgb = icmp ugt ptr %i.bga, %.pre.i99.i
   br i1 %i.bgb, label %bb.hc, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i
   %i.bgc = load i64, ptr %i.bcy, align 8, !tbaa !1073
   %i.bgd = getelementptr [8 x i8], ptr %i.bci, i64 %i.bgc
-  %i.bge = getelementptr [8 x i8], ptr %i.bgd, i64 %138
+  %i.bge = getelementptr [8 x i8], ptr %i.bgd, i64 %144
   %.val50.2.i.i = load double, ptr %i.bge, align 8
   store double %.val50.2.i.i, ptr %i.bfv, align 1
-  %i.bgf = add i32 %.03996.i.i150, 1              ; 2 uses
+  %i.bgf = add i32 %.03996.i.i1502053, 1          ; 2 uses
   %i.bgg = zext i32 %i.bgf to i64                 ; 2 uses
   %i.bgh = icmp ugt i64 %i.bda, %i.bgg
   br i1 %i.bgh, label %.lr.ph97.i.i149, label %._crit_edge98.i.i155, !llvm.loop !5257
@@ -1499,9 +1507,11 @@ _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i93.i508: ; preds = %bb
   br i1 %.not103.i.i502, label %._crit_edge98.i.i529, label %.lr.ph97.preheader.i.i515
 
 .lr.ph97.preheader.i.i515:                        ; preds = %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i93.i508
-  %.promoted87.i.i516 = load ptr, ptr %i.cpj, align 8
-  %.pre.i99.i517 = load ptr, ptr %i.cpk, align 8, !tbaa !1334 ; 5 uses
-  br label %.lr.ph97.i.i518
+  %.promoted87.i.i516 = load ptr, ptr %i.cpj, align 8 ; 3 uses
+  %.pre.i99.i517 = load ptr, ptr %i.cpk, align 8, !tbaa !1334 ; 6 uses
+  %145 = getelementptr inbounds nuw i8, ptr %.promoted87.i.i516, i64 1 ; 2 uses
+  %146 = icmp ugt ptr %145, %.pre.i99.i517
+  br i1 %146, label %bb.mr, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521
 
 .lr.ph.i90.i503:                                  ; preds = %.lr.ph.i90.i503.preheader2452, %.lr.ph.i90.i503
   %.04082.i.i504 = phi i32 [ %i.cqt, %.lr.ph.i90.i503 ], [ %.04082.i.i504.ph, %.lr.ph.i90.i503.preheader2452 ]
@@ -1539,15 +1549,13 @@ _ZN6duckdb8string_t8FinalizeEv.exit.i104.i530:    ; preds = %bb.mq, %bb.mp
   call void @llvm.lifetime.end.p0(ptr nonnull %33) #46
   br label %bb.ng
 
-.lr.ph97.i.i518:                                  ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527, %.lr.ph97.preheader.i.i515
-  %139 = phi i64 [ %i.ctd, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527 ], [ 0, %.lr.ph97.preheader.i.i515 ] ; 3 uses
-  %.03996.i.i519 = phi i32 [ %i.ctc, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527 ], [ 0, %.lr.ph97.preheader.i.i515 ]
-  %.lcssa838895.i.i520 = phi ptr [ %i.csx, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527 ], [ %.promoted87.i.i516, %.lr.ph97.preheader.i.i515 ] ; 7 uses
-  %i.crf = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i520, i64 1 ; 3 uses
+.lr.ph97.i.i518:                                  ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527
+  %i.crf = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i5202051, i64 30 ; 2 uses
   %i.crg = icmp ugt ptr %i.crf, %.pre.i99.i517
-  br i1 %i.crg, label %bb.mr, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521
+  br i1 %i.crg, label %bb.mr, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521, !llvm.loop !5281
 
-bb.mr:                                            ; preds = %.lr.ph97.i.i518
+bb.mr:                                            ; preds = %.lr.ph97.preheader.i.i515, %.lr.ph97.i.i518
+  %.lcssa838895.i.i520.lcssa = phi ptr [ %i.csx, %.lr.ph97.i.i518 ], [ %.promoted87.i.i516, %.lr.ph97.preheader.i.i515 ]
   %i.crh = call ptr @__cxa_allocate_exception(i64 16) #46 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #46
   call void @llvm.lifetime.start.p0(ptr nonnull %32) #46
@@ -1557,7 +1565,7 @@ bb.mr:                                            ; preds = %.lr.ph97.i.i518
 bb.ms:                                            ; preds = %bb.mr
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #46
   %i.cri = load ptr, ptr %34, align 8, !tbaa !1332
-  %i.crj = ptrtoint ptr %.lcssa838895.i.i520 to i64
+  %i.crj = ptrtoint ptr %.lcssa838895.i.i520.lcssa to i64
   %i.crk = ptrtoint ptr %i.cri to i64
   %i.crl = sub i64 %i.crj, %i.crk
   store i64 %i.crl, ptr %i.n, align 8, !tbaa !833
@@ -1605,9 +1613,13 @@ common.resume.sink.split.i106.i534:               ; preds = %_ZNSt7__cxx1112basi
 bb.mv:                                            ; preds = %bb.mt
   unreachable
 
-_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521: ; preds = %.lr.ph97.i.i518
-  store i8 1, ptr %.lcssa838895.i.i520, align 1
-  %i.crr = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i520, i64 5 ; 3 uses
+_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521: ; preds = %.lr.ph97.preheader.i.i515, %.lr.ph97.i.i518
+  %147 = phi ptr [ %i.crf, %.lr.ph97.i.i518 ], [ %145, %.lr.ph97.preheader.i.i515 ] ; 2 uses
+  %.lcssa838895.i.i5202051 = phi ptr [ %i.csx, %.lr.ph97.i.i518 ], [ %.promoted87.i.i516, %.lr.ph97.preheader.i.i515 ] ; 6 uses
+  %.03996.i.i5192050 = phi i32 [ %i.ctc, %.lr.ph97.i.i518 ], [ 0, %.lr.ph97.preheader.i.i515 ]
+  %148 = phi i64 [ %i.ctd, %.lr.ph97.i.i518 ], [ 0, %.lr.ph97.preheader.i.i515 ] ; 3 uses
+  store i8 1, ptr %.lcssa838895.i.i5202051, align 1
+  %i.crr = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i5202051, i64 5 ; 3 uses
   %i.crs = icmp ugt ptr %i.crr, %.pre.i99.i517
   br i1 %i.crs, label %bb.mw, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i522
 
@@ -1621,7 +1633,7 @@ bb.mw:                                            ; preds = %_ZN6duckdb12_GLOBAL
 bb.mx:                                            ; preds = %bb.mw
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #46
   %i.cru = load ptr, ptr %34, align 8, !tbaa !1332
-  %i.crv = ptrtoint ptr %i.crf to i64
+  %i.crv = ptrtoint ptr %147 to i64
   %i.crw = ptrtoint ptr %i.cru to i64
   %i.crx = sub i64 %i.crv, %i.crw
   store i64 %i.crx, ptr %i.m, align 8, !tbaa !833
@@ -1664,8 +1676,8 @@ bb.na:                                            ; preds = %bb.my
   unreachable
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i522: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i.i521
-  store i32 2001, ptr %i.crf, align 1
-  %i.csd = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i520, i64 13 ; 3 uses
+  store i32 2001, ptr %147, align 1
+  %i.csd = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i5202051, i64 13 ; 3 uses
   %i.cse = icmp ugt ptr %i.csd, %.pre.i99.i517
   br i1 %i.cse, label %bb.nb, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i523
 
@@ -1725,30 +1737,30 @@ bb.nf:                                            ; preds = %bb.nd
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i523: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i100.i522
   %i.csp = load i64, ptr %i.cpv, align 8, !tbaa !1073
   %i.csq = getelementptr [8 x i8], ptr %i.cox, i64 %i.csp
-  %i.csr = getelementptr [8 x i8], ptr %i.csq, i64 %139
+  %i.csr = getelementptr [8 x i8], ptr %i.csq, i64 %148
   %.val50.i.i524 = load double, ptr %i.csr, align 8
   store double %.val50.i.i524, ptr %i.crr, align 1
-  %i.css = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i520, i64 21 ; 3 uses
+  %i.css = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i5202051, i64 21 ; 3 uses
   %i.cst = icmp ugt ptr %i.css, %.pre.i99.i517
   br i1 %i.cst, label %bb.nb, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i525
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i525: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i101.i523
   %i.csu = load i64, ptr %i.cpv, align 8, !tbaa !1073
   %i.csv = getelementptr [8 x i8], ptr %i.cpb, i64 %i.csu
-  %i.csw = getelementptr [8 x i8], ptr %i.csv, i64 %139
+  %i.csw = getelementptr [8 x i8], ptr %i.csv, i64 %148
   %.val50.1.i.i526 = load double, ptr %i.csw, align 8
   store double %.val50.1.i.i526, ptr %i.csd, align 1
-  %i.csx = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i520, i64 29 ; 2 uses
+  %i.csx = getelementptr inbounds nuw i8, ptr %.lcssa838895.i.i5202051, i64 29 ; 3 uses
   %i.csy = icmp ugt ptr %i.csx, %.pre.i99.i517
   br i1 %i.csy, label %bb.nb, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i103.i527: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i102.i525
   %i.csz = load i64, ptr %i.cpv, align 8, !tbaa !1073
   %i.cta = getelementptr [8 x i8], ptr %i.cpf, i64 %i.csz
-  %i.ctb = getelementptr [8 x i8], ptr %i.cta, i64 %139
+  %i.ctb = getelementptr [8 x i8], ptr %i.cta, i64 %148
   %.val50.2.i.i528 = load double, ptr %i.ctb, align 8
   store double %.val50.2.i.i528, ptr %i.css, align 1
-  %i.ctc = add i32 %.03996.i.i519, 1              ; 2 uses
+  %i.ctc = add i32 %.03996.i.i5192050, 1          ; 2 uses
   %i.ctd = zext i32 %i.ctc to i64                 ; 2 uses
   %i.cte = icmp ugt i64 %i.cpx, %i.ctd
   br i1 %i.cte, label %.lr.ph97.i.i518, label %._crit_edge98.i.i529, !llvm.loop !5281
@@ -2151,9 +2163,11 @@ _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i95: ; preds = %bb.at, 
   br i1 %.not103.i, label %._crit_edge98.i, label %.lr.ph97.preheader.i
 
 .lr.ph97.preheader.i:                             ; preds = %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i95
-  %.promoted87.i = load ptr, ptr %i.rd, align 8
-  %.pre.i101 = load ptr, ptr %i.re, align 8, !tbaa !1334 ; 6 uses
-  br label %.lr.ph97.i
+  %.promoted87.i = load ptr, ptr %i.rd, align 8   ; 3 uses
+  %.pre.i101 = load ptr, ptr %i.re, align 8, !tbaa !1334 ; 7 uses
+  %48 = getelementptr inbounds nuw i8, ptr %.promoted87.i, i64 1 ; 2 uses
+  %49 = icmp ugt ptr %48, %.pre.i101
+  br i1 %49, label %bb.aw, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i
 
 .lr.ph.i92:                                       ; preds = %.lr.ph.i92.preheader728, %.lr.ph.i92
   %.04082.i = phi i32 [ %i.sn, %.lr.ph.i92 ], [ %.04082.i.ph, %.lr.ph.i92.preheader728 ]
@@ -2191,15 +2205,13 @@ _ZN6duckdb8string_t8FinalizeEv.exit.i107:         ; preds = %bb.av, %bb.au
   call void @llvm.lifetime.end.p0(ptr nonnull %32) #46
   br label %bb.bl
 
-.lr.ph97.i:                                       ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106, %.lr.ph97.preheader.i
-  %48 = phi i64 [ %i.vc, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106 ], [ 0, %.lr.ph97.preheader.i ] ; 4 uses
-  %.03996.i = phi i32 [ %i.vb, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106 ], [ 0, %.lr.ph97.preheader.i ]
-  %.lcssa838895.i = phi ptr [ %i.uw, %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106 ], [ %.promoted87.i, %.lr.ph97.preheader.i ] ; 8 uses
-  %i.sz = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 1 ; 3 uses
+.lr.ph97.i:                                       ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106
+  %i.sz = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 38 ; 2 uses
   %i.ta = icmp ugt ptr %i.sz, %.pre.i101
-  br i1 %i.ta, label %bb.aw, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i
+  br i1 %i.ta, label %bb.aw, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i, !llvm.loop !5306
 
-bb.aw:                                            ; preds = %.lr.ph97.i
+bb.aw:                                            ; preds = %.lr.ph97.preheader.i, %.lr.ph97.i
+  %.lcssa838895.i.lcssa = phi ptr [ %i.uw, %.lr.ph97.i ], [ %.promoted87.i, %.lr.ph97.preheader.i ]
   %i.tb = call ptr @__cxa_allocate_exception(i64 16) #46 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #46
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #46
@@ -2209,7 +2221,7 @@ bb.aw:                                            ; preds = %.lr.ph97.i
 bb.ax:                                            ; preds = %bb.aw
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #46
   %i.tc = load ptr, ptr %33, align 8, !tbaa !1332
-  %i.td = ptrtoint ptr %.lcssa838895.i to i64
+  %i.td = ptrtoint ptr %.lcssa838895.i.lcssa to i64
   %i.te = ptrtoint ptr %i.tc to i64
   %i.tf = sub i64 %i.td, %i.te
   store i64 %i.tf, ptr %i.n, align 8, !tbaa !833
@@ -2257,9 +2269,13 @@ common.resume.sink.split.i109:                    ; preds = %_ZNSt7__cxx1112basi
 bb.ba:                                            ; preds = %bb.ay
   unreachable
 
-_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i: ; preds = %.lr.ph97.i
-  store i8 1, ptr %.lcssa838895.i, align 1
-  %i.tl = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 5 ; 3 uses
+_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i: ; preds = %.lr.ph97.preheader.i, %.lr.ph97.i
+  %50 = phi ptr [ %i.sz, %.lr.ph97.i ], [ %48, %.lr.ph97.preheader.i ] ; 2 uses
+  %.lcssa838895.i659 = phi ptr [ %i.uw, %.lr.ph97.i ], [ %.promoted87.i, %.lr.ph97.preheader.i ] ; 7 uses
+  %.03996.i658 = phi i32 [ %i.vb, %.lr.ph97.i ], [ 0, %.lr.ph97.preheader.i ]
+  %51 = phi i64 [ %i.vc, %.lr.ph97.i ], [ 0, %.lr.ph97.preheader.i ] ; 4 uses
+  store i8 1, ptr %.lcssa838895.i659, align 1
+  %i.tl = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 5 ; 3 uses
   %i.tm = icmp ugt ptr %i.tl, %.pre.i101
   br i1 %i.tm, label %bb.bb, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i102
 
@@ -2273,7 +2289,7 @@ bb.bb:                                            ; preds = %_ZN6duckdb12_GLOBAL
 bb.bc:                                            ; preds = %bb.bb
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #46
   %i.to = load ptr, ptr %33, align 8, !tbaa !1332
-  %i.tp = ptrtoint ptr %i.sz to i64
+  %i.tp = ptrtoint ptr %50 to i64
   %i.tq = ptrtoint ptr %i.to to i64
   %i.tr = sub i64 %i.tp, %i.tq
   store i64 %i.tr, ptr %i.m, align 8, !tbaa !833
@@ -2316,8 +2332,8 @@ bb.bf:                                            ; preds = %bb.bd
   unreachable
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i102: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIhEEvRKT_.exit.i
-  store i32 3001, ptr %i.sz, align 1
-  %i.tx = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 13 ; 3 uses
+  store i32 3001, ptr %50, align 1
+  %i.tx = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 13 ; 3 uses
   %i.ty = icmp ugt ptr %i.tx, %.pre.i101
   br i1 %i.ty, label %bb.bg, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i103
 
@@ -2377,40 +2393,40 @@ bb.bk:                                            ; preds = %bb.bi
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i103: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIjEEvRKT_.exit.i102
   %i.uj = load i64, ptr %i.rp, align 8, !tbaa !1073
   %i.uk = getelementptr [8 x i8], ptr %i.qn, i64 %i.uj
-  %i.ul = getelementptr [8 x i8], ptr %i.uk, i64 %48
+  %i.ul = getelementptr [8 x i8], ptr %i.uk, i64 %51
   %.val50.i = load double, ptr %i.ul, align 8
   store double %.val50.i, ptr %i.tl, align 1
-  %i.um = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 21 ; 3 uses
+  %i.um = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 21 ; 3 uses
   %i.un = icmp ugt ptr %i.um, %.pre.i101
   br i1 %i.un, label %bb.bg, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i104
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i104: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.i103
   %i.uo = load i64, ptr %i.rp, align 8, !tbaa !1073
   %i.up = getelementptr [8 x i8], ptr %i.qr, i64 %i.uo
-  %i.uq = getelementptr [8 x i8], ptr %i.up, i64 %48
+  %i.uq = getelementptr [8 x i8], ptr %i.up, i64 %51
   %.val50.1.i = load double, ptr %i.uq, align 8
   store double %.val50.1.i, ptr %i.tx, align 1
-  %i.ur = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 29 ; 3 uses
+  %i.ur = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 29 ; 3 uses
   %i.us = icmp ugt ptr %i.ur, %.pre.i101
   br i1 %i.us, label %bb.bg, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i105
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i105: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.1.i104
   %i.ut = load i64, ptr %i.rp, align 8, !tbaa !1073
   %i.uu = getelementptr [8 x i8], ptr %i.qv, i64 %i.ut
-  %i.uv = getelementptr [8 x i8], ptr %i.uu, i64 %48
+  %i.uv = getelementptr [8 x i8], ptr %i.uu, i64 %51
   %.val50.2.i = load double, ptr %i.uv, align 8
   store double %.val50.2.i, ptr %i.um, align 1
-  %i.uw = getelementptr inbounds nuw i8, ptr %.lcssa838895.i, i64 37 ; 2 uses
+  %i.uw = getelementptr inbounds nuw i8, ptr %.lcssa838895.i659, i64 37 ; 3 uses
   %i.ux = icmp ugt ptr %i.uw, %.pre.i101
   br i1 %i.ux, label %bb.bg, label %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106
 
 _ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.3.i106: ; preds = %_ZN6duckdb12_GLOBAL__N_119FixedSizeBlobWriter5WriteIdEEvRKT_.exit.2.i105
   %i.uy = load i64, ptr %i.rp, align 8, !tbaa !1073
   %i.uz = getelementptr [8 x i8], ptr %i.qz, i64 %i.uy
-  %i.va = getelementptr [8 x i8], ptr %i.uz, i64 %48
+  %i.va = getelementptr [8 x i8], ptr %i.uz, i64 %51
   %.val50.3.i = load double, ptr %i.va, align 8
   store double %.val50.3.i, ptr %i.ur, align 1
-  %i.vb = add i32 %.03996.i, 1                    ; 2 uses
+  %i.vb = add i32 %.03996.i658, 1                 ; 2 uses
   %i.vc = zext i32 %i.vb to i64                   ; 2 uses
   %i.vd = icmp ugt i64 %i.rr, %i.vc
   br i1 %i.vd, label %.lr.ph97.i, label %._crit_edge98.i, !llvm.loop !5306

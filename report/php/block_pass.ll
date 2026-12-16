@@ -204,7 +204,7 @@ bb.a:
   %i.c = load i32, ptr %0, align 8, !tbaa !32     ; 2 uses
   %i.d = sext i32 %i.c to i64
   %.idx = shl nsw i64 %i.d, 6
-  %i.e = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 4 uses
+  %i.e = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 5 uses
   %i.f = icmp sgt i32 %i.c, 0                     ; 3 uses
   br i1 %i.f, label %.lr.ph7, label %._crit_edge
 
@@ -215,9 +215,9 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph7, %.loopexit1
   %.02906 = phi i32 [ 0, %.lr.ph7 ], [ %.1291, %.loopexit1 ] ; 3 uses
-  %.02944 = phi ptr [ %i.b, %.lr.ph7 ], [ %i.cf, %.loopexit1 ] ; 6 uses
+  %.02944 = phi ptr [ %i.b, %.lr.ph7 ], [ %i.cf, %.loopexit1 ] ; 7 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.02944, i64 16 ; 3 uses
-  %i.j = load i32, ptr %i.i, align 8, !tbaa !48   ; 6 uses
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !48   ; 7 uses
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %.loopexit1, label %bb.c
 
@@ -239,16 +239,22 @@ bb.d:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds i8, ptr %i.u, i64 -4 ; 2 uses
   %i.w = load i8, ptr %i.v, align 4, !tbaa !51    ; 2 uses
   %i.x = icmp eq i8 %i.w, 42
-  br i1 %i.x, label %.preheader, label %bb.g
+  br i1 %i.x, label %.preheader.preheader, label %bb.g
 
-.preheader:                                       ; preds = %bb.d, %bb.e
-  %.0294.pn = phi ptr [ %.0289, %bb.e ], [ %.02944, %bb.d ] ; 2 uses
-  %.0289 = getelementptr inbounds nuw i8, ptr %.0294.pn, i64 64 ; 3 uses
+.preheader.preheader:                             ; preds = %bb.d
+  %.028974 = getelementptr inbounds nuw i8, ptr %.02944, i64 64 ; 2 uses
+  %2 = icmp ult ptr %.028974, %i.e
+  br i1 %2, label %bb.e, label %.critedge322
+
+.preheader:                                       ; preds = %bb.e
+  %.0289 = getelementptr inbounds nuw i8, ptr %.028976, i64 64 ; 2 uses
   %i.y = icmp ult ptr %.0289, %i.e
-  br i1 %i.y, label %bb.e, label %.critedge322
+  br i1 %i.y, label %bb.e, label %.critedge322, !llvm.loop !159
 
-bb.e:                                             ; preds = %.preheader
-  %i.z = getelementptr inbounds nuw i8, ptr %.0294.pn, i64 72
+bb.e:                                             ; preds = %.preheader.preheader, %.preheader
+  %.028976 = phi ptr [ %.0289, %.preheader ], [ %.028974, %.preheader.preheader ] ; 3 uses
+  %.0294.pn75 = phi ptr [ %.028976, %.preheader ], [ %.02944, %.preheader.preheader ]
+  %i.z = getelementptr inbounds nuw i8, ptr %.0294.pn75, i64 72
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !45
   %.not321 = icmp sgt i32 %i.aa, -1
   br i1 %.not321, label %.preheader, label %.critedge, !llvm.loop !159
@@ -258,7 +264,7 @@ bb.e:                                             ; preds = %.preheader
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !56
   %i.ad = sext i32 %i.ac to i64
   %i.ae = getelementptr inbounds [64 x i8], ptr %i.b, i64 %i.ad
-  %i.af = icmp eq ptr %.0289, %i.ae
+  %i.af = icmp eq ptr %.028976, %i.ae
   br i1 %i.af, label %bb.f, label %.critedge322
 
 bb.f:                                             ; preds = %.critedge
@@ -284,9 +290,9 @@ bb.g:                                             ; preds = %bb.d
   store i32 %.sink72, ptr %i.i, align 8, !tbaa !48
   br label %.critedge322
 
-.critedge322:                                     ; preds = %.preheader, %.critedge322.sink.split, %.critedge, %bb.g
-  %2 = phi i32 [ %i.j, %bb.g ], [ %i.j, %.critedge ], [ %.sink72, %.critedge322.sink.split ], [ %i.j, %.preheader ]
-  %i.an = add i32 %2, %.02906
+.critedge322:                                     ; preds = %.preheader, %.preheader.preheader, %.critedge322.sink.split, %.critedge, %bb.g
+  %3 = phi i32 [ %i.j, %bb.g ], [ %i.j, %.critedge ], [ %.sink72, %.critedge322.sink.split ], [ %i.j, %.preheader.preheader ], [ %i.j, %.preheader ]
+  %i.an = add i32 %3, %.02906
   br label %.loopexit1
 
 .lr.ph.preheader:                                 ; preds = %bb.c

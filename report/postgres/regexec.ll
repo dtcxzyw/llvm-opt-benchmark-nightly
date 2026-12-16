@@ -204,7 +204,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 %.idx
   %i.e = icmp eq ptr %4, %i.b
   %.idx153 = select i1 %i.e, i64 0, i64 4
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 %.idx153
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 %.idx153 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.h = load ptr, ptr %i.g, align 8              ; 4 uses
   %i.i = icmp ne ptr %5, null                     ; 4 uses
@@ -418,7 +418,7 @@ bb.y:                                             ; preds = %bb.w
 
 bb.z:                                             ; preds = %bb.x, %bb.y, %bb.v
   %.0124 = phi i16 [ %i.cl, %bb.v ], [ %i.ct, %bb.x ], [ %i.cu, %bb.y ]
-  %i.cv = tail call fastcc ptr @miss(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %i.by, i16 noundef signext %.0124, ptr noundef %2, ptr noundef %2) ; 3 uses
+  %i.cv = tail call fastcc ptr @miss(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %i.by, i16 noundef signext %.0124, ptr noundef %2, ptr noundef %2) ; 4 uses
   %i.cw = icmp eq ptr %i.cv, null
   br i1 %i.cw, label %dfa_backref.exit.thread, label %bb.aa
 
@@ -426,16 +426,17 @@ bb.aa:                                            ; preds = %bb.z
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cv, i64 32
   store ptr %2, ptr %i.cx, align 8
   %i.cy = getelementptr inbounds nuw i8, ptr %i.h, i64 48
-  br label %bb.ab
+  %7 = icmp ult ptr %2, %i.f
+  br i1 %7, label %bb.ac, label %bb.ai
 
-bb.ab:                                            ; preds = %bb.ah, %bb.aa
-  %.0125 = phi ptr [ %2, %bb.aa ], [ %i.dq, %bb.ah ] ; 5 uses
-  %.0 = phi ptr [ %i.cv, %bb.aa ], [ %.1, %bb.ah ] ; 3 uses
-  %i.cz = icmp ult ptr %.0125, %i.f
-  br i1 %i.cz, label %bb.ac, label %bb.ai
+bb.ab:                                            ; preds = %bb.ah
+  %i.cz = icmp ult ptr %i.dq, %i.f
+  br i1 %i.cz, label %bb.ac, label %bb.ai, !llvm.loop !17
 
-bb.ac:                                            ; preds = %bb.ab
-  %i.da = load i32, ptr %.0125, align 4           ; 3 uses
+bb.ac:                                            ; preds = %bb.aa, %bb.ab
+  %.0222 = phi ptr [ %.1, %bb.ab ], [ %i.cv, %bb.aa ] ; 2 uses
+  %.0125221 = phi ptr [ %i.dq, %bb.ab ], [ %2, %bb.aa ] ; 3 uses
+  %i.da = load i32, ptr %.0125221, align 4        ; 3 uses
   %i.db = icmp ult i32 %i.da, 2048
   br i1 %i.db, label %bb.ad, label %bb.ae
 
@@ -452,7 +453,7 @@ bb.ae:                                            ; preds = %bb.ac
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
   %.in155 = phi i16 [ %i.df, %bb.ad ], [ %i.dg, %bb.ae ] ; 2 uses
-  %i.dh = getelementptr inbounds nuw i8, ptr %.0, i64 40
+  %i.dh = getelementptr inbounds nuw i8, ptr %.0222, i64 40
   %i.di = load ptr, ptr %i.dh, align 8
   %i.dj = sext i16 %.in155 to i64
   %i.dk = getelementptr inbounds [8 x i8], ptr %i.di, i64 %i.dj
@@ -461,14 +462,14 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
   br i1 %i.dm, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %bb.af
-  %i.dn = getelementptr inbounds nuw i8, ptr %.0125, i64 4
-  %i.do = tail call fastcc ptr @miss(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %.0, i16 noundef signext %.in155, ptr noundef nonnull %i.dn, ptr noundef %2) ; 2 uses
+  %i.dn = getelementptr inbounds nuw i8, ptr %.0125221, i64 4
+  %i.do = tail call fastcc ptr @miss(ptr noundef %0, ptr noundef nonnull %1, ptr noundef %.0222, i16 noundef signext %.in155, ptr noundef nonnull %i.dn, ptr noundef %2) ; 2 uses
   %i.dp = icmp eq ptr %i.do, null
   br i1 %i.dp, label %dfa_backref.exit.thread, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af
-  %.1 = phi ptr [ %i.do, %bb.ag ], [ %i.dl, %bb.af ] ; 4 uses
-  %i.dq = getelementptr inbounds nuw i8, ptr %.0125, i64 4 ; 4 uses
+  %.1 = phi ptr [ %i.do, %bb.ag ], [ %i.dl, %bb.af ] ; 5 uses
+  %i.dq = getelementptr inbounds nuw i8, ptr %.0125221, i64 4 ; 6 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %.1, i64 32
   store ptr %i.dq, ptr %i.dr, align 8
   %i.ds = getelementptr inbounds nuw i8, ptr %.1, i64 12
@@ -477,11 +478,14 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
   %.not156 = icmp eq i32 %i.du, 0
   %.not157 = icmp ult ptr %i.dq, %i.d
   %or.cond164 = select i1 %.not156, i1 true, i1 %.not157
-  br i1 %or.cond164, label %bb.ab, label %bb.ai, !llvm.loop !17
+  br i1 %or.cond164, label %bb.ab, label %._crit_edge, !llvm.loop !17
 
-bb.ai:                                            ; preds = %bb.ah, %bb.ab
-  %.1126.ph = phi ptr [ %.0125, %bb.ab ], [ %i.dq, %bb.ah ] ; 5 uses
-  %.1123.ph = phi ptr [ %.0, %bb.ab ], [ %.1, %bb.ah ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.ah
+  br label %bb.ai, !llvm.loop !17
+
+bb.ai:                                            ; preds = %bb.ab, %._crit_edge, %bb.aa
+  %.1126.ph = phi ptr [ %2, %bb.aa ], [ %i.dq, %._crit_edge ], [ %i.dq, %bb.ab ] ; 5 uses
+  %.1123.ph = phi ptr [ %i.cv, %bb.aa ], [ %.1, %._crit_edge ], [ %.1, %bb.ab ] ; 2 uses
   br i1 %i.i, label %bb.aj, label %bb.aq
 
 bb.aj:                                            ; preds = %bb.ai

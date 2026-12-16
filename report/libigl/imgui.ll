@@ -205,7 +205,11 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %.not = icmp eq ptr %3, null
   %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  br i1 %.not, label %.lr.ph.split.us, label %.lr.ph.split
+  br i1 %.not, label %.lr.ph.split.us, label %.lr.ph.split.preheader
+
+.lr.ph.split.preheader:                           ; preds = %.lr.ph
+  %4 = icmp ult ptr %2, %3
+  br i1 %4, label %bb.j, label %.critedge
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.i
   %.027.us = phi ptr [ %.1.us, %bb.i ], [ %0, %.lr.ph ] ; 9 uses
@@ -281,30 +285,30 @@ bb.i:                                             ; preds = %bb.h, %_ZL23ImTextC
   %i.ah = icmp ult ptr %.1.us, %i.c
   br i1 %i.ah, label %.lr.ph.split.us, label %.critedge, !llvm.loop !807
 
-.lr.ph.split:                                     ; preds = %.lr.ph, %bb.r
-  %.027 = phi ptr [ %.1, %bb.r ], [ %0, %.lr.ph ] ; 10 uses
-  %.02026 = phi ptr [ %i.ak, %bb.r ], [ %2, %.lr.ph ] ; 3 uses
-  %i.ai = icmp ult ptr %.02026, %3
-  br i1 %i.ai, label %bb.j, label %.critedge
+.lr.ph.split:                                     ; preds = %bb.r
+  %i.ai = icmp ult ptr %i.ak, %3
+  br i1 %i.ai, label %bb.j, label %.critedge, !llvm.loop !807
 
-bb.j:                                             ; preds = %.lr.ph.split
-  %i.aj = load i16, ptr %.02026, align 2, !tbaa !195 ; 8 uses
+bb.j:                                             ; preds = %.lr.ph.split.preheader, %.lr.ph.split
+  %.0202648 = phi ptr [ %i.ak, %.lr.ph.split ], [ %2, %.lr.ph.split.preheader ] ; 2 uses
+  %.02747 = phi ptr [ %.1, %.lr.ph.split ], [ %0, %.lr.ph.split.preheader ] ; 9 uses
+  %i.aj = load i16, ptr %.0202648, align 2, !tbaa !195 ; 8 uses
   %.not25 = icmp eq i16 %i.aj, 0
   br i1 %.not25, label %.critedge, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.ak = getelementptr inbounds nuw i8, ptr %.02026, i64 2
+  %i.ak = getelementptr inbounds nuw i8, ptr %.0202648, i64 2 ; 2 uses
   %i.al = icmp ult i16 %i.aj, 128
   br i1 %i.al, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
   %i.am = trunc nuw nsw i16 %i.aj to i8
-  %i.an = getelementptr inbounds nuw i8, ptr %.027, i64 1
-  store i8 %i.am, ptr %.027, align 1, !tbaa !82
+  %i.an = getelementptr inbounds nuw i8, ptr %.02747, i64 1
+  store i8 %i.am, ptr %.02747, align 1, !tbaa !82
   br label %bb.r
 
 bb.m:                                             ; preds = %bb.k
-  %i.ao = ptrtoint ptr %.027 to i64
+  %i.ao = ptrtoint ptr %.02747 to i64
   %i.ap = xor i64 %i.ao, -1
   %i.aq = add i64 %i.ap, %i.e
   %i.ar = trunc i64 %i.aq to i32                  ; 2 uses
@@ -319,7 +323,7 @@ bb.o:                                             ; preds = %bb.n
   %i.au = lshr i16 %i.aj, 6
   %i.av = trunc nuw nsw i16 %i.au to i8
   %i.aw = or disjoint i8 %i.av, -64
-  store i8 %i.aw, ptr %.027, align 1, !tbaa !82
+  store i8 %i.aw, ptr %.02747, align 1, !tbaa !82
   br label %_ZL23ImTextCharToUtf8_inlinePcij.exit.sink.split
 
 bb.p:                                             ; preds = %bb.m
@@ -330,12 +334,12 @@ bb.q:                                             ; preds = %bb.p
   %i.ay = lshr i16 %i.aj, 12
   %i.az = trunc nuw nsw i16 %i.ay to i8
   %i.ba = or disjoint i8 %i.az, -32
-  store i8 %i.ba, ptr %.027, align 1, !tbaa !82
+  store i8 %i.ba, ptr %.02747, align 1, !tbaa !82
   %i.bb = lshr i16 %i.aj, 6
   %i.bc = trunc i16 %i.bb to i8
   %i.bd = and i8 %i.bc, 63
   %i.be = or disjoint i8 %i.bd, -128
-  %i.bf = getelementptr inbounds nuw i8, ptr %.027, i64 1
+  %i.bf = getelementptr inbounds nuw i8, ptr %.02747, i64 1
   store i8 %i.be, ptr %i.bf, align 1, !tbaa !82
   br label %_ZL23ImTextCharToUtf8_inlinePcij.exit.sink.split
 
@@ -345,22 +349,25 @@ _ZL23ImTextCharToUtf8_inlinePcij.exit.sink.split: ; preds = %bb.q, %bb.o
   %i.bg = trunc i16 %i.aj to i8
   %i.bh = and i8 %i.bg, 63
   %i.bi = or disjoint i8 %i.bh, -128
-  %i.bj = getelementptr inbounds nuw i8, ptr %.027, i64 %.sink43
+  %i.bj = getelementptr inbounds nuw i8, ptr %.02747, i64 %.sink43
   store i8 %i.bi, ptr %i.bj, align 1, !tbaa !82
   br label %_ZL23ImTextCharToUtf8_inlinePcij.exit
 
 _ZL23ImTextCharToUtf8_inlinePcij.exit:            ; preds = %_ZL23ImTextCharToUtf8_inlinePcij.exit.sink.split, %bb.n, %bb.p
   %.0.i = phi i64 [ 0, %bb.n ], [ 0, %bb.p ], [ %.0.i.ph, %_ZL23ImTextCharToUtf8_inlinePcij.exit.sink.split ]
-  %i.bk = getelementptr inbounds nuw i8, ptr %.027, i64 %.0.i
+  %i.bk = getelementptr inbounds nuw i8, ptr %.02747, i64 %.0.i
   br label %bb.r
 
 bb.r:                                             ; preds = %_ZL23ImTextCharToUtf8_inlinePcij.exit, %bb.l
-  %.1 = phi ptr [ %i.an, %bb.l ], [ %i.bk, %_ZL23ImTextCharToUtf8_inlinePcij.exit ] ; 3 uses
+  %.1 = phi ptr [ %i.an, %bb.l ], [ %i.bk, %_ZL23ImTextCharToUtf8_inlinePcij.exit ] ; 4 uses
   %i.bl = icmp ult ptr %.1, %i.c
-  br i1 %i.bl, label %.lr.ph.split, label %.critedge, !llvm.loop !807
+  br i1 %i.bl, label %.lr.ph.split, label %..critedge.loopexit45_crit_edge, !llvm.loop !807
 
-.critedge:                                        ; preds = %bb.j, %bb.r, %.lr.ph.split, %.lr.ph.split.us, %bb.i, %bb.a
-  %.0.lcssa = phi ptr [ %0, %bb.a ], [ %.1.us, %bb.i ], [ %.027.us, %.lr.ph.split.us ], [ %.027, %bb.j ], [ %.027, %.lr.ph.split ], [ %.1, %bb.r ] ; 2 uses
+..critedge.loopexit45_crit_edge:                  ; preds = %bb.r
+  br label %.critedge, !llvm.loop !807
+
+.critedge:                                        ; preds = %.lr.ph.split, %bb.j, %.lr.ph.split.us, %bb.i, %.lr.ph.split.preheader, %..critedge.loopexit45_crit_edge, %bb.a
+  %.0.lcssa = phi ptr [ %0, %bb.a ], [ %0, %.lr.ph.split.preheader ], [ %.1, %..critedge.loopexit45_crit_edge ], [ %.1.us, %bb.i ], [ %.027.us, %.lr.ph.split.us ], [ %.1, %.lr.ph.split ], [ %.02747, %bb.j ] ; 2 uses
   store i8 0, ptr %.0.lcssa, align 1, !tbaa !82
   %i.bm = ptrtoint ptr %.0.lcssa to i64
   %i.bn = ptrtoint ptr %0 to i64
@@ -763,24 +770,28 @@ bb.gm:                                            ; preds = %bb.gl
   %i.alc = getelementptr i8, ptr %i.aie, i64 160
   %.val.i.i.i = load i16, ptr %i.alc, align 8, !tbaa !508
   %i.ald = sext i16 %.val.i.i.i to i32            ; 2 uses
-  %i.ale = add nsw i32 %i.aky, %i.ald             ; 2 uses
+  %i.ale = add nsw i32 %i.aky, %i.ald             ; 3 uses
   %i.alf = icmp sgt i32 %i.ale, -1
   %i.alg = getelementptr inbounds nuw i8, ptr %i.adq, i64 7104
-  %i.alh = load i32, ptr %i.alg, align 8, !tbaa !569 ; 4 uses
-  br i1 %i.alf, label %.lr.ph.i.i.i.i.a, label %.loopexit.i.i.i
+  %i.alh = load i32, ptr %i.alg, align 8, !tbaa !569 ; 5 uses
+  br i1 %i.alf, label %.lr.ph.i.i.i.i, label %.loopexit.i.i.i
 
-.lr.ph.i.i.i.i.a:                                 ; preds = %bb.gm
+.lr.ph.i.i.i.i:                                   ; preds = %bb.gm
   %1 = getelementptr inbounds nuw i8, ptr %i.adq, i64 7112
-  br label %bb.gn
+  %.not30.i.i.i677 = icmp slt i32 %i.ale, %i.alh
+  br i1 %.not30.i.i.i677, label %.lr.ph.i.i.i.i.a, label %.loopexit.i.i.i
 
-bb.gn:                                            ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i, %.lr.ph.i.i.i.i.a
-  %.01317.i.i.i.i = phi i32 [ %i.ale, %.lr.ph.i.i.i.i.a ], [ %i.alu, %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i ] ; 3 uses
-  %.not30.i.i.i = icmp slt i32 %.01317.i.i.i.i, %i.alh
-  br i1 %.not30.i.i.i, label %bb.go, label %.loopexit.i.i.i
-
-bb.go:                                            ; preds = %bb.gn
+.lr.ph.i.i.i.i.a:                                 ; preds = %.lr.ph.i.i.i.i
   %2 = load ptr, ptr %1, align 8, !tbaa !343
-  %i.ali = zext nneg i32 %.01317.i.i.i.i to i64
+  br label %bb.go
+
+bb.gn:                                            ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i
+  %.not30.i.i.i = icmp slt i32 %i.alu, %i.alh
+  br i1 %.not30.i.i.i, label %bb.go, label %.loopexit.i.i.i, !llvm.loop !930
+
+bb.go:                                            ; preds = %.lr.ph.i.i.i.i.a, %bb.gn
+  %.01317.i.i.i.i678 = phi i32 [ %i.alu, %bb.gn ], [ %i.ale, %.lr.ph.i.i.i.i.a ] ; 2 uses
+  %i.ali = zext nneg i32 %.01317.i.i.i.i678 to i64
   %i.alj = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.ali
   %i.alk = load ptr, ptr %i.alj, align 8, !tbaa !436 ; 5 uses
   %i.all = getelementptr inbounds nuw i8, ptr %i.alk, i64 143
@@ -802,11 +813,14 @@ _ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.i.i.i.i: ; preds = %bb.gp
   br i1 %.not.i.i.i.i.i, label %_ZL22FindWindowNavFocusableiii.exit.i.i.i, label %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i
 
 _ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i: ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.i.i.i.i, %bb.gp, %bb.go
-  %i.alu = add nsw i32 %.01317.i.i.i.i, %i.aky    ; 2 uses
+  %i.alu = add nsw i32 %.01317.i.i.i.i678, %i.aky ; 3 uses
   %i.alv = icmp sgt i32 %i.alu, -1
-  br i1 %i.alv, label %bb.gn, label %.loopexit.i.i.i, !llvm.loop !930
+  br i1 %i.alv, label %bb.gn, label %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i..loopexit.i.i.i.loopexit_crit_edge, !llvm.loop !930
 
-.loopexit.i.i.i:                                  ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i, %bb.gn, %bb.gm
+_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i..loopexit.i.i.i.loopexit_crit_edge: ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i
+  br label %.loopexit.i.i.i, !llvm.loop !930
+
+.loopexit.i.i.i:                                  ; preds = %bb.gn, %.lr.ph.i.i.i.i, %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i.i.i..loopexit.i.i.i.loopexit_crit_edge, %bb.gm
   %i.alw = icmp slt i32 %i.aky, 0
   br i1 %i.alw, label %bb.gq, label %.lr.ph.i17.i.i.i
 
@@ -993,24 +1007,28 @@ bb.hd:                                            ; preds = %_ZN5ImGui15IsKeyPre
   %i.aph = getelementptr i8, ptr %.pr356.i.i, i64 160
   %.val.i186.i.i = load i16, ptr %i.aph, align 8, !tbaa !508
   %i.api = sext i16 %.val.i186.i.i to i32         ; 2 uses
-  %i.apj = add nsw i32 %i.apd, %i.api             ; 2 uses
+  %i.apj = add nsw i32 %i.apd, %i.api             ; 3 uses
   %i.apk = icmp sgt i32 %i.apj, -1
   %i.apl = getelementptr inbounds nuw i8, ptr %i.adq, i64 7104
-  %i.apm = load i32, ptr %i.apl, align 8, !tbaa !569 ; 4 uses
-  br i1 %i.apk, label %.lr.ph.i.i198.i.i.a, label %.loopexit.i187.i.i
+  %i.apm = load i32, ptr %i.apl, align 8, !tbaa !569 ; 5 uses
+  br i1 %i.apk, label %.lr.ph.i.i198.i.i, label %.loopexit.i187.i.i
 
-.lr.ph.i.i198.i.i.a:                              ; preds = %bb.hd
+.lr.ph.i.i198.i.i:                                ; preds = %bb.hd
   %3 = getelementptr inbounds nuw i8, ptr %i.adq, i64 7112
-  br label %bb.he
+  %.not30.i200.i.i680 = icmp slt i32 %i.apj, %i.apm
+  br i1 %.not30.i200.i.i680, label %.lr.ph.i.i198.i.i.a, label %.loopexit.i187.i.i
 
-bb.he:                                            ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i, %.lr.ph.i.i198.i.i.a
-  %.01317.i.i199.i.i = phi i32 [ %i.apj, %.lr.ph.i.i198.i.i.a ], [ %i.apz, %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i ] ; 3 uses
-  %.not30.i200.i.i = icmp slt i32 %.01317.i.i199.i.i, %i.apm
-  br i1 %.not30.i200.i.i, label %bb.hf, label %.loopexit.i187.i.i
-
-bb.hf:                                            ; preds = %bb.he
+.lr.ph.i.i198.i.i.a:                              ; preds = %.lr.ph.i.i198.i.i
   %4 = load ptr, ptr %3, align 8, !tbaa !343
-  %i.apn = zext nneg i32 %.01317.i.i199.i.i to i64
+  br label %bb.hf
+
+bb.he:                                            ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i
+  %.not30.i200.i.i = icmp slt i32 %i.apz, %i.apm
+  br i1 %.not30.i200.i.i, label %bb.hf, label %.loopexit.i187.i.i, !llvm.loop !930
+
+bb.hf:                                            ; preds = %.lr.ph.i.i198.i.i.a, %bb.he
+  %.01317.i.i199.i.i681 = phi i32 [ %i.apz, %bb.he ], [ %i.apj, %.lr.ph.i.i198.i.i.a ] ; 2 uses
+  %i.apn = zext nneg i32 %.01317.i.i199.i.i681 to i64
   %i.apo = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.apn
   %i.app = load ptr, ptr %i.apo, align 8, !tbaa !436 ; 5 uses
   %i.apq = getelementptr inbounds nuw i8, ptr %i.app, i64 143
@@ -1032,11 +1050,14 @@ _ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.i.i202.i.i: ; preds = %bb.hg
   br i1 %.not.i.i.i203.i.i, label %_ZL22FindWindowNavFocusableiii.exit.i196.i.i, label %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i
 
 _ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i: ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.i.i202.i.i, %bb.hg, %bb.hf
-  %i.apz = add nsw i32 %.01317.i.i199.i.i, %i.apd ; 2 uses
+  %i.apz = add nsw i32 %.01317.i.i199.i.i681, %i.apd ; 3 uses
   %i.aqa = icmp sgt i32 %i.apz, -1
-  br i1 %i.aqa, label %bb.he, label %.loopexit.i187.i.i, !llvm.loop !930
+  br i1 %i.aqa, label %bb.he, label %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i..loopexit.i187.i.i.loopexit_crit_edge, !llvm.loop !930
 
-.loopexit.i187.i.i:                               ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i, %bb.he, %bb.hd
+_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i..loopexit.i187.i.i.loopexit_crit_edge: ; preds = %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i
+  br label %.loopexit.i187.i.i, !llvm.loop !930
+
+.loopexit.i187.i.i:                               ; preds = %bb.he, %.lr.ph.i.i198.i.i, %_ZN5ImGui20IsWindowNavFocusableEP11ImGuiWindow.exit.thread.i.i201.i.i..loopexit.i187.i.i.loopexit_crit_edge, %bb.hd
   br i1 %i.apc, label %.lr.ph.i17.i188.i.i, label %bb.hh
 
 bb.hh:                                            ; preds = %.loopexit.i187.i.i

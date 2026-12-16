@@ -205,26 +205,31 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !95   ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !96
-  %2 = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %i.e
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !96   ; 2 uses
+  %.idx = shl nuw nsw i64 %i.e, 6
+  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 %.idx
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 92
   %i.g = load i32, ptr %i.f, align 4, !tbaa !106  ; 2 uses
   %.not16 = icmp eq i32 %i.g, 0
-  br i1 %.not16, label %._crit_edge, label %.lr.ph
+  br i1 %.not16, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.a, %bb.e
-  %.018 = phi i32 [ %.1, %bb.e ], [ %i.g, %bb.a ] ; 2 uses
-  %.01317 = phi ptr [ %i.h, %bb.e ], [ %i.c, %bb.a ] ; 3 uses
-  %.not14 = icmp ult ptr %.01317, %2
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %.not1420.not = icmp eq i64 %i.e, 0
+  br i1 %.not1420.not, label %bb.b, label %bb.c
+
+.lr.ph:                                           ; preds = %bb.e
+  %.not14 = icmp ult ptr %i.h, %2
   br i1 %.not14, label %bb.c, label %bb.b
 
-bb.b:                                             ; preds = %.lr.ph
+bb.b:                                             ; preds = %.lr.ph, %.lr.ph.preheader
   call void (ptr, i32, ptr, ...) @BUG_fl(ptr noundef nonnull @.str.16, i32 noundef 604, ptr noundef nonnull @.str.79) #20
   unreachable
 
-bb.c:                                             ; preds = %.lr.ph
-  %i.h = getelementptr inbounds nuw i8, ptr %.01317, i64 64
-  %i.i = getelementptr inbounds nuw i8, ptr %.01317, i64 48
+bb.c:                                             ; preds = %.lr.ph.preheader, %.lr.ph
+  %.0131722 = phi ptr [ %i.h, %.lr.ph ], [ %i.c, %.lr.ph.preheader ] ; 2 uses
+  %.01821 = phi i32 [ %.1, %.lr.ph ], [ %i.g, %.lr.ph.preheader ] ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %.0131722, i64 64 ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %.0131722, i64 48
   %i.j = load i64, ptr %i.i, align 8, !tbaa !104  ; 2 uses
   %.not15 = icmp ult i64 %i.j, 2147483648
   br i1 %.not15, label %bb.e, label %bb.d, !llvm.loop !257
@@ -235,11 +240,11 @@ bb.d:                                             ; preds = %bb.c
   store i64 %i.k, ptr %i.a, align 8, !tbaa !90
   call void @hashwrite(ptr noundef %0, ptr noundef nonnull %i.a, i32 noundef 8) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %i.l = add i32 %.018, -1
+  %i.l = add i32 %.01821, -1
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d
-  %.1 = phi i32 [ %i.l, %bb.d ], [ %.018, %bb.c ] ; 2 uses
+  %.1 = phi i32 [ %i.l, %bb.d ], [ %.01821, %bb.c ] ; 2 uses
   %.not = icmp eq i32 %.1, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 

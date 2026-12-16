@@ -114,39 +114,50 @@ define hidden noundef i32 @_ZN7Imf_3_43Zip8compressEPKciPc(ptr nofree noundef no
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !13   ; 3 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !13   ; 4 uses
   %i.d = sext i32 %2 to i64                       ; 4 uses
   %i.e = getelementptr inbounds i8, ptr %1, i64 %i.d ; 2 uses
   %i.f = icmp sgt i32 %2, 0
-  br i1 %i.f, label %.lr.ph.preheader.a, label %._crit_edge40
+  br i1 %i.f, label %.lr.ph.preheader, label %._crit_edge40
 
-.lr.ph.preheader.a:                               ; preds = %bb.a
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %4 = load i8, ptr %1, align 1, !tbaa !15
+  store i8 %4, ptr %i.c, align 1, !tbaa !15
+  %.not51 = icmp eq i32 %2, 1
+  br i1 %.not51, label %._crit_edge, label %.lr.ph.preheader.a
+
+.lr.ph.preheader.a:                               ; preds = %.lr.ph.preheader
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.g = add nuw nsw i32 %2, 1
   %i.h = lshr i32 %i.g, 1
   %i.i = zext nneg i32 %i.h to i64
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.i
-  br label %.lr.ph
+  br label %bb.b
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader.a, %bb.b
-  %.033 = phi ptr [ %5, %bb.b ], [ %1, %.lr.ph.preheader.a ] ; 3 uses
-  %.02532 = phi ptr [ %4, %bb.b ], [ %i.c, %.lr.ph.preheader.a ] ; 2 uses
-  %.02631 = phi ptr [ %i.n, %bb.b ], [ %i.j, %.lr.ph.preheader.a ] ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %.033, i64 1 ; 2 uses
-  %i.l = load i8, ptr %.033, align 1, !tbaa !15
-  store i8 %i.l, ptr %.02532, align 1, !tbaa !15
+.lr.ph:                                           ; preds = %bb.b
+  %6 = getelementptr inbounds nuw i8, ptr %.0263147, i64 1
+  %7 = getelementptr inbounds nuw i8, ptr %.0253246, i64 1 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %.03345, i64 3 ; 2 uses
+  %i.l = load i8, ptr %i.n, align 1, !tbaa !15
+  store i8 %i.l, ptr %7, align 1, !tbaa !15
   %i.m = icmp ult ptr %i.k, %i.e
-  br i1 %i.m, label %bb.b, label %._crit_edge
+  br i1 %i.m, label %bb.b, label %._crit_edge, !llvm.loop !19
 
-bb.b:                                             ; preds = %.lr.ph
-  %4 = getelementptr inbounds nuw i8, ptr %.02532, i64 1
-  %5 = getelementptr inbounds nuw i8, ptr %.033, i64 2 ; 2 uses
-  %6 = load i8, ptr %i.k, align 1, !tbaa !15
-  %i.n = getelementptr inbounds nuw i8, ptr %.02631, i64 1
-  store i8 %6, ptr %.02631, align 1, !tbaa !15
-  %i.o = icmp ult ptr %5, %i.e
-  br i1 %i.o, label %.lr.ph, label %._crit_edge, !llvm.loop !19
+bb.b:                                             ; preds = %.lr.ph.preheader.a, %.lr.ph
+  %8 = phi ptr [ %5, %.lr.ph.preheader.a ], [ %i.k, %.lr.ph ]
+  %.0263147 = phi ptr [ %i.j, %.lr.ph.preheader.a ], [ %6, %.lr.ph ] ; 2 uses
+  %.0253246 = phi ptr [ %i.c, %.lr.ph.preheader.a ], [ %7, %.lr.ph ]
+  %.03345 = phi ptr [ %1, %.lr.ph.preheader.a ], [ %i.n, %.lr.ph ] ; 2 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %.03345, i64 2 ; 3 uses
+  %9 = load i8, ptr %8, align 1, !tbaa !15
+  store i8 %9, ptr %.0263147, align 1, !tbaa !15
+  %i.o = icmp ult ptr %i.n, %i.e
+  br i1 %i.o, label %.lr.ph, label %.._crit_edge_crit_edge, !llvm.loop !19
 
-._crit_edge:                                      ; preds = %bb.b, %.lr.ph
+.._crit_edge_crit_edge:                           ; preds = %bb.b
+  br label %._crit_edge, !llvm.loop !19
+
+._crit_edge:                                      ; preds = %.lr.ph, %.._crit_edge_crit_edge, %.lr.ph.preheader
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !13  ; 5 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.pre, i64 %i.d
   %.not44 = icmp eq i32 %2, 1
@@ -439,34 +450,45 @@ define internal void @_ZN7Imf_3_412_GLOBAL__N_117interleave_scalarEPKcmPc(ptr no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 %1 ; 2 uses
   %.not = icmp eq i64 %1, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph.preheader.a
+  br i1 %.not, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph.preheader.a:                               ; preds = %bb.a
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %3 = load i8, ptr %0, align 1, !tbaa !15
+  store i8 %3, ptr %2, align 1, !tbaa !15
+  %.not27 = icmp eq i64 %1, 1
+  br i1 %.not27, label %._crit_edge, label %.lr.ph.preheader.a
+
+.lr.ph.preheader.a:                               ; preds = %.lr.ph.preheader
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.b = add i64 %1, 1
   %i.c = lshr i64 %i.b, 1
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 %i.c
-  br label %.lr.ph
+  br label %bb.b
 
-.lr.ph:                                           ; preds = %.lr.ph.preheader.a, %bb.b
-  %.019 = phi ptr [ %i.i, %bb.b ], [ %2, %.lr.ph.preheader.a ] ; 3 uses
-  %.01318 = phi ptr [ %4, %bb.b ], [ %i.d, %.lr.ph.preheader.a ] ; 2 uses
-  %.01417 = phi ptr [ %3, %bb.b ], [ %0, %.lr.ph.preheader.a ] ; 2 uses
-  %i.e = load i8, ptr %.01417, align 1, !tbaa !15
-  %i.f = getelementptr inbounds nuw i8, ptr %.019, i64 1 ; 2 uses
-  store i8 %i.e, ptr %.019, align 1, !tbaa !15
+.lr.ph:                                           ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %.0141725, i64 1 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %.0131824, i64 1
+  %i.e = load i8, ptr %5, align 1, !tbaa !15
+  %i.f = getelementptr inbounds nuw i8, ptr %.01923, i64 3 ; 2 uses
+  store i8 %i.e, ptr %i.i, align 1, !tbaa !15
   %i.g = icmp ult ptr %i.f, %i.a
-  br i1 %i.g, label %bb.b, label %._crit_edge
+  br i1 %i.g, label %bb.b, label %._crit_edge, !llvm.loop !33
 
-bb.b:                                             ; preds = %.lr.ph
-  %3 = getelementptr inbounds nuw i8, ptr %.01417, i64 1
-  %4 = getelementptr inbounds nuw i8, ptr %.01318, i64 1
-  %i.h = load i8, ptr %.01318, align 1, !tbaa !15
-  %i.i = getelementptr inbounds nuw i8, ptr %.019, i64 2 ; 2 uses
-  store i8 %i.h, ptr %i.f, align 1, !tbaa !15
+bb.b:                                             ; preds = %.lr.ph.preheader.a, %.lr.ph
+  %7 = phi ptr [ %4, %.lr.ph.preheader.a ], [ %i.f, %.lr.ph ]
+  %.0141725 = phi ptr [ %0, %.lr.ph.preheader.a ], [ %5, %.lr.ph ]
+  %.0131824 = phi ptr [ %i.d, %.lr.ph.preheader.a ], [ %6, %.lr.ph ] ; 2 uses
+  %.01923 = phi ptr [ %2, %.lr.ph.preheader.a ], [ %i.i, %.lr.ph ] ; 2 uses
+  %i.h = load i8, ptr %.0131824, align 1, !tbaa !15
+  %i.i = getelementptr inbounds nuw i8, ptr %.01923, i64 2 ; 3 uses
+  store i8 %i.h, ptr %7, align 1, !tbaa !15
   %i.j = icmp ult ptr %i.i, %i.a
-  br i1 %i.j, label %.lr.ph, label %._crit_edge, !llvm.loop !33
+  br i1 %i.j, label %.lr.ph, label %.._crit_edge.loopexit_crit_edge, !llvm.loop !33
 
-._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %bb.a
+.._crit_edge.loopexit_crit_edge:                  ; preds = %bb.b
+  br label %._crit_edge, !llvm.loop !33
+
+._crit_edge:                                      ; preds = %.lr.ph, %.lr.ph.preheader, %.._crit_edge.loopexit_crit_edge, %bb.a
   ret void
 }
 

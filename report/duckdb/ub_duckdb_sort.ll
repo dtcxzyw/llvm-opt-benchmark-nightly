@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %.lr.ph.i114
 bb.j:                                             ; preds = %.lr.ph, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit
   %i.u = phi i64 [ %i.d, %.lr.ph ], [ %.pre-phi239, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit ] ; 3 uses
   %i.v = phi i64 [ %i.b, %.lr.ph ], [ %.pre-phi, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit ]
-  %.0221 = phi ptr [ %0, %.lr.ph ], [ %.3, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit ] ; 39 uses
+  %.0221 = phi ptr [ %0, %.lr.ph ], [ %.3, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit ] ; 41 uses
   %.0102220 = phi i1 [ %3, %.lr.ph ], [ false, %_ZN14duckdb_pdqsort14pdqsort_detail14insertion_sortIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEEvT_S9_T0_.exit ] ; 2 uses
   %i.w = lshr i64 %i.u, 1
   %i.x = icmp samesign ugt i64 %i.u, 128
@@ -461,25 +461,29 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ad, %bb.ac
   %.021.i = phi ptr [ %1, %bb.ac ], [ %i.au, %bb.ad ] ; 2 uses
-  %i.au = getelementptr inbounds i8, ptr %.021.i, i64 -16 ; 6 uses
+  %i.au = getelementptr inbounds i8, ptr %.021.i, i64 -16 ; 7 uses
   %.val2.val.i.i.i165 = load i64, ptr %i.au, align 8, !tbaa !514
   %i.av = icmp ult i64 %.val2.val.i.i, %.val2.val.i.i.i165
   br i1 %i.av, label %bb.ad, label %bb.ae, !llvm.loop !12898
 
 bb.ae:                                            ; preds = %bb.ad
   %i.aw = icmp eq ptr %.021.i, %1
-  br i1 %i.aw, label %.preheader34.i, label %.preheader35.i
+  br i1 %i.aw, label %.preheader34.i.preheader, label %.preheader35.i
 
-.preheader34.i:                                   ; preds = %bb.ae, %bb.af
-  %.0.i168 = phi ptr [ %i.ay, %bb.af ], [ %.0221, %bb.ae ] ; 3 uses
-  %i.ax = icmp ult ptr %.0.i168, %i.au
-  br i1 %i.ax, label %bb.af, label %.critedge.i166
+.preheader34.i.preheader:                         ; preds = %bb.ae
+  %33 = icmp ult ptr %.0221, %i.au
+  br i1 %33, label %bb.af, label %.critedge.i166
 
-bb.af:                                            ; preds = %.preheader34.i
-  %i.ay = getelementptr inbounds nuw i8, ptr %.0.i168, i64 16 ; 3 uses
+.preheader34.i:                                   ; preds = %bb.af
+  %i.ax = icmp ult ptr %i.ay, %i.au
+  br i1 %i.ax, label %bb.af, label %.critedge.i166, !llvm.loop !12899
+
+bb.af:                                            ; preds = %.preheader34.i.preheader, %.preheader34.i
+  %.0.i168278 = phi ptr [ %i.ay, %.preheader34.i ], [ %.0221, %.preheader34.i.preheader ]
+  %i.ay = getelementptr inbounds nuw i8, ptr %.0.i168278, i64 16 ; 5 uses
   %.val2.val.i.i25.i = load i64, ptr %i.ay, align 8, !tbaa !514
   %i.az = icmp ult i64 %.val2.val.i.i, %.val2.val.i.i25.i
-  br i1 %i.az, label %.critedge.i166, label %.preheader34.i, !llvm.loop !12899
+  br i1 %i.az, label %..critedge.i166.loopexit_crit_edge, label %.preheader34.i, !llvm.loop !12899
 
 .preheader35.i:                                   ; preds = %bb.ae, %.preheader35.i
   %.1.i = phi ptr [ %i.ba, %.preheader35.i ], [ %.0221, %bb.ae ]
@@ -488,8 +492,11 @@ bb.af:                                            ; preds = %.preheader34.i
   %i.bb = icmp ult i64 %.val2.val.i.i, %.val2.val.i.i27.i
   br i1 %i.bb, label %.critedge.i166, label %.preheader35.i, !llvm.loop !12900
 
-.critedge.i166:                                   ; preds = %.preheader35.i, %bb.af, %.preheader34.i
-  %.2.i = phi ptr [ %i.ay, %bb.af ], [ %.0.i168, %.preheader34.i ], [ %i.ba, %.preheader35.i ] ; 2 uses
+..critedge.i166.loopexit_crit_edge:               ; preds = %bb.af
+  br label %.critedge.i166, !llvm.loop !12899
+
+.critedge.i166:                                   ; preds = %.preheader35.i, %.preheader34.i, %.preheader34.i.preheader, %..critedge.i166.loopexit_crit_edge
+  %.2.i = phi ptr [ %i.ay, %.preheader34.i ], [ %.0221, %.preheader34.i.preheader ], [ %i.ay, %..critedge.i166.loopexit_crit_edge ], [ %i.ba, %.preheader35.i ] ; 2 uses
   %i.bc = icmp ult ptr %.2.i, %i.au
   br i1 %i.bc, label %.lr.ph.i167, label %_ZN14duckdb_pdqsort14pdqsort_detail14partition_leftIPN6duckdb7SortKeyILNS2_11SortKeyTypeE6EEESt4lessIS5_EEET_S9_S9_T0_.exit
 

@@ -205,9 +205,9 @@ bb.k:                                             ; preds = %.thread120, %bb.j, 
   %i.ck = add nsw i64 %i.cg, %i.cj
   %i.cl = load i64, ptr %i.d, align 8
   %i.cm = sdiv i64 %i.cl, 4
-  %i.cn = add nsw i64 %i.ck, %i.cm
+  %i.cn = add nsw i64 %i.ck, %i.cm                ; 2 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.h, i64 272 ; 2 uses
-  %i.cp = load i64, ptr %i.co, align 8            ; 2 uses
+  %i.cp = load i64, ptr %i.co, align 8            ; 3 uses
   %i.cq = sext i32 %i.bw to i64                   ; 3 uses
   %i.cr = sub nsw i64 %i.by, %i.cq                ; 2 uses
   %.not89102 = icmp slt i64 %i.cp, %i.cr
@@ -215,36 +215,40 @@ bb.k:                                             ; preds = %.thread120, %bb.j, 
 
 .lr.ph105:                                        ; preds = %._crit_edge101
   %i.cs = getelementptr inbounds nuw i8, ptr %i.h, i64 240
-  br label %bb.l
+  %.not125 = icmp slt i64 %i.cp, %i.cn
+  br i1 %.not125, label %bb.m, label %.loopexit
 
-bb.l:                                             ; preds = %.lr.ph105, %bb.o
-  %.185103 = phi i64 [ %i.cp, %.lr.ph105 ], [ %i.cz, %bb.o ] ; 6 uses
-  %.not = icmp slt i64 %.185103, %i.cn
-  br i1 %.not, label %bb.m, label %.loopexit
+bb.l:                                             ; preds = %bb.o
+  %.not = icmp slt i64 %i.cz, %i.cn
+  br i1 %.not, label %bb.m, label %.loopexit, !llvm.loop !3797
 
-bb.m:                                             ; preds = %bb.l
-  store i64 %.185103, ptr %i.co, align 8
+bb.m:                                             ; preds = %.lr.ph105, %bb.l
+  %.185103126 = phi i64 [ %i.cz, %bb.l ], [ %i.cp, %.lr.ph105 ] ; 5 uses
+  store i64 %.185103126, ptr %i.co, align 8
   %i.ct = load ptr, ptr %i.cs, align 8
-  %i.cu = sdiv i64 %.185103, %i.cq
+  %i.cu = sdiv i64 %.185103126, %i.cq
   %i.cv = getelementptr inbounds [4 x i8], ptr %i.ct, i64 %i.cu
   %i.cw = load i32, ptr %i.cv, align 4
   %.not88 = icmp ne i32 %i.cw, 0
-  %i.cx = icmp sgt i64 %.185103, %i.ca
+  %i.cx = icmp sgt i64 %.185103126, %i.ca
   %or.cond = select i1 %.not88, i1 %i.cx, i1 false
   br i1 %or.cond, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
   %i.cy = getelementptr inbounds nuw i8, ptr %i.h, i64 264
-  store i64 %.185103, ptr %i.cy, align 8
+  store i64 %.185103126, ptr %i.cy, align 8
   br label %.loopexit
 
 bb.o:                                             ; preds = %bb.m
-  %i.cz = add nsw i64 %.185103, %i.cq             ; 2 uses
+  %i.cz = add nsw i64 %.185103126, %i.cq          ; 3 uses
   %.not89 = icmp slt i64 %i.cz, %i.cr
-  br i1 %.not89, label %bb.l, label %.loopexit, !llvm.loop !3797
+  br i1 %.not89, label %bb.l, label %..loopexit.loopexit_crit_edge, !llvm.loop !3797
 
-.loopexit:                                        ; preds = %bb.l, %bb.o, %._crit_edge101, %bb.n
-  %spec.select94 = phi i64 [ 0, %bb.n ], [ -1, %._crit_edge101 ], [ 1, %bb.l ], [ -1, %bb.o ]
+..loopexit.loopexit_crit_edge:                    ; preds = %bb.o
+  br label %.loopexit, !llvm.loop !3797
+
+.loopexit:                                        ; preds = %bb.l, %.lr.ph105, %..loopexit.loopexit_crit_edge, %._crit_edge101, %bb.n
+  %spec.select94 = phi i64 [ 0, %bb.n ], [ -1, %._crit_edge101 ], [ -1, %..loopexit.loopexit_crit_edge ], [ 1, %.lr.ph105 ], [ 1, %bb.l ]
   ret i64 %spec.select94
 }
 

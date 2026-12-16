@@ -205,19 +205,21 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 9888 ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 9896 ; 4 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !459  ; 3 uses
-  %i.p = load i32, ptr %i.m, align 8, !tbaa !460  ; 6 uses
+  %i.p = load i32, ptr %i.m, align 8, !tbaa !460  ; 7 uses
   %i.q = sext i32 %i.p to i64                     ; 2 uses
-  %11 = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.q
-  br label %bb.c
+  %.idx = shl nsw i64 %i.q, 2
+  %11 = getelementptr inbounds i8, ptr %i.o, i64 %.idx
+  %12 = icmp sgt i32 %i.p, 0
+  br i1 %12, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit
 
-bb.c:                                             ; preds = %bb.d, %bb.b
-  %.0.i = phi ptr [ %i.o, %bb.b ], [ %12, %bb.d ] ; 3 uses
-  %i.r = icmp ult ptr %.0.i, %11
-  br i1 %i.r, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit
+bb.c:                                             ; preds = %bb.d
+  %13 = getelementptr inbounds nuw i8, ptr %.0.i321, i64 4 ; 2 uses
+  %i.r = icmp ult ptr %13, %11
+  br i1 %i.r, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit, !llvm.loop !855
 
-bb.d:                                             ; preds = %bb.c
-  %12 = getelementptr inbounds nuw i8, ptr %.0.i, i64 4
-  %i.s = load i32, ptr %.0.i, align 4, !tbaa !208
+bb.d:                                             ; preds = %bb.b, %bb.c
+  %.0.i321 = phi ptr [ %13, %bb.c ], [ %i.o, %bb.b ] ; 2 uses
+  %i.s = load i32, ptr %.0.i321, align 4, !tbaa !208
   %i.t = icmp eq i32 %i.s, %i.h
   br i1 %i.t, label %bb.e, label %bb.c, !llvm.loop !855
 
@@ -233,7 +235,7 @@ bb.g:                                             ; preds = %bb.e
   store i32 0, ptr %i.v, align 8, !tbaa !326
   br label %bb.bz
 
-_ZNK8ImVectorIjE8containsERKj.exit:               ; preds = %bb.c
+_ZNK8ImVectorIjE8containsERKj.exit:               ; preds = %bb.c, %bb.b
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 9892 ; 2 uses
   %i.x = load i32, ptr %i.w, align 4, !tbaa !856
   %i.y = icmp eq i32 %i.p, %i.x

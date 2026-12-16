@@ -201,17 +201,19 @@ bb.cj:                                            ; preds = %bb.ci
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.hp = load i32, ptr %i.ho, align 8, !tbaa !20
   %i.hq = sext i32 %i.hp to i64
-  %i.hr = getelementptr inbounds [8 x i8], ptr %i.hn, i64 %i.hq
-  br label %bb.ck
+  %i.hr = getelementptr inbounds [8 x i8], ptr %i.hn, i64 %i.hq ; 2 uses
+  %.5601 = getelementptr inbounds nuw i8, ptr %.4575, i64 8 ; 2 uses
+  %3 = icmp ult ptr %.5601, %i.hr
+  br i1 %3, label %bb.cl, label %.thread475
 
-bb.ck:                                            ; preds = %bb.cl, %bb.cj
-  %.4.pn370 = phi ptr [ %.4575, %bb.cj ], [ %.5, %bb.cl ]
-  %.5 = getelementptr inbounds nuw i8, ptr %.4.pn370, i64 8 ; 3 uses
+bb.ck:                                            ; preds = %bb.cl
+  %.5 = getelementptr inbounds nuw i8, ptr %.5602, i64 8 ; 2 uses
   %i.hs = icmp ult ptr %.5, %i.hr
-  br i1 %i.hs, label %bb.cl, label %.thread475
+  br i1 %i.hs, label %bb.cl, label %.thread475, !llvm.loop !30
 
-bb.cl:                                            ; preds = %bb.ck
-  %i.ht = load ptr, ptr %.5, align 8, !tbaa !21   ; 2 uses
+bb.cl:                                            ; preds = %bb.cj, %bb.ck
+  %.5602 = phi ptr [ %.5, %bb.ck ], [ %.5601, %bb.cj ] ; 2 uses
+  %i.ht = load ptr, ptr %.5602, align 8, !tbaa !21 ; 2 uses
   %.not369 = icmp eq ptr %i.ht, null
   br i1 %.not369, label %bb.ck, label %.thread470, !llvm.loop !30
 
@@ -271,7 +273,7 @@ bb.cr:                                            ; preds = %bb.cq
   store ptr %.6280.ph, ptr %i.id, align 8, !tbaa !45
   br label %bb.dd
 
-.thread475:                                       ; preds = %bb.ck, %bb.cq
+.thread475:                                       ; preds = %bb.ck, %bb.cq, %bb.cj
   %i.ie = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr null, ptr %i.ie, align 8, !tbaa !45
   br label %bb.cs

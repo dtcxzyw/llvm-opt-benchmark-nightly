@@ -205,7 +205,7 @@ bb.a:
   br label %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl12_GLOBAL__N_113PermuteGroupsERKNS2_14CompressParamsERKNS2_15FrameDimensionsEmPNS_6vectorIjNS_9allocatorIjEEEEPNSA_INS_10unique_ptrINS2_9BitWriterENS_14default_deleteISG_EEEENSB_ISJ_EEEEE3$_0PjEEvT1_SQ_T0_.exit.outer"
 
 "_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl12_GLOBAL__N_113PermuteGroupsERKNS2_14CompressParamsERKNS2_15FrameDimensionsEmPNS_6vectorIjNS_9allocatorIjEEEEPNSA_INS_10unique_ptrINS2_9BitWriterENS_14default_deleteISG_EEEENSB_ISJ_EEEEE3$_0PjEEvT1_SQ_T0_.exit.outer": ; preds = %bb.bh, %bb.a
-  %.0148.ph = phi ptr [ %i.amf, %bb.bh ], [ %1, %bb.a ] ; 23 uses
+  %.0148.ph = phi ptr [ %i.amf, %bb.bh ], [ %1, %bb.a ] ; 24 uses
   %.0145.ph = phi ptr [ %.0145, %bb.bh ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph411, %bb.bh ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.xp, %bb.bh ], [ %3, %bb.a ]
@@ -608,7 +608,12 @@ bb.au:                                            ; preds = %bb.at
   %i.abo = fcmp olt double %i.aau, %i.abj
   %spec.select.i.i88 = select i1 %i.abn, i1 %i.abo, i1 false
   %i.abp = select i1 %i.abm, i1 true, i1 %spec.select.i.i88
-  br i1 %i.abp, label %.preheader24.i, label %.preheader25.i
+  br i1 %i.abp, label %.preheader24.i, label %.preheader25.i.preheader
+
+.preheader25.i.preheader:                         ; preds = %bb.au
+  %5 = getelementptr inbounds nuw i8, ptr %.0145, i64 4 ; 3 uses
+  %6 = icmp ult ptr %5, %.0148.ph
+  br i1 %6, label %bb.av, label %.critedge.i89
 
 .preheader24.i:                                   ; preds = %bb.au, %.preheader24.i
   %.018.i = phi ptr [ %i.abq, %.preheader24.i ], [ %.0145, %bb.au ]
@@ -641,14 +646,14 @@ bb.au:                                            ; preds = %bb.at
   %i.aco = select i1 %i.acl, i1 true, i1 %spec.select.i22.i95
   br i1 %i.aco, label %.critedge.i89, label %.preheader24.i, !llvm.loop !1549
 
-.preheader25.i:                                   ; preds = %bb.au, %bb.av
-  %.119.i = phi ptr [ %i.acp, %bb.av ], [ %.0145, %bb.au ]
-  %i.acp = getelementptr inbounds nuw i8, ptr %.119.i, i64 4 ; 5 uses
+.preheader25.i:                                   ; preds = %bb.av
+  %i.acp = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 3 uses
   %i.acq = icmp ult ptr %i.acp, %.0148.ph
-  br i1 %i.acq, label %bb.av, label %.critedge.i89
+  br i1 %i.acq, label %bb.av, label %.critedge.i89, !llvm.loop !1550
 
-bb.av:                                            ; preds = %.preheader25.i
-  %i.acr = load i32, ptr %i.acp, align 4, !tbaa !296
+bb.av:                                            ; preds = %.preheader25.i.preheader, %.preheader25.i
+  %7 = phi ptr [ %i.acp, %.preheader25.i ], [ %5, %.preheader25.i.preheader ] ; 3 uses
+  %i.acr = load i32, ptr %7, align 4, !tbaa !296
   %i.acs = tail call noundef double @atan2(double noundef %i.aap, double noundef %i.aaq) #30
   %i.act = fadd double %i.acs, f0x3FE921FB54442D18
   %i.acu = tail call double @llvm.fmuladd.f64(double %i.zg, double f0x3FF921FB54442D18, double %i.act)
@@ -674,10 +679,13 @@ bb.av:                                            ; preds = %.preheader25.i
   %i.adn = fcmp olt double %i.acv, %i.adi
   %spec.select.i25.i = select i1 %i.adm, i1 %i.adn, i1 false
   %i.ado = select i1 %i.adl, i1 true, i1 %spec.select.i25.i
-  br i1 %i.ado, label %.critedge.i89, label %.preheader25.i, !llvm.loop !1550
+  br i1 %i.ado, label %..critedge.i89.loopexit356_crit_edge, label %.preheader25.i, !llvm.loop !1550
 
-.critedge.i89:                                    ; preds = %bb.av, %.preheader25.i, %.preheader24.i
-  %.220.i = phi ptr [ %i.abq, %.preheader24.i ], [ %i.acp, %.preheader25.i ], [ %i.acp, %bb.av ] ; 4 uses
+..critedge.i89.loopexit356_crit_edge:             ; preds = %bb.av
+  br label %.critedge.i89, !llvm.loop !1550
+
+.critedge.i89:                                    ; preds = %.preheader25.i, %.preheader24.i, %.preheader25.i.preheader, %..critedge.i89.loopexit356_crit_edge
+  %.220.i = phi ptr [ %i.abq, %.preheader24.i ], [ %5, %.preheader25.i.preheader ], [ %7, %..critedge.i89.loopexit356_crit_edge ], [ %i.acp, %.preheader25.i ] ; 4 uses
   %i.adp = icmp ult ptr %.220.i, %.0148.ph
   br i1 %i.adp, label %.preheader23.i, label %.loopexit.i
 

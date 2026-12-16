@@ -204,22 +204,24 @@ bb.b:                                             ; preds = %bb.a
 _ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit: ; preds = %bb.b, %.split.i
   %.sroa.034.042 = phi ptr [ %i.k, %.split.i ], [ null, %bb.b ] ; 4 uses
   %.sroa.636.040 = phi ptr [ %i.h, %.split.i ], [ null, %bb.b ] ; 3 uses
-  %.sroa.6.0 = phi ptr [ %i.m, %.split.i ], [ null, %bb.b ] ; 3 uses
+  %.sroa.6.0 = phi ptr [ %i.m, %.split.i ], [ null, %bb.b ] ; 4 uses
   %.sroa.0.0 = phi ptr [ %i.p, %.split.i ], [ null, %bb.b ] ; 4 uses
-  br label %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit
+  %.049 = getelementptr inbounds nuw i8, ptr %.sroa.636.040, i64 8 ; 2 uses
+  %1 = icmp ult ptr %.049, %.sroa.6.0
+  br i1 %1, label %bb.d, label %bb.c
 
-_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit: ; preds = %_ZN5boost9container10deque_implINS0_4test24movable_and_copyable_intENS0_9allocatorIS3_Lj2ELj0EEELb0EvE18prot_destroy_rangeEPS3_S7_.exit, %_ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit
-  %.pn = phi ptr [ %.sroa.636.040, %_ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit ], [ %.0, %_ZN5boost9container10deque_implINS0_4test24movable_and_copyable_intENS0_9allocatorIS3_Lj2ELj0EEELb0EvE18prot_destroy_rangeEPS3_S7_.exit ]
-  %.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 8 ; 3 uses
+_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit: ; preds = %_ZN5boost9container10deque_implINS0_4test24movable_and_copyable_intENS0_9allocatorIS3_Lj2ELj0EEELb0EvE18prot_destroy_rangeEPS3_S7_.exit
+  %.0 = getelementptr inbounds nuw i8, ptr %.050, i64 8 ; 2 uses
   %i.q = icmp ult ptr %.0, %.sroa.6.0
-  br i1 %i.q, label %bb.d, label %bb.c
+  br i1 %i.q, label %bb.d, label %bb.c, !llvm.loop !858
 
-bb.c:                                             ; preds = %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit
+bb.c:                                             ; preds = %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit, %_ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit
   %.not = icmp eq ptr %.sroa.636.040, %.sroa.6.0
   br i1 %.not, label %bb.h, label %bb.f
 
-bb.d:                                             ; preds = %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit
-  %i.r = load ptr, ptr %.0, align 8, !tbaa !97    ; 5 uses
+bb.d:                                             ; preds = %_ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit, %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit
+  %.050 = phi ptr [ %.0, %_ZN5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE38prot_deallocate_node_if_not_reservableEPS4_.exit ], [ %.049, %_ZNK5boost9container10deque_baseINS0_9allocatorINS0_4test24movable_and_copyable_intELj2ELj0EEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit ] ; 2 uses
+  %i.r = load ptr, ptr %.050, align 8, !tbaa !97  ; 5 uses
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %bb.d

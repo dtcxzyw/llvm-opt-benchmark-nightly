@@ -205,10 +205,10 @@ bb.n:                                             ; preds = %bb.c, %_ZN5clang5Le
 
 bb.o:                                             ; preds = %.critedge104, %bb.n
   %.182 = phi i8 [ %.081, %bb.n ], [ %i.jn, %.critedge104 ] ; 4 uses
-  %.072 = phi i1 [ false, %bb.n ], [ %.577, %.critedge104 ] ; 7 uses
+  %.072 = phi i1 [ false, %bb.n ], [ %.577, %.critedge104 ] ; 8 uses
   %.171 = phi ptr [ %.070, %bb.n ], [ %i.jm, %.critedge104 ] ; 6 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %.171, i64 24
-  %i.bk = load ptr, ptr %i.bd, align 8, !tbaa !42 ; 4 uses
+  %i.bk = load ptr, ptr %i.bd, align 8, !tbaa !42 ; 5 uses
   %i.bl = icmp ult ptr %i.bj, %i.bk
   br i1 %i.bl, label %bb.p, label %.preheader
 
@@ -249,18 +249,24 @@ bb.q:                                             ; preds = %bb.p
   br i1 %or.cond, label %.critedge2, label %.lr.ph, !llvm.loop !738
 
 .critedge2:                                       ; preds = %.critedge101, %.critedge101.preheader
-  %.2.lcssa = phi ptr [ %.171, %.critedge101.preheader ], [ %i.bs, %.critedge101 ] ; 2 uses
+  %.2.lcssa = phi ptr [ %.171, %.critedge101.preheader ], [ %i.bs, %.critedge101 ] ; 4 uses
   %.not94.lcssa = phi i1 [ %.not94187, %.critedge101.preheader ], [ %.not94, %.critedge101 ]
-  br i1 %.not94.lcssa, label %.loopexit, label %.preheader153
+  br i1 %.not94.lcssa, label %.loopexit, label %.preheader153.preheader
 
-.preheader153:                                    ; preds = %.critedge2, %bb.s
-  %.3 = phi ptr [ %i.bw, %bb.s ], [ %.2.lcssa, %.critedge2 ] ; 5 uses
-  %i.bw = getelementptr inbounds nuw i8, ptr %.3, i64 16 ; 2 uses
+.preheader153.preheader:                          ; preds = %.critedge2
+  %11 = getelementptr inbounds nuw i8, ptr %.2.lcssa, i64 16 ; 2 uses
+  %12 = icmp ult ptr %11, %i.bk
+  br i1 %12, label %bb.r, label %.preheader.sink.split
+
+.preheader153:                                    ; preds = %bb.s
+  %i.bw = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 2 uses
   %i.bx = icmp ult ptr %i.bw, %i.bk
-  br i1 %i.bx, label %bb.r, label %.preheader.sink.split
+  br i1 %i.bx, label %bb.r, label %.preheader.sink.split, !llvm.loop !739
 
-bb.r:                                             ; preds = %.preheader153
-  %i.by = load <16 x i8>, ptr %.3, align 16, !tbaa !295 ; 2 uses
+bb.r:                                             ; preds = %.preheader153.preheader, %.preheader153
+  %13 = phi ptr [ %i.bw, %.preheader153 ], [ %11, %.preheader153.preheader ] ; 3 uses
+  %.3300 = phi ptr [ %13, %.preheader153 ], [ %.2.lcssa, %.preheader153.preheader ] ; 3 uses
+  %i.by = load <16 x i8>, ptr %.3300, align 16, !tbaa !295 ; 2 uses
   %i.bz = icmp slt <16 x i8> %i.by, zeroinitializer
   %i.ca = bitcast <16 x i1> %i.bz to i16
   %.not96 = icmp eq i16 %i.ca, 0
@@ -275,13 +281,13 @@ bb.s:                                             ; preds = %bb.r
 bb.t:                                             ; preds = %bb.s
   %i.cd = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %i.cc, i1 true)
   %i.ce = zext nneg i16 %i.cd to i64
-  %i.cf = getelementptr i8, ptr %.3, i64 %i.ce
+  %i.cf = getelementptr i8, ptr %.3300, i64 %i.ce
   %i.cg = getelementptr i8, ptr %i.cf, i64 1
   br label %.loopexit
 
-.preheader.sink.split:                            ; preds = %.preheader153, %bb.ab, %_ZNK5clang5Lexer4DiagEPKcj.exit109, %bb.x, %bb.w
-  %.3.lcssa.sink276 = phi ptr [ %.9, %bb.w ], [ %i.dg, %bb.ab ], [ %.9, %_ZNK5clang5Lexer4DiagEPKcj.exit109 ], [ %.9, %bb.x ], [ %.3, %.preheader153 ] ; 2 uses
-  %.173.ph.ph = phi i1 [ true, %bb.w ], [ false, %bb.ab ], [ true, %_ZNK5clang5Lexer4DiagEPKcj.exit109 ], [ true, %bb.x ], [ %.072, %.preheader153 ]
+.preheader.sink.split:                            ; preds = %.preheader153, %.preheader153.preheader, %bb.ab, %_ZNK5clang5Lexer4DiagEPKcj.exit109, %bb.x, %bb.w
+  %.3.lcssa.sink276 = phi ptr [ %.9, %bb.w ], [ %i.dg, %bb.ab ], [ %.9, %_ZNK5clang5Lexer4DiagEPKcj.exit109 ], [ %.9, %bb.x ], [ %.2.lcssa, %.preheader153.preheader ], [ %13, %.preheader153 ] ; 2 uses
+  %.173.ph.ph = phi i1 [ true, %bb.w ], [ false, %bb.ab ], [ true, %_ZNK5clang5Lexer4DiagEPKcj.exit109 ], [ true, %bb.x ], [ %.072, %.preheader153.preheader ], [ %.072, %.preheader153 ]
   %i.ch = getelementptr inbounds nuw i8, ptr %.3.lcssa.sink276, i64 1
   %i.ci = load i8, ptr %.3.lcssa.sink276, align 1, !tbaa !295
   br label %.preheader
@@ -321,7 +327,7 @@ bb.v:                                             ; preds = %.peel.next
 .thread135:                                       ; preds = %.lr.ph, %bb.r, %.thread135.loopexit
   %i.cl = phi ptr [ %i.bk, %bb.r ], [ %.pre, %.thread135.loopexit ], [ %i.bk, %.lr.ph ]
   %.274 = phi i1 [ %.072, %bb.r ], [ %.173.lcssa204, %.thread135.loopexit ], [ %.072, %.lr.ph ]
-  %.9 = phi ptr [ %.3, %bb.r ], [ %.8.lcssa201, %.thread135.loopexit ], [ %.2191, %.lr.ph ] ; 5 uses
+  %.9 = phi ptr [ %.3300, %bb.r ], [ %.8.lcssa201, %.thread135.loopexit ], [ %.2191, %.lr.ph ] ; 5 uses
   %i.cm = getelementptr inbounds i8, ptr %.9, i64 -1 ; 2 uses
   %i.cn = call noundef i32 @_ZN4llvm19getUTF8SequenceSizeEPKhS1_(ptr noundef nonnull %i.cm, ptr noundef %i.cl) #26 ; 2 uses
   %i.co = icmp eq i32 %i.cn, 0

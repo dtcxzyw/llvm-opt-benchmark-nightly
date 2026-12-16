@@ -204,11 +204,12 @@ _ZN11duckdb_zstdL19ZSTD_ldm_gear_resetEPNS_21ldmRollingHashState_tEPKhm.exit.i: 
   %notmask.i = shl nsw i32 -1, %i.cc
   %i.db = xor i32 %notmask.i, -1
   %i.dc = zext i32 %i.ca to i64
-  %i.dd = getelementptr inbounds i8, ptr %i.cn, i64 -7 ; 4 uses
+  %i.dd = getelementptr inbounds i8, ptr %i.cn, i64 -7 ; 6 uses
   %i.de = getelementptr inbounds i8, ptr %i.cn, i64 -3 ; 2 uses
   %i.df = getelementptr inbounds i8, ptr %i.cn, i64 -1 ; 2 uses
   %i.dg = icmp ugt ptr %i.cl, %i.ci
   %.idx.i = shl nuw nsw i64 %i.dc, 3
+  %.045.i43.i.us.i178 = getelementptr inbounds nuw i8, ptr %i.cm, i64 8 ; 2 uses
   br label %bb.l
 
 bb.l:                                             ; preds = %.loopexit.i, %.lr.ph349.i
@@ -281,14 +282,23 @@ bb.n:                                             ; preds = %bb.bk, %.lr.ph345.i
   %i.en = getelementptr inbounds nuw i8, ptr %i.em, i64 %.idx.i ; 2 uses
   %i.eo = icmp ult ptr %i.ec, %i.dd
   %i.ep = icmp ugt ptr %i.ec, %.1237342.i         ; 2 uses
-  br i1 %.not.i, label %.lr.ph336.split.us.i, label %.lr.ph336.split.i
+  br i1 %.not.i, label %.lr.ph336.split.us.i.preheader, label %.lr.ph336.split.i.preheader
 
-.lr.ph336.split.us.i:                             ; preds = %.lr.ph336.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i
-  %.0211335.us.i = phi ptr [ %.2213.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ null, %.lr.ph336.i ] ; 4 uses
-  %.0214334.us.i = phi ptr [ %i.ij, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ %i.em, %.lr.ph336.i ] ; 4 uses
-  %.0215333.us.i = phi i64 [ %.2217.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.i ] ; 5 uses
-  %.0218332.us.i = phi i64 [ %.2220.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.i ] ; 4 uses
-  %.0221331.us.i = phi i64 [ %.2223.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.i ] ; 4 uses
+.lr.ph336.split.i.preheader:                      ; preds = %.lr.ph336.i
+  %.049.i.i166 = getelementptr inbounds nuw i8, ptr %i.ec, i64 8 ; 3 uses
+  %6 = icmp ult ptr %.049.i.i166, %i.dd
+  br label %.lr.ph336.split.i
+
+.lr.ph336.split.us.i.preheader:                   ; preds = %.lr.ph336.i
+  %.049.i.i.us.i172 = getelementptr inbounds nuw i8, ptr %i.ec, i64 8 ; 3 uses
+  br label %.lr.ph336.split.us.i
+
+.lr.ph336.split.us.i:                             ; preds = %.lr.ph336.split.us.i.preheader, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i
+  %.0211335.us.i = phi ptr [ %.2213.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ null, %.lr.ph336.split.us.i.preheader ] ; 4 uses
+  %.0214334.us.i = phi ptr [ %i.ij, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ %i.em, %.lr.ph336.split.us.i.preheader ] ; 4 uses
+  %.0215333.us.i = phi i64 [ %.2217.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.split.us.i.preheader ] ; 5 uses
+  %.0218332.us.i = phi i64 [ %.2220.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.split.us.i.preheader ] ; 4 uses
+  %.0221331.us.i = phi i64 [ %.2223.us.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.us.i ], [ 0, %.lr.ph336.split.us.i.preheader ] ; 4 uses
   %i.eq = getelementptr inbounds nuw i8, ptr %.0214334.us.i, i64 4
   %i.er = load i32, ptr %i.eq, align 4, !tbaa !76
   %.not249.us.i = icmp eq i32 %i.er, %i.ee
@@ -311,7 +321,7 @@ bb.p:                                             ; preds = %bb.o
   %i.fb = getelementptr inbounds i8, ptr %i.ec, i64 %i.fa ; 2 uses
   %i.fc = icmp ult ptr %i.fb, %i.ah
   %..i.us.i = select i1 %i.fc, ptr %i.fb, ptr %i.cn ; 4 uses
-  %i.fd = getelementptr inbounds i8, ptr %..i.us.i, i64 -7 ; 2 uses
+  %i.fd = getelementptr inbounds i8, ptr %..i.us.i, i64 -7 ; 3 uses
   %i.fe = icmp ult ptr %i.ec, %i.fd
   br i1 %i.fe, label %bb.q, label %.loopexit.i.i.us.i
 
@@ -319,7 +329,12 @@ bb.q:                                             ; preds = %bb.p
   %.val60.i.i.us.i = load i64, ptr %i.ew, align 1, !tbaa !26 ; 2 uses
   %.val.i.i.us.i = load i64, ptr %i.ec, align 1, !tbaa !26 ; 2 uses
   %.not.i.i.us.i = icmp eq i64 %.val60.i.i.us.i, %.val.i.i.us.i
-  br i1 %.not.i.i.us.i, label %.preheader.i.i.us.i, label %bb.r
+  br i1 %.not.i.i.us.i, label %.preheader.i.i.us.i.preheader, label %bb.r
+
+.preheader.i.i.us.i.preheader:                    ; preds = %bb.q
+  %.045.i.i.us.i171 = getelementptr inbounds nuw i8, ptr %i.ew, i64 8 ; 2 uses
+  %7 = icmp ult ptr %.049.i.i.us.i172, %i.fd
+  br i1 %7, label %bb.s, label %.loopexit.i.i.us.i
 
 bb.r:                                             ; preds = %bb.q
   %i.ff = xor i64 %.val.i.i.us.i, %.val60.i.i.us.i
@@ -327,23 +342,23 @@ bb.r:                                             ; preds = %bb.q
   %i.fh = lshr i64 %i.fg, 3
   br label %_ZN11duckdb_zstdL10ZSTD_countEPKhS1_S1_.exit.i.us.i
 
-.preheader.i.i.us.i:                              ; preds = %bb.q, %bb.s
-  %.pn.i.i.us.i = phi ptr [ %.049.i.i.us.i, %bb.s ], [ %i.ec, %bb.q ]
-  %.pn67.i.i.us.i = phi ptr [ %.045.i.i.us.i, %bb.s ], [ %i.ew, %bb.q ]
-  %.045.i.i.us.i = getelementptr inbounds nuw i8, ptr %.pn67.i.i.us.i, i64 8 ; 3 uses
-  %.049.i.i.us.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.us.i, i64 8 ; 5 uses
+.preheader.i.i.us.i:                              ; preds = %bb.s
+  %.045.i.i.us.i = getelementptr inbounds nuw i8, ptr %.045.i.i.us.i173, i64 8 ; 2 uses
+  %.049.i.i.us.i = getelementptr inbounds nuw i8, ptr %.049.i.i.us.i174, i64 8 ; 3 uses
   %i.fi = icmp ult ptr %.049.i.i.us.i, %i.fd
   br i1 %i.fi, label %bb.s, label %.loopexit.i.i.us.i
 
-bb.s:                                             ; preds = %.preheader.i.i.us.i
-  %.045.val.i.i.us.i = load i64, ptr %.045.i.i.us.i, align 1, !tbaa !26 ; 2 uses
-  %.049.val.i.i.us.i = load i64, ptr %.049.i.i.us.i, align 1, !tbaa !26 ; 2 uses
+bb.s:                                             ; preds = %.preheader.i.i.us.i.preheader, %.preheader.i.i.us.i
+  %.049.i.i.us.i174 = phi ptr [ %.049.i.i.us.i, %.preheader.i.i.us.i ], [ %.049.i.i.us.i172, %.preheader.i.i.us.i.preheader ] ; 3 uses
+  %.045.i.i.us.i173 = phi ptr [ %.045.i.i.us.i, %.preheader.i.i.us.i ], [ %.045.i.i.us.i171, %.preheader.i.i.us.i.preheader ] ; 2 uses
+  %.045.val.i.i.us.i = load i64, ptr %.045.i.i.us.i173, align 1, !tbaa !26 ; 2 uses
+  %.049.val.i.i.us.i = load i64, ptr %.049.i.i.us.i174, align 1, !tbaa !26 ; 2 uses
   %.not59.i.i.us.i = icmp eq i64 %.045.val.i.i.us.i, %.049.val.i.i.us.i
   br i1 %.not59.i.i.us.i, label %.preheader.i.i.us.i, label %.thread63.i.i.us.i
 
-.loopexit.i.i.us.i:                               ; preds = %.preheader.i.i.us.i, %bb.p
-  %.251.i.i.us.i = phi ptr [ %i.ec, %bb.p ], [ %.049.i.i.us.i, %.preheader.i.i.us.i ] ; 5 uses
-  %.247.i.i.us.i = phi ptr [ %i.ew, %bb.p ], [ %.045.i.i.us.i, %.preheader.i.i.us.i ] ; 4 uses
+.loopexit.i.i.us.i:                               ; preds = %.preheader.i.i.us.i, %.preheader.i.i.us.i.preheader, %bb.p
+  %.251.i.i.us.i = phi ptr [ %i.ec, %bb.p ], [ %.049.i.i.us.i172, %.preheader.i.i.us.i.preheader ], [ %.049.i.i.us.i, %.preheader.i.i.us.i ] ; 5 uses
+  %.247.i.i.us.i = phi ptr [ %i.ew, %bb.p ], [ %.045.i.i.us.i171, %.preheader.i.i.us.i.preheader ], [ %.045.i.i.us.i, %.preheader.i.i.us.i ] ; 4 uses
   %i.fj = getelementptr inbounds i8, ptr %..i.us.i, i64 -3
   %i.fk = icmp ult ptr %.251.i.i.us.i, %i.fj
   br i1 %i.fk, label %bb.t, label %bb.v
@@ -401,7 +416,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.y
   %i.fz = xor i64 %.049.val.i.i.us.i, %.045.val.i.i.us.i
   %i.ga = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.fz, i1 true)
   %i.gb = lshr i64 %i.ga, 3
-  %i.gc = getelementptr inbounds nuw i8, ptr %.049.i.i.us.i, i64 %i.gb
+  %i.gc = getelementptr inbounds nuw i8, ptr %.049.i.i.us.i174, i64 %i.gb
   %i.gd = ptrtoint ptr %i.gc to i64
   %i.ge = sub i64 %i.gd, %i.eh
   br label %_ZN11duckdb_zstdL10ZSTD_countEPKhS1_S1_.exit.i.us.i
@@ -421,7 +436,12 @@ bb.ac:                                            ; preds = %bb.ab
   %.val60.i37.i.us.i = load i64, ptr %i.cm, align 1, !tbaa !26 ; 2 uses
   %.val.i38.i.us.i = load i64, ptr %i.gg, align 1, !tbaa !26 ; 2 uses
   %.not.i39.i.us.i = icmp eq i64 %.val60.i37.i.us.i, %.val.i38.i.us.i
-  br i1 %.not.i39.i.us.i, label %.preheader.i40.i.us.i, label %bb.ad
+  br i1 %.not.i39.i.us.i, label %.preheader.i40.i.us.i.preheader, label %bb.ad
+
+.preheader.i40.i.us.i.preheader:                  ; preds = %bb.ac
+  %.049.i44.i.us.i179 = getelementptr inbounds nuw i8, ptr %i.gg, i64 8 ; 3 uses
+  %8 = icmp ult ptr %.049.i44.i.us.i179, %i.dd
+  br i1 %8, label %bb.ae, label %.loopexit.i22.i.us.i
 
 bb.ad:                                            ; preds = %bb.ac
   %i.gi = xor i64 %.val.i38.i.us.i, %.val60.i37.i.us.i
@@ -429,23 +449,23 @@ bb.ad:                                            ; preds = %bb.ac
   %i.gk = lshr i64 %i.gj, 3
   br label %_ZN11duckdb_zstdL10ZSTD_countEPKhS1_S1_.exit49.i.us.i
 
-.preheader.i40.i.us.i:                            ; preds = %bb.ac, %bb.ae
-  %.pn.i41.i.us.i = phi ptr [ %.049.i44.i.us.i, %bb.ae ], [ %i.gg, %bb.ac ]
-  %.pn67.i42.i.us.i = phi ptr [ %.045.i43.i.us.i, %bb.ae ], [ %i.cm, %bb.ac ]
-  %.045.i43.i.us.i = getelementptr inbounds nuw i8, ptr %.pn67.i42.i.us.i, i64 8 ; 3 uses
-  %.049.i44.i.us.i = getelementptr inbounds nuw i8, ptr %.pn.i41.i.us.i, i64 8 ; 5 uses
+.preheader.i40.i.us.i:                            ; preds = %bb.ae
+  %.045.i43.i.us.i = getelementptr inbounds nuw i8, ptr %.045.i43.i.us.i180, i64 8 ; 2 uses
+  %.049.i44.i.us.i = getelementptr inbounds nuw i8, ptr %.049.i44.i.us.i181, i64 8 ; 3 uses
   %i.gl = icmp ult ptr %.049.i44.i.us.i, %i.dd
   br i1 %i.gl, label %bb.ae, label %.loopexit.i22.i.us.i
 
-bb.ae:                                            ; preds = %.preheader.i40.i.us.i
-  %.045.val.i45.i.us.i = load i64, ptr %.045.i43.i.us.i, align 1, !tbaa !26 ; 2 uses
-  %.049.val.i46.i.us.i = load i64, ptr %.049.i44.i.us.i, align 1, !tbaa !26 ; 2 uses
+bb.ae:                                            ; preds = %.preheader.i40.i.us.i.preheader, %.preheader.i40.i.us.i
+  %.049.i44.i.us.i181 = phi ptr [ %.049.i44.i.us.i, %.preheader.i40.i.us.i ], [ %.049.i44.i.us.i179, %.preheader.i40.i.us.i.preheader ] ; 3 uses
+  %.045.i43.i.us.i180 = phi ptr [ %.045.i43.i.us.i, %.preheader.i40.i.us.i ], [ %.045.i43.i.us.i178, %.preheader.i40.i.us.i.preheader ] ; 2 uses
+  %.045.val.i45.i.us.i = load i64, ptr %.045.i43.i.us.i180, align 1, !tbaa !26 ; 2 uses
+  %.049.val.i46.i.us.i = load i64, ptr %.049.i44.i.us.i181, align 1, !tbaa !26 ; 2 uses
   %.not59.i47.i.us.i = icmp eq i64 %.045.val.i45.i.us.i, %.049.val.i46.i.us.i
   br i1 %.not59.i47.i.us.i, label %.preheader.i40.i.us.i, label %.thread63.i48.i.us.i
 
-.loopexit.i22.i.us.i:                             ; preds = %.preheader.i40.i.us.i, %bb.ab
-  %.251.i23.i.us.i = phi ptr [ %i.gg, %bb.ab ], [ %.049.i44.i.us.i, %.preheader.i40.i.us.i ] ; 5 uses
-  %.247.i24.i.us.i = phi ptr [ %i.cm, %bb.ab ], [ %.045.i43.i.us.i, %.preheader.i40.i.us.i ] ; 4 uses
+.loopexit.i22.i.us.i:                             ; preds = %.preheader.i40.i.us.i, %.preheader.i40.i.us.i.preheader, %bb.ab
+  %.251.i23.i.us.i = phi ptr [ %i.gg, %bb.ab ], [ %.049.i44.i.us.i179, %.preheader.i40.i.us.i.preheader ], [ %.049.i44.i.us.i, %.preheader.i40.i.us.i ] ; 5 uses
+  %.247.i24.i.us.i = phi ptr [ %i.cm, %bb.ab ], [ %.045.i43.i.us.i178, %.preheader.i40.i.us.i.preheader ], [ %.045.i43.i.us.i, %.preheader.i40.i.us.i ] ; 4 uses
   %i.gm = icmp ult ptr %.251.i23.i.us.i, %i.de
   br i1 %i.gm, label %bb.af, label %bb.ah
 
@@ -502,7 +522,7 @@ bb.am:                                            ; preds = %bb.al, %bb.ak
   %i.hb = xor i64 %.049.val.i46.i.us.i, %.045.val.i45.i.us.i
   %i.hc = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.hb, i1 true)
   %i.hd = lshr i64 %i.hc, 3
-  %i.he = getelementptr inbounds nuw i8, ptr %.049.i44.i.us.i, i64 %i.hd
+  %i.he = getelementptr inbounds nuw i8, ptr %.049.i44.i.us.i181, i64 %i.hd
   %i.hf = ptrtoint ptr %i.he to i64
   %i.hg = ptrtoint ptr %i.gg to i64
   %i.hh = sub i64 %i.hf, %i.hg
@@ -598,12 +618,12 @@ _ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exi
   %i.ik = icmp ult ptr %i.ij, %i.en
   br i1 %i.ik, label %.lr.ph336.split.us.i, label %._crit_edge.i, !llvm.loop !55
 
-.lr.ph336.split.i:                                ; preds = %.lr.ph336.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i
-  %.0211335.i = phi ptr [ %.2213.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ null, %.lr.ph336.i ] ; 4 uses
-  %.0214334.i = phi ptr [ %i.jz, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ %i.em, %.lr.ph336.i ] ; 4 uses
-  %.0215333.i = phi i64 [ %.2217.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.i ] ; 5 uses
-  %.0218332.i = phi i64 [ %.2220.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.i ] ; 4 uses
-  %.0221331.i = phi i64 [ %.2223.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.i ] ; 4 uses
+.lr.ph336.split.i:                                ; preds = %.lr.ph336.split.i.preheader, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i
+  %.0211335.i = phi ptr [ %.2213.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ null, %.lr.ph336.split.i.preheader ] ; 4 uses
+  %.0214334.i = phi ptr [ %i.jz, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ %i.em, %.lr.ph336.split.i.preheader ] ; 4 uses
+  %.0215333.i = phi i64 [ %.2217.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.split.i.preheader ] ; 5 uses
+  %.0218332.i = phi i64 [ %.2220.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.split.i.preheader ] ; 4 uses
+  %.0221331.i = phi i64 [ %.2223.i, %_ZN11duckdb_zstdL38ZSTD_ldm_countBackwardsMatch_2segmentsEPKhS1_S1_S1_S1_S1_.exit.thread.i ], [ 0, %.lr.ph336.split.i.preheader ] ; 4 uses
   %i.il = getelementptr inbounds nuw i8, ptr %.0214334.i, i64 4
   %i.im = load i32, ptr %i.il, align 4, !tbaa !76
   %.not249.i = icmp eq i32 %i.im, %i.ee
@@ -623,7 +643,11 @@ bb.au:                                            ; preds = %bb.at
   %.val60.i.i = load i64, ptr %i.ip, align 1, !tbaa !26 ; 2 uses
   %.val.i.i = load i64, ptr %i.ec, align 1, !tbaa !26 ; 2 uses
   %.not.i269.i = icmp eq i64 %.val60.i.i, %.val.i.i
-  br i1 %.not.i269.i, label %.preheader.i.i, label %bb.av
+  br i1 %.not.i269.i, label %.preheader.i.i.preheader, label %bb.av
+
+.preheader.i.i.preheader:                         ; preds = %bb.au
+  %.045.i.i165 = getelementptr inbounds nuw i8, ptr %i.ip, i64 8 ; 2 uses
+  br i1 %6, label %bb.aw, label %.loopexit.i.i
 
 bb.av:                                            ; preds = %bb.au
   %i.iq = xor i64 %.val.i.i, %.val60.i.i
@@ -631,17 +655,17 @@ bb.av:                                            ; preds = %bb.au
   %i.is = lshr i64 %i.ir, 3
   br label %_ZN11duckdb_zstdL10ZSTD_countEPKhS1_S1_.exit.i
 
-.preheader.i.i:                                   ; preds = %bb.au, %bb.aw
-  %.pn.i.i = phi ptr [ %.049.i.i, %bb.aw ], [ %i.ec, %bb.au ]
-  %.pn67.i.i = phi ptr [ %.045.i.i, %bb.aw ], [ %i.ip, %bb.au ]
-  %.045.i.i = getelementptr inbounds nuw i8, ptr %.pn67.i.i, i64 8 ; 3 uses
-  %.049.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i, i64 8 ; 5 uses
+.preheader.i.i:                                   ; preds = %bb.aw
+  %.045.i.i = getelementptr inbounds nuw i8, ptr %.045.i.i167, i64 8 ; 2 uses
+  %.049.i.i = getelementptr inbounds nuw i8, ptr %.049.i.i168, i64 8 ; 3 uses
   %i.it = icmp ult ptr %.049.i.i, %i.dd
   br i1 %i.it, label %bb.aw, label %.loopexit.i.i
 
-bb.aw:                                            ; preds = %.preheader.i.i
-  %.045.val.i.i = load i64, ptr %.045.i.i, align 1, !tbaa !26 ; 2 uses
-  %.049.val.i.i = load i64, ptr %.049.i.i, align 1, !tbaa !26 ; 2 uses
+bb.aw:                                            ; preds = %.preheader.i.i.preheader, %.preheader.i.i
+  %.049.i.i168 = phi ptr [ %.049.i.i, %.preheader.i.i ], [ %.049.i.i166, %.preheader.i.i.preheader ] ; 3 uses
+  %.045.i.i167 = phi ptr [ %.045.i.i, %.preheader.i.i ], [ %.045.i.i165, %.preheader.i.i.preheader ] ; 2 uses
+  %.045.val.i.i = load i64, ptr %.045.i.i167, align 1, !tbaa !26 ; 2 uses
+  %.049.val.i.i = load i64, ptr %.049.i.i168, align 1, !tbaa !26 ; 2 uses
   %.not59.i.i = icmp eq i64 %.045.val.i.i, %.049.val.i.i
   br i1 %.not59.i.i, label %.preheader.i.i, label %.thread63.i.i
 
@@ -649,14 +673,14 @@ bb.aw:                                            ; preds = %.preheader.i.i
   %i.iu = xor i64 %.049.val.i.i, %.045.val.i.i
   %i.iv = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.iu, i1 true)
   %i.iw = lshr i64 %i.iv, 3
-  %i.ix = getelementptr inbounds nuw i8, ptr %.049.i.i, i64 %i.iw
+  %i.ix = getelementptr inbounds nuw i8, ptr %.049.i.i168, i64 %i.iw
   %i.iy = ptrtoint ptr %i.ix to i64
   %i.iz = sub i64 %i.iy, %i.eh
   br label %_ZN11duckdb_zstdL10ZSTD_countEPKhS1_S1_.exit.i
 
-.loopexit.i.i:                                    ; preds = %.preheader.i.i, %bb.at
-  %.251.i.i = phi ptr [ %i.ec, %bb.at ], [ %.049.i.i, %.preheader.i.i ] ; 5 uses
-  %.247.i.i = phi ptr [ %i.ip, %bb.at ], [ %.045.i.i, %.preheader.i.i ] ; 4 uses
+.loopexit.i.i:                                    ; preds = %.preheader.i.i, %.preheader.i.i.preheader, %bb.at
+  %.251.i.i = phi ptr [ %i.ec, %bb.at ], [ %.049.i.i166, %.preheader.i.i.preheader ], [ %.049.i.i, %.preheader.i.i ] ; 5 uses
+  %.247.i.i = phi ptr [ %i.ip, %bb.at ], [ %.045.i.i165, %.preheader.i.i.preheader ], [ %.045.i.i, %.preheader.i.i ] ; 4 uses
   %i.ja = icmp ult ptr %.251.i.i, %i.de
   br i1 %i.ja, label %bb.ax, label %bb.az
 

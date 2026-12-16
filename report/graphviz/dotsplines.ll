@@ -205,7 +205,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %.16.val1, i64 364
   %i.b = load i32, ptr %i.a, align 4, !tbaa !81   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.16.val1, i64 280
-  %.0212 = add nsw i32 %i.b, %2                   ; 2 uses
+  %.0212 = add nsw i32 %i.b, %2                   ; 3 uses
   %i.d = icmp sgt i32 %.0212, -1
   br i1 %i.d, label %.lr.ph, label %.critedge
 
@@ -214,21 +214,25 @@ bb.a:
   %i.f = load i32, ptr %i.e, align 8, !tbaa !84
   %i.g = sext i32 %i.f to i64
   %i.h = getelementptr inbounds [88 x i8], ptr %.16.val.264.val, i64 %i.g ; 2 uses
-  %i.i = load i32, ptr %i.h, align 8, !tbaa !75
+  %i.i = load i32, ptr %i.h, align 8, !tbaa !75   ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %.not5.i = icmp eq ptr %1, null
   %i.k = icmp ne ptr %0, null
-  br label %bb.b
+  %3 = icmp slt i32 %.0212, %i.i
+  br i1 %3, label %.lr.ph37.preheader, label %.critedge
 
-bb.b:                                             ; preds = %.lr.ph, %.backedge
-  %.0213 = phi i32 [ %.0212, %.lr.ph ], [ %.021, %.backedge ] ; 3 uses
-  %i.l = icmp slt i32 %.0213, %i.i
-  br i1 %i.l, label %bb.c, label %.critedge
+.lr.ph37.preheader:                               ; preds = %.lr.ph
+  %4 = load ptr, ptr %i.j, align 8, !tbaa !76
+  br label %bb.c
 
-bb.c:                                             ; preds = %bb.b
-  %3 = load ptr, ptr %i.j, align 8, !tbaa !76
-  %i.m = zext nneg i32 %.0213 to i64
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.m
+bb.b:                                             ; preds = %.backedge
+  %i.l = icmp slt i32 %.021, %i.i
+  br i1 %i.l, label %bb.c, label %.critedge, !llvm.loop !324
+
+bb.c:                                             ; preds = %.lr.ph37.preheader, %bb.b
+  %.021336 = phi i32 [ %.021, %bb.b ], [ %.0212, %.lr.ph37.preheader ] ; 2 uses
+  %i.m = zext nneg i32 %.021336 to i64
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %i.m
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !54   ; 12 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !22   ; 7 uses
@@ -452,12 +456,15 @@ bb.u:                                             ; preds = %bb.t
   br i1 %not..not64.1.i, label %.backedge, label %.critedge
 
 .backedge:                                        ; preds = %bb.p, %bb.n, %bb.h, %.split
-  %.021 = add nsw i32 %.0213, %2                  ; 2 uses
+  %.021 = add nsw i32 %.021336, %2                ; 3 uses
   %i.fa = icmp sgt i32 %.021, -1
-  br i1 %i.fa, label %bb.b, label %.critedge, !llvm.loop !324
+  br i1 %i.fa, label %bb.b, label %.backedge..critedge.loopexit_crit_edge, !llvm.loop !324
 
-.critedge:                                        ; preds = %bb.b, %.backedge, %bb.d, %.split, %bb.e, %.thread.i, %bb.o, %bb.r, %bb.q, %bb.t, %bb.s, %bb.u, %bb.c, %bb.a
-  %.0 = phi ptr [ null, %bb.a ], [ %i.o, %bb.d ], [ %i.o, %.split ], [ null, %.backedge ], [ %i.o, %bb.e ], [ %i.o, %.thread.i ], [ %i.o, %bb.o ], [ %i.o, %bb.r ], [ %i.o, %bb.q ], [ %i.o, %bb.t ], [ %i.o, %bb.s ], [ %i.o, %bb.u ], [ %i.o, %bb.c ], [ null, %bb.b ]
+.backedge..critedge.loopexit_crit_edge:           ; preds = %.backedge
+  br label %.critedge, !llvm.loop !324
+
+.critedge:                                        ; preds = %bb.c, %bb.u, %bb.s, %bb.t, %bb.q, %bb.r, %bb.o, %.thread.i, %bb.e, %.split, %bb.d, %bb.b, %.lr.ph, %.backedge..critedge.loopexit_crit_edge, %bb.a
+  %.0 = phi ptr [ null, %bb.a ], [ null, %.backedge..critedge.loopexit_crit_edge ], [ null, %.lr.ph ], [ null, %bb.b ], [ %i.o, %.split ], [ %i.o, %bb.e ], [ %i.o, %.thread.i ], [ %i.o, %bb.o ], [ %i.o, %bb.r ], [ %i.o, %bb.q ], [ %i.o, %bb.t ], [ %i.o, %bb.s ], [ %i.o, %bb.u ], [ %i.o, %bb.c ], [ %i.o, %bb.d ]
   ret ptr %.0
 }
 

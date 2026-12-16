@@ -204,33 +204,37 @@ bb.j:                                             ; preds = %bb.i
 .lr.ph.i:                                         ; preds = %bb.n, %.lr.ph.preheader.i
   %i.o = phi i64 [ %i.ai, %bb.n ], [ %.promoted198, %.lr.ph.preheader.i ] ; 2 uses
   %.sroa.11.0.copyload = phi ptr [ %.026.i, %bb.n ], [ %.02648.i, %.lr.ph.preheader.i ] ; 6 uses
-  %.02550.i = phi i64 [ 0, %bb.n ], [ %i.n, %.lr.ph.preheader.i ] ; 3 uses
+  %.02550.i = phi i64 [ 0, %bb.n ], [ %i.n, %.lr.ph.preheader.i ] ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.sroa.11.0.copyload, i64 40
   %i.q = load ptr, ptr %i.p, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %.sroa.11.0.copyload, i64 16
   %i.s = load i64, ptr %i.r, align 8
-  %6 = getelementptr inbounds i8, ptr %i.q, i64 %i.s ; 3 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 %.02550.i
+  %i.t = getelementptr inbounds i8, ptr %i.q, i64 %i.s ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %.sroa.11.0.copyload, i64 24
-  %i.v = load i64, ptr %i.u, align 8              ; 2 uses
+  %i.v = load i64, ptr %i.u, align 8              ; 3 uses
   %i.w = sub i64 %i.v, %.02550.i
-  %i.x = getelementptr inbounds nuw i8, ptr %6, i64 %i.v ; 3 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %i.t, i64 %i.v ; 3 uses
   %i.y = ptrtoint ptr %i.x to i64
-  br label %bb.k
+  %6 = icmp samesign ult i64 %.02550.i, %i.v
+  br i1 %6, label %.lr.ph341, label %bb.n
 
-bb.k:                                             ; preds = %bb.m, %.lr.ph.i
-  %.023.i.i = phi ptr [ %i.t, %.lr.ph.i ], [ %i.aa, %bb.m ] ; 5 uses
-  %i.z = icmp ult ptr %.023.i.i, %i.x
-  br i1 %i.z, label %bb.l, label %bb.n
+.lr.ph341:                                        ; preds = %.lr.ph.i
+  %7 = getelementptr inbounds nuw i8, ptr %i.t, i64 %.02550.i
+  br label %bb.l
 
-bb.l:                                             ; preds = %bb.k
-  %i.aa = getelementptr inbounds nuw i8, ptr %.023.i.i, i64 128 ; 2 uses
+bb.k:                                             ; preds = %bb.m
+  %i.z = icmp ult ptr %i.aa, %i.x
+  br i1 %i.z, label %bb.l, label %bb.n, !llvm.loop !35
+
+bb.l:                                             ; preds = %.lr.ph341, %bb.k
+  %.023.i.i340 = phi ptr [ %7, %.lr.ph341 ], [ %i.aa, %bb.k ] ; 4 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %.023.i.i340, i64 128 ; 3 uses
   %i.ab = icmp ult ptr %i.aa, %i.x
-  %i.ac = ptrtoint ptr %.023.i.i to i64
+  %i.ac = ptrtoint ptr %.023.i.i340 to i64
   %i.ad = sub i64 %i.y, %i.ac
   %i.ae = select i1 %i.ab, i64 128, i64 %i.ad     ; 2 uses
-  %i.af = tail call ptr @memchr(ptr noundef %.023.i.i, i32 noundef 13, i64 noundef %i.ae) #17 ; 3 uses
-  %i.ag = tail call ptr @memchr(ptr noundef %.023.i.i, i32 noundef 10, i64 noundef %i.ae) #17 ; 5 uses
+  %i.af = tail call ptr @memchr(ptr noundef %.023.i.i340, i32 noundef 13, i64 noundef %i.ae) #17 ; 3 uses
+  %i.ag = tail call ptr @memchr(ptr noundef %.023.i.i340, i32 noundef 10, i64 noundef %i.ae) #17 ; 5 uses
   %.not.i.i = icmp eq ptr %i.af, null
   br i1 %.not.i.i, label %bb.m, label %.thread.i.i
 
@@ -245,7 +249,7 @@ bb.m:                                             ; preds = %bb.l
   %.not29.i.i = icmp eq ptr %i.ag, null
   br i1 %.not29.i.i, label %bb.k, label %evbuffer_find_eol_char.exit, !llvm.loop !35
 
-bb.n:                                             ; preds = %bb.k
+bb.n:                                             ; preds = %bb.k, %.lr.ph.i
   %i.ai = add i64 %i.w, %i.o                      ; 2 uses
   %.026.i = load ptr, ptr %.sroa.11.0.copyload, align 8 ; 2 uses
   %.not.i = icmp eq ptr %.026.i, null
@@ -255,7 +259,7 @@ evbuffer_find_eol_char.exit:                      ; preds = %bb.m, %.thread.i.i
   %.2.i.ph.i = phi ptr [ %spec.select.i, %.thread.i.i ], [ %i.ag, %bb.m ]
   store ptr %.sroa.11.0.copyload, ptr %i.l, align 8
   %i.aj = ptrtoint ptr %.2.i.ph.i to i64
-  %i.ak = ptrtoint ptr %6 to i64
+  %i.ak = ptrtoint ptr %i.t to i64
   %i.al = sub i64 %i.aj, %i.ak                    ; 3 uses
   store i64 %i.al, ptr %i.m, align 8
   %i.am = sub i64 %i.al, %.02550.i

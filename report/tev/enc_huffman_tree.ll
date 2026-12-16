@@ -205,7 +205,7 @@ bb.a:
   br label %_ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERPFbRKN3jxl11HuffmanTreeES5_EPS3_TnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSC_SC_SC_SB_.exit.outer
 
 _ZNSt3__124__sort3_maybe_branchlessB8nn180100INS_17_ClassicAlgPolicyERPFbRKN3jxl11HuffmanTreeES5_EPS3_TnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSC_SC_SC_SB_.exit.outer: ; preds = %bb.cf, %bb.a
-  %.0105.ph = phi ptr [ %i.ho, %bb.cf ], [ %1, %bb.a ] ; 23 uses
+  %.0105.ph = phi ptr [ %i.ho, %bb.cf ], [ %1, %bb.a ] ; 24 uses
   %.0102.ph = phi ptr [ %.0102, %bb.cf ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph267, %bb.cf ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.cc, %bb.cf ], [ %3, %bb.a ]
@@ -608,7 +608,12 @@ bb.bs:                                            ; preds = %bb.br
   store i64 %i.fs, ptr %6, align 8
   %i.ft = load ptr, ptr %2, align 8, !tbaa !22
   %i.fu = call noundef zeroext i1 %i.ft(ptr noundef nonnull align 4 dereferenceable(8) %6, ptr noundef nonnull align 4 dereferenceable(8) %i.f) #20, !inline_history !103
-  br i1 %i.fu, label %.preheader31.i, label %.preheader32.i
+  br i1 %i.fu, label %.preheader31.i, label %.preheader32.i.preheader
+
+.preheader32.i.preheader:                         ; preds = %bb.bs
+  %9 = getelementptr inbounds nuw i8, ptr %.0102, i64 8 ; 3 uses
+  %10 = icmp ult ptr %9, %.0105.ph
+  br i1 %10, label %bb.bt, label %.critedge.i68
 
 .preheader31.i:                                   ; preds = %bb.bs, %.preheader31.i
   %.026.i = phi ptr [ %i.fv, %.preheader31.i ], [ %.0102, %bb.bs ]
@@ -617,19 +622,22 @@ bb.bs:                                            ; preds = %bb.br
   %i.fx = call noundef zeroext i1 %i.fw(ptr noundef nonnull align 4 dereferenceable(8) %6, ptr noundef nonnull align 4 dereferenceable(8) %i.fv) #20, !inline_history !103
   br i1 %i.fx, label %.critedge.i68, label %.preheader31.i, !llvm.loop !104
 
-.preheader32.i:                                   ; preds = %bb.bs, %bb.bt
-  %.127.i = phi ptr [ %i.fy, %bb.bt ], [ %.0102, %bb.bs ]
-  %i.fy = getelementptr inbounds nuw i8, ptr %.127.i, i64 8 ; 5 uses
+.preheader32.i:                                   ; preds = %bb.bt
+  %i.fy = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   %i.fz = icmp ult ptr %i.fy, %.0105.ph
-  br i1 %i.fz, label %bb.bt, label %.critedge.i68
+  br i1 %i.fz, label %bb.bt, label %.critedge.i68, !llvm.loop !105
 
-bb.bt:                                            ; preds = %.preheader32.i
+bb.bt:                                            ; preds = %.preheader32.i.preheader, %.preheader32.i
+  %11 = phi ptr [ %i.fy, %.preheader32.i ], [ %9, %.preheader32.i.preheader ] ; 3 uses
   %i.ga = load ptr, ptr %2, align 8, !tbaa !22
-  %i.gb = call noundef zeroext i1 %i.ga(ptr noundef nonnull align 4 dereferenceable(8) %6, ptr noundef nonnull align 4 dereferenceable(8) %i.fy) #20, !inline_history !103
-  br i1 %i.gb, label %.critedge.i68, label %.preheader32.i, !llvm.loop !105
+  %i.gb = call noundef zeroext i1 %i.ga(ptr noundef nonnull align 4 dereferenceable(8) %6, ptr noundef nonnull align 4 dereferenceable(8) %11) #20, !inline_history !103
+  br i1 %i.gb, label %..critedge.i68.loopexit228_crit_edge, label %.preheader32.i, !llvm.loop !105
 
-.critedge.i68:                                    ; preds = %bb.bt, %.preheader32.i, %.preheader31.i
-  %.228.i = phi ptr [ %i.fv, %.preheader31.i ], [ %i.fy, %.preheader32.i ], [ %i.fy, %bb.bt ] ; 4 uses
+..critedge.i68.loopexit228_crit_edge:             ; preds = %bb.bt
+  br label %.critedge.i68, !llvm.loop !105
+
+.critedge.i68:                                    ; preds = %.preheader32.i, %.preheader31.i, %.preheader32.i.preheader, %..critedge.i68.loopexit228_crit_edge
+  %.228.i = phi ptr [ %i.fv, %.preheader31.i ], [ %9, %.preheader32.i.preheader ], [ %11, %..critedge.i68.loopexit228_crit_edge ], [ %i.fy, %.preheader32.i ] ; 4 uses
   %i.gc = icmp ult ptr %.228.i, %.0105.ph
   br i1 %i.gc, label %.preheader30.i, label %.loopexit.i
 

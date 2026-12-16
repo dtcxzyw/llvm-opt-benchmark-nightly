@@ -205,7 +205,7 @@ _ZL6reset5v.exit:                                 ; preds = %vec.epilog.scalar.p
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ao, i64 40
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 48
   %i.at = getelementptr inbounds nuw i8, ptr %11, i64 40
-  %i.au = sext i32 %i.ab to i64
+  %i.au = sext i32 %i.ab to i64                   ; 4 uses
   %wide.trip.count = zext nneg i32 %8 to i64
   br label %bb.f
 
@@ -255,7 +255,7 @@ bb.f:                                             ; preds = %.lr.ph193, %.loopex
   %.0123191 = phi float [ 0.000000e+00, %.lr.ph193 ], [ %.2, %.loopexit ] ; 3 uses
   %.0126189 = phi i32 [ 0, %.lr.ph193 ], [ %.1127, %.loopexit ] ; 2 uses
   %.1132188 = phi i32 [ 0, %.lr.ph193 ], [ %i.cl, %.loopexit ] ; 2 uses
-  %i.bk = sext i32 %.1132188 to i64               ; 2 uses
+  %i.bk = sext i32 %.1132188 to i64               ; 3 uses
   %i.bl = getelementptr inbounds [4 x i8], ptr %i.r, i64 %i.bk ; 3 uses
   %i.bm = load i32, ptr %i.bl, align 4, !tbaa !12
   %i.bn = sext i32 %i.bm to i64
@@ -281,29 +281,37 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.by = ptrtoint ptr %i.bv to i64
   %i.bz = sub i64 %i.bx, %i.by
   %i.ca = shl i64 %i.bz, 30
-  %i.cb = ashr i64 %i.ca, 32
-  br label %bb.i
+  %i.cb = ashr i64 %i.ca, 32                      ; 2 uses
+  %15 = add nsw i64 %i.au, %i.bk                  ; 3 uses
+  %16 = icmp slt i64 %15, %i.cb
+  br i1 %16, label %bb.j, label %.critedge
 
-bb.i:                                             ; preds = %bb.j, %bb.h
-  %indvars.iv215 = phi i64 [ %indvars.iv.next216, %bb.j ], [ 0, %bb.h ]
-  %indvars.iv.next216 = add nsw i64 %indvars.iv215, %i.au ; 3 uses
+bb.i:                                             ; preds = %bb.j
+  %indvars.iv.next216 = add nsw i64 %indvars.iv.next21612, %i.au ; 3 uses
   %i.cc = add nsw i64 %indvars.iv.next216, %i.bk  ; 3 uses
   %i.cd = icmp slt i64 %i.cc, %i.cb
-  br i1 %i.cd, label %bb.j, label %.critedge
+  br i1 %i.cd, label %bb.j, label %.critedge, !llvm.loop !377
 
-bb.j:                                             ; preds = %bb.i
-  %i.ce = getelementptr inbounds [4 x i8], ptr %i.r, i64 %i.cc
+bb.j:                                             ; preds = %bb.h, %bb.i
+  %17 = phi i64 [ %i.cc, %bb.i ], [ %15, %bb.h ]  ; 2 uses
+  %indvars.iv.next21612 = phi i64 [ %indvars.iv.next216, %bb.i ], [ %i.au, %bb.h ] ; 2 uses
+  %i.ce = getelementptr inbounds [4 x i8], ptr %i.r, i64 %17
   %i.cf = load i32, ptr %i.ce, align 4, !tbaa !12
   %i.cg = sext i32 %i.cf to i64
   %i.ch = getelementptr inbounds [48 x i8], ptr %2, i64 %i.cg
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 20
   %i.cj = load i32, ptr %i.ci, align 4, !tbaa !25
   %i.ck = icmp eq i32 %i.cj, %i.bq
-  br i1 %i.ck, label %bb.i, label %.critedge, !llvm.loop !377
+  br i1 %i.ck, label %bb.i, label %..critedge_crit_edge15, !llvm.loop !377
 
-.critedge:                                        ; preds = %bb.i, %bb.j
-  %i.cl = trunc nsw i64 %i.cc to i32              ; 2 uses
-  %i.cm = trunc nsw i64 %indvars.iv.next216 to i32 ; 2 uses
+..critedge_crit_edge15:                           ; preds = %bb.j
+  br label %.critedge, !llvm.loop !377
+
+.critedge:                                        ; preds = %bb.i, %..critedge_crit_edge15, %bb.h
+  %indvars.iv.next216.lcssa = phi i64 [ %i.au, %bb.h ], [ %indvars.iv.next21612, %..critedge_crit_edge15 ], [ %indvars.iv.next216, %bb.i ]
+  %.lcssa = phi i64 [ %15, %bb.h ], [ %17, %..critedge_crit_edge15 ], [ %i.cc, %bb.i ]
+  %i.cl = trunc nsw i64 %.lcssa to i32            ; 2 uses
+  %i.cm = trunc nsw i64 %indvars.iv.next216.lcssa to i32 ; 2 uses
   call void @_Z15calc_disres_R_6PK12gmx_domdec_tPK14gmx_multisim_tiPKiPA3_KfPK5t_pbcP12t_disresdataPK9history_t(ptr noundef null, ptr noundef null, i32 noundef %i.cm, ptr noundef nonnull %i.bl, ptr noundef %3, ptr noundef %5, ptr noundef nonnull %11, ptr noundef null)
   %i.cn = load ptr, ptr %i.am, align 8, !tbaa !389
   %i.co = sext i32 %i.br to i64                   ; 3 uses

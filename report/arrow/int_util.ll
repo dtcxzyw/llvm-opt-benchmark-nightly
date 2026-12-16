@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.a, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = getelementptr inbounds [8 x i8], ptr %0, i64 %1 ; 6 uses
+  %i.b = getelementptr inbounds [8 x i8], ptr %0, i64 %1 ; 9 uses
   switch i8 %2, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread" [
     i8 1, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit.preheader"
     i8 2, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader"
@@ -217,9 +217,13 @@ bb.b:                                             ; preds = %bb.a
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit.preheader", %bb.c
-  %.047 = phi ptr [ %i.g, %bb.c ], [ %0, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit.preheader" ] ; 5 uses
+  %.047 = phi ptr [ %i.g, %bb.c ], [ %0, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit.preheader" ] ; 6 uses
   %.not = icmp ugt ptr %.047, %i.c
-  br i1 %.not, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit", label %bb.c
+  br i1 %.not, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader", label %bb.c
+
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit"
+  %3 = icmp ult ptr %.047, %i.b
+  br i1 %3, label %bb.d, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
 
 bb.c:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit"
   %i.d = load <4 x i64>, ptr %.047, align 8, !tbaa !229
@@ -229,27 +233,31 @@ bb.c:                                             ; preds = %"_ZZN5arrow8interna
   %.not.i = icmp ult i64 %i.f, 256
   br i1 %.not.i, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader", !prof !234, !llvm.loop !477
 
-"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit", %bb.d
-  %.148 = phi ptr [ %3, %bb.d ], [ %.047, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit" ] ; 4 uses
-  %i.h = icmp ult ptr %.148, %i.b
-  br i1 %i.h, label %bb.d, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit": ; preds = %bb.d
+  %4 = getelementptr inbounds nuw i8, ptr %.148102, i64 8 ; 2 uses
+  %i.h = icmp ult ptr %4, %i.b
+  br i1 %i.h, label %bb.d, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !llvm.loop !478
 
-bb.d:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit"
-  %3 = getelementptr inbounds nuw i8, ptr %.148, i64 8
-  %i.i = load i64, ptr %.148, align 8, !tbaa !229
+bb.d:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit"
+  %.148102 = phi ptr [ %4, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit" ], [ %.047, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader" ] ; 3 uses
+  %i.i = load i64, ptr %.148102, align 8, !tbaa !229
   %i.j = add i64 %i.i, 128
   %.not.i24 = icmp ult i64 %i.j, 256
   br i1 %.not.i24, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader", !prof !234, !llvm.loop !478
 
 "_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader": ; preds = %bb.c, %bb.d, %bb.b
-  %.278 = phi ptr [ %0, %bb.b ], [ %.148, %bb.d ], [ %.047, %bb.c ]
+  %.278 = phi ptr [ %0, %bb.b ], [ %.148102, %bb.d ], [ %.047, %bb.c ]
   %i.k = getelementptr inbounds i8, ptr %i.b, i64 -32
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader", %bb.e
-  %.3 = phi ptr [ %i.o, %bb.e ], [ %.278, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader" ] ; 5 uses
+  %.3 = phi ptr [ %i.o, %bb.e ], [ %.278, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27.preheader" ] ; 6 uses
   %.not17 = icmp ugt ptr %.3, %i.k
-  br i1 %.not17, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29", label %bb.e
+  br i1 %.not17, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader", label %bb.e
+
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27"
+  %5 = icmp ult ptr %.3, %i.b
+  br i1 %5, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
 
 bb.e:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27"
   %i.l = load <4 x i64>, ptr %.3, align 8, !tbaa !229
@@ -259,27 +267,31 @@ bb.e:                                             ; preds = %"_ZZN5arrow8interna
   %.not.i25 = icmp ult i64 %i.n, 65536
   br i1 %.not.i25, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader", !prof !234, !llvm.loop !479
 
-"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27", %bb.f
-  %.4 = phi ptr [ %4, %bb.f ], [ %.3, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit27" ] ; 4 uses
-  %i.p = icmp ult ptr %.4, %i.b
-  br i1 %i.p, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29": ; preds = %bb.f
+  %6 = getelementptr inbounds nuw i8, ptr %.4103, i64 8 ; 2 uses
+  %i.p = icmp ult ptr %6, %i.b
+  br i1 %i.p, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !llvm.loop !480
 
-bb.f:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29"
-  %4 = getelementptr inbounds nuw i8, ptr %.4, i64 8
-  %i.q = load i64, ptr %.4, align 8, !tbaa !229
+bb.f:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29"
+  %.4103 = phi ptr [ %6, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29" ], [ %.3, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader" ] ; 3 uses
+  %i.q = load i64, ptr %.4103, align 8, !tbaa !229
   %i.r = add i64 %i.q, 32768
   %.not.i28 = icmp ult i64 %i.r, 65536
   br i1 %.not.i28, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader", !prof !234, !llvm.loop !480
 
 "_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader": ; preds = %bb.e, %bb.f, %bb.b
-  %.581 = phi ptr [ %0, %bb.b ], [ %.4, %bb.f ], [ %.3, %bb.e ]
+  %.581 = phi ptr [ %0, %bb.b ], [ %.4103, %bb.f ], [ %.3, %bb.e ]
   %i.s = getelementptr inbounds i8, ptr %i.b, i64 -32
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader", %bb.g
-  %.6 = phi ptr [ %i.w, %bb.g ], [ %.581, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader" ] ; 4 uses
+  %.6 = phi ptr [ %i.w, %bb.g ], [ %.581, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.preheader" ] ; 5 uses
   %.not18 = icmp ugt ptr %.6, %i.s
-  br i1 %.not18, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34", label %bb.g
+  br i1 %.not18, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader", label %bb.g
+
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32"
+  %7 = icmp ult ptr %.6, %i.b
+  br i1 %7, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
 
 bb.g:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32"
   %i.t = load <4 x i64>, ptr %.6, align 8, !tbaa !229
@@ -289,20 +301,23 @@ bb.g:                                             ; preds = %"_ZZN5arrow8interna
   %.not.i30 = icmp ult i64 %i.v, 4294967296
   br i1 %.not.i30, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !prof !234, !llvm.loop !481
 
-"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32", %bb.h
-  %.7 = phi ptr [ %5, %bb.h ], [ %.6, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32" ] ; 3 uses
-  %i.x = icmp ult ptr %.7, %i.b
-  br i1 %i.x, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34": ; preds = %bb.h
+  %8 = getelementptr inbounds nuw i8, ptr %.7105, i64 8 ; 2 uses
+  %i.x = icmp ult ptr %8, %i.b
+  br i1 %i.x, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !llvm.loop !482
 
-bb.h:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34"
-  %5 = getelementptr inbounds nuw i8, ptr %.7, i64 8
-  %i.y = load i64, ptr %.7, align 8, !tbaa !229
+bb.h:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34"
+  %.7105 = phi ptr [ %8, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34" ], [ %.6, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader" ] ; 2 uses
+  %i.y = load i64, ptr %.7105, align 8, !tbaa !229
   %i.z = add i64 %i.y, 2147483648
   %.not.i33 = icmp ult i64 %i.z, 4294967296
-  br i1 %.not.i33, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34", label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !prof !234, !llvm.loop !482
+  br i1 %.not.i33, label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34", label %"._ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread.loopexit_crit_edge", !prof !234, !llvm.loop !482
 
-"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29", %bb.g, %bb.h, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34", %bb.b, %bb.a
-  %.115 = phi i8 [ 8, %bb.a ], [ 8, %bb.b ], [ 8, %bb.g ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34" ], [ 8, %bb.h ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit" ]
+"._ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread.loopexit_crit_edge": ; preds = %bb.h
+  br label %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread", !llvm.loop !482
+
+"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29", %bb.g, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader", %"._ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread.loopexit_crit_edge", %bb.b, %bb.a
+  %.115 = phi i8 [ 8, %bb.a ], [ 8, %bb.b ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit.preheader" ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29" ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit29.preheader" ], [ 8, %"._ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_1clEmm.exit32.thread.loopexit_crit_edge" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34.preheader" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit34" ], [ 8, %bb.g ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKllhENK3$_0clEmm.exit" ]
   ret i8 %.115
 }
 
@@ -321,7 +336,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.c, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = getelementptr inbounds [8 x i8], ptr %0, i64 %2 ; 6 uses
+  %i.d = getelementptr inbounds [8 x i8], ptr %0, i64 %2 ; 9 uses
   switch i8 %3, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread" [
     i8 1, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit.preheader"
     i8 2, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader"
@@ -333,10 +348,14 @@ bb.d:                                             ; preds = %bb.c
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit.preheader", %bb.e
-  %.084 = phi ptr [ %i.l, %bb.e ], [ %0, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit.preheader" ] ; 5 uses
+  %.084 = phi ptr [ %i.l, %bb.e ], [ %0, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit.preheader" ] ; 6 uses
   %.082 = phi ptr [ %i.k, %bb.e ], [ %1, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit.preheader" ] ; 4 uses
   %.not = icmp ugt ptr %.084, %i.e
-  br i1 %.not, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit", label %bb.e
+  br i1 %.not, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader", label %bb.e
+
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit"
+  %4 = icmp ult ptr %.084, %i.d
+  br i1 %4, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
 
 bb.e:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit"
   %i.f = load <8 x i64>, ptr %.084, align 8, !tbaa !229
@@ -350,34 +369,38 @@ bb.e:                                             ; preds = %"_ZZN5arrow8interna
   %.not19.i = icmp ult i64 %i.m, 256
   br i1 %.not19.i, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader", !prof !234, !llvm.loop !484
 
-"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit", %bb.f
-  %.185 = phi ptr [ %8, %bb.f ], [ %.084, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit" ] ; 4 uses
-  %.183 = phi ptr [ %7, %bb.f ], [ %.082, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit" ] ; 3 uses
-  %i.n = icmp ult ptr %.185, %i.d
-  br i1 %i.n, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit": ; preds = %bb.f
+  %5 = getelementptr inbounds nuw i8, ptr %.183186, i64 1
+  %6 = getelementptr inbounds nuw i8, ptr %.185185, i64 8 ; 2 uses
+  %i.n = icmp ult ptr %6, %i.d
+  br i1 %i.n, label %bb.f, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !llvm.loop !485
 
-bb.f:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit"
-  %4 = load i64, ptr %.185, align 8, !tbaa !229
-  %5 = add i64 %4, 128
-  %6 = load i8, ptr %.183, align 1, !tbaa !223
-  %.not.i36 = icmp eq i8 %6, 0
-  %7 = getelementptr inbounds nuw i8, ptr %.183, i64 1
-  %8 = getelementptr inbounds nuw i8, ptr %.185, i64 8
-  %.not4.i110 = icmp ult i64 %5, 256
+bb.f:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit"
+  %.183186 = phi ptr [ %5, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit" ], [ %.082, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader" ] ; 3 uses
+  %.185185 = phi ptr [ %6, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit" ], [ %.084, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader" ] ; 3 uses
+  %7 = load i64, ptr %.185185, align 8, !tbaa !229
+  %8 = add i64 %7, 128
+  %9 = load i8, ptr %.183186, align 1, !tbaa !223
+  %.not.i36 = icmp eq i8 %9, 0
+  %.not4.i110 = icmp ult i64 %8, 256
   %.not4.i = select i1 %.not.i36, i1 true, i1 %.not4.i110
   br i1 %.not4.i, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader", !prof !234, !llvm.loop !485
 
 "_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader": ; preds = %bb.e, %bb.f, %bb.d
-  %.2149 = phi ptr [ %1, %bb.d ], [ %.183, %bb.f ], [ %.082, %bb.e ]
-  %.286148 = phi ptr [ %0, %bb.d ], [ %.185, %bb.f ], [ %.084, %bb.e ]
+  %.2149 = phi ptr [ %1, %bb.d ], [ %.183186, %bb.f ], [ %.082, %bb.e ]
+  %.286148 = phi ptr [ %0, %bb.d ], [ %.185185, %bb.f ], [ %.084, %bb.e ]
   %i.o = getelementptr inbounds i8, ptr %i.d, i64 -64
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader", %bb.g
-  %.387 = phi ptr [ %i.v, %bb.g ], [ %.286148, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader" ] ; 5 uses
+  %.387 = phi ptr [ %i.v, %bb.g ], [ %.286148, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader" ] ; 6 uses
   %.3 = phi ptr [ %i.u, %bb.g ], [ %.2149, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46.preheader" ] ; 4 uses
   %.not23 = icmp ugt ptr %.387, %i.o
-  br i1 %.not23, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49", label %bb.g
+  br i1 %.not23, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader", label %bb.g
+
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46"
+  %10 = icmp ult ptr %.387, %i.d
+  br i1 %10, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
 
 bb.g:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46"
   %i.p = load <8 x i64>, ptr %.387, align 8, !tbaa !229
@@ -391,34 +414,38 @@ bb.g:                                             ; preds = %"_ZZN5arrow8interna
   %.not19.i45 = icmp ult i64 %i.w, 65536
   br i1 %.not19.i45, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader", !prof !234, !llvm.loop !486
 
-"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46", %bb.h
-  %.488 = phi ptr [ %13, %bb.h ], [ %.387, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46" ] ; 4 uses
-  %.4 = phi ptr [ %12, %bb.h ], [ %.3, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit46" ] ; 3 uses
-  %i.x = icmp ult ptr %.488, %i.d
-  br i1 %i.x, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49": ; preds = %bb.h
+  %11 = getelementptr inbounds nuw i8, ptr %.4188, i64 1
+  %12 = getelementptr inbounds nuw i8, ptr %.488187, i64 8 ; 2 uses
+  %i.x = icmp ult ptr %12, %i.d
+  br i1 %i.x, label %bb.h, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !llvm.loop !487
 
-bb.h:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49"
-  %9 = load i64, ptr %.488, align 8, !tbaa !229
-  %10 = add i64 %9, 32768
-  %11 = load i8, ptr %.4, align 1, !tbaa !223
-  %.not.i47 = icmp eq i8 %11, 0
-  %12 = getelementptr inbounds nuw i8, ptr %.4, i64 1
-  %13 = getelementptr inbounds nuw i8, ptr %.488, i64 8
-  %.not4.i48111 = icmp ult i64 %10, 65536
+bb.h:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49"
+  %.4188 = phi ptr [ %11, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49" ], [ %.3, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader" ] ; 3 uses
+  %.488187 = phi ptr [ %12, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49" ], [ %.387, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader" ] ; 3 uses
+  %13 = load i64, ptr %.488187, align 8, !tbaa !229
+  %14 = add i64 %13, 32768
+  %15 = load i8, ptr %.4188, align 1, !tbaa !223
+  %.not.i47 = icmp eq i8 %15, 0
+  %.not4.i48111 = icmp ult i64 %14, 65536
   %.not4.i48 = select i1 %.not.i47, i1 true, i1 %.not4.i48111
   br i1 %.not4.i48, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader", !prof !234, !llvm.loop !487
 
 "_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader": ; preds = %bb.g, %bb.h, %bb.d
-  %.5154 = phi ptr [ %1, %bb.d ], [ %.4, %bb.h ], [ %.3, %bb.g ]
-  %.589153 = phi ptr [ %0, %bb.d ], [ %.488, %bb.h ], [ %.387, %bb.g ]
+  %.5154 = phi ptr [ %1, %bb.d ], [ %.4188, %bb.h ], [ %.3, %bb.g ]
+  %.589153 = phi ptr [ %0, %bb.d ], [ %.488187, %bb.h ], [ %.387, %bb.g ]
   %i.y = getelementptr inbounds i8, ptr %i.d, i64 -64
   br label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59"
 
 "_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader", %bb.i
-  %.690 = phi ptr [ %i.af, %bb.i ], [ %.589153, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader" ] ; 4 uses
+  %.690 = phi ptr [ %i.af, %bb.i ], [ %.589153, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader" ] ; 5 uses
   %.6 = phi ptr [ %i.ae, %bb.i ], [ %.5154, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.preheader" ] ; 3 uses
   %.not24 = icmp ugt ptr %.690, %i.y
-  br i1 %.not24, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62", label %bb.i
+  br i1 %.not24, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader", label %bb.i
+
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59"
+  %16 = icmp ult ptr %.690, %i.d
+  br i1 %16, label %bb.j, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
 
 bb.i:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59"
   %i.z = load <8 x i64>, ptr %.690, align 8, !tbaa !229
@@ -432,25 +459,28 @@ bb.i:                                             ; preds = %"_ZZN5arrow8interna
   %.not19.i58 = icmp ult i64 %i.ag, 4294967296
   br i1 %.not19.i58, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !prof !234, !llvm.loop !488
 
-"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59", %bb.j
-  %.791 = phi ptr [ %18, %bb.j ], [ %.690, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59" ] ; 3 uses
-  %.7 = phi ptr [ %17, %bb.j ], [ %.6, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59" ] ; 2 uses
-  %i.ah = icmp ult ptr %.791, %i.d
-  br i1 %i.ah, label %bb.j, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread"
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62": ; preds = %bb.j
+  %17 = getelementptr inbounds nuw i8, ptr %.7191, i64 1
+  %18 = getelementptr inbounds nuw i8, ptr %.791190, i64 8 ; 2 uses
+  %i.ah = icmp ult ptr %18, %i.d
+  br i1 %i.ah, label %bb.j, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !llvm.loop !489
 
-bb.j:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62"
-  %14 = load i64, ptr %.791, align 8, !tbaa !229
-  %15 = add i64 %14, 2147483648
-  %16 = load i8, ptr %.7, align 1, !tbaa !223
-  %.not.i60 = icmp eq i8 %16, 0
-  %17 = getelementptr inbounds nuw i8, ptr %.7, i64 1
-  %18 = getelementptr inbounds nuw i8, ptr %.791, i64 8
-  %.not4.i61112 = icmp ult i64 %15, 4294967296
+bb.j:                                             ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62"
+  %.7191 = phi ptr [ %17, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62" ], [ %.6, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader" ] ; 2 uses
+  %.791190 = phi ptr [ %18, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62" ], [ %.690, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader" ] ; 2 uses
+  %19 = load i64, ptr %.791190, align 8, !tbaa !229
+  %20 = add i64 %19, 2147483648
+  %21 = load i8, ptr %.7191, align 1, !tbaa !223
+  %.not.i60 = icmp eq i8 %21, 0
+  %.not4.i61112 = icmp ult i64 %20, 4294967296
   %.not4.i61 = select i1 %.not.i60, i1 true, i1 %.not4.i61112
-  br i1 %.not4.i61, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62", label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !prof !234, !llvm.loop !489
+  br i1 %.not4.i61, label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62", label %"._ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread.loopexit_crit_edge", !prof !234, !llvm.loop !489
 
-"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49", %bb.i, %bb.j, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62", %bb.d, %bb.c, %bb.b
-  %.120 = phi i8 [ %i.b, %bb.b ], [ 8, %bb.c ], [ 8, %bb.d ], [ 8, %bb.i ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62" ], [ 8, %bb.j ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit" ]
+"._ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread.loopexit_crit_edge": ; preds = %bb.j
+  br label %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread", !llvm.loop !489
+
+"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread": ; preds = %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49", %bb.i, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader", %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader", %"._ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread.loopexit_crit_edge", %bb.d, %bb.c, %bb.b
+  %.120 = phi i8 [ %i.b, %bb.b ], [ 8, %bb.c ], [ 8, %bb.d ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit.preheader" ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49" ], [ 2, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit49.preheader" ], [ 8, %"._ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_1clEmm.exit59.thread.loopexit_crit_edge" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62.preheader" ], [ 4, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit62" ], [ 8, %bb.i ], [ 1, %"_ZZN5arrow8internal14DetectIntWidthEPKlPKhlhENK3$_0clEmm.exit" ]
   ret i8 %.120
 }
 

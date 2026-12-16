@@ -204,7 +204,7 @@ bb.a:
   br label %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer"
 
 "_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer": ; preds = %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer.outer", %bb.cb
-  %.020.ph = phi ptr [ %.118.lcssa.i, %bb.cb ], [ %.020.ph.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer.outer" ] ; 69 uses
+  %.020.ph = phi ptr [ %.118.lcssa.i, %bb.cb ], [ %.020.ph.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer.outer" ] ; 70 uses
   %.017.ph = phi ptr [ %.017, %bb.cb ], [ %.017.ph.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer.outer" ]
   %.046.ph = phi i64 [ %i.jc, %bb.cb ], [ %.046.ph.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer.outer" ]
   %i.a = ptrtoint ptr %.020.ph to i64             ; 2 uses
@@ -224,7 +224,7 @@ bb.a:
   br label %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit"
 
 "_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit": ; preds = %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer", %bb.ca
-  %.017 = phi ptr [ %i.no, %bb.ca ], [ %.017.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer" ] ; 28 uses
+  %.017 = phi ptr [ %i.no, %bb.ca ], [ %.017.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer" ] ; 29 uses
   %.046 = phi i64 [ %i.jc, %bb.ca ], [ %.046.ph, %"_ZNSt3__116__insertion_sortB8nn180100INS_17_ClassicAlgPolicyERZN3jxl22DetectGaussianEllipsesERKNS2_6Image3IfEERKNS2_5RectTImEERKNS2_20GaussianDetectParamsERKNS2_18EllipseQuantParamsEPNS2_10ThreadPoolEE3$_0PNS2_12_GLOBAL__N_118ConnectedComponentEEEvT1_SO_T0_.exit.outer" ] ; 2 uses
   %i.m = ptrtoint ptr %.017 to i64
   %i.n = sub i64 %i.m, %i.a                       ; 4 uses
@@ -627,7 +627,12 @@ bb.bf:                                            ; preds = %bb.be
   %i.kb = getelementptr i8, ptr %.017, i64 -12
   %.val19.i = load float, ptr %i.kb, align 4, !tbaa !126
   %i.kc = fcmp ogt float %.sroa.17.56.copyload.i91, %.val19.i
-  br i1 %i.kc, label %.preheader23.i, label %.preheader24.i
+  br i1 %i.kc, label %.preheader23.i, label %.preheader24.i.preheader
+
+.preheader24.i.preheader:                         ; preds = %bb.bf
+  %4 = getelementptr inbounds nuw i8, ptr %.020.ph, i64 88 ; 3 uses
+  %5 = icmp ult ptr %4, %.017
+  br i1 %5, label %bb.bg, label %.critedge.i92
 
 .preheader23.i:                                   ; preds = %bb.bf, %.preheader23.i
   %.018.i = phi ptr [ %i.kd, %.preheader23.i ], [ %.020.ph, %bb.bf ] ; 2 uses
@@ -637,20 +642,24 @@ bb.bf:                                            ; preds = %bb.be
   %i.kf = fcmp ogt float %.sroa.17.56.copyload.i91, %.val17.i
   br i1 %i.kf, label %.critedge.i92, label %.preheader23.i, !llvm.loop !388
 
-.preheader24.i:                                   ; preds = %bb.bf, %bb.bg
-  %.119.i = phi ptr [ %i.kg, %bb.bg ], [ %.020.ph, %bb.bf ] ; 2 uses
-  %i.kg = getelementptr inbounds nuw i8, ptr %.119.i, i64 88 ; 4 uses
+.preheader24.i:                                   ; preds = %bb.bg
+  %i.kg = getelementptr inbounds nuw i8, ptr %6, i64 88 ; 3 uses
   %i.kh = icmp ult ptr %i.kg, %.017
-  br i1 %i.kh, label %bb.bg, label %.critedge.i92
+  br i1 %i.kh, label %bb.bg, label %.critedge.i92, !llvm.loop !389
 
-bb.bg:                                            ; preds = %.preheader24.i
-  %i.ki = getelementptr i8, ptr %.119.i, i64 164
+bb.bg:                                            ; preds = %.preheader24.i.preheader, %.preheader24.i
+  %6 = phi ptr [ %i.kg, %.preheader24.i ], [ %4, %.preheader24.i.preheader ] ; 3 uses
+  %.119.i357 = phi ptr [ %6, %.preheader24.i ], [ %.020.ph, %.preheader24.i.preheader ]
+  %i.ki = getelementptr i8, ptr %.119.i357, i64 164
   %.val15.i = load float, ptr %i.ki, align 4, !tbaa !126
   %i.kj = fcmp ogt float %.sroa.17.56.copyload.i91, %.val15.i
-  br i1 %i.kj, label %.critedge.i92, label %.preheader24.i, !llvm.loop !389
+  br i1 %i.kj, label %..critedge.i92.loopexit298_crit_edge, label %.preheader24.i, !llvm.loop !389
 
-.critedge.i92:                                    ; preds = %bb.bg, %.preheader24.i, %.preheader23.i
-  %.220.i = phi ptr [ %i.kd, %.preheader23.i ], [ %i.kg, %.preheader24.i ], [ %i.kg, %bb.bg ] ; 4 uses
+..critedge.i92.loopexit298_crit_edge:             ; preds = %bb.bg
+  br label %.critedge.i92, !llvm.loop !389
+
+.critedge.i92:                                    ; preds = %.preheader24.i, %.preheader23.i, %.preheader24.i.preheader, %..critedge.i92.loopexit298_crit_edge
+  %.220.i = phi ptr [ %i.kd, %.preheader23.i ], [ %4, %.preheader24.i.preheader ], [ %6, %..critedge.i92.loopexit298_crit_edge ], [ %i.kg, %.preheader24.i ] ; 4 uses
   %i.kk = icmp ult ptr %.220.i, %.017
   br i1 %i.kk, label %.preheader22.i, label %.loopexit.i
 

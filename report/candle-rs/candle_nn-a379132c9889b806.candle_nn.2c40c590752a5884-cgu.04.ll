@@ -204,12 +204,18 @@ bb.a:
   %i.r = load i64, ptr %i.q, align 8, !alias.scope !2081 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.t = load ptr, ptr %i.s, align 8, !alias.scope !2081, !nonnull !5, !align !12
+  %2 = add i64 %.sroa.3.0.copyload, 1
+  %3 = lshr i64 %2, 1
+  %4 = lshr i64 %.sroa.3.0.copyload, 1
+  %5 = add i64 %.sroa.5.0.copyload, 1
+  %6 = lshr i64 %5, 1
+  %7 = lshr i64 %.sroa.5.0.copyload, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.ac, %.lr.ph.i
-  %.sroa.07.090.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.ac ] ; 4 uses
+  %.sroa.07.090.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.ac ] ; 8 uses
   %i.u = add nuw nsw i64 %.sroa.07.090.i, 1       ; 2 uses
-  %i.v = shl nuw i64 %.sroa.07.090.i, 1           ; 7 uses
+  %i.v = shl nuw i64 %.sroa.07.090.i, 1           ; 5 uses
   %i.w = load i8, ptr %i.j, align 1, !range !13, !noalias !2082, !noundef !5
   %i.x = trunc nuw i8 %i.w to i1
   br i1 %i.x, label %bb.c, label %bb.d
@@ -221,8 +227,8 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.e, %bb.b
   %.sroa.01.0.i = phi i64 [ %i.ag, %bb.e ], [ %.sroa.07.090.i, %bb.b ] ; 6 uses
-  %2 = icmp ult i64 %i.v, %.sroa.3.0.copyload
-  br i1 %2, label %bb.g, label %bb.h
+  %exitcond.not.i = icmp eq i64 %.sroa.07.090.i, %3
+  br i1 %exitcond.not.i, label %bb.h, label %bb.g
 
 bb.e:                                             ; preds = %bb.c
   %i.aa = udiv i64 %.sroa.0.0.copyload, %i.y
@@ -292,9 +298,9 @@ bb.k:                                             ; preds = %bb.i
 
 _RNvXss_NtCsdsILkMb8ZHY_4half6bfloatNtB5_4bf16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Mul3mul.exit.i: ; preds = %bb.k, %bb.j
   %.sroa.03.0.i.i = phi i16 [ %i.bi, %bb.k ], [ %spec.select.i.i, %bb.j ]
-  %i.bj = or disjoint i64 %i.v, 1                 ; 6 uses
-  %3 = icmp ult i64 %i.bj, %.sroa.3.0.copyload
-  br i1 %3, label %bb.m, label %bb.n
+  %i.bj = or disjoint i64 %i.v, 1                 ; 4 uses
+  %exitcond109.not.i = icmp eq i64 %.sroa.07.090.i, %4
+  br i1 %exitcond109.not.i, label %bb.n, label %bb.m
 
 bb.l:                                             ; preds = %bb.g
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.n, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @35) #25, !noalias !2082
@@ -392,8 +398,8 @@ bb.s:                                             ; preds = %_RNvXss_NtCsdsILkMb
 
 _RNvXsm_NtCsdsILkMb8ZHY_4half6bfloatNtB5_4bf16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Sub3sub.exit.i: ; preds = %bb.s, %bb.r
   %.sroa.03.0.i37.i = phi i16 [ %i.dj, %bb.s ], [ %spec.select.i36.i, %bb.r ]
-  %4 = icmp ult i64 %i.v, %.sroa.5.0.copyload
-  br i1 %4, label %bb.v, label %bb.u
+  %exitcond110.not.i = icmp eq i64 %.sroa.07.090.i, %6
+  br i1 %exitcond110.not.i, label %bb.u, label %bb.v
 
 bb.t:                                             ; preds = %bb.m
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.r, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37) #25, !noalias !2082
@@ -528,8 +534,8 @@ bb.ab:                                            ; preds = %_RNvXss_NtCsdsILkMb
 
 _RNvXsg_NtCsdsILkMb8ZHY_4half6bfloatNtB5_4bf16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Add3add.exit.i: ; preds = %bb.ab, %bb.aa
   %.sroa.03.0.i66.i = phi i16 [ %i.gg, %bb.ab ], [ %spec.select.i65.i, %bb.aa ]
-  %5 = icmp ult i64 %i.bj, %.sroa.5.0.copyload
-  br i1 %5, label %bb.ac, label %bb.ad
+  %exitcond112.not.i = icmp eq i64 %.sroa.07.090.i, %7
+  br i1 %exitcond112.not.i, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_RNvXsg_NtCsdsILkMb8ZHY_4half6bfloatNtB5_4bf16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Add3add.exit.i
   %i.gh = getelementptr inbounds nuw [2 x i8], ptr %.sroa.4.0.copyload, i64 %i.bj
@@ -582,12 +588,18 @@ bb.a:
   %i.r = load i64, ptr %i.q, align 8, !alias.scope !2086 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.t = load ptr, ptr %i.s, align 8, !alias.scope !2086, !nonnull !5, !align !12
+  %2 = add i64 %.sroa.3.0.copyload, 1
+  %3 = lshr i64 %2, 1
+  %4 = lshr i64 %.sroa.3.0.copyload, 1
+  %5 = add i64 %.sroa.5.0.copyload, 1
+  %6 = lshr i64 %5, 1
+  %7 = lshr i64 %.sroa.5.0.copyload, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.q, %.lr.ph.i
-  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 4 uses
+  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 8 uses
   %i.u = add nuw nsw i64 %.sroa.07.042.i, 1       ; 2 uses
-  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 7 uses
+  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 5 uses
   %i.w = load i8, ptr %i.j, align 1, !range !13, !noalias !2087, !noundef !5
   %i.x = trunc nuw i8 %i.w to i1
   br i1 %i.x, label %bb.c, label %bb.d
@@ -599,8 +611,8 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.e, %bb.b
   %.sroa.01.0.i = phi i64 [ %i.ag, %bb.e ], [ %.sroa.07.042.i, %bb.b ] ; 6 uses
-  %2 = icmp ult i64 %i.v, %.sroa.3.0.copyload
-  br i1 %2, label %bb.g, label %bb.h
+  %exitcond.not.i = icmp eq i64 %.sroa.07.042.i, %3
+  br i1 %exitcond.not.i, label %bb.h, label %bb.g
 
 bb.e:                                             ; preds = %bb.c
   %i.aa = udiv i64 %.sroa.0.0.copyload, %i.y
@@ -630,9 +642,9 @@ bb.i:                                             ; preds = %bb.g
   %i.ak = getelementptr inbounds nuw [2 x i8], ptr %i.p, i64 %.sroa.01.0.i ; 2 uses
   %i.al = load i16, ptr %i.ak, align 2, !noalias !2087, !noundef !5
   %i.am = tail call fastcc noundef i16 @_RNvXss_NtCsdsILkMb8ZHY_4half8binary16NtB5_3f16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Mul3mul(i16 noundef %i.aj, i16 noundef %i.al) #24, !noalias !2087
-  %i.an = or disjoint i64 %i.v, 1                 ; 6 uses
-  %3 = icmp ult i64 %i.an, %.sroa.3.0.copyload
-  br i1 %3, label %bb.k, label %bb.l
+  %i.an = or disjoint i64 %i.v, 1                 ; 4 uses
+  %exitcond61.not.i = icmp eq i64 %.sroa.07.042.i, %4
+  br i1 %exitcond61.not.i, label %bb.l, label %bb.k
 
 bb.j:                                             ; preds = %bb.g
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.n, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @35) #25, !noalias !2087
@@ -653,8 +665,8 @@ bb.m:                                             ; preds = %bb.k
   %i.as = load i16, ptr %i.ar, align 2, !noalias !2087, !noundef !5
   %i.at = tail call fastcc noundef i16 @_RNvXss_NtCsdsILkMb8ZHY_4half8binary16NtB5_3f16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Mul3mul(i16 noundef %i.aq, i16 noundef %i.as) #24, !noalias !2087
   %i.au = tail call fastcc noundef i16 @_RNvXsm_NtCsdsILkMb8ZHY_4half8binary16NtB5_3f16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Sub3sub(i16 noundef %i.am, i16 noundef %i.at) #24, !noalias !2087
-  %4 = icmp ult i64 %i.v, %.sroa.5.0.copyload
-  br i1 %4, label %bb.p, label %bb.o
+  %exitcond62.not.i = icmp eq i64 %.sroa.07.042.i, %6
+  br i1 %exitcond62.not.i, label %bb.o, label %bb.p
 
 bb.n:                                             ; preds = %bb.k
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.r, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37) #25, !noalias !2087
@@ -674,8 +686,8 @@ bb.p:                                             ; preds = %bb.m
   %i.ba = load i16, ptr %i.ak, align 2, !noalias !2087, !noundef !5
   %i.bb = tail call fastcc noundef i16 @_RNvXss_NtCsdsILkMb8ZHY_4half8binary16NtB5_3f16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Mul3mul(i16 noundef %i.az, i16 noundef %i.ba) #24, !noalias !2087
   %i.bc = tail call fastcc noundef i16 @_RNvXsg_NtCsdsILkMb8ZHY_4half8binary16NtB5_3f16NtNtNtCsf3Ta7LF998c_4core3ops5arith3Add3add(i16 noundef %i.ay, i16 noundef %i.bb) #24, !noalias !2087
-  %5 = icmp ult i64 %i.an, %.sroa.5.0.copyload
-  br i1 %5, label %bb.q, label %bb.r
+  %exitcond64.not.i = icmp eq i64 %.sroa.07.042.i, %7
+  br i1 %exitcond64.not.i, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.bd = getelementptr inbounds nuw [2 x i8], ptr %.sroa.4.0.copyload, i64 %i.an
@@ -728,12 +740,18 @@ bb.a:
   %i.r = load i64, ptr %i.q, align 8, !alias.scope !2091 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.t = load ptr, ptr %i.s, align 8, !alias.scope !2091, !nonnull !5, !align !11
+  %2 = add i64 %.sroa.3.0.copyload, 1
+  %3 = lshr i64 %2, 1
+  %4 = lshr i64 %.sroa.3.0.copyload, 1
+  %5 = add i64 %.sroa.5.0.copyload, 1
+  %6 = lshr i64 %5, 1
+  %7 = lshr i64 %.sroa.5.0.copyload, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.q, %.lr.ph.i
-  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 4 uses
+  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 8 uses
   %i.u = add nuw nsw i64 %.sroa.07.042.i, 1       ; 2 uses
-  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 7 uses
+  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 5 uses
   %i.w = load i8, ptr %i.j, align 1, !range !13, !noalias !2092, !noundef !5
   %i.x = trunc nuw i8 %i.w to i1
   br i1 %i.x, label %bb.c, label %bb.d
@@ -745,8 +763,8 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.e, %bb.b
   %.sroa.01.0.i = phi i64 [ %i.ag, %bb.e ], [ %.sroa.07.042.i, %bb.b ] ; 6 uses
-  %2 = icmp ult i64 %i.v, %.sroa.3.0.copyload
-  br i1 %2, label %bb.g, label %bb.h
+  %exitcond.not.i = icmp eq i64 %.sroa.07.042.i, %3
+  br i1 %exitcond.not.i, label %bb.h, label %bb.g
 
 bb.e:                                             ; preds = %bb.c
   %i.aa = udiv i64 %.sroa.0.0.copyload, %i.y
@@ -776,9 +794,9 @@ bb.i:                                             ; preds = %bb.g
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %.sroa.01.0.i ; 2 uses
   %i.al = load double, ptr %i.ak, align 8, !noalias !2092, !noundef !5
   %i.am = fmul double %i.aj, %i.al
-  %i.an = or disjoint i64 %i.v, 1                 ; 6 uses
-  %3 = icmp ult i64 %i.an, %.sroa.3.0.copyload
-  br i1 %3, label %bb.k, label %bb.l
+  %i.an = or disjoint i64 %i.v, 1                 ; 4 uses
+  %exitcond61.not.i = icmp eq i64 %.sroa.07.042.i, %4
+  br i1 %exitcond61.not.i, label %bb.l, label %bb.k
 
 bb.j:                                             ; preds = %bb.g
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.n, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @35) #25, !noalias !2092
@@ -794,8 +812,8 @@ bb.l:                                             ; preds = %bb.i
   unreachable
 
 bb.m:                                             ; preds = %bb.k
-  %4 = icmp ult i64 %i.v, %.sroa.5.0.copyload
-  br i1 %4, label %bb.p, label %bb.o
+  %exitcond62.not.i = icmp eq i64 %.sroa.07.042.i, %6
+  br i1 %exitcond62.not.i, label %bb.o, label %bb.p
 
 bb.n:                                             ; preds = %bb.k
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.r, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37) #25, !noalias !2092
@@ -813,8 +831,8 @@ bb.p:                                             ; preds = %bb.m
   %i.au = fsub double %i.am, %i.at
   %i.av = getelementptr inbounds nuw [8 x i8], ptr %.sroa.4.0.copyload, i64 %i.v
   store double %i.au, ptr %i.av, align 8, !noalias !2092
-  %5 = icmp ult i64 %i.an, %.sroa.5.0.copyload
-  br i1 %5, label %bb.q, label %bb.r
+  %exitcond64.not.i = icmp eq i64 %.sroa.07.042.i, %7
+  br i1 %exitcond64.not.i, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.aw = load double, ptr %i.ar, align 8, !noalias !2092, !noundef !5
@@ -874,12 +892,18 @@ bb.a:
   %i.r = load i64, ptr %i.q, align 8, !alias.scope !2096 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.t = load ptr, ptr %i.s, align 8, !alias.scope !2096, !nonnull !5, !align !14
+  %2 = add i64 %.sroa.3.0.copyload, 1
+  %3 = lshr i64 %2, 1
+  %4 = lshr i64 %.sroa.3.0.copyload, 1
+  %5 = add i64 %.sroa.5.0.copyload, 1
+  %6 = lshr i64 %5, 1
+  %7 = lshr i64 %.sroa.5.0.copyload, 1
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.q, %.lr.ph.i
-  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 4 uses
+  %.sroa.07.042.i = phi i64 [ 0, %.lr.ph.i ], [ %i.u, %bb.q ] ; 8 uses
   %i.u = add nuw nsw i64 %.sroa.07.042.i, 1       ; 2 uses
-  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 7 uses
+  %i.v = shl nuw i64 %.sroa.07.042.i, 1           ; 5 uses
   %i.w = load i8, ptr %i.j, align 1, !range !13, !noalias !2097, !noundef !5
   %i.x = trunc nuw i8 %i.w to i1
   br i1 %i.x, label %bb.c, label %bb.d
@@ -891,8 +915,8 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.e, %bb.b
   %.sroa.01.0.i = phi i64 [ %i.ag, %bb.e ], [ %.sroa.07.042.i, %bb.b ] ; 6 uses
-  %2 = icmp ult i64 %i.v, %.sroa.3.0.copyload
-  br i1 %2, label %bb.g, label %bb.h
+  %exitcond.not.i = icmp eq i64 %.sroa.07.042.i, %3
+  br i1 %exitcond.not.i, label %bb.h, label %bb.g
 
 bb.e:                                             ; preds = %bb.c
   %i.aa = udiv i64 %.sroa.0.0.copyload, %i.y
@@ -922,9 +946,9 @@ bb.i:                                             ; preds = %bb.g
   %i.ak = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %.sroa.01.0.i ; 2 uses
   %i.al = load float, ptr %i.ak, align 4, !noalias !2097, !noundef !5
   %i.am = fmul float %i.aj, %i.al
-  %i.an = or disjoint i64 %i.v, 1                 ; 6 uses
-  %3 = icmp ult i64 %i.an, %.sroa.3.0.copyload
-  br i1 %3, label %bb.k, label %bb.l
+  %i.an = or disjoint i64 %i.v, 1                 ; 4 uses
+  %exitcond61.not.i = icmp eq i64 %.sroa.07.042.i, %4
+  br i1 %exitcond61.not.i, label %bb.l, label %bb.k
 
 bb.j:                                             ; preds = %bb.g
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.n, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @35) #25, !noalias !2097
@@ -940,8 +964,8 @@ bb.l:                                             ; preds = %bb.i
   unreachable
 
 bb.m:                                             ; preds = %bb.k
-  %4 = icmp ult i64 %i.v, %.sroa.5.0.copyload
-  br i1 %4, label %bb.p, label %bb.o
+  %exitcond62.not.i = icmp eq i64 %.sroa.07.042.i, %6
+  br i1 %exitcond62.not.i, label %bb.o, label %bb.p
 
 bb.n:                                             ; preds = %bb.k
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.0.i, i64 noundef %i.r, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @37) #25, !noalias !2097
@@ -959,8 +983,8 @@ bb.p:                                             ; preds = %bb.m
   %i.au = fsub float %i.am, %i.at
   %i.av = getelementptr inbounds nuw [4 x i8], ptr %.sroa.4.0.copyload, i64 %i.v
   store float %i.au, ptr %i.av, align 4, !noalias !2097
-  %5 = icmp ult i64 %i.an, %.sroa.5.0.copyload
-  br i1 %5, label %bb.q, label %bb.r
+  %exitcond64.not.i = icmp eq i64 %.sroa.07.042.i, %7
+  br i1 %exitcond64.not.i, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.aw = load float, ptr %i.ar, align 4, !noalias !2097, !noundef !5

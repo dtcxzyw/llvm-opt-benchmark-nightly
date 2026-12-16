@@ -205,23 +205,25 @@ bb.de:                                            ; preds = %bb.dd
   %i.pq = getelementptr inbounds nuw i8, ptr %i.g, i64 5456
   %i.pr = getelementptr inbounds nuw i8, ptr %i.g, i64 5464
   %i.ps = load ptr, ptr %i.pr, align 8, !tbaa !246 ; 2 uses
-  %i.pt = load i32, ptr %i.pq, align 8, !tbaa !247
+  %i.pt = load i32, ptr %i.pq, align 8, !tbaa !247 ; 2 uses
   %i.pu = sext i32 %i.pt to i64
-  %22 = getelementptr inbounds [2 x i8], ptr %i.ps, i64 %i.pu
-  br label %bb.df
+  %.idx = shl nsw i64 %i.pu, 1
+  %22 = getelementptr inbounds i8, ptr %i.ps, i64 %.idx
+  %23 = icmp sgt i32 %i.pt, 0
+  br i1 %23, label %bb.dg, label %_ZNK8ImVectorItE8containsERKt.exit
 
-bb.df:                                            ; preds = %bb.dg, %bb.de
-  %.0.i1125 = phi ptr [ %i.ps, %bb.de ], [ %23, %bb.dg ] ; 3 uses
-  %i.pv = icmp ult ptr %.0.i1125, %22
-  br i1 %i.pv, label %bb.dg, label %_ZNK8ImVectorItE8containsERKt.exit
+bb.df:                                            ; preds = %bb.dg
+  %24 = getelementptr inbounds nuw i8, ptr %.0.i11251694, i64 2 ; 2 uses
+  %i.pv = icmp ult ptr %24, %22
+  br i1 %i.pv, label %bb.dg, label %_ZNK8ImVectorItE8containsERKt.exit, !llvm.loop !441
 
-bb.dg:                                            ; preds = %bb.df
-  %23 = getelementptr inbounds nuw i8, ptr %.0.i1125, i64 2
-  %i.pw = load i16, ptr %.0.i1125, align 2, !tbaa !220
+bb.dg:                                            ; preds = %bb.de, %bb.df
+  %.0.i11251694 = phi ptr [ %24, %bb.df ], [ %i.ps, %bb.de ] ; 2 uses
+  %i.pw = load i16, ptr %.0.i11251694, align 2, !tbaa !220
   %i.px = icmp eq i16 %i.pw, 9
   br i1 %i.px, label %_ZN5ImGui15IsKeyPressedMapEib.exit.thread, label %bb.df, !llvm.loop !441
 
-_ZNK8ImVectorItE8containsERKt.exit:               ; preds = %bb.df
+_ZNK8ImVectorItE8containsERKt.exit:               ; preds = %bb.df, %bb.de
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #34
   store i32 9, ptr %i.c, align 4, !tbaa !188
   %i.py = call fastcc noundef zeroext i1 @_ZL24InputTextFilterCharacterPjiPFiP26ImGuiInputTextCallbackDataEPv16ImGuiInputSource(ptr noundef %i.c, i32 noundef %5, ptr noundef %6, ptr noundef %7, i32 noundef 2)
@@ -624,7 +626,7 @@ bb.ki:                                            ; preds = %bb.kh
   %i.atc = call noundef i32 @llvm.smin.i32(i32 %i.asz, i32 %i.atb) ; 2 uses
   %i.atd = call noundef i32 @llvm.smax.i32(i32 %i.asz, i32 %i.atb) ; 2 uses
   %i.ate = sext i32 %i.atd to i64
-  %i.atf = getelementptr inbounds [2 x i8], ptr %i.anr, i64 %i.ate ; 3 uses
+  %i.atf = getelementptr inbounds [2 x i8], ptr %i.anr, i64 %i.ate ; 4 uses
   %i.atg = select i1 %i.iw, float 1.000000e+00, float 6.000000e-01
   %i.ath = call noundef i32 @_ZN5ImGui11GetColorU32Eif(i32 noundef 47, float noundef %i.atg)
   %i.ati = select i1 %i.o, float 0.000000e+00, float -1.000000e+00
@@ -651,11 +653,11 @@ bb.ki:                                            ; preds = %bb.kh
   br label %bb.kj
 
 bb.kj:                                            ; preds = %.lr.ph1441, %.loopexit
-  %.pre14771481 = phi float [ %.pre1475, %.lr.ph1441 ], [ %.pre14771482, %.loopexit ] ; 3 uses
-  %.pre14761478 = phi float [ %.val1079, %.lr.ph1441 ], [ %.pre14761479, %.loopexit ] ; 3 uses
-  %i.atv = phi float [ %.pre1475, %.lr.ph1441 ], [ %24, %.loopexit ] ; 4 uses
-  %i.atw = phi float [ %.val1079, %.lr.ph1441 ], [ %25, %.loopexit ] ; 2 uses
-  %.012971440 = phi ptr [ %i.atm, %.lr.ph1441 ], [ %.21299, %.loopexit ] ; 2 uses
+  %.pre14771481 = phi float [ %.pre1475, %.lr.ph1441 ], [ %.pre14771482, %.loopexit ] ; 4 uses
+  %.pre14761478 = phi float [ %.val1079, %.lr.ph1441 ], [ %.pre14761479, %.loopexit ] ; 4 uses
+  %i.atv = phi float [ %.pre1475, %.lr.ph1441 ], [ %26, %.loopexit ] ; 5 uses
+  %i.atw = phi float [ %.val1079, %.lr.ph1441 ], [ %27, %.loopexit ] ; 3 uses
+  %.012971440 = phi ptr [ %i.atm, %.lr.ph1441 ], [ %.21299, %.loopexit ] ; 4 uses
   %.sroa.01254.01439 = phi <2 x float> [ %.sroa.0.4.vec.insert.i1196, %.lr.ph1441 ], [ %.sroa.01254.4.vec.insert, %.loopexit ] ; 3 uses
   %i.atx = shufflevector <2 x float> %.sroa.01254.01439, <2 x float> poison, <4 x i32> <i32 1, i32 0, i32 1, i32 0>
   %i.aty = load float, ptr %i.amz, align 4, !tbaa !187 ; 2 uses
@@ -667,18 +669,22 @@ bb.kj:                                            ; preds = %.lr.ph1441, %.loope
 bb.kk:                                            ; preds = %bb.kj
   %i.auc = load float, ptr %i.amx, align 4, !tbaa !283 ; 2 uses
   %i.aud = fcmp olt float %i.aua, %i.auc
-  br i1 %i.aud, label %.preheader, label %.lr.ph.i1208
+  br i1 %i.aud, label %.preheader.preheader, label %.lr.ph.i1208
 
-.preheader:                                       ; preds = %bb.kk, %bb.kl
-  %.11298 = phi ptr [ %i.auf, %bb.kl ], [ %.012971440, %bb.kk ] ; 4 uses
-  %i.aue = icmp ult ptr %.11298, %i.atf
-  br i1 %i.aue, label %bb.kl, label %.loopexit
+.preheader.preheader:                             ; preds = %bb.kk
+  %25 = icmp ult ptr %.012971440, %i.atf
+  br i1 %25, label %bb.kl, label %.loopexit
 
-bb.kl:                                            ; preds = %.preheader
-  %i.auf = getelementptr inbounds nuw i8, ptr %.11298, i64 2 ; 2 uses
-  %i.aug = load i16, ptr %.11298, align 2, !tbaa !220
+.preheader:                                       ; preds = %bb.kl
+  %i.aue = icmp ult ptr %i.auf, %i.atf
+  br i1 %i.aue, label %bb.kl, label %.loopexit, !llvm.loop !449
+
+bb.kl:                                            ; preds = %.preheader.preheader, %.preheader
+  %.112981697 = phi ptr [ %i.auf, %.preheader ], [ %.012971440, %.preheader.preheader ] ; 2 uses
+  %i.auf = getelementptr inbounds nuw i8, ptr %.112981697, i64 2 ; 4 uses
+  %i.aug = load i16, ptr %.112981697, align 2, !tbaa !220
   %i.auh = icmp eq i16 %i.aug, 10
-  br i1 %i.auh, label %.loopexit, label %.preheader, !llvm.loop !449
+  br i1 %i.auh, label %..loopexit.loopexit_crit_edge, label %.preheader, !llvm.loop !449
 
 .lr.ph.i1208:                                     ; preds = %bb.kk
   %i.aui = load ptr, ptr @GImGui, align 8, !tbaa !22 ; 2 uses
@@ -800,15 +806,18 @@ _ZNK6ImRect8OverlapsERKS_.exit.thread:            ; preds = %bb.kp, %bb.kq
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #34
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader, %bb.kl, %_ZNK6ImRect8OverlapsERKS_.exit.thread
-  %.pre14771482 = phi float [ %.pre1477, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.pre14771481, %bb.kl ], [ %.pre14771481, %.preheader ]
-  %.pre14761479 = phi float [ %.pre1476, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.pre14761478, %bb.kl ], [ %.pre14761478, %.preheader ]
-  %24 = phi float [ %.pre1477, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %i.atv, %bb.kl ], [ %i.atv, %.preheader ] ; 2 uses
-  %25 = phi float [ %.pre1476, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %i.atw, %bb.kl ], [ %i.atw, %.preheader ] ; 2 uses
-  %.21299 = phi ptr [ %i.aus, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.11298, %.preheader ], [ %i.auf, %bb.kl ] ; 2 uses
-  %i.awv = fsub float %25, %i.asx
+..loopexit.loopexit_crit_edge:                    ; preds = %bb.kl
+  br label %.loopexit, !llvm.loop !449
+
+.loopexit:                                        ; preds = %.preheader, %.preheader.preheader, %..loopexit.loopexit_crit_edge, %_ZNK6ImRect8OverlapsERKS_.exit.thread
+  %.pre14771482 = phi float [ %.pre1477, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.pre14771481, %.preheader.preheader ], [ %.pre14771481, %..loopexit.loopexit_crit_edge ], [ %.pre14771481, %.preheader ]
+  %.pre14761479 = phi float [ %.pre1476, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.pre14761478, %.preheader.preheader ], [ %.pre14761478, %..loopexit.loopexit_crit_edge ], [ %.pre14761478, %.preheader ]
+  %26 = phi float [ %.pre1477, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %i.atv, %.preheader.preheader ], [ %i.atv, %..loopexit.loopexit_crit_edge ], [ %i.atv, %.preheader ] ; 2 uses
+  %27 = phi float [ %.pre1476, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %i.atw, %.preheader.preheader ], [ %i.atw, %..loopexit.loopexit_crit_edge ], [ %i.atw, %.preheader ] ; 2 uses
+  %.21299 = phi ptr [ %i.aus, %_ZNK6ImRect8OverlapsERKS_.exit.thread ], [ %.012971440, %.preheader.preheader ], [ %i.auf, %..loopexit.loopexit_crit_edge ], [ %i.auf, %.preheader ] ; 2 uses
+  %i.awv = fsub float %27, %i.asx
   %.sroa.01254.0.vec.insert = insertelement <2 x float> poison, float %i.awv, i64 0
-  %i.aww = fadd float %i.aua, %24
+  %i.aww = fadd float %i.aua, %26
   %.sroa.01254.4.vec.insert = insertelement <2 x float> %.sroa.01254.0.vec.insert, float %i.aww, i64 1
   %i.awx = icmp ult ptr %.21299, %i.atf
   br i1 %i.awx, label %bb.kj, label %.loopexit1425, !llvm.loop !450
@@ -1211,19 +1220,21 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 12400 ; 5 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 12408 ; 4 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !317  ; 3 uses
-  %i.p = load i32, ptr %i.m, align 8, !tbaa !318  ; 6 uses
+  %i.p = load i32, ptr %i.m, align 8, !tbaa !318  ; 7 uses
   %i.q = sext i32 %i.p to i64                     ; 2 uses
-  %11 = getelementptr inbounds [4 x i8], ptr %i.o, i64 %i.q
-  br label %bb.c
+  %.idx = shl nsw i64 %i.q, 2
+  %11 = getelementptr inbounds i8, ptr %i.o, i64 %.idx
+  %12 = icmp sgt i32 %i.p, 0
+  br i1 %12, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit
 
-bb.c:                                             ; preds = %bb.d, %bb.b
-  %.0.i = phi ptr [ %i.o, %bb.b ], [ %12, %bb.d ] ; 3 uses
-  %i.r = icmp ult ptr %.0.i, %11
-  br i1 %i.r, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit
+bb.c:                                             ; preds = %bb.d
+  %13 = getelementptr inbounds nuw i8, ptr %.0.i281, i64 4 ; 2 uses
+  %i.r = icmp ult ptr %13, %11
+  br i1 %i.r, label %bb.d, label %_ZNK8ImVectorIjE8containsERKj.exit, !llvm.loop !565
 
-bb.d:                                             ; preds = %bb.c
-  %12 = getelementptr inbounds nuw i8, ptr %.0.i, i64 4
-  %i.s = load i32, ptr %.0.i, align 4, !tbaa !188
+bb.d:                                             ; preds = %bb.b, %bb.c
+  %.0.i281 = phi ptr [ %13, %bb.c ], [ %i.o, %bb.b ] ; 2 uses
+  %i.s = load i32, ptr %.0.i281, align 4, !tbaa !188
   %i.t = icmp eq i32 %i.s, %i.h
   br i1 %i.t, label %bb.e, label %bb.c, !llvm.loop !565
 
@@ -1239,7 +1250,7 @@ bb.g:                                             ; preds = %bb.e
   store i32 0, ptr %i.v, align 8, !tbaa !205
   br label %bb.bi
 
-_ZNK8ImVectorIjE8containsERKj.exit:               ; preds = %bb.c
+_ZNK8ImVectorIjE8containsERKj.exit:               ; preds = %bb.c, %bb.b
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 12404 ; 2 uses
   %i.x = load i32, ptr %i.w, align 4, !tbaa !566
   %i.y = icmp eq i32 %i.p, %i.x

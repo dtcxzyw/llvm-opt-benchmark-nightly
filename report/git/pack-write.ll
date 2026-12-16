@@ -171,7 +171,7 @@ bb.b:                                             ; preds = %bb.a
 
 sane_qsort.exit:                                  ; preds = %._crit_edge.thread, %._crit_edge, %bb.a
   %.0111 = phi ptr [ null, %bb.a ], [ %2, %._crit_edge ], [ %2, %._crit_edge.thread ] ; 7 uses
-  %.0110 = phi ptr [ null, %bb.a ], [ %i.g, %._crit_edge ], [ %i.g, %._crit_edge.thread ]
+  %.0110 = phi ptr [ null, %bb.a ], [ %i.g, %._crit_edge ], [ %i.g, %._crit_edge.thread ] ; 2 uses
   %.2109 = phi i64 [ 0, %bb.a ], [ %spec.select.lcssa, %._crit_edge ], [ %.0107.lcssa221, %._crit_edge.thread ] ; 3 uses
   %i.ag = load i32, ptr %4, align 8, !tbaa !24
   %i.ah = and i32 %i.ag, 1
@@ -294,8 +294,9 @@ bb.q:                                             ; preds = %.thread, %.loopexit
 
 .preheader167:                                    ; preds = %bb.q, %bb.v
   %.1104172 = phi i32 [ 0, %bb.q ], [ %i.cp, %bb.v ] ; 2 uses
-  %.1112171 = phi ptr [ %.0111, %bb.q ], [ %.099, %bb.v ]
-  br label %bb.t
+  %.1112171 = phi ptr [ %.0111, %bb.q ], [ %.099.lcssa, %bb.v ] ; 3 uses
+  %8 = icmp ult ptr %.1112171, %.0110
+  br i1 %8, label %bb.u, label %bb.v
 
 .preheader166:                                    ; preds = %bb.v
   %i.bv = icmp sgt i32 %3, 0
@@ -326,21 +327,22 @@ bb.s:                                             ; preds = %.lr.ph175, %bb.r
   %exitcond192.peel.not = icmp eq i32 %3, 1
   br i1 %exitcond192.peel.not, label %._crit_edge176.thread222, label %.peel.next
 
-bb.t:                                             ; preds = %.preheader167, %bb.u
-  %.099 = phi ptr [ %8, %bb.u ], [ %.1112171, %.preheader167 ] ; 5 uses
-  %i.cg = icmp ult ptr %.099, %.0110
+bb.t:                                             ; preds = %bb.u
+  %9 = getelementptr inbounds nuw i8, ptr %.099230, i64 8 ; 3 uses
+  %i.cg = icmp ult ptr %9, %.0110
   br i1 %i.cg, label %bb.u, label %bb.v
 
-bb.u:                                             ; preds = %bb.t
-  %i.ch = load ptr, ptr %.099, align 8, !tbaa !19
+bb.u:                                             ; preds = %.preheader167, %bb.t
+  %.099230 = phi ptr [ %9, %bb.t ], [ %.1112171, %.preheader167 ] ; 3 uses
+  %i.ch = load ptr, ptr %.099230, align 8, !tbaa !19
   %i.ci = load i8, ptr %i.ch, align 8, !tbaa !55
   %i.cj = zext i8 %i.ci to i32
   %.not133 = icmp eq i32 %.1104172, %i.cj
-  %8 = getelementptr inbounds nuw i8, ptr %.099, i64 8
   br i1 %.not133, label %bb.t, label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t
-  %i.ck = ptrtoint ptr %.099 to i64
+bb.v:                                             ; preds = %bb.t, %bb.u, %.preheader167
+  %.099.lcssa = phi ptr [ %.1112171, %.preheader167 ], [ %9, %bb.t ], [ %.099230, %bb.u ] ; 2 uses
+  %i.ck = ptrtoint ptr %.099.lcssa to i64
   %i.cl = sub i64 %i.ck, %i.bu
   %i.cm = lshr exact i64 %i.cl, 3
   %i.cn = trunc i64 %i.cm to i32

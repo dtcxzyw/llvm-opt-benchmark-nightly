@@ -202,7 +202,7 @@ bb.a:
   br label %_ZNSt3__124__sort3_maybe_branchlessB8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEEPN7Imf_3_412_GLOBAL__N_17tileposETnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSB_SB_SB_SA_.exit.outer
 
 _ZNSt3__124__sort3_maybe_branchlessB8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEEPN7Imf_3_412_GLOBAL__N_17tileposETnNS_9enable_ifIXntsr21__use_branchless_sortIT0_T1_EE5valueEiE4typeELi0EEEvSB_SB_SB_SA_.exit.outer: ; preds = %bb.cw, %bb.a
-  %.020.ph = phi ptr [ %i.ew, %bb.cw ], [ %1, %bb.a ] ; 21 uses
+  %.020.ph = phi ptr [ %i.ew, %bb.cw ], [ %1, %bb.a ] ; 22 uses
   %.017.ph = phi ptr [ %.017, %bb.cw ], [ %0, %bb.a ]
   %.048.ph = phi i8 [ %.048.ph275, %bb.cw ], [ %i.a, %bb.a ]
   %.046.ph = phi i64 [ %i.cp, %bb.cw ], [ %2, %bb.a ]
@@ -605,7 +605,12 @@ bb.cj:                                            ; preds = %bb.ci
   %.sroa.10.i.sroa.0.0.copyload = load <4 x i32>, ptr %.sroa.10.0..val23.sroa_idx.i, align 8, !tbaa !89
   %.val19.i = load i64, ptr %i.f, align 8, !tbaa !137
   %i.dt = icmp ult i64 %.sroa.0.0.copyload.i, %.val19.i
-  br i1 %i.dt, label %.preheader20.i, label %.preheader21.i
+  br i1 %i.dt, label %.preheader20.i, label %.preheader21.i.preheader
+
+.preheader21.i.preheader:                         ; preds = %bb.cj
+  %43 = getelementptr inbounds nuw i8, ptr %.017, i64 24 ; 3 uses
+  %44 = icmp ult ptr %43, %.020.ph
+  br i1 %44, label %bb.ck, label %.critedge.i118
 
 .preheader20.i:                                   ; preds = %bb.cj, %.preheader20.i
   %.015.i = phi ptr [ %i.du, %.preheader20.i ], [ %.017, %bb.cj ]
@@ -614,19 +619,22 @@ bb.cj:                                            ; preds = %bb.ci
   %i.dv = icmp ult i64 %.sroa.0.0.copyload.i, %.val17.i124
   br i1 %i.dv, label %.critedge.i118, label %.preheader20.i, !llvm.loop !288
 
-.preheader21.i:                                   ; preds = %bb.cj, %bb.ck
-  %.116.i = phi ptr [ %i.dw, %bb.ck ], [ %.017, %bb.cj ]
-  %i.dw = getelementptr inbounds nuw i8, ptr %.116.i, i64 24 ; 5 uses
+.preheader21.i:                                   ; preds = %bb.ck
+  %i.dw = getelementptr inbounds nuw i8, ptr %45, i64 24 ; 3 uses
   %i.dx = icmp ult ptr %i.dw, %.020.ph
-  br i1 %i.dx, label %bb.ck, label %.critedge.i118
+  br i1 %i.dx, label %bb.ck, label %.critedge.i118, !llvm.loop !289
 
-bb.ck:                                            ; preds = %.preheader21.i
-  %.val15.i = load i64, ptr %i.dw, align 8, !tbaa !137
+bb.ck:                                            ; preds = %.preheader21.i.preheader, %.preheader21.i
+  %45 = phi ptr [ %i.dw, %.preheader21.i ], [ %43, %.preheader21.i.preheader ] ; 3 uses
+  %.val15.i = load i64, ptr %45, align 8, !tbaa !137
   %i.dy = icmp ult i64 %.sroa.0.0.copyload.i, %.val15.i
-  br i1 %i.dy, label %.critedge.i118, label %.preheader21.i, !llvm.loop !289
+  br i1 %i.dy, label %..critedge.i118.loopexit214_crit_edge, label %.preheader21.i, !llvm.loop !289
 
-.critedge.i118:                                   ; preds = %bb.ck, %.preheader21.i, %.preheader20.i
-  %.217.i = phi ptr [ %i.du, %.preheader20.i ], [ %i.dw, %.preheader21.i ], [ %i.dw, %bb.ck ] ; 4 uses
+..critedge.i118.loopexit214_crit_edge:            ; preds = %bb.ck
+  br label %.critedge.i118, !llvm.loop !289
+
+.critedge.i118:                                   ; preds = %.preheader21.i, %.preheader20.i, %.preheader21.i.preheader, %..critedge.i118.loopexit214_crit_edge
+  %.217.i = phi ptr [ %i.du, %.preheader20.i ], [ %43, %.preheader21.i.preheader ], [ %45, %..critedge.i118.loopexit214_crit_edge ], [ %i.dw, %.preheader21.i ] ; 4 uses
   %i.dz = icmp ult ptr %.217.i, %.020.ph
   br i1 %i.dz, label %.preheader19.i, label %.loopexit.i
 

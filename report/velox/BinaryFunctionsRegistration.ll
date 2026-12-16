@@ -205,8 +205,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = add i32 %0, 63                           ; 2 uses
   %i.b = srem i32 %i.a, 64
-  %i.c = sub nsw i32 %i.a, %i.b                   ; 5 uses
-  %i.d = and i32 %1, -64                          ; 3 uses
+  %i.c = sub nsw i32 %i.a, %i.b                   ; 6 uses
+  %i.d = and i32 %1, -64                          ; 4 uses
   %i.e = icmp slt i32 %i.d, %i.c
   br i1 %i.e, label %bb.c, label %bb.e
 
@@ -283,16 +283,19 @@ _ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread: ; pred
   %i.bb = xor i8 %i.az, 1
   %i.bc = zext nneg i8 %i.bb to i64
   %i.bd = sub nsw i64 0, %i.bc                    ; 2 uses
-  br label %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit
+  %.063 = add nsw i32 %i.d, -64                   ; 2 uses
+  %.not3664 = icmp slt i32 %.063, %i.c
+  br i1 %.not3664, label %.critedge, label %bb.g
 
-_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit: ; preds = %bb.g, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread
-  %.0.in = phi i32 [ %i.d, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread ], [ %.0, %bb.g ] ; 2 uses
-  %.0 = add nsw i32 %.0.in, -64                   ; 3 uses
+_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit: ; preds = %bb.g
+  %.0 = add nsw i32 %.066, -64                    ; 2 uses
   %.not36 = icmp slt i32 %.0, %i.c
   br i1 %.not36, label %.critedge, label %bb.g
 
-bb.g:                                             ; preds = %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit
-  %i.be = ashr exact i32 %.0, 6
+bb.g:                                             ; preds = %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit
+  %.066 = phi i32 [ %.0, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit ], [ %.063, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread ] ; 3 uses
+  %.0.in65 = phi i32 [ %.066, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit ], [ %i.d, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread ]
+  %i.be = ashr exact i32 %.066, 6
   %i.bf = sext i32 %i.be to i64
   %i.bg = getelementptr inbounds [8 x i8], ptr %i.ba, i64 %i.bf
   %i.bh = load i64, ptr %i.bg, align 8, !tbaa !1105 ; 2 uses
@@ -304,10 +307,10 @@ bb.h:                                             ; preds = %bb.g
   %i.bj = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.bi, i1 true)
   %i.bk = trunc nuw nsw i64 %i.bj to i32
   %i.bl = xor i32 %i.bk, -1
-  %i.bm = add i32 %.0.in, %i.bl
+  %i.bm = add i32 %.0.in65, %i.bl
   br label %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit.sink.split
 
-.critedge:                                        ; preds = %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit
+.critedge:                                        ; preds = %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUliE_clEi.exit, %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit40.thread
   %.not37 = icmp eq i32 %0, %i.c
   br i1 %.not37, label %_ZZN8facebook5velox4bits11findLastBitEPKmiibENKUlimE_clEim.exit, label %bb.i
 

@@ -204,7 +204,7 @@ bb.bx:                                            ; preds = %.loopexit3354, %bb.
   %.21755 = phi i32 [ %.11754.ph, %bb.bw ], [ %.41757, %bb.ck ], [ %i.cxj, %bb.ma ], [ %i.cxj, %bb.fs ], [ 37, %bb.gd ], [ %i.cxj, %bb.eq ], [ %i.cxj, %bb.fd ], [ 34, %bb.fj ], [ %.01753, %bb.an ], [ 30, %bb.cp ], [ 57, %bb.ct ], [ 48, %bb.dv ], [ 49, %bb.eb ], [ %.21755.ph, %.loopexit3354 ] ; 4 uses
   %.81700 = phi ptr [ %i.ty, %bb.bw ], [ %i.xm, %bb.ck ], [ %i.cxg, %bb.ma ], [ %i.azh, %bb.fs ], [ %i.bcp, %bb.gd ], [ %i.aqx, %bb.eq ], [ %i.atm, %bb.fd ], [ %i.awj, %bb.fj ], [ %i.ls, %bb.an ], [ %i.acr, %bb.cp ], [ %i.aep, %bb.ct ], [ %i.ajh, %bb.dv ], [ %i.alj, %bb.eb ], [ %.81700.ph, %.loopexit3354 ]
   %.71632 = phi i64 [ %.61631, %bb.bw ], [ 15, %bb.ck ], [ %i.cwo, %bb.ma ], [ %i.ayq, %bb.fs ], [ %i.bby, %bb.gd ], [ %i.aqg, %bb.eq ], [ %i.asv, %bb.fd ], [ %i.avs, %bb.fj ], [ 15, %bb.an ], [ 15, %bb.cp ], [ %i.adx, %bb.ct ], [ %i.aiq, %bb.dv ], [ %i.aks, %bb.eb ], [ 15, %.loopexit3354 ] ; 5 uses
-  %.12 = phi ptr [ %.11, %bb.bw ], [ %.16, %bb.ck ], [ %.74, %bb.ma ], [ %i.azj, %bb.fs ], [ %i.bcr, %bb.gd ], [ %i.ara, %bb.eq ], [ %i.ato, %bb.fd ], [ %i.awm, %bb.fj ], [ %.61621, %bb.an ], [ %i.abq, %bb.cp ], [ %.74, %bb.ct ], [ %.74, %bb.dv ], [ %.74, %bb.eb ], [ %.12.ph, %.loopexit3354 ] ; 2 uses
+  %.12 = phi ptr [ %.11, %bb.bw ], [ %.16, %bb.ck ], [ %.74, %bb.ma ], [ %i.azj, %bb.fs ], [ %i.bcr, %bb.gd ], [ %i.ara, %bb.eq ], [ %i.ato, %bb.fd ], [ %i.awm, %bb.fj ], [ %.61621, %bb.an ], [ %i.abq, %bb.cp ], [ %.74, %bb.ct ], [ %.74, %bb.dv ], [ %.74, %bb.eb ], [ %.12.ph, %.loopexit3354 ] ; 3 uses
   %.41610 = phi ptr [ %.11607, %bb.bw ], [ %i.ws, %bb.ck ], [ %.81614.ph, %bb.ma ], [ %.81614.ph, %bb.fs ], [ %.81614.ph, %bb.gd ], [ %.81614.ph, %bb.eq ], [ %.81614.ph, %bb.fd ], [ %.81614.ph, %bb.fj ], [ %.01606, %bb.an ], [ %.81614.ph, %bb.cp ], [ %.81614.ph, %bb.ct ], [ %.81614.ph, %bb.dv ], [ %.81614.ph, %bb.eb ], [ %.81614.ph, %.loopexit3354 ] ; 5 uses
   %i.tz = trunc i64 %.71632 to i32
   %i.ua = ashr i32 %i.tz, 5                       ; 2 uses
@@ -239,26 +239,28 @@ bb.bz:                                            ; preds = %bb.by
   br label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz, %bb.by
-  %.01899 = phi ptr [ %i.uq, %bb.bz ], [ %i.ug, %bb.by ]
+  %.01899 = phi ptr [ %i.uq, %bb.bz ], [ %i.ug, %bb.by ] ; 2 uses
   %i.ur = load i8, ptr %i.p, align 4
   %.not1988 = icmp eq i8 %i.ur, 0
-  br i1 %.not1988, label %.preheader2613, label %.thread
+  %4 = icmp ult ptr %.12, %.01899
+  %or.cond3356 = select i1 %.not1988, i1 %4, i1 false
+  br i1 %or.cond3356, label %bb.cb, label %.thread
 
-.preheader2613:                                   ; preds = %bb.ca, %bb.cb
-  %.13 = phi ptr [ %4, %bb.cb ], [ %.12, %bb.ca ] ; 5 uses
-  %i.us = icmp ult ptr %.13, %.01899
-  br i1 %i.us, label %bb.cb, label %.thread
+.preheader2613:                                   ; preds = %bb.cb
+  %5 = getelementptr inbounds nuw i8, ptr %.133349, i64 8 ; 2 uses
+  %i.us = icmp ult ptr %5, %.01899
+  br i1 %i.us, label %bb.cb, label %.thread, !llvm.loop !208
 
-bb.cb:                                            ; preds = %.preheader2613
-  %4 = getelementptr inbounds nuw i8, ptr %.13, i64 8
-  %i.ut = load i64, ptr %.13, align 8, !tbaa !46  ; 2 uses
+bb.cb:                                            ; preds = %bb.ca, %.preheader2613
+  %.133349 = phi ptr [ %5, %.preheader2613 ], [ %.12, %bb.ca ] ; 4 uses
+  %i.ut = load i64, ptr %.133349, align 8, !tbaa !46 ; 2 uses
   %i.uu = and i64 %i.ut, 31
   %i.uv = icmp eq i64 %i.uu, 31
   br i1 %i.uv, label %bb.cc, label %.preheader2613, !llvm.loop !208
 
 bb.cc:                                            ; preds = %bb.cb
   %i.uw = load i64, ptr %i.q, align 8, !tbaa !46
-  store i64 %i.uw, ptr %.13, align 8, !tbaa !46
+  store i64 %i.uw, ptr %.133349, align 8, !tbaa !46
   store i64 23, ptr %i.q, align 8, !tbaa !46
   %i.ux = getelementptr inbounds nuw i8, ptr %.41767, i64 16
   %i.uy = load i64, ptr %i.ux, align 8, !tbaa !59
@@ -414,7 +416,7 @@ JS_IsIntOrShortFloat.exit.thread.preheader:       ; preds = %bb.cc, %JS_StackChe
   %.531816.ph = phi ptr [ %i.sg, %JS_StackCheck.exit2177 ], [ %i.xf, %bb.cn ], [ %.41767, %bb.cc ]
   %.601752.ph = phi ptr [ %i.te, %JS_StackCheck.exit2177 ], [ %spec.select, %bb.cn ], [ %i.vf, %bb.cc ]
   %.651690.ph = phi i64 [ %.41629, %JS_StackCheck.exit2177 ], [ %.101635, %bb.cn ], [ %.71632, %bb.cc ]
-  %.74.ph = phi ptr [ %i.sx, %JS_StackCheck.exit2177 ], [ %.17, %bb.cn ], [ %.13, %bb.cc ]
+  %.74.ph = phi ptr [ %i.sx, %JS_StackCheck.exit2177 ], [ %.17, %bb.cn ], [ %.133349, %bb.cc ]
   %.81614.ph = phi ptr [ %.91624, %JS_StackCheck.exit2177 ], [ %i.ws, %bb.cn ], [ %.41610, %bb.cc ] ; 171 uses
   %i.xq = getelementptr inbounds i8, ptr %.81614.ph, i64 -8 ; 2 uses
   %i.xr = getelementptr inbounds nuw i8, ptr %.81614.ph, i64 24

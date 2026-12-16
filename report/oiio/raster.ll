@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 bb.l:                                             ; preds = %bb.k, %bb.g
   %.0189.i.i = phi ptr [ %i.cj, %bb.k ], [ %i.bb, %bb.g ] ; 2 uses
-  %.1188.i.i = phi ptr [ %.0187.i.i, %bb.k ], [ %i.ba, %bb.g ] ; 6 uses
+  %.1188.i.i = phi ptr [ %.0187.i.i, %bb.k ], [ %i.ba, %bb.g ] ; 7 uses
   %.0184.i.i = phi ptr [ %i.ck, %bb.k ], [ %i.bu, %bb.g ]
   %.sroa.084.2.i.i = phi i64 [ %.sroa.084.1.i.i, %bb.k ], [ %.sroa.084.0.i.i, %bb.g ] ; 4 uses
   %.sroa.13.2.i.i = phi i64 [ %.sroa.13.1.i.i, %bb.k ], [ %.sroa.13.0.i.i, %bb.g ] ; 4 uses
@@ -216,7 +216,7 @@ bb.l:                                             ; preds = %bb.k, %bb.g
 .lr.ph.i.i:                                       ; preds = %bb.l, %.backedge.i.i
   %.1185262.i.i = phi ptr [ %.1185.be.i.i, %.backedge.i.i ], [ %.0184.i.i, %bb.l ] ; 3 uses
   %.1190261.i.i = phi ptr [ %.1190.be.i.i, %.backedge.i.i ], [ %.0189.i.i, %bb.l ] ; 8 uses
-  %i.cm = getelementptr inbounds nuw i8, ptr %.1190261.i.i, i64 16 ; 6 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %.1190261.i.i, i64 16 ; 7 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %.1185262.i.i, i64 1 ; 4 uses
   %i.co = load i8, ptr %i.cn, align 1, !tbaa !29
   %i.cp = and i8 %i.co, 3
@@ -256,24 +256,31 @@ bb.n:                                             ; preds = %.lr.ph.i.i
   %i.dg = mul nsw i64 %i.dd, %i.df
   %i.dh = load i32, ptr %i.y, align 8, !tbaa !66
   %i.di = sext i32 %i.dh to i64                   ; 2 uses
-  %i.dj = sub nsw i64 %i.dg, %i.di                ; 2 uses
+  %i.dj = sub nsw i64 %i.dg, %i.di                ; 4 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %.1190261.i.i, i64 24
   %i.dl = load i64, ptr %i.dk, align 8, !tbaa !61
   %i.dm = mul nsw i64 %i.dl, %i.df
-  %i.dn = sub nsw i64 %i.dm, %i.di                ; 2 uses
-  br i1 %.not.i.i, label %.split.us.i.i, label %.split.i.i
+  %i.dn = sub nsw i64 %i.dm, %i.di                ; 4 uses
+  %3 = icmp ult ptr %i.cm, %.1188.i.i             ; 2 uses
+  br i1 %.not.i.i, label %.split.us.i.i.preheader, label %.split.i.i.preheader
 
-.split.us.i.i:                                    ; preds = %bb.n, %bb.p
-  %.2191.us.i.i = phi ptr [ %i.dp, %bb.p ], [ %i.cm, %bb.n ] ; 3 uses
-  %.2186.us.i.i = phi ptr [ %i.dq, %bb.p ], [ %i.cn, %bb.n ]
-  %.sroa.098.1.us.i.i = phi i64 [ %i.dz, %bb.p ], [ %i.dj, %bb.n ] ; 4 uses
-  %.sroa.11.1.us.i.i = phi i64 [ %i.ed, %bb.p ], [ %i.dn, %bb.n ] ; 4 uses
-  %i.do = icmp ult ptr %.2191.us.i.i, %.1188.i.i
+.split.i.i.preheader:                             ; preds = %bb.n
+  br i1 %3, label %bb.r, label %.split257.us.i.i
+
+.split.us.i.i.preheader:                          ; preds = %bb.n
+  br i1 %3, label %bb.o, label %.split257.us.i.i
+
+.split.us.i.i:                                    ; preds = %bb.p
+  %i.do = icmp ult ptr %i.dp, %.1188.i.i
   br i1 %i.do, label %bb.o, label %.split257.us.i.i
 
-bb.o:                                             ; preds = %.split.us.i.i
-  %i.dp = getelementptr inbounds nuw i8, ptr %.2191.us.i.i, i64 16 ; 3 uses
-  %i.dq = getelementptr inbounds nuw i8, ptr %.2186.us.i.i, i64 1 ; 3 uses
+bb.o:                                             ; preds = %.split.us.i.i.preheader, %.split.us.i.i
+  %.sroa.11.1.us.i.i76 = phi i64 [ %i.ed, %.split.us.i.i ], [ %i.dn, %.split.us.i.i.preheader ] ; 3 uses
+  %.sroa.098.1.us.i.i75 = phi i64 [ %i.dz, %.split.us.i.i ], [ %i.dj, %.split.us.i.i.preheader ] ; 3 uses
+  %.2186.us.i.i74 = phi ptr [ %i.dq, %.split.us.i.i ], [ %i.cn, %.split.us.i.i.preheader ]
+  %.2191.us.i.i73 = phi ptr [ %i.dp, %.split.us.i.i ], [ %i.cm, %.split.us.i.i.preheader ] ; 2 uses
+  %i.dp = getelementptr inbounds nuw i8, ptr %.2191.us.i.i73, i64 16 ; 4 uses
+  %i.dq = getelementptr inbounds nuw i8, ptr %.2186.us.i.i74, i64 1 ; 3 uses
   %i.dr = load i8, ptr %i.dq, align 1, !tbaa !29
   %i.ds = and i8 %i.dr, 3
   %i.dt = load i64, ptr %i.dp, align 8, !tbaa !60
@@ -282,41 +289,41 @@ bb.o:                                             ; preds = %.split.us.i.i
   %i.dw = mul nsw i64 %i.dt, %i.dv
   %i.dx = load i32, ptr %i.y, align 8, !tbaa !66
   %i.dy = sext i32 %i.dx to i64                   ; 2 uses
-  %i.dz = sub nsw i64 %i.dw, %i.dy                ; 3 uses
-  %i.ea = getelementptr inbounds nuw i8, ptr %.2191.us.i.i, i64 24
+  %i.dz = sub nsw i64 %i.dw, %i.dy                ; 4 uses
+  %i.ea = getelementptr inbounds nuw i8, ptr %.2191.us.i.i73, i64 24
   %i.eb = load i64, ptr %i.ea, align 8, !tbaa !61
   %i.ec = mul nsw i64 %i.eb, %i.dv
-  %i.ed = sub nsw i64 %i.ec, %i.dy                ; 3 uses
+  %i.ed = sub nsw i64 %i.ec, %i.dy                ; 4 uses
   switch i8 %i.ds, label %.thread223.i.i [
     i8 1, label %bb.q
     i8 0, label %bb.p
   ]
 
 bb.p:                                             ; preds = %bb.o
-  %i.ee = add nsw i64 %i.dz, %.sroa.098.1.us.i.i
+  %i.ee = add nsw i64 %i.dz, %.sroa.098.1.us.i.i75
   %i.ef = sdiv i64 %i.ee, 2
-  %i.eg = add nsw i64 %i.ed, %.sroa.11.1.us.i.i
+  %i.eg = add nsw i64 %i.ed, %.sroa.11.1.us.i.i76
   %i.eh = sdiv i64 %i.eg, 2
-  %i.ei = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.us.i.i, i64 noundef %.sroa.11.1.us.i.i, i64 noundef %i.ef, i64 noundef %i.eh)
+  %i.ei = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.us.i.i75, i64 noundef %.sroa.11.1.us.i.i76, i64 noundef %i.ef, i64 noundef %i.eh)
   %.not201.us.i.i = icmp eq i8 %i.ei, 0
   br i1 %.not201.us.i.i, label %.split.us.i.i, label %Convert_Glyph.exit.thread
 
 bb.q:                                             ; preds = %bb.o
-  %i.ej = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.us.i.i, i64 noundef %.sroa.11.1.us.i.i, i64 noundef %i.dz, i64 noundef %i.ed)
+  %i.ej = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.us.i.i75, i64 noundef %.sroa.11.1.us.i.i76, i64 noundef %i.dz, i64 noundef %i.ed)
   %.not202.us.i.i = icmp eq i8 %i.ej, 0
   br i1 %.not202.us.i.i, label %.backedge.i.i, label %Convert_Glyph.exit.thread, !llvm.loop !147
 
-.split.i.i:                                       ; preds = %bb.n, %bb.t
-  %.2191.i.i = phi ptr [ %i.el, %bb.t ], [ %i.cm, %bb.n ] ; 3 uses
-  %.2186.i.i = phi ptr [ %i.em, %bb.t ], [ %i.cn, %bb.n ]
-  %.sroa.098.1.i.i = phi i64 [ %i.ez, %bb.t ], [ %i.dn, %bb.n ] ; 4 uses
-  %.sroa.11.1.i.i = phi i64 [ %i.ev, %bb.t ], [ %i.dj, %bb.n ] ; 4 uses
-  %i.ek = icmp ult ptr %.2191.i.i, %.1188.i.i
+.split.i.i:                                       ; preds = %bb.t
+  %i.ek = icmp ult ptr %i.el, %.1188.i.i
   br i1 %i.ek, label %bb.r, label %.split257.us.i.i
 
-bb.r:                                             ; preds = %.split.i.i
-  %i.el = getelementptr inbounds nuw i8, ptr %.2191.i.i, i64 16 ; 3 uses
-  %i.em = getelementptr inbounds nuw i8, ptr %.2186.i.i, i64 1 ; 3 uses
+bb.r:                                             ; preds = %.split.i.i.preheader, %.split.i.i
+  %.sroa.11.1.i.i69 = phi i64 [ %i.ev, %.split.i.i ], [ %i.dj, %.split.i.i.preheader ] ; 3 uses
+  %.sroa.098.1.i.i68 = phi i64 [ %i.ez, %.split.i.i ], [ %i.dn, %.split.i.i.preheader ] ; 3 uses
+  %.2186.i.i67 = phi ptr [ %i.em, %.split.i.i ], [ %i.cn, %.split.i.i.preheader ]
+  %.2191.i.i66 = phi ptr [ %i.el, %.split.i.i ], [ %i.cm, %.split.i.i.preheader ] ; 2 uses
+  %i.el = getelementptr inbounds nuw i8, ptr %.2191.i.i66, i64 16 ; 4 uses
+  %i.em = getelementptr inbounds nuw i8, ptr %.2186.i.i67, i64 1 ; 3 uses
   %i.en = load i8, ptr %i.em, align 1, !tbaa !29
   %i.eo = and i8 %i.en, 3
   %i.ep = load i64, ptr %i.el, align 8, !tbaa !60
@@ -325,33 +332,33 @@ bb.r:                                             ; preds = %.split.i.i
   %i.es = mul nsw i64 %i.ep, %i.er
   %i.et = load i32, ptr %i.y, align 8, !tbaa !66
   %i.eu = sext i32 %i.et to i64                   ; 2 uses
-  %i.ev = sub nsw i64 %i.es, %i.eu                ; 3 uses
-  %i.ew = getelementptr inbounds nuw i8, ptr %.2191.i.i, i64 24
+  %i.ev = sub nsw i64 %i.es, %i.eu                ; 4 uses
+  %i.ew = getelementptr inbounds nuw i8, ptr %.2191.i.i66, i64 24
   %i.ex = load i64, ptr %i.ew, align 8, !tbaa !61
   %i.ey = mul nsw i64 %i.ex, %i.er
-  %i.ez = sub nsw i64 %i.ey, %i.eu                ; 3 uses
+  %i.ez = sub nsw i64 %i.ey, %i.eu                ; 4 uses
   switch i8 %i.eo, label %.thread223.i.i [
     i8 1, label %bb.s
     i8 0, label %bb.t
   ]
 
 bb.s:                                             ; preds = %bb.r
-  %i.fa = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.i.i, i64 noundef %.sroa.11.1.i.i, i64 noundef %i.ez, i64 noundef %i.ev)
+  %i.fa = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.i.i68, i64 noundef %.sroa.11.1.i.i69, i64 noundef %i.ez, i64 noundef %i.ev)
   %.not202.i.i = icmp eq i8 %i.fa, 0
   br i1 %.not202.i.i, label %.backedge.i.i, label %Convert_Glyph.exit.thread, !llvm.loop !147
 
 bb.t:                                             ; preds = %bb.r
-  %i.fb = add nsw i64 %i.ez, %.sroa.098.1.i.i
+  %i.fb = add nsw i64 %i.ez, %.sroa.098.1.i.i68
   %i.fc = sdiv i64 %i.fb, 2
-  %i.fd = add nsw i64 %i.ev, %.sroa.11.1.i.i
+  %i.fd = add nsw i64 %i.ev, %.sroa.11.1.i.i69
   %i.fe = sdiv i64 %i.fd, 2
-  %i.ff = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.i.i, i64 noundef %.sroa.11.1.i.i, i64 noundef %i.fc, i64 noundef %i.fe)
+  %i.ff = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.sroa.098.1.i.i68, i64 noundef %.sroa.11.1.i.i69, i64 noundef %i.fc, i64 noundef %i.fe)
   %.not201.i.i = icmp eq i8 %i.ff, 0
   br i1 %.not201.i.i, label %.split.i.i, label %Convert_Glyph.exit.thread
 
-.split257.us.i.i:                                 ; preds = %.split.i.i, %.split.us.i.i
-  %.us-phi.i.i = phi i64 [ %.sroa.098.1.us.i.i, %.split.us.i.i ], [ %.sroa.098.1.i.i, %.split.i.i ]
-  %.us-phi258.i.i = phi i64 [ %.sroa.11.1.us.i.i, %.split.us.i.i ], [ %.sroa.11.1.i.i, %.split.i.i ]
+.split257.us.i.i:                                 ; preds = %.split.i.i.preheader, %.split.us.i.i.preheader, %.split.i.i, %.split.us.i.i
+  %.us-phi.i.i = phi i64 [ %i.ez, %.split.i.i ], [ %i.dz, %.split.us.i.i ], [ %i.dn, %.split.i.i.preheader ], [ %i.dj, %.split.us.i.i.preheader ]
+  %.us-phi258.i.i = phi i64 [ %i.ev, %.split.i.i ], [ %i.ed, %.split.us.i.i ], [ %i.dj, %.split.i.i.preheader ], [ %i.dn, %.split.us.i.i.preheader ]
   %i.fg = tail call fastcc signext i8 @Conic_To(ptr noundef nonnull %0, i64 noundef %.us-phi.i.i, i64 noundef %.us-phi258.i.i, i64 noundef %.sroa.084.2.i.i, i64 noundef %.sroa.13.2.i.i)
   %.not199.i.i = icmp eq i8 %i.fg, 0
   br i1 %.not199.i.i, label %bb.ab, label %Convert_Glyph.exit.thread

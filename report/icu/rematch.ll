@@ -204,24 +204,31 @@ bb.q:                                             ; preds = %bb.h
   %i.ef = load i64, ptr %i.ee, align 8, !tbaa !28
   %i.eg = add nsw i64 %i.cg, 2
   store i64 %i.eg, ptr %i.cf, align 8, !tbaa !120
-  %i.eh = and i64 %i.ef, 16777215                 ; 2 uses
+  %i.eh = and i64 %i.ef, 16777215                 ; 3 uses
   %i.ei = load i64, ptr %.0875, align 8, !tbaa !121 ; 2 uses
-  %i.ej = getelementptr inbounds [2 x i8], ptr %i.u, i64 %i.ei ; 2 uses
+  %i.ej = getelementptr inbounds [2 x i8], ptr %i.u, i64 %i.ei ; 3 uses
   %i.ek = load i64, ptr %i.bq, align 8, !tbaa !68
   %i.el = getelementptr inbounds [2 x i8], ptr %i.u, i64 %i.ek ; 2 uses
-  %7 = and i64 %i.ci, 16777215
-  %8 = getelementptr inbounds nuw [2 x i8], ptr %.0.i, i64 %7
-  %9 = getelementptr inbounds nuw [2 x i8], ptr %i.ej, i64 %i.eh
-  br label %bb.r
+  %.idx = shl nuw nsw i64 %i.eh, 1
+  %7 = getelementptr inbounds nuw i8, ptr %i.ej, i64 %.idx
+  %.not = icmp eq i64 %i.eh, 0
+  br i1 %.not, label %bb.v, label %.lr.ph1709
 
-bb.r:                                             ; preds = %bb.u, %bb.q
-  %.0870 = phi ptr [ %i.ej, %bb.q ], [ %10, %bb.u ] ; 7 uses
-  %.0869 = phi ptr [ %8, %bb.q ], [ %11, %bb.u ]  ; 2 uses
-  %i.em = icmp ult ptr %.0870, %9
-  br i1 %i.em, label %bb.s, label %bb.v
+.lr.ph1709:                                       ; preds = %bb.q
+  %8 = and i64 %i.ci, 16777215
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %.0.i, i64 %8
+  br label %bb.s
 
-bb.s:                                             ; preds = %bb.r
-  %.not1069 = icmp ult ptr %.0870, %i.el
+bb.r:                                             ; preds = %bb.u
+  %10 = getelementptr inbounds nuw i8, ptr %.08691707, i64 2
+  %11 = getelementptr inbounds nuw i8, ptr %.08701706, i64 2 ; 3 uses
+  %i.em = icmp ult ptr %11, %7
+  br i1 %i.em, label %bb.s, label %bb.v, !llvm.loop !181
+
+bb.s:                                             ; preds = %.lr.ph1709, %bb.r
+  %.08691707 = phi ptr [ %9, %.lr.ph1709 ], [ %10, %bb.r ] ; 2 uses
+  %.08701706 = phi ptr [ %i.ej, %.lr.ph1709 ], [ %11, %bb.r ] ; 3 uses
+  %.not1069 = icmp ult ptr %.08701706, %i.el
   br i1 %.not1069, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
@@ -229,24 +236,23 @@ bb.t:                                             ; preds = %bb.s
   br label %.critedge1078
 
 bb.u:                                             ; preds = %bb.s
-  %10 = getelementptr inbounds nuw i8, ptr %.0870, i64 2
-  %i.en = load i16, ptr %.0870, align 2, !tbaa !96
-  %11 = getelementptr inbounds nuw i8, ptr %.0869, i64 2
-  %i.eo = load i16, ptr %.0869, align 2, !tbaa !96
+  %i.en = load i16, ptr %.08701706, align 2, !tbaa !96
+  %i.eo = load i16, ptr %.08691707, align 2, !tbaa !96
   %.not1070 = icmp eq i16 %i.en, %i.eo
   br i1 %.not1070, label %bb.r, label %.critedge1078, !llvm.loop !181
 
-bb.v:                                             ; preds = %bb.r
-  %i.ep = getelementptr inbounds i8, ptr %.0870, i64 -2
+bb.v:                                             ; preds = %bb.r, %bb.q
+  %.0870.lcssa = phi ptr [ %i.ej, %bb.q ], [ %11, %bb.r ] ; 3 uses
+  %i.ep = getelementptr inbounds i8, ptr %.0870.lcssa, i64 -2
   %i.eq = load i16, ptr %i.ep, align 2, !tbaa !96
   %i.er = and i16 %i.eq, -1024
   %i.es = icmp eq i16 %i.er, -10240
-  %i.et = icmp ult ptr %.0870, %i.el
+  %i.et = icmp ult ptr %.0870.lcssa, %i.el
   %or.cond1076 = select i1 %i.es, i1 %i.et, i1 false
   br i1 %or.cond1076, label %bb.w, label %.critedge
 
 bb.w:                                             ; preds = %bb.v
-  %i.eu = load i16, ptr %.0870, align 2, !tbaa !96
+  %i.eu = load i16, ptr %.0870.lcssa, align 2, !tbaa !96
   %i.ev = and i16 %i.eu, -1024
   %i.ew = icmp eq i16 %i.ev, -9216
   br i1 %i.ew, label %.critedge1078, label %.critedge
