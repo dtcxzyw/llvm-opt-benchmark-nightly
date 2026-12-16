@@ -202,7 +202,7 @@ bb.gb:                                            ; preds = %.sink.split, %bb.ap
 
 bb.gc:                                            ; preds = %bb.gb
   %i.tx = sext i32 %.1524.ph to i64
-  %i.ty = sub i64 %i.tx, %.1497                   ; 4 uses
+  %i.ty = sub i64 %i.tx, %.1497                   ; 5 uses
   %i.tz = add i64 %i.ty, 2147483648
   %.not672 = icmp ult i64 %i.tz, 4294967296
   br i1 %.not672, label %bb.gd, label %.thread1011.sink.split
@@ -212,17 +212,20 @@ bb.gd:                                            ; preds = %bb.gc
   br i1 %i.ua, label %.preheader1067, label %bb.gh
 
 .preheader1067:                                   ; preds = %bb.gd
-  %5 = trunc nsw i64 %i.ty to i32                 ; 2 uses
   %i.ub = icmp ugt i64 %i.ty, 16
   %.pre1599 = load i64, ptr %i.t, align 8, !tbaa !94 ; 2 uses
   %.pre1601 = load i32, ptr %i.u, align 8, !tbaa !182 ; 2 uses
-  br i1 %i.ub, label %.lr.ph1299, label %._crit_edge1300
+  br i1 %i.ub, label %.lr.ph1299.preheader, label %._crit_edge1300
 
-.lr.ph1299:                                       ; preds = %.preheader1067, %bb.gf
-  %i.uc = phi i32 [ %.pre1600, %bb.gf ], [ %.pre1601, %.preheader1067 ]
-  %i.ud = phi i64 [ %.pre1598, %bb.gf ], [ %.pre1599, %.preheader1067 ]
-  %.55411298 = phi ptr [ %.6542, %bb.gf ], [ %.4540, %.preheader1067 ] ; 3 uses
-  %.25541297 = phi i32 [ %i.um, %bb.gf ], [ %5, %.preheader1067 ] ; 2 uses
+.lr.ph1299.preheader:                             ; preds = %.preheader1067
+  %5 = trunc nsw i64 %i.ty to i32
+  br label %.lr.ph1299
+
+.lr.ph1299:                                       ; preds = %.lr.ph1299.preheader, %bb.gf
+  %i.uc = phi i32 [ %.pre1600, %bb.gf ], [ %.pre1601, %.lr.ph1299.preheader ]
+  %i.ud = phi i64 [ %.pre1598, %bb.gf ], [ %.pre1599, %.lr.ph1299.preheader ]
+  %.55411298 = phi ptr [ %.6542, %bb.gf ], [ %.4540, %.lr.ph1299.preheader ] ; 3 uses
+  %.25541297 = phi i32 [ %i.um, %bb.gf ], [ %5, %.lr.ph1299.preheader ] ; 2 uses
   store ptr @BSD_vfprintf.blanks, ptr %.55411298, align 8, !tbaa !97
   %i.ue = getelementptr i8, ptr %.55411298, i64 8
   store i64 16, ptr %i.ue, align 8, !tbaa !98
@@ -256,18 +259,21 @@ bb.gf:                                            ; preds = %BSD__sprint.exit789
   %.6542 = phi ptr [ %i.ug, %.lr.ph1299 ], [ %4, %BSD__sprint.exit789 ], [ %4, %BSD__sprint.exit789.thread ] ; 2 uses
   %i.um = add nsw i32 %.25541297, -16             ; 2 uses
   %i.un = icmp sgt i32 %.25541297, 32
-  br i1 %i.un, label %.lr.ph1299, label %._crit_edge1300, !llvm.loop !168
+  br i1 %i.un, label %.lr.ph1299, label %._crit_edge1300.loopexit, !llvm.loop !168
 
-._crit_edge1300:                                  ; preds = %bb.gf, %.preheader1067
-  %i.uo = phi i32 [ %.pre1601, %.preheader1067 ], [ %.pre1600, %bb.gf ]
-  %i.up = phi i64 [ %.pre1599, %.preheader1067 ], [ %.pre1598, %bb.gf ]
-  %.2554.lcssa = phi i32 [ %5, %.preheader1067 ], [ %i.um, %bb.gf ]
-  %.5541.lcssa = phi ptr [ %.4540, %.preheader1067 ], [ %.6542, %bb.gf ] ; 3 uses
+._crit_edge1300.loopexit:                         ; preds = %bb.gf
+  %6 = zext nneg i32 %i.um to i64
+  br label %._crit_edge1300
+
+._crit_edge1300:                                  ; preds = %._crit_edge1300.loopexit, %.preheader1067
+  %i.uo = phi i32 [ %.pre1601, %.preheader1067 ], [ %.pre1600, %._crit_edge1300.loopexit ]
+  %i.up = phi i64 [ %.pre1599, %.preheader1067 ], [ %.pre1598, %._crit_edge1300.loopexit ]
+  %.2554.lcssa = phi i64 [ %i.ty, %.preheader1067 ], [ %6, %._crit_edge1300.loopexit ] ; 2 uses
+  %.5541.lcssa = phi ptr [ %.4540, %.preheader1067 ], [ %.6542, %._crit_edge1300.loopexit ] ; 3 uses
   store ptr @BSD_vfprintf.blanks, ptr %.5541.lcssa, align 8, !tbaa !97
-  %6 = zext nneg i32 %.2554.lcssa to i64          ; 2 uses
   %i.uq = getelementptr i8, ptr %.5541.lcssa, i64 8
-  store i64 %6, ptr %i.uq, align 8, !tbaa !98
-  %i.ur = add i64 %i.up, %6                       ; 2 uses
+  store i64 %.2554.lcssa, ptr %i.uq, align 8, !tbaa !98
+  %i.ur = add i64 %i.up, %.2554.lcssa             ; 2 uses
   store i64 %i.ur, ptr %i.t, align 8, !tbaa !94
   %i.us = getelementptr i8, ptr %.5541.lcssa, i64 16
   %i.ut = add i32 %i.uo, 1                        ; 2 uses
@@ -371,7 +377,7 @@ bb.gn:                                            ; preds = %BSD__sprint.exit795
 
 bb.go:                                            ; preds = %bb.gn
   %i.vv = sext i32 %.1524.ph to i64
-  %i.vw = sub i64 %i.vv, %.1497                   ; 4 uses
+  %i.vw = sub i64 %i.vv, %.1497                   ; 5 uses
   %i.vx = add i64 %i.vw, 2147483648
   %.not678 = icmp ult i64 %i.vx, 4294967296
   br i1 %.not678, label %bb.gp, label %.thread1011.sink.split
@@ -381,17 +387,20 @@ bb.gp:                                            ; preds = %bb.go
   br i1 %i.vy, label %.preheader1065, label %bb.gt
 
 .preheader1065:                                   ; preds = %bb.gp
-  %7 = trunc nsw i64 %i.vw to i32                 ; 2 uses
   %i.vz = icmp ugt i64 %i.vw, 16
   %.pre1605 = load i64, ptr %i.t, align 8, !tbaa !94 ; 2 uses
   %.pre1607 = load i32, ptr %i.u, align 8, !tbaa !182 ; 2 uses
-  br i1 %i.vz, label %.lr.ph1305, label %._crit_edge1306
+  br i1 %i.vz, label %.lr.ph1305.preheader, label %._crit_edge1306
 
-.lr.ph1305:                                       ; preds = %.preheader1065, %bb.gr
-  %i.wa = phi i32 [ %.pre1606, %bb.gr ], [ %.pre1607, %.preheader1065 ]
-  %i.wb = phi i64 [ %.pre1604, %bb.gr ], [ %.pre1605, %.preheader1065 ]
-  %.105461304 = phi ptr [ %.11547, %bb.gr ], [ %.9545, %.preheader1065 ] ; 3 uses
-  %.35551303 = phi i32 [ %i.wk, %bb.gr ], [ %7, %.preheader1065 ] ; 2 uses
+.lr.ph1305.preheader:                             ; preds = %.preheader1065
+  %7 = trunc nsw i64 %i.vw to i32
+  br label %.lr.ph1305
+
+.lr.ph1305:                                       ; preds = %.lr.ph1305.preheader, %bb.gr
+  %i.wa = phi i32 [ %.pre1606, %bb.gr ], [ %.pre1607, %.lr.ph1305.preheader ]
+  %i.wb = phi i64 [ %.pre1604, %bb.gr ], [ %.pre1605, %.lr.ph1305.preheader ]
+  %.105461304 = phi ptr [ %.11547, %bb.gr ], [ %.9545, %.lr.ph1305.preheader ] ; 3 uses
+  %.35551303 = phi i32 [ %i.wk, %bb.gr ], [ %7, %.lr.ph1305.preheader ] ; 2 uses
   store ptr @BSD_vfprintf.zeroes, ptr %.105461304, align 8, !tbaa !97
   %i.wc = getelementptr i8, ptr %.105461304, i64 8
   store i64 16, ptr %i.wc, align 8, !tbaa !98
@@ -425,18 +434,21 @@ bb.gr:                                            ; preds = %BSD__sprint.exit797
   %.11547 = phi ptr [ %i.we, %.lr.ph1305 ], [ %4, %BSD__sprint.exit797 ], [ %4, %BSD__sprint.exit797.thread ] ; 2 uses
   %i.wk = add nsw i32 %.35551303, -16             ; 2 uses
   %i.wl = icmp sgt i32 %.35551303, 32
-  br i1 %i.wl, label %.lr.ph1305, label %._crit_edge1306, !llvm.loop !169
+  br i1 %i.wl, label %.lr.ph1305, label %._crit_edge1306.loopexit, !llvm.loop !169
 
-._crit_edge1306:                                  ; preds = %bb.gr, %.preheader1065
-  %i.wm = phi i32 [ %.pre1607, %.preheader1065 ], [ %.pre1606, %bb.gr ]
-  %i.wn = phi i64 [ %.pre1605, %.preheader1065 ], [ %.pre1604, %bb.gr ]
-  %.3555.lcssa = phi i32 [ %7, %.preheader1065 ], [ %i.wk, %bb.gr ]
-  %.10546.lcssa = phi ptr [ %.9545, %.preheader1065 ], [ %.11547, %bb.gr ] ; 3 uses
+._crit_edge1306.loopexit:                         ; preds = %bb.gr
+  %8 = zext nneg i32 %i.wk to i64
+  br label %._crit_edge1306
+
+._crit_edge1306:                                  ; preds = %._crit_edge1306.loopexit, %.preheader1065
+  %i.wm = phi i32 [ %.pre1607, %.preheader1065 ], [ %.pre1606, %._crit_edge1306.loopexit ]
+  %i.wn = phi i64 [ %.pre1605, %.preheader1065 ], [ %.pre1604, %._crit_edge1306.loopexit ]
+  %.3555.lcssa = phi i64 [ %i.vw, %.preheader1065 ], [ %8, %._crit_edge1306.loopexit ] ; 2 uses
+  %.10546.lcssa = phi ptr [ %.9545, %.preheader1065 ], [ %.11547, %._crit_edge1306.loopexit ] ; 3 uses
   store ptr @BSD_vfprintf.zeroes, ptr %.10546.lcssa, align 8, !tbaa !97
-  %8 = zext nneg i32 %.3555.lcssa to i64          ; 2 uses
   %i.wo = getelementptr i8, ptr %.10546.lcssa, i64 8
-  store i64 %8, ptr %i.wo, align 8, !tbaa !98
-  %i.wp = add i64 %i.wn, %8                       ; 2 uses
+  store i64 %.3555.lcssa, ptr %i.wo, align 8, !tbaa !98
+  %i.wp = add i64 %i.wn, %.3555.lcssa             ; 2 uses
   store i64 %i.wp, ptr %i.t, align 8, !tbaa !94
   %i.wq = getelementptr i8, ptr %.10546.lcssa, i64 16
   %i.wr = add i32 %i.wm, 1                        ; 2 uses
@@ -463,7 +475,7 @@ BSD__sprint.exit799:                              ; preds = %bb.gs
 bb.gt:                                            ; preds = %BSD__sprint.exit799.thread, %BSD__sprint.exit799, %bb.gp, %._crit_edge1306, %bb.gn
   %.12548 = phi ptr [ %.9545, %bb.gp ], [ %i.wq, %._crit_edge1306 ], [ %.9545, %bb.gn ], [ %4, %BSD__sprint.exit799 ], [ %4, %BSD__sprint.exit799.thread ] ; 3 uses
   %i.ww = load i64, ptr %i.i, align 8, !tbaa !64
-  %i.wx = sub i64 %.1499, %i.ww                   ; 4 uses
+  %i.wx = sub i64 %.1499, %i.ww                   ; 5 uses
   %i.wy = add i64 %i.wx, 2147483648
   %.not681 = icmp ult i64 %i.wy, 4294967296
   br i1 %.not681, label %bb.gu, label %.thread1011.sink.split
@@ -473,17 +485,20 @@ bb.gu:                                            ; preds = %bb.gt
   br i1 %i.wz, label %.preheader1063, label %bb.gy
 
 .preheader1063:                                   ; preds = %bb.gu
-  %9 = trunc nsw i64 %i.wx to i32                 ; 2 uses
   %i.xa = icmp ugt i64 %i.wx, 16
   %.pre1611 = load i64, ptr %i.t, align 8, !tbaa !94 ; 2 uses
   %.pre1613 = load i32, ptr %i.u, align 8, !tbaa !182 ; 2 uses
-  br i1 %i.xa, label %.lr.ph1311, label %._crit_edge1312
+  br i1 %i.xa, label %.lr.ph1311.preheader, label %._crit_edge1312
 
-.lr.ph1311:                                       ; preds = %.preheader1063, %bb.gw
-  %i.xb = phi i32 [ %.pre1612, %bb.gw ], [ %.pre1613, %.preheader1063 ]
-  %i.xc = phi i64 [ %.pre1610, %bb.gw ], [ %.pre1611, %.preheader1063 ]
-  %.131310 = phi ptr [ %.14, %bb.gw ], [ %.12548, %.preheader1063 ] ; 3 uses
-  %.45561309 = phi i32 [ %i.xl, %bb.gw ], [ %9, %.preheader1063 ] ; 2 uses
+.lr.ph1311.preheader:                             ; preds = %.preheader1063
+  %9 = trunc nsw i64 %i.wx to i32
+  br label %.lr.ph1311
+
+.lr.ph1311:                                       ; preds = %.lr.ph1311.preheader, %bb.gw
+  %i.xb = phi i32 [ %.pre1612, %bb.gw ], [ %.pre1613, %.lr.ph1311.preheader ]
+  %i.xc = phi i64 [ %.pre1610, %bb.gw ], [ %.pre1611, %.lr.ph1311.preheader ]
+  %.131310 = phi ptr [ %.14, %bb.gw ], [ %.12548, %.lr.ph1311.preheader ] ; 3 uses
+  %.45561309 = phi i32 [ %i.xl, %bb.gw ], [ %9, %.lr.ph1311.preheader ] ; 2 uses
   store ptr @BSD_vfprintf.zeroes, ptr %.131310, align 8, !tbaa !97
   %i.xd = getelementptr i8, ptr %.131310, i64 8
   store i64 16, ptr %i.xd, align 8, !tbaa !98
@@ -517,18 +532,21 @@ bb.gw:                                            ; preds = %BSD__sprint.exit801
   %.14 = phi ptr [ %i.xf, %.lr.ph1311 ], [ %4, %BSD__sprint.exit801 ], [ %4, %BSD__sprint.exit801.thread ] ; 2 uses
   %i.xl = add nsw i32 %.45561309, -16             ; 2 uses
   %i.xm = icmp sgt i32 %.45561309, 32
-  br i1 %i.xm, label %.lr.ph1311, label %._crit_edge1312, !llvm.loop !170
+  br i1 %i.xm, label %.lr.ph1311, label %._crit_edge1312.loopexit, !llvm.loop !170
 
-._crit_edge1312:                                  ; preds = %bb.gw, %.preheader1063
-  %i.xn = phi i32 [ %.pre1613, %.preheader1063 ], [ %.pre1612, %bb.gw ]
-  %i.xo = phi i64 [ %.pre1611, %.preheader1063 ], [ %.pre1610, %bb.gw ]
-  %.4556.lcssa = phi i32 [ %9, %.preheader1063 ], [ %i.xl, %bb.gw ]
-  %.13.lcssa = phi ptr [ %.12548, %.preheader1063 ], [ %.14, %bb.gw ] ; 3 uses
+._crit_edge1312.loopexit:                         ; preds = %bb.gw
+  %10 = zext nneg i32 %i.xl to i64
+  br label %._crit_edge1312
+
+._crit_edge1312:                                  ; preds = %._crit_edge1312.loopexit, %.preheader1063
+  %i.xn = phi i32 [ %.pre1613, %.preheader1063 ], [ %.pre1612, %._crit_edge1312.loopexit ]
+  %i.xo = phi i64 [ %.pre1611, %.preheader1063 ], [ %.pre1610, %._crit_edge1312.loopexit ]
+  %.4556.lcssa = phi i64 [ %i.wx, %.preheader1063 ], [ %10, %._crit_edge1312.loopexit ] ; 2 uses
+  %.13.lcssa = phi ptr [ %.12548, %.preheader1063 ], [ %.14, %._crit_edge1312.loopexit ] ; 3 uses
   store ptr @BSD_vfprintf.zeroes, ptr %.13.lcssa, align 8, !tbaa !97
-  %10 = zext nneg i32 %.4556.lcssa to i64         ; 2 uses
   %i.xp = getelementptr i8, ptr %.13.lcssa, i64 8
-  store i64 %10, ptr %i.xp, align 8, !tbaa !98
-  %i.xq = add i64 %i.xo, %10                      ; 2 uses
+  store i64 %.4556.lcssa, ptr %i.xp, align 8, !tbaa !98
+  %i.xq = add i64 %i.xo, %.4556.lcssa             ; 2 uses
   store i64 %i.xq, ptr %i.t, align 8, !tbaa !94
   %i.xr = getelementptr i8, ptr %.13.lcssa, i64 16
   %i.xs = add i32 %i.xn, 1                        ; 2 uses
@@ -931,7 +949,7 @@ bb.jw:                                            ; preds = %.sink.split2049, %B
   br i1 %.not726, label %thread-pre-split1034, label %bb.jx
 
 bb.jx:                                            ; preds = %bb.jw
-  %i.aqk = sub i64 %.pre1626, %.1497              ; 4 uses
+  %i.aqk = sub i64 %.pre1626, %.1497              ; 5 uses
   %i.aql = add i64 %i.aqk, 2147483648
   %.not728 = icmp ult i64 %i.aql, 4294967296
   br i1 %.not728, label %bb.jy, label %.thread1011.sink.split
@@ -941,15 +959,18 @@ bb.jy:                                            ; preds = %bb.jx
   br i1 %i.aqm, label %.preheader1046, label %thread-pre-split1034
 
 .preheader1046:                                   ; preds = %bb.jy
-  %11 = trunc nsw i64 %i.aqk to i32               ; 2 uses
   %i.aqn = icmp ugt i64 %i.aqk, 16
-  br i1 %i.aqn, label %.lr.ph1365, label %._crit_edge1366
+  br i1 %i.aqn, label %.lr.ph1365.preheader, label %._crit_edge1366
 
-.lr.ph1365:                                       ; preds = %.preheader1046, %bb.ka
-  %i.aqo = phi i32 [ %i.aqz, %bb.ka ], [ %i.aqh, %.preheader1046 ] ; 2 uses
-  %i.aqp = phi i64 [ %i.aqy, %bb.ka ], [ %i.aqi, %.preheader1046 ]
-  %.481364 = phi ptr [ %.49, %bb.ka ], [ %.47, %.preheader1046 ] ; 3 uses
-  %.135651363 = phi i32 [ %i.ara, %bb.ka ], [ %11, %.preheader1046 ] ; 2 uses
+.lr.ph1365.preheader:                             ; preds = %.preheader1046
+  %11 = trunc nsw i64 %i.aqk to i32
+  br label %.lr.ph1365
+
+.lr.ph1365:                                       ; preds = %.lr.ph1365.preheader, %bb.ka
+  %i.aqo = phi i32 [ %i.aqz, %bb.ka ], [ %i.aqh, %.lr.ph1365.preheader ] ; 2 uses
+  %i.aqp = phi i64 [ %i.aqy, %bb.ka ], [ %i.aqi, %.lr.ph1365.preheader ]
+  %.481364 = phi ptr [ %.49, %bb.ka ], [ %.47, %.lr.ph1365.preheader ] ; 3 uses
+  %.135651363 = phi i32 [ %i.ara, %bb.ka ], [ %11, %.lr.ph1365.preheader ] ; 2 uses
   store ptr @BSD_vfprintf.blanks, ptr %.481364, align 8, !tbaa !97
   %i.aqq = getelementptr i8, ptr %.481364, i64 8
   store i64 16, ptr %i.aqq, align 8, !tbaa !98
@@ -983,18 +1004,21 @@ bb.ka:                                            ; preds = %BSD__sprint.exit875
   %.49 = phi ptr [ %i.aqs, %.lr.ph1365 ], [ %4, %BSD__sprint.exit875 ], [ %4, %BSD__sprint.exit875.thread ] ; 2 uses
   %i.ara = add nsw i32 %.135651363, -16           ; 2 uses
   %i.arb = icmp sgt i32 %.135651363, 32
-  br i1 %i.arb, label %.lr.ph1365, label %._crit_edge1366, !llvm.loop !179
+  br i1 %i.arb, label %.lr.ph1365, label %._crit_edge1366.loopexit, !llvm.loop !179
 
-._crit_edge1366:                                  ; preds = %bb.ka, %.preheader1046
-  %i.arc = phi i32 [ %i.aqh, %.preheader1046 ], [ %i.aqz, %bb.ka ] ; 2 uses
-  %i.ard = phi i64 [ %i.aqi, %.preheader1046 ], [ %i.aqy, %bb.ka ]
-  %.13565.lcssa = phi i32 [ %11, %.preheader1046 ], [ %i.ara, %bb.ka ]
-  %.48.lcssa = phi ptr [ %.47, %.preheader1046 ], [ %.49, %bb.ka ] ; 2 uses
+._crit_edge1366.loopexit:                         ; preds = %bb.ka
+  %12 = zext nneg i32 %i.ara to i64
+  br label %._crit_edge1366
+
+._crit_edge1366:                                  ; preds = %._crit_edge1366.loopexit, %.preheader1046
+  %i.arc = phi i32 [ %i.aqh, %.preheader1046 ], [ %i.aqz, %._crit_edge1366.loopexit ] ; 2 uses
+  %i.ard = phi i64 [ %i.aqi, %.preheader1046 ], [ %i.aqy, %._crit_edge1366.loopexit ]
+  %.13565.lcssa = phi i64 [ %i.aqk, %.preheader1046 ], [ %12, %._crit_edge1366.loopexit ] ; 2 uses
+  %.48.lcssa = phi ptr [ %.47, %.preheader1046 ], [ %.49, %._crit_edge1366.loopexit ] ; 2 uses
   store ptr @BSD_vfprintf.blanks, ptr %.48.lcssa, align 8, !tbaa !97
-  %12 = zext nneg i32 %.13565.lcssa to i64        ; 2 uses
   %i.are = getelementptr i8, ptr %.48.lcssa, i64 8
-  store i64 %12, ptr %i.are, align 8, !tbaa !98
-  %i.arf = add i64 %i.ard, %12                    ; 3 uses
+  store i64 %.13565.lcssa, ptr %i.are, align 8, !tbaa !98
+  %i.arf = add i64 %i.ard, %.13565.lcssa          ; 3 uses
   store i64 %i.arf, ptr %i.t, align 8, !tbaa !94
   %i.arg = add nsw i32 %i.arc, 1
   store i32 %i.arg, ptr %i.u, align 8, !tbaa !182
