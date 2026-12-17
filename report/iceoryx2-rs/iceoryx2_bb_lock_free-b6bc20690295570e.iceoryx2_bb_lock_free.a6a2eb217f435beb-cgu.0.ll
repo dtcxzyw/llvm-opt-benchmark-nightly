@@ -204,12 +204,12 @@ bb.a:
   %i.j = inttoptr i64 %i.i to ptr
   %i.k = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %i.d
   store i32 %.sroa.07.0.us, ptr %i.k, align 4
-  %3 = add i64 %.sroa.02.0.us, 16777215
-  %i.l = and i64 %3, 16777215
-  %i.m = add i64 %.sroa.02.0.us, 16777216
-  %i.n = and i64 %i.m, 1099494850560
-  %i.o = or disjoint i64 %i.n, %i.l
-  %4 = or disjoint i64 %i.o, %i.g
+  %i.l = and i64 %.sroa.02.0.us, 549747425279
+  %i.m = add nuw nsw i64 %i.l, 25165823
+  %i.n = and i64 %.sroa.02.0.us, 549764202496
+  %3 = xor i64 %i.n, %i.m
+  %i.o = or disjoint i64 %3, %i.g
+  %4 = xor i64 %i.o, 8388608
   %i.p = cmpxchg ptr %i.a, i64 %.sroa.02.0.us, i64 %4 acq_rel acquire, align 8 ; 2 uses
   %.sroa.18.0.in.i.us = extractvalue { i64, i1 } %i.p, 1
   %.sroa.01.0.i.us = extractvalue { i64, i1 } %i.p, 0
@@ -418,12 +418,12 @@ bb.a:
   %i.m = inttoptr i64 %i.l to ptr
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %i.g
   store i32 %.sroa.07.0.us.i, ptr %i.n, align 4
-  %1 = add i64 %.sroa.02.0.us.i, 16777215
-  %i.o = and i64 %1, 16777215
-  %i.p = add i64 %.sroa.02.0.us.i, 16777216
-  %i.q = and i64 %i.p, 1099494850560
-  %i.r = or disjoint i64 %i.q, %i.o
-  %2 = or disjoint i64 %i.r, %i.j
+  %i.o = and i64 %.sroa.02.0.us.i, 549747425279
+  %i.p = add nuw nsw i64 %i.o, 25165823
+  %i.q = and i64 %.sroa.02.0.us.i, 549764202496
+  %1 = xor i64 %i.p, %i.q
+  %i.r = or disjoint i64 %1, %i.j
+  %2 = xor i64 %i.r, 8388608
   %i.s = cmpxchg ptr %i.d, i64 %.sroa.02.0.us.i, i64 %2 acq_rel acquire, align 8 ; 2 uses
   %.sroa.18.0.in.i.us.i = extractvalue { i64, i1 } %i.s, 1
   %.sroa.01.0.i.us.i = extractvalue { i64, i1 } %i.s, 0

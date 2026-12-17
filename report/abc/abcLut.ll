@@ -204,10 +204,10 @@ bb.v:                                             ; preds = %bb.u, %._crit_edge.
 
 Abc_NodeLutMap.exit:                              ; preds = %bb.v, %bb.s
   %i.fg = phi i32 [ %i.ds, %bb.s ], [ %i.ff, %bb.v ] ; 2 uses
-  %i.fh = and i32 %i.fg, -4096
+  %i.fh = and i32 %i.fg, 2147481599
   %i.fi = add nuw i32 %i.fh, 4096
-  %i.fj = and i32 %i.fg, 4095
-  %4 = or disjoint i32 %i.fi, %i.fj
+  %i.fj = and i32 %i.fg, -2147481600
+  %4 = xor i32 %i.fi, %i.fj
   store i32 %4, ptr %i.dp, align 4
   %i.fk = tail call ptr @Abc_NodeFindCut(ptr noundef %i.cl, ptr noundef nonnull %i.dg, i32 noundef 0) #18 ; 8 uses
   store ptr %i.fk, ptr %i.cv, align 8, !tbaa !56

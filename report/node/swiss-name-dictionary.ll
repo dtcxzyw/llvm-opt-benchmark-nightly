@@ -204,11 +204,11 @@ _ZN2v88internal6Object9FilterKeyENS0_6TaggedIS1_EENS0_14PropertyFilterE.exit: ; 
 
 _ZN2v88internal19SwissNameDictionary5ToKeyENS0_13ReadOnlyRootsENS0_13InternalIndexEPNS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %_ZN2v88internal8IsSymbolENS0_6TaggedINS0_6ObjectEEE.exit.i, %_ZN2v88internal19SwissNameDictionary13IndexIteratordeEv.exit, %_ZN2v88internal6Object9FilterKeyENS0_6TaggedIS1_EENS0_14PropertyFilterE.exit
   %.2 = phi i32 [ %.041, %_ZN2v88internal19SwissNameDictionary13IndexIteratordeEv.exit ], [ %spec.select, %_ZN2v88internal6Object9FilterKeyENS0_6TaggedIS1_EENS0_14PropertyFilterE.exit ], [ %.041, %_ZN2v88internal8IsSymbolENS0_6TaggedINS0_6ObjectEEE.exit.i ] ; 2 uses
-  %i.eh = and i64 %.sroa.017.040, -4294967296
-  %.sroa.017.4.insert.shift = add i64 %i.eh, 4294967296 ; 2 uses
-  %.sroa.017.4.insert.mask = and i64 %.sroa.017.040, 4294967295
-  %.sroa.017.4.insert.insert = or disjoint i64 %.sroa.017.4.insert.shift, %.sroa.017.4.insert.mask
-  %.sroa.017.4.extract.shift = lshr exact i64 %.sroa.017.4.insert.shift, 32
+  %i.eh = and i64 %.sroa.017.040, 9223372034707292159
+  %.sroa.017.4.insert.shift = add nuw i64 %i.eh, 4294967296
+  %.sroa.017.4.insert.mask = and i64 %.sroa.017.040, -9223372034707292160
+  %.sroa.017.4.insert.insert = xor i64 %.sroa.017.4.insert.shift, %.sroa.017.4.insert.mask ; 2 uses
+  %.sroa.017.4.extract.shift = lshr i64 %.sroa.017.4.insert.insert, 32
   %.sroa.017.4.extract.trunc = trunc nuw i64 %.sroa.017.4.extract.shift to i32 ; 2 uses
   %.not = icmp eq i32 %.sroa.010.0.insert.insert.i, %.sroa.017.4.extract.trunc
   br i1 %.not, label %._crit_edge, label %bb.g
@@ -407,11 +407,11 @@ bb.m:                                             ; preds = %_ZN2v88internal19Sw
   br i1 %i.dn, label %_ZN2v88internal19SwissNameDictionary5ToKeyENS0_13ReadOnlyRootsENS0_13InternalIndexEPNS0_6TaggedINS0_6ObjectEEE.exit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %_ZN2v88internal19SwissNameDictionary13IndexIteratordeEv.exit
-  %i.do = and i64 %.sroa.018.049, -4294967296
-  %.sroa.018.4.insert.shift = add i64 %i.do, 4294967296 ; 2 uses
-  %.sroa.018.4.insert.mask = and i64 %.sroa.018.049, 4294967295
-  %.sroa.018.4.insert.insert = or disjoint i64 %.sroa.018.4.insert.shift, %.sroa.018.4.insert.mask
-  %.sroa.018.4.extract.shift = lshr exact i64 %.sroa.018.4.insert.shift, 32
+  %i.do = and i64 %.sroa.018.049, 9223372034707292159
+  %.sroa.018.4.insert.shift = add nuw i64 %i.do, 4294967296
+  %.sroa.018.4.insert.mask = and i64 %.sroa.018.049, -9223372034707292160
+  %.sroa.018.4.insert.insert = xor i64 %.sroa.018.4.insert.shift, %.sroa.018.4.insert.mask ; 2 uses
+  %.sroa.018.4.extract.shift = lshr i64 %.sroa.018.4.insert.insert, 32
   %.sroa.018.4.extract.trunc = trunc nuw i64 %.sroa.018.4.extract.shift to i32 ; 2 uses
   %.not = icmp eq i32 %.sroa.010.0.insert.insert.i, %.sroa.018.4.extract.trunc
   br i1 %.not, label %.critedge, label %bb.g

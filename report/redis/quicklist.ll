@@ -202,10 +202,10 @@ bb.j:                                             ; preds = %_quicklistNodeAllow
   store i64 %i.bv, ptr %i.bt, align 8, !tbaa !39
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bs, i64 32 ; 2 uses
   %i.bx = load i32, ptr %i.bw, align 8            ; 2 uses
-  %3 = add i32 %i.bx, 1
-  %4 = and i32 %3, 65535
-  %i.by = and i32 %i.bx, -65536
-  %5 = or disjoint i32 %4, %i.by
+  %3 = and i32 %i.bx, 2147450879
+  %4 = add nuw nsw i32 %3, 1
+  %i.by = and i32 %i.bx, -2147450880
+  %5 = xor i32 %4, %i.by
   store i32 %5, ptr %i.bw, align 8
   %i.bz = load ptr, ptr %0, align 8, !tbaa !47
   %i.ca = icmp ne ptr %i.a, %i.bz
@@ -247,10 +247,10 @@ bb.a:
   %i.o = add i64 %i.n, %3
   store i64 %i.o, ptr %i.d, align 8, !tbaa !39
   %i.p = load i32, ptr %i.h, align 8              ; 2 uses
-  %5 = add i32 %i.p, 1
-  %6 = and i32 %5, 65535
-  %i.q = and i32 %i.p, -65536
-  %7 = or disjoint i32 %6, %i.q
+  %5 = and i32 %i.p, 2147450879
+  %6 = add nuw nsw i32 %5, 1
+  %i.q = and i32 %i.p, -2147450880
+  %7 = xor i32 %6, %i.q
   store i32 %7, ptr %i.h, align 8
   call void @__quicklistInsertNode(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.b, i32 noundef %4)
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -434,10 +434,10 @@ bb.j:                                             ; preds = %_quicklistNodeAllow
   store i64 %i.bw, ptr %i.bu, align 8, !tbaa !39
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bt, i64 32 ; 2 uses
   %i.by = load i32, ptr %i.bx, align 8            ; 2 uses
-  %3 = add i32 %i.by, 1
-  %4 = and i32 %3, 65535
-  %i.bz = and i32 %i.by, -65536
-  %5 = or disjoint i32 %4, %i.bz
+  %3 = and i32 %i.by, 2147450879
+  %4 = add nuw nsw i32 %3, 1
+  %i.bz = and i32 %i.by, -2147450880
+  %5 = xor i32 %4, %i.bz
   store i32 %5, ptr %i.bx, align 8
   %i.ca = load ptr, ptr %i.a, align 8, !tbaa !47
   %i.cb = icmp ne ptr %i.b, %i.ca
@@ -840,10 +840,10 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.v = add i64 %i.u, %storemerge
   store i64 %i.v, ptr %i.d, align 8, !tbaa !39
   %i.w = load i32, ptr %i.h, align 8              ; 2 uses
-  %4 = add i32 %i.w, 1
-  %5 = and i32 %4, 65535
-  %i.x = and i32 %i.w, -65536
-  %6 = or disjoint i32 %5, %i.x
+  %4 = and i32 %i.w, 2147450879
+  %5 = add nuw nsw i32 %4, 1
+  %i.x = and i32 %i.w, -2147450880
+  %6 = xor i32 %5, %i.x
   store i32 %6, ptr %i.h, align 8
   ret ptr %i.b
 }
@@ -1246,10 +1246,10 @@ bb.o:                                             ; preds = %bb.l
 
 __quicklistInsertNode.exit:                       ; preds = %bb.m, %bb.n, %bb.o
   %i.az = load i32, ptr %i.y, align 8             ; 2 uses
-  %5 = add i32 %i.az, 1
-  %6 = and i32 %5, 65535
-  %i.ba = and i32 %i.az, -65536
-  %7 = or disjoint i32 %6, %i.ba
+  %5 = and i32 %i.az, 2147450879
+  %6 = add nuw nsw i32 %5, 1
+  %i.ba = and i32 %i.az, -2147450880
+  %7 = xor i32 %6, %i.ba
   store i32 %7, ptr %i.y, align 8
   %i.bb = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
   %i.bc = load i64, ptr %i.bb, align 8, !tbaa !39
@@ -1652,13 +1652,13 @@ bb.au:                                            ; preds = %__quicklistDecompre
   %i.hk = sub i64 %i.hh, %i.hg
   %i.hl = add i64 %i.hk, %i.hj
   store i64 %i.hl, ptr %i.hi, align 8, !tbaa !39
-  %i.hm = load i32, ptr %i.be, align 8            ; 3 uses
-  %8 = add i32 %i.hm, 1
-  %9 = and i32 %8, 65535
-  %i.hn = and i32 %i.hm, -65536
-  %10 = or disjoint i32 %9, %i.hn
+  %i.hm = load i32, ptr %i.be, align 8            ; 2 uses
+  %8 = and i32 %i.hm, 2147450879
+  %9 = add nuw nsw i32 %8, 1                      ; 2 uses
+  %i.hn = and i32 %i.hm, -2147450880
+  %10 = xor i32 %9, %i.hn
   store i32 %10, ptr %i.be, align 8
-  %i.ho = and i32 %i.hm, 1245184
+  %i.ho = and i32 %9, 1245184
   %or.cond309 = icmp eq i32 %i.ho, 1114112
   br i1 %or.cond309, label %bb.av, label %.critedge
 
@@ -1734,13 +1734,13 @@ bb.bb:                                            ; preds = %__quicklistDecompre
   %i.iz = sub i64 %i.iw, %i.iv
   %i.ja = add i64 %i.iz, %i.iy
   store i64 %i.ja, ptr %i.ix, align 8, !tbaa !39
-  %i.jb = load i32, ptr %i.be, align 8            ; 3 uses
-  %11 = add i32 %i.jb, 1
-  %12 = and i32 %11, 65535
-  %i.jc = and i32 %i.jb, -65536
-  %13 = or disjoint i32 %12, %i.jc
+  %i.jb = load i32, ptr %i.be, align 8            ; 2 uses
+  %11 = and i32 %i.jb, 2147450879
+  %12 = add nuw nsw i32 %11, 1                    ; 2 uses
+  %i.jc = and i32 %i.jb, -2147450880
+  %13 = xor i32 %12, %i.jc
   store i32 %13, ptr %i.be, align 8
-  %i.jd = and i32 %i.jb, 1245184
+  %i.jd = and i32 %12, 1245184
   %or.cond311 = icmp eq i32 %i.jd, 1114112
   br i1 %or.cond311, label %bb.bc, label %.critedge
 
@@ -1822,13 +1822,13 @@ bb.bj:                                            ; preds = %__quicklistDecompre
   %i.ks = add i64 %i.kr, %i.kq
   store i64 %i.ks, ptr %i.kp, align 8, !tbaa !39
   %i.kt = getelementptr inbounds nuw i8, ptr %i.jg, i64 32 ; 2 uses
-  %i.ku = load i32, ptr %i.kt, align 8            ; 3 uses
-  %14 = add i32 %i.ku, 1
-  %15 = and i32 %14, 65535
-  %i.kv = and i32 %i.ku, -65536
-  %16 = or disjoint i32 %15, %i.kv
+  %i.ku = load i32, ptr %i.kt, align 8            ; 2 uses
+  %14 = and i32 %i.ku, 2147450879
+  %15 = add nuw nsw i32 %14, 1                    ; 2 uses
+  %i.kv = and i32 %i.ku, -2147450880
+  %16 = xor i32 %15, %i.kv
   store i32 %16, ptr %i.kt, align 8
-  %i.kw = and i32 %i.ku, 1245184
+  %i.kw = and i32 %15, 1245184
   %i.kx = icmp eq i32 %i.kw, 1114112
   %or.cond313 = and i1 %i.jh, %i.kx
   br i1 %or.cond313, label %bb.bk, label %bb.bl
@@ -1885,13 +1885,13 @@ bb.br:                                            ; preds = %bb.bq, %bb.bp, %bb.
   %i.lv = add i64 %i.lu, %i.lt
   store i64 %i.lv, ptr %i.ls, align 8, !tbaa !39
   %i.lw = getelementptr inbounds nuw i8, ptr %i.lc, i64 32 ; 2 uses
-  %i.lx = load i32, ptr %i.lw, align 8            ; 3 uses
-  %17 = add i32 %i.lx, 1
-  %18 = and i32 %17, 65535
-  %i.ly = and i32 %i.lx, -65536
-  %19 = or disjoint i32 %18, %i.ly
+  %i.lx = load i32, ptr %i.lw, align 8            ; 2 uses
+  %17 = and i32 %i.lx, 2147450879
+  %18 = add nuw nsw i32 %17, 1                    ; 2 uses
+  %i.ly = and i32 %i.lx, -2147450880
+  %19 = xor i32 %18, %i.ly
   store i32 %19, ptr %i.lw, align 8
-  %i.lz = and i32 %i.lx, 1245184
+  %i.lz = and i32 %18, 1245184
   %i.ma = icmp eq i32 %i.lz, 1114112
   %or.cond317 = and i1 %i.ld, %i.ma
   br i1 %or.cond317, label %bb.bs, label %bb.bt
@@ -1932,10 +1932,10 @@ bb.bx:                                            ; preds = %bb.bw
   store i64 %i.mo, ptr %i.mm, align 8, !tbaa !39
   %i.mp = getelementptr inbounds nuw i8, ptr %i.mf, i64 32 ; 2 uses
   %i.mq = load i32, ptr %i.mp, align 8            ; 2 uses
-  %20 = add i32 %i.mq, 1
-  %21 = and i32 %20, 65535
-  %i.mr = and i32 %i.mq, -65536
-  %22 = or disjoint i32 %21, %i.mr
+  %20 = and i32 %i.mq, 2147450879
+  %21 = add nuw nsw i32 %20, 1
+  %i.mr = and i32 %i.mq, -2147450880
+  %22 = xor i32 %21, %i.mr
   store i32 %22, ptr %i.mp, align 8
   tail call void @__quicklistInsertNode(ptr noundef nonnull %i.b, ptr noundef nonnull %i.i, ptr noundef %i.mf, i32 noundef %4)
   br label %.critedge
@@ -1984,10 +1984,10 @@ bb.cd:                                            ; preds = %bb.cc, %bb.cb
   store i64 %i.nk, ptr %i.nh, align 8, !tbaa !39
   %i.nl = getelementptr inbounds nuw i8, ptr %i.my, i64 32 ; 2 uses
   %i.nm = load i32, ptr %i.nl, align 8            ; 2 uses
-  %23 = add i32 %i.nm, 1
-  %24 = and i32 %23, 65535
-  %i.nn = and i32 %i.nm, -65536
-  %25 = or disjoint i32 %24, %i.nn
+  %23 = and i32 %i.nm, 2147450879
+  %24 = add nuw nsw i32 %23, 1
+  %i.nn = and i32 %i.nm, -2147450880
+  %25 = xor i32 %24, %i.nn
   store i32 %25, ptr %i.nl, align 8
   tail call void @__quicklistInsertNode(ptr noundef nonnull %i.b, ptr noundef nonnull %i.i, ptr noundef nonnull %i.my, i32 noundef %4)
   %i.no = tail call ptr @_quicklistMergeNodes(ptr noundef nonnull %i.b, ptr noundef nonnull %i.i) ; 0 uses

@@ -205,10 +205,10 @@ _ZN5folly3f146detail8F14TableINS1_21VectorContainerPolicyINSt7__cxx1112basic_str
   store i64 0, ptr %i.ei, align 8, !tbaa !50
   store i8 0, ptr %i.eb, align 8, !tbaa !43
   %i.el = load i64, ptr %i.a, align 8, !tbaa !37  ; 2 uses
-  %i.em = and i64 %i.el, -256
-  %i.en = add i64 %i.em, 256
-  %i.eo = and i64 %i.el, 255
-  %6 = or disjoint i64 %i.en, %i.eo
+  %i.em = and i64 %i.el, 9223372036854775679
+  %i.en = add nuw i64 %i.em, 256
+  %i.eo = and i64 %i.el, -9223372036854775680
+  %6 = xor i64 %i.en, %i.eo
   store i64 %6, ptr %i.a, align 8, !tbaa !37
   br label %bb.o
 
@@ -611,10 +611,10 @@ _ZN5folly3f146detail8F14ChunkIjE6setTagEmm.exit:  ; preds = %_ZN5folly3f146detai
   %.sroa.8.1 = add i32 %.sroa.8.1.in, 1
   store i8 %i.bz, ptr %i.bv, align 1, !tbaa !43
   %i.ca = load i64, ptr %i.d, align 8, !tbaa !37  ; 2 uses
-  %i.cb = and i64 %i.ca, -256
-  %i.cc = add i64 %i.cb, 256
-  %i.cd = and i64 %i.ca, 255
-  %3 = or disjoint i64 %i.cc, %i.cd               ; 2 uses
+  %i.cb = and i64 %i.ca, 9223372036854775679
+  %i.cc = add nuw i64 %i.cb, 256
+  %i.cd = and i64 %i.ca, -9223372036854775680
+  %3 = xor i64 %i.cc, %i.cd                       ; 2 uses
   store i64 %3, ptr %i.d, align 8, !tbaa !37
   %i.ce = add i64 %.03561, 1
   %.not57 = icmp eq i32 %.sroa.0.1, 0
@@ -837,10 +837,10 @@ bb.m:                                             ; preds = %._crit_edge.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ch) ]
   store i32 %i.av, ptr %i.ch, align 4, !tbaa !34
   %i.cj = load i64, ptr %i.a, align 8, !tbaa !37  ; 2 uses
-  %i.ck = and i64 %i.cj, -256
-  %i.cl = add i64 %i.ck, 256
-  %i.cm = and i64 %i.cj, 255
-  %4 = or disjoint i64 %i.cl, %i.cm
+  %i.ck = and i64 %i.cj, 9223372036854775679
+  %i.cl = add nuw i64 %i.ck, 256
+  %i.cm = and i64 %i.cj, -9223372036854775680
+  %4 = xor i64 %i.cl, %i.cm
   store i64 %4, ptr %i.a, align 8, !tbaa !37
   %.not134 = icmp eq i32 %.sroa.093.2, 0
   br i1 %.not134, label %.loopexit, label %.lr.ph159, !llvm.loop !155
@@ -1126,10 +1126,10 @@ bb.z:                                             ; preds = %._crit_edge.i71
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ij) ]
   store i32 %i.cv, ptr %i.ij, align 4, !tbaa !34
   %i.il = load i64, ptr %i.a, align 8, !tbaa !37  ; 2 uses
-  %i.im = and i64 %i.il, -256
-  %i.in = add i64 %i.im, 256
-  %i.io = and i64 %i.il, 255
-  %5 = or disjoint i64 %i.in, %i.io
+  %i.im = and i64 %i.il, 9223372036854775679
+  %i.in = add nuw i64 %i.im, 256
+  %i.io = and i64 %i.il, -9223372036854775680
+  %5 = xor i64 %i.in, %i.io
   store i64 %5, ptr %i.a, align 8, !tbaa !37
   %.not133 = icmp eq i32 %.sroa.093.3, 0
   br i1 %.not133, label %.loopexit, label %.lr.ph155, !llvm.loop !156

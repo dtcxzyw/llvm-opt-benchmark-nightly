@@ -204,10 +204,10 @@ bb.aw:                                            ; preds = %bb.au, %bb.av
   store ptr %.1.i.i195, ptr %i.im, align 8, !tbaa !227
   %i.in = getelementptr inbounds nuw i8, ptr %.1.i809, i64 8
   store ptr %.1.i514851, ptr %i.in, align 8, !tbaa !90
-  %i.io = and i64 %i.hy, 255
-  %16 = and i64 %i.hy, -256
-  %17 = add i64 %16, 256
-  %18 = or disjoint i64 %17, %i.io
+  %i.io = and i64 %i.hy, 9223372036854775679
+  %16 = add nuw i64 %i.io, 256
+  %17 = and i64 %i.hy, -9223372036854775680
+  %18 = xor i64 %16, %17
   store i64 %18, ptr %.1.i809, align 8, !tbaa !80
   br label %_ZN13duckdb_yyjsonL22yyjson_mut_obj_add_objEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKc.exit199.thread
 
@@ -348,10 +348,10 @@ bb.bf:                                            ; preds = %bb.bd, %bb.be
   %i.kf = getelementptr inbounds nuw i8, ptr %.1.i556936, i64 16
   store ptr %.1.i.i, ptr %i.kf, align 8, !tbaa !227
   store ptr %.1.i556936, ptr %i.it, align 8, !tbaa !90
-  %i.kg = and i64 %i.js, 255
-  %19 = and i64 %i.js, -256
-  %20 = add i64 %19, 256
-  %21 = or disjoint i64 %20, %i.kg
+  %i.kg = and i64 %i.js, 9223372036854775679
+  %19 = add nuw i64 %i.kg, 256
+  %20 = and i64 %i.js, -9223372036854775680
+  %21 = xor i64 %19, %20
   store i64 %21, ptr %i.ip, align 8, !tbaa !80
   br i1 %.not.i164, label %_ZN13duckdb_yyjsonL22yyjson_mut_obj_add_strEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKcS5_.exit.thread, label %.noexc204, !prof !105
 
@@ -543,10 +543,10 @@ bb.bs:                                            ; preds = %bb.bq, %bb.br
   store ptr %.1.i602, ptr %i.mr, align 8, !tbaa !227
   %i.ms = getelementptr inbounds nuw i8, ptr %i.mc, i64 8
   store ptr %.1.i469970, ptr %i.ms, align 8, !tbaa !90
-  %i.mt = and i64 %i.md, 255
-  %22 = and i64 %i.md, -256
-  %23 = add i64 %22, 256
-  %24 = or disjoint i64 %23, %i.mt
+  %i.mt = and i64 %i.md, 9223372036854775679
+  %22 = add nuw i64 %i.mt, 256
+  %23 = and i64 %i.md, -9223372036854775680
+  %24 = xor i64 %22, %23
   store i64 %24, ptr %i.mc, align 8, !tbaa !80
   br label %_ZN13duckdb_yyjsonL22yyjson_mut_obj_add_arrEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKc.exit213.thread
 
@@ -721,10 +721,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i661: ; preds 
   br i1 %i.ox, label %bb.cb, label %_ZN13duckdb_yyjsonL25yyjson_mut_arr_add_strcpyEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKc.exit, !prof !223
 
 bb.cb:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i661
-  %i.oy = and i64 %i.ov, 254
-  %25 = and i64 %i.ov, -256
-  %26 = add i64 %25, 256
-  %27 = or disjoint i64 %26, %i.oy
+  %i.oy = and i64 %i.ov, 9223372036854775678
+  %25 = add nuw i64 %i.oy, 256
+  %26 = and i64 %i.ov, -9223372036854775680
+  %27 = xor i64 %25, %26
   store i64 %27, ptr %i.mv, align 8, !tbaa !80
   %i.oz = icmp ult i64 %i.ov, 256
   br i1 %i.oz, label %bb.cd, label %bb.cc
@@ -863,10 +863,10 @@ bb.cn:                                            ; preds = %bb.cl, %bb.cm
   store ptr %.1.i608, ptr %i.qh, align 8, !tbaa !227
   %i.qi = getelementptr inbounds nuw i8, ptr %i.mu, i64 8
   store ptr %.1.i4731064, ptr %i.qi, align 8, !tbaa !90
-  %i.qj = and i64 %i.pt, 255
-  %28 = and i64 %i.pt, -256
-  %29 = add i64 %28, 256
-  %30 = or disjoint i64 %29, %i.qj
+  %i.qj = and i64 %i.pt, 9223372036854775679
+  %28 = add nuw i64 %i.qj, 256
+  %29 = and i64 %i.pt, -9223372036854775680
+  %30 = xor i64 %28, %29
   store i64 %30, ptr %i.mu, align 8, !tbaa !80
   br label %_ZN13duckdb_yyjsonL22yyjson_mut_obj_add_arrEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKc.exit.thread
 
@@ -929,10 +929,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i: ; preds = %
   br i1 %i.rh, label %bb.cr, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit613, !prof !239
 
 bb.cr:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i
-  %i.ri = and i64 %i.rf, 254
-  %31 = and i64 %i.rf, -256
-  %32 = add i64 %31, 256
-  %33 = or disjoint i64 %32, %i.ri
+  %i.ri = and i64 %i.rf, 9223372036854775678
+  %31 = add nuw i64 %i.ri, 256
+  %32 = and i64 %i.rf, -9223372036854775680
+  %33 = xor i64 %31, %32
   store i64 %33, ptr %i.qk, align 8, !tbaa !80
   %i.rj = icmp ult i64 %i.rf, 256
   br i1 %i.rj, label %bb.ct, label %bb.cs
@@ -994,10 +994,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i634: ; preds 
   br i1 %i.sd, label %bb.cw, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit615, !prof !239
 
 bb.cw:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i634
-  %i.se = and i64 %i.sb, 254
-  %34 = and i64 %i.sb, -256
-  %35 = add i64 %34, 256
-  %36 = or disjoint i64 %35, %i.se
+  %i.se = and i64 %i.sb, 9223372036854775678
+  %34 = add nuw i64 %i.se, 256
+  %35 = and i64 %i.sb, -9223372036854775680
+  %36 = xor i64 %34, %35
   store i64 %36, ptr %i.qk, align 8, !tbaa !80
   %i.sf = icmp ult i64 %i.sb, 256
   br i1 %i.sf, label %bb.cy, label %bb.cx
@@ -1059,10 +1059,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i637: ; preds 
   br i1 %i.sz, label %bb.db, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit617, !prof !239
 
 bb.db:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i637
-  %i.ta = and i64 %i.sx, 254
-  %37 = and i64 %i.sx, -256
-  %38 = add i64 %37, 256
-  %39 = or disjoint i64 %38, %i.ta
+  %i.ta = and i64 %i.sx, 9223372036854775678
+  %37 = add nuw i64 %i.ta, 256
+  %38 = and i64 %i.sx, -9223372036854775680
+  %39 = xor i64 %37, %38
   store i64 %39, ptr %i.qk, align 8, !tbaa !80
   %i.tb = icmp ult i64 %i.sx, 256
   br i1 %i.tb, label %bb.dd, label %bb.dc
@@ -1124,10 +1124,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i640: ; preds 
   br i1 %i.tv, label %bb.dg, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250, !prof !239
 
 bb.dg:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i640
-  %i.tw = and i64 %i.tt, 254
-  %40 = and i64 %i.tt, -256
-  %41 = add i64 %40, 256
-  %42 = or disjoint i64 %41, %i.tw
+  %i.tw = and i64 %i.tt, 9223372036854775678
+  %40 = add nuw i64 %i.tw, 256
+  %41 = and i64 %i.tt, -9223372036854775680
+  %42 = xor i64 %40, %41
   store i64 %42, ptr %i.qk, align 8, !tbaa !80
   %i.tx = icmp ult i64 %i.tt, 256
   br i1 %i.tx, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250.sink.split, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250.sink.split.sink.split
@@ -1175,10 +1175,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i643: ; preds 
   br i1 %i.uk, label %bb.dk, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit621, !prof !239
 
 bb.dk:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i643
-  %i.ul = and i64 %i.ui, 254
-  %43 = and i64 %i.ui, -256
-  %44 = add i64 %43, 256
-  %45 = or disjoint i64 %44, %i.ul
+  %i.ul = and i64 %i.ui, 9223372036854775678
+  %43 = add nuw i64 %i.ul, 256
+  %44 = and i64 %i.ui, -9223372036854775680
+  %45 = xor i64 %43, %44
   store i64 %45, ptr %i.qk, align 8, !tbaa !80
   %i.um = icmp ult i64 %i.ui, 256
   br i1 %i.um, label %bb.dm, label %bb.dl
@@ -1240,10 +1240,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i646: ; preds 
   br i1 %i.vg, label %bb.dp, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit623, !prof !239
 
 bb.dp:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i646
-  %i.vh = and i64 %i.ve, 254
-  %46 = and i64 %i.ve, -256
-  %47 = add i64 %46, 256
-  %48 = or disjoint i64 %47, %i.vh
+  %i.vh = and i64 %i.ve, 9223372036854775678
+  %46 = add nuw i64 %i.vh, 256
+  %47 = and i64 %i.ve, -9223372036854775680
+  %48 = xor i64 %46, %47
   store i64 %48, ptr %i.qk, align 8, !tbaa !80
   %i.vi = icmp ult i64 %i.ve, 256
   br i1 %i.vi, label %bb.dr, label %bb.dq
@@ -1305,10 +1305,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i649: ; preds 
   br i1 %i.wc, label %bb.du, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit625, !prof !239
 
 bb.du:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i649
-  %i.wd = and i64 %i.wa, 254
-  %49 = and i64 %i.wa, -256
-  %50 = add i64 %49, 256
-  %51 = or disjoint i64 %50, %i.wd
+  %i.wd = and i64 %i.wa, 9223372036854775678
+  %49 = add nuw i64 %i.wd, 256
+  %50 = and i64 %i.wa, -9223372036854775680
+  %51 = xor i64 %49, %50
   store i64 %51, ptr %i.qk, align 8, !tbaa !80
   %i.we = icmp ult i64 %i.wa, 256
   br i1 %i.we, label %bb.dw, label %bb.dv
@@ -1370,10 +1370,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i652: ; preds 
   br i1 %i.wy, label %bb.dz, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit627, !prof !239
 
 bb.dz:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i652
-  %i.wz = and i64 %i.ww, 254
-  %52 = and i64 %i.ww, -256
-  %53 = add i64 %52, 256
-  %54 = or disjoint i64 %53, %i.wz
+  %i.wz = and i64 %i.ww, 9223372036854775678
+  %52 = add nuw i64 %i.wz, 256
+  %53 = and i64 %i.ww, -9223372036854775680
+  %54 = xor i64 %52, %53
   store i64 %54, ptr %i.qk, align 8, !tbaa !80
   %i.xa = icmp ult i64 %i.ww, 256
   br i1 %i.xa, label %bb.eb, label %bb.ea
@@ -1435,10 +1435,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i655: ; preds 
   br i1 %i.xu, label %bb.ee, label %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit629, !prof !239
 
 bb.ee:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i655
-  %i.xv = and i64 %i.xs, 254
-  %55 = and i64 %i.xs, -256
-  %56 = add i64 %55, 256
-  %57 = or disjoint i64 %56, %i.xv
+  %i.xv = and i64 %i.xs, 9223372036854775678
+  %55 = add nuw i64 %i.xv, 256
+  %56 = and i64 %i.xs, -9223372036854775680
+  %57 = xor i64 %55, %56
   store i64 %57, ptr %i.qk, align 8, !tbaa !80
   %i.xw = icmp ult i64 %i.xs, 256
   br i1 %i.xw, label %bb.eg, label %bb.ef
@@ -1500,10 +1500,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i658: ; preds 
   br i1 %i.yq, label %bb.ej, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250, !prof !239
 
 bb.ej:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i658
-  %i.yr = and i64 %i.yo, 254
-  %58 = and i64 %i.yo, -256
-  %59 = add i64 %58, 256
-  %60 = or disjoint i64 %59, %i.yr
+  %i.yr = and i64 %i.yo, 9223372036854775678
+  %58 = add nuw i64 %i.yr, 256
+  %59 = and i64 %i.yo, -9223372036854775680
+  %60 = xor i64 %58, %59
   store i64 %60, ptr %i.qk, align 8, !tbaa !80
   %i.ys = icmp ult i64 %i.yo, 256
   br i1 %i.ys, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250.sink.split, label %_ZN13duckdb_yyjsonL23yyjson_mut_arr_add_realEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEd.exit250.sink.split.sink.split
@@ -1656,10 +1656,10 @@ bb.et:                                            ; preds = %bb.es
   store ptr %i.zg, ptr %i.aal, align 8, !tbaa !227
   %i.aam = getelementptr inbounds nuw i8, ptr %i.mu, i64 8
   store ptr %.1.i269, ptr %i.aam, align 8, !tbaa !90
-  %i.aan = and i64 %i.zx, 255
-  %61 = and i64 %i.zx, -256
-  %62 = add i64 %61, 256
-  %63 = or disjoint i64 %62, %i.aan
+  %i.aan = and i64 %i.zx, 9223372036854775679
+  %61 = add nuw i64 %i.aan, 256
+  %62 = and i64 %i.zx, -9223372036854775680
+  %63 = xor i64 %61, %62
   store i64 %63, ptr %i.mu, align 8, !tbaa !80
   br label %_ZN13duckdb_yyjsonL18yyjson_mut_obj_addEPNS_14yyjson_mut_valES1_S1_.exit290
 

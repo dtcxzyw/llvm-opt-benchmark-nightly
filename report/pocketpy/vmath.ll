@@ -204,19 +204,19 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.0.0.copyload.i = load i64, ptr %i.e, align 8, !tbaa !13 ; 2 uses
-  %.sroa.419.0.extract.shift = and i64 %.sroa.0.0.copyload.i, -4294967296
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.0.0.copyload.i13 = load i64, ptr %i.f, align 8, !tbaa !13 ; 2 uses
-  %2 = add i64 %.sroa.0.0.copyload.i13, %.sroa.0.0.copyload.i
-  %3 = add i64 %.sroa.0.0.copyload.i13, %.sroa.419.0.extract.shift
-  %4 = tail call ptr (...) @py_retval() #16       ; 3 uses
-  %.sroa.4.0.insert.ext = and i64 %3, -4294967296
-  %.sroa.0.0.insert.ext = and i64 %2, 4294967295
-  %.sroa.0.0.insert.insert = or disjoint i64 %.sroa.4.0.insert.ext, %.sroa.0.0.insert.ext
-  store i16 74, ptr %4, align 8, !tbaa !11
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 2
+  %2 = tail call ptr (...) @py_retval() #16       ; 3 uses
+  %3 = and i64 %.sroa.0.0.copyload.i13, 9223372034707292159
+  %4 = and i64 %.sroa.0.0.copyload.i, 9223372034707292159
+  %5 = add nuw i64 %3, %4
+  %6 = xor i64 %.sroa.0.0.copyload.i13, %.sroa.0.0.copyload.i
+  %.sroa.0.0.insert.ext = and i64 %6, -9223372034707292160
+  %.sroa.0.0.insert.insert = xor i64 %5, %.sroa.0.0.insert.ext
+  store i16 74, ptr %2, align 8, !tbaa !11
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 2
   store i8 0, ptr %i.g, align 2, !tbaa !12
-  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %.sroa.0.0.insert.insert, ptr %i.h, align 8, !tbaa !13
   br label %bb.f
 
@@ -619,12 +619,12 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.01.0.copyload.i19 = load i64, ptr %i.f, align 8, !tbaa !13 ; 2 uses
   %.sroa.22.0..sroa_idx.i20 = getelementptr inbounds nuw i8, ptr %1, i64 40
   %.sroa.22.0.copyload.i21 = load i32, ptr %.sroa.22.0..sroa_idx.i20, align 8, !tbaa !13
-  %2 = add i64 %.sroa.01.0.copyload.i19, %.sroa.01.0.copyload.i
-  %.sroa.0.0.insert.ext = and i64 %2, 4294967295
-  %.sroa.028.4.extract.shift = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %3 = add i64 %.sroa.01.0.copyload.i19, %.sroa.028.4.extract.shift
-  %.sroa.0.4.insert.ext = and i64 %3, -4294967296
-  %.sroa.0.4.insert.insert = or disjoint i64 %.sroa.0.0.insert.ext, %.sroa.0.4.insert.ext
+  %2 = and i64 %.sroa.01.0.copyload.i19, 9223372034707292159
+  %.sroa.0.0.insert.ext = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %3 = add nuw i64 %2, %.sroa.0.0.insert.ext
+  %4 = xor i64 %.sroa.01.0.copyload.i19, %.sroa.01.0.copyload.i
+  %.sroa.0.4.insert.ext = and i64 %4, -9223372034707292160
+  %.sroa.0.4.insert.insert = xor i64 %3, %.sroa.0.4.insert.ext
   %i.g = add nsw i32 %.sroa.22.0.copyload.i21, %.sroa.22.0.copyload.i
   %i.h = tail call ptr (...) @py_retval() #16     ; 4 uses
   store i16 75, ptr %i.h, align 8, !tbaa !11
@@ -1027,12 +1027,12 @@ bb.e:                                             ; preds = %bb.c
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.g = load <2 x i64>, ptr %i.e, align 8, !tbaa !13 ; 2 uses
   %i.h = load <2 x i64>, ptr %i.f, align 8, !tbaa !13 ; 2 uses
-  %2 = add <2 x i64> %i.h, %i.g
-  %i.i = and <2 x i64> %2, splat (i64 4294967295)
-  %3 = and <2 x i64> %i.g, splat (i64 -4294967296)
-  %4 = add <2 x i64> %i.h, %3
-  %i.j = and <2 x i64> %4, splat (i64 -4294967296)
-  %5 = or disjoint <2 x i64> %i.i, %i.j
+  %2 = and <2 x i64> %i.h, splat (i64 9223372034707292159)
+  %i.i = and <2 x i64> %i.g, splat (i64 9223372034707292159)
+  %3 = add nuw <2 x i64> %2, %i.i
+  %4 = xor <2 x i64> %i.h, %i.g
+  %i.j = and <2 x i64> %4, splat (i64 -9223372034707292160)
+  %5 = xor <2 x i64> %3, %i.j
   %i.k = tail call ptr (...) @py_retval() #16     ; 3 uses
   store i16 76, ptr %i.k, align 8, !tbaa !11
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 2

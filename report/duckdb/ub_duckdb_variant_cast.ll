@@ -205,10 +205,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i: ; preds = %
   br i1 %i.ao, label %bb.m, label %_ZN13duckdb_yyjsonL21yyjson_mut_arr_appendEPNS_14yyjson_mut_valES1_.exit.i, !prof !309
 
 bb.m:                                             ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i
-  %i.ap = and i64 %i.aj, 254
-  %4 = and i64 %i.aj, -256
-  %5 = add i64 %4, 256
-  %6 = or disjoint i64 %5, %i.ap                  ; 2 uses
+  %i.ap = and i64 %i.aj, 9223372036854775678
+  %4 = add nuw i64 %i.ap, 256
+  %5 = and i64 %i.aj, -9223372036854775680
+  %6 = xor i64 %4, %5                             ; 2 uses
   store i64 %6, ptr %.1.i.i, align 8, !tbaa !278
   %i.aq = icmp ult i64 %i.aj, 256
   br i1 %i.aq, label %bb.o, label %bb.n

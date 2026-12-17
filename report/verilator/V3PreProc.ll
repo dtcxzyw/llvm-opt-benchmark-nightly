@@ -205,10 +205,10 @@ _ZN8FileLine9linenoIncEv.exit.i:                  ; preds = %bb.c, %bb.b
   store i64 %i.ai, ptr %i.af, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %i.x, i64 4 ; 2 uses
   %i.ak = load i32, ptr %i.aj, align 4            ; 2 uses
-  %i.al = and i32 %i.ak, -2
-  %i.am = add i32 %i.al, 2
-  %i.an = and i32 %i.ak, 1
-  %0 = or disjoint i32 %i.am, %i.an
+  %i.al = and i32 %i.ak, 2147483646
+  %i.am = add nuw i32 %i.al, 2
+  %i.an = and i32 %i.ak, -2147483647
+  %0 = xor i32 %i.am, %i.an
   store i32 %0, ptr %i.aj, align 4
   br label %_ZN8V3PreLex9linenoIncEv.exit
 
@@ -611,10 +611,10 @@ _ZN8FileLine9linenoIncEv.exit:                    ; preds = %bb.bf, %bb.bg
   store i64 %i.ir, ptr %i.io, align 8
   %i.is = getelementptr inbounds nuw i8, ptr %i.ig, i64 4 ; 2 uses
   %i.it = load i32, ptr %i.is, align 4            ; 2 uses
-  %i.iu = and i32 %i.it, -2
-  %i.iv = add i32 %i.iu, 2
-  %i.iw = and i32 %i.it, 1
-  %10 = or disjoint i32 %i.iv, %i.iw
+  %i.iu = and i32 %i.it, 2147483646
+  %i.iv = add nuw i32 %i.iu, 2
+  %i.iw = and i32 %i.it, -2147483647
+  %10 = xor i32 %i.iv, %i.iw
   store i32 %10, ptr %i.is, align 4
   br label %bb.bi
 

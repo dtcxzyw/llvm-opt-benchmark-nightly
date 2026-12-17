@@ -205,11 +205,11 @@ bb.e:                                             ; preds = %bb.d
 
 .critedge81.thread.i:                             ; preds = %.critedge81.thread.i.loopexit, %bb.d
   %i.r = phi ptr [ %i.q, %.critedge81.thread.i.loopexit ], [ %i.n, %bb.d ]
-  %i.s = and i64 %i.k, 1152921504606846975
-  %narrow.i = and i64 %i.k, -1152921504606846976
-  %2 = add i64 %narrow.i, 1152921504606846976
-  %3 = or disjoint i64 %2, %i.s
-  store volatile i64 %3, ptr %i.r, align 8
+  %i.s = and i64 %i.k, 8646911284551352319
+  %2 = add nuw i64 %i.s, 1152921504606846976
+  %3 = and i64 %i.k, -8646911284551352320
+  %4 = xor i64 %2, %3
+  store volatile i64 %4, ptr %i.r, align 8
   br label %bb.j
 
 bb.f:                                             ; preds = %.critedge81.i
