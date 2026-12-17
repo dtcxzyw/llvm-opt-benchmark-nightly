@@ -205,34 +205,25 @@ bb.q:                                             ; preds = %bb.p, %thread-pre-s
   %i.fa = sext i32 %i.ey to i64                   ; 2 uses
   %i.fb = getelementptr inbounds [12 x i8], ptr %i.ez, i64 %i.fa
   %i.fc = getelementptr inbounds nuw i8, ptr %i.fb, i64 9 ; 2 uses
-  %i.fd = load i24, ptr %i.fc, align 1            ; 5 uses
+  %i.fd = load i24, ptr %i.fc, align 1            ; 4 uses
   br i1 %.not58, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.fe = icmp ult i24 %i.fd, -1212416
-  br i1 %i.fe, label %1, label %bb.t
-
-1:                                                ; preds = %bb.r
-  %2 = and i24 %i.fd, -4096
-  %3 = add nuw i24 %2, 1048576
-  br label %.sink.split
+  br i1 %i.fe, label %.sink.split, label %bb.t
 
 bb.s:                                             ; preds = %bb.q
   %i.ff = and i24 %i.fd, 4088
   %i.fg = icmp samesign ult i24 %i.ff, 3800
-  br i1 %i.fg, label %4, label %bb.t
+  br i1 %i.fg, label %.sink.split, label %bb.t
 
-4:                                                ; preds = %bb.s
-  %narrow59 = add i24 %i.fd, 256
-  %5 = and i24 %narrow59, 4095
-  br label %.sink.split
-
-.sink.split:                                      ; preds = %1, %4
-  %.sink86 = phi i24 [ -4096, %4 ], [ 4095, %1 ]
-  %.sink84 = phi i24 [ %5, %4 ], [ %3, %1 ]
-  %i.fh = and i24 %i.fd, %.sink86
-  %6 = or disjoint i24 %.sink84, %i.fh
-  store i24 %6, ptr %i.fc, align 1
+.sink.split:                                      ; preds = %bb.s, %bb.r
+  %.sink86 = phi i24 [ 1048576, %bb.r ], [ 256, %bb.s ]
+  %1 = and i24 %i.fd, 8386559
+  %2 = add nuw i24 %1, %.sink86
+  %i.fh = and i24 %i.fd, -8386560
+  %3 = xor i24 %2, %i.fh
+  store i24 %3, ptr %i.fc, align 1
   br label %bb.t
 
 bb.t:                                             ; preds = %.sink.split, %bb.s, %bb.r

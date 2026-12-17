@@ -202,7 +202,6 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not146, label %._crit_edge.thread, label %.lr.ph
 
 ._crit_edge.thread:                               ; preds = %bb.c
-  %.pre155 = and i64 %2, -4294967296
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.b, i64 %i.g
   %i.k = getelementptr inbounds i8, ptr %i.j, i64 -8
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !16
@@ -215,10 +214,10 @@ bb.c:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 6 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 6 uses
-  %.sroa.7107.0.insert.shift113 = and i64 %2, -4294967296 ; 3 uses
-  %i.s = add i64 %2, 1
-  %.sroa.0.0.insert.ext.i62 = and i64 %i.s, 4294967295
-  %.sroa.0.0.insert.insert.i63 = or disjoint i64 %.sroa.0.0.insert.ext.i62, %.sroa.7107.0.insert.shift113 ; 2 uses
+  %.sroa.7107.0.insert.shift113 = and i64 %2, 9223372034707292159
+  %i.s = add nuw nsw i64 %.sroa.7107.0.insert.shift113, 1
+  %.sroa.0.0.insert.ext.i62 = and i64 %2, -9223372034707292160
+  %.sroa.0.0.insert.insert.i63 = xor i64 %i.s, %.sroa.0.0.insert.ext.i62 ; 2 uses
   %i.t = load ptr, ptr %i.b, align 8, !tbaa !16   ; 2 uses
   %i.u = load i32, ptr %i.n, align 4, !tbaa !60
   store i32 %i.u, ptr %i.o, align 8, !tbaa !61
@@ -334,7 +333,6 @@ bb.k:                                             ; preds = %._crit_edge
 
 _ZN4llvm11raw_ostreamlsENS_9StringRefE.exit:      ; preds = %._crit_edge.thread, %bb.j, %bb.k
   %i.bs = phi ptr [ %i.bf, %bb.j ], [ %i.bf, %bb.k ], [ %i.l, %._crit_edge.thread ]
-  %.sroa.7107.0.insert.shift109.pre-phi161 = phi i64 [ %.sroa.7107.0.insert.shift113, %bb.j ], [ %.sroa.7107.0.insert.shift113, %bb.k ], [ %.pre155, %._crit_edge.thread ]
   %.0.i = phi ptr [ %i.bp, %bb.j ], [ %i.bg, %bb.k ], [ %i.m, %._crit_edge.thread ] ; 3 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.0.i, i64 24
   %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !62
@@ -358,9 +356,10 @@ bb.m:                                             ; preds = %_ZN4llvm11raw_ostre
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
 _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.l, %bb.m
-  %i.ce = add i64 %2, 1
-  %.sroa.0.0.insert.ext.i = and i64 %i.ce, 4294967295
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.7107.0.insert.shift109.pre-phi161, %.sroa.0.0.insert.ext.i
+  %3 = and i64 %2, 9223372034707292159
+  %i.ce = add nuw nsw i64 %3, 1
+  %.sroa.0.0.insert.ext.i = and i64 %2, -9223372034707292160
+  %.sroa.0.0.insert.insert.i = xor i64 %i.ce, %.sroa.0.0.insert.ext.i
   tail call void @_ZN4llvm19DecoderTableEmitter8emitNodeEPKNS_15DecoderTreeNodeENS_6indentE(ptr noundef nonnull align 8 dereferenceable(132) %0, ptr noundef %i.bs, i64 %.sroa.0.0.insert.insert.i)
   %i.cf = tail call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm19DecoderTableEmitter11emitCommentENS_6indentE(ptr noundef nonnull align 8 dereferenceable(132) %0, i64 %2) ; 3 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 24

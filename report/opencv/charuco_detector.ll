@@ -204,16 +204,14 @@ bb.bd:                                            ; preds = %bb.bb
 
 bb.be:                                            ; preds = %bb.ay, %bb.ba, %bb.bc, %bb.bd
   %.0.i = phi ptr [ %i.dc, %bb.ay ], [ %i.dk, %bb.ba ], [ %i.dr, %bb.bc ], [ %i.eb, %bb.bd ]
-  %i.ec = load i64, ptr %.0.i, align 4, !tbaa !28 ; 4 uses
-  %20 = add i64 %i.ec, 4294967293
-  %i.ed = and i64 %i.ec, -4294967296              ; 3 uses
-  %.sroa.2.0.insert.shift.i = add i64 %i.ed, -12884901888
-  %.sroa.0.0.insert.ext.i = and i64 %20, 4294967295
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.shift.i, %.sroa.0.0.insert.ext.i
-  %21 = add i64 %i.ec, 3
-  %.sroa.2.0.insert.shift.i105 = add i64 %i.ed, 12884901888
-  %.sroa.0.0.insert.ext.i106 = and i64 %21, 4294967295
-  %.sroa.0.0.insert.insert.i107 = or disjoint i64 %.sroa.2.0.insert.shift.i105, %.sroa.0.0.insert.ext.i106
+  %i.ec = load i64, ptr %.0.i, align 4, !tbaa !28 ; 2 uses
+  %i.ed = and i64 %i.ec, 9223372034707292159      ; 3 uses
+  %.sroa.2.0.insert.shift.i = add nuw i64 %i.ed, 9223372026117357565
+  %.sroa.0.0.insert.ext.i = and i64 %i.ec, -9223372034707292160 ; 3 uses
+  %20 = xor i64 %.sroa.0.0.insert.ext.i, %.sroa.2.0.insert.shift.i
+  %.sroa.0.0.insert.insert.i = xor i64 %20, -9223372034707292160
+  %.sroa.2.0.insert.shift.i105 = add nuw i64 %i.ed, 12884901891
+  %.sroa.0.0.insert.insert.i107 = xor i64 %.sroa.2.0.insert.shift.i105, %.sroa.0.0.insert.ext.i
   invoke void @_ZN2cv9rectangleERKNS_17_InputOutputArrayENS_6Point_IiEES4_RKNS_7Scalar_IdEEiii(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 %.sroa.0.0.insert.insert.i, i64 %.sroa.0.0.insert.insert.i107, ptr noundef nonnull align 8 dereferenceable(32) %3, i32 noundef 1, i32 noundef 16, i32 noundef 0)
           to label %bb.bf unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -331,10 +329,9 @@ bb.bs:                                            ; preds = %bb.bp
           to label %bb.bt unwind label %bb.br
 
 bb.bt:                                            ; preds = %bb.bs, %bb.bq
-  %22 = add i64 %i.ec, 5
-  %.sroa.2.0.insert.ext.i111 = add i64 %i.ed, -21474836480
-  %.sroa.0.0.insert.ext.i113 = and i64 %22, 4294967295
-  %.sroa.0.0.insert.insert.i114 = or disjoint i64 %.sroa.2.0.insert.ext.i111, %.sroa.0.0.insert.ext.i113
+  %.sroa.2.0.insert.ext.i111 = add nuw i64 %i.ed, 9223372015379939333
+  %21 = xor i64 %.sroa.0.0.insert.ext.i, %.sroa.2.0.insert.ext.i111
+  %.sroa.0.0.insert.insert.i114 = xor i64 %21, -9223372036854775808
   %i.fx = load <2 x double>, ptr %3, align 8, !tbaa !114
   store <2 x double> %i.fx, ptr %19, align 16, !tbaa !114
   %i.fy = load <2 x double>, ptr %i.cj, align 8, !tbaa !114

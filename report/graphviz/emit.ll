@@ -205,26 +205,29 @@ bb.ax:                                            ; preds = %bb.aw, %bb.av
   store i64 %i.fk, ptr %i.ec, align 4, !tbaa !47
   %i.fl = trunc i64 %i.fk to i32                  ; 2 uses
   %i.fm = icmp sgt i32 %i.fl, -1
-  br i1 %i.fm, label %.lr.ph301, label %validpage.exit.thread
+  br i1 %i.fm, label %.lr.ph301.preheader, label %validpage.exit.thread
 
-.lr.ph301:                                        ; preds = %bb.ax, %nextpage.exit
-  %.pre.i.i483.in.in = phi i64 [ %.pre.i.i484.in.in, %nextpage.exit ], [ %i.fk, %bb.ax ] ; 2 uses
-  %i.fn = phi i32 [ %16, %nextpage.exit ], [ %i.fl, %bb.ax ] ; 3 uses
-  %.pre.i.i483.in = lshr i64 %.pre.i.i483.in.in, 32 ; 2 uses
-  %.pre.i.i483 = trunc nuw i64 %.pre.i.i483.in to i32 ; 3 uses
+.lr.ph301.preheader:                              ; preds = %bb.ax
+  %5 = lshr i64 %i.fk, 32
+  %6 = trunc nuw i64 %5 to i32
+  br label %.lr.ph301
+
+.lr.ph301:                                        ; preds = %.lr.ph301.preheader, %nextpage.exit
+  %i.fn = phi i32 [ %.pre.i.i484, %nextpage.exit ], [ %6, %.lr.ph301.preheader ] ; 4 uses
+  %7 = phi i32 [ %20, %nextpage.exit ], [ %i.fl, %.lr.ph301.preheader ] ; 3 uses
   %i.fo = load i32, ptr %i.ee, align 4, !tbaa !160
-  %i.fp = icmp slt i32 %i.fn, %i.fo
-  %i.fq = icmp sgt i64 %.pre.i.i483.in.in, -1
+  %i.fp = icmp slt i32 %7, %i.fo
+  %i.fq = icmp sgt i32 %i.fn, -1
   %or.cond758 = select i1 %i.fp, i1 %i.fq, i1 false
   br i1 %or.cond758, label %validpage.exit, label %validpage.exit.thread
 
 validpage.exit:                                   ; preds = %.lr.ph301
   %i.fr = load i32, ptr %i.eg, align 8, !tbaa !161
-  %5 = icmp sgt i32 %i.fr, %.pre.i.i483
-  br i1 %5, label %bb.ay, label %validpage.exit.thread
+  %8 = icmp slt i32 %i.fn, %i.fr
+  br i1 %8, label %bb.ay, label %validpage.exit.thread
 
 bb.ay:                                            ; preds = %validpage.exit
-  %i.fs = load ptr, ptr %i.al, align 8, !tbaa !39 ; 17 uses
+  %i.fs = load ptr, ptr %i.al, align 8, !tbaa !39 ; 16 uses
   %i.ft = load i32, ptr %i.c, align 8, !tbaa !68  ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #27
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false)
@@ -233,26 +236,16 @@ bb.ay:                                            ; preds = %validpage.exit
   br i1 %i.fv, label %bb.ba, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
-  %.not127 = icmp eq i32 %i.fn, 0
-  br i1 %.not127, label %NotFirstPage.exit.i, label %.thread214.i
+  %.not127 = icmp eq i32 %7, 0
+  br i1 %.not127, label %NotFirstPage.exit.i, label %bb.bb
 
 NotFirstPage.exit.i:                              ; preds = %bb.az
-  %.not565 = icmp eq i64 %.pre.i.i483.in, 0
-  br i1 %.not565, label %bb.bz, label %.thread.i
-
-.thread.i:                                        ; preds = %NotFirstPage.exit.i
-  %6 = getelementptr inbounds nuw i8, ptr %i.fs, i64 256 ; 2 uses
-  %7 = load ptr, ptr %6, align 8, !tbaa !52
-  br label %bb.bb
-
-.thread214.i:                                     ; preds = %bb.az
-  %8 = getelementptr inbounds nuw i8, ptr %i.fs, i64 256 ; 2 uses
-  %9 = load ptr, ptr %8, align 8, !tbaa !52
-  br label %._crit_edge.i.i
+  %.not565 = icmp eq i32 %i.fn, 0
+  br i1 %.not565, label %bb.bz, label %bb.bb
 
 bb.ba:                                            ; preds = %bb.ay
-  %i.fw = getelementptr inbounds nuw i8, ptr %i.fs, i64 256 ; 2 uses
-  %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !52
+  %i.fw = getelementptr inbounds nuw i8, ptr %i.fs, i64 256 ; 3 uses
+  %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !52 ; 2 uses
   %i.fy = load ptr, ptr %0, align 8, !tbaa !70
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fy, i64 488
   %i.ga = load ptr, ptr %i.fz, align 8, !tbaa !104
@@ -260,31 +253,30 @@ bb.ba:                                            ; preds = %bb.ay
   %i.gc = getelementptr inbounds nuw [8 x i8], ptr %i.ga, i64 %i.gb
   %i.gd = load ptr, ptr %i.gc, align 8, !tbaa !105
   call void (ptr, ptr, ...) @agxbprint(ptr noundef nonnull %4, ptr noundef nonnull @.str.5, ptr noundef %i.gd)
-  %.pre.i = load i32, ptr %i.ec, align 4, !tbaa !106
-  %.pre.i.i.pre = load i32, ptr %i.ef, align 8, !tbaa !107
-  br label %bb.bb
-
-bb.bb:                                            ; preds = %bb.ba, %.thread.i
-  %.pre.i.i = phi i32 [ %.pre.i.i483, %.thread.i ], [ %.pre.i.i.pre, %bb.ba ] ; 2 uses
-  %i.ge = phi i32 [ 0, %.thread.i ], [ %.pre.i, %bb.ba ] ; 2 uses
-  %10 = phi ptr [ %7, %.thread.i ], [ %i.fx, %bb.ba ] ; 2 uses
-  %11 = phi ptr [ %6, %.thread.i ], [ %i.fw, %bb.ba ] ; 2 uses
-  %12 = icmp sgt i32 %i.ge, 0
-  %13 = icmp sgt i32 %.pre.i.i, 0
-  %or.cond.i.i = select i1 %12, i1 true, i1 %13
+  %.pre.i = load i32, ptr %i.ec, align 4, !tbaa !106 ; 2 uses
+  %.pre.i.i.pre = load i32, ptr %i.ef, align 8, !tbaa !107 ; 2 uses
+  %9 = icmp sgt i32 %.pre.i, 0
+  %10 = icmp sgt i32 %.pre.i.i.pre, 0
+  %or.cond.i.i = select i1 %9, i1 true, i1 %10
   br i1 %or.cond.i.i, label %._crit_edge.i.i, label %layerPagePrefix.exit.i
 
-._crit_edge.i.i:                                  ; preds = %bb.bb, %.thread214.i
-  %.pre.i218.i = phi i32 [ %.pre.i.i483, %.thread214.i ], [ %.pre.i.i, %bb.bb ]
-  %i.gf = phi ptr [ %8, %.thread214.i ], [ %11, %bb.bb ]
-  %i.gg = phi ptr [ %9, %.thread214.i ], [ %10, %bb.bb ]
-  %i.gh = phi i32 [ %i.fn, %.thread214.i ], [ %i.ge, %bb.bb ]
+bb.bb:                                            ; preds = %bb.az, %NotFirstPage.exit.i
+  %i.ge = phi i32 [ 0, %NotFirstPage.exit.i ], [ %7, %bb.az ]
+  %11 = getelementptr inbounds nuw i8, ptr %i.fs, i64 256 ; 2 uses
+  %12 = load ptr, ptr %11, align 8, !tbaa !52
+  br label %._crit_edge.i.i
+
+._crit_edge.i.i:                                  ; preds = %bb.bb, %bb.ba
+  %.pre.i218.i = phi i32 [ %.pre.i.i.pre, %bb.ba ], [ %i.fn, %bb.bb ]
+  %i.gf = phi ptr [ %i.fw, %bb.ba ], [ %11, %bb.bb ]
+  %i.gg = phi ptr [ %i.fx, %bb.ba ], [ %12, %bb.bb ]
+  %i.gh = phi i32 [ %.pre.i, %bb.ba ], [ %i.ge, %bb.bb ]
   call void (ptr, ptr, ...) @agxbprint(ptr noundef nonnull %4, ptr noundef nonnull @.str.46, i32 noundef %i.gh, i32 noundef %.pre.i218.i)
   br label %layerPagePrefix.exit.i
 
-layerPagePrefix.exit.i:                           ; preds = %._crit_edge.i.i, %bb.bb
-  %i.gi = phi ptr [ %11, %bb.bb ], [ %i.gf, %._crit_edge.i.i ]
-  %i.gj = phi ptr [ %10, %bb.bb ], [ %i.gg, %._crit_edge.i.i ] ; 3 uses
+layerPagePrefix.exit.i:                           ; preds = %._crit_edge.i.i, %bb.ba
+  %i.gi = phi ptr [ %i.fw, %bb.ba ], [ %i.gf, %._crit_edge.i.i ]
+  %i.gj = phi ptr [ %i.fx, %bb.ba ], [ %i.gg, %._crit_edge.i.i ] ; 3 uses
   %i.gk = icmp eq ptr %i.gj, null
   %i.gl = select i1 %i.gk, ptr @.str.58, ptr %i.gj ; 3 uses
   %i.gm = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.gl) #31 ; 8 uses
@@ -687,23 +679,23 @@ emit_page.exit:                                   ; preds = %bb.fu, %bb.fv
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #27
   %i.acr = load i64, ptr %i.ec, align 4           ; 2 uses
   %i.acs = load i64, ptr %i.fc, align 4           ; 2 uses
-  %.sroa.2.0.extract.shift.i.i = and i64 %i.acs, -4294967296
-  %14 = add i64 %i.acs, %i.acr                    ; 3 uses
-  %i.act = add i64 %.sroa.2.0.extract.shift.i.i, %i.acr ; 4 uses
-  %.sroa.24.0.insert.ext.i.i = and i64 %i.act, -4294967296
-  %.sroa.03.0.insert.ext.i.i = and i64 %14, 4294967295
-  %.sroa.03.0.insert.insert.i.i = or disjoint i64 %.sroa.24.0.insert.ext.i.i, %.sroa.03.0.insert.ext.i.i
+  %.sroa.2.0.extract.shift.i.i = and i64 %i.acr, 9223372034707292159
+  %13 = and i64 %i.acs, 9223372034707292159
+  %i.act = add nuw i64 %13, %.sroa.2.0.extract.shift.i.i
+  %14 = xor i64 %i.acs, %i.acr
+  %.sroa.03.0.insert.ext.i.i = and i64 %14, -9223372034707292160
+  %.sroa.03.0.insert.insert.i.i = xor i64 %i.act, %.sroa.03.0.insert.ext.i.i ; 4 uses
   store i64 %.sroa.03.0.insert.insert.i.i, ptr %i.ec, align 4, !tbaa !47
-  %i.acu = trunc i64 %14 to i32                   ; 2 uses
+  %i.acu = trunc i64 %.sroa.03.0.insert.insert.i.i to i32 ; 3 uses
   %i.acv = icmp sgt i32 %i.acu, -1
-  %i.acw = lshr i64 %i.act, 32
-  %i.acx = trunc nuw i64 %i.acw to i32
+  %i.acw = lshr i64 %.sroa.03.0.insert.insert.i.i, 32
+  %i.acx = trunc nuw i64 %i.acw to i32            ; 2 uses
   br i1 %i.acv, label %bb.fw, label %validpage.exit.thread.i
 
 bb.fw:                                            ; preds = %emit_page.exit
   %i.acy = load i32, ptr %i.ee, align 4, !tbaa !160
   %i.acz = icmp sgt i32 %i.acy, %i.acu
-  %i.ada = icmp sgt i64 %i.act, -1
+  %i.ada = icmp sgt i64 %.sroa.03.0.insert.insert.i.i, -1
   %or.cond.i = and i1 %i.ada, %i.acz
   br i1 %or.cond.i, label %validpage.exit.i, label %validpage.exit.thread.i
 
@@ -730,20 +722,22 @@ bb.fy:                                            ; preds = %validpage.exit.thre
 bb.fz:                                            ; preds = %bb.fy, %bb.fx
   %i.adg = load i64, ptr %i.ec, align 4           ; 2 uses
   %i.adh = load i64, ptr %i.fd, align 4           ; 2 uses
-  %.sroa.2.0.extract.shift.i13.i = and i64 %i.adh, -4294967296
-  %15 = add i64 %i.adh, %i.adg                    ; 2 uses
-  %i.adi = add i64 %.sroa.2.0.extract.shift.i13.i, %i.adg ; 2 uses
-  %.sroa.24.0.insert.ext.i14.i = and i64 %i.adi, -4294967296
-  %.sroa.03.0.insert.ext.i15.i = and i64 %15, 4294967295
-  %.sroa.03.0.insert.insert.i16.i = or disjoint i64 %.sroa.24.0.insert.ext.i14.i, %.sroa.03.0.insert.ext.i15.i
-  store i64 %.sroa.03.0.insert.insert.i16.i, ptr %i.ec, align 4, !tbaa !47
+  %.sroa.2.0.extract.shift.i13.i = and i64 %i.adg, 9223372034707292159
+  %15 = and i64 %i.adh, 9223372034707292159
+  %i.adi = add nuw i64 %15, %.sroa.2.0.extract.shift.i13.i
+  %16 = xor i64 %i.adh, %i.adg
+  %.sroa.03.0.insert.ext.i15.i = and i64 %16, -9223372034707292160
+  %.sroa.03.0.insert.insert.i13.i = xor i64 %i.adi, %.sroa.03.0.insert.ext.i15.i ; 3 uses
+  store i64 %.sroa.03.0.insert.insert.i13.i, ptr %i.ec, align 4, !tbaa !47
+  %17 = lshr i64 %.sroa.03.0.insert.insert.i13.i, 32
+  %18 = trunc nuw i64 %17 to i32
+  %19 = trunc i64 %.sroa.03.0.insert.insert.i13.i to i32
   br label %nextpage.exit
 
 nextpage.exit:                                    ; preds = %validpage.exit.i, %bb.fz
-  %.in = phi i64 [ %14, %validpage.exit.i ], [ %15, %bb.fz ]
-  %.pre.i.i484.in.in = phi i64 [ %i.act, %validpage.exit.i ], [ %i.adi, %bb.fz ]
-  %16 = trunc i64 %.in to i32                     ; 2 uses
-  %i.adj = icmp sgt i32 %16, -1
+  %20 = phi i32 [ %i.acu, %validpage.exit.i ], [ %19, %bb.fz ] ; 2 uses
+  %.pre.i.i484 = phi i32 [ %i.acx, %validpage.exit.i ], [ %18, %bb.fz ]
+  %i.adj = icmp sgt i32 %20, -1
   br i1 %i.adj, label %.lr.ph301, label %validpage.exit.thread, !llvm.loop !276
 
 validpage.exit.thread:                            ; preds = %validpage.exit, %.lr.ph301, %nextpage.exit, %bb.ax

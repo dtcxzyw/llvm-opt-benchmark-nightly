@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6he
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load i32, ptr %1, align 8                ; 3 uses
-  %i.c = and i32 %i.b, 1                          ; 2 uses
+  %i.c = and i32 %i.b, 1
   %.not.i.i.i.i = icmp eq i32 %i.c, 0             ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8
@@ -288,19 +288,18 @@ bb.f:                                             ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i7 = phi i32 [ %i.al, %bb.e ], [ %i.i, %bb.f ]
   tail call void @_ZN4llvh13SmallDenseMapIPN6hermes12UniqueStringENS_6detail13DenseSetEmptyELj8ENS_12DenseMapInfoIS3_EENS4_12DenseSetPairIS3_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(72) %1, i32 noundef %.sink.i.i7)
   %i.aq = call noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringENS_6detail13DenseSetEmptyELj8ENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E15LookupBucketForIS4_EEbRKT_RPSA_(ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %.pre.i = load i32, ptr %1, align 8             ; 2 uses
+  %.pre.i = load i32, ptr %1, align 8
   %.pre8.i = load ptr, ptr %i.a, align 8, !tbaa !504
-  %.pre9.i = and i32 %.pre.i, 1
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split.i.i, %bb.f
-  %.pre-phi.i = phi i32 [ %.pre9.i, %.sink.split.i.i ], [ %i.c, %bb.f ]
   %i.ar = phi ptr [ %.pre8.i, %.sink.split.i.i ], [ %.sink.i.i, %bb.f ] ; 3 uses
-  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ]
-  %i.at = and i32 %i.as, -2
-  %i.au = add i32 %i.at, 2
-  %4 = or disjoint i32 %i.au, %.pre-phi.i
-  store i32 %4, ptr %1, align 8
+  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ] ; 2 uses
+  %i.at = and i32 %i.as, 2147483646
+  %i.au = add nuw i32 %i.at, 2
+  %4 = and i32 %i.as, -2147483647
+  %5 = xor i32 %i.au, %4
+  store i32 %5, ptr %1, align 8
   %i.av = load ptr, ptr %i.ar, align 8, !tbaa !354
   %i.aw = icmp eq ptr %i.av, inttoptr (i64 -8 to ptr)
   br i1 %i.aw, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringENS_6detail13DenseSetEmptyELj8ENS_12DenseMapInfoIS4_EENS5_12DenseSetPairIS4_EEEES4_S6_S8_SA_E16InsertIntoBucketIRKS4_JRS6_EEEPSA_SH_OT_DpOT0_.exit, label %bb.h
@@ -703,10 +702,10 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringENS_6detail13De
   %.sink.i.i = phi ptr [ %i.as, %bb.c ], [ %i.am, %bb.b ], [ %i.ay, %bb.d ]
   store ptr %i.y, ptr %.sink.i.i, align 8, !tbaa !354
   %i.bb = load i32, ptr %0, align 8               ; 2 uses
-  %i.bc = and i32 %i.bb, -2
-  %i.bd = add i32 %i.bc, 2
-  %i.be = and i32 %i.bb, 1
-  %3 = or disjoint i32 %i.bd, %i.be
+  %i.bc = and i32 %i.bb, 2147483646
+  %i.bd = add nuw i32 %i.bc, 2
+  %i.be = and i32 %i.bb, -2147483647
+  %3 = xor i32 %i.bd, %i.be
   store i32 %3, ptr %0, align 8
   br label %bb.e
 
@@ -721,7 +720,7 @@ define linkonce_odr hidden void @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6he
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load i32, ptr %1, align 8                ; 3 uses
-  %i.c = and i32 %i.b, 1                          ; 2 uses
+  %i.c = and i32 %i.b, 1
   %.not.i.i.i.i = icmp eq i32 %i.c, 0             ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8
@@ -804,19 +803,18 @@ bb.f:                                             ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i7 = phi i32 [ %i.al, %bb.e ], [ %i.i, %bb.f ]
   tail call void @_ZN4llvh13SmallDenseMapIPN6hermes12UniqueStringEPNS1_6ESTree14IdentifierNodeELj8ENS_12DenseMapInfoIS3_EENS_6detail12DenseMapPairIS3_S6_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(136) %1, i32 noundef %.sink.i.i7)
   %i.aq = call noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringEPNS2_6ESTree14IdentifierNodeELj8ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S7_EEEES4_S7_S9_SC_E15LookupBucketForIS4_EEbRKT_RPSC_(ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %.pre.i = load i32, ptr %1, align 8             ; 2 uses
+  %.pre.i = load i32, ptr %1, align 8
   %.pre9.i = load ptr, ptr %i.a, align 8, !tbaa !505
-  %.pre10.i = and i32 %.pre.i, 1
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split.i.i, %bb.f
-  %.pre-phi.i = phi i32 [ %.pre10.i, %.sink.split.i.i ], [ %i.c, %bb.f ]
   %i.ar = phi ptr [ %.pre9.i, %.sink.split.i.i ], [ %.sink.i.i, %bb.f ] ; 4 uses
-  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ]
-  %i.at = and i32 %i.as, -2
-  %i.au = add i32 %i.at, 2
-  %4 = or disjoint i32 %i.au, %.pre-phi.i
-  store i32 %4, ptr %1, align 8
+  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ] ; 2 uses
+  %i.at = and i32 %i.as, 2147483646
+  %i.au = add nuw i32 %i.at, 2
+  %4 = and i32 %i.as, -2147483647
+  %5 = xor i32 %i.au, %4
+  store i32 %5, ptr %1, align 8
   %i.av = load ptr, ptr %i.ar, align 8, !tbaa !354
   %i.aw = icmp eq ptr %i.av, inttoptr (i64 -8 to ptr)
   br i1 %i.aw, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringEPNS2_6ESTree14IdentifierNodeELj8ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S7_EEEES4_S7_S9_SC_E16InsertIntoBucketIS4_JS7_EEEPSC_SG_OT_DpOT0_.exit, label %bb.h
@@ -1219,10 +1217,10 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPN6hermes12UniqueStringEPNS2_6ESTree14
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !250
   store ptr %i.bd, ptr %i.bb, align 8, !tbaa !250
   %i.be = load i32, ptr %0, align 8               ; 2 uses
-  %i.bf = and i32 %i.be, -2
-  %i.bg = add i32 %i.bf, 2
-  %i.bh = and i32 %i.be, 1
-  %3 = or disjoint i32 %i.bg, %i.bh
+  %i.bf = and i32 %i.be, 2147483646
+  %i.bg = add nuw i32 %i.bf, 2
+  %i.bh = and i32 %i.be, -2147483647
+  %3 = xor i32 %i.bg, %i.bh
   store i32 %3, ptr %0, align 8
   br label %bb.e
 

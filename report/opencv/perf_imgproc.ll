@@ -204,11 +204,10 @@ bb.d:                                             ; preds = %_ZStlsISt11char_tra
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   call void @_ZN2cv4UMatC1ENS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %4, i32 noundef 0) #30
   %.val27 = load i64, ptr %2, align 8, !tbaa !165 ; 2 uses
-  %12 = add i64 %.val27, 12
-  %i.i = and i64 %.val27, -4294967296
-  %.sroa.4.0.insert.ext.i = add i64 %i.i, 51539607552
-  %.sroa.0.0.insert.ext.i = and i64 %12, 4294967295
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
+  %i.i = and i64 %.val27, 9223372034707292159
+  %.sroa.4.0.insert.ext.i = add nuw i64 %i.i, 51539607564
+  %.sroa.0.0.insert.ext.i = and i64 %.val27, -9223372034707292160
+  %.sroa.0.0.insert.insert.i = xor i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
   invoke void @_ZN2cv4UMat6createENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %4, i64 %.sroa.0.0.insert.insert.i, i32 noundef %.sroa.5.0.copyload, i32 noundef 0)
           to label %bb.e unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -611,11 +610,10 @@ bb.a:
   call void @_ZN2cv4UMatC1ENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %2, i64 %.sroa.01.0.copyload, i32 noundef 0, i32 noundef 0)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
   %.val = load i64, ptr %1, align 8, !tbaa !165   ; 2 uses
-  %10 = add i64 %.val, 1
-  %i.b = and i64 %.val, -4294967296
-  %.sroa.4.0.insert.ext.i = add i64 %i.b, 4294967296
-  %.sroa.0.0.insert.ext.i = and i64 %10, 4294967295
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
+  %i.b = and i64 %.val, 9223372034707292159
+  %.sroa.4.0.insert.ext.i = add nuw i64 %i.b, 4294967297
+  %.sroa.0.0.insert.ext.i = and i64 %.val, -9223372034707292160
+  %.sroa.0.0.insert.insert.i = xor i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
   invoke void @_ZN2cv4UMatC1ENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %3, i64 %.sroa.0.0.insert.insert.i, i32 noundef %.sroa.039.0.copyload, i32 noundef 0)
           to label %bb.b unwind label %bb.m
 
@@ -1018,22 +1016,20 @@ bb.a:
   call void @_ZN2cv4UMatC1ENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %2, i64 %.sroa.02.0.copyload, i32 noundef 0, i32 noundef 0)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
   %.val41 = load i64, ptr %1, align 8, !tbaa !165 ; 2 uses
-  %15 = add i64 %.val41, 1
-  %i.b = and i64 %.val41, -4294967296
-  %.sroa.4.0.insert.ext.i = add i64 %i.b, 4294967296
-  %.sroa.0.0.insert.ext.i = and i64 %15, 4294967295
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
+  %i.b = and i64 %.val41, 9223372034707292159
+  %.sroa.4.0.insert.ext.i = add nuw i64 %i.b, 4294967297
+  %.sroa.0.0.insert.ext.i = and i64 %.val41, -9223372034707292160
+  %.sroa.0.0.insert.insert.i = xor i64 %.sroa.4.0.insert.ext.i, %.sroa.0.0.insert.ext.i
   invoke void @_ZN2cv4UMatC1ENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %3, i64 %.sroa.0.0.insert.insert.i, i32 noundef %.sroa.074.0.copyload, i32 noundef 0)
           to label %bb.b unwind label %bb.n
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   %.val = load i64, ptr %1, align 8, !tbaa !165   ; 2 uses
-  %16 = add i64 %.val, 1
-  %i.c = and i64 %.val, -4294967296
-  %.sroa.4.0.insert.ext.i48 = add i64 %i.c, 4294967296
-  %.sroa.0.0.insert.ext.i50 = and i64 %16, 4294967295
-  %.sroa.0.0.insert.insert.i51 = or disjoint i64 %.sroa.4.0.insert.ext.i48, %.sroa.0.0.insert.ext.i50
+  %i.c = and i64 %.val, 9223372034707292159
+  %.sroa.4.0.insert.ext.i48 = add nuw i64 %i.c, 4294967297
+  %.sroa.0.0.insert.ext.i50 = and i64 %.val, -9223372034707292160
+  %.sroa.0.0.insert.insert.i51 = xor i64 %.sroa.4.0.insert.ext.i48, %.sroa.0.0.insert.ext.i50
   invoke void @_ZN2cv4UMatC1ENS_5Size_IiEEiNS_14UMatUsageFlagsE(ptr noundef nonnull align 8 dereferenceable(184) %4, i64 %.sroa.0.0.insert.insert.i51, i32 noundef 5, i32 noundef 0)
           to label %bb.c unwind label %bb.o
 

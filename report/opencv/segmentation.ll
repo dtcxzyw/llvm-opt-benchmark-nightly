@@ -205,11 +205,10 @@ bb.ju:                                            ; preds = %bb.jt
 bb.jv:                                            ; preds = %bb.ju
   %i.atp = extractvalue { i64, i64 } %i.ato, 0
   %i.atq = extractvalue { i64, i64 } %i.ato, 1    ; 2 uses
-  %i.atr = and i64 %i.atq, -4294967296
-  %.sroa.5.12.insert.ext.i = add i64 %i.atr, 64424509440
-  %i.ats = add i64 %i.atq, 10
-  %.sroa.5.8.insert.ext.i = and i64 %i.ats, 4294967295
-  %.sroa.5.8.insert.insert.i = or disjoint i64 %.sroa.5.12.insert.ext.i, %.sroa.5.8.insert.ext.i
+  %i.atr = and i64 %i.atq, 9223372034707292159
+  %i.ats = add nuw i64 %i.atr, 64424509450
+  %.sroa.5.8.insert.ext.i = and i64 %i.atq, -9223372034707292160
+  %.sroa.5.8.insert.insert.i = xor i64 %i.ats, %.sroa.5.8.insert.ext.i
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
   store i64 0, ptr %i.adu, align 8
   store i32 50397184, ptr %7, align 8, !tbaa !318
