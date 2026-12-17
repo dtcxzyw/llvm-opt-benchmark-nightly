@@ -206,9 +206,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i117, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ] ; 2 uses
+  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ]
   %.sroa.5.118 = phi i64 [ %i.ae, %.noexc2 ], [ %.sroa.5.024, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.119) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.119, i64 16 ; 3 uses
   %.val416 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val416, splat (i8 -1)
@@ -407,9 +406,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i117, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ] ; 2 uses
+  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ]
   %.sroa.5.118 = phi i64 [ %i.ae, %.noexc2 ], [ %.sroa.5.024, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.119) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.119, i64 16 ; 3 uses
   %.val416 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val416, splat (i8 -1)
@@ -605,9 +603,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i117, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ] ; 2 uses
+  %.sroa.0.119 = phi ptr [ %i.ab, %.noexc2 ], [ %.sroa.0.025, %.preheader ]
   %.sroa.5.118 = phi i64 [ %i.ae, %.noexc2 ], [ %.sroa.5.024, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.119) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.119, i64 16 ; 3 uses
   %.val416 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val416, splat (i8 -1)
@@ -1010,7 +1007,7 @@ common.resume:                                    ; preds = %bb.bv, %bb.bw, %_RI
 
 _RNCNvXs0_NtCs9fPPV5zPXBl_5typst5worldNtB7_11SystemWorldNtNtCsc4241EHy6Do_9typst_kit11diagnostics15DiagnosticWorld4name0B9_.exit: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs9fPPV5zPXBl_5typst.exit.sink.split.i.i, %_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs9fPPV5zPXBl_5typst.exit.thread76.i.i
   %.sroa.10.2 = phi i64 [ %.sroa.10.0, %_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs9fPPV5zPXBl_5typst.exit.thread76.i.i ], [ %.sroa.10.1, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs9fPPV5zPXBl_5typst.exit.sink.split.i.i ]
-  %.sroa.9.2 = phi ptr [ %.sroa.9.0, %_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs9fPPV5zPXBl_5typst.exit.thread76.i.i ], [ %.sroa.9.1, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs9fPPV5zPXBl_5typst.exit.sink.split.i.i ] ; 4 uses
+  %.sroa.9.2 = phi ptr [ %.sroa.9.0, %_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs9fPPV5zPXBl_5typst.exit.thread76.i.i ], [ %.sroa.9.1, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs9fPPV5zPXBl_5typst.exit.sink.split.i.i ] ; 3 uses
   %.sroa.0.2 = phi i64 [ %.sroa.0.050, %_RNvMs5_NtCs1xwejQucwHj_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCs9fPPV5zPXBl_5typst.exit.thread76.i.i ], [ %.sroa.0.1, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECs9fPPV5zPXBl_5typst.exit.sink.split.i.i ] ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !38168
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !38168
@@ -1059,7 +1056,6 @@ _RNCNvXs0_NtCs9fPPV5zPXBl_5typst5worldNtB7_11SystemWorldNtNtCsc4241EHy6Do_9typst
 
 bb.bu:                                            ; preds = %_RNCNvXs0_NtCs9fPPV5zPXBl_5typst5worldNtB7_11SystemWorldNtNtCsc4241EHy6Do_9typst_kit11diagnostics15DiagnosticWorld4name0B9_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !38205
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.2) ]
   invoke void @_RNvMNtCs1xwejQucwHj_5alloc6stringNtB2_6String15from_utf8_lossy(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.9.2, i64 noundef %.sroa.10.2)
           to label %bb.bx unwind label %bb.bv, !noalias !38205
 
@@ -1462,8 +1458,7 @@ bb.ki:                                            ; preds = %bb.kf
   br i1 %i.wc, label %bb.kj, label %bb.kk
 
 bb.kj:                                            ; preds = %.thread427, %bb.ki
-  %.sroa.8344.2431 = phi ptr [ %.sroa.8344.1, %.thread427 ], [ %.sroa.0.i.sroa.4.0.copyload, %bb.ki ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8344.2431) ]
+  %.sroa.8344.2431 = phi ptr [ %.sroa.8344.1, %.thread427 ], [ %.sroa.0.i.sroa.4.0.copyload, %bb.ki ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12345.sroa.5)
   %i.wd = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.8344.2431, ptr %i.wd, align 8
@@ -1866,7 +1861,7 @@ bb.d:                                             ; preds = %._crit_edge.i
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %_RNvMs7_NtNtCs3oUPovFnLWP_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit17
-  %.sroa.0.02459 = phi ptr [ %i.o, %.lr.ph ], [ %.sroa.0.12537, %_RNvMs7_NtNtCs3oUPovFnLWP_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit17 ] ; 6 uses
+  %.sroa.0.02459 = phi ptr [ %i.o, %.lr.ph ], [ %.sroa.0.12537, %_RNvMs7_NtNtCs3oUPovFnLWP_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit17 ] ; 7 uses
   %.sroa.8.058 = phi i64 [ %i.p, %.lr.ph ], [ %.sroa.8.135, %_RNvMs7_NtNtCs3oUPovFnLWP_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit17 ] ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.experimental.noalias.scope.decl(metadata !53186)
@@ -1957,6 +1952,7 @@ bb.j:                                             ; preds = %_RNvYNtNtCs9fPPV5zP
   br i1 %i.av, label %.loopexit.sink.split, label %.lr.ph.preheader.i4
 
 .lr.ph.preheader.i4:                              ; preds = %bb.j
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.02459) ]
   %.idx.i3 = shl nuw nsw i64 %.sroa.8.058, 4      ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %.sroa.0.02459, i64 %.idx.i3
   %i.ax = add nsw i64 %.idx.i3, -16

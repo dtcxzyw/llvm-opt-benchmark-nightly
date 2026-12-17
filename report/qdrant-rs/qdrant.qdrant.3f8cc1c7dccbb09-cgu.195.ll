@@ -202,7 +202,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport
 bb.en:                                            ; preds = %bb.ev, %bb.eo, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i
   %i.oz = phi ptr [ %i.fb, %bb.eo ], [ %i.oq, %bb.ev ], [ %i.oq, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ]
   %i.pa = phi ptr [ %i.fc, %bb.eo ], [ %i.or, %bb.ev ], [ %i.or, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ]
-  %.sroa.9.5.i = phi ptr [ %.sroa.9.0186.i, %bb.eo ], [ %.sroa.9.4.i, %bb.ev ], [ %.sroa.9.4.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ] ; 2 uses
+  %.sroa.9.5.i = phi ptr [ %.sroa.9.0186.i, %bb.eo ], [ %.sroa.9.4.i, %bb.ev ], [ %.sroa.9.4.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ]
   %.sroa.054.5.i = phi ptr [ %.sroa.054.0205.i, %bb.eo ], [ %.sroa.054.4.i, %bb.ev ], [ %.sroa.054.4.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ]
   %.pn30.i = phi { ptr, i32 } [ %i.pf, %bb.eo ], [ %.pn28.i, %bb.ev ], [ %.pn28.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit53.i ]
   %i.pb = getelementptr inbounds nuw i8, ptr %1, i64 826
@@ -267,8 +267,7 @@ bb.ew:                                            ; preds = %bb.ex, %bb.en
   br label %.body
 
 bb.ex:                                            ; preds = %bb.en
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.5.i) ]
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.054.5.i, ptr nonnull %.sroa.9.5.i) #19
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.054.5.i, ptr %.sroa.9.5.i) #19
           to label %bb.ew unwind label %bb.di, !noalias !1839
 
 bb.ey:                                            ; preds = %bb.l, %bb.k
@@ -671,7 +670,7 @@ bb.bc:                                            ; preds = %bb.ao, %.body
           to label %bb.bb unwind label %bb.ac
 
 bb.bd:                                            ; preds = %bb.r, %bb.ae, %bb.be, %bb.bb
-  %.sroa.11.2 = phi ptr [ %.sroa.11.0, %bb.bb ], [ %.sroa.11.0, %bb.be ], [ %.sroa.11.0, %bb.ae ], [ %.sroa.363.0.copyload, %bb.r ] ; 2 uses
+  %.sroa.11.2 = phi ptr [ %.sroa.11.0, %bb.bb ], [ %.sroa.11.0, %bb.be ], [ %.sroa.11.0, %bb.ae ], [ %.sroa.363.0.copyload, %bb.r ]
   %.sroa.0.2 = phi ptr [ %.sroa.0.0, %bb.bb ], [ %.sroa.0.0, %bb.be ], [ %.sroa.0.0, %bb.ae ], [ %.sroa.2.0.copyload62, %bb.r ]
   %.pn12.pn = phi { ptr, i32 } [ %.pn10.ph, %bb.bb ], [ %i.cq, %bb.be ], [ %i.bc, %bb.ae ], [ %i.ah, %bb.r ] ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 201
@@ -726,8 +725,7 @@ bb.bi:                                            ; preds = %_RINvNtCskKLDkoKarT
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit47 unwind label %bb.ba
 
 bb.bj:                                            ; preds = %bb.bd
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.11.2) ]
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.0.2, ptr nonnull %.sroa.11.2) #19
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.0.2, ptr %.sroa.11.2) #19
           to label %.body25 unwind label %bb.ac
 
 bb.bk:                                            ; preds = %.body25
@@ -1130,7 +1128,7 @@ bb.bc:                                            ; preds = %bb.ao, %.body
           to label %bb.bb unwind label %bb.ac
 
 bb.bd:                                            ; preds = %bb.r, %bb.ae, %bb.be, %bb.bb
-  %.sroa.11.2 = phi ptr [ %.sroa.11.0, %bb.bb ], [ %.sroa.11.0, %bb.be ], [ %.sroa.11.0, %bb.ae ], [ %.sroa.363.0.copyload, %bb.r ] ; 2 uses
+  %.sroa.11.2 = phi ptr [ %.sroa.11.0, %bb.bb ], [ %.sroa.11.0, %bb.be ], [ %.sroa.11.0, %bb.ae ], [ %.sroa.363.0.copyload, %bb.r ]
   %.sroa.0.2 = phi ptr [ %.sroa.0.0, %bb.bb ], [ %.sroa.0.0, %bb.be ], [ %.sroa.0.0, %bb.ae ], [ %.sroa.2.0.copyload62, %bb.r ]
   %.pn12.pn = phi { ptr, i32 } [ %.pn10.ph, %bb.bb ], [ %i.cq, %bb.be ], [ %i.bc, %bb.ae ], [ %i.ah, %bb.r ] ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 201
@@ -1185,8 +1183,7 @@ bb.bi:                                            ; preds = %_RINvNtCskKLDkoKarT
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service8executor10SharedExecECsl8OoimOLbh_6qdrant.exit47 unwind label %bb.ba
 
 bb.bj:                                            ; preds = %bb.bd
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.11.2) ]
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.0.2, ptr nonnull %.sroa.11.2) #19
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtNtCsgOCJwUSa4vG_5tonic9transport7channel7service2io7BoxedIoECsl8OoimOLbh_6qdrant(ptr %.sroa.0.2, ptr %.sroa.11.2) #19
           to label %.body25 unwind label %bb.ac
 
 bb.bk:                                            ; preds = %.body25

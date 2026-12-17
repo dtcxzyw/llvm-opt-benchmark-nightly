@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %.noexc20.i.i
 .thread.i.i:                                      ; preds = %bb.bn, %bb.bm, %bb.aw, %bb.av, %bb.ae, %bb.ad, %.noexc21.i.i
   %.sroa.10.0.i.i = phi ptr [ %i.am, %.noexc21.i.i ], [ %i.aq, %bb.ad ], [ %i.aq, %bb.ae ], [ %i.bd, %bb.av ], [ %i.bd, %bb.aw ], [ %i.bt, %bb.bm ], [ %i.bt, %bb.bn ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !2443
-  br label %1
+  br label %bb.bs
 
 bb.n:                                             ; preds = %bb.r, %bb.o
   %.pn.i.i.i = phi { ptr, i32 } [ %i.ao, %bb.r ], [ %i.an, %bb.o ]
@@ -578,24 +578,19 @@ bb.bq:                                            ; preds = %bb.az
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !2443
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !2443
   %i.cj = icmp eq i64 %.sroa.0.i.sroa.0.0.copyload.i.i, -1
-  br i1 %i.cj, label %1, label %bb.br
-
-1:                                                ; preds = %bb.bq, %.thread.i.i
-  %.sroa.10.141.i.i = phi ptr [ %.sroa.10.0.i.i, %.thread.i.i ], [ %.sroa.0.i.sroa.4.0.copyload.i.i, %bb.bq ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.141.i.i) ]
-  br label %bb.bs
+  br i1 %i.cj, label %bb.bs, label %bb.br
 
 bb.br:                                            ; preds = %bb.bq
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.17.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.16.sroa.5.i.i, i64 24, i1 false), !noalias !2478
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.18.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.16.sroa.6.i.i, i64 24, i1 false), !noalias !2478
   br label %bb.bs
 
-bb.bs:                                            ; preds = %bb.br, %1
-  %.sroa.20.0.i = phi i8 [ undef, %1 ], [ %i.bs, %bb.br ]
-  %.sroa.19.0.i = phi i8 [ undef, %1 ], [ %i.bc, %bb.br ]
-  %.sroa.15.0.i = phi i64 [ undef, %1 ], [ %i.ci, %bb.br ]
-  %.sroa.9.0.i = phi ptr [ %.sroa.10.141.i.i, %1 ], [ %.sroa.0.i.sroa.4.0.copyload.i.i, %bb.br ] ; 2 uses
-  %.sroa.0.0.i = phi i64 [ -1, %1 ], [ %.sroa.0.i.sroa.0.0.copyload.i.i, %bb.br ] ; 2 uses
+bb.bs:                                            ; preds = %bb.br, %bb.bq, %.thread.i.i
+  %.sroa.20.0.i = phi i8 [ %i.bs, %bb.br ], [ undef, %bb.bq ], [ undef, %.thread.i.i ]
+  %.sroa.19.0.i = phi i8 [ %i.bc, %bb.br ], [ undef, %bb.bq ], [ undef, %.thread.i.i ]
+  %.sroa.15.0.i = phi i64 [ %i.ci, %bb.br ], [ undef, %bb.bq ], [ undef, %.thread.i.i ]
+  %.sroa.9.0.i = phi ptr [ %.sroa.0.i.sroa.4.0.copyload.i.i, %bb.br ], [ %.sroa.0.i.sroa.4.0.copyload.i.i, %bb.bq ], [ %.sroa.10.0.i.i, %.thread.i.i ] ; 2 uses
+  %.sroa.0.0.i = phi i64 [ %.sroa.0.i.sroa.0.0.copyload.i.i, %bb.br ], [ -1, %bb.bq ], [ -1, %.thread.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.5.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.16.sroa.6.i.i)
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtCs7SuSGX4jtHW_12clap_builder6parser7matches11arg_matches10ArgMatchesECs1hTjP0dFAwJ_12fontc_crater(ptr noalias nofree noundef align 8 dereferenceable(56) %i.o)

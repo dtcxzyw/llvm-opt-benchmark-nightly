@@ -205,9 +205,8 @@ _RNCNCNvNtNtCskY9G75ZWc4U_11polars_expr11expressions6sortby21update_groups_sort_
   %i.ch = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !129714
   %i.ci = load i32, ptr %i.ch, align 8, !dbg !129714, !noalias !129601, !noundef !2621
   %.not.i.i = icmp eq i32 %i.ci, 0, !dbg !129715
-  %.sroa.0.0.i.i = select i1 %.not.i.i, ptr @354, ptr %.sroa.05.0.i.i, !dbg !129715 ; 2 uses
+  %.sroa.0.0.i.i = select i1 %.not.i.i, ptr @354, ptr %.sroa.05.0.i.i, !dbg !129715
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i.i), !dbg !129716
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i.i) ]
   %i.cj = load i32, ptr %.sroa.0.0.i.i, align 4, !dbg !129717, !noalias !129601, !noundef !2621
   %.sroa.4.8..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.4.i.i, i64 4, !dbg !129716
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.4.8..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false), !dbg !129716, !noalias !129601

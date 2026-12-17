@@ -202,7 +202,7 @@ _RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5
   call void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k), !noalias !260
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !259
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
-  br label %5
+  br label %bb.au
 
 bb.ab:                                            ; preds = %.body.i
   %i.bj = landingpad { ptr, i32 }
@@ -221,12 +221,7 @@ _RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !259
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   %i.bl = icmp eq i64 %.sroa.032.0.copyload, -1
-  br i1 %i.bl, label %5, label %bb.ac
-
-5:                                                ; preds = %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit.thread, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit
-  %.sroa.7.139 = phi ptr [ %.sroa.7.0, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit.thread ], [ %.sroa.7.0.copyload, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.139) ]
-  br label %bb.au
+  br i1 %i.bl, label %bb.au, label %bb.ac
 
 bb.ac:                                            ; preds = %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
@@ -378,8 +373,8 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7BtpbLEd5q3_9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !270
   br label %bb.aq
 
-bb.au:                                            ; preds = %bb.a, %5, %bb.aq
-  %.sroa.0.2 = phi ptr [ %.sroa.0.1, %bb.aq ], [ %.sroa.7.139, %5 ], [ null, %bb.a ]
+bb.au:                                            ; preds = %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit.thread, %bb.a, %bb.aq
+  %.sroa.0.2 = phi ptr [ %.sroa.0.1, %bb.aq ], [ null, %bb.a ], [ %.sroa.7.0, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit.thread ], [ %.sroa.7.0.copyload, %_RINvNtNtCskuiImRAV2ip_9elfshaker4repo2fs20prepare_atomic_writeQQRShECs7BtpbLEd5q3_9elfshaker.exit ]
   ret ptr %.sroa.0.2
 
 bb.av:                                            ; preds = %bb.ae

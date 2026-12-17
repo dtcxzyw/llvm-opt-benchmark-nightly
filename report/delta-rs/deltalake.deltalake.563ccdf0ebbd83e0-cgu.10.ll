@@ -205,9 +205,8 @@ bb.af:                                            ; preds = %bb.x, %bb.y
   %i.cq = icmp eq i64 %.sroa.037.0.copyload38, -9223372036854775808
   br i1 %i.cq, label %bb.ag, label %bb.ak
 
-bb.ag:                                            ; preds = %bb.af, %.thread
-  %.sroa.7.052 = phi ptr [ %.sroa.0.0.i.i.ph.i, %.thread ], [ %.sroa.7.0.copyload40, %bb.af ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.052) ]
+bb.ag:                                            ; preds = %.thread, %bb.af
+  %.sroa.7.052 = phi ptr [ %.sroa.7.0.copyload40, %bb.af ], [ %.sroa.0.0.i.i.ph.i, %.thread ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !10350
   store ptr %.sroa.7.052, ptr %i.h, align 8, !noalias !10350
   invoke void @_RNvNtCsbvkFyIu7lgC_4core6result13unwrap_failed(ptr noalias noundef nonnull readonly captures(address, read_provenance) @310, i64 noundef 43, ptr noundef nonnull %i.h, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @309, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @308) #50

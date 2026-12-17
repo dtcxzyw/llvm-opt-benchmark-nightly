@@ -205,7 +205,7 @@ bb.a:
   %i.ch = alloca [16 x i8], align 8               ; 11 uses
   %i.ci = alloca [16 x i8], align 8               ; 11 uses
   %i.cj = alloca [32 x i8], align 8               ; 9 uses
-  %.sroa.10.i.i.i.i.i.i.i.i.i.i.i = alloca [16 x i8], align 8 ; 11 uses
+  %.sroa.10.i.i.i.i.i.i.i.i.i.i.i = alloca [16 x i8], align 8 ; 12 uses
   %i.ck = alloca [16 x i8], align 8               ; 7 uses
   %i.cl = alloca [24 x i8], align 8               ; 11 uses
   %i.cm = alloca [24 x i8], align 8               ; 7 uses
@@ -608,13 +608,13 @@ bb.de:                                            ; preds = %bb.dd, %bb.dc, %bb.
 bb.df:                                            ; preds = %bb.dc
   %i.qp = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4685 ; 2 uses
   %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt0.i.i.i.i.i.i = icmp eq ptr %i.qp, null
-  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt0.i.i.i.i.i.i, label %bb.dg, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt0.i.i.i.i.i.i, label %bb.dg, label %.loopexit58.i.i.i.i.i.i
 
 bb.dg:                                            ; preds = %bb.df
   %i.qq = call { i64, ptr } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer11expect_char(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1, i32 noundef 123, i8 noundef 7, i8 noundef 19) #30, !noalias !4686 ; 3 uses
   %i.qr = extractvalue { i64, ptr } %i.qq, 0
   %i.qs = trunc nuw i64 %i.qr to i1
-  br i1 %i.qs, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1773.i.i.i.i.i.i, label %bb.dh
+  br i1 %i.qs, label %.loopexit58.split.loop.exit1877.i.i.i.i.i.i, label %bb.dh
 
 bb.dh:                                            ; preds = %bb.dg
   %i.qt = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4687 ; 2 uses
@@ -1017,25 +1017,25 @@ bb.eu:                                            ; preds = %bb.et
   %.in1911.i.i.i.i.i.i = extractvalue { i64, ptr } %i.qq, 1
   %i.wi = ptrtoint ptr %.in1911.i.i.i.i.i.i to i64
   %i.wj = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.5.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.wi) #30, !noalias !4686
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit58.i.i.i.i.i.i
 
 bb.ev:                                            ; preds = %.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %..sroa.04.0149.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i32 [ %..sroa.04.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %.sroa.5.12.insert.insert.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.vm, %.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 8589934592, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.wk = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer21expect_collection_end(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1, i32 noundef 125, i8 noundef 7, i8 noundef 11) #30, !noalias !4686 ; 2 uses
   %.not22.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.wk, null
-  br i1 %.not22.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.lr, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not22.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.lr, label %.loopexit58.i.i.i.i.i.i
 
 bb.ew:                                            ; preds = %bb.dd
   %i.wl = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4685 ; 2 uses
   %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt1.i.i.i.i.i.i = icmp eq ptr %i.wl, null
-  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt1.i.i.i.i.i.i, label %bb.ex, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt1.i.i.i.i.i.i, label %bb.ex, label %.loopexit56.i.i.i.i.i.i
 
 bb.ex:                                            ; preds = %bb.ew
   %i.wm = call { i64, ptr } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer11expect_char(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1, i32 noundef 123, i8 noundef 7, i8 noundef 19) #30, !noalias !4695 ; 3 uses
   %i.wn = extractvalue { i64, ptr } %i.wm, 0
   %i.wo = trunc nuw i64 %i.wn to i1
-  br i1 %i.wo, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1782.i.i.i.i.i.i, label %bb.ey
+  br i1 %i.wo, label %.loopexit56.split.loop.exit1827.i.i.i.i.i.i, label %bb.ey
 
 bb.ey:                                            ; preds = %bb.ex
   %i.wp = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4696 ; 2 uses
@@ -1438,7 +1438,7 @@ bb.hd:                                            ; preds = %bb.hb
 bb.he:                                            ; preds = %bb.hd
   %i.abn = load ptr, ptr %i.bn, align 8, !noalias !4714, !nonnull !14, !align !27, !noundef !14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bn), !noalias !4714
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.hf:                                            ; preds = %bb.hd
   %.sroa.02.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.bn, align 8, !noalias !4714
@@ -1561,16 +1561,15 @@ _RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNt
   br i1 %.sink.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.hq
 
 .loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.1210.020.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ady, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1210.020.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.1210.020.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ady, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.adz = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.1210.020.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.02.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #30, !noalias !4715
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.hq:                                            ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.hp, %bb.ho, %bb.hn
   %.sroa.5.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i8 [ 0, %bb.hn ], [ 1, %bb.ho ], [ 2, %bb.hp ], [ %.sroa.5.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.aea = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4720 ; 2 uses
   %.not.i.i.i.i.i.i.i.i154.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.aea, null
-  br i1 %.not.i.i.i.i.i.i.i.i154.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.hr, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i.i.i154.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.hr, label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.hr:                                            ; preds = %bb.hq
   %i.aeb = call { i64, ptr } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer11expect_char(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1, i32 noundef 58, i8 noundef 7, i8 noundef 13) #30, !noalias !4720 ; 2 uses
@@ -1580,17 +1579,12 @@ bb.hr:                                            ; preds = %bb.hq
 
 bb.hs:                                            ; preds = %bb.hr
   %i.aee = extractvalue { i64, ptr } %i.aeb, 1
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 _RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.hr
   %i.aef = call noundef align 8 ptr @_RNvXs5_NtCseuwcdgGPBeX_5json52deNtB5_13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess12unit_variant(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4721 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.aef, null
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBb_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1g_7Visitor10visit_enumNtNtCseuwcdgGPBeX_5json52de13VariantAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.hq, %bb.hs, %.loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.he
-  %.sroa.811.017.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.adz, %.loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.abn, %bb.he ], [ %i.aee, %bb.hs ], [ %i.aea, %bb.hq ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.811.017.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
-  br label %.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.ht:                                            ; preds = %bb.hb, %bb.hb
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bm), !noalias !4722
@@ -1725,13 +1719,13 @@ _RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNt
   br i1 %.sink.i.i.i.i.i.i.i.i20.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit222.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config11LogRotationEB1B_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 .loopexit222.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i21.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i27.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.1210.020.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.agt, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i27.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i18.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i21.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1210.020.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.1210.020.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.agt, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i27.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i18.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtBa_11LogRotationNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i21.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.agu = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.1210.020.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.02.0.copyload.i.i.i.i.i.i10.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #30, !noalias !4723
   br label %bb.ig
 
-.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.7.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.811.017.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.aef, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
+.loopexit224.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.hq, %bb.hs, %.loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.he
+  %.sroa.7.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.adz, %.loopexit223.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.aee, %bb.hs ], [ %i.abn, %bb.he ], [ %i.aef, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs5_1__NtB1H_11LogRotationNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.aea, %bb.hq ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
   %i.agv = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.7.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.abi) #30, !noalias !4712
   br label %.loopexit221.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
 
@@ -1925,7 +1919,7 @@ bb.iu:                                            ; preds = %_RINvNtCsf3Ta7LF998
 
 bb.iv:                                            ; preds = %bb.iu, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionIBC_NtNtCsgCecv3eZDcN_5alloc6string6StringEEECsat9HgdBb3qc_16shadowsocks_rust.exit170.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.ahx = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.626.0.in.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.ahu) #30, !noalias !4695
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit56.i.i.i.i.i.i
 
 bb.iw:                                            ; preds = %_RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs4_1__NtBb_19LogFileWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1o_7Visitor9visit_mapNtNtCseuwcdgGPBeX_5json52de9MapAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.ahy = icmp eq i64 %.sroa.0171.0855.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 0
@@ -1949,12 +1943,12 @@ bb.iy:                                            ; preds = %_RINvNtCsf3Ta7LF998
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.iy, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5Xr050g3D4S_3std4path7PathBufECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %.sroa.088.0.i.off.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = add nsw i64 %.sroa.088.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, -1
   %switch54.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp ult i64 %.sroa.088.0.i.off.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, -2
-  br i1 %switch54.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.iz, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %switch54.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.iz, label %.loopexit56.i.i.i.i.i.i
 
 bb.iz:                                            ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.390.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.390.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.088.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #30, !noalias !4736
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit56.i.i.i.i.i.i
 
 _RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config19LogFileWriterConfigEB1Q_.exit.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs4_1__NtBb_19LogFileWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1o_7Visitor9visit_mapNtNtCseuwcdgGPBeX_5json52de9MapAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %.not115.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sroa.066.0858.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 2 ; 2 uses
@@ -1981,13 +1975,13 @@ _RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2d
 bb.ja:                                            ; preds = %bb.db
   %i.aia = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4685 ; 2 uses
   %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt2.i.i.i.i.i.i = icmp eq ptr %i.aia, null
-  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt2.i.i.i.i.i.i, label %bb.jb, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i21.i.i.i.i.i.i.jt2.i.i.i.i.i.i, label %bb.jb, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.jb:                                            ; preds = %bb.ja
   %i.aib = call { i64, ptr } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer11expect_char(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1, i32 noundef 123, i8 noundef 7, i8 noundef 19) #30, !noalias !4737 ; 3 uses
   %i.aic = extractvalue { i64, ptr } %i.aib, 0
   %i.aid = trunc nuw i64 %i.aic to i1
-  br i1 %i.aid, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1788.i.i.i.i.i.i, label %bb.jc
+  br i1 %i.aid, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1919.i.i.i.i.i.i, label %bb.jc
 
 bb.jc:                                            ; preds = %bb.jb
   %i.aie = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1) #30, !noalias !4738 ; 2 uses
@@ -2390,16 +2384,25 @@ bb.lo:                                            ; preds = %bb.ln, %_RINvYNtNtC
   %i.aop = ptrtoint ptr %.in1917.i.i.i.i.i.i to i64
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.625.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
   %i.aoq = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.625.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.aop) #30, !noalias !4737
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.lp:                                            ; preds = %.thread.i.i.i.i.i.i.i44.i.i.i.i.i.i.i.i.i.i.i.i
   %.0.val.off.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = add nsw i64 %.sroa.023.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, -1
   %switch.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp ult i64 %.0.val.off.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, -2
-  br i1 %switch.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.lq, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %switch.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.lq, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.lq:                                            ; preds = %bb.lp
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.625.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.625.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.023.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #30, !noalias !4769
+  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+
+.loopexit58.split.loop.exit1877.i.i.i.i.i.i:      ; preds = %bb.dg
+  %2 = extractvalue { i64, ptr } %i.qq, 1
+  br label %.loopexit58.i.i.i.i.i.i
+
+.loopexit58.i.i.i.i.i.i:                          ; preds = %bb.ev, %bb.df, %.loopexit58.split.loop.exit1877.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.wj, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %2, %.loopexit58.split.loop.exit1877.i.i.i.i.i.i ], [ %i.wk, %bb.ev ], [ %i.qp, %bb.df ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i) ]
   br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.lr:                                            ; preds = %bb.ev
@@ -2409,6 +2412,24 @@ bb.lr:                                            ; preds = %bb.ev
   %.sroa.10.i.i.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.i.0..sroa.10.i.i.i.i.i.0..sroa.10.i.i.i.i.i.0..sroa.10.i.i.i.i.0..sroa.10.i.i.i.i.0..sroa.10.i.i.i.0..sroa.10.i.i.i.0..sroa.10.i.i.0..sroa.10.i.i.0..sroa.10.i.0..sroa.10.i.0..sroa.10.0..sroa.10.0..sroa.10.0..sroa.10.8..sroa.414.0.copyload.pre.i.i.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.10.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !4676
   %.sroa.10.i.i.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.i.8..sroa.10.i.i.i.i.i.8..sroa.10.i.i.i.i.i.8..sroa.10.i.i.i.i.8..sroa.10.i.i.i.i.8..sroa.10.i.i.i.8..sroa.10.i.i.i.8..sroa.10.i.i.8..sroa.10.i.i.8..sroa.10.i.8..sroa.10.i.8..sroa.10.8..sroa.10.8..sroa.515.sroa.0.0.copyload.pre.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.10.i.i.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.8.i.i.i.i.i.i.i.8.i.i.i.i.i.i.8.i.i.i.i.i.i.8.i.i.i.i.i.8.i.i.i.i.i.8.i.i.i.i.8.i.i.i.i.8.i.i.i.8.i.i.i.8.i.i.8.i.i.8.i.8.i.8..sroa_idx5710, align 8, !noalias !4676
   br label %_RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBb_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1k_7Visitor10visit_enumNtNtCseuwcdgGPBeX_5json52de13VariantAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i
+
+.loopexit56.split.loop.exit1827.i.i.i.i.i.i:      ; preds = %bb.ex
+  %3 = extractvalue { i64, ptr } %i.wm, 1
+  br label %.loopexit56.i.i.i.i.i.i
+
+.loopexit56.i.i.i.i.i.i:                          ; preds = %bb.ew, %.loopexit56.split.loop.exit1827.i.i.i.i.i.i, %bb.iz, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.iv
+  %.sroa.9.0.ph.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ahx, %bb.iv ], [ %i.ahq, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ahq, %bb.iz ], [ %3, %.loopexit56.split.loop.exit1827.i.i.i.i.i.i ], [ %i.wl, %bb.ew ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.0.ph.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+
+_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1919.i.i.i.i.i.i: ; preds = %bb.jb
+  %4 = extractvalue { i64, ptr } %i.aib, 1
+  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
+
+_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.ja, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1919.i.i.i.i.i.i, %bb.lq, %bb.lp, %bb.lo
+  %.sroa.957.0133.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.alc, %bb.lp ], [ %i.alc, %bb.lq ], [ %i.aoq, %bb.lo ], [ %4, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1919.i.i.i.i.i.i ], [ %i.aia, %bb.ja ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.957.0133.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 _RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %.thread.i.i.i.i.i.i.i44.i.i.i.i.i.i.i.i.i.i.i.i
   %.not59.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %.sroa.04.0376.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, 2 ; 2 uses
@@ -2555,8 +2576,7 @@ _RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConf
   br i1 %.sink.i.i.i.i.i.i.i.i27.i.i.i.i.i.i.i.i.i.i.i, label %bb.mf, label %bb.mg
 
 bb.mf:                                            ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i28.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i33.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.1210.020.i.i.i.i.i.i29.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.aqy, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i33.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i25.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i28.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1210.020.i.i.i.i.i.i29.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.1210.020.i.i.i.i.i.i29.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.aqy, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread16.i.i.i.i.i.i33.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.1210.1.i.i.i.i.i.i25.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i28.i.i.i.i.i.i.i.i.i.i.i ]
   %i.aqz = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.1210.020.i.i.i.i.i.i29.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.02.0.copyload.i.i.i.i.i.i17.i.i.i.i.i.i.i.i.i.i.i) #30, !noalias !4771
   br label %bb.mm
 
@@ -2630,22 +2650,10 @@ bb.mg:                                            ; preds = %_RINvYNtNvXNvNtCsat
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !4781
   br label %bb.mm
 
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1773.i.i.i.i.i.i: ; preds = %bb.dg
-  %2 = extractvalue { i64, ptr } %i.qq, 1
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1782.i.i.i.i.i.i: ; preds = %bb.ex
-  %3 = extractvalue { i64, ptr } %i.wm, 1
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1788.i.i.i.i.i.i: ; preds = %bb.jb
-  %4 = extractvalue { i64, ptr } %i.aib, 1
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.ja, %bb.ew, %bb.ev, %bb.df, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt1.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt0.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt2.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1788.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1782.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1773.i.i.i.i.i.i, %bb.lq, %bb.lp, %bb.lo, %bb.iz, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.iv, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.de, %.loopexit55.i.i.i.i.i.i, %bb.cn
-  %.sroa.749.0103.i.sink2662.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ahq, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECsat9HgdBb3qc_16shadowsocks_rust.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ahq, %bb.iz ], [ %i.qo, %bb.de ], [ %i.qa, %.loopexit55.i.i.i.i.i.i ], [ %i.nz, %bb.cn ], [ %i.ahx, %bb.iv ], [ %i.alc, %bb.lp ], [ %i.wj, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.alc, %bb.lq ], [ %i.aoq, %bb.lo ], [ %4, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1788.i.i.i.i.i.i ], [ %3, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1782.i.i.i.i.i.i ], [ %2, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.loopexit.split.loop.exit1773.i.i.i.i.i.i ], [ %i.aia, %bb.ja ], [ %i.qp, %bb.df ], [ %i.qb, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt2.i.i.i.i.i.i ], [ %i.wk, %bb.ev ], [ %i.wl, %bb.ew ], [ %i.qd, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt1.i.i.i.i.i.i ], [ %i.qc, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt0.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.749.0103.i.sink2662.i.i.i.i.i.i.i.i.i.i.i) ]
-  %i.arj = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.749.0103.i.sink2662.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.nu) #30, !noalias !4675
+_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtB1H_15LogWriterConfigNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt1.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt0.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt2.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit56.i.i.i.i.i.i, %.loopexit58.i.i.i.i.i.i, %bb.de, %.loopexit55.i.i.i.i.i.i, %bb.cn
+  %.sroa.749.0103.i.sink.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.9.0.ph.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit56.i.i.i.i.i.i ], [ %.sroa.957.0133.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit58.i.i.i.i.i.i ], [ %i.qa, %.loopexit55.i.i.i.i.i.i ], [ %i.nz, %bb.cn ], [ %i.qo, %bb.de ], [ %i.qb, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt2.i.i.i.i.i.i ], [ %i.qc, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt0.i.i.i.i.i.i ], [ %i.qd, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBa_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1j_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.jt1.i.i.i.i.i.i ] ; 2 uses
+  store ptr %.sroa.749.0103.i.sink.i.i.i.i.i.i.i.i.i.i.i, ptr %.sroa.10.i.i.i.i.i.i.i.i.i.i.i, align 8, !alias.scope !4677, !noalias !4676
+  %i.arj = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %1, ptr noalias noundef nonnull align 8 %.sroa.749.0103.i.sink.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.nu) #30, !noalias !4675
   br label %_RINvXs3_NtCs2d6kDCn68sB_10serde_core2deINtNtCsf3Ta7LF998c_4core6marker11PhantomDataNtNtCsat9HgdBb3qc_16shadowsocks_rust6config15LogWriterConfigENtB6_15DeserializeSeed11deserializeQNtNtCseuwcdgGPBeX_5json52de12DeserializerEB1n_.exit.thread.i.i.i.i.i.i.i.i
 
 _RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs1_1__NtBb_15LogWriterConfigNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1k_7Visitor10visit_enumNtNtCseuwcdgGPBeX_5json52de13VariantAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config21LogSyslogWriterConfigEB1Q_.exit.i.i.i.i.i.i.i.i.i.i.i.i, %bb.lr, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess15newtype_variantNtNtCsat9HgdBb3qc_16shadowsocks_rust6config19LogFileWriterConfigEB1Q_.exit.i.i.i.i.i.i.i.i.i.i.i.i
@@ -3048,7 +3056,7 @@ bb.a:
   %i.o = alloca [56 x i8], align 8                ; 9 uses
   %i.p = alloca [32 x i8], align 8                ; 8 uses
   %i.q = alloca [80 x i8], align 8                ; 10 uses
-  %i.r = alloca [56 x i8], align 8                ; 44 uses
+  %i.r = alloca [56 x i8], align 8                ; 43 uses
   %.sroa.17.i.i.i.i = alloca [56 x i8], align 8   ; 6 uses
   %i.s = alloca [80 x i8], align 8                ; 9 uses
   %i.t = alloca [80 x i8], align 8                ; 12 uses
@@ -3107,17 +3115,17 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.519.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 2 uses
   %.sroa.513.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %.sroa.5.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 33 uses
+  %.sroa.5.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 32 uses
   %.sroa.613.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   br label %bb.d
 
 bb.d:                                             ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i, %.lr.ph.i.i.i.i.i
-  %i.am = phi ptr [ undef, %.lr.ph.i.i.i.i.i ], [ %i.dx, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 35 uses
+  %i.am = phi ptr [ undef, %.lr.ph.i.i.i.i.i ], [ %i.dx, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 34 uses
   %.sroa.014.0535.i.i.i.i.i = phi i64 [ 2, %.lr.ph.i.i.i.i.i ], [ %.sroa.014.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 5 uses
   %.sroa.7.sroa.0.0534.i.i.i.i.i = phi ptr [ undef, %.lr.ph.i.i.i.i.i ], [ %.sroa.7.sroa.0.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 3 uses
   %.sroa.7.sroa.3.0533.i.i.i.i.i = phi i64 [ undef, %.lr.ph.i.i.i.i.i ], [ %.sroa.7.sroa.3.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 3 uses
   %.sroa.5.0532.i.i.i.i.i = phi i1 [ true, %.lr.ph.i.i.i.i.i ], [ false, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ]
-  %i.an = phi i64 [ -1, %.lr.ph.i.i.i.i.i ], [ %i.dy, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 46 uses
+  %i.an = phi i64 [ -1, %.lr.ph.i.i.i.i.i ], [ %i.dy, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 45 uses
   %i.ao = call { i64, i32 } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer4peek(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.u) #30, !noalias !5349
   %i.ap = extractvalue { i64, i32 } %i.ao, 1
   %i.aq = icmp eq i32 %i.ap, 125
@@ -3520,7 +3528,7 @@ bb.bw:                                            ; preds = %bb.bv
   store i64 %i.an, ptr %i.r, align 8, !noalias !5348
   %i.hf = load ptr, ptr %i.f, align 8, !noalias !5375, !nonnull !14, !align !27, !noundef !14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !5375
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.bx:                                            ; preds = %bb.bv
   %.sroa.02.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %i.f, align 8, !noalias !5375
@@ -3622,16 +3630,15 @@ _RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNt
   br label %.loopexit76.i.i.i.i.i.i.i.i.i.i.i.i
 
 .loopexit76.i.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %.loopexit76.i.i.i.i.i.i.i.loopexit.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.109.019.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.iu, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.109.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit76.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.109.019.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.109.019.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.iu, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.109.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit76.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ]
   %i.iv = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.u, ptr noalias noundef nonnull align 8 %.sroa.109.019.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.02.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #30, !noalias !5376
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.cg:                                            ; preds = %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cf, %bb.ce
   %.sroa.5.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i8 [ 0, %bb.ce ], [ 1, %bb.cf ], [ %.sroa.5.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   %i.iw = call noundef align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer15skip_whitespace(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.u) #30, !noalias !5381 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.iw, null
-  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.ch, label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.i.i.i.i.i
+  br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.ch, label %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i
 
 bb.ch:                                            ; preds = %bb.cg
   %i.ix = call { i64, ptr } @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer11expect_char(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.u, i32 noundef 58, i8 noundef 7, i8 noundef 13) #30, !noalias !5381 ; 2 uses
@@ -3643,22 +3650,12 @@ bb.ci:                                            ; preds = %bb.ch
   store ptr %i.am, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !noalias !5348
   store i64 %i.an, ptr %i.r, align 8, !noalias !5348
   %i.ja = extractvalue { i64, ptr } %i.ix, 1
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br label %.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i
 
 _RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.ch
   %i.jb = call noundef align 8 ptr @_RNvXs5_NtCseuwcdgGPBeX_5json52deNtB5_13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de13VariantAccess12unit_variant(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.u) #30, !noalias !5382 ; 2 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.jb, null
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_RINvXs0_NvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBb_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1g_7Visitor10visit_enumNtNtCseuwcdgGPBeX_5json52de13VariantAccessEBd_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.i.i.i.i.i: ; preds = %bb.cg
-  store ptr %i.am, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !noalias !5348
-  store i64 %i.an, ptr %i.r, align 8, !noalias !5348
-  br label %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-
-_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.i.i.i.i.i, %bb.ci, %.loopexit76.i.i.i.i.i.i.i.i.i.i.i.i, %bb.bw
-  %.sroa.87.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.iv, %.loopexit76.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hf, %bb.bw ], [ %i.ja, %bb.ci ], [ %i.iw, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.87.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
-  br label %.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.cj:                                            ; preds = %bb.bt, %bb.bt
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !5383
@@ -3774,8 +3771,7 @@ _RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNt
   br label %.loopexit75.i.i.i.i.i.i.i.i.i.i.i.i
 
 .loopexit75.i.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %.loopexit75.i.i.i.i.i.i.i.loopexit.i.i.i.i.i, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i26.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.109.019.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.kt, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i26.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.109.1.i.i.i.i.i.i18.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit75.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.109.019.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.109.019.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.kt, %_RINvYNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtBa_11RuntimeModeNtNtCs2d6kDCn68sB_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB1f_7Visitor12visit_stringNtNtCseuwcdgGPBeX_5json55error5ErrorEBc_.exit.thread15.i.i.i.i.i.i26.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.109.1.i.i.i.i.i.i18.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit75.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ]
   %i.ku = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.u, ptr noalias noundef nonnull align 8 %.sroa.109.019.i.i.i.i.i.i23.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.02.0.copyload.i.i.i.i.i.i10.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #30, !noalias !5384
   br label %bb.cu
 
@@ -3785,13 +3781,15 @@ _RINvYNtNtCseuwcdgGPBeX_5json52de17UnitVariantAccessNtNtCs2d6kDCn68sB_10serde_co
 _RINvYNtNtCseuwcdgGPBeX_5json52de17UnitVariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1L_11RuntimeModeNtBP_11Deserialize11deserialize7___FieldEB1N_.exit.thread14.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de17UnitVariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1L_11RuntimeModeNtBP_11Deserialize11deserialize7___FieldEB1N_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cs
   br label %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config11RuntimeModeEB1B_.exit.i.i.i.i.i.i.i.i.i.i.i.i
 
-.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i:     ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
+.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i:     ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.cg
+  %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.ph.i.i.i.i.i = phi ptr [ %i.iw, %bb.cg ], [ %i.jb, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   store ptr %i.am, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !noalias !5348
   store i64 %i.an, ptr %i.r, align 8, !noalias !5348
   br label %.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i
 
-.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.87.012.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de13VariantAccessNtNtCs2d6kDCn68sB_10serde_core2de10EnumAccess7variantNtNvXNvNtCsat9HgdBb3qc_16shadowsocks_rust6configs7_1__NtB1H_11RuntimeModeNtBL_11Deserialize11deserialize7___FieldEB1J_.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.jb, %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ]
+.loopexit77.i.i.i.i.i.i.i.i.i.i.i.i:              ; preds = %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i, %bb.ci, %.loopexit76.i.i.i.i.i.i.i.i.i.i.i.i, %bb.bw
+  %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ja, %bb.ci ], [ %i.hf, %bb.bw ], [ %i.iv, %.loopexit76.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.ph.i.i.i.i.i, %.loopexit77.i.i.i.i.i.i.i.loopexit.i.i.i.i.i ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
   %i.kv = call noundef nonnull align 8 ptr @_RNvMs_NtCseuwcdgGPBeX_5json52deNtB4_12Deserializer13with_position(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.u, ptr noalias noundef nonnull align 8 %.sroa.6.0.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 noundef %i.ha) #30, !noalias !5373
   br label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i
 

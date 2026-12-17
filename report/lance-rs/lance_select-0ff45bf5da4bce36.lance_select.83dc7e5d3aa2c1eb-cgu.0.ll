@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   br label %.lr.ph146.split
 
 .lr.ph146.split:                                  ; preds = %.lr.ph146.split.preheader, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit
-  %.sroa.0.0145 = phi ptr [ %.sroa.0.1, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit ], [ %i.i, %.lr.ph146.split.preheader ] ; 3 uses
+  %.sroa.0.0145 = phi ptr [ %.sroa.0.1, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit ], [ %i.i, %.lr.ph146.split.preheader ] ; 2 uses
   %.sroa.25.0144 = phi i64 [ %.sroa.25.1, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit ], [ %i.h, %.lr.ph146.split.preheader ] ; 3 uses
   %.sroa.5.0143 = phi ptr [ %.sroa.07.0.i.i.i, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit ], [ null, %.lr.ph146.split.preheader ] ; 2 uses
   %.sroa.14.0142 = phi i64 [ %.sroa.78.0.i.i.i, %_RINvMNtNtCs1akgR21QTtx_7roaring6bitmap13serializationNtB5_13RoaringBitmap14serialize_intoQQShECsbjTsVCnQnhv_12lance_select.exit ], [ %i.l, %.lr.ph146.split.preheader ] ; 6 uses
@@ -383,7 +383,6 @@ bb.j:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i60)
   store i32 %i.bk, ptr %.sroa.0.i60, align 4, !alias.scope !904, !noalias !905
   %.sroa.0.0.i.i.i.i61 = tail call noundef i64 @llvm.umin.i64(i64 %.sroa.25.0144, i64 range(i64 0, -9223372036854775808) 4) ; 3 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0145) ]
   %i.bl = getelementptr inbounds nuw i8, ptr %.sroa.0.0145, i64 %.sroa.0.0.i.i.i.i61 ; 4 uses
   %i.bm = sub nuw nsw i64 %.sroa.25.0144, %.sroa.0.0.i.i.i.i61 ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.sroa.0.0145, ptr nonnull readonly align 4 %.sroa.0.i60, i64 range(i64 0, -9223372036854775808) %.sroa.0.0.i.i.i.i61, i1 false), !alias.scope !906, !noalias !907
@@ -786,12 +785,11 @@ bb.gz:                                            ; preds = %bb.gx
 
 ._crit_edge.i.i.i:                                ; preds = %bb.ip, %bb.gy
   %.sroa.20.0.lcssa.i.i.i = phi i64 [ %.sroa.1619.i.i.i.0..sroa.1619.i.i.i.0..sroa.1619.i.i.i.0..sroa.1619.i.i.0..sroa.1619.i.i.0..sroa.1619.i.0..sroa.1619.i.0..sroa.1619.0..sroa.1619.0..sroa.1619.56..i.i.i, %bb.gy ], [ %.sroa.17.i.i.i.0..sroa.17.i.i.i.0..sroa.17.i.i.i.0..sroa.17.i.i.0..sroa.17.i.i.0..sroa.17.i.0..sroa.17.i.0..sroa.17.0..sroa.17.0..sroa.17.56..i.i.i, %bb.ip ]
-  %.sroa.16.0.lcssa.i.i.i = phi ptr [ %.sroa.14.0.i.i.i, %bb.gy ], [ %.sroa.15.0.i.i.i, %bb.ip ] ; 4 uses
+  %.sroa.16.0.lcssa.i.i.i = phi ptr [ %.sroa.14.0.i.i.i, %bb.gy ], [ %.sroa.15.0.i.i.i, %bb.ip ] ; 3 uses
   %.sroa.10.0.lcssa.i.i.i = phi i64 [ %.sroa.917.0.i.i.i, %bb.gy ], [ %.sroa.1056.0.i.i.i, %bb.ip ]
   %.sroa.9.0.lcssa.i.i.i = phi ptr [ %.sroa.8.0.i.i.i92, %bb.gy ], [ %.sroa.955.0.i.i.i, %bb.ip ] ; 3 uses
   %.sroa.7.0.lcssa.i.i.i = phi i64 [ %.sroa.5.i.i.i.0..sroa.5.i.i.i.0..sroa.5.i.i.i.0..sroa.5.i.i.0..sroa.5.i.i.0..sroa.5.i.0..sroa.5.i.0..sroa.5.0..sroa.5.0..sroa.5.8..i.i.i, %bb.gy ], [ %.sroa.554.i.i.i.0..sroa.554.i.i.i.0..sroa.554.i.i.i.0..sroa.554.i.i.0..sroa.554.i.i.0..sroa.554.i.0..sroa.554.i.0..sroa.554.0..sroa.554.0..sroa.554.8..i.i.i, %bb.ip ] ; 5 uses
-  %.sroa.03.0.lcssa.i.i.i = phi ptr [ %.sroa.016.0.i.i.i, %bb.gy ], [ %.sroa.053.0.i.i.i, %bb.ip ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.16.0.lcssa.i.i.i) ]
+  %.sroa.03.0.lcssa.i.i.i = phi ptr [ %.sroa.016.0.i.i.i, %bb.gy ], [ %.sroa.053.0.i.i.i, %bb.ip ]
   br i1 %.not.i, label %bb.ha, label %bb.hc, !prof !13
 
 bb.ha:                                            ; preds = %._crit_edge.i.i.i
@@ -877,13 +875,13 @@ bb.hk:                                            ; preds = %bb.ha
 
 .lr.ph.i.i.i94:                                   ; preds = %bb.gy, %bb.ip
   %i.aao = phi ptr [ %i.agz, %bb.ip ], [ %i.aaa, %bb.gy ] ; 17 uses
-  %.sroa.03.0172.i.i.i = phi ptr [ %.sroa.053.0.i.i.i, %bb.ip ], [ %.sroa.016.0.i.i.i, %bb.gy ] ; 3 uses
+  %.sroa.03.0172.i.i.i = phi ptr [ %.sroa.053.0.i.i.i, %bb.ip ], [ %.sroa.016.0.i.i.i, %bb.gy ] ; 2 uses
   %.sroa.7.0171.i.i.i = phi i64 [ %.sroa.554.i.i.i.0..sroa.554.i.i.i.0..sroa.554.i.i.i.0..sroa.554.i.i.0..sroa.554.i.i.0..sroa.554.i.0..sroa.554.i.0..sroa.554.0..sroa.554.0..sroa.554.8..i.i.i, %bb.ip ], [ %.sroa.5.i.i.i.0..sroa.5.i.i.i.0..sroa.5.i.i.i.0..sroa.5.i.i.0..sroa.5.i.i.0..sroa.5.i.0..sroa.5.i.0..sroa.5.0..sroa.5.0..sroa.5.8..i.i.i, %bb.gy ] ; 6 uses
   %.sroa.9.0170.i.i.i = phi ptr [ %.sroa.955.0.i.i.i, %bb.ip ], [ %.sroa.8.0.i.i.i92, %bb.gy ] ; 5 uses
   %.sroa.10.0169.i.i.i = phi i64 [ %.sroa.1056.0.i.i.i, %bb.ip ], [ %.sroa.917.0.i.i.i, %bb.gy ] ; 4 uses
   %.sroa.1012.0168.i.i.i = phi ptr [ %i.aao, %bb.ip ], [ %.sroa.10.0.ph, %bb.gy ]
   %.sroa.13.0167.i.i.i = phi i64 [ %i.aap, %bb.ip ], [ 0, %bb.gy ] ; 2 uses
-  %.sroa.16.0166.i.i.i = phi ptr [ %.sroa.15.0.i.i.i, %bb.ip ], [ %.sroa.14.0.i.i.i, %bb.gy ] ; 3 uses
+  %.sroa.16.0166.i.i.i = phi ptr [ %.sroa.15.0.i.i.i, %bb.ip ], [ %.sroa.14.0.i.i.i, %bb.gy ] ; 2 uses
   %.sroa.20.0165.i.i.i = phi i64 [ %.sroa.17.i.i.i.0..sroa.17.i.i.i.0..sroa.17.i.i.i.0..sroa.17.i.i.0..sroa.17.i.i.0..sroa.17.i.0..sroa.17.i.0..sroa.17.0..sroa.17.0..sroa.17.56..i.i.i, %bb.ip ], [ %.sroa.1619.i.i.i.0..sroa.1619.i.i.i.0..sroa.1619.i.i.i.0..sroa.1619.i.i.0..sroa.1619.i.i.0..sroa.1619.i.0..sroa.1619.i.0..sroa.1619.0..sroa.1619.0..sroa.1619.56..i.i.i, %bb.gy ]
   %i.aap = add i64 %.sroa.13.0167.i.i.i, 1        ; 3 uses
   %i.aaq = getelementptr inbounds nuw i8, ptr %.sroa.1012.0168.i.i.i, i64 360
@@ -891,7 +889,6 @@ bb.hk:                                            ; preds = %bb.ha
   %i.aas = zext i16 %i.aar to i64                 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.554.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.17.i.i.i)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.03.0172.i.i.i), "nonnull"(ptr %.sroa.16.0166.i.i.i) ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !6086)
   %i.aat = icmp eq i64 %.sroa.20.0165.i.i.i, %.sroa.13.0167.i.i.i
   br i1 %i.aat, label %bb.hm, label %bb.hl, !prof !20
@@ -1294,7 +1291,6 @@ bb.iq:                                            ; preds = %.loopexit.i.i.i97
   br label %_RNvMs4_NtNtNtNtCs40k4W9msRzi_5alloc11collections5btree3map5entryINtB5_11VacantEntryRmINtNtBd_3vec3VecRNtNtCsbjTsVCnQnhv_12lance_select4mask16RowAddrSelectionEE12insert_entryB1G_.exit.i
 
 bb.ir:                                            ; preds = %bb.hi
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.03.0.lcssa.i.i.i) ]
   store i16 1, ptr %i.aad, align 2, !noalias !6085
   %i.aha = getelementptr inbounds nuw i8, ptr %i.aab, i64 8
   store ptr %.sroa.03.0.lcssa.i.i.i, ptr %i.aha, align 8, !noalias !6085

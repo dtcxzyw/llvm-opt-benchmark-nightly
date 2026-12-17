@@ -205,7 +205,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %.lr.ph, %middle.block
   %i.bo = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %.idx) #17
-          to label %.noexc106 unwind label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread ; 8 uses
+          to label %.noexc106 unwind label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread ; 7 uses
 
 .noexc106:                                        ; preds = %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
   store i32 0, ptr %i.bo, align 4, !tbaa !24
@@ -229,12 +229,6 @@ _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc106
   %i.bw = add nuw nsw i64 %.075258, 1             ; 2 uses
   %exitcond.not = icmp eq i64 %i.bw, %1
   br i1 %exitcond.not, label %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i, label %.lr.ph, !llvm.loop !32
-
-_ZNSt6vectorIiSaIiEED2Ev.exit.thread:             ; preds = %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i
-  %4 = uitofp nneg i64 %1 to float
-  %5 = fmul nnan float %4, 2.500000e-01
-  %6 = tail call noundef float @sqrtf(float noundef %5) #14 ; 0 uses
-  br label %_ZNSt6vectorIfSaIfEED2Ev.exit
 
 .lr.ph262.preheader:                              ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc106
   %i.bx = uitofp nneg i64 %1 to float
@@ -298,7 +292,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit141.thread:          ; preds = %_ZNSt6vectorIiSaIiE
 bb.l:                                             ; preds = %_ZNSt12_Vector_baseISt4pairIfmESaIS1_EE11_M_allocateEm.exit.i, %bb.k
   %i.cw = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
 
 .lr.ph269:                                        ; preds = %.lr.ph269.preheader, %bb.t
   %storemerge267 = phi i64 [ %i.ev, %bb.t ], [ 0, %.lr.ph269.preheader ] ; 6 uses
@@ -644,12 +638,12 @@ _ZNSt14priority_queueISt4pairIfmESt6vectorIS1_SaIS1_EESt7greaterIvEE7emplaceIJRf
           cleanup
   %.pre = ptrtoint ptr %.sroa.32.2273 to i64
   %.pre310 = sub i64 %.pre, %i.fa
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481
 
 .loopexit.split-lp:                               ; preds = %bb.aa
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481
 
 bb.ad:                                            ; preds = %bb.w, %_ZNSt14priority_queueISt4pairIfmESt6vectorIS1_SaIS1_EESt7greaterIvEE7emplaceIJRfRmEEEvDpOT_.exit129, %bb.v
   %.sroa.32.4 = phi ptr [ %.sroa.32.2273, %bb.v ], [ %.sroa.32.7, %_ZNSt14priority_queueISt4pairIfmESt6vectorIS1_SaIS1_EESt7greaterIvEE7emplaceIJRfRmEEEvDpOT_.exit129 ], [ %.sroa.32.2273, %bb.w ] ; 2 uses
@@ -672,8 +666,14 @@ _ZNSt6vectorISt4pairIfmESaIS1_EED2Ev.exit:        ; preds = %bb.ad, %._crit_edge
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.0176.2.lcssa446, i64 noundef %i.hw) #16
   br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
-_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge282, %_ZNSt6vectorISt4pairIfmESaIS1_EED2Ev.exit
-  %.0.lcssa431464 = phi float [ %.0.lcssa447, %_ZNSt6vectorISt4pairIfmESaIS1_EED2Ev.exit ], [ 0.000000e+00, %._crit_edge282 ]
+_ZNSt6vectorIiSaIiEED2Ev.exit.thread:             ; preds = %_ZNSt6vectorIfSaIfEE17_S_check_init_lenEmRKS0_.exit.i
+  %4 = uitofp nneg i64 %1 to float
+  %5 = fmul nnan float %4, 2.500000e-01
+  %6 = tail call noundef float @sqrtf(float noundef %5) #14 ; 0 uses
+  br label %_ZNSt6vectorIfSaIfEED2Ev.exit
+
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %_ZNSt6vectorISt4pairIfmESaIS1_EED2Ev.exit, %._crit_edge282
+  %.0.lcssa431464 = phi float [ 0.000000e+00, %._crit_edge282 ], [ %.0.lcssa447, %_ZNSt6vectorISt4pairIfmESaIS1_EED2Ev.exit ]
   %.idx504 = shl nuw nsw i64 %1, 2
   tail call void @_ZdlPvm(ptr noundef nonnull %i.bo, i64 noundef %.idx504) #16
   %.idx505 = shl nuw nsw i64 %1, 2
@@ -688,31 +688,29 @@ _ZNSt6vectorIfSaIfEED2Ev.exit:                    ; preds = %_ZNSt6vectorIiSaIiE
   %lpad.loopexit.split-lp534 = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %.not.i.i.i.i135 = icmp eq ptr %.sroa.0176.0266, null
-  br i1 %.not.i.i.i.i135, label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481, label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
+  br i1 %.not.i.i.i.i135, label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a, label %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481
 
-_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481:       ; preds = %bb.l, %.loopexit.split-lp237.loopexit.split-lp
-  %.pn94.pn.pn.ph = phi { ptr, i32 } [ %lpad.loopexit.split-lp534, %.loopexit.split-lp237.loopexit.split-lp ], [ %i.cw, %bb.l ]
-  %.idx507 = shl nuw nsw i64 %1, 2
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.bo, i64 noundef %.idx507) #16
-  br label %bb.ae
-
-_ZNSt6vectorIiSaIiEED2Ev.exit141.a:               ; preds = %.loopexit.split-lp237.loopexit.split-lp, %.loopexit.split-lp, %.loopexit
+_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481:       ; preds = %.loopexit, %.loopexit.split-lp, %.loopexit.split-lp237.loopexit.split-lp
   %.pre-phi311 = phi i64 [ %.pre310, %.loopexit ], [ 9223372036854775792, %.loopexit.split-lp ], [ %i.di, %.loopexit.split-lp237.loopexit.split-lp ]
-  %.pn94234.a = phi { ptr, i32 } [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ], [ %lpad.loopexit.split-lp534, %.loopexit.split-lp237.loopexit.split-lp ]
+  %.pn94234 = phi { ptr, i32 } [ %lpad.loopexit, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ], [ %lpad.loopexit.split-lp534, %.loopexit.split-lp237.loopexit.split-lp ]
   %.sroa.0176.5233 = phi ptr [ %.sroa.0176.2275, %.loopexit ], [ %.sroa.0176.2275, %.loopexit.split-lp ], [ %.sroa.0176.0266, %.loopexit.split-lp237.loopexit.split-lp ]
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.0176.5233, i64 noundef %.pre-phi311) #16
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
+
+_ZNSt6vectorIiSaIiEED2Ev.exit141.a:               ; preds = %.loopexit.split-lp237.loopexit.split-lp, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481, %bb.l
+  %.pn94234.a = phi { ptr, i32 } [ %i.cw, %bb.l ], [ %lpad.loopexit.split-lp534, %.loopexit.split-lp237.loopexit.split-lp ], [ %.pn94234, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481 ]
   %.idx506 = shl nuw nsw i64 %1, 2
   tail call void @_ZdlPvm(ptr noundef nonnull %i.bo, i64 noundef %.idx506) #16
   br label %bb.ae
 
-bb.ae:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit141.a, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread
-  %.pn94.pn.pn.pn480 = phi { ptr, i32 } [ %i.ce, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread ], [ %.pn94234.a, %_ZNSt6vectorIiSaIiEED2Ev.exit141.a ], [ %.pn94.pn.pn.ph, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread481 ]
+bb.ae:                                            ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread, %_ZNSt6vectorIiSaIiEED2Ev.exit141.a
+  %.pn94.pn.pn.pn = phi { ptr, i32 } [ %i.ce, %_ZNSt6vectorIiSaIiEED2Ev.exit141.thread ], [ %.pn94234.a, %_ZNSt6vectorIiSaIiEED2Ev.exit141.a ]
   %.idx508 = shl nuw nsw i64 %1, 2
   tail call void @_ZdlPvm(ptr noundef nonnull %i.bg, i64 noundef %.idx508) #16
   br label %_ZNSt6vectorIfSaIfEED2Ev.exit143
 
 _ZNSt6vectorIfSaIfEED2Ev.exit143:                 ; preds = %bb.ae, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %.pn94.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.pn94.pn.pn.pn480, %bb.ae ]
+  %.pn94.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.pn94.pn.pn.pn, %bb.ae ]
   resume { ptr, i32 } %.pn94.pn.pn.pn.pn.pn
 
 bb.af:                                            ; preds = %bb.g

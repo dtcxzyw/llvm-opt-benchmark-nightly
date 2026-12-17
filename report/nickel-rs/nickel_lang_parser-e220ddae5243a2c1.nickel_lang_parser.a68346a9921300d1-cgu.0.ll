@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.c
   %.pre11.i.i = load i64, ptr %i.f, align 8, !noalias !1042
   %i.r = add i64 %.pre11.i.i, 1
   store i64 %i.r, ptr %i.f, align 8, !noalias !1042
-  br label %3
+  br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit
 
 bb.f:                                             ; preds = %bb.e
   unreachable
@@ -222,7 +222,7 @@ bb.g:                                             ; preds = %bb.e
   %.sroa.6.0.copyload3.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i, align 8, !alias.scope !1042 ; 2 uses
   store i64 0, ptr %i.f, align 8, !noalias !1042
   %.not.i = icmp eq i64 %.sroa.0.0.copyload1.i, -9223372036854775807
-  br i1 %.not.i, label %3, label %bb.h
+  br i1 %.not.i, label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit, label %bb.h
 
 bb.h:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i"
   %.sroa.8.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -234,13 +234,8 @@ bb.h:                                             ; preds = %"_ZN11typed_arena14
   %i.t = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.f, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !1039
   br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit
 
-3:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i"
-  %.sroa.6.09.i = phi ptr [ %i.q, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ], [ %.sroa.6.0.copyload3.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i) ]
-  br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit
-
-_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit: ; preds = %bb.h, %3
-  %.sroa.0.0.i = phi ptr [ %i.t, %bb.h ], [ %.sroa.6.09.i, %3 ]
+_ZN18nickel_lang_parser3ast5alloc8AstAlloc12alloc_number17haf6aac779ca33b59E.exit: ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i", %bb.h
+  %.sroa.0.0.i = phi ptr [ %i.t, %bb.h ], [ %i.q, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ], [ %.sroa.6.0.copyload3.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1039
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -643,7 +638,7 @@ bb.c:                                             ; preds = %bb.a
   %.pre11.i = load i64, ptr %i.e, align 8, !noalias !3891
   %i.q = add i64 %.pre11.i, 1
   store i64 %i.q, ptr %i.e, align 8, !noalias !3891
-  br label %3
+  br label %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h3c7448a5b065553fE.exit"
 
 bb.d:                                             ; preds = %bb.c
   unreachable
@@ -665,7 +660,7 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.65.0.copyload7 = load ptr, ptr %.sroa.65.0..sroa_idx6, align 8, !alias.scope !3891 ; 2 uses
   store i64 0, ptr %i.e, align 8, !noalias !3891
   %.not = icmp eq i32 %.sroa.0.0.copyload2, 25
-  br i1 %.not, label %3, label %bb.f
+  br i1 %.not, label %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h3c7448a5b065553fE.exit", label %bb.f
 
 .split.i.i:                                       ; preds = %bb.p
   %i.t = landingpad { ptr, i32 }
@@ -857,13 +852,8 @@ bb.s:                                             ; preds = %"_ZN11typed_arena14
   tail call void @_ZN4core9panicking18panic_bounds_check17hbc09f5d79f1a5789E(i64 noundef 0, i64 noundef 0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @18) #52, !noalias !3895
   unreachable
 
-3:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit.thread", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit"
-  %.sroa.65.014 = phi ptr [ %i.p, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit.thread" ], [ %.sroa.65.0.copyload7, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.65.014) ]
-  br label %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h3c7448a5b065553fE.exit"
-
-"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h3c7448a5b065553fE.exit": ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$12alloc_extend17h9d85ccf47bfa3b8bE.exit.i", %3
-  %.sroa.0.0 = phi ptr [ %.sroa.65.014, %3 ], [ %.sroa.025.0.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$12alloc_extend17h9d85ccf47bfa3b8bE.exit.i" ]
+"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h3c7448a5b065553fE.exit": ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit.thread", %"_ZN11typed_arena14Arena$LT$T$GT$12alloc_extend17h9d85ccf47bfa3b8bE.exit.i"
+  %.sroa.0.0 = phi ptr [ %.sroa.025.0.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$12alloc_extend17h9d85ccf47bfa3b8bE.exit.i" ], [ %i.p, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit.thread" ], [ %.sroa.65.0.copyload7, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hc8d06565c5118754E.exit" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.0.0, ptr %i.bv, align 8
@@ -952,7 +942,7 @@ bb.c:                                             ; preds = %bb.a
   %.pre11.i = load i64, ptr %i.b, align 8, !noalias !3911
   %i.n = add i64 %.pre11.i, 1
   store i64 %i.n, ptr %i.b, align 8, !noalias !3911
-  br label %2
+  br label %bb.g
 
 bb.d:                                             ; preds = %bb.c
   unreachable
@@ -969,7 +959,7 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.6.0.copyload3 = load ptr, ptr %.sroa.6.0..sroa_idx2, align 8, !alias.scope !3911 ; 2 uses
   store i64 0, ptr %i.b, align 8, !noalias !3911
   %.not = icmp eq i64 %.sroa.0.0.copyload1, -9223372036854775807
-  br i1 %.not, label %2, label %bb.f
+  br i1 %.not, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit"
   %.sroa.8.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -981,13 +971,8 @@ bb.f:                                             ; preds = %"_ZN11typed_arena14
   %i.p = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.b, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a)
   br label %bb.g
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit"
-  %.sroa.6.09 = phi ptr [ %i.m, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread" ], [ %.sroa.6.0.copyload3, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09) ]
-  br label %bb.g
-
-bb.g:                                             ; preds = %2, %bb.f
-  %.sroa.0.0 = phi ptr [ %i.p, %bb.f ], [ %.sroa.6.09, %2 ]
+bb.g:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread", %bb.f
+  %.sroa.0.0 = phi ptr [ %i.p, %bb.f ], [ %i.m, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread" ], [ %.sroa.6.0.copyload3, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret ptr %.sroa.0.0
 }
@@ -1390,7 +1375,7 @@ bb.c:                                             ; preds = %bb.a
   %.pre11.i = load i64, ptr %i.b, align 8, !noalias !4197
   %i.n = add i64 %.pre11.i, 1
   store i64 %i.n, ptr %i.b, align 8, !noalias !4197
-  br label %3
+  br label %bb.g
 
 bb.d:                                             ; preds = %bb.c
   unreachable
@@ -1407,7 +1392,7 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.6.0.copyload3 = load ptr, ptr %.sroa.6.0..sroa_idx2, align 8, !alias.scope !4197 ; 2 uses
   store i64 0, ptr %i.b, align 8, !noalias !4197
   %.not = icmp eq i64 %.sroa.0.0.copyload1, -9223372036854775807
-  br i1 %.not, label %3, label %bb.f
+  br i1 %.not, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit"
   %.sroa.8.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -1419,13 +1404,8 @@ bb.f:                                             ; preds = %"_ZN11typed_arena14
   %i.p = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.b, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a)
   br label %bb.g
 
-3:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit"
-  %.sroa.6.09 = phi ptr [ %i.m, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread" ], [ %.sroa.6.0.copyload3, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09) ]
-  br label %bb.g
-
-bb.g:                                             ; preds = %3, %bb.f
-  %.sroa.0.0 = phi ptr [ %i.p, %bb.f ], [ %.sroa.6.09, %3 ]
+bb.g:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread", %bb.f
+  %.sroa.0.0 = phi ptr [ %i.p, %bb.f ], [ %i.m, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread" ], [ %.sroa.6.0.copyload3, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.0.0, ptr %i.q, align 8
@@ -1828,7 +1808,7 @@ bb.j:                                             ; preds = %"_ZN11typed_arena14
   br label %bb.b
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i"
-  %.sroa.0.0.i = phi ptr [ %i.s, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ], [ %i.v, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ]
+  %.sroa.0.0.i = phi ptr [ %i.v, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ], [ %i.s, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10685
   store i32 2, ptr %i.e, align 8
   %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
@@ -2231,7 +2211,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !53313
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !53313
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -2248,7 +2228,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !53317 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !53313
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -2260,13 +2240,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !53310
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !53310
   tail call void @llvm.experimental.noalias.scope.decl(metadata !53319)
   store i8 41, ptr %i.m, align 8, !noalias !53319
@@ -2669,7 +2644,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !54604
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !54604
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -2686,7 +2661,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !54608 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !54604
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -2698,13 +2673,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !54601
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hcd733f23ed2f8554E.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !54601
   tail call void @llvm.experimental.noalias.scope.decl(metadata !54610)
   store i8 52, ptr %i.m, align 8, !noalias !54610
@@ -3107,7 +3077,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !145788
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !145788
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -3124,7 +3094,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !145792 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !145788
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -3136,13 +3106,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !145785
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !145785
   tail call void @llvm.experimental.noalias.scope.decl(metadata !145794)
   store i8 41, ptr %i.m, align 8, !noalias !145794
@@ -3545,7 +3510,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !147079
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !147079
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -3562,7 +3527,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !147083 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !147079
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -3574,13 +3539,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !147076
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17heae7342e5287a0afE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !147076
   tail call void @llvm.experimental.noalias.scope.decl(metadata !147085)
   store i8 52, ptr %i.m, align 8, !noalias !147085
@@ -3983,7 +3943,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !238279
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !238279
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -4000,7 +3960,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !238283 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !238279
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -4012,13 +3972,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !238276
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !238276
   tail call void @llvm.experimental.noalias.scope.decl(metadata !238285)
   store i8 41, ptr %i.m, align 8, !noalias !238285
@@ -4421,7 +4376,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !239570
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !239570
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -4438,7 +4393,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !239574 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !239570
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -4450,13 +4405,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !239567
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h341a9ca56f42259fE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !239567
   tail call void @llvm.experimental.noalias.scope.decl(metadata !239576)
   store i8 52, ptr %i.m, align 8, !noalias !239576
@@ -4859,7 +4809,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !330768
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !330768
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -4876,7 +4826,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !330772 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !330768
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -4888,13 +4838,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !330765
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !330765
   tail call void @llvm.experimental.noalias.scope.decl(metadata !330774)
   store i8 41, ptr %i.m, align 8, !noalias !330774
@@ -5297,7 +5242,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !332059
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !332059
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -5314,7 +5259,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !332063 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !332059
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -5326,13 +5271,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !332056
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h035db530c0402b0eE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !332056
   tail call void @llvm.experimental.noalias.scope.decl(metadata !332065)
   store i8 52, ptr %i.m, align 8, !noalias !332065
@@ -5735,7 +5675,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !423257
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !423257
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -5752,7 +5692,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !423261 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !423257
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -5764,13 +5704,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !423254
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !423254
   tail call void @llvm.experimental.noalias.scope.decl(metadata !423263)
   store i8 41, ptr %i.m, align 8, !noalias !423263
@@ -6173,7 +6108,7 @@ bb.h:                                             ; preds = %_ZN18nickel_lang_pa
   %.pre11.i.i.i = load i64, ptr %i.x, align 8, !noalias !424548
   %i.aj = add i64 %.pre11.i.i.i, 1
   store i64 %i.aj, ptr %i.x, align 8, !noalias !424548
-  br label %2
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
 
 bb.i:                                             ; preds = %bb.h
   unreachable
@@ -6190,7 +6125,7 @@ bb.j:                                             ; preds = %bb.h
   %.sroa.6.0.copyload3.i.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i.i, align 8, !alias.scope !424552 ; 2 uses
   store i64 0, ptr %i.x, align 8, !noalias !424548
   %.not.i.i = icmp eq i64 %.sroa.0.0.copyload1.i.i, -9223372036854775807
-  br i1 %.not.i.i, label %2, label %bb.k
+  br i1 %.not.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit", label %bb.k
 
 bb.k:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i"
   %.sroa.8.0..sroa_idx4.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -6202,13 +6137,8 @@ bb.k:                                             ; preds = %"_ZN11typed_arena14
   %i.al = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.x, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.a), !noalias !424545
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
 
-2:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
-  %.sroa.6.09.i.i = phi ptr [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i.i) ]
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit"
-
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit": ; preds = %2, %bb.k
-  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %.sroa.6.09.i.i, %2 ]
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17h0f4d0473142ee59eE.exit": ; preds = %bb.k, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i"
+  %.sroa.0.0.i.i = phi ptr [ %i.al, %bb.k ], [ %i.ai, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i.i" ], [ %.sroa.6.0.copyload3.i.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !424545
   tail call void @llvm.experimental.noalias.scope.decl(metadata !424554)
   store i8 52, ptr %i.m, align 8, !noalias !424554
@@ -6611,7 +6541,7 @@ bb.f:                                             ; preds = %bb.d
   %.pre11.i.i = load i64, ptr %i.aj, align 8, !noalias !520339
   %i.av = add i64 %.pre11.i.i, 1
   store i64 %i.av, ptr %i.aj, align 8, !noalias !520339
-  br label %3
+  br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit
 
 bb.g:                                             ; preds = %bb.f
   unreachable
@@ -6632,7 +6562,7 @@ bb.h:                                             ; preds = %bb.f
   %.sroa.6.0.copyload3.i = load ptr, ptr %.sroa.6.0..sroa_idx2.i, align 8, !alias.scope !520343 ; 2 uses
   store i64 0, ptr %i.aj, align 8, !noalias !520339
   %.not.i5 = icmp eq i64 %.sroa.0.0.copyload1.i, -9223372036854775807
-  br i1 %.not.i5, label %3, label %bb.i
+  br i1 %.not.i5, label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit, label %bb.i
 
 bb.i:                                             ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i"
   %.sroa.8.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.af, i64 16
@@ -6644,13 +6574,8 @@ bb.i:                                             ; preds = %"_ZN11typed_arena14
   %i.ax = call fastcc noundef align 8 dereferenceable(56) ptr @"_ZN11typed_arena14Arena$LT$T$GT$15alloc_slow_path17h385b1686ecd1f6f9E"(ptr noundef nonnull align 8 %i.aj, ptr noalias noundef align 8 captures(address) dereferenceable(56) %i.ac), !noalias !520336
   br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit
 
-3:                                                ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i"
-  %.sroa.6.09.i = phi ptr [ %i.au, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ], [ %.sroa.6.0.copyload3.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.09.i) ]
-  br label %_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit
-
-_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit: ; preds = %bb.i, %3
-  %.sroa.0.0.i6 = phi ptr [ %i.ax, %bb.i ], [ %.sroa.6.09.i, %3 ]
+_ZN18nickel_lang_parser3ast5alloc8AstAlloc6number17ha80841e6484a23bfE.exit: ; preds = %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i", %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i", %bb.i
+  %.sroa.0.0.i6 = phi ptr [ %i.ax, %bb.i ], [ %i.au, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.thread.i" ], [ %.sroa.6.0.copyload3.i, %"_ZN11typed_arena14Arena$LT$T$GT$15alloc_fast_path17hae24c0134235e4d4E.exit.i" ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !520336
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.0.0.i6, ptr %i.ay, align 8, !alias.scope !520334
@@ -7053,9 +6978,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -7269,9 +7193,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -7485,9 +7408,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -7722,9 +7644,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i252, label %.noexc3, label %._crit_edge55
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.026.154 = phi ptr [ %i.ae, %.noexc3 ], [ %.sroa.026.062, %.preheader ] ; 2 uses
+  %.sroa.026.154 = phi ptr [ %i.ae, %.noexc3 ], [ %.sroa.026.062, %.preheader ]
   %.sroa.5.153 = phi i64 [ %i.ah, %.noexc3 ], [ %.sroa.5.061, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.026.154) ]
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.026.154, i64 16 ; 3 uses
   %.val35 = load <16 x i8>, ptr %i.ae, align 16
   %i.af = icmp sgt <16 x i8> %.val35, splat (i8 -1)
@@ -8127,9 +8048,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -8343,9 +8263,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -8559,9 +8478,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val20, splat (i8 -1)
@@ -8797,9 +8715,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i252, label %.noexc3, label %._crit_edge55
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.026.154 = phi ptr [ %i.ae, %.noexc3 ], [ %.sroa.026.062, %.preheader ] ; 2 uses
+  %.sroa.026.154 = phi ptr [ %i.ae, %.noexc3 ], [ %.sroa.026.062, %.preheader ]
   %.sroa.5.153 = phi i64 [ %i.ah, %.noexc3 ], [ %.sroa.5.061, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.026.154) ]
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.026.154, i64 16 ; 3 uses
   %.val35 = load <16 x i8>, ptr %i.ae, align 16
   %i.af = icmp sgt <16 x i8> %.val35, splat (i8 -1)

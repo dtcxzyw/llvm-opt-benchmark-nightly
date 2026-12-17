@@ -205,8 +205,7 @@ bb.cl:                                            ; preds = %bb.ca
   br i1 %i.ej, label %bb.cm, label %bb.cn
 
 bb.cm:                                            ; preds = %.thread, %bb.cl
-  %.sroa.8.115 = phi ptr [ %.sroa.8.0, %.thread ], [ %.sroa.0.i.sroa.4.0.copyload, %bb.cl ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.115) ]
+  %.sroa.8.115 = phi ptr [ %.sroa.8.0, %.thread ], [ %.sroa.0.i.sroa.4.0.copyload, %bb.cl ]
   %i.ek = invoke fastcc noundef nonnull align 8 ptr @_RINvNtCs80T0Klmhmtx_12clap_builder6derive12format_errorNtCs2Bxje7pdMIr_13libp2p_server4OptsEBT_(ptr noalias noundef nonnull align 8 %.sroa.8.115)
           to label %bb.co unwind label %bb.ck     ; 2 uses
 

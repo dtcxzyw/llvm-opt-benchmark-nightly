@@ -202,7 +202,7 @@ bb.kj:                                            ; preds = %_RINvNtCskKLDkoKarT
 _RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus13process_ready.exit.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i
   %.sroa.21.2.i = phi i1 [ false, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i ], [ %i.aeh, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i ]
   %.sroa.18.2.i = phi i8 [ -1, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i ], [ %i.adj, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i ]
-  %.sroa.11.2.i = phi ptr [ %.sroa.11.0.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i ], [ %.sroa.11.0.copyload.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i ] ; 4 uses
+  %.sroa.11.2.i = phi ptr [ %.sroa.11.0.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i ], [ %.sroa.11.0.copyload.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i ] ; 3 uses
   %.sroa.0.2.i = phi i64 [ %.sroa.0.0.i42, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit115.i.i ], [ %.sroa.0.0.copyload.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit125.i.i ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ar), !noalias !1626
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.8.i.i)
@@ -210,7 +210,6 @@ _RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus13process_ready.exit.i: ; pr
   br i1 %i.afi, label %bb.kk, label %bb.kl
 
 bb.kk:                                            ; preds = %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus13process_ready.exit.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.11.2.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.i)
   br label %bb.nc
 
@@ -332,7 +331,7 @@ bb.ky:                                            ; preds = %_RINvNtCskKLDkoKarT
 _RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread.i: ; preds = %bb.ky
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !1679
   call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3r24GR8eSjc_4raft8raw_node10LightReadyECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.bn), !noalias !1694
-  br label %.loopexit
+  br label %bb.na
 
 bb.kz:                                            ; preds = %bb.kx
   %.sroa.0.0.i.i44 = xor i1 %i.afn, true
@@ -526,12 +525,7 @@ bb.ls:                                            ; preds = %_RINvNtCskKLDkoKarT
 _RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i: ; preds = %.invoke.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !1679
   call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs3r24GR8eSjc_4raft8raw_node10LightReadyECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.bn), !noalias !1694
-  br i1 %.sroa.057.0.i, label %.loopexit, label %bb.lt
-
-.loopexit:                                        ; preds = %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread.i
-  %.sroa.1160.265.i = phi ptr [ %.sroa.1160.1.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread.i ], [ %.sroa.1160.0.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1160.265.i) ]
-  br label %bb.na
+  br i1 %.sroa.057.0.i, label %bb.na, label %bb.lt
 
 bb.lt:                                            ; preds = %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread66.i
   %.sroa.7.172.i = phi i8 [ %i.agz, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread66.i ], [ %.sroa.7.0.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i ]
@@ -781,8 +775,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_ma
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bl), !noalias !1626
   br label %bb.na
 
-bb.na:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit56.i, %.loopexit
-  %.sroa.1870.0 = phi ptr [ %.sroa.1160.265.i, %.loopexit ], [ %i.ajf, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit56.i ]
+bb.na:                                            ; preds = %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit56.i
+  %.sroa.1870.0 = phi ptr [ %i.ajf, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager17consensus_manager17ConsensusStateRefECsl8OoimOLbh_6qdrant.exit56.i ], [ %.sroa.1160.1.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.thread.i ], [ %.sroa.1160.0.i, %_RNvMNtCsl8OoimOLbh_6qdrant9consensusNtB2_9Consensus19process_light_ready.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bn), !noalias !1626
   br label %bb.nc
 
@@ -805,9 +799,10 @@ bb.nb:                                            ; preds = %bb.mt, %bb.gd
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph428
 
 bb.nc:                                            ; preds = %bb.kk, %bb.na
-  %.sroa.1870.1.ph = phi ptr [ %.sroa.1870.0, %bb.na ], [ %.sroa.11.2.i, %bb.kk ]
+  %.sroa.1870.1.ph = phi ptr [ %.sroa.1870.0, %bb.na ], [ %.sroa.11.2.i, %bb.kk ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bo), !noalias !1626
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.430.i)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1870.1.ph) ]
   br label %.loopexit131
 
 bb.nd:                                            ; preds = %bb.mw, %bb.mx

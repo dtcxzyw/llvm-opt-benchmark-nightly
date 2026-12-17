@@ -205,7 +205,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %i.ci, label %_ZN3std4sync6poison4Flag4done17h1eb528b2cb443aa9E.exit.i.i30, label %bb.ae
 
 bb.ae:                                            ; preds = %.noexc31
-  store atomic i8 1, ptr %i.by monotonic, align 1
+  store atomic i8 1, ptr %i.by monotonic, align 4
   br label %_ZN3std4sync6poison4Flag4done17h1eb528b2cb443aa9E.exit.i.i30
 
 _ZN3std4sync6poison4Flag4done17h1eb528b2cb443aa9E.exit.i.i30: ; preds = %bb.ae, %.noexc31, %bb.ad, %bb.ac
@@ -608,8 +608,7 @@ bb.dm:                                            ; preds = %bb.gg, %bb.fs, %bb.
   unreachable
 
 bb.dn:                                            ; preds = %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.i, %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.thread.i
-  %.sroa.5.0398.i = phi ptr [ %.sroa.0.0.i.ph.i.i, %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.thread.i ], [ %.sroa.5.0.copyload.i, %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0398.i) ]
+  %.sroa.5.0398.i = phi ptr [ %.sroa.5.0.copyload.i, %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.i ], [ %.sroa.0.0.i.ph.i.i, %_ZN5prost7message7Message6decode17h63bc6ca5aacd7ebeE.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8380.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5.0398.i), !noalias !4954
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$31run_backend_sync_service_method17h22d73bc5f5b9a021E.exit"
@@ -1004,8 +1003,7 @@ bb.ew:                                            ; preds = %bb.ev, %bb.ei
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$31run_backend_sync_service_method17h22d73bc5f5b9a021E.exit"
 
 bb.ex:                                            ; preds = %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.i, %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.thread.i
-  %.sroa.5388.0402.i = phi ptr [ %.sroa.0.0.i.ph.i262.i, %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.thread.i ], [ %.sroa.5388.0.copyload.i, %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5388.0402.i) ]
+  %.sroa.5388.0402.i = phi ptr [ %.sroa.5388.0.copyload.i, %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.i ], [ %.sroa.0.0.i.ph.i262.i, %_ZN5prost7message7Message6decode17h286ac19f12749eeaE.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8389.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5388.0402.i), !noalias !4954
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$31run_backend_sync_service_method17h22d73bc5f5b9a021E.exit"
@@ -1288,8 +1286,7 @@ bb.fv:                                            ; preds = %bb.fu, %bb.ez
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$31run_backend_sync_service_method17h22d73bc5f5b9a021E.exit"
 
 bb.fw:                                            ; preds = %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.i, %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.thread.i
-  %.sroa.5394.0406.i = phi ptr [ %.sroa.0.0.i.ph.i297.i, %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.thread.i ], [ %.sroa.5394.0.copyload.i, %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5394.0406.i) ]
+  %.sroa.5394.0406.i = phi ptr [ %.sroa.5394.0.copyload.i, %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.i ], [ %.sroa.0.0.i.ph.i297.i, %_ZN5prost7message7Message6decode17h99e892d008acc7beE.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8395.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5394.0406.i), !noalias !4954
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$31run_backend_sync_service_method17h22d73bc5f5b9a021E.exit"
@@ -1692,8 +1689,7 @@ bb.mi:                                            ; preds = %bb.me
   br i1 %.not.i17, label %bb.sq, label %bb.sp
 
 bb.mj:                                            ; preds = %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.i, %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.thread.i
-  %.sroa.5.0495.i = phi ptr [ %.sroa.0.0.i.ph.i.i72, %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.thread.i ], [ %.sroa.5.0.copyload.i61, %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0495.i) ]
+  %.sroa.5.0495.i = phi ptr [ %.sroa.5.0.copyload.i61, %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.i ], [ %.sroa.0.0.i.ph.i.i72, %_ZN5prost7message7Message6decode17hd582bf2b67436947E.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5.0495.i), !noalias !5115
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$37run_backend_collection_service_method17hc2593ad197c5e609E.exit"
@@ -1764,8 +1760,7 @@ bb.mp:                                            ; preds = %bb.mn
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$37run_backend_collection_service_method17hc2593ad197c5e609E.exit"
 
 bb.mq:                                            ; preds = %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.i, %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.thread.i
-  %.sroa.5478.0505.i = phi ptr [ %.sroa.0.0.i.ph.i377.i, %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.thread.i ], [ %.sroa.5478.0.copyload.i, %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5478.0505.i) ]
+  %.sroa.5478.0505.i = phi ptr [ %.sroa.5478.0.copyload.i, %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.i ], [ %.sroa.0.0.i.ph.i377.i, %_ZN5prost7message7Message6decode17h6ec1c2218633d519E.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8479.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5478.0505.i), !noalias !5115
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$37run_backend_collection_service_method17hc2593ad197c5e609E.exit"
@@ -2168,8 +2163,7 @@ _ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.i: ; preds = %.noexc.i
   br i1 %i.fen, label %bb.bnj, label %bb.bnk
 
 bb.bmt:                                           ; preds = %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.i, %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.thread.i
-  %.sroa.6.0137.i = phi ptr [ %.sroa.0.0.i.ph.i.i256, %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.thread.i ], [ %.sroa.6.0.copyload.i, %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0137.i) ]
+  %.sroa.6.0137.i = phi ptr [ %.sroa.0.0.i.ph.i.i256, %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.thread.i ], [ %.sroa.6.0.copyload.i, %_ZN5prost7message7Message6decode17ha8d83adcc814950eE.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.6.0137.i)
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$34run_backend_ankiweb_service_method17h3b18078c9b209cd4E.exit"
@@ -2341,8 +2335,7 @@ bb.bni:                                           ; preds = %.body125.i, %bb.bnx
   unreachable
 
 bb.bnj:                                           ; preds = %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.i, %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.thread.i
-  %.sroa.6130.0140.i = phi ptr [ %.sroa.0.0.i.ph.i80.i, %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.thread.i ], [ %.sroa.6130.0.copyload.i, %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6130.0140.i) ]
+  %.sroa.6130.0140.i = phi ptr [ %.sroa.0.0.i.ph.i80.i, %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.thread.i ], [ %.sroa.6130.0.copyload.i, %_ZN5prost7message7Message6decode17h2ab325fdf73f715dE.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9131.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.6130.0140.i)
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$34run_backend_ankiweb_service_method17h3b18078c9b209cd4E.exit"
@@ -2745,8 +2738,7 @@ bb.coy:                                           ; preds = %bb.clx
   br i1 %i.gys, label %bb.cys, label %bb.cyt
 
 bb.coz:                                           ; preds = %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.i, %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.thread.i
-  %.sroa.5.0454.i = phi ptr [ %.sroa.0.0.i.ph.i.i503, %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.thread.i ], [ %.sroa.5.0.copyload.i486, %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0454.i) ]
+  %.sroa.5.0454.i = phi ptr [ %.sroa.5.0.copyload.i486, %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.i ], [ %.sroa.0.0.i.ph.i.i503, %_ZN5prost7message7Message6decode17h7f2463cc00d48949E.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8.i399)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5.0454.i), !noalias !5984
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$40run_backend_import_export_service_method17hf3d77bd20bb8b95aE.exit"
@@ -2783,8 +2775,7 @@ bb.cpc:                                           ; preds = %bb.cpa
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$40run_backend_import_export_service_method17hf3d77bd20bb8b95aE.exit"
 
 bb.cpd:                                           ; preds = %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.i, %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.thread.i
-  %.sroa.5425.0458.i = phi ptr [ %.sroa.0.0.i.ph.i331.i, %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.thread.i ], [ %.sroa.5425.0.copyload.i, %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5425.0458.i) ]
+  %.sroa.5425.0458.i = phi ptr [ %.sroa.5425.0.copyload.i, %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.i ], [ %.sroa.0.0.i.ph.i331.i, %_ZN5prost7message7Message6decode17h8b9de7a4035bd913E.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8426.i)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.aua, ptr noalias noundef nonnull align 8 %.sroa.5425.0458.i), !noalias !5984
   br label %"_ZN4anki8services40_$LT$impl$u20$anki..backend..Backend$GT$40run_backend_import_export_service_method17hf3d77bd20bb8b95aE.exit"
@@ -3187,9 +3178,8 @@ bb.cx:                                            ; preds = %bb.cw, %bb.cn
   call void @llvm.lifetime.end.p0(ptr nonnull %i.gq)
   br label %bb.cf
 
-bb.cy:                                            ; preds = %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit.thread
-  %.sroa.55.053 = phi ptr [ %.sroa.0.0.i.ph.i562, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit.thread ], [ %.sroa.55.0.copyload, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.55.053) ]
+bb.cy:                                            ; preds = %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit.thread, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit
+  %.sroa.55.053 = phi ptr [ %.sroa.55.0.copyload, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit ], [ %.sroa.0.0.i.ph.i562, %_ZN5prost7message7Message6decode17h23efc1f4c7962033E.exit.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.86)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dv)
   call void @"_ZN95_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$prost..error..DecodeError$GT$$GT$4from17h6ecf0eb2568b0954E"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.dv, ptr noalias noundef nonnull align 8 %.sroa.55.053)

@@ -204,7 +204,7 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECsku
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !413
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
-  br label %3
+  br label %bb.cc
 
 bb.br:                                            ; preds = %bb.bs, %bb.bc
   %i.gc = landingpad { ptr, i32 }
@@ -295,12 +295,7 @@ bb.by:                                            ; preds = %bb.bm
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   %i.gq = icmp eq i64 %.sroa.0130.0.copyload, -1
-  br i1 %i.gq, label %3, label %bb.bz
-
-3:                                                ; preds = %.thread138, %bb.by
-  %.sroa.8.1143 = phi ptr [ %.sroa.8.0, %.thread138 ], [ %.sroa.8.0.copyload, %bb.by ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.1143) ]
-  br label %bb.cc
+  br i1 %i.gq, label %bb.cc, label %bb.bz
 
 bb.bz:                                            ; preds = %bb.by
   store i64 %.sroa.0130.0.copyload, ptr %0, align 8
@@ -338,8 +333,8 @@ bb.cb:                                            ; preds = %bb.cx, %bb.ct, %bb.
           cleanup
   br label %bb.ca
 
-bb.cc:                                            ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs1xwejQucwHj_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECskuiImRAV2ip_9elfshaker.exit, %bb.z, %3, %bb.ac
-  %.sroa.0.0.i90.ph.sink = phi ptr [ %.sroa.0.0.i90.ph, %bb.z ], [ %.sroa.8.1143, %3 ], [ %i.cv, %bb.ac ], [ %i.gr, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs1xwejQucwHj_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECskuiImRAV2ip_9elfshaker.exit ]
+bb.cc:                                            ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs1xwejQucwHj_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECskuiImRAV2ip_9elfshaker.exit, %bb.by, %.thread138, %bb.z, %bb.ac
+  %.sroa.0.0.i90.ph.sink = phi ptr [ %.sroa.0.0.i90.ph, %bb.z ], [ %i.cv, %bb.ac ], [ %.sroa.8.0.copyload, %bb.by ], [ %.sroa.8.0, %.thread138 ], [ %i.gr, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs1xwejQucwHj_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECskuiImRAV2ip_9elfshaker.exit ]
   %i.gu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.0.0.i90.ph.sink, ptr %i.gu, align 8
   store i64 -1, ptr %0, align 8

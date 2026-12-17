@@ -193,11 +193,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !9084
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9043)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9043)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !8821)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !9085 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9043)
@@ -600,11 +599,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !9526
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9485)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9485)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !9263)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !9527 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9485)
@@ -1007,11 +1005,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !9968
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9927)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9927)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !9705)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !9969 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9927)
@@ -1414,11 +1411,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !10813
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10772)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10772)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !10550)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !10814 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10772)
@@ -1821,11 +1817,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !11255
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11214)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11214)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !10992)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !11256 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11214)
@@ -2228,11 +2223,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !11697
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11656)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !11656)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !11434)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !11698 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !11656)
@@ -2635,11 +2629,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !12542
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !12501)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !12501)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !12279)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !12543 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !12501)
@@ -3042,11 +3035,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !12984
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !12943)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !12943)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !12721)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !12985 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !12943)
@@ -3449,11 +3441,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !13426
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !13385)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !13385)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !13163)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !13427 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !13385)
@@ -3856,11 +3847,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !14268
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !14227)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !14227)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !14005)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !14269 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !14227)
@@ -4263,11 +4253,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !14710
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !14669)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !14669)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !14447)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !14711 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !14669)
@@ -4670,11 +4659,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !15152
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !15111)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !15111)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !14889)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !15153 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !15111)
@@ -5077,11 +5065,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !15959
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !15918)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !15918)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !15696)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !15960 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !15918)
@@ -5484,11 +5471,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !16401
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !16360)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !16360)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !16138)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !16402 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !16360)
@@ -5891,11 +5877,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !16843
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !16802)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !16802)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !16580)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !16844 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !16802)
@@ -6298,11 +6283,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !17285
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17244)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !17244)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !17022)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !17286 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17244)
@@ -6705,11 +6689,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !17727
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17686)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !17686)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !17464)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !17728 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17686)
@@ -7112,11 +7095,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !18169
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !18128)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !18128)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !17906)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !18170 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !18128)
@@ -7519,11 +7501,10 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i422, label %.noexc5, label %._crit_edge, !dbg !18611
 
 .noexc5:                                          ; preds = %.preheader, %.noexc5
-  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ] ; 2 uses
+  %.sroa.0.124 = phi ptr [ %i.ah, %.noexc5 ], [ %.sroa.0.030, %.preheader ]
   %.sroa.5.123 = phi i64 [ %i.ak, %.noexc5 ], [ %.sroa.5.029, %.preheader ]
     #dbg_value(ptr %.sroa.0.124, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !18570)
     #dbg_value(i64 %.sroa.5.123, !3703, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !18570)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.124) ]
     #dbg_value(ptr %.sroa.0.124, !4019, !DIExpression(), !18348)
   %i.ah = getelementptr inbounds nuw i8, ptr %.sroa.0.124, i64 16, !dbg !18612 ; 3 uses
     #dbg_value(ptr %i.ah, !3703, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !18570)

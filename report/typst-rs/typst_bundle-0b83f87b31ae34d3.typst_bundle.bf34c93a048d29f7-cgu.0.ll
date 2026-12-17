@@ -205,9 +205,8 @@ bb.k:                                             ; preds = %bb.l
   br i1 %.not.i128, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.130 = phi ptr [ %i.bc, %.noexc2 ], [ %.sroa.0.036, %.preheader ] ; 2 uses
+  %.sroa.0.130 = phi ptr [ %i.bc, %.noexc2 ], [ %.sroa.0.036, %.preheader ]
   %.sroa.5.129 = phi i64 [ %i.bf, %.noexc2 ], [ %.sroa.5.035, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.130) ]
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0.130, i64 16 ; 3 uses
   %.val27 = load <16 x i8>, ptr %i.bc, align 16
   %i.bd = icmp sgt <16 x i8> %.val27, splat (i8 -1)
@@ -513,9 +512,8 @@ bb.k:                                             ; preds = %bb.l
   br i1 %.not.i128, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.130 = phi ptr [ %i.bc, %.noexc2 ], [ %.sroa.0.036, %.preheader ] ; 2 uses
+  %.sroa.0.130 = phi ptr [ %i.bc, %.noexc2 ], [ %.sroa.0.036, %.preheader ]
   %.sroa.5.129 = phi i64 [ %i.bf, %.noexc2 ], [ %.sroa.5.035, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.130) ]
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0.130, i64 16 ; 3 uses
   %.val27 = load <16 x i8>, ptr %i.bc, align 16
   %i.bd = icmp sgt <16 x i8> %.val27, splat (i8 -1)
@@ -733,9 +731,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.ag, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val17 = load <16 x i8>, ptr %i.ad, align 16
   %i.ae = icmp sgt <16 x i8> %.val17, splat (i8 -1)
@@ -936,9 +933,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.ag, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val17 = load <16 x i8>, ptr %i.ad, align 16
   %i.ae = icmp sgt <16 x i8> %.val17, splat (i8 -1)
@@ -1139,9 +1135,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ad, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.ag, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val17 = load <16 x i8>, ptr %i.ad, align 16
   %i.ae = icmp sgt <16 x i8> %.val17, splat (i8 -1)
@@ -1544,9 +1539,8 @@ _RNvMNtCs1xwejQucwHj_5alloc5boxedINtB2_3BoxNtNtCs9gmjTwvRRSu_10typst_html3dom12H
 
 bb.dp:                                            ; preds = %.noexc120.i.i.i.i.i.i.i, %.noexc116.i.i.i.i.i.i.i
   %.sroa.17.1.ph.i.i.i.i.i.i.i = phi i64 [ %i.hy, %.noexc116.i.i.i.i.i.i.i ], [ %.sroa.17.0.i.i.i.i.i.i.i, %.noexc120.i.i.i.i.i.i.i ] ; 4 uses
-  %.sroa.10.1.ph.i.i.i.i.i.i.i = phi ptr [ %i.hx, %.noexc116.i.i.i.i.i.i.i ], [ %.sroa.10.013.i.i.i.i.i.i.i, %.noexc120.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.10.1.ph.i.i.i.i.i.i.i = phi ptr [ %i.hx, %.noexc116.i.i.i.i.i.i.i ], [ %.sroa.10.013.i.i.i.i.i.i.i, %.noexc120.i.i.i.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !4278
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.1.ph.i.i.i.i.i.i.i) ]
   %i.ld = ptrtoint ptr %.sroa.10.1.ph.i.i.i.i.i.i.i to i64
   %.sroa.7.sroa.5.0.extract.shift.i.i.i.i.i.i = lshr i64 %.sroa.17.1.ph.i.i.i.i.i.i.i, 8
   %.sroa.7.sroa.5.0.extract.trunc.i.i.i.i.i.i = trunc i64 %.sroa.7.sroa.5.0.extract.shift.i.i.i.i.i.i to i8
@@ -1949,7 +1943,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %.noexc.i.i.i.i.i.i.i
   %.sroa.0.0.copyload.i12.i.i.i.i.i = load i64, ptr %i.c, align 8, !noalias !15648 ; 3 uses
-  %.sroa.6.0.copyload.i.i.i.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i17.i.i.i.i.i.i, align 8, !noalias !15648 ; 9 uses
+  %.sroa.6.0.copyload.i.i.i.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i17.i.i.i.i.i.i, align 8, !noalias !15648 ; 8 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !15635
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !15631
   store ptr %i.io, ptr %i.b, align 8, !noalias !15649
@@ -1986,12 +1980,11 @@ bb.ah:                                            ; preds = %bb.ah, %bb.ag
   %i.kz = icmp samesign ult i64 %i.ir, 576460752303423488
   call void @llvm.assume(i1 %i.kz)
   %i.la = getelementptr inbounds nuw i8, ptr %.sroa.6.0.copyload.i.i.i.i.i.i, i64 %.idx.i.pre-phi.i.i.i.i.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.copyload.i.i.i.i.i.i) ]
   br label %.lr.ph.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.loopexit69.i.i.i.i.i.i, %.loopexit69.thread121.i.i.i.i.i.i
   %i.lb = phi ptr [ %i.jv, %.loopexit69.thread121.i.i.i.i.i.i ], [ %i.la, %.loopexit69.i.i.i.i.i.i ]
-  %.sroa.6.046127.i.i.i.i.i.i = phi ptr [ %i.js, %.loopexit69.thread121.i.i.i.i.i.i ], [ %.sroa.6.0.copyload.i.i.i.i.i.i, %.loopexit69.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.6.046127.i.i.i.i.i.i = phi ptr [ %i.js, %.loopexit69.thread121.i.i.i.i.i.i ], [ %.sroa.6.0.copyload.i.i.i.i.i.i, %.loopexit69.i.i.i.i.i.i ] ; 5 uses
   %.sroa.0.048126.i.i.i.i.i.i = phi i64 [ %..i.i.i.i.i.i.i.i, %.loopexit69.thread121.i.i.i.i.i.i ], [ %.sroa.0.0.copyload.i12.i.i.i.i.i, %.loopexit69.i.i.i.i.i.i ] ; 4 uses
   %i.lc = getelementptr inbounds nuw i8, ptr %.val9.i.i.i.i.i, i64 96 ; 2 uses
   %i.ld = getelementptr inbounds nuw i8, ptr %.val9.i.i.i.i.i, i64 72
@@ -2013,6 +2006,7 @@ bb.ah:                                            ; preds = %bb.ah, %bb.ag
   br i1 %i.lj, label %.body.i.i.i.i.i.i, label %bb.ai
 
 bb.ai:                                            ; preds = %.body24.i.i.i.i.i.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.046127.i.i.i.i.i.i) ]
   %i.lk = shl nuw i64 %.sroa.0.048126.i.i.i.i.i.i, 4
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6.046127.i.i.i.i.i.i, i64 noundef %i.lk, i64 noundef range(i64 1, -9223372036854775807) 16) #48, !noalias !15652
   br label %.body.i.i.i.i.i.i
@@ -2108,6 +2102,7 @@ _RNvXs4_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE
   br i1 %i.my, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library13introspection8location8LocationEECsgpMJJHpo27b_12typst_bundle.exit22.i.i.i.i.i.i, label %bb.ao
 
 bb.ao:                                            ; preds = %_RNvXs4_NtNtCs1xwejQucwHj_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library13introspection8location8LocationENtNtNtNtCs3oUPovFnLWP_4core4iter6traits8iterator8Iterator4nextCsgpMJJHpo27b_12typst_bundle.exit.i.i.i.i.i.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.046127.i.i.i.i.i.i) ]
   %i.mz = shl nuw i64 %.sroa.0.048126.i.i.i.i.i.i, 4
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6.046127.i.i.i.i.i.i, i64 noundef %i.mz, i64 noundef range(i64 1, -9223372036854775807) 16) #48, !noalias !15659
   br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtCs1xwejQucwHj_5alloc3vec9into_iter8IntoIterNtNtNtCsdaEETE4DqmE_13typst_library13introspection8location8LocationEECsgpMJJHpo27b_12typst_bundle.exit22.i.i.i.i.i.i

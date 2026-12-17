@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %._crit_edge61, %bb.
 
 bb.l:                                             ; preds = %._crit_edge.loopexit.i, %.critedge4
   %.sroa.12.2 = phi i64 [ %.sroa.12.3, %._crit_edge.loopexit.i ], [ %i.p, %.critedge4 ] ; 4 uses
-  %.sroa.0.2 = phi ptr [ %.sroa.0.3, %._crit_edge.loopexit.i ], [ %i.n, %.critedge4 ] ; 5 uses
+  %.sroa.0.2 = phi ptr [ %.sroa.0.3, %._crit_edge.loopexit.i ], [ %i.n, %.critedge4 ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !4373
   store i32 0, ptr %i.a, align 4, !noalias !4373
   %i.ak = invoke noundef zeroext i1 @_ZN19brotli_decompressor10bit_reader18BrotliSafeReadBits17h7a2d02b9c7a27b35E(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.x, i32 noundef 1, ptr noalias noundef nonnull align 4 dereferenceable(4) %i.a, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %3, i64 noundef range(i64 1, 0) %4)
@@ -475,7 +475,6 @@ bb.ao:                                            ; preds = %bb.am
 
 bb.ap:                                            ; preds = %bb.ao
   %i.cz = getelementptr inbounds nuw i8, ptr %2, i64 2332
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.2) ]
   %i.da = getelementptr inbounds nuw i8, ptr %2, i64 2284
   invoke void @_ZN19brotli_decompressor6decode27InverseMoveToFrontTransform17ha333215beaca0d82E(ptr noalias noundef nonnull align 1 %.sroa.0.2, i64 noundef %.sroa.12.2, i32 noundef %i.q, ptr noalias noundef nonnull align 1 dereferenceable(256) %i.cz, ptr noalias noundef nonnull align 4 dereferenceable(4) %i.da)
           to label %.sink.split.i unwind label %.loopexit.split-lp, !noalias !4374
@@ -878,9 +877,9 @@ bb.i:                                             ; preds = %.body.i.i.i
   unreachable
 
 bb.j:                                             ; preds = %.body.i.i.i
-  %i.af = extractvalue { ptr, ptr } %i.ad, 0      ; 2 uses
+  %i.af = extractvalue { ptr, ptr } %i.ad, 0
   %i.ag = extractvalue { ptr, ptr } %i.ad, 1      ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.af), "nonnull"(ptr %i.ag) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ag) ]
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ai = load i64, ptr %i.ah, align 8, !range !154, !noalias !7988, !noundef !141
   %i.aj = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -1239,9 +1238,9 @@ bb.i:                                             ; preds = %.body.i.i.i
   unreachable
 
 bb.j:                                             ; preds = %.body.i.i.i
-  %i.af = extractvalue { ptr, ptr } %i.ad, 0      ; 2 uses
+  %i.af = extractvalue { ptr, ptr } %i.ad, 0
   %i.ag = extractvalue { ptr, ptr } %i.ad, 1      ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.af), "nonnull"(ptr %i.ag) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ag) ]
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ai = load i64, ptr %i.ah, align 8, !range !154, !noalias !8008, !noundef !141
   %i.aj = getelementptr inbounds nuw i8, ptr %i.e, i64 8
@@ -1644,9 +1643,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i219, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.121 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.027, %.preheader ] ; 2 uses
+  %.sroa.0.121 = phi ptr [ %i.ab, %.noexc3 ], [ %.sroa.0.027, %.preheader ]
   %.sroa.5.120 = phi i64 [ %i.ae, %.noexc3 ], [ %.sroa.5.026, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.121) ]
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.121, i64 16 ; 3 uses
   %.val18 = load <16 x i8>, ptr %i.ab, align 16
   %i.ac = icmp sgt <16 x i8> %.val18, splat (i8 -1)
@@ -1879,9 +1877,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i221, label %.noexc3, label %._crit_edge
 
 .noexc3:                                          ; preds = %.preheader, %.noexc3
-  %.sroa.0.123 = phi ptr [ %i.af, %.noexc3 ], [ %.sroa.0.029, %.preheader ] ; 2 uses
+  %.sroa.0.123 = phi ptr [ %i.af, %.noexc3 ], [ %.sroa.0.029, %.preheader ]
   %.sroa.5.122 = phi i64 [ %i.ai, %.noexc3 ], [ %.sroa.5.028, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.123) ]
   %i.af = getelementptr inbounds nuw i8, ptr %.sroa.0.123, i64 16 ; 3 uses
   %.val20 = load <16 x i8>, ptr %i.af, align 16
   %i.ag = icmp sgt <16 x i8> %.val20, splat (i8 -1)

@@ -202,7 +202,7 @@ _RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3Cow
   %.pre10.i.i.i = load i64, ptr %i.y, align 8, !noalias !95
   %i.fa = add i64 %.pre10.i.i.i, 1
   store i64 %i.fa, ptr %i.y, align 8, !noalias !95
-  br label %0
+  br label %bb.ar
 
 bb.am:                                            ; preds = %bb.ao
   %i.fb = landingpad { ptr, i32 }
@@ -225,7 +225,7 @@ _RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3Cow
   %.sroa.8.0.copyload10.i.i = load i64, ptr %.sroa.5.0..sroa_idx17.i.i, align 8, !alias.scope !99, !noalias !85
   store i64 0, ptr %i.y, align 8, !noalias !95
   %.not2.i.i = icmp eq i64 %.sroa.04.0.copyload5.i.i, -2
-  br i1 %.not2.i.i, label %0, label %bb.ap
+  br i1 %.not2.i.i, label %bb.ar, label %bb.ap
 
 bb.ap:                                            ; preds = %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !85
@@ -239,11 +239,6 @@ bb.ap:                                            ; preds = %_RNvMCsfER1pEaRVit_
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !85
   br label %bb.ar
 
-0:                                                ; preds = %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i.i
-  %.sroa.66.015.i.i = phi ptr [ %i.ez, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i.i ], [ %.sroa.66.0.copyload8.i.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.66.015.i.i) ]
-  br label %bb.ar
-
 bb.aq:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtCslKoDbeUmNq5_14dwarf_validate11UnitSummaryEEB1a_.exit.i.i, %bb.bi, %bb.bb, %bb.as, %.noexc31.i.a, %bb.ar, %bb.ap, %bb.ag, %.noexc.i, %.noexc59
   %i.fe = landingpad { ptr, i32 }
           cleanup
@@ -254,8 +249,8 @@ bb.aq:                                            ; preds = %_RINvNtCskKLDkoKarT
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCsfER1pEaRVit_11typed_arena5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEEECslKoDbeUmNq5_14dwarf_validate(ptr noalias nofree noundef align 8 dereferenceable(56) %i.y) #18
           to label %.body unwind label %bb.bt
 
-bb.ar:                                            ; preds = %0, %.noexc3.i
-  %.sroa.01.0.i.i = phi ptr [ %i.fd, %.noexc3.i ], [ %.sroa.66.015.i.i, %0 ] ; 2 uses
+bb.ar:                                            ; preds = %.noexc3.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i.i
+  %.sroa.01.0.i.i = phi ptr [ %i.fd, %.noexc3.i ], [ %i.ez, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i.i ], [ %.sroa.66.0.copyload8.i.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i.i ] ; 2 uses
   %.sroa.0.0.in.i.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i.i, i64 8
   %.sroa.0.0.i.i = load ptr, ptr %.sroa.0.0.in.i.i, align 8, !noalias !86, !nonnull !6, !noundef !6
   %.sroa.3.0.in.i.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i.i, i64 16
@@ -348,7 +343,7 @@ _RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3Cow
   %.pre10.i.i27.i = load i64, ptr %i.y, align 8, !noalias !112
   %i.fv = add i64 %.pre10.i.i27.i, 1
   store i64 %i.fv, ptr %i.y, align 8, !noalias !112
-  br label %1
+  br label %bb.bc
 
 bb.ay:                                            ; preds = %bb.ba
   %i.fw = landingpad { ptr, i32 }
@@ -371,7 +366,7 @@ _RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3Cow
   %.sroa.8.0.copyload10.i12.i = load i64, ptr %.sroa.5.0..sroa_idx17.i30.i, align 8, !alias.scope !116, !noalias !102
   store i64 0, ptr %i.y, align 8, !noalias !112
   %.not2.i13.i = icmp eq i64 %.sroa.04.0.copyload5.i8.i, -2
-  br i1 %.not2.i13.i, label %1, label %bb.bb
+  br i1 %.not2.i13.i, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i7.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !102
@@ -385,13 +380,8 @@ bb.bb:                                            ; preds = %_RNvMCsfER1pEaRVit_
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !102
   br label %bb.bc
 
-1:                                                ; preds = %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i7.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i24.i
-  %.sroa.66.015.i23.i = phi ptr [ %i.fu, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i24.i ], [ %.sroa.66.0.copyload8.i10.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i7.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.66.015.i23.i) ]
-  br label %bb.bc
-
-bb.bc:                                            ; preds = %1, %.noexc36.i.a
-  %.sroa.01.0.i16.i = phi ptr [ %i.fy, %.noexc36.i.a ], [ %.sroa.66.015.i23.i, %1 ] ; 2 uses
+bb.bc:                                            ; preds = %.noexc36.i.a, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i7.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i24.i
+  %.sroa.01.0.i16.i = phi ptr [ %i.fy, %.noexc36.i.a ], [ %i.fu, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.thread.i24.i ], [ %.sroa.66.0.copyload8.i10.i, %_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCslKoDbeUmNq5_14dwarf_validate.exit.i7.i ] ; 2 uses
   %.sroa.0.0.in.i17.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i16.i, i64 8
   %.sroa.0.0.i18.i = load ptr, ptr %.sroa.0.0.in.i17.i, align 8, !noalias !104, !nonnull !6, !noundef !6
   %.sroa.3.0.in.i19.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i16.i, i64 16
