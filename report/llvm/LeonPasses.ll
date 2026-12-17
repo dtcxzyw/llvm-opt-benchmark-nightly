@@ -191,8 +191,8 @@ bb.a:
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.backedge, %bb.a
-  %.sroa.0.0.copyload.i = phi ptr [ %i.a, %bb.a ], [ %.sroa.0.0.copyload.i28, %.critedge.backedge ] ; 5 uses
-  %.012 = phi ptr [ %i.c, %bb.a ], [ %.1.lcssa, %.critedge.backedge ] ; 3 uses
+  %.sroa.0.0.copyload.i = phi ptr [ %i.a, %bb.a ], [ %.1.lcssa, %.critedge.backedge ] ; 5 uses
+  %.012 = phi ptr [ %i.c, %bb.a ], [ %.sroa.0.0.copyload.i28, %.critedge.backedge ] ; 3 uses
   %.0.copyload.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.0.0.copyload.i, align 8
   %i.d = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i, 4
   %.not.i.i.i.i = icmp eq i64 %i.d, 0
@@ -240,9 +240,9 @@ bb.b:                                             ; preds = %.lr.ph
   br i1 %.not23, label %.lr.ph, label %._crit_edge, !llvm.loop !1
 
 ._crit_edge:                                      ; preds = %bb.b, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEi.exit
-  %.sroa.0.0.copyload.i28 = phi ptr [ %storemerge18, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEi.exit ], [ %storemerge, %bb.b ] ; 3 uses
-  %.1.lcssa = phi ptr [ %.012, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEi.exit ], [ %i.q, %bb.b ]
-  %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i28, i64 16
+  %.sroa.0.0.copyload.i28 = phi ptr [ %.012, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEi.exit ], [ %i.q, %bb.b ]
+  %.1.lcssa = phi ptr [ %storemerge18, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEi.exit ], [ %storemerge, %bb.b ] ; 3 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %.1.lcssa, i64 16
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !49
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %i.w = load i64, ptr %i.v, align 8, !tbaa !52
@@ -251,7 +251,7 @@ bb.b:                                             ; preds = %.lr.ph
   br i1 %.not, label %bb.c, label %.critedge.backedge
 
 bb.c:                                             ; preds = %._crit_edge
-  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i28, i64 52
+  %i.y = getelementptr inbounds nuw i8, ptr %.1.lcssa, i64 52
   %i.z = load i32, ptr %i.y, align 4, !tbaa !53
   %i.aa = add i32 %i.z, -1
   %spec.select.i = icmp ult i32 %i.aa, 2

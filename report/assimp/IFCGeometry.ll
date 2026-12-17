@@ -204,11 +204,13 @@ bb.q:                                             ; preds = %_ZNSt6vectorI10aiVe
 
 .lr.ph470:                                        ; preds = %bb.q
   %.sroa.14351.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cn, i64 16
-  %.sroa.14351.0.copyload = load double, ptr %.sroa.14351.0..sroa_idx, align 8 ; 2 uses
-  %i.cv = load <2 x double>, ptr %i.cn, align 8   ; 2 uses
+  %.sroa.14351.0.copyload = load double, ptr %.sroa.14351.0..sroa_idx, align 8 ; 4 uses
+  %i.cv = load <2 x double>, ptr %i.cn, align 8   ; 4 uses
   %i.cw = add nsw i64 %i.ac, -1                   ; 3 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 72
   %.not497.a = icmp eq i32 %i.m, 0
+  %4 = fsub <2 x double> %i.cv, %i.cv
+  %5 = fsub double %.sroa.14351.0.copyload, %.sroa.14351.0.copyload
   br label %bb.am
 
 .preheader385:                                    ; preds = %._crit_edge
@@ -611,15 +613,11 @@ bb.am:                                            ; preds = %.lr.ph470, %._crit_
   %.sroa.0353.1466 = phi ptr [ %.sroa.17.2, %.lr.ph470 ], [ %.sroa.0353.2.lcssa, %._crit_edge ] ; 2 uses
   %.sroa.17.0465 = phi ptr [ %.sroa.17.2, %.lr.ph470 ], [ %.sroa.17.1.lcssa, %._crit_edge ] ; 2 uses
   %.sroa.24.1464 = phi ptr [ %.sroa.24.6, %.lr.ph470 ], [ %.sroa.24.2.lcssa, %._crit_edge ] ; 2 uses
-  %.sroa.14351.0463 = phi double [ %.sroa.14351.0.copyload, %.lr.ph470 ], [ %.sroa.8333.1, %._crit_edge ] ; 3 uses
-  %.sroa.9343.0460 = phi double [ %.sroa.14351.0.copyload, %.lr.ph470 ], [ %.sroa.14351.0463, %._crit_edge ] ; 2 uses
   %.sroa.12.0458 = phi double [ 1.000000e+00, %.lr.ph470 ], [ %i.nh, %._crit_edge ] ; 4 uses
   %.sroa.8.0457 = phi double [ 1.000000e+00, %.lr.ph470 ], [ %i.or, %._crit_edge ] ; 4 uses
   %.sroa.0324.0456 = phi double [ 1.000000e+00, %.lr.ph470 ], [ %i.oq, %._crit_edge ] ; 4 uses
   %.sroa.8333.0455 = phi double [ 0.000000e+00, %.lr.ph470 ], [ %.sroa.8333.1, %._crit_edge ]
-  %4 = phi <2 x double> [ %i.cv, %.lr.ph470 ], [ %i.le, %._crit_edge ] ; 3 uses
-  %5 = phi <2 x double> [ zeroinitializer, %.lr.ph470 ], [ %i.le, %._crit_edge ]
-  %i.kz = phi <2 x double> [ %i.cv, %.lr.ph470 ], [ %4, %._crit_edge ] ; 2 uses
+  %i.kz = phi <2 x double> [ zeroinitializer, %.lr.ph470 ], [ %i.le, %._crit_edge ]
   %.not152 = icmp eq i64 %.0135468, %i.cw
   br i1 %.not152, label %bb.ao, label %bb.an
 
@@ -633,14 +631,12 @@ bb.an:                                            ; preds = %bb.am
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.am, %bb.an
-  %.sroa.8333.1 = phi double [ %.sroa.8333.0455, %bb.am ], [ %.sroa.8333.0.copyload, %bb.an ] ; 3 uses
-  %i.le = phi <2 x double> [ %5, %bb.am ], [ %i.ld, %bb.an ] ; 3 uses
-  %6 = fsub <2 x double> %4, %i.kz
-  %7 = fsub double %.sroa.14351.0463, %.sroa.9343.0460
-  %i.lf = fsub <2 x double> %i.le, %i.kz
-  %i.lg = fsub double %.sroa.8333.1, %.sroa.9343.0460
-  %i.lh = fadd <2 x double> %6, %i.lf             ; 5 uses
-  %i.li = fadd double %7, %i.lg                   ; 4 uses
+  %.sroa.8333.1 = phi double [ %.sroa.8333.0455, %bb.am ], [ %.sroa.8333.0.copyload, %bb.an ] ; 2 uses
+  %i.le = phi <2 x double> [ %i.kz, %bb.am ], [ %i.ld, %bb.an ] ; 2 uses
+  %i.lf = fsub <2 x double> %i.le, %i.cv
+  %i.lg = fsub double %.sroa.8333.1, %.sroa.14351.0.copyload
+  %i.lh = fadd <2 x double> %4, %i.lf             ; 5 uses
+  %i.li = fadd double %5, %i.lg                   ; 4 uses
   %foldExtExtBinop607 = fmul <2 x double> %i.lh, %i.lh
   %i.lj = extractelement <2 x double> %foldExtExtBinop607, i64 1
   %i.lk = extractelement <2 x double> %i.lh, i64 0 ; 2 uses
@@ -796,8 +792,8 @@ _ZN10aiVector3tIdE9NormalizeEv.exit.split.split.split.split: ; preds = %_ZN10aiV
   %.sroa.24.2446 = phi ptr [ %.sroa.24.7, %_ZNSt6vectorI10aiVector3tIdESaIS1_EE9push_backEOS1_.exit ], [ %.sroa.24.1464, %.lr.ph.preheader ] ; 2 uses
   %.sroa.23297.1445 = phi double [ %i.px, %_ZNSt6vectorI10aiVector3tIdESaIS1_EE9push_backEOS1_.exit ], [ %i.nh, %.lr.ph.preheader ] ; 3 uses
   %i.os = phi <2 x double> [ %i.ps, %_ZNSt6vectorI10aiVector3tIdESaIS1_EE9push_backEOS1_.exit ], [ %i.ng, %.lr.ph.preheader ] ; 5 uses
-  %i.ot = fadd <2 x double> %4, %i.os             ; 2 uses
-  %i.ou = fadd double %.sroa.14351.0463, %.sroa.23297.1445 ; 2 uses
+  %i.ot = fadd <2 x double> %i.cv, %i.os          ; 2 uses
+  %i.ou = fadd double %.sroa.14351.0.copyload, %.sroa.23297.1445 ; 2 uses
   %.not.i.i = icmp eq ptr %.sroa.17.1447, %.sroa.24.2446
   br i1 %.not.i.i, label %bb.aq, label %bb.ap
 

@@ -204,7 +204,7 @@ bb.a:
   %i.g = add nsw i32 %i.e, -8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 512
   store i32 %i.g, ptr %i.h, align 8, !tbaa !57
-  %i.i = load ptr, ptr %0, align 8, !tbaa !34     ; 5 uses
+  %i.i = load ptr, ptr %0, align 8, !tbaa !34     ; 4 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 116
   %i.k = load i32, ptr %i.j, align 4, !tbaa !46   ; 2 uses
   %i.l = add nsw i32 %i.k, -8
@@ -253,8 +253,7 @@ bytestream2_init.exit:                            ; preds = %bb.a
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
-  %2 = phi ptr [ %3, %._crit_edge ], [ %i.i, %.preheader.preheader ] ; 2 uses
-  %i.ao = phi ptr [ %i.gt, %._crit_edge ], [ %i.i, %.preheader.preheader ] ; 2 uses
+  %i.ao = phi ptr [ %i.gt, %._crit_edge ], [ %i.i, %.preheader.preheader ] ; 3 uses
   %.042 = phi i32 [ %i.gu, %._crit_edge ], [ 0, %.preheader.preheader ] ; 3 uses
   %.sroa.0.041 = phi ptr [ %.sroa.0.1.lcssa, %._crit_edge ], [ %i.y, %.preheader.preheader ] ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 112
@@ -263,7 +262,7 @@ bytestream2_init.exit:                            ; preds = %bb.a
   br i1 %i.ar, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader, %ipvideo_format_06_firstpass.exit
-  %i.as = phi ptr [ %i.gn, %ipvideo_format_06_firstpass.exit ], [ %2, %.preheader ] ; 4 uses
+  %i.as = phi ptr [ %i.gn, %ipvideo_format_06_firstpass.exit ], [ %i.ao, %.preheader ] ; 4 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %ipvideo_format_06_firstpass.exit ], [ 0, %.preheader ] ; 3 uses
   %.sroa.0.139 = phi ptr [ %.sroa.0.283, %ipvideo_format_06_firstpass.exit ], [ %.sroa.0.041, %.preheader ] ; 3 uses
   %i.at = ptrtoint ptr %.sroa.0.139 to i64
@@ -492,7 +491,7 @@ bb.j:                                             ; preds = %bb.h
 ipvideo_format_06_firstpass.exit:                 ; preds = %bb.j, %bb.i, %bb.g, %bb.e, %.preheader.i, %bb.c
   %.sroa.0.283 = phi ptr [ %.sroa.0.284, %.preheader.i ], [ %i.bc, %bb.c ], [ %i.bc, %bb.e ], [ %i.bc, %bb.g ], [ %i.bc, %bb.i ], [ %i.bc, %bb.j ] ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 8 ; 2 uses
-  %i.gn = load ptr, ptr %0, align 8, !tbaa !34    ; 4 uses
+  %i.gn = load ptr, ptr %0, align 8, !tbaa !34    ; 3 uses
   %i.go = getelementptr inbounds nuw i8, ptr %i.gn, i64 112
   %i.gp = load i32, ptr %i.go, align 8, !tbaa !40 ; 2 uses
   %i.gq = trunc nuw i64 %indvars.iv.next to i32
@@ -505,8 +504,7 @@ ipvideo_format_06_firstpass.exit:                 ; preds = %bb.j, %bb.i, %bb.g,
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
   %.pre = phi i1 [ true, %.preheader ], [ %i.gs, %._crit_edge.loopexit ]
-  %3 = phi ptr [ %2, %.preheader ], [ %i.gn, %._crit_edge.loopexit ]
-  %i.gt = phi ptr [ %i.ao, %.preheader ], [ %i.gn, %._crit_edge.loopexit ] ; 5 uses
+  %i.gt = phi ptr [ %i.ao, %.preheader ], [ %i.gn, %._crit_edge.loopexit ] ; 4 uses
   %.sroa.0.1.lcssa = phi ptr [ %.sroa.0.041, %.preheader ], [ %.sroa.0.283, %._crit_edge.loopexit ]
   %i.gu = add nuw nsw i32 %.042, 8                ; 2 uses
   %i.gv = getelementptr inbounds nuw i8, ptr %i.gt, i64 116
@@ -526,8 +524,7 @@ ipvideo_format_06_firstpass.exit:                 ; preds = %bb.j, %bb.i, %bb.g,
   br label %.preheader.1
 
 .preheader.1:                                     ; preds = %.preheader.1.preheader, %._crit_edge.1
-  %4 = phi ptr [ %5, %._crit_edge.1 ], [ %i.gt, %.preheader.1.preheader ] ; 2 uses
-  %i.hc = phi ptr [ %i.ky, %._crit_edge.1 ], [ %i.gt, %.preheader.1.preheader ] ; 2 uses
+  %i.hc = phi ptr [ %i.ky, %._crit_edge.1 ], [ %i.gt, %.preheader.1.preheader ] ; 3 uses
   %.042.1 = phi i32 [ %i.kz, %._crit_edge.1 ], [ 0, %.preheader.1.preheader ] ; 3 uses
   %.sroa.0.041.1 = phi ptr [ %.sroa.0.1.lcssa.1, %._crit_edge.1 ], [ %i.y, %.preheader.1.preheader ] ; 2 uses
   %i.hd = getelementptr inbounds nuw i8, ptr %i.hc, i64 112
@@ -536,7 +533,7 @@ ipvideo_format_06_firstpass.exit:                 ; preds = %bb.j, %bb.i, %bb.g,
   br i1 %i.hf, label %.lr.ph.1, label %._crit_edge.1
 
 .lr.ph.1:                                         ; preds = %.preheader.1, %ipvideo_format_06_secondpass.exit
-  %i.hg = phi ptr [ %i.kt, %ipvideo_format_06_secondpass.exit ], [ %4, %.preheader.1 ] ; 6 uses
+  %i.hg = phi ptr [ %i.kt, %ipvideo_format_06_secondpass.exit ], [ %i.hc, %.preheader.1 ] ; 6 uses
   %indvars.iv.1 = phi i64 [ %indvars.iv.next.1, %ipvideo_format_06_secondpass.exit ], [ 0, %.preheader.1 ] ; 3 uses
   %.sroa.0.139.1 = phi ptr [ %.sroa.0.2.187, %ipvideo_format_06_secondpass.exit ], [ %.sroa.0.041.1, %.preheader.1 ] ; 3 uses
   %i.hh = ptrtoint ptr %.sroa.0.139.1 to i64
@@ -604,7 +601,7 @@ bb.k:                                             ; preds = %bytestream2_get_le1
   br i1 %i.jb, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.16, i32 noundef %i.ja) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.16, i32 noundef %i.ja) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.m:                                             ; preds = %bb.k
@@ -613,7 +610,7 @@ bb.m:                                             ; preds = %bb.k
   br i1 %i.jd, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.17, i32 noundef %i.ja, i32 noundef %i.jc) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.17, i32 noundef %i.ja, i32 noundef %i.jc) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.o:                                             ; preds = %bb.m
@@ -622,7 +619,7 @@ bb.o:                                             ; preds = %bb.m
   br i1 %.not.i76, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.18) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.18) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.q:                                             ; preds = %bb.o
@@ -674,7 +671,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.kk, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.16, i32 noundef %i.kj) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.16, i32 noundef %i.kj) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.u:                                             ; preds = %bb.s
@@ -683,7 +680,7 @@ bb.u:                                             ; preds = %bb.s
   br i1 %i.km, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.17, i32 noundef %i.kj, i32 noundef %i.kl) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.17, i32 noundef %i.kj, i32 noundef %i.kl) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.w:                                             ; preds = %bb.u
@@ -691,7 +688,7 @@ bb.w:                                             ; preds = %bb.u
   br i1 %.not.i68, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %i.hg, i32 noundef 16, ptr noundef nonnull @.str.18) #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %i.hg, i32 noundef 16, ptr noundef nonnull @.str.18) #9
   br label %ipvideo_format_06_secondpass.exit
 
 bb.y:                                             ; preds = %bb.w
@@ -708,7 +705,7 @@ bb.y:                                             ; preds = %bb.w
 ipvideo_format_06_secondpass.exit:                ; preds = %bb.y, %bb.x, %bb.v, %bb.t, %.thread, %bb.q, %bb.p, %bb.n, %bb.l, %bb.r
   %.sroa.0.2.187 = phi ptr [ %i.ae, %.thread ], [ %i.hq, %bb.r ], [ %i.hq, %bb.l ], [ %i.hq, %bb.n ], [ %i.hq, %bb.p ], [ %i.hq, %bb.q ], [ %i.hq, %bb.t ], [ %i.hq, %bb.v ], [ %i.hq, %bb.x ], [ %i.hq, %bb.y ] ; 2 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv.1, 8 ; 2 uses
-  %i.kt = load ptr, ptr %0, align 8, !tbaa !34    ; 4 uses
+  %i.kt = load ptr, ptr %0, align 8, !tbaa !34    ; 3 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kt, i64 112
   %i.kv = load i32, ptr %i.ku, align 8, !tbaa !40
   %i.kw = trunc nuw i64 %indvars.iv.next.1 to i32
@@ -716,7 +713,6 @@ ipvideo_format_06_secondpass.exit:                ; preds = %bb.y, %bb.x, %bb.v,
   br i1 %i.kx, label %.lr.ph.1, label %._crit_edge.1, !llvm.loop !76
 
 ._crit_edge.1:                                    ; preds = %ipvideo_format_06_secondpass.exit, %.preheader.1
-  %5 = phi ptr [ %4, %.preheader.1 ], [ %i.kt, %ipvideo_format_06_secondpass.exit ]
   %i.ky = phi ptr [ %i.hc, %.preheader.1 ], [ %i.kt, %ipvideo_format_06_secondpass.exit ] ; 3 uses
   %.sroa.0.1.lcssa.1 = phi ptr [ %.sroa.0.041.1, %.preheader.1 ], [ %.sroa.0.2.187, %ipvideo_format_06_secondpass.exit ]
   %i.kz = add nuw nsw i32 %.042.1, 8              ; 2 uses

@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.c, ptr noundef nonnull align 8 dereferenceable(72) %0, i64 72, i1 false)
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 4 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.6.0.copyload = load ptr, ptr %.sroa.6.0..sroa_idx, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1610)
@@ -220,8 +220,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge.i.i.i, %bb.a
-  %.val1236.i.i.i = phi i64 [ %.val14.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 3 uses
-  %.promoted29.i.i.i = phi i64 [ %.promoted28.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 2 uses
+  %.promoted29.i.i.i = phi i64 [ %.promoted28.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1613
   invoke void @_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEENtNtNtB8_6traits8iterator8Iterator9size_hintCsileJQcQObtj_7hir_def(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.c)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.i.i, !noalias !1614
@@ -246,13 +245,11 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %bb.g, %bb.c
-  %.val14.i.i.i = phi i64 [ %.val1236.i.i.i, %bb.c ], [ %i.r, %bb.g ] ; 2 uses
-  %.promoted28.i.i.i = phi i64 [ %.promoted29.i.i.i, %bb.c ], [ %i.r, %bb.g ]
+  %.promoted28.i.i.i = phi i64 [ %.promoted29.i.i.i, %bb.c ], [ %i.r, %bb.g ] ; 2 uses
   br i1 %i.j, label %_RINvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters3zipINtB5_3ZipINtNtB7_6cloned6ClonedINtNtNtBb_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEEIBN_INtNtNtB9_7sources6repeat6RepeatNtCsileJQcQObtj_7hir_def7MacroIdEIB2t_INtCs83ee1IJTiSq_6either6EitherNtB1M_11MacroCallIdNtB30_19BuiltinDeriveImplIdEEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldTB1I_TB2Y_B3A_EETB1I_B2Y_B3A_EuNCNCNvMs0_NtNtB30_7nameres9collectorNtB6z_12DefCollector14resolve_macross_0s9_0NCINvNvB4T_8for_each4callB6a_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB8i_3VecB6a_E14extend_trustedINtB5C_3MapBM_B6p_EE0E0E0EB30_.exit, label %bb.b
 
 .lr.ph.i.i.i:                                     ; preds = %bb.c, %bb.g
-  %.val1238.i.i.i = phi i64 [ %i.r, %bb.g ], [ %.val1236.i.i.i, %bb.c ] ; 2 uses
-  %i.k = phi i64 [ %i.r, %bb.g ], [ %.promoted29.i.i.i, %bb.c ] ; 2 uses
+  %i.k = phi i64 [ %i.r, %bb.g ], [ %.promoted29.i.i.i, %bb.c ] ; 4 uses
   %.sroa.01.026.i.i.i = phi i64 [ %i.l, %bb.g ], [ 0, %bb.c ]
   %i.l = add nuw i64 %.sroa.01.026.i.i.i, 1       ; 2 uses
   %i.m = invoke noundef ptr @_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEENtNtNtB8_6traits8iterator8Iterator4nextCsileJQcQObtj_7hir_def(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.c)
@@ -303,7 +300,7 @@ bb.g:                                             ; preds = %.noexc.i.i.i, %bb.d
   store i32 %.sroa.5.0.i.i.i, ptr %.sroa.53.0..sroa_idx.i.i.i.i, align 4, !noalias !1623
   %.sroa.925.20..sroa.53.0..sroa_idx.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   store i64 %.sroa.9.0.i.i.i, ptr %.sroa.925.20..sroa.53.0..sroa_idx.i.sroa_idx.i.i.i, align 8, !noalias !1623
-  %i.r = add i64 %i.k, 1                          ; 4 uses
+  %i.r = add i64 %i.k, 1                          ; 2 uses
   %exitcond.not.i.i.i = icmp eq i64 %i.l, %spec.select.i.i.i
   br i1 %exitcond.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
@@ -314,7 +311,7 @@ bb.h:                                             ; preds = %bb.f
   unreachable
 
 .loopexit.split-lp.i.i.i:                         ; preds = %bb.f, %.loopexit.split-lp.loopexit.split-lp.i.i.i, %.loopexit.split-lp.loopexit.i.i.i
-  %.val12.i.i.i = phi i64 [ %.val1238.i.i.i, %bb.f ], [ %.val1238.i.i.i, %.loopexit.split-lp.loopexit.i.i.i ], [ %.val1236.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
+  %.val12.i.i.i = phi i64 [ %i.k, %bb.f ], [ %i.k, %.loopexit.split-lp.loopexit.i.i.i ], [ %.promoted29.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
   %.pn.i.i.i = phi { ptr, i32 } [ %i.o, %bb.f ], [ %lpad.loopexit.i.i.i, %.loopexit.split-lp.loopexit.i.i.i ], [ %lpad.loopexit.split-lp31.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %.val12.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1615
@@ -322,7 +319,7 @@ bb.h:                                             ; preds = %bb.f
 
 _RINvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters3zipINtB5_3ZipINtNtB7_6cloned6ClonedINtNtNtBb_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEEIBN_INtNtNtB9_7sources6repeat6RepeatNtCsileJQcQObtj_7hir_def7MacroIdEIB2t_INtCs83ee1IJTiSq_6either6EitherNtB1M_11MacroCallIdNtB30_19BuiltinDeriveImplIdEEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldTB1I_TB2Y_B3A_EETB1I_B2Y_B3A_EuNCNCNvMs0_NtNtB30_7nameres9collectorNtB6z_12DefCollector14resolve_macross_0s9_0NCINvNvB4T_8for_each4callB6a_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB8i_3VecB6a_E14extend_trustedINtB5C_3MapBM_B6p_EE0E0E0EB30_.exit: ; preds = %._crit_edge.i.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
-  store i64 %.val14.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1615
+  store i64 %.promoted28.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1615
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   ret void
 }
@@ -337,7 +334,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.c, ptr noundef nonnull align 8 dereferenceable(72) %0, i64 72, i1 false)
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 4 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.6.0.copyload = load ptr, ptr %.sroa.6.0..sroa_idx, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1653)
@@ -352,8 +349,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %._crit_edge.i.i.i, %bb.a
-  %.val1236.i.i.i = phi i64 [ %.val14.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 3 uses
-  %.promoted29.i.i.i = phi i64 [ %.promoted28.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 2 uses
+  %.promoted29.i.i.i = phi i64 [ %.promoted28.i.i.i, %._crit_edge.i.i.i ], [ %.sroa.5.0.copyload, %bb.a ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1656
   invoke void @_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEENtNtNtB8_6traits8iterator8Iterator9size_hintCsileJQcQObtj_7hir_def(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) %i.c)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.i.i.i, !noalias !1657
@@ -378,13 +374,11 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %bb.g, %bb.c
-  %.val14.i.i.i = phi i64 [ %.val1236.i.i.i, %bb.c ], [ %i.r, %bb.g ] ; 2 uses
-  %.promoted28.i.i.i = phi i64 [ %.promoted29.i.i.i, %bb.c ], [ %i.r, %bb.g ]
+  %.promoted28.i.i.i = phi i64 [ %.promoted29.i.i.i, %bb.c ], [ %i.r, %bb.g ] ; 2 uses
   br i1 %i.j, label %_RINvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters3zipINtB5_3ZipINtNtB7_6cloned6ClonedINtNtNtBb_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEEIBN_INtNtNtB9_7sources6repeat6RepeatNtCsileJQcQObtj_7hir_def7MacroIdEIB2t_INtCs83ee1IJTiSq_6either6EitherNtB1M_11MacroCallIdNtB30_19BuiltinDeriveImplIdEEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldTB1I_TB2Y_B3A_EETB1I_B2Y_B3A_EuNCNCNvMs0_NtNtB30_7nameres9collectorNtB6z_12DefCollector14resolve_macross_0sa_0NCINvNvB4T_8for_each4callB6a_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB8i_3VecB6a_E14extend_trustedINtB5C_3MapBM_B6p_EE0E0E0EB30_.exit, label %bb.b
 
 .lr.ph.i.i.i:                                     ; preds = %bb.c, %bb.g
-  %.val1238.i.i.i = phi i64 [ %i.r, %bb.g ], [ %.val1236.i.i.i, %bb.c ] ; 2 uses
-  %i.k = phi i64 [ %i.r, %bb.g ], [ %.promoted29.i.i.i, %bb.c ] ; 2 uses
+  %i.k = phi i64 [ %i.r, %bb.g ], [ %.promoted29.i.i.i, %bb.c ] ; 4 uses
   %.sroa.01.026.i.i.i = phi i64 [ %i.l, %bb.g ], [ 0, %bb.c ]
   %i.l = add nuw i64 %.sroa.01.026.i.i.i, 1       ; 2 uses
   %i.m = invoke noundef ptr @_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEENtNtNtB8_6traits8iterator8Iterator4nextCsileJQcQObtj_7hir_def(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.c)
@@ -435,7 +429,7 @@ bb.g:                                             ; preds = %.noexc.i.i.i, %bb.d
   store i32 %.sroa.5.0.i.i.i, ptr %.sroa.53.0..sroa_idx.i.i.i.i, align 4, !noalias !1666
   %.sroa.925.20..sroa.53.0..sroa_idx.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   store i64 %.sroa.9.0.i.i.i, ptr %.sroa.925.20..sroa.53.0..sroa_idx.i.sroa_idx.i.i.i, align 8, !noalias !1666
-  %i.r = add i64 %i.k, 1                          ; 4 uses
+  %i.r = add i64 %i.k, 1                          ; 2 uses
   %exitcond.not.i.i.i = icmp eq i64 %i.l, %spec.select.i.i.i
   br i1 %exitcond.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
@@ -446,7 +440,7 @@ bb.h:                                             ; preds = %bb.f
   unreachable
 
 .loopexit.split-lp.i.i.i:                         ; preds = %bb.f, %.loopexit.split-lp.loopexit.split-lp.i.i.i, %.loopexit.split-lp.loopexit.i.i.i
-  %.val12.i.i.i = phi i64 [ %.val1238.i.i.i, %bb.f ], [ %.val1238.i.i.i, %.loopexit.split-lp.loopexit.i.i.i ], [ %.val1236.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
+  %.val12.i.i.i = phi i64 [ %i.k, %bb.f ], [ %i.k, %.loopexit.split-lp.loopexit.i.i.i ], [ %.promoted29.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
   %.pn.i.i.i = phi { ptr, i32 } [ %i.o, %bb.f ], [ %lpad.loopexit.i.i.i, %.loopexit.split-lp.loopexit.i.i.i ], [ %lpad.loopexit.split-lp31.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %.val12.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1658
@@ -454,7 +448,7 @@ bb.h:                                             ; preds = %bb.f
 
 _RINvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters3zipINtB5_3ZipINtNtB7_6cloned6ClonedINtNtNtBb_5slice4iter4IterNtNtCs33K2ylI4knu_10hir_expand4name4NameEEIBN_INtNtNtB9_7sources6repeat6RepeatNtCsileJQcQObtj_7hir_def7MacroIdEIB2t_INtCs83ee1IJTiSq_6either6EitherNtB1M_11MacroCallIdNtB30_19BuiltinDeriveImplIdEEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldTB1I_TB2Y_B3A_EETB1I_B2Y_B3A_EuNCNCNvMs0_NtNtB30_7nameres9collectorNtB6z_12DefCollector14resolve_macross_0sa_0NCINvNvB4T_8for_each4callB6a_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB8i_3VecB6a_E14extend_trustedINtB5C_3MapBM_B6p_EE0E0E0EB30_.exit: ; preds = %._crit_edge.i.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
-  store i64 %.val14.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1658
+  store i64 %.promoted28.i.i.i, ptr %.sroa.0.0.copyload, align 8, !noalias !1658
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   ret void
 }

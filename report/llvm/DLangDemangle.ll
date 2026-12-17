@@ -135,9 +135,9 @@ bb.c:                                             ; preds = %_ZN4llvm16itanium_d
   br label %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i
 
 _ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i: ; preds = %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge, %bb.c
-  %.pre.i.i.i.i = phi ptr [ %i.ad, %bb.c ], [ %7, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 3 uses
-  %.promoted53.i = phi i64 [ %i.af, %bb.c ], [ %.pr.i.i.a, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 3 uses
-  %.0.i.i.i = phi i64 [ 0, %bb.c ], [ %.121.i.i.i, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 2 uses
+  %.pre.i.i.i.i = phi ptr [ %i.ad, %bb.c ], [ %8, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 3 uses
+  %.promoted53.i = phi i64 [ %i.af, %bb.c ], [ %.121.i.i.i, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 3 uses
+  %.0.i.i.i = phi i64 [ 0, %bb.c ], [ %.pr.i.i.a, %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge ] ; 2 uses
   %i.aj = icmp eq i64 %.promoted53.i, 0           ; 2 uses
   br i1 %i.aj, label %bb.e, label %bb.d
 
@@ -470,25 +470,25 @@ tailrecurse.i.i.i.i:                              ; preds = %bb.x, %.critedge.i.
   br label %.critedge.thread19.i.i.i
 
 .critedge.thread19.i.i.i:                         ; preds = %.lr.ph, %.critedge..critedge.thread19_crit_edge.i.i.i
-  %7 = phi ptr [ %.sroa.2.0.copyload.pre.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.at, %.lr.ph ] ; 5 uses
-  %8 = phi i8 [ %.pre108.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.au, %.lr.ph ] ; 3 uses
-  %.pr.i.i.a = phi i64 [ %.pr.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.as, %.lr.ph ] ; 2 uses
-  %.121.i.i.i = phi i64 [ 1, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %.0.i.i.i, %.lr.ph ]
-  %i.fc = sext i8 %8 to i32
+  %7 = phi i8 [ %.pre108.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.au, %.lr.ph ] ; 3 uses
+  %8 = phi ptr [ %.sroa.2.0.copyload.pre.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.at, %.lr.ph ] ; 5 uses
+  %.pr.i.i.a = phi i64 [ 1, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %.0.i.i.i, %.lr.ph ]
+  %.121.i.i.i = phi i64 [ %.pr.i.i.i, %.critedge..critedge.thread19_crit_edge.i.i.i ], [ %i.as, %.lr.ph ] ; 2 uses
+  %i.fc = sext i8 %7 to i32
   %isdigittmp.i13.i.i.i = add nsw i32 %i.fc, -48
   %isdigit.i14.i.i.i = icmp ult i32 %isdigittmp.i13.i.i.i, 10
   br i1 %isdigit.i14.i.i.i, label %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i.backedge, label %bb.y
 
 bb.y:                                             ; preds = %.critedge.thread19.i.i.i
-  %.not.i.i.i.i = icmp ne i8 %8, 81
-  %i.fd = add i64 %.pr.i.i.a, -1                  ; 2 uses
+  %.not.i.i.i.i = icmp ne i8 %7, 81
+  %i.fd = add i64 %.121.i.i.i, -1                 ; 2 uses
   %i.fe = icmp eq i64 %i.fd, 0
   %or.cond16.i.i.i.i = or i1 %.not.i.i.i.i, %i.fe
   br i1 %or.cond16.i.i.i.i, label %_ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i, label %.preheader.i.i15.i.i.i
 
 .preheader.i.i15.i.i.i:                           ; preds = %bb.y, %bb.ab
   %.sroa.0.0.i.i.i.i = phi i64 [ %i.fw, %bb.ab ], [ %i.fd, %bb.y ]
-  %.pn.i.i.i.i = phi ptr [ %i.ff, %bb.ab ], [ %7, %bb.y ]
+  %.pn.i.i.i.i = phi ptr [ %i.ff, %bb.ab ], [ %8, %bb.y ]
   %.05.i.i.i.i.i = phi i64 [ %i.fv, %bb.ab ], [ 0, %bb.y ] ; 2 uses
   %i.ff = getelementptr inbounds nuw i8, ptr %.pn.i.i.i.i, i64 1 ; 2 uses
   %i.fg = load i8, ptr %i.ff, align 1, !tbaa !12  ; 4 uses
@@ -510,7 +510,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.fn = add i64 %i.fk, -97
   %i.fo = add i64 %i.fn, %i.fm                    ; 3 uses
   %i.fp = icmp slt i64 %i.fo, 1
-  %i.fq = ptrtoint ptr %7 to i64
+  %i.fq = ptrtoint ptr %8 to i64
   %i.fr = sub i64 %i.fq, %i.ai
   %i.fs = icmp sgt i64 %i.fo, %i.fr
   %or.cond.i17.i.i.i = select i1 %i.fp, i1 true, i1 %i.fs
@@ -526,7 +526,7 @@ bb.ab:                                            ; preds = %bb.z
 
 .split.i.i.i:                                     ; preds = %bb.aa
   %i.fy = sub nsw i64 0, %i.fo
-  %i.fz = getelementptr inbounds i8, ptr %7, i64 %i.fy
+  %i.fz = getelementptr inbounds i8, ptr %8, i64 %i.fy
   %i.ga = load i8, ptr %i.fz, align 1, !tbaa !12
   %i.gb = sext i8 %i.ga to i32
   %isdigittmp4.i.i.i.i = add nsw i32 %i.gb, -48
@@ -537,11 +537,11 @@ _ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traits
   br label %_ZN12_GLOBAL__N_19Demangler12isSymbolNameESt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i.i, !llvm.loop !34
 
 _ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i: ; preds = %bb.y
-  %i.gc = icmp eq i8 %8, 90
+  %i.gc = icmp eq i8 %7, 90
   br i1 %i.gc, label %_ZN12_GLOBAL__N_19Demangler11parseMangleEPN4llvm16itanium_demangle12OutputBufferE.exit.thread24, label %_ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.thread.i
 
 _ZN12_GLOBAL__N_19Demangler11parseMangleEPN4llvm16itanium_demangle12OutputBufferE.exit.thread24: ; preds = %_ZN12_GLOBAL__N_19Demangler14parseQualifiedEPN4llvm16itanium_demangle12OutputBufferERSt17basic_string_viewIcSt11char_traitsIcEE.exit.i.i
-  %i.gd = getelementptr inbounds nuw i8, ptr %7, i64 1
+  %i.gd = getelementptr inbounds nuw i8, ptr %8, i64 1
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
   br label %bb.ai
 

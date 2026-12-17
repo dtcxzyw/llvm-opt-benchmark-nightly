@@ -204,51 +204,36 @@ declare dso_local ptr @strcpy(ptr noalias noundef returned writeonly, ptr noalia
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local range(i32 0, 7) i32 @acpi_ut_remove_interface(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %i.a = load ptr, ptr @acpi_gbl_supported_interfaces, align 8 ; 5 uses
+  %i.a = load ptr, ptr @acpi_gbl_supported_interfaces, align 8 ; 7 uses
   %.not22 = icmp eq ptr %i.a, null
   br i1 %.not22, label %.loopexit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %1 = load ptr, ptr %i.a, align 8
-  %2 = tail call i32 @strcmp(ptr noundef %0, ptr noundef %1) #8
-  %.not1732 = icmp eq i32 %2, 0
-  br i1 %.not1732, label %.lr.ph._crit_edge, label %.lr.ph34
+  %1 = getelementptr i8, ptr %i.a, i64 8
+  br label %.lr.ph
 
-.lr.ph:                                           ; preds = %.lr.ph34
-  %i.b = load ptr, ptr %i.k, align 8
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph34
+  %.024 = phi ptr [ %i.k, %.lr.ph34 ], [ %i.a, %.lr.ph.preheader ]
+  %i.b = load ptr, ptr %.024, align 8
   %i.c = tail call i32 @strcmp(ptr noundef %0, ptr noundef %i.b) #8
   %.not17 = icmp eq i32 %i.c, 0
-  br i1 %.not17, label %.lr.ph._crit_edge, label %.lr.ph34, !llvm.loop !14
+  br i1 %.not17, label %.lr.ph._crit_edge, label %.lr.ph34
 
-.lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
-  %.024.lcssa = phi ptr [ %i.a, %.lr.ph.preheader ], [ %i.k, %.lr.ph ] ; 5 uses
-  %.01523.lcssa = phi ptr [ %i.a, %.lr.ph.preheader ], [ %.02433, %.lr.ph ] ; 2 uses
-  %i.d = getelementptr i8, ptr %.024.lcssa, i64 16 ; 2 uses
+.lr.ph._crit_edge:                                ; preds = %.lr.ph
+  %i.d = getelementptr i8, ptr %i.a, i64 16       ; 2 uses
   %i.e = load i8, ptr %i.d, align 8               ; 2 uses
   %i.f = zext i8 %i.e to i32                      ; 2 uses
   %i.g = and i32 %i.f, 2
   %.not18 = icmp eq i32 %i.g, 0
-  br i1 %.not18, label %bb.c, label %3
+  br i1 %.not18, label %bb.c, label %bb.b
 
-3:                                                ; preds = %.lr.ph._crit_edge
-  %4 = icmp eq ptr %.01523.lcssa, %.024.lcssa
-  %5 = getelementptr i8, ptr %.024.lcssa, i64 8
-  %6 = load ptr, ptr %5, align 8                  ; 2 uses
-  br i1 %4, label %7, label %8
-
-7:                                                ; preds = %3
-  store ptr %6, ptr @acpi_gbl_supported_interfaces, align 8
-  br label %bb.b
-
-8:                                                ; preds = %3
-  %9 = getelementptr i8, ptr %.01523.lcssa, i64 8
-  store ptr %6, ptr %9, align 8
-  br label %bb.b
-
-bb.b:                                             ; preds = %8, %7
-  %i.h = load ptr, ptr %.024.lcssa, align 8
+bb.b:                                             ; preds = %.lr.ph._crit_edge
+  %2 = getelementptr i8, ptr %i.a, i64 8
+  %3 = load ptr, ptr %2, align 8
+  store ptr %3, ptr @acpi_gbl_supported_interfaces, align 8
+  %i.h = load ptr, ptr %i.a, align 8
   tail call void @kfree(ptr noundef %i.h) #8
-  tail call void @kfree(ptr noundef nonnull %.024.lcssa) #8
+  tail call void @kfree(ptr noundef nonnull %i.a) #8
   br label %.loopexit
 
 bb.c:                                             ; preds = %.lr.ph._crit_edge
@@ -261,10 +246,8 @@ bb.d:                                             ; preds = %bb.c
   store i8 %i.j, ptr %i.d, align 8
   br label %.loopexit
 
-.lr.ph34:                                         ; preds = %.lr.ph.preheader, %.lr.ph
-  %.02433 = phi ptr [ %i.k, %.lr.ph ], [ %i.a, %.lr.ph.preheader ] ; 2 uses
-  %10 = getelementptr i8, ptr %.02433, i64 8
-  %i.k = load ptr, ptr %10, align 8               ; 4 uses
+.lr.ph34:                                         ; preds = %.lr.ph
+  %i.k = load ptr, ptr %1, align 8                ; 2 uses
   %.not = icmp eq ptr %i.k, null
   br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !14
 

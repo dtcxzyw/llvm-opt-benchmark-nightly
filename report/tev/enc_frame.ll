@@ -205,9 +205,9 @@ _ZNSt3__16vectorIjNS_9allocatorIjEEE6resizeEm.exit.i: ; preds = %bb.k, %bb.j, %b
   br i1 %.not118.i, label %_ZN3jxl12_GLOBAL__N_130ComputePermutationForStreamingEmmmmRNSt3__16vectorIjNS1_9allocatorIjEEEERNS2_ImNS3_ImEEEE.exit, label %.preheader81.us.i
 
 .preheader81.us.i:                                ; preds = %.preheader81.lr.ph.i, %._crit_edge102.us.i
-  %i.cv = phi ptr [ %.0.i.us.i, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
-  %i.cw = phi ptr [ %i.ec, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
-  %i.cx = phi ptr [ %i.ed, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
+  %i.cv = phi ptr [ %i.ec, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
+  %i.cw = phi ptr [ %i.ed, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
+  %i.cx = phi ptr [ %.0.i.us.i, %._crit_edge102.us.i ], [ null, %.preheader81.lr.ph.i ]
   %.061104.us.i = phi i64 [ %i.fl, %._crit_edge102.us.i ], [ 0, %.preheader81.lr.ph.i ] ; 3 uses
   %.062103.us.i = phi i64 [ %.2.lcssa.us.i, %._crit_edge102.us.i ], [ 1, %.preheader81.lr.ph.i ]
   %i.cy = mul i64 %.061104.us.i, %i.bz
@@ -218,18 +218,18 @@ _ZNSt3__16vectorIjNS_9allocatorIjEEE6resizeEm.exit.i: ; preds = %bb.k, %bb.j, %b
   br label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge.us.i, %.preheader81.us.i
-  %i.dc = phi ptr [ %i.cv, %.preheader81.us.i ], [ %.0.i.us.i, %._crit_edge.us.i ] ; 6 uses
-  %i.dd = phi ptr [ %i.cw, %.preheader81.us.i ], [ %i.ec, %._crit_edge.us.i ] ; 6 uses
-  %i.de = phi ptr [ %i.cx, %.preheader81.us.i ], [ %i.ed, %._crit_edge.us.i ] ; 3 uses
+  %i.dc = phi ptr [ %i.cv, %.preheader81.us.i ], [ %i.ec, %._crit_edge.us.i ] ; 6 uses
+  %i.dd = phi ptr [ %i.cw, %.preheader81.us.i ], [ %i.ed, %._crit_edge.us.i ] ; 3 uses
+  %i.de = phi ptr [ %i.cx, %.preheader81.us.i ], [ %.0.i.us.i, %._crit_edge.us.i ] ; 6 uses
   %.060101.us.i = phi i64 [ 0, %.preheader81.us.i ], [ %i.fj, %._crit_edge.us.i ] ; 4 uses
   %.1100.us.i = phi i64 [ %.062103.us.i, %.preheader81.us.i ], [ %.2.lcssa.us.i, %._crit_edge.us.i ] ; 2 uses
   %i.df = add i64 %.060101.us.i, %i.cy            ; 3 uses
-  %i.dg = icmp ult ptr %i.dc, %i.de
+  %i.dg = icmp ult ptr %i.de, %i.dd
   br i1 %i.dg, label %bb.o, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.dh = ptrtoint ptr %i.dc to i64
-  %i.di = ptrtoint ptr %i.dd to i64               ; 2 uses
+  %i.dh = ptrtoint ptr %i.de to i64
+  %i.di = ptrtoint ptr %i.dc to i64               ; 2 uses
   %i.dj = sub i64 %i.dh, %i.di                    ; 2 uses
   %i.dk = ashr exact i64 %i.dj, 3
   %i.dl = add nsw i64 %i.dk, 1                    ; 2 uses
@@ -237,7 +237,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.dm, label %.split.us.i, label %_ZNKSt3__16vectorImNS_9allocatorImEEE11__recommendB8nn180100Em.exit.i.i.us.i
 
 _ZNKSt3__16vectorImNS_9allocatorImEEE11__recommendB8nn180100Em.exit.i.i.us.i: ; preds = %bb.m
-  %i.dn = ptrtoint ptr %i.de to i64
+  %i.dn = ptrtoint ptr %i.dd to i64
   %i.do = sub i64 %i.dn, %i.di                    ; 3 uses
   %.not.i.i.i.us.i = icmp ult i64 %i.do, 9223372036854775800
   %i.dp = ashr exact i64 %i.do, 2
@@ -255,17 +255,17 @@ _ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_re
   %i.dv = getelementptr inbounds nuw [8 x i8], ptr %i.dt, i64 %.0.i.i.i.us.i ; 3 uses
   store i64 %i.df, ptr %i.du, align 8, !tbaa !140
   %i.dw = getelementptr inbounds nuw i8, ptr %i.du, i64 8 ; 3 uses
-  %.not4.i.i.i.i.i.i.i.i.i.us.i = icmp eq ptr %i.dc, %i.dd
+  %.not4.i.i.i.i.i.i.i.i.i.us.i = icmp eq ptr %i.de, %i.dc
   br i1 %.not4.i.i.i.i.i.i.i.i.i.us.i, label %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.us.i
 
 .lr.ph.i.i.i.i.i.i.i.i.i.us.i:                    ; preds = %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS5_m.exit.i.i.i.us.i, %.lr.ph.i.i.i.i.i.i.i.i.i.us.i
   %i.dx = phi ptr [ %i.ea, %.lr.ph.i.i.i.i.i.i.i.i.i.us.i ], [ %i.du, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS5_m.exit.i.i.i.us.i ]
-  %.sroa.2.05.i.i.i.i.i.i.i.i.i.us.i = phi ptr [ %i.dy, %.lr.ph.i.i.i.i.i.i.i.i.i.us.i ], [ %i.dc, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS5_m.exit.i.i.i.us.i ]
+  %.sroa.2.05.i.i.i.i.i.i.i.i.i.us.i = phi ptr [ %i.dy, %.lr.ph.i.i.i.i.i.i.i.i.i.us.i ], [ %i.de, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS5_m.exit.i.i.i.us.i ]
   %i.dy = getelementptr inbounds i8, ptr %.sroa.2.05.i.i.i.i.i.i.i.i.i.us.i, i64 -8 ; 3 uses
   %i.dz = load i64, ptr %i.dy, align 8, !tbaa !140, !noalias !816
   %i.ea = getelementptr inbounds i8, ptr %i.dx, i64 -8 ; 3 uses
   store i64 %i.dz, ptr %i.ea, align 8, !tbaa !140, !noalias !816
-  %.not.i.i.i.i.i.i.i.i.i.us.i = icmp eq ptr %i.dy, %i.dd
+  %.not.i.i.i.i.i.i.i.i.i.us.i = icmp eq ptr %i.dy, %i.dc
   br i1 %.not.i.i.i.i.i.i.i.i.i.us.i, label %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.us.i, !llvm.loop !0
 
 _ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.us.i, %_ZNSt3__119__allocate_at_leastB8nn180100INS_9allocatorImEEEENS_19__allocation_resultINS_16allocator_traitsIT_E7pointerEEERS5_m.exit.i.i.i.us.i
@@ -273,21 +273,21 @@ _ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i
   store ptr %storemerge.i.i.us.i, ptr %24, align 8, !tbaa !110
   store ptr %i.dw, ptr %i.ct, align 8, !tbaa !110
   store ptr %i.dv, ptr %i.cu, align 8, !tbaa !110
-  %.not.i4.i.i.us.i = icmp eq ptr %i.dd, null
+  %.not.i4.i.i.us.i = icmp eq ptr %i.dc, null
   br i1 %.not.i4.i.i.us.i, label %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i, label %bb.n
 
 bb.n:                                             ; preds = %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i
-  call void @_ZdlPvm(ptr noundef nonnull %i.dd, i64 noundef %i.do) #33
+  call void @_ZdlPvm(ptr noundef nonnull %i.dc, i64 noundef %i.do) #33
   br label %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i
 
 bb.o:                                             ; preds = %bb.l
-  store i64 %i.df, ptr %i.dc, align 8, !tbaa !140
-  %i.eb = getelementptr inbounds nuw i8, ptr %i.dc, i64 8
+  store i64 %i.df, ptr %i.de, align 8, !tbaa !140
+  %i.eb = getelementptr inbounds nuw i8, ptr %i.de, i64 8
   br label %_ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i
 
 _ZNSt3__16vectorImNS_9allocatorImEEE9push_backB8nn180100ERKm.exit.us.i: ; preds = %bb.o, %bb.n, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i
-  %i.ec = phi ptr [ %i.dd, %bb.o ], [ %storemerge.i.i.us.i, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i ], [ %storemerge.i.i.us.i, %bb.n ] ; 3 uses
-  %i.ed = phi ptr [ %i.de, %bb.o ], [ %i.dv, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i ], [ %i.dv, %bb.n ] ; 2 uses
+  %i.ec = phi ptr [ %i.dc, %bb.o ], [ %storemerge.i.i.us.i, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i ], [ %storemerge.i.i.us.i, %bb.n ] ; 3 uses
+  %i.ed = phi ptr [ %i.dd, %bb.o ], [ %i.dv, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i ], [ %i.dv, %bb.n ] ; 2 uses
   %.0.i.us.i = phi ptr [ %i.eb, %bb.o ], [ %i.dw, %_ZNSt3__114__split_bufferImRNS_9allocatorImEEE5clearB8nn180100Ev.exit.i.i.i.us.i ], [ %i.dw, %bb.n ] ; 4 uses
   store ptr %.0.i.us.i, ptr %i.ct, align 8, !tbaa !112
   %i.ee = add i64 %.1100.us.i, 1                  ; 3 uses

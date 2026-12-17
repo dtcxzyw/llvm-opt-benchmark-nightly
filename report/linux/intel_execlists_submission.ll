@@ -205,40 +205,31 @@ active_context.exit.thread.i:                     ; preds = %bb.m, %._crit_edge.
   br i1 %.not15.i.i.i, label %active_request.exit.i, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.loopexit.i
-  %3 = getelementptr i8, ptr %.0.i32.i, i64 448
-  %4 = load volatile ptr, ptr %3, align 8
-  %5 = load volatile i32, ptr %4, align 4
-  %i.bw = getelementptr i8, ptr %.0.i32.i, i64 40
-  %6 = load i64, ptr %i.bw, align 8
-  %7 = trunc i64 %6 to i32
-  %8 = sub i32 %5, %7
-  %9 = icmp sgt i32 %8, -1
-  br i1 %9, label %active_request.exit.i, label %.lr.ph25.i.i.i
+  %i.bw = getelementptr i8, ptr %.0.i32.i, i64 512
+  br label %bb.n
 
-bb.n:                                             ; preds = %.lr.ph25.i.i.i
-  %10 = getelementptr i8, ptr %11, i64 -504
-  %i.bx = getelementptr i8, ptr %11, i64 -56
+bb.n:                                             ; preds = %.lr.ph25.i.i.i, %.lr.ph.i.i.i
+  %.017.us.i.i.i = phi ptr [ %i.cf, %.lr.ph25.i.i.i ], [ %.0.i32.i, %.lr.ph.i.i.i ] ; 2 uses
+  %i.bx = getelementptr i8, ptr %.017.us.i.i.i, i64 448
   %i.by = load volatile ptr, ptr %i.bx, align 8
   %i.bz = load volatile i32, ptr %i.by, align 4
-  %i.ca = getelementptr i8, ptr %11, i64 -464
+  %i.ca = getelementptr i8, ptr %.017.us.i.i.i, i64 40
   %i.cb = load i64, ptr %i.ca, align 8
   %i.cc = trunc i64 %i.cb to i32
   %i.cd = sub i32 %i.bz, %i.cc
   %i.ce = icmp sgt i32 %i.cd, -1
-  br i1 %i.ce, label %active_request.exit.i, label %.lr.ph25.i.i.i, !llvm.loop !3
+  br i1 %i.ce, label %active_request.exit.i, label %.lr.ph25.i.i.i
 
-.lr.ph25.i.i.i:                                   ; preds = %.lr.ph.i.i.i, %bb.n
-  %.017.us24.i.i.i = phi ptr [ %10, %bb.n ], [ %.0.i32.i, %.lr.ph.i.i.i ] ; 3 uses
-  %i.cf = getelementptr i8, ptr %.017.us24.i.i.i, i64 512
-  %11 = load ptr, ptr %i.cf, align 8              ; 4 uses
-  %.not.us.i.i.i = icmp eq ptr %11, %i.bu
+.lr.ph25.i.i.i:                                   ; preds = %bb.n
+  %3 = load ptr, ptr %i.bw, align 8               ; 2 uses
+  %i.cf = getelementptr i8, ptr %3, i64 -504
+  %.not.us.i.i.i = icmp eq ptr %3, %i.bu
   br i1 %.not.us.i.i.i, label %active_request.exit.i, label %bb.n, !llvm.loop !3
 
-active_request.exit.i:                            ; preds = %.lr.ph25.i.i.i, %bb.n, %.lr.ph.i.i.i, %.loopexit.i
-  %.012.lcssa.i.i.i = phi ptr [ %.0.i32.i, %.loopexit.i ], [ %.0.i32.i, %.lr.ph.i.i.i ], [ %.017.us24.i.i.i, %bb.n ], [ %.017.us24.i.i.i, %.lr.ph25.i.i.i ] ; 3 uses
-  store ptr %.012.lcssa.i.i.i, ptr %i.bp, align 8
-  %i.cg = getelementptr i8, ptr %.012.lcssa.i.i.i, i64 56 ; 4 uses
-  %i.ch = load volatile i32, ptr %i.cg, align 4   ; 2 uses
+active_request.exit.i:                            ; preds = %.lr.ph25.i.i.i, %bb.n, %.loopexit.i
+  store ptr %.0.i32.i, ptr %i.bp, align 8
+  %i.cg = getelementptr i8, ptr %.0.i32.i, i64 56 ; 4 uses
+  %i.ch = load volatile i32, ptr %i.cg, align 8   ; 2 uses
   %.old1.not.i.i.i.i.i.i.i = icmp eq i32 %i.ch, 0
   br i1 %.old1.not.i.i.i.i.i.i.i, label %arch_atomic_try_cmpxchg.exit.thread.i.i.i.i.i.i.i, label %.preheader.i.i.i.i.i.i.i
 
@@ -270,7 +261,7 @@ bb.o:                                             ; preds = %arch_atomic_try_cmp
 
 i915_request_get_rcu.exit.i:                      ; preds = %bb.o, %arch_atomic_try_cmpxchg.exit.thread.i.i.i.i.i.i.i
   %.not3.i.i.i = icmp eq i32 %.2.i.i.i.i.i.i.i, 0
-  %..i.i.i = select i1 %.not3.i.i.i, ptr null, ptr %.012.lcssa.i.i.i
+  %..i.i.i = select i1 %.not3.i.i.i, ptr null, ptr %.0.i32.i
   store ptr %..i.i.i, ptr %i.bp, align 8
   br label %bb.p
 
@@ -673,19 +664,15 @@ define internal fastcc void @reset_active(ptr noundef %0, ptr noundef %1) unname
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 88
   %i.b = load ptr, ptr %i.a, align 8              ; 5 uses
-  %i.c = getelementptr i8, ptr %0, i64 448        ; 2 uses
+  %i.c = getelementptr i8, ptr %0, i64 448
   %i.d = load volatile ptr, ptr %i.c, align 8
   %i.e = load volatile i32, ptr %i.d, align 4
   %i.f = getelementptr i8, ptr %0, i64 40
   %i.g = load i64, ptr %i.f, align 8
-  %i.h = trunc i64 %i.g to i32                    ; 2 uses
+  %i.h = trunc i64 %i.g to i32
   %i.i = sub i32 %i.e, %i.h
   %i.j = icmp sgt i32 %i.i, -1
-  br i1 %i.j, label %2, label %bb.b
-
-2:                                                ; preds = %bb.a
-  %3 = getelementptr i8, ptr %0, i64 468
-  br label %bb.d
+  br i1 %i.j, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.k = getelementptr i8, ptr %i.b, i64 120
@@ -693,44 +680,36 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr i8, ptr %i.l, i64 80       ; 2 uses
   %i.n = getelementptr i8, ptr %0, i64 504
   %.not15.i = icmp eq ptr %i.n, %i.m
-  br i1 %.not15.i, label %__active_request.exit, label %.lr.ph.i
+  br i1 %.not15.i, label %bb.d, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.b
-  %4 = load volatile ptr, ptr %i.c, align 8
-  %5 = load volatile i32, ptr %4, align 4
-  %6 = sub i32 %5, %i.h
-  %7 = icmp sgt i32 %6, -1
-  br i1 %7, label %__active_request.exit, label %.lr.ph22.i
+  %2 = getelementptr i8, ptr %0, i64 512
+  br label %bb.c
 
-bb.c:                                             ; preds = %.lr.ph22.i
-  %8 = getelementptr i8, ptr %10, i64 -504
-  %i.o = getelementptr i8, ptr %10, i64 -56
+bb.c:                                             ; preds = %.lr.ph22.i, %.lr.ph.i
+  %.017.i = phi ptr [ %4, %.lr.ph22.i ], [ %0, %.lr.ph.i ] ; 2 uses
+  %i.o = getelementptr i8, ptr %.017.i, i64 448
   %i.p = load volatile ptr, ptr %i.o, align 8
   %i.q = load volatile i32, ptr %i.p, align 4
-  %i.r = getelementptr i8, ptr %10, i64 -464
+  %i.r = getelementptr i8, ptr %.017.i, i64 40
   %i.s = load i64, ptr %i.r, align 8
   %i.t = trunc i64 %i.s to i32
   %i.u = sub i32 %i.q, %i.t
   %i.v = icmp sgt i32 %i.u, -1
-  br i1 %i.v, label %__active_request.exit, label %.lr.ph22.i, !llvm.loop !3
+  br i1 %i.v, label %bb.d, label %.lr.ph22.i
 
-.lr.ph22.i:                                       ; preds = %.lr.ph.i, %bb.c
-  %.01721.i = phi ptr [ %8, %bb.c ], [ %0, %.lr.ph.i ] ; 5 uses
-  %i.w = tail call zeroext i1 @i915_request_set_error_once(ptr noundef %.01721.i, i32 noundef -5) #18 ; 0 uses
-  tail call void @__i915_request_skip(ptr noundef %.01721.i) #18
-  %9 = getelementptr i8, ptr %.01721.i, i64 512
-  %10 = load ptr, ptr %9, align 8                 ; 4 uses
-  %.not.i = icmp eq ptr %10, %i.m
-  br i1 %.not.i, label %__active_request.exit, label %bb.c, !llvm.loop !3
+.lr.ph22.i:                                       ; preds = %bb.c
+  %i.w = tail call zeroext i1 @i915_request_set_error_once(ptr noundef %0, i32 noundef -5) #18 ; 0 uses
+  tail call void @__i915_request_skip(ptr noundef %0) #18
+  %3 = load ptr, ptr %2, align 8                  ; 2 uses
+  %4 = getelementptr i8, ptr %3, i64 -504
+  %.not.i = icmp eq ptr %3, %i.m
+  br i1 %.not.i, label %bb.d, label %bb.c, !llvm.loop !3
 
-__active_request.exit:                            ; preds = %bb.c, %.lr.ph22.i, %bb.b, %.lr.ph.i
-  %.012.lcssa.i = phi ptr [ %0, %bb.b ], [ %0, %.lr.ph.i ], [ %.01721.i, %.lr.ph22.i ], [ %.01721.i, %bb.c ]
-  %11 = getelementptr i8, ptr %.012.lcssa.i, i64 456
-  br label %bb.d
-
-bb.d:                                             ; preds = %__active_request.exit, %2
-  %.0.in = phi ptr [ %3, %2 ], [ %11, %__active_request.exit ]
-  %.0 = load i32, ptr %.0.in, align 4
+bb.d:                                             ; preds = %.lr.ph22.i, %bb.c, %bb.b, %bb.a
+  %.sink = phi i64 [ 468, %bb.a ], [ 456, %bb.b ], [ 456, %bb.c ], [ 456, %.lr.ph22.i ]
+  %5 = getelementptr i8, ptr %0, i64 %.sink
+  %.0 = load i32, ptr %5, align 4
   %i.x = getelementptr i8, ptr %i.b, i64 112
   %i.y = load ptr, ptr %i.x, align 8
   %i.z = getelementptr i8, ptr %i.y, i64 44
@@ -1133,7 +1112,7 @@ bb.c:                                             ; preds = %.lr.ph27.i.i
 
 active_context.exit.i:                            ; preds = %.lr.ph.i.i, %.lr.ph27.i.i
   %i.ac = phi ptr [ %i.y, %.lr.ph27.i.i ], [ %i.n, %.lr.ph.i.i ] ; 6 uses
-  %.0.i.i = phi ptr [ %i.w, %.lr.ph27.i.i ], [ %i.l, %.lr.ph.i.i ] ; 7 uses
+  %.0.i.i = phi ptr [ %i.w, %.lr.ph27.i.i ], [ %i.l, %.lr.ph.i.i ] ; 8 uses
   %i.ad = getelementptr i8, ptr %.0.i.i, i64 448  ; 2 uses
   %i.ae = load volatile ptr, ptr %i.ad, align 8
   %i.af = load volatile i32, ptr %i.ae, align 4
@@ -1164,54 +1143,45 @@ bb.e:                                             ; preds = %active_context.exit
   br i1 %.not15.i.i.i, label %active_request.exit.i, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.e
-  %1 = load volatile ptr, ptr %i.ad, align 8
-  %2 = load volatile i32, ptr %1, align 4
-  %3 = sub i32 %2, %i.ai
-  %4 = icmp sgt i32 %3, -1
-  br i1 %4, label %active_request.exit.i, label %.lr.ph25.i.i.i
+  %1 = getelementptr i8, ptr %.0.i.i, i64 512
+  br label %bb.f
 
-bb.f:                                             ; preds = %.lr.ph25.i.i.i
-  %5 = getelementptr i8, ptr %6, i64 -504
-  %i.aw = getelementptr i8, ptr %6, i64 -56
+bb.f:                                             ; preds = %.lr.ph25.i.i.i, %.lr.ph.i.i.i
+  %.017.us.i.i.i = phi ptr [ %i.be, %.lr.ph25.i.i.i ], [ %.0.i.i, %.lr.ph.i.i.i ] ; 2 uses
+  %i.aw = getelementptr i8, ptr %.017.us.i.i.i, i64 448
   %i.ax = load volatile ptr, ptr %i.aw, align 8
   %i.ay = load volatile i32, ptr %i.ax, align 4
-  %i.az = getelementptr i8, ptr %6, i64 -464
+  %i.az = getelementptr i8, ptr %.017.us.i.i.i, i64 40
   %i.ba = load i64, ptr %i.az, align 8
   %i.bb = trunc i64 %i.ba to i32
   %i.bc = sub i32 %i.ay, %i.bb
   %i.bd = icmp sgt i32 %i.bc, -1
-  br i1 %i.bd, label %active_request.exit.i, label %.lr.ph25.i.i.i, !llvm.loop !3
+  br i1 %i.bd, label %active_request.exit.i, label %.lr.ph25.i.i.i
 
-.lr.ph25.i.i.i:                                   ; preds = %.lr.ph.i.i.i, %bb.f
-  %.017.us24.i.i.i = phi ptr [ %5, %bb.f ], [ %.0.i.i, %.lr.ph.i.i.i ] ; 3 uses
-  %i.be = getelementptr i8, ptr %.017.us24.i.i.i, i64 512
-  %6 = load ptr, ptr %i.be, align 8               ; 4 uses
-  %.not.us.i.i.i = icmp eq ptr %6, %i.au
+.lr.ph25.i.i.i:                                   ; preds = %bb.f
+  %2 = load ptr, ptr %1, align 8                  ; 2 uses
+  %i.be = getelementptr i8, ptr %2, i64 -504
+  %.not.us.i.i.i = icmp eq ptr %2, %i.au
   br i1 %.not.us.i.i.i, label %active_request.exit.i, label %bb.f, !llvm.loop !3
 
-active_request.exit.i:                            ; preds = %.lr.ph25.i.i.i, %bb.f, %.lr.ph.i.i.i, %bb.e
-  %.012.lcssa.i.i.i = phi ptr [ %.0.i.i, %bb.e ], [ %.0.i.i, %.lr.ph.i.i.i ], [ %.017.us24.i.i.i, %bb.f ], [ %.017.us24.i.i.i, %.lr.ph25.i.i.i ] ; 4 uses
+active_request.exit.i:                            ; preds = %.lr.ph25.i.i.i, %bb.f, %bb.e
   %i.bf = getelementptr i8, ptr %i.ac, i64 112
   %i.bg = load ptr, ptr %i.bf, align 8
-  %i.bh = getelementptr i8, ptr %.012.lcssa.i.i.i, i64 456
+  %i.bh = getelementptr i8, ptr %.0.i.i, i64 456
   %i.bi = load i32, ptr %i.bh, align 8
   %i.bj = getelementptr i8, ptr %i.bg, i64 44
   %.val.i = load i32, ptr %i.bj, align 4
   %i.bk = add i32 %.val.i, -1
   %i.bl = and i32 %i.bk, %i.bi                    ; 2 uses
-  %7 = getelementptr i8, ptr %.012.lcssa.i.i.i, i64 448
-  %i.bm = load volatile ptr, ptr %7, align 8
+  %i.bm = load volatile ptr, ptr %i.ad, align 8
   %i.bn = load volatile i32, ptr %i.bm, align 4
-  %8 = getelementptr i8, ptr %.012.lcssa.i.i.i, i64 40
-  %9 = load i64, ptr %8, align 8
-  %10 = trunc i64 %9 to i32
-  %.neg2.i.i = add i32 %i.bn, 1
-  %11 = sub i32 %.neg2.i.i, %10
-  %i.bo = icmp sgt i32 %11, -1
+  %reass.sub = sub i32 %i.bn, %i.ai
+  %.neg2.i.i = add i32 %reass.sub, 1
+  %i.bo = icmp sgt i32 %.neg2.i.i, -1
   br i1 %i.bo, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %active_request.exit.i
-  call void @__i915_request_reset(ptr noundef %.012.lcssa.i.i.i, i1 noundef zeroext true) #18
+  call void @__i915_request_reset(ptr noundef nonnull %.0.i.i, i1 noundef zeroext true) #18
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %active_request.exit.i, %bb.d

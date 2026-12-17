@@ -205,9 +205,9 @@ Ptngc_out8bits.exit.i:                            ; preds = %.lr.ph.i.i, %bb.ac
   br i1 %i.rt, label %.lr.ph.i.i218.prol, label %Ptngc_out8bits.exit.i215.prol, !llvm.loop !0
 
 Ptngc_out8bits.exit.i215.prol:                    ; preds = %.lr.ph.i.i218.prol, %.lr.ph.i210.prol
+  %.28.prol = phi ptr [ %.5, %.lr.ph.i210.prol ], [ %i.rp, %.lr.ph.i.i218.prol ] ; 2 uses
   %i.ru = phi i32 [ %i.rd, %.lr.ph.i210.prol ], [ %i.rs, %.lr.ph.i.i218.prol ] ; 2 uses
   %i.rv = phi i32 [ %i.rg, %.lr.ph.i210.prol ], [ %i.rr, %.lr.ph.i.i218.prol ] ; 2 uses
-  %.28.prol = phi ptr [ %.5, %.lr.ph.i210.prol ], [ %i.rp, %.lr.ph.i.i218.prol ] ; 2 uses
   %i.rw = lshr i32 %.0.i202, 8                    ; 2 uses
   br label %.lr.ph.i210.prol.loopexit
 
@@ -217,9 +217,9 @@ Ptngc_out8bits.exit.i215.prol:                    ; preds = %.lr.ph.i.i218.prol,
   %.unr764 = phi i32 [ %.pre.i211, %.lr.ph.i210.preheader ], [ %i.rv, %Ptngc_out8bits.exit.i215.prol ]
   %.123.i213.unr = phi i32 [ %.0.i202, %.lr.ph.i210.preheader ], [ %i.rw, %Ptngc_out8bits.exit.i215.prol ]
   %.01922.i214.unr = phi i32 [ %.0.i, %.lr.ph.i210.preheader ], [ %i.rb, %Ptngc_out8bits.exit.i215.prol ]
+  %.28.lcssa.unr = phi ptr [ poison, %.lr.ph.i210.preheader ], [ %.28.prol, %Ptngc_out8bits.exit.i215.prol ]
   %.lcssa728.unr = phi i32 [ poison, %.lr.ph.i210.preheader ], [ %i.ru, %Ptngc_out8bits.exit.i215.prol ]
   %.lcssa727.unr = phi i32 [ poison, %.lr.ph.i210.preheader ], [ %i.rv, %Ptngc_out8bits.exit.i215.prol ]
-  %.28.lcssa.unr = phi ptr [ poison, %.lr.ph.i210.preheader ], [ %.28.prol, %Ptngc_out8bits.exit.i215.prol ]
   %.lcssa726.unr = phi i32 [ poison, %.lr.ph.i210.preheader ], [ %i.rw, %Ptngc_out8bits.exit.i215.prol ]
   %.lcssa725.unr = phi i32 [ poison, %.lr.ph.i210.preheader ], [ %i.rb, %Ptngc_out8bits.exit.i215.prol ]
   %i.rx = icmp ult i32 %i.qz, 8
@@ -261,9 +261,9 @@ Ptngc_out8bits.exit.i215.prol:                    ; preds = %.lr.ph.i.i218.prol,
   br i1 %i.ss, label %.lr.ph.i.i218, label %Ptngc_out8bits.exit.i215, !llvm.loop !0
 
 Ptngc_out8bits.exit.i215:                         ; preds = %.lr.ph.i.i218, %.lr.ph.i210
+  %.28 = phi ptr [ %.27, %.lr.ph.i210 ], [ %i.so, %.lr.ph.i.i218 ] ; 2 uses
   %i.st = phi i32 [ %i.sc, %.lr.ph.i210 ], [ %i.sr, %.lr.ph.i.i218 ] ; 2 uses
   %i.su = phi i32 [ %i.sf, %.lr.ph.i210 ], [ %i.sq, %.lr.ph.i.i218 ]
-  %.28 = phi ptr [ %.27, %.lr.ph.i210 ], [ %i.so, %.lr.ph.i.i218 ] ; 2 uses
   %i.sv = lshr i32 %.123.i213, 8
   %i.sw = add nsw i32 %.01922.i214, -16           ; 3 uses
   %i.sx = shl i32 %i.su, 8
@@ -295,9 +295,9 @@ Ptngc_out8bits.exit.i215:                         ; preds = %.lr.ph.i.i218, %.lr
   br i1 %i.to, label %.lr.ph.i.i218.1, label %Ptngc_out8bits.exit.i215.1, !llvm.loop !0
 
 Ptngc_out8bits.exit.i215.1:                       ; preds = %.lr.ph.i.i218.1, %Ptngc_out8bits.exit.i215
+  %.28.1 = phi ptr [ %.28, %Ptngc_out8bits.exit.i215 ], [ %i.tk, %.lr.ph.i.i218.1 ] ; 2 uses
   %i.tp = phi i32 [ %i.sy, %Ptngc_out8bits.exit.i215 ], [ %i.tn, %.lr.ph.i.i218.1 ] ; 2 uses
   %i.tq = phi i32 [ %i.tb, %Ptngc_out8bits.exit.i215 ], [ %i.tm, %.lr.ph.i.i218.1 ] ; 2 uses
-  %.28.1 = phi ptr [ %.28, %Ptngc_out8bits.exit.i215 ], [ %i.tk, %.lr.ph.i.i218.1 ] ; 2 uses
   %i.tr = lshr i32 %.123.i213, 16                 ; 2 uses
   %i.ts = icmp sgt i32 %.01922.i214, 24
   br i1 %i.ts, label %.lr.ph.i210, label %._crit_edge.i203.thread, !llvm.loop !1
@@ -383,9 +383,9 @@ Ptngc_write32bits.exit219:                        ; preds = %.lr.ph.i.i.i209, %.
   br i1 %i.vg, label %.lr.ph.i.i200.prol, label %Ptngc_out8bits.exit.i197.prol, !llvm.loop !0
 
 Ptngc_out8bits.exit.i197.prol:                    ; preds = %.lr.ph.i.i200.prol, %.lr.ph.i192.prol
+  %.22.prol = phi ptr [ %.30, %.lr.ph.i192.prol ], [ %i.vc, %.lr.ph.i.i200.prol ] ; 2 uses
   %i.vh = phi i32 [ %i.uq, %.lr.ph.i192.prol ], [ %i.vf, %.lr.ph.i.i200.prol ] ; 2 uses
   %i.vi = phi i32 [ %i.ut, %.lr.ph.i192.prol ], [ %i.ve, %.lr.ph.i.i200.prol ] ; 2 uses
-  %.22.prol = phi ptr [ %.30, %.lr.ph.i192.prol ], [ %i.vc, %.lr.ph.i.i200.prol ] ; 2 uses
   %i.vj = lshr i32 %.0.i202, 8                    ; 2 uses
   br label %.lr.ph.i192.prol.loopexit
 
@@ -395,9 +395,9 @@ Ptngc_out8bits.exit.i197.prol:                    ; preds = %.lr.ph.i.i200.prol,
   %.unr768 = phi i32 [ %.pre.i193, %.lr.ph.i192.preheader ], [ %i.vi, %Ptngc_out8bits.exit.i197.prol ]
   %.123.i195.unr = phi i32 [ %.0.i202, %.lr.ph.i192.preheader ], [ %i.vj, %Ptngc_out8bits.exit.i197.prol ]
   %.01922.i196.unr = phi i32 [ %.0.i, %.lr.ph.i192.preheader ], [ %i.uo, %Ptngc_out8bits.exit.i197.prol ]
+  %.22.lcssa.unr = phi ptr [ poison, %.lr.ph.i192.preheader ], [ %.22.prol, %Ptngc_out8bits.exit.i197.prol ]
   %.lcssa738.unr = phi i32 [ poison, %.lr.ph.i192.preheader ], [ %i.vh, %Ptngc_out8bits.exit.i197.prol ]
   %.lcssa737.unr = phi i32 [ poison, %.lr.ph.i192.preheader ], [ %i.vi, %Ptngc_out8bits.exit.i197.prol ]
-  %.22.lcssa.unr = phi ptr [ poison, %.lr.ph.i192.preheader ], [ %.22.prol, %Ptngc_out8bits.exit.i197.prol ]
   %.lcssa736.unr = phi i32 [ poison, %.lr.ph.i192.preheader ], [ %i.vj, %Ptngc_out8bits.exit.i197.prol ]
   %.lcssa735.unr = phi i32 [ poison, %.lr.ph.i192.preheader ], [ %i.uo, %Ptngc_out8bits.exit.i197.prol ]
   %i.vk = icmp ult i32 %i.um, 8
@@ -439,9 +439,9 @@ Ptngc_out8bits.exit.i197.prol:                    ; preds = %.lr.ph.i.i200.prol,
   br i1 %i.wf, label %.lr.ph.i.i200, label %Ptngc_out8bits.exit.i197, !llvm.loop !0
 
 Ptngc_out8bits.exit.i197:                         ; preds = %.lr.ph.i.i200, %.lr.ph.i192
+  %.22 = phi ptr [ %.21, %.lr.ph.i192 ], [ %i.wb, %.lr.ph.i.i200 ] ; 2 uses
   %i.wg = phi i32 [ %i.vp, %.lr.ph.i192 ], [ %i.we, %.lr.ph.i.i200 ] ; 2 uses
   %i.wh = phi i32 [ %i.vs, %.lr.ph.i192 ], [ %i.wd, %.lr.ph.i.i200 ]
-  %.22 = phi ptr [ %.21, %.lr.ph.i192 ], [ %i.wb, %.lr.ph.i.i200 ] ; 2 uses
   %i.wi = lshr i32 %.123.i195, 8
   %i.wj = add nsw i32 %.01922.i196, -16           ; 3 uses
   %i.wk = shl i32 %i.wh, 8
@@ -473,9 +473,9 @@ Ptngc_out8bits.exit.i197:                         ; preds = %.lr.ph.i.i200, %.lr
   br i1 %i.xb, label %.lr.ph.i.i200.1, label %Ptngc_out8bits.exit.i197.1, !llvm.loop !0
 
 Ptngc_out8bits.exit.i197.1:                       ; preds = %.lr.ph.i.i200.1, %Ptngc_out8bits.exit.i197
+  %.22.1 = phi ptr [ %.22, %Ptngc_out8bits.exit.i197 ], [ %i.wx, %.lr.ph.i.i200.1 ] ; 2 uses
   %i.xc = phi i32 [ %i.wl, %Ptngc_out8bits.exit.i197 ], [ %i.xa, %.lr.ph.i.i200.1 ] ; 2 uses
   %i.xd = phi i32 [ %i.wo, %Ptngc_out8bits.exit.i197 ], [ %i.wz, %.lr.ph.i.i200.1 ] ; 2 uses
-  %.22.1 = phi ptr [ %.22, %Ptngc_out8bits.exit.i197 ], [ %i.wx, %.lr.ph.i.i200.1 ] ; 2 uses
   %i.xe = lshr i32 %.123.i195, 16                 ; 2 uses
   %i.xf = icmp sgt i32 %.01922.i196, 24
   br i1 %i.xf, label %.lr.ph.i192, label %._crit_edge.i185.thread, !llvm.loop !1
@@ -564,9 +564,9 @@ Ptngc_write32bits.exit201:                        ; preds = %.lr.ph.i.i.i191, %.
   br i1 %i.yv, label %.lr.ph.i.i183.prol, label %Ptngc_out8bits.exit.i180.prol, !llvm.loop !0
 
 Ptngc_out8bits.exit.i180.prol:                    ; preds = %.lr.ph.i.i183.prol, %.lr.ph.i178.prol
+  %.16.prol = phi ptr [ %.24, %.lr.ph.i178.prol ], [ %i.yr, %.lr.ph.i.i183.prol ] ; 2 uses
   %i.yw = phi i32 [ %i.yf, %.lr.ph.i178.prol ], [ %i.yu, %.lr.ph.i.i183.prol ] ; 2 uses
   %i.yx = phi i32 [ %i.yi, %.lr.ph.i178.prol ], [ %i.yt, %.lr.ph.i.i183.prol ] ; 2 uses
-  %.16.prol = phi ptr [ %.24, %.lr.ph.i178.prol ], [ %i.yr, %.lr.ph.i.i183.prol ] ; 2 uses
   %i.yy = lshr i32 %.0.i202, 8                    ; 2 uses
   br label %.lr.ph.i178.prol.loopexit
 
@@ -576,9 +576,9 @@ Ptngc_out8bits.exit.i180.prol:                    ; preds = %.lr.ph.i.i183.prol,
   %.unr772 = phi i32 [ %.pre.i179, %.lr.ph.i178.preheader ], [ %i.yx, %Ptngc_out8bits.exit.i180.prol ]
   %.123.i.unr = phi i32 [ %.0.i202, %.lr.ph.i178.preheader ], [ %i.yy, %Ptngc_out8bits.exit.i180.prol ]
   %.01922.i.unr = phi i32 [ %.0.i, %.lr.ph.i178.preheader ], [ %i.yd, %Ptngc_out8bits.exit.i180.prol ]
+  %.16.lcssa.unr = phi ptr [ poison, %.lr.ph.i178.preheader ], [ %.16.prol, %Ptngc_out8bits.exit.i180.prol ]
   %.lcssa748.unr = phi i32 [ poison, %.lr.ph.i178.preheader ], [ %i.yw, %Ptngc_out8bits.exit.i180.prol ]
   %.lcssa747.unr = phi i32 [ poison, %.lr.ph.i178.preheader ], [ %i.yx, %Ptngc_out8bits.exit.i180.prol ]
-  %.16.lcssa.unr = phi ptr [ poison, %.lr.ph.i178.preheader ], [ %.16.prol, %Ptngc_out8bits.exit.i180.prol ]
   %.lcssa746.unr = phi i32 [ poison, %.lr.ph.i178.preheader ], [ %i.yy, %Ptngc_out8bits.exit.i180.prol ]
   %.lcssa745.unr = phi i32 [ poison, %.lr.ph.i178.preheader ], [ %i.yd, %Ptngc_out8bits.exit.i180.prol ]
   %i.yz = icmp ult i32 %i.yb, 8
@@ -620,9 +620,9 @@ Ptngc_out8bits.exit.i180.prol:                    ; preds = %.lr.ph.i.i183.prol,
   br i1 %i.zu, label %.lr.ph.i.i183, label %Ptngc_out8bits.exit.i180, !llvm.loop !0
 
 Ptngc_out8bits.exit.i180:                         ; preds = %.lr.ph.i.i183, %.lr.ph.i178
+  %.16 = phi ptr [ %.15, %.lr.ph.i178 ], [ %i.zq, %.lr.ph.i.i183 ] ; 2 uses
   %i.zv = phi i32 [ %i.ze, %.lr.ph.i178 ], [ %i.zt, %.lr.ph.i.i183 ] ; 2 uses
   %i.zw = phi i32 [ %i.zh, %.lr.ph.i178 ], [ %i.zs, %.lr.ph.i.i183 ]
-  %.16 = phi ptr [ %.15, %.lr.ph.i178 ], [ %i.zq, %.lr.ph.i.i183 ] ; 2 uses
   %i.zx = lshr i32 %.123.i, 8
   %i.zy = add nsw i32 %.01922.i, -16              ; 3 uses
   %i.zz = shl i32 %i.zw, 8
@@ -654,9 +654,9 @@ Ptngc_out8bits.exit.i180:                         ; preds = %.lr.ph.i.i183, %.lr
   br i1 %i.aaq, label %.lr.ph.i.i183.1, label %Ptngc_out8bits.exit.i180.1, !llvm.loop !0
 
 Ptngc_out8bits.exit.i180.1:                       ; preds = %.lr.ph.i.i183.1, %Ptngc_out8bits.exit.i180
+  %.16.1 = phi ptr [ %.16, %Ptngc_out8bits.exit.i180 ], [ %i.aam, %.lr.ph.i.i183.1 ] ; 2 uses
   %i.aar = phi i32 [ %i.aaa, %Ptngc_out8bits.exit.i180 ], [ %i.aap, %.lr.ph.i.i183.1 ] ; 2 uses
   %i.aas = phi i32 [ %i.aad, %Ptngc_out8bits.exit.i180 ], [ %i.aao, %.lr.ph.i.i183.1 ] ; 2 uses
-  %.16.1 = phi ptr [ %.16, %Ptngc_out8bits.exit.i180 ], [ %i.aam, %.lr.ph.i.i183.1 ] ; 2 uses
   %i.aat = lshr i32 %.123.i, 16                   ; 2 uses
   %i.aau = icmp sgt i32 %.01922.i, 24
   br i1 %i.aau, label %.lr.ph.i178, label %._crit_edge.i172.thread, !llvm.loop !1

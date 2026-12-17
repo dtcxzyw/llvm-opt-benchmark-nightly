@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %bb.av
   %i.ny = load <2 x float>, ptr %i.nw, align 4, !tbaa !167 ; 3 uses
   store <2 x float> %i.ny, ptr %i.a, align 8, !tbaa !167
   %i.nz = getelementptr inbounds nuw i8, ptr %i.nw, i64 8 ; 8 uses
-  %i.oa = load float, ptr %i.nz, align 4, !tbaa !167 ; 4 uses
+  %i.oa = load float, ptr %i.nz, align 4, !tbaa !167 ; 3 uses
   store float %i.oa, ptr %i.nc, align 8, !tbaa !167
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.b, i8 0, i64 12, i1 false)
@@ -382,10 +382,9 @@ _ZL15computeMoveFlagRK12gmx_domdec_tRA3_Ki.exit.i46: ; preds = %._crit_edge.loop
   br label %bb.cg
 
 bb.bk:                                            ; preds = %_ZL17rotate_state_atomP7t_statei.exit.i, %bb.ax
-  %16 = phi float [ %i.oa, %bb.ax ], [ %.pre66.i163, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 10 uses
-  %i.ql = phi float [ %i.oa, %bb.ax ], [ %i.wj, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 6 uses
+  %i.ql = phi float [ %i.oa, %bb.ax ], [ %i.wj, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 10 uses
   %indvars.iv.i44 = phi i64 [ 2, %bb.ax ], [ %indvars.iv.next.i45, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 25 uses
-  %i.qm = phi float [ %i.oa, %bb.ax ], [ %i.wk, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 8 uses
+  %i.qm = phi float [ %i.oa, %bb.ax ], [ %i.wk, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 9 uses
   %i.qn = phi <2 x float> [ %i.ny, %bb.ax ], [ %i.wl, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 8 uses
   %i.qo = phi <2 x float> [ %i.ny, %bb.ax ], [ %i.wm, %_ZL17rotate_state_atomP7t_statei.exit.i ] ; 10 uses
   %i.qp = getelementptr inbounds nuw [4 x i8], ptr %i.nd, i64 %indvars.iv.i44
@@ -422,7 +421,7 @@ bb.bl:                                            ; preds = %bb.bk
 .loopexit.i66.loopexit.loopexit:                  ; preds = %.lr.ph38.i.preheader
   %gep.i70.phi.trans.insert = getelementptr inbounds nuw i8, ptr %invariant.gep.i65, i64 24
   %.pre = load float, ptr %gep.i70.phi.trans.insert, align 4, !tbaa !167
-  %i.rf = tail call float @llvm.fmuladd.f32(float %i.ql, float %.pre, float %i.re)
+  %i.rf = tail call float @llvm.fmuladd.f32(float %i.qm, float %.pre, float %i.re)
   br label %.loopexit.i66
 
 .loopexit.i66:                                    ; preds = %.lr.ph38.i.preheader, %.loopexit.i66.loopexit.loopexit, %.preheader.i64, %bb.bl
@@ -486,7 +485,7 @@ bb.bp:                                            ; preds = %bb.bo
   %i.sl = load float, ptr %i.nj, align 4, !tbaa !167
   %i.sm = fsub float %i.sl, %i.sh
   store float %i.sm, ptr %i.nc, align 8, !tbaa !167
-  %i.sn = fsub float %16, %i.sg                   ; 2 uses
+  %i.sn = fsub float %i.ql, %i.sg                 ; 2 uses
   %i.so = fsub <2 x float> %i.qo, %i.sd           ; 2 uses
   store <2 x float> %i.so, ptr %i.nw, align 4, !tbaa !167
   store float %i.sn, ptr %i.nz, align 4, !tbaa !167
@@ -563,7 +562,7 @@ bb.by:                                            ; preds = %bb.bx
   %i.tw = load float, ptr %i.nj, align 4, !tbaa !167
   %i.tx = fsub float %i.tw, %i.ts
   store float %i.tx, ptr %i.nc, align 8, !tbaa !167
-  %i.ty = fadd float %i.tr, %16                   ; 2 uses
+  %i.ty = fadd float %i.tr, %i.ql                 ; 2 uses
   %i.tz = fadd <2 x float> %i.to, %i.qo           ; 2 uses
   store <2 x float> %i.tz, ptr %i.nw, align 4, !tbaa !167
   store float %i.ty, ptr %i.nz, align 4, !tbaa !167
@@ -603,12 +602,12 @@ bb.cc:                                            ; preds = %bb.cb, %bb.ca
 
 .critedge.i:                                      ; preds = %bb.bo
   %i.uo = fsub <2 x float> %i.qo, %i.sd
-  %i.up = fsub float %16, %i.sg
+  %i.up = fsub float %i.ql, %i.sg
   br label %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i
 
 .critedge106.i:                                   ; preds = %bb.bx
   %i.uq = fadd <2 x float> %i.to, %i.qo
-  %i.ur = fadd float %i.tr, %16
+  %i.ur = fadd float %i.tr, %i.ql
   br label %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i
 
 bb.cd:                                            ; preds = %bb.bk
@@ -629,8 +628,7 @@ bb.cd:                                            ; preds = %bb.bk
   br label %bb.ce
 
 .preheader13.i:                                   ; preds = %bb.ce, %.preheader14.i
-  %.pre69.i = phi float [ %16, %.preheader14.i ], [ %i.vo, %bb.ce ] ; 2 uses
-  %i.va = phi float [ %i.ql, %.preheader14.i ], [ %i.vl, %bb.ce ]
+  %i.va = phi float [ %i.ql, %.preheader14.i ], [ %i.vo, %bb.ce ] ; 2 uses
   %i.vb = phi float [ %i.uw, %.preheader14.i ], [ %i.vq, %bb.ce ]
   %.lcssa18.i = phi float [ %i.qm, %.preheader14.i ], [ %i.vl, %bb.ce ] ; 2 uses
   %i.vc = phi <2 x float> [ %i.qn, %.preheader14.i ], [ %i.vn, %bb.ce ] ; 2 uses
@@ -643,12 +641,12 @@ bb.cd:                                            ; preds = %bb.bk
   br label %bb.cf
 
 bb.ce:                                            ; preds = %bb.ce, %.lr.ph.i61
-  %i.vg = phi float [ %16, %.lr.ph.i61 ], [ %i.vo, %bb.ce ]
+  %i.vg = phi float [ %i.ql, %.lr.ph.i61 ], [ %i.vo, %bb.ce ]
   %i.vh = phi float [ %i.qm, %.lr.ph.i61 ], [ %i.vl, %bb.ce ]
   %i.vi = phi <2 x float> [ %i.qn, %.lr.ph.i61 ], [ %i.vn, %bb.ce ]
   %i.vj = phi <2 x float> [ %i.qo, %.lr.ph.i61 ], [ %i.vp, %bb.ce ]
   %i.vk = load float, ptr %i.uz, align 4, !tbaa !167 ; 2 uses
-  %i.vl = fsub float %i.vh, %i.vk                 ; 4 uses
+  %i.vl = fsub float %i.vh, %i.vk                 ; 3 uses
   %i.vm = load <2 x float>, ptr %i.uu, align 4, !tbaa !167 ; 2 uses
   %i.vn = fsub <2 x float> %i.vi, %i.vm           ; 3 uses
   store <2 x float> %i.vn, ptr %i.a, align 8, !tbaa !167
@@ -663,12 +661,12 @@ bb.ce:                                            ; preds = %bb.ce, %.lr.ph.i61
   br i1 %i.vs, label %.preheader13.i, label %bb.ce, !llvm.loop !360
 
 bb.cf:                                            ; preds = %bb.cf, %.lr.ph32.i
-  %i.vt = phi float [ %.pre69.i, %.lr.ph32.i ], [ %i.wc, %bb.cf ]
+  %i.vt = phi float [ %i.va, %.lr.ph32.i ], [ %i.wc, %bb.cf ]
   %i.vu = phi float [ %.lcssa18.i, %.lr.ph32.i ], [ %i.vy, %bb.cf ]
   %i.vv = phi <2 x float> [ %i.vc, %.lr.ph32.i ], [ %i.wa, %bb.cf ]
   %i.vw = phi <2 x float> [ %i.vd, %.lr.ph32.i ], [ %i.wb, %bb.cf ]
   %i.vx = load float, ptr %i.vf, align 4, !tbaa !167 ; 2 uses
-  %i.vy = fadd float %i.vu, %i.vx                 ; 4 uses
+  %i.vy = fadd float %i.vu, %i.vx                 ; 3 uses
   %i.vz = load <2 x float>, ptr %i.uu, align 4, !tbaa !167 ; 2 uses
   %i.wa = fadd <2 x float> %i.vv, %i.vz           ; 3 uses
   store <2 x float> %i.wa, ptr %i.a, align 8, !tbaa !167
@@ -686,7 +684,7 @@ bb.cf:                                            ; preds = %bb.cf, %.lr.ph32.i
 
 _ZL17rotate_state_atomP7t_statei.exit.sink.split.i: ; preds = %.critedge106.i, %.critedge.i
   %.sink.i68 = phi float [ %i.up, %.critedge.i ], [ %i.ur, %.critedge106.i ] ; 2 uses
-  %.ph.i = phi float [ %i.sh, %.critedge.i ], [ %i.ts, %.critedge106.i ] ; 2 uses
+  %.ph.i = phi float [ %i.sh, %.critedge.i ], [ %i.ts, %.critedge106.i ]
   %i.wh = phi <2 x float> [ %i.se, %.critedge.i ], [ %i.tp, %.critedge106.i ]
   %i.wi = phi <2 x float> [ %i.uo, %.critedge.i ], [ %i.uq, %.critedge106.i ] ; 2 uses
   store <2 x float> %i.wi, ptr %i.nw, align 4, !tbaa !167
@@ -694,8 +692,7 @@ _ZL17rotate_state_atomP7t_statei.exit.sink.split.i: ; preds = %.critedge106.i, %
   br label %_ZL17rotate_state_atomP7t_statei.exit.i
 
 _ZL17rotate_state_atomP7t_statei.exit.i:          ; preds = %bb.cf, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i, %.preheader13.i, %bb.cd, %bb.bw, %bb.bu, %bb.bn
-  %.pre66.i163 = phi float [ %16, %bb.cd ], [ %16, %bb.bn ], [ %16, %bb.bw ], [ %.pre69.i, %.preheader13.i ], [ %16, %bb.bu ], [ %.sink.i68, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.wc, %bb.cf ]
-  %i.wj = phi float [ %i.ql, %bb.cd ], [ %i.ql, %bb.bn ], [ %i.ql, %bb.bw ], [ %i.va, %.preheader13.i ], [ %i.ql, %bb.bu ], [ %.ph.i, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.vy, %bb.cf ]
+  %i.wj = phi float [ %i.ql, %bb.cd ], [ %i.ql, %bb.bn ], [ %i.ql, %bb.bw ], [ %i.va, %.preheader13.i ], [ %i.ql, %bb.bu ], [ %.sink.i68, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.wc, %bb.cf ]
   %i.wk = phi float [ %i.qm, %bb.cd ], [ %i.qm, %bb.bn ], [ %i.qm, %bb.bw ], [ %.lcssa18.i, %.preheader13.i ], [ %i.qm, %bb.bu ], [ %.ph.i, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.vy, %bb.cf ]
   %i.wl = phi <2 x float> [ %i.qn, %bb.cd ], [ %i.qn, %bb.bn ], [ %i.qn, %bb.bw ], [ %i.vc, %.preheader13.i ], [ %i.qn, %bb.bu ], [ %i.wh, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.wa, %bb.cf ]
   %i.wm = phi <2 x float> [ %i.qo, %bb.cd ], [ %i.qo, %bb.bn ], [ %i.qo, %bb.bw ], [ %i.vd, %.preheader13.i ], [ %i.qo, %bb.bu ], [ %i.wi, %_ZL17rotate_state_atomP7t_statei.exit.sink.split.i ], [ %i.wb, %bb.cf ]

@@ -204,16 +204,17 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 760
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 856
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 5456
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !222
-  %.pre21 = load ptr, ptr %i.b, align 8, !tbaa !222
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !222 ; 2 uses
+  %.pre21 = load ptr, ptr %i.b, align 8, !tbaa !222 ; 2 uses
+  %1 = icmp eq ptr %.pre, %.pre21
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.outer, %bb.a
-  %.promoted1423 = phi ptr [ %.pre21, %bb.a ], [ %.promoted1424, %.outer ] ; 2 uses
-  %i.f = phi ptr [ %.pre, %bb.a ], [ %i.g, %.outer ] ; 2 uses
+  %.promoted1423 = phi ptr [ %.pre21, %bb.a ], [ %.promoted1424, %.outer ]
+  %i.f = phi ptr [ %.pre, %bb.a ], [ %i.g, %.outer ]
+  %2 = phi i1 [ %1, %bb.a ], [ true, %.outer ]
   %.06 = phi i32 [ 0, %bb.a ], [ %.1, %.outer ]   ; 2 uses
-  %1 = icmp eq ptr %i.f, %.promoted1423
-  br i1 %1, label %bb.b, label %bb.d
+  br i1 %2, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %.loopexit
   %.not = icmp eq i32 %.06, 0
@@ -616,16 +617,17 @@ bb.ah:                                            ; preds = %bb.af, %bb.ae, %bb.
   br i1 %i.fr, label %bb.ai, label %.critedge
 
 bb.ai:                                            ; preds = %bb.ah
-  %.pre.i = load ptr, ptr %i.cw, align 8, !tbaa !222
-  %.pre21.i = load ptr, ptr %i.cy, align 8, !tbaa !222
+  %.pre.i = load ptr, ptr %i.cw, align 8, !tbaa !222 ; 2 uses
+  %.pre21.i = load ptr, ptr %i.cy, align 8, !tbaa !222 ; 2 uses
+  %1 = icmp eq ptr %.pre.i, %.pre21.i
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %.outer.i, %bb.ai
-  %.promoted1423.i = phi ptr [ %.pre21.i, %bb.ai ], [ %.promoted1424.i, %.outer.i ] ; 2 uses
-  %i.fs = phi ptr [ %.pre.i, %bb.ai ], [ %i.ft, %.outer.i ] ; 2 uses
+  %.promoted1423.i = phi ptr [ %.pre21.i, %bb.ai ], [ %.promoted1424.i, %.outer.i ]
+  %i.fs = phi ptr [ %.pre.i, %bb.ai ], [ %i.ft, %.outer.i ]
+  %2 = phi i1 [ %1, %bb.ai ], [ true, %.outer.i ]
   %.06.i = phi i32 [ 0, %bb.ai ], [ %.1.i, %.outer.i ] ; 2 uses
-  %1 = icmp eq ptr %i.fs, %.promoted1423.i
-  br i1 %1, label %bb.aj, label %bb.al
+  br i1 %2, label %bb.aj, label %bb.al
 
 bb.aj:                                            ; preds = %.loopexit.i
   %.not.i77 = icmp eq i32 %.06.i, 0

@@ -202,42 +202,42 @@ bb.a:
   %i.g = tail call noundef nonnull align 8 dereferenceable(776) ptr %i.f(ptr noundef nonnull align 8 dereferenceable(8) %i.c) #17, !inline_history !0
   %i.h = load ptr, ptr %1, align 8, !tbaa !315, !nonnull !13, !align !14
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 488
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !869  ; 4 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !869  ; 7 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1000
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !298  ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 24
+  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 24 ; 8 uses
   %.sroa.3.0.copyload.i.i = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870
   %i.m = and i64 %.sroa.3.0.copyload.i.i, -8      ; 3 uses
   %i.n = inttoptr i64 %i.m to ptr                 ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
-  %i.r = getelementptr inbounds nuw i8, ptr %i.h, i64 376
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %9 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %10 = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.h, i64 376
+  %i.o = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.p = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %i.j, i64 16 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %i.j, i64 32 ; 2 uses
+  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.j, i64 64 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i, %bb.a
-  %.042194.i = phi ptr [ %i.j, %bb.a ], [ %i.ck, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 11 uses
-  %.044193.i = phi ptr [ %i.j, %bb.a ], [ %.042194.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 2 uses
-  %.048192.i.a = phi ptr [ null, %bb.a ], [ %.5.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 4 uses
-  %.051191.i.a = phi ptr [ null, %bb.a ], [ %.253.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 5 uses
-  %.057190.i = phi ptr [ %i.j, %bb.a ], [ %.158.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 3 uses
-  %i.s = getelementptr inbounds nuw i8, ptr %.042194.i, i64 56
+  %.048192.i.a = phi ptr [ %i.j, %bb.a ], [ %i.ck, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ]
+  %.051191.i.a = phi ptr [ null, %bb.a ], [ %.5.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 4 uses
+  %.057190.i = phi ptr [ null, %bb.a ], [ %.253.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 5 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %.048192.i.a, i64 56
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !56, !noalias !870 ; 15 uses
   %.not.i.i.i = icmp eq ptr %i.t, null            ; 3 uses
   br i1 %.not.i.i.i, label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit.thread.i, label %bb.c
 
 _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit.thread.i: ; preds = %bb.b
-  %.sroa.3.0..sroa_idx.i78135.i = getelementptr inbounds nuw i8, ptr %.042194.i, i64 24
-  %.sroa.3.0.copyload.i79136.i = load i64, ptr %.sroa.3.0..sroa_idx.i78135.i, align 8, !tbaa !48, !noalias !870
+  %.sroa.3.0.copyload.i79136.i = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870
   store ptr null, ptr %4, align 8, !tbaa !56, !noalias !870
   br label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit81.i
 
 bb.c:                                             ; preds = %bb.b
   call void @_ZN5clang4ento18ProgramStateRetainEPKNS0_12ProgramStateE(ptr noundef nonnull %i.t) #17, !noalias !870
-  %.sroa.3.0..sroa_idx.i78.i = getelementptr inbounds nuw i8, ptr %.042194.i, i64 24
-  %.sroa.3.0.copyload.i79.i = load i64, ptr %.sroa.3.0..sroa_idx.i78.i, align 8, !tbaa !48, !noalias !870
+  %.sroa.3.0.copyload.i79.i = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870
   store ptr %i.t, ptr %4, align 8, !tbaa !56, !noalias !870
   call void @_ZN5clang4ento18ProgramStateRetainEPKNS0_12ProgramStateE(ptr noundef nonnull %i.t) #17, !noalias !870
   br label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit81.i
@@ -262,9 +262,9 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit.i: ; preds =
 bb.e:                                             ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17, !noalias !870
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5clang4ento12StoreManager17FindUniqueBindingE, i64 16), ptr %5, align 8, !tbaa !37, !noalias !870
-  store ptr %i.l, ptr %i.o, align 8, !tbaa !872, !noalias !870
-  store ptr null, ptr %i.p, align 8, !tbaa !873, !noalias !870
-  store i8 1, ptr %i.q, align 8, !tbaa !874, !noalias !870
+  store ptr %i.l, ptr %8, align 8, !tbaa !872, !noalias !870
+  store ptr null, ptr %9, align 8, !tbaa !873, !noalias !870
+  store i8 1, ptr %10, align 8, !tbaa !874, !noalias !870
   br i1 %.not.i.i.i, label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
@@ -272,7 +272,7 @@ bb.f:                                             ; preds = %bb.e
   br label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i
 
 _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i: ; preds = %bb.f, %bb.e
-  %i.x = load ptr, ptr %i.r, align 8, !tbaa !210, !noalias !870 ; 2 uses
+  %i.x = load ptr, ptr %11, align 8, !tbaa !210, !noalias !870 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !211, !noalias !870
   %i.aa = load ptr, ptr %i.x, align 8, !tbaa !37, !noalias !870
@@ -280,9 +280,9 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i: ; preds
   %i.ac = load ptr, ptr %i.ab, align 8, !noalias !870
   call void %i.ac(ptr noundef nonnull align 8 dereferenceable(40) %i.x, ptr noundef %i.z, ptr noundef nonnull align 8 dereferenceable(8) %5) #17, !noalias !870, !inline_history !868
   call void @_ZN5clang4ento19ProgramStateReleaseEPKNS0_12ProgramStateE(ptr noundef nonnull %i.t) #17, !noalias !870
-  %i.ad = load i8, ptr %i.q, align 8, !tbaa !874, !range !145, !noalias !870, !noundef !13
+  %i.ad = load i8, ptr %10, align 8, !tbaa !874, !range !145, !noalias !870, !noundef !13
   %i.ae = trunc nuw i8 %i.ad to i1
-  %i.af = load ptr, ptr %i.p, align 8, !noalias !870 ; 3 uses
+  %i.af = load ptr, ptr %9, align 8, !noalias !870 ; 3 uses
   %i.ag = icmp ne ptr %i.af, null
   %i.ah = select i1 %i.ae, i1 %i.ag, i1 false
   br i1 %i.ah, label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEEC2ERKS5_.exit.i.i, label %bb.i
@@ -314,35 +314,27 @@ bb.h:                                             ; preds = %_ZN4llvm18Intrusive
   %i.an = getelementptr inbounds nuw i8, ptr %i.ai, i64 56
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !878, !noalias !870
   %i.ap = icmp eq ptr %i.ao, %i.n
-  %spec.select.i = select i1 %i.ap, ptr %i.af, ptr %.051191.i.a
+  %spec.select.i = select i1 %i.ap, ptr %i.af, ptr %.057190.i
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit90.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i
-  %.253.i = phi ptr [ %.051191.i.a, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i ], [ %.051191.i.a, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit90.i ], [ %spec.select.i, %bb.h ] ; 2 uses
+  %.253.i = phi ptr [ %.057190.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit86.i ], [ %.057190.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit90.i ], [ %spec.select.i, %bb.h ] ; 2 uses
   %i.aq = icmp eq i64 %.in.i, %i.m
-  br i1 %i.aq, label %8, label %bb.j
+  br i1 %i.aq, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ar = call noundef zeroext i1 @_ZNK5clang10StackFrame10isParentOfEPKS0_(ptr noundef nonnull align 8 dereferenceable(64) %i.u, ptr noundef %i.n) #17, !noalias !870
-  br i1 %i.ar, label %8, label %bb.k
-
-8:                                                ; preds = %bb.j, %bb.i
+  %i.ar = call noundef zeroext i1 @_ZNK5clang10StackFrame10isParentOfEPKS0_(ptr noundef nonnull align 8 dereferenceable(64) %i.u, ptr noundef %i.n) #17, !noalias !870 ; 0 uses
   br label %bb.k
 
-bb.k:                                             ; preds = %8, %bb.j
-  %.158.i = phi ptr [ %.042194.i, %8 ], [ %.057190.i, %bb.j ] ; 2 uses
-  %.not69.i = icmp eq ptr %.048192.i.a, null
+bb.k:                                             ; preds = %bb.j, %bb.i
+  %.not69.i = icmp eq ptr %.051191.i.a, null
   br i1 %.not69.i, label %bb.l, label %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.thread.i
 
 bb.l:                                             ; preds = %bb.k
-  %9 = getelementptr inbounds nuw i8, ptr %.042194.i, i64 8
-  %.sroa.0110.0.copyload.i = load ptr, ptr %9, align 8, !tbaa !143, !noalias !870 ; 6 uses
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.042194.i, i64 16
-  %.sroa.4.0.copyload.i = load i64, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870 ; 2 uses
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.042194.i, i64 24
-  %.sroa.5.0.copyload.i = load i64, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870
-  %.sroa.6116.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.042194.i, i64 32
-  %.sroa.6116.0.copyload.i = load i64, ptr %.sroa.6116.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870
+  %.sroa.0110.0.copyload.i = load ptr, ptr %i.p, align 8, !tbaa !143, !noalias !870 ; 6 uses
+  %.sroa.4.0.copyload.i = load i64, ptr %i.q, align 8, !tbaa !48, !noalias !870 ; 2 uses
+  %.sroa.5.0.copyload.i = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870
+  %.sroa.6116.0.copyload.i = load i64, ptr %i.r, align 8, !tbaa !48, !noalias !870
   %i.as = trunc i64 %.sroa.6116.0.copyload.i to i32
   %i.at = trunc i64 %.sroa.5.0.copyload.i to i32
   %i.au = shl i32 %i.as, 3
@@ -391,7 +383,7 @@ bb.n:                                             ; preds = %_ZNK5clang15ObjCMes
   %.fca.0.extract.i = extractvalue { ptr, i8 } %i.br, 0
   %.fca.1.extract.i = extractvalue { ptr, i8 } %i.br, 1
   store ptr %.fca.0.extract.i, ptr %6, align 8, !noalias !870
-  store i8 %.fca.1.extract.i, ptr %.sroa.2.0..sroa_idx.i, align 8, !noalias !870
+  store i8 %.fca.1.extract.i, ptr %i.o, align 8, !noalias !870
   %i.bs = load i32, ptr %i.bg, align 8, !noalias !870
   %i.bt = and i32 %i.bs, 16777216
   %.not.i.i = icmp eq i32 %i.bt, 0
@@ -430,16 +422,15 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %_ZNK5
   br label %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.thread.i
 
 _ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.thread.i: ; preds = %bb.s, %_ZNK5clang15ObjCMessageExpr19getInstanceReceiverEv.exit.i, %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.i, %bb.m, %bb.l, %bb.k
-  %.5.i = phi ptr [ %.048192.i.a, %bb.k ], [ null, %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.i ], [ null, %bb.l ], [ %.149.i, %bb.s ], [ null, %_ZNK5clang15ObjCMessageExpr19getInstanceReceiverEv.exit.i ], [ null, %bb.m ] ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %.042194.i, i64 64 ; 2 uses
-  %i.cf = load i64, ptr %10, align 8, !tbaa !50, !noalias !870 ; 2 uses
+  %.5.i = phi ptr [ %.051191.i.a, %bb.k ], [ null, %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.i ], [ null, %bb.l ], [ %.149.i, %bb.s ], [ null, %_ZNK5clang15ObjCMessageExpr19getInstanceReceiverEv.exit.i ], [ null, %bb.m ] ; 2 uses
+  %i.cf = load i64, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !50, !noalias !870 ; 2 uses
   %i.cg = icmp eq i64 %i.cf, 0
   %i.ch = trunc i64 %i.cf to i1
   %spec.select.i.i.i.i.i = or i1 %i.cg, %i.ch
   br i1 %spec.select.i.i.i.i.i, label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i, label %bb.t
 
 bb.t:                                             ; preds = %_ZN4llvm16dyn_cast_or_nullIN5clang15ObjCMessageExprEKNS1_4StmtEEEDaPT0_.exit.thread.i
-  %i.ci = call noundef ptr @_ZNK5clang4ento12ExplodedNode9NodeGroup5beginEv(ptr noundef nonnull align 8 dereferenceable(8) %10) #17, !noalias !870
+  %i.ci = call noundef ptr @_ZNK5clang4ento12ExplodedNode9NodeGroup5beginEv(ptr noundef nonnull align 8 dereferenceable(8) %.sroa.2.0..sroa_idx.i) #17, !noalias !870
   %i.cj = load ptr, ptr %i.ci, align 8, !tbaa !52, !noalias !870
   br label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i
 
@@ -459,41 +450,35 @@ _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i: ; preds
   br i1 %.not.i, label %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i, label %bb.b
 
 _ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i: ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i, %bb.u
-  %.057188.i = phi ptr [ %.057190.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.057190.i, %bb.u ], [ %.158.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 4 uses
-  %.051186.i = phi ptr [ %.051191.i.a, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.051191.i.a, %bb.u ], [ %.253.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 2 uses
-  %.048184.i = phi ptr [ %.048192.i.a, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.048192.i.a, %bb.u ], [ %.5.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 2 uses
-  %.044182.i = phi ptr [ %.044193.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.044193.i, %bb.u ], [ %.042194.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 4 uses
+  %.051186.i = phi ptr [ %.057190.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.057190.i, %bb.u ], [ %.253.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ]
+  %.048184.i = phi ptr [ %.051191.i.a, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread168.i ], [ %.051191.i.a, %bb.u ], [ %.5.i, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.i ] ; 2 uses
   %.not72.i = icmp eq ptr %.048184.i, null
-  br i1 %.not72.i, label %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i, label %bb.v
+  %.sroa.3.0.copyload.i105.i.pre18 = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870 ; 4 uses
+  br i1 %.not72.i, label %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit, label %bb.v
 
 bb.v:                                             ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i
-  %.sroa.4108.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.044182.i, i64 16
-  %.sroa.4108.0.copyload.i = load i64, ptr %.sroa.4108.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870
-  %.sroa.6109.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.044182.i, i64 24
-  %.sroa.6109.0.copyload.i = load i64, ptr %.sroa.6109.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870
-  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.044182.i, i64 32
-  %.sroa.7.0.copyload.i = load i64, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !48, !noalias !870
+  %.sroa.6109.0.copyload.i = load i64, ptr %i.q, align 8, !tbaa !48, !noalias !870
+  %.sroa.7.0.copyload.i = load i64, ptr %i.r, align 8, !tbaa !48, !noalias !870
   %i.cl = trunc i64 %.sroa.7.0.copyload.i to i32
-  %i.cm = trunc i64 %.sroa.6109.0.copyload.i to i32
+  %i.cm = trunc i64 %.sroa.3.0.copyload.i105.i.pre18 to i32
   %i.cn = shl i32 %i.cl, 3
   %i.co = and i32 %i.cn, 48
   %i.cp = shl i32 %i.cm, 1
   %i.cq = and i32 %i.cp, 12
-  %i.cr = trunc i64 %.sroa.4108.0.copyload.i to i32
+  %i.cr = trunc i64 %.sroa.6109.0.copyload.i to i32
   %i.cs = and i32 %i.cr, 3
   %i.ct = add nsw i32 %i.cs, -3
   %i.cu = add nsw i32 %i.ct, %i.cq
   %i.cv = add nsw i32 %i.cu, %i.co
   %i.cw = icmp ult i32 %i.cv, 11
-  br i1 %i.cw, label %bb.w, label %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i
+  br i1 %i.cw, label %bb.w, label %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit
 
 bb.w:                                             ; preds = %bb.v
-  %11 = getelementptr inbounds nuw i8, ptr %.044182.i, i64 8
-  %.sroa.0107.0.copyload.i = load ptr, ptr %11, align 8, !tbaa !143, !noalias !870 ; 4 uses
+  %.sroa.0107.0.copyload.i = load ptr, ptr %i.p, align 8, !tbaa !143, !noalias !870 ; 4 uses
   %i.cx = load i16, ptr %.sroa.0107.0.copyload.i, align 8, !noalias !870
   %i.cy = and i16 %i.cx, 511
   %.not180.i = icmp eq i16 %i.cy, 36
-  br i1 %.not180.i, label %bb.x, label %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i
+  br i1 %.not180.i, label %bb.x, label %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit
 
 bb.x:                                             ; preds = %bb.w
   %i.cz = getelementptr inbounds nuw i8, ptr %.sroa.0107.0.copyload.i, i64 24
@@ -518,28 +503,20 @@ _ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i: ; preds = %bb.z, %bb.y
   %.0.i102.i = phi i32 [ %i.df, %bb.y ], [ %i.dh, %bb.z ]
   %i.di = icmp eq i32 %.0.i102.i, 1
   %spec.select76.i = select i1 %i.di, ptr %.048184.i, ptr null
-  br label %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i
-
-_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i: ; preds = %_ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i, %bb.w, %bb.v, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i
-  %.2.i = phi ptr [ null, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i ], [ %spec.select76.i, %_ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i ], [ null, %bb.w ], [ null, %bb.v ]
-  %.not74.i = icmp eq ptr %.057188.i, null
-  br i1 %.not74.i, label %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit, label %12
-
-12:                                               ; preds = %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i
-  %.sroa.3.0..sroa_idx.i104.i = getelementptr inbounds nuw i8, ptr %.057188.i, i64 24
-  %.sroa.3.0.copyload.i105.i = load i64, ptr %.sroa.3.0..sroa_idx.i104.i, align 8, !tbaa !48, !noalias !870
-  %13 = and i64 %.sroa.3.0.copyload.i105.i, -8
-  %.not75.i = icmp eq i64 %13, %i.m
-  %spec.select77.i = select i1 %.not75.i, ptr %.051186.i, ptr null
+  %.sroa.3.0.copyload.i105.i.pre = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48, !noalias !870
   br label %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit
 
-_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit: ; preds = %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i, %12
-  %.556.i = phi ptr [ %.051186.i, %_ZNK5clang12ProgramPoint5getAsINS_9StmtPointEEESt8optionalIT_Ev.exit.i ], [ %spec.select77.i, %12 ]
+_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit: ; preds = %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i, %bb.v, %bb.w, %_ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i
+  %.sroa.3.0.copyload.i105.i = phi i64 [ %.sroa.3.0.copyload.i105.i.pre18, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i ], [ %.sroa.3.0.copyload.i105.i.pre, %_ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i ], [ %.sroa.3.0.copyload.i105.i.pre18, %bb.w ], [ %.sroa.3.0.copyload.i105.i.pre18, %bb.v ]
+  %.2.i = phi ptr [ null, %_ZN4llvm18IntrusiveRefCntPtrIKN5clang4ento12ProgramStateEED2Ev.exit95.thread.i ], [ %spec.select76.i, %_ZNK5clang15ObjCMessageExpr15getMethodFamilyEv.exit103.i ], [ null, %bb.w ], [ null, %bb.v ]
+  %12 = and i64 %.sroa.3.0.copyload.i105.i, -8
+  %.not75.i = icmp eq i64 %12, %i.m
+  %spec.select77.i = select i1 %.not75.i, ptr %.051186.i, ptr null
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   %i.dj = getelementptr inbounds nuw i8, ptr %0, i64 1016 ; 2 uses
-  store ptr %.556.i, ptr %i.dj, align 8, !tbaa !319
+  store ptr %spec.select77.i, ptr %i.dj, align 8, !tbaa !319
   call void @_ZN5clang4ento22PathSensitiveBugReport15markInterestingEPKNS_10StackFrameE(ptr noundef nonnull align 8 dereferenceable(1000) %0, ptr noundef %.2.i) #17
-  %i.dk = call noundef ptr @_ZNK5clang4ento12ExplodedNode21getStmtForDiagnosticsEv(ptr noundef nonnull align 8 dereferenceable(88) %.057188.i) #17 ; 3 uses
+  %i.dk = call noundef ptr @_ZNK5clang4ento12ExplodedNode21getStmtForDiagnosticsEv(ptr noundef nonnull align 8 dereferenceable(88) %i.j) #17 ; 3 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 1032
   store ptr %i.dk, ptr %i.dl, align 8, !tbaa !879
   %.not = icmp eq ptr %i.dk, null
@@ -551,15 +528,14 @@ bb.aa:                                            ; preds = %_ZL17GetAllocationS
 
 bb.ab:                                            ; preds = %_ZL17GetAllocationSiteRN5clang4ento19ProgramStateManagerEPKNS0_12ExplodedNodeEPKNS0_7SymExprE.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.057188.i, i64 24 ; 2 uses
-  %.sroa.3.0.copyload.i = load i64, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !48
+  %.sroa.3.0.copyload.i = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48
   %i.dm = and i64 %.sroa.3.0.copyload.i, -8
   call void @_ZN5clang4ento22PathDiagnosticLocation11createBeginEPKNS_4StmtERKNS_13SourceManagerEN4llvm12PointerUnionIJPKNS_10StackFrameEPNS_19AnalysisDeclContextEEEE(ptr dead_on_unwind nonnull writable sret(%"class.clang::ento::PathDiagnosticLocation") align 8 %7, ptr noundef nonnull %i.dk, ptr noundef nonnull align 8 dereferenceable(776) %i.g, i64 %i.dm) #17
   %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 1040
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %i.dn, ptr noundef nonnull align 8 dereferenceable(60) %7, i64 60, i1 false)
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 880
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %i.do, ptr noundef nonnull align 8 dereferenceable(60) %7, i64 60, i1 false)
-  %.sroa.3.0.copyload.i8 = load i64, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !48
+  %.sroa.3.0.copyload.i8 = load i64, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !48
   %i.dp = and i64 %.sroa.3.0.copyload.i8, -8
   %i.dq = inttoptr i64 %i.dp to ptr
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dq, i64 8

@@ -204,10 +204,10 @@ bb.cq:                                            ; preds = %.peel.next.i
   br i1 %.not.i124, label %._crit_edge.i, label %.peel.next.i, !llvm.loop !2
 
 ._crit_edge.i:                                    ; preds = %bb.cq, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i, %bb.cp
-  %55 = phi ptr [ %i.of, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i ], [ %i.ok, %bb.cp ], [ %i.ot, %bb.cq ] ; 3 uses
   %i.ow = phi i64 [ %.pre36.i, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i ], [ %i.om, %bb.cp ], [ %i.ov, %bb.cq ]
   %i.ox = phi i64 [ %.pre.i129, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i ], [ 0, %bb.cp ], [ 0, %bb.cq ] ; 2 uses
   %.0.lcssa.i125 = phi i64 [ %.0.i, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i ], [ %i.ol, %bb.cp ], [ %i.ou, %bb.cq ]
+  %.lcssa.i = phi ptr [ %i.of, %_ZSt4prevIPKN5boost4asio14mutable_bufferEET_S5_NSt15iterator_traitsIS5_E15difference_typeE.exit.i ], [ %i.ok, %bb.cp ], [ %i.ot, %bb.cq ] ; 3 uses
   %i.oy = load i64, ptr %i.ai, align 8, !tbaa !179
   %i.oz = sub i64 %i.oy, %i.ox
   %.sroa.speculated.i = call i64 @llvm.umin.i64(i64 %i.oz, i64 %.0.lcssa.i125) ; 2 uses
@@ -215,19 +215,19 @@ bb.cq:                                            ; preds = %.peel.next.i
   store i64 %i.pa, ptr %i.ah, align 8, !tbaa !178
   %i.pb = add i64 %.sroa.speculated.i, %i.ow
   store i64 %i.pb, ptr %i.ag, align 8, !tbaa !177
-  %.sroa.2.0..sroa_idx.i126 = getelementptr inbounds nuw i8, ptr %55, i64 8
+  %.sroa.2.0..sroa_idx.i126 = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
   %.sroa.2.0.copyload.i127 = load i64, ptr %.sroa.2.0..sroa_idx.i126, align 8, !tbaa !52
   %i.pc = icmp eq i64 %i.pa, %.sroa.2.0.copyload.i127
   br i1 %i.pc, label %bb.cr, label %_ZN5boost5beast15buffers_adaptorISt5arrayINS_4asio14mutable_bufferELm2EEE6commitEm.exit
 
 bb.cr:                                            ; preds = %._crit_edge.i
-  %i.pd = getelementptr inbounds nuw i8, ptr %55, i64 16 ; 2 uses
+  %i.pd = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 16 ; 2 uses
   store ptr %i.pd, ptr %i.k, align 8, !tbaa !176
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ah, i8 0, i64 16, i1 false), !tbaa !52
   br label %_ZN5boost5beast15buffers_adaptorISt5arrayINS_4asio14mutable_bufferELm2EEE6commitEm.exit
 
 _ZN5boost5beast15buffers_adaptorISt5arrayINS_4asio14mutable_bufferELm2EEE6commitEm.exit: ; preds = %_ZN5boost5beast4http10icy_streamINS0_4test12basic_streamINS_4asio15any_io_executorEEEE9read_someINS0_15buffers_adaptorISt5arrayINS5_14mutable_bufferELm2EEE8subrangeILb1EEEEEmRKT_RNS_6system10error_codeE.exit, %.thread.i128, %._crit_edge.i, %bb.cr
-  %i.pe = phi ptr [ %i.of, %_ZN5boost5beast4http10icy_streamINS0_4test12basic_streamINS_4asio15any_io_executorEEEE9read_someINS0_15buffers_adaptorISt5arrayINS5_14mutable_bufferELm2EEE8subrangeILb1EEEEEmRKT_RNS_6system10error_codeE.exit ], [ %i.op, %.thread.i128 ], [ %55, %._crit_edge.i ], [ %i.pd, %bb.cr ]
+  %i.pe = phi ptr [ %i.of, %_ZN5boost5beast4http10icy_streamINS0_4test12basic_streamINS_4asio15any_io_executorEEEE9read_someINS0_15buffers_adaptorISt5arrayINS5_14mutable_bufferELm2EEE8subrangeILb1EEEEEmRKT_RNS_6system10error_codeE.exit ], [ %i.op, %.thread.i128 ], [ %.lcssa.i, %._crit_edge.i ], [ %i.pd, %bb.cr ]
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #31
   %i.pf = load i64, ptr %i.an, align 8, !tbaa !67 ; 2 uses
   %i.pg = and i64 %i.pf, 1

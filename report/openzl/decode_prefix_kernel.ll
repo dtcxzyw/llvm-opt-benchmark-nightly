@@ -127,8 +127,6 @@ bb.a:
   %.063113 = phi ptr [ %i.ao, %bb.d ], [ %2, %.preheader96 ] ; 3 uses
   %.067112 = phi i64 [ %i.aq, %bb.d ], [ 0, %.preheader96 ] ; 4 uses
   %.068111 = phi i32 [ %i.ap, %bb.d ], [ 0, %.preheader96 ] ; 2 uses
-  %.071110 = phi ptr [ %8, %bb.d ], [ %0, %.preheader96 ] ; 5 uses
-  %.074109 = phi ptr [ %.071110, %bb.d ], [ %0, %.preheader96 ]
   %i.l = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %.067112
   %i.m = load i32, ptr %i.l, align 4, !tbaa !11   ; 4 uses
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %.067112
@@ -147,9 +145,8 @@ bb.a:
   br label %.thread89
 
 bb.b:                                             ; preds = %.lr.ph114
-  %i.v = zext i32 %i.o to i64                     ; 2 uses
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %.071110, ptr align 1 %.074109, i64 %i.v, i1 false)
-  %i.w = getelementptr inbounds nuw i8, ptr %.071110, i64 %i.v ; 3 uses
+  %i.v = zext i32 %i.o to i64
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 %i.v ; 3 uses
   %i.x = zext i32 %i.m to i64                     ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.w, i64 %i.x
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.w, ptr noundef nonnull align 1 dereferenceable(16) %.063113, i64 16, i1 false)
@@ -192,28 +189,26 @@ bb.c:                                             ; preds = %ZS_wildcopy.exit
 
 bb.d:                                             ; preds = %ZS_wildcopy.exit
   %i.ao = getelementptr inbounds nuw i8, ptr %.063113, i64 %i.x ; 2 uses
-  %i.ap = add i32 %i.o, %i.m                      ; 3 uses
-  %7 = zext i32 %i.ap to i64
-  %8 = getelementptr inbounds nuw i8, ptr %.071110, i64 %7 ; 2 uses
+  %i.ap = add i32 %i.o, %i.m                      ; 2 uses
   %i.aq = add nuw i64 %.067112, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.aq, %i.h
   br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph114, !llvm.loop !27
 
 ._crit_edge.loopexit:                             ; preds = %bb.d
-  %i.ar = zext i32 %i.ap to i64
+  %i.ar = zext i32 %i.ap to i64                   ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 %i.ar
   br label %._crit_edge
 
-._crit_edge:                                      ; preds = %bb.a, %.preheader96, %._crit_edge.loopexit
+._crit_edge:                                      ; preds = %bb.a, %._crit_edge.loopexit, %.preheader96
   %.0.lcssa134 = phi i64 [ %i.h, %._crit_edge.loopexit ], [ 0, %.preheader96 ], [ 0, %bb.a ] ; 4 uses
-  %.074.lcssa = phi ptr [ %.071110, %._crit_edge.loopexit ], [ %0, %.preheader96 ], [ %0, %bb.a ]
-  %.071.lcssa = phi ptr [ %8, %._crit_edge.loopexit ], [ %0, %.preheader96 ], [ %0, %bb.a ]
+  %.071.lcssa = phi ptr [ %7, %._crit_edge.loopexit ], [ %0, %.preheader96 ], [ %0, %bb.a ]
   %.068.lcssa = phi i64 [ %i.ar, %._crit_edge.loopexit ], [ 0, %.preheader96 ], [ 0, %bb.a ]
   %.063.lcssa = phi ptr [ %i.ao, %._crit_edge.loopexit ], [ %2, %.preheader96 ], [ %2, %bb.a ]
   %i.as = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %.0.lcssa134
   %i.at = sub i64 %3, %.0.lcssa134
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %4, i64 %.0.lcssa134
   %i.av = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %.0.lcssa134
-  %i.aw = tail call fastcc { i32, i64 } @ZS_decodePrefix_fallback(ptr noundef %.074.lcssa, ptr noundef %.071.lcssa, ptr noundef %i.as, ptr noundef %.063.lcssa, i64 noundef %i.at, ptr noundef %i.au, ptr noundef %i.av, i64 noundef %.068.lcssa)
+  %i.aw = tail call fastcc { i32, i64 } @ZS_decodePrefix_fallback(ptr noundef %0, ptr noundef %.071.lcssa, ptr noundef %i.as, ptr noundef %.063.lcssa, i64 noundef %i.at, ptr noundef %i.au, ptr noundef %i.av, i64 noundef %.068.lcssa)
   br label %.thread89
 
 .thread89:                                        ; preds = %bb.c, %.thread, %._crit_edge

@@ -204,8 +204,8 @@ _ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getI
 
 _ZN8rawspeed11BitStreamerINS_14BitStreamerMSBENS_39BitStreamerForwardSequentialReplenisherIS1_EEE4fillEi.exit.i.i.i113.i.i.i: ; preds = %_ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getInputEv.exit.i.i.i.i122.i.i.i, %bb.ck
   %.promoted16.i.i163.i.i.i.i.i = phi i32 [ %.promoted16.i.i164.i.i.i.i.i, %bb.ck ], [ %i.azm, %_ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getInputEv.exit.i.i.i.i122.i.i.i ]
-  %.promoted.i.i162.i.i.i.i.i = phi i32 [ %i.ayp, %bb.ck ], [ %i.azx, %_ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getInputEv.exit.i.i.i.i122.i.i.i ] ; 2 uses
   %12 = phi i64 [ %i.ayr, %bb.ck ], [ %i.bab, %_ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getInputEv.exit.i.i.i.i122.i.i.i ] ; 2 uses
+  %13 = phi i32 [ %i.ayp, %bb.ck ], [ %i.azx, %_ZN8rawspeed39BitStreamerForwardSequentialReplenisherINS_14BitStreamerMSBEE8getInputEv.exit.i.i.i.i122.i.i.i ] ; 2 uses
   %.not.i.i.i10.i114.i.i.i = icmp eq i32 %.033.i.i.i.i111.i.i.i, 0
   br i1 %.not.i.i.i10.i114.i.i.i, label %bb.cq, label %bb.cp
 
@@ -216,7 +216,7 @@ bb.cp:                                            ; preds = %_ZN8rawspeed11BitSt
   %i.bae = zext nneg i32 %i.bad to i64
   %i.baf = lshr i64 %12, %i.bae
   %i.bag = trunc nuw i64 %i.baf to i32
-  %i.bah = sub nuw nsw i32 %.promoted.i.i162.i.i.i.i.i, %.033.i.i.i.i111.i.i.i ; 2 uses
+  %i.bah = sub nuw nsw i32 %13, %.033.i.i.i.i111.i.i.i ; 2 uses
   store i32 %i.bah, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !tbaa !267
   %i.bai = zext nneg i32 %.033.i.i.i.i111.i.i.i to i64
   %i.baj = shl i64 %12, %i.bai
@@ -224,7 +224,7 @@ bb.cp:                                            ; preds = %_ZN8rawspeed11BitSt
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp, %_ZN8rawspeed11BitStreamerINS_14BitStreamerMSBENS_39BitStreamerForwardSequentialReplenisherIS1_EEE4fillEi.exit.i.i.i113.i.i.i
-  %.promoted.i.i161.i.i.i.i.i = phi i32 [ %i.bah, %bb.cp ], [ %.promoted.i.i162.i.i.i.i.i, %_ZN8rawspeed11BitStreamerINS_14BitStreamerMSBENS_39BitStreamerForwardSequentialReplenisherIS1_EEE4fillEi.exit.i.i.i113.i.i.i ]
+  %.promoted.i.i161.i.i.i.i.i = phi i32 [ %i.bah, %bb.cp ], [ %13, %_ZN8rawspeed11BitStreamerINS_14BitStreamerMSBENS_39BitStreamerForwardSequentialReplenisherIS1_EEE4fillEi.exit.i.i.i113.i.i.i ]
   %.0.i3.i.i.i.i.i.i = phi i32 [ %i.bag, %bb.cp ], [ 0, %_ZN8rawspeed11BitStreamerINS_14BitStreamerMSBENS_39BitStreamerForwardSequentialReplenisherIS1_EEE4fillEi.exit.i.i.i113.i.i.i ]
   %i.bak = add nsw i32 %.0.i3.i.i.i.i.i.i, %.032.i.i.i.i112.i.i.i ; 4 uses
   %i.bal = icmp slt i32 %i.bak, 0

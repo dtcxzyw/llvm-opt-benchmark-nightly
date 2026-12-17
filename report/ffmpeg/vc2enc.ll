@@ -205,7 +205,7 @@ bb.a:
   %i.i = icmp sgt i32 %i.h, %i.c                  ; 2 uses
   %i.j = icmp slt i32 %i.h, %i.e
   %i.k = select i1 %i.i, i1 true, i1 %i.j
-  br i1 %i.k, label %.lr.ph, label %.loopexit
+  br i1 %i.k, label %.lr.ph, label %.lr.ph91
 
 .lr.ph:                                           ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 2952 ; 2 uses
@@ -216,52 +216,46 @@ bb.a:
   %i.q = icmp slt i32 %i.o, 0
   %..i5387 = tail call i32 @llvm.smin.i32(i32 %i.o, i32 %i.p)
   %.0.i5488.a = select i1 %i.q, i32 0, i32 %..i5387 ; 3 uses
-  %i.r = tail call fastcc i32 @count_hq_slice(ptr noundef nonnull %1, i32 noundef %.0.i5488.a) ; 2 uses
+  %i.r = tail call fastcc i32 @count_hq_slice(ptr noundef nonnull %1, i32 noundef %.0.i5488.a)
   %i.s = icmp eq i32 %.0.i5488.a, -1
-  br i1 %i.s, label %.thread, label %.lr.ph91
+  br i1 %i.s, label %.loopexit, label %.thread
 
-bb.b:                                             ; preds = %.lr.ph91
+bb.b:                                             ; preds = %.thread
   %i.t = load i32, ptr %i.l, align 8, !tbaa !89
-  %i.u = select i1 %4, i32 1, i32 -1
-  %i.v = add nsw i32 %i.u, %.0.i5490              ; 2 uses
+  %i.u = select i1 %2, i32 1, i32 -1
+  %i.v = add nsw i32 %i.u, %.lcssa                ; 2 uses
   %i.w = add nsw i32 %i.t, -1
   %i.x = icmp slt i32 %i.v, 0
   %..i53 = tail call i32 @llvm.smin.i32(i32 %i.v, i32 %i.w)
   %.0.i54 = select i1 %i.x, i32 0, i32 %..i53     ; 3 uses
-  %i.y = tail call fastcc i32 @count_hq_slice(ptr noundef nonnull %1, i32 noundef %.0.i54) ; 2 uses
-  %i.z = icmp eq i32 %.sroa.0.06789, %.0.i54
-  br i1 %i.z, label %.thread, label %.lr.ph91
+  %i.y = tail call fastcc i32 @count_hq_slice(ptr noundef nonnull %1, i32 noundef %.0.i54)
+  %i.z = icmp eq i32 %.0.i54, -1
+  br i1 %i.z, label %.loopexit, label %.thread
 
-.thread:                                          ; preds = %bb.b, %.lr.ph
-  %.04270.lcssa = phi i32 [ undef, %.lr.ph ], [ %i.aa, %bb.b ]
-  %.sroa.0.067.lcssa = phi i32 [ -1, %.lr.ph ], [ %.0.i5490, %bb.b ] ; 2 uses
-  %.sroa.8.066.lcssa = phi i32 [ -1, %.lr.ph ], [ %.sroa.0.06789, %bb.b ] ; 2 uses
-  %.lcssa = phi i32 [ %i.r, %.lr.ph ], [ %i.y, %bb.b ]
-  %2 = tail call i32 @llvm.smax.i32(i32 %.sroa.0.067.lcssa, i32 %.sroa.8.066.lcssa)
-  %.not = icmp slt i32 %.sroa.0.067.lcssa, %.sroa.8.066.lcssa
-  %3 = select i1 %.not, i32 %.lcssa, i32 %.04270.lcssa
+.thread:                                          ; preds = %.lr.ph, %bb.b
+  %.sroa.8.066.lcssa = phi i32 [ %i.y, %bb.b ], [ %i.r, %.lr.ph ] ; 4 uses
+  %.lcssa = phi i32 [ %.0.i54, %bb.b ], [ %.0.i5488.a, %.lr.ph ] ; 2 uses
+  %2 = icmp sgt i32 %.sroa.8.066.lcssa, %i.c      ; 2 uses
+  %.not = icmp slt i32 %.sroa.8.066.lcssa, %i.e
+  %3 = select i1 %2, i1 true, i1 %.not
+  br i1 %3, label %bb.b, label %.lr.ph91
+
+.lr.ph91:                                         ; preds = %.thread, %bb.a
+  %i.aa = phi i32 [ %i.g, %bb.a ], [ %.lcssa, %.thread ] ; 2 uses
+  %.0.i5490 = phi i32 [ %i.h, %bb.a ], [ %.sroa.8.066.lcssa, %.thread ]
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 2952
+  %5 = load i32, ptr %4, align 8, !tbaa !89
+  %6 = add nsw i32 %5, -1
+  %i.ab = icmp slt i32 %i.aa, 0
+  %..i = tail call i32 @llvm.smin.i32(i32 %i.aa, i32 %6)
+  %spec.select = select i1 %i.ab, i32 0, i32 %..i
   br label %.loopexit
 
-.lr.ph91:                                         ; preds = %.lr.ph, %bb.b
-  %i.aa = phi i32 [ %i.y, %bb.b ], [ %i.r, %.lr.ph ] ; 4 uses
-  %.0.i5490 = phi i32 [ %.0.i54, %bb.b ], [ %.0.i5488.a, %.lr.ph ] ; 4 uses
-  %.sroa.0.06789 = phi i32 [ %.0.i5490, %bb.b ], [ -1, %.lr.ph ] ; 2 uses
-  %4 = icmp sgt i32 %i.aa, %i.c                   ; 2 uses
-  %i.ab = icmp slt i32 %i.aa, %i.e
-  %5 = select i1 %4, i1 true, i1 %i.ab
-  br i1 %5, label %bb.b, label %.loopexit
-
-.loopexit:                                        ; preds = %.lr.ph91, %bb.a, %.thread
-  %.248 = phi i32 [ %2, %.thread ], [ %i.g, %bb.a ], [ %.0.i5490, %.lr.ph91 ] ; 2 uses
-  %.2 = phi i32 [ %3, %.thread ], [ %i.h, %bb.a ], [ %i.aa, %.lr.ph91 ]
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 2952
-  %7 = load i32, ptr %6, align 8, !tbaa !89
-  %8 = add nsw i32 %7, -1
-  %9 = icmp slt i32 %.248, 0
-  %..i = tail call i32 @llvm.smin.i32(i32 %.248, i32 %8)
-  %.0.i = select i1 %9, i32 0, i32 %..i
-  store i32 %.0.i, ptr %i.f, align 8, !tbaa !91
-  %i.ac = ashr i32 %.2, 3
+.loopexit:                                        ; preds = %bb.b, %.lr.ph, %.lr.ph91
+  %.248 = phi i32 [ %.0.i5490, %.lr.ph91 ], [ undef, %.lr.ph ], [ %.sroa.8.066.lcssa, %bb.b ]
+  %.2 = phi i32 [ %spec.select, %.lr.ph91 ], [ 0, %.lr.ph ], [ 0, %bb.b ]
+  store i32 %.2, ptr %i.f, align 8, !tbaa !91
+  %i.ac = ashr i32 %.248, 3
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 2928
   %i.ae = load i32, ptr %i.ad, align 8, !tbaa !68 ; 2 uses
   %i.af = add nsw i32 %i.ac, -1

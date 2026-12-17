@@ -205,7 +205,7 @@ bb.a:
   ret i32 0
 
 bb.b:                                             ; preds = %.lr.ph114, %._crit_edge
-  %i.ca = phi i32 [ %.pre, %.lr.ph114 ], [ %i.pg, %._crit_edge ] ; 3 uses
+  %i.ca = phi i32 [ %.pre, %.lr.ph114 ], [ %.077.lcssa, %._crit_edge ] ; 3 uses
   %i.cb = phi i32 [ %i.t, %.lr.ph114 ], [ %i.px, %._crit_edge ]
   %.078112 = phi i32 [ 0, %.lr.ph114 ], [ %i.pw, %._crit_edge ] ; 6 uses
   %i.cc = mul nsw i32 %i.cb, %2
@@ -608,8 +608,8 @@ bb.ah:                                            ; preds = %dnxhd_unquantize_c.
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %dnxhd_get_blocks.exit
-  %i.pg = phi i32 [ %i.hf, %dnxhd_get_blocks.exit ], [ %i.oz, %._crit_edge.loopexit ] ; 2 uses
-  %.077.lcssa = phi i32 [ 0, %dnxhd_get_blocks.exit ], [ %.1, %._crit_edge.loopexit ]
+  %i.pg = phi i32 [ 0, %dnxhd_get_blocks.exit ], [ %.1, %._crit_edge.loopexit ]
+  %.077.lcssa = phi i32 [ %i.hf, %dnxhd_get_blocks.exit ], [ %i.oz, %._crit_edge.loopexit ] ; 2 uses
   %i.ph = phi i32 [ 12, %dnxhd_get_blocks.exit ], [ %i.pf, %._crit_edge.loopexit ]
   %i.pi = load ptr, ptr %i.bj, align 16, !tbaa !97
   %i.pj = load i32, ptr %i.bk, align 4, !tbaa !77
@@ -617,8 +617,8 @@ bb.ah:                                            ; preds = %dnxhd_unquantize_c.
   %i.pl = add i32 %i.cd, %i.pk
   %i.pm = zext i32 %i.pl to i64
   %i.pn = getelementptr inbounds nuw [8 x i8], ptr %i.pi, i64 %i.pm ; 2 uses
-  store i32 %.077.lcssa, ptr %i.pn, align 4, !tbaa !101
-  %i.po = shl i32 %i.pg, 3
+  store i32 %i.pg, ptr %i.pn, align 4, !tbaa !101
+  %i.po = shl i32 %.077.lcssa, 3
   %i.pp = add i32 %i.po, 8
   %i.pq = load ptr, ptr %i.be, align 8, !tbaa !118
   %i.pr = load i8, ptr %i.pq, align 1, !tbaa !94

@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.i, %.lr.ph112.i
   %.sroa.0.0111.i = phi i32 [ 0, %.lr.ph112.i ], [ %.sroa.0.1.i, %bb.i ] ; 3 uses
   %.sroa.3.0110.i = phi i32 [ undef, %.lr.ph112.i ], [ %.sroa.3.1.i, %bb.i ] ; 2 uses
   %.sroa.024.0109.i = phi i32 [ 0, %.lr.ph112.i ], [ %.sroa.024.1.i, %bb.i ] ; 2 uses
-  %.promoted93102108.i = phi ptr [ %.promoted100.i, %.lr.ph112.i ], [ %.promoted93103.i, %bb.i ] ; 4 uses
+  %.promoted93102108.i = phi ptr [ %.promoted100.i, %.lr.ph112.i ], [ %.lcssa.i, %bb.i ] ; 4 uses
   %i.bx = phi ptr [ %i.e, %.lr.ph112.i ], [ %i.bu, %bb.i ] ; 12 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1152)
   %i.by = extractvalue { i64, ptr } %i.bt, 1      ; 4 uses
@@ -370,8 +370,8 @@ _RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit54.i: ; preds = %_
   br i1 %.not.i43.i, label %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread.i, label %.lr.ph96.i
 
 _RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread.i: ; preds = %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit54.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread155.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread121, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit42.i
-  %.promoted93103.i = phi ptr [ %.promoted93101.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit42.i ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread121 ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i ], [ %i.em, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit54.i ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread155.i ] ; 5 uses
   %.sroa.018.0.lcssa.i = phi i32 [ 0, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit42.i ], [ %.sroa.018.095.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread121 ], [ %.sroa.018.095.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread ], [ %.sroa.018.095.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i ], [ %i.el, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit54.i ], [ %.sroa.018.095.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread155.i ] ; 4 uses
+  %.lcssa.i = phi ptr [ %.promoted93101.i, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit42.i ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread121 ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i.thread ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.i ], [ %i.em, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor4bump.exit54.i ], [ %i.cu, %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor5first.exit48.thread155.i ] ; 5 uses
   %i.en = icmp eq i32 %.sroa.018.0.lcssa.i, %.sroa.02.092.i
   br i1 %i.en, label %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor22raw_string_unvalidated.exit, label %bb.g
 
@@ -380,12 +380,12 @@ bb.g:                                             ; preds = %_RNvMs_CsezrqMfYJdg
   br i1 %i.eo, label %bb.h, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.g
-  %.pre.i = ptrtoint ptr %.promoted93103.i to i64
+  %.pre.i = ptrtoint ptr %.lcssa.i to i64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.g
   %i.ep = ptrtoint ptr %i.bx to i64
-  %i.eq = ptrtoint ptr %.promoted93103.i to i64   ; 2 uses
+  %i.eq = ptrtoint ptr %.lcssa.i to i64           ; 2 uses
   %.neg25.i = sub i64 %i.b, %i.ep
   %i.er = add i64 %.neg25.i, %i.eq
   %i.es = trunc i64 %i.er to i32
@@ -400,9 +400,9 @@ bb.i:                                             ; preds = %bb.h, %._crit_edge.
   %.sroa.0.1.i = phi i32 [ %.sroa.0.0111.i, %._crit_edge.i ], [ %.sroa.018.0.lcssa.i, %bb.h ] ; 2 uses
   %i.ev = ptrtoint ptr %i.bu to i64
   %i.ew = sub nuw i64 %i.ev, %.pre-phi.i          ; 2 uses
-  %i.ex = getelementptr inbounds nuw i8, ptr %.promoted93103.i, i64 %i.ew ; 2 uses
+  %i.ex = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 %i.ew ; 2 uses
   %i.ey = load atomic ptr, ptr @_RNvNvNtNtNtCslLTI5cSnp8O_6memchr4arch6x86_646memchr10memchr_raw2FN monotonic, align 8, !noalias !1164, !nonnull !6, !noundef !6
-  %i.ez = tail call { i64, ptr } %i.ey(i8 noundef 34, ptr noundef nonnull readonly %.promoted93103.i, ptr noundef nonnull readonly %i.ex), !noalias !1164, !inline_history !1112 ; 2 uses
+  %i.ez = tail call { i64, ptr } %i.ey(i8 noundef 34, ptr noundef nonnull readonly %.lcssa.i, ptr noundef nonnull readonly %i.ex), !noalias !1164, !inline_history !1112 ; 2 uses
   %i.fa = extractvalue { i64, ptr } %i.ez, 0
   %i.fb = trunc nuw i64 %i.fa to i1
   br i1 %i.fb, label %bb.b, label %_RNvMs_CsezrqMfYJdg3_17ra_ap_rustc_lexerNtB4_6Cursor9eat_until.exit.thread.i

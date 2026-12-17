@@ -202,8 +202,8 @@ bb.cl:                                            ; preds = %.tail739.thread.thr
   br i1 %or.cond.i496, label %.lr.ph.i493, label %.critedge.i485, !llvm.loop !0
 
 .critedge.i485:                                   ; preds = %.lr.ph.i493, %bb.cl
-  %.lcssa11891192.lcssa1206 = phi ptr [ %i.gs, %bb.cl ], [ %i.ha, %.lr.ph.i493 ] ; 4 uses
   %.0.lcssa.i486 = phi i32 [ 0, %bb.cl ], [ %i.gz, %.lr.ph.i493 ] ; 2 uses
+  %.lcssa18.i487 = phi ptr [ %i.gs, %bb.cl ], [ %i.ha, %.lr.ph.i493 ] ; 4 uses
   %.lcssa.i488 = phi i8 [ %i.gt, %bb.cl ], [ %i.hb, %.lr.ph.i493 ] ; 2 uses
   switch i8 %.lcssa.i488, label %readU32FromChar.exit497 [
     i8 75, label %bb.cm
@@ -214,14 +214,14 @@ bb.cm:                                            ; preds = %.critedge.i485, %.c
   %i.hd = icmp eq i8 %.lcssa.i488, 77
   %spec.select.v.i489 = select i1 %i.hd, i32 20, i32 10
   %spec.select.i490 = shl i32 %.0.lcssa.i486, %spec.select.v.i489 ; 2 uses
-  %i.he = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1206, i64 1 ; 3 uses
+  %i.he = getelementptr inbounds nuw i8, ptr %.lcssa18.i487, i64 1 ; 3 uses
   store ptr %i.he, ptr %i.d, align 8, !tbaa !17
   %i.hf = load i8, ptr %i.he, align 1, !tbaa !10  ; 2 uses
   %i.hg = icmp eq i8 %i.hf, 105
   br i1 %i.hg, label %bb.cn, label %bb.co
 
 bb.cn:                                            ; preds = %bb.cm
-  %i.hh = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1206, i64 2 ; 3 uses
+  %i.hh = getelementptr inbounds nuw i8, ptr %.lcssa18.i487, i64 2 ; 3 uses
   store ptr %i.hh, ptr %i.d, align 8, !tbaa !17
   %.pre.i492 = load i8, ptr %i.hh, align 1, !tbaa !10
   br label %bb.co
@@ -234,12 +234,12 @@ bb.co:                                            ; preds = %bb.cn, %bb.cm
   br i1 %i.hk, label %bb.cp, label %readU32FromChar.exit497
 
 bb.cp:                                            ; preds = %bb.co
-  %i.hl = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1206, i64 %i.hj
+  %i.hl = getelementptr inbounds nuw i8, ptr %.lcssa18.i487, i64 %i.hj
   %i.hm = getelementptr inbounds nuw i8, ptr %i.hl, i64 1
   br label %readU32FromChar.exit497
 
 readU32FromChar.exit497:                          ; preds = %.critedge.i485, %bb.co, %bb.cp
-  %.lcssa11891192.lcssa1207 = phi ptr [ %i.hm, %bb.cp ], [ %.lcssa11891192.lcssa1205, %bb.co ], [ %.lcssa11891192.lcssa1206, %.critedge.i485 ]
+  %.lcssa11891192.lcssa1207 = phi ptr [ %i.hm, %bb.cp ], [ %.lcssa11891192.lcssa1205, %bb.co ], [ %.lcssa18.i487, %.critedge.i485 ]
   %.2.i491 = phi i32 [ %spec.select.i490, %bb.cp ], [ %spec.select.i490, %bb.co ], [ %.0.lcssa.i486, %.critedge.i485 ]
   %i.hn = getelementptr inbounds i8, ptr %.lcssa11891192.lcssa1207, i64 -1 ; 2 uses
   store ptr %i.hn, ptr %i.d, align 8, !tbaa !17
@@ -269,8 +269,8 @@ bb.cq:                                            ; preds = %.tail739.thread.thr
   br i1 %or.cond.i511, label %.lr.ph.i508, label %.critedge.i500, !llvm.loop !0
 
 .critedge.i500:                                   ; preds = %.lr.ph.i508, %bb.cq
-  %.lcssa11891192.lcssa1203 = phi ptr [ %i.ho, %bb.cq ], [ %i.hw, %.lr.ph.i508 ] ; 4 uses
   %.0.lcssa.i501 = phi i32 [ 0, %bb.cq ], [ %i.hv, %.lr.ph.i508 ] ; 2 uses
+  %.lcssa18.i502 = phi ptr [ %i.ho, %bb.cq ], [ %i.hw, %.lr.ph.i508 ] ; 4 uses
   %.lcssa.i503 = phi i8 [ %i.hp, %bb.cq ], [ %i.hx, %.lr.ph.i508 ] ; 2 uses
   switch i8 %.lcssa.i503, label %readU32FromChar.exit512 [
     i8 75, label %bb.cr
@@ -281,14 +281,14 @@ bb.cr:                                            ; preds = %.critedge.i500, %.c
   %i.hz = icmp eq i8 %.lcssa.i503, 77
   %spec.select.v.i504 = select i1 %i.hz, i32 20, i32 10
   %spec.select.i505 = shl i32 %.0.lcssa.i501, %spec.select.v.i504 ; 2 uses
-  %i.ia = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1203, i64 1 ; 3 uses
+  %i.ia = getelementptr inbounds nuw i8, ptr %.lcssa18.i502, i64 1 ; 3 uses
   store ptr %i.ia, ptr %i.d, align 8, !tbaa !17
   %i.ib = load i8, ptr %i.ia, align 1, !tbaa !10  ; 2 uses
   %i.ic = icmp eq i8 %i.ib, 105
   br i1 %i.ic, label %bb.cs, label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cr
-  %i.id = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1203, i64 2 ; 3 uses
+  %i.id = getelementptr inbounds nuw i8, ptr %.lcssa18.i502, i64 2 ; 3 uses
   store ptr %i.id, ptr %i.d, align 8, !tbaa !17
   %.pre.i507 = load i8, ptr %i.id, align 1, !tbaa !10
   br label %bb.ct
@@ -301,12 +301,12 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cr
   br i1 %i.ig, label %bb.cu, label %readU32FromChar.exit512
 
 bb.cu:                                            ; preds = %bb.ct
-  %i.ih = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1203, i64 %i.if
+  %i.ih = getelementptr inbounds nuw i8, ptr %.lcssa18.i502, i64 %i.if
   %i.ii = getelementptr inbounds nuw i8, ptr %i.ih, i64 1
   br label %readU32FromChar.exit512
 
 readU32FromChar.exit512:                          ; preds = %.critedge.i500, %bb.ct, %bb.cu
-  %.lcssa11891192.lcssa1204 = phi ptr [ %i.ii, %bb.cu ], [ %.lcssa11891192.lcssa1202.a, %bb.ct ], [ %.lcssa11891192.lcssa1203, %.critedge.i500 ]
+  %.lcssa11891192.lcssa1204 = phi ptr [ %i.ii, %bb.cu ], [ %.lcssa11891192.lcssa1202.a, %bb.ct ], [ %.lcssa18.i502, %.critedge.i500 ]
   %.2.i506 = phi i32 [ %spec.select.i505, %bb.cu ], [ %spec.select.i505, %bb.ct ], [ %.0.lcssa.i501, %.critedge.i500 ]
   %i.ij = getelementptr inbounds i8, ptr %.lcssa11891192.lcssa1204, i64 -1 ; 2 uses
   store ptr %i.ij, ptr %i.d, align 8, !tbaa !17
@@ -564,8 +564,8 @@ bb.ef:                                            ; preds = %.tail739.thread.thr
   br i1 %or.cond.i541, label %.lr.ph.i538, label %.critedge.i530, !llvm.loop !0
 
 .critedge.i530:                                   ; preds = %.lr.ph.i538, %bb.ef
-  %.lcssa11891192.lcssa1200 = phi ptr [ %i.kw, %bb.ef ], [ %i.le, %.lr.ph.i538 ] ; 4 uses
   %.0.lcssa.i531 = phi i32 [ 0, %bb.ef ], [ %i.ld, %.lr.ph.i538 ] ; 2 uses
+  %.lcssa18.i532 = phi ptr [ %i.kw, %bb.ef ], [ %i.le, %.lr.ph.i538 ] ; 4 uses
   %.lcssa.i533 = phi i8 [ %i.kx, %bb.ef ], [ %i.lf, %.lr.ph.i538 ] ; 2 uses
   switch i8 %.lcssa.i533, label %readU32FromChar.exit542 [
     i8 75, label %bb.eg
@@ -576,14 +576,14 @@ bb.eg:                                            ; preds = %.critedge.i530, %.c
   %i.lh = icmp eq i8 %.lcssa.i533, 77
   %spec.select.v.i534 = select i1 %i.lh, i32 20, i32 10
   %spec.select.i535 = shl i32 %.0.lcssa.i531, %spec.select.v.i534 ; 2 uses
-  %i.li = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1200, i64 1 ; 3 uses
+  %i.li = getelementptr inbounds nuw i8, ptr %.lcssa18.i532, i64 1 ; 3 uses
   store ptr %i.li, ptr %i.d, align 8, !tbaa !17
   %i.lj = load i8, ptr %i.li, align 1, !tbaa !10  ; 2 uses
   %i.lk = icmp eq i8 %i.lj, 105
   br i1 %i.lk, label %bb.eh, label %bb.ei
 
 bb.eh:                                            ; preds = %bb.eg
-  %i.ll = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1200, i64 2 ; 3 uses
+  %i.ll = getelementptr inbounds nuw i8, ptr %.lcssa18.i532, i64 2 ; 3 uses
   store ptr %i.ll, ptr %i.d, align 8, !tbaa !17
   %.pre.i537 = load i8, ptr %i.ll, align 1, !tbaa !10
   br label %bb.ei
@@ -596,12 +596,12 @@ bb.ei:                                            ; preds = %bb.eh, %bb.eg
   br i1 %i.lo, label %bb.ej, label %readU32FromChar.exit542
 
 bb.ej:                                            ; preds = %bb.ei
-  %i.lp = getelementptr inbounds nuw i8, ptr %.lcssa11891192.lcssa1200, i64 %i.ln
+  %i.lp = getelementptr inbounds nuw i8, ptr %.lcssa18.i532, i64 %i.ln
   %i.lq = getelementptr inbounds nuw i8, ptr %i.lp, i64 1
   br label %readU32FromChar.exit542
 
 readU32FromChar.exit542:                          ; preds = %.critedge.i530, %bb.ei, %bb.ej
-  %.lcssa11891192.lcssa1201 = phi ptr [ %i.lq, %bb.ej ], [ %.lcssa11891192.lcssa1199, %bb.ei ], [ %.lcssa11891192.lcssa1200, %.critedge.i530 ]
+  %.lcssa11891192.lcssa1201 = phi ptr [ %i.lq, %bb.ej ], [ %.lcssa11891192.lcssa1199, %bb.ei ], [ %.lcssa18.i532, %.critedge.i530 ]
   %.2.i536 = phi i32 [ %spec.select.i535, %bb.ej ], [ %spec.select.i535, %bb.ei ], [ %.0.lcssa.i531, %.critedge.i530 ]
   %i.lr = getelementptr inbounds i8, ptr %.lcssa11891192.lcssa1201, i64 -1 ; 2 uses
   store ptr %i.lr, ptr %i.d, align 8, !tbaa !17

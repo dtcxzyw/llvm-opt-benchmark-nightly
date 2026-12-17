@@ -205,7 +205,7 @@ bb.ng:                                            ; preds = %bb.nf
   br label %bb.atv
 
 .loopexit3581:                                    ; preds = %bb.asj, %bb.nk
-  %.pn = phi ptr [ %10, %bb.nk ], [ %14, %bb.asj ]
+  %.pn = phi ptr [ %.promoted40424044, %bb.nk ], [ %13, %bb.asj ]
   %.1753 = phi i64 [ %.2754, %bb.nk ], [ %.8760, %bb.asj ]
   %.2724 = phi i64 [ %.4726, %bb.nk ], [ %.17739, %bb.asj ] ; 4 uses
   %.1711 = phi i64 [ %.2712, %bb.nk ], [ %.8718, %bb.asj ]
@@ -292,15 +292,15 @@ bb.nj:                                            ; preds = %bb.g, %bb.abe, %bb.
   br label %bb.nk, !llvm.loop !379
 
 bb.nk:                                            ; preds = %.preheader3579, %.loopexit3578
-  %10 = phi ptr [ %i.byw, %.preheader3579 ], [ %i.eyn, %.loopexit3578 ] ; 10 uses
-  %11 = phi i8 [ %.pre4919, %.preheader3579 ], [ %i.eyo, %.loopexit3578 ] ; 3 uses
-  switch i8 %11, label %bb.nl [
+  %10 = phi i8 [ %.pre4919, %.preheader3579 ], [ %i.eyo, %.loopexit3578 ] ; 3 uses
+  %.promoted40424044 = phi ptr [ %i.byw, %.preheader3579 ], [ %i.eyn, %.loopexit3578 ] ; 10 uses
+  switch i8 %10, label %bb.nl [
     i8 123, label %.loopexit3580
     i8 91, label %.loopexit3581
   ]
 
 bb.nl:                                            ; preds = %bb.nk
-  %i.byx = zext i8 %11 to i64
+  %i.byx = zext i8 %10 to i64
   %i.byy = getelementptr inbounds nuw i8, ptr @char_table1, i64 %i.byx
   %i.byz = load i8, ptr %i.byy, align 1, !tbaa !100 ; 2 uses
   %i.bza = and i8 %i.byz, 16
@@ -342,7 +342,7 @@ bb.nn:                                            ; preds = %bb.nm
   br label %bb.no
 
 bb.no:                                            ; preds = %.thread3192, %bb.nm
-  %i.bzu = phi ptr [ %.pre4920, %.thread3192 ], [ %10, %bb.nm ] ; 21 uses
+  %i.bzu = phi ptr [ %.pre4920, %.thread3192 ], [ %.promoted40424044, %bb.nm ] ; 21 uses
   %.5727 = phi i64 [ %i.bzd, %.thread3192 ], [ %.4726, %bb.nm ] ; 7 uses
   %.6688 = phi ptr [ %i.bzg, %.thread3192 ], [ %.4686, %bb.nm ]
   %.6651 = phi ptr [ %i.bzt, %.thread3192 ], [ %.4649, %bb.nm ] ; 7 uses
@@ -745,7 +745,7 @@ read_num.exit986:                                 ; preds = %bb.vs, %bb.ww
   br label %bb.atc
 
 bb.wy:                                            ; preds = %bb.nl
-  switch i8 %11, label %bb.aba [
+  switch i8 %10, label %bb.aba [
     i8 34, label %bb.wz
     i8 116, label %bb.aaq
     i8 102, label %bb.aat
@@ -788,7 +788,7 @@ bb.xa:                                            ; preds = %bb.wz
   br label %bb.xb
 
 bb.xb:                                            ; preds = %.thread3227, %bb.wz
-  %i.eca = phi ptr [ %.pre4930, %.thread3227 ], [ %10, %bb.wz ]
+  %i.eca = phi ptr [ %.pre4930, %.thread3227 ], [ %.promoted40424044, %bb.wz ]
   %.6728 = phi i64 [ %i.ebj, %.thread3227 ], [ %.4726, %bb.wz ] ; 22 uses
   %.8690 = phi ptr [ %i.ebm, %.thread3227 ], [ %.4686, %bb.wz ]
   %.8653 = phi ptr [ %i.ebz, %.thread3227 ], [ %.4649, %bb.wz ] ; 22 uses
@@ -1191,7 +1191,7 @@ bb.aar:                                           ; preds = %bb.aaq
   br label %bb.aas
 
 bb.aas:                                           ; preds = %.thread3245, %bb.aaq
-  %i.ewg = phi ptr [ %.pre4929, %.thread3245 ], [ %10, %bb.aaq ] ; 3 uses
+  %i.ewg = phi ptr [ %.pre4929, %.thread3245 ], [ %.promoted40424044, %bb.aaq ] ; 3 uses
   %.7729 = phi i64 [ %i.evp, %.thread3245 ], [ %.4726, %bb.aaq ] ; 2 uses
   %.10692 = phi ptr [ %i.evs, %.thread3245 ], [ %.4686, %bb.aaq ]
   %.10655 = phi ptr [ %i.ewf, %.thread3245 ], [ %.4649, %bb.aaq ] ; 2 uses
@@ -1243,7 +1243,7 @@ bb.aau:                                           ; preds = %bb.aat
   br label %bb.aav
 
 bb.aav:                                           ; preds = %.thread3251, %bb.aat
-  %i.exd = phi ptr [ %.pre4928, %.thread3251 ], [ %10, %bb.aat ] ; 3 uses
+  %i.exd = phi ptr [ %.pre4928, %.thread3251 ], [ %.promoted40424044, %bb.aat ] ; 3 uses
   %.8730 = phi i64 [ %i.ewm, %.thread3251 ], [ %.4726, %bb.aat ] ; 2 uses
   %.12694 = phi ptr [ %i.ewp, %.thread3251 ], [ %.4686, %bb.aat ]
   %.12657 = phi ptr [ %i.exc, %.thread3251 ], [ %.4649, %bb.aat ] ; 2 uses
@@ -1296,7 +1296,7 @@ bb.aax:                                           ; preds = %bb.aaw
   br label %bb.aay
 
 bb.aay:                                           ; preds = %.thread3257, %bb.aaw
-  %i.eyb = phi ptr [ %.pre4927, %.thread3257 ], [ %10, %bb.aaw ] ; 3 uses
+  %i.eyb = phi ptr [ %.pre4927, %.thread3257 ], [ %.promoted40424044, %bb.aaw ] ; 3 uses
   %.9731 = phi i64 [ %i.exk, %.thread3257 ], [ %.4726, %bb.aaw ] ; 2 uses
   %.14696 = phi ptr [ %i.exn, %.thread3257 ], [ %.4686, %bb.aaw ]
   %.14659 = phi ptr [ %i.eya, %.thread3257 ], [ %.4649, %bb.aaw ] ; 2 uses
@@ -1331,7 +1331,7 @@ read_null.exit1122:                               ; preds = %bb.aay
   br i1 %.not8284039, label %.lr.ph4041, label %.loopexit3586, !prof !117
 
 bb.aaz:                                           ; preds = %bb.wy
-  %i.eyf = getelementptr inbounds nuw i8, ptr %10, i64 1 ; 5 uses
+  %i.eyf = getelementptr inbounds nuw i8, ptr %.promoted40424044, i64 1 ; 5 uses
   store ptr %i.eyf, ptr %i.d, align 8, !tbaa !107
   %i.eyg = icmp eq i64 %.2712, 0
   br i1 %i.eyg, label %bb.abh, label %.preheader3561, !prof !62
@@ -1355,7 +1355,7 @@ bb.aba:                                           ; preds = %bb.wy
   br i1 %.not3413, label %.loopexit3582, label %.preheader3577
 
 .preheader3577:                                   ; preds = %bb.aba, %.preheader3577
-  %i.eym = phi ptr [ %i.eyn, %.preheader3577 ], [ %10, %bb.aba ]
+  %i.eym = phi ptr [ %i.eyn, %.preheader3577 ], [ %.promoted40424044, %bb.aba ]
   %i.eyn = getelementptr inbounds nuw i8, ptr %i.eym, i64 1 ; 4 uses
   store ptr %i.eyn, ptr %i.d, align 8, !tbaa !107
   %i.eyo = load i8, ptr %i.eyn, align 1, !tbaa !100 ; 2 uses
@@ -1461,7 +1461,7 @@ bb.abi:                                           ; preds = %bb.abh
   br i1 %i.faa, label %.preheader3589, label %.preheader3585
 
 .loopexit3580:                                    ; preds = %bb.asj, %bb.nk
-  %.pn844 = phi ptr [ %10, %bb.nk ], [ %14, %bb.asj ]
+  %.pn844 = phi ptr [ %.promoted40424044, %bb.nk ], [ %13, %bb.asj ]
   %.5757 = phi i64 [ %.2754, %bb.nk ], [ %.8760, %bb.asj ]
   %.12734 = phi i64 [ %.4726, %bb.nk ], [ %.17739, %bb.asj ] ; 4 uses
   %.5715 = phi i64 [ %.2712, %bb.nk ], [ %.8718, %bb.asj ]
@@ -1548,9 +1548,9 @@ bb.abl:                                           ; preds = %bb.g, %bb.asr, %bb.
   br label %bb.abm, !llvm.loop !398
 
 bb.abm:                                           ; preds = %.preheader3639, %.loopexit3638
-  %12 = phi ptr [ %i.fbd, %.preheader3639 ], [ %i.fvv, %.loopexit3638 ] ; 5 uses
-  %13 = phi i8 [ %.pre4886, %.preheader3639 ], [ %i.fvw, %.loopexit3638 ] ; 2 uses
-  switch i8 %13, label %bb.aff [
+  %11 = phi i8 [ %.pre4886, %.preheader3639 ], [ %i.fvw, %.loopexit3638 ] ; 2 uses
+  %.promoted37483750 = phi ptr [ %i.fbd, %.preheader3639 ], [ %i.fvv, %.loopexit3638 ] ; 5 uses
+  switch i8 %11, label %bb.aff [
     i8 34, label %bb.abn
     i8 125, label %bb.afe
   ], !prof !134
@@ -1590,7 +1590,7 @@ bb.abo:                                           ; preds = %bb.abn
   br label %bb.abp
 
 bb.abp:                                           ; preds = %.thread3269, %bb.abn
-  %i.fbx = phi ptr [ %.pre4887, %.thread3269 ], [ %12, %bb.abn ]
+  %i.fbx = phi ptr [ %.pre4887, %.thread3269 ], [ %.promoted37483750, %bb.abn ]
   %.15737 = phi i64 [ %i.fbg, %.thread3269 ], [ %.14736, %bb.abn ] ; 22 uses
   %.22704 = phi ptr [ %i.fbj, %.thread3269 ], [ %.20702, %bb.abn ]
   %.22667 = phi ptr [ %i.fbw, %.thread3269 ], [ %.20665, %bb.abn ] ; 22 uses
@@ -1993,7 +1993,7 @@ read_str_opt.exit1174:                            ; preds = %bb.aci, %.loopexit3
   br i1 %.not8233823, label %.lr.ph3825, label %.loopexit3586, !prof !117
 
 bb.afe:                                           ; preds = %bb.abm
-  %i.fvk = getelementptr inbounds nuw i8, ptr %12, i64 1 ; 5 uses
+  %i.fvk = getelementptr inbounds nuw i8, ptr %.promoted37483750, i64 1 ; 5 uses
   store ptr %i.fvk, ptr %i.d, align 8, !tbaa !107
   %i.fvl = icmp eq i64 %.6716, 0
   br i1 %i.fvl, label %bb.asu, label %.preheader3635, !prof !62
@@ -2012,7 +2012,7 @@ bb.afe:                                           ; preds = %bb.abm
   br i1 %.not820, label %.loopexit3562, label %.lr.ph3754, !llvm.loop !399
 
 bb.aff:                                           ; preds = %bb.abm
-  %i.fvq = zext i8 %13 to i64
+  %i.fvq = zext i8 %11 to i64
   %i.fvr = getelementptr inbounds nuw i8, ptr @char_table1, i64 %i.fvq
   %i.fvs = load i8, ptr %i.fvr, align 1, !tbaa !100
   %i.fvt = and i8 %i.fvs, 4
@@ -2020,7 +2020,7 @@ bb.aff:                                           ; preds = %bb.abm
   br i1 %.not3463, label %bb.atn, label %.preheader3637
 
 .preheader3637:                                   ; preds = %bb.aff, %.preheader3637
-  %i.fvu = phi ptr [ %i.fvv, %.preheader3637 ], [ %12, %bb.aff ]
+  %i.fvu = phi ptr [ %i.fvv, %.preheader3637 ], [ %.promoted37483750, %bb.aff ]
   %i.fvv = getelementptr inbounds nuw i8, ptr %i.fvu, i64 1 ; 4 uses
   store ptr %i.fvv, ptr %i.d, align 8, !tbaa !107
   %i.fvw = load i8, ptr %i.fvv, align 1, !tbaa !100 ; 2 uses
@@ -2423,8 +2423,8 @@ read_str_opt.exit1192:                            ; preds = %bb.agb, %.loopexit3
 
 .lr.ph3831:                                       ; preds = %.lr.ph3831.preheader, %.loopexit3616
   %i.gqf = phi i8 [ %i.isu, %.loopexit3616 ], [ %.pre4955, %.lr.ph3831.preheader ] ; 2 uses
-  %14 = phi ptr [ %i.isq, %.loopexit3616 ], [ %.promoted3827, %.lr.ph3831.preheader ] ; 35 uses
-  %15 = phi i8 [ %i.isr, %.loopexit3616 ], [ %i.fwp, %.lr.ph3831.preheader ] ; 3 uses
+  %12 = phi i8 [ %i.isr, %.loopexit3616 ], [ %i.fwp, %.lr.ph3831.preheader ] ; 3 uses
+  %13 = phi ptr [ %i.isq, %.loopexit3616 ], [ %.promoted3827, %.lr.ph3831.preheader ] ; 35 uses
   %i.gqg = and i8 %i.gqf, 16
   %.not3359 = icmp eq i8 %i.gqg, 0
   br i1 %.not3359, label %bb.asj, label %bb.aix
@@ -2443,9 +2443,9 @@ bb.aix:                                           ; preds = %.lr.ph3831
   br i1 %i.gqj, label %bb.aso, label %bb.atc, !prof !137
 
 bb.aiy:                                           ; preds = %bb.aix
-  %i.gqk = icmp eq i8 %15, 45                     ; 57 uses
+  %i.gqk = icmp eq i8 %12, 45                     ; 57 uses
   %i.gql = zext i1 %i.gqk to i64
-  %i.gqm = getelementptr inbounds nuw i8, ptr %14, i64 %i.gql ; 6 uses
+  %i.gqm = getelementptr inbounds nuw i8, ptr %13, i64 %i.gql ; 6 uses
   %i.gqn = load i8, ptr %i.gqm, align 1, !tbaa !100 ; 4 uses
   %i.gqo = add i8 %i.gqn, -49
   %i.gqp = icmp ult i8 %i.gqo, 9
@@ -2464,7 +2464,7 @@ bb.aiy:                                           ; preds = %bb.aix
 
 bb.aiz:                                           ; preds = %.lr.ph3836.split.us
   %i.gqs = icmp eq i8 %i.gqr, 43
-  %i.gqt = icmp eq ptr %.0903.i3834.us, %14
+  %i.gqt = icmp eq ptr %.0903.i3834.us, %13
   %or.cond990.i.us = and i1 %i.gqt, %i.gqs
   br i1 %or.cond990.i.us, label %bb.aja, label %.split3843.us
 
@@ -2501,7 +2501,7 @@ bb.ajb:                                           ; preds = %.split3843.us
   br i1 %.not3363, label %read_inf_or_nan.exit1133.thread, label %bb.ajc, !prof !62
 
 bb.ajc:                                           ; preds = %.loopexit3614
-  %i.grf = icmp eq i8 %15, 43                     ; 2 uses
+  %i.grf = icmp eq i8 %12, 43                     ; 2 uses
   %.not3342 = xor i1 %i.grf, true
   %brmerge3343 = or i1 %.not4448, %.not3342
   br i1 %brmerge3343, label %bb.ajd, label %.thread3300, !prof !138
@@ -2509,7 +2509,7 @@ bb.ajc:                                           ; preds = %.loopexit3614
 bb.ajd:                                           ; preds = %bb.ajc
   %i.grg = or i1 %i.grf, %i.gqk
   %i.grh = zext i1 %i.grg to i64
-  %i.gri = getelementptr inbounds nuw i8, ptr %14, i64 %i.grh ; 9 uses
+  %i.gri = getelementptr inbounds nuw i8, ptr %13, i64 %i.grh ; 9 uses
   %i.grj = load i8, ptr %i.gri, align 1, !tbaa !100
   %i.grk = and i8 %i.grj, -33
   %i.grl = icmp eq i8 %i.grk, 73
@@ -2578,14 +2578,14 @@ read_inf.exit:                                    ; preds = %bb.ajl, %bb.ajg
   br label %.sink.split5730
 
 bb.ajm:                                           ; preds = %bb.ajh, %bb.ajd, %bb.ajk, %bb.ajj, %bb.aji, %bb.ajf, %bb.aje
-  %i.gsr = load i8, ptr %14, align 1, !tbaa !100  ; 2 uses
+  %i.gsr = load i8, ptr %13, align 1, !tbaa !100  ; 2 uses
   %i.gss = icmp ne i8 %i.gsr, 43                  ; 2 uses
   %brmerge3345 = or i1 %.not4448, %i.gss
   %not. = xor i1 %i.gss, true
   br i1 %brmerge3345, label %bb.ajn, label %read_inf_or_nan.exit1133.thread, !prof !438
 
 .thread3300:                                      ; preds = %bb.ajc
-  %i.gst = load i8, ptr %14, align 1, !tbaa !100  ; 2 uses
+  %i.gst = load i8, ptr %13, align 1, !tbaa !100  ; 2 uses
   %i.gsu = icmp eq i8 %i.gst, 43
   br i1 %i.gsu, label %read_inf_or_nan.exit1133.thread, label %bb.ajn
 
@@ -2595,7 +2595,7 @@ bb.ajn:                                           ; preds = %bb.ajm, %.thread330
   %i.gsw = icmp eq i8 %.in, 45                    ; 2 uses
   %i.gsx = or i1 %i.gsv, %i.gsw
   %i.gsy = zext i1 %i.gsx to i64
-  %i.gsz = getelementptr inbounds nuw i8, ptr %14, i64 %i.gsy ; 4 uses
+  %i.gsz = getelementptr inbounds nuw i8, ptr %13, i64 %i.gsy ; 4 uses
   %i.gta = load i8, ptr %i.gsz, align 1, !tbaa !100
   %i.gtb = and i8 %i.gta, -33
   %i.gtc = icmp eq i8 %i.gtb, 78
@@ -2992,13 +2992,13 @@ bb.akw:                                           ; preds = %bb.akv
   %i.haz = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.haz, align 1, !tbaa !100
   %i.hba = ptrtoint ptr %i.har to i64
-  %i.hbb = ptrtoint ptr %14 to i64
+  %i.hbb = ptrtoint ptr %13 to i64
   %i.hbc = sub i64 %i.hba, %i.hbb
   %i.hbd = shl i64 %i.hbc, 8
   %i.hbe = or disjoint i64 %i.hbd, 1
   store i64 %i.hbe, ptr %i.gqh, align 8, !tbaa !99
   %i.hbf = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hbf, align 8, !tbaa !100
+  store ptr %13, ptr %i.hbf, align 8, !tbaa !100
   store ptr %i.har, ptr %i.g, align 8, !tbaa !107
   store ptr %i.har, ptr %i.d, align 8, !tbaa !107
   br label %.sink.split5730
@@ -3401,13 +3401,13 @@ bb.aor:                                           ; preds = %bb.aoq
   %i.hmq = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.hmq, align 1, !tbaa !100
   %i.hmr = ptrtoint ptr %i.hmd to i64
-  %i.hms = ptrtoint ptr %14 to i64
+  %i.hms = ptrtoint ptr %13 to i64
   %i.hmt = sub i64 %i.hmr, %i.hms
   %i.hmu = shl i64 %i.hmt, 8
   %i.hmv = or disjoint i64 %i.hmu, 1
   store i64 %i.hmv, ptr %i.gqh, align 8, !tbaa !99
   %i.hmw = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hmw, align 8, !tbaa !100
+  store ptr %13, ptr %i.hmw, align 8, !tbaa !100
   store ptr %i.hmd, ptr %i.g, align 8, !tbaa !107
   store ptr %i.hmd, ptr %i.d, align 8, !tbaa !107
   br label %.sink.split5730
@@ -3491,13 +3491,13 @@ bb.apd:                                           ; preds = %bb.apc
   %i.hny = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.hny, align 1, !tbaa !100
   %i.hnz = ptrtoint ptr %i.hnk to i64
-  %i.hoa = ptrtoint ptr %14 to i64
+  %i.hoa = ptrtoint ptr %13 to i64
   %i.hob = sub i64 %i.hnz, %i.hoa
   %i.hoc = shl i64 %i.hob, 8
   %i.hod = or disjoint i64 %i.hoc, 1
   store i64 %i.hod, ptr %i.gqh, align 8, !tbaa !99
   %i.hoe = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hoe, align 8, !tbaa !100
+  store ptr %13, ptr %i.hoe, align 8, !tbaa !100
   store ptr %i.hnk, ptr %i.g, align 8, !tbaa !107
   store ptr %i.hnk, ptr %i.d, align 8, !tbaa !107
   br label %.sink.split5730
@@ -3556,7 +3556,7 @@ bb.apj:                                           ; preds = %bb.apk, %.loopexit3
   ]
 
 bb.apk:                                           ; preds = %bb.apj, %bb.apj
-  %i.hox = icmp ugt ptr %.0927.i, %14
+  %i.hox = icmp ugt ptr %.0927.i, %13
   br i1 %i.hox, label %bb.apj, label %.critedge.i, !llvm.loop !10
 
 .critedge.i:                                      ; preds = %bb.apk, %bb.apj
@@ -3694,13 +3694,13 @@ bb.apv:                                           ; preds = %bb.apt
 bb.apw:                                           ; preds = %bb.apv
   %i.hqp = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.hqp, align 1, !tbaa !100
-  %i.hqq = ptrtoint ptr %14 to i64
+  %i.hqq = ptrtoint ptr %13 to i64
   %i.hqr = sub i64 %i.hqi, %i.hqq
   %i.hqs = shl i64 %i.hqr, 8
   %i.hqt = or disjoint i64 %i.hqs, 1
   store i64 %i.hqt, ptr %i.gqh, align 8, !tbaa !99
   %i.hqu = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hqu, align 8, !tbaa !100
+  store ptr %13, ptr %i.hqu, align 8, !tbaa !100
   store ptr %.31.i.lcssa, ptr %i.g, align 8, !tbaa !107
   store ptr %.31.i.lcssa, ptr %i.d, align 8, !tbaa !107
   br label %.sink.split5730
@@ -3759,13 +3759,13 @@ bb.aqf:                                           ; preds = %bb.aqe
   %i.hrg = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.hrg, align 1, !tbaa !100
   %i.hrh = ptrtoint ptr %.32.i to i64
-  %i.hri = ptrtoint ptr %14 to i64
+  %i.hri = ptrtoint ptr %13 to i64
   %i.hrj = sub i64 %i.hrh, %i.hri
   %i.hrk = shl i64 %i.hrj, 8
   %i.hrl = or disjoint i64 %i.hrk, 1
   store i64 %i.hrl, ptr %i.gqh, align 8, !tbaa !99
   %i.hrm = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hrm, align 8, !tbaa !100
+  store ptr %13, ptr %i.hrm, align 8, !tbaa !100
   store ptr %.32.i, ptr %i.g, align 8, !tbaa !107
   store ptr %.32.i, ptr %i.d, align 8, !tbaa !107
   br label %.sink.split5730
@@ -4034,13 +4034,13 @@ bb.ara:                                           ; preds = %diy_fp_to_ieee_raw.
   %i.hwt = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.hwt, align 1, !tbaa !100
   %i.hwu = ptrtoint ptr %.33.i to i64
-  %i.hwv = ptrtoint ptr %14 to i64
+  %i.hwv = ptrtoint ptr %13 to i64
   %i.hww = sub i64 %i.hwu, %i.hwv
   %i.hwx = shl i64 %i.hww, 8
   %i.hwy = or disjoint i64 %i.hwx, 1
   store i64 %i.hwy, ptr %i.gqh, align 8, !tbaa !99
   %i.hwz = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.hwz, align 8, !tbaa !100
+  store ptr %13, ptr %i.hwz, align 8, !tbaa !100
   store ptr %.33.i, ptr %i.g, align 8, !tbaa !107
   br label %read_num.exit.thread3326
 
@@ -4443,13 +4443,13 @@ bb.ase:                                           ; preds = %bb.asd
   %i.iro = load ptr, ptr %i.g, align 8, !tbaa !107
   store i8 0, ptr %i.iro, align 1, !tbaa !100
   %i.irp = ptrtoint ptr %.33.i to i64
-  %i.irq = ptrtoint ptr %14 to i64
+  %i.irq = ptrtoint ptr %13 to i64
   %i.irr = sub i64 %i.irp, %i.irq
   %i.irs = shl i64 %i.irr, 8
   %i.irt = or disjoint i64 %i.irs, 1
   store i64 %i.irt, ptr %i.gqh, align 8, !tbaa !99
   %i.iru = getelementptr inbounds nuw i8, ptr %.24641, i64 24
-  store ptr %14, ptr %i.iru, align 8, !tbaa !100
+  store ptr %13, ptr %i.iru, align 8, !tbaa !100
   store ptr %.33.i, ptr %i.g, align 8, !tbaa !107
   br label %read_num.exit.thread3326
 
@@ -4467,7 +4467,7 @@ bb.asg:                                           ; preds = %bb.asf
 
 bb.ash:                                           ; preds = %bb.asf
   store ptr @.str.93, ptr %i.e, align 8, !tbaa !107
-  store ptr %14, ptr %i.d, align 8, !tbaa !107
+  store ptr %13, ptr %i.d, align 8, !tbaa !107
   br label %read_num.exit
 
 bb.asi:                                           ; preds = %bb.asc
@@ -4495,7 +4495,7 @@ read_num.exit:                                    ; preds = %bb.ard, %bb.ash
   br label %bb.atc
 
 bb.asj:                                           ; preds = %.lr.ph3831
-  switch i8 %15, label %bb.asn [
+  switch i8 %12, label %bb.asn [
     i8 123, label %.loopexit3580
     i8 91, label %.loopexit3581
     i8 116, label %bb.ask
@@ -4504,7 +4504,7 @@ bb.asj:                                           ; preds = %.lr.ph3831
   ]
 
 bb.ask:                                           ; preds = %bb.asj
-  %.sroa.01.0.copyload.i1665 = load i32, ptr %14, align 1
+  %.sroa.01.0.copyload.i1665 = load i32, ptr %13, align 1
   %i.isb = icmp eq i32 %.sroa.01.0.copyload.i1665, 1702195828
   br i1 %i.isb, label %read_true.exit, label %read_true.exit1119, !prof !62
 
@@ -4512,12 +4512,12 @@ read_true.exit:                                   ; preds = %bb.ask
   %i.isc = add i64 %.8718, 1
   %i.isd = getelementptr inbounds nuw i8, ptr %.24641, i64 16 ; 2 uses
   store i64 11, ptr %i.isd, align 8, !tbaa !99
-  %i.ise = getelementptr inbounds nuw i8, ptr %14, i64 4 ; 2 uses
+  %i.ise = getelementptr inbounds nuw i8, ptr %13, i64 4 ; 2 uses
   store ptr %i.ise, ptr %i.d, align 8, !tbaa !107
   br label %.preheader3589
 
 bb.asl:                                           ; preds = %bb.asj
-  %i.isf = getelementptr inbounds nuw i8, ptr %14, i64 1
+  %i.isf = getelementptr inbounds nuw i8, ptr %13, i64 1
   %.sroa.01.0.copyload.i1662 = load i32, ptr %i.isf, align 1
   %i.isg = icmp eq i32 %.sroa.01.0.copyload.i1662, 1702063201
   br i1 %i.isg, label %read_false.exit, label %read_false.exit1121, !prof !62
@@ -4526,12 +4526,12 @@ read_false.exit:                                  ; preds = %bb.asl
   %i.ish = add i64 %.8718, 1
   %i.isi = getelementptr inbounds nuw i8, ptr %.24641, i64 16 ; 2 uses
   store i64 3, ptr %i.isi, align 8, !tbaa !99
-  %i.isj = getelementptr inbounds nuw i8, ptr %14, i64 5 ; 2 uses
+  %i.isj = getelementptr inbounds nuw i8, ptr %13, i64 5 ; 2 uses
   store ptr %i.isj, ptr %i.d, align 8, !tbaa !107
   br label %.preheader3589
 
 bb.asm:                                           ; preds = %bb.asj
-  %.sroa.01.0.copyload.i1659 = load i32, ptr %14, align 1
+  %.sroa.01.0.copyload.i1659 = load i32, ptr %13, align 1
   %i.isk = icmp eq i32 %.sroa.01.0.copyload.i1659, 1819047278
   br i1 %i.isk, label %read_null.exit, label %read_null.exit1123, !prof !62
 
@@ -4539,7 +4539,7 @@ read_null.exit:                                   ; preds = %bb.asm
   %i.isl = add i64 %.8718, 1
   %i.ism = getelementptr inbounds nuw i8, ptr %.24641, i64 16 ; 2 uses
   store i64 2, ptr %i.ism, align 8, !tbaa !99
-  %i.isn = getelementptr inbounds nuw i8, ptr %14, i64 4 ; 2 uses
+  %i.isn = getelementptr inbounds nuw i8, ptr %13, i64 4 ; 2 uses
   store ptr %i.isn, ptr %i.d, align 8, !tbaa !107
   br label %.preheader3589
 
@@ -4566,7 +4566,7 @@ bb.asn:                                           ; preds = %bb.asj
   br i1 %.not3360, label %.loopexit3582, label %.preheader3615
 
 .preheader3615:                                   ; preds = %bb.asn, %.preheader3615
-  %i.isp = phi ptr [ %i.isq, %.preheader3615 ], [ %14, %bb.asn ]
+  %i.isp = phi ptr [ %i.isq, %.preheader3615 ], [ %13, %bb.asn ]
   %i.isq = getelementptr inbounds nuw i8, ptr %i.isp, i64 1 ; 5 uses
   store ptr %i.isq, ptr %i.d, align 8, !tbaa !107
   %i.isr = load i8, ptr %i.isq, align 1, !tbaa !100 ; 3 uses
@@ -4873,7 +4873,7 @@ bb.atg:                                           ; preds = %.loopexit3562
   br label %bb.atv
 
 read_true.exit1119:                               ; preds = %bb.ask, %bb.aas, %bb.mx
-  %i.iwh = phi ptr [ %i.bq, %bb.mx ], [ %i.ewg, %bb.aas ], [ %14, %bb.ask ] ; 2 uses
+  %i.iwh = phi ptr [ %i.bq, %bb.mx ], [ %i.ewg, %bb.aas ], [ %13, %bb.ask ] ; 2 uses
   %.26748 = phi i64 [ %.1723, %bb.mx ], [ %.7729, %bb.aas ], [ %.17739, %bb.ask ]
   %.33678 = phi ptr [ %.0645, %bb.mx ], [ %.10655, %bb.aas ], [ %.24669, %bb.ask ]
   %.33 = phi ptr [ %.0609, %bb.mx ], [ %.10, %bb.aas ], [ %.24, %bb.ask ]
@@ -4894,7 +4894,7 @@ bb.ath:                                           ; preds = %read_true.exit1119
   br label %bb.atv
 
 read_false.exit1121:                              ; preds = %bb.asl, %bb.aav, %bb.my
-  %i.iwm = phi ptr [ %i.bq, %bb.my ], [ %i.exd, %bb.aav ], [ %14, %bb.asl ] ; 2 uses
+  %i.iwm = phi ptr [ %i.bq, %bb.my ], [ %i.exd, %bb.aav ], [ %13, %bb.asl ] ; 2 uses
   %.27749 = phi i64 [ %.1723, %bb.my ], [ %.8730, %bb.aav ], [ %.17739, %bb.asl ]
   %.34679 = phi ptr [ %.0645, %bb.my ], [ %.12657, %bb.aav ], [ %.24669, %bb.asl ]
   %.34 = phi ptr [ %.0609, %bb.my ], [ %.12, %bb.aav ], [ %.24, %bb.asl ]
@@ -4915,7 +4915,7 @@ bb.ati:                                           ; preds = %read_false.exit1121
   br label %bb.atv
 
 read_null.exit1123:                               ; preds = %bb.asm, %bb.aay, %bb.mz
-  %i.iwr = phi ptr [ %i.bq, %bb.mz ], [ %i.eyb, %bb.aay ], [ %14, %bb.asm ] ; 2 uses
+  %i.iwr = phi ptr [ %i.bq, %bb.mz ], [ %i.eyb, %bb.aay ], [ %13, %bb.asm ] ; 2 uses
   %.28750 = phi i64 [ %.1723, %bb.mz ], [ %.9731, %bb.aay ], [ %.17739, %bb.asm ]
   %.35680 = phi ptr [ %.0645, %bb.mz ], [ %.14659, %bb.aay ], [ %.24669, %bb.asm ]
   %.35 = phi ptr [ %.0609, %bb.mz ], [ %.14, %bb.aay ], [ %.24, %bb.asm ]
@@ -4936,7 +4936,7 @@ bb.atj:                                           ; preds = %read_null.exit1123
   br label %bb.atv
 
 .loopexit3582:                                    ; preds = %bb.asn, %bb.aba
-  %i.iww = phi ptr [ %10, %bb.aba ], [ %14, %bb.asn ] ; 2 uses
+  %i.iww = phi ptr [ %.promoted40424044, %bb.aba ], [ %13, %bb.asn ] ; 2 uses
   %.29751 = phi i64 [ %.4726, %bb.aba ], [ %.17739, %bb.asn ]
   %.36681 = phi ptr [ %.4649, %bb.aba ], [ %.24669, %bb.asn ]
   %.36 = phi ptr [ %.4613, %bb.aba ], [ %.24, %bb.asn ]
@@ -4974,11 +4974,11 @@ bb.atm:                                           ; preds = %bb.atl
   br label %bb.atv
 
 bb.atn:                                           ; preds = %bb.aff
-  %i.ixf = call fastcc zeroext i1 @is_truncated_end(ptr noundef %i.l, ptr noundef nonnull %12, ptr noundef nonnull %i.m, i32 noundef 6, i32 noundef %.fr)
+  %i.ixf = call fastcc zeroext i1 @is_truncated_end(ptr noundef %i.l, ptr noundef nonnull %.promoted37483750, ptr noundef nonnull %i.m, i32 noundef 6, i32 noundef %.fr)
   br i1 %i.ixf, label %.loopexit3586, label %bb.ato
 
 bb.ato:                                           ; preds = %bb.atn
-  %i.ixg = ptrtoint ptr %12 to i64
+  %i.ixg = ptrtoint ptr %.promoted37483750 to i64
   %i.ixh = ptrtoint ptr %i.l to i64
   %i.ixi = sub i64 %i.ixg, %i.ixh
   %spec.store.select.sroa.sel1672.v.sroa.sel.v.sroa.sel.v = select i1 %.not, ptr %9, ptr %2

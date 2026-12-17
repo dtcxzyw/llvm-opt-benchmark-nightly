@@ -204,11 +204,11 @@ Abc_UtilStrsav.exit159:                           ; preds = %Abc_UtilStrsav.exit
   br label %.preheader
 
 .preheader:                                       ; preds = %.critedge10, %.preheader.lr.ph
-  %.val140169 = phi i32 [ %.val141, %.preheader.lr.ph ], [ %.val138, %.critedge10 ]
-  %.val135168.a = phi i32 [ %.val135168.pre, %.preheader.lr.ph ], [ %.val133, %.critedge10 ]
   %2 = phi ptr [ %.lcssa165, %.preheader.lr.ph ], [ %i.hg, %.critedge10 ] ; 2 uses
+  %.val135168.a = phi i32 [ %.val141, %.preheader.lr.ph ], [ %.val138, %.critedge10 ]
+  %.val135168 = phi i32 [ %.val135168.pre, %.preheader.lr.ph ], [ %.val133, %.critedge10 ]
   %.0187 = phi i32 [ 0, %.preheader.lr.ph ], [ %i.ky, %.critedge10 ] ; 3 uses
-  %i.bh = sub nsw i32 %.val135168.a, %.val140169  ; 2 uses
+  %i.bh = sub nsw i32 %.val135168, %.val135168.a  ; 2 uses
   %i.bi = icmp sgt i32 %i.bh, 0
   br i1 %i.bi, label %.lr.ph171, label %.critedge2.preheader
 
