@@ -205,7 +205,7 @@ _ZN4mlir24DiagnosedDefiniteFailureD2Ev.exit224:   ; preds = %bb.ak, %bb.al
   store ptr null, ptr %42, align 8, !tbaa !53
   %i.lo = load ptr, ptr %1, align 8, !tbaa !53    ; 4 uses
   %i.lp = getelementptr inbounds nuw i8, ptr %i.lo, i64 44
-  %i.lq = load i32, ptr %i.lp, align 4            ; 3 uses
+  %i.lq = load i32, ptr %i.lp, align 4            ; 2 uses
   %.not.i.i.i.i225 = icmp ugt i32 %i.lq, 16777215
   call void @llvm.assume(i1 %.not.i.i.i.i225)
   %i.lr = getelementptr inbounds nuw i8, ptr %i.lo, i64 64
@@ -372,9 +372,6 @@ _ZN4mlir9transform13CastAndCallOp11getFunctionEv.exit267: ; preds = %.critedge13
   %i.oa = load i32, ptr %i.nz, align 4, !tbaa !54
   %i.ob = add i32 %i.ny, %i.oa
   %i.oc = zext i32 %i.ob to i64
-  %62 = and i32 %i.lq, 8388608
-  %.not.i.i.i13.i.i254 = icmp ne i32 %62, 0
-  call void @llvm.assume(i1 %.not.i.i.i13.i.i254)
   %i.od = getelementptr inbounds nuw i8, ptr %i.lo, i64 72
   %i.oe = load ptr, ptr %i.od, align 8, !tbaa !58
   %i.of = getelementptr inbounds nuw [32 x i8], ptr %i.oe, i64 %i.oc

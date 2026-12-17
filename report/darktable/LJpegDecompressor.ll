@@ -204,7 +204,7 @@ _ZN8rawspeed19roundUpDivisionSafeEmm.exit:
   %i.w = load i32, ptr %i.v, align 8, !tbaa !109
   %i.x = mul i32 %i.w, %i.c                       ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 44
-  %i.z = load i32, ptr %i.y, align 4, !tbaa !147  ; 5 uses
+  %i.z = load i32, ptr %i.y, align 4, !tbaa !147  ; 4 uses
   %i.aa = icmp ne i32 %i.z, 0
   tail call void @llvm.assume(i1 %i.aa)
   %i.ab = icmp sgt i32 %i.s, -1
@@ -241,7 +241,6 @@ _ZN8rawspeed19roundUpDivisionSafeEmm.exit:
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !24 ; 3 uses
   %i.az = ptrtoaddr ptr %i.ay to i64
   %i.ba = icmp eq ptr %i.ak, %i.ay
-  %invariant.op = add nsw i32 %i.z, -1
   %.not35648 = icmp eq i32 %i.ap, 0
   %i.bb = icmp sgt i32 %i.z, -1
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 92
@@ -456,7 +455,7 @@ bb.m:                                             ; preds = %.lr.ph, %_ZN8rawspe
   tail call void @llvm.assume(i1 %i.du)
   %i.dv = icmp sle i64 %i.dt, %i.an
   tail call void @llvm.assume(i1 %i.dv)
-  %i.dw = trunc nuw nsw i64 %i.dt to i32          ; 2 uses
+  %i.dw = trunc nuw nsw i64 %i.dt to i32
   %.not36 = icmp eq i32 %i.z, %i.dw
   br i1 %.not36, label %.thread, label %bb.n
 
@@ -467,8 +466,6 @@ bb.m:                                             ; preds = %.lr.ph, %_ZN8rawspe
 
 bb.n:                                             ; preds = %bb.m
   tail call void @llvm.assume(i1 %i.bb)
-  %4 = icmp uge i32 %invariant.op, %i.dw
-  tail call void @llvm.assume(i1 %4)
   %i.dy = mul nuw nsw i64 %i.dt, %i.bo
   %i.dz = getelementptr inbounds nuw [2 x i8], ptr %i.ah, i64 %i.dy ; 2 uses
   %i.ea = load i32, ptr %i.bc, align 4, !tbaa !37 ; 3 uses

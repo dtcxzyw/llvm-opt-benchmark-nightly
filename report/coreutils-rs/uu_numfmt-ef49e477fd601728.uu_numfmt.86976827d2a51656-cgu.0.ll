@@ -204,7 +204,7 @@ _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1813)
   %i.t = sub i64 %i.q, %i.s
   %i.u = icmp ugt i64 %i.e, %i.t
-  br i1 %i.u, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23, !prof !15
+  br i1 %i.u, label %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread, label %.lr.ph.i.i.i, !prof !15
 
 _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread: ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_numfmt.exit
   call fastcc void @_RINvNvMs2_NtCs7tKScEop1B6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsbyqtxyC5WYI_9uu_numfmt(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.s, i64 noundef %i.e, i64 noundef 1, i64 noundef 1) #26
@@ -212,14 +212,11 @@ _RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.ex
   %.pre1.i.i.pre = load i64, ptr %i.a, align 8, !range !5, !alias.scope !1815
   br label %.lr.ph.i.i.i
 
-_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23: ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_numfmt.exit
+.lr.ph.i.i.i:                                     ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_numfmt.exit
+  %.pre1.i.i = phi i64 [ %.pre1.i.i.pre, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread ], [ %i.q, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_numfmt.exit ]
+  %.pre.i.i.i = phi i64 [ %.pre.i.i.i.pre, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread ], [ %i.s, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE15append_elementsCsbyqtxyC5WYI_9uu_numfmt.exit ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1816)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1817)
-  br label %.lr.ph.i.i.i
-
-.lr.ph.i.i.i:                                     ; preds = %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread
-  %.pre1.i.i = phi i64 [ %i.q, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23 ], [ %.pre1.i.i.pre, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread ]
-  %.pre.i.i.i = phi i64 [ %i.s, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23 ], [ %.pre.i.i.i.pre, %_RNvMs_NtCs7tKScEop1B6_5alloc3vecINtB4_3VechE7reserveCsbyqtxyC5WYI_9uu_numfmt.exit.i23.thread ]
   %i.v = trunc nuw nsw i32 %4 to i8
   br label %bb.k
 

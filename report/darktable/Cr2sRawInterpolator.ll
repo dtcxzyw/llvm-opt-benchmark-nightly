@@ -201,7 +201,7 @@ bb.a:
   %i.av = load <3 x i32>, ptr %i.au, align 8, !tbaa !107 ; 5 uses
   %i.aw = shufflevector <3 x i32> %i.av, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
   %i.ax = load <1 x i32>, ptr %i.au, align 8
-  %i.ay = zext nneg i32 %i.s to i64               ; 3 uses
+  %i.ay = zext nneg i32 %i.s to i64               ; 2 uses
   %i.az = zext nneg i32 %invariant.op to i64
   %i.ba = zext nneg i32 %i.i to i64               ; 2 uses
   %i.bb = zext nneg i32 %i.at to i64              ; 2 uses
@@ -209,7 +209,6 @@ bb.a:
   %i.bd = zext nneg i32 %i.k to i64
   %i.be = zext nneg i32 %i.ad to i64
   %wide.trip.count = zext i32 %i.al to i64        ; 4 uses
-  %invariant.op395 = add nsw i64 %i.ay, -1
   %invariant.op396 = add nsw i64 %i.ay, -3
   %i.bf = icmp samesign ult i32 %i.at, %i.k
   tail call void @llvm.assume(i1 %i.bf)
@@ -414,9 +413,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.gt = getelementptr inbounds nuw i8, ptr %i.gs, i64 8
   %i.gu = load <2 x i16>, ptr %i.gt, align 2, !tbaa !109, !noalias !133
   %i.gv = zext <2 x i16> %i.gu to <2 x i32>
-  %i.gw = mul nuw nsw i64 %indvars.iv.next, 6     ; 4 uses
-  %1 = icmp ult i64 %i.gw, %invariant.op395
-  tail call void @llvm.assume(i1 %1), !noalias !133
+  %i.gw = mul nuw nsw i64 %indvars.iv.next, 6     ; 3 uses
   %i.gx = icmp ult i64 %i.gw, %invariant.op396
   tail call void @llvm.assume(i1 %i.gx), !noalias !133
   %i.gy = icmp samesign ule i64 %i.gw, %i.az
@@ -663,7 +660,7 @@ bb.a:
   %i.av = load <3 x i32>, ptr %i.au, align 8, !tbaa !107 ; 5 uses
   %i.aw = shufflevector <3 x i32> %i.av, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
   %i.ax = load <1 x i32>, ptr %i.au, align 8
-  %i.ay = zext nneg i32 %i.s to i64               ; 3 uses
+  %i.ay = zext nneg i32 %i.s to i64               ; 2 uses
   %i.az = zext nneg i32 %invariant.op to i64
   %i.ba = zext nneg i32 %i.i to i64               ; 2 uses
   %i.bb = zext nneg i32 %i.at to i64              ; 2 uses
@@ -671,7 +668,6 @@ bb.a:
   %i.bd = zext nneg i32 %i.k to i64
   %i.be = zext nneg i32 %i.ad to i64
   %wide.trip.count = zext i32 %i.al to i64        ; 4 uses
-  %invariant.op389 = add nsw i64 %i.ay, -1
   %invariant.op390 = add nsw i64 %i.ay, -3
   %i.bf = icmp samesign ult i32 %i.at, %i.k
   tail call void @llvm.assume(i1 %i.bf)
@@ -861,9 +857,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.ge = getelementptr inbounds nuw i8, ptr %i.ga, i64 10
   %i.gf = load i16, ptr %i.ge, align 2, !tbaa !109, !noalias !153
   %i.gg = zext i16 %i.gf to i32
-  %i.gh = mul nuw nsw i64 %indvars.iv.next, 6     ; 4 uses
-  %1 = icmp ult i64 %i.gh, %invariant.op389
-  tail call void @llvm.assume(i1 %1), !noalias !153
+  %i.gh = mul nuw nsw i64 %indvars.iv.next, 6     ; 3 uses
   %i.gi = icmp ult i64 %i.gh, %invariant.op390
   tail call void @llvm.assume(i1 %i.gi), !noalias !153
   %i.gj = icmp samesign ule i64 %i.gh, %i.az
@@ -1266,7 +1260,7 @@ define linkonce_odr hidden void @_ZN8rawspeed19Cr2sRawInterpolator19interpolate_
   %i.aj = load <3 x i32>, ptr %i.ai, align 8, !tbaa !107 ; 5 uses
   %i.ak = shufflevector <3 x i32> %i.aj, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
   %i.al = load <1 x i32>, ptr %i.ai, align 8
-  %i.am = zext nneg i32 %i.s to i64               ; 3 uses
+  %i.am = zext nneg i32 %i.s to i64               ; 2 uses
   %i.an = zext nneg i32 %invariant.op to i64
   %i.ao = sext i32 %1 to i64                      ; 3 uses
   %i.ap = zext nneg i32 %i.u to i64
@@ -1278,7 +1272,6 @@ define linkonce_odr hidden void @_ZN8rawspeed19Cr2sRawInterpolator19interpolate_
   %wide.trip.count = zext i32 %i.ad to i64        ; 4 uses
   %i.av = mul nuw nsw i64 %i.ao, %i.aq            ; 2 uses
   %i.aw = getelementptr inbounds nuw [2 x i8], ptr %.sroa.0114.0.copyload, i64 %i.av ; 10 uses
-  %invariant.op546 = add nsw i64 %i.am, -1
   %invariant.op547 = add nsw i64 %i.am, -3
   %i.ax = add nuw nsw i64 %i.ao, 1                ; 3 uses
   %i.ay = icmp samesign ult i64 %i.ax, %i.ap
@@ -1552,9 +1545,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.iq = add nuw nsw i64 %i.ii, 4                ; 2 uses
   %i.ir = getelementptr inbounds nuw [2 x i8], ptr %i.aw, i64 %i.iq
   %i.is = add nuw nsw i64 %indvars.iv, 1          ; 3 uses
-  %i.it = mul nuw nsw i64 %i.is, 6                ; 4 uses
-  %2 = icmp ult i64 %i.it, %invariant.op546
-  tail call void @llvm.assume(i1 %2), !noalias !221
+  %i.it = mul nuw nsw i64 %i.is, 6                ; 3 uses
   %i.iu = icmp ult i64 %i.it, %invariant.op547
   tail call void @llvm.assume(i1 %i.iu), !noalias !221
   %i.iv = add nuw nsw i64 %i.it, 4                ; 2 uses
@@ -1827,7 +1818,7 @@ define linkonce_odr hidden void @_ZN8rawspeed19Cr2sRawInterpolator19interpolate_
   %i.aj = load <3 x i32>, ptr %i.ai, align 8, !tbaa !107 ; 5 uses
   %i.ak = shufflevector <3 x i32> %i.aj, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0> ; 2 uses
   %i.al = load <1 x i32>, ptr %i.ai, align 8
-  %i.am = zext nneg i32 %i.s to i64               ; 3 uses
+  %i.am = zext nneg i32 %i.s to i64               ; 2 uses
   %i.an = zext nneg i32 %invariant.op to i64
   %i.ao = sext i32 %1 to i64                      ; 3 uses
   %i.ap = zext nneg i32 %i.u to i64
@@ -1839,7 +1830,6 @@ define linkonce_odr hidden void @_ZN8rawspeed19Cr2sRawInterpolator19interpolate_
   %wide.trip.count = zext i32 %i.ad to i64        ; 4 uses
   %i.av = mul nuw nsw i64 %i.ao, %i.aq            ; 2 uses
   %i.aw = getelementptr inbounds nuw [2 x i8], ptr %.sroa.0112.0.copyload, i64 %i.av ; 10 uses
-  %invariant.op540 = add nsw i64 %i.am, -1
   %invariant.op541 = add nsw i64 %i.am, -3
   %i.ax = add nuw nsw i64 %i.ao, 1                ; 3 uses
   %i.ay = icmp samesign ult i64 %i.ax, %i.ap
@@ -2082,9 +2072,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.hl = load i16, ptr %i.hk, align 2, !tbaa !109, !noalias !243
   %i.hm = zext i16 %i.hl to i32
   %i.hn = add nuw nsw i64 %indvars.iv, 1          ; 3 uses
-  %i.ho = mul nuw nsw i64 %i.hn, 6                ; 4 uses
-  %2 = icmp ult i64 %i.ho, %invariant.op540
-  tail call void @llvm.assume(i1 %2), !noalias !243
+  %i.ho = mul nuw nsw i64 %i.hn, 6                ; 3 uses
   %i.hp = icmp ult i64 %i.ho, %invariant.op541
   tail call void @llvm.assume(i1 %i.hp), !noalias !243
   %i.hq = add nuw nsw i64 %i.ho, 4                ; 2 uses
