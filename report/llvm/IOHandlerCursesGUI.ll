@@ -204,24 +204,26 @@ _ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit:
   %.sroa.9.12.insert.insert = or disjoint i64 %.sroa.2.0.insert.shift.i.i, %.sroa.9.8.insert.ext
   %.sroa.546.8.insert.ext.pn.in = select i1 %i.f, i32 %i.g, i32 %i.c ; 2 uses
   %.sroa.038.sroa.0.0 = select i1 %i.f, i32 %i.g, i32 0 ; 3 uses
-  %.sroa.9.0 = select i1 %i.f, i64 %.sroa.9.12.insert.insert, i64 0 ; 4 uses
+  %.sroa.9.0 = select i1 %i.f, i64 %.sroa.9.12.insert.insert, i64 0 ; 5 uses
   %.sroa.9.8.extract.trunc = trunc i64 %.sroa.9.0 to i32
   %i.i = icmp sgt i32 %.sroa.9.8.extract.trunc, 1
   br i1 %i.i, label %bb.a, label %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit12
 
 bb.a:                                             ; preds = %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit
-  %.sroa.5.8.insert.mask = and i64 %.sroa.9.0, -4294967296 ; 2 uses
+  %.sroa.5.8.insert.mask = and i64 %.sroa.9.0, -4294967296
   %.sroa.5.8.insert.insert = or disjoint i64 %.sroa.5.8.insert.mask, 1
   %i.j = add nuw nsw i32 %.sroa.038.sroa.0.0, 1
-  %i.k = add i64 %.sroa.9.0, 4294967295
-  %.sroa.7.8.insert.ext = and i64 %i.k, 4294967295
-  %.sroa.7.12.insert.insert.a = or disjoint i64 %.sroa.7.8.insert.ext, %.sroa.5.8.insert.mask
+  %5 = and i64 %.sroa.9.0, 9223372034707292159
+  %i.k = add nuw nsw i64 %5, 2147483647
+  %.sroa.7.8.insert.ext = and i64 %.sroa.9.0, -9223372036854775808
+  %.sroa.7.12.insert.insert.a = or disjoint i64 %.sroa.7.8.insert.ext, 2147483648
+  %.sroa.7.12.insert.insert = xor i64 %i.k, %.sroa.7.12.insert.insert.a
   br label %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit12
 
 _ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit12: ; preds = %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit, %bb.a
   %.sroa.5.0 = phi i64 [ %.sroa.5.8.insert.insert, %bb.a ], [ %.sroa.9.0, %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit ] ; 2 uses
   %.sroa.036.sroa.0.0 = phi i32 [ %i.j, %bb.a ], [ 0, %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit ] ; 2 uses
-  %.sroa.7.0 = phi i64 [ %.sroa.7.12.insert.insert.a, %bb.a ], [ 0, %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit ] ; 2 uses
+  %.sroa.7.0 = phi i64 [ %.sroa.7.12.insert.insert, %bb.a ], [ 0, %_ZNK12lldb_private6curses4Rect13VerticalSplitEiRS1_S2_.exit ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #28
   %i.l = load i32, ptr %1, align 8, !tbaa !305    ; 2 uses
   %i.m = icmp eq i32 %i.l, 1

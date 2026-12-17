@@ -204,7 +204,7 @@ bb.bb:                                            ; preds = %bb.ba
   %i.fq = add nsw i64 %i.fk, -14
   %i.fr = lshr i64 %i.fj, %i.fq
   %i.fs = getelementptr inbounds nuw [16 x i8], ptr %i.ai, i64 %i.fr ; 5 uses
-  %i.ft = load i32, ptr %i.fs, align 8            ; 2 uses
+  %i.ft = load i32, ptr %i.fs, align 8            ; 3 uses
   %.mask55.i = and i32 %i.ft, 255
   %.not54.i = icmp eq i32 %.mask55.i, 0
   br i1 %.not54.i, label %bb.be, label %bb.bc
@@ -220,8 +220,11 @@ bb.bd:                                            ; preds = %bb.bc
   br label %common.resume.i80
 
 bb.be:                                            ; preds = %bb.bb
-  %i.fw = add i32 %i.ft, 256                      ; 2 uses
-  store i32 %i.fw, ptr %i.fs, align 8
+  %5 = and i32 %i.ft, 2147483392
+  %i.fw = add nuw i32 %5, 256
+  %6 = and i32 %i.ft, -2147483648
+  %7 = xor i32 %i.fw, %6                          ; 2 uses
+  store i32 %7, ptr %i.fs, align 8
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fs, i64 8 ; 4 uses
   %i.fy = load ptr, ptr %i.fx, align 8, !tbaa !63 ; 9 uses
   %i.fz = ptrtoaddr ptr %i.fy to i64
@@ -229,7 +232,7 @@ bb.be:                                            ; preds = %bb.bb
   br i1 %.not56.i, label %bb.bg, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
-  %i.ga = ashr exact i32 %i.fw, 8                 ; 2 uses
+  %i.ga = ashr exact i32 %7, 8                    ; 2 uses
   %i.gb = sext i32 %i.ga to i64
   %i.gc = icmp slt i32 %i.ga, 0
   %i.gd = shl nsw i64 %i.gb, 2

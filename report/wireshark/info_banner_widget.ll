@@ -205,7 +205,7 @@ bb.cw:                                            ; preds = %_ZN17QArrayDataPoin
   br label %bb.cx
 
 bb.cx:                                            ; preds = %bb.gq, %bb.cw
-  %.sroa.9.0 = phi i64 [ 1, %bb.cw ], [ %143, %bb.gq ] ; 7 uses
+  %.sroa.9.0 = phi i64 [ 1, %bb.cw ], [ %144, %bb.gq ] ; 7 uses
   %i.gq = invoke noundef i64 @_ZNK11QJsonObject4sizeEv(ptr noundef nonnull align 8 dereferenceable_or_null(8) %27)
           to label %bb.cy unwind label %bb.da
 
@@ -608,12 +608,13 @@ _ZN5QListI6QColorE6appendERKS0_.exit:             ; preds = %_ZNK17QArrayDataPoi
   call void @llvm.lifetime.end.p0(ptr nonnull %51) #28
   call void @_ZN10QJsonValueD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable_or_null(24) %49) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %49) #28
-  %i.jq = and i64 %.sroa.61539.01636, -2
-  %i.jr = add i64 %i.jq, 2                        ; 2 uses
-  %i.js = and i64 %.sroa.61539.01636, 1
-  %142 = or disjoint i64 %i.jr, %i.js
-  %.not1640 = icmp eq i64 %i.jr, %i.im
-  br i1 %.not1640, label %.loopexit, label %bb.el
+  %i.jq = and i64 %.sroa.61539.01636, 9223372036854775806
+  %i.jr = add nuw i64 %i.jq, 2
+  %i.js = and i64 %.sroa.61539.01636, -9223372036854775807
+  %142 = xor i64 %i.jr, %i.js                     ; 2 uses
+  %.unshifted.i.i515 = xor i64 %142, %i.im
+  %143 = icmp ugt i64 %.unshifted.i.i515, 1
+  br i1 %143, label %bb.el, label %.loopexit
 
 bb.es:                                            ; preds = %bb.er, %bb.eq
   %.pn215 = phi { ptr, i32 } [ %i.jp, %bb.er ], [ %i.jo, %bb.eq ]
@@ -1016,10 +1017,10 @@ bb.gp:                                            ; preds = %_ZN7QStringD2Ev.exi
   br label %bb.gq
 
 bb.gq:                                            ; preds = %bb.gp, %_ZN7QStringD2Ev.exit471
-  %i.nt = and i64 %.sroa.9.0, -2
-  %i.nu = add i64 %i.nt, 2
-  %i.nv = and i64 %.sroa.9.0, 1
-  %143 = or disjoint i64 %i.nu, %i.nv
+  %i.nt = and i64 %.sroa.9.0, 9223372036854775806
+  %i.nu = add nuw i64 %i.nt, 2
+  %i.nv = and i64 %.sroa.9.0, -9223372036854775807
+  %144 = xor i64 %i.nu, %i.nv
   br label %bb.cx, !llvm.loop !60
 
 bb.gr:                                            ; preds = %_ZN17QArrayDataPointerIDsED2Ev.exit633, %_ZN17QArrayDataPointerIDsED2Ev.exit641, %_ZN17QArrayDataPointerIDsED2Ev.exit673, %_ZN17QArrayDataPointerIDsED2Ev.exit665, %bb.fh, %_ZN17QArrayDataPointerIDsED2Ev.exit523, %bb.ed
@@ -1082,7 +1083,7 @@ bb.gx:                                            ; preds = %bb.gv, %_ZN17QArray
   br label %bb.gy
 
 bb.gy:                                            ; preds = %bb.ju, %bb.gx
-  %.sroa.7.0 = phi i64 [ 1, %bb.gx ], [ %144, %bb.ju ] ; 5 uses
+  %.sroa.7.0 = phi i64 [ 1, %bb.gx ], [ %145, %bb.ju ] ; 5 uses
   %i.os = invoke noundef i64 @_ZNK11QJsonObject4sizeEv(ptr noundef nonnull align 8 dereferenceable_or_null(8) %67)
           to label %bb.gz unwind label %bb.hf
 
@@ -1485,10 +1486,10 @@ _ZN17QArrayDataPointerIDsED2Ev.exit853:           ; preds = %bb.jt, %_ZN17QArray
 
 bb.ju:                                            ; preds = %_ZN7QStringD2Ev.exit712, %.critedge291.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #28
-  %i.st = and i64 %.sroa.7.0, -2
-  %i.su = add i64 %i.st, 2
-  %i.sv = and i64 %.sroa.7.0, 1
-  %144 = or disjoint i64 %i.su, %i.sv
+  %i.st = and i64 %.sroa.7.0, 9223372036854775806
+  %i.su = add nuw i64 %i.st, 2
+  %i.sv = and i64 %.sroa.7.0, -9223372036854775807
+  %145 = xor i64 %i.su, %i.sv
   br label %bb.gy, !llvm.loop !61
 
 bb.jv:                                            ; preds = %_ZN17QArrayDataPointerIDsED2Ev.exit845, %_ZN17QArrayDataPointerIDsED2Ev.exit853, %_ZN17QArrayDataPointerIDsED2Ev.exit821, %_ZN17QArrayDataPointerIDsED2Ev.exit813, %_ZN17QArrayDataPointerIDsED2Ev.exit789, %_ZN17QArrayDataPointerIDsED2Ev.exit781, %_ZN17QArrayDataPointerIDsED2Ev.exit757, %_ZN17QArrayDataPointerIDsED2Ev.exit749, %bb.ia
@@ -1749,7 +1750,7 @@ bb.kq:                                            ; preds = %_ZN17QArrayDataPoin
   br label %bb.rm
 
 bb.kr:                                            ; preds = %.lr.ph1638, %_ZN7QStringD2Ev.exit1280
-  %.sroa.6.01637 = phi i64 [ 0, %.lr.ph1638 ], [ %145, %_ZN7QStringD2Ev.exit1280 ] ; 3 uses
+  %.sroa.6.01637 = phi i64 [ 0, %.lr.ph1638 ], [ %146, %_ZN7QStringD2Ev.exit1280 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %89) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %90) #28
   store ptr %86, ptr %90, align 8
@@ -2152,12 +2153,13 @@ _ZN7QStringD2Ev.exit1280:                         ; preds = %bb.rc, %_ZN17QArray
   call void @llvm.lifetime.end.p0(ptr nonnull %91) #28
   call void @_ZN10QJsonValueD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable_or_null(24) %89) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %89) #28
-  %i.aij = and i64 %.sroa.6.01637, -2
-  %i.aik = add i64 %i.aij, 2                      ; 2 uses
-  %i.ail = and i64 %.sroa.6.01637, 1
-  %145 = or disjoint i64 %i.aik, %i.ail
-  %.not1642 = icmp eq i64 %i.aik, %i.tl
-  br i1 %.not1642, label %._crit_edge, label %bb.kr
+  %i.aij = and i64 %.sroa.6.01637, 9223372036854775806
+  %i.aik = add nuw i64 %i.aij, 2
+  %i.ail = and i64 %.sroa.6.01637, -9223372036854775807
+  %146 = xor i64 %i.aik, %i.ail                   ; 2 uses
+  %.unshifted.i.i874 = xor i64 %146, %i.tl
+  %147 = icmp ugt i64 %.unshifted.i.i874, 1
+  br i1 %147, label %bb.kr, label %._crit_edge
 
 bb.re:                                            ; preds = %bb.qv, %_ZN17QArrayDataPointerIDsED2Ev.exit1261, %_ZN7QStringD2Ev.exit1241, %bb.ph, %_ZN10QByteArrayD2Ev.exit1187, %_ZN17QArrayDataPointerIDsED2Ev.exit1183, %_ZN17QArrayDataPointerIDsED2Ev.exit1175, %_ZN17QArrayDataPointerIDsED2Ev.exit1167, %_ZN17QArrayDataPointerIDsED2Ev.exit1159, %_ZN17QArrayDataPointerIDsED2Ev.exit1151, %_ZN17QArrayDataPointerIDsED2Ev.exit1143, %_ZN17QArrayDataPointerIDsED2Ev.exit1135, %_ZN17QArrayDataPointerIDsED2Ev.exit1127, %_ZN17QArrayDataPointerIDsED2Ev.exit1119, %_ZN17QArrayDataPointerIDsED2Ev.exit1111
   %.pn259.pn = phi { ptr, i32 } [ %.pn259, %_ZN10QByteArrayD2Ev.exit1187 ], [ %i.ahq, %bb.qv ], [ %.pn257, %_ZN17QArrayDataPointerIDsED2Ev.exit1261 ], [ %i.adf, %_ZN17QArrayDataPointerIDsED2Ev.exit1119 ], [ %i.adb, %_ZN17QArrayDataPointerIDsED2Ev.exit1111 ], [ %.pn255, %bb.ph ], [ %.pn251.pn.pn, %_ZN7QStringD2Ev.exit1241 ], [ %.pn245, %_ZN17QArrayDataPointerIDsED2Ev.exit1183 ], [ %.pn243, %_ZN17QArrayDataPointerIDsED2Ev.exit1175 ], [ %.pn241, %_ZN17QArrayDataPointerIDsED2Ev.exit1167 ], [ %i.adz, %_ZN17QArrayDataPointerIDsED2Ev.exit1159 ], [ %i.adv, %_ZN17QArrayDataPointerIDsED2Ev.exit1151 ], [ %i.adr, %_ZN17QArrayDataPointerIDsED2Ev.exit1143 ], [ %i.adn, %_ZN17QArrayDataPointerIDsED2Ev.exit1135 ], [ %i.adj, %_ZN17QArrayDataPointerIDsED2Ev.exit1127 ]

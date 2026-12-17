@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.c
 
 ._crit_edge:                                      ; preds = %bb.b, %._crit_edge.loopexit
   %i.u = phi i64 [ %.pre, %._crit_edge.loopexit ], [ %i.e, %bb.b ] ; 4 uses
-  %i.v = and i64 %i.u, 255                        ; 3 uses
+  %i.v = and i64 %i.u, 255                        ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.v         ; 4 uses
   %i.w = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.x = or i64 %i.w, %notmask.i.i.i.i
@@ -236,17 +236,17 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   %i.ah = load i64, ptr %i.af, align 8, !tbaa !88
   %i.ai = add i64 %i.ah, 1
   call void @_ZdlPvm(ptr noundef %i.ae, i64 noundef %i.ai) #28
-  %.pre.i = load i64, ptr %i.b, align 8           ; 2 uses
-  %.pre2.i = and i64 %.pre.i, 255
+  %.pre.i = load i64, ptr %i.b, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE7destroyEPNS1_13map_slot_typeIS9_lEE.exit.i
 
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE7destroyEPNS1_13map_slot_typeIS9_lEE.exit.i: ; preds = %bb.h, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i
-  %.pre-phi.i = phi i64 [ %.pre2.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.v, %bb.h ]
-  %3 = phi i64 [ %.pre.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.u, %bb.h ]
-  %i.aj = and i64 %3, -256
-  %4 = add i64 %i.aj, -131072
-  %5 = or disjoint i64 %4, %.pre-phi.i
-  store i64 %5, ptr %i.b, align 8
+  %.pre-phi.i = phi i64 [ %.pre.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.u, %bb.h ] ; 2 uses
+  %3 = and i64 %.pre-phi.i, 9223372036854775679
+  %4 = add nuw i64 %3, 9223372036854644736
+  %i.aj = and i64 %.pre-phi.i, -9223372036854775680
+  %5 = xor i64 %i.aj, %4
+  %6 = xor i64 %5, -9223372036854775808
+  store i64 %6, ptr %i.b, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE5clearEv.exit
 
 bb.i:                                             ; preds = %bb.f
@@ -649,7 +649,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicy
 _ZN13sentencepiece7unigram12_GLOBAL__N_120BoundedPriorityQueue4SortERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElESaISB_EE.exit: ; preds = %.lr.ph.i.i.i.i.i, %._crit_edge.thread, %bb.h, %bb.g, %._crit_edge
   %i.bq = phi ptr [ %i.j, %._crit_edge.thread ], [ %i.y, %._crit_edge ], [ %i.y, %bb.h ], [ %i.y, %bb.g ], [ %i.y, %.lr.ph.i.i.i.i.i ] ; 2 uses
   %i.br = load i64, ptr %i.b, align 8             ; 4 uses
-  %i.bs = and i64 %i.br, 255                      ; 3 uses
+  %i.bs = and i64 %i.br, 255                      ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.bs        ; 4 uses
   %i.bt = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.bu = or i64 %i.bt, %notmask.i.i.i.i
@@ -681,17 +681,17 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   %i.ce = load i64, ptr %i.cc, align 8, !tbaa !88
   %i.cf = add i64 %i.ce, 1
   call void @_ZdlPvm(ptr noundef %i.cb, i64 noundef %i.cf) #28
-  %.pre.i25 = load i64, ptr %i.b, align 8         ; 2 uses
-  %.pre2.i = and i64 %.pre.i25, 255
+  %.pre.i25 = load i64, ptr %i.b, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE7destroyEPNS1_13map_slot_typeIS9_lEE.exit.i
 
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE7destroyEPNS1_13map_slot_typeIS9_lEE.exit.i: ; preds = %bb.p, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i
-  %.pre-phi.i = phi i64 [ %.pre2.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.bs, %bb.p ]
-  %7 = phi i64 [ %.pre.i25, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.br, %bb.p ]
-  %i.cg = and i64 %7, -256
-  %8 = add i64 %i.cg, -131072
-  %9 = or disjoint i64 %8, %.pre-phi.i
-  store i64 %9, ptr %i.b, align 8
+  %.pre-phi.i = phi i64 [ %.pre.i25, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i.i.i ], [ %i.br, %bb.p ] ; 2 uses
+  %7 = and i64 %.pre-phi.i, 9223372036854775679
+  %8 = add nuw i64 %7, 9223372036854644736
+  %i.cg = and i64 %.pre-phi.i, -9223372036854775680
+  %9 = xor i64 %i.cg, %8
+  %10 = xor i64 %9, -9223372036854775808
+  store i64 %10, ptr %i.b, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEJEE5clearEv.exit
 
 bb.q:                                             ; preds = %bb.n

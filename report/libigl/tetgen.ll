@@ -205,10 +205,10 @@ bb.u:                                             ; preds = %bb.t
   %i.fo = sext i32 %i.fn to i64
   %i.fp = getelementptr inbounds [4 x i8], ptr %i.fm, i64 %i.fo ; 2 uses
   %i.fq = load i32, ptr %i.fp, align 4, !tbaa !55 ; 2 uses
-  %i.fr = and i32 %i.fq, -65536
-  %i.fs = add i32 %i.fr, 65536
-  %i.ft = and i32 %i.fq, 65535
-  %9 = or disjoint i32 %i.fs, %i.ft
+  %i.fr = and i32 %i.fq, 2147450879
+  %i.fs = add nuw i32 %i.fr, 65536
+  %i.ft = and i32 %i.fq, -2147450880
+  %9 = xor i32 %i.fs, %i.ft
   store i32 %9, ptr %i.fp, align 4, !tbaa !55
   store ptr %i.fm, ptr %i.bn, align 8, !tbaa !228
   %i.fu = load i32, ptr %i.c, align 8, !tbaa !233
@@ -380,20 +380,20 @@ bb.w:                                             ; preds = %bb.v
   %i.jw = sext i32 %i.jv to i64
   %i.jx = getelementptr inbounds [4 x i8], ptr %i.ju, i64 %i.jw ; 2 uses
   %i.jy = load i32, ptr %i.jx, align 4, !tbaa !55 ; 2 uses
-  %i.jz = and i32 %i.jy, -65536
-  %i.ka = add i32 %i.jz, 65536
-  %i.kb = and i32 %i.jy, 65535
-  %10 = or disjoint i32 %i.ka, %i.kb
+  %i.jz = and i32 %i.jy, 2147450879
+  %i.ka = add nuw i32 %i.jz, 65536
+  %i.kb = and i32 %i.jy, -2147450880
+  %10 = xor i32 %i.ka, %i.kb
   store i32 %10, ptr %i.jx, align 4, !tbaa !55
   %i.kc = load ptr, ptr %.ptr.1, align 16, !tbaa !228 ; 2 uses
   %i.kd = load i32, ptr %i.w, align 4, !tbaa !229
   %i.ke = sext i32 %i.kd to i64
   %i.kf = getelementptr inbounds [4 x i8], ptr %i.kc, i64 %i.ke ; 2 uses
   %i.kg = load i32, ptr %i.kf, align 4, !tbaa !55 ; 2 uses
-  %i.kh = and i32 %i.kg, -65536
-  %i.ki = add i32 %i.kh, 65536
-  %i.kj = and i32 %i.kg, 65535
-  %11 = or disjoint i32 %i.ki, %i.kj
+  %i.kh = and i32 %i.kg, 2147450879
+  %i.ki = add nuw i32 %i.kh, 65536
+  %i.kj = and i32 %i.kg, -2147450880
+  %11 = xor i32 %i.ki, %i.kj
   store i32 %11, ptr %i.kf, align 4, !tbaa !55
   %.not579718 = icmp samesign ugt i64 %indvars.iv, %i.al
   br i1 %.not579718, label %._crit_edge722, label %.lr.ph721.preheader
@@ -796,10 +796,10 @@ bb.ay:                                            ; preds = %.preheader789, %bb.
   %i.sx = sext i32 %i.sw to i64
   %i.sy = getelementptr inbounds [4 x i8], ptr %i.ss, i64 %i.sx ; 2 uses
   %i.sz = load i32, ptr %i.sy, align 4, !tbaa !55 ; 2 uses
-  %i.ta = and i32 %i.sz, -65536
-  %i.tb = add i32 %i.ta, 65536
-  %i.tc = and i32 %i.sz, 65535
-  %12 = or disjoint i32 %i.tb, %i.tc
+  %i.ta = and i32 %i.sz, 2147450879
+  %i.tb = add nuw i32 %i.ta, 65536
+  %i.tc = and i32 %i.sz, -2147450880
+  %12 = xor i32 %i.tb, %i.tc
   store i32 %12, ptr %i.sy, align 4, !tbaa !55
   %i.td = sext i32 %i.st to i64                   ; 2 uses
   %i.te = getelementptr inbounds [4 x i8], ptr @_ZN10tetgenmesh10facepivot1E, i64 %i.td
@@ -844,10 +844,10 @@ bb.ba:                                            ; preds = %bb.az
   %i.ud = sext i32 %i.uc to i64
   %i.ue = getelementptr inbounds [4 x i8], ptr %.lcssa744771, i64 %i.ud ; 2 uses
   %i.uf = load i32, ptr %i.ue, align 4, !tbaa !55 ; 2 uses
-  %i.ug = and i32 %i.uf, -65536
-  %i.uh = add i32 %i.ug, 65536
-  %i.ui = and i32 %i.uf, 65535
-  %13 = or disjoint i32 %i.uh, %i.ui
+  %i.ug = and i32 %i.uf, 2147450879
+  %i.uh = add nuw i32 %i.ug, 65536
+  %i.ui = and i32 %i.uf, -2147450880
+  %13 = xor i32 %i.uh, %i.ui
   store i32 %13, ptr %i.ue, align 4, !tbaa !55
   store ptr %.lcssa744771, ptr %i.nf, align 8, !tbaa !228
   store i32 %storemerge, ptr %i.oi, align 8, !tbaa !233
@@ -1045,19 +1045,19 @@ bb.bd:                                            ; preds = %.split502, %.split
   %i.yt = sext i32 %i.ys to i64
   %i.yu = getelementptr inbounds [4 x i8], ptr %i.yc, i64 %i.yt ; 2 uses
   %i.yv = load i32, ptr %i.yu, align 4, !tbaa !55 ; 2 uses
-  %i.yw = and i32 %i.yv, -65536
-  %i.yx = add i32 %i.yw, 65536
-  %i.yy = and i32 %i.yv, 65535
-  %14 = or disjoint i32 %i.yx, %i.yy
+  %i.yw = and i32 %i.yv, 2147450879
+  %i.yx = add nuw i32 %i.yw, 65536
+  %i.yy = and i32 %i.yv, -2147450880
+  %14 = xor i32 %i.yx, %i.yy
   store i32 %14, ptr %i.yu, align 4, !tbaa !55
   %i.yz = load i32, ptr %i.w, align 4, !tbaa !229
   %i.za = sext i32 %i.yz to i64
   %i.zb = getelementptr inbounds [4 x i8], ptr %i.yl, i64 %i.za ; 2 uses
   %i.zc = load i32, ptr %i.zb, align 4, !tbaa !55 ; 2 uses
-  %i.zd = and i32 %i.zc, -65536
-  %i.ze = add i32 %i.zd, 65536
-  %i.zf = and i32 %i.zc, 65535
-  %15 = or disjoint i32 %i.ze, %i.zf
+  %i.zd = and i32 %i.zc, 2147450879
+  %i.ze = add nuw i32 %i.zd, 65536
+  %i.zf = and i32 %i.zc, -2147450880
+  %15 = xor i32 %i.ze, %i.zf
   store i32 %15, ptr %i.zb, align 4, !tbaa !55
   store ptr %i.yc, ptr %i.nf, align 8, !tbaa !228
   %i.zg = load i32, ptr %i.c, align 8, !tbaa !233
@@ -1460,10 +1460,10 @@ bb.ce:                                            ; preds = %bb.cd
   %i.aht = sext i32 %i.ahs to i64
   %i.ahu = getelementptr inbounds [4 x i8], ptr %i.ahr, i64 %i.aht ; 2 uses
   %i.ahv = load i32, ptr %i.ahu, align 4, !tbaa !55 ; 2 uses
-  %i.ahw = and i32 %i.ahv, -65536
-  %i.ahx = add i32 %i.ahw, 65536
-  %i.ahy = and i32 %i.ahv, 65535
-  %16 = or disjoint i32 %i.ahx, %i.ahy
+  %i.ahw = and i32 %i.ahv, 2147450879
+  %i.ahx = add nuw i32 %i.ahw, 65536
+  %i.ahy = and i32 %i.ahv, -2147450880
+  %16 = xor i32 %i.ahx, %i.ahy
   store i32 %16, ptr %i.ahu, align 4, !tbaa !55
   %i.ahz = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.aia = load ptr, ptr %i.ahz, align 8, !tbaa !228
@@ -1471,10 +1471,10 @@ bb.ce:                                            ; preds = %bb.cd
   %i.aic = sext i32 %i.aib to i64
   %i.aid = getelementptr inbounds [4 x i8], ptr %i.aia, i64 %i.aic ; 2 uses
   %i.aie = load i32, ptr %i.aid, align 4, !tbaa !55 ; 2 uses
-  %i.aif = and i32 %i.aie, -65536
-  %i.aig = add i32 %i.aif, 65536
-  %i.aih = and i32 %i.aie, 65535
-  %17 = or disjoint i32 %i.aig, %i.aih
+  %i.aif = and i32 %i.aie, 2147450879
+  %i.aig = add nuw i32 %i.aif, 65536
+  %i.aih = and i32 %i.aie, -2147450880
+  %17 = xor i32 %i.aig, %i.aih
   store i32 %17, ptr %i.aid, align 4, !tbaa !55
   %i.aii = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.aij = load ptr, ptr %i.aii, align 8, !tbaa !228
@@ -1482,10 +1482,10 @@ bb.ce:                                            ; preds = %bb.cd
   %i.ail = sext i32 %i.aik to i64
   %i.aim = getelementptr inbounds [4 x i8], ptr %i.aij, i64 %i.ail ; 2 uses
   %i.ain = load i32, ptr %i.aim, align 4, !tbaa !55 ; 2 uses
-  %i.aio = and i32 %i.ain, -65536
-  %i.aip = add i32 %i.aio, 65536
-  %i.aiq = and i32 %i.ain, 65535
-  %18 = or disjoint i32 %i.aip, %i.aiq
+  %i.aio = and i32 %i.ain, 2147450879
+  %i.aip = add nuw i32 %i.aio, 65536
+  %i.aiq = and i32 %i.ain, -2147450880
+  %18 = xor i32 %i.aip, %i.aiq
   store i32 %18, ptr %i.aim, align 4, !tbaa !55
   br label %.critedge602
 

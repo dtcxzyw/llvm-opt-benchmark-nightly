@@ -204,10 +204,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i: ; preds = %
   br i1 %i.lg, label %bb.bu, label %_ZN13duckdb_yyjsonL25yyjson_mut_arr_add_strcpyEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKc.exit, !prof !2576
 
 bb.bu:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i
-  %i.lh = and i64 %i.le, 254
-  %15 = and i64 %i.le, -256
-  %16 = add i64 %15, 256
-  %17 = or disjoint i64 %16, %i.lh
+  %i.lh = and i64 %i.le, 9223372036854775678
+  %15 = add nuw i64 %i.lh, 256
+  %16 = and i64 %i.le, -9223372036854775680
+  %17 = xor i64 %15, %16
   store i64 %17, ptr %.1.i98, align 8, !tbaa !2575
   %i.li = icmp ult i64 %i.le, 256
   br i1 %i.li, label %bb.bw, label %bb.bv
@@ -610,10 +610,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i: ; preds = %
   br i1 %i.ei, label %bb.af, label %_ZN13duckdb_yyjsonL22yyjson_mut_obj_add_strEPNS_14yyjson_mut_docEPNS_14yyjson_mut_valEPKcS5_.exit.invoke, !prof !2576
 
 bb.af:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i
-  %i.ej = and i64 %i.ee, 254
-  %4 = and i64 %i.ee, -256
-  %5 = add i64 %4, 256
-  %6 = or disjoint i64 %5, %i.ej
+  %i.ej = and i64 %i.ee, 9223372036854775678
+  %4 = add nuw i64 %i.ej, 256
+  %5 = and i64 %i.ee, -9223372036854775680
+  %6 = xor i64 %4, %5
   store i64 %6, ptr %.1.i26190, align 8, !tbaa !2575
   %i.ek = icmp ult i64 %i.ee, 256
   br i1 %i.ek, label %bb.ah, label %bb.ag
@@ -1016,10 +1016,10 @@ _ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i: ; preds = %
   br i1 %i.em, label %bb.aa, label %_ZN13duckdb_yyjsonL21yyjson_mut_arr_appendEPNS_14yyjson_mut_valES1_.exit, !prof !2576
 
 bb.aa:                                            ; preds = %_ZN13duckdb_yyjsonL17yyjson_mut_is_arrEPNS_14yyjson_mut_valE.exit.i
-  %i.en = and i64 %i.ei, 254
-  %4 = and i64 %i.ei, -256
-  %5 = add i64 %4, 256
-  %6 = or disjoint i64 %5, %i.en
+  %i.en = and i64 %i.ei, 9223372036854775678
+  %4 = add nuw i64 %i.en, 256
+  %5 = and i64 %i.ei, -9223372036854775680
+  %6 = xor i64 %4, %5
   store i64 %6, ptr %.1.i24, align 8, !tbaa !2575
   %i.eo = icmp ult i64 %i.ei, 256
   br i1 %i.eo, label %bb.ac, label %bb.ab

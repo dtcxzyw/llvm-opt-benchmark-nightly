@@ -176,10 +176,10 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
   %i.am = phi i32 [ %i.ab, %bb.c ], [ %.pre, %bb.d ], [ 1048576, %bb.b ] ; 3 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.w, i64 8 ; 3 uses
   %i.ao = and i32 %i.am, 65535
-  %7 = add i32 %i.am, 1
-  %8 = and i32 %7, 65535
-  %i.ap = and i32 %i.am, -65536
-  %9 = or disjoint i32 %8, %i.ap
+  %7 = and i32 %i.am, 2147450879
+  %8 = add nuw nsw i32 %7, 1
+  %i.ap = and i32 %i.am, -2147450880
+  %9 = xor i32 %8, %i.ap
   store i32 %9, ptr %i.an, align 8
   %i.aq = zext nneg i32 %i.ao to i64              ; 3 uses
   %i.ar = getelementptr inbounds nuw [12 x i8], ptr %i.al, i64 %i.aq ; 3 uses
@@ -582,14 +582,15 @@ bb.r:                                             ; preds = %bb.q, %bb.h, %bb.g,
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 12
   tail call void @llvm.memmove.p0.p0.i64(ptr align 4 %i.ev, ptr nonnull align 4 %i.ew, i64 %i.eu, i1 false)
   %i.ex = load i32, ptr %i.x, align 8             ; 2 uses
-  %i.ey = add i32 %i.ex, 65535
-  %i.ez = and i32 %i.ey, 65535
-  %7 = and i32 %i.ex, -65536
-  %8 = or disjoint i32 %i.ez, %7
+  %7 = and i32 %i.ex, 2147450879
+  %i.ey = add nuw nsw i32 %7, 32767
+  %i.ez = and i32 %i.ex, -2147450880
+  %8 = xor i32 %i.ez, %i.ey
+  %9 = xor i32 %8, 32768
   br label %bb.s
 
 bb.s:                                             ; preds = %._crit_edge137, %bb.b
-  %storemerge = phi i32 [ %8, %._crit_edge137 ], [ %i.ab, %bb.b ]
+  %storemerge = phi i32 [ %9, %._crit_edge137 ], [ %i.ab, %bb.b ]
   %.091 = phi i32 [ %.088.lcssa, %._crit_edge137 ], [ 0, %bb.b ]
   store i32 %storemerge, ptr %i.x, align 8
   ret i32 %.091

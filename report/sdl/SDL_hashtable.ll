@@ -204,11 +204,12 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.02126.i, ptr noundef nonnull align 8 dereferenceable(24) %i.bk, i64 24, i1 false)
   %i.bm = getelementptr inbounds nuw i8, ptr %.02126.i, i64 20 ; 2 uses
   %i.bn = load i32, ptr %i.bm, align 4            ; 2 uses
-  %i.bo = add i32 %i.bn, 2147483647
-  %i.bp = and i32 %i.bo, 2147483647
-  %5 = and i32 %i.bn, -2147483648
-  %6 = or disjoint i32 %i.bp, %5
-  store i32 %6, ptr %i.bm, align 4
+  %5 = and i32 %i.bn, 1073741823
+  %i.bo = add nuw nsw i32 %5, 1073741823
+  %i.bp = and i32 %i.bn, -1073741824
+  %6 = xor i32 %i.bp, %i.bo
+  %7 = xor i32 %6, 1073741824
+  store i32 %7, ptr %i.bm, align 4
   %i.bq = add i32 %i.bl, 1
   %i.br = and i32 %i.bq, %i.am                    ; 2 uses
   %i.bs = zext i32 %i.br to i64
@@ -611,11 +612,12 @@ bb.i:                                             ; preds = %bb.h, %find_first_i
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.02126.i, ptr noundef nonnull align 8 dereferenceable(24) %i.bk, i64 24, i1 false)
   %i.bm = getelementptr inbounds nuw i8, ptr %.02126.i, i64 20 ; 2 uses
   %i.bn = load i32, ptr %i.bm, align 4            ; 2 uses
-  %i.bo = add i32 %i.bn, 2147483647
-  %i.bp = and i32 %i.bo, 2147483647
-  %2 = and i32 %i.bn, -2147483648
-  %3 = or disjoint i32 %i.bp, %2
-  store i32 %3, ptr %i.bm, align 4
+  %2 = and i32 %i.bn, 1073741823
+  %i.bo = add nuw nsw i32 %2, 1073741823
+  %i.bp = and i32 %i.bn, -1073741824
+  %3 = xor i32 %i.bp, %i.bo
+  %4 = xor i32 %3, 1073741824
+  store i32 %4, ptr %i.bm, align 4
   %i.bq = add i32 %i.bl, 1
   %i.br = and i32 %i.bq, %i.am                    ; 2 uses
   %i.bs = zext i32 %i.br to i64

@@ -205,10 +205,11 @@ bb.aj:                                            ; preds = %bb.ai
   %i.cy = add nsw i8 %i.cw, 5                     ; 2 uses
   %i.cz = zext i8 %i.cy to i32                    ; 2 uses
   %i.da = shl nuw i32 1, %i.cz                    ; 2 uses
-  %i.db = and i32 %i.da, 65280
-  %i.dc = add nuw i32 %i.da, 225
-  %i.dd = and i32 %i.dc, 255
-  %9 = or disjoint i32 %i.dd, %i.db
+  %i.db = and i32 %i.da, 32639
+  %i.dc = add nuw nsw i32 %i.db, 97
+  %i.dd = and i32 %i.da, 32896
+  %9 = xor i32 %i.dd, %i.dc
+  %10 = xor i32 %9, 128
   br label %bb.al
 
 bb.ak:                                            ; preds = %bb.ai
@@ -220,7 +221,7 @@ bb.ak:                                            ; preds = %bb.ai
 
 bb.al:                                            ; preds = %bb.ak, %bb.aj
   %.pre-phi.i = phi i32 [ %i.df, %bb.ak ], [ %i.cz, %bb.aj ] ; 2 uses
-  %.0197.i = phi i32 [ %i.dh, %bb.ak ], [ %9, %bb.aj ]
+  %.0197.i = phi i32 [ %i.dh, %bb.ak ], [ %10, %bb.aj ]
   %.0193.i = phi i8 [ %i.de, %bb.ak ], [ %i.cy, %bb.aj ] ; 4 uses
   %i.di = sub nsw i32 32, %.pre-phi.i
   %i.dj = lshr i32 %i.ct, %i.di                   ; 3 uses

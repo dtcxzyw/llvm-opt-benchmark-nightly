@@ -204,15 +204,18 @@ _ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit468: ; preds
 
 ._crit_edge1330:                                  ; preds = %bb.bk, %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit468
   %.sroa.8.0.lcssa = phi i64 [ 0, %_ZNSt6vectorIS_IN2cv6Point_IiEESaIS2_EESaIS4_EE9push_backERKS4_.exit468 ], [ %.sroa.9.0.i, %bb.bk ] ; 2 uses
+  %79 = and i64 %.sroa.8.0.lcssa, 9223372034707292159
+  %80 = add nuw nsw i64 %79, 10                   ; 2 uses
+  %81 = and i64 %.sroa.8.0.lcssa, 2147483648
+  %.sroa.8.12.insert.mask = xor i64 %80, %81
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #19
-  %sh.diff = lshr i64 %.sroa.8.0.lcssa, 31
-  %tr.sh.diff = trunc i64 %sh.diff to i32
+  %sh.diff = lshr i64 %80, 31
+  %tr.sh.diff = trunc nuw i64 %sh.diff to i32
   %i.acw = and i32 %tr.sh.diff, -2
   %i.acx = add i32 %i.acw, 20
-  %i.acy = trunc i64 %.sroa.8.0.lcssa to i32
-  %.sroa.8.8.extract.trunc = shl i32 %i.acy, 1
-  %79 = add i32 %.sroa.8.8.extract.trunc, 20
-  invoke void @_ZN2cv3Mat5zerosEiii(ptr dead_on_unwind nonnull writable sret(%"class.cv::MatExpr") align 8 %29, i32 noundef %i.acx, i32 noundef %79, i32 noundef 64)
+  %i.acy = trunc i64 %.sroa.8.12.insert.mask to i32
+  %.sroa.8.8.extract.trunc = shl nsw i32 %i.acy, 1
+  invoke void @_ZN2cv3Mat5zerosEiii(ptr dead_on_unwind nonnull writable sret(%"class.cv::MatExpr") align 8 %29, i32 noundef %i.acx, i32 noundef %.sroa.8.8.extract.trunc, i32 noundef 64)
           to label %bb.bl unwind label %bb.bu
 
 .loopexit.split-lp876.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN2cv6Point_IiEESaIS2_EE12_M_check_lenEmPKc.exit.i.i, %_ZNSt15__new_allocatorIN2cv6Point_IiEEE8allocateEmPKv.exit.i.i.i.i, %bb.bd, %_ZNSt15__new_allocatorIN2cv6Point_IiEEE8allocateEmPKv.exit.i.i.i.i.i456, %bb.ad, %_ZNSt15__new_allocatorIN2cv6Point_IiEEE8allocateEmPKv.exit.i.i.i.i.i394, %.noexc.i.i.invoke, %bb.az

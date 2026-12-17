@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %bb.c
 _ZN4llvh12DenseMapInfoINS_9StringRefEE7isEqualES1_S1_.exit: ; preds = %bb.c, %bb.d, %bb.b
   %.0 = phi ptr [ %3, %bb.c ], [ %i.t, %bb.d ], [ %i.n, %bb.b ] ; 2 uses
   %i.u = load i32, ptr %0, align 8                ; 2 uses
-  %i.v = and i32 %i.u, -2
-  %i.w = add i32 %i.v, 2
-  %i.x = and i32 %i.u, 1
-  %4 = or disjoint i32 %i.w, %i.x
+  %i.v = and i32 %i.u, 2147483646
+  %i.w = add nuw i32 %i.v, 2
+  %i.x = and i32 %i.u, -2147483647
+  %4 = xor i32 %i.w, %i.x
   store i32 %4, ptr %0, align 8
   %.sroa.01.0.copyload = load ptr, ptr %.0, align 8, !tbaa !468
   %i.y = icmp eq ptr %.sroa.01.0.copyload, inttoptr (i64 -1 to ptr)
@@ -369,10 +369,10 @@ bb.e:                                             ; preds = %_ZN4llvh12DenseMapI
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #26
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aw, ptr noundef nonnull align 8 dereferenceable(16) %.028.i, i64 16, i1 false), !tbaa.struct !594
   %i.ax = load i32, ptr %0, align 8               ; 2 uses
-  %i.ay = and i32 %i.ax, -2
-  %i.az = add i32 %i.ay, 2
-  %i.ba = and i32 %i.ax, 1
-  %3 = or disjoint i32 %i.az, %i.ba
+  %i.ay = and i32 %i.ax, 2147483646
+  %i.az = add nuw i32 %i.ay, 2
+  %i.ba = and i32 %i.ax, -2147483647
+  %3 = xor i32 %i.az, %i.ba
   store i32 %3, ptr %0, align 8
   br label %bb.f
 
@@ -541,10 +541,10 @@ bb.n:                                             ; preds = %_ZN4llvh12DenseMapI
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #26
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ck, ptr noundef nonnull align 8 dereferenceable(16) %.028.i56, i64 16, i1 false), !tbaa.struct !594
   %i.cl = load i32, ptr %0, align 8               ; 2 uses
-  %i.cm = and i32 %i.cl, -2
-  %i.cn = add i32 %i.cm, 2
-  %i.co = and i32 %i.cl, 1
-  %4 = or disjoint i32 %i.cn, %i.co
+  %i.cm = and i32 %i.cl, 2147483646
+  %i.cn = add nuw i32 %i.cm, 2
+  %i.co = and i32 %i.cl, -2147483647
+  %4 = xor i32 %i.cn, %i.co
   store i32 %4, ptr %0, align 8
   br label %bb.o
 

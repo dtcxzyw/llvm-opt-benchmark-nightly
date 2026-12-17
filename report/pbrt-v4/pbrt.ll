@@ -202,11 +202,10 @@ bb.ag:                                            ; preds = %.noexc.i868
 
 _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.aa
   %i.mk = load i64, ptr %i.lp, align 4            ; 3 uses
-  %99 = add i64 %i.mk, 1
-  %i.ml = and i64 %i.mk, -4294967296
-  %.sroa.2.0.insert.ext.i16.i = add i64 %i.ml, 4294967296
-  %.sroa.09.0.insert.ext.i18.i = and i64 %99, 4294967295
-  %.sroa.09.0.insert.insert.i19.i = or disjoint i64 %.sroa.2.0.insert.ext.i16.i, %.sroa.09.0.insert.ext.i18.i
+  %i.ml = and i64 %i.mk, 9223372034707292159
+  %.sroa.2.0.insert.ext.i16.i = add nuw i64 %i.ml, 4294967297
+  %.sroa.09.0.insert.ext.i18.i = and i64 %i.mk, -9223372034707292160
+  %.sroa.09.0.insert.insert.i19.i = xor i64 %.sroa.2.0.insert.ext.i16.i, %.sroa.09.0.insert.ext.i18.i
   store i64 %i.mk, ptr %i.hx, align 4
   store i64 %.sroa.09.0.insert.insert.i19.i, ptr %.sroa.51482.0..sroa_idx, align 4
   store i8 1, ptr %i.ao, align 4, !tbaa !109

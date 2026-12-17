@@ -205,10 +205,10 @@ bb.o:                                             ; preds = %_ZN5folly3f146detai
 
 _ZN5folly3f146detail8F14TableINS1_20ValueContainerPolicyIPKN8facebook5velox6BufferEvvvvEEE13insertAtBlankIJS8_EEEvNS1_11F14ItemIterIPNS1_8F14ChunkIS8_EEEESt4pairImmEDpOT_.exit: ; preds = %_ZN5folly3f146detail8F14ChunkIPKN8facebook5velox6BufferEE6setTagEmm.exit, %bb.o
   %i.cb = load i64, ptr %i.a, align 8, !tbaa !1473 ; 2 uses
-  %i.cc = and i64 %i.cb, -256
-  %i.cd = add i64 %i.cc, 256
-  %i.ce = and i64 %i.cb, 255
-  %6 = or disjoint i64 %i.cd, %i.ce
+  %i.cc = and i64 %i.cb, 9223372036854775679
+  %i.cd = add nuw i64 %i.cc, 256
+  %i.ce = and i64 %i.cb, -9223372036854775680
+  %6 = xor i64 %i.cd, %i.ce
   store i64 %6, ptr %i.a, align 8, !tbaa !1473
   br label %bb.p
 

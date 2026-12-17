@@ -204,14 +204,15 @@ bb.g:                                             ; preds = %_ZN5Catch16Assertio
 
 _ZN5Catch16AssertionHandlerD2Ev.exit129:          ; preds = %_ZN5Catch16AssertionHandlerD2Ev.exit127, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #12
-  %i.cl = load i32, ptr %i.aq, align 8            ; 3 uses
-  %i.cm = add i32 %i.cl, 10
-  %i.cn = and i32 %i.cm, 8191
-  %50 = and i32 %i.cl, -67108864
-  %51 = or disjoint i32 %i.cn, %50
-  %52 = add i32 %i.cl, 81920
-  %53 = and i32 %52, 67100672
-  %i.co = or disjoint i32 %51, %53
+  %i.cl = load i32, ptr %i.aq, align 8            ; 2 uses
+  %50 = and i32 %i.cl, 2147479551                 ; 2 uses
+  %i.cm = add nuw nsw i32 %50, 10
+  %i.cn = and i32 %i.cl, -2147479552
+  %51 = add nuw i32 %50, 81930
+  %52 = and i32 %51, 67100672
+  %.masked = and i32 %i.cm, 2080382975
+  %53 = xor i32 %.masked, %i.cn
+  %i.co = or disjoint i32 %53, %52
   store i32 %i.co, ptr %i.aq, align 8
   call void @_Z35rcFilterLowHangingWalkableObstaclesP9rcContextiR13rcHeightfield(ptr noundef nonnull %0, i32 noundef 5, ptr noundef nonnull align 8 dereferenceable(64) %1) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #12

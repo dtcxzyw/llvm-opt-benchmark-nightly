@@ -204,15 +204,16 @@ bb.g:                                             ; preds = %bb.f
   %.sroa.084.4.extract.shift = lshr i64 %i.i, 32
   %.sroa.084.4.extract.trunc = trunc nuw i64 %.sroa.084.4.extract.shift to i32 ; 2 uses
   %.sroa.10.8.extract.trunc = trunc i64 %i.j to i32 ; 2 uses
-  %20 = add i64 %i.j, 4294967295
   %.sroa.10.12.extract.shift = lshr i64 %i.j, 32
   %.sroa.10.12.extract.trunc = trunc nuw i64 %.sroa.10.12.extract.shift to i32
   %.sroa.2.0.insert.shift.i = and i64 %i.i, -4294967296
   %.sroa.06.0.insert.ext.i = zext i32 %i.r to i64
   %.sroa.06.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.shift.i, %.sroa.06.0.insert.ext.i
-  %.sroa.5.8.insert.shift.i = and i64 %i.j, -4294967296
-  %.sroa.3.8.insert.ext.i = and i64 %20, 4294967295
-  %.sroa.3.8.insert.insert.i = or disjoint i64 %.sroa.3.8.insert.ext.i, %.sroa.5.8.insert.shift.i
+  %.sroa.5.8.insert.shift.i = and i64 %i.j, 9223372034707292159
+  %20 = add nuw nsw i64 %.sroa.5.8.insert.shift.i, 2147483647
+  %.sroa.3.8.insert.ext.i = and i64 %i.j, -9223372034707292160
+  %21 = xor i64 %.sroa.3.8.insert.ext.i, %20
+  %.sroa.3.8.insert.insert.i = xor i64 %21, 2147483648
   store i64 %.sroa.06.0.insert.insert.i, ptr %6, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 %.sroa.3.8.insert.insert.i, ptr %i.s, align 8

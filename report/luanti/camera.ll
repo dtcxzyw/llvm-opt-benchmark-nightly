@@ -205,10 +205,10 @@ _ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.threa
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 8
   %i.hy = load ptr, ptr %i.hx, align 8
   %i.hz = invoke i64 %i.hy(ptr noundef nonnull align 8 dereferenceable(8) %i.hb, ptr noundef %i.hv)
-          to label %bb.o unwind label %bb.t       ; 4 uses
+          to label %bb.o unwind label %bb.t       ; 5 uses
 
 bb.o:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.thread.i.i.i
-  %.sroa.05.0.extract.trunc = trunc i64 %i.hz to i32 ; 2 uses
+  %.sroa.05.0.extract.trunc = trunc i64 %i.hz to i32
   %i.ia = load ptr, ptr %3, align 8, !tbaa !329   ; 2 uses
   %i.ib = icmp eq ptr %i.ia, %i.ed
   br i1 %i.ib, label %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.thread.i.i, label %_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE11_M_is_localEv.exit.i.i
@@ -273,13 +273,17 @@ _ZNK7Nametag10getBgColorEb.exit:                  ; preds = %_ZNKSt7__cxx1112bas
 
 bb.q:                                             ; preds = %_ZNK7Nametag10getBgColorEb.exit.thread299, %_ZNK7Nametag10getBgColorEb.exit
   %.sroa.0.0.i302 = phi i32 [ %spec.select.i, %_ZNK7Nametag10getBgColorEb.exit.thread299 ], [ %i.jn, %_ZNK7Nametag10getBgColorEb.exit ]
+  %8 = and i64 %i.hz, 9223372034707292159
+  %9 = add nuw nsw i64 %8, 2
+  %10 = and i64 %i.hz, -9223372034707292160
+  %.sroa.6.12.insert.insert = xor i64 %9, %10     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   %i.jo = extractelement <2 x i32> %i.is, i64 0   ; 2 uses
   %i.jp = add nsw i32 %i.jo, -2
-  %.sroa.8.8.extract.trunc.i = add i32 %.sroa.05.0.extract.trunc, 2
-  %i.jq = add nsw i32 %.sroa.8.8.extract.trunc.i, %i.jo
+  %.sroa.8.8.extract.trunc.i = trunc i64 %.sroa.6.12.insert.insert to i32
+  %i.jq = add nsw i32 %i.jo, %.sroa.8.8.extract.trunc.i
   %.sroa.8.8.insert.ext.i = zext i32 %i.jq to i64
-  %.sroa.8.12.extract.shift.i = lshr i64 %i.hz, 32
+  %.sroa.8.12.extract.shift.i = lshr i64 %.sroa.6.12.insert.insert, 32
   %.sroa.8.12.extract.trunc.i = trunc nuw i64 %.sroa.8.12.extract.shift.i to i32
   %i.jr = extractelement <2 x i32> %i.is, i64 1   ; 2 uses
   %i.js = add nsw i32 %i.jr, %.sroa.8.12.extract.trunc.i

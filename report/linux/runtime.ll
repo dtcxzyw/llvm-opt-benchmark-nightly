@@ -202,11 +202,11 @@ bb.c:                                             ; preds = %bb.b
 
 ._crit_edge:                                      ; preds = %bb.b
   %i.k = getelementptr i8, ptr %0, i64 464        ; 2 uses
-  %narrow = add i16 %i.i, 1
-  %2 = and i16 %narrow, 7
-  %i.l = and i16 %i.i, -8
-  %3 = or disjoint i16 %2, %i.l
-  store i16 %3, ptr %i.k, align 8
+  %2 = and i16 %i.i, 32763
+  %3 = add nuw nsw i16 %2, 1
+  %i.l = and i16 %i.i, -32764
+  %4 = xor i16 %3, %i.l
+  store i16 %4, ptr %i.k, align 8
   tail call void @_raw_spin_unlock_irqrestore(ptr noundef %i.d, i64 noundef %i.e) #7
   %i.m = icmp eq i32 %1, 0
   br i1 %i.m, label %bb.d, label %bb.k
@@ -609,11 +609,11 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %narrow = add i16 %i.c, 1
-  %2 = and i16 %narrow, 7
-  %i.e = and i16 %i.c, -8
-  %3 = or disjoint i16 %2, %i.e
-  store i16 %3, ptr %i.b, align 8
+  %2 = and i16 %i.c, 32763
+  %3 = add nuw nsw i16 %2, 1
+  %i.e = and i16 %i.c, -32764
+  %4 = xor i16 %3, %i.e
+  store i16 %4, ptr %i.b, align 8
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
@@ -680,11 +680,11 @@ bb.f:                                             ; preds = %pm_runtime_put_noid
 update_pm_runtime_accounting.exit:                ; preds = %pm_runtime_put_noidle.exit, %bb.f, %.sink.split.i
   %i.ah = load i16, ptr %i.b, align 8             ; 3 uses
   %i.ai = and i16 %i.ah, 7
-  %4 = add i16 %i.ah, 1
-  %5 = and i16 %4, 7
-  %i.aj = and i16 %i.ah, -8
-  %6 = or disjoint i16 %5, %i.aj
-  store i16 %6, ptr %i.b, align 8
+  %5 = and i16 %i.ah, 32763
+  %6 = add nuw nsw i16 %5, 1
+  %i.aj = and i16 %i.ah, -32764
+  %7 = xor i16 %6, %i.aj
+  store i16 %7, ptr %i.b, align 8
   %.not15 = icmp eq i16 %i.ai, 0
   br i1 %.not15, label %bb.g, label %bb.h
 

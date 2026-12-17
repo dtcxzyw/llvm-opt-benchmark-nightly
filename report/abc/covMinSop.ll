@@ -205,11 +205,12 @@ bb.x:                                             ; preds = %Min_CoverContainsCu
   %i.eh = xor i32 %i.eg, %i.ef
   store i32 %i.eh, ptr %i.bx, align 4, !tbaa !26
   %i.ei = load i32, ptr %i.ba, align 8            ; 2 uses
-  %i.ej = and i32 %i.ei, -4194304
-  %i.ek = add i32 %i.ej, -8388608
-  %i.el = and i32 %i.ei, 4194303
-  %1 = or disjoint i32 %i.ek, %i.el
-  store i32 %1, ptr %i.ba, align 8
+  %i.ej = and i32 %i.ei, 2145386495
+  %i.ek = add nuw i32 %i.ej, 2139095040
+  %i.el = and i32 %i.ei, -2145386496
+  %1 = xor i32 %i.el, %i.ek
+  %2 = xor i32 %1, -2147483648
+  store i32 %2, ptr %i.ba, align 8
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.y, %bb.x
@@ -344,12 +345,12 @@ bb.ak:                                            ; preds = %bb.aj
   store i32 %i.gh, ptr %i.gf, align 4, !tbaa !26
   %i.gi = getelementptr inbounds nuw i8, ptr %.2232.i, i64 8 ; 11 uses
   %i.gj = load i32, ptr %i.gi, align 8            ; 2 uses
-  %i.gk = and i32 %i.gj, -4194304
-  %i.gl = add i32 %i.gk, 4194304                  ; 2 uses
-  %i.gm = and i32 %i.gj, 4194303
-  %2 = or disjoint i32 %i.gl, %i.gm
-  store i32 %2, ptr %i.gi, align 8
-  %i.gn = lshr exact i32 %i.gl, 22
+  %i.gk = and i32 %i.gj, 2145386495
+  %i.gl = add nuw i32 %i.gk, 4194304
+  %i.gm = and i32 %i.gj, -2145386496
+  %3 = xor i32 %i.gl, %i.gm                       ; 2 uses
+  store i32 %3, ptr %i.gi, align 8
+  %i.gn = lshr i32 %3, 22
   %i.go = load ptr, ptr %i.f, align 8, !tbaa !19
   %i.gp = add nuw nsw i32 %i.gn, 1
   %wide.trip.count.i288.i = zext nneg i32 %i.gp to i64
@@ -472,11 +473,11 @@ bb.as:                                            ; preds = %Min_CoverContainsCu
   %i.ir = xor i32 %i.im, %i.iq
   store i32 %i.ir, ptr %i.ip, align 4, !tbaa !26
   %i.is = load i32, ptr %i.gi, align 8            ; 2 uses
-  %i.it = and i32 %i.is, -4194304
-  %i.iu = add i32 %i.it, 4194304
-  %i.iv = and i32 %i.is, 4194303
-  %3 = or disjoint i32 %i.iu, %i.iv
-  store i32 %3, ptr %i.gi, align 8
+  %i.it = and i32 %i.is, 2145386495
+  %i.iu = add nuw i32 %i.it, 4194304
+  %i.iv = and i32 %i.is, -2145386496
+  %4 = xor i32 %i.iu, %i.iv
+  store i32 %4, ptr %i.gi, align 8
   %i.iw = load i32, ptr %i.c, align 8, !tbaa !18
   br label %bb.at
 
@@ -531,11 +532,11 @@ bb.au:                                            ; preds = %Min_SopAddCube.exit
   store i32 %i.kb, ptr %i.jz, align 4, !tbaa !26
   %i.kc = getelementptr inbounds nuw i8, ptr %.3.i, i64 8 ; 2 uses
   %i.kd = load i32, ptr %i.kc, align 8            ; 2 uses
-  %i.ke = and i32 %i.kd, -4194304
-  %i.kf = add i32 %i.ke, 4194304
-  %i.kg = and i32 %i.kd, 4194303
-  %4 = or disjoint i32 %i.kf, %i.kg
-  store i32 %4, ptr %i.kc, align 8
+  %i.ke = and i32 %i.kd, 2145386495
+  %i.kf = add nuw i32 %i.ke, 4194304
+  %i.kg = and i32 %i.kd, -2145386496
+  %5 = xor i32 %i.kf, %i.kg
+  store i32 %5, ptr %i.kc, align 8
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.av, %bb.au
@@ -641,11 +642,11 @@ Min_CoverContainsCube.exit341.i:                  ; preds = %._crit_edge.i335.i
   store i32 %i.lx, ptr %i.lv, align 4, !tbaa !26
   %i.ly = getelementptr inbounds nuw i8, ptr %.2232.i, i64 8 ; 2 uses
   %i.lz = load i32, ptr %i.ly, align 8            ; 2 uses
-  %i.ma = and i32 %i.lz, -4194304
-  %i.mb = add i32 %i.ma, 4194304
-  %i.mc = and i32 %i.lz, 4194303
-  %5 = or disjoint i32 %i.mb, %i.mc
-  store i32 %5, ptr %i.ly, align 8
+  %i.ma = and i32 %i.lz, 2145386495
+  %i.mb = add nuw i32 %i.ma, 4194304
+  %i.mc = and i32 %i.lz, -2145386496
+  %6 = xor i32 %i.mb, %i.mc
+  store i32 %6, ptr %i.ly, align 8
   %i.md = load i32, ptr %i.b, align 4, !tbaa !26  ; 2 uses
   %i.me = xor i32 %.1216.i, 3
   %i.mf = shl nsw i32 %i.md, 1

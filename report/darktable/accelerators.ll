@@ -204,10 +204,10 @@ bb.z:                                             ; preds = %bb.y
 bb.aa:                                            ; preds = %bb.z
   call fastcc void @_interrupt_delayed_release(i32 noundef 0)
   %i.cy = load i16, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 20), align 4 ; 2 uses
-  %narrow = add i16 %i.cy, 2
-  %5 = and i16 %narrow, 7
-  %i.cz = and i16 %i.cy, -8
-  %6 = or disjoint i16 %5, %i.cz
+  %5 = and i16 %i.cy, 32763
+  %6 = add nuw nsw i16 %5, 2
+  %i.cz = and i16 %i.cy, -32764
+  %7 = xor i16 %6, %i.cz
   br label %_interrupt_delayed_release.exit.sink.split
 
 bb.ab:                                            ; preds = %.thread, %bb.z, %bb.y
@@ -229,7 +229,7 @@ bb.ac:                                            ; preds = %bb.ab
   br label %_interrupt_delayed_release.exit.sink.split
 
 _interrupt_delayed_release.exit.sink.split:       ; preds = %bb.aa, %bb.ac
-  %.sink = phi i16 [ %i.dj, %bb.ac ], [ %6, %bb.aa ]
+  %.sink = phi i16 [ %i.dj, %bb.ac ], [ %7, %bb.aa ]
   store i16 %.sink, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 20), align 4
   br label %_interrupt_delayed_release.exit
 

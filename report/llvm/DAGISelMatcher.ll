@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZNK4llvm12ScopeMatcher9printImplERNS_11raw_ostreamENS_6indentE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(104) %0, ptr noundef nonnull align 8 dereferenceable(48) %1, i64 %2) unnamed_addr #1 align 2 {
 bb.a:
-  %.sroa.019.0.extract.trunc = trunc i64 %2 to i32 ; 2 uses
+  %.sroa.019.0.extract.trunc = trunc i64 %2 to i32
   %.sroa.422.0.extract.shift = lshr i64 %2, 32
   %.sroa.422.0.extract.trunc = trunc nuw i64 %.sroa.422.0.extract.shift to i32 ; 2 uses
   %i.a = mul i32 %.sroa.422.0.extract.trunc, %.sroa.019.0.extract.trunc
@@ -240,7 +240,11 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.b, %bb.c
   br i1 %.not25, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
-  %.sroa.0.0.extract.trunc = add i32 %.sroa.019.0.extract.trunc, 1
+  %3 = and i64 %2, 2147483647
+  %4 = add nuw nsw i64 %3, 1
+  %5 = and i64 %2, 2147483648
+  %.sroa.0.0.insert.insert.i = xor i64 %4, %5
+  %.sroa.0.0.extract.trunc = trunc nuw i64 %.sroa.0.0.insert.insert.i to i32
   %i.t = mul i32 %.sroa.0.0.extract.trunc, %.sroa.422.0.extract.trunc
   br label %bb.d
 

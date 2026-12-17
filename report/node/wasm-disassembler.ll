@@ -205,9 +205,12 @@ _ZN2v88internal4wasm22MultiLineStringBuilder8NextLineEj.exit: ; preds = %bb.b, %
   store i32 %3, ptr %i.s, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #20
   %i.v = load ptr, ptr %0, align 8, !nonnull !1172, !align !1173 ; 3 uses
-  %4 = shl i64 %2, 32
-  %i.w = add i64 %4, 8589934592
-  %i.x = ashr exact i64 %i.w, 32                  ; 5 uses
+  %4 = and i64 %2, 2147483647
+  %i.w = add nuw nsw i64 %4, 2
+  %5 = and i64 %2, 2147483648
+  %.sroa.0.0.insert.insert.i = xor i64 %i.w, %5
+  %6 = shl nuw i64 %.sroa.0.0.insert.insert.i, 32
+  %i.x = ashr exact i64 %6, 32                    ; 5 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 296 ; 3 uses
   %i.z = load i64, ptr %i.y, align 8              ; 2 uses
   %i.aa = icmp ult i64 %i.z, %i.x

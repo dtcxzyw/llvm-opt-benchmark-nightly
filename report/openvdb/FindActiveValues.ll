@@ -205,12 +205,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2582
@@ -270,12 +269,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(33) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2583
@@ -678,12 +676,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2641
@@ -743,12 +740,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(33) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2642
@@ -1151,12 +1147,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2725
@@ -1216,12 +1211,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(37) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2726
@@ -1624,12 +1618,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2795
@@ -1689,12 +1682,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(33) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2796
@@ -2097,12 +2089,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2866
@@ -2162,12 +2153,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(37) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2867
@@ -2570,12 +2560,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !2937
@@ -2635,12 +2624,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(41) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !2938
@@ -3043,12 +3031,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !3008
@@ -3108,12 +3095,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(53) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !3009
@@ -3516,12 +3502,11 @@ bb.d:                                             ; preds = %.lr.ph, %_ZN7openvd
   br i1 %.not.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %4 = add i64 %.sroa.01.0.copyload.i, 4095
   %i.ac = add nsw i32 %.sroa.22.0.copyload.i, 4095
-  %i.ad = and i64 %.sroa.01.0.copyload.i, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i = add i64 %i.ad, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %4, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
+  %i.ad = and i64 %.sroa.01.0.copyload.i, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i = add nuw i64 %i.ad, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i = and i64 %.sroa.01.0.copyload.i, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i, %.sroa.0.0.insert.ext.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(12) %2, i64 12, i1 false), !tbaa.struct !582
   %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i, ptr %i.ae, align 4, !tbaa !283, !alias.scope !3084
@@ -3581,12 +3566,11 @@ bb.h:                                             ; preds = %.lr.ph54, %_ZN7open
   br i1 %.not.i27, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %5 = add i64 %.sroa.01.0.copyload.i22, 4095
   %i.aq = add nsw i32 %.sroa.22.0.copyload.i24, 4095
-  %i.ar = and i64 %.sroa.01.0.copyload.i22, -4294967296
-  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add i64 %i.ar, 17587891077120
-  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %5, 4294967295
-  %.sroa.0.0.insert.insert.i.i.i.i.i31 = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
+  %i.ar = and i64 %.sroa.01.0.copyload.i22, 9223372034707292159
+  %.sroa.2.0.insert.ext.i.i.i.i.i28 = add nuw i64 %i.ar, 17587891081215
+  %.sroa.0.0.insert.ext.i.i.i.i.i30 = and i64 %.sroa.01.0.copyload.i22, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i.i.i.i31 = xor i64 %.sroa.2.0.insert.ext.i.i.i.i.i28, %.sroa.0.0.insert.ext.i.i.i.i.i30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(41) %i.ao, ptr noundef nonnull align 8 dereferenceable(12) %3, i64 12, i1 false), !tbaa.struct !582
   %i.as = getelementptr inbounds nuw i8, ptr %i.ao, i64 12
   store i64 %.sroa.0.0.insert.insert.i.i.i.i.i31, ptr %i.as, align 4, !tbaa !283, !alias.scope !3085

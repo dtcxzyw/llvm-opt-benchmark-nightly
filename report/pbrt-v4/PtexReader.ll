@@ -204,7 +204,6 @@ bb.p:                                             ; preds = %bb.p, %.thread
   br i1 %.not.not.i.i, label %bb.p, label %_ZN4Ptex4v2_411PtexHashMapINS0_10PtexReader12ReductionKeyEPNS2_8FaceDataEE10getEntriesEv.exit.i
 
 _ZN4Ptex4v2_411PtexHashMapINS0_10PtexReader12ReductionKeyEPNS2_8FaceDataEE10getEntriesEv.exit.i: ; preds = %bb.p
-  %.sroa.13.0.insert.shift155 = and i16 %2, 32512 ; 3 uses
   %.sroa.0125.0.insert.ext137 = and i16 %2, 127
   %i.dg = add i32 %i.de, -1                       ; 2 uses
   %i.dh = load volatile i64, ptr %3, align 8, !tbaa !130 ; 3 uses
@@ -278,7 +277,8 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.v
   %i.el = add nuw nsw i16 %2, 1
-  %.sroa.2120.0.insert.shift = add nuw i16 %.sroa.13.0.insert.shift155, 256
+  %.sroa.2120.0.insert.ext = and i16 %2, 32512
+  %.sroa.2120.0.insert.shift = add nuw i16 %.sroa.2120.0.insert.ext, 256
   %.sroa.0119.0.insert.ext = and i16 %i.el, 255
   %.sroa.0119.0.insert.insert = or disjoint i16 %.sroa.2120.0.insert.shift, %.sroa.0119.0.insert.ext
   %i.em = load ptr, ptr %0, align 8, !tbaa !21
@@ -328,9 +328,10 @@ bb.ac:                                            ; preds = %bb.u
   br i1 %.069, label %bb.ad, label %bb.ai
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.fh = add nuw nsw i16 %2, 1
-  %.sroa.0114.0.insert.ext = and i16 %i.fh, 255
-  %.sroa.0114.0.insert.insert = or disjoint i16 %.sroa.0114.0.insert.ext, %.sroa.13.0.insert.shift155
+  %4 = and i16 %2, 16255
+  %i.fh = add nuw nsw i16 %4, 1
+  %.sroa.0114.0.insert.ext = and i16 %2, 16384
+  %.sroa.0114.0.insert.insert = or disjoint i16 %i.fh, %.sroa.0114.0.insert.ext
   %i.fi = load ptr, ptr %0, align 8, !tbaa !21
   %i.fj = getelementptr inbounds nuw i8, ptr %i.fi, i64 160
   %i.fk = load ptr, ptr %i.fj, align 8
@@ -372,7 +373,8 @@ bb.ah:                                            ; preds = %bb.ag
   unreachable
 
 bb.ai:                                            ; preds = %bb.ac
-  %.sroa.2.0.insert.shift = add nuw i16 %.sroa.13.0.insert.shift155, 256
+  %.sroa.2.0.insert.ext = and i16 %2, 32512
+  %.sroa.2.0.insert.shift = add nuw i16 %.sroa.2.0.insert.ext, 256
   %.sroa.0.0.insert.insert = or disjoint i16 %.sroa.2.0.insert.shift, %.sroa.0125.0.insert.ext137
   %i.gb = load ptr, ptr %0, align 8, !tbaa !21
   %i.gc = getelementptr inbounds nuw i8, ptr %i.gb, i64 160

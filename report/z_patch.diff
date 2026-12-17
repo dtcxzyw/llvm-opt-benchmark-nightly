@@ -1,0 +1,954 @@
+diff --git a/clang/test/CodeGenCXX/bitfield-ir.cpp b/clang/test/CodeGenCXX/bitfield-ir.cpp
+index a393001fc336d..34f6b608760e4 100644
+--- a/clang/test/CodeGenCXX/bitfield-ir.cpp
++++ b/clang/test/CodeGenCXX/bitfield-ir.cpp
+@@ -74,10 +74,10 @@ void B (Char *p) {
+ // CHECK-SAME: (ptr nofree noundef captures(none) [[P:%.*]]) local_unnamed_addr #[[ATTR0]] {
+ // CHECK-NEXT:  entry:
+ // CHECK-NEXT:    [[BF_LOAD:%.*]] = load i32, ptr [[P]], align 4
+-// CHECK-NEXT:    [[INC:%.*]] = add i32 [[BF_LOAD]], 1
+-// CHECK-NEXT:    [[BF_VALUE:%.*]] = and i32 [[INC]], 65535
+-// CHECK-NEXT:    [[BF_CLEAR:%.*]] = and i32 [[BF_LOAD]], -65536
+-// CHECK-NEXT:    [[BF_SET:%.*]] = or disjoint i32 [[BF_VALUE]], [[BF_CLEAR]]
++// CHECK-NEXT:    [[TMP0:%.*]] = and i32 [[BF_LOAD]], 2147450879
++// CHECK-NEXT:    [[TMP1:%.*]] = add nuw nsw i32 [[TMP0]], 1
++// CHECK-NEXT:    [[TMP2:%.*]] = and i32 [[BF_LOAD]], -2147450880
++// CHECK-NEXT:    [[BF_SET:%.*]] = xor i32 [[TMP1]], [[TMP2]]
+ // CHECK-NEXT:    store i32 [[BF_SET]], ptr [[P]], align 4
+ // CHECK-NEXT:    ret void
+ //
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineAndOrXor.cpp b/llvm/lib/Transforms/InstCombine/InstCombineAndOrXor.cpp
+index 204fecf6400cc..b2c8faa4e65df 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineAndOrXor.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineAndOrXor.cpp
+@@ -17,10 +17,12 @@
+ #include "llvm/Analysis/InstructionSimplify.h"
+ #include "llvm/IR/ConstantRange.h"
+ #include "llvm/IR/DerivedTypes.h"
++#include "llvm/IR/InstrTypes.h"
+ #include "llvm/IR/Instructions.h"
+ #include "llvm/IR/Intrinsics.h"
+ #include "llvm/IR/PatternMatch.h"
+ #include "llvm/IR/ProfDataUtils.h"
++#include "llvm/Support/PatternMatchHelpers.h"
+ #include "llvm/Transforms/InstCombine/InstCombiner.h"
+ #include "llvm/Transforms/Utils/Local.h"
+ 
+@@ -4126,6 +4128,156 @@ static Value *FoldOrOfSelectSmaxToAbs(BinaryOperator &I,
+   return nullptr;
+ }
+ 
++/// Fold packed integer additions to SWAR pattern:
++/// `((X & L) + (Y & L)) ^ ((X ^ Y) & H)` where `H` is the top bit of each field
++/// and `L` is the rest of the field bits.
++///
++/// Infers packed addition from the masked addition patterns: Both addition
++/// operations must operate on the same `X`, and `Y` if it's not a constant.
++/// Both operations must be masked so the result can't have a carry to other
++/// fields, unless it's the most significant field. All fields that don't start
++/// at LSB must have an operand masked with its mask, so it can't get a carry
++/// from the bits below. Masks of both operations must be contiguous and must
++/// not overlap each other.
++static Value *foldPackedAdd(BinaryOperator &I,
++                            InstCombiner::BuilderTy &Builder) {
++  unsigned BitWidth = I.getType()->getScalarSizeInBits();
++  const APInt *Mask1, *Mask2 = nullptr, *SwarLoMask, *SwarHoMask,
++                      *RhsConst = nullptr;
++  APInt HoMask(BitWidth, 0), LoMask(BitWidth, 0);
++  Value *Inst1, *Inst2, *Inst3, *X = nullptr, *Y = nullptr;
++
++  auto MaskedAddPattern1 = m_c_Or(
++      m_OneUse(m_Value(Inst1)),
++      m_OneUse(m_And(m_Add(m_Value(Inst2), m_Value(Inst3)), m_APInt(Mask1))));
++  auto MaskedAddPattern2 = m_c_Or(
++      m_OneUse(m_Value(Inst1)),
++      m_OneUse(m_Add(m_And(m_Value(Inst2), m_APInt(Mask1)), m_Value(Inst3))));
++  bool IsAdditionMasked = match(&I, MaskedAddPattern1);
++  if (!IsAdditionMasked && !match(&I, MaskedAddPattern2))
++    return nullptr;
++  if (!Mask1->isShiftedMask())
++    return nullptr;
++
++  auto Unmask = [](Value *&V, const APInt *Mask) -> bool {
++    Value *Base;
++    if (match(V, m_And(m_Value(Base), m_SpecificInt(*Mask)))) {
++      V = Base;
++      return true;
++    }
++    return false;
++  };
++  bool IsInst2Unmasked = Unmask(Inst2, Mask1);
++  bool IsInst3Unmasked = Unmask(Inst3, Mask1);
++
++  if (match(Inst3, m_APInt(RhsConst))) {
++    APInt Rhs(BitWidth, 0);
++    if (!RhsConst->isSubsetOf(*Mask1))
++      return nullptr;
++    // First addition is not masked and may carry to the next field if it's not
++    // the most significant field.
++    if (!IsAdditionMasked && !Mask1->isSignBitSet())
++      return nullptr;
++    Rhs = *RhsConst;
++    const APInt *RhsConst2 = nullptr;
++    // (X & Mask) + Y
++    // (X + Y) & Mask
++    // X & Mask
++    bool IsRhsConst2NotMasked = match(
++        Inst1, m_Add(m_And(m_Value(X), m_APInt(Mask2)), m_APInt(RhsConst2)));
++    if (IsRhsConst2NotMasked ||
++        match(Inst1, m_CombineOr(m_And(m_Add(m_Value(X), m_APInt(RhsConst2)),
++                                       m_APInt(Mask2)),
++                                 m_And(m_Value(X), m_APInt(Mask2))))) {
++      // Second addition is not masked and may carry to the next field if it's
++      // not the most significant field.
++      if (IsRhsConst2NotMasked && !Mask2->isSignBitSet())
++        return nullptr;
++      if (RhsConst2) {
++        if (!RhsConst2->isSubsetOf(*Mask2))
++          return nullptr;
++        Rhs |= *RhsConst2;
++      }
++    } else {
++      // Since the Rhs is constant, the SWAR pattern will be simplifed.
++      // ((X & LoMask) + Y) ^ (X & HoMask)
++      auto SimplifiedSwar = m_c_Xor(
++          m_NUWAdd(m_And(m_Value(X), m_APInt(SwarLoMask)), m_APInt(RhsConst2)),
++          m_And(m_Deferred(X), m_APInt(SwarHoMask)));
++      if (!match(Inst1, SimplifiedSwar))
++        return nullptr;
++      if (Mask1->intersects(*SwarLoMask) || Mask1->intersects(*SwarHoMask))
++        return nullptr;
++      Rhs |= *RhsConst2;
++      HoMask = *SwarHoMask;
++      LoMask = *SwarLoMask;
++    }
++
++    // Validate both sides operate on the same base.
++    if (X != Inst2)
++      return nullptr;
++
++    Y = ConstantInt::get(X->getType(), Rhs);
++  } else {
++    // `Y` in the current addition is not masked, so its bits outside the field
++    // are ORed into the other packed ints, and its lower bits may carry into
++    // this one.
++    if (!IsAdditionMasked ||
++        match(Inst1, m_Add(m_And(m_Value(X), m_APInt(Mask2)), m_Value(Y))))
++      return nullptr;
++    // Neither of the operands are masked with `Mask1`, and `Mask1` is not for
++    // the least significant field. Thus the addition result may have a carry
++    // from the bottom field.
++    if (Mask1->countr_zero() != 0 && !IsInst2Unmasked && !IsInst3Unmasked)
++      return nullptr;
++    // (X + Y) & Mask
++    if (match(Inst1, m_And(m_Add(m_Value(X), m_Value(Y)), m_APInt(Mask2)))) {
++      bool IsXUnmasked = Unmask(X, Mask2);
++      bool IsYUnmasked = Unmask(Y, Mask2);
++      if (Mask2->countr_zero() != 0 && !IsXUnmasked && !IsYUnmasked)
++        return nullptr;
++    } else {
++      const APInt *SwarLoMask2;
++      // ((X & LoMask) + (Y & LoMask)) ^ ((X ^ Y) & HoMask)
++      auto Swar = m_c_Xor(
++          m_NUWAdd(m_And(m_Value(X), m_APInt(SwarLoMask)),
++                   m_And(m_Value(Y), m_APInt(SwarLoMask2))),
++          m_And(m_c_Xor(m_Deferred(X), m_Deferred(Y)), m_APInt(SwarHoMask)));
++      if (!match(Inst1, Swar))
++        return nullptr;
++      if (*SwarLoMask != *SwarLoMask2)
++        return nullptr;
++      if (Mask1->intersects(*SwarLoMask) || Mask1->intersects(*SwarHoMask))
++        return nullptr;
++      HoMask = *SwarHoMask;
++      LoMask = *SwarLoMask;
++    }
++
++    // Validate both sides operate on the same bases.
++    if (!(X == Inst2 && Y == Inst3) && !(X == Inst3 && Y == Inst2))
++      return nullptr;
++  }
++
++  unsigned MaskBit = BitWidth - Mask1->countl_zero() - 1;
++  HoMask |= APInt::getBitsSet(BitWidth, MaskBit, MaskBit + 1);
++  LoMask |= *Mask1 & ~HoMask;
++  if (Mask2) {
++    if (!Mask2->isShiftedMask())
++      return nullptr;
++    if (Mask1->intersects(*Mask2))
++      return nullptr;
++    MaskBit = BitWidth - Mask2->countl_zero() - 1;
++    HoMask |= APInt::getBitsSet(BitWidth, MaskBit, MaskBit + 1);
++    LoMask |= *Mask2 & ~HoMask;
++  }
++
++  Value *Xlo = Builder.CreateAnd(X, LoMask);
++  Value *Ylo = Builder.CreateAnd(Y, LoMask);
++  Value *SwarLhs = Builder.CreateNUWAdd(Xlo, Ylo);
++  Value *SwarRhs = Builder.CreateAnd(Builder.CreateXor(X, Y), HoMask);
++  return Builder.CreateXor(SwarLhs, SwarRhs);
++}
++
+ Instruction *InstCombinerImpl::FoldOrOfLogicalAnds(Value *Op0, Value *Op1) {
+   Value *C, *A, *B;
+   // (C && A) || (!C && B)
+@@ -4787,6 +4939,9 @@ Instruction *InstCombinerImpl::visitOr(BinaryOperator &I) {
+   if (Value *Res = FoldOrOfSelectSmaxToAbs(I, Builder))
+     return replaceInstUsesWith(I, Res);
+ 
++  if (Value *Res = foldPackedAdd(I, Builder))
++    return replaceInstUsesWith(I, Res);
++
+   // signum: or (ashr X, BW-1), zext (icmp ne|sgt X, 0) --> scmp(X, 0)
+   // The ashr already supplies -1 for negative X, so any predicate that
+   // produces 1 for positive X and 0 for X == 0 yields the same result here.
+diff --git a/llvm/test/Transforms/InstCombine/AMDGPU/wave-shuffle-patterns.ll b/llvm/test/Transforms/InstCombine/AMDGPU/wave-shuffle-patterns.ll
+index 1d1d1b7d5134a..092c4d21684da 100644
+--- a/llvm/test/Transforms/InstCombine/AMDGPU/wave-shuffle-patterns.ll
++++ b/llvm/test/Transforms/InstCombine/AMDGPU/wave-shuffle-patterns.ll
+@@ -125,19 +125,19 @@ define i32 @test_row_rotate_right3_w32(i32 %val) {
+ ;
+ ; GFX11-W64-LABEL: @test_row_rotate_right3_w32(
+ ; GFX11-W64-NEXT:    [[LANE:%.*]] = call range(i32 0, 33) i32 @llvm.amdgcn.mbcnt.lo(i32 -1, i32 0)
+-; GFX11-W64-NEXT:    [[ROT:%.*]] = add nuw nsw i32 [[LANE]], 3
+-; GFX11-W64-NEXT:    [[WRAPPED:%.*]] = and i32 [[ROT]], 15
+-; GFX11-W64-NEXT:    [[HIGH:%.*]] = and i32 [[LANE]], 48
+-; GFX11-W64-NEXT:    [[IDX:%.*]] = or disjoint i32 [[HIGH]], [[WRAPPED]]
++; GFX11-W64-NEXT:    [[TMP1:%.*]] = and i32 [[LANE]], 23
++; GFX11-W64-NEXT:    [[TMP2:%.*]] = add nuw nsw i32 [[TMP1]], 3
++; GFX11-W64-NEXT:    [[TMP3:%.*]] = and i32 [[LANE]], 40
++; GFX11-W64-NEXT:    [[IDX:%.*]] = xor i32 [[TMP2]], [[TMP3]]
+ ; GFX11-W64-NEXT:    [[RESULT:%.*]] = call i32 @llvm.amdgcn.wave.shuffle.i32(i32 [[VAL:%.*]], i32 [[IDX]])
+ ; GFX11-W64-NEXT:    ret i32 [[RESULT]]
+ ;
+ ; GFX9-LABEL: @test_row_rotate_right3_w32(
+ ; GFX9-NEXT:    [[LANE:%.*]] = call range(i32 0, 33) i32 @llvm.amdgcn.mbcnt.lo(i32 -1, i32 0)
+-; GFX9-NEXT:    [[ROT:%.*]] = add nuw nsw i32 [[LANE]], 3
+-; GFX9-NEXT:    [[WRAPPED:%.*]] = and i32 [[ROT]], 15
+-; GFX9-NEXT:    [[HIGH:%.*]] = and i32 [[LANE]], 48
+-; GFX9-NEXT:    [[IDX:%.*]] = or disjoint i32 [[HIGH]], [[WRAPPED]]
++; GFX9-NEXT:    [[TMP1:%.*]] = and i32 [[LANE]], 23
++; GFX9-NEXT:    [[TMP2:%.*]] = add nuw nsw i32 [[TMP1]], 3
++; GFX9-NEXT:    [[TMP3:%.*]] = and i32 [[LANE]], 40
++; GFX9-NEXT:    [[IDX:%.*]] = xor i32 [[TMP2]], [[TMP3]]
+ ; GFX9-NEXT:    [[RESULT:%.*]] = call i32 @llvm.amdgcn.wave.shuffle.i32(i32 [[VAL:%.*]], i32 [[IDX]])
+ ; GFX9-NEXT:    ret i32 [[RESULT]]
+ ;
+@@ -239,19 +239,19 @@ define i32 @test_dpp8_rotate1_w32(i32 %val) {
+ ;
+ ; GFX11-W64-LABEL: @test_dpp8_rotate1_w32(
+ ; GFX11-W64-NEXT:    [[LANE:%.*]] = call range(i32 0, 33) i32 @llvm.amdgcn.mbcnt.lo(i32 -1, i32 0)
+-; GFX11-W64-NEXT:    [[ROT:%.*]] = add nuw nsw i32 [[LANE]], 1
+-; GFX11-W64-NEXT:    [[WRAPPED:%.*]] = and i32 [[ROT]], 7
+-; GFX11-W64-NEXT:    [[HIGH:%.*]] = and i32 [[LANE]], 56
+-; GFX11-W64-NEXT:    [[IDX:%.*]] = or disjoint i32 [[HIGH]], [[WRAPPED]]
++; GFX11-W64-NEXT:    [[TMP1:%.*]] = and i32 [[LANE]], 27
++; GFX11-W64-NEXT:    [[TMP2:%.*]] = add nuw nsw i32 [[TMP1]], 1
++; GFX11-W64-NEXT:    [[TMP3:%.*]] = and i32 [[LANE]], 36
++; GFX11-W64-NEXT:    [[IDX:%.*]] = xor i32 [[TMP2]], [[TMP3]]
+ ; GFX11-W64-NEXT:    [[RESULT:%.*]] = call i32 @llvm.amdgcn.wave.shuffle.i32(i32 [[VAL:%.*]], i32 [[IDX]])
+ ; GFX11-W64-NEXT:    ret i32 [[RESULT]]
+ ;
+ ; GFX9-LABEL: @test_dpp8_rotate1_w32(
+ ; GFX9-NEXT:    [[LANE:%.*]] = call range(i32 0, 33) i32 @llvm.amdgcn.mbcnt.lo(i32 -1, i32 0)
+-; GFX9-NEXT:    [[ROT:%.*]] = add nuw nsw i32 [[LANE]], 1
+-; GFX9-NEXT:    [[WRAPPED:%.*]] = and i32 [[ROT]], 7
+-; GFX9-NEXT:    [[HIGH:%.*]] = and i32 [[LANE]], 56
+-; GFX9-NEXT:    [[IDX:%.*]] = or disjoint i32 [[HIGH]], [[WRAPPED]]
++; GFX9-NEXT:    [[TMP1:%.*]] = and i32 [[LANE]], 27
++; GFX9-NEXT:    [[TMP2:%.*]] = add nuw nsw i32 [[TMP1]], 1
++; GFX9-NEXT:    [[TMP3:%.*]] = and i32 [[LANE]], 36
++; GFX9-NEXT:    [[IDX:%.*]] = xor i32 [[TMP2]], [[TMP3]]
+ ; GFX9-NEXT:    [[RESULT:%.*]] = call i32 @llvm.amdgcn.wave.shuffle.i32(i32 [[VAL:%.*]], i32 [[IDX]])
+ ; GFX9-NEXT:    ret i32 [[RESULT]]
+ ;
+diff --git a/llvm/test/Transforms/InstCombine/or.ll b/llvm/test/Transforms/InstCombine/or.ll
+index 4126d653d2ad1..8dc870417cb7f 100644
+--- a/llvm/test/Transforms/InstCombine/or.ll
++++ b/llvm/test/Transforms/InstCombine/or.ll
+@@ -158,10 +158,10 @@ define i32 @test20(i32 %x) {
+ ; TODO: This should combine to t1 + 2.
+ define i32 @test21(i32 %t1) {
+ ; CHECK-LABEL: @test21(
+-; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[T1:%.*]], -2
+-; CHECK-NEXT:    [[T3:%.*]] = add i32 [[TMP1]], 2
+-; CHECK-NEXT:    [[T5:%.*]] = and i32 [[T1]], 1
+-; CHECK-NEXT:    [[T6:%.*]] = or disjoint i32 [[T5]], [[T3]]
++; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[T1:%.*]], 2147483646
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i32 [[TMP1]], 2
++; CHECK-NEXT:    [[TMP3:%.*]] = and i32 [[T1]], -2147483647
++; CHECK-NEXT:    [[T6:%.*]] = xor i32 [[TMP2]], [[TMP3]]
+ ; CHECK-NEXT:    ret i32 [[T6]]
+ ;
+   %t1.mask1 = add i32 %t1, 2
+@@ -2386,3 +2386,671 @@ define i32 @signum_i32_or_wrong_ext(i32 %x) {
+   %r = or i32 %signbit, %sgt0ext
+   ret i32 %r
+ }
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_increment_and_and(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_and_and(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i8 [[TMP1]], 41
++; CHECK-NEXT:    [[TMP3:%.*]] = and i8 [[X]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %a = and i8 %a.inc, 7
++  %b.inc = add i8 %x, 8
++  %b = and i8 %b.inc, 24
++  %ab = or disjoint i8 %a, %b
++  %x.c = and i8 %x, -32
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_increment_add_and(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_add_and(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 99
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i8 [[TMP1]], 33
++; CHECK-NEXT:    [[TMP3:%.*]] = and i8 [[X]], -124
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %x.c = and i8 %x, -32
++  %a = and i8 %a.inc, 7
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %c, %a
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_increment_and_add(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_and_add(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 99
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i8 [[TMP1]], 33
++; CHECK-NEXT:    [[TMP3:%.*]] = and i8 [[X]], -124
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %x.c = and i8 %x, -32
++  %a = and i8 %a.inc, 7
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %a, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_increment_swar_add(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_swar_add(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i8 [[TMP1]], 41
++; CHECK-NEXT:    [[TMP3:%.*]] = and i8 [[X]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %x.ho = and i8 %x, 20
++  %x.inc = add i8 %x.lo, 9
++  %ab = xor i8 %x.inc, %x.ho
++  %x.c = and i8 %x, -32
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_increment_add_swar(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_add_swar(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i8 [[TMP1]], 41
++; CHECK-NEXT:    [[TMP3:%.*]] = and i8 [[X]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %x.ho = and i8 %x, 20
++  %x.inc = add i8 %x.lo, 9
++  %ab = xor i8 %x.inc, %x.ho
++  %x.c = and i8 %x, -32
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %c, %ab
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-5, c: 6-7.
++; The `b` field is masked with `0b101`.
++
++define i8 @bitfield_increment_noncontiguous_mask1(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_noncontiguous_mask1(
++; CHECK-NEXT:    [[A_INC:%.*]] = add i8 [[X:%.*]], 1
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_INC]], 7
++; CHECK-NEXT:    [[B_INC:%.*]] = add i8 [[X]], 8
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[B_INC]], 40
++; CHECK-NEXT:    [[X_C:%.*]] = and i8 [[X]], -64
++; CHECK-NEXT:    [[C:%.*]] = add i8 [[X_C]], 64
++; CHECK-NEXT:    [[AB:%.*]] = or disjoint i8 [[A]], [[B]]
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[AB]], [[C]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %a = and i8 %a.inc, 7
++  %b.inc = add i8 %x, 8
++  %b = and i8 %b.inc, 40
++  %x.c = and i8 %x, -64
++  %c = add i8 %x.c, 64
++  %ab = or disjoint i8 %a, %b
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-5, c: 6-7.
++; The `a` field is masked with `0b101`.
++
++define i8 @bitfield_increment_noncontiguous_mask2(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_noncontiguous_mask2(
++; CHECK-NEXT:    [[A_INC:%.*]] = add i8 [[X:%.*]], 1
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_INC]], 5
++; CHECK-NEXT:    [[B_INC:%.*]] = add i8 [[X]], 8
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[B_INC]], 56
++; CHECK-NEXT:    [[X_C:%.*]] = and i8 [[X]], -64
++; CHECK-NEXT:    [[C:%.*]] = add i8 [[X_C]], 64
++; CHECK-NEXT:    [[AB:%.*]] = or disjoint i8 [[A]], [[B]]
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[AB]], [[C]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %a = and i8 %a.inc, 5
++  %b.inc = add i8 %x, 8
++  %b = and i8 %b.inc, 56
++  %x.c = and i8 %x, -64
++  %c = add i8 %x.c, 64
++  %ab = or disjoint i8 %a, %b
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++; The addition results are ORed without a mask.
++
++define i8 @bitfield_add_const_unmasked(i8 %x) {
++; CHECK-LABEL: @bitfield_add_const_unmasked(
++; CHECK-NEXT:    [[X_A:%.*]] = and i8 [[X:%.*]], 15
++; CHECK-NEXT:    [[A:%.*]] = add nuw nsw i8 [[X_A]], 1
++; CHECK-NEXT:    [[X_B:%.*]] = and i8 [[X]], -16
++; CHECK-NEXT:    [[B:%.*]] = add i8 [[X_B]], 16
++; CHECK-NEXT:    [[R:%.*]] = or i8 [[B]], [[A]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.a = and i8 %x, 15
++  %a = add nuw nsw i8 %x.a, 1
++  %x.b = and i8 %x, -16
++  %b = add i8 %x.b, 16
++  %r = or i8 %b, %a
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++; Masks `b` overlaps with `a`.
++
++define i8 @bitfield_add_const_masks_overlap(i8 %x) {
++; CHECK-LABEL: @bitfield_add_const_masks_overlap(
++; CHECK-NEXT:    [[A_SUM:%.*]] = add i8 [[X:%.*]], 1
++; CHECK-NEXT:    [[B_SUM:%.*]] = add i8 [[X]], 8
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_SUM]], 7
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[B_SUM]], 28
++; CHECK-NEXT:    [[BA:%.*]] = or i8 [[B]], [[A]]
++; CHECK-NEXT:    [[X_C:%.*]] = and i8 [[X]], -32
++; CHECK-NEXT:    [[C:%.*]] = add i8 [[X_C]], 32
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[BA]], [[C]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.sum = add i8 %x, 1
++  %b.sum = add i8 %x, 8
++  %a = and i8 %a.sum, 7
++  %b = and i8 %b.sum, 28
++  %ba = or i8 %b, %a
++  %x.c = and i8 %x, -32
++  %c = add i8 %x.c, 32
++  %r = or disjoint i8 %ba, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++; Mask of `c` overlaps with the SWAR's (a + b) LO or HO mask.
++
++define i8 @bitfield_add_const_swar_masks_overlap(i8 %x) {
++; CHECK-LABEL: @bitfield_add_const_swar_masks_overlap(
++; CHECK-NEXT:    [[X_LO:%.*]] = and i8 [[X:%.*]], 11
++; CHECK-NEXT:    [[X_HO:%.*]] = and i8 [[X]], 20
++; CHECK-NEXT:    [[S:%.*]] = add nuw nsw i8 [[X_LO]], 9
++; CHECK-NEXT:    [[BA:%.*]] = xor i8 [[S]], [[X_HO]]
++; CHECK-NEXT:    [[X_C:%.*]] = and i8 [[X]], -16
++; CHECK-NEXT:    [[C:%.*]] = add i8 [[X_C]], 32
++; CHECK-NEXT:    [[R:%.*]] = or i8 [[BA]], [[C]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %x.ho = and i8 %x, 20
++  %s = add nuw nsw i8 %x.lo, 9
++  %ba = xor i8 %s, %x.ho
++  %x.c = and i8 %x, -16
++  %c = add i8 %x.c, 32
++  %r = or i8 %ba, %c
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++
++declare void @bitfield_use(i8)
++
++define i8 @bitfield_increment_multi_use(i8 %x) {
++; CHECK-LABEL: @bitfield_increment_multi_use(
++; CHECK-NEXT:    [[X:%.*]] = add i8 [[X1:%.*]], 1
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[X]], 15
++; CHECK-NEXT:    [[X_B:%.*]] = and i8 [[X1]], -16
++; CHECK-NEXT:    [[B:%.*]] = add i8 [[X_B]], 16
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[A]], [[B]]
++; CHECK-NEXT:    call void @bitfield_use(i8 [[A]])
++; CHECK-NEXT:    call void @bitfield_use(i8 [[B]])
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.inc = add i8 %x, 1
++  %a = and i8 %a.inc, 15
++  %x.b = and i8 %x, -16
++  %b = add i8 %x.b, 16
++  %r = or disjoint i8 %a, %b
++  call void @bitfield_use(i8 %a)
++  call void @bitfield_use(i8 %b)
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_add(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[Y:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw i8 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor i8 [[Y]], [[X]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i8 [[TMP4]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.sum = add i8 %y, %x
++  %a = and i8 %a.sum, 7
++  %y.b = and i8 %y, 24
++  %b.sum = add i8 %y.b, %x
++  %b = and i8 %b.sum, 24
++  %ba = or disjoint i8 %b, %a
++  %y.c = and i8 %y, -32
++  %c.sum = add i8 %y.c, %x
++  %c = and i8 %c.sum, -32
++  %r = or disjoint i8 %ba, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_add_swar(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_swar(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = and i8 [[Y:%.*]], 107
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw i8 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor i8 [[X]], [[Y]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i8 [[TMP4]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %y.lo = and i8 %y, 11
++  %sum = add i8 %x.lo, %y.lo
++  %xy = xor i8 %x, %y
++  %xy.ho = and i8 %xy, 20
++  %ab = xor i8 %sum, %xy.ho
++  %x.c = and i8 %x, -32
++  %c.sum = add i8 %x.c, %y
++  %c = and i8 %c.sum, -32
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_add_swar_swapped(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_swar_swapped(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = and i8 [[Y:%.*]], 107
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw i8 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor i8 [[X]], [[Y]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i8 [[TMP4]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %y.lo = and i8 %y, 11
++  %sum = add i8 %x.lo, %y.lo
++  %xy = xor i8 %x, %y
++  %xy.ho = and i8 %xy, 20
++  %ab = xor i8 %xy.ho, %sum
++  %x.c = and i8 %x, -32
++  %c.sum = add i8 %x.c, %y
++  %c = and i8 %c.sum, -32
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define i8 @bitfield_add_swar_inner_xor_swaped(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_swar_inner_xor_swaped(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i8 [[X:%.*]], 107
++; CHECK-NEXT:    [[TMP2:%.*]] = and i8 [[Y:%.*]], 107
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw i8 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor i8 [[X]], [[Y]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i8 [[TMP4]], -108
++; CHECK-NEXT:    [[R:%.*]] = xor i8 [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.lo = and i8 %x, 11
++  %y.lo = and i8 %y, 11
++  %sum = add i8 %x.lo, %y.lo
++  %xy = xor i8 %y, %x
++  %xy.ho = and i8 %xy, 20
++  %ab = xor i8 %sum, %xy.ho
++  %x.c = and i8 %x, -32
++  %c.sum = add i8 %x.c, %y
++  %c = and i8 %c.sum, -32
++  %r = or disjoint i8 %ab, %c
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++; The addition result of the `b` field is not masked.
++
++define i8 @bitfield_add_unmasked1(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_unmasked1(
++; CHECK-NEXT:    [[A_SUM:%.*]] = add i8 [[X:%.*]], [[Y:%.*]]
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_SUM]], 15
++; CHECK-NEXT:    [[X_B:%.*]] = and i8 [[X]], -16
++; CHECK-NEXT:    [[B:%.*]] = add i8 [[X_B]], [[Y]]
++; CHECK-NEXT:    [[R:%.*]] = or i8 [[B]], [[A]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.sum = add i8 %x, %y
++  %a = and i8 %a.sum, 15
++  %x.b = and i8 %x, -16
++  %b = add i8 %x.b, %y
++  %r = or i8 %b, %a
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++; Neither operand of the `b` field's addition is masked.
++
++define i8 @bitfield_add_unmasked2(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_unmasked2(
++; CHECK-NEXT:    [[A_SUM:%.*]] = add i8 [[X:%.*]], [[Y:%.*]]
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_SUM]], 15
++; CHECK-NEXT:    [[B_SUM:%.*]] = add i8 [[X]], [[Y]]
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[B_SUM]], -16
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[B]], [[A]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.sum = add i8 %x, %y
++  %a = and i8 %a.sum, 15
++  %b.sum = add i8 %x, %y
++  %b = and i8 %b.sum, -16
++  %r = or disjoint i8 %b, %a
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++; The `a` field's mask does not match with the addition's mask.
++
++define i8 @bitfield_add_mask_mismatch(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_mask_mismatch(
++; CHECK-NEXT:    [[X_A:%.*]] = and i8 [[X:%.*]], 15
++; CHECK-NEXT:    [[A_SUM:%.*]] = add i8 [[X_A]], [[Y:%.*]]
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[A_SUM]], -16
++; CHECK-NEXT:    [[A_SUM2:%.*]] = add i8 [[X]], [[Y]]
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_SUM2]], 15
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[B]], [[A]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %x.a = and i8 %x, 15
++  %a.sum = add i8 %x.a, %y
++  %b = and i8 %a.sum, -16
++  %a.sum2 = add i8 %x, %y
++  %a = and i8 %a.sum2, 15
++  %r = or disjoint i8 %b, %a
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++
++define i8 @bitfield_add_swar_base_mismatch(i8 %x, i8 %z) {
++; CHECK-LABEL: @bitfield_add_swar_base_mismatch(
++; CHECK-NEXT:    [[Z_LO:%.*]] = and i8 [[Z:%.*]], 7
++; CHECK-NEXT:    [[Z_HI:%.*]] = and i8 [[Z]], 8
++; CHECK-NEXT:    [[A_SUM:%.*]] = add nuw nsw i8 [[Z_LO]], 1
++; CHECK-NEXT:    [[A:%.*]] = xor i8 [[A_SUM]], [[Z_HI]]
++; CHECK-NEXT:    [[X_B:%.*]] = and i8 [[X:%.*]], -16
++; CHECK-NEXT:    [[B:%.*]] = add i8 [[X_B]], 16
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[B]], [[A]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %z.lo = and i8 %z, 7
++  %z.hi = and i8 %z, 8
++  %a.sum = add nuw nsw i8 %z.lo, 1
++  %a = xor i8 %a.sum, %z.hi
++  %x.b = and i8 %x, -16
++  %b = add i8 %x.b, 16
++  %r = or disjoint i8 %b, %a
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++; Mask of `c` overlaps with the SWAR's (a + b) LO or HO mask.
++
++define i8 @bitfield_add_swar_masks_overlap(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_swar_masks_overlap(
++; CHECK-NEXT:    [[XY:%.*]] = xor i8 [[X:%.*]], [[Y:%.*]]
++; CHECK-NEXT:    [[XY_HO:%.*]] = and i8 [[XY]], 20
++; CHECK-NEXT:    [[X_LO:%.*]] = and i8 [[X]], 11
++; CHECK-NEXT:    [[Y_LO:%.*]] = and i8 [[Y]], 11
++; CHECK-NEXT:    [[S_LO:%.*]] = add nuw nsw i8 [[X_LO]], [[Y_LO]]
++; CHECK-NEXT:    [[BA:%.*]] = xor i8 [[S_LO]], [[XY_HO]]
++; CHECK-NEXT:    [[X_C:%.*]] = and i8 [[X]], -16
++; CHECK-NEXT:    [[C_SUM:%.*]] = add i8 [[X_C]], [[Y]]
++; CHECK-NEXT:    [[C:%.*]] = and i8 [[C_SUM]], -16
++; CHECK-NEXT:    [[R:%.*]] = or i8 [[BA]], [[C]]
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %xy = xor i8 %x, %y
++  %xy.ho = and i8 %xy, 20
++  %x.lo = and i8 %x, 11
++  %y.lo = and i8 %y, 11
++  %s.lo = add nuw nsw i8 %x.lo, %y.lo
++  %ba = xor i8 %s.lo, %xy.ho
++  %x.c = and i8 %x, -16
++  %c.sum = add i8 %x.c, %y
++  %c = and i8 %c.sum, -16
++  %r = or i8 %ba, %c
++  ret i8 %r
++}
++
++; a: 0-3, b: 4-7.
++
++define i8 @bitfield_add_multi_use(i8 %x, i8 %y) {
++; CHECK-LABEL: @bitfield_add_multi_use(
++; CHECK-NEXT:    [[A_SUM:%.*]] = add i8 [[X:%.*]], [[Y:%.*]]
++; CHECK-NEXT:    [[A:%.*]] = and i8 [[A_SUM]], 15
++; CHECK-NEXT:    [[X_B:%.*]] = and i8 [[X]], -16
++; CHECK-NEXT:    [[B_SUM:%.*]] = add i8 [[X_B]], [[Y]]
++; CHECK-NEXT:    [[B:%.*]] = and i8 [[B_SUM]], -16
++; CHECK-NEXT:    [[R:%.*]] = or disjoint i8 [[A]], [[B]]
++; CHECK-NEXT:    call void @bitfield_use(i8 [[A]])
++; CHECK-NEXT:    call void @bitfield_use(i8 [[B]])
++; CHECK-NEXT:    ret i8 [[R]]
++;
++  %a.sum = add i8 %x, %y
++  %a = and i8 %a.sum, 15
++  %x.b = and i8 %x, -16
++  %b.sum = add i8 %x.b, %y
++  %b = and i8 %b.sum, -16
++  %r = or disjoint i8 %a, %b
++  call void @bitfield_use(i8 %a)
++  call void @bitfield_use(i8 %b)
++  ret i8 %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define <2 x i8> @bitfield_add_vec_splat(<2 x i8> %x, <2 x i8> %y) {
++; CHECK-LABEL: @bitfield_add_vec_splat(
++; CHECK-NEXT:    [[TMP1:%.*]] = and <2 x i8> [[Y:%.*]], splat (i8 107)
++; CHECK-NEXT:    [[TMP2:%.*]] = and <2 x i8> [[X:%.*]], splat (i8 107)
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw <2 x i8> [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor <2 x i8> [[Y]], [[X]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and <2 x i8> [[TMP4]], splat (i8 -108)
++; CHECK-NEXT:    [[R:%.*]] = xor <2 x i8> [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret <2 x i8> [[R]]
++;
++  %a.sum = add <2 x i8> %y, %x
++  %a = and <2 x i8> %a.sum, <i8 7, i8 7>
++  %y.b = and <2 x i8> %y, <i8 24, i8 24>
++  %b.sum = add <2 x i8> %y.b, %x
++  %b = and <2 x i8> %b.sum, <i8 24, i8 24>
++  %ba = or disjoint <2 x i8> %b, %a
++  %y.c = and <2 x i8> %y, <i8 -32, i8 -32>
++  %c.sum = add <2 x i8> %y.c, %x
++  %c = and <2 x i8> %c.sum, <i8 -32, i8 -32>
++  %r = or disjoint <2 x i8> %ba, %c
++  ret <2 x i8> %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define <2 x i8> @bitfield_add_vec_splat_poison(<2 x i8> %x, <2 x i8> %y) {
++; CHECK-LABEL: @bitfield_add_vec_splat_poison(
++; CHECK-NEXT:    [[A_SUM:%.*]] = add <2 x i8> [[Y:%.*]], [[X:%.*]]
++; CHECK-NEXT:    [[A:%.*]] = and <2 x i8> [[A_SUM]], <i8 7, i8 poison>
++; CHECK-NEXT:    [[Y_B:%.*]] = and <2 x i8> [[Y]], <i8 24, i8 poison>
++; CHECK-NEXT:    [[B_SUM:%.*]] = add <2 x i8> [[Y_B]], [[X]]
++; CHECK-NEXT:    [[B:%.*]] = and <2 x i8> [[B_SUM]], <i8 24, i8 poison>
++; CHECK-NEXT:    [[BA:%.*]] = or disjoint <2 x i8> [[B]], [[A]]
++; CHECK-NEXT:    [[Y_C:%.*]] = and <2 x i8> [[Y]], <i8 -32, i8 poison>
++; CHECK-NEXT:    [[C_SUM:%.*]] = add <2 x i8> [[Y_C]], [[X]]
++; CHECK-NEXT:    [[C:%.*]] = and <2 x i8> [[C_SUM]], <i8 -32, i8 poison>
++; CHECK-NEXT:    [[R:%.*]] = or disjoint <2 x i8> [[BA]], [[C]]
++; CHECK-NEXT:    ret <2 x i8> [[R]]
++;
++  %a.sum = add <2 x i8> %y, %x
++  %a = and <2 x i8> %a.sum, <i8 7, i8 poison>
++  %y.b = and <2 x i8> %y, <i8 24, i8 poison>
++  %b.sum = add <2 x i8> %y.b, %x
++  %b = and <2 x i8> %b.sum, <i8 24, i8 poison>
++  %ba = or disjoint <2 x i8> %b, %a
++  %y.c = and <2 x i8> %y, <i8 -32, i8 poison>
++  %c.sum = add <2 x i8> %y.c, %x
++  %c = and <2 x i8> %c.sum, <i8 -32, i8 poison>
++  %r = or disjoint <2 x i8> %ba, %c
++  ret <2 x i8> %r
++}
++
++; a: 0-2, b: 3-4, c: 5-7.
++
++define <2 x i8> @bitfield_add_vec_non_splat(<2 x i8> %x, <2 x i8> %y) {
++; CHECK-LABEL: @bitfield_add_vec_non_splat(
++; CHECK-NEXT:    [[Y_A_C:%.*]] = and <2 x i8> [[Y:%.*]], <i8 7, i8 -32>
++; CHECK-NEXT:    [[A_C_SUM:%.*]] = add <2 x i8> [[Y_A_C]], [[X:%.*]]
++; CHECK-NEXT:    [[A_C:%.*]] = and <2 x i8> [[A_C_SUM]], <i8 7, i8 -32>
++; CHECK-NEXT:    [[Y_B_A:%.*]] = and <2 x i8> [[Y]], <i8 24, i8 7>
++; CHECK-NEXT:    [[B_A_SUM:%.*]] = add <2 x i8> [[Y_B_A]], [[X]]
++; CHECK-NEXT:    [[B_A:%.*]] = and <2 x i8> [[B_A_SUM]], <i8 24, i8 7>
++; CHECK-NEXT:    [[BA_AC:%.*]] = or disjoint <2 x i8> [[B_A]], [[A_C]]
++; CHECK-NEXT:    [[Y_C_B:%.*]] = and <2 x i8> [[Y]], <i8 -32, i8 24>
++; CHECK-NEXT:    [[C_B_SUM:%.*]] = add <2 x i8> [[Y_C_B]], [[X]]
++; CHECK-NEXT:    [[C_B:%.*]] = and <2 x i8> [[C_B_SUM]], <i8 -32, i8 24>
++; CHECK-NEXT:    [[R:%.*]] = or disjoint <2 x i8> [[BA_AC]], [[C_B]]
++; CHECK-NEXT:    ret <2 x i8> [[R]]
++;
++  %y.a.c = and <2 x i8> %y, <i8 7, i8 -32>
++  %a.c.sum = add <2 x i8> %y.a.c, %x
++  %a.c = and <2 x i8> %a.c.sum, <i8 7, i8 -32>
++  %y.b.a = and <2 x i8> %y, <i8 24, i8 7>
++  %b.a.sum = add <2 x i8> %y.b.a, %x
++  %b.a = and <2 x i8> %b.a.sum, <i8 24, i8 7>
++  %ba.ac = or disjoint <2 x i8> %b.a, %a.c
++  %y.c.b = and <2 x i8> %y, <i8 -32, i8 24>
++  %c.b.sum = add <2 x i8> %y.c.b, %x
++  %c.b = and <2 x i8> %c.b.sum, <i8 -32, i8 24>
++  %r = or disjoint <2 x i8> %ba.ac, %c.b
++  ret <2 x i8> %r
++}
++
++; four i8 packed into i32 as `dcba`.
++
++define i32 @packed_increment(i32 %x) {
++; CHECK-LABEL: @packed_increment(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[X:%.*]], 2139062143
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i32 [[TMP1]], 16843009
++; CHECK-NEXT:    [[TMP3:%.*]] = and i32 [[X]], -2139062144
++; CHECK-NEXT:    [[R:%.*]] = xor i32 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i32 [[R]]
++;
++  %a.inc = add i32 %x, 1
++  %b.inc = add i32 %x, 256
++  %c.inc = add i32 %x, 65536
++  %x.d = and i32 %x, -16777216
++  %d = add i32 %x.d, 16777216
++  %c = and i32 %c.inc, 16711680
++  %dc = or disjoint i32 %d, %c
++  %b = and i32 %b.inc, 65280
++  %dcb = or disjoint i32 %dc, %b
++  %a = and i32 %a.inc, 255
++  %r = or disjoint i32 %dcb, %a
++  ret i32 %r
++}
++
++; four i8 packed into i32 as `dcba`, the `d` field is not incremented.
++
++define i32 @packed_increment2(i32 %x) {
++; CHECK-LABEL: @packed_increment2(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[X:%.*]], 2139062143
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw nsw i32 [[TMP1]], 65793
++; CHECK-NEXT:    [[TMP3:%.*]] = and i32 [[X]], -2139062144
++; CHECK-NEXT:    [[R:%.*]] = xor i32 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i32 [[R]]
++;
++  %d = and i32 %x, -16777216
++  %a.inc = add i32 %x, 1
++  %b.inc = add i32 %x, 256
++  %c.inc = add i32 %x, 65536
++  %c = and i32 %c.inc, 16711680
++  %cd = or disjoint i32 %c, %d
++  %b = and i32 %b.inc, 65280
++  %cdb = or disjoint i32 %cd, %b
++  %a = and i32 %a.inc, 255
++  %r = or disjoint i32 %cdb, %a
++  ret i32 %r
++}
++
++; four i8 packed into i32 as `dcba`, the `c` field is not incremented.
++
++define i32 @packed_increment3(i32 %x) {
++; CHECK-LABEL: @packed_increment3(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[X:%.*]], 2139062143
++; CHECK-NEXT:    [[TMP2:%.*]] = add nuw i32 [[TMP1]], 16777473
++; CHECK-NEXT:    [[TMP3:%.*]] = and i32 [[X]], -2139062144
++; CHECK-NEXT:    [[R:%.*]] = xor i32 [[TMP2]], [[TMP3]]
++; CHECK-NEXT:    ret i32 [[R]]
++;
++  %a.inc = add i32 %x, 1
++  %b.inc = add i32 %x, 256
++  %x.d = and i32 %x, -16777216
++  %d = add i32 %x.d, 16777216
++  %c = and i32 %x, 16711680
++  %dc = or disjoint i32 %d, %c
++  %b = and i32 %b.inc, 65280
++  %dcb = or disjoint i32 %dc, %b
++  %a = and i32 %a.inc, 255
++  %r = or disjoint i32 %dcb, %a
++  ret i32 %r
++}
++
++; four i8 packed into i32 as `dcba`.
++
++define i32 @packed_add(i32 %x, i32 %y) {
++; CHECK-LABEL: @packed_add(
++; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[Y:%.*]], 2139062143
++; CHECK-NEXT:    [[TMP2:%.*]] = and i32 [[X:%.*]], 2139062143
++; CHECK-NEXT:    [[TMP3:%.*]] = add nuw i32 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = xor i32 [[Y]], [[X]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i32 [[TMP4]], -2139062144
++; CHECK-NEXT:    [[R:%.*]] = xor i32 [[TMP3]], [[TMP5]]
++; CHECK-NEXT:    ret i32 [[R]]
++;
++  %y.b = and i32 %y, 65280
++  %y.c = and i32 %y, 16711680
++  %y.d = and i32 %y, -16777216
++  %a.sum = add i32 %y, %x
++  %b.sum = add i32 %y.b, %x
++  %c.sum = add i32 %y.c, %x
++  %d.sum = add i32 %y.d, %x
++  %d = and i32 %d.sum, -16777216
++  %c = and i32 %c.sum, 16711680
++  %b = and i32 %b.sum, 65280
++  %a = and i32 %a.sum, 255
++  %ca = or disjoint i32 %c, %a
++  %cad = or disjoint i32 %ca, %d
++  %r = or disjoint i32 %cad, %b
++  ret i32 %r
++}

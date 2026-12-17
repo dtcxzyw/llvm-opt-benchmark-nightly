@@ -205,7 +205,7 @@ bb.a:
   %10 = alloca %"class.cv::Mat_.13", align 8      ; 7 uses
   %11 = alloca %"class.cv::Mat_.11", align 8      ; 7 uses
   %12 = alloca %"class.cv::Mat_.11", align 8      ; 7 uses
-  %.sroa.010.0.extract.trunc = trunc i64 %1 to i32 ; 6 uses
+  %.sroa.010.0.extract.trunc = trunc i64 %1 to i32 ; 5 uses
   %.sroa.8.0.extract.shift = lshr i64 %1, 32
   %.sroa.8.0.extract.trunc = trunc nuw i64 %.sroa.8.0.extract.shift to i32 ; 5 uses
   store ptr getelementptr inbounds nuw inrange(-16, 72) (i8, ptr @_ZTVN2cv6stereo20QuasiDenseStereoImplE, i64 16), ptr %0, align 8, !tbaa !14
@@ -357,9 +357,12 @@ _ZN2cv4Mat_INS_6Point_IiEEEaSEOS3_.exit79:        ; preds = %_ZN2cv4Mat_INS_6Poi
   call void @_ZN2cv3MatD2Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %5) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
-  %.sroa.8.0.insert.shift146 = add i64 %1, 4294967296
-  %.sroa.0.0.extract.trunc.i80 = add i32 %.sroa.010.0.extract.trunc, 1 ; 4 uses
-  %.sroa.2.0.extract.shift.i81 = lshr i64 %.sroa.8.0.insert.shift146, 32
+  %13 = and i64 %1, 9223372034707292159
+  %.sroa.8.0.insert.shift146 = add nuw i64 %13, 4294967297
+  %14 = and i64 %1, -9223372034707292160
+  %.sroa.0.0.insert.insert136 = xor i64 %.sroa.8.0.insert.shift146, %14 ; 2 uses
+  %.sroa.0.0.extract.trunc.i80 = trunc i64 %.sroa.0.0.insert.insert136 to i32 ; 4 uses
+  %.sroa.2.0.extract.shift.i81 = lshr i64 %.sroa.0.0.insert.insert136, 32
   %.sroa.2.0.extract.trunc.i82 = trunc nuw i64 %.sroa.2.0.extract.shift.i81 to i32 ; 4 uses
   invoke void @_ZN2cv3MatC2Eiii(ptr noundef nonnull align 8 dereferenceable(208) %6, i32 noundef %.sroa.2.0.extract.trunc.i82, i32 noundef %.sroa.0.0.extract.trunc.i80, i32 noundef 4)
           to label %_ZN2cv4Mat_IiEC2ENS_5Size_IiEE.exit unwind label %bb.n

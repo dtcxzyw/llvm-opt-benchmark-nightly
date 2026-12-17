@@ -205,6 +205,7 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 108
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 96
   %i.o = getelementptr inbounds nuw i8, ptr %.val, i64 16
+  %3 = and i64 %.sroa.0.0.copyload.i.i12.pn.i.i.i.i.i.i, 9223372034707292159
   %i.p = lshr i64 %i.h, 57
   %i.q = trunc nuw nsw i64 %i.p to i32
   %invariant.op.i.i.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, 4294967296
@@ -215,7 +216,7 @@ bb.a:
 bb.b:                                             ; preds = %_ZN4pbrt3RGBixEi.exit.2.i.i.i, %.lr.ph.i.i.i
   %indvars.iv.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ] ; 4 uses
   %.sroa.027.0.extract.trunc53.i.i.i = phi i32 [ %.sroa.0.0.extract.trunc.i.i.i, %.lr.ph.i.i.i ], [ %.sroa.027.0.extract.trunc.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ]
-  %.sroa.027.051.i.i.i = phi i64 [ %.val3, %.lr.ph.i.i.i ], [ %.sroa.027.1.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ] ; 2 uses
+  %.sroa.027.051.i.i.i = phi i64 [ %.val3, %.lr.ph.i.i.i ], [ %.sroa.027.1.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ] ; 3 uses
   %i.t = load ptr, ptr %i.l, align 8, !tbaa !3555, !nonnull !135, !align !637
   %i.u = load atomic i32, ptr %i.t monotonic, align 4
   %i.v = sitofp i32 %i.u to float
@@ -230,12 +231,11 @@ bb.b:                                             ; preds = %_ZN4pbrt3RGBixEi.ex
   %i.ae = fcmp ogt float %i.ab, 1.000000e+00
   %.sroa.speculated.i.i.i = select i1 %i.ae, float %i.ab, float 1.000000e+00
   %i.af = fdiv float %i.ad, %.sroa.speculated.i.i.i ; 3 uses
-  %3 = add i64 %.sroa.027.051.i.i.i, %.sroa.0.0.copyload.i.i12.pn.i.i.i.i.i.i
-  %i.ag = and i64 %.sroa.027.051.i.i.i, -4294967296 ; 3 uses
-  %.sroa.040.4.extract.shift45.i.i.i = add i64 %i.ag, %.sroa.0.0.copyload.i.i12.pn.i.i.i.i.i.i
-  %.sroa.2.0.insert.ext.i.i.i.i = and i64 %.sroa.040.4.extract.shift45.i.i.i, -4294967296
-  %.sroa.0.0.insert.ext.i18.i.i.i = and i64 %3, 4294967295
-  %.sroa.0.0.insert.insert.i19.i.i.i = or disjoint i64 %.sroa.2.0.insert.ext.i.i.i.i, %.sroa.0.0.insert.ext.i18.i.i.i ; 3 uses
+  %i.ag = and i64 %.sroa.027.051.i.i.i, 9223372034707292159
+  %.sroa.040.4.extract.shift45.i.i.i = add nuw i64 %i.ag, %3
+  %4 = xor i64 %.sroa.027.051.i.i.i, %.sroa.0.0.copyload.i.i12.pn.i.i.i.i.i.i
+  %.sroa.0.0.insert.ext.i18.i.i.i = and i64 %4, -9223372034707292160
+  %.sroa.0.0.insert.insert.i19.i.i.i = xor i64 %.sroa.040.4.extract.shift45.i.i.i, %.sroa.0.0.insert.ext.i18.i.i.i ; 3 uses
   switch i32 %i.q, label %bb.e [
     i32 1, label %bb.c
     i32 2, label %bb.d
@@ -271,9 +271,10 @@ _ZN4pbrt3RGBixEi.exit.2.i.i.i:                    ; preds = %bb.e, %bb.d, %bb.c
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1
   %i.aq = add nsw i32 %.sroa.027.0.extract.trunc53.i.i.i, 1 ; 2 uses
   %.sroa.027.0.insert.ext.i.i.i = zext i32 %i.aq to i64
-  %.sroa.027.0.insert.insert.i.i.i = or disjoint i64 %i.ag, %.sroa.027.0.insert.ext.i.i.i
+  %.sroa.027.0.insert.mask.i.i.i = and i64 %.sroa.027.051.i.i.i, -4294967296 ; 2 uses
+  %.sroa.027.0.insert.insert.i.i.i = or disjoint i64 %.sroa.027.0.insert.mask.i.i.i, %.sroa.027.0.insert.ext.i.i.i
   %i.ar = icmp eq i32 %i.aq, %.sroa.5.8.extract.trunc.i.i.i
-  %.sroa.027.4.insert.insert.reass.i.i.i = add i64 %invariant.op.i.i.i, %i.ag
+  %.sroa.027.4.insert.insert.reass.i.i.i = add i64 %invariant.op.i.i.i, %.sroa.027.0.insert.mask.i.i.i
   %.sroa.027.1.i.i.i = select i1 %i.ar, i64 %.sroa.027.4.insert.insert.reass.i.i.i, i64 %.sroa.027.0.insert.insert.i.i.i ; 3 uses
   %.sroa.027.0.extract.trunc.i.i.i = trunc i64 %.sroa.027.1.i.i.i to i32 ; 2 uses
   %.not.i.i.i.i.i = icmp ne i32 %.sroa.0.0.extract.trunc.i.i.i, %.sroa.027.0.extract.trunc.i.i.i

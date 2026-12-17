@@ -205,12 +205,13 @@ _ZN7QStringD2Ev.exit274:                          ; preds = %bb.dn, %_ZN17QArray
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #26
   call void @_ZN10QJsonValueD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable_or_null(24) %14) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #26
-  %i.hf = and i64 %.sroa.6.0326, -2
-  %i.hg = add i64 %i.hf, 2                        ; 2 uses
-  %i.hh = and i64 %.sroa.6.0326, 1
-  %43 = or disjoint i64 %i.hg, %i.hh
-  %.not327 = icmp eq i64 %i.hg, %i.ac
-  br i1 %.not327, label %._crit_edge, label %bb.o
+  %i.hf = and i64 %.sroa.6.0326, 9223372036854775806
+  %i.hg = add nuw i64 %i.hf, 2
+  %i.hh = and i64 %.sroa.6.0326, -9223372036854775807
+  %43 = xor i64 %i.hg, %i.hh                      ; 2 uses
+  %.unshifted.i.i = xor i64 %43, %i.ac
+  %44 = icmp ugt i64 %.unshifted.i.i, 1
+  br i1 %44, label %bb.o, label %._crit_edge
 
 bb.dp:                                            ; preds = %bb.db
   %i.hi = landingpad { ptr, i32 }

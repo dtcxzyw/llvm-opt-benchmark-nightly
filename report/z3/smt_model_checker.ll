@@ -205,7 +205,7 @@ bb.bf:                                            ; preds = %bb.be
   br label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bh, %bb.bf
-  %i.kw = load i32, ptr %i.io, align 8            ; 4 uses
+  %i.kw = load i32, ptr %i.io, align 8            ; 3 uses
   %i.kx = lshr i32 %i.kw, 6                       ; 2 uses
   %i.ky = icmp ult i32 %i.kx, %i.ku
   br i1 %i.ky, label %bb.bh, label %bb.bi
@@ -214,12 +214,12 @@ bb.bh:                                            ; preds = %bb.bg
   %i.kz = zext nneg i32 %i.kx to i64
   %i.la = getelementptr inbounds nuw [8 x i8], ptr %i.kv, i64 %i.kz
   %i.lb = load ptr, ptr %i.la, align 8, !tbaa !64
-  %i.lc = and i32 %i.kw, -64
-  %i.ld = add i32 %i.lc, 64
-  %i.le = and i32 %i.kw, 63
-  %27 = or disjoint i32 %i.ld, %i.le
+  %i.lc = and i32 %i.kw, 2147483615
+  %i.ld = add nuw i32 %i.lc, 64
+  %i.le = and i32 %i.kw, -2147483616
+  %27 = xor i32 %i.ld, %i.le                      ; 2 uses
   store i32 %27, ptr %i.io, align 8
-  %i.lf = lshr i32 %i.kw, 4
+  %i.lf = lshr i32 %27, 4
   %i.lg = and i32 %i.lf, 3
   %i.lh = call fastcc noundef zeroext i1 @_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE5visitILb1EEEbS3_j(ptr noundef nonnull align 8 dereferenceable(536) %0, ptr noundef %i.lb, i32 noundef %i.lg), !inline_history !840
   br i1 %i.lh, label %bb.bg, label %_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE18set_new_child_flagES3_S3_.exit.ithread-pre-split, !llvm.loop !841
@@ -622,7 +622,7 @@ bb.eo:                                            ; preds = %._crit_edge1051, %b
   br label %bb.ep
 
 bb.ep:                                            ; preds = %_ZNK10quantifier9get_childEj.exit, %bb.eo
-  %i.zf = load i32, ptr %i.io, align 8            ; 4 uses
+  %i.zf = load i32, ptr %i.io, align 8            ; 3 uses
   %i.zg = lshr i32 %i.zf, 6                       ; 5 uses
   %i.zh = icmp ult i32 %i.zg, %i.zc
   br i1 %i.zh, label %bb.eq, label %bb.eu
@@ -660,12 +660,12 @@ bb.et:                                            ; preds = %bb.er
 _ZNK10quantifier9get_childEj.exit:                ; preds = %bb.eq, %bb.es, %bb.et
   %.0.in.i = phi ptr [ %i.zy, %bb.et ], [ %i.zq, %bb.es ], [ %i.ze, %bb.eq ]
   %.0.i293 = load ptr, ptr %.0.in.i, align 8, !tbaa !64
-  %i.zz = and i32 %i.zf, -64
-  %i.aaa = add i32 %i.zz, 64
-  %i.aab = and i32 %i.zf, 63
-  %28 = or disjoint i32 %i.aaa, %i.aab
+  %i.zz = and i32 %i.zf, 2147483615
+  %i.aaa = add nuw i32 %i.zz, 64
+  %i.aab = and i32 %i.zf, -2147483616
+  %28 = xor i32 %i.aaa, %i.aab                    ; 2 uses
   store i32 %28, ptr %i.io, align 8
-  %i.aac = lshr i32 %i.zf, 4
+  %i.aac = lshr i32 %28, 4
   %i.aad = and i32 %i.aac, 3
   %i.aae = call fastcc noundef zeroext i1 @_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE5visitILb1EEEbS3_j(ptr noundef nonnull align 8 dereferenceable(536) %0, ptr noundef %.0.i293, i32 noundef %i.aad), !inline_history !843
   br i1 %i.aae, label %bb.ep, label %_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE18set_new_child_flagES3_S3_.exit.ithread-pre-split, !llvm.loop !844
@@ -1068,7 +1068,7 @@ bb.lk:                                            ; preds = %_ZN12rewriter_tplIZ
   br i1 %i.bao, label %bb.ll, label %_ZNK9func_decl14is_associativeEv.exit.thread
 
 bb.ll:                                            ; preds = %bb.lk
-  %.mask.i = and i32 %i.bam, -64                  ; 2 uses
+  %.mask.i = and i32 %i.bam, -64
   %i.bap = icmp eq i32 %.mask.i, 64
   br i1 %i.bap, label %bb.lm, label %_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE13constant_foldEP3appRN13rewriter_core5frameE.exit
 
@@ -1406,11 +1406,12 @@ _ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_re
   %i.bfz = zext nneg i32 %i.ban to i64
   %i.bga = getelementptr inbounds nuw [8 x i8], ptr %i.bal, i64 %i.bfz
   %i.bgb = load ptr, ptr %i.bga, align 8, !tbaa !64
-  %i.bgc = add i32 %.mask.i, 64
-  %i.bgd = and i32 %i.bam, 63
-  %29 = or disjoint i32 %i.bgc, %i.bgd
-  store i32 %29, ptr %i.ays, align 8
-  %i.bge = lshr i32 %i.bam, 4
+  %29 = and i32 %i.bam, 2147483615
+  %i.bgc = add nuw i32 %29, 64
+  %i.bgd = and i32 %i.bam, -2147483616
+  %30 = xor i32 %i.bgc, %i.bgd                    ; 2 uses
+  store i32 %30, ptr %i.ays, align 8
+  %i.bge = lshr i32 %30, 4
   %i.bgf = and i32 %i.bge, 3
   %i.bgg = call fastcc noundef zeroext i1 @_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE5visitILb0EEEbS3_j(ptr noundef nonnull align 8 dereferenceable(536) %0, ptr noundef %i.bgb, i32 noundef %i.bgf), !inline_history !850
   br i1 %i.bgg, label %bb.lk, label %_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE18set_new_child_flagES3_S3_.exit.i72thread-pre-split, !llvm.loop !851
@@ -1813,7 +1814,7 @@ bb.or:                                            ; preds = %._crit_edge, %bb.ok
   br label %bb.os
 
 bb.os:                                            ; preds = %_ZNK10quantifier9get_childEj.exit693, %bb.or
-  %i.bse = load i32, ptr %i.ays, align 8          ; 4 uses
+  %i.bse = load i32, ptr %i.ays, align 8          ; 3 uses
   %i.bsf = lshr i32 %i.bse, 6                     ; 5 uses
   %i.bsg = icmp ult i32 %i.bsf, %i.bsb
   br i1 %i.bsg, label %bb.ot, label %bb.ox
@@ -1851,12 +1852,12 @@ bb.ow:                                            ; preds = %bb.ou
 _ZNK10quantifier9get_childEj.exit693:             ; preds = %bb.ot, %bb.ov, %bb.ow
   %.0.in.i691 = phi ptr [ %i.bsx, %bb.ow ], [ %i.bsp, %bb.ov ], [ %i.bsd, %bb.ot ]
   %.0.i692 = load ptr, ptr %.0.in.i691, align 8, !tbaa !64
-  %i.bsy = and i32 %i.bse, -64
-  %i.bsz = add i32 %i.bsy, 64
-  %i.bta = and i32 %i.bse, 63
-  %30 = or disjoint i32 %i.bsz, %i.bta
-  store i32 %30, ptr %i.ays, align 8
-  %i.btb = lshr i32 %i.bse, 4
+  %i.bsy = and i32 %i.bse, 2147483615
+  %i.bsz = add nuw i32 %i.bsy, 64
+  %i.bta = and i32 %i.bse, -2147483616
+  %31 = xor i32 %i.bsz, %i.bta                    ; 2 uses
+  store i32 %31, ptr %i.ays, align 8
+  %i.btb = lshr i32 %31, 4
   %i.btc = and i32 %i.btb, 3
   %i.btd = call fastcc noundef zeroext i1 @_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE5visitILb0EEEbS3_j(ptr noundef nonnull align 8 dereferenceable(536) %0, ptr noundef %.0.i692, i32 noundef %i.btc), !inline_history !853
   br i1 %i.btd, label %bb.os, label %_ZN12rewriter_tplIZN3smt13model_checker22replace_value_from_ctxEP4exprE16beta_reducer_cfgE18set_new_child_flagES3_S3_.exit.i72thread-pre-split, !llvm.loop !854

@@ -205,24 +205,29 @@ bb.d:                                             ; preds = %bb.c
   ]
 
 bb.e:                                             ; preds = %bb.d, %bb.d
-  %i.q = add i64 %.8.val, 1
-  %.sroa.18.8.insert.ext = and i64 %i.q, 4294967295
-  %i.r = and i64 %.8.val, -4294967296
-  %.sroa.18.12.insert.ext = add i64 %i.r, 4294967296
-  %.sroa.18.12.insert.insert = or disjoint i64 %.sroa.18.8.insert.ext, %.sroa.18.12.insert.ext
+  %2 = and i64 %.8.val, 9223372034707292159
+  %i.q = add nuw nsw i64 %2, 1                    ; 2 uses
+  %.sroa.18.8.insert.insert = xor i64 %i.q, %.8.val
+  %i.r = and i64 %i.q, 9223372034707292159
+  %.sroa.18.12.insert.ext = add nuw i64 %i.r, 4294967296
+  %3 = and i64 %.sroa.18.8.insert.insert, -9223372034707292160
+  %.sroa.18.12.insert.insert = xor i64 %.sroa.18.12.insert.ext, %3
   br label %bb.y
 
 bb.f:                                             ; preds = %bb.d
-  %2 = add i64 %.8.val, 1                         ; 2 uses
-  %.sroa.18.8.insert.ext22 = and i64 %2, 4294967295
-  %.sroa.18.8.insert.mask23 = and i64 %.8.val, -4294967296 ; 2 uses
-  %.sroa.18.8.insert.insert24 = or disjoint i64 %.sroa.18.8.insert.ext22, %.sroa.18.8.insert.mask23
-  %.sroa.18.8.extract.trunc26 = trunc i64 %2 to i32
+  %4 = and i64 %.8.val, 9223372034707292159
+  %5 = add nuw nsw i64 %4, 1
+  %.sroa.18.8.insert.mask23 = and i64 %.8.val, -9223372034707292160
+  %.sroa.18.8.insert.insert24 = xor i64 %5, %.sroa.18.8.insert.mask23 ; 3 uses
+  %.sroa.18.8.extract.trunc26 = trunc i64 %.sroa.18.8.insert.insert24 to i32
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 212
   %i.t = load i32, ptr %i.s, align 4, !tbaa !148
   %.not98 = icmp sgt i32 %i.t, %.sroa.18.8.extract.trunc26
-  %.sroa.18.12.insert.ext56 = add i64 %.sroa.18.8.insert.mask23, 4294967296
-  %spec.select = select i1 %.not98, i64 %.sroa.18.8.insert.insert24, i64 %.sroa.18.12.insert.ext56
+  br i1 %.not98, label %bb.y, label %6
+
+6:                                                ; preds = %bb.f
+  %7 = and i64 %.sroa.18.8.insert.insert24, -4294967296
+  %.sroa.18.12.insert.ext56 = add i64 %7, 4294967296
   br label %bb.y
 
 bb.g:                                             ; preds = %bb.d
@@ -267,24 +272,29 @@ bb.l:                                             ; preds = %bb.k
   ]
 
 bb.m:                                             ; preds = %bb.l, %bb.l
-  %i.ag = add i64 %.8.val, 1
-  %.sroa.18.8.insert.ext35 = and i64 %i.ag, 4294967295
-  %i.ah = and i64 %.8.val, -4294967296
-  %.sroa.18.12.insert.ext64 = add i64 %i.ah, 4294967296
-  %.sroa.18.12.insert.insert67 = or disjoint i64 %.sroa.18.8.insert.ext35, %.sroa.18.12.insert.ext64
+  %8 = and i64 %.8.val, 9223372034707292159
+  %i.ag = add nuw nsw i64 %8, 1                   ; 2 uses
+  %.sroa.18.8.insert.insert37 = xor i64 %i.ag, %.8.val
+  %i.ah = and i64 %i.ag, 9223372034707292159
+  %.sroa.18.12.insert.ext64 = add nuw i64 %i.ah, 4294967296
+  %9 = and i64 %.sroa.18.8.insert.insert37, -9223372034707292160
+  %.sroa.18.12.insert.insert67 = xor i64 %.sroa.18.12.insert.ext64, %9
   br label %bb.r
 
 bb.n:                                             ; preds = %bb.l
-  %3 = add i64 %.8.val, 1                         ; 2 uses
-  %.sroa.18.8.insert.ext41 = and i64 %3, 4294967295
-  %.sroa.18.8.insert.mask42 = and i64 %.8.val, -4294967296 ; 2 uses
-  %.sroa.18.8.insert.insert43 = or disjoint i64 %.sroa.18.8.insert.ext41, %.sroa.18.8.insert.mask42
-  %.sroa.18.8.extract.trunc45 = trunc i64 %3 to i32
+  %10 = and i64 %.8.val, 9223372034707292159
+  %11 = add nuw nsw i64 %10, 1
+  %.sroa.18.8.insert.mask42 = and i64 %.8.val, -9223372034707292160
+  %.sroa.18.8.insert.insert43 = xor i64 %11, %.sroa.18.8.insert.mask42 ; 3 uses
+  %.sroa.18.8.extract.trunc45 = trunc i64 %.sroa.18.8.insert.insert43 to i32
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 212
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !148
   %.not91 = icmp sgt i32 %i.aj, %.sroa.18.8.extract.trunc45
-  %.sroa.18.12.insert.ext72 = add i64 %.sroa.18.8.insert.mask42, 4294967296
-  %spec.select1 = select i1 %.not91, i64 %.sroa.18.8.insert.insert43, i64 %.sroa.18.12.insert.ext72
+  br i1 %.not91, label %bb.r, label %12
+
+12:                                               ; preds = %bb.n
+  %13 = and i64 %.sroa.18.8.insert.insert43, -4294967296
+  %.sroa.18.12.insert.ext72 = add i64 %13, 4294967296
   br label %bb.r
 
 bb.o:                                             ; preds = %bb.l
@@ -302,8 +312,8 @@ bb.q:                                             ; preds = %bb.o
   tail call void @__cxa_free_exception(ptr nonnull %i.ak) #24
   br label %bb.z
 
-bb.r:                                             ; preds = %bb.n, %bb.m, %bb.l
-  %.sroa.18.0 = phi i64 [ %.8.val, %bb.l ], [ %.sroa.18.12.insert.insert67, %bb.m ], [ %spec.select1, %bb.n ] ; 4 uses
+bb.r:                                             ; preds = %bb.n, %12, %bb.m, %bb.l
+  %.sroa.18.0 = phi i64 [ %.8.val, %bb.l ], [ %.sroa.18.12.insert.insert67, %bb.m ], [ %.sroa.18.12.insert.ext72, %12 ], [ %.sroa.18.8.insert.insert43, %bb.n ] ; 4 uses
   %.sroa.18.12.extract.shift77 = lshr i64 %.sroa.18.0, 32
   %.sroa.18.12.extract.trunc78 = trunc nuw i64 %.sroa.18.12.extract.shift77 to i32
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 216
@@ -354,10 +364,10 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #24
   br label %bb.z
 
-bb.y:                                             ; preds = %bb.f, %bb.a, %bb.k, %bb.s, %bb.r, %bb.j, %bb.b, %bb.d, %bb.e, %bb.c
-  %.sroa.18.1 = phi i64 [ %.8.val, %bb.d ], [ %.sroa.18.12.insert.insert, %bb.e ], [ %.8.val, %bb.a ], [ %spec.select, %bb.f ], [ %.8.val, %bb.c ], [ %.8.val, %bb.b ], [ %.sroa.18.0, %bb.s ], [ %.sroa.18.0, %bb.r ], [ %.8.val, %bb.k ], [ %.8.val, %bb.j ]
-  %.sroa.0.sroa.0.0 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ %.sroa.0.sroa.0.0.extract.trunc, %bb.a ], [ 0, %bb.f ], [ 0, %bb.c ], [ %i.c, %bb.b ], [ 0, %bb.s ], [ 0, %bb.r ], [ 0, %bb.k ], [ %i.w, %bb.j ]
-  %.sroa.0.sroa.10.0 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.a ], [ 0, %bb.f ], [ %i.i, %bb.c ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.b ], [ %i.au, %bb.s ], [ %i.ac, %bb.r ], [ %i.ac, %bb.k ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.j ]
+bb.y:                                             ; preds = %bb.a, %bb.k, %bb.s, %bb.r, %bb.j, %bb.b, %bb.d, %bb.e, %6, %bb.f, %bb.c
+  %.sroa.18.1 = phi i64 [ %.8.val, %bb.d ], [ %.sroa.18.12.insert.insert, %bb.e ], [ %.sroa.18.12.insert.ext56, %6 ], [ %.sroa.18.8.insert.insert24, %bb.f ], [ %.8.val, %bb.c ], [ %.8.val, %bb.b ], [ %.sroa.18.0, %bb.s ], [ %.sroa.18.0, %bb.r ], [ %.8.val, %bb.k ], [ %.8.val, %bb.j ], [ %.8.val, %bb.a ]
+  %.sroa.0.sroa.0.0 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %6 ], [ 0, %bb.f ], [ 0, %bb.c ], [ %i.c, %bb.b ], [ 0, %bb.s ], [ 0, %bb.r ], [ 0, %bb.k ], [ %i.w, %bb.j ], [ %.sroa.0.sroa.0.0.extract.trunc, %bb.a ]
+  %.sroa.0.sroa.10.0 = phi i32 [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %6 ], [ 0, %bb.f ], [ %i.i, %bb.c ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.b ], [ %i.au, %bb.s ], [ %i.ac, %bb.r ], [ %i.ac, %bb.k ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.j ], [ %.sroa.0.sroa.10.0.extract.trunc, %bb.a ]
   %.sroa.0.sroa.10.0.insert.ext = zext i32 %.sroa.0.sroa.10.0 to i64
   %.sroa.0.sroa.10.0.insert.shift = shl nuw i64 %.sroa.0.sroa.10.0.insert.ext, 32
   %.sroa.0.sroa.0.0.insert.ext = zext i32 %.sroa.0.sroa.0.0 to i64

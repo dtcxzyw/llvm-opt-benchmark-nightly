@@ -204,15 +204,17 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.a
   %.sroa.057.0.insert.ext.i = and i32 %0, 65535   ; 2 uses
-  %.sroa.2.0.extract.shift.i.mask.i = and i32 %0, -16777216 ; 2 uses
+  %.sroa.2.0.extract.shift.i.mask.i = and i32 %0, -16777216
   %i.ab = icmp eq i32 %.sroa.2.0.extract.shift.i.mask.i, 16777216
   br i1 %i.ab, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %.sroa.258.0.insert.ext.i = and i32 %0, 16711680
-  %.sroa.356.0.insert.shift.i = add i32 %.sroa.2.0.extract.shift.i.mask.i, -16777216
-  %.sroa.255.0.insert.insert.i = or disjoint i32 %.sroa.356.0.insert.shift.i, %.sroa.258.0.insert.ext.i
-  %.sroa.054.0.insert.insert.i = or disjoint i32 %.sroa.255.0.insert.insert.i, %.sroa.057.0.insert.ext.i
+  %.sroa.258.0.insert.ext.i = and i32 %0, 2139029504
+  %.sroa.356.0.insert.shift.i = add nuw i32 %.sroa.258.0.insert.ext.i, 2130706432
+  %2 = and i32 %0, -2139095040
+  %3 = xor i32 %.sroa.356.0.insert.shift.i, %2
+  %.sroa.255.0.insert.insert.i = or disjoint i32 %3, %.sroa.057.0.insert.ext.i
+  %.sroa.054.0.insert.insert.i = xor i32 %.sroa.255.0.insert.insert.i, -2147483648
   br label %_RNvMNtNtCsaR3IayqLkK5_9jiff_core5civil4dateNtB2_4Date9yesterdayB6_.exit
 
 bb.f:                                             ; preds = %bb.d
@@ -266,7 +268,6 @@ bb.j:                                             ; preds = %_RNvMNtNtCsaR3IayqL
   br label %_RNvMNtNtCsaR3IayqLkK5_9jiff_core5civil4dateNtB2_4Date9yesterdayB6_.exit
 
 bb.k:                                             ; preds = %bb.a
-  %.sroa.263.0.insert.ext.i = and i32 %0, 16711680
   %.sroa.062.0.insert.ext.i = and i32 %0, 65535   ; 2 uses
   %.sroa.2.0.extract.shift.i.i = lshr i32 %0, 24
   %.sroa.2.0.extract.trunc.i.i = trunc nuw i32 %.sroa.2.0.extract.shift.i.i to i8 ; 2 uses
@@ -274,9 +275,10 @@ bb.k:                                             ; preds = %bb.a
   br i1 %i.ap, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.m, %bb.k
-  %i.aq = and i32 %0, -16777216
-  %.sroa.361.0.insert.shift.i = add i32 %i.aq, 16777216
-  %.sroa.260.0.insert.insert.i = or disjoint i32 %.sroa.361.0.insert.shift.i, %.sroa.263.0.insert.ext.i
+  %i.aq = and i32 %0, 2139029504
+  %.sroa.361.0.insert.shift.i = add nuw i32 %i.aq, 16777216
+  %4 = and i32 %0, -2139095040
+  %.sroa.260.0.insert.insert.i = xor i32 %.sroa.361.0.insert.shift.i, %4
   %.sroa.059.0.insert.insert.i = or disjoint i32 %.sroa.260.0.insert.insert.i, %.sroa.062.0.insert.ext.i
   br label %_RNvMNtNtCsaR3IayqLkK5_9jiff_core5civil4dateNtB2_4Date9yesterdayB6_.exit
 

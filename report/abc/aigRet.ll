@@ -204,11 +204,9 @@ bb.b:                                             ; preds = %.lr.ph, %Rtm_ObjRem
   %.idx = shl nuw nsw i64 %indvars.iv, 4
   %i.k = getelementptr i8, ptr %1, i64 %.idx
   %i.l = getelementptr i8, ptr %i.k, i64 32       ; 5 uses
-  %i.m = load i32, ptr %i.l, align 8              ; 6 uses
+  %i.m = load i32, ptr %i.l, align 8              ; 7 uses
   %i.n = and i32 %i.m, 4095                       ; 2 uses
   %i.o = icmp samesign ugt i32 %i.n, 10
-  %2 = add i32 %i.m, 4095
-  %3 = and i32 %2, 4095                           ; 2 uses
   br i1 %i.o, label %.lr.ph.preheader.i.i, label %bb.c
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.b
@@ -216,9 +214,12 @@ bb.b:                                             ; preds = %.lr.ph, %Rtm_ObjRem
   %i.p = lshr i32 %i.m, 12
   %i.q = zext nneg i32 %i.p to i64
   %i.r = getelementptr inbounds nuw [4 x i8], ptr %.val.i, i64 %i.q ; 2 uses
-  %i.s = and i32 %i.m, -4096
-  %4 = or disjoint i32 %3, %i.s
-  store i32 %4, ptr %i.l, align 8
+  %2 = and i32 %i.m, 2147481599
+  %3 = add nuw nsw i32 %2, 2047
+  %i.s = and i32 %i.m, -2147481600
+  %4 = xor i32 %i.s, %3
+  %5 = xor i32 %4, 2048
+  store i32 %5, ptr %i.l, align 8
   %i.t = add nuw nsw i32 %i.n, 15
   %i.u = lshr i32 %i.t, 2
   %i.v = and i32 %i.u, 2044
@@ -242,8 +243,10 @@ bb.c:                                             ; preds = %bb.b
   %i.aa = lshr i32 %i.m, 12
   %i.ab = and i32 %i.aa, 3
   %i.ac = lshr i32 %i.m, 2
-  %i.ad = and i32 %i.ac, 1073737728
-  %i.ae = or disjoint i32 %i.ad, %3               ; 2 uses
+  %6 = and i32 %i.ac, 1073737728
+  %7 = add i32 %i.m, 4095
+  %i.ad = and i32 %7, 4095
+  %i.ae = or disjoint i32 %6, %i.ad               ; 2 uses
   store i32 %i.ae, ptr %i.l, align 8
   br label %Rtm_ObjRemFirst2.exit.i
 
@@ -462,10 +465,10 @@ bb.r:                                             ; preds = %bb.q
   %i.ej = or i32 %i.ei, %i.ee
   store i32 %i.ej, ptr %i.eh, align 4, !tbaa !41
   %i.ek = load i32, ptr %i.bj, align 8            ; 2 uses
-  %narrow.i.i = add i32 %i.ek, 1
-  %5 = and i32 %narrow.i.i, 4095
-  %i.el = and i32 %i.ek, -4096
-  %6 = or disjoint i32 %5, %i.el
+  %8 = and i32 %i.ek, 2147481599
+  %9 = add nuw nsw i32 %8, 1
+  %i.el = and i32 %i.ek, -2147481600
+  %10 = xor i32 %9, %i.el
   br label %Rtm_ObjAddLast.exit
 
 bb.s:                                             ; preds = %bb.q
@@ -473,15 +476,15 @@ bb.s:                                             ; preds = %bb.q
   %i.en = and i32 %i.em, 8190
   %i.eo = shl i32 %.022.lcssa, %i.en
   %i.ep = shl i32 %i.eo, 12
-  %.masked.i.i = and i32 %i.dv, -4096
-  %narrow.i15.i = add i32 %i.dv, 1
-  %i.eq = and i32 %narrow.i15.i, 4095
-  %7 = or disjoint i32 %i.eq, %.masked.i.i
-  %i.er = or i32 %7, %i.ep
+  %.masked.i.i = and i32 %i.dv, 2147481599
+  %narrow.i15.i = add nuw nsw i32 %.masked.i.i, 1
+  %i.eq = and i32 %i.dv, -2147481600
+  %11 = xor i32 %narrow.i15.i, %i.eq
+  %i.er = or i32 %i.ep, %11
   br label %Rtm_ObjAddLast.exit
 
 Rtm_ObjAddLast.exit:                              ; preds = %bb.r, %bb.s
-  %storemerge.i = phi i32 [ %i.er, %bb.s ], [ %6, %bb.r ]
+  %storemerge.i = phi i32 [ %i.er, %bb.s ], [ %10, %bb.r ]
   store i32 %storemerge.i, ptr %i.bj, align 8
   %i.es = add nuw nsw i32 %.130, 1                ; 2 uses
   %i.et = load i32, ptr %i.e, align 4, !tbaa !52
@@ -546,10 +549,11 @@ bb.c:                                             ; preds = %bb.b
   %i.ah = xor i32 %i.ag, %i.ab
   store i32 %i.ah, ptr %i.aa, align 4, !tbaa !41
   %i.ai = load i32, ptr %i.q, align 8             ; 2 uses
-  %i.aj = add i32 %i.ai, 4095
-  %i.ak = and i32 %i.aj, 4095
-  %2 = and i32 %i.ai, -4096
-  %3 = or disjoint i32 %i.ak, %2
+  %2 = and i32 %i.ai, 2147481599
+  %i.aj = add nuw nsw i32 %2, 2047
+  %i.ak = and i32 %i.ai, -2147481600
+  %3 = xor i32 %i.ak, %i.aj
+  %4 = xor i32 %3, 2048
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
@@ -569,7 +573,7 @@ bb.d:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %storemerge.i = phi i32 [ %i.aw, %bb.d ], [ %3, %bb.c ] ; 3 uses
+  %storemerge.i = phi i32 [ %i.aw, %bb.d ], [ %4, %bb.c ] ; 3 uses
   store i32 %storemerge.i, ptr %i.q, align 8
   %i.ax = and i32 %storemerge.i, 4095
   %i.ay = icmp eq i32 %i.ax, 10

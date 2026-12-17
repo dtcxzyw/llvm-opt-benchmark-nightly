@@ -204,10 +204,10 @@ bb.bc:                                            ; preds = %trace_aspeed_i2c_bu
 
 bb.bd:                                            ; preds = %bb.bc
   %i.ir = load i32, ptr %i.ic, align 8            ; 2 uses
-  %1 = add i32 %i.ir, 1
-  %2 = and i32 %1, 8191
-  %i.is = and i32 %i.ir, -8192
-  %3 = or disjoint i32 %2, %i.is
+  %1 = and i32 %i.ir, 2147479551
+  %2 = add nuw nsw i32 %1, 1
+  %i.is = and i32 %i.ir, -2147479552
+  %3 = xor i32 %2, %i.is
   store i32 %3, ptr %i.ic, align 8
   br label %bb.be
 

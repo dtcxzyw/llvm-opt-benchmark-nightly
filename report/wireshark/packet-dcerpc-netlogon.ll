@@ -205,13 +205,13 @@ bb.af:                                            ; preds = %bb.y
   %i.dn = load i64, ptr %.2.i142, align 8         ; 2 uses
   %i.do = getelementptr i8, ptr %.2.i142, i64 8   ; 2 uses
   %i.dp = load i64, ptr %i.do, align 8            ; 2 uses
-  %9 = and i64 %i.dp, -4294967296
-  %10 = add i64 %i.dp, %i.dn
-  %11 = add i64 %9, %i.dn
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #15
-  %12 = and i64 %10, 4294967295
-  %i.dq = and i64 %11, -4294967296
-  %13 = or disjoint i64 %i.dq, %12
+  %9 = and i64 %i.dn, 9223372034707292159
+  %10 = and i64 %i.dp, 9223372034707292159
+  %11 = add nuw i64 %10, %9
+  %12 = xor i64 %i.dp, %i.dn
+  %i.dq = and i64 %12, -9223372034707292160
+  %13 = xor i64 %11, %i.dq
   store i64 %13, ptr %i.m, align 8
   %.not193 = icmp eq i32 %i.br, 0
   br i1 %.not193, label %._crit_edge185, label %.lr.ph184

@@ -197,11 +197,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = load ptr, ptr %i.b, align 8, !tbaa !21
-  %i.g = tail call i64 @_ZNK7nanogui6Widget14preferred_sizeEP10NVGcontext(ptr noundef nonnull align 8 dereferenceable(148) %i.f, ptr noundef %1) ; 2 uses
-  %.sroa.43.0.extract.shift.a = and i64 %i.g, -4294967296
-  %.sroa.04.0.extract.trunc = add i64 %i.g, 12
-  %i.h = and i64 %.sroa.04.0.extract.trunc, 4294967295
-  %i.i = or disjoint i64 %i.h, %.sroa.43.0.extract.shift.a
+  %i.g = tail call i64 @_ZNK7nanogui6Widget14preferred_sizeEP10NVGcontext(ptr noundef nonnull align 8 dereferenceable(148) %i.f, ptr noundef %1) ; 3 uses
+  %.sroa.43.0.extract.shift = and i64 %i.g, -4294967296
+  %.sroa.43.0.extract.shift.a = and i64 %i.g, 2147483647
+  %.sroa.04.0.extract.trunc = add nuw nsw i64 %.sroa.43.0.extract.shift.a, 12
+  %i.h = and i64 %i.g, 2147483648
+  %.sroa.0.0.insert.insert.i = xor i64 %.sroa.04.0.extract.trunc, %i.h
+  %i.i = or disjoint i64 %.sroa.0.0.insert.insert.i, %.sroa.43.0.extract.shift
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

@@ -205,10 +205,10 @@ bb.f:                                             ; preds = %_ZN5folly15catch_ex
 _ZN5folly3f146detail8F14TableINS1_19NodeContainerPolicyINS_18RegexMatchCacheKeyENS_15RegexMatchCache17RegexToMatchEntryEvvvEEE29adjustSizeAndBeginAfterInsertENS1_11F14ItemIterIPNS1_8F14ChunkIPSt4pairIKS4_S6_EEEEE.exit: ; preds = %_ZN5folly15catch_exceptionIZNS_3f146detail8F14TableINS2_19NodeContainerPolicyINS_18RegexMatchCacheKeyENS_15RegexMatchCache17RegexToMatchEntryEvvvEEE13insertAtBlankIJRKSt21piecewise_construct_tSt5tupleIJRKS5_EESE_IJEEEEEvNS2_11F14ItemIterIPNS2_8F14ChunkIPSt4pairISF_S7_EEEEESL_ImmEDpOT_EUlvE_PFvPS9_SQ_SR_EJSW_RSQ_RSR_EvEET2_OT_OT0_DpOT1_.exit, %bb.f
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.v = load i64, ptr %i.u, align 8, !tbaa !19704 ; 2 uses
-  %i.w = and i64 %i.v, -256
-  %i.x = add i64 %i.w, 256
-  %i.y = and i64 %i.v, 255
-  %8 = or disjoint i64 %i.x, %i.y
+  %i.w = and i64 %i.v, 9223372036854775679
+  %i.x = add nuw i64 %i.w, 256
+  %i.y = and i64 %i.v, -9223372036854775680
+  %8 = xor i64 %i.x, %i.y
   store i64 %8, ptr %i.u, align 8, !tbaa !19704
   ret void
 }
@@ -611,10 +611,10 @@ bb.n:                                             ; preds = %_ZN5folly3f146detai
 
 _ZN5folly3f146detail8F14TableINS1_20ValueContainerPolicyIPKNS_18RegexMatchCacheKeyEmvvvEEE13insertAtBlankIJRKSt21piecewise_construct_tSt5tupleIJRKS6_EESD_IJEEEEEvNS1_11F14ItemIterIPNS1_8F14ChunkISt4pairISE_mEEEEESK_ImmEDpOT_.exit: ; preds = %_ZN5folly3f146detail8F14ChunkISt4pairIKPKNS_18RegexMatchCacheKeyEmEE6setTagEmm.exit, %bb.n
   %i.cn = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.co = and i64 %i.cn, -256
-  %i.cp = add i64 %i.co, 256
-  %i.cq = and i64 %i.cn, 255
-  %8 = or disjoint i64 %i.cp, %i.cq
+  %i.co = and i64 %i.cn, 9223372036854775679
+  %i.cp = add nuw i64 %i.co, 256
+  %i.cq = and i64 %i.cn, -9223372036854775680
+  %8 = xor i64 %i.cp, %i.cq
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.o
 
@@ -1017,10 +1017,10 @@ bb.n:                                             ; preds = %_ZN5folly3f146detai
 
 _ZN5folly3f146detail8F14TableINS1_20ValueContainerPolicyImPKNS_18RegexMatchCacheKeyEvvvEEE13insertAtBlankIJRKSt21piecewise_construct_tSt5tupleIJRKmEESD_IJEEEEEvNS1_11F14ItemIterIPNS1_8F14ChunkISt4pairISE_S6_EEEEESK_ImmEDpOT_.exit: ; preds = %_ZN5folly3f146detail8F14ChunkISt4pairIKmPKNS_18RegexMatchCacheKeyEEE6setTagEmm.exit, %bb.n
   %i.cn = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.co = and i64 %i.cn, -256
-  %i.cp = add i64 %i.co, 256
-  %i.cq = and i64 %i.cn, 255
-  %8 = or disjoint i64 %i.cp, %i.cq
+  %i.co = and i64 %i.cn, 9223372036854775679
+  %i.cp = add nuw i64 %i.co, 256
+  %i.cq = and i64 %i.cn, -9223372036854775680
+  %8 = xor i64 %i.cp, %i.cq
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.o
 
@@ -1423,10 +1423,10 @@ _ZN5folly3f146detail8F14ChunkIjE6setTagEmm.exit:  ; preds = %bb.l
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
   store i64 0, ptr %i.cw, align 8, !tbaa !19704
   %i.cx = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.cy = and i64 %i.cx, -256
-  %i.cz = add i64 %i.cy, 256
-  %i.da = and i64 %i.cx, 255
-  %8 = or disjoint i64 %i.cz, %i.da
+  %i.cy = and i64 %i.cx, 9223372036854775679
+  %i.cz = add nuw i64 %i.cy, 256
+  %i.da = and i64 %i.cx, -9223372036854775680
+  %8 = xor i64 %i.cz, %i.da
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.n
 
@@ -1829,10 +1829,10 @@ bb.n:                                             ; preds = %_ZN5folly3f146detai
 
 _ZN5folly3f146detail8F14TableINS1_20ValueContainerPolicyIPKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15RegexMatchCache23StringQueueForwardEntryEvvvEEE13insertAtBlankIJRKSt21piecewise_construct_tSt5tupleIJRKSB_EESK_IJEEEEEvNS1_11F14ItemIterIPNS1_8F14ChunkISt4pairISL_SD_EEEEESR_ImmEDpOT_.exit: ; preds = %_ZN5folly3f146detail8F14ChunkISt4pairIKPKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15RegexMatchCache23StringQueueForwardEntryEEE6setTagEmm.exit, %bb.n
   %i.cn = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.co = and i64 %i.cn, -256
-  %i.cp = add i64 %i.co, 256
-  %i.cq = and i64 %i.cn, 255
-  %8 = or disjoint i64 %i.cp, %i.cq
+  %i.co = and i64 %i.cn, 9223372036854775679
+  %i.cp = add nuw i64 %i.co, 256
+  %i.cq = and i64 %i.cn, -9223372036854775680
+  %8 = xor i64 %i.cp, %i.cq
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.o
 
@@ -2235,10 +2235,10 @@ _ZN5folly3f146detail8F14ChunkIjE6setTagEmm.exit:  ; preds = %bb.l
   %i.cq = getelementptr inbounds nuw [8 x i8], ptr %i.co, i64 %i.cp
   %i.cr = load ptr, ptr %5, align 8, !tbaa !19775
   store ptr %i.cr, ptr %i.cq, align 8, !tbaa !19775
-  %i.cs = and i64 %i.cl, -256
-  %i.ct = add i64 %i.cs, 256
-  %i.cu = and i64 %i.cl, 255
-  %6 = or disjoint i64 %i.ct, %i.cu
+  %i.cs = and i64 %i.cl, 9223372036854775679
+  %i.ct = add nuw i64 %i.cs, 256
+  %i.cu = and i64 %i.cl, -9223372036854775680
+  %6 = xor i64 %i.ct, %i.cu
   store i64 %6, ptr %i.a, align 8, !tbaa !19704
   br label %bb.n
 
@@ -2641,10 +2641,10 @@ bb.n:                                             ; preds = %_ZN5folly3f146detai
 
 _ZN5folly3f146detail8F14TableINS1_20ValueContainerPolicyIPKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15RegexMatchCache17MatchToRegexEntryEvvvEEE13insertAtBlankIJRKSt21piecewise_construct_tSt5tupleIJRKSB_EESK_IJEEEEEvNS1_11F14ItemIterIPNS1_8F14ChunkISt4pairISL_SD_EEEEESR_ImmEDpOT_.exit: ; preds = %_ZN5folly3f146detail8F14ChunkISt4pairIKPKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_15RegexMatchCache17MatchToRegexEntryEEE6setTagEmm.exit, %bb.n
   %i.cn = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.co = and i64 %i.cn, -256
-  %i.cp = add i64 %i.co, 256
-  %i.cq = and i64 %i.cn, 255
-  %8 = or disjoint i64 %i.cp, %i.cq
+  %i.co = and i64 %i.cn, 9223372036854775679
+  %i.cp = add nuw i64 %i.co, 256
+  %i.cq = and i64 %i.cn, -9223372036854775680
+  %8 = xor i64 %i.cp, %i.cq
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.o
 
@@ -3047,10 +3047,10 @@ _ZN5folly3f146detail8F14ChunkIjE6setTagEmm.exit:  ; preds = %bb.l
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cq, i64 24
   store i64 0, ptr %i.cw, align 8, !tbaa !19704
   %i.cx = load i64, ptr %i.a, align 8, !tbaa !19704 ; 2 uses
-  %i.cy = and i64 %i.cx, -256
-  %i.cz = add i64 %i.cy, 256
-  %i.da = and i64 %i.cx, 255
-  %8 = or disjoint i64 %i.cz, %i.da
+  %i.cy = and i64 %i.cx, 9223372036854775679
+  %i.cz = add nuw i64 %i.cy, 256
+  %i.da = and i64 %i.cx, -9223372036854775680
+  %8 = xor i64 %i.cz, %i.da
   store i64 %8, ptr %i.a, align 8, !tbaa !19704
   br label %bb.n
 

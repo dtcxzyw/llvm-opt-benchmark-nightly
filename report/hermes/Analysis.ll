@@ -205,7 +205,7 @@ _ZN4llvh23SmallVectorTemplateBaseIPN6hermes10BasicBlockELb1EE9push_backERKS3_.ex
   store i32 %i.by, ptr %i.q, align 8, !tbaa !27
   %i.bz = load ptr, ptr %i.b, align 8, !tbaa !35
   %i.ca = load i32, ptr %5, align 8               ; 3 uses
-  %i.cb = and i32 %i.ca, 1                        ; 2 uses
+  %i.cb = and i32 %i.ca, 1
   %.not.i.i.i.i.i398 = icmp eq i32 %i.cb, 0       ; 2 uses
   %i.cc = load ptr, ptr %.07.i.i.i74.ptr, align 8
   %i.cd = select i1 %.not.i.i.i.i.i398, ptr %i.cc, ptr %.07.i.i.i74.ptr ; 2 uses
@@ -281,7 +281,7 @@ bb.k:                                             ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i6.i = phi i32 [ %i.dg, %bb.j ], [ %i.cf, %bb.k ]
   call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockEPS2_Lj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S5_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(264) %5, i32 noundef %.sink.i.i6.i)
   %i.dk = load i32, ptr %5, align 8               ; 4 uses
-  %i.dl = and i32 %i.dk, 1                        ; 4 uses
+  %i.dl = and i32 %i.dk, 1
   %.not.i.i.i.i460 = icmp eq i32 %i.dl, 0         ; 2 uses
   %i.dm = load ptr, ptr %.07.i.i.i74.ptr, align 8
   %i.dn = select i1 %.not.i.i.i.i460, ptr %i.dm, ptr %.07.i.i.i74.ptr ; 2 uses
@@ -330,13 +330,13 @@ bb.m:                                             ; preds = %.lr.ph.i.i462
   br i1 %i.el, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E15LookupBucketForIS5_EEbRKT_RPSB_.exit, label %.lr.ph.i.i462, !prof !77, !llvm.loop !2
 
 _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E15LookupBucketForIS5_EEbRKT_RPSB_.exit: ; preds = %bb.m, %bb.l, %.sink.split.i.i.i, %bb.k
-  %.pre-phi.i.i = phi i32 [ %i.cb, %bb.k ], [ %i.dl, %bb.l ], [ %i.dl, %.sink.split.i.i.i ], [ %i.dl, %bb.m ]
   %i.em = phi ptr [ %.sink.i.i.i409, %bb.k ], [ %i.ed, %bb.l ], [ %i.dx, %.sink.split.i.i.i ], [ %i.ej, %bb.m ] ; 4 uses
-  %i.en = phi i32 [ %i.ca, %bb.k ], [ %i.dk, %bb.l ], [ %i.dk, %.sink.split.i.i.i ], [ %i.dk, %bb.m ]
-  %i.eo = and i32 %i.en, -2
-  %i.ep = add i32 %i.eo, 2
-  %11 = or disjoint i32 %i.ep, %.pre-phi.i.i
-  store i32 %11, ptr %5, align 8
+  %i.en = phi i32 [ %i.ca, %bb.k ], [ %i.dk, %bb.l ], [ %i.dk, %.sink.split.i.i.i ], [ %i.dk, %bb.m ] ; 2 uses
+  %i.eo = and i32 %i.en, 2147483646
+  %i.ep = add nuw i32 %i.eo, 2
+  %11 = and i32 %i.en, -2147483647
+  %12 = xor i32 %i.ep, %11
+  store i32 %12, ptr %5, align 8
   %i.eq = load ptr, ptr %i.em, align 8, !tbaa !35
   %i.er = icmp eq ptr %i.eq, inttoptr (i64 -8 to ptr)
   br i1 %i.er, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E16InsertIntoBucketIRKS5_JEEEPSB_SH_OT_DpOT0_.exit.i, label %bb.n
@@ -739,7 +739,7 @@ bb.bp:                                            ; preds = %.lr.ph.i.i321
 
 .loopexit:                                        ; preds = %.lr.ph.i.i321, %bb.bn
   %i.sk = load i32, ptr %5, align 8               ; 3 uses
-  %i.sl = and i32 %i.sk, 1                        ; 2 uses
+  %i.sl = and i32 %i.sk, 1
   %.not.i.i.i.i.i411 = icmp eq i32 %i.sl, 0       ; 2 uses
   %i.sm = load ptr, ptr %.07.i.i.i74.ptr, align 8
   %i.sn = select i1 %.not.i.i.i.i.i411, ptr %i.sm, ptr %.07.i.i.i74.ptr ; 2 uses
@@ -816,7 +816,7 @@ bb.bu:                                            ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i6.i427 = phi i32 [ %i.tr, %bb.bt ], [ %i.sp, %bb.bu ]
   call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockEPS2_Lj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S5_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(264) %5, i32 noundef %.sink.i.i6.i427)
   %i.tv = load i32, ptr %5, align 8               ; 4 uses
-  %i.tw = and i32 %i.tv, 1                        ; 4 uses
+  %i.tw = and i32 %i.tv, 1
   %.not.i.i.i.i470 = icmp eq i32 %i.tw, 0         ; 2 uses
   %i.tx = load ptr, ptr %.07.i.i.i74.ptr, align 8
   %i.ty = select i1 %.not.i.i.i.i470, ptr %i.tx, ptr %.07.i.i.i74.ptr ; 2 uses
@@ -868,13 +868,13 @@ bb.bw:                                            ; preds = %.lr.ph.i.i472
 
 _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E15LookupBucketForIS5_EEbRKT_RPSB_.exit482: ; preds = %bb.bw, %bb.bv, %.sink.split.i.i.i426, %bb.bu
   %i.uz = phi ptr [ %i.qv, %bb.bu ], [ %i.uc, %bb.bv ], [ %i.uc, %.sink.split.i.i.i426 ], [ %i.uc, %bb.bw ]
-  %.pre-phi.i.i431 = phi i32 [ %i.sl, %bb.bu ], [ %i.tw, %bb.bv ], [ %i.tw, %.sink.split.i.i.i426 ], [ %i.tw, %bb.bw ]
   %i.va = phi ptr [ %.sink.i.i.i424, %bb.bu ], [ %i.uq, %bb.bv ], [ %i.uk, %.sink.split.i.i.i426 ], [ %i.uw, %bb.bw ] ; 4 uses
-  %i.vb = phi i32 [ %i.sk, %bb.bu ], [ %i.tv, %bb.bv ], [ %i.tv, %.sink.split.i.i.i426 ], [ %i.tv, %bb.bw ]
-  %i.vc = and i32 %i.vb, -2
-  %i.vd = add i32 %i.vc, 2
-  %12 = or disjoint i32 %i.vd, %.pre-phi.i.i431
-  store i32 %12, ptr %5, align 8
+  %i.vb = phi i32 [ %i.sk, %bb.bu ], [ %i.tv, %bb.bv ], [ %i.tv, %.sink.split.i.i.i426 ], [ %i.tv, %bb.bw ] ; 2 uses
+  %i.vc = and i32 %i.vb, 2147483646
+  %i.vd = add nuw i32 %i.vc, 2
+  %13 = and i32 %i.vb, -2147483647
+  %14 = xor i32 %i.vd, %13
+  store i32 %14, ptr %5, align 8
   %i.ve = load ptr, ptr %i.va, align 8, !tbaa !35
   %i.vf = icmp eq ptr %i.ve, inttoptr (i64 -8 to ptr)
   br i1 %i.vf, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E16InsertIntoBucketIRKS5_JEEEPSB_SH_OT_DpOT0_.exit.i432, label %bb.bx
@@ -1104,7 +1104,7 @@ _ZNK4llvh15SmallPtrSetImplIPN6hermes10BasicBlockEE5beginEv.exit354: ; preds = %.
   %.sroa.0499.0675 = phi ptr [ %.sroa.0499.2, %_ZN4llvh19SmallPtrSetIteratorIPN6hermes10BasicBlockEEppEv.exit391 ], [ %.sroa.0.4.i8.i349, %_ZNK4llvh15SmallPtrSetImplIPN6hermes10BasicBlockEE5beginEv.exit354 ] ; 2 uses
   %i.xs = load ptr, ptr %.sroa.0499.0675, align 8, !tbaa !30 ; 13 uses
   %i.xt = load i32, ptr %3, align 8               ; 3 uses
-  %i.xu = and i32 %i.xt, 1                        ; 2 uses
+  %i.xu = and i32 %i.xt, 1
   %.not.i.i.i.i.i437 = icmp eq i32 %i.xu, 0       ; 2 uses
   %i.xv = load ptr, ptr %.07.i.i.i67.ptr, align 8
   %i.xw = select i1 %.not.i.i.i.i.i437, ptr %i.xv, ptr %.07.i.i.i67.ptr ; 2 uses
@@ -1181,7 +1181,7 @@ bb.cm:                                            ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i6.i452 = phi i32 [ %i.za, %bb.cl ], [ %i.xy, %bb.cm ]
   call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_iEEE4growEj(ptr noundef nonnull align 8 dereferenceable(264) %3, i32 noundef %.sink.i.i6.i452)
   %i.ze = load i32, ptr %3, align 8               ; 4 uses
-  %i.zf = and i32 %i.ze, 1                        ; 4 uses
+  %i.zf = and i32 %i.ze, 1
   %.not.i.i.i.i483 = icmp eq i32 %i.zf, 0         ; 2 uses
   %i.zg = load ptr, ptr %.07.i.i.i67.ptr, align 8
   %i.zh = select i1 %.not.i.i.i.i483, ptr %i.zg, ptr %.07.i.i.i67.ptr ; 2 uses
@@ -1231,13 +1231,13 @@ bb.co:                                            ; preds = %.lr.ph.i.i485
   br i1 %i.aag, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_iEEEES5_iS7_SA_E15LookupBucketForIS5_EEbRKT_RPSA_.exit, label %.lr.ph.i.i485, !prof !77, !llvm.loop !1
 
 _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_iEEEES5_iS7_SA_E15LookupBucketForIS5_EEbRKT_RPSA_.exit: ; preds = %bb.co, %bb.cn, %.sink.split.i.i.i451, %bb.cm
-  %.pre-phi.i.i456 = phi i32 [ %i.xu, %bb.cm ], [ %i.zf, %bb.cn ], [ %i.zf, %.sink.split.i.i.i451 ], [ %i.zf, %bb.co ]
   %i.aah = phi ptr [ %.sink.i.i.i449, %bb.cm ], [ %i.zy, %bb.cn ], [ %i.zs, %.sink.split.i.i.i451 ], [ %i.aae, %bb.co ] ; 4 uses
-  %i.aai = phi i32 [ %i.xt, %bb.cm ], [ %i.ze, %bb.cn ], [ %i.ze, %.sink.split.i.i.i451 ], [ %i.ze, %bb.co ]
-  %i.aaj = and i32 %i.aai, -2
-  %i.aak = add i32 %i.aaj, 2
-  %13 = or disjoint i32 %i.aak, %.pre-phi.i.i456
-  store i32 %13, ptr %3, align 8
+  %i.aai = phi i32 [ %i.xt, %bb.cm ], [ %i.ze, %bb.cn ], [ %i.ze, %.sink.split.i.i.i451 ], [ %i.ze, %bb.co ] ; 2 uses
+  %i.aaj = and i32 %i.aai, 2147483646
+  %i.aak = add nuw i32 %i.aaj, 2
+  %15 = and i32 %i.aai, -2147483647
+  %16 = xor i32 %i.aak, %15
+  store i32 %16, ptr %3, align 8
   %i.aal = load ptr, ptr %i.aah, align 8, !tbaa !35
   %i.aam = icmp eq ptr %i.aal, inttoptr (i64 -8 to ptr)
   br i1 %i.aam, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_iEEEES5_iS7_SA_E16InsertIntoBucketIRKS5_JEEEPSA_SG_OT_DpOT0_.exit.i, label %bb.cp
@@ -1396,7 +1396,7 @@ define linkonce_odr hidden void @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6h
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load i32, ptr %1, align 8                ; 3 uses
-  %i.c = and i32 %i.b, 1                          ; 2 uses
+  %i.c = and i32 %i.b, 1
   %.not.i.i.i.i = icmp eq i32 %i.c, 0             ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8
@@ -1479,19 +1479,18 @@ bb.f:                                             ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i7 = phi i32 [ %i.al, %bb.e ], [ %i.i, %bb.f ]
   tail call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_iEEE4growEj(ptr noundef nonnull align 8 dereferenceable(264) %1, i32 noundef %.sink.i.i7)
   %i.aq = call noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_iEEEES5_iS7_SA_E15LookupBucketForIS5_EEbRKT_RPSA_(ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %.pre.i = load i32, ptr %1, align 8             ; 2 uses
+  %.pre.i = load i32, ptr %1, align 8
   %.pre9.i = load ptr, ptr %i.a, align 8, !tbaa !80
-  %.pre10.i = and i32 %.pre.i, 1
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split.i.i, %bb.f
-  %.pre-phi.i = phi i32 [ %.pre10.i, %.sink.split.i.i ], [ %i.c, %bb.f ]
   %i.ar = phi ptr [ %.pre9.i, %.sink.split.i.i ], [ %.sink.i.i, %bb.f ] ; 4 uses
-  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ]
-  %i.at = and i32 %i.as, -2
-  %i.au = add i32 %i.at, 2
-  %4 = or disjoint i32 %i.au, %.pre-phi.i
-  store i32 %4, ptr %1, align 8
+  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ] ; 2 uses
+  %i.at = and i32 %i.as, 2147483646
+  %i.au = add nuw i32 %i.at, 2
+  %4 = and i32 %i.as, -2147483647
+  %5 = xor i32 %i.au, %4
+  store i32 %5, ptr %1, align 8
   %i.av = load ptr, ptr %i.ar, align 8, !tbaa !35
   %i.aw = icmp eq ptr %i.av, inttoptr (i64 -8 to ptr)
   br i1 %i.aw, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_iEEEES5_iS7_SA_E16InsertIntoBucketIRKS5_JRiEEEPSA_SH_OT_DpOT0_.exit, label %bb.h
@@ -1894,10 +1893,10 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEiLj16ENS_12Dens
   %i.bd = load i32, ptr %i.bc, align 8, !tbaa !11
   store i32 %i.bd, ptr %i.bb, align 8, !tbaa !11
   %i.be = load i32, ptr %0, align 8               ; 2 uses
-  %i.bf = and i32 %i.be, -2
-  %i.bg = add i32 %i.bf, 2
-  %i.bh = and i32 %i.be, 1
-  %3 = or disjoint i32 %i.bg, %i.bh
+  %i.bf = and i32 %i.be, 2147483646
+  %i.bg = add nuw i32 %i.bf, 2
+  %i.bh = and i32 %i.be, -2147483647
+  %3 = xor i32 %i.bg, %i.bh
   store i32 %3, ptr %0, align 8
   br label %bb.e
 
@@ -1912,7 +1911,7 @@ define linkonce_odr hidden noundef nonnull align 8 dereferenceable(16) ptr @_ZN4
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load i32, ptr %0, align 8                ; 3 uses
-  %i.c = and i32 %i.b, 1                          ; 2 uses
+  %i.c = and i32 %i.b, 1
   %.not.i.i.i.i = icmp eq i32 %i.c, 0             ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.e = load ptr, ptr %i.d, align 8
@@ -1995,19 +1994,18 @@ bb.f:                                             ; preds = %_ZN4llvh12DenseMapB
   %.sink.i.i6 = phi i32 [ %i.al, %bb.e ], [ %i.i, %bb.f ]
   tail call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockEPS2_Lj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S5_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(264) %0, i32 noundef %.sink.i.i6)
   %i.aq = call noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E15LookupBucketForIS5_EEbRKT_RPSB_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %.pre.i = load i32, ptr %0, align 8             ; 2 uses
+  %.pre.i = load i32, ptr %0, align 8
   %.pre8.i = load ptr, ptr %i.a, align 8, !tbaa !88
-  %.pre9.i = and i32 %.pre.i, 1
   br label %bb.g
 
 bb.g:                                             ; preds = %.sink.split.i.i, %bb.f
-  %.pre-phi.i = phi i32 [ %.pre9.i, %.sink.split.i.i ], [ %i.c, %bb.f ]
   %i.ar = phi ptr [ %.pre8.i, %.sink.split.i.i ], [ %.sink.i.i, %bb.f ] ; 4 uses
-  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ]
-  %i.at = and i32 %i.as, -2
-  %i.au = add i32 %i.at, 2
-  %2 = or disjoint i32 %i.au, %.pre-phi.i
-  store i32 %2, ptr %0, align 8
+  %i.as = phi i32 [ %.pre.i, %.sink.split.i.i ], [ %i.b, %bb.f ] ; 2 uses
+  %i.at = and i32 %i.as, 2147483646
+  %i.au = add nuw i32 %i.at, 2
+  %2 = and i32 %i.as, -2147483647
+  %3 = xor i32 %i.au, %2
+  store i32 %3, ptr %0, align 8
   %i.av = load ptr, ptr %i.ar, align 8, !tbaa !35
   %i.aw = icmp eq ptr %i.av, inttoptr (i64 -8 to ptr)
   br i1 %i.aw, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S6_EEEES5_S6_S8_SB_E16InsertIntoBucketIRKS5_JEEEPSB_SH_OT_DpOT0_.exit, label %bb.h
@@ -2410,10 +2408,10 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockEPS3_Lj16ENS_12D
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !35
   store ptr %i.bd, ptr %i.bb, align 8, !tbaa !35
   %i.be = load i32, ptr %0, align 8               ; 2 uses
-  %i.bf = and i32 %i.be, -2
-  %i.bg = add i32 %i.bf, 2
-  %i.bh = and i32 %i.be, 1
-  %3 = or disjoint i32 %i.bg, %i.bh
+  %i.bf = and i32 %i.be, 2147483646
+  %i.bg = add nuw i32 %i.bf, 2
+  %i.bh = and i32 %i.be, -2147483647
+  %3 = xor i32 %i.bg, %i.bh
   store i32 %3, ptr %0, align 8
   br label %bb.e
 
@@ -2498,7 +2496,7 @@ bb.a:
   store ptr %1, ptr %i.a, align 8, !tbaa !89
   %i.b = load i32, ptr %0, align 8                ; 3 uses
   %i.c = lshr i32 %i.b, 1                         ; 2 uses
-  %i.d = and i32 %i.b, 1                          ; 2 uses
+  %i.d = and i32 %i.b, 1
   %.not.i.i.i = icmp eq i32 %i.d, 0
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.f = load i32, ptr %i.e, align 8
@@ -2527,19 +2525,18 @@ bb.c:                                             ; preds = %bb.a
   %.sink.i = phi i32 [ %i.k, %bb.b ], [ %i.g, %bb.c ]
   tail call void @_ZN4llvh13SmallDenseMapIPKN6hermes10BasicBlockENS_11SmallPtrSetIPS2_Lj2EEELj16ENS_12DenseMapInfoIS4_EENS_6detail12DenseMapPairIS4_S7_EEE4growEj(ptr noundef nonnull align 8 dereferenceable(904) %0, i32 noundef %.sink.i)
   %i.p = call noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockENS_11SmallPtrSetIPS3_Lj2EEELj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S8_EEEES5_S8_SA_SD_E15LookupBucketForIS5_EEbRKT_RPSD_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
-  %.pre = load i32, ptr %0, align 8               ; 2 uses
+  %.pre = load i32, ptr %0, align 8
   %.pre9 = load ptr, ptr %i.a, align 8, !tbaa !89
-  %.pre10 = and i32 %.pre, 1
   br label %bb.d
 
 bb.d:                                             ; preds = %.sink.split.i, %bb.c
-  %.pre-phi = phi i32 [ %.pre10, %.sink.split.i ], [ %i.d, %bb.c ]
   %i.q = phi ptr [ %.pre9, %.sink.split.i ], [ %1, %bb.c ] ; 5 uses
-  %i.r = phi i32 [ %.pre, %.sink.split.i ], [ %i.b, %bb.c ]
-  %i.s = and i32 %i.r, -2
-  %i.t = add i32 %i.s, 2
-  %4 = or disjoint i32 %i.t, %.pre-phi
-  store i32 %4, ptr %0, align 8
+  %i.r = phi i32 [ %.pre, %.sink.split.i ], [ %i.b, %bb.c ] ; 2 uses
+  %i.s = and i32 %i.r, 2147483646
+  %i.t = add nuw i32 %i.s, 2
+  %4 = and i32 %i.r, -2147483647
+  %5 = xor i32 %i.t, %4
+  store i32 %5, ptr %0, align 8
   %i.u = load ptr, ptr %i.q, align 8, !tbaa !35
   %i.v = icmp eq ptr %i.u, inttoptr (i64 -8 to ptr)
   br i1 %i.v, label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockENS_11SmallPtrSetIPS3_Lj2EEELj16ENS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_S8_EEEES5_S8_SA_SD_E20InsertIntoBucketImplIS5_EEPSD_RKS5_RKT_SH_.exit, label %bb.e
@@ -2942,10 +2939,10 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapIPKN6hermes10BasicBlockENS_11SmallPtrSe
   %i.ar = getelementptr inbounds nuw i8, ptr %.sink.i.i, i64 40
   tail call void @_ZN4llvh19SmallPtrSetImplBaseC2EPPKvjOS0_(ptr noundef nonnull align 8 dereferenceable(48) %i.ap, ptr noundef nonnull %i.ar, i32 noundef 2, ptr noundef nonnull align 8 dereferenceable(48) %i.aq) #11
   %i.as = load i32, ptr %0, align 8               ; 2 uses
-  %i.at = and i32 %i.as, -2
-  %i.au = add i32 %i.at, 2
-  %i.av = and i32 %i.as, 1
-  %3 = or disjoint i32 %i.au, %i.av
+  %i.at = and i32 %i.as, 2147483646
+  %i.au = add nuw i32 %i.at, 2
+  %i.av = and i32 %i.as, -2147483647
+  %3 = xor i32 %i.au, %i.av
   store i32 %3, ptr %0, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %.021, i64 16
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !21 ; 2 uses

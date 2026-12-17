@@ -205,10 +205,10 @@ _ZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE6setTagEmm.exit: ; pred
   %i.be = load i8, ptr %i.bd, align 1, !tbaa !44
   store i8 %i.be, ptr %i.ba, align 1, !tbaa !44
   %i.bf = load i64, ptr %i.b, align 8, !tbaa !108 ; 2 uses
-  %i.bg = and i64 %i.bf, -256
-  %i.bh = add i64 %i.bg, 256
-  %i.bi = and i64 %i.bf, 255
-  %2 = or disjoint i64 %i.bh, %i.bi               ; 2 uses
+  %i.bg = and i64 %i.bf, 9223372036854775679
+  %i.bh = add nuw i64 %i.bg, 256
+  %i.bi = and i64 %i.bf, -9223372036854775680
+  %2 = xor i64 %i.bh, %i.bi                       ; 2 uses
   store i64 %2, ptr %i.b, align 8, !tbaa !108
   %i.bj = add i64 %.0102, 1
   %.not92 = icmp eq i32 %.sroa.075.1, 0
@@ -529,10 +529,10 @@ bb.q:                                             ; preds = %_ZN5folly15catch_ex
 
 bb.r:                                             ; preds = %bb.q, %_ZN5folly15catch_exceptionIZNS_3f146detail8F14TableINS2_19NodeContainerPolicyINS_7dynamicES5_NS_6detail13DynamicHasherENS6_15DynamicKeyEqualEvEEE13insertAtBlankIJRKSt4pairIKS5_S5_EEEEvNS2_11F14ItemIterIPNS2_8F14ChunkIPSE_EEEESC_ImmEDpOT_EUlvE_PFvPSA_SM_SN_EJSS_RSM_RSN_EvEET2_OT_OT0_DpOT1_.exit.i
   %i.cz = load i64, ptr %i.a, align 8, !tbaa !108 ; 2 uses
-  %i.da = and i64 %i.cz, -256
-  %i.db = add i64 %i.da, 256
-  %i.dc = and i64 %i.cz, 255
-  %3 = or disjoint i64 %i.db, %i.dc
+  %i.da = and i64 %i.cz, 9223372036854775679
+  %i.db = add nuw i64 %i.da, 256
+  %i.dc = and i64 %i.cz, -9223372036854775680
+  %3 = xor i64 %i.db, %i.dc
   store i64 %3, ptr %i.a, align 8, !tbaa !108
   %.not138 = icmp eq i32 %.sroa.097.2, 0
   br i1 %.not138, label %.loopexit, label %.lr.ph159, !llvm.loop !311
@@ -724,10 +724,10 @@ bb.ae:                                            ; preds = %_ZN5folly15catch_ex
 
 _ZN5folly3f146detail8F14TableINS1_19NodeContainerPolicyINS_7dynamicES4_NS_6detail13DynamicHasherENS5_15DynamicKeyEqualEvEEE13insertAtBlankIJRKSt4pairIKS4_S4_EEEEvNS1_11F14ItemIterIPNS1_8F14ChunkIPSD_EEEESB_ImmEDpOT_.exit89: ; preds = %_ZN5folly15catch_exceptionIZNS_3f146detail8F14TableINS2_19NodeContainerPolicyINS_7dynamicES5_NS_6detail13DynamicHasherENS6_15DynamicKeyEqualEvEEE13insertAtBlankIJRKSt4pairIKS5_S5_EEEEvNS2_11F14ItemIterIPNS2_8F14ChunkIPSE_EEEESC_ImmEDpOT_EUlvE_PFvPSA_SM_SN_EJSS_RSM_RSN_EvEET2_OT_OT0_DpOT1_.exit.i81, %bb.ae
   %i.ft = load i64, ptr %i.a, align 8, !tbaa !108 ; 2 uses
-  %i.fu = and i64 %i.ft, -256
-  %i.fv = add i64 %i.fu, 256
-  %i.fw = and i64 %i.ft, 255
-  %4 = or disjoint i64 %i.fv, %i.fw
+  %i.fu = and i64 %i.ft, 9223372036854775679
+  %i.fv = add nuw i64 %i.fu, 256
+  %i.fw = and i64 %i.ft, -9223372036854775680
+  %4 = xor i64 %i.fv, %i.fw
   store i64 %4, ptr %i.a, align 8, !tbaa !108
   %.not137 = icmp eq i32 %.sroa.097.3, 0
   br i1 %.not137, label %.loopexit, label %.lr.ph155
@@ -1130,10 +1130,10 @@ bb.f:                                             ; preds = %_ZN5folly15catch_ex
 _ZN5folly3f146detail8F14TableINS1_19NodeContainerPolicyINS_7dynamicES4_NS_6detail13DynamicHasherENS5_15DynamicKeyEqualEvEEE29adjustSizeAndBeginAfterInsertENS1_11F14ItemIterIPNS1_8F14ChunkIPSt4pairIKS4_S4_EEEEE.exit: ; preds = %_ZN5folly15catch_exceptionIZNS_3f146detail8F14TableINS2_19NodeContainerPolicyINS_7dynamicES5_NS_6detail13DynamicHasherENS6_15DynamicKeyEqualEvEEE13insertAtBlankIJRNS_5RangeIPKcEEDnEEEvNS2_11F14ItemIterIPNS2_8F14ChunkIPSt4pairIKS5_S5_EEEEESJ_ImmEDpOT_EUlvE_PFvPSA_SP_SQ_EJSV_RSP_RSQ_EvEET2_OT_OT0_DpOT1_.exit, %bb.f
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.p = load i64, ptr %i.o, align 8, !tbaa !108  ; 2 uses
-  %i.q = and i64 %i.p, -256
-  %i.r = add i64 %i.q, 256
-  %i.s = and i64 %i.p, 255
-  %7 = or disjoint i64 %i.r, %i.s
+  %i.q = and i64 %i.p, 9223372036854775679
+  %i.r = add nuw i64 %i.q, 256
+  %i.s = and i64 %i.p, -9223372036854775680
+  %7 = xor i64 %i.r, %i.s
   store i64 %7, ptr %i.o, align 8, !tbaa !108
   ret void
 }
@@ -1536,10 +1536,10 @@ bb.f:                                             ; preds = %_ZN5folly15catch_ex
 _ZN5folly3f146detail8F14TableINS1_19NodeContainerPolicyINS_7dynamicES4_NS_6detail13DynamicHasherENS5_15DynamicKeyEqualEvEEE29adjustSizeAndBeginAfterInsertENS1_11F14ItemIterIPNS1_8F14ChunkIPSt4pairIKS4_S4_EEEEE.exit: ; preds = %_ZN5folly15catch_exceptionIZNS_3f146detail8F14TableINS2_19NodeContainerPolicyINS_7dynamicES5_NS_6detail13DynamicHasherENS6_15DynamicKeyEqualEvEEE13insertAtBlankIJRKS5_DnEEEvNS2_11F14ItemIterIPNS2_8F14ChunkIPSt4pairISC_S5_EEEEESG_ImmEDpOT_EUlvE_PFvPSA_SL_SM_EJSR_RSL_RSM_EvEET2_OT_OT0_DpOT1_.exit, %bb.f
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.t = load i64, ptr %i.s, align 8, !tbaa !108  ; 2 uses
-  %i.u = and i64 %i.t, -256
-  %i.v = add i64 %i.u, 256
-  %i.w = and i64 %i.t, 255
-  %7 = or disjoint i64 %i.v, %i.w
+  %i.u = and i64 %i.t, 9223372036854775679
+  %i.v = add nuw i64 %i.u, 256
+  %i.w = and i64 %i.t, -9223372036854775680
+  %7 = xor i64 %i.v, %i.w
   store i64 %7, ptr %i.s, align 8, !tbaa !108
   ret void
 }

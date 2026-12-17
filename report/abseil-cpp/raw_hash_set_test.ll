@@ -205,8 +205,8 @@ bb.b:                                             ; preds = %.noexc
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit: ; preds = %bb.b, %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #43
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #43
-  %.val2.i = load i64, ptr %3, align 8            ; 6 uses
-  %i.j = and i64 %.val2.i, 255                    ; 3 uses
+  %.val2.i = load i64, ptr %3, align 8            ; 7 uses
+  %i.j = and i64 %.val2.i, 255                    ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.j         ; 4 uses
   %i.k = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.l = or i64 %i.k, %notmask.i.i.i.i
@@ -227,10 +227,12 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i.i, label %bb.g, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.r = and i64 %.val2.i, -256
-  %i.s = add i64 %i.r, -131072
-  %11 = or disjoint i64 %i.s, %i.j                ; 2 uses
-  store i64 %11, ptr %3, align 8
+  %i.r = and i64 %.val2.i, 9223372036854775553
+  %i.s = add nuw i64 %i.r, 9223372036854644736
+  %11 = and i64 %.val2.i, -9223372036854775808
+  %12 = xor i64 %11, %i.s
+  %13 = xor i64 %12, -9223372036854775808         ; 2 uses
+  store i64 %13, ptr %3, align 8
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.c
@@ -250,7 +252,7 @@ bb.f:                                             ; preds = %bb.c
   br label %bb.g
 
 bb.g:                                             ; preds = %.noexc17._crit_edge, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit, %bb.d, %bb.e
-  %.val16 = phi i64 [ %.val16.pre, %.noexc17._crit_edge ], [ %.val2.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit ], [ %.val2.i, %bb.d ], [ %11, %bb.e ]
+  %.val16 = phi i64 [ %.val16.pre, %.noexc17._crit_edge ], [ %.val2.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit ], [ %.val2.i, %bb.d ], [ %13, %bb.e ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #43
   store i32 0, ptr %i.b, align 4, !tbaa !187
@@ -653,7 +655,7 @@ bb.ag:                                            ; preds = %_ZNKSt14default_del
 
 .critedge96:                                      ; preds = %bb.af, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7reserveEm.exit
   %i.fm = trunc nuw i8 %.071.idx453.sroa.phi.sroa.speculated to i1
-  %.val.i = load i64, ptr %18, align 8            ; 6 uses
+  %.val.i = load i64, ptr %18, align 8            ; 7 uses
   br i1 %i.fm, label %bb.ah, label %bb.ao
 
 bb.ah:                                            ; preds = %.critedge96
@@ -754,7 +756,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   br i1 %.not.i140, label %.loopexit378, label %.lr.ph.i, !llvm.loop !69
 
 bb.ao:                                            ; preds = %.critedge96
-  %i.gn = and i64 %.val.i, 255                    ; 3 uses
+  %i.gn = and i64 %.val.i, 255                    ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.gn        ; 4 uses
   %i.go = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.gp = or i64 %i.go, %notmask.i.i.i.i
@@ -775,10 +777,12 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %.not.i.i147, label %.loopexit378, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
-  %i.gv = and i64 %.val.i, -256
-  %i.gw = add i64 %i.gv, -131072
-  %32 = or disjoint i64 %i.gw, %i.gn
-  store i64 %32, ptr %18, align 8
+  %i.gv = and i64 %.val.i, 9223372036854775553
+  %i.gw = add nuw i64 %i.gv, 9223372036854644736
+  %32 = and i64 %.val.i, -9223372036854775808
+  %33 = xor i64 %32, %i.gw
+  %34 = xor i64 %33, -9223372036854775808
+  store i64 %34, ptr %18, align 8
   br label %.loopexit378
 
 bb.as:                                            ; preds = %bb.ap
@@ -1181,8 +1185,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.al, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #43
-  %.val2.i = load i64, ptr %7, align 8            ; 6 uses
-  %i.eb = and i64 %.val2.i, 255                   ; 3 uses
+  %.val2.i = load i64, ptr %7, align 8            ; 7 uses
+  %i.eb = and i64 %.val2.i, 255                   ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.eb        ; 4 uses
   %i.ec = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.ed = or i64 %i.ec, %notmask.i.i.i.i
@@ -1203,10 +1207,12 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %.not.i.i144, label %bb.ar, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.ej = and i64 %.val2.i, -256
-  %i.ek = add i64 %i.ej, -131072
-  %34 = or disjoint i64 %i.ek, %i.eb              ; 2 uses
-  store i64 %34, ptr %7, align 8
+  %i.ej = and i64 %.val2.i, 9223372036854775553
+  %i.ek = add nuw i64 %i.ej, 9223372036854644736
+  %34 = and i64 %.val2.i, -9223372036854775808
+  %35 = xor i64 %34, %i.ek
+  %36 = xor i64 %35, -9223372036854775808         ; 2 uses
+  store i64 %36, ptr %7, align 8
   br label %bb.ar
 
 bb.aq:                                            ; preds = %bb.an
@@ -1226,7 +1232,7 @@ bb.aq:                                            ; preds = %bb.an
   br label %bb.ar
 
 bb.ar:                                            ; preds = %.noexc145._crit_edge, %_ZN7testing15AssertionResultD2Ev.exit, %bb.ao, %bb.ap
-  %.val = phi i64 [ %.val.pre, %.noexc145._crit_edge ], [ %.val2.i, %_ZN7testing15AssertionResultD2Ev.exit ], [ %.val2.i, %bb.ao ], [ %34, %bb.ap ]
+  %.val = phi i64 [ %.val.pre, %.noexc145._crit_edge ], [ %.val2.i, %_ZN7testing15AssertionResultD2Ev.exit ], [ %.val2.i, %bb.ao ], [ %36, %bb.ap ]
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   %i.em = lshr i64 %.val, 17                      ; 2 uses
@@ -1629,8 +1635,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing8internal26AssertionResultExpectationD2Ev.exit110: ; preds = %._crit_edge.i.i190, %bb.ag, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE10find_largeIS6_EENS8_8iteratorERKS6_m.exit.i192, %bb.av, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i.i108
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #43
-  %.val2.i = load i64, ptr %3, align 8            ; 6 uses
-  %i.gn = and i64 %.val2.i, 255                   ; 3 uses
+  %.val2.i = load i64, ptr %3, align 8            ; 7 uses
+  %i.gn = and i64 %.val2.i, 255                   ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.gn        ; 4 uses
   %i.go = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.gp = or i64 %i.go, %notmask.i.i.i.i
@@ -1651,10 +1657,12 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %.not.i.i111, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
-  %i.gv = and i64 %.val2.i, -256
-  %i.gw = add i64 %i.gv, -131072
-  %36 = or disjoint i64 %i.gw, %i.gn              ; 2 uses
-  store i64 %36, ptr %3, align 8
+  %i.gv = and i64 %.val2.i, 9223372036854775553
+  %i.gw = add nuw i64 %i.gv, 9223372036854644736
+  %36 = and i64 %.val2.i, -9223372036854775808
+  %37 = xor i64 %36, %i.gw
+  %38 = xor i64 %37, -9223372036854775808         ; 2 uses
+  store i64 %38, ptr %3, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit
 
 bb.ba:                                            ; preds = %bb.ax
@@ -1674,7 +1682,7 @@ bb.ba:                                            ; preds = %bb.ax
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit
 
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit: ; preds = %bb.ay, %_ZN7testing8internal26AssertionResultExpectationD2Ev.exit110, %.noexc112._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exitthread-pre-split_crit_edge, %bb.az
-  %.val.i205 = phi i64 [ %36, %bb.az ], [ %.val.i205.pr.pre, %.noexc112._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exitthread-pre-split_crit_edge ], [ %.val2.i, %_ZN7testing8internal26AssertionResultExpectationD2Ev.exit110 ], [ %.val2.i, %bb.ay ] ; 4 uses
+  %.val.i205 = phi i64 [ %38, %bb.az ], [ %.val.i205.pr.pre, %.noexc112._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exitthread-pre-split_crit_edge ], [ %.val2.i, %_ZN7testing8internal26AssertionResultExpectationD2Ev.exit110 ], [ %.val2.i, %bb.ay ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #43
   %i.gy = and i64 %.val.i205, 254
   %i.gz = icmp eq i64 %i.gy, 0
@@ -2077,7 +2085,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 bb.t:                                             ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i66, %.critedge
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #43
-  %.val.i = load i64, ptr %3, align 8             ; 9 uses
+  %.val.i = load i64, ptr %3, align 8             ; 10 uses
   %i.bb = and i64 %.val.i, 254
   %i.bc = icmp eq i64 %i.bb, 0                    ; 2 uses
   br i1 %i.bc, label %bb.u, label %bb.w
@@ -2166,7 +2174,7 @@ bb.z:                                             ; preds = %._crit_edge.i.i
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE10find_largeIS6_EENS8_8iteratorERKS6_m.exit.i: ; preds = %._crit_edge.i.i, %.thread37.i.i, %bb.u, %bb.v
   %.pn.i = phi ptr [ %.val3.i.i, %bb.v ], [ undef, %bb.u ], [ %i.cf, %.thread37.i.i ], [ undef, %._crit_edge.i.i ]
   %i.cp = ptrtoint ptr %.pn.i to i64
-  %i.cq = and i64 %.val.i, 255                    ; 3 uses
+  %i.cq = and i64 %.val.i, 255                    ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.cq        ; 4 uses
   %i.cr = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.cs = or i64 %i.cr, %notmask.i.i.i.i
@@ -2185,10 +2193,12 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %.not.i.i70, label %bb.ae, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.cw = and i64 %.val.i, -256
-  %i.cx = add i64 %i.cw, -131072
-  %18 = or disjoint i64 %i.cx, %i.cq              ; 2 uses
-  store i64 %18, ptr %3, align 8
+  %i.cw = and i64 %.val.i, 9223372036854775553
+  %i.cx = add nuw i64 %i.cw, 9223372036854644736
+  %18 = and i64 %.val.i, -9223372036854775808
+  %19 = xor i64 %18, %i.cx
+  %20 = xor i64 %19, -9223372036854775808         ; 2 uses
+  store i64 %20, ptr %3, align 8
   br label %bb.ae
 
 bb.ad:                                            ; preds = %bb.aa
@@ -2208,7 +2218,7 @@ bb.ad:                                            ; preds = %bb.aa
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.noexc71._crit_edge, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE10find_largeIS6_EENS8_8iteratorERKS6_m.exit.i, %bb.ab, %bb.ac
-  %.val51 = phi i64 [ %.val51.pre, %.noexc71._crit_edge ], [ %.val.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE10find_largeIS6_EENS8_8iteratorERKS6_m.exit.i ], [ %.val.i, %bb.ab ], [ %18, %bb.ac ]
+  %.val51 = phi i64 [ %.val51.pre, %.noexc71._crit_edge ], [ %.val.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE10find_largeIS6_EENS8_8iteratorERKS6_m.exit.i ], [ %.val.i, %bb.ab ], [ %20, %bb.ac ]
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   %i.cz = and i64 %.val51, 255
@@ -2611,8 +2621,8 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.z, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
-  %.val2.i171 = load i64, ptr %3, align 8         ; 6 uses
-  %i.bs = and i64 %.val2.i171, 255                ; 3 uses
+  %.val2.i171 = load i64, ptr %3, align 8         ; 7 uses
+  %i.bs = and i64 %.val2.i171, 255                ; 2 uses
   %notmask.i.i.i.i172 = shl nsw i64 -1, %i.bs     ; 4 uses
   %i.bt = add nsw i64 %notmask.i.i.i.i172, 281474976710655
   %i.bu = or i64 %i.bt, %notmask.i.i.i.i172
@@ -2633,10 +2643,12 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %.not.i.i173, label %bb.af, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.ca = and i64 %.val2.i171, -256
-  %i.cb = add i64 %i.ca, -131072
-  %21 = or disjoint i64 %i.cb, %i.bs              ; 2 uses
-  store i64 %21, ptr %3, align 8
+  %i.ca = and i64 %.val2.i171, 9223372036854775553
+  %i.cb = add nuw i64 %i.ca, 9223372036854644736
+  %21 = and i64 %.val2.i171, -9223372036854775808
+  %22 = xor i64 %21, %i.cb
+  %23 = xor i64 %22, -9223372036854775808         ; 2 uses
+  store i64 %23, ptr %3, align 8
   br label %bb.af
 
 bb.ae:                                            ; preds = %bb.ab
@@ -2656,7 +2668,7 @@ bb.ae:                                            ; preds = %bb.ab
   br label %bb.af
 
 bb.af:                                            ; preds = %.noexc174._crit_edge, %_ZN7testing15AssertionResultD2Ev.exit, %bb.ac, %bb.ad
-  %.val = phi i64 [ %.val.pre, %.noexc174._crit_edge ], [ %.val2.i171, %_ZN7testing15AssertionResultD2Ev.exit ], [ %.val2.i171, %bb.ac ], [ %21, %bb.ad ]
+  %.val = phi i64 [ %.val.pre, %.noexc174._crit_edge ], [ %.val2.i171, %_ZN7testing15AssertionResultD2Ev.exit ], [ %.val2.i171, %bb.ac ], [ %23, %bb.ad ]
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 0, ptr %i.d, align 4, !tbaa !187
@@ -3059,8 +3071,8 @@ bb.g:                                             ; preds = %.noexc8
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit9: ; preds = %bb.g, %.noexc8
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #43
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #43
-  %.val2.i = load i64, ptr %3, align 8            ; 6 uses
-  %i.ax = and i64 %.val2.i, 255                   ; 3 uses
+  %.val2.i = load i64, ptr %3, align 8            ; 7 uses
+  %i.ax = and i64 %.val2.i, 255                   ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.ax        ; 4 uses
   %i.ay = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.az = or i64 %i.ay, %notmask.i.i.i.i
@@ -3081,10 +3093,12 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not.i.i10, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.bf = and i64 %.val2.i, -256
-  %i.bg = add i64 %i.bf, -131072
-  %6 = or disjoint i64 %i.bg, %i.ax               ; 2 uses
-  store i64 %6, ptr %3, align 8
+  %i.bf = and i64 %.val2.i, 9223372036854775553
+  %i.bg = add nuw i64 %i.bf, 9223372036854644736
+  %6 = and i64 %.val2.i, -9223372036854775808
+  %7 = xor i64 %6, %i.bg
+  %8 = xor i64 %7, -9223372036854775808           ; 2 uses
+  store i64 %8, ptr %3, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit
 
 bb.k:                                             ; preds = %bb.h
@@ -3104,7 +3118,7 @@ bb.k:                                             ; preds = %bb.h
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit
 
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit: ; preds = %.noexc11._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit_crit_edge, %bb.j, %bb.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit9
-  %.val1.i.i = phi i64 [ %.val1.i.i.pre, %.noexc11._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit_crit_edge ], [ %6, %bb.j ], [ %.val2.i, %bb.i ], [ %.val2.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit9 ] ; 3 uses
+  %.val1.i.i = phi i64 [ %.val1.i.i.pre, %.noexc11._ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE5clearEv.exit_crit_edge ], [ %8, %bb.j ], [ %.val2.i, %bb.i ], [ %.val2.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7emplaceIJiETnNSt9enable_ifIXsr14IsDecomposableIDpT_EE5valueEiE4typeELi0EEESt4pairINS8_8iteratorEbEDpOSB_.exit9 ] ; 3 uses
   %i.bi = and i64 %.val1.i.i, 255                 ; 2 uses
   %notmask.i.i.i.i.i = shl nsw i64 -1, %i.bi      ; 4 uses
   %i.bj = add nsw i64 %notmask.i.i.i.i.i, 281474976710655 ; 2 uses

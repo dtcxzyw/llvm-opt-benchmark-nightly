@@ -204,21 +204,22 @@ Vec_PtrPush.exit:                                 ; preds = %bb.a, %bb.f, %Vec_P
   %i.ak = and i64 %i.aj, -2
   %i.al = inttoptr i64 %i.ak to ptr
   %i.am = getelementptr i8, ptr %i.al, i64 32     ; 2 uses
-  %.val = load i32, ptr %i.am, align 8            ; 2 uses
-  %2 = and i32 %.val, -64                         ; 2 uses
+  %.val = load i32, ptr %i.am, align 8            ; 3 uses
   br i1 %.not, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %Vec_PtrPush.exit
-  %i.an = add i32 %2, 64
-  %i.ao = and i32 %.val, 63
-  %3 = or disjoint i32 %i.an, %i.ao
+  %2 = and i32 %.val, 2147483615
+  %i.an = add nuw i32 %2, 64
+  %i.ao = and i32 %.val, -2147483616
+  %3 = xor i32 %i.an, %i.ao
   store i32 %3, ptr %i.am, align 8
   br label %bb.m
 
 bb.l:                                             ; preds = %Vec_PtrPush.exit
+  %4 = and i32 %.val, -64
   %i.ap = load i32, ptr %i.b, align 8
   %i.aq = and i32 %i.ap, 63
-  %i.ar = or disjoint i32 %i.aq, %2
+  %i.ar = or disjoint i32 %i.aq, %4
   store i32 %i.ar, ptr %i.b, align 8
   br label %bb.m
 
@@ -305,10 +306,10 @@ bb.c:                                             ; preds = %bb.b
   %i.g = inttoptr i64 %i.f to ptr
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 32 ; 2 uses
   %i.i = load i32, ptr %i.h, align 8              ; 2 uses
-  %i.j = and i32 %i.i, -64
-  %i.k = add i32 %i.j, 64
-  %i.l = and i32 %i.i, 63
-  %4 = or disjoint i32 %i.k, %i.l
+  %i.j = and i32 %i.i, 2147483615
+  %i.k = add nuw i32 %i.j, 64
+  %i.l = and i32 %i.i, -2147483616
+  %4 = xor i32 %i.k, %i.l
   store i32 %4, ptr %i.h, align 8
   br label %bb.d
 
@@ -323,10 +324,10 @@ bb.e:                                             ; preds = %bb.d
   %i.o = inttoptr i64 %i.n to ptr
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 32 ; 2 uses
   %i.q = load i32, ptr %i.p, align 8              ; 2 uses
-  %i.r = and i32 %i.q, -64
-  %i.s = add i32 %i.r, 64
-  %i.t = and i32 %i.q, 63
-  %5 = or disjoint i32 %i.s, %i.t
+  %i.r = and i32 %i.q, 2147483615
+  %i.s = add nuw i32 %i.r, 64
+  %i.t = and i32 %i.q, -2147483616
+  %5 = xor i32 %i.s, %i.t
   store i32 %5, ptr %i.p, align 8
   br label %bb.g
 

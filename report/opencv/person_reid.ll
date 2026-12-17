@@ -204,10 +204,11 @@ bb.im:                                            ; preds = %bb.il
   store i8 0, ptr %i.aen, align 2, !tbaa !21
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %121, i8 0, i64 16, i1 false), !tbaa !68
   store <2 x double> <double 2.550000e+02, double 0.000000e+00>, ptr %i.aeo, align 8, !tbaa !68
-  %i.arb = and i64 %.sroa.015.0.copyload, -4294967296
-  %.sroa.2950.0.insert.ext = add i64 %i.arb, -42949672960
-  %.sroa.0949.0.insert.ext = and i64 %.sroa.015.0.copyload, 4294967295
-  %.sroa.0949.0.insert.insert = or disjoint i64 %.sroa.2950.0.insert.ext, %.sroa.0949.0.insert.ext
+  %i.arb = and i64 %.sroa.015.0.copyload, 9223372034707292159
+  %.sroa.2950.0.insert.ext = add nuw i64 %i.arb, 9223371993905102848
+  %.sroa.0949.0.insert.ext = and i64 %.sroa.015.0.copyload, -9223372034707292160
+  %129 = xor i64 %.sroa.0949.0.insert.ext, %.sroa.2950.0.insert.ext
+  %.sroa.0949.0.insert.insert = xor i64 %129, -9223372036854775808
   %i.arc = invoke i64 @_ZN2cv7putTextERKNS_17_InputOutputArrayERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_6Point_IiEENS_7Scalar_IdEERNS_8FontFaceEiiNS_12PutTextFlagsENS_5RangeE(ptr noundef nonnull align 8 dereferenceable(24) %119, ptr noundef nonnull align 8 dereferenceable(32) %120, i64 %.sroa.0949.0.insert.insert, ptr noundef nonnull align 8 dead_on_return %121, ptr noundef nonnull align 8 dereferenceable(16) %87, i32 noundef %.51037, i32 noundef %.51043, i32 noundef 0, i64 0)
           to label %bb.in unwind label %bb.ir     ; 0 uses
 

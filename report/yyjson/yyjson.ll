@@ -205,10 +205,10 @@ unsafe_yyjson_mut_obj_add.exit:                   ; preds = %bb.bp, %bb.bq
   store ptr %i.hv, ptr %i.im, align 8, !tbaa !104
   %i.in = getelementptr inbounds nuw i8, ptr %.1191795, i64 8
   store ptr %.sink1109, ptr %i.in, align 8, !tbaa !100
-  %i.io = and i64 %i.hz, 255
-  %9 = and i64 %i.hz, -256
-  %10 = add i64 %9, 256
-  %11 = or disjoint i64 %10, %i.io
+  %i.io = and i64 %i.hz, 9223372036854775679
+  %9 = add nuw i64 %i.io, 256
+  %10 = and i64 %i.hz, -9223372036854775680
+  %11 = xor i64 %9, %10
   store i64 %11, ptr %.1191795, align 8, !tbaa !99
   br label %yyjson_mut_obj_add.exit303
 
@@ -611,10 +611,10 @@ bb.dl:                                            ; preds = %bb.dk
   br label %bb.dm
 
 bb.dm:                                            ; preds = %bb.dl, %bb.dk
-  %i.pq = and i64 %i.jr, 255
-  %12 = and i64 %i.jr, -256
-  %13 = add i64 %12, 256
-  %14 = or disjoint i64 %13, %i.pq
+  %i.pq = and i64 %i.jr, 9223372036854775679
+  %12 = add nuw i64 %i.pq, 256
+  %13 = and i64 %i.jr, -9223372036854775680
+  %14 = xor i64 %12, %13
   store i64 %14, ptr %.2192, align 8, !tbaa !99
   br label %.critedge253
 
@@ -648,10 +648,10 @@ yyjson_mut_is_arr.exit:                           ; preds = %bb.dr, %bb.do
   br i1 %i.pz, label %bb.ds, label %.critedge253, !prof !62
 
 bb.ds:                                            ; preds = %yyjson_mut_is_arr.exit
-  %i.qa = and i64 %i.jr, 254
-  %15 = and i64 %i.jr, -256
-  %16 = add i64 %15, 256
-  %17 = or disjoint i64 %16, %i.qa
+  %i.qa = and i64 %i.jr, 9223372036854775678
+  %15 = add nuw i64 %i.qa, 256
+  %16 = and i64 %i.jr, -9223372036854775680
+  %17 = xor i64 %15, %16
   store i64 %17, ptr %.2192, align 8, !tbaa !99
   %i.qb = icmp eq i64 %i.js, 0
   br i1 %i.qb, label %bb.du, label %bb.dt
@@ -787,10 +787,10 @@ unsafe_yyjson_mut_obj_add.exit306:                ; preds = %bb.eg, %bb.eh
   store ptr %.3, ptr %i.rs, align 8, !tbaa !104
   %i.rt = getelementptr inbounds nuw i8, ptr %.3189, i64 8
   store ptr %.3185, ptr %i.rt, align 8, !tbaa !100
-  %i.ru = and i64 %i.re, 255
-  %18 = and i64 %i.re, -256
-  %19 = add i64 %18, 256
-  %20 = or disjoint i64 %19, %i.ru
+  %i.ru = and i64 %i.re, 9223372036854775679
+  %18 = add nuw i64 %i.ru, 256
+  %19 = and i64 %i.re, -9223372036854775680
+  %20 = xor i64 %18, %19
   store i64 %20, ptr %.3189, align 8, !tbaa !99
   br label %yyjson_mut_obj_add.exit
 
@@ -801,10 +801,10 @@ yyjson_mut_is_arr.exit321:                        ; preds = %bb.ee
   br i1 %i.rx, label %bb.ei, label %yyjson_mut_obj_add.exit, !prof !62
 
 bb.ei:                                            ; preds = %yyjson_mut_is_arr.exit321
-  %i.ry = and i64 %i.re, 254
-  %21 = and i64 %i.re, -256
-  %22 = add i64 %21, 256
-  %23 = or disjoint i64 %22, %i.ry
+  %i.ry = and i64 %i.re, 9223372036854775678
+  %21 = add nuw i64 %i.ry, 256
+  %22 = and i64 %i.re, -9223372036854775680
+  %23 = xor i64 %21, %22
   store i64 %23, ptr %.3189, align 8, !tbaa !99
   %i.rz = icmp ult i64 %i.re, 256
   br i1 %i.rz, label %bb.ek, label %bb.ej
@@ -1207,10 +1207,10 @@ yyjson_mut_obj_add.exit65:                        ; preds = %bb.h, %bb.i
   %i.bj = getelementptr inbounds nuw i8, ptr %i.au, i64 16
   store ptr %i.av, ptr %i.bj, align 8, !tbaa !104
   store ptr %i.au, ptr %i.v, align 8, !tbaa !100
-  %i.bk = and i64 %i.aw, 255
-  %4 = and i64 %i.aw, -256
-  %5 = add i64 %4, 256
-  %6 = or disjoint i64 %5, %i.bk
+  %i.bk = and i64 %i.aw, 9223372036854775679
+  %4 = add nuw i64 %i.bk, 256
+  %5 = and i64 %i.aw, -9223372036854775680
+  %6 = xor i64 %4, %5
   store i64 %6, ptr %i.l, align 8, !tbaa !99
   br label %yyjson_obj_getn.exit92
 
@@ -1341,10 +1341,10 @@ yyjson_mut_obj_add.exit:                          ; preds = %bb.m, %bb.n
   %i.dq = getelementptr inbounds nuw i8, ptr %i.cc, i64 16
   store ptr %i.dc, ptr %i.dq, align 8, !tbaa !104
   store ptr %i.cc, ptr %i.by, align 8, !tbaa !100
-  %i.dr = and i64 %i.dd, 255
-  %7 = and i64 %i.dd, -256
-  %8 = add i64 %7, 256
-  %9 = or disjoint i64 %8, %i.dr
+  %i.dr = and i64 %i.dd, 9223372036854775679
+  %7 = add nuw i64 %i.dr, 256
+  %8 = and i64 %i.dd, -9223372036854775680
+  %9 = xor i64 %7, %8
   store i64 %9, ptr %i.l, align 8, !tbaa !99
   %.pre171 = load i64, ptr %.0160, align 8, !tbaa !99
   br label %bb.o
@@ -1565,10 +1565,10 @@ yyjson_mut_obj_add.exit71:                        ; preds = %bb.n, %bb.o
   %i.bm = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
   store ptr %.0.i109, ptr %i.bm, align 8, !tbaa !104
   store ptr %i.ax, ptr %i.ab, align 8, !tbaa !100
-  %i.bn = and i64 %i.az, 255
-  %3 = and i64 %i.az, -256
-  %4 = add i64 %3, 256
-  %5 = or disjoint i64 %4, %i.bn
+  %i.bn = and i64 %i.az, 9223372036854775679
+  %3 = add nuw i64 %i.bn, 256
+  %4 = and i64 %i.az, -9223372036854775680
+  %5 = xor i64 %3, %4
   store i64 %5, ptr %i.l, align 8, !tbaa !99
   br label %bb.p
 
@@ -1720,10 +1720,10 @@ yyjson_mut_obj_add.exit:                          ; preds = %bb.z, %bb.aa
   %i.du = getelementptr inbounds nuw i8, ptr %.0.i112, i64 16
   store ptr %i.dg, ptr %i.du, align 8, !tbaa !104
   store ptr %.0.i112, ptr %i.cg, align 8, !tbaa !100
-  %i.dv = and i64 %i.dh, 255
-  %6 = and i64 %i.dh, -256
-  %7 = add i64 %6, 256
-  %8 = or disjoint i64 %7, %i.dv
+  %i.dv = and i64 %i.dh, 9223372036854775679
+  %6 = add nuw i64 %i.dv, 256
+  %7 = and i64 %i.dh, -9223372036854775680
+  %8 = xor i64 %6, %7
   store i64 %8, ptr %i.l, align 8, !tbaa !99
   br label %bb.ab
 

@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca [12 x i8], align 4                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.sroa.020.0.copyload = load i32, ptr %i.c, align 8 ; 7 uses
+  %.sroa.020.0.copyload = load i32, ptr %i.c, align 8 ; 8 uses
   %.sroa.022.0.copyload = load i32, ptr %i.b, align 8
   %.sroa.523.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 28
   %.sroa.523.0.copyload = load i32, ptr %.sroa.523.0..sroa_idx, align 4
@@ -218,10 +218,12 @@ bb.a:
   br i1 %i.d, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.thread.i.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i.i, %bb.a
-  %i.e = and i32 %.sroa.020.0.copyload, -16777216
-  %.sroa.528.0.insert.shift.i.i = add i32 %i.e, 16777216
-  %i.f = and i32 %.sroa.020.0.copyload, 16777215
-  %.sroa.026.0.insert.insert.i.i = or disjoint i32 %.sroa.528.0.insert.shift.i.i, %i.f
+  %i.e = and i32 %.sroa.020.0.copyload, 2139029504
+  %.sroa.528.0.insert.shift.i.i = add nuw i32 %i.e, 16777216
+  %2 = and i32 %.sroa.020.0.copyload, -2139095040
+  %.sroa.427.0.insert.insert.i.i = xor i32 %.sroa.528.0.insert.shift.i.i, %2
+  %i.f = and i32 %.sroa.020.0.copyload, 65535
+  %.sroa.026.0.insert.insert.i.i = or disjoint i32 %.sroa.427.0.insert.insert.i.i, %i.f
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
@@ -259,10 +261,10 @@ bb.e:                                             ; preds = %bb.d
   br i1 %or.cond37.not.i.i, label %bb.g, label %bb.f, !prof !27
 
 .thread.i.i:                                      ; preds = %bb.d, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.thread.i.i
-  %.sroa.424.0.insert.ext.i.i = add i32 %.sroa.020.0.copyload, 65536
-  %.sroa.424.0.insert.shift.i.i = and i32 %.sroa.424.0.insert.ext.i.i, 16711680
-  %.sroa.023.0.insert.ext.i.i = and i32 %.sroa.020.0.copyload, 65535
-  %.sroa.424.0.insert.insert.i.i = or disjoint i32 %.sroa.023.0.insert.ext.i.i, %.sroa.424.0.insert.shift.i.i
+  %3 = and i32 %.sroa.020.0.copyload, 8355839
+  %4 = add nuw nsw i32 %3, 65536
+  %.sroa.023.0.insert.ext.i.i = and i32 %.sroa.020.0.copyload, 8421376
+  %.sroa.424.0.insert.insert.i.i = xor i32 %4, %.sroa.023.0.insert.ext.i.i
   %.sroa.023.0.insert.insert.i.i = or disjoint i32 %.sroa.424.0.insert.insert.i.i, 16777216
   br label %bb.h
 
@@ -338,7 +340,7 @@ bb.a:
   %i.a = alloca [12 x i8], align 4                ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.sroa.020.0.copyload = load i32, ptr %i.c, align 8 ; 5 uses
+  %.sroa.020.0.copyload = load i32, ptr %i.c, align 8 ; 7 uses
   %.sroa.022.0.copyload = load i32, ptr %i.b, align 8
   %.sroa.523.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 28
   %.sroa.523.0.copyload = load i32, ptr %.sroa.523.0..sroa_idx, align 4
@@ -354,7 +356,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.d, label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %.sroa.028.0.insert.insert.i.i.a = add i32 %.sroa.020.0.copyload, -16777216
+  %2 = and i32 %.sroa.020.0.copyload, 2139029504
+  %.sroa.028.0.insert.insert.i.i.a = add nuw i32 %2, 2130706432
+  %3 = and i32 %.sroa.020.0.copyload, -2139095040
+  %4 = xor i32 %.sroa.028.0.insert.insert.i.i.a, %3
+  %.sroa.028.0.insert.ext.i.i = and i32 %.sroa.020.0.copyload, 65535
+  %5 = or disjoint i32 %4, %.sroa.028.0.insert.ext.i.i
+  %.sroa.028.0.insert.insert.i.i = xor i32 %5, -2147483648
   br label %bb.j
 
 bb.d:                                             ; preds = %bb.b
@@ -410,7 +418,7 @@ bb.i:                                             ; preds = %bb.d
   br label %bb.p
 
 bb.j:                                             ; preds = %bb.h, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i.i, %bb.c
-  %.sroa.5.0.ph = phi i32 [ %.sroa.028.0.insert.insert.i.i.a, %bb.c ], [ %.sroa.022.0.insert.insert.i.i, %bb.h ], [ %.sroa.025.0.insert.insert.i.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i.i ]
+  %.sroa.5.0.ph = phi i32 [ %.sroa.028.0.insert.insert.i.i, %bb.c ], [ %.sroa.022.0.insert.insert.i.i, %bb.h ], [ %.sroa.025.0.insert.insert.i.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i.i ]
   %.sroa.511.8.insert.ext = zext i32 %.sroa.5.0.ph to i64
   %.sroa.511.8.insert.shift = shl nuw i64 %.sroa.511.8.insert.ext, 32
   %.sroa.511.0.insert.ext = zext i32 %.sroa.523.0.copyload to i64
