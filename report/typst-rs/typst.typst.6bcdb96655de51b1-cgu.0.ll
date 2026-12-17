@@ -206,19 +206,19 @@ begin_hunk_0
 @1337 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 3239133862234874103 to ptr), ptr inttoptr (i64 5351549585573144799 to ptr) }>, align 8
 @1338 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 1367968845966073289 to ptr), ptr inttoptr (i64 -9144813007172577570 to ptr) }>, align 8
 @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst = private unnamed_addr constant [6 x i8] c"\05\0C\0B\0B\04\0E", align 8
-@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2877 = private unnamed_addr constant [6 x ptr] [ptr @1088, ptr @1275, ptr @1276, ptr @1277, ptr @1278, ptr @1279], align 8
+@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2880 = private unnamed_addr constant [6 x ptr] [ptr @1088, ptr @1275, ptr @1276, ptr @1277, ptr @1278, ptr @1279], align 8
 @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches12value_source11ValueSourceNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst = private unnamed_addr constant [3 x i8] c"\0C\0B\0B", align 8
-@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches12value_source11ValueSourceNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2878 = private unnamed_addr constant [3 x ptr] [ptr @1202, ptr @1203, ptr @1204], align 8
+@switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches12value_source11ValueSourceNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2881 = private unnamed_addr constant [3 x ptr] [ptr @1202, ptr @1203, ptr @1204], align 8
 @switch.table._RNvXs3_NtNtCsj1PC5XHMKi0_12clap_builder4util5colorNtB5_11ColorChoiceNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\04\06\05", align 8
-@switch.table._RNvXs3_NtNtCsj1PC5XHMKi0_12clap_builder4util5colorNtB5_11ColorChoiceNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2879 = private unnamed_addr constant [3 x ptr] [ptr @1052, ptr @1053, ptr @1054], align 8
+@switch.table._RNvXs3_NtNtCsj1PC5XHMKi0_12clap_builder4util5colorNtB5_11ColorChoiceNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2882 = private unnamed_addr constant [3 x ptr] [ptr @1052, ptr @1053, ptr @1054], align 8
 @switch.table._RNvXs5_NtNtCsdaEETE4DqmE_13typst_library11foundations7target_NtB5_6TargetNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\05\04\06", align 8
-@switch.table._RNvXs5_NtNtCsdaEETE4DqmE_13typst_library11foundations7target_NtB5_6TargetNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2880 = private unnamed_addr constant [3 x ptr] [ptr @1081, ptr @1082, ptr @1000], align 8
+@switch.table._RNvXs5_NtNtCsdaEETE4DqmE_13typst_library11foundations7target_NtB5_6TargetNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2883 = private unnamed_addr constant [3 x ptr] [ptr @1081, ptr @1082, ptr @1000], align 8
 @switch.table._RNvXsl_NtNtNtCsdaEETE4DqmE_13typst_library4text4font7variantNtB5_9FontStyleNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\06\06\07", align 8
-@switch.table._RNvXsl_NtNtNtCsdaEETE4DqmE_13typst_library4text4font7variantNtB5_9FontStyleNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2881 = private unnamed_addr constant [3 x ptr] [ptr @1287, ptr @686, ptr @1288], align 8
-@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2884 = private unnamed_addr constant [5 x ptr] [ptr @393, ptr @394, ptr @395, ptr @248, ptr @249], align 8
-@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2885 = private unnamed_addr constant [5 x i8] c"\03\03\03\04\06", align 8
-@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888 = private unnamed_addr constant [3 x ptr] [ptr @248, ptr @249, ptr @250], align 8
-@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2889 = private unnamed_addr constant [3 x i8] c"\04\06\0B", align 8
+@switch.table._RNvXsl_NtNtNtCsdaEETE4DqmE_13typst_library4text4font7variantNtB5_9FontStyleNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2884 = private unnamed_addr constant [3 x ptr] [ptr @1287, ptr @686, ptr @1288], align 8
+@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2887 = private unnamed_addr constant [5 x ptr] [ptr @393, ptr @394, ptr @395, ptr @248, ptr @249], align 8
+@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888 = private unnamed_addr constant [5 x i8] c"\03\03\03\04\06", align 8
+@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2891 = private unnamed_addr constant [3 x ptr] [ptr @248, ptr @249, ptr @250], align 8
+@switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2892 = private unnamed_addr constant [3 x i8] c"\04\06\0B", align 8
 
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvCs2AodJlUx5rK_5typst7compileNtCsgpMJJHpo27b_12typst_bundle6BundleECs9fPPV5zPXBl_5typst(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(40) %0, ptr noundef nonnull %1) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -621,8 +621,9 @@ _RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6der
   br i1 %i.aio, label %_RNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_strB6_.exit.thread.i.i, label %_RNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_strB6_.exit.i.i
 
 _RNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_strB6_.exit.thread.i.i: ; preds = %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.2.i.i.i, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.1.i.i.i, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.i.i.i
-  %.ptr.lcssa13.i.i.i = phi ptr [ @871, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.i.i.i ], [ getelementptr inbounds nuw (i8, ptr @871, i64 1), %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.1.i.i.i ], [ getelementptr inbounds nuw (i8, ptr @871, i64 2), %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.2.i.i.i ]
-  %.val.i.i.i98 = load i8, ptr %.ptr.lcssa13.i.i.i, align 1, !range !41, !noalias !27554, !noundef !29
+  %.idx.lcssa13.i.i.i = phi i64 [ 0, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.i.i.i ], [ 1, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.1.i.i.i ], [ 2, %_RNCNvYNtNtCs9fPPV5zPXBl_5typst4args7FeatureNtNtCsj1PC5XHMKi0_12clap_builder6derive9ValueEnum8from_str0B8_.exit.i.2.i.i.i ]
+  %.ptr.le.i.i.i = getelementptr inbounds nuw i8, ptr @871, i64 %.idx.lcssa13.i.i.i
+  %.val.i.i.i98 = load i8, ptr %.ptr.le.i.i.i, align 1, !range !41, !noalias !27554, !noundef !29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !27553
   br label %.loopexit74.i.i
 
@@ -1025,10 +1026,10 @@ switch.lookup:                                    ; preds = %bb.a
   %.val.i = load i8, ptr %i.a, align 1, !range !123, !noalias !38412, !noundef !29 ; 2 uses
   store i64 0, ptr %0, align 8, !alias.scope !38413
   %i.f = zext nneg i8 %.val.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2884, i64 %i.f
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2887, i64 %i.f
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.g = zext nneg i8 %.val.i to i64
-  %switch.gep1 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2885, i64 %i.g
+  %switch.gep1 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.g
   %switch.load2 = load i8, ptr %switch.gep1, align 1, !range !132, !noundef !29
   %switch.ext = zext nneg i8 %switch.load2 to i64
   %.sroa.101.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -1251,10 +1252,10 @@ switch.lookup:                                    ; preds = %bb.a
   %.val.i = load i8, ptr %i.a, align 1, !range !41, !noalias !38457, !noundef !29 ; 2 uses
   store i64 0, ptr %0, align 8, !alias.scope !38458
   %i.f = zext nneg i8 %.val.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.f
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2891, i64 %i.f
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.g = zext nneg i8 %.val.i to i64
-  %switch.gep1 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2889, i64 %i.g
+  %switch.gep1 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2892, i64 %i.g
   %switch.load2 = load i8, ptr %switch.gep1, align 1, !range !133, !noundef !29
   %switch.ext = zext nneg i8 %switch.load2 to i64
   %.sroa.101.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -1657,7 +1658,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !42187, !noundef !29
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2877, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2880, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -1879,7 +1880,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !42209, !noundef !29
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches12value_source11ValueSourceNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2878, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCs3oUPovFnLWP_4core3fmtRNtNtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches12value_source11ValueSourceNtB6_5Debug3fmtCs9fPPV5zPXBl_5typst.2881, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -2282,7 +2283,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !136, !noundef !29
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs3_NtNtCsj1PC5XHMKi0_12clap_builder4util5colorNtB5_11ColorChoiceNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2879, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs3_NtNtCsj1PC5XHMKi0_12clap_builder4util5colorNtB5_11ColorChoiceNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2882, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -2685,7 +2686,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !136, !noundef !29
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCsdaEETE4DqmE_13typst_library11foundations7target_NtB5_6TargetNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2880, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs5_NtNtCsdaEETE4DqmE_13typst_library11foundations7target_NtB5_6TargetNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2883, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3088,7 +3089,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1, !range !50406, !noundef !29
   %switch.ext = zext nneg i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsl_NtNtNtCsdaEETE4DqmE_13typst_library4text4font7variantNtB5_9FontStyleNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2881, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsl_NtNtNtCsdaEETE4DqmE_13typst_library4text4font7variantNtB5_9FontStyleNtNtCs3oUPovFnLWP_4core3fmt5Debug3fmt.2884, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -3491,8 +3492,9 @@ _RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValu
   br i1 %i.bo, label %_RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2q_15EnumValueParserBQ_ENtB2q_16TypedValueParser9parse_refs1_0EBU_.exit, label %bb.ab
 
 _RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2q_15EnumValueParserBQ_ENtB2q_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.4, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.3, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i
-  %.ptr.lcssa18 = phi ptr [ @808, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i ], [ getelementptr inbounds nuw (i8, ptr @808, i64 1), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1 ], [ getelementptr inbounds nuw (i8, ptr @808, i64 2), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2 ], [ getelementptr inbounds nuw (i8, ptr @808, i64 3), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.3 ], [ getelementptr inbounds nuw (i8, ptr @808, i64 4), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.4 ]
-  %.val = load i8, ptr %.ptr.lcssa18, align 1, !range !123, !noundef !29
+  %.idx.lcssa18 = phi i64 [ 0, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i ], [ 1, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1 ], [ 2, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2 ], [ 3, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.3 ], [ 4, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.4 ]
+  %.ptr.le = getelementptr inbounds nuw i8, ptr @808, i64 %.idx.lcssa18
+  %.val = load i8, ptr %.ptr.le, align 1, !range !123, !noundef !29
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %.val, ptr %i.bp, align 1
   br label %bb.av
@@ -3895,8 +3897,9 @@ _RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValu
   br i1 %i.bm, label %_RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserBQ_ENtB2k_16TypedValueParser9parse_refs1_0EBU_.exit, label %bb.ab
 
 _RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserBQ_ENtB2k_16TypedValueParser9parse_refs1_0EBU_.exit: ; preds = %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i
-  %.ptr.lcssa18 = phi ptr [ @871, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i ], [ getelementptr inbounds nuw (i8, ptr @871, i64 1), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1 ], [ getelementptr inbounds nuw (i8, ptr @871, i64 2), %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2 ]
-  %.val = load i8, ptr %.ptr.lcssa18, align 1, !range !41, !noundef !29
+  %.idx.lcssa18 = phi i64 [ 0, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i ], [ 1, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.1 ], [ 2, %_RNCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB7_15EnumValueParserNtNtCs9fPPV5zPXBl_5typst4args7FeatureENtB7_16TypedValueParser9parse_refs1_0B1q_.exit.i.2 ]
+  %.ptr.le = getelementptr inbounds nuw i8, ptr @871, i64 %.idx.lcssa18
+  %.val = load i8, ptr %.ptr.le, align 1, !range !41, !noundef !29
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %.val, ptr %i.bn, align 1
   br label %bb.av
@@ -4299,10 +4302,10 @@ switch.lookup:                                    ; preds = %bb.c
   store ptr %i.g, ptr %0, align 8, !alias.scope !52208
   %.val.i.i.i = load i8, ptr %i.e, align 1, !range !123, !noalias !52209, !noundef !29 ; 2 uses
   %i.h = zext nneg i8 %.val.i.i.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2884, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2887, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i.i to i64
-  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2885, i64 %i.i
+  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.i
   %switch.load4 = load i8, ptr %switch.gep3, align 1, !range !132, !noundef !29
   %switch.ext = zext nneg i8 %switch.load4 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !52209
@@ -4367,10 +4370,10 @@ switch.lookup:                                    ; preds = %bb.c
   store ptr %i.g, ptr %1, align 8, !alias.scope !52237
   %.val.i.i.i.i = load i8, ptr %i.e, align 1, !range !123, !noalias !52238, !noundef !29 ; 2 uses
   %i.h = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2884, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2887, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep12 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2885, i64 %i.i
+  %switch.gep12 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.i
   %switch.load13 = load i8, ptr %switch.gep12, align 1, !range !132, !noundef !29
   %switch.ext = zext nneg i8 %switch.load13 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !52238
@@ -4409,10 +4412,10 @@ switch.lookup14:                                  ; preds = %.loopexit
   %.val.i.i = load i8, ptr %i.m, align 1, !range !123, !noalias !52243, !noundef !29 ; 2 uses
   store i64 0, ptr %0, align 8, !alias.scope !52244
   %i.p = zext nneg i8 %.val.i.i to i64
-  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2884, i64 %i.p
+  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2887, i64 %i.p
   %switch.load16 = load ptr, ptr %switch.gep15, align 8
   %i.q = zext nneg i8 %.val.i.i to i64
-  %switch.gep17 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2885, i64 %i.q
+  %switch.gep17 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args12OutputFormatENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2k_15EnumValueParserB1u_ENtB2k_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.q
   %switch.load18 = load i8, ptr %switch.gep17, align 1, !range !132, !noundef !29
   %switch.ext19 = zext nneg i8 %switch.load18 to i64
   %.sroa.101.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -4815,10 +4818,10 @@ switch.lookup:                                    ; preds = %bb.c
   store ptr %i.g, ptr %0, align 8, !alias.scope !52395
   %.val.i.i.i = load i8, ptr %i.e, align 1, !range !41, !noalias !52396, !noundef !29 ; 2 uses
   %i.h = zext nneg i8 %.val.i.i.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2891, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i.i to i64
-  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2889, i64 %i.i
+  %switch.gep3 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2892, i64 %i.i
   %switch.load4 = load i8, ptr %switch.gep3, align 1, !range !133, !noundef !29
   %switch.ext = zext nneg i8 %switch.load4 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !52396
@@ -4883,10 +4886,10 @@ switch.lookup:                                    ; preds = %bb.c
   store ptr %i.g, ptr %1, align 8, !alias.scope !52424
   %.val.i.i.i.i = load i8, ptr %i.e, align 1, !range !41, !noalias !52425, !noundef !29 ; 2 uses
   %i.h = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.h
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2891, i64 %i.h
   %switch.load = load ptr, ptr %switch.gep, align 8
   %i.i = zext nneg i8 %.val.i.i.i.i to i64
-  %switch.gep12 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2889, i64 %i.i
+  %switch.gep12 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2892, i64 %i.i
   %switch.load13 = load i8, ptr %switch.gep12, align 1, !range !133, !noundef !29
   %switch.ext = zext nneg i8 %switch.load13 to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !52425
@@ -4925,10 +4928,10 @@ switch.lookup14:                                  ; preds = %.loopexit
   %.val.i.i = load i8, ptr %i.m, align 1, !range !41, !noalias !52430, !noundef !29 ; 2 uses
   store i64 0, ptr %0, align 8, !alias.scope !52431
   %i.p = zext nneg i8 %.val.i.i to i64
-  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2888, i64 %i.p
+  %switch.gep15 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2891, i64 %i.p
   %switch.load16 = load ptr, ptr %switch.gep15, align 8
   %i.q = zext nneg i8 %.val.i.i to i64
-  %switch.gep17 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2889, i64 %i.q
+  %switch.gep17 = getelementptr inbounds nuw i8, ptr @switch.table._RNvYINtNtNtNtCs3oUPovFnLWP_4core4iter8adapters10filter_map9FilterMapINtNtNtBb_5slice4iter4IterNtNtCs9fPPV5zPXBl_5typst4args7FeatureENCNvXso_NtNtCsj1PC5XHMKi0_12clap_builder7builder12value_parserINtB2e_15EnumValueParserB1u_ENtB2e_16TypedValueParser15possible_values0ENtNtNtB9_6traits8iterator8Iterator3nthB1y_.2892, i64 %i.q
   %switch.load18 = load i8, ptr %switch.gep17, align 1, !range !133, !noundef !29
   %switch.ext19 = zext nneg i8 %switch.load18 to i64
   %.sroa.101.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 72
