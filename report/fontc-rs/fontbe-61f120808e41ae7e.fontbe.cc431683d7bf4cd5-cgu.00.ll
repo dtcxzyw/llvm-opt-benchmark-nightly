@@ -165,7 +165,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %.loopexit70
-  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit70 ], [ %.sroa.0.1, %.loopexit ] ; 4 uses
+  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit70 ], [ %.sroa.0.1, %.loopexit ] ; 5 uses
   %i.bv = invoke i32 @_RNvXs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iterINtB4_15DedupSortedIterINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_ENtNtB6_7set_val9SetValZSTINtNtNtNtCsf3Ta7LF998c_4core4iter8adapters3map3MapINtNtNtBa_3vec9into_iter8IntoIterB1t_ENCINvMse_NtB6_3setINtB4h_8BTreeSetB1t_E16from_sorted_iterB3w_E0EENtNtNtB2P_6traits8iterator8Iterator4nextCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
@@ -178,7 +178,7 @@ bb.d:                                             ; preds = %bb.c
   %i.bx = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 54 ; 2 uses
   %i.by = load i16, ptr %i.bx, align 2, !noundef !4 ; 3 uses
   %i.bz = icmp ult i16 %i.by, 11
-  br i1 %i.bz, label %bb.r, label %.preheader
+  br i1 %i.bz, label %bb.r, label %3
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_ENtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB4v_8BTreeSetB1X_E16from_sorted_iterB3K_E0EEECshxhuDJfZv4T_6fontbe.exit: ; preds = %bb.c
   call void @_RNvXse_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_EENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b)
@@ -249,9 +249,13 @@ bb.g:                                             ; preds = %bb.f
 _RNvMs0_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3fixINtNtB7_4node7NodeRefNtNtBV_6marker5OwnedINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_ENtNtB7_7set_val9SetValZSTNtB1f_14LeafOrInternalE29fix_right_border_of_plentifulCshxhuDJfZv4T_6fontbe.exit: ; preds = %.noexc27, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterINtNtCs2sOuOmxaxiH_7tinystr5ascii12TinyAsciiStrKj4_ENtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB4v_8BTreeSetB1X_E16from_sorted_iterB3K_E0EEECshxhuDJfZv4T_6fontbe.exit
   ret void
 
-.preheader:                                       ; preds = %bb.d, %bb.h
-  %.sroa.3.0 = phi i64 [ %i.cw, %bb.h ], [ 0, %bb.d ]
-  %.sroa.07.0 = phi ptr [ %i.cv, %bb.h ], [ %.sroa.0.0, %bb.d ]
+3:                                                ; preds = %bb.d
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0) ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %bb.h, %3
+  %.sroa.3.0 = phi i64 [ 0, %3 ], [ %i.cw, %bb.h ]
+  %.sroa.07.0 = phi ptr [ %.sroa.0.0, %3 ], [ %i.cv, %bb.h ]
   %i.cv = load ptr, ptr %.sroa.07.0, align 8, !noalias !56, !noundef !4 ; 4 uses
   %.not.i29 = icmp eq ptr %i.cv, null
   br i1 %.not.i29, label %bb.i, label %bb.h
@@ -654,7 +658,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %.loopexit57
-  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit57 ], [ %.sroa.0.1, %.loopexit ] ; 5 uses
+  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit57 ], [ %.sroa.0.1, %.loopexit ] ; 6 uses
   %i.bu = invoke i48 @_RNvXs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iterINtB4_15DedupSortedIterNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16B1t_INtNtNtBa_3vec9into_iter8IntoIterTB1t_B1t_EEENtNtNtNtCsf3Ta7LF998c_4core4iter6traits8iterator8Iterator4nextCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.a)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
@@ -670,7 +674,7 @@ bb.d:                                             ; preds = %bb.c
   %i.bw = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 10 ; 2 uses
   %i.bx = load i16, ptr %i.bw, align 2, !noundef !4 ; 3 uses
   %i.by = icmp ult i16 %i.bx, 11
-  br i1 %i.by, label %bb.q, label %.preheader
+  br i1 %i.by, label %bb.q, label %3
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16B1X_INtNtNtBK_3vec9into_iter8IntoIterTB1X_B1X_EEEECshxhuDJfZv4T_6fontbe.exit: ; preds = %bb.c
   call void @_RNvXse_NtNtCsgCecv3eZDcN_5alloc3vec9into_iterINtB5_8IntoIterTNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16BX_EENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.a)
@@ -813,9 +817,13 @@ _RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingCont
 _RNvMs0_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3fixINtNtB7_4node7NodeRefNtNtBV_6marker5OwnedNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16B1x_NtB1f_14LeafOrInternalE29fix_right_border_of_plentifulCshxhuDJfZv4T_6fontbe.exit: ; preds = %_RINvNtNtNtCsgCecv3eZDcN_5alloc11collections5btree4node13move_to_sliceNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16ECshxhuDJfZv4T_6fontbe.exit20.i.i, %_RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingContextNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16B1i_E15bulk_steal_leftCshxhuDJfZv4T_6fontbe.exit.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16B1X_INtNtNtBK_3vec9into_iter8IntoIterTB1X_B1X_EEEECshxhuDJfZv4T_6fontbe.exit
   ret void
 
-.preheader:                                       ; preds = %bb.d, %bb.g
-  %.sroa.3.0 = phi i64 [ %i.et, %bb.g ], [ 0, %bb.d ]
-  %.sroa.01.0 = phi ptr [ %i.es, %bb.g ], [ %.sroa.0.0, %bb.d ]
+3:                                                ; preds = %bb.d
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0) ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %bb.g, %3
+  %.sroa.3.0 = phi i64 [ 0, %3 ], [ %i.et, %bb.g ]
+  %.sroa.01.0 = phi ptr [ %.sroa.0.0, %3 ], [ %i.es, %bb.g ]
   %i.es = load ptr, ptr %.sroa.01.0, align 8, !noalias !369, !noundef !4 ; 4 uses
   %.not.i16 = icmp eq ptr %i.es, null
   br i1 %.not.i16, label %bb.h, label %bb.g
@@ -1218,7 +1226,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %.loopexit59
-  %.sroa.0.053 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit59 ], [ %.sroa.0.1, %.loopexit ] ; 4 uses
+  %.sroa.0.053 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit59 ], [ %.sroa.0.1, %.loopexit ] ; 5 uses
   invoke void @_RNvXs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iterINtB4_15DedupSortedIterNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB6_7set_val9SetValZSTINtNtNtNtCsf3Ta7LF998c_4core4iter8adapters3map3MapINtNtNtBa_3vec9into_iter8IntoIterB1t_ENCINvMse_NtB6_3setINtB4b_8BTreeSetB1t_E16from_sorted_iterB3q_E0EENtNtNtB2J_6traits8iterator8Iterator4nextCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.e)
           to label %bb.d unwind label %bb.c
 
@@ -1243,7 +1251,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ca = getelementptr inbounds nuw i8, ptr %.sroa.0.053, i64 274 ; 2 uses
   %i.cb = load i16, ptr %i.ca, align 2, !noundef !4 ; 3 uses
   %i.cc = icmp ult i16 %i.cb, 11
-  br i1 %i.cc, label %bb.ab, label %.preheader
+  br i1 %i.cc, label %bb.ab, label %3
 
 bb.f:                                             ; preds = %bb.d
   %i.cd = getelementptr inbounds nuw i8, ptr %i.e, i64 24
@@ -1422,9 +1430,13 @@ _RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingCont
 _RNvMs0_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3fixINtNtB7_4node7NodeRefNtNtBV_6marker5OwnedNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB7_7set_val9SetValZSTNtB1f_14LeafOrInternalE29fix_right_border_of_plentifulCshxhuDJfZv4T_6fontbe.exit: ; preds = %_RINvNtNtNtCsgCecv3eZDcN_5alloc11collections5btree4node13move_to_sliceNtNtB4_7set_val9SetValZSTECshxhuDJfZv4T_6fontbe.exit.i.i, %_RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingContextNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB8_7set_val9SetValZSTE15bulk_steal_leftCshxhuDJfZv4T_6fontbe.exit.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB4p_8BTreeSetB1X_E16from_sorted_iterB3E_E0EEECshxhuDJfZv4T_6fontbe.exit
   ret void
 
-.preheader:                                       ; preds = %bb.e, %bb.o
-  %.sroa.3.0 = phi i64 [ %i.ev, %bb.o ], [ 0, %bb.e ]
-  %.sroa.0.0 = phi ptr [ %i.eu, %bb.o ], [ %.sroa.0.053, %bb.e ]
+3:                                                ; preds = %bb.e
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.053) ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %bb.o, %3
+  %.sroa.3.0 = phi i64 [ 0, %3 ], [ %i.ev, %bb.o ]
+  %.sroa.0.0 = phi ptr [ %.sroa.0.053, %3 ], [ %i.eu, %bb.o ]
   %i.eu = load ptr, ptr %.sroa.0.0, align 8, !noalias !735, !noundef !4 ; 4 uses
   %.not.i15 = icmp eq ptr %i.eu, null
   br i1 %.not.i15, label %bb.p, label %bb.o
@@ -1827,7 +1839,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %.loopexit56
-  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit56 ], [ %.sroa.0.1, %.loopexit ] ; 4 uses
+  %.sroa.0.0 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit56 ], [ %.sroa.0.1, %.loopexit ] ; 5 uses
   %i.bu = invoke noundef align 8 ptr @_RNvXs_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iterINtB4_15DedupSortedIterRNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB6_7set_val9SetValZSTINtNtNtNtCsf3Ta7LF998c_4core4iter8adapters3map3MapINtNtNtBa_3vec9into_iter8IntoIterB1t_ENCINvMse_NtB6_3setINtB4c_8BTreeSetB1t_E16from_sorted_iterB3r_E0EENtNtNtB2K_6traits8iterator8Iterator4nextCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.a)
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 3 uses
 
@@ -1839,7 +1851,7 @@ bb.d:                                             ; preds = %bb.c
   %i.bv = getelementptr inbounds nuw i8, ptr %.sroa.0.0, i64 98 ; 2 uses
   %i.bw = load i16, ptr %i.bv, align 2, !noundef !4 ; 3 uses
   %i.bx = icmp ult i16 %i.bw, 11
-  br i1 %i.bx, label %bb.q, label %.preheader
+  br i1 %i.bx, label %bb.q, label %3
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterRNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB4q_8BTreeSetB1X_E16from_sorted_iterB3F_E0EEECshxhuDJfZv4T_6fontbe.exit: ; preds = %bb.c
   %i.by = getelementptr inbounds nuw i8, ptr %i.a, i64 16
@@ -1966,9 +1978,13 @@ _RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingCont
 _RNvMs0_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3fixINtNtB7_4node7NodeRefNtNtBV_6marker5OwnedRNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB7_7set_val9SetValZSTNtB1f_14LeafOrInternalE29fix_right_border_of_plentifulCshxhuDJfZv4T_6fontbe.exit: ; preds = %_RINvNtNtNtCsgCecv3eZDcN_5alloc11collections5btree4node13move_to_sliceNtNtB4_7set_val9SetValZSTECshxhuDJfZv4T_6fontbe.exit.i.i, %_RNvMs10_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB6_16BalancingContextRNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB8_7set_val9SetValZSTE15bulk_steal_leftCshxhuDJfZv4T_6fontbe.exit.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtNtCsgCecv3eZDcN_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterRNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB4q_8BTreeSetB1X_E16from_sorted_iterB3F_E0EEECshxhuDJfZv4T_6fontbe.exit
   ret void
 
-.preheader:                                       ; preds = %bb.d, %bb.g
-  %.sroa.3.0 = phi i64 [ %i.eh, %bb.g ], [ 0, %bb.d ]
-  %.sroa.02.0 = phi ptr [ %i.ef, %bb.g ], [ %.sroa.0.0, %bb.d ]
+3:                                                ; preds = %bb.d
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0) ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %bb.g, %3
+  %.sroa.3.0 = phi i64 [ 0, %3 ], [ %i.eh, %bb.g ]
+  %.sroa.02.0 = phi ptr [ %.sroa.0.0, %3 ], [ %i.ef, %bb.g ]
   %i.ef = load ptr, ptr %.sroa.02.0, align 8, !noalias !895, !noundef !4 ; 4 uses
   %.not.i15 = icmp eq ptr %i.ef, null
   br i1 %.not.i15, label %bb.h, label %bb.g

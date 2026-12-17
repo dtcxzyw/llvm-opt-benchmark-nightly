@@ -205,7 +205,7 @@ bb.cd:                                            ; preds = %bb.cb
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTINtNtCs33K2ylI4knu_10hir_expand5files16FileRangeWrapperNtNtCsgIpRO4v45SJ_7base_db17editioned_file_id15EditionedFileIdENtNtNtCsdVrXiLXuAnx_6parser11syntax_kind9generated10SyntaxKindNtNtCs6oosyzwIepl_6ide_db4defs10DefinitionNtNtB1e_4name4NameNtNtB47_6rename16RenameDefinitionEEECslLuZgPVt6hg_3ide.exit.i: ; preds = %bb.ch, %bb.cc
   %.sroa.12.0 = phi i64 [ %.sroa.12.1, %bb.ch ], [ %i.he, %bb.cc ] ; 3 uses
-  %.sroa.10.0 = phi ptr [ %.sroa.10.1, %bb.ch ], [ %.sroa.10.8.copyload119, %bb.cc ] ; 5 uses
+  %.sroa.10.0 = phi ptr [ %.sroa.10.1, %bb.ch ], [ %.sroa.10.8.copyload119, %bb.cc ] ; 4 uses
   %.sroa.5.0 = phi i64 [ %.sroa.5.1, %bb.ch ], [ %.sroa.5.8.copyload116, %bb.cc ] ; 2 uses
   %.sroa.0115.0 = phi i1 [ %.not.i104, %bb.ch ], [ false, %bb.cc ]
   %.sroa.04.1.i = phi i8 [ %.sroa.04.2.i, %bb.ch ], [ 1, %bb.cc ]
@@ -292,7 +292,6 @@ bb.cp:                                            ; preds = %bb.co
   br label %bb.ct
 
 bb.cq:                                            ; preds = %bb.co
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.0) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t)
@@ -695,7 +694,6 @@ bb.jr:                                            ; preds = %.split, %bb.jo
   %.sroa.5.0479 = phi i64 [ %.sroa.5.3, %.split ], [ %.sroa.5.1, %bb.jo ] ; 2 uses
   %.sroa.13.0477 = phi ptr [ %.sroa.13.3, %.split ], [ %.sroa.13.1, %bb.jo ] ; 7 uses
   %.sroa.17.0475 = phi i64 [ %.sroa.17.3, %.split ], [ %.sroa.17.1, %bb.jo ] ; 3 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.13.0477) ]
   %i.wy = icmp ult i64 %.sroa.17.0475, 96076792050570582
   call void @llvm.assume(i1 %i.wy)
   %.idx = mul nuw nsw i64 %.sroa.17.0475, 96
@@ -717,30 +715,37 @@ bb.jr:                                            ; preds = %.split, %bb.jo
   call void @llvm.experimental.noalias.scope.decl(metadata !1847)
   call void @llvm.experimental.noalias.scope.decl(metadata !1848)
   call void @llvm.experimental.noalias.scope.decl(metadata !1849)
+  %i.xc = icmp eq ptr %.sroa.13.0477, null
+  br i1 %i.xc, label %_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread.i.i, label %7
+
+7:                                                ; preds = %bb.jr
   call void @llvm.experimental.noalias.scope.decl(metadata !1850)
   call void @llvm.experimental.noalias.scope.decl(metadata !1851)
-  %i.xc = icmp eq i64 %.sroa.17.0475, 0
-  br i1 %i.xc, label %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i, label %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i
+  %8 = icmp eq i64 %.sroa.17.0475, 0
+  br i1 %8, label %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i, label %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i
 
-_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i: ; preds = %bb.jr
+_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i: ; preds = %7
   %i.xd = getelementptr inbounds nuw i8, ptr %.sroa.13.0477, i64 96
   store ptr %i.xd, ptr %.sroa.5278.0..sroa_idx, align 8, !alias.scope !1852
   %.sroa.04.0.copyload.i.i = load i64, ptr %.sroa.13.0477, align 8, !noalias !1853 ; 2 uses
   %.not6.i.i.i = icmp eq i64 %.sroa.04.0.copyload.i.i, -1
   br i1 %.not6.i.i.i, label %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i, label %_RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters5chainINtB4_5ChainINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEINtNtBa_6option8IntoIterB1N_EENtNtNtB8_6traits8iterator8Iterator4nextCslLuZgPVt6hg_3ide.exit.thread14.i
 
-_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i: ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i, %bb.jr
+_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i: ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i, %7
   invoke void @_RNvXse_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCslLuZgPVt6hg_3ide(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.xb)
-          to label %_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread.i.i unwind label %bb.jt, !noalias !1854
+          to label %_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread8.i.i unwind label %bb.jt, !noalias !1854
+
+_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread8.i.i: ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i
+  store ptr null, ptr %i.xb, align 8, !alias.scope !1855
+  br label %_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread.i.i
 
 _RNvXs_NtNtNtCshzWfHUSfYae_4core4iter8adapters5chainINtB4_5ChainINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEINtNtBa_6option8IntoIterB1N_EENtNtNtB8_6traits8iterator8Iterator4nextCslLuZgPVt6hg_3ide.exit.thread14.i: ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.i.i.i
   %.sroa.65.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.13.0477, i64 8
-  call void @llvm.experimental.noalias.scope.decl(metadata !1855)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.65.0..sroa_idx.i.i, i64 88, i1 false), !noalias !1856
+  call void @llvm.experimental.noalias.scope.decl(metadata !1856)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(88) %.sroa.65.0..sroa_idx.i.i, i64 88, i1 false), !noalias !1857
   br label %bb.js
 
-_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread.i.i: ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i
-  store ptr null, ptr %i.xb, align 8, !alias.scope !1857
+_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread.i.i: ; preds = %_RINvNtNtNtCshzWfHUSfYae_4core4iter8adapters5chain17and_then_or_clearINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEB1S_NvYB14_NtNtNtB6_6traits8iterator8Iterator4nextECslLuZgPVt6hg_3ide.exit.thread8.i.i, %bb.jr
   call void @llvm.experimental.noalias.scope.decl(metadata !1858)
   %i.xe = load i64, ptr %i.ay, align 8, !range !17, !alias.scope !1859, !noundef !13 ; 3 uses
   %.not.i.i.i.i233 = icmp eq i64 %i.xe, -2
@@ -773,7 +778,7 @@ bb.js:                                            ; preds = %_RNvXs_NtNtNtCshzWf
 bb.jt:                                            ; preds = %_RNvYNvYINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextINtNtNtB1U_3ops8function6FnOnceTQB5_EE9call_onceCslLuZgPVt6hg_3ide.exit.thread.i.i.i
   %i.xf = landingpad { ptr, i32 }
           cleanup
-  store ptr null, ptr %i.xb, align 8, !alias.scope !1857
+  store ptr null, ptr %i.xb, align 8, !alias.scope !1855
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters5chain5ChainINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCs6oosyzwIepl_6ide_db13source_change12SourceChangeEINtNtB4_6option8IntoIterB21_EEECslLuZgPVt6hg_3ide(ptr noalias nofree noundef nonnull align 8 dereferenceable(128) %i.ay) #40
           to label %.body145 unwind label %bb.ju, !noalias !1861
 
@@ -1176,9 +1181,9 @@ begin_hunk_2_@llvm.umax.i32
 !1852 = !{!1777, !1775, !1773, !1771, !1768}
 !1853 = !{!1777, !1775, !1779, !1773, !1770, !1771, !1778, !1768}
 !1854 = !{!1779, !1770, !1778}
-!1855 = !{!1781}
-!1856 = !{!1771, !1778, !1768}
-!1857 = !{!1773, !1771, !1768}
+!1855 = !{!1773, !1771, !1768}
+!1856 = !{!1781}
+!1857 = !{!1771, !1778, !1768}
 !1858 = !{!1783}
 !1859 = !{!1785, !1784, !1771, !1768}
 !1860 = !{!1788, !1787, !1783, !1785, !1781, !1784, !1770, !1771}

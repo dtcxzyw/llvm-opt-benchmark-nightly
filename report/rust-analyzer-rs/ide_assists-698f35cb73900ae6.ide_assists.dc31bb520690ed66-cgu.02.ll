@@ -204,9 +204,8 @@ _RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_
 bb.u:                                             ; preds = %_RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_type00B9_.exit.i, %bb.d
   %.sroa.8.0.i = phi i32 [ %.sroa.4.033.i.i, %_RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_type00B9_.exit.i ], [ %.sroa.8.0.copyload.i, %bb.d ]
   %.sroa.5.0.i = phi ptr [ %.sroa.025.0.i.i, %_RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_type00B9_.exit.i ], [ %.sroa.5.0.copyload.i, %bb.d ]
-  %.sroa.0.0.i = phi ptr [ %.sroa.04.0.i.i, %_RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_type00B9_.exit.i ], [ %.sroa.0.0.copyload.i, %bb.d ] ; 7 uses
+  %.sroa.0.0.i = phi ptr [ %.sroa.04.0.i.i, %_RNCNCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers16wrap_return_type16wrap_return_type00B9_.exit.i ], [ %.sroa.0.0.copyload.i, %bb.d ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !5979
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i) ]
   store ptr %.sroa.0.0.i, ptr %i.u, align 8, !noalias !5979
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !5979
   store ptr %.sroa.5.0.i, ptr %i.t, align 8, !noalias !5979
@@ -312,7 +311,7 @@ bb.z:                                             ; preds = %_RINvNtCshzWfHUSfYa
   br i1 %i.cq, label %bb.aa, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit120.i
 
 bb.aa:                                            ; preds = %bb.z
-  %i.cr = invoke fastcc noundef ptr @_RINvNtNtCsjJXvCMGntp8_6syntax3ast7support5childNtNtNtB4_9generated5nodes4PathECsiU5vK8fN4ZC_11ide_assists(ptr nonnull %.sroa.0.0.i)
+  %i.cr = invoke fastcc noundef ptr @_RINvNtNtCsjJXvCMGntp8_6syntax3ast7support5childNtNtNtB4_9generated5nodes4PathECsiU5vK8fN4ZC_11ide_assists(ptr %.sroa.0.0.i)
           to label %bb.ab unwind label %.thread182.i, !noalias !5980 ; 6 uses
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes14GenericArgListECsiU5vK8fN4ZC_11ide_assists.exit120.i: ; preds = %bb.ce, %bb.cd, %bb.z
@@ -715,6 +714,7 @@ bb.cm:                                            ; preds = %_RNvMNtCsiU5vK8fN4Z
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !5979
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !5979
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t), !noalias !5979
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i) ]
   %i.ij = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 48 ; 2 uses
   %i.ik = load i32, ptr %i.ij, align 4, !noalias !5980, !noundef !5
   %i.il = add i32 %i.ik, -1                       ; 2 uses
@@ -882,6 +882,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9genera
 .thread173.i:                                     ; preds = %bb.dh, %bb.bf, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4PathECsiU5vK8fN4ZC_11ide_assists.exit99.i, %bb.ar, %.body92.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit.i, %.thread182.i
   %.sroa.016.2178.i = phi i1 [ %.sroa.016.3.ph.i, %.thread182.i ], [ true, %bb.dh ], [ true, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit.i ], [ true, %bb.ar ], [ true, %.body92.i ], [ true, %bb.bf ], [ true, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4PathECsiU5vK8fN4ZC_11ide_assists.exit99.i ]
   %.pn40.pn177.i = phi { ptr, i32 } [ %lpad.thr_comm180.i, %.thread182.i ], [ %lpad.thr_comm.split-lp181.i, %bb.dh ], [ %.pn40.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprECsiU5vK8fN4ZC_11ide_assists.exit.i ], [ %.pn.i, %bb.ar ], [ %.pn.i, %.body92.i ], [ %.pn33.pn.i, %bb.bf ], [ %.pn33.pn.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4PathECsiU5vK8fN4ZC_11ide_assists.exit99.i ] ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i) ]
   %i.kc = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 48 ; 2 uses
   %i.kd = load i32, ptr %i.kc, align 4, !noalias !5980, !noundef !5
   %i.ke = add i32 %i.kd, -1                       ; 2 uses

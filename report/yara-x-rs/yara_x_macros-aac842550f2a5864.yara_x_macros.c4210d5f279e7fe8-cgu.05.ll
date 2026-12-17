@@ -144,7 +144,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.loopexit, %.loopexit56
-  %.sroa.0.050 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit56 ], [ %.sroa.0.1, %.loopexit ] ; 4 uses
+  %.sroa.0.050 = phi ptr [ %.sroa.03.0.lcssa.i, %.loopexit56 ], [ %.sroa.0.1, %.loopexit ] ; 5 uses
   invoke void @_RNvXs_NtNtNtCsexYYUdYSQU6_5alloc11collections5btree17dedup_sorted_iterINtB4_15DedupSortedIterNtNtBa_6string6StringNtNtB6_7set_val9SetValZSTINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtBa_3vec9into_iter8IntoIterB1t_ENCINvMse_NtB6_3setINtB3M_8BTreeSetB1t_E16from_sorted_iterB31_E0EENtNtNtB2k_6traits8iterator8Iterator4nextCsgPZq453g1IG_13yara_x_macros(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.e)
           to label %bb.d unwind label %bb.c
 
@@ -169,7 +169,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ca = getelementptr inbounds nuw i8, ptr %.sroa.0.050, i64 274 ; 2 uses
   %i.cb = load i16, ptr %i.ca, align 2, !noundef !11 ; 3 uses
   %i.cc = icmp ult i16 %i.cb, 11
-  br i1 %i.cc, label %bb.y, label %.preheader
+  br i1 %i.cc, label %bb.y, label %3
 
 bb.f:                                             ; preds = %bb.d
   %i.cd = getelementptr inbounds nuw i8, ptr %i.e, i64 24
@@ -340,9 +340,13 @@ _RNvMs10_NtNtNtCsexYYUdYSQU6_5alloc11collections5btree4nodeINtB6_16BalancingCont
 _RNvMs0_NtNtNtCsexYYUdYSQU6_5alloc11collections5btree3fixINtNtB7_4node7NodeRefNtNtBV_6marker5OwnedNtNtBb_6string6StringNtNtB7_7set_val9SetValZSTNtB1f_14LeafOrInternalE29fix_right_border_of_plentifulCsgPZq453g1IG_13yara_x_macros.exit: ; preds = %_RINvNtNtNtCsexYYUdYSQU6_5alloc11collections5btree4node13move_to_sliceNtNtB4_7set_val9SetValZSTECsgPZq453g1IG_13yara_x_macros.exit.i.i, %_RNvMs10_NtNtNtCsexYYUdYSQU6_5alloc11collections5btree4nodeINtB6_16BalancingContextNtNtBc_6string6StringNtNtB8_7set_val9SetValZSTE15bulk_steal_leftCsgPZq453g1IG_13yara_x_macros.exit.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree17dedup_sorted_iter15DedupSortedIterNtNtBK_6string6StringNtNtBG_7set_val9SetValZSTINtNtNtNtB4_4iter8adapters3map3MapINtNtNtBK_3vec9into_iter8IntoIterB1X_ENCINvMse_NtBG_3setINtB40_8BTreeSetB1X_E16from_sorted_iterB3f_E0EEECsgPZq453g1IG_13yara_x_macros.exit
   ret void
 
-.preheader:                                       ; preds = %bb.e, %bb.n
-  %.sroa.3.0 = phi i64 [ %i.er, %bb.n ], [ 0, %bb.e ]
-  %.sroa.0.0 = phi ptr [ %i.eq, %bb.n ], [ %.sroa.0.050, %bb.e ]
+3:                                                ; preds = %bb.e
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.050) ]
+  br label %.preheader
+
+.preheader:                                       ; preds = %bb.n, %3
+  %.sroa.3.0 = phi i64 [ 0, %3 ], [ %i.er, %bb.n ]
+  %.sroa.0.0 = phi ptr [ %.sroa.0.050, %3 ], [ %i.eq, %bb.n ]
   %i.eq = load ptr, ptr %.sroa.0.0, align 8, !noalias !82, !noundef !11 ; 4 uses
   %.not.i15 = icmp eq ptr %i.eq, null
   br i1 %.not.i15, label %bb.o, label %bb.n

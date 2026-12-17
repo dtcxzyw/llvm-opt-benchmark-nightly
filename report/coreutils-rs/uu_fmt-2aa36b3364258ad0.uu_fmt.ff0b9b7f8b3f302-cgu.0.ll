@@ -204,32 +204,40 @@ _RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9
 
 bb.fw:                                            ; preds = %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.i.i.i, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.thread185.i.i.i
   %.sroa.06.0190.i.i.i = phi ptr [ %.sroa.12.0.i.i.i, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.thread185.i.i.i ], [ %.sroa.8.0179.i.i.i, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.i.i.i ] ; 13 uses
-  %.sroa.12.1189.i.i.i = phi ptr [ %i.yl, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.thread185.i.i.i ], [ %.sroa.12.0.i.i.i, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.i.i.i ] ; 10 uses
+  %.sroa.12.1189.i.i.i = phi ptr [ %i.yl, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.thread185.i.i.i ], [ %.sroa.12.0.i.i.i, %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.i.i.i ] ; 11 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.12.1189.i.i.i) ]
   %i.ym = icmp eq ptr %.sroa.12.1189.i.i.i, %i.sz ; 2 uses
   br i1 %i.ym, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.thread.i.i.i, label %bb.fx
 
 bb.fx:                                            ; preds = %bb.fw
   %i.yn = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 64 ; 4 uses
   %i.yo = icmp eq ptr %i.yn, %i.sz
-  br i1 %i.yo, label %3, label %bb.fy
+  br i1 %i.yo, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i, label %bb.fy
 
 bb.fy:                                            ; preds = %bb.fx
   %i.yp = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 120
   %i.yq = load i8, ptr %i.yp, align 8, !range !15, !noalias !682, !noundef !4
   %i.yr = trunc nuw i8 %i.yq to i1
-  br i1 %i.yr, label %3, label %bb.fz
+  br i1 %i.yr, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i, label %bb.fz
 
 bb.fz:                                            ; preds = %bb.fy
   %i.ys = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 122
   %i.yt = load i8, ptr %i.ys, align 2, !range !15, !noalias !682, !noundef !4
   %i.yu = trunc nuw i8 %i.yt to i1
-  br i1 %i.yu, label %bb.ga, label %3
+  br i1 %i.yu, label %bb.ga, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i
 
 bb.ga:                                            ; preds = %bb.fz
   %i.yv = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 57
   %i.yw = load i8, ptr %i.yv, align 1, !range !15, !noalias !682, !noundef !4
   %i.yx = trunc nuw i8 %i.yw to i1
-  br label %3
+  br label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i
+
+_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i: ; preds = %bb.ga, %bb.fz, %bb.fy, %bb.fx
+  %.sroa.0.1.i.ph.i.i.i = phi i1 [ false, %bb.fz ], [ true, %bb.fy ], [ %i.yx, %bb.ga ], [ true, %bb.fx ] ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 56
+  %4 = load i8, ptr %3, align 8, !range !15, !noalias !681, !noundef !4
+  %5 = trunc nuw i8 %4 to i1
+  br i1 %5, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.thread.i.i.i, label %bb.gn
 
 _RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.thread.i.i.i: ; preds = %_RNvXs2J_NtNtCs6JMX4GRUq9U_4core5slice4iterINtB6_4IterNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.i.i.i, %bb.fv
   %i.yy = load ptr, ptr %i.ib, align 8, !noalias !680, !nonnull !4, !noundef !4 ; 3 uses
@@ -399,21 +407,14 @@ bb.gm:                                            ; preds = %_RINvNtCs6JMX4GRUq9
   call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.val102.i.i.i, i64 noundef %i.aap, i64 noundef range(i64 1, -9223372036854775807) 8) #23, !noalias !681
   br label %_RINvNtCs1mQHuhqOwPS_6uu_fmt9linebreak19find_kp_breakpointsINtNtNtCs6JMX4GRUq9U_4core5slice4iter4IterNtNtB4_9parasplit8WordInfoEEB4_.exit.i.i
 
-3:                                                ; preds = %bb.ga, %bb.fz, %bb.fy, %bb.fx
-  %.sroa.0.1.i.ph.i.i.i = phi i1 [ false, %bb.fz ], [ true, %bb.fy ], [ %i.yx, %bb.ga ], [ true, %bb.fx ] ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 56
-  %5 = load i8, ptr %4, align 8, !range !15, !noalias !681, !noundef !4
-  %6 = trunc nuw i8 %5 to i1
-  br i1 %6, label %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.thread.i.i.i, label %bb.gn
-
-_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.thread.i.i.i: ; preds = %bb.go, %bb.gn, %3, %bb.fw
-  %.sroa.0.1.i354.i.i.i = phi i1 [ %.sroa.0.1.i.ph.i.i.i, %bb.gn ], [ %.sroa.0.1.i.ph.i.i.i, %3 ], [ %.sroa.0.1.i.ph.i.i.i, %bb.go ], [ false, %bb.fw ]
-  %.sroa.0.0.i.i.i195.i.i.i = phi ptr [ %.sroa.12.1189.i.i.i, %bb.gn ], [ %.sroa.12.1189.i.i.i, %3 ], [ %.sroa.12.1189.i.i.i, %bb.go ], [ null, %bb.fw ]
-  %.sroa.12.3194.i.i.i = phi ptr [ %i.yn, %bb.gn ], [ %i.yn, %3 ], [ %i.yn, %bb.go ], [ %i.sz, %bb.fw ]
-  %.sroa.010.0.i.i.i = phi i8 [ 0, %bb.gn ], [ 1, %3 ], [ %i.aau, %bb.go ], [ 1, %bb.fw ] ; 2 uses
+_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.thread.i.i.i: ; preds = %bb.go, %bb.gn, %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i, %bb.fw
+  %.sroa.0.1.i354.i.i.i = phi i1 [ %.sroa.0.1.i.ph.i.i.i, %bb.gn ], [ %.sroa.0.1.i.ph.i.i.i, %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i ], [ %.sroa.0.1.i.ph.i.i.i, %bb.go ], [ false, %bb.fw ]
+  %.sroa.0.0.i.i.i195.i.i.i = phi ptr [ %.sroa.12.1189.i.i.i, %bb.gn ], [ %.sroa.12.1189.i.i.i, %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i ], [ %.sroa.12.1189.i.i.i, %bb.go ], [ null, %bb.fw ]
+  %.sroa.12.3194.i.i.i = phi ptr [ %i.yn, %bb.gn ], [ %i.yn, %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i ], [ %i.yn, %bb.go ], [ %i.sz, %bb.fw ]
+  %.sroa.010.0.i.i.i = phi i8 [ 0, %bb.gn ], [ 1, %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i ], [ %i.aau, %bb.go ], [ 1, %bb.fw ] ; 2 uses
   br i1 %i.in, label %bb.gq, label %bb.gp
 
-bb.gn:                                            ; preds = %3
+bb.gn:                                            ; preds = %_RINvMNtCs6JMX4GRUq9U_4core6optionINtB3_6OptionIBw_RNtNtCs1mQHuhqOwPS_6uu_fmt9parasplit8WordInfoEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Z_8PeekableINtNtNtB5_5slice4iter4IterBN_EE4peek0EBR_.exit.i.i.i
   %i.aaq = getelementptr inbounds nuw i8, ptr %.sroa.12.1189.i.i.i, i64 58
   %i.aar = load i8, ptr %i.aaq, align 2, !range !15, !noalias !681, !noundef !4
   %i.aas = trunc nuw i8 %i.aar to i1

@@ -204,9 +204,8 @@ bb.i:                                             ; preds = %bb.g
   %i.bv = icmp eq i32 %.sroa.010.0, %.sroa.4.0.i27.ph
   br i1 %i.bv, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31
 
-_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split: ; preds = %bb.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32, %bb.k, %bb.l, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35
-  %.sroa.042.2.sink = phi ptr [ %spec.select54, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35 ], [ %i.b, %bb.k ], [ %i.cd, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32 ], [ %i.bz, %bb.l ], [ %.sroa.042.1.ph, %bb.i ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1) ]
+_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split: ; preds = %bb.i, %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37
+  %.sroa.042.2.sink = phi ptr [ %.sroa.042.2, %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37 ], [ %.sroa.042.1.ph, %bb.i ]
   %i.bw = tail call noundef zeroext i1 @_RINvYNtNtNtCskKLDkoKarTP_4core3str4iter5CharsNtNtNtNtB9_4iter6traits8iterator8Iterator5eq_byB3_NCINvYB3_BH_2eqB3_E0ECs7gfv9tzbXmh_6yara_x(ptr noundef nonnull %.sroa.0.1, ptr noundef nonnull %i.a, ptr noundef nonnull %.sroa.042.2.sink, ptr noundef nonnull %i.b)
   br label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31
 
@@ -220,20 +219,20 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.j
   %i.by = icmp eq ptr %.sroa.042.1.ph, %i.b
-  br i1 %i.by, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split, label %bb.l
+  br i1 %i.by, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.bz = getelementptr inbounds nuw i8, ptr %.sroa.042.1.ph, i64 1 ; 2 uses
   %i.ca = load i8, ptr %.sroa.042.1.ph, align 1, !noalias !5822, !noundef !6 ; 3 uses
   %i.cb = icmp sgt i8 %i.ca, -1
-  br i1 %i.cb, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32
+  br i1 %i.cb, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32: ; preds = %bb.l
   %i.cc = icmp ne ptr %i.bz, %i.b
   tail call void @llvm.assume(i1 %i.cc)
   %i.cd = getelementptr inbounds nuw i8, ptr %.sroa.042.1.ph, i64 2 ; 2 uses
   %i.ce = icmp samesign ugt i8 %i.ca, -33
-  br i1 %i.ce, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split
+  br i1 %i.ce, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32
   %i.cf = icmp ne ptr %i.cd, %i.b
@@ -241,6 +240,11 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
   %i.cg = icmp samesign ugt i8 %i.ca, -17
   %spec.select54.v = select i1 %i.cg, i64 4, i64 3
   %spec.select54 = getelementptr inbounds nuw i8, ptr %.sroa.042.1.ph, i64 %spec.select54.v
+  br label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37
+
+_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit37: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35, %bb.l, %bb.k, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32
+  %.sroa.042.2 = phi ptr [ %i.b, %bb.k ], [ %i.cd, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i32 ], [ %i.bz, %bb.l ], [ %spec.select54, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i35 ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1) ]
   br label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit31.sink.split
 }
 
@@ -492,7 +496,7 @@ bb.o:                                             ; preds = %bb.n
 define hidden noundef zeroext i1 @_RNvNtNtNtCs7gfv9tzbXmh_6yara_x7modules2vt5typos9insertion(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %0, i64 noundef %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3) unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %1 ; 6 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 %3 ; 12 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 %3 ; 13 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.g, %bb.a
@@ -614,7 +618,7 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
   br label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit26
 
 _RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit26: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i21, %bb.f, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i24, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit16.i25
-  %.sroa.043.1 = phi ptr [ %i.ar, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i21 ], [ %i.al, %bb.f ], [ %i.bk, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit16.i25 ], [ %i.ba, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i24 ] ; 10 uses
+  %.sroa.043.1 = phi ptr [ %i.ar, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i21 ], [ %i.al, %bb.f ], [ %i.bk, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit16.i25 ], [ %i.ba, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i24 ] ; 11 uses
   %.sroa.4.0.i22 = phi i32 [ %i.aw, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i21 ], [ %i.ay, %bb.f ], [ %i.bs, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit16.i25 ], [ %i.bh, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i24 ] ; 3 uses
   %.not = icmp eq i32 %spec.select, -1
   br i1 %.not, label %.loopexit, label %bb.g
@@ -633,34 +637,36 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.bv = icmp eq ptr %.sroa.043.1, %i.b
-  br i1 %i.bv, label %.thread.sink.split, label %bb.j
+  br i1 %i.bv, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.bw = getelementptr inbounds nuw i8, ptr %.sroa.043.1, i64 1 ; 2 uses
   %i.bx = load i8, ptr %.sroa.043.1, align 1, !noalias !5845, !noundef !6 ; 3 uses
   %i.by = icmp sgt i8 %i.bx, -1
-  br i1 %i.by, label %.thread.sink.split, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27
+  br i1 %i.by, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27
 
 _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27: ; preds = %bb.j
   %i.bz = icmp ne ptr %i.bw, %i.b
   tail call void @llvm.assume(i1 %i.bz)
   %i.ca = getelementptr inbounds nuw i8, ptr %.sroa.043.1, i64 2 ; 2 uses
   %i.cb = icmp samesign ugt i8 %i.bx, -33
-  br i1 %i.cb, label %.thread.sink.split.sink.split, label %.thread.sink.split
+  br i1 %i.cb, label %.thread.sink.split.sink.split, label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32
 
-.thread.sink.split.sink.split:                    ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33
-  %.sink126 = phi ptr [ %i.cl, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33 ], [ %i.ca, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27 ]
-  %.sink125 = phi i8 [ %i.ci, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33 ], [ %i.bx, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27 ]
-  %i.cc = icmp ne ptr %.sink126, %i.b
+.thread.sink.split.sink.split:                    ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27
+  %i.cc = icmp ne ptr %i.ca, %i.b
   tail call void @llvm.assume(i1 %i.cc)
-  %i.cd = icmp samesign ugt i8 %.sink125, -17
+  %i.cd = icmp samesign ugt i8 %i.bx, -17
   %spec.select68.v = select i1 %i.cd, i64 4, i64 3
   %spec.select68 = getelementptr inbounds nuw i8, ptr %.sroa.043.1, i64 %spec.select68.v
+  br label %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32
+
+_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32: ; preds = %.thread.sink.split.sink.split, %bb.j, %bb.i, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27
+  %.sroa.043.2 = phi ptr [ %i.b, %bb.i ], [ %i.ca, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27 ], [ %i.bw, %bb.j ], [ %spec.select68, %.thread.sink.split.sink.split ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1) ]
   br label %.thread.sink.split
 
-.thread.sink.split:                               ; preds = %.thread.sink.split.sink.split, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27, %bb.i, %bb.j, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33, %bb.l, %bb.m
-  %.sroa.043.3.sink = phi ptr [ %i.bw, %bb.j ], [ %i.b, %bb.l ], [ %i.cl, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33 ], [ %i.ch, %bb.m ], [ %i.b, %bb.i ], [ %i.ca, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i27 ], [ %spec.select68, %.thread.sink.split.sink.split ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1) ]
+.thread.sink.split:                               ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33, %bb.l, %bb.m, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i36, %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32
+  %.sroa.043.3.sink = phi ptr [ %.sroa.043.2, %_RINvNtNtCskKLDkoKarTP_4core3str11validations15next_code_pointINtNtNtB6_5slice4iter4IterhEECs7gfv9tzbXmh_6yara_x.exit32 ], [ %i.b, %bb.l ], [ %i.cl, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33 ], [ %i.ch, %bb.m ], [ %spec.select69, %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i36 ]
   %i.ce = tail call noundef zeroext i1 @_RINvYNtNtNtCskKLDkoKarTP_4core3str4iter5CharsNtNtNtNtB9_4iter6traits8iterator8Iterator5eq_byB3_NCINvYB3_BH_2eqB3_E0ECs7gfv9tzbXmh_6yara_x(ptr noundef nonnull %.sroa.0.1, ptr noundef nonnull %i.a, ptr noundef nonnull %.sroa.043.3.sink, ptr noundef nonnull %i.b)
   br label %.thread
 
@@ -687,7 +693,15 @@ _RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8
   tail call void @llvm.assume(i1 %i.ck)
   %i.cl = getelementptr inbounds nuw i8, ptr %.sroa.043.1, i64 2 ; 2 uses
   %i.cm = icmp samesign ugt i8 %i.ci, -33
-  br i1 %i.cm, label %.thread.sink.split.sink.split, label %.thread.sink.split
+  br i1 %i.cm, label %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i36, label %.thread.sink.split
+
+_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit14.i36: ; preds = %_RNvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB6_4IterhENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCs7gfv9tzbXmh_6yara_x.exit12.i33
+  %4 = icmp ne ptr %i.cl, %i.b
+  tail call void @llvm.assume(i1 %4)
+  %5 = icmp samesign ugt i8 %i.ci, -17
+  %spec.select69.v = select i1 %5, i64 4, i64 3
+  %spec.select69 = getelementptr inbounds nuw i8, ptr %.sroa.043.1, i64 %spec.select69.v
+  br label %.thread.sink.split
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable

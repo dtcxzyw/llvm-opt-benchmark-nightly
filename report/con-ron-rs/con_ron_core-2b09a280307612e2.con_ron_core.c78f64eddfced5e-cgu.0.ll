@@ -205,8 +205,8 @@ bb.a:
   %.sink82.sroa.gep83 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   br i1 %add.overflow, label %bb.d, label %bb.c
 
-_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32.sink.split: ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit38, %bb.k
-  %.pn13.ph = phi { ptr, i32 } [ %i.aj, %bb.k ], [ %.pn, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit38 ]
+_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32.sink.split: ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit38, %9
+  %.pn13.ph = phi { ptr, i32 } [ %i.aj, %9 ], [ %.pn, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit38 ]
   tail call void @_RNvCs7Pmzcgb9ET7_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.7.0, i64 noundef %.sroa.043.0, i64 noundef range(i64 1, -9223372036854775807) 1) #46
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32
 
@@ -319,7 +319,6 @@ bb.h:                                             ; preds = %_RNvXs1_NtCs8bmpqCy
   %.sroa.7.0 = phi ptr [ %.sroa.7.0.copyload, %bb.j ], [ %i.p, %bb.h ], [ inttoptr (i64 1 to ptr), %bb.e ] ; 5 uses
   %.sroa.043.0 = phi i64 [ %.sroa.043.0.copyload, %bb.j ], [ %8, %bb.h ], [ 0, %bb.e ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
   invoke void @_RNvNtNtCs14oev6PcGN6_12con_ron_core8frontend8export_c10feed_chunk(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1776) %1, ptr noalias nofree noundef nonnull align 8 dereferenceable(5008) %2, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.7.0, i64 noundef %.sroa.14.0, i64 noundef 0, i64 noundef %5)
           to label %bb.l unwind label %bb.k
 
@@ -342,7 +341,11 @@ bb.k:                                             ; preds = %.thread64
   %i.aj = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.ak = icmp eq i64 %.sroa.043.0, 0
-  br i1 %i.ak, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32.sink.split
+  br i1 %i.ak, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32, label %9
+
+9:                                                ; preds = %bb.k
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
+  br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VechEECs14oev6PcGN6_12con_ron_core.exit32.sink.split
 
 bb.l:                                             ; preds = %.thread64
   %i.al = load i64, ptr %i.b, align 8, !range !78, !noundef !71
