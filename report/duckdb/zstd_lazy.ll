@@ -205,9 +205,9 @@ bb.l:                                             ; preds = %bb.k
 .preheader.epil.preheader:                        ; preds = %.preheader.preheader
   %lcmp.mod272 = icmp eq i32 %i.aa, 0
   tail call void @llvm.assume(i1 %lcmp.mod272)
-  %2 = add nsw i32 %i.aq, -1
-  %3 = zext nneg i32 %2 to i64
-  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %3
+  %2 = zext nneg i32 %i.aq to i64
+  %3 = getelementptr [4 x i8], ptr %i.h, i64 %2
+  %4 = getelementptr i8, ptr %3, i64 -4
   %i.eb = load i32, ptr %4, align 4, !tbaa !23
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.h, i8 0, i64 12, i1 false), !tbaa !23
   %i.ec = getelementptr inbounds nuw i8, ptr %i.h, i64 12

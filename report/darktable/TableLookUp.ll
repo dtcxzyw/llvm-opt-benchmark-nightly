@@ -204,7 +204,7 @@ vec.epilog.scalar.ph195:                          ; preds = %vec.epilog.scalar.p
   %i.ly = getelementptr i8, ptr %i.lw, i64 22
   store i16 0, ptr %i.ly, align 2, !tbaa !22
   %i.lz = load i16, ptr %i.hv, align 2, !tbaa !22
-  %indvars.iv.next100.5 = shl i64 %indvars.iv99, 2
+  %indvars.iv.next100.5 = shl nuw nsw i64 %indvars.iv99, 2
   %i.ma = getelementptr i8, ptr %i.s, i64 %indvars.iv.next100.5 ; 2 uses
   %i.mb = getelementptr i8, ptr %i.ma, i64 24
   store i16 %i.lz, ptr %i.mb, align 2, !tbaa !22
