@@ -205,15 +205,23 @@ bb.n:                                             ; preds = %.lr.ph448.preheader
   br i1 %i.en, label %_ZN4mlir6amdgpu24RawBufferAtomicCmpswapOp14getODSOperandsEj.exit150, label %.thread396
 
 _ZN4mlir6amdgpu24RawBufferAtomicCmpswapOp14getODSOperandsEj.exit150: ; preds = %._crit_edge449
-  %i.eo = load ptr, ptr %0, align 8, !tbaa !51    ; 3 uses
-  %i.ep = getelementptr inbounds nuw i8, ptr %i.eo, i64 96
+  %i.eo = load ptr, ptr %0, align 8, !tbaa !51    ; 4 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.eo, i64 44
+  %10 = load i32, ptr %9, align 4                 ; 2 uses
+  %.not.i.i.i.i143 = icmp ugt i32 %10, 16777215
+  call void @llvm.assume(i1 %.not.i.i.i.i143)
+  %11 = lshr i32 %10, 23
+  %.lobit.i.i.i.i.i.i.i.i.i.i144 = and i32 %11, 1
+  %12 = zext nneg i32 %.lobit.i.i.i.i.i.i.i.i.i.i144 to i64
+  %13 = getelementptr inbounds nuw [16 x i8], ptr %i.eo, i64 %12
+  %i.ep = getelementptr inbounds nuw i8, ptr %13, i64 80
   %i.eq = getelementptr inbounds nuw i8, ptr %i.eo, i64 72
   %i.er = load ptr, ptr %i.eq, align 8, !tbaa !56 ; 2 uses
   %i.es = getelementptr inbounds nuw i8, ptr %i.er, i64 24
   %.sroa.0.0.copyload.i.i.i153 = load ptr, ptr %i.es, align 8, !tbaa !58
   %i.et = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i.i153, i64 8
   %.0.copyload.i.i.i.i.i154 = load i64, ptr %i.et, align 8
-  %i.eu = load i32, ptr %i.ep, align 8, !tbaa !52
+  %i.eu = load i32, ptr %i.ep, align 4, !tbaa !52
   %i.ev = zext i32 %i.eu to i64
   %i.ew = getelementptr inbounds nuw [32 x i8], ptr %i.er, i64 %i.ev
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 24

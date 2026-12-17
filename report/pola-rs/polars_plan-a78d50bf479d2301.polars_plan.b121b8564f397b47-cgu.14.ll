@@ -205,13 +205,18 @@ bb.a:
 .lr.ph.i.i.prol.loopexit:                         ; preds = %.lr.ph.i.i.prol, %.lr.ph.i.i.preheader
   %.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.preheader ], [ %i.q, %.lr.ph.i.i.prol ]
   %.unr = phi i64 [ %.sroa.4.0.copyload, %.lr.ph.i.i.preheader ], [ %i.q, %.lr.ph.i.i.prol ]
-  %.unr2 = phi i64 [ %i.e, %.lr.ph.i.i.preheader ], [ %i.j, %.lr.ph.i.i.prol ]
+  %.unr2 = phi i64 [ %i.e, %.lr.ph.i.i.preheader ], [ %i.j, %.lr.ph.i.i.prol ] ; 2 uses
   %i.r = icmp eq i64 %i.g, %.neg, !dbg !56666
-  br i1 %i.r, label %_RINvXs2_NtNtCscgRAwXFJnXP_4core5array4iterINtB6_8IntoIterNtNtCs2mZqlW55729_12polars_utils5arena4NodeKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1L_8adapters3map8map_foldBT_TBT_jEuNCINvXNtNtNtCsfcROwRM8ZtH_11polars_plan5plans10conversion9stack_optNtB3f_9ExtendVecINtNtB1J_7collect6ExtendBT_E6extendABT_B1B_E0NCINvNvB1F_8for_each4callB32_NCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5P_3VecB32_E14extend_trustedINtB2v_3MapBE_B39_EE0E0E0EB3l_.exit, label %.lr.ph.i.i, !dbg !56666
+  br i1 %i.r, label %_RINvXs2_NtNtCscgRAwXFJnXP_4core5array4iterINtB6_8IntoIterNtNtCs2mZqlW55729_12polars_utils5arena4NodeKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1L_8adapters3map8map_foldBT_TBT_jEuNCINvXNtNtNtCsfcROwRM8ZtH_11polars_plan5plans10conversion9stack_optNtB3f_9ExtendVecINtNtB1J_7collect6ExtendBT_E6extendABT_B1B_E0NCINvNvB1F_8for_each4callB32_NCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5P_3VecB32_E14extend_trustedINtB2v_3MapBE_B39_EE0E0E0EB3l_.exit, label %.lr.ph.i.i.preheader.new, !dbg !56666
 
-.lr.ph.i.i:                                       ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i
-  %i.s = phi i64 [ %i.ah, %.lr.ph.i.i ], [ %.unr, %.lr.ph.i.i.prol.loopexit ], !dbg !56667 ; 3 uses
-  %i.t = phi i64 [ %2, %.lr.ph.i.i ], [ %.unr2, %.lr.ph.i.i.prol.loopexit ] ; 4 uses
+.lr.ph.i.i.preheader.new:                         ; preds = %.lr.ph.i.i.prol.loopexit
+  %2 = or i64 %.unr2, 2                           ; 2 uses
+  %.not.i.i.1 = icmp eq i64 %2, %i.g
+  br label %.lr.ph.i.i, !dbg !56666
+
+.lr.ph.i.i:                                       ; preds = %.lr.ph.i.i, %.lr.ph.i.i.preheader.new
+  %i.s = phi i64 [ %.unr, %.lr.ph.i.i.preheader.new ], [ %i.ah, %.lr.ph.i.i ], !dbg !56667 ; 3 uses
+  %i.t = phi i64 [ %.unr2, %.lr.ph.i.i.preheader.new ], [ %2, %.lr.ph.i.i ] ; 3 uses
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.t, !dbg !56670
   %i.v = load i64, ptr %i.u, align 8, !dbg !56671, !alias.scope !56650, !noalias !56653, !noundef !2317
   %i.w = load i64, ptr %i.c, align 8, !dbg !56672, !noalias !56654, !noundef !2317
@@ -219,7 +224,6 @@ bb.a:
   store i64 %i.v, ptr %i.x, align 8, !dbg !56674, !noalias !56655
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 8, !dbg !56674
   store i64 %i.w, ptr %i.y, align 8, !dbg !56674, !noalias !56655
-  %2 = add nuw nsw i64 %i.t, 2, !dbg !56667       ; 2 uses
   %i.z = icmp ult i64 %i.t, 2, !dbg !56668
   tail call void @llvm.assume(i1 %i.z), !dbg !56669
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.t, !dbg !56670
@@ -232,7 +236,6 @@ bb.a:
   %i.ag = getelementptr i8, ptr %i.ae, i64 24, !dbg !56674
   store i64 %i.ad, ptr %i.ag, align 8, !dbg !56674, !noalias !56655
   %i.ah = add i64 %i.s, 2, !dbg !56675            ; 2 uses
-  %.not.i.i.1 = icmp eq i64 %2, %i.g, !dbg !56666
   br i1 %.not.i.i.1, label %_RINvXs2_NtNtCscgRAwXFJnXP_4core5array4iterINtB6_8IntoIterNtNtCs2mZqlW55729_12polars_utils5arena4NodeKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1L_8adapters3map8map_foldBT_TBT_jEuNCINvXNtNtNtCsfcROwRM8ZtH_11polars_plan5plans10conversion9stack_optNtB3f_9ExtendVecINtNtB1J_7collect6ExtendBT_E6extendABT_B1B_E0NCINvNvB1F_8for_each4callB32_NCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5P_3VecB32_E14extend_trustedINtB2v_3MapBE_B39_EE0E0E0EB3l_.exit, label %.lr.ph.i.i, !dbg !56666
 
 _RINvXs2_NtNtCscgRAwXFJnXP_4core5array4iterINtB6_8IntoIterNtNtCs2mZqlW55729_12polars_utils5arena4NodeKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNtNtB1L_8adapters3map8map_foldBT_TBT_jEuNCINvXNtNtNtCsfcROwRM8ZtH_11polars_plan5plans10conversion9stack_optNtB3f_9ExtendVecINtNtB1J_7collect6ExtendBT_E6extendABT_B1B_E0NCINvNvB1F_8for_each4callB32_NCINvMsj_NtCsgZ49sUHp3tW_5alloc3vecINtB5P_3VecB32_E14extend_trustedINtB2v_3MapBE_B39_EE0E0E0EB3l_.exit: ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i, %bb.a

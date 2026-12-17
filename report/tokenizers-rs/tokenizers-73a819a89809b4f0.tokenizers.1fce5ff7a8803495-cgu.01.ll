@@ -205,13 +205,18 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecTciEE7reserveCs2JiOgHzbbc7_10tokenizer
 .lr.ph.i.i.i.prol.loopexit:                       ; preds = %.lr.ph.i.i.i.prol, %.lr.ph.i.i.i.preheader
   %.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.i.preheader ], [ %i.u, %.lr.ph.i.i.i.prol ]
   %.unr = phi i64 [ %i.h, %.lr.ph.i.i.i.preheader ], [ %i.u, %.lr.ph.i.i.i.prol ]
-  %.unr9 = phi i64 [ %.val, %.lr.ph.i.i.i.preheader ], [ %i.m, %.lr.ph.i.i.i.prol ]
+  %.unr9 = phi i64 [ %.val, %.lr.ph.i.i.i.preheader ], [ %i.m, %.lr.ph.i.i.i.prol ] ; 2 uses
   %i.v = icmp eq i64 %.val5, %.neg
-  br i1 %i.v, label %.loopexit, label %.lr.ph.i.i.i
+  br i1 %i.v, label %.loopexit, label %.lr.ph.i.i.i.preheader.new
 
-.lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i
-  %i.w = phi i64 [ %i.an, %.lr.ph.i.i.i ], [ %.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 3 uses
-  %i.x = phi i64 [ %2, %.lr.ph.i.i.i ], [ %.unr9, %.lr.ph.i.i.i.prol.loopexit ] ; 4 uses
+.lr.ph.i.i.i.preheader.new:                       ; preds = %.lr.ph.i.i.i.prol.loopexit
+  %2 = or i64 %.unr9, 2                           ; 2 uses
+  %.not.i.i.i.1 = icmp eq i64 %2, %.val5
+  br label %.lr.ph.i.i.i
+
+.lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.preheader.new
+  %i.w = phi i64 [ %.unr, %.lr.ph.i.i.i.preheader.new ], [ %i.an, %.lr.ph.i.i.i ] ; 3 uses
+  %i.x = phi i64 [ %.unr9, %.lr.ph.i.i.i.preheader.new ], [ %2, %.lr.ph.i.i.i ] ; 3 uses
   %i.y = getelementptr inbounds nuw [16 x i8], ptr %i.k, i64 %i.x ; 2 uses
   %i.z = load i32, ptr %i.y, align 8, !range !13, !alias.scope !80, !noalias !81, !noundef !7
   %i.aa = getelementptr inbounds nuw i8, ptr %i.y, i64 8
@@ -220,7 +225,6 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecTciEE7reserveCs2JiOgHzbbc7_10tokenizer
   store i32 %i.z, ptr %i.ac, align 8, !noalias !82
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   store i64 %i.ab, ptr %i.ad, align 8, !noalias !82
-  %2 = add nuw nsw i64 %i.x, 2                    ; 2 uses
   %i.ae = icmp ult i64 %i.x, 2
   tail call void @llvm.assume(i1 %i.ae)
   %i.af = getelementptr inbounds nuw [16 x i8], ptr %i.k, i64 %i.x ; 2 uses
@@ -234,7 +238,6 @@ _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecTciEE7reserveCs2JiOgHzbbc7_10tokenizer
   %i.am = getelementptr i8, ptr %i.ak, i64 24
   store i64 %i.aj, ptr %i.am, align 8, !noalias !82
   %i.an = add i64 %i.w, 2                         ; 2 uses
-  %.not.i.i.i.1 = icmp eq i64 %2, %.val5
   br i1 %.not.i.i.i.1, label %.loopexit, label %.lr.ph.i.i.i
 
 .loopexit:                                        ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i, %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecTciEE7reserveCs2JiOgHzbbc7_10tokenizers.exit
