@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br label %has_si_pid_and_uid.exit.thread
 
 bb.c:                                             ; preds = %bb.a
-  %.val = load i32, ptr %1, align 8               ; 5 uses
+  %.val = load i32, ptr %1, align 8               ; 6 uses
   %i.e = getelementptr i8, ptr %1, i64 8          ; 2 uses
   %.val25 = load i32, ptr %i.e, align 8           ; 7 uses
   %i.f = add i32 %.val25, -1
@@ -217,15 +217,13 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.h = zext nneg i32 %.val to i64
-  %i.i = getelementptr [2 x i8], ptr @sig_sicodes, i64 %i.h ; 2 uses
+  %i.i = getelementptr [2 x i8], ptr @sig_sicodes, i64 %i.h
   %i.j = load i8, ptr %i.i, align 2
   %i.k = zext i8 %i.j to i32
   %.not.i.i = icmp samesign ugt i32 %.val25, %i.k
   br i1 %.not.i.i, label %bb.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %4 = getelementptr i8, ptr %i.i, i64 1
-  %5 = load i8, ptr %4, align 1
   %i.l = icmp eq i32 %.val, 7
   %i.m = and i32 %.val25, 126
   %i.n = icmp eq i32 %i.m, 4
@@ -240,21 +238,17 @@ bb.g:                                             ; preds = %bb.f
   br i1 %or.cond.i, label %has_si_pid_and_uid.exit.thread, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %6 = icmp eq i32 %.val, 5
-  %7 = icmp eq i32 %.val25, 6
-  %or.cond11.i.i = and i1 %6, %7
-  br i1 %or.cond11.i.i, label %has_si_pid_and_uid.exit.thread, label %siginfo_layout.exit.i
+  %4 = icmp ne i32 %.val, 5
+  %5 = icmp ne i32 %.val25, 6
+  %or.cond11.i.i.not29 = or i1 %4, %5
+  %switch.downshift.i = lshr i32 1610610255, %.val
+  %switch.masked.i = trunc i32 %switch.downshift.i to i1
+  %or.cond = select i1 %or.cond11.i.i.not29, i1 %switch.masked.i, i1 false
+  br i1 %or.cond, label %has_si_pid_and_uid.exit.thread27, label %has_si_pid_and_uid.exit.thread
 
 bb.i:                                             ; preds = %bb.e, %bb.d
-  %8 = icmp samesign ult i32 %.val25, 7
-  br i1 %8, label %has_si_pid_and_uid.exit.thread, label %has_si_pid_and_uid.exit.thread27
-
-siginfo_layout.exit.i:                            ; preds = %bb.h
-  switch i8 %5, label %has_si_pid_and_uid.exit.thread [
-    i8 0, label %has_si_pid_and_uid.exit.thread27
-    i8 9, label %has_si_pid_and_uid.exit.thread27
-    i8 10, label %has_si_pid_and_uid.exit.thread27
-  ]
+  %6 = icmp samesign ugt i32 %.val25, 6
+  br i1 %6, label %has_si_pid_and_uid.exit.thread27, label %has_si_pid_and_uid.exit.thread
 
 has_si_pid_and_uid.exit:                          ; preds = %bb.c
   switch i32 %.val25, label %has_si_pid_and_uid.exit.thread27 [
@@ -262,7 +256,7 @@ has_si_pid_and_uid.exit:                          ; preds = %bb.c
     i32 -5, label %has_si_pid_and_uid.exit.thread
   ]
 
-has_si_pid_and_uid.exit.thread27:                 ; preds = %has_si_pid_and_uid.exit, %siginfo_layout.exit.i, %siginfo_layout.exit.i, %siginfo_layout.exit.i, %bb.i
+has_si_pid_and_uid.exit.thread27:                 ; preds = %has_si_pid_and_uid.exit, %bb.h, %bb.i
   tail call void @__rcu_read_lock() #20
   tail call void @__rcu_read_lock() #20
   %i.q = getelementptr i8, ptr %2, i64 1984
@@ -298,8 +292,8 @@ bb.l:                                             ; preds = %bb.k
   store i32 0, ptr %i.ae, align 8
   br label %has_si_pid_and_uid.exit.thread
 
-has_si_pid_and_uid.exit.thread:                   ; preds = %has_si_pid_and_uid.exit, %has_si_pid_and_uid.exit, %bb.h, %bb.i, %bb.g, %bb.f, %siginfo_layout.exit.i, %bb.k, %bb.l, %bb.a, %bb.b
-  %.1 = phi i1 [ %.not24, %bb.b ], [ false, %has_si_pid_and_uid.exit ], [ true, %bb.a ], [ %i.z, %bb.k ], [ true, %bb.l ], [ false, %siginfo_layout.exit.i ], [ false, %bb.f ], [ false, %bb.g ], [ false, %bb.i ], [ false, %bb.h ], [ false, %has_si_pid_and_uid.exit ]
+has_si_pid_and_uid.exit.thread:                   ; preds = %has_si_pid_and_uid.exit, %has_si_pid_and_uid.exit, %bb.g, %bb.f, %bb.h, %bb.i, %bb.k, %bb.l, %bb.a, %bb.b
+  %.1 = phi i1 [ %.not24, %bb.b ], [ false, %has_si_pid_and_uid.exit ], [ true, %bb.a ], [ %i.z, %bb.k ], [ true, %bb.l ], [ false, %bb.i ], [ false, %bb.g ], [ false, %bb.h ], [ false, %bb.f ], [ false, %has_si_pid_and_uid.exit ]
   %i.af = tail call fastcc i32 @__send_signal_locked(i32 noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, i1 noundef zeroext %.1) #24, !srcloc !91
   ret i32 %i.af
 }
