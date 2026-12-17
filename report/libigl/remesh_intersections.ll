@@ -205,27 +205,26 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 .lr.ph351:                                        ; preds = %bb.f, %bb.k
   %i.cd = phi i128 [ %i.de, %bb.k ], [ %i.cc, %bb.f ] ; 5 uses
   %i.ce = phi i64 [ %i.ci, %bb.k ], [ 1, %bb.f ]  ; 9 uses
-  %i.cf = phi i64 [ %i.ch, %bb.k ], [ 0, %bb.f ]  ; 9 uses
+  %i.cf = phi i64 [ %i.ck, %bb.k ], [ 0, %bb.f ]  ; 9 uses
   %.1191226350 = phi i128 [ %.0187227349, %bb.k ], [ %.0190, %bb.f ] ; 4 uses
   %.0187227349 = phi i128 [ %i.cd, %bb.k ], [ %i.bp, %bb.f ] ; 9 uses
-  %.089228348 = phi i64 [ %.190, %bb.k ], [ 0, %bb.f ] ; 6 uses
-  %i.cg = phi i64 [ %i.cn, %bb.k ], [ %i.bx, %bb.f ] ; 2 uses
-  %i.ch = phi i64 [ %9, %bb.k ], [ 1, %bb.f ]     ; 10 uses
+  %i.cg = phi i64 [ %.190, %bb.k ], [ 0, %bb.f ]  ; 6 uses
+  %i.ch = phi i64 [ %i.cn, %bb.k ], [ %i.bx, %bb.f ] ; 2 uses
   %i.ci = phi i64 [ %i.da, %bb.k ], [ %i.by, %bb.f ] ; 10 uses
   %i.cj = phi i64 [ %i.ce, %bb.k ], [ 0, %bb.f ]  ; 4 uses
-  %i.ck = phi i64 [ %i.cf, %bb.k ], [ 1, %bb.f ]  ; 4 uses
-  %i.cl = and i64 %.089228348, 1
+  %i.ck = phi i64 [ %i.cf, %bb.k ], [ 1, %bb.f ]  ; 14 uses
+  %i.cl = and i64 %i.cg, 1
   %.not101 = icmp eq i64 %i.cl, 0
   %i.cm = lshr i128 %i.cd, 64
   %i.cn = trunc nuw i128 %i.cm to i64             ; 6 uses
   br i1 %.not101, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph351
-  %i.co = icmp ugt i64 %i.ch, %i.cn
+  %i.co = icmp ugt i64 %i.ck, %i.cn
   br i1 %i.co, label %._crit_edge, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.cp = sub i64 %i.cg, %i.cn
+  %i.cp = sub i64 %i.ch, %i.cn
   %i.cq = add i64 %i.ci, %i.ce
   %i.cr = icmp ult i64 %i.cp, %i.cq
   br i1 %i.cr, label %._crit_edge, label %bb.k
@@ -235,22 +234,20 @@ bb.i:                                             ; preds = %.lr.ph351
   br i1 %i.cs, label %._crit_edge, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ct = sub i64 %i.cg, %i.cn
-  %i.cu = add i64 %i.ch, %i.cf
+  %i.ct = sub i64 %i.ch, %i.cn
+  %i.cu = add nuw nsw i64 %i.ck, %i.cf
   %i.cv = icmp ult i64 %i.ct, %i.cu
   br i1 %i.cv, label %._crit_edge, label %bb.k
 
 bb.k:                                             ; preds = %bb.h, %bb.j
   store i64 %i.cf, ptr %i.a, align 16, !tbaa !869
-  store i64 %i.ch, ptr %i.bq, align 8, !tbaa !869
+  store i64 %i.ck, ptr %i.bq, align 8, !tbaa !869
   store i64 %i.ce, ptr %i.b, align 16, !tbaa !869
   store i64 %i.ci, ptr %i.bs, align 8, !tbaa !869
-  %.190 = add i64 %.089228348, 1                  ; 2 uses
+  %.190 = add i64 %i.cg, 1                        ; 2 uses
   %i.cw = lshr i128 %.0187227349, 64
   %i.cx = trunc nuw i128 %i.cw to i64
   %i.cy = udiv i64 %i.cx, %i.cn                   ; 3 uses
-  %8 = mul i64 %i.ch, %i.cy
-  %9 = add i64 %8, %i.cf                          ; 2 uses
   %i.cz = mul i64 %i.ci, %i.cy
   %i.da = add i64 %i.cz, %i.ce                    ; 2 uses
   %i.db = zext i64 %i.cy to i128
@@ -259,18 +256,23 @@ bb.k:                                             ; preds = %bb.h, %bb.j
   %i.de = sub nuw i128 %.0187227349, %i.dc        ; 2 uses
   %.not100 = icmp ugt i128 %i.cd, %i.de
   %or.cond412 = select i1 %i.dd, i1 %.not100, i1 false
-  br i1 %or.cond412, label %.lr.ph351, label %._crit_edge
+  br i1 %or.cond412, label %.lr.ph351, label %._crit_edge.loopexit.split.loop.exit449
 
-._crit_edge:                                      ; preds = %bb.g, %bb.k, %bb.h, %bb.j, %bb.i, %bb.f
-  %i.df = phi i64 [ 0, %bb.f ], [ %i.cf, %bb.g ], [ %i.ch, %bb.k ], [ %i.cf, %bb.i ], [ %i.cf, %bb.h ], [ %i.cf, %bb.j ]
-  %i.dg = phi i64 [ 1, %bb.f ], [ %i.ck, %bb.g ], [ %i.cf, %bb.k ], [ %i.ck, %bb.i ], [ %i.ck, %bb.h ], [ %i.ck, %bb.j ]
-  %i.dh = phi i64 [ 1, %bb.f ], [ %i.ce, %bb.g ], [ %i.ci, %bb.k ], [ %i.ce, %bb.i ], [ %i.ce, %bb.h ], [ %i.ce, %bb.j ]
-  %i.di = phi i64 [ 0, %bb.f ], [ %i.cj, %bb.g ], [ %i.ce, %bb.k ], [ %i.cj, %bb.i ], [ %i.cj, %bb.h ], [ %i.cj, %bb.j ]
-  %.lcssa225 = phi i64 [ %i.by, %bb.f ], [ %i.ci, %bb.g ], [ %i.da, %bb.k ], [ %i.ci, %bb.i ], [ %i.ci, %bb.h ], [ %i.ci, %bb.j ]
-  %.lcssa222 = phi i64 [ 1, %bb.f ], [ %i.ch, %bb.g ], [ %9, %bb.k ], [ %i.ch, %bb.i ], [ %i.ch, %bb.h ], [ %i.ch, %bb.j ]
-  %.1191.lcssa = phi i128 [ %.0190, %bb.f ], [ %.1191226350, %bb.g ], [ %.0187227349, %bb.k ], [ %.1191226350, %bb.i ], [ %.1191226350, %bb.h ], [ %.1191226350, %bb.j ]
-  %.0187.lcssa = phi i128 [ %i.bp, %bb.f ], [ %.0187227349, %bb.g ], [ %i.cd, %bb.k ], [ %.0187227349, %bb.i ], [ %.0187227349, %bb.h ], [ %.0187227349, %bb.j ]
-  %.089.lcssa = phi i64 [ 0, %bb.f ], [ %.089228348, %bb.g ], [ %.190, %bb.k ], [ %.089228348, %bb.i ], [ %.089228348, %bb.h ], [ %.089228348, %bb.j ]
+._crit_edge.loopexit.split.loop.exit449:          ; preds = %bb.k
+  %8 = mul nuw i64 %i.ck, %i.cy
+  %9 = add i64 %8, %i.cf
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit.split.loop.exit449, %bb.i, %bb.j, %bb.h, %bb.g, %bb.f
+  %i.df = phi i64 [ 0, %bb.f ], [ %i.ck, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.cf, %bb.j ], [ %i.cf, %bb.h ], [ %i.cf, %bb.i ], [ %i.cf, %bb.g ]
+  %i.dg = phi i64 [ 1, %bb.f ], [ %i.cf, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.ck, %bb.j ], [ %i.ck, %bb.h ], [ %i.ck, %bb.i ], [ %i.ck, %bb.g ]
+  %i.dh = phi i64 [ 1, %bb.f ], [ %i.ci, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.ce, %bb.j ], [ %i.ce, %bb.h ], [ %i.ce, %bb.i ], [ %i.ce, %bb.g ]
+  %i.di = phi i64 [ 0, %bb.f ], [ %i.ce, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.cj, %bb.j ], [ %i.cj, %bb.h ], [ %i.cj, %bb.i ], [ %i.cj, %bb.g ]
+  %.lcssa225 = phi i64 [ %i.by, %bb.f ], [ %i.da, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.ci, %bb.j ], [ %i.ci, %bb.h ], [ %i.ci, %bb.i ], [ %i.ci, %bb.g ]
+  %.lcssa222 = phi i64 [ 1, %bb.f ], [ %9, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.ck, %bb.j ], [ %i.ck, %bb.h ], [ %i.ck, %bb.i ], [ %i.ck, %bb.g ]
+  %.1191.lcssa = phi i128 [ %.0190, %bb.f ], [ %.0187227349, %._crit_edge.loopexit.split.loop.exit449 ], [ %.1191226350, %bb.j ], [ %.1191226350, %bb.h ], [ %.1191226350, %bb.i ], [ %.1191226350, %bb.g ]
+  %.0187.lcssa = phi i128 [ %i.bp, %bb.f ], [ %i.cd, %._crit_edge.loopexit.split.loop.exit449 ], [ %.0187227349, %bb.j ], [ %.0187227349, %bb.h ], [ %.0187227349, %bb.i ], [ %.0187227349, %bb.g ]
+  %.089.lcssa = phi i64 [ 0, %bb.f ], [ %.190, %._crit_edge.loopexit.split.loop.exit449 ], [ %i.cg, %bb.j ], [ %i.cg, %bb.h ], [ %i.cg, %bb.i ], [ %i.cg, %bb.g ]
   store i64 %.lcssa222, ptr %i.br, align 16, !tbaa !869
   store i64 %.lcssa225, ptr %i.bt, align 16, !tbaa !869
   br label %bb.l
