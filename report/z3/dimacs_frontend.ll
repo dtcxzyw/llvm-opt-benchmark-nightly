@@ -204,12 +204,14 @@ _ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10depe
 .preheader:                                       ; preds = %_ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10dependencyELb0EjE4backEv.exit
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !245 ; 3 uses
   %i.ab = load i32, ptr %i.aa, align 4            ; 2 uses
-  %i.ac = add i32 %i.ab, 1073741823
-  %i.ad = and i32 %i.ac, 1073741823               ; 2 uses
-  %3 = and i32 %i.ab, -1073741824
-  %4 = or disjoint i32 %i.ad, %3
-  store i32 %4, ptr %i.aa, align 4
-  %i.ae = icmp eq i32 %i.ad, 0
+  %3 = and i32 %i.ab, 1610612735
+  %i.ac = add nuw nsw i32 %3, 536870911
+  %i.ad = and i32 %i.ab, -1610612736
+  %4 = xor i32 %i.ad, %i.ac
+  %5 = xor i32 %4, 536870912                      ; 2 uses
+  store i32 %5, ptr %i.aa, align 4
+  %6 = and i32 %5, 1073741823
+  %i.ae = icmp eq i32 %6, 0
   br i1 %i.ae, label %bb.g, label %bb.q
 
 bb.d:                                             ; preds = %_ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10dependencyELb0EjE4backEv.exit
@@ -353,12 +355,14 @@ bb.q:                                             ; preds = %_ZN6vectorIPN18depe
   %i.bz = getelementptr inbounds nuw i8, ptr %i.w, i64 16
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !245 ; 3 uses
   %i.cb = load i32, ptr %i.ca, align 4            ; 2 uses
-  %i.cc = add i32 %i.cb, 1073741823
-  %i.cd = and i32 %i.cc, 1073741823               ; 2 uses
-  %5 = and i32 %i.cb, -1073741824
-  %6 = or disjoint i32 %i.cd, %5
-  store i32 %6, ptr %i.ca, align 4
-  %i.ce = icmp eq i32 %i.cd, 0
+  %7 = and i32 %i.cb, 1610612735
+  %i.cc = add nuw nsw i32 %7, 536870911
+  %i.cd = and i32 %i.cb, -1610612736
+  %8 = xor i32 %i.cd, %i.cc
+  %9 = xor i32 %8, 536870912                      ; 2 uses
+  store i32 %9, ptr %i.ca, align 4
+  %10 = and i32 %9, 1073741823
+  %i.ce = icmp eq i32 %10, 0
   br i1 %i.ce, label %bb.r, label %_ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7dec_refERKP4expr.exit
 
 bb.r:                                             ; preds = %bb.q

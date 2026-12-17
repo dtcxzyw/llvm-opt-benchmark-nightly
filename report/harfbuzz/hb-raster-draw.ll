@@ -205,10 +205,10 @@ bb.a:
   %.sroa.2.8.insert.ext.i.i.i.i = zext i32 %.val to i64
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !68
-  br label %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit
+  br label %3
 
 .critedge.preheader:                              ; preds = %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit
-  %i.i = and i64 %.sroa.7.3, 4294967295
+  %i.i = and i64 %.sroa.7.042.a, 4294967295
   %.not53 = icmp eq i64 %i.i, 0
   br i1 %.not53, label %.loopexit, label %.lr.ph56
 
@@ -216,31 +216,40 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   br label %bb.b
 
-_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit:     ; preds = %.lr.ph, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit
+3:                                                ; preds = %.lr.ph, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit
   %.0844 = phi i32 [ 0, %.lr.ph ], [ %i.p, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit ]
-  %.sroa.023.043.a = phi ptr [ %.val9, %.lr.ph ], [ %.sroa.023.3, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit ] ; 2 uses
-  %.sroa.7.042.a = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph ], [ %.sroa.7.3, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit ] ; 3 uses
-  %3 = and i64 %.sroa.7.042.a, 4294967295
-  %.not.i.i.i = icmp eq i64 %3, 0                 ; 3 uses
-  %4 = add i64 %.sroa.7.042.a, 4294967295
-  %.sroa.7.12.insert.insert = or i64 %4, 4294967296
-  %spec.select.i.i = select i1 %.not.i.i.i, ptr @_hb_NullPool, ptr %.sroa.023.043.a, !prof !11
-  %.sroa.7.3 = select i1 %.not.i.i.i, i64 %.sroa.7.042.a, i64 %.sroa.7.12.insert.insert, !prof !11 ; 3 uses
-  %.sroa.023.3.idx = select i1 %.not.i.i.i, i64 0, i64 4, !prof !11
-  %.sroa.023.3 = getelementptr inbounds nuw i8, ptr %.sroa.023.043.a, i64 %.sroa.023.3.idx ; 2 uses
+  %.sroa.023.043 = phi ptr [ %.val9, %.lr.ph ], [ %.sroa.023.3, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit ] ; 3 uses
+  %.sroa.7.042 = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph ], [ %.sroa.7.042.a, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit ] ; 4 uses
+  %4 = and i64 %.sroa.7.042, 4294967295
+  %.not.i.i.i = icmp eq i64 %4, 0
+  br i1 %.not.i.i.i, label %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit, label %5, !prof !11
+
+5:                                                ; preds = %3
+  %6 = and i64 %.sroa.7.042, 9223372034707292159
+  %7 = add nuw i64 %6, 6442450943
+  %8 = and i64 %.sroa.7.042, -9223372034707292160
+  %9 = xor i64 %8, %7
+  %.sroa.7.12.insert.insert = xor i64 %9, 2147483648
+  %10 = getelementptr inbounds nuw i8, ptr %.sroa.023.043, i64 4
+  br label %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit
+
+_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit:     ; preds = %3, %5
+  %.sroa.023.043.a = phi ptr [ @_hb_NullPool, %3 ], [ %.sroa.023.043, %5 ]
+  %.sroa.7.042.a = phi i64 [ %.sroa.7.042, %3 ], [ %.sroa.7.12.insert.insert, %5 ] ; 3 uses
+  %.sroa.023.3 = phi ptr [ %.sroa.023.043, %3 ], [ %10, %5 ] ; 2 uses
   %i.k = load i32, ptr %i.c, align 4, !tbaa !57   ; 2 uses
   %i.l = add i32 %i.k, 1
   store i32 %i.l, ptr %i.c, align 4, !tbaa !57
   %i.m = zext i32 %i.k to i64
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.m
-  %i.o = load i32, ptr %spec.select.i.i, align 4, !tbaa !51
+  %i.o = load i32, ptr %.sroa.023.043.a, align 4, !tbaa !51
   store i32 %i.o, ptr %i.n, align 4, !tbaa !51
   %i.p = add nuw i32 %.0844, 1                    ; 2 uses
   %exitcond.not = icmp eq i32 %i.p, %.val
-  br i1 %exitcond.not, label %.critedge.preheader, label %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit, !llvm.loop !124
+  br i1 %exitcond.not, label %.critedge.preheader, label %3, !llvm.loop !124
 
 .critedge.loopexit:                               ; preds = %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18, %bb.c
-  %.pre-phi = phi i64 [ %i.x, %bb.c ], [ %.sroa.7.8.insert.ext33, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
+  %.pre-phi = phi i64 [ %i.x, %bb.c ], [ %13, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
   %.sroa.7.2.lcssa = phi i64 [ %.sroa.7.154, %bb.c ], [ %.sroa.7.12.insert.insert40, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
   %.sroa.023.2.lcssa = phi ptr [ %.sroa.023.155, %bb.c ], [ %i.aa, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
   %.not = icmp eq i64 %.pre-phi, 0
@@ -248,7 +257,7 @@ _ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit:     ; preds = %.lr.ph, %_ZN9hb_ite
 
 bb.b:                                             ; preds = %.lr.ph56, %.critedge.loopexit
   %.sroa.023.155 = phi ptr [ %.sroa.023.3, %.lr.ph56 ], [ %.sroa.023.2.lcssa, %.critedge.loopexit ] ; 2 uses
-  %.sroa.7.154 = phi i64 [ %.sroa.7.3, %.lr.ph56 ], [ %.sroa.7.2.lcssa, %.critedge.loopexit ] ; 3 uses
+  %.sroa.7.154 = phi i64 [ %.sroa.7.042.a, %.lr.ph56 ], [ %.sroa.7.2.lcssa, %.critedge.loopexit ] ; 3 uses
   %i.q = load i32, ptr %i.c, align 4, !tbaa !57
   %i.r = add i32 %i.q, 1
   %i.s = tail call noundef zeroext i1 @_ZN11hb_vector_tIjLb0EE5allocEjb(ptr noundef nonnull align 8 dereferenceable(16) %0, i32 noundef %i.r, i1 noundef zeroext false)
@@ -271,10 +280,12 @@ _ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph: ; preds = %bb.c
 _ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18:   ; preds = %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18
   %.050 = phi i32 [ 0, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph ], [ %i.ag, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
   %.sroa.023.249 = phi ptr [ %.sroa.023.155, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph ], [ %i.aa, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ] ; 2 uses
-  %.sroa.7.248 = phi i64 [ %.sroa.7.154, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph ], [ %.sroa.7.12.insert.insert40, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ]
-  %i.z = add i64 %.sroa.7.248, 4294967295
-  %.sroa.7.8.insert.ext33 = and i64 %i.z, 4294967295 ; 3 uses
-  %.sroa.7.12.insert.insert40 = or disjoint i64 %.sroa.7.8.insert.ext33, 4294967296 ; 2 uses
+  %.sroa.7.248 = phi i64 [ %.sroa.7.154, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18.lr.ph ], [ %.sroa.7.12.insert.insert40, %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18 ] ; 2 uses
+  %11 = and i64 %.sroa.7.248, 9223372034707292159
+  %i.z = add nuw i64 %11, 6442450943
+  %.sroa.7.8.insert.ext33 = and i64 %.sroa.7.248, -9223372034707292160
+  %12 = xor i64 %.sroa.7.8.insert.ext33, %i.z
+  %.sroa.7.12.insert.insert40 = xor i64 %12, 2147483648 ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.023.249, i64 4 ; 2 uses
   %i.ab = load i32, ptr %i.c, align 4, !tbaa !57  ; 2 uses
   %i.ac = add i32 %i.ab, 1
@@ -285,7 +296,8 @@ _ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18:   ; preds = %_ZN9hb_iter_tI10hb_
   store i32 %i.af, ptr %i.ae, align 4, !tbaa !51
   %i.ag = add nuw i32 %.050, 1                    ; 2 uses
   %i.ah = icmp uge i32 %i.ag, %i.v
-  %.not41 = icmp eq i64 %.sroa.7.8.insert.ext33, 0
+  %13 = and i64 %.sroa.7.12.insert.insert40, 4294967295 ; 2 uses
+  %.not41 = icmp eq i64 %13, 0
   %or.cond = select i1 %i.ah, i1 true, i1 %.not41
   br i1 %or.cond, label %.critedge.loopexit, label %_ZN9hb_iter_tI10hb_array_tIKjERS1_EppEi.exit18, !llvm.loop !126
 

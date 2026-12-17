@@ -205,7 +205,7 @@ $_ZNK2OT7RuleSetINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map
 
 $_ZN2OT8OffsetToINS_4RuleINS_6Layout10SmallTypesEEENS_7NumTypeILb1EtLj2EEEvLb1EE16serialize_subsetINS_7RuleSetIS3_EEJRPK8hb_map_tSE_EEEbP19hb_subset_context_tRKS7_PKT_DpOT0_ = comdat any
 
-$_ZN19hb_subset_context_t9_dispatchIN2OT4RuleINS1_6Layout10SmallTypesEEEJRPK8hb_map_tS9_EEEDTcldtfp_6subsetfpTspclsr3stdE7forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOSA_ = comdat any
+$_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_ = comdat any
 
 $_ZNK2OT4RuleINS_6Layout10SmallTypesEE9serializeEP22hb_serialize_context_tPK8hb_map_tS8_ = comdat any
 
@@ -608,12 +608,16 @@ _ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i.preheader: ; preds = %bb.a
 
 _ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i:      ; preds = %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i.preheader, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i
   %.sroa.0.08.i = phi ptr [ %i.f, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i ], [ %i.b, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i.preheader ] ; 2 uses
-  %.sroa.6.07.i = phi i64 [ %.sroa.6.8.insert.ext.i, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i ], [ %.sroa.2.8.insert.ext.i.i.i, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i.preheader ]
+  %.sroa.6.07.i = phi i64 [ %.sroa.6.12.insert.insert.i, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i ], [ %.sroa.2.8.insert.ext.i.i.i, %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i.preheader ] ; 2 uses
   store i32 -1, ptr %.sroa.0.08.i, align 4, !tbaa !218
-  %i.e = add nuw nsw i64 %.sroa.6.07.i, 4294967295
-  %.sroa.6.8.insert.ext.i = and i64 %i.e, 4294967295 ; 2 uses
+  %3 = and i64 %.sroa.6.07.i, 9223372034707292159
+  %i.e = add nuw i64 %3, 6442450943
+  %.sroa.6.8.insert.ext.i = and i64 %.sroa.6.07.i, -9223372034707292160
+  %4 = xor i64 %.sroa.6.8.insert.ext.i, %i.e
+  %.sroa.6.12.insert.insert.i = xor i64 %4, 2147483648 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %.sroa.0.08.i, i64 4
-  %.not.i = icmp eq i64 %.sroa.6.8.insert.ext.i, 0
+  %5 = and i64 %.sroa.6.12.insert.insert.i, 4294967295
+  %.not.i = icmp eq i64 %5, 0
   br i1 %.not.i, label %_Z7hb_fillI10hb_array_tIjEjTnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEvOS3_RKT0_.exit, label %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i, !llvm.loop !1537
 
 _Z7hb_fillI10hb_array_tIjEjTnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEvOS3_RKT0_.exit: ; preds = %_ZN9hb_iter_tI10hb_array_tIjERjEppEi.exit.i, %bb.a
@@ -1016,7 +1020,7 @@ _ZNK9hb_face_t14get_num_glyphsEv.exit:            ; preds = %_ZNK2OT6Layout6Comm
   %.sroa.38.0 = phi i32 [ %.sroa.38.2, %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit ], [ %.sroa.11.2, %.lr.ph.i.i.i.preheader ] ; 7 uses
   %.sroa.33.0 = phi i32 [ %.sroa.33.3, %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit ], [ 0, %.lr.ph.i.i.i.preheader ] ; 7 uses
   %.sroa.24.0 = phi i32 [ %.sroa.24.3, %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit ], [ %.sroa.7.0, %.lr.ph.i.i.i.preheader ] ; 11 uses
-  %.sroa.055.0 = phi i64 [ %.sroa.055.0.insert.insert, %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit ], [ %.sroa.2.0.insert.shift.i.i.i.i.i.i, %.lr.ph.i.i.i.preheader ] ; 5 uses
+  %.sroa.055.0 = phi i64 [ %.sroa.055.0.insert.insert, %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit ], [ %.sroa.2.0.insert.shift.i.i.i.i.i.i, %.lr.ph.i.i.i.preheader ] ; 4 uses
   switch i16 %i.b, label %"_ZorI13hb_map_iter_tIS0_I13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEERK3$_7L24hb_function_sortedness_t1ELPv0EER8hb_map_tLSD_1ELSE_0EE24hb_filter_iter_factory_tIZNKS7_6subsetEP19hb_subset_context_tEUljE_RK4$_19ETnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NSS_6item_tEEE5valueEvE4typeELSE_0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardISS_Efp_EEEOSS_OSX_.exit" [
     i16 1, label %bb.h
     i16 2, label %bb.i
@@ -1121,10 +1125,10 @@ bb.n:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %.not.i.i.i9, label %bb.o, label %"_ZorI13hb_map_iter_tIS0_I13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEERK3$_7L24hb_function_sortedness_t1ELPv0EER8hb_map_tLSD_1ELSE_0EE24hb_filter_iter_factory_tIZNKS7_6subsetEP19hb_subset_context_tEUljE_RK4$_19ETnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NSS_6item_tEEE5valueEvE4typeELSE_0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardISS_Efp_EEEOSS_OSX_.exit"
 
 bb.o:                                             ; preds = %"_ZN9hb_iter_tI13hb_map_iter_tIS0_I13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEERK3$_7L24hb_function_sortedness_t1ELPv0EER8hb_map_tLSD_1ELSE_0EERKjEdeEv.exit.i.i.i"
-  %2 = add i64 %.sroa.055.0, 1                    ; 2 uses
-  %.sroa.055.0.insert.ext = and i64 %2, 4294967295
-  %.sroa.055.0.insert.mask = and i64 %.sroa.055.0, -4294967296
-  %.sroa.055.0.insert.insert = or disjoint i64 %.sroa.055.0.insert.ext, %.sroa.055.0.insert.mask ; 2 uses
+  %2 = and i64 %.sroa.055.0, 9223372034707292159
+  %3 = add nuw nsw i64 %2, 1
+  %.sroa.055.0.insert.mask = and i64 %.sroa.055.0, -9223372034707292160
+  %.sroa.055.0.insert.insert = xor i64 %3, %.sroa.055.0.insert.mask ; 4 uses
   switch i16 %i.b, label %_ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__next__Ev.exit [
     i16 1, label %bb.p
     i16 2, label %bb.q
@@ -1193,8 +1197,8 @@ _ZN13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEE8__n
   %.sroa.38.2 = phi i32 [ %.sroa.38.0, %bb.o ], [ %.sroa.38.0, %bb.p ], [ %i.cr, %bb.t ], [ 0, %bb.s ], [ %i.cz, %bb.u ], [ 0, %.sink.split.i.i.i.i ] ; 2 uses
   %.sroa.33.3 = phi i32 [ %.sroa.33.0, %bb.o ], [ %.sroa.33.0, %bb.p ], [ %i.cw, %bb.t ], [ %.sroa.33.0, %bb.s ], [ %i.cy, %bb.u ], [ %i.cw, %.sink.split.i.i.i.i ] ; 2 uses
   %.sroa.24.3 = phi i32 [ %.sroa.24.0, %bb.o ], [ %i.by, %bb.p ], [ %i.ci, %bb.t ], [ %i.ci, %bb.s ], [ %.sroa.24.0, %bb.u ], [ %i.cl, %.sink.split.i.i.i.i ] ; 2 uses
-  %.sroa.055.0.extract.trunc57 = trunc i64 %2 to i32
-  %.sroa.055.4.extract.shift63 = lshr i64 %.sroa.055.0, 32
+  %.sroa.055.0.extract.trunc57 = trunc i64 %.sroa.055.0.insert.insert to i32
+  %.sroa.055.4.extract.shift63 = lshr i64 %.sroa.055.0.insert.insert, 32
   %.sroa.055.4.extract.trunc64 = trunc nuw i64 %.sroa.055.4.extract.shift63 to i32
   %.not.i.i.i.i.i.i.i.i.i = icmp eq i32 %.sroa.055.0.extract.trunc57, %.sroa.055.4.extract.trunc64
   br i1 %.not.i.i.i.i.i.i.i.i.i, label %"_ZorI13hb_map_iter_tIS0_I13hb_zip_iter_tI15hb_range_iter_tIjjEN2OT6Layout6Common8Coverage6iter_tEERK3$_7L24hb_function_sortedness_t1ELPv0EER8hb_map_tLSD_1ELSE_0EE24hb_filter_iter_factory_tIZNKS7_6subsetEP19hb_subset_context_tEUljE_RK4$_19ETnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NSS_6item_tEEE5valueEvE4typeELSE_0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardISS_Efp_EEEOSS_OSX_.exit", label %.lr.ph.i.i.i, !llvm.loop !1619
@@ -1597,7 +1601,7 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.j = load i16, ptr %i.i, align 1, !tbaa !211
   %i.k = tail call noundef i16 @llvm.bswap.i16(i16 %i.j) ; 2 uses
-  %i.l = zext i16 %i.k to i32                     ; 2 uses
+  %i.l = zext i16 %i.k to i32                     ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.n = load i16, ptr %i.m, align 1, !tbaa !211  ; 2 uses
   %i.o = tail call noundef i16 @llvm.bswap.i16(i16 %i.n)
@@ -1637,15 +1641,15 @@ bb.b:                                             ; preds = %._crit_edge, %bb.a
 bb.c:                                             ; preds = %.lr.ph, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit
   %i.ab = phi ptr [ null, %.lr.ph ], [ %i.cm, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 9 uses
   %i.ac = phi i32 [ 0, %.lr.ph ], [ %i.cn, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 9 uses
-  %.sroa.0105.0157 = phi i64 [ %.sroa.0.0.insert.insert.i, %.lr.ph ], [ %i.co, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 2 uses
+  %.sroa.0105.0.extract.trunc158 = phi i32 [ %i.l, %.lr.ph ], [ %indvars, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 5 uses
+  %.sroa.0105.0157 = phi i64 [ %.sroa.0.0.insert.insert.i, %.lr.ph ], [ %.sroa.0105.0.insert.insert, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 2 uses
   %.sink.i.ph153156 = phi i32 [ 0, %.lr.ph ], [ %.sink.i.ph152, %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit ] ; 12 uses
-  %indvars241 = trunc i64 %.sroa.0105.0157 to i32 ; 5 uses
   %i.ad = load ptr, ptr %i.r, align 8, !tbaa !287 ; 4 uses
   %.not.i.i = icmp eq ptr %i.ad, null
   br i1 %.not.i.i, label %_ZNK12hb_hashmap_tIjjLb1EEixEj.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.ae = mul i32 %indvars241, 506952113
+  %i.ae = mul i32 %.sroa.0105.0.extract.trunc158, 506952113
   %i.af = and i32 %i.ae, 1073741823
   %i.ag = load i32, ptr %i.s, align 8, !tbaa !434
   %i.ah = urem i32 %i.af, %i.ag                   ; 2 uses
@@ -1660,12 +1664,12 @@ bb.d:                                             ; preds = %bb.c
 .lr.ph.i.i.i.i:                                   ; preds = %bb.d
   %i.an = load i32, ptr %i.t, align 4
   %i.ao = load i32, ptr %i.aj, align 4, !tbaa !218
-  %i.ap = icmp eq i32 %i.ao, %indvars241
+  %i.ap = icmp eq i32 %i.ao, %.sroa.0105.0.extract.trunc158
   br i1 %i.ap, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
 bb.e:                                             ; preds = %.lr.ph.i.i.i
   %i.aq = load i32, ptr %i.ba, align 4, !tbaa !218
-  %i.ar = icmp eq i32 %i.aq, %indvars241
+  %i.ar = icmp eq i32 %i.aq, %.sroa.0105.0.extract.trunc158
   br i1 %i.ar, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !6
 
 ._crit_edge.i.i.i:                                ; preds = %bb.e, %.lr.ph.i.i.i.i
@@ -1701,12 +1705,12 @@ bb.f:                                             ; preds = %_ZNK12hb_hashmap_tI
   br i1 %.not36, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.bg = call noundef i32 @_ZNK2OT6Layout6Common8Coverage12get_coverageEj(ptr noundef nonnull align 1 dereferenceable(10) %5, i32 noundef %indvars241)
+  %i.bg = call noundef i32 @_ZNK2OT6Layout6Common8Coverage12get_coverageEj(ptr noundef nonnull align 1 dereferenceable(10) %5, i32 noundef %.sroa.0105.0.extract.trunc158)
   %.not135 = icmp eq i32 %i.bg, -1
   br i1 %.not135, label %_ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.bh = sub i32 %indvars241, %i.l               ; 2 uses
+  %i.bh = sub i32 %.sroa.0105.0.extract.trunc158, %i.l ; 2 uses
   %i.bi = load i16, ptr %i.m, align 1, !tbaa !211
   %i.bj = call noundef i16 @llvm.bswap.i16(i16 %i.bi)
   %i.bk = zext i16 %i.bj to i32
@@ -1826,8 +1830,11 @@ _ZN14hb_sparseset_tI23hb_bit_set_invertible_tE3addEj.exit: ; preds = %_ZNK2OT7Ar
   %i.cm = phi ptr [ %i.ab, %bb.g ], [ %i.ab, %_ZNK12hb_hashmap_tIjjLb1EEixEj.exit ], [ %i.ci, %bb.s ], [ %i.ci, %bb.r ], [ %i.ab, %_ZNK2OT7ArrayOfINS_7NumTypeILb1EtLj2EEES2_EixEi.exit ] ; 3 uses
   %i.cn = phi i32 [ %i.ac, %bb.g ], [ %i.ac, %_ZNK12hb_hashmap_tIjjLb1EEixEj.exit ], [ %i.cj, %bb.s ], [ %i.cj, %bb.r ], [ %i.ac, %_ZNK2OT7ArrayOfINS_7NumTypeILb1EtLj2EEES2_EixEi.exit ] ; 3 uses
   %.sink.i.ph152 = phi i32 [ %.sink.i.ph153156, %bb.g ], [ %.sink.i.ph153156, %_ZNK12hb_hashmap_tIjjLb1EEixEj.exit ], [ %.sink.i.ph148, %bb.s ], [ %.sink.i.ph148, %bb.r ], [ %.sink.i.ph153156, %_ZNK2OT7ArrayOfINS_7NumTypeILb1EtLj2EEES2_EixEi.exit ] ; 2 uses
-  %i.co = add nuw nsw i64 %.sroa.0105.0157, 1     ; 2 uses
-  %indvars = trunc i64 %i.co to i32
+  %8 = and i64 %.sroa.0105.0157, 9223372034707292159
+  %i.co = add nuw nsw i64 %8, 1
+  %9 = and i64 %.sroa.0105.0157, -9223372034707292160
+  %.sroa.0105.0.insert.insert = xor i64 %i.co, %9 ; 2 uses
+  %indvars = trunc i64 %.sroa.0105.0.insert.insert to i32 ; 2 uses
   %.not134 = icmp eq i32 %i.q, %indvars
   br i1 %.not134, label %._crit_edge, label %bb.c
 
@@ -2230,7 +2237,7 @@ bb.a:
 
 .lr.ph.split.us.i:                                ; preds = %.lr.ph.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i
   %.sroa.0.013.us.i = phi ptr [ %.sroa.0.0.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %.sroa.0.010.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.8.insert.ext.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %.sroa.2.8.insert.ext.i.i.i.i.i, %.lr.ph.i ]
+  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.12.insert.insert.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %.sroa.2.8.insert.ext.i.i.i.i.i, %.lr.ph.i ] ; 2 uses
   %i.k = load i16, ptr %.sroa.0.013.us.i, align 1, !tbaa !211
   %i.l = tail call noundef i16 @llvm.bswap.i16(i16 %i.k)
   %i.m = zext i16 %i.l to i32                     ; 3 uses
@@ -2314,15 +2321,21 @@ bb.g:                                             ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.us.not.i.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i"
-  %i.at = add nuw nsw i64 %.sroa.6.012.us.i, 4294967295
-  %.sroa.6.8.insert.ext.us.i = and i64 %i.at, 4294967295 ; 2 uses
+  %2 = and i64 %.sroa.6.012.us.i, 9223372034707292159
+  %i.at = add nuw nsw i64 %2, 2147483647          ; 2 uses
+  %3 = xor i64 %i.at, %.sroa.6.012.us.i
+  %.sroa.6.8.insert.ext.us.i = and i64 %3, -9223372034707292160
+  %4 = or i64 %i.at, 2147483648
+  %5 = add nuw i64 %4, 4294967296
+  %.sroa.6.12.insert.insert.us.i = xor i64 %5, %.sroa.6.8.insert.ext.us.i ; 2 uses
   %.sroa.0.0.us.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.i, i64 2
-  %.not.us.i = icmp eq i64 %.sroa.6.8.insert.ext.us.i, 0
+  %6 = and i64 %.sroa.6.12.insert.insert.us.i, 4294967295
+  %.not.us.i = icmp eq i64 %6, 0
   br i1 %.not.us.i, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %.lr.ph.split.us.i, !llvm.loop !3543
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i
   %.sroa.0.013.i = phi ptr [ %.sroa.0.0.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %.sroa.0.010.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.6.012.i = phi i64 [ %.sroa.6.8.insert.ext.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %.sroa.2.8.insert.ext.i.i.i.i.i, %.lr.ph.i ]
+  %.sroa.6.012.i = phi i64 [ %.sroa.6.12.insert.insert.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %.sroa.2.8.insert.ext.i.i.i.i.i, %.lr.ph.i ] ; 2 uses
   %i.au = load i16, ptr %.sroa.0.013.i, align 1, !tbaa !211
   %i.av = tail call noundef i16 @llvm.bswap.i16(i16 %i.au)
   %i.aw = zext i16 %i.av to i32                   ; 3 uses
@@ -2367,10 +2380,16 @@ bb.i:                                             ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.not.i.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i"
-  %i.bs = add nuw nsw i64 %.sroa.6.012.i, 4294967295
-  %.sroa.6.8.insert.ext.i = and i64 %i.bs, 4294967295 ; 2 uses
+  %7 = and i64 %.sroa.6.012.i, 9223372034707292159
+  %i.bs = add nuw nsw i64 %7, 2147483647          ; 2 uses
+  %8 = xor i64 %i.bs, %.sroa.6.012.i
+  %.sroa.6.8.insert.ext.i = and i64 %8, -9223372034707292160
+  %9 = or i64 %i.bs, 2147483648
+  %10 = add nuw i64 %9, 4294967296
+  %.sroa.6.12.insert.insert.i = xor i64 %10, %.sroa.6.8.insert.ext.i ; 2 uses
   %.sroa.0.0.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.i, i64 2
-  %.not.i = icmp eq i64 %.sroa.6.8.insert.ext.i, 0
+  %11 = and i64 %.sroa.6.12.insert.insert.i, 4294967295
+  %.not.i = icmp eq i64 %11, 0
   br i1 %.not.i, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %.lr.ph.split.i, !llvm.loop !3543
 
 "_ZNK4$_18clIRKN2OT7ArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit": ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i", %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i, %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i", %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i, %bb.a
@@ -2773,7 +2792,7 @@ _ZNK2OT6Layout9GSUB_impl8LigatureINS0_10SmallTypesEE20intersects_lig_glyphEPK8hb
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i
   %.sroa.0.013.us.i.i.i.i = phi ptr [ %.sroa.0.0.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %.sroa.0.010.i.i.i.i, %.lr.ph.i.i.i.i ] ; 2 uses
-  %.sroa.6.012.us.i.i.i.i = phi i64 [ %.sroa.6.8.insert.ext.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %i.oq, %.lr.ph.i.i.i.i ]
+  %.sroa.6.012.us.i.i.i.i = phi i64 [ %.sroa.6.12.insert.insert.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %i.oq, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.or = load i16, ptr %.sroa.0.013.us.i.i.i.i, align 1, !tbaa !211
   %i.os = call noundef i16 @llvm.bswap.i16(i16 %i.or)
   %i.ot = zext i16 %i.os to i32                   ; 3 uses
@@ -2857,15 +2876,21 @@ bb.ca:                                            ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.us.not.i.not.i.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_20intersects_lig_glyphEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i", label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i.i.i.i"
-  %i.qa = add nuw nsw i64 %.sroa.6.012.us.i.i.i.i, 4294967295
-  %.sroa.6.8.insert.ext.us.i.i.i.i = and i64 %i.qa, 4294967295 ; 2 uses
+  %6 = and i64 %.sroa.6.012.us.i.i.i.i, 9223372034707292159
+  %i.qa = add nuw nsw i64 %6, 2147483647          ; 2 uses
+  %7 = xor i64 %i.qa, %.sroa.6.012.us.i.i.i.i
+  %.sroa.6.8.insert.ext.us.i.i.i.i = and i64 %7, -9223372034707292160
+  %8 = or i64 %i.qa, 2147483648
+  %9 = add nuw i64 %8, 4294967296
+  %.sroa.6.12.insert.insert.us.i.i.i.i = xor i64 %9, %.sroa.6.8.insert.ext.us.i.i.i.i ; 2 uses
   %.sroa.0.0.us.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.i.i.i.i, i64 2
-  %.not.us.i.i.i.i = icmp eq i64 %.sroa.6.8.insert.ext.us.i.i.i.i, 0
+  %10 = and i64 %.sroa.6.12.insert.insert.us.i.i.i.i, 4294967295
+  %.not.us.i.i.i.i = icmp eq i64 %10, 0
   br i1 %.not.us.i.i.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tIS1_I13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tES0_I10hb_array_tIKNS3_8OffsetToINS4_9GSUB_impl11LigatureSetINS4_10SmallTypesEEENS3_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNSA_22LigatureSubstFormat1_2ISC_EEEL24hb_function_sortedness_t0ELPv0EEERK8hb_set_tRK3$_6LST_0EEZNKSO_6subsetEP19hb_subset_context_tEUlRKSD_E_RK3$_7LST_0EES11_LSS_0ELST_0EEjEppEv.exit.i.i", label %.lr.ph.split.us.i.i.i.i, !llvm.loop !75
 
 .lr.ph.split.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i
   %.sroa.0.013.i.i.i.i = phi ptr [ %.sroa.0.0.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %.sroa.0.010.i.i.i.i, %.lr.ph.i.i.i.i ] ; 2 uses
-  %.sroa.6.012.i.i.i.i = phi i64 [ %.sroa.6.8.insert.ext.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %i.oq, %.lr.ph.i.i.i.i ]
+  %.sroa.6.012.i.i.i.i = phi i64 [ %.sroa.6.12.insert.insert.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %i.oq, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.qb = load i16, ptr %.sroa.0.013.i.i.i.i, align 1, !tbaa !211
   %i.qc = call noundef i16 @llvm.bswap.i16(i16 %i.qb)
   %i.qd = zext i16 %i.qc to i32                   ; 3 uses
@@ -2910,10 +2935,16 @@ bb.cc:                                            ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.not.i.not.i.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_20intersects_lig_glyphEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i", label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i.i.i.i"
-  %i.qz = add nuw nsw i64 %.sroa.6.012.i.i.i.i, 4294967295
-  %.sroa.6.8.insert.ext.i.i.i.i = and i64 %i.qz, 4294967295 ; 2 uses
+  %11 = and i64 %.sroa.6.012.i.i.i.i, 9223372034707292159
+  %i.qz = add nuw nsw i64 %11, 2147483647         ; 2 uses
+  %12 = xor i64 %i.qz, %.sroa.6.012.i.i.i.i
+  %.sroa.6.8.insert.ext.i.i.i.i = and i64 %12, -9223372034707292160
+  %13 = or i64 %i.qz, 2147483648
+  %14 = add nuw i64 %13, 4294967296
+  %.sroa.6.12.insert.insert.i.i.i.i = xor i64 %14, %.sroa.6.8.insert.ext.i.i.i.i ; 2 uses
   %.sroa.0.0.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.i.i.i.i, i64 2
-  %.not.i.i7.i.i = icmp eq i64 %.sroa.6.8.insert.ext.i.i.i.i, 0
+  %15 = and i64 %.sroa.6.12.insert.insert.i.i.i.i, 4294967295
+  %.not.i.i7.i.i = icmp eq i64 %15, 0
   br i1 %.not.i.i7.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tI16hb_filter_iter_tIS1_I13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tES0_I10hb_array_tIKNS3_8OffsetToINS4_9GSUB_impl11LigatureSetINS4_10SmallTypesEEENS3_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNSA_22LigatureSubstFormat1_2ISC_EEEL24hb_function_sortedness_t0ELPv0EEERK8hb_set_tRK3$_6LST_0EEZNKSO_6subsetEP19hb_subset_context_tEUlRKSD_E_RK3$_7LST_0EES11_LSS_0ELST_0EEjEppEv.exit.i.i", label %.lr.ph.split.i.i.i.i, !llvm.loop !75
 
 "_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_20intersects_lig_glyphEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i": ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i.i.i.i", %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i.i.i.i", %_ZNK2OT6Layout9GSUB_impl8LigatureINS0_10SmallTypesEE20intersects_lig_glyphEPK8hb_set_t.exit.i.i.i.i.i.i.i.i.i.i.i.i
@@ -3316,7 +3347,7 @@ bb.a:
 
 .lr.ph.split.us.i:                                ; preds = %.lr.ph.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i
   %.sroa.0.013.us.i = phi ptr [ %.sroa.0.0.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %.sroa.0.010.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.8.insert.ext.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %i.f, %.lr.ph.i ]
+  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.12.insert.insert.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i ], [ %i.f, %.lr.ph.i ] ; 2 uses
   %i.o = load i16, ptr %.sroa.0.013.us.i, align 1, !tbaa !211
   %i.p = tail call noundef i16 @llvm.bswap.i16(i16 %i.o)
   %i.q = zext i16 %i.p to i32                     ; 3 uses
@@ -3400,15 +3431,21 @@ bb.g:                                             ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.us.not.i.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i"
-  %i.ax = add nuw nsw i64 %.sroa.6.012.us.i, 4294967295
-  %.sroa.6.8.insert.ext.us.i = and i64 %i.ax, 4294967295 ; 2 uses
+  %2 = and i64 %.sroa.6.012.us.i, 9223372034707292159
+  %i.ax = add nuw nsw i64 %2, 2147483647          ; 2 uses
+  %3 = xor i64 %i.ax, %.sroa.6.012.us.i
+  %.sroa.6.8.insert.ext.us.i = and i64 %3, -9223372034707292160
+  %4 = or i64 %i.ax, 2147483648
+  %5 = add nuw i64 %4, 4294967296
+  %.sroa.6.12.insert.insert.us.i = xor i64 %5, %.sroa.6.8.insert.ext.us.i ; 2 uses
   %.sroa.0.0.us.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.i, i64 2
-  %.not.us.i = icmp eq i64 %.sroa.6.8.insert.ext.us.i, 0
+  %6 = and i64 %.sroa.6.12.insert.insert.us.i, 4294967295
+  %.not.us.i = icmp eq i64 %6, 0
   br i1 %.not.us.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %.lr.ph.split.us.i, !llvm.loop !75
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i
   %.sroa.0.013.i = phi ptr [ %.sroa.0.0.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %.sroa.0.010.i, %.lr.ph.i ] ; 2 uses
-  %.sroa.6.012.i = phi i64 [ %.sroa.6.8.insert.ext.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %i.f, %.lr.ph.i ]
+  %.sroa.6.012.i = phi i64 [ %.sroa.6.12.insert.insert.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i ], [ %i.f, %.lr.ph.i ] ; 2 uses
   %i.ay = load i16, ptr %.sroa.0.013.i, align 1, !tbaa !211
   %i.az = tail call noundef i16 @llvm.bswap.i16(i16 %i.ay)
   %i.ba = zext i16 %i.az to i32                   ; 3 uses
@@ -3453,10 +3490,16 @@ bb.i:                                             ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.not.i.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i"
-  %i.bw = add nuw nsw i64 %.sroa.6.012.i, 4294967295
-  %.sroa.6.8.insert.ext.i = and i64 %i.bw, 4294967295 ; 2 uses
+  %7 = and i64 %.sroa.6.012.i, 9223372034707292159
+  %i.bw = add nuw nsw i64 %7, 2147483647          ; 2 uses
+  %8 = xor i64 %i.bw, %.sroa.6.012.i
+  %.sroa.6.8.insert.ext.i = and i64 %8, -9223372034707292160
+  %9 = or i64 %i.bw, 2147483648
+  %10 = add nuw i64 %9, 4294967296
+  %.sroa.6.12.insert.insert.i = xor i64 %10, %.sroa.6.8.insert.ext.i ; 2 uses
   %.sroa.0.0.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.i, i64 2
-  %.not.i = icmp eq i64 %.sroa.6.8.insert.ext.i, 0
+  %11 = and i64 %.sroa.6.12.insert.insert.i, 4294967295
+  %.not.i = icmp eq i64 %11, 0
   br i1 %.not.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %.lr.ph.split.i, !llvm.loop !75
 
 "_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_11HBGlyphID16ENS1_7NumTypeILb1EtLj2EEEEERPK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit": ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i", %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i, %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i", %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i, %bb.a
@@ -3859,7 +3902,9 @@ bb.b:                                             ; preds = %bb.a
   %i.i = zext i16 %i.h to i64
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 %i.i
   %.0.i.i = select i1 %i.g, ptr @_hb_NullPool, ptr %i.j, !prof !111
-  %i.k = tail call noundef zeroext i1 @_ZN19hb_subset_context_t9_dispatchIN2OT4RuleINS1_6Layout10SmallTypesEEEJRPK8hb_map_tS9_EEEDTcldtfp_6subsetfpTspclsr3stdE7forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOSA_(ptr noundef nonnull align 8 dereferenceable(36) %1, ptr noundef nonnull align 1 dereferenceable(6) %.0.i.i, ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 8 dereferenceable(8) %5)
+  %6 = load ptr, ptr %4, align 8, !tbaa !762
+  %7 = load ptr, ptr %5, align 8, !tbaa !762
+  %i.k = tail call noundef zeroext i1 @_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_(ptr noundef nonnull align 1 dereferenceable(6) %.0.i.i, ptr noundef nonnull align 8 dereferenceable(36) %1, ptr noundef %6, ptr noundef %7)
   br i1 %i.k, label %bb.c, label %bb.m
 
 bb.c:                                             ; preds = %bb.b
@@ -3959,108 +4004,112 @@ _ZN22hb_serialize_context_t8add_linkIN2OT8OffsetToINS1_4RuleINS1_6Layout10SmallT
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef zeroext i1 @_ZN19hb_subset_context_t9_dispatchIN2OT4RuleINS1_6Layout10SmallTypesEEEJRPK8hb_map_tS9_EEEDTcldtfp_6subsetfpTspclsr3stdE7forwardIT0_Efp1_EEERKT_11hb_priorityILj1EEDpOSA_(ptr noundef nonnull align 8 dereferenceable(36) %0, ptr noundef nonnull align 1 dereferenceable(6) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #0 comdat align 2 {
-  %5 = load ptr, ptr %2, align 8, !tbaa !762
-  %6 = load i16, ptr %1, align 1, !tbaa !211      ; 2 uses
-  %.not.i = icmp eq i16 %6, 0
-  br i1 %.not.i, label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit, label %7, !prof !111
+define linkonce_odr hidden noundef zeroext i1 @_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_(ptr noundef nonnull align 1 dereferenceable(6) %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 comdat align 2 {
+  %5 = load i16, ptr %0, align 1, !tbaa !211      ; 2 uses
+  %.not = icmp eq i16 %5, 0
+  br i1 %.not, label %.loopexit, label %6, !prof !111
 
-7:                                                ; preds = %4
-  %8 = load ptr, ptr %3, align 8, !tbaa !762      ; 2 uses
-  %9 = tail call noundef i16 @llvm.bswap.i16(i16 %6)
-  %10 = zext i16 %9 to i64
-  %11 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %.sroa.2.8.insert.ext.i.i.i = add nsw i64 %10, -1 ; 2 uses
-  %12 = icmp eq ptr %8, null
-  br i1 %12, label %13, label %18
+6:                                                ; preds = %4
+  %7 = tail call noundef i16 @llvm.bswap.i16(i16 %5)
+  %8 = zext i16 %7 to i64
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %.sroa.2.8.insert.ext.i.i = add nsw i64 %8, -1  ; 2 uses
+  %10 = icmp eq ptr %3, null
+  br i1 %10, label %11, label %16
 
-13:                                               ; preds = %7
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %15 = load ptr, ptr %14, align 8, !tbaa !207
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 40
-  %17 = load ptr, ptr %16, align 8, !tbaa !547
-  br label %18
+11:                                               ; preds = %6
+  %12 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %13 = load ptr, ptr %12, align 8, !tbaa !207
+  %14 = getelementptr inbounds nuw i8, ptr %13, i64 40
+  %15 = load ptr, ptr %14, align 8, !tbaa !547
+  br label %16
 
-18:                                               ; preds = %13, %7
-  %19 = phi ptr [ %17, %13 ], [ %8, %7 ]          ; 4 uses
-  %.not13.i.i = icmp eq i64 %.sroa.2.8.insert.ext.i.i.i, 0
-  br i1 %.not13.i.i, label %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit.i", label %.lr.ph.i.i
+16:                                               ; preds = %6, %11
+  %17 = phi ptr [ %15, %11 ], [ %3, %6 ]          ; 4 uses
+  %.not13.i = icmp eq i64 %.sroa.2.8.insert.ext.i.i, 0
+  br i1 %.not13.i, label %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %.lr.ph.i
 
-.lr.ph.i.i:                                       ; preds = %18
-  %20 = getelementptr inbounds nuw i8, ptr %19, i64 40
-  %21 = load ptr, ptr %20, align 8, !tbaa !287    ; 3 uses
-  %.not.i.i.i.i.i.i.i = icmp eq ptr %21, null
-  %22 = getelementptr inbounds nuw i8, ptr %19, i64 28
-  br i1 %.not.i.i.i.i.i.i.i, label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit, label %.lr.ph.split.i.i
+.lr.ph.i:                                         ; preds = %16
+  %18 = getelementptr inbounds nuw i8, ptr %17, i64 40
+  %19 = load ptr, ptr %18, align 8, !tbaa !287    ; 3 uses
+  %.not.i.i.i.i.i.i = icmp eq ptr %19, null
+  %20 = getelementptr inbounds nuw i8, ptr %17, i64 28
+  br i1 %.not.i.i.i.i.i.i, label %.loopexit, label %.lr.ph.split.i
 
-.lr.ph.split.i.i:                                 ; preds = %.lr.ph.i.i
-  %23 = getelementptr inbounds nuw i8, ptr %19, i64 32
-  %24 = load i32, ptr %23, align 8, !tbaa !434
-  br label %25
+.lr.ph.split.i:                                   ; preds = %.lr.ph.i
+  %21 = getelementptr inbounds nuw i8, ptr %17, i64 32
+  %22 = load i32, ptr %21, align 8, !tbaa !434
+  br label %23
 
-25:                                               ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i, %.lr.ph.split.i.i
-  %.sroa.0.015.i.i = phi ptr [ %11, %.lr.ph.split.i.i ], [ %52, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i ] ; 2 uses
-  %.sroa.6.014.i.i = phi i64 [ %.sroa.2.8.insert.ext.i.i.i, %.lr.ph.split.i.i ], [ %.sroa.6.8.insert.ext.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i ]
-  %.val7.i.i = load i16, ptr %.sroa.0.015.i.i, align 1, !tbaa !211
-  %26 = tail call noundef i16 @llvm.bswap.i16(i16 %.val7.i.i)
-  %27 = zext i16 %26 to i32                       ; 3 uses
-  %28 = mul i32 %27, 506952113
-  %29 = and i32 %28, 1073741823
-  %30 = urem i32 %29, %24                         ; 2 uses
-  %31 = zext nneg i32 %30 to i64
-  %32 = getelementptr inbounds nuw [12 x i8], ptr %21, i64 %31 ; 2 uses
-  %33 = getelementptr inbounds nuw i8, ptr %32, i64 4
-  %34 = load i32, ptr %33, align 4                ; 2 uses
-  %35 = and i32 %34, 2
-  %.not15.i.i.i.i.i.i.i.i.i = icmp eq i32 %35, 0
-  br i1 %.not15.i.i.i.i.i.i.i.i.i, label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit, label %.lr.ph.i.i.i.i.i.i.i.i.i
+23:                                               ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i, %.lr.ph.split.i
+  %.sroa.0.015.i = phi ptr [ %9, %.lr.ph.split.i ], [ %55, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i ] ; 2 uses
+  %.sroa.6.014.i = phi i64 [ %.sroa.2.8.insert.ext.i.i, %.lr.ph.split.i ], [ %.sroa.6.12.insert.insert.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i ] ; 2 uses
+  %.val7.i = load i16, ptr %.sroa.0.015.i, align 1, !tbaa !211
+  %24 = tail call noundef i16 @llvm.bswap.i16(i16 %.val7.i)
+  %25 = zext i16 %24 to i32                       ; 3 uses
+  %26 = mul i32 %25, 506952113
+  %27 = and i32 %26, 1073741823
+  %28 = urem i32 %27, %22                         ; 2 uses
+  %29 = zext nneg i32 %28 to i64
+  %30 = getelementptr inbounds nuw [12 x i8], ptr %19, i64 %29 ; 2 uses
+  %31 = getelementptr inbounds nuw i8, ptr %30, i64 4
+  %32 = load i32, ptr %31, align 4                ; 2 uses
+  %33 = and i32 %32, 2
+  %.not15.i.i.i.i.i.i.i.i = icmp eq i32 %33, 0
+  br i1 %.not15.i.i.i.i.i.i.i.i, label %.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i
 
-.lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %25
-  %36 = load i32, ptr %22, align 4
-  %37 = load i32, ptr %32, align 4, !tbaa !218
-  %38 = icmp eq i32 %37, %27
-  br i1 %38, label %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i", label %.lr.ph.i.i.i.i.i.i.i.i
+.lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %23
+  %34 = load i32, ptr %20, align 4
+  %35 = load i32, ptr %30, align 4, !tbaa !218
+  %36 = icmp eq i32 %35, %25
+  br i1 %36, label %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i", label %.lr.ph.i.i.i.i.i.i.i
 
-39:                                               ; preds = %.lr.ph.i.i.i.i.i.i.i.i
-  %40 = load i32, ptr %46, align 4, !tbaa !218
-  %41 = icmp eq i32 %40, %27
-  br i1 %41, label %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i", label %.lr.ph.i.i.i.i.i.i.i.i, !llvm.loop !6
+37:                                               ; preds = %.lr.ph.i.i.i.i.i.i.i
+  %38 = load i32, ptr %44, align 4, !tbaa !218
+  %39 = icmp eq i32 %38, %25
+  br i1 %39, label %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i", label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !6
 
-.lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i, %39
-  %.01016.i20.i.i.i.i.i.i.i.i = phi i32 [ %44, %39 ], [ %30, %.lr.ph.i.i.i.i.i.i.i.i.i ]
-  %.017.i19.i.i.i.i.i.i.i.i = phi i32 [ %42, %39 ], [ 0, %.lr.ph.i.i.i.i.i.i.i.i.i ]
-  %42 = add i32 %.017.i19.i.i.i.i.i.i.i.i, 1      ; 2 uses
-  %43 = add i32 %42, %.01016.i20.i.i.i.i.i.i.i.i
-  %44 = and i32 %43, %36                          ; 2 uses
-  %45 = zext i32 %44 to i64
-  %46 = getelementptr inbounds nuw [12 x i8], ptr %21, i64 %45 ; 2 uses
-  %47 = getelementptr inbounds nuw i8, ptr %46, i64 4
-  %48 = load i32, ptr %47, align 4                ; 2 uses
-  %49 = and i32 %48, 2
-  %.not.i.i.i.i.i.i.i.i.i = icmp eq i32 %49, 0
-  br i1 %.not.i.i.i.i.i.i.i.i.i, label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit, label %39, !llvm.loop !6
+.lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.i, %37
+  %.01016.i20.i.i.i.i.i.i.i = phi i32 [ %42, %37 ], [ %28, %.lr.ph.i.i.i.i.i.i.i.i ]
+  %.017.i19.i.i.i.i.i.i.i = phi i32 [ %40, %37 ], [ 0, %.lr.ph.i.i.i.i.i.i.i.i ]
+  %40 = add i32 %.017.i19.i.i.i.i.i.i.i, 1        ; 2 uses
+  %41 = add i32 %40, %.01016.i20.i.i.i.i.i.i.i
+  %42 = and i32 %41, %34                          ; 2 uses
+  %43 = zext i32 %42 to i64
+  %44 = getelementptr inbounds nuw [12 x i8], ptr %19, i64 %43 ; 2 uses
+  %45 = getelementptr inbounds nuw i8, ptr %44, i64 4
+  %46 = load i32, ptr %45, align 4                ; 2 uses
+  %47 = and i32 %46, 2
+  %.not.i.i.i.i.i.i.i.i = icmp eq i32 %47, 0
+  br i1 %.not.i.i.i.i.i.i.i.i, label %.loopexit, label %37, !llvm.loop !6
 
-"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i": ; preds = %39, %.lr.ph.i.i.i.i.i.i.i.i.i
-  %.lcssa17.i.i.i.i.i.i.i.i = phi i32 [ %34, %.lr.ph.i.i.i.i.i.i.i.i.i ], [ %48, %39 ]
-  %50 = trunc i32 %.lcssa17.i.i.i.i.i.i.i.i to i1
-  br i1 %50, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i, label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit
+"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i": ; preds = %37, %.lr.ph.i.i.i.i.i.i.i.i
+  %.lcssa17.i.i.i.i.i.i.i = phi i32 [ %32, %.lr.ph.i.i.i.i.i.i.i.i ], [ %46, %37 ]
+  %48 = trunc i32 %.lcssa17.i.i.i.i.i.i.i to i1
+  br i1 %48, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i, label %.loopexit
 
-_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i: ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i"
-  %51 = add nsw i64 %.sroa.6.014.i.i, 4294967295
-  %.sroa.6.8.insert.ext.i.i = and i64 %51, 4294967295 ; 2 uses
-  %52 = getelementptr inbounds nuw i8, ptr %.sroa.0.015.i.i, i64 2
-  %.not.i.i = icmp eq i64 %.sroa.6.8.insert.ext.i.i, 0
-  br i1 %.not.i.i, label %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit.i", label %25, !llvm.loop !3710
+_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i: ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i"
+  %49 = and i64 %.sroa.6.014.i, 9223372034707292159
+  %50 = add nuw nsw i64 %49, 2147483647           ; 2 uses
+  %51 = xor i64 %50, %.sroa.6.014.i
+  %52 = and i64 %51, -9223372034707292160
+  %53 = or i64 %50, 2147483648
+  %54 = add nuw i64 %53, 4294967296
+  %.sroa.6.12.insert.insert.i = xor i64 %54, %52  ; 2 uses
+  %55 = getelementptr inbounds nuw i8, ptr %.sroa.0.015.i, i64 2
+  %56 = and i64 %.sroa.6.12.insert.insert.i, 4294967295
+  %.not.i = icmp eq i64 %56, 0
+  br i1 %.not.i, label %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", label %23, !llvm.loop !3710
 
-"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit.i": ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i.i, %18
-  %53 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %54 = load ptr, ptr %53, align 8, !tbaa !208
-  %55 = tail call noundef zeroext i1 @_ZNK2OT4RuleINS_6Layout10SmallTypesEE9serializeEP22hb_serialize_context_tPK8hb_map_tS8_(ptr noundef nonnull align 1 dereferenceable(6) %1, ptr noundef %54, ptr noundef %19, ptr noundef %5)
-  br label %_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit
+"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit": ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i, %16
+  %57 = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %58 = load ptr, ptr %57, align 8, !tbaa !208
+  %59 = tail call noundef zeroext i1 @_ZNK2OT4RuleINS_6Layout10SmallTypesEE9serializeEP22hb_serialize_context_tPK8hb_map_tS8_(ptr noundef nonnull align 1 dereferenceable(6) %0, ptr noundef %58, ptr noundef %17, ptr noundef %2)
+  br label %.loopexit
 
-_ZNK2OT4RuleINS_6Layout10SmallTypesEE6subsetEP19hb_subset_context_tPK8hb_map_tS8_.exit: ; preds = %25, %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i", %.lr.ph.i.i.i.i.i.i.i.i, %4, %.lr.ph.i.i, %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit.i"
-  %.1.i = phi i1 [ false, %4 ], [ %55, %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit.i" ], [ false, %.lr.ph.i.i.i.i.i.i.i.i ], [ false, %.lr.ph.i.i ], [ false, %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i.i" ], [ false, %25 ]
-  ret i1 %.1.i
+.loopexit:                                        ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i", %23, %.lr.ph.i.i.i.i.i.i.i, %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit", %.lr.ph.i, %4
+  %.1 = phi i1 [ false, %4 ], [ %59, %"_ZNK4$_18clIRK10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSH_OT0_OT1_.exit" ], [ false, %.lr.ph.i.i.i.i.i.i.i ], [ false, %.lr.ph.i ], [ false, %23 ], [ false, %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i" ]
+  ret i1 %.1
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -4463,7 +4512,7 @@ _ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable
 
 .lr.ph.split.us.split.us.split.i:                 ; preds = %.lr.ph.split.us.split.us.i, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i"
   %.sroa.0.013.us.us.i = phi ptr [ %.sroa.0.0.us.us.i, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i" ], [ %.sroa.0.010.i, %.lr.ph.split.us.split.us.i ] ; 2 uses
-  %.sroa.6.012.us.us.i = phi i64 [ %.sroa.6.8.insert.ext.us.us.i, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i" ], [ %i.u, %.lr.ph.split.us.split.us.i ]
+  %.sroa.6.012.us.us.i = phi i64 [ %.sroa.6.12.insert.insert.us.us.i, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i" ], [ %i.u, %.lr.ph.split.us.split.us.i ] ; 2 uses
   %i.av = load i16, ptr %.sroa.0.013.us.us.i, align 1, !tbaa !211
   %i.aw = lshr i16 %i.av, 1
   %i.ax = and i16 %i.aw, 127
@@ -4517,15 +4566,21 @@ _ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable
   br label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i"
 
 "_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i": ; preds = %bb.m, %_ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable_ifIXT0_EvE4typeELPv0EEEbRKT_Pj14hb_not_found_tj.exit.i.i.i.i.i.i.i.i.i.i.us.us.i, %bb.i
-  %i.bn = add nuw nsw i64 %.sroa.6.012.us.us.i, 4294967295
-  %.sroa.6.8.insert.ext.us.us.i = and i64 %i.bn, 4294967295 ; 2 uses
+  %6 = and i64 %.sroa.6.012.us.us.i, 9223372034707292159
+  %i.bn = add nuw nsw i64 %6, 2147483647          ; 2 uses
+  %7 = xor i64 %i.bn, %.sroa.6.012.us.us.i
+  %.sroa.6.8.insert.ext.us.us.i = and i64 %7, -9223372034707292160
+  %8 = or i64 %i.bn, 2147483648
+  %9 = add nuw i64 %8, 4294967296
+  %.sroa.6.12.insert.insert.us.us.i = xor i64 %9, %.sroa.6.8.insert.ext.us.us.i ; 2 uses
   %.sroa.0.0.us.us.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.us.i, i64 2
-  %.not.us.us.i = icmp eq i64 %.sroa.6.8.insert.ext.us.us.i, 0
+  %10 = and i64 %.sroa.6.12.insert.insert.us.us.i, 4294967295
+  %.not.us.us.i = icmp eq i64 %10, 0
   br i1 %.not.us.us.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSF_OT0_OT1_.exit", label %.lr.ph.split.us.split.us.split.i, !llvm.loop !3772
 
 .lr.ph.split.us.split.i:                          ; preds = %.lr.ph.split.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i
   %.sroa.0.013.us.i = phi ptr [ %.sroa.0.0.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i ], [ %.sroa.0.010.i, %.lr.ph.split.us.i ] ; 2 uses
-  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.8.insert.ext.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i ], [ %i.u, %.lr.ph.split.us.i ]
+  %.sroa.6.012.us.i = phi i64 [ %.sroa.6.12.insert.insert.us.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i ], [ %i.u, %.lr.ph.split.us.i ] ; 2 uses
   %i.bo = load i16, ptr %.sroa.0.013.us.i, align 1, !tbaa !211
   %i.bp = tail call noundef i16 @llvm.bswap.i16(i16 %i.bo)
   %i.bq = zext i16 %i.bp to i32                   ; 3 uses
@@ -4604,10 +4659,16 @@ _ZNK12hb_bit_set_t8page_forEj.exit.i.i.i.i.i.i.i.i.i.us.i: ; preds = %_ZNK11hb_v
   br i1 %.not6.us.not.i, label %.thread, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i: ; preds = %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i"
-  %i.cx = add nuw nsw i64 %.sroa.6.012.us.i, 4294967295
-  %.sroa.6.8.insert.ext.us.i = and i64 %i.cx, 4294967295 ; 2 uses
+  %11 = and i64 %.sroa.6.012.us.i, 9223372034707292159
+  %i.cx = add nuw nsw i64 %11, 2147483647         ; 2 uses
+  %12 = xor i64 %i.cx, %.sroa.6.012.us.i
+  %.sroa.6.8.insert.ext.us.i = and i64 %12, -9223372034707292160
+  %13 = or i64 %i.cx, 2147483648
+  %14 = add nuw i64 %13, 4294967296
+  %.sroa.6.12.insert.insert.us.i = xor i64 %14, %.sroa.6.8.insert.ext.us.i ; 2 uses
   %.sroa.0.0.us.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.i, i64 2
-  %.not.us.i = icmp eq i64 %.sroa.6.8.insert.ext.us.i, 0
+  %15 = and i64 %.sroa.6.12.insert.insert.us.i, 4294967295
+  %.not.us.i = icmp eq i64 %15, 0
   br i1 %.not.us.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSF_OT0_OT1_.exit", label %.lr.ph.split.us.split.i, !llvm.loop !3772
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i
@@ -4622,16 +4683,22 @@ _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i: ; pre
   br label %.thread
 
 .lr.ph.split.split.us.split.i:                    ; preds = %.lr.ph.split.split.us.i, %.lr.ph.split.split.us.split.i
-  %.sroa.6.012.us19.i = phi i64 [ %.sroa.6.8.insert.ext.us27.i, %.lr.ph.split.split.us.split.i ], [ %i.u, %.lr.ph.split.split.us.i ]
+  %.sroa.6.012.us19.i = phi i64 [ %.sroa.6.12.insert.insert.us27.i, %.lr.ph.split.split.us.split.i ], [ %i.u, %.lr.ph.split.split.us.i ] ; 2 uses
   %i.cz = load atomic i32, ptr %i.v monotonic, align 8 ; 0 uses
-  %i.da = add nuw nsw i64 %.sroa.6.012.us19.i, 4294967295
-  %.sroa.6.8.insert.ext.us27.i = and i64 %i.da, 4294967295 ; 2 uses
+  %16 = and i64 %.sroa.6.012.us19.i, 9223372034707292159
+  %17 = add nuw nsw i64 %16, 2147483647           ; 2 uses
+  %18 = xor i64 %17, %.sroa.6.012.us19.i
+  %19 = and i64 %18, -9223372034707292160
+  %20 = or i64 %17, 2147483648
+  %i.da = add nuw i64 %20, 4294967296
+  %.sroa.6.12.insert.insert.us27.i = xor i64 %i.da, %19 ; 2 uses
+  %.sroa.6.8.insert.ext.us27.i = and i64 %.sroa.6.12.insert.insert.us27.i, 4294967295
   %.not.us31.i = icmp eq i64 %.sroa.6.8.insert.ext.us27.i, 0
   br i1 %.not.us31.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSF_OT0_OT1_.exit", label %.lr.ph.split.split.us.split.i, !llvm.loop !3772
 
 .lr.ph.split.split.i:                             ; preds = %.lr.ph.split.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i
   %.sroa.0.013.i = phi ptr [ %.sroa.0.0.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i ], [ %.sroa.0.010.i, %.lr.ph.split.i ] ; 2 uses
-  %.sroa.6.012.i = phi i64 [ %.sroa.6.8.insert.ext.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i ], [ %i.u, %.lr.ph.split.i ]
+  %.sroa.6.012.i = phi i64 [ %.sroa.6.12.insert.insert.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i ], [ %i.u, %.lr.ph.split.i ] ; 2 uses
   %i.db = load i16, ptr %.sroa.0.013.i, align 1, !tbaa !211
   %i.dc = tail call noundef i16 @llvm.bswap.i16(i16 %i.db)
   %i.dd = zext i16 %i.dc to i32                   ; 3 uses
@@ -4671,10 +4738,16 @@ _ZNK12hb_bit_set_t8page_forEj.exit.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.s
   br i1 %.not6.not.i, label %.thread, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i: ; preds = %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i"
-  %i.dz = add nuw nsw i64 %.sroa.6.012.i, 4294967295
-  %.sroa.6.8.insert.ext.i = and i64 %i.dz, 4294967295 ; 2 uses
+  %21 = and i64 %.sroa.6.012.i, 9223372034707292159
+  %i.dz = add nuw nsw i64 %21, 2147483647         ; 2 uses
+  %22 = xor i64 %i.dz, %.sroa.6.012.i
+  %.sroa.6.8.insert.ext.i = and i64 %22, -9223372034707292160
+  %23 = or i64 %i.dz, 2147483648
+  %24 = add nuw i64 %23, 4294967296
+  %.sroa.6.12.insert.insert.i = xor i64 %24, %.sroa.6.8.insert.ext.i ; 2 uses
   %.sroa.0.0.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.i, i64 2
-  %.not.i = icmp eq i64 %.sroa.6.8.insert.ext.i, 0
+  %25 = and i64 %.sroa.6.12.insert.insert.i, 4294967295
+  %.not.i = icmp eq i64 %25, 0
   br i1 %.not.i, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSF_OT0_OT1_.exit", label %.lr.ph.split.split.i, !llvm.loop !3772
 
 "_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERK8hb_set_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSF_OT0_OT1_.exit": ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i, %.lr.ph.split.split.us.split.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us.i, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us.i", %bb.c
@@ -4708,7 +4781,7 @@ bb.u:                                             ; preds = %bb.a
 
 bb.v:                                             ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21, %.lr.ph.split.i20
   %.pn.i = phi ptr [ %0, %.lr.ph.split.i20 ], [ %.sroa.0.014.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21 ]
-  %.sroa.6.013.i = phi i64 [ %i.c, %.lr.ph.split.i20 ], [ %.sroa.6.8.insert.ext.i22, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21 ]
+  %.sroa.6.013.i = phi i64 [ %i.c, %.lr.ph.split.i20 ], [ %.sroa.6.12.insert.insert.i22, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21 ] ; 2 uses
   %.sroa.0.014.i = getelementptr inbounds nuw i8, ptr %.pn.i, i64 2 ; 2 uses
   %.val5.i = load i16, ptr %.sroa.0.014.i, align 1, !tbaa !211
   %i.em = tail call noundef i16 @llvm.bswap.i16(i16 %.val5.i)
@@ -4755,8 +4828,14 @@ bb.w:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.fj, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21, label %.thread
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21: ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i"
-  %i.fk = add nuw nsw i64 %.sroa.6.013.i, 4294967295
-  %.sroa.6.8.insert.ext.i22 = and i64 %i.fk, 4294967295 ; 2 uses
+  %26 = and i64 %.sroa.6.013.i, 9223372034707292159
+  %27 = add nuw nsw i64 %26, 2147483647           ; 2 uses
+  %28 = xor i64 %27, %.sroa.6.013.i
+  %29 = and i64 %28, -9223372034707292160
+  %30 = or i64 %27, 2147483648
+  %i.fk = add nuw i64 %30, 4294967296
+  %.sroa.6.12.insert.insert.i22 = xor i64 %i.fk, %29 ; 2 uses
+  %.sroa.6.8.insert.ext.i22 = and i64 %.sroa.6.12.insert.insert.i22, 4294967295
   %.not.i24 = icmp eq i64 %.sroa.6.8.insert.ext.i22, 0
   br i1 %.not.i24, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSG_OT0_OT1_.exit", label %bb.v, !llvm.loop !3773
 
@@ -4781,7 +4860,7 @@ _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i21: ; pred
 
 bb.x:                                             ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43, %.lr.ph.split.i29
   %.pn.i30 = phi ptr [ %i.f, %.lr.ph.split.i29 ], [ %.sroa.0.014.i32, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43 ]
-  %.sroa.6.013.i31 = phi i64 [ %i.fm, %.lr.ph.split.i29 ], [ %.sroa.6.8.insert.ext.i44, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43 ]
+  %.sroa.6.013.i31 = phi i64 [ %i.fm, %.lr.ph.split.i29 ], [ %.sroa.6.12.insert.insert.i43, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43 ] ; 2 uses
   %.sroa.0.014.i32 = getelementptr inbounds nuw i8, ptr %.pn.i30, i64 2 ; 2 uses
   %.val5.i33 = load i16, ptr %.sroa.0.014.i32, align 1, !tbaa !211
   %i.fs = tail call noundef i16 @llvm.bswap.i16(i16 %.val5.i33)
@@ -4828,8 +4907,14 @@ bb.y:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.gp, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43, label %.thread
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43: ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i40"
-  %i.gq = add nuw nsw i64 %.sroa.6.013.i31, 4294967295
-  %.sroa.6.8.insert.ext.i44 = and i64 %i.gq, 4294967295 ; 2 uses
+  %31 = and i64 %.sroa.6.013.i31, 9223372034707292159
+  %32 = add nuw nsw i64 %31, 2147483647           ; 2 uses
+  %33 = xor i64 %32, %.sroa.6.013.i31
+  %34 = and i64 %33, -9223372034707292160
+  %35 = or i64 %32, 2147483648
+  %i.gq = add nuw i64 %35, 4294967296
+  %.sroa.6.12.insert.insert.i43 = xor i64 %i.gq, %34 ; 2 uses
+  %.sroa.6.8.insert.ext.i44 = and i64 %.sroa.6.12.insert.insert.i43, 4294967295
   %.not.i46 = icmp eq i64 %.sroa.6.8.insert.ext.i44, 0
   br i1 %.not.i46, label %"_ZNK4$_18clIRKN2OT15HeadlessArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSG_OT0_OT1_.exit", label %bb.x, !llvm.loop !3774
 
@@ -4854,7 +4939,7 @@ _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i43: ; pred
 
 bb.z:                                             ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65, %.lr.ph.split.i51
   %.pn.i52 = phi ptr [ %i.l, %.lr.ph.split.i51 ], [ %.sroa.0.014.i54, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65 ]
-  %.sroa.6.013.i53 = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i.i47, %.lr.ph.split.i51 ], [ %.sroa.6.8.insert.ext.i66, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65 ]
+  %.sroa.6.013.i53 = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i.i47, %.lr.ph.split.i51 ], [ %.sroa.6.12.insert.insert.i64, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65 ] ; 2 uses
   %.sroa.0.014.i54 = getelementptr inbounds nuw i8, ptr %.pn.i52, i64 2 ; 2 uses
   %.val5.i55 = load i16, ptr %.sroa.0.014.i54, align 1, !tbaa !211
   %i.gy = tail call noundef i16 @llvm.bswap.i16(i16 %.val5.i55)
@@ -4901,8 +4986,14 @@ bb.aa:                                            ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.hv, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65, label %.thread
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.i65: ; preds = %"_ZNK4$_22clIRPK8hb_map_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSB_OSC_.exit.i62"
-  %i.hw = add nuw nsw i64 %.sroa.6.013.i53, 4294967295
-  %.sroa.6.8.insert.ext.i66 = and i64 %i.hw, 4294967295 ; 2 uses
+  %36 = and i64 %.sroa.6.013.i53, 9223372034707292159
+  %37 = add nuw nsw i64 %36, 2147483647           ; 2 uses
+  %38 = xor i64 %37, %.sroa.6.013.i53
+  %39 = and i64 %38, -9223372034707292160
+  %40 = or i64 %37, 2147483648
+  %i.hw = add nuw i64 %40, 4294967296
+  %.sroa.6.12.insert.insert.i64 = xor i64 %i.hw, %39 ; 2 uses
+  %.sroa.6.8.insert.ext.i66 = and i64 %.sroa.6.12.insert.insert.i64, 4294967295
   %.not.i68 = icmp eq i64 %.sroa.6.8.insert.ext.i66, 0
   br i1 %.not.i68, label %"_ZNK4$_18clIRKN2OT7ArrayOfINS1_7NumTypeILb1EtLj2EEES4_EERPK8hb_map_tRK4$_19TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELPv0EEEbOSG_OT0_OT1_.exit69", label %bb.z, !llvm.loop !3773
 
@@ -5006,7 +5097,7 @@ _ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable
 
 .lr.ph.split.us.split.us.split:                   ; preds = %.lr.ph.split.us.split.us, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us"
   %.sroa.0.013.us.us = phi ptr [ %.sroa.0.0.us.us, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us" ], [ %.sroa.0.010, %.lr.ph.split.us.split.us ] ; 2 uses
-  %.sroa.6.012.us.us = phi i64 [ %.sroa.6.12.insert.insert.us.us, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us" ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.us.split.us ]
+  %.sroa.6.012.us.us = phi i64 [ %.sroa.6.12.insert.insert.us.us, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us" ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.us.split.us ] ; 2 uses
   %i.ac = load i16, ptr %.sroa.0.013.us.us, align 1, !tbaa !211
   %i.ad = lshr i16 %i.ac, 1
   %i.ae = and i16 %i.ad, 127
@@ -5060,16 +5151,22 @@ _ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable
   br label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us"
 
 "_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us": ; preds = %bb.k, %bb.g, %_ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable_ifIXT0_EvE4typeELPv0EEEbRKT_Pj14hb_not_found_tj.exit.i.i.i.i.i.i.i.i.i.i.us.us
-  %i.au = add nsw i64 %.sroa.6.012.us.us, 4294967295
-  %.sroa.6.8.insert.ext.us.us = and i64 %i.au, 4294967295 ; 2 uses
-  %.sroa.6.12.insert.insert.us.us = or disjoint i64 %.sroa.6.8.insert.ext.us.us, 4294967296
+  %2 = and i64 %.sroa.6.012.us.us, 9223372034707292159
+  %3 = add nuw nsw i64 %2, 2147483647             ; 2 uses
+  %4 = xor i64 %3, %.sroa.6.012.us.us
+  %5 = and i64 %3, 9223372034707292159
+  %i.au = add nuw i64 %5, 4294967296
+  %.sroa.6.8.insert.ext.us.us = and i64 %4, -9223372034707292160
+  %6 = xor i64 %.sroa.6.8.insert.ext.us.us, %i.au
+  %.sroa.6.12.insert.insert.us.us = xor i64 %6, 2147483648 ; 2 uses
   %.sroa.0.0.us.us = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.us, i64 2
-  %.not.us.us = icmp eq i64 %.sroa.6.8.insert.ext.us.us, 0
+  %7 = and i64 %.sroa.6.12.insert.insert.us.us, 4294967295
+  %.not.us.us = icmp eq i64 %7, 0
   br i1 %.not.us.us, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge", label %.lr.ph.split.us.split.us.split, !llvm.loop !3775
 
 .lr.ph.split.us.split:                            ; preds = %.lr.ph.split.us, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us
   %.sroa.0.013.us = phi ptr [ %.sroa.0.0.us, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us ], [ %.sroa.0.010, %.lr.ph.split.us ] ; 2 uses
-  %.sroa.6.012.us = phi i64 [ %.sroa.6.12.insert.insert.us, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.us ]
+  %.sroa.6.012.us = phi i64 [ %.sroa.6.12.insert.insert.us, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.us ] ; 2 uses
   %i.av = load i16, ptr %.sroa.0.013.us, align 1, !tbaa !211
   %i.aw = tail call noundef i16 @llvm.bswap.i16(i16 %i.av)
   %i.ax = zext i16 %i.aw to i32                   ; 3 uses
@@ -5148,11 +5245,17 @@ _ZNK12hb_bit_set_t8page_forEj.exit.i.i.i.i.i.i.i.i.i.us: ; preds = %_ZNK11hb_vec
   br i1 %.not6.us.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us: ; preds = %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us"
-  %i.ce = add nsw i64 %.sroa.6.012.us, 4294967295
-  %.sroa.6.8.insert.ext.us = and i64 %i.ce, 4294967295 ; 2 uses
-  %.sroa.6.12.insert.insert.us = or disjoint i64 %.sroa.6.8.insert.ext.us, 4294967296
+  %8 = and i64 %.sroa.6.012.us, 9223372034707292159
+  %9 = add nuw nsw i64 %8, 2147483647             ; 2 uses
+  %10 = xor i64 %9, %.sroa.6.012.us
+  %11 = and i64 %9, 9223372034707292159
+  %i.ce = add nuw i64 %11, 4294967296
+  %.sroa.6.8.insert.ext.us = and i64 %10, -9223372034707292160
+  %12 = xor i64 %.sroa.6.8.insert.ext.us, %i.ce
+  %.sroa.6.12.insert.insert.us = xor i64 %12, 2147483648 ; 2 uses
   %.sroa.0.0.us = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us, i64 2
-  %.not.us = icmp eq i64 %.sroa.6.8.insert.ext.us, 0
+  %13 = and i64 %.sroa.6.12.insert.insert.us, 4294967295
+  %.not.us = icmp eq i64 %13, 0
   br i1 %.not.us, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge", label %.lr.ph.split.us.split, !llvm.loop !3775
 
 .lr.ph.split:                                     ; preds = %.lr.ph
@@ -5167,17 +5270,23 @@ _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us: ; preds
   br label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge"
 
 .lr.ph.split.split.us.split:                      ; preds = %.lr.ph.split.split.us, %.lr.ph.split.split.us.split
-  %.sroa.6.012.us19 = phi i64 [ %.sroa.6.12.insert.insert.us29, %.lr.ph.split.split.us.split ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.split.us ]
+  %.sroa.6.012.us19 = phi i64 [ %.sroa.6.12.insert.insert.us27, %.lr.ph.split.split.us.split ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split.split.us ] ; 2 uses
   %i.cg = load atomic i32, ptr %i.c monotonic, align 8 ; 0 uses
-  %i.ch = add nsw i64 %.sroa.6.012.us19, 4294967295
-  %.sroa.6.8.insert.ext.us27 = and i64 %i.ch, 4294967295 ; 2 uses
-  %.sroa.6.12.insert.insert.us29 = or disjoint i64 %.sroa.6.8.insert.ext.us27, 4294967296
-  %.not.us31 = icmp eq i64 %.sroa.6.8.insert.ext.us27, 0
+  %14 = and i64 %.sroa.6.012.us19, 9223372034707292159
+  %15 = add nuw nsw i64 %14, 2147483647           ; 2 uses
+  %16 = xor i64 %15, %.sroa.6.012.us19
+  %17 = and i64 %15, 9223372034707292159
+  %i.ch = add nuw i64 %17, 4294967296
+  %.sroa.6.8.insert.ext.us27 = and i64 %16, -9223372034707292160
+  %18 = xor i64 %.sroa.6.8.insert.ext.us27, %i.ch
+  %.sroa.6.12.insert.insert.us27 = xor i64 %18, 2147483648 ; 2 uses
+  %19 = and i64 %.sroa.6.12.insert.insert.us27, 4294967295
+  %.not.us31 = icmp eq i64 %19, 0
   br i1 %.not.us31, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge", label %.lr.ph.split.split.us.split, !llvm.loop !3775
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit
   %.sroa.0.013 = phi ptr [ %.sroa.0.0, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit ], [ %.sroa.0.010, %.lr.ph.split ] ; 2 uses
-  %.sroa.6.012 = phi i64 [ %.sroa.6.12.insert.insert, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split ]
+  %.sroa.6.012 = phi i64 [ %.sroa.6.12.insert.insert, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit ], [ %.sroa.2.8.insert.ext.i.i.i.i, %.lr.ph.split ] ; 2 uses
   %i.ci = load i16, ptr %.sroa.0.013, align 1, !tbaa !211
   %i.cj = tail call noundef i16 @llvm.bswap.i16(i16 %i.ci)
   %i.ck = zext i16 %i.cj to i32                   ; 3 uses
@@ -5217,11 +5326,17 @@ _ZNK12hb_bit_set_t8page_forEj.exit.i.i.i.i.i.i.i.i.i: ; preds = %bb.q
   br i1 %.not6.not.not, label %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge"
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit: ; preds = %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit"
-  %i.dg = add nsw i64 %.sroa.6.012, 4294967295
-  %.sroa.6.8.insert.ext = and i64 %i.dg, 4294967295 ; 2 uses
-  %.sroa.6.12.insert.insert = or disjoint i64 %.sroa.6.8.insert.ext, 4294967296
+  %20 = and i64 %.sroa.6.012, 9223372034707292159
+  %21 = add nuw nsw i64 %20, 2147483647           ; 2 uses
+  %22 = xor i64 %21, %.sroa.6.012
+  %23 = and i64 %21, 9223372034707292159
+  %i.dg = add nuw i64 %23, 4294967296
+  %.sroa.6.8.insert.ext = and i64 %22, -9223372034707292160
+  %24 = xor i64 %.sroa.6.8.insert.ext, %i.dg
+  %.sroa.6.12.insert.insert = xor i64 %24, 2147483648 ; 2 uses
   %.sroa.0.0 = getelementptr inbounds nuw i8, ptr %.sroa.0.013, i64 2
-  %.not = icmp eq i64 %.sroa.6.8.insert.ext, 0
+  %25 = and i64 %.sroa.6.12.insert.insert, 4294967295
+  %.not = icmp eq i64 %25, 0
   br i1 %.not, label %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge", label %.lr.ph.split.split, !llvm.loop !3775
 
 "_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit._crit_edge": ; preds = %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit", %.lr.ph.split.split.us.split, %_ZNR9hb_iter_tI10hb_array_tIKN2OT7NumTypeILb1EtLj2EEEERS4_EppEv.exit.us, %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us", %"_ZNK4$_22clIRK8hb_set_tRKN2OT7NumTypeILb1EtLj2EEEEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.us", %bb.f, %.lr.ph.split.split.us.split.us, %_ZNK11hb_vector_tIN12hb_bit_set_t10page_map_tELb1EE5bfindIS1_Lb1ETnPN12hb_enable_ifIXT0_EvE4typeELPv0EEEbRKT_Pj14hb_not_found_tj.exit.i.i.i.i.i.i.i.i.i.i.us.us.us, %bb.b, %bb.a
@@ -5624,7 +5739,7 @@ bb.aa:                                            ; preds = %bb.z
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i
   %.sroa.0.013.us.i.i.i.i = phi ptr [ %.sroa.0.0.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %.sroa.0.010.i.i.i.i, %.lr.ph.i.i.i.i ] ; 2 uses
-  %.sroa.6.012.us.i.i.i.i = phi i64 [ %.sroa.6.8.insert.ext.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %i.el, %.lr.ph.i.i.i.i ]
+  %.sroa.6.012.us.i.i.i.i = phi i64 [ %.sroa.6.12.insert.insert.us.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i ], [ %i.el, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.eq = load i16, ptr %.sroa.0.013.us.i.i.i.i, align 1, !tbaa !211
   %i.er = tail call noundef i16 @llvm.bswap.i16(i16 %i.eq)
   %i.es = zext i16 %i.er to i32                   ; 3 uses
@@ -5708,15 +5823,21 @@ bb.ag:                                            ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.us.not.i.not.i.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_10intersectsEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i.i.i.i.i.i.i.i", label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.us.i.i.i.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i.i.i.i"
-  %i.fz = add nuw nsw i64 %.sroa.6.012.us.i.i.i.i, 4294967295
-  %.sroa.6.8.insert.ext.us.i.i.i.i = and i64 %i.fz, 4294967295 ; 2 uses
+  %2 = and i64 %.sroa.6.012.us.i.i.i.i, 9223372034707292159
+  %i.fz = add nuw nsw i64 %2, 2147483647          ; 2 uses
+  %3 = xor i64 %i.fz, %.sroa.6.012.us.i.i.i.i
+  %.sroa.6.8.insert.ext.us.i.i.i.i = and i64 %3, -9223372034707292160
+  %4 = or i64 %i.fz, 2147483648
+  %5 = add nuw i64 %4, 4294967296
+  %.sroa.6.12.insert.insert.us.i.i.i.i = xor i64 %5, %.sroa.6.8.insert.ext.us.i.i.i.i ; 2 uses
   %.sroa.0.0.us.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.us.i.i.i.i, i64 2
-  %.not.us.i.i.i.i = icmp eq i64 %.sroa.6.8.insert.ext.us.i.i.i.i, 0
+  %6 = and i64 %.sroa.6.12.insert.insert.us.i.i.i.i, 4294967295
+  %.not.us.i.i.i.i = icmp eq i64 %6, 0
   br i1 %.not.us.i.i.i.i, label %"_ZorI13hb_map_iter_tIS0_I16hb_filter_iter_tI13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tE10hb_array_tIKNS3_8OffsetToINS4_9GSUB_impl11LigatureSetINS4_10SmallTypesEEENS3_7NumTypeILb1EtLj2EEEvLb1EEEEERK8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t0ELSQ_0EEZNKSA_22LigatureSubstFormat1_2ISC_E10intersectsEPSL_EUlRSH_E_LSV_0ELSQ_0EERK4$_33TnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NS17_6item_tEEE5valueEvE4typeELSQ_0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardIS17_Efp_EEEOS17_OS1C_.exit", label %.lr.ph.split.us.i.i.i.i, !llvm.loop !75
 
 .lr.ph.split.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i
   %.sroa.0.013.i.i.i.i = phi ptr [ %.sroa.0.0.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %.sroa.0.010.i.i.i.i, %.lr.ph.i.i.i.i ] ; 2 uses
-  %.sroa.6.012.i.i.i.i = phi i64 [ %.sroa.6.8.insert.ext.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %i.el, %.lr.ph.i.i.i.i ]
+  %.sroa.6.012.i.i.i.i = phi i64 [ %.sroa.6.12.insert.insert.i.i.i.i, %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i ], [ %i.el, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.ga = load i16, ptr %.sroa.0.013.i.i.i.i, align 1, !tbaa !211
   %i.gb = tail call noundef i16 @llvm.bswap.i16(i16 %i.ga)
   %i.gc = zext i16 %i.gb to i32                   ; 3 uses
@@ -5761,10 +5882,16 @@ bb.ai:                                            ; preds = %_ZNK12hb_bit_set_t8
   br i1 %.not6.not.i.not.i.i.i, label %"_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_10intersectsEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i.i.i.i.i.i.i.i", label %_ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i
 
 _ZNR9hb_iter_tI10hb_array_tIKN2OT11HBGlyphID16EERS3_EppEv.exit.i.i.i.i: ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i.i.i.i"
-  %i.gy = add nuw nsw i64 %.sroa.6.012.i.i.i.i, 4294967295
-  %.sroa.6.8.insert.ext.i.i.i.i = and i64 %i.gy, 4294967295 ; 2 uses
+  %7 = and i64 %.sroa.6.012.i.i.i.i, 9223372034707292159
+  %i.gy = add nuw nsw i64 %7, 2147483647          ; 2 uses
+  %8 = xor i64 %i.gy, %.sroa.6.012.i.i.i.i
+  %.sroa.6.8.insert.ext.i.i.i.i = and i64 %8, -9223372034707292160
+  %9 = or i64 %i.gy, 2147483648
+  %10 = add nuw i64 %9, 4294967296
+  %.sroa.6.12.insert.insert.i.i.i.i = xor i64 %10, %.sroa.6.8.insert.ext.i.i.i.i ; 2 uses
   %.sroa.0.0.i.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.013.i.i.i.i, i64 2
-  %.not.i.i.i.i = icmp eq i64 %.sroa.6.8.insert.ext.i.i.i.i, 0
+  %11 = and i64 %.sroa.6.12.insert.insert.i.i.i.i, 4294967295
+  %.not.i.i.i.i = icmp eq i64 %11, 0
   br i1 %.not.i.i.i.i, label %"_ZorI13hb_map_iter_tIS0_I16hb_filter_iter_tI13hb_zip_iter_tIN2OT6Layout6Common8Coverage6iter_tE10hb_array_tIKNS3_8OffsetToINS4_9GSUB_impl11LigatureSetINS4_10SmallTypesEEENS3_7NumTypeILb1EtLj2EEEvLb1EEEEERK8hb_set_tRK3$_6LPv0EERK3$_7L24hb_function_sortedness_t0ELSQ_0EEZNKSA_22LigatureSubstFormat1_2ISC_E10intersectsEPSL_EUlRSH_E_LSV_0ELSQ_0EERK4$_33TnPN12hb_enable_ifIXsr17hb_is_iterator_ofIT_NS17_6item_tEEE5valueEvE4typeELSQ_0EEDTclclsr3stdE7forwardIT0_Efp0_Eclsr3stdE7forwardIS17_Efp_EEEOS17_OS1C_.exit", label %.lr.ph.split.i.i.i.i, !llvm.loop !75
 
 "_ZNR9hb_iter_tI13hb_map_iter_tIS0_I10hb_array_tIKN2OT8OffsetToINS2_6Layout9GSUB_impl8LigatureINS4_10SmallTypesEEENS2_7NumTypeILb1EtLj2EEEvLb1EEEE12hb_partial_tILj2EPK4$_40PKNS5_11LigatureSetIS7_EEEL24hb_function_sortedness_t0ELPv0EEZNKSJ_10intersectsEPK8hb_set_tEUlRKS8_E_LSN_0ELSO_0EEbEppEv.exit.i.i.i.i.i.i.i.i.i.i.i.i": ; preds = %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.i.i.i.i", %"_ZNK4$_22clIRPK8hb_set_tRKN2OT11HBGlyphID16EEEN10_hb_head_tIbJDTcl4implclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_Ecv11hb_priorityILj16EE_EEEEE4typeEOSA_OSB_.exit.us.i.i.i.i"
@@ -6167,7 +6294,7 @@ bb.c:                                             ; preds = %.lr.ph, %_ZN9hb_ite
   %i.r = phi i32 [ -1, %.lr.ph ], [ %.131, %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit ] ; 6 uses
   %.03782 = phi ptr [ %i.k, %.lr.ph ], [ %i.as, %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit ] ; 3 uses
   %.sroa.0.081 = phi ptr [ %i.k, %.lr.ph ], [ %.sroa.0.1, %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit ] ; 4 uses
-  %.sroa.8.080 = phi i64 [ %i.n, %.lr.ph ], [ %.sroa.8.1, %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit ] ; 4 uses
+  %.sroa.8.080 = phi i64 [ %i.n, %.lr.ph ], [ %.sroa.8.1, %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit ] ; 5 uses
   %i.s = and i64 %.sroa.8.080, 4294967295
   %.not.i.i.i = icmp eq i64 %i.s, 0               ; 2 uses
   %spec.select.i.i.i = select i1 %.not.i.i.i, ptr @_hb_Null_OT_RangeRecord, ptr %.sroa.0.081, !prof !111
@@ -6182,8 +6309,11 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not.i.i.i, label %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit, label %bb.e, !prof !111
 
 bb.e:                                             ; preds = %bb.d
-  %i.y = add i64 %.sroa.8.080, 4294967295
-  %.sroa.8.12.insert.insert = or i64 %i.y, 4294967296
+  %3 = and i64 %.sroa.8.080, 9223372034707292159
+  %i.y = add nuw i64 %3, 6442450943
+  %4 = and i64 %.sroa.8.080, -9223372034707292160
+  %5 = xor i64 %4, %i.y
+  %.sroa.8.12.insert.insert = xor i64 %5, 2147483648
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.0.081, i64 6
   br label %_ZN9hb_iter_tI17hb_sorted_array_tIKN2OT6Layout6Common11RangeRecordINS2_10SmallTypesEEEERS7_EppEi.exit
 

@@ -203,8 +203,8 @@ bb.a:
   %i.a = alloca i8, align 1                       ; 5 uses
   %34 = alloca %"class.absl::lts_20260526::Status", align 8 ; 7 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 9 uses
-  %i.c = load i64, ptr %i.b, align 8              ; 4 uses
-  %i.d = and i64 %i.c, 255                        ; 3 uses
+  %i.c = load i64, ptr %i.b, align 8              ; 5 uses
+  %i.d = and i64 %i.c, 255                        ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.d         ; 4 uses
   %i.e = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.f = or i64 %i.e, %notmask.i.i.i.i
@@ -225,10 +225,12 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i.i, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.l = and i64 %i.c, -256
-  %i.m = add i64 %i.l, -131072
-  %35 = or disjoint i64 %i.m, %i.d
-  store i64 %35, ptr %i.b, align 8
+  %i.l = and i64 %i.c, 9223372036854775553
+  %i.m = add nuw i64 %i.l, 9223372036854644736
+  %35 = and i64 %i.c, -9223372036854775808
+  %36 = xor i64 %35, %i.m
+  %37 = xor i64 %36, -9223372036854775808
+  store i64 %37, ptr %i.b, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit
 
 bb.e:                                             ; preds = %bb.b
@@ -238,8 +240,8 @@ bb.e:                                             ; preds = %bb.b
 
 _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit: ; preds = %bb.a, %bb.c, %bb.d, %bb.e
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 6 uses
-  %i.p = load i64, ptr %i.o, align 8              ; 4 uses
-  %i.q = and i64 %i.p, 255                        ; 3 uses
+  %i.p = load i64, ptr %i.o, align 8              ; 5 uses
+  %i.q = and i64 %i.p, 255                        ; 2 uses
   %notmask.i.i.i.i167 = shl nsw i64 -1, %i.q      ; 4 uses
   %i.r = add nsw i64 %notmask.i.i.i.i167, 281474976710655
   %i.s = or i64 %i.r, %notmask.i.i.i.i167
@@ -260,10 +262,12 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not.i.i168, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit169, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.y = and i64 %i.p, -256
-  %i.z = add i64 %i.y, -131072
-  %36 = or disjoint i64 %i.z, %i.q
-  store i64 %36, ptr %i.o, align 8
+  %i.y = and i64 %i.p, 9223372036854775553
+  %i.z = add nuw i64 %i.y, 9223372036854644736
+  %38 = and i64 %i.p, -9223372036854775808
+  %39 = xor i64 %38, %i.z
+  %40 = xor i64 %39, -9223372036854775808
+  store i64 %40, ptr %i.o, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit169
 
 bb.i:                                             ; preds = %bb.f

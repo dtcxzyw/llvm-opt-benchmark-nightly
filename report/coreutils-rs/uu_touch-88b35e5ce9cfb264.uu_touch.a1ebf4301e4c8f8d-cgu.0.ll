@@ -204,7 +204,13 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.aa, label %bb.f, label %bb.g
 
 bb.e:                                             ; preds = %bb.c
-  %.sroa.028.0.insert.insert.i.a = add i32 %0, -16777216
+  %2 = and i32 %0, 2139029504
+  %.sroa.028.0.insert.insert.i.a = add nuw i32 %2, 2130706432
+  %3 = and i32 %0, -2139095040
+  %4 = xor i32 %.sroa.028.0.insert.insert.i.a, %3
+  %.sroa.028.0.insert.ext.i = and i32 %0, 65535
+  %5 = or disjoint i32 %4, %.sroa.028.0.insert.ext.i
+  %.sroa.028.0.insert.insert.i = xor i32 %5, -2147483648
   br label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit
 
 bb.f:                                             ; preds = %bb.d
@@ -262,10 +268,12 @@ bb.k:                                             ; preds = %bb.a
   br i1 %i.ao, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.thread.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i33, %bb.k
-  %i.ap = and i32 %0, -16777216
-  %.sroa.528.0.insert.shift.i = add i32 %i.ap, 16777216
-  %i.aq = and i32 %0, 16777215
-  %.sroa.026.0.insert.insert.i = or disjoint i32 %.sroa.528.0.insert.shift.i, %i.aq
+  %i.ap = and i32 %0, 2139029504
+  %.sroa.528.0.insert.shift.i = add nuw i32 %i.ap, 16777216
+  %6 = and i32 %0, -2139095040
+  %.sroa.427.0.insert.insert.i = xor i32 %.sroa.528.0.insert.shift.i, %6
+  %i.aq = and i32 %0, 65535
+  %.sroa.026.0.insert.insert.i = or disjoint i32 %.sroa.427.0.insert.insert.i, %i.aq
   br label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit
 
 bb.m:                                             ; preds = %bb.k
@@ -303,10 +311,10 @@ bb.o:                                             ; preds = %bb.n
   br i1 %or.cond37.not.i, label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit, label %bb.p, !prof !19
 
 .thread.i:                                        ; preds = %bb.n, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.thread.i
-  %.sroa.424.0.insert.ext.i = add i32 %0, 65536
-  %.sroa.424.0.insert.shift.i = and i32 %.sroa.424.0.insert.ext.i, 16711680
-  %.sroa.023.0.insert.ext.i = and i32 %0, 65535
-  %.sroa.424.0.insert.insert.i = or disjoint i32 %.sroa.023.0.insert.ext.i, %.sroa.424.0.insert.shift.i
+  %7 = and i32 %0, 8355839
+  %8 = add nuw nsw i32 %7, 65536
+  %.sroa.023.0.insert.ext.i = and i32 %0, 8421376
+  %.sroa.424.0.insert.insert.i = xor i32 %8, %.sroa.023.0.insert.ext.i
   %.sroa.023.0.insert.insert.i = or disjoint i32 %.sroa.424.0.insert.insert.i, 16777216
   br label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit
 
@@ -316,7 +324,7 @@ bb.p:                                             ; preds = %bb.o
   br label %_RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit
 
 _RNvMNtNtCscxuc9kp9KZq_9jiff_core5civil4dateNtB2_4Date9yesterday.exit: ; preds = %bb.p, %.thread.i, %bb.o, %bb.l, %bb.j, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i, %bb.f, %bb.e, %bb.b, %bb.a, %bb.q
-  %.sroa.6.0 = phi i32 [ %0, %bb.a ], [ %.sroa.0.0.insert.insert.i, %bb.q ], [ 8447, %bb.f ], [ 6399, %bb.b ], [ %.sroa.028.0.insert.insert.i.a, %bb.e ], [ %.sroa.022.0.insert.insert.i, %bb.j ], [ %.sroa.025.0.insert.insert.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i ], [ %.sroa.026.0.insert.insert.i, %bb.l ], [ %.sroa.020.0.insert.insert.i, %bb.p ], [ %.sroa.023.0.insert.insert.i, %.thread.i ], [ 8447, %bb.o ]
+  %.sroa.6.0 = phi i32 [ %0, %bb.a ], [ %.sroa.0.0.insert.insert.i, %bb.q ], [ 8447, %bb.f ], [ 6399, %bb.b ], [ %.sroa.028.0.insert.insert.i, %bb.e ], [ %.sroa.022.0.insert.insert.i, %bb.j ], [ %.sroa.025.0.insert.insert.i, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i ], [ %.sroa.026.0.insert.insert.i, %bb.l ], [ %.sroa.020.0.insert.insert.i, %bb.p ], [ %.sroa.023.0.insert.insert.i, %.thread.i ], [ 8447, %bb.o ]
   %.sroa.06.0 = phi i16 [ 0, %bb.a ], [ 0, %bb.q ], [ 1, %bb.f ], [ 1, %bb.b ], [ 0, %bb.e ], [ 0, %bb.j ], [ 0, %_RNvNtCscxuc9kp9KZq_9jiff_core5civil13days_in_month.exit.i ], [ 0, %bb.l ], [ 0, %bb.p ], [ 0, %.thread.i ], [ 1, %bb.o ]
   %.sroa.6.0.insert.ext = zext i32 %.sroa.6.0 to i48
   %.sroa.6.0.insert.shift = shl nuw i48 %.sroa.6.0.insert.ext, 16

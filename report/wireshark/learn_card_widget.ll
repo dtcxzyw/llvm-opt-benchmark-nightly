@@ -202,12 +202,13 @@ _ZN15LearnCardWidget8LinkTypeD2Ev.exit:           ; preds = %_ZN7QStringD2Ev.exi
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #21
   call void @_ZN10QJsonValueD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable_or_null(24) %16) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #21
-  %i.hm = and i64 %.sroa.6694.0716, -2
-  %i.hn = add i64 %i.hm, 2                        ; 2 uses
-  %i.ho = and i64 %.sroa.6694.0716, 1
-  %66 = or disjoint i64 %i.hn, %i.ho
-  %.not721 = icmp eq i64 %i.hn, %i.bk
-  br i1 %.not721, label %._crit_edge, label %bb.aw
+  %i.hm = and i64 %.sroa.6694.0716, 9223372036854775806
+  %i.hn = add nuw i64 %i.hm, 2
+  %i.ho = and i64 %.sroa.6694.0716, -9223372036854775807
+  %66 = xor i64 %i.hn, %i.ho                      ; 2 uses
+  %.unshifted.i.i = xor i64 %66, %i.bk
+  %67 = icmp ugt i64 %.unshifted.i.i, 1
+  br i1 %67, label %bb.aw, label %._crit_edge
 
 bb.di:                                            ; preds = %_ZNK17QArrayDataPointerIN15LearnCardWidget8LinkTypeEE11needsDetachEv.exit.thread.i.i.i.i.i, %bb.dd
   %i.hp = landingpad { ptr, i32 }
@@ -373,7 +374,7 @@ bb.dw:                                            ; preds = %_ZN17QArrayDataPoin
   br label %bb.gt
 
 bb.dx:                                            ; preds = %.lr.ph719, %_ZN15LearnCardWidget10ButtonTypeD2Ev.exit
-  %.sroa.6621.0717 = phi i64 [ 0, %.lr.ph719 ], [ %67, %_ZN15LearnCardWidget10ButtonTypeD2Ev.exit ] ; 3 uses
+  %.sroa.6621.0717 = phi i64 [ 0, %.lr.ph719 ], [ %68, %_ZN15LearnCardWidget10ButtonTypeD2Ev.exit ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #21
   store ptr %38, ptr %42, align 8
@@ -776,12 +777,13 @@ _ZN15LearnCardWidget10ButtonTypeD2Ev.exit:        ; preds = %_ZN7QStringD2Ev.exi
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #21
   call void @_ZN10QJsonValueD1Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable_or_null(24) %41) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %41) #21
-  %i.ov = and i64 %.sroa.6621.0717, -2
-  %i.ow = add i64 %i.ov, 2                        ; 2 uses
-  %i.ox = and i64 %.sroa.6621.0717, 1
-  %67 = or disjoint i64 %i.ow, %i.ox
-  %.not723 = icmp eq i64 %i.ow, %i.hy
-  br i1 %.not723, label %._crit_edge720, label %bb.dx
+  %i.ov = and i64 %.sroa.6621.0717, 9223372036854775806
+  %i.ow = add nuw i64 %i.ov, 2
+  %i.ox = and i64 %.sroa.6621.0717, -9223372036854775807
+  %68 = xor i64 %i.ow, %i.ox                      ; 2 uses
+  %.unshifted.i.i338 = xor i64 %68, %i.hy
+  %69 = icmp ugt i64 %.unshifted.i.i338, 1
+  br i1 %69, label %bb.dx, label %._crit_edge720
 
 bb.gq:                                            ; preds = %_ZNK17QArrayDataPointerIN15LearnCardWidget10ButtonTypeEE11needsDetachEv.exit.thread.i.i.i.i.i, %bb.gm
   %i.oy = landingpad { ptr, i32 }

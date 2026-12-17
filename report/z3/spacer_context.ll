@@ -205,12 +205,13 @@ _ZNK15ref_vector_coreI3app19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit8
 bb.o:                                             ; preds = %_ZNK15ref_vector_coreI3app19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit81.thread
   %i.cr = getelementptr inbounds nuw i8, ptr %i.av, i64 104 ; 4 uses
   %i.cs = load i32, ptr %i.cr, align 8            ; 2 uses
-  %i.ct = add i32 %i.cs, 1
-  %i.cu = and i32 %i.ct, 65535                    ; 2 uses
-  %5 = and i32 %i.cs, -65536
-  %6 = or disjoint i32 %i.cu, %5
+  %5 = and i32 %i.cs, 2147450879
+  %i.ct = add nuw nsw i32 %5, 1
+  %i.cu = and i32 %i.cs, -2147450880
+  %6 = xor i32 %i.ct, %i.cu                       ; 2 uses
   store i32 %6, ptr %i.cr, align 8
-  %i.cv = icmp samesign ugt i32 %i.cu, 99
+  %7 = and i32 %6, 65532
+  %i.cv = icmp samesign ugt i32 %7, 99
   br i1 %i.cv, label %bb.p, label %.critedge
 
 bb.p:                                             ; preds = %bb.o
@@ -613,14 +614,15 @@ _ZNSolsEd.exit332:                                ; preds = %bb.z
           to label %bb.aa unwind label %.loopexit.split-lp733.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.aa:                                            ; preds = %bb.o, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit323, %_ZNSolsEd.exit332
-  %i.gs = load i64, ptr %i.ec, align 8            ; 3 uses
-  %i.gt = add i64 %i.gs, 1
-  %i.gu = and i64 %i.gt, 65535
-  %14 = and i64 %i.gs, -4294967296
-  %15 = or disjoint i64 %i.gu, %14
-  %16 = add i64 %i.gs, 65536
-  %17 = and i64 %16, 4294901760
-  %i.gv = or disjoint i64 %15, %17
+  %i.gs = load i64, ptr %i.ec, align 8            ; 2 uses
+  %14 = and i64 %i.gs, 9223372036854743039        ; 2 uses
+  %i.gt = add nuw nsw i64 %14, 1
+  %i.gu = and i64 %i.gs, -9223372036854743040
+  %15 = add nuw i64 %14, 65537
+  %16 = and i64 %15, 4294901760
+  %.masked.i = and i64 %i.gt, 9223372032559874047
+  %17 = xor i64 %.masked.i, %i.gu
+  %i.gv = or disjoint i64 %17, %16
   store i64 %i.gv, ptr %i.ec, align 8
   %i.gw = getelementptr inbounds nuw i8, ptr %1, i64 80
   store i32 0, ptr %i.gw, align 8, !tbaa !163
@@ -1023,14 +1025,15 @@ bb.gl:                                            ; preds = %bb.gj, %bb.gk
 
 bb.gm:                                            ; preds = %bb.gl
   %i.agk = getelementptr inbounds nuw i8, ptr %i.agj, i64 72 ; 2 uses
-  %i.agl = load i64, ptr %i.agk, align 8          ; 3 uses
-  %i.agm = add i64 %i.agl, 1
-  %i.agn = and i64 %i.agm, 65535
-  %18 = and i64 %i.agl, -4294967296
-  %19 = or disjoint i64 %i.agn, %18
-  %20 = add i64 %i.agl, 65536
-  %21 = and i64 %20, 4294901760
-  %i.ago = or disjoint i64 %19, %21
+  %i.agl = load i64, ptr %i.agk, align 8          ; 2 uses
+  %18 = and i64 %i.agl, 9223372036854743039       ; 2 uses
+  %i.agm = add nuw nsw i64 %18, 1
+  %i.agn = and i64 %i.agl, -9223372036854743040
+  %19 = add nuw i64 %18, 65537
+  %20 = and i64 %19, 4294901760
+  %.masked.i542 = and i64 %i.agm, 9223372032559874047
+  %21 = xor i64 %.masked.i542, %i.agn
+  %i.ago = or disjoint i64 %21, %20
   store i64 %i.ago, ptr %i.agk, align 8
   %i.agp = getelementptr inbounds nuw i8, ptr %i.agj, i64 80
   store i32 0, ptr %i.agp, align 8, !tbaa !163
@@ -1409,14 +1412,15 @@ bb.hb:                                            ; preds = %_ZN6bufferIPN6space
   br label %.loopexit.split-lp
 
 .thread:                                          ; preds = %bb.gw, %.critedge251, %bb.gy, %bb.hb, %bb.gv
-  %i.ald = load i64, ptr %i.ec, align 8           ; 3 uses
-  %i.ale = add i64 %i.ald, 1
-  %i.alf = and i64 %i.ale, 65535
-  %22 = and i64 %i.ald, -4294967296
-  %23 = or disjoint i64 %i.alf, %22
-  %24 = add i64 %i.ald, 65536
-  %25 = and i64 %24, 4294901760
-  %i.alg = or disjoint i64 %23, %25
+  %i.ald = load i64, ptr %i.ec, align 8           ; 2 uses
+  %22 = and i64 %i.ald, 9223372036854743039       ; 2 uses
+  %i.ale = add nuw nsw i64 %22, 1
+  %i.alf = and i64 %i.ald, -9223372036854743040
+  %23 = add nuw i64 %22, 65537
+  %24 = and i64 %23, 4294901760
+  %.masked.i587 = and i64 %i.ale, 9223372032559874047
+  %25 = xor i64 %.masked.i587, %i.alf
+  %i.alg = or disjoint i64 %25, %24
   store i64 %i.alg, ptr %i.ec, align 8
   %i.alh = getelementptr inbounds nuw i8, ptr %1, i64 80
   store i32 0, ptr %i.alh, align 8, !tbaa !163
@@ -1819,10 +1823,10 @@ bb.q:                                             ; preds = %bb.m, %_ZN14parray_
   %.163 = phi ptr [ %i.bh, %bb.m ], [ %.062, %_ZN14parray_managerIN11ast_manager17expr_array_configEE6expandERPP4expr.exit ], [ %i.bh, %bb.o ], [ %i.bh, %bb.p ]
   %.0 = phi i32 [ %i.bf, %bb.m ], [ %i.ee, %_ZN14parray_managerIN11ast_manager17expr_array_configEE6expandERPP4expr.exit ], [ %i.ei, %bb.o ], [ %i.bf, %bb.p ]
   %i.en = load i32, ptr %i.bd, align 8            ; 2 uses
-  %2 = add i32 %i.en, 1
-  %3 = and i32 %2, 1073741823
-  %i.eo = and i32 %i.en, -1073741824
-  %4 = or disjoint i32 %3, %i.eo
+  %2 = and i32 %i.en, 1610612735
+  %3 = add nuw nsw i32 %2, 1
+  %i.eo = and i32 %i.en, -1610612736
+  %4 = xor i32 %3, %i.eo
   store i32 %4, ptr %i.bd, align 8
   store ptr %i.bd, ptr %i.bg, align 8, !tbaa !164
   %i.ep = load i32, ptr %i.bd, align 8

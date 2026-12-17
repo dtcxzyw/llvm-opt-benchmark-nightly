@@ -205,8 +205,8 @@ _ZNSt6vectorIN5Darts15DoubleArrayImplIvvivE16result_pair_typeESaIS3_EEC2EmRKS4_.
 ._crit_edge219:                                   ; preds = %_ZNK5Darts15DoubleArrayImplIvvivE18commonPrefixSearchINS1_16result_pair_typeEEEmPKcPT_mmm.exit, %_ZNSt6vectorIN5Darts15DoubleArrayImplIvvivE16result_pair_typeESaIS3_EEC2EmRKS4_.exit
   %i.du = phi i32 [ 0, %_ZNSt6vectorIN5Darts15DoubleArrayImplIvvivE16result_pair_typeESaIS3_EEC2EmRKS4_.exit ], [ %.sroa.speculated, %_ZNK5Darts15DoubleArrayImplIvvivE18commonPrefixSearchINS1_16result_pair_typeEEEmPKcPT_mmm.exit ] ; 3 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
-  %i.dw = load i64, ptr %i.dv, align 8            ; 4 uses
-  %i.dx = and i64 %i.dw, 255                      ; 3 uses
+  %i.dw = load i64, ptr %i.dv, align 8            ; 5 uses
+  %i.dx = and i64 %i.dw, 255                      ; 2 uses
   %notmask.i.i.i.i = shl nsw i64 -1, %i.dx        ; 4 uses
   %i.dy = add nsw i64 %notmask.i.i.i.i, 281474976710655
   %i.dz = or i64 %i.dy, %notmask.i.i.i.i
@@ -227,10 +227,12 @@ bb.z:                                             ; preds = %bb.y
   br i1 %.not.i.i68, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
-  %i.ef = and i64 %i.dw, -256
-  %i.eg = add i64 %i.ef, -131072
-  %6 = or disjoint i64 %i.eg, %i.dx
-  store i64 %6, ptr %i.dv, align 8
+  %i.ef = and i64 %i.dw, 9223372036854775553
+  %i.eg = add nuw i64 %i.ef, 9223372036854644736
+  %6 = and i64 %i.dw, -9223372036854775808
+  %7 = xor i64 %6, %i.eg
+  %8 = xor i64 %7, -9223372036854775808
+  store i64 %8, ptr %i.dv, align 8
   br label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashMapPolicyISt17basic_string_viewIcSt11char_traitsIcEEiEEJEE5clearEv.exit
 
 bb.ab:                                            ; preds = %bb.y

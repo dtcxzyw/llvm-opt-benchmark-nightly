@@ -205,28 +205,35 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph.i
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 928
   %i.bk = load i32, ptr %i.bj, align 8, !tbaa !537
   %spec.select.i = icmp ult i32 %i.bk, 2
-  br i1 %spec.select.i, label %bb.t, label %bb.u
+  br i1 %spec.select.i, label %bb.t, label %12
 
 bb.t:                                             ; preds = %bb.s
   %i.bl = getelementptr inbounds nuw i8, ptr %3, i64 104
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !871
   %.not24 = icmp eq ptr %i.bm, null
-  br i1 %.not24, label %bb.z, label %bb.u
+  br i1 %.not24, label %bb.z, label %12
 
-bb.u:                                             ; preds = %bb.t, %bb.s
+12:                                               ; preds = %bb.t, %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #35
-  %12 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %.val = load i64, ptr %12, align 4, !tbaa !100  ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %3, i64 20
-  %.val28 = load i64, ptr %13, align 4, !tbaa !100 ; 4 uses
+  %13 = getelementptr inbounds nuw i8, ptr %3, i64 12
+  %.val = load i64, ptr %13, align 4, !tbaa !100  ; 2 uses
+  %14 = getelementptr inbounds nuw i8, ptr %3, i64 20
+  %.val28 = load i64, ptr %14, align 4, !tbaa !100 ; 4 uses
   %.sroa.0.sroa.0.0.extract.trunc.i = trunc i64 %.val to i32
   %.sroa.4.8.extract.trunc.i = trunc i64 %.val28 to i32
   %.not.i32 = icmp eq i32 %.sroa.0.sroa.0.0.extract.trunc.i, %.sroa.4.8.extract.trunc.i
-  %14 = and i64 %.val28, -4294967296
-  %.sroa.5.0.insert.shift.i = add i64 %14, -12884901888
-  %.sroa.04.0.insert.ext.i = and i64 %.val28, 4294967295
-  %.sroa.04.0.insert.insert.i = or disjoint i64 %.sroa.5.0.insert.shift.i, %.sroa.04.0.insert.ext.i
-  %.sroa.0.sroa.4.0.in.in.i = select i1 %.not.i32, i64 %.val, i64 %.sroa.04.0.insert.insert.i
+  br i1 %.not.i32, label %bb.u, label %15
+
+15:                                               ; preds = %12
+  %16 = and i64 %.val28, 9223372034707292159
+  %17 = add nuw i64 %16, 9223372023969873920
+  %18 = and i64 %.val28, -9223372034707292160
+  %19 = xor i64 %18, %17
+  %.sroa.04.0.insert.insert.i = xor i64 %19, -9223372036854775808
+  br label %bb.u
+
+bb.u:                                             ; preds = %12, %15
+  %.sroa.0.sroa.4.0.in.in.i = phi i64 [ %.sroa.04.0.insert.insert.i, %15 ], [ %.val, %12 ]
   store i64 %.sroa.0.sroa.4.0.in.in.i, ptr %8, align 8
   %i.bn = getelementptr inbounds nuw i8, ptr %8, i64 8
   store i64 %.val28, ptr %i.bn, align 8
@@ -629,10 +636,10 @@ _ZN4Luau3getINS_8FreeTypeEEEPKT_PKNS_4TypeE.exit:
   %.sroa.02.0.copyload = load ptr, ptr %i.c, align 8, !tbaa !290
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 12
   %.sroa.0.0.copyload = load i64, ptr %i.d, align 4, !tbaa !100 ; 2 uses
-  %.sroa.2.0.extract.shift.i = and i64 %.sroa.0.0.copyload, -4294967296
-  %i.e = add i64 %.sroa.0.0.copyload, 5000
-  %.sroa.01.0.insert.ext.i = and i64 %i.e, 4294967295
-  %.sroa.01.0.insert.insert.i = or disjoint i64 %.sroa.01.0.insert.ext.i, %.sroa.2.0.extract.shift.i
+  %.sroa.2.0.extract.shift.i = and i64 %.sroa.0.0.copyload, 9223372034707292159
+  %i.e = add nuw nsw i64 %.sroa.2.0.extract.shift.i, 5000
+  %.sroa.01.0.insert.ext.i = and i64 %.sroa.0.0.copyload, -9223372034707292160
+  %.sroa.01.0.insert.insert.i = xor i64 %i.e, %.sroa.01.0.insert.ext.i
   %i.f = tail call noundef ptr @_ZN4Luau9TypeArena9freshTypeENS_7NotNullINS_12BuiltinTypesEEENS_9TypeLevelE(ptr noundef nonnull align 8 dereferenceable(184) %i.b, ptr %.sroa.02.0.copyload, i64 %.sroa.01.0.insert.insert.i)
   ret ptr %i.f
 }
@@ -649,10 +656,10 @@ _ZN4Luau3getINS_12FreeTypePackEEEPKT_PKNS_11TypePackVarE.exit:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #35
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 12
   %.sroa.0.0.copyload = load i64, ptr %i.a, align 4, !tbaa !100 ; 2 uses
-  %.sroa.2.0.extract.shift.i = and i64 %.sroa.0.0.copyload, -4294967296
-  %i.b = add i64 %.sroa.0.0.copyload, 5000
-  %.sroa.01.0.insert.ext.i = and i64 %i.b, 4294967295
-  %.sroa.01.0.insert.insert.i = or disjoint i64 %.sroa.01.0.insert.ext.i, %.sroa.2.0.extract.shift.i
+  %.sroa.2.0.extract.shift.i = and i64 %.sroa.0.0.copyload, 9223372034707292159
+  %i.b = add nuw nsw i64 %.sroa.2.0.extract.shift.i, 5000
+  %.sroa.01.0.insert.ext.i = and i64 %.sroa.0.0.copyload, -9223372034707292160
+  %.sroa.01.0.insert.insert.i = xor i64 %i.b, %.sroa.01.0.insert.ext.i
   call void @_ZN4Luau12FreeTypePackC1ENS_9TypeLevelE(ptr noundef nonnull align 8 dereferenceable(25) %5, i64 %.sroa.01.0.insert.insert.i)
   store i32 2, ptr %4, align 8, !tbaa !542
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses

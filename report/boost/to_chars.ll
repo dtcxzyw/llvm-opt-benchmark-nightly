@@ -206,7 +206,7 @@ bb.f:                                             ; preds = %bb.e, %bb.b
 
 _ZZN5boost8charconv6detail10to_decimalIdNS1_22dragonbox_float_traitsIdEEJEEEDaNS1_33dragonbox_signed_significand_bitsIT_T0_EEjDpT1_ENKUlNS1_11policy_impl26decimal_to_binary_rounding15nearest_to_evenEE_clESD_.exit: ; preds = %bb.d, %bb.f
   %.pn.i = phi { i64, i64 } [ %i.r, %bb.d ], [ %i.v, %bb.f ] ; 2 uses
-  %i.w = extractvalue { i64, i64 } %.pn.i, 1
+  %i.w = extractvalue { i64, i64 } %.pn.i, 1      ; 2 uses
   %i.x = lshr i64 %i.j, 31
   %.sroa.4.12.insert.shift = and i64 %i.x, 4294967296 ; 2 uses
   %.sroa.4.12.insert.insert = or i64 %i.w, %.sroa.4.12.insert.shift ; 5 uses
@@ -340,25 +340,34 @@ _ZN5boost8charconv6detail10num_digitsImEEiT_.exit: ; preds = %bb.n, %bb.o, %bb.p
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader
   %i.bd = udiv i64 %i.y, 10                       ; 2 uses
-  %i.be = add i64 %.sroa.4.12.insert.insert, 1    ; 2 uses
+  %5 = and i64 %.sroa.4.12.insert.insert, 9223372034707292159
+  %i.be = add nuw nsw i64 %5, 1
+  %6 = and i64 %i.w, -9223372034707292160
+  %.sroa.1631.8.insert.insert.prol = xor i64 %i.be, %6 ; 2 uses
   %i.bf = add nsw i32 %.0.i125, -1
   br label %.lr.ph.prol.loopexit
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
   %.0137.unr = phi i32 [ %.0.i125, %.lr.ph.preheader ], [ %i.bf, %.lr.ph.prol ]
   %.sroa.022.0136.unr = phi i64 [ %i.y, %.lr.ph.preheader ], [ %i.bd, %.lr.ph.prol ]
-  %.sroa.1631.0135.unr = phi i64 [ %.sroa.4.12.insert.insert, %.lr.ph.preheader ], [ %i.be, %.lr.ph.prol ]
+  %.sroa.1631.0135.unr = phi i64 [ %.sroa.4.12.insert.insert, %.lr.ph.preheader ], [ %.sroa.1631.8.insert.insert.prol, %.lr.ph.prol ]
   %.lcssa185.unr = phi i64 [ poison, %.lr.ph.preheader ], [ %i.bd, %.lr.ph.prol ]
-  %.lcssa184.unr = phi i64 [ poison, %.lr.ph.preheader ], [ %i.be, %.lr.ph.prol ]
+  %.lcssa184.unr = phi i64 [ poison, %.lr.ph.preheader ], [ %.sroa.1631.8.insert.insert.prol, %.lr.ph.prol ]
   %i.bg = icmp eq i32 %i.bc, %4
   br i1 %i.bg, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph
   %.0137 = phi i32 [ %i.bj, %.lr.ph ], [ %.0137.unr, %.lr.ph.prol.loopexit ]
   %.sroa.022.0136 = phi i64 [ %i.bh, %.lr.ph ], [ %.sroa.022.0136.unr, %.lr.ph.prol.loopexit ]
-  %.sroa.1631.0135 = phi i64 [ %i.bi, %.lr.ph ], [ %.sroa.1631.0135.unr, %.lr.ph.prol.loopexit ]
+  %.sroa.1631.0135 = phi i64 [ %.sroa.1631.8.insert.insert.1, %.lr.ph ], [ %.sroa.1631.0135.unr, %.lr.ph.prol.loopexit ] ; 2 uses
+  %7 = and i64 %.sroa.1631.0135, 9223372034707292159
+  %8 = add nuw nsw i64 %7, 1                      ; 2 uses
+  %.sroa.1631.8.insert.insert = xor i64 %8, %.sroa.1631.0135
   %i.bh = udiv i64 %.sroa.022.0136, 100           ; 2 uses
-  %i.bi = add i64 %.sroa.1631.0135, 2             ; 2 uses
+  %9 = and i64 %8, 9223372034707292159
+  %i.bi = add nuw nsw i64 %9, 1
+  %10 = and i64 %.sroa.1631.8.insert.insert, -9223372034707292160
+  %.sroa.1631.8.insert.insert.1 = xor i64 %i.bi, %10 ; 2 uses
   %i.bj = add nsw i32 %.0137, -2                  ; 2 uses
   %i.bk = icmp sgt i32 %i.bj, %i.az
   br i1 %i.bk, label %.lr.ph, label %._crit_edge.thread, !llvm.loop !75
@@ -369,10 +378,13 @@ _ZN5boost8charconv6detail10num_digitsImEEiT_.exit: ; preds = %bb.n, %bb.o, %bb.p
 
 ._crit_edge.thread:                               ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %._crit_edge
   %.sroa.022.0.lcssa170 = phi i64 [ %i.y, %._crit_edge ], [ %.lcssa185.unr, %.lr.ph.prol.loopexit ], [ %i.bh, %.lr.ph ] ; 2 uses
-  %.sroa.1631.0.lcssa169 = phi i64 [ %.sroa.4.12.insert.insert, %._crit_edge ], [ %.lcssa184.unr, %.lr.ph.prol.loopexit ], [ %i.bi, %.lr.ph ]
+  %.sroa.1631.0.lcssa169 = phi i64 [ %.sroa.4.12.insert.insert, %._crit_edge ], [ %.lcssa184.unr, %.lr.ph.prol.loopexit ], [ %.sroa.1631.8.insert.insert.1, %.lr.ph ] ; 2 uses
   %i.bm = urem i64 %.sroa.022.0.lcssa170, 10
   %i.bn = udiv i64 %.sroa.022.0.lcssa170, 10
-  %i.bo = add i64 %.sroa.1631.0.lcssa169, 1
+  %11 = and i64 %.sroa.1631.0.lcssa169, 9223372034707292159
+  %i.bo = add nuw nsw i64 %11, 1
+  %12 = and i64 %.sroa.1631.0.lcssa169, -9223372034707292160
+  %.sroa.1631.8.insert.insert37 = xor i64 %i.bo, %12
   %i.bp = add nsw i32 %4, 1
   %i.bq = icmp samesign ugt i64 %i.bm, 4
   %i.br = zext i1 %i.bq to i64
@@ -380,7 +392,7 @@ _ZN5boost8charconv6detail10num_digitsImEEiT_.exit: ; preds = %bb.n, %bb.o, %bb.p
   br label %bb.ad
 
 bb.ad:                                            ; preds = %._crit_edge.thread, %._crit_edge
-  %.sroa.1631.1 = phi i64 [ %i.bo, %._crit_edge.thread ], [ %.sroa.4.12.insert.insert, %._crit_edge ] ; 2 uses
+  %.sroa.1631.1 = phi i64 [ %.sroa.1631.8.insert.insert37, %._crit_edge.thread ], [ %.sroa.4.12.insert.insert, %._crit_edge ] ; 2 uses
   %.sroa.022.2 = phi i64 [ %spec.select, %._crit_edge.thread ], [ %i.y, %._crit_edge ] ; 3 uses
   %.1 = phi i32 [ %i.bp, %._crit_edge.thread ], [ %.0.i125, %._crit_edge ] ; 2 uses
   %i.bs = icmp eq i32 %3, 3
@@ -392,16 +404,19 @@ bb.ad:                                            ; preds = %._crit_edge.thread,
 .lr.ph144:                                        ; preds = %bb.ad, %.lr.ph144
   %.2143 = phi i32 [ %i.bx, %.lr.ph144 ], [ %.1, %bb.ad ]
   %.sroa.022.3142 = phi i64 [ %i.bv, %.lr.ph144 ], [ %.sroa.022.2, %bb.ad ]
-  %.sroa.1631.2141 = phi i64 [ %i.bw, %.lr.ph144 ], [ %.sroa.1631.1, %bb.ad ]
+  %.sroa.1631.2141 = phi i64 [ %.sroa.1631.8.insert.insert43, %.lr.ph144 ], [ %.sroa.1631.1, %bb.ad ] ; 2 uses
   %i.bv = udiv exact i64 %.sroa.022.3142, 10      ; 3 uses
-  %i.bw = add i64 %.sroa.1631.2141, 1             ; 2 uses
+  %13 = and i64 %.sroa.1631.2141, 9223372034707292159
+  %i.bw = add nuw nsw i64 %13, 1
+  %14 = and i64 %.sroa.1631.2141, -9223372034707292160
+  %.sroa.1631.8.insert.insert43 = xor i64 %i.bw, %14 ; 2 uses
   %i.bx = add nsw i32 %.2143, -1                  ; 2 uses
   %i.by = urem i64 %i.bv, 10
   %i.bz = icmp eq i64 %i.by, 0
   br i1 %i.bz, label %.lr.ph144, label %.loopexit, !llvm.loop !76
 
 .loopexit:                                        ; preds = %.lr.ph144, %bb.ad, %_ZN5boost8charconv6detail10num_digitsImEEiT_.exit
-  %.sroa.1631.3 = phi i64 [ %.sroa.4.12.insert.insert, %_ZN5boost8charconv6detail10num_digitsImEEiT_.exit ], [ %.sroa.1631.1, %bb.ad ], [ %i.bw, %.lr.ph144 ] ; 4 uses
+  %.sroa.1631.3 = phi i64 [ %.sroa.4.12.insert.insert, %_ZN5boost8charconv6detail10num_digitsImEEiT_.exit ], [ %.sroa.1631.1, %bb.ad ], [ %.sroa.1631.8.insert.insert43, %.lr.ph144 ] ; 4 uses
   %.sroa.022.4 = phi i64 [ %i.y, %_ZN5boost8charconv6detail10num_digitsImEEiT_.exit ], [ %.sroa.022.2, %bb.ad ], [ %i.bv, %.lr.ph144 ]
   %.3 = phi i32 [ %.0.i125, %_ZN5boost8charconv6detail10num_digitsImEEiT_.exit ], [ %.1, %bb.ad ], [ %i.bx, %.lr.ph144 ]
   %.sroa.1631.8.extract.trunc45 = trunc i64 %.sroa.1631.3 to i32 ; 4 uses

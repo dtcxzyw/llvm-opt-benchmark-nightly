@@ -205,11 +205,11 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 248 ; 2 uses
   %i.g = load i32, ptr %i.f, align 8, !tbaa !7004
   %i.h = tail call { i64, i32 } @_ZNK7openvdb5v13_04tree12IterListItemINS1_21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS6_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSE_9ValueIterISE_St17_Rb_tree_iteratorISt4pairIKNS8_5CoordENSE_10NodeStructEEENSE_11ValueOnPredESA_EEE13PrevValueItemENS0_8TypeListIJSB_SC_SD_SE_EEELm4ELj0EE8getCoordEj(ptr noundef nonnull align 8 dereferenceable(128) %i.e, i32 noundef %i.g) ; 2 uses
-  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 7 uses
+  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 8 uses
   %.fca.1.extract2 = extractvalue { i64, i32 } %i.h, 1 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   %i.i = add i64 %.fca.0.extract1, 1
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 3 uses
+  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 2 uses
   %.sroa.0.0.insert.ext.i.i.i = and i64 %i.i, 4294967295
   %.sroa.0.0.insert.insert.i.i.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, %.sroa.2.0.insert.shift.i.i.i
   store i64 %.sroa.0.0.insert.insert.i.i.i, ptr %6, align 8
@@ -227,9 +227,10 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
-  %.sroa.2.0.insert.shift.i.i7.i = add i64 %.sroa.2.0.insert.shift.i.i.i, 4294967296
-  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, 4294967295
-  %.sroa.0.0.insert.insert.i.i9.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
+  %8 = and i64 %.fca.0.extract1, 9223372034707292159
+  %.sroa.2.0.insert.shift.i.i7.i = add nuw i64 %8, 4294967296
+  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i9.i = xor i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
   store i64 %.sroa.0.0.insert.insert.i.i9.i, ptr %4, align 8
   %.sroa.24.0..sroa_idx.i10.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 %.fca.1.extract2, ptr %.sroa.24.0..sroa_idx.i10.i, align 8
@@ -632,11 +633,11 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 248 ; 2 uses
   %i.g = load i32, ptr %i.f, align 8, !tbaa !7004
   %i.h = tail call { i64, i32 } @_ZNK7openvdb5v13_04tree12IterListItemINS1_21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS6_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSE_9ValueIterISE_St17_Rb_tree_iteratorISt4pairIKNS8_5CoordENSE_10NodeStructEEENSE_11ValueOnPredESA_EEE13PrevValueItemENS0_8TypeListIJSB_SC_SD_SE_EEELm4ELj0EE8getCoordEj(ptr noundef nonnull align 8 dereferenceable(128) %i.e, i32 noundef %i.g) ; 2 uses
-  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 7 uses
+  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 8 uses
   %.fca.1.extract2 = extractvalue { i64, i32 } %i.h, 1 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   %i.i = add i64 %.fca.0.extract1, 1
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 3 uses
+  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 2 uses
   %.sroa.0.0.insert.ext.i.i.i = and i64 %i.i, 4294967295
   %.sroa.0.0.insert.insert.i.i.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, %.sroa.2.0.insert.shift.i.i.i
   store i64 %.sroa.0.0.insert.insert.i.i.i, ptr %6, align 8
@@ -654,9 +655,10 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
-  %.sroa.2.0.insert.shift.i.i7.i = add i64 %.sroa.2.0.insert.shift.i.i.i, 4294967296
-  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, 4294967295
-  %.sroa.0.0.insert.insert.i.i9.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
+  %8 = and i64 %.fca.0.extract1, 9223372034707292159
+  %.sroa.2.0.insert.shift.i.i7.i = add nuw i64 %8, 4294967296
+  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i9.i = xor i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
   store i64 %.sroa.0.0.insert.insert.i.i9.i, ptr %4, align 8
   %.sroa.24.0..sroa_idx.i10.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 %.fca.1.extract2, ptr %.sroa.24.0..sroa_idx.i10.i, align 8
@@ -1059,11 +1061,11 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 248 ; 2 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !7004
   %i.e = tail call { i64, i32 } @_ZNK7openvdb5v13_04tree12IterListItemINS1_21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS6_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSE_9ValueIterISE_St17_Rb_tree_iteratorISt4pairIKNS8_5CoordENSE_10NodeStructEEENSE_11ValueOnPredESA_EEE13PrevValueItemENS0_8TypeListIJSB_SC_SD_SE_EEELm4ELj0EE8getCoordEj(ptr noundef nonnull align 8 dereferenceable(128) %i.b, i32 noundef %i.d) ; 2 uses
-  %.fca.0.extract1 = extractvalue { i64, i32 } %i.e, 0 ; 7 uses
+  %.fca.0.extract1 = extractvalue { i64, i32 } %i.e, 0 ; 8 uses
   %.fca.1.extract2 = extractvalue { i64, i32 } %i.e, 1 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   %i.f = add i64 %.fca.0.extract1, 1
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 3 uses
+  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 2 uses
   %.sroa.0.0.insert.ext.i.i.i = and i64 %i.f, 4294967295
   %.sroa.0.0.insert.insert.i.i.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, %.sroa.2.0.insert.shift.i.i.i
   store i64 %.sroa.0.0.insert.insert.i.i.i, ptr %6, align 8
@@ -1081,9 +1083,10 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
-  %.sroa.2.0.insert.shift.i.i7.i = add i64 %.sroa.2.0.insert.shift.i.i.i, 4294967296
-  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, 4294967295
-  %.sroa.0.0.insert.insert.i.i9.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
+  %8 = and i64 %.fca.0.extract1, 9223372034707292159
+  %.sroa.2.0.insert.shift.i.i7.i = add nuw i64 %8, 4294967296
+  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i9.i = xor i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
   store i64 %.sroa.0.0.insert.insert.i.i9.i, ptr %4, align 8
   %.sroa.24.0..sroa_idx.i10.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 %.fca.1.extract2, ptr %.sroa.24.0..sroa_idx.i10.i, align 8
@@ -1486,12 +1489,12 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 248 ; 2 uses
   %i.g = load i32, ptr %i.f, align 8, !tbaa !7004
   %i.h = tail call { i64, i32 } @_ZNK7openvdb5v13_04tree12IterListItemINS1_21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS6_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSE_9ValueIterISE_St17_Rb_tree_iteratorISt4pairIKNS8_5CoordENSE_10NodeStructEEENSE_11ValueOnPredESA_EEE13PrevValueItemENS0_8TypeListIJSB_SC_SD_SE_EEELm4ELj0EE8getCoordEj(ptr noundef nonnull align 8 dereferenceable(128) %i.e, i32 noundef %i.g) ; 2 uses
-  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 8 uses
+  %.fca.0.extract1 = extractvalue { i64, i32 } %i.h, 0 ; 9 uses
   %.fca.1.extract2 = extractvalue { i64, i32 } %i.h, 1 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   %i.i = add i64 %.fca.0.extract1, 1
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 3 uses
+  %.sroa.2.0.insert.shift.i.i.i = and i64 %.fca.0.extract1, -4294967296 ; 2 uses
   %.sroa.0.0.insert.ext.i.i.i = and i64 %i.i, 4294967295
   %.sroa.0.0.insert.insert.i.i.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, %.sroa.2.0.insert.shift.i.i.i
   store i64 %.sroa.0.0.insert.insert.i.i.i, ptr %6, align 8
@@ -1509,9 +1512,10 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
-  %.sroa.2.0.insert.shift.i.i7.i = add i64 %.sroa.2.0.insert.shift.i.i.i, 4294967296
-  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, 4294967295
-  %.sroa.0.0.insert.insert.i.i9.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
+  %11 = and i64 %.fca.0.extract1, 9223372034707292159
+  %.sroa.2.0.insert.shift.i.i7.i = add nuw i64 %11, 4294967296
+  %.sroa.0.0.insert.ext.i.i8.i = and i64 %.fca.0.extract1, -9223372034707292160
+  %.sroa.0.0.insert.insert.i.i9.i = xor i64 %.sroa.2.0.insert.shift.i.i7.i, %.sroa.0.0.insert.ext.i.i8.i
   store i64 %.sroa.0.0.insert.insert.i.i9.i, ptr %4, align 8
   %.sroa.24.0..sroa_idx.i10.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 %.fca.1.extract2, ptr %.sroa.24.0..sroa_idx.i10.i, align 8

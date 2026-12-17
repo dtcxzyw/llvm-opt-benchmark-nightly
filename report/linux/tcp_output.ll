@@ -202,12 +202,13 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %.not44.us.i12.i, label %.lr.ph.split.us.i.i, label %tcp_options_fit_accecn.exit.i
 
 .lr.ph.split.us.i.i:                              ; preds = %.lr.ph.lr.ph.i.i, %.lr.ph.split.us.i.i
-  %i.ew = phi i8 [ %9, %.lr.ph.split.us.i.i ], [ -125, %.lr.ph.lr.ph.i.i ] ; 2 uses
+  %i.ew = phi i8 [ %10, %.lr.ph.split.us.i.i ], [ -125, %.lr.ph.lr.ph.i.i ] ; 2 uses
   %.03961.us.i13.i = phi i32 [ %i.ez, %.lr.ph.split.us.i.i ], [ 11, %.lr.ph.lr.ph.i.i ] ; 2 uses
-  %i.ex = add i8 %i.ew, 127
-  %i.ey = and i8 %i.ex, 127
-  %8 = and i8 %i.ew, -128
-  %9 = or disjoint i8 %i.ey, %8                   ; 2 uses
+  %8 = and i8 %i.ew, 63
+  %i.ex = add nuw nsw i8 %8, 63
+  %i.ey = and i8 %i.ew, -64
+  %9 = xor i8 %i.ey, %i.ex
+  %10 = xor i8 %9, 64                             ; 2 uses
   %i.ez = add i32 %.03961.us.i13.i, -3            ; 3 uses
   %i.fa = and i32 %i.ez, 3
   %i.fb = icmp samesign ugt i32 %i.fa, %.0.i.i.i
@@ -217,7 +218,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %.not44.us.i.i, label %.lr.ph.split.us.i.i, label %.lr.ph.split.us.i.tcp_options_fit_accecn.exit_crit_edge.i
 
 .lr.ph.split.us.i.tcp_options_fit_accecn.exit_crit_edge.i: ; preds = %.lr.ph.split.us.i.i
-  store i8 %9, ptr %i.eq, align 1
+  store i8 %10, ptr %i.eq, align 1
   br label %tcp_options_fit_accecn.exit.i
 
 tcp_options_fit_accecn.exit.i:                    ; preds = %.lr.ph.split.us.i.tcp_options_fit_accecn.exit_crit_edge.i, %.lr.ph.lr.ph.i.i
@@ -620,12 +621,13 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %.lr.ph.split.us
-  %i.n = phi i8 [ %4, %.lr.ph.split.us ], [ %i.l, %.lr.ph.split.us.preheader ] ; 2 uses
+  %i.n = phi i8 [ %5, %.lr.ph.split.us ], [ %i.l, %.lr.ph.split.us.preheader ] ; 2 uses
   %.03961.us111 = phi i32 [ %i.q, %.lr.ph.split.us ], [ 11, %.lr.ph.split.us.preheader ] ; 2 uses
-  %i.o = add i8 %i.n, 127
-  %i.p = and i8 %i.o, 127
-  %3 = and i8 %i.n, -128
-  %4 = or disjoint i8 %i.p, %3                    ; 2 uses
+  %3 = and i8 %i.n, 63
+  %i.o = add nuw nsw i8 %3, 63
+  %i.p = and i8 %i.n, -64
+  %4 = xor i8 %i.p, %i.o
+  %5 = xor i8 %4, 64                              ; 2 uses
   %i.q = add i32 %.03961.us111, -3                ; 3 uses
   %i.r = and i32 %i.q, 3
   %i.s = icmp samesign ugt i32 %i.r, %.037
@@ -637,7 +639,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %.lr.ph, %bb.g
   %i.t = phi i32 [ 3, %.lr.ph ], [ %i.aj, %bb.g ]
   %.03961 = phi i32 [ 11, %.lr.ph ], [ %i.ai, %bb.g ] ; 4 uses
-  %i.u = phi i8 [ %.promoted7981, %.lr.ph ], [ %6, %bb.g ] ; 3 uses
+  %i.u = phi i8 [ %.promoted7981, %.lr.ph ], [ %8, %bb.g ] ; 3 uses
   %i.v = and i32 %.03961, 3
   %i.w = icmp samesign ugt i32 %i.v, %.037
   %i.x = add i32 %.03961, 3
@@ -666,13 +668,15 @@ bb.f:                                             ; preds = %bb.e
   br label %.lr.ph, !llvm.loop !178
 
 bb.g:                                             ; preds = %bb.e, %bb.f
-  %i.ag = add i8 %i.u, 127
-  %i.ah = and i8 %i.ag, 127                       ; 2 uses
-  %5 = and i8 %i.u, -128
-  %6 = or disjoint i8 %i.ah, %5                   ; 2 uses
-  store i8 %6, ptr %i.a, align 1
+  %6 = and i8 %i.u, 63
+  %i.ag = add nuw nsw i8 %6, 63
+  %i.ah = and i8 %i.u, -64
+  %7 = xor i8 %i.ah, %i.ag
+  %8 = xor i8 %7, 64                              ; 3 uses
+  store i8 %8, ptr %i.a, align 1
   %i.ai = add i32 %.03961, -3
-  %i.aj = zext nneg i8 %i.ah to i32               ; 2 uses
+  %9 = and i8 %8, 127
+  %i.aj = zext nneg i8 %9 to i32                  ; 2 uses
   %.not43 = icmp samesign ugt i32 %1, %i.aj
   br i1 %.not43, label %.outer._crit_edge, label %bb.d, !llvm.loop !178
 
@@ -686,7 +690,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   br label %.thread
 
 .thread.loopexit:                                 ; preds = %.lr.ph.split.us
-  store i8 %4, ptr %i.a, align 1
+  store i8 %5, ptr %i.a, align 1
   br label %.thread
 
 .thread:                                          ; preds = %.thread.loopexit, %.lr.ph.split.us.preheader, %.thread.loopexit86

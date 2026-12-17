@@ -202,9 +202,11 @@ bb.c:                                             ; preds = %bb.a
   %i.t = add nuw nsw i64 %i.j, %i.n
   %i.u = add nuw nsw i64 %i.t, %i.m
   %i.v = add nuw nsw i64 %i.u, %i.s               ; 2 uses
-  %i.w = and i32 %i.e, -8
-  %i.x = add i32 %i.w, 8                          ; 2 uses
-  %i.y = lshr exact i32 %i.x, 3                   ; 2 uses
+  %i.w = and i32 %i.e, 2147483643
+  %i.x = add nuw i32 %i.w, 8
+  %5 = and i32 %i.e, -2147483648
+  %6 = xor i32 %i.x, %5                           ; 2 uses
+  %i.y = lshr i32 %6, 3                           ; 2 uses
   %i.z = zext nneg i32 %i.y to i64                ; 2 uses
   %i.aa = add nuw nsw i64 %i.z, 4
   %i.ab = xor i32 %i.y, 3
@@ -212,11 +214,10 @@ bb.c:                                             ; preds = %bb.a
   %i.ac = and i32 %.neg83, 7
   %i.ad = zext nneg i32 %i.ac to i64
   %i.ae = shl nuw nsw i64 %i.z, 3
-  %i.af = add nuw nsw i64 %i.aa, %i.ae
-  %i.ag = add nuw nsw i64 %i.af, %i.s
+  %i.af = add nuw nsw i64 %i.aa, %i.s
+  %i.ag = add nuw nsw i64 %i.af, %i.ae
   %i.ah = add nuw nsw i64 %i.ag, %i.ad            ; 3 uses
-  %5 = or i32 %i.e, -8
-  %i.ai = add i32 %5, %i.x
+  %i.ai = add i32 %6, -8
   store i32 %i.ai, ptr %1, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #24
   %i.aj = call ptr @zmalloc_usable(i64 noundef 8, ptr noundef nonnull %i.d) #24 ; 5 uses
@@ -369,12 +370,12 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 1
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 1 %i.ci, ptr nonnull align 1 %i.ch, i64 %.pre-phi109, i1 false)
   store i8 %2, ptr %i.ch, align 1, !tbaa !38
-  %i.cj = and i32 %i.cg, -8
-  %i.ck = add i32 %i.cj, 8                        ; 2 uses
-  %i.cl = and i32 %i.cg, 7
-  %6 = or disjoint i32 %i.ck, %i.cl
-  store i32 %6, ptr %i.aq, align 4
-  %i.cm = lshr exact i32 %i.ck, 3                 ; 2 uses
+  %i.cj = and i32 %i.cg, 2147483643
+  %i.ck = add nuw i32 %i.cj, 8
+  %i.cl = and i32 %i.cg, -2147483644
+  %7 = xor i32 %i.ck, %i.cl                       ; 2 uses
+  store i32 %7, ptr %i.aq, align 4
+  %i.cm = lshr i32 %7, 3                          ; 2 uses
   %i.cn = zext nneg i32 %i.cm to i64
   %i.co = getelementptr inbounds nuw i8, ptr %i.ay, i64 %i.cn
   %i.cp = xor i32 %i.cm, 3

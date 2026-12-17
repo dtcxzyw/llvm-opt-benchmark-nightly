@@ -122,7 +122,7 @@ bb.d:                                             ; preds = %bb.b, %bb.n
   %.sroa.6.0114 = phi i32 [ %.sroa.6.0.copyload, %bb.b ], [ %.sroa.6.1, %bb.n ] ; 2 uses
   %.061113 = phi i32 [ -1, %bb.b ], [ %.162, %bb.n ] ; 2 uses
   %.065112 = phi i32 [ 0, %bb.b ], [ %.166, %bb.n ] ; 2 uses
-  %.sroa.8.0111 = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i, %bb.b ], [ %.sroa.8.1, %bb.n ] ; 4 uses
+  %.sroa.8.0111 = phi i64 [ %.sroa.2.8.insert.ext.i.i.i.i, %bb.b ], [ %.sroa.8.1, %bb.n ] ; 5 uses
   %.sroa.095.0110 = phi ptr [ %.val70, %bb.b ], [ %.sroa.095.1, %bb.n ] ; 3 uses
   %i.u = icmp eq i32 %.059116, %.sroa.018.0115
   br i1 %i.u, label %bb.e, label %bb.g
@@ -133,10 +133,16 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i.i71, label %_ZNR9hb_iter_tI17hb_sorted_array_tIK9hb_pair_tIjjEERS3_EppEv.exit, label %bb.f, !prof !36
 
 bb.f:                                             ; preds = %bb.e
-  %i.w = add i64 %.sroa.8.0111, 4294967295        ; 2 uses
-  %.sroa.8.12.insert.insert = or i64 %i.w, 4294967296
+  %9 = and i64 %.sroa.8.0111, 9223372034707292159
+  %10 = add nuw nsw i64 %9, 2147483647            ; 2 uses
+  %11 = xor i64 %10, %.sroa.8.0111
+  %12 = and i64 %10, 9223372034707292159
+  %i.w = add nuw i64 %12, 4294967296
+  %13 = and i64 %11, -9223372034707292160
+  %14 = xor i64 %13, %i.w
+  %.sroa.8.12.insert.insert = xor i64 %14, 2147483648 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.095.0110, i64 8 ; 2 uses
-  %.pre129 = and i64 %i.w, 4294967295
+  %.pre129 = and i64 %.sroa.8.12.insert.insert, 4294967295
   %i.y = icmp eq i64 %.pre129, 0
   %i.z = select i1 %i.y, ptr @_hb_NullPool, ptr %i.x, !prof !36
   br label %_ZNR9hb_iter_tI17hb_sorted_array_tIK9hb_pair_tIjjEERS3_EppEv.exit

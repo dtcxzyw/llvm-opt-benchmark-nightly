@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %bb.ao, %bb.am, %bb.
   br label %bb.df
 
 bb.ar:                                            ; preds = %.preheader, %bb.au
-  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %bb.au ] ; 6 uses
+  %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %bb.au ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #22
   store i64 0, ptr %i.ft, align 8
   store i32 50397184, ptr %34, align 8, !tbaa !57
@@ -249,11 +249,12 @@ bb.as:                                            ; preds = %bb.ar
   %.sroa.2.0.insert.shift.i290 = shl nuw i64 %.sroa.2.0.insert.ext.i289, 32
   %.sroa.0.0.insert.ext.i291 = zext i32 %i.mm to i64
   %.sroa.0.0.insert.insert.i292 = or disjoint i64 %.sroa.2.0.insert.shift.i290, %.sroa.0.0.insert.ext.i291
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
-  %i.mr = and i64 %indvars.iv.next, 3
-  %i.ms = and i64 %indvars.iv, 4
-  %66 = getelementptr inbounds nuw [8 x i8], ptr %i.mi, i64 %i.mr
-  %i.mt = getelementptr inbounds nuw [8 x i8], ptr %66, i64 %i.ms ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %i.mr = and i64 %indvars.iv, 1
+  %66 = add nuw nsw i64 %i.mr, 1
+  %i.ms = and i64 %indvars.iv, 6
+  %67 = xor i64 %66, %i.ms
+  %i.mt = getelementptr inbounds nuw [8 x i8], ptr %i.mi, i64 %67 ; 2 uses
   %i.mu = load float, ptr %i.mt, align 4, !tbaa !220
   %i.mv = insertelement <4 x float> poison, float %i.mu, i64 0
   %i.mw = call noundef i32 @llvm.x86.sse.cvtss2si(<4 x float> %i.mv)

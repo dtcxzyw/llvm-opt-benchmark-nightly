@@ -205,14 +205,15 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 .thread50:                                        ; preds = %.thread
-  %i.l = add i64 %i.e, 1073741823
-  %i.m = and i64 %i.e, -1073741824
-  %4 = and i64 %i.l, 1073741823
-  %5 = or disjoint i64 %4, %i.m
+  %4 = and i64 %i.e, 9223372036317904895
+  %i.l = add nuw nsw i64 %4, 536870911
+  %i.m = and i64 %i.e, -9223372036317904896
+  %5 = xor i64 %i.m, %i.l
+  %6 = xor i64 %5, 536870912
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread50, %bb.c
-  %.sroa.026.1 = phi i64 [ %i.k, %bb.c ], [ %5, %.thread50 ] ; 4 uses
+  %.sroa.026.1 = phi i64 [ %i.k, %bb.c ], [ %6, %.thread50 ] ; 4 uses
   %i.n = lshr i64 %.sroa.026.1, 30
   %i.o = xor i64 %i.n, %.sroa.026.1
   %i.p = and i64 %i.o, 1073741823

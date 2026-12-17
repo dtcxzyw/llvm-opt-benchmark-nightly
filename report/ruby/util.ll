@@ -204,12 +204,14 @@ bb.bh:                                            ; preds = %.lr.ph1129, %bb.bg
 
 ._crit_edge1130:                                  ; preds = %bb.bh, %bb.bf
   %.0564.lcssa = phi i64 [ 0, %bb.bf ], [ %indvars.iv.next1269, %bb.bh ]
-  %.sroa.067.3.lcssa = phi double [ %.sroa.067.1, %bb.bf ], [ %.sroa.067.4, %bb.bh ]
-  %i.ik = bitcast double %.sroa.067.3.lcssa to i64 ; 2 uses
-  %i.il = and i64 %i.ik, -4294967296
-  %.sroa.067.4.insert.ext = add i64 %i.il, -238690780250636288
-  %.sroa.067.4.insert.mask127 = and i64 %i.ik, 4294967295
-  %.sroa.067.4.insert.insert128 = or disjoint i64 %.sroa.067.4.insert.ext, %.sroa.067.4.insert.mask127
+  %.sroa.067.3.lcssa = phi double [ %.sroa.067.1, %bb.bf ], [ %.sroa.067.4, %bb.bh ] ; 2 uses
+  %i.ik = bitcast double %.sroa.067.3.lcssa to i64
+  %i.il = and i64 %i.ik, 9223372034707292159
+  %.sroa.067.4.insert.ext = add nuw i64 %i.il, 8984681256604139520
+  %2 = fneg double %.sroa.067.3.lcssa
+  %3 = bitcast double %2 to i64
+  %.sroa.067.4.insert.mask127 = and i64 %3, -9223372034707292160
+  %.sroa.067.4.insert.insert128 = xor i64 %.sroa.067.4.insert.ext, %.sroa.067.4.insert.mask127
   %i.im = bitcast i64 %.sroa.067.4.insert.insert128 to double
   %i.in = getelementptr [8 x i8], ptr @bigtens, i64 %.0564.lcssa
   %i.io = load double, ptr %i.in, align 8, !tbaa !31
@@ -226,10 +228,10 @@ bb.bi:                                            ; preds = %._crit_edge1130
   br i1 %i.it, label %.thread827, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.iu = and i64 %i.iq, -4294967296
-  %.sroa.067.4.insert.shift140 = add i64 %i.iu, 238690780250636288
-  %.sroa.067.4.insert.mask141 = and i64 %i.iq, 4294967295
-  %.sroa.067.4.insert.insert142 = or disjoint i64 %.sroa.067.4.insert.shift140, %.sroa.067.4.insert.mask141
+  %i.iu = and i64 %i.iq, 9223372034707292159
+  %.sroa.067.4.insert.shift140 = add nuw i64 %i.iu, 238690780250636288
+  %.sroa.067.4.insert.mask141 = and i64 %i.iq, -9223372034707292160
+  %.sroa.067.4.insert.insert142 = xor i64 %.sroa.067.4.insert.shift140, %.sroa.067.4.insert.mask141
   %i.iv = bitcast i64 %.sroa.067.4.insert.insert142 to double
   br label %.thread827
 
@@ -462,7 +464,7 @@ bb.cg:                                            ; preds = %.lr.ph1136, %Bclear
   %i.lz = phi ptr [ %i.lr, %.lr.ph1136 ], [ %i.wd, %Bclear.exit734 ] ; 11 uses
   %i.ma = phi i32 [ %i.lm, %.lr.ph1136 ], [ %i.vy, %Bclear.exit734 ]
   %i.mb = phi i32 [ %i.ll, %.lr.ph1136 ], [ %i.vx, %Bclear.exit734 ]
-  %.sroa.067.101135 = phi double [ %.sroa.067.9, %.lr.ph1136 ], [ %.sroa.067.13, %Bclear.exit734 ] ; 27 uses
+  %.sroa.067.101135 = phi double [ %.sroa.067.9, %.lr.ph1136 ], [ %.sroa.067.13, %Bclear.exit734 ] ; 28 uses
   %i.mc = getelementptr i8, ptr %i.lz, i64 8
   store i32 %i.mb, ptr %i.mc, align 8, !tbaa !34
   %i.md = getelementptr i8, ptr %i.lz, i64 12
@@ -865,10 +867,12 @@ bb.er:                                            ; preds = %bb.en, %bb.el, %bb.
   br i1 %i.uh, label %bb.es, label %bb.ev
 
 bb.es:                                            ; preds = %bb.er
-  %i.ui = and i64 %i.uf, -4294967296
-  %.sroa.067.4.insert.shift202 = add i64 %i.ui, -238690780250636288 ; 2 uses
-  %.sroa.067.4.insert.mask203 = and i64 %i.uf, 4294967295 ; 2 uses
-  %.sroa.067.4.insert.insert204 = or disjoint i64 %.sroa.067.4.insert.shift202, %.sroa.067.4.insert.mask203
+  %i.ui = and i64 %i.uf, 9223372034707292159
+  %.sroa.067.4.insert.shift202 = add nuw i64 %i.ui, 8984681256604139520 ; 2 uses
+  %4 = fneg double %.sroa.067.101135
+  %5 = bitcast double %4 to i64
+  %.sroa.067.4.insert.mask203 = and i64 %5, -9223372034707292160
+  %.sroa.067.4.insert.insert204 = xor i64 %.sroa.067.4.insert.shift202, %.sroa.067.4.insert.mask203
   %i.uj = bitcast i64 %.sroa.067.4.insert.insert204 to double
   %i.uk = and i64 %.sroa.067.4.insert.shift202, 9218868437227405312
   %i.ul = add nsw i64 %i.uk, -234187180623265792
@@ -882,15 +886,16 @@ bb.es:                                            ; preds = %bb.er
 
 bb.et:                                            ; preds = %bb.es
   %i.us = icmp eq i64 %.sroa.067.4.extract.shift195, 2146435071
-  %i.ut = icmp eq i64 %.sroa.067.4.insert.mask203, 4294967295
+  %6 = and i64 %i.uf, 4294967295
+  %i.ut = icmp eq i64 %6, 4294967295
   %or.cond33 = and i1 %i.us, %i.ut
   br i1 %or.cond33, label %.thread870.sink.split, label %Bclear.exit734
 
 bb.eu:                                            ; preds = %bb.es
-  %i.uu = and i64 %i.up, -4294967296
-  %.sroa.067.4.insert.shift216 = add i64 %i.uu, 238690780250636288
-  %.sroa.067.4.insert.mask217 = and i64 %i.up, 4294967295
-  %.sroa.067.4.insert.insert218 = or disjoint i64 %.sroa.067.4.insert.shift216, %.sroa.067.4.insert.mask217
+  %i.uu = and i64 %i.up, 9223372034707292159
+  %.sroa.067.4.insert.shift216 = add nuw i64 %i.uu, 238690780250636288
+  %.sroa.067.4.insert.mask217 = and i64 %i.up, -9223372034707292160
+  %.sroa.067.4.insert.insert218 = xor i64 %.sroa.067.4.insert.shift216, %.sroa.067.4.insert.mask217
   %i.uv = bitcast i64 %.sroa.067.4.insert.insert218 to double
   br label %bb.fa
 
@@ -1293,12 +1298,14 @@ bb.am:                                            ; preds = %bb.al, %.loopexit83
   %.3402 = phi i32 [ %i.cy, %bb.al ], [ %.2401, %.loopexit832 ] ; 7 uses
   %.sroa.090.5 = phi double [ %i.cz, %bb.al ], [ %.sroa.090.4, %.loopexit832 ] ; 6 uses
   %i.db = sitofp i32 %.6426 to double
-  %i.dc = tail call double @llvm.fmuladd.f64(double %i.db, double %.sroa.090.5, double 7.000000e+00)
-  %i.dd = bitcast double %i.dc to i64             ; 2 uses
-  %i.de = and i64 %i.dd, -4294967296
-  %.sroa.0.4.insert.ext = add i64 %i.de, -234187180623265792
-  %.sroa.0.4.insert.mask = and i64 %i.dd, 4294967295
-  %.sroa.0.4.insert.insert = or disjoint i64 %.sroa.0.4.insert.ext, %.sroa.0.4.insert.mask
+  %i.dc = tail call double @llvm.fmuladd.f64(double %i.db, double %.sroa.090.5, double 7.000000e+00) ; 2 uses
+  %i.dd = bitcast double %i.dc to i64
+  %i.de = and i64 %i.dd, 9223372034707292159
+  %.sroa.0.4.insert.ext = add nuw i64 %i.de, 8989184856231510016
+  %6 = fneg double %i.dc
+  %7 = bitcast double %6 to i64
+  %.sroa.0.4.insert.mask = and i64 %7, -9223372034707292160
+  %.sroa.0.4.insert.insert = xor i64 %.sroa.0.4.insert.ext, %.sroa.0.4.insert.mask
   %i.df = bitcast i64 %.sroa.0.4.insert.insert to double ; 4 uses
   %i.dg = icmp eq i32 %.1415, 0
   br i1 %i.dg, label %bb.an, label %bb.ap

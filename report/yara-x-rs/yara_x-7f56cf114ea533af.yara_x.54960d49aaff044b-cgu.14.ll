@@ -205,7 +205,7 @@ bb.a:
   %i.f = load i32, ptr %i.e, align 8, !range !19, !noundef !6 ; 2 uses
   %.not = icmp eq i32 %i.f, 2
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 4
-  %.sroa.018.0.copyload = load i64, ptr %i.g, align 4 ; 3 uses
+  %.sroa.018.0.copyload = load i64, ptr %i.g, align 4 ; 5 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -247,7 +247,7 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.610)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3778)
   %.sroa.01.0.extract.trunc.i = trunc i64 %.sroa.018.0.copyload to i32
-  %i.i = add i32 %.sroa.01.0.extract.trunc.i, -1  ; 2 uses
+  %i.i = add i32 %.sroa.01.0.extract.trunc.i, -1
   %or.cond.i = icmp ult i32 %i.i, 268435456
   br i1 %or.cond.i, label %bb.g, label %bb.f
 
@@ -279,8 +279,14 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !3779
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !3779
+  %2 = and i64 %.sroa.018.0.copyload, 2147483647
+  %3 = add nuw nsw i64 %2, 2147483647
+  %4 = and i64 %.sroa.018.0.copyload, 2147483648
+  %5 = xor i64 %3, %4
+  %6 = trunc nuw i64 %5 to i32
+  %.sroa.01.0.extract.trunc.i.i = xor i32 %6, -2147483648
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3781
-  call void @_RNvXs_NtNtCs3qXrMTCDNMF_3der6reader6nestedINtB4_12NestedReaderNtNtB6_5slice11SliceReaderENtB6_6Reader10read_sliceCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %i.i), !noalias !3782
+  call void @_RNvXs_NtNtCs3qXrMTCDNMF_3der6reader6nestedINtB4_12NestedReaderNtNtB6_5slice11SliceReaderENtB6_6Reader10read_sliceCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %1, i32 noundef %.sroa.01.0.extract.trunc.i.i), !noalias !3782
   %i.m = load i32, ptr %i.a, align 8, !range !19, !noalias !3781, !noundef !6
   %.not.i.i = icmp eq i32 %i.m, 2
   br i1 %.not.i.i, label %bb.k, label %bb.j

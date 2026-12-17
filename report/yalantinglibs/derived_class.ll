@@ -204,11 +204,12 @@ bb.a:
 bb.b:                                             ; preds = %_ZN11struct_pack3MD55MD5CE9ApplyStepEjRKSt5arrayIjLm16EERKNS1_16IntermediateDataE.exit
   %i.g = add i32 %.sroa.0.sroa.059.075, %.sroa.0.sroa.0.0.extract.trunc.pre-phi ; 2 uses
   %i.h = add i32 %i.ba, %.sroa.0.sroa.5.074       ; 2 uses
-  %3 = add i64 %.sroa.6.076, %.sroa.3.8.insert.ext.i21
-  %.sroa.6.12.extract.shift = and i64 %.sroa.6.076, -4294967296
-  %i.i = add i64 %.sroa.5.8.insert.ext.i19, %.sroa.6.12.extract.shift
-  %.sroa.3.8.insert.ext.i = and i64 %3, 4294967295
-  %.sroa.3.8.insert.insert.i = or disjoint i64 %i.i, %.sroa.3.8.insert.ext.i ; 2 uses
+  %3 = and i64 %.sroa.3.8.insert.insert.i22, 9223372034707292159
+  %.sroa.6.12.extract.shift = and i64 %.sroa.6.076, 9223372034707292159
+  %i.i = add nuw i64 %3, %.sroa.6.12.extract.shift
+  %4 = xor i64 %.sroa.3.8.insert.insert.i22, %.sroa.6.076
+  %.sroa.3.8.insert.ext.i = and i64 %4, -9223372034707292160
+  %.sroa.3.8.insert.insert.i = xor i64 %i.i, %.sroa.3.8.insert.ext.i ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #18
   %i.j = add nuw i32 %.077, 64                    ; 2 uses
   %i.k = icmp ult i32 %i.j, %i.b
@@ -294,9 +295,9 @@ _ZN11struct_pack3MD55MD5CE9ApplyStepEjRKSt5arrayIjLm16EERKNS1_16IntermediateData
   %i.ay = lshr i32 %i.ap, %i.ax
   %i.az = add i32 %i.aw, %.sroa.0.sroa.6.070
   %i.ba = add i32 %i.az, %i.ay                    ; 2 uses
-  %.sroa.5.8.insert.ext.i19 = shl i64 %.sroa.11.072, 32 ; 2 uses
-  %.sroa.3.8.insert.ext.i21 = zext i32 %.sroa.0.sroa.6.070 to i64 ; 2 uses
-  %.sroa.3.8.insert.insert.i22 = or disjoint i64 %.sroa.5.8.insert.ext.i19, %.sroa.3.8.insert.ext.i21
+  %.sroa.5.8.insert.ext.i19 = shl i64 %.sroa.11.072, 32
+  %.sroa.3.8.insert.ext.i21 = zext i32 %.sroa.0.sroa.6.070 to i64
+  %.sroa.3.8.insert.insert.i22 = or disjoint i64 %.sroa.5.8.insert.ext.i19, %.sroa.3.8.insert.ext.i21 ; 3 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 64
   br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !328

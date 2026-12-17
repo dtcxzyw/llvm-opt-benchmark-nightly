@@ -205,11 +205,12 @@ Extra_TruthCopy.exit.loopexit:                    ; preds = %vector.body, %selec
 
 Extra_TruthCopy.exit:                             ; preds = %.preheader, %Extra_TruthCopy.exit.loopexit, %._crit_edge
   %i.as = phi i32 [ %.pre, %Extra_TruthCopy.exit.loopexit ], [ %i.u, %._crit_edge ], [ %i.k, %.preheader ] ; 2 uses
-  %i.at = add i32 %i.as, 15
-  %i.au = and i32 %i.at, 15
-  %1 = and i32 %i.as, -16
-  %2 = or disjoint i32 %i.au, %1
-  store i32 %2, ptr %i.a, align 8
+  %1 = and i32 %i.as, 2147483639
+  %i.at = add nuw nsw i32 %1, 7
+  %i.au = and i32 %i.as, -2147483640
+  %2 = xor i32 %i.au, %i.at
+  %3 = xor i32 %2, 8
+  store i32 %3, ptr %i.a, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %Extra_TruthCopy.exit
@@ -612,11 +613,12 @@ Extra_TruthCopy.exit.loopexit.i:                  ; preds = %vector.body, %selec
 
 Extra_TruthCopy.exit.i:                           ; preds = %Extra_TruthCopy.exit.loopexit.i, %._crit_edge.i, %.preheader.i
   %i.ff = phi i32 [ %.pre.i, %Extra_TruthCopy.exit.loopexit.i ], [ %i.ei, %._crit_edge.i ], [ %i.dy, %.preheader.i ] ; 2 uses
-  %i.fg = add i32 %i.ff, 15
-  %i.fh = and i32 %i.fg, 15
-  %3 = and i32 %i.ff, -16
-  %4 = or disjoint i32 %i.fh, %3
-  store i32 %4, ptr %i.cx, align 8
+  %3 = and i32 %i.ff, 2147483639
+  %i.fg = add nuw nsw i32 %3, 7
+  %i.fh = and i32 %i.ff, -2147483640
+  %4 = xor i32 %i.fh, %i.fg
+  %5 = xor i32 %4, 8
+  store i32 %5, ptr %i.cx, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %Extra_TruthCopy.exit.i, %bb.c
@@ -1019,11 +1021,12 @@ Extra_TruthCopy.exit.loopexit.i274.us:            ; preds = %vector.body506, %se
 
 Extra_TruthCopy.exit.i261.us:                     ; preds = %Extra_TruthCopy.exit.loopexit.i274.us, %._crit_edge.i268.us, %.preheader.i260.us
   %i.tw = phi i32 [ %.pre.i275.us, %Extra_TruthCopy.exit.loopexit.i274.us ], [ %i.sz, %._crit_edge.i268.us ], [ %i.sp, %.preheader.i260.us ] ; 2 uses
-  %i.tx = add i32 %i.tw, 15
-  %i.ty = and i32 %i.tx, 15
-  %5 = and i32 %i.tw, -16
-  %6 = or disjoint i32 %i.ty, %5
-  store i32 %6, ptr %i.na, align 8
+  %6 = and i32 %i.tw, 2147483639
+  %i.tx = add nuw nsw i32 %6, 7
+  %i.ty = and i32 %i.tw, -2147483640
+  %7 = xor i32 %i.ty, %i.tx
+  %8 = xor i32 %7, 8
+  store i32 %8, ptr %i.na, align 8
   br label %bb.z
 
 bb.z:                                             ; preds = %Extra_TruthCopy.exit.i261.us, %bb.y

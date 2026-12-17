@@ -205,10 +205,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.m = load i32, ptr %i.l, align 8              ; 2 uses
-  %3 = add i32 %i.m, 1
-  %4 = and i32 %3, 1073741823
-  %i.n = and i32 %i.m, -1073741824
-  %5 = or disjoint i32 %4, %i.n
+  %3 = and i32 %i.m, 1610612735
+  %4 = add nuw nsw i32 %3, 1
+  %i.n = and i32 %i.m, -1610612736
+  %5 = xor i32 %4, %i.n
   store i32 %5, ptr %i.l, align 8
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !49
   br label %_ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_configEE4copyERKNS5_3refERS6_.exit
@@ -227,10 +227,10 @@ _ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_config
 
 bb.c:                                             ; preds = %_ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_configEE4copyERKNS5_3refERS6_.exit
   %i.t = load i32, ptr %i.s, align 8              ; 2 uses
-  %6 = add i32 %i.t, 1
-  %7 = and i32 %6, 1073741823
-  %i.u = and i32 %i.t, -1073741824
-  %8 = or disjoint i32 %7, %i.u
+  %6 = and i32 %i.t, 1610612735
+  %7 = add nuw nsw i32 %6, 1
+  %i.u = and i32 %i.t, -1610612736
+  %8 = xor i32 %7, %i.u
   store i32 %8, ptr %i.s, align 8
   br label %_ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_configEE4copyERKNS5_3refERS6_.exit11
 
@@ -633,10 +633,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8              ; 2 uses
-  %3 = add i32 %i.b, 1
-  %4 = and i32 %3, 1073741823
-  %i.c = and i32 %i.b, -1073741824
-  %5 = or disjoint i32 %4, %i.c
+  %3 = and i32 %i.b, 1610612735
+  %4 = add nuw nsw i32 %3, 1
+  %i.c = and i32 %i.b, -1610612736
+  %5 = xor i32 %4, %i.c
   store i32 %5, ptr %i.a, align 8
   br label %_ZN9subpaving9context_tINS_10config_mpqEE7inc_refEPNS2_4ineqE.exit
 
@@ -686,10 +686,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8              ; 2 uses
-  %2 = add i32 %i.b, 1
-  %3 = and i32 %2, 1073741823
-  %i.c = and i32 %i.b, -1073741824
-  %4 = or disjoint i32 %3, %i.c
+  %2 = and i32 %i.b, 1610612735
+  %3 = add nuw nsw i32 %2, 1
+  %i.c = and i32 %i.b, -1610612736
+  %4 = xor i32 %3, %i.c
   store i32 %4, ptr %i.a, align 8
   br label %bb.c
 
@@ -712,10 +712,10 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 40 ; 2 uses
   %i.d = load i32, ptr %i.c, align 8              ; 2 uses
-  %6 = add i32 %i.d, 1
-  %7 = and i32 %6, 1073741823
-  %i.e = and i32 %i.d, -1073741824
-  %8 = or disjoint i32 %7, %i.e
+  %6 = and i32 %i.d, 1610612735
+  %7 = add nuw nsw i32 %6, 1
+  %i.e = and i32 %i.d, -1610612736
+  %8 = xor i32 %7, %i.e
   store i32 %8, ptr %i.c, align 8
   br label %_ZN9subpaving9context_tINS_10config_mpqEE7inc_refEPNS2_4ineqE.exit.i
 
@@ -838,10 +838,10 @@ bb.j:                                             ; preds = %.lr.ph, %_ZN9subpav
 bb.k:                                             ; preds = %bb.j
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 40 ; 2 uses
   %i.bb = load i32, ptr %i.ba, align 8            ; 2 uses
-  %9 = add i32 %i.bb, 1
-  %10 = and i32 %9, 1073741823
-  %i.bc = and i32 %i.bb, -1073741824
-  %11 = or disjoint i32 %10, %i.bc
+  %9 = and i32 %i.bb, 1610612735
+  %10 = add nuw nsw i32 %9, 1
+  %i.bc = and i32 %i.bb, -1610612736
+  %11 = xor i32 %10, %i.bc
   store i32 %11, ptr %i.ba, align 8
   %.pre = load ptr, ptr %i.ay, align 8, !tbaa !97
   br label %_ZN9subpaving9context_tINS_10config_mpqEE7inc_refEPNS2_4ineqE.exit
@@ -1244,12 +1244,15 @@ _ZN9subpaving9context_tINS_10config_mpqEE7inc_refEPNS2_4ineqE.exit.i: ; preds = 
   %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 40 ; 2 uses
   %i.x = load i32, ptr %i.w, align 8
   %i.y = select i1 %3, i32 1073741824, i32 0
+  %6 = and i32 %i.x, 1073741823
   %i.z = select i1 %4, i32 -2147483648, i32 0
-  %i.aa = or disjoint i32 %i.z, %i.y
-  %i.ab = add i32 %i.x, 1
-  %i.ac = and i32 %i.ab, 1073741823
-  %6 = or disjoint i32 %i.aa, %i.ac
-  store i32 %6, ptr %i.w, align 8
+  %7 = or disjoint i32 %i.z, %i.y
+  %i.aa = or disjoint i32 %7, %6                  ; 2 uses
+  %8 = and i32 %i.aa, 1610612735
+  %i.ab = add nuw nsw i32 %8, 1
+  %i.ac = and i32 %i.aa, -1610612736
+  %9 = xor i32 %i.ab, %i.ac
+  store i32 %9, ptr %i.w, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 832 ; 3 uses
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !201 ; 4 uses
   %i.af = icmp eq ptr %i.ae, null
@@ -1652,10 +1655,10 @@ _ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_config
   %.162 = phi ptr [ %i.bq, %bb.l ], [ %.061, %_ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_configEE6expandERPPNS3_5boundE.exit ], [ %i.bq, %bb.n ], [ %i.bq, %bb.o ]
   %.0 = phi i32 [ %i.bo, %bb.l ], [ %i.en, %_ZN14parray_managerIN9subpaving9context_tINS0_10config_mpqEE18bound_array_configEE6expandERPPNS3_5boundE.exit ], [ %i.er, %bb.n ], [ %i.bo, %bb.o ]
   %i.ew = load i32, ptr %i.bm, align 8            ; 2 uses
-  %2 = add i32 %i.ew, 1
-  %3 = and i32 %2, 1073741823
-  %i.ex = and i32 %i.ew, -1073741824
-  %4 = or disjoint i32 %3, %i.ex
+  %2 = and i32 %i.ew, 1610612735
+  %3 = add nuw nsw i32 %2, 1
+  %i.ex = and i32 %i.ew, -1610612736
+  %4 = xor i32 %3, %i.ex
   store i32 %4, ptr %i.bm, align 8
   store ptr %i.bm, ptr %i.bp, align 8, !tbaa !42
   %i.ey = load i32, ptr %i.bm, align 8

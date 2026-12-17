@@ -45,13 +45,13 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.b, %bb.d
   %.sroa.0.1 = phi i32 [ %.sroa.0.01215, %bb.b ], [ %i.j, %bb.d ]
   %.sroa.0.0 = phi i32 [ 1, %bb.b ], [ %i.j, %bb.d ] ; 2 uses
-  %i.k = and i32 %.sroa.0.0, -8
-  %i.l = add i32 %i.k, 8
-  %i.m = and i32 %.sroa.0.0, 7                    ; 2 uses
-  %1 = or disjoint i32 %i.l, %i.m
+  %i.k = and i32 %.sroa.0.0, 2147483643
+  %i.l = add nuw i32 %i.k, 8
+  %i.m = and i32 %.sroa.0.0, -2147483644
+  %1 = xor i32 %i.l, %i.m                         ; 2 uses
   %i.n = cmpxchg volatile ptr %0, i32 %.sroa.0.1, i32 %1 seq_cst acquire, align 4 ; 2 uses
   %i.o = extractvalue { i32, i1 } %i.n, 1
-  br i1 %i.o, label %wolfSSL_Atomic_Uint_CompareExchange.exit.thread, label %wolfSSL_Atomic_Uint_CompareExchange.exit
+  br i1 %i.o, label %2, label %wolfSSL_Atomic_Uint_CompareExchange.exit
 
 wolfSSL_Atomic_Uint_CompareExchange.exit:         ; preds = %bb.e
   %i.p = extractvalue { i32, i1 } %i.n, 0         ; 2 uses
@@ -59,8 +59,12 @@ wolfSSL_Atomic_Uint_CompareExchange.exit:         ; preds = %bb.e
   %i.r = icmp eq i32 %i.q, 536870911
   br i1 %i.r, label %wolfSSL_Atomic_Uint_CompareExchange.exit.thread, label %.lr.ph
 
-wolfSSL_Atomic_Uint_CompareExchange.exit.thread:  ; preds = %wolfSSL_Atomic_Uint_CompareExchange.exit, %bb.b, %bb.c, %bb.e, %bb.a
-  %.0 = phi i32 [ -1008, %bb.a ], [ %i.m, %bb.e ], [ -192, %bb.b ], [ -192, %bb.c ], [ -1008, %wolfSSL_Atomic_Uint_CompareExchange.exit ]
+2:                                                ; preds = %bb.e
+  %3 = and i32 %1, 7
+  br label %wolfSSL_Atomic_Uint_CompareExchange.exit.thread
+
+wolfSSL_Atomic_Uint_CompareExchange.exit.thread:  ; preds = %wolfSSL_Atomic_Uint_CompareExchange.exit, %bb.b, %bb.c, %bb.a, %2
+  %.0 = phi i32 [ %3, %2 ], [ -1008, %bb.a ], [ -1008, %wolfSSL_Atomic_Uint_CompareExchange.exit ], [ -192, %bb.b ], [ -192, %bb.c ]
   ret i32 %.0
 }
 
@@ -231,10 +235,10 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.c
   %.sroa.0.1.i = phi i32 [ %.sroa.0.01215.i, %bb.c ], [ %i.l, %bb.e ]
   %.sroa.0.0.i = phi i32 [ 1, %bb.c ], [ %i.l, %bb.e ] ; 2 uses
-  %i.m = and i32 %.sroa.0.0.i, -8
-  %i.n = add i32 %i.m, 8
-  %i.o = and i32 %.sroa.0.0.i, 7                  ; 2 uses
-  %0 = or disjoint i32 %i.n, %i.o
+  %i.m = and i32 %.sroa.0.0.i, 2147483643
+  %i.n = add nuw i32 %i.m, 8
+  %i.o = and i32 %.sroa.0.0.i, -2147483644
+  %0 = xor i32 %i.n, %i.o                         ; 2 uses
   %i.p = cmpxchg volatile ptr @wolfcrypt_init_state, i32 %.sroa.0.1.i, i32 %0 seq_cst acquire, align 4 ; 2 uses
   %i.q = extractvalue { i32, i1 } %i.p, 1
   br i1 %i.q, label %wc_local_InitUp.exit, label %wolfSSL_Atomic_Uint_CompareExchange.exit.i
@@ -246,7 +250,8 @@ wolfSSL_Atomic_Uint_CompareExchange.exit.i:       ; preds = %bb.f
   br i1 %i.t, label %wc_local_InitUpDone.exit, label %.lr.ph.i
 
 wc_local_InitUp.exit:                             ; preds = %bb.f
-  %i.u = icmp eq i32 %i.o, 2
+  %1 = and i32 %0, 7
+  %i.u = icmp eq i32 %1, 2
   br i1 %i.u, label %wc_local_InitUpDone.exit, label %bb.g
 
 bb.g:                                             ; preds = %wc_local_InitUp.exit
@@ -270,8 +275,8 @@ wc_local_InitUpDone.exit.sink.split:              ; preds = %bb.h, %bb.g
   store atomic volatile i32 %i.z, ptr @wolfcrypt_init_state release, align 4
   br label %wc_local_InitUpDone.exit
 
-wc_local_InitUpDone.exit:                         ; preds = %wolfSSL_Atomic_Uint_CompareExchange.exit.i, %bb.d, %bb.c, %wc_local_InitUpDone.exit.sink.split, %bb.b, %bb.h, %wc_local_InitUp.exit, %bb.a
-  %.0 = phi i32 [ 0, %wc_local_InitUp.exit ], [ -1000, %bb.a ], [ -173, %bb.h ], [ -1008, %bb.b ], [ %.0.ph, %wc_local_InitUpDone.exit.sink.split ], [ -192, %bb.d ], [ -1008, %wolfSSL_Atomic_Uint_CompareExchange.exit.i ], [ -192, %bb.c ]
+wc_local_InitUpDone.exit:                         ; preds = %bb.d, %bb.c, %wolfSSL_Atomic_Uint_CompareExchange.exit.i, %wc_local_InitUpDone.exit.sink.split, %bb.b, %bb.h, %wc_local_InitUp.exit, %bb.a
+  %.0 = phi i32 [ -173, %bb.h ], [ -1000, %bb.a ], [ -1008, %bb.b ], [ %.0.ph, %wc_local_InitUpDone.exit.sink.split ], [ 0, %wc_local_InitUp.exit ], [ -192, %bb.c ], [ -192, %bb.d ], [ -1008, %wolfSSL_Atomic_Uint_CompareExchange.exit.i ]
   ret i32 %.0
 }
 

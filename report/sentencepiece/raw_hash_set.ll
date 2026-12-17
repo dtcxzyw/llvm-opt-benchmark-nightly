@@ -152,10 +152,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   %i.aa = phi ptr [ %i.x, %bb.d ], [ %i.y, %bb.e ] ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.p ; 2 uses
-  %i.ad = and i64 %i.z, -256
-  %i.ae = add i64 %i.ad, 131072
-  %i.af = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ae, %i.af
+  %i.ad = and i64 %i.z, 9223372036854775679
+  %i.ae = add nuw i64 %i.ad, 131072
+  %i.af = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ae, %i.af
   store i64 %5, ptr %0, align 8
   store i64 1, ptr %i.aa, align 8, !tbaa !27
   %.b.i.i.i = load i1, ptr @_ZGVZN4absl12lts_2026052618container_internal17NextHashTableSeedEvE4seed, align 1
@@ -233,10 +233,10 @@ define internal fastcc noundef i64 @_ZN4absl12lts_2026052618container_internal12
 _ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit:
   tail call fastcc void @_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_132ResizeEmptyNonAllocatedTableImplERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEmb(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, i64 noundef 3, i1 noundef zeroext true)
   %i.a = load i64, ptr %0, align 8                ; 2 uses
-  %i.b = and i64 %i.a, -256
-  %i.c = add i64 %i.b, 131072
-  %i.d = and i64 %i.a, 255
-  %4 = or disjoint i64 %i.c, %i.d
+  %i.b = and i64 %i.a, 9223372036854775679
+  %i.c = add nuw i64 %i.b, 131072
+  %i.d = and i64 %i.a, -9223372036854775680
+  %4 = xor i64 %i.c, %i.d
   store i64 %4, ptr %0, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.e, align 8, !tbaa !14
@@ -316,10 +316,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   %i.aa = phi ptr [ %i.x, %bb.d ], [ %i.y, %bb.e ] ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.p ; 2 uses
-  %i.ad = and i64 %i.z, -256
-  %i.ae = add i64 %i.ad, 131072
-  %i.af = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ae, %i.af
+  %i.ad = and i64 %i.z, 9223372036854775679
+  %i.ae = add nuw i64 %i.ad, 131072
+  %i.af = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ae, %i.af
   store i64 %5, ptr %0, align 8
   store i64 1, ptr %i.aa, align 8, !tbaa !27
   %.b.i.i.i = load i1, ptr @_ZGVZN4absl12lts_2026052618container_internal17NextHashTableSeedEvE4seed, align 1
@@ -441,10 +441,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   %i.aa = phi ptr [ %i.x, %bb.d ], [ %i.y, %bb.e ] ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.p ; 2 uses
-  %i.ad = and i64 %i.z, -256
-  %i.ae = add i64 %i.ad, 131072
-  %i.af = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ae, %i.af
+  %i.ad = and i64 %i.z, 9223372036854775679
+  %i.ae = add nuw i64 %i.ad, 131072
+  %i.af = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ae, %i.af
   store i64 %5, ptr %0, align 8
   store i64 1, ptr %i.aa, align 8, !tbaa !27
   %.b.i.i.i = load i1, ptr @_ZGVZN4absl12lts_2026052618container_internal17NextHashTableSeedEvE4seed, align 1
@@ -566,10 +566,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   %i.aa = phi ptr [ %i.x, %bb.d ], [ %i.y, %bb.e ] ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.p ; 2 uses
-  %i.ad = and i64 %i.z, -256
-  %i.ae = add i64 %i.ad, 131072
-  %i.af = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ae, %i.af
+  %i.ad = and i64 %i.z, 9223372036854775679
+  %i.ae = add nuw i64 %i.ad, 131072
+  %i.af = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ae, %i.af
   store i64 %5, ptr %0, align 8
   store i64 1, ptr %i.aa, align 8, !tbaa !27
   %.b.i.i.i = load i1, ptr @_ZGVZN4absl12lts_2026052618container_internal17NextHashTableSeedEvE4seed, align 1
@@ -691,10 +691,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   %i.aa = phi ptr [ %i.x, %bb.d ], [ %i.y, %bb.e ] ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.p ; 2 uses
-  %i.ad = and i64 %i.z, -256
-  %i.ae = add i64 %i.ad, 131072
-  %i.af = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ae, %i.af
+  %i.ad = and i64 %i.z, 9223372036854775679
+  %i.ae = add nuw i64 %i.ad, 131072
+  %i.af = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ae, %i.af
   store i64 %5, ptr %0, align 8
   store i64 1, ptr %i.aa, align 8, !tbaa !27
   %.b.i.i.i = load i1, ptr @_ZGVZN4absl12lts_2026052618container_internal17NextHashTableSeedEvE4seed, align 1
@@ -1031,14 +1031,15 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.c = and i64 %i.a, -256
-  %i.d = add i64 %i.c, -131072
-  %i.e = and i64 %i.a, 255
-  %3 = or disjoint i64 %i.d, %i.e
+  %i.c = and i64 %i.a, 9223372036854775679
+  %i.d = add nuw i64 %i.c, 9223372036854644736
+  %i.e = and i64 %i.a, -9223372036854775680
+  %3 = xor i64 %i.d, %i.e
+  %4 = xor i64 %3, -9223372036854775808
   br label %_ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit
 
 _ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit: ; preds = %bb.c, %bb.b
-  %.sink = phi i64 [ %3, %bb.c ], [ %i.b, %bb.b ]
+  %.sink = phi i64 [ %4, %bb.c ], [ %i.b, %bb.b ]
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -1047,14 +1048,16 @@ _ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit: ; preds =
 define dso_local void @_ZN4absl12lts_2026052618container_internal18EraseMetaOnlyLargeERNS1_12CommonFieldsEPKNS1_6ctrl_tEm(ptr nofree noundef nonnull align 8 captures(address) dereferenceable(24) %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #13 personality ptr @__gxx_personality_v0 {
 _ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit:
   %i.a = load i64, ptr %0, align 8                ; 2 uses
-  %i.b = and i64 %i.a, -256
-  %i.c = add i64 %i.b, -131072
-  %i.d = and i64 %i.a, 255                        ; 2 uses
-  %3 = or disjoint i64 %i.c, %i.d
-  store i64 %3, ptr %0, align 8
+  %i.b = and i64 %i.a, 9223372036854775679
+  %i.c = add nuw i64 %i.b, 9223372036854644736
+  %i.d = and i64 %i.a, -9223372036854775680
+  %3 = xor i64 %i.c, %i.d                         ; 2 uses
+  %4 = xor i64 %3, -9223372036854775808
+  store i64 %4, ptr %0, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.sroa.0.0.copyload.i.i.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !14 ; 6 uses
-  %.pre.a = shl nsw i64 -1, %i.d                  ; 2 uses
+  %.pre = and i64 %3, 255
+  %.pre.a = shl nsw i64 -1, %.pre                 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.f = ptrtoint ptr %1 to i64
   %i.g = ptrtoint ptr %.sroa.0.0.copyload.i.i.pre to i64
@@ -1235,7 +1238,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.c, label %_ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit.i
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = or i64 %i.a, 131073
+  %i.e = or disjoint i64 %i.a, 131072
   store i64 %i.e, ptr %0, align 8
   %.not = icmp samesign ult i64 %i.a, 65536
   br i1 %.not, label %bb.d, label %_ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit
@@ -1363,10 +1366,10 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_124Grow1To3AndPrepareInse
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !40, !alias.scope !102
   tail call void %i.cf(ptr noundef %i.t, i64 noundef 1, ptr noundef %.sroa.0.0.copyload.i.i.i, i64 noundef %i.n, i64 noundef %i.q, i1 noundef zeroext false), !noalias !102, !inline_history !95
   %i.cg = load i64, ptr %0, align 8, !noalias !102 ; 2 uses
-  %i.ch = and i64 %i.cg, -256
-  %i.ci = add i64 %i.ch, 131072
-  %i.cj = and i64 %i.cg, 255
-  %4 = or disjoint i64 %i.ci, %i.cj
+  %i.ch = and i64 %i.cg, 9223372036854775679
+  %i.ci = add nuw i64 %i.ch, 131072
+  %i.cj = and i64 %i.cg, -9223372036854775680
+  %4 = xor i64 %i.ci, %i.cj
   store i64 %4, ptr %0, align 8, !noalias !102
   store i64 1, ptr %i.aj, align 8, !tbaa !27, !noalias !102
   %i.ck = getelementptr inbounds nuw i8, ptr %i.ak, i64 %i.bl
@@ -1405,10 +1408,10 @@ bb.j:                                             ; preds = %bb.i, %_ZN4absl12lt
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.da, ptr %i.dc, align 8, !tbaa !14
   %i.dd = load i64, ptr %0, align 8               ; 2 uses
-  %i.de = and i64 %i.dd, -256
-  %i.df = add i64 %i.de, 131072
-  %i.dg = and i64 %i.dd, 255
-  %5 = or disjoint i64 %i.df, %i.dg
+  %i.de = and i64 %i.dd, 9223372036854775679
+  %i.df = add nuw i64 %i.de, 131072
+  %i.dg = and i64 %i.dd, -9223372036854775680
+  %5 = xor i64 %i.df, %i.dg
   store i64 %5, ptr %0, align 8
   br label %bb.k
 
@@ -1811,10 +1814,10 @@ bb.h:                                             ; preds = %bb.b
 
 bb.i:                                             ; preds = %.sink.split, %bb.f
   %i.z = phi i64 [ %i.k, %bb.f ], [ %i.y, %.sink.split ] ; 2 uses
-  %i.aa = and i64 %i.z, -256
-  %i.ab = add i64 %i.aa, 131072
-  %i.ac = and i64 %i.z, 255
-  %5 = or disjoint i64 %i.ab, %i.ac
+  %i.aa = and i64 %i.z, 9223372036854775679
+  %i.ab = add nuw i64 %i.aa, 131072
+  %i.ac = and i64 %i.z, -9223372036854775680
+  %5 = xor i64 %i.ab, %i.ac
   br label %_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_118IncrementSmallSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsE.exit
 
 _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_118IncrementSmallSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsE.exit: ; preds = %bb.h, %bb.i
@@ -2217,10 +2220,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = load i64, ptr %0, align 8, !noalias !155 ; 2 uses
-  %i.g = and i64 %i.f, 255
-  %6 = and i64 %i.f, -256
-  %7 = add i64 %6, 131072
-  %8 = or disjoint i64 %7, %i.g
+  %i.g = and i64 %i.f, 9223372036854775679
+  %6 = add nuw i64 %i.g, 131072
+  %7 = and i64 %i.f, -9223372036854775680
+  %8 = xor i64 %6, %7
   store i64 %8, ptr %0, align 8, !noalias !155
   %i.h = load i64, ptr %i.b, align 8, !tbaa !27, !noalias !155
   %i.i = add i64 %i.h, -1
@@ -2273,10 +2276,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = load i64, ptr %0, align 8, !noalias !158 ; 2 uses
-  %i.g = and i64 %i.f, 255
-  %7 = and i64 %i.f, -256
-  %8 = add i64 %7, 131072
-  %9 = or disjoint i64 %8, %i.g
+  %i.g = and i64 %i.f, 9223372036854775679
+  %7 = add nuw i64 %i.g, 131072
+  %8 = and i64 %i.f, -9223372036854775680
+  %9 = xor i64 %7, %8
   store i64 %9, ptr %0, align 8, !noalias !158
   %i.h = load i64, ptr %i.b, align 8, !tbaa !27, !noalias !158
   %i.i = add i64 %i.h, -1
@@ -2474,11 +2477,11 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.f = load i64, ptr %0, align 8                ; 2 uses
-  %3 = and i64 %i.f, 255
   %i.g = tail call fastcc i64 @_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_119find_first_non_fullERKNS1_12CommonFieldsEm(ptr noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %2) ; 4 uses
-  %i.h = and i64 %i.f, -256
-  %i.i = add i64 %i.h, 131072
-  %4 = or disjoint i64 %i.i, %3
+  %i.h = and i64 %i.f, 9223372036854775679
+  %i.i = add nuw i64 %i.h, 131072
+  %3 = and i64 %i.f, -9223372036854775680
+  %4 = xor i64 %i.i, %3
   store i64 %4, ptr %0, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i.i, i64 %i.g
   %i.k = load i8, ptr %i.j, align 1, !tbaa !34
@@ -2644,13 +2647,13 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !40
   tail call void %i.bx(ptr noundef %i.u, i64 noundef %i.c, ptr noundef %.sroa.0.0.copyload.i.i, i64 noundef %i.o, i64 noundef %i.r, i1 noundef zeroext false)
   %i.by = load i64, ptr %0, align 8               ; 2 uses
-  %i.bz = and i64 %i.by, -256
-  %i.ca = add i64 %i.bz, 131072                   ; 2 uses
-  %i.cb = and i64 %i.by, 255
-  %3 = or disjoint i64 %i.ca, %i.cb
+  %i.bz = and i64 %i.by, 9223372036854775679
+  %i.ca = add nuw i64 %i.bz, 131072
+  %i.cb = and i64 %i.by, -9223372036854775680
+  %3 = xor i64 %i.ca, %i.cb                       ; 2 uses
   store i64 %3, ptr %0, align 8
   %i.cc = getelementptr inbounds i8, ptr %i.am, i64 -8
-  %i.cd = lshr i64 %i.ca, 17
+  %i.cd = lshr i64 %3, 17
   %i.ce = lshr i64 %i.c, 2
   %i.cf = add nuw nsw i64 %i.ce, %i.cd
   %i.cg = sub i64 %i.e, %i.cf
@@ -2714,16 +2717,17 @@ _ZN4absl12lts_2026052618container_internal37ConvertDeletedToEmptyAndFullToDelete
 
 ._crit_edge.i:                                    ; preds = %bb.m
   %i.ab = load i64, ptr %0, align 8, !noalias !173 ; 2 uses
-  %i.ac = and i64 %i.ab, -256
-  %i.ad = add i64 %i.ac, 131072                   ; 2 uses
-  %i.ae = and i64 %i.ab, 255                      ; 2 uses
-  %3 = or disjoint i64 %i.ad, %i.ae
+  %i.ac = and i64 %i.ab, 9223372036854775679
+  %i.ad = add nuw i64 %i.ac, 131072
+  %i.ae = and i64 %i.ab, -9223372036854775680
+  %3 = xor i64 %i.ad, %i.ae                       ; 3 uses
   store i64 %3, ptr %0, align 8, !noalias !173
   %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.j, align 8, !tbaa !14, !noalias !173
-  %notmask.i.i.i.i.i.i = shl nsw i64 -1, %i.ae
+  %4 = and i64 %3, 255
+  %notmask.i.i.i.i.i.i = shl nsw i64 -1, %4
   %i.af = getelementptr inbounds i8, ptr %.sroa.0.0.copyload.i.i.i.i.i, i64 -8
   %i.ag = xor i64 %notmask.i.i.i.i.i.i, -1        ; 2 uses
-  %i.ah = lshr i64 %i.ad, 17
+  %i.ah = lshr i64 %3, 17
   %i.ai = lshr i64 %i.ag, 3
   %i.aj = add nuw nsw i64 %i.ah, %i.ai
   %i.ak = sub nsw i64 %i.ag, %i.aj

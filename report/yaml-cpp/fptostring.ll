@@ -202,8 +202,8 @@ bb.k:                                             ; preds = %bb.j
   %i.bo = sub i32 %.sroa.054.4.extract.trunc, %i.d
   %i.bp = add i32 %i.bo, %.1.lcssa.i
   %.sroa.054.4.insert.ext = zext i32 %i.bp to i64
-  %.sroa.054.4.insert.shift = shl nuw i64 %.sroa.054.4.insert.ext, 32 ; 2 uses
-  %.sroa.054.4.insert.insert = or disjoint i64 %.sroa.054.4.insert.shift, %i.bd ; 2 uses
+  %.sroa.054.4.insert.shift = shl nuw i64 %.sroa.054.4.insert.ext, 32
+  %.sroa.054.4.insert.insert = or disjoint i64 %.sroa.054.4.insert.shift, %i.bd ; 4 uses
   %i.bq = sext i32 %i.d to i64
   %i.br = getelementptr inbounds nuw i8, ptr %5, i64 %i.bq
   %i.bs = load i8, ptr %i.br, align 1, !tbaa !10
@@ -221,18 +221,23 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.bz, label %.lr.ph.preheader, label %.loopexit184
 
 .lr.ph.preheader:                                 ; preds = %bb.l
-  %.sroa.054.4.insert.ext59262 = add i64 %.sroa.054.4.insert.shift, 4294967296 ; 2 uses
+  %8 = and i64 %.sroa.054.4.insert.insert, 9223372034707292159
+  %.sroa.054.4.insert.ext59262 = add nuw i64 %8, 4294967296
+  %9 = and i64 %.sroa.054.4.insert.insert, -9223372034707292160
+  %.sroa.054.4.insert.insert62262 = xor i64 %.sroa.054.4.insert.ext59262, %9 ; 2 uses
   %i.ca = icmp sgt i32 %i.d, 1
   br i1 %i.ca, label %.lr.ph266, label %.lr.ph._crit_edge
 
 .lr.ph:                                           ; preds = %.lr.ph266
-  %i.cb = and i64 %.sroa.054.4.insert.ext59265, -4294967296
-  %.sroa.054.4.insert.ext59 = add i64 %i.cb, 4294967296 ; 2 uses
+  %i.cb = and i64 %.sroa.054.4.insert.ext59265, 9223372034707292159
+  %.sroa.054.4.insert.ext59 = add nuw i64 %i.cb, 4294967296
+  %10 = and i64 %.sroa.054.4.insert.ext59265, -9223372034707292160
+  %.sroa.054.4.insert.insert62 = xor i64 %.sroa.054.4.insert.ext59, %10 ; 2 uses
   %i.cc = icmp sgt i64 %indvars.iv263, 1
   br i1 %i.cc, label %.lr.ph266, label %.lr.ph._crit_edge, !llvm.loop !37
 
 .lr.ph266:                                        ; preds = %.lr.ph.preheader, %.lr.ph
-  %.sroa.054.4.insert.ext59265 = phi i64 [ %.sroa.054.4.insert.ext59, %.lr.ph ], [ %.sroa.054.4.insert.ext59262, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.054.4.insert.ext59265 = phi i64 [ %.sroa.054.4.insert.insert62, %.lr.ph ], [ %.sroa.054.4.insert.insert62262, %.lr.ph.preheader ] ; 3 uses
   %.0173188264 = phi i32 [ %i.cd, %.lr.ph ], [ %i.d, %.lr.ph.preheader ]
   %indvars.iv263 = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %i.bv, %.lr.ph.preheader ] ; 2 uses
   %i.cd = add nsw i32 %.0173188264, -1            ; 2 uses
@@ -245,7 +250,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ch, label %.lr.ph, label %.loopexit184, !llvm.loop !37
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
-  %.sroa.054.4.insert.ext59.lcssa = phi i64 [ %.sroa.054.4.insert.ext59262, %.lr.ph.preheader ], [ %.sroa.054.4.insert.ext59, %.lr.ph ]
+  %.sroa.054.4.insert.ext59.lcssa = phi i64 [ %.sroa.054.4.insert.insert62262, %.lr.ph.preheader ], [ %.sroa.054.4.insert.insert62, %.lr.ph ]
   store i8 49, ptr %5, align 1, !tbaa !10
   br label %.loopexit184
 
@@ -648,9 +653,9 @@ bb.k:                                             ; preds = %bb.j
   %.sroa.5.8.extract.trunc = trunc i64 %i.bd to i32
   %i.bp = sub i32 %.sroa.5.8.extract.trunc, %i.d
   %i.bq = add i32 %i.bp, %.1.lcssa.i
-  %.sroa.5.8.insert.ext = zext i32 %i.bq to i64   ; 2 uses
-  %.sroa.5.8.insert.mask = and i64 %i.bd, -4294967296 ; 2 uses
-  %.sroa.5.8.insert.insert = or disjoint i64 %.sroa.5.8.insert.mask, %.sroa.5.8.insert.ext ; 2 uses
+  %.sroa.5.8.insert.ext = zext i32 %i.bq to i64
+  %.sroa.5.8.insert.mask = and i64 %i.bd, -4294967296
+  %.sroa.5.8.insert.insert = or disjoint i64 %.sroa.5.8.insert.mask, %.sroa.5.8.insert.ext ; 4 uses
   %i.br = sext i32 %i.d to i64
   %i.bs = getelementptr inbounds nuw i8, ptr %5, i64 %i.br
   %i.bt = load i8, ptr %i.bs, align 1, !tbaa !10
@@ -668,22 +673,23 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ca, label %.lr.ph.preheader, label %.loopexit179
 
 .lr.ph.preheader:                                 ; preds = %bb.l
-  %i.cb = add nuw nsw i64 %.sroa.5.8.insert.ext, 1
-  %.sroa.5.8.insert.ext57257 = and i64 %i.cb, 4294967295
-  %.sroa.5.8.insert.insert59259 = or disjoint i64 %.sroa.5.8.insert.ext57257, %.sroa.5.8.insert.mask ; 2 uses
+  %8 = and i64 %.sroa.5.8.insert.insert, 9223372034707292159
+  %i.cb = add nuw nsw i64 %8, 1
+  %.sroa.5.8.insert.ext57257 = and i64 %.sroa.5.8.insert.insert, -9223372034707292160
+  %.sroa.5.8.insert.insert59257 = xor i64 %i.cb, %.sroa.5.8.insert.ext57257 ; 2 uses
   %i.cc = icmp sgt i32 %i.d, 1
   br i1 %i.cc, label %.lr.ph263, label %.lr.ph._crit_edge
 
 .lr.ph:                                           ; preds = %.lr.ph263
-  %8 = add i64 %.sroa.5.8.insert.insert59262, 1
-  %.sroa.5.8.insert.ext57 = and i64 %8, 4294967295
-  %.sroa.5.8.insert.mask58 = and i64 %.sroa.5.8.insert.insert59262, -4294967296
-  %.sroa.5.8.insert.insert59 = or disjoint i64 %.sroa.5.8.insert.ext57, %.sroa.5.8.insert.mask58 ; 2 uses
+  %9 = and i64 %.sroa.5.8.insert.insert59262, 9223372034707292159
+  %10 = add nuw nsw i64 %9, 1
+  %.sroa.5.8.insert.mask58 = and i64 %.sroa.5.8.insert.insert59262, -9223372034707292160
+  %.sroa.5.8.insert.insert59 = xor i64 %10, %.sroa.5.8.insert.mask58 ; 2 uses
   %i.cd = icmp sgt i64 %indvars.iv260, 1
   br i1 %i.cd, label %.lr.ph263, label %.lr.ph._crit_edge, !llvm.loop !48
 
 .lr.ph263:                                        ; preds = %.lr.ph.preheader, %.lr.ph
-  %.sroa.5.8.insert.insert59262 = phi i64 [ %.sroa.5.8.insert.insert59, %.lr.ph ], [ %.sroa.5.8.insert.insert59259, %.lr.ph.preheader ] ; 3 uses
+  %.sroa.5.8.insert.insert59262 = phi i64 [ %.sroa.5.8.insert.insert59, %.lr.ph ], [ %.sroa.5.8.insert.insert59257, %.lr.ph.preheader ] ; 3 uses
   %.0168183261 = phi i32 [ %i.ce, %.lr.ph ], [ %i.d, %.lr.ph.preheader ]
   %indvars.iv260 = phi i64 [ %indvars.iv.next, %.lr.ph ], [ %i.bw, %.lr.ph.preheader ] ; 2 uses
   %i.ce = add nsw i32 %.0168183261, -1            ; 2 uses
@@ -696,7 +702,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ci, label %.lr.ph, label %.loopexit179, !llvm.loop !48
 
 .lr.ph._crit_edge:                                ; preds = %.lr.ph, %.lr.ph.preheader
-  %.sroa.5.8.insert.insert59.lcssa = phi i64 [ %.sroa.5.8.insert.insert59259, %.lr.ph.preheader ], [ %.sroa.5.8.insert.insert59, %.lr.ph ]
+  %.sroa.5.8.insert.insert59.lcssa = phi i64 [ %.sroa.5.8.insert.insert59257, %.lr.ph.preheader ], [ %.sroa.5.8.insert.insert59, %.lr.ph ]
   store i8 49, ptr %5, align 1, !tbaa !10
   br label %.loopexit179
 

@@ -205,11 +205,12 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 _ZN4llvm3UseaSEPNS_5ValueE.exit:                  ; preds = %._crit_edge, %bb.d
   store ptr null, ptr %i.h, align 8, !tbaa !46
   %i.n = load i32, ptr %i.c, align 4              ; 2 uses
-  %i.o = add i32 %i.n, 268435455
-  %i.p = and i32 %i.o, 268435455
-  %3 = and i32 %i.n, -268435456
-  %4 = or disjoint i32 %i.p, %3
-  store i32 %4, ptr %i.c, align 4
+  %3 = and i32 %i.n, 2013265919
+  %i.o = add nuw nsw i32 %3, 134217727
+  %i.p = and i32 %i.n, -2013265920
+  %4 = xor i32 %i.p, %i.o
+  %5 = xor i32 %4, 134217728
+  store i32 %5, ptr %i.c, align 4
   ret void
 
 .lr.ph:                                           ; preds = %bb.a, %_ZN4llvm3UseaSERKS0_.exit

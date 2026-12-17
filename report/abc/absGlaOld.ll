@@ -205,7 +205,7 @@ Gla_ManObj.exit:                                  ; preds = %bb.cb
   %.val249 = load i64, ptr %i.lz, align 4
   %i.mg = trunc i64 %.val249 to i32
   %i.mh = getelementptr inbounds nuw i8, ptr %i.me, i64 4 ; 14 uses
-  %i.mi = load i32, ptr %i.mh, align 4
+  %i.mi = load i32, ptr %i.mh, align 4            ; 2 uses
   %i.mj = lshr i32 %i.mg, 28
   %i.mk = and i32 %i.mj, 2
   %i.ml = and i32 %i.mi, -7
@@ -320,7 +320,7 @@ Gia_ObjIsRo.exit:                                 ; preds = %Gia_ObjIsRi.exit, %
   %i.om = icmp ne i64 %i.ol, 536870911
   %narrow.i309 = and i1 %.not.i308, %i.om
   %i.on = select i1 %narrow.i309, i32 128, i32 0
-  %i.oo = or disjoint i32 %i.on, %i.oj            ; 4 uses
+  %i.oo = or disjoint i32 %i.on, %i.oj            ; 5 uses
   store i32 %i.oo, ptr %i.mh, align 4
   %.val250 = load i64, ptr %i.lz, align 4         ; 5 uses
   %i.op = and i64 %.val250, 2305843005455597567
@@ -379,7 +379,7 @@ bb.cj:                                            ; preds = %bb.ci
   %i.pl = load i32, ptr %i.pk, align 4, !tbaa !33
   %i.pm = sext i32 %i.pl to i64
   %i.pn = getelementptr inbounds [4 x i8], ptr %.val225, i64 %i.pm ; 4 uses
-  %i.po = and i32 %i.oo, 511                      ; 4 uses
+  %i.po = and i32 %i.oo, 511                      ; 2 uses
   store i32 %i.po, ptr %i.mh, align 4
   %i.pp = getelementptr inbounds nuw i8, ptr %i.me, i64 8 ; 4 uses
   %i.pq = getelementptr inbounds nuw i8, ptr %i.pn, i64 4
@@ -392,13 +392,16 @@ bb.ck:                                            ; preds = %bb.cj
   %i.pt = getelementptr inbounds [12 x i8], ptr %.val239.pre, i64 %i.ps
   %i.pu = getelementptr inbounds nuw i8, ptr %i.pt, i64 8
   %i.pv = load i32, ptr %i.pu, align 4, !tbaa !99
-  %i.pw = or disjoint i32 %i.po, 512              ; 2 uses
+  %2 = and i32 %i.oo, 255
+  %3 = and i32 %i.mi, 256
+  %4 = or disjoint i32 %2, %3
+  %i.pw = or disjoint i32 %4, 512                 ; 2 uses
   store i32 %i.pw, ptr %i.mh, align 4
   store i32 %i.pv, ptr %i.pp, align 8, !tbaa !33
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.cj, %bb.ck
-  %i.px = phi i32 [ %i.po, %bb.cj ], [ %i.pw, %bb.ck ] ; 3 uses
+  %i.px = phi i32 [ %i.po, %bb.cj ], [ %i.pw, %bb.ck ] ; 4 uses
   %i.py = getelementptr inbounds nuw i8, ptr %i.pn, i64 8
   %i.pz = load i32, ptr %i.py, align 4, !tbaa !33 ; 2 uses
   %.not221.1 = icmp eq i32 %i.pz, -1
@@ -410,9 +413,10 @@ bb.cm:                                            ; preds = %bb.cl
   %i.qc = getelementptr inbounds nuw i8, ptr %i.qb, i64 8
   %i.qd = load i32, ptr %i.qc, align 4, !tbaa !99
   %i.qe = lshr i32 %i.px, 9
-  %i.qf = and i32 %i.px, -512
+  %i.qf = and i32 %i.px, 2147483391
   %i.qg = add nuw nsw i32 %i.qf, 512
-  %i.qh = or disjoint i32 %i.qg, %i.po            ; 2 uses
+  %5 = and i32 %i.px, -2147483392
+  %i.qh = or disjoint i32 %i.qg, %5               ; 2 uses
   store i32 %i.qh, ptr %i.mh, align 4
   %i.qi = zext nneg i32 %i.qe to i64
   %i.qj = getelementptr inbounds nuw [4 x i8], ptr %i.pp, i64 %i.qi
@@ -432,9 +436,9 @@ bb.co:                                            ; preds = %bb.cn
   %i.qp = getelementptr inbounds nuw i8, ptr %i.qo, i64 8
   %i.qq = load i32, ptr %i.qp, align 4, !tbaa !99
   %i.qr = lshr i32 %i.qk, 9
-  %i.qs = and i32 %i.qk, -512
+  %i.qs = and i32 %i.qk, 2147483391
   %i.qt = add nuw nsw i32 %i.qs, 512
-  %i.qu = and i32 %i.qk, 511
+  %i.qu = and i32 %i.qk, -2147483392
   %i.qv = or disjoint i32 %i.qt, %i.qu            ; 2 uses
   store i32 %i.qv, ptr %i.mh, align 4
   %i.qw = zext nneg i32 %i.qr to i64
@@ -455,9 +459,9 @@ bb.cq:                                            ; preds = %bb.cp
   %i.rd = getelementptr inbounds nuw i8, ptr %i.rc, i64 8
   %i.re = load i32, ptr %i.rd, align 4, !tbaa !99
   %i.rf = lshr i32 %i.qy, 9
-  %i.rg = and i32 %i.qy, -512
+  %i.rg = and i32 %i.qy, 2147483391
   %i.rh = add nuw nsw i32 %i.rg, 512
-  %i.ri = and i32 %i.qy, 511
+  %i.ri = and i32 %i.qy, -2147483392
   %i.rj = or disjoint i32 %i.rh, %i.ri
   store i32 %i.rj, ptr %i.mh, align 4
   %i.rk = zext nneg i32 %i.rf to i64

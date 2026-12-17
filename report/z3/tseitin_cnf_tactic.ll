@@ -205,12 +205,14 @@ _ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10depe
 .preheader:                                       ; preds = %_ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10dependencyELb0EjE4backEv.exit
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !110 ; 3 uses
   %i.ab = load i32, ptr %i.aa, align 4            ; 2 uses
-  %i.ac = add i32 %i.ab, 1073741823
-  %i.ad = and i32 %i.ac, 1073741823               ; 2 uses
-  %3 = and i32 %i.ab, -1073741824
-  %4 = or disjoint i32 %i.ad, %3
-  store i32 %4, ptr %i.aa, align 4
-  %i.ae = icmp eq i32 %i.ad, 0
+  %3 = and i32 %i.ab, 1610612735
+  %i.ac = add nuw nsw i32 %3, 536870911
+  %i.ad = and i32 %i.ab, -1610612736
+  %4 = xor i32 %i.ad, %i.ac
+  %5 = xor i32 %4, 536870912                      ; 2 uses
+  store i32 %5, ptr %i.aa, align 4
+  %6 = and i32 %5, 1073741823
+  %i.ae = icmp eq i32 %6, 0
   br i1 %i.ae, label %bb.g, label %bb.q
 
 bb.d:                                             ; preds = %_ZN6vectorIPN18dependency_managerIN11ast_manager22expr_dependency_configEE10dependencyELb0EjE4backEv.exit
@@ -354,12 +356,14 @@ bb.q:                                             ; preds = %_ZN6vectorIPN18depe
   %i.bz = getelementptr inbounds nuw i8, ptr %i.w, i64 16
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !110 ; 3 uses
   %i.cb = load i32, ptr %i.ca, align 4            ; 2 uses
-  %i.cc = add i32 %i.cb, 1073741823
-  %i.cd = and i32 %i.cc, 1073741823               ; 2 uses
-  %5 = and i32 %i.cb, -1073741824
-  %6 = or disjoint i32 %i.cd, %5
-  store i32 %6, ptr %i.ca, align 4
-  %i.ce = icmp eq i32 %i.cd, 0
+  %7 = and i32 %i.cb, 1610612735
+  %i.cc = add nuw nsw i32 %7, 536870911
+  %i.cd = and i32 %i.cb, -1610612736
+  %8 = xor i32 %i.cd, %i.cc
+  %9 = xor i32 %8, 536870912                      ; 2 uses
+  store i32 %9, ptr %i.ca, align 4
+  %10 = and i32 %9, 1073741823
+  %i.ce = icmp eq i32 %10, 0
   br i1 %i.ce, label %bb.r, label %_ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7dec_refERKP4expr.exit
 
 bb.r:                                             ; preds = %bb.q
@@ -762,10 +766,10 @@ _ZNK15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE5emptyEv.exit
   %i.hq = load ptr, ptr %1, align 8, !tbaa !291
   %i.hr = getelementptr inbounds nuw i8, ptr %i.hq, i64 120 ; 2 uses
   %i.hs = load i32, ptr %i.hr, align 8            ; 2 uses
-  %7 = add i32 %i.hs, 1
-  %8 = and i32 %7, 67108863
-  %i.ht = and i32 %i.hs, -67108864
-  %9 = or disjoint i32 %8, %i.ht
+  %7 = and i32 %i.hs, 2113929215
+  %8 = add nuw nsw i32 %7, 1
+  %i.ht = and i32 %i.hs, -2113929216
+  %9 = xor i32 %8, %i.ht
   store i32 %9, ptr %i.hr, align 8
   %i.hu = load ptr, ptr %1, align 8, !tbaa !291   ; 3 uses
   %.not.i.i.i94 = icmp eq ptr %i.hu, null
@@ -1168,10 +1172,10 @@ bb.q:                                             ; preds = %bb.m, %_ZN14parray_
   %.163 = phi ptr [ %i.bh, %bb.m ], [ %.062, %_ZN14parray_managerIN11ast_manager17expr_array_configEE6expandERPP4expr.exit ], [ %i.bh, %bb.o ], [ %i.bh, %bb.p ]
   %.0 = phi i32 [ %i.bf, %bb.m ], [ %i.ee, %_ZN14parray_managerIN11ast_manager17expr_array_configEE6expandERPP4expr.exit ], [ %i.ei, %bb.o ], [ %i.bf, %bb.p ]
   %i.en = load i32, ptr %i.bd, align 8            ; 2 uses
-  %2 = add i32 %i.en, 1
-  %3 = and i32 %2, 1073741823
-  %i.eo = and i32 %i.en, -1073741824
-  %4 = or disjoint i32 %3, %i.eo
+  %2 = and i32 %i.en, 1610612735
+  %3 = add nuw nsw i32 %2, 1
+  %i.eo = and i32 %i.en, -1610612736
+  %4 = xor i32 %3, %i.eo
   store i32 %4, ptr %i.bd, align 8
   store ptr %i.bd, ptr %i.bg, align 8, !tbaa !101
   %i.ep = load i32, ptr %i.bd, align 8
@@ -1574,10 +1578,10 @@ bb.q:                                             ; preds = %bb.m, %_ZN14parray_
   %.163 = phi ptr [ %i.bh, %bb.m ], [ %.062, %_ZN14parray_managerIN11ast_manager28expr_dependency_array_configEE6expandERPPN18dependency_managerINS0_22expr_dependency_configEE10dependencyE.exit ], [ %i.bh, %bb.o ], [ %i.bh, %bb.p ]
   %.0 = phi i32 [ %i.bf, %bb.m ], [ %i.ee, %_ZN14parray_managerIN11ast_manager28expr_dependency_array_configEE6expandERPPN18dependency_managerINS0_22expr_dependency_configEE10dependencyE.exit ], [ %i.ei, %bb.o ], [ %i.bf, %bb.p ]
   %i.en = load i32, ptr %i.bd, align 8            ; 2 uses
-  %2 = add i32 %i.en, 1
-  %3 = and i32 %2, 1073741823
-  %i.eo = and i32 %i.en, -1073741824
-  %4 = or disjoint i32 %3, %i.eo
+  %2 = and i32 %i.en, 1610612735
+  %3 = add nuw nsw i32 %2, 1
+  %i.eo = and i32 %i.en, -1610612736
+  %4 = xor i32 %3, %i.eo
   store i32 %4, ptr %i.bd, align 8
   store ptr %i.bd, ptr %i.bg, align 8, !tbaa !101
   %i.ep = load i32, ptr %i.bd, align 8
@@ -1886,10 +1890,10 @@ _ZN14parray_managerIN11ast_manager28expr_dependency_array_configEE8capacityEPPN1
 
 _ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7inc_refEPNS2_10dependencyE.exit.i.i.i: ; preds = %.lr.ph.i
   %i.am = load i32, ptr %i.ak, align 4            ; 2 uses
-  %3 = add i32 %i.am, 1
-  %4 = and i32 %3, 1073741823
-  %i.an = and i32 %i.am, -1073741824
-  %5 = or disjoint i32 %4, %i.an
+  %3 = and i32 %i.am, 1610612735
+  %4 = add nuw nsw i32 %3, 1
+  %i.an = and i32 %i.am, -1610612736
+  %5 = xor i32 %4, %i.an
   store i32 %5, ptr %i.ak, align 4
   %.pre.i18 = load ptr, ptr %2, align 8, !tbaa !224
   br label %_ZN14parray_managerIN11ast_manager28expr_dependency_array_configEE7inc_refERKPN18dependency_managerINS0_22expr_dependency_configEE10dependencyE.exit.i
@@ -1946,10 +1950,10 @@ bb.f:                                             ; preds = %.lr.ph39
 
 _ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7inc_refEPNS2_10dependencyE.exit.i.i.i20: ; preds = %bb.f
   %i.bf = load i32, ptr %i.be, align 4            ; 2 uses
-  %6 = add i32 %i.bf, 1
-  %7 = and i32 %6, 1073741823
-  %i.bg = and i32 %i.bf, -1073741824
-  %8 = or disjoint i32 %7, %i.bg
+  %6 = and i32 %i.bf, 1610612735
+  %7 = add nuw nsw i32 %6, 1
+  %i.bg = and i32 %i.bf, -1610612736
+  %8 = xor i32 %7, %i.bg
   store i32 %8, ptr %i.be, align 4
   br label %_ZN14parray_managerIN11ast_manager28expr_dependency_array_configEE7inc_refERKPN18dependency_managerINS0_22expr_dependency_configEE10dependencyE.exit.i21
 
@@ -2143,10 +2147,10 @@ bb.m:                                             ; preds = %_ZN14parray_manager
 
 _ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7inc_refEPNS2_10dependencyE.exit.i.i.i24: ; preds = %bb.m
   %i.em = load i32, ptr %i.el, align 4            ; 2 uses
-  %9 = add i32 %i.em, 1
-  %10 = and i32 %9, 1073741823
-  %i.en = and i32 %i.em, -1073741824
-  %11 = or disjoint i32 %10, %i.en
+  %9 = and i32 %i.em, 1610612735
+  %10 = add nuw nsw i32 %9, 1
+  %i.en = and i32 %i.em, -1610612736
+  %11 = xor i32 %10, %i.en
   store i32 %11, ptr %i.el, align 4
   %.pre.i25 = load ptr, ptr %i.cg, align 8, !tbaa !110
   %.pre9.i = load ptr, ptr %2, align 8, !tbaa !224
@@ -2549,10 +2553,10 @@ bb.l:                                             ; preds = %bb.k
 
 _ZN18dependency_managerIN11ast_manager22expr_dependency_configEE7inc_refEPNS2_10dependencyE.exit.i.i.i.i: ; preds = %bb.l
   %i.as = load i32, ptr %i.ar, align 4            ; 2 uses
-  %4 = add i32 %i.as, 1
-  %5 = and i32 %4, 1073741823
-  %i.at = and i32 %i.as, -1073741824
-  %6 = or disjoint i32 %5, %i.at
+  %4 = and i32 %i.as, 1610612735
+  %5 = add nuw nsw i32 %4, 1
+  %i.at = and i32 %i.as, -1610612736
+  %6 = xor i32 %5, %i.at
   store i32 %6, ptr %i.ar, align 4
   br label %_ZN15ref_vector_coreIN18dependency_managerIN11ast_manager22expr_dependency_configEE10dependencyE19ref_manager_wrapperIS4_S1_EE7inc_refEPS4_.exit.i
 

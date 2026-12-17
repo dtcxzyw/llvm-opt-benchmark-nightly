@@ -205,7 +205,6 @@ bb.ar:                                            ; preds = %bb.aq
   %i.mf = getelementptr inbounds nuw i8, ptr %i.me, i64 392
   %i.mg = load ptr, ptr %i.mf, align 8
   %i.mh = call noundef i32 %i.mg(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.26.0.copyload) #34, !inline_history !984
-  %.sroa.612.0.extract.shift.i = and i64 %.sroa.05.0.copyload, -4294967296
   %i.mi = load ptr, ptr %.sroa.26.0.copyload, align 8, !tbaa !128
   %i.mj = getelementptr inbounds nuw i8, ptr %i.mi, i64 320
   %i.mk = load ptr, ptr %i.mj, align 8
@@ -225,9 +224,11 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %or.cond6.i, label %bb.at, label %_ZL9getHiddenN4llvm6object13RelocationRefE.exit.thread
 
 bb.at:                                            ; preds = %bb.as
-  %i.mp = add i64 %.sroa.05.0.copyload, 4294967295
-  %.sroa.07.0.insert.ext.i = and i64 %i.mp, 4294967295
-  %.sroa.07.0.insert.insert.i = or disjoint i64 %.sroa.07.0.insert.ext.i, %.sroa.612.0.extract.shift.i
+  %36 = and i64 %.sroa.05.0.copyload, 9223372034707292159
+  %i.mp = add nuw nsw i64 %36, 2147483647
+  %.sroa.07.0.insert.ext.i = and i64 %.sroa.05.0.copyload, -9223372034707292160
+  %37 = xor i64 %.sroa.07.0.insert.ext.i, %i.mp
+  %.sroa.07.0.insert.insert.i = xor i64 %37, 2147483648
   %i.mq = load ptr, ptr %.sroa.26.0.copyload, align 8, !tbaa !128
   %i.mr = getelementptr inbounds nuw i8, ptr %i.mq, i64 320
   %i.ms = load ptr, ptr %i.mr, align 8
@@ -630,7 +631,6 @@ bb.uy:                                            ; preds = %.lr.ph.i3360
   %i.fdu = getelementptr inbounds nuw i8, ptr %i.fdt, i64 392
   %i.fdv = load ptr, ptr %i.fdu, align 8
   %i.fdw = call noundef i32 %i.fdv(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.2.0.copyload.i) #34, !inline_history !3202
-  %.sroa.612.0.extract.shift.i.i3363 = and i64 %.sroa.0.0.copyload.i, -4294967296
   %i.fdx = load ptr, ptr %.sroa.2.0.copyload.i, align 8, !tbaa !128
   %i.fdy = getelementptr inbounds nuw i8, ptr %i.fdx, i64 320
   %i.fdz = load ptr, ptr %i.fdy, align 8
@@ -650,13 +650,15 @@ bb.uz:                                            ; preds = %bb.uy
   br i1 %or.cond6.i.i3364, label %bb.va, label %_ZL9getHiddenN4llvm6object13RelocationRefE.exit.thread.i3365
 
 bb.va:                                            ; preds = %bb.uz
-  %i.fee = add i64 %.sroa.0.0.copyload.i, 4294967295
-  %.sroa.07.0.insert.ext.i.i3371 = and i64 %i.fee, 4294967295
-  %.sroa.07.0.insert.insert.i.i3372 = or disjoint i64 %.sroa.07.0.insert.ext.i.i3371, %.sroa.612.0.extract.shift.i.i3363
+  %273 = and i64 %.sroa.0.0.copyload.i, 9223372034707292159
+  %i.fee = add nuw nsw i64 %273, 2147483647
+  %.sroa.07.0.insert.ext.i.i3371 = and i64 %.sroa.0.0.copyload.i, -9223372034707292160
+  %274 = xor i64 %.sroa.07.0.insert.ext.i.i3371, %i.fee
+  %.sroa.07.0.insert.insert.i.i3370 = xor i64 %274, 2147483648
   %i.fef = load ptr, ptr %.sroa.2.0.copyload.i, align 8, !tbaa !128
   %i.feg = getelementptr inbounds nuw i8, ptr %i.fef, i64 320
   %i.feh = load ptr, ptr %i.feg, align 8
-  %i.fei = call noundef i64 %i.feh(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.2.0.copyload.i, i64 %.sroa.07.0.insert.insert.i.i3372) #34, !inline_history !3202
+  %i.fei = call noundef i64 %i.feh(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.2.0.copyload.i, i64 %.sroa.07.0.insert.insert.i.i3370) #34, !inline_history !3202
   %.not24.i.i3373 = icmp eq i64 %i.fei, 5
   br i1 %.not24.i.i3373, label %.backedge.i3369, label %_ZL9getHiddenN4llvm6object13RelocationRefE.exit.thread.i3365
 
@@ -1059,7 +1061,6 @@ bb.xt:                                            ; preds = %.lr.ph.i1596
   %i.fnt = getelementptr inbounds nuw i8, ptr %i.fns, i64 392
   %i.fnu = load ptr, ptr %i.fnt, align 8
   %i.fnv = call noundef i32 %i.fnu(ptr noundef nonnull align 8 dereferenceable(360) %.sroa.2.0.copyload.i1600) #34, !inline_history !3202
-  %.sroa.612.0.extract.shift.i.i = and i64 %.sroa.0.0.copyload.i1598, -4294967296
   %i.fnw = load ptr, ptr %.sroa.2.0.copyload.i1600, align 8, !tbaa !128
   %i.fnx = getelementptr inbounds nuw i8, ptr %i.fnw, i64 320
   %i.fny = load ptr, ptr %i.fnx, align 8
@@ -1079,9 +1080,11 @@ bb.xu:                                            ; preds = %bb.xt
   br i1 %or.cond6.i.i, label %bb.xv, label %_ZL9getHiddenN4llvm6object13RelocationRefE.exit.thread.i
 
 bb.xv:                                            ; preds = %bb.xu
-  %i.fod = add i64 %.sroa.0.0.copyload.i1598, 4294967295
-  %.sroa.07.0.insert.ext.i.i = and i64 %i.fod, 4294967295
-  %.sroa.07.0.insert.insert.i.i = or disjoint i64 %.sroa.07.0.insert.ext.i.i, %.sroa.612.0.extract.shift.i.i
+  %275 = and i64 %.sroa.0.0.copyload.i1598, 9223372034707292159
+  %i.fod = add nuw nsw i64 %275, 2147483647
+  %.sroa.07.0.insert.ext.i.i = and i64 %.sroa.0.0.copyload.i1598, -9223372034707292160
+  %276 = xor i64 %.sroa.07.0.insert.ext.i.i, %i.fod
+  %.sroa.07.0.insert.insert.i.i = xor i64 %276, 2147483648
   %i.foe = load ptr, ptr %.sroa.2.0.copyload.i1600, align 8, !tbaa !128
   %i.fof = getelementptr inbounds nuw i8, ptr %i.foe, i64 320
   %i.fog = load ptr, ptr %i.fof, align 8

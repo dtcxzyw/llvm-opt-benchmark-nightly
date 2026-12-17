@@ -205,10 +205,10 @@ bb.cd:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i91 = phi ptr [ %i.lt, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKfSK_.exit.i102 ], [ %i.mt, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKfSK_.exit.i100 ], [ %i.pw, %bb.bc ], [ %i.pd, %bb.bb ], [ %.0.i.i.i.i.i.i186, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i184 ], [ %.0.i.i.i.i.i.i, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i ], [ %i.sv, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i159 ], [ %i.vt, %bb.cd ], [ %i.tp, %bb.bt ], [ %.0.i.i.i.i.i.i303, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i301 ], [ %i.ui, %bb.bu ]
   %i.vu = load float, ptr %.1.i.i91, align 4, !tbaa !225
   %i.vv = fadd float %.08.i, %i.vu                ; 2 uses
-  %12 = add i64 %.sroa.0366.0, 1
-  %.sroa.0366.0.insert.ext368 = and i64 %12, 4294967295
-  %.sroa.0366.0.insert.mask369 = and i64 %.sroa.0366.0, -4294967296
-  %.sroa.0366.0.insert.insert370 = or disjoint i64 %.sroa.0366.0.insert.ext368, %.sroa.0366.0.insert.mask369
+  %12 = and i64 %.sroa.0366.0, 9223372034707292159
+  %13 = add nuw nsw i64 %12, 1
+  %.sroa.0366.0.insert.mask369 = and i64 %.sroa.0366.0, -9223372034707292160
+  %.sroa.0366.0.insert.insert370 = xor i64 %13, %.sroa.0366.0.insert.mask369
   %.not.not.i = icmp sgt i32 %i.kt, %.sroa.0366.0.extract.trunc372
   br i1 %.not.not.i, label %.lr.ph.i, label %.loopexit505.loopexit, !llvm.loop !1846
 
@@ -611,10 +611,10 @@ bb.eb:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i111 = phi ptr [ %i.aag, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKfSK_.exit.i122 ], [ %i.abg, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKfSK_.exit.i120 ], [ %i.aej, %bb.da ], [ %i.adq, %bb.cz ], [ %.0.i.i.i.i.i.i274, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i272 ], [ %.0.i.i.i.i.i.i245, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i243 ], [ %i.ahi, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i229 ], [ %i.akg, %bb.eb ], [ %i.aic, %bb.dr ], [ %.0.i.i.i.i.i.i332, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i330 ], [ %i.aiv, %bb.ds ]
   %i.akh = load float, ptr %.1.i.i111, align 4, !tbaa !225
   %i.aki = fadd float %.08.i59, %i.akh            ; 2 uses
-  %13 = add i64 %.sroa.0429.0, 1
-  %.sroa.0429.0.insert.ext431 = and i64 %13, 4294967295
-  %.sroa.0429.0.insert.mask432 = and i64 %.sroa.0429.0, -4294967296
-  %.sroa.0429.0.insert.insert433 = or disjoint i64 %.sroa.0429.0.insert.ext431, %.sroa.0429.0.insert.mask432
+  %14 = and i64 %.sroa.0429.0, 9223372034707292159
+  %15 = add nuw nsw i64 %14, 1
+  %.sroa.0429.0.insert.mask432 = and i64 %.sroa.0429.0, -9223372034707292160
+  %.sroa.0429.0.insert.insert433 = xor i64 %15, %.sroa.0429.0.insert.mask432
   %.not.not.i60 = icmp sgt i32 %i.zb, %.sroa.0429.0.extract.trunc435
   br i1 %.not.not.i60, label %.lr.ph.i58, label %.loopexit496, !llvm.loop !1846
 
@@ -1017,10 +1017,10 @@ bb.cd:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i91 = phi ptr [ %i.pe, %bb.bb ], [ %i.lu, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKfSK_.exit.i102 ], [ %.0.i.i.i.i.i.i186, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i184 ], [ %i.mu, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKfSK_.exit.i100 ], [ %.0.i.i.i.i.i.i, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i ], [ %i.px, %bb.bc ], [ %i.vu, %bb.cd ], [ %i.tq, %bb.bt ], [ %i.sw, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i159 ], [ %.0.i.i.i.i.i.i303, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i301 ], [ %i.uj, %bb.bu ]
   %i.vv = load float, ptr %.1.i.i91, align 4, !tbaa !225
   %i.vw = fadd float %.08.i, %i.vv                ; 2 uses
-  %i.vx = and i64 %.sroa.0366.0, -4294967296
-  %.sroa.0366.4.insert.shift385 = add i64 %i.vx, 4294967296
-  %.sroa.0366.4.insert.mask386 = and i64 %.sroa.0366.0, 4294967295
-  %.sroa.0366.4.insert.insert387 = or disjoint i64 %.sroa.0366.4.insert.shift385, %.sroa.0366.4.insert.mask386
+  %i.vx = and i64 %.sroa.0366.0, 9223372034707292159
+  %.sroa.0366.4.insert.shift385 = add nuw i64 %i.vx, 4294967296
+  %.sroa.0366.4.insert.mask386 = and i64 %.sroa.0366.0, -9223372034707292160
+  %.sroa.0366.4.insert.insert387 = xor i64 %.sroa.0366.4.insert.shift385, %.sroa.0366.4.insert.mask386
   %.not.not.i = icmp sgt i32 %i.ku, %.sroa.0366.4.extract.trunc.pre-phi
   br i1 %.not.not.i, label %.lr.ph.i, label %.loopexit509.loopexit, !llvm.loop !1867
 
@@ -1423,10 +1423,10 @@ bb.eb:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i111 = phi ptr [ %i.ads, %bb.cz ], [ %i.aai, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKfSK_.exit.i122 ], [ %.0.i.i.i.i.i.i274, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i272 ], [ %i.abi, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKfSK_.exit.i120 ], [ %.0.i.i.i.i.i.i245, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i243 ], [ %i.ael, %bb.da ], [ %i.aki, %bb.eb ], [ %i.aie, %bb.dr ], [ %i.ahk, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIfLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i229 ], [ %.0.i.i.i.i.i.i332, %_ZNK7openvdb5v13_04tree8LeafNodeIfLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKfRKNS0_4math5CoordERT_.exit.i330 ], [ %i.aix, %bb.ds ]
   %i.akj = load float, ptr %.1.i.i111, align 4, !tbaa !225
   %i.akk = fadd float %.08.i59, %i.akj            ; 2 uses
-  %i.akl = and i64 %.sroa.0431.0, -4294967296
-  %.sroa.0431.4.insert.shift450 = add i64 %i.akl, 4294967296
-  %.sroa.0431.4.insert.mask451 = and i64 %.sroa.0431.0, 4294967295
-  %.sroa.0431.4.insert.insert452 = or disjoint i64 %.sroa.0431.4.insert.shift450, %.sroa.0431.4.insert.mask451
+  %i.akl = and i64 %.sroa.0431.0, 9223372034707292159
+  %.sroa.0431.4.insert.shift450 = add nuw i64 %i.akl, 4294967296
+  %.sroa.0431.4.insert.mask451 = and i64 %.sroa.0431.0, -9223372034707292160
+  %.sroa.0431.4.insert.insert452 = xor i64 %.sroa.0431.4.insert.shift450, %.sroa.0431.4.insert.mask451
   %.not.not.i60 = icmp sgt i32 %i.ze, %.sroa.0431.4.extract.trunc.pre-phi
   br i1 %.not.not.i60, label %.lr.ph.i58, label %.loopexit500, !llvm.loop !1867
 
@@ -1829,10 +1829,10 @@ bb.cd:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i87 = phi ptr [ %i.lu, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKdSK_.exit.i ], [ %i.mu, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKdSK_.exit.i ], [ %i.px, %bb.bc ], [ %i.pe, %bb.bb ], [ %.0.i.i.i.i.i.i172, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i170 ], [ %.0.i.i.i.i.i.i, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i ], [ %i.sw, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i ], [ %i.vu, %bb.cd ], [ %i.tq, %bb.bt ], [ %.0.i.i.i.i.i.i289, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i287 ], [ %i.uj, %bb.bu ]
   %i.vv = load double, ptr %.1.i.i87, align 8, !tbaa !440
   %i.vw = fadd double %.08.i, %i.vv               ; 2 uses
-  %12 = add i64 %.sroa.0352.0, 1
-  %.sroa.0352.0.insert.ext354 = and i64 %12, 4294967295
-  %.sroa.0352.0.insert.mask355 = and i64 %.sroa.0352.0, -4294967296
-  %.sroa.0352.0.insert.insert356 = or disjoint i64 %.sroa.0352.0.insert.ext354, %.sroa.0352.0.insert.mask355
+  %12 = and i64 %.sroa.0352.0, 9223372034707292159
+  %13 = add nuw nsw i64 %12, 1
+  %.sroa.0352.0.insert.mask355 = and i64 %.sroa.0352.0, -9223372034707292160
+  %.sroa.0352.0.insert.insert356 = xor i64 %13, %.sroa.0352.0.insert.mask355
   %.not.not.i = icmp sgt i32 %i.ku, %.sroa.0352.0.extract.trunc358
   br i1 %.not.not.i, label %.lr.ph.i, label %.loopexit491.loopexit, !llvm.loop !1981
 
@@ -2235,10 +2235,10 @@ bb.eb:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i101 = phi ptr [ %i.aaj, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKdSK_.exit.i112 ], [ %i.abj, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKdSK_.exit.i110 ], [ %i.aem, %bb.da ], [ %i.adt, %bb.cz ], [ %.0.i.i.i.i.i.i260, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i258 ], [ %.0.i.i.i.i.i.i231, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i229 ], [ %i.ahl, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i215 ], [ %i.akj, %bb.eb ], [ %i.aif, %bb.dr ], [ %.0.i.i.i.i.i.i318, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i316 ], [ %i.aiy, %bb.ds ]
   %i.akk = load double, ptr %.1.i.i101, align 8, !tbaa !440
   %i.akl = fadd double %.08.i59, %i.akk           ; 2 uses
-  %13 = add i64 %.sroa.0415.0, 1
-  %.sroa.0415.0.insert.ext417 = and i64 %13, 4294967295
-  %.sroa.0415.0.insert.mask418 = and i64 %.sroa.0415.0, -4294967296
-  %.sroa.0415.0.insert.insert419 = or disjoint i64 %.sroa.0415.0.insert.ext417, %.sroa.0415.0.insert.mask418
+  %14 = and i64 %.sroa.0415.0, 9223372034707292159
+  %15 = add nuw nsw i64 %14, 1
+  %.sroa.0415.0.insert.mask418 = and i64 %.sroa.0415.0, -9223372034707292160
+  %.sroa.0415.0.insert.insert419 = xor i64 %15, %.sroa.0415.0.insert.mask418
   %.not.not.i60 = icmp sgt i32 %i.ze, %.sroa.0415.0.extract.trunc421
   br i1 %.not.not.i60, label %.lr.ph.i58, label %.loopexit482, !llvm.loop !1981
 
@@ -2641,10 +2641,10 @@ bb.cd:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i87 = phi ptr [ %i.pf, %bb.bb ], [ %i.lv, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKdSK_.exit.i ], [ %.0.i.i.i.i.i.i172, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i170 ], [ %i.mv, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKdSK_.exit.i ], [ %.0.i.i.i.i.i.i, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i ], [ %i.py, %bb.bc ], [ %i.vv, %bb.cd ], [ %i.tr, %bb.bt ], [ %i.sx, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i ], [ %.0.i.i.i.i.i.i289, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i287 ], [ %i.uk, %bb.bu ]
   %i.vw = load double, ptr %.1.i.i87, align 8, !tbaa !440
   %i.vx = fadd double %.08.i, %i.vw               ; 2 uses
-  %i.vy = and i64 %.sroa.0352.0, -4294967296
-  %.sroa.0352.4.insert.shift371 = add i64 %i.vy, 4294967296
-  %.sroa.0352.4.insert.mask372 = and i64 %.sroa.0352.0, 4294967295
-  %.sroa.0352.4.insert.insert373 = or disjoint i64 %.sroa.0352.4.insert.shift371, %.sroa.0352.4.insert.mask372
+  %i.vy = and i64 %.sroa.0352.0, 9223372034707292159
+  %.sroa.0352.4.insert.shift371 = add nuw i64 %i.vy, 4294967296
+  %.sroa.0352.4.insert.mask372 = and i64 %.sroa.0352.0, -9223372034707292160
+  %.sroa.0352.4.insert.insert373 = xor i64 %.sroa.0352.4.insert.shift371, %.sroa.0352.4.insert.mask372
   %.not.not.i = icmp sgt i32 %i.kv, %.sroa.0352.4.extract.trunc.pre-phi
   br i1 %.not.not.i, label %.lr.ph.i, label %.loopexit495.loopexit, !llvm.loop !2002
 
@@ -3047,10 +3047,10 @@ bb.eb:                                            ; preds = %_ZNK7openvdb5v13_04
   %.1.i.i101 = phi ptr [ %i.adv, %bb.cz ], [ %i.aal, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm0EEEEPKdSK_.exit.i112 ], [ %.0.i.i.i.i.i.i260, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i258 ], [ %i.abl, %_ZZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEE8getValueERKNS0_4math5CoordEENKUlT_E_clISt17integral_constantImLm1EEEEPKdSK_.exit.i110 ], [ %.0.i.i.i.i.i.i231, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i229 ], [ %i.aeo, %bb.da ], [ %i.akl, %bb.eb ], [ %i.aih, %bb.dr ], [ %i.ahn, %_ZNK7openvdb5v13_04tree8RootNodeINS1_12InternalNodeINS3_INS1_8LeafNodeIdLj3EEELj4EEELj5EEEE9findCoordERKNS0_4math5CoordE.exit.thread.i215 ], [ %.0.i.i.i.i.i.i318, %_ZNK7openvdb5v13_04tree8LeafNodeIdLj3EE16getValueAndCacheIKNS1_17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS8_IS3_Lj4EEELj5EEEEEEELb1EvNS0_14index_sequenceIJLm0ELm1ELm2EEEEEEEERKdRKNS0_4math5CoordERT_.exit.i316 ], [ %i.aja, %bb.ds ]
   %i.akm = load double, ptr %.1.i.i101, align 8, !tbaa !440
   %i.akn = fadd double %.08.i59, %i.akm           ; 2 uses
-  %i.ako = and i64 %.sroa.0417.0, -4294967296
-  %.sroa.0417.4.insert.shift436 = add i64 %i.ako, 4294967296
-  %.sroa.0417.4.insert.mask437 = and i64 %.sroa.0417.0, 4294967295
-  %.sroa.0417.4.insert.insert438 = or disjoint i64 %.sroa.0417.4.insert.shift436, %.sroa.0417.4.insert.mask437
+  %i.ako = and i64 %.sroa.0417.0, 9223372034707292159
+  %.sroa.0417.4.insert.shift436 = add nuw i64 %i.ako, 4294967296
+  %.sroa.0417.4.insert.mask437 = and i64 %.sroa.0417.0, -9223372034707292160
+  %.sroa.0417.4.insert.insert438 = xor i64 %.sroa.0417.4.insert.shift436, %.sroa.0417.4.insert.mask437
   %.not.not.i60 = icmp sgt i32 %i.zh, %.sroa.0417.4.extract.trunc.pre-phi
   br i1 %.not.not.i60, label %.lr.ph.i58, label %.loopexit486, !llvm.loop !2002
 
@@ -3453,13 +3453,14 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph185, %._crit_edge177
   %.0183 = phi i32 [ 0, %.lr.ph185 ], [ %.1.lcssa, %._crit_edge177 ] ; 2 uses
-  %.sroa.080.0182 = phi i64 [ %.sroa.0.0.insert.ext.i.i, %.lr.ph185 ], [ %.sroa.080.0.insert.ext, %._crit_edge177 ]
+  %.sroa.080.0182 = phi i64 [ %.sroa.0.0.insert.ext.i.i, %.lr.ph185 ], [ %.sroa.080.0.insert.insert, %._crit_edge177 ]
   %i.aa = load i32, ptr %i.d, align 4, !tbaa !193
   %i.ab = load i32, ptr %i.a, align 4, !tbaa !407
   %i.ac = sub nsw i32 %i.aa, %i.ab                ; 3 uses
   %.sroa.080.4.insert.ext = zext i32 %i.ac to i64
   %.sroa.080.4.insert.shift = shl nuw i64 %.sroa.080.4.insert.ext, 32
-  %.sroa.080.4.insert.insert = or disjoint i64 %.sroa.080.4.insert.shift, %.sroa.080.0182 ; 2 uses
+  %.sroa.080.4.insert.mask = and i64 %.sroa.080.0182, 4294967295
+  %.sroa.080.4.insert.insert = or disjoint i64 %.sroa.080.4.insert.shift, %.sroa.080.4.insert.mask ; 2 uses
   %.not9171 = icmp slt i32 %i.i, %i.ac
   br i1 %.not9171, label %._crit_edge177, label %.lr.ph176
 
@@ -3862,21 +3863,23 @@ _ZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12Intern
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.lr.ph176
   %.2.lcssa = phi i32 [ %.1173, %.lr.ph176 ], [ %i.kp, %._crit_edge.loopexit ] ; 2 uses
-  %i.kq = and i64 %.sroa.080.1172, -4294967296
-  %.sroa.080.4.insert.shift112 = add i64 %i.kq, 4294967296 ; 2 uses
-  %.sroa.080.4.insert.mask113 = and i64 %.sroa.080.1172, 4294967295
-  %.sroa.080.4.insert.insert114 = or disjoint i64 %.sroa.080.4.insert.shift112, %.sroa.080.4.insert.mask113 ; 2 uses
-  %.sroa.080.4.extract.shift = lshr exact i64 %.sroa.080.4.insert.shift112, 32
+  %i.kq = and i64 %.sroa.080.1172, 9223372034707292159
+  %.sroa.080.4.insert.shift112 = add nuw i64 %i.kq, 4294967296
+  %.sroa.080.4.insert.mask113 = and i64 %.sroa.080.1172, -9223372034707292160
+  %.sroa.080.4.insert.insert114 = xor i64 %.sroa.080.4.insert.shift112, %.sroa.080.4.insert.mask113 ; 3 uses
+  %.sroa.080.4.extract.shift = lshr i64 %.sroa.080.4.insert.insert114, 32
   %.sroa.080.4.extract.trunc = trunc nuw i64 %.sroa.080.4.extract.shift to i32 ; 2 uses
   %.not9 = icmp slt i32 %i.i, %.sroa.080.4.extract.trunc
   br i1 %.not9, label %._crit_edge177, label %.lr.ph176, !llvm.loop !3848
 
 ._crit_edge177:                                   ; preds = %._crit_edge, %bb.b
-  %.sroa.080.1.lcssa = phi i64 [ %.sroa.080.4.insert.insert, %bb.b ], [ %.sroa.080.4.insert.insert114, %._crit_edge ]
+  %.sroa.080.1.lcssa = phi i64 [ %.sroa.080.4.insert.insert, %bb.b ], [ %.sroa.080.4.insert.insert114, %._crit_edge ] ; 2 uses
   %.1.lcssa = phi i32 [ %.0183, %bb.b ], [ %.2.lcssa, %._crit_edge ]
-  %i.kr = add i64 %.sroa.080.1.lcssa, 1           ; 2 uses
-  %.sroa.080.0.insert.ext = and i64 %i.kr, 4294967295
-  %.sroa.080.0.extract.trunc = trunc i64 %i.kr to i32
+  %2 = and i64 %.sroa.080.1.lcssa, 9223372034707292159
+  %i.kr = add nuw nsw i64 %2, 1
+  %.sroa.080.0.insert.ext = and i64 %.sroa.080.1.lcssa, -9223372034707292160
+  %.sroa.080.0.insert.insert = xor i64 %i.kr, %.sroa.080.0.insert.ext ; 2 uses
+  %.sroa.080.0.extract.trunc = trunc i64 %.sroa.080.0.insert.insert to i32
   %.not = icmp slt i32 %i.h, %.sroa.080.0.extract.trunc
   br i1 %.not, label %._crit_edge186, label %bb.b, !llvm.loop !3849
 }
@@ -4279,13 +4282,14 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph185, %._crit_edge177
   %.0183 = phi i32 [ 0, %.lr.ph185 ], [ %.1.lcssa, %._crit_edge177 ] ; 2 uses
-  %.sroa.080.0182 = phi i64 [ %.sroa.0.0.insert.ext.i.i, %.lr.ph185 ], [ %.sroa.080.0.insert.ext, %._crit_edge177 ]
+  %.sroa.080.0182 = phi i64 [ %.sroa.0.0.insert.ext.i.i, %.lr.ph185 ], [ %.sroa.080.0.insert.insert, %._crit_edge177 ]
   %i.aa = load i32, ptr %i.d, align 4, !tbaa !193
   %i.ab = load i32, ptr %i.a, align 4, !tbaa !607
   %i.ac = sub nsw i32 %i.aa, %i.ab                ; 3 uses
   %.sroa.080.4.insert.ext = zext i32 %i.ac to i64
   %.sroa.080.4.insert.shift = shl nuw i64 %.sroa.080.4.insert.ext, 32
-  %.sroa.080.4.insert.insert = or disjoint i64 %.sroa.080.4.insert.shift, %.sroa.080.0182 ; 2 uses
+  %.sroa.080.4.insert.mask = and i64 %.sroa.080.0182, 4294967295
+  %.sroa.080.4.insert.insert = or disjoint i64 %.sroa.080.4.insert.shift, %.sroa.080.4.insert.mask ; 2 uses
   %.not9171 = icmp slt i32 %i.i, %i.ac
   br i1 %.not9171, label %._crit_edge177, label %.lr.ph176
 
@@ -4688,21 +4692,23 @@ _ZNK7openvdb5v13_04tree17ValueAccessorImplIKNS1_4TreeINS1_8RootNodeINS1_12Intern
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.lr.ph176
   %.2.lcssa = phi i32 [ %.1173, %.lr.ph176 ], [ %i.kp, %._crit_edge.loopexit ] ; 2 uses
-  %i.kq = and i64 %.sroa.080.1172, -4294967296
-  %.sroa.080.4.insert.shift112 = add i64 %i.kq, 4294967296 ; 2 uses
-  %.sroa.080.4.insert.mask113 = and i64 %.sroa.080.1172, 4294967295
-  %.sroa.080.4.insert.insert114 = or disjoint i64 %.sroa.080.4.insert.shift112, %.sroa.080.4.insert.mask113 ; 2 uses
-  %.sroa.080.4.extract.shift = lshr exact i64 %.sroa.080.4.insert.shift112, 32
+  %i.kq = and i64 %.sroa.080.1172, 9223372034707292159
+  %.sroa.080.4.insert.shift112 = add nuw i64 %i.kq, 4294967296
+  %.sroa.080.4.insert.mask113 = and i64 %.sroa.080.1172, -9223372034707292160
+  %.sroa.080.4.insert.insert114 = xor i64 %.sroa.080.4.insert.shift112, %.sroa.080.4.insert.mask113 ; 3 uses
+  %.sroa.080.4.extract.shift = lshr i64 %.sroa.080.4.insert.insert114, 32
   %.sroa.080.4.extract.trunc = trunc nuw i64 %.sroa.080.4.extract.shift to i32 ; 2 uses
   %.not9 = icmp slt i32 %i.i, %.sroa.080.4.extract.trunc
   br i1 %.not9, label %._crit_edge177, label %.lr.ph176, !llvm.loop !4418
 
 ._crit_edge177:                                   ; preds = %._crit_edge, %bb.b
-  %.sroa.080.1.lcssa = phi i64 [ %.sroa.080.4.insert.insert, %bb.b ], [ %.sroa.080.4.insert.insert114, %._crit_edge ]
+  %.sroa.080.1.lcssa = phi i64 [ %.sroa.080.4.insert.insert, %bb.b ], [ %.sroa.080.4.insert.insert114, %._crit_edge ] ; 2 uses
   %.1.lcssa = phi i32 [ %.0183, %bb.b ], [ %.2.lcssa, %._crit_edge ]
-  %i.kr = add i64 %.sroa.080.1.lcssa, 1           ; 2 uses
-  %.sroa.080.0.insert.ext = and i64 %i.kr, 4294967295
-  %.sroa.080.0.extract.trunc = trunc i64 %i.kr to i32
+  %2 = and i64 %.sroa.080.1.lcssa, 9223372034707292159
+  %i.kr = add nuw nsw i64 %2, 1
+  %.sroa.080.0.insert.ext = and i64 %.sroa.080.1.lcssa, -9223372034707292160
+  %.sroa.080.0.insert.insert = xor i64 %i.kr, %.sroa.080.0.insert.ext ; 2 uses
+  %.sroa.080.0.extract.trunc = trunc i64 %.sroa.080.0.insert.insert to i32
   %.not = icmp slt i32 %i.h, %.sroa.080.0.extract.trunc
   br i1 %.not, label %._crit_edge186, label %bb.b, !llvm.loop !4419
 }

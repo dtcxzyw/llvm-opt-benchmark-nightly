@@ -205,7 +205,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader28, %cea_for_each_detailed_block.exit
-  %.sroa.6.0 = phi i64 [ %i.ac, %cea_for_each_detailed_block.exit ], [ 0, %.preheader28 ] ; 3 uses
+  %.sroa.6.0 = phi i64 [ %.sroa.6.8.insert.insert, %cea_for_each_detailed_block.exit ], [ 0, %.preheader28 ] ; 4 uses
   %.sroa.6.8.extract.trunc = trunc i64 %.sroa.6.0 to i32
   %.val.i = load i64, ptr %0, align 8             ; 2 uses
   %.val9.i = load ptr, ptr %i.a, align 8          ; 8 uses
@@ -274,7 +274,10 @@ drm_edid_block_count.exit.i:                      ; preds = %bb.h, %edid_hfeeodb
   br i1 %i.ab, label %__drm_edid_iter_next.exit, label %__drm_edid_iter_next.exit.thread
 
 __drm_edid_iter_next.exit:                        ; preds = %drm_edid_block_count.exit.i
-  %i.ac = add i64 %.sroa.6.0, 1
+  %3 = and i64 %.sroa.6.0, 9223372034707292159
+  %i.ac = add nuw nsw i64 %3, 1
+  %4 = and i64 %.sroa.6.0, -9223372034707292160
+  %.sroa.6.8.insert.insert = xor i64 %i.ac, %4
   %sext = shl i64 %.sroa.6.0, 32
   %i.ad = ashr exact i64 %sext, 25
   %i.ae = getelementptr i8, ptr %.val9.i, i64 %i.ad ; 7 uses
@@ -578,7 +581,7 @@ monitor_name.exit18:                              ; preds = %is_display_descript
 
 bb.f:                                             ; preds = %cea_for_each_detailed_block.exit.i, %monitor_name.exit18
   %.025 = phi ptr [ %.7, %monitor_name.exit18 ], [ %.1, %cea_for_each_detailed_block.exit.i ] ; 23 uses
-  %.sroa.6.0.i = phi i64 [ 0, %monitor_name.exit18 ], [ %i.bl, %cea_for_each_detailed_block.exit.i ] ; 3 uses
+  %.sroa.6.0.i = phi i64 [ 0, %monitor_name.exit18 ], [ %.sroa.6.8.insert.insert.i, %cea_for_each_detailed_block.exit.i ] ; 4 uses
   %.sroa.6.8.extract.trunc.i = trunc i64 %.sroa.6.0.i to i32
   br i1 %.not.i.i.i.i, label %drm_edid_block_count.exit.i.i, label %bb.g
 
@@ -633,7 +636,10 @@ drm_edid_block_count.exit.i.i:                    ; preds = %bb.l, %edid_hfeeodb
   br i1 %i.bk, label %__drm_edid_iter_next.exit.i, label %drm_for_each_detailed_block.exit
 
 __drm_edid_iter_next.exit.i:                      ; preds = %drm_edid_block_count.exit.i.i
-  %i.bl = add i64 %.sroa.6.0.i, 1
+  %2 = and i64 %.sroa.6.0.i, 9223372034707292159
+  %i.bl = add nuw nsw i64 %2, 1
+  %3 = and i64 %.sroa.6.0.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i = xor i64 %i.bl, %3
   %sext.i = shl i64 %.sroa.6.0.i, 32
   %i.bm = ashr exact i64 %sext.i, 25
   %i.bn = getelementptr i8, ptr %i.d, i64 %i.bm   ; 30 uses
@@ -1036,7 +1042,7 @@ _drm_detect_hdmi_monitor.exit:                    ; preds = %cea_db_is_vendor.ex
 define dso_local noundef zeroext i1 @drm_detect_monitor_audio(ptr noundef %0) #2 align 16 prefalign(16) {
 bb.a:
   %1 = alloca %struct.cea_db_iter, align 8        ; 7 uses
-  %2 = alloca %struct.drm_edid, align 8           ; 11 uses
+  %2 = alloca %struct.drm_edid, align 8           ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !annotation !14
   %.not.i = icmp eq ptr %0, null
@@ -1050,7 +1056,7 @@ drm_edid_legacy_init.exit.thread:                 ; preds = %bb.a
   %.0.i.sroa.gep = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr %0, ptr %.0.i.sroa.gep, align 8
   %i.a = getelementptr i8, ptr %0, i64 126
-  %.val.i = load i8, ptr %i.a, align 1            ; 4 uses
+  %.val.i = load i8, ptr %i.a, align 1            ; 3 uses
   %i.b = zext i8 %.val.i to i64
   %i.c = shl nuw nsw i64 %i.b, 7
   %i.d = add nuw nsw i64 %i.c, 128                ; 2 uses
@@ -1063,26 +1069,38 @@ drm_edid_legacy_init.exit.thread:                 ; preds = %bb.a
   %i.h = getelementptr i8, ptr %0, i64 133
   %i.i = getelementptr i8, ptr %0, i64 134
   %i.j = trunc nuw nsw i64 %i.d to i32
-  %i.k = lshr exact i32 %i.j, 7                   ; 2 uses
+  %i.k = lshr exact i32 %i.j, 7
   br i1 %.not.i.i.i.i, label %__drm_edid_iter_next.exit.us.i, label %.lr.ph.split.split.i.preheader.split
 
 .lr.ph.split.split.i.preheader.split:             ; preds = %.lr.ph.i
   %i.l = getelementptr i8, ptr %0, i64 128
   %.val8.i.i.i.i.i.i = load i8, ptr %i.l, align 1
   %.not7.i.i.i.i.i.i = icmp eq i8 %.val8.i.i.i.i.i.i, 2
-  br i1 %.not7.i.i.i.i.i.i, label %.lr.ph.split.split.i.preheader.split.split.us, label %.lr.ph.split.split.i.preheader.split.split
-
-.lr.ph.split.split.i.preheader.split.split.us:    ; preds = %.lr.ph.split.split.i.preheader.split
-  %.val9.i.i.i.i.i.i.us = load i8, ptr %i.e, align 1
-  %3 = icmp ult i8 %.val9.i.i.i.i.i.i.us, 3
   br label %.lr.ph.split.split.i.us13
 
-.lr.ph.split.split.i.us13:                        ; preds = %.lr.ph.split.split.i.us13.backedge, %.lr.ph.split.split.i.preheader.split.split.us
-  %.sroa.6.030.i.us14 = phi i64 [ 0, %.lr.ph.split.split.i.preheader.split.split.us ], [ %i.v, %.lr.ph.split.split.i.us13.backedge ] ; 3 uses
-  %.sroa.6.8.extract.trunc.i.us15 = trunc i64 %.sroa.6.030.i.us14 to i32
-  br i1 %3, label %bb.d, label %bb.b
+__drm_edid_iter_next.exit.us.i:                   ; preds = %.lr.ph.i
+  %3 = load i8, ptr %0, align 1
+  %4 = icmp eq i8 %3, 2
+  br i1 %4, label %.lr.ph.split.split.i.preheader.split.split.us, label %.loopexit82.i
 
-bb.b:                                             ; preds = %.lr.ph.split.split.i.us13
+.lr.ph.split.split.i.preheader.split.split.us:    ; preds = %__drm_edid_iter_next.exit.us.i
+  %5 = getelementptr i8, ptr %0, i64 3
+  %.val9.i.i.i.i.i.i.us = load i8, ptr %5, align 1
+  %6 = and i8 %.val9.i.i.i.i.i.i.us, 64
+  %.not16.us.i = icmp eq i8 %6, 0
+  br i1 %.not16.us.i, label %.loopexit82.i, label %__drm_edid_iter_next.exit.thread.i
+
+.lr.ph.split.split.i.us13:                        ; preds = %.lr.ph.split.split.i.preheader.split.split, %.lr.ph.split.split.i.preheader.split
+  %.sroa.6.030.i.us14 = phi i64 [ 0, %.lr.ph.split.split.i.preheader.split ], [ %.sroa.6.8.insert.insert.i, %.lr.ph.split.split.i.preheader.split.split ] ; 4 uses
+  %.sroa.6.8.extract.trunc.i.us15 = trunc i64 %.sroa.6.030.i.us14 to i32
+  br i1 %.not7.i.i.i.i.i.i, label %7, label %bb.d
+
+7:                                                ; preds = %.lr.ph.split.split.i.us13
+  %.val9.i.i.i.i.i.i = load i8, ptr %i.e, align 1
+  %8 = icmp ult i8 %.val9.i.i.i.i.i.i, 3
+  br i1 %8, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %7
   %.val10.i.i.i.i.i.i.us = load i8, ptr %i.f, align 1
   %i.m = icmp slt i8 %.val10.i.i.i.i.i.i.us, 7
   br i1 %i.m, label %bb.d, label %bb.c
@@ -1108,7 +1126,7 @@ edid_hfeeodb_extension_block_count.exit.i.i.i.i.i.us: ; preds = %cea_db_is_hdmi_
   %.not.i.i.i.i.i.us = icmp eq i8 %.fr.i.i.i.i.i.us, 0
   br i1 %.not.i.i.i.i.i.us, label %bb.d, label %drm_edid_block_count.exit.i.i.us16
 
-bb.d:                                             ; preds = %edid_hfeeodb_extension_block_count.exit.i.i.i.i.i.us, %cea_db_is_hdmi_forum_eeodb.exit.i.i.i.i.i.i.us, %bb.c, %bb.b, %.lr.ph.split.split.i.us13
+bb.d:                                             ; preds = %edid_hfeeodb_extension_block_count.exit.i.i.i.i.i.us, %cea_db_is_hdmi_forum_eeodb.exit.i.i.i.i.i.i.us, %bb.c, %bb.b, %7, %.lr.ph.split.split.i.us13
   br label %drm_edid_block_count.exit.i.i.us16
 
 drm_edid_block_count.exit.i.i.us16:               ; preds = %bb.d, %edid_hfeeodb_extension_block_count.exit.i.i.i.i.i.us
@@ -1120,7 +1138,10 @@ drm_edid_block_count.exit.i.i.us16:               ; preds = %bb.d, %edid_hfeeodb
   br i1 %i.u, label %__drm_edid_iter_next.exit.i.us20, label %.loopexit82.i
 
 __drm_edid_iter_next.exit.i.us20:                 ; preds = %drm_edid_block_count.exit.i.i.us16
-  %i.v = add i64 %.sroa.6.030.i.us14, 1
+  %9 = and i64 %.sroa.6.030.i.us14, 9223372034707292159
+  %i.v = add nuw nsw i64 %9, 1
+  %10 = and i64 %.sroa.6.030.i.us14, -9223372034707292160
+  %.sroa.6.8.insert.insert.i = xor i64 %i.v, %10
   %sext.i.us21 = shl i64 %.sroa.6.030.i.us14, 32
   %i.w = ashr exact i64 %sext.i.us21, 25
   %i.x = getelementptr i8, ptr %0, i64 %i.w       ; 3 uses
@@ -1130,67 +1151,24 @@ __drm_edid_iter_next.exit.i.us20:                 ; preds = %drm_edid_block_coun
 bb.e:                                             ; preds = %__drm_edid_iter_next.exit.i.us20
   %i.y = load i8, ptr %i.x, align 1
   %i.z = icmp eq i8 %i.y, 2
-  br i1 %i.z, label %bb.f, label %.lr.ph.split.split.i.us13.backedge
+  br i1 %i.z, label %bb.f, label %.lr.ph.split.split.i.preheader.split.split
 
 bb.f:                                             ; preds = %bb.e
   %i.aa = getelementptr i8, ptr %i.x, i64 3
   %i.ab = load i8, ptr %i.aa, align 1
   %i.ac = and i8 %i.ab, 64
   %.not16.i.us23 = icmp eq i8 %i.ac, 0
-  br i1 %.not16.i.us23, label %.lr.ph.split.split.i.us13.backedge, label %__drm_edid_iter_next.exit.thread.i
+  br i1 %.not16.i.us23, label %.lr.ph.split.split.i.preheader.split.split, label %__drm_edid_iter_next.exit.thread.i
 
-.lr.ph.split.split.i.us13.backedge:               ; preds = %bb.f, %bb.e
+.lr.ph.split.split.i.preheader.split.split:       ; preds = %bb.f, %bb.e
   br label %.lr.ph.split.split.i.us13
 
-.lr.ph.split.split.i.preheader.split.split:       ; preds = %.lr.ph.split.split.i.preheader.split
-  %.1.in.i.i.i.i = zext i8 %.val.i to i32
-  %.1.i.i.i.i = add nuw nsw i32 %.1.in.i.i.i.i, 1
-  %4 = tail call i32 @llvm.umin.i32(i32 %.1.i.i.i.i, i32 %i.k)
-  %wide.trip.count = zext nneg i32 %4 to i64
-  br label %__drm_edid_iter_next.exit.i
-
-__drm_edid_iter_next.exit.us.i:                   ; preds = %.lr.ph.i
-  %5 = load i8, ptr %0, align 1
-  %6 = icmp eq i8 %5, 2
-  br i1 %6, label %7, label %.loopexit82.i
-
-7:                                                ; preds = %__drm_edid_iter_next.exit.us.i
-  %8 = getelementptr i8, ptr %0, i64 3
-  %9 = load i8, ptr %8, align 1
-  %10 = and i8 %9, 64
-  %.not16.us.i = icmp eq i8 %10, 0
-  br i1 %.not16.us.i, label %.loopexit82.i, label %__drm_edid_iter_next.exit.thread.i
-
-__drm_edid_iter_next.exit.i:                      ; preds = %.lr.ph.split.split.i.preheader.split.split, %.lr.ph.split.split.i
-  %.sroa.6.030.i24 = phi i64 [ 0, %.lr.ph.split.split.i.preheader.split.split ], [ %11, %.lr.ph.split.split.i ] ; 2 uses
-  %11 = add nuw nsw i64 %.sroa.6.030.i24, 1       ; 2 uses
-  %12 = shl nuw nsw i64 %.sroa.6.030.i24, 7
-  %13 = getelementptr i8, ptr %0, i64 %12         ; 3 uses
-  %.not.i2 = icmp eq ptr %13, null
-  br i1 %.not.i2, label %.loopexit82.i, label %14
-
-14:                                               ; preds = %__drm_edid_iter_next.exit.i
-  %15 = load i8, ptr %13, align 1
-  %16 = icmp eq i8 %15, 2
-  br i1 %16, label %17, label %.lr.ph.split.split.i
-
-17:                                               ; preds = %14
-  %18 = getelementptr i8, ptr %13, i64 3
-  %19 = load i8, ptr %18, align 1
-  %20 = and i8 %19, 64
-  %.not16.i = icmp eq i8 %20, 0
-  br i1 %.not16.i, label %.lr.ph.split.split.i, label %__drm_edid_iter_next.exit.thread.i
-
-.lr.ph.split.split.i:                             ; preds = %17, %14
-  %exitcond.not = icmp eq i64 %11, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit82.i, label %__drm_edid_iter_next.exit.i
-
-__drm_edid_iter_next.exit.thread.i:               ; preds = %17, %bb.f, %7
+__drm_edid_iter_next.exit.thread.i:               ; preds = %bb.f, %.lr.ph.split.split.i.preheader.split.split.us
   tail call void (ptr, ptr, i32, ptr, ...) @__drm_dev_dbg(ptr noundef null, ptr noundef null, i32 noundef 2, ptr noundef @.str.34) #22
   br label %_drm_detect_monitor_audio.exit
 
-.loopexit82.i:                                    ; preds = %__drm_edid_iter_next.exit.i, %.lr.ph.split.split.i, %drm_edid_block_count.exit.i.i.us16, %__drm_edid_iter_next.exit.i.us20, %7, %__drm_edid_iter_next.exit.us.i, %drm_edid_legacy_init.exit.thread
-  %.0.i6 = phi ptr [ null, %drm_edid_legacy_init.exit.thread ], [ %2, %drm_edid_block_count.exit.i.i.us16 ], [ %2, %7 ], [ %2, %__drm_edid_iter_next.exit.us.i ], [ %2, %__drm_edid_iter_next.exit.i.us20 ], [ %2, %.lr.ph.split.split.i ], [ %2, %__drm_edid_iter_next.exit.i ] ; 2 uses
+.loopexit82.i:                                    ; preds = %__drm_edid_iter_next.exit.i.us20, %drm_edid_block_count.exit.i.i.us16, %.lr.ph.split.split.i.preheader.split.split.us, %__drm_edid_iter_next.exit.us.i, %drm_edid_legacy_init.exit.thread
+  %.0.i6 = phi ptr [ null, %drm_edid_legacy_init.exit.thread ], [ %2, %.lr.ph.split.split.i.preheader.split.split.us ], [ %2, %__drm_edid_iter_next.exit.us.i ], [ %2, %drm_edid_block_count.exit.i.i.us16 ], [ %2, %__drm_edid_iter_next.exit.i.us20 ] ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ad, i8 0, i64 56, i1 false)
   store ptr %.0.i6, ptr %1, align 8
@@ -1491,7 +1469,7 @@ bb.j:                                             ; preds = %drm_edid_is_digital
   br label %.backedge.i
 
 .backedge.i:                                      ; preds = %.backedge.i.backedge, %bb.j
-  %.sroa.6.0.i = phi i64 [ 0, %bb.j ], [ %i.dg, %.backedge.i.backedge ] ; 3 uses
+  %.sroa.6.0.i = phi i64 [ 0, %bb.j ], [ %.sroa.6.8.insert.insert.i, %.backedge.i.backedge ] ; 4 uses
   %.sroa.6.8.extract.trunc.i = trunc i64 %.sroa.6.0.i to i32
   %.val.i.i = load i64, ptr %1, align 8           ; 2 uses
   %.val9.i.i = load ptr, ptr %i.u, align 8        ; 8 uses
@@ -1560,7 +1538,10 @@ drm_edid_block_count.exit.i.i:                    ; preds = %bb.p, %edid_hfeeodb
   br i1 %i.df, label %__drm_edid_iter_next.exit.i, label %__drm_edid_iter_next.exit.thread.i
 
 __drm_edid_iter_next.exit.i:                      ; preds = %drm_edid_block_count.exit.i.i
-  %i.dg = add i64 %.sroa.6.0.i, 1
+  %8 = and i64 %.sroa.6.0.i, 9223372034707292159
+  %i.dg = add nuw nsw i64 %8, 1
+  %9 = and i64 %.sroa.6.0.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i = xor i64 %i.dg, %9
   %sext.i = shl i64 %.sroa.6.0.i, 32
   %i.dh = ashr exact i64 %sext.i, 25
   %i.di = getelementptr i8, ptr %.val9.i.i, i64 %i.dh ; 4 uses
@@ -1963,12 +1944,12 @@ cea_db_is_y420vdb.exit.thread.i:                  ; preds = %do_y420vdb_modes.ex
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #20
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, i8 0, i64 32, i1 false), !annotation !14
   %.val.i.i.i40 = load i64, ptr %1, align 8       ; 2 uses
-  %.val9.i.i.i = load ptr, ptr %i.c, align 8      ; 13 uses
+  %.val9.i.i.i = load ptr, ptr %i.c, align 8      ; 12 uses
   %i.ra = getelementptr i8, ptr %.val9.i.i.i, i64 126
   %.val.i.i.i.i.i = load i8, ptr %i.ra, align 1   ; 5 uses
   %.not.i.i.i.i.i41 = icmp ult i64 %.val.i.i.i40, 256
-  %i.rb = trunc i64 %.val.i.i.i40 to i32          ; 5 uses
-  %i.rc = sdiv i32 %i.rb, 128                     ; 4 uses
+  %i.rb = trunc i64 %.val.i.i.i40 to i32
+  %i.rc = sdiv i32 %i.rb, 128                     ; 5 uses
   %i.rd = getelementptr i8, ptr %.val9.i.i.i, i64 128
   %i.re = getelementptr i8, ptr %.val9.i.i.i, i64 129
   %i.rf = getelementptr i8, ptr %.val9.i.i.i, i64 130
@@ -1981,41 +1962,59 @@ cea_db_is_y420vdb.exit.thread.i:                  ; preds = %do_y420vdb_modes.ex
   %.1.in.i.i.i.us.i.i = zext i8 %.val.i.i.i.i.i to i32
   %.1.i.i.i.us.i.i = add nuw nsw i32 %.1.in.i.i.i.us.i.i, 1
   %i.rj = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %.1.i.i.i.us.i.i, i32 %i.rc)
-  %wide.trip.count120.i = zext nneg i32 %i.rj to i64
-  %exitcond121.not.i210 = icmp ult i32 %i.rb, 128
-  br i1 %exitcond121.not.i210, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.us.i.i
+  br label %drm_edid_block_count.exit.i.us.i.i
 
-drm_edid_block_count.exit.i.us.i.i:               ; preds = %bb.ez
-  %12 = add nuw nsw i64 %.sroa.6.0.us.i.i211, 1   ; 2 uses
-  %exitcond121.not.i = icmp eq i64 %12, %wide.trip.count120.i
-  br i1 %exitcond121.not.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.us.i.i, !llvm.loop !114
+drm_edid_block_count.exit.i.us.i.i:               ; preds = %bb.ez, %.split.split.us.i.i
+  %.sroa.6.0.us.i.i = phi i64 [ 0, %.split.split.us.i.i ], [ %.sroa.6.8.insert.insert.us.i.i, %bb.ez ] ; 4 uses
+  %.sroa.6.8.extract.trunc.us.i.i = trunc i64 %.sroa.6.0.us.i.i to i32
+  %12 = icmp sgt i32 %i.rj, %.sroa.6.8.extract.trunc.us.i.i
+  br i1 %12, label %__drm_edid_iter_next.exit.us.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i
 
-__drm_edid_iter_next.exit.us.i.i:                 ; preds = %.split.split.us.i.i, %drm_edid_block_count.exit.i.us.i.i
-  %.sroa.6.0.us.i.i211 = phi i64 [ %12, %drm_edid_block_count.exit.i.us.i.i ], [ 0, %.split.split.us.i.i ] ; 2 uses
-  %13 = shl nuw nsw i64 %.sroa.6.0.us.i.i211, 7
+__drm_edid_iter_next.exit.us.i.i:                 ; preds = %drm_edid_block_count.exit.i.us.i.i
+  %sext.us.i.i = shl i64 %.sroa.6.0.us.i.i, 32
+  %13 = ashr exact i64 %sext.us.i.i, 25
   %i.rk = getelementptr i8, ptr %.val9.i.i.i, i64 %13 ; 2 uses
   %.not.us.i.i = icmp eq ptr %i.rk, null
   br i1 %.not.us.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.ez
 
 bb.ez:                                            ; preds = %__drm_edid_iter_next.exit.us.i.i
+  %14 = and i64 %.sroa.6.0.us.i.i, 9223372034707292159
+  %15 = add nuw nsw i64 %14, 1
+  %16 = and i64 %.sroa.6.0.us.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.us.i.i = xor i64 %15, %16
   %i.rl = load i8, ptr %i.rk, align 1
   %i.rm = icmp eq i8 %i.rl, 2
   br i1 %i.rm, label %drm_edid_has_cta_extension.exit.thread.i, label %drm_edid_block_count.exit.i.us.i.i, !llvm.loop !114
 
 .split.split.i.i:                                 ; preds = %.split.i.i
   %.not.i.i.i.i.i.i.i = icmp eq i8 %.val.i.i.i.i.i, 0
-  br i1 %.not.i.i.i.i.i.i.i, label %.split.split.split.us.i.i.a, label %.split.split.split.i.i
+  br i1 %.not.i.i.i.i.i.i.i, label %.split.split.split.us.i.i, label %.split.split.split.i.i
 
-.split.split.split.us.i.i.a:                      ; preds = %.split.split.i.i
-  %14 = icmp slt i32 %i.rb, 128
-  %.not.us25.i.i = icmp eq ptr %.val9.i.i.i, null
-  %or.cond = or i1 %14, %.not.us25.i.i
-  br i1 %or.cond, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.fa
+.split.split.split.us.i.i:                        ; preds = %.split.split.i.i
+  %17 = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %i.rc, i32 1)
+  br label %drm_edid_block_count.exit.i.us19.i.i
+
+drm_edid_block_count.exit.i.us19.i.i:             ; preds = %bb.fa, %.split.split.split.us.i.i
+  %.sroa.6.0.us17.i.i = phi i64 [ 0, %.split.split.split.us.i.i ], [ %.sroa.6.8.insert.insert.us26.i.i, %bb.fa ] ; 4 uses
+  %.sroa.6.8.extract.trunc.us18.i.i = trunc i64 %.sroa.6.0.us17.i.i to i32
+  %18 = icmp sgt i32 %17, %.sroa.6.8.extract.trunc.us18.i.i
+  br i1 %18, label %.split.split.split.us.i.i.a, label %__drm_edid_iter_next.exit.thread.split.i.i
+
+.split.split.split.us.i.i.a:                      ; preds = %drm_edid_block_count.exit.i.us19.i.i
+  %sext.us24.i.i = shl i64 %.sroa.6.0.us17.i.i, 32
+  %19 = ashr exact i64 %sext.us24.i.i, 25
+  %20 = getelementptr i8, ptr %.val9.i.i.i, i64 %19 ; 2 uses
+  %.not.us25.i.i = icmp eq ptr %20, null
+  br i1 %.not.us25.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.fa
 
 bb.fa:                                            ; preds = %.split.split.split.us.i.i.a
-  %i.rn = load i8, ptr %.val9.i.i.i, align 1
+  %21 = and i64 %.sroa.6.0.us17.i.i, 9223372034707292159
+  %22 = add nuw nsw i64 %21, 1
+  %23 = and i64 %.sroa.6.0.us17.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.us26.i.i = xor i64 %22, %23
+  %i.rn = load i8, ptr %20, align 1
   %i.ro = icmp eq i8 %i.rn, 2
-  br i1 %i.ro, label %drm_edid_has_cta_extension.exit.thread.i, label %__drm_edid_iter_next.exit.thread.split.i.i, !llvm.loop !114
+  br i1 %i.ro, label %drm_edid_has_cta_extension.exit.thread.i, label %drm_edid_block_count.exit.i.us19.i.i, !llvm.loop !114
 
 .split.split.split.i.i:                           ; preds = %.split.split.i.i
   %.val8.i.i.i.i.i.i.i = load i8, ptr %i.rd, align 1
@@ -2030,25 +2029,27 @@ bb.fa:                                            ; preds = %.split.split.split.
 .split.split.split.split.us.split.us.i.i:         ; preds = %.split.split.split.split.us.i.i
   %.1.in.i.i.i.us33.us.i.i = zext i8 %.val.i.i.i.i.i to i32
   %.1.i.i.i.us34.us.i.i = add nuw nsw i32 %.1.in.i.i.i.us33.us.i.i, 1
-  %15 = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %.1.i.i.i.us34.us.i.i, i32 %i.rc)
-  %smax113.i = call i32 @llvm.smax.i32(i32 %15, i32 0)
-  %wide.trip.count114.i = zext nneg i32 %smax113.i to i64
-  %exitcond115.not.i206 = icmp slt i32 %i.rb, 128
-  br i1 %exitcond115.not.i206, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.us35.us.i.i
+  %smax113.i = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %.1.i.i.i.us34.us.i.i, i32 %i.rc)
+  br label %drm_edid_block_count.exit.i.us31.us.i.i
 
-drm_edid_block_count.exit.i.us31.us.i.i:          ; preds = %bb.fb
-  %16 = add nuw nsw i64 %.sroa.6.0.us29.us.i.i207, 1 ; 2 uses
-  %exitcond115.not.i = icmp eq i64 %16, %wide.trip.count114.i
-  br i1 %exitcond115.not.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.us35.us.i.i, !llvm.loop !114
+drm_edid_block_count.exit.i.us31.us.i.i:          ; preds = %bb.fb, %.split.split.split.split.us.split.us.i.i
+  %.sroa.6.0.us27.us.i.i = phi i64 [ 0, %.split.split.split.split.us.split.us.i.i ], [ %.sroa.6.8.insert.insert.us36.us.i.i, %bb.fb ] ; 4 uses
+  %.sroa.6.8.extract.trunc.us28.us.i.i = trunc i64 %.sroa.6.0.us27.us.i.i to i32
+  %24 = icmp sgt i32 %smax113.i, %.sroa.6.8.extract.trunc.us28.us.i.i
+  br i1 %24, label %__drm_edid_iter_next.exit.us35.us.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i
 
-__drm_edid_iter_next.exit.us35.us.i.i:            ; preds = %.split.split.split.split.us.split.us.i.i, %drm_edid_block_count.exit.i.us31.us.i.i
-  %.sroa.6.0.us29.us.i.i207 = phi i64 [ %16, %drm_edid_block_count.exit.i.us31.us.i.i ], [ 0, %.split.split.split.split.us.split.us.i.i ] ; 2 uses
-  %17 = shl nuw nsw i64 %.sroa.6.0.us29.us.i.i207, 7
-  %i.rq = getelementptr i8, ptr %.val9.i.i.i, i64 %17 ; 2 uses
+__drm_edid_iter_next.exit.us35.us.i.i:            ; preds = %drm_edid_block_count.exit.i.us31.us.i.i
+  %sext.us34.us.i.i = shl i64 %.sroa.6.0.us27.us.i.i, 32
+  %25 = ashr exact i64 %sext.us34.us.i.i, 25
+  %i.rq = getelementptr i8, ptr %.val9.i.i.i, i64 %25 ; 2 uses
   %.not.us37.us.i.i = icmp eq ptr %i.rq, null
   br i1 %.not.us37.us.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.fb
 
 bb.fb:                                            ; preds = %__drm_edid_iter_next.exit.us35.us.i.i
+  %26 = and i64 %.sroa.6.0.us27.us.i.i, 9223372034707292159
+  %27 = add nuw nsw i64 %26, 1
+  %28 = and i64 %.sroa.6.0.us27.us.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.us36.us.i.i = xor i64 %27, %28
   %i.rr = load i8, ptr %i.rq, align 1
   %i.rs = icmp eq i8 %i.rr, 2
   br i1 %i.rs, label %drm_edid_has_cta_extension.exit.thread.i, label %drm_edid_block_count.exit.i.us31.us.i.i, !llvm.loop !114
@@ -2059,7 +2060,7 @@ bb.fb:                                            ; preds = %__drm_edid_iter_nex
   br label %bb.fc
 
 bb.fc:                                            ; preds = %bb.ff, %.split.split.split.split.us.split.i.i
-  %.sroa.6.0.us29.i.i = phi i64 [ 0, %.split.split.split.split.us.split.i.i ], [ %i.se, %bb.ff ] ; 3 uses
+  %.sroa.6.0.us29.i.i = phi i64 [ 0, %.split.split.split.split.us.split.i.i ], [ %.sroa.6.8.insert.insert.us36.i.i, %bb.ff ] ; 4 uses
   %.sroa.6.8.extract.trunc.us30.i.i = trunc i64 %.sroa.6.0.us29.i.i to i32
   br i1 %i.rt, label %bb.fe, label %bb.fd
 
@@ -2103,7 +2104,10 @@ __drm_edid_iter_next.exit.us35.i.i:               ; preds = %drm_edid_block_coun
   br i1 %.not.us37.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.ff
 
 bb.ff:                                            ; preds = %__drm_edid_iter_next.exit.us35.i.i
-  %i.se = add i64 %.sroa.6.0.us29.i.i, 1
+  %29 = and i64 %.sroa.6.0.us29.i.i, 9223372034707292159
+  %i.se = add nuw nsw i64 %29, 1
+  %30 = and i64 %.sroa.6.0.us29.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.us36.i.i = xor i64 %i.se, %30
   %i.sf = load i8, ptr %i.sd, align 1
   %i.sg = icmp eq i8 %i.sf, 2
   br i1 %i.sg, label %drm_edid_has_cta_extension.exit.thread.i, label %bb.fc, !llvm.loop !114
@@ -2111,30 +2115,32 @@ bb.ff:                                            ; preds = %__drm_edid_iter_nex
 .split.split.split.split.i.i:                     ; preds = %.split.split.split.i.i
   %.1.in.i.i.i.i.i = zext i8 %.val.i.i.i.i.i to i32
   %.1.i.i.i.i.i = add nuw nsw i32 %.1.in.i.i.i.i.i, 1
-  %18 = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %.1.i.i.i.i.i, i32 %i.rc)
-  %smax.i = call i32 @llvm.smax.i32(i32 %18, i32 0)
-  %wide.trip.count.i = zext nneg i32 %smax.i to i64
-  %exitcond.not.i204 = icmp slt i32 %i.rb, 128
-  br i1 %exitcond.not.i204, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.i.i
+  %smax.i = call range(i32 -16777216, 257) i32 @llvm.smin.i32(i32 %.1.i.i.i.i.i, i32 %i.rc)
+  br label %drm_edid_block_count.exit.i.i.i
 
-drm_edid_block_count.exit.i.i.i:                  ; preds = %bb.fg
-  %19 = add nuw nsw i64 %.sroa.6.0.i.i205, 1      ; 2 uses
-  %exitcond.not.i = icmp eq i64 %19, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %__drm_edid_iter_next.exit.thread.split.i.i, label %__drm_edid_iter_next.exit.i.i, !llvm.loop !114
+drm_edid_block_count.exit.i.i.i:                  ; preds = %bb.fg, %.split.split.split.split.i.i
+  %.sroa.6.0.i.i = phi i64 [ 0, %.split.split.split.split.i.i ], [ %.sroa.6.8.insert.insert.i.i, %bb.fg ] ; 4 uses
+  %.sroa.6.8.extract.trunc.i.i = trunc i64 %.sroa.6.0.i.i to i32
+  %31 = icmp sgt i32 %smax.i, %.sroa.6.8.extract.trunc.i.i
+  br i1 %31, label %__drm_edid_iter_next.exit.i.i, label %__drm_edid_iter_next.exit.thread.split.i.i
 
-__drm_edid_iter_next.exit.i.i:                    ; preds = %.split.split.split.split.i.i, %drm_edid_block_count.exit.i.i.i
-  %.sroa.6.0.i.i205 = phi i64 [ %19, %drm_edid_block_count.exit.i.i.i ], [ 0, %.split.split.split.split.i.i ] ; 2 uses
-  %20 = shl nuw nsw i64 %.sroa.6.0.i.i205, 7
-  %i.sh = getelementptr i8, ptr %.val9.i.i.i, i64 %20 ; 2 uses
+__drm_edid_iter_next.exit.i.i:                    ; preds = %drm_edid_block_count.exit.i.i.i
+  %sext.i.i = shl i64 %.sroa.6.0.i.i, 32
+  %32 = ashr exact i64 %sext.i.i, 25
+  %i.sh = getelementptr i8, ptr %.val9.i.i.i, i64 %32 ; 2 uses
   %.not.i.i42 = icmp eq ptr %i.sh, null
   br i1 %.not.i.i42, label %__drm_edid_iter_next.exit.thread.split.i.i, label %bb.fg
 
 bb.fg:                                            ; preds = %__drm_edid_iter_next.exit.i.i
+  %33 = and i64 %.sroa.6.0.i.i, 9223372034707292159
+  %34 = add nuw nsw i64 %33, 1
+  %35 = and i64 %.sroa.6.0.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i = xor i64 %34, %35
   %i.si = load i8, ptr %i.sh, align 1
   %i.sj = icmp eq i8 %i.si, 2
   br i1 %i.sj, label %drm_edid_has_cta_extension.exit.thread.i, label %drm_edid_block_count.exit.i.i.i, !llvm.loop !114
 
-__drm_edid_iter_next.exit.thread.split.i.i:       ; preds = %drm_edid_block_count.exit.i.i.i, %__drm_edid_iter_next.exit.i.i, %__drm_edid_iter_next.exit.us35.i.i, %drm_edid_block_count.exit.i.us31.i.i, %drm_edid_block_count.exit.i.us31.us.i.i, %__drm_edid_iter_next.exit.us35.us.i.i, %drm_edid_block_count.exit.i.us.i.i, %__drm_edid_iter_next.exit.us.i.i, %.split.split.split.split.i.i, %.split.split.split.split.us.split.us.i.i, %.split.split.split.us.i.i.a, %bb.fa, %.split.split.us.i.i
+__drm_edid_iter_next.exit.thread.split.i.i:       ; preds = %__drm_edid_iter_next.exit.i.i, %drm_edid_block_count.exit.i.i.i, %__drm_edid_iter_next.exit.us35.i.i, %drm_edid_block_count.exit.i.us31.i.i, %__drm_edid_iter_next.exit.us35.us.i.i, %drm_edid_block_count.exit.i.us31.us.i.i, %.split.split.split.us.i.i.a, %drm_edid_block_count.exit.i.us19.i.i, %__drm_edid_iter_next.exit.us.i.i, %drm_edid_block_count.exit.i.us.i.i
   call void @displayid_iter_edid_begin(ptr noundef nonnull %1, ptr noundef nonnull %4) #22
   br label %bb.fh
 
@@ -2157,7 +2163,7 @@ drm_edid_has_cta_extension.exit.i:                ; preds = %bb.fh
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20
   br label %add_alternate_cea_modes.exit
 
-drm_edid_has_cta_extension.exit.thread.i:         ; preds = %bb.fg, %bb.ff, %bb.fb, %bb.ez, %bb.fa, %drm_edid_has_cta_extension.exit.thread74.i
+drm_edid_has_cta_extension.exit.thread.i:         ; preds = %bb.fg, %bb.ff, %bb.fb, %bb.fa, %bb.ez, %drm_edid_has_cta_extension.exit.thread74.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20
   %i.sn = getelementptr i8, ptr %0, i64 176       ; 3 uses
   %.pn94.i = load ptr, ptr %i.sn, align 8         ; 2 uses
@@ -2560,7 +2566,7 @@ get_timing_level.exit14.i:                        ; preds = %is_display_descript
 
 bb.q:                                             ; preds = %cea_for_each_detailed_block.exit.i.i, %get_timing_level.exit14.i
   %.027.i = phi i32 [ %.7.i, %get_timing_level.exit14.i ], [ %.1.i, %cea_for_each_detailed_block.exit.i.i ] ; 13 uses
-  %.sroa.6.0.i.i = phi i64 [ 0, %get_timing_level.exit14.i ], [ %i.bv, %cea_for_each_detailed_block.exit.i.i ] ; 3 uses
+  %.sroa.6.0.i.i = phi i64 [ 0, %get_timing_level.exit14.i ], [ %.sroa.6.8.insert.insert.i.i, %cea_for_each_detailed_block.exit.i.i ] ; 4 uses
   %.sroa.6.8.extract.trunc.i.i = trunc i64 %.sroa.6.0.i.i to i32
   br i1 %.not.i.i.i.i.i, label %drm_edid_block_count.exit.i.i.i, label %bb.r
 
@@ -2615,7 +2621,10 @@ drm_edid_block_count.exit.i.i.i:                  ; preds = %bb.w, %edid_hfeeodb
   br i1 %i.bu, label %__drm_edid_iter_next.exit.i.i, label %standard_timing_level.exit
 
 __drm_edid_iter_next.exit.i.i:                    ; preds = %drm_edid_block_count.exit.i.i.i
-  %i.bv = add i64 %.sroa.6.0.i.i, 1
+  %3 = and i64 %.sroa.6.0.i.i, 9223372034707292159
+  %i.bv = add nuw nsw i64 %3, 1
+  %4 = and i64 %.sroa.6.0.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i = xor i64 %i.bv, %4
   %sext.i.i = shl i64 %.sroa.6.0.i.i, 32
   %i.bw = ashr exact i64 %sext.i.i, 25
   %i.bx = getelementptr i8, ptr %i.g, i64 %i.bw   ; 30 uses
@@ -3018,7 +3027,7 @@ is_rb.exit11:                                     ; preds = %bb.n, %is_rb.exit14
 
 bb.o:                                             ; preds = %cea_for_each_detailed_block.exit.i, %is_rb.exit11
   %.021 = phi i8 [ %.7, %is_rb.exit11 ], [ %.1, %cea_for_each_detailed_block.exit.i ] ; 14 uses
-  %.sroa.6.0.i = phi i64 [ 0, %is_rb.exit11 ], [ %i.cg, %cea_for_each_detailed_block.exit.i ] ; 3 uses
+  %.sroa.6.0.i = phi i64 [ 0, %is_rb.exit11 ], [ %.sroa.6.8.insert.insert.i, %cea_for_each_detailed_block.exit.i ] ; 4 uses
   %.sroa.6.8.extract.trunc.i = trunc i64 %.sroa.6.0.i to i32
   br i1 %.not.i.i.i.i, label %drm_edid_block_count.exit.i.i, label %bb.p
 
@@ -3073,7 +3082,10 @@ drm_edid_block_count.exit.i.i:                    ; preds = %bb.u, %edid_hfeeodb
   br i1 %i.cf, label %__drm_edid_iter_next.exit.i, label %drm_for_each_detailed_block.exit.loopexit
 
 __drm_edid_iter_next.exit.i:                      ; preds = %drm_edid_block_count.exit.i.i
-  %i.cg = add i64 %.sroa.6.0.i, 1
+  %1 = and i64 %.sroa.6.0.i, 9223372034707292159
+  %i.cg = add nuw nsw i64 %1, 1
+  %2 = and i64 %.sroa.6.0.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i = xor i64 %i.cg, %2
   %sext.i = shl i64 %.sroa.6.0.i, 32
   %i.ch = ashr exact i64 %sext.i, 25
   %i.ci = getelementptr i8, ptr %i.b, i64 %i.ch   ; 36 uses
@@ -3476,7 +3488,7 @@ find_gtf2.exit4.i:                                ; preds = %bb.k, %is_display_d
 
 bb.l:                                             ; preds = %cea_for_each_detailed_block.exit.i.i, %find_gtf2.exit4.i
   %.0.i20 = phi ptr [ %.7.i, %find_gtf2.exit4.i ], [ %.1.i, %cea_for_each_detailed_block.exit.i.i ] ; 13 uses
-  %.sroa.6.0.i.i = phi i64 [ 0, %find_gtf2.exit4.i ], [ %i.cd, %cea_for_each_detailed_block.exit.i.i ] ; 3 uses
+  %.sroa.6.0.i.i = phi i64 [ 0, %find_gtf2.exit4.i ], [ %.sroa.6.8.insert.insert.i.i, %cea_for_each_detailed_block.exit.i.i ] ; 4 uses
   %.sroa.6.8.extract.trunc.i.i = trunc i64 %.sroa.6.0.i.i to i32
   br i1 %.not.i.i.i.i.i, label %drm_edid_block_count.exit.i.i.i, label %bb.m
 
@@ -3531,7 +3543,10 @@ drm_edid_block_count.exit.i.i.i:                  ; preds = %bb.r, %edid_hfeeodb
   br i1 %i.cc, label %__drm_edid_iter_next.exit.i.i, label %drm_for_each_detailed_block.exit.i
 
 __drm_edid_iter_next.exit.i.i:                    ; preds = %drm_edid_block_count.exit.i.i.i
-  %i.cd = add i64 %.sroa.6.0.i.i, 1
+  %5 = and i64 %.sroa.6.0.i.i, 9223372034707292159
+  %i.cd = add nuw nsw i64 %5, 1
+  %6 = and i64 %.sroa.6.0.i.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i = xor i64 %i.cd, %6
   %sext.i.i = shl i64 %.sroa.6.0.i.i, 32
   %i.ce = ashr exact i64 %sext.i.i, 25
   %i.cf = getelementptr i8, ptr %i.n, i64 %i.ce   ; 30 uses
@@ -3934,7 +3949,7 @@ find_gtf2.exit4.i29.preheader:                    ; preds = %bb.bb, %is_display_
 
 find_gtf2.exit4.i29:                              ; preds = %find_gtf2.exit4.i29.preheader, %cea_for_each_detailed_block.exit.i.i51
   %.0.i35 = phi ptr [ %.1.i52, %cea_for_each_detailed_block.exit.i.i51 ], [ %.0.i35.ph, %find_gtf2.exit4.i29.preheader ] ; 13 uses
-  %.sroa.6.0.i.i36 = phi i64 [ %i.kh, %cea_for_each_detailed_block.exit.i.i51 ], [ 0, %find_gtf2.exit4.i29.preheader ] ; 3 uses
+  %.sroa.6.0.i.i36 = phi i64 [ %.sroa.6.8.insert.insert.i.i47, %cea_for_each_detailed_block.exit.i.i51 ], [ 0, %find_gtf2.exit4.i29.preheader ] ; 4 uses
   %.sroa.6.8.extract.trunc.i.i37 = trunc i64 %.sroa.6.0.i.i36 to i32
   br i1 %.not.i.i.i.i.i, label %drm_edid_block_count.exit.i.i.i40, label %bb.bc
 
@@ -3989,7 +4004,10 @@ drm_edid_block_count.exit.i.i.i40:                ; preds = %bb.bh, %edid_hfeeod
   br i1 %i.kg, label %__drm_edid_iter_next.exit.i.i46, label %drm_for_each_detailed_block.exit.i44
 
 __drm_edid_iter_next.exit.i.i46:                  ; preds = %drm_edid_block_count.exit.i.i.i40
-  %i.kh = add i64 %.sroa.6.0.i.i36, 1
+  %7 = and i64 %.sroa.6.0.i.i36, 9223372034707292159
+  %i.kh = add nuw nsw i64 %7, 1
+  %8 = and i64 %.sroa.6.0.i.i36, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i47 = xor i64 %i.kh, %8
   %sext.i.i47 = shl i64 %.sroa.6.0.i.i36, 32
   %i.ki = ashr exact i64 %sext.i.i47, 25
   %i.kj = getelementptr i8, ptr %i.n, i64 %i.ki   ; 30 uses
@@ -4392,7 +4410,7 @@ find_gtf2.exit4.i103.preheader:                   ; preds = %bb.cr, %is_display_
 
 find_gtf2.exit4.i103:                             ; preds = %find_gtf2.exit4.i103.preheader, %cea_for_each_detailed_block.exit.i.i125
   %.0.i109 = phi ptr [ %.1.i126, %cea_for_each_detailed_block.exit.i.i125 ], [ %.0.i109.ph, %find_gtf2.exit4.i103.preheader ] ; 13 uses
-  %.sroa.6.0.i.i110 = phi i64 [ %i.sl, %cea_for_each_detailed_block.exit.i.i125 ], [ 0, %find_gtf2.exit4.i103.preheader ] ; 3 uses
+  %.sroa.6.0.i.i110 = phi i64 [ %.sroa.6.8.insert.insert.i.i122, %cea_for_each_detailed_block.exit.i.i125 ], [ 0, %find_gtf2.exit4.i103.preheader ] ; 4 uses
   %.sroa.6.8.extract.trunc.i.i111 = trunc i64 %.sroa.6.0.i.i110 to i32
   br i1 %.not.i.i.i.i.i, label %drm_edid_block_count.exit.i.i.i114, label %bb.cs
 
@@ -4447,7 +4465,10 @@ drm_edid_block_count.exit.i.i.i114:               ; preds = %bb.cx, %edid_hfeeod
   br i1 %i.sk, label %__drm_edid_iter_next.exit.i.i120, label %drm_for_each_detailed_block.exit.i118
 
 __drm_edid_iter_next.exit.i.i120:                 ; preds = %drm_edid_block_count.exit.i.i.i114
-  %i.sl = add i64 %.sroa.6.0.i.i110, 1
+  %9 = and i64 %.sroa.6.0.i.i110, 9223372034707292159
+  %i.sl = add nuw nsw i64 %9, 1
+  %10 = and i64 %.sroa.6.0.i.i110, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i122 = xor i64 %i.sl, %10
   %sext.i.i121 = shl i64 %.sroa.6.0.i.i110, 32
   %i.sm = ashr exact i64 %sext.i.i121, 25
   %i.sn = getelementptr i8, ptr %i.n, i64 %i.sm   ; 30 uses
@@ -4850,7 +4871,7 @@ find_gtf2.exit4.i177.preheader:                   ; preds = %bb.eh, %is_display_
 
 find_gtf2.exit4.i177:                             ; preds = %find_gtf2.exit4.i177.preheader, %cea_for_each_detailed_block.exit.i.i199
   %.0.i183 = phi ptr [ %.1.i200, %cea_for_each_detailed_block.exit.i.i199 ], [ %.0.i183.ph, %find_gtf2.exit4.i177.preheader ] ; 13 uses
-  %.sroa.6.0.i.i184 = phi i64 [ %i.aap, %cea_for_each_detailed_block.exit.i.i199 ], [ 0, %find_gtf2.exit4.i177.preheader ] ; 3 uses
+  %.sroa.6.0.i.i184 = phi i64 [ %.sroa.6.8.insert.insert.i.i197, %cea_for_each_detailed_block.exit.i.i199 ], [ 0, %find_gtf2.exit4.i177.preheader ] ; 4 uses
   %.sroa.6.8.extract.trunc.i.i185 = trunc i64 %.sroa.6.0.i.i184 to i32
   br i1 %.not.i.i.i.i.i, label %drm_edid_block_count.exit.i.i.i188, label %bb.ei
 
@@ -4905,7 +4926,10 @@ drm_edid_block_count.exit.i.i.i188:               ; preds = %bb.en, %edid_hfeeod
   br i1 %i.aao, label %__drm_edid_iter_next.exit.i.i194, label %drm_for_each_detailed_block.exit.i192
 
 __drm_edid_iter_next.exit.i.i194:                 ; preds = %drm_edid_block_count.exit.i.i.i188
-  %i.aap = add i64 %.sroa.6.0.i.i184, 1
+  %11 = and i64 %.sroa.6.0.i.i184, 9223372034707292159
+  %i.aap = add nuw nsw i64 %11, 1
+  %12 = and i64 %.sroa.6.0.i.i184, -9223372034707292160
+  %.sroa.6.8.insert.insert.i.i197 = xor i64 %i.aap, %12
   %sext.i.i195 = shl i64 %.sroa.6.0.i.i184, 32
   %i.aaq = ashr exact i64 %sext.i.i195, 25
   %i.aar = getelementptr i8, ptr %i.n, i64 %i.aaq ; 30 uses
@@ -5308,7 +5332,7 @@ find_gtf2.exit4:                                  ; preds = %bb.i, %find_gtf2.ex
 
 bb.j:                                             ; preds = %cea_for_each_detailed_block.exit.i, %find_gtf2.exit4
   %.0 = phi ptr [ %.7, %find_gtf2.exit4 ], [ %.1, %cea_for_each_detailed_block.exit.i ] ; 13 uses
-  %.sroa.6.0.i = phi i64 [ 0, %find_gtf2.exit4 ], [ %i.br, %cea_for_each_detailed_block.exit.i ] ; 3 uses
+  %.sroa.6.0.i = phi i64 [ 0, %find_gtf2.exit4 ], [ %.sroa.6.8.insert.insert.i, %cea_for_each_detailed_block.exit.i ] ; 4 uses
   %.sroa.6.8.extract.trunc.i = trunc i64 %.sroa.6.0.i to i32
   br i1 %.not.i.i.i.i, label %drm_edid_block_count.exit.i.i, label %bb.k
 
@@ -5363,7 +5387,10 @@ drm_edid_block_count.exit.i.i:                    ; preds = %bb.p, %edid_hfeeodb
   br i1 %i.bq, label %__drm_edid_iter_next.exit.i, label %drm_for_each_detailed_block.exit
 
 __drm_edid_iter_next.exit.i:                      ; preds = %drm_edid_block_count.exit.i.i
-  %i.br = add i64 %.sroa.6.0.i, 1
+  %1 = and i64 %.sroa.6.0.i, 9223372034707292159
+  %i.br = add nuw nsw i64 %1, 1
+  %2 = and i64 %.sroa.6.0.i, -9223372034707292160
+  %.sroa.6.8.insert.insert.i = xor i64 %i.br, %2
   %sext.i = shl i64 %.sroa.6.0.i, 32
   %i.bs = ashr exact i64 %sext.i, 25
   %i.bt = getelementptr i8, ptr %i.b, i64 %i.bs   ; 30 uses

@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %_RNvXs2_NtNtNtCsa9s
   %.sroa.435.sroa.7.0..sroa.435.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.r, i64 36
   %.sroa.435.sroa.7.0.copyload.i = load i32, ptr %.sroa.435.sroa.7.0..sroa.435.0..sroa_idx.sroa_idx.i, align 4, !noalias !326
   %.sroa.435.sroa.8.0..sroa.435.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.r, i64 40
-  %.sroa.435.sroa.8.0.copyload.i = load i32, ptr %.sroa.435.sroa.8.0..sroa.435.0..sroa_idx.sroa_idx.i, align 8, !noalias !326 ; 7 uses
+  %.sroa.435.sroa.8.0.copyload.i = load i32, ptr %.sroa.435.sroa.8.0..sroa.435.0..sroa_idx.sroa_idx.i, align 8, !noalias !326 ; 8 uses
   %i.bk = ptrtoint ptr %i.bb to i64               ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !326
   %.sroa.03.0.extract.trunc.i.i.i.i = trunc i32 %.sroa.435.sroa.8.0.copyload.i to i16 ; 3 uses
@@ -217,10 +217,12 @@ bb.p:                                             ; preds = %_RNvXs2_NtNtNtCsa9s
   br i1 %i.bl, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.thread.i.i.i.i, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.i.i.i.i, %bb.p
-  %i.bm = and i32 %.sroa.435.sroa.8.0.copyload.i, -16777216
-  %.sroa.528.0.insert.shift.i.i.i.i = add i32 %i.bm, 16777216
-  %i.bn = and i32 %.sroa.435.sroa.8.0.copyload.i, 16777215
-  %.sroa.026.0.insert.insert.i.i.i.i = or disjoint i32 %.sroa.528.0.insert.shift.i.i.i.i, %i.bn
+  %i.bm = and i32 %.sroa.435.sroa.8.0.copyload.i, 2139029504
+  %.sroa.528.0.insert.shift.i.i.i.i = add nuw i32 %i.bm, 16777216
+  %3 = and i32 %.sroa.435.sroa.8.0.copyload.i, -2139095040
+  %.sroa.427.0.insert.insert.i.i.i.i = xor i32 %.sroa.528.0.insert.shift.i.i.i.i, %3
+  %i.bn = and i32 %.sroa.435.sroa.8.0.copyload.i, 65535
+  %.sroa.026.0.insert.insert.i.i.i.i = or disjoint i32 %.sroa.427.0.insert.insert.i.i.i.i, %i.bn
   br label %bb.w
 
 bb.r:                                             ; preds = %bb.p
@@ -258,10 +260,10 @@ bb.t:                                             ; preds = %bb.s
   br i1 %or.cond37.not.i.i.i.i, label %bb.v, label %bb.u, !prof !12
 
 .thread.i.i.i.i:                                  ; preds = %bb.s, %_RNvNtCsb09rMIQFAXO_9jiff_core5civil13days_in_month.exit.thread.i.i.i.i
-  %.sroa.424.0.insert.ext.i.i.i.i = add i32 %.sroa.435.sroa.8.0.copyload.i, 65536
-  %.sroa.424.0.insert.shift.i.i.i.i = and i32 %.sroa.424.0.insert.ext.i.i.i.i, 16711680
-  %.sroa.023.0.insert.ext.i.i.i.i = and i32 %.sroa.435.sroa.8.0.copyload.i, 65535
-  %.sroa.424.0.insert.insert.i.i.i.i = or disjoint i32 %.sroa.023.0.insert.ext.i.i.i.i, %.sroa.424.0.insert.shift.i.i.i.i
+  %4 = and i32 %.sroa.435.sroa.8.0.copyload.i, 8355839
+  %5 = add nuw nsw i32 %4, 65536
+  %.sroa.023.0.insert.ext.i.i.i.i = and i32 %.sroa.435.sroa.8.0.copyload.i, 8421376
+  %.sroa.424.0.insert.insert.i.i.i.i = xor i32 %5, %.sroa.023.0.insert.ext.i.i.i.i
   %.sroa.023.0.insert.insert.i.i.i.i = or disjoint i32 %.sroa.424.0.insert.insert.i.i.i.i, 16777216
   br label %bb.w
 
