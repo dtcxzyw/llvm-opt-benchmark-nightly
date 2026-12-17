@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.m
 
 .thread:                                          ; preds = %bb.n
   store i8 %i.ai, ptr %i.ah, align 1, !tbaa !635
-  store i8 %i.ag, ptr %i.af, align 1, !tbaa !635
+  store i8 %i.ag, ptr %i.af, align 8, !tbaa !635
   br label %.loopexit
 
 bb.o:                                             ; preds = %bb.m

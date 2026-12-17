@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %._crit_edge71, %bb.
 
 bb.o:                                             ; preds = %._crit_edge.loopexit.i, %.critedge3
   %.sroa.11.1 = phi i64 [ %.sroa.11.2, %._crit_edge.loopexit.i ], [ %i.k, %.critedge3 ] ; 4 uses
-  %.sroa.0.1 = phi ptr [ %.sroa.0.2, %._crit_edge.loopexit.i ], [ %i.i, %.critedge3 ] ; 5 uses
+  %.sroa.0.1 = phi ptr [ %.sroa.0.2, %._crit_edge.loopexit.i ], [ %i.i, %.critedge3 ] ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !30736)
   call void @llvm.experimental.noalias.scope.decl(metadata !30737)
   %.promoted.i43.i = load i32, ptr %i.t, align 8, !alias.scope !30738 ; 2 uses
@@ -562,7 +562,6 @@ bb.aq:                                            ; preds = %bb.ar, %.loopexit.i
 
 bb.ar:                                            ; preds = %bb.ap
   %i.fo = getelementptr inbounds nuw i8, ptr %2, i64 2332
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.1) ]
   %i.fp = getelementptr inbounds nuw i8, ptr %2, i64 2284
   call void @_RNvNtCsl4v216RJbSI_19brotli_decompressor6decode27InverseMoveToFrontTransform(ptr noalias nofree noundef nonnull %.sroa.0.1, i64 noundef %.sroa.11.1, i32 noundef %i.l, ptr noalias nofree noundef nonnull dereferenceable(256) %i.fo, ptr noalias nofree noundef nonnull align 4 dereferenceable(4) %i.fp) #52, !noalias !30730
   br label %bb.aq
@@ -965,7 +964,7 @@ bb.d:                                             ; preds = %._crit_edge.i
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12
-  %.sroa.0.02144 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.12232, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 6 uses
+  %.sroa.0.02144 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.12232, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 7 uses
   %.sroa.6.043 = phi i64 [ %i.o, %.lr.ph ], [ %.sroa.6.130, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 9 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !104843)
   call void @llvm.experimental.noalias.scope.decl(metadata !104844)
@@ -1053,6 +1052,7 @@ bb.i:                                             ; preds = %_RNvXs5_NtCs3Ol6WPi
   br i1 %i.au, label %_RNvMs1_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_5Error14is_interrupted.exit._crit_edge, label %.lr.ph.preheader.i2
 
 .lr.ph.preheader.i2:                              ; preds = %bb.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.02144) ]
   %.idx.i1 = shl nuw nsw i64 %.sroa.6.043, 4      ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.0.02144, i64 %.idx.i1
   %i.aw = add nsw i64 %.idx.i1, -16

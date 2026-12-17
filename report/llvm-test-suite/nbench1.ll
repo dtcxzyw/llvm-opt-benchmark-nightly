@@ -205,10 +205,10 @@ inv.exit85.i:                                     ; preds = %bb.u, %bb.s, %bb.r,
 bb.v:                                             ; preds = %inv.exit85.i
   %i.fk = getelementptr inbounds nuw i8, ptr %.052125.i, i64 16
   %i.fl = getelementptr inbounds i8, ptr %.0127.i, i64 -16
-  %i.fm = load <2 x i16>, ptr %i.ej, align 2, !tbaa !127
-  store <2 x i16> %i.fm, ptr %i.fl, align 2, !tbaa !127
+  %i.fm = load <2 x i16>, ptr %i.ej, align 4, !tbaa !127
+  store <2 x i16> %i.fm, ptr %i.fl, align 4, !tbaa !127
   %i.fn = getelementptr inbounds nuw i8, ptr %.052125.i, i64 18
-  %i.fo = load i16, ptr %i.fk, align 2, !tbaa !127 ; 4 uses
+  %i.fo = load i16, ptr %i.fk, align 4, !tbaa !127 ; 4 uses
   %i.fp = icmp ult i16 %i.fo, 2
   br i1 %i.fp, label %inv.exit96.i, label %bb.w
 
@@ -322,7 +322,7 @@ de_key_idea.exit:                                 ; preds = %inv.exit96.i, %bb.a
   %i.hi = getelementptr inbounds i8, ptr %.0127.i, i64 -22
   store <2 x i16> %i.hg, ptr %i.hi, align 2, !tbaa !127
   %i.hj = getelementptr inbounds i8, ptr %.0127.i, i64 -24
-  store i16 %.028.i95.i, ptr %i.hj, align 2, !tbaa !127
+  store i16 %.028.i95.i, ptr %i.hj, align 4, !tbaa !127
   %i.hk = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.hl = load <8 x i16>, ptr %i.a, align 16, !tbaa !127
   store <8 x i16> %i.hl, ptr %i.c, align 16, !tbaa !127

@@ -205,16 +205,16 @@ bb.d:                                             ; preds = %._crit_edge.i
   %i.el = getelementptr inbounds nuw i8, ptr %.03648.i, i64 60
   store float 0.000000e+00, ptr %i.el, align 4, !tbaa !108
   %i.em = getelementptr inbounds nuw i8, ptr %.03648.i, i64 64 ; 2 uses
-  %i.en = load i32, ptr %i.em, align 8
+  %i.en = load i32, ptr %i.em, align 16
   %i.eo = and i32 %i.en, 67108864
   %i.ep = or disjoint i32 %i.eo, 134217730
-  store i32 %i.ep, ptr %i.em, align 8
+  store i32 %i.ep, ptr %i.em, align 16
   %i.eq = getelementptr inbounds nuw i8, ptr %.03648.i, i64 68
   store i32 %i.w, ptr %i.eq, align 4, !tbaa !23
   %i.er = and i32 %i.w, 63
   %i.es = zext nneg i32 %i.er to i64
   %i.et = shl nuw i64 1, %i.es
-  store i64 %i.et, ptr %i.eg, align 8, !tbaa !109
+  store i64 %i.et, ptr %i.eg, align 16, !tbaa !109
   %i.eu = add nuw nsw i32 %i.ak, 1
   br label %Nf_ManPrepareCuts.exit
 
@@ -458,16 +458,16 @@ bb.h:                                             ; preds = %._crit_edge.i186
   %i.jt = getelementptr inbounds nuw i8, ptr %.03648.i193, i64 60
   store float 0.000000e+00, ptr %i.jt, align 4, !tbaa !108
   %i.ju = getelementptr inbounds nuw i8, ptr %.03648.i193, i64 64 ; 2 uses
-  %i.jv = load i32, ptr %i.ju, align 8
+  %i.jv = load i32, ptr %i.ju, align 16
   %i.jw = and i32 %i.jv, 67108864
   %i.jx = or disjoint i32 %i.jw, 134217730
-  store i32 %i.jx, ptr %i.ju, align 8
+  store i32 %i.jx, ptr %i.ju, align 16
   %i.jy = getelementptr inbounds nuw i8, ptr %.03648.i193, i64 68
   store i32 %i.ff, ptr %i.jy, align 4, !tbaa !23
   %i.jz = and i32 %i.ff, 63
   %i.ka = zext nneg i32 %i.jz to i64
   %i.kb = shl nuw i64 1, %i.ka
-  store i64 %i.kb, ptr %i.jo, align 8, !tbaa !109
+  store i64 %i.kb, ptr %i.jo, align 16, !tbaa !109
   %i.kc = add nuw nsw i32 %i.fs, 1
   br label %Nf_ManPrepareCuts.exit213
 
@@ -870,16 +870,16 @@ bb.s:                                             ; preds = %._crit_edge.i255
   %i.xf = getelementptr inbounds nuw i8, ptr %.03648.i262, i64 60
   store float 0.000000e+00, ptr %i.xf, align 4, !tbaa !108
   %i.xg = getelementptr inbounds nuw i8, ptr %.03648.i262, i64 64 ; 2 uses
-  %i.xh = load i32, ptr %i.xg, align 8
+  %i.xh = load i32, ptr %i.xg, align 16
   %i.xi = and i32 %i.xh, 67108864
   %i.xj = or disjoint i32 %i.xi, 134217730
-  store i32 %i.xj, ptr %i.xg, align 8
+  store i32 %i.xj, ptr %i.xg, align 16
   %i.xk = getelementptr inbounds nuw i8, ptr %.03648.i262, i64 68
   store i32 %i.sr, ptr %i.xk, align 4, !tbaa !23
   %i.xl = and i32 %i.sr, 63
   %i.xm = zext nneg i32 %i.xl to i64
   %i.xn = shl nuw i64 1, %i.xm
-  store i64 %i.xn, ptr %i.xa, align 8, !tbaa !109
+  store i64 %i.xn, ptr %i.xa, align 16, !tbaa !109
   %i.xo = add nuw nsw i32 %i.te, 1
   br label %Nf_ManPrepareCuts.exit282
 

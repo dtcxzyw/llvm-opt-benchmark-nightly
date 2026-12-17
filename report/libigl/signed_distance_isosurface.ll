@@ -205,7 +205,7 @@ _ZNK4CGAL19Small_unordered_mapISt4pairINS_8internal11CC_iteratorINS_17Compact_co
   %i.gz = getelementptr inbounds nuw [4 x i8], ptr %i.aj, i64 %i.gm
   store i32 -1, ptr %i.gz, align 4, !tbaa !233
   %i.ha = getelementptr inbounds nuw i8, ptr %i.gq, i64 16
-  %i.hb = load i16, ptr %i.ha, align 1            ; 2 uses
+  %i.hb = load i16, ptr %i.ha, align 8            ; 2 uses
   %.sroa.485.0.extract.shift = lshr i16 %i.hb, 8
   %i.hc = and i16 %i.hb, 255
   %i.hd = zext nneg i16 %i.hc to i64

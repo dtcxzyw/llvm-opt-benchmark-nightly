@@ -206,7 +206,7 @@ bb.l:                                             ; preds = %bb.k
 bb.m:                                             ; preds = %bb.l
   %i.bc = getelementptr i8, ptr %i.as, i64 176
   %i.bd = atomicrmw add ptr %i.an, i64 -1 monotonic, align 64 ; 0 uses
-  store atomic ptr null, ptr %i.bc release, align 8
+  store atomic ptr null, ptr %i.bc release, align 16
   %i.be = getelementptr i8, ptr %i.b, i64 128
   %i.bf = atomicrmw add ptr %i.be, i64 -1 monotonic, align 64 ; 0 uses
   %i.bg = tail call fastcc ptr @mi_segment_reclaim(ptr noundef %i.as, ptr noundef %0, i64 noundef 0, ptr noundef null, ptr noundef %1) ; 0 uses
@@ -609,11 +609,11 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.r
   %i.ck = getelementptr i8, ptr %i.ca, i64 176    ; 2 uses
   %i.cl = atomicrmw add ptr %i.ap, i64 -1 monotonic, align 64 ; 0 uses
-  store atomic ptr null, ptr %i.ck release, align 8
+  store atomic ptr null, ptr %i.ck release, align 16
   %i.cm = atomicrmw add ptr %i.ao, i64 -1 monotonic, align 64 ; 0 uses
   %i.cn = tail call fastcc zeroext i1 @mi_segment_check_free(ptr noundef %i.ca, i64 noundef 0, i64 noundef 0, ptr noundef %2) ; 0 uses
   %i.co = getelementptr i8, ptr %i.ca, i64 208
-  %i.cp = load i64, ptr %i.co, align 8, !tbaa !365
+  %i.cp = load i64, ptr %i.co, align 16, !tbaa !365
   %i.cq = icmp eq i64 %i.cp, 0
   br i1 %i.cq, label %bb.t, label %bb.u
 
@@ -629,7 +629,7 @@ bb.u:                                             ; preds = %bb.s
 
 bb.v:                                             ; preds = %bb.v, %bb.u
   %.0.i18 = phi ptr [ %i.ct, %bb.u ], [ %i.cw, %bb.v ] ; 2 uses
-  store atomic ptr %.0.i18, ptr %i.ck release, align 8
+  store atomic ptr %.0.i18, ptr %i.ck release, align 16
   %i.cu = cmpxchg weak ptr %i.b, ptr %.0.i18, ptr %i.ca release monotonic, align 64 ; 2 uses
   %i.cv = extractvalue { ptr, i1 } %i.cu, 1
   %i.cw = extractvalue { ptr, i1 } %i.cu, 0
@@ -1032,7 +1032,7 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.ah
   %i.fo = getelementptr i8, ptr %i.fe, i64 176    ; 2 uses
   %i.fp = atomicrmw add ptr %i.ez, i64 -1 monotonic, align 64 ; 0 uses
-  store atomic ptr null, ptr %i.fo release, align 8
+  store atomic ptr null, ptr %i.fo release, align 16
   %i.fq = getelementptr i8, ptr %i.dn, i64 128
   %i.fr = atomicrmw add ptr %i.fq, i64 -1 monotonic, align 64 ; 0 uses
   %i.fs = getelementptr i8, ptr %i.fe, i64 200    ; 3 uses
@@ -1066,7 +1066,7 @@ _mi_heap_memid_is_suitable.exit.i.i:              ; preds = %bb.ak, %bb.aj
   %.0.i.i.i.i = phi i1 [ %spec.select.i.i.i.i.i, %bb.aj ], [ %i.ga, %bb.ak ] ; 2 uses
   %i.gb = tail call fastcc zeroext i1 @mi_segment_check_free(ptr noundef %i.fe, i64 noundef range(i64 0, 281474976710656) %i.f, i64 noundef range(i64 0, 16777217) %2, ptr noundef %3)
   %i.gc = getelementptr i8, ptr %i.fe, i64 208
-  %i.gd = load i64, ptr %i.gc, align 8, !tbaa !365
+  %i.gd = load i64, ptr %i.gc, align 16, !tbaa !365
   %i.ge = icmp eq i64 %i.gd, 0
   br i1 %i.ge, label %bb.al, label %bb.am
 
@@ -1102,7 +1102,7 @@ bb.ap:                                            ; preds = %bb.an
 
 bb.aq:                                            ; preds = %bb.aq, %bb.ap
   %.0.i38.i.i = phi ptr [ %i.gn, %bb.ap ], [ %i.gq, %bb.aq ] ; 2 uses
-  store atomic ptr %.0.i38.i.i, ptr %i.fo release, align 8
+  store atomic ptr %.0.i38.i.i, ptr %i.fo release, align 16
   %i.go = cmpxchg weak ptr %i.gm, ptr %.0.i38.i.i, ptr %i.fe release monotonic, align 64 ; 2 uses
   %i.gp = extractvalue { ptr, i1 } %i.go, 1
   %i.gq = extractvalue { ptr, i1 } %i.go, 0

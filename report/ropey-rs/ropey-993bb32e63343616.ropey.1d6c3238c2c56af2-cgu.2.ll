@@ -205,7 +205,8 @@ bb.n:                                             ; preds = %.backedge, %bb.m
   br i1 %i.az, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %bcmp = call i32 @bcmp(ptr %.sroa.029.0, ptr %.sroa.014.0, i64 %.sroa.12.0)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.014.0) ]
+  %bcmp = call i32 @bcmp(ptr %.sroa.029.0, ptr nonnull %.sroa.014.0, i64 %.sroa.12.0)
   %.not59 = icmp eq i32 %bcmp, 0
   br i1 %.not59, label %.thread, label %bb.z
 
@@ -219,7 +220,6 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.q
   %i.be = sub nuw i64 %.sroa.12.0, %.sroa.1237.0
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.014.0, i64 %.sroa.1237.0
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.014.0) ]
   br label %.thread87
 
 bb.q:                                             ; preds = %bb.n
@@ -512,14 +512,14 @@ bb.m:                                             ; preds = %.backedge, %bb.l
   br i1 %.not77, label %bb.n, label %bb.s
 
 bb.n:                                             ; preds = %bb.m
-  %i.bb = call i32 @memcmp(ptr %.sroa.023.0, ptr %.sroa.038.0, i64 %.sroa.12.0) ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.023.0) ]
+  %i.bb = call i32 @memcmp(ptr nonnull %.sroa.023.0, ptr %.sroa.038.0, i64 %.sroa.12.0) ; 2 uses
   %.not78 = icmp eq i32 %i.bb, 0
   br i1 %.not78, label %.thread, label %.split.loop.exit
 
 bb.o:                                             ; preds = %bb.s
   %i.bc = sub nuw i64 %.sroa.12.0, %.sroa.1246.0  ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %.sroa.023.0, i64 %.sroa.1246.0
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.023.0) ]
   %i.be = icmp eq i64 %i.bc, 0
   br i1 %i.be, label %.thread, label %.thread117
 
