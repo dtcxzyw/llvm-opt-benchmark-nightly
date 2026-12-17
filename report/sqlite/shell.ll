@@ -206,13 +206,13 @@ re_add_state.exit.i:                              ; preds = %bb.ar, %bb.ap
   br label %bb.as
 
 .loopexit399.i:                                   ; preds = %re_space_char.exit273.thread.i, %bb.as
-  %.not170.i.a = icmp eq i32 %i.ih, 0
-  br i1 %.not170.i.a, label %.critedge4.i, label %thread-pre-split.i, !llvm.loop !778
+  %.not170.i = icmp eq i32 %i.ih, 0
+  %.pre443.i = load i32, ptr %i.ij, align 16, !tbaa !788 ; 2 uses
+  %.not170.i.a = icmp eq i32 %.pre443.i, 0        ; 2 uses
+  br i1 %.not170.i, label %.critedge4.i, label %thread-pre-split.i, !llvm.loop !778
 
 thread-pre-split.i:                               ; preds = %.loopexit399.i
-  %.pr471.i = load i32, ptr %i.ij, align 16, !tbaa !788
-  %.not171.i = icmp eq i32 %.pr471.i, 0
-  br i1 %.not171.i, label %.loopexit.i, label %bb.as
+  br i1 %.not170.i.a, label %.loopexit.i, label %bb.as
 
 bb.as:                                            ; preds = %re_add_state.exit.i, %thread-pre-split.i
   %.0157409.i68 = phi ptr [ %i.ib, %re_add_state.exit.i ], [ %i.ij, %thread-pre-split.i ] ; 10 uses
@@ -221,7 +221,7 @@ bb.as:                                            ; preds = %re_add_state.exit.i
   %i.ig = load ptr, ptr %i.id, align 8, !tbaa !147
   %i.ih = call i32 %i.ig(ptr noundef nonnull %4) #45, !inline_history !779 ; 13 uses
   %i.ii = zext nneg i32 %.0153410.i67 to i64
-  %i.ij = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.ii ; 26 uses
+  %i.ij = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %i.ii ; 25 uses
   %i.ik = xor i32 %.0153410.i67, 1
   store i32 0, ptr %i.ij, align 16, !tbaa !788
   %i.il = load i32, ptr %.0157409.i68, align 8, !tbaa !788 ; 2 uses
@@ -624,9 +624,7 @@ re_space_char.exit273.thread.i:                   ; preds = %bb.cz, %bb.cp, %bb.
   br i1 %i.qd, label %bb.at, label %.loopexit399.i, !llvm.loop !782
 
 .critedge4.i:                                     ; preds = %.loopexit399.i
-  %.pre443.i = load i32, ptr %i.ij, align 8, !tbaa !788 ; 2 uses
-  %.not415.i = icmp eq i32 %.pre443.i, 0
-  br i1 %.not415.i, label %.loopexit.i, label %.lr.ph413.i
+  br i1 %.not170.i.a, label %.loopexit.i, label %.lr.ph413.i
 
 .lr.ph413.i:                                      ; preds = %.critedge4.i
   %i.qe = getelementptr inbounds nuw i8, ptr %i.ij, i64 8

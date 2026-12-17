@@ -205,11 +205,11 @@ bb.ag:                                            ; preds = %bb.af
 
 .else16.i:                                        ; preds = %bb.ag
   %i.cm = getelementptr inbounds nuw [8 x i8], ptr %i.cl, i64 %i.ck
-  %.else.val17.i = load i64, ptr %i.cm, align 8, !noalias !3376, !noundef !8
+  %.else.val17.i = load i64, ptr %i.cm, align 8, !noalias !3376
   br label %.cont14.i
 
 .cont14.i:                                        ; preds = %.else16.i, %bb.ag
-  %i.cn = phi i64 [ %i.ar, %bb.ag ], [ %.else.val17.i, %.else16.i ] ; 11 uses
+  %i.cn = phi i64 [ %.else.val17.i, %.else16.i ], [ %i.ar, %bb.ag ] ; 11 uses
   %i.co = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i, i64 48
   %i.cp = load i64, ptr %i.co, align 8, !alias.scope !3375, !noundef !8
   %i.cq = add i64 %i.cp, %i.ck                    ; 2 uses
@@ -218,11 +218,11 @@ bb.ag:                                            ; preds = %bb.af
 
 .else.i:                                          ; preds = %.cont14.i
   %i.cr = getelementptr inbounds nuw [8 x i8], ptr %i.cl, i64 %i.cq
-  %.else.val.i = load i64, ptr %i.cr, align 8, !noalias !3376, !noundef !8
+  %.else.val.i = load i64, ptr %i.cr, align 8, !noalias !3376
   br label %.cont.i.a
 
 .cont.i.a:                                        ; preds = %.else.i, %.cont14.i
-  %i.cs = phi i64 [ %i.ar, %.cont14.i ], [ %.else.val.i, %.else.i ]
+  %i.cs = phi i64 [ %.else.val.i, %.else.i ], [ %i.ar, %.cont14.i ]
   %.not.i88.i = icmp ugt i64 %.sroa.0.054.i, %i.cn
   br i1 %.not.i88.i, label %.invoke.i, label %bb.ah
 

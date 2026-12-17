@@ -204,8 +204,7 @@ bb.j:                                             ; preds = %_ZNKSt8functionIFZL
   br i1 %.not.i, label %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i, label %.lr.ph.i
 
 _ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i: ; preds = %bb.j
-  %trunc.i = trunc nuw i32 %.1.ph.i to i1
-  %18 = xor i1 %trunc.i, true
+  %18 = icmp eq i32 %.1.ph.i, 0
   %i.cs = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZL18IFuncLocalIfProven, i64 120), align 8, !range !26
   %i.ct = trunc nuw i8 %i.cs to i1
   %or.cond = select i1 %18, i1 %i.ct, i1 false
@@ -214,7 +213,7 @@ _ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFun
 _ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread.i: ; preds = %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit.i, %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i
   br label %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread37.i
 
-_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread37.i: ; preds = %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i, %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread.i, %bb.f, %_ZNK4llvm12GlobalObject11hasMetadataEj.exit.thread
+_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread37.i: ; preds = %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread.i, %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i, %bb.f, %_ZNK4llvm12GlobalObject11hasMetadataEj.exit.thread
   %.118.i = phi i1 [ true, %_ZNK4llvm12GlobalObject11hasMetadataEj.exit.thread ], [ true, %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.thread.i ], [ false, %_ZNKSt8functionIFZL39TOCRestoreNeededForCallToImplementationRKN4llvm11GlobalIFuncEE7IsLocalPKNS0_5ValueEEEclES7_.exit._crit_edge.i ], [ false, %bb.f ]
   %i.cu = load ptr, ptr %i.bn, align 8, !tbaa !23 ; 2 uses
   %.not.i20.i = icmp eq ptr %i.cu, null

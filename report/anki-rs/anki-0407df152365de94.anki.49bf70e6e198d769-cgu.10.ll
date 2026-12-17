@@ -204,7 +204,7 @@ bb.bh:                                            ; preds = %bb.bq, %bb.bg
 bb.bi:                                            ; preds = %bb.bp, %bb.bm, %bb.be
   %i.ex = phi ptr [ %i.ef, %bb.be ], [ %i.fc, %bb.bm ], [ %i.fc, %bb.bp ] ; 2 uses
   %i.ey = phi ptr [ %i.eg, %bb.be ], [ %i.fd, %bb.bm ], [ %i.fd, %bb.bp ] ; 2 uses
-  %.sroa.10.2.i = phi ptr [ %i.em, %bb.be ], [ %.sroa.10.0.i, %bb.bm ], [ %.sroa.10.0.i, %bb.bp ] ; 2 uses
+  %.sroa.10.2.i = phi ptr [ %i.em, %bb.be ], [ %.sroa.10.0.i, %bb.bm ], [ %.sroa.10.0.i, %bb.bp ]
   %.sroa.0.2.i = phi ptr [ %i.ek, %bb.be ], [ %.sroa.0.0.i, %bb.bm ], [ %.sroa.0.0.i, %bb.bp ]
   %.pn10.pn.i = phi { ptr, i32 } [ %i.er, %bb.be ], [ %i.ff, %bb.bm ], [ %i.fi, %bb.bp ] ; 2 uses
   %i.ez = getelementptr inbounds nuw i8, ptr %1, i64 979
@@ -364,8 +364,7 @@ bb.bz:                                            ; preds = %bb.ca, %.body.i, %b
   unreachable
 
 bb.ca:                                            ; preds = %bb.bi
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.2.i) ]
-  invoke fastcc void @"_ZN4core3ptr52drop_in_place$LT$axum_core..body..BodyDataStream$GT$17hf03f98d33fac3f58E"(ptr %.sroa.0.2.i, ptr nonnull %.sroa.10.2.i) #42
+  invoke fastcc void @"_ZN4core3ptr52drop_in_place$LT$axum_core..body..BodyDataStream$GT$17hf03f98d33fac3f58E"(ptr %.sroa.0.2.i, ptr %.sroa.10.2.i) #42
           to label %.body.i unwind label %bb.bz, !noalias !350
 
 bb.cb:                                            ; preds = %bb.bk, %bb.bj
@@ -768,7 +767,6 @@ bb.m:                                             ; preds = %bb.g, %bb.f
 
 bb.n:                                             ; preds = %bb.m, %.thread.i
   %.sroa.6.083.i = phi ptr [ %.sroa.0.0.i.i.ph.i.i, %.thread.i ], [ %.sroa.6.0.copyload.i, %bb.m ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.083.i) ]
   invoke void @"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h06a2762e5e8eee94E"(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.j)
           to label %bb.z unwind label %bb.o, !noalias !1975
 
@@ -872,6 +870,7 @@ bb.z:                                             ; preds = %bb.n
   call void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hd53fd36962195c26E"(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.j), !noalias !1975
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1981
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.083.i) ]
   store ptr %.sroa.6.083.i, ptr %i.a, align 8, !noalias !1981
   invoke void @_ZN4core6result13unwrap_failed17h8e46864fd8bf13c6E(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @222, i64 noundef 23, ptr noundef nonnull align 1 %i.a, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @865, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @224) #44
           to label %bb.ab unwind label %bb.aa, !noalias !1981
@@ -1274,8 +1273,7 @@ bb.aw:                                            ; preds = %bb.aq, %bb.ap
   br i1 %i.si, label %bb.ax, label %bb.ay
 
 bb.ax:                                            ; preds = %bb.aw, %.thread.i.i
-  %.sroa.6.086.i.i = phi ptr [ %.sroa.0.0.i.i.ph.i.i.i, %.thread.i.i ], [ %.sroa.6.0.copyload.i.i, %bb.aw ] ; 3 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.086.i.i) ]
+  %.sroa.6.086.i.i = phi ptr [ %.sroa.0.0.i.i.ph.i.i.i, %.thread.i.i ], [ %.sroa.6.0.copyload.i.i, %bb.aw ] ; 2 uses
   %i.sj = load i64, ptr %i.lj, align 8, !range !96, !alias.scope !2970, !noalias !2955, !noundef !97
   %i.sk = icmp eq i64 %i.sj, -9223372036854775808
   br i1 %i.sk, label %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.thread.i", label %"_ZN4core3ptr64drop_in_place$LT$anki..sync..collection..start..StartRequest$GT$17h43065b9fa99074d2E.exit52.sink.split.i.i"
@@ -1407,7 +1405,8 @@ bb.bi:                                            ; preds = %"_ZN4core3ptr64drop
 
 bb.bj:                                            ; preds = %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.i", %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.thread.i"
   %i.th = phi ptr [ %i.sl, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.thread.i" ], [ %i.tf, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.i" ] ; 2 uses
-  %.sroa.7.1850.i = phi ptr [ %.sroa.6.086.i.i, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.thread.i" ], [ %.sroa.7.0.i, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.i" ] ; 2 uses
+  %.sroa.7.1850.i = phi ptr [ %.sroa.6.086.i.i, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.thread.i" ], [ %.sroa.7.0.i, %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2e3010b5f54dfcb6E.exit.i" ] ; 3 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.1850.i) ]
   %i.ti = getelementptr inbounds nuw i8, ptr %1, i64 288
   store ptr %.sroa.7.1850.i, ptr %i.ti, align 8, !alias.scope !2980, !noalias !2955
   store i64 -9223372036854775808, ptr %i.th, align 8, !alias.scope !2980, !noalias !2955
@@ -1810,8 +1809,7 @@ _ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit: ; preds = %_ZN4anki7storage
   br i1 %i.cp, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit.thread, %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit
-  %.sroa.6.026 = phi ptr [ %.sroa.0.0.i.i.i.ph.i, %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit.thread ], [ %.sroa.6.0.copyload, %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.026) ]
+  %.sroa.6.026 = phi ptr [ %.sroa.0.0.i.i.i.ph.i, %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit.thread ], [ %.sroa.6.0.copyload, %_ZN10serde_json3ser6to_vec17h25d94e3be6c4c3f8E.exit ]
   call void @"_ZN94_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$serde_json..error..Error$GT$$GT$4from17hb2c10e38184e88cfE"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %0, ptr noalias noundef nonnull align 8 %.sroa.6.026)
   br label %bb.ae
 
@@ -2214,7 +2212,7 @@ bb.bu:                                            ; preds = %bb.cb, %bb.by, %bb.
   %i.ha = phi ptr [ %i.gg, %bb.bq ], [ %i.hh, %bb.by ], [ %i.hh, %bb.cb ] ; 2 uses
   %i.hb = phi ptr [ %i.gj, %bb.bq ], [ %i.hi, %bb.by ], [ %i.hi, %bb.cb ] ; 2 uses
   %i.hc = phi ptr [ %i.gk, %bb.bq ], [ %i.hj, %bb.by ], [ %i.hj, %bb.cb ] ; 2 uses
-  %.sroa.10.2.i.i = phi ptr [ %i.gh, %bb.bq ], [ %.sroa.10.0.i.i, %bb.by ], [ %.sroa.10.0.i.i, %bb.cb ] ; 2 uses
+  %.sroa.10.2.i.i = phi ptr [ %i.gh, %bb.bq ], [ %.sroa.10.0.i.i, %bb.by ], [ %.sroa.10.0.i.i, %bb.cb ]
   %.sroa.0.2.i.i = phi ptr [ %i.gi, %bb.bq ], [ %.sroa.0.0.i.i, %bb.by ], [ %.sroa.0.0.i.i, %bb.cb ]
   %.pn10.pn.i.i = phi { ptr, i32 } [ %i.gr, %bb.bq ], [ %i.hl, %bb.by ], [ %i.ho, %bb.cb ] ; 2 uses
   %i.hd = getelementptr inbounds nuw i8, ptr %1, i64 1243
@@ -2380,8 +2378,7 @@ bb.cl:                                            ; preds = %bb.cm, %.body.i.i, 
   unreachable
 
 bb.cm:                                            ; preds = %bb.bu
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.2.i.i) ]
-  invoke fastcc void @"_ZN4core3ptr52drop_in_place$LT$axum_core..body..BodyDataStream$GT$17hf03f98d33fac3f58E"(ptr %.sroa.0.2.i.i, ptr nonnull %.sroa.10.2.i.i) #42
+  invoke fastcc void @"_ZN4core3ptr52drop_in_place$LT$axum_core..body..BodyDataStream$GT$17hf03f98d33fac3f58E"(ptr %.sroa.0.2.i.i, ptr %.sroa.10.2.i.i) #42
           to label %.body.i.i unwind label %bb.cl, !noalias !12315
 
 bb.cn:                                            ; preds = %bb.bw, %bb.bv
@@ -2784,7 +2781,7 @@ bb.u:                                             ; preds = %bb.t
 
 .thread.i.i.i.i:                                  ; preds = %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17hfb695bcf77aafcdbE.exit.i.i.i.i.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !13667
-  br label %3
+  br label %bb.y
 
 bb.v:                                             ; preds = %bb.r
   %i.by = landingpad { ptr, i32 }
@@ -2800,12 +2797,7 @@ bb.w:                                             ; preds = %bb.q, %bb.p
   %.sroa.9.0.copyload.i.i.i.i = load i64, ptr %i.bn, align 8, !noalias !13676 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !13667
   %i.bz = icmp eq i64 %.sroa.059.0.copyload.i.i.i.i, -9223372036854775808
-  br i1 %i.bz, label %3, label %bb.x
-
-3:                                                ; preds = %bb.w, %.thread.i.i.i.i
-  %.sroa.6.081.i.i.i.i = phi ptr [ %.sroa.0.0.i.i.ph.i.i.i.i.i, %.thread.i.i.i.i ], [ %.sroa.6.0.copyload.i.i.i.i, %bb.w ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.081.i.i.i.i) ]
-  br label %bb.y
+  br i1 %i.bz, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !13677
@@ -2819,13 +2811,13 @@ bb.x:                                             ; preds = %bb.w
   %i.ca = invoke { ptr, i64 } @_ZN4anki7version25sync_client_version_short17he031ea0548638006E()
           to label %bb.aa unwind label %bb.z, !noalias !13678 ; 2 uses
 
-bb.y:                                             ; preds = %bb.ac, %3
-  %.sroa.1199.0.i.i.i = phi i64 [ undef, %3 ], [ %i.cd, %bb.ac ]
-  %.sroa.10.0.i.i.i = phi ptr [ undef, %3 ], [ %i.ck, %bb.ac ]
-  %.sroa.998.0.i.i.i = phi i64 [ undef, %3 ], [ %i.ch, %bb.ac ]
-  %.sroa.995.0.i.i.i = phi i64 [ undef, %3 ], [ %.sroa.9.0.copyload.i.i.i.i, %bb.ac ]
-  %4 = phi ptr [ %.sroa.6.081.i.i.i.i, %3 ], [ %.sroa.6.0.copyload.i.i.i.i, %bb.ac ] ; 3 uses
-  %.sroa.091.0.i.i.i = phi i64 [ -9223372036854775808, %3 ], [ %.sroa.059.0.copyload.i.i.i.i, %bb.ac ] ; 2 uses
+bb.y:                                             ; preds = %bb.ac, %bb.w, %.thread.i.i.i.i
+  %.sroa.1199.0.i.i.i = phi i64 [ %i.cd, %bb.ac ], [ undef, %bb.w ], [ undef, %.thread.i.i.i.i ]
+  %.sroa.10.0.i.i.i = phi ptr [ %i.ck, %bb.ac ], [ undef, %bb.w ], [ undef, %.thread.i.i.i.i ]
+  %.sroa.998.0.i.i.i = phi i64 [ %i.ch, %bb.ac ], [ undef, %bb.w ], [ undef, %.thread.i.i.i.i ]
+  %.sroa.995.0.i.i.i = phi i64 [ %.sroa.9.0.copyload.i.i.i.i, %bb.ac ], [ undef, %bb.w ], [ undef, %.thread.i.i.i.i ]
+  %3 = phi ptr [ %.sroa.6.0.copyload.i.i.i.i, %bb.ac ], [ %.sroa.6.0.copyload.i.i.i.i, %bb.w ], [ %.sroa.0.0.i.i.ph.i.i.i.i.i, %.thread.i.i.i.i ] ; 4 uses
+  %.sroa.091.0.i.i.i = phi i64 [ %.sroa.059.0.copyload.i.i.i.i, %bb.ac ], [ -9223372036854775808, %bb.w ], [ -9223372036854775808, %.thread.i.i.i.i ] ; 2 uses
   invoke fastcc void @"_ZN4core3ptr54drop_in_place$LT$anki..sync..login..HostKeyRequest$GT$17h543a7f2f96148333E"(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.l)
           to label %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2a00eebdc18475b5E.exit.i.i.i" unwind label %bb.af, !noalias !13678
 
@@ -2903,22 +2895,22 @@ bb.af:                                            ; preds = %bb.y
   %i.co = getelementptr inbounds nuw i8, ptr %1, i64 248 ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !13683)
   %i.cp = icmp eq i64 %.sroa.091.0.i.i.i, -9223372036854775808
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 256 ; 2 uses
   br i1 %i.cp, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2a00eebdc18475b5E.exit.i.i.i"
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 256
-  store ptr %4, ptr %5, align 8, !alias.scope !13684, !noalias !13659
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  store ptr %3, ptr %4, align 8, !alias.scope !13684, !noalias !13659
   store i64 -9223372036854775808, ptr %i.co, align 8, !alias.scope !13684, !noalias !13659
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.14.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.i.i.i)
   %i.cq = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  invoke void @"_ZN94_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$serde_json..error..Error$GT$$GT$4from17hb2c10e38184e88cfE"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.cq, ptr noalias noundef nonnull align 8 %4)
+  invoke void @"_ZN94_$LT$anki..error..AnkiError$u20$as$u20$core..convert..From$LT$serde_json..error..Error$GT$$GT$4from17hb2c10e38184e88cfE"(ptr noalias noundef nonnull sret([112 x i8]) align 8 captures(address) dereferenceable(112) %i.cq, ptr noalias noundef nonnull align 8 %3)
           to label %"_ZN4core3ptr97drop_in_place$LT$anki..sync..response..SyncResponse$LT$anki..sync..login..HostKeyResponse$GT$$GT$17h6d6d540cd3ed61e3E.exit63.sink.split.i.i.i" unwind label %bb.al, !noalias !13661
 
 bb.ah:                                            ; preds = %"_ZN58_$LT$T$u20$as$u20$anki..sync..request..IntoSyncRequest$GT$21try_into_sync_request17h2a00eebdc18475b5E.exit.i.i.i"
   store i64 %.sroa.091.0.i.i.i, ptr %i.co, align 8, !alias.scope !13685, !noalias !13659
-  %.sroa.7.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 256
-  store ptr %4, ptr %.sroa.7.0..sroa_idx.i.i.i, align 8, !alias.scope !13685, !noalias !13659
+  store ptr %3, ptr %4, align 8, !alias.scope !13685, !noalias !13659
   %.sroa.995.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 264
   store i64 %.sroa.995.0.i.i.i, ptr %.sroa.995.0..sroa_idx.i.i.i, align 8, !alias.scope !13685, !noalias !13659
   %.sroa.998.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 272

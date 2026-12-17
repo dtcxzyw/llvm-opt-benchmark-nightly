@@ -202,8 +202,7 @@ bb.af:                                            ; preds = %_RINvNtCsbvkFyIu7lg
 
 bb.ag:                                            ; preds = %bb.ae
   %i.br = extractvalue { ptr, i64 } %i.bp, 1      ; 6 uses
-  %i.bs = extractvalue { ptr, i64 } %i.bp, 0      ; 4 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bs) ]
+  %i.bs = extractvalue { ptr, i64 } %i.bp, 0      ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !86)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !76
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !76

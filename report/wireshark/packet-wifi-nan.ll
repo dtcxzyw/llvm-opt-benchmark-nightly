@@ -204,7 +204,7 @@ rval_to_channel_set.exit173:                      ; preds = %bb.u, %rval_to_chan
 bb.z:                                             ; preds = %rval_to_channel_set.exit173
   %i.ds = and i16 %i.cc, 255
   %i.dt = zext nneg i16 %i.ds to i32              ; 64 uses
-  %i.du = load i32, ptr %i.dr, align 4
+  %i.du = load i32, ptr %i.dr, align 8
   %i.dv = icmp eq i32 %i.du, %i.dt
   br i1 %i.dv, label %channel_number_valid.exit.thread, label %bb.aa
 
@@ -216,7 +216,7 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.aa
   %i.dz = getelementptr i8, ptr %.lcssa, i64 16
-  %i.ea = load i32, ptr %i.dz, align 4
+  %i.ea = load i32, ptr %i.dz, align 8
   %i.eb = icmp eq i32 %i.ea, %i.dt
   br i1 %i.eb, label %channel_number_valid.exit.thread, label %bb.ac
 
@@ -228,7 +228,7 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ac
   %i.ef = getelementptr i8, ptr %.lcssa, i64 24
-  %i.eg = load i32, ptr %i.ef, align 4
+  %i.eg = load i32, ptr %i.ef, align 8
   %i.eh = icmp eq i32 %i.eg, %i.dt
   br i1 %i.eh, label %channel_number_valid.exit.thread, label %bb.ae
 
@@ -240,7 +240,7 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.ae
   %i.el = getelementptr i8, ptr %.lcssa, i64 32
-  %i.em = load i32, ptr %i.el, align 4
+  %i.em = load i32, ptr %i.el, align 8
   %i.en = icmp eq i32 %i.em, %i.dt
   br i1 %i.en, label %channel_number_valid.exit.thread, label %bb.ag
 
@@ -252,7 +252,7 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
   %i.er = getelementptr i8, ptr %.lcssa, i64 40
-  %i.es = load i32, ptr %i.er, align 4
+  %i.es = load i32, ptr %i.er, align 8
   %i.et = icmp eq i32 %i.es, %i.dt
   br i1 %i.et, label %channel_number_valid.exit.thread, label %bb.ai
 
@@ -264,7 +264,7 @@ bb.ai:                                            ; preds = %bb.ah
 
 bb.aj:                                            ; preds = %bb.ai
   %i.ex = getelementptr i8, ptr %.lcssa, i64 48
-  %i.ey = load i32, ptr %i.ex, align 4
+  %i.ey = load i32, ptr %i.ex, align 8
   %i.ez = icmp eq i32 %i.ey, %i.dt
   br i1 %i.ez, label %channel_number_valid.exit.thread, label %bb.ak
 
@@ -276,7 +276,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ak
   %i.fd = getelementptr i8, ptr %.lcssa, i64 56
-  %i.fe = load i32, ptr %i.fd, align 4
+  %i.fe = load i32, ptr %i.fd, align 8
   %i.ff = icmp eq i32 %i.fe, %i.dt
   br i1 %i.ff, label %channel_number_valid.exit.thread, label %bb.am
 
@@ -288,7 +288,7 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %bb.am
   %i.fj = getelementptr i8, ptr %.lcssa, i64 64
-  %i.fk = load i32, ptr %i.fj, align 4
+  %i.fk = load i32, ptr %i.fj, align 8
   %i.fl = icmp eq i32 %i.fk, %i.dt
   br i1 %i.fl, label %channel_number_valid.exit.thread, label %bb.ao
 
@@ -300,7 +300,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %bb.ao
   %i.fp = getelementptr i8, ptr %.lcssa, i64 72
-  %i.fq = load i32, ptr %i.fp, align 4
+  %i.fq = load i32, ptr %i.fp, align 8
   %i.fr = icmp eq i32 %i.fq, %i.dt
   br i1 %i.fr, label %channel_number_valid.exit.thread, label %bb.aq
 
@@ -312,7 +312,7 @@ bb.aq:                                            ; preds = %bb.ap
 
 bb.ar:                                            ; preds = %bb.aq
   %i.fv = getelementptr i8, ptr %.lcssa, i64 80
-  %i.fw = load i32, ptr %i.fv, align 4
+  %i.fw = load i32, ptr %i.fv, align 8
   %i.fx = icmp eq i32 %i.fw, %i.dt
   br i1 %i.fx, label %channel_number_valid.exit.thread, label %bb.as
 
@@ -324,7 +324,7 @@ bb.as:                                            ; preds = %bb.ar
 
 bb.at:                                            ; preds = %bb.as
   %i.gb = getelementptr i8, ptr %.lcssa, i64 88
-  %i.gc = load i32, ptr %i.gb, align 4
+  %i.gc = load i32, ptr %i.gb, align 8
   %i.gd = icmp eq i32 %i.gc, %i.dt
   br i1 %i.gd, label %channel_number_valid.exit.thread, label %bb.au
 
@@ -336,7 +336,7 @@ bb.au:                                            ; preds = %bb.at
 
 bb.av:                                            ; preds = %bb.au
   %i.gh = getelementptr i8, ptr %.lcssa, i64 96
-  %i.gi = load i32, ptr %i.gh, align 4
+  %i.gi = load i32, ptr %i.gh, align 8
   %i.gj = icmp eq i32 %i.gi, %i.dt
   br i1 %i.gj, label %channel_number_valid.exit.thread, label %bb.aw
 
@@ -348,7 +348,7 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.aw
   %i.gn = getelementptr i8, ptr %.lcssa, i64 104
-  %i.go = load i32, ptr %i.gn, align 4
+  %i.go = load i32, ptr %i.gn, align 8
   %i.gp = icmp eq i32 %i.go, %i.dt
   br i1 %i.gp, label %channel_number_valid.exit.thread, label %bb.ay
 
@@ -360,7 +360,7 @@ bb.ay:                                            ; preds = %bb.ax
 
 bb.az:                                            ; preds = %bb.ay
   %i.gt = getelementptr i8, ptr %.lcssa, i64 112
-  %i.gu = load i32, ptr %i.gt, align 4
+  %i.gu = load i32, ptr %i.gt, align 8
   %i.gv = icmp eq i32 %i.gu, %i.dt
   br i1 %i.gv, label %channel_number_valid.exit.thread, label %bb.ba
 
@@ -372,7 +372,7 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.ba
   %i.gz = getelementptr i8, ptr %.lcssa, i64 120
-  %i.ha = load i32, ptr %i.gz, align 4
+  %i.ha = load i32, ptr %i.gz, align 8
   %i.hb = icmp eq i32 %i.ha, %i.dt
   br i1 %i.hb, label %channel_number_valid.exit.thread, label %bb.bc
 
@@ -384,7 +384,7 @@ bb.bc:                                            ; preds = %bb.bb
 
 bb.bd:                                            ; preds = %bb.bc
   %i.hf = getelementptr i8, ptr %.lcssa, i64 128
-  %i.hg = load i32, ptr %i.hf, align 4
+  %i.hg = load i32, ptr %i.hf, align 8
   %i.hh = icmp eq i32 %i.hg, %i.dt
   br i1 %i.hh, label %channel_number_valid.exit.thread, label %bb.be
 
@@ -396,7 +396,7 @@ bb.be:                                            ; preds = %bb.bd
 
 bb.bf:                                            ; preds = %bb.be
   %i.hl = getelementptr i8, ptr %.lcssa, i64 136
-  %i.hm = load i32, ptr %i.hl, align 4
+  %i.hm = load i32, ptr %i.hl, align 8
   %i.hn = icmp eq i32 %i.hm, %i.dt
   br i1 %i.hn, label %channel_number_valid.exit.thread, label %bb.bg
 
@@ -408,7 +408,7 @@ bb.bg:                                            ; preds = %bb.bf
 
 bb.bh:                                            ; preds = %bb.bg
   %i.hr = getelementptr i8, ptr %.lcssa, i64 144
-  %i.hs = load i32, ptr %i.hr, align 4
+  %i.hs = load i32, ptr %i.hr, align 8
   %i.ht = icmp eq i32 %i.hs, %i.dt
   br i1 %i.ht, label %channel_number_valid.exit.thread, label %bb.bi
 
@@ -420,7 +420,7 @@ bb.bi:                                            ; preds = %bb.bh
 
 bb.bj:                                            ; preds = %bb.bi
   %i.hx = getelementptr i8, ptr %.lcssa, i64 152
-  %i.hy = load i32, ptr %i.hx, align 4
+  %i.hy = load i32, ptr %i.hx, align 8
   %i.hz = icmp eq i32 %i.hy, %i.dt
   br i1 %i.hz, label %channel_number_valid.exit.thread, label %bb.bk
 
@@ -432,7 +432,7 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %bb.bk
   %i.id = getelementptr i8, ptr %.lcssa, i64 160
-  %i.ie = load i32, ptr %i.id, align 4
+  %i.ie = load i32, ptr %i.id, align 8
   %i.if = icmp eq i32 %i.ie, %i.dt
   br i1 %i.if, label %channel_number_valid.exit.thread, label %bb.bm
 
@@ -444,7 +444,7 @@ bb.bm:                                            ; preds = %bb.bl
 
 bb.bn:                                            ; preds = %bb.bm
   %i.ij = getelementptr i8, ptr %.lcssa, i64 168
-  %i.ik = load i32, ptr %i.ij, align 4
+  %i.ik = load i32, ptr %i.ij, align 8
   %i.il = icmp eq i32 %i.ik, %i.dt
   br i1 %i.il, label %channel_number_valid.exit.thread, label %bb.bo
 
@@ -456,7 +456,7 @@ bb.bo:                                            ; preds = %bb.bn
 
 bb.bp:                                            ; preds = %bb.bo
   %i.ip = getelementptr i8, ptr %.lcssa, i64 176
-  %i.iq = load i32, ptr %i.ip, align 4
+  %i.iq = load i32, ptr %i.ip, align 8
   %i.ir = icmp eq i32 %i.iq, %i.dt
   br i1 %i.ir, label %channel_number_valid.exit.thread, label %bb.bq
 
@@ -468,7 +468,7 @@ bb.bq:                                            ; preds = %bb.bp
 
 bb.br:                                            ; preds = %bb.bq
   %i.iv = getelementptr i8, ptr %.lcssa, i64 184
-  %i.iw = load i32, ptr %i.iv, align 4
+  %i.iw = load i32, ptr %i.iv, align 8
   %i.ix = icmp eq i32 %i.iw, %i.dt
   br i1 %i.ix, label %channel_number_valid.exit.thread, label %bb.bs
 
@@ -480,7 +480,7 @@ bb.bs:                                            ; preds = %bb.br
 
 bb.bt:                                            ; preds = %bb.bs
   %i.jb = getelementptr i8, ptr %.lcssa, i64 192
-  %i.jc = load i32, ptr %i.jb, align 4
+  %i.jc = load i32, ptr %i.jb, align 8
   %i.jd = icmp eq i32 %i.jc, %i.dt
   br i1 %i.jd, label %channel_number_valid.exit.thread, label %bb.bu
 
@@ -492,7 +492,7 @@ bb.bu:                                            ; preds = %bb.bt
 
 bb.bv:                                            ; preds = %bb.bu
   %i.jh = getelementptr i8, ptr %.lcssa, i64 200
-  %i.ji = load i32, ptr %i.jh, align 4
+  %i.ji = load i32, ptr %i.jh, align 8
   %i.jj = icmp eq i32 %i.ji, %i.dt
   br i1 %i.jj, label %channel_number_valid.exit.thread, label %bb.bw
 
@@ -504,7 +504,7 @@ bb.bw:                                            ; preds = %bb.bv
 
 bb.bx:                                            ; preds = %bb.bw
   %i.jn = getelementptr i8, ptr %.lcssa, i64 208
-  %i.jo = load i32, ptr %i.jn, align 4
+  %i.jo = load i32, ptr %i.jn, align 8
   %i.jp = icmp eq i32 %i.jo, %i.dt
   br i1 %i.jp, label %channel_number_valid.exit.thread, label %bb.by
 
@@ -516,7 +516,7 @@ bb.by:                                            ; preds = %bb.bx
 
 bb.bz:                                            ; preds = %bb.by
   %i.jt = getelementptr i8, ptr %.lcssa, i64 216
-  %i.ju = load i32, ptr %i.jt, align 4
+  %i.ju = load i32, ptr %i.jt, align 8
   %i.jv = icmp eq i32 %i.ju, %i.dt
   br i1 %i.jv, label %channel_number_valid.exit.thread, label %bb.ca
 
@@ -528,7 +528,7 @@ bb.ca:                                            ; preds = %bb.bz
 
 bb.cb:                                            ; preds = %bb.ca
   %i.jz = getelementptr i8, ptr %.lcssa, i64 224
-  %i.ka = load i32, ptr %i.jz, align 4
+  %i.ka = load i32, ptr %i.jz, align 8
   %i.kb = icmp eq i32 %i.ka, %i.dt
   br i1 %i.kb, label %channel_number_valid.exit.thread, label %bb.cc
 
@@ -540,7 +540,7 @@ bb.cc:                                            ; preds = %bb.cb
 
 bb.cd:                                            ; preds = %bb.cc
   %i.kf = getelementptr i8, ptr %.lcssa, i64 232
-  %i.kg = load i32, ptr %i.kf, align 4
+  %i.kg = load i32, ptr %i.kf, align 8
   %i.kh = icmp eq i32 %i.kg, %i.dt
   br i1 %i.kh, label %channel_number_valid.exit.thread, label %bb.ce
 
@@ -552,7 +552,7 @@ bb.ce:                                            ; preds = %bb.cd
 
 bb.cf:                                            ; preds = %bb.ce
   %i.kl = getelementptr i8, ptr %.lcssa, i64 240
-  %i.km = load i32, ptr %i.kl, align 4
+  %i.km = load i32, ptr %i.kl, align 8
   %i.kn = icmp eq i32 %i.km, %i.dt
   br i1 %i.kn, label %channel_number_valid.exit.thread, label %bb.cg
 
@@ -564,7 +564,7 @@ bb.cg:                                            ; preds = %bb.cf
 
 bb.ch:                                            ; preds = %bb.cg
   %i.kr = getelementptr i8, ptr %.lcssa, i64 248
-  %i.ks = load i32, ptr %i.kr, align 4
+  %i.ks = load i32, ptr %i.kr, align 8
   %i.kt = icmp eq i32 %i.ks, %i.dt
   br i1 %i.kt, label %channel_number_valid.exit.thread, label %bb.ci
 
@@ -576,7 +576,7 @@ bb.ci:                                            ; preds = %bb.ch
 
 bb.cj:                                            ; preds = %bb.ci
   %i.kx = getelementptr i8, ptr %.lcssa, i64 256
-  %i.ky = load i32, ptr %i.kx, align 4
+  %i.ky = load i32, ptr %i.kx, align 8
   %i.kz = icmp eq i32 %i.ky, %i.dt
   br i1 %i.kz, label %channel_number_valid.exit.thread, label %bb.ck
 

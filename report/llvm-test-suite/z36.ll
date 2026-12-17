@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   br i1 %i.ao, label %bb.o, label %.preheader342, !llvm.loop !201
 
 .preheader342:                                    ; preds = %bb.o, %.preheader342
-  %indvars.iv437 = phi i32 [ %indvars.iv.next438, %.preheader342 ], [ 0, %bb.o ] ; 5 uses
+  %indvars.iv437 = phi i32 [ %indvars.iv.next438, %.preheader342 ], [ 0, %bb.o ] ; 4 uses
   %indvar = phi i64 [ %indvar.next, %.preheader342 ], [ 0, %bb.o ] ; 2 uses
   %indvars.iv431 = phi i64 [ %indvars.iv.next432, %.preheader342 ], [ %indvars.iv, %bb.o ] ; 4 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.n, i64 %indvars.iv431
@@ -215,7 +215,7 @@ bb.o:                                             ; preds = %bb.o, %bb.n
   %i.au = icmp ugt i8 %i.at, 1
   %indvars.iv.next432 = add nuw nsw i64 %indvars.iv431, 1
   %indvar.next = add i64 %indvar, 1
-  %indvars.iv.next438 = add i32 %indvars.iv437, 1 ; 2 uses
+  %indvars.iv.next438 = add i32 %indvars.iv437, 1
   br i1 %i.au, label %.preheader342, label %bb.p, !llvm.loop !202
 
 bb.p:                                             ; preds = %.preheader342
@@ -608,7 +608,7 @@ bb.an:                                            ; preds = %bb.am
   %i.hs = zext i8 %i.hr to i64
   %i.ht = getelementptr inbounds nuw i8, ptr %i.ai, i64 %i.hs
   %i.hu = load i8, ptr %i.ht, align 1, !tbaa !175
-  %indvars.iv.next435.2 = or disjoint i64 %indvars.iv434, 3 ; 2 uses
+  %indvars.iv.next435.2 = or disjoint i64 %indvars.iv434, 3 ; 3 uses
   %i.hv = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv.next435.2
   store i8 %i.hu, ptr %i.hv, align 1, !tbaa !175
   %gep.3 = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 %indvars.iv.next435.2
@@ -634,7 +634,7 @@ bb.an:                                            ; preds = %bb.am
   br label %.lr.ph.epil
 
 .lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
-  %indvars.iv434.epil = phi i64 [ %indvars.iv434.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next435.epil, %.lr.ph.epil ] ; 2 uses
+  %indvars.iv434.epil = phi i64 [ %indvars.iv434.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next435.epil, %.lr.ph.epil ] ; 3 uses
   %epil.iter = phi i64 [ 0, %.lr.ph.epil.preheader ], [ %epil.iter.next, %.lr.ph.epil ]
   %gep.epil = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 %indvars.iv434.epil
   %i.ib = load i8, ptr %gep.epil, align 1, !tbaa !175
@@ -649,16 +649,18 @@ bb.an:                                            ; preds = %bb.am
   br i1 %epil.iter.cmp.not, label %._crit_edge.a, label %.lr.ph.epil, !llvm.loop !204
 
 ._crit_edge.a:                                    ; preds = %.lr.ph.epil, %._crit_edge.unr-lcssa
-  %1 = zext nneg i32 %indvars.iv.next438 to i64   ; 2 uses
-  %i.ig = getelementptr inbounds nuw i8, ptr %i.a, i64 %1
+  %indvars.iv430.lcssa = phi i64 [ %indvars.iv.next435.2, %._crit_edge.unr-lcssa ], [ %indvars.iv434.epil, %.lr.ph.epil ] ; 2 uses
+  %1 = add nuw nsw i64 %indvars.iv430.lcssa, 2
+  %2 = and i64 %1, 4294967295                     ; 2 uses
+  %i.ig = getelementptr inbounds nuw i8, ptr %i.a, i64 %2
   store i8 1, ptr %i.ig, align 1, !tbaa !175
-  %i.ih = getelementptr inbounds nuw i8, ptr %i.b, i64 %1
+  %i.ih = getelementptr inbounds nuw i8, ptr %i.b, i64 %2
   store i8 48, ptr %i.ih, align 1, !tbaa !175
-  %2 = add nuw nsw i32 %indvars.iv437, 2
-  %3 = zext nneg i32 %2 to i64                    ; 2 uses
-  %i.ii = getelementptr inbounds nuw i8, ptr %i.a, i64 %3
+  %3 = add nuw nsw i64 %indvars.iv430.lcssa, 3
+  %4 = and i64 %3, 4294967295                     ; 2 uses
+  %i.ii = getelementptr inbounds nuw i8, ptr %i.a, i64 %4
   store i8 0, ptr %i.ii, align 1, !tbaa !175
-  %i.ij = getelementptr inbounds nuw i8, ptr %i.b, i64 %3
+  %i.ij = getelementptr inbounds nuw i8, ptr %i.b, i64 %4
   store i8 48, ptr %i.ij, align 1, !tbaa !175
   %i.ik = getelementptr inbounds nuw i8, ptr %i.b, i64 %wide.trip.count
   %i.il = getelementptr inbounds nuw i8, ptr %i.ik, i64 3

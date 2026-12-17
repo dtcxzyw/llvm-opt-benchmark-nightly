@@ -202,8 +202,8 @@ bb.ly:                                            ; preds = %bb.lx
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeEEB1c_.exit157.i.i: ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i
   %.sroa.22.1.i = phi i64 [ %.sroa.22.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ undef, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ]
-  %.sroa.17.1.i = phi ptr [ %.sroa.17.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ %i.akx, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ] ; 6 uses
-  %.sroa.12.1.i = phi ptr [ %.sroa.12.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ %i.akv, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ] ; 6 uses
+  %.sroa.17.1.i = phi ptr [ %.sroa.17.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ %i.akx, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ] ; 5 uses
+  %.sroa.12.1.i = phi ptr [ %.sroa.12.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ %i.akv, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ] ; 5 uses
   %.sroa.0234.1.i = phi i8 [ %.sroa.0234.0.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_.exit.i.i ], [ -1, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECs7ZUl82OSlxp_6rustls.exit152.i.i ] ; 2 uses
   invoke void @_RNvXs1_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB5_6RawVecNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.al)
           to label %bb.mj unwind label %bb.kj, !noalias !790
@@ -309,7 +309,6 @@ bb.mk:                                            ; preds = %bb.mj
   br label %bb.na
 
 bb.ml:                                            ; preds = %bb.mj
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.12.1.i), "nonnull"(ptr %.sroa.17.1.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9236.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.25.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak), !noalias !705
@@ -336,7 +335,7 @@ bb.mn:                                            ; preds = %bb.mm
   store i8 %i.aoe, ptr %0, align 8, !alias.scope !696
   %.sroa.491.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 %i.aog, ptr %.sroa.491.0..sroa_idx.i, align 1, !alias.scope !696
-  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_(ptr nonnull %.sroa.12.1.i, ptr nonnull %.sroa.17.1.i)
+  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_(ptr %.sroa.12.1.i, ptr %.sroa.17.1.i)
           to label %bb.na unwind label %bb.ju, !noalias !704
 
 bb.mo:                                            ; preds = %bb.mm
@@ -481,7 +480,7 @@ bb.nd:                                            ; preds = %bb.mp, %bb.mo, %bb.
   %.sroa.055.1.i = phi i1 [ true, %bb.mo ], [ true, %bb.ml ], [ false, %bb.mp ]
   %i.apo = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_(ptr nonnull %.sroa.12.1.i, ptr nonnull %.sroa.17.1.i) #24
+  invoke fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtCs7ZUl82OSlxp_6rustls6crypto17ActiveKeyExchangeEL_EEB1f_(ptr %.sroa.12.1.i, ptr %.sroa.17.1.i) #24
           to label %bb.jt unwind label %bb.ne, !noalias !704
 
 bb.ne:                                            ; preds = %bb.nr, %.noexc217.i, %bb.nq, %.body182.thread.i, %bb.np, %bb.nk, %.thread284.i, %bb.nd, %.body145.i

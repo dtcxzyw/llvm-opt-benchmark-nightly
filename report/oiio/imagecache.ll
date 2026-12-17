@@ -205,7 +205,7 @@ bb.ho:                                            ; preds = %bb.hm, %bb.hk, %bb.
   %i.ady = shl nsw i64 %i.adw, 2
   %i.adz = select i1 %i.adx, i64 -1, i64 %i.ady
   %i.aea = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.adz) #47
-          to label %bb.hp unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.hp unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.hp:                                            ; preds = %bb.ho
   %i.aeb = load ptr, ptr %i.adu, align 8, !tbaa !1047 ; 2 uses
@@ -215,12 +215,13 @@ bb.hp:                                            ; preds = %bb.ho
 
 _ZNKSt14default_deleteIA_iEclIiEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i: ; preds = %bb.hp
   call void @_ZdaPv(ptr noundef nonnull %i.aeb) #46
+  %.pre653 = load ptr, ptr %i.adu, align 8, !tbaa !1047
   br label %.lr.ph620
 
-.lr.ph620:                                        ; preds = %_ZNKSt14default_deleteIA_iEclIiEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i, %bb.hp
+.lr.ph620:                                        ; preds = %bb.hp, %_ZNKSt14default_deleteIA_iEclIiEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i
+  %43 = phi ptr [ %i.aea, %bb.hp ], [ %.pre653, %_ZNKSt14default_deleteIA_iEclIiEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i.i ] ; 4 uses
   %i.aec = load ptr, ptr %i.ns, align 8, !tbaa !981 ; 3 uses
   %i.aed = getelementptr inbounds nuw i8, ptr %i.ns, i64 120 ; 3 uses
-  %43 = load ptr, ptr %i.adu, align 8, !tbaa !1047 ; 4 uses
   %wide.trip.count = zext i32 %.2 to i64          ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 1
   %i.aee = icmp eq i32 %.2, 1

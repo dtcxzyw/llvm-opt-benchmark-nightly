@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ab, i64 24
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !39 ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.158.i, i64 16 ; 3 uses
-  store ptr %i.ae, ptr %i.af, align 8, !tbaa !57
+  store ptr %i.ae, ptr %i.af, align 16, !tbaa !57
   %.not298.i = icmp eq ptr %i.ae, null
   br i1 %.not298.i, label %.loopexit.i, label %.lr.ph59.i, !llvm.loop !53
 
@@ -607,7 +607,7 @@ bb.s:                                             ; preds = %bb.r
   %i.cg = getelementptr inbounds nuw i8, ptr %i.ce, i64 112
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !86 ; 3 uses
   %i.ci = getelementptr inbounds nuw i8, ptr %.1377.i.i, i64 16 ; 3 uses
-  store ptr %i.ch, ptr %i.ci, align 8, !tbaa !81
+  store ptr %i.ch, ptr %i.ci, align 16, !tbaa !81
   %.not298.i.i = icmp eq ptr %i.ch, null
   br i1 %.not298.i.i, label %.loopexit.i.i, label %.lr.ph378.i.i, !llvm.loop !61
 

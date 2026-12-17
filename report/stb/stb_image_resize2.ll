@@ -205,7 +205,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.kt = getelementptr inbounds nuw i8, ptr %.1308.le, i64 368 ; 2 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.ey, i64 372
   %i.kv = load <2 x i32>, ptr %2, align 4, !tbaa !32
-  store <2 x i32> %i.kv, ptr %i.kt, align 8, !tbaa !32
+  store <2 x i32> %i.kv, ptr %i.kt, align 16, !tbaa !32
   tail call void @stbir__get_extents(ptr noundef nonnull %0, ptr noundef nonnull %i.kt)
   %i.kw = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.kx = load i32, ptr %i.kw, align 8, !tbaa !66
@@ -229,13 +229,13 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.lo = load <4 x float>, ptr %i.ln, align 1, !tbaa !24
   %i.lp = getelementptr inbounds nuw i8, ptr %i.lj, i64 48
   %i.lq = load <4 x float>, ptr %i.lp, align 1, !tbaa !24
-  store <4 x float> %i.lk, ptr %i.ey, align 4, !tbaa !24
+  store <4 x float> %i.lk, ptr %i.ey, align 16, !tbaa !24
   %i.lr = getelementptr inbounds nuw i8, ptr %i.ey, i64 16
-  store <4 x float> %i.lm, ptr %i.lr, align 4, !tbaa !24
+  store <4 x float> %i.lm, ptr %i.lr, align 16, !tbaa !24
   %i.ls = getelementptr inbounds nuw i8, ptr %i.ey, i64 32
-  store <4 x float> %i.lo, ptr %i.ls, align 4, !tbaa !24
+  store <4 x float> %i.lo, ptr %i.ls, align 16, !tbaa !24
   %i.lt = getelementptr inbounds nuw i8, ptr %i.ey, i64 48
-  store <4 x float> %i.lq, ptr %i.lt, align 4, !tbaa !24
+  store <4 x float> %i.lq, ptr %i.lt, align 16, !tbaa !24
   %i.lu = and i64 %i.lh, -64
   %i.lv = add i64 %i.lu, 64
   %i.lw = inttoptr i64 %i.lv to ptr
@@ -289,11 +289,11 @@ bb.ba:                                            ; preds = %stbir_simd_memcpy.e
   %i.mw = load <4 x float>, ptr %i.mv, align 1, !tbaa !24
   store <4 x float> %i.mq, ptr %i.lf, align 8, !tbaa !24
   %i.mx = getelementptr inbounds nuw i8, ptr %i.ey, i64 168
-  store <4 x float> %i.ms, ptr %i.mx, align 4, !tbaa !24
+  store <4 x float> %i.ms, ptr %i.mx, align 8, !tbaa !24
   %i.my = getelementptr inbounds nuw i8, ptr %i.ey, i64 184
-  store <4 x float> %i.mu, ptr %i.my, align 4, !tbaa !24
+  store <4 x float> %i.mu, ptr %i.my, align 8, !tbaa !24
   %i.mz = getelementptr inbounds nuw i8, ptr %i.ey, i64 200
-  store <4 x float> %i.mw, ptr %i.mz, align 4, !tbaa !24
+  store <4 x float> %i.mw, ptr %i.mz, align 8, !tbaa !24
   %i.na = and i64 %i.mn, -64
   %i.nb = add i64 %i.na, 64
   %i.nc = inttoptr i64 %i.nb to ptr
@@ -346,11 +346,11 @@ bb.be:                                            ; preds = %stbir_simd_memcpy.e
   %i.od = load <4 x float>, ptr %i.oc, align 1, !tbaa !24
   store <4 x float> %i.nx, ptr %i.lf, align 8, !tbaa !24
   %i.oe = getelementptr inbounds nuw i8, ptr %i.ey, i64 168
-  store <4 x float> %i.nz, ptr %i.oe, align 4, !tbaa !24
+  store <4 x float> %i.nz, ptr %i.oe, align 8, !tbaa !24
   %i.of = getelementptr inbounds nuw i8, ptr %i.ey, i64 184
-  store <4 x float> %i.ob, ptr %i.of, align 4, !tbaa !24
+  store <4 x float> %i.ob, ptr %i.of, align 8, !tbaa !24
   %i.og = getelementptr inbounds nuw i8, ptr %i.ey, i64 200
-  store <4 x float> %i.od, ptr %i.og, align 4, !tbaa !24
+  store <4 x float> %i.od, ptr %i.og, align 8, !tbaa !24
   %i.oh = and i64 %i.nu, -64
   %i.oi = add i64 %i.oh, 64
   %i.oj = inttoptr i64 %i.oi to ptr
@@ -389,7 +389,7 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
 
 stbir_simd_memcpy.exit340:                        ; preds = %bb.bc, %bb.bg
   %i.oz = getelementptr inbounds nuw i8, ptr %i.ey, i64 416
-  %i.pa = load ptr, ptr %i.oz, align 8, !tbaa !135 ; 4 uses
+  %i.pa = load ptr, ptr %i.oz, align 16, !tbaa !135 ; 4 uses
   %i.pb = getelementptr inbounds nuw i8, ptr %i.ey, i64 468
   %i.pc = load i32, ptr %i.pb, align 4, !tbaa !1046 ; 8 uses
   %i.pd = getelementptr inbounds nuw i8, ptr %i.ey, i64 280

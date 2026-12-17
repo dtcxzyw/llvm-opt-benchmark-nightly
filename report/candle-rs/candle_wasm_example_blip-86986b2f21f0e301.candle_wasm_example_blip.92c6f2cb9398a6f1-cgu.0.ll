@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [80 x i8], align 8                ; 9 uses
   %i.b = alloca [80 x i8], align 8                ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 1128 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 1144 ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 1144 ; 4 uses
   %i.e = load i64, ptr %i.d, align 8, !noundef !4 ; 4 uses
   %i.f = icmp ult i64 %i.e, 2305843009213693952
   tail call void @llvm.assume(i1 %i.f)
@@ -297,7 +297,7 @@ bb.k:                                             ; preds = %bb.g, %bb.h
   %i.aa = add i64 %i.s, 1                         ; 5 uses
   store i64 %i.aa, ptr %i.d, align 8, !alias.scope !81
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 1152 ; 3 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 1152 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 8, !noundef !4 ; 4 uses
   %i.ad = icmp ugt i64 %i.ac, %i.aa
   br i1 %i.ad, label %bb.m, label %bb.l, !prof !7
@@ -424,27 +424,17 @@ bb.w:                                             ; preds = %bb.ab, %_RNvMNtCsf3
 
 .thread119:                                       ; preds = %bb.r, %bb.v
   %i.bu = icmp eq i64 %.sroa.12.0, 0
-  br i1 %i.bu, label %.thread, label %bb.x
-
-.thread:                                          ; preds = %.thread119
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1160 ; 2 uses
-  %4 = load i64, ptr %3, align 8, !noundef !4
-  store i64 %4, ptr %i.ab, align 8
-  %5 = load i64, ptr %i.d, align 8, !noundef !4   ; 2 uses
-  %6 = icmp ult i64 %5, 2305843009213693952
-  tail call void @llvm.assume(i1 %6)
-  store i64 %5, ptr %3, align 8
-  br label %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator8allocate.exit.i
+  br i1 %i.bu, label %bb.aa, label %bb.x
 
 bb.x:                                             ; preds = %.thread119
   %i.bv = getelementptr inbounds nuw i8, ptr %.sroa.4106.0.copyload, i64 %.sroa.12.0 ; 2 uses
   %i.bw = load i8, ptr %i.bv, align 1, !alias.scope !83, !noundef !4
   %i.bx = icmp sgt i8 %i.bw, -65
-  br i1 %i.bx, label %bb.aa, label %_RNvMNtCsf3Ta7LF998c_4core3stre16split_at_checked.exit
+  br i1 %i.bx, label %3, label %_RNvMNtCsf3Ta7LF998c_4core3stre16split_at_checked.exit
 
 bb.y:                                             ; preds = %bb.q, %bb.v, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132
   %.sink = phi i64 [ 24, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132 ], [ 8, %bb.v ], [ 8, %bb.q ]
-  %.sroa.8111.0.ph154.sink = phi i64 [ %.sroa.8111.0.ph154, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132 ], [ -1, %bb.v ], [ -1, %bb.q ]
+  %.sroa.8111.0.ph154.sink = phi i64 [ %.sroa.8111.0.ph133138, %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132 ], [ -1, %bb.v ], [ -1, %bb.q ]
   %.sroa.549.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 %.sink
   store i64 %.sroa.8111.0.ph154.sink, ptr %.sroa.549.0..sroa_idx, align 8
   store i64 -1, ptr %0, align 8
@@ -456,8 +446,13 @@ bb.z:                                             ; preds = %bb.y
   tail call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.4106.0.copyload, i64 noundef %.sroa.0105.0.copyload, i64 noundef range(i64 1, -9223372036854775807) 1) #22
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECscBi3Ha9Xa4n_24candle_wasm_example_blip.exit74
 
-bb.aa:                                            ; preds = %bb.x
-  %7 = sub nuw nsw i64 %.sroa.5107.0.copyload, %.sroa.12.0 ; 2 uses
+3:                                                ; preds = %bb.x
+  %4 = sub nuw nsw i64 %.sroa.5107.0.copyload, %.sroa.12.0
+  br label %bb.aa
+
+bb.aa:                                            ; preds = %.thread119, %3
+  %.sroa.6110.0.ph132139 = phi ptr [ %i.bv, %3 ], [ %.sroa.4106.0.copyload, %.thread119 ]
+  %.sroa.8111.0.ph133138 = phi i64 [ %4, %3 ], [ %.sroa.5107.0.copyload, %.thread119 ] ; 5 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %1, i64 1160 ; 2 uses
   %i.ca = load i64, ptr %i.bz, align 8, !noundef !4
   store i64 %i.ca, ptr %i.ab, align 8
@@ -465,37 +460,26 @@ bb.aa:                                            ; preds = %bb.x
   %i.cc = icmp ult i64 %i.cb, 2305843009213693952
   tail call void @llvm.assume(i1 %i.cc)
   store i64 %i.cb, ptr %i.bz, align 8
-  %i.cd = icmp eq i64 %7, 0
-  br i1 %i.cd, label %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132, label %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator8allocate.exit.i
-
-_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator8allocate.exit.i: ; preds = %.thread, %bb.aa
-  %.sroa.8111.0.ph153 = phi i64 [ %.sroa.5107.0.copyload, %.thread ], [ %7, %bb.aa ] ; 4 uses
-  %.sroa.6110.0.ph152 = phi ptr [ %.sroa.4106.0.copyload, %.thread ], [ %i.bv, %bb.aa ]
   tail call void @_RNvCsh0WfaQiVYm0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !noalias !84
-  %8 = tail call noundef ptr @_RNvCsh0WfaQiVYm0_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %.sroa.8111.0.ph153, i64 noundef range(i64 1, 9) 1) #22, !noalias !84 ; 3 uses
-  %9 = icmp eq ptr %8, null
-  br i1 %9, label %bb.ab, label %11
+  %5 = tail call noundef ptr @_RNvCsh0WfaQiVYm0_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %.sroa.8111.0.ph133138, i64 noundef range(i64 1, 9) 1) #22, !noalias !84 ; 3 uses
+  %i.cd = icmp eq ptr %5, null
+  br i1 %i.cd, label %bb.ab, label %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132
 
 _RNvMNtCsf3Ta7LF998c_4core3stre16split_at_checked.exit: ; preds = %bb.x
   invoke void @_RNvNtCsf3Ta7LF998c_4core3str16slice_error_fail(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.4106.0.copyload, i64 noundef %.sroa.5107.0.copyload, i64 noundef 0, i64 noundef %.sroa.12.0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #23
           to label %bb.w unwind label %bb.t
 
-bb.ab:                                            ; preds = %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator8allocate.exit.i
-  invoke void @_RNvNtCsgCecv3eZDcN_5alloc7raw_vec12handle_error(i64 noundef 1, i64 %.sroa.8111.0.ph153) #23
+bb.ab:                                            ; preds = %bb.aa
+  invoke void @_RNvNtCsgCecv3eZDcN_5alloc7raw_vec12handle_error(i64 noundef 1, i64 %.sroa.8111.0.ph133138) #23
           to label %bb.w unwind label %bb.t
 
-_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132: ; preds = %bb.aa, %11
-  %.sroa.8111.0.ph154 = phi i64 [ %.sroa.8111.0.ph153, %11 ], [ 0, %bb.aa ] ; 2 uses
-  %10 = phi ptr [ %8, %11 ], [ inttoptr (i64 1 to ptr), %bb.aa ]
+_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132: ; preds = %bb.aa
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %5, ptr nonnull align 1 %.sroa.6110.0.ph132139, i64 %.sroa.8111.0.ph133138, i1 false)
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.8111.0.ph154, ptr %i.ce, align 8
+  store i64 %.sroa.8111.0.ph133138, ptr %i.ce, align 8
   %.sroa.448.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %10, ptr %.sroa.448.0..sroa_idx, align 8
+  store ptr %5, ptr %.sroa.448.0..sroa_idx, align 8
   br label %bb.y
-
-11:                                               ; preds = %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator8allocate.exit.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %8, ptr nonnull align 1 %.sroa.6110.0.ph152, i64 %.sroa.8111.0.ph153, i1 false)
-  br label %_RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCscBi3Ha9Xa4n_24candle_wasm_example_blip.exit.thread132
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECscBi3Ha9Xa4n_24candle_wasm_example_blip.exit74: ; preds = %bb.z, %bb.y
   %i.cf = icmp eq i64 %.sroa.0.0, 0

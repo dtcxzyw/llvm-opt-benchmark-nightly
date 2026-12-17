@@ -205,9 +205,9 @@ bb.u:                                             ; preds = %bb.s
   call void @"_ZN74_$LT$flate2..bufreader..BufReader$LT$R$GT$$u20$as$u20$std..io..BufRead$GT$8fill_buf17hbe59c08cc3bdae91E"(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(64) %i.j)
   %i.ai = load ptr, ptr %i.a, align 8, !noalias !10286, !noundef !30
   %i.aj = icmp eq ptr %i.ai, null
-  %i.ak = load ptr, ptr %i.k, align 8, !noalias !10286 ; 3 uses
+  %i.ak = load ptr, ptr %i.k, align 8, !noalias !10286 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10286
-  br i1 %i.aj, label %3, label %bb.x
+  br i1 %i.aj, label %"_ZN73_$LT$flate2..gz..bufread..GzDecoder$LT$R$GT$$u20$as$u20$std..io..Read$GT$4read17he9f016cba0ea8cd2E.exit", label %bb.x
 
 bb.v:                                             ; preds = %bb.t
   %i.al = landingpad { ptr, i32 }
@@ -221,10 +221,6 @@ bb.w:                                             ; preds = %bb.t
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.i, ptr noundef nonnull align 8 dereferenceable(80) %.sroa.559.i, i64 80, i1 false), !noalias !10287
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.559.i)
   br label %.backedge.i.backedge
-
-3:                                                ; preds = %bb.u
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ak) ]
-  br label %"_ZN73_$LT$flate2..gz..bufread..GzDecoder$LT$R$GT$$u20$as$u20$std..io..Read$GT$4read17he9f016cba0ea8cd2E.exit"
 
 bb.x:                                             ; preds = %bb.u
   %i.am = icmp eq ptr %i.ak, null
@@ -345,9 +341,9 @@ bb.al:                                            ; preds = %bb.aj
   call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #28
   unreachable
 
-"_ZN73_$LT$flate2..gz..bufread..GzDecoder$LT$R$GT$$u20$as$u20$std..io..Read$GT$4read17he9f016cba0ea8cd2E.exit": ; preds = %.backedge.i, %bb.c, %bb.d, %bb.j, %bb.m, %bb.ah, %3, %bb.ag, %bb.ak
-  %.sroa.10.0.i = phi ptr [ %i.t, %bb.ak ], [ %i.aq, %bb.ag ], [ %i.ak, %3 ], [ null, %.backedge.i ], [ %i.q, %bb.c ], [ null, %bb.d ], [ %i.av, %bb.ah ], [ %i.x, %bb.m ], [ %i.x, %bb.j ]
-  %.sroa.0.0.i = phi i64 [ 1, %bb.ak ], [ 1, %bb.ag ], [ 1, %3 ], [ 0, %.backedge.i ], [ 1, %bb.c ], [ 0, %bb.d ], [ 1, %bb.ah ], [ 0, %bb.m ], [ 1, %bb.j ]
+"_ZN73_$LT$flate2..gz..bufread..GzDecoder$LT$R$GT$$u20$as$u20$std..io..Read$GT$4read17he9f016cba0ea8cd2E.exit": ; preds = %.backedge.i, %bb.c, %bb.d, %bb.j, %bb.m, %bb.u, %bb.ah, %bb.ag, %bb.ak
+  %.sroa.10.0.i = phi ptr [ %i.aq, %bb.ag ], [ %i.t, %bb.ak ], [ null, %.backedge.i ], [ %i.q, %bb.c ], [ null, %bb.d ], [ %i.ak, %bb.u ], [ %i.av, %bb.ah ], [ %i.x, %bb.m ], [ %i.x, %bb.j ]
+  %.sroa.0.0.i = phi i64 [ 1, %bb.ag ], [ 1, %bb.ak ], [ 0, %.backedge.i ], [ 1, %bb.c ], [ 0, %bb.d ], [ 1, %bb.u ], [ 1, %bb.ah ], [ 0, %bb.m ], [ 1, %bb.j ]
   %i.bc = insertvalue { i64, ptr } poison, i64 %.sroa.0.0.i, 0
   %i.bd = insertvalue { i64, ptr } %i.bc, ptr %.sroa.10.0.i, 1
   ret { i64, ptr } %i.bd
@@ -750,8 +746,7 @@ _ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.i: ; preds = %
   br i1 %i.bp, label %_ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.thread.i, label %bb.q
 
 _ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.thread.i: ; preds = %_ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.i, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17h84d7543656309573E.exit.thread.i.i.i", %bb.l, %bb.i
-  %.sroa.0.012.i = phi ptr [ %i.as, %bb.i ], [ %i.ay, %bb.l ], [ %i.bo, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17h84d7543656309573E.exit.thread.i.i.i" ], [ %i.aw, %_ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.012.i) ]
+  %.sroa.0.012.i = phi ptr [ %i.as, %bb.i ], [ %i.ay, %bb.l ], [ %i.bo, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17h84d7543656309573E.exit.thread.i.i.i" ], [ %i.aw, %_ZN10serde_core2de9MapAccess10next_entry17hfd62ba72c00c66fdE.exit.i ]
   call void @"_ZN79_$LT$hashbrown..raw..RawTable$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h63030ec60fea41cdE"(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.i), !noalias !13030
   br label %"_ZN219_$LT$serde_core..de..impls..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$std..collections..hash..map..HashMap$LT$K$C$V$C$S$GT$$GT$..deserialize..MapVisitor$LT$K$C$V$C$S$GT$$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h159fd027a5a3b893E.exit"
 
@@ -1154,8 +1149,7 @@ _ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.i: ; preds = %
   br i1 %i.bp, label %_ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.thread.i, label %bb.q
 
 _ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.thread.i: ; preds = %_ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.i, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17hfda19da7fbd387caE.exit.thread.i.i.i", %bb.l, %bb.i
-  %.sroa.0.012.i = phi ptr [ %i.as, %bb.i ], [ %i.ay, %bb.l ], [ %i.bo, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17hfda19da7fbd387caE.exit.thread.i.i.i" ], [ %i.aw, %_ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.012.i) ]
+  %.sroa.0.012.i = phi ptr [ %i.as, %bb.i ], [ %i.ay, %bb.l ], [ %i.bo, %"_ZN80_$LT$serde_json..de..MapAccess$LT$R$GT$$u20$as$u20$serde_core..de..MapAccess$GT$15next_value_seed17hfda19da7fbd387caE.exit.thread.i.i.i" ], [ %i.aw, %_ZN10serde_core2de9MapAccess10next_entry17hed3d8e4640a90d73E.exit.i ]
   call void @"_ZN79_$LT$hashbrown..raw..RawTable$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h1fa9bc73bb94acf0E"(ptr noalias noundef nonnull align 8 dereferenceable(48) %i.i), !noalias !13644
   br label %"_ZN219_$LT$serde_core..de..impls..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$std..collections..hash..map..HashMap$LT$K$C$V$C$S$GT$$GT$..deserialize..MapVisitor$LT$K$C$V$C$S$GT$$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17ha07e660ba1ec28c2E.exit"
 
@@ -1558,7 +1552,7 @@ bb.n:                                             ; preds = %bb.j
   br label %"_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17he5b01d43a22b2dc4E.exit"
 
 "_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17he5b01d43a22b2dc4E.exit": ; preds = %bb.i, %bb.l, %bb.m, %bb.n
-  %.sroa.7.0 = phi ptr [ %i.bb, %bb.n ], [ undef, %bb.m ], [ %i.ay, %bb.l ], [ %i.aq, %bb.i ] ; 4 uses
+  %.sroa.7.0 = phi ptr [ %i.bb, %bb.n ], [ undef, %bb.m ], [ %i.ay, %bb.l ], [ %i.aq, %bb.i ] ; 3 uses
   %.sroa.632.0 = phi i32 [ undef, %bb.n ], [ %i.ba, %bb.m ], [ undef, %bb.l ], [ undef, %bb.i ]
   %storemerge.i = phi i32 [ 1, %bb.n ], [ 0, %bb.m ], [ 1, %bb.l ], [ 1, %bb.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
@@ -1566,7 +1560,7 @@ bb.n:                                             ; preds = %bb.j
   %i.bd = add i8 %i.bc, 1
   store i8 %i.bd, ptr %i.ac, align 8
   %i.be = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.q unwind label %bb.p       ; 9 uses
+          to label %bb.q unwind label %bb.p       ; 8 uses
 
 bb.o:                                             ; preds = %bb.z, %bb.g
   %.sink = phi ptr [ %i.bp, %bb.z ], [ %i.ak, %bb.g ]
@@ -1582,15 +1576,13 @@ bb.p:                                             ; preds = %"_ZN200_$LT$anki..s
 
 bb.q:                                             ; preds = %"_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17he5b01d43a22b2dc4E.exit"
   %i.bh = trunc nuw i32 %storemerge.i to i1
+  %.not87 = icmp eq ptr %i.be, null               ; 2 uses
   br i1 %i.bh, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %.not17 = icmp eq ptr %i.be, null
-  br i1 %.not17, label %.split, label %.thread66, !prof !33
+  br i1 %.not87, label %.split, label %.thread66, !prof !33
 
 bb.s:                                             ; preds = %bb.q
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
-  %.not87 = icmp eq ptr %i.be, null
   br i1 %.not87, label %.thread66, label %bb.u
 
 bb.t:                                             ; preds = %bb.p, %bb.as
@@ -1881,7 +1873,7 @@ bb.ar:                                            ; preds = %_ZN10serde_core2de9
   br label %"_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h02f4b8b5fd19b251E.exit"
 
 "_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h02f4b8b5fd19b251E.exit": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i, %_ZN10serde_core2de9MapAccess8next_key17h13637950ab0dab38E.exit.thread32.i, %.loopexit.i.i.i.i, %bb.ai, %._crit_edge.i, %bb.ae, %bb.ak, %.loopexit.i25, %bb.ar
-  %.sroa.742.0 = phi ptr [ %i.dy, %bb.ar ], [ %i.du, %.loopexit.i25 ], [ %i.dh, %bb.ak ], [ %i.bz, %._crit_edge.i ], [ undef, %_ZN10serde_core2de9MapAccess8next_key17h13637950ab0dab38E.exit.thread32.i ], [ %i.ck, %bb.ae ], [ %i.dd, %.loopexit.i.i.i.i ], [ %i.de, %bb.ai ], [ %i.dg, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 4 uses
+  %.sroa.742.0 = phi ptr [ %i.dy, %bb.ar ], [ %i.du, %.loopexit.i25 ], [ %i.dh, %bb.ak ], [ %i.bz, %._crit_edge.i ], [ undef, %_ZN10serde_core2de9MapAccess8next_key17h13637950ab0dab38E.exit.thread32.i ], [ %i.ck, %bb.ae ], [ %i.dd, %.loopexit.i.i.i.i ], [ %i.de, %bb.ai ], [ %i.dg, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 3 uses
   %.sroa.641.0 = phi i32 [ undef, %bb.ar ], [ undef, %.loopexit.i25 ], [ undef, %bb.ak ], [ undef, %._crit_edge.i ], [ %.sroa.4.073.i, %_ZN10serde_core2de9MapAccess8next_key17h13637950ab0dab38E.exit.thread32.i ], [ undef, %bb.ae ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.ai ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sink.i = phi i32 [ 1, %bb.ar ], [ 1, %.loopexit.i25 ], [ 1, %bb.ak ], [ 1, %._crit_edge.i ], [ 0, %_ZN10serde_core2de9MapAccess8next_key17h13637950ab0dab38E.exit.thread32.i ], [ 1, %bb.ae ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.ai ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
@@ -1889,7 +1881,7 @@ bb.ar:                                            ; preds = %_ZN10serde_core2de9
   %i.ea = add i8 %i.dz, 1
   store i8 %i.ea, ptr %i.ag, align 8
   %i.eb = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.at unwind label %bb.as     ; 9 uses
+          to label %bb.at unwind label %bb.as     ; 8 uses
 
 bb.as:                                            ; preds = %"_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h02f4b8b5fd19b251E.exit"
   %i.ec = landingpad { ptr, i32 }
@@ -1899,15 +1891,13 @@ bb.as:                                            ; preds = %"_ZN200_$LT$anki..s
 
 bb.at:                                            ; preds = %"_ZN200_$LT$anki..sync..media..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h02f4b8b5fd19b251E.exit"
   %i.ed = trunc nuw i32 %.sink.i to i1
+  %.not86 = icmp eq ptr %i.eb, null               ; 2 uses
   br i1 %i.ed, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %.not = icmp eq ptr %i.eb, null
-  br i1 %.not, label %.split, label %.thread66, !prof !33
+  br i1 %.not86, label %.split, label %.thread66, !prof !33
 
 bb.av:                                            ; preds = %bb.at
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.742.0) ]
-  %.not86 = icmp eq ptr %i.eb, null
   br i1 %.not86, label %.thread66, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
@@ -2310,7 +2300,7 @@ bb.n:                                             ; preds = %bb.j
   br label %"_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hc94461410240626eE.exit"
 
 "_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hc94461410240626eE.exit": ; preds = %bb.i, %bb.l, %bb.m, %bb.n
-  %.sroa.7.0 = phi ptr [ %i.bb, %bb.n ], [ undef, %bb.m ], [ %i.ay, %bb.l ], [ %i.aq, %bb.i ] ; 4 uses
+  %.sroa.7.0 = phi ptr [ %i.bb, %bb.n ], [ undef, %bb.m ], [ %i.ay, %bb.l ], [ %i.aq, %bb.i ] ; 3 uses
   %.sroa.632.0 = phi i32 [ undef, %bb.n ], [ %i.ba, %bb.m ], [ undef, %bb.l ], [ undef, %bb.i ]
   %storemerge.i = phi i32 [ 1, %bb.n ], [ 0, %bb.m ], [ 1, %bb.l ], [ 1, %bb.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
@@ -2318,7 +2308,7 @@ bb.n:                                             ; preds = %bb.j
   %i.bd = add i8 %i.bc, 1
   store i8 %i.bd, ptr %i.ac, align 8
   %i.be = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.q unwind label %bb.p       ; 9 uses
+          to label %bb.q unwind label %bb.p       ; 8 uses
 
 bb.o:                                             ; preds = %bb.z, %bb.g
   %.sink = phi ptr [ %i.bp, %bb.z ], [ %i.ak, %bb.g ]
@@ -2334,15 +2324,13 @@ bb.p:                                             ; preds = %"_ZN203_$LT$anki..s
 
 bb.q:                                             ; preds = %"_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hc94461410240626eE.exit"
   %i.bh = trunc nuw i32 %storemerge.i to i1
+  %.not87 = icmp eq ptr %i.be, null               ; 2 uses
   br i1 %i.bh, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %.not17 = icmp eq ptr %i.be, null
-  br i1 %.not17, label %.split, label %.thread66, !prof !33
+  br i1 %.not87, label %.split, label %.thread66, !prof !33
 
 bb.s:                                             ; preds = %bb.q
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
-  %.not87 = icmp eq ptr %i.be, null
   br i1 %.not87, label %.thread66, label %bb.u
 
 bb.t:                                             ; preds = %bb.p, %bb.as
@@ -2637,7 +2625,7 @@ bb.ar:                                            ; preds = %_ZN10serde_core2de9
   br label %"_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h77de65a81d250179E.exit"
 
 "_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h77de65a81d250179E.exit": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i, %_ZN10serde_core2de9MapAccess8next_key17h61ddd983bbc59bb3E.exit.thread32.i, %.loopexit.i.i.i.i, %bb.ai, %._crit_edge.i, %bb.ae, %bb.ak, %.loopexit.i25, %bb.ar
-  %.sroa.742.0 = phi ptr [ %i.dx, %bb.ar ], [ %i.dt, %.loopexit.i25 ], [ %i.dg, %bb.ak ], [ %i.bz, %._crit_edge.i ], [ undef, %_ZN10serde_core2de9MapAccess8next_key17h61ddd983bbc59bb3E.exit.thread32.i ], [ %i.ck, %bb.ae ], [ %i.dc, %.loopexit.i.i.i.i ], [ %i.dd, %bb.ai ], [ %i.df, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 4 uses
+  %.sroa.742.0 = phi ptr [ %i.dx, %bb.ar ], [ %i.dt, %.loopexit.i25 ], [ %i.dg, %bb.ak ], [ %i.bz, %._crit_edge.i ], [ undef, %_ZN10serde_core2de9MapAccess8next_key17h61ddd983bbc59bb3E.exit.thread32.i ], [ %i.ck, %bb.ae ], [ %i.dc, %.loopexit.i.i.i.i ], [ %i.dd, %bb.ai ], [ %i.df, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 3 uses
   %.sroa.641.0 = phi i32 [ undef, %bb.ar ], [ undef, %.loopexit.i25 ], [ undef, %bb.ak ], [ undef, %._crit_edge.i ], [ %.sroa.4.073.i, %_ZN10serde_core2de9MapAccess8next_key17h61ddd983bbc59bb3E.exit.thread32.i ], [ undef, %bb.ae ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.ai ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sink.i = phi i32 [ 1, %bb.ar ], [ 1, %.loopexit.i25 ], [ 1, %bb.ak ], [ 1, %._crit_edge.i ], [ 0, %_ZN10serde_core2de9MapAccess8next_key17h61ddd983bbc59bb3E.exit.thread32.i ], [ 1, %bb.ae ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.ai ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
@@ -2645,7 +2633,7 @@ bb.ar:                                            ; preds = %_ZN10serde_core2de9
   %i.dz = add i8 %i.dy, 1
   store i8 %i.dz, ptr %i.ag, align 8
   %i.ea = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.at unwind label %bb.as     ; 9 uses
+          to label %bb.at unwind label %bb.as     ; 8 uses
 
 bb.as:                                            ; preds = %"_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h77de65a81d250179E.exit"
   %i.eb = landingpad { ptr, i32 }
@@ -2655,15 +2643,13 @@ bb.as:                                            ; preds = %"_ZN203_$LT$anki..s
 
 bb.at:                                            ; preds = %"_ZN203_$LT$anki..sync..media..changes.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..media..changes..MediaChangesRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h77de65a81d250179E.exit"
   %i.ec = trunc nuw i32 %.sink.i to i1
+  %.not86 = icmp eq ptr %i.ea, null               ; 2 uses
   br i1 %i.ec, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %.not = icmp eq ptr %i.ea, null
-  br i1 %.not, label %.split, label %.thread66, !prof !33
+  br i1 %.not86, label %.split, label %.thread66, !prof !33
 
 bb.av:                                            ; preds = %bb.at
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.742.0) ]
-  %.not86 = icmp eq ptr %i.ea, null
   br i1 %.not86, label %.thread66, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
@@ -3066,7 +3052,7 @@ bb.av:                                            ; preds = %_ZN10serde_core2de9
   br label %"_ZN210_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h80bc0018a01de132E.exit"
 
 "_ZN210_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h80bc0018a01de132E.exit": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i, %.loopexit.i.i.i.i, %bb.al, %._crit_edge.i, %bb.ah, %bb.an, %.loopexit.i42, %bb.au, %bb.av
-  %.sroa.1262.0 = phi ptr [ %i.dy, %bb.au ], [ %i.dv, %.loopexit.i42 ], [ %i.di, %bb.an ], [ %i.ca, %._crit_edge.i ], [ %.sroa.4.sroa.2.0100.i, %bb.av ], [ %i.cl, %bb.ah ], [ %i.de, %.loopexit.i.i.i.i ], [ %i.df, %bb.al ], [ %i.dh, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 5 uses
+  %.sroa.1262.0 = phi ptr [ %i.dy, %bb.au ], [ %i.dv, %.loopexit.i42 ], [ %i.di, %bb.an ], [ %i.ca, %._crit_edge.i ], [ %.sroa.4.sroa.2.0100.i, %bb.av ], [ %i.cl, %bb.ah ], [ %i.de, %.loopexit.i.i.i.i ], [ %i.df, %bb.al ], [ %i.dh, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 4 uses
   %.sroa.1161.0 = phi i32 [ undef, %bb.au ], [ undef, %.loopexit.i42 ], [ undef, %bb.an ], [ undef, %._crit_edge.i ], [ %.sroa.4.sroa.0.0101.i, %bb.av ], [ undef, %bb.ah ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.al ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sroa.060.0 = phi i32 [ 1, %bb.au ], [ 1, %.loopexit.i42 ], [ 1, %bb.an ], [ 1, %._crit_edge.i ], [ 0, %bb.av ], [ 1, %bb.ah ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.al ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i40)
@@ -3075,7 +3061,7 @@ bb.av:                                            ; preds = %_ZN10serde_core2de9
   %i.ea = add i8 %i.dz, 1
   store i8 %i.ea, ptr %i.ag, align 8
   %i.eb = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.ax unwind label %bb.aw     ; 9 uses
+          to label %bb.ax unwind label %bb.aw     ; 8 uses
 
 bb.aw:                                            ; preds = %"_ZN210_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h80bc0018a01de132E.exit"
   %i.ec = landingpad { ptr, i32 }
@@ -3085,15 +3071,13 @@ bb.aw:                                            ; preds = %"_ZN210_$LT$anki..s
 
 bb.ax:                                            ; preds = %"_ZN210_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckRequest$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h80bc0018a01de132E.exit"
   %i.ed = trunc nuw i32 %.sroa.060.0 to i1
+  %.not109 = icmp eq ptr %i.eb, null              ; 2 uses
   br i1 %i.ed, label %bb.az, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax
-  %.not = icmp eq ptr %i.eb, null
-  br i1 %.not, label %bb.ab, label %.split.thread, !prof !33
+  br i1 %.not109, label %bb.ab, label %.split.thread, !prof !33
 
 bb.az:                                            ; preds = %bb.ax
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1262.0) ]
-  %.not109 = icmp eq ptr %i.eb, null
   br i1 %.not109, label %.split.thread, label %bb.ba, !prof !82
 
 bb.ba:                                            ; preds = %bb.az
@@ -3496,7 +3480,7 @@ bb.af:                                            ; preds = %bb.aa
   br label %"_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hd0f190b6feeaf2c2E.exit"
 
 "_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hd0f190b6feeaf2c2E.exit": ; preds = %bb.z, %bb.ac, %bb.af, %bb.t, %bb.w, %bb.ad, %bb.n, %bb.q, %bb.x, %bb.i, %bb.l, %bb.r, %bb.ae
-  %.sroa.7.0 = phi ptr [ %i.dj, %bb.ae ], [ %i.bf, %bb.i ], [ %i.bt, %bb.n ], [ %i.ci, %bb.t ], [ %i.cc, %bb.r ], [ %i.bn, %bb.l ], [ %i.cr, %bb.x ], [ %i.cb, %bb.q ], [ %i.dg, %bb.ad ], [ %i.cq, %bb.w ], [ %i.dk, %bb.af ], [ %i.df, %bb.ac ], [ %i.cx, %bb.z ] ; 5 uses
+  %.sroa.7.0 = phi ptr [ %i.dj, %bb.ae ], [ %i.bf, %bb.i ], [ %i.bt, %bb.n ], [ %i.ci, %bb.t ], [ %i.cc, %bb.r ], [ %i.bn, %bb.l ], [ %i.cr, %bb.x ], [ %i.cb, %bb.q ], [ %i.dg, %bb.ad ], [ %i.cq, %bb.w ], [ %i.dk, %bb.af ], [ %i.df, %bb.ac ], [ %i.cx, %bb.z ] ; 4 uses
   %.sroa.13.0 = phi i32 [ %i.di, %bb.ae ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.t ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.x ], [ undef, %bb.q ], [ undef, %bb.ad ], [ undef, %bb.w ], [ undef, %bb.af ], [ undef, %bb.ac ], [ undef, %bb.z ]
   %.sroa.654.0 = phi i32 [ %i.bp, %bb.ae ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.t ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.x ], [ undef, %bb.q ], [ undef, %bb.ad ], [ undef, %bb.w ], [ undef, %bb.af ], [ undef, %bb.ac ], [ undef, %bb.z ]
   %.sink84.i = phi i32 [ 0, %bb.ae ], [ 1, %bb.i ], [ 1, %bb.n ], [ 1, %bb.t ], [ 1, %bb.r ], [ 1, %bb.l ], [ 1, %bb.x ], [ 1, %bb.q ], [ 1, %bb.ad ], [ 1, %bb.w ], [ 1, %bb.af ], [ 1, %bb.ac ], [ 1, %bb.z ] ; 2 uses
@@ -3505,7 +3489,7 @@ bb.af:                                            ; preds = %bb.aa
   %i.dm = add i8 %i.dl, 1
   store i8 %i.dm, ptr %i.ar, align 8
   %i.dn = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.ai unwind label %bb.ah     ; 9 uses
+          to label %bb.ai unwind label %bb.ah     ; 8 uses
 
 bb.ag:                                            ; preds = %bb.ar, %bb.g
   %.sink = phi ptr [ %i.dy, %bb.ar ], [ %i.az, %bb.g ]
@@ -3521,15 +3505,13 @@ bb.ah:                                            ; preds = %"_ZN206_$LT$anki_pr
 
 bb.ai:                                            ; preds = %"_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hd0f190b6feeaf2c2E.exit"
   %i.dq = trunc nuw i32 %.sink84.i to i1
+  %.not122 = icmp eq ptr %i.dn, null              ; 2 uses
   br i1 %i.dq, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %.not38 = icmp eq ptr %i.dn, null
-  br i1 %.not38, label %.split, label %.thread97, !prof !33
+  br i1 %.not122, label %.split, label %.thread97, !prof !33
 
 bb.ak:                                            ; preds = %bb.ai
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
-  %.not122 = icmp eq ptr %i.dn, null
   br i1 %.not122, label %.thread97, label %bb.am
 
 bb.al:                                            ; preds = %bb.ah, %bb.co
@@ -3932,7 +3914,7 @@ bb.cn:                                            ; preds = %bb.cl
   br label %"_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h5d96ebf674eddf2bE.exit"
 
 "_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h5d96ebf674eddf2bE.exit": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i, %.loopexit.i.i.i.i, %bb.bj, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i, %._crit_edge.i, %bb.ba, %bb.bk, %.loopexit438.i, %bb.br, %bb.bw, %bb.cb, %bb.cg, %bb.ci, %bb.ck, %bb.cm, %bb.cn
-  %.sroa.766.0 = phi ptr [ %i.jh, %bb.cg ], [ %.sroa.0.0.i.ph.i.i84.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i ], [ %i.hd, %bb.bk ], [ %i.hq, %.loopexit438.i ], [ %i.hu, %bb.br ], [ %i.eo, %._crit_edge.i ], [ %i.ih, %bb.bw ], [ %i.gz, %.loopexit.i.i.i.i ], [ %i.iu, %bb.cb ], [ %i.ha, %bb.bj ], [ %i.jo, %bb.cn ], [ %i.jn, %bb.cm ], [ %i.jl, %bb.ck ], [ %i.jj, %bb.ci ], [ %i.ez, %bb.ba ], [ %.sroa.0.0.i.ph.i.i72.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i ], [ %.sroa.0.0.i.ph.i.i78.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i ], [ %i.hc, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ], [ %.pre416.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i ], [ %.pre419.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i ], [ %.pre413.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i ] ; 5 uses
+  %.sroa.766.0 = phi ptr [ %i.jh, %bb.cg ], [ %.sroa.0.0.i.ph.i.i84.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i ], [ %i.hd, %bb.bk ], [ %i.hq, %.loopexit438.i ], [ %i.hu, %bb.br ], [ %i.eo, %._crit_edge.i ], [ %i.ih, %bb.bw ], [ %i.gz, %.loopexit.i.i.i.i ], [ %i.iu, %bb.cb ], [ %i.ha, %bb.bj ], [ %i.jo, %bb.cn ], [ %i.jn, %bb.cm ], [ %i.jl, %bb.ck ], [ %i.jj, %bb.ci ], [ %i.ez, %bb.ba ], [ %.sroa.0.0.i.ph.i.i72.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i ], [ %.sroa.0.0.i.ph.i.i78.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i ], [ %i.hc, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ], [ %.pre416.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i ], [ %.pre419.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i ], [ %.pre413.i, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i ] ; 4 uses
   %.sroa.23.0 = phi i32 [ undef, %bb.cg ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i ], [ undef, %bb.bk ], [ undef, %.loopexit438.i ], [ undef, %bb.br ], [ undef, %._crit_edge.i ], [ undef, %bb.bw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.cb ], [ undef, %bb.bj ], [ %.sroa.427.0261.i, %bb.cn ], [ undef, %bb.cm ], [ undef, %bb.ck ], [ undef, %bb.ci ], [ undef, %bb.ba ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sroa.665.0 = phi i32 [ undef, %bb.cg ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i ], [ undef, %bb.bk ], [ undef, %.loopexit438.i ], [ undef, %bb.br ], [ undef, %._crit_edge.i ], [ undef, %bb.bw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.cb ], [ undef, %bb.bj ], [ %.sroa.4.0267.i, %bb.cn ], [ undef, %bb.cm ], [ undef, %bb.ck ], [ undef, %bb.ci ], [ undef, %bb.ba ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sink.i46 = phi i32 [ 1, %bb.cg ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.thread.i ], [ 1, %bb.bk ], [ 1, %.loopexit438.i ], [ 1, %bb.br ], [ 1, %._crit_edge.i ], [ 1, %bb.bw ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.cb ], [ 1, %bb.bj ], [ 0, %bb.cn ], [ 1, %bb.cm ], [ 1, %bb.ck ], [ 1, %bb.ci ], [ 1, %bb.ba ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.thread.i ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.thread.i ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit75.i ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit81.i ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17he091dee65b84b6bcE.exit87.i ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
@@ -3941,7 +3923,7 @@ bb.cn:                                            ; preds = %bb.cl
   %i.jq = add i8 %i.jp, 1
   store i8 %i.jq, ptr %i.av, align 8
   %i.jr = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.cp unwind label %bb.co     ; 9 uses
+          to label %bb.cp unwind label %bb.co     ; 8 uses
 
 bb.co:                                            ; preds = %"_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h5d96ebf674eddf2bE.exit"
   %i.js = landingpad { ptr, i32 }
@@ -3951,15 +3933,13 @@ bb.co:                                            ; preds = %"_ZN206_$LT$anki_pr
 
 bb.cp:                                            ; preds = %"_ZN206_$LT$anki_proto..config..preferences.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki_proto..config..preferences..BackupLimits$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h5d96ebf674eddf2bE.exit"
   %i.jt = trunc nuw i32 %.sink.i46 to i1
+  %.not121 = icmp eq ptr %i.jr, null              ; 2 uses
   br i1 %i.jt, label %bb.cr, label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp
-  %.not = icmp eq ptr %i.jr, null
-  br i1 %.not, label %.split, label %.thread97, !prof !33
+  br i1 %.not121, label %.split, label %.thread97, !prof !33
 
 bb.cr:                                            ; preds = %bb.cp
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.766.0) ]
-  %.not121 = icmp eq ptr %i.jr, null
   br i1 %.not121, label %.thread97, label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr
@@ -4362,7 +4342,7 @@ bb.z:                                             ; preds = %bb.u
   br label %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hf842bd2fc0fe1bf1E.exit"
 
 "_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hf842bd2fc0fe1bf1E.exit": ; preds = %bb.t, %bb.w, %bb.z, %bb.n, %bb.q, %bb.x, %bb.i, %bb.l, %bb.r, %bb.y
-  %.sroa.7.0 = phi ptr [ %i.co, %bb.y ], [ %i.az, %bb.i ], [ %i.bn, %bb.n ], [ %i.bw, %bb.r ], [ %i.bh, %bb.l ], [ %i.cl, %bb.x ], [ %i.bv, %bb.q ], [ %i.cp, %bb.z ], [ %i.ck, %bb.w ], [ %i.cc, %bb.t ] ; 5 uses
+  %.sroa.7.0 = phi ptr [ %i.co, %bb.y ], [ %i.az, %bb.i ], [ %i.bn, %bb.n ], [ %i.bw, %bb.r ], [ %i.bh, %bb.l ], [ %i.cl, %bb.x ], [ %i.bv, %bb.q ], [ %i.cp, %bb.z ], [ %i.ck, %bb.w ], [ %i.cc, %bb.t ] ; 4 uses
   %.sroa.645.0 = phi i32 [ %i.bj, %bb.y ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.x ], [ undef, %bb.q ], [ undef, %bb.z ], [ undef, %bb.w ], [ undef, %bb.t ]
   %.sink61.i = phi i32 [ 0, %bb.y ], [ 1, %bb.i ], [ 1, %bb.n ], [ 1, %bb.r ], [ 1, %bb.l ], [ 1, %bb.x ], [ 1, %bb.q ], [ 1, %bb.z ], [ 1, %bb.w ], [ 1, %bb.t ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
@@ -4370,7 +4350,7 @@ bb.z:                                             ; preds = %bb.u
   %i.cr = add i8 %i.cq, 1
   store i8 %i.cr, ptr %i.al, align 8
   %i.cs = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.ab unwind label %bb.aa     ; 9 uses
+          to label %bb.ab unwind label %bb.aa     ; 8 uses
 
 bb.aa:                                            ; preds = %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hf842bd2fc0fe1bf1E.exit"
   %i.ct = landingpad { ptr, i32 }
@@ -4380,15 +4360,13 @@ bb.aa:                                            ; preds = %"_ZN212_$LT$anki..s
 
 bb.ab:                                            ; preds = %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17hf842bd2fc0fe1bf1E.exit"
   %i.cu = trunc nuw i32 %.sink61.i to i1
+  %.not101 = icmp eq ptr %i.cs, null              ; 2 uses
   br i1 %i.cu, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %.not29 = icmp eq ptr %i.cs, null
-  br i1 %.not29, label %.split, label %.thread80, !prof !33
+  br i1 %.not101, label %.split, label %.thread80, !prof !33
 
 bb.ad:                                            ; preds = %bb.ab
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
-  %.not101 = icmp eq ptr %i.cs, null
   br i1 %.not101, label %.thread80, label %bb.af
 
 bb.ae:                                            ; preds = %bb.aa, %bb.cf
@@ -4791,7 +4769,7 @@ bb.ce:                                            ; preds = %bb.cc
   br label %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17ha042ee9708cf09efE.exit"
 
 "_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17ha042ee9708cf09efE.exit": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i, %.loopexit.i.i.i.i, %bb.bf, %._crit_edge.i, %bb.ax, %bb.bg, %.loopexit310.i, %bb.bn, %.loopexit308.i, %bb.bt, %.loopexit.i38, %bb.bz, %bb.cb, %bb.cd, %bb.ce
-  %.sroa.755.0 = phi ptr [ %i.iw, %bb.bz ], [ %i.dq, %._crit_edge.i ], [ %i.hb, %bb.bg ], [ %i.ho, %.loopexit310.i ], [ %i.hs, %bb.bn ], [ %i.if, %.loopexit308.i ], [ %i.ih, %bb.bt ], [ %i.iu, %.loopexit.i38 ], [ %i.jb, %bb.ce ], [ %i.ja, %bb.cd ], [ %i.iy, %bb.cb ], [ %i.eb, %bb.ax ], [ %i.gx, %.loopexit.i.i.i.i ], [ %i.gy, %bb.bf ], [ %i.ha, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 5 uses
+  %.sroa.755.0 = phi ptr [ %i.iw, %bb.bz ], [ %i.dq, %._crit_edge.i ], [ %i.hb, %bb.bg ], [ %i.ho, %.loopexit310.i ], [ %i.hs, %bb.bn ], [ %i.if, %.loopexit308.i ], [ %i.ih, %bb.bt ], [ %i.iu, %.loopexit.i38 ], [ %i.jb, %bb.ce ], [ %i.ja, %bb.cd ], [ %i.iy, %bb.cb ], [ %i.eb, %bb.ax ], [ %i.gx, %.loopexit.i.i.i.i ], [ %i.gy, %bb.bf ], [ %i.ha, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 4 uses
   %.sroa.654.0 = phi i32 [ undef, %bb.bz ], [ undef, %._crit_edge.i ], [ undef, %bb.bg ], [ undef, %.loopexit310.i ], [ undef, %bb.bn ], [ undef, %.loopexit308.i ], [ undef, %bb.bt ], [ undef, %.loopexit.i38 ], [ %.sroa.4.0196.i, %bb.ce ], [ undef, %bb.cd ], [ undef, %bb.cb ], [ undef, %bb.ax ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.bf ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sink.i37 = phi i32 [ 1, %bb.bz ], [ 1, %._crit_edge.i ], [ 1, %bb.bg ], [ 1, %.loopexit310.i ], [ 1, %bb.bn ], [ 1, %.loopexit308.i ], [ 1, %bb.bt ], [ 1, %.loopexit.i38 ], [ 0, %bb.ce ], [ 1, %bb.cd ], [ 1, %bb.cb ], [ 1, %bb.ax ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.bf ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
@@ -4799,7 +4777,7 @@ bb.ce:                                            ; preds = %bb.cc
   %i.jd = add i8 %i.jc, 1
   store i8 %i.jd, ptr %i.ap, align 8
   %i.je = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.cg unwind label %bb.cf     ; 9 uses
+          to label %bb.cg unwind label %bb.cf     ; 8 uses
 
 bb.cf:                                            ; preds = %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17ha042ee9708cf09efE.exit"
   %i.jf = landingpad { ptr, i32 }
@@ -4809,15 +4787,13 @@ bb.cf:                                            ; preds = %"_ZN212_$LT$anki..s
 
 bb.cg:                                            ; preds = %"_ZN212_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckDueCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17ha042ee9708cf09efE.exit"
   %i.jg = trunc nuw i32 %.sink.i37 to i1
+  %.not100 = icmp eq ptr %i.je, null              ; 2 uses
   br i1 %i.jg, label %bb.ci, label %bb.ch
 
 bb.ch:                                            ; preds = %bb.cg
-  %.not = icmp eq ptr %i.je, null
-  br i1 %.not, label %.split, label %.thread80, !prof !33
+  br i1 %.not100, label %.split, label %.thread80, !prof !33
 
 bb.ci:                                            ; preds = %bb.cg
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.755.0) ]
-  %.not100 = icmp eq ptr %i.je, null
   br i1 %.not100, label %.thread80, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
@@ -5152,7 +5128,7 @@ bb.z:                                             ; preds = %bb.y
   %.sroa.18.0 = phi i8 [ %i.bk, %.thread91 ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.x ], [ undef, %bb.u ]
   %.sroa.16.0 = phi ptr [ %.sroa.331.sroa.0.0.i, %.thread91 ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.x ], [ undef, %bb.u ]
   %.sroa.15.0 = phi i32 [ %.sroa.029.0.i, %.thread91 ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.x ], [ undef, %bb.u ]
-  %.sroa.10.0 = phi ptr [ %.sroa.314.sroa.0.0.i, %.thread91 ], [ %i.ba, %bb.i ], [ %i.bo, %bb.n ], [ %i.bx, %bb.r ], [ %i.bi, %bb.l ], [ %i.bw, %bb.q ], [ %i.ck, %bb.x ], [ %i.cc, %bb.u ] ; 5 uses
+  %.sroa.10.0 = phi ptr [ %.sroa.314.sroa.0.0.i, %.thread91 ], [ %i.ba, %bb.i ], [ %i.bo, %bb.n ], [ %i.bx, %bb.r ], [ %i.bi, %bb.l ], [ %i.bw, %bb.q ], [ %i.ck, %bb.x ], [ %i.cc, %bb.u ] ; 4 uses
   %.sroa.948.0 = phi i32 [ %.sroa.012.0.i, %.thread91 ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.x ], [ undef, %bb.u ]
   %.sroa.047.0 = phi i32 [ 0, %.thread91 ], [ 1, %bb.i ], [ 1, %bb.n ], [ 1, %bb.r ], [ 1, %bb.l ], [ 1, %bb.q ], [ 1, %bb.x ], [ 1, %bb.u ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.1561.i)
@@ -5163,7 +5139,7 @@ bb.z:                                             ; preds = %bb.y
   %i.cn = add i8 %i.cm, 1
   store i8 %i.cn, ptr %i.am, align 8
   %i.co = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.ac unwind label %bb.ab     ; 9 uses
+          to label %bb.ac unwind label %bb.ab     ; 8 uses
 
 bb.aa:                                            ; preds = %bb.al, %bb.g
   %.sink = phi ptr [ %i.cz, %bb.al ], [ %i.au, %bb.g ]
@@ -5179,15 +5155,13 @@ bb.ab:                                            ; preds = %"_ZN211_$LT$anki..s
 
 bb.ac:                                            ; preds = %"_ZN211_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckResponse$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17h9542ce818c718865E.exit"
   %i.cr = trunc nuw i32 %.sroa.047.0 to i1
+  %.not132 = icmp eq ptr %i.co, null              ; 2 uses
   br i1 %i.cr, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %.not33 = icmp eq ptr %i.co, null
-  br i1 %.not33, label %.split, label %.split.thread
+  br i1 %.not132, label %.split, label %.split.thread
 
 bb.ae:                                            ; preds = %bb.ac
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.0) ]
-  %.not132 = icmp eq ptr %i.co, null
   br i1 %.not132, label %.split.thread, label %bb.ag, !prof !82
 
 bb.af:                                            ; preds = %bb.ab, %bb.cb
@@ -5590,7 +5564,7 @@ bb.ca:                                            ; preds = %bb.bz
   %.sroa.27.sroa.0.0 = phi ptr [ %.sroa.517.i.sroa.0.0, %bb.ca ], [ undef, %._crit_edge.i ], [ undef, %.loopexit230.i ], [ undef, %bb.bd ], [ undef, %.loopexit228.i ], [ undef, %bb.bk ], [ undef, %.loopexit.i41 ], [ undef, %bb.bq ], [ undef, %bb.bw ], [ undef, %bb.aw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.bc ], [ undef, %bb.bz ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sroa.28.0 = phi i8 [ %.sroa.04.0153.i, %bb.ca ], [ undef, %._crit_edge.i ], [ undef, %.loopexit230.i ], [ undef, %bb.bd ], [ undef, %.loopexit228.i ], [ undef, %bb.bk ], [ undef, %.loopexit.i41 ], [ undef, %bb.bq ], [ undef, %bb.bw ], [ undef, %bb.aw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.bc ], [ %.sroa.04.0153.i, %bb.bz ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sroa.2666.0 = phi i32 [ %.sroa.014.0151.i, %bb.ca ], [ undef, %._crit_edge.i ], [ undef, %.loopexit230.i ], [ undef, %bb.bd ], [ undef, %.loopexit228.i ], [ undef, %bb.bk ], [ undef, %.loopexit.i41 ], [ undef, %bb.bq ], [ undef, %bb.bw ], [ undef, %bb.aw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.bc ], [ 0, %bb.bz ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
-  %.sroa.1665.0 = phi ptr [ %.sroa.3.i.sroa.0.0, %bb.ca ], [ %i.dn, %._crit_edge.i ], [ %i.ft, %.loopexit230.i ], [ %i.fg, %bb.bd ], [ %i.gk, %.loopexit228.i ], [ %i.fx, %bb.bk ], [ %i.gy, %.loopexit.i41 ], [ %i.gl, %bb.bq ], [ %i.gz, %bb.bw ], [ %i.dy, %bb.aw ], [ %i.fc, %.loopexit.i.i.i.i ], [ %i.fd, %bb.bc ], [ %.sroa.3.i.sroa.0.0, %bb.bz ], [ %i.ff, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 5 uses
+  %.sroa.1665.0 = phi ptr [ %.sroa.3.i.sroa.0.0, %bb.ca ], [ %i.dn, %._crit_edge.i ], [ %i.ft, %.loopexit230.i ], [ %i.fg, %bb.bd ], [ %i.gk, %.loopexit228.i ], [ %i.fx, %bb.bk ], [ %i.gy, %.loopexit.i41 ], [ %i.gl, %bb.bq ], [ %i.gz, %bb.bw ], [ %i.dy, %bb.aw ], [ %i.fc, %.loopexit.i.i.i.i ], [ %i.fd, %bb.bc ], [ %.sroa.3.i.sroa.0.0, %bb.bz ], [ %i.ff, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 4 uses
   %.sroa.1564.0 = phi i32 [ %.sroa.027.0.i, %bb.ca ], [ undef, %._crit_edge.i ], [ undef, %.loopexit230.i ], [ undef, %bb.bd ], [ undef, %.loopexit228.i ], [ undef, %bb.bk ], [ undef, %.loopexit.i41 ], [ undef, %bb.bq ], [ undef, %bb.bw ], [ undef, %bb.aw ], [ undef, %.loopexit.i.i.i.i ], [ undef, %bb.bc ], [ %.sroa.027.0.i, %bb.bz ], [ undef, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ]
   %.sroa.063.0 = phi i32 [ 0, %bb.ca ], [ 1, %._crit_edge.i ], [ 1, %.loopexit230.i ], [ 1, %bb.bd ], [ 1, %.loopexit228.i ], [ 1, %bb.bk ], [ 1, %.loopexit.i41 ], [ 1, %bb.bq ], [ 1, %bb.bw ], [ 1, %bb.aw ], [ 1, %.loopexit.i.i.i.i ], [ 1, %bb.bc ], [ 0, %bb.bz ], [ 1, %_ZN10serde_core2de9MapAccess10next_value17h5deeaee55c32af16E.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.517.i.sroa.4)
@@ -5600,7 +5574,7 @@ bb.ca:                                            ; preds = %bb.bz
   %i.hb = add i8 %i.ha, 1
   store i8 %i.hb, ptr %i.aq, align 8
   %i.hc = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_map17hd5d6f5827429f5a6E"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.cc unwind label %bb.cb     ; 9 uses
+          to label %bb.cc unwind label %bb.cb     ; 8 uses
 
 bb.cb:                                            ; preds = %"_ZN211_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckResponse$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17hef569b723c6ddd9aE.exit"
   %i.hd = landingpad { ptr, i32 }
@@ -5610,15 +5584,13 @@ bb.cb:                                            ; preds = %"_ZN211_$LT$anki..s
 
 bb.cc:                                            ; preds = %"_ZN211_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckResponse$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17hef569b723c6ddd9aE.exit"
   %i.he = trunc nuw i32 %.sroa.063.0 to i1
+  %.not131 = icmp eq ptr %i.hc, null              ; 2 uses
   br i1 %i.he, label %bb.ce, label %bb.cd
 
 bb.cd:                                            ; preds = %bb.cc
-  %.not = icmp eq ptr %i.hc, null
-  br i1 %.not, label %.split, label %.split.thread, !prof !33
+  br i1 %.not131, label %.split, label %.split.thread, !prof !33
 
 bb.ce:                                            ; preds = %bb.cc
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1665.0) ]
-  %.not131 = icmp eq ptr %i.hc, null
   br i1 %.not131, label %.split.thread, label %bb.cf, !prof !82
 
 bb.cf:                                            ; preds = %bb.ce
@@ -6021,7 +5993,7 @@ bb.at:                                            ; preds = %bb.as
   %.sroa.18.0 = phi i32 [ undef, %bb.ao ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.y ], [ undef, %bb.ae ], [ undef, %bb.ak ], [ %i.ea, %bb.as ], [ undef, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ undef, %bb.l ], [ undef, %bb.w ], [ undef, %bb.q ], [ undef, %bb.ac ], [ undef, %bb.v ], [ undef, %bb.aj ], [ undef, %bb.ab ], [ undef, %.critedge.i ], [ undef, %bb.ah ], [ undef, %.critedge135.i ], [ undef, %bb.an ], [ undef, %bb.ar ], [ undef, %bb.at ], [ undef, %bb.aq ]
   %.sroa.17.0 = phi i32 [ undef, %bb.ao ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.y ], [ undef, %bb.ae ], [ undef, %bb.ak ], [ %i.dl, %bb.as ], [ undef, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ undef, %bb.l ], [ undef, %bb.w ], [ undef, %bb.q ], [ undef, %bb.ac ], [ undef, %bb.v ], [ undef, %bb.aj ], [ undef, %bb.ab ], [ undef, %.critedge.i ], [ undef, %bb.ah ], [ undef, %.critedge135.i ], [ undef, %bb.an ], [ undef, %bb.ar ], [ undef, %bb.at ], [ undef, %bb.aq ]
   %.sroa.16.0 = phi i32 [ undef, %bb.ao ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.y ], [ undef, %bb.ae ], [ undef, %bb.ak ], [ %i.cw, %bb.as ], [ undef, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ undef, %bb.l ], [ undef, %bb.w ], [ undef, %bb.q ], [ undef, %bb.ac ], [ undef, %bb.v ], [ undef, %bb.aj ], [ undef, %bb.ab ], [ undef, %.critedge.i ], [ undef, %bb.ah ], [ undef, %.critedge135.i ], [ undef, %bb.an ], [ undef, %bb.ar ], [ undef, %bb.at ], [ undef, %bb.aq ]
-  %.sroa.7.0 = phi ptr [ %i.fh, %bb.ao ], [ %i.by, %bb.i ], [ %i.cl, %bb.n ], [ %i.da, %bb.s ], [ %i.dp, %bb.y ], [ %i.ee, %bb.ae ], [ %i.et, %bb.ak ], [ %.sroa.10.4.copyload.i, %bb.as ], [ %i.cu, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ %i.cg, %bb.l ], [ %i.dj, %bb.w ], [ %i.ct, %bb.q ], [ %i.dy, %bb.ac ], [ %i.di, %bb.v ], [ %i.er, %bb.aj ], [ %i.dx, %bb.ab ], [ %i.fm, %.critedge.i ], [ %i.em, %bb.ah ], [ %i.fn, %.critedge135.i ], [ %i.fb, %bb.an ], [ %i.fv, %bb.ar ], [ %i.fz, %bb.at ], [ %i.fs, %bb.aq ] ; 5 uses
+  %.sroa.7.0 = phi ptr [ %i.fh, %bb.ao ], [ %i.by, %bb.i ], [ %i.cl, %bb.n ], [ %i.da, %bb.s ], [ %i.dp, %bb.y ], [ %i.ee, %bb.ae ], [ %i.et, %bb.ak ], [ %.sroa.10.4.copyload.i, %bb.as ], [ %i.cu, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ %i.cg, %bb.l ], [ %i.dj, %bb.w ], [ %i.ct, %bb.q ], [ %i.dy, %bb.ac ], [ %i.di, %bb.v ], [ %i.er, %bb.aj ], [ %i.dx, %bb.ab ], [ %i.fm, %.critedge.i ], [ %i.em, %bb.ah ], [ %i.fn, %.critedge135.i ], [ %i.fb, %bb.an ], [ %i.fv, %bb.ar ], [ %i.fz, %bb.at ], [ %i.fs, %bb.aq ] ; 4 uses
   %.sroa.651.0 = phi i32 [ undef, %bb.ao ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.y ], [ undef, %bb.ae ], [ undef, %bb.ak ], [ %.sroa.8.4.copyload.i, %bb.as ], [ undef, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ undef, %bb.l ], [ undef, %bb.w ], [ undef, %bb.q ], [ undef, %bb.ac ], [ undef, %bb.v ], [ undef, %bb.aj ], [ undef, %bb.ab ], [ undef, %.critedge.i ], [ undef, %bb.ah ], [ undef, %.critedge135.i ], [ undef, %bb.an ], [ undef, %bb.ar ], [ undef, %bb.at ], [ undef, %bb.aq ]
   %.sink151.i = phi i32 [ 1, %bb.ao ], [ 1, %bb.i ], [ 1, %bb.n ], [ 1, %bb.s ], [ 1, %bb.y ], [ 1, %bb.ae ], [ 1, %bb.ak ], [ 0, %bb.as ], [ 1, %_ZN10serde_core2de9SeqAccess12next_element17ha3065fe96dc7b290E.exit.i ], [ 1, %bb.l ], [ 1, %bb.w ], [ 1, %bb.q ], [ 1, %bb.ac ], [ 1, %bb.v ], [ 1, %bb.aj ], [ 1, %bb.ab ], [ 1, %.critedge.i ], [ 1, %bb.ah ], [ 1, %.critedge135.i ], [ 1, %bb.an ], [ 1, %bb.ar ], [ 1, %bb.at ], [ 1, %bb.aq ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.at)
@@ -6029,7 +6001,7 @@ bb.at:                                            ; preds = %bb.as
   %i.gb = add i8 %i.ga, 1
   store i8 %i.gb, ptr %i.bk, align 8
   %i.gc = invoke noundef align 8 ptr @"_ZN10serde_json2de21Deserializer$LT$R$GT$7end_seq17h358f5c324b0da14cE"(ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
-          to label %bb.aw unwind label %bb.av     ; 9 uses
+          to label %bb.aw unwind label %bb.av     ; 8 uses
 
 bb.au:                                            ; preds = %bb.bf, %bb.g
   %.sink = phi ptr [ %i.gn, %bb.bf ], [ %i.bs, %bb.g ]
@@ -6045,15 +6017,13 @@ bb.av:                                            ; preds = %"_ZN209_$LT$anki..s
 
 bb.aw:                                            ; preds = %"_ZN209_$LT$anki..sync..collection..sanity.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$anki..sync..collection..sanity..SanityCheckCounts$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_seq17h1d9a5ea9cb09af02E.exit"
   %i.gf = trunc nuw i32 %.sink151.i to i1
+  %.not181 = icmp eq ptr %i.gc, null              ; 2 uses
   br i1 %i.gf, label %bb.ay, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
-  %.not33 = icmp eq ptr %i.gc, null
-  br i1 %.not33, label %.split, label %.thread129, !prof !33
+  br i1 %.not181, label %.split, label %.thread129, !prof !33
 
 bb.ay:                                            ; preds = %bb.aw
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0) ]
-  %.not181 = icmp eq ptr %i.gc, null
   br i1 %.not181, label %.thread129, label %bb.ba
 
 bb.az:                                            ; preds = %bb.av, %bb.eb

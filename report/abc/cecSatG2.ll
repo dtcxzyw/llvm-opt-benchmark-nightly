@@ -205,7 +205,7 @@ Vec_IntAlloc.exit:                                ; preds = %bb.a, %bb.b
   %i.l = shl nsw i64 %i.k, 2
   %i.m = tail call noalias ptr @malloc(i64 noundef %i.l) #34 ; 13 uses
   %i.n = getelementptr i8, ptr %0, i64 24         ; 2 uses
-  %.val186 = load i32, ptr %i.n, align 8, !tbaa !99
+  %.val186 = load i32, ptr %i.n, align 8, !tbaa !99 ; 2 uses
   %i.o = icmp sgt i32 %.val186, 0
   br i1 %i.o, label %.lr.ph188, label %._crit_edge
 
@@ -216,6 +216,7 @@ Vec_IntAlloc.exit:                                ; preds = %bb.a, %bb.b
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph188, %Gia_ObjIsHead.exit.thread
+  %.val249 = phi i32 [ %.val186, %.lr.ph188 ], [ %.val, %Gia_ObjIsHead.exit.thread ] ; 2 uses
   %.promoted183 = phi ptr [ %i.h, %.lr.ph188 ], [ %.promoted183247, %Gia_ObjIsHead.exit.thread ] ; 3 uses
   %.promoted180 = phi i32 [ %spec.store.select.i, %.lr.ph188 ], [ %.promoted180245, %Gia_ObjIsHead.exit.thread ] ; 3 uses
   %.promoted = phi i32 [ 0, %.lr.ph188 ], [ %.promoted243, %Gia_ObjIsHead.exit.thread ] ; 3 uses
@@ -618,7 +619,7 @@ bb.bc:                                            ; preds = %._crit_edge.us, %..
   %i.gd = trunc nuw i64 %indvars.iv.next205 to i32
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %.preheader149.loopexit189, %.preheader149.loopexit190, %.lr.ph170
+.lr.ph:                                           ; preds = %.lr.ph170, %.preheader149.loopexit190, %.preheader149.loopexit189
   %.075.lcssa = phi i32 [ %i.gd, %.preheader149.loopexit190 ], [ %i.gc, %.preheader149.loopexit189 ], [ 1, %.lr.ph170 ]
   %i.ge = sext i32 %.promoted to i64
   %smax = tail call i32 @llvm.smax.i32(i32 %.075.lcssa, i32 1)
@@ -626,26 +627,26 @@ bb.bc:                                            ; preds = %._crit_edge.us, %..
   br label %bb.bd
 
 bb.bd:                                            ; preds = %.lr.ph, %Vec_IntPush.exit
-  %indvars.iv229 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next230, %Vec_IntPush.exit ] ; 2 uses
-  %indvars.iv227 = phi i64 [ %i.ge, %.lr.ph ], [ %indvars.iv.next228, %Vec_IntPush.exit ] ; 7 uses
-  %storemerge184 = phi ptr [ %.promoted183, %.lr.ph ], [ %storemerge185, %Vec_IntPush.exit ] ; 6 uses
-  %spec.select.sink.i182 = phi i32 [ %.promoted180, %.lr.ph ], [ %spec.select.sink.i181, %Vec_IntPush.exit ] ; 3 uses
-  %i.gf = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %indvars.iv229
+  %indvars.iv229 = phi i64 [ %i.ge, %.lr.ph ], [ %indvars.iv.next228, %Vec_IntPush.exit ] ; 7 uses
+  %indvars.iv227 = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next230, %Vec_IntPush.exit ] ; 2 uses
+  %spec.select.sink.i181186 = phi i32 [ %.promoted180, %.lr.ph ], [ %spec.select.sink.i181, %Vec_IntPush.exit ] ; 3 uses
+  %storemerge183185 = phi ptr [ %.promoted183, %.lr.ph ], [ %storemerge185, %Vec_IntPush.exit ] ; 6 uses
+  %i.gf = getelementptr inbounds nuw [4 x i8], ptr %i.m, i64 %indvars.iv227
   %i.gg = load i32, ptr %i.gf, align 4, !tbaa !52
-  %i.gh = trunc nsw i64 %indvars.iv227 to i32
-  %i.gi = icmp eq i32 %spec.select.sink.i182, %i.gh
+  %i.gh = trunc nsw i64 %indvars.iv229 to i32
+  %i.gi = icmp eq i32 %spec.select.sink.i181186, %i.gh
   br i1 %i.gi, label %bb.be, label %Vec_IntPush.exit
 
 bb.be:                                            ; preds = %bb.bd
-  %i.gj = icmp slt i64 %indvars.iv227, 16
+  %i.gj = icmp slt i64 %indvars.iv229, 16
   br i1 %i.gj, label %bb.bf, label %bb.bi
 
 bb.bf:                                            ; preds = %bb.be
-  %.not9.i.i = icmp eq ptr %storemerge184, null
+  %.not9.i.i = icmp eq ptr %storemerge183185, null
   br i1 %.not9.i.i, label %bb.bh, label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf
-  %i.gk = tail call dereferenceable_or_null(64) ptr @realloc(ptr noundef nonnull %storemerge184, i64 noundef 64) #38
+  %i.gk = tail call dereferenceable_or_null(64) ptr @realloc(ptr noundef nonnull %storemerge183185, i64 noundef 64) #38
   br label %Vec_IntPush.exit
 
 bb.bh:                                            ; preds = %bb.bf
@@ -653,22 +654,22 @@ bb.bh:                                            ; preds = %bb.bf
   br label %Vec_IntPush.exit
 
 bb.bi:                                            ; preds = %bb.be
-  %i.gm = icmp samesign ult i64 %indvars.iv227, 1073741823
-  %indvars.iv227.tr = trunc nsw i64 %indvars.iv227 to i32
+  %i.gm = icmp samesign ult i64 %indvars.iv229, 1073741823
+  %indvars.iv227.tr = trunc nsw i64 %indvars.iv229 to i32
   %i.gn = shl nsw i32 %indvars.iv227.tr, 1
   %spec.select.i = select i1 %i.gm, i32 %i.gn, i32 2147483647 ; 4 uses
   %i.go = sext i32 %spec.select.i to i64
-  %.not.i9.i = icmp samesign ult i64 %indvars.iv227, %i.go
+  %.not.i9.i = icmp samesign ult i64 %indvars.iv229, %i.go
   br i1 %.not.i9.i, label %bb.bj, label %Vec_IntPush.exit
 
 bb.bj:                                            ; preds = %bb.bi
-  %.not9.i10.i = icmp eq ptr %storemerge184, null
+  %.not9.i10.i = icmp eq ptr %storemerge183185, null
   %i.gp = zext nneg i32 %spec.select.i to i64
   %i.gq = shl nuw nsw i64 %i.gp, 2                ; 2 uses
   br i1 %.not9.i10.i, label %bb.bl, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
-  %i.gr = tail call ptr @realloc(ptr noundef nonnull %storemerge184, i64 noundef %i.gq) #38
+  %i.gr = tail call ptr @realloc(ptr noundef nonnull %storemerge183185, i64 noundef %i.gq) #38
   br label %Vec_IntPush.exit
 
 bb.bl:                                            ; preds = %bb.bj
@@ -676,12 +677,12 @@ bb.bl:                                            ; preds = %bb.bj
   br label %Vec_IntPush.exit
 
 Vec_IntPush.exit:                                 ; preds = %bb.bh, %bb.bg, %bb.bl, %bb.bk, %bb.bd, %bb.bi
-  %storemerge185 = phi ptr [ %storemerge184, %bb.bd ], [ %storemerge184, %bb.bi ], [ %i.gl, %bb.bh ], [ %i.gk, %bb.bg ], [ %i.gr, %bb.bk ], [ %i.gs, %bb.bl ] ; 4 uses
-  %spec.select.sink.i181 = phi i32 [ %spec.select.sink.i182, %bb.bd ], [ %spec.select.sink.i182, %bb.bi ], [ 16, %bb.bh ], [ 16, %bb.bg ], [ %spec.select.i, %bb.bk ], [ %spec.select.i, %bb.bl ] ; 3 uses
-  %indvars.iv.next228 = add nsw i64 %indvars.iv227, 1 ; 2 uses
-  %i.gt = getelementptr inbounds [4 x i8], ptr %storemerge185, i64 %indvars.iv227
+  %storemerge185 = phi ptr [ %storemerge183185, %bb.bd ], [ %storemerge183185, %bb.bi ], [ %i.gl, %bb.bh ], [ %i.gk, %bb.bg ], [ %i.gr, %bb.bk ], [ %i.gs, %bb.bl ] ; 4 uses
+  %spec.select.sink.i181 = phi i32 [ %spec.select.sink.i181186, %bb.bd ], [ %spec.select.sink.i181186, %bb.bi ], [ 16, %bb.bh ], [ 16, %bb.bg ], [ %spec.select.i, %bb.bk ], [ %spec.select.i, %bb.bl ] ; 3 uses
+  %indvars.iv.next228 = add nsw i64 %indvars.iv229, 1 ; 2 uses
+  %i.gt = getelementptr inbounds [4 x i8], ptr %storemerge185, i64 %indvars.iv229
   store i32 %i.gg, ptr %i.gt, align 4, !tbaa !52
-  %indvars.iv.next230 = add nuw nsw i64 %indvars.iv229, 1 ; 2 uses
+  %indvars.iv.next230 = add nuw nsw i64 %indvars.iv227, 1 ; 2 uses
   %exitcond234.not = icmp eq i64 %indvars.iv.next230, %wide.trip.count
   br i1 %exitcond234.not, label %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge, label %bb.bd, !llvm.loop !399
 
@@ -690,14 +691,15 @@ Vec_IntPush.exit:                                 ; preds = %bb.bh, %bb.bg, %bb.
   store i32 %i.gu, ptr %i.d, align 4, !tbaa !50
   store i32 %spec.select.sink.i181, ptr %i.b, align 8
   store ptr %storemerge185, ptr %i.i, align 8
+  %.val.pre = load i32, ptr %i.n, align 8, !tbaa !99
   br label %Gia_ObjIsHead.exit.thread
 
 Gia_ObjIsHead.exit.thread:                        ; preds = %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge, %bb.c, %Gia_ObjIsHead.exit
-  %.promoted183247 = phi ptr [ %.promoted183, %Gia_ObjIsHead.exit ], [ %storemerge185, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted183, %bb.c ]
-  %.promoted180245 = phi i32 [ %.promoted180, %Gia_ObjIsHead.exit ], [ %spec.select.sink.i181, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted180, %bb.c ]
-  %.promoted243 = phi i32 [ %.promoted, %Gia_ObjIsHead.exit ], [ %i.gu, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted, %bb.c ]
+  %.val = phi i32 [ %.val.pre, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.val249, %bb.c ], [ %.val249, %Gia_ObjIsHead.exit ] ; 2 uses
+  %.promoted183247 = phi ptr [ %storemerge185, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted183, %bb.c ], [ %.promoted183, %Gia_ObjIsHead.exit ]
+  %.promoted180245 = phi i32 [ %spec.select.sink.i181, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted180, %bb.c ], [ %.promoted180, %Gia_ObjIsHead.exit ]
+  %.promoted243 = phi i32 [ %i.gu, %.Gia_ObjIsHead.exit.thread.loopexit_crit_edge ], [ %.promoted, %bb.c ], [ %.promoted, %Gia_ObjIsHead.exit ]
   %indvars.iv.next236 = add nuw nsw i64 %indvars.iv235, 1 ; 2 uses
-  %.val = load i32, ptr %i.n, align 8, !tbaa !99
   %i.gv = sext i32 %.val to i64
   %i.gw = icmp slt i64 %indvars.iv.next236, %i.gv
   br i1 %i.gw, label %bb.c, label %._crit_edge, !llvm.loop !400

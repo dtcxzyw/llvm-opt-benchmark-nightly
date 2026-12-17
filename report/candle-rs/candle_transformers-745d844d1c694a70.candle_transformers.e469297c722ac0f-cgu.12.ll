@@ -205,7 +205,7 @@ bb.a:
   %.not = icmp eq i64 %i.an, 0
   %i.ao = load ptr, ptr %i.al, align 8, !nonnull !4 ; 3 uses
   %.idx = shl i64 %i.an, 3                        ; 2 uses
-  %i.ap = getelementptr i8, ptr %i.ao, i64 %.idx  ; 3 uses
+  %i.ap = getelementptr i8, ptr %i.ao, i64 %.idx  ; 2 uses
   %i.aq = getelementptr i8, ptr %i.ap, i64 -8
   %.sroa.010.0 = select i1 %.not, ptr @161, ptr %i.aq
   %i.ar = load i64, ptr %.sroa.010.0, align 8, !noundef !4
@@ -419,7 +419,6 @@ bb.x:                                             ; preds = %bb.v
           to label %.preheader unwind label %.thread231
 
 .preheader:                                       ; preds = %bb.x
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ap) ]
   %i.bz = icmp eq i64 %.idx, 0
   br i1 %i.bz, label %._crit_edge, label %.lr.ph
 

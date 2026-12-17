@@ -204,7 +204,7 @@ _RNvMsF_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecNtNtNtCsdkROKCKhesT_3wkt5types5point
 
 bb.ad:                                            ; preds = %bb.aa, %bb.q
   %.sroa.9.0.i.i = phi i64 [ %i.aw, %bb.q ], [ %i.bu, %bb.aa ] ; 2 uses
-  %.sroa.6.0.i.i = phi ptr [ %i.au, %bb.q ], [ %i.bt, %bb.aa ] ; 3 uses
+  %.sroa.6.0.i.i = phi ptr [ %i.au, %bb.q ], [ %i.bt, %bb.aa ] ; 2 uses
   %.val36.i.i.i = load i64, ptr %i.h, align 8, !noalias !3772 ; 2 uses
   %i.ca = icmp eq i64 %.val36.i.i.i, 0
   br i1 %i.ca, label %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i, label %bb.ae
@@ -236,7 +236,6 @@ _RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTok
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.460.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i.i)
   %.sroa.062.0.copyload.pre.pre.i = load i64, ptr %1, align 8, !alias.scope !3767 ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.i.i) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !3768
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.564.i)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.564.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.545.0..sroa_idx.i, i64 16, i1 false), !noalias !3766
@@ -249,10 +248,10 @@ bb.af:                                            ; preds = %bb.h
   br i1 %.not83.i, label %bb.an, label %_RNvMNtNtCscI6d9CVNmLh_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit.i
 
 bb.ag:                                            ; preds = %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i
-  %.sroa.0112.0156.i = phi i64 [ -1, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ], [ %.sroa.01.0.copyload2.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ]
-  %.sroa.8.0154.i = phi ptr [ %.sroa.6.0.i.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ], [ %.sroa.6.0.copyload4.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ]
-  %.sroa.12113.0152.i = phi i64 [ %.sroa.9.0.i.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ], [ %.sroa.9.0.copyload6.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ]
-  %.sroa.062.0.copyload150.i = phi i64 [ %.sroa.062.0.copyload.pre.pre.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ], [ %i.bk, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ] ; 2 uses
+  %.sroa.0112.0156.i = phi i64 [ %.sroa.01.0.copyload2.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ], [ -1, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ]
+  %.sroa.8.0154.i = phi ptr [ %.sroa.6.0.copyload4.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ], [ %.sroa.6.0.i.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ]
+  %.sroa.12113.0152.i = phi i64 [ %.sroa.9.0.copyload6.i.i, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ], [ %.sroa.9.0.i.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ]
+  %.sroa.062.0.copyload150.i = phi i64 [ %i.bk, %_RINvYNtNtNtCsdkROKCKhesT_3wkt5types5point5PointINtB9_10FromTokensdE10comma_manyNvYB3_BJ_32from_tokens_with_optional_parensECscSToqyP0NyK_9lance_geo.exit.i.i ], [ %.sroa.062.0.copyload.pre.pre.i, %_RNvXs1_NtNtCsdkROKCKhesT_3wkt5types10multipointNtB5_10MultiPointINtB9_10FromTokensdE11from_tokensCscSToqyP0NyK_9lance_geo.exit.i ] ; 2 uses
   store i64 %.sroa.062.0.copyload150.i, ptr %i.i, align 8, !noalias !3768
   %.sroa.564.0..sroa_idx65.i = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.564.0..sroa_idx65.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.564.i, i64 16, i1 false), !noalias !3768

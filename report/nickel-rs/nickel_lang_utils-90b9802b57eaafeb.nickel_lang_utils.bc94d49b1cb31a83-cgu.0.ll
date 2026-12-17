@@ -205,9 +205,8 @@ bb.ci:                                            ; preds = %"_ZN103_$LT$alloc..
           to label %.thread398 unwind label %bb.fr
 
 .thread398.thread:                                ; preds = %bb.ch, %bb.l, %.thread398, %.thread398, %.thread398, %.thread398, %.thread398, %bb.gd, %bb.d, %bb.et, %bb.ex, %bb.fn, %bb.ft, %bb.fk, %bb.fc, %bb.ej, %bb.dz, %bb.di, %bb.ef, %bb.ee, %bb.cv, %_ZN16nickel_lang_core4eval5value11NickelValue12enum_variant17hc57ba0f2632d9afbE.exit, %bb.bj, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hfff78958d354b56cE.exit"
-  %.sroa.0.2 = phi ptr [ %i.hp, %bb.bj ], [ %.sroa.0.0, %bb.gd ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %i.bs, %bb.d ], [ %.sroa.9.0.copyload, %bb.cv ], [ %i.oo, %bb.ee ], [ %i.op, %bb.ef ], [ %i.ps, %bb.fc ], [ %i.ox, %bb.ej ], [ %i.px, %bb.fk ], [ %i.oh, %bb.dz ], [ %i.mu, %bb.di ], [ %i.qb, %bb.fn ], [ %i.pi, %bb.ex ], [ %i.pd, %bb.et ], [ %i.qp, %bb.ft ], [ %i.qx, %_ZN16nickel_lang_core4eval5value11NickelValue12enum_variant17hc57ba0f2632d9afbE.exit ], [ %i.ls, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hfff78958d354b56cE.exit" ], [ %i.cq, %bb.l ], [ %i.lf, %bb.ch ] ; 2 uses
+  %.sroa.0.2 = phi ptr [ %i.hp, %bb.bj ], [ %.sroa.0.0, %bb.gd ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %.sroa.0.0, %.thread398 ], [ %i.bs, %bb.d ], [ %.sroa.9.0.copyload, %bb.cv ], [ %i.oo, %bb.ee ], [ %i.op, %bb.ef ], [ %i.ps, %bb.fc ], [ %i.ox, %bb.ej ], [ %i.px, %bb.fk ], [ %i.oh, %bb.dz ], [ %i.mu, %bb.di ], [ %i.qb, %bb.fn ], [ %i.pi, %bb.ex ], [ %i.pd, %bb.et ], [ %i.qp, %bb.ft ], [ %i.qx, %_ZN16nickel_lang_core4eval5value11NickelValue12enum_variant17hc57ba0f2632d9afbE.exit ], [ %i.ls, %"_ZN4core3ptr155drop_in_place$LT$nickel_lang_parser..environment..Environment$LT$nickel_lang_parser..identifier..Ident$C$nickel_lang_core..eval..cache..lazy..Thunk$GT$$GT$17hfff78958d354b56cE.exit" ], [ %i.cq, %bb.l ], [ %i.lf, %bb.ch ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bk)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.2) ]
   ret ptr %.sroa.0.2
 
 bb.cj:                                            ; preds = %bb.g
@@ -610,10 +609,10 @@ bb.y:                                             ; preds = %bb.x
   %.sroa.3.0.copyload.pre = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i.i, align 8, !noalias !15684
   br label %.lr.ph.preheader
 
-common.resume.sink.split:                         ; preds = %bb.z, %bb.y
-  %.sroa.034.0.ph.sink = phi i64 [ %.val.i.i.i.i, %bb.y ], [ %.sroa.034.0.ph, %bb.z ]
-  %.sroa.3.0.ph.sink = phi ptr [ %.val7.i.i.i.i, %bb.y ], [ %.sroa.3.0.ph, %bb.z ]
-  %common.resume.op.ph = phi { ptr, i32 } [ %i.iy, %bb.y ], [ %i.jd, %bb.z ]
+common.resume.sink.split:                         ; preds = %bb.y, %5
+  %.sroa.034.0.ph.sink = phi i64 [ %.sroa.034.0.ph, %5 ], [ %.val.i.i.i.i, %bb.y ]
+  %.sroa.3.0.ph.sink = phi ptr [ %.sroa.3.0.ph, %5 ], [ %.val7.i.i.i.i, %bb.y ]
+  %common.resume.op.ph = phi { ptr, i32 } [ %i.jd, %5 ], [ %i.iy, %bb.y ]
   %i.ja = shl nuw i64 %.sroa.034.0.ph.sink, 2
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.3.0.ph.sink, i64 noundef %i.ja, i64 noundef range(i64 1, -9223372036854775807) 4) #40, !noalias !17
   br label %common.resume
@@ -629,7 +628,7 @@ common.resume:                                    ; preds = %common.resume.sink.
 
 .lr.ph.preheader:                                 ; preds = %"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17h1ce112c8b7e51050E.exit.i.i.i.i.loopexit", %.split53.us.i.i.i36.i.i.i.i
   %.sroa.535.0.ph = phi i64 [ 1, %.split53.us.i.i.i36.i.i.i.i ], [ %i.hn, %"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17h1ce112c8b7e51050E.exit.i.i.i.i.loopexit" ] ; 2 uses
-  %.sroa.3.0.ph = phi ptr [ %i.fq, %.split53.us.i.i.i36.i.i.i.i ], [ %.sroa.3.0.copyload.pre, %"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17h1ce112c8b7e51050E.exit.i.i.i.i.loopexit" ] ; 6 uses
+  %.sroa.3.0.ph = phi ptr [ %i.fq, %.split53.us.i.i.i36.i.i.i.i ], [ %.sroa.3.0.copyload.pre, %"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17h1ce112c8b7e51050E.exit.i.i.i.i.loopexit" ] ; 8 uses
   %.sroa.034.0.ph = phi i64 [ %.sroa.0.0.i.i.i.i.i, %.split53.us.i.i.i36.i.i.i.i ], [ %.sroa.034.0.copyload.pre, %"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17h1ce112c8b7e51050E.exit.i.i.i.i.loopexit" ] ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !15653
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
@@ -637,14 +636,17 @@ common.resume:                                    ; preds = %common.resume.sink.
   call void @llvm.assume(i1 %i.jb)
   %.idx112 = shl nuw nsw i64 %.sroa.535.0.ph, 2
   %i.jc = getelementptr inbounds nuw i8, ptr %.sroa.3.0.ph, i64 %.idx112
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.3.0.ph) ]
   br label %.lr.ph
 
 bb.z:                                             ; preds = %.lr.ph
   %i.jd = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.je = icmp eq i64 %.sroa.034.0.ph, 0
-  br i1 %i.je, label %common.resume, label %common.resume.sink.split
+  br i1 %i.je, label %common.resume, label %5
+
+5:                                                ; preds = %bb.z
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.3.0.ph) ]
+  br label %common.resume.sink.split
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.ae
   %.sroa.741.071 = phi ptr [ %i.jf, %bb.ae ], [ %.sroa.3.0.ph, %.lr.ph.preheader ] ; 2 uses
@@ -659,6 +661,7 @@ bb.z:                                             ; preds = %.lr.ph
   br i1 %i.jh, label %"_ZN4core3ptr93drop_in_place$LT$alloc..vec..into_iter..IntoIter$LT$nickel_lang_parser..files..FileId$GT$$GT$17hcd3d55112152e9afE.exit31", label %bb.aa
 
 bb.aa:                                            ; preds = %._crit_edge
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.3.0.ph) ]
   %i.ji = shl nuw i64 %.sroa.034.0.ph, 2
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.3.0.ph, i64 noundef %i.ji, i64 noundef range(i64 1, -9223372036854775807) 4) #40, !noalias !15686
   br label %"_ZN4core3ptr93drop_in_place$LT$alloc..vec..into_iter..IntoIter$LT$nickel_lang_parser..files..FileId$GT$$GT$17hcd3d55112152e9afE.exit31"
@@ -685,6 +688,7 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %i.jo, label %"_ZN4core3ptr93drop_in_place$LT$alloc..vec..into_iter..IntoIter$LT$nickel_lang_parser..files..FileId$GT$$GT$17hcd3d55112152e9afE.exit32", label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.3.0.ph) ]
   %i.jp = shl nuw i64 %.sroa.034.0.ph, 2
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.3.0.ph, i64 noundef %i.jp, i64 noundef range(i64 1, -9223372036854775807) 4) #40, !noalias !15687
   br label %"_ZN4core3ptr93drop_in_place$LT$alloc..vec..into_iter..IntoIter$LT$nickel_lang_parser..files..FileId$GT$$GT$17hcd3d55112152e9afE.exit32"
@@ -1087,9 +1091,9 @@ bb.i:                                             ; preds = %bb.h
   br label %.invoke
 
 "_ZN16nickel_lang_core5cache23CacheError$LT$E$C$S$GT$12unwrap_error17hfb2c270895307fdeE.exit.i": ; preds = %bb.h
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.2105.0.copyload.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !16419
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !16419
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.2105.0.copyload.i) ]
   store i64 1, ptr %0, align 8, !alias.scope !16417
   %.sroa.481.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.2105.0.copyload.i, ptr %.sroa.481.0..sroa_idx.i, align 8, !alias.scope !16417
@@ -1179,9 +1183,9 @@ bb.m:                                             ; preds = %bb.l
   unreachable
 
 "_ZN16nickel_lang_core5cache23CacheError$LT$E$C$S$GT$12unwrap_error17hfb2c270895307fdeE.exit104.i": ; preds = %bb.l
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.2108.0.copyload.i) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !16419
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !16419
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.2108.0.copyload.i) ]
   store i64 1, ptr %0, align 8, !alias.scope !16417
   %.sroa.484.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.2108.0.copyload.i, ptr %.sroa.484.0..sroa_idx.i, align 8, !alias.scope !16417

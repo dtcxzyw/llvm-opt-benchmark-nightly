@@ -205,9 +205,8 @@ bb.l:                                             ; preds = %_RNvXs1_NtCs8bmpqCy
   br i1 %.not.i124, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.126 = phi ptr [ %i.az, %.noexc2 ], [ %.sroa.0.032, %.preheader ] ; 2 uses
+  %.sroa.0.126 = phi ptr [ %i.az, %.noexc2 ], [ %.sroa.0.032, %.preheader ]
   %.sroa.5.125 = phi i64 [ %i.bc, %.noexc2 ], [ %.sroa.5.031, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.126) ]
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.0.126, i64 16 ; 3 uses
   %.val22 = load <16 x i8>, ptr %i.az, align 16
   %i.ba = icmp sgt <16 x i8> %.val22, splat (i8 -1)
@@ -540,9 +539,8 @@ bb.l:                                             ; preds = %_RNvXs1_NtCs8bmpqCy
   br i1 %.not.i124, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.126 = phi ptr [ %i.bb, %.noexc2 ], [ %.sroa.0.032, %.preheader ] ; 2 uses
+  %.sroa.0.126 = phi ptr [ %i.bb, %.noexc2 ], [ %.sroa.0.032, %.preheader ]
   %.sroa.5.125 = phi i64 [ %i.be, %.noexc2 ], [ %.sroa.5.031, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.126) ]
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.0.126, i64 16 ; 3 uses
   %.val22 = load <16 x i8>, ptr %i.bb, align 16
   %i.bc = icmp sgt <16 x i8> %.val22, splat (i8 -1)
@@ -945,7 +943,7 @@ bb.i:                                             ; preds = %_RINvNtCs7Pmzcgb9ET
   %i.ei = load i64, ptr %i.bl, align 8, !range !23, !noalias !4416, !noundef !16
   %i.ej = trunc nuw i64 %i.ei to i1
   %.sroa.0.0.copyload373 = load i64, ptr %i.ec, align 8, !noalias !4418 ; 9 uses
-  %.sroa.7.0.copyload375 = load ptr, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !4418 ; 9 uses
+  %.sroa.7.0.copyload375 = load ptr, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !noalias !4418 ; 8 uses
   %.sroa.8.0.copyload377 = load i64, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !noalias !4418 ; 5 uses
   br i1 %i.ej, label %_RNvXNtNtCs14oev6PcGN6_12con_ron_core8frontend10checker_ioINtB2_10FileChunksNtNtCs9SoWnvuPPXN_7con_ron8olean_fs5StdFsENtNtB4_8export_c11ChunkSource10next_chunkCsb7qsANtpkGd_13olean_compare.exit.thread53.i, label %bb.j
 
@@ -972,7 +970,6 @@ bb.l:                                             ; preds = %_RNvXNtNtCs14oev6Pc
   store i64 %.sroa.028.099.us.i, ptr %i.bm, align 8, !noalias !4413
   store ptr %.sroa.8.098.us.i, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !4413
   store i64 %.sroa.12.097.us.i, ptr %.sroa.12.0..sroa_idx.i, align 8, !noalias !4413
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0.copyload375) ]
   invoke void @_RNvNtNtCs14oev6PcGN6_12con_ron_core8frontend8export_c10chunk_step(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.bn, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1776) %i.ds, ptr noalias nofree noundef nonnull align 8 dereferenceable(5008) %i.dr, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.bq, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.bm, i64 noundef %.sroa.01.0101.us.i, i64 noundef %.sroa.03.0100.us.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.7.0.copyload375, i64 noundef %.sroa.8.0.copyload377)
           to label %bb.m unwind label %.loopexit.split.us.i, !noalias !4414
 

@@ -205,13 +205,13 @@ _ZN5boost7movelib7pdqsortIPSt4pairIiiENS_9container3dtl23flat_tree_value_compare
   br i1 %lcmp.mod.not.not, label %.lr.ph20.i.prol, label %.lr.ph20.i.prol.loopexit
 
 .lr.ph20.i.prol:                                  ; preds = %.lr.ph20.i.preheader
-  %i.r = load i32, ptr %i.m, align 4, !tbaa !337, !noalias !10038 ; 3 uses
+  %i.r = load i32, ptr %i.m, align 8, !tbaa !337, !noalias !10038 ; 3 uses
   %.not11.i.prol = icmp slt i32 %i.k, %i.r
   br i1 %.not11.i.prol, label %bb.b, label %.lr.ph20.i.prol.loopexit.unr-lcssa
 
 bb.b:                                             ; preds = %.lr.ph20.i.prol
   %i.s = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
-  store i32 %i.r, ptr %i.s, align 4, !tbaa !346, !noalias !10038
+  store i32 %i.r, ptr %i.s, align 8, !tbaa !346, !noalias !10038
   %i.t = getelementptr inbounds nuw i8, ptr %.sroa.0.017.i, i64 12
   %i.u = load i32, ptr %i.t, align 4, !tbaa !337, !noalias !10038
   %i.v = getelementptr inbounds nuw i8, ptr %i.j, i64 12
@@ -238,7 +238,7 @@ bb.b:                                             ; preds = %.lr.ph20.i.prol
   %i.ab = phi ptr [ %i.ar, %bb.e ], [ %.unr68, %.lr.ph20.i.prol.loopexit ] ; 3 uses
   %i.ac = phi ptr [ %i.as, %bb.e ], [ %.unr69, %.lr.ph20.i.prol.loopexit ] ; 4 uses
   %.sroa.0.119.i = phi ptr [ %i.ak, %bb.e ], [ %.sroa.0.119.i.unr, %.lr.ph20.i.prol.loopexit ]
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !337, !noalias !10038 ; 3 uses
+  %i.ad = load i32, ptr %i.ac, align 8, !tbaa !337, !noalias !10038 ; 3 uses
   %.not11.i = icmp slt i32 %i.aa, %i.ad
   br i1 %.not11.i, label %bb.c, label %.lr.ph20.i.1
 
@@ -255,7 +255,7 @@ bb.c:                                             ; preds = %.lr.ph20.i
   %i.ai = phi i32 [ %i.ad, %bb.c ], [ %i.aa, %.lr.ph20.i ] ; 2 uses
   %i.aj = phi ptr [ %i.ae, %bb.c ], [ %i.ab, %.lr.ph20.i ] ; 3 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ac, i64 8 ; 2 uses
-  %i.al = load i32, ptr %i.ak, align 4, !tbaa !337, !noalias !10038 ; 3 uses
+  %i.al = load i32, ptr %i.ak, align 8, !tbaa !337, !noalias !10038 ; 3 uses
   %.not11.i.1 = icmp slt i32 %i.ai, %i.al
   br i1 %.not11.i.1, label %bb.d, label %bb.e
 

@@ -204,9 +204,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.aj, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val417 = load <16 x i8>, ptr %i.ag, align 16
   %i.ah = icmp sgt <16 x i8> %.val417, splat (i8 -1)
@@ -590,9 +589,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.aj, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val417 = load <16 x i8>, ptr %i.ag, align 16
   %i.ah = icmp sgt <16 x i8> %.val417, splat (i8 -1)
@@ -874,9 +872,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.aj, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val417 = load <16 x i8>, ptr %i.ag, align 16
   %i.ah = icmp sgt <16 x i8> %.val417, splat (i8 -1)
@@ -1259,9 +1256,8 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i118, label %.noexc2, label %._crit_edge
 
 .noexc2:                                          ; preds = %.preheader, %.noexc2
-  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ] ; 2 uses
+  %.sroa.0.120 = phi ptr [ %i.ag, %.noexc2 ], [ %.sroa.0.026, %.preheader ]
   %.sroa.5.119 = phi i64 [ %i.aj, %.noexc2 ], [ %.sroa.5.025, %.preheader ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.120) ]
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.0.120, i64 16 ; 3 uses
   %.val417 = load <16 x i8>, ptr %i.ag, align 16
   %i.ah = icmp sgt <16 x i8> %.val417, splat (i8 -1)

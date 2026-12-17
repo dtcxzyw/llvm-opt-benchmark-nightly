@@ -205,9 +205,8 @@ bb.ic:                                            ; preds = %bb.gr
   %i.aaw = icmp eq i64 %.sroa.0213.0.copyload, -9223372036854775808
   br i1 %i.aaw, label %bb.id, label %bb.ie
 
-bb.id:                                            ; preds = %bb.ic, %.thread247
-  %.sroa.9.4264 = phi ptr [ %.sroa.9.4.ph, %.thread247 ], [ %.sroa.9.0.copyload, %bb.ic ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.4264) ]
+bb.id:                                            ; preds = %.thread247, %bb.ic
+  %.sroa.9.4264 = phi ptr [ %.sroa.9.0.copyload, %bb.ic ], [ %.sroa.9.4.ph, %.thread247 ]
   %i.aax = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.9.4264, ptr %i.aax, align 8
   store i64 -9223372036854775808, ptr %0, align 8
@@ -610,8 +609,7 @@ bb.is:                                            ; preds = %bb.ih
 
 .loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i:   ; preds = %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %.pn43.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp60.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit59.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ss, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.4129.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.1.ph52.ph.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ss, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.4129.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.1.ph52.ph.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   invoke fastcc void @"_ZN4core3ptr93drop_in_place$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$17h72e547b82a784150E"(ptr nonnull %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #36
           to label %.body.i.i.i.i.i.i.i.i.i.i unwind label %bb.it, !noalias !3011
 
@@ -1014,8 +1012,7 @@ bb.ja:                                            ; preds = %bb.ip
 
 .loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i:   ; preds = %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i
   %.pn43.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp60.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit59.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ry, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.4129.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.1.ph52.ph.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i) ]
+  %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ry, %.loopexit.split-lp.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.4129.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit57.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.1.ph52.ph.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i ]
   invoke fastcc void @"_ZN4core3ptr93drop_in_place$LT$alloc..boxed..Box$LT$tokio..runtime..scheduler..current_thread..Core$GT$$GT$17h72e547b82a784150E"(ptr nonnull %.sroa.0.041.i.i.i.i.i.i.i.i.i.i.i.i.i.i) #36
           to label %.body.i.i.i.i.i.i.i.i.i.i unwind label %bb.jb, !noalias !3616
 

@@ -205,8 +205,8 @@ bb.m:                                             ; preds = %.lr.ph213
   br i1 %i.cl, label %.lr.ph222, label %.thread148
 
 .thread148:                                       ; preds = %.loopexit, %.lr.ph.i.1, %bb.a, %.thread131
-  %.877 = phi i64 [ %1, %bb.a ], [ %.473211.lcssa236, %.thread131 ], [ %.170199, %.lr.ph.i.1 ], [ %.473173, %.loopexit ]
-  %.8 = phi i64 [ %3, %bb.a ], [ %.4212, %.thread131 ], [ %.166200, %.lr.ph.i.1 ], [ %.4168, %.loopexit ]
+  %.877 = phi i64 [ %.170199, %.lr.ph.i.1 ], [ %.473211.lcssa236, %.thread131 ], [ %1, %bb.a ], [ %.473173, %.loopexit ]
+  %.8 = phi i64 [ %.166200, %.lr.ph.i.1 ], [ %.4212, %.thread131 ], [ %3, %bb.a ], [ %.4168, %.loopexit ]
   %i.cm = sub i64 %1, %.877
   store i64 %i.cm, ptr %4, align 8, !tbaa !23
   %i.cn = sub i64 %3, %.8

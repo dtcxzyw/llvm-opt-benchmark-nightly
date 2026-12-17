@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %._crit_edge.i
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12
-  %.sroa.0.02144 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.12232, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 6 uses
+  %.sroa.0.02144 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.12232, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 7 uses
   %.sroa.6.043 = phi i64 [ %i.o, %.lr.ph ], [ %.sroa.6.130, %_RNvMs7_NtNtCsf3Ta7LF998c_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit12 ] ; 9 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !45131)
   call void @llvm.experimental.noalias.scope.decl(metadata !45132)
@@ -293,6 +293,7 @@ bb.i:                                             ; preds = %_RNvXs5_NtCs3Ol6WPi
   br i1 %i.au, label %_RNvMs1_NtNtCsf3Ta7LF998c_4core2io5errorNtB5_5Error14is_interrupted.exit._crit_edge, label %.lr.ph.preheader.i2
 
 .lr.ph.preheader.i2:                              ; preds = %bb.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.02144) ]
   %.idx.i1 = shl nuw nsw i64 %.sroa.6.043, 4      ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.0.02144, i64 %.idx.i1
   %i.aw = add nsw i64 %.idx.i1, -16

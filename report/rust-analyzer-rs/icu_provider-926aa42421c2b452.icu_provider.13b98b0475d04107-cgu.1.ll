@@ -204,7 +204,7 @@ bb.y:                                             ; preds = %.split.us.i.i
   %i.dl = zext i8 %i.dk to i64
   br label %bb.z
 
-bb.z:                                             ; preds = %bb.y, %.split.us.i.i
+bb.z:                                             ; preds = %.split.us.i.i, %bb.y
   %.sroa.021.1.us.i.i = phi i64 [ %i.dl, %bb.y ], [ %.sroa.328.0.us.i.i, %.split.us.i.i ] ; 2 uses
   %i.dm = icmp eq i64 %i.bz, 0
   br i1 %i.dm, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.us.i.i.1
@@ -225,7 +225,7 @@ bb.aa:                                            ; preds = %.split.us.i.i.1
   %i.dr = or disjoint i64 %i.do, %i.dq
   br label %bb.ab
 
-bb.ab:                                            ; preds = %bb.aa, %.split.us.i.i.1
+bb.ab:                                            ; preds = %.split.us.i.i.1, %bb.aa
   %.sroa.021.1.us.i.i.1 = phi i64 [ %i.dr, %bb.aa ], [ %.sroa.328.0.us.i.i.1, %.split.us.i.i.1 ] ; 2 uses
   %i.ds = icmp eq i64 %i.bz, 1
   br i1 %i.ds, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.us.i.i.2
@@ -234,10 +234,10 @@ bb.ab:                                            ; preds = %bb.aa, %.split.us.i
   %.not.us.i.i.2 = icmp ugt i64 %i.cs, %.sroa.328.0.us.i.i.1
   %i.dt = getelementptr inbounds nuw i8, ptr %.sroa.027.0.us.i.i.1, i64 %i.cs
   %.sroa.328.0.us.i.i.2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.328.0.us.i.i.1, i64 %i.cs) ; 5 uses
-  %.sroa.027.0.us.i.i.2 = select i1 %.not.us.i.i.2, ptr inttoptr (i64 1 to ptr), ptr %i.dt ; 3 uses
+  %.sroa.027.0.us.i.i.2 = select i1 %.not.us.i.i.2, ptr inttoptr (i64 1 to ptr), ptr %i.dt ; 4 uses
   %.sroa.9.1.us.i.i.2 = call i64 @llvm.umin.i64(i64 %i.cs, i64 %.sroa.328.0.us.i.i.1)
   %.not39.i.i.2 = icmp eq i64 %.sroa.9.1.us.i.i.2, 0
-  br i1 %.not39.i.i.2, label %bb.ad, label %bb.ac
+  br i1 %.not39.i.i.2, label %4, label %bb.ac
 
 bb.ac:                                            ; preds = %.split.us.i.i.2
   %i.du = shl i64 %.sroa.021.1.us.i.i.1, 8
@@ -246,8 +246,12 @@ bb.ac:                                            ; preds = %.split.us.i.i.2
   %i.dx = or disjoint i64 %i.du, %i.dw
   br label %bb.ad
 
-bb.ad:                                            ; preds = %bb.ac, %.split.us.i.i.2
-  %.sroa.021.1.us.i.i.2 = phi i64 [ %i.dx, %bb.ac ], [ %.sroa.328.0.us.i.i.2, %.split.us.i.i.2 ] ; 2 uses
+4:                                                ; preds = %.split.us.i.i.2
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.027.0.us.i.i.2) ]
+  br label %bb.ad
+
+bb.ad:                                            ; preds = %4, %bb.ac
+  %.sroa.021.1.us.i.i.2 = phi i64 [ %i.dx, %bb.ac ], [ %.sroa.328.0.us.i.i.2, %4 ] ; 2 uses
   %i.dy = icmp eq i64 %i.bz, 2
   br i1 %i.dy, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.us.i.i.3
 
@@ -255,16 +259,20 @@ bb.ad:                                            ; preds = %bb.ac, %.split.us.i
   %.not.us.i.i.3 = icmp ugt i64 %i.cs, %.sroa.328.0.us.i.i.2
   %i.dz = getelementptr inbounds nuw i8, ptr %.sroa.027.0.us.i.i.2, i64 %i.cs
   %.sroa.328.0.us.i.i.3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.328.0.us.i.i.2, i64 %i.cs) ; 3 uses
-  %.sroa.027.0.us.i.i.3 = select i1 %.not.us.i.i.3, ptr inttoptr (i64 1 to ptr), ptr %i.dz ; 2 uses
+  %.sroa.027.0.us.i.i.3 = select i1 %.not.us.i.i.3, ptr inttoptr (i64 1 to ptr), ptr %i.dz ; 3 uses
   %.sroa.9.1.us.i.i.3 = call i64 @llvm.umin.i64(i64 %i.cs, i64 %.sroa.328.0.us.i.i.2)
   %.not39.i.i.3 = icmp eq i64 %.sroa.9.1.us.i.i.3, 0
-  br i1 %.not39.i.i.3, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %bb.ae
+  br i1 %.not39.i.i.3, label %5, label %bb.ae
 
 bb.ae:                                            ; preds = %.split.us.i.i.3
   %i.ea = shl i64 %.sroa.021.1.us.i.i.2, 8
   %i.eb = load i8, ptr %.sroa.027.0.us.i.i.2, align 1, !noalias !175, !noundef !6
   %i.ec = zext i8 %i.eb to i64
   %i.ed = or disjoint i64 %i.ea, %i.ec
+  br label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i
+
+5:                                                ; preds = %.split.us.i.i.3
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.027.0.us.i.i.3) ]
   br label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i
 
 .split.i.i:                                       ; preds = %bb.x
@@ -287,7 +295,7 @@ bb.af:                                            ; preds = %.split.i.i
   %i.em = zext i8 %i.el to i64
   br label %bb.ag
 
-bb.ag:                                            ; preds = %bb.af, %.split.i.i
+bb.ag:                                            ; preds = %.split.i.i, %bb.af
   %.sroa.021.1.i.i = phi i64 [ %i.em, %bb.af ], [ %.sroa.328.0.i.i, %.split.i.i ] ; 2 uses
   %i.en = icmp eq i64 %i.bz, 0
   br i1 %i.en, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.i.i.1
@@ -316,7 +324,7 @@ bb.ah:                                            ; preds = %.split.i.i.1
   %i.fa = or disjoint i64 %i.ex, %i.ez
   br label %bb.ai
 
-bb.ai:                                            ; preds = %bb.ah, %.split.i.i.1
+bb.ai:                                            ; preds = %.split.i.i.1, %bb.ah
   %.sroa.021.1.i.i.1 = phi i64 [ %i.fa, %bb.ah ], [ %.sroa.328.0.i.i.1, %.split.i.i.1 ] ; 2 uses
   %i.fb = icmp eq i64 %i.bz, 1
   br i1 %i.fb, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.i.i.2
@@ -325,7 +333,7 @@ bb.ai:                                            ; preds = %bb.ah, %.split.i.i.
   %.not.i60.i.2 = icmp ugt i64 %i.cs, %.sroa.328.0.i.i.1
   %i.fc = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.1, i64 %i.cs
   %.sroa.328.0.i.i.2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.328.0.i.i.1, i64 %i.cs) ; 5 uses
-  %.sroa.027.0.i.i.2 = select i1 %.not.i60.i.2, ptr inttoptr (i64 1 to ptr), ptr %i.fc ; 4 uses
+  %.sroa.027.0.i.i.2 = select i1 %.not.i60.i.2, ptr inttoptr (i64 1 to ptr), ptr %i.fc ; 5 uses
   %.sroa.9.1.i.i.2 = call i64 @llvm.umin.i64(i64 %i.cs, i64 %.sroa.328.0.i.i.1) ; 2 uses
   %i.fd = shl nuw nsw i64 %i.eu, 8
   %i.fe = icmp ult i64 %i.di, %.sroa.9.1.i.i.2
@@ -335,7 +343,11 @@ bb.ai:                                            ; preds = %bb.ah, %.split.i.i.
   %i.fh = zext i8 %i.fg to i64
   %i.fi = or disjoint i64 %i.fd, %i.fh            ; 2 uses
   %i.fj = icmp ult i64 %.sroa.05.0.lcssa.i.i, %.sroa.9.1.i.i.2
-  br i1 %i.fj, label %bb.aj, label %bb.ak
+  br i1 %i.fj, label %bb.aj, label %6
+
+6:                                                ; preds = %.split.i.i.2
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.027.0.i.i.2) ]
+  br label %bb.ak
 
 bb.aj:                                            ; preds = %.split.i.i.2
   %i.fk = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.1, i64 %.sroa.05.0.lcssa.i.i
@@ -345,8 +357,8 @@ bb.aj:                                            ; preds = %.split.i.i.2
   %i.fo = or disjoint i64 %i.fl, %i.fn
   br label %bb.ak
 
-bb.ak:                                            ; preds = %bb.aj, %.split.i.i.2
-  %.sroa.021.1.i.i.2 = phi i64 [ %i.fo, %bb.aj ], [ %.sroa.328.0.i.i.2, %.split.i.i.2 ] ; 2 uses
+bb.ak:                                            ; preds = %bb.aj, %6
+  %.sroa.021.1.i.i.2 = phi i64 [ %i.fo, %bb.aj ], [ %.sroa.328.0.i.i.2, %6 ] ; 2 uses
   %i.fp = icmp eq i64 %i.bz, 2
   br i1 %i.fp, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i, label %.split.i.i.3
 
@@ -354,7 +366,7 @@ bb.ak:                                            ; preds = %bb.aj, %.split.i.i.
   %.not.i60.i.3 = icmp ugt i64 %i.cs, %.sroa.328.0.i.i.2
   %i.fq = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.2, i64 %i.cs
   %.sroa.328.0.i.i.3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.328.0.i.i.2, i64 %i.cs) ; 3 uses
-  %.sroa.027.0.i.i.3 = select i1 %.not.i60.i.3, ptr inttoptr (i64 1 to ptr), ptr %i.fq ; 2 uses
+  %.sroa.027.0.i.i.3 = select i1 %.not.i60.i.3, ptr inttoptr (i64 1 to ptr), ptr %i.fq ; 3 uses
   %.sroa.9.1.i.i.3 = call i64 @llvm.umin.i64(i64 %i.cs, i64 %.sroa.328.0.i.i.2) ; 2 uses
   %i.fr = shl nuw nsw i64 %i.fi, 8
   %i.fs = icmp ult i64 %i.di, %.sroa.9.1.i.i.3
@@ -364,7 +376,11 @@ bb.ak:                                            ; preds = %bb.aj, %.split.i.i.
   %i.fv = zext i8 %i.fu to i64
   %i.fw = or disjoint i64 %i.fr, %i.fv            ; 2 uses
   %i.fx = icmp ult i64 %.sroa.05.0.lcssa.i.i, %.sroa.9.1.i.i.3
-  br i1 %i.fx, label %bb.al, label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i
+  br i1 %i.fx, label %bb.al, label %7
+
+7:                                                ; preds = %.split.i.i.3
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.027.0.i.i.3) ]
+  br label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i
 
 bb.al:                                            ; preds = %.split.i.i.3
   %i.fy = getelementptr inbounds nuw i8, ptr %.sroa.027.0.i.i.2, i64 %.sroa.05.0.lcssa.i.i
@@ -374,11 +390,11 @@ bb.al:                                            ; preds = %.split.i.i.3
   %i.gc = or disjoint i64 %i.fz, %i.gb
   br label %_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i
 
-_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i: ; preds = %bb.ag, %bb.ai, %bb.ak, %bb.al, %.split.i.i.3, %bb.z, %bb.ab, %bb.ad, %bb.ae, %.split.us.i.i.3
-  %.us-phi.i.i = phi i64 [ %.sroa.328.0.us.i.i.3, %.split.us.i.i.3 ], [ %.sroa.021.1.us.i.i, %bb.z ], [ %.sroa.021.1.us.i.i.1, %bb.ab ], [ %.sroa.021.1.us.i.i.2, %bb.ad ], [ %i.ed, %bb.ae ], [ %.sroa.021.1.i.i, %bb.ag ], [ %.sroa.021.1.i.i.1, %bb.ai ], [ %.sroa.021.1.i.i.2, %bb.ak ], [ %i.gc, %bb.al ], [ %.sroa.328.0.i.i.3, %.split.i.i.3 ] ; 3 uses
-  %.us-phi35.i.i = phi i64 [ 0, %bb.z ], [ 0, %.split.us.i.i.3 ], [ 0, %bb.ae ], [ 0, %bb.ad ], [ 0, %bb.ab ], [ %i.ei, %bb.ag ], [ %i.eu, %bb.ai ], [ %i.fi, %bb.ak ], [ %i.fw, %bb.al ], [ %i.fw, %.split.i.i.3 ] ; 3 uses
-  %.us-phi36.i.i = phi i64 [ %.sroa.328.0.us.i.i.3, %.split.us.i.i.3 ], [ %.sroa.328.0.us.i.i, %bb.z ], [ %.sroa.328.0.us.i.i.1, %bb.ab ], [ %.sroa.328.0.us.i.i.2, %bb.ad ], [ %.sroa.328.0.us.i.i.3, %bb.ae ], [ %.sroa.328.0.i.i, %bb.ag ], [ %.sroa.328.0.i.i.1, %bb.ai ], [ %.sroa.328.0.i.i.2, %bb.ak ], [ %.sroa.328.0.i.i.3, %bb.al ], [ %.sroa.328.0.i.i.3, %.split.i.i.3 ]
-  %.us-phi37.i.i = phi ptr [ %.sroa.027.0.us.i.i.3, %.split.us.i.i.3 ], [ %.sroa.027.0.us.i.i, %bb.z ], [ %.sroa.027.0.us.i.i.1, %bb.ab ], [ %.sroa.027.0.us.i.i.2, %bb.ad ], [ %.sroa.027.0.us.i.i.3, %bb.ae ], [ %.sroa.027.0.i.i, %bb.ag ], [ %.sroa.027.0.i.i.1, %bb.ai ], [ %.sroa.027.0.i.i.2, %bb.ak ], [ %.sroa.027.0.i.i.3, %bb.al ], [ %.sroa.027.0.i.i.3, %.split.i.i.3 ]
+_RNvNtCsl2c274gG30Y_8zerotrie6reader10get_branch.exit.i: ; preds = %bb.ag, %bb.ai, %bb.ak, %bb.al, %7, %bb.z, %bb.ab, %bb.ad, %5, %bb.ae
+  %.us-phi.i.i = phi i64 [ %.sroa.328.0.us.i.i.3, %5 ], [ %.sroa.021.1.us.i.i, %bb.z ], [ %.sroa.021.1.us.i.i.1, %bb.ab ], [ %.sroa.021.1.us.i.i.2, %bb.ad ], [ %i.ed, %bb.ae ], [ %.sroa.021.1.i.i, %bb.ag ], [ %.sroa.021.1.i.i.1, %bb.ai ], [ %.sroa.021.1.i.i.2, %bb.ak ], [ %i.gc, %bb.al ], [ %.sroa.328.0.i.i.3, %7 ] ; 3 uses
+  %.us-phi35.i.i = phi i64 [ 0, %bb.z ], [ 0, %bb.ae ], [ 0, %5 ], [ 0, %bb.ad ], [ 0, %bb.ab ], [ %i.ei, %bb.ag ], [ %i.eu, %bb.ai ], [ %i.fi, %bb.ak ], [ %i.fw, %bb.al ], [ %i.fw, %7 ] ; 3 uses
+  %.us-phi36.i.i = phi i64 [ %.sroa.328.0.us.i.i.3, %bb.ae ], [ %.sroa.328.0.us.i.i, %bb.z ], [ %.sroa.328.0.us.i.i.1, %bb.ab ], [ %.sroa.328.0.us.i.i.2, %bb.ad ], [ %.sroa.328.0.us.i.i.3, %5 ], [ %.sroa.328.0.i.i, %bb.ag ], [ %.sroa.328.0.i.i.1, %bb.ai ], [ %.sroa.328.0.i.i.2, %bb.ak ], [ %.sroa.328.0.i.i.3, %bb.al ], [ %.sroa.328.0.i.i.3, %7 ]
+  %.us-phi37.i.i = phi ptr [ %.sroa.027.0.us.i.i.3, %bb.ae ], [ %.sroa.027.0.us.i.i, %bb.z ], [ %.sroa.027.0.us.i.i.1, %bb.ab ], [ %.sroa.027.0.us.i.i.2, %bb.ad ], [ %.sroa.027.0.us.i.i.3, %5 ], [ %.sroa.027.0.i.i, %bb.ag ], [ %.sroa.027.0.i.i.1, %bb.ai ], [ %.sroa.027.0.i.i.2, %bb.ak ], [ %.sroa.027.0.i.i.3, %bb.al ], [ %.sroa.027.0.i.i.3, %7 ]
   %i.gd = icmp ult i64 %.us-phi.i.i, %.us-phi35.i.i
   %.not32.i.i = icmp ugt i64 %.us-phi.i.i, %.us-phi36.i.i
   %or.cond.i61.i = select i1 %i.gd, i1 true, i1 %.not32.i.i ; 2 uses

@@ -205,11 +205,11 @@ bb.dh:                                            ; preds = %bb.dg, %bb.df, %bb.
 
 .else32.i.i:                                      ; preds = %bb.dh
   %i.sf = getelementptr inbounds nuw [8 x i8], ptr %.sroa.4.0.copyload.i.i, i64 %i.se
-  %.else.val33.i.i = load i64, ptr %i.sf, align 8, !noalias !4456, !noundef !20
+  %.else.val33.i.i = load i64, ptr %i.sf, align 8, !noalias !4456
   br label %.cont30.i.i
 
 .cont30.i.i:                                      ; preds = %.else32.i.i, %bb.dh
-  %i.sg = phi i64 [ %i.qx, %bb.dh ], [ %.else.val33.i.i, %.else32.i.i ] ; 11 uses
+  %i.sg = phi i64 [ %.else.val33.i.i, %.else32.i.i ], [ %i.qx, %bb.dh ] ; 11 uses
   switch i64 %.sroa.010.0.copyload.i.i, label %bb.de [
     i64 0, label %.thread51.i.i
     i64 1, label %bb.dj
@@ -248,11 +248,11 @@ bb.dk:                                            ; preds = %bb.dj, %.thread51.i
 
 .else.i.i:                                        ; preds = %bb.dk
   %i.sj = getelementptr inbounds nuw [8 x i8], ptr %.sroa.4.0.copyload.i.i, i64 %i.si
-  %.else.val.i.i = load i64, ptr %i.sj, align 8, !noalias !4456, !noundef !20
+  %.else.val.i.i = load i64, ptr %i.sj, align 8, !noalias !4456
   br label %.cont.i.i
 
 .cont.i.i:                                        ; preds = %.else.i.i, %bb.dk
-  %i.sk = phi i64 [ %i.qx, %bb.dk ], [ %.else.val.i.i, %.else.i.i ]
+  %i.sk = phi i64 [ %.else.val.i.i, %.else.i.i ], [ %i.qx, %bb.dk ]
   %.not.i97.i.i = icmp ugt i64 %.sroa.0.0153.i.i, %i.sg
   br i1 %.not.i97.i.i, label %.invoke.i.i, label %bb.dl
 
@@ -655,8 +655,7 @@ bb.eu:                                            ; preds = %bb.et
   br label %.noexc12.i
 
 .noexc12.i:                                       ; preds = %"_ZN4core3ptr45drop_in_place$LT$serde_json..error..Error$GT$17h4e5bb177d22617eeE.exit.i.i", %bb.eq, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17h15fde8bd5ea39ae7E.exit.i.i.i.i.i.i.i, %"_ZN4core3ptr106drop_in_place$LT$bumpalo..collections..vec..Vec$LT$$LP$$RF$str$C$$RF$serde_json..raw..RawValue$RP$$GT$$GT$17h932382478b961b29E.exit.i.i.i", %.thread54.i.i, %bb.af
-  %.sroa.9.2.i.i = phi ptr [ %.sroa.733.0.i.i, %.thread54.i.i ], [ %i.eh, %bb.af ], [ %.sroa.733.0.i.i, %"_ZN4core3ptr45drop_in_place$LT$serde_json..error..Error$GT$17h4e5bb177d22617eeE.exit.i.i" ], [ %.sroa.0.0.i.i.i, %bb.eq ], [ %.sroa.0.0.i.i.i, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17h15fde8bd5ea39ae7E.exit.i.i.i.i.i.i.i ], [ %.sroa.0.0.i.i.i, %"_ZN4core3ptr106drop_in_place$LT$bumpalo..collections..vec..Vec$LT$$LP$$RF$str$C$$RF$serde_json..raw..RawValue$RP$$GT$$GT$17h932382478b961b29E.exit.i.i.i" ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.2.i.i) ]
+  %.sroa.9.2.i.i = phi ptr [ %.sroa.733.0.i.i, %.thread54.i.i ], [ %i.eh, %bb.af ], [ %.sroa.733.0.i.i, %"_ZN4core3ptr45drop_in_place$LT$serde_json..error..Error$GT$17h4e5bb177d22617eeE.exit.i.i" ], [ %.sroa.0.0.i.i.i, %bb.eq ], [ %.sroa.0.0.i.i.i, %_ZN9hashbrown3raw11TableLayout20calculate_layout_for17h15fde8bd5ea39ae7E.exit.i.i.i.i.i.i.i ], [ %.sroa.0.0.i.i.i, %"_ZN4core3ptr106drop_in_place$LT$bumpalo..collections..vec..Vec$LT$$LP$$RF$str$C$$RF$serde_json..raw..RawValue$RP$$GT$$GT$17h932382478b961b29E.exit.i.i.i" ]
   %i.va = invoke fastcc noundef nonnull align 8 ptr @_ZN10serde_json5error5Error12fix_position17h75c4fc45eaf7d391E(ptr noalias noundef nonnull align 8 %.sroa.9.2.i.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(80) %i.ae)
           to label %.noexc14.i unwind label %bb.ew, !noalias !5623
 

@@ -204,19 +204,19 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.ww = fsub double %i.wu, %i.wv
   %i.wx = load double, ptr getelementptr inbounds nuw (i8, ptr @win, i64 704), align 16, !tbaa !16
   %i.wy = fadd double %i.ww, %i.wx                ; 5 uses
-  %i.wz = load double, ptr %i.vv, align 8, !tbaa !16
+  %i.wz = load double, ptr %i.vv, align 16, !tbaa !16
   %i.xa = getelementptr inbounds nuw i8, ptr %.0.i, i64 152
   %i.xb = load double, ptr %i.xa, align 8, !tbaa !16
   %i.xc = fmul double %i.wf, %i.xb
   %i.xd = tail call double @llvm.fmuladd.f64(double %i.wc, double %i.wz, double %i.xc)
   %i.xe = getelementptr inbounds nuw i8, ptr %.0.i, i64 160
-  %i.xf = load double, ptr %i.xe, align 8, !tbaa !16
+  %i.xf = load double, ptr %i.xe, align 16, !tbaa !16
   %i.xg = tail call double @llvm.fmuladd.f64(double %i.wk, double %i.xf, double %i.xd)
   %i.xh = getelementptr inbounds nuw i8, ptr %.0.i, i64 168
   %i.xi = load double, ptr %i.xh, align 8, !tbaa !16
   %i.xj = tail call double @llvm.fmuladd.f64(double %i.wq, double %i.xi, double %i.xg)
   %i.xk = getelementptr inbounds nuw i8, ptr %.0.i, i64 176
-  %i.xl = load double, ptr %i.xk, align 8, !tbaa !16
+  %i.xl = load double, ptr %i.xk, align 16, !tbaa !16
   %i.xm = tail call double @llvm.fmuladd.f64(double %i.wt, double %i.xl, double %i.xj)
   %i.xn = getelementptr inbounds nuw i8, ptr %.0.i, i64 184
   %i.xo = load double, ptr %i.xn, align 8, !tbaa !16
@@ -224,19 +224,19 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.xq = getelementptr inbounds nuw i8, ptr %.0194259, i64 128
   store double %i.xp, ptr %i.xq, align 8, !tbaa !16
   %i.xr = getelementptr inbounds nuw i8, ptr %.0.i, i64 192
-  %i.xs = load double, ptr %i.xr, align 8, !tbaa !16
+  %i.xs = load double, ptr %i.xr, align 16, !tbaa !16
   %i.xt = getelementptr inbounds nuw i8, ptr %.0.i, i64 200
   %i.xu = load double, ptr %i.xt, align 8, !tbaa !16
   %i.xv = fmul double %i.wf, %i.xu
   %i.xw = tail call double @llvm.fmuladd.f64(double %i.wc, double %i.xs, double %i.xv)
   %i.xx = getelementptr inbounds nuw i8, ptr %.0.i, i64 208
-  %i.xy = load double, ptr %i.xx, align 8, !tbaa !16
+  %i.xy = load double, ptr %i.xx, align 16, !tbaa !16
   %i.xz = tail call double @llvm.fmuladd.f64(double %i.wk, double %i.xy, double %i.xw)
   %i.ya = getelementptr inbounds nuw i8, ptr %.0.i, i64 216
   %i.yb = load double, ptr %i.ya, align 8, !tbaa !16
   %i.yc = tail call double @llvm.fmuladd.f64(double %i.wq, double %i.yb, double %i.xz)
   %i.yd = getelementptr inbounds nuw i8, ptr %.0.i, i64 224
-  %i.ye = load double, ptr %i.yd, align 8, !tbaa !16
+  %i.ye = load double, ptr %i.yd, align 16, !tbaa !16
   %i.yf = tail call double @llvm.fmuladd.f64(double %i.wt, double %i.ye, double %i.yc)
   %i.yg = getelementptr inbounds nuw i8, ptr %.0.i, i64 232
   %i.yh = load double, ptr %i.yg, align 8, !tbaa !16
@@ -244,19 +244,19 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.yj = getelementptr inbounds nuw i8, ptr %.0194259, i64 80
   store double %i.yi, ptr %i.yj, align 8, !tbaa !16
   %i.yk = getelementptr inbounds nuw i8, ptr %.0.i, i64 240
-  %i.yl = load double, ptr %i.yk, align 8, !tbaa !16
+  %i.yl = load double, ptr %i.yk, align 16, !tbaa !16
   %i.ym = getelementptr inbounds nuw i8, ptr %.0.i, i64 248
   %i.yn = load double, ptr %i.ym, align 8, !tbaa !16
   %i.yo = fmul double %i.wf, %i.yn
   %i.yp = tail call double @llvm.fmuladd.f64(double %i.wc, double %i.yl, double %i.yo)
   %i.yq = getelementptr inbounds nuw i8, ptr %.0.i, i64 256
-  %i.yr = load double, ptr %i.yq, align 8, !tbaa !16
+  %i.yr = load double, ptr %i.yq, align 16, !tbaa !16
   %i.ys = tail call double @llvm.fmuladd.f64(double %i.wk, double %i.yr, double %i.yp)
   %i.yt = getelementptr inbounds nuw i8, ptr %.0.i, i64 264
   %i.yu = load double, ptr %i.yt, align 8, !tbaa !16
   %i.yv = tail call double @llvm.fmuladd.f64(double %i.wq, double %i.yu, double %i.ys)
   %i.yw = getelementptr inbounds nuw i8, ptr %.0.i, i64 272
-  %i.yx = load double, ptr %i.yw, align 8, !tbaa !16
+  %i.yx = load double, ptr %i.yw, align 16, !tbaa !16
   %i.yy = tail call double @llvm.fmuladd.f64(double %i.wt, double %i.yx, double %i.yv)
   %i.yz = getelementptr inbounds nuw i8, ptr %.0.i, i64 280
   %i.za = load double, ptr %i.yz, align 8, !tbaa !16
@@ -264,19 +264,19 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.zc = getelementptr inbounds nuw i8, ptr %.0194259, i64 56
   store double %i.zb, ptr %i.zc, align 8, !tbaa !16
   %i.zd = getelementptr inbounds nuw i8, ptr %.0.i, i64 288
-  %i.ze = load double, ptr %i.zd, align 8, !tbaa !16
+  %i.ze = load double, ptr %i.zd, align 16, !tbaa !16
   %i.zf = getelementptr inbounds nuw i8, ptr %.0.i, i64 296
   %i.zg = load double, ptr %i.zf, align 8, !tbaa !16
   %i.zh = fmul double %i.wf, %i.zg
   %i.zi = tail call double @llvm.fmuladd.f64(double %i.wc, double %i.ze, double %i.zh)
   %i.zj = getelementptr inbounds nuw i8, ptr %.0.i, i64 304
-  %i.zk = load double, ptr %i.zj, align 8, !tbaa !16
+  %i.zk = load double, ptr %i.zj, align 16, !tbaa !16
   %i.zl = tail call double @llvm.fmuladd.f64(double %i.wk, double %i.zk, double %i.zi)
   %i.zm = getelementptr inbounds nuw i8, ptr %.0.i, i64 312
   %i.zn = load double, ptr %i.zm, align 8, !tbaa !16
   %i.zo = tail call double @llvm.fmuladd.f64(double %i.wq, double %i.zn, double %i.zl)
   %i.zp = getelementptr inbounds nuw i8, ptr %.0.i, i64 320
-  %i.zq = load double, ptr %i.zp, align 8, !tbaa !16
+  %i.zq = load double, ptr %i.zp, align 16, !tbaa !16
   %i.zr = tail call double @llvm.fmuladd.f64(double %i.wt, double %i.zq, double %i.zo)
   %i.zs = getelementptr inbounds nuw i8, ptr %.0.i, i64 328
   %i.zt = load double, ptr %i.zs, align 8, !tbaa !16
@@ -288,7 +288,7 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.zy = fadd double %i.zx, %i.wy                ; 2 uses
   %i.zz = fsub double %i.wk, %i.wq
   %i.aaa = fsub double %i.zz, %i.wt               ; 2 uses
-  %i.aab = load double, ptr %i.zw, align 8, !tbaa !16
+  %i.aab = load double, ptr %i.zw, align 16, !tbaa !16
   %i.aac = getelementptr inbounds nuw i8, ptr %.0.i, i64 344
   %i.aad = load double, ptr %i.aac, align 8, !tbaa !16
   %i.aae = fmul double %i.aaa, %i.aad
@@ -296,7 +296,7 @@ mdct_long.exit:                                   ; preds = %.preheader214
   %i.aag = getelementptr inbounds nuw i8, ptr %.0194259, i64 104
   store double %i.aaf, ptr %i.aag, align 8, !tbaa !16
   %i.aah = getelementptr inbounds nuw i8, ptr %.0.i, i64 352
-  %i.aai = load double, ptr %i.aah, align 8, !tbaa !16
+  %i.aai = load double, ptr %i.aah, align 16, !tbaa !16
   %i.aaj = getelementptr inbounds nuw i8, ptr %.0.i, i64 360
   %i.aak = load double, ptr %i.aaj, align 8, !tbaa !16
   %i.aal = fmul double %i.aaa, %i.aak
@@ -580,32 +580,32 @@ define dso_local void @mdct_init48() local_unnamed_addr #2 !guid !48 {
 
 .preheader201.preheader:                          ; preds = %.preheader203
   %i.cp = getelementptr inbounds nuw i8, ptr %.0173, i64 160
-  store <2 x double> <double f0xBFB150DD8DD9D8BF, double f0x3FA5C53B3ED42489>, ptr %i.cl, align 8, !tbaa !16
+  store <2 x double> <double f0xBFB150DD8DD9D8BF, double f0x3FA5C53B3ED42489>, ptr %i.cl, align 16, !tbaa !16
   %i.cq = getelementptr inbounds nuw i8, ptr %.0173, i64 176
-  store <2 x double> <double f0xBF8DB3B3A9A67635, double f0x3FB69105D1310418>, ptr %i.cp, align 8, !tbaa !16
+  store <2 x double> <double f0xBF8DB3B3A9A67635, double f0x3FB69105D1310418>, ptr %i.cp, align 16, !tbaa !16
   %i.cr = getelementptr inbounds nuw i8, ptr %.0173, i64 192
-  store <2 x double> <double f0xBFBA477C4665D2FD, double f0x3FBC337B2D43EB39>, ptr %i.cq, align 8, !tbaa !16
+  store <2 x double> <double f0xBFBA477C4665D2FD, double f0x3FBC337B2D43EB39>, ptr %i.cq, align 16, !tbaa !16
   %i.cs = getelementptr inbounds nuw i8, ptr %.0173, i64 208
-  store <2 x double> <double f0x3F8DB3B3A9A6765A, double f0x3FBA477C4665D2EF>, ptr %i.cr, align 8, !tbaa !16
+  store <2 x double> <double f0x3F8DB3B3A9A6765A, double f0x3FBA477C4665D2EF>, ptr %i.cr, align 16, !tbaa !16
   %i.ct = getelementptr inbounds nuw i8, ptr %.0173, i64 224
-  store <2 x double> <double f0xBFB150DD8DD9D8C0, double f0xBFBC337B2D43EB38>, ptr %i.cs, align 8, !tbaa !16
+  store <2 x double> <double f0xBFB150DD8DD9D8C0, double f0xBFBC337B2D43EB38>, ptr %i.cs, align 16, !tbaa !16
   %i.cu = getelementptr inbounds nuw i8, ptr %.0173, i64 240
-  store <2 x double> <double f0x3FA5C53B3ED424BF, double f0x3FB69105D1310415>, ptr %i.ct, align 8, !tbaa !16
+  store <2 x double> <double f0x3FA5C53B3ED424BF, double f0x3FB69105D1310415>, ptr %i.ct, align 16, !tbaa !16
   %i.cv = getelementptr inbounds nuw i8, ptr %.0173, i64 256
-  store <2 x double> <double f0x3FBC337B2D43EB35, double f0x3FA5C53B3ED424BE>, ptr %i.cu, align 8, !tbaa !16
+  store <2 x double> <double f0x3FBC337B2D43EB35, double f0x3FA5C53B3ED424BE>, ptr %i.cu, align 16, !tbaa !16
   %i.cw = getelementptr inbounds nuw i8, ptr %.0173, i64 272
-  store <2 x double> <double f0xBFB69105D1310415, double f0x3F8DB3B3A9A676B8>, ptr %i.cv, align 8, !tbaa !16
+  store <2 x double> <double f0xBFB69105D1310415, double f0x3F8DB3B3A9A676B8>, ptr %i.cv, align 16, !tbaa !16
   %i.cx = getelementptr inbounds nuw i8, ptr %.0173, i64 288
-  store <2 x double> <double f0xBFBA477C4665D2EA, double f0xBFB150DD8DD9D8CB>, ptr %i.cw, align 8, !tbaa !16
+  store <2 x double> <double f0xBFBA477C4665D2EA, double f0xBFB150DD8DD9D8CB>, ptr %i.cw, align 16, !tbaa !16
   %i.cy = getelementptr inbounds nuw i8, ptr %.0173, i64 304
-  store <2 x double> <double f0xBFB69105D131040F, double f0xBFBA477C4665D2E8>, ptr %i.cx, align 8, !tbaa !16
+  store <2 x double> <double f0xBFB69105D131040F, double f0xBFBA477C4665D2E8>, ptr %i.cx, align 16, !tbaa !16
   %i.cz = getelementptr inbounds nuw i8, ptr %.0173, i64 320
-  store <2 x double> <double f0xBFBC337B2D43EB34, double f0xBFB150DD8DD9D8D2>, ptr %i.cy, align 8, !tbaa !16
+  store <2 x double> <double f0xBFBC337B2D43EB34, double f0xBFB150DD8DD9D8D2>, ptr %i.cy, align 16, !tbaa !16
   %i.da = getelementptr inbounds nuw i8, ptr %.0173, i64 336
-  store <2 x double> <double f0xBFA5C53B3ED424D2, double f0xBF8DB3B3A9A67701>, ptr %i.cz, align 8, !tbaa !16
+  store <2 x double> <double f0xBFA5C53B3ED424D2, double f0xBF8DB3B3A9A67701>, ptr %i.cz, align 16, !tbaa !16
   %i.db = getelementptr inbounds nuw i8, ptr %.0173, i64 352
-  store <2 x double> <double f0xBFBA477C4665D2F0, double f0xBFA5C53B3ED424C1>, ptr %i.da, align 8, !tbaa !16
-  store <2 x double> <double f0x3FA5C53B3ED424D4, double f0xBFBA477C4665D2E6>, ptr %i.db, align 8, !tbaa !16
+  store <2 x double> <double f0xBFBA477C4665D2F0, double f0xBFA5C53B3ED424C1>, ptr %i.da, align 16, !tbaa !16
+  store <2 x double> <double f0x3FA5C53B3ED424D4, double f0xBFBA477C4665D2E6>, ptr %i.db, align 16, !tbaa !16
   %i.dc = load double, ptr getelementptr inbounds nuw (i8, ptr @enwindow, i64 1984), align 16, !tbaa !16 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.dd = load double, ptr @enwindow, align 16, !tbaa !16 ; 3 uses
@@ -728,7 +728,7 @@ define dso_local void @mdct_init48() local_unnamed_addr #2 !guid !48 {
   %i.ft = getelementptr inbounds nuw i8, ptr %.1161236, i64 128
   store double %i.fs, ptr %i.fq, align 8, !tbaa !16
   %.3167.1 = getelementptr inbounds nuw i8, ptr %.1165235, i64 144
-  %i.fu = load double, ptr %.3167.1, align 8, !tbaa !16
+  %i.fu = load double, ptr %.3167.1, align 16, !tbaa !16
   %i.fv = fdiv double %i.fu, %i.dc
   %i.fw = getelementptr inbounds nuw i8, ptr %.1161236, i64 136
   store double %i.fv, ptr %i.ft, align 8, !tbaa !16
@@ -738,7 +738,7 @@ define dso_local void @mdct_init48() local_unnamed_addr #2 !guid !48 {
   %i.fz = getelementptr inbounds nuw i8, ptr %.1161236, i64 144
   store double %i.fy, ptr %i.fw, align 8, !tbaa !16
   %.3167.3 = getelementptr inbounds nuw i8, ptr %.1165235, i64 160
-  %i.ga = load double, ptr %.3167.3, align 8, !tbaa !16
+  %i.ga = load double, ptr %.3167.3, align 16, !tbaa !16
   %i.gb = fdiv double %i.ga, %i.dc
   %i.gc = getelementptr inbounds nuw i8, ptr %.1161236, i64 152
   store double %i.gb, ptr %i.fz, align 8, !tbaa !16
@@ -748,7 +748,7 @@ define dso_local void @mdct_init48() local_unnamed_addr #2 !guid !48 {
   %i.gf = getelementptr inbounds nuw i8, ptr %.1161236, i64 160
   store double %i.ge, ptr %i.gc, align 8, !tbaa !16
   %.3167.5 = getelementptr inbounds nuw i8, ptr %.1165235, i64 176
-  %i.gg = load double, ptr %.3167.5, align 8, !tbaa !16
+  %i.gg = load double, ptr %.3167.5, align 16, !tbaa !16
   %i.gh = fdiv double %i.gg, %i.dc
   %i.gi = getelementptr inbounds nuw i8, ptr %.1161236, i64 168
   store double %i.gh, ptr %i.gf, align 8, !tbaa !16

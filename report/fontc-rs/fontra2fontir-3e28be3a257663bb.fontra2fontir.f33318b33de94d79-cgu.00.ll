@@ -204,7 +204,7 @@ _RINvXs0_NvXNvNtCskSxPPlr6ODt_13fontra2fontir6fontrass_1__NtBb_19DecomposedTrans
   %.sroa.17.0 = phi double [ %.sroa.025.0.i, %bb.ar ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.x ], [ undef, %bb.ac ], [ undef, %bb.am ], [ undef, %bb.ao ], [ undef, %bb.aq ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.v ], [ undef, %bb.aa ], [ undef, %bb.af ], [ undef, %bb.ak ], [ undef, %bb.ah ]
   %.sroa.1643.0 = phi double [ %.sroa.018.0.i, %bb.ar ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.x ], [ undef, %bb.ac ], [ undef, %bb.am ], [ undef, %bb.ao ], [ undef, %bb.aq ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.v ], [ undef, %bb.aa ], [ undef, %bb.af ], [ undef, %bb.ak ], [ undef, %bb.ah ]
   %.sroa.15.0 = phi double [ %.sroa.011.0.i, %bb.ar ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.s ], [ undef, %bb.x ], [ undef, %bb.ac ], [ undef, %bb.am ], [ undef, %bb.ao ], [ undef, %bb.aq ], [ undef, %bb.l ], [ undef, %bb.q ], [ undef, %bb.v ], [ undef, %bb.aa ], [ undef, %bb.af ], [ undef, %bb.ak ], [ undef, %bb.ah ]
-  %.sroa.5.0 = phi ptr [ %i.cl, %bb.ar ], [ %i.ca, %bb.i ], [ %i.cp, %bb.n ], [ %i.dc, %bb.s ], [ %i.dp, %bb.x ], [ %i.ec, %bb.ac ], [ %i.fc, %bb.am ], [ %i.fi, %bb.ao ], [ %i.fn, %bb.aq ], [ %i.ci, %bb.l ], [ %i.cx, %bb.q ], [ %i.dk, %bb.v ], [ %i.dx, %bb.aa ], [ %i.ek, %bb.af ], [ %i.ex, %bb.ak ], [ %i.ep, %bb.ah ] ; 6 uses
+  %.sroa.5.0 = phi ptr [ %i.cl, %bb.ar ], [ %i.ca, %bb.i ], [ %i.cp, %bb.n ], [ %i.dc, %bb.s ], [ %i.dp, %bb.x ], [ %i.ec, %bb.ac ], [ %i.fc, %bb.am ], [ %i.fi, %bb.ao ], [ %i.fn, %bb.aq ], [ %i.ci, %bb.l ], [ %i.cx, %bb.q ], [ %i.dk, %bb.v ], [ %i.dx, %bb.aa ], [ %i.ek, %bb.af ], [ %i.ex, %bb.ak ], [ %i.ep, %bb.ah ] ; 5 uses
   %i.fs = phi i1 [ true, %bb.ar ], [ false, %bb.i ], [ false, %bb.n ], [ false, %bb.s ], [ false, %bb.x ], [ false, %bb.ac ], [ false, %bb.am ], [ false, %bb.ao ], [ false, %bb.aq ], [ false, %bb.l ], [ false, %bb.q ], [ false, %bb.v ], [ false, %bb.aa ], [ false, %bb.af ], [ false, %bb.ak ], [ false, %bb.ah ]
   %.sink.i = phi i1 [ false, %bb.ar ], [ true, %bb.i ], [ true, %bb.n ], [ true, %bb.s ], [ true, %bb.x ], [ true, %bb.ac ], [ true, %bb.am ], [ true, %bb.ao ], [ true, %bb.aq ], [ true, %bb.l ], [ true, %bb.q ], [ true, %bb.v ], [ true, %bb.aa ], [ true, %bb.af ], [ true, %bb.ak ], [ true, %bb.ah ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.av)
@@ -212,7 +212,7 @@ _RINvXs0_NvXNvNtCskSxPPlr6ODt_13fontra2fontir6fontrass_1__NtBb_19DecomposedTrans
   %i.fu = add i8 %i.ft, 1
   store i8 %i.fu, ptr %i.bm, align 8
   %i.fv = invoke fastcc noundef align 8 ptr @_RNvMs3_NtCs2xcxdQoJA8F_10serde_json2deINtB5_12DeserializerNtNtB7_4read7StrReadE7end_seqCskSxPPlr6ODt_13fontra2fontir(ptr noalias nofree noundef align 8 dereferenceable(56) %1)
-          to label %bb.av unwind label %bb.at     ; 4 uses
+          to label %bb.av unwind label %bb.at     ; 3 uses
 
 bb.as:                                            ; preds = %bb.ba, %bb.g
   %.sink = phi ptr [ %i.fz, %bb.ba ], [ %i.bu, %bb.g ]
@@ -231,15 +231,13 @@ bb.au:                                            ; preds = %bb.at
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCskSxPPlr6ODt_13fontra2fontir6fontra19DecomposedTransformNtNtCs2xcxdQoJA8F_10serde_json5error5ErrorEEB11_.exit unwind label %bb.ay
 
 bb.av:                                            ; preds = %_RINvXs0_NvXNvNtCskSxPPlr6ODt_13fontra2fontir6fontrass_1__NtBb_19DecomposedTransformNtNtCs7N5MyPZKytm_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1l_7Visitor9visit_seqINtNtCs2xcxdQoJA8F_10serde_json2de9SeqAccessNtNtB2Z_4read7StrReadEEBd_.exit
+  %.not167 = icmp eq ptr %i.fv, null              ; 2 uses
   br i1 %.sink.i, label %bb.ax, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
-  %.not26 = icmp eq ptr %i.fv, null
-  br i1 %.not26, label %.thread108, label %.thread97, !prof !26
+  br i1 %.not167, label %.thread108, label %.thread97, !prof !26
 
 bb.ax:                                            ; preds = %bb.av
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0) ]
-  %.not167 = icmp eq ptr %i.fv, null
   br i1 %.not167, label %.thread97, label %bb.az, !prof !26
 
 bb.ay:                                            ; preds = %bb.dt, %bb.au

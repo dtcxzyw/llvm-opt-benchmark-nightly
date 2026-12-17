@@ -204,14 +204,14 @@ _RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboA
 _RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_seqINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB36_4read7StrReadEEBf_.exit: ; preds = %bb.w, %bb.y, %bb.r, %bb.u, %bb.n, %bb.p, %bb.i, %bb.l, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i, %bb.z, %bb.aa, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i
   %.sroa.13.0 = phi i8 [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ %i.cl, %bb.aa ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i ], [ undef, %bb.z ], [ undef, %bb.l ], [ undef, %bb.p ], [ undef, %bb.u ], [ undef, %bb.y ], [ undef, %bb.w ]
   %.sroa.1251.0 = phi i64 [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i ], [ undef, %bb.i ], [ undef, %bb.n ], [ undef, %bb.r ], [ %i.cz, %bb.aa ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i ], [ undef, %bb.z ], [ undef, %bb.l ], [ undef, %bb.p ], [ undef, %bb.u ], [ undef, %bb.y ], [ undef, %bb.w ]
-  %.sroa.050.0.in = phi ptr [ %i.cj, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i ], [ %i.az, %bb.i ], [ %i.bo, %bb.n ], [ %i.ca, %bb.r ], [ %i.bv, %bb.aa ], [ %i.da, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i ], [ %i.cy, %bb.z ], [ %i.bh, %bb.l ], [ %i.bv, %bb.p ], [ %i.ci, %bb.u ], [ %i.cw, %bb.y ], [ %i.cp, %bb.w ] ; 5 uses
+  %.sroa.050.0.in = phi ptr [ %i.cj, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i ], [ %i.az, %bb.i ], [ %i.bo, %bb.n ], [ %i.ca, %bb.r ], [ %i.bv, %bb.aa ], [ %i.da, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i ], [ %i.cy, %bb.z ], [ %i.bh, %bb.l ], [ %i.bv, %bb.p ], [ %i.ci, %bb.u ], [ %i.cw, %bb.y ], [ %i.cp, %bb.w ] ; 4 uses
   %.sink.i = phi i8 [ 2, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit.i ], [ 2, %bb.i ], [ 2, %bb.n ], [ 2, %bb.r ], [ %i.bk, %bb.aa ], [ 2, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9SeqAccess12next_elementjECs2JiOgHzbbc7_10tokenizers.exit27.i ], [ 2, %bb.z ], [ 2, %bb.l ], [ 2, %bb.p ], [ 2, %bb.u ], [ 2, %bb.y ], [ 2, %bb.w ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
   %i.db = load i8, ptr %i.al, align 8, !noundef !4
   %i.dc = add i8 %i.db, 1
   store i8 %i.dc, ptr %i.al, align 8
   %i.dd = invoke fastcc noundef align 8 ptr @_RNvMs3_NtCs5PtHgSLqj5O_10serde_json2deINtB5_12DeserializerNtNtB7_4read7StrReadE7end_seqCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef align 8 dereferenceable(56) %1)
-          to label %bb.ac unwind label %bb.ab     ; 9 uses
+          to label %bb.ac unwind label %bb.ab     ; 8 uses
 
 bb.ab:                                            ; preds = %_RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_seqINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB36_4read7StrReadEEBf_.exit
   %i.de = landingpad { ptr, i32 }
@@ -221,15 +221,13 @@ bb.ab:                                            ; preds = %_RINvXs0_NvXNvNtNtC
 
 bb.ac:                                            ; preds = %_RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_seqINtNtCs5PtHgSLqj5O_10serde_json2de9SeqAccessNtNtB36_4read7StrReadEEBf_.exit
   %i.df = icmp eq i8 %.sink.i, 2
+  %.not105 = icmp eq ptr %i.dd, null              ; 2 uses
   br i1 %i.df, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %.not35 = icmp eq ptr %i.dd, null
-  br i1 %.not35, label %select.unfold, label %.thread
+  br i1 %.not105, label %select.unfold, label %.thread
 
 bb.ae:                                            ; preds = %bb.ac
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.050.0.in) ]
-  %.not105 = icmp eq ptr %i.dd, null
   br i1 %.not105, label %.thread, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ab, %bb.cr
@@ -632,14 +630,14 @@ bb.cq:                                            ; preds = %bb.cp
 _RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_mapINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB36_4read7StrReadEEBf_.exit: ; preds = %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i, %bb.ck, %bb.cq, %bb.cp, %bb.bb, %bb.bi, %.loopexit302.i, %bb.bp, %bb.bw, %.loopexit.i42, %bb.cc, %bb.cj, %bb.cn
   %.sroa.19.0 = phi i8 [ undef, %bb.bb ], [ undef, %bb.cj ], [ undef, %.loopexit302.i ], [ undef, %bb.bi ], [ undef, %bb.bp ], [ undef, %bb.ck ], [ undef, %.loopexit.i42 ], [ undef, %bb.bw ], [ undef, %bb.cc ], [ %..sroa.049.0.i, %bb.cq ], [ undef, %bb.cn ], [ %.sroa.049.0.i, %bb.cp ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i ]
   %.sroa.18.0 = phi i64 [ undef, %bb.bb ], [ undef, %bb.cj ], [ undef, %.loopexit302.i ], [ undef, %bb.bi ], [ undef, %bb.bp ], [ undef, %bb.ck ], [ undef, %.loopexit.i42 ], [ undef, %bb.bw ], [ undef, %bb.cc ], [ %., %bb.cq ], [ undef, %bb.cn ], [ %.sroa.427.0197.i, %bb.cp ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i ], [ undef, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i ]
-  %.sroa.063.0 = phi i64 [ %i.hc, %bb.bb ], [ %i.kd, %bb.cj ], [ %i.hw, %.loopexit302.i ], [ %i.hi, %bb.bi ], [ %i.ib, %bb.bp ], [ %i.ki, %bb.ck ], [ %i.ji, %.loopexit.i42 ], [ %i.iu, %bb.bw ], [ %i.jl, %bb.cc ], [ %..sroa.044.0.i, %bb.cq ], [ %i.kn, %bb.cn ], [ %.sroa.044.0.i, %bb.cp ], [ %i.kc, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i ], [ %i.is, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i ] ; 3 uses
+  %.sroa.063.0 = phi i64 [ %i.hc, %bb.bb ], [ %i.kd, %bb.cj ], [ %i.hw, %.loopexit302.i ], [ %i.hi, %bb.bi ], [ %i.ib, %bb.bp ], [ %i.ki, %bb.ck ], [ %i.ji, %.loopexit.i42 ], [ %i.iu, %bb.bw ], [ %i.jl, %bb.cc ], [ %..sroa.044.0.i, %bb.cq ], [ %i.kn, %bb.cn ], [ %.sroa.044.0.i, %bb.cp ], [ %i.kc, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i ], [ %i.is, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i ] ; 2 uses
   %.sink.i41 = phi i8 [ 2, %bb.bb ], [ 2, %bb.cj ], [ 2, %.loopexit302.i ], [ 2, %bb.bi ], [ 2, %bb.bp ], [ 2, %bb.ck ], [ 2, %.loopexit.i42 ], [ 2, %bb.bw ], [ 2, %bb.cc ], [ %...sroa.04.0.i, %bb.cq ], [ 2, %bb.cn ], [ %..sroa.04.0.i, %bb.cp ], [ 2, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit.i ], [ 2, %_RINvYINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB8_4read7StrReadENtNtCsboAIIHEtPkY_10serde_core2de9MapAccess10next_valuejECs2JiOgHzbbc7_10tokenizers.exit89.i ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   %i.kw = load i8, ptr %i.ap, align 8, !noundef !4
   %i.kx = add i8 %i.kw, 1
   store i8 %i.kx, ptr %i.ap, align 8
   %i.ky = invoke fastcc noundef align 8 ptr @_RNvMs3_NtCs5PtHgSLqj5O_10serde_json2deINtB5_12DeserializerNtNtB7_4read7StrReadE7end_mapCs2JiOgHzbbc7_10tokenizers(ptr noalias noundef align 8 dereferenceable(56) %1)
-          to label %bb.cs unwind label %bb.cr     ; 9 uses
+          to label %bb.cs unwind label %bb.cr     ; 8 uses
 
 bb.cr:                                            ; preds = %_RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_mapINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB36_4read7StrReadEEBf_.exit
   %i.kz = landingpad { ptr, i32 }
@@ -651,16 +649,13 @@ bb.cr:                                            ; preds = %_RINvXs0_NvXNvNtNtC
 bb.cs:                                            ; preds = %_RINvXs0_NvXNvNtNtCs2JiOgHzbbc7_10tokenizers5utils10truncations1_1__NtBb_16TruncationParamsNtNtCsboAIIHEtPkY_10serde_core2de11Deserialize11deserializeNtB6_9___VisitorNtB1s_7Visitor9visit_mapINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB36_4read7StrReadEEBf_.exit
   %i.lb = inttoptr i64 %.sroa.063.0 to ptr        ; 3 uses
   %i.lc = icmp eq i8 %.sink.i41, 2
+  %.not104 = icmp eq ptr %i.ky, null              ; 2 uses
   br i1 %i.lc, label %bb.cu, label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs
-  %.not = icmp eq ptr %i.ky, null
-  br i1 %.not, label %select.unfold, label %.thread
+  br i1 %.not104, label %select.unfold, label %.thread
 
 bb.cu:                                            ; preds = %bb.cs
-  %6 = icmp ne i64 %.sroa.063.0, 0
-  call void @llvm.assume(i1 %6)
-  %.not104 = icmp eq ptr %i.ky, null
   br i1 %.not104, label %.thread, label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu

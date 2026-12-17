@@ -205,17 +205,16 @@ bb.h:                                             ; preds = %bb.g, %_RNvXs_NtNtN
   br i1 %i.bc, label %_RNCNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x7modules3lnk6parserNtB6_9LnkParser25parse_link_target_id_list0Bc_.exit.thread, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %4 = extractvalue { ptr, i64 } %i.bb, 0         ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
-  %5 = extractvalue { ptr, i64 } %i.bb, 1         ; 2 uses
+  %4 = extractvalue { ptr, i64 } %i.bb, 1         ; 2 uses
+  %5 = extractvalue { ptr, i64 } %i.bb, 0
   %i.bd = zext i16 %.sroa.0.0.lcssa.i166.i to i64
   %i.be = call i64 @llvm.usub.sat.i64(i64 %i.bd, i64 2)
-  %..i169.i = call noundef range(i64 0, 65536) i64 @llvm.umin.i64(i64 %5, i64 range(i64 0, 65536) %i.be)
+  %..i169.i = call noundef range(i64 0, 65536) i64 @llvm.umin.i64(i64 %4, i64 range(i64 0, 65536) %i.be)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !2103
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !2103
   %i.bf = call noundef i64 @_RINvNtCsgkljs906P5b_3nom5bytes4takejRShINtNtB4_5error5ErrorBy_EECs7gfv9tzbXmh_6yara_x(i64 noundef %..i169.i), !noalias !2109
   store i64 %i.bf, ptr %i.e, align 8, !noalias !2103
-  call void @_RINvXs3_NtCsgkljs906P5b_3nom5bytesINtB6_4TakeINtNtB8_5error5ErrorRShEEINtNtB8_8internal6ParserB11_E7processINtB19_7OutputMNtB19_4EmitB1W_NtB19_8CompleteEECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.f, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %4, i64 noundef %5), !noalias !2109
+  call void @_RINvXs3_NtCsgkljs906P5b_3nom5bytesINtB6_4TakeINtNtB8_5error5ErrorRShEEINtNtB8_8internal6ParserB11_E7processINtB19_7OutputMNtB19_4EmitB1W_NtB19_8CompleteEECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.f, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %4), !noalias !2109
   %i.bg = load i64, ptr %i.f, align 8, !range !14, !noalias !2103, !noundef !4
   %i.bh = trunc nuw i64 %i.bg to i1
   %.sroa.0136.0.copyload.i = load ptr, ptr %i.ak, align 8, !noalias !2103 ; 2 uses
