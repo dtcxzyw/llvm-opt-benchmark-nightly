@@ -205,7 +205,7 @@ _RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library1
   %.pre10.i = load i64, ptr %.56.val, align 8, !noalias !3459
   %i.n = add i64 %.pre10.i, 1
   store i64 %i.n, ptr %.56.val, align 8, !noalias !3459
-  br label %1
+  br label %bb.m
 
 bb.d:                                             ; preds = %bb.f
   %i.o = landingpad { ptr, i32 }
@@ -234,7 +234,7 @@ _RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library1
   %.sroa.8.0.copyload5 = load i64, ptr %.sroa.8.0..sroa_idx4, align 8, !alias.scope !3459 ; 3 uses
   store i64 0, ptr %.56.val, align 8, !noalias !3459
   %.not = icmp eq ptr %.sroa.0.0.copyload1, null
-  br i1 %.not, label %1, label %bb.g
+  br i1 %.not, label %bb.m, label %bb.g
 
 bb.g:                                             ; preds = %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !3461
@@ -328,13 +328,8 @@ _RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library1
   %i.al = getelementptr inbounds nuw [24 x i8], ptr %i.ak, i64 %.sroa.01.145.i.i22
   br label %bb.m
 
-1:                                                ; preds = %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit.thread, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit
-  %.sroa.6.017 = phi ptr [ %i.m, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit.thread ], [ %.sroa.6.0.copyload3, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.017) ]
-  br label %bb.m
-
-bb.m:                                             ; preds = %1, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_slow_pathCsibhcYuwTAtB_13typst_realize.exit
-  %.sroa.0.0 = phi ptr [ %i.al, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_slow_pathCsibhcYuwTAtB_13typst_realize.exit ], [ %.sroa.6.017, %1 ]
+bb.m:                                             ; preds = %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit.thread, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_slow_pathCsibhcYuwTAtB_13typst_realize.exit
+  %.sroa.0.0 = phi ptr [ %i.al, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_slow_pathCsibhcYuwTAtB_13typst_realize.exit ], [ %i.m, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit.thread ], [ %.sroa.6.0.copyload3, %_RNvMCsauuqoTeRoFb_11typed_arenaINtB2_5ArenaNtNtNtCsdaEETE4DqmE_13typst_library11foundations7content7ContentE15alloc_fast_pathCsibhcYuwTAtB_13typst_realize.exit ]
   ret ptr %.sroa.0.0
 }
 

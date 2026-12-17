@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %_RINvNtCs7Pmzcgb9ET
 
 bb.e:                                             ; preds = %.noexc.us
   %.sroa.0.0.copyload.i.us = load i64, ptr %i.p, align 8, !noalias !3103 ; 8 uses
-  %.sroa.5.0.copyload.i.us = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !3103 ; 8 uses
+  %.sroa.5.0.copyload.i.us = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !3103 ; 7 uses
   %.sroa.6.0.copyload.i.us = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !3103 ; 4 uses
   %i.y = icmp sgt i64 %.sroa.6.0.copyload.i.us, -1
   call void @llvm.assume(i1 %i.y)
@@ -230,7 +230,6 @@ bb.g:                                             ; preds = %_RNvXNtNtCs14oev6Pc
   store i64 %.sroa.028.099.us, ptr %i.b, align 8
   store ptr %.sroa.8.098.us, ptr %.sroa.8.0..sroa_idx, align 8
   store i64 %.sroa.12.097.us, ptr %.sroa.12.0..sroa_idx, align 8
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0.copyload.i.us) ]
   invoke void @_RNvNtNtCs14oev6PcGN6_12con_ron_core8frontend8export_c10chunk_step(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.c, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1776) %1, ptr noalias nofree noundef nonnull align 8 dereferenceable(5008) %2, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.f, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.b, i64 noundef %.sroa.01.0101.us, i64 noundef %.sroa.03.0100.us, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.5.0.copyload.i.us, i64 noundef %.sroa.6.0.copyload.i.us)
           to label %bb.h unwind label %.loopexit.split.us
 

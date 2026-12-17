@@ -143,7 +143,7 @@ bb.d:                                             ; preds = %bb.c
   %i.o = load i64, ptr %i.a, align 8, !range !7, !noalias !38, !noundef !5 ; 2 uses
   %i.p = icmp eq i64 %i.o, -1
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.r = load ptr, ptr %i.q, align 8, !noalias !40 ; 6 uses
+  %i.r = load ptr, ptr %i.q, align 8, !noalias !40 ; 5 uses
   br i1 %i.p, label %_RINvXs5_NtCsi8sRyZZx6Wq_10serde_json2deQINtB6_12DeserializerNtNtB8_4read7StrReadENtNtCsePUspIjoSTD_10serde_core2de12Deserializer18deserialize_optionINtNtB1j_5impls13OptionVisitorNtNtCsbqH9stoieM8_5alloc6string6StringEECsgamQOnaNDe8_14cargo_metadata.exit.thread70, label %bb.f
 
 _RINvXs5_NtCsi8sRyZZx6Wq_10serde_json2deQINtB6_12DeserializerNtNtB8_4read7StrReadENtNtCsePUspIjoSTD_10serde_core2de12Deserializer18deserialize_optionINtNtB1j_5impls13OptionVisitorNtNtCsbqH9stoieM8_5alloc6string6StringEECsgamQOnaNDe8_14cargo_metadata.exit.thread70: ; preds = %bb.d
@@ -184,8 +184,7 @@ _RINvXs5_NtCsi8sRyZZx6Wq_10serde_json2deQINtB6_12DeserializerNtNtB8_4read7StrRea
   br label %bb.t
 
 bb.g:                                             ; preds = %bb.j, %bb.f
-  %.sroa.046.0 = phi ptr [ %i.r, %bb.f ], [ %.sroa.046.1.ph, %bb.j ] ; 7 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.046.0), "nonnull"(ptr %i.r) ]
+  %.sroa.046.0 = phi ptr [ %i.r, %bb.f ], [ %.sroa.046.1.ph, %bb.j ] ; 6 uses
   %i.y = icmp eq ptr %.sroa.046.0, %i.w
   br i1 %i.y, label %.lr.ph.split.preheader.i.i.i.i, label %bb.h
 

@@ -204,10 +204,9 @@ bb.dp:                                            ; preds = %bb.al
           to label %bb.am unwind label %bb.x, !noalias !2841
 
 bb.dq:                                            ; preds = %bb.am
-  %i.ow = extractelement <2 x ptr> %i.dr, i64 1   ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ow) ]
-  %i.ox = extractelement <2 x ptr> %i.dr, i64 0
-  invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCs1LivM9IBWqb_12object_store6upload15MultipartUploadEL_EECs92BnbMq7p8c_15influxdb3_write(ptr %i.ox, ptr nonnull %i.ow) #34
+  %i.ow = extractelement <2 x ptr> %i.dr, i64 0
+  %i.ox = extractelement <2 x ptr> %i.dr, i64 1
+  invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCs1LivM9IBWqb_12object_store6upload15MultipartUploadEL_EECs92BnbMq7p8c_15influxdb3_write(ptr %i.ow, ptr %i.ox) #34
           to label %.body26.i unwind label %bb.x, !noalias !2841
 
 bb.dr:                                            ; preds = %.body.i

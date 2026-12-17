@@ -204,7 +204,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
-  br label %3
+  br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !1518
@@ -510,12 +510,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   %i.by = icmp eq i16 %.sroa.0.2, -1
-  br i1 %i.by, label %3, label %bb.af
-
-3:                                                ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit
-  %.sroa.182.220 = phi ptr [ %i.w, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread ], [ %.sroa.182.2, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220) ]
-  br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
+  br i1 %i.by, label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit, label %bb.af
 
 bb.af:                                            ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit
   %.sroa.6.i.sroa.5.0..sroa.6.0..sroa_idx3.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 3
@@ -561,8 +556,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i = select i1 %i.ck, ptr %i.cl, ptr null
   br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
 
-_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit: ; preds = %bb.ai, %bb.ah, %3, %bb.aj
-  %.sroa.0.0.i = phi ptr [ %.sroa.182.220, %3 ], [ %spec.select.i, %bb.aj ], [ %i.cf, %bb.ah ], [ null, %bb.ai ]
+_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit: ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread, %bb.ai, %bb.ah, %bb.aj
+  %.sroa.0.0.i = phi ptr [ null, %bb.ai ], [ %spec.select.i, %bb.aj ], [ %i.cf, %bb.ah ], [ %i.w, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread ], [ %.sroa.182.2, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r)
   ret ptr %.sroa.0.0.i
 }
@@ -612,7 +607,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
-  br label %3
+  br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !1548
@@ -918,12 +913,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   %i.by = icmp eq i16 %.sroa.0.2, -1
-  br i1 %i.by, label %3, label %bb.af
-
-3:                                                ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit
-  %.sroa.182.220 = phi ptr [ %i.w, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread ], [ %.sroa.182.2, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220) ]
-  br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
+  br i1 %i.by, label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit, label %bb.af
 
 bb.af:                                            ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit
   %.sroa.6.i.sroa.5.0..sroa.6.0..sroa_idx3.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 3
@@ -969,8 +959,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i = select i1 %i.ck, ptr %i.cl, ptr null
   br label %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit
 
-_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit: ; preds = %bb.ai, %bb.ah, %3, %bb.aj
-  %.sroa.0.0.i = phi ptr [ %.sroa.182.220, %3 ], [ %spec.select.i, %bb.aj ], [ %i.cf, %bb.ah ], [ null, %bb.ai ]
+_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator15encode_store_vt.exit: ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread, %bb.ai, %bb.ah, %bb.aj
+  %.sroa.0.0.i = phi ptr [ null, %bb.ai ], [ %spec.select.i, %bb.aj ], [ %i.cf, %bb.ah ], [ %i.w, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread ], [ %.sroa.182.2, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r)
   ret ptr %.sroa.0.0.i
 }
@@ -1373,14 +1363,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 21 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 13 uses
@@ -1432,7 +1422,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !11541
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !11542
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !11541
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11540
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !11543
@@ -1717,7 +1711,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !11543
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !11543
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11540
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.y, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.ci, %bb.ad ], [ %i.ce, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bw, %bb.z ], [ %i.bs, %bb.y ], [ %i.bp, %bb.w ]
@@ -1738,20 +1736,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11540
   %i.cj = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.cj, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.222.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11540
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.222.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.222.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.222.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i
+  br i1 %i.cj, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -1811,8 +1796,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cu, ptr %i.cv, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.222.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.cq, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F32StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.cq, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !11540
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !11535
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !11535
@@ -2215,14 +2200,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 21 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 13 uses
@@ -2274,7 +2259,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !11708
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !11709
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !11708
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11707
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !11710
@@ -2559,7 +2548,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !11710
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !11710
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11707
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.y, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.ci, %bb.ad ], [ %i.ce, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bw, %bb.z ], [ %i.bs, %bb.y ], [ %i.bp, %bb.w ]
@@ -2580,20 +2573,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11707
   %i.cj = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.cj, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.222.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !11707
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.222.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.222.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.222.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i
+  br i1 %i.cj, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -2653,8 +2633,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cu, ptr %i.cv, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.222.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.cq, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8F64StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.cq, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !11707
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !11702
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !11702
@@ -3057,14 +3037,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 20 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 12 uses
@@ -3116,7 +3096,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !12255
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !12256
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !12255
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12254
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !12257
@@ -3398,7 +3382,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !12257
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !12257
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12254
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.cg, %bb.ad ], [ %i.cc, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bu, %bb.z ], [ %i.bp, %bb.w ]
@@ -3419,20 +3407,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12254
   %i.ch = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.ch, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.220.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12254
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.220.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.220.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i
+  br i1 %i.ch, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -3492,8 +3467,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cs, ptr %i.ct, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.220.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I32StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !12254
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !12249
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !12249
@@ -3896,14 +3871,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 20 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 12 uses
@@ -3955,7 +3930,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !12744
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !12745
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !12744
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12743
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !12746
@@ -4237,7 +4216,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !12746
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !12746
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12743
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.cg, %bb.ad ], [ %i.cc, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bu, %bb.z ], [ %i.bp, %bb.w ]
@@ -4258,20 +4241,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12743
   %i.ch = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.ch, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.220.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12743
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.220.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.220.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i
+  br i1 %i.ch, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -4331,8 +4301,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cs, ptr %i.ct, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.220.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store8I64StoreEBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !12743
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !12738
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !12738
@@ -4735,14 +4705,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 20 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 12 uses
@@ -4794,7 +4764,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !12979
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !12980
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !12979
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12978
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !12981
@@ -5076,7 +5050,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !12981
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !12981
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12978
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.cg, %bb.ad ], [ %i.cc, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bu, %bb.z ], [ %i.bp, %bb.w ]
@@ -5097,20 +5075,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12978
   %i.ch = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.ch, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.220.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !12978
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.220.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.220.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i
+  br i1 %i.ch, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -5170,8 +5135,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cs, ptr %i.ct, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.220.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store9I64Store8EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !12978
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !12973
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !12973
@@ -5574,14 +5539,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 20 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 12 uses
@@ -5633,7 +5598,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !13324
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !13325
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !13324
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13323
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !13326
@@ -5915,7 +5884,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !13326
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !13326
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13323
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.cg, %bb.ad ], [ %i.cc, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bu, %bb.z ], [ %i.bp, %bb.w ]
@@ -5936,20 +5909,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13323
   %i.ch = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.ch, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.220.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13323
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.220.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.220.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i
+  br i1 %i.ch, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -6009,8 +5969,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cs, ptr %i.ct, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.220.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store16EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !13323
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !13318
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !13318
@@ -6033,14 +5993,14 @@ bb.a:
   %i.f = alloca [24 x i8], align 8                ; 7 uses
   %i.g = alloca [24 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 20 uses
-  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 8 uses
+  %.sroa.12.i.i.i = alloca [7 x i8], align 1      ; 9 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
   %i.j = alloca [24 x i8], align 8                ; 8 uses
-  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 6 uses
-  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 6 uses
+  %.sroa.3.i.sroa.4.i.i = alloca [5 x i8], align 1 ; 7 uses
+  %.sroa.546.i.i.i = alloca [16 x i8], align 8    ; 7 uses
   %i.k = alloca [32 x i8], align 8                ; 10 uses
   %i.l = alloca [24 x i8], align 8                ; 6 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 9 uses
   %i.n = alloca [16 x i8], align 8                ; 8 uses
   %i.o = alloca [16 x i8], align 8                ; 8 uses
   %i.p = alloca [8 x i8], align 8                 ; 12 uses
@@ -6092,7 +6052,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   store i8 24, ptr %i.d, align 8, !noalias !13376
   %i.ag = call noundef nonnull align 8 ptr @_RNvMNtCsefoF4u9kbII_5wasmi5errorNtB2_5Error9from_kind(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(112) %i.d), !noalias !13377
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !13376
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13375
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !13378
@@ -6374,7 +6338,11 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   %.sroa.182.2.i.ph.i = phi ptr [ %i.ba, %bb.l ], [ %i.bi, %bb.r ], [ %i.ak, %bb.d ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !13378
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !13378
-  br label %.sink.split.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13375
+  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i
 
 _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i: ; preds = %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.w
   %.sroa.182.0.copyload.i19.i = phi ptr [ %i.cg, %bb.ad ], [ %i.cc, %bb.ac ], [ %.sroa.182.0.copyload.i19.pre.i, %bb.aa ], [ %i.bu, %bb.z ], [ %i.bp, %bb.w ]
@@ -6395,20 +6363,7 @@ _RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13375
   %i.ch = icmp eq i16 %.sroa.0.0.copyload.i.pr.i, -1
-  br i1 %i.ch, label %2, label %bb.af
-
-.sink.split.i:                                    ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
-  %.sroa.182.220.i.ph.i = phi ptr [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.3.i.sroa.4.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.546.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !13375
-  br label %2
-
-2:                                                ; preds = %.sink.split.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i
-  %.sroa.182.220.i.i = phi ptr [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.220.i.ph.i, %.sink.split.i ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.182.220.i.i) ]
-  br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i
+  br i1 %i.ch, label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i, label %bb.af
 
 .sink.split24.i:                                  ; preds = %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i, %bb.n, %bb.k
   %.sroa.0.2.i12.ph.i = phi i16 [ %.sroa.0.0.copyload.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread14.i ], [ %i.av, %bb.n ], [ 1000, %bb.k ]
@@ -6468,8 +6423,8 @@ bb.aj:                                            ; preds = %bb.af
   %spec.select.i.i.i = select i1 %i.cs, ptr %i.ct, ptr null
   br label %_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i
 
-_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %2
-  %.sroa.0.0.i.i.i = phi ptr [ %.sroa.182.220.i.i, %2 ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ null, %bb.ai ]
+_RINvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB6_14FuncTranslator12encode_storeNtNtNtB6_2op5store10I64Store32EBc_.exit.i: ; preds = %bb.aj, %bb.ai, %bb.ah, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i
+  %.sroa.0.0.i.i.i = phi ptr [ null, %bb.ai ], [ %spec.select.i.i.i, %bb.aj ], [ %i.co, %bb.ah ], [ %i.ag, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.thread.i.i ], [ %.sroa.182.0.copyload.i.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.i ], [ %.sroa.182.2.i.ph.i, %_RNvMs4_NtNtNtCsefoF4u9kbII_5wasmi6engine10translator4funcNtB5_14FuncTranslator18choose_store_op_vt.exit.i.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !13375
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !13370
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !13370

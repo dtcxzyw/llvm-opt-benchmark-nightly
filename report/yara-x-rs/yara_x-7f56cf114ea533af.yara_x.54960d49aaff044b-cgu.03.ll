@@ -204,17 +204,16 @@ bb.n:                                             ; preds = %bb.l, %.noexc.i
   br i1 %i.ba, label %_RNvMNtNtNtCs7gfv9tzbXmh_6yara_x7modules3dex6parserNtB2_3Dex15parse_type_list.exit.thread.i, label %bb.o
 
 bb.o:                                             ; preds = %.noexc22.i
-  %3 = extractvalue { ptr, i64 } %i.az, 0         ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
-  %4 = extractvalue { ptr, i64 } %i.az, 1
+  %3 = extractvalue { ptr, i64 } %i.az, 1
+  %4 = extractvalue { ptr, i64 } %i.az, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !5772
   %i.bb = zext nneg i32 %.sroa.0.0.lcssa.i.i.i to i64
   %i.bc = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 %i.bb, ptr %i.bc, align 8, !noalias !5772
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24
-  store ptr %3, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !5772
+  store ptr %4, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !5772
   %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  store i64 %4, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i.i, align 8, !noalias !5772
+  store i64 %3, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i.i, align 8, !noalias !5772
   %.sroa.4.sroa.5.sroa.4.0..sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   store i8 57, ptr %.sroa.4.sroa.5.sroa.4.0..sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx.sroa_idx.i.i, align 8, !noalias !5772
   store ptr %i.w, ptr %i.c, align 8, !noalias !5772

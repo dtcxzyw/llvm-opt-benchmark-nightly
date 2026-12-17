@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 104 ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 112 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1024
-  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 992 ; 2 uses
-  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 1008 ; 2 uses
-  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 992
+  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 1008
+  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 256
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 928
   %i.ax = getelementptr i8, ptr %0, i64 932       ; 4 uses
@@ -534,7 +534,7 @@ bb.aw:                                            ; preds = %bb.av
 Abc_TtMask.exit144:                               ; preds = %bb.au, %bb.av, %.thread44.sink.split.i125, %bb.aw
   %.sink57.i122 = phi i64 [ %i.da, %bb.aw ], [ -1, %bb.au ], [ 0, %.thread44.sink.split.i125 ], [ 0, %bb.av ]
   store i64 %.sink57.i122, ptr %i.ae, align 8, !tbaa !80
-  %i.db = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %indvars.iv ; 7 uses
+  %i.db = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %indvars.iv ; 6 uses
   %i.dc = getelementptr inbounds nuw [64 x i8], ptr %i.c, i64 %indvars.iv ; 3 uses
   %i.dd = call i32 @Sfm_DecPeformDec_rec(ptr noundef nonnull %0, ptr noundef nonnull %i.db, ptr noundef nonnull %i.dc, ptr noundef nonnull %i.e, i32 noundef 0, ptr noundef nonnull %i.b, i32 noundef 1, i32 noundef 0) ; 10 uses
   %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv
@@ -566,15 +566,15 @@ bb.ba:                                            ; preds = %bb.az
 .critedge:                                        ; preds = %bb.az, %bb.ba
   %i.do = icmp slt i32 %i.dd, 2
   store i32 %i.dd, ptr %i.ar, align 8, !tbaa !125
-  %i.dp = getelementptr inbounds nuw i8, ptr %i.db, i64 16 ; 2 uses
+  %2 = load <2 x i64>, ptr %i.db, align 16, !tbaa !80
+  store <2 x i64> %2, ptr %i.as, align 8, !tbaa !80
+  %i.dp = getelementptr inbounds nuw i8, ptr %i.db, i64 16
+  %3 = load <2 x i64>, ptr %i.dp, align 16, !tbaa !80
+  store <2 x i64> %3, ptr %i.at, align 8, !tbaa !80
+  %4 = load ptr, ptr %i.au, align 8, !tbaa !58    ; 2 uses
   br i1 %i.do, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %.critedge
-  %2 = load <2 x i64>, ptr %i.db, align 8, !tbaa !80
-  store <2 x i64> %2, ptr %i.as, align 8, !tbaa !80
-  %3 = load <2 x i64>, ptr %i.dp, align 8, !tbaa !80
-  store <2 x i64> %3, ptr %i.at, align 8, !tbaa !80
-  %4 = load ptr, ptr %i.au, align 8, !tbaa !58
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 240
   %i.ds = call i32 @Sfm_LibImplementSimple(ptr noundef %4, ptr noundef nonnull %i.db, ptr noundef nonnull %i.dc, i32 noundef %i.dd, ptr noundef nonnull %i.dq, ptr noundef nonnull %i.dr) #27 ; 2 uses
@@ -593,12 +593,7 @@ bb.bb:                                            ; preds = %.critedge
   br label %bb.bw
 
 bb.bc:                                            ; preds = %.critedge
-  %5 = load <2 x i64>, ptr %i.db, align 16, !tbaa !80
-  store <2 x i64> %5, ptr %i.as, align 8, !tbaa !80
-  %6 = load <2 x i64>, ptr %i.dp, align 16, !tbaa !80
-  store <2 x i64> %6, ptr %i.at, align 8, !tbaa !80
-  %7 = load ptr, ptr %i.au, align 8, !tbaa !58
-  %i.ed = call i32 @Sfm_LibFindAreaMatch(ptr noundef %7, ptr noundef nonnull %i.db, i32 noundef %i.dd, ptr noundef nonnull %i.f) #27 ; 4 uses
+  %i.ed = call i32 @Sfm_LibFindAreaMatch(ptr noundef %4, ptr noundef nonnull %i.db, i32 noundef %i.dd, ptr noundef nonnull %i.f) #27 ; 4 uses
   %i.ee = icmp eq i32 %i.ed, -1
   br i1 %i.ee, label %bb.bo, label %bb.bd
 
@@ -1001,7 +996,7 @@ bb.bk:                                            ; preds = %bb.bh
   br i1 %i.fb, label %..thread304_crit_edge, label %bb.bl
 
 ..thread304_crit_edge:                            ; preds = %bb.bk
-  %.pre = load i64, ptr %i.eb, align 8, !tbaa !80
+  %.pre = load i64, ptr %i.eb, align 16, !tbaa !80
   br label %.thread304
 
 .thread304:                                       ; preds = %bb.bi, %..thread304_crit_edge

@@ -206,7 +206,7 @@ bb.l:                                             ; preds = %bb.a, %_RNvNtCs8frG
 
 _RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterNtNtCs8frGy5WneL6_4fish8complete16CompleteEntryOptENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvMs8_BS_NtBS_9Completer16short_option_pos0EBU_.exit: ; preds = %_RNCNvMs8_NtCs8frGy5WneL6_4fish8completeNtB7_9Completer16short_option_pos0B9_.exit.i
   %i.bc = getelementptr inbounds nuw i8, ptr %i.an, i64 100
-  %i.bd = load i8, ptr %i.bc, align 2, !range !4, !noundef !5
+  %i.bd = load i8, ptr %i.bc, align 4, !range !4, !noundef !5
   %i.be = trunc nuw i8 %i.bd to i1
   br i1 %i.be, label %.loopexit17, label %bb.m
 
@@ -609,7 +609,7 @@ _RNvXs1i_NtCslLGyqsphxMB_10widestring6utfstrNtB6_8Utf32StrINtNtCs3oUPovFnLWP_4co
 
 .loopexit207.thread.i:                            ; preds = %bb.hq, %.loopexit207.i
   %.sroa.022.0601.i = phi i8 [ %.sroa.022.0.i, %.loopexit207.i ], [ 0, %bb.hq ]
-  %.sroa.023.0599.i = phi ptr [ %.sroa.023.0.i, %.loopexit207.i ], [ inttoptr (i64 4 to ptr), %bb.hq ] ; 3 uses
+  %.sroa.023.0599.i = phi ptr [ %.sroa.023.0.i, %.loopexit207.i ], [ inttoptr (i64 4 to ptr), %bb.hq ] ; 2 uses
   %.sroa.425.0597.i = phi i64 [ %.sroa.425.0.i, %.loopexit207.i ], [ 0, %bb.hq ] ; 2 uses
   %.sroa.027.0596.i = phi ptr [ %.sroa.027.0.i, %.loopexit207.i ], [ inttoptr (i64 4 to ptr), %bb.hq ] ; 2 uses
   %.sroa.428.0595.i = phi i64 [ %.sroa.428.0.i, %.loopexit207.i ], [ 0, %bb.hq ]
@@ -758,7 +758,6 @@ bb.it:                                            ; preds = %bb.ir
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bd, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 24, i1 false), !noalias !1602
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bb), !noalias !1602
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ba), !noalias !1602
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.023.0599.i) ]
   invoke void @_RNvCs5UXtnEuoeIl_11fish_common15unescape_string(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.ba, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sroa.023.0599.i, i64 noundef %.sroa.425.0597.i, i32 noundef 0, i32 2)
           to label %bb.iu unwind label %.thread194.i
 
@@ -912,7 +911,7 @@ bb.js:                                            ; preds = %bb.jr
   br label %bb.jt
 
 bb.jt:                                            ; preds = %bb.js, %.loopexit207.i
-  %.sroa.023.0600.i = phi ptr [ %.sroa.023.0599.i, %bb.js ], [ %.sroa.023.0.i, %.loopexit207.i ] ; 2 uses
+  %.sroa.023.0600.i = phi ptr [ %.sroa.023.0599.i, %bb.js ], [ %.sroa.023.0.i, %.loopexit207.i ]
   %.sroa.425.0598.i = phi i64 [ %.sroa.425.0597.i, %bb.js ], [ %.sroa.425.0.i, %.loopexit207.i ]
   %.sroa.034.1.i = phi i1 [ %.sroa.034.0.i, %bb.js ], [ false, %.loopexit207.i ]
   %.sroa.033.2.i = phi i1 [ %.sroa.033.1.i, %bb.js ], [ true, %.loopexit207.i ]
@@ -950,7 +949,6 @@ bb.jx:                                            ; preds = %bb.jw
   %i.abb = getelementptr i8, ptr %i.gh, i64 -2
   %i.abc = load i8, ptr %i.abb, align 2, !range !4, !noundef !5
   %i.abd = trunc nuw i8 %i.abc to i1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.023.0600.i) ]
   invoke fastcc void @_RNvMs8_NtCs8frGy5WneL6_4fish8completeNtB5_9Completer21complete_param_expand(ptr noalias nofree noundef nonnull align 8 dereferenceable(120) %0, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %.sroa.023.0600.i, i64 noundef %.sroa.425.0598.i, i1 noundef zeroext %.sroa.033.2.i, i1 noundef zeroext %.sroa.034.1.i, i1 noundef zeroext %i.abd)
           to label %bb.jy unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i
 

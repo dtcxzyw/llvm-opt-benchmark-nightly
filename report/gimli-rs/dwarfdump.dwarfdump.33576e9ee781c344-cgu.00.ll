@@ -204,16 +204,30 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.assume(i1 %i.ak)
   %i.al = load i64, ptr %i.ah, align 8, !range !29, !noalias !1838, !noundef !7
   %i.am = icmp samesign ult i64 %i.aj, %i.al
-  br i1 %i.am, label %7, label %bb.y
+  br i1 %i.am, label %.thread76, label %bb.y
 
 bb.l:                                             ; preds = %bb.j
   invoke void @_RNvNtCskKLDkoKarTP_4core4cell22panic_already_borrowed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @394) #26
           to label %bb.n unwind label %bb.o, !noalias !1838
 
+.thread76:                                        ; preds = %bb.k
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %.pre.i = load ptr, ptr %.phi.trans.insert.i, align 8, !alias.scope !1839, !noalias !1838
+  %7 = getelementptr inbounds nuw [24 x i8], ptr %.pre.i, i64 %i.aj
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %7, ptr noundef nonnull align 8 dereferenceable(24) %i.n, i64 24, i1 false), !noalias !1840
+  %8 = add nuw nsw i64 %i.aj, 1
+  store i64 %8, ptr %i.ai, align 8, !alias.scope !1839, !noalias !1838
+  %9 = load ptr, ptr %.phi.trans.insert.i, align 8, !noalias !1838, !nonnull !7, !noundef !7
+  %10 = getelementptr inbounds nuw [24 x i8], ptr %9, i64 %i.aj
+  %.pre10.i = load i64, ptr %5, align 8, !noalias !1838
+  %11 = add i64 %.pre10.i, 1
+  store i64 %11, ptr %5, align 8, !noalias !1838
+  br label %bb.z
+
 bb.m:                                             ; preds = %bb.o
   %i.an = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22, !noalias !1839
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22, !noalias !1840
   unreachable
 
 bb.n:                                             ; preds = %bb.l
@@ -223,24 +237,24 @@ bb.o:                                             ; preds = %bb.l
   %i.ao = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEECs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.n) #21
-          to label %.body.thread unwind label %bb.m, !noalias !1839
+          to label %.body.thread unwind label %bb.m, !noalias !1840
 
 bb.p:                                             ; preds = %bb.h
   unreachable
 
 bb.q:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !1840
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !1841
   invoke void @_RNvXs8_NtNtCs9Jn0q30Ea0B_6object4read3anyNtB5_7SectionNtNtB7_6traits13ObjectSection11relocationsCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(none) dereferenceable(80) %i.h, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.p)
-          to label %.noexc unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1841
+          to label %.noexc unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1842
 
 .noexc:                                           ; preds = %bb.q
   invoke void @_RNvXsl_NtNtCs9Jn0q30Ea0B_6object4read3anyNtB5_25SectionRelocationIteratorNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.f, ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.h)
-          to label %.noexc37 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1841
+          to label %.noexc37 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1842
 
 .noexc37:                                         ; preds = %.noexc
   %i.ap = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 3 uses
-  %i.aq = load i64, ptr %i.ap, align 8, !range !21, !noalias !1840, !noundef !7
+  %i.aq = load i64, ptr %i.ap, align 8, !range !21, !noalias !1841, !noundef !7
   %.not15.i = icmp eq i64 %i.aq, 2
   br i1 %.not15.i, label %_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add.exit, label %.lr.ph.i
 
@@ -257,9 +271,9 @@ bb.q:                                             ; preds = %bb.e
   br label %bb.r
 
 bb.r:                                             ; preds = %.noexc42, %.lr.ph.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !1840
-  %i.ax = load i64, ptr %i.f, align 8, !noalias !1840, !noundef !7 ; 2 uses
-  store i64 %i.ax, ptr %i.g, align 8, !noalias !1840
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !1841
+  %i.ax = load i64, ptr %i.f, align 8, !noalias !1841, !noundef !7 ; 2 uses
+  store i64 %i.ax, ptr %i.g, align 8, !noalias !1841
   %i.ay = invoke { ptr, i64 } @_RINvMsc_NtCs9Jn0q30Ea0B_6object4readNtB6_13RelocationMap3addNtNtB6_3any4FileECs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.q, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(304) %2, i64 noundef %i.ax, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(56) %i.ap)
           to label %.noexc38 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -270,67 +284,67 @@ bb.r:                                             ; preds = %.noexc42, %.lr.ph.i
 
 bb.s:                                             ; preds = %.noexc38
   %i.ba = extractvalue { ptr, i64 } %i.ay, 1
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !1840
-  store ptr %i.az, ptr %i.e, align 8, !noalias !1840
-  store i64 %i.ba, ptr %i.ar, align 8, !noalias !1840
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !1840
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1840
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !1841
+  store ptr %i.az, ptr %i.e, align 8, !noalias !1841
+  store i64 %i.ba, ptr %i.ar, align 8, !noalias !1841
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !1841
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1841
   invoke void @_RNvXs8_NtNtCs9Jn0q30Ea0B_6object4read3anyNtB5_7SectionNtNtB7_6traits13ObjectSection4nameCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %i.p)
           to label %.noexc39 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc39:                                         ; preds = %bb.s
-  call void @llvm.experimental.noalias.scope.decl(metadata !1842)
-  %i.bb = load i64, ptr %i.c, align 8, !range !16, !alias.scope !1842, !noalias !1840, !noundef !7
+  call void @llvm.experimental.noalias.scope.decl(metadata !1843)
+  %i.bb = load i64, ptr %i.c, align 8, !range !16, !alias.scope !1843, !noalias !1841, !noundef !7
   %i.bc = trunc nuw i64 %i.bb to i1
   br i1 %i.bc, label %bb.t, label %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump.exit.i, !prof !23
 
 bb.t:                                             ; preds = %.noexc39
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1843
-  %i.bd = load ptr, ptr %i.as, align 8, !alias.scope !1842, !noalias !1840, !nonnull !7, !noundef !7
-  %i.be = load i64, ptr %i.at, align 8, !alias.scope !1842, !noalias !1840, !noundef !7
-  store ptr %i.bd, ptr %i.a, align 8, !noalias !1843
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1844
+  %i.bd = load ptr, ptr %i.as, align 8, !alias.scope !1843, !noalias !1841, !nonnull !7, !noundef !7
+  %i.be = load i64, ptr %i.at, align 8, !alias.scope !1843, !noalias !1841, !noundef !7
+  store ptr %i.bd, ptr %i.a, align 8, !noalias !1844
   %i.bf = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 %i.be, ptr %i.bf, align 8, !noalias !1843
+  store i64 %i.be, ptr %i.bf, align 8, !noalias !1844
   invoke void @_RNvNtCskKLDkoKarTP_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @396, i64 noundef 43, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @398, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @401) #25
-          to label %.noexc40 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1842
+          to label %.noexc40 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1843
 
 .noexc40:                                         ; preds = %bb.t
   unreachable
 
 _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump.exit.i: ; preds = %.noexc39
-  %i.bg = load ptr, ptr %i.as, align 8, !alias.scope !1842, !noalias !1840, !nonnull !7, !noundef !7
-  %i.bh = load i64, ptr %i.at, align 8, !alias.scope !1842, !noalias !1840, !noundef !7
-  store ptr %i.bg, ptr %i.d, align 8, !noalias !1840
-  store i64 %i.bh, ptr %i.au, align 8, !noalias !1840
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1840
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1840
-  store ptr %i.d, ptr %i.b, align 8, !noalias !1840
-  store ptr @_RNvXs1i_NtCskKLDkoKarTP_4core3fmtReNtB6_7Display3fmtCs4phXRVW1pDQ_9dwarfdump, ptr %.sroa.45.0..sroa_idx.i, align 8, !noalias !1840
-  store ptr %i.g, ptr %i.av, align 8, !noalias !1840
-  store ptr @_RNvXsC_NtNtCskKLDkoKarTP_4core3fmt3numyNtB7_8LowerHex3fmt, ptr %.sroa.49.0..sroa_idx.i, align 8, !noalias !1840
-  store ptr %i.e, ptr %i.aw, align 8, !noalias !1840
-  store ptr @_RNvXNtCs9Jn0q30Ea0B_6object4readNtB2_5ErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt, ptr %.sroa.413.0..sroa_idx.i, align 8, !noalias !1840
+  %i.bg = load ptr, ptr %i.as, align 8, !alias.scope !1843, !noalias !1841, !nonnull !7, !noundef !7
+  %i.bh = load i64, ptr %i.at, align 8, !alias.scope !1843, !noalias !1841, !noundef !7
+  store ptr %i.bg, ptr %i.d, align 8, !noalias !1841
+  store i64 %i.bh, ptr %i.au, align 8, !noalias !1841
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1841
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1841
+  store ptr %i.d, ptr %i.b, align 8, !noalias !1841
+  store ptr @_RNvXs1i_NtCskKLDkoKarTP_4core3fmtReNtB6_7Display3fmtCs4phXRVW1pDQ_9dwarfdump, ptr %.sroa.45.0..sroa_idx.i, align 8, !noalias !1841
+  store ptr %i.g, ptr %i.av, align 8, !noalias !1841
+  store ptr @_RNvXsC_NtNtCskKLDkoKarTP_4core3fmt3numyNtB7_8LowerHex3fmt, ptr %.sroa.49.0..sroa_idx.i, align 8, !noalias !1841
+  store ptr %i.e, ptr %i.aw, align 8, !noalias !1841
+  store ptr @_RNvXNtCs9Jn0q30Ea0B_6object4readNtB2_5ErrorNtNtCskKLDkoKarTP_4core3fmt7Display3fmt, ptr %.sroa.413.0..sroa_idx.i, align 8, !noalias !1841
   invoke void @_RNvNtNtCsG258MDvU3F_3std2io5stdio7__eprint(ptr noundef nonnull @402, ptr noundef nonnull %i.b)
           to label %.noexc41 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc41:                                         ; preds = %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump.exit.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1840
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !1840
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !1840
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1841
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !1841
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !1841
   br label %bb.u
 
 bb.u:                                             ; preds = %.noexc41, %.noexc38
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !1840
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !1841
   invoke void @_RNvXsl_NtNtCs9Jn0q30Ea0B_6object4read3anyNtB5_25SectionRelocationIteratorNtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.f, ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %i.h)
           to label %.noexc42 unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc42:                                         ; preds = %bb.u
-  %i.bi = load i64, ptr %i.ap, align 8, !range !21, !noalias !1840, !noundef !7
+  %i.bi = load i64, ptr %i.ap, align 8, !range !21, !noalias !1841, !noundef !7
   %.not.i36 = icmp eq i64 %i.bi, 2
   br i1 %.not.i36, label %_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add.exit, label %bb.r
 
 _RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add.exit: ; preds = %.noexc42, %.noexc37
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !1840
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !1841
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   br label %bb.v
 
@@ -372,22 +386,8 @@ bb.y:                                             ; preds = %bb.k
   %i.bq = invoke noundef nonnull align 8 ptr @_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_slow_pathCs4phXRVW1pDQ_9dwarfdump(ptr noundef nonnull align 8 %5, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.j)
           to label %bb.af unwind label %.body.thread72.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-7:                                                ; preds = %bb.k
-  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
-  %.pre.i = load ptr, ptr %.phi.trans.insert.i, align 8, !alias.scope !1844, !noalias !1838
-  %8 = getelementptr inbounds nuw [24 x i8], ptr %.pre.i, i64 %i.aj
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %8, ptr noundef nonnull align 8 dereferenceable(24) %i.n, i64 24, i1 false), !noalias !1839
-  %9 = add nuw nsw i64 %i.aj, 1
-  store i64 %9, ptr %i.ai, align 8, !alias.scope !1844, !noalias !1838
-  %10 = load ptr, ptr %.phi.trans.insert.i, align 8, !noalias !1838, !nonnull !7, !noundef !7
-  %.pre10.i = load i64, ptr %5, align 8, !noalias !1838
-  %11 = add i64 %.pre10.i, 1
-  store i64 %11, ptr %5, align 8, !noalias !1838
-  %12 = getelementptr inbounds nuw [24 x i8], ptr %10, i64 %i.aj
-  br label %bb.z
-
-bb.z:                                             ; preds = %bb.af, %7
-  %.sroa.09.0 = phi ptr [ %i.bq, %bb.af ], [ %12, %7 ] ; 2 uses
+bb.z:                                             ; preds = %.thread76, %bb.af
+  %.sroa.09.0 = phi ptr [ %i.bq, %bb.af ], [ %10, %.thread76 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   %.sroa.010.0.in = getelementptr inbounds nuw i8, ptr %.sroa.09.0, i64 8
   %.sroa.010.0 = load ptr, ptr %.sroa.010.0.in, align 8, !nonnull !7, !noundef !7
@@ -434,7 +434,7 @@ bb.ab:                                            ; preds = %bb.z
   %.pre10.i46 = load i64, ptr %6, align 8, !noalias !1847
   %i.cf = add i64 %.pre10.i46, 1
   store i64 %i.cf, ptr %6, align 8, !noalias !1847
-  br label %13
+  br label %bb.ai
 
 bb.ac:                                            ; preds = %bb.ae
   %i.cg = landingpad { ptr, i32 }
@@ -461,7 +461,7 @@ bb.ag:                                            ; preds = %bb.aa
   %.sroa.658.0.copyload60 = load ptr, ptr %.sroa.658.0..sroa_idx59, align 8, !alias.scope !1847 ; 2 uses
   store i64 0, ptr %6, align 8, !noalias !1847
   %.not35 = icmp eq ptr %.sroa.056.0.copyload57, null
-  br i1 %.not35, label %13, label %bb.ah
+  br i1 %.not35, label %bb.ai, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
   %i.ci = getelementptr inbounds nuw i8, ptr %i.q, i64 16
@@ -475,13 +475,8 @@ bb.ah:                                            ; preds = %bb.ag
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   br label %bb.ai
 
-13:                                               ; preds = %.thread82, %bb.ag
-  %.sroa.658.086 = phi ptr [ %i.ce, %.thread82 ], [ %.sroa.658.0.copyload60, %bb.ag ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.658.086) ]
-  br label %bb.ai
-
-bb.ai:                                            ; preds = %bb.ah, %13
-  %.sroa.011.0 = phi ptr [ %i.cj, %bb.ah ], [ %.sroa.658.086, %13 ]
+bb.ai:                                            ; preds = %bb.ag, %.thread82, %bb.ah
+  %.sroa.011.0 = phi ptr [ %i.cj, %bb.ah ], [ %i.ce, %.thread82 ], [ %.sroa.658.0.copyload60, %bb.ag ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @_RNvMNtNtCsi68uqYEhoRA_5gimli4read8relocateINtB2_14RelocateReaderINtNtB4_12endian_slice11EndianSliceNtNtB6_9endianity13RunTimeEndianERNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE3newB29_(ptr noalias nofree noundef nonnull sret([56 x i8]) align 8 captures(none) dereferenceable(56) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address) dereferenceable(24) %i.m, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %.sroa.011.0)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
@@ -884,16 +879,29 @@ bb.mj:                                            ; preds = %bb.mi
   call void @llvm.assume(i1 %i.aco)
   %i.acp = load i64, ptr %i.om, align 8, !range !29, !noalias !3035, !noundef !7
   %i.acq = icmp samesign ult i64 %i.acn, %i.acp
-  br i1 %i.acq, label %0, label %bb.mo
+  br i1 %i.acq, label %.thread.i, label %bb.mo
 
 bb.mk:                                            ; preds = %bb.mi
   invoke void @_RNvNtCskKLDkoKarTP_4core4cell22panic_already_borrowed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @394) #26
           to label %bb.mm unwind label %bb.mn, !noalias !3036
 
+.thread.i:                                        ; preds = %bb.mj
+  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !alias.scope !3037, !noalias !3035
+  %0 = getelementptr inbounds nuw [48 x i8], ptr %.pre.i.i, i64 %i.acn
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(48) %i.dk, i64 48, i1 false), !noalias !3038
+  %1 = add nuw nsw i64 %i.acn, 1
+  store i64 %1, ptr %i.on, align 8, !alias.scope !3037, !noalias !3035
+  %2 = load ptr, ptr %.phi.trans.insert.i.i, align 8, !noalias !3035, !nonnull !7, !noundef !7
+  %3 = getelementptr inbounds nuw [48 x i8], ptr %2, i64 %i.acn
+  %.pre10.i.i = load i64, ptr %i.dy, align 8, !noalias !3035
+  %4 = add i64 %.pre10.i.i, 1
+  store i64 %4, ptr %i.dy, align 8, !noalias !3035
+  br label %bb.mp
+
 bb.ml:                                            ; preds = %bb.mn
   %i.acr = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22, !noalias !3037
+  call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #22, !noalias !3038
   unreachable
 
 bb.mm:                                            ; preds = %bb.mk
@@ -903,7 +911,7 @@ bb.mn:                                            ; preds = %bb.mk
   %i.acs = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTyNtNtCs9Jn0q30Ea0B_6object4read18RelocationMapEntryEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs4phXRVW1pDQ_9dwarfdump(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.dk)
-          to label %.body95.i unwind label %bb.ml, !noalias !3037
+          to label %.body95.i unwind label %bb.ml, !noalias !3038
 
 bb.mo:                                            ; preds = %bb.mj
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ce), !noalias !2958
@@ -914,21 +922,8 @@ bb.mo:                                            ; preds = %bb.mj
   %i.act = invoke noundef nonnull align 8 ptr @_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE15alloc_slow_pathBH_(ptr noundef nonnull align 8 %i.dy, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %i.ce)
           to label %bb.mq unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !2959
 
-0:                                                ; preds = %bb.mj
-  %.pre.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !alias.scope !3038, !noalias !3035
-  %1 = getelementptr inbounds nuw [48 x i8], ptr %.pre.i.i, i64 %i.acn
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull align 8 dereferenceable(48) %i.dk, i64 48, i1 false), !noalias !3037
-  %2 = add nuw nsw i64 %i.acn, 1
-  store i64 %2, ptr %i.on, align 8, !alias.scope !3038, !noalias !3035
-  %3 = load ptr, ptr %.phi.trans.insert.i.i, align 8, !noalias !3035, !nonnull !7, !noundef !7
-  %.pre10.i.i = load i64, ptr %i.dy, align 8, !noalias !3035
-  %4 = add i64 %.pre10.i.i, 1
-  store i64 %4, ptr %i.dy, align 8, !noalias !3035
-  %5 = getelementptr inbounds nuw [48 x i8], ptr %3, i64 %i.acn
-  br label %bb.mp
-
-bb.mp:                                            ; preds = %bb.mq, %0
-  %.sroa.016.0.i = phi ptr [ %i.act, %bb.mq ], [ %5, %0 ]
+bb.mp:                                            ; preds = %bb.mq, %.thread.i
+  %.sroa.016.0.i = phi ptr [ %i.act, %bb.mq ], [ %3, %.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dk), !noalias !2958
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dj), !noalias !2958
   call void @llvm.lifetime.start.p0(ptr nonnull %i.di), !noalias !2958
@@ -1331,14 +1326,14 @@ begin_hunk_2_@llvm.usub.sat.i64
 !1821 = distinct !{!1821, i1 true, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCs4phXRVW1pDQ_9dwarfdump"}
 !1822 = distinct !{!1822, !1821, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCs4phXRVW1pDQ_9dwarfdump: argument 1"}
 !1823 = distinct !{!1823, !1821, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaINtNtCsexYYUdYSQU6_5alloc6borrow3CowShEE15alloc_fast_pathCs4phXRVW1pDQ_9dwarfdump: argument 0"}
-!1824 = distinct !{!1824, i1 true, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add"}
-!1825 = distinct !{!1825, !1824, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 2"}
-!1826 = distinct !{!1826, !1824, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 1"}
-!1827 = distinct !{!1827, !1824, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 0"}
-!1828 = distinct !{!1828, i1 true, !"_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump"}
-!1829 = distinct !{!1829, !1828, !"_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump: argument 0"}
-!1830 = distinct !{!1830, i1 true, !"_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtB7_6borrow3CowShEE8push_mutCs4phXRVW1pDQ_9dwarfdump"}
-!1831 = distinct !{!1831, !1830, !"_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtB7_6borrow3CowShEE8push_mutCs4phXRVW1pDQ_9dwarfdump: argument 0"}
+!1824 = distinct !{!1824, i1 true, !"_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtB7_6borrow3CowShEE8push_mutCs4phXRVW1pDQ_9dwarfdump"}
+!1825 = distinct !{!1825, !1824, !"_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtB7_6borrow3CowShEE8push_mutCs4phXRVW1pDQ_9dwarfdump: argument 0"}
+!1826 = distinct !{!1826, i1 true, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add"}
+!1827 = distinct !{!1827, !1826, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 2"}
+!1828 = distinct !{!1828, !1826, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 1"}
+!1829 = distinct !{!1829, !1826, !"_RNvMs2_Cs4phXRVW1pDQ_9dwarfdumpNtB5_13RelocationMap3add: argument 0"}
+!1830 = distinct !{!1830, i1 true, !"_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump"}
+!1831 = distinct !{!1831, !1830, !"_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultReNtNtCs9Jn0q30Ea0B_6object4read5ErrorE6unwrapCs4phXRVW1pDQ_9dwarfdump: argument 0"}
 !1832 = distinct !{!1832, i1 true, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE15alloc_fast_pathBH_"}
 !1833 = distinct !{!1833, !1832, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE15alloc_fast_pathBH_: argument 0"}
 !1834 = distinct !{!1834, !1832, !"_RNvMCsfER1pEaRVit_11typed_arenaINtB2_5ArenaNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE15alloc_fast_pathBH_: argument 1"}
@@ -1346,12 +1341,12 @@ begin_hunk_2_@llvm.usub.sat.i64
 !1836 = distinct !{!1836, !1835, !"_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtCs4phXRVW1pDQ_9dwarfdump13RelocationMapE8push_mutBH_: argument 0"}
 !1837 = !{i8 6, i8 23}
 !1838 = !{!1823, !1822}
-!1839 = !{!1823}
-!1840 = !{!1827, !1826, !1825}
-!1841 = !{!1827, !1826}
-!1842 = !{!1829}
-!1843 = !{!1829, !1827, !1826, !1825}
-!1844 = !{!1831}
+!1839 = !{!1825}
+!1840 = !{!1823}
+!1841 = !{!1829, !1828, !1827}
+!1842 = !{!1829, !1828}
+!1843 = !{!1831}
+!1844 = !{!1831, !1829, !1828, !1827}
 !1845 = !{!1833}
 !1846 = !{!1834}
 !1847 = !{!1833, !1834}
@@ -1754,8 +1749,8 @@ begin_hunk_3_@llvm.usub.sat.i64
 !3034 = !{!2905, !2903, !2901, !2899, !2822}
 !3035 = !{!2908, !2907, !2822, !2821, !2820}
 !3036 = !{!2908, !2907, !2822}
-!3037 = !{!2908, !2822}
-!3038 = !{!2910}
+!3037 = !{!2910}
+!3038 = !{!2908, !2822}
 !3039 = !{!2912}
 !3040 = !{!2917, !2916, !2912, !2915, !2914, !2913, !2822, !2821, !2820}
 !3041 = !{!2917, !2822}

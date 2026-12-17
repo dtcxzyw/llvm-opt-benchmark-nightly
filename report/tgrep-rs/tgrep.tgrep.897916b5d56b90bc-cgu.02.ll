@@ -204,7 +204,7 @@ bb.ai:                                            ; preds = %bb.u
           to label %bb.r unwind label %bb.i, !noalias !483
 
 bb.aj:                                            ; preds = %bb.r, %bb.g
-  %.sroa.165.1 = phi ptr [ %i.ac, %bb.g ], [ %.sroa.165.0, %bb.r ] ; 2 uses
+  %.sroa.165.1 = phi ptr [ %i.ac, %bb.g ], [ %.sroa.165.0, %bb.r ]
   %.sroa.8.1 = phi i8 [ undef, %bb.g ], [ %.sroa.8.0, %bb.r ]
   %.sroa.0.0 = phi i1 [ true, %bb.g ], [ %.sink.i, %bb.r ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !485
@@ -245,11 +245,7 @@ bb.an:                                            ; preds = %bb.i, %bb.d
 
 _RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit: ; preds = %bb.aj, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsgCecv3eZDcN_5alloc6string6StringECsbNLsQi0JuJ4_5tgrep.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !485
-  br i1 %.sroa.0.0, label %8, label %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit.thread
-
-8:                                                ; preds = %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.165.1) ]
-  br label %bb.au
+  br i1 %.sroa.0.0, label %bb.au, label %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit.thread
 
 _RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit.thread: ; preds = %bb.ad, %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit
   %.sroa.8.29 = phi i8 [ %.sroa.8.1, %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit ], [ %..i, %bb.ad ]
@@ -293,8 +289,8 @@ bb.at:                                            ; preds = %bb.ar
   %i.cy = call noundef nonnull ptr @_RNvXs_NtCsjYKKaZ3qa7A_6anyhow5errorNtB6_5ErrorINtNtCsf3Ta7LF998c_4core7convert4FromNtNtNtBN_2io5error5ErrorE4fromCsbNLsQi0JuJ4_5tgrep(ptr noundef nonnull %i.cw)
   br label %bb.au
 
-bb.au:                                            ; preds = %bb.at, %8
-  %.sink = phi ptr [ %i.cy, %bb.at ], [ %.sroa.165.1, %8 ]
+bb.au:                                            ; preds = %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit, %bb.at
+  %.sink = phi ptr [ %i.cy, %bb.at ], [ %.sroa.165.1, %_RNvNtCsbNLsQi0JuJ4_5tgrep6search19search_decoded_file.exit ]
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink, ptr %i.cz, align 8
   br label %bb.av

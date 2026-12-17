@@ -202,12 +202,11 @@ bb.j:                                             ; preds = %bb.c
           to label %common.resume unwind label %bb.i, !noalias !111
 
 bb.k:                                             ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs9bejAFUsR8E_17advanced_blog_cli7comment7CommentEBF_.exit.i, %bb.b
-  %.sroa.12.0.ph = phi ptr [ %i.z, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs9bejAFUsR8E_17advanced_blog_cli7comment7CommentEBF_.exit.i ], [ %i.s, %bb.b ] ; 2 uses
-  %.sroa.8.0.ph = phi ptr [ %i.x, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs9bejAFUsR8E_17advanced_blog_cli7comment7CommentEBF_.exit.i ], [ %i.q, %bb.b ] ; 2 uses
+  %.sroa.12.0.ph = phi ptr [ %i.z, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs9bejAFUsR8E_17advanced_blog_cli7comment7CommentEBF_.exit.i ], [ %i.s, %bb.b ]
+  %.sroa.8.0.ph = phi ptr [ %i.x, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs9bejAFUsR8E_17advanced_blog_cli7comment7CommentEBF_.exit.i ], [ %i.q, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !112
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !112
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.sroa.8.i)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.0.ph), "nonnull"(ptr %.sroa.12.0.ph) ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.8.0.ph, ptr %i.af, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16

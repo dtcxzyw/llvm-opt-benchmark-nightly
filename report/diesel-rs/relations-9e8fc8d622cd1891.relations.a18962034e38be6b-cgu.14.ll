@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.g
   %.sroa.8.0.ph.i = phi ptr [ %i.x, %.noexc50.i ], [ %i.q, %bb.f ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !386
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !386
-  br label %2
+  br label %bb.ac
 
 .noexc.i:                                         ; preds = %bb.o, %bb.n, %bb.j
   %.sroa.19.0.ph.i.i = phi i32 [ %.sroa.68.i.sroa.5.0.copyload.i.i.i, %bb.j ], [ undef, %bb.o ], [ undef, %bb.n ]
@@ -221,7 +221,7 @@ bb.y:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !386
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !386
   %i.az = icmp eq i64 %.sroa.053.0.copyload.i, -1
-  br i1 %i.az, label %2, label %bb.ab
+  br i1 %i.az, label %bb.ac, label %bb.ab
 
 bb.z:                                             ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsdRR3INvU6UN_9relations5model4BookEBF_.exit.i.i, %.noexc48.i, %.noexc47.i, %bb.e
   %i.ba = landingpad { ptr, i32 }
@@ -244,28 +244,21 @@ bb.aa:                                            ; preds = %.body.i
   invoke void @_RNvMs6_NtCs40k4W9msRzi_5alloc2rcINtB5_2RcNtNtNtNtCsjRvGck33osM_6diesel2pg10connection6result8PgResultE9drop_slowBL_(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.h)
           to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtNtCsjRvGck33osM_6diesel2pg10connection3row5PgRowECsdRR3INvU6UN_9relations.exit.i unwind label %bb.ae, !noalias !384
 
-2:                                                ; preds = %.noexc.i, %.noexc.thread.i
-  %.sroa.8.072.i = phi ptr [ %.sroa.8.0.ph.i, %.noexc.thread.i ], [ %.sroa.8.0.copyload.i, %.noexc.i ]
-  %.sroa.1254.071.i = phi ptr [ %.sroa.1254.0.ph.i, %.noexc.thread.i ], [ %.sroa.1254.0.copyload.i, %.noexc.i ] ; 2 uses
-  %.sroa.17.069.i = phi i64 [ undef, %.noexc.thread.i ], [ %i.u, %.noexc.i ]
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.1254.071.i) ]
-  br label %bb.ac
-
 bb.ab:                                            ; preds = %.noexc.i
   %i.bf = inttoptr i64 %.sroa.16.0.copyload.i to ptr
   %i.bg = ptrtoint ptr %.sroa.8.0.copyload.i to i64
   br label %bb.ac
 
-bb.ac:                                            ; preds = %bb.ab, %2
-  %.sroa.17.06884.i = phi i64 [ %.sroa.17.069.i, %2 ], [ %i.u, %bb.ab ]
-  %.sroa.614.sroa.0.0.i = phi ptr [ undef, %2 ], [ %.sroa.8.0.ph.i.i, %bb.ab ]
-  %.sroa.614.sroa.4.0.i = phi ptr [ undef, %2 ], [ %.sroa.1249.0.ph.i.i, %bb.ab ]
-  %.sroa.614.sroa.7.0.i = phi i32 [ undef, %2 ], [ %.sroa.19.0.ph.i.i, %bb.ab ]
-  %.sroa.512.sroa.0.0.i = phi i64 [ -9223372036854775805, %2 ], [ %i.bg, %bb.ab ]
-  %.sroa.512.sroa.5.0.i = phi ptr [ %.sroa.8.072.i, %2 ], [ %.sroa.1254.0.copyload.i, %bb.ab ]
-  %.sroa.010.0.i = phi i64 [ -1, %2 ], [ %.sroa.053.0.copyload.i, %bb.ab ]
-  %.sroa.512.sroa.6.0.i = phi ptr [ %.sroa.1254.071.i, %2 ], [ %i.bf, %bb.ab ]
-  %3 = phi <2 x i32> [ undef, %2 ], [ %i.ay, %bb.ab ]
+bb.ac:                                            ; preds = %bb.ab, %.noexc.i, %.noexc.thread.i
+  %.sroa.17.06884.i = phi i64 [ %i.u, %bb.ab ], [ undef, %.noexc.thread.i ], [ %i.u, %.noexc.i ]
+  %.sroa.614.sroa.0.0.i = phi ptr [ %.sroa.8.0.ph.i.i, %bb.ab ], [ undef, %.noexc.thread.i ], [ undef, %.noexc.i ]
+  %.sroa.614.sroa.4.0.i = phi ptr [ %.sroa.1249.0.ph.i.i, %bb.ab ], [ undef, %.noexc.thread.i ], [ undef, %.noexc.i ]
+  %.sroa.614.sroa.7.0.i = phi i32 [ %.sroa.19.0.ph.i.i, %bb.ab ], [ undef, %.noexc.thread.i ], [ undef, %.noexc.i ]
+  %.sroa.512.sroa.0.0.i = phi i64 [ %i.bg, %bb.ab ], [ -9223372036854775805, %.noexc.thread.i ], [ -9223372036854775805, %.noexc.i ]
+  %.sroa.512.sroa.5.0.i = phi ptr [ %.sroa.1254.0.copyload.i, %bb.ab ], [ %.sroa.8.0.ph.i, %.noexc.thread.i ], [ %.sroa.8.0.copyload.i, %.noexc.i ]
+  %.sroa.010.0.i = phi i64 [ %.sroa.053.0.copyload.i, %bb.ab ], [ -1, %.noexc.thread.i ], [ -1, %.noexc.i ]
+  %.sroa.512.sroa.6.0.i = phi ptr [ %i.bf, %bb.ab ], [ %.sroa.1254.0.ph.i, %.noexc.thread.i ], [ %.sroa.1254.0.copyload.i, %.noexc.i ]
+  %2 = phi <2 x i32> [ %i.ay, %bb.ab ], [ undef, %.noexc.thread.i ], [ undef, %.noexc.i ]
   store i64 %.sroa.010.0.i, ptr %0, align 8, !alias.scope !382
   %.sroa.512.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.512.sroa.0.0.i, ptr %.sroa.512.0..sroa_idx13.i, align 8, !alias.scope !382
@@ -280,7 +273,7 @@ bb.ac:                                            ; preds = %bb.ab, %2
   %.sroa.614.sroa.4.0..sroa.614.0..sroa_idx15.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 48
   store ptr %.sroa.614.sroa.4.0.i, ptr %.sroa.614.sroa.4.0..sroa.614.0..sroa_idx15.sroa_idx.i, align 8, !alias.scope !382
   %.sroa.614.sroa.5.0..sroa.614.0..sroa_idx15.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store <2 x i32> %3, ptr %.sroa.614.sroa.5.0..sroa.614.0..sroa_idx15.sroa_idx.i, align 8, !alias.scope !382
+  store <2 x i32> %2, ptr %.sroa.614.sroa.5.0..sroa.614.0..sroa_idx15.sroa_idx.i, align 8, !alias.scope !382
   %.sroa.614.sroa.7.0..sroa.614.0..sroa_idx15.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i32 %.sroa.614.sroa.7.0.i, ptr %.sroa.614.sroa.7.0..sroa.614.0..sroa_idx15.sroa_idx.i, align 8, !alias.scope !382
   call void @llvm.experimental.noalias.scope.decl(metadata !400)

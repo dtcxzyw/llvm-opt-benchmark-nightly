@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.an, label %_RNvMNtNtCsaL1QbXo9JQH_3std4sync6poisonNtB2_4Flag4done.exit.i.i30, label %bb.t, !dbg !12514
 
 bb.t:                                             ; preds = %.noexc31
-  store atomic i8 1, ptr %i.ai monotonic, align 1, !dbg !12515
+  store atomic i8 1, ptr %i.ai monotonic, align 4, !dbg !12515
   br label %_RNvMNtNtCsaL1QbXo9JQH_3std4sync6poisonNtB2_4Flag4done.exit.i.i30, !dbg !12516
 
 _RNvMNtNtCsaL1QbXo9JQH_3std4sync6poisonNtB2_4Flag4done.exit.i.i30: ; preds = %bb.t, %.noexc31, %bb.r, %bb.q
@@ -607,8 +607,7 @@ _RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trac
   br i1 %i.ak, label %bb.u, label %bb.v, !dbg !14205
 
 bb.u:                                             ; preds = %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit.thread, %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit
-  %.sroa.7.034 = phi ptr [ %.sroa.0.0.i.ph.i, %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit.thread ], [ %.sroa.7.0.copyload27, %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit ] ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.034) ]
+  %.sroa.7.034 = phi ptr [ %.sroa.0.0.i.ph.i, %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit.thread ], [ %.sroa.7.0.copyload27, %_RINvYNtNtNtNtNtNtCsaT4Vka5cwtN_19opentelemetry_proto5proto5tonic9collector5trace2v126ExportTraceServiceResponseNtNtCs2NttipCe0aR_5prost7message7Message6decodeQNtNtNtCsfUalJnHtWpm_5tonic5codec6buffer9DecodeBufECsbaWXNhtWAp9_11foundations.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9), !dbg !14208
   %i.al = call noundef nonnull align 8 ptr @_RNvNtCscOl6cF6RnLx_11tonic_prost5codec17from_decode_error(ptr noalias noundef nonnull align 8 %.sroa.7.034), !dbg !14209
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !14210
