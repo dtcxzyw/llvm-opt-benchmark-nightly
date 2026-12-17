@@ -205,7 +205,7 @@ _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit:         ; preds = %bb.a, %bb.b
   br label %thread-pre-split
 
 thread-pre-split:                                 ; preds = %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread
-  %.pr = phi ptr [ %i.a, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit ], [ %.pr25, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread ] ; 2 uses
+  %.pr = phi ptr [ %i.a, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit ], [ %.lcssa, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread ] ; 2 uses
   %i.e = icmp eq ptr %.pr, null
   br i1 %i.e, label %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel, label %bb.c
 
@@ -232,9 +232,9 @@ _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12:       ; preds = %_ZNK6vectorIN3mbp3d
   br i1 %i.l, label %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit16, label %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread
 
 _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread: ; preds = %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel
-  %.pr25 = phi ptr [ %i.h, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel ], [ %i.k, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12 ] ; 2 uses
   %.0.i11.lcssa = phi i32 [ %.0.i11.peel, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel ], [ 0, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12 ] ; 2 uses
-  %i.m = getelementptr inbounds i8, ptr %.pr25, i64 -4
+  %.lcssa = phi ptr [ %i.h, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel ], [ %i.k, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12 ] ; 2 uses
+  %i.m = getelementptr inbounds i8, ptr %.lcssa, i64 -4
   %i.n = load i32, ptr %i.m, align 4, !tbaa !45
   %i.o = icmp eq i32 %.0.i11.lcssa, %i.n
   br i1 %i.o, label %bb.d, label %thread-pre-split
@@ -637,7 +637,7 @@ _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit.i:       ; preds = %bb.c, %"_Z6all_ofI1
   br label %thread-pre-split.i
 
 thread-pre-split.i:                               ; preds = %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread.i, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit.i
-  %.pr.i = phi ptr [ %i.r, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit.i ], [ %.pr25.i, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread.i ] ; 2 uses
+  %.pr.i = phi ptr [ %i.r, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit.i ], [ %.lcssa.i, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread.i ] ; 2 uses
   %i.v = icmp eq ptr %.pr.i, null
   br i1 %i.v, label %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel.i, label %bb.d
 
@@ -664,9 +664,9 @@ _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.i:     ; preds = %_ZNK6vectorIN3mbp3d
   br i1 %i.ac, label %_ZN3mbp18euf_project_plugin18solve_eqs_saturateER5modelR10ref_vectorI3app11ast_managerERS3_I4exprS5_ER6vectorINS_3defELb1EjE.exit.thread, label %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread.i
 
 _ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit14.thread.i: ; preds = %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.i, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel.i
-  %.pr25.i = phi ptr [ %i.y, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel.i ], [ %i.ab, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.i ] ; 2 uses
   %.0.i11.lcssa.i = phi i32 [ %.0.i11.peel.i, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel.i ], [ 0, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.i ] ; 2 uses
-  %i.ad = getelementptr inbounds i8, ptr %.pr25.i, i64 -4
+  %.lcssa.i = phi ptr [ %i.y, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.peel.i ], [ %i.ab, %_ZNK6vectorIN3mbp3defELb1EjE4sizeEv.exit12.i ] ; 2 uses
+  %i.ad = getelementptr inbounds i8, ptr %.lcssa.i, i64 -4
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !45
   %i.af = icmp eq i32 %.0.i11.lcssa.i, %i.ae
   br i1 %i.af, label %_ZN3mbp18euf_project_plugin18solve_eqs_saturateER5modelR10ref_vectorI3app11ast_managerERS3_I4exprS5_ER6vectorINS_3defELb1EjE.exit, label %thread-pre-split.i

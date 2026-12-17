@@ -205,12 +205,12 @@ bb.es:                                            ; preds = %bb.dd, %_ZN2cv8ximg
   br i1 %.not1024, label %._crit_edge1216, label %bb.et, !llvm.loop !277
 
 bb.et:                                            ; preds = %.lr.ph1215, %.loopexit
-  %i.apj = phi ptr [ %.pre1319, %.lr.ph1215 ], [ %i.api, %.loopexit ] ; 23 uses
-  %i.apk = phi ptr [ %.pre1320, %.lr.ph1215 ], [ %i.aph, %.loopexit ] ; 15 uses
-  %i.apl = load i32, ptr %i.apj, align 8, !tbaa !292 ; 17 uses
-  %i.apm = getelementptr inbounds nuw i8, ptr %i.apj, i64 8 ; 2 uses
+  %i.apj = phi ptr [ %.pre1320, %.lr.ph1215 ], [ %i.aph, %.loopexit ] ; 15 uses
+  %i.apk = phi ptr [ %.pre1319, %.lr.ph1215 ], [ %i.api, %.loopexit ] ; 23 uses
+  %i.apl = load i32, ptr %i.apk, align 8, !tbaa !292 ; 17 uses
+  %i.apm = getelementptr inbounds nuw i8, ptr %i.apk, i64 8 ; 2 uses
   %i.apn = load ptr, ptr %i.apm, align 8, !tbaa !102 ; 2 uses
-  %i.apo = getelementptr inbounds nuw i8, ptr %i.apj, i64 16 ; 2 uses
+  %i.apo = getelementptr inbounds nuw i8, ptr %i.apk, i64 16 ; 2 uses
   %i.app = load ptr, ptr %i.apo, align 8, !tbaa !102 ; 2 uses
   %.not10251157 = icmp eq ptr %i.apn, %i.app
   br i1 %.not10251157, label %.._crit_edge1161_crit_edge, label %.preheader.lr.ph
@@ -379,8 +379,8 @@ bb.et:                                            ; preds = %.lr.ph1215, %.loope
   store float %i.aua, ptr %i.atr, align 4, !tbaa !93
   %i.aub = fptrunc double %i.asc to float
   store float %i.aub, ptr %i.arz, align 4, !tbaa !93
-  %i.auc = getelementptr inbounds nuw i8, ptr %i.apj, i64 32
-  %i.aud = getelementptr inbounds nuw i8, ptr %i.apj, i64 40
+  %i.auc = getelementptr inbounds nuw i8, ptr %i.apk, i64 32
+  %i.aud = getelementptr inbounds nuw i8, ptr %i.apk, i64 40
   %i.aue = load ptr, ptr %i.aud, align 8, !tbaa !106 ; 2 uses
   %i.auf = load ptr, ptr %i.auc, align 8, !tbaa !104 ; 5 uses
   %.not = icmp eq ptr %i.aue, %i.auf
@@ -391,7 +391,7 @@ bb.et:                                            ; preds = %.lr.ph1215, %.loope
   %i.auh = ptrtoint ptr %i.auf to i64
   %i.aui = sub i64 %i.aug, %i.auh                 ; 3 uses
   %i.auj = ashr exact i64 %i.aui, 2               ; 2 uses
-  %i.auk = getelementptr inbounds nuw i8, ptr %i.apj, i64 56
+  %i.auk = getelementptr inbounds nuw i8, ptr %i.apk, i64 56
   %i.aul = load ptr, ptr %i.auk, align 8, !tbaa !104 ; 3 uses
   %i.aum = load ptr, ptr %i.ago, align 8, !tbaa !118 ; 3 uses
   %i.aun = icmp eq i64 %i.aui, 4
@@ -496,8 +496,8 @@ bb.ev:                                            ; preds = %bb.ev, %.lr.ph1168.
   br label %.loopexit1031
 
 .loopexit1031:                                    ; preds = %.epil.preheader, %.loopexit1031.loopexit.unr-lcssa, %._crit_edge1165, %._crit_edge1161
-  %i.aww = ptrtoint ptr %i.apk to i64             ; 2 uses
-  %i.awx = ptrtoint ptr %i.apj to i64             ; 4 uses
+  %i.aww = ptrtoint ptr %i.apj to i64             ; 2 uses
+  %i.awx = ptrtoint ptr %i.apk to i64             ; 4 uses
   %i.awy = sub i64 %i.aww, %i.awx                 ; 2 uses
   %i.awz = sdiv exact i64 %i.awy, 80
   %i.axa = ashr i64 %i.awz, 2                     ; 3 uses
@@ -506,12 +506,12 @@ bb.ev:                                            ; preds = %bb.ev, %.lr.ph1168.
 
 .lr.ph.i.i.i529:                                  ; preds = %.loopexit1031
   %i.axc = mul nuw nsw i64 %i.axa, 320
-  %scevgep.i.i.i530 = getelementptr i8, ptr %i.apj, i64 %i.axc ; 2 uses
+  %scevgep.i.i.i530 = getelementptr i8, ptr %i.apk, i64 %i.axc ; 2 uses
   br label %bb.ew
 
 bb.ew:                                            ; preds = %bb.fa, %.lr.ph.i.i.i529
   %.052.i.i.i531 = phi i64 [ %i.axa, %.lr.ph.i.i.i529 ], [ %i.axp, %bb.fa ] ; 2 uses
-  %.sroa.032.051.i.i.i532 = phi ptr [ %i.apj, %.lr.ph.i.i.i529 ], [ %i.axo, %bb.fa ] ; 9 uses
+  %.sroa.032.051.i.i.i532 = phi ptr [ %i.apk, %.lr.ph.i.i.i529 ], [ %i.axo, %bb.fa ] ; 9 uses
   %i.axd = load i32, ptr %.sroa.032.051.i.i.i532, align 8, !tbaa !292
   %i.axe = icmp eq i32 %i.axd, %.0.lcssa
   br i1 %i.axe, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit, label %bb.ex
@@ -547,7 +547,7 @@ bb.fa:                                            ; preds = %bb.ez
 
 ._crit_edge.i.i.i518:                             ; preds = %._crit_edge.loopexit.i.i.i533, %.loopexit1031
   %.pre-phi61.i.i.i519 = phi i64 [ %.pre60.i.i.i535, %._crit_edge.loopexit.i.i.i533 ], [ %i.awy, %.loopexit1031 ]
-  %.sroa.032.0.lcssa.i.i.i520 = phi ptr [ %scevgep.i.i.i530, %._crit_edge.loopexit.i.i.i533 ], [ %i.apj, %.loopexit1031 ] ; 5 uses
+  %.sroa.032.0.lcssa.i.i.i520 = phi ptr [ %scevgep.i.i.i530, %._crit_edge.loopexit.i.i.i533 ], [ %i.apk, %.loopexit1031 ] ; 5 uses
   %i.axr = sdiv exact i64 %.pre-phi61.i.i.i519, 80
   switch i64 %i.axr, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread [
     i64 3, label %bb.fb
@@ -578,7 +578,7 @@ bb.fd:                                            ; preds = %._crit_edge._crit_e
   %.sroa.032.2.i.i.i523 = phi ptr [ %i.axx, %bb.fd ], [ %.sroa.032.0.lcssa.i.i.i520, %._crit_edge.i.i.i518 ] ; 2 uses
   %i.axy = load i32, ptr %.sroa.032.2.i.i.i523, align 8, !tbaa !292
   %i.axz = icmp eq i32 %i.axy, %.0.lcssa
-  %spec.select.i.i.i524 = select i1 %i.axz, ptr %.sroa.032.2.i.i.i523, ptr %i.apk
+  %spec.select.i.i.i524 = select i1 %i.axz, ptr %.sroa.032.2.i.i.i523, ptr %i.apj
   br label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit
 
 _ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit: ; preds = %bb.ez
@@ -595,7 +595,7 @@ _ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4
 
 _ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit: ; preds = %bb.ew, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit1562, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit1564, %._crit_edge._crit_edge57.i.i.i521, %._crit_edge._crit_edge.i.i.i526, %bb.fb
   %.sroa.08.0.in.sroa.speculated.i.i.i525 = phi ptr [ %.sroa.032.1.i.i.i528, %._crit_edge._crit_edge.i.i.i526 ], [ %spec.select.i.i.i524, %._crit_edge._crit_edge57.i.i.i521 ], [ %.sroa.032.0.lcssa.i.i.i520, %bb.fb ], [ %i.ayc, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit1564 ], [ %i.ayb, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit1562 ], [ %i.aya, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.loopexit.split.loop.exit ], [ %.sroa.032.051.i.i.i532, %bb.ew ] ; 11 uses
-  %.not1026 = icmp eq ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, %i.apk
+  %.not1026 = icmp eq ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, %i.apj
   br i1 %.not1026, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread, label %bb.fe
 
 bb.fe:                                            ; preds = %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit
@@ -610,21 +610,21 @@ bb.fe:                                            ; preds = %_ZSt4findIN9__gnu_c
   br i1 %.not331, label %bb.gg, label %bb.ff
 
 bb.ff:                                            ; preds = %bb.fe
-  %i.ayj = icmp eq ptr %i.apj, %.sroa.08.0.in.sroa.speculated.i.i.i525
+  %i.ayj = icmp eq ptr %i.apk, %.sroa.08.0.in.sroa.speculated.i.i.i525
   br i1 %i.ayj, label %bb.fg, label %bb.fl
 
 bb.fg:                                            ; preds = %bb.ff
-  %i.ayk = getelementptr inbounds nuw i8, ptr %i.apj, i64 80 ; 2 uses
-  %.not.i.i536 = icmp eq ptr %i.ayk, %i.apk
+  %i.ayk = getelementptr inbounds nuw i8, ptr %i.apk, i64 80 ; 2 uses
+  %.not.i.i536 = icmp eq ptr %i.ayk, %i.apj
   br i1 %.not.i.i536, label %bb.fi, label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg
-  %i.ayl = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.ayk, ptr noundef %i.apk, ptr noundef nonnull %i.apj) ; 0 uses
+  %i.ayl = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.ayk, ptr noundef %i.apj, ptr noundef nonnull %i.apk) ; 0 uses
   %.pre.i.i = load ptr, ptr %i.agm, align 8, !tbaa !140
   br label %bb.fi
 
 bb.fi:                                            ; preds = %bb.fh, %bb.fg
-  %i.aym = phi ptr [ %.pre.i.i, %bb.fh ], [ %i.apk, %bb.fg ] ; 7 uses
+  %i.aym = phi ptr [ %.pre.i.i, %bb.fh ], [ %i.apj, %bb.fg ] ; 7 uses
   %i.ayn = getelementptr inbounds i8, ptr %i.aym, i64 -80
   store ptr %i.ayn, ptr %i.agm, align 8, !tbaa !140
   %i.ayo = getelementptr inbounds i8, ptr %i.aym, i64 -24
@@ -663,24 +663,24 @@ _ZNSt6vectorIiSaIiEED2Ev.exit2.i.i.i:             ; preds = %bb.fk, %_ZNSt6vecto
   br i1 %.not.i.i.i3.i.i.i, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit.sink.split
 
 bb.fl:                                            ; preds = %bb.ff
-  %i.aze = icmp ult ptr %i.apj, %.sroa.08.0.in.sroa.speculated.i.i.i525
+  %i.aze = icmp ult ptr %i.apk, %.sroa.08.0.in.sroa.speculated.i.i.i525
   br i1 %i.aze, label %bb.fm, label %bb.fw
 
 bb.fm:                                            ; preds = %bb.fl
   %i.azf = ptrtoint ptr %.sroa.08.0.in.sroa.speculated.i.i.i525 to i64
   %i.azg = sub i64 %i.azf, %i.awx
-  %i.azh = getelementptr inbounds i8, ptr %i.apj, i64 %i.azg ; 2 uses
+  %i.azh = getelementptr inbounds i8, ptr %i.apk, i64 %i.azg ; 2 uses
   %i.azi = getelementptr inbounds nuw i8, ptr %i.azh, i64 80 ; 2 uses
-  %.not.i.i537 = icmp eq ptr %i.azi, %i.apk
+  %.not.i.i537 = icmp eq ptr %i.azi, %i.apj
   br i1 %.not.i.i537, label %bb.fo, label %bb.fn
 
 bb.fn:                                            ; preds = %bb.fm
-  %i.azj = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.azi, ptr noundef %i.apk, ptr noundef nonnull %i.azh) ; 0 uses
+  %i.azj = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.azi, ptr noundef %i.apj, ptr noundef nonnull %i.azh) ; 0 uses
   %.pre.i.i538 = load ptr, ptr %i.agm, align 8, !tbaa !140
   br label %bb.fo
 
 bb.fo:                                            ; preds = %bb.fn, %bb.fm
-  %i.azk = phi ptr [ %.pre.i.i538, %bb.fn ], [ %i.apk, %bb.fm ] ; 7 uses
+  %i.azk = phi ptr [ %.pre.i.i538, %bb.fn ], [ %i.apj, %bb.fm ] ; 7 uses
   %i.azl = getelementptr inbounds i8, ptr %i.azk, i64 -80
   store ptr %i.azl, ptr %i.agm, align 8, !tbaa !140
   %i.azm = getelementptr inbounds i8, ptr %i.azk, i64 -24
@@ -782,17 +782,17 @@ _ZNSt6vectorIiSaIiEED2Ev.exit2.i.i.i550:          ; preds = %bb.fv, %_ZNSt6vecto
   br i1 %.not.i.i.i3.i.i.i551, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit.sink.split
 
 bb.fw:                                            ; preds = %bb.fl
-  %i.bbg = getelementptr inbounds nuw i8, ptr %i.apj, i64 80 ; 2 uses
-  %.not.i.i553 = icmp eq ptr %i.bbg, %i.apk
+  %i.bbg = getelementptr inbounds nuw i8, ptr %i.apk, i64 80 ; 2 uses
+  %.not.i.i553 = icmp eq ptr %i.bbg, %i.apj
   br i1 %.not.i.i553, label %bb.fy, label %bb.fx
 
 bb.fx:                                            ; preds = %bb.fw
-  %i.bbh = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.bbg, ptr noundef %i.apk, ptr noundef nonnull %i.apj) ; 0 uses
+  %i.bbh = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.bbg, ptr noundef %i.apj, ptr noundef nonnull %i.apk) ; 0 uses
   %.pre.i.i554 = load ptr, ptr %i.agm, align 8, !tbaa !140
   br label %bb.fy
 
 bb.fy:                                            ; preds = %bb.fx, %bb.fw
-  %i.bbi = phi ptr [ %.pre.i.i554, %bb.fx ], [ %i.apk, %bb.fw ] ; 7 uses
+  %i.bbi = phi ptr [ %.pre.i.i554, %bb.fx ], [ %i.apj, %bb.fw ] ; 7 uses
   %i.bbj = getelementptr inbounds i8, ptr %i.bbi, i64 -80
   store ptr %i.bbj, ptr %i.agm, align 8, !tbaa !140
   %i.bbk = getelementptr inbounds i8, ptr %i.bbi, i64 -24
@@ -898,9 +898,9 @@ bb.gg:                                            ; preds = %bb.fe
   %i.bdf = getelementptr inbounds nuw i8, ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, i64 32 ; 2 uses
   %i.bdg = getelementptr inbounds nuw i8, ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, i64 40
   %i.bdh = load ptr, ptr %i.bdg, align 8, !tbaa !102
-  %i.bdi = getelementptr inbounds nuw i8, ptr %i.apj, i64 32
+  %i.bdi = getelementptr inbounds nuw i8, ptr %i.apk, i64 32
   %i.bdj = load ptr, ptr %i.bdi, align 8, !tbaa !102
-  %i.bdk = getelementptr inbounds nuw i8, ptr %i.apj, i64 40
+  %i.bdk = getelementptr inbounds nuw i8, ptr %i.apk, i64 40
   %i.bdl = load ptr, ptr %i.bdk, align 8, !tbaa !102
   %i.bdm = load ptr, ptr %i.bdf, align 8, !tbaa !102 ; 2 uses
   %i.bdn = ptrtoint ptr %i.bdh to i64
@@ -914,9 +914,9 @@ bb.gh:                                            ; preds = %bb.gg
   %i.bdr = getelementptr inbounds nuw i8, ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, i64 56 ; 2 uses
   %i.bds = getelementptr inbounds nuw i8, ptr %.sroa.08.0.in.sroa.speculated.i.i.i525, i64 64
   %i.bdt = load ptr, ptr %i.bds, align 8, !tbaa !102
-  %i.bdu = getelementptr inbounds nuw i8, ptr %i.apj, i64 56
+  %i.bdu = getelementptr inbounds nuw i8, ptr %i.apk, i64 56
   %i.bdv = load ptr, ptr %i.bdu, align 8, !tbaa !102
-  %i.bdw = getelementptr inbounds nuw i8, ptr %i.apj, i64 64
+  %i.bdw = getelementptr inbounds nuw i8, ptr %i.apk, i64 64
   %i.bdx = load ptr, ptr %i.bdw, align 8, !tbaa !102
   %i.bdy = load ptr, ptr %i.bdr, align 8, !tbaa !102 ; 2 uses
   %i.bdz = ptrtoint ptr %i.bdt to i64
@@ -1319,17 +1319,17 @@ _ZNSt6vectorIiSaIiEED2Ev.exit2.i.i.i637:          ; preds = %bb.hr, %_ZNSt6vecto
   br i1 %.not.i.i.i3.i.i.i638, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit, label %_ZNSt6vectorIN2cv8ximgproc10SuperpixelESaIS2_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS2_S4_EE.exit.sink.split
 
 _ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread: ; preds = %._crit_edge.i.i.i518, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit
-  %i.bjx = getelementptr inbounds nuw i8, ptr %i.apj, i64 80 ; 2 uses
-  %.not.i.i640 = icmp eq ptr %i.bjx, %i.apk
+  %i.bjx = getelementptr inbounds nuw i8, ptr %i.apk, i64 80 ; 2 uses
+  %.not.i.i640 = icmp eq ptr %i.bjx, %i.apj
   br i1 %.not.i.i640, label %bb.ht, label %bb.hs
 
 bb.hs:                                            ; preds = %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread
-  %i.bjy = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.bjx, ptr noundef %i.apk, ptr noundef nonnull %i.apj) ; 0 uses
+  %i.bjy = call noundef ptr @_ZNSt11__copy_moveILb1ELb0ESt26random_access_iterator_tagE8__copy_mIPN2cv8ximgproc10SuperpixelES6_EET0_T_S8_S7_(ptr noundef nonnull %i.bjx, ptr noundef %i.apj, ptr noundef nonnull %i.apk) ; 0 uses
   %.pre.i.i641 = load ptr, ptr %i.agm, align 8, !tbaa !140
   br label %bb.ht
 
 bb.ht:                                            ; preds = %bb.hs, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread
-  %i.bjz = phi ptr [ %.pre.i.i641, %bb.hs ], [ %i.apk, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread ] ; 7 uses
+  %i.bjz = phi ptr [ %.pre.i.i641, %bb.hs ], [ %i.apj, %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPN2cv8ximgproc10SuperpixelESt6vectorIS4_SaIS4_EEEEiET_SA_SA_RKT0_.exit.thread ] ; 7 uses
   %i.bka = getelementptr inbounds i8, ptr %i.bjz, i64 -80
   store ptr %i.bka, ptr %i.agm, align 8, !tbaa !140
   %i.bkb = getelementptr inbounds i8, ptr %i.bjz, i64 -24

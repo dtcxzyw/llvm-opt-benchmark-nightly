@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.h, %bb.d
-  %i.ac = phi i32 [ %i.z, %bb.d ], [ %i.ak, %bb.h ]
-  %i.ad = phi i32 [ %i.s, %bb.d ], [ %i.ao, %bb.h ] ; 2 uses
+  %i.ac = phi i32 [ %i.s, %bb.d ], [ %i.ao, %bb.h ] ; 2 uses
+  %i.ad = phi i32 [ %i.z, %bb.d ], [ %i.ak, %bb.h ]
   %.lcssa46.i.us.i = phi i32 [ %.lcssa13.us.i, %bb.d ], [ %i.ah, %bb.h ]
   %.133.i.us.i = phi ptr [ %spec.select.i.us.i, %bb.d ], [ %.2.val.i.us.i, %bb.h ] ; 4 uses
   %.1.i.us.i = phi ptr [ %spec.select35.i.us.i, %bb.d ], [ %.133.i.us.i, %bb.h ]
@@ -214,7 +214,7 @@ bb.e:                                             ; preds = %bb.h, %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %bb.e
-  %i.ae = phi i32 [ %i.ac, %bb.e ], [ %i.ak, %bb.g ] ; 2 uses
+  %i.ae = phi i32 [ %i.ad, %bb.e ], [ %i.ak, %bb.g ] ; 2 uses
   %i.af = phi i32 [ %.lcssa46.i.us.i, %bb.e ], [ %i.ah, %bb.g ]
   %.2.i.us.i = phi ptr [ %.1.i.us.i, %bb.e ], [ %.2.val.i.us.i, %bb.g ] ; 3 uses
   %i.ag = getelementptr i8, ptr %.2.i.us.i, i64 8
@@ -235,7 +235,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.an = getelementptr i8, ptr %.2.i.us.i, i64 8
   store i32 %i.ah, ptr @stats.0, align 4, !tbaa !61
-  %i.ao = add nsw i32 %i.ad, 1                    ; 2 uses
+  %i.ao = add nsw i32 %i.ac, 1                    ; 2 uses
   store i32 %i.ao, ptr @stats.1, align 4, !tbaa !60
   store ptr %.133.i.us.i, ptr %i.an, align 8, !tbaa !62
   %i.ap = xor i32 %.018.i.us.i, 1
@@ -244,7 +244,7 @@ bb.h:                                             ; preds = %bb.g
 sort_numbers__merge.exit.us.i:                    ; preds = %bb.f
   %i.aq = getelementptr i8, ptr %.2.i.us.i, i64 8
   store i32 %i.ah, ptr @stats.0, align 4, !tbaa !61
-  %i.ar = add nsw i32 %i.ad, 1                    ; 2 uses
+  %i.ar = add nsw i32 %i.ac, 1                    ; 2 uses
   store i32 %i.ar, ptr @stats.1, align 4, !tbaa !60
   store ptr %.133.i.us.i, ptr %i.aq, align 8, !tbaa !62
   br label %bb.j
@@ -299,8 +299,8 @@ bb.j:                                             ; preds = %bb.i, %sort_numbers
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.n, %.lr.ph.i
-  %i.bi = phi i32 [ %i.bf, %.lr.ph.i ], [ %i.bq, %bb.n ]
-  %i.bj = phi i32 [ %i.bb, %.lr.ph.i ], [ %i.bu, %bb.n ] ; 2 uses
+  %i.bi = phi i32 [ %i.bb, %.lr.ph.i ], [ %i.bu, %bb.n ] ; 2 uses
+  %i.bj = phi i32 [ %i.bf, %.lr.ph.i ], [ %i.bq, %bb.n ]
   %.lcssa46.i.i = phi i32 [ %.lcssa1320.i, %.lr.ph.i ], [ %i.bn, %bb.n ]
   %.133.i.i = phi ptr [ %spec.select.i.i, %.lr.ph.i ], [ %.2.val.i.i, %bb.n ] ; 4 uses
   %.1.i.i = phi ptr [ %spec.select35.i.i, %.lr.ph.i ], [ %.133.i.i, %bb.n ]
@@ -308,7 +308,7 @@ bb.k:                                             ; preds = %bb.n, %.lr.ph.i
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.m, %bb.k
-  %i.bk = phi i32 [ %i.bi, %bb.k ], [ %i.bq, %bb.m ] ; 4 uses
+  %i.bk = phi i32 [ %i.bj, %bb.k ], [ %i.bq, %bb.m ] ; 4 uses
   %i.bl = phi i32 [ %.lcssa46.i.i, %bb.k ], [ %i.bn, %bb.m ]
   %.2.i.i = phi ptr [ %.1.i.i, %bb.k ], [ %.2.val.i.i, %bb.m ] ; 3 uses
   %i.bm = getelementptr i8, ptr %.2.i.i, i64 8
@@ -327,7 +327,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.bt = getelementptr i8, ptr %.2.i.i, i64 8
-  %i.bu = add nsw i32 %i.bj, 1
+  %i.bu = add nsw i32 %i.bi, 1
   store ptr %.133.i.i, ptr %i.bt, align 8, !tbaa !62
   %i.bv = xor i32 %.018.i.i, 1
   br label %bb.k
@@ -335,7 +335,7 @@ bb.n:                                             ; preds = %bb.m
 sort_numbers__merge.exit.i:                       ; preds = %bb.l
   %i.bw = getelementptr i8, ptr %.2.i.i, i64 8
   %i.bx = tail call i32 @llvm.smin.i32(i32 %i.be, i32 %i.az)
-  %i.by = add nsw i32 %i.bj, 1                    ; 2 uses
+  %i.by = add nsw i32 %i.bi, 1                    ; 2 uses
   store ptr %.133.i.i, ptr %i.bw, align 8, !tbaa !62
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.bz = lshr i64 %.024.i, 1

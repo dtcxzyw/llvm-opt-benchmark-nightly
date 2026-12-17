@@ -202,7 +202,11 @@ _ZN8AstCFunc4nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ;
   %i.gj = load i64, ptr %i.gi, align 8, !tbaa !21 ; 2 uses
   %i.gk = load i64, ptr %i.l, align 8, !tbaa !21
   %i.gl = icmp eq i64 %i.gj, %i.gk
-  br i1 %i.gl, label %.lr.ph1510, label %.critedge
+  br i1 %i.gl, label %.lr.ph1509.preheader, label %.critedge
+
+.lr.ph1509.preheader:                             ; preds = %.lr.ph1075
+  %46 = getelementptr inbounds nuw i8, ptr %.sroa.0609.01081, i64 64
+  br label %.lr.ph1510
 
 bb.ag:                                            ; preds = %_ZN8AstCFunc9addStmtspEP7AstNode.exit
   %i.gm = getelementptr inbounds nuw i8, ptr %i.xy, i64 40
@@ -211,15 +215,14 @@ bb.ag:                                            ; preds = %_ZN8AstCFunc9addStm
   %i.gp = icmp eq i64 %i.gn, %i.go
   br i1 %i.gp, label %.lr.ph1510, label %.critedge, !llvm.loop !364
 
-.lr.ph1510:                                       ; preds = %.lr.ph1075, %bb.ag
-  %i.gq = phi i64 [ %i.gn, %bb.ag ], [ %i.gj, %.lr.ph1075 ] ; 4 uses
-  %.sroa.0599.010731509 = phi ptr [ %i.xy, %bb.ag ], [ %.sroa.0609.01081, %.lr.ph1075 ] ; 7 uses
-  %.sroa.0609.110741508 = phi ptr [ %.sroa.0599.010731509, %bb.ag ], [ %.sroa.0609.01081, %.lr.ph1075 ]
+.lr.ph1510:                                       ; preds = %.lr.ph1509.preheader, %bb.ag
+  %i.gq = phi i64 [ %i.gn, %bb.ag ], [ %i.gj, %.lr.ph1509.preheader ] ; 4 uses
+  %.sroa.0609.110741508 = phi ptr [ %i.xy, %bb.ag ], [ %.sroa.0609.01081, %.lr.ph1509.preheader ]
   %i.gr = icmp eq i64 %i.gq, 0                    ; 2 uses
   br i1 %i.gr, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239.thread, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239: ; preds = %.lr.ph1510
-  %i.gs = getelementptr inbounds nuw i8, ptr %.sroa.0599.010731509, i64 32
+  %i.gs = getelementptr inbounds nuw i8, ptr %.sroa.0609.110741508, i64 32
   %i.gt = load ptr, ptr %5, align 8, !tbaa !20
   %i.gu = load ptr, ptr %i.gs, align 8, !tbaa !20
   %bcmp.i238 = call i32 @bcmp(ptr %i.gu, ptr %i.gt, i64 %i.gq)
@@ -230,14 +233,12 @@ _ZN8AstCFunc9addStmtspEP7AstNode.exit..critedge.loopexit_crit_edge: ; preds = %_
   br label %.critedge, !llvm.loop !364
 
 .critedge:                                        ; preds = %bb.ag, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239, %.lr.ph1075, %_ZN8AstCFunc9addStmtspEP7AstNode.exit..critedge.loopexit_crit_edge, %.preheader
-  %.sroa.0609.1.lcssa = phi ptr [ %.sroa.0609.01081, %.preheader ], [ %.sroa.0609.01081, %.lr.ph1075 ], [ %.sroa.0599.010731509, %_ZN8AstCFunc9addStmtspEP7AstNode.exit..critedge.loopexit_crit_edge ], [ %.sroa.0609.110741508, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239 ], [ %.sroa.0599.010731509, %bb.ag ] ; 2 uses
   %i.gw = invoke noundef i32 @_ZL5debugv()
           to label %bb.fl unwind label %.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239.thread: ; preds = %.lr.ph1510, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit239
-  %46 = getelementptr inbounds nuw i8, ptr %.sroa.0599.010731509, i64 64
   %i.gx = load ptr, ptr %46, align 8, !tbaa !229  ; 11 uses
-  %i.gy = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0599.010731509) #27 ; 3 uses
+  %i.gy = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0609.01081) #27 ; 3 uses
   %.not634 = icmp eq ptr %i.gy, %i.j
   br i1 %.not634, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit241, label %bb.ah
 
@@ -640,7 +641,7 @@ bb.fk:                                            ; preds = %.split, %bb.fd, %bb
           to label %_ZN8AstCFunc9addStmtspEP7AstNode.exit unwind label %.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN8AstCFunc9addStmtspEP7AstNode.exit:            ; preds = %.invoke1429
-  %i.xy = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0599.010731509) #27 ; 3 uses
+  %i.xy = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0609.01081) #27 ; 3 uses
   %.not633 = icmp eq ptr %i.xy, %i.j
   br i1 %.not633, label %_ZN8AstCFunc9addStmtspEP7AstNode.exit..critedge.loopexit_crit_edge, label %bb.ag, !llvm.loop !364
 
@@ -1043,7 +1044,6 @@ bb.ig:                                            ; preds = %_ZNSt7__cxx1112basi
           to label %_ZN8AstCFunc4nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit569 unwind label %.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN8AstCFunc4nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit569: ; preds = %bb.ig, %bb.fl, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit519
-  %.sroa.0609.2 = phi ptr [ %.sroa.0609.1.lcssa, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit519 ], [ %.sroa.0609.1.lcssa, %bb.fl ], [ %.sroa.0609.01081, %bb.ig ]
   %i.afl = load ptr, ptr %5, align 8, !tbaa !20   ; 2 uses
   %i.afm = icmp eq ptr %i.afl, %i.k
   br i1 %i.afm, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit572, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i570
@@ -1056,7 +1056,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i57
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit572: ; preds = %_ZN8AstCFunc4nameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit569, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i570
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #22
-  %i.afp = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef %.sroa.0609.2) #27 ; 2 uses
+  %i.afp = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef nonnull %.sroa.0609.01081) #27 ; 2 uses
   %.not631 = icmp eq ptr %i.afp, %i.j
   br i1 %.not631, label %._crit_edge1084, label %bb.b, !llvm.loop !394
 

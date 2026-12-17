@@ -204,8 +204,8 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge1
   br label %._crit_edge114
 
 ._crit_edge114:                                   ; preds = %._crit_edge114.loopexit, %.lr.ph122
-  %2 = phi i64 [ %i.bv, %.lr.ph122 ], [ %i.ch, %._crit_edge114.loopexit ] ; 2 uses
   %.081.lcssa = phi i1 [ false, %.lr.ph122 ], [ %i.bw, %._crit_edge114.loopexit ]
+  %.lcssa = phi i64 [ %i.bv, %.lr.ph122 ], [ %i.ch, %._crit_edge114.loopexit ] ; 2 uses
   %i.bx = load i64, ptr %i.bt, align 8, !tbaa !43
   %i.by = add nsw i64 %i.bx, %.2118
   store i64 %i.by, ptr %i.bt, align 8, !tbaa !43
@@ -234,7 +234,7 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge1
 
 bb.d:                                             ; preds = %._crit_edge114
   %i.ci = add nsw i64 %.2118, -1                  ; 3 uses
-  %i.cj = getelementptr [8 x i8], ptr %.090, i64 %2
+  %i.cj = getelementptr [8 x i8], ptr %.090, i64 %.lcssa
   %i.ck = getelementptr [8 x i8], ptr %i.cj, i64 %i.ci
   store i64 %.082120, ptr %i.ck, align 8, !tbaa !43
   %i.cl = load i64, ptr %i.bu, align 8, !tbaa !43 ; 2 uses
@@ -244,7 +244,7 @@ bb.d:                                             ; preds = %._crit_edge114
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %._crit_edge114
-  %i.co = phi i64 [ %2, %._crit_edge114 ], [ %i.cl, %bb.d ]
+  %i.co = phi i64 [ %.lcssa, %._crit_edge114 ], [ %i.cl, %bb.d ]
   %.3 = phi i64 [ %.2118, %._crit_edge114 ], [ %i.ci, %bb.d ] ; 2 uses
   %i.cp = icmp sgt i64 %.3, 0
   br i1 %i.cp, label %.lr.ph122, label %._crit_edge123

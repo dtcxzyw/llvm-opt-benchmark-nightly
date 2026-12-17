@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.aa, label %.critedge, label %.lr.ph.i.preheader, !prof !178
 
 .lr.ph.i.preheader:                               ; preds = %._crit_edge.i.i.i, %._crit_edge.i.i.i.i
-  %i.ab = phi i8 [ %15, %._crit_edge.i.i.i.i ], [ %.lcssa.i.i.i, %._crit_edge.i.i.i ]
+  %i.ab = phi i8 [ %.lcssa.i.i.i.i, %._crit_edge.i.i.i.i ], [ %.lcssa.i.i.i, %._crit_edge.i.i.i ]
   %.sroa.08.018.i = phi ptr [ %.sroa.08.1.i, %._crit_edge.i.i.i.i ], [ %.sroa.0.0.i.i, %._crit_edge.i.i.i ] ; 2 uses
   %.sroa.9.017.i = phi ptr [ %.sroa.9.1.i, %._crit_edge.i.i.i.i ], [ %.sroa.5.0.i.i, %._crit_edge.i.i.i ] ; 2 uses
   %i.ac = load ptr, ptr %.sroa.9.017.i, align 8, !tbaa !136 ; 7 uses
@@ -381,10 +381,10 @@ bb.f:                                             ; preds = %.noexc
   br i1 %i.ci, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i, !llvm.loop !8
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i, %bb.f
-  %15 = phi i8 [ %i.bu, %bb.f ], [ %i.ch, %.lr.ph.i.i.i.i ] ; 2 uses
   %.sroa.9.1.i = phi ptr [ %i.bt, %bb.f ], [ %i.cg, %.lr.ph.i.i.i.i ]
   %.sroa.08.1.i = phi ptr [ %i.bs, %bb.f ], [ %i.cf, %.lr.ph.i.i.i.i ]
-  %i.cj = icmp eq i8 %15, -1
+  %.lcssa.i.i.i.i = phi i8 [ %i.bu, %bb.f ], [ %i.ch, %.lr.ph.i.i.i.i ] ; 2 uses
+  %i.cj = icmp eq i8 %.lcssa.i.i.i.i, -1
   br i1 %i.cj, label %_ZNK4i18n12phonenumbers15PhoneNumberUtil19GetSupportedRegionsEPSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS8_ESaIS8_EE.exit, label %.lr.ph.i.preheader, !prof !178, !llvm.loop !9
 
 _ZNK4i18n12phonenumbers15PhoneNumberUtil19GetSupportedRegionsEPSt3setINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4lessIS8_ESaIS8_EE.exit: ; preds = %._crit_edge.i.i.i.i
