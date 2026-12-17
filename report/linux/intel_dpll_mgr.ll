@@ -204,10 +204,10 @@ bb.bf:                                            ; preds = %bb.be, %icl_calc_dp
   %i.gb = getelementptr i8, ptr %i.ek, i64 888
   %.val.i.i17 = load i32, ptr %i.gb, align 8
   %i.gc = and i32 %.val.i.i17, 64                 ; 2 uses
-  %.not205.i.i = icmp eq i32 %i.gc, 0             ; 6 uses
+  %.not205.i.i = icmp eq i32 %i.gc, 0             ; 3 uses
   %i.gd = getelementptr i8, ptr %i.fw, i64 1168
   %i.ge = load i16, ptr %i.gd, align 8
-  %i.gf = icmp ugt i16 %i.ge, 11                  ; 6 uses
+  %i.gf = icmp ugt i16 %i.ge, 11                  ; 3 uses
   %i.gg = select i1 %.not205.i.i, i32 8100000, i32 7992000 ; 30 uses
   %i.gh = select i1 %.not205.i.i, i32 8100000, i32 10000000 ; 30 uses
   %i.gi = mul i32 %i.ga, 35                       ; 3 uses
@@ -217,30 +217,10 @@ bb.bf:                                            ; preds = %bb.be, %icl_calc_dp
   %or.cond.i.i.i = or i1 %i.gk, %i.gl
   br i1 %or.cond.i.i.i, label %bb.bh, label %bb.bg
 
-.thread176.i.i:                                   ; preds = %bb.ch, %bb.cg, %bb.cf
-  %.04255.lcssa.ph.i.ph.i.i = phi i32 [ 512, %bb.ch ], [ 1024, %bb.cg ], [ 2048, %bb.cf ]
-  %.lcssa.ph.i.ph.i.i = phi i32 [ %i.jq, %bb.ch ], [ %i.jn, %bb.cg ], [ %i.jk, %bb.cf ]
-  %3 = select i1 %i.gf, i32 16384, i32 32768
-  %.047109.i180.i.i = select i1 %.not205.i.i, i32 2560, i32 1280
-  br label %bb.cj
-
-.thread184.i.i:                                   ; preds = %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by
-  %.04255.lcssa.ph.i.ph182.i.i = phi i32 [ 512, %bb.cd ], [ 2304, %bb.by ], [ 2048, %bb.bz ], [ 768, %bb.cc ], [ 1536, %bb.ca ], [ 1024, %bb.cb ]
-  %.lcssa.ph.i.ph183.i.i = phi i32 [ %i.je, %bb.cd ], [ %i.ip, %bb.by ], [ %i.is, %bb.bz ], [ %i.jb, %bb.cc ], [ %i.iv, %bb.ca ], [ %i.iy, %bb.cb ]
-  %4 = select i1 %i.gf, i32 16384, i32 32768
-  %.047109.i188.i.i = select i1 %.not205.i.i, i32 2560, i32 1280
-  br label %bb.cj
-
-.thread192.i.i:                                   ; preds = %bb.bw, %bb.bv, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %.critedge51.i.i.i
-  %.04255.lcssa.ph.i.ph190.i.i = phi i32 [ 2560, %.critedge51.i.i.i ], [ 2304, %bb.bq ], [ 2048, %bb.br ], [ 512, %bb.bw ], [ 1536, %bb.bs ], [ 1280, %bb.bt ], [ 1024, %bb.bu ], [ 768, %bb.bv ]
-  %.lcssa.ph.i.ph191.i.i = phi i32 [ %i.ho, %.critedge51.i.i.i ], [ %i.hr, %bb.bq ], [ %i.hu, %bb.br ], [ %i.ij, %bb.bw ], [ %i.hx, %bb.bs ], [ %i.ia, %bb.bt ], [ %i.id, %bb.bu ], [ %i.ig, %bb.bv ]
-  %5 = select i1 %i.gf, i32 16384, i32 32768
-  %.047109.i196.i.i = select i1 %.not205.i.i, i32 2560, i32 1280
-  br label %bb.cj
-
-bb.bg:                                            ; preds = %bb.bo, %bb.bn, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bi, %bb.bh, %bb.bf
-  %.04255.lcssa.ph.i.i.i = phi i32 [ 512, %bb.bo ], [ 768, %bb.bn ], [ 1024, %bb.bm ], [ 1280, %bb.bl ], [ 1536, %bb.bk ], [ 1792, %bb.bj ], [ 2048, %bb.bi ], [ 2304, %bb.bh ], [ 2560, %bb.bf ]
-  %.lcssa.ph.i.i.i = phi i32 [ %i.hi, %bb.bo ], [ %i.hf, %bb.bn ], [ %i.hc, %bb.bm ], [ %i.gz, %bb.bl ], [ %i.gw, %bb.bk ], [ %i.gt, %bb.bj ], [ %i.gq, %bb.bi ], [ %i.gn, %bb.bh ], [ %i.gj, %bb.bf ]
+bb.bg:                                            ; preds = %bb.ch, %bb.cg, %bb.cf, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bw, %bb.bv, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %.critedge51.i.i.i, %bb.bo, %bb.bn, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bi, %bb.bh, %bb.bf
+  %.04156.lcssa.neg.ph.i.i.i = phi i32 [ -12288, %bb.ch ], [ -4096, %.critedge51.i.i.i ], [ -12288, %bb.cg ], [ 0, %bb.bo ], [ 0, %bb.bn ], [ 0, %bb.bm ], [ -12288, %bb.cf ], [ 0, %bb.bl ], [ 0, %bb.bk ], [ -8192, %bb.cd ], [ -8192, %bb.cc ], [ -8192, %bb.cb ], [ 0, %bb.bj ], [ -8192, %bb.ca ], [ 0, %bb.bi ], [ -8192, %bb.bz ], [ -8192, %bb.by ], [ 0, %bb.bh ], [ -4096, %bb.bw ], [ -4096, %bb.bv ], [ -4096, %bb.bu ], [ -4096, %bb.bt ], [ -4096, %bb.bs ], [ 0, %bb.bf ], [ -4096, %bb.br ], [ -4096, %bb.bq ]
+  %.04255.lcssa.ph.i.i.i = phi i32 [ 512, %bb.ch ], [ 2560, %.critedge51.i.i.i ], [ 1024, %bb.cg ], [ 512, %bb.bo ], [ 768, %bb.bn ], [ 1024, %bb.bm ], [ 2048, %bb.cf ], [ 1280, %bb.bl ], [ 1536, %bb.bk ], [ 512, %bb.cd ], [ 768, %bb.cc ], [ 1024, %bb.cb ], [ 1792, %bb.bj ], [ 1536, %bb.ca ], [ 2048, %bb.bi ], [ 2048, %bb.bz ], [ 2304, %bb.by ], [ 2304, %bb.bh ], [ 512, %bb.bw ], [ 768, %bb.bv ], [ 1024, %bb.bu ], [ 1280, %bb.bt ], [ 1536, %bb.bs ], [ 2560, %bb.bf ], [ 2048, %bb.br ], [ 2304, %bb.bq ]
+  %.lcssa.ph.i.i.i = phi i32 [ %i.jq, %bb.ch ], [ %i.ho, %.critedge51.i.i.i ], [ %i.jn, %bb.cg ], [ %i.hi, %bb.bo ], [ %i.hf, %bb.bn ], [ %i.hc, %bb.bm ], [ %i.jk, %bb.cf ], [ %i.gz, %bb.bl ], [ %i.gw, %bb.bk ], [ %i.je, %bb.cd ], [ %i.jb, %bb.cc ], [ %i.iy, %bb.cb ], [ %i.gt, %bb.bj ], [ %i.iv, %bb.ca ], [ %i.gq, %bb.bi ], [ %i.is, %bb.bz ], [ %i.ip, %bb.by ], [ %i.gn, %bb.bh ], [ %i.ij, %bb.bw ], [ %i.ig, %bb.bv ], [ %i.id, %bb.bu ], [ %i.ia, %bb.bt ], [ %i.hx, %bb.bs ], [ %i.gj, %bb.bf ], [ %i.hu, %bb.br ], [ %i.hr, %bb.bq ]
   %i.gm = select i1 %i.gf, i32 16384, i32 32768
   %.047109.i.i.i = select i1 %.not205.i.i, i32 2560, i32 1280
   br label %bb.cj
@@ -313,56 +293,56 @@ bb.bp:                                            ; preds = %bb.bo
   %i.hp = icmp ult i32 %i.ho, %i.gg
   %i.hq = icmp ugt i32 %i.ho, %i.gh
   %or.cond.162.i.i.i = or i1 %i.hp, %i.hq
-  br i1 %or.cond.162.i.i.i, label %bb.bq, label %.thread192.i.i
+  br i1 %or.cond.162.i.i.i, label %bb.bq, label %bb.bg
 
 bb.bq:                                            ; preds = %.critedge51.i.i.i
   %i.hr = mul i32 %i.ga, 225                      ; 3 uses
   %i.hs = icmp ult i32 %i.hr, %i.gg
   %i.ht = icmp ugt i32 %i.hr, %i.gh
   %or.cond.1.1.i.i.i = or i1 %i.hs, %i.ht
-  br i1 %or.cond.1.1.i.i.i, label %bb.br, label %.thread192.i.i
+  br i1 %or.cond.1.1.i.i.i, label %bb.br, label %bb.bg
 
 bb.br:                                            ; preds = %bb.bq
   %i.hu = mul i32 %i.ga, 200                      ; 3 uses
   %i.hv = icmp ult i32 %i.hu, %i.gg
   %i.hw = icmp ugt i32 %i.hu, %i.gh
   %or.cond.2.1.i.i.i = or i1 %i.hv, %i.hw
-  br i1 %or.cond.2.1.i.i.i, label %bb.bs, label %.thread192.i.i
+  br i1 %or.cond.2.1.i.i.i, label %bb.bs, label %bb.bg
 
 bb.bs:                                            ; preds = %bb.br
   %i.hx = mul i32 %i.ga, 150                      ; 3 uses
   %i.hy = icmp ult i32 %i.hx, %i.gg
   %i.hz = icmp ugt i32 %i.hx, %i.gh
   %or.cond.4.1.i.i.i = or i1 %i.hy, %i.hz
-  br i1 %or.cond.4.1.i.i.i, label %bb.bt, label %.thread192.i.i
+  br i1 %or.cond.4.1.i.i.i, label %bb.bt, label %bb.bg
 
 bb.bt:                                            ; preds = %bb.bs
   %i.ia = mul i32 %i.ga, 125                      ; 3 uses
   %i.ib = icmp ult i32 %i.ia, %i.gg
   %i.ic = icmp ugt i32 %i.ia, %i.gh
   %or.cond.5.1.i.i.i = or i1 %i.ib, %i.ic
-  br i1 %or.cond.5.1.i.i.i, label %bb.bu, label %.thread192.i.i
+  br i1 %or.cond.5.1.i.i.i, label %bb.bu, label %bb.bg
 
 bb.bu:                                            ; preds = %bb.bt
   %i.id = mul i32 %i.ga, 100                      ; 3 uses
   %i.ie = icmp ult i32 %i.id, %i.gg
   %i.if = icmp ugt i32 %i.id, %i.gh
   %or.cond.6.1.i.i.i = or i1 %i.ie, %i.if
-  br i1 %or.cond.6.1.i.i.i, label %bb.bv, label %.thread192.i.i
+  br i1 %or.cond.6.1.i.i.i, label %bb.bv, label %bb.bg
 
 bb.bv:                                            ; preds = %bb.bu
   %i.ig = mul i32 %i.ga, 75                       ; 3 uses
   %i.ih = icmp ult i32 %i.ig, %i.gg
   %i.ii = icmp ugt i32 %i.ig, %i.gh
   %or.cond.7.1.i.i.i = or i1 %i.ih, %i.ii
-  br i1 %or.cond.7.1.i.i.i, label %bb.bw, label %.thread192.i.i
+  br i1 %or.cond.7.1.i.i.i, label %bb.bw, label %bb.bg
 
 bb.bw:                                            ; preds = %bb.bv
   %i.ij = mul i32 %i.ga, 50                       ; 3 uses
   %i.ik = icmp ult i32 %i.ij, %i.gg
   %i.il = icmp ugt i32 %i.ij, %i.gh
   %or.cond.8.1.i.i.i = or i1 %i.ik, %i.il
-  br i1 %or.cond.8.1.i.i.i, label %bb.bx, label %.thread192.i.i
+  br i1 %or.cond.8.1.i.i.i, label %bb.bx, label %bb.bg
 
 bb.bx:                                            ; preds = %bb.bw
   %i.im = icmp ult i32 %i.hn, %i.gg
@@ -376,42 +356,42 @@ bb.by:                                            ; preds = %bb.bx
   %i.iq = icmp ult i32 %i.ip, %i.gg
   %i.ir = icmp ugt i32 %i.ip, %i.gh
   %or.cond.1.2.i.i.i = or i1 %i.iq, %i.ir
-  br i1 %or.cond.1.2.i.i.i, label %bb.bz, label %.thread184.i.i
+  br i1 %or.cond.1.2.i.i.i, label %bb.bz, label %bb.bg
 
 bb.bz:                                            ; preds = %bb.by
   %i.is = mul i32 %i.ga, 120                      ; 3 uses
   %i.it = icmp ult i32 %i.is, %i.gg
   %i.iu = icmp ugt i32 %i.is, %i.gh
   %or.cond.2.2.i.i.i = or i1 %i.it, %i.iu
-  br i1 %or.cond.2.2.i.i.i, label %bb.ca, label %.thread184.i.i
+  br i1 %or.cond.2.2.i.i.i, label %bb.ca, label %bb.bg
 
 bb.ca:                                            ; preds = %bb.bz
   %i.iv = mul i32 %i.ga, 90                       ; 3 uses
   %i.iw = icmp ult i32 %i.iv, %i.gg
   %i.ix = icmp ugt i32 %i.iv, %i.gh
   %or.cond.4.2.i.i.i = or i1 %i.iw, %i.ix
-  br i1 %or.cond.4.2.i.i.i, label %bb.cb, label %.thread184.i.i
+  br i1 %or.cond.4.2.i.i.i, label %bb.cb, label %bb.bg
 
 bb.cb:                                            ; preds = %bb.ca
   %i.iy = mul i32 %i.ga, 60                       ; 3 uses
   %i.iz = icmp ult i32 %i.iy, %i.gg
   %i.ja = icmp ugt i32 %i.iy, %i.gh
   %or.cond.6.2.i.i.i = or i1 %i.iz, %i.ja
-  br i1 %or.cond.6.2.i.i.i, label %bb.cc, label %.thread184.i.i
+  br i1 %or.cond.6.2.i.i.i, label %bb.cc, label %bb.bg
 
 bb.cc:                                            ; preds = %bb.cb
   %i.jb = mul i32 %i.ga, 45                       ; 3 uses
   %i.jc = icmp ult i32 %i.jb, %i.gg
   %i.jd = icmp ugt i32 %i.jb, %i.gh
   %or.cond.7.2.i.i.i = or i1 %i.jc, %i.jd
-  br i1 %or.cond.7.2.i.i.i, label %bb.cd, label %.thread184.i.i
+  br i1 %or.cond.7.2.i.i.i, label %bb.cd, label %bb.bg
 
 bb.cd:                                            ; preds = %bb.cc
   %i.je = mul i32 %i.ga, 30                       ; 3 uses
   %i.jf = icmp ult i32 %i.je, %i.gg
   %i.jg = icmp ugt i32 %i.je, %i.gh
   %or.cond.8.2.i.i.i = or i1 %i.jf, %i.jg
-  br i1 %or.cond.8.2.i.i.i, label %bb.ce, label %.thread184.i.i
+  br i1 %or.cond.8.2.i.i.i, label %bb.ce, label %bb.bg
 
 bb.ce:                                            ; preds = %bb.cd
   %i.jh = icmp ult i32 %i.io, %i.gg
@@ -425,21 +405,21 @@ bb.cf:                                            ; preds = %bb.ce
   %i.jl = icmp ult i32 %i.jk, %i.gg
   %i.jm = icmp ugt i32 %i.jk, %i.gh
   %or.cond.2.3.i.i.i = or i1 %i.jl, %i.jm
-  br i1 %or.cond.2.3.i.i.i, label %bb.cg, label %.thread176.i.i
+  br i1 %or.cond.2.3.i.i.i, label %bb.cg, label %bb.bg
 
 bb.cg:                                            ; preds = %bb.cf
   %i.jn = mul i32 %i.ga, 40                       ; 3 uses
   %i.jo = icmp ult i32 %i.jn, %i.gg
   %i.jp = icmp ugt i32 %i.jn, %i.gh
   %or.cond.6.3.i.i.i = or i1 %i.jo, %i.jp
-  br i1 %or.cond.6.3.i.i.i, label %bb.ch, label %.thread176.i.i
+  br i1 %or.cond.6.3.i.i.i, label %bb.ch, label %bb.bg
 
 bb.ch:                                            ; preds = %bb.cg
   %i.jq = mul i32 %i.ga, 20                       ; 3 uses
   %i.jr = icmp ult i32 %i.jq, %i.gg
   %i.js = icmp ugt i32 %i.jq, %i.gh
   %or.cond.8.3.i.i.i = or i1 %i.jr, %i.js
-  br i1 %or.cond.8.3.i.i.i, label %bb.ci, label %.thread176.i.i
+  br i1 %or.cond.8.3.i.i.i, label %bb.ci, label %bb.bg
 
 bb.ci:                                            ; preds = %bb.ch
   %i.jt = icmp ult i32 %i.jj, %i.gg
@@ -447,24 +427,25 @@ bb.ci:                                            ; preds = %bb.ch
   %or.cond.9.3.i.i.i = or i1 %i.jt, %i.ju
   br i1 %or.cond.9.3.i.i.i, label %icl_compute_combo_phy_dpll.exit, label %bb.cj
 
-bb.cj:                                            ; preds = %bb.ci, %bb.ce, %bb.bx, %bb.bp, %bb.bg, %.thread192.i.i, %.thread184.i.i, %.thread176.i.i
-  %6 = phi i32 [ %5, %.thread192.i.i ], [ 0, %bb.ce ], [ %4, %.thread184.i.i ], [ %3, %.thread176.i.i ], [ 0, %bb.bx ], [ 0, %bb.bp ], [ %i.gm, %bb.bg ], [ 0, %bb.ci ]
-  %.04255.lcssa112.i151.i.i = phi i32 [ %.04255.lcssa.ph.i.ph190.i.i, %.thread192.i.i ], [ 256, %bb.ce ], [ %.04255.lcssa.ph.i.ph182.i.i, %.thread184.i.i ], [ %.04255.lcssa.ph.i.ph.i.i, %.thread176.i.i ], [ 256, %bb.bx ], [ 256, %bb.bp ], [ %.04255.lcssa.ph.i.i.i, %bb.bg ], [ 256, %bb.ci ] ; 2 uses
-  %.lcssa114.i150.i.i = phi i32 [ %.lcssa.ph.i.ph191.i.i, %.thread192.i.i ], [ %i.io, %bb.ce ], [ %.lcssa.ph.i.ph183.i.i, %.thread184.i.i ], [ %.lcssa.ph.i.ph.i.i, %.thread176.i.i ], [ %i.hn, %bb.bx ], [ %i.gi, %bb.bp ], [ %.lcssa.ph.i.i.i, %bb.bg ], [ %i.jj, %bb.ci ] ; 5 uses
-  %.047116.i149.i.i = phi i32 [ %.047109.i196.i.i, %.thread192.i.i ], [ 1280, %bb.ce ], [ %.047109.i188.i.i, %.thread184.i.i ], [ %.047109.i180.i.i, %.thread176.i.i ], [ 1280, %bb.bx ], [ 1280, %bb.bp ], [ %.047109.i.i.i, %bb.bg ], [ 1280, %bb.ci ]
-  %.045.i.i.i = phi i32 [ 8192, %.thread192.i.i ], [ 4096, %bb.ce ], [ 4096, %.thread184.i.i ], [ 0, %.thread176.i.i ], [ 8192, %bb.bx ], [ 12288, %bb.bp ], [ 12288, %bb.bg ], [ 0, %bb.ci ]
+bb.cj:                                            ; preds = %bb.ci, %bb.ce, %bb.bx, %bb.bp, %bb.bg
+  %.047115.i.i.i = phi i32 [ %.047109.i.i.i, %bb.bg ], [ 1280, %bb.ci ], [ 1280, %bb.ce ], [ 1280, %bb.bx ], [ 1280, %bb.bp ]
+  %.lcssa113.i.i.i = phi i32 [ %.lcssa.ph.i.i.i, %bb.bg ], [ %i.jj, %bb.ci ], [ %i.io, %bb.ce ], [ %i.hn, %bb.bx ], [ %i.gi, %bb.bp ] ; 5 uses
+  %.04255.lcssa111.i.i.i = phi i32 [ %.04255.lcssa.ph.i.i.i, %bb.bg ], [ 256, %bb.ci ], [ 256, %bb.ce ], [ 256, %bb.bx ], [ 256, %bb.bp ]
+  %.04156.lcssa.neg109.i.i.i = phi i32 [ %.04156.lcssa.neg.ph.i.i.i, %bb.bg ], [ -12288, %bb.ci ], [ -8192, %bb.ce ], [ -4096, %bb.bx ], [ 0, %bb.bp ]
+  %3 = phi i32 [ %i.gm, %bb.bg ], [ 0, %bb.ci ], [ 0, %bb.ce ], [ 0, %bb.bx ], [ 0, %bb.bp ]
   %i.jv = getelementptr i8, ptr %i.ek, i64 1148
   store i32 256, ptr %i.jv, align 4
   %i.jw = getelementptr i8, ptr %i.ek, i64 1152
-  store i32 %.047116.i149.i.i, ptr %i.jw, align 8
+  store i32 %.047115.i.i.i, ptr %i.jw, align 8
   %i.jx = shl nuw nsw i32 %i.gc, 10
-  %i.jy = or disjoint i32 %6, %i.jx
-  %i.jz = add nuw nsw i32 %i.jy, %.04255.lcssa112.i151.i.i
-  %i.ka = add nuw nsw i32 %i.jz, %.045.i.i.i      ; 2 uses
+  %i.jy = or disjoint i32 %i.jx, 12288
+  %reass.sub.i.i.i = add nuw nsw i32 %i.jy, %.04255.lcssa111.i.i.i
+  %i.jz = add nsw i32 %reass.sub.i.i.i, %.04156.lcssa.neg109.i.i.i ; 3 uses
+  %i.ka = add nuw nsw i32 %i.jz, %3
   %i.kb = getelementptr i8, ptr %i.ek, i64 1156
   store i32 %i.ka, ptr %i.kb, align 4
   %i.kc = shl i32 %i.fy, 1
-  %i.kd = udiv i32 %.lcssa114.i150.i.i, %i.kc     ; 2 uses
+  %i.kd = udiv i32 %.lcssa113.i.i.i, %i.kc        ; 2 uses
   %i.ke = icmp samesign ugt i32 %i.kd, 255
   br i1 %i.ke, label %bb.ck, label %bb.cm
 
@@ -473,7 +454,7 @@ bb.ck:                                            ; preds = %bb.cj
 
 bb.cl:                                            ; preds = %bb.ck
   %i.kf = shl i32 %i.fy, 2
-  %i.kg = udiv i32 %.lcssa114.i150.i.i, %i.kf     ; 2 uses
+  %i.kg = udiv i32 %.lcssa113.i.i.i, %i.kf        ; 2 uses
   %i.kh = icmp samesign ugt i32 %i.kg, 255
   br i1 %i.kh, label %icl_compute_combo_phy_dpll.exit, label %bb.cm
 
@@ -481,7 +462,7 @@ bb.cm:                                            ; preds = %bb.cl, %bb.cj
   %.1125.i.i = phi i32 [ %i.kg, %bb.cl ], [ %i.kd, %bb.cj ] ; 2 uses
   %.1.i.i18 = phi i32 [ 4, %bb.cl ], [ 2, %bb.cj ] ; 4 uses
   %i.ki = mul i32 %.1.i.i18, %i.fy                ; 2 uses
-  %i.kj = urem i32 %.lcssa114.i150.i.i, %i.ki     ; 2 uses
+  %i.kj = urem i32 %.lcssa113.i.i.i, %i.ki        ; 2 uses
   %i.kk = zext nneg i32 %i.kj to i64
   %i.kl = shl nuw nsw i64 %i.kk, 22
   %i.km = zext i32 %i.ki to i64
@@ -521,14 +502,14 @@ bb.cq:                                            ; preds = %bb.co, %bb.cn, %bb.
 
 bb.cr:                                            ; preds = %bb.cq
   %i.kv = mul nuw nsw i32 %.1.i.i18, 100000000
-  %i.kw = mul nuw nsw i32 %.lcssa114.i150.i.i, 3
+  %i.kw = mul nuw nsw i32 %.lcssa113.i.i.i, 3
   %i.kx = udiv i32 %i.kw, 10
   %i.ky = udiv i32 %i.kv, %i.kx
   br label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr, %bb.cq
   %i.kz = phi i32 [ %i.ky, %bb.cr ], [ 0, %bb.cq ] ; 2 uses
-  %i.la = icmp samesign ugt i32 %.lcssa114.i150.i.i, 8999999 ; 2 uses
+  %i.la = icmp samesign ugt i32 %.lcssa113.i.i.i, 8999999 ; 2 uses
   %..i.i = select i1 %i.la, i32 10, i32 8         ; 2 uses
   %.140.i.i = select i1 %i.la, i32 5, i32 4       ; 2 uses
   br i1 %i.gf, label %bb.ct, label %bb.cw
@@ -685,7 +666,7 @@ bb.de:                                            ; preds = %bb.dd
 bb.df:                                            ; preds = %bb.de, %bb.dd, %bb.dc, %bb.db
   %.029.in.i.i = phi i32 [ %i.nz, %bb.dc ], [ %i.nz, %bb.db ], [ %i.ne, %bb.de ], [ %i.ne, %bb.dd ]
   %.027.i.i = phi i32 [ %i.oc, %bb.dc ], [ 0, %bb.db ], [ %i.of, %bb.de ], [ 0, %bb.dd ]
-  %i.og = lshr i32 %i.ka, 12
+  %i.og = lshr i32 %i.jz, 12
   %i.oh = and i32 %i.og, 3
   switch i32 %i.oh, label %default.unreachable [
     i32 0, label %icl_ddi_mg_pll_get_freq.exit.i
@@ -710,7 +691,9 @@ icl_ddi_mg_pll_get_freq.exit.i:                   ; preds = %bb.di, %bb.dh, %bb.
   %.0.i38.i = phi i32 [ 35, %bb.di ], [ 15, %bb.dg ], [ 25, %bb.dh ], [ 10, %bb.df ]
   %.028.i.i = and i32 %i.nd, 255
   %.029.i.i = and i32 %.029.in.i.i, 15            ; 2 uses
-  %i.oi = lshr i32 %.04255.lcssa112.i151.i.i, 8
+  %i.oi = lshr i32 %i.jz, 8
+  %4 = and i32 %i.oi, 15
+  %spec.store.select.i.i = tail call i32 @llvm.umax.i32(i32 %4, i32 1)
   %narrow.i.i = mul nuw nsw i32 %.029.i.i, %.028.i.i
   %i.oj = zext nneg i32 %narrow.i.i to i64
   %i.ok = zext i32 %i.nw to i64                   ; 2 uses
@@ -720,7 +703,7 @@ icl_ddi_mg_pll_get_freq.exit.i:                   ; preds = %bb.di, %bb.dh, %bb.
   %i.on = mul nuw nsw i64 %i.om, %i.ok
   %i.oo = lshr i64 %i.on, 22
   %i.op = add nuw nsw i64 %i.oo, %i.ol
-  %i.oq = mul nuw nsw i32 %.0.i38.i, %i.oi
+  %i.oq = mul nuw nsw i32 %.0.i38.i, %spec.store.select.i.i
   %i.or = zext nneg i32 %i.oq to i64
   %i.os = udiv i64 %i.op, %i.or
   %i.ot = trunc i64 %i.os to i32
