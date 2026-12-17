@@ -100,7 +100,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.59 = private unnamed_addr constant [31 x i8] c"packet_replic_size is invalid\0A\00", align 1
 @.str.60 = private unnamed_addr constant [43 x i8] c"packet_frag_size is invalid (%d>%d-%d+%d)\0A\00", align 1
 @.str.61 = private unnamed_addr constant [30 x i8] c"ff asf bad header %x  at:%ld\0A\00", align 1
-@.str.62 = private unnamed_addr constant [21 x i8] c"ff asf bad non zero\0A\00", align 1
 @.str.63 = private unnamed_addr constant [17 x i8] c"Invalid ECC byte\00", align 1
 @.str.64 = private unnamed_addr constant [33 x i8] c"invalid packet_length %u at:%ld\0A\00", align 1
 @.str.65 = private unnamed_addr constant [27 x i8] c"invalid padsize %u at:%ld\0A\00", align 1
@@ -503,8 +502,8 @@ bb.dn:                                            ; preds = %._crit_edge.i, %bb.
   br label %.loopexit
 
 asf_parse_packet.exit:                            ; preds = %bb.j, %bb.i
-  %i.qa = load ptr, ptr %i.c, align 8, !tbaa !28  ; 30 uses
-  %i.qb = load ptr, ptr %i.a, align 8, !tbaa !27  ; 11 uses
+  %i.qa = load ptr, ptr %i.c, align 8, !tbaa !28  ; 27 uses
+  %i.qb = load ptr, ptr %i.a, align 8, !tbaa !27  ; 13 uses
   %i.qc = getelementptr inbounds nuw i8, ptr %i.qb, i64 161768 ; 4 uses
   %i.qd = load i32, ptr %i.qc, align 8, !tbaa !166
   %i.qe = icmp sgt i32 %i.qd, 0
@@ -517,27 +516,14 @@ bb.do:                                            ; preds = %asf_parse_packet.ex
   %spec.store.select.i = select i1 %.not150.i, i32 32768, i32 3
   br label %bb.dp
 
-2:                                                ; preds = %bb.dp
-  %3 = add nsw i32 %.0175.i, -1
-  %4 = icmp sgt i32 %.0175.i, 1
-  br i1 %4, label %bb.dp, label %8, !llvm.loop !133
+bb.dp:                                            ; preds = %bb.dp, %bb.do
+  %.0129173.i = phi i32 [ %spec.store.select.i, %bb.do ], [ %2, %bb.dp ] ; 2 uses
+  %i.qh = tail call i32 @avio_r8(ptr noundef %i.qa) #12 ; 0 uses
+  %2 = add nsw i32 %.0129173.i, -1
+  %3 = icmp samesign ugt i32 %.0129173.i, 1
+  br i1 %3, label %bb.dp, label %bb.dq, !llvm.loop !133
 
-bb.dp:                                            ; preds = %2, %bb.do
-  %.0175.i = phi i32 [ %spec.store.select.i, %bb.do ], [ %3, %2 ] ; 2 uses
-  %.0128174.i = phi i32 [ -1, %bb.do ], [ %i.qh, %2 ] ; 6 uses
-  %.0129173.i = phi i32 [ -1, %bb.do ], [ %.0128174.i, %2 ] ; 5 uses
-  %i.qh = tail call i32 @avio_r8(ptr noundef %i.qa) #12 ; 4 uses
-  %5 = icmp ne i32 %.0129173.i, 130               ; 2 uses
-  %6 = icmp ne i32 %.0128174.i, 0
-  %or.cond.i = select i1 %5, i1 true, i1 %6
-  %7 = icmp ne i32 %i.qh, 0
-  %or.cond3.i = select i1 %or.cond.i, i1 true, i1 %7
-  br i1 %or.cond3.i, label %2, label %.thread164.i, !llvm.loop !133
-
-8:                                                ; preds = %2
-  br i1 %5, label %bb.dq, label %.thread164.i
-
-bb.dq:                                            ; preds = %8
+bb.dq:                                            ; preds = %bb.dp
   %i.qi = getelementptr inbounds nuw i8, ptr %i.qa, i64 84
   %i.qj = load i32, ptr %i.qi, align 4, !tbaa !169
   %i.qk = icmp eq i32 %i.qj, -11
@@ -546,48 +532,21 @@ bb.dq:                                            ; preds = %8
 bb.dr:                                            ; preds = %bb.dq
   %i.ql = tail call i32 @avio_feof(ptr noundef nonnull %i.qa) #12
   %.not152.i = icmp eq i32 %i.ql, 0
-  br i1 %.not152.i, label %bb.ds, label %9
+  br i1 %.not152.i, label %bb.ds, label %bb.dt
 
 bb.ds:                                            ; preds = %bb.dr
   %i.qm = tail call i64 @avio_seek(ptr noundef nonnull %i.qa, i64 noundef 0, i32 noundef 1) #12
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.61, i32 noundef %.0129173.i, i64 noundef %i.qm) #12
-  br label %9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 16, ptr noundef nonnull @.str.61, i32 noundef -1, i64 noundef %i.qm) #12
+  br label %bb.dt
 
-9:                                                ; preds = %bb.ds, %bb.dr
-  %10 = and i32 %.0129173.i, 143
-  %11 = icmp eq i32 %10, 130
-  br i1 %11, label %.thread164.i, label %bb.dt
-
-.thread164.i:                                     ; preds = %bb.dp, %9, %8
-  %.1130162169.i = phi i32 [ %.0128174.i, %9 ], [ %.0128174.i, %8 ], [ 0, %bb.dp ]
-  %.1163168.i = phi i32 [ %i.qh, %9 ], [ %i.qh, %8 ], [ 0, %bb.dp ]
-  %12 = icmp ne i32 %.1130162169.i, 0
-  %13 = icmp ne i32 %.1163168.i, 0
-  %or.cond5.i = select i1 %12, i1 true, i1 %13
-  br i1 %or.cond5.i, label %14, label %17
-
-14:                                               ; preds = %.thread164.i
-  %15 = tail call i32 @avio_feof(ptr noundef %i.qa) #12
-  %.not156.i = icmp eq i32 %15, 0
-  br i1 %.not156.i, label %16, label %bb.fa
-
-16:                                               ; preds = %14
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.62) #12
-  br label %bb.fa
-
-17:                                               ; preds = %.thread164.i
-  %18 = tail call i32 @avio_r8(ptr noundef %i.qa) #12
-  %19 = tail call i32 @avio_r8(ptr noundef %i.qa) #12
-  br label %bb.ef
-
-bb.dt:                                            ; preds = %9
+bb.dt:                                            ; preds = %bb.ds, %bb.dr
   %i.qn = tail call i32 @avio_feof(ptr noundef nonnull %i.qa) #12
   %.not153.i = icmp eq i32 %i.qn, 0
-  br i1 %.not153.i, label %bb.du, label %bb.ef
+  br i1 %.not153.i, label %bb.du, label %bb.ee
 
 bb.du:                                            ; preds = %bb.dt
   %i.qo = tail call i64 @avio_seek(ptr noundef nonnull %i.qa, i64 noundef -1, i32 noundef 1) #12 ; 0 uses
-  br label %bb.ef
+  br label %bb.ee
 
 bb.dv:                                            ; preds = %asf_parse_packet.exit
   %i.qp = tail call i32 @avio_r8(ptr noundef %i.qa) #12 ; 5 uses
@@ -637,27 +596,28 @@ bb.eb:                                            ; preds = %bb.ea
 
 bb.ec:                                            ; preds = %bb.eb, %bb.ea
   %i.re = tail call i32 @avio_r8(ptr noundef %i.qa) #12
-  br label %bb.ee
+  br label %bb.ef
 
 bb.ed:                                            ; preds = %bb.dv
   store i32 -1, ptr %i.qc, align 8, !tbaa !166
-  br label %bb.ee
-
-bb.ee:                                            ; preds = %bb.ed, %bb.ec
-  %.1137.i = phi i32 [ %.0136.i, %bb.ec ], [ 8, %bb.ed ]
-  %.2134.i = phi i32 [ %i.re, %bb.ec ], [ %i.qp, %bb.ed ]
-  %20 = tail call i32 @avio_r8(ptr noundef %i.qa) #12
   br label %bb.ef
 
-bb.ef:                                            ; preds = %bb.ee, %bb.du, %bb.dt, %17
-  %.2138.i = phi i32 [ 11, %17 ], [ 8, %bb.dt ], [ 8, %bb.du ], [ %.1137.i, %bb.ee ] ; 4 uses
-  %.3135.i = phi i32 [ %18, %17 ], [ %.0129173.i, %bb.dt ], [ %.0129173.i, %bb.du ], [ %.2134.i, %bb.ee ] ; 2 uses
-  %.3.i = phi i32 [ %19, %17 ], [ %.0128174.i, %bb.dt ], [ %.0128174.i, %bb.du ], [ %20, %bb.ee ]
-  %i.rf = getelementptr inbounds nuw i8, ptr %i.qb, i64 161656 ; 4 uses
-  store i32 %.3135.i, ptr %i.rf, align 8, !tbaa !145
+bb.ee:                                            ; preds = %bb.du, %bb.dt
+  %4 = getelementptr inbounds nuw i8, ptr %i.qb, i64 161656 ; 2 uses
+  store i32 -1, ptr %4, align 8, !tbaa !145
+  %5 = getelementptr inbounds nuw i8, ptr %i.qb, i64 161660
+  store i32 -1, ptr %5, align 4, !tbaa !139
+  br label %bb.eg
+
+bb.ef:                                            ; preds = %bb.ed, %bb.ec
+  %.1137.i = phi i32 [ %.0136.i, %bb.ec ], [ 8, %bb.ed ] ; 4 uses
+  %.2134.i = phi i32 [ %i.re, %bb.ec ], [ %i.qp, %bb.ed ] ; 2 uses
+  %6 = tail call i32 @avio_r8(ptr noundef %i.qa) #12
+  %i.rf = getelementptr inbounds nuw i8, ptr %i.qb, i64 161656 ; 5 uses
+  store i32 %.2134.i, ptr %i.rf, align 8, !tbaa !145
   %i.rg = getelementptr inbounds nuw i8, ptr %i.qb, i64 161660
-  store i32 %.3.i, ptr %i.rg, align 4, !tbaa !139
-  %i.rh = lshr i32 %.3135.i, 5
+  store i32 %6, ptr %i.rg, align 4, !tbaa !139
+  %i.rh = lshr i32 %.2134.i, 5
   %i.ri = and i32 %i.rh, 3
   switch i32 %i.ri, label %default.unreachable [
     i32 3, label %bb.eg
@@ -666,19 +626,21 @@ bb.ef:                                            ; preds = %bb.ee, %bb.du, %bb.
     i32 0, label %bb.ej
   ]
 
-bb.eg:                                            ; preds = %bb.ef
+bb.eg:                                            ; preds = %bb.ef, %bb.ee
+  %7 = phi ptr [ %4, %bb.ee ], [ %i.rf, %bb.ef ]
+  %.2138182.i = phi i32 [ 8, %bb.ee ], [ %.1137.i, %bb.ef ]
   %i.rj = tail call i32 @avio_rl32(ptr noundef %i.qa) #12
-  %i.rk = add nuw nsw i32 %.2138.i, 4
+  %i.rk = add nuw nsw i32 %.2138182.i, 4
   br label %bb.ek
 
 bb.eh:                                            ; preds = %bb.ef
   %i.rl = tail call i32 @avio_rl16(ptr noundef %i.qa) #12
-  %i.rm = add nuw nsw i32 %.2138.i, 2
+  %i.rm = add nuw nsw i32 %.1137.i, 2
   br label %bb.ek
 
 bb.ei:                                            ; preds = %bb.ef
   %i.rn = tail call i32 @avio_r8(ptr noundef %i.qa) #12
-  %i.ro = add nuw nsw i32 %.2138.i, 1
+  %i.ro = add nuw nsw i32 %.1137.i, 1
   br label %bb.ek
 
 bb.ej:                                            ; preds = %bb.ef
@@ -686,9 +648,10 @@ bb.ej:                                            ; preds = %bb.ef
   br label %bb.ek
 
 bb.ek:                                            ; preds = %bb.ej, %bb.ei, %bb.eh, %bb.eg
+  %8 = phi ptr [ %7, %bb.eg ], [ %i.rf, %bb.eh ], [ %i.rf, %bb.ei ], [ %i.rf, %bb.ej ] ; 3 uses
   %.0142.i = phi i32 [ %i.rj, %bb.eg ], [ %i.rl, %bb.eh ], [ %i.rn, %bb.ei ], [ %i.rp, %bb.ej ] ; 6 uses
-  %.3139.i = phi i32 [ %i.rk, %bb.eg ], [ %i.rm, %bb.eh ], [ %i.ro, %bb.ei ], [ %.2138.i, %bb.ej ] ; 4 uses
-  %i.rq = load i32, ptr %i.rf, align 8, !tbaa !145
+  %.3139.i = phi i32 [ %i.rk, %bb.eg ], [ %i.rm, %bb.eh ], [ %i.ro, %bb.ei ], [ %.1137.i, %bb.ej ] ; 4 uses
+  %i.rq = load i32, ptr %8, align 8, !tbaa !145
   %i.rr = lshr i32 %i.rq, 1
   %i.rs = and i32 %i.rr, 3
   switch i32 %i.rs, label %default.unreachable [
@@ -715,7 +678,7 @@ bb.en:                                            ; preds = %bb.ek
 
 bb.eo:                                            ; preds = %bb.en, %bb.em, %bb.el, %bb.ek
   %.4.i = phi i32 [ %i.ru, %bb.el ], [ %i.rw, %bb.em ], [ %i.ry, %bb.en ], [ %.3139.i, %bb.ek ] ; 4 uses
-  %i.rz = load i32, ptr %i.rf, align 8, !tbaa !145
+  %i.rz = load i32, ptr %8, align 8, !tbaa !145
   %i.sa = lshr i32 %i.rz, 3
   %i.sb = and i32 %i.sa, 3                        ; 2 uses
   switch i32 %i.sb, label %default.unreachable [
@@ -749,7 +712,7 @@ bb.es:                                            ; preds = %bb.er, %bb.eq, %bb.
 
 bb.et:                                            ; preds = %bb.es
   %i.sj = tail call i64 @avio_seek(ptr noundef %i.qa, i64 noundef 0, i32 noundef 1) #12
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.64, i32 noundef %.0142.i, i64 noundef %i.sj) #12
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 16, ptr noundef nonnull @.str.64, i32 noundef %.0142.i, i64 noundef %i.sj) #12
   br label %bb.fa
 
 bb.eu:                                            ; preds = %bb.es
@@ -758,7 +721,7 @@ bb.eu:                                            ; preds = %bb.es
 
 bb.ev:                                            ; preds = %bb.eu
   %i.sk = tail call i64 @avio_seek(ptr noundef %i.qa, i64 noundef 0, i32 noundef 1) #12
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.65, i32 noundef %.0140.i, i64 noundef %i.sk) #12
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 16, ptr noundef nonnull @.str.65, i32 noundef %.0140.i, i64 noundef %i.sk) #12
   br label %bb.fa
 
 bb.ew:                                            ; preds = %bb.eu
@@ -766,7 +729,7 @@ bb.ew:                                            ; preds = %bb.eu
   %i.sm = getelementptr inbounds nuw i8, ptr %i.qb, i64 161664
   store i32 %i.sl, ptr %i.sm, align 8, !tbaa !144
   %i.sn = tail call i32 @avio_rl16(ptr noundef %i.qa) #12 ; 0 uses
-  %i.so = load i32, ptr %i.rf, align 8, !tbaa !145
+  %i.so = load i32, ptr %8, align 8, !tbaa !145
   %i.sp = and i32 %i.so, 1
   %.not155.i = icmp eq i32 %i.sp, 0
   br i1 %.not155.i, label %bb.ey, label %bb.ex
@@ -793,7 +756,7 @@ bb.ez:                                            ; preds = %bb.ey
   %i.sx = getelementptr inbounds nuw i8, ptr %i.qb, i64 161544
   store i32 0, ptr %i.sx, align 8, !tbaa !81
   %i.sy = tail call i64 @avio_seek(ptr noundef %i.qa, i64 noundef 0, i32 noundef 1) #12
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.66, i32 noundef %.6.i, i32 noundef %.0142.i, i32 noundef %.0140.i, i64 noundef %i.sy) #12
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 16, ptr noundef nonnull @.str.66, i32 noundef %.6.i, i32 noundef %.0142.i, i32 noundef %.0140.i, i64 noundef %i.sy) #12
   br label %bb.fa
 
 asf_get_packet.exit:                              ; preds = %bb.ey
@@ -807,10 +770,10 @@ asf_get_packet.exit:                              ; preds = %bb.ey
   %i.te = getelementptr inbounds nuw i8, ptr %i.qb, i64 161688
   store i32 %.1141.i, ptr %i.te, align 8, !tbaa !135
   %i.tf = load i32, ptr %i.g, align 8, !tbaa !43
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 56, ptr noundef nonnull @.str.67, i32 noundef %i.tf, i32 noundef %.1141.i, i32 noundef %i.sz) #12
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 56, ptr noundef nonnull @.str.67, i32 noundef %i.tf, i32 noundef %.1141.i, i32 noundef %i.sz) #12
   br label %.split
 
-bb.fa:                                            ; preds = %bb.dq, %bb.et, %bb.ev, %bb.ez, %16, %14
+bb.fa:                                            ; preds = %bb.dq, %bb.et, %bb.ev, %bb.ez
   %i.tg = load i32, ptr %i.j, align 8, !tbaa !81
   %i.th = icmp slt i32 %i.tg, 6
   br i1 %i.th, label %.split, label %bb.fb

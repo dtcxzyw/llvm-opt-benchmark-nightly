@@ -204,16 +204,15 @@ _ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit: ; preds
   ret void
 
 bb.f:                                             ; preds = %.lr.ph, %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61
-  %.096 = phi i32 [ 0, %.lr.ph ], [ %i.ay, %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61 ] ; 9 uses
-  %.03195 = phi i32 [ 0, %.lr.ph ], [ %.096, %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61 ]
+  %.03195 = phi i32 [ 0, %.lr.ph ], [ %i.ay, %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61 ] ; 3 uses
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !123
-  %i.at = sext i32 %.096 to i64                   ; 2 uses
+  %i.at = sext i32 %.03195 to i64                 ; 2 uses
   %i.au = getelementptr inbounds [4 x i8], ptr %i.as, i64 %i.at ; 2 uses
   %i.av = load i32, ptr %i.au, align 4, !tbaa !119
   %i.aw = and i32 %i.av, 255                      ; 3 uses
   %i.ax = tail call noundef i32 @_ZN4Luau7CodeGen11getOpLengthE10LuauOpcode(i32 noundef %i.aw)
-  %i.ay = add nsw i32 %i.ax, %.096                ; 5 uses
-  %.not = icmp eq i32 %.096, 0
+  %i.ay = add nsw i32 %i.ax, %.03195              ; 5 uses
+  %.not = icmp eq i32 %.03195, 0
   br i1 %.not, label %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit47, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -226,15 +225,13 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.bc = load ptr, ptr %i.d, align 8, !tbaa !124 ; 7 uses
   %i.bd = getelementptr inbounds i8, ptr %i.bc, i64 -4
-  store i32 %.03195, ptr %i.bd, align 4, !tbaa !126
+  store i32 0, ptr %i.bd, align 4, !tbaa !126
   %i.be = load ptr, ptr %i.f, align 8, !tbaa !164
   %.not.i.i34 = icmp eq ptr %i.bc, %i.be
   br i1 %.not.i.i34, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %.sroa.071.0.insert.ext = zext i32 %.096 to i64
-  %.sroa.071.0.insert.insert = or disjoint i64 %.sroa.071.0.insert.ext, -4294967296
-  store i64 %.sroa.071.0.insert.insert, ptr %i.bc, align 4, !tbaa !119
+  store i64 -4294967296, ptr %i.bc, align 4, !tbaa !119
   %i.bf = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
   store ptr %i.bf, ptr %i.d, align 8, !tbaa !163
   br label %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit47
@@ -263,9 +260,7 @@ _ZNKSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE12_M_check_lenEmPKc.exit.i.i
   %i.bq = shl nuw nsw i64 %i.bp, 3
   %i.br = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bq) #16 ; 8 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 %i.bj
-  %.sroa.071.0.insert.ext73 = zext i32 %.096 to i64
-  %.sroa.071.0.insert.insert75 = or disjoint i64 %.sroa.071.0.insert.ext73, -4294967296
-  store i64 %.sroa.071.0.insert.insert75, ptr %i.bs, align 4, !tbaa !119
+  store i64 -4294967296, ptr %i.bs, align 4, !tbaa !119
   %.not10.i.i.i.i.i.i38 = icmp eq ptr %i.bg, %i.bc
   br i1 %.not10.i.i.i.i.i.i38, label %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i.i43, label %.lr.ph.i.i.i.i.i.i39.preheader
 
@@ -348,7 +343,7 @@ _ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE17_M_realloc_insertIJS2_EEEvN
 
 _ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit47: ; preds = %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i46, %bb.i, %bb.g, %bb.f
   %i.co = load i32, ptr %i.au, align 4, !tbaa !119
-  %i.cp = tail call noundef i32 @_ZN4Luau7CodeGen13getJumpTargetEjj(i32 noundef %i.co, i32 noundef %.096)
+  %i.cp = tail call noundef i32 @_ZN4Luau7CodeGen13getJumpTargetEjj(i32 noundef %i.co, i32 noundef 0)
   %i.cq = icmp sgt i32 %i.cp, -1
   br i1 %i.cq, label %bb.m, label %bb.t
 
@@ -359,7 +354,7 @@ bb.m:                                             ; preds = %_ZNSt6vectorIN4Luau
 bb.n:                                             ; preds = %bb.m
   %i.cs = load ptr, ptr %i.d, align 8, !tbaa !124 ; 7 uses
   %i.ct = getelementptr inbounds i8, ptr %i.cs, i64 -4
-  store i32 %.096, ptr %i.ct, align 4, !tbaa !126
+  store i32 0, ptr %i.ct, align 4, !tbaa !126
   %i.cu = sext i32 %i.ay to i64
   %i.cv = load ptr, ptr %1, align 8, !tbaa !110
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 %i.cu
@@ -494,7 +489,7 @@ bb.t:                                             ; preds = %bb.m, %_ZNSt6vector
 bb.u:                                             ; preds = %bb.t
   %i.ej = load ptr, ptr %i.d, align 8, !tbaa !124
   %i.ek = getelementptr inbounds i8, ptr %i.ej, i64 -4
-  store i32 %.096, ptr %i.ek, align 4, !tbaa !126
+  store i32 0, ptr %i.ek, align 4, !tbaa !126
   br label %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61
 
 _ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE9push_backEOS2_.exit61: ; preds = %_ZNSt6vectorIN4Luau7CodeGen13BytecodeBlockESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i60, %bb.p, %bb.t, %bb.u, %bb.n

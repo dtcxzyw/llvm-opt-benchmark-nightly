@@ -97,30 +97,23 @@ bb.f:                                             ; preds = %bb.c
   br i1 %.not8189, label %._crit_edge.thread, label %.lr.ph92
 
 .lr.ph92:                                         ; preds = %.loopexit
-  %i.au = load i8, ptr %.069, align 1, !tbaa !25  ; 2 uses
-  %2 = load ptr, ptr %i.at, align 8, !tbaa !14
-  %3 = load i8, ptr %2, align 1, !tbaa !25
-  %.not82112 = icmp ult i8 %i.au, %3
-  br i1 %.not82112, label %.lr.ph114, label %._crit_edge.thread
+  %i.au = load i8, ptr %.069, align 1, !tbaa !25
+  %2 = getelementptr inbounds nuw i8, ptr %i.at, i64 48
+  br label %bb.g
 
-bb.g:                                             ; preds = %.lr.ph114
-  %i.av = load ptr, ptr %i.ax, align 8, !tbaa !14
+bb.g:                                             ; preds = %.lr.ph92, %.lr.ph114
+  %.091 = phi ptr [ %i.at, %.lr.ph92 ], [ %i.ax, %.lr.ph114 ]
+  %i.av = load ptr, ptr %.091, align 8, !tbaa !14
   %i.aw = load i8, ptr %i.av, align 1, !tbaa !25
   %.not82 = icmp ult i8 %i.au, %i.aw
-  br i1 %.not82, label %.lr.ph114, label %.._crit_edge_crit_edge116, !llvm.loop !34
+  br i1 %.not82, label %.lr.ph114, label %._crit_edge.thread
 
-.lr.ph114:                                        ; preds = %.lr.ph92, %bb.g
-  %.091113 = phi ptr [ %i.ax, %bb.g ], [ %i.at, %.lr.ph92 ] ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.091113, i64 48
-  %i.ax = load ptr, ptr %4, align 8, !tbaa !31    ; 4 uses
+.lr.ph114:                                        ; preds = %bb.g
+  %i.ax = load ptr, ptr %2, align 8, !tbaa !31    ; 2 uses
   %.not81 = icmp eq ptr %i.ax, null
   br i1 %.not81, label %.._crit_edge_crit_edge, label %bb.g, !llvm.loop !34
 
-.._crit_edge_crit_edge116:                        ; preds = %bb.g
-  %5 = icmp eq ptr %i.ax, %i.at
-  br i1 %5, label %._crit_edge.thread, label %.._crit_edge_crit_edge
-
-._crit_edge.thread:                               ; preds = %.lr.ph92, %.loopexit, %.._crit_edge_crit_edge116
+._crit_edge.thread:                               ; preds = %bb.g, %.loopexit
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 48
   store ptr %i.at, ptr %i.ay, align 8, !tbaa !31
   %i.az = load ptr, ptr %i.as, align 8, !tbaa !26 ; 2 uses
@@ -138,8 +131,8 @@ bb.i:                                             ; preds = %bb.h, %._crit_edge.
   store ptr %1, ptr %i.as, align 8, !tbaa !26
   br label %bb.j
 
-.._crit_edge_crit_edge:                           ; preds = %.lr.ph114, %.._crit_edge_crit_edge116
-  %i.bd = getelementptr inbounds nuw i8, ptr %.091113, i64 48 ; 2 uses
+.._crit_edge_crit_edge:                           ; preds = %.lr.ph114
+  %i.bd = getelementptr inbounds nuw i8, ptr %i.at, i64 48 ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !31
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 48
   store ptr %i.be, ptr %i.bf, align 8, !tbaa !31

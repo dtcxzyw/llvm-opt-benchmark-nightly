@@ -205,15 +205,14 @@ bb.b:                                             ; preds = %.thread245.i.i.i, %
   br label %bb.c
 
 bb.c:                                             ; preds = %.thread.i.i.i, %.lr.ph.i.i.i
-  %.094267.i.i.i = phi float [ 0.000000e+00, %.lr.ph.i.i.i ], [ %i.lb, %.thread.i.i.i ] ; 5 uses
-  %.095266.i.i.i = phi float [ 0.000000e+00, %.lr.ph.i.i.i ], [ %.094267.i.i.i, %.thread.i.i.i ]
+  %.095266.i.i.i = phi float [ 0.000000e+00, %.lr.ph.i.i.i ], [ %i.lb, %.thread.i.i.i ] ; 2 uses
   %.097265.i.i.i = phi float [ %i.do, %.lr.ph.i.i.i ], [ %.099244.i.i.i, %.thread.i.i.i ] ; 8 uses
-  %i.ea = fmul float %.094267.i.i.i, %i.dw
+  %i.ea = fmul float %.095266.i.i.i, %i.dw
   %i.eb = fadd float %i.h, %i.ea                  ; 2 uses
   %i.ec = fdiv float %i.eb, %i.dq
   %i.ed = tail call float @llvm.floor.f32(float %i.ec)
   %i.ee = fptosi float %i.ed to i32               ; 4 uses
-  %i.ef = insertelement <2 x float> poison, float %.094267.i.i.i, i64 0
+  %i.ef = insertelement <2 x float> poison, float %.095266.i.i.i, i64 0
   %i.eg = shufflevector <2 x float> %i.ef, <2 x float> poison, <2 x i32> zeroinitializer
   %i.eh = fmul <2 x float> %i.eg, %i.dx
   %i.ei = fadd <2 x float> %i.bi, %i.eh           ; 2 uses
@@ -420,13 +419,12 @@ bb.n:                                             ; preds = %bb.m, %bb.l, %bb.k,
 
 bb.o:                                             ; preds = %bb.n
   %i.ix = fneg float %i.ir
-  %4 = fmul float %.095266.i.i.i, %i.ix
-  %i.iy = tail call float @llvm.fmuladd.f32(float %.094267.i.i.i, float %.097265.i.i.i, float %4)
+  %4 = tail call float @llvm.copysign.f32(float 0.000000e+00, float %i.ix)
+  %i.iy = tail call float @llvm.fmuladd.f32(float %.097265.i.i.i, float 0.000000e+00, float %4)
   %i.iz = fsub float %.097265.i.i.i, %i.ir
   %i.ja = fdiv float %i.iy, %i.iz                 ; 2 uses
-  %5 = tail call float @llvm.fabs.f32(float %i.ja)
-  %or.cond255.i.i.i = fcmp ueq float %5, +inf
-  br i1 %or.cond255.i.i.i, label %.thread245.i.i.i, label %bb.p
+  %5 = fcmp ord float %i.ja, 0.000000e+00
+  br i1 %5, label %bb.p, label %.thread245.i.i.i
 
 bb.p:                                             ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
@@ -509,9 +507,9 @@ bb.r:                                             ; preds = %bb.q, %bb.p
 
 .thread.i.i.i:                                    ; preds = %bb.j, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS5_mRKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i.i.i, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS5_RKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i, %bb.n, %bb.f, %bb.d
   %.099244.i.i.i = phi float [ %i.ir, %bb.n ], [ %.097265.i.i.i, %bb.d ], [ %.097265.i.i.i, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS5_RKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i ], [ %.097265.i.i.i, %bb.f ], [ %.097265.i.i.i, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS5_mRKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i.i.i ], [ %.097265.i.i.i, %bb.j ]
-  %.0101243.i.i.i = phi float [ %i.it, %bb.n ], [ %i.ap, %bb.d ], [ %i.ap, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS5_RKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i ], [ %i.ap, %bb.f ], [ %i.ap, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS5_mRKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i.i.i ], [ %i.ap, %bb.j ]
-  %i.lb = fadd float %.094267.i.i.i, %.0101243.i.i.i ; 2 uses
-  %i.lc = fcmp olt float %i.lb, %i.dl
+  %.0101243.i.i.i = phi float [ %i.it, %bb.n ], [ %i.ap, %bb.d ], [ %i.ap, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE13_M_key_equalsERS5_RKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i ], [ %i.ap, %bb.f ], [ %i.ap, %_ZNKSt8__detail15_Hashtable_baseIN2cv3VecIiLi3EEESt4pairIKS3_NS1_10VolumeUnitEENS_10_Select1stESt8equal_toIS3_ENS1_9tsdf_hashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb0ELb0ELb1EEEE9_M_equalsERS5_mRKNS_16_Hash_node_valueIS7_Lb0EEE.exit.thread.i.i.i.i.i.i ], [ %i.ap, %bb.j ] ; 2 uses
+  %i.lb = fadd float %.0101243.i.i.i, 0.000000e+00
+  %i.lc = fcmp olt float %.0101243.i.i.i, %i.dl
   br i1 %i.lc, label %bb.c, label %.thread245.i.i.i
 
 .thread245.i.i.i:                                 ; preds = %.thread.i.i.i, %bb.r, %bb.o, %bb.b
@@ -914,9 +912,6 @@ declare void @llvm.assume(i1 noundef) #19
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.ctpop.i32(i32) #11
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare float @llvm.fabs.f32(float) #11
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #20
 
@@ -937,6 +932,9 @@ declare float @llvm.sqrt.f32(float) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare double @llvm.sqrt.f64(double) #11
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.copysign.f32(float, float) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #11

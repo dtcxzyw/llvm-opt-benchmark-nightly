@@ -205,35 +205,23 @@ bb.ak:                                            ; preds = %bb.ai, %bb.aj
 
 .lr.ph:                                           ; preds = %bb.ak, %bb.al
   %.0175356 = phi i32 [ %i.ed, %bb.al ], [ 0, %bb.ak ] ; 2 uses
-  %.0176355 = phi i64 [ %7, %bb.al ], [ 1, %bb.ak ] ; 4 uses
-  %.0178354 = phi i64 [ %5, %bb.al ], [ 0, %bb.ak ] ; 5 uses
-  %.0180353 = phi i64 [ %.0178354, %bb.al ], [ 0, %bb.ak ] ; 2 uses
-  %.0182352 = phi i64 [ %.0176355, %bb.al ], [ 1, %bb.ak ] ; 3 uses
+  %.0182352 = phi i64 [ %i.dz, %bb.al ], [ 0, %bb.ak ]
   %.0188351 = phi i64 [ %i.eb, %bb.al ], [ %i.dw, %bb.ak ] ; 3 uses
   %.0190350 = phi i64 [ %.0188351, %bb.al ], [ %i.dc, %bb.ak ] ; 2 uses
-  %i.dy = sub i64 %.0188351, %.0178354
-  %2 = add i64 %.0190350, -1
-  %3 = add i64 %2, %.0182352
-  %i.dz = sdiv i64 %3, %i.dy                      ; 3 uses
-  %4 = mul i64 %i.dz, %.0176355
-  %5 = add i64 %4, %.0180353                      ; 4 uses
+  %i.dy = sub i64 %.0188351, %.0182352
+  %i.dz = sdiv i64 %.0190350, %i.dy               ; 5 uses
   %i.ea = mul i64 %i.dz, %.0188351
   %i.eb = sub i64 %.0190350, %i.ea                ; 3 uses
-  %i.ec = icmp sgt i64 %5, %i.eb
+  %i.ec = icmp sgt i64 %i.dz, %i.eb
   br i1 %i.ec, label %._crit_edge, label %bb.al
 
 bb.al:                                            ; preds = %.lr.ph
-  %6 = mul i64 %i.dz, %.0178354
-  %7 = add i64 %6, %.0182352                      ; 2 uses
   %i.ed = add i32 %.0175356, 1                    ; 2 uses
-  %i.ee = icmp eq i64 %i.eb, %5
+  %i.ee = icmp eq i64 %i.eb, %i.dz
   br i1 %i.ee, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.al, %.lr.ph
-  %.0182.lcssa = phi i64 [ %.0182352, %.lr.ph ], [ %.0176355, %bb.al ] ; 2 uses
-  %.0180.lcssa = phi i64 [ %.0180353, %.lr.ph ], [ %.0178354, %bb.al ] ; 2 uses
-  %.0178.lcssa = phi i64 [ %.0178354, %.lr.ph ], [ %5, %bb.al ] ; 2 uses
-  %.0176.lcssa = phi i64 [ %.0176355, %.lr.ph ], [ %7, %bb.al ] ; 2 uses
+  %.0176.lcssa = phi i64 [ 0, %.lr.ph ], [ %i.dz, %bb.al ] ; 2 uses
   %.0175.lcssa = phi i32 [ %.0175356, %.lr.ph ], [ %i.ed, %bb.al ] ; 2 uses
   %i.ef = icmp eq i32 %.0175.lcssa, 0
   br i1 %i.ef, label %._crit_edge.thread, label %bb.ap
@@ -273,17 +261,14 @@ bb.ap:                                            ; preds = %._crit_edge
   br i1 %.not233, label %bb.ar, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  %8 = sub i64 0, %.0182.lcssa
-  %9 = sub i64 0, %.0180.lcssa
-  %10 = sub i64 0, %.0178.lcssa
   %i.eq = sub i64 0, %.0176.lcssa
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq, %bb.ap
-  %.1183 = phi i64 [ %9, %bb.aq ], [ %.0182.lcssa, %bb.ap ] ; 2 uses
-  %.1181 = phi i64 [ %8, %bb.aq ], [ %.0180.lcssa, %bb.ap ]
-  %.1179 = phi i64 [ %i.eq, %bb.aq ], [ %.0178.lcssa, %bb.ap ] ; 2 uses
-  %.1177 = phi i64 [ %10, %bb.aq ], [ %.0176.lcssa, %bb.ap ]
+  %.1183 = phi i64 [ 0, %bb.aq ], [ 1, %bb.ap ]   ; 2 uses
+  %.1181 = phi i64 [ 1, %bb.aq ], [ 0, %bb.ap ]
+  %.1179 = phi i64 [ -1, %bb.aq ], [ %.0176.lcssa, %bb.ap ] ; 2 uses
+  %.1177 = phi i64 [ %i.eq, %bb.aq ], [ 1, %bb.ap ]
   %.not234 = icmp eq ptr %.0162.ph407, null
   br i1 %.not234, label %bb.at, label %bb.as
 
@@ -366,12 +351,12 @@ bb.az:                                            ; preds = %_Py_NewRef.exit278,
   %.0186384 = phi i64 [ %i.gb, %.lr.ph391 ], [ 0, %bb.az ]
   %i.fi = load i32, ptr %.0173386, align 4, !tbaa !26
   %i.fj = zext i32 %i.fi to i64                   ; 2 uses
-  %i.fk = mul i64 %.1183, %i.fj
+  %i.fk = mul nuw nsw i64 %.1183, %i.fj
   %i.fl = load i32, ptr %.0172387, align 4, !tbaa !26
   %i.fm = zext i32 %i.fl to i64                   ; 2 uses
-  %i.fn = mul i64 %.1181, %i.fm
-  %11 = sub i64 %i.fk, %i.fn
-  %i.fo = add i64 %11, %.0186384                  ; 2 uses
+  %i.fn = mul nuw nsw i64 %.1181, %i.fm
+  %2 = add nuw nsw i64 %i.fn, %i.fk
+  %i.fo = add nsw i64 %2, %.0186384               ; 2 uses
   %i.fp = getelementptr i8, ptr %.0172387, i64 4  ; 2 uses
   %i.fq = mul i64 %.1177, %i.fm
   %i.fr = getelementptr i8, ptr %.0173386, i64 4  ; 2 uses
@@ -399,8 +384,8 @@ bb.az:                                            ; preds = %_Py_NewRef.exit278,
   %.1187397 = phi i64 [ %i.gr, %.lr.ph402 ], [ %.0186.lcssa, %.preheader ]
   %i.ge = load i32, ptr %.1174399, align 4, !tbaa !26
   %i.gf = zext i32 %i.ge to i64                   ; 2 uses
-  %i.gg = mul i64 %.1183, %i.gf
-  %i.gh = add i64 %i.gg, %.1187397                ; 2 uses
+  %i.gg = mul nuw nsw i64 %.1183, %i.gf
+  %i.gh = add nsw i64 %i.gg, %.1187397            ; 2 uses
   %i.gi = getelementptr i8, ptr %.1174399, i64 4  ; 2 uses
   %i.gj = mul i64 %.1179, %i.gf
   %i.gk = sub i64 %.1185398, %i.gj                ; 2 uses

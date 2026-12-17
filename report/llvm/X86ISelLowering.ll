@@ -205,42 +205,44 @@ _ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit: ; preds = %bb.b, %bb.a, %bb.e,
   %.val332 = load i32, ptr %i.bq, align 4, !tbaa !1078
   %.off.i105333 = add i32 %.val332, -1285
   %switch.i106334 = icmp ult i32 %.off.i105333, 25
-  br i1 %switch.i106334, label %.lr.ph337, label %.critedge
+  br i1 %switch.i106334, label %.lr.ph337.preheader, label %.critedge.thread
+
+.lr.ph337.preheader:                              ; preds = %.lr.ph
+  %12 = getelementptr inbounds nuw i8, ptr %1, i64 44
+  br label %.lr.ph337
 
 bb.g:                                             ; preds = %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit
   %i.br = getelementptr i8, ptr %.sroa.03.0.lcssa.i.i, i64 52
   %.val = load i32, ptr %i.br, align 4, !tbaa !1078
   %.off.i105 = add i32 %.val, -1285
   %switch.i106 = icmp ult i32 %.off.i105, 25
-  br i1 %switch.i106, label %.lr.ph337, label %.critedge, !llvm.loop !2352
+  br i1 %switch.i106, label %.lr.ph337, label %.critedge.thread, !llvm.loop !2352
 
-.lr.ph337:                                        ; preds = %.lr.ph, %bb.g
-  %.sroa.0200.0249336 = phi ptr [ %.sroa.03.0.lcssa.i.i, %bb.g ], [ %1, %.lr.ph ] ; 10 uses
-  %.0101250335 = phi ptr [ %.sroa.0200.0249336, %bb.g ], [ %1, %.lr.ph ]
-  %i.bs = getelementptr inbounds nuw i8, ptr %.sroa.0200.0249336, i64 32
+.lr.ph337:                                        ; preds = %.lr.ph337.preheader, %bb.g
+  %.0101250335 = phi ptr [ %.sroa.03.0.lcssa.i.i, %bb.g ], [ %1, %.lr.ph337.preheader ]
+  %i.bs = getelementptr inbounds nuw i8, ptr %.0101250335, i64 32
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !1006
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 112
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !358 ; 2 uses
   %i.bw = icmp eq i64 %i.bv, %i.bo
   %i.bx = icmp eq i64 %i.bv, %i.bp
   %or.cond = or i1 %i.bw, %i.bx
-  br i1 %or.cond, label %.critedge2, label %.critedge
+  br i1 %or.cond, label %.critedge2, label %.critedge.thread
 
 .critedge2:                                       ; preds = %.lr.ph337
-  %.0.copyload.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.0200.0249336, align 8
+  %.0.copyload.i.i.i.i.i.i.i.i.i.i.i = load i64, ptr %1, align 8
   %i.by = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i.i, 4
   %.not.i.i.i.i.i = icmp eq i64 %i.by, 0
   br i1 %.not.i.i.i.i.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i: ; preds = %.critedge2
-  %12 = getelementptr inbounds nuw i8, ptr %.sroa.0200.0249336, i64 44
   %i.bz = load i32, ptr %12, align 4, !tbaa !1067
   %i.ca = and i32 %i.bz, 8
   %.not34.i.i.i.i.i = icmp eq i32 %i.ca, 0
   br i1 %.not34.i.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i
-  %.sroa.0.05.i.i.i.i.i = phi ptr [ %i.cc, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i ], [ %.sroa.0200.0249336, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i ]
+  %.sroa.0.05.i.i.i.i.i = phi ptr [ %i.cc, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i ]
   %i.cb = getelementptr inbounds nuw i8, ptr %.sroa.0.05.i.i.i.i.i, i64 8
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !1066 ; 3 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 44
@@ -250,7 +252,7 @@ _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1E
   br i1 %.not3.i.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i, !llvm.loop !13
 
 _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i, %.critedge2
-  %.sroa.0.1.i.i.i.i.i = phi ptr [ %.sroa.0200.0249336, %.critedge2 ], [ %.sroa.0200.0249336, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i ], [ %i.cc, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i ]
+  %.sroa.0.1.i.i.i.i.i = phi ptr [ %1, %.critedge2 ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i ], [ %i.cc, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i ]
   %i.cg = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i.i.i, i64 8
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !1066 ; 3 uses
   %.not7.i.i = icmp eq ptr %i.ch, %i.bn
@@ -306,17 +308,10 @@ _ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET
   br i1 %.not, label %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge, label %bb.g, !llvm.loop !2352
 
 _ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge: ; preds = %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit
-  br label %.critedge, !llvm.loop !2352
+  br label %.critedge.thread, !llvm.loop !2352
 
-.critedge:                                        ; preds = %.lr.ph337, %bb.g, %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge, %.lr.ph
-  %.sroa.0200.0.lcssa = phi ptr [ %1, %.lr.ph ], [ %.sroa.03.0.lcssa.i.i, %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge ], [ %.sroa.0200.0249336, %.lr.ph337 ], [ %.sroa.03.0.lcssa.i.i, %bb.g ]
-  %.0101.lcssa = phi ptr [ %1, %.lr.ph ], [ %.sroa.0200.0249336, %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge ], [ %.0101250335, %.lr.ph337 ], [ %.sroa.0200.0249336, %bb.g ] ; 3 uses
-  %13 = icmp eq ptr %.0101.lcssa, %1
-  br i1 %13, label %.critedge.thread, label %.critedge4
-
-.critedge.thread:                                 ; preds = %.preheader, %_ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit, %.critedge
-  %.1223 = phi ptr [ %.0101.lcssa, %.critedge ], [ %1, %_ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit ], [ %1, %.preheader ] ; 5 uses
-  %.sroa.0200.1220 = phi ptr [ %.sroa.0200.0.lcssa, %.critedge ], [ %1, %_ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit ], [ %1, %.preheader ] ; 4 uses
+.critedge.thread:                                 ; preds = %bb.g, %.lr.ph337, %.lr.ph, %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge, %.preheader, %_ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit
+  %.sroa.0200.1220 = phi ptr [ %1, %.preheader ], [ %1, %_ZN4llvm10MIMetadataC2ERKNS_12MachineInstrE.exit ], [ %1, %.lr.ph ], [ %.sroa.03.0.lcssa.i.i, %_ZN4llvm10next_nodbgINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEET_S4_S4_b.exit..critedge_crit_edge ], [ %1, %.lr.ph337 ], [ %.sroa.03.0.lcssa.i.i, %bb.g ] ; 4 uses
   %i.cv = getelementptr inbounds nuw i8, ptr %2, i64 48
   %.not229 = icmp eq ptr %.sroa.0200.1220, %i.cv
   br i1 %.not229, label %.critedge4, label %bb.h
@@ -361,14 +356,13 @@ bb.l:                                             ; preds = %bb.k
   %i.ds = tail call noundef ptr @_ZNK4llvm17X86TargetLowering25EmitLoweredCascadedSelectERNS_12MachineInstrES2_PNS_17MachineBasicBlockE(ptr noundef nonnull align 8 dereferenceable(518472) %0, ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef nonnull align 8 dereferenceable(80) %.sroa.0200.1220, ptr noundef nonnull %2)
   br label %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES3_.exit
 
-.critedge4:                                       ; preds = %bb.j, %bb.i, %bb.h, %.critedge.thread, %.critedge, %bb.k
-  %.1221 = phi ptr [ %.1223, %bb.k ], [ %.0101.lcssa, %.critedge ], [ %.1223, %.critedge.thread ], [ %.1223, %bb.h ], [ %.1223, %bb.i ], [ %.1223, %bb.j ] ; 15 uses
+.critedge4:                                       ; preds = %bb.j, %bb.i, %bb.h, %.critedge.thread, %bb.k
   %i.dt = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.du = load ptr, ptr %i.dt, align 8, !tbaa !1063 ; 2 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 3 uses
   %i.dw = load ptr, ptr %i.dv, align 8, !tbaa !1048 ; 3 uses
   %i.dx = tail call noundef ptr @_ZN4llvm15MachineFunction23CreateMachineBasicBlockEPKNS_10BasicBlockESt8optionalINS_10UniqueBBIDEE(ptr noundef nonnull align 8 dereferenceable(1065) %i.dw, ptr noundef %i.du, i64 undef, i8 0) #38 ; 12 uses
-  %i.dy = tail call noundef ptr @_ZN4llvm15MachineFunction23CreateMachineBasicBlockEPKNS_10BasicBlockESt8optionalINS_10UniqueBBIDEE(ptr noundef nonnull align 8 dereferenceable(1065) %i.dw, ptr noundef %i.du, i64 undef, i8 0) #38 ; 22 uses
+  %i.dy = tail call noundef ptr @_ZN4llvm15MachineFunction23CreateMachineBasicBlockEPKNS_10BasicBlockESt8optionalINS_10UniqueBBIDEE(ptr noundef nonnull align 8 dereferenceable(1065) %i.dw, ptr noundef %i.du, i64 undef, i8 0) #38 ; 20 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ea = load ptr, ptr %i.dz, align 8, !tbaa !1064 ; 6 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dw, i64 296 ; 2 uses
@@ -395,17 +389,17 @@ bb.l:                                             ; preds = %bb.k
   store i32 %i.ei, ptr %i.ek, align 4, !tbaa !2387
   %i.el = load ptr, ptr %i.a, align 8, !tbaa !237, !nonnull !80, !align !238
   %i.em = getelementptr inbounds nuw i8, ptr %i.el, i64 880
-  %i.en = tail call noundef i32 @_ZNK4llvm12MachineInstr25findRegisterUseOperandIdxENS_8RegisterEPKNS_18TargetRegisterInfoEb(ptr noundef nonnull align 8 dereferenceable(80) %.1221, i32 28, ptr noundef null, i1 noundef zeroext true) #38
+  %i.en = tail call noundef i32 @_ZNK4llvm12MachineInstr25findRegisterUseOperandIdxENS_8RegisterEPKNS_18TargetRegisterInfoEb(ptr noundef nonnull align 8 dereferenceable(80) %1, i32 28, ptr noundef null, i1 noundef zeroext true) #38
   %.not231 = icmp eq i32 %i.en, -1
-  br i1 %.not231, label %bb.m, label %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
+  br i1 %.not231, label %bb.m, label %._crit_edge
 
 bb.m:                                             ; preds = %.critedge4
-  %i.eo = tail call noundef zeroext i1 @_ZN4llvm18isPhysRegUsedAfterENS_8RegisterENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE(i32 28, ptr nonnull %.1221) #38
+  %i.eo = tail call noundef zeroext i1 @_ZN4llvm18isPhysRegUsedAfterENS_8RegisterENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE(i32 28, ptr nonnull %1) #38
   br i1 %i.eo, label %_ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit, label %_ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit.thread
 
 _ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit.thread: ; preds = %bb.m
-  %i.ep = tail call noundef zeroext i1 @_ZN4llvm12MachineInstr17addRegisterKilledENS_8RegisterEPKNS_18TargetRegisterInfoEb(ptr noundef nonnull align 8 dereferenceable(80) %.1221, i32 28, ptr noundef nonnull %i.em, i1 noundef zeroext false) #38 ; 0 uses
-  br label %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
+  %i.ep = tail call noundef zeroext i1 @_ZN4llvm12MachineInstr17addRegisterKilledENS_8RegisterEPKNS_18TargetRegisterInfoEb(ptr noundef nonnull align 8 dereferenceable(80) %1, i32 28, ptr noundef nonnull %i.em, i1 noundef zeroext false) #38 ; 0 uses
+  br label %._crit_edge
 
 _ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit: ; preds = %bb.m
   %i.eq = getelementptr inbounds nuw i8, ptr %i.dx, i64 184 ; 2 uses
@@ -498,7 +492,7 @@ bb.r:                                             ; preds = %_ZN4llvm17MachineBa
   store i64 -1, ptr %.sroa.57.0..sroa_idx.i110, align 8, !tbaa !673
   %i.fv = getelementptr inbounds nuw i8, ptr %i.fs, i64 16
   store ptr %i.fv, ptr %i.fr, align 8, !tbaa !1074
-  br label %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
+  br label %._crit_edge
 
 bb.s:                                             ; preds = %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit
   %i.fw = load ptr, ptr %i.fq, align 8, !tbaa !1076 ; 5 uses
@@ -557,33 +551,24 @@ _ZNSt6vectorIN4llvm17MachineBasicBlock16RegisterMaskPairESaIS2_EE17_M_realloc_in
   store ptr %i.gl, ptr %i.fr, align 8, !tbaa !1074
   %i.gp = getelementptr inbounds nuw [16 x i8], ptr %i.gh, i64 %i.gf
   store ptr %i.gp, ptr %i.ft, align 8, !tbaa !1075
-  br label %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
+  br label %._crit_edge
 
-_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124: ; preds = %_ZNSt6vectorIN4llvm17MachineBasicBlock16RegisterMaskPairESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i.i123, %bb.r, %_ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit.thread, %.critedge4
-  %.not232258 = icmp eq ptr %1, %.1221
-  br i1 %.not232258, label %._crit_edge, label %.lr.ph260
-
-.lr.ph260:                                        ; preds = %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
-  %14 = getelementptr inbounds nuw i8, ptr %i.dy, i64 40
-  %15 = getelementptr inbounds nuw i8, ptr %i.dy, i64 48 ; 4 uses
-  br label %16
-
-._crit_edge:                                      ; preds = %41, %_ZN4llvm17MachineBasicBlock9addLiveInENS_10MCRegisterENS_11LaneBitmaskE.exit124
+._crit_edge:                                      ; preds = %.critedge4, %_ZL24checkAndUpdateEFLAGSKillN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEPNS_17MachineBasicBlockEPKNS_18TargetRegisterInfoE.exit.thread, %bb.r, %_ZNSt6vectorIN4llvm17MachineBasicBlock16RegisterMaskPairESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i.i123
   %i.gq = getelementptr inbounds nuw i8, ptr %i.dy, i64 48 ; 4 uses
-  %.0.copyload.i.i.i.i.i.i.i.i.i.i = load i64, ptr %.1221, align 8
+  %.0.copyload.i.i.i.i.i.i.i.i.i.i = load i64, ptr %1, align 8
   %i.gr = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i, 4
   %.not.i.i.i.i = icmp eq i64 %i.gr, 0
   br i1 %.not.i.i.i.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i: ; preds = %._crit_edge
-  %i.gs = getelementptr inbounds nuw i8, ptr %.1221, i64 44
+  %i.gs = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.gt = load i32, ptr %i.gs, align 4, !tbaa !1067
   %i.gu = and i32 %i.gt, 8
   %.not34.i.i.i.i = icmp eq i32 %i.gu, 0
   br i1 %.not34.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i
-  %.sroa.0.05.i.i.i.i = phi ptr [ %i.gw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i ], [ %.1221, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i ]
+  %.sroa.0.05.i.i.i.i = phi ptr [ %i.gw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i ]
   %i.gv = getelementptr inbounds nuw i8, ptr %.sroa.0.05.i.i.i.i, i64 8
   %i.gw = load ptr, ptr %i.gv, align 8, !tbaa !1066 ; 3 uses
   %i.gx = getelementptr inbounds nuw i8, ptr %i.gw, i64 44
@@ -593,7 +578,7 @@ _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1E
   br i1 %.not3.i.i.i.i, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i, !llvm.loop !13
 
 _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i, %._crit_edge
-  %.sroa.0.1.i.i.i.i = phi ptr [ %.1221, %._crit_edge ], [ %.1221, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i ], [ %i.gw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i ]
+  %.sroa.0.1.i.i.i.i = phi ptr [ %1, %._crit_edge ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i ], [ %i.gw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i ]
   %i.ha = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i.i, i64 8
   %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !1066 ; 7 uses
   %i.hc = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 10 uses
@@ -698,20 +683,20 @@ _ZN4llvm7BuildMIEPNS_17MachineBasicBlockERKNS_10MIMetadataERKNS_11MCInstrDescE.e
   store i64 %i.io, ptr %i.iq, align 8, !tbaa !358, !alias.scope !2391
   call void @_ZN4llvm12MachineInstr10addOperandERNS_15MachineFunctionERKNS_14MachineOperandE(ptr noundef nonnull align 8 dereferenceable(80) %i.ib, ptr noundef nonnull align 8 dereferenceable(1065) %i.ia, ptr noundef nonnull align 8 dereferenceable(32) %10) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #38
-  %.0.copyload.i.i.i.i.i.i.i.i.i.i134 = load i64, ptr %.1221, align 8
+  %.0.copyload.i.i.i.i.i.i.i.i.i.i134 = load i64, ptr %1, align 8
   %i.ir = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i134, 4
   %.not.i.i.i.i135 = icmp eq i64 %i.ir, 0
   br i1 %.not.i.i.i.i135, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i136
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139: ; preds = %_ZN4llvm7BuildMIEPNS_17MachineBasicBlockERKNS_10MIMetadataERKNS_11MCInstrDescE.exit
-  %i.is = getelementptr inbounds nuw i8, ptr %.1221, i64 44
+  %i.is = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.it = load i32, ptr %i.is, align 4, !tbaa !1067
   %i.iu = and i32 %i.it, 8
   %.not34.i.i.i.i140 = icmp eq i32 %i.iu, 0
   br i1 %.not34.i.i.i.i140, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i136, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141
 
 _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141
-  %.sroa.0.05.i.i.i.i142 = phi ptr [ %i.iw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141 ], [ %.1221, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139 ]
+  %.sroa.0.05.i.i.i.i142 = phi ptr [ %i.iw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141 ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139 ]
   %i.iv = getelementptr inbounds nuw i8, ptr %.sroa.0.05.i.i.i.i142, i64 8
   %i.iw = load ptr, ptr %i.iv, align 8, !tbaa !1066 ; 3 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %i.iw, i64 44
@@ -721,7 +706,7 @@ _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1E
   br i1 %.not3.i.i.i.i143, label %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i136, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141, !llvm.loop !13
 
 _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i136: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139, %_ZN4llvm7BuildMIEPNS_17MachineBasicBlockERKNS_10MIMetadataERKNS_11MCInstrDescE.exit
-  %.sroa.0.1.i.i.i.i137 = phi ptr [ %.1221, %_ZN4llvm7BuildMIEPNS_17MachineBasicBlockERKNS_10MIMetadataERKNS_11MCInstrDescE.exit ], [ %.1221, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139 ], [ %i.iw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141 ]
+  %.sroa.0.1.i.i.i.i137 = phi ptr [ %1, %_ZN4llvm7BuildMIEPNS_17MachineBasicBlockERKNS_10MIMetadataERKNS_11MCInstrDescE.exit ], [ %1, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i139 ], [ %i.iw, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i141 ]
   %i.ja = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i.i137, i64 8
   %i.jb = load ptr, ptr %i.ja, align 8, !tbaa !1066 ; 3 uses
   %i.jc = load ptr, ptr %i.dv, align 8, !tbaa !1048
@@ -1091,73 +1076,12 @@ _ZL26createPHIsForCMOVsInSinkBBN4llvm26MachineInstrBundleIteratorINS_12MachineIn
   %.not.i.i162 = icmp eq ptr %i.ps, %i.jb
   br i1 %.not.i.i162, label %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES3_.exit, label %.lr.ph.i.i159, !llvm.loop !2386
 
-16:                                               ; preds = %.lr.ph260, %41
-  %.sroa.0180.0259 = phi ptr [ %1, %.lr.ph260 ], [ %27, %41 ] ; 7 uses
-  %.0.copyload.i.i.i.i.i.i.i.i.i.i.i163 = load i64, ptr %.sroa.0180.0259, align 8
-  %17 = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i.i163, 4
-  %.not.i.i.i.i.i164 = icmp eq i64 %17, 0
-  br i1 %.not.i.i.i.i.i164, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166, label %_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit
-
-_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166: ; preds = %16
-  %18 = getelementptr inbounds nuw i8, ptr %.sroa.0180.0259, i64 44
-  %19 = load i32, ptr %18, align 4, !tbaa !1067
-  %20 = and i32 %19, 8
-  %.not34.i.i.i.i.i167 = icmp eq i32 %20, 0
-  br i1 %.not34.i.i.i.i.i167, label %_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168
-
-_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168
-  %.sroa.0.05.i.i.i.i.i169 = phi ptr [ %22, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168 ], [ %.sroa.0180.0259, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166 ]
-  %21 = getelementptr inbounds nuw i8, ptr %.sroa.0.05.i.i.i.i.i169, i64 8
-  %22 = load ptr, ptr %21, align 8, !tbaa !1066   ; 3 uses
-  %23 = getelementptr inbounds nuw i8, ptr %22, i64 44
-  %24 = load i32, ptr %23, align 4, !tbaa !1067
-  %25 = and i32 %24, 8
-  %.not3.i.i.i.i.i170 = icmp eq i32 %25, 0
-  br i1 %.not3.i.i.i.i.i170, label %_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168, !llvm.loop !13
-
-_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168, %16, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166
-  %.sroa.0.1.i.i.i.i.i165 = phi ptr [ %.sroa.0180.0259, %16 ], [ %.sroa.0180.0259, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i.i.i166 ], [ %22, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i.i.i168 ]
-  %26 = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i.i.i165, i64 8
-  %27 = load ptr, ptr %26, align 8, !tbaa !1066   ; 2 uses
-  %28 = getelementptr inbounds nuw i8, ptr %.sroa.0180.0259, i64 52
-  %29 = load i32, ptr %28, align 4, !tbaa !1078
-  %.off.i171 = add i32 %29, -14
-  %switch.i172 = icmp ult i32 %.off.i171, 5
-  br i1 %switch.i172, label %30, label %41
-
-30:                                               ; preds = %_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit
-  %31 = tail call noundef ptr @_ZN4llvm12MachineInstr16removeFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %.sroa.0180.0259) #38 ; 6 uses
-  tail call void @_ZN4llvm12ilist_traitsINS_12MachineInstrEE13addNodeToListEPS1_(ptr noundef nonnull align 8 dereferenceable(24) %14, ptr noundef %31) #38
-  %.0.copyload.i.i.i.i.i.i.i.i.i.i173 = load i64, ptr %15, align 8
-  %32 = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i173, -8 ; 2 uses
-  %33 = inttoptr i64 %32 to ptr
-  %34 = getelementptr inbounds nuw i8, ptr %31, i64 8
-  store ptr %15, ptr %34, align 8, !tbaa !1066
-  %.0.copyload.i.i.i.i9.i.i.i.i.i.i = load i64, ptr %31, align 8
-  %35 = and i64 %.0.copyload.i.i.i.i9.i.i.i.i.i.i, 7
-  %36 = or disjoint i64 %35, %32
-  store i64 %36, ptr %31, align 8
-  %37 = getelementptr inbounds nuw i8, ptr %33, i64 8
-  store ptr %31, ptr %37, align 8, !tbaa !1066
-  %.0.copyload.i.i.i.i10.i.i.i.i.i.i = load i64, ptr %15, align 8
-  %38 = ptrtoint ptr %31 to i64
-  %39 = and i64 %.0.copyload.i.i.i.i10.i.i.i.i.i.i, 7
-  %40 = or disjoint i64 %39, %38
-  store i64 %40, ptr %15, align 8
-  br label %41
-
-41:                                               ; preds = %30, %_ZN4llvm23early_inc_iterator_implINS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEEdeEv.exit
-  %.not232 = icmp eq ptr %27, %.1221
-  br i1 %.not232, label %._crit_edge, label %16
-
 _ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES3_.exit: ; preds = %.lr.ph.i.i159, %_ZL26createPHIsForCMOVsInSinkBBN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES2_PNS_17MachineBasicBlockES4_S4_.exit.thread, %bb.l
   %.0 = phi ptr [ %i.ds, %bb.l ], [ %i.dy, %_ZL26createPHIsForCMOVsInSinkBBN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES2_PNS_17MachineBasicBlockES4_S4_.exit.thread ], [ %i.dy, %.lr.ph.i.i159 ]
   ret ptr %.0
 }
 
 declare noundef i32 @_ZNK4llvm15TargetInstrInfo18getCallFrameSizeAtERNS_12MachineInstrE(ptr noundef nonnull align 8 dereferenceable(112), ptr noundef nonnull align 8 dereferenceable(80)) local_unnamed_addr #4
-
-declare noundef ptr @_ZN4llvm12MachineInstr16removeFromParentEv(ptr noundef nonnull align 8 dereferenceable(80)) local_unnamed_addr #4
 
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local noundef ptr @_ZNK4llvm17X86TargetLowering23EmitLoweredProbedAllocaERNS_12MachineInstrEPNS_17MachineBasicBlockE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(518472) %0, ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef %2) local_unnamed_addr #1 align 2 {

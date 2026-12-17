@@ -204,6 +204,14 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.ak, %bb.al
   %.0613 = phi ptr [ %i.if, %bb.al ], [ %.0615, %bb.ak ] ; 2 uses
+  %2 = load i16, ptr %.0617796, align 2, !tbaa !65
+  %3 = sext i16 %2 to i32                         ; 15 uses
+  %4 = load i16, ptr %i.hq, align 2, !tbaa !65
+  %5 = sext i16 %4 to i32                         ; 15 uses
+  %6 = load i16, ptr %.0615, align 2, !tbaa !65
+  %7 = sext i16 %6 to i32                         ; 13 uses
+  %8 = load i16, ptr %.0613, align 2, !tbaa !65
+  %9 = sext i16 %8 to i32                         ; 9 uses
   %i.ig = load i32, ptr %i.gc, align 4, !tbaa !47
   %i.ih = add i32 %i.ig, -1                       ; 2 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %i.hf, i64 72
@@ -217,39 +225,39 @@ bb.am:                                            ; preds = %bb.ak, %bb.al
   br label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.am
-  %i.il = load i16, ptr %.0613, align 2, !tbaa !65
-  %i.im = sext i16 %i.il to i32                   ; 4 uses
-  %2 = load i16, ptr %.0615, align 2, !tbaa !65
-  %3 = sext i16 %2 to i32                         ; 4 uses
-  %4 = load i16, ptr %i.hq, align 2, !tbaa !65
-  %5 = sext i16 %4 to i32                         ; 4 uses
-  %6 = load i16, ptr %.0617796, align 2, !tbaa !65
-  %7 = sext i16 %6 to i32                         ; 4 uses
-  %8 = load i16, ptr %.0619, align 2, !tbaa !65
-  %9 = sext i16 %8 to i32                         ; 4 uses
+  %i.il = load i16, ptr %.0619, align 2, !tbaa !65
+  %i.im = sext i16 %i.il to i32                   ; 8 uses
+  %10 = add nsw i32 %5, %3
+  %11 = add nsw i32 %10, %7
+  %reass.add830 = add nsw i32 %7, %3
+  %.neg = mul nsw i32 %i.im, -2
+  %12 = shl nsw i32 %9, 1
+  %13 = sub nsw i32 %.neg, %12
+  %14 = add nsw i32 %3, %i.im
+  %15 = sub nsw i32 %7, %14
+  %16 = add nsw i32 %15, %9
+  %reass.add863 = add nsw i32 %7, %3
+  %17 = sub nsw i32 %9, %i.im
+  %18 = add nsw i32 %7, %3
+  %.neg895 = add nsw i32 %7, %3
+  %19 = add nsw i32 %7, %3
+  %invariant.op = add nsw i32 %i.im, %9
+  %20 = add nsw i32 %9, %i.im
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.dv
-  %.0557977 = phi i32 [ %.2559, %bb.dv ], [ %i.im, %.lr.ph.preheader ]
-  %.0562976 = phi i32 [ %.1558, %bb.dv ], [ %i.im, %.lr.ph.preheader ] ; 6 uses
-  %.0563975 = phi i32 [ %.0562976, %bb.dv ], [ %i.im, %.lr.ph.preheader ] ; 5 uses
-  %.0564974 = phi i32 [ %.0563975, %bb.dv ], [ %i.im, %.lr.ph.preheader ] ; 4 uses
-  %.0565973 = phi i32 [ %.2567, %bb.dv ], [ %3, %.lr.ph.preheader ]
-  %.0570972 = phi i32 [ %.1566, %bb.dv ], [ %3, %.lr.ph.preheader ] ; 9 uses
-  %.0571971 = phi i32 [ %.0570972, %bb.dv ], [ %3, %.lr.ph.preheader ] ; 11 uses
-  %.0572970 = phi i32 [ %.0571971, %bb.dv ], [ %3, %.lr.ph.preheader ] ; 4 uses
-  %.0573969 = phi i32 [ %.2575, %bb.dv ], [ %5, %.lr.ph.preheader ]
-  %.0578968 = phi i32 [ %.1574, %bb.dv ], [ %5, %.lr.ph.preheader ] ; 6 uses
-  %.0579967 = phi i32 [ %.0578968, %bb.dv ], [ %5, %.lr.ph.preheader ] ; 9 uses
-  %.0580966 = phi i32 [ %.0579967, %bb.dv ], [ %5, %.lr.ph.preheader ] ; 5 uses
-  %.0581965 = phi i32 [ %.2583, %bb.dv ], [ %7, %.lr.ph.preheader ]
-  %.0586964 = phi i32 [ %.1582, %bb.dv ], [ %7, %.lr.ph.preheader ] ; 9 uses
-  %.0587963 = phi i32 [ %.0586964, %bb.dv ], [ %7, %.lr.ph.preheader ] ; 11 uses
-  %.0588962 = phi i32 [ %.0587963, %bb.dv ], [ %7, %.lr.ph.preheader ] ; 4 uses
-  %.0589961 = phi i32 [ %.2591, %bb.dv ], [ %9, %.lr.ph.preheader ]
-  %.0594960 = phi i32 [ %.1590, %bb.dv ], [ %9, %.lr.ph.preheader ] ; 6 uses
-  %.0595959 = phi i32 [ %.0594960, %bb.dv ], [ %9, %.lr.ph.preheader ] ; 5 uses
-  %.0596958 = phi i32 [ %.0595959, %bb.dv ], [ %9, %.lr.ph.preheader ] ; 4 uses
+  %.0573969 = phi i32 [ %.0596958, %bb.dv ], [ %i.im, %.lr.ph.preheader ] ; 2 uses
+  %.0578968 = phi i32 [ %.0586964, %bb.dv ], [ %7, %.lr.ph.preheader ] ; 3 uses
+  %.0579967 = phi i32 [ %.2559, %bb.dv ], [ %9, %.lr.ph.preheader ]
+  %.0580966 = phi i32 [ %.1558, %bb.dv ], [ %9, %.lr.ph.preheader ] ; 5 uses
+  %.0581965 = phi i32 [ %.2567, %bb.dv ], [ %7, %.lr.ph.preheader ]
+  %.0586964 = phi i32 [ %.1566, %bb.dv ], [ %7, %.lr.ph.preheader ] ; 9 uses
+  %.0587963 = phi i32 [ %.2575, %bb.dv ], [ %5, %.lr.ph.preheader ]
+  %.0588962 = phi i32 [ %.1574, %bb.dv ], [ %5, %.lr.ph.preheader ] ; 5 uses
+  %.0589961 = phi i32 [ %.2583, %bb.dv ], [ %3, %.lr.ph.preheader ]
+  %.0594960 = phi i32 [ %.1582, %bb.dv ], [ %3, %.lr.ph.preheader ] ; 8 uses
+  %.0595959 = phi i32 [ %.2591, %bb.dv ], [ %i.im, %.lr.ph.preheader ]
+  %.0596958 = phi i32 [ %.1590, %bb.dv ], [ %i.im, %.lr.ph.preheader ] ; 6 uses
   %.0611957 = phi i32 [ %i.tt, %bb.dv ], [ 0, %.lr.ph.preheader ] ; 2 uses
   %.1614956 = phi ptr [ %i.tr, %bb.dv ], [ %.0613, %.lr.ph.preheader ] ; 3 uses
   %.1616955 = phi ptr [ %i.tp, %bb.dv ], [ %.0615, %.lr.ph.preheader ] ; 3 uses
@@ -286,11 +294,11 @@ bb.an:                                            ; preds = %.lr.ph
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an, %.lr.ph
-  %.1590 = phi i32 [ %i.iv, %bb.an ], [ %.0589961, %.lr.ph ] ; 6 uses
-  %.1582 = phi i32 [ %i.iy, %bb.an ], [ %.0581965, %.lr.ph ] ; 12 uses
-  %.1574 = phi i32 [ %i.jb, %bb.an ], [ %.0573969, %.lr.ph ] ; 10 uses
-  %.1566 = phi i32 [ %i.je, %bb.an ], [ %.0565973, %.lr.ph ] ; 12 uses
-  %.1558 = phi i32 [ %i.jh, %bb.an ], [ %.0557977, %.lr.ph ] ; 6 uses
+  %.1590 = phi i32 [ %i.iv, %bb.an ], [ %.0595959, %.lr.ph ] ; 6 uses
+  %.1582 = phi i32 [ %i.iy, %bb.an ], [ %.0589961, %.lr.ph ] ; 13 uses
+  %.1574 = phi i32 [ %i.jb, %bb.an ], [ %.0587963, %.lr.ph ] ; 10 uses
+  %.1566 = phi i32 [ %i.je, %bb.an ], [ %.0581965, %.lr.ph ] ; 13 uses
+  %.1558 = phi i32 [ %i.jh, %bb.an ], [ %.0579967, %.lr.ph ] ; 6 uses
   %i.ji = add i32 %.0628951, 1                    ; 3 uses
   %i.jj = icmp ult i32 %i.ji, %i.ih
   br i1 %i.jj, label %bb.ap, label %bb.aq
@@ -332,23 +340,17 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.el, label %bb.at, label %bb.au
 
 bb.at:                                            ; preds = %bb.as
-  %10 = add nsw i32 %.0580966, %.0588962
-  %11 = add nsw i32 %10, %.0572970
   %reass.add824 = sub nsw i32 %.2583, %11
   %reass.add825 = add nsw i32 %reass.add824, %.2575
   %reass.add826 = add nsw i32 %reass.add825, %.2567
   %reass.mul827 = mul nsw i32 %reass.add826, 3
-  %reass.add830 = add nsw i32 %.0571971, %.0587963
   %i.kc = add nsw i32 %.1582, %.1566
   %reass.add832 = sub nsw i32 %reass.add830, %i.kc
   %reass.mul833 = mul nsw i32 %reass.add832, 13
-  %reass.add835 = sub nsw i32 %.0579967, %.1574
+  %reass.add835 = sub nsw i32 %5, %.1574
   %reass.mul836 = mul nsw i32 %reass.add835, 38
-  %12 = add nsw i32 %.0595959, %.0596958
-  %13 = add nsw i32 %12, %.0564974
-  %i.kd = add nsw i32 %13, %.0563975
-  %14 = sub nsw i32 %.1590, %i.kd
-  %i.ke = add nsw i32 %14, %.1558
+  %i.kd = add nsw i32 %13, %.1590
+  %i.ke = add nsw i32 %i.kd, %.1558
   %i.kf = add nsw i32 %i.ke, %reass.mul836
   %i.kg = add nsw i32 %i.kf, %reass.mul833
   %i.kh = add nsw i32 %i.kg, %.2591
@@ -357,9 +359,9 @@ bb.at:                                            ; preds = %bb.as
   br label %bb.av
 
 bb.au:                                            ; preds = %bb.as
-  %reass.add = sub nsw i32 %.0579967, %.1574
+  %reass.add = sub nsw i32 %5, %.1574
   %reass.mul = mul nsw i32 %reass.add, 50
-  %reass.add816 = sub nsw i32 %.2575, %.0580966
+  %reass.add816 = sub nsw i32 %.2575, %5
   %reass.mul817 = mul nsw i32 %reass.add816, 7
   %i.kk = add nsw i32 %reass.mul817, %reass.mul
   br label %bb.av
@@ -415,22 +417,19 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %i.el, label %bb.bd, label %bb.be
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.ld = add nsw i32 %.0594960, %.0595959
-  %i.le = add nsw i32 %.0563975, %.0562976
+  %i.ld = add nsw i32 %.0596958, %.0573969
+  %i.le = add nsw i32 %.0580966, %9
   %i.lf = add nsw i32 %i.ld, %.1590
   %reass.add849 = sub nsw i32 %i.le, %i.lf
   %reass.add850 = add nsw i32 %reass.add849, %.1558
   %reass.mul851 = mul nsw i32 %reass.add850, 3
-  %i.lg = add nsw i32 %.0587963, %.1582
-  %i.lh = add nsw i32 %.0571971, %.1566
+  %i.lg = add nsw i32 %.1582, %3
+  %i.lh = add nsw i32 %.1566, %7
   %reass.add856 = sub nsw i32 %i.lg, %i.lh
   %reass.mul857 = mul nsw i32 %reass.add856, 13
-  %reass.add859 = sub nsw i32 %.0586964, %.0570972
+  %reass.add859 = sub nsw i32 %.0594960, %.0586964
   %reass.mul860 = mul nsw i32 %reass.add859, 38
-  %15 = add nsw i32 %.0588962, %.0596958
-  %16 = sub nsw i32 %.0572970, %15
-  %17 = add nsw i32 %16, %.0564974
-  %i.li = add nsw i32 %17, %reass.mul860
+  %i.li = add nsw i32 %16, %reass.mul860
   %i.lj = add nsw i32 %i.li, %reass.mul857
   %i.lk = add nsw i32 %i.lj, %reass.mul851
   %i.ll = add nsw i32 %.2591, %.2583
@@ -440,9 +439,9 @@ bb.bd:                                            ; preds = %bb.bc
   br label %bb.bf
 
 bb.be:                                            ; preds = %bb.bc
-  %reass.add838 = sub nsw i32 %.0586964, %.0570972
+  %reass.add838 = sub nsw i32 %.0594960, %.0586964
   %reass.mul839 = mul nsw i32 %reass.add838, 50
-  %reass.add841 = sub nsw i32 %.0562976, %.0594960
+  %reass.add841 = sub nsw i32 %.0580966, %.0596958
   %reass.mul842 = mul nsw i32 %reass.add841, 7
   %i.lp = add nsw i32 %reass.mul842, %reass.mul839
   br label %bb.bf
@@ -498,28 +497,27 @@ bb.bm:                                            ; preds = %bb.bl
   br i1 %i.el, label %bb.bn, label %bb.bo
 
 bb.bn:                                            ; preds = %bb.bm
-  %.neg728 = mul nsw i32 %.0578968, -14
-  %reass.add863 = add nsw i32 %.0571971, %.0587963
+  %.neg728 = mul nsw i32 %.0588962, -14
   %reass.add864 = add nsw i32 %reass.add863, %.1582
   %reass.add865 = add nsw i32 %reass.add864, %.1566
   %reass.mul866 = shl nsw i32 %reass.add865, 1
-  %reass.add867 = add nsw i32 %.1574, %.0579967
+  %reass.add867 = add nsw i32 %.1574, %5
   %reass.mul868 = mul nsw i32 %reass.add867, -5
-  %reass.add869 = add nsw i32 %.0570972, %.0586964
+  %reass.add869 = add nsw i32 %.0586964, %.0594960
   %reass.mul870 = mul nsw i32 %reass.add869, 7
-  %i.mi = add nsw i32 %.neg728, %.0594960
+  %i.mi = add nsw i32 %.neg728, %.0596958
   %i.mj = add nsw i32 %i.mi, %reass.mul870
-  %i.mk = add nsw i32 %i.mj, %.0562976
+  %i.mk = add nsw i32 %i.mj, %.0580966
   %i.ml = add nsw i32 %i.mk, %reass.mul868
   %i.mm = add i32 %i.ml, %reass.mul866
   br label %bb.bp
 
 bb.bo:                                            ; preds = %bb.bm
-  %.neg726 = mul nsw i32 %.0578968, -24
-  %reass.add861 = add nsw i32 %.0570972, %.0586964
+  %.neg726 = mul nsw i32 %.0588962, -24
+  %reass.add861 = add nsw i32 %.0586964, %.0594960
   %reass.mul862 = mul nsw i32 %reass.add861, 13
   %i.mn = add nsw i32 %.neg726, %reass.mul862
-  %i.mo = add nsw i32 %.0594960, %.0562976
+  %i.mo = add nsw i32 %.0596958, %.0580966
   %i.mp = sub nsw i32 %i.mn, %i.mo
   br label %bb.bp
 
@@ -571,24 +569,26 @@ bb.bv:                                            ; preds = %bb.bu
   br i1 %i.nh, label %bb.bw, label %bb.ce
 
 bb.bw:                                            ; preds = %bb.bv
-  %18 = add nsw i32 %.0571971, %.1582
-  %reass.add882 = sub nsw i32 %.0587963, %18
-  %reass.add883 = add nsw i32 %reass.add882, %.1566 ; 2 uses
   br i1 %i.el, label %bb.bx, label %bb.by
 
 bb.bx:                                            ; preds = %bb.bw
+  %21 = add nsw i32 %.0578968, %.1582
+  %i.ni = sub nsw i32 %3, %21
+  %reass.add883 = add nsw i32 %i.ni, %.1566
   %reass.mul884 = mul nsw i32 %reass.add883, 9
-  %i.ni = sub nsw i32 %.0564974, %.0596958
-  %i.nj = add nsw i32 %i.ni, %reass.mul884
+  %i.nj = add nsw i32 %17, %reass.mul884
   %i.nk = add nsw i32 %i.nj, %.2591
   %i.nl = sub nsw i32 %i.nk, %.2559
   br label %bb.bz
 
 bb.by:                                            ; preds = %bb.bw
-  %reass.mul878 = mul nsw i32 %reass.add883, 10
-  %i.nm = add nsw i32 %.0588962, %.0595959
-  %i.nn = sub nsw i32 %.0572970, %i.nm
-  %i.no = add nsw i32 %i.nn, %.0563975
+  %22 = add nsw i32 %.1582, %7
+  %reass.add876 = sub nsw i32 %3, %22
+  %reass.add877 = add nsw i32 %reass.add876, %.1566
+  %reass.mul878 = mul nsw i32 %reass.add877, 10
+  %i.nm = add nsw i32 %.0573969, %3
+  %i.nn = sub nsw i32 %7, %i.nm
+  %i.no = add nsw i32 %i.nn, %9
   %i.np = add nsw i32 %i.no, %.1590
   %i.nq = sub nsw i32 %i.np, %.1558
   %i.nr = add nsw i32 %i.nq, %reass.mul878
@@ -647,16 +647,15 @@ bb.cg:                                            ; preds = %bb.cf
   br i1 %i.el, label %bb.ch, label %bb.ci
 
 bb.ch:                                            ; preds = %bb.cg
-  %.neg744 = mul nsw i32 %.0578968, -14
-  %19 = add nsw i32 %.0571971, %.0587963
-  %reass.add887 = add nsw i32 %19, %.1582
+  %.neg744 = mul nsw i32 %.0588962, -14
+  %reass.add887 = add nsw i32 %18, %.1582
   %reass.add888 = add nsw i32 %reass.add887, %.1566
   %reass.mul889 = shl nsw i32 %reass.add888, 1
-  %reass.add890 = add nsw i32 %.1574, %.0579967
+  %reass.add890 = add nsw i32 %.1574, %5
   %reass.mul891 = mul nsw i32 %reass.add890, 7
-  %reass.add892 = add nsw i32 %.0570972, %.0586964
+  %reass.add892 = add nsw i32 %.0586964, %.0594960
   %reass.mul893 = mul nsw i32 %reass.add892, -5
-  %i.om = add nsw i32 %.neg744, %.0580966
+  %i.om = add nsw i32 %.neg744, %5
   %i.on = add nsw i32 %i.om, %reass.mul893
   %i.oo = add nsw i32 %i.on, %reass.mul891
   %i.op = add i32 %i.oo, %reass.mul889
@@ -664,11 +663,11 @@ bb.ch:                                            ; preds = %bb.cg
   br label %bb.cj
 
 bb.ci:                                            ; preds = %bb.cg
-  %.neg742 = mul nsw i32 %.0578968, -24
-  %reass.add885 = add nsw i32 %.1574, %.0579967
+  %.neg742 = mul nsw i32 %.0588962, -24
+  %reass.add885 = add nsw i32 %.1574, %5
   %reass.mul886 = mul nsw i32 %reass.add885, 13
   %i.or = add nsw i32 %.neg742, %reass.mul886
-  %i.os = add nsw i32 %.0580966, %.2575
+  %i.os = add nsw i32 %.2575, %5
   %i.ot = sub nsw i32 %i.or, %i.os
   br label %bb.cj
 
@@ -723,9 +722,8 @@ bb.cq:                                            ; preds = %bb.cp
   br i1 %i.pl, label %bb.cr, label %bb.cw
 
 bb.cr:                                            ; preds = %bb.cq
-  %reass.add897 = sub nsw i32 %.0579967, %.1574
+  %reass.add897 = sub nsw i32 %5, %.1574
   %reass.mul898 = shl nsw i32 %reass.add897, 1
-  %.neg895 = add nsw i32 %.0571971, %.0587963
   %i.pm = add nsw i32 %.1582, %.1566
   %i.pn = sub nsw i32 %.neg895, %i.pm
   %i.po = add i32 %i.pn, %reass.mul898
@@ -775,9 +773,9 @@ bb.cx:                                            ; preds = %bb.cw
   br i1 %i.qf, label %bb.cy, label %bb.dd
 
 bb.cy:                                            ; preds = %bb.cx
-  %reass.add900 = sub nsw i32 %.0570972, %.0586964
+  %reass.add900 = sub nsw i32 %.0586964, %.0594960
   %reass.mul901 = mul nsw i32 %reass.add900, 3
-  %i.qg = sub nsw i32 %.0587963, %.0571971
+  %i.qg = sub nsw i32 %3, %.0578968
   %i.qh = add nsw i32 %i.qg, %reass.mul901
   %i.qi = add nsw i32 %i.qh, %.1582
   %i.qj = sub nsw i32 %i.qi, %.1566
@@ -827,11 +825,10 @@ bb.de:                                            ; preds = %bb.dd
   br i1 %i.ra, label %bb.df, label %bb.dk
 
 bb.df:                                            ; preds = %bb.de
-  %reass.add903 = sub nsw i32 %.1574, %.0579967
+  %reass.add903 = sub nsw i32 %.1574, %5
   %reass.mul904 = mul nsw i32 %reass.add903, 3
-  %20 = add nsw i32 %.0571971, %.0587963
   %i.rb = add nsw i32 %.1582, %.1566
-  %i.rc = sub nsw i32 %20, %i.rb
+  %i.rc = sub nsw i32 %19, %i.rb
   %i.rd = add nsw i32 %i.rc, %reass.mul904
   %i.re = sext i32 %i.rd to i64
   %i.rf = mul nsw i64 %i.re, %i.ep                ; 3 uses
@@ -879,9 +876,9 @@ bb.dl:                                            ; preds = %bb.dk
   br i1 %i.ru, label %bb.dm, label %bb.dr
 
 bb.dm:                                            ; preds = %bb.dl
-  %reass.add908 = sub nsw i32 %.0586964, %.0570972
+  %reass.add908 = sub nsw i32 %.0594960, %.0586964
   %reass.mul909 = shl nsw i32 %reass.add908, 1
-  %.neg906 = sub nsw i32 %.0587963, %.0571971
+  %.neg906 = sub nsw i32 %3, %.0578968
   %i.rv = add i32 %.neg906, %reass.mul909
   %i.rw = add i32 %i.rv, %.1582
   %i.rx = sub i32 %i.rw, %.1566
@@ -921,28 +918,22 @@ bb.dq:                                            ; preds = %bb.do, %bb.dn, %bb.
   br label %bb.dr
 
 bb.dr:                                            ; preds = %bb.dq, %bb.dl, %bb.dk
-  %.neg767769 = add nsw i32 %.1590, %.0595959
-  %i.sm = mul nsw i32 %.0578968, 152
-  %21 = add nsw i32 %.0588962, %.0572970
-  %22 = add nsw i32 %.0587963, %.0571971
-  %23 = add nsw i32 %21, %.0563975
-  %24 = add nsw i32 %22, %.1582
-  %i.sn = add nsw i32 %23, %.neg767769
-  %i.so = add nsw i32 %24, %.1566
+  %i.sm = mul nsw i32 %.0588962, 152
+  %i.sn = add nsw i32 %.1590, %invariant.op
+  %i.so = add nsw i32 %.1582, %.1566
   %i.sp = add nsw i32 %i.sn, %.1558
   %i.sq = add nsw i32 %i.sp, %.2583
   %i.sr = add nsw i32 %i.sq, %.2567
   %reass.add933 = sub nsw i32 %i.so, %i.sr
   %reass.mul934 = mul nsw i32 %reass.add933, 6
-  %reass.add935 = add nsw i32 %.0579967, %.0586964
-  %reass.add936 = add nsw i32 %reass.add935, %.0570972
+  %reass.add935 = add nsw i32 %.0594960, %5
+  %reass.add936 = add nsw i32 %reass.add935, %.0586964
   %reass.add937 = add nsw i32 %reass.add936, %.1574
   %reass.mul938 = mul nsw i32 %reass.add937, 42
-  %25 = add nsw i32 %.0564974, %.0596958
-  %i.ss = add nsw i32 %25, %.2591
+  %i.ss = add nsw i32 %20, %.2591
   %reass.add939 = add nsw i32 %i.ss, %.2559
-  %reass.add941 = add nsw i32 %.0562976, %.0594960
-  %i.st = add nsw i32 %.0580966, %reass.add941
+  %reass.add941 = add nsw i32 %.0580966, %.0596958
+  %i.st = add nsw i32 %reass.add941, %5
   %i.su = add nsw i32 %i.sm, %reass.mul938
   %i.sv = add nsw i32 %i.st, %.2575
   %i.sw = shl nsw i32 %i.sv, 3

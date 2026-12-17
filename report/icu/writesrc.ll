@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.c
   %wide.trip.count = zext nneg i32 %3 to i64
   %i.d = load i8, ptr %2, align 1, !tbaa !8       ; 2 uses
-  %i.e = zext i8 %i.d to i32                      ; 2 uses
+  %i.e = zext i8 %i.d to i32
   %i.f = icmp ult i8 %i.d, 32
   %i.g = select i1 %i.f, ptr @.str.38, ptr @.str.39
   %i.h = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %0, ptr noundef nonnull %i.g, i32 noundef %i.e) #21 ; 0 uses
@@ -211,40 +211,18 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph.peel.next:                                 ; preds = %bb.d, %bb.g
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.g ], [ 1, %bb.d ] ; 2 uses
-  %.048 = phi i32 [ %i.k, %bb.g ], [ %i.e, %bb.d ] ; 3 uses
-  %.03847 = phi i32 [ %.048, %bb.g ], [ -1, %bb.d ]
-  %.03946 = phi i32 [ %.1, %bb.g ], [ 1, %bb.d ]  ; 4 uses
+  %.03946 = phi i32 [ %.1, %bb.g ], [ 1, %bb.d ]  ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 %indvars.iv
-  %i.j = load i8, ptr %i.i, align 1, !tbaa !8     ; 3 uses
-  %i.k = zext i8 %i.j to i32                      ; 2 uses
+  %i.j = load i8, ptr %i.i, align 1, !tbaa !8     ; 2 uses
+  %i.k = zext i8 %i.j to i32
   %i.l = icmp sgt i32 %.03946, 31
-  br i1 %i.l, label %bb.e, label %5
+  br i1 %i.l, label %bb.e, label %bb.f
 
-5:                                                ; preds = %.lr.ph.peel.next
-  %6 = icmp sgt i32 %.03946, 23
-  %7 = icmp sgt i32 %.03847, 31
-  %or.cond = select i1 %6, i1 %7, i1 false
-  %8 = icmp eq i32 %.048, 0
-  %or.cond3 = select i1 %or.cond, i1 %8, i1 false
-  br i1 %or.cond3, label %bb.e, label %9
-
-9:                                                ; preds = %5
-  %10 = icmp sgt i32 %.03946, 15
-  br i1 %10, label %11, label %bb.f
-
-11:                                               ; preds = %9
-  %12 = add nsw i32 %.048, -32
-  %or.cond5 = icmp ult i32 %12, -31
-  %13 = add i8 %i.j, -1
-  %14 = icmp ult i8 %13, 31
-  %or.cond9 = select i1 %or.cond5, i1 %14, i1 false
-  br i1 %or.cond9, label %bb.e, label %bb.f
-
-bb.e:                                             ; preds = %11, %5, %.lr.ph.peel.next
+bb.e:                                             ; preds = %.lr.ph.peel.next
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.7, i64 2, i64 1, ptr %0) ; 0 uses
   br label %bb.g
 
-bb.f:                                             ; preds = %11, %9
+bb.f:                                             ; preds = %.lr.ph.peel.next
   %i.m = tail call i32 @fputc(i32 noundef 44, ptr noundef %0) ; 0 uses
   %i.n = add nsw i32 %.03946, 1
   br label %bb.g

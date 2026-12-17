@@ -204,29 +204,37 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.q, %bb.r
   %.0256 = phi ptr [ %i.ed, %bb.r ], [ %i.dw, %bb.q ] ; 2 uses
   %i.ee = load i16, ptr %.0258, align 2, !tbaa !63
-  %i.ef = sext i16 %i.ee to i32                   ; 2 uses
+  %i.ef = sext i16 %i.ee to i32                   ; 4 uses
   %i.eg = load i16, ptr %i.dw, align 2, !tbaa !63
-  %i.eh = sext i16 %i.eg to i32                   ; 2 uses
+  %i.eh = sext i16 %i.eg to i32                   ; 4 uses
   %i.ei = load i16, ptr %.0256, align 2, !tbaa !63
-  %i.ej = sext i16 %i.ei to i32                   ; 2 uses
+  %i.ej = sext i16 %i.ei to i32                   ; 4 uses
   %i.ek = load i32, ptr %i.da, align 4, !tbaa !45
-  %i.el = add i32 %i.ek, -1                       ; 2 uses
+  %2 = add i32 %i.ek, -1                          ; 2 uses
+  %3 = sub nsw i32 %i.ef, %i.ej
+  %4 = sext i32 %3 to i64
+  %5 = mul nsw i64 %i.dc, %4                      ; 3 uses
+  %6 = icmp sgt i64 %5, -1
+  %7 = sub nsw i64 %i.dg, %5
+  %8 = add nuw nsw i64 %5, %i.dg
+  %9 = shl nsw i32 %i.eh, 1
+  %10 = sub nsw i32 %i.ef, %9
+  %i.el = add nsw i32 %10, %i.ej
+  %11 = sext i32 %i.el to i64
+  %12 = mul nsw i64 %i.dj, %11                    ; 3 uses
+  %13 = icmp sgt i64 %12, -1
+  %14 = sub nsw i64 %i.dk, %12
+  %15 = add nuw nsw i64 %12, %i.dk
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.az
-  %.0239360 = phi i32 [ %i.ej, %bb.s ], [ %.1240, %bb.az ] ; 4 uses
-  %.0242359 = phi i32 [ %i.ej, %bb.s ], [ %.0239360, %bb.az ]
-  %.0243358 = phi i32 [ %i.eh, %bb.s ], [ %.1244, %bb.az ] ; 4 uses
-  %.0246357 = phi i32 [ %i.eh, %bb.s ], [ %.0243358, %bb.az ] ; 2 uses
-  %.0247356 = phi i32 [ %i.ef, %bb.s ], [ %.1248, %bb.az ] ; 4 uses
-  %.0250355 = phi i32 [ %i.ef, %bb.s ], [ %.0247356, %bb.az ]
   %.0254354 = phi i32 [ 0, %bb.s ], [ %i.ih, %bb.az ] ; 2 uses
   %.1257353 = phi ptr [ %.0256, %bb.s ], [ %i.if, %bb.az ] ; 2 uses
   %.1259352 = phi ptr [ %.0258, %bb.s ], [ %i.ie, %bb.az ] ; 2 uses
   %.0260351 = phi ptr [ %i.dw, %bb.s ], [ %i.id, %bb.az ] ; 3 uses
   %.0267350 = phi i32 [ 0, %bb.s ], [ %i.ii, %bb.az ] ; 2 uses
   call void @jcopy_block_row(ptr noundef nonnull %.0260351, ptr noundef nonnull %i.a, i32 noundef 1) #6
-  %i.em = icmp ult i32 %.0267350, %i.el
+  %i.em = icmp ult i32 %.0267350, %2
   br i1 %i.em, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
@@ -242,9 +250,9 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t
-  %.1248 = phi i32 [ %i.ep, %bb.u ], [ %.0247356, %bb.t ] ; 2 uses
-  %.1244 = phi i32 [ %i.es, %bb.u ], [ %.0243358, %bb.t ] ; 3 uses
-  %.1240 = phi i32 [ %i.ev, %bb.u ], [ %.0239360, %bb.t ] ; 2 uses
+  %.1248 = phi i32 [ %i.ep, %bb.u ], [ %i.ef, %bb.t ]
+  %.1244 = phi i32 [ %i.es, %bb.u ], [ %i.eh, %bb.t ] ; 2 uses
+  %.1240 = phi i32 [ %i.ev, %bb.u ], [ %i.ej, %bb.t ]
   %i.ew = load i32, ptr %i.db, align 4, !tbaa !7  ; 4 uses
   %i.ex = icmp ne i32 %i.ew, 0
   %i.ey = load i16, ptr %i.al, align 2
@@ -253,7 +261,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   br i1 %or.cond5, label %bb.w, label %bb.ab
 
 bb.w:                                             ; preds = %bb.v
-  %i.fa = sub nsw i32 %.0246357, %.1244
+  %i.fa = sub nsw i32 %i.eh, %.1244
   %i.fb = sext i32 %i.fa to i64
   %i.fc = mul nsw i64 %i.dc, %i.fb                ; 3 uses
   %i.fd = icmp sgt i64 %i.fc, -1
@@ -298,16 +306,11 @@ bb.ab:                                            ; preds = %bb.aa, %bb.v
   br i1 %or.cond9, label %bb.ac, label %bb.ah
 
 bb.ac:                                            ; preds = %bb.ab
-  %2 = sub nsw i32 %.0247356, %.0239360
-  %3 = sext i32 %2 to i64
-  %4 = mul nsw i64 %i.dc, %3                      ; 3 uses
-  %5 = icmp sgt i64 %4, -1
   %i.ft = icmp sgt i32 %i.fp, 0                   ; 2 uses
-  br i1 %5, label %bb.ad, label %bb.af
+  br i1 %6, label %bb.ad, label %bb.af
 
 bb.ad:                                            ; preds = %bb.ac
-  %6 = add nuw nsw i64 %4, %i.dg
-  %i.fu = udiv i64 %6, %i.dh
+  %i.fu = udiv i64 %8, %i.dh
   %i.fv = trunc i64 %i.fu to i32                  ; 2 uses
   br i1 %i.ft, label %bb.ae, label %bb.ag
 
@@ -318,7 +321,6 @@ bb.ae:                                            ; preds = %bb.ad
   br label %bb.ag
 
 bb.af:                                            ; preds = %bb.ac
-  %7 = sub nsw i64 %i.dg, %4
   %i.fx = udiv i64 %7, %i.dh
   %i.fy = trunc i64 %i.fx to i32                  ; 2 uses
   %notmask339 = shl nsw i32 -1, %i.fp
@@ -343,18 +345,11 @@ bb.ah:                                            ; preds = %bb.ag, %bb.ab
   br i1 %or.cond13, label %bb.ai, label %bb.an
 
 bb.ai:                                            ; preds = %bb.ah
-  %8 = shl nsw i32 %.0243358, 1
-  %9 = sub i32 %.0247356, %8
-  %10 = add i32 %9, %.0239360
-  %11 = sext i32 %10 to i64
-  %12 = mul nsw i64 %i.dj, %11                    ; 3 uses
-  %13 = icmp sgt i64 %12, -1
   %i.gg = icmp sgt i32 %i.gc, 0                   ; 2 uses
   br i1 %13, label %bb.aj, label %bb.al
 
 bb.aj:                                            ; preds = %bb.ai
-  %14 = add nuw nsw i64 %12, %i.dk
-  %i.gh = udiv i64 %14, %i.dl
+  %i.gh = udiv i64 %15, %i.dl
   %i.gi = trunc i64 %i.gh to i32                  ; 2 uses
   br i1 %i.gg, label %bb.ak, label %bb.am
 
@@ -365,8 +360,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %bb.am
 
 bb.al:                                            ; preds = %bb.ai
-  %15 = sub nsw i64 %i.dk, %12
-  %i.gk = udiv i64 %15, %i.dl
+  %i.gk = udiv i64 %14, %i.dl
   %i.gl = trunc i64 %i.gk to i32                  ; 2 uses
   %notmask341 = shl nsw i32 -1, %i.gc
   %i.gm = xor i32 %notmask341, -1
@@ -390,8 +384,8 @@ bb.an:                                            ; preds = %bb.am, %bb.ah
   br i1 %or.cond17, label %bb.ao, label %bb.at
 
 bb.ao:                                            ; preds = %bb.an
-  %i.gt = add nsw i32 %.0242359, %.1248
-  %i.gu = sub nsw i32 %.0250355, %i.gt
+  %i.gt = add nsw i32 %.1248, %i.ej
+  %i.gu = sub nsw i32 %i.ef, %i.gt
   %i.gv = add nsw i32 %i.gu, %.1240
   %i.gw = sext i32 %i.gv to i64
   %i.gx = mul nsw i64 %i.dn, %i.gw                ; 3 uses
@@ -437,10 +431,8 @@ bb.at:                                            ; preds = %bb.as, %bb.an
   br i1 %or.cond21, label %bb.au, label %bb.az
 
 bb.au:                                            ; preds = %bb.at
-  %16 = shl nsw i32 %.0243358, 1
-  %i.ho = sub i32 %.0246357, %16
-  %17 = add i32 %i.ho, %.1244
-  %i.hp = sext i32 %17 to i64
+  %i.ho = sub nsw i32 %.1244, %i.eh
+  %i.hp = sext i32 %i.ho to i64
   %i.hq = mul nsw i64 %i.dj, %i.hp                ; 3 uses
   %i.hr = icmp sgt i64 %i.hq, -1
   %i.hs = icmp sgt i32 %i.hk, 0                   ; 2 uses
@@ -483,7 +475,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.at
   %i.ig = load i32, ptr %i.dt, align 4, !tbaa !82 ; 2 uses
   %i.ih = add i32 %i.ig, %.0254354
   %i.ii = add i32 %.0267350, 1                    ; 2 uses
-  %.not313 = icmp ugt i32 %i.ii, %i.el
+  %.not313 = icmp ugt i32 %i.ii, %2
   br i1 %.not313, label %bb.ba, label %bb.t, !llvm.loop !126
 
 bb.ba:                                            ; preds = %bb.az

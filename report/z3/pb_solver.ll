@@ -204,35 +204,31 @@ _ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit98: ; preds = %_ZN6vectorISt
 
 .lr.ph:                                           ; preds = %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit98
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 808
-  %i.y = load i32, ptr %i.x, align 8, !tbaa !311  ; 2 uses
+  %i.y = load i32, ptr %i.x, align 8, !tbaa !311
   %i.z = zext i32 %i.y to i64
-  %.not84220.not = icmp eq i32 %i.y, 0
-  br i1 %.not84220.not, label %._crit_edge, label %.lr.ph224
+  br label %bb.d
 
-bb.d:                                             ; preds = %.lr.ph224
-  %2 = load i64, ptr %.081133223, align 4
-  %3 = and i64 %2, 4294967295
-  %4 = add nuw nsw i64 %3, %.069135222            ; 2 uses
-  %5 = add nuw i32 %.061136221, 1                 ; 2 uses
-  %.not84 = icmp samesign ult i64 %4, %i.z
+bb.d:                                             ; preds = %.lr.ph, %.lr.ph224
+  %.061136 = phi i32 [ 0, %.lr.ph ], [ %4, %.lr.ph224 ] ; 2 uses
+  %.069135 = phi i64 [ 0, %.lr.ph ], [ %3, %.lr.ph224 ]
+  %.081133 = phi ptr [ %i.r, %.lr.ph ], [ %i.aa, %.lr.ph224 ] ; 2 uses
+  %.not84 = icmp samesign ult i64 %.069135, %i.z
   br i1 %.not84, label %.lr.ph224, label %._crit_edge
 
-.lr.ph224:                                        ; preds = %.lr.ph, %bb.d
-  %.081133223 = phi ptr [ %i.aa, %bb.d ], [ %i.r, %.lr.ph ] ; 2 uses
-  %.069135222 = phi i64 [ %4, %bb.d ], [ 0, %.lr.ph ] ; 3 uses
-  %.061136221 = phi i32 [ %5, %bb.d ], [ 0, %.lr.ph ]
-  %i.aa = getelementptr inbounds nuw i8, ptr %.081133223, i64 8 ; 2 uses
+.lr.ph224:                                        ; preds = %bb.d
+  %2 = load i64, ptr %.081133, align 4
+  %3 = and i64 %2, 4294967295
+  %4 = add nuw i32 %.061136, 1
+  %i.aa = getelementptr inbounds nuw i8, ptr %.081133, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.aa, %i.w
   br i1 %.not, label %._crit_edge, label %bb.d
 
-._crit_edge:                                      ; preds = %bb.d, %.lr.ph224, %.lr.ph
-  %.071.lcssa = phi i64 [ 0, %.lr.ph ], [ %.069135222, %.lr.ph224 ], [ %.069135222, %bb.d ]
-  %.061.lcssa = phi i32 [ 0, %.lr.ph ], [ %5, %bb.d ], [ %i.t, %.lr.ph224 ] ; 2 uses
+._crit_edge:                                      ; preds = %.lr.ph224, %bb.d
+  %.061.lcssa = phi i32 [ %i.t, %.lr.ph224 ], [ %.061136, %bb.d ] ; 2 uses
   %i.ab = icmp eq i32 %.061.lcssa, 1
   br i1 %i.ab, label %._crit_edge148.thread, label %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph
 
 _ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph: ; preds = %._crit_edge, %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit98
-  %.071.lcssa190195 = phi i64 [ 0, %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit98 ], [ %.071.lcssa, %._crit_edge ]
   %.061.lcssa191193 = phi i32 [ 0, %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit98 ], [ %.061.lcssa, %._crit_edge ] ; 2 uses
   %i.ac = getelementptr inbounds i8, ptr %i.r, i64 -4 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 808
@@ -242,7 +238,7 @@ _ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph: ; preds = %._crit
 
 _ZN6vectorISt4pairIjN3sat7literalEELb0EjE4backEv.exit: ; preds = %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit
   %i.ag = phi i32 [ %i.ah, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit ], [ %i.ae, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph ] ; 2 uses
-  %.3141142 = phi i64 [ %i.am, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit ], [ %.071.lcssa190195, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph ]
+  %.3141142 = phi i64 [ %i.am, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit ], [ 0, %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit.lr.ph ]
   %i.ah = add i32 %i.ag, -1                       ; 4 uses
   %i.ai = zext i32 %i.ah to i64
   %i.aj = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %i.ai
@@ -251,7 +247,7 @@ _ZN6vectorISt4pairIjN3sat7literalEELb0EjE4backEv.exit: ; preds = %_ZNK6vectorISt
   %i.am = add nuw nsw i64 %i.al, %.3141142        ; 2 uses
   %i.an = load i32, ptr %i.ad, align 8, !tbaa !311
   %i.ao = zext i32 %i.an to i64
-  %.not85 = icmp ult i64 %i.am, %i.ao
+  %.not85 = icmp samesign ult i64 %i.am, %i.ao
   br i1 %.not85, label %_ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit, label %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE3endEv.exit101
 
 _ZNK6vectorISt4pairIjN3sat7literalEELb0EjE5emptyEv.exit: ; preds = %_ZN6vectorISt4pairIjN3sat7literalEELb0EjE4backEv.exit
