@@ -205,7 +205,7 @@ bb.av:                                            ; preds = %bb.au
 
 bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.lj = getelementptr inbounds nuw i8, ptr %i.ev, i64 368
-  store i32 %.0.val, ptr %i.lj, align 8
+  store i32 %.0.val, ptr %i.lj, align 16
   %i.lk = getelementptr inbounds nuw i8, ptr %.1308, i64 372 ; 2 uses
   store i32 %.4.val, ptr %i.lk, align 4
   %i.ll = load i32, ptr %i.ej, align 8            ; 3 uses
@@ -275,7 +275,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.mn = getelementptr inbounds nuw i8, ptr %.1308, i64 380 ; 2 uses
   store i32 %.0178.i, ptr %i.mn, align 4
   %i.mo = getelementptr inbounds nuw i8, ptr %.1308, i64 384 ; 8 uses
-  store i32 %spec.select212.i, ptr %i.mo, align 8
+  store i32 %spec.select212.i, ptr %i.mo, align 16
   %i.mp = getelementptr inbounds nuw i8, ptr %.1308, i64 388 ; 3 uses
   store i32 %.2.i, ptr %i.mp, align 4
   %i.mq = getelementptr inbounds nuw i8, ptr %.1308, i64 392 ; 3 uses
@@ -283,7 +283,7 @@ bb.aw:                                            ; preds = %bb.av, %bb.au
   %i.mr = getelementptr inbounds nuw i8, ptr %.1308, i64 396 ; 8 uses
   store i32 0, ptr %i.mr, align 4
   %i.ms = getelementptr inbounds nuw i8, ptr %.1308, i64 400 ; 5 uses
-  store i32 -1, ptr %i.ms, align 8
+  store i32 -1, ptr %i.ms, align 16
   %i.mt = getelementptr inbounds nuw i8, ptr %.1308, i64 404 ; 3 uses
   store i32 0, ptr %i.mt, align 4
   %i.mu = icmp eq i32 %i.ll, 3
@@ -413,7 +413,7 @@ bb.bb:                                            ; preds = %bb.ba
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %i.ns = tail call range(i32 -2147483648, 2147483647) i32 @llvm.smin.i32(i32 %spec.select212.i, i32 range(i32 -2147483648, 2147483647) %.0170.lcssa.i) ; 3 uses
-  store i32 %i.ns, ptr %i.mo, align 8
+  store i32 %i.ns, ptr %i.mo, align 16
   %i.nt = tail call range(i32 -2147483647, -2147483648) i32 @llvm.smax.i32(i32 %.2.i, i32 range(i32 -2147483647, -2147483648) %.0168.lcssa.i) ; 2 uses
   store i32 %i.nt, ptr %i.mp, align 4
   store i32 %i.ns, ptr %i.mq, align 8
@@ -443,7 +443,7 @@ bb.bf:                                            ; preds = %bb.be
 
 bb.bg:                                            ; preds = %bb.bf, %bb.be
   %i.ny = tail call range(i32 -2147483648, 2147483647) i32 @llvm.smin.i32(i32 %.3177.i, i32 range(i32 -2147483648, 2147483647) %.0166.lcssa.i) ; 3 uses
-  store i32 %i.ny, ptr %i.mo, align 8
+  store i32 %i.ny, ptr %i.mo, align 16
   %i.nz = tail call range(i32 -2147483647, -2147483648) i32 @llvm.smax.i32(i32 %.3.i, i32 range(i32 -2147483647, -2147483648) %.0165.lcssa.i) ; 2 uses
   store i32 %i.nz, ptr %i.mp, align 4
   store i32 %i.ny, ptr %i.mq, align 8
@@ -464,7 +464,7 @@ bb.bi:                                            ; preds = %bb.bh
 bb.bj:                                            ; preds = %bb.bi
   store i32 %i.ob, ptr %i.mt, align 4
   store i32 %i.ob, ptr %i.mr, align 4
-  store i32 %i.oa, ptr %i.ms, align 8
+  store i32 %i.oa, ptr %i.ms, align 16
   br label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj, %bb.bi
@@ -491,14 +491,14 @@ bb.bm:                                            ; preds = %bb.bl
 bb.bn:                                            ; preds = %bb.bm
   store i32 %i.ob, ptr %i.mt, align 4
   store i32 %i.ob, ptr %i.mr, align 4
-  store i32 %i.oa, ptr %i.ms, align 8
+  store i32 %i.oa, ptr %i.ms, align 16
   br label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn, %bb.bm
   %.0.i341 = phi ptr [ %i.mo, %bb.bn ], [ %i.mr, %bb.bm ] ; 3 uses
   %i.ok = getelementptr inbounds nuw i8, ptr %.0.i341, i64 8
   store i32 %.0166.lcssa.i, ptr %i.ok, align 4
-  %i.ol = load i32, ptr %i.ms, align 8
+  %i.ol = load i32, ptr %i.ms, align 16
   %i.om = add nsw i32 %i.ol, 1                    ; 2 uses
   store i32 %i.om, ptr %.0.i341, align 4
   %i.on = sub i32 %.0165.lcssa.i, %.0166.lcssa.i
@@ -509,13 +509,13 @@ bb.bo:                                            ; preds = %bb.bn, %bb.bm
   br label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo, %bb.bl, %bb.bk
-  %i.oq = load i32, ptr %i.ms, align 8
+  %i.oq = load i32, ptr %i.ms, align 16
   %i.or = load i32, ptr %i.mr, align 4            ; 2 uses
   %i.os = icmp sgt i32 %i.oq, %i.or
   br i1 %i.os, label %bb.bq, label %stbir__get_extents.exit
 
 bb.bq:                                            ; preds = %bb.bp
-  %i.ot = load i32, ptr %i.mo, align 8
+  %i.ot = load i32, ptr %i.mo, align 16
   %i.ou = icmp sgt i32 %i.ot, %i.or
   br i1 %i.ou, label %bb.br, label %stbir__get_extents.exit
 
@@ -918,13 +918,13 @@ stbir__pack_coefficients.exit:                    ; preds = %bb.bv, %bb.bz, %.lo
   %i.wu = load <4 x float>, ptr %i.wt, align 1
   %i.wv = getelementptr inbounds nuw i8, ptr %i.wp, i64 48
   %i.ww = load <4 x float>, ptr %i.wv, align 1
-  store <4 x float> %i.wq, ptr %i.ev, align 8
+  store <4 x float> %i.wq, ptr %i.ev, align 16
   %i.wx = getelementptr inbounds nuw i8, ptr %i.ev, i64 16
-  store <4 x float> %i.ws, ptr %i.wx, align 8
+  store <4 x float> %i.ws, ptr %i.wx, align 16
   %i.wy = getelementptr inbounds nuw i8, ptr %i.ev, i64 32
-  store <4 x float> %i.wu, ptr %i.wy, align 8
+  store <4 x float> %i.wu, ptr %i.wy, align 16
   %i.wz = getelementptr inbounds nuw i8, ptr %i.ev, i64 48
-  store <4 x float> %i.ww, ptr %i.wz, align 8
+  store <4 x float> %i.ww, ptr %i.wz, align 16
   %i.xa = and i64 %i.wn, -64
   %i.xb = add i64 %i.xa, 64
   %i.xc = inttoptr i64 %i.xb to ptr
@@ -1078,7 +1078,7 @@ bb.ck:                                            ; preds = %bb.cj, %bb.ci
 
 stbir_simd_memcpy.exit360:                        ; preds = %bb.cf, %bb.cj
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.ev, i64 416
-  %i.aag = load ptr, ptr %i.aaf, align 8          ; 4 uses
+  %i.aag = load ptr, ptr %i.aaf, align 16         ; 4 uses
   %i.aah = getelementptr inbounds nuw i8, ptr %i.ev, i64 468
   %i.aai = load i32, ptr %i.aah, align 4          ; 8 uses
   %i.aaj = getelementptr inbounds nuw i8, ptr %.1308, i64 280 ; 2 uses

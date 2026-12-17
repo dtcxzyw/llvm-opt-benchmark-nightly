@@ -205,21 +205,21 @@ bb.h:                                             ; preds = %_RNvMs0_NtNtNtCs5yx
 _RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i.i.i.i.i.i: ; preds = %bb.e
   %i.bk = sub nuw i64 %i.bj, %i.ab                ; 3 uses
   %i.bl = icmp ugt i64 %i.bk, 15
-  br i1 %i.bl, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.thread.i.i.i.i.i.i, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i.i.i.i.i.i, !prof !16
+  br i1 %i.bl, label %6, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i.i.i.i.i.i, !prof !16
+
+6:                                                ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i.i.i.i.i.i
+  call void @_RNvNtCs3oUPovFnLWP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @38) #41, !noalias !1902
+  unreachable
 
 _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i.i.i.i.i.i: ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i.i.i.i.i.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !1902
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.l, ptr noundef nonnull align 8 dereferenceable(40) %i.p, i64 40, i1 false), !noalias !1903
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !1903
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.l, ptr noundef nonnull align 8 dereferenceable(40) %i.p, i64 40, i1 false), !noalias !1904
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.k, ptr noundef nonnull align 1 dereferenceable(16) %i.u, i64 16, i1 false), !noalias !1904
-  call void @llvm.experimental.noalias.scope.decl(metadata !1905)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.k, ptr noundef nonnull align 1 dereferenceable(16) %i.u, i64 16, i1 false), !noalias !1905
+  call void @llvm.experimental.noalias.scope.decl(metadata !1906)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %.not.i2.i.i.i.i.i.i = icmp eq i64 %i.bj, %i.ab
   br i1 %.not.i2.i.i.i.i.i.i, label %_RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm23open_whole_partial_tailNtNtNtB4_3aes2hw3KeyNtNtNtB4_3gcm10vclmulavx23KeyNvNtB2_13vaesclmulavx226open_whole_vaes_clmul_avx2EB6_.exit.i.i.i.i.i, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E18overwrite_at_startB8_.exit.i.i.i.i.i.i.i
-
-_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.thread.i.i.i.i.i.i: ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i.i.i.i.i.i
-  call void @_RNvNtCs3oUPovFnLWP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @38) #41, !noalias !1906
-  unreachable
 
 _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E18overwrite_at_startB8_.exit.i.i.i.i.i.i.i: ; preds = %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i.i.i.i.i.i
   %i.bm = getelementptr inbounds nuw i8, ptr %i.ae, i64 %i.bb ; 2 uses
@@ -228,7 +228,7 @@ _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBl
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.h, ptr nonnull readonly align 1 %i.bn, i64 range(i64 0, 129) %i.bk, i1 false), !noalias !1908
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !1907
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.j, ptr noundef nonnull align 1 dereferenceable(16) %i.h, i64 16, i1 false), !noalias !1907
-  %i.bo = load ptr, ptr %i.l, align 8, !alias.scope !1905, !noalias !1902, !nonnull !15, !align !17, !noundef !15
+  %i.bo = load ptr, ptr %i.l, align 8, !alias.scope !1906, !noalias !1903, !nonnull !15, !align !17, !noundef !15
   %i.bp = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   call void @ring_core_0_17_16000__gcm_ghash_vpclmulqdq_avx2_16(ptr noalias nofree noundef nonnull dereferenceable(16) %i.bp, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(192) %i.bo, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.j, i64 noundef range(i64 1, 9223372036854775793) 16) #36, !noalias !1909
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !1907
@@ -275,7 +275,7 @@ _RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm23open_whole_partial_tailNtNtNtB4_3aes2
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !1907
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !1902
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !1903
   br label %_RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm18open_whole_partialNtNtNtB4_3aes2hw3KeyNtNtNtB4_3gcm10vclmulavx23KeyNvNtB2_13vaesclmulavx226open_whole_vaes_clmul_avx2EB6_.exit.i.i.i.i
 
 _RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm18open_whole_partialNtNtNtB4_3aes2hw3KeyNtNtNtB4_3gcm10vclmulavx23KeyNvNtB2_13vaesclmulavx226open_whole_vaes_clmul_avx2EB6_.exit.i.i.i.i: ; preds = %_RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm23open_whole_partial_tailNtNtNtB4_3aes2hw3KeyNtNtNtB4_3gcm10vclmulavx23KeyNvNtB2_13vaesclmulavx226open_whole_vaes_clmul_avx2EB6_.exit.i.i.i.i.i, %_RNvMNtNtCs5yxAJGbRKSL_4ring4aead3gcmINtB2_7ContextNtNtB2_10vclmulavx23KeyE3newB6_.exit.thread.i.i.i.i.i
@@ -678,19 +678,19 @@ bb.n:                                             ; preds = %_RNvMs0_NtNtNtCs5yx
 _RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i: ; preds = %bb.k
   %i.br = sub nuw i64 %i.bq, %i.u                 ; 3 uses
   %i.bs = icmp ugt i64 %i.br, 15
-  br i1 %i.bs, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.thread.i, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i, !prof !16
+  br i1 %i.bs, label %8, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i, !prof !16
+
+8:                                                ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i
+  call void @_RNvNtCs3oUPovFnLWP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @38) #41, !noalias !5228
+  unreachable
 
 _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i: ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !5227
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.k, ptr noundef nonnull align 8 dereferenceable(40) %i.p, i64 40, i1 false), !noalias !5228
-  call void @llvm.experimental.noalias.scope.decl(metadata !5229)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.k, ptr noundef nonnull align 8 dereferenceable(40) %i.p, i64 40, i1 false), !noalias !5229
+  call void @llvm.experimental.noalias.scope.decl(metadata !5230)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %.not.i2.i = icmp eq i64 %i.bq, %i.u
   br i1 %.not.i2.i, label %_RINvNtNtCs5yxAJGbRKSL_4ring4aead7aes_gcm23open_whole_partial_tailNtNtNtB4_3aes2hw3KeyNtNtNtB4_3gcm13clmulavxmovbe3KeyNCNvNtB2_15aeshwclmulmovbe4opens0_0EB6_.exit, label %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E18overwrite_at_startB8_.exit.i.i
-
-_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.thread.i: ; preds = %_RNvMs0_NtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping4baseINtB5_11OverlappinghE5inputBb_.exit.i.i
-  call void @_RNvNtCs3oUPovFnLWP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @38) #41, !noalias !5230
-  unreachable
 
 _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E18overwrite_at_startB8_.exit.i.i: ; preds = %_RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBlockhKj10_E3newB8_.exit.i
   %i.bt = getelementptr inbounds nuw i8, ptr %.sroa.012.0, i64 %i.bb ; 2 uses
@@ -699,7 +699,7 @@ _RNvMNtNtNtCs5yxAJGbRKSL_4ring4aead11overlapping13partial_blockINtB2_12PartialBl
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.g, ptr nonnull readonly align 1 %i.bu, i64 range(i64 0, 129) %i.br, i1 false), !noalias !5232
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !5231
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.i, ptr noundef nonnull align 1 dereferenceable(16) %i.g, i64 16, i1 false), !noalias !5231
-  %i.bv = load ptr, ptr %i.k, align 8, !alias.scope !5229, !noalias !5227, !nonnull !15, !align !17, !noundef !15
+  %i.bv = load ptr, ptr %i.k, align 8, !alias.scope !5230, !noalias !5227, !nonnull !15, !align !17, !noundef !15
   %i.bw = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   call void @ring_core_0_17_16000__gcm_ghash_avx(ptr noalias nofree noundef nonnull dereferenceable(16) %i.bw, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(192) %i.bv, ptr noundef nonnull readonly align 1 dereferenceable(16) %i.i, i64 noundef range(i64 1, 9223372036854775793) 16) #36, !noalias !5233
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !5231
@@ -1102,11 +1102,11 @@ begin_hunk_2_@llvm.experimental.cttz.elts.i64.v16i1
 !1899 = !{!1805, !1804, !1802, !1801, !1800, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
 !1900 = !{!1802, !1801, !1800, !1798, !1797, !1796, !1779, !1783, !1782, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
 !1901 = !{!1798, !1818, !1817, !1797, !1795, !1796, !1779, !1783, !1782, !1780, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
-!1902 = !{!1798, !1818, !1817, !1797, !1795, !1796, !1779, !1784, !1783, !1782, !1780, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
-!1903 = !{!1798, !1818, !1797, !1795, !1796, !1779, !1784, !1783, !1782, !1780, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
-!1904 = !{!1798, !1818, !1817, !1797, !1796, !1779, !1784, !1783, !1782, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
-!1905 = !{!1820}
-!1906 = !{!1798, !1797, !1796, !1779, !1783, !1782, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
+!1902 = !{!1798, !1797, !1796, !1779, !1783, !1782, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
+!1903 = !{!1798, !1818, !1817, !1797, !1795, !1796, !1779, !1784, !1783, !1782, !1780, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
+!1904 = !{!1798, !1818, !1797, !1795, !1796, !1779, !1784, !1783, !1782, !1780, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
+!1905 = !{!1798, !1818, !1817, !1797, !1796, !1779, !1784, !1783, !1782, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
+!1906 = !{!1820}
 !1907 = !{!1825, !1824, !1820, !1823, !1822, !1821, !1798, !1818, !1817, !1797, !1795, !1796, !1779, !1784, !1783, !1782, !1780, !1781, !1768, !1769, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
 !1908 = !{!1825, !1824, !1820, !1823, !1822, !1821, !1798, !1797, !1796, !1779, !1783, !1782, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
 !1909 = !{!1825, !1824, !1823, !1822, !1821, !1798, !1797, !1796, !1779, !1783, !1782, !1781, !1768, !1774, !1773, !1772, !1766, !1771, !1770, !1764, !1760, !1763, !1753, !1754, !1758, !1757}
@@ -1509,9 +1509,9 @@ begin_hunk_3_@llvm.experimental.cttz.elts.i64.v16i1
 !5225 = !{!5160, !5158, !5157, !5149, !5148, !5146, !5145, !5144}
 !5226 = !{!5146, !5145, !5144, !5137, !5135, !5134}
 !5227 = !{!5137, !5136, !5132, !5135, !5133, !5134}
-!5228 = !{!5137, !5136, !5135, !5133, !5134}
-!5229 = !{!5162}
-!5230 = !{!5137, !5135, !5134}
+!5228 = !{!5137, !5135, !5134}
+!5229 = !{!5137, !5136, !5135, !5133, !5134}
+!5230 = !{!5162}
 !5231 = !{!5167, !5166, !5162, !5165, !5164, !5163, !5137, !5136, !5132, !5135, !5133, !5134}
 !5232 = !{!5167, !5166, !5162, !5165, !5164, !5163, !5137, !5135, !5134}
 !5233 = !{!5167, !5166, !5165, !5164, !5163, !5137, !5135, !5134}

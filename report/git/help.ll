@@ -202,14 +202,14 @@ bb.e:                                             ; preds = %strbuf_setlen.exit
 
 bb.f:                                             ; preds = %strbuf_setlen.exit
   %i.o = getelementptr inbounds nuw i8, ptr %.02947, i64 16
-  %i.p = load ptr, ptr %i.o, align 8, !tbaa !50
-  %i.q = load ptr, ptr %.02947, align 8, !tbaa !49
+  %i.p = load ptr, ptr %i.o, align 16, !tbaa !50
+  %i.q = load ptr, ptr %.02947, align 16, !tbaa !49
   call void %i.p(ptr noundef nonnull %3, ptr noundef %i.q) #16
   %i.r = getelementptr inbounds nuw i8, ptr %.02947, i64 24 ; 2 uses
   %i.s = load i32, ptr %i.r, align 8, !tbaa !51
   %i.t = add nsw i32 %i.s, 1
   store i32 %i.t, ptr %i.r, align 8, !tbaa !51
-  %.pr = load ptr, ptr %.02947, align 8, !tbaa !49
+  %.pr = load ptr, ptr %.02947, align 16, !tbaa !49
   %.not38 = icmp eq ptr %.pr, null
   br i1 %.not38, label %.thread, label %bb.g
 

@@ -205,9 +205,9 @@ x509_crt_find_parent_in.exit.thread.i.i:          ; preds = %x509_crt_find_paren
   br i1 %.not.i55.i, label %x509_crt_find_parent.exit.i, label %bb.aa
 
 x509_crt_find_parent.exit.i:                      ; preds = %x509_crt_find_parent_in.exit.thread.i.i
-  %i.jk = load i32, ptr %i.dl, align 4, !tbaa !35
+  %i.jk = load i32, ptr %i.dl, align 8, !tbaa !35
   %i.jl = or i32 %i.jk, 8
-  store i32 %i.jl, ptr %i.dl, align 4, !tbaa !35
+  store i32 %i.jl, ptr %i.dl, align 8, !tbaa !35
   br label %.loopexit31
 
 .loopexit.i:                                      ; preds = %x509_crt_find_parent_in.exit.i.i, %bb.ay

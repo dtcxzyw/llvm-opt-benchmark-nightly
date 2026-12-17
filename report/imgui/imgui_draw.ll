@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   br i1 %exitcond.not.i.4, label %_ZL35UnpackAccumulativeOffsetsIntoRangesiPKsiPt.exit, label %bb.c, !llvm.loop !812
 
 _ZL35UnpackAccumulativeOffsetsIntoRangesiPKsiPt.exit: ; preds = %bb.c
-  store i16 0, ptr %i.ad, align 2, !tbaa !244
+  store i16 0, ptr %i.ad, align 4, !tbaa !244
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZL35UnpackAccumulativeOffsetsIntoRangesiPKsiPt.exit, %bb.a
@@ -266,7 +266,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.c
 
 _ZL35UnpackAccumulativeOffsetsIntoRangesiPKsiPt.exit: ; preds = %bb.c
-  store i16 0, ptr %i.r, align 2, !tbaa !244
+  store i16 0, ptr %i.r, align 4, !tbaa !244
   br label %bb.e
 
 bb.e:                                             ; preds = %_ZL35UnpackAccumulativeOffsetsIntoRangesiPKsiPt.exit, %bb.a
@@ -669,7 +669,7 @@ bb.bq:                                            ; preds = %_ZL15stbtt__buf_get
 
 bb.br:                                            ; preds = %._crit_edge367
   %i.ii = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv.next431
-  %i.ij = load <2 x float>, ptr %i.ii, align 4, !tbaa !29
+  %i.ij = load <2 x float>, ptr %i.ii, align 8, !tbaa !29
   %i.ik = load <2 x float>, ptr %i.ab, align 8, !tbaa !29
   %i.il = fadd <2 x float> %i.ij, %i.ik           ; 2 uses
   store <2 x float> %i.il, ptr %i.ab, align 8, !tbaa !29
@@ -883,16 +883,16 @@ bb.ct:                                            ; preds = %._crit_edge
   %i.la = and i32 %i.kz, 2147483646
   %narrow = add nuw i32 %i.la, 3
   %i.lb = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %indvars.iv.next428 ; 4 uses
-  %i.lc = load float, ptr %i.lb, align 4, !tbaa !29
+  %i.lc = load float, ptr %i.lb, align 8, !tbaa !29
   %i.ld = zext nneg i32 %narrow to i64
   %i.le = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.ld
   %i.lf = load float, ptr %i.le, align 4, !tbaa !29
   %i.lg = getelementptr inbounds nuw i8, ptr %i.lb, i64 8
-  %i.lh = load float, ptr %i.lg, align 4, !tbaa !29
+  %i.lh = load float, ptr %i.lg, align 8, !tbaa !29
   %i.li = getelementptr inbounds nuw i8, ptr %i.lb, i64 12
   %i.lj = load float, ptr %i.li, align 4, !tbaa !29
   %i.lk = getelementptr inbounds nuw i8, ptr %i.lb, i64 16
-  %i.ll = load float, ptr %i.lk, align 4, !tbaa !29
+  %i.ll = load float, ptr %i.lk, align 8, !tbaa !29
   %i.lm = zext nneg i32 %i.ky to i64
   %i.ln = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.lm
   %i.lo = load float, ptr %i.ln, align 4, !tbaa !29

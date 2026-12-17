@@ -205,13 +205,13 @@ bb.c:                                             ; preds = %._crit_edge.i
   %i.ei = getelementptr inbounds nuw i8, ptr %.03344.i, i64 76
   store float 0.000000e+00, ptr %i.ei, align 4, !tbaa !100
   %i.ej = getelementptr inbounds nuw i8, ptr %.03344.i, i64 80
-  store i32 134217730, ptr %i.ej, align 8
+  store i32 134217730, ptr %i.ej, align 16
   %i.ek = getelementptr inbounds nuw i8, ptr %.03344.i, i64 84
   store i32 %i.ae, ptr %i.ek, align 4, !tbaa !24
   %i.el = and i32 %i.ae, 63
   %i.em = zext nneg i32 %i.el to i64
   %i.en = shl nuw i64 1, %i.em
-  store i64 %i.en, ptr %i.ed, align 8, !tbaa !101
+  store i64 %i.en, ptr %i.ed, align 16, !tbaa !101
   %i.eo = add nuw nsw i32 %i.aq, 1
   br label %Mf_ManPrepareCuts.exit
 
@@ -440,13 +440,13 @@ bb.f:                                             ; preds = %._crit_edge.i175
   %i.jd = getelementptr inbounds nuw i8, ptr %.03344.i182, i64 76
   store float 0.000000e+00, ptr %i.jd, align 4, !tbaa !100
   %i.je = getelementptr inbounds nuw i8, ptr %.03344.i182, i64 80
-  store i32 134217730, ptr %i.je, align 8
+  store i32 134217730, ptr %i.je, align 16
   %i.jf = getelementptr inbounds nuw i8, ptr %.03344.i182, i64 84
   store i32 %i.ez, ptr %i.jf, align 4, !tbaa !24
   %i.jg = and i32 %i.ez, 63
   %i.jh = zext nneg i32 %i.jg to i64
   %i.ji = shl nuw i64 1, %i.jh
-  store i64 %i.ji, ptr %i.iy, align 8, !tbaa !101
+  store i64 %i.ji, ptr %i.iy, align 16, !tbaa !101
   %i.jj = add nuw nsw i32 %i.fl, 1
   br label %Mf_ManPrepareCuts.exit198
 
@@ -849,13 +849,13 @@ bb.s:                                             ; preds = %._crit_edge.i239
   %i.wk = getelementptr inbounds nuw i8, ptr %.03344.i246, i64 76
   store float 0.000000e+00, ptr %i.wk, align 4, !tbaa !100
   %i.wl = getelementptr inbounds nuw i8, ptr %.03344.i246, i64 80
-  store i32 134217730, ptr %i.wl, align 8
+  store i32 134217730, ptr %i.wl, align 16
   %i.wm = getelementptr inbounds nuw i8, ptr %.03344.i246, i64 84
   store i32 %i.sg, ptr %i.wm, align 4, !tbaa !24
   %i.wn = and i32 %i.sg, 63
   %i.wo = zext nneg i32 %i.wn to i64
   %i.wp = shl nuw i64 1, %i.wo
-  store i64 %i.wp, ptr %i.wf, align 8, !tbaa !101
+  store i64 %i.wp, ptr %i.wf, align 16, !tbaa !101
   %i.wq = add nuw nsw i32 %i.ss, 1
   br label %Mf_ManPrepareCuts.exit262
 

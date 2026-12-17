@@ -204,7 +204,7 @@ bb.as:                                            ; preds = %bb.ao
 
 bb.at:                                            ; preds = %bb.bh, %bb.bg, %bb.as, %bb.ar
   %.sroa.11259.0.i.i.i.i.i.i = phi i64 [ %i.et, %bb.as ], [ %.sroa.5132.0.copyload.i.i.i.i.i.i, %bb.ar ], [ %i.fo, %bb.bg ], [ %i.ft, %bb.bh ] ; 3 uses
-  %.sroa.0258.0.i.i.i.i.i.i = phi ptr [ %i.es, %bb.as ], [ %.sroa.01.0.i.i.i, %bb.ar ], [ %.sroa.01.0.i213.i.i.i.i.i.i, %bb.bg ], [ %i.fs, %bb.bh ] ; 4 uses
+  %.sroa.0258.0.i.i.i.i.i.i = phi ptr [ %i.es, %bb.as ], [ %.sroa.01.0.i.i.i, %bb.ar ], [ %.sroa.01.0.i213.i.i.i.i.i.i, %bb.bg ], [ %i.fs, %bb.bh ] ; 3 uses
   %.sroa.11.3.i.i.i.i.i.i = phi i64 [ %.pn.i.i.i.i.i.i, %bb.as ], [ %.pn.i.i.i.i.i.i, %bb.ar ], [ %.sroa.11.4.i.i.i.i.i.i, %bb.bg ], [ %.sroa.11.4.i.i.i.i.i.i, %bb.bh ] ; 5 uses
   %.sroa.0255.3.i.i.i.i.i.i = phi ptr [ %.sroa.0255.0.i.i.i.i.i.i, %bb.as ], [ %.sroa.0255.0.i.i.i.i.i.i, %bb.ar ], [ %.sroa.0255.4.i.i.i.i.i.i, %bb.bg ], [ %.sroa.0255.4.i.i.i.i.i.i, %bb.bh ] ; 4 uses
   %i.eu = invoke { i8, i8 } @_RNvMNtCscWUIX17zZnI_3zip5typesNtB2_6System13extract_bytes(i16 noundef %.sroa.048.0.copyload.i.i.i.i.i)
@@ -354,7 +354,6 @@ bb.bj:                                            ; preds = %bb.at
           to label %bb.bk unwind label %.thread306.i.i.i.i.i.i, !noalias !3695 ; 3 uses
 
 bb.bk:                                            ; preds = %bb.bj
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0255.3.i.i.i.i.i.i) ]
   %i.fy = invoke { ptr, i64 } @_RNvMsp_NtCsgCecv3eZDcN_5alloc4syncINtB5_3ArcShE11from_box_inCsltEA4u8Pgfu_11candle_core(ptr noalias noundef nonnull %i.dr, i64 noundef %i.ds)
           to label %bb.bm unwind label %bb.bl, !noalias !3695 ; 2 uses
 
@@ -380,7 +379,7 @@ bb.bm:                                            ; preds = %bb.bk
   %i.gc = zext <2 x i32> %i.dg to <2 x i64>
   %i.gd = extractvalue { ptr, i64 } %i.fy, 0      ; 2 uses
   %i.ge = extractvalue { ptr, i64 } %i.fy, 1
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.gd), "nonnull"(ptr %.sroa.0258.0.i.i.i.i.i.i) ]
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.gd) ]
   %i.gf = zext i32 %.sroa.17.0.copyload.i.i.i.i.i to i64
   store i8 %i.fv, ptr %i.av, align 8, !noalias !3694
   store i8 %i.fu, ptr %i.aw, align 1, !noalias !3694
@@ -524,6 +523,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxShEEC
   br i1 %i.gu, label %.thread295.i.i.i.i.i.i, label %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i227.i.i.i.i.i.i
 
 _RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i227.i.i.i.i.i.i: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc5boxed3BoxShEECsltEA4u8Pgfu_11candle_core.exit217.i.i.i.i.i.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0255.3.i.i.i.i.i.i) ]
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0255.3.i.i.i.i.i.i, i64 noundef %.sroa.11.3.i.i.i.i.i.i, i64 noundef 1) #23, !noalias !3695
   br label %.thread295.i.i.i.i.i.i
 

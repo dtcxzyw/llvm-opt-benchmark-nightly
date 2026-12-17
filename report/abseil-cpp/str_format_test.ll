@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.q
   %i.cq = getelementptr inbounds nuw i8, ptr %.031.ptr302, i64 8
   %i.cr = load ptr, ptr %8, align 8, !tbaa !51
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 16
-  %i.ct = load ptr, ptr %.031.ptr302, align 8, !tbaa !49
+  %i.ct = load ptr, ptr %.031.ptr302, align 16, !tbaa !49
   %i.cu = load i64, ptr %i.cq, align 8, !tbaa !35
   %i.cv = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cs, ptr noundef %i.ct, i64 noundef %i.cu)
           to label %_ZN7testing7MessagelsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit unwind label %bb.x ; 0 uses
@@ -608,7 +608,7 @@ bb.p:                                             ; preds = %bb.o
   %i.dh = getelementptr inbounds nuw i8, ptr %i.bz, i64 8
   %i.di = load ptr, ptr %10, align 8, !tbaa !51
   %i.dj = getelementptr inbounds nuw i8, ptr %i.di, i64 16
-  %i.dk = load ptr, ptr %i.bz, align 8, !tbaa !49
+  %i.dk = load ptr, ptr %i.bz, align 16, !tbaa !49
   %i.dl = load i64, ptr %i.dh, align 8, !tbaa !35
   %i.dm = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.dj, ptr noundef %i.dk, i64 noundef %i.dl)
           to label %_ZN7testing7MessagelsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS0_RKT_.exit unwind label %bb.v ; 0 uses
