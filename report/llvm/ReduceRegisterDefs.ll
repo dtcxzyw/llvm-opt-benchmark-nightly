@@ -202,8 +202,8 @@ _ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12Ma
   %i.qp = shl nuw nsw i32 %i.ku, 8
   %i.qq = and i32 %i.po, -1325400064
   %.masked.i.i.i = or disjoint i32 %i.qq, %i.qp
-  %i.qr = or disjoint i32 %.masked.i.i.i, %i.qo
-  %i.qs = or disjoint i32 %i.qr, %i.pu
+  %i.qr = or disjoint i32 %i.qo, %.masked.i.i.i
+  %i.qs = or disjoint i32 %i.pu, %i.qr
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.o, i8 0, i64 16, i1 false), !tbaa !201, !alias.scope !298
   store i32 %i.qs, ptr %2, align 8, !alias.scope !298
   call void @_ZN4llvm12MachineInstr10addOperandERNS_15MachineFunctionERKNS_14MachineOperandE(ptr noundef nonnull align 8 dereferenceable(80) %i.qe, ptr noundef nonnull align 8 dereferenceable(1065) %i.qd, ptr noundef nonnull align 8 dereferenceable(32) %2) #8

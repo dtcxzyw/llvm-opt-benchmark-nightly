@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %_ZN8rawspeed10ByteS
 bb.j:                                             ; preds = %_ZN8rawspeed10ByteStream9skipBytesEj.exit85
   %i.r = shl nuw i32 %.0.copyload.i.i.i.i.i.i81, 4 ; 3 uses
   %i.s = zext nneg i32 %i.p to i64                ; 2 uses
-  %i.t = zext i32 %i.r to i64                     ; 3 uses
+  %i.t = zext i32 %i.r to i64                     ; 2 uses
   %i.u = add nuw nsw i64 %i.t, %i.s
   %.not.i.i.i.i.i = icmp samesign ugt i64 %i.u, %i.g
   br i1 %.not.i.i.i.i.i, label %bb.k, label %_ZN8rawspeed10ByteStream11setPositionEj.exit87
@@ -225,7 +225,6 @@ _ZN8rawspeed10ByteStream11setPositionEj.exit87:   ; preds = %bb.j
   br i1 %.not563, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN8rawspeed10ByteStream11setPositionEj.exit87
-  %invariant.op = add nsw i64 %i.t, -4
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 104
   br label %bb.l
 
@@ -255,28 +254,20 @@ bb.l:                                             ; preds = %.lr.ph, %_ZN8rawspe
   %.sroa.11226.0504 = phi i1 [ false, %.lr.ph ], [ %.sroa.11226.1, %_ZN8rawspeed8OptionalINS_6BufferEEaSIS1_Qsr3stdE7same_asITL0__T_EEERS2_OS5_.exit ] ; 10 uses
   %.sroa.5231.0503 = phi i8 [ 0, %.lr.ph ], [ %.sroa.5231.1, %_ZN8rawspeed8OptionalINS_6BufferEEaSIS1_Qsr3stdE7same_asITL0__T_EEERS2_OS5_.exit ] ; 11 uses
   %exitcond.not = icmp eq i32 %.060519, %.0.copyload.i.i.i.i.i.i81
-  br i1 %exitcond.not, label %7, label %_ZN8rawspeed10ByteStream9skipBytesEj.exit93
+  br i1 %exitcond.not, label %bb.m, label %_ZN8rawspeed10ByteStream6getU32Ev.exit101
 
-7:                                                ; preds = %bb.l
+bb.m:                                             ; preds = %bb.l
   tail call void (ptr, ...) @_ZN8rawspeed14ThrowExceptionINS_11IOExceptionEEEvPKcz(ptr noundef nonnull @.str.22, ptr noundef nonnull @__PRETTY_FUNCTION__._ZNK8rawspeed6Buffer10getSubViewEjj) #18
   unreachable
 
-_ZN8rawspeed10ByteStream9skipBytesEj.exit93:      ; preds = %bb.l
-  %8 = or disjoint i64 %indvars.iv, 8             ; 2 uses
-  %.not.i.i.i.i.i.i94 = icmp ult i64 %invariant.op, %8
-  br i1 %.not.i.i.i.i.i.i94, label %bb.m, label %_ZN8rawspeed10ByteStream6getU32Ev.exit101
-
-bb.m:                                             ; preds = %_ZN8rawspeed10ByteStream9skipBytesEj.exit93
-  tail call void (ptr, ...) @_ZN8rawspeed14ThrowExceptionINS_11IOExceptionEEEvPKcz(ptr noundef nonnull @.str.22, ptr noundef nonnull @__PRETTY_FUNCTION__._ZNK8rawspeed6Buffer10getSubViewEjj) #18
-  unreachable
-
-_ZN8rawspeed10ByteStream6getU32Ev.exit101:        ; preds = %_ZN8rawspeed10ByteStream9skipBytesEj.exit93
+_ZN8rawspeed10ByteStream6getU32Ev.exit101:        ; preds = %bb.l
   %i.ae = getelementptr inbounds nuw i8, ptr %i.x, i64 %indvars.iv
   %.0.copyload.i.i.i.i.i.i89 = load i32, ptr %i.ae, align 1
   %i.af = or disjoint i64 %indvars.iv, 12         ; 2 uses
   %i.ag = icmp samesign ule i64 %i.af, %i.t
   tail call void @llvm.assume(i1 %i.ag)
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 %8
+  %7 = getelementptr inbounds nuw i8, ptr %i.x, i64 %indvars.iv
+  %i.ah = getelementptr inbounds nuw i8, ptr %7, i64 8
   %.0.copyload.i.i.i.i.i.i95 = load i32, ptr %i.ah, align 1
   %.0.copyload.i.i.i.i.i.i95.fr = freeze i32 %.0.copyload.i.i.i.i.i.i95 ; 10 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 16
@@ -679,7 +670,6 @@ _ZN8rawspeed10ByteStream9getStreamEjj.exit:       ; preds = %bb.h
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN8rawspeed10ByteStream9getStreamEjj.exit
-  %invariant.op = add nsw i64 %i.ag, -4
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 30
   %.sroa.2.0..0..sroa_idx.i4.i58 = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.an = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -695,7 +685,7 @@ _ZN8rawspeed10ByteStream9getStreamEjj.exit:       ; preds = %bb.h
   ret void
 
 bb.j:                                             ; preds = %.lr.ph, %bb.aa
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.aa ] ; 6 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.aa ] ; 5 uses
   %.077 = phi i32 [ 0, %.lr.ph ], [ %i.ce, %bb.aa ]
   %.01876 = phi i1 [ false, %.lr.ph ], [ %.1, %bb.aa ] ; 6 uses
   %.01975 = phi i1 [ false, %.lr.ph ], [ %.120, %bb.aa ] ; 5 uses
@@ -707,11 +697,12 @@ bb.k:                                             ; preds = %bb.j
   unreachable
 
 _ZN8rawspeed10ByteStream6getU32Ev.exit32:         ; preds = %bb.j
+  %8 = add nuw nsw i64 %indvars.iv, 4             ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ak, i64 %indvars.iv
   %.0.copyload.i.i.i.i.i.i30 = load i32, ptr %i.ar, align 1 ; 2 uses
   %i.as = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i.i.i.i.i.i30)
   %spec.select.i.i.i.i.i.i31 = select i1 %i.o, i32 %.0.copyload.i.i.i.i.i.i30, i32 %i.as
-  %.not.i.i.i.i.i.i33.not = icmp ugt i64 %invariant.op, %indvars.iv
+  %.not.i.i.i.i.i.i33.not = icmp samesign ult i64 %8, %i.ag
   br i1 %.not.i.i.i.i.i.i33.not, label %_ZN8rawspeed10ByteStream6getU32Ev.exit36, label %bb.l
 
 bb.l:                                             ; preds = %_ZN8rawspeed10ByteStream6getU32Ev.exit32
@@ -722,8 +713,7 @@ _ZN8rawspeed10ByteStream6getU32Ev.exit36:         ; preds = %_ZN8rawspeed10ByteS
   %i.at = add nuw nsw i64 %indvars.iv, 8          ; 3 uses
   %i.au = icmp samesign ule i64 %i.at, %i.ag
   tail call void @llvm.assume(i1 %i.au)
-  %8 = getelementptr inbounds nuw i8, ptr %i.ak, i64 %indvars.iv
-  %i.av = getelementptr inbounds nuw i8, ptr %8, i64 4
+  %i.av = getelementptr inbounds nuw i8, ptr %i.ak, i64 %8
   %.0.copyload.i.i.i.i.i.i34 = load i32, ptr %i.av, align 1 ; 2 uses
   %i.aw = tail call i32 @llvm.bswap.i32(i32 %.0.copyload.i.i.i.i.i.i34)
   %spec.select.i.i.i.i.i.i35 = select i1 %i.o, i32 %.0.copyload.i.i.i.i.i.i34, i32 %i.aw ; 12 uses
@@ -1126,7 +1116,7 @@ bb.c:                                             ; preds = %bb.a
   unreachable
 
 "_ZZNK8rawspeed10IiqDecoder17PhaseOneFlatFieldENS_10ByteStreamENS0_7IiqCorrEENK3$_0clEv.exit": ; preds = %bb.a, %bb.b
-  %i.q = phi i1 [ true, %bb.b ], [ false, %bb.a ] ; 14 uses
+  %i.q = phi i1 [ true, %bb.b ], [ false, %bb.a ] ; 13 uses
   %.0.i = phi i32 [ 4, %bb.b ], [ 2, %bb.a ]      ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -1529,7 +1519,6 @@ bb.x:                                             ; preds = %.preheader671
   br i1 %i.q, label %bb.y, label %.epilog-lcssa
 
 bb.y:                                             ; preds = %.preheader.epil.preheader
-  tail call void @llvm.assume(i1 %i.q)
   %i.jt = getelementptr inbounds nuw i8, ptr %i.jo, i64 12
   %i.ju = load float, ptr %i.jt, align 4, !tbaa !289
   %i.jv = getelementptr inbounds nuw i8, ptr %i.jo, i64 8 ; 2 uses

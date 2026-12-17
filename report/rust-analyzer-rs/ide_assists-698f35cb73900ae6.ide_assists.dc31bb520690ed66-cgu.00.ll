@@ -205,18 +205,23 @@ _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VecINtNtCs9GitHPCrz2Q_5rowan13utility_ty
 .lr.ph.i.i.i.prol.loopexit:                       ; preds = %.lr.ph.i.i.i.prol, %.lr.ph.i.i.i.preheader
   %.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.i.preheader ], [ %i.z, %.lr.ph.i.i.i.prol ]
   %.unr = phi i64 [ %i.i, %.lr.ph.i.i.i.preheader ], [ %i.z, %.lr.ph.i.i.i.prol ]
-  %.unr15 = phi i64 [ %i.m, %.lr.ph.i.i.i.preheader ], [ %i.r, %.lr.ph.i.i.i.prol ]
+  %.unr15 = phi i64 [ %i.m, %.lr.ph.i.i.i.preheader ], [ %i.r, %.lr.ph.i.i.i.prol ] ; 2 uses
   %i.aa = icmp eq i64 %i.o, %.neg
-  br i1 %i.aa, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
+  br i1 %i.aa, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i.preheader.new
+
+.lr.ph.i.i.i.preheader.new:                       ; preds = %.lr.ph.i.i.i.prol.loopexit
+  %2 = or i64 %.unr15, 2                          ; 2 uses
+  %.not.i.i.i.1 = icmp eq i64 %2, %i.o
+  br label %.lr.ph.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.prol.loopexit
   %.lcssa = phi i64 [ %.lcssa.unr, %.lr.ph.i.i.i.prol.loopexit ], [ %i.as, %.lr.ph.i.i.i ]
   store i64 %i.o, ptr %i.a, align 8, !alias.scope !296
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core5array4iterINtB6_8IntoIterINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtBY_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB1N_11SyntaxTokenB28_EEKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNvB3u_8for_each4callBT_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB4Q_3VecBT_E14extend_trustedBE_E0E0ECsiU5vK8fN4ZC_11ide_assists.exit.i
 
-.lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.prol.loopexit, %.lr.ph.i.i.i
-  %i.ab = phi i64 [ %i.as, %.lr.ph.i.i.i ], [ %.unr, %.lr.ph.i.i.i.prol.loopexit ] ; 3 uses
-  %i.ac = phi i64 [ %2, %.lr.ph.i.i.i ], [ %.unr15, %.lr.ph.i.i.i.prol.loopexit ] ; 4 uses
+.lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i.preheader.new
+  %i.ab = phi i64 [ %.unr, %.lr.ph.i.i.i.preheader.new ], [ %i.as, %.lr.ph.i.i.i ] ; 3 uses
+  %i.ac = phi i64 [ %.unr15, %.lr.ph.i.i.i.preheader.new ], [ %2, %.lr.ph.i.i.i ] ; 3 uses
   %i.ad = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %i.ac ; 2 uses
   %i.ae = load i64, ptr %i.ad, align 8, !range !11, !alias.scope !297, !noalias !298, !noundef !8
   %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
@@ -225,7 +230,6 @@ _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VecINtNtCs9GitHPCrz2Q_5rowan13utility_ty
   store i64 %i.ae, ptr %i.ah, align 8, !noalias !299
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
   store ptr %i.ag, ptr %i.ai, align 8, !noalias !299
-  %2 = add nuw nsw i64 %i.ac, 2                   ; 2 uses
   %i.aj = icmp ult i64 %i.ac, 2
   tail call void @llvm.assume(i1 %i.aj)
   %i.ak = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %i.ac ; 2 uses
@@ -239,7 +243,6 @@ _RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VecINtNtCs9GitHPCrz2Q_5rowan13utility_ty
   %i.ar = getelementptr i8, ptr %i.ap, i64 24
   store ptr %i.ao, ptr %i.ar, align 8, !noalias !299
   %i.as = add i64 %i.ab, 2                        ; 2 uses
-  %.not.i.i.i.1 = icmp eq i64 %2, %i.o
   br i1 %.not.i.i.i.1, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i
 
 _RINvXs3_NtNtCshzWfHUSfYae_4core5array4iterINtB6_8IntoIterINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtBY_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB1N_11SyntaxTokenB28_EEKj3_ENtNtNtNtBa_4iter6traits8iterator8Iterator4folduNCINvNvB3u_8for_each4callBT_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB4Q_3VecBT_E14extend_trustedBE_E0E0ECsiU5vK8fN4ZC_11ide_assists.exit.i: ; preds = %._crit_edge.i.i.i, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VecINtNtCs9GitHPCrz2Q_5rowan13utility_types11NodeOrTokenINtNtBJ_3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEINtB1y_11SyntaxTokenB1T_EEE7reserveCsiU5vK8fN4ZC_11ide_assists.exit

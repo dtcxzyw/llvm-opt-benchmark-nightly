@@ -204,7 +204,7 @@ bb.eg:                                            ; preds = %bb.ef, %Jsonc_GetCo
 
 Jsonc_GetContainer.exit733.i:                     ; preds = %bb.ee
   %i.xp = tail call i32 @Mio_GateReadPinNum(ptr noundef nonnull %i.xc) #25
-  tail call fastcc void @Vec_IntPush(ptr noundef %i.ps, i32 noundef %i.xp)
+  tail call fastcc void @Vec_IntPush(ptr noundef nonnull %i.ps, i32 noundef %i.xp)
   %i.xq = tail call ptr @Mio_GateReadPins(ptr noundef nonnull %i.xc) #25 ; 2 uses
   %.not3871170.i = icmp eq ptr %i.xq, null
   br i1 %.not3871170.i, label %._crit_edge1174.i, label %.lr.ph1173.i
@@ -432,7 +432,7 @@ bb.fc:                                            ; preds = %bb.fb, %bb.fa
   br label %.thread950.i
 
 bb.fd:                                            ; preds = %bb.ez
-  tail call fastcc void @Vec_IntPush(ptr noundef %i.ps, i32 noundef %i.aaf)
+  tail call fastcc void @Vec_IntPush(ptr noundef nonnull %i.ps, i32 noundef %i.aaf)
   %i.aai = tail call ptr @Mio_PinReadNext(ptr noundef nonnull %.03121171.i) #25 ; 2 uses
   %.not387.i = icmp eq ptr %i.aai, null
   br i1 %.not387.i, label %._crit_edge1174.i, label %.lr.ph1173.i, !llvm.loop !105

@@ -202,7 +202,7 @@ _RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3T
   br i1 %i.bf, label %bb.k, label %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit.thread
 
 bb.k:                                             ; preds = %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit.thread42, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit
-  %i.bg = phi ptr [ %i.ag, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit.thread42 ], [ %i.be, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit ] ; 14 uses
+  %i.bg = phi ptr [ %i.ag, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit.thread42 ], [ %i.be, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit ] ; 11 uses
   %.sroa.8.0.i47 = phi i64 [ %.sroa.8.0.i45, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit.thread42 ], [ %.sroa.8.0.i, %_RNvXs4_NtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriterINtB5_9BufWriterNtNtCs3TE53SMfxyL_6fs_err4file4FileENtNtNtCskKLDkoKarTP_4core2io5write5Write14write_vectoredCsl8OoimOLbh_6qdrant.exit ] ; 4 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bg) ]
   %i.bh = and i64 %.sroa.8.0.i47, 3
@@ -325,7 +325,7 @@ bb.o:                                             ; preds = %bb.n
 .thread:                                          ; preds = %.noexc, %bb.l
   %lpad.thr_comm = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant(ptr %i.bg) #14
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant(ptr nonnull %i.bg) #14
           to label %bb.r unwind label %bb.s
 
 _RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; preds = %.noexc
@@ -337,12 +337,10 @@ _RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error14is_interrupted.exit._crit_e
 
 _RNvMs7_NtNtCskKLDkoKarTP_4core2io8io_sliceNtB5_7IoSlice14advance_slices.exit21.thread.thread: ; preds = %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error14is_interrupted.exit, %.split64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bg) ]
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit
 
 bb.p:                                             ; preds = %.split63
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bg) ]
   %i.cv = icmp ult ptr %i.bg, inttoptr (i64 188978561024 to ptr)
   %i.cw = and i64 %.sroa.8.0.i47, 1095216660480
   %i.cx = icmp ne i64 %i.cw, 1095216660480
@@ -352,7 +350,6 @@ bb.p:                                             ; preds = %.split63
 
 bb.q:                                             ; preds = %.split62
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bg) ]
   %i.cy = getelementptr i8, ptr %i.bg, i64 -1     ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.cy) ]
   store ptr %i.cy, ptr %i.s, align 8, !alias.scope !331

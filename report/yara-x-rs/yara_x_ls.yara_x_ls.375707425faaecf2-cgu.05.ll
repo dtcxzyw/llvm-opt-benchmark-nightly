@@ -205,19 +205,24 @@ _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs2w2nn1AeeqK_9lsp_types10complet
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.preheader
   %.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ah, %.lr.ph.i.i.i.i.i.prol ]
   %.unr = phi i64 [ %i.u, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ah, %.lr.ph.i.i.i.i.i.prol ]
-  %.unr13 = phi i64 [ %i.w, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ad, %.lr.ph.i.i.i.i.i.prol ]
+  %.unr13 = phi i64 [ %i.w, %.lr.ph.i.i.i.i.i.preheader ], [ %i.ad, %.lr.ph.i.i.i.i.i.prol ] ; 2 uses
   %i.ai = sub i64 %i.w, %i.y
   %i.aj = icmp ugt i64 %i.ai, -4
-  br i1 %i.aj, label %._crit_edge.i.i.i.i.i, label %.lr.ph.i.i.i.i.i
+  br i1 %i.aj, label %._crit_edge.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.preheader.new
+
+.lr.ph.i.i.i.i.i.preheader.new:                   ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit
+  %2 = or i64 %.unr13, 4                          ; 2 uses
+  %.not.i.i.i.i.i.3 = icmp eq i64 %2, %i.y
+  br label %.lr.ph.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i:                            ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.prol.loopexit
   %.lcssa = phi i64 [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.bb, %.lr.ph.i.i.i.i.i ]
   store i64 %i.y, ptr %i.a, align 8, !alias.scope !2670, !noalias !2666
   br label %_RINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB6_3VecNtNtCs2w2nn1AeeqK_9lsp_types10completion14CompletionItemE14extend_trustedINtNtNtCskKLDkoKarTP_4core5array4iter8IntoIterBG_Kj5_EECs4KzxGwe94yc_9yara_x_ls.exit.i
 
-.lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i
-  %i.ak = phi i64 [ %i.bb, %.lr.ph.i.i.i.i.i ], [ %.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 5 uses
-  %i.al = phi i64 [ %2, %.lr.ph.i.i.i.i.i ], [ %.unr13, %.lr.ph.i.i.i.i.i.prol.loopexit ] ; 6 uses
+.lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.i.i.i.preheader.new
+  %i.ak = phi i64 [ %.unr, %.lr.ph.i.i.i.i.i.preheader.new ], [ %i.bb, %.lr.ph.i.i.i.i.i ] ; 5 uses
+  %i.al = phi i64 [ %.unr13, %.lr.ph.i.i.i.i.i.preheader.new ], [ %2, %.lr.ph.i.i.i.i.i ] ; 5 uses
   %i.am = getelementptr inbounds nuw [504 x i8], ptr %i.v, i64 %i.al
   %i.an = getelementptr inbounds nuw [504 x i8], ptr %i.t, i64 %i.ak
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(504) %i.an, ptr noundef nonnull align 8 dereferenceable(504) %i.am, i64 504, i1 false), !noalias !2671
@@ -231,7 +236,6 @@ _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs2w2nn1AeeqK_9lsp_types10complet
   %i.au = getelementptr [504 x i8], ptr %i.t, i64 %i.ak
   %i.av = getelementptr i8, ptr %i.au, i64 1008
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(504) %i.av, ptr noundef nonnull align 8 dereferenceable(504) %i.at, i64 504, i1 false), !noalias !2671
-  %2 = add nuw nsw i64 %i.al, 4                   ; 2 uses
   %i.aw = icmp ult i64 %i.al, 2
   call void @llvm.assume(i1 %i.aw)
   %i.ax = getelementptr inbounds nuw [504 x i8], ptr %i.v, i64 %i.al
@@ -240,7 +244,6 @@ _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs2w2nn1AeeqK_9lsp_types10complet
   %i.ba = getelementptr i8, ptr %i.az, i64 1512
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(504) %i.ba, ptr noundef nonnull align 8 dereferenceable(504) %i.ay, i64 504, i1 false), !noalias !2671
   %i.bb = add i64 %i.ak, 4                        ; 2 uses
-  %.not.i.i.i.i.i.3 = icmp eq i64 %2, %i.y
   br i1 %.not.i.i.i.i.i.3, label %._crit_edge.i.i.i.i.i, label %.lr.ph.i.i.i.i.i
 
 bb.e:                                             ; preds = %bb.d

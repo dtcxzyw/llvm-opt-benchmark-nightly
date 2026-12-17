@@ -1,0 +1,472 @@
+diff --git a/llvm/include/llvm/Analysis/AssumptionCache.h b/llvm/include/llvm/Analysis/AssumptionCache.h
+index 2bb404b7e5332..963fc5ac80dca 100644
+--- a/llvm/include/llvm/Analysis/AssumptionCache.h
++++ b/llvm/include/llvm/Analysis/AssumptionCache.h
+@@ -139,7 +139,11 @@ class AssumptionCache {
+ 
+   /// Update the cache of values being affected by this assumption (i.e.
+   /// the values about which this assumption provides information).
+-  LLVM_ABI void updateAffectedValues(AssumeInst *CI);
++  ///
++  /// If \p AffectedValues is not null, append these values to it.
++  LLVM_ABI void
++  updateAffectedValues(AssumeInst *CI,
++                       SmallVectorImpl<Value *> *AffectedValues = nullptr);
+ 
+   /// Clear the cache of \@llvm.assume intrinsics for a function.
+   ///
+diff --git a/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h b/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
+index 60327b95bbc3e..02e24566fd7d6 100644
+--- a/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
++++ b/llvm/include/llvm/Transforms/InstCombine/InstCombiner.h
+@@ -25,6 +25,7 @@
+ #include "llvm/Analysis/ValueTracking.h"
+ #include "llvm/IR/IRBuilder.h"
+ #include "llvm/IR/PatternMatch.h"
++#include "llvm/IR/ValueHandle.h"
+ #include "llvm/Support/Compiler.h"
+ #include "llvm/Support/Debug.h"
+ #include "llvm/Support/KnownBits.h"
+@@ -95,6 +96,11 @@ class LLVM_LIBRARY_VISIBILITY InstCombiner {
+ 
+   ReversePostOrderTraversal<BasicBlock *> &RPOT;
+ 
++  /// Assumptions that are new, or that may give different information because
++  /// their condition changed. The instructions that may simplify because of
++  /// them are revisited when the worklist is empty.
++  SmallVector<WeakVH, 4> ChangedAssumes;
++
+   bool MadeIRChange = false;
+ 
+   /// Edges that are known to never be taken.
+@@ -388,6 +394,10 @@ class LLVM_LIBRARY_VISIBILITY InstCombiner {
+           SimplifyAndSetOp);
+ 
+   LLVM_ABI void computeBackEdges();
++
++  /// Add the assumptions that give information about \p I to ChangedAssumes.
++  /// Call this when \p I changes, or before it is replaced.
++  LLVM_ABI void addChangedAssumesFor(const Instruction &I);
+   bool isBackEdge(const BasicBlock *From, const BasicBlock *To) {
+     if (!ComputedBackEdges)
+       computeBackEdges();
+@@ -437,6 +447,7 @@ class LLVM_LIBRARY_VISIBILITY InstCombiner {
+     if (V->use_empty() && isa<Instruction>(V) && !V->hasName() && I.hasName())
+       V->takeName(&I);
+ 
++    addChangedAssumesFor(I);
+     I.replaceAllUsesWith(V);
+     return &I;
+   }
+diff --git a/llvm/lib/Analysis/AssumptionCache.cpp b/llvm/lib/Analysis/AssumptionCache.cpp
+index 375abfa57e211..3500734243799 100644
+--- a/llvm/lib/Analysis/AssumptionCache.cpp
++++ b/llvm/lib/Analysis/AssumptionCache.cpp
+@@ -102,11 +102,15 @@ findAffectedValues(CallBase *CI, TargetTransformInfo *TTI,
+   }
+ }
+ 
+-void AssumptionCache::updateAffectedValues(AssumeInst *CI) {
++void AssumptionCache::updateAffectedValues(
++    AssumeInst *CI, SmallVectorImpl<Value *> *AffectedValues) {
+   SmallVector<AssumptionCache::ResultElem, 16> Affected;
+   findAffectedValues(CI, TTI, Affected);
+ 
+   for (auto &AV : Affected) {
++    if (AffectedValues)
++      AffectedValues->push_back(AV.Assume);
++
+     auto &AVV = getOrInsertAffectedValues(AV.Assume);
+ 
+     // Callers walk every entry cached for a value, including the ones left
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineInternal.h b/llvm/lib/Transforms/InstCombine/InstCombineInternal.h
+index ea071addfe65b..02d07df4b234c 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineInternal.h
++++ b/llvm/lib/Transforms/InstCombine/InstCombineInternal.h
+@@ -91,6 +91,10 @@ class LLVM_LIBRARY_VISIBILITY InstCombinerImpl final
+   /// \returns true if the IR is changed.
+   bool run();
+ 
++  /// Add the instructions that may simplify because of ChangedAssumes to the
++  /// worklist.
++  void addUsersAffectedByAssume();
++
+   // Visitation implementation - Implement instruction combining for different
+   // instruction types.  The semantics are as follows:
+   // Return Value:
+diff --git a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+index 72495db0c3ef7..66733ac0ea495 100644
+--- a/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstructionCombining.cpp
+@@ -138,8 +138,10 @@ void InstCombiner::IRBuilderInstCombineInserter::InsertHelper(
+     Instruction *I, const Twine &Name, BasicBlock::iterator InsertPt) const {
+   IRBuilderDefaultInserter::InsertHelper(I, Name, InsertPt);
+   IC.Worklist.add(I);
+-  if (auto *Assume = dyn_cast<AssumeInst>(I))
++  if (auto *Assume = dyn_cast<AssumeInst>(I)) {
+     IC.AC.registerAssumption(Assume);
++    IC.ChangedAssumes.push_back(Assume);
++  }
+   if (IC.AnnotationMetadataSource)
+     I->copyMetadata(*IC.AnnotationMetadataSource, LLVMContext::MD_annotation);
+ }
+@@ -5799,8 +5801,62 @@ void InstCombinerImpl::tryToSinkInstructionDbgVariableRecords(
+   }
+ }
+ 
++void InstCombiner::addChangedAssumesFor(const Instruction &I) {
++  for (AssumptionCache::ResultElem &Elem : AC.assumptionsFor(&I))
++    if (Elem.Assume)
++      ChangedAssumes.push_back(Elem.Assume);
++}
++
++void InstCombinerImpl::addUsersAffectedByAssume() {
++  SmallPtrSet<Value *, 16> Visited;
++  SmallVector<Value *, 16> Values;
++  SmallVector<DomTreeNode *, 8> Nodes;
++  for (Value *V : ChangedAssumes) {
++    if (!V || !Visited.insert(V).second)
++      continue;
++    auto *Assume = cast<AssumeInst>(V);
++    Worklist.add(Assume);
++    AC.updateAffectedValues(Assume, &Values);
++    Nodes.push_back(DT.getNode(Assume->getParent()));
++  }
++  ChangedAssumes.clear();
++  // Skip globals, because their users can be in other functions.
++  erase_if(Values, [&](Value *V) {
++    return !isa<Argument, Instruction>(V) || !Visited.insert(V).second;
++  });
++
++  // An assumption can hold only in the blocks that its block dominates.
++  SmallPtrSet<BasicBlock *, 16> Blocks;
++  while (!Nodes.empty()) {
++    DomTreeNode *Node = Nodes.pop_back_val();
++    if (Node && Blocks.insert(Node->getBlock()).second)
++      append_range(Nodes, Node->children());
++  }
++
++  // Analyses look through operands, so an instruction may simplify even if it
++  // uses an affected value only indirectly.
++  while (!Values.empty()) {
++    for (User *U : Values.pop_back_val()->users()) {
++      // Analyses use the incoming block as the context for a phi operand.
++      auto *I = cast<Instruction>(U);
++      if (isa<PHINode>(I) || Blocks.contains(I->getParent()))
++        Worklist.add(I);
++      if (Visited.insert(I).second)
++        Values.push_back(I);
++    }
++  }
++}
++
+ bool InstCombinerImpl::run() {
+-  while (!Worklist.isEmpty()) {
++  while (true) {
++    if (Worklist.isEmpty()) {
++      // Wait until now to revisit the users of affected values, so that many
++      // assumptions about one value cause only one revisit.
++      addUsersAffectedByAssume();
++      if (Worklist.isEmpty())
++        break;
++    }
++
+     // Walk deferred instructions in reverse order, and push them to the
+     // worklist, which means they'll end up popped from the worklist in-order.
+     while (Instruction *I = Worklist.popDeferred()) {
+@@ -5931,6 +5987,7 @@ bool InstCombinerImpl::run() {
+ 
+     if (Instruction *Result = visit(*I)) {
+       ++NumCombined;
++      addChangedAssumesFor(*I);
+       // Should we replace the old instruction with a new one?
+       if (Result != I) {
+         LLVM_DEBUG(dbgs() << "IC: Old = " << *I << '\n'
+@@ -5964,8 +6021,10 @@ bool InstCombinerImpl::run() {
+         Result->insertInto(InstParent, InsertPos);
+ 
+         // Register newly created assumptions.
+-        if (auto *Assume = dyn_cast<AssumeInst>(Result))
++        if (auto *Assume = dyn_cast<AssumeInst>(Result)) {
+           AC.registerAssumption(Assume);
++          ChangedAssumes.push_back(Assume);
++        }
+ 
+         // Push the new instruction and any users onto the worklist.
+         Worklist.pushUsersToWorkList(*Result);
+diff --git a/llvm/test/Transforms/InstCombine/assume-revisit-users.ll b/llvm/test/Transforms/InstCombine/assume-revisit-users.ll
+new file mode 100644
+index 0000000000000..9497015dd5e28
+--- /dev/null
++++ b/llvm/test/Transforms/InstCombine/assume-revisit-users.ll
+@@ -0,0 +1,240 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 6
++; RUN: opt -S -passes=instcombine < %s | FileCheck %s
++
++; InstCombine visits %tr before the fold that adds or changes the assumption.
++; It must visit %tr again, because it can simplify with the new assumption.
++; Without the second visit, these tests do not reach a fixpoint.
++
++declare i1 @cond()
++declare void @llvm.assume(i1)
++declare void @llvm.memset.p0.i32(ptr, i8, i32, i1)
++
++; The memset of null is replaced with assume(%n == 0).
++define void @new_assume_memset_null(i32 %n, ptr %p) {
++; CHECK-LABEL: define void @new_assume_memset_null(
++; CHECK-SAME: i32 [[N:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    store i8 0, ptr [[P]], align 1
++; CHECK-NEXT:    [[TMP1:%.*]] = icmp eq i32 [[N]], 0
++; CHECK-NEXT:    call void @llvm.assume(i1 [[TMP1]])
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %n to i8
++  store i8 %tr, ptr %p
++  call void @llvm.memset.p0.i32(ptr null, i8 0, i32 %n, i1 false)
++  ret void
++}
++
++; The range assumption moves from %a to %x.
++define void @new_assume_range(i32 %x, ptr %p) {
++; CHECK-LABEL: define void @new_assume_range(
++; CHECK-SAME: i32 [[X:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[TR:%.*]] = trunc nuw nsw i32 [[X]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    call void @llvm.assume(i1 true) [ "range"(i32 [[X]], i32 0, i32 3) ]
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  %a = add i32 %x, 5
++  call void @llvm.assume(i1 true) ["range"(i32 %a, i32 5, i32 8)]
++  ret void
++}
++
++; The compare is narrowed, so the assumption gives information about %x.
++define void @changed_condition(i32 %x, ptr %p) {
++; CHECK-LABEL: define void @changed_condition(
++; CHECK-SAME: i32 [[X:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[TR:%.*]] = trunc nuw nsw i32 [[X]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  %ext = zext i32 %x to i64
++  %cmp = icmp ult i64 %ext, 3
++  call void @llvm.assume(i1 %cmp)
++  ret void
++}
++
++; The assumption is split into assume(%cmp) and assume(%c).
++define void @split_condition(i32 %x, i1 %c, ptr %p) {
++; CHECK-LABEL: define void @split_condition(
++; CHECK-SAME: i32 [[X:%.*]], i1 [[C:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[TR:%.*]] = trunc nuw nsw i32 [[X]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    call void @llvm.assume(i1 [[C]])
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  %cmp = icmp ult i32 %x, 3
++  %and = and i1 %cmp, %c
++  call void @llvm.assume(i1 %and)
++  ret void
++}
++
++; %tr and %z use %x only indirectly.
++define void @transitive_users(i32 %x, ptr %p) {
++; CHECK-LABEL: define void @transitive_users(
++; CHECK-SAME: i32 [[X:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = trunc nuw nsw i32 [[X]] to i8
++; CHECK-NEXT:    [[TMP2:%.*]] = mul nuw nsw i8 [[TMP1]], 5
++; CHECK-NEXT:    [[TR:%.*]] = or disjoint i8 [[TMP2]], 64
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    ret void
++;
++  %y = mul i32 %x, 5
++  %z = xor i32 %y, 64
++  %tr = trunc i32 %z to i8
++  store i8 %tr, ptr %p
++  %ext = zext i32 %x to i64
++  %cmp = icmp ult i64 %ext, 3
++  call void @llvm.assume(i1 %cmp)
++  ret void
++}
++
++; The assumption does not hold for %y, but it holds for the user of %y.
++define void @transitive_users_other_block(i32 %x, i1 %c, ptr %p, ptr %q) {
++; CHECK-LABEL: define void @transitive_users_other_block(
++; CHECK-SAME: i32 [[X:%.*]], i1 [[C:%.*]], ptr [[P:%.*]], ptr [[Q:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[Y:%.*]] = mul i32 [[X]], 5
++; CHECK-NEXT:    store i32 [[Y]], ptr [[Q]], align 4
++; CHECK-NEXT:    br i1 [[C]], label %[[IF:.*]], label %[[EXIT:.*]]
++; CHECK:       [[IF]]:
++; CHECK-NEXT:    [[TR:%.*]] = trunc nuw nsw i32 [[Y]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    br label %[[EXIT]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %y = mul i32 %x, 5
++  store i32 %y, ptr %q
++  br i1 %c, label %if, label %exit
++
++if:
++  %tr = trunc i32 %y to i8
++  store i8 %tr, ptr %p
++  %ext = zext i32 %x to i64
++  %cmp = icmp ult i64 %ext, 3
++  call void @llvm.assume(i1 %cmp)
++  br label %exit
++
++exit:
++  ret void
++}
++
++; The assumption does not dominate %phi, but it holds for the incoming value
++; from %latch.
++define void @phi_user(i32 %x, i1 %c, ptr %p) {
++; CHECK-LABEL: define void @phi_user(
++; CHECK-SAME: i32 [[X:%.*]], i1 [[C:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    br label %[[LOOP:.*]]
++; CHECK:       [[LOOP]]:
++; CHECK-NEXT:    store i1 false, ptr [[P]], align 1
++; CHECK-NEXT:    [[AGAIN:%.*]] = call i1 @cond()
++; CHECK-NEXT:    br i1 [[AGAIN]], label %[[LATCH:.*]], label %[[EXIT:.*]]
++; CHECK:       [[LATCH]]:
++; CHECK-NEXT:    [[NZ:%.*]] = icmp ne i32 [[X]], 0
++; CHECK-NEXT:    call void @llvm.assume(i1 [[NZ]])
++; CHECK-NEXT:    call void @llvm.assume(i1 [[C]])
++; CHECK-NEXT:    br label %[[LOOP]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  br label %loop
++
++loop:
++  %phi = phi i32 [ 1, %entry ], [ %x, %latch ]
++  %cmp = icmp eq i32 %phi, 0
++  store i1 %cmp, ptr %p
++  %again = call i1 @cond()
++  br i1 %again, label %latch, label %exit
++
++latch:
++  %nz = icmp ne i32 %x, 0
++  %and = and i1 %nz, %c
++  call void @llvm.assume(i1 %and)
++  br label %loop
++
++exit:
++  ret void
++}
++
++; Negative test: the assumption does not hold for %tr.
++define void @assume_does_not_dominate(i32 %x, i1 %c, ptr %p) {
++; CHECK-LABEL: define void @assume_does_not_dominate(
++; CHECK-SAME: i32 [[X:%.*]], i1 [[C:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[TR:%.*]] = trunc i32 [[X]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    br i1 [[C]], label %[[IF:.*]], label %[[EXIT:.*]]
++; CHECK:       [[IF]]:
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    br label %[[EXIT]]
++; CHECK:       [[EXIT]]:
++; CHECK-NEXT:    ret void
++;
++entry:
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  br i1 %c, label %if, label %exit
++
++if:
++  %ext = zext i32 %x to i64
++  %cmp = icmp ult i64 %ext, 3
++  call void @llvm.assume(i1 %cmp)
++  br label %exit
++
++exit:
++  ret void
++}
++
++; %y is replaced with %x, which %tr already uses.
++define void @operand_replaced_with_existing_value(i32 %x, ptr %p) {
++; CHECK-LABEL: define void @operand_replaced_with_existing_value(
++; CHECK-SAME: i32 [[X:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[TR:%.*]] = trunc nuw nsw i32 [[X]] to i8
++; CHECK-NEXT:    store i8 [[TR]], ptr [[P]], align 1
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i32 [[X]], 3
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  %not = xor i32 %x, -1
++  %y = xor i32 %not, -1
++  %cmp = icmp ult i32 %y, 3
++  call void @llvm.assume(i1 %cmp)
++  ret void
++}
++
++; The urem is replaced with a new mask, which gives the low bits of %x.
++define void @operand_replaced_with_new_instruction(i32 %x, ptr %p) {
++; CHECK-LABEL: define void @operand_replaced_with_new_instruction(
++; CHECK-SAME: i32 [[X:%.*]], ptr [[P:%.*]]) {
++; CHECK-NEXT:    store i8 0, ptr [[P]], align 1
++; CHECK-NEXT:    [[Y:%.*]] = and i32 [[X]], 255
++; CHECK-NEXT:    [[CMP:%.*]] = icmp eq i32 [[Y]], 0
++; CHECK-NEXT:    call void @llvm.assume(i1 [[CMP]])
++; CHECK-NEXT:    ret void
++;
++  %tr = trunc i32 %x to i8
++  store i8 %tr, ptr %p
++  %y = urem i32 %x, 256
++  %cmp = icmp eq i32 %y, 0
++  call void @llvm.assume(i1 %cmp)
++  ret void
++}
+diff --git a/llvm/test/Transforms/InstCombine/zext-or-icmp.ll b/llvm/test/Transforms/InstCombine/zext-or-icmp.ll
+index feb4be9e37050..2f85492ffe585 100644
+--- a/llvm/test/Transforms/InstCombine/zext-or-icmp.ll
++++ b/llvm/test/Transforms/InstCombine/zext-or-icmp.ll
+@@ -166,9 +166,7 @@ define i32 @PR49475(i32 %x, i16 %y) {
+   ret i32 %z
+ }
+ 
+-; This would infinite-loop.
+-
+-define i8 @PR49475_infloop(i32 %t0, i16 %insert, i64 %e, i8 %i162) "instcombine-no-verify-fixpoint" {
++define i8 @PR49475_infloop(i32 %t0, i16 %insert, i64 %e, i8 %i162) {
+ ; CHECK-LABEL: @PR49475_infloop(
+ ; CHECK-NEXT:    [[B2:%.*]] = icmp eq i16 [[INSERT:%.*]], 0
+ ; CHECK-NEXT:    [[TMP1:%.*]] = and i32 [[T0:%.*]], 1
+@@ -179,12 +177,9 @@ define i8 @PR49475_infloop(i32 %t0, i16 %insert, i64 %e, i8 %i162) "instcombine-
+ ; CHECK-NEXT:    [[SUB17:%.*]] = sub i64 [[CONV16]], [[E:%.*]]
+ ; CHECK-NEXT:    [[SEXT:%.*]] = shl i64 [[SUB17]], 32
+ ; CHECK-NEXT:    [[CONV18:%.*]] = ashr exact i64 [[SEXT]], 32
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp sge i64 [[XOR]], [[CONV18]]
+-; CHECK-NEXT:    [[TRUNC44:%.*]] = zext i1 [[CMP]] to i8
+-; CHECK-NEXT:    [[INC:%.*]] = add i8 [[I162]], [[TRUNC44]]
+-; CHECK-NEXT:    [[TOBOOL23_NOT:%.*]] = xor i1 [[CMP]], true
++; CHECK-NEXT:    [[TOBOOL23_NOT:%.*]] = icmp slt i64 [[XOR]], [[CONV18]]
+ ; CHECK-NEXT:    call void @llvm.assume(i1 [[TOBOOL23_NOT]])
+-; CHECK-NEXT:    ret i8 [[INC]]
++; CHECK-NEXT:    ret i8 [[I162]]
+ ;
+   %b = icmp eq i32 %t0, 0
+   %b2 = icmp eq i16 %insert, 0

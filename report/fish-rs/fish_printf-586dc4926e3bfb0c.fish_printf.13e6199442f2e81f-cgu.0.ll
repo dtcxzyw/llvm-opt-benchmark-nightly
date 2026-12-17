@@ -205,8 +205,8 @@ _RNvMNtCs1HV6ixfL8cZ_11fish_printf6localeNtB2_6Locale15next_group_size.exit.thre
   invoke void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs1xwejQucwHj_5alloc6string6StringECs1HV6ixfL8cZ_11fish_printf(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a) #20
           to label %bb.af unwind label %bb.ae
 
-_RNvMNtCs1HV6ixfL8cZ_11fish_printf6localeNtB2_6Locale15next_group_size.exit: ; preds = %bb.r, %bb.o, %bb.q, %bb.p
-  %.sroa.02.042.lcssa4856.i.pn = phi i64 [ %i.ag, %bb.q ], [ 0, %bb.o ], [ %.mux, %bb.r ], [ %i.k, %bb.p ]
+_RNvMNtCs1HV6ixfL8cZ_11fish_printf6localeNtB2_6Locale15next_group_size.exit: ; preds = %bb.r, %bb.o, %bb.p, %bb.q
+  %.sroa.02.042.lcssa4856.i.pn = phi i64 [ %.mux, %bb.r ], [ 0, %bb.o ], [ %i.k, %bb.p ], [ %i.ag, %bb.q ]
   %.sroa.0.0.i = sub nuw i64 %.sroa.9.054, %.sroa.02.042.lcssa4856.i.pn ; 2 uses
   %i.bj = icmp eq i64 %.sroa.0.0.i, 0
   br i1 %i.bj, label %_RNvMNtCs3oUPovFnLWP_4core3stre16split_at_checked.exit, label %bb.s

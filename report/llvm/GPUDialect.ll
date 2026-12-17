@@ -205,7 +205,15 @@ bb.aq:                                            ; preds = %bb.ap
 
 ._crit_edge723:                                   ; preds = %._crit_edge723.loopexit, %.preheader
   %i.lg = phi ptr [ %.pre741, %._crit_edge723.loopexit ], [ %i.jj, %.preheader ] ; 3 uses
-  %i.lh = getelementptr inbounds nuw i8, ptr %i.lg, i64 96
+  %22 = getelementptr inbounds nuw i8, ptr %i.lg, i64 44
+  %23 = load i32, ptr %22, align 4                ; 2 uses
+  %.not.i.i.i.i241 = icmp ugt i32 %23, 16777215
+  call void @llvm.assume(i1 %.not.i.i.i.i241)
+  %24 = lshr i32 %23, 23
+  %.lobit.i.i.i.i.i.i.i.i.i.i242 = and i32 %24, 1
+  %25 = zext nneg i32 %.lobit.i.i.i.i.i.i.i.i.i.i242 to i64
+  %26 = getelementptr inbounds nuw [16 x i8], ptr %i.lg, i64 %25 ; 2 uses
+  %i.lh = getelementptr inbounds nuw i8, ptr %26, i64 80
   %i.li = load i32, ptr %i.lh, align 4, !tbaa !221 ; 2 uses
   %i.lj = zext i32 %i.li to i64
   %i.lk = getelementptr inbounds nuw i8, ptr %i.lg, i64 72
@@ -215,7 +223,7 @@ bb.aq:                                            ; preds = %bb.ap
   %.sroa.0.0.copyload.i.i.i257 = load ptr, ptr %i.ln, align 8, !tbaa !130
   %i.lo = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i.i257, i64 8
   %.0.copyload.i.i.i.i.i258 = load i64, ptr %i.lo, align 8
-  %i.lp = getelementptr inbounds nuw i8, ptr %i.lg, i64 100
+  %i.lp = getelementptr inbounds nuw i8, ptr %26, i64 84
   %i.lq = load i32, ptr %i.lp, align 4, !tbaa !221
   %i.lr = add i32 %i.lq, %i.li
   %i.ls = zext i32 %i.lr to i64

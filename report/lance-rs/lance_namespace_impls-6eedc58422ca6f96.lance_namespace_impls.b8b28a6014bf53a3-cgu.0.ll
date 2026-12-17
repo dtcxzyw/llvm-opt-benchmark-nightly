@@ -206,13 +206,18 @@ bb.cc:                                            ; preds = %.split.i.i.i.1.i.i.
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit:       ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol ]
   %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i.unr = phi i64 [ %i.mc, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol ]
-  %.unr = phi i64 [ %i.me, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader ], [ %i.mj, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol ]
+  %.unr = phi i64 [ %i.me, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader ], [ %i.mj, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol ] ; 2 uses
   %i.mq = icmp eq i64 %i.mg, %.neg
-  br i1 %i.mq, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %i.mq, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader.new
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i.i:                     ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
-  %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 2 uses
-  %i.mr = phi i64 [ %3, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ], [ %.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 4 uses
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader.new:       ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.prol.loopexit
+  %3 = or i64 %.unr, 2                            ; 2 uses
+  %.not.i.i.i.i.i.i.i.i.i.i.i.1 = icmp eq i64 %3, %i.mg
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i:                     ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader.new
+  %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader.new ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
+  %i.mr = phi i64 [ %.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.preheader.new ], [ %3, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.ms = getelementptr inbounds nuw [16 x i8], ptr %i.md, i64 %i.mr ; 2 uses
   %i.mt = load i64, ptr %i.ms, align 8, !range !545, !alias.scope !133587, !noalias !133583, !noundef !519
   %i.mu = getelementptr inbounds nuw i8, ptr %i.ms, i64 8
@@ -220,7 +225,6 @@ bb.cc:                                            ; preds = %.split.i.i.i.1.i.i.
   %i.mw = trunc nuw i64 %i.mt to i1
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i, i64 %i.mv)
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i = select i1 %i.mw, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 %.sroa.0.09.i.i.i.i.i.i.i.i.i.i.i ; 2 uses
-  %3 = add nuw nsw i64 %i.mr, 2                   ; 2 uses
   %i.mx = icmp ult i64 %i.mr, 2
   call void @llvm.assume(i1 %i.mx)
   %i.my = getelementptr inbounds nuw [16 x i8], ptr %i.md, i64 %i.mr ; 2 uses
@@ -231,7 +235,6 @@ bb.cc:                                            ; preds = %.split.i.i.i.1.i.i.
   %i.nd = trunc nuw i64 %i.na to i1
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1 = call i64 @llvm.umin.i64(i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 %i.nc)
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1 = select i1 %i.nd, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i ; 2 uses
-  %.not.i.i.i.i.i.i.i.i.i.i.i.1 = icmp eq i64 %3, %i.mg
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.1, label %.loopexit.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i
 
 bb.cd:                                            ; preds = %.noexc51.i.i.i.i.i
@@ -634,13 +637,18 @@ bb.ho:                                            ; preds = %.split.i.i.i.1.i.i.
 .lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit:           ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.lcssa.unr = phi i64 [ poison, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.prol ]
   %.sroa.0.09.i.i.i.i.i.i.i.i.i.unr = phi i64 [ %i.xs, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.i.prol ]
-  %.unr = phi i64 [ %i.xu, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader ], [ %i.xz, %.lr.ph.i.i.i.i.i.i.i.i.i.prol ]
+  %.unr = phi i64 [ %i.xu, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader ], [ %i.xz, %.lr.ph.i.i.i.i.i.i.i.i.i.prol ] ; 2 uses
   %i.yg = icmp eq i64 %i.xw, %.neg
-  br i1 %i.yg, label %.loopexit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i
+  br i1 %i.yg, label %.loopexit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.preheader.new
 
-.lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i
-  %.sroa.0.09.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.09.i.i.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 2 uses
-  %i.yh = phi i64 [ %2, %.lr.ph.i.i.i.i.i.i.i.i.i ], [ %.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 4 uses
+.lr.ph.i.i.i.i.i.i.i.i.i.preheader.new:           ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit
+  %2 = or i64 %.unr, 2                            ; 2 uses
+  %.not.i.i.i.i.i.i.i.i.i.1 = icmp eq i64 %2, %i.xw
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i
+
+.lr.ph.i.i.i.i.i.i.i.i.i:                         ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader.new
+  %.sroa.0.09.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.09.i.i.i.i.i.i.i.i.i.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader.new ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.1, %.lr.ph.i.i.i.i.i.i.i.i.i ] ; 2 uses
+  %i.yh = phi i64 [ %.unr, %.lr.ph.i.i.i.i.i.i.i.i.i.preheader.new ], [ %2, %.lr.ph.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.yi = getelementptr inbounds nuw [16 x i8], ptr %i.xt, i64 %i.yh ; 2 uses
   %i.yj = load i64, ptr %i.yi, align 8, !range !545, !alias.scope !154465, !noalias !154461, !noundef !519
   %i.yk = getelementptr inbounds nuw i8, ptr %i.yi, i64 8
@@ -648,7 +656,6 @@ bb.ho:                                            ; preds = %.split.i.i.i.1.i.i.
   %i.ym = trunc nuw i64 %i.yj to i1
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i = call i64 @llvm.umin.i64(i64 %.sroa.0.09.i.i.i.i.i.i.i.i.i, i64 %i.yl)
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i = select i1 %i.ym, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i, i64 %.sroa.0.09.i.i.i.i.i.i.i.i.i ; 2 uses
-  %2 = add nuw nsw i64 %i.yh, 2                   ; 2 uses
   %i.yn = icmp ult i64 %i.yh, 2
   call void @llvm.assume(i1 %i.yn)
   %i.yo = getelementptr inbounds nuw [16 x i8], ptr %i.xt, i64 %i.yh ; 2 uses
@@ -659,7 +666,6 @@ bb.ho:                                            ; preds = %.split.i.i.i.1.i.i.
   %i.yt = trunc nuw i64 %i.yq to i1
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1 = call i64 @llvm.umin.i64(i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i, i64 %i.ys)
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.1 = select i1 %i.yt, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1, i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i ; 2 uses
-  %.not.i.i.i.i.i.i.i.i.i.1 = icmp eq i64 %2, %i.xw
   br i1 %.not.i.i.i.i.i.i.i.i.i.1, label %.loopexit.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i
 
 bb.hp:                                            ; preds = %.noexc60.i.i.i

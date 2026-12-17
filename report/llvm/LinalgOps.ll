@@ -205,10 +205,10 @@ bb.a:
   br i1 %.not23.i, label %_ZN4mlir6linalgL17getMixedTilesImplINS0_6PackOpEEEN4llvm11SmallVectorINS_12OpFoldResultELj6EEET_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 72
-  %i.q = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 104
-  %i.r = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 108
-  %i.s = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 112
+  %i.p = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 104
+  %i.q = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 108
+  %i.r = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 112
+  %i.s = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 72
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm23SmallVectorTemplateBaseIN4mlir12OpFoldResultELb1EE9push_backES2_.exit.i, %.lr.ph.i
@@ -241,10 +241,10 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZN4llvm23SmallVectorTemplateBaseIN4mlir12OpFoldResultELb1EE9push_backES2_.exit.i
 
 _ZN4mlir6linalg6PackOp13getInnerTilesEv.exit.i:   ; preds = %bb.b
-  %i.ad = load i32, ptr %i.q, align 4, !tbaa !194, !noalias !6492
-  %i.ae = load i32, ptr %i.r, align 4, !tbaa !194, !noalias !6492
-  %i.af = load i32, ptr %i.s, align 4, !tbaa !194, !noalias !6492
-  %i.ag = load ptr, ptr %i.p, align 8, !tbaa !227, !noalias !6492
+  %i.ad = load i32, ptr %i.p, align 4, !tbaa !194, !noalias !6492
+  %i.ae = load i32, ptr %i.q, align 4, !tbaa !194, !noalias !6492
+  %i.af = load i32, ptr %i.r, align 4, !tbaa !194, !noalias !6492
+  %i.ag = load ptr, ptr %i.s, align 8, !tbaa !227, !noalias !6492
   %i.ah = add i32 %i.ae, %i.ad
   %i.ai = add i32 %i.ah, %i.af
   %i.aj = zext i32 %i.ai to i64
