@@ -204,7 +204,7 @@ bb.az:                                            ; preds = %bb.a
   %.5279 = phi i8 [ %i.x, %bb.az ], [ %.7281516, %bb.bn ], [ %.7281516, %bb.bo ], [ %.2276, %bb.x ] ; 3 uses
   %.6271 = phi i8 [ %i.t, %bb.az ], [ %.7272, %bb.bn ], [ %.7272, %bb.bo ], [ %.2267, %bb.x ] ; 3 uses
   %.6262 = phi i8 [ %i.v, %bb.az ], [ %.7263, %bb.bn ], [ %.7263, %bb.bo ], [ %.2258, %bb.x ] ; 3 uses
-  %.4253 = phi i32 [ 0, %bb.az ], [ %i.gs, %bb.bn ], [ %i.gs, %bb.bo ], [ %i.bq, %bb.x ] ; 4 uses
+  %.4253 = phi i32 [ 0, %bb.az ], [ %i.gs, %bb.bn ], [ %i.gs, %bb.bo ], [ %i.bq, %bb.x ] ; 7 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %.5330, i64 1 ; 2 uses
   %i.fv = icmp ult ptr %i.fu, %i.h
   %i.fw = icmp ult ptr %.10321, %i.l
@@ -213,8 +213,6 @@ bb.az:                                            ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %.loopexit383, %bb.bc
   %i.fx = phi ptr [ %i.gj, %bb.bc ], [ %i.fu, %.loopexit383 ]
-  %.6503 = phi i32 [ %2, %bb.bc ], [ %.4253, %.loopexit383 ] ; 4 uses
-  %.5254502 = phi i32 [ %.6503, %bb.bc ], [ %.4253, %.loopexit383 ] ; 2 uses
   %.15501 = phi ptr [ %.16, %bb.bc ], [ %.14, %.loopexit383 ] ; 4 uses
   %.11322500 = phi ptr [ %i.gg, %bb.bc ], [ %.10321, %.loopexit383 ] ; 3 uses
   %.6331499 = phi ptr [ %i.gi, %bb.bc ], [ %.5330, %.loopexit383 ] ; 4 uses
@@ -236,29 +234,32 @@ bb.ba:                                            ; preds = %.lr.ph
 
 bb.bb:                                            ; preds = %bb.ba
   %i.gh = getelementptr inbounds nuw i8, ptr %.15501, i64 4
-  store i32 %.5254502, ptr %.15501, align 4, !tbaa !43
+  store i32 %.4253, ptr %.15501, align 4, !tbaa !43
   br label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %.16 = phi ptr [ %i.gh, %bb.bb ], [ null, %bb.ba ] ; 2 uses
-  %2 = add nsw i32 %.6503, 2                      ; 2 uses
   %i.gi = getelementptr inbounds nuw i8, ptr %.6331499, i64 2 ; 2 uses
   %i.gj = getelementptr inbounds nuw i8, ptr %.6331499, i64 3 ; 2 uses
   %i.gk = icmp ult ptr %i.gj, %i.h
   %i.gl = icmp ult ptr %i.gg, %i.l
   %or.cond372 = select i1 %i.gk, i1 %i.gl, i1 false
-  br i1 %or.cond372, label %.lr.ph, label %.critedge2, !llvm.loop !65
+  br i1 %or.cond372, label %.lr.ph, label %..critedge2.loopexit_crit_edge, !llvm.loop !65
 
-.critedge2:                                       ; preds = %bb.bc, %.lr.ph, %.loopexit383, %bb.az
-  %.7332 = phi ptr [ %i.f, %bb.az ], [ %.5330, %.loopexit383 ], [ %i.gi, %bb.bc ], [ %.6331499, %.lr.ph ] ; 4 uses
-  %.12323 = phi ptr [ %i.j, %bb.az ], [ %.10321, %.loopexit383 ], [ %i.gg, %bb.bc ], [ %.11322500, %.lr.ph ] ; 9 uses
-  %.17 = phi ptr [ %i.n, %bb.az ], [ %.14, %.loopexit383 ], [ %.16, %bb.bc ], [ %.15501, %.lr.ph ] ; 9 uses
-  %.7290 = phi i8 [ %i.r, %bb.az ], [ 0, %.loopexit383 ], [ 0, %.lr.ph ], [ 0, %bb.bc ] ; 3 uses
-  %.6280 = phi i8 [ %i.x, %bb.az ], [ %.5279, %.loopexit383 ], [ %.5279, %.lr.ph ], [ %.5279, %bb.bc ] ; 3 uses
-  %.7272 = phi i8 [ %i.t, %bb.az ], [ %.6271, %.loopexit383 ], [ %.6271, %.lr.ph ], [ %.6271, %bb.bc ] ; 8 uses
-  %.7263 = phi i8 [ %i.v, %bb.az ], [ %.6262, %.loopexit383 ], [ %.6262, %.lr.ph ], [ %.6262, %bb.bc ] ; 7 uses
-  %.6255 = phi i32 [ -1, %bb.az ], [ %.4253, %.loopexit383 ], [ %.6503, %bb.bc ], [ %.5254502, %.lr.ph ] ; 2 uses
-  %.7 = phi i32 [ 0, %bb.az ], [ %.4253, %.loopexit383 ], [ %2, %bb.bc ], [ %.6503, %.lr.ph ]
+..critedge2.loopexit_crit_edge:                   ; preds = %bb.bc
+  %2 = add nsw i32 %.4253, 2
+  br label %.critedge2
+
+.critedge2:                                       ; preds = %.lr.ph, %.loopexit383, %..critedge2.loopexit_crit_edge, %bb.az
+  %.7332 = phi ptr [ %i.f, %bb.az ], [ %i.gi, %..critedge2.loopexit_crit_edge ], [ %.5330, %.loopexit383 ], [ %.6331499, %.lr.ph ] ; 4 uses
+  %.12323 = phi ptr [ %i.j, %bb.az ], [ %i.gg, %..critedge2.loopexit_crit_edge ], [ %.10321, %.loopexit383 ], [ %.11322500, %.lr.ph ] ; 9 uses
+  %.17 = phi ptr [ %i.n, %bb.az ], [ %.16, %..critedge2.loopexit_crit_edge ], [ %.14, %.loopexit383 ], [ %.15501, %.lr.ph ] ; 9 uses
+  %.7290 = phi i8 [ %i.r, %bb.az ], [ 0, %..critedge2.loopexit_crit_edge ], [ 0, %.loopexit383 ], [ 0, %.lr.ph ] ; 3 uses
+  %.6280 = phi i8 [ %i.x, %bb.az ], [ %.5279, %..critedge2.loopexit_crit_edge ], [ %.5279, %.loopexit383 ], [ %.5279, %.lr.ph ] ; 3 uses
+  %.7272 = phi i8 [ %i.t, %bb.az ], [ %.6271, %..critedge2.loopexit_crit_edge ], [ %.6271, %.loopexit383 ], [ %.6271, %.lr.ph ] ; 8 uses
+  %.7263 = phi i8 [ %i.v, %bb.az ], [ %.6262, %..critedge2.loopexit_crit_edge ], [ %.6262, %.loopexit383 ], [ %.6262, %.lr.ph ] ; 7 uses
+  %.6255 = phi i32 [ -1, %bb.az ], [ %.4253, %..critedge2.loopexit_crit_edge ], [ %.4253, %.loopexit383 ], [ %.4253, %.lr.ph ] ; 2 uses
+  %.7 = phi i32 [ 0, %bb.az ], [ %2, %..critedge2.loopexit_crit_edge ], [ %.4253, %.loopexit383 ], [ %.4253, %.lr.ph ]
   %i.gm = icmp ult ptr %.7332, %i.h
   br i1 %i.gm, label %.lr.ph518, label %.loopexit
 
