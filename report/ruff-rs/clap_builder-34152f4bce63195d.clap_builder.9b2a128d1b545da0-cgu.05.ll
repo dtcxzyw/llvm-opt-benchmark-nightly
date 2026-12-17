@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %._crit_edge.i
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17
-  %.sroa.0.03173 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.13240, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 7 uses
+  %.sroa.0.03173 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.13240, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 8 uses
   %.sroa.8.072 = phi i64 [ %i.o, %.lr.ph ], [ %.sroa.8.138, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !490)
   call void @llvm.experimental.noalias.scope.decl(metadata !491)
@@ -277,6 +277,7 @@ bb.j:                                             ; preds = %_RNvXs1_NtCsisHG5ZU
   br i1 %i.ah, label %._crit_edge, label %.lr.ph.preheader.i5
 
 .lr.ph.preheader.i5:                              ; preds = %bb.j
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.03173) ]
   %.idx.i4 = shl nuw nsw i64 %.sroa.8.072, 4      ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.0.03173, i64 %.idx.i4
   %i.aj = add nsw i64 %.idx.i4, -16
@@ -437,7 +438,7 @@ bb.d:                                             ; preds = %._crit_edge.i
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17
-  %.sroa.0.03173 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.13240, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 7 uses
+  %.sroa.0.03173 = phi ptr [ %i.n, %.lr.ph ], [ %.sroa.0.13240, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 8 uses
   %.sroa.8.072 = phi i64 [ %i.o, %.lr.ph ], [ %.sroa.8.138, %_RNvMs8_NtCs2AWtUsOyxgP_3std2ioNtB5_7IoSlice14advance_slices.exit17 ] ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !518)
   call void @llvm.experimental.noalias.scope.decl(metadata !519)
@@ -510,6 +511,7 @@ bb.j:                                             ; preds = %_RNvXs1_NtCsisHG5ZU
   br i1 %i.ah, label %._crit_edge, label %.lr.ph.preheader.i5
 
 .lr.ph.preheader.i5:                              ; preds = %bb.j
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.03173) ]
   %.idx.i4 = shl nuw nsw i64 %.sroa.8.072, 4      ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.0.03173, i64 %.idx.i4
   %i.aj = add nsw i64 %.idx.i4, -16

@@ -204,7 +204,7 @@ _RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit97.thread: ; preds = %bb
   %i.cx = phi i64 [ %i.cb, %bb.q ], [ %storemerge, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %i.cb, %bb.p ] ; 9 uses
   %.sroa.0.0191 = phi i64 [ %.sroa.0.0190, %bb.q ], [ %.sroa.0.0253, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %.sroa.0.0190, %bb.p ] ; 11 uses
   %.sroa.08.0166 = phi i1 [ false, %bb.q ], [ true, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ false, %bb.p ] ; 3 uses
-  %.sroa.0.2164 = phi ptr [ %.sroa.0.1156205, %bb.q ], [ %.sroa.0.3.ph, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %.sroa.0.1156205, %bb.p ] ; 2 uses
+  %.sroa.0.2164 = phi ptr [ %.sroa.0.1156205, %bb.q ], [ %.sroa.0.3.ph, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %.sroa.0.1156205, %bb.p ] ; 3 uses
   %.pn = phi i64 [ %i.cb, %bb.q ], [ %i.ck, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %i.cb, %bb.p ]
   %i.cy = phi ptr [ %i.cd, %bb.q ], [ %i.co, %_RNvNtNtCshzWfHUSfYae_4core3str6traits11check_range.exit ], [ %i.cd, %bb.p ] ; 4 uses
   %.sroa.024.0 = getelementptr inbounds nuw i8, ptr %i.cy, i64 %.sroa.0.0191 ; 22 uses
@@ -607,6 +607,7 @@ bb.cf:                                            ; preds = %bb.ce
   br i1 %i.l, label %bb.cg, label %bb.ch
 
 bb.cg:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringECs2vT3jxLudSK_3url.exit, %.critedge94
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.2164) ]
   %i.ly = insertvalue { ptr, ptr } poison, ptr %.sroa.0.2164, 0
   %i.lz = insertvalue { ptr, ptr } %i.ly, ptr %5, 1
   ret { ptr, ptr } %i.lz
@@ -1009,8 +1010,8 @@ _RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefix
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br label %.lr.ph.i.i
 
-_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit.thread: ; preds = %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkcNCNvXs7_NtCs2vT3jxLudSK_3url6parserNtB1l_5InputB6_4next0E0B1n_.exit.i.i.i, %bb.f, %.loopexit, %bb.a, %bb.h, %_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit, %bb.j
-  %.sroa.0.0 = phi ptr [ null, %_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit ], [ %.sroa.0.1, %.loopexit ], [ null, %bb.j ], [ null, %bb.h ], [ %.sroa.0.1, %bb.f ], [ null, %bb.a ], [ null, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkcNCNvXs7_NtCs2vT3jxLudSK_3url6parserNtB1l_5InputB6_4next0E0B1n_.exit.i.i.i ]
+_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit.thread: ; preds = %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkcNCNvXs7_NtCs2vT3jxLudSK_3url6parserNtB1l_5InputB6_4next0E0B1n_.exit.i.i.i, %bb.f, %bb.a, %.loopexit, %bb.h, %_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit, %bb.j
+  %.sroa.0.0 = phi ptr [ null, %_RNvXs6_NtCs2vT3jxLudSK_3url6parserNvB5_11ascii_alphaNtB5_7Pattern12split_prefixB7_.exit ], [ null, %bb.a ], [ null, %bb.j ], [ null, %bb.h ], [ %.sroa.0.1, %bb.f ], [ %.sroa.0.1, %.loopexit ], [ null, %_RNCINvNvNtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4find5checkcNCNvXs7_NtCs2vT3jxLudSK_3url6parserNtB1l_5InputB6_4next0E0B1n_.exit.i.i.i ]
   %i.ap = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0
   %i.aq = insertvalue { ptr, ptr } %i.ap, ptr %2, 1
   ret { ptr, ptr } %i.aq
