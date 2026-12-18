@@ -205,7 +205,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i.i.i: ; preds 
 "_ZN6duckdb19BinaryLambdaWrapper9OperationIZNS_L18ListHasAnyFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEE3$_0bNS_12list_entry_tES9_bEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.preheader.i.i.i.i": ; preds = %.lr.ph.i.i.i.i
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.bi, i64 %.0208.i.i.i.i
   %i.df = sub nuw i64 %i.dc, %.0208.i.i.i.i
-  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 %i.df, i1 false), !tbaa !345, !alias.scope !772
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.df, i1 false), !tbaa !345, !alias.scope !772
   br label %.loopexit199.i.i.i.i
 
 .preheader198.i.i.i.i:                            ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i.i.i
@@ -608,7 +608,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i64.i.i: ; pred
 "_ZN6duckdb19BinaryLambdaWrapper9OperationIZNS_L18ListHasAnyFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEE3$_0bNS_12list_entry_tES9_bEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.preheader.i.i162.i.i": ; preds = %.lr.ph.i.i69.i.i
   %scevgep.i.i163.i.i = getelementptr i8, ptr %i.lb, i64 %.0208.i.i61.i.i
   %i.my = sub nuw i64 %i.mv, %.0208.i.i61.i.i
-  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i163.i.i, i8 0, i64 %i.my, i1 false), !tbaa !345, !alias.scope !776
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i163.i.i, i8 0, i64 range(i64 0, 65) %i.my, i1 false), !tbaa !345, !alias.scope !776
   br label %.loopexit199.i.i65.i.i
 
 .preheader198.i.i164.i.i:                         ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i64.i.i
@@ -1011,7 +1011,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i.i.i: ; preds 
 "_ZN6duckdb19BinaryLambdaWrapper9OperationIZNS_L18ListHasAllFunctionERNS_9DataChunkERNS_15ExpressionStateERNS_6VectorEE3$_0bNS_12list_entry_tES9_bEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.preheader.i.i.i.i": ; preds = %.lr.ph.i.i.i.i
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.bx, i64 %.0196.i.i.i.i
   %i.dx = sub nuw i64 %i.dt, %.0196.i.i.i.i
-  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 1, i64 %i.dx, i1 false), !tbaa !345, !alias.scope !829
+  call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 1, i64 range(i64 0, 65) %i.dx, i1 false), !tbaa !345, !alias.scope !829
   br label %.loopexit187.i.i.i.i
 
 .preheader186.i.i.i.i:                            ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i.i.i

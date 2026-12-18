@@ -205,7 +205,7 @@ vec.epilog.middle.block241:                       ; preds = %vec.epilog.vector.b
 .lr.ph.split.preheader.i.i.i.i:                   ; preds = %.lr.ph.i.i.i.i
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %.014.i.i.i.i
   %i.dw = sub nuw i64 %i.cz, %.014.i.i.i.i
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 %i.dw, i1 false), !tbaa !92, !alias.scope !3557
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.dw, i1 false), !tbaa !92, !alias.scope !3557
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader, %.lr.ph.split.us.i.i.i.i
@@ -608,7 +608,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %i.eh
   %i.ei = sub nuw i64 %i.df, %.014.i.i.i.i
   %i.ej = shl i64 %i.ei, 1
-  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep.i.i.i.i, i8 0, i64 %i.ej, i1 false), !tbaa !178, !alias.scope !3623
+  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 129) %i.ej, i1 false), !tbaa !178, !alias.scope !3623
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader, %.lr.ph.split.us.i.i.i.i
@@ -1011,7 +1011,7 @@ middle.block157:                                  ; preds = %vector.body152
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dc
   %i.dd = sub nuw i64 %i.co, %.014.i.i.i.i
   %i.de = shl i64 %i.dd, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep.i.i.i.i, i8 0, i64 %i.de, i1 false), !tbaa !17, !alias.scope !3687
+  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 257) %i.de, i1 false), !tbaa !17, !alias.scope !3687
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader175, %.lr.ph.split.us.i.i.i.i
@@ -1414,7 +1414,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.i.i.i.i: ; preds 
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.da
   %i.db = sub nuw i64 %i.co, %.014.i.i.i.i
   %i.dc = shl i64 %i.db, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep.i.i.i.i, i8 0, i64 %i.dc, i1 false), !tbaa !146, !alias.scope !3745
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 513) %i.dc, i1 false), !tbaa !146, !alias.scope !3745
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.prol.loopexit, %.lr.ph.split.us.i.i.i.i
@@ -1817,7 +1817,7 @@ vec.epilog.middle.block242:                       ; preds = %vec.epilog.vector.b
 .lr.ph.split.preheader.i.i.i.i:                   ; preds = %.lr.ph.i.i.i.i
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %.014.i.i.i.i
   %i.dq = sub nuw i64 %i.cv, %.014.i.i.i.i
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 %i.dq, i1 false), !tbaa !92, !alias.scope !3816
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.dq, i1 false), !tbaa !92, !alias.scope !3816
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader, %.lr.ph.split.us.i.i.i.i
@@ -2220,7 +2220,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %i.dr
   %i.ds = sub nuw i64 %i.cw, %.014.i.i.i.i
   %i.dt = shl i64 %i.ds, 1
-  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep.i.i.i.i, i8 0, i64 %i.dt, i1 false), !tbaa !178, !alias.scope !3882
+  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 129) %i.dt, i1 false), !tbaa !178, !alias.scope !3882
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader, %.lr.ph.split.us.i.i.i.i
@@ -2623,7 +2623,7 @@ middle.block157:                                  ; preds = %vector.body152
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dc
   %i.dd = sub nuw i64 %i.co, %.014.i.i.i.i
   %i.de = shl i64 %i.dd, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep.i.i.i.i, i8 0, i64 %i.de, i1 false), !tbaa !17, !alias.scope !3946
+  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 257) %i.de, i1 false), !tbaa !17, !alias.scope !3946
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader175, %.lr.ph.split.us.i.i.i.i
@@ -3026,7 +3026,7 @@ middle.block:                                     ; preds = %vector.body
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dc
   %i.dd = sub nuw i64 %i.co, %.014.i.i.i.i
   %i.de = shl i64 %i.dd, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep.i.i.i.i, i8 0, i64 %i.de, i1 false), !tbaa !146, !alias.scope !4004
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep.i.i.i.i, i8 0, i64 range(i64 0, 513) %i.de, i1 false), !tbaa !146, !alias.scope !4004
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.split.us.i.i.i.i.preheader113, %.lr.ph.split.us.i.i.i.i

@@ -205,8 +205,8 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay
   %i.tn = load i8, ptr %i.tm, align 1, !tbaa !108
   %i.to = zext i8 %i.tn to i32
   %i.tp = tail call zeroext i1 @ff_vvc_run_copy_flag(ptr noundef %0, i32 noundef %i.to, i32 noundef %.2, i32 noundef %i.sv) #13
-  %i.tq = zext i1 %i.tp to i8                     ; 2 uses
-  %i.tr = sub nuw nsw i64 %indvars.iv.i92, %i.ro
+  %i.tq = zext i1 %i.tp to i8
+  %i.tr = sub nuw nsw i64 %indvars.iv.i92, %i.ro  ; 2 uses
   %i.ts = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.tr
   store i8 %i.tq, ptr %i.ts, align 1, !tbaa !108
   store i8 0, ptr %i.tl, align 1, !tbaa !108
@@ -218,13 +218,13 @@ bb.bb:                                            ; preds = %bb.ba
 
 ._crit_edge.i94:                                  ; preds = %bb.bb
   %.pre.i95 = sub nuw nsw i64 %indvars.iv.i92, %i.ro
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 %.pre.i95
-  %.pre154 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !108
   br label %bb.bc
 
 bb.bc:                                            ; preds = %._crit_edge.i94, %.thread306.i
-  %2 = phi i8 [ %.pre154, %._crit_edge.i94 ], [ %i.tq, %.thread306.i ]
-  %.not293.i = icmp eq i8 %2, 0
+  %.pre-phi.i = phi i64 [ %.pre.i95, %._crit_edge.i94 ], [ %i.tr, %.thread306.i ]
+  %2 = getelementptr inbounds i8, ptr %i.a, i64 %.pre-phi.i
+  %3 = load i8, ptr %2, align 1, !tbaa !108
+  %.not293.i = icmp eq i8 %3, 0
   br i1 %.not293.i, label %bb.bd, label %bb.bi
 
 bb.bd:                                            ; preds = %bb.bc

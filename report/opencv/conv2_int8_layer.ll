@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f,
 
 .lr.ph225.i.i.i:                                  ; preds = %bb.i, %bb.u
   %indvars.iv249.i.i.i = phi i64 [ %indvars.iv.next250.i.i.i, %bb.u ], [ %i.cx, %bb.i ] ; 6 uses
-  %i.ev = sub nsw i64 %indvars.iv249.i.i.i, %i.cx ; 2 uses
+  %i.ev = sub nuw nsw i64 %indvars.iv249.i.i.i, %i.cx ; 2 uses
   %i.ew = trunc nsw i64 %indvars.iv249.i.i.i to i32
   %i.ex = srem i32 %i.ew, 8                       ; 4 uses
   %i.ey = load ptr, ptr %i.bb, align 8, !tbaa !330, !nonnull !39, !align !123
