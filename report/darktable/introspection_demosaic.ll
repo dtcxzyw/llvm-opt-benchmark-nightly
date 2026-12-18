@@ -205,7 +205,7 @@ _demosaic_full.exit:                              ; preds = %bb.a, %bb.b, %bb.c,
   %i.bl = load i32, ptr %i.bk, align 8, !tbaa !60 ; 2 uses
   %i.bm = and i32 %i.bl, -2049                    ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
-  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !437 ; 105 uses
+  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !437 ; 102 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
   %i.bq = load i32, ptr %i.bp, align 4, !tbaa !438 ; 16 uses
   %i.br = icmp slt i32 %i.bo, 16                  ; 2 uses
@@ -608,7 +608,7 @@ bb.hb:                                            ; preds = %bb.ha, %bb.gz
   %i.aoa = add i32 %.0687707713, %.0683719
   %i.aob = select i1 %.not424, i32 0, i32 2
   %i.aoc = icmp slt i32 %i.bo, 1                  ; 3 uses
-  %i.aod = sext i32 %i.bo to i64                  ; 45 uses
+  %i.aod = sext i32 %i.bo to i64                  ; 48 uses
   %i.aoe = zext i32 %i.bo to i64                  ; 33 uses
   %i.aof = shl nsw i64 %i.aod, 2                  ; 2 uses
   %i.aog = icmp eq i32 %.0394, 2
@@ -897,7 +897,7 @@ bb.hc:                                            ; preds = %.lr.ph, %bb.rq
   %i.avu = sub i32 %i.avt, %.0687707713           ; 2 uses
   %i.avv = tail call i32 @llvm.smax.i32(i32 %i.avu, i32 0) ; 4 uses
   %i.avw = sub nsw i32 %., %i.avv                 ; 2 uses
-  %i.avx = select i1 %.not75.i, i32 %i.avw, i32 %i.bq ; 64 uses
+  %i.avx = select i1 %.not75.i, i32 %i.avw, i32 %i.bq ; 63 uses
   %i.avy = tail call i32 @llvm.smin.i32(i32 %i.avu, i32 0)
   %i.avz = add nsw i32 %i.avy, %.0687707713       ; 2 uses
   %i.awa = sub nsw i32 %i.avx, %i.avz             ; 2 uses
@@ -1300,7 +1300,7 @@ bb.it:                                            ; preds = %bb.is
   %i.bvj = getelementptr inbounds nuw i8, ptr %i.blf, i64 1250256 ; 4 uses
   %i.bvk = add nuw i32 %i.avx, 13                 ; 4 uses
   %i.bvl = shl nuw nsw i32 %i.avx, 1
-  %i.bvm = add nsw i32 %i.bvl, -2                 ; 3 uses
+  %i.bvm = add nsw i32 %i.bvl, -2                 ; 2 uses
   %i.bvn = zext nneg i16 %.31019.4.fr.i to i32
   %i.bvo = getelementptr inbounds nuw i8, ptr %i.blf, i64 833504
   br i1 %i.aqi, label %.lr.ph1508.preheader.i, label %._crit_edge1513.split.i
@@ -1324,6 +1324,8 @@ bb.it:                                            ; preds = %bb.is
   %i.bwe = getelementptr inbounds nuw i8, ptr %i.blf, i64 818620
   %i.bwf = getelementptr inbounds nuw i8, ptr %i.blf, i64 759084
   %i.bwg = getelementptr inbounds nuw i8, ptr %i.blf, i64 1309792 ; 3 uses
+  %6 = zext nneg i32 %i.avx to i64                ; 2 uses
+  %7 = zext nneg i32 %i.bvm to i64                ; 3 uses
   %scevgep2239 = getelementptr i8, ptr %i.blf, i64 818498
   %scevgep2246 = getelementptr i8, ptr %i.blf, i64 775567
   %scevgep2247 = getelementptr i8, ptr %i.blf, i64 534360
@@ -1343,8 +1345,9 @@ bb.it:                                            ; preds = %bb.is
   br label %xtrans_fdc_interpolate.exit
 
 .lr.ph1508.i:                                     ; preds = %._crit_edge1509.i, %.lr.ph1508.preheader.i
-  %indvar.a = phi i32 [ %indvar.next, %._crit_edge1509.i ], [ 0, %.lr.ph1508.preheader.i ] ; 3 uses
-  %indvars.iv1231 = phi i32 [ %indvars.iv.next1232, %._crit_edge1509.i ], [ 5, %.lr.ph1508.preheader.i ] ; 2 uses
+  %indvar = phi i32 [ %indvar.next, %._crit_edge1509.i ], [ 0, %.lr.ph1508.preheader.i ] ; 3 uses
+  %indvar.a = phi i32 [ %indvars.iv.next1232, %._crit_edge1509.i ], [ 5, %.lr.ph1508.preheader.i ] ; 2 uses
+  %indvars.iv1231 = phi i32 [ %indvars.iv.next1214, %._crit_edge1509.i ], [ -14, %.lr.ph1508.preheader.i ] ; 2 uses
   %indvars.iv1727.i = phi i32 [ %indvars.iv.next1728.i, %._crit_edge1509.i ], [ 109, %.lr.ph1508.preheader.i ] ; 3 uses
   %indvars.iv1660.i = phi i64 [ %indvars.iv.next1661.i, %._crit_edge1509.i ], [ -5, %.lr.ph1508.preheader.i ] ; 2 uses
   %indvars.iv1636.i = phi i64 [ %indvars.iv.next1637.i, %._crit_edge1509.i ], [ -7, %.lr.ph1508.preheader.i ] ; 2 uses
@@ -1358,15 +1361,15 @@ bb.it:                                            ; preds = %bb.is
   %i.bwk = zext nneg i32 %smax2241 to i64         ; 2 uses
   %i.bwl = mul nuw nsw i64 %i.bwk, 122
   %i.bwm = mul nuw nsw i64 %i.bwk, 1464
-  %i.bwn = mul i32 %i.atx, %indvar.a
-  %i.bwo = mul i32 %i.atv, %indvar.a
+  %i.bwn = mul i32 %i.atx, %indvar
+  %i.bwo = mul i32 %i.atv, %indvar
   %smin1268 = call i32 @llvm.smin.i32(i32 %indvars.iv1727.i, i32 %i.bvk) ; 6 uses
   %i.bwp = insertelement <4 x i32> poison, i32 %smin1268, i64 0
   %i.bwq = shufflevector <4 x i32> %i.bwp, <4 x i32> poison, <4 x i32> zeroinitializer
   %i.bwr = add <4 x i32> %i.bwq, %i.bwh
   %i.bws = add i32 %smin1268, %i.bwi
   %i.bwt = call <4 x i32> @llvm.smax.v4i32(<4 x i32> %i.bwr, <4 x i32> <i32 7, i32 11, i32 10, i32 14>) ; 4 uses
-  %i.bwu = add i32 %smin1268, %indvars.iv1231
+  %i.bwu = add i32 %smin1268, %indvar.a
   %i.bwv = call i32 @llvm.smax.i32(i32 %i.bwu, i32 9)
   %smax1233 = zext nneg i32 %i.bwv to i64
   %i.bww = add i32 %smin1268, -8
@@ -1430,9 +1433,10 @@ bb.it:                                            ; preds = %bb.is
   %indvars.iv.next1637.i = add nsw i64 %indvars.iv1636.i, 96
   %indvars.iv.next1661.i = add nsw i64 %indvars.iv1660.i, 96
   %indvars.iv.next1728.i = add nuw i32 %indvars.iv1727.i, 96
-  %indvars.iv.next1232 = add i32 %indvars.iv1231, -96
+  %indvars.iv.next1214 = add i32 %indvars.iv1231, 96
+  %indvars.iv.next1232 = add i32 %indvar.a, -96
   %i.byu = add <4 x i32> %i.bwh, splat (i32 -96)
-  %indvar.next = add i32 %indvar.a, 1
+  %indvar.next = add i32 %indvar, 1
   br i1 %i.byt, label %.lr.ph1508.i, label %._crit_edge1513.split.i
 
 bb.iu:                                            ; preds = %._crit_edge1503.split.i, %.lr.ph1508.i
@@ -1509,44 +1513,63 @@ bb.iu:                                            ; preds = %._crit_edge1503.spl
   br i1 %i.bxk, label %.lr.ph1325.i, label %._crit_edge1343.split.i
 
 .preheader1263.i:                                 ; preds = %._crit_edge.i495, %.preheader1263.preheader.i
-  %indvars.iv1585.i = phi i64 [ %indvars.iv1583.i, %.preheader1263.preheader.i ], [ %indvars.iv.next1586.i, %._crit_edge.i495 ] ; 5 uses
+  %indvars.iv1215 = phi i32 [ %indvars.iv.next1216, %._crit_edge.i495 ], [ %indvars.iv1231, %.preheader1263.preheader.i ] ; 4 uses
+  %indvars.iv1585.i = phi i64 [ %indvars.iv.next1586.i, %._crit_edge.i495 ], [ %indvars.iv1583.i, %.preheader1263.preheader.i ] ; 5 uses
+  %8 = sext i32 %indvars.iv1215 to i64            ; 3 uses
   %i.cad = sub nsw i64 %indvars.iv1585.i, %indvars.iv1583.i ; 2 uses
   %i.cae = getelementptr inbounds [1464 x i8], ptr %i.blf, i64 %i.cad
   %i.caf = icmp slt i64 %indvars.iv1585.i, %i.bvp ; 2 uses
-  %i.cag = trunc i64 %indvars.iv1585.i to i32     ; 7 uses
-  %i.cah = sub i32 %i.bvm, %i.cag                 ; 3 uses
-  %i.cai = tail call i32 @llvm.abs.i32(i32 %i.cag, i1 true) ; 3 uses
+  %i.cag = trunc i64 %indvars.iv1585.i to i32     ; 4 uses
+  %i.cah = sub i32 %i.bvm, %i.cag
+  %i.cai = tail call i32 @llvm.abs.i32(i32 %i.cag, i1 true)
   %invariant.gep1310.idx.i = mul nuw nsw i64 %i.cad, 488
   %invariant.gep1310.i = getelementptr i8, ptr %i.bvi, i64 %invariant.gep1310.idx.i ; 2 uses
   %i.caj = mul nuw nsw i64 %indvars.iv1585.i, %i.aoe
-  %6 = add i32 %i.cag, -1                         ; 3 uses
   %.1514.i = select i1 %i.caf, i32 %i.cai, i32 %i.cah ; 2 uses
   %i.cak = mul nsw i32 %.1514.i, %i.bo
   %invariant.gep.i493 = getelementptr [4 x i8], ptr %i.awh, i64 %i.caj
-  %.not1140.i = icmp slt i32 %6, %i.avx
-  %i.cal = tail call i32 @llvm.abs.i32(i32 %6, i1 true) ; 2 uses
+  %.not1140.i = icmp slt i32 %indvars.iv1215, %i.avx
+  %9 = sub nsw i64 %7, %8                         ; 2 uses
+  %10 = trunc i64 %9 to i32
+  %11 = mul nsw i64 %9, %i.aod                    ; 3 uses
+  %12 = getelementptr [4 x i8], ptr %i.awh, i64 %11
+  %13 = getelementptr [4 x i8], ptr %i.awh, i64 %11
+  %14 = trunc i64 %11 to i32
+  %i.cal = tail call i32 @llvm.abs.i32(i32 %indvars.iv1215, i1 true) ; 2 uses
   %i.cam = mul nuw nsw i32 %i.cal, %i.bo          ; 3 uses
-  %.not1140.i.1 = icmp sgt i32 %i.avx, %i.cag
-  %7 = mul nsw i32 %i.cah, %i.bo                  ; 3 uses
-  %i.can = mul nuw nsw i32 %i.cai, %i.bo          ; 3 uses
-  %8 = add i32 %i.cag, 1                          ; 3 uses
-  %.not1140.i.2 = icmp slt i32 %8, %i.avx
-  %9 = sub nsw i32 %i.bvm, %8                     ; 2 uses
-  %i.cao = add nsw i32 %9, 600
+  %indvars.iv.next1218 = add nsw i64 %8, 1        ; 3 uses
+  %.not1140.i.1 = icmp slt i64 %indvars.iv.next1218, %6
+  %15 = sub nsw i64 %7, %indvars.iv.next1218      ; 2 uses
+  %16 = trunc i64 %15 to i32
+  %17 = mul nsw i64 %15, %i.aod                   ; 3 uses
+  %18 = getelementptr [4 x i8], ptr %i.awh, i64 %17
+  %19 = getelementptr [4 x i8], ptr %i.awh, i64 %17
+  %20 = trunc i64 %17 to i32
+  %21 = trunc nsw i64 %indvars.iv.next1218 to i32
+  %22 = tail call i32 @llvm.abs.i32(i32 %21, i1 true) ; 2 uses
+  %i.can = mul nuw nsw i32 %22, %i.bo             ; 3 uses
+  %indvars.iv.next1218.1 = add nsw i64 %8, 2      ; 3 uses
+  %.not1140.i.2 = icmp slt i64 %indvars.iv.next1218.1, %6
+  %23 = sub nsw i64 %7, %indvars.iv.next1218.1    ; 2 uses
+  %24 = trunc i64 %23 to i32
+  %i.cao = add i32 %24, 600
   %i.cap = srem i32 %i.cao, 6
   %i.caq = sext i32 %i.cap to i64
   %i.car = getelementptr inbounds [6 x i8], ptr %i.x, i64 %i.caq ; 3 uses
-  %10 = mul nsw i32 %9, %i.bo                     ; 3 uses
-  %i.cas = tail call i32 @llvm.abs.i32(i32 %8, i1 true) ; 2 uses
+  %25 = mul nsw i64 %23, %i.aod                   ; 3 uses
+  %26 = getelementptr [4 x i8], ptr %i.awh, i64 %25
+  %27 = getelementptr [4 x i8], ptr %i.awh, i64 %25
+  %28 = trunc i64 %25 to i32
+  %29 = trunc nsw i64 %indvars.iv.next1218.1 to i32
+  %i.cas = tail call i32 @llvm.abs.i32(i32 %29, i1 true) ; 2 uses
   %i.cat = insertelement <4 x i32> poison, i32 %i.cag, i64 0 ; 2 uses
   %i.cau = insertelement <4 x i32> %i.cat, i32 %i.cal, i64 1
-  %i.cav = insertelement <4 x i32> %i.cau, i32 %i.cai, i64 2
+  %i.cav = insertelement <4 x i32> %i.cau, i32 %22, i64 2
   %i.caw = insertelement <4 x i32> %i.cav, i32 %i.cas, i64 3
   %i.cax = add <4 x i32> %i.caw, splat (i32 600)
-  %11 = sub nsw i32 %i.bvm, %6                    ; 2 uses
   %i.cay = insertelement <4 x i32> %i.cat, i32 %.1514.i, i64 1
-  %i.caz = insertelement <4 x i32> %i.cay, i32 %11, i64 2
-  %i.cba = insertelement <4 x i32> %i.caz, i32 %i.cah, i64 3
+  %i.caz = insertelement <4 x i32> %i.cay, i32 %10, i64 2
+  %i.cba = insertelement <4 x i32> %i.caz, i32 %16, i64 3
   %i.cbb = add <4 x i32> %i.cba, splat (i32 600)
   %i.cbc = srem <4 x i32> %i.cbb, splat (i32 6)   ; 4 uses
   %i.cbd = extractelement <4 x i32> %i.cbc, i64 1
@@ -1555,7 +1578,6 @@ bb.iu:                                            ; preds = %._crit_edge1503.spl
   %i.cbg = extractelement <4 x i32> %i.cbc, i64 2
   %i.cbh = sext i32 %i.cbg to i64
   %i.cbi = getelementptr inbounds [6 x i8], ptr %i.x, i64 %i.cbh ; 3 uses
-  %12 = mul nsw i32 %11, %i.bo                    ; 3 uses
   %i.cbj = extractelement <4 x i32> %i.cbc, i64 3
   %i.cbk = sext i32 %i.cbj to i64
   %i.cbl = getelementptr inbounds [6 x i8], ptr %i.x, i64 %i.cbk ; 3 uses
@@ -1581,6 +1603,7 @@ bb.iu:                                            ; preds = %._crit_edge1503.spl
 ._crit_edge.i495:                                 ; preds = %.loopexit1256.i
   %indvars.iv.next1586.i = add nsw i64 %indvars.iv1585.i, 1 ; 2 uses
   %i.ccd = icmp slt i64 %indvars.iv.next1586.i, %i.byh
+  %indvars.iv.next1216 = add i32 %indvars.iv1215, 1
   br i1 %i.ccd, label %.preheader1263.i, label %.preheader1268.i
 
 bb.iv:                                            ; preds = %.loopexit1256.i, %.preheader1263.i
@@ -1658,9 +1681,9 @@ bb.jc:                                            ; preds = %bb.iv
   %i.cdg = trunc nsw i64 %i.cdf to i32            ; 2 uses
   %i.cdh = sub i32 %i.app, %i.cdg
   %i.cdi = tail call i32 @llvm.abs.i32(i32 %i.cdg, i1 true)
-  %i.cdj = select i1 %i.cci, i32 %i.cdb, i32 %i.cda ; 8 uses
-  %.2127.i = select i1 %.not1141.not.i, i32 %i.cde, i32 %i.cdd ; 7 uses
-  %.2131.i = select i1 %.not1141.2.i, i32 %i.cdi, i32 %i.cdh ; 4 uses
+  %i.cdj = select i1 %i.cci, i32 %i.cdb, i32 %i.cda ; 6 uses
+  %.2127.i = select i1 %.not1141.not.i, i32 %i.cde, i32 %i.cdd ; 5 uses
+  %.2131.i = select i1 %.not1141.2.i, i32 %i.cdi, i32 %i.cdh ; 7 uses
   %i.cdk = insertelement <4 x i32> poison, i32 %i.ccj, i64 0
   %i.cdl = insertelement <4 x i32> %i.cdk, i32 %i.cdj, i64 1
   %i.cdm = insertelement <4 x i32> %i.cdl, i32 %.2127.i, i64 2
@@ -1683,15 +1706,14 @@ bb.jc:                                            ; preds = %bb.iv
   %i.ced = sext i32 %i.cec to i64                 ; 6 uses
   %i.cee = extractelement <4 x i32> %i.cdp, i64 3
   %i.cef = sext i32 %i.cee to i64                 ; 6 uses
-  %13 = getelementptr inbounds i8, ptr %i.cbi, i64 %i.ced
-  %14 = add nsw i32 %12, %.2127.i
-  %15 = sext i32 %14 to i64
-  %i.ceg = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %15
+  %30 = sext i32 %i.cdj to i64                    ; 3 uses
+  %31 = sext i32 %.2127.i to i64                  ; 3 uses
+  %32 = getelementptr inbounds i8, ptr %i.cbi, i64 %i.ced
+  %i.ceg = getelementptr [4 x i8], ptr %12, i64 %31
   %i.ceh = getelementptr inbounds i8, ptr %i.cbi, i64 %i.cdx
-  %16 = add nsw i32 %12, %i.cdj
-  %17 = sext i32 %16 to i64
-  %18 = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %17
-  %19 = getelementptr inbounds i8, ptr %i.cbi, i64 %i.cef
+  %33 = getelementptr [4 x i8], ptr %13, i64 %30
+  %34 = getelementptr inbounds i8, ptr %i.cbi, i64 %i.cef
+  %35 = add i32 %.2131.i, %14
   %i.cei = getelementptr inbounds i8, ptr %i.cbv, i64 %i.ced
   %i.cej = add nsw i32 %i.cam, %.2127.i
   %i.cek = sext i32 %i.cej to i64
@@ -1700,16 +1722,14 @@ bb.jc:                                            ; preds = %bb.iv
   %i.cen = add nsw i32 %i.cam, %i.cdj
   %i.ceo = sext i32 %i.cen to i64
   %i.cep = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.ceo
-  %20 = getelementptr inbounds i8, ptr %i.cbv, i64 %i.cef
-  %i.ceq = getelementptr inbounds i8, ptr %i.cbl, i64 %i.ced
-  %i.cer = add nsw i32 %7, %.2127.i
-  %21 = sext i32 %i.cer to i64
-  %i.ces = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %21
+  %i.ceq = getelementptr inbounds i8, ptr %i.cbv, i64 %i.cef
+  %i.cer = add nsw i32 %i.cam, %.2131.i
+  %36 = getelementptr inbounds i8, ptr %i.cbl, i64 %i.ced
+  %i.ces = getelementptr [4 x i8], ptr %18, i64 %31
   %i.cet = getelementptr inbounds i8, ptr %i.cbl, i64 %i.cdx
-  %22 = add nsw i32 %7, %i.cdj
-  %23 = sext i32 %22 to i64
-  %24 = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %23
-  %25 = getelementptr inbounds i8, ptr %i.cbl, i64 %i.cef
+  %37 = getelementptr [4 x i8], ptr %19, i64 %30
+  %38 = getelementptr inbounds i8, ptr %i.cbl, i64 %i.cef
+  %39 = add i32 %.2131.i, %20
   %i.ceu = getelementptr inbounds i8, ptr %i.cby, i64 %i.ced
   %i.cev = add nsw i32 %i.can, %.2127.i
   %i.cew = sext i32 %i.cev to i64
@@ -1718,16 +1738,14 @@ bb.jc:                                            ; preds = %bb.iv
   %i.cez = add nsw i32 %i.can, %i.cdj
   %i.cfa = sext i32 %i.cez to i64
   %i.cfb = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.cfa
-  %26 = getelementptr inbounds i8, ptr %i.cby, i64 %i.cef
-  %i.cfc = getelementptr inbounds i8, ptr %i.car, i64 %i.ced
-  %i.cfd = add nsw i32 %10, %.2127.i
-  %27 = sext i32 %i.cfd to i64
-  %i.cfe = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %27
+  %i.cfc = getelementptr inbounds i8, ptr %i.cby, i64 %i.cef
+  %i.cfd = add nsw i32 %i.can, %.2131.i
+  %40 = getelementptr inbounds i8, ptr %i.car, i64 %i.ced
+  %i.cfe = getelementptr [4 x i8], ptr %26, i64 %31
   %i.cff = getelementptr inbounds i8, ptr %i.car, i64 %i.cdx
-  %28 = add nsw i32 %10, %i.cdj
-  %29 = sext i32 %28 to i64
-  %30 = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %29
-  %31 = getelementptr inbounds i8, ptr %i.car, i64 %i.cef
+  %41 = getelementptr [4 x i8], ptr %27, i64 %30
+  %42 = getelementptr inbounds i8, ptr %i.car, i64 %i.cef
+  %43 = add i32 %.2131.i, %28
   %i.cfg = getelementptr inbounds i8, ptr %i.ccb, i64 %i.ced
   %i.cfh = add nsw i32 %i.ccc, %.2127.i
   %i.cfi = sext i32 %i.cfh to i64
@@ -1737,6 +1755,7 @@ bb.jc:                                            ; preds = %bb.iv
   %i.cfm = sext i32 %i.cfl to i64
   %i.cfn = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.cfm
   %i.cfo = getelementptr inbounds i8, ptr %i.ccb, i64 %i.cef
+  %44 = add nsw i32 %i.ccc, %.2131.i
   br label %bb.jd
 
 bb.jd:                                            ; preds = %bb.kf, %bb.jc
@@ -1788,21 +1807,20 @@ bb.jj:                                            ; preds = %bb.ji
 bb.jk:                                            ; preds = %bb.jj, %bb.ji
   %.21074.us.1.i = phi nsz float [ %i.cfz, %bb.jj ], [ %.21074.us.i, %bb.ji ] ; 2 uses
   %.21071.us.1.i = phi i8 [ %i.cga, %bb.jj ], [ %.21071.us.i, %bb.ji ] ; 2 uses
-  %i.cgb = load i8, ptr %20, align 1, !tbaa !133
+  %i.cgb = load i8, ptr %i.ceq, align 1, !tbaa !133
   %i.cgc = icmp eq i8 %i.cgb, %i.cdt
   br i1 %i.cgc, label %.split1300.us.sink.split.i, label %.split1300.us.i
 
 .split.i496:                                      ; preds = %.preheader1519.i.preheader
-  %i.cgd = load i8, ptr %13, align 1, !tbaa !133
+  %i.cgd = load i8, ptr %32, align 1, !tbaa !133
   %i.cge = icmp eq i8 %i.cgd, %i.cdt
   br i1 %i.cge, label %bb.kb, label %bb.kc
 
 .split1300.us.sink.split.i:                       ; preds = %bb.ke, %bb.jk
-  %.pn = phi i32 [ %i.cam, %bb.jk ], [ %12, %bb.ke ]
+  %.pn = phi i32 [ %i.cer, %bb.jk ], [ %35, %bb.ke ]
   %.21074.1.sink.i = phi float [ %.21074.us.1.i, %bb.jk ], [ %.21074.1.i, %bb.ke ]
   %.21071.1.sink.i = phi i8 [ %.21071.us.1.i, %bb.jk ], [ %.21071.1.i, %bb.ke ]
-  %.sink2129.i = add nsw i32 %.pn, %.2131.i
-  %i.cgf = sext i32 %.sink2129.i to i64
+  %i.cgf = sext i32 %.pn to i64
   %i.cgg = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.cgf
   %i.cgh = load float, ptr %i.cgg, align 4, !tbaa !12
   %i.cgi = fadd reassoc nsz arcp contract afn float %i.cgh, %.21074.1.sink.i
@@ -1815,7 +1833,7 @@ bb.jk:                                            ; preds = %bb.jj, %bb.ji
   br i1 %.not1140.i.1, label %.split.us.i.1, label %.split.i496.1
 
 .split.i496.1:                                    ; preds = %.split1300.us.i
-  %i.cgk = load i8, ptr %i.ceq, align 1, !tbaa !133
+  %i.cgk = load i8, ptr %36, align 1, !tbaa !133
   %i.cgl = icmp eq i8 %i.cgk, %i.cdt
   br i1 %i.cgl, label %bb.jl, label %bb.jm
 
@@ -1833,7 +1851,7 @@ bb.jm:                                            ; preds = %bb.jl, %.split.i496
   br i1 %i.cgq, label %bb.jn, label %bb.jo
 
 bb.jn:                                            ; preds = %bb.jm
-  %i.cgr = load float, ptr %24, align 4, !tbaa !12
+  %i.cgr = load float, ptr %37, align 4, !tbaa !12
   %i.cgs = fadd reassoc nsz arcp contract afn float %i.cgr, %.21074.i.1
   %i.cgt = add nuw nsw i8 %.21071.i.1, 1
   br label %bb.jo
@@ -1841,7 +1859,7 @@ bb.jn:                                            ; preds = %bb.jm
 bb.jo:                                            ; preds = %bb.jn, %bb.jm
   %.21074.1.i.1 = phi nsz float [ %i.cgs, %bb.jn ], [ %.21074.i.1, %bb.jm ] ; 2 uses
   %.21071.1.i.1 = phi i8 [ %i.cgt, %bb.jn ], [ %.21071.i.1, %bb.jm ] ; 2 uses
-  %i.cgu = load i8, ptr %25, align 1, !tbaa !133
+  %i.cgu = load i8, ptr %38, align 1, !tbaa !133
   %i.cgv = icmp eq i8 %i.cgu, %i.cdt
   br i1 %i.cgv, label %.split1300.us.sink.split.i.1, label %.split1300.us.i.1
 
@@ -1872,16 +1890,15 @@ bb.jr:                                            ; preds = %bb.jq
 bb.js:                                            ; preds = %bb.jr, %bb.jq
   %.21074.us.1.i.1 = phi nsz float [ %i.che, %bb.jr ], [ %.21074.us.i.1, %bb.jq ] ; 2 uses
   %.21071.us.1.i.1 = phi i8 [ %i.chf, %bb.jr ], [ %.21071.us.i.1, %bb.jq ] ; 2 uses
-  %i.chg = load i8, ptr %26, align 1, !tbaa !133
+  %i.chg = load i8, ptr %i.cfc, align 1, !tbaa !133
   %i.chh = icmp eq i8 %i.chg, %i.cdt
   br i1 %i.chh, label %.split1300.us.sink.split.i.1, label %.split1300.us.i.1
 
 .split1300.us.sink.split.i.1:                     ; preds = %bb.js, %bb.jo
-  %.pn1577 = phi i32 [ %7, %bb.jo ], [ %i.can, %bb.js ]
+  %.pn1577 = phi i32 [ %39, %bb.jo ], [ %i.cfd, %bb.js ]
   %.21074.1.sink.i.1 = phi float [ %.21074.1.i.1, %bb.jo ], [ %.21074.us.1.i.1, %bb.js ]
   %.21071.1.sink.i.1 = phi i8 [ %.21071.1.i.1, %bb.jo ], [ %.21071.us.1.i.1, %bb.js ]
-  %.sink2129.i.1 = add nsw i32 %.pn1577, %.2131.i
-  %i.chi = sext i32 %.sink2129.i.1 to i64
+  %i.chi = sext i32 %.pn1577 to i64
   %i.chj = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.chi
   %i.chk = load float, ptr %i.chj, align 4, !tbaa !12
   %i.chl = fadd reassoc nsz arcp contract afn float %i.chk, %.21074.1.sink.i.1
@@ -1894,7 +1911,7 @@ bb.js:                                            ; preds = %bb.jr, %bb.jq
   br i1 %.not1140.i.2, label %.split.us.i.2, label %.split.i496.2
 
 .split.i496.2:                                    ; preds = %.split1300.us.i.1
-  %i.chn = load i8, ptr %i.cfc, align 1, !tbaa !133
+  %i.chn = load i8, ptr %40, align 1, !tbaa !133
   %i.cho = icmp eq i8 %i.chn, %i.cdt
   br i1 %i.cho, label %bb.jt, label %bb.ju
 
@@ -1912,7 +1929,7 @@ bb.ju:                                            ; preds = %bb.jt, %.split.i496
   br i1 %i.cht, label %bb.jv, label %bb.jw
 
 bb.jv:                                            ; preds = %bb.ju
-  %i.chu = load float, ptr %30, align 4, !tbaa !12
+  %i.chu = load float, ptr %41, align 4, !tbaa !12
   %i.chv = fadd reassoc nsz arcp contract afn float %i.chu, %.21074.i.2
   %i.chw = add nuw nsw i8 %.21071.i.2, 1
   br label %bb.jw
@@ -1920,7 +1937,7 @@ bb.jv:                                            ; preds = %bb.ju
 bb.jw:                                            ; preds = %bb.jv, %bb.ju
   %.21074.1.i.2 = phi nsz float [ %i.chv, %bb.jv ], [ %.21074.i.2, %bb.ju ] ; 2 uses
   %.21071.1.i.2 = phi i8 [ %i.chw, %bb.jv ], [ %.21071.i.2, %bb.ju ] ; 2 uses
-  %i.chx = load i8, ptr %31, align 1, !tbaa !133
+  %i.chx = load i8, ptr %42, align 1, !tbaa !133
   %i.chy = icmp eq i8 %i.chx, %i.cdt
   br i1 %i.chy, label %.split1300.us.sink.split.i.2, label %.split1300.us.i.2
 
@@ -1956,11 +1973,10 @@ bb.ka:                                            ; preds = %bb.jz, %bb.jy
   br i1 %i.cik, label %.split1300.us.sink.split.i.2, label %.split1300.us.i.2
 
 .split1300.us.sink.split.i.2:                     ; preds = %bb.ka, %bb.jw
-  %.pn1578 = phi i32 [ %10, %bb.jw ], [ %i.ccc, %bb.ka ]
+  %.pn1578 = phi i32 [ %43, %bb.jw ], [ %44, %bb.ka ]
   %.21074.1.sink.i.2 = phi float [ %.21074.1.i.2, %bb.jw ], [ %.21074.us.1.i.2, %bb.ka ]
   %.21071.1.sink.i.2 = phi i8 [ %.21071.1.i.2, %bb.jw ], [ %.21071.us.1.i.2, %bb.ka ]
-  %.sink2129.i.2 = add nsw i32 %.pn1578, %.2131.i
-  %i.cil = sext i32 %.sink2129.i.2 to i64
+  %i.cil = sext i32 %.pn1578 to i64
   %i.cim = getelementptr inbounds [4 x i8], ptr %i.awh, i64 %i.cil
   %i.cin = load float, ptr %i.cim, align 4, !tbaa !12
   %i.cio = fadd reassoc nsz arcp contract afn float %i.cin, %.21074.1.sink.i.2
@@ -1988,7 +2004,7 @@ bb.kc:                                            ; preds = %bb.kb, %.split.i496
   br i1 %i.ciu, label %bb.kd, label %bb.ke
 
 bb.kd:                                            ; preds = %bb.kc
-  %i.civ = load float, ptr %18, align 4, !tbaa !12
+  %i.civ = load float, ptr %33, align 4, !tbaa !12
   %i.ciw = fadd reassoc nsz arcp contract afn float %i.civ, %.21074.i
   %i.cix = add nuw nsw i8 %.21071.i, 1
   br label %bb.ke
@@ -1996,7 +2012,7 @@ bb.kd:                                            ; preds = %bb.kc
 bb.ke:                                            ; preds = %bb.kd, %bb.kc
   %.21074.1.i = phi nsz float [ %i.ciw, %bb.kd ], [ %.21074.i, %bb.kc ] ; 2 uses
   %.21071.1.i = phi i8 [ %i.cix, %bb.kd ], [ %.21071.i, %bb.kc ] ; 2 uses
-  %i.ciy = load i8, ptr %19, align 1, !tbaa !133
+  %i.ciy = load i8, ptr %34, align 1, !tbaa !133
   %i.ciz = icmp eq i8 %i.ciy, %i.cdt
   br i1 %i.ciz, label %.split1300.us.sink.split.i, label %.split1300.us.i
 
@@ -2399,7 +2415,7 @@ bb.nz:                                            ; preds = %bb.ny
   %i.irk = tail call ptr @dt_alloc_aligned(i64 noundef 25088) #27, !noalias !466 ; 13 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.irk, i64 64) ]
   %i.irl = tail call ptr @dt_alloc_aligned(i64 noundef 150528) #27, !noalias !466 ; 38 uses
-  %i.irm = ptrtoaddr ptr %i.irl to i64            ; 3 uses
+  %i.irm = ptrtoaddr ptr %i.irl to i64            ; 2 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.irl, i64 64) ]
   %i.irn = getelementptr i8, ptr %i.irl, i64 50176 ; 26 uses
   %i.iro = getelementptr i8, ptr %i.irl, i64 100352 ; 13 uses
@@ -2619,11 +2635,11 @@ iter.check3910.preheader:                         ; preds = %bb.oc
   br label %.lr.ph846.i
 
 iter.check3910:                                   ; preds = %iter.check3910.preheader, %._crit_edge.i549
-  %indvars.iv951.i = phi i32 [ %indvars.iv.next952.i, %._crit_edge.i549 ], [ %indvars.iv949.i, %iter.check3910.preheader ] ; 2 uses
-  %indvars.iv.i548.a = phi i32 [ %indvars.iv.next.i550.a, %._crit_edge.i549 ], [ 0, %iter.check3910.preheader ] ; 2 uses
+  %indvar3884 = phi i64 [ %indvar.next3885, %._crit_edge.i549 ], [ 0, %iter.check3910.preheader ] ; 2 uses
+  %indvars.iv.i548.a = phi i32 [ %indvars.iv.next.i550.a, %._crit_edge.i549 ], [ %indvars.iv949.i, %iter.check3910.preheader ] ; 2 uses
+  %indvars.iv.i548 = phi i64 [ %indvars.iv.next.i550, %._crit_edge.i549 ], [ 0, %iter.check3910.preheader ] ; 7 uses
   %.0746839.i = phi i32 [ %i.ixf, %._crit_edge.i549 ], [ %i.iry, %iter.check3910.preheader ] ; 2 uses
-  %32 = zext i32 %indvars.iv.i548.a to i64        ; 7 uses
-  %i.iux = zext i32 %indvars.iv951.i to i64       ; 7 uses
+  %i.iux = zext i32 %indvars.iv.i548.a to i64     ; 7 uses
   %i.iuy = shl i32 %.0746839.i, 2
   %i.iuz = and i32 %i.iuy, 28                     ; 2 uses
   %i.iva = lshr i32 %.fr1069, %i.iuz
@@ -2642,25 +2658,24 @@ vector.memcheck3883:                              ; preds = %iter.check3910
   %i.ivk = mul nuw nsw i64 %i.ivf, 50176          ; 2 uses
   %i.ivl = sub i64 %i.ivk, %i.irx
   %diff.check3885 = icmp ugt i64 %i.ivl, -128
-  %33 = shl nuw nsw i64 %32, 2                    ; 3 uses
-  %i.ivm = add nsw i64 %i.awg, %i.iux
-  %34 = shl nsw i64 %i.ivm, 2
-  %35 = add i64 %34, %.13878                      ; 3 uses
-  %i.ivn = add i64 %i.ivk, %i.irm
-  %i.ivo = add i64 %i.ivn, %33
-  %i.ivp = sub i64 %35, %i.ivo
+  %45 = mul nuw nsw i64 %indvar3884, 448          ; 2 uses
+  %i.ivm = add nuw i64 %45, %i.irm                ; 2 uses
+  %46 = add nsw i64 %i.awg, %i.iux
+  %47 = shl nsw i64 %46, 2
+  %i.ivn = add i64 %47, %.13878                   ; 3 uses
+  %i.ivo = add i64 %i.ivm, %i.ivk
+  %i.ivp = sub i64 %i.ivn, %i.ivo
   %diff.check3887 = icmp ugt i64 %i.ivp, -128
   %conflict.rdx3888 = or i1 %diff.check3885, %diff.check3887
   %i.ivq = sub i64 %i.ivj, %i.irx
   %diff.check3889 = icmp ugt i64 %i.ivq, -128
   %conflict.rdx3890 = or i1 %conflict.rdx3888, %diff.check3889
-  %36 = add i64 %i.ivj, %i.irm
-  %i.ivr = add i64 %36, %33
-  %i.ivs = sub i64 %35, %i.ivr
+  %i.ivr = add i64 %i.ivm, %i.ivj
+  %i.ivs = sub i64 %i.ivn, %i.ivr
   %diff.check3891 = icmp ugt i64 %i.ivs, -128
   %conflict.rdx3892 = or i1 %conflict.rdx3890, %diff.check3891
-  %i.ivt = add i64 %33, %i.iri
-  %i.ivu = sub i64 %35, %i.ivt
+  %i.ivt = add nuw i64 %45, %i.iri
+  %i.ivu = sub i64 %i.ivn, %i.ivt
   %diff.check3893 = icmp ugt i64 %i.ivu, -128
   %conflict.rdx3894 = or i1 %conflict.rdx3892, %diff.check3893
   br i1 %conflict.rdx3894, label %vec.epilog.scalar.ph3912.preheader, label %vector.main.loop.iter.check3895
@@ -2670,13 +2685,13 @@ vector.main.loop.iter.check3895:                  ; preds = %vector.memcheck3883
 
 vector.ph3897:                                    ; preds = %vector.main.loop.iter.check3895
   %i.ivv = add nuw nsw i64 %n.vec3898, %i.iux
-  %i.ivw = add nuw nsw i64 %n.vec3898, %32
+  %i.ivw = add nuw i64 %indvars.iv.i548, %n.vec3898
   %invariant.gep5039 = getelementptr [4 x i8], ptr %i.awh, i64 %i.iux
   br label %vector.body3901
 
 vector.body3901:                                  ; preds = %vector.ph3897, %vector.body3901
   %index3902 = phi i64 [ 0, %vector.ph3897 ], [ %index.next3907, %vector.body3901 ] ; 3 uses
-  %i.ivx = add nuw i64 %index3902, %32            ; 3 uses
+  %i.ivx = add nuw i64 %indvars.iv.i548, %index3902 ; 3 uses
   %gep5040 = getelementptr [4 x i8], ptr %invariant.gep5039, i64 %index3902 ; 4 uses
   %i.ivy = getelementptr inbounds nuw i8, ptr %gep5040, i64 32
   %i.ivz = getelementptr inbounds nuw i8, ptr %gep5040, i64 64
@@ -2730,13 +2745,13 @@ vec.epilog.iter.check3911:                        ; preds = %middle.block3908
 vec.epilog.ph3914:                                ; preds = %vector.main.loop.iter.check3895, %vec.epilog.iter.check3911
   %vec.epilog.resume.val3915 = phi i64 [ %n.vec3898, %vec.epilog.iter.check3911 ], [ 0, %vector.main.loop.iter.check3895 ]
   %i.iww = add nuw nsw i64 %n.vec3916, %i.iux
-  %i.iwx = add nuw nsw i64 %n.vec3916, %32
+  %i.iwx = add nuw i64 %indvars.iv.i548, %n.vec3916
   %invariant.gep5041 = getelementptr [4 x i8], ptr %i.awh, i64 %i.iux
   br label %vec.epilog.vector.body3919
 
 vec.epilog.vector.body3919:                       ; preds = %vec.epilog.vector.body3919, %vec.epilog.ph3914
   %index3920 = phi i64 [ %vec.epilog.resume.val3915, %vec.epilog.ph3914 ], [ %index.next3922, %vec.epilog.vector.body3919 ] ; 3 uses
-  %i.iwy = add nuw i64 %index3920, %32            ; 3 uses
+  %i.iwy = add nuw i64 %indvars.iv.i548, %index3920 ; 3 uses
   %gep5042 = getelementptr [4 x i8], ptr %invariant.gep5041, i64 %index3920
   %wide.load3921 = load <4 x float>, ptr %gep5042, align 4, !tbaa !12, !alias.scope !467
   %i.iwz = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %wide.load3921, <4 x float> zeroinitializer)
@@ -2756,15 +2771,16 @@ vec.epilog.middle.block3923:                      ; preds = %vec.epilog.vector.b
 
 vec.epilog.scalar.ph3912.preheader:               ; preds = %iter.check3910, %vector.memcheck3883, %vec.epilog.iter.check3911, %vec.epilog.middle.block3923
   %indvars.iv953.i.ph = phi i64 [ %i.iux, %iter.check3910 ], [ %i.iux, %vector.memcheck3883 ], [ %i.ivv, %vec.epilog.iter.check3911 ], [ %i.iww, %vec.epilog.middle.block3923 ]
-  %indvars.iv945.i.ph = phi i64 [ %32, %iter.check3910 ], [ %32, %vector.memcheck3883 ], [ %i.ivw, %vec.epilog.iter.check3911 ], [ %i.iwx, %vec.epilog.middle.block3923 ]
+  %indvars.iv945.i.ph = phi i64 [ %indvars.iv.i548, %iter.check3910 ], [ %indvars.iv.i548, %vector.memcheck3883 ], [ %i.ivw, %vec.epilog.iter.check3911 ], [ %i.iwx, %vec.epilog.middle.block3923 ]
   %.0747838.i.ph = phi i32 [ %i.iuj, %iter.check3910 ], [ %i.iuj, %vector.memcheck3883 ], [ %i.iur, %vec.epilog.iter.check3911 ], [ %i.iut, %vec.epilog.middle.block3923 ]
   br label %vec.epilog.scalar.ph3912
 
 ._crit_edge.i549:                                 ; preds = %vec.epilog.scalar.ph3912, %vec.epilog.middle.block3923, %middle.block3908
   %i.ixf = add nuw nsw i32 %.0746839.i, 1         ; 2 uses
   %i.ixg = icmp slt i32 %i.ixf, %i.isa
-  %indvars.iv.next.i550.a = add i32 %indvars.iv.i548.a, 112
-  %indvars.iv.next952.i = add i32 %indvars.iv951.i, %i.bo
+  %indvars.iv.next.i550 = add nuw nsw i64 %indvars.iv.i548, 112
+  %indvars.iv.next.i550.a = add i32 %indvars.iv.i548.a, %i.bo
+  %indvar.next3885 = add i64 %indvar3884, 1
   br i1 %i.ixg, label %iter.check3910, label %._crit_edge842.split.i
 
 vec.epilog.scalar.ph3912:                         ; preds = %vec.epilog.scalar.ph3912.preheader, %vec.epilog.scalar.ph3912
