@@ -204,14 +204,20 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1511)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1512)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1513)
-  %i.n = getelementptr inbounds nuw [48 x i8], ptr %i.f, i64 %i.h ; 5 uses
+  %i.n = getelementptr inbounds nuw [48 x i8], ptr %i.f, i64 %i.h ; 8 uses
   store ptr %i.j, ptr %i.n, align 8, !noalias !1510
-  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  store i8 %i.l, ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !1510
-  %i.o = getelementptr i8, ptr %i.n, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.o, i8 0, i64 14, i1 false), !noalias !1510
-  %i.p = getelementptr i8, ptr %i.n, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.p, i8 0, i64 10, i1 false), !noalias !1510
+  %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
+  store i8 %i.l, ptr %.sroa.45.0..sroa_idx.i, align 8, !noalias !1510
+  %.sroa.67.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
+  store i64 0, ptr %.sroa.67.0..sroa_idx.i, align 8, !noalias !1510
+  %.sroa.78.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 24
+  store i32 0, ptr %.sroa.78.0..sroa_idx.i, align 8, !noalias !1510
+  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 28
+  store i16 0, ptr %.sroa.43.0..sroa_idx.i, align 4, !noalias !1510
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
+  store i64 0, ptr %i.o, align 8, !noalias !1510
+  %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 40
+  store i16 0, ptr %i.p, align 8, !noalias !1510
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 44
   store i32 0, ptr %.sroa.8.0..sroa_idx.i, align 4, !noalias !1510
   %i.q = add i64 %i.h, 1                          ; 2 uses
@@ -614,7 +620,7 @@ bb.d:                                             ; preds = %bb.a
 define internal void @_RNCINvMs0_NtNtCs5Xr050g3D4S_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockNtNtCsa5n7gMT4fih_10rayon_core11thread_pool10ThreadPoolE10initializeNCINvB1a_11get_or_initNCNvNtCsltEA4u8Pgfu_11candle_core5utils11candle_pool0E0zE0E0B3e_(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree nonnull readnone align 4 captures(none) %1) unnamed_addr #7 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
-  %i.b = alloca [96 x i8], align 8                ; 11 uses
+  %i.b = alloca [96 x i8], align 8                ; 10 uses
   %i.c = alloca [96 x i8], align 8                ; 4 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
   %i.e = load ptr, ptr %0, align 8, !nonnull !10, !align !14, !noundef !10 ; 2 uses
@@ -640,9 +646,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.18.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 72
   store ptr null, ptr %.sroa.18.0..sroa_idx.i, align 8
   %.sroa.23.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 88
-  store i8 0, ptr %.sroa.23.0..sroa_idx.i, align 8
-  %.sroa.24.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 89
-  store i8 0, ptr %.sroa.24.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.23.0..sroa_idx.i, align 8
   call void @_RINvMs2_Csa5n7gMT4fih_10rayon_coreNtB6_17ThreadPoolBuilder13start_handlerNCNCNvNtCsltEA4u8Pgfu_11candle_core5utils11candle_pool00EB1h_(ptr noalias nofree noundef nonnull sret([96 x i8]) align 8 captures(none) dereferenceable(96) %i.c, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(96) %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @_RINvMNtCsa5n7gMT4fih_10rayon_core11thread_poolNtB3_10ThreadPool5buildNtNtB5_8registry12DefaultSpawnECsltEA4u8Pgfu_11candle_core(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.d, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(96) %i.c)

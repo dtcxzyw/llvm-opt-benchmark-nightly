@@ -205,7 +205,7 @@ define linkonce_odr hidden void @_ZN6google8protobuf2io7Printer14FormatInternalI
 bb.a:
   %6 = alloca %class.anon.411, align 8            ; 4 uses
   %7 = alloca %"class.absl::lts_20250512::Cleanup.409", align 8 ; 6 uses
-  %8 = alloca %"struct.google::protobuf::io::Printer::PrintOptions", align 8 ; 3 uses
+  %8 = alloca %"struct.google::protobuf::io::Printer::PrintOptions", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #31
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1330)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #31, !noalias !1330
@@ -238,13 +238,17 @@ bb.c:                                             ; preds = %bb.a
 
 _ZN6google8protobuf2io7Printer8WithVarsIN4absl12lts_2025051213flat_hash_mapISt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS9_SaIcEEENS5_18container_internal10StringHashENSF_8StringEqESaISt4pairIKSA_SE_EEEEEEDaPKT_.exit: ; preds = %bb.b, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #31, !noalias !1330
-  %i.l = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store ptr %0, ptr %i.l, align 8, !tbaa !453, !alias.scope !1331
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store ptr %0, ptr %9, align 8, !tbaa !453, !alias.scope !1331
   store i8 1, ptr %7, align 8, !tbaa !584, !alias.scope !1331
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 1
-  store i32 16777216, ptr %.sroa.4.0..sroa_idx, align 1
-  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %8, i64 5
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 1>, ptr %.sroa.6.0..sroa_idx.a, align 1
+  %i.l = getelementptr inbounds nuw i8, ptr %8, i64 1
+  store i32 16777216, ptr %i.l, align 1
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 5
+  store i8 1, ptr %.sroa.6.0..sroa_idx, align 1
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 6
+  store i16 1, ptr %.sroa.4.0..sroa_idx, align 2
+  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store i8 1, ptr %.sroa.6.0..sroa_idx.a, align 8
   invoke void @_ZN6google8protobuf2io7Printer9PrintImplESt17basic_string_viewIcSt11char_traitsIcEEN4absl12lts_202505124SpanIKNSt7__cxx1112basic_stringIcS5_SaIcEEEEENS2_12PrintOptionsE(ptr noundef nonnull align 16 dereferenceable(296) %0, i64 %4, ptr %5, ptr %1, i64 %2, ptr noundef nonnull byval(%"struct.google::protobuf::io::Printer::PrintOptions") align 8 %8)
           to label %bb.d unwind label %bb.g
 

@@ -205,13 +205,9 @@ bb.m:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define void @_RNvXs0_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjENtNtCsf3Ta7LF998c_4core7default7Default7default(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([40 x i8]) align 8 captures(none) dereferenceable(40) initializes((0, 40)) %0) unnamed_addr #5 personality ptr @rust_eh_personality {
 bb.a:
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5.0..sroa_idx, i8 0, i64 24, i1 false), !noalias !94
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 1, ptr %1, align 4, !alias.scope !95
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.a, align 8, !noalias !94
-  store i32 0, ptr %0, align 8, !alias.scope !95
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false), !noalias !94
+  store i64 4294967296, ptr %0, align 8, !alias.scope !95
   ret void
 }
 

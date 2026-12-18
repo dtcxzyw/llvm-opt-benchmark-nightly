@@ -202,7 +202,7 @@ define range(i32 0, 4) i32 @dt_util_get_logo_season() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
   %0 = alloca %struct.tm, align 8                 ; 7 uses
-  %1 = alloca %struct.tm, align 8                 ; 7 uses
+  %1 = alloca %struct.tm, align 8                 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
   %i.b = call i64 @time(ptr noundef nonnull %i.a) #25 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
@@ -234,6 +234,8 @@ bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.o = load i32, ptr %i.n, align 4, !tbaa !38
   %i.p = add nsw i32 %i.o, 1900                   ; 4 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.q = srem i32 %i.p, 19                        ; 2 uses
   %i.r = sdiv i32 %i.p, 100                       ; 4 uses
   %i.s = srem i32 %i.p, 100
@@ -276,16 +278,16 @@ bb.d:                                             ; preds = %bb.c
   %i.as = add nuw nsw i32 %i.ar, %.neg3043.i
   %.lhs.trunc37.i = trunc i32 %i.as to i8         ; 2 uses
   %i.at = udiv i8 %.lhs.trunc37.i, 31
-  %2 = urem i8 %.lhs.trunc37.i, 31
-  %narrow40.i = add nuw nsw i8 %2, 1
-  store i32 0, ptr %1, align 8, !tbaa !39
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %4 = insertelement <4 x i8> poison, i8 %narrow40.i, i64 0
-  %5 = insertelement <4 x i8> %4, i8 %i.at, i64 1
-  %6 = zext <4 x i8> %5 to <4 x i32>
-  %7 = shufflevector <4 x i32> %6, <4 x i32> <i32 0, i32 0, i32 poison, i32 poison>, <4 x i32> <i32 4, i32 5, i32 0, i32 1>
-  %8 = add nsw <4 x i32> %7, <i32 0, i32 0, i32 0, i32 -1>
-  store <4 x i32> %8, ptr %3, align 4, !tbaa !24
+  %.zext.i = zext nneg i8 %i.at to i32
+  %4 = urem i8 %.lhs.trunc37.i, 31
+  %narrow40.i = add nuw nsw i8 %4, 1
+  %5 = zext nneg i8 %narrow40.i to i32
+  store i32 %5, ptr %3, align 4, !tbaa !24
+  %6 = add nsw i32 %.zext.i, -1
+  store i32 %6, ptr %2, align 8, !tbaa !36
+  store i64 0, ptr %1, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i32 0, ptr %7, align 8, !tbaa !39
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i32 -1, ptr %i.au, align 8, !tbaa !40
   %i.av = call i64 @mktime(ptr noundef nonnull %1) #25
@@ -688,7 +690,7 @@ attributes #30 = { cold noreturn nounwind }
 !36 = !{!35, !8, i64 16}
 !37 = !{i64 0, i64 4, !24, i64 4, i64 4, !24, i64 8, i64 4, !24, i64 12, i64 4, !24, i64 16, i64 4, !24, i64 20, i64 4, !24, i64 24, i64 4, !24, i64 28, i64 4, !24, i64 32, i64 4, !24, i64 40, i64 8, !25, i64 48, i64 8, !14}
 !38 = !{!35, !8, i64 20}
-!39 = !{!35, !8, i64 0}
+!39 = !{!35, !8, i64 8}
 !40 = !{!35, !8, i64 32}
 !41 = distinct !{!41, i1 true, !"dt_get_svg_dimension"}
 !42 = distinct !{!42, !41, !"dt_get_svg_dimension: argument 0"}

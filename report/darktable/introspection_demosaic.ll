@@ -205,22 +205,24 @@ declare void @dt_iop_clip_and_zoom_roi(ptr noundef, ptr noundef, ptr noundef, pt
 define void @init_global(ptr nofree noundef writeonly captures(none) initializes((520, 528)) %0) local_unnamed_addr #1 {
 bb.a:
   %i.a = alloca [9 x [9 x float]], align 16       ; 7 uses
-  %i.b = tail call noalias dereferenceable_or_null(224) ptr @malloc(i64 noundef 224) #28 ; 10 uses
+  %i.b = tail call noalias dereferenceable_or_null(224) ptr @malloc(i64 noundef 224) #28 ; 11 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 520
   store ptr %i.b, ptr %i.c, align 8, !tbaa !149
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store <8 x i32> splat (i32 -999), ptr %i.b, align 8, !tbaa !15
-  store <8 x i32> splat (i32 -999), ptr %i.d, align 8, !tbaa !15
-  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store <8 x i32> splat (i32 -999), ptr %i.e, align 8, !tbaa !15
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 96
-  store <8 x i32> splat (i32 -999), ptr %i.f, align 8, !tbaa !15
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 128
-  store <8 x i32> splat (i32 -999), ptr %i.g, align 8, !tbaa !15
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 160
-  store <8 x i32> splat (i32 -999), ptr %i.h, align 8, !tbaa !15
-  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 192
-  store <4 x i32> splat (i32 -999), ptr %i.i, align 8, !tbaa !15
+  store <4 x i64> splat (i64 -4286377362407), ptr %i.b, align 8
+  store <4 x i64> splat (i64 -4286377362407), ptr %i.d, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 64
+  store <4 x i64> splat (i64 -4286377362407), ptr %1, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 96
+  store <4 x i64> splat (i64 -4286377362407), ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 128
+  store <4 x i64> splat (i64 -4286377362407), ptr %i.f, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 160
+  store <4 x i64> splat (i64 -4286377362407), ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 192
+  store i64 -4286377362407, ptr %i.h, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 200
+  store i64 -4286377362407, ptr %i.i, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 208
   store i32 -999, ptr %i.j, align 8, !tbaa !628
   %i.k = tail call ptr @dt_alloc_aligned(i64 noundef 32768) #27 ; 3 uses
@@ -480,7 +482,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store i32 %i.i, ptr %i.b, align 8, !tbaa !123
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.k = load i32, ptr %i.j, align 4, !tbaa !631
-  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 3 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 2 uses
   store i32 %i.k, ptr %i.l, align 4, !tbaa !146
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.n = load float, ptr %i.m, align 4, !tbaa !632
@@ -559,8 +561,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %or.cond13, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  store i32 0, ptr %i.b, align 8, !tbaa !123
-  store i32 0, ptr %i.l, align 4, !tbaa !146
+  store i64 0, ptr %i.b, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f

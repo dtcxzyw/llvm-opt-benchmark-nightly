@@ -68,22 +68,28 @@ _ZN5ArrayIhE5AllocEm.exit:                        ; preds = %bb.a, %_ZN5ArrayIhE
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8352
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 0, ptr %i.u, align 4, !tbaa !16
+  store i64 0, ptr %i.t, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8360
+  store i8 0, ptr %2, align 8, !tbaa !30
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 8393
-  store i8 0, ptr %i.v, align 1, !tbaa !30
+  store i8 0, ptr %i.v, align 1, !tbaa !31
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8402
-  store i8 0, ptr %i.w, align 2, !tbaa !31
+  store i8 0, ptr %i.w, align 2, !tbaa !32
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8436
-  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8448
-  %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8464
-  store i32 0, ptr %i.z, align 8, !tbaa !32
-  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16660
-  store i8 0, ptr %i.aa, align 4, !tbaa !33
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 16661
-  store i8 0, ptr %2, align 1, !tbaa !34
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.s, i8 0, i64 24, i1 false), !tbaa !35
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.t, i8 0, i64 9, i1 false), !tbaa !16
-  store i64 0, ptr %i.x, align 4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %i.y, i8 0, i64 11, i1 false), !tbaa !16
+  store i32 0, ptr %i.x, align 4, !tbaa !33
+  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8440
+  %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8448
+  store i64 0, ptr %i.z, align 8, !tbaa !34
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8456
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8458
+  store i8 0, ptr %i.aa, align 2, !tbaa !35
+  store i32 0, ptr %i.y, align 8
+  store i16 0, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8464
+  store i32 0, ptr %4, align 8, !tbaa !36
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16660
+  store i16 0, ptr %5, align 4
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.s, i8 0, i64 24, i1 false), !tbaa !37
   ret void
 }
 
@@ -190,10 +196,10 @@ define void @_ZN10MainHeader5ResetEv(ptr nofree noundef nonnull align 8 captures
 _ZN10MainHeaderD2Ev.exit:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, i8 0, i64 72, i1 false)
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !39
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !41
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i64 0, ptr %i.c, align 8, !tbaa !40
-  store i32 0, ptr %i.b, align 4, !tbaa !42
+  store i64 0, ptr %i.c, align 8, !tbaa !42
+  store i32 0, ptr %i.b, align 4, !tbaa !44
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 104
   store i64 0, ptr %i.d, align 8, !tbaa !17
   ret void
@@ -262,17 +268,19 @@ attributes #9 = { nounwind }
 !27 = !{!"_ZTS16HOST_SYSTEM_TYPE", !4, i64 0}
 !28 = !{!"_ZTS20FILE_SYSTEM_REDIRECT", !4, i64 0}
 !29 = !{!"_ZTS10FileHeader", !22, i64 0, !4, i64 24, !5, i64 28, !4, i64 32, !4, i64 36, !4, i64 40, !11, i64 8232, !23, i64 8264, !23, i64 8272, !23, i64 8280, !10, i64 8288, !10, i64 8296, !10, i64 8304, !25, i64 8312, !5, i64 8348, !19, i64 8352, !19, i64 8353, !19, i64 8354, !19, i64 8355, !26, i64 8356, !19, i64 8360, !4, i64 8361, !4, i64 8377, !19, i64 8393, !4, i64 8394, !19, i64 8402, !4, i64 8403, !5, i64 8436, !19, i64 8440, !19, i64 8441, !19, i64 8442, !19, i64 8443, !10, i64 8448, !19, i64 8456, !19, i64 8457, !19, i64 8458, !27, i64 8460, !28, i64 8464, !4, i64 8468, !19, i64 16660, !19, i64 16661, !19, i64 16662, !19, i64 16663, !4, i64 16664, !4, i64 16920, !5, i64 17176, !5, i64 17180}
-!30 = !{!29, !19, i64 8393}
-!31 = !{!29, !19, i64 8402}
-!32 = !{!29, !28, i64 8464}
-!33 = !{!29, !19, i64 16660}
-!34 = !{!29, !19, i64 16661}
-!35 = !{!23, !10, i64 0}
-!36 = !{!"p1 wchar_t", !8, i64 0}
-!37 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE12_Alloc_hiderE", !36, i64 0}
-!38 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE", !37, i64 0, !10, i64 8, !4, i64 16}
-!39 = !{!38, !36, i64 0}
-!40 = !{!38, !10, i64 8}
-!41 = !{!"wchar_t", !4, i64 0}
-!42 = !{!41, !41, i64 0}
+!30 = !{!29, !19, i64 8360}
+!31 = !{!29, !19, i64 8393}
+!32 = !{!29, !19, i64 8402}
+!33 = !{!29, !5, i64 8436}
+!34 = !{!29, !10, i64 8448}
+!35 = !{!29, !19, i64 8458}
+!36 = !{!29, !28, i64 8464}
+!37 = !{!23, !10, i64 0}
+!38 = !{!"p1 wchar_t", !8, i64 0}
+!39 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE12_Alloc_hiderE", !38, i64 0}
+!40 = !{!"_ZTSNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE", !39, i64 0, !10, i64 8, !4, i64 16}
+!41 = !{!40, !38, i64 0}
+!42 = !{!40, !10, i64 8}
+!43 = !{!"wchar_t", !4, i64 0}
+!44 = !{!43, !43, i64 0}
 end_hunk_0

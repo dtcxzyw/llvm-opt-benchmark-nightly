@@ -45,7 +45,7 @@ declare void @_Z6dtFreePv(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN15dtProximityGridC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(52) initializes((0, 36)) %0) unnamed_addr #2 align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %0, i8 0, i64 36, i1 false), !tbaa !29
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(36) %0, i8 0, i64 36, i1 false)
   ret void
 }
 
@@ -64,7 +64,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define noundef zeroext i1 @_ZN15dtProximityGrid4initEif(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(52) initializes((0, 8), (24, 36)) %0, i32 noundef %1, float noundef %2) local_unnamed_addr #0 align 2 {
 bb.a:
-  store float %2, ptr %0, align 8, !tbaa !30
+  store float %2, ptr %0, align 8, !tbaa !29
   %i.a = fdiv float 1.000000e+00, %2
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float %i.a, ptr %i.b, align 4, !tbaa !18
@@ -111,7 +111,11 @@ bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr align 2 %i.z, i8 -1, i64 %i.ac, i1 false)
   store i32 0, ptr %i.u, align 8, !tbaa !21
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store <4 x i32> <i32 65535, i32 65535, i32 -65535, i32 -65535>, ptr %i.ad, align 4, !tbaa !22
+  store i32 65535, ptr %i.ad, align 4, !tbaa !22
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store i64 -281470681677825, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store i32 -65535, ptr %4, align 8, !tbaa !22
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
@@ -132,7 +136,11 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 0, ptr %i.g, align 8, !tbaa !21
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store <4 x i32> <i32 65535, i32 65535, i32 -65535, i32 -65535>, ptr %i.h, align 4, !tbaa !22
+  store i32 65535, ptr %i.h, align 4, !tbaa !22
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store i64 -281470681677825, ptr %1, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store i32 -65535, ptr %2, align 8, !tbaa !22
   ret void
 }
 
@@ -212,7 +220,7 @@ bb.a:
   %i.as = phi i32 [ %i.aj, %.preheader ], [ %i.bk, %bb.c ]
   %i.at = add i32 %.02934, 1
   %exitcond40.not = icmp eq i32 %.02934, %i.x
-  br i1 %exitcond40.not, label %._crit_edge35.split, label %.preheader, !llvm.loop !31
+  br i1 %exitcond40.not, label %._crit_edge35.split, label %.preheader, !llvm.loop !30
 
 .lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %bb.c
   %i.au = phi i32 [ %i.bk, %bb.c ], [ %i.ai, %.lr.ph.split.preheader ] ; 5 uses
@@ -240,7 +248,7 @@ bb.b:                                             ; preds = %.lr.ph.split
   %i.bh = getelementptr inbounds [2 x i8], ptr %i.aq, i64 %i.bg ; 2 uses
   %i.bi = load i16, ptr %i.bh, align 2, !tbaa !28
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bc, i64 6
-  store i16 %i.bi, ptr %i.bj, align 2, !tbaa !34
+  store i16 %i.bi, ptr %i.bj, align 2, !tbaa !33
   store i16 %i.az, ptr %i.bh, align 2, !tbaa !28
   br label %bb.c
 
@@ -248,7 +256,7 @@ bb.c:                                             ; preds = %.lr.ph.split, %bb.b
   %i.bk = phi i32 [ %i.au, %.lr.ph.split ], [ %i.ba, %bb.b ] ; 3 uses
   %i.bl = add i32 %.032, 1
   %exitcond.not = icmp eq i32 %.032, %i.z
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !32
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph.split, !llvm.loop !31
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
@@ -481,10 +489,9 @@ attributes #9 = { nounwind }
 !26 = !{!24, !23, i64 4}
 !27 = !{!24, !23, i64 0}
 !28 = !{!23, !23, i64 0}
-!29 = !{!7, !7, i64 0}
-!30 = !{!15, !11, i64 0}
-!31 = distinct !{!31, !33}
-!32 = distinct !{!32, !33}
-!33 = !{!"llvm.loop.unswitch.partial.disable"}
-!34 = !{!24, !23, i64 6}
+!29 = !{!15, !11, i64 0}
+!30 = distinct !{!30, !32}
+!31 = distinct !{!31, !32}
+!32 = !{!"llvm.loop.unswitch.partial.disable"}
+!33 = !{!24, !23, i64 6}
 end_hunk_0

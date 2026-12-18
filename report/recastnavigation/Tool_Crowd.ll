@@ -126,11 +126,15 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 1024
   store ptr %i.n, ptr %i.j, align 8, !tbaa !33
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 98960
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 98971
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.o, i8 0, i64 11, i1 false), !tbaa !34
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 98976
-  store i32 16843009, ptr %i.p, align 1
-  store i32 1, ptr %i.q, align 8, !tbaa !35
+  store i64 0, ptr %i.o, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 98968
+  store i32 16777216, ptr %1, align 8
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 98972
+  store i16 257, ptr %i.p, align 4
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 98974
+  store i8 1, ptr %i.q, align 2, !tbaa !34
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 98976
+  store i32 1, ptr %2, align 8, !tbaa !35
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 98980
   store i8 0, ptr %i.r, align 4, !tbaa !36
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 98984
@@ -533,7 +537,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not2, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.k = tail call noalias noundef nonnull dereferenceable(98992) ptr @_Znwm(i64 noundef 98992) #14 ; 22 uses
+  %i.k = tail call noalias noundef nonnull dereferenceable(98992) ptr @_Znwm(i64 noundef 98992) #14 ; 24 uses
   store ptr getelementptr inbounds nuw inrange(-16, 56) (i8, ptr @_ZTV14CrowdToolState, i64 16), ptr %i.k, align 8, !tbaa !13
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.k, i64 72
@@ -556,14 +560,18 @@ bb.c:                                             ; preds = %bb.b
   %i.x = tail call noalias noundef nonnull dereferenceable(1024) ptr @_Znwm(i64 noundef 1024) #14 ; 3 uses
   store ptr %i.x, ptr %i.t, align 8, !tbaa !31
   store ptr %i.x, ptr %i.v, align 8, !tbaa !32
-  %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 1024
-  store ptr %i.y, ptr %i.u, align 8, !tbaa !33
-  %i.z = getelementptr inbounds nuw i8, ptr %i.k, i64 98960
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.k, i64 98971
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 11, i1 false), !tbaa !34
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.k, i64 98976
-  store i32 16843009, ptr %i.aa, align 1
-  store i32 1, ptr %i.ab, align 8, !tbaa !35
+  %2 = getelementptr inbounds nuw i8, ptr %i.x, i64 1024
+  store ptr %2, ptr %i.u, align 8, !tbaa !33
+  %i.y = getelementptr inbounds nuw i8, ptr %i.k, i64 98960
+  store i64 0, ptr %i.y, align 8
+  %i.z = getelementptr inbounds nuw i8, ptr %i.k, i64 98968
+  store i32 16777216, ptr %i.z, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.k, i64 98972
+  store i16 257, ptr %i.aa, align 4
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.k, i64 98974
+  store i8 1, ptr %i.ab, align 2, !tbaa !34
+  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 98976
+  store i32 1, ptr %3, align 8, !tbaa !35
   %i.ac = getelementptr inbounds nuw i8, ptr %i.k, i64 98980
   store i8 0, ptr %i.ac, align 4, !tbaa !36
   %i.ad = getelementptr inbounds nuw i8, ptr %i.k, i64 98984
@@ -966,7 +974,7 @@ attributes #17 = { noreturn nounwind }
 !31 = !{!20, !19, i64 0}
 !32 = !{!20, !19, i64 8}
 !33 = !{!20, !19, i64 16}
-!34 = !{!25, !25, i64 0}
+!34 = !{!27, !25, i64 14}
 !35 = !{!27, !9, i64 16}
 !36 = !{!27, !25, i64 20}
 !37 = !{!27, !26, i64 24}

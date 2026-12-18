@@ -205,7 +205,7 @@ declare dso_local ptr @sta_info_get(ptr noundef, ptr noundef) local_unnamed_addr
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local void @ieee80211_check_fast_xmit(ptr noundef %0) local_unnamed_addr #0 align 16 prefalign(16) {
 _ieee80211_hw_check.exit:
-  %1 = alloca %struct.ieee80211_fast_tx, align 8  ; 34 uses
+  %1 = alloca %struct.ieee80211_fast_tx, align 8  ; 35 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #17
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %1, i8 0, i64 88, i1 false)
   %i.a = getelementptr i8, ptr %0, i64 72
@@ -344,6 +344,8 @@ bb.k:                                             ; preds = %bb.j
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 30
   %i.ay = getelementptr i8, ptr %i.d, i64 2586
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.ax, ptr noundef align 2 dereferenceable(6) %i.ay, i64 6, i1 false)
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i8 24, ptr %2, align 8
   br label %bb.aa
 
 test_sta_flag.exit189:                            ; preds = %bb.j
@@ -392,6 +394,8 @@ bb.n:                                             ; preds = %ieee80211_tdls_sta_
 
 bb.o:                                             ; preds = %bb.n, %.critedge
   tail call void @__rcu_read_unlock() #16
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i8 24, ptr %3, align 8
   br label %bb.aa
 
 bb.p:                                             ; preds = %test_sta_flag.exit189
@@ -409,8 +413,8 @@ bb.q:                                             ; preds = %bb.p
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.bs, ptr noundef align 2 dereferenceable(6) %i.bt, i64 6, i1 false)
   %i.bu = getelementptr inbounds nuw i8, ptr %1, i64 10
   store i8 16, ptr %i.bu, align 2
-  %i.bv = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 24, ptr %i.bv, align 1
+  %i.bv = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 6174, ptr %i.bv, align 8
   br label %bb.aa
 
 bb.r:                                             ; preds = %bb.p
@@ -418,8 +422,8 @@ bb.r:                                             ; preds = %bb.p
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.bq, ptr noundef align 2 dereferenceable(6) %i.bw, i64 6, i1 false)
   %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 10
   store i8 16, ptr %i.bx, align 2
-  %i.by = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 10, ptr %i.by, align 1
+  %i.by = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 2584, ptr %i.by, align 8
   br label %bb.aa
 
 bb.s:                                             ; preds = %bb.j
@@ -437,8 +441,8 @@ bb.t:                                             ; preds = %bb.s
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.ce, ptr noundef align 2 dereferenceable(6) %i.cf, i64 6, i1 false)
   %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 10
   store i8 16, ptr %i.cg, align 2
-  %i.ch = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 24, ptr %i.ch, align 1
+  %i.ch = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 6174, ptr %i.ch, align 8
   br label %bb.aa
 
 bb.u:                                             ; preds = %bb.s, %bb.j
@@ -488,15 +492,13 @@ bb.y:                                             ; preds = %bb.x
   br label %.thread196
 
 bb.z:                                             ; preds = %.thread, %bb.w
-  %i.cy = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 16, ptr %i.cy, align 1
+  %i.cy = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 4120, ptr %i.cy, align 8
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.t, %bb.r, %bb.q, %bb.o, %bb.k
-  %.sink = phi i8 [ 24, %bb.z ], [ 30, %bb.t ], [ 24, %bb.r ], [ 30, %bb.q ], [ 24, %bb.o ], [ 24, %bb.k ] ; 3 uses
-  %.0133 = phi i16 [ 520, %bb.z ], [ 776, %bb.t ], [ 264, %bb.r ], [ 776, %bb.q ], [ 8, %bb.o ], [ 8, %bb.k ] ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 %.sink, ptr %2, align 8
+  %.sink = phi i8 [ 24, %bb.k ], [ 24, %bb.o ], [ 30, %bb.q ], [ 24, %bb.r ], [ 30, %bb.t ], [ 24, %bb.z ] ; 2 uses
+  %.0133 = phi i16 [ 8, %bb.k ], [ 8, %bb.o ], [ 776, %bb.q ], [ 264, %bb.r ], [ 776, %bb.t ], [ 520, %bb.z ] ; 2 uses
   %i.cz = getelementptr i8, ptr %0, i64 2794
   %i.da = load i8, ptr %i.cz, align 2, !range !14, !noundef !15
   %i.db = trunc nuw i8 %i.da to i1

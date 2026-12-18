@@ -202,7 +202,7 @@ bb.a:
   %i.h = alloca [104 x i8], align 8               ; 7 uses
   %i.i = alloca [20 x i8], align 1                ; 8 uses
   %i.j = alloca [104 x i8], align 8               ; 5 uses
-  %i.k = alloca [104 x i8], align 8               ; 12 uses
+  %i.k = alloca [104 x i8], align 8               ; 13 uses
   %i.l = alloca [24 x i8], align 8                ; 7 uses
   %i.m = alloca [24 x i8], align 8                ; 9 uses
   %.sroa.5.i = alloca [7 x i8], align 1           ; 4 uses
@@ -221,6 +221,7 @@ bb.a:
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 32 ; 5 uses
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 8 ; 3 uses
+  %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %.sroa.8.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 96 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.h, i64 32 ; 3 uses
@@ -284,7 +285,8 @@ bb.d:                                             ; preds = %.noexc
 
 bb.e:                                             ; preds = %bb.d
   store i64 0, ptr %i.k, align 8, !alias.scope !682, !noalias !680
-  store <4 x i32> <i32 1732584193, i32 -271733879, i32 -1732584194, i32 271733878>, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !682, !noalias !680
+  store i64 -1167088121787636991, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !682, !noalias !680
+  store i64 1167088121787636990, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8, !alias.scope !682, !noalias !680
   store i32 -1009589776, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8, !alias.scope !682, !noalias !680
   call void @llvm.experimental.noalias.scope.decl(metadata !683)
   call void @llvm.experimental.noalias.scope.decl(metadata !684)

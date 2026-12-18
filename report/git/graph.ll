@@ -141,7 +141,7 @@ define dso_local ptr @graph_init(ptr noundef %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = alloca [75 x i8], align 16               ; 4 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  %i.c = tail call ptr @xmalloc(i64 noundef 136) #16 ; 13 uses
+  %i.c = tail call ptr @xmalloc(i64 noundef 136) #16 ; 14 uses
   %i.d = load ptr, ptr @column_colors, align 8, !tbaa !17
   %.not = icmp eq ptr %i.d, null
   br i1 %.not, label %bb.b, label %._crit_edge
@@ -233,12 +233,14 @@ bb.j:                                             ; preds = %._crit_edge, %bb.i
   %i.af = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i32 0, ptr %i.af, align 8, !tbaa !85
   %i.ag = getelementptr inbounds nuw i8, ptr %i.c, i64 24
+  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 64
+  store i64 0, ptr %1, align 8
   %i.ah = add i16 %i.ad, -1
   %i.ai = getelementptr inbounds nuw i8, ptr %i.c, i64 104
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ag, i8 0, i64 32, i1 false), !tbaa !77
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ag, i8 0, i64 32, i1 false)
   store i16 %i.ah, ptr %i.ai, align 8, !tbaa !86
   %i.aj = getelementptr inbounds nuw i8, ptr %i.c, i64 56 ; 4 uses
-  store <4 x i32> <i32 30, i32 0, i32 0, i32 0>, ptr %i.aj, align 8, !tbaa !77
+  store i64 30, ptr %i.aj, align 8
   %i.ak = call ptr @xmalloc(i64 noundef 480) #16
   %i.al = getelementptr inbounds nuw i8, ptr %i.c, i64 72
   store ptr %i.ak, ptr %i.al, align 8, !tbaa !87

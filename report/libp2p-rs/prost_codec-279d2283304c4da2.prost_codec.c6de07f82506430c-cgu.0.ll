@@ -204,33 +204,34 @@ bb.w:                                             ; preds = %.thread.i
   br i1 %i.bu, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %0, align 8
   br label %bb.z
 
 bb.y:                                             ; preds = %bb.w
   %i.bv = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.bs
   store ptr %i.bv, ptr %1, align 8, !captures !5
   store i64 %.lcssa54.i, ptr %i.b, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1
+  store i16 256, ptr %0, align 8
   br label %bb.z
 
-bb.z:                                             ; preds = %bb.aa, %bb.ab, %bb.y, %bb.x
-  %storemerge.sink = phi i8 [ 0, %bb.x ], [ 0, %bb.y ], [ 1, %bb.ab ], [ 0, %bb.aa ]
-  store i8 %storemerge.sink, ptr %0, align 8
+bb.z:                                             ; preds = %2, %bb.y, %bb.x
   ret void
 
 bb.aa:                                            ; preds = %bb.c, %bb.e, %bb.g, %bb.i, %bb.k, %bb.m, %bb.o, %bb.q, %bb.s, %bb.a
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 1
   store i8 0, ptr %i.bw, align 1
-  br label %bb.z
+  br label %2
 
 bb.ab:                                            ; preds = %bb.u, %bb.t
   %.sroa.0.0.ph = phi i8 [ 2, %bb.u ], [ 1, %bb.t ]
   %i.bx = tail call noundef nonnull ptr @_RINvMNtNtCsexYYUdYSQU6_5alloc2io5errorNtNtNtCskKLDkoKarTP_4core2io5error5Error3newNtNtCsfPnYm3bSk7z_15unsigned_varint6decode5ErrorEB1m_(i8 noundef 21, i8 noundef %.sroa.0.0.ph) #12
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.bx, ptr %i.by, align 8
+  br label %2
+
+2:                                                ; preds = %bb.ab, %bb.aa
+  %storemerge = phi i8 [ 1, %bb.ab ], [ 0, %bb.aa ]
+  store i8 %storemerge, ptr %0, align 8
   br label %bb.z
 }
 

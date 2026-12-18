@@ -109,8 +109,9 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 432), ptr noundef nonnull align 16 dereferenceable(32) @kbrainpoolP224r1MontB, i64 32, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 392), i8 0, i64 40, i1 false)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 360), ptr noundef nonnull readonly align 16 dereferenceable(32) @kbrainpoolP224r1MontA, i64 range(i64 9, 65) 32, i1 false)
-  store <4 x i32> <i32 0, i32 1, i32 1, i32 4>, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 528), align 8, !tbaa !26
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 544), align 8, !tbaa !27
+  store i64 4294967296, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 528), align 8
+  store i64 17179869185, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 536), align 8
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP224r1_storage, i64 544), align 8, !tbaa !26
   ret void
 }
 
@@ -143,8 +144,9 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 432), ptr noundef nonnull align 16 dereferenceable(32) @kbrainpoolP256r1MontB, i64 32, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 392), i8 0, i64 40, i1 false)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 360), ptr noundef nonnull readonly align 16 dereferenceable(32) @kbrainpoolP256r1MontA, i64 range(i64 9, 65) 32, i1 false)
-  store <4 x i32> <i32 0, i32 1, i32 1, i32 4>, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 528), align 8, !tbaa !26
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 544), align 8, !tbaa !27
+  store i64 4294967296, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 528), align 8
+  store i64 17179869185, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 536), align 8
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP256r1_storage, i64 544), align 8, !tbaa !26
   ret void
 }
 
@@ -177,8 +179,9 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 432), ptr noundef nonnull align 16 dereferenceable(40) @kbrainpoolP320r1MontB, i64 40, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 400), i8 0, i64 32, i1 false)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 360), ptr noundef nonnull readonly align 16 dereferenceable(40) @kbrainpoolP320r1MontA, i64 range(i64 9, 65) 40, i1 false)
-  store <4 x i32> <i32 0, i32 1, i32 1, i32 4>, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 528), align 8, !tbaa !26
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 544), align 8, !tbaa !27
+  store i64 4294967296, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 528), align 8
+  store i64 17179869185, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 536), align 8
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP320r1_storage, i64 544), align 8, !tbaa !26
   ret void
 }
 
@@ -211,8 +214,9 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 432), ptr noundef nonnull align 16 dereferenceable(48) @kbrainpoolP384r1MontB, i64 48, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 408), i8 0, i64 24, i1 false)
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 360), ptr noundef nonnull readonly align 16 dereferenceable(48) @kbrainpoolP384r1MontA, i64 range(i64 9, 65) 48, i1 false)
-  store <4 x i32> <i32 0, i32 1, i32 1, i32 4>, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 528), align 8, !tbaa !26
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 544), align 8, !tbaa !27
+  store i64 4294967296, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 528), align 8
+  store i64 17179869185, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 536), align 8
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP384r1_storage, i64 544), align 8, !tbaa !26
   ret void
 }
 
@@ -245,8 +249,9 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 432), ptr noundef nonnull align 16 dereferenceable(64) @kbrainpoolP512r1MontB, i64 64, i1 false)
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 424), align 8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 360), ptr noundef nonnull readonly align 16 dereferenceable(64) @kbrainpoolP512r1MontA, i64 range(i64 9, 65) 64, i1 false)
-  store <4 x i32> <i32 0, i32 1, i32 1, i32 4>, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 528), align 8, !tbaa !26
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 544), align 8, !tbaa !27
+  store i64 4294967296, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 528), align 8
+  store i64 17179869185, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 536), align 8
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @EC_group_brainpoolP512r1_storage, i64 544), align 8, !tbaa !26
   ret void
 }
 
@@ -332,6 +337,5 @@ attributes #4 = { nounwind }
 !23 = !{!22, !22, i64 0}
 !24 = !{!18, !9, i64 0}
 !25 = !{!18, !10, i64 8}
-!26 = !{!5, !5, i64 0}
-!27 = !{!18, !5, i64 544}
+!26 = !{!18, !5, i64 544}
 end_hunk_0

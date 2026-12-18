@@ -190,7 +190,7 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.bd = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i.prol, i64 64
   store i64 0, ptr %i.bd, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.013.i.i.i.i.i.prol, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bc, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bc, i8 0, i64 28, i1 false)
   %i.be = add nsw i64 %.01012.i.i.i.i.i.prol, -1  ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i.prol, i64 72 ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -211,25 +211,25 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.bi = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 64
   store i64 0, ptr %i.bi, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.013.i.i.i.i.i, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bh, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bh, i8 0, i64 28, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 72
   %i.bk = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 104
   %i.bl = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 136
   store i64 0, ptr %i.bl, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bj, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bk, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bk, i8 0, i64 28, i1 false)
   %i.bm = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 144
   %i.bn = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 176
   %i.bo = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 208
   store i64 0, ptr %i.bo, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bm, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bn, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bn, i8 0, i64 28, i1 false)
   %i.bp = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 216
   %i.bq = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 248
   %i.br = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 280
   store i64 0, ptr %i.br, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bp, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bq, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bq, i8 0, i64 28, i1 false)
   %i.bs = add nsw i64 %.01012.i.i.i.i.i, -4       ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 288 ; 2 uses
   %.not.i.i.i.i.i.3 = icmp eq i64 %i.bs, 0
@@ -268,7 +268,8 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.ce = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.cf = load i32, ptr %i.ce, align 8, !tbaa !34, !noalias !79
   %i.cg = mul nsw i32 %i.cf, %i.cd                ; 2 uses
-  %.sroa.29.52.vec.insert212 = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.cg, i64 1
+  %.sroa.29.52.vec.insert212 = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.cg, i64 1
+  %.sroa.29.48.vecblend = shufflevector <4 x i32> %.sroa.29.52.vec.insert212, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.ch = sext i32 %i.cg to i64
   %i.ci = add nsw i64 %i.ch, 3
   %i.cj = and i64 %i.ci, 4611686018427387900
@@ -338,7 +339,7 @@ bb.f:                                             ; preds = %.lr.ph, %.noexc, %b
   %.sroa.12.0 = phi i64 [ 4, %bb.e ], [ 4, %.noexc ], [ 4, %bb.c ], [ 4, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.51213.0 = phi i64 [ %i.ed, %bb.e ], [ %i.cj, %.noexc ], [ %i.cw, %bb.c ], [ %i.dl, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.46.0 = phi i32 [ %i.dw, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ %i.df, %bb.d ], [ 0, %.lr.ph ]
-  %.sroa.29.0 = phi <4 x i32> [ %.sroa.29.52.vec.insert, %bb.e ], [ %.sroa.29.52.vec.insert212, %.noexc ], [ %.sroa.29.52.vec.insert210, %bb.c ], [ %.sroa.29.52.vec.insert208, %bb.d ], [ zeroinitializer, %.lr.ph ]
+  %.sroa.29.0 = phi <4 x i32> [ %.sroa.29.52.vec.insert, %bb.e ], [ %.sroa.29.48.vecblend, %.noexc ], [ %.sroa.29.52.vec.insert210, %bb.c ], [ %.sroa.29.52.vec.insert208, %bb.d ], [ zeroinitializer, %.lr.ph ]
   %.sroa.17.0 = phi i32 [ 1, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ 1, %bb.d ], [ 0, %.lr.ph ]
   %i.ee = load ptr, ptr %4, align 8, !tbaa !24
   %i.ef = getelementptr inbounds nuw [72 x i8], ptr %i.ee, i64 %.0135 ; 11 uses
@@ -465,7 +466,7 @@ _ZSt8_DestroyIN4ncnn3MatEEvPT_.exit.i.i.i:        ; preds = %bb.q, %bb.p, %bb.o,
   %i.ft = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 64
   store i64 0, ptr %i.ft, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.05.i.i.i, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.fs, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.fs, i8 0, i64 20, i1 false)
   %i.fu = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 72 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.fu, %i.ff
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPN4ncnn3MatES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !3
@@ -619,7 +620,7 @@ _ZN4ncnn3Mat7releaseEv.exit117:                   ; preds = %bb.aj, %bb.ai, %bb.
   %i.hx = getelementptr inbounds nuw i8, ptr %i.x, i64 64 ; 2 uses
   store i64 0, ptr %i.hx, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.x, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.hv, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.hv, i8 0, i64 20, i1 false)
   %i.hy = load <2 x ptr>, ptr %i.w, align 8, !tbaa !50
   store <2 x ptr> %i.hy, ptr %i.x, align 8, !tbaa !50
   %i.hz = load i64, ptr %i.ag, align 8, !tbaa !33
@@ -833,7 +834,7 @@ _ZN4ncnn3Mat7releaseEv.exit120:                   ; preds = %bb.be, %bb.bd, %bb.
   %i.lr = getelementptr inbounds nuw i8, ptr %i.x, i64 64 ; 2 uses
   store i64 0, ptr %i.lr, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.x, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.lp, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.lp, i8 0, i64 20, i1 false)
   %i.ls = load <2 x ptr>, ptr %i.w, align 8, !tbaa !50
   store <2 x ptr> %i.ls, ptr %i.x, align 8, !tbaa !50
   %i.lt = load i64, ptr %i.ag, align 8, !tbaa !33
@@ -1140,7 +1141,7 @@ _ZSt8_DestroyIN4ncnn3MatEEvPT_.exit.i.i:          ; preds = %bb.f, %bb.e, %bb.d,
   %i.q = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 64
   store i64 0, ptr %i.q, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.05.i.i, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.p, i8 0, i64 20, i1 false), !tbaa !29
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.p, i8 0, i64 20, i1 false)
   %i.r = getelementptr inbounds nuw i8, ptr %.05.i.i, i64 72 ; 2 uses
   %.not.i.i = icmp eq ptr %i.r, %i.c
   br i1 %.not.i.i, label %_ZSt8_DestroyIPN4ncnn3MatES1_EvT_S3_RSaIT0_E.exitthread-pre-split, label %.lr.ph.i.i, !llvm.loop !3
@@ -1263,7 +1264,7 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.be = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i.prol, i64 64
   store i64 0, ptr %i.be, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.013.i.i.i.i.i.prol, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bd, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bd, i8 0, i64 28, i1 false)
   %i.bf = add nsw i64 %.01012.i.i.i.i.i.prol, -1  ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i.prol, i64 72 ; 3 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -1284,25 +1285,25 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.bj = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 64
   store i64 0, ptr %i.bj, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.013.i.i.i.i.i, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bi, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bi, i8 0, i64 28, i1 false)
   %i.bk = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 72
   %i.bl = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 104
   %i.bm = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 136
   store i64 0, ptr %i.bm, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bk, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bl, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bl, i8 0, i64 28, i1 false)
   %i.bn = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 144
   %i.bo = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 176
   %i.bp = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 208
   store i64 0, ptr %i.bp, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bn, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bo, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bo, i8 0, i64 28, i1 false)
   %i.bq = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 216
   %i.br = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 248
   %i.bs = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 280
   store i64 0, ptr %i.bs, align 8, !tbaa !39
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.bq, i8 0, i64 28, i1 false), !tbaa !21
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.br, i8 0, i64 28, i1 false), !tbaa !21
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.br, i8 0, i64 28, i1 false)
   %i.bt = add nsw i64 %.01012.i.i.i.i.i, -4       ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 288 ; 2 uses
   %.not.i.i.i.i.i.3 = icmp eq i64 %i.bt, 0
@@ -1341,7 +1342,8 @@ _ZNSt12_Vector_baseIN4ncnn3MatESaIS1_EEC2EmRKS2_.exit.i: ; preds = %_ZNSt6vector
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ca, i64 24
   %i.cg = load i32, ptr %i.cf, align 8, !tbaa !34, !noalias !93
   %i.ch = mul nsw i32 %i.cg, %i.ce                ; 2 uses
-  %.sroa.31.52.vec.insert174 = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.ch, i64 1
+  %.sroa.31.52.vec.insert174 = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.ch, i64 1
+  %.sroa.31.48.vecblend = shufflevector <4 x i32> %.sroa.31.52.vec.insert174, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.ci = sext i32 %i.ch to i64
   %i.cj = add nsw i64 %i.ci, 3
   %i.ck = and i64 %i.cj, 4611686018427387900
@@ -1410,7 +1412,7 @@ bb.e:                                             ; preds = %.lr.ph
 bb.f:                                             ; preds = %.lr.ph, %.noexc, %bb.c, %bb.d, %bb.e
   %.sroa.53175.0 = phi i64 [ %i.ee, %bb.e ], [ %i.ck, %.noexc ], [ %i.cx, %bb.c ], [ %i.dm, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.48.0 = phi i32 [ %i.dx, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ %i.dg, %bb.d ], [ 0, %.lr.ph ]
-  %.sroa.31.0 = phi <4 x i32> [ %.sroa.31.52.vec.insert, %bb.e ], [ %.sroa.31.52.vec.insert174, %.noexc ], [ %.sroa.31.52.vec.insert172, %bb.c ], [ %.sroa.31.52.vec.insert170, %bb.d ], [ zeroinitializer, %.lr.ph ]
+  %.sroa.31.0 = phi <4 x i32> [ %.sroa.31.52.vec.insert, %bb.e ], [ %.sroa.31.48.vecblend, %.noexc ], [ %.sroa.31.52.vec.insert172, %bb.c ], [ %.sroa.31.52.vec.insert170, %bb.d ], [ zeroinitializer, %.lr.ph ]
   %.sroa.13.0 = phi i64 [ 4, %bb.e ], [ 4, %.noexc ], [ 4, %bb.c ], [ 4, %bb.d ], [ 0, %.lr.ph ]
   %.sroa.18.0 = phi i32 [ 1, %bb.e ], [ 1, %.noexc ], [ 1, %bb.c ], [ 1, %bb.d ], [ 0, %.lr.ph ]
   %i.ef = load ptr, ptr %4, align 8, !tbaa !24
@@ -1532,7 +1534,7 @@ _ZSt8_DestroyIN4ncnn3MatEEvPT_.exit.i.i.i:        ; preds = %bb.q, %bb.p, %bb.o,
   %i.ft = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 64
   store i64 0, ptr %i.ft, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.05.i.i.i, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.fs, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.fs, i8 0, i64 20, i1 false)
   %i.fu = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 72 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.fu, %i.ff
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPN4ncnn3MatES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !3
@@ -1644,7 +1646,7 @@ _ZN4ncnn3Mat7releaseEv.exit82:                    ; preds = %bb.ae, %bb.ad, %bb.
   %i.hh = getelementptr inbounds nuw i8, ptr %i.y, i64 64 ; 2 uses
   store i64 0, ptr %i.hh, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.y, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.hf, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.hf, i8 0, i64 20, i1 false)
   %i.hi = load <2 x ptr>, ptr %i.x, align 8, !tbaa !50
   store <2 x ptr> %i.hi, ptr %i.y, align 8, !tbaa !50
   %i.hj = load i64, ptr %i.ah, align 8, !tbaa !33
@@ -1744,7 +1746,7 @@ _ZN4ncnn3Mat7releaseEv.exit85:                    ; preds = %bb.ap, %bb.ao, %bb.
   %i.iy = getelementptr inbounds nuw i8, ptr %i.y, i64 64 ; 2 uses
   store i64 0, ptr %i.iy, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.y, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.iw, i8 0, i64 20, i1 false), !tbaa !29
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.iw, i8 0, i64 20, i1 false)
   %i.iz = load <2 x ptr>, ptr %i.x, align 8, !tbaa !50
   store <2 x ptr> %i.iz, ptr %i.y, align 8, !tbaa !50
   %i.ja = load i64, ptr %i.ah, align 8, !tbaa !33
@@ -2147,7 +2149,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #6
   store i64 0, ptr %i.u, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %12, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %12, i32 noundef %i.an, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %.noexc29 unwind label %bb.ba
 
@@ -2155,7 +2157,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #6
   store i64 0, ptr %i.x, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %13, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %13, i32 noundef %i.an, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit.i unwind label %bb.p
 
@@ -2558,7 +2560,7 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
   store i64 0, ptr %i.aa, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %10, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %10, i32 noundef %i.an, i64 noundef 4, ptr noundef null)
           to label %.noexc49 unwind label %bb.ba
 
@@ -2566,7 +2568,7 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
   store i64 0, ptr %i.ad, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %11, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %11, i32 noundef %i.an, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit.i unwind label %bb.ao
 
@@ -2969,7 +2971,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #6
   store i64 0, ptr %i.u, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %14, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %14, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %.noexc29 unwind label %bb.di
 
@@ -2977,7 +2979,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #6
   store i64 0, ptr %i.x, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %15, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %15, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit307.i unwind label %bb.ab
 
@@ -2985,7 +2987,7 @@ _ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit307.i:      ; preds = %.noexc29
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #6
   store i64 0, ptr %i.aa, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %16, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %16, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit305.i unwind label %bb.ac
 
@@ -2993,7 +2995,7 @@ _ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit305.i:      ; preds = %_ZN4ncnn3MatC2EimiP
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #6
   store i64 0, ptr %i.ad, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %17, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %17, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit.i unwind label %bb.ad
 
@@ -3396,7 +3398,7 @@ bb.bf:                                            ; preds = %bb.be
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
   store i64 0, ptr %i.ag, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %10, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.af, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.af, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %10, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %.noexc50 unwind label %bb.di
 
@@ -3404,7 +3406,7 @@ bb.bf:                                            ; preds = %bb.be
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
   store i64 0, ptr %i.aj, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %11, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ai, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ai, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %11, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit325.i unwind label %bb.ce
 
@@ -3412,7 +3414,7 @@ _ZN4ncnn3MatC2EimPNS_9AllocatorE.exit325.i:       ; preds = %.noexc50
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #6
   store i64 0, ptr %i.am, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %12, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.al, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.al, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %12, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit323.i unwind label %bb.cf
 
@@ -3420,7 +3422,7 @@ _ZN4ncnn3MatC2EimPNS_9AllocatorE.exit323.i:       ; preds = %_ZN4ncnn3MatC2EimPN
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #6
   store i64 0, ptr %i.ap, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %13, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ao, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ao, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %13, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit.i unwind label %bb.cg
 
@@ -3823,7 +3825,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #6
   store i64 0, ptr %i.u, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %12, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %12, i32 noundef %i.an, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %.noexc29 unwind label %bb.ba
 
@@ -3831,7 +3833,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #6
   store i64 0, ptr %i.x, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %13, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %13, i32 noundef %i.an, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit.i unwind label %bb.p
 
@@ -4234,7 +4236,7 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
   store i64 0, ptr %i.aa, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %10, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %10, i32 noundef %i.an, i64 noundef 4, ptr noundef null)
           to label %.noexc50 unwind label %bb.ba
 
@@ -4242,7 +4244,7 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
   store i64 0, ptr %i.ad, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %11, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %11, i32 noundef %i.an, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit.i unwind label %bb.ao
 
@@ -4645,7 +4647,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #6
   store i64 0, ptr %i.u, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %14, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.t, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %14, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %.noexc29 unwind label %bb.dj
 
@@ -4653,7 +4655,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat7chann
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #6
   store i64 0, ptr %i.x, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %15, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.w, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %15, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit343.i unwind label %bb.ab
 
@@ -4661,7 +4663,7 @@ _ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit343.i:      ; preds = %.noexc29
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #6
   store i64 0, ptr %i.aa, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %16, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.z, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %16, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit341.i unwind label %bb.ac
 
@@ -4669,7 +4671,7 @@ _ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit341.i:      ; preds = %_ZN4ncnn3MatC2EimiP
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #6
   store i64 0, ptr %i.ad, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %17, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ac, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimiPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %17, i32 noundef %i.az, i64 noundef 16, i32 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimiPNS_9AllocatorE.exit.i unwind label %bb.ad
 
@@ -5072,7 +5074,7 @@ bb.bg:                                            ; preds = %bb.bf
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #6
   store i64 0, ptr %i.ag, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %10, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.af, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.af, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %10, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %.noexc49 unwind label %bb.dj
 
@@ -5080,7 +5082,7 @@ bb.bg:                                            ; preds = %bb.bf
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #6
   store i64 0, ptr %i.aj, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %11, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ai, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ai, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %11, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit325.i unwind label %bb.cf
 
@@ -5088,7 +5090,7 @@ _ZN4ncnn3MatC2EimPNS_9AllocatorE.exit325.i:       ; preds = %.noexc49
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #6
   store i64 0, ptr %i.am, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %12, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.al, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.al, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %12, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit323.i unwind label %bb.cg
 
@@ -5096,7 +5098,7 @@ _ZN4ncnn3MatC2EimPNS_9AllocatorE.exit323.i:       ; preds = %_ZN4ncnn3MatC2EimPN
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #6
   store i64 0, ptr %i.ap, align 8, !tbaa !39
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %13, i8 0, i64 28, i1 false), !tbaa !21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ao, i8 0, i64 28, i1 false), !tbaa !21
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.ao, i8 0, i64 28, i1 false)
   invoke void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %13, i32 noundef %i.az, i64 noundef 4, ptr noundef null)
           to label %_ZN4ncnn3MatC2EimPNS_9AllocatorE.exit.i unwind label %bb.ch
 

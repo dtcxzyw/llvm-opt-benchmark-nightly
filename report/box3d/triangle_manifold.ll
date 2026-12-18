@@ -205,7 +205,7 @@ b3MakePlaneFromPoints.exit:                       ; preds = %bb.b, %bb.c
   %i.ak = fmul float %.sroa.5.0.i.i, %.sroa.2269.0.copyload
   %i.al = fadd float %i.ak, %i.aj
   %i.am = fsub float %i.al, %i.af                 ; 3 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %10, i64 4 ; 7 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %10, i64 4 ; 11 uses
   %i.ao = load i8, ptr %i.an, align 4, !tbaa !44  ; 2 uses
   %i.ap = icmp eq i8 %i.ao, 1
   br i1 %i.ap, label %bb.d, label %bb.f
@@ -368,7 +368,8 @@ bb.m:                                             ; preds = %bb.l
 
 .critedge:                                        ; preds = %bb.m, %bb.l
   store i32 0, ptr %i.a, align 8, !tbaa !14
-  store i64 0, ptr %10, align 4
+  store float 0.000000e+00, ptr %10, align 4, !tbaa !15
+  store i32 0, ptr %i.an, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #9
   br label %bb.ai
 
@@ -473,7 +474,8 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %.critedge460, %bb.p
   store i32 0, ptr %i.a, align 8, !tbaa !14
-  store i64 0, ptr %10, align 4
+  store float 0.000000e+00, ptr %10, align 4, !tbaa !15
+  store i32 0, ptr %i.an, align 4
   br label %bb.ai
 
 bb.u:                                             ; preds = %bb.j
@@ -647,7 +649,8 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.iz, label %.critedge467, label %.critedge465
 
 .critedge467:                                     ; preds = %bb.v, %bb.z, %bb.y, %bb.u
-  store i64 0, ptr %10, align 4
+  store float 0.000000e+00, ptr %10, align 4, !tbaa !15
+  store i32 0, ptr %i.an, align 4
   br label %bb.ai
 
 bb.aa:                                            ; preds = %bb.j
@@ -835,9 +838,7 @@ bb.ai:                                            ; preds = %.critedge, %.crited
 
 bb.aj:                                            ; preds = %bb.ai
   store float %i.lv, ptr %10, align 4, !tbaa !45
-  store i8 2, ptr %i.an, align 4, !tbaa !44
-  %30 = getelementptr inbounds nuw i8, ptr %10, i64 5
-  store i8 0, ptr %30, align 1, !tbaa !53
+  store i16 2, ptr %i.an, align 4
   %i.lx = trunc i32 %i.lo to i8
   %i.ly = getelementptr inbounds nuw i8, ptr %10, i64 6
   store i8 %i.lx, ptr %i.ly, align 2, !tbaa !54
@@ -1205,7 +1206,8 @@ b3GetTriangleFeature.exit:                        ; preds = %bb.ba, %._crit_edge
   br label %bb.bd
 
 bb.bd:                                            ; preds = %b3GetTriangleFeature.exit, %bb.az
-  store i64 0, ptr %10, align 4
+  store float 0.000000e+00, ptr %10, align 4, !tbaa !15
+  store i32 0, ptr %i.an, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #9
@@ -1404,7 +1406,9 @@ b3Normalize.exit:                                 ; preds = %bb.e, %bb.f
   br i1 %i.cj, label %bb.e, label %bb.d, !llvm.loop !101
 
 bb.g:                                             ; preds = %bb.d
-  store i64 0, ptr %4, align 4
+  store float 0.000000e+00, ptr %4, align 4, !tbaa !15
+  %.sroa.220.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 4
+  store i32 0, ptr %.sroa.220.0..sroa_idx, align 4
   br label %bb.n
 
 bb.h:                                             ; preds = %bb.d
@@ -1492,7 +1496,9 @@ bb.k:                                             ; preds = %._crit_edge, %._cri
   br i1 %i.dr, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  store i64 0, ptr %4, align 4
+  store float 0.000000e+00, ptr %4, align 4, !tbaa !15
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 4
+  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k
@@ -1709,9 +1715,11 @@ b3Normalize.exit:                                 ; preds = %bb.b, %bb.c
   br i1 %i.dc, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %b3Normalize.exit
-  %i.dd = getelementptr inbounds nuw i8, ptr %4, i64 12
-  store i64 0, ptr %5, align 4
-  %i.de = load float, ptr %i.dd, align 4, !tbaa !39
+  store float 0.000000e+00, ptr %5, align 4, !tbaa !15
+  %i.dd = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i32 0, ptr %i.dd, align 4
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 12
+  %i.de = load float, ptr %9, align 4, !tbaa !39
   br label %bb.j
 
 bb.e:                                             ; preds = %b3Normalize.exit
@@ -1819,7 +1827,9 @@ bb.g:                                             ; preds = %.lr.ph.split, %bb.f
 
 bb.h:                                             ; preds = %._crit_edge
   store i32 0, ptr %i.a, align 8, !tbaa !14
-  store i64 0, ptr %5, align 4
+  store float 0.000000e+00, ptr %5, align 4, !tbaa !15
+  %.sroa.25.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i32 0, ptr %.sroa.25.0..sroa_idx, align 4
   br label %bb.j
 
 bb.i:                                             ; preds = %._crit_edge
@@ -1911,7 +1921,9 @@ bb.a:
   br i1 %or.cond11, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i64 0, ptr %7, align 4
+  store float 0.000000e+00, ptr %7, align 4, !tbaa !15
+  %.sroa.245.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 4
+  store i32 0, ptr %.sroa.245.0..sroa_idx, align 4
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a

@@ -203,19 +203,20 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @_glfw, i64 1848), i8 0, i64 40, i1 false)
-  store <4 x i32> <i32 196609, i32 221185, i32 1, i32 0>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 1832), align 8
+  store i64 949982341562369, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 1832), align 8
+  store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 1840), align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1096) getelementptr inbounds nuw (i8, ptr @_glfw, i64 736), i8 0, i64 1096, i1 false)
-  store <4 x i32> splat (i32 1), ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 752), align 8
+  store i64 4294967297, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 752), align 8
+  store i64 4294967297, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 760), align 8
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 768), align 8
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 780), align 4
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 784), align 8
-  store i32 -2147483648, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 728), align 8
-  store i32 -2147483648, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 732), align 4
+  store i64 -9223372034707292160, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 728), align 8
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 796), align 4
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) getelementptr inbounds nuw (i8, ptr @_glfw, i64 680), i8 0, i64 48, i1 false)
-  store <4 x i32> splat (i32 8), ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 656), align 8
-  store i32 24, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 672), align 8
-  store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 676), align 4
+  store i64 34359738376, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 656), align 8
+  store i64 34359738376, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 664), align 8
+  store i64 34359738392, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 672), align 8
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 712), align 8
   store i32 -1, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 1888), align 8
   br label %bb.d

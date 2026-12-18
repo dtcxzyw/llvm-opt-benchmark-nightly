@@ -205,7 +205,9 @@ bb.a:
   %i.k = and i16 %i.j, -4096
   store i16 %i.k, ptr %i.i, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 114
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.l, align 2, !tbaa !51
+  store i16 257, ptr %i.l, align 2
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 116
+  store i16 0, ptr %2, align 4
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 120
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false), !tbaa !101
@@ -213,7 +215,9 @@ bb.a:
   %i.p = and i16 %i.o, -4096
   store i16 %i.p, ptr %i.n, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 138
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.q, align 2, !tbaa !51
+  store i16 257, ptr %i.q, align 2
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 140
+  store i16 0, ptr %3, align 4
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !tbaa !101
@@ -221,7 +225,9 @@ bb.a:
   %i.u = and i16 %i.t, -4096
   store i16 %i.u, ptr %i.s, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 162
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.v, align 2, !tbaa !51
+  store i16 257, ptr %i.v, align 2
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 164
+  store i16 0, ptr %4, align 4
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false), !tbaa !101
@@ -229,10 +235,12 @@ bb.a:
   %i.z = and i16 %i.y, -4096
   store i16 %i.z, ptr %i.x, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 186
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.aa, align 2, !tbaa !51
+  store i16 257, ptr %i.aa, align 2
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 188
+  store i16 0, ptr %5, align 4
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 212
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, i8 0, i64 20, i1 false), !tbaa !51
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, i8 0, i64 20, i1 false)
   store <4 x float> <float 1.000000e+00, float 0.000000e+00, float 0.000000e+00, float 0.000000e+00>, ptr %i.ac, align 4, !tbaa !113
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 228
   store i16 3857, ptr %i.ad, align 4

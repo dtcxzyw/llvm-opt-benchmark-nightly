@@ -38,25 +38,23 @@ bb.a:
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 84
   store i32 %4, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !8
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i32 0, ptr %.sroa.14.0..sroa_idx, align 8, !tbaa !8
-  %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 92
-  store i32 0, ptr %.sroa.15.0..sroa_idx, align 4, !tbaa !8
+  store i64 0, ptr %.sroa.14.0..sroa_idx, align 8
   %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
   store i32 0, ptr %.sroa.16.0..sroa_idx, align 8, !tbaa !8
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 100
   store i32 %5, ptr %.sroa.17.0..sroa_idx, align 4, !tbaa !8
   %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 104
-  store i32 0, ptr %.sroa.18.0..sroa_idx, align 8, !tbaa !8
-  %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i32 -1, ptr %.sroa.19.0..sroa_idx, align 4, !tbaa !8
-  %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i32 0, ptr %.sroa.20.0..sroa_idx, align 8, !tbaa !8
-  %.sroa.21.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 116
-  store i8 %2, ptr %.sroa.21.0..sroa_idx, align 4, !tbaa !20
-  %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 117
-  store <4 x i8> <i8 0, i8 0, i8 0, i8 3>, ptr %.sroa.22.0..sroa_idx, align 1, !tbaa !20
-  %.sroa.26.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 121
-  store i8 3, ptr %.sroa.26.0..sroa_idx, align 1, !tbaa !20
+  store i64 -4294967296, ptr %.sroa.18.0..sroa_idx, align 8
+  %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store i32 0, ptr %.sroa.19.0..sroa_idx, align 8, !tbaa !8
+  %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 116
+  store i8 %2, ptr %.sroa.20.0..sroa_idx, align 4, !tbaa !20
+  %.sroa.21.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 117
+  store i8 0, ptr %.sroa.21.0..sroa_idx, align 1, !tbaa !20
+  %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 118
+  store i16 0, ptr %.sroa.22.0..sroa_idx, align 2
+  %.sroa.26.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 120
+  store i16 771, ptr %.sroa.26.0..sroa_idx, align 8
   %.sroa.27.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 122
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.27.0..sroa_idx, i8 0, i64 6, i1 false), !tbaa.struct !22
   ret void

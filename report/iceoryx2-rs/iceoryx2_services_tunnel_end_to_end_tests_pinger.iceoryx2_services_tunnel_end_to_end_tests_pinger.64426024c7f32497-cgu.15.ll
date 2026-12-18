@@ -202,8 +202,12 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 312
   store i32 2, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 5648
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 112
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.g, i8 0, i64 7, i1 false)
+  store i32 0, ptr %i.g, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 5652
+  store i16 0, ptr %2, align 4
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 5654
+  store i8 0, ptr %i.h, align 2
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   %i.j = load i64, ptr %i.i, align 8, !noundef !5
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 160
@@ -214,7 +218,7 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 3800
   store i32 1, ptr %i.p, align 8
   %.sroa.45.sroa.3.0..sroa.45.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 3808
-  %i.q = load <2 x i64>, ptr %i.h, align 8
+  %i.q = load <2 x i64>, ptr %3, align 8
   store <2 x i64> %i.q, ptr %.sroa.45.sroa.3.0..sroa.45.0..sroa_idx.sroa_idx, align 8
   %.sroa.45.sroa.5.0..sroa.45.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 3824
   store i64 %i.j, ptr %.sroa.45.sroa.5.0..sroa.45.0..sroa_idx.sroa_idx, align 8
@@ -264,8 +268,12 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 312
   store i32 2, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 5648
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 112
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.g, i8 0, i64 7, i1 false)
+  store i32 0, ptr %i.g, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 5652
+  store i16 0, ptr %2, align 4
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 5654
+  store i8 0, ptr %i.h, align 2
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   %i.j = load i64, ptr %i.i, align 8, !noundef !5
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 160
@@ -276,7 +284,7 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 3800
   store i32 1, ptr %i.p, align 8
   %.sroa.45.sroa.3.0..sroa.45.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 3808
-  %i.q = load <2 x i64>, ptr %i.h, align 8
+  %i.q = load <2 x i64>, ptr %3, align 8
   store <2 x i64> %i.q, ptr %.sroa.45.sroa.3.0..sroa.45.0..sroa_idx.sroa_idx, align 8
   %.sroa.45.sroa.5.0..sroa.45.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 3824
   store i64 %i.j, ptr %.sroa.45.sroa.5.0..sroa.45.0..sroa_idx.sroa_idx, align 8

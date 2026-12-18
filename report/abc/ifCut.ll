@@ -204,9 +204,8 @@ bb.b:                                             ; preds = %bb.a
 Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
   %.0.i.neg = phi i64 [ %.neg31, %bb.b ], [ 1, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
-  %i.f = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #24 ; 6 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 4 ; 2 uses
-  store i32 100, ptr %i.f, align 8, !tbaa !75
+  %i.f = call noalias noundef dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #24 ; 6 uses
+  store i64 100, ptr %i.f, align 8
   %i.g = call noalias dereferenceable_or_null(400) ptr @malloc(i64 noundef 400) #24
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   store ptr %i.g, ptr %i.h, align 8, !tbaa !67
@@ -215,13 +214,17 @@ Abc_Clock.exit:                                   ; preds = %bb.a, %bb.b
   %i.k = getelementptr i8, ptr %i.j, i64 4
   %.val2632 = load i32, ptr %i.k, align 4, !tbaa !73
   %i.l = icmp sgt i32 %.val2632, 0
-  br i1 %i.l, label %.lr.ph.a, label %.critedge
+  br i1 %i.l, label %.lr.ph, label %.critedge
 
-.lr.ph.a:                                         ; preds = %Abc_Clock.exit, %bb.e
-  %i.m = phi ptr [ %i.ab, %bb.e ], [ %i.j, %Abc_Clock.exit ] ; 3 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.e ], [ 0, %Abc_Clock.exit ] ; 2 uses
-  %.035 = phi i32 [ %.1, %bb.e ], [ 0, %Abc_Clock.exit ] ; 3 uses
-  %.01934 = phi i32 [ %.120, %bb.e ], [ 0, %Abc_Clock.exit ] ; 3 uses
+.lr.ph:                                           ; preds = %Abc_Clock.exit
+  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 4 ; 2 uses
+  br label %.lr.ph.a
+
+.lr.ph.a:                                         ; preds = %.lr.ph, %bb.e
+  %i.m = phi ptr [ %i.j, %.lr.ph ], [ %i.ab, %bb.e ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 2 uses
+  %.035 = phi i32 [ 0, %.lr.ph ], [ %.1, %bb.e ]  ; 3 uses
+  %.01934 = phi i32 [ 0, %.lr.ph ], [ %.120, %bb.e ] ; 3 uses
   %i.n = getelementptr i8, ptr %i.m, i64 8
   %.val = load ptr, ptr %i.n, align 8, !tbaa !55
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %.val, i64 %indvars.iv

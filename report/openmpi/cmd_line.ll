@@ -204,7 +204,7 @@ define noalias ptr @opal_cmd_line_get_usage_msg(ptr noundef %0) local_unnamed_ad
 bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
   %i.b = alloca ptr, align 8                      ; 9 uses
-  %i.c = alloca [153 x i8], align 16              ; 38 uses
+  %i.c = alloca [153 x i8], align 16              ; 39 uses
   %i.d = alloca [152 x i8], align 16              ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
@@ -390,39 +390,50 @@ bb.w:                                             ; preds = %bb.v
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(153) %i.c, i8 0, i64 153, i1 false)
   %i.ch = getelementptr inbounds nuw i8, ptr %i.ba, i64 40
   %i.ci = load i8, ptr %i.ch, align 8, !tbaa !22  ; 2 uses
-  %.not118 = icmp ne i8 %i.ci, 0                  ; 4 uses
-  %storemerge188 = select i1 %.not118, i8 45, i8 32
-  %storemerge = select i1 %.not118, i8 %i.ci, i8 32
-  store i8 %storemerge188, ptr %i.c, align 16, !tbaa !25
-  store i8 %storemerge, ptr %i.aw, align 1, !tbaa !25
-  %1 = getelementptr inbounds nuw i8, ptr %i.ba, i64 48 ; 2 uses
-  %2 = load ptr, ptr %1, align 8, !tbaa !27
-  %.not119.a = icmp eq ptr %2, null
-  br i1 %.not119.a, label %bb.y, label %bb.x
+  %.not119.a = icmp eq i8 %i.ci, 0
+  br i1 %.not119.a, label %2, label %1
 
-bb.x:                                             ; preds = %bb.w
-  %i.cj = select i1 %.not118, i8 124, i8 32
+1:                                                ; preds = %bb.w
+  store i8 45, ptr %i.c, align 16, !tbaa !25
+  store i8 %i.ci, ptr %i.aw, align 1, !tbaa !25
+  br label %3
+
+2:                                                ; preds = %bb.w
+  store i16 8224, ptr %i.c, align 16
+  br label %3
+
+3:                                                ; preds = %2, %1
+  %.0 = phi i8 [ 1, %1 ], [ 0, %2 ]               ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %i.ba, i64 48 ; 2 uses
+  %5 = load ptr, ptr %4, align 8, !tbaa !27
+  %.not119 = icmp eq ptr %5, null
+  br i1 %.not119, label %bb.y, label %bb.x
+
+bb.x:                                             ; preds = %3
+  %6 = trunc nuw i8 %.0 to i1
+  %i.cj = select i1 %6, i8 124, i8 32
   store i8 %i.cj, ptr %i.ax, align 2, !tbaa !25
   %i.ck = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #20
   %i.cl = sub i64 152, %i.ck
   %i.cm = call ptr @strncat(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull @.str.10, i64 noundef %i.cl) #19 ; 0 uses
-  %i.cn = load ptr, ptr %1, align 8, !tbaa !27
+  %i.cn = load ptr, ptr %4, align 8, !tbaa !27
   %i.co = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #20
   %i.cp = sub i64 152, %i.co
   %i.cq = call ptr @strncat(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef %i.cn, i64 noundef %i.cp) #19 ; 0 uses
   br label %bb.y
 
-bb.y:                                             ; preds = %bb.x, %bb.w
-  %.1 = phi i1 [ true, %bb.x ], [ %.not118, %bb.w ]
+bb.y:                                             ; preds = %bb.x, %3
+  %.1 = phi i8 [ 1, %bb.x ], [ %.0, %3 ]
   %i.cr = getelementptr inbounds nuw i8, ptr %i.ba, i64 56 ; 2 uses
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !28
   %.not120 = icmp eq ptr %i.cs, null
   br i1 %.not120, label %bb.aa, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
+  %7 = trunc nuw i8 %.1 to i1
   %i.ct = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #20
   %i.cu = sub i64 152, %i.ct
-  %.str.11..str.12 = select i1 %.1, ptr @.str.11, ptr @.str.12
+  %.str.11..str.12 = select i1 %7, ptr @.str.11, ptr @.str.12
   %i.cv = call ptr @strncat(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull %.str.11..str.12, i64 noundef %i.cu) #19 ; 0 uses
   %i.cw = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.c) #20
   %i.cx = sub i64 152, %i.cw

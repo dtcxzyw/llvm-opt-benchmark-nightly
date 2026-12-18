@@ -128,21 +128,24 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 define internal fastcc void @init_rs() unnamed_addr #2 {
 bb.a:
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 4), align 4
+  store i64 8589934593, ptr @Alpha_to, align 16
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 8), align 8
   store i32 2, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 16), align 16
-  store <4 x i32> <i32 1, i32 2, i32 4, i32 8>, ptr @Alpha_to, align 16
+  store i64 34359738372, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 8), align 8
   store i32 3, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 32), align 16
   store i32 4, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 64), align 16
   store i32 29, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 32), align 16
+  store i64 137438953488, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 16), align 16
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 128), align 16
   store i32 6, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 256), align 16
-  store <4 x i32> <i32 16, i32 32, i32 64, i32 128>, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 16), align 16
+  store i64 549755813952, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 24), align 8
   store i32 7, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 512), align 16
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @Index_of, i64 116), align 4
+  %load_initial = load i32, ptr getelementptr inbounds nuw (i8, ptr @Alpha_to, i64 32), align 16
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.e, %bb.a
-  %store_forwarded = phi i32 [ 29, %bb.a ], [ %storemerge.i, %bb.e ] ; 3 uses
+  %store_forwarded = phi i32 [ %load_initial, %bb.a ], [ %storemerge.i, %bb.e ] ; 3 uses
   %indvars.iv.i = phi i64 [ 9, %bb.a ], [ %indvars.iv.next.i, %bb.e ] ; 3 uses
   %i.a = getelementptr [4 x i8], ptr @Alpha_to, i64 %indvars.iv.i
   %.not.i = icmp slt i32 %store_forwarded, 128

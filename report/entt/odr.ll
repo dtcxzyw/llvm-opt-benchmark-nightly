@@ -40,7 +40,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 define linkonce_odr hidden void @_ZNSt12__shared_ptrIN4entt8meta_ctxELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %0) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 7 uses
   %.not.i = icmp eq ptr %i.b, null
   br i1 %.not.i, label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, label %bb.b
 
@@ -52,9 +52,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.c, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 0, ptr %1, align 4, !tbaa !19
+  store i64 0, ptr %i.c, align 8
   %i.g = load ptr, ptr %i.b, align 8, !tbaa !9
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.i = load ptr, ptr %i.h, align 8
@@ -82,7 +80,7 @@ bb.f:                                             ; preds = %bb.d
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i: ; preds = %bb.f, %bb.e
   %.0.i.i.i = phi i32 [ %i.f, %bb.e ], [ %i.o, %bb.f ]
   %i.p = icmp eq i32 %.0.i.i.i, 1
-  br i1 %i.p, label %bb.g, label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, !prof !20
+  br i1 %i.p, label %bb.g, label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, !prof !17
 
 bb.g:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #4
@@ -103,7 +101,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !9
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #4, !inline_history !21
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #4, !inline_history !18
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !10
   %.not.i = icmp eq i8 %i.e, 0
@@ -128,7 +126,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !9
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #4, !inline_history !21
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #4, !inline_history !18
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -162,9 +160,6 @@ attributes #4 = { nounwind }
 !14 = !{!"p1 _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !13, i64 0}
 !15 = !{!"_ZTSSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE", !14, i64 0}
 !16 = !{!15, !14, i64 0}
-!17 = !{!"_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !5, i64 8, !5, i64 12}
-!18 = !{!17, !5, i64 8}
-!19 = !{!17, !5, i64 12}
-!20 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!21 = distinct !{null}
+!17 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!18 = distinct !{null}
 end_hunk_0

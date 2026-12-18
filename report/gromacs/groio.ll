@@ -205,7 +205,9 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.z = phi i32 [ %i.q, %bb.e ], [ %.pre, %bb.f ]
   %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.aa, i8 0, i64 5, i1 false), !tbaa !63
+  store i32 0, ptr %i.aa, align 8
+  %27 = getelementptr inbounds nuw i8, ptr %4, i64 68
+  store i8 0, ptr %27, align 4, !tbaa !63
   store i8 0, ptr %i.c, align 1, !tbaa !18
   store i8 0, ptr %i.d, align 1, !tbaa !18
   %i.ab = icmp sgt i32 %i.z, 0
@@ -608,7 +610,7 @@ attributes #23 = { cold }
 !60 = distinct !{!60, i1 true, !"_ZNKSt10filesystem7__cxx114path6stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIT_T0_T1_EERKSA_"}
 !61 = distinct !{!61, !60, !"_ZNKSt10filesystem7__cxx114path6stringIcSt11char_traitsIcESaIcEEENSt7__cxx1112basic_stringIT_T0_T1_EERKSA_: argument 0"}
 !62 = distinct !{!62, !44}
-!63 = !{!30, !30, i64 0}
+!63 = !{!31, !30, i64 68}
 !64 = !{!45, !45, i64 0}
 !65 = !{!59}
 !66 = !{!61}
