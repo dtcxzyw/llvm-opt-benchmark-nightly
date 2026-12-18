@@ -205,7 +205,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep82 = getelementptr i8, ptr %1, i64 %i.ao
   %i.ap = sub nuw i64 %i.am, %.05569.us
   %i.aq = shl i64 %i.ap, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82, i8 0, i64 %i.aq, i1 false), !tbaa !2982
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82, i8 0, i64 range(i64 0, 513) %i.aq, i1 false), !tbaa !2982
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -220,7 +220,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep82.1 = getelementptr i8, ptr %1, i64 %i.au
   %i.av = sub nuw i64 %i.as, %.1.lcssa.us
   %i.aw = shl i64 %i.av, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82.1, i8 0, i64 %i.aw, i1 false), !tbaa !2982
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82.1, i8 0, i64 range(i64 0, 513) %i.aw, i1 false), !tbaa !2982
   br label %.loopexit63.us.1
 
 .loopexit63.us.1:                                 ; preds = %.lr.ph.us.preheader.1, %.loopexit63.us
@@ -250,7 +250,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep = getelementptr i8, ptr %1, i64 %i.bc
   %i.bd = sub nuw i64 %i.ba, %.05569
   %i.be = shl i64 %i.bd, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep, i8 0, i64 %i.be, i1 false), !tbaa !2982
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep, i8 0, i64 range(i64 0, 513) %i.be, i1 false), !tbaa !2982
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -339,7 +339,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader
   %scevgep82.epil = getelementptr i8, ptr %1, i64 %i.ca
   %i.cb = sub nuw i64 %i.by, %.05569.us.epil.init
   %i.cc = shl i64 %i.cb, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82.epil, i8 0, i64 %i.cc, i1 false), !tbaa !2982
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep82.epil, i8 0, i64 range(i64 0, 513) %i.cc, i1 false), !tbaa !2982
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit61, %.loopexit.loopexit.unr-lcssa, %.lr.ph.us.preheader.epil, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader, %.lr.ph73.preheader, %bb.o, %.preheader

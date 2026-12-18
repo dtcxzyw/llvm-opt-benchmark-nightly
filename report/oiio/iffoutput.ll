@@ -205,31 +205,29 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit:               ; preds = %bb.d, %.noexc, %bb.
 .preheader:                                       ; preds = %.preheader.lr.ph, %._crit_edge2158
   %i.el = phi i32 [ %i.ay, %.preheader.lr.ph ], [ %i.axt, %._crit_edge2158 ]
   %i.em = phi i32 [ %.pre, %.preheader.lr.ph ], [ %i.axu, %._crit_edge2158 ] ; 3 uses
+  %indvars.iv2404 = phi i64 [ 0, %.preheader.lr.ph ], [ %indvars.iv.next2405, %._crit_edge2158 ] ; 2 uses
   %.03602160 = phi i32 [ 0, %.preheader.lr.ph ], [ %i.axv, %._crit_edge2158 ] ; 2 uses
   %i.en = add i32 %i.em, 63
   %.not2167 = icmp ult i32 %i.en, 64
   br i1 %.not2167, label %._crit_edge2158, label %.lr.ph2157
 
 .lr.ph2157:                                       ; preds = %.preheader
-  %i.eo = shl nuw i32 %.03602160, 6               ; 15 uses
+  %i.eo = shl nuw i32 %.03602160, 6               ; 14 uses
   %i.ep = add nuw i32 %i.eo, 64
   %i.eq = trunc i32 %i.eo to i16
   %i.er = call i16 @llvm.bswap.i16(i16 %i.eq)     ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph2157, %bb.ha
-  %indvar = phi i64 [ 0, %.lr.ph2157 ], [ %indvar.next, %bb.ha ] ; 11 uses
-  %30 = phi i32 [ %i.em, %.lr.ph2157 ], [ %i.axp, %bb.ha ]
-  %.03472156.a = phi i32 [ 0, %.lr.ph2157 ], [ %i.axo, %bb.ha ] ; 2 uses
-  %31 = shl nuw nsw i64 %indvar, 6                ; 2 uses
-  %indvar.tr = trunc i64 %indvar to i32
-  %32 = shl i32 %indvar.tr, 6
-  %33 = shl nuw nsw i64 %indvar, 6                ; 2 uses
-  %indvar.tr3042 = trunc i64 %indvar to i32
-  %34 = shl i32 %indvar.tr3042, 6
-  %i.es = shl nuw i32 %.03472156.a, 6             ; 26 uses
+  %indvar = phi i64 [ 0, %.lr.ph2157 ], [ %indvar.next, %bb.ha ] ; 7 uses
+  %indvars.iv2398 = phi i64 [ 0, %.lr.ph2157 ], [ %indvars.iv.next2399, %bb.ha ] ; 8 uses
+  %.03472156.a = phi i32 [ %i.em, %.lr.ph2157 ], [ %i.axp, %bb.ha ]
+  %.03472156 = phi i32 [ 0, %.lr.ph2157 ], [ %i.axo, %bb.ha ] ; 2 uses
+  %indvar.tr = trunc i64 %indvars.iv2398 to i32
+  %indvar.tr3042 = trunc i64 %indvars.iv2398 to i32
+  %i.es = shl nuw i32 %.03472156, 6               ; 25 uses
   %i.et = add nuw i32 %i.es, 64
-  %.sroa.speculated1460 = call i32 @llvm.umin.i32(i32 %30, i32 %i.et)
+  %.sroa.speculated1460 = call i32 @llvm.umin.i32(i32 %.03472156.a, i32 %i.et)
   %i.eu = add i32 %.sroa.speculated1460, -1       ; 21 uses
   %i.ev = load i32, ptr %i.au, align 8, !tbaa !200
   %.sroa.speculated = call i32 @llvm.umin.i32(i32 %i.ev, i32 %i.ep) ; 2 uses
@@ -389,7 +387,7 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit563:            ; preds = %.noexc562, %bb.m
   %i.hj = zext i32 %i.eu to i64
   %i.hk = shl i64 %indvar, 6
   %i.hl = sub i64 %i.hj, %i.hk
-  %i.hm = xor i32 %34, -2
+  %i.hm = xor i32 %indvar.tr3042, -2
   br label %bb.p
 
 bb.o:                                             ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit
@@ -495,10 +493,10 @@ vector.memcheck2998:                              ; preds = %vector.scevcheck
   %i.iz = getelementptr i8, ptr %scevgep2995, i64 %.03172081
   %i.ja = getelementptr i8, ptr %i.iz, i64 %i.iy
   %i.jb = mul nuw i64 %i.hx, %i.ik                ; 2 uses
-  %i.jc = add i64 %33, %i.jb
+  %i.jc = add i64 %indvars.iv2398, %i.jb
   %i.jd = mul i64 %i.jc, %i.ii
   %i.je = getelementptr i8, ptr %invariant.gep2088, i64 %i.jd
-  %i.jf = add i64 %i.iy, %33
+  %i.jf = add i64 %i.iy, %indvars.iv2398
   %i.jg = add i64 %i.jf, %i.jb
   %i.jh = mul i64 %i.jg, %i.ii
   %i.ji = getelementptr i8, ptr %scevgep2994, i64 %i.jh
@@ -901,7 +899,7 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit629:            ; preds = %.noexc628, %.crited
   %i.xd = zext i32 %i.eu to i64
   %i.xe = shl i64 %indvar, 6
   %i.xf = sub i64 %i.xd, %i.xe
-  %i.xg = xor i32 %32, -2
+  %i.xg = xor i32 %indvar.tr, -2
   br label %bb.cc
 
 bb.cb:                                            ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit692
@@ -1017,10 +1015,10 @@ vector.memcheck3030:                              ; preds = %vector.scevcheck301
   %i.yy = getelementptr i8, ptr %scevgep3027, i64 %.03022045
   %i.yz = getelementptr i8, ptr %i.yy, i64 %i.yx
   %i.za = mul nuw i64 %i.xv, %i.yj                ; 2 uses
-  %i.zb = add i64 %31, %i.za
+  %i.zb = add i64 %indvars.iv2398, %i.za
   %i.zc = mul i64 %i.zb, %i.yg
   %i.zd = getelementptr i8, ptr %invariant.gep2050, i64 %i.zc
-  %i.ze = add i64 %i.yx, %31
+  %i.ze = add i64 %i.yx, %indvars.iv2398
   %i.zf = add i64 %i.ze, %i.za
   %i.zg = mul i64 %i.zf, %i.yg
   %i.zh = getelementptr i8, ptr %scevgep3026, i64 %i.zg
@@ -1423,6 +1421,8 @@ _ZNSt6vectorIhSaIhEE6resizeEm.exit779:            ; preds = %.noexc778, %bb.fb
   %i.aol = ptrtoint ptr %.sroa.01267.2 to i64
   %i.aom = sext i32 %i.ani to i64
   %i.aon = icmp sgt i32 %i.ani, 0
+  %30 = zext i32 %i.eu to i64
+  %31 = zext i32 %i.ew to i64
   %brmerge = select i1 %.not5322118, i1 true, i1 %.not5332111
   br label %bb.fc
 
@@ -1601,7 +1601,7 @@ bb.fq:                                            ; preds = %bb.fd
   br label %bb.fz
 
 .lr.ph2115:                                       ; preds = %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit786, %._crit_edge2116
-  %.02892120 = phi i32 [ %36, %._crit_edge2116 ], [ %i.eo, %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit786 ] ; 2 uses
+  %indvars.iv2406 = phi i64 [ %indvars.iv.next2407, %._crit_edge2116 ], [ %indvars.iv2404, %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit786 ] ; 3 uses
   %.02902119 = phi ptr [ %i.arz, %._crit_edge2116 ], [ %.sroa.01261.0, %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit786 ]
   %i.aqt = load ptr, ptr %i.s, align 8, !tbaa !154
   %i.aqu = load i32, ptr %i.al, align 4, !tbaa !207
@@ -1619,19 +1619,18 @@ bb.fq:                                            ; preds = %bb.fd
   %narrow.i.i.i826 = select i1 %.not.i.i.i825, i8 0, i8 %i.are
   %i.arf = zext nneg i8 %narrow.i.i.i826 to i64
   %i.arg = add nuw nsw i64 %i.arb, %i.arf
-  %35 = zext i32 %.02892120 to i64
-  %i.arh = mul nuw i64 %i.aqv, %35
+  %i.arh = mul nuw i64 %indvars.iv2406, %i.aqv
   %i.ari = mul i64 %i.arh, %i.arg
   %i.arj = getelementptr inbounds nuw i8, ptr %i.aqt, i64 %i.ari
   br label %bb.fr
 
 ._crit_edge2116:                                  ; preds = %bb.fr
-  %36 = add i32 %.02892120, 1                     ; 2 uses
-  %.not532 = icmp ugt i32 %36, %i.ew
-  br i1 %.not532, label %._crit_edge2122.split, label %.lr.ph2115, !llvm.loop !463
+  %indvars.iv.next2407 = add nuw nsw i64 %indvars.iv2406, 1
+  %.not532.not = icmp samesign ult i64 %indvars.iv2406, %31
+  br i1 %.not532.not, label %.lr.ph2115, label %._crit_edge2122.split, !llvm.loop !463
 
 bb.fr:                                            ; preds = %.lr.ph2115, %bb.fr
-  %.02882113 = phi i32 [ %i.es, %.lr.ph2115 ], [ %38, %bb.fr ] ; 2 uses
+  %indvars.iv2400 = phi i64 [ %indvars.iv2398, %.lr.ph2115 ], [ %indvars.iv.next2401, %bb.fr ] ; 3 uses
   %.12912112 = phi ptr [ %.02902119, %.lr.ph2115 ], [ %i.arz, %bb.fr ] ; 2 uses
   %i.ark = load i8, ptr %i.w, align 8, !tbaa !204
   %i.arl = lshr i8 %i.ark, 3
@@ -1646,17 +1645,16 @@ bb.fr:                                            ; preds = %.lr.ph2115, %bb.fr
   %narrow.i.i828 = select i1 %.not.i.i827, i8 0, i8 %i.ars
   %i.art = zext nneg i8 %narrow.i.i828 to i64
   %i.aru = add nuw nsw i64 %i.arp, %i.art
-  %37 = zext i32 %.02882113 to i64
-  %i.arv = mul nuw nsw i64 %i.aru, %37
+  %i.arv = mul nuw nsw i64 %i.aru, %indvars.iv2400
   %i.arw = getelementptr inbounds nuw i8, ptr %i.arj, i64 %i.arv
   %i.arx = getelementptr inbounds nuw i8, ptr %i.arw, i64 %i.arp
   %i.ary = getelementptr inbounds nuw i8, ptr %i.arx, i64 %indvars.iv2398.a
   %.0.copyload = load i8, ptr %i.ary, align 1
   %i.arz = getelementptr inbounds nuw i8, ptr %.12912112, i64 1 ; 2 uses
   store i8 %.0.copyload, ptr %.12912112, align 1, !tbaa !150
-  %38 = add i32 %.02882113, 1                     ; 2 uses
-  %.not533 = icmp ugt i32 %38, %i.eu
-  br i1 %.not533, label %._crit_edge2116, label %bb.fr, !llvm.loop !464
+  %indvars.iv.next2401 = add nuw nsw i64 %indvars.iv2400, 1
+  %.not533.not = icmp samesign ult i64 %indvars.iv2400, %30
+  br i1 %.not533.not, label %bb.fr, label %._crit_edge2116, !llvm.loop !464
 
 .loopexit:                                        ; preds = %bb.fp, %._crit_edge2122.split
   %.0.lcssa.i787 = phi ptr [ %i.aot, %._crit_edge2122.split ], [ %.1.i794, %bb.fp ]
@@ -2059,11 +2057,12 @@ _ZNSt6vectorIhSaIhEED2Ev.exit846.thread:          ; preds = %_ZNSt6vectorIhSaIhE
   br label %_ZNSt6vectorIhSaIhEED2Ev.exit760
 
 bb.ha:                                            ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit884, %bb.ev
-  %i.axo = add nuw nsw i32 %.03472156.a, 1        ; 2 uses
+  %i.axo = add nuw nsw i32 %.03472156, 1          ; 2 uses
   %i.axp = load i32, ptr %i.al, align 4, !tbaa !211 ; 3 uses
   %i.axq = add i32 %i.axp, 63
   %i.axr = lshr i32 %i.axq, 6
   %i.axs = icmp samesign ult i32 %i.axo, %i.axr
+  %indvars.iv.next2399 = add nuw nsw i64 %indvars.iv2398, 64
   %indvar.next = add i64 %indvar, 1
   br i1 %i.axs, label %bb.e, label %._crit_edge2158.loopexit, !llvm.loop !481
 
@@ -2078,6 +2077,7 @@ bb.ha:                                            ; preds = %_ZNSt6vectorIhSaIhE
   %i.axw = add i32 %i.axt, 63
   %i.axx = lshr i32 %i.axw, 6
   %i.axy = icmp samesign ult i32 %i.axv, %i.axx
+  %indvars.iv.next2405 = add nuw nsw i64 %indvars.iv2404, 64
   br i1 %i.axy, label %.preheader, label %._crit_edge2161, !llvm.loop !482
 
 ._crit_edge2161:                                  ; preds = %._crit_edge2158, %.preheader1770

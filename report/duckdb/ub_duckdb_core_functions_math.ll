@@ -205,7 +205,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.at, i64 %.015.i.i.i.i
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %.015.i.i.i.i
   %i.do = sub nuw i64 %i.dh, %.015.i.i.i.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 %i.do, i1 false), !tbaa !110, !alias.scope !940
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 range(i64 0, 65) %i.do, i1 false), !tbaa !110, !alias.scope !940
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -215,7 +215,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
 _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncIntegerOperatorEaiaEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.us.preheader.i.i.i.i: ; preds = %.lr.ph.split.us.i.i.i.i
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %.015.i.i.i.i
   %i.dq = sub nuw i64 %i.dh, %.015.i.i.i.i
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 %i.dq, i1 false), !tbaa !110, !alias.scope !939
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.dq, i1 false), !tbaa !110, !alias.scope !939
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -618,7 +618,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dq
   %i.dr = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.ds = shl i64 %i.dr, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 %i.ds, i1 false), !tbaa !209, !alias.scope !997
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 range(i64 0, 129) %i.ds, i1 false), !tbaa !209, !alias.scope !997
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -630,7 +630,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %i.du
   %i.dv = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.dw = shl i64 %i.dv, 1
-  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 %i.dw, i1 false), !tbaa !209, !alias.scope !996
+  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 129) %i.dw, i1 false), !tbaa !209, !alias.scope !996
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -1033,7 +1033,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dq
   %i.dr = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.ds = shl i64 %i.dr, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 %i.ds, i1 false), !tbaa !23, !alias.scope !1054
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 range(i64 0, 257) %i.ds, i1 false), !tbaa !23, !alias.scope !1054
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -1045,7 +1045,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %i.du
   %i.dv = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.dw = shl i64 %i.dv, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 %i.dw, i1 false), !tbaa !23, !alias.scope !1053
+  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 257) %i.dw, i1 false), !tbaa !23, !alias.scope !1053
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -1448,7 +1448,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.ai, i64 %i.dh
   %i.di = sub nuw i64 %i.da, %.015.i.i.i.i
   %i.dj = shl i64 %i.di, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 %i.dj, i1 false), !tbaa !163, !alias.scope !1111
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 range(i64 0, 513) %i.dj, i1 false), !tbaa !163, !alias.scope !1111
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -1460,7 +1460,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.aq, i64 %i.dl
   %i.dm = sub nuw i64 %i.da, %.015.i.i.i.i
   %i.dn = shl i64 %i.dm, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 %i.dn, i1 false), !tbaa !163, !alias.scope !1110
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 513) %i.dn, i1 false), !tbaa !163, !alias.scope !1110
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -1863,7 +1863,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.at, i64 %.015.i.i.i.i
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %.015.i.i.i.i
   %i.do = sub nuw i64 %i.dh, %.015.i.i.i.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 %i.do, i1 false), !tbaa !110, !alias.scope !1228
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 range(i64 0, 65) %i.do, i1 false), !tbaa !110, !alias.scope !1228
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -1873,7 +1873,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
 _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncIntegerOperatorEhihEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.us.preheader.i.i.i.i: ; preds = %.lr.ph.split.us.i.i.i.i
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %.015.i.i.i.i
   %i.dq = sub nuw i64 %i.dh, %.015.i.i.i.i
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 %i.dq, i1 false), !tbaa !110, !alias.scope !1227
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.dq, i1 false), !tbaa !110, !alias.scope !1227
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -2276,7 +2276,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dq
   %i.dr = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.ds = shl i64 %i.dr, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 %i.ds, i1 false), !tbaa !209, !alias.scope !1285
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 range(i64 0, 129) %i.ds, i1 false), !tbaa !209, !alias.scope !1285
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -2288,7 +2288,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %i.du
   %i.dv = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.dw = shl i64 %i.dv, 1
-  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 %i.dw, i1 false), !tbaa !209, !alias.scope !1284
+  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 129) %i.dw, i1 false), !tbaa !209, !alias.scope !1284
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -2691,7 +2691,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.al, i64 %i.dq
   %i.dr = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.ds = shl i64 %i.dr, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 %i.ds, i1 false), !tbaa !23, !alias.scope !1342
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 range(i64 0, 257) %i.ds, i1 false), !tbaa !23, !alias.scope !1342
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -2703,7 +2703,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.at, i64 %i.du
   %i.dv = sub nuw i64 %i.dj, %.015.i.i.i.i
   %i.dw = shl i64 %i.dv, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 %i.dw, i1 false), !tbaa !23, !alias.scope !1341
+  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 257) %i.dw, i1 false), !tbaa !23, !alias.scope !1341
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -3106,7 +3106,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.ai, i64 %i.dh
   %i.di = sub nuw i64 %i.da, %.015.i.i.i.i
   %i.dj = shl i64 %i.di, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 %i.dj, i1 false), !tbaa !163, !alias.scope !1399
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 range(i64 0, 513) %i.dj, i1 false), !tbaa !163, !alias.scope !1399
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -3118,7 +3118,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120TruncInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.aq, i64 %i.dl
   %i.dm = sub nuw i64 %i.da, %.015.i.i.i.i
   %i.dn = shl i64 %i.dm, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 %i.dn, i1 false), !tbaa !163, !alias.scope !1398
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 513) %i.dn, i1 false), !tbaa !163, !alias.scope !1398
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -3521,7 +3521,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep.i.i.i.i = getelementptr i8, ptr %i.aw, i64 %.015.i.i.i.i
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %.015.i.i.i.i
   %i.dv = sub nuw i64 %i.do, %.015.i.i.i.i
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 %i.dv, i1 false), !tbaa !110, !alias.scope !1702
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep.i.i.i.i, ptr readonly align 1 %scevgep29.i.i.i.i, i64 range(i64 0, 65) %i.dv, i1 false), !tbaa !110, !alias.scope !1702
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -3531,7 +3531,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
 _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundIntegerOperatorEaiaEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.us.preheader.i.i.i.i: ; preds = %.lr.ph.split.us.i.i.i.i
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.aw, i64 %.015.i.i.i.i
   %i.dx = sub nuw i64 %i.do, %.015.i.i.i.i
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 %i.dx, i1 false), !tbaa !110, !alias.scope !1701
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 65) %i.dx, i1 false), !tbaa !110, !alias.scope !1701
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -3934,7 +3934,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %i.dx
   %i.dy = sub nuw i64 %i.dq, %.015.i.i.i.i
   %i.dz = shl i64 %i.dy, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 %i.dz, i1 false), !tbaa !209, !alias.scope !1759
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep.i.i.i.i, ptr readonly align 2 %scevgep29.i.i.i.i, i64 range(i64 0, 129) %i.dz, i1 false), !tbaa !209, !alias.scope !1759
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -3946,7 +3946,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.aw, i64 %i.eb
   %i.ec = sub nuw i64 %i.dq, %.015.i.i.i.i
   %i.ed = shl i64 %i.ec, 1
-  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 %i.ed, i1 false), !tbaa !209, !alias.scope !1758
+  tail call void @llvm.memset.p0.i64(ptr align 2 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 129) %i.ed, i1 false), !tbaa !209, !alias.scope !1758
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -4349,7 +4349,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.ao, i64 %i.dx
   %i.dy = sub nuw i64 %i.dq, %.015.i.i.i.i
   %i.dz = shl i64 %i.dy, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 %i.dz, i1 false), !tbaa !23, !alias.scope !1816
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep.i.i.i.i, ptr readonly align 4 %scevgep29.i.i.i.i, i64 range(i64 0, 257) %i.dz, i1 false), !tbaa !23, !alias.scope !1816
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -4361,7 +4361,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.aw, i64 %i.eb
   %i.ec = sub nuw i64 %i.dq, %.015.i.i.i.i
   %i.ed = shl i64 %i.ec, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 %i.ed, i1 false), !tbaa !23, !alias.scope !1815
+  tail call void @llvm.memset.p0.i64(ptr align 4 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 257) %i.ed, i1 false), !tbaa !23, !alias.scope !1815
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -4764,7 +4764,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep29.i.i.i.i = getelementptr i8, ptr %i.am, i64 %i.dr
   %i.ds = sub nuw i64 %i.dk, %.015.i.i.i.i
   %i.dt = shl i64 %i.ds, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 %i.dt, i1 false), !tbaa !163, !alias.scope !1873
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep.i.i.i.i, ptr readonly align 8 %scevgep29.i.i.i.i, i64 range(i64 0, 513) %i.dt, i1 false), !tbaa !163, !alias.scope !1873
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.i.i.i.i:                          ; preds = %.lr.ph.i.i.i.i
@@ -4776,7 +4776,7 @@ _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_12_GLOBAL__N_120RoundInt
   %scevgep30.i.i.i.i = getelementptr i8, ptr %i.au, i64 %i.dv
   %i.dw = sub nuw i64 %i.dk, %.015.i.i.i.i
   %i.dx = shl i64 %i.dw, 3
-  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 %i.dx, i1 false), !tbaa !163, !alias.scope !1872
+  tail call void @llvm.memset.p0.i64(ptr align 8 %scevgep30.i.i.i.i, i8 0, i64 range(i64 0, 513) %i.dx, i1 false), !tbaa !163, !alias.scope !1872
   br label %.loopexit5.i.i.i.i
 
 .lr.ph.split.us.split.i.i.i.i:                    ; preds = %.lr.ph.split.us.i.i.i.i
@@ -5179,7 +5179,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep83 = getelementptr i8, ptr %1, i64 %.05569.us
   %scevgep84 = getelementptr i8, ptr %0, i64 %.05569.us
   %i.an = sub nuw i64 %i.al, %.05569.us
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83, ptr align 1 %scevgep84, i64 %i.an, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83, ptr align 1 %scevgep84, i64 range(i64 0, 65) %i.an, i1 false), !tbaa !110
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -5193,7 +5193,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep83.1 = getelementptr i8, ptr %1, i64 %.1.lcssa.us
   %scevgep84.1 = getelementptr i8, ptr %0, i64 %.1.lcssa.us
   %i.ar = sub nuw i64 %i.ap, %.1.lcssa.us
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.1, ptr align 1 %scevgep84.1, i64 %i.ar, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.1, ptr align 1 %scevgep84.1, i64 range(i64 0, 65) %i.ar, i1 false), !tbaa !110
   br label %.loopexit63.us.1
 
 .loopexit63.us.1:                                 ; preds = %.lr.ph.us.preheader.1, %.loopexit63.us
@@ -5222,7 +5222,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep = getelementptr i8, ptr %1, i64 %.05569
   %scevgep81 = getelementptr i8, ptr %0, i64 %.05569
   %i.ax = sub nuw i64 %i.av, %.05569
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep, ptr align 1 %scevgep81, i64 %i.ax, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep, ptr align 1 %scevgep81, i64 range(i64 0, 65) %i.ax, i1 false), !tbaa !110
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -5316,7 +5316,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader
   %scevgep83.epil = getelementptr i8, ptr %1, i64 %.05569.us.epil.init
   %scevgep84.epil = getelementptr i8, ptr %0, i64 %.05569.us.epil.init
   %i.bz = sub nuw i64 %i.bx, %.05569.us.epil.init
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.epil, ptr align 1 %scevgep84.epil, i64 %i.bz, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.epil, ptr align 1 %scevgep84.epil, i64 range(i64 0, 65) %i.bz, i1 false), !tbaa !110
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit61, %.loopexit.loopexit.unr-lcssa, %.lr.ph.us.preheader.epil, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader, %.lr.ph73.preheader, %bb.o, %.preheader
@@ -5719,7 +5719,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep83, ptr align 2 %scevgep84, i64 %i.ap, i1 false), !tbaa !209
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep83, ptr align 2 %scevgep84, i64 range(i64 0, 129) %i.ap, i1 false), !tbaa !209
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -5750,7 +5750,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep, ptr align 2 %scevgep81, i64 %i.ay, i1 false), !tbaa !209
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep, ptr align 2 %scevgep81, i64 range(i64 0, 129) %i.ay, i1 false), !tbaa !209
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -6153,7 +6153,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep83, ptr align 4 %scevgep84, i64 %i.ap, i1 false), !tbaa !23
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep83, ptr align 4 %scevgep84, i64 range(i64 0, 257) %i.ap, i1 false), !tbaa !23
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -6184,7 +6184,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep, ptr align 4 %scevgep81, i64 %i.ay, i1 false), !tbaa !23
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep, ptr align 4 %scevgep81, i64 range(i64 0, 257) %i.ay, i1 false), !tbaa !23
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -6587,7 +6587,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep83, ptr align 8 %scevgep84, i64 %i.ap, i1 false), !tbaa !163
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep83, ptr align 8 %scevgep84, i64 range(i64 0, 513) %i.ap, i1 false), !tbaa !163
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -6618,7 +6618,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep, ptr align 8 %scevgep81, i64 %i.ay, i1 false), !tbaa !163
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep, ptr align 8 %scevgep81, i64 range(i64 0, 513) %i.ay, i1 false), !tbaa !163
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -7021,7 +7021,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep83 = getelementptr i8, ptr %1, i64 %.05569.us
   %scevgep84 = getelementptr i8, ptr %0, i64 %.05569.us
   %i.an = sub nuw i64 %i.al, %.05569.us
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83, ptr align 1 %scevgep84, i64 %i.an, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83, ptr align 1 %scevgep84, i64 range(i64 0, 65) %i.an, i1 false), !tbaa !110
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -7035,7 +7035,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep83.1 = getelementptr i8, ptr %1, i64 %.1.lcssa.us
   %scevgep84.1 = getelementptr i8, ptr %0, i64 %.1.lcssa.us
   %i.ar = sub nuw i64 %i.ap, %.1.lcssa.us
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.1, ptr align 1 %scevgep84.1, i64 %i.ar, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.1, ptr align 1 %scevgep84.1, i64 range(i64 0, 65) %i.ar, i1 false), !tbaa !110
   br label %.loopexit63.us.1
 
 .loopexit63.us.1:                                 ; preds = %.lr.ph.us.preheader.1, %.loopexit63.us
@@ -7064,7 +7064,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep = getelementptr i8, ptr %1, i64 %.05569
   %scevgep81 = getelementptr i8, ptr %0, i64 %.05569
   %i.ax = sub nuw i64 %i.av, %.05569
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep, ptr align 1 %scevgep81, i64 %i.ax, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep, ptr align 1 %scevgep81, i64 range(i64 0, 65) %i.ax, i1 false), !tbaa !110
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -7158,7 +7158,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader
   %scevgep83.epil = getelementptr i8, ptr %1, i64 %.05569.us.epil.init
   %scevgep84.epil = getelementptr i8, ptr %0, i64 %.05569.us.epil.init
   %i.bz = sub nuw i64 %i.bx, %.05569.us.epil.init
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.epil, ptr align 1 %scevgep84.epil, i64 %i.bz, i1 false), !tbaa !110
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %scevgep83.epil, ptr align 1 %scevgep84.epil, i64 range(i64 0, 65) %i.bz, i1 false), !tbaa !110
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit61, %.loopexit.loopexit.unr-lcssa, %.lr.ph.us.preheader.epil, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us.epil.preheader, %.lr.ph73.preheader, %bb.o, %.preheader
@@ -7561,7 +7561,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep83, ptr align 2 %scevgep84, i64 %i.ap, i1 false), !tbaa !209
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep83, ptr align 2 %scevgep84, i64 range(i64 0, 129) %i.ap, i1 false), !tbaa !209
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -7592,7 +7592,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 1
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep, ptr align 2 %scevgep81, i64 %i.ay, i1 false), !tbaa !209
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 2 %scevgep, ptr align 2 %scevgep81, i64 range(i64 0, 129) %i.ay, i1 false), !tbaa !209
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -7995,7 +7995,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep83, ptr align 4 %scevgep84, i64 %i.ap, i1 false), !tbaa !23
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep83, ptr align 4 %scevgep84, i64 range(i64 0, 257) %i.ap, i1 false), !tbaa !23
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -8026,7 +8026,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 2
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep, ptr align 4 %scevgep81, i64 %i.ay, i1 false), !tbaa !23
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep, ptr align 4 %scevgep81, i64 range(i64 0, 257) %i.ay, i1 false), !tbaa !23
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
@@ -8429,7 +8429,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
   %scevgep84 = getelementptr i8, ptr %0, i64 %i.an
   %i.ao = sub nuw i64 %i.al, %.05569.us
   %i.ap = shl i64 %i.ao, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep83, ptr align 8 %scevgep84, i64 %i.ap, i1 false), !tbaa !163
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep83, ptr align 8 %scevgep84, i64 range(i64 0, 513) %i.ap, i1 false), !tbaa !163
   br label %.loopexit63.us
 
 .loopexit63.us:                                   ; preds = %.lr.ph.us.preheader, %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
@@ -8460,7 +8460,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
   %scevgep81 = getelementptr i8, ptr %0, i64 %i.aw
   %i.ax = sub nuw i64 %i.au, %.05569
   %i.ay = shl i64 %i.ax, 3
-  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep, ptr align 8 %scevgep81, i64 %i.ay, i1 false), !tbaa !163
+  tail call void @llvm.memcpy.p0.p0.i64(ptr align 8 %scevgep, ptr align 8 %scevgep81, i64 range(i64 0, 513) %i.ay, i1 false), !tbaa !163
   br label %.loopexit61
 
 .preheader60:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit

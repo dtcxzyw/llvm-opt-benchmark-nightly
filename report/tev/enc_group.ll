@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 bb.r:                                             ; preds = %.loopexit, %.lr.ph281.us
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #47
-  %i.ta = add i64 %.0184280.us, 1                 ; 2 uses
+  %i.ta = add nuw i64 %.0184280.us, 1             ; 2 uses
   %exitcond296.not = icmp eq i64 %i.ta, %umin
   br i1 %exitcond296.not, label %.critedge.us, label %.lr.ph281.us, !llvm.loop !257
 
@@ -608,7 +608,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
 
 bb.p:                                             ; preds = %.loopexit, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #47
-  %i.ru = add i64 %.0184280.us, 1                 ; 2 uses
+  %i.ru = add nuw i64 %.0184280.us, 1             ; 2 uses
   %exitcond296.not = icmp eq i64 %i.ru, %umin
   br i1 %exitcond296.not, label %.critedge.us, label %bb.f, !llvm.loop !924
 
@@ -1011,7 +1011,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 bb.r:                                             ; preds = %.loopexit, %.lr.ph281.us
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #47
-  %i.ts = add i64 %.0184280.us, 1                 ; 2 uses
+  %i.ts = add nuw i64 %.0184280.us, 1             ; 2 uses
   %exitcond296.not = icmp eq i64 %i.ts, %umin
   br i1 %exitcond296.not, label %.critedge.us, label %.lr.ph281.us, !llvm.loop !2033
 

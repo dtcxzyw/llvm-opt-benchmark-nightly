@@ -205,7 +205,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %_ZNK6
 _ZN6duckdb29BinaryStandardOperatorWrapper9OperationIbNS_18StartsWithOperatorENS_8string_tES3_bEET3_T_T1_T2_RNS_12ValidityMaskEm.exit.us.preheader: ; preds = %.lr.ph
   %scevgep = getelementptr i8, ptr %2, i64 %.094
   %i.ae = sub i64 %i.x, %.094
-  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep, i8 1, i64 %i.ae, i1 false), !tbaa !354
+  tail call void @llvm.memset.p0.i64(ptr align 1 %scevgep, i8 1, i64 range(i64 0, 65) %i.ae, i1 false), !tbaa !354
   br label %.loopexit85
 
 .preheader84:                                     ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit
