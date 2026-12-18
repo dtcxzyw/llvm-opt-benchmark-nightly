@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
 define noundef range(i64 1, 0) i64 @_RNvNtCsbmOI1VUejFP_9html5ever9serialize7tagname(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [96 x i8], align 8                ; 16 uses
+  %i.b = alloca [96 x i8], align 8                ; 15 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   %i.d = alloca [8 x i8], align 8                 ; 4 uses
   %i.e = load i64, ptr %0, align 8, !range !6, !noundef !7
@@ -258,9 +258,7 @@ bb.d:                                             ; preds = %bb.c
   %.sroa.535.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   store i64 30, ptr %.sroa.535.0..sroa_idx.i.i, align 8, !noalias !93
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 1, ptr %i.q, align 8, !noalias !93
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  store i32 70, ptr %1, align 4, !noalias !93
+  store i64 300647710721, ptr %i.q, align 8, !noalias !93
   call void @_RNvXs0_NtCsdYyxaOYRLxS_3log13___private_apiNtB5_12GlobalLoggerNtB7_3Log3log(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %i.b), !noalias !93
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !93
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)

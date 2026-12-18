@@ -205,9 +205,7 @@ bb.a:
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.6.0..sroa_idx, align 8
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store i32 -1, ptr %.sroa.8.0..sroa_idx, align 8
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store i32 -1, ptr %.sroa.9.0..sroa_idx, align 4
+  store i64 -1, ptr %.sroa.8.0..sroa_idx, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 120
   store i64 0, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72
@@ -610,7 +608,7 @@ bb.df:                                            ; preds = %_RNvMs3_NtNtCs68Jln
 .loopexit10.i.i:                                  ; preds = %bb.df, %bb.de
   %.pre-phi.i.i85 = phi i64 [ %i.mi, %bb.de ], [ %i.mn, %bb.df ]
   %.sroa.0.0.i10.i.i.i = phi i32 [ %.sroa.04.0.1.i.i.i.i.i83, %bb.de ], [ %.sroa.04.0.i.i.i.i.i79, %bb.df ] ; 6 uses
-  %i.ms = getelementptr inbounds nuw [32 x i8], ptr %.val4.i.i.i.i73, i64 %.pre-phi.i.i85 ; 7 uses
+  %i.ms = getelementptr inbounds nuw [32 x i8], ptr %.val4.i.i.i.i73, i64 %.pre-phi.i.i85 ; 6 uses
   %i.mt = getelementptr inbounds nuw i8, ptr %i.ms, i64 24 ; 2 uses
   %i.mu = load i8, ptr %i.mt, align 8, !range !18, !noalias !817, !noundef !5
   %.not.i.i.i86 = icmp eq i8 %i.mu, 2
@@ -709,9 +707,7 @@ bb.do:                                            ; preds = %bb.dh
   store i32 %.sroa.0.0.i10.i.i11.i, ptr %i.ms, align 8, !noalias !818
   %i.nx = getelementptr inbounds nuw i8, ptr %i.ms, i64 4
   store i32 -1, ptr %i.nx, align 4, !noalias !818
-  store i32 -1, ptr %i.na, align 8, !noalias !818
-  %2 = getelementptr inbounds nuw i8, ptr %i.ms, i64 12
-  store i32 -1, ptr %2, align 4, !noalias !818
+  store i64 -1, ptr %i.na, align 8, !noalias !818
   %i.ny = add i64 %i.lx, -1                       ; 2 uses
   store i8 2, ptr %i.mt, align 8, !noalias !818
   br label %_RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipartiteMultiGraph11remove_edge.exit.i
@@ -1114,7 +1110,7 @@ bb.bd:                                            ; preds = %._crit_edge, %bb.bc
   %i.ha = getelementptr inbounds nuw [32 x i8], ptr %i.em, i64 %.pre-phi.i ; 6 uses
   %i.hb = getelementptr inbounds nuw i8, ptr %i.ha, i64 24 ; 2 uses
   %i.hc = getelementptr inbounds nuw i8, ptr %i.ha, i64 8 ; 2 uses
-  %i.hd = getelementptr inbounds nuw i8, ptr %i.ha, i64 12 ; 2 uses
+  %i.hd = getelementptr inbounds nuw i8, ptr %i.ha, i64 12
   %i.he = load i32, ptr %i.hd, align 4, !noalias !1058, !noundef !5
   %i.hf = icmp eq i32 %i.gc, %i.gz
   %spec.select.i.i = select i1 %i.hf, i32 %i.he, i32 %i.gz
@@ -1274,8 +1270,7 @@ bb.br:                                            ; preds = %bb.bk
   store i32 %i.fu, ptr %i.ha, align 8, !noalias !1065
   %i.jg = getelementptr inbounds nuw i8, ptr %i.ha, i64 4
   store i32 -1, ptr %i.jg, align 4, !noalias !1065
-  store i32 -1, ptr %i.hc, align 8, !noalias !1065
-  store i32 -1, ptr %i.hd, align 4, !noalias !1065
+  store i64 -1, ptr %i.hc, align 8, !noalias !1065
   %i.jh = add i64 %i.ft, -1                       ; 2 uses
   store i8 2, ptr %i.hb, align 8, !noalias !1065
   br label %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphuNtNtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloring8EdgeDataNtB9_10UndirectedE11remove_edgeB1k_.exit.i

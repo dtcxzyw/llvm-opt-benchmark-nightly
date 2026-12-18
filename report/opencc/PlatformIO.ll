@@ -33,7 +33,7 @@ declare noalias noundef ptr @fopen(ptr noundef readonly captures(none), ptr noun
 define dso_local noalias noundef ptr @_ZN6opencc5tools22CreateTempFileNearUtf8ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPS6_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef %1) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 22 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 21 uses
   %i.b = icmp eq ptr %1, null
   br i1 %i.b, label %bb.u, label %bb.b
 
@@ -86,14 +86,12 @@ bb.f:                                             ; preds = %._crit_edge.i.i.i.i
   br label %_ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
 
 _ZN6opencc5tools12_GLOBAL__N_115ParentDirectoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread: ; preds = %bb.b, %bb.c
-  %.sink = phi i8 [ 47, %bb.c ], [ 46, %bb.b ]
+  %.sink = phi i16 [ 47, %bb.c ], [ 46, %bb.b ]
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   store ptr %i.m, ptr %2, align 8, !tbaa !25, !alias.scope !22
-  store i8 %.sink, ptr %i.m, align 8, !tbaa !27, !alias.scope !22
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 1, ptr %i.n, align 8, !tbaa !15, !alias.scope !22
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  store i8 0, ptr %3, align 1, !tbaa !27, !alias.scope !22
+  store i16 %.sink, ptr %i.m, align 8, !alias.scope !22
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
 

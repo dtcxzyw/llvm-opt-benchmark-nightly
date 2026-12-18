@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMNtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB2_5Regex3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([136 x i8]) align 8 captures(none) dereferenceable(136) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #1 personality ptr @rust_eh_personality !dbg !10314 {
 bb.a:
-  %i.a = alloca [160 x i8], align 8               ; 18 uses
+  %i.a = alloca [160 x i8], align 8               ; 16 uses
     #dbg_value(ptr %1, !10324, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !10326)
     #dbg_value(i64 %2, !10324, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !10326)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !10332
@@ -225,14 +225,10 @@ bb.a:
   %.sroa.26.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 138, !dbg !10333
   store i64 144680345676153346, ptr %.sroa.18.0..sroa_idx.i, align 2, !dbg !10333, !alias.scope !10327
   store i8 -1, ptr %.sroa.26.0..sroa_idx.i, align 2, !dbg !10333, !alias.scope !10327
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 152, !dbg !10333
-  store i64 250, ptr %3, align 8, !dbg !10333, !alias.scope !10327
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 144, !dbg !10333
-  store i8 1, ptr %i.b, align 8, !dbg !10333, !alias.scope !10327
-  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 145, !dbg !10333
-  %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 151, !dbg !10333
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %.sroa.43.0..sroa_idx.i, i8 2, i64 6, i1 false), !dbg !10333, !alias.scope !10327
-  store i8 10, ptr %.sroa.54.0..sroa_idx.i, align 1, !dbg !10333, !alias.scope !10327
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 152, !dbg !10333
+  store i64 250, ptr %i.b, align 8, !dbg !10333, !alias.scope !10327
+  %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 144, !dbg !10333
+  store i64 721141097979576833, ptr %.sroa.54.0..sroa_idx.i, align 8, !dbg !10333, !alias.scope !10327
   invoke void @_RNvMsj_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_7Builder5build(ptr noalias nofree noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(160) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata4meta5regex7BuilderEBH_.exit unwind label %bb.b, !dbg !10334
 
