@@ -202,12 +202,16 @@ bb.ar:                                            ; preds = %_ZN9QtPrivate8RefCo
   %i.fk = load ptr, ptr %i.bc, align 8, !tbaa !253
   %i.fl = load ptr, ptr %i.bu, align 8, !tbaa !69
   call void @_ZN10QBoxLayout9addWidgetEP7QWidgeti6QFlagsIN2Qt13AlignmentFlagEE(ptr noundef nonnull align 8 dereferenceable(28) %i.fk, ptr noundef %i.fl, i32 noundef 0, i32 0)
-  %i.fm = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 5 uses
-  %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 8
+  %i.fm = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 7 uses
+  %109 = getelementptr inbounds nuw i8, ptr %i.fm, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV11QSpacerItem, i64 16), ptr %i.fm, align 8, !tbaa !30
-  store <4 x i32> <i32 0, i32 40, i32 20, i32 1507328>, ptr %i.fn, align 8
-  %i.fo = getelementptr inbounds nuw i8, ptr %i.fm, i64 24
-  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.fo, align 8, !tbaa !67
+  store i64 171798691840, ptr %109, align 8
+  %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 16
+  store i64 6473924464345108, ptr %i.fn, align 8
+  %110 = getelementptr inbounds nuw i8, ptr %i.fm, i64 24
+  store i64 0, ptr %110, align 8
+  %i.fo = getelementptr inbounds nuw i8, ptr %i.fm, i64 32
+  store i64 -1, ptr %i.fo, align 8
   %i.fp = getelementptr inbounds nuw i8, ptr %0, i64 64
   store ptr %i.fm, ptr %i.fp, align 8, !tbaa !254
   %i.fq = load ptr, ptr %i.bc, align 8, !tbaa !253 ; 2 uses
@@ -544,12 +548,16 @@ bb.bg:                                            ; preds = %_ZN9QtPrivate8RefCo
   %i.ib = load ptr, ptr %i.fx, align 8, !tbaa !255
   %i.ic = load ptr, ptr %i.gp, align 8, !tbaa !71
   call void @_ZN10QBoxLayout9addWidgetEP7QWidgeti6QFlagsIN2Qt13AlignmentFlagEE(ptr noundef nonnull align 8 dereferenceable(28) %i.ib, ptr noundef %i.ic, i32 noundef 0, i32 0)
-  %i.id = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 5 uses
-  %i.ie = getelementptr inbounds nuw i8, ptr %i.id, i64 8
+  %i.id = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 7 uses
+  %111 = getelementptr inbounds nuw i8, ptr %i.id, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV11QSpacerItem, i64 16), ptr %i.id, align 8, !tbaa !30
-  store <4 x i32> <i32 0, i32 40, i32 20, i32 1507328>, ptr %i.ie, align 8
-  %i.if = getelementptr inbounds nuw i8, ptr %i.id, i64 24
-  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.if, align 8, !tbaa !67
+  store i64 171798691840, ptr %111, align 8
+  %i.ie = getelementptr inbounds nuw i8, ptr %i.id, i64 16
+  store i64 6473924464345108, ptr %i.ie, align 8
+  %112 = getelementptr inbounds nuw i8, ptr %i.id, i64 24
+  store i64 0, ptr %112, align 8
+  %i.if = getelementptr inbounds nuw i8, ptr %i.id, i64 32
+  store i64 -1, ptr %i.if, align 8
   %i.ig = getelementptr inbounds nuw i8, ptr %0, i64 96
   store ptr %i.id, ptr %i.ig, align 8, !tbaa !256
   %i.ih = load ptr, ptr %i.fx, align 8, !tbaa !255 ; 2 uses
@@ -952,12 +960,16 @@ bb.db:                                            ; preds = %_ZN9QtPrivate8RefCo
   %i.qh = load ptr, ptr %i.pu, align 8, !tbaa !269
   %i.qi = load ptr, ptr %i.qb, align 8, !tbaa !78
   call void @_ZN10QBoxLayout9addWidgetEP7QWidgeti6QFlagsIN2Qt13AlignmentFlagEE(ptr noundef nonnull align 8 dereferenceable(28) %i.qh, ptr noundef %i.qi, i32 noundef 0, i32 0)
-  %i.qj = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 5 uses
-  %i.qk = getelementptr inbounds nuw i8, ptr %i.qj, i64 8
+  %i.qj = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 7 uses
+  %113 = getelementptr inbounds nuw i8, ptr %i.qj, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV11QSpacerItem, i64 16), ptr %i.qj, align 8, !tbaa !30
-  store <4 x i32> <i32 0, i32 20, i32 13, i32 7405568>, ptr %i.qk, align 8
-  %i.ql = getelementptr inbounds nuw i8, ptr %i.qj, i64 24
-  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.ql, align 8, !tbaa !67
+  store i64 85899345920, ptr %113, align 8
+  %i.qk = getelementptr inbounds nuw i8, ptr %i.qj, i64 16
+  store i64 31806672368304141, ptr %i.qk, align 8
+  %114 = getelementptr inbounds nuw i8, ptr %i.qj, i64 24
+  store i64 0, ptr %114, align 8
+  %i.ql = getelementptr inbounds nuw i8, ptr %i.qj, i64 32
+  store i64 -1, ptr %i.ql, align 8
   %i.qm = getelementptr inbounds nuw i8, ptr %0, i64 264
   store ptr %i.qj, ptr %i.qm, align 8, !tbaa !270
   %i.qn = load ptr, ptr %i.pu, align 8, !tbaa !269 ; 2 uses
@@ -1360,12 +1372,16 @@ bb.dw:                                            ; preds = %_ZN9QtPrivate8RefCo
   %i.ue = load ptr, ptr %i.sm, align 8, !tbaa !275
   %i.uf = load ptr, ptr %i.ss, align 8, !tbaa !276
   call void @_ZN10QBoxLayout9addLayoutEP7QLayouti(ptr noundef nonnull align 8 dereferenceable(28) %i.ue, ptr noundef %i.uf, i32 noundef 0)
-  %i.ug = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 5 uses
-  %i.uh = getelementptr inbounds nuw i8, ptr %i.ug, i64 8
+  %i.ug = call noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #26 ; 7 uses
+  %115 = getelementptr inbounds nuw i8, ptr %i.ug, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV11QSpacerItem, i64 16), ptr %i.ug, align 8, !tbaa !30
-  store <4 x i32> <i32 0, i32 40, i32 20, i32 1507328>, ptr %i.uh, align 8
-  %i.ui = getelementptr inbounds nuw i8, ptr %i.ug, i64 24
-  store <4 x i32> <i32 0, i32 0, i32 -1, i32 -1>, ptr %i.ui, align 8, !tbaa !67
+  store i64 171798691840, ptr %115, align 8
+  %i.uh = getelementptr inbounds nuw i8, ptr %i.ug, i64 16
+  store i64 6473924464345108, ptr %i.uh, align 8
+  %116 = getelementptr inbounds nuw i8, ptr %i.ug, i64 24
+  store i64 0, ptr %116, align 8
+  %i.ui = getelementptr inbounds nuw i8, ptr %i.ug, i64 32
+  store i64 -1, ptr %i.ui, align 8
   %i.uj = getelementptr inbounds nuw i8, ptr %0, i64 352
   store ptr %i.ug, ptr %i.uj, align 8, !tbaa !277
   %i.uk = load ptr, ptr %i.sm, align 8, !tbaa !275 ; 2 uses

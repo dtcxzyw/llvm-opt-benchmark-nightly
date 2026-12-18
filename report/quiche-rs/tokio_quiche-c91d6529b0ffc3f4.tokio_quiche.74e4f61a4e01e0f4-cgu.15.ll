@@ -204,9 +204,7 @@ _RNvNtCsexYYUdYSQU6_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.s
   %.sroa.6.0..sroa_idx53.i = getelementptr inbounds nuw i8, ptr %i.an, i64 24, !dbg !11157
   %.sroa.15.0..sroa_idx61.i = getelementptr inbounds nuw i8, ptr %i.an, i64 96, !dbg !11157 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.6.0..sroa_idx53.i, i8 0, i64 72, i1 false), !dbg !11157, !noalias !11050
-  store i8 127, ptr %.sroa.15.0..sroa_idx61.i, align 8, !dbg !11157, !noalias !11050
-  %.sroa.16.0..sroa_idx62.i = getelementptr inbounds nuw i8, ptr %i.an, i64 97, !dbg !11157 ; 2 uses
-  store i8 1, ptr %.sroa.16.0..sroa_idx62.i, align 1, !dbg !11157, !noalias !11050
+  store i16 383, ptr %.sroa.15.0..sroa_idx61.i, align 8, !dbg !11157, !noalias !11050
     #dbg_value(ptr %i.an, !11057, !DIExpression(), !10821)
     #dbg_value(ptr %i.an, !11069, !DIExpression(), !10824)
   store ptr %i.an, ptr %i.b, align 8, !dbg !11158, !noalias !11050
@@ -298,7 +296,8 @@ bb.ae:                                            ; preds = %bb.aa
 
 bb.af:                                            ; preds = %_RNvNtCsexYYUdYSQU6_5alloc5boxed14box_new_uninit.exit.i
   %i.bd = load i8, ptr %.sroa.15.0..sroa_idx61.i, align 8, !dbg !11182, !noalias !11050, !noundef !1477
-  %i.be = load i8, ptr %.sroa.16.0..sroa_idx62.i, align 1, !dbg !11183, !range !4604, !noalias !11050, !noundef !1477
+  %7 = getelementptr inbounds nuw i8, ptr %i.an, i64 97, !dbg !11183
+  %i.be = load i8, ptr %7, align 1, !dbg !11183, !range !4604, !noalias !11050, !noundef !1477
   %i.bf = getelementptr inbounds nuw i8, ptr %i.c, i64 8, !dbg !11184
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !11184
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.bf, ptr noundef nonnull align 8 dereferenceable(128) %i.a, i64 128, i1 false), !dbg !11185
@@ -701,7 +700,9 @@ bb.d:                                             ; preds = %bb.a
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !17874
   store ptr @25, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !17874
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40, !dbg !17874
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6.0..sroa_idx, i8 0, i64 12, i1 false), !dbg !17874
+  store i64 0, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !17874
+  %.sroa.6.sroa.11.0..sroa.6.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48, !dbg !17874
+  store i32 0, ptr %.sroa.6.sroa.11.0..sroa.6.0..sroa_idx.sroa_idx, align 8, !dbg !17874
   ret void, !dbg !17875
 
 bb.e:                                             ; preds = %bb.c
@@ -880,7 +881,9 @@ bb.l:                                             ; preds = %bb.k
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 72, !dbg !18167
   store ptr %i.n, ptr %.sroa.12.0..sroa_idx.i, align 8, !dbg !18167, !alias.scope !18061
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 80, !dbg !18167
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.13.0..sroa_idx.i, i8 0, i64 12, i1 false), !dbg !18167, !alias.scope !18061
+  store i64 0, ptr %.sroa.13.0..sroa_idx.i, align 8, !dbg !18167, !alias.scope !18061
+  %.sroa.13.sroa.11.0..sroa.13.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 88, !dbg !18167
+  store i32 0, ptr %.sroa.13.sroa.11.0..sroa.13.0..sroa_idx.sroa_idx.i, align 8, !dbg !18167, !alias.scope !18061
   br label %_RNvMNtNtCsa2e0UnRrdBM_12tokio_quiche6socket9connectedINtB2_6SocketINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs2sJxpAufolh_5tokio3net3udp9UdpSocketEB12_E8from_udpB6_.exit, !dbg !18169
 
 bb.m:                                             ; preds = %bb.k
@@ -1166,7 +1169,9 @@ _RNvXs0_NtNtCsa2e0UnRrdBM_12tokio_quiche6socket8listenerNtB5_12QuicListenerINtNt
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !20257
   store ptr @25, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !20257, !alias.scope !20229
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 40, !dbg !20257
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6.0..sroa_idx.i, i8 0, i64 12, i1 false), !dbg !20257, !alias.scope !20229
+  store i64 0, ptr %.sroa.6.0..sroa_idx.i, align 8, !dbg !20257, !alias.scope !20229
+  %.sroa.6.sroa.11.0..sroa.6.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 48, !dbg !20257
+  store i32 0, ptr %.sroa.6.sroa.11.0..sroa.6.0..sroa_idx.sroa_idx.i, align 8, !dbg !20257, !alias.scope !20229
   br label %bb.j, !dbg !20258
 
 bb.j:                                             ; preds = %_RNvXs0_NtNtCsa2e0UnRrdBM_12tokio_quiche6socket8listenerNtB5_12QuicListenerINtNtCskKLDkoKarTP_4core7convert7TryFromNtNtNtCs2sJxpAufolh_5tokio3net3udp9UdpSocketE8try_from.exit, %bb.e, %bb.c

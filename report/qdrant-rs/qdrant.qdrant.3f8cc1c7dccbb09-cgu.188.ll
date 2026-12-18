@@ -202,10 +202,8 @@ bb.ag:                                            ; preds = %bb.af
   br i1 %i.co, label %bb.ah, label %bb.d
 
 bb.ah:                                            ; preds = %bb.ag, %bb.ab, %bb.v, %bb.k, %bb.d
-  %.sink.i = phi i8 [ 2, %bb.ab ], [ 1, %bb.v ], [ 4, %bb.d ], [ 3, %bb.ag ], [ 0, %bb.k ]
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sink.i, ptr %2, align 1, !alias.scope !887
-  store i8 0, ptr %0, align 8, !alias.scope !887
+  %.sink.i = phi i16 [ 512, %bb.ab ], [ 256, %bb.v ], [ 1024, %bb.d ], [ 768, %bb.ag ], [ 0, %bb.k ]
+  store i16 %.sink.i, ptr %0, align 8, !alias.scope !887
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsl8OoimOLbh_6qdrant.exit unwind label %bb.ai
 
@@ -461,10 +459,11 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsl8
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define hidden void @_RINvYNtNvXNvNtNtCsl8OoimOLbh_6qdrant7tracing7default1__NtBa_6ConfigNtNtCs4NSHK7GLW4I_10serde_core2de11Deserialize11deserialize14___FieldVisitorNtB15_7Visitor8visit_u8NtNtCs8O45qwFIwQX_10serde_json5error5ErrorEBe_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 2)) %0, i8 noundef %1) unnamed_addr #1 {
 bb.a:
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %trunc..i = tail call i8 @llvm.umin.i8(i8 %1, i8 4)
-  store i8 %trunc..i, ptr %2, align 1, !alias.scope !896
-  store i8 0, ptr %0, align 8, !alias.scope !896
+  %trunc.i = zext nneg i8 %1 to i16
+  %2 = icmp ult i8 %1, 4
+  %switch.idx.mult.i = shl nuw nsw i16 %trunc.i, 8
+  %.sink.i = select i1 %2, i16 %switch.idx.mult.i, i16 1024
+  store i16 %.sink.i, ptr %0, align 8, !alias.scope !896
   ret void
 }
 
@@ -516,7 +515,11 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 241
-  store i32 16843009, ptr %i.l, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 244
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 242
+  store i16 257, ptr %4, align 2
+  store i8 1, ptr %3, align 4
+  store i8 1, ptr %i.l, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 64
@@ -919,7 +922,11 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 321
-  store i32 16843009, ptr %i.l, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 324
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 322
+  store i16 257, ptr %4, align 2
+  store i8 1, ptr %3, align 4
+  store i8 1, ptr %i.l, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 192

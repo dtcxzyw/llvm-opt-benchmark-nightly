@@ -37,7 +37,7 @@ bb.a:
   %.sroa.5.sroa.4.i.i = alloca [28 x i8], align 4 ; 5 uses
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [88 x i8], align 8                ; 9 uses
-  %i.d = alloca [152 x i8], align 8               ; 22 uses
+  %i.d = alloca [152 x i8], align 8               ; 23 uses
   %i.e = alloca [88 x i8], align 8                ; 14 uses
   %i.f = invoke { i64, i32 } @_RNvMNtCsaKJjC64KgbL_3std4timeNtB2_7Instant3now()
           to label %bb.b unwind label %bb.q       ; 2 uses
@@ -62,12 +62,14 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 134
   store i16 0, ptr %.sroa.7.0..sroa_idx.i, align 2, !noalias !35
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 136
-  store i8 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !35
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 137
+  store i32 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !35
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 140
+  store i16 0, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !35
+  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.d, i64 142
+  store i8 0, ptr %.sroa.43.0..sroa_idx.i.a, align 2, !noalias !35
   store i64 0, ptr %i.d, align 8, !noalias !35
-  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %.sroa.9.0..sroa_idx.i, i8 0, i64 6, i1 false), !noalias !35
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i.a, align 8, !noalias !35
+  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !35
   %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.54.0..sroa_idx.i, i8 0, i64 16, i1 false), !noalias !35
@@ -234,7 +236,7 @@ bb.a:
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [272 x i8], align 8               ; 4 uses
   %i.d = alloca [88 x i8], align 8                ; 9 uses
-  %i.e = alloca [152 x i8], align 8               ; 22 uses
+  %i.e = alloca [152 x i8], align 8               ; 23 uses
   %i.f = alloca [272 x i8], align 8               ; 4 uses
   %i.g = alloca [88 x i8], align 8                ; 14 uses
   %i.h = invoke { i64, i32 } @_RNvMNtCsaKJjC64KgbL_3std4timeNtB2_7Instant3now()
@@ -262,12 +264,14 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 134
   store i16 0, ptr %.sroa.7.0..sroa_idx.i, align 2, !noalias !49
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 136
-  store i8 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !49
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 137
+  store i32 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !49
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 140
+  store i16 0, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !49
+  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.e, i64 142
+  store i8 0, ptr %.sroa.43.0..sroa_idx.i.a, align 2, !noalias !49
   store i64 0, ptr %i.e, align 8, !noalias !49
-  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %.sroa.9.0..sroa_idx.i, i8 0, i64 6, i1 false), !noalias !49
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i.a, align 8, !noalias !49
+  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !49
   %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.54.0..sroa_idx.i, i8 0, i64 16, i1 false), !noalias !49
@@ -450,7 +454,7 @@ bb.a:
   %.sroa.5.sroa.4.i.i = alloca [28 x i8], align 4 ; 5 uses
   %i.b = alloca [40 x i8], align 8                ; 8 uses
   %i.c = alloca [88 x i8], align 8                ; 9 uses
-  %i.d = alloca [152 x i8], align 8               ; 22 uses
+  %i.d = alloca [152 x i8], align 8               ; 23 uses
   %i.e = alloca [88 x i8], align 8                ; 14 uses
   %i.f = invoke { i64, i32 } @_RNvMNtCsaKJjC64KgbL_3std4timeNtB2_7Instant3now()
           to label %bb.b unwind label %bb.q       ; 2 uses
@@ -475,12 +479,14 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 134
   store i16 0, ptr %.sroa.7.0..sroa_idx.i, align 2, !noalias !64
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 136
-  store i8 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !64
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 137
+  store i32 1, ptr %.sroa.8.0..sroa_idx.i, align 8, !noalias !64
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 140
+  store i16 0, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !64
+  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.d, i64 142
+  store i8 0, ptr %.sroa.43.0..sroa_idx.i.a, align 2, !noalias !64
   store i64 0, ptr %i.d, align 8, !noalias !64
-  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %.sroa.9.0..sroa_idx.i, i8 0, i64 6, i1 false), !noalias !64
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i.a, align 8, !noalias !64
+  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !64
   %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.54.0..sroa_idx.i, i8 0, i64 16, i1 false), !noalias !64

@@ -202,11 +202,10 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.ab, ptr %i.af, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.ag, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit144, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit145, %bb.q, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit142, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit143, %bb.ae, %bb.ad, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit141, %bb.p, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit146
-  %.sink = phi i8 [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit144 ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit145 ], [ 1, %bb.q ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit142 ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit143 ], [ 1, %bb.ae ], [ 0, %bb.ad ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit141 ], [ 0, %bb.p ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit146 ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 
 bb.g:                                             ; preds = %bb.a
@@ -303,6 +302,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.be, ptr %i.bh, align 8
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.bi, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.o:                                             ; preds = %bb.k
@@ -312,12 +312,11 @@ bb.o:                                             ; preds = %bb.k
 bb.p:                                             ; preds = %bb.o
   %i.bk = getelementptr i8, ptr %i.p, i64 4
   %i.bl = load i32, ptr %i.bk, align 1
-  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %i.bm, align 1
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i32 %i.bl, ptr %.sroa.46.0..sroa_idx, align 2
-  %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 6
-  store i8 %i.ai, ptr %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx, align 2
+  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i32 %i.bl, ptr %i.bm, align 2
+  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 6
+  store i8 %i.ai, ptr %.sroa.46.0..sroa_idx, align 2
+  store i16 0, ptr %0, align 8
   br label %bb.f
 
 bb.q:                                             ; preds = %bb.o
@@ -325,6 +324,7 @@ bb.q:                                             ; preds = %bb.o
   store ptr inttoptr (i64 1 to ptr), ptr %i.bn, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @19, ptr %i.bo, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.r:                                             ; preds = %bb.l
@@ -375,6 +375,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.bs, ptr %i.bw, align 8
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.bx, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.w:                                             ; preds = %bb.h
@@ -430,6 +431,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.ck, ptr %i.cn, align 8
   %i.co = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.co, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.ac:                                            ; preds = %bb.y
@@ -438,13 +440,12 @@ bb.ac:                                            ; preds = %bb.y
 
 bb.ad:                                            ; preds = %bb.ac
   %i.cq = getelementptr inbounds nuw i8, ptr %i.p, i64 4
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %2, align 1
   %.sroa.430.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.cr = load <16 x i8>, ptr %i.cq, align 1
   store <16 x i8> %i.cr, ptr %.sroa.430.0..sroa_idx, align 2
   %.sroa.430.sroa.19.0..sroa.430.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 18
   store i8 %i.ai, ptr %.sroa.430.sroa.19.0..sroa.430.0..sroa_idx.sroa_idx, align 2
+  store i16 256, ptr %0, align 8
   br label %bb.f
 
 bb.ae:                                            ; preds = %bb.ac
@@ -452,6 +453,7 @@ bb.ae:                                            ; preds = %bb.ac
   store ptr inttoptr (i64 1 to ptr), ptr %i.cs, align 8
   %i.ct = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @19, ptr %i.ct, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.af:                                            ; preds = %bb.z
@@ -502,6 +504,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.cx, ptr %i.db, align 8
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.dc, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.ak:                                            ; preds = %bb.x
@@ -552,6 +555,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.dg, ptr %i.dk, align 8
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.dl, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.ap:                                            ; preds = %_RINvMNtCscI6d9CVNmLh_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs40k4W9msRzi_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECsjRvGck33osM_6diesel.exit158
@@ -613,6 +617,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.dp, ptr %i.dt, align 8
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.du, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.av:                                            ; preds = %bb.ap
@@ -1015,11 +1020,10 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.ad, ptr %i.ah, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.ai, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit144, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit145, %bb.s, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit142, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit143, %bb.ai, %bb.ah, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit141, %bb.r, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit146
-  %.sink = phi i8 [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit144 ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit145 ], [ 1, %bb.s ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit142 ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit143 ], [ 1, %bb.ai ], [ 0, %bb.ah ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit141 ], [ 0, %bb.r ], [ 1, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit146 ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 
 bb.g:                                             ; preds = %bb.a
@@ -1149,6 +1153,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.bo, ptr %i.bs, align 8
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.bt, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.q:                                             ; preds = %bb.k
@@ -1158,12 +1163,11 @@ bb.q:                                             ; preds = %bb.k
 bb.r:                                             ; preds = %bb.q
   %i.bv = getelementptr i8, ptr %i.r, i64 4
   %i.bw = load i32, ptr %i.bv, align 1
-  %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %i.bx, align 1
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i32 %i.bw, ptr %.sroa.46.0..sroa_idx, align 2
-  %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 6
-  store i8 %i.ak, ptr %.sroa.46.sroa.4.0..sroa.46.0..sroa_idx.sroa_idx, align 2
+  %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i32 %i.bw, ptr %i.bx, align 2
+  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 6
+  store i8 %i.ak, ptr %.sroa.46.0..sroa_idx, align 2
+  store i16 0, ptr %0, align 8
   br label %bb.f
 
 bb.s:                                             ; preds = %bb.q
@@ -1171,6 +1175,7 @@ bb.s:                                             ; preds = %bb.q
   store ptr inttoptr (i64 1 to ptr), ptr %i.by, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @19, ptr %i.bz, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.t:                                             ; preds = %bb.l
@@ -1221,6 +1226,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.cd, ptr %i.ch, align 8
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.ci, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.y:                                             ; preds = %bb.h
@@ -1309,6 +1315,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.dd, ptr %i.dh, align 8
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.di, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.ag:                                            ; preds = %bb.aa
@@ -1317,13 +1324,12 @@ bb.ag:                                            ; preds = %bb.aa
 
 bb.ah:                                            ; preds = %bb.ag
   %i.dk = getelementptr inbounds nuw i8, ptr %i.r, i64 4
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %2, align 1
   %.sroa.430.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.dl = load <16 x i8>, ptr %i.dk, align 1
   store <16 x i8> %i.dl, ptr %.sroa.430.0..sroa_idx, align 2
   %.sroa.430.sroa.19.0..sroa.430.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 18
   store i8 %i.ak, ptr %.sroa.430.sroa.19.0..sroa.430.0..sroa_idx.sroa_idx, align 2
+  store i16 256, ptr %0, align 8
   br label %bb.f
 
 bb.ai:                                            ; preds = %bb.ag
@@ -1331,6 +1337,7 @@ bb.ai:                                            ; preds = %bb.ag
   store ptr inttoptr (i64 1 to ptr), ptr %i.dm, align 8
   %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @19, ptr %i.dn, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.aj:                                            ; preds = %bb.ab
@@ -1381,6 +1388,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.dr, ptr %i.dv, align 8
   %i.dw = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.dw, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.ao:                                            ; preds = %bb.z
@@ -1431,6 +1439,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.ea, ptr %i.ee, align 8
   %i.ef = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.ef, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.at:                                            ; preds = %_RINvMNtCscI6d9CVNmLh_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs40k4W9msRzi_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECsjRvGck33osM_6diesel.exit158
@@ -1492,6 +1501,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   store ptr %i.ej, ptr %i.en, align 8
   %i.eo = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr @12, ptr %i.eo, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.f
 
 bb.az:                                            ; preds = %bb.at
@@ -1894,7 +1904,7 @@ bb.z:                                             ; preds = %bb.y, %_RNvMNtCs40k
 define void @_RNvXs_NtNtNtNtCsjRvGck33osM_6diesel6sqlite5types13date_and_time6chronoNtNtNtCslCQnfik72jt_6chrono5naive4date9NaiveDateINtNtBc_9serialize5ToSqlNtNtBc_9sql_types4DateNtNtBa_7backend6SqliteE6to_sql(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef readonly align 4 captures(none) dereferenceable(4) %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !647 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [88 x i8], align 8                ; 16 uses
   %i.e = alloca [24 x i8], align 8                ; 4 uses
@@ -1923,12 +1933,8 @@ bb.a:
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !648
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !648
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 1610612768, ptr %3, align 8, !noalias !648
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !648
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !648
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store i64 1610612768, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !648
   store ptr %i.c, ptr %i.b, align 8, !noalias !648
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @92, ptr %i.j, align 8, !noalias !648

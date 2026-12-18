@@ -202,12 +202,14 @@ _ZL34isSpecialCaseForNAD83_to_NAD83HARNRKNSt7__cxx1112basic_stringIcSt11char_tra
   %i.bp = phi i8 [ 1, %bb.j ], [ 1, %_ZL34isSpecialCaseForNAD83_to_NAD83HARNRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit ], [ %i.bo, %bb.k ], [ 1, %bb.i ], [ 1, %bb.h ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
   store i8 %i.bp, ptr %i.bg, align 2, !tbaa !61
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 163 ; 2 uses
-  %i.br = getelementptr inbounds nuw i8, ptr %0, i64 164
+  store i8 0, ptr %i.bq, align 1, !tbaa !62
+  %i.br = getelementptr inbounds nuw i8, ptr %0, i64 164 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 165
-  %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 166
+  store i16 0, ptr %i.br, align 4
+  %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 166 ; 2 uses
+  store i8 0, ptr %i.bt, align 2, !tbaa !63
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 168
   %.not36 = icmp eq ptr %15, null
-  store i32 0, ptr %i.bq, align 1
   br i1 %.not36, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %_ZL34isSpecialCaseForNAD83_to_NAD83HARNRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
@@ -328,16 +330,16 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %0, align 8, !tbaa !44
   %i.f = tail call ptr @proj_crs_get_coordinate_system(ptr noundef %i.e, ptr noundef nonnull %0) ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
-  store ptr @.str, ptr %i.a, align 8, !tbaa !62
+  store ptr @.str, ptr %i.a, align 8, !tbaa !64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
-  store double 0.000000e+00, ptr %i.b, align 8, !tbaa !63
+  store double 0.000000e+00, ptr %i.b, align 8, !tbaa !65
   %i.g = load ptr, ptr %0, align 8, !tbaa !44
   %i.h = call i32 @proj_cs_get_axis_info(ptr noundef %i.g, ptr noundef %i.f, i32 noundef 0, ptr noundef null, ptr noundef null, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef null, ptr noundef null, ptr noundef null)
   %.not = icmp eq i32 %i.h, 0
   br i1 %.not, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = load ptr, ptr %i.a, align 8, !tbaa !62
+  %i.i = load ptr, ptr %i.a, align 8, !tbaa !64
   %i.j = call noundef zeroext i1 @_ZN5osgeo4proj8internal8ci_equalEPKcS3_(ptr noundef %i.i, ptr noundef nonnull @.str.9) #13
   br i1 %i.j, label %.sink.split, label %bb.d
 
@@ -348,18 +350,18 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br i1 %.not12, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.m = load ptr, ptr %i.a, align 8, !tbaa !62
+  %i.m = load ptr, ptr %i.a, align 8, !tbaa !64
   %i.n = call noundef zeroext i1 @_ZN5osgeo4proj8internal8ci_equalEPKcS3_(ptr noundef %i.m, ptr noundef nonnull @.str.9) #13
   br i1 %i.n, label %.sink.split, label %bb.f
 
 .sink.split:                                      ; preds = %bb.e, %bb.c
   %.sink1 = phi ptr [ %1, %bb.c ], [ %2, %bb.e ]
-  %i.o = load double, ptr %i.b, align 8, !tbaa !63
+  %i.o = load double, ptr %i.b, align 8, !tbaa !65
   %i.p = fadd double %i.o, f0xBF91DF46A2529D39
   %i.q = call double @llvm.fabs.f64(double %i.p)
   %i.r = fcmp olt double %i.q, f0x3D06849B86A12B9B
   %i.s = zext i1 %i.r to i8
-  store i8 %i.s, ptr %.sink1, align 1, !tbaa !64
+  store i8 %i.s, ptr %.sink1, align 1, !tbaa !66
   br label %bb.f
 
 bb.f:                                             ; preds = %.sink.split, %bb.d, %bb.e
@@ -481,7 +483,9 @@ attributes #13 = { nounwind }
 !59 = !{!16, !15, i64 160}
 !60 = !{!16, !15, i64 161}
 !61 = !{!16, !15, i64 162}
-!62 = !{!11, !11, i64 0}
-!63 = !{!8, !8, i64 0}
-!64 = !{!15, !15, i64 0}
+!62 = !{!16, !15, i64 163}
+!63 = !{!16, !15, i64 166}
+!64 = !{!11, !11, i64 0}
+!65 = !{!8, !8, i64 0}
+!66 = !{!15, !15, i64 0}
 end_hunk_0

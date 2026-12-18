@@ -204,7 +204,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @_ZL19ImGui_ImplGlfw_InitP10GLFWwindowb13GlfwClientApi(ptr noundef %0, i1 noundef zeroext %1, i32 noundef range(i32 0, 3) %2) unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noundef nonnull align 8 dereferenceable(5464) ptr @_ZN5ImGui5GetIOEv() ; 13 uses
+  %i.a = tail call noundef nonnull align 8 dereferenceable(5464) ptr @_ZN5ImGui5GetIOEv() ; 18 uses
   %i.b = tail call noundef ptr @_ZN5ImGui8MemAllocEm(i64 noundef 176) ; 21 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(176) %i.b, i8 0, i64 176, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 224
@@ -216,18 +216,28 @@ bb.a:
   %i.g = or i32 %i.f, 6
   store i32 %i.g, ptr %i.e, align 4, !tbaa !38
   store ptr %0, ptr %i.b, align 8, !tbaa !26
-  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 52
-  store <4 x i32> <i32 258, i32 263, i32 262, i32 265>, ptr %i.h, align 4, !tbaa !39
-  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 68
-  store <4 x i32> <i32 264, i32 266, i32 267, i32 268>, ptr %i.i, align 4, !tbaa !39
-  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 84
-  store <4 x i32> <i32 269, i32 260, i32 261, i32 259>, ptr %i.j, align 4, !tbaa !39
-  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 100
-  store <4 x i32> <i32 32, i32 257, i32 256, i32 335>, ptr %i.k, align 4, !tbaa !39
-  %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 116
-  store <4 x i32> <i32 65, i32 67, i32 86, i32 88>, ptr %i.l, align 4, !tbaa !39
-  %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 132
-  store i32 89, ptr %i.m, align 4, !tbaa !39
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 52
+  store i32 258, ptr %3, align 4, !tbaa !39
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  store i64 1125281431815, ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 64
+  store i64 1133871366409, ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 72
+  store i64 1146756268298, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 80
+  store i64 1155346202892, ptr %7, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 88
+  store i64 1120986464516, ptr %i.h, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 96
+  store i64 137438953731, ptr %i.i, align 8
+  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store i64 1099511628033, ptr %i.j, align 8
+  %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store i64 279172874575, ptr %i.k, align 8
+  %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 120
+  store i64 369367187523, ptr %i.l, align 8
+  %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 128
+  store i64 382252089432, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 136
   store i32 90, ptr %i.n, align 8, !tbaa !39
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 256
@@ -488,12 +498,10 @@ bb.c:                                             ; preds = %bb.b
 
 _ZL29ImGui_ImplGlfw_GetBackendDatav.exit.i:       ; preds = %bb.c, %bb.b
   %i.aq = phi ptr [ %i.ap, %bb.c ], [ null, %bb.b ] ; 13 uses
-  %i.ar = call noundef nonnull align 8 dereferenceable(5464) ptr @_ZN5ImGui5GetIOEv() ; 8 uses
-  %0 = getelementptr inbounds nuw i8, ptr %i.ar, i64 288 ; 3 uses
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ar, i64 292
-  %i.as = load <2 x float>, ptr %0, align 8, !tbaa !29
-  store i32 -8388609, ptr %0, align 8, !tbaa !29
-  store i32 -8388609, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !29
+  %i.ar = call noundef nonnull align 8 dereferenceable(5464) ptr @_ZN5ImGui5GetIOEv() ; 7 uses
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ar, i64 288 ; 3 uses
+  %i.as = load <2 x float>, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !29
+  store i64 -36028797027352577, ptr %.sroa.4.0..sroa_idx.i, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.aq, i64 32 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.ar, i64 296
   %i.av = load i8, ptr %i.at, align 1, !tbaa !27, !range !31, !noundef !32
@@ -614,7 +622,7 @@ bb.p:                                             ; preds = %bb.o
   %i.db = insertelement <2 x double> poison, double %i.cz, i64 0
   %i.dc = insertelement <2 x double> %i.db, double %i.da, i64 1
   %i.dd = fptrunc <2 x double> %i.dc to <2 x float>
-  store <2 x float> %i.dd, ptr %0, align 8, !tbaa !29
+  store <2 x float> %i.dd, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !29
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #5
   br label %_ZL39ImGui_ImplGlfw_UpdateMousePosAndButtonsv.exit

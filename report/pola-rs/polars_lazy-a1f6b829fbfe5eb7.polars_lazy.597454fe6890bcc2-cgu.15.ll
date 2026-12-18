@@ -202,11 +202,15 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 256, !dbg !10087
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.d, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false), !dbg !10087
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 456, !dbg !10087
+  store i16 257, ptr %2, align 8, !dbg !10087
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr noundef nonnull align 8 dereferenceable(256) %i.a, i64 256, i1 false), !dbg !10087
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 288, !dbg !10087
   store i64 2, ptr %i.e, align 8, !dbg !10087
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 455, !dbg !10087
-  store <4 x i8> <i8 -38, i8 1, i8 1, i8 2>, ptr %.sroa.3.0..sroa_idx, align 1, !dbg !10087
+  store i8 -38, ptr %.sroa.3.0..sroa_idx, align 1, !dbg !10087
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 458, !dbg !10087
+  store i8 2, ptr %3, align 2, !dbg !10087
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !10086
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !10086
   ret void, !dbg !10088
@@ -609,11 +613,15 @@ _RNvMNtNtCs7Ga9Brpi21q_11polars_lazy4scan3csvNtB2_13LazyCsvReader16new_with_sour
   store i64 0, ptr %i.h, align 8, !dbg !10434, !alias.scope !10420
   %.sroa.5.0..sroa_idx12 = getelementptr inbounds nuw i8, ptr %0, i64 264, !dbg !10434
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5.0..sroa_idx12, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5, i64 24, i1 false), !dbg !10434, !alias.scope !10420
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 456, !dbg !10434
+  store i16 257, ptr %3, align 8, !dbg !10434, !alias.scope !10418
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(464) %0, ptr noundef nonnull align 8 dereferenceable(256) %i.a, i64 256, i1 false), !dbg !10434, !noalias !10419
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 288, !dbg !10434
   store i64 2, ptr %i.i, align 8, !dbg !10434, !alias.scope !10418
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 455, !dbg !10434
-  store <4 x i8> <i8 -38, i8 1, i8 1, i8 2>, ptr %.sroa.3.0..sroa_idx.i, align 1, !dbg !10434, !alias.scope !10418
+  store i8 -38, ptr %.sroa.3.0..sroa_idx.i, align 1, !dbg !10434, !alias.scope !10418
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 458, !dbg !10434
+  store i8 2, ptr %4, align 2, !dbg !10434, !alias.scope !10418
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !10432, !noalias !10420
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !10432, !noalias !10420
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5), !dbg !10435
@@ -655,11 +663,15 @@ _RNvMNtNtCs7Ga9Brpi21q_11polars_lazy4scan3csvNtB2_13LazyCsvReader16new_with_sour
   store i64 0, ptr %i.e, align 8, !dbg !10451, !alias.scope !10445
   %.sroa.5.0..sroa_idx2 = getelementptr inbounds nuw i8, ptr %0, i64 264, !dbg !10451
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5.0..sroa_idx2, ptr noundef nonnull align 8 dereferenceable(24) %1, i64 24, i1 false), !dbg !10451, !alias.scope !10445
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 456, !dbg !10451
+  store i16 257, ptr %2, align 8, !dbg !10451, !alias.scope !10443
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(464) %0, ptr noundef nonnull align 8 dereferenceable(256) %i.a, i64 256, i1 false), !dbg !10451, !noalias !10444
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 288, !dbg !10451
   store i64 2, ptr %i.f, align 8, !dbg !10451, !alias.scope !10443
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 455, !dbg !10451
-  store <4 x i8> <i8 -38, i8 1, i8 1, i8 2>, ptr %.sroa.3.0..sroa_idx.i, align 1, !dbg !10451, !alias.scope !10443
+  store i8 -38, ptr %.sroa.3.0..sroa_idx.i, align 1, !dbg !10451, !alias.scope !10443
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 458, !dbg !10451
+  store i8 2, ptr %3, align 2, !dbg !10451, !alias.scope !10443
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !10449, !noalias !10445
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !10449, !noalias !10445
   ret void, !dbg !10452
@@ -870,9 +882,7 @@ bb.a:
   store i64 0, ptr %i.d, align 8, !dbg !10572
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 248, !dbg !10572
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 280, !dbg !10572
-  store i8 0, ptr %i.f, align 8, !dbg !10572
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 281, !dbg !10572
-  store i8 0, ptr %3, align 1, !dbg !10572
+  store i16 0, ptr %i.f, align 8, !dbg !10572
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 215, !dbg !10572
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.e, i8 0, i64 24, i1 false), !dbg !10572
   store i8 -38, ptr %.sroa.3.0..sroa_idx, align 1, !dbg !10572
@@ -1275,7 +1285,7 @@ bb.a:
   %i.c = alloca [32 x i8], align 8                ; 4 uses
   %i.d = alloca [368 x i8], align 16              ; 8 uses
   %i.e = alloca [72 x i8], align 8                ; 11 uses
-  %i.f = alloca [376 x i8], align 8               ; 25 uses
+  %i.f = alloca [376 x i8], align 8               ; 24 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !11262
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48, !dbg !11263
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 24, !dbg !11264
@@ -1318,10 +1328,8 @@ bb.a:
   store i64 %.sroa.53.sroa.4.0, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx4.sroa_idx, align 8, !dbg !11264
   %i.ab = getelementptr inbounds nuw i8, ptr %i.f, i64 355, !dbg !11264
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %i.ab, ptr noundef nonnull align 1 dereferenceable(13) @7, i64 13, i1 false), !dbg !11264
-  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 368, !dbg !11264
-  store i8 0, ptr %2, align 8, !dbg !11264
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.f, i64 369, !dbg !11264
-  store i8 0, ptr %i.ac, align 1, !dbg !11264
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.f, i64 368, !dbg !11264
+  store i16 0, ptr %i.ac, align 8, !dbg !11264
   %i.ad = getelementptr inbounds nuw i8, ptr %i.f, i64 192, !dbg !11264
   store i64 2, ptr %i.ad, align 8, !dbg !11264
   %i.ae = getelementptr inbounds nuw i8, ptr %i.f, i64 344, !dbg !11264

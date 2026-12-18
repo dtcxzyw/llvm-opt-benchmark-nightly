@@ -204,9 +204,9 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   store <2 x i64> zeroinitializer, ptr %10, align 16
-  %.sroa.0.0.copyload = load <12 x i8>, ptr %8, align 1
-  %.sroa.0.0.vec.expand = shufflevector <12 x i8> %.sroa.0.0.copyload, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
-  %.sroa.0.12.vec.insert = shufflevector <16 x i8> %.sroa.0.0.vec.expand, <16 x i8> <i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 0, i8 0, i8 2>, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31> ; 2 uses
+  %.sroa.0.0.copyload = load <3 x i32>, ptr %8, align 1
+  %.sroa.0.0.vec.expand = shufflevector <3 x i32> %.sroa.0.0.copyload, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 poison>
+  %.sroa.0.12.vec.insert = insertelement <4 x i32> %.sroa.0.0.vec.expand, i32 33554432, i64 3 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   %i.e = icmp ne ptr %5, null
   %i.f = icmp ne i64 %6, 0
@@ -232,13 +232,14 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
-  %i.m = shufflevector <16 x i8> %.sroa.0.12.vec.insert, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
+  %11 = bitcast <4 x i32> %.sroa.0.12.vec.insert to <16 x i8>
+  %i.m = shufflevector <16 x i8> %11, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
   %i.n = bitcast <16 x i8> %i.m to <2 x i64>      ; 8 uses
   %i.o = icmp samesign ugt i64 %4, 223
   br i1 %i.o, label %.preheader454.preheader.i, label %bb.i
 
 .preheader454.preheader.i:                        ; preds = %bb.h
-  %i.p = bitcast <16 x i8> %.sroa.0.12.vec.insert to <2 x i64>
+  %i.p = bitcast <4 x i32> %.sroa.0.12.vec.insert to <2 x i64>
   %i.q = add <2 x i64> %i.n, <i64 1, i64 0>
   %i.r = bitcast <2 x i64> %i.q to <16 x i8>
   %i.s = shufflevector <16 x i8> %i.r, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
@@ -641,8 +642,8 @@ bb.k:                                             ; preds = %bb.k, %.lr.ph.i
   %i.bqw = shl <2 x i64> %i.bqv, splat (i64 3)
   %i.bqx = bitcast <2 x i64> %i.bqw to <16 x i8>
   %i.bqy = shufflevector <16 x i8> %i.bqx, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0> ; 2 uses
-  %.sroa.0.12.vec.insert61 = shufflevector <16 x i8> %.sroa.0.0.vec.expand, <16 x i8> <i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 0, i8 0, i8 1>, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
-  %i.bqz = bitcast <16 x i8> %.sroa.0.12.vec.insert61 to <2 x i64>
+  %.sroa.0.12.vec.insert61 = insertelement <4 x i32> %.sroa.0.12.vec.insert, i32 16777216, i64 3
+  %i.bqz = bitcast <4 x i32> %.sroa.0.12.vec.insert61 to <2 x i64>
   %i.bra = load <2 x i64>, ptr %9, align 16
   %i.brb = xor <2 x i64> %i.bra, %i.bqz
   %i.brc = getelementptr i8, ptr %9, i64 16       ; 2 uses
@@ -866,8 +867,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   store <2 x i64> zeroinitializer, ptr %9, align 16
-  %.sroa.0.0.copyload.i = load <12 x i8>, ptr %7, align 1
-  %.sroa.0.0.vec.expand.i = shufflevector <12 x i8> %.sroa.0.0.copyload.i, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison>
+  %.sroa.0.0.copyload.i = load <3 x i32>, ptr %7, align 1
+  %.sroa.0.0.vec.expand.i = shufflevector <3 x i32> %.sroa.0.0.copyload.i, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 poison>
   %i.k = and i64 %6, -16
   call fastcc void @gh_ad_blocks(ptr noundef nonnull readonly %8, ptr noundef %9, ptr noundef readonly %5, i64 noundef %i.k)
   %i.l = and i64 %6, 15                           ; 3 uses
@@ -909,8 +910,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.y = shl <2 x i64> %i.x, splat (i64 3)
   %i.z = bitcast <2 x i64> %i.y to <16 x i8>
   %i.aa = shufflevector <16 x i8> %i.z, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
-  %.sroa.0.12.vec.insert2.i = shufflevector <16 x i8> %.sroa.0.0.vec.expand.i, <16 x i8> <i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 0, i8 0, i8 1>, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
-  %i.ab = bitcast <16 x i8> %.sroa.0.12.vec.insert2.i to <2 x i64>
+  %.sroa.0.12.vec.insert2.i = insertelement <4 x i32> %.sroa.0.0.vec.expand.i, i32 16777216, i64 3
+  %i.ab = bitcast <4 x i32> %.sroa.0.12.vec.insert2.i to <2 x i64>
   %i.ac = load <2 x i64>, ptr %8, align 16
   %i.ad = xor <2 x i64> %i.ac, %i.ab
   %i.ae = getelementptr i8, ptr %8, i64 16
@@ -981,9 +982,9 @@ bb.h:                                             ; preds = %bb.a
 
 bb.i:                                             ; preds = %bb.h
   store <2 x i64> zeroinitializer, ptr %10, align 16
-  %.sroa.0.0.copyload = load <12 x i8>, ptr %7, align 1
-  %.sroa.0.0.vec.expand = shufflevector <12 x i8> %.sroa.0.0.copyload, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
-  %.sroa.0.12.vec.insert = shufflevector <16 x i8> %.sroa.0.0.vec.expand, <16 x i8> <i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 0, i8 0, i8 2>, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
+  %.sroa.0.0.copyload = load <3 x i32>, ptr %7, align 1
+  %.sroa.0.0.vec.expand = shufflevector <3 x i32> %.sroa.0.0.copyload, <3 x i32> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 poison>
+  %.sroa.0.12.vec.insert = insertelement <4 x i32> %.sroa.0.0.vec.expand, i32 33554432, i64 3 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
   %i.cb = icmp ne ptr %5, null
   %i.cc = icmp ne i64 %6, 0
@@ -1009,7 +1010,8 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
-  %i.cj = shufflevector <16 x i8> %.sroa.0.12.vec.insert, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
+  %11 = bitcast <4 x i32> %.sroa.0.12.vec.insert to <16 x i8>
+  %i.cj = shufflevector <16 x i8> %11, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0>
   %i.ck = bitcast <16 x i8> %i.cj to <2 x i64>    ; 2 uses
   %.not195358.i = icmp samesign ult i64 %3, 224
   br i1 %.not195358.i, label %.preheader323.i, label %.preheader324.lr.ph.i
@@ -1412,8 +1414,8 @@ bb.m:                                             ; preds = %bb.m, %.lr.ph.i
   %i.ayo = shl <2 x i64> %i.ayn, splat (i64 3)
   %i.ayp = bitcast <2 x i64> %i.ayo to <16 x i8>
   %i.ayq = shufflevector <16 x i8> %i.ayp, <16 x i8> poison, <16 x i32> <i32 15, i32 14, i32 13, i32 12, i32 11, i32 10, i32 9, i32 8, i32 7, i32 6, i32 5, i32 4, i32 3, i32 2, i32 1, i32 0> ; 2 uses
-  %.sroa.0.12.vec.insert66 = shufflevector <16 x i8> %.sroa.0.0.vec.expand, <16 x i8> <i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 0, i8 0, i8 1>, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 28, i32 29, i32 30, i32 31>
-  %i.ayr = bitcast <16 x i8> %.sroa.0.12.vec.insert66 to <2 x i64>
+  %.sroa.0.12.vec.insert66 = insertelement <4 x i32> %.sroa.0.12.vec.insert, i32 16777216, i64 3
+  %i.ayr = bitcast <4 x i32> %.sroa.0.12.vec.insert66 to <2 x i64>
   %i.ays = load <2 x i64>, ptr %8, align 16       ; 2 uses
   %i.ayt = xor <2 x i64> %i.ays, %i.ayr
   %i.ayu = getelementptr i8, ptr %8, i64 16

@@ -205,8 +205,7 @@ bb.a:
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
+  store i16 1, ptr %0, align 4
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
@@ -220,13 +219,10 @@ bb.c:                                             ; preds = %bb.a
   br label %.preheader
 
 bb.d:                                             ; preds = %bb.c
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
+  store i16 257, ptr %0, align 4
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.b, %bb.f
-  %.sink = phi i8 [ 1, %bb.d ], [ 1, %bb.b ], [ 0, %bb.f ]
-  store i8 %.sink, ptr %0, align 4
   ret void
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -243,6 +239,7 @@ bb.f:                                             ; preds = %.preheader
   store float %1, ptr %i.k, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %.sroa.0.0, ptr %i.l, align 4
+  store i8 0, ptr %0, align 4
   br label %bb.e
 }
 
@@ -645,8 +642,7 @@ bb.a:
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
+  store i16 1, ptr %0, align 8
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
@@ -660,13 +656,10 @@ bb.c:                                             ; preds = %bb.a
   br label %.preheader
 
 bb.d:                                             ; preds = %bb.c
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
+  store i16 257, ptr %0, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.b, %bb.f
-  %.sink = phi i8 [ 1, %bb.d ], [ 1, %bb.b ], [ 0, %bb.f ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -683,6 +676,7 @@ bb.f:                                             ; preds = %.preheader
   store double %1, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.0.0, ptr %i.l, align 8
+  store i8 0, ptr %0, align 8
   br label %bb.e
 }
 
@@ -1085,53 +1079,59 @@ default.unreachable3:                             ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %2, align 1
+  store i16 256, ptr %0, align 8
   br label %bb.m
 
 bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 1, ptr %i.c, align 4
+  store i8 1, ptr %0, align 8
   br label %bb.m
 
 bb.d:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 1, ptr %i.d, align 2
+  store i8 2, ptr %0, align 8
   br label %bb.m
 
 bb.e:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 1, ptr %i.e, align 4
+  store i8 3, ptr %0, align 8
   br label %bb.m
 
 bb.f:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.f, align 8
+  store i8 4, ptr %0, align 8
   br label %bb.m
 
 bb.g:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 16256, ptr %i.g, align 2
+  store i8 5, ptr %0, align 8
   br label %bb.m
 
 bb.h:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 15360, ptr %i.h, align 2
+  store i8 6, ptr %0, align 8
   br label %bb.m
 
 bb.i:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float 1.000000e+00, ptr %i.i, align 4
+  store i8 7, ptr %0, align 8
   br label %bb.m
 
 bb.j:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double 1.000000e+00, ptr %i.j, align 8
+  store i8 8, ptr %0, align 8
   br label %bb.m
 
 bb.k:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 56, ptr %3, align 1
+  store i16 14345, ptr %0, align 8
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
@@ -1143,7 +1143,6 @@ bb.l:                                             ; preds = %bb.a, %bb.a, %bb.a,
   unreachable
 
 bb.m:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  store i8 %1, ptr %0, align 8
   ret void
 }
 
@@ -1174,53 +1173,59 @@ default.unreachable3:                             ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %0, align 8
   br label %bb.m
 
 bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 0, ptr %i.c, align 4
+  store i8 1, ptr %0, align 8
   br label %bb.m
 
 bb.d:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 0, ptr %i.d, align 2
+  store i8 2, ptr %0, align 8
   br label %bb.m
 
 bb.e:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 0, ptr %i.e, align 4
+  store i8 3, ptr %0, align 8
   br label %bb.m
 
 bb.f:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.f, align 8
+  store i8 4, ptr %0, align 8
   br label %bb.m
 
 bb.g:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 0, ptr %i.g, align 2
+  store i8 5, ptr %0, align 8
   br label %bb.m
 
 bb.h:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i16 0, ptr %i.h, align 2
+  store i8 6, ptr %0, align 8
   br label %bb.m
 
 bb.i:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 4
   store float 0.000000e+00, ptr %i.i, align 4
+  store i8 7, ptr %0, align 8
   br label %bb.m
 
 bb.j:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double 0.000000e+00, ptr %i.j, align 8
+  store i8 8, ptr %0, align 8
   br label %bb.m
 
 bb.k:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
+  store i16 9, ptr %0, align 8
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
@@ -1232,7 +1237,6 @@ bb.l:                                             ; preds = %bb.a, %bb.a, %bb.a,
   unreachable
 
 bb.m:                                             ; preds = %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  store i8 %1, ptr %0, align 8
   ret void
 }
 

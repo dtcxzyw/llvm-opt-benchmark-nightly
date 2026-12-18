@@ -196,9 +196,11 @@ bb.e:                                             ; preds = %_ZN7rocksdb13PerfSt
   br i1 %i.aq, label %bb.f, label %bb.h
 
 bb.f:                                             ; preds = %bb.e
-  %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr null, ptr %i.ar, align 8, !tbaa !85, !alias.scope !86
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !tbaa !21, !alias.scope !86
+  store i32 0, ptr %0, align 8, !alias.scope !84
+  %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i16 0, ptr %i.ar, align 4, !alias.scope !84
+  %31 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr null, ptr %31, align 8, !tbaa !86, !alias.scope !84
   br label %bb.ep
 
 bb.g:                                             ; preds = %bb.d, %_ZN7rocksdb13PerfStepTimer5StartEv.exit
@@ -601,9 +603,9 @@ attributes #23 = { cold }
 !81 = !{!"_ZTSN7rocksdb6FooterE", !14, i64 0, !6, i64 8, !6, i64 12, !80, i64 16, !80, i64 32, !6, i64 48, !5, i64 52}
 !82 = !{!81, !6, i64 48}
 !83 = !{!81, !6, i64 12}
-!84 = !{!"_ZTSSt10_Head_baseILm0EPKcLb0EE", !26, i64 0}
-!85 = !{!84, !26, i64 0}
-!86 = !{!37}
+!84 = !{!37}
+!85 = !{!"_ZTSSt10_Head_baseILm0EPKcLb0EE", !26, i64 0}
+!86 = !{!85, !26, i64 0}
 !87 = !{!39}
 !88 = !{!41}
 !89 = !{!43}

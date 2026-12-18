@@ -204,8 +204,8 @@ bb.l:                                             ; preds = %bb.k, %Vec_IntPush.
   %i.ba = xor i32 %i.az, %i.ax
   %i.bb = lshr i32 %i.ba, 7
   %.lobit = and i32 %i.bb, 1
-  %1 = zext i32 %spec.select.sink.i144149 to i64
-  %i.bc = icmp eq i64 %indvars.iv167, %1
+  %1 = trunc nsw i64 %indvars.iv167 to i32
+  %i.bc = icmp eq i32 %spec.select.sink.i144149, %1
   br i1 %i.bc, label %bb.m, label %Vec_IntPush.exit
 
 bb.m:                                             ; preds = %bb.l
@@ -226,16 +226,17 @@ bb.p:                                             ; preds = %bb.n
 
 bb.q:                                             ; preds = %bb.m
   %i.bg = icmp samesign ult i64 %indvars.iv167, 1073741823
-  %indvars.iv167.tr = trunc nuw i64 %indvars.iv167 to i32
-  %i.bh = shl nuw i32 %indvars.iv167.tr, 1
-  %spec.select.i = select i1 %i.bg, i32 %i.bh, i32 2147483647 ; 3 uses
-  %2 = zext i32 %spec.select.i to i64             ; 2 uses
+  %indvars.iv167.tr = trunc nsw i64 %indvars.iv167 to i32
+  %i.bh = shl nsw i32 %indvars.iv167.tr, 1
+  %spec.select.i = select i1 %i.bg, i32 %i.bh, i32 2147483647 ; 4 uses
+  %2 = sext i32 %spec.select.i to i64
   %.not.i9.i = icmp samesign ult i64 %indvars.iv167, %2
   br i1 %.not.i9.i, label %bb.r, label %Vec_IntPush.exit
 
 bb.r:                                             ; preds = %bb.q
   %.not9.i10.i = icmp eq ptr %storemerge146148, null
-  %i.bi = shl nuw nsw i64 %2, 2                   ; 2 uses
+  %3 = zext nneg i32 %spec.select.i to i64
+  %i.bi = shl nuw nsw i64 %3, 2                   ; 2 uses
   br i1 %.not9.i10.i, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -261,7 +262,7 @@ Vec_IntPush.exit:                                 ; preds = %bb.p, %bb.o, %bb.t,
   br i1 %.not109, label %Vec_IntFree.exit, label %bb.l, !llvm.loop !54
 
 Vec_IntFree.exit:                                 ; preds = %Vec_IntPush.exit
-  %i.bq = trunc nuw i64 %indvars.iv.next168 to i32
+  %i.bq = trunc nsw i64 %indvars.iv.next168 to i32
   %i.br = load ptr, ptr %i.m, align 8, !tbaa !45
   %i.bs = tail call ptr @Abc_SopCreateOrMultiCube(ptr noundef %i.br, i32 noundef %i.bq, ptr noundef nonnull %storemerge147) #10
   %i.bt = getelementptr inbounds nuw i8, ptr %i.av, i64 64

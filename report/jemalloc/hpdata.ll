@@ -204,11 +204,17 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %i.a, ptr %i.c, align 8, !tbaa !38
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store <4 x i8> <i8 1, i8 0, i8 0, i8 0>, ptr %i.d, align 1, !tbaa !52
+  store i8 1, ptr %i.d, align 1, !tbaa !52
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 18
+  store i16 0, ptr %4, align 2
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 20
+  store i8 0, ptr %5, align 4, !tbaa !53
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 96
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.e, i8 0, i64 5, i1 false), !tbaa !52
-  store i64 512, ptr %i.f, align 8, !tbaa !39
+  store i32 0, ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 36
+  store i8 0, ptr %i.f, align 4, !tbaa !54
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store i64 512, ptr %6, align 8, !tbaa !39
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 104
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.g, i8 0, i64 72, i1 false)
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
@@ -229,7 +235,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 248
   tail call void @je_nstime_copy(ptr noundef nonnull %i.j, ptr noundef nonnull @nstime_zero) #15
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 256
-  store i8 0, ptr %i.k, align 8, !tbaa !53
+  store i8 0, ptr %i.k, align 8, !tbaa !55
   ret void
 }
 
@@ -433,7 +439,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.co = add <2 x i64> %i.cm, %vec.phi217        ; 2 uses
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.cp = icmp eq i64 %index.next, %n.vec
-  br i1 %i.cp, label %middle.block, label %vector.body, !llvm.loop !54
+  br i1 %i.cp, label %middle.block, label %vector.body, !llvm.loop !56
 
 middle.block:                                     ; preds = %vector.body
   %bin.rdx = add <2 x i64> %i.co, %i.cn
@@ -458,7 +464,7 @@ middle.block:                                     ; preds = %vector.body
   %i.cv = add i64 %.029.i.i126, -64               ; 3 uses
   %.0.i.i = add nuw nsw i64 %.0.i.i127, 1         ; 2 uses
   %i.cw = icmp ugt i64 %i.cv, 64
-  br i1 %i.cw, label %.lr.ph, label %fb_scount.exit, !llvm.loop !55
+  br i1 %i.cw, label %.lr.ph, label %fb_scount.exit, !llvm.loop !57
 
 ._crit_edge:                                      ; preds = %fb_set_range.exit
   %.not.i.i = icmp eq i64 %i.ax, 0
@@ -861,10 +867,12 @@ attributes #15 = { nounwind }
 !49 = !{!"llvm.loop.unswitch.partial.disable"}
 !50 = !{!32, !31, i64 6}
 !51 = !{!32, !31, i64 0}
-!52 = !{!23, !23, i64 0}
-!53 = !{!27, !23, i64 256}
-!54 = distinct !{!54, !30, !56, !57}
-!55 = distinct !{!55, !30, !57, !56}
-!56 = !{!"llvm.loop.isvectorized", i32 1}
-!57 = !{!"llvm.loop.unroll.runtime.disable"}
+!52 = !{!27, !23, i64 17}
+!53 = !{!27, !23, i64 20}
+!54 = !{!27, !23, i64 36}
+!55 = !{!27, !23, i64 256}
+!56 = distinct !{!56, !30, !58, !59}
+!57 = distinct !{!57, !30, !59, !58}
+!58 = !{!"llvm.loop.isvectorized", i32 1}
+!59 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_1

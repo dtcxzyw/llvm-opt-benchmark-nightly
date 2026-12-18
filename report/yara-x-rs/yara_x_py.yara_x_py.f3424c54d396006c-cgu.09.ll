@@ -204,11 +204,11 @@ bb.c:                                             ; preds = %bb.b, %bb.b, %bb.b,
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.r, ptr %i.s, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 bb.d:                                             ; preds = %bb.b
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %0, align 8
   br label %bb.p
 
 bb.e:                                             ; preds = %bb.b
@@ -259,6 +259,7 @@ bb.j:                                             ; preds = %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ae, ptr %i.af, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 .loopexit:                                        ; preds = %bb.i, %bb.h
@@ -268,6 +269,7 @@ bb.j:                                             ; preds = %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ag, ptr %i.ah, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 bb.k:                                             ; preds = %.lr.ph.i7
@@ -277,11 +279,11 @@ bb.k:                                             ; preds = %.lr.ph.i7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ai, ptr %i.aj, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 bb.l:                                             ; preds = %.lr.ph.i7
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1
+  store i16 256, ptr %0, align 8
   br label %bb.p
 
 bb.m:                                             ; preds = %.lr.ph.i7
@@ -291,11 +293,11 @@ bb.m:                                             ; preds = %.lr.ph.i7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ak, ptr %i.al, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.g
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
+  store i16 256, ptr %0, align 8
   br label %bb.p
 
 bb.o:                                             ; preds = %bb.g
@@ -305,11 +307,10 @@ bb.o:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.am, ptr %i.an, align 8
+  store i8 1, ptr %0, align 8
   br label %bb.p
 
 bb.p:                                             ; preds = %.loopexit, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.j, %.loopexit22, %bb.d
-  %.sink = phi i8 [ 1, %.loopexit ], [ 1, %bb.k ], [ 0, %bb.l ], [ 1, %bb.m ], [ 0, %bb.n ], [ 1, %bb.o ], [ 1, %bb.j ], [ 1, %.loopexit22 ], [ 0, %bb.d ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 }
 
