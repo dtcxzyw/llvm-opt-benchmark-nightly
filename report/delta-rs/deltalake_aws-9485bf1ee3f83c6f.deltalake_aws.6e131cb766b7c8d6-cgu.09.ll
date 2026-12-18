@@ -202,9 +202,7 @@ bb.ee:                                            ; preds = %bb.eb
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCsaB04DkjCm5a_10aws_config15provider_config14ProviderConfigEECs9rVkZwOUgsI_13deltalake_aws.exit20.i: ; preds = %bb.ej, %bb.ei, %bb.ef, %bb.ed, %bb.ec
   %.pn6.i = phi { ptr, i32 } [ %i.ip, %bb.ef ], [ %.pn4.i118, %bb.ec ], [ %.pn4.i118, %bb.ed ], [ %.pn.i117, %bb.ej ], [ %.pn.i117, %bb.ei ]
   %i.in = getelementptr inbounds nuw i8, ptr %0, i64 5578
-  store i8 0, ptr %i.in, align 2
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 5579
-  store i8 0, ptr %1, align 1
+  store i16 0, ptr %i.in, align 2
   %i.io = getelementptr inbounds nuw i8, ptr %0, i64 5577
   store i8 0, ptr %i.io, align 1
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs5zo6j4Z0Hcj_20aws_credential_types8provider5token19SharedTokenProviderEECs9rVkZwOUgsI_13deltalake_aws.exit
@@ -216,9 +214,7 @@ bb.ef:                                            ; preds = %bb.ea
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCsaB04DkjCm5a_10aws_config15provider_config14ProviderConfigEECs9rVkZwOUgsI_13deltalake_aws.exit.i: ; preds = %bb.ea, %bb.dz
   %i.iq = getelementptr inbounds nuw i8, ptr %0, i64 5578
-  store i8 0, ptr %i.iq, align 2
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 5579
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %i.iq, align 2
   store i8 0, ptr %i.ic, align 1
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCNvMs0_NtNtCsaB04DkjCm5a_10aws_config16default_provider5tokenNtBO_7Builder5build0ECs9rVkZwOUgsI_13deltalake_aws.exit
 
@@ -621,9 +617,7 @@ bb.hb:                                            ; preds = %.invoke286, %_RINvN
 bb.hc:                                            ; preds = %bb.hd, %.body109
   %.pn14 = phi { ptr, i32 } [ %i.pl, %bb.hd ], [ %.pn12, %.body109 ]
   %i.pk = getelementptr inbounds nuw i8, ptr %0, i64 2584
-  store i8 0, ptr %i.pk, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 2585
-  store i8 0, ptr %3, align 1
+  store i16 0, ptr %i.pk, align 8
   br label %bb.gj
 
 bb.hd:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCNvNtNtCsaB04DkjCm5a_10aws_config16default_provider31ignore_configured_endpoint_urls40ignore_configured_endpoint_urls_provider0ECs9rVkZwOUgsI_13deltalake_aws.exit
@@ -633,9 +627,7 @@ bb.hd:                                            ; preds = %_RINvNtCsbvkFyIu7lg
 
 bb.he:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCNvNtNtCsaB04DkjCm5a_10aws_config16default_provider31ignore_configured_endpoint_urls40ignore_configured_endpoint_urls_provider0ECs9rVkZwOUgsI_13deltalake_aws.exit
   %i.pm = getelementptr inbounds nuw i8, ptr %0, i64 2584
-  store i8 0, ptr %i.pm, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 2585
-  store i8 0, ptr %4, align 1
+  store i16 0, ptr %i.pm, align 8
   br label %bb.gg
 
 bb.hf:                                            ; preds = %bb.gi, %bb.bx
@@ -815,7 +807,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDc
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9PsDcNHE0mC_16aws_smithy_async4time16SharedTimeSourceECs9rVkZwOUgsI_13deltalake_aws.exit: ; preds = %bb.ig, %bb.ih, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit
   store i8 0, ptr %i.rb, align 1
-  %i.re = getelementptr inbounds nuw i8, ptr %0, i64 2569 ; 2 uses
+  %i.re = getelementptr inbounds nuw i8, ptr %0, i64 2569
   %i.rf = load i8, ptr %i.re, align 1, !range !15, !noundef !5
   %i.rg = trunc nuw i8 %i.rf to i1
   br i1 %i.rg, label %bb.ij, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCsjPG5xYjJYir_9aws_types8app_name7AppNameEECs9rVkZwOUgsI_13deltalake_aws.exit181
@@ -1181,12 +1173,15 @@ bb.ju:                                            ; preds = %bb.jt
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCsVcNsP0WZIc_22aws_smithy_runtime_api6client4http16SharedHttpClientEECs9rVkZwOUgsI_13deltalake_aws.exit: ; preds = %bb.jw, %bb.jv, %bb.jx, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit200
   %i.vl = getelementptr inbounds nuw i8, ptr %0, i64 2576
-  store i8 0, ptr %i.tk, align 8
-  store i8 0, ptr %i.re, align 1
+  store i32 0, ptr %i.vl, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 2580
+  store i16 0, ptr %i.tk, align 8
+  store i16 0, ptr %1, align 4
   %i.vm = getelementptr inbounds nuw i8, ptr %0, i64 2588
+  store i32 0, ptr %i.vm, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 2592
+  store i8 0, ptr %2, align 8
   store i8 0, ptr %i.ug, align 2
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.vl, i8 0, i64 6, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) %i.vm, i8 0, i64 5, i1 false)
   br label %common.ret
 
 bb.jv:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit200
@@ -1328,15 +1323,17 @@ bb.ks:                                            ; preds = %bb.kr
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCsVcNsP0WZIc_22aws_smithy_runtime_api6client4http16SharedHttpClientEECs9rVkZwOUgsI_13deltalake_aws.exit211: ; preds = %bb.lx, %bb.lw, %bb.ly, %bb.kr, %bb.kq, %bb.ks, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit221, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit209, %bb.jy
   %.pn65 = phi { ptr, i32 } [ %i.vs, %bb.jy ], [ %.pn38, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit221 ], [ %.pn63, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs9PsDcNHE0mC_16aws_smithy_async2rt5sleep16SharedAsyncSleepEECs9rVkZwOUgsI_13deltalake_aws.exit209 ], [ %.pn63, %bb.kr ], [ %.pn63, %bb.ks ], [ %.pn63, %bb.kq ], [ %.pn38, %bb.ly ], [ %.pn38, %bb.lw ], [ %.pn38, %bb.lx ]
   %i.xc = getelementptr inbounds nuw i8, ptr %0, i64 2576
+  store i32 0, ptr %i.xc, align 8
   %i.xd = getelementptr inbounds nuw i8, ptr %0, i64 2568
-  store i8 0, ptr %i.xd, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 2569
-  store i8 0, ptr %5, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 2580
+  store i16 0, ptr %i.xd, align 8
+  store i16 0, ptr %3, align 4
   %i.xe = getelementptr inbounds nuw i8, ptr %0, i64 2588
-  %i.xf = getelementptr inbounds nuw i8, ptr %0, i64 2570
-  store i8 0, ptr %i.xf, align 2
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.xc, i8 0, i64 6, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) %i.xe, i8 0, i64 5, i1 false)
+  store i32 0, ptr %i.xe, align 4
+  %i.xf = getelementptr inbounds nuw i8, ptr %0, i64 2592
+  store i8 0, ptr %i.xf, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 2570
+  store i8 0, ptr %4, align 2
   resume { ptr, i32 } %.pn65
 
 bb.kt:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs5zo6j4Z0Hcj_20aws_credential_types8provider5token19SharedTokenProviderEECs9rVkZwOUgsI_13deltalake_aws.exit
@@ -1739,7 +1736,11 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNt
 .body40.i:                                        ; preds = %bb.bs, %.body37.i, %bb.bl, %bb.bj
   %.pn13.i = phi { ptr, i32 } [ %i.bi, %bb.bs ], [ %.pn11.i, %.body37.i ], [ %i.dc, %bb.bl ], [ %i.cz, %bb.bj ]
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 9913
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.db, i8 0, i64 7, i1 false)
+  store i8 0, ptr %i.db, align 1
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 9914
+  store i16 0, ptr %1, align 2
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 9916
+  store i32 0, ptr %2, align 4
   br label %.body
 
 bb.bl:                                            ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs9hC3HWJ95bf_11aws_sdk_sts5types4__tag3TagEECs9rVkZwOUgsI_13deltalake_aws.exit.i.i
@@ -1749,7 +1750,11 @@ bb.bl:                                            ; preds = %_RINvNtCsbvkFyIu7lg
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs9hC3HWJ95bf_11aws_sdk_sts5types4__tag3TagEEECs9rVkZwOUgsI_13deltalake_aws.exit.i: ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs9hC3HWJ95bf_11aws_sdk_sts5types4__tag3TagEECs9rVkZwOUgsI_13deltalake_aws.exit.i.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCsjPG5xYjJYir_9aws_types6region6RegionEECs9rVkZwOUgsI_13deltalake_aws.exit.i
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 9913
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.dd, i8 0, i64 7, i1 false)
+  store i8 0, ptr %i.dd, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 9914
+  store i16 0, ptr %3, align 2
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 9916
+  store i32 0, ptr %4, align 4
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCNvMs_NtNtCsaB04DkjCm5a_10aws_config3sts11assume_roleNtBN_25AssumeRoleProviderBuilder5build0ECs9rVkZwOUgsI_13deltalake_aws.exit
 
 bb.bm:                                            ; preds = %bb.bs, %bb.br, %bb.bq, %bb.bp, %bb.bo, %bb.bn, %.body37.i, %.body34.i, %.body30.i, %.body24.i, %.body19.i, %.body.i, %bb.ak
@@ -2152,9 +2157,8 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 4 uses
-  store i8 0, ptr %i.bf, align 8
-  %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 73 ; 3 uses
-  store i8 0, ptr %i.bg, align 1
+  %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 73 ; 2 uses
+  store i16 0, ptr %i.bf, align 8
   %i.bh = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
   %i.bi = icmp samesign ult i64 %i.bh, 3
   br i1 %i.bi, label %bb.e, label %bb.l

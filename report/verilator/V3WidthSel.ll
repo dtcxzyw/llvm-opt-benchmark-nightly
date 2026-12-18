@@ -202,7 +202,9 @@ define linkonce_odr dso_local void @_ZN17AstPackArrayDTypeC2EP8FileLineP12AstNod
 bb.a:
   tail call void @_ZN7AstNodeC2E6VNTypeP8FileLine(ptr noundef nonnull align 8 dereferenceable(176) %0, i16 98, ptr noundef %1)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.a, i8 0, i64 10, i1 false), !tbaa !18
+  store i64 0, ptr %i.a, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 160
+  store i16 0, ptr %4, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   store ptr getelementptr inbounds nuw inrange(-16, 456) (i8, ptr @_ZTV17AstPackArrayDType, i64 16), ptr %0, align 8, !tbaa !22
   store ptr %2, ptr %i.b, align 8, !tbaa !101

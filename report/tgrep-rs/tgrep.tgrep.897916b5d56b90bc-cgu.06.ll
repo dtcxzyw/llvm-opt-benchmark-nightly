@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.c
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.436.0..sroa_idx, align 8
   %.sroa.537.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.o, i64 56
   store i64 0, ptr %.sroa.537.0..sroa_idx, align 8
-  store <4 x i8> <i8 1, i8 0, i8 0, i8 0>, ptr %i.cd, align 8
+  store i32 1, ptr %i.cd, align 8
   %i.cg = getelementptr inbounds nuw i8, ptr %i.o, i64 76
   store i8 1, ptr %i.cg, align 4
   %i.ch = getelementptr inbounds nuw i8, ptr %i.o, i64 64
@@ -608,7 +608,7 @@ bb.a:
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   %i.d = alloca [8 x i8], align 8                 ; 5 uses
-  %i.e = alloca [240 x i8], align 8               ; 22 uses
+  %i.e = alloca [240 x i8], align 8               ; 24 uses
   %i.f = alloca [144 x i8], align 8               ; 9 uses
   %i.g = alloca [16 x i8], align 8                ; 5 uses
   %i.h = alloca [24 x i8], align 8                ; 7 uses
@@ -665,9 +665,11 @@ bb.f:                                             ; preds = %bb.c
   %i.w = zext i1 %3 to i8
   store i8 %i.w, ptr %i.v, align 1
   %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 226
+  store i16 0, ptr %i.x, align 2
   store i64 1, ptr %i.e, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 67108864, ptr %i.y, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 228
   %i.z = getelementptr inbounds nuw i8, ptr %i.e, i64 48
   store i64 0, ptr %i.z, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 56
@@ -682,17 +684,19 @@ bb.f:                                             ; preds = %bb.c
   store i64 -1, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   store i64 0, ptr %i.ab, align 8
-  store <4 x i8> zeroinitializer, ptr %i.x, align 2
   %i.ac = getelementptr inbounds nuw i8, ptr %i.e, i64 96
   store i64 0, ptr %i.ac, align 8
   %.sroa.218.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 104
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.218.0..sroa_idx, align 8
   %.sroa.319.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 112
   store i64 0, ptr %.sroa.319.0..sroa_idx, align 8
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 230
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  store i64 0, ptr %i.ae, align 8
-  store i64 0, ptr %i.ad, align 2
+  store i32 0, ptr %4, align 4
+  %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 232
+  store i32 0, ptr %i.ad, align 8
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.e, i64 236
+  store i16 0, ptr %i.ae, align 4
+  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store i64 0, ptr %5, align 8
   invoke void @_RNvNtCsbzNSmZPCnTx_10tgrep_core6walker8walk_dir(ptr noalias nofree noundef nonnull sret([144 x i8]) align 8 captures(address) dereferenceable(144) %i.f, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.m, i64 noundef %.sroa.510.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(240) %i.e)
           to label %bb.h unwind label %bb.g
 

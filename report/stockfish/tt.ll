@@ -204,6 +204,16 @@ bb.c:                                             ; preds = %bb.b
   %i.bb = sub nsw i32 %i.av, %i.ba
   %i.bc = icmp sgt i32 %i.as, %i.bb
   %spec.select.1 = select i1 %i.bc, ptr %i.l, ptr %spec.select
+  %3 = ptrtoint ptr %spec.select.1 to i64
+  store i64 %3, ptr %0, align 8, !tbaa !85
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i16 0, ptr %4, align 8, !tbaa !36
+  %.sroa.430.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i32 32002, ptr %.sroa.430.0..sroa_idx, align 4, !tbaa !86
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 -12884869886, ptr %.sroa.5.0..sroa_idx, align 8
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i16 0, ptr %.sroa.7.0..sroa_idx, align 8
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
@@ -213,39 +223,33 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %i.bf = icmp ne i8 %i.be, 0
   %i.bg = zext i1 %i.bf to i8
   %i.bh = getelementptr inbounds nuw i8, ptr %.lcssa, i64 4
-  %.sroa.0.0.copyload.i = load i16, ptr %i.bh, align 2, !tbaa !36, !noalias !85
+  %.sroa.0.0.copyload.i = load i16, ptr %i.bh, align 2, !tbaa !36, !noalias !87
   %i.bi = getelementptr inbounds nuw i8, ptr %.lcssa, i64 6
-  %3 = load <2 x i16>, ptr %i.bi, align 2, !tbaa !36, !noalias !85
   %i.bj = zext i8 %i.be to i32
   %i.bk = add nsw i32 %i.bj, -3
   %i.bl = getelementptr inbounds nuw i8, ptr %.lcssa, i64 3
-  %i.bm = load i8, ptr %i.bl, align 1, !tbaa !37, !noalias !85 ; 2 uses
+  %i.bm = load i8, ptr %i.bl, align 1, !tbaa !37, !noalias !87 ; 2 uses
   %i.bn = and i8 %i.bm, 3
   %i.bo = lshr i8 %i.bm, 2
   %.lobit.i = and i8 %i.bo, 1
-  %i.bp = sext <2 x i16> %3 to <2 x i32>
+  %5 = ptrtoint ptr %.lcssa to i64
+  store i64 %5, ptr %0, align 8, !tbaa !85
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i16 %.sroa.0.0.copyload.i, ptr %6, align 8, !tbaa !36
+  %.sroa.434.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %7 = load <2 x i16>, ptr %i.bi, align 2, !tbaa !36, !noalias !87
+  %i.bp = sext <2 x i16> %7 to <2 x i32>
+  store <2 x i32> %i.bp, ptr %.sroa.434.0..sroa_idx, align 4, !tbaa !86
+  %.sroa.636.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
+  store i32 %i.bk, ptr %.sroa.636.0..sroa_idx, align 4, !tbaa !86
+  %.sroa.737.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i8 %i.bn, ptr %.sroa.737.0..sroa_idx, align 8, !tbaa !89
+  %.sroa.838.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 25
+  store i8 %.lobit.i, ptr %.sroa.838.0..sroa_idx, align 1, !tbaa !91
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %.critedge.preheader
-  %.lcssa.sink = phi ptr [ %.lcssa, %bb.d ], [ %spec.select.1, %.critedge.preheader ]
-  %.sroa.0.0.copyload.i.sink = phi i16 [ %.sroa.0.0.copyload.i, %bb.d ], [ 0, %.critedge.preheader ]
-  %.sink49 = phi i32 [ %i.bk, %bb.d ], [ -3, %.critedge.preheader ]
-  %.sink48 = phi i8 [ %i.bn, %bb.d ], [ 0, %.critedge.preheader ]
-  %.lobit.i.sink = phi i8 [ %.lobit.i, %bb.d ], [ 0, %.critedge.preheader ]
   %.sink = phi i8 [ %i.bg, %bb.d ], [ 0, %.critedge.preheader ]
-  %4 = phi <2 x i32> [ %i.bp, %bb.d ], [ splat (i32 32002), %.critedge.preheader ]
-  %5 = ptrtoint ptr %.lcssa.sink to i64
-  store i64 %5, ptr %0, align 8, !tbaa !86
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i16 %.sroa.0.0.copyload.i.sink, ptr %6, align 8, !tbaa !36
-  %.sroa.434.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store <2 x i32> %4, ptr %.sroa.434.0..sroa_idx, align 4, !tbaa !87
-  %.sroa.636.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i32 %.sink49, ptr %.sroa.636.0..sroa_idx, align 4, !tbaa !87
-  %.sroa.737.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 %.sink48, ptr %.sroa.737.0..sroa_idx, align 8, !tbaa !89
-  %.sroa.838.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 25
-  store i8 %.lobit.i.sink, ptr %.sroa.838.0..sroa_idx, align 1, !tbaa !91
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i8 %.sink, ptr %i.bq, align 4, !tbaa !93
   ret void
@@ -543,9 +547,9 @@ attributes #23 = { builtin nounwind }
 !82 = distinct !{!82, i1 true, !"_ZNK9Stockfish7TTEntry4readEv"}
 !83 = distinct !{!83, !82, !"_ZNK9Stockfish7TTEntry4readEv: argument 0"}
 !84 = !{i64 -3184375789804668636}
-!85 = !{!83}
-!86 = !{!41, !41, i64 0}
-!87 = !{!10, !10, i64 0}
+!85 = !{!41, !41, i64 0}
+!86 = !{!10, !10, i64 0}
+!87 = !{!83}
 !88 = !{!"_ZTSN9Stockfish5BoundE", !9, i64 0}
 !89 = !{!88, !88, i64 0}
 !90 = !{!"bool", !9, i64 0}

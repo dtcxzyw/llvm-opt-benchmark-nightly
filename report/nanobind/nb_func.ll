@@ -205,7 +205,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 define internal noundef ptr @_ZN8nanobind6detailL26nb_func_vectorcall_complexEP7_objectPKS2_mS2_(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #5 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca [0 x i8], align 16
-  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 22 uses
+  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 23 uses
   %i.b = getelementptr i8, ptr %0, i64 16
   %.val = load i64, ptr %i.b, align 8             ; 3 uses
   %i.c = and i64 %2, 4611686018427387903          ; 9 uses
@@ -248,9 +248,7 @@ bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.s = load ptr, ptr %i.r, align 8
-  store i32 1, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 4 uses
-  store i32 5, ptr %5, align 4
+  store i64 21474836481, ptr %4, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store ptr %i.u, ptr %i.t, align 8
@@ -358,6 +356,7 @@ bb.j:                                             ; preds = %._crit_edge.thread,
   %i.bo = shl nuw nsw i64 %i.e, 3
   %i.bp = alloca i8, i64 %i.bo, align 16          ; 2 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph367, %_ZL9Py_DECREFP7_object.exit
@@ -430,6 +429,7 @@ _ZL9Py_DECREFP7_object.exit:                      ; preds = %bb.o, %bb.n, %bb.p,
   %.0219 = phi ptr [ %i.bn, %bb.j ], [ %i.a, %._crit_edge ], [ %i.bp, %_ZL9Py_DECREFP7_object.exit ] ; 2 uses
   %.not411 = icmp eq i64 %.val, 0
   %i.cl = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.c ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
   %i.cm = and i64 %2, 4611686018427387904
   %.not334 = icmp eq i64 %i.cm, 0
   %i.cn = lshr exact i32 %i.k, 6                  ; 2 uses
@@ -632,7 +632,7 @@ _ZL10_Py_NewRefP7_object.exit274.us.1:            ; preds = %bb.ak, %_ZL10_Py_Ne
   %i.ey = getelementptr inbounds nuw [8 x i8], ptr %i.aa, i64 %i.da
   store ptr %i.eh, ptr %i.ey, align 8
   %i.ez = load i32, ptr %4, align 8               ; 2 uses
-  %i.fa = load i32, ptr %5, align 4
+  %i.fa = load i32, ptr %6, align 4
   %.not.i268.us = icmp ult i32 %i.ez, %i.fa
   br i1 %.not.i268.us, label %_ZN8nanobind6detail12cleanup_list6appendEP7_object.exit269.us, label %bb.al, !prof !5
 
@@ -682,7 +682,7 @@ bb.ap:                                            ; preds = %bb.ao, %.lr.ph382.u
   %i.fq = getelementptr inbounds nuw [8 x i8], ptr %i.aa, i64 %i.df
   store ptr %i.fg, ptr %i.fq, align 8
   %i.fr = load i32, ptr %4, align 8               ; 2 uses
-  %i.fs = load i32, ptr %5, align 4
+  %i.fs = load i32, ptr %6, align 4
   %.not.i267.us = icmp ult i32 %i.fr, %i.fs
   br i1 %.not.i267.us, label %_ZN8nanobind6detail12cleanup_list6appendEP7_object.exit.us, label %bb.aq, !prof !5
 
@@ -1085,7 +1085,7 @@ bb.l:                                             ; preds = %.invoke, %bb.f, %bb
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN8nanobind6detailL27nb_func_vectorcall_simple_1EP7_objectPKS2_mS2_(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #5 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 10 uses
+  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = and i64 %2, 4611686018427387903          ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 120
@@ -1109,9 +1109,7 @@ _ZN8nanobind6detail19func_dispatch_flagsEPKNS0_9func_dataEbbb.exit: ; preds = %b
   %i.j = select i1 %.not, ptr null, ptr %i.i
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.l = load ptr, ptr %i.k, align 8
-  store i32 1, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 5, ptr %5, align 4
+  store i64 21474836481, ptr %4, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store ptr %i.n, ptr %i.m, align 8
@@ -1259,7 +1257,7 @@ bb.s:                                             ; preds = %.invoke, %bb.f, %bb
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN8nanobind6detailL27nb_func_vectorcall_simple_2EP7_objectPKS2_mS2_(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #5 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 10 uses
+  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = and i64 %2, 4611686018427387903          ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 120
@@ -1289,9 +1287,7 @@ _ZN8nanobind6detail19func_dispatch_flagsEPKNS0_9func_dataEbbb.exit: ; preds = %b
   %spec.select56 = select i1 %.not, ptr null, ptr %i.i
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.m = load ptr, ptr %i.l, align 8
-  store i32 1, ptr %4, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 5, ptr %5, align 4
+  store i64 21474836481, ptr %4, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store ptr %i.o, ptr %i.n, align 8
@@ -1441,7 +1437,7 @@ bb.t:                                             ; preds = %.invoke, %bb.g, %bb
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef ptr @_ZN8nanobind6detailL25nb_func_vectorcall_simpleEP7_objectPKS2_mS2_(ptr noundef %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) #5 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 11 uses
+  %4 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 15 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.b = getelementptr i8, ptr %0, i64 16
   %.val = load i64, ptr %i.b, align 8
@@ -1458,33 +1454,43 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.k = load ptr, ptr %1, align 8
-  br label %bb.c
+  %i.k = load ptr, ptr %1, align 8                ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %6 = load ptr, ptr %5, align 8
+  store i64 21474836481, ptr %4, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %8 = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
+  store ptr %8, ptr %7, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  store ptr %6, ptr %9, align 8
+  store ptr %i.k, ptr %8, align 8
+  %10 = icmp ne ptr %3, null
+  br label %.lr.ph.preheader
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %5 = phi ptr [ %i.k, %bb.b ], [ null, %bb.a ]   ; 6 uses
+bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.m = load ptr, ptr %i.l, align 8
-  store i32 1, ptr %4, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i32 5, ptr %6, align 4
+  store i64 21474836481, ptr %4, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store ptr %i.o, ptr %i.n, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %i.m, ptr %i.p, align 8
-  store ptr %5, ptr %i.o, align 8
-  %i.q = icmp ne ptr %3, null                     ; 3 uses
+  store ptr null, ptr %i.o, align 8
+  %i.q = icmp ne ptr %3, null                     ; 2 uses
   br i1 %i.j, label %.lr.ph.preheader, label %._crit_edge
 
-.lr.ph.preheader:                                 ; preds = %bb.c
+.lr.ph.preheader:                                 ; preds = %bb.b, %bb.c
+  %11 = phi i1 [ %10, %bb.b ], [ %i.q, %bb.c ]    ; 2 uses
+  %12 = phi ptr [ %i.k, %bb.b ], [ null, %bb.c ]  ; 2 uses
   %min.iters.check = icmp samesign ult i64 %i.c, 4
   br i1 %min.iters.check, label %.lr.ph.preheader247, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
   %n.vec = and i64 %2, 4611686018427387900        ; 3 uses
-  %i.r = insertelement <2 x i1> <i1 poison, i1 false>, i1 %i.q, i64 0
+  %i.r = insertelement <2 x i1> <i1 poison, i1 false>, i1 %11, i64 0
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -1512,10 +1518,11 @@ middle.block:                                     ; preds = %vector.body
 
 .lr.ph.preheader247:                              ; preds = %.lr.ph.preheader, %middle.block
   %.070133.ph = phi i64 [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
-  %.071.in132.ph = phi i1 [ %i.q, %.lr.ph.preheader ], [ %i.aa, %middle.block ]
+  %.071.in132.ph = phi i1 [ %11, %.lr.ph.preheader ], [ %i.aa, %middle.block ]
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %bb.c
+  %13 = phi ptr [ null, %bb.c ], [ %12, %middle.block ], [ %12, %.lr.ph ] ; 5 uses
   %.071.in.lcssa = phi i1 [ %i.q, %bb.c ], [ %i.aa, %middle.block ], [ %i.ae, %.lr.ph ]
   br i1 %.071.in.lcssa, label %.thread112, label %bb.d
 
@@ -1713,7 +1720,7 @@ bb.t:                                             ; preds = %.split.us
   br i1 %or.cond3, label %bb.u, label %.thread112
 
 bb.u:                                             ; preds = %.split142.us
-  %i.cj = getelementptr inbounds nuw i8, ptr %5, i64 20 ; 2 uses
+  %i.cj = getelementptr inbounds nuw i8, ptr %13, i64 20 ; 2 uses
   %i.ck = load i8, ptr %i.cj, align 4             ; 3 uses
   %i.cl = and i8 %i.ck, -20
   %i.cm = or disjoint i8 %i.cl, 18
@@ -1723,12 +1730,12 @@ bb.u:                                             ; preds = %.split142.us
   br i1 %.not86, label %.thread112, label %bb.v, !prof !5
 
 bb.v:                                             ; preds = %bb.u
-  %i.co = getelementptr i8, ptr %5, i64 8
+  %i.co = getelementptr i8, ptr %13, i64 8
   %.val89 = load ptr, ptr %i.co, align 8
   %i.cp = getelementptr inbounds nuw i8, ptr %.val89, i64 1024
   %i.cq = load ptr, ptr %i.cp, align 8
-  %i.cr = ptrtoint ptr %5 to i64
-  %i.cs = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %i.cr = ptrtoint ptr %13 to i64
+  %i.cs = getelementptr inbounds nuw i8, ptr %13, i64 16
   %i.ct = load i32, ptr %i.cs, align 8
   %i.cu = sext i32 %i.ct to i64
   %i.cv = add nsw i64 %i.cu, %i.cr
@@ -1743,7 +1750,7 @@ bb.w:                                             ; preds = %bb.v
 
 _ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit: ; preds = %bb.v, %bb.w
   %i.cz = phi ptr [ %i.cy, %bb.w ], [ %i.cw, %bb.v ]
-  call void %i.cq(ptr noundef %i.cz, ptr noundef nonnull %5) #25
+  call void %i.cq(ptr noundef %i.cz, ptr noundef nonnull %13) #25
   br label %.thread112
 
 .thread112:                                       ; preds = %._crit_edge137.us, %bb.h, %bb.p, %.invoke, %bb.d, %_ZN8nanobind6detail8inst_ptrEPNS0_7nb_instE.exit, %bb.u, %.split142.us, %._crit_edge
@@ -2146,7 +2153,7 @@ declare noundef ptr @_ZN8nanobind6detail12nb_inst_nameEP7_object(ptr noundef) lo
 ; Function Attrs: mustprogress noinline nounwind uwtable
 define internal fastcc noundef ptr @_ZN8nanobind6detailL29nb_func_vectorcall_medium_posEP7_objectPKS2_mS2_(ptr noundef %0, ptr noundef %1, i64 noundef %2) unnamed_addr #14 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %3 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 10 uses
+  %3 = alloca %"struct.nanobind::detail::cleanup_list", align 8 ; 9 uses
   %i.a = alloca [8 x ptr], align 16               ; 11 uses
   %i.b = getelementptr i8, ptr %0, i64 16
   %.val = load i64, ptr %i.b, align 8             ; 3 uses
@@ -2171,9 +2178,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.o = load ptr, ptr %i.n, align 8
-  store i32 1, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 5, ptr %4, align 4
+  store i64 21474836481, ptr %3, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   store ptr %i.q, ptr %i.p, align 8
@@ -2576,9 +2581,7 @@ bb.h:                                             ; preds = %bb.g
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.as, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.ax, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %7, align 1
+  store i16 0, ptr %i.ax, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aw, i8 0, i64 16, i1 false)
   br label %bb.i
 
@@ -2593,9 +2596,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.bb, align 8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.bc, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %8, align 1
+  store i16 0, ptr %i.bc, align 8
   %i.bd = load ptr, ptr %i.ay, align 8
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -18
   store i8 1, ptr %i.be, align 2

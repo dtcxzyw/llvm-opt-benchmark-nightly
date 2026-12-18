@@ -204,13 +204,14 @@ bb.a:
   store i8 -1, ptr %i.m, align 1, !tbaa !60
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
   store ptr null, ptr %i.n, align 8, !tbaa !25
-  %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 12
+  store i64 0, ptr %i.o, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 6
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 7
+  store i32 0, ptr %i.r, align 4
   %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 7 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.r, i8 0, i64 12, i1 false), !tbaa !22
   store ptr @luaH_dummynode, ptr %3, align 8, !tbaa !23
   %i.t = icmp sgt i32 %1, 0
   br i1 %i.t, label %bb.b, label %bb.e
@@ -613,15 +614,15 @@ bb.a:
   store i8 %i.p, ptr %i.q, align 1, !tbaa !60
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
   store ptr null, ptr %i.r, align 8, !tbaa !25
-  %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.c, i64 6
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 7
   %i.v = getelementptr inbounds nuw i8, ptr %i.c, i64 4
+  store i32 0, ptr %i.v, align 4
   %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
-  store i64 0, ptr %i.v, align 4
   store ptr @luaH_dummynode, ptr %2, align 8, !tbaa !23
-  %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 4 uses
-  store i32 0, ptr %i.w, align 4, !tbaa !22
+  %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 3 uses
+  store i64 0, ptr %i.s, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.y = load i32, ptr %i.x, align 8, !tbaa !21   ; 3 uses
   %.not = icmp eq i32 %i.y, 0

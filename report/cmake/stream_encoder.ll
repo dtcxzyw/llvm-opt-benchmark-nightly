@@ -31,9 +31,11 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %i.g = load ptr, ptr %i.b, align 8, !tbaa !29
-  %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 96
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.h, i8 1, i64 5, i1 false), !tbaa !31
+  %i.g = load ptr, ptr %i.b, align 8, !tbaa !29   ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.g, i64 96
+  %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 100
+  store i8 1, ptr %i.h, align 4, !tbaa !31
+  store i32 16843009, ptr %3, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.a, %bb.d

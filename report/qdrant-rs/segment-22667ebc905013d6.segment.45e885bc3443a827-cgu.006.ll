@@ -204,14 +204,20 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1853)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1854)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1855)
-  %i.n = getelementptr inbounds nuw [48 x i8], ptr %i.f, i64 %i.h ; 5 uses
+  %i.n = getelementptr inbounds nuw [48 x i8], ptr %i.f, i64 %i.h ; 8 uses
   store ptr %i.j, ptr %i.n, align 8, !noalias !1852
-  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  store i8 %i.l, ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !1852
-  %i.o = getelementptr i8, ptr %i.n, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.o, i8 0, i64 14, i1 false), !noalias !1852
-  %i.p = getelementptr i8, ptr %i.n, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.p, i8 0, i64 10, i1 false), !noalias !1852
+  %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
+  store i8 %i.l, ptr %.sroa.45.0..sroa_idx.i, align 8, !noalias !1852
+  %.sroa.67.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
+  store i64 0, ptr %.sroa.67.0..sroa_idx.i, align 8, !noalias !1852
+  %.sroa.78.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 24
+  store i32 0, ptr %.sroa.78.0..sroa_idx.i, align 8, !noalias !1852
+  %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 28
+  store i16 0, ptr %.sroa.43.0..sroa_idx.i, align 4, !noalias !1852
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
+  store i64 0, ptr %i.o, align 8, !noalias !1852
+  %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 40
+  store i16 0, ptr %i.p, align 8, !noalias !1852
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 44
   store i32 0, ptr %.sroa.8.0..sroa_idx.i, align 4, !noalias !1852
   %i.q = add i64 %i.h, 1                          ; 2 uses

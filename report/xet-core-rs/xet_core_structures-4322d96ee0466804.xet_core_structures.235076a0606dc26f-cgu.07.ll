@@ -205,7 +205,9 @@ bb.h:                                             ; preds = %bb.g
   %.sroa.011.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.011.sroa.0.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 152
-  store <4 x i32> <i32 606290984, i32 -2048144777, i32 0, i32 1640531535>, ptr %i.aj, align 8
+  store i64 -8796714834081922008, ptr %i.aj, align 8
+  %.sroa.011.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
+  store i64 7046029290881679360, ptr %.sroa.011.sroa.0.sroa.5.0..sroa_idx, align 8
   %.sroa.011.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 184
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %.sroa.011.sroa.5.0..sroa_idx, i8 0, i64 20, i1 false)
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 104
@@ -608,7 +610,9 @@ _RNvMs0_NtNtCs6f1wo00zwKs_8lz4_flex5block9hashtableNtB5_11HashTable4K3new.exit: 
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ac, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 152
-  store <4 x i32> <i32 606290984, i32 -2048144777, i32 0, i32 1640531535>, ptr %i.ad, align 8
+  store i64 -8796714834081922008, ptr %i.ad, align 8
+  %.sroa.0.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
+  store i64 7046029290881679360, ptr %.sroa.0.sroa.0.sroa.5.0..sroa_idx, align 8
   %.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 208
   store i64 0, ptr %i.ae, align 8
@@ -620,9 +624,7 @@ _RNvMs0_NtNtCs6f1wo00zwKs_8lz4_flex5block9hashtableNtB5_11HashTable4K3new.exit: 
   %.sroa.52.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
   store i64 0, ptr %.sroa.52.0..sroa_idx, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store i8 0, ptr %i.ag, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 217
-  store i8 0, ptr %3, align 1
+  store i16 0, ptr %i.ag, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
@@ -1025,7 +1027,9 @@ bb.h:                                             ; preds = %bb.g
   %.sroa.011.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 152
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.011.sroa.0.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store <4 x i32> <i32 606290984, i32 -2048144777, i32 0, i32 1640531535>, ptr %i.aj, align 8
+  store i64 -8796714834081922008, ptr %i.aj, align 8
+  %.sroa.011.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
+  store i64 7046029290881679360, ptr %.sroa.011.sroa.0.sroa.5.0..sroa_idx, align 8
   %.sroa.011.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %.sroa.011.sroa.5.0..sroa_idx, i8 0, i64 20, i1 false)
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 80
@@ -1428,7 +1432,9 @@ _RNvMs0_NtNtCs6f1wo00zwKs_8lz4_flex5block9hashtableNtB5_11HashTable4K3new.exit: 
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 88
   store ptr %2, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store <4 x i32> <i32 606290984, i32 -2048144777, i32 0, i32 1640531535>, ptr %i.ac, align 8
+  store i64 -8796714834081922008, ptr %i.ac, align 8
+  %.sroa.0.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
+  store i64 7046029290881679360, ptr %.sroa.0.sroa.0.sroa.5.0..sroa_idx, align 8
   %.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 192
   store i64 0, ptr %i.ad, align 8
@@ -1440,9 +1446,7 @@ _RNvMs0_NtNtCs6f1wo00zwKs_8lz4_flex5block9hashtableNtB5_11HashTable4K3new.exit: 
   %.sroa.52.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 0, ptr %.sroa.52.0..sroa_idx, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 200
-  store i8 0, ptr %i.af, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 201
-  store i8 0, ptr %3, align 1
+  store i16 0, ptr %i.af, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   ret void

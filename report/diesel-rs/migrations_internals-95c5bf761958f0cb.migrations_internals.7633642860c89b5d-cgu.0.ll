@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %bb.i, %_RNCINvXs0_N
 define void @_RINvMs2_NtCsgczF5crJ4sT_3std2fsNtB6_4File4openRNtNtB8_4path4PathECsa9b9a3U8I3h_20migrations_internals(ptr sret([16 x i8]) align 8 %0, ptr %1, i64 %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !19 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
-  %i.b = alloca [16 x i8], align 4                ; 4 uses
+  %i.b = alloca [16 x i8], align 4                ; 5 uses
   %i.c = alloca [16 x i8], align 8                ; 3 uses
   store ptr %1, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -210,9 +210,10 @@ bb.a:
   store i32 0, ptr %i.b, align 4
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   store i32 438, ptr %.sroa.2.0..sroa_idx, align 4
-  %.sroa.3.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %.sroa.3.0..sroa_idx.a, i8 0, i64 6, i1 false)
-  store i8 1, ptr %.sroa.3.0..sroa_idx.a, align 4
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %.sroa.3.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 12
+  store i16 0, ptr %.sroa.3.0..sroa_idx.a, align 4
+  store i32 1, ptr %.sroa.3.0..sroa_idx, align 4
   %i.e = call { ptr, i64 } @_RNvXNtCscI6d9CVNmLh_4core7convertRNtNtCsgczF5crJ4sT_3std4path4PathINtB2_5AsRefBw_E6as_refCsa9b9a3U8I3h_20migrations_internals(ptr nonnull align 8 %i.c) ; 2 uses
   %i.f = extractvalue { ptr, i64 } %i.e, 0
   %i.g = extractvalue { ptr, i64 } %i.e, 1
@@ -615,7 +616,7 @@ bb.a:
   %i.c = alloca [88 x i8], align 8                ; 4 uses
   %i.d = alloca [88 x i8], align 8                ; 6 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
-  %i.f = alloca [16 x i8], align 4                ; 6 uses
+  %i.f = alloca [16 x i8], align 4                ; 7 uses
   %i.g = alloca [16 x i8], align 8                ; 5 uses
   %i.h = alloca [88 x i8], align 8                ; 5 uses
   %i.i = alloca [16 x i8], align 8                ; 4 uses
@@ -630,9 +631,10 @@ bb.a:
   store i32 0, ptr %i.f, align 4
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 4
   store i32 438, ptr %.sroa.2.0..sroa_idx.i, align 4
-  %.sroa.3.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %.sroa.3.0..sroa_idx.i.a, i8 0, i64 6, i1 false)
-  store i8 1, ptr %.sroa.3.0..sroa_idx.i.a, align 4
+  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  %.sroa.3.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.f, i64 12
+  store i16 0, ptr %.sroa.3.0..sroa_idx.i.a, align 4
+  store i32 1, ptr %.sroa.3.0..sroa_idx.i, align 4
   %i.m = invoke { ptr, i64 } @_RNvXNtCscI6d9CVNmLh_4core7convertRNtNtCsgczF5crJ4sT_3std4path4PathINtB2_5AsRefBw_E6as_refCsa9b9a3U8I3h_20migrations_internals(ptr nonnull align 8 %i.g)
           to label %.noexc unwind label %bb.c     ; 2 uses
 

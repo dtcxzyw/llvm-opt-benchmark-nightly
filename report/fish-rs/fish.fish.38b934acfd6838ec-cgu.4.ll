@@ -202,63 +202,65 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond103.i.i, label %bb.j, label %bb.k
 
 bb.c:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.060.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 92, ptr %.sroa.060.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.060.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.060.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 23644, ptr %0, align 4, !alias.scope !200
+  %.sroa.060.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.060.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.060.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.060.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.d:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.049.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 110, ptr %.sroa.049.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.049.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.049.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 28252, ptr %0, align 4, !alias.scope !200
+  %.sroa.049.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.049.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.049.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.049.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.e:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.038.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 116, ptr %.sroa.038.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.038.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.038.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 29788, ptr %0, align 4, !alias.scope !200
+  %.sroa.038.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.038.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.038.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.038.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.f:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.027.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 114, ptr %.sroa.027.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.027.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.027.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 29276, ptr %0, align 4, !alias.scope !200
+  %.sroa.027.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.027.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.027.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.027.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.g:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.016.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 48, ptr %.sroa.016.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.016.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 12380, ptr %0, align 4, !alias.scope !200
+  %.sroa.016.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.016.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.016.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.016.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.h:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.071.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 34, ptr %.sroa.071.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.071.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.071.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 8796, ptr %0, align 4, !alias.scope !200
+  %.sroa.071.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.071.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.071.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.071.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.i:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.082.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 39, ptr %.sroa.082.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
-  %.sroa.082.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i64 0, ptr %.sroa.082.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
+  store i16 10076, ptr %0, align 4, !alias.scope !200
+  %.sroa.082.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
+  store i64 0, ptr %.sroa.082.sroa.4.0..sroa_idx.i.i, align 2, !alias.scope !200
+  %.sroa.082.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 512, ptr %.sroa.082.sroa.5.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.j:                                             ; preds = %bb.b
   store i32 %1, ptr %0, align 4, !alias.scope !200
+  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 -32384, ptr %.sroa.4.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.k:                                             ; preds = %bb.b
@@ -311,6 +313,8 @@ bb.r:                                             ; preds = %.thread107.i.i
 
 bb.s:                                             ; preds = %.thread108.i.i
   store i32 %1, ptr %0, align 4, !alias.scope !200
+  %.sroa.494.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i16 -32384, ptr %.sroa.494.0..sroa_idx.i.i, align 4, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.t:                                             ; preds = %bb.r, %.thread108.i.i, %.thread107.i.i, %bb.q, %bb.n, %bb.l, %bb.k
@@ -370,15 +374,13 @@ bb.t:                                             ; preds = %bb.r, %.thread108.i
   store i8 123, ptr %i.bh, align 1, !noalias !200
   %i.bj = trunc nuw nsw i64 %i.w to i8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %0, ptr noundef nonnull align 1 dereferenceable(10) %i.a, i64 10, i1 false)
+  %.sroa.4100.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
+  store i8 %i.bj, ptr %.sroa.4100.0..sroa_idx.i.i, align 4, !alias.scope !200
+  %.sroa.5101.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 13
+  store i8 10, ptr %.sroa.5101.0..sroa_idx.i.i, align 1, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 _RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit: ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.s, %bb.t
-  %.sink1.i = phi i8 [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.g ], [ 0, %bb.h ], [ 0, %bb.i ], [ -128, %bb.j ], [ -128, %bb.s ], [ %i.bj, %bb.t ]
-  %.sink.i = phi i8 [ 2, %bb.c ], [ 2, %bb.d ], [ 2, %bb.e ], [ 2, %bb.f ], [ 2, %bb.g ], [ 2, %bb.h ], [ 2, %bb.i ], [ -127, %bb.j ], [ -127, %bb.s ], [ 10, %bb.t ]
-  %.sroa.461.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i8 %.sink1.i, ptr %.sroa.461.0..sroa_idx.i.i, align 4, !alias.scope !200
-  %.sroa.562.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 13
-  store i8 %.sink.i, ptr %.sroa.562.0..sroa_idx.i.i, align 1, !alias.scope !200
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !198
   ret void
 }

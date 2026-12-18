@@ -204,7 +204,11 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) %i.m, i64 32, i1 false)
   store ptr null, ptr %i.m, align 8
   %.sroa.011.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 136
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %.sroa.011.sroa.5.0..sroa_idx, i8 0, i64 11, i1 false)
+  store i64 0, ptr %.sroa.011.sroa.5.0..sroa_idx, align 8
+  %.sroa.412.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
+  store i16 0, ptr %.sroa.412.0..sroa_idx, align 8
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 146
+  store i8 0, ptr %.sroa.6.0..sroa_idx, align 2
   %.sroa.0.0.copyload = load i64, ptr %0, align 8 ; 2 uses
   store i64 -1, ptr %0, align 8
   %.not = icmp eq i64 %.sroa.0.0.copyload, -1
@@ -607,7 +611,7 @@ bb.a:
   %.sroa.6.i = alloca [32 x i8], align 8          ; 5 uses
   %i.x = alloca [24 x i8], align 8                ; 9 uses
   %i.y = alloca [88 x i8], align 8                ; 12 uses
-  %i.z = alloca [160 x i8], align 8               ; 22 uses
+  %i.z = alloca [160 x i8], align 8               ; 24 uses
   %i.aa = alloca [24 x i8], align 8               ; 6 uses
   %i.ab = alloca [32 x i8], align 8               ; 9 uses
   %i.ac = alloca [32 x i8], align 8               ; 7 uses
@@ -716,13 +720,19 @@ bb.g:                                             ; preds = %bb.e
   %i.bm = getelementptr inbounds nuw i8, ptr %i.z, i64 88 ; 4 uses
   store ptr null, ptr %i.bm, align 8, !noalias !149
   %.sroa.012.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 104
+  store i64 0, ptr %.sroa.012.sroa.6.0..sroa_idx.i, align 8, !noalias !149
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 112
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !149
+  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.z, i64 114
+  store i8 0, ptr %.sroa.7.0..sroa_idx.i, align 2, !noalias !149
   %i.bn = getelementptr inbounds nuw i8, ptr %i.z, i64 120 ; 10 uses
   store ptr null, ptr %i.bn, align 8, !noalias !149
   %.sroa.012.sroa.6.0..sroa_idx28.i = getelementptr inbounds nuw i8, ptr %i.z, i64 136
-  %.sroa.5.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.z, i64 144
-  %.sroa.615.0..sroa_idx16.i = getelementptr inbounds nuw i8, ptr %i.z, i64 145
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %.sroa.012.sroa.6.0..sroa_idx.i, i8 0, i64 11, i1 false), !noalias !149
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %.sroa.012.sroa.6.0..sroa_idx28.i, i8 0, i64 11, i1 false), !noalias !149
+  store i64 0, ptr %.sroa.012.sroa.6.0..sroa_idx28.i, align 8, !noalias !149
+  %.sroa.5.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %i.z, i64 144 ; 2 uses
+  store i16 0, ptr %.sroa.5.0..sroa_idx13.i, align 8, !noalias !149
+  %.sroa.7.0..sroa_idx18.i = getelementptr inbounds nuw i8, ptr %i.z, i64 146
+  store i8 0, ptr %.sroa.7.0..sroa_idx18.i, align 2, !noalias !149
   store i64 -1, ptr %i.z, align 8, !noalias !149
   %i.bo = getelementptr inbounds nuw i8, ptr %i.z, i64 152 ; 3 uses
   store i64 0, ptr %i.bo, align 8, !noalias !149
@@ -1065,8 +1075,7 @@ bb.ae:                                            ; preds = %_RINvNtCshzWfHUSfYa
   %i.dx = load i64, ptr %i.bo, align 8, !alias.scope !160, !noalias !149, !noundef !8
   %i.dy = add i64 %i.dx, 1
   store i64 %i.dy, ptr %i.bo, align 8, !alias.scope !160, !noalias !149
-  store i8 0, ptr %.sroa.615.0..sroa_idx16.i, align 1, !alias.scope !160, !noalias !149
-  store i8 0, ptr %.sroa.5.0..sroa_idx13.i, align 8, !alias.scope !160, !noalias !149
+  store i16 0, ptr %.sroa.5.0..sroa_idx13.i, align 8, !alias.scope !160, !noalias !149
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.i, ptr noundef nonnull align 8 dereferenceable(88) %i.y, i64 88, i1 false), !noalias !162
   %i.dz = load i64, ptr %i.z, align 8, !range !9, !alias.scope !163, !noalias !149, !noundef !8

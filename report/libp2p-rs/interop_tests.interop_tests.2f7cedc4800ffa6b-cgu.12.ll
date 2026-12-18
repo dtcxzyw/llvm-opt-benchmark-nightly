@@ -204,16 +204,12 @@ bb.ak:                                            ; preds = %bb.l
   %i.cn = landingpad { ptr, i32 }
           cleanup
   %i.co = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i8 0, ptr %i.co, align 4
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 109
-  store i8 0, ptr %1, align 1
+  store i16 0, ptr %i.co, align 4
   br label %.body8
 
 bb.al:                                            ; preds = %bb.l
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i8 0, ptr %i.cp, align 4
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 109
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %i.cp, align 4
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select13dialer_select18DialerSelectFutureNtNtNtCsdTHTBGblh3Z_11libp2p_core6muxing5boxed12SubstreamBoxINtCscu2bAJ62uie_6either6EitherINtNtNtNtB4_4iter8adapters3map3MapINtNtNtB3n_7sources4once4OnceNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolEFB4h_EIB2M_B4h_IB2M_B4h_B4h_EEEIB3h_IB2M_IB3h_B3O_FB4h_EB5A_EB60_EFB5A_EB5r_EEEECs44McOc0n4RX_13interop_tests.exit
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCscu2bAJ62uie_6either6EitherINtNtCs6b9j1MKPRPC_12libp2p_swarm7upgrade11SendWrapperINtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB1b_15stream_protocol14StreamProtocolEEIB17_IBC_B1Y_B1Y_EEEECs44McOc0n4RX_13interop_tests.exit17: ; preds = %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ao, %bb.an, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs6b9j1MKPRPC_12libp2p_swarm7upgrade11SendWrapperINtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtBG_15stream_protocol14StreamProtocolEEECs44McOc0n4RX_13interop_tests.exit.sink.split.i14, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select13dialer_select18DialerSelectFutureNtNtNtCsdTHTBGblh3Z_11libp2p_core6muxing5boxed12SubstreamBoxINtCscu2bAJ62uie_6either6EitherINtNtNtNtB4_4iter8adapters3map3MapINtNtNtB3n_7sources4once4OnceNtNtCs6b9j1MKPRPC_12libp2p_swarm15stream_protocol14StreamProtocolEFB4h_EIB2M_B4h_IB2M_B4h_B4h_EEEIB3h_IB2M_IB3h_B3O_FB4h_EB5A_EB60_EFB5A_EB5r_EEEECs44McOc0n4RX_13interop_tests.exit
@@ -616,8 +612,10 @@ default.unreachable267:                           ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 108
+  store i16 0, ptr %3, align 4
   %i.bu = getelementptr inbounds nuw i8, ptr %1, i64 106
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.bu, align 2
+  store i16 257, ptr %i.bu, align 2
   %i.bv = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.bw = load ptr, ptr %i.bv, align 8, !nonnull !16, !noundef !16
   %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 88
@@ -1020,8 +1018,12 @@ default.unreachable91:                            ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 204
+  store i8 0, ptr %3, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 202
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 201
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.q, align 1
+  store i8 1, ptr %i.q, align 1
+  store i16 1, ptr %4, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 176
   %i.s = load ptr, ptr %i.r, align 8, !nonnull !16, !noundef !16
