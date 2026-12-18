@@ -1,0 +1,491 @@
+diff --git a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+index 3e3588c294695..3cabfd1a1d5b7 100644
+--- a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
++++ b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include "llvm/Transforms/AggressiveInstCombine/AggressiveInstCombine.h"
+ #include "AggressiveInstCombineInternal.h"
++#include "llvm/ADT/MapVector.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/Analysis/AliasAnalysis.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+@@ -58,11 +59,18 @@ STATISTIC(NumSelectCTLZFolded,
+ STATISTIC(NumMemSetsGuarded, "Number of memsets guarded for a zero length");
+ STATISTIC(NumTableBasedLowBitsMask,
+           "Number of low-bits mask table loads folded to (1 << i) - 1");
++STATISTIC(NumStorePacks, "Number of adjacent integer store packs formed");
++STATISTIC(NumStoresPackedAway, "Net number of stores removed by packing");
+ 
+ static cl::opt<unsigned> MaxInstrsToScan(
+     "aggressive-instcombine-max-scan-instrs", cl::init(64), cl::Hidden,
+     cl::desc("Max number of instructions to scan for aggressive instcombine."));
+ 
++static cl::opt<unsigned> MaxStorePackScan(
++    "aggressive-instcombine-max-store-pack-scan", cl::init(64), cl::Hidden,
++    cl::desc(
++        "Maximum number of intervening instructions to scan per store pack"));
++
+ static cl::opt<unsigned> StrNCmpInlineThreshold(
+     "strncmp-inline-threshold", cl::init(3), cl::Hidden,
+     cl::desc("The maximum length of a constant string for a builtin string cmp "
+@@ -1685,6 +1693,29 @@ static std::optional<PartStore> matchPartStore(Instruction &I,
+   return {{PtrBase, PtrOffset, Val, ValOffset, ValWidth, Store}};
+ }
+ 
++template <typename PartT>
++static void replacePartStores(ArrayRef<PartT> Parts, StoreInst *Store) {
++  // Merge the metadata of the original stores in address order.
++  const PartT &First = Parts.front();
++  AAMDNodes AATags = First.Store->getAAMetadata();
++  SmallVector<Instruction *> Stores = {First.Store};
++  Stores.reserve(Parts.size());
++  SmallVector<DebugLoc> DbgLocs = {First.Store->getDebugLoc()};
++  DbgLocs.reserve(Parts.size());
++  for (const PartT &Part : drop_begin(Parts)) {
++    AATags = AATags.concat(Part.Store->getAAMetadata());
++    Stores.push_back(Part.Store);
++    DbgLocs.push_back(Part.Store->getDebugLoc());
++  }
++  Store->setAAMetadata(AATags);
++  Store->mergeDIAssignID(Stores);
++  Store->setDebugLoc(DebugLoc::getMergedLocations(DbgLocs));
++
++  // Remove the old stores.
++  for (const PartT &Part : Parts)
++    Part.Store->eraseFromParent();
++}
++
+ static bool mergeConsecutivePartStores(ArrayRef<PartStore> Parts,
+                                        unsigned Width, const DataLayout &DL,
+                                        TargetTransformInfo &TTI) {
+@@ -1715,25 +1746,7 @@ static bool mergeConsecutivePartStores(ArrayRef<PartStore> Parts,
+   StoreInst *Store = Builder.CreateAlignedStore(
+       Val, First.Store->getPointerOperand(), First.Store->getAlign());
+ 
+-  // Merge various metadata onto the new store.
+-  AAMDNodes AATags = First.Store->getAAMetadata();
+-  SmallVector<Instruction *> Stores = {First.Store};
+-  Stores.reserve(Parts.size());
+-  SmallVector<DebugLoc> DbgLocs = {First.Store->getDebugLoc()};
+-  DbgLocs.reserve(Parts.size());
+-  for (const PartStore &Part : drop_begin(Parts)) {
+-    AATags = AATags.concat(Part.Store->getAAMetadata());
+-    Stores.push_back(Part.Store);
+-    DbgLocs.push_back(Part.Store->getDebugLoc());
+-  }
+-  Store->setAAMetadata(AATags);
+-  Store->mergeDIAssignID(Stores);
+-  Store->setDebugLoc(DebugLoc::getMergedLocations(DbgLocs));
+-
+-  // Remove the old stores.
+-  for (const PartStore &Part : Parts)
+-    Part.Store->eraseFromParent();
+-
++  replacePartStores(Parts, Store);
+   return true;
+ }
+ 
+@@ -1809,6 +1822,196 @@ static bool foldConsecutiveStores(BasicBlock &BB, const DataLayout &DL,
+   return MadeChange;
+ }
+ 
++namespace {
++/// A simple store of an integer constant and its byte offset from the base.
++struct StoreAtOffset {
++  StoreInst *Store;
++  int64_t Offset;
++
++  unsigned sizeInBytes(const DataLayout &DL) const {
++    return DL.getTypeStoreSize(Store->getValueOperand()->getType())
++        .getFixedValue();
++  }
++};
++
++struct StorePack {
++  ArrayRef<StoreAtOffset> Parts;
++  StoreInst *Last;
++  unsigned Bytes;
++
++  Align getAlignment() const {
++    return std::max(Parts.front().Store->getAlign(), Align(Bytes));
++  }
++};
++} // namespace
++
++// Parts are in address order. Walk from the earliest store to Last in program
++// order, checking only writes that would move past the current instruction.
++static bool canSinkStores(const StorePack &Pack, BatchAAResults &AA) {
++  auto Stores = llvm::map_range(
++      Pack.Parts, [](const StoreAtOffset &Part) { return Part.Store; });
++  auto *First = *llvm::min_element(
++      Stores, [](StoreInst *A, StoreInst *B) { return A->comesBefore(B); });
++  SmallVector<MemoryLocation, 4> Written;
++  Written.push_back(MemoryLocation::get(First).getWithoutAATags());
++  unsigned ScanLength = 0;
++  for (Instruction &I :
++       make_range(std::next(First->getIterator()), Pack.Last->getIterator())) {
++    if (isa<DbgInfoIntrinsic>(I))
++      continue;
++    if (++ScanLength > MaxStorePackScan || I.isAtomic() || I.maySynchronize() ||
++        I.isLifetimeStartOrEnd() ||
++        !isGuaranteedToTransferExecutionToSuccessor(&I))
++      return false;
++    if (!I.mayReadOrWriteMemory())
++      continue;
++    // Pack members cover disjoint bytes. Only intervening accesses outside
++    // the pack need to be checked against the stores seen so far.
++    if (auto *SI = dyn_cast<StoreInst>(&I);
++        SI && llvm::is_contained(Stores, SI)) {
++      Written.push_back(MemoryLocation::get(SI).getWithoutAATags());
++      continue;
++    }
++    for (const MemoryLocation &Loc : Written)
++      if (isModOrRefSet(AA.getModRefInfo(&I, Loc)))
++        return false;
++  }
++  return true;
++}
++
++// The packed value is a constant, so only the store costs contribute.
++static InstructionCost getStorePackSavings(const StorePack &Pack,
++                                           TargetTransformInfo &TTI) {
++  constexpr auto Kind = TTI::TCK_RecipThroughput;
++  InstructionCost OldCost = 0;
++  for (const StoreAtOffset &Part : Pack.Parts)
++    OldCost += TTI.getInstructionCost(Part.Store, Kind);
++
++  auto *Ty = IntegerType::get(Pack.Last->getContext(), 8 * Pack.Bytes);
++  unsigned AS = Pack.Parts.front().Store->getPointerAddressSpace();
++  return OldCost - TTI.getMemoryOpCost(Instruction::Store, Ty,
++                                       Pack.getAlignment(), AS, Kind);
++}
++
++// At each address, maximize the estimated savings. Prefer a wider pack
++// when two candidates save the same cost.
++static void selectStorePacks(MutableArrayRef<StoreAtOffset> Stores,
++                             const DataLayout &DL, TargetTransformInfo &TTI,
++                             BatchAAResults &AA, AssumptionCache &AC,
++                             DominatorTree &DT,
++                             SmallVectorImpl<StorePack> &Packs) {
++  // For stores in program order A, B, C, D, sorting by address gives:
++  //
++  // Byte offset: 0     1     2     3     4     5
++  // Stores:      |  D  |  A  |     B     |  C  |
++  // Type:          i8    i8       i16      i8
++  //
++  // Remaining = [D, A, B, C]. D comes first by address but executes
++  // last, so if [D, A, B] wins, its four-byte store goes at D.
++  llvm::stable_sort(
++      Stores, [](const auto &A, const auto &B) { return A.Offset < B.Offset; });
++  ArrayRef<StoreAtOffset> Remaining = Stores;
++  while (Remaining.size() > 1) {
++    const StoreAtOffset &First = Remaining.front();
++    StoreInst *Last = First.Store;
++    unsigned Bytes = First.sizeInBytes(DL);
++    StorePack Best{};
++    InstructionCost BestSavings = 0;
++    for (unsigned I = 1; I < Remaining.size(); ++I) {
++      const StoreAtOffset &Part = Remaining[I];
++      // Use unsigned subtraction so even distant signed offsets are safe.
++      if (uint64_t(Part.Offset) - uint64_t(First.Offset) != Bytes)
++        break;
++      Bytes += Part.sizeInBytes(DL);
++      if (!DL.fitsInLegalInteger(8 * Bytes))
++        break;
++      if (Last->comesBefore(Part.Store))
++        Last = Part.Store;
++      if (!isPowerOf2_32(Bytes))
++        continue;
++      Align Alignment(Bytes);
++      if (First.Store->getAlign() < Alignment &&
++          getKnownAlignment(First.Store->getPointerOperand(), DL, First.Store,
++                            &AC, &DT) < Alignment)
++        break;
++      StorePack Candidate{Remaining.take_front(I + 1), Last, Bytes};
++      InstructionCost Savings = getStorePackSavings(Candidate, TTI);
++      if (!Savings.isValid() || Savings < BestSavings)
++        continue;
++      if (!canSinkStores(Candidate, AA))
++        break;
++      Best = Candidate;
++      BestSavings = Savings;
++    }
++    if (Best.Last)
++      Packs.push_back(Best);
++
++    // For stores in program order A, B, C, A overlaps B. Skip only A
++    // so the next iteration can still consider [B, C].
++    //
++    // Byte offset: 2       4       6       8
++    //              |------ A ------|
++    //                      |-- B --|-- C --|
++    Remaining = Remaining.drop_front(Best.Last ? Best.Parts.size() : 1);
++  }
++}
++
++static void emitStorePack(const StorePack &Pack, const DataLayout &DL) {
++  APInt Packed = APInt::getZeroWidth();
++  for (const StoreAtOffset &Part : Pack.Parts) {
++    const APInt &V =
++        cast<ConstantInt>(Part.Store->getValueOperand())->getValue();
++    Packed = DL.isLittleEndian() ? V.concat(Packed) : Packed.concat(V);
++  }
++
++  IRBuilder<> B(Pack.Last);
++  Value *Ptr = Pack.Parts.front().Store->getPointerOperand();
++  auto *Store =
++      B.CreateAlignedStore(B.getInt(Packed), Ptr, Pack.getAlignment());
++  replacePartStores(Pack.Parts, Store);
++  ++NumStorePacks;
++  NumStoresPackedAway += Pack.Parts.size() - 1;
++}
++
++/// Pack adjacent integer constants into a single store in target byte order.
++static bool packAdjacentStores(BasicBlock &BB, const DataLayout &DL,
++                               TargetTransformInfo &TTI, AliasAnalysis &AA,
++                               AssumptionCache &AC, DominatorTree &DT) {
++  // Materializing a wider immediate can increase code size.
++  if (BB.getParent()->hasOptSize())
++    return false;
++
++  SmallMapVector<Value *, SmallVector<StoreAtOffset, 4>, 4> StoresByBase;
++  for (Instruction &I : BB) {
++    auto *Store = dyn_cast<StoreInst>(&I);
++    if (!Store || !Store->isSimple() ||
++        Store->getMetadata(LLVMContext::MD_nontemporal))
++      continue;
++
++    auto *C = dyn_cast<ConstantInt>(Store->getValueOperand());
++    if (!C || !DL.typeSizeEqualsStoreSize(C->getType()) ||
++        C->getBitWidth() >= 64)
++      continue;
++
++    Value *Ptr = Store->getPointerOperand();
++    int64_t Offset;
++    Value *Base = GetPointerBaseWithConstantOffset(Ptr, Offset, DL,
++                                                   /*AllowNonInbounds=*/false);
++    if (Base->getType() == Ptr->getType() && !Base->isSwiftError())
++      StoresByBase[Base].push_back({Store, Offset});
++  }
++
++  // Finish alias queries on the original accesses before replacing any pack.
++  BatchAAResults PackAA(AA);
++  SmallVector<StorePack, 4> Packs;
++  for (auto &[Base, Stores] : StoresByBase)
++    if (Stores.size() > 1)
++      selectStorePacks(Stores, DL, TTI, PackAA, AC, DT, Packs);
++  for (const auto &Pack : Packs)
++    emitStorePack(Pack, DL);
++  return !Packs.empty();
++}
++
+ /// Combine away instructions providing they are still equivalent when compared
+ /// against 0. i.e do they have any bits set.
+ static Value *optimizeShiftInOrChain(Value *V, IRBuilder<> &Builder) {
+@@ -2726,8 +2929,9 @@ static bool foldUnusualPatterns(Function &F, DominatorTree &DT,
+       }
+     }
+ 
+-    // Do this separately to avoid redundantly scanning stores multiple times.
++    // Recombine slices of a single value before packing adjacent constants.
+     MadeChange |= foldConsecutiveStores(BB, DL, TTI, AA);
++    MadeChange |= packAdjacentStores(BB, DL, TTI, AA, AC, DT);
+   }
+ 
+   // We're done with transforms, so remove dead instructions.
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll b/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll
+new file mode 100644
+index 0000000000000..1d1effb82dfbd
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/X86/consecutive-integer-stores.ll
+@@ -0,0 +1,150 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 5
++; RUN: opt -S -passes=aggressive-instcombine < %s | FileCheck %s --check-prefixes=CHECK,LE
++; RUN: opt -S -passes=aggressive-instcombine -data-layout=E-i64:64-n8:16:32:64 < %s | FileCheck %s --check-prefixes=CHECK,BE
++; REQUIRES: x86-registered-target
++
++target datalayout = "e-i64:64-n8:16:32:64"
++target triple = "x86_64-unknown-linux-gnu"
++
++; Fold both bytes into a single constant in target byte order.
++define void @all_constants(ptr %p) {
++; LE-LABEL: define void @all_constants(
++; LE-SAME: ptr [[P:%.*]]) {
++; LE-NEXT:    store i16 769, ptr [[P]], align 2
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @all_constants(
++; BE-SAME: ptr [[P:%.*]]) {
++; BE-NEXT:    store i16 259, ptr [[P]], align 2
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 1, ptr %p, align 2
++  store i8 3, ptr %p1, align 1
++  ret void
++}
++
++; Initialize four adjacent fields in the order used by sqlite3_get_table.
++define void @constant_words(ptr %p) {
++; LE-LABEL: define void @constant_words(
++; LE-SAME: ptr [[P:%.*]]) {
++; LE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; LE-NEXT:    store i64 4294967296, ptr [[P8]], align 8
++; LE-NEXT:    store i64 20, ptr [[P]], align 8
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @constant_words(
++; BE-SAME: ptr [[P:%.*]]) {
++; BE-NEXT:    [[P8:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 8
++; BE-NEXT:    store i64 1, ptr [[P8]], align 8
++; BE-NEXT:    store i64 85899345920, ptr [[P]], align 8
++; BE-NEXT:    ret void
++;
++  %p4 = getelementptr inbounds i8, ptr %p, i64 4
++  %p8 = getelementptr inbounds i8, ptr %p, i64 8
++  %p12 = getelementptr inbounds i8, ptr %p, i64 12
++  store i32 0, ptr %p4, align 4
++  store i32 0, ptr %p8, align 8
++  store i32 1, ptr %p12, align 4
++  store i32 20, ptr %p, align 8
++  ret void
++}
++
++; The middle field is written last and spans two bytes.
++define void @mixed_width_constants(ptr %p) {
++; LE-LABEL: define void @mixed_width_constants(
++; LE-SAME: ptr [[P:%.*]]) {
++; LE-NEXT:    store i32 2016695826, ptr [[P]], align 4
++; LE-NEXT:    ret void
++;
++; BE-LABEL: define void @mixed_width_constants(
++; BE-SAME: ptr [[P:%.*]]) {
++; BE-NEXT:    store i32 305419896, ptr [[P]], align 4
++; BE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  %p3 = getelementptr inbounds i8, ptr %p, i64 3
++  store i8 18, ptr %p, align 4
++  store i8 120, ptr %p3, align 1
++  store i16 13398, ptr %p1, align 1
++  ret void
++}
++
++; A variable field follows two constant bytes.
++define void @constant_prefix(ptr %p, i16 noundef %x) {
++; CHECK-LABEL: define void @constant_prefix(
++; CHECK-SAME: ptr [[P:%.*]], i16 noundef [[X:%.*]]) {
++; CHECK-NEXT:    [[P2:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 2
++; CHECK-NEXT:    store i16 0, ptr [[P]], align 4
++; CHECK-NEXT:    store i16 [[X]], ptr [[P2]], align 2
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  %p2 = getelementptr inbounds i8, ptr %p, i64 2
++  store i8 0, ptr %p, align 4
++  store i8 0, ptr %p1, align 1
++  store i16 %x, ptr %p2, align 2
++  ret void
++}
++
++; The load must observe the first byte before the second store.
++define i8 @read_first_constant(ptr %p) {
++; CHECK-LABEL: define i8 @read_first_constant(
++; CHECK-SAME: ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 1, ptr [[P]], align 2
++; CHECK-NEXT:    [[X:%.*]] = load i8, ptr [[P]], align 2
++; CHECK-NEXT:    store i8 2, ptr [[P1]], align 1
++; CHECK-NEXT:    ret i8 [[X]]
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 1, ptr %p, align 2
++  %x = load i8, ptr %p, align 2
++  store i8 2, ptr %p1, align 1
++  ret i8 %x
++}
++
++; A store outside the pack may overwrite the first byte.
++define void @may_alias_constant(ptr %p, ptr %q, i8 %x) {
++; CHECK-LABEL: define void @may_alias_constant(
++; CHECK-SAME: ptr [[P:%.*]], ptr [[Q:%.*]], i8 [[X:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 1, ptr [[P]], align 2
++; CHECK-NEXT:    store i8 [[X]], ptr [[Q]], align 1
++; CHECK-NEXT:    store i8 2, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 1, ptr %p, align 2
++  store i8 %x, ptr %q, align 1
++  store i8 2, ptr %p1, align 1
++  ret void
++}
++
++define void @unaligned_constants(ptr %p) {
++; CHECK-LABEL: define void @unaligned_constants(
++; CHECK-SAME: ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store i8 1, ptr [[P]], align 1
++; CHECK-NEXT:    store i8 2, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store i8 1, ptr %p, align 1
++  store i8 2, ptr %p1, align 1
++  ret void
++}
++
++define void @volatile_constant(ptr %p) {
++; CHECK-LABEL: define void @volatile_constant(
++; CHECK-SAME: ptr [[P:%.*]]) {
++; CHECK-NEXT:    [[P1:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
++; CHECK-NEXT:    store volatile i8 1, ptr [[P]], align 2
++; CHECK-NEXT:    store i8 2, ptr [[P1]], align 1
++; CHECK-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  store volatile i8 1, ptr %p, align 2
++  store i8 2, ptr %p1, align 1
++  ret void
++}
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/X86/store-pack-scan.ll b/llvm/test/Transforms/AggressiveInstCombine/X86/store-pack-scan.ll
+new file mode 100644
+index 0000000000000..5c7babf5fd5e0
+--- /dev/null
++++ b/llvm/test/Transforms/AggressiveInstCombine/X86/store-pack-scan.ll
+@@ -0,0 +1,33 @@
++; NOTE: Assertions have been autogenerated by utils/update_test_checks.py UTC_ARGS: --version 5
++; RUN: opt -S -passes=aggressive-instcombine -aggressive-instcombine-max-scan-instrs=1 -aggressive-instcombine-max-store-pack-scan=2 < %s | FileCheck %s --check-prefixes=CHECK,TWO
++; RUN: opt -S -passes=aggressive-instcombine -aggressive-instcombine-max-store-pack-scan=1 < %s | FileCheck %s --check-prefixes=CHECK,ONE
++; REQUIRES: x86-registered-target
++
++target datalayout = "e-i64:64-n8:16:32:64"
++target triple = "x86_64-unknown-linux-gnu"
++
++; A scan limit of one allows two pairs. A limit of two allows one word.
++define void @constant_scan_limit(ptr %p) {
++; TWO-LABEL: define void @constant_scan_limit(
++; TWO-SAME: ptr [[P:%.*]]) {
++; TWO-NEXT:    store i32 67305985, ptr [[P]], align 4
++; TWO-NEXT:    ret void
++;
++; ONE-LABEL: define void @constant_scan_limit(
++; ONE-SAME: ptr [[P:%.*]]) {
++; ONE-NEXT:    [[P2:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 2
++; ONE-NEXT:    store i16 513, ptr [[P]], align 4
++; ONE-NEXT:    store i16 1027, ptr [[P2]], align 2
++; ONE-NEXT:    ret void
++;
++  %p1 = getelementptr inbounds i8, ptr %p, i64 1
++  %p2 = getelementptr inbounds i8, ptr %p, i64 2
++  %p3 = getelementptr inbounds i8, ptr %p, i64 3
++  store i8 1, ptr %p, align 4
++  store i8 2, ptr %p1, align 1
++  store i8 3, ptr %p2, align 2
++  store i8 4, ptr %p3, align 1
++  ret void
++}
++;; NOTE: These prefixes are unused and the list is autogenerated. Do not add tests below this line:
++; CHECK: {{.*}}
