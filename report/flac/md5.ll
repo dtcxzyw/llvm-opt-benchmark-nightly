@@ -11,9 +11,11 @@ target triple = "x86_64-pc-linux-gnu"
 define hidden void @FLAC__MD5Init(ptr nofree noundef writeonly captures(none) initializes((64, 104)) %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store <4 x i32> <i32 1732584193, i32 -271733879, i32 -1732584194, i32 271733878>, ptr %i.a, align 8, !tbaa !8
+  store i64 -1167088121787636991, ptr %i.a, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 72
+  store i64 1167088121787636990, ptr %1, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 80
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !tbaa !9
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false)
   ret void
 }
 

@@ -204,13 +204,17 @@ define dso_local void @SHA1DCInit(ptr nofree noundef writeonly captures(none) in
 bb.a:
   store i64 0, ptr %0, align 8, !tbaa !17
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <4 x i32> <i32 1732584193, i32 -271733879, i32 -1732584194, i32 271733878>, ptr %i.a, align 8, !tbaa !13
+  store i64 -1167088121787636991, ptr %i.a, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 1167088121787636990, ptr %1, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 -1009589776, ptr %i.b, align 8, !tbaa !13
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 92
-  store <4 x i32> <i32 0, i32 0, i32 1, i32 1>, ptr %i.c, align 4, !tbaa !13
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i32 0, ptr %i.d, align 4, !tbaa !18
+  store i32 0, ptr %i.c, align 4, !tbaa !18
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 104
+  store i64 4294967296, ptr %2, align 8
+  store i64 1, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 112
   store ptr null, ptr %i.e, align 8, !tbaa !19
   ret void
@@ -252,7 +256,7 @@ bb.a:
   %.not = icmp ne i32 %1, 0
   %spec.select = zext i1 %.not to i32
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 108
-  store i32 %spec.select, ptr %i.a, align 4, !tbaa !18
+  store i32 %spec.select, ptr %i.a, align 4, !tbaa !23
   ret void
 }
 
@@ -655,7 +659,7 @@ sha1_recompression_step.exit:                     ; preds = %bb.e, %bb.f
   br i1 %i.bqy, label %bb.j, label %bb.h
 
 bb.h:                                             ; preds = %sha1_recompression_step.exit
-  %i.bqz = load i32, ptr %i.cz, align 4, !tbaa !18
+  %i.bqz = load i32, ptr %i.cz, align 4, !tbaa !23
   %.not59 = icmp eq i32 %i.bqz, 0
   br i1 %.not59, label %bb.l, label %bb.i
 
@@ -673,7 +677,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i, %sha1_recompression_step.exit
   %i.bri = getelementptr inbounds nuw i8, ptr %0, i64 92
-  store i32 1, ptr %i.bri, align 4, !tbaa !24
+  store i32 1, ptr %i.bri, align 4, !tbaa !18
   %i.brj = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.brk = load i32, ptr %i.brj, align 8, !tbaa !20
   %.not60 = icmp eq i32 %i.brk, 0
@@ -877,7 +881,7 @@ SHA1DCUpdate.exit:                                ; preds = %._crit_edge.i, %._c
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 19
   store i8 %i.de, ptr %i.df, align 1, !tbaa !37
   %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 92
-  %i.dh = load i32, ptr %i.dg, align 4, !tbaa !24
+  %i.dh = load i32, ptr %i.dg, align 4, !tbaa !18
   ret i32 %i.dh
 }
 
@@ -1280,7 +1284,7 @@ attributes #9 = { noreturn nounwind }
 !llvm.ident = !{!7}
 !llvm.errno.tbaa = !{!12}
 
-!0 = distinct !{!0, !23}
+!0 = distinct !{!0, !24}
 !1 = !{i32 7, !"Dwarf Version", i32 5}
 !2 = !{i32 2, !"Debug Info Version", i32 3}
 !3 = !{i32 8, !"PIC Level", i32 2}
@@ -1298,18 +1302,18 @@ attributes #9 = { noreturn nounwind }
 !15 = !{!"any pointer", !9, i64 0}
 !16 = !{!"", !14, i64 0, !9, i64 8, !9, i64 28, !10, i64 92, !10, i64 96, !10, i64 100, !10, i64 104, !10, i64 108, !15, i64 112, !9, i64 120, !9, i64 140, !9, i64 160, !9, i64 480, !9, i64 800}
 !17 = !{!16, !14, i64 0}
-!18 = !{!16, !10, i64 108}
+!18 = !{!16, !10, i64 92}
 !19 = !{!16, !15, i64 112}
 !20 = !{!16, !10, i64 96}
 !21 = !{!16, !10, i64 104}
 !22 = !{!16, !10, i64 100}
-!23 = !{!"llvm.loop.mustprogress"}
-!24 = !{!16, !10, i64 92}
+!23 = !{!16, !10, i64 108}
+!24 = !{!"llvm.loop.mustprogress"}
 !25 = distinct !{!25, i1 false, !"LVerDomain"}
 !26 = distinct !{!26, !25}
 !27 = distinct !{!27, !25}
-!28 = distinct !{!28, !23, !35}
-!29 = distinct !{!29, !23}
+!28 = distinct !{!28, !24, !35}
+!29 = distinct !{!29, !24}
 !30 = !{!"", !10, i64 0, !10, i64 4, !10, i64 8, !10, i64 12, !10, i64 16, !10, i64 20, !9, i64 24}
 !31 = !{!30, !10, i64 0}
 !32 = !{!30, !10, i64 20}

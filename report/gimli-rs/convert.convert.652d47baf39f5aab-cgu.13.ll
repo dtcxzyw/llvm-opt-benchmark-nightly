@@ -204,12 +204,11 @@ bb.a:
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 368 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 384 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 393 ; 3 uses
-  %i.y = getelementptr inbounds nuw i8, ptr %1, i64 394 ; 3 uses
-  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 396 ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 397 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %1, i64 394 ; 4 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 396 ; 4 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 376
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
-  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 395 ; 3 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 395 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 324 ; 2 uses
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 392
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 728 ; 2 uses
@@ -257,7 +256,7 @@ bb.c:                                             ; preds = %bb.b
   store i64 0, ptr %1, align 16, !alias.scope !183
   %i.as = load i8, ptr %i.ac, align 1, !range !8, !alias.scope !183, !noundef !5
   %i.at = trunc nuw i8 %i.as to i1
-  br i1 %i.at, label %bb.g, label %bb.h
+  br i1 %i.at, label %bb.g, label %2
 
 bb.d:                                             ; preds = %bb.b
   %i.au = load i64, ptr %1, align 16, !range !6, !alias.scope !183, !noundef !5
@@ -283,6 +282,10 @@ bb.f:                                             ; preds = %bb.e
   %or.cond.i.i = select i1 %i.bb, i1 %i.bd, i1 false
   br i1 %or.cond.i.i, label %.loopexit275, label %bb.am
 
+2:                                                ; preds = %bb.c
+  store i8 0, ptr %i.y, align 2, !alias.scope !183
+  br label %bb.h
+
 bb.g:                                             ; preds = %bb.c
   %i.be = load i8, ptr %i.ad, align 4, !range !8, !alias.scope !183, !noundef !5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.o, i8 0, i64 16, i1 false), !alias.scope !183
@@ -291,14 +294,12 @@ bb.g:                                             ; preds = %bb.c
   store i8 0, ptr %.sroa.10.0..sroa_idx.i, align 8, !alias.scope !183
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.v, i8 0, i64 16, i1 false), !alias.scope !183
   store i8 %i.be, ptr %i.x, align 1, !alias.scope !183
-  store i8 0, ptr %i.ac, align 1, !alias.scope !183
+  store i16 0, ptr %i.y, align 2, !alias.scope !183
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.g, %bb.c
+bb.h:                                             ; preds = %bb.g, %2
   store i64 0, ptr %i.w, align 16, !alias.scope !183
-  store i8 0, ptr %i.y, align 2, !alias.scope !183
-  store i8 0, ptr %i.z, align 4, !alias.scope !183
-  store i8 0, ptr %2, align 1, !alias.scope !183
+  store i16 0, ptr %i.z, align 4, !alias.scope !183
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.11234.i)
   %.val.i331 = load i64, ptr %i.ag, align 16, !alias.scope !183, !noundef !5
   %i.bf = icmp eq i64 %.val.i331, 0
@@ -510,8 +511,7 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.y
   store i64 0, ptr %i.w, align 16, !alias.scope !183
   store i8 0, ptr %i.y, align 2, !alias.scope !183
-  store i8 0, ptr %i.z, align 4, !alias.scope !183
-  store i8 0, ptr %2, align 1, !alias.scope !183
+  store i16 0, ptr %i.z, align 4, !alias.scope !183
   br label %bb.t
 
 bb.ad:                                            ; preds = %bb.y
@@ -522,7 +522,8 @@ bb.ad:                                            ; preds = %bb.y
   store i64 1, ptr %i.u, align 8, !alias.scope !183
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %i.v, i8 0, i64 25, i1 false), !alias.scope !183
   store i8 %i.dc, ptr %i.x, align 1, !alias.scope !183
-  store i32 0, ptr %i.y, align 2, !alias.scope !183
+  store i16 0, ptr %i.y, align 2, !alias.scope !183
+  store i16 0, ptr %i.z, align 4, !alias.scope !183
   br label %bb.t
 
 bb.ae:                                            ; preds = %bb.d
@@ -925,7 +926,9 @@ bb.ca:                                            ; preds = %bb.bo
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(25) %.sroa.10149.0..sroa_idx, i8 0, i64 25, i1 false)
   store i8 %i.fo, ptr %.sroa.14153.0..sroa_idx, align 1
   %.sroa.15154.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 394
-  store i32 0, ptr %.sroa.15154.0..sroa_idx, align 2
+  store i16 0, ptr %.sroa.15154.0..sroa_idx, align 2
+  %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 396
+  store i16 0, ptr %.sroa.17.0..sroa_idx, align 4
   %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 728
   store ptr %i.fq, ptr %.sroa.23.0..sroa_idx, align 8
   %.sroa.23.sroa.4.0..sroa.23.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 736

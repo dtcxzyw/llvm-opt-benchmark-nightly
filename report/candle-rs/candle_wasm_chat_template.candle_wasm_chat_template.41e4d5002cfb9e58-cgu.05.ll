@@ -204,9 +204,9 @@ bb.c:                                             ; preds = %.noexc.i
   call void @llvm.experimental.noalias.scope.decl(metadata !243)
   call void @llvm.experimental.noalias.scope.decl(metadata !244), !noalias !245
   call void @llvm.experimental.noalias.scope.decl(metadata !246), !noalias !245
-  %i.o = load i8, ptr %i.n, align 8, !range !11, !alias.scope !247, !noalias !242, !noundef !5 ; 14 uses
+  %i.o = load i8, ptr %i.n, align 8, !range !11, !alias.scope !247, !noalias !242, !noundef !5 ; 2 uses
   switch i8 %i.o, label %default.unreachable [
-    i8 0, label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+    i8 0, label %2
     i8 1, label %bb.d
     i8 2, label %bb.e
     i8 3, label %bb.f
@@ -227,27 +227,27 @@ default.unreachable:                              ; preds = %bb.c
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %i.n, i64 1
   %i.q = load i8, ptr %i.p, align 1, !range !14, !alias.scope !247, !noalias !242, !noundef !5
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.e:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %i.n, i64 1
   %i.s = load i8, ptr %i.r, align 1, !range !14, !alias.scope !247, !noalias !242, !noundef !5
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.f:                                             ; preds = %bb.c
   %i.t = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.u = load i64, ptr %i.t, align 8, !alias.scope !247, !noalias !242, !noundef !5
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.g:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.w = load i64, ptr %i.v, align 8, !alias.scope !247, !noalias !242, !noundef !5
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.h:                                             ; preds = %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.y = load i64, ptr %i.x, align 8, !alias.scope !247, !noalias !242, !noundef !5
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.i:                                             ; preds = %bb.c
   %i.z = getelementptr inbounds nuw i8, ptr %i.n, i64 8
@@ -266,7 +266,7 @@ bb.j:                                             ; preds = %bb.c
   %.sroa.29.1..sroa_idx12.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %.sroa.29.1.copyload13.i.i = load i8, ptr %.sroa.29.1..sroa_idx12.i.i, align 8, !alias.scope !249, !noalias !242
   %.sroa.29.1.insert.ext15.i.i = zext i8 %.sroa.29.1.copyload13.i.i to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.k:                                             ; preds = %bb.c
   %i.ae = getelementptr inbounds nuw i8, ptr %i.n, i64 1
@@ -278,7 +278,7 @@ bb.k:                                             ; preds = %bb.c
   %.sroa.29.1..sroa_idx10.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %.sroa.29.1.copyload11.i.i = load i8, ptr %.sroa.29.1..sroa_idx10.i.i, align 8, !alias.scope !249, !noalias !242
   %.sroa.29.1.insert.ext.i.i = zext i8 %.sroa.29.1.copyload11.i.i to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.l:                                             ; preds = %bb.c
   %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 8
@@ -296,7 +296,7 @@ bb.m:                                             ; preds = %bb.c
   %.sroa.225.1.copyload.i.i = load i64, ptr %.sroa.225.1..sroa_idx.i.i, align 8, !alias.scope !249, !noalias !242
   %.sroa.29.1..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %.sroa.29.1.copyload.i.i = load i64, ptr %.sroa.29.1..sroa_idx.i.i, align 8, !alias.scope !249, !noalias !242
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.n:                                             ; preds = %bb.c
   %i.ak = getelementptr inbounds nuw i8, ptr %i.n, i64 8
@@ -315,11 +315,11 @@ bb.o:                                             ; preds = %bb.c
   %i.ar = extractvalue { ptr, ptr } %i.ap, 1
   %i.as = ptrtoint ptr %i.aq to i64
   %i.at = ptrtoint ptr %i.ar to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.p:                                             ; preds = %bb.i
   %i.au = ptrtoint ptr %i.aa to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.q:                                             ; preds = %bb.i
   call void @llvm.trap(), !noalias !245
@@ -331,7 +331,7 @@ bb.r:                                             ; preds = %bb.l
   %i.ax = getelementptr inbounds nuw i8, ptr %i.n, i64 1
   %i.ay = load i8, ptr %i.ax, align 1, !range !14, !alias.scope !247, !noalias !242, !noundef !5
   %i.az = ptrtoint ptr %i.ag to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.s:                                             ; preds = %bb.l
   call void @llvm.trap(), !noalias !245
@@ -339,7 +339,7 @@ bb.s:                                             ; preds = %bb.l
 
 bb.t:                                             ; preds = %bb.n
   %i.ba = ptrtoint ptr %i.al to i64
-  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+  br label %2
 
 bb.u:                                             ; preds = %bb.n
   call void @llvm.trap(), !noalias !245
@@ -351,6 +351,16 @@ bb.v:                                             ; preds = %bb.o, %bb.b
   invoke void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs1fJj97VvEPD_9minijinja5value5ValueECs5EKAXG1naGG_25candle_wasm_chat_template(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a) #20
           to label %bb.x unwind label %bb.w, !noalias !241
 
+2:                                                ; preds = %bb.t, %bb.r, %bb.p, %.noexc9.i, %bb.m, %bb.k, %bb.j, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c
+  %.sroa.29.0.i.i = phi i64 [ %i.at, %.noexc9.i ], [ undef, %bb.d ], [ undef, %bb.e ], [ undef, %bb.f ], [ undef, %bb.g ], [ undef, %bb.h ], [ undef, %bb.p ], [ %.sroa.29.1.insert.ext15.i.i, %bb.j ], [ %.sroa.29.1.insert.ext.i.i, %bb.k ], [ %i.aw, %bb.r ], [ %.sroa.29.1.copyload.i.i, %bb.m ], [ undef, %bb.t ], [ undef, %bb.c ]
+  %.sroa.225.0.i.i = phi i64 [ %i.as, %.noexc9.i ], [ undef, %bb.d ], [ undef, %bb.e ], [ %i.u, %bb.f ], [ %i.w, %bb.g ], [ %i.y, %bb.h ], [ %i.au, %bb.p ], [ %.sroa.225.1.copyload9.i.i, %bb.j ], [ %.sroa.225.1.copyload7.i.i, %bb.k ], [ %i.az, %bb.r ], [ %.sroa.225.1.copyload.i.i, %bb.m ], [ %i.ba, %bb.t ], [ undef, %bb.c ]
+  %.sroa.16.0.i.i = phi i8 [ undef, %.noexc9.i ], [ %i.q, %bb.d ], [ %i.s, %bb.e ], [ undef, %bb.f ], [ undef, %bb.g ], [ undef, %bb.h ], [ undef, %bb.p ], [ %.sroa.16.1.copyload2.i.i, %bb.j ], [ %.sroa.16.1.copyload1.i.i, %bb.k ], [ %i.ay, %bb.r ], [ %.sroa.16.1.copyload.i.i, %bb.m ], [ undef, %bb.t ], [ undef, %bb.c ]
+  %3 = zext i8 %.sroa.16.0.i.i to i16
+  %4 = shl nuw i16 %3, 8
+  %5 = zext nneg i8 %i.o to i16
+  %6 = or disjoint i16 %4, %5
+  br label %_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit
+
 bb.w:                                             ; preds = %bb.v
   %i.bc = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
@@ -360,22 +370,19 @@ bb.w:                                             ; preds = %bb.v
 bb.x:                                             ; preds = %bb.v
   resume { ptr, i32 } %i.bb
 
-_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit: ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.j, %bb.k, %bb.m, %.noexc9.i, %bb.p, %bb.r, %bb.t, %.noexc.i
-  %.sroa.9.0 = phi i64 [ undef, %.noexc.i ], [ %i.at, %.noexc9.i ], [ undef, %bb.d ], [ undef, %bb.e ], [ undef, %bb.f ], [ undef, %bb.g ], [ undef, %bb.h ], [ undef, %bb.p ], [ %.sroa.29.1.insert.ext15.i.i, %bb.j ], [ %.sroa.29.1.insert.ext.i.i, %bb.k ], [ %i.aw, %bb.r ], [ %.sroa.29.1.copyload.i.i, %bb.m ], [ undef, %bb.t ], [ undef, %bb.c ]
-  %.sroa.8.0 = phi i64 [ undef, %.noexc.i ], [ %i.as, %.noexc9.i ], [ undef, %bb.d ], [ undef, %bb.e ], [ %i.u, %bb.f ], [ %i.w, %bb.g ], [ %i.y, %bb.h ], [ %i.au, %bb.p ], [ %.sroa.225.1.copyload9.i.i, %bb.j ], [ %.sroa.225.1.copyload7.i.i, %bb.k ], [ %i.az, %bb.r ], [ %.sroa.225.1.copyload.i.i, %bb.m ], [ %i.ba, %bb.t ], [ undef, %bb.c ]
-  %.sroa.5.0 = phi i8 [ 0, %.noexc.i ], [ undef, %.noexc9.i ], [ %i.q, %bb.d ], [ %i.s, %bb.e ], [ undef, %bb.f ], [ undef, %bb.g ], [ undef, %bb.h ], [ undef, %bb.p ], [ %.sroa.16.1.copyload2.i.i, %bb.j ], [ %.sroa.16.1.copyload1.i.i, %bb.k ], [ %i.ay, %bb.r ], [ %.sroa.16.1.copyload.i.i, %bb.m ], [ undef, %bb.t ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i8 [ 1, %.noexc.i ], [ %i.o, %.noexc9.i ], [ %i.o, %bb.d ], [ %i.o, %bb.e ], [ %i.o, %bb.f ], [ %i.o, %bb.g ], [ %i.o, %bb.h ], [ %i.o, %bb.p ], [ %i.o, %bb.j ], [ %i.o, %bb.k ], [ %i.o, %bb.r ], [ %i.o, %bb.m ], [ %i.o, %bb.t ], [ %i.o, %bb.c ]
+_RNCNvYANtNtCs1fJj97VvEPD_9minijinja5value5Valuej2_NtNtB7_6object9ObjectExt8try_iter0Cs5EKAXG1naGG_25candle_wasm_chat_template.exit: ; preds = %.noexc.i, %2
+  %.sroa.0.sroa.5.0 = phi i16 [ %6, %2 ], [ 1, %.noexc.i ]
+  %.sroa.8.0 = phi i64 [ %.sroa.29.0.i.i, %2 ], [ undef, %.noexc.i ]
+  %.sroa.7.0 = phi i64 [ %.sroa.225.0.i.i, %2 ], [ undef, %.noexc.i ]
   call void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs1fJj97VvEPD_9minijinja5value5ValueECs5EKAXG1naGG_25candle_wasm_chat_template(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a), !noalias !241
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !241
-  store i8 %.sroa.0.0, ptr %0, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sroa.5.0, ptr %.sroa.5.0..sroa_idx, align 1
+  store i16 %.sroa.0.sroa.5.0, ptr %0, align 8
   %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.0..sroa_idx.a, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.22.i.i, i64 6, i1 false)
   %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.8.0, ptr %.sroa.8.0..sroa_idx.a, align 8
+  store i64 %.sroa.7.0, ptr %.sroa.8.0..sroa_idx.a, align 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sroa.9.0, ptr %.sroa.9.0..sroa_idx, align 8
+  store i64 %.sroa.8.0, ptr %.sroa.9.0..sroa_idx, align 8
   br label %bb.z
 
 bb.y:                                             ; preds = %bb.a
@@ -685,6 +692,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.44.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(23) %.sroa.44.0..sroa_idx.i.i.i, ptr noundef nonnull align 1 dereferenceable(23) %i.h, i64 23, i1 false), !noalias !305
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !303
+  store i8 10, ptr %i.b, align 8, !alias.scope !302, !noalias !301
   br label %_RNvXs3_NtNtCs1fJj97VvEPD_9minijinja5value8argtypesNtB7_5ValueINtNtCsf3Ta7LF998c_4core7convert4FromReE4from.exit.i.i
 
 bb.c:                                             ; preds = %bb.a
@@ -696,18 +704,15 @@ bb.c:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16 ; 2 uses
   %i.m = tail call noundef i64 @_RINvNtCsgCecv3eZDcN_5alloc4sync11data_offseteECs5EKAXG1naGG_25candle_wasm_chat_template(ptr noundef nonnull %i.l, i64 noundef %i.k), !noalias !304
   %i.n = sub nsw i64 0, %i.m
-  %4 = getelementptr inbounds i8, ptr %i.l, i64 %i.n
-  %.sroa.46.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 0, ptr %.sroa.46.0..sroa_idx.i.i.i, align 1, !alias.scope !302, !noalias !301
+  %.sroa.46.0..sroa_idx.i.i.i = getelementptr inbounds i8, ptr %i.l, i64 %i.n
+  store i16 9, ptr %i.b, align 8, !alias.scope !302, !noalias !301
   %.sroa.57.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr %4, ptr %.sroa.57.0..sroa_idx.i.i.i, align 8, !alias.scope !302, !noalias !301
+  store ptr %.sroa.46.0..sroa_idx.i.i.i, ptr %.sroa.57.0..sroa_idx.i.i.i, align 8, !alias.scope !302, !noalias !301
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 %i.k, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !alias.scope !302, !noalias !301
   br label %_RNvXs3_NtNtCs1fJj97VvEPD_9minijinja5value8argtypesNtB7_5ValueINtNtCsf3Ta7LF998c_4core7convert4FromReE4from.exit.i.i
 
 _RNvXs3_NtNtCs1fJj97VvEPD_9minijinja5value8argtypesNtB7_5ValueINtNtCsf3Ta7LF998c_4core7convert4FromReE4from.exit.i.i: ; preds = %bb.c, %bb.b
-  %.sink.i.i = phi i8 [ 10, %bb.b ], [ 9, %bb.c ]
-  store i8 %.sink.i.i, ptr %i.b, align 8, !alias.scope !302, !noalias !301
   tail call void @llvm.experimental.noalias.scope.decl(metadata !306)
   %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.p = invoke fastcc { i64, i64 } @_RNvMsc_NtCs1fJj97VvEPD_9minijinja5valueNtB5_5Value8as_usize(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.b) #23

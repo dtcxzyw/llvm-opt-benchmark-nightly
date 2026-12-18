@@ -202,7 +202,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 124
   store i32 0, ptr %i.g, align 4, !tbaa !74
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.d, i8 0, i64 33, i1 false), !tbaa !38
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.d, i8 0, i64 33, i1 false)
   invoke void @_ZN6icu_786number4impl15DecimalQuantityC1Ev(ptr noundef nonnull align 8 dereferenceable(66) %i.h)
           to label %bb.b unwind label %bb.d
 
@@ -210,9 +210,13 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 200
   store i8 0, ptr %i.i, align 8, !tbaa !75
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 204
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 216
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(10) %i.j, i8 0, i64 10, i1 false), !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !76
+  store i32 0, ptr %i.j, align 4, !tbaa !76
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 208
+  store i32 0, ptr %1, align 8
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 212
+  store i16 0, ptr %i.k, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 216
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false)
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 240
   store i64 281474976645120, ptr %i.l, align 8, !tbaa !71
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 248
@@ -223,7 +227,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 292
   store i32 0, ptr %i.p, align 4, !tbaa !74
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 296
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.m, i8 0, i64 33, i1 false), !tbaa !38
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.m, i8 0, i64 33, i1 false)
   invoke void @_ZN6icu_786number4impl15DecimalQuantityC1Ev(ptr noundef nonnull align 8 dereferenceable(66) %i.q)
           to label %bb.c unwind label %bb.e
 
@@ -231,9 +235,13 @@ bb.c:                                             ; preds = %bb.b
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 368
   store i8 0, ptr %i.r, align 8, !tbaa !75
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 372
-  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 384
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(10) %i.s, i8 0, i64 10, i1 false), !tbaa !38
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.t, i8 0, i64 24, i1 false), !tbaa !76
+  store i32 0, ptr %i.s, align 4, !tbaa !76
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 376
+  store i32 0, ptr %3, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 380
+  store i16 0, ptr %i.t, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 384
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 408
   store ptr %i.a, ptr %i.u, align 8, !tbaa !78
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 416
@@ -609,7 +617,7 @@ attributes #11 = { noreturn nounwind }
 !73 = !{!70, !18, i64 48}
 !74 = !{!70, !68, i64 52}
 !75 = !{!70, !18, i64 128}
-!76 = !{!5, !5, i64 0}
+!76 = !{!70, !5, i64 132}
 !77 = !{!"p1 _ZTSN6icu_7813UnicodeStringE", !10, i64 0}
 !78 = !{!77, !77, i64 0}
 !79 = !{!"_ZTSN6icu_786number4impl17ParsedPatternInfo11ParserStateE", !77, i64 0, !5, i64 8}

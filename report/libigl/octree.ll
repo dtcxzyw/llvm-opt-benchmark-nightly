@@ -151,7 +151,7 @@ bb.a:
   %17 = alloca %class.anon, align 1               ; 4 uses
   %18 = alloca %"class.std::function", align 8    ; 11 uses
   %i.d = alloca i32, align 4                      ; 7 uses
-  %19 = alloca %"class.Eigen::Matrix", align 16   ; 6 uses
+  %19 = alloca %"class.Eigen::Matrix", align 16   ; 8 uses
   %20 = alloca %"class.Eigen::Matrix", align 16   ; 7 uses
   %21 = alloca %"class.std::function.20", align 16 ; 15 uses
   %22 = alloca %"class.std::vector.34", align 8   ; 15 uses
@@ -176,11 +176,15 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
   store i32 0, ptr %i.d, align 4, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #18
-  store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %19, align 16, !tbaa !26
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 16
-  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %.sroa.7.0..sroa_idx, align 16, !tbaa !26
+  store i64 4294967296, ptr %19, align 16, !tbaa !26
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 8
+  store i64 12884901890, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !26
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 16
+  store i64 21474836484, ptr %.sroa.5.0..sroa_idx, align 16, !tbaa !26
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 24
+  store i64 30064771078, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %20, i8 -1, i64 32, i1 false), !tbaa !14
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %20, i8 -1, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %21, i8 0, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #18
@@ -583,7 +587,7 @@ bb.a:
   %17 = alloca %class.anon.119, align 1           ; 4 uses
   %18 = alloca %"class.std::function", align 8    ; 11 uses
   %i.d = alloca i32, align 4                      ; 7 uses
-  %19 = alloca %"class.Eigen::Matrix", align 16   ; 6 uses
+  %19 = alloca %"class.Eigen::Matrix", align 16   ; 8 uses
   %20 = alloca %"class.Eigen::Matrix", align 16   ; 7 uses
   %21 = alloca %"class.std::function.20", align 16 ; 15 uses
   %22 = alloca %"class.std::vector.34", align 8   ; 15 uses
@@ -608,11 +612,15 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #18
   store i32 0, ptr %i.d, align 4, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #18
-  store <4 x i32> <i32 0, i32 1, i32 2, i32 3>, ptr %19, align 16, !tbaa !26
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 16
-  store <4 x i32> <i32 4, i32 5, i32 6, i32 7>, ptr %.sroa.7.0..sroa_idx, align 16, !tbaa !26
+  store i64 4294967296, ptr %19, align 16, !tbaa !26
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 8
+  store i64 12884901890, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !26
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 16
+  store i64 21474836484, ptr %.sroa.5.0..sroa_idx, align 16, !tbaa !26
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %19, i64 24
+  store i64 30064771078, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %20, i8 -1, i64 32, i1 false), !tbaa !14
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %20, i8 -1, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %21, i8 0, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #18

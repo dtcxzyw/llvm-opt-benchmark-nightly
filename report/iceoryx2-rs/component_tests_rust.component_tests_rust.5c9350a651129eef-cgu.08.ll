@@ -202,7 +202,7 @@ define internal { ptr, ptr } @_RNvXs_NtCs7WMazFQt77D_20component_tests_rust23tes
   %i.q = alloca [32 x i8], align 8                ; 7 uses
   %i.r = alloca [32 x i8], align 8                ; 11 uses
   %i.s = alloca [272 x i8], align 8               ; 4 uses
-  %i.t = alloca [6272 x i8], align 8              ; 12 uses
+  %i.t = alloca [6272 x i8], align 8              ; 13 uses
   %i.u = alloca [16 x i8], align 8                ; 8 uses
   %i.v = alloca [8 x i8], align 8                 ; 10 uses
   %i.w = alloca [16 x i8], align 8                ; 5 uses
@@ -283,7 +283,9 @@ bb.d:                                             ; preds = %bb.c
   %i.au = getelementptr inbounds nuw i8, ptr %i.t, i64 920
   store i32 2, ptr %i.au, align 8
   %i.av = getelementptr inbounds nuw i8, ptr %i.t, i64 6256
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.av, i8 0, i64 10, i1 false)
+  store i64 0, ptr %i.av, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.t, i64 6264
+  store i16 0, ptr %2, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s)
   call void @_RNvMsb_NtNtNtCsg6ZEkMtNi4J_8iceoryx27service7builder16request_responseINtB5_7BuilderNtNtCs7WMazFQt77D_20component_tests_rust23test_container_mutation28ContainerMutationTestRequestuNtB1m_29ContainerMutationTestResponseuNtNtB9_3ipc7ServiceE14open_or_createB1o_(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.u, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(6272) %i.t) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
@@ -686,8 +688,8 @@ bb.l:                                             ; preds = %.lr.ph.i.i
   br i1 %.not53.i.i, label %_RNvMsD_NtCs8Chj7Szqq0n_4core3numy27from_ascii_bytes_radix_impl.exit.i, label %.lr.ph.i.i
 
 _RNvMsD_NtCs8Chj7Szqq0n_4core3numy27from_ascii_bytes_radix_impl.exit.i: ; preds = %bb.k, %.preheader56.i.i.preheader, %.preheader56.i.i, %bb.l, %.lr.ph.i.i, %.preheader.i.i, %bb.i, %bb.i, %._crit_edge90
-  %.sroa.1049.0.i = phi i64 [ undef, %bb.i ], [ 0, %.preheader.i.i ], [ undef, %._crit_edge90 ], [ undef, %bb.i ], [ undef, %.lr.ph.i.i ], [ %i.cw, %bb.l ], [ undef, %bb.k ], [ undef, %.preheader56.i.i.preheader ], [ %i.cm, %.preheader56.i.i ]
-  %.not47.i = phi i1 [ false, %bb.i ], [ true, %.preheader.i.i ], [ false, %._crit_edge90 ], [ false, %bb.i ], [ %i.cr, %bb.l ], [ %i.cr, %.lr.ph.i.i ], [ false, %bb.k ], [ false, %.preheader56.i.i.preheader ], [ true, %.preheader56.i.i ]
+  %.sroa.1049.0.i = phi i64 [ undef, %bb.i ], [ undef, %._crit_edge90 ], [ 0, %.preheader.i.i ], [ undef, %bb.i ], [ undef, %.lr.ph.i.i ], [ %i.cw, %bb.l ], [ undef, %bb.k ], [ undef, %.preheader56.i.i.preheader ], [ %i.cm, %.preheader56.i.i ]
+  %.not47.i = phi i1 [ false, %bb.i ], [ false, %._crit_edge90 ], [ true, %.preheader.i.i ], [ false, %bb.i ], [ %i.cr, %bb.l ], [ %i.cr, %.lr.ph.i.i ], [ false, %bb.k ], [ false, %.preheader56.i.i.preheader ], [ true, %.preheader56.i.i ]
   br i1 %.not.i, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtCsbqH9stoieM8_5alloc6borrow3CoweEECs7WMazFQt77D_20component_tests_rust.exit.i, label %bb.m
 
 bb.m:                                             ; preds = %_RNvMsD_NtCs8Chj7Szqq0n_4core3numy27from_ascii_bytes_radix_impl.exit.i

@@ -20,18 +20,20 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define void @_ZN5arrow8internal22FloatToStringFormatterC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) initializes((0, 8)) %0) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !26 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #6 ; 7 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(48) ptr @_Znwm(i64 noundef 48) #6 ; 8 uses
   store i32 1, ptr %i.a, align 8, !tbaa !13
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store ptr @.str, ptr %i.b, align 8, !tbaa !14
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr @.str.1, ptr %i.c, align 8, !tbaa !15
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i8 101, ptr %i.d, align 8, !tbaa !16
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 28
-  store <4 x i32> <i32 -6, i32 10, i32 6, i32 0>, ptr %i.e, align 4, !tbaa !6
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store i32 0, ptr %i.f, align 4, !tbaa !17
+  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store ptr @.str, ptr %1, align 8, !tbaa !14
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store ptr @.str.1, ptr %i.b, align 8, !tbaa !15
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store i8 101, ptr %i.c, align 8, !tbaa !16
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 28
+  store i32 -6, ptr %i.d, align 4, !tbaa !17
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store i64 25769803786, ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 40
+  store i64 0, ptr %i.f, align 8
   store ptr %i.a, ptr %0, align 8, !tbaa !19
   ret void
 }
@@ -56,15 +58,15 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 %4, ptr %i.d, align 8, !tbaa !16
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 28
-  store i32 %5, ptr %i.e, align 4, !tbaa !28
+  store i32 %5, ptr %i.e, align 4, !tbaa !17
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store i32 %6, ptr %i.f, align 8, !tbaa !29
+  store i32 %6, ptr %i.f, align 8, !tbaa !28
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 36
-  store i32 %7, ptr %i.g, align 4, !tbaa !30
+  store i32 %7, ptr %i.g, align 4, !tbaa !29
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 40
-  store i32 %8, ptr %i.h, align 8, !tbaa !31
+  store i32 %8, ptr %i.h, align 8, !tbaa !30
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  store i32 0, ptr %i.i, align 4, !tbaa !17
+  store i32 0, ptr %i.i, align 4, !tbaa !31
   store ptr %i.a, ptr %0, align 8, !tbaa !19
   ret void
 }
@@ -283,7 +285,7 @@ attributes #8 = { nounwind }
 !14 = !{!12, !11, i64 8}
 !15 = !{!12, !11, i64 16}
 !16 = !{!12, !4, i64 24}
-!17 = !{!12, !5, i64 44}
+!17 = !{!12, !5, i64 28}
 !18 = !{!"p1 _ZTSN5arrow8internal22FloatToStringFormatter4ImplE", !10, i64 0}
 !19 = !{!18, !18, i64 0}
 !20 = !{!"_ZTSN14arrow_vendored17double_conversion6VectorIcEE", !11, i64 0, !5, i64 8}
@@ -294,10 +296,10 @@ attributes #8 = { nounwind }
 !25 = !{!4, !4, i64 0}
 !26 = !{i64 -3817133746708833988}
 !27 = !{i64 -4321572270981190596}
-!28 = !{!12, !5, i64 28}
-!29 = !{!12, !5, i64 32}
-!30 = !{!12, !5, i64 36}
-!31 = !{!12, !5, i64 40}
+!28 = !{!12, !5, i64 32}
+!29 = !{!12, !5, i64 36}
+!30 = !{!12, !5, i64 40}
+!31 = !{!12, !5, i64 44}
 !32 = !{i64 2433863847560416538}
 !33 = !{i64 9188616612964945324}
 !34 = !{i64 7814435335798388607}

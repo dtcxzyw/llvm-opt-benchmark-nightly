@@ -204,10 +204,8 @@ declare void @Cudd_Ref(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define noalias noundef ptr @Aig_ManCofactorBdds(ptr nofree readnone captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #17 ; 5 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
-  store i32 0, ptr %4, align 4, !tbaa !29
-  store i32 100, ptr %i.a, align 8, !tbaa !37
+  %i.a = tail call noalias noundef dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #17 ; 5 uses
+  store i64 100, ptr %i.a, align 8
   %i.b = tail call noalias dereferenceable_or_null(800) ptr @malloc(i64 noundef 800) #17 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %i.b, ptr %i.c, align 8, !tbaa !32
@@ -216,14 +214,18 @@ bb.a:
   %i.e = getelementptr i8, ptr %1, i64 4          ; 2 uses
   %.val2325 = load i32, ptr %i.e, align 4, !tbaa !29 ; 2 uses
   %.not = icmp eq i32 %.val2325, 31
-  br i1 %.not, label %._crit_edge, label %.lr.ph.a
+  br i1 %.not, label %._crit_edge, label %.lr.ph
 
-.lr.ph.a:                                         ; preds = %bb.a, %Vec_PtrPush.exit
-  %i.f = phi ptr [ %i.v, %Vec_PtrPush.exit ], [ %i.b, %bb.a ] ; 6 uses
-  %i.g = phi i32 [ %i.w, %Vec_PtrPush.exit ], [ 100, %bb.a ] ; 7 uses
-  %i.h = phi i32 [ %i.x, %Vec_PtrPush.exit ], [ 0, %bb.a ] ; 3 uses
-  %.val2327 = phi i32 [ %.val23, %Vec_PtrPush.exit ], [ %.val2325, %bb.a ]
-  %.026 = phi i32 [ %i.aa, %Vec_PtrPush.exit ], [ 0, %bb.a ] ; 2 uses
+.lr.ph:                                           ; preds = %bb.a
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  br label %.lr.ph.a
+
+.lr.ph.a:                                         ; preds = %.lr.ph, %Vec_PtrPush.exit
+  %i.f = phi ptr [ %i.b, %.lr.ph ], [ %i.v, %Vec_PtrPush.exit ] ; 6 uses
+  %i.g = phi i32 [ 100, %.lr.ph ], [ %i.w, %Vec_PtrPush.exit ] ; 7 uses
+  %i.h = phi i32 [ 0, %.lr.ph ], [ %i.x, %Vec_PtrPush.exit ] ; 3 uses
+  %.val2327 = phi i32 [ %.val2325, %.lr.ph ], [ %.val23, %Vec_PtrPush.exit ]
+  %.026 = phi i32 [ 0, %.lr.ph ], [ %i.aa, %Vec_PtrPush.exit ] ; 2 uses
   %i.i = tail call ptr @Extra_bddBitsToCube(ptr noundef %2, i32 noundef %.026, i32 noundef %.val2327, ptr noundef %.val24, i32 noundef 1) #15 ; 4 uses
   tail call void @Cudd_Ref(ptr noundef %i.i) #15
   %i.j = tail call ptr @Cudd_Cofactor(ptr noundef %2, ptr noundef %3, ptr noundef %i.i) #15 ; 3 uses

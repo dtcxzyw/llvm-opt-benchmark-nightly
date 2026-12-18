@@ -145,8 +145,9 @@ _RNvNtNtCsdznlzLIq6RC_9crc32fast11specialized9pclmulqdq3get.exit58.preheader: ; 
   %.sroa.0.0204205 = getelementptr inbounds nuw i8, ptr %1, i64 64
   %.sroa.0.0.copyload.i.i = load <2 x i64>, ptr %1, align 1, !noalias !54
   %i.b = xor i32 %0, -1
-  %.sroa.0.12.vec.insert.i = insertelement <4 x i32> <i32 poison, i32 0, i32 0, i32 0>, i32 %i.b, i64 0
-  %i.c = bitcast <4 x i32> %.sroa.0.12.vec.insert.i to <2 x i64>
+  %.sroa.0.12.vec.insert.i = insertelement <4 x i32> <i32 poison, i32 0, i32 poison, i32 poison>, i32 %i.b, i64 0
+  %.sroa.0.8.vecblend.i = shufflevector <4 x i32> %.sroa.0.12.vec.insert.i, <4 x i32> <i32 poison, i32 poison, i32 0, i32 0>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %i.c = bitcast <4 x i32> %.sroa.0.8.vecblend.i to <2 x i64>
   %i.d = xor <2 x i64> %.sroa.0.0.copyload.i.i, %i.c
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 48
   %.sroa.0.0.copyload.i.i53 = load <2 x i64>, ptr %i.e, align 1, !noalias !55

@@ -205,7 +205,7 @@ bb.a:
 define hidden void @_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([304 x i8]) align 8 captures(none) dereferenceable(304) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, ptr noalias nofree noundef align 8 dereferenceable(144) %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [224 x i8], align 8               ; 7 uses
-  %i.b = alloca [304 x i8], align 8               ; 18 uses
+  %i.b = alloca [304 x i8], align 8               ; 20 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.a, ptr noundef nonnull align 8 dereferenceable(56) @128, i64 56, i1 false)
@@ -215,14 +215,18 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.d, ptr noundef nonnull align 8 dereferenceable(56) @128, i64 56, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 168
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.e, ptr noundef nonnull align 8 dereferenceable(56) @128, i64 56, i1 false)
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 248
-  store ptr %1, ptr %i.f, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 256
-  store i64 %2, ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 264
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 280
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(11) %.sroa.5.0..sroa_idx, i8 0, i64 11, i1 false)
-  store ptr %3, ptr %i.g, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 248
+  store ptr %1, ptr %4, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 256
+  store i64 %2, ptr %i.f, align 8
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 264
+  store i64 0, ptr %.sroa.4.0..sroa_idx, align 8
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 272
+  store i16 0, ptr %.sroa.5.0..sroa_idx, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 274
+  store i8 0, ptr %i.g, align 2
+  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 280
+  store ptr %3, ptr %5, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 288
   store ptr %1, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 296
@@ -625,8 +629,8 @@ bb.i:                                             ; preds = %bb.h, %.lr.ph.i.2
   store i32 %.sroa.0.0.insert.insert, ptr %.sroa.5.0..sroa_idx, align 8
   br label %.loopexit46.i
 
-.loopexit46.i:                                    ; preds = %.lr.ph.preheader.i, %_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw.exit, %.lr.ph.i, %bb.h, %bb.f, %bb.a, %.loopexit
-  %storemerge = phi i64 [ 1, %.loopexit ], [ 0, %bb.a ], [ 0, %bb.f ], [ 0, %bb.h ], [ 0, %.lr.ph.i ], [ 0, %_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw.exit ], [ 0, %.lr.ph.preheader.i ]
+.loopexit46.i:                                    ; preds = %_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw.exit, %.lr.ph.preheader.i, %.lr.ph.i, %bb.h, %bb.f, %bb.a, %.loopexit
+  %storemerge = phi i64 [ 1, %.loopexit ], [ 0, %bb.a ], [ 0, %bb.f ], [ 0, %bb.h ], [ 0, %.lr.ph.i ], [ 0, %.lr.ph.preheader.i ], [ 0, %_RNvMs_NtNtCscScJTt9VrQp_6fea_rs5parse6parserNtB4_6Parser7nth_raw.exit ]
   store i64 %storemerge, ptr %0, align 8
   ret void
 }

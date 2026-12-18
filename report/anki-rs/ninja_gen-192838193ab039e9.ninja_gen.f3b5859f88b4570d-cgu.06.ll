@@ -202,7 +202,7 @@ bb.a:
   %i.h = alloca [96 x i8], align 8                ; 4 uses
   %i.i = alloca [192 x i8], align 8               ; 5 uses
   %i.j = alloca [96 x i8], align 8                ; 7 uses
-  %i.k = alloca [24 x i8], align 8                ; 6 uses
+  %i.k = alloca [24 x i8], align 8                ; 7 uses
   %i.l = alloca [80 x i8], align 8                ; 6 uses
   %i.m = alloca [80 x i8], align 8                ; 6 uses
   %i.n = alloca [96 x i8], align 8                ; 5 uses
@@ -215,10 +215,12 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.r = load i64, ptr %i.q, align 8, !noundef !8
   store ptr %i.p, ptr %i.k, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store i64 %i.r, ptr %i.s, align 8
-  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  store <4 x i8> <i8 0, i8 1, i8 1, i8 0>, ptr %i.t, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %i.k, i64 8
+  store i64 %i.r, ptr %2, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %i.k, i64 16
+  store i16 256, ptr %i.s, align 8
+  %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 18
+  store i16 1, ptr %i.t, align 2
   call void @_ZN7globset4glob11GlobBuilder5build17h7aa2b0bd43d4799dE(ptr noalias noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.l, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.k)
   call void @llvm.experimental.noalias.scope.decl(metadata !527)
   call void @llvm.experimental.noalias.scope.decl(metadata !528)
@@ -300,7 +302,7 @@ bb.j:                                             ; preds = %bb.i
   %i.af = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store i64 %.val5, ptr %i.af, align 8, !noalias !532
   %i.ag = getelementptr inbounds nuw i8, ptr %i.d, i64 16
-  store <4 x i8> <i8 0, i8 1, i8 1, i8 0>, ptr %i.ag, align 8, !noalias !532
+  store i32 65792, ptr %i.ag, align 8, !noalias !532
   invoke void @_ZN7globset4glob11GlobBuilder5build17h7aa2b0bd43d4799dE(ptr noalias noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.e, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.d)
           to label %.noexc unwind label %bb.h, !noalias !532
 

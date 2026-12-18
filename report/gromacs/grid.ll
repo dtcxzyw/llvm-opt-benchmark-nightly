@@ -205,27 +205,28 @@ bb.l:                                             ; preds = %bb.j
   br label %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit
 
 _ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit: ; preds = %bb.k, %bb.l
-  %.sink.i = phi float [ %i.bs, %bb.l ], [ %i.bn, %bb.k ] ; 2 uses
-  %8 = fdiv float %i.aq, %.sink.i
-  %9 = fptosi float %8 to i32
-  %.sroa.speculated38 = tail call i32 @llvm.smax.i32(i32 %9, i32 1) ; 2 uses
+  %.sink.i = phi float [ %i.bs, %bb.l ], [ %i.bn, %bb.k ]
+  %8 = insertelement <2 x float> poison, float %i.aq, i64 0
+  %9 = insertelement <2 x float> %8, float %i.ar, i64 1
+  %10 = insertelement <2 x float> poison, float %.sink.i, i64 0
+  %11 = shufflevector <2 x float> %10, <2 x float> poison, <2 x i32> zeroinitializer
+  %12 = fdiv <2 x float> %9, %11
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i32 %.sroa.speculated38, ptr %i.bt, align 8, !tbaa !15
-  %10 = fdiv float %i.ar, %.sink.i
-  %11 = fptosi float %10 to i32
-  %.sroa.speculated = tail call i32 @llvm.smax.i32(i32 %11, i32 1)
+  %13 = fptosi <2 x float> %12 to <2 x i32>
+  %14 = tail call <2 x i32> @llvm.smax.v2i32(<2 x i32> %13, <2 x i32> splat (i32 1)) ; 3 uses
+  store <2 x i32> %14, ptr %i.bt, align 8, !tbaa !15
+  %15 = extractelement <2 x i32> %14, i64 0
+  %16 = extractelement <2 x i32> %14, i64 1
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.i
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i32 1, ptr %i.bu, align 8, !tbaa !15
+  store i64 4294967297, ptr %i.bu, align 8
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit
-  %.sink = phi i32 [ 1, %bb.m ], [ %.sroa.speculated, %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit ] ; 4 uses
-  %i.bv = phi i32 [ 1, %bb.m ], [ %.sroa.speculated38, %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit ] ; 3 uses
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 92
-  store i32 %.sink, ptr %12, align 4, !tbaa !15
+  %.sink = phi i32 [ 1, %bb.m ], [ %16, %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit ] ; 3 uses
+  %i.bv = phi i32 [ 1, %bb.m ], [ %15, %_ZN3gmxL19getTargetCellLengthERKNS_4Grid8GeometryEf.exit ] ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 3 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.by = uitofp nneg i32 %i.bv to float
@@ -628,6 +629,9 @@ declare i64 @llvm.umin.i64(i64, i64) #15
 declare void @llvm.experimental.noalias.scope.decl(metadata) #28
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #15
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #15
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
@@ -647,9 +651,6 @@ declare i8 @llvm.ctpop.i8(i8) #15
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.smin.v2i32(<2 x i32>, <2 x i32>) #15
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #15
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
 declare <4 x ptr> @llvm.masked.gather.v4p0.v4p0(<4 x ptr>, <4 x i1>, <4 x ptr>) #29

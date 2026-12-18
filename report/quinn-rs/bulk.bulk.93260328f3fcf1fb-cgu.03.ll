@@ -205,9 +205,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshovLROGBtMy_11quinn_proto10conne
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64, !dbg !13037
   store ptr %i.bu, ptr %.sroa.10.0..sroa_idx, align 8, !dbg !13037
   %.sroa.11130.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 72, !dbg !13037
-  store i8 0, ptr %.sroa.11130.0..sroa_idx, align 8, !dbg !13037
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 73, !dbg !13037
-  store i8 0, ptr %.sroa.12.0..sroa_idx, align 1, !dbg !13037
+  store i16 0, ptr %.sroa.11130.0..sroa_idx, align 8, !dbg !13037
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !dbg !13022
     #dbg_value(ptr %0, !12855, !DIExpression(DW_OP_plus_uconst, 32, DW_OP_stack_value), !12602)
     #dbg_value(ptr %1, !12856, !DIExpression(), !12602)

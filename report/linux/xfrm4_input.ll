@@ -182,7 +182,7 @@ nf_hook.exit.thread2.i:                           ; preds = %bb.i
 
 nf_hook.exit.i:                                   ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
-  store i64 512, ptr %2, align 8
+  store i64 512, ptr %2, align 8, !annotation !12
   %i.bz = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr %i.v, ptr %i.bz, align 8
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -398,8 +398,8 @@ bb.j:                                             ; preds = %skb_unclone.exit.th
   br i1 %i.av, label %bb.k, label %bb.l, !prof !10
 
 bb.k:                                             ; preds = %bb.j
-  tail call void asm sideeffect "572: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 572b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 572) #7, !srcloc !12
-  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.2, i32 2847, i32 0, i64 16) #7, !srcloc !13
+  tail call void asm sideeffect "572: nop\0A\09.pushsection .discard.annotate_insn, \22M\22, @progbits, 8; .long 572b - ., 3; .popsection", "i,~{dirflag},~{fpsr},~{flags}"(i32 572) #7, !srcloc !13
+  tail call void asm sideeffect "1:\09 ud2 \0A.pushsection __bug_table,\22aw\22\0A\09912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A\092:\0A\09\09.long 1b - .\09# bug_entry::bug_addr\0A\09.long ${0:c} - .\09# bug_entry::format\0A\09.long ${1:c} - .\09# bug_entry::file\0A\09.word ${2:c}\09# bug_entry::line\0A\09.word ${3:c}\09# bug_entry::flags\0A\09.org 2b + ${4:c}\0A.popsection\0A", "i,i,i,i,i,~{dirflag},~{fpsr},~{flags}"(ptr @.str, ptr @.str.2, i32 2847, i32 0, i64 16) #7, !srcloc !14
   unreachable
 
 bb.l:                                             ; preds = %bb.j
@@ -473,7 +473,7 @@ skb_gro_header.exit:                              ; preds = %bb.a, %bb.e
   %.val.i.pn = load ptr, ptr %.val.i.pn.in, align 8
   %.0.i = getelementptr i8, ptr %.val.i.pn, i64 %i.h ; 2 uses
   %.not = icmp eq ptr %.0.i, null
-  br i1 %.not, label %skb_gro_header.exit.thread, label %bb.f, !prof !15
+  br i1 %.not, label %skb_gro_header.exit.thread, label %bb.f, !prof !16
 
 bb.f:                                             ; preds = %skb_gro_header.exit
   tail call void @__rcu_read_lock() #6
@@ -530,7 +530,7 @@ bb.j:                                             ; preds = %bb.i
   br label %call_gro_receive.exit
 
 bb.k:                                             ; preds = %bb.i
-  %i.au = tail call ptr %i.ai(ptr noundef %1, ptr noundef %2) #6, !inline_history !14
+  %i.au = tail call ptr %i.ai(ptr noundef %1, ptr noundef %2) #6, !inline_history !15
   br label %call_gro_receive.exit
 
 call_gro_receive.exit:                            ; preds = %bb.j, %bb.k
@@ -600,7 +600,7 @@ bb.a:
   %i.d = getelementptr i8, ptr %i.c, i64 40
   %i.e = load volatile ptr, ptr %i.d, align 8     ; 3 uses
   %i.f = icmp eq ptr %i.e, @ip6_input
-  br i1 %i.f, label %bb.b, label %bb.c, !prof !17
+  br i1 %i.f, label %bb.b, label %bb.c, !prof !18
 
 bb.b:                                             ; preds = %bb.a
   %i.g = tail call i32 @ip6_input(ptr noundef %2) #6
@@ -608,14 +608,14 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.h = icmp eq ptr %i.e, @ip_local_deliver
-  br i1 %i.h, label %bb.d, label %bb.e, !prof !17
+  br i1 %i.h, label %bb.d, label %bb.e, !prof !18
 
 bb.d:                                             ; preds = %bb.c
   %i.i = tail call i32 @ip_local_deliver(ptr noundef %2) #6
   br label %dst_input.exit
 
 bb.e:                                             ; preds = %bb.c
-  %i.j = tail call i32 %i.e(ptr noundef %2) #6, !inline_history !16
+  %i.j = tail call i32 %i.e(ptr noundef %2) #6, !inline_history !17
   br label %dst_input.exit
 
 dst_input.exit:                                   ; preds = %bb.b, %bb.d, %bb.e
@@ -674,10 +674,11 @@ attributes #7 = { nounwind }
 !9 = !{!"Ubuntu clang version 24.0.0 (++20260807082003+f3bd40ce6ba5-1~exp1~20260807082012.1771)"}
 !10 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !11 = !{i64 2148329073, i64 2148329113, i64 2148329230, i64 2148329251, i64 2148329294, i64 2148329309, i64 2148329342, i64 2148329376, i64 2148329400}
-!12 = !{i64 2156906403, i64 2156906278}
-!13 = !{i64 2156906926, i64 2156907402, i64 2156907435, i64 2156907470, i64 2156907486, i64 2156908327, i64 2156908385, i64 2156908434, i64 2156908244, i64 2156907545, i64 2156907577}
-!14 = distinct !{null}
-!15 = !{!"branch_weights", !"expected", i32 1072669, i32 2146410979}
-!16 = distinct !{null}
-!17 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!12 = !{!"auto-init"}
+!13 = !{i64 2156906403, i64 2156906278}
+!14 = !{i64 2156906926, i64 2156907402, i64 2156907435, i64 2156907470, i64 2156907486, i64 2156908327, i64 2156908385, i64 2156908434, i64 2156908244, i64 2156907545, i64 2156907577}
+!15 = distinct !{null}
+!16 = !{!"branch_weights", !"expected", i32 1072669, i32 2146410979}
+!17 = distinct !{null}
+!18 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

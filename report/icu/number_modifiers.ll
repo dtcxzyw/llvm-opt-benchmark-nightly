@@ -204,7 +204,9 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 73
   store i8 %i.c, ptr %i.e, align 1, !tbaa !31
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 76 ; 3 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 3 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 84 ; 2 uses
+  store i64 4294967295, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 88
   store ptr %4, ptr %i.h, align 8, !tbaa !32
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
@@ -265,8 +267,8 @@ bb.f:                                             ; preds = %_ZN6icu_7815SimpleF
 _ZNK6icu_7813UnicodeString6charAtEi.exit:         ; preds = %bb.e, %bb.f, %_ZN6icu_7815SimpleFormatter16getArgumentLimitEPKDsi.exit.thread
   %.0.i.i = phi i32 [ %i.ag, %bb.f ], [ 65279, %_ZN6icu_7815SimpleFormatter16getArgumentLimitEPKDsi.exit.thread ], [ 65279, %bb.e ]
   store i32 %.0.i.i, ptr %i.f, align 4, !tbaa !35
-  store i32 -1, ptr %i.g, align 8, !tbaa !36
-  br label %_ZNK6icu_7813UnicodeString6charAtEi.exit16
+  store i64 4294967295, ptr %i.g, align 8
+  br label %8
 
 bb.g:                                             ; preds = %_ZN6icu_7815SimpleFormatter16getArgumentLimitEPKDsi.exit
   br i1 %.not21, label %_ZNK6icu_7813UnicodeString6charAtEi.exit13, label %_ZNK6icu_7813UnicodeString6charAtEi.exit10
@@ -304,7 +306,7 @@ bb.j:                                             ; preds = %_ZNK6icu_7813Unicod
   %storemerge = phi i32 [ 2, %bb.i ], [ %i.aq, %_ZNK6icu_7813UnicodeString6charAtEi.exit13 ] ; 3 uses
   store i32 %storemerge, ptr %i.g, align 8, !tbaa !36
   %i.at = icmp slt i32 %i.as, %i.u
-  br i1 %i.at, label %bb.k, label %_ZNK6icu_7813UnicodeString6charAtEi.exit16
+  br i1 %i.at, label %bb.k, label %7
 
 bb.k:                                             ; preds = %bb.j
   %i.au = icmp ult i32 %storemerge, %i.u
@@ -324,10 +326,16 @@ bb.l:                                             ; preds = %bb.k
   %i.be = add nsw i32 %i.bd, -256
   br label %_ZNK6icu_7813UnicodeString6charAtEi.exit16
 
-_ZNK6icu_7813UnicodeString6charAtEi.exit16:       ; preds = %bb.j, %bb.k, %bb.l, %_ZNK6icu_7813UnicodeString6charAtEi.exit
-  %.0.i.i14.sink = phi i32 [ 0, %_ZNK6icu_7813UnicodeString6charAtEi.exit ], [ 65279, %bb.k ], [ %i.be, %bb.l ], [ 0, %bb.j ]
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store i32 %.0.i.i14.sink, ptr %6, align 4, !tbaa !37
+_ZNK6icu_7813UnicodeString6charAtEi.exit16:       ; preds = %bb.l, %bb.k
+  %.0.i.i14 = phi i32 [ %i.be, %bb.l ], [ 65279, %bb.k ]
+  store i32 %.0.i.i14, ptr %6, align 4, !tbaa !37
+  br label %8
+
+7:                                                ; preds = %bb.j
+  store i32 0, ptr %6, align 4, !tbaa !37
+  br label %8
+
+8:                                                ; preds = %_ZNK6icu_7813UnicodeString6charAtEi.exit16, %7, %_ZNK6icu_7813UnicodeString6charAtEi.exit
   ret void
 }
 
@@ -347,15 +355,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i16 2, ptr %i.b, align 8, !tbaa !18
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.c, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %1, align 1, !tbaa !31
+  store i16 0, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 76
   store i32 0, ptr %i.d, align 4, !tbaa !35
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i32 -1, ptr %i.e, align 8, !tbaa !36
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store i32 0, ptr %2, align 4, !tbaa !37
+  store i64 4294967295, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 88
   invoke void @_ZN6icu_786number4impl8Modifier10ParametersC1Ev(ptr noundef nonnull align 8 dereferenceable(16) %i.f)
           to label %bb.b unwind label %bb.c

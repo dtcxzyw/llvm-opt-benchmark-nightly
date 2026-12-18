@@ -205,15 +205,15 @@ bb.h:                                             ; preds = %bb.g
 define internal void @_GLOBAL__sub_I_rocket_landing_mpc.cpp() #16 section ".text.startup" personality ptr @__gxx_personality_v0 {
 bb.a:
   %0 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.a = tail call ptr @llvm.invariant.start.p0(i64 1, ptr nonnull @_ZN5Eigen12placeholdersL4lastE) ; 0 uses
@@ -230,27 +230,21 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #20
   %i.g = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
   store ptr %i.g, ptr %7, align 8, !tbaa !12
-  store i8 10, ptr %i.g, align 8, !tbaa !17
   %i.h = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.h, align 8, !tbaa !16
-  %12 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %12, align 1, !tbaa !17
+  store i16 10, ptr %i.g, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #20
   %i.i = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 6 uses
   store ptr %i.i, ptr %8, align 8, !tbaa !12
-  store i8 91, ptr %i.i, align 8, !tbaa !17
   %i.j = getelementptr inbounds nuw i8, ptr %8, i64 8
   store i64 1, ptr %i.j, align 8, !tbaa !16
-  %13 = getelementptr inbounds nuw i8, ptr %8, i64 17
-  store i8 0, ptr %13, align 1, !tbaa !17
+  store i16 91, ptr %i.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
   %i.k = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 6 uses
   store ptr %i.k, ptr %9, align 8, !tbaa !12
-  store i8 93, ptr %i.k, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %9, i64 8
   store i64 1, ptr %i.l, align 8, !tbaa !16
-  %14 = getelementptr inbounds nuw i8, ptr %9, i64 17
-  store i8 0, ptr %14, align 1, !tbaa !17
+  store i16 93, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
   %i.m = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 6 uses
   store ptr %i.m, ptr %10, align 8, !tbaa !12
@@ -432,11 +426,9 @@ __cxx_global_var_init.3.exit:                     ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
   %i.br = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
   store ptr %i.br, ptr %1, align 8, !tbaa !12
-  store i8 10, ptr %i.br, align 8, !tbaa !17
   %i.bs = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.bs, align 8, !tbaa !16
-  %15 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %15, align 1, !tbaa !17
+  store i16 10, ptr %i.br, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
   store ptr %i.bt, ptr %2, align 8, !tbaa !12

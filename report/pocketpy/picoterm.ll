@@ -202,12 +202,10 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.ak = phi i32 [ %.pre, %bb.j ], [ %i.ag, %bb.i ]
   %i.al = load ptr, ptr %2, align 8, !tbaa !11
   %i.am = sext i32 %i.ak to i64
-  %i.an = getelementptr inbounds [24 x i8], ptr %i.al, i64 %i.am ; 4 uses
+  %i.an = getelementptr inbounds [24 x i8], ptr %i.al, i64 %i.am ; 3 uses
   store ptr %i.f, ptr %i.an, align 8, !tbaa !13
-  %.sroa.49.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.an, i64 8
-  store i32 1, ptr %.sroa.49.0..sroa_idx, align 8, !tbaa !14
-  %.sroa.510.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.an, i64 12
-  store i32 0, ptr %.sroa.510.0..sroa_idx, align 4
+  %.sroa.510.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.an, i64 8
+  store i64 1, ptr %.sroa.510.0..sroa_idx, align 8
   %.sroa.611.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.an, i64 16
   store i8 10, ptr %.sroa.611.0..sroa_idx, align 8, !tbaa !16
   %i.ao = load i32, ptr %i.b, align 8, !tbaa !10

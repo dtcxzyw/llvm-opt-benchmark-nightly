@@ -202,12 +202,12 @@ bb.a:
   %i.g = atomicrmw and ptr %1, i64 -2 release, align 8 ; 0 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.f, ptr %i.h, align 8
+  store i8 0, ptr %0, align 8
   br label %bb.f
 
 bb.b:                                             ; preds = %.lr.ph
   %i.i = and i64 %.sroa.01.0.i14, 4
   %i.j = icmp eq i64 %i.i, 0
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
   br i1 %i.j, label %bb.d, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph
@@ -216,16 +216,14 @@ bb.c:                                             ; preds = %.lr.ph
   br i1 %i.l, label %bb.h, label %bb.g
 
 bb.d:                                             ; preds = %bb.b
-  store i8 0, ptr %2, align 1
+  store i16 1, ptr %0, align 8
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.b
-  store i8 1, ptr %2, align 1
+  store i16 257, ptr %0, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e, %._crit_edge
-  %.sink = phi i8 [ 1, %bb.d ], [ 1, %bb.e ], [ 0, %._crit_edge ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 
 bb.g:                                             ; preds = %bb.c
@@ -390,7 +388,6 @@ bb.f:                                             ; preds = %bb.c
 bb.g:                                             ; preds = %bb.f
   %i.af = and i64 %i.ab, %i.aa
   %i.ag = icmp eq i64 %i.af, 0
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
   br i1 %i.ag, label %bb.i, label %bb.j
 
 .sink.split:                                      ; preds = %bb.f, %bb.e
@@ -410,16 +407,14 @@ bb.h:                                             ; preds = %.sink.split, %bb.m
   br i1 %i.ap, label %bb.b, label %._crit_edge
 
 bb.i:                                             ; preds = %bb.g
-  store i8 0, ptr %2, align 1
+  store i16 1, ptr %0, align 8
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.g
-  store i8 1, ptr %2, align 1
+  store i16 257, ptr %0, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.i, %bb.j, %bb.n
-  %.sink = phi i8 [ 1, %bb.i ], [ 1, %bb.j ], [ 0, %bb.n ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 
 bb.l:                                             ; preds = %bb.d
@@ -442,6 +437,7 @@ bb.n:                                             ; preds = %bb.m
   store atomic i64 %i.ay, ptr %i.s release, align 8
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.aw, ptr %i.az, align 8
+  store i8 0, ptr %0, align 8
   br label %bb.k
 }
 
@@ -844,9 +840,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e, %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 0, ptr %i.q, align 8, !noalias !167
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 200, ptr %2, align 4, !noalias !167
+  store i64 858993459200, ptr %i.q, align 8, !noalias !167
   br label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i, %bb.f
