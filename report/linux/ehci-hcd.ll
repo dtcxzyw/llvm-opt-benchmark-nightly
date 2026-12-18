@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %compute_tt_budget.e
   %i.ch = getelementptr i8, ptr %1, i64 123
   %i.ci = getelementptr i8, ptr %1, i64 122       ; 2 uses
   %i.cj = getelementptr i8, ptr %0, i64 428       ; 2 uses
-  %i.ck = getelementptr i8, ptr %0, i64 722       ; 15 uses
+  %i.ck = getelementptr i8, ptr %0, i64 722       ; 12 uses
   %i.cl = getelementptr i8, ptr %1, i64 112
   %.pre = load i32, ptr %i.cg, align 8
   br label %bb.p
@@ -215,7 +215,7 @@ bb.p:                                             ; preds = %bb.o, %.split145.us
   %.0181 = phi i32 [ %i.cf, %bb.o ], [ %i.gy, %.split145.us ] ; 2 uses
   %i.cn = add i32 %i.cm, 1                        ; 3 uses
   store i32 %i.cn, ptr %i.cg, align 8
-  %i.co = load i8, ptr %i.cc, align 1             ; 18 uses
+  %i.co = load i8, ptr %i.cc, align 1             ; 15 uses
   %i.cp = zext i8 %i.co to i32
   %i.cq = add nsw i32 %i.cp, -1
   %i.cr = and i32 %i.cq, %i.cn
@@ -226,11 +226,11 @@ bb.p:                                             ; preds = %bb.o, %.split145.us
   %i.ct = shl i32 %.fr184, 3                      ; 2 uses
   %i.cu = icmp ult i32 %i.ct, 64                  ; 3 uses
   %i.cv = zext i8 %.fr182 to i32
-  %i.cw = zext i32 %i.ct to i64                   ; 15 uses
+  %i.cw = zext i32 %i.ct to i64                   ; 12 uses
   br i1 %.not183, label %.split, label %.split.us
 
 .split.us:                                        ; preds = %bb.p, %check_intr_schedule.exit.us
-  %indvars.iv = phi i64 [ %indvars.iv.next, %check_intr_schedule.exit.us ], [ 0, %bb.p ] ; 11 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %check_intr_schedule.exit.us ], [ 0, %bb.p ] ; 8 uses
   %i.cx = icmp samesign ugt i64 %indvars.iv, 5
   br i1 %i.cx, label %check_intr_schedule.exit.us, label %bb.q
 
@@ -262,93 +262,27 @@ bb.r:                                             ; preds = %.lr.ph.i.i.us
 
 .loopexit50.i.us:                                 ; preds = %bb.r, %bb.q
   %.val.i.us = load i16, ptr %i.cl, align 8
-  %i.dk = trunc nuw nsw i64 %indvars.iv to i32    ; 8 uses
+  %i.dk = trunc nuw nsw i64 %indvars.iv to i32    ; 5 uses
   %i.dl = tail call fastcc i32 @tt_available(ptr noundef readonly %0, i16 %.val.i.us, i8 %i.co, ptr noundef readonly %i.f, i32 noundef %.fr184, i32 noundef range(i32 0, 8) %i.dk) #20
   %.not36.i.us = icmp eq i32 %i.dl, 0
   br i1 %.not36.i.us, label %check_intr_schedule.exit.us, label %.lr.ph.i64.us
 
 .lr.ph.i64.us:                                    ; preds = %.loopexit50.i.us
   %i.dm = add nuw nsw i64 %indvars.iv, 4          ; 2 uses
-  %i.dn = sub i32 %i.db, %i.cv                    ; 6 uses
-  %i.do = zext i8 %i.cy to i64                    ; 6 uses
-  %i.dp = add nuw nsw i64 %indvars.iv, 2          ; 9 uses
+  %i.dn = sub i32 %i.db, %i.cv                    ; 3 uses
+  %i.do = zext i8 %i.cy to i64                    ; 3 uses
+  %i.dp = add nuw nsw i64 %indvars.iv, 2          ; 6 uses
   br i1 %i.cu, label %.lr.ph.preheader.i40.us.preheader.i.us, label %.lr.ph.split.preheader.i
 
 .lr.ph.preheader.i40.us.preheader.i.us:           ; preds = %.lr.ph.i64.us
   %i.dq = trunc nuw nsw i64 %i.dm to i32
   %i.dr = tail call i32 @llvm.umin.i32(i32 %i.dq, i32 7)
-  %invariant.umin64.i.us = zext nneg i32 %i.dr to i64 ; 5 uses
+  %invariant.umin64.i.us = zext nneg i32 %i.dr to i64 ; 2 uses
   %i.ds = or disjoint i64 %i.dp, %i.cw
-  br label %.lr.ph.i41.us.i.us
-
-.lr.ph.i41.us.i.us:                               ; preds = %6, %.lr.ph.preheader.i40.us.preheader.i.us
-  %indvars.iv.i42.us.i.us = phi i64 [ %i.ds, %.lr.ph.preheader.i40.us.preheader.i.us ], [ %indvars.iv.next.i43.us.i.us, %6 ] ; 2 uses
-  %2 = getelementptr i8, ptr %i.ck, i64 %indvars.iv.i42.us.i.us
-  %3 = load i8, ptr %2, align 1
-  %4 = zext i8 %3 to i32
-  %5 = icmp ult i32 %i.dn, %4
-  br i1 %5, label %check_intr_schedule.exit.us, label %6
-
-6:                                                ; preds = %.lr.ph.i41.us.i.us
-  %indvars.iv.next.i43.us.i.us = add nuw nsw i64 %indvars.iv.i42.us.i.us, %i.do ; 2 uses
-  %7 = icmp samesign ult i64 %indvars.iv.next.i43.us.i.us, 64
-  br i1 %7, label %.lr.ph.i41.us.i.us, label %.loopexit.us.i.us, !llvm.loop !88
-
-.loopexit.us.i.us:                                ; preds = %6
-  %indvars.iv.next.i66.us = add nuw nsw i64 %indvars.iv, 3 ; 7 uses
-  %8 = icmp samesign ult i64 %i.dp, %invariant.umin64.i.us
-  br i1 %8, label %.lr.ph.preheader.i40.us.i.us.1, label %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit
-
-.lr.ph.preheader.i40.us.i.us.1:                   ; preds = %.loopexit.us.i.us
-  %9 = or disjoint i64 %indvars.iv.next.i66.us, %i.cw
-  br label %.lr.ph.i41.us.i.us.1
-
-.lr.ph.i41.us.i.us.1:                             ; preds = %14, %.lr.ph.preheader.i40.us.i.us.1
-  %indvars.iv.i42.us.i.us.1 = phi i64 [ %9, %.lr.ph.preheader.i40.us.i.us.1 ], [ %indvars.iv.next.i43.us.i.us.1, %14 ] ; 2 uses
-  %10 = getelementptr i8, ptr %i.ck, i64 %indvars.iv.i42.us.i.us.1
-  %11 = load i8, ptr %10, align 1
-  %12 = zext i8 %11 to i32
-  %13 = icmp ult i32 %i.dn, %12
-  br i1 %13, label %check_intr_schedule.exit.us, label %14
-
-14:                                               ; preds = %.lr.ph.i41.us.i.us.1
-  %indvars.iv.next.i43.us.i.us.1 = add nuw nsw i64 %indvars.iv.i42.us.i.us.1, %i.do ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv.next.i43.us.i.us.1, 64
-  br i1 %15, label %.lr.ph.i41.us.i.us.1, label %.loopexit.us.i.us.1, !llvm.loop !88
-
-.loopexit.us.i.us.1:                              ; preds = %14
-  %indvars.iv.next.i66.us.1 = add nuw nsw i64 %indvars.iv, 4 ; 6 uses
-  %16 = icmp samesign ult i64 %indvars.iv.next.i66.us, %invariant.umin64.i.us
-  br i1 %16, label %.lr.ph.preheader.i40.us.i.us.2, label %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406
-
-.lr.ph.preheader.i40.us.i.us.2:                   ; preds = %.loopexit.us.i.us.1
-  %17 = or disjoint i64 %indvars.iv.next.i66.us.1, %i.cw
-  br label %.lr.ph.i41.us.i.us.2
-
-.lr.ph.i41.us.i.us.2:                             ; preds = %22, %.lr.ph.preheader.i40.us.i.us.2
-  %indvars.iv.i42.us.i.us.2 = phi i64 [ %17, %.lr.ph.preheader.i40.us.i.us.2 ], [ %indvars.iv.next.i43.us.i.us.2, %22 ] ; 2 uses
-  %18 = getelementptr i8, ptr %i.ck, i64 %indvars.iv.i42.us.i.us.2
-  %19 = load i8, ptr %18, align 1
-  %20 = zext i8 %19 to i32
-  %21 = icmp ult i32 %i.dn, %20
-  br i1 %21, label %check_intr_schedule.exit.us, label %22
-
-22:                                               ; preds = %.lr.ph.i41.us.i.us.2
-  %indvars.iv.next.i43.us.i.us.2 = add nuw nsw i64 %indvars.iv.i42.us.i.us.2, %i.do ; 2 uses
-  %23 = icmp samesign ult i64 %indvars.iv.next.i43.us.i.us.2, 64
-  br i1 %23, label %.lr.ph.i41.us.i.us.2, label %.loopexit.us.i.us.2, !llvm.loop !88
-
-.loopexit.us.i.us.2:                              ; preds = %22
-  %indvars.iv.next.i66.us.2 = add nuw nsw i64 %indvars.iv, 5 ; 5 uses
-  %24 = icmp samesign ult i64 %indvars.iv.next.i66.us.1, %invariant.umin64.i.us
-  br i1 %24, label %.lr.ph.preheader.i40.us.i.us.3, label %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410
-
-.lr.ph.preheader.i40.us.i.us.3:                   ; preds = %.loopexit.us.i.us.2
-  %25 = or disjoint i64 %indvars.iv.next.i66.us.2, %i.cw
   br label %.lr.ph.i41.us.i.us.3
 
-.lr.ph.i41.us.i.us.3:                             ; preds = %bb.s, %.lr.ph.preheader.i40.us.i.us.3
-  %indvars.iv.i42.us.i.us.3 = phi i64 [ %25, %.lr.ph.preheader.i40.us.i.us.3 ], [ %indvars.iv.next.i43.us.i.us.3, %bb.s ] ; 2 uses
+.lr.ph.i41.us.i.us.3:                             ; preds = %bb.s, %.lr.ph.preheader.i40.us.preheader.i.us
+  %indvars.iv.i42.us.i.us.3 = phi i64 [ %i.ds, %.lr.ph.preheader.i40.us.preheader.i.us ], [ %indvars.iv.next.i43.us.i.us.3, %bb.s ] ; 2 uses
   %i.dt = getelementptr i8, ptr %i.ck, i64 %indvars.iv.i42.us.i.us.3
   %i.du = load i8, ptr %i.dt, align 1
   %i.dv = zext i8 %i.du to i32
@@ -361,8 +295,8 @@ bb.s:                                             ; preds = %.lr.ph.i41.us.i.us.
   br i1 %i.dx, label %.lr.ph.i41.us.i.us.3, label %.loopexit.us.i.us.3, !llvm.loop !88
 
 .loopexit.us.i.us.3:                              ; preds = %bb.s
-  %indvars.iv.next.i66.us.3 = add nuw nsw i64 %indvars.iv, 6 ; 4 uses
-  %i.dy = icmp samesign ult i64 %indvars.iv.next.i66.us.2, %invariant.umin64.i.us
+  %indvars.iv.next.i66.us.3 = add nuw nsw i64 %indvars.iv, 3 ; 4 uses
+  %i.dy = icmp samesign ult i64 %i.dp, %invariant.umin64.i.us
   br i1 %i.dy, label %.lr.ph.preheader.i40.us.i.us.4, label %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414
 
 .lr.ph.preheader.i40.us.i.us.4:                   ; preds = %.loopexit.us.i.us.3
@@ -383,7 +317,7 @@ bb.t:                                             ; preds = %.lr.ph.i41.us.i.us.
   br i1 %i.ee, label %.lr.ph.i41.us.i.us.4, label %.loopexit.us.i.us.4, !llvm.loop !88
 
 .loopexit.us.i.us.4:                              ; preds = %bb.t
-  %indvars.iv.next.i66.us.4 = add nuw nsw i64 %indvars.iv, 7 ; 2 uses
+  %indvars.iv.next.i66.us.4 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
   %i.ef = icmp samesign ult i64 %indvars.iv.next.i66.us.3, %invariant.umin64.i.us
   br i1 %i.ef, label %.lr.ph.preheader.i40.us.i.us.5, label %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418
 
@@ -406,25 +340,16 @@ bb.u:                                             ; preds = %.lr.ph.i41.us.i.us.
 
 .loopexit.us.i.us.5:                              ; preds = %bb.u
   %i.em = trunc nuw nsw i64 %i.dp to i32
-  %26 = shl nuw nsw i32 1, %i.em
-  %27 = trunc nuw nsw i64 %indvars.iv.next.i66.us to i32
-  %28 = shl nuw nsw i32 1, %27
-  %29 = or i32 %28, %26
-  %30 = trunc nuw nsw i64 %indvars.iv.next.i66.us.1 to i32
-  %31 = shl nuw nsw i32 1, %30
-  %32 = or i32 %31, %29
-  %33 = trunc nuw nsw i64 %indvars.iv.next.i66.us.2 to i32
-  %i.en = shl nuw nsw i32 1, %33
-  %34 = or i32 %i.en, %32
+  %i.en = shl nuw nsw i32 1, %i.em
   %i.eo = trunc nuw nsw i64 %indvars.iv.next.i66.us.3 to i32
   %i.ep = shl nuw nsw i32 1, %i.eo
-  %i.eq = or i32 %i.ep, %34
+  %i.eq = or i32 %i.ep, %i.en
   %i.er = trunc nuw nsw i64 %indvars.iv.next.i66.us.4 to i32
   %i.es = shl nuw nsw i32 1, %i.er
   %i.et = or i32 %i.es, %i.eq
   br label %check_intr_schedule.exit89.thread106
 
-check_intr_schedule.exit.us:                      ; preds = %.lr.ph.i.i.us, %.lr.ph.i41.us.i.us, %.lr.ph.i41.us.i.us.1, %.lr.ph.i41.us.i.us.2, %.lr.ph.i41.us.i.us.3, %.lr.ph.i41.us.i.us.4, %.lr.ph.i41.us.i.us.5, %.loopexit50.i.us, %.split.us
+check_intr_schedule.exit.us:                      ; preds = %.lr.ph.i.i.us, %.lr.ph.i41.us.i.us.3, %.lr.ph.i41.us.i.us.4, %.lr.ph.i41.us.i.us.5, %.loopexit50.i.us, %.split.us
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 8
   br i1 %exitcond.not, label %.split145.us, label %.split.us, !llvm.loop !89
@@ -574,32 +499,16 @@ bb.ac:                                            ; preds = %.lr.ph.i.i.us153.7
   br i1 %i.gu, label %.lr.ph.i.i.us153.7, label %check_intr_schedule.exit89.thread106, !llvm.loop !88
 
 .lr.ph.split.preheader.i:                         ; preds = %.lr.ph.i64.us
-  %i.gv = trunc nuw nsw i64 %i.dp to i32          ; 6 uses
+  %i.gv = trunc nuw nsw i64 %i.dp to i32          ; 3 uses
   %i.gw = trunc nuw nsw i64 %i.dm to i32
-  %invariant.umin.i = tail call i32 @llvm.umin.i32(i32 %i.gw, i32 7) ; 5 uses
+  %invariant.umin.i = tail call i32 @llvm.umin.i32(i32 %i.gw, i32 7) ; 2 uses
   %i.gx = icmp samesign ugt i32 %invariant.umin.i, %i.gv
-  br i1 %i.gx, label %.lr.ph.split.i.1, label %check_intr_schedule.exit89.thread106.loopexit324
-
-.lr.ph.split.i.1:                                 ; preds = %.lr.ph.split.preheader.i
-  %35 = add nuw nsw i32 %i.gv, 1
-  %36 = icmp samesign ult i32 %35, %invariant.umin.i
-  br i1 %36, label %.lr.ph.split.i.2, label %check_intr_schedule.exit89.thread106.loopexit324
-
-.lr.ph.split.i.2:                                 ; preds = %.lr.ph.split.i.1
-  %37 = add nuw nsw i32 %i.gv, 2
-  %38 = icmp samesign ult i32 %37, %invariant.umin.i
-  br i1 %38, label %.lr.ph.split.i.3, label %check_intr_schedule.exit89.thread106.loopexit324
-
-.lr.ph.split.i.3:                                 ; preds = %.lr.ph.split.i.2
-  %39 = add nuw nsw i32 %i.gv, 3
-  %40 = icmp samesign ult i32 %39, %invariant.umin.i
-  br i1 %40, label %.lr.ph.split.i.4, label %check_intr_schedule.exit89.thread106.loopexit324
-
-.lr.ph.split.i.4:                                 ; preds = %.lr.ph.split.i.3
-  %41 = add nuw nsw i32 %i.gv, 4
-  %42 = icmp samesign ult i32 %41, %invariant.umin.i
-  %spec.select = select i1 %42, i32 63, i32 31
-  br label %check_intr_schedule.exit89.thread106.loopexit324
+  %2 = add nuw nsw i32 %i.gv, 1
+  %3 = icmp samesign ult i32 %2, %invariant.umin.i
+  %spec.select = select i1 %3, i32 7, i32 3
+  %.pn = select i1 %i.gx, i32 %spec.select, i32 1
+  %.lcssa = shl nuw nsw i32 %.pn, %i.gv
+  br label %check_intr_schedule.exit89.thread106
 
 .split145.us:                                     ; preds = %check_intr_schedule.exit.us, %.lr.ph.i.i.us153.7
   %i.gy = add nsw i32 %.0181, -1
@@ -688,70 +597,23 @@ bb.ai:                                            ; preds = %.lr.ph.i41.us.i84.2
   %i.ii = icmp samesign ult i64 %indvars.iv.next.i43.us.i86.2, 64
   br i1 %i.ii, label %.lr.ph.i41.us.i84.2, label %check_intr_schedule.exit89.thread106, !llvm.loop !88
 
-check_intr_schedule.exit89.thread106.loopexit324: ; preds = %.lr.ph.split.i.4, %.lr.ph.split.i.3, %.lr.ph.split.i.2, %.lr.ph.split.i.1, %.lr.ph.split.preheader.i
-  %.pn = phi i32 [ 1, %.lr.ph.split.preheader.i ], [ 3, %.lr.ph.split.i.1 ], [ 7, %.lr.ph.split.i.2 ], [ 15, %.lr.ph.split.i.3 ], [ %spec.select, %.lr.ph.split.i.4 ]
-  %.lcssa = shl nuw nsw i32 %.pn, %i.gv
-  br label %check_intr_schedule.exit89.thread106
-
-check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit: ; preds = %.loopexit.us.i.us
-  %43 = trunc nuw nsw i64 %i.dp to i32
-  %44 = shl nuw nsw i32 1, %43
-  br label %check_intr_schedule.exit89.thread106
-
-check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406: ; preds = %.loopexit.us.i.us.1
-  %45 = trunc nuw nsw i64 %i.dp to i32
-  %46 = shl nuw nsw i32 1, %45
-  %47 = trunc nuw nsw i64 %indvars.iv.next.i66.us to i32
-  %48 = shl nuw nsw i32 1, %47
-  %49 = or i32 %48, %46
-  br label %check_intr_schedule.exit89.thread106
-
-check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410: ; preds = %.loopexit.us.i.us.2
-  %50 = trunc nuw nsw i64 %i.dp to i32
-  %51 = shl nuw nsw i32 1, %50
-  %52 = trunc nuw nsw i64 %indvars.iv.next.i66.us to i32
-  %53 = shl nuw nsw i32 1, %52
-  %54 = or i32 %53, %51
-  %55 = trunc nuw nsw i64 %indvars.iv.next.i66.us.1 to i32
-  %56 = shl nuw nsw i32 1, %55
-  %57 = or i32 %56, %54
-  br label %check_intr_schedule.exit89.thread106
-
 check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414: ; preds = %.loopexit.us.i.us.3
   %i.ij = trunc nuw nsw i64 %i.dp to i32
-  %58 = shl nuw nsw i32 1, %i.ij
-  %59 = trunc nuw nsw i64 %indvars.iv.next.i66.us to i32
-  %60 = shl nuw nsw i32 1, %59
-  %61 = or i32 %60, %58
-  %62 = trunc nuw nsw i64 %indvars.iv.next.i66.us.1 to i32
-  %63 = shl nuw nsw i32 1, %62
-  %64 = or i32 %63, %61
-  %65 = trunc nuw nsw i64 %indvars.iv.next.i66.us.2 to i32
-  %i.ik = shl nuw nsw i32 1, %65
-  %66 = or i32 %i.ik, %64
+  %i.ik = shl nuw nsw i32 1, %i.ij
   br label %check_intr_schedule.exit89.thread106
 
 check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418: ; preds = %.loopexit.us.i.us.4
   %i.il = trunc nuw nsw i64 %i.dp to i32
-  %67 = shl nuw nsw i32 1, %i.il
-  %68 = trunc nuw nsw i64 %indvars.iv.next.i66.us to i32
-  %69 = shl nuw nsw i32 1, %68
-  %70 = or i32 %69, %67
-  %71 = trunc nuw nsw i64 %indvars.iv.next.i66.us.1 to i32
-  %72 = shl nuw nsw i32 1, %71
-  %73 = or i32 %72, %70
-  %74 = trunc nuw nsw i64 %indvars.iv.next.i66.us.2 to i32
-  %i.im = shl nuw nsw i32 1, %74
-  %75 = or i32 %i.im, %73
+  %i.im = shl nuw nsw i32 1, %i.il
   %i.in = trunc nuw nsw i64 %indvars.iv.next.i66.us.3 to i32
   %i.io = shl nuw nsw i32 1, %i.in
-  %i.ip = or i32 %i.io, %75
+  %i.ip = or i32 %i.io, %i.im
   br label %check_intr_schedule.exit89.thread106
 
-check_intr_schedule.exit89.thread106:             ; preds = %.split, %bb.v, %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab, %bb.ac, %.loopexit.us.i.us.5, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit, %bb.ai, %check_intr_schedule.exit89.thread106.loopexit324, %.loopexit50.i72
-  %76 = phi i8 [ %i.co, %bb.y ], [ %i.co, %bb.z ], [ %i.co, %bb.ab ], [ 0, %.loopexit50.i72 ], [ %i.co, %bb.aa ], [ %i.co, %bb.x ], [ %i.co, %bb.w ], [ %i.co, %bb.v ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit324 ], [ 0, %bb.ai ], [ %i.co, %.loopexit.us.i.us.5 ], [ %i.co, %bb.ac ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406 ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410 ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ %i.co, %.split ]
-  %.494 = phi i32 [ 0, %bb.y ], [ 0, %bb.z ], [ 0, %bb.ab ], [ 0, %.loopexit50.i72 ], [ 0, %bb.aa ], [ 0, %bb.x ], [ 0, %bb.w ], [ 0, %bb.v ], [ %.lcssa, %check_intr_schedule.exit89.thread106.loopexit324 ], [ 28, %bb.ai ], [ %i.ip, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ 0, %bb.ac ], [ %i.et, %.loopexit.us.i.us.5 ], [ %66, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ %57, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410 ], [ %49, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406 ], [ %44, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit ], [ 0, %.split ]
-  %.4 = phi i32 [ 3, %bb.y ], [ 4, %bb.z ], [ 6, %bb.ab ], [ 0, %.loopexit50.i72 ], [ 5, %bb.aa ], [ 2, %bb.x ], [ 1, %bb.w ], [ 0, %bb.v ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit324 ], [ 0, %bb.ai ], [ %i.dk, %.loopexit.us.i.us.5 ], [ 7, %bb.ac ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit406 ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit410 ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ 0, %.split ] ; 2 uses
+check_intr_schedule.exit89.thread106:             ; preds = %.split, %bb.v, %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab, %bb.ac, %.loopexit.us.i.us.5, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414, %bb.ai, %.lr.ph.split.preheader.i, %.loopexit50.i72
+  %4 = phi i8 [ %i.co, %bb.y ], [ %i.co, %bb.z ], [ %i.co, %bb.ab ], [ 0, %.loopexit50.i72 ], [ %i.co, %bb.aa ], [ %i.co, %bb.x ], [ %i.co, %bb.w ], [ %i.co, %bb.v ], [ %i.co, %.lr.ph.split.preheader.i ], [ 0, %bb.ai ], [ %i.co, %.loopexit.us.i.us.5 ], [ %i.co, %bb.ac ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ %i.co, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ %i.co, %.split ]
+  %.494 = phi i32 [ 0, %bb.y ], [ 0, %bb.z ], [ 0, %bb.ab ], [ 0, %.loopexit50.i72 ], [ 0, %bb.aa ], [ 0, %bb.x ], [ 0, %bb.w ], [ 0, %bb.v ], [ %.lcssa, %.lr.ph.split.preheader.i ], [ 28, %bb.ai ], [ %i.ip, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ 0, %bb.ac ], [ %i.et, %.loopexit.us.i.us.5 ], [ %i.ik, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ 0, %.split ]
+  %.4 = phi i32 [ 3, %bb.y ], [ 4, %bb.z ], [ 6, %bb.ab ], [ 0, %.loopexit50.i72 ], [ 5, %bb.aa ], [ 2, %bb.x ], [ 1, %bb.w ], [ 0, %bb.v ], [ %i.dk, %.lr.ph.split.preheader.i ], [ 0, %bb.ai ], [ %i.dk, %.loopexit.us.i.us.5 ], [ 7, %bb.ac ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit414 ], [ %i.dk, %check_intr_schedule.exit89.thread106.loopexit325.loopexit.split.loop.exit418 ], [ 0, %.split ] ; 2 uses
   %i.iq = getelementptr i8, ptr %1, i64 116
   %i.ir = load i16, ptr %i.iq, align 4            ; 2 uses
   %.not62 = icmp eq i16 %i.ir, 0                  ; 2 uses
@@ -770,7 +632,7 @@ bb.ak:                                            ; preds = %check_intr_schedule
   %i.iy = phi i16 [ %i.ix, %bb.aj ], [ 0, %check_intr_schedule.exit89.thread106 ] ; 2 uses
   store i16 %i.iy, ptr %i.b, align 2
   %i.iz = trunc i16 %i.iy to i8
-  %i.ja = add i8 %76, -1
+  %i.ja = add i8 %4, -1
   %i.jb = and i8 %i.ja, %i.iz
   %i.jc = getelementptr i8, ptr %1, i64 120
   store i8 %i.jb, ptr %i.jc, align 8
