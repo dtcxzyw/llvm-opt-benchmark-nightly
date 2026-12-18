@@ -201,7 +201,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = tail call noalias dereferenceable_or_null(8224) ptr @calloc(i64 noundef 1, i64 noundef 8224) #15 ; 5 uses
+  %i.h = tail call noalias dereferenceable_or_null(8224) ptr @calloc(i64 noundef 1, i64 noundef 8224) #15 ; 4 uses
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %.thread83, label %.thread99
 
@@ -212,9 +212,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.an
 
 .thread99:                                        ; preds = %bb.c
-  store i32 730949760, ptr %i.h, align 8, !tbaa !18
-  %3 = getelementptr inbounds nuw i8, ptr %i.h, i64 4
-  store i32 1, ptr %3, align 4, !tbaa !19
+  store i64 5025917056, ptr %i.h, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   br label %bb.p
 

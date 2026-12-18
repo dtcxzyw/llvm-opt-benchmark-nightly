@@ -204,7 +204,7 @@ LZ4_compressBound.exit:                           ; preds = %bb.a, %bb.b
   %i.e = phi i32 [ %i.d, %bb.b ], [ 0, %bb.a ]
   %.not = icmp slt i32 %4, %i.e
   %i.f = icmp slt i32 %3, 65547                   ; 2 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16404 ; 9 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16404 ; 7 uses
   %i.h = load i32, ptr %i.g, align 4, !tbaa !21   ; 4 uses
   br i1 %.not, label %bb.cq, label %bb.c
 
@@ -607,8 +607,7 @@ bb.bm:                                            ; preds = %bb.c
 .thread:                                          ; preds = %bb.bm
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16384) %0, i8 0, i64 16384, i1 false)
   %i.pd = getelementptr inbounds nuw i8, ptr %0, i64 16400
-  store i32 0, ptr %i.pd, align 8, !tbaa !19
-  store i32 0, ptr %i.g, align 4, !tbaa !21
+  store i64 0, ptr %i.pd, align 8
   %i.pe = getelementptr inbounds nuw i8, ptr %0, i64 16400
   br label %LZ4_prepareTable.exit73
 
@@ -1011,8 +1010,7 @@ bb.fo:                                            ; preds = %bb.cq
 .thread1716:                                      ; preds = %bb.fo
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16384) %0, i8 0, i64 16384, i1 false)
   %i.aon = getelementptr inbounds nuw i8, ptr %0, i64 16400
-  store i32 0, ptr %i.aon, align 8, !tbaa !19
-  store i32 0, ptr %i.g, align 4, !tbaa !21
+  store i64 0, ptr %i.aon, align 8
   %i.aoo = getelementptr inbounds nuw i8, ptr %0, i64 16400
   br label %LZ4_prepareTable.exit
 
@@ -1415,7 +1413,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define dso_local void @LZ4_resetStream_fast(ptr nofree noundef captures(none) initializes((16384, 16400), (16408, 16412)) %0) local_unnamed_addr #7 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16404 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16404
   %i.b = load i32, ptr %i.a, align 4, !tbaa !21
   switch i32 %i.b, label %.thread [
     i32 0, label %._crit_edge
@@ -1436,8 +1434,7 @@ bb.b:                                             ; preds = %bb.a
 .thread:                                          ; preds = %bb.b, %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16384) %0, i8 0, i64 16384, i1 false)
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16400
-  store i32 0, ptr %i.f, align 8, !tbaa !19
-  store i32 0, ptr %i.a, align 4, !tbaa !21
+  store i64 0, ptr %i.f, align 8
   br label %LZ4_prepareTable.exit
 
 bb.c:                                             ; preds = %._crit_edge, %bb.b

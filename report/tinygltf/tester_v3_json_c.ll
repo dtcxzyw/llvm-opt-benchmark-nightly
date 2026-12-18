@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca [80 x i8], align 16               ; 7 uses
   %i.d = alloca double, align 8                   ; 6 uses
   %i.e = alloca [24 x i8], align 16               ; 6 uses
-  %i.f = alloca [64 x i8], align 16               ; 33 uses
+  %i.f = alloca [64 x i8], align 16               ; 31 uses
   %4 = alloca %struct.tg3json_value, align 8      ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #20
   %i.g = load i32, ptr %1, align 8, !tbaa !33
@@ -260,9 +260,7 @@ bb.g:                                             ; preds = %bb.f
   br label %.preheader28.i
 
 bb.h:                                             ; preds = %bb.g
-  %5 = getelementptr inbounds nuw i8, ptr %i.f, i64 1
-  store i8 48, ptr %i.f, align 16, !tbaa !30
-  store i8 0, ptr %5, align 1, !tbaa !30
+  store i16 48, ptr %i.f, align 16
   br label %tg3json__itoa.exit
 
 .preheader28.i:                                   ; preds = %.preheader28.i, %.preheader28.preheader.i
@@ -435,10 +433,8 @@ bb.q:                                             ; preds = %bb.p
   br label %tg3json__dtoa_c.exit
 
 bb.r:                                             ; preds = %bb.p
-  %6 = getelementptr inbounds nuw i8, ptr %i.f, i64 1
-  store i8 45, ptr %i.f, align 16, !tbaa !30
   %i.bm = getelementptr inbounds nuw i8, ptr %i.f, i64 2
-  store i8 49, ptr %6, align 1, !tbaa !30
+  store i16 12589, ptr %i.f, align 16
   br label %tg3json__dtoa_c.exit
 
 bb.s:                                             ; preds = %bb.p
@@ -841,7 +837,7 @@ bb.ax:                                            ; preds = %bb.ap
   br i1 %i.jl, label %bb.ay, label %bb.az
 
 bb.ay:                                            ; preds = %bb.ax
-  store <4 x i8> <i8 92, i8 117, i8 48, i8 48>, ptr %i.f, align 16, !tbaa !30
+  store i32 808482140, ptr %i.f, align 16
   %i.jm = lshr i32 %i.jd, 4
   %i.jn = zext nneg i32 %i.jm to i64
   %i.jo = getelementptr inbounds nuw i8, ptr @.str.39, i64 %i.jn

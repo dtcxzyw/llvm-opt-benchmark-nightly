@@ -202,16 +202,12 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define internal fastcc noundef i32 @_ZN17double_conversionL22CompareBufferWithDiyFpENS_6VectorIKcEEiNS_5DiyFpE(ptr %0, i32 %1, i32 noundef %2, i64 %3, i32 %4) unnamed_addr #0 {
 bb.a:
-  %5 = alloca %"class.double_conversion::Bignum", align 4 ; 8 uses
-  %6 = alloca %"class.double_conversion::Bignum", align 4 ; 8 uses
+  %5 = alloca %"class.double_conversion::Bignum", align 4 ; 7 uses
+  %6 = alloca %"class.double_conversion::Bignum", align 4 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
-  store i16 0, ptr %5, align 4, !tbaa !29
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 2
-  store i16 0, ptr %7, align 2, !tbaa !30
+  store i32 0, ptr %5, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  store i16 0, ptr %6, align 4, !tbaa !29
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 2
-  store i16 0, ptr %8, align 2, !tbaa !30
+  store i32 0, ptr %6, align 4
   call void @_ZN17double_conversion6Bignum19AssignDecimalStringENS_6VectorIKcEE(ptr noundef nonnull align 4 dereferenceable(516) %5, ptr %0, i32 %1)
   call void @_ZN17double_conversion6Bignum12AssignUInt64Em(ptr noundef nonnull align 4 dereferenceable(516) %6, i64 noundef %3)
   %i.a = icmp sgt i32 %2, -1
@@ -614,8 +610,4 @@ attributes #6 = { noreturn nounwind }
 !24 = !{i8 4, i8 25}
 !25 = !{}
 !26 = !{i32 -1734967296, i32 -100663295}
-!27 = !{!"short", !6, i64 0}
-!28 = !{!"_ZTSN17double_conversion6BignumE", !27, i64 0, !27, i64 2, !6, i64 4}
-!29 = !{!28, !27, i64 0}
-!30 = !{!28, !27, i64 2}
 end_hunk_1
