@@ -202,11 +202,9 @@ bb.d:                                             ; preds = %writer_clear_index.
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 -2147483648, 1) i32 @reftable_writer_add_ref(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.reftable_record, align 8    ; 8 uses
+  %2 = alloca %struct.reftable_record, align 8    ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
-  store i8 114, ptr %2, align 8, !tbaa !48
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %3, i8 0, i64 7, i1 false)
+  store i64 114, ptr %2, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.a, ptr noundef nonnull align 8 dereferenceable(96) %1, i64 96, i1 false), !tbaa.struct !72
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 104
@@ -335,7 +333,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not, label %bb.e, label %bb.h
 
 bb.e:                                             ; preds = %bb.d
-  %.val39 = load i8, ptr %1, align 8, !tbaa !48
+  %.val39 = load i8, ptr %1, align 8, !tbaa !49
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.p = load i64, ptr %i.o, align 8, !tbaa !35
   %i.q = icmp eq i64 %i.p, 0
@@ -378,7 +376,7 @@ writer_reinit_block_writer.exit:                  ; preds = %bb.g
 bb.h:                                             ; preds = %writer_reinit_block_writer.exit, %bb.d
   %i.al = phi ptr [ %i.y, %writer_reinit_block_writer.exit ], [ %i.n, %bb.d ]
   %i.am = tail call zeroext i8 @block_writer_type(ptr noundef nonnull %i.al) #11
-  %.val38 = load i8, ptr %1, align 8, !tbaa !48
+  %.val38 = load i8, ptr %1, align 8, !tbaa !49
   %.not36 = icmp eq i8 %i.am, %.val38
   br i1 %.not36, label %bb.i, label %writer_reinit_block_writer.exit.thread
 
@@ -394,7 +392,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.aq, label %writer_reinit_block_writer.exit.thread, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %.val = load i8, ptr %1, align 8, !tbaa !48
+  %.val = load i8, ptr %1, align 8, !tbaa !49
   %i.ar = tail call fastcc i32 @writer_reinit_block_writer(ptr noundef nonnull %0, i8 noundef zeroext %.val) ; 2 uses
   %i.as = icmp slt i32 %i.ar, 0
   br i1 %i.as, label %writer_reinit_block_writer.exit.thread, label %bb.l
@@ -577,8 +575,8 @@ declare i32 @reftable_ref_record_compare_name(ptr noundef, ptr noundef) #3
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @reftable_writer_add_log(ptr noundef %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.reftable_record, align 8    ; 6 uses
-  %3 = alloca %struct.reftable_record, align 8    ; 6 uses
+  %2 = alloca %struct.reftable_record, align 8    ; 5 uses
+  %3 = alloca %struct.reftable_record, align 8    ; 5 uses
   %4 = alloca %struct.reftable_buf, align 8       ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
@@ -589,9 +587,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #11
-  store i8 103, ptr %3, align 8, !tbaa !48
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %5, i8 0, i64 7, i1 false)
+  store i64 103, ptr %3, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %i.d, ptr noundef nonnull readonly align 8 dereferenceable(144) %1, i64 144, i1 false), !tbaa.struct !88
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -694,9 +690,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n, %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
-  store i8 103, ptr %2, align 8, !tbaa !48
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %6, i8 0, i64 7, i1 false)
+  store i64 103, ptr %2, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %i.aq, ptr noundef nonnull readonly align 8 dereferenceable(144) %1, i64 144, i1 false), !tbaa.struct !88
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 160
@@ -1099,7 +1093,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.072 = phi i64 [ %i.aq, %bb.f ], [ 0, %bb.e ]  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %1, i8 0, i64 152, i1 false)
-  store i8 105, ptr %1, align 8, !tbaa !48
+  store i8 105, ptr %1, align 8, !tbaa !49
   %i.ar = getelementptr inbounds nuw [32 x i8], ptr %i.ao, i64 %.072
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.x, ptr noundef nonnull align 8 dereferenceable(32) %i.ar, i64 32, i1 false), !tbaa.struct !66
   %i.as = call fastcc i32 @writer_add_record(ptr noundef %0, ptr noundef %1) ; 2 uses
@@ -1242,7 +1236,7 @@ bb.a:
   %2 = alloca %struct.reftable_record, align 8    ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %2, i8 0, i64 152, i1 false)
-  store i8 111, ptr %2, align 8, !tbaa !48
+  store i8 111, ptr %2, align 8, !tbaa !49
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !120
@@ -1435,9 +1429,9 @@ attributes #14 = { noreturn nounwind }
 !44 = !{!30, !26, i64 296}
 !45 = !{!30, !16, i64 304}
 !46 = !{!"llvm.loop.mustprogress"}
-!47 = !{!"reftable_record", !9, i64 0, !9, i64 8}
-!48 = !{!47, !9, i64 0}
-!49 = !{!19, !19, i64 0}
+!47 = !{!19, !19, i64 0}
+!48 = !{!"reftable_record", !9, i64 0, !9, i64 8}
+!49 = !{!48, !9, i64 0}
 !50 = !{!30, !27, i64 320}
 !51 = !{!"p1 long", !18, i64 0}
 !52 = !{!20, !19, i64 16}
@@ -1454,21 +1448,21 @@ attributes #14 = { noreturn nounwind }
 !63 = !{!62, !16, i64 8}
 !64 = !{!59, !10, i64 8}
 !65 = !{i16 336, i16 457}
-!66 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 8, !49}
+!66 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 8, !47}
 !67 = !{!14, !14, i64 0}
 !68 = !{!18, !18, i64 0}
 !69 = !{i64 0, i64 4, !13, i64 4, i64 1, !15, i64 5, i64 1, !15, i64 8, i64 8, !17, i64 16, i64 8, !68, i64 24, i64 8, !68}
 !70 = !{!41, !41, i64 0}
 !71 = !{!30, !16, i64 40}
-!72 = !{i64 0, i64 8, !49, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 4, !13, i64 32, i64 64, !15}
+!72 = !{i64 0, i64 8, !47, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 4, !13, i64 32, i64 64, !15}
 !73 = !{!"reftable_ref_record", !19, i64 0, !16, i64 8, !16, i64 16, !10, i64 24, !9, i64 32}
 !74 = !{!73, !19, i64 0}
 !75 = !{!73, !16, i64 16}
 !76 = !{!30, !19, i64 72}
 !77 = !{!30, !16, i64 64}
-!78 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !49}
+!78 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !47}
 !79 = !{!51, !51, i64 0}
-!80 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !49, i64 24, i64 8, !79, i64 32, i64 8, !17, i64 40, i64 8, !17}
+!80 = !{i64 0, i64 8, !17, i64 8, i64 8, !17, i64 16, i64 8, !47, i64 24, i64 8, !79, i64 32, i64 8, !17, i64 40, i64 8, !17}
 !81 = !{!"tree_node", !18, i64 0, !27, i64 8, !27, i64 16}
 !82 = !{!81, !18, i64 0}
 !83 = !{!54, !16, i64 40}
@@ -1476,7 +1470,7 @@ attributes #14 = { noreturn nounwind }
 !85 = distinct !{!85, !46}
 !86 = !{!"reftable_log_record", !19, i64 0, !16, i64 8, !16, i64 16, !10, i64 24, !9, i64 32}
 !87 = !{!86, !10, i64 24}
-!88 = !{i64 0, i64 8, !49, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 4, !13, i64 32, i64 112, !15}
+!88 = !{i64 0, i64 8, !47, i64 8, i64 8, !17, i64 16, i64 8, !17, i64 24, i64 4, !13, i64 32, i64 112, !15}
 !89 = !{!86, !16, i64 16}
 !90 = !{!86, !19, i64 0}
 !91 = distinct !{!91, !46}

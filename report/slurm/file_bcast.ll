@@ -75,7 +75,7 @@ bb.a:
   %i.d = alloca ptr, align 8                      ; 7 uses
   %i.e = alloca ptr, align 8                      ; 6 uses
   %i.f = alloca i32, align 4                      ; 6 uses
-  %2 = alloca %struct.run_command_args_t, align 8 ; 12 uses
+  %2 = alloca %struct.run_command_args_t, align 8 ; 11 uses
   %i.g = alloca [64 x i8], align 16               ; 6 uses
   %3 = alloca %struct.slurm_msg, align 8          ; 6 uses
   %4 = alloca %struct.slurm_msg, align 8          ; 7 uses
@@ -277,10 +277,10 @@ bb.aa:                                            ; preds = %bb.z
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   %i.bt = getelementptr inbounds nuw i8, ptr %2, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 32, i1 false)
-  store i32 5000, ptr %i.bt, align 8
-  %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 36
+  store i64 5000, ptr %i.bt, align 8
+  %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
+  store ptr null, ptr %i.bu, align 8
   %6 = getelementptr inbounds nuw i8, ptr %2, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.bu, i8 0, i64 12, i1 false)
   store ptr @.str.19, ptr %6, align 8
   %i.bv = getelementptr inbounds nuw i8, ptr %2, i64 56
   store ptr @.str.20, ptr %i.bv, align 8
@@ -292,7 +292,6 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %.not.i32, label %_get_lib_paths.exit.thread, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.by = call ptr @slurm_xcalloc(i64 noundef 3, i64 noundef 8, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.21, i32 noundef 388, ptr noundef nonnull @__func__._get_lib_paths) #11 ; 5 uses
   store ptr %i.by, ptr %i.c, align 8
   %i.bz = call ptr @xstrdup(ptr noundef nonnull @.str.20) #11
@@ -302,7 +301,7 @@ bb.ab:                                            ; preds = %bb.aa
   store ptr %i.ca, ptr %i.cb, align 8
   %i.cc = getelementptr inbounds nuw i8, ptr %i.by, i64 16
   store ptr null, ptr %i.cc, align 8
-  store ptr %i.by, ptr %7, align 8
+  store ptr %i.by, ptr %i.bu, align 8
   %i.cd = call ptr @run_command(ptr noundef nonnull %2) #11 ; 3 uses
   store ptr %i.cd, ptr %i.d, align 8
   call void @slurm_xfree_array(ptr noundef nonnull %i.c) #11

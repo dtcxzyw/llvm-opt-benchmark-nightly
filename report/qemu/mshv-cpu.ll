@@ -204,7 +204,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 define dso_local range(i32 -2147483648, 1) i32 @mshv_arch_load_vcpu_state(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.mshv_root_hvcall, align 8   ; 9 uses
-  %2 = alloca %struct.mshv_get_set_vp_state, align 8 ; 9 uses
+  %2 = alloca %struct.mshv_get_set_vp_state, align 8 ; 7 uses
   %3 = alloca %struct.mshv_root_hvcall, align 8   ; 9 uses
   %4 = alloca %struct.mshv_root_hvcall, align 8   ; 9 uses
   %i.a = tail call fastcc i32 @get_standard_regs(ptr noundef %0)
@@ -551,11 +551,7 @@ bb.l:                                             ; preds = %bb.k
   %i.fy = call ptr @qemu_memalign(i64 noundef 4096, i64 noundef 4096) #11 ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4096) %i.fy, i8 noundef 0, i64 noundef 4096, i1 noundef false) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
-  store i8 1, ptr %2, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %5, i8 0, i64 3, i1 false)
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i32 4096, ptr %6, align 4
+  store i64 17592186044417, ptr %2, align 8
   %i.fz = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ga = ptrtoint ptr %i.fy to i64
   store i64 %i.ga, ptr %i.fz, align 8
@@ -958,7 +954,7 @@ bb.a:
   %.sroa.677 = alloca [12 x i8], align 4          ; 5 uses
   %.sroa.881 = alloca [12 x i8], align 4          ; 5 uses
   %.sroa.1085 = alloca [12 x i8], align 4         ; 5 uses
-  %2 = alloca %struct.mshv_get_set_vp_state, align 8 ; 8 uses
+  %2 = alloca %struct.mshv_get_set_vp_state, align 8 ; 6 uses
   %3 = alloca %struct.mshv_root_hvcall, align 8   ; 9 uses
   %.sroa.648 = alloca [12 x i8], align 4          ; 5 uses
   %.sroa.8 = alloca [12 x i8], align 4            ; 5 uses
@@ -1361,11 +1357,7 @@ bb.l:                                             ; preds = %bb.k
   call void @x86_cpu_xsave_all_areas(ptr noundef %i.fg, ptr noundef %i.fm, i32 noundef %i.fo) #11
   %i.fp = call i32 @compact_xsave_area(ptr noundef nonnull %i.fh, ptr noundef %i.fk, i64 noundef 4096) #11 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
-  store i8 1, ptr %2, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %5, i8 0, i64 3, i1 false)
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i32 4096, ptr %6, align 4
+  store i64 17592186044417, ptr %2, align 8
   %i.fq = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.fr = ptrtoint ptr %i.fk to i64
   store i64 %i.fr, ptr %i.fq, align 8

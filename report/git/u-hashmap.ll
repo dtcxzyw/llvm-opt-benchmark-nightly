@@ -123,7 +123,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define dso_local void @test_hashmap__replace_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -135,9 +135,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_replace(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -238,7 +236,7 @@ alloc_test_entry.exit24:                          ; preds = %bb.d, %bb.e
 define dso_local void @test_hashmap__replace_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -250,9 +248,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_replace(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -264,7 +260,7 @@ bb.a:
 define dso_local void @test_hashmap__get_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -276,9 +272,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_get(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -498,7 +492,7 @@ hashmap_get_size.exit:                            ; preds = %get_test_entry.exit
 define dso_local void @test_hashmap__get_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -510,9 +504,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_get(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -524,7 +516,7 @@ bb.a:
 define dso_local void @test_hashmap__add_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -536,9 +528,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_add(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -837,7 +827,7 @@ get_test_entry.exit:                              ; preds = %bb.x, %bb.y
 define dso_local void @test_hashmap__add_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -849,9 +839,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_add(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -863,7 +851,7 @@ bb.a:
 define dso_local void @test_hashmap__remove_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -875,9 +863,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_remove(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -995,7 +981,7 @@ hashmap_get_size.exit:                            ; preds = %alloc_test_entry.ex
 define dso_local void @test_hashmap__remove_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -1007,9 +993,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_remove(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -1021,7 +1005,7 @@ bb.a:
 define dso_local void @test_hashmap__iterate_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -1033,9 +1017,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_iterate(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -1182,7 +1164,7 @@ hashmap_get_size.exit:                            ; preds = %.preheader
 define dso_local void @test_hashmap__iterate_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -1194,9 +1176,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_iterate(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -1208,7 +1188,7 @@ bb.a:
 define dso_local void @test_hashmap__alloc_case_sensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -1220,9 +1200,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_alloc(ptr noundef nonnull %0, i32 noundef 0) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10
@@ -1416,7 +1394,7 @@ bb.m:                                             ; preds = %hashmap_get_size.ex
 define dso_local void @test_hashmap__alloc_case_insensitive() local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %0 = alloca %struct.hashmap, align 8            ; 10 uses
+  %0 = alloca %struct.hashmap, align 8            ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 1, ptr %i.a, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #10
@@ -1428,9 +1406,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
-  store i8 1, ptr %i.e, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.e, align 8
   call fastcc void @t_alloc(ptr noundef nonnull %0, i32 noundef 1) #10, !inline_history !0
   call void @hashmap_clear_(ptr noundef nonnull %0, i64 noundef 8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #10

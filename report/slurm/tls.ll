@@ -204,27 +204,23 @@ declare void @_log_flag_hex(ptr noundef, i64 noundef, i64 noundef, i64 noundef, 
 ; Function Attrs: nounwind uwtable
 define dso_local void @tls_create(ptr nofree noundef readonly byval(%struct.conmgr_callback_args_s) align 8 captures(none) %0, ptr nofree noundef readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.conn_args_t, align 8        ; 14 uses
+  %2 = alloca %struct.conn_args_t, align 8        ; 12 uses
   %i.a = load ptr, ptr %0, align 8                ; 25 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #8
   store i64 -1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 0, ptr %3, align 8
-  store i8 1, ptr %i.c, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %4, i8 0, i64 7, i1 false)
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store ptr @_recv, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store ptr @_send, ptr %i.e, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %i.a, ptr %i.f, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store i8 1, ptr %i.g, align 8
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 49
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.h, i8 0, i64 7, i1 false)
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 12
+  store i64 0, ptr %i.b, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store i64 1, ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store ptr @_recv, ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 32
+  store ptr @_send, ptr %i.f, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 40
+  store ptr %i.a, ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 48
+  store i64 1, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 192 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8
@@ -506,7 +502,7 @@ bb.at:                                            ; preds = %bb.as
 
 .sink.split:                                      ; preds = %bb.at, %bb.as
   %.sink = phi i32 [ 2, %bb.as ], [ 1, %bb.at ]
-  store i32 %.sink, ptr %i.b, align 4
+  store i32 %.sink, ptr %i.c, align 4
   br label %bb.au
 
 bb.au:                                            ; preds = %.sink.split, %bb.at

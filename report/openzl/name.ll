@@ -69,16 +69,16 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   %i.b = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #10 ; 2 uses
-  store ptr %i.b, ptr %5, align 8, !tbaa !23
+  store ptr %i.b, ptr %5, align 8, !tbaa !18
   %i.c = icmp eq ptr %2, null
   %spec.store.select = select i1 %i.c, ptr @.str, ptr %2 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false)
-  store ptr %i.b, ptr %4, align 8, !tbaa !23
+  store ptr %i.b, ptr %4, align 8, !tbaa !18
   %i.e = tail call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %spec.store.select, ptr noundef nonnull dereferenceable(5) @.str.23, i64 noundef 4) #11
   %i.f = icmp eq i32 %i.e, 0
-  br i1 %i.f, label %bb.b, label %bb.c, !prof !24
+  br i1 %i.f, label %bb.b, label %bb.c, !prof !19
 
 bb.b:                                             ; preds = %bb.a
   %i.g = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_validatePrefix.__zl_static_error_info.29, ptr noundef nonnull %4, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.25, i32 noundef 24, i32 noundef 9, ptr noundef nonnull @.str.26, ptr noundef nonnull @.str.31) #9 ; 2 uses
@@ -88,7 +88,7 @@ bb.b:                                             ; preds = %bb.a
   br label %ZL_validatePrefix.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.j = load i8, ptr %spec.store.select, align 1, !tbaa !25
+  %i.j = load i8, ptr %spec.store.select, align 1, !tbaa !20
   %i.k = icmp eq i8 %i.j, 33
   %spec.select.i = zext i1 %i.k to i64
   br label %bb.d
@@ -96,12 +96,12 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.e, %bb.c
   %.145.i = phi i64 [ %spec.select.i, %bb.c ], [ %i.t, %bb.e ] ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %spec.store.select, i64 %.145.i
-  %i.m = load i8, ptr %i.l, align 1, !tbaa !25
+  %i.m = load i8, ptr %i.l, align 1, !tbaa !20
   switch i8 %i.m, label %bb.e [
     i8 0, label %bb.f
     i8 33, label %.thread.i
     i8 35, label %.thread52.i
-  ], !prof !26
+  ], !prof !21
 
 .thread.i:                                        ; preds = %bb.d
   %i.n = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_validatePrefix.__zl_static_error_info.33, ptr noundef nonnull %4, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.25, i32 noundef 39, i32 noundef 9, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.35, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.36, i32 noundef 33, i32 noundef 33) #9 ; 2 uses
@@ -119,11 +119,11 @@ bb.d:                                             ; preds = %bb.e, %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.t = add i64 %.145.i, 1
-  br label %bb.d, !llvm.loop !18
+  br label %bb.d, !llvm.loop !11
 
 bb.f:                                             ; preds = %bb.d
   %i.u = icmp ult i64 %.145.i, 101
-  br i1 %i.u, label %ZL_validatePrefix.exit.thread, label %bb.g, !prof !28
+  br i1 %i.u, label %ZL_validatePrefix.exit.thread, label %bb.g, !prof !23
 
 ZL_validatePrefix.exit.thread:                    ; preds = %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
@@ -141,7 +141,7 @@ ZL_validatePrefix.exit:                           ; preds = %bb.b, %.thread.i, %
   %.sroa.12.5.i.in = phi ptr [ %i.i, %bb.b ], [ %i.s, %.thread52.i ], [ %i.p, %.thread.i ], [ %i.x, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   %.not = icmp eq i32 %.sroa.043.5.i, 0
-  br i1 %.not, label %bb.i, label %bb.h, !prof !29
+  br i1 %.not, label %bb.i, label %bb.h, !prof !24
 
 bb.h:                                             ; preds = %ZL_validatePrefix.exit
   %i.y = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %5, i32 %.sroa.043.5.i, ptr %.sroa.12.5.i.in, ptr nonnull @ZL_Name_init.__zl_static_error_info, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 68, ptr noundef nonnull @.str.4, ptr noundef nonnull @.str) #9 ; 2 uses
@@ -154,7 +154,7 @@ bb.i:                                             ; preds = %ZL_validatePrefix.e
   %i.ac = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %spec.store.select) #11 ; 2 uses
   %i.ad = call ptr @ALLOC_Arena_calloc(ptr noundef %1, i64 noundef 128) #9 ; 8 uses
   %.not71.not = icmp eq ptr %i.ad, null
-  br i1 %.not71.not, label %.thread, label %bb.j, !prof !24
+  br i1 %.not71.not, label %.thread, label %bb.j, !prof !19
 
 .thread:                                          ; preds = %bb.i
   %i.ae = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_Name_init.__zl_static_error_info.5, ptr noundef nonnull %5, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 74, i32 noundef 70, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef null, ptr noundef null) #9 ; 2 uses
@@ -166,12 +166,12 @@ bb.i:                                             ; preds = %ZL_validatePrefix.e
 
 bb.j:                                             ; preds = %bb.i
   %i.ai = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.ad, ptr noundef nonnull dereferenceable(1) %spec.store.select) #9 ; 0 uses
-  %i.aj = load i8, ptr %i.ad, align 1, !tbaa !25
+  %i.aj = load i8, ptr %i.ad, align 1, !tbaa !20
   %i.ak = icmp eq i8 %i.aj, 33
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.am = zext i1 %i.ak to i8
-  store i8 %i.am, ptr %i.al, align 8, !tbaa !17
-  %i.an = load i8, ptr %i.ad, align 1, !tbaa !25
+  store i8 %i.am, ptr %i.al, align 8, !tbaa !29
+  %i.an = load i8, ptr %i.ad, align 1, !tbaa !20
   %i.ao = icmp eq i8 %i.an, 33
   br i1 %i.ao, label %bb.k, label %bb.l
 
@@ -183,13 +183,13 @@ bb.k:                                             ; preds = %bb.j
   store i64 %i.aq, ptr %.sroa.419.0..sroa_idx, align 8, !tbaa !31
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ar, ptr noundef nonnull align 8 dereferenceable(16) %0, i64 16, i1 false), !tbaa.struct !32
-  store i8 1, ptr %i.al, align 8, !tbaa !17
+  store i8 1, ptr %i.al, align 8, !tbaa !29
   br label %.critedge
 
 bb.l:                                             ; preds = %bb.j
   %i.as = call ptr @ALLOC_Arena_calloc(ptr noundef %1, i64 noundef 128) #9 ; 3 uses
   %.not72 = icmp eq ptr %i.as, null
-  br i1 %.not72, label %.thread87, label %bb.m, !prof !24
+  br i1 %.not72, label %.thread87, label %bb.m, !prof !19
 
 .thread87:                                        ; preds = %bb.l
   %i.at = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_Name_init.__zl_static_error_info.12, ptr noundef nonnull %5, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 89, i32 noundef 70, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.10, ptr noundef null, ptr noundef null) #9 ; 2 uses
@@ -202,7 +202,7 @@ bb.l:                                             ; preds = %bb.j
 bb.m:                                             ; preds = %bb.l
   %i.ax = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.as, i64 noundef 128, ptr noundef nonnull @.str.15, ptr noundef nonnull %i.ad, i32 noundef %3) #9 ; 3 uses
   %i.ay = icmp sgt i32 %i.ax, -1
-  br i1 %i.ay, label %bb.o, label %bb.n, !prof !28
+  br i1 %i.ay, label %bb.o, label %bb.n, !prof !23
 
 bb.n:                                             ; preds = %bb.m
   %i.az = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @ZL_Name_init.__zl_static_error_info.16, ptr noundef nonnull %5, ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.3, i32 noundef 100, i32 noundef 9, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, ptr noundef nonnull @.str.20, ptr noundef nonnull @.str.21, i32 noundef %i.ax, i32 noundef 0) #9 ; 2 uses
@@ -221,7 +221,7 @@ bb.o:                                             ; preds = %bb.m
   store ptr %i.ad, ptr %i.be, align 8, !tbaa !30
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.ac, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !31
-  store i8 0, ptr %i.al, align 8, !tbaa !17
+  store i8 0, ptr %i.al, align 8, !tbaa !29
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.n, %.thread87, %.thread, %bb.k, %bb.o, %bb.h
@@ -278,9 +278,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.b, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i8 1, ptr %i.f, align 8, !tbaa !17
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 33
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %2, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.f, align 8
   ret void
 }
 
@@ -315,26 +313,26 @@ attributes #11 = { nounwind willreturn memory(read) }
 !8 = !{!"int", !7, i64 0}
 !9 = !{!"__libc_errno", !8, i64 0}
 !10 = !{!9, !8, i64 0}
-!11 = !{!"any pointer", !7, i64 0}
-!12 = !{!"p1 omnipotent char", !11, i64 0}
-!13 = !{!"long", !7, i64 0}
-!14 = !{!"StringView", !12, i64 0, !13, i64 8}
-!15 = !{!"_Bool", !7, i64 0}
-!16 = !{!"", !14, i64 0, !14, i64 16, !15, i64 32}
-!17 = !{!16, !15, i64 32}
-!18 = distinct !{!18, !27}
-!19 = !{!"p1 _ZTS21ZL_OperationContext_s", !11, i64 0}
-!20 = !{!"", !8, i64 0}
-!21 = !{!"", !20, i64 0, !20, i64 4, !8, i64 8, !12, i64 16}
-!22 = !{!"", !19, i64 0, !21, i64 8}
-!23 = !{!22, !19, i64 0}
-!24 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!25 = !{!7, !7, i64 0}
-!26 = !{!"branch_weights", i32 4000000, i32 4004001, i32 2001, i32 2000}
-!27 = !{!"llvm.loop.mustprogress"}
-!28 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!29 = !{!"branch_weights", !"expected", i32 1609941974, i32 537541674}
-!30 = !{!12, !12, i64 0}
-!31 = !{!13, !13, i64 0}
+!11 = distinct !{!11, !22}
+!12 = !{!"any pointer", !7, i64 0}
+!13 = !{!"p1 _ZTS21ZL_OperationContext_s", !12, i64 0}
+!14 = !{!"", !8, i64 0}
+!15 = !{!"p1 omnipotent char", !12, i64 0}
+!16 = !{!"", !14, i64 0, !14, i64 4, !8, i64 8, !15, i64 16}
+!17 = !{!"", !13, i64 0, !16, i64 8}
+!18 = !{!17, !13, i64 0}
+!19 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!20 = !{!7, !7, i64 0}
+!21 = !{!"branch_weights", i32 4000000, i32 4004001, i32 2001, i32 2000}
+!22 = !{!"llvm.loop.mustprogress"}
+!23 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!24 = !{!"branch_weights", !"expected", i32 1609941974, i32 537541674}
+!25 = !{!"long", !7, i64 0}
+!26 = !{!"StringView", !15, i64 0, !25, i64 8}
+!27 = !{!"_Bool", !7, i64 0}
+!28 = !{!"", !26, i64 0, !26, i64 16, !27, i64 32}
+!29 = !{!28, !27, i64 32}
+!30 = !{!15, !15, i64 0}
+!31 = !{!25, !25, i64 0}
 !32 = !{i64 0, i64 8, !30, i64 8, i64 8, !31}
 end_hunk_0

@@ -202,21 +202,17 @@ define hidden noalias noundef ptr @_Py_LibHacl_Hacl_Hash_Blake2b_malloc() local_
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 4 uses
   %i.b = alloca [16 x i8], align 16               ; 4 uses
-  %0 = alloca %struct.Hacl_Hash_Blake2b_blake2_params_s, align 8 ; 9 uses
+  %0 = alloca %struct.Hacl_Hash_Blake2b_blake2_params_s, align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
-  %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 18
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.11.0..sroa_idx.i, i8 0, i64 6, i1 false)
   store i64 16842816, ptr %0, align 8
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %.sroa.8.0..sroa_idx.i, align 8, !tbaa !12
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i16 0, ptr %.sroa.9.0..sroa_idx.i, align 8
-  %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.a, ptr %.sroa.12.0..sroa_idx.i, align 8, !tbaa !21
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.0..sroa_idx.i, i8 0, i64 16, i1 false)
+  store ptr %i.a, ptr %.sroa.9.0..sroa_idx.i, align 8, !tbaa !21
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.b, ptr %.sroa.13.0..sroa_idx.i, align 8, !tbaa !21
   %i.c = call noalias noundef ptr @_Py_LibHacl_Hacl_Hash_Blake2b_malloc_with_params_and_key(ptr noundef nonnull %0, i1 noundef zeroext false, ptr noundef null)

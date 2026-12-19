@@ -205,13 +205,11 @@ ic_strlen.exit.i.i:                               ; preds = %ic_enable_hint.exit
 bb.cr:                                            ; preds = %.lr.ph.i34.i
   %i.rg = load ptr, ptr %i.l, align 8, !tbaa !217
   %.val162.i.i = load ptr, ptr %i.rg, align 8, !tbaa !70
-  %i.rh = call ptr %.val162.i.i(i64 noundef 40) #28, !inline_history !385 ; 8 uses
+  %i.rh = call ptr %.val162.i.i(i64 noundef 40) #28, !inline_history !385 ; 7 uses
   %.not.i.i165.i.i = icmp eq ptr %i.rh, null
   br i1 %.not.i.i165.i.i, label %hsearch_push.exit.i.i, label %bb.cs
 
 bb.cs:                                            ; preds = %bb.cr
-  %7 = getelementptr inbounds nuw i8, ptr %i.rh, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %7, i8 0, i64 7, i1 false)
   %i.ri = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
   store i64 %.0351485.i.i, ptr %i.ri, align 8, !tbaa !402
   %i.rj = getelementptr inbounds nuw i8, ptr %i.rh, i64 16
@@ -219,8 +217,8 @@ bb.cs:                                            ; preds = %bb.cr
   %i.rk = getelementptr inbounds nuw i8, ptr %i.rh, i64 24
   store i64 %.0340487.i.i, ptr %i.rk, align 8, !tbaa !404
   %i.rl = getelementptr inbounds nuw i8, ptr %i.rh, i64 32
-  store i8 1, ptr %i.rl, align 8, !tbaa !405
-  store ptr %.0362484.i.i, ptr %i.rh, align 8, !tbaa !406
+  store i64 1, ptr %i.rl, align 8
+  store ptr %.0362484.i.i, ptr %i.rh, align 8, !tbaa !405
   br label %hsearch_push.exit.i.i
 
 hsearch_push.exit.i.i:                            ; preds = %bb.cs, %bb.cr
@@ -623,7 +621,7 @@ bb.el:                                            ; preds = %sbuf_clear.exit211.
 
 hsearch_pop.exit.i.i:                             ; preds = %bb.el
   %i.yx = load ptr, ptr %0, align 8, !tbaa !108
-  %i.yy = load ptr, ptr %.4366.ph.i.i, align 8, !tbaa !406 ; 2 uses
+  %i.yy = load ptr, ptr %.4366.ph.i.i, align 8, !tbaa !405 ; 2 uses
   %i.yz = getelementptr inbounds nuw i8, ptr %.4366.ph.i.i, i64 8
   %i.za = load i64, ptr %i.yz, align 8, !tbaa !402 ; 2 uses
   %i.zb = getelementptr inbounds nuw i8, ptr %.4366.ph.i.i, i64 16
@@ -631,7 +629,7 @@ hsearch_pop.exit.i.i:                             ; preds = %bb.el
   %i.zd = getelementptr inbounds nuw i8, ptr %.4366.ph.i.i, i64 24
   %i.ze = load i64, ptr %i.zd, align 8, !tbaa !404 ; 2 uses
   %i.zf = getelementptr inbounds nuw i8, ptr %.4366.ph.i.i, i64 32
-  %i.zg = load i8, ptr %i.zf, align 8, !tbaa !405, !range !136, !noundef !137
+  %i.zg = load i8, ptr %i.zf, align 8, !tbaa !406, !range !136, !noundef !137
   %i.zh = getelementptr i8, ptr %i.yx, i64 16
   %.val.i231.i.i = load ptr, ptr %i.zh, align 8, !tbaa !82
   call void %.val.i231.i.i(ptr noundef nonnull %.4366.ph.i.i) #28, !inline_history !391
@@ -711,13 +709,11 @@ sbuf_delete_char_before.exit.i.i.i:               ; preds = %ic_memmove.exit.i.i
 bb.ep:                                            ; preds = %sbuf_clear.exit211.i.i, %sbuf_clear.exit211.i.i, %sbuf_clear.exit211.i.i
   %i.aag = load ptr, ptr %0, align 8, !tbaa !108
   %.val161.i.i = load ptr, ptr %i.aag, align 8, !tbaa !70
-  %i.aah = call ptr %.val161.i.i(i64 noundef 40) #28, !inline_history !385 ; 8 uses
+  %i.aah = call ptr %.val161.i.i(i64 noundef 40) #28, !inline_history !385 ; 7 uses
   %.not.i.i238.i.i = icmp eq ptr %i.aah, null
   br i1 %.not.i.i238.i.i, label %hsearch_push.exit239.i.i, label %bb.eq
 
 bb.eq:                                            ; preds = %bb.ep
-  %8 = getelementptr inbounds nuw i8, ptr %i.aah, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %8, i8 0, i64 7, i1 false)
   %i.aai = getelementptr inbounds nuw i8, ptr %i.aah, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.aai, align 8, !tbaa !402
   %i.aaj = getelementptr inbounds nuw i8, ptr %i.aah, i64 16
@@ -725,8 +721,8 @@ bb.eq:                                            ; preds = %bb.ep
   %i.aak = getelementptr inbounds nuw i8, ptr %i.aah, i64 24
   store i64 %.5.ph.ph.i.i, ptr %i.aak, align 8, !tbaa !404
   %i.aal = getelementptr inbounds nuw i8, ptr %i.aah, i64 32
-  store i8 0, ptr %i.aal, align 8, !tbaa !405
-  store ptr %.4366.ph.i.i, ptr %i.aah, align 8, !tbaa !406
+  store i64 0, ptr %i.aal, align 8
+  store ptr %.4366.ph.i.i, ptr %i.aah, align 8, !tbaa !405
   br label %hsearch_push.exit239.i.i
 
 hsearch_push.exit239.i.i:                         ; preds = %bb.eq, %bb.ep
@@ -789,7 +785,7 @@ bb.es:                                            ; preds = %history_get.exit.i2
 
 bb.et:                                            ; preds = %.loopexit431.i.i
   %i.abg = load ptr, ptr %0, align 8, !tbaa !108
-  %i.abh = load ptr, ptr %.11.i.i, align 8, !tbaa !406
+  %i.abh = load ptr, ptr %.11.i.i, align 8, !tbaa !405
   %i.abi = getelementptr i8, ptr %i.abg, i64 16
   %.val.i253.i.i = load ptr, ptr %i.abi, align 8, !tbaa !82
   call void %.val.i253.i.i(ptr noundef nonnull %.11.i.i) #28, !inline_history !391
@@ -813,13 +809,11 @@ bb.eu:                                            ; preds = %hsearch_pop.exit254
 bb.ev:                                            ; preds = %sbuf_clear.exit211.i.i, %sbuf_clear.exit211.i.i, %sbuf_clear.exit211.i.i
   %i.abp = load ptr, ptr %0, align 8, !tbaa !108
   %.val160.i.i = load ptr, ptr %i.abp, align 8, !tbaa !70
-  %i.abq = call ptr %.val160.i.i(i64 noundef 40) #28, !inline_history !385 ; 8 uses
+  %i.abq = call ptr %.val160.i.i(i64 noundef 40) #28, !inline_history !385 ; 7 uses
   %.not.i.i257.i.i = icmp eq ptr %i.abq, null
   br i1 %.not.i.i257.i.i, label %hsearch_push.exit258.i.i, label %bb.ew
 
 bb.ew:                                            ; preds = %bb.ev
-  %9 = getelementptr inbounds nuw i8, ptr %i.abq, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %9, i8 0, i64 7, i1 false)
   %i.abr = getelementptr inbounds nuw i8, ptr %i.abq, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.abr, align 8, !tbaa !402
   %i.abs = getelementptr inbounds nuw i8, ptr %i.abq, i64 16
@@ -827,8 +821,8 @@ bb.ew:                                            ; preds = %bb.ev
   %i.abt = getelementptr inbounds nuw i8, ptr %i.abq, i64 24
   store i64 %.5.ph.ph.i.i, ptr %i.abt, align 8, !tbaa !404
   %i.abu = getelementptr inbounds nuw i8, ptr %i.abq, i64 32
-  store i8 0, ptr %i.abu, align 8, !tbaa !405
-  store ptr %.4366.ph.i.i, ptr %i.abq, align 8, !tbaa !406
+  store i64 0, ptr %i.abu, align 8
+  store ptr %.4366.ph.i.i, ptr %i.abq, align 8, !tbaa !405
   br label %hsearch_push.exit258.i.i
 
 hsearch_push.exit258.i.i:                         ; preds = %bb.ew, %bb.ev
@@ -885,7 +879,7 @@ bb.ey:                                            ; preds = %history_get.exit38.
 
 bb.ez:                                            ; preds = %.loopexit432.i.i
   %i.aco = load ptr, ptr %0, align 8, !tbaa !108
-  %i.acp = load ptr, ptr %.13.i.i, align 8, !tbaa !406
+  %i.acp = load ptr, ptr %.13.i.i, align 8, !tbaa !405
   %i.acq = getelementptr i8, ptr %i.aco, i64 16
   %.val.i268.i.i = load ptr, ptr %i.acq, align 8, !tbaa !82
   call void %.val.i268.i.i(ptr noundef nonnull %.13.i.i) #28, !inline_history !391
@@ -923,13 +917,11 @@ bb.fc:                                            ; preds = %sbuf_clear.exit211.
 bb.fd:                                            ; preds = %bb.fc
   %i.acz = load ptr, ptr %0, align 8, !tbaa !108
   %.val159.i.i = load ptr, ptr %i.acz, align 8, !tbaa !70
-  %i.ada = call ptr %.val159.i.i(i64 noundef 40) #28, !inline_history !385 ; 8 uses
+  %i.ada = call ptr %.val159.i.i(i64 noundef 40) #28, !inline_history !385 ; 7 uses
   %.not.i.i272.i.i = icmp eq ptr %i.ada, null
   br i1 %.not.i.i272.i.i, label %hsearch_push.exit273.i.i, label %bb.fe
 
 bb.fe:                                            ; preds = %bb.fd
-  %10 = getelementptr inbounds nuw i8, ptr %i.ada, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %10, i8 0, i64 7, i1 false)
   %i.adb = getelementptr inbounds nuw i8, ptr %i.ada, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.adb, align 8, !tbaa !402
   %i.adc = getelementptr inbounds nuw i8, ptr %i.ada, i64 16
@@ -937,8 +929,8 @@ bb.fe:                                            ; preds = %bb.fd
   %i.add = getelementptr inbounds nuw i8, ptr %i.ada, i64 24
   store i64 %.5.ph.ph.i.i, ptr %i.add, align 8, !tbaa !404
   %i.ade = getelementptr inbounds nuw i8, ptr %i.ada, i64 32
-  store i8 1, ptr %i.ade, align 8, !tbaa !405
-  store ptr %.4366.ph.i.i, ptr %i.ada, align 8, !tbaa !406
+  store i64 1, ptr %i.ade, align 8
+  store ptr %.4366.ph.i.i, ptr %i.ada, align 8, !tbaa !405
   br label %hsearch_push.exit273.i.i
 
 hsearch_push.exit273.i.i:                         ; preds = %bb.fe, %bb.fd
@@ -953,13 +945,11 @@ bb.ff:                                            ; preds = %bb.fc
 bb.fg:                                            ; preds = %bb.ff
   %i.adg = load ptr, ptr %0, align 8, !tbaa !108
   %.val158.i.i = load ptr, ptr %i.adg, align 8, !tbaa !70
-  %i.adh = call ptr %.val158.i.i(i64 noundef 40) #28, !inline_history !385 ; 8 uses
+  %i.adh = call ptr %.val158.i.i(i64 noundef 40) #28, !inline_history !385 ; 7 uses
   %.not.i.i274.i.i = icmp eq ptr %i.adh, null
   br i1 %.not.i.i274.i.i, label %hsearch_push.exit275.i.i, label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg
-  %11 = getelementptr inbounds nuw i8, ptr %i.adh, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %11, i8 0, i64 7, i1 false)
   %i.adi = getelementptr inbounds nuw i8, ptr %i.adh, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.adi, align 8, !tbaa !402
   %i.adj = getelementptr inbounds nuw i8, ptr %i.adh, i64 16
@@ -967,8 +957,8 @@ bb.fh:                                            ; preds = %bb.fg
   %i.adk = getelementptr inbounds nuw i8, ptr %i.adh, i64 24
   store i64 %.5.ph.ph.i.i, ptr %i.adk, align 8, !tbaa !404
   %i.adl = getelementptr inbounds nuw i8, ptr %i.adh, i64 32
-  store i8 1, ptr %i.adl, align 8, !tbaa !405
-  store ptr %.4366.ph.i.i, ptr %i.adh, align 8, !tbaa !406
+  store i64 1, ptr %i.adl, align 8
+  store ptr %.4366.ph.i.i, ptr %i.adh, align 8, !tbaa !405
   br label %hsearch_push.exit275.i.i
 
 hsearch_push.exit275.i.i:                         ; preds = %bb.fh, %bb.fg
@@ -1074,7 +1064,7 @@ editor_restore.exit:                              ; preds = %sbuf_replace.exit.i
 
 bb.fo:                                            ; preds = %bb.fo, %.lr.ph.i.i.i
   %.06.i.i.i = phi ptr [ %.4366.ph.i.i, %.lr.ph.i.i.i ], [ %i.aew, %bb.fo ] ; 2 uses
-  %i.aew = load ptr, ptr %.06.i.i.i, align 8, !tbaa !406 ; 2 uses
+  %i.aew = load ptr, ptr %.06.i.i.i, align 8, !tbaa !405 ; 2 uses
   %.val.i295.i.i = load ptr, ptr %i.aev, align 8, !tbaa !82
   call void %.val.i295.i.i(ptr noundef nonnull %.06.i.i.i) #28, !inline_history !393
   %.not.i296.i.i = icmp eq ptr %i.aew, null
@@ -1477,8 +1467,8 @@ begin_hunk_2_@llvm.smin.i32
 !402 = !{!401, !52, i64 8}
 !403 = !{!401, !52, i64 16}
 !404 = !{!401, !52, i64 24}
-!405 = !{!401, !89, i64 32}
-!406 = !{!401, !400, i64 0}
+!405 = !{!401, !400, i64 0}
+!406 = !{!401, !89, i64 32}
 !407 = distinct !{!407, !66}
 !408 = distinct !{!408, !153}
 !409 = distinct !{!409, !66}

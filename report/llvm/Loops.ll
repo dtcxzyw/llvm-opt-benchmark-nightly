@@ -202,7 +202,7 @@ declare i8 @_ZN4mlir4Pass17initializeOptionsEN4llvm9StringRefENS1_12function_ref
 define internal void @_ZN12_GLOBAL__N_118LowerToAffineLoops14runOnOperationEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(336) %0) unnamed_addr #0 align 2 {
 bb.a:
   %i.a = alloca i8, align 1                       ; 3 uses
-  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %2 = alloca %"class.mlir::PatternBenefit", align 2 ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"class.mlir::RewritePatternSet", align 8 ; 19 uses
@@ -395,8 +395,6 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_6affin
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(176) %3, ptr null, i64 0, ptr null, i64 0) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11.0..sroa_idx.i, i8 0, i64 5, i1 false)
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %1, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.42.0..sroa_idx.i, align 4
@@ -407,9 +405,7 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_6affin
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx.i, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9.0..sroa_idx.i, align 8
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 50
-  store i8 0, ptr %.sroa.10.0..sroa_idx.i, align 2
+  store i64 257, ptr %.sroa.9.0..sroa_idx.i, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.e, i64 44
   %i.bp = load i32, ptr %i.bo, align 4            ; 3 uses
   %i.bq = and i32 %i.bp, 8388607                  ; 2 uses
@@ -812,7 +808,7 @@ bb.a:
 define internal void @_ZN12_GLOBAL__N_112LowerToLoops14runOnOperationEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(336) %0) unnamed_addr #0 align 2 {
 bb.a:
   %i.a = alloca i8, align 1                       ; 3 uses
-  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %2 = alloca %"class.mlir::PatternBenefit", align 2 ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"class.mlir::RewritePatternSet", align 8 ; 19 uses
@@ -1005,8 +1001,6 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_3scf5F
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(176) %3, ptr null, i64 0, ptr null, i64 0) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11.0..sroa_idx.i, i8 0, i64 5, i1 false)
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %1, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.42.0..sroa_idx.i, align 4
@@ -1017,9 +1011,7 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_3scf5F
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx.i, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9.0..sroa_idx.i, align 8
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 50
-  store i8 0, ptr %.sroa.10.0..sroa_idx.i, align 2
+  store i64 257, ptr %.sroa.9.0..sroa_idx.i, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.e, i64 44
   %i.bp = load i32, ptr %i.bo, align 4            ; 3 uses
   %i.bq = and i32 %i.bp, 8388607                  ; 2 uses
@@ -1422,7 +1414,7 @@ bb.a:
 define internal void @_ZN12_GLOBAL__N_120LowerToParallelLoops14runOnOperationEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(336) %0) unnamed_addr #0 align 2 {
 bb.a:
   %i.a = alloca i8, align 1                       ; 3 uses
-  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %2 = alloca %"class.mlir::PatternBenefit", align 2 ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"class.mlir::RewritePatternSet", align 8 ; 19 uses
@@ -1615,8 +1607,6 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_3scf10
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(176) %3, ptr null, i64 0, ptr null, i64 0) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11.0..sroa_idx.i, i8 0, i64 5, i1 false)
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %1, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.42.0..sroa_idx.i, align 4
@@ -1627,9 +1617,7 @@ _ZN4mlir17RewritePatternSet3addIJN12_GLOBAL__N_120LinalgRewritePatternINS_3scf10
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx.i, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9.0..sroa_idx.i, align 8
-  %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 50
-  store i8 0, ptr %.sroa.10.0..sroa_idx.i, align 2
+  store i64 257, ptr %.sroa.9.0..sroa_idx.i, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.e, i64 44
   %i.bp = load i32, ptr %i.bo, align 4            ; 3 uses
   %i.bq = and i32 %i.bp, 8388607                  ; 2 uses

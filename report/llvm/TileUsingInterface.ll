@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %class.anon.1171, align 8           ; 4 uses
   %6 = alloca %"class.llvm::Twine", align 8       ; 5 uses
   %7 = alloca %"class.mlir::tensor::ExtractSliceOp", align 8 ; 4 uses
-  %8 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 13 uses
+  %8 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
   %9 = alloca %class.anon.1248, align 8           ; 4 uses
   %10 = alloca %"class.llvm::Twine", align 8      ; 5 uses
   %11 = alloca %"class.mlir::tensor::ExtractSliceOp", align 8 ; 4 uses
@@ -214,7 +214,7 @@ bb.a:
   %13 = alloca %class.anon.1171, align 8          ; 4 uses
   %14 = alloca %"class.llvm::Twine", align 8      ; 5 uses
   %15 = alloca %"class.mlir::tensor::ExtractSliceOp", align 8 ; 4 uses
-  %16 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 13 uses
+  %16 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
   %17 = alloca %class.anon.1171, align 8          ; 4 uses
   %18 = alloca %"class.llvm::Twine", align 8      ; 5 uses
   %19 = alloca %class.anon.1171, align 8          ; 4 uses
@@ -617,25 +617,21 @@ _ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE9push_backERKS2_.exit.i: ; pre
   br i1 %.not.i71, label %._crit_edge.i, label %.lr.ph.i
 
 _ZN12_GLOBAL__N_121SliceTrackingListener22insertAndApplyPatternsEN4llvm8ArrayRefIPN4mlir9OperationEEE.exit: ; preds = %._crit_edge.i
-  %39 = getelementptr inbounds nuw i8, ptr %28, i64 96
-  %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %16, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.15.0..sroa_idx.i, i8 0, i64 5, i1 false)
+  %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %28, i64 96
   %.sroa.610.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %16, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %16, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.610.0..sroa_idx.i, align 4, !tbaa !819
-  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %16, i64 16
-  store i64 10, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !120
-  %.sroa.8.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 24
-  store i64 -1, ptr %.sroa.8.0..sroa_idx.i.a, align 8, !tbaa !120
-  %.sroa.9.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 32
-  store i64 1, ptr %.sroa.9.0..sroa_idx.i.a, align 8
-  %.sroa.1111.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 40
-  store ptr %28, ptr %.sroa.1111.0..sroa_idx.i.a, align 8, !tbaa !820
-  %.sroa.13.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 48
-  store i16 257, ptr %.sroa.13.0..sroa_idx.i.a, align 8, !tbaa !260
-  %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %16, i64 50
-  store i8 0, ptr %.sroa.14.0..sroa_idx.i, align 2, !tbaa !260
-  %i.ff = call i8 @_ZN4mlir23applyOpPatternsGreedilyEN4llvm8ArrayRefIPNS_9OperationEEERKNS_23FrozenRewritePatternSetENS_19GreedyRewriteConfigEPbS9_(ptr %i.em, i64 %i.ep, ptr noundef nonnull align 8 dereferenceable(16) %39, ptr noundef nonnull byval(%"class.mlir::GreedyRewriteConfig") align 8 %16, ptr noundef null, ptr noundef null) #19
+  %.sroa.8.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 16
+  store i64 10, ptr %.sroa.8.0..sroa_idx.i.a, align 8, !tbaa !120
+  %.sroa.9.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 24
+  store i64 -1, ptr %.sroa.9.0..sroa_idx.i.a, align 8, !tbaa !120
+  %.sroa.1111.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 32
+  store i64 1, ptr %.sroa.1111.0..sroa_idx.i.a, align 8
+  %.sroa.13.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %16, i64 40
+  store ptr %28, ptr %.sroa.13.0..sroa_idx.i.a, align 8, !tbaa !820
+  %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %16, i64 48
+  store i64 257, ptr %.sroa.14.0..sroa_idx.i, align 8
+  %i.ff = call i8 @_ZN4mlir23applyOpPatternsGreedilyEN4llvm8ArrayRefIPNS_9OperationEEERKNS_23FrozenRewritePatternSetENS_19GreedyRewriteConfigEPbS9_(ptr %i.em, i64 %i.ep, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.15.0..sroa_idx.i, ptr noundef nonnull byval(%"class.mlir::GreedyRewriteConfig") align 8 %16, ptr noundef null, ptr noundef null) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %16)
   %i.fg = trunc nuw i8 %i.ff to i1
   br i1 %i.fg, label %bb.ac, label %bb.aa
@@ -676,8 +672,8 @@ bb.ac:                                            ; preds = %_ZN12_GLOBAL__N_121
   %i.fq = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
   %i.fr = load <2 x ptr>, ptr %i.fq, align 8
   %i.fs = load ptr, ptr %i.fq, align 8, !tbaa !49
-  %i.ft = load ptr, ptr %i.eb, align 8, !tbaa !261
-  %i.fu = load ptr, ptr %i.dw, align 8, !tbaa !261 ; 2 uses
+  %i.ft = load ptr, ptr %i.eb, align 8, !tbaa !260
+  %i.fu = load ptr, ptr %i.dw, align 8, !tbaa !260 ; 2 uses
   %i.fv = icmp eq ptr %i.ft, %i.fu
   br i1 %i.fv, label %._crit_edge227, label %.lr.ph226
 
@@ -705,22 +701,20 @@ bb.ac:                                            ; preds = %_ZN12_GLOBAL__N_121
   %i.gq = getelementptr inbounds nuw i8, ptr %10, i64 32
   %i.gr = ptrtoint ptr %9 to i64
   %i.gs = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
-  %40 = getelementptr inbounds nuw i8, ptr %34, i64 8
-  %41 = getelementptr inbounds nuw i8, ptr %33, i64 12
-  %i.gt = getelementptr inbounds nuw i8, ptr %37, i64 8 ; 2 uses
-  %i.gu = getelementptr inbounds nuw i8, ptr %34, i64 16
-  %i.gv = getelementptr inbounds nuw i8, ptr %32, i64 8
-  %i.gw = getelementptr inbounds nuw i8, ptr %21, i64 36
-  %i.gx = getelementptr inbounds nuw i8, ptr %22, i64 36
-  %i.gy = getelementptr inbounds nuw i8, ptr %28, i64 96
-  %.sroa.15.0..sroa_idx.i118 = getelementptr inbounds nuw i8, ptr %8, i64 51
-  %.sroa.610.0..sroa_idx.i119.a = getelementptr inbounds nuw i8, ptr %8, i64 12
-  %.sroa.7.0..sroa_idx.i120.a = getelementptr inbounds nuw i8, ptr %8, i64 16
-  %.sroa.8.0..sroa_idx.i121.a = getelementptr inbounds nuw i8, ptr %8, i64 24
-  %.sroa.9.0..sroa_idx.i122.a = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %.sroa.1111.0..sroa_idx.i123.a = getelementptr inbounds nuw i8, ptr %8, i64 40
-  %.sroa.13.0..sroa_idx.i124.a = getelementptr inbounds nuw i8, ptr %8, i64 48
-  %.sroa.14.0..sroa_idx.i125 = getelementptr inbounds nuw i8, ptr %8, i64 50
+  %i.gt = getelementptr inbounds nuw i8, ptr %34, i64 8
+  %i.gu = getelementptr inbounds nuw i8, ptr %33, i64 12
+  %i.gv = getelementptr inbounds nuw i8, ptr %37, i64 8 ; 2 uses
+  %i.gw = getelementptr inbounds nuw i8, ptr %34, i64 16
+  %i.gx = getelementptr inbounds nuw i8, ptr %32, i64 8
+  %i.gy = getelementptr inbounds nuw i8, ptr %21, i64 36
+  %.sroa.15.0..sroa_idx.i118 = getelementptr inbounds nuw i8, ptr %22, i64 36
+  %.sroa.610.0..sroa_idx.i119.a = getelementptr inbounds nuw i8, ptr %28, i64 96
+  %.sroa.7.0..sroa_idx.i120.a = getelementptr inbounds nuw i8, ptr %8, i64 12
+  %.sroa.8.0..sroa_idx.i121.a = getelementptr inbounds nuw i8, ptr %8, i64 16
+  %.sroa.9.0..sroa_idx.i122.a = getelementptr inbounds nuw i8, ptr %8, i64 24
+  %.sroa.1111.0..sroa_idx.i123.a = getelementptr inbounds nuw i8, ptr %8, i64 32
+  %.sroa.13.0..sroa_idx.i124.a = getelementptr inbounds nuw i8, ptr %8, i64 40
+  %.sroa.14.0..sroa_idx.i125 = getelementptr inbounds nuw i8, ptr %8, i64 48
   %i.gz = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.ha = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.hb = ptrtoint ptr %5 to i64
@@ -733,7 +727,7 @@ bb.ad:                                            ; preds = %.lr.ph226, %.backed
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #19
   %i.hf = load i64, ptr %i.he, align 8
   store i64 %i.hf, ptr %30, align 8
-  %i.hg = load ptr, ptr %i.ea, align 8, !tbaa !262
+  %i.hg = load ptr, ptr %i.ea, align 8, !tbaa !261
   %i.hh = getelementptr inbounds i8, ptr %i.hg, i64 -8
   %.not.i76 = icmp eq ptr %i.he, %i.hh
   br i1 %.not.i76, label %bb.af, label %bb.ae
@@ -743,9 +737,9 @@ bb.ae:                                            ; preds = %bb.ad
   br label %_ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE9pop_frontEv.exit
 
 bb.af:                                            ; preds = %bb.ad
-  %i.hj = load ptr, ptr %i.dy, align 8, !tbaa !263
+  %i.hj = load ptr, ptr %i.dy, align 8, !tbaa !262
   call void @_ZdlPvm(ptr noundef %i.hj, i64 noundef 512) #22
-  %i.hk = load ptr, ptr %i.dx, align 8, !tbaa !264
+  %i.hk = load ptr, ptr %i.dx, align 8, !tbaa !263
   %i.hl = getelementptr inbounds nuw i8, ptr %i.hk, i64 8 ; 2 uses
   store ptr %i.hl, ptr %i.dx, align 8, !tbaa !254
   %i.hm = load ptr, ptr %i.hl, align 8, !tbaa !220 ; 3 uses
@@ -780,7 +774,7 @@ bb.ag:                                            ; preds = %_ZNSt5dequeIN4mlir6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %.sroa.011.0.copyload, ptr %11, align 8
   store ptr %i.hx, ptr %12, align 8
-  store i8 %i.hy, ptr %i.a, align 1, !tbaa !260
+  store i8 %i.hy, ptr %i.a, align 1, !tbaa !264
   %i.hz = load ptr, ptr %i.fy, align 8, !tbaa !33
   %.not.i.i77 = icmp eq ptr %i.hz, null
   br i1 %.not.i.i77, label %bb.ah, label %_ZNKSt8functionIFSt8optionalIN4mlir3scf21SCFTileAndFuseOptions15ControlFnResultEENS1_6tensor14ExtractSliceOpENS1_8OpResultEbEEclES7_S8_b.exit
@@ -995,13 +989,13 @@ _ZN4mlir12RewriterBase18notifyMatchFailureIRPNS_9OperationEEEN4llvm13LogicalResu
 
 _ZNRSt8optionalIN4llvm11SmallVectorIPN4mlir9OperationELj6EEEE5valueEv.exit: ; preds = %_ZN4mlir3scf28SCFFuseProducerOfSliceResultD2Ev.exit
   %i.jx = load ptr, ptr %34, align 8, !tbaa !27
-  %i.jy = load i32, ptr %40, align 8, !tbaa !28   ; 3 uses
+  %i.jy = load i32, ptr %i.gt, align 8, !tbaa !28 ; 3 uses
   %i.jz = zext i32 %i.jy to i64                   ; 2 uses
   %.idx.i92 = shl nuw nsw i64 %i.jz, 3
   %i.ka = load i32, ptr %i.gf, align 8, !tbaa !28 ; 2 uses
   %i.kb = zext i32 %i.ka to i64
   %i.kc = add nuw nsw i64 %i.kb, %i.jz            ; 2 uses
-  %i.kd = load i32, ptr %41, align 4, !tbaa !70
+  %i.kd = load i32, ptr %i.gu, align 4, !tbaa !70
   %i.ke = zext i32 %i.kd to i64
   %i.kf = icmp samesign ugt i64 %i.kc, %i.ke
   br i1 %i.kf, label %bb.as, label %_ZN4llvm15SmallVectorImplIPN4mlir9OperationEE7reserveEm.exit.i.i
@@ -1043,7 +1037,7 @@ _ZN4llvm15SmallVectorImplIPN4mlir9OperationEE6appendERKS4_.exit: ; preds = %_ZN4
   %i.kp = call noundef ptr @_ZN4mlir6detail12OpResultImpl21getNextResultAtOffsetEl(ptr noundef nonnull align 8 dereferenceable(16) %i.kn, i64 noundef %.sroa.9.0223) #19, !noalias !825
   store i64 %.sroa.9.0223, ptr %37, align 8, !tbaa !831, !alias.scope !825
   %i.kq = ptrtoint ptr %i.kp to i64
-  store i64 %i.kq, ptr %i.gt, align 8, !alias.scope !825
+  store i64 %i.kq, ptr %i.gv, align 8, !alias.scope !825
   %i.kr = load ptr, ptr %i.bf, align 8, !tbaa !27
   %i.ks = load ptr, ptr %i.kr, align 8, !tbaa !126 ; 3 uses
   %i.kt = getelementptr inbounds nuw i8, ptr %i.ks, i64 36
@@ -1072,7 +1066,7 @@ bb.av:                                            ; preds = %.lr.ph224
 
 _ZN4mlir9Operation9getResultEj.exit:              ; preds = %bb.au, %bb.av
   %.0.i.i = phi ptr [ %i.ld, %bb.au ], [ %i.li, %bb.av ]
-  %i.lj = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS8_bEOT_DpOT0_(ptr noundef nonnull align 1 dereferenceable(1) %24, ptr noundef nonnull align 8 dereferenceable(8) %i.gt)
+  %i.lj = call { ptr, i8 } @_ZN4llvm12DenseMapBaseINS_8DenseMapIN4mlir5ValueES3_NS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S3_EEEES3_S3_S5_S8_E24lookupOrInsertIntoBucketIRKS3_JEEESt4pairIPS8_bEOT_DpOT0_(ptr noundef nonnull align 1 dereferenceable(1) %24, ptr noundef nonnull align 8 dereferenceable(8) %i.gv)
   %.fca.0.extract.i100 = extractvalue { ptr, i8 } %i.lj, 0
   %i.lk = getelementptr inbounds nuw i8, ptr %.fca.0.extract.i100, i64 8
   store ptr %.0.i.i, ptr %i.lk, align 8, !tbaa !154
@@ -1089,7 +1083,7 @@ _ZN4mlir9Operation9getResultEj.exit:              ; preds = %bb.au, %bb.av
 bb.aw:                                            ; preds = %.loopexit
   store i8 0, ptr %i.gp, align 8, !tbaa !218
   %i.lo = load ptr, ptr %34, align 8, !tbaa !27   ; 2 uses
-  %i.lp = icmp eq ptr %i.lo, %i.gu
+  %i.lp = icmp eq ptr %i.lo, %i.gw
   br i1 %i.lp, label %_ZNSt14_Optional_baseIN4llvm11SmallVectorIPN4mlir9OperationELj6EEELb0ELb0EED2Ev.exit, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
@@ -1102,7 +1096,7 @@ _ZNSt14_Optional_baseIN4llvm11SmallVectorIPN4mlir9OperationELj6EEELb0ELb0EED2Ev.
 
 bb.ay:                                            ; preds = %_ZNSt14_Optional_baseIN4llvm11SmallVectorIPN4mlir9OperationELj6EEELb0ELb0EED2Ev.exit, %_ZN4llvm11SmallVectorIPN4mlir9OperationELj6EEC2ERKS4_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
-  %i.lq = call noundef ptr @_ZNK4mlir5Value13getDefiningOpEv(ptr noundef nonnull align 8 dereferenceable(8) %i.gv) #19 ; 2 uses
+  %i.lq = call noundef ptr @_ZNK4mlir5Value13getDefiningOpEv(ptr noundef nonnull align 8 dereferenceable(8) %i.gx) #19 ; 2 uses
   store ptr %i.lq, ptr %i.b, align 8, !tbaa !68
   %.not51 = icmp eq ptr %i.lq, null
   br i1 %.not51, label %_ZN4llvm9SetVectorIPN4mlir9OperationENS_11SmallVectorIS3_Lj0EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj0EE6insertERKS3_.exit104, label %bb.az
@@ -1119,7 +1113,7 @@ bb.az:                                            ; preds = %bb.ay
 bb.ba:                                            ; preds = %bb.az
   %i.lu = load ptr, ptr %i.c, align 8, !tbaa !68  ; 2 uses
   %i.lv = load i32, ptr %i.r, align 8, !tbaa !28  ; 2 uses
-  %i.lw = load i32, ptr %i.gw, align 4, !tbaa !70
+  %i.lw = load i32, ptr %i.gy, align 4, !tbaa !70
   %.not.i.i101 = icmp ult i32 %i.lv, %i.lw
   br i1 %.not.i.i101, label %bb.bc, label %bb.bb, !prof !121
 
@@ -1147,7 +1141,7 @@ _ZN4llvm9SetVectorIPN4mlir9OperationENS_11SmallVectorIS3_Lj0EEENS_8DenseSetIS3_N
 bb.bd:                                            ; preds = %_ZN4llvm9SetVectorIPN4mlir9OperationENS_11SmallVectorIS3_Lj0EEENS_8DenseSetIS3_NS_12DenseMapInfoIS3_vEEEELj0EE6insertERKS3_.exit
   %i.me = load ptr, ptr %i.b, align 8, !tbaa !68  ; 2 uses
   %i.mf = load i32, ptr %i.u, align 8, !tbaa !28  ; 2 uses
-  %i.mg = load i32, ptr %i.gx, align 4, !tbaa !70
+  %i.mg = load i32, ptr %.sroa.15.0..sroa_idx.i118, align 4, !tbaa !70
   %.not.i.i103 = icmp ult i32 %i.mf, %i.mg
   br i1 %.not.i.i103, label %bb.bf, label %bb.be, !prof !121
 
@@ -1225,16 +1219,14 @@ _ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE9push_backERKS2_.exit.i113: ; 
   br i1 %.not.i114, label %._crit_edge.i115, label %.lr.ph.i107
 
 _ZN12_GLOBAL__N_121SliceTrackingListener22insertAndApplyPatternsEN4llvm8ArrayRefIPN4mlir9OperationEEE.exit126: ; preds = %._crit_edge.i115
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.15.0..sroa_idx.i118, i8 0, i64 5, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %8, i8 0, i64 12, i1 false)
-  store i32 2, ptr %.sroa.610.0..sroa_idx.i119.a, align 4, !tbaa !819
-  store i64 10, ptr %.sroa.7.0..sroa_idx.i120.a, align 8, !tbaa !120
-  store i64 -1, ptr %.sroa.8.0..sroa_idx.i121.a, align 8, !tbaa !120
-  store i64 1, ptr %.sroa.9.0..sroa_idx.i122.a, align 8
-  store ptr %28, ptr %.sroa.1111.0..sroa_idx.i123.a, align 8, !tbaa !820
-  store i16 257, ptr %.sroa.13.0..sroa_idx.i124.a, align 8, !tbaa !260
-  store i8 0, ptr %.sroa.14.0..sroa_idx.i125, align 2, !tbaa !260
-  %i.ne = call i8 @_ZN4mlir23applyOpPatternsGreedilyEN4llvm8ArrayRefIPNS_9OperationEEERKNS_23FrozenRewritePatternSetENS_19GreedyRewriteConfigEPbS9_(ptr %i.mm, i64 %i.mo, ptr noundef nonnull align 8 dereferenceable(16) %i.gy, ptr noundef nonnull byval(%"class.mlir::GreedyRewriteConfig") align 8 %8, ptr noundef null, ptr noundef null) #19
+  store i32 2, ptr %.sroa.7.0..sroa_idx.i120.a, align 4, !tbaa !819
+  store i64 10, ptr %.sroa.8.0..sroa_idx.i121.a, align 8, !tbaa !120
+  store i64 -1, ptr %.sroa.9.0..sroa_idx.i122.a, align 8, !tbaa !120
+  store i64 1, ptr %.sroa.1111.0..sroa_idx.i123.a, align 8
+  store ptr %28, ptr %.sroa.13.0..sroa_idx.i124.a, align 8, !tbaa !820
+  store i64 257, ptr %.sroa.14.0..sroa_idx.i125, align 8
+  %i.ne = call i8 @_ZN4mlir23applyOpPatternsGreedilyEN4llvm8ArrayRefIPNS_9OperationEEERKNS_23FrozenRewritePatternSetENS_19GreedyRewriteConfigEPbS9_(ptr %i.mm, i64 %i.mo, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.610.0..sroa_idx.i119.a, ptr noundef nonnull byval(%"class.mlir::GreedyRewriteConfig") align 8 %8, ptr noundef null, ptr noundef null) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %8)
   %i.nf = trunc nuw i8 %i.ne to i1
   br i1 %i.nf, label %bb.bl, label %bb.bj
@@ -1348,8 +1340,8 @@ bb.bw:                                            ; preds = %_ZN4llvm11SmallVect
 .backedge:                                        ; preds = %_ZNKSt8functionIFSt8optionalIN4mlir3scf21SCFTileAndFuseOptions15ControlFnResultEENS1_6tensor14ExtractSliceOpENS1_8OpResultEbEEclES7_S8_b.exit, %_ZNSt14_Optional_baseIN4mlir3scf28SCFFuseProducerOfSliceResultELb0ELb0EED2Ev.exit.jt4, %_ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE9pop_frontEv.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %30) #19
-  %i.nz = load ptr, ptr %i.eb, align 8, !tbaa !261
-  %i.oa = load ptr, ptr %i.dw, align 8, !tbaa !261 ; 2 uses
+  %i.nz = load ptr, ptr %i.eb, align 8, !tbaa !260
+  %i.oa = load ptr, ptr %i.dw, align 8, !tbaa !260 ; 2 uses
   %i.ob = icmp eq ptr %i.nz, %i.oa
   br i1 %i.ob, label %._crit_edge227, label %bb.ad, !llvm.loop !785
 
@@ -1497,7 +1489,7 @@ _ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit.i: ; pr
   br i1 %.not.i.i.i153, label %"_ZN4llvm10scope_exitIZN4mlir3scf36tileConsumerAndFuseProducersUsingSCFERNS1_12RewriterBaseENS1_15TilingInterfaceERKNS2_21SCFTileAndFuseOptionsEE3$_0ED2Ev.exit", label %bb.cd
 
 bb.cd:                                            ; preds = %_ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit.i
-  %i.pj = load ptr, ptr %i.dx, align 8, !tbaa !264 ; 2 uses
+  %i.pj = load ptr, ptr %i.dx, align 8, !tbaa !263 ; 2 uses
   %i.pk = load ptr, ptr %i.ec, align 8, !tbaa !266 ; 2 uses
   %i.pl = getelementptr inbounds nuw i8, ptr %i.pk, i64 8
   %i.pm = icmp ult ptr %i.pj, %i.pl
@@ -1798,7 +1790,7 @@ _ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit: ; pred
 bb.c:                                             ; preds = %_ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !264  ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !263  ; 2 uses
   %i.j = load ptr, ptr %i.g, align 8, !tbaa !266  ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.l = icmp ult ptr %i.i, %i.k
@@ -2201,7 +2193,7 @@ _ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit.i: ; pr
 bb.c:                                             ; preds = %_ZNSt14_Optional_baseIN4mlir23FrozenRewritePatternSetELb0ELb0EED2Ev.exit.i
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !264  ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !263  ; 2 uses
   %i.j = load ptr, ptr %i.g, align 8, !tbaa !266  ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.l = icmp ult ptr %i.i, %i.k
@@ -2289,11 +2281,11 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !261, !noalias !998 ; 3 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !260, !noalias !998 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !254, !noalias !998 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !261, !noalias !999 ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !260, !noalias !999 ; 3 uses
   %.not20.i = icmp eq ptr %i.g, %i.k
   br i1 %.not20.i, label %._crit_edge.i, label %.lr.ph.preheader.i
 
@@ -2338,7 +2330,7 @@ bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1001)
-  store ptr %.sroa.011.0.lcssa.i, ptr %4, align 8, !tbaa !261, !alias.scope !1001, !noalias !1002
+  store ptr %.sroa.011.0.lcssa.i, ptr %4, align 8, !tbaa !260, !alias.scope !1001, !noalias !1002
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.w = load ptr, ptr %.sroa.18.0.lcssa.i, align 8, !tbaa !220, !noalias !1003 ; 2 uses
   store ptr %i.w, ptr %i.v, align 8, !tbaa !255, !alias.scope !1001, !noalias !1002
@@ -2371,11 +2363,11 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !261, !noalias !1014 ; 3 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !260, !noalias !1014 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !254, !noalias !1014 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !261, !noalias !1015 ; 3 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !260, !noalias !1015 ; 3 uses
   %.not20.i = icmp eq ptr %i.g, %i.k
   br i1 %.not20.i, label %._crit_edge.i, label %.lr.ph.preheader.i
 
@@ -2420,7 +2412,7 @@ bb.e:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1017)
-  store ptr %.sroa.011.0.lcssa.i, ptr %2, align 8, !tbaa !261, !alias.scope !1017, !noalias !1018
+  store ptr %.sroa.011.0.lcssa.i, ptr %2, align 8, !tbaa !260, !alias.scope !1017, !noalias !1018
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.w = load ptr, ptr %.sroa.18.0.lcssa.i, align 8, !tbaa !220, !noalias !1019 ; 2 uses
   store ptr %i.w, ptr %i.v, align 8, !tbaa !255, !alias.scope !1017, !noalias !1018
@@ -2467,7 +2459,7 @@ bb.a:
   %.neg.i.i = sext i1 %i.k to i64
   %i.l = add nsw i64 %i.j, %.neg.i.i
   %i.m = shl nsw i64 %i.l, 6
-  %i.n = load ptr, ptr %i.a, align 8, !tbaa !261
+  %i.n = load ptr, ptr %i.a, align 8, !tbaa !260
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !255
   %i.q = ptrtoint ptr %i.n to i64
@@ -2477,7 +2469,7 @@ bb.a:
   %i.u = add nsw i64 %i.m, %i.t
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !256
-  %i.x = load ptr, ptr %i.b, align 8, !tbaa !261
+  %i.x = load ptr, ptr %i.b, align 8, !tbaa !260
   %i.y = ptrtoint ptr %i.w to i64
   %i.z = ptrtoint ptr %i.x to i64
   %i.aa = sub i64 %i.y, %i.z
@@ -2534,7 +2526,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 3 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !266  ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !264  ; 6 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !263  ; 6 uses
   %i.e = ptrtoint ptr %i.b to i64
   %i.f = ptrtoint ptr %i.d to i64                 ; 3 uses
   %i.g = sub i64 %i.e, %i.f
@@ -2628,7 +2620,7 @@ _ZNSt11_Deque_baseIN4mlir6tensor14ExtractSliceOpESaIS2_EE15_M_allocate_mapEm.exi
   %i.at = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %i.as
   %i.au = select i1 %2, i64 %1, i64 0
   %i.av = getelementptr inbounds nuw [8 x i8], ptr %i.at, i64 %i.au ; 3 uses
-  %i.aw = load ptr, ptr %i.c, align 8, !tbaa !264 ; 3 uses
+  %i.aw = load ptr, ptr %i.c, align 8, !tbaa !263 ; 3 uses
   %i.ax = load ptr, ptr %i.a, align 8, !tbaa !266
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   %i.az = ptrtoint ptr %i.ay to i64
@@ -2691,7 +2683,7 @@ bb.a:
   %8 = alloca %"struct.std::_Deque_iterator", align 8 ; 7 uses
   %9 = alloca %"struct.std::_Deque_iterator", align 8 ; 7 uses
   %10 = alloca %"struct.std::_Deque_iterator", align 8 ; 3 uses
-  %i.a = load ptr, ptr %2, align 8, !tbaa !261    ; 5 uses
+  %i.a = load ptr, ptr %2, align 8, !tbaa !260    ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !255  ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -2714,7 +2706,7 @@ _ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EppEv.exit: ; preds
   %.sroa.13.0 = phi ptr [ %i.l, %bb.b ], [ %i.e, %bb.a ] ; 2 uses
   %.sroa.18.0 = phi ptr [ %i.j, %bb.b ], [ %i.g, %bb.a ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
-  %i.n = load ptr, ptr %i.m, align 8, !tbaa !261, !noalias !1042 ; 4 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !260, !noalias !1042 ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 4 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !256, !noalias !1042 ; 3 uses
@@ -2748,7 +2740,7 @@ _ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EppEv.exit: ; preds
   %.neg.i.i = sext i1 %i.aq to i64
   %i.ar = add nsw i64 %i.ap, %.neg.i.i
   %i.as = shl nsw i64 %i.ar, 6
-  %i.at = load ptr, ptr %i.ak, align 8, !tbaa !261 ; 4 uses
+  %i.at = load ptr, ptr %i.ak, align 8, !tbaa !260 ; 4 uses
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 3 uses
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !255 ; 3 uses
   %i.aw = ptrtoint ptr %i.at to i64
@@ -2771,21 +2763,21 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %7), !noalias !1045
   call void @llvm.lifetime.start.p0(ptr nonnull %8), !noalias !1045
   call void @llvm.lifetime.start.p0(ptr nonnull %9), !noalias !1045
-  store ptr %i.n, ptr %7, align 8, !tbaa !261, !noalias !1046
+  store ptr %i.n, ptr %7, align 8, !tbaa !260, !noalias !1046
   %i.bf = getelementptr inbounds nuw i8, ptr %7, i64 8
   store ptr %i.be, ptr %i.bf, align 8, !tbaa !255, !noalias !1046
   %i.bg = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr %i.q, ptr %i.bg, align 8, !tbaa !256, !noalias !1046
   %i.bh = getelementptr inbounds nuw i8, ptr %7, i64 24
   store ptr %i.s, ptr %i.bh, align 8, !tbaa !254, !noalias !1046
-  store ptr %i.a, ptr %8, align 8, !tbaa !261, !noalias !1046
+  store ptr %i.a, ptr %8, align 8, !tbaa !260, !noalias !1046
   %i.bi = getelementptr inbounds nuw i8, ptr %8, i64 8
   store ptr %i.c, ptr %i.bi, align 8, !tbaa !255, !noalias !1046
   %i.bj = getelementptr inbounds nuw i8, ptr %8, i64 16
   store ptr %i.e, ptr %i.bj, align 8, !tbaa !256, !noalias !1046
   %i.bk = getelementptr inbounds nuw i8, ptr %8, i64 24
   store ptr %i.g, ptr %i.bk, align 8, !tbaa !254, !noalias !1046
-  store ptr %.sroa.044.0, ptr %9, align 8, !tbaa !261, !noalias !1046
+  store ptr %.sroa.044.0, ptr %9, align 8, !tbaa !260, !noalias !1046
   %i.bl = getelementptr inbounds nuw i8, ptr %9, i64 8
   store ptr %.sroa.9.0, ptr %i.bl, align 8, !tbaa !255, !noalias !1046
   %i.bm = getelementptr inbounds nuw i8, ptr %9, i64 16
@@ -2798,7 +2790,7 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %9), !noalias !1045
   call void @llvm.lifetime.end.p0(ptr nonnull %10), !noalias !1044
   %.pre55 = load ptr, ptr %i.m, align 8, !tbaa !257
-  %.pre56 = load ptr, ptr %i.p, align 8, !tbaa !262
+  %.pre56 = load ptr, ptr %i.p, align 8, !tbaa !261
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -2813,9 +2805,9 @@ bb.f:                                             ; preds = %bb.e
   br label %_ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE9pop_frontEv.exit
 
 bb.g:                                             ; preds = %bb.e
-  %i.bs = load ptr, ptr %i.o, align 8, !tbaa !263
+  %i.bs = load ptr, ptr %i.o, align 8, !tbaa !262
   call void @_ZdlPvm(ptr noundef %i.bs, i64 noundef 512) #22
-  %i.bt = load ptr, ptr %i.r, align 8, !tbaa !264
+  %i.bt = load ptr, ptr %i.r, align 8, !tbaa !263
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 8 ; 2 uses
   store ptr %i.bu, ptr %i.r, align 8, !tbaa !254
   %i.bv = load ptr, ptr %i.bu, align 8, !tbaa !220 ; 3 uses
@@ -2841,21 +2833,21 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %3), !noalias !1049
   call void @llvm.lifetime.start.p0(ptr nonnull %4), !noalias !1049
   call void @llvm.lifetime.start.p0(ptr nonnull %5), !noalias !1049
-  store ptr %.sroa.044.0, ptr %3, align 8, !tbaa !261, !noalias !1050
+  store ptr %.sroa.044.0, ptr %3, align 8, !tbaa !260, !noalias !1050
   %i.ca = getelementptr inbounds nuw i8, ptr %3, i64 8
   store ptr %.sroa.9.0, ptr %i.ca, align 8, !tbaa !255, !noalias !1050
   %i.cb = getelementptr inbounds nuw i8, ptr %3, i64 16
   store ptr %.sroa.13.0, ptr %i.cb, align 8, !tbaa !256, !noalias !1050
   %i.cc = getelementptr inbounds nuw i8, ptr %3, i64 24
   store ptr %.sroa.18.0, ptr %i.cc, align 8, !tbaa !254, !noalias !1050
-  store ptr %i.at, ptr %4, align 8, !tbaa !261, !noalias !1050
+  store ptr %i.at, ptr %4, align 8, !tbaa !260, !noalias !1050
   %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %i.av, ptr %i.cd, align 8, !tbaa !255, !noalias !1050
   %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %i.bz, ptr %i.ce, align 8, !tbaa !256, !noalias !1050
   %i.cf = getelementptr inbounds nuw i8, ptr %4, i64 24
   store ptr %i.am, ptr %i.cf, align 8, !tbaa !254, !noalias !1050
-  store ptr %i.a, ptr %5, align 8, !tbaa !261, !noalias !1050
+  store ptr %i.a, ptr %5, align 8, !tbaa !260, !noalias !1050
   %i.cg = getelementptr inbounds nuw i8, ptr %5, i64 8
   store ptr %i.c, ptr %i.cg, align 8, !tbaa !255, !noalias !1050
   %i.ch = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -2896,7 +2888,7 @@ bb.l:                                             ; preds = %bb.j
 _ZNSt5dequeIN4mlir6tensor14ExtractSliceOpESaIS2_EE8pop_backEv.exit: ; preds = %bb.k, %bb.l
   %storemerge.i3 = phi ptr [ %i.cl, %bb.k ], [ %i.cq, %bb.l ]
   store ptr %storemerge.i3, ptr %i.ak, align 8, !tbaa !258
-  %.pre57 = load ptr, ptr %i.m, align 8, !tbaa !261, !noalias !1052
+  %.pre57 = load ptr, ptr %i.m, align 8, !tbaa !260, !noalias !1052
   %.pre58 = load ptr, ptr %i.p, align 8, !tbaa !256, !noalias !1052
   br label %bb.m
 
@@ -2951,7 +2943,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
 
 _ZStplRKSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_El.exit: ; preds = %bb.o, %bb.r
   %storemerge.i.i = phi ptr [ %i.do, %bb.r ], [ %i.df, %bb.o ]
-  store ptr %storemerge.i.i, ptr %0, align 8, !tbaa !261, !alias.scope !1053
+  store ptr %storemerge.i.i, ptr %0, align 8, !tbaa !260, !alias.scope !1053
   ret void
 }
 
@@ -2968,8 +2960,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !255
-  %i.g = load ptr, ptr %2, align 8, !tbaa !261    ; 2 uses
-  %i.h = load ptr, ptr %3, align 8, !tbaa !261    ; 2 uses
+  %i.g = load ptr, ptr %2, align 8, !tbaa !260    ; 2 uses
+  %i.h = load ptr, ptr %3, align 8, !tbaa !260    ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !255  ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
@@ -3088,7 +3080,7 @@ _ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx
   %i.bc = phi ptr [ %.sroa.969.2, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit ], [ %.sroa.8.1, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit36 ] ; 2 uses
   %i.bd = phi ptr [ %i.ax, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit ], [ %.sroa.462.1, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit36 ] ; 2 uses
   %i.be = phi ptr [ %i.ay, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit ], [ %storemerge.i.i.i34, %_ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit36 ] ; 2 uses
-  %i.bf = load ptr, ptr %1, align 8, !tbaa !261
+  %i.bf = load ptr, ptr %1, align 8, !tbaa !260
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !256 ; 2 uses
   %i.bi = ptrtoint ptr %i.bh to i64
@@ -3289,9 +3281,9 @@ _ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx
   br i1 %.not4, label %._crit_edge, label %.lr.ph, !llvm.loop !1061
 
 bb.ah:                                            ; preds = %bb.a
-  %i.ec = load ptr, ptr %1, align 8, !tbaa !261
-  %i.ed = load ptr, ptr %2, align 8, !tbaa !261   ; 2 uses
-  %i.ee = load ptr, ptr %3, align 8, !tbaa !261   ; 2 uses
+  %i.ec = load ptr, ptr %1, align 8, !tbaa !260
+  %i.ed = load ptr, ptr %2, align 8, !tbaa !260   ; 2 uses
+  %i.ee = load ptr, ptr %3, align 8, !tbaa !260   ; 2 uses
   %i.ef = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.eg = load ptr, ptr %i.ef, align 8, !tbaa !255 ; 2 uses
   %i.eh = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -3395,7 +3387,7 @@ _ZSt23__copy_move_backward_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx
   %.sink = phi ptr [ %.sroa.4.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i49 ], [ %i.bd, %._crit_edge ], [ %i.eg, %bb.ah ], [ %.sroa.456.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i17 ]
   %.sroa.9.2.sink = phi ptr [ %.sroa.9.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i49 ], [ %i.bc, %._crit_edge ], [ %i.ei, %bb.ah ], [ %.sroa.957.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i17 ]
   %.sroa.12.2.sink = phi ptr [ %.sroa.12.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i49 ], [ %i.bb, %._crit_edge ], [ %i.ek, %bb.ah ], [ %.sroa.1258.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EmIEl.exit.i17 ]
-  store ptr %.sink95, ptr %0, align 8, !tbaa !261
+  store ptr %.sink95, ptr %0, align 8, !tbaa !260
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink, ptr %i.fu, align 8, !tbaa !255
   %i.fv = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -3413,14 +3405,14 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !254
   %.not = icmp eq ptr %i.b, %i.d
-  %i.e = load ptr, ptr %1, align 8, !tbaa !261    ; 3 uses
+  %i.e = load ptr, ptr %1, align 8, !tbaa !260    ; 3 uses
   %i.f = ptrtoint ptr %i.e to i64                 ; 2 uses
   br i1 %.not, label %bb.ab, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !256
-  %i.i = load ptr, ptr %3, align 8, !tbaa !261    ; 2 uses
+  %i.i = load ptr, ptr %3, align 8, !tbaa !260    ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !255  ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
@@ -3528,7 +3520,7 @@ _ZSt14__copy_move_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enabl
   %i.ba = phi ptr [ %i.au, %_ZSt14__copy_move_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit ], [ %storemerge.i.i28, %_ZSt14__copy_move_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enable_ifIXsr23__is_random_access_iterIT0_EE7__valueESt15_Deque_iteratorIT1_RS8_PS8_EE6__typeES6_S6_SB_.exit30 ] ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !255 ; 2 uses
-  %i.bd = load ptr, ptr %2, align 8, !tbaa !261
+  %i.bd = load ptr, ptr %2, align 8, !tbaa !260
   %i.be = ptrtoint ptr %i.bd to i64
   %i.bf = ptrtoint ptr %i.bc to i64
   %i.bg = sub i64 %i.be, %i.bf
@@ -3702,8 +3694,8 @@ _ZSt14__copy_move_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enabl
   br i1 %.not4, label %._crit_edge, label %.lr.ph, !llvm.loop !1075
 
 bb.ab:                                            ; preds = %bb.a
-  %i.dp = load ptr, ptr %2, align 8, !tbaa !261
-  %i.dq = load ptr, ptr %3, align 8, !tbaa !261   ; 2 uses
+  %i.dp = load ptr, ptr %2, align 8, !tbaa !260
+  %i.dq = load ptr, ptr %3, align 8, !tbaa !260   ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ds = load ptr, ptr %i.dr, align 8, !tbaa !255 ; 2 uses
   %i.dt = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -3794,7 +3786,7 @@ _ZSt14__copy_move_a1ILb1EPN4mlir6tensor14ExtractSliceOpES2_EN9__gnu_cxx11__enabl
   %.sink = phi ptr [ %.sroa.4.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i40 ], [ %i.az, %._crit_edge ], [ %i.ds, %bb.ab ], [ %.sroa.447.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i14 ]
   %.sroa.8.2.sink = phi ptr [ %.sroa.8.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i40 ], [ %i.ay, %._crit_edge ], [ %i.du, %bb.ab ], [ %.sroa.848.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i14 ]
   %.sroa.12.2.sink = phi ptr [ %.sroa.12.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i40 ], [ %i.ax, %._crit_edge ], [ %i.dw, %bb.ab ], [ %.sroa.1250.1, %_ZNSt15_Deque_iteratorIN4mlir6tensor14ExtractSliceOpERS2_PS2_EpLEl.exit.i14 ]
-  store ptr %.sink86, ptr %0, align 8, !tbaa !261
+  store ptr %.sink86, ptr %0, align 8, !tbaa !260
   %i.fb = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink, ptr %i.fb, align 8, !tbaa !255
   %i.fc = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -4038,7 +4030,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 32
   store i16 257, ptr %i.j, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
-  store i8 0, ptr %i.b, align 1, !tbaa !260
+  store i8 0, ptr %i.b, align 1, !tbaa !264
   %i.k = tail call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #20 ; 5 uses
   store ptr %i.a, ptr %i.k, align 16, !tbaa !224
   %.sroa.420.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 8
@@ -4092,7 +4084,7 @@ _ZN4mlir9Operation11getOperandsEv.exit:           ; preds = %"_ZNSt8functionIFbP
   br i1 %.not22, label %._crit_edge, label %.lr.ph
 
 bb.c:                                             ; preds = %._crit_edge
-  %i.ab = load i8, ptr %i.b, align 1, !tbaa !260, !range !123, !noundef !124
+  %i.ab = load i8, ptr %i.b, align 1, !tbaa !264, !range !123, !noundef !124
   %i.ac = trunc nuw i8 %i.ab to i1
   %.not = xor i1 %i.ac, true
   %or.cond = and i1 %3, %.not
@@ -4412,7 +4404,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %.val, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !1108, !nonnull !124
-  store i8 1, ptr %i.e, align 1, !tbaa !260
+  store i8 1, ptr %i.e, align 1, !tbaa !264
   br label %"_ZSt10__invoke_rIbRZL22checkAssumptionForLoopPN4mlir9OperationES2_bE3$_0JS2_EENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EES6_E4typeEOS7_DpOS8_.exit"
 
 bb.c:                                             ; preds = %bb.a
@@ -4815,11 +4807,11 @@ begin_hunk_3_@llvm.smin.i64
 !257 = !{!251, !219, i64 16}
 !258 = !{!251, !219, i64 48}
 !259 = !{!251, !219, i64 64}
-!260 = !{!46, !46, i64 0}
-!261 = !{!250, !219, i64 0}
-!262 = !{!251, !219, i64 32}
-!263 = !{!251, !219, i64 24}
-!264 = !{!251, !249, i64 40}
+!260 = !{!250, !219, i64 0}
+!261 = !{!251, !219, i64 32}
+!262 = !{!251, !219, i64 24}
+!263 = !{!251, !249, i64 40}
+!264 = !{!46, !46, i64 0}
 !265 = !{ptr @_ZN12_GLOBAL__N_121SliceTrackingListenerD2Ev}
 !266 = !{!251, !249, i64 72}
 !267 = !{!"p1 _ZTSN4llvm6detail12DenseMapPairIN4mlir5ValueES3_EE", !25, i64 0}

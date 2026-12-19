@@ -205,8 +205,8 @@ bb.s:                                             ; preds = %bb.a, %UnrefPhysica
 ; Function Attrs: nounwind uwtable
 define hidden noundef zeroext i1 @SDL_InitAudio(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.FindLowestDeviceIDData, align 8 ; 7 uses
-  %2 = alloca %struct.FindLowestDeviceIDData, align 8 ; 6 uses
+  %1 = alloca %struct.FindLowestDeviceIDData, align 8 ; 5 uses
+  %2 = alloca %struct.FindLowestDeviceIDData, align 8 ; 5 uses
   %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca ptr, align 8                      ; 7 uses
   %i.c = load ptr, ptr @current_audio, align 16
@@ -609,9 +609,7 @@ bb.bq:                                            ; preds = %bb.bp
 
 bb.br:                                            ; preds = %CompleteAudioEntryPoints.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i32 0, ptr %2, align 8
-  store i32 -1, ptr %3, align 4
+  store i64 -4294967296, ptr %2, align 8
   %i.cv = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   store ptr null, ptr %i.cv, align 8
   %i.cw = load ptr, ptr getelementptr inbounds nuw (i8, ptr @current_audio, i64 136), align 8
@@ -633,11 +631,7 @@ bb.bs:                                            ; preds = %bb.br, %CompleteAud
 
 bb.bt:                                            ; preds = %bb.bs
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #11
-  store i8 1, ptr %1, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %4, i8 0, i64 3, i1 false)
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i32 -1, ptr %5, align 4
+  store i64 -4294967295, ptr %1, align 8
   %i.dd = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   store ptr null, ptr %i.dd, align 8
   %i.de = load ptr, ptr getelementptr inbounds nuw (i8, ptr @current_audio, i64 136), align 8

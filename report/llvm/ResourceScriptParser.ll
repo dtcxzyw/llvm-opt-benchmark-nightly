@@ -204,13 +204,11 @@ _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.sink.s
   store i16 %i.a, ptr %i.m, align 8, !tbaa !46, !noalias !429
   %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 40
   tail call void @llvm.experimental.noalias.scope.decl(metadata !430)
-  %i.o = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #20, !noalias !431 ; 7 uses
+  %i.o = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #20, !noalias !431 ; 6 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %.sroa.72.8..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.p, i8 0, i64 16, i1 false), !noalias !431
-  store i8 1, ptr %.sroa.72.8..sroa_idx.i.i, align 8, !noalias !431
-  %.sroa.8.8..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 25
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8.8..sroa_idx.i.i, i8 0, i64 7, i1 false), !noalias !431
+  store i64 1, ptr %.sroa.72.8..sroa_idx.i.i, align 8, !noalias !431
   %.sroa.83.8..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 32
   store i16 4144, ptr %.sroa.83.8..sroa_idx.i.i, align 8, !noalias !431
   store ptr getelementptr inbounds nuw inrange(-16, 64) (i8, ptr @_ZTVN4llvm2rc16OptionalStmtListE, i64 16), ptr %i.o, align 8, !tbaa !20, !noalias !431

@@ -202,8 +202,8 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.n = mul nuw nsw i32 %i.m, 1000
   store i32 %i.n, ptr %i.k, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 36
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 40
   store i32 0, ptr %i.o, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 40
   store ptr %i.c, ptr %2, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.q = load ptr, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 456), align 8 ; 2 uses
@@ -606,7 +606,7 @@ define internal fastcc void @_dynamic_init() unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
-  %0 = alloca %struct.node_config_load_t, align 8 ; 9 uses
+  %0 = alloca %struct.node_config_load_t, align 8 ; 8 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
   %i.d = alloca ptr, align 8                      ; 7 uses
   %i.e = alloca ptr, align 8                      ; 8 uses
@@ -794,9 +794,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr @.str.130, ptr %i.cy, align 8
   %i.cz = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i8 1, ptr %i.cz, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %1, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.cz, align 8
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @xcpuinfo_mac_to_abs, ptr %i.da, align 8
   %i.db = getelementptr inbounds nuw i8, ptr %i.cr, i64 4600

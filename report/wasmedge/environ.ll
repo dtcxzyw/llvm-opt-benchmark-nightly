@@ -205,17 +205,13 @@ declare void @_ZN3fmt3v116detail10vformat_toIcEEvRNS1_6bufferIT_EENS0_17basic_st
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN3fmt3v116detail5valueINS0_7contextEE17format_custom_argI14__wasi_errno_tNS0_9formatterIS6_cvEEEEvPvRNS0_26basic_format_parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #1 comdat align 2 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 11 uses
+  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.a, i8 0, i64 48, i1 false)
   store i64 -4294967296, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 536870912, ptr %4, align 8
-  %scevgep.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %scevgep.i.i.i.i.i.i.i, i8 0, i64 3, i1 false), !tbaa !35
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 15
-  store i8 1, ptr %i.b, align 1, !tbaa !129
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 72057594574798848, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 24
   store i32 0, ptr %i.c, align 8, !tbaa !35
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 48
@@ -618,7 +614,7 @@ bb.x:                                             ; preds = %bb.w
   %i.ar = or disjoint i16 %i.ao, 4
   store i16 %i.ar, ptr %i.l, align 1
   store i8 48, ptr %i.r, align 1, !tbaa !35
-  store i8 1, ptr %i.s, align 1, !tbaa !129
+  store i8 1, ptr %i.s, align 1, !tbaa !130
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w
@@ -930,7 +926,7 @@ _ZN3fmt3v116detail11parse_alignEc.exit97.thread:  ; preds = %bb.ca, %_ZN3fmt3v11
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_26basic_format_parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit99: ; preds = %_ZN3fmt3v116detail11parse_alignEc.exit97
   %i.df = trunc nuw nsw i64 %i.cw to i8
   %i.dg = add nuw nsw i8 %i.df, 1
-  store i8 %i.dg, ptr %i.s, align 1, !tbaa !129
+  store i8 %i.dg, ptr %i.s, align 1, !tbaa !130
   %cond = icmp eq i64 %i.cw, 0
   br i1 %cond, label %bb.cd, label %.lr.ph.i
 
@@ -1333,7 +1329,7 @@ bb.a:
   %i.m = sub nsw i64 %i.c, %i.l
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 11 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 15
-  %i.p = load i8, ptr %i.o, align 1, !tbaa !129
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !130
   %i.q = zext i8 %i.p to i64
   %i.r = mul nuw nsw i64 %i.c, %i.q
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1736,7 +1732,7 @@ _ZZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEEENK17count_code_po
 define linkonce_odr hidden ptr @_ZN3fmt3v116detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS1_6fill_tE(ptr %0, i64 noundef %1, ptr noundef nonnull align 1 dereferenceable(5) %2) local_unnamed_addr #17 comdat {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !129   ; 3 uses
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !130   ; 3 uses
   %i.c = zext i8 %i.b to i64
   %i.d = icmp eq i8 %i.b, 1
   br i1 %i.d, label %bb.b, label %.preheader
@@ -2139,17 +2135,17 @@ attributes #27 = { nounwind willreturn memory(read) }
 !125 = !{!122, !32, i64 16}
 !126 = !{!122, !32, i64 8}
 !127 = !{!"branch_weights", !"expected", i32 1430940, i32 2146052708}
-!128 = !{!"_ZTSN3fmt3v116detail6fill_tE", !24, i64 0, !24, i64 4}
-!129 = !{!128, !24, i64 4}
-!130 = !{!"_ZTSN3fmt3v1117basic_string_viewIcEE", !29, i64 0, !32, i64 8}
+!128 = !{!"_ZTSN3fmt3v1117basic_string_viewIcEE", !29, i64 0, !32, i64 8}
+!129 = !{!"_ZTSN3fmt3v116detail6fill_tE", !24, i64 0, !24, i64 4}
+!130 = !{!129, !24, i64 4}
 !131 = !{!"_ZTSN3fmt3v1117presentation_typeE", !24, i64 0}
 !132 = !{!"_ZTSN3fmt3v115align4typeE", !24, i64 0}
 !133 = !{!"_ZTSN3fmt3v114sign4typeE", !24, i64 0}
-!134 = !{!"_ZTSN3fmt3v1112format_specsE", !25, i64 0, !25, i64 4, !131, i64 8, !132, i64 9, !133, i64 9, !50, i64 9, !50, i64 10, !50, i64 10, !128, i64 11}
+!134 = !{!"_ZTSN3fmt3v1112format_specsE", !25, i64 0, !25, i64 4, !131, i64 8, !132, i64 9, !133, i64 9, !50, i64 9, !50, i64 10, !50, i64 10, !129, i64 11}
 !135 = !{!134, !131, i64 8}
 !136 = !{!"p1 _ZTSN3fmt3v1126basic_format_parse_contextIcEE", !28, i64 0}
 !137 = !{!"p1 _ZTSN3fmt3v116detail7arg_refIcEE", !28, i64 0}
-!138 = !{!"_ZTSN3fmt3v1126basic_format_parse_contextIcEE", !130, i64 0, !25, i64 16}
+!138 = !{!"_ZTSN3fmt3v1126basic_format_parse_contextIcEE", !128, i64 0, !25, i64 16}
 !139 = !{!138, !25, i64 16}
 !140 = !{!"_ZTSN3fmt3v116detail11arg_id_kindE", !24, i64 0}
 !141 = !{!140, !140, i64 0}
@@ -2174,7 +2170,7 @@ attributes #27 = { nounwind willreturn memory(read) }
 !160 = !{!"llvm.loop.unroll.runtime.disable"}
 !161 = !{!"branch_weights", i32 8, i32 24}
 !162 = !{!"llvm.loop.unroll.disable"}
-!163 = !{!"_ZTSZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS4_E_", !50, i64 0, !130, i64 8, !29, i64 24, !32, i64 32}
+!163 = !{!"_ZTSZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS4_E_", !50, i64 0, !128, i64 8, !29, i64 24, !32, i64 32}
 !164 = !{!163, !50, i64 0}
 !165 = !{!29, !29, i64 0}
 !166 = !{!163, !29, i64 24}
@@ -2225,8 +2221,8 @@ attributes #27 = { nounwind willreturn memory(read) }
 !211 = !{!96, !79, i64 48}
 !212 = distinct !{null, ptr @_ZNSt12__shared_ptrIN8WasmEdge4Host4WASI6VINodeELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !213 = !{!91, !91, i64 0}
-!214 = !{!130, !29, i64 0}
-!215 = !{!130, !32, i64 8}
+!214 = !{!128, !29, i64 0}
+!215 = !{!128, !32, i64 8}
 !216 = distinct !{!216, !48}
 !217 = !{!136, !136, i64 0}
 !218 = !{!137, !137, i64 0}

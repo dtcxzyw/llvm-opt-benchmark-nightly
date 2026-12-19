@@ -204,8 +204,6 @@ define dso_local void @_ZN14ProcessElfCore21DoGetMemoryRegionInfoEmRN12lldb_priv
 bb.a:
   %.sroa.0.i.sroa.0 = alloca { %"struct.lldb_private::Range", i32, i32, i32, i32 }, align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.sroa.0)
-  %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 81
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.12.0..sroa_idx.i, i8 0, i64 3, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i.sroa.0, i8 0, i64 16, i1 false), !tbaa !56
   %.sroa.0.i.sroa.0.16..sroa_idx63 = getelementptr inbounds nuw i8, ptr %.sroa.0.i.sroa.0, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i.sroa.0.16..sroa_idx63, i8 -1, i64 16, i1 false)
@@ -223,9 +221,7 @@ bb.a:
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 72
   store i64 4294967295, ptr %.sroa.10.0..sroa_idx.i, align 8
   %.sroa.112.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 80
-  store i8 0, ptr %.sroa.112.0..sroa_idx.i, align 8
-  %.sroa.123.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 84
-  store i32 0, ptr %.sroa.123.0..sroa_idx.i, align 4
+  store i64 0, ptr %.sroa.112.0..sroa_idx.i, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 112 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8, !tbaa !679, !range !420, !noundef !407
   %i.c = trunc nuw i8 %i.b to i1

@@ -204,17 +204,17 @@ bb.a:
   %i.a = alloca [256 x i8], align 16              ; 5 uses
   %i.b = alloca [256 x i8], align 16              ; 5 uses
   %i.c = alloca [256 x i8], align 16              ; 5 uses
-  %2 = alloca %struct._zend_nest_location, align 4 ; 6 uses
-  %3 = alloca %struct._zend_nest_location, align 4 ; 6 uses
+  %2 = alloca %struct._zend_nest_location, align 4 ; 5 uses
+  %3 = alloca %struct._zend_nest_location, align 4 ; 5 uses
   %i.d = alloca [256 x i8], align 16              ; 5 uses
-  %4 = alloca %struct._zend_nest_location, align 4 ; 6 uses
-  %5 = alloca %struct._zend_nest_location, align 4 ; 6 uses
+  %4 = alloca %struct._zend_nest_location, align 4 ; 5 uses
+  %5 = alloca %struct._zend_nest_location, align 4 ; 5 uses
   %i.e = alloca [256 x i8], align 16              ; 5 uses
-  %6 = alloca %struct._zend_nest_location, align 4 ; 6 uses
-  %7 = alloca %struct._zend_nest_location, align 4 ; 6 uses
+  %6 = alloca %struct._zend_nest_location, align 4 ; 5 uses
+  %7 = alloca %struct._zend_nest_location, align 4 ; 5 uses
   %i.f = alloca [256 x i8], align 16              ; 5 uses
-  %8 = alloca %struct._zend_nest_location, align 4 ; 6 uses
-  %9 = alloca %struct._zend_nest_location, align 4 ; 6 uses
+  %8 = alloca %struct._zend_nest_location, align 4 ; 5 uses
+  %9 = alloca %struct._zend_nest_location, align 4 ; 5 uses
   %10 = alloca %struct._zend_nest_location, align 4 ; 6 uses
   %i.g = alloca [256 x i8], align 16              ; 5 uses
   %i.h = alloca i64, align 8                      ; 5 uses
@@ -617,9 +617,7 @@ bb.it:                                            ; preds = %bb.k
   %i.ve = tail call i32 @zend_stack_push(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64)) #16 ; 0 uses
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64), align 8, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #16
-  store i8 123, ptr %9, align 4, !tbaa !134
-  %13 = getelementptr inbounds nuw i8, ptr %9, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %13, i8 0, i64 3, i1 false)
+  store i32 123, ptr %9, align 4
   %i.vf = getelementptr inbounds nuw i8, ptr %9, i64 4
   %i.vg = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.vg, ptr %i.vf, align 4, !tbaa !135
@@ -718,9 +716,7 @@ bb.jh:                                            ; preds = %bb.w
   store ptr %i.wh, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !94
   store i32 2, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 16), align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #16
-  store i8 91, ptr %8, align 4, !tbaa !134
-  %14 = getelementptr inbounds nuw i8, ptr %8, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %14, i8 0, i64 3, i1 false)
+  store i32 91, ptr %8, align 4
   %i.wi = getelementptr inbounds nuw i8, ptr %8, i64 4
   %i.wj = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.wj, ptr %i.wi, align 4, !tbaa !135
@@ -1123,9 +1119,7 @@ bb.cee:                                           ; preds = %bb.cdu
   %i.ggn = tail call i32 @zend_stack_push(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64)) #16 ; 0 uses
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64), align 8, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #16
-  store i8 123, ptr %7, align 4, !tbaa !134
-  %15 = getelementptr inbounds nuw i8, ptr %7, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %15, i8 0, i64 3, i1 false)
+  store i32 123, ptr %7, align 4
   %i.ggo = getelementptr inbounds nuw i8, ptr %7, i64 4
   %i.ggp = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.ggp, ptr %i.ggo, align 4, !tbaa !135
@@ -1143,9 +1137,7 @@ bb.cef:                                           ; preds = %bb.cdx
   store ptr %i.ggt, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !94
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 16), align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #16
-  store i8 123, ptr %6, align 4, !tbaa !134
-  %16 = getelementptr inbounds nuw i8, ptr %6, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %16, i8 0, i64 3, i1 false)
+  store i32 123, ptr %6, align 4
   %i.ggu = getelementptr inbounds nuw i8, ptr %6, i64 4
   %i.ggv = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.ggv, ptr %i.ggu, align 4, !tbaa !135
@@ -1546,9 +1538,7 @@ bb.cge:                                           ; preds = %bb.cfv
   %i.gmc = tail call i32 @zend_stack_push(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64)) #16 ; 0 uses
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64), align 8, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #16
-  store i8 123, ptr %5, align 4, !tbaa !134
-  %17 = getelementptr inbounds nuw i8, ptr %5, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %17, i8 0, i64 3, i1 false)
+  store i32 123, ptr %5, align 4
   %i.gmd = getelementptr inbounds nuw i8, ptr %5, i64 4
   %i.gme = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.gme, ptr %i.gmd, align 4, !tbaa !135
@@ -1566,9 +1556,7 @@ bb.cgf:                                           ; preds = %bb.cfx
   store ptr %i.gmi, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !94
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 16), align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #16
-  store i8 123, ptr %4, align 4, !tbaa !134
-  %18 = getelementptr inbounds nuw i8, ptr %4, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %18, i8 0, i64 3, i1 false)
+  store i32 123, ptr %4, align 4
   %i.gmj = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.gmk = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.gmk, ptr %i.gmj, align 4, !tbaa !135
@@ -1971,9 +1959,7 @@ bb.ciz:                                           ; preds = %bb.ciq
   %i.gvj = tail call i32 @zend_stack_push(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 72), ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64)) #16 ; 0 uses
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 64), align 8, !tbaa !62
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
-  store i8 123, ptr %3, align 4, !tbaa !134
-  %19 = getelementptr inbounds nuw i8, ptr %3, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %19, i8 0, i64 3, i1 false)
+  store i32 123, ptr %3, align 4
   %i.gvk = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.gvl = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.gvl, ptr %i.gvk, align 4, !tbaa !135
@@ -1991,9 +1977,7 @@ bb.cja:                                           ; preds = %bb.cis
   store ptr %i.gvp, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 40), align 8, !tbaa !94
   store i32 1, ptr getelementptr inbounds nuw (i8, ptr @language_scanner_globals, i64 16), align 8, !tbaa !49
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #16
-  store i8 123, ptr %2, align 4, !tbaa !134
-  %20 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %20, i8 0, i64 3, i1 false)
+  store i32 123, ptr %2, align 4
   %i.gvq = getelementptr inbounds nuw i8, ptr %2, i64 4
   %i.gvr = load i32, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 40), align 8, !tbaa !66
   store i32 %i.gvr, ptr %i.gvq, align 4, !tbaa !135

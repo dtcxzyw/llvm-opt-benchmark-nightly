@@ -205,22 +205,18 @@ declare noundef zeroext i1 @_ZNK8facebook5velox4Type10kindEqualsERKSt10shared_pt
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customISt10shared_ptrIKN8facebook5velox4TypeEENS0_9formatterISB_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !4104 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !1887
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1594
-  %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1594
-  store i32 -1, ptr %i.b, align 4, !tbaa !1889
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1594
-  %i.d = load ptr, ptr %1, align 8, !tbaa !1891   ; 7 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !1887   ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !1892 ; 3 uses
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !1888 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.f
   %i.h = icmp samesign eq i64 %i.f, 0
   br i1 %i.h, label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit, label %bb.b
@@ -232,8 +228,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.k = call noundef ptr @_ZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE(ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(20) %1, i32 noundef 13)
-  %.pre = load ptr, ptr %1, align 8, !tbaa !1891
-  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1892
+  %.pre = load ptr, ptr %1, align 8, !tbaa !1887
+  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1888
   br label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit
 
 _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -244,9 +240,9 @@ _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE
   %i.o = ptrtoint ptr %i.m to i64
   %i.p = sub i64 %i.n, %i.o                       ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.p
-  store ptr %i.q, ptr %1, align 8, !tbaa !1891
+  store ptr %i.q, ptr %1, align 8, !tbaa !1887
   %i.r = sub i64 %i.l, %i.p
-  store i64 %i.r, ptr %i.e, align 8, !tbaa !1892
+  store i64 %i.r, ptr %i.e, align 8, !tbaa !1888
   %i.s = call ptr @_ZNK3fmt3v119formatterISt10shared_ptrIKN8facebook5velox4TypeEEcvE6formatINS0_7contextEEEDaRKS7_RT_(ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(32) %2) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #31
   ret void
@@ -266,20 +262,20 @@ bb.a:
   %i.e = load ptr, ptr %4, align 8, !tbaa !1593   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.g = load i64, ptr %i.f, align 8, !tbaa !1591 ; 2 uses
-  %i.h = load i32, ptr %0, align 8, !tbaa !1887
+  %i.h = load i32, ptr %0, align 8, !tbaa !1890
   %i.i = and i32 %i.h, 960
   %.not.i = icmp eq i32 %i.i, 0
   br i1 %.not.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.j = invoke ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i.i, ptr %i.e, i64 %i.g, ptr noundef nonnull align 8 dereferenceable(48) %0)
           to label %_ZNK3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE6formatINS0_7contextEEEDTcldtfp0_3outEERKS4_RT_.exit unwind label %bb.f
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(48) %0, i64 16, i1 false)
-  %i.k = load i32, ptr %3, align 4, !tbaa !1887   ; 2 uses
+  %i.k = load i32, ptr %3, align 4, !tbaa !1890   ; 2 uses
   %i.l = lshr i32 %i.k, 6
   %i.m = and i32 %i.l, 3                          ; 2 uses
   %.not.i.i = icmp eq i32 %i.m, 0
@@ -312,7 +308,7 @@ bb.e:                                             ; preds = %_ZN3fmt3v116detail1
   br label %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i
 
 _ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i: ; preds = %.noexc5, %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit.i
-  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.v = invoke ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i19.i, ptr %i.e, i64 %i.g, ptr noundef nonnull align 4 dereferenceable(16) %3)
           to label %.noexc6 unwind label %bb.f
 
@@ -474,20 +470,20 @@ bb.i:                                             ; preds = %_ZZN3fmt3v116detail
 
 _ZN3fmt3v116detail11parse_alignEc.exit52:         ; preds = %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit, %bb.g, %bb.h, %bb.i
   %.0.i51 = phi i32 [ 0, %bb.i ], [ 24, %bb.h ], [ 16, %bb.g ], [ 8, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit ]
-  %i.z = load i32, ptr %2, align 8, !tbaa !1887
+  %i.z = load i32, ptr %2, align 8, !tbaa !1890
   %i.aa = and i32 %i.z, -57
   %i.ab = or disjoint i32 %i.aa, %.0.i51
-  store i32 %i.ab, ptr %2, align 8, !tbaa !1887
+  store i32 %i.ab, ptr %2, align 8, !tbaa !1890
   %i.ac = getelementptr inbounds nuw i8, ptr %.0145, i64 1
   br label %bb.bk
 
 bb.j:                                             ; preds = %bb.d, %bb.d
   %i.ad = icmp eq i8 %.146, 32
   %i.ae = select i1 %i.ad, i32 3072, i32 2048
-  %i.af = load i32, ptr %2, align 8, !tbaa !1887
+  %i.af = load i32, ptr %2, align 8, !tbaa !1890
   %i.ag = and i32 %i.af, -3073
   %i.ah = or disjoint i32 %i.ag, %i.ae
-  store i32 %i.ah, ptr %2, align 8, !tbaa !1887
+  store i32 %i.ah, ptr %2, align 8, !tbaa !1890
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.d
@@ -513,9 +509,9 @@ bb.n:                                             ; preds = %bb.m
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit55: ; preds = %bb.m
-  %i.al = load i32, ptr %2, align 8, !tbaa !1887
+  %i.al = load i32, ptr %2, align 8, !tbaa !1890
   %i.am = or i32 %i.al, 8192
-  store i32 %i.am, ptr %2, align 8, !tbaa !1887
+  store i32 %i.am, ptr %2, align 8, !tbaa !1890
   %i.an = getelementptr inbounds nuw i8, ptr %.0145, i64 1
   br label %bb.bk
 
@@ -535,7 +531,7 @@ bb.q:                                             ; preds = %_ZZN3fmt3v116detail
   unreachable
 
 bb.r:                                             ; preds = %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit57
-  %i.ap = load i32, ptr %2, align 8, !tbaa !1887  ; 2 uses
+  %i.ap = load i32, ptr %2, align 8, !tbaa !1890  ; 2 uses
   %i.aq = and i32 %i.ap, 56
   %i.ar = icmp eq i32 %i.aq, 0
   br i1 %i.ar, label %bb.s, label %bb.t
@@ -544,7 +540,7 @@ bb.s:                                             ; preds = %bb.r
   store i8 48, ptr %i.q, align 4, !tbaa !1594
   %i.as = and i32 %i.ap, -229433
   %i.at = or disjoint i32 %i.as, 32800
-  store i32 %i.at, ptr %2, align 8, !tbaa !1887
+  store i32 %i.at, ptr %2, align 8, !tbaa !1890
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r
@@ -563,11 +559,11 @@ _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specs
   %i.aw = tail call { ptr, i32 } @_ZN3fmt3v116detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE(ptr noundef nonnull %.0145, ptr noundef %1, ptr noundef nonnull align 4 dereferenceable(4) %i.p, ptr noundef nonnull align 8 dereferenceable(16) %i.o, ptr noundef nonnull align 8 dereferenceable(20) %3) ; 2 uses
   %i.ax = extractvalue { ptr, i32 } %i.aw, 0
   %i.ay = extractvalue { ptr, i32 } %i.aw, 1
-  %i.az = load i32, ptr %2, align 8, !tbaa !1887
+  %i.az = load i32, ptr %2, align 8, !tbaa !1890
   %i.ba = and i32 %i.az, -193
   %i.bb = shl i32 %i.ay, 6
   %i.bc = or i32 %i.ba, %i.bb
-  store i32 %i.bc, ptr %2, align 8, !tbaa !1887
+  store i32 %i.bc, ptr %2, align 8, !tbaa !1890
   br label %bb.bk
 
 bb.w:                                             ; preds = %bb.d
@@ -592,11 +588,11 @@ _ZN3fmt3v116detail15parse_precisionIcEEPKT_S5_S5_RNS0_12format_specsERNS1_7arg_r
   %i.bg = tail call { ptr, i32 } @_ZN3fmt3v116detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE(ptr noundef nonnull %i.be, ptr noundef %1, ptr noundef nonnull align 4 dereferenceable(4) %i.n, ptr noundef nonnull align 8 dereferenceable(16) %i.m, ptr noundef nonnull align 8 dereferenceable(20) %3) ; 2 uses
   %i.bh = extractvalue { ptr, i32 } %i.bg, 0
   %i.bi = extractvalue { ptr, i32 } %i.bg, 1
-  %i.bj = load i32, ptr %2, align 8, !tbaa !1887
+  %i.bj = load i32, ptr %2, align 8, !tbaa !1890
   %i.bk = and i32 %i.bj, -769
   %i.bl = shl i32 %i.bi, 8
   %i.bm = or i32 %i.bk, %i.bl
-  store i32 %i.bm, ptr %2, align 8, !tbaa !1887
+  store i32 %i.bm, ptr %2, align 8, !tbaa !1890
   br label %bb.bk
 
 bb.z:                                             ; preds = %bb.d
@@ -609,9 +605,9 @@ bb.aa:                                            ; preds = %bb.z
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit63: ; preds = %bb.z
-  %i.bo = load i32, ptr %2, align 8, !tbaa !1887
+  %i.bo = load i32, ptr %2, align 8, !tbaa !1890
   %i.bp = or i32 %i.bo, 16384
-  store i32 %i.bp, ptr %2, align 8, !tbaa !1887
+  store i32 %i.bp, ptr %2, align 8, !tbaa !1890
   %i.bq = getelementptr inbounds nuw i8, ptr %.0145, i64 1
   br label %bb.bk
 
@@ -625,15 +621,15 @@ bb.ac:                                            ; preds = %bb.ab
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit: ; preds = %bb.ab
-  %i.bt = load i32, ptr %2, align 8, !tbaa !1887
+  %i.bt = load i32, ptr %2, align 8, !tbaa !1890
   %i.bu = and i32 %i.bt, -8
   %i.bv = or disjoint i32 %i.bu, 3
   br label %.loopexit155.sink.split
 
 bb.ad:                                            ; preds = %bb.d
-  %i.bw = load i32, ptr %2, align 8, !tbaa !1887
+  %i.bw = load i32, ptr %2, align 8, !tbaa !1890
   %i.bx = or i32 %i.bw, 4096
-  store i32 %i.bx, ptr %2, align 8, !tbaa !1887
+  store i32 %i.bx, ptr %2, align 8, !tbaa !1890
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.d, %bb.ad
@@ -646,7 +642,7 @@ bb.ae:                                            ; preds = %.loopexit
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit64: ; preds = %.loopexit
-  %i.ca = load i32, ptr %2, align 8, !tbaa !1887
+  %i.ca = load i32, ptr %2, align 8, !tbaa !1890
   %i.cb = and i32 %i.ca, -8
   %i.cc = or disjoint i32 %i.cb, 4
   br label %.loopexit155.sink.split
@@ -661,15 +657,15 @@ bb.ag:                                            ; preds = %bb.af
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit65: ; preds = %bb.af
-  %i.cf = load i32, ptr %2, align 8, !tbaa !1887
+  %i.cf = load i32, ptr %2, align 8, !tbaa !1890
   %i.cg = and i32 %i.cf, -8
   %i.ch = or disjoint i32 %i.cg, 5
   br label %.loopexit155.sink.split
 
 bb.ah:                                            ; preds = %bb.d
-  %i.ci = load i32, ptr %2, align 8, !tbaa !1887
+  %i.ci = load i32, ptr %2, align 8, !tbaa !1890
   %i.cj = or i32 %i.ci, 4096
-  store i32 %i.cj, ptr %2, align 8, !tbaa !1887
+  store i32 %i.cj, ptr %2, align 8, !tbaa !1890
   br label %.loopexit150
 
 .loopexit150:                                     ; preds = %bb.d, %bb.ah
@@ -682,15 +678,15 @@ bb.ai:                                            ; preds = %.loopexit150
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit66: ; preds = %.loopexit150
-  %i.cm = load i32, ptr %2, align 8, !tbaa !1887
+  %i.cm = load i32, ptr %2, align 8, !tbaa !1890
   %i.cn = and i32 %i.cm, -8
   %i.co = or disjoint i32 %i.cn, 6
   br label %.loopexit155.sink.split
 
 bb.aj:                                            ; preds = %bb.d
-  %i.cp = load i32, ptr %2, align 8, !tbaa !1887
+  %i.cp = load i32, ptr %2, align 8, !tbaa !1890
   %i.cq = or i32 %i.cp, 4096
-  store i32 %i.cq, ptr %2, align 8, !tbaa !1887
+  store i32 %i.cq, ptr %2, align 8, !tbaa !1890
   br label %.loopexit151
 
 .loopexit151:                                     ; preds = %bb.d, %bb.aj
@@ -703,15 +699,15 @@ bb.ak:                                            ; preds = %.loopexit151
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit67: ; preds = %.loopexit151
-  %i.ct = load i32, ptr %2, align 8, !tbaa !1887
+  %i.ct = load i32, ptr %2, align 8, !tbaa !1890
   %i.cu = and i32 %i.ct, -8
   %i.cv = or disjoint i32 %i.cu, 1
   br label %.loopexit155.sink.split
 
 bb.al:                                            ; preds = %bb.d
-  %i.cw = load i32, ptr %2, align 8, !tbaa !1887
+  %i.cw = load i32, ptr %2, align 8, !tbaa !1890
   %i.cx = or i32 %i.cw, 4096
-  store i32 %i.cx, ptr %2, align 8, !tbaa !1887
+  store i32 %i.cx, ptr %2, align 8, !tbaa !1890
   br label %.loopexit152
 
 .loopexit152:                                     ; preds = %bb.d, %bb.al
@@ -724,15 +720,15 @@ bb.am:                                            ; preds = %.loopexit152
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit68: ; preds = %.loopexit152
-  %i.da = load i32, ptr %2, align 8, !tbaa !1887
+  %i.da = load i32, ptr %2, align 8, !tbaa !1890
   %i.db = and i32 %i.da, -8
   %i.dc = or disjoint i32 %i.db, 2
   br label %.loopexit155.sink.split
 
 bb.an:                                            ; preds = %bb.d
-  %i.dd = load i32, ptr %2, align 8, !tbaa !1887
+  %i.dd = load i32, ptr %2, align 8, !tbaa !1890
   %i.de = or i32 %i.dd, 4096
-  store i32 %i.de, ptr %2, align 8, !tbaa !1887
+  store i32 %i.de, ptr %2, align 8, !tbaa !1890
   br label %.loopexit153
 
 .loopexit153:                                     ; preds = %bb.d, %bb.an
@@ -745,15 +741,15 @@ bb.ao:                                            ; preds = %.loopexit153
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit69: ; preds = %.loopexit153
-  %i.dh = load i32, ptr %2, align 8, !tbaa !1887
+  %i.dh = load i32, ptr %2, align 8, !tbaa !1890
   %i.di = and i32 %i.dh, -8
   %i.dj = or disjoint i32 %i.di, 3
   br label %.loopexit155.sink.split
 
 bb.ap:                                            ; preds = %bb.d
-  %i.dk = load i32, ptr %2, align 8, !tbaa !1887
+  %i.dk = load i32, ptr %2, align 8, !tbaa !1890
   %i.dl = or i32 %i.dk, 4096
-  store i32 %i.dl, ptr %2, align 8, !tbaa !1887
+  store i32 %i.dl, ptr %2, align 8, !tbaa !1890
   br label %.loopexit154
 
 .loopexit154:                                     ; preds = %bb.d, %bb.ap
@@ -766,7 +762,7 @@ bb.aq:                                            ; preds = %.loopexit154
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit70: ; preds = %.loopexit154
-  %i.do = load i32, ptr %2, align 8, !tbaa !1887
+  %i.do = load i32, ptr %2, align 8, !tbaa !1890
   %i.dp = and i32 %i.do, -8
   %i.dq = or disjoint i32 %i.dp, 4
   br label %.loopexit155.sink.split
@@ -789,7 +785,7 @@ bb.au:                                            ; preds = %bb.at
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit71: ; preds = %bb.at
-  %i.du = load i32, ptr %2, align 8, !tbaa !1887
+  %i.du = load i32, ptr %2, align 8, !tbaa !1890
   %i.dv = or i32 %i.du, 7
   br label %.loopexit155.sink.split
 
@@ -803,7 +799,7 @@ bb.aw:                                            ; preds = %bb.av
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit72: ; preds = %bb.av
-  %i.dy = load i32, ptr %2, align 8, !tbaa !1887
+  %i.dy = load i32, ptr %2, align 8, !tbaa !1890
   %i.dz = and i32 %i.dy, -8
   %i.ea = or disjoint i32 %i.dz, 2
   br label %.loopexit155.sink.split
@@ -818,7 +814,7 @@ bb.ay:                                            ; preds = %bb.ax
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit73: ; preds = %bb.ax
-  %i.ed = load i32, ptr %2, align 8, !tbaa !1887
+  %i.ed = load i32, ptr %2, align 8, !tbaa !1890
   %i.ee = and i32 %i.ed, -8
   %i.ef = or disjoint i32 %i.ee, 3
   br label %.loopexit155.sink.split
@@ -833,7 +829,7 @@ bb.ba:                                            ; preds = %bb.az
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit74: ; preds = %bb.az
-  %i.ei = load i32, ptr %2, align 8, !tbaa !1887
+  %i.ei = load i32, ptr %2, align 8, !tbaa !1890
   %i.ej = and i32 %i.ei, -8
   %i.ek = or disjoint i32 %i.ej, 1
   br label %.loopexit155.sink.split
@@ -892,13 +888,13 @@ _ZN3fmt3v116detail11parse_alignEc.exit76.thread:  ; preds = %bb.bg, %_ZN3fmt3v11
   unreachable
 
 _ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt_clENS1_5stateEb.exit78: ; preds = %_ZN3fmt3v116detail11parse_alignEc.exit76
-  %i.fa = load i32, ptr %2, align 8, !tbaa !1887
+  %i.fa = load i32, ptr %2, align 8, !tbaa !1890
   %i.fb = and i32 %i.fa, -229377
   %i.fc = trunc nuw nsw i64 %i.er to i32
   %i.fd = shl nuw nsw i32 %i.fc, 15
   %i.fe = add nuw nsw i32 %i.fd, 32768
   %i.ff = or disjoint i32 %i.fb, %i.fe            ; 2 uses
-  store i32 %i.ff, ptr %2, align 8, !tbaa !1887
+  store i32 %i.ff, ptr %2, align 8, !tbaa !1890
   %cond = icmp eq i64 %i.er, 0
   br i1 %cond, label %bb.bj, label %.lr.ph.i
 
@@ -934,7 +930,7 @@ bb.bj:                                            ; preds = %_ZZN3fmt3v116detail
 _ZN3fmt3v1111basic_specs8set_fillIcEEvNS0_17basic_string_viewIT_EE.exit: ; preds = %.lr.ph.i, %.lr.ph.i.2, %.lr.ph.i.3, %bb.bj
   %i.fo = and i32 %i.ff, -57
   %i.fp = or disjoint i32 %i.fo, %.0.i75
-  store i32 %i.fp, ptr %2, align 8, !tbaa !1887
+  store i32 %i.fp, ptr %2, align 8, !tbaa !1890
   %i.fq = getelementptr inbounds nuw i8, ptr %i.es, i64 2
   br label %bb.bk
 
@@ -950,7 +946,7 @@ bb.bl:                                            ; preds = %bb.bk
 
 .loopexit155.sink.split:                          ; preds = %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit74, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit73, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit72, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit71, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit70, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit69, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit68, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit67, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit66, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit65, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit64, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit
   %.sink = phi i32 [ %i.bv, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit ], [ %i.cc, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit64 ], [ %i.ch, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit65 ], [ %i.co, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit66 ], [ %i.cv, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit67 ], [ %i.dc, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit68 ], [ %i.dj, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit69 ], [ %i.dq, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit70 ], [ %i.dv, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit71 ], [ %i.ea, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit72 ], [ %i.ef, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit73 ], [ %i.ek, %_ZZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeEENUt0_clENS0_17presentation_typeEi.exit74 ]
-  store i32 %.sink, ptr %2, align 8, !tbaa !1887
+  store i32 %.sink, ptr %2, align 8, !tbaa !1890
   %i.ft = getelementptr inbounds nuw i8, ptr %.0145, i64 1
   br label %.loopexit155
 
@@ -968,7 +964,7 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
   %5 = alloca %"struct.fmt::v11::detail::dynamic_spec_handler", align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #31
-  store i32 0, ptr %i.a, align 4, !tbaa !1896
+  store i32 0, ptr %i.a, align 4, !tbaa !1894
   %i.b = load i8, ptr %0, align 1, !tbaa !1594    ; 3 uses
   %i.c = add i8 %i.b, -48
   %or.cond23 = icmp ult i8 %i.c, 10
@@ -1068,7 +1064,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i, %bb.i
   %i.al = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
-  %i.am = load i32, ptr %i.al, align 8, !tbaa !1898 ; 3 uses
+  %i.am = load i32, ptr %i.al, align 8, !tbaa !1896 ; 3 uses
   %i.an = icmp slt i32 %i.am, 0
   br i1 %i.an, label %bb.k, label %_ZN3fmt3v1113parse_contextIcE11next_arg_idEv.exit
 
@@ -1078,9 +1074,9 @@ bb.k:                                             ; preds = %bb.j
 
 _ZN3fmt3v1113parse_contextIcE11next_arg_idEv.exit: ; preds = %bb.j
   %i.ao = add nuw nsw i32 %i.am, 1
-  store i32 %i.ao, ptr %i.al, align 8, !tbaa !1898
+  store i32 %i.ao, ptr %i.al, align 8, !tbaa !1896
   store i32 %i.am, ptr %3, align 8, !tbaa !1594
-  store i32 1, ptr %i.a, align 4, !tbaa !1896
+  store i32 1, ptr %i.a, align 4, !tbaa !1894
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.i
@@ -1106,7 +1102,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %i.au = getelementptr inbounds nuw i8, ptr %.0, i64 1
-  %.sroa.3.0.pre = load i32, ptr %i.a, align 4, !tbaa !1896
+  %.sroa.3.0.pre = load i32, ptr %i.a, align 4, !tbaa !1894
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.m, %bb.n, %bb.g
@@ -1226,10 +1222,10 @@ bb.k:                                             ; preds = %bb.i, %bb.i
   store i32 %.021, ptr %i.ak, align 8, !tbaa !1594
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !4115, !nonnull !1597, !align !1885
-  store i32 1, ptr %i.am, align 4, !tbaa !1896
+  store i32 1, ptr %i.am, align 4, !tbaa !1894
   %i.an = load ptr, ptr %2, align 8, !tbaa !4116, !nonnull !1597, !align !1874
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 16 ; 2 uses
-  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !1898
+  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !1896
   %i.aq = icmp sgt i32 %i.ap, 0
   br i1 %i.aq, label %bb.l, label %_ZN3fmt3v116detail20dynamic_spec_handlerIcE8on_indexEi.exit
 
@@ -1238,7 +1234,7 @@ bb.l:                                             ; preds = %bb.k
   unreachable
 
 _ZN3fmt3v116detail20dynamic_spec_handlerIcE8on_indexEi.exit: ; preds = %bb.k
-  store i32 -1, ptr %i.ao, align 8, !tbaa !1898
+  store i32 -1, ptr %i.ao, align 8, !tbaa !1896
   br label %bb.o
 
 bb.m:                                             ; preds = %bb.a
@@ -1293,10 +1289,10 @@ bb.n:                                             ; preds = %bb.m
   store i64 %i.bh, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !1594
   %i.bk = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !4115, !nonnull !1597, !align !1885
-  store i32 2, ptr %i.bl, align 4, !tbaa !1896
+  store i32 2, ptr %i.bl, align 4, !tbaa !1894
   %i.bm = load ptr, ptr %2, align 8, !tbaa !4116, !nonnull !1597, !align !1874
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 16
-  store i32 -1, ptr %i.bn, align 8, !tbaa !1898
+  store i32 -1, ptr %i.bn, align 8, !tbaa !1896
   br label %bb.o
 
 bb.o:                                             ; preds = %.critedge, %_ZN3fmt3v116detail20dynamic_spec_handlerIcE8on_indexEi.exit
@@ -1318,7 +1314,7 @@ bb.a:
   %6 = alloca %"class.fmt::v11::detail::counting_buffer", align 8 ; 9 uses
   %7 = alloca %class.anon.97, align 8             ; 8 uses
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 12
-  %i.h = load i32, ptr %i.g, align 4, !tbaa !1889 ; 2 uses
+  %i.h = load i32, ptr %i.g, align 4, !tbaa !1900 ; 2 uses
   %i.i = icmp sgt i32 %i.h, -1
   br i1 %i.i, label %bb.b, label %bb.d
 
@@ -1347,7 +1343,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   %.022 = phi i64 [ %i.n, %bb.c ], [ %2, %bb.b ], [ %2, %bb.a ] ; 6 uses
-  %i.o = load i32, ptr %3, align 4, !tbaa !1887
+  %i.o = load i32, ptr %3, align 4, !tbaa !1890
   %i.p = and i32 %i.o, 7
   %i.q = icmp eq i32 %i.p, 1                      ; 2 uses
   br i1 %i.q, label %.thread, label %bb.e
@@ -1750,7 +1746,7 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !1909
   %i.c = zext i32 %i.b to i64
   %i.d = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 %3) ; 4 uses
-  %i.e = load i32, ptr %1, align 4, !tbaa !1887   ; 2 uses
+  %i.e = load i32, ptr %1, align 4, !tbaa !1890   ; 2 uses
   %i.f = lshr i32 %i.e, 3
   %i.g = and i32 %i.f, 7
   %i.h = zext nneg i32 %i.g to i64
@@ -2153,7 +2149,7 @@ _ZZN3fmt3v116detail13compute_widthENS0_17basic_string_viewIcEEENK17count_code_po
 ; Function Attrs: mustprogress noinline uwtable
 define linkonce_odr ptr @_ZN3fmt3v116detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS0_11basic_specsE(ptr %0, i64 noundef %1, ptr noundef nonnull align 4 dereferenceable(8) %2) local_unnamed_addr #20 comdat !guid !4170 {
 bb.a:
-  %i.a = load i32, ptr %2, align 4, !tbaa !1887
+  %i.a = load i32, ptr %2, align 4, !tbaa !1890
   %i.b = lshr i32 %i.a, 15
   %i.c = and i32 %i.b, 7                          ; 3 uses
   %i.d = zext nneg i32 %i.c to i64
@@ -2556,22 +2552,18 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox6Buffer4TypeENS0_9formatterIS9_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !4443 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.199", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.199", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !1887
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1594
-  %scevgep.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1594
-  store i32 -1, ptr %i.b, align 4, !tbaa !1889
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1594
-  %i.d = load ptr, ptr %1, align 8, !tbaa !1891   ; 7 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !1887   ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !1892 ; 3 uses
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !1888 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.f
   %i.h = icmp samesign eq i64 %i.f, 0
   br i1 %i.h, label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit, label %bb.b
@@ -2583,8 +2575,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.k = call noundef ptr @_ZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE(ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(20) %1, i32 noundef 13)
-  %.pre = load ptr, ptr %1, align 8, !tbaa !1891
-  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1892
+  %.pre = load ptr, ptr %1, align 8, !tbaa !1887
+  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1888
   br label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit
 
 _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -2595,9 +2587,9 @@ _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE
   %i.o = ptrtoint ptr %i.m to i64
   %i.p = sub i64 %i.n, %i.o                       ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.p
-  store ptr %i.q, ptr %1, align 8, !tbaa !1891
+  store ptr %i.q, ptr %1, align 8, !tbaa !1887
   %i.r = sub i64 %i.l, %i.p
-  store i64 %i.r, ptr %i.e, align 8, !tbaa !1892
+  store i64 %i.r, ptr %i.e, align 8, !tbaa !1888
   %i.s = load i8, ptr %0, align 1, !tbaa !1977
   %i.t = call ptr @_ZNK3fmt3v119formatterIN8facebook5velox6Buffer4TypeEcvE6formatES5_RNS0_7contextE(ptr noundef nonnull align 8 dereferenceable(48) %3, i8 noundef zeroext %i.s, ptr noundef nonnull align 8 dereferenceable(32) %2) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #31
@@ -2614,20 +2606,20 @@ bb.a:
   %i.a = load ptr, ptr %4, align 8, !tbaa !1593   ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.c = load i64, ptr %i.b, align 8, !tbaa !1591 ; 2 uses
-  %i.d = load i32, ptr %0, align 8, !tbaa !1887
+  %i.d = load i32, ptr %0, align 8, !tbaa !1890
   %i.e = and i32 %i.d, 960
   %.not.i = icmp eq i32 %i.e, 0
   br i1 %.not.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.f = invoke ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i.i, ptr %i.a, i64 %i.c, ptr noundef nonnull align 8 dereferenceable(48) %0)
           to label %_ZNK3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE6formatINS0_7contextEEEDTcldtfp0_3outEERKS4_RT_.exit unwind label %bb.f
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(48) %0, i64 16, i1 false)
-  %i.g = load i32, ptr %3, align 4, !tbaa !1887   ; 2 uses
+  %i.g = load i32, ptr %3, align 4, !tbaa !1890   ; 2 uses
   %i.h = lshr i32 %i.g, 6
   %i.i = and i32 %i.h, 3                          ; 2 uses
   %.not.i.i = icmp eq i32 %i.i, 0
@@ -2660,7 +2652,7 @@ bb.e:                                             ; preds = %_ZN3fmt3v116detail1
   br label %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i
 
 _ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i: ; preds = %.noexc5, %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit.i
-  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.r = invoke ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i19.i, ptr %i.a, i64 %i.c, ptr noundef nonnull align 4 dereferenceable(16) %3)
           to label %.noexc6 unwind label %bb.f
 
@@ -3063,22 +3055,18 @@ _ZN8facebook5velox4bits11forEachWordIZNS1_8andRangeILb1EEEvPmPKmS6_iiEUlimE_ZNS3
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox8TypeKindENS0_9formatterIS8_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !4902 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.291", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.291", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !1887
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1594
-  %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1594
-  store i32 -1, ptr %i.b, align 4, !tbaa !1889
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1594
-  %i.d = load ptr, ptr %1, align 8, !tbaa !1891   ; 7 uses
+  %i.d = load ptr, ptr %1, align 8, !tbaa !1887   ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !1892 ; 3 uses
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !1888 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.f
   %i.h = icmp samesign eq i64 %i.f, 0
   br i1 %i.h, label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit, label %bb.b
@@ -3090,8 +3078,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.k = call noundef ptr @_ZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE(ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(20) %1, i32 noundef 13)
-  %.pre = load ptr, ptr %1, align 8, !tbaa !1891
-  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1892
+  %.pre = load ptr, ptr %1, align 8, !tbaa !1887
+  %.pre6 = load i64, ptr %i.e, align 8, !tbaa !1888
   br label %_ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit
 
 _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE5parseERNS0_13parse_contextIcEE.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -3102,9 +3090,9 @@ _ZN3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE
   %i.o = ptrtoint ptr %i.m to i64
   %i.p = sub i64 %i.n, %i.o                       ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.p
-  store ptr %i.q, ptr %1, align 8, !tbaa !1891
+  store ptr %i.q, ptr %1, align 8, !tbaa !1887
   %i.r = sub i64 %i.l, %i.p
-  store i64 %i.r, ptr %i.e, align 8, !tbaa !1892
+  store i64 %i.r, ptr %i.e, align 8, !tbaa !1888
   %i.s = load i8, ptr %0, align 1, !tbaa !1844
   %i.t = call ptr @_ZNK3fmt3v119formatterIN8facebook5velox8TypeKindEcvE6formatINS0_7contextEEEDaS4_RT_(ptr noundef nonnull align 8 dereferenceable(48) %3, i8 noundef signext %i.s, ptr noundef nonnull align 8 dereferenceable(32) %2) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #31
@@ -3118,20 +3106,20 @@ bb.a:
   %i.a = tail call { i64, ptr } @_ZN8facebook5velox12TypeKindName6toNameENS0_8TypeKindE(i8 noundef signext %1) ; 2 uses
   %i.b = extractvalue { i64, ptr } %i.a, 0        ; 2 uses
   %i.c = extractvalue { i64, ptr } %i.a, 1        ; 2 uses
-  %i.d = load i32, ptr %0, align 8, !tbaa !1887
+  %i.d = load i32, ptr %0, align 8, !tbaa !1890
   %i.e = and i32 %i.d, 960
   %.not.i = icmp eq i32 %i.e, 0
   br i1 %.not.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.f = tail call ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i.i, ptr %i.c, i64 %i.b, ptr noundef nonnull align 8 dereferenceable(48) %0)
   br label %_ZNK3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE6formatINS0_7contextEEEDTcldtfp0_3outEERKS4_RT_.exit
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(48) %0, i64 16, i1 false)
-  %i.g = load i32, ptr %3, align 4, !tbaa !1887   ; 2 uses
+  %i.g = load i32, ptr %3, align 4, !tbaa !1890   ; 2 uses
   %i.h = lshr i32 %i.g, 6
   %i.i = and i32 %i.h, 3                          ; 2 uses
   %.not.i.i = icmp eq i32 %i.i, 0
@@ -3158,7 +3146,7 @@ bb.e:                                             ; preds = %_ZN3fmt3v116detail1
   br label %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i
 
 _ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit18.i: ; preds = %bb.e, %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit.i
-  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i19.i = load ptr, ptr %2, align 8, !tbaa !1892
   %i.r = call ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE(ptr %.sroa.0.0.copyload.i19.i, ptr %i.c, i64 %i.b, ptr noundef nonnull align 4 dereferenceable(16) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #31
   br label %_ZNK3fmt3v116detail16native_formatterINS0_17basic_string_viewIcEEcLNS1_4typeE13EE6formatINS0_7contextEEEDTcldtfp0_3outEERKS4_RT_.exit
@@ -3561,7 +3549,7 @@ define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_custom
 bb.a:
   %3 = alloca %"struct.fmt::v11::detail::format_arg_store.79", align 16 ; 5 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1894
+  %.sroa.0.0.copyload.i.i = load ptr, ptr %2, align 8, !tbaa !1892
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
   call void @_ZN8facebook5velox14VectorEncoding15mapSimpleToNameB5cxx11ERKNS1_6SimpleE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %4, ptr noundef nonnull align 4 dereferenceable(4) %0)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
@@ -3964,22 +3952,18 @@ declare void @_ZNK8facebook5velox10BaseVector8toStringB5cxx11Eb(ptr dead_on_unwi
 define internal void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox12_GLOBAL__N_18EncodingENS0_9formatterIS9_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr nofree noundef readonly captures(none) %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 align 2 !guid !8482 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %3 = alloca %"struct.fmt::v11::formatter.856", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.856", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !1887
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1594
-  %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1594
-  store i32 -1, ptr %i.c, align 4, !tbaa !1889
+  store i64 137438986240, ptr %3, align 8
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.d, align 8, !tbaa !1594
-  %i.e = load ptr, ptr %1, align 8, !tbaa !1891   ; 7 uses
+  %i.e = load ptr, ptr %1, align 8, !tbaa !1887   ; 7 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
-  %i.g = load i64, ptr %i.f, align 8, !tbaa !1892 ; 3 uses
+  %i.g = load i64, ptr %i.f, align 8, !tbaa !1888 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.g
   %i.i = icmp samesign eq i64 %i.g, 0
   br i1 %i.i, label %_ZN3fmt3v116detail16native_formatterIicLNS1_4typeE1EE5parseERNS0_13parse_contextIcEE.exit, label %bb.b
@@ -3991,8 +3975,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.l = call noundef ptr @_ZN3fmt3v116detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE(ptr noundef nonnull %i.e, ptr noundef nonnull %i.h, ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(20) %1, i32 noundef 1)
-  %.pre = load ptr, ptr %1, align 8, !tbaa !1891
-  %.pre6 = load i64, ptr %i.f, align 8, !tbaa !1892
+  %.pre = load ptr, ptr %1, align 8, !tbaa !1887
+  %.pre6 = load i64, ptr %i.f, align 8, !tbaa !1888
   br label %_ZN3fmt3v116detail16native_formatterIicLNS1_4typeE1EE5parseERNS0_13parse_contextIcEE.exit
 
 _ZN3fmt3v116detail16native_formatterIicLNS1_4typeE1EE5parseERNS0_13parse_contextIcEE.exit: ; preds = %bb.a, %bb.b, %bb.c
@@ -4003,9 +3987,9 @@ _ZN3fmt3v116detail16native_formatterIicLNS1_4typeE1EE5parseERNS0_13parse_context
   %i.p = ptrtoint ptr %i.n to i64
   %i.q = sub i64 %i.o, %i.p                       ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.n, i64 %i.q
-  store ptr %i.r, ptr %1, align 8, !tbaa !1891
+  store ptr %i.r, ptr %1, align 8, !tbaa !1887
   %i.s = sub i64 %i.m, %i.q
-  store i64 %i.s, ptr %i.f, align 8, !tbaa !1892
+  store i64 %i.s, ptr %i.f, align 8, !tbaa !1888
   %i.t = load i8, ptr %0, align 1, !tbaa !1594
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #31
   %i.u = sext i8 %i.t to i32
@@ -4022,13 +4006,13 @@ bb.a:
   %3 = alloca %"class.fmt::v11::loc_value", align 16 ; 5 uses
   %4 = alloca %"class.fmt::v11::loc_value", align 16 ; 5 uses
   %5 = alloca %"struct.fmt::v11::format_specs", align 4 ; 9 uses
-  %i.a = load i32, ptr %0, align 8, !tbaa !1887   ; 2 uses
+  %i.a = load i32, ptr %0, align 8, !tbaa !1890   ; 2 uses
   %i.b = and i32 %i.a, 960
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.g
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.0.0.copyload.i = load ptr, ptr %2, align 8, !tbaa !1894 ; 3 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %2, align 8, !tbaa !1892 ; 3 uses
   %i.c = load i32, ptr %1, align 4, !tbaa !1592   ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.sroa.0.0.copyload.i15 = load ptr, ptr %i.d, align 8, !tbaa !1608
@@ -4053,7 +4037,7 @@ bb.e:                                             ; preds = %bb.d
   br label %_ZN3fmt3v116detail18make_write_int_argIiEENS1_13write_int_argINSt11conditionalIXaalecl8num_bitsIT_EELi32EntLi0EEjNS4_IXlecl8num_bitsIS5_EELi64EEmoE4typeEE4typeEEES5_NS0_4signE.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.j = load i32, ptr %0, align 8, !tbaa !1887
+  %i.j = load i32, ptr %0, align 8, !tbaa !1890
   %i.k = lshr i32 %i.j, 10
   %i.l = and i32 %i.k, 3
   %i.m = zext nneg i32 %i.l to i64
@@ -4079,7 +4063,7 @@ _ZN3fmt3v116detail5writeIciTnNSt9enable_ifIXaaaasr11is_integralIT0_EE5valuentsr3
 bb.g:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #31
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(16) %0, i64 16, i1 false)
-  %i.s = load i32, ptr %5, align 4, !tbaa !1887   ; 3 uses
+  %i.s = load i32, ptr %5, align 4, !tbaa !1890   ; 3 uses
   %i.t = lshr i32 %i.s, 6
   %i.u = and i32 %i.t, 3                          ; 2 uses
   %.not.i = icmp eq i32 %i.u, 0
@@ -4106,7 +4090,7 @@ bb.i:                                             ; preds = %_ZN3fmt3v116detail1
   br label %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit17
 
 _ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit17: ; preds = %_ZN3fmt3v116detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_.exit, %bb.i
-  %.sroa.0.0.copyload.i18 = load ptr, ptr %2, align 8, !tbaa !1894 ; 3 uses
+  %.sroa.0.0.copyload.i18 = load ptr, ptr %2, align 8, !tbaa !1892 ; 3 uses
   %i.ad = load i32, ptr %1, align 4, !tbaa !1592  ; 4 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.sroa.0.0.copyload.i19 = load ptr, ptr %i.ae, align 8, !tbaa !1608
@@ -4131,7 +4115,7 @@ bb.l:                                             ; preds = %bb.k
   br label %_ZN3fmt3v116detail18make_write_int_argIiEENS1_13write_int_argINSt11conditionalIXaalecl8num_bitsIT_EELi32EntLi0EEjNS4_IXlecl8num_bitsIS5_EELi64EEmoE4typeEE4typeEEES5_NS0_4signE.exit24
 
 bb.m:                                             ; preds = %bb.k
-  %i.ak = load i32, ptr %5, align 4, !tbaa !1887
+  %i.ak = load i32, ptr %5, align 4, !tbaa !1890
   %i.al = lshr i32 %i.ak, 10
   %i.am = and i32 %i.al, 3
   %i.an = zext nneg i32 %i.am to i64
@@ -4173,7 +4157,7 @@ bb.a:
   %.sroa.2.0.extract.trunc.i = trunc nuw i64 %.sroa.2.0.extract.shift.i to i32 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #31
   %.ptr33 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  %i.b = load i32, ptr %2, align 4, !tbaa !1887   ; 8 uses
+  %i.b = load i32, ptr %2, align 4, !tbaa !1890   ; 8 uses
   %i.c = trunc i32 %i.b to i8
   %i.d = and i8 %i.c, 7
   switch i8 %i.d, label %bb.b [
@@ -4284,7 +4268,7 @@ _ZN3fmt3v116detail16do_format_base2eIcjEEPT_iS4_T0_ib.exit8: ; preds = %.split.u
 bb.g:                                             ; preds = %_ZN3fmt3v116detail16do_format_base2eIcjEEPT_iS4_T0_ib.exit8
   %gepdiff = sub nsw i64 33, %.0.us.i.idx
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.au = load i32, ptr %i.at, align 4, !tbaa !1889
+  %i.au = load i32, ptr %i.at, align 4, !tbaa !1900
   %i.av = sext i32 %i.au to i64
   %i.aw = icmp sge i64 %gepdiff, %i.av
   %i.ax = icmp ne i32 %.sroa.039.0.extract.trunc.i, 0
@@ -4349,7 +4333,7 @@ _ZN3fmt3v116detail17do_format_decimalIcjEEPT_S4_T0_i.exit: ; preds = %bb.d, %bb.
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.bv = load i32, ptr %i.bu, align 4, !tbaa !1909 ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %i.bx = load i32, ptr %i.bw, align 4, !tbaa !1889 ; 4 uses
+  %i.bx = load i32, ptr %i.bw, align 4, !tbaa !1900 ; 4 uses
   %i.by = add nsw i32 %i.bx, 1
   %i.bz = or i32 %i.by, %i.bv
   %i.ca = icmp eq i32 %i.bz, 0
@@ -4581,7 +4565,7 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !1909
   %i.c = zext i32 %i.b to i64
   %i.d = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 %3) ; 4 uses
-  %i.e = load i32, ptr %1, align 4, !tbaa !1887   ; 2 uses
+  %i.e = load i32, ptr %1, align 4, !tbaa !1890   ; 2 uses
   %i.f = lshr i32 %i.e, 3
   %i.g = and i32 %i.f, 7
   %i.h = zext nneg i32 %i.g to i64
@@ -4796,7 +4780,7 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !1909
   %i.c = zext i32 %i.b to i64
   %i.d = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 %3) ; 4 uses
-  %i.e = load i32, ptr %1, align 4, !tbaa !1887   ; 2 uses
+  %i.e = load i32, ptr %1, align 4, !tbaa !1890   ; 2 uses
   %i.f = lshr i32 %i.e, 3
   %i.g = and i32 %i.f, 7
   %i.h = zext nneg i32 %i.g to i64
@@ -5199,21 +5183,21 @@ begin_hunk_7_@llvm.vector.reduce.add.v4i32
 !1883 = !{!1881, !1879, i64 8}
 !1884 = !{!1881, !1877, i64 16}
 !1885 = !{i64 4}
-!1886 = !{!"_ZTSN3fmt3v1111basic_specsE", !282, i64 0, !281, i64 4}
-!1887 = !{!1886, !282, i64 0}
-!1888 = !{!"_ZTSN3fmt3v1112format_specsE", !1886, i64 0, !282, i64 8, !282, i64 12}
-!1889 = !{!1888, !282, i64 12}
-!1890 = !{!"_ZTSN3fmt3v1117basic_string_viewIcEE", !1587, i64 0, !1589, i64 8}
-!1891 = !{!1890, !1587, i64 0}
-!1892 = !{!1890, !1589, i64 8}
-!1893 = !{!"p1 _ZTSN3fmt3v116detail6bufferIcEE", !1579, i64 0}
+!1886 = !{!"_ZTSN3fmt3v1117basic_string_viewIcEE", !1587, i64 0, !1589, i64 8}
+!1887 = !{!1886, !1587, i64 0}
+!1888 = !{!1886, !1589, i64 8}
+!1889 = !{!"_ZTSN3fmt3v1111basic_specsE", !282, i64 0, !281, i64 4}
+!1890 = !{!1889, !282, i64 0}
+!1891 = !{!"p1 _ZTSN3fmt3v116detail6bufferIcEE", !1579, i64 0}
+!1892 = !{!1891, !1891, i64 0}
+!1893 = !{!"_ZTSN3fmt3v1111arg_id_kindE", !281, i64 0}
 !1894 = !{!1893, !1893, i64 0}
-!1895 = !{!"_ZTSN3fmt3v1111arg_id_kindE", !281, i64 0}
-!1896 = !{!1895, !1895, i64 0}
-!1897 = !{!"_ZTSN3fmt3v1113parse_contextIcEE", !1890, i64 0, !282, i64 16}
-!1898 = !{!1897, !282, i64 16}
-!1899 = !{!"p1 _ZTSN3fmt3v1113parse_contextIcEE", !1579, i64 0}
-!1900 = !{!"p1 _ZTSN3fmt3v116detail7arg_refIcEE", !1579, i64 0}
+!1895 = !{!"_ZTSN3fmt3v1113parse_contextIcEE", !1886, i64 0, !282, i64 16}
+!1896 = !{!1895, !282, i64 16}
+!1897 = !{!"p1 _ZTSN3fmt3v1113parse_contextIcEE", !1579, i64 0}
+!1898 = !{!"p1 _ZTSN3fmt3v116detail7arg_refIcEE", !1579, i64 0}
+!1899 = !{!"_ZTSN3fmt3v1112format_specsE", !1889, i64 0, !282, i64 8, !282, i64 12}
+!1900 = !{!1899, !282, i64 12}
 !1901 = !{!1616, !1616, i64 0}
 !1902 = !{!"_ZTSN3fmt3v116detail6bufferIcEE", !1587, i64 0, !1589, i64 8, !1589, i64 16, !1579, i64 24}
 !1903 = !{!1902, !1587, i64 0}
@@ -5222,10 +5206,10 @@ begin_hunk_7_@llvm.vector.reduce.add.v4i32
 !1906 = !{!1902, !1579, i64 24}
 !1907 = !{!"_ZTSN3fmt3v116detail15counting_bufferIcEE", !1902, i64 0, !281, i64 32, !1589, i64 288}
 !1908 = !{!1907, !1589, i64 288}
-!1909 = !{!1888, !282, i64 8}
+!1909 = !{!1899, !282, i64 8}
 !1910 = !{!"branch_weights", i32 16, i32 112}
 !1911 = !{!"llvm.loop.unroll.disable"}
-!1912 = !{!"_ZTSZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS4_E_", !1612, i64 0, !1890, i64 8, !1587, i64 24, !1589, i64 32}
+!1912 = !{!"_ZTSZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEEUlS4_E_", !1612, i64 0, !1886, i64 8, !1587, i64 24, !1589, i64 32}
 !1913 = !{!1912, !1612, i64 0}
 !1914 = !{!1912, !1587, i64 24}
 !1915 = !{!1912, !1589, i64 32}
@@ -5628,14 +5612,14 @@ begin_hunk_8_@llvm.vector.reduce.add.v4i32
 !4106 = distinct !{!4106, !1647}
 !4107 = !{i64 -3263012218086192966}
 !4108 = !{i64 4469525349583656311}
-!4109 = !{!1899, !1899, i64 0}
-!4110 = !{!1900, !1900, i64 0}
+!4109 = !{!1897, !1897, i64 0}
+!4110 = !{!1898, !1898, i64 0}
 !4111 = distinct !{!4111, !1647}
 !4112 = !{i64 -5411142004774214478}
-!4113 = !{!"_ZTSN3fmt3v116detail20dynamic_spec_handlerIcEE", !1899, i64 0, !1900, i64 8, !1579, i64 16}
-!4114 = !{!4113, !1900, i64 8}
+!4113 = !{!"_ZTSN3fmt3v116detail20dynamic_spec_handlerIcEE", !1897, i64 0, !1898, i64 8, !1579, i64 16}
+!4114 = !{!4113, !1898, i64 8}
 !4115 = !{!4113, !1579, i64 16}
-!4116 = !{!4113, !1899, i64 0}
+!4116 = !{!4113, !1897, i64 0}
 !4117 = distinct !{!4117, !1647}
 !4118 = distinct !{!4118, !1647, !1757, !1758}
 !4119 = distinct !{!4119, !1647, !1757, !1758}

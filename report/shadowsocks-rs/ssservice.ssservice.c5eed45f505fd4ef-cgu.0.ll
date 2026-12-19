@@ -205,10 +205,10 @@ bb.k:                                             ; preds = %bb.i
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cj, i64 2
   %i.cu = load i8, ptr %i.ct, align 1, !range !180, !noundef !177
   %i.cv = trunc nuw i8 %i.cu to i1
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 144 ; 2 uses
   br i1 %i.cv, label %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit.i, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 144
   store i16 0, ptr %2, align 8, !noalias !68180
   %.sroa.7.0..sroa_idx190.i = getelementptr inbounds nuw i8, ptr %0, i64 146
   store i8 %.sroa.7.0.copyload.i, ptr %.sroa.7.0..sroa_idx190.i, align 2, !noalias !68180
@@ -247,11 +247,12 @@ bb.l:                                             ; preds = %bb.k
   br label %.thread.i
 
 _RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit.i: ; preds = %bb.k
+  %.sroa.7316.1..sroa_idx317.i = getelementptr inbounds nuw i8, ptr %0, i64 152
+  %i.cw = getelementptr inbounds nuw i8, ptr %0, i64 144
   call void @llvm.experimental.noalias.scope.decl(metadata !68181)
-  %i.cw = getelementptr inbounds nuw i8, ptr %0, i64 148
-  %.sroa.7316.sroa.4.0..sroa.7316.1..sroa_idx317.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 158
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(10) %i.cw, i8 0, i64 10, i1 false), !noalias !68180
-  store i16 -1, ptr %.sroa.7316.sroa.4.0..sroa.7316.1..sroa_idx317.sroa_idx.i, align 2, !alias.scope !68182, !noalias !68180
+  %.sroa.7316.sroa.4.0..sroa.7316.1..sroa_idx317.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 148
+  store i32 0, ptr %.sroa.7316.sroa.4.0..sroa.7316.1..sroa_idx317.sroa_idx.i, align 4, !alias.scope !68182, !noalias !68180
+  store i64 -281474976710656, ptr %.sroa.7316.1..sroa_idx317.i, align 8, !noalias !68180
   %.sroa.7316.sroa.6.0..sroa.7316.1..sroa_idx317.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i8 %.sroa.7.0.copyload.i, ptr %.sroa.7316.sroa.6.0..sroa.7316.1..sroa_idx317.sroa_idx.i, align 8, !alias.scope !68182, !noalias !68180
   %.sroa.7316.sroa.7.0..sroa.7316.1..sroa_idx317.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 161
@@ -266,7 +267,7 @@ _RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit.i: ; pre
   store i32 0, ptr %.sroa.5.0..sroa_idx.i67.i, align 8, !alias.scope !68183, !noalias !68180
   %.sroa.6.0..sroa_idx.i68.i = getelementptr inbounds nuw i8, ptr %0, i64 172
   store i16 %.sroa.13.0.copyload.i, ptr %.sroa.6.0..sroa_idx.i68.i, align 4, !alias.scope !68183, !noalias !68180
-  store i16 1, ptr %2, align 8, !alias.scope !68183, !noalias !68180
+  store i16 1, ptr %i.cw, align 8, !alias.scope !68183, !noalias !68180
   br label %.thread.i
 
 .thread.i:                                        ; preds = %.critedge.i, %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit83.i, %bb.o, %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit.i, %bb.l
@@ -669,7 +670,6 @@ _RNvXsu_NtCsgCecv3eZDcN_5alloc4syncINtB5_3ArcNtNtNtNtNtNtNtCs8UFHSMUhzWe_19shado
   %.sroa.3.sroa.4.0.copyload.i = load i16, ptr %.sroa.3.sroa.4.0..sroa.3.0..sroa_idx.sroa_idx.i, align 2, !noalias !68180 ; 3 uses
   %i.gs = lshr i16 %.sroa.3.sroa.4.0.copyload.i, 8
   %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %.sroa.3.sroa.12.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 102
   %i.gt = load <8 x i8>, ptr %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68180 ; 2 uses
   %.sroa.3.sroa.14.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 2 uses
   %.sroa.3.sroa.14.0.copyload.i = load i32, ptr %.sroa.3.sroa.14.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68180
@@ -1072,9 +1072,8 @@ bb.cz:                                            ; preds = %.critedge450.i
   br label %.thread669.i
 
 _RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit169.i: ; preds = %bb.cw
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i, i8 0, i64 6, i1 false), !noalias !68180
   store i64 1, ptr %i.gr, align 8, !noalias !68180
-  store i16 -1, ptr %.sroa.3.sroa.12.0..sroa.3.0..sroa_idx.sroa_idx.i, align 2, !noalias !68180
+  store i64 -281474976710656, ptr %.sroa.3.sroa.6.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68180
   store i16 %.sroa.3.sroa.0.0.copyload.i, ptr %.sroa.3.sroa.14.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !68180
   %.sroa.7390.sroa.8.0..sroa.7390.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 106
   store i8 %.sroa.3.sroa.2.0.copyload.i, ptr %.sroa.7390.sroa.8.0..sroa.7390.0..sroa_idx.sroa_idx.i, align 2, !noalias !68180

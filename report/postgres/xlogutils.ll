@@ -60,7 +60,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call i64 @hash_get_num_entries(ptr noundef nonnull %i.a) #7
+  %i.b = tail call i64 @hash_get_num_entries(ptr noundef nonnull %i.a) #6
   %i.c = icmp sgt i64 %i.b, 0
   br i1 %i.c, label %bb.d, label %bb.c
 
@@ -79,14 +79,14 @@ define dso_local void @XLogCheckInvalidPages() local_unnamed_addr #0 {
 bb.a:
   %0 = alloca %struct.RelPathStr, align 1         ; 4 uses
   %1 = alloca %struct.HASH_SEQ_STATUS, align 8    ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #6
   %i.a = load ptr, ptr @invalid_page_tab, align 8 ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @hash_seq_init(ptr noundef nonnull %1, ptr noundef nonnull %i.a) #7
-  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %1) #7 ; 2 uses
+  call void @hash_seq_init(ptr noundef nonnull %1, ptr noundef nonnull %i.a) #6
+  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %1) #6 ; 2 uses
   %.not8 = icmp eq ptr %i.c, null
   br i1 %.not8, label %.critedge, label %.lr.ph
 
@@ -104,22 +104,22 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.023.0.extract.trunc.i = trunc i64 %.sroa.0.0.copyload to i32
   %.sroa.224.0.extract.shift.i = lshr i64 %.sroa.0.0.copyload, 32
   %.sroa.224.0.extract.trunc.i = trunc nuw i64 %.sroa.224.0.extract.shift.i to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %0) #7
-  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %0, i32 noundef %.sroa.224.0.extract.trunc.i, i32 noundef %.sroa.023.0.extract.trunc.i, i32 noundef %.sroa.2.0.copyload, i32 noundef -1, i32 noundef %i.f) #7
-  %i.k = call zeroext i1 @errstart(i32 noundef 19, ptr noundef null) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %0) #6
+  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %0, i32 noundef %.sroa.224.0.extract.trunc.i, i32 noundef %.sroa.023.0.extract.trunc.i, i32 noundef %.sroa.2.0.copyload, i32 noundef -1, i32 noundef %i.f) #6
+  %i.k = call zeroext i1 @errstart(i32 noundef 19, ptr noundef null) #6
   br i1 %i.k, label %.sink.split.i, label %report_invalid_page.exit
 
 .sink.split.i:                                    ; preds = %.lr.ph
   %i.l = trunc nuw i8 %i.j to i1                  ; 2 uses
   %..i = select i1 %i.l, i32 93, i32 96
   %.str.12..str.13.i = select i1 %i.l, ptr @.str.12, ptr @.str.13
-  %i.m = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i, i32 noundef %i.h, ptr noundef nonnull %0) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i, ptr noundef nonnull @__func__.report_invalid_page) #7
+  %i.m = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i, i32 noundef %i.h, ptr noundef nonnull %0) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i, ptr noundef nonnull @__func__.report_invalid_page) #6
   br label %report_invalid_page.exit
 
 report_invalid_page.exit:                         ; preds = %.lr.ph, %.sink.split.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %0) #7
-  %i.n = call ptr @hash_seq_search(ptr noundef nonnull %1) #7 ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %0) #6
+  %i.n = call ptr @hash_seq_search(ptr noundef nonnull %1) #6 ; 2 uses
   %.not = icmp eq ptr %i.n, null
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !7
 
@@ -127,22 +127,22 @@ report_invalid_page.exit:                         ; preds = %.lr.ph, %.sink.spli
   %i.o = load i8, ptr @ignore_invalid_pages, align 1, !range !4, !noundef !5
   %i.p = trunc nuw i8 %i.o to i1
   %i.q = select i1 %i.p, i32 19, i32 24
-  %i.r = call zeroext i1 @errstart(i32 noundef %i.q, ptr noundef null) #7
+  %i.r = call zeroext i1 @errstart(i32 noundef %i.q, ptr noundef null) #6
   br i1 %i.r, label %bb.c, label %.critedge
 
 bb.c:                                             ; preds = %._crit_edge
-  %i.s = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 258, ptr noundef nonnull @__func__.XLogCheckInvalidPages) #7
+  %i.s = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 258, ptr noundef nonnull @__func__.XLogCheckInvalidPages) #6
   br label %.critedge
 
 .critedge:                                        ; preds = %._crit_edge, %bb.c, %bb.b
   %i.t = load ptr, ptr @invalid_page_tab, align 8
-  call void @hash_destroy(ptr noundef %i.t) #7
+  call void @hash_destroy(ptr noundef %i.t) #6
   store ptr null, ptr @invalid_page_tab, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %.critedge
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #6
   ret void
 }
 
@@ -183,18 +183,18 @@ bb.a:
   %i.c = alloca i32, align 4                      ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.e = load i64, ptr %i.d, align 8              ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #7
-  %i.f = call zeroext i1 @XLogRecGetBlockTagExtended(ptr noundef %0, i8 noundef zeroext %1, ptr noundef nonnull %5, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #6
+  %i.f = call zeroext i1 @XLogRecGetBlockTagExtended(ptr noundef %0, i8 noundef zeroext %1, ptr noundef nonnull %5, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #6
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.g = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #8 ; 0 uses
+  %i.g = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #7 ; 0 uses
   %i.h = zext i8 %1 to i32
-  %i.i = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.2, i32 noundef %i.h) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 381, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #7
+  %i.i = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.2, i32 noundef %i.h) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 381, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #6
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -213,9 +213,9 @@ bb.c:                                             ; preds = %bb.a
   br i1 %or.cond, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.t = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #8 ; 0 uses
-  %i.u = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.3) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 391, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #7
+  %i.t = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #7 ; 0 uses
+  %i.u = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.3) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 391, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #6
   unreachable
 
 bb.e:                                             ; preds = %bb.c
@@ -223,9 +223,9 @@ bb.e:                                             ; preds = %bb.c
   br i1 %or.cond4, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.v = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #8 ; 0 uses
-  %i.w = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.4) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 393, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #7
+  %i.v = call zeroext i1 @errstart_cold(i32 noundef 24, ptr noundef null) #7 ; 0 uses
+  %i.w = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.4) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 393, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #6
   unreachable
 
 bb.g:                                             ; preds = %bb.e
@@ -265,16 +265,16 @@ bb.j:                                             ; preds = %bb.h
 
 BufferGetPage.exit:                               ; preds = %bb.i, %bb.j
   %.0.i.i = phi ptr [ %i.ak, %bb.i ], [ %i.ap, %bb.j ] ; 3 uses
-  %i.aq = call zeroext i1 @RestoreBlockImage(ptr noundef nonnull %0, i8 noundef zeroext %1, ptr noundef %.0.i.i) #7
+  %i.aq = call zeroext i1 @RestoreBlockImage(ptr noundef nonnull %0, i8 noundef zeroext %1, ptr noundef %.0.i.i) #6
   br i1 %i.aq, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %BufferGetPage.exit
-  %i.ar = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.as = call i32 @errcode(i32 noundef 2600) #7  ; 0 uses
+  %i.ar = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.as = call i32 @errcode(i32 noundef 2600) #6  ; 0 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 1304
   %i.au = load ptr, ptr %i.at, align 8
-  %i.av = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.5, ptr noundef %i.au) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 406, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #7
+  %i.av = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.5, ptr noundef %i.au) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 406, ptr noundef nonnull @__func__.XLogReadBufferForRedoExtended) #6
   unreachable
 
 bb.l:                                             ; preds = %BufferGetPage.exit
@@ -290,14 +290,14 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.az = load i32, ptr %4, align 4
-  call void @MarkBufferDirty(i32 noundef %i.az) #7
+  call void @MarkBufferDirty(i32 noundef %i.az) #6
   %i.ba = load i32, ptr %i.a, align 4
   %i.bb = icmp eq i32 %i.ba, 3
   br i1 %i.bb, label %bb.o, label %bb.x
 
 bb.o:                                             ; preds = %bb.n
   %i.bc = load i32, ptr %4, align 4
-  call void @FlushOneBuffer(i32 noundef %i.bc) #7
+  call void @FlushOneBuffer(i32 noundef %i.bc) #6
   br label %bb.x
 
 bb.p:                                             ; preds = %bb.g
@@ -319,11 +319,11 @@ bb.r:                                             ; preds = %bb.q
   br i1 %3, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
-  call void @LockBufferForCleanup(i32 noundef %i.be) #7
+  call void @LockBufferForCleanup(i32 noundef %i.be) #6
   br label %thread-pre-split
 
 bb.t:                                             ; preds = %bb.r
-  call void @LockBufferInternal(i32 noundef %i.be, i32 noundef 3) #7
+  call void @LockBufferInternal(i32 noundef %i.be, i32 noundef 3) #6
   br label %thread-pre-split
 
 thread-pre-split:                                 ; preds = %bb.t, %bb.s
@@ -361,10 +361,10 @@ BufferGetPage.exit46:                             ; preds = %bb.v, %bb.w
 
 bb.x:                                             ; preds = %bb.p, %BufferGetPage.exit46, %bb.n, %bb.o
   %.0 = phi i32 [ 2, %bb.o ], [ %., %BufferGetPage.exit46 ], [ 2, %bb.n ], [ 3, %bb.p ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   ret i32 %.0
 }
 
@@ -372,10 +372,10 @@ bb.x:                                             ; preds = %bb.p, %BufferGetPag
 define dso_local i32 @XLogInitBufferForRedo(ptr noundef %0, i8 noundef zeroext %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.b = call i32 @XLogReadBufferForRedoExtended(ptr noundef %0, i8 noundef zeroext %1, i32 noundef 1, i1 noundef zeroext false, ptr noundef nonnull %i.a) ; 0 uses
   %i.c = load i32, ptr %i.a, align 4
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   ret i32 %i.c
 }
 
@@ -383,18 +383,18 @@ bb.a:
 define dso_local void @XLogFlushBufferForRedoIfInit(ptr noundef %0, i8 noundef zeroext %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
-  call void @XLogRecGetBlockTag(ptr noundef %0, i8 noundef zeroext %1, ptr noundef null, ptr noundef nonnull %i.a, ptr noundef null) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
+  call void @XLogRecGetBlockTag(ptr noundef %0, i8 noundef zeroext %1, ptr noundef null, ptr noundef nonnull %i.a, ptr noundef null) #6
   %i.b = load i32, ptr %i.a, align 4
   %i.c = icmp eq i32 %i.b, 3
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  call void @FlushOneBuffer(i32 noundef %2) #7
+  call void @FlushOneBuffer(i32 noundef %2) #6
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   ret void
 }
 
@@ -407,20 +407,20 @@ declare zeroext i1 @XLogRecGetBlockTagExtended(ptr noundef, i8 noundef zeroext, 
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @XLogReadBufferExtended(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
-  %6 = alloca %struct.BufferManagerRelation, align 8 ; 5 uses
+  %6 = alloca %struct.BufferManagerRelation, align 8 ; 4 uses
   %i.a = icmp ne i32 %5, 0
   %i.b = icmp eq i32 %4, 0                        ; 3 uses
   %or.cond = and i1 %i.b, %i.a
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call zeroext i1 @ReadRecentBuffer(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i32 noundef %5) #7
+  %i.c = tail call zeroext i1 @ReadRecentBuffer(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i32 noundef %5) #6
   br i1 %i.c, label %.thread, label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %i.d = tail call ptr @smgropen(i64 %0, i32 %1, i32 noundef -1) #7 ; 3 uses
-  tail call void @smgrcreate(ptr noundef %i.d, i32 noundef %2, i1 noundef zeroext true) #7
-  %i.e = tail call i32 @smgrnblocks(ptr noundef %i.d, i32 noundef %2) #7
+  %i.d = tail call ptr @smgropen(i64 %0, i32 %1, i32 noundef -1) #6 ; 3 uses
+  tail call void @smgrcreate(ptr noundef %i.d, i32 noundef %2, i1 noundef zeroext true) #6
+  %i.e = tail call i32 @smgrnblocks(ptr noundef %i.d, i32 noundef %2) #6
   %i.f = icmp ult i32 %3, %i.e
   br i1 %i.f, label %bb.g, label %bb.d
 
@@ -440,15 +440,13 @@ bb.f:                                             ; preds = %bb.d
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 8
   store ptr %i.d, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i8 112, ptr %i.i, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %7, i8 0, i64 7, i1 false)
+  store i64 112, ptr %i.i, align 8
   %i.j = add i32 %3, 1
-  %i.k = tail call i32 @ExtendBufferedRelTo(ptr noundef nonnull byval(%struct.BufferManagerRelation) align 8 %6, i32 noundef %2, ptr noundef null, i32 noundef 3, i32 noundef %i.j, i32 noundef %4) #7
+  %i.k = tail call i32 @ExtendBufferedRelTo(ptr noundef nonnull byval(%struct.BufferManagerRelation) align 8 %6, i32 noundef %2, ptr noundef null, i32 noundef 3, i32 noundef %i.j, i32 noundef %4) #6
   br label %.critedge
 
 bb.g:                                             ; preds = %bb.c
-  %i.l = tail call i32 @ReadBufferWithoutRelcache(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, ptr noundef null, i1 noundef zeroext true) #7 ; 2 uses
+  %i.l = tail call i32 @ReadBufferWithoutRelcache(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, ptr noundef null, i1 noundef zeroext true) #6 ; 2 uses
   br i1 %i.b, label %.thread, label %.critedge
 
 .thread:                                          ; preds = %bb.b, %bb.g
@@ -480,7 +478,7 @@ BufferGetPage.exit:                               ; preds = %bb.h, %bb.i
   br i1 %i.y, label %bb.j, label %.critedge
 
 bb.j:                                             ; preds = %BufferGetPage.exit
-  tail call void @ReleaseBuffer(i32 noundef %.05256) #7
+  tail call void @ReleaseBuffer(i32 noundef %.05256) #6
   tail call fastcc void @log_invalid_page(i64 %0, i32 %1, i32 noundef %2, i32 noundef %3, i1 noundef zeroext true)
   br label %.critedge
 
@@ -516,8 +514,8 @@ bb.a:
   %i.a = alloca i8, align 1                       ; 4 uses
   %8 = alloca %struct.HASHCTL, align 8            ; 5 uses
   %i.b = zext i1 %4 to i8
-  call void @llvm.lifetime.start.p0(ptr nonnull %7) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.c = load i8, ptr @reachedConsistency, align 1, !range !4, !noundef !5
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.b, label %bb.d
@@ -526,53 +524,53 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.023.0.extract.trunc.i = trunc i64 %0 to i32
   %.sroa.224.0.extract.shift.i = lshr i64 %0, 32
   %.sroa.224.0.extract.trunc.i = trunc nuw i64 %.sroa.224.0.extract.shift.i to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #7
-  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %6, i32 noundef %.sroa.224.0.extract.trunc.i, i32 noundef %.sroa.023.0.extract.trunc.i, i32 noundef %1, i32 noundef -1, i32 noundef %2) #7
-  %i.e = call zeroext i1 @errstart(i32 noundef 19, ptr noundef null) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #6
+  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %6, i32 noundef %.sroa.224.0.extract.trunc.i, i32 noundef %.sroa.023.0.extract.trunc.i, i32 noundef %1, i32 noundef -1, i32 noundef %2) #6
+  %i.e = call zeroext i1 @errstart(i32 noundef 19, ptr noundef null) #6
   br i1 %i.e, label %.sink.split.i, label %report_invalid_page.exit
 
 .sink.split.i:                                    ; preds = %bb.b
   %..i = select i1 %4, i32 93, i32 96
   %.str.12..str.13.i = select i1 %4, ptr @.str.12, ptr @.str.13
-  %i.f = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i, i32 noundef %3, ptr noundef nonnull %6) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i, ptr noundef nonnull @__func__.report_invalid_page) #7
+  %i.f = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i, i32 noundef %3, ptr noundef nonnull %6) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i, ptr noundef nonnull @__func__.report_invalid_page) #6
   br label %report_invalid_page.exit
 
 report_invalid_page.exit:                         ; preds = %bb.b, %.sink.split.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #6
   %i.g = load i8, ptr @ignore_invalid_pages, align 1, !range !4, !noundef !5
   %i.h = trunc nuw i8 %i.g to i1
   %i.i = select i1 %i.h, i32 19, i32 24
-  %i.j = call zeroext i1 @errstart(i32 noundef %i.i, ptr noundef null) #7
+  %i.j = call zeroext i1 @errstart(i32 noundef %i.i, ptr noundef null) #6
   br i1 %i.j, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %report_invalid_page.exit
-  %i.k = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 120, ptr noundef nonnull @__func__.log_invalid_page) #7
+  %i.k = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 120, ptr noundef nonnull @__func__.log_invalid_page) #6
   br label %bb.d
 
 bb.d:                                             ; preds = %report_invalid_page.exit, %bb.c, %bb.a
-  %i.l = call zeroext i1 @message_level_is_interesting(i32 noundef 14) #7
+  %i.l = call zeroext i1 @message_level_is_interesting(i32 noundef 14) #6
   br i1 %i.l, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
   %.sroa.023.0.extract.trunc.i15 = trunc i64 %0 to i32
   %.sroa.224.0.extract.shift.i16 = lshr i64 %0, 32
   %.sroa.224.0.extract.trunc.i17 = trunc nuw i64 %.sroa.224.0.extract.shift.i16 to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
-  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %5, i32 noundef %.sroa.224.0.extract.trunc.i17, i32 noundef %.sroa.023.0.extract.trunc.i15, i32 noundef %1, i32 noundef -1, i32 noundef %2) #7
-  %i.m = call zeroext i1 @errstart(i32 noundef 14, ptr noundef null) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
+  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %5, i32 noundef %.sroa.224.0.extract.trunc.i17, i32 noundef %.sroa.023.0.extract.trunc.i15, i32 noundef %1, i32 noundef -1, i32 noundef %2) #6
+  %i.m = call zeroext i1 @errstart(i32 noundef 14, ptr noundef null) #6
   br i1 %i.m, label %.sink.split.i18, label %report_invalid_page.exit21
 
 .sink.split.i18:                                  ; preds = %bb.e
   %..i19 = select i1 %4, i32 93, i32 96
   %.str.12..str.13.i20 = select i1 %4, ptr @.str.12, ptr @.str.13
-  %i.n = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i20, i32 noundef %3, ptr noundef nonnull %5) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i19, ptr noundef nonnull @__func__.report_invalid_page) #7
+  %i.n = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull %.str.12..str.13.i20, i32 noundef %3, ptr noundef nonnull %5) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef %..i19, ptr noundef nonnull @__func__.report_invalid_page) #6
   br label %report_invalid_page.exit21
 
 report_invalid_page.exit21:                       ; preds = %bb.e, %.sink.split.i18
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   br label %bb.f
 
 bb.f:                                             ; preds = %report_invalid_page.exit21, %bb.d
@@ -581,14 +579,14 @@ bb.f:                                             ; preds = %report_invalid_page
   br i1 %i.p, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  call void @llvm.lifetime.start.p0(ptr nonnull %8) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %8) #6
   %i.q = getelementptr inbounds nuw i8, ptr %8, i64 8
   store i64 20, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 16
   store i64 24, ptr %i.r, align 8
-  %i.s = call ptr @hash_create(ptr noundef nonnull @.str.14, i64 noundef 100, ptr noundef nonnull %8, i32 noundef 40) #7 ; 2 uses
+  %i.s = call ptr @hash_create(ptr noundef nonnull @.str.14, i64 noundef 100, ptr noundef nonnull %8, i32 noundef 40) #6 ; 2 uses
   store ptr %i.s, ptr @invalid_page_tab, align 8
-  call void @llvm.lifetime.end.p0(ptr nonnull %8) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %8) #6
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -600,7 +598,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   store i32 %2, ptr %i.u, align 4
   %i.v = getelementptr inbounds nuw i8, ptr %7, i64 16
   store i32 %3, ptr %i.v, align 8
-  %i.w = call ptr @hash_search(ptr noundef %i.t, ptr noundef nonnull %7, i32 noundef 1, ptr noundef nonnull %i.a) #7
+  %i.w = call ptr @hash_search(ptr noundef %i.t, ptr noundef nonnull %7, i32 noundef 1, ptr noundef nonnull %i.a) #6
   %i.x = load i8, ptr %i.a, align 1, !range !4, !noundef !5
   %i.y = trunc nuw i8 %i.x to i1
   br i1 %i.y, label %bb.j, label %bb.i
@@ -611,15 +609,12 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.h, %bb.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %7) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #6
   ret void
 }
 
 declare i32 @ExtendBufferedRelTo(ptr noundef byval(%struct.BufferManagerRelation) align 8, i32 noundef, ptr noundef, i32 noundef, i32 noundef, i32 noundef) local_unnamed_addr #1
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
 
 declare void @ReleaseBuffer(i32 noundef) local_unnamed_addr #1
 
@@ -628,7 +623,7 @@ define dso_local noundef ptr @CreateFakeRelcacheEntry(i64 %0, i32 %1) local_unna
 bb.a:
   %.sroa.013.sroa.3.0.extract.shift = lshr i64 %0, 32
   %.sroa.013.sroa.3.0.extract.trunc = trunc nuw i64 %.sroa.013.sroa.3.0.extract.shift to i32
-  %i.a = tail call ptr @palloc0(i64 noundef 632) #7 ; 11 uses
+  %i.a = tail call ptr @palloc0(i64 noundef 632) #6 ; 11 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 488
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 56
   store ptr %i.b, ptr %i.c, align 8
@@ -640,12 +635,12 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 606
   store i8 112, ptr %i.e, align 2
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 492
-  %i.g = tail call i32 (ptr, ptr, ...) @pg_sprintf(ptr noundef nonnull %i.f, ptr noundef nonnull @.str.6, i32 noundef %1) #7 ; 0 uses
+  %i.g = tail call i32 (ptr, ptr, ...) @pg_sprintf(ptr noundef nonnull %i.f, ptr noundef nonnull @.str.6, i32 noundef %1) #6 ; 0 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 76
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   store i32 %.sroa.013.sroa.3.0.extract.trunc, ptr %i.i, align 8
   store i32 %1, ptr %i.h, align 4
-  %i.j = tail call ptr @smgropen(i64 %0, i32 %1, i32 noundef -1) #7
+  %i.j = tail call ptr @smgropen(i64 %0, i32 %1, i32 noundef -1) #6
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr %i.j, ptr %i.k, align 8
   ret ptr %i.a
@@ -658,7 +653,7 @@ declare i32 @pg_sprintf(ptr noundef, ptr noundef, ...) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define dso_local void @FreeFakeRelcacheEntry(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  tail call void @pfree(ptr noundef %0) #7
+  tail call void @pfree(ptr noundef %0) #6
   ret void
 }
 
@@ -679,14 +674,14 @@ bb.a:
   %.sroa.012.0.extract.trunc = trunc i64 %0 to i32
   %.sroa.213.0.extract.shift = lshr i64 %0, 32
   %.sroa.213.0.extract.trunc = trunc nuw i64 %.sroa.213.0.extract.shift to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   %i.a = load ptr, ptr @invalid_page_tab, align 8 ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @hash_seq_init(ptr noundef nonnull %4, ptr noundef nonnull %i.a) #7
-  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %4) #7 ; 2 uses
+  call void @hash_seq_init(ptr noundef nonnull %4, ptr noundef nonnull %i.a) #6
+  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %4) #6 ; 2 uses
   %.not17 = icmp eq ptr %i.c, null
   br i1 %.not17, label %.loopexit, label %.lr.ph
 
@@ -721,40 +716,40 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not16, label %bb.k, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.r = call zeroext i1 @errstart(i32 noundef 13, ptr noundef null) #7
+  %i.r = call zeroext i1 @errstart(i32 noundef 13, ptr noundef null) #6
   br i1 %i.r, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
   %i.s = load i32, ptr %i.p, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
   %i.t = load i32, ptr %i.h, align 4
   %i.u = load i32, ptr %i.d, align 4
   %i.v = load i32, ptr %i.e, align 4
-  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %5, i32 noundef %i.t, i32 noundef %i.u, i32 noundef %i.v, i32 noundef -1, i32 noundef %2) #7
-  %i.w = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.15, i32 noundef %i.s, ptr noundef nonnull %5) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 184, ptr noundef nonnull @__func__.forget_invalid_pages) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
+  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %5, i32 noundef %i.t, i32 noundef %i.u, i32 noundef %i.v, i32 noundef -1, i32 noundef %2) #6
+  %i.w = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.15, i32 noundef %i.s, ptr noundef nonnull %5) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 184, ptr noundef nonnull @__func__.forget_invalid_pages) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
   %i.x = load ptr, ptr @invalid_page_tab, align 8
-  %i.y = call ptr @hash_search(ptr noundef %i.x, ptr noundef nonnull %i.d, i32 noundef 2, ptr noundef null) #7
+  %i.y = call ptr @hash_search(ptr noundef %i.x, ptr noundef nonnull %i.d, i32 noundef 2, ptr noundef null) #6
   %i.z = icmp eq ptr %i.y, null
   br i1 %i.z, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %i.aa = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.ab = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.16) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 189, ptr noundef nonnull @__func__.forget_invalid_pages) #7
+  %i.aa = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.ab = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.16) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 189, ptr noundef nonnull @__func__.forget_invalid_pages) #6
   unreachable
 
 bb.k:                                             ; preds = %bb.i, %bb.f, %bb.e, %bb.d, %bb.c, %.lr.ph
-  %i.ac = call ptr @hash_seq_search(ptr noundef nonnull %4) #7 ; 2 uses
+  %i.ac = call ptr @hash_seq_search(ptr noundef nonnull %4) #6 ; 2 uses
   %.not = icmp eq ptr %i.ac, null
   br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !8
 
 .loopexit:                                        ; preds = %bb.k, %bb.b, %bb.a
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #6
   ret void
 }
 
@@ -763,15 +758,15 @@ define dso_local void @XLogDropDatabase(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.HASH_SEQ_STATUS, align 8    ; 5 uses
   %2 = alloca %struct.RelPathStr, align 1         ; 4 uses
-  tail call void @smgrdestroyall() #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
+  tail call void @smgrdestroyall() #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #6
   %i.a = load ptr, ptr @invalid_page_tab, align 8 ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %forget_invalid_pages_db.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @hash_seq_init(ptr noundef nonnull %1, ptr noundef nonnull %i.a) #7
-  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %1) #7 ; 2 uses
+  call void @hash_seq_init(ptr noundef nonnull %1, ptr noundef nonnull %i.a) #6
+  %i.c = call ptr @hash_seq_search(ptr noundef nonnull %1) #6 ; 2 uses
   %.not8.i = icmp eq ptr %i.c, null
   br i1 %.not8.i, label %forget_invalid_pages_db.exit, label %.lr.ph.i
 
@@ -783,44 +778,44 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.g, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %.lr.ph.i
-  %i.h = call zeroext i1 @errstart(i32 noundef 13, ptr noundef null) #7
+  %i.h = call zeroext i1 @errstart(i32 noundef 13, ptr noundef null) #6
   br i1 %i.h, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.j = load i32, ptr %i.i, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
   %i.k = load i32, ptr %i.e, align 4
   %i.l = load i32, ptr %i.d, align 4
   %i.m = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.n = load i32, ptr %i.m, align 4
   %i.o = getelementptr inbounds nuw i8, ptr %i.d, i64 12
   %i.p = load i32, ptr %i.o, align 4
-  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %2, i32 noundef %i.k, i32 noundef %i.l, i32 noundef %i.n, i32 noundef -1, i32 noundef %i.p) #7
-  %i.q = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.15, i32 noundef %i.j, ptr noundef nonnull %2) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 212, ptr noundef nonnull @__func__.forget_invalid_pages_db) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #7
+  call void @GetRelationPath(ptr dead_on_unwind nonnull writable sret(%struct.RelPathStr) align 1 %2, i32 noundef %i.k, i32 noundef %i.l, i32 noundef %i.n, i32 noundef -1, i32 noundef %i.p) #6
+  %i.q = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.15, i32 noundef %i.j, ptr noundef nonnull %2) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 212, ptr noundef nonnull @__func__.forget_invalid_pages_db) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.r = load ptr, ptr @invalid_page_tab, align 8
-  %i.s = call ptr @hash_search(ptr noundef %i.r, ptr noundef nonnull %i.d, i32 noundef 2, ptr noundef null) #7
+  %i.s = call ptr @hash_search(ptr noundef %i.r, ptr noundef nonnull %i.d, i32 noundef 2, ptr noundef null) #6
   %i.t = icmp eq ptr %i.s, null
   br i1 %i.t, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.u = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.v = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.16) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 217, ptr noundef nonnull @__func__.forget_invalid_pages_db) #7
+  %i.u = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.v = call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.16) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 217, ptr noundef nonnull @__func__.forget_invalid_pages_db) #6
   unreachable
 
 bb.g:                                             ; preds = %bb.e, %.lr.ph.i
-  %i.w = call ptr @hash_seq_search(ptr noundef nonnull %1) #7 ; 2 uses
+  %i.w = call ptr @hash_seq_search(ptr noundef nonnull %1) #6 ; 2 uses
   %.not.i = icmp eq ptr %i.w, null
   br i1 %.not.i, label %forget_invalid_pages_db.exit, label %.lr.ph.i, !llvm.loop !9
 
 forget_invalid_pages_db.exit:                     ; preds = %bb.g, %bb.a, %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #6
   ret void
 }
 
@@ -890,20 +885,20 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ac, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.ad = tail call ptr @readTimeLineHistory(i32 noundef %3) #7 ; 3 uses
+  %i.ad = tail call ptr @readTimeLineHistory(i32 noundef %3) #6 ; 3 uses
   %i.ae = load i32, ptr %i.c, align 4
   %i.af = sext i32 %i.ae to i64                   ; 2 uses
   %i.ag = udiv i64 %1, %i.af
   %i.ah = add i64 %i.ag, 1
   %i.ai = mul i64 %i.ah, %i.af
   %i.aj = add i64 %i.ai, -1
-  %i.ak = tail call i32 @tliOfPointInHistory(i64 noundef %i.aj, ptr noundef %i.ad) #7 ; 2 uses
+  %i.ak = tail call i32 @tliOfPointInHistory(i64 noundef %i.aj, ptr noundef %i.ad) #6 ; 2 uses
   store i32 %i.ak, ptr %i.s, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 1280
-  %i.am = tail call i64 @tliSwitchPoint(i32 noundef %i.ak, ptr noundef %i.ad, ptr noundef nonnull %i.al) #7
+  %i.am = tail call i64 @tliSwitchPoint(i32 noundef %i.ak, ptr noundef %i.ad, ptr noundef nonnull %i.al) #6
   store i64 %i.am, ptr %i.v, align 8
-  tail call void @list_free_deep(ptr noundef %i.ad) #7
-  %i.an = tail call zeroext i1 @errstart(i32 noundef 12, ptr noundef null) #7
+  tail call void @list_free_deep(ptr noundef %i.ad) #6
+  %i.an = tail call zeroext i1 @errstart(i32 noundef 12, ptr noundef null) #6
   br i1 %i.an, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
@@ -912,8 +907,8 @@ bb.h:                                             ; preds = %bb.g
   %i.aq = lshr i64 %i.ap, 32
   %i.ar = trunc nuw i64 %i.aq to i32
   %i.as = trunc i64 %i.ap to i32
-  %i.at = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.7, i32 noundef %i.ao, i32 noundef %i.ar, i32 noundef %i.as) #7 ; 0 uses
-  tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 824, ptr noundef nonnull @__func__.XLogReadDetermineTimeline) #7
+  %i.at = tail call i32 (ptr, ...) @errmsg_internal(ptr noundef nonnull @.str.7, i32 noundef %i.ao, i32 noundef %i.ar, i32 noundef %i.as) #6 ; 0 uses
+  tail call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 824, ptr noundef nonnull @__func__.XLogReadDetermineTimeline) #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f, %bb.d, %bb.c
@@ -933,7 +928,7 @@ define dso_local void @wal_segment_open(ptr nofree noundef captures(none) initia
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 6 uses
   %i.b = load i32, ptr %2, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1204
   %i.d = load i32, ptr %i.c, align 4
   %i.e = sext i32 %i.d to i64
@@ -942,40 +937,40 @@ bb.a:
   %i.h = trunc i64 %i.g to i32
   %i.i = urem i64 %1, %i.f
   %i.j = trunc nuw i64 %i.i to i32
-  %i.k = call i32 (ptr, i64, ptr, ...) @pg_snprintf(ptr noundef nonnull %i.a, i64 noundef 1024, ptr noundef nonnull @.str.17, i32 noundef %i.b, i32 noundef %i.h, i32 noundef %i.j) #7 ; 0 uses
-  %i.l = call i32 @BasicOpenFile(ptr noundef nonnull %i.a, i32 noundef 0) #7 ; 2 uses
+  %i.k = call i32 (ptr, i64, ptr, ...) @pg_snprintf(ptr noundef nonnull %i.a, i64 noundef 1024, ptr noundef nonnull @.str.17, i32 noundef %i.b, i32 noundef %i.h, i32 noundef %i.j) #6 ; 0 uses
+  %i.l = call i32 @BasicOpenFile(ptr noundef nonnull %i.a, i32 noundef 0) #6 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1208
   store i32 %i.l, ptr %i.m, align 8
   %i.n = icmp sgt i32 %i.l, -1
   br i1 %i.n, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   ret void
 
 bb.c:                                             ; preds = %bb.a
-  %i.o = tail call ptr @__errno_location() #9
+  %i.o = tail call ptr @__errno_location() #8
   %i.p = load i32, ptr %i.o, align 4
   %i.q = icmp eq i32 %i.p, 2
-  %i.r = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.s = call i32 @errcode_for_file_access() #7   ; 0 uses
+  %i.r = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.s = call i32 @errcode_for_file_access() #6   ; 0 uses
   br i1 %i.q, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.t = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.8, ptr noundef nonnull %i.a) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 845, ptr noundef nonnull @__func__.wal_segment_open) #7
+  %i.t = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.8, ptr noundef nonnull %i.a) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 845, ptr noundef nonnull @__func__.wal_segment_open) #6
   unreachable
 
 bb.e:                                             ; preds = %bb.c
-  %i.u = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.9, ptr noundef nonnull %i.a) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 850, ptr noundef nonnull @__func__.wal_segment_open) #7
+  %i.u = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.9, ptr noundef nonnull %i.a) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 850, ptr noundef nonnull @__func__.wal_segment_open) #6
   unreachable
 }
 
 declare i32 @BasicOpenFile(ptr noundef, i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
-declare ptr @__errno_location() local_unnamed_addr #5
+declare ptr @__errno_location() local_unnamed_addr #4
 
 declare i32 @errcode_for_file_access() local_unnamed_addr #1
 
@@ -986,7 +981,7 @@ define dso_local void @wal_segment_close(ptr nofree noundef captures(none) %0) l
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1208 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8
-  %i.c = tail call i32 @close(i32 noundef %i.b) #7 ; 0 uses
+  %i.c = tail call i32 @close(i32 noundef %i.b) #6 ; 0 uses
   store i32 -1, ptr %i.a, align 8
   ret void
 }
@@ -1005,24 +1000,24 @@ define internal fastcc i32 @read_local_xlog_page_guts(ptr noundef %0, i64 nounde
 bb.a:
   %5 = alloca %struct.WALReadError, align 8       ; 4 uses
   %i.a = alloca i32, align 4                      ; 12 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.b = sext i32 %2 to i64
   %i.c = add i64 %1, %i.b                         ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 1264 ; 2 uses
   br i1 %4, label %.split.us, label %.split
 
 .split.us:                                        ; preds = %bb.a, %bb.i
-  %i.e = call zeroext i1 @RecoveryInProgress() #7
+  %i.e = call zeroext i1 @RecoveryInProgress() #6
   br i1 %i.e, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %.split.us
-  %i.f = call i64 @GetFlushRecPtr(ptr noundef nonnull %i.a) #7
+  %i.f = call i64 @GetFlushRecPtr(ptr noundef nonnull %i.a) #6
   br label %bb.e
 
 bb.c:                                             ; preds = %.split.us
-  %i.g = call i64 @GetXLogReplayRecPtr(ptr noundef nonnull %i.a) #7 ; 2 uses
-  %i.h = call i32 @GetWALInsertionTimeLineIfSet() #7 ; 2 uses
+  %i.g = call i64 @GetXLogReplayRecPtr(ptr noundef nonnull %i.a) #6 ; 2 uses
+  %i.h = call i32 @GetWALInsertionTimeLineIfSet() #6 ; 2 uses
   %.not.us = icmp eq i32 %i.h, 0
   br i1 %.not.us, label %bb.e, label %bb.d
 
@@ -1049,24 +1044,24 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not35.us, label %bb.i, label %bb.h, !prof !10
 
 bb.h:                                             ; preds = %bb.g
-  call void @ProcessInterrupts() #7
+  call void @ProcessInterrupts() #6
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  call void @pg_usleep(i64 noundef 1000) #7
+  call void @pg_usleep(i64 noundef 1000) #6
   br label %.split.us
 
 .split:                                           ; preds = %bb.a
-  %i.n = tail call zeroext i1 @RecoveryInProgress() #7
+  %i.n = tail call zeroext i1 @RecoveryInProgress() #6
   br i1 %i.n, label %bb.k, label %bb.j
 
 bb.j:                                             ; preds = %.split
-  %i.o = call i64 @GetFlushRecPtr(ptr noundef nonnull %i.a) #7
+  %i.o = call i64 @GetFlushRecPtr(ptr noundef nonnull %i.a) #6
   br label %bb.m
 
 bb.k:                                             ; preds = %.split
-  %i.p = call i64 @GetXLogReplayRecPtr(ptr noundef nonnull %i.a) #7 ; 2 uses
-  %i.q = call i32 @GetWALInsertionTimeLineIfSet() #7 ; 2 uses
+  %i.p = call i64 @GetXLogReplayRecPtr(ptr noundef nonnull %i.a) #6 ; 2 uses
+  %i.q = call i32 @GetWALInsertionTimeLineIfSet() #6 ; 2 uses
   %.not = icmp eq i32 %i.q, 0
   br i1 %.not, label %bb.m, label %bb.l
 
@@ -1118,7 +1113,7 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %.loopexit, %bb.q
   %.029 = phi i32 [ %i.ac, %bb.q ], [ 8192, %.loopexit ] ; 3 uses
   %i.ad = sext i32 %.029 to i64
-  %i.ae = call zeroext i1 @WALRead(ptr noundef nonnull %0, ptr noundef %3, i64 noundef %1, i64 noundef %i.ad, i32 noundef %.030, ptr noundef nonnull %5) #7
+  %i.ae = call zeroext i1 @WALRead(ptr noundef nonnull %0, ptr noundef %3, i64 noundef %1, i64 noundef %i.ad, i32 noundef %.030, ptr noundef nonnull %5) #6
   br i1 %i.ae, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -1127,8 +1122,8 @@ bb.s:                                             ; preds = %bb.r
 
 bb.t:                                             ; preds = %bb.r, %bb.s, %bb.p
   %.0 = phi i32 [ -1, %bb.p ], [ %.029, %bb.s ], [ %.029, %bb.r ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   ret i32 %.0
 }
 
@@ -1143,7 +1138,7 @@ bb.a:
 define dso_local void @WALReadRaiseError(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [64 x i8], align 16               ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load i32, ptr %i.b, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1155,7 +1150,7 @@ bb.a:
   %i.j = trunc i64 %i.i to i32
   %i.k = urem i64 %i.e, %i.h
   %i.l = trunc nuw i64 %i.k to i32
-  %i.m = call i32 (ptr, i64, ptr, ...) @pg_snprintf(ptr noundef nonnull %i.a, i64 noundef 64, ptr noundef nonnull @.str.18, i32 noundef %i.c, i32 noundef %i.j, i32 noundef %i.l) #7 ; 0 uses
+  %i.m = call i32 (ptr, i64, ptr, ...) @pg_snprintf(ptr noundef nonnull %i.a, i64 noundef 64, ptr noundef nonnull @.str.18, i32 noundef %i.c, i32 noundef %i.j, i32 noundef %i.l) #6 ; 0 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.o = load i32, ptr %i.n, align 4              ; 2 uses
   %i.p = icmp slt i32 %i.o, 0
@@ -1163,14 +1158,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.q = load i32, ptr %0, align 8
-  %i.r = tail call ptr @__errno_location() #9
+  %i.r = tail call ptr @__errno_location() #8
   store i32 %i.q, ptr %i.r, align 4
-  %i.s = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.t = call i32 @errcode_for_file_access() #7   ; 0 uses
+  %i.s = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.t = call i32 @errcode_for_file_access() #6   ; 0 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.v = load i32, ptr %i.u, align 4
-  %i.w = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.10, ptr noundef nonnull %i.a, i32 noundef %i.v) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1060, ptr noundef nonnull @__func__.WALReadRaiseError) #7
+  %i.w = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.10, ptr noundef nonnull %i.a, i32 noundef %i.v) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1060, ptr noundef nonnull @__func__.WALReadRaiseError) #6
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -1178,19 +1173,19 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.x, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.y = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #8 ; 0 uses
-  %i.z = call i32 @errcode(i32 noundef 16779816) #7 ; 0 uses
+  %i.y = call zeroext i1 @errstart_cold(i32 noundef 21, ptr noundef null) #7 ; 0 uses
+  %i.z = call i32 @errcode(i32 noundef 16779816) #6 ; 0 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.ab = load i32, ptr %i.aa, align 4
   %i.ac = load i32, ptr %i.n, align 4
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ae = load i32, ptr %i.ad, align 8
-  %i.af = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.11, ptr noundef nonnull %i.a, i32 noundef %i.ab, i32 noundef %i.ac, i32 noundef %i.ae) #7 ; 0 uses
-  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1068, ptr noundef nonnull @__func__.WALReadRaiseError) #7
+  %i.af = call i32 (ptr, ...) @errmsg(ptr noundef nonnull @.str.11, ptr noundef nonnull %i.a, i32 noundef %i.ab, i32 noundef %i.ac, i32 noundef %i.ae) #6 ; 0 uses
+  call void @errfinish(ptr noundef nonnull @.str.1, i32 noundef 1068, ptr noundef nonnull @__func__.WALReadRaiseError) #6
   unreachable
 
 bb.e:                                             ; preds = %bb.c
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   ret void
 }
 
@@ -1221,21 +1216,20 @@ declare void @pg_usleep(i64 noundef) local_unnamed_addr #1
 declare zeroext i1 @WALRead(ptr noundef, ptr noundef, i64 noundef, i64 noundef, i32 noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #6
+declare i32 @llvm.umin.i32(i32, i32) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.fshl.i64(i64, i64, i64) #6
+declare i64 @llvm.fshl.i64(i64, i64, i64) #5
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #3 = { cold "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #5 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nounwind }
-attributes #8 = { cold nounwind }
-attributes #9 = { nounwind willreturn memory(none) }
+attributes #4 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nounwind }
+attributes #7 = { cold nounwind }
+attributes #8 = { nounwind willreturn memory(none) }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

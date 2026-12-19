@@ -205,7 +205,7 @@ bb.aa:                                            ; preds = %.preheader.i
   %i.cb = mul i64 %.0.i.i, %.1.i
   %i.cc = add i64 %i.cb, 31                       ; 2 uses
   %i.cd = lshr i64 %i.cc, 5                       ; 3 uses
-  %i.ce = tail call noalias ptr @calloc(i64 noundef %i.cd, i64 noundef 4) #15 ; 7 uses
+  %i.ce = tail call noalias ptr @calloc(i64 noundef %i.cd, i64 noundef 4) #15 ; 8 uses
   %.not.i20.i = icmp eq i64 %.1.i, 0
   br i1 %.not.i20.i, label %.preheader.i.i, label %.lr.ph.i21.i
 
@@ -248,38 +248,42 @@ bb.ac:                                            ; preds = %bb.ab, %.lr.ph.i21.
   br i1 %exitcond.not.i22.i, label %.preheader.i.i, label %.lr.ph.i21.i, !llvm.loop !46
 
 .lr.ph39.i.i:                                     ; preds = %.preheader.i.i, %bb.ad
-  %.03338.i.i = phi i64 [ %i.de, %bb.ad ], [ %i.cd, %.preheader.i.i ] ; 3 uses
+  %.03338.i.i = phi i64 [ %i.de, %bb.ad ], [ %i.cd, %.preheader.i.i ] ; 4 uses
   %i.db = getelementptr [4 x i8], ptr %i.ce, i64 %.03338.i.i
   %i.dc = getelementptr i8, ptr %i.db, i64 -4
   %i.dd = load i32, ptr %i.dc, align 4, !tbaa !12
-  %.not50.i.not.i.not.not = icmp ne i32 %i.dd, 0  ; 3 uses
-  br i1 %.not50.i.not.i.not.not, label %.critedge.i.i, label %bb.ad
+  %.not50.i.not.i = icmp eq i32 %i.dd, 0
+  br i1 %.not50.i.not.i, label %bb.ad, label %thread-pre-split.i.i.i.a
 
 bb.ad:                                            ; preds = %.lr.ph39.i.i
-  %i.de = add nsw i64 %.03338.i.i, -1             ; 3 uses
+  %i.de = add nsw i64 %.03338.i.i, -1             ; 2 uses
   %i.df = icmp ugt i64 %i.de, 1
-  br i1 %i.df, label %.lr.ph39.i.i, label %.critedge.i.i, !llvm.loop !47
+  br i1 %i.df, label %.lr.ph39.i.i, label %thread-pre-split.i.i.i, !llvm.loop !47
 
-.critedge.i.i:                                    ; preds = %bb.ad, %.lr.ph39.i.i, %.preheader.i.i
-  %.033.lcssa.i.i = phi i64 [ %i.cd, %.preheader.i.i ], [ %i.de, %bb.ad ], [ %.03338.i.i, %.lr.ph39.i.i ] ; 2 uses
-  %.lcssa.i.i = phi i1 [ false, %.preheader.i.i ], [ %.not50.i.not.i.not.not, %.lr.ph39.i.i ], [ %.not50.i.not.i.not.not, %bb.ad ]
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 21 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.5.0..sroa_idx.i.i, i8 0, i64 3, i1 false)
-  store i64 %.033.lcssa.i.i, ptr %0, align 8, !tbaa !35
+.critedge.i.i:                                    ; preds = %.preheader.i.i
+  store i64 %i.cd, ptr %0, align 8, !tbaa !35
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ce, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !36
   %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  store i32 0, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !12
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
-  store i8 0, ptr %.sroa.4.0..sroa_idx.i.i, align 4, !tbaa !37
+  store i64 0, ptr %.sroa.3.0..sroa_idx.i.i, align 8
   %i.dg = icmp eq ptr %i.ce, null
-  br i1 %i.dg, label %pm_integer_parse_big.exit, label %thread-pre-split.i.i.i.a
+  br i1 %i.dg, label %pm_integer_parse_big.exit, label %pm_integer_free.exit.i.i.i
 
-thread-pre-split.i.i.i.a:                         ; preds = %.critedge.i.i
-  br i1 %.lcssa.i.i, label %.lr.ph.i.i.i, label %pm_integer_free.exit.i.i.i
+thread-pre-split.i.i.i:                           ; preds = %bb.ad
+  %.sroa.3.0..sroa_idx.i40.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store i64 0, ptr %.sroa.3.0..sroa_idx.i40.i, align 8
+  br label %pm_integer_free.exit.i.i.i
 
-.lr.ph.i.i.i:                                     ; preds = %thread-pre-split.i.i.i.a, %bb.ae
-  %i.dh = phi i64 [ %i.dm, %bb.ae ], [ %.033.lcssa.i.i, %thread-pre-split.i.i.i.a ] ; 2 uses
+thread-pre-split.i.i.i.a:                         ; preds = %.lr.ph39.i.i
+  store i64 %.03338.i.i, ptr %0, align 8, !tbaa !35
+  %.sroa.2.0..sroa_idx.i3954.i = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.ce, ptr %.sroa.2.0..sroa_idx.i3954.i, align 8, !tbaa !36
+  %.sroa.3.0..sroa_idx.i4055.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store i64 0, ptr %.sroa.3.0..sroa_idx.i4055.i, align 8
+  br label %.lr.ph.i.i.i
+
+.lr.ph.i.i.i:                                     ; preds = %bb.ae, %thread-pre-split.i.i.i.a
+  %i.dh = phi i64 [ %i.dm, %bb.ae ], [ %.03338.i.i, %thread-pre-split.i.i.i.a ] ; 2 uses
   %i.di = getelementptr [4 x i8], ptr %i.ce, i64 %i.dh
   %i.dj = getelementptr i8, ptr %i.di, i64 -4
   %i.dk = load i32, ptr %i.dj, align 4, !tbaa !12
@@ -292,13 +296,14 @@ bb.ae:                                            ; preds = %.lr.ph.i.i.i
   %i.dn = icmp ugt i64 %i.dm, 1
   br i1 %i.dn, label %.lr.ph.i.i.i, label %pm_integer_free.exit.i.i.i, !llvm.loop !0
 
-pm_integer_free.exit.i.i.i:                       ; preds = %bb.ae, %thread-pre-split.i.i.i.a
+pm_integer_free.exit.i.i.i:                       ; preds = %bb.ae, %thread-pre-split.i.i.i, %.critedge.i.i
+  %.sroa.3.0..sroa_idx.i4451.i = phi ptr [ %.sroa.3.0..sroa_idx.i.i, %.critedge.i.i ], [ %.sroa.3.0..sroa_idx.i40.i, %thread-pre-split.i.i.i ], [ %.sroa.3.0..sroa_idx.i4055.i, %bb.ae ]
+  %.sroa.4.0..sroa_idx.i4550.i = getelementptr inbounds nuw i8, ptr %0, i64 20
   %i.do = load i32, ptr %i.ce, align 4, !tbaa !12
   tail call void @free(ptr noundef nonnull %i.ce) #16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.5.0..sroa_idx.i.i, i8 0, i64 3, i1 false)
-  store i32 %i.do, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !12
-  store i8 0, ptr %.sroa.4.0..sroa_idx.i.i, align 4, !tbaa !37
+  store i32 %i.do, ptr %.sroa.3.0..sroa_idx.i4451.i, align 8, !tbaa !12
+  store i32 0, ptr %.sroa.4.0..sroa_idx.i4550.i, align 4
   br label %pm_integer_parse_big.exit
 
 pm_integer_parse_big.exit:                        ; preds = %.lr.ph.i.i.i, %pm_integer_parse_decimal.exit.i, %.critedge.i.i, %pm_integer_free.exit.i.i.i
@@ -315,7 +320,7 @@ bb.af:                                            ; preds = %pm_integer_parse_di
   %.0.lcssa = phi i64 [ %i.ai, %pm_integer_parse_digit.exit ], [ %.1, %bb.af ]
   %i.dp = trunc nuw i64 %.0.lcssa to i32
   %i.dq = getelementptr i8, ptr %0, i64 16
-  store i32 %i.dp, ptr %i.dq, align 8, !tbaa !38
+  store i32 %i.dp, ptr %i.dq, align 8, !tbaa !37
   br label %bb.ag
 
 bb.ag:                                            ; preds = %pm_integer_parse_big.exit, %._crit_edge, %.loopexit
@@ -335,10 +340,10 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define hidden i32 @pm_integer_compare(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #3 !guid !51 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 20
-  %i.b = load i8, ptr %i.a, align 4, !tbaa !39, !range !40, !noundef !41 ; 2 uses
+  %i.b = load i8, ptr %i.a, align 4, !tbaa !38, !range !39, !noundef !40 ; 2 uses
   %i.c = trunc nuw i8 %i.b to i1                  ; 3 uses
   %i.d = getelementptr i8, ptr %1, i64 20
-  %i.e = load i8, ptr %i.d, align 4, !tbaa !39, !range !40, !noundef !41
+  %i.e = load i8, ptr %i.d, align 4, !tbaa !38, !range !39, !noundef !40
   %.not = icmp eq i8 %i.b, %i.e
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -362,9 +367,9 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %i.n = getelementptr i8, ptr %0, i64 16
-  %i.o = load i32, ptr %i.n, align 8, !tbaa !38   ; 2 uses
+  %i.o = load i32, ptr %i.n, align 8, !tbaa !37   ; 2 uses
   %i.p = getelementptr i8, ptr %1, i64 16
-  %i.q = load i32, ptr %i.p, align 8, !tbaa !38   ; 2 uses
+  %i.q = load i32, ptr %i.p, align 8, !tbaa !37   ; 2 uses
   %i.r = icmp ult i32 %i.o, %i.q
   br i1 %i.r, label %.thread, label %bb.f
 
@@ -431,13 +436,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.c = getelementptr i8, ptr %0, i64 16         ; 2 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !38   ; 4 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !37   ; 4 uses
   %i.e = icmp eq i32 %i.d, 0
   br i1 %i.e, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.f = getelementptr i8, ptr %1, i64 16         ; 3 uses
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !38   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !37   ; 2 uses
   switch i32 %i.g, label %.lr.ph [
     i32 1, label %bb.e
     i32 0, label %._crit_edge
@@ -453,10 +458,10 @@ bb.d:                                             ; preds = %bb.c
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.d
   %.0.lcssa = phi i32 [ %i.d, %bb.d ], [ %.01420, %.lr.ph ] ; 2 uses
   %i.i = udiv i32 %i.d, %.0.lcssa
-  store i32 %i.i, ptr %i.c, align 8, !tbaa !38
-  %i.j = load i32, ptr %i.f, align 8, !tbaa !38
+  store i32 %i.i, ptr %i.c, align 8, !tbaa !37
+  %i.j = load i32, ptr %i.f, align 8, !tbaa !37
   %i.k = udiv i32 %i.j, %.0.lcssa
-  store i32 %i.k, ptr %i.f, align 8, !tbaa !38
+  store i32 %i.k, ptr %i.f, align 8, !tbaa !37
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.a, %bb.b, %bb.c, %._crit_edge
@@ -468,7 +473,7 @@ define hidden void @pm_integer_string(ptr noundef %0, ptr nofree noundef readonl
 bb.a:
   %2 = alloca %struct.pm_integer_t, align 8       ; 7 uses
   %i.a = getelementptr i8, ptr %1, i64 20
-  %i.b = load i8, ptr %i.a, align 4, !tbaa !39, !range !40, !noundef !41
+  %i.b = load i8, ptr %i.a, align 4, !tbaa !38, !range !39, !noundef !40
   %i.c = trunc nuw i8 %i.b to i1
   br i1 %i.c, label %bb.b, label %bb.c
 
@@ -484,7 +489,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr i8, ptr %1, i64 16
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !38
+  %i.h = load i32, ptr %i.g, align 8, !tbaa !37
   tail call void (ptr, ptr, ...) @pm_buffer_append_format(ptr noundef %0, ptr noundef nonnull @.str.2, i32 noundef %i.h) #16
   br label %bb.k
 
@@ -509,7 +514,7 @@ bb.g:                                             ; preds = %bb.e
 
 pm_integer_free.exit:                             ; preds = %bb.g
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.p = load i32, ptr %i.o, align 8, !tbaa !38
+  %i.p = load i32, ptr %i.o, align 8, !tbaa !37
   tail call void (ptr, ptr, ...) @pm_buffer_append_format(ptr noundef %0, ptr noundef nonnull @.str.2, i32 noundef %i.p) #16
   br label %bb.j
 
@@ -912,7 +917,7 @@ bb.d:                                             ; preds = %bb.b
 bb.e:                                             ; preds = %._crit_edge
   %i.q = trunc nuw i64 %2 to i32
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i32 %i.q, ptr %i.r, align 8, !tbaa !38
+  store i32 %i.q, ptr %i.r, align 8, !tbaa !37
   br label %pm_integer_from_uint64.exit
 
 .preheader29.i:                                   ; preds = %._crit_edge, %.preheader29.i
@@ -1045,7 +1050,7 @@ bb.h:                                             ; preds = %.lr.ph, %bb.g
 bb.i:                                             ; preds = %bb.h
   %i.br = trunc nuw i64 %i.bn to i32
   %i.bs = getelementptr i8, ptr %i.bp, i64 16
-  store i32 %i.br, ptr %i.bs, align 8, !tbaa !38
+  store i32 %i.br, ptr %i.bs, align 8, !tbaa !37
   br label %pm_integer_from_uint64.exit80
 
 .preheader29.i67:                                 ; preds = %bb.h, %.preheader29.i67
@@ -1191,7 +1196,7 @@ bb.p:                                             ; preds = %bb.n
   %i.dm = getelementptr [24 x i8], ptr %.058109, i64 %i.dh ; 2 uses
   call fastcc void @karatsuba_multiply(ptr noundef %6, ptr noundef %4, ptr noundef %i.dm, i64 noundef %3)
   %i.dn = lshr exact i64 %.0107, 1
-  %i.do = getelementptr [24 x i8], ptr %i.df, i64 %i.dn ; 5 uses
+  %i.do = getelementptr [24 x i8], ptr %i.df, i64 %i.dn ; 3 uses
   %i.dp = getelementptr [24 x i8], ptr %.058109, i64 %.0107 ; 3 uses
   %i.dq = getelementptr i8, ptr %i.dp, i64 8      ; 2 uses
   %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !34 ; 3 uses
@@ -1273,15 +1278,11 @@ bb.x:                                             ; preds = %._crit_edge.i85
 
 ._crit_edge.thread.i:                             ; preds = %bb.x, %._crit_edge.i85, %.preheader.i82
   %.044.i = phi i64 [ %i.dz, %bb.x ], [ %i.dy, %._crit_edge.i85 ], [ 0, %.preheader.i82 ]
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.do, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.5.0..sroa_idx.i, i8 0, i64 3, i1 false)
   store i64 %.044.i, ptr %i.do, align 8, !tbaa !35
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.do, i64 8
   store ptr %i.eb, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !36
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.do, i64 16
-  store i32 0, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !12
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.do, i64 20
-  store i8 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !37
+  store i64 0, ptr %.sroa.3.0..sroa_idx.i, align 8
   %.pre = load ptr, ptr %i.dq, align 8, !tbaa !34
   br label %big_add.exit
 
@@ -1324,9 +1325,9 @@ bb.ab:                                            ; preds = %bb.o, %pm_integer_f
   %.058.lcssa = phi ptr [ %i.o, %pm_integer_from_uint64.exit ], [ %i.df, %bb.m ] ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %.058.lcssa, i64 24, i1 false), !tbaa.struct !69
   %i.fb = getelementptr i8, ptr %1, i64 20
-  %i.fc = load i8, ptr %i.fb, align 4, !tbaa !39, !range !40, !noundef !41 ; 2 uses
+  %i.fc = load i8, ptr %i.fb, align 4, !tbaa !38, !range !39, !noundef !40 ; 2 uses
   %i.fd = getelementptr i8, ptr %0, i64 20        ; 2 uses
-  store i8 %i.fc, ptr %i.fd, align 4, !tbaa !39
+  store i8 %i.fc, ptr %i.fd, align 4, !tbaa !38
   %i.fe = getelementptr i8, ptr %0, i64 8
   %i.ff = load ptr, ptr %i.fe, align 8, !tbaa !34 ; 4 uses
   %i.fg = icmp eq ptr %i.ff, null
@@ -1363,7 +1364,7 @@ pm_integer_free.exit.i:                           ; preds = %bb.ac, %thread-pre-
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.4.0..sroa_idx.i93, i8 0, i64 3, i1 false)
   %.sroa.2.0..sroa_idx.i94 = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 %i.fp, ptr %.sroa.2.0..sroa_idx.i94, align 8, !tbaa !12
-  store i8 %i.ft, ptr %i.fd, align 4, !tbaa !37
+  store i8 %i.ft, ptr %i.fd, align 4, !tbaa !41
   br label %pm_integer_normalize.exit
 
 pm_integer_normalize.exit:                        ; preds = %.lr.ph.i95, %._crit_edge111, %pm_integer_free.exit.i
@@ -1427,8 +1428,8 @@ bb.a:
   %10 = alloca %struct.pm_integer_t, align 8      ; 7 uses
   %11 = alloca %struct.pm_integer_t, align 8      ; 7 uses
   %12 = alloca %struct.pm_integer_t, align 8      ; 7 uses
-  %13 = alloca %struct.pm_integer_t, align 8      ; 10 uses
-  %14 = alloca %struct.pm_integer_t, align 8      ; 10 uses
+  %13 = alloca %struct.pm_integer_t, align 8      ; 8 uses
+  %14 = alloca %struct.pm_integer_t, align 8      ; 8 uses
   %15 = alloca %struct.pm_integer_t, align 8      ; 7 uses
   %i.a = getelementptr i8, ptr %1, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !34   ; 2 uses
@@ -1606,7 +1607,7 @@ bb.k:                                             ; preds = %.lr.ph282
   %.sroa.370.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 0, ptr %.sroa.370.0..sroa_idx, align 8, !tbaa !12
   %.sroa.471.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 0, ptr %.sroa.471.0..sroa_idx, align 4, !tbaa !37
+  store i8 0, ptr %.sroa.471.0..sroa_idx, align 4, !tbaa !41
   br label %bb.at
 
 bb.l:                                             ; preds = %bb.i
@@ -1637,7 +1638,7 @@ bb.m:                                             ; preds = %bb.l
   %.sroa.341.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 0, ptr %.sroa.341.0..sroa_idx, align 8, !tbaa !12
   %.sroa.442.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 0, ptr %.sroa.442.0..sroa_idx, align 4, !tbaa !37
+  store i8 0, ptr %.sroa.442.0..sroa_idx, align 4, !tbaa !41
   br label %bb.at
 
 bb.n:                                             ; preds = %.lr.ph255, %pm_integer_free.exit
@@ -1866,15 +1867,11 @@ bb.w:                                             ; preds = %._crit_edge.i
 
 ._crit_edge.thread.i:                             ; preds = %bb.w, %._crit_edge.i, %.preheader.i
   %.044.i = phi i64 [ %i.ev, %bb.w ], [ %i.eu, %._crit_edge.i ], [ 0, %.preheader.i ]
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %13, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.5.0..sroa_idx.i, i8 0, i64 3, i1 false)
   store i64 %.044.i, ptr %13, align 8, !tbaa !35
-  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store ptr %i.ex, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !36
-  %.sroa.3.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %13, i64 16
-  store i32 0, ptr %.sroa.3.0..sroa_idx.i.a, align 8, !tbaa !12
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %13, i64 20
-  store i8 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !tbaa !37
+  %.sroa.3.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %13, i64 8
+  store ptr %i.ex, ptr %.sroa.3.0..sroa_idx.i.a, align 8, !tbaa !36
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %13, i64 16
+  store i64 0, ptr %.sroa.4.0..sroa_idx.i, align 8
   br label %big_add.exit
 
 big_add.exit:                                     ; preds = %bb.r, %._crit_edge.thread.i
@@ -1949,15 +1946,11 @@ bb.ab:                                            ; preds = %._crit_edge.i206
 
 ._crit_edge.thread.i208:                          ; preds = %bb.ab, %._crit_edge.i206, %.preheader.i200
   %.044.i209 = phi i64 [ %i.fz, %bb.ab ], [ %i.fy, %._crit_edge.i206 ], [ 0, %.preheader.i200 ]
-  %.sroa.5.0..sroa_idx.i210 = getelementptr inbounds nuw i8, ptr %14, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.5.0..sroa_idx.i210, i8 0, i64 3, i1 false)
   store i64 %.044.i209, ptr %14, align 8, !tbaa !35
-  %.sroa.2.0..sroa_idx.i211 = getelementptr inbounds nuw i8, ptr %14, i64 8
-  store ptr %i.gb, ptr %.sroa.2.0..sroa_idx.i211, align 8, !tbaa !36
-  %.sroa.3.0..sroa_idx.i212.a = getelementptr inbounds nuw i8, ptr %14, i64 16
-  store i32 0, ptr %.sroa.3.0..sroa_idx.i212.a, align 8, !tbaa !12
-  %.sroa.4.0..sroa_idx.i213 = getelementptr inbounds nuw i8, ptr %14, i64 20
-  store i8 0, ptr %.sroa.4.0..sroa_idx.i213, align 4, !tbaa !37
+  %.sroa.3.0..sroa_idx.i212.a = getelementptr inbounds nuw i8, ptr %14, i64 8
+  store ptr %i.gb, ptr %.sroa.3.0..sroa_idx.i212.a, align 8, !tbaa !36
+  %.sroa.4.0..sroa_idx.i213 = getelementptr inbounds nuw i8, ptr %14, i64 16
+  store i64 0, ptr %.sroa.4.0..sroa_idx.i213, align 8
   br label %big_add.exit214
 
 big_add.exit214:                                  ; preds = %big_add.exit, %._crit_edge.thread.i208
@@ -2245,7 +2238,7 @@ pm_integer_free.exit235:                          ; preds = %pm_integer_free.exi
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 0, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !12
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 0, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !37
+  store i8 0, ptr %.sroa.4.0..sroa_idx, align 4, !tbaa !41
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #16
@@ -2332,11 +2325,11 @@ attributes #16 = { nounwind }
 !34 = !{!32, !30, i64 8}
 !35 = !{!28, !28, i64 0}
 !36 = !{!30, !30, i64 0}
-!37 = !{!31, !31, i64 0}
-!38 = !{!32, !11, i64 16}
-!39 = !{!32, !31, i64 20}
-!40 = !{i8 0, i8 2}
-!41 = !{}
+!37 = !{!32, !11, i64 16}
+!38 = !{!32, !31, i64 20}
+!39 = !{i8 0, i8 2}
+!40 = !{}
+!41 = !{!31, !31, i64 0}
 !42 = distinct !{!42, !27}
 !43 = distinct !{!43, !27}
 !44 = distinct !{!44, !27}
@@ -2364,7 +2357,7 @@ attributes #16 = { nounwind }
 !66 = distinct !{!66, !27}
 !67 = !{i64 -1652955729586578710}
 !68 = !{!"llvm.loop.unroll.disable"}
-!69 = !{i64 0, i64 8, !35, i64 8, i64 8, !36, i64 16, i64 4, !12, i64 20, i64 1, !37}
+!69 = !{i64 0, i64 8, !35, i64 8, i64 8, !36, i64 16, i64 4, !12, i64 20, i64 1, !41}
 !70 = !{i64 -7638622566241749148}
 !71 = distinct !{!71, !27}
 !72 = distinct !{!72, !27}

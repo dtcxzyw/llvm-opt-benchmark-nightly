@@ -74,15 +74,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %6, ptr noundef nonnull align 8 dereferenceable(24) @__const.cmd_range_diff.diff_merges_arg, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #9
-  store i32 60, ptr %7, align 8, !tbaa !23
-  %i.d = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 4 uses
+  store i64 60, ptr %7, align 8
   %12 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  store i32 0, ptr %i.d, align 4
-  store i64 4294967296, ptr %12, align 8, !tbaa !24
+  store i64 4294967296, ptr %12, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store ptr %4, ptr %i.e, align 8, !tbaa !25
+  store ptr %4, ptr %i.e, align 8, !tbaa !24
   %i.f = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store ptr %5, ptr %i.f, align 8, !tbaa !26
+  store ptr %5, ptr %i.f, align 8, !tbaa !25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   store i32 -1, ptr %i.a, align 4, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
@@ -92,145 +91,145 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #9
   store i64 11, ptr %8, align 16
   %i.g = getelementptr inbounds nuw i8, ptr %8, i64 8
-  store ptr @.str, ptr %i.g, align 8, !tbaa !27
+  store ptr @.str, ptr %i.g, align 8, !tbaa !26
   %i.h = getelementptr inbounds nuw i8, ptr %8, i64 16
   store ptr %7, ptr %i.h, align 16, !tbaa !17
   %i.i = getelementptr inbounds nuw i8, ptr %8, i64 24
-  store i64 4, ptr %i.i, align 8, !tbaa !28
+  store i64 4, ptr %i.i, align 8, !tbaa !27
   %i.j = getelementptr inbounds nuw i8, ptr %8, i64 32
-  store ptr @.str.1, ptr %i.j, align 16, !tbaa !29
+  store ptr @.str.1, ptr %i.j, align 16, !tbaa !28
   %i.k = getelementptr inbounds nuw i8, ptr %8, i64 40
-  store ptr @.str.2, ptr %i.k, align 8, !tbaa !30
+  store ptr @.str.2, ptr %i.k, align 8, !tbaa !29
   %i.l = getelementptr inbounds nuw i8, ptr %8, i64 48
   %i.m = getelementptr inbounds nuw i8, ptr %8, i64 96
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.l, i8 0, i64 48, i1 false)
   store i64 9, ptr %i.m, align 16
   %i.n = getelementptr inbounds nuw i8, ptr %8, i64 104
-  store ptr @.str.3, ptr %i.n, align 8, !tbaa !27
+  store ptr @.str.3, ptr %i.n, align 8, !tbaa !26
   %i.o = getelementptr inbounds nuw i8, ptr %8, i64 112
   store ptr %i.a, ptr %i.o, align 16, !tbaa !17
   %i.p = getelementptr inbounds nuw i8, ptr %8, i64 120
-  store i64 4, ptr %i.p, align 8, !tbaa !28
+  store i64 4, ptr %i.p, align 8, !tbaa !27
   %i.q = getelementptr inbounds nuw i8, ptr %8, i64 128
-  store ptr null, ptr %i.q, align 16, !tbaa !29
+  store ptr null, ptr %i.q, align 16, !tbaa !28
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 136
-  store ptr @.str.4, ptr %i.r, align 8, !tbaa !30
+  store ptr @.str.4, ptr %i.r, align 8, !tbaa !29
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 144
   store i64 2, ptr %i.s, align 16
   %i.t = getelementptr inbounds nuw i8, ptr %8, i64 152
-  store ptr null, ptr %i.t, align 8, !tbaa !31
+  store ptr null, ptr %i.t, align 8, !tbaa !30
   %i.u = getelementptr inbounds nuw i8, ptr %8, i64 160
-  store i64 1, ptr %i.u, align 16, !tbaa !32
+  store i64 1, ptr %i.u, align 16, !tbaa !31
   %i.v = getelementptr inbounds nuw i8, ptr %8, i64 168
   %i.w = getelementptr inbounds nuw i8, ptr %8, i64 192
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.v, i8 0, i64 24, i1 false), !tbaa !18
   store i64 13, ptr %i.w, align 16
   %i.x = getelementptr inbounds nuw i8, ptr %8, i64 200
-  store ptr @.str.5, ptr %i.x, align 8, !tbaa !27
+  store ptr @.str.5, ptr %i.x, align 8, !tbaa !26
   %i.y = getelementptr inbounds nuw i8, ptr %8, i64 208
   store ptr %5, ptr %i.y, align 16, !tbaa !17
   %i.z = getelementptr inbounds nuw i8, ptr %8, i64 216
-  store i64 0, ptr %i.z, align 8, !tbaa !28
+  store i64 0, ptr %i.z, align 8, !tbaa !27
   %i.aa = getelementptr inbounds nuw i8, ptr %8, i64 224
-  store ptr @.str.5, ptr %i.aa, align 16, !tbaa !29
+  store ptr @.str.5, ptr %i.aa, align 16, !tbaa !28
   %i.ab = getelementptr inbounds nuw i8, ptr %8, i64 232
-  store ptr @.str.6, ptr %i.ab, align 8, !tbaa !30
+  store ptr @.str.6, ptr %i.ab, align 8, !tbaa !29
   %i.ac = getelementptr inbounds nuw i8, ptr %8, i64 240
   store i64 1, ptr %i.ac, align 16
   %i.ad = getelementptr inbounds nuw i8, ptr %8, i64 248
-  store ptr @parse_opt_passthru_argv, ptr %i.ad, align 8, !tbaa !31
+  store ptr @parse_opt_passthru_argv, ptr %i.ad, align 8, !tbaa !30
   %i.ae = getelementptr inbounds nuw i8, ptr %8, i64 256
   %i.af = getelementptr inbounds nuw i8, ptr %8, i64 288
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.ae, i8 0, i64 32, i1 false), !tbaa !18
   store i64 13, ptr %i.af, align 16
   %i.ag = getelementptr inbounds nuw i8, ptr %8, i64 296
-  store ptr @.str.7, ptr %i.ag, align 8, !tbaa !27
+  store ptr @.str.7, ptr %i.ag, align 8, !tbaa !26
   %i.ah = getelementptr inbounds nuw i8, ptr %8, i64 304
   store ptr %6, ptr %i.ah, align 16, !tbaa !17
   %i.ai = getelementptr inbounds nuw i8, ptr %8, i64 312
-  store i64 0, ptr %i.ai, align 8, !tbaa !28
+  store i64 0, ptr %i.ai, align 8, !tbaa !27
   %i.aj = getelementptr inbounds nuw i8, ptr %8, i64 320
-  store ptr @.str.8, ptr %i.aj, align 16, !tbaa !29
+  store ptr @.str.8, ptr %i.aj, align 16, !tbaa !28
   %i.ak = getelementptr inbounds nuw i8, ptr %8, i64 328
-  store ptr @.str.6, ptr %i.ak, align 8, !tbaa !30
+  store ptr @.str.6, ptr %i.ak, align 8, !tbaa !29
   %i.al = getelementptr inbounds nuw i8, ptr %8, i64 336
   store i64 0, ptr %i.al, align 16
   %i.am = getelementptr inbounds nuw i8, ptr %8, i64 344
-  store ptr @parse_opt_passthru_argv, ptr %i.am, align 8, !tbaa !31
+  store ptr @parse_opt_passthru_argv, ptr %i.am, align 8, !tbaa !30
   %i.an = getelementptr inbounds nuw i8, ptr %8, i64 352
   %i.ao = getelementptr inbounds nuw i8, ptr %8, i64 384
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.an, i8 0, i64 32, i1 false), !tbaa !18
   store i64 13, ptr %i.ao, align 16
   %i.ap = getelementptr inbounds nuw i8, ptr %8, i64 392
-  store ptr @.str.9, ptr %i.ap, align 8, !tbaa !27
+  store ptr @.str.9, ptr %i.ap, align 8, !tbaa !26
   %i.aq = getelementptr inbounds nuw i8, ptr %8, i64 400
   store ptr %12, ptr %i.aq, align 16, !tbaa !17
   %i.ar = getelementptr inbounds nuw i8, ptr %8, i64 408
-  store i64 0, ptr %i.ar, align 8, !tbaa !28
+  store i64 0, ptr %i.ar, align 8, !tbaa !27
   %i.as = getelementptr inbounds nuw i8, ptr %8, i64 416
-  store ptr @.str.10, ptr %i.as, align 16, !tbaa !29
+  store ptr @.str.10, ptr %i.as, align 16, !tbaa !28
   %i.at = getelementptr inbounds nuw i8, ptr %8, i64 424
-  store ptr @.str.11, ptr %i.at, align 8, !tbaa !30
+  store ptr @.str.11, ptr %i.at, align 8, !tbaa !29
   %i.au = getelementptr inbounds nuw i8, ptr %8, i64 432
   store i64 0, ptr %i.au, align 16
   %i.av = getelementptr inbounds nuw i8, ptr %8, i64 440
-  store ptr @parse_max_memory, ptr %i.av, align 8, !tbaa !31
+  store ptr @parse_max_memory, ptr %i.av, align 8, !tbaa !30
   %i.aw = getelementptr inbounds nuw i8, ptr %8, i64 448
   %i.ax = getelementptr inbounds nuw i8, ptr %8, i64 480
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.aw, i8 0, i64 32, i1 false), !tbaa !18
   store i64 13, ptr %i.ax, align 16
   %i.ay = getelementptr inbounds nuw i8, ptr %8, i64 488
-  store ptr @.str.12, ptr %i.ay, align 8, !tbaa !27
+  store ptr @.str.12, ptr %i.ay, align 8, !tbaa !26
   %i.az = getelementptr inbounds nuw i8, ptr %8, i64 496
   store ptr %6, ptr %i.az, align 16, !tbaa !17
   %i.ba = getelementptr inbounds nuw i8, ptr %8, i64 504
   %i.bb = getelementptr inbounds nuw i8, ptr %8, i64 520
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ba, i8 0, i64 16, i1 false), !tbaa !18
-  store ptr @.str.6, ptr %i.bb, align 8, !tbaa !30
+  store ptr @.str.6, ptr %i.bb, align 8, !tbaa !29
   %i.bc = getelementptr inbounds nuw i8, ptr %8, i64 528
   store i64 2, ptr %i.bc, align 16
   %i.bd = getelementptr inbounds nuw i8, ptr %8, i64 536
-  store ptr @parse_opt_passthru_argv, ptr %i.bd, align 8, !tbaa !31
+  store ptr @parse_opt_passthru_argv, ptr %i.bd, align 8, !tbaa !30
   %i.be = getelementptr inbounds nuw i8, ptr %8, i64 544
   %i.bf = getelementptr inbounds nuw i8, ptr %8, i64 576
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.be, i8 0, i64 32, i1 false), !tbaa !18
   store i64 9, ptr %i.bf, align 16
   %i.bg = getelementptr inbounds nuw i8, ptr %8, i64 584
-  store ptr @.str.13, ptr %i.bg, align 8, !tbaa !27
+  store ptr @.str.13, ptr %i.bg, align 8, !tbaa !26
   %i.bh = getelementptr inbounds nuw i8, ptr %8, i64 592
   store ptr %i.b, ptr %i.bh, align 16, !tbaa !17
   %i.bi = getelementptr inbounds nuw i8, ptr %8, i64 600
-  store i64 4, ptr %i.bi, align 8, !tbaa !28
+  store i64 4, ptr %i.bi, align 8, !tbaa !27
   %i.bj = getelementptr inbounds nuw i8, ptr %8, i64 608
-  store ptr null, ptr %i.bj, align 16, !tbaa !29
+  store ptr null, ptr %i.bj, align 16, !tbaa !28
   %i.bk = getelementptr inbounds nuw i8, ptr %8, i64 616
-  store ptr @.str.14, ptr %i.bk, align 8, !tbaa !30
+  store ptr @.str.14, ptr %i.bk, align 8, !tbaa !29
   %i.bl = getelementptr inbounds nuw i8, ptr %8, i64 624
   store i64 2, ptr %i.bl, align 16
   %i.bm = getelementptr inbounds nuw i8, ptr %8, i64 632
-  store ptr null, ptr %i.bm, align 8, !tbaa !31
+  store ptr null, ptr %i.bm, align 8, !tbaa !30
   %i.bn = getelementptr inbounds nuw i8, ptr %8, i64 640
-  store i64 1, ptr %i.bn, align 16, !tbaa !32
+  store i64 1, ptr %i.bn, align 16, !tbaa !31
   %i.bo = getelementptr inbounds nuw i8, ptr %8, i64 648
   %i.bp = getelementptr inbounds nuw i8, ptr %8, i64 672
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bo, i8 0, i64 24, i1 false), !tbaa !18
   store i64 9, ptr %i.bp, align 16
   %i.bq = getelementptr inbounds nuw i8, ptr %8, i64 680
-  store ptr @.str.15, ptr %i.bq, align 8, !tbaa !27
+  store ptr @.str.15, ptr %i.bq, align 8, !tbaa !26
   %i.br = getelementptr inbounds nuw i8, ptr %8, i64 688
   store ptr %i.c, ptr %i.br, align 16, !tbaa !17
   %i.bs = getelementptr inbounds nuw i8, ptr %8, i64 696
-  store i64 4, ptr %i.bs, align 8, !tbaa !28
+  store i64 4, ptr %i.bs, align 8, !tbaa !27
   %i.bt = getelementptr inbounds nuw i8, ptr %8, i64 704
-  store ptr null, ptr %i.bt, align 16, !tbaa !29
+  store ptr null, ptr %i.bt, align 16, !tbaa !28
   %i.bu = getelementptr inbounds nuw i8, ptr %8, i64 712
-  store ptr @.str.16, ptr %i.bu, align 8, !tbaa !30
+  store ptr @.str.16, ptr %i.bu, align 8, !tbaa !29
   %i.bv = getelementptr inbounds nuw i8, ptr %8, i64 720
   store i64 2, ptr %i.bv, align 16
   %i.bw = getelementptr inbounds nuw i8, ptr %8, i64 728
-  store ptr null, ptr %i.bw, align 8, !tbaa !31
+  store ptr null, ptr %i.bw, align 8, !tbaa !30
   %i.bx = getelementptr inbounds nuw i8, ptr %8, i64 736
-  store i64 1, ptr %i.bx, align 16, !tbaa !32
+  store i64 1, ptr %i.bx, align 16, !tbaa !31
   %i.by = getelementptr inbounds nuw i8, ptr %8, i64 744
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.by, i8 0, i64 120, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #9
@@ -238,9 +237,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #9
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %10, ptr noundef nonnull align 8 dereferenceable(24) @__const.cmd_range_diff.range2, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #9
-  %i.bz = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.bz = load ptr, ptr @the_repository, align 8, !tbaa !33
   call void @repo_config(ptr noundef %i.bz, ptr noundef nonnull @git_diff_ui_config, ptr noundef null) #9
-  %i.ca = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.ca = load ptr, ptr @the_repository, align 8, !tbaa !33
   call void @repo_diff_setup(ptr noundef %i.ca, ptr noundef nonnull %4) #9
   %i.cb = call ptr @add_diff_options(ptr noundef nonnull %8, ptr noundef nonnull %4) #9 ; 9 uses
   %i.cc = call i32 @parse_options(i32 noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %i.cb, ptr noundef nonnull @builtin_range_diff_usage, i32 noundef 1) #9 ; 4 uses
@@ -251,12 +250,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 248
-  store i32 1, ptr %i.ce, align 8, !tbaa !46
+  store i32 1, ptr %i.ce, align 8, !tbaa !45
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.cf = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %i.cg = load i64, ptr %i.cf, align 8, !tbaa !48
+  %i.cg = load i64, ptr %i.cf, align 8, !tbaa !47
   %.not90 = icmp eq i64 %i.cg, 0
   br i1 %.not90, label %bb.e, label %bb.d
 
@@ -264,7 +263,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ch = load i8, ptr %i.d, align 4
   %i.ci = or i8 %i.ch, 8
   store i8 %i.ci, ptr %i.d, align 4
-  %i.cj = load ptr, ptr %6, align 8, !tbaa !49
+  %i.cj = load ptr, ptr %6, align 8, !tbaa !48
   call void @strvec_pushv(ptr noundef nonnull %5, ptr noundef %i.cj) #9
   br label %bb.e
 
@@ -279,7 +278,7 @@ sub_0.preheader:                                  ; preds = %bb.e
 sub_0:                                            ; preds = %sub_0.preheader, %.tail.thread
   %indvars.iv = phi i64 [ 0, %sub_0.preheader ], [ %indvars.iv.next, %.tail.thread ] ; 3 uses
   %i.ck = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv
-  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !50 ; 3 uses
+  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !49 ; 3 uses
   %i.cm = load i8, ptr %i.cl, align 1
   %.not142 = icmp eq i8 %i.cm, 45
   br i1 %.not142, label %sub_1, label %.tail.thread
@@ -314,77 +313,77 @@ bb.f:                                             ; preds = %.tail
   br i1 %i.ct, label %bb.g, label %bb.p
 
 bb.g:                                             ; preds = %._crit_edge
-  %i.cu = load ptr, ptr @the_repository, align 8, !tbaa !34
-  %i.cv = load ptr, ptr %1, align 8, !tbaa !50
+  %i.cu = load ptr, ptr @the_repository, align 8, !tbaa !33
+  %i.cv = load ptr, ptr %1, align 8, !tbaa !49
   %i.cw = call i32 @repo_get_oid_committish(ptr noundef %i.cu, ptr noundef %i.cv, ptr noundef nonnull %11) #9
   %.not92 = icmp eq i32 %i.cw, 0
   br i1 %.not92, label %bb.h, label %.thread
 
 bb.h:                                             ; preds = %bb.g
-  %i.cx = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.cx = load ptr, ptr @the_repository, align 8, !tbaa !33
   %i.cy = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !50
+  %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !49
   %i.da = call i32 @repo_get_oid_committish(ptr noundef %i.cx, ptr noundef %i.cz, ptr noundef nonnull %11) #9
   %.not93 = icmp eq i32 %i.da, 0
   br i1 %.not93, label %bb.i, label %.thread
 
 bb.i:                                             ; preds = %bb.h
-  %i.db = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.db = load ptr, ptr @the_repository, align 8, !tbaa !33
   %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !50
+  %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !49
   %i.de = call i32 @repo_get_oid_committish(ptr noundef %i.db, ptr noundef %i.dd, ptr noundef nonnull %11) #9
   %.not94 = icmp eq i32 %i.de, 0
   br i1 %.not94, label %.thread112, label %.thread
 
 bb.j:                                             ; preds = %bb.f
-  %i.df = load ptr, ptr @the_repository, align 8, !tbaa !34
-  %i.dg = load ptr, ptr %1, align 8, !tbaa !50
+  %i.df = load ptr, ptr @the_repository, align 8, !tbaa !33
+  %i.dg = load ptr, ptr %1, align 8, !tbaa !49
   %i.dh = call i32 @repo_get_oid_committish(ptr noundef %i.df, ptr noundef %i.dg, ptr noundef nonnull %11) #9
   %.not102 = icmp eq i32 %i.dh, 0
   br i1 %.not102, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.di = call fastcc ptr @_(ptr noundef nonnull @.str.18)
-  %i.dj = load ptr, ptr %1, align 8, !tbaa !50
+  %i.dj = load ptr, ptr %1, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.di, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.dj) #10
   unreachable
 
 bb.l:                                             ; preds = %bb.j
-  %i.dk = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.dk = load ptr, ptr @the_repository, align 8, !tbaa !33
   %i.dl = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.dm = load ptr, ptr %i.dl, align 8, !tbaa !50
+  %i.dm = load ptr, ptr %i.dl, align 8, !tbaa !49
   %i.dn = call i32 @repo_get_oid_committish(ptr noundef %i.dk, ptr noundef %i.dm, ptr noundef nonnull %11) #9
   %.not103 = icmp eq i32 %i.dn, 0
   br i1 %.not103, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.do = call fastcc ptr @_(ptr noundef nonnull @.str.18)
-  %i.dp = load ptr, ptr %i.dl, align 8, !tbaa !50
+  %i.dp = load ptr, ptr %i.dl, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.do, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.dp) #10
   unreachable
 
 bb.n:                                             ; preds = %bb.l
-  %i.dq = load ptr, ptr @the_repository, align 8, !tbaa !34
+  %i.dq = load ptr, ptr @the_repository, align 8, !tbaa !33
   %i.dr = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
-  %i.ds = load ptr, ptr %i.dr, align 8, !tbaa !50
+  %i.ds = load ptr, ptr %i.dr, align 8, !tbaa !49
   %i.dt = call i32 @repo_get_oid_committish(ptr noundef %i.dq, ptr noundef %i.ds, ptr noundef nonnull %11) #9
   %.not104 = icmp eq i32 %i.dt, 0
   br i1 %.not104, label %.thread112, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.du = call fastcc ptr @_(ptr noundef nonnull @.str.18)
-  %i.dv = load ptr, ptr %i.dr, align 8, !tbaa !50
+  %i.dv = load ptr, ptr %i.dr, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.du, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.dv) #10
   unreachable
 
 .thread112:                                       ; preds = %bb.i, %bb.n
-  %i.dw = load ptr, ptr %1, align 8, !tbaa !50
+  %i.dw = load ptr, ptr %1, align 8, !tbaa !49
   %i.dx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !50
+  %i.dy = load ptr, ptr %i.dx, align 8, !tbaa !49
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %9, ptr noundef nonnull @.str.19, ptr noundef %i.dw, ptr noundef %i.dy) #9
-  %i.dz = load ptr, ptr %1, align 8, !tbaa !50
+  %i.dz = load ptr, ptr %1, align 8, !tbaa !49
   %i.ea = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.eb = load ptr, ptr %i.ea, align 8, !tbaa !50
+  %i.eb = load ptr, ptr %i.ea, align 8, !tbaa !49
   call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %10, ptr noundef nonnull @.str.19, ptr noundef %i.dz, ptr noundef %i.eb) #9
   br label %bb.x
 
@@ -393,68 +392,68 @@ bb.p:                                             ; preds = %._crit_edge
   br i1 %.not156, label %.thread152, label %.thread
 
 .thread:                                          ; preds = %bb.g, %bb.h, %bb.i, %bb.p
-  %i.ec = load ptr, ptr %1, align 8, !tbaa !50
+  %i.ec = load ptr, ptr %1, align 8, !tbaa !49
   %i.ed = call i32 @is_range_diff_range(ptr noundef %i.ec) #9
   %.not95 = icmp eq i32 %i.ed, 0
   br i1 %.not95, label %.thread152, label %bb.q
 
 bb.q:                                             ; preds = %.thread
   %i.ee = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !50
+  %i.ef = load ptr, ptr %i.ee, align 8, !tbaa !49
   %i.eg = call i32 @is_range_diff_range(ptr noundef %i.ef) #9
   %.not96 = icmp eq i32 %i.eg, 0
   br i1 %.not96, label %.thread152, label %bb.u
 
 .thread122:                                       ; preds = %bb.f
-  %i.eh = load ptr, ptr %1, align 8, !tbaa !50
+  %i.eh = load ptr, ptr %1, align 8, !tbaa !49
   %i.ei = call i32 @is_range_diff_range(ptr noundef %i.eh) #9
   %.not100 = icmp eq i32 %i.ei, 0
   br i1 %.not100, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %.thread122
   %i.ej = call fastcc ptr @_(ptr noundef nonnull @.str.20)
-  %i.ek = load ptr, ptr %1, align 8, !tbaa !50
+  %i.ek = load ptr, ptr %1, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.ej, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.ek) #10
   unreachable
 
 bb.s:                                             ; preds = %.thread122
   %i.el = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.em = load ptr, ptr %i.el, align 8, !tbaa !50
+  %i.em = load ptr, ptr %i.el, align 8, !tbaa !49
   %i.en = call i32 @is_range_diff_range(ptr noundef %i.em) #9
   %.not101 = icmp eq i32 %i.en, 0
   br i1 %.not101, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
   %i.eo = call fastcc ptr @_(ptr noundef nonnull @.str.20)
-  %i.ep = load ptr, ptr %i.el, align 8, !tbaa !50
+  %i.ep = load ptr, ptr %i.el, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.eo, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.ep) #10
   unreachable
 
 bb.u:                                             ; preds = %bb.q, %bb.s
-  %i.eq = load ptr, ptr %1, align 8, !tbaa !50    ; 2 uses
+  %i.eq = load ptr, ptr %1, align 8, !tbaa !49    ; 2 uses
   %i.er = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.eq) #11
   call void @strbuf_add(ptr noundef nonnull %9, ptr noundef nonnull %i.eq, i64 noundef %i.er) #9
   %i.es = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.et = load ptr, ptr %i.es, align 8, !tbaa !50 ; 2 uses
+  %i.et = load ptr, ptr %i.es, align 8, !tbaa !49 ; 2 uses
   %i.eu = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.et) #11
   call void @strbuf_add(ptr noundef nonnull %10, ptr noundef nonnull %i.et, i64 noundef %i.eu) #9
   br label %bb.x
 
 .thread152:                                       ; preds = %bb.p, %.thread, %bb.q
-  %i.ev = load ptr, ptr %1, align 8, !tbaa !50    ; 2 uses
+  %i.ev = load ptr, ptr %1, align 8, !tbaa !49    ; 2 uses
   %i.ew = call ptr @strstr(ptr noundef nonnull dereferenceable(1) %i.ev, ptr noundef nonnull dereferenceable(1) @.str.21) #11 ; 2 uses
   %.not97 = icmp eq ptr %i.ew, null
   br i1 %.not97, label %.thread130, label %bb.w
 
 .thread133:                                       ; preds = %bb.f
-  %i.ex = load ptr, ptr %1, align 8, !tbaa !50    ; 2 uses
+  %i.ex = load ptr, ptr %1, align 8, !tbaa !49    ; 2 uses
   %i.ey = call ptr @strstr(ptr noundef nonnull dereferenceable(1) %i.ex, ptr noundef nonnull dereferenceable(1) @.str.21) #11 ; 2 uses
   %.not98 = icmp eq ptr %i.ey, null
   br i1 %.not98, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %.thread133
   %i.ez = call fastcc ptr @_(ptr noundef nonnull @.str.22)
-  %i.fa = load ptr, ptr %1, align 8, !tbaa !50
+  %i.fa = load ptr, ptr %1, align 8, !tbaa !49
   call void (ptr, ptr, ptr, ...) @usage_msg_optf(ptr noundef %i.ez, ptr noundef nonnull @builtin_range_diff_usage, ptr noundef %i.cb, ptr noundef %i.fa) #10
   unreachable
 
@@ -504,9 +503,9 @@ bb.x:                                             ; preds = %.thread112, %bb.w, 
   %i.ga = or disjoint i8 %i.fv, %i.fz
   store i8 %i.ga, ptr %i.d, align 4
   %i.gb = getelementptr inbounds nuw i8, ptr %9, i64 16
-  %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !53
+  %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !52
   %i.gd = getelementptr inbounds nuw i8, ptr %10, i64 16
-  %i.ge = load ptr, ptr %i.gd, align 8, !tbaa !53
+  %i.ge = load ptr, ptr %i.gd, align 8, !tbaa !52
   %i.gf = call i32 @show_range_diff(ptr noundef %i.gc, ptr noundef %i.ge, ptr noundef nonnull %7) #9
   call void @strvec_clear(ptr noundef nonnull %5) #9
   call void @strvec_clear(ptr noundef nonnull %6) #9
@@ -567,8 +566,8 @@ _.exit:                                           ; preds = %bb.c, %bb.d
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.b
-  %i.h = load i64, ptr %i.a, align 8, !tbaa !54
-  store i64 %i.h, ptr %i.c, align 8, !tbaa !54
+  %i.h = load i64, ptr %i.a, align 8, !tbaa !53
+  store i64 %i.h, ptr %i.c, align 8, !tbaa !53
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %bb.e, %_.exit
@@ -687,40 +686,39 @@ attributes #11 = { nounwind willreturn memory(read) }
 !16 = !{!"option", !9, i64 0, !9, i64 4, !15, i64 8, !13, i64 16, !12, i64 24, !15, i64 32, !15, i64 40, !9, i64 48, !13, i64 56, !12, i64 64, !13, i64 72, !12, i64 80, !13, i64 88}
 !17 = !{!16, !13, i64 16}
 !18 = !{!8, !8, i64 0}
-!19 = distinct !{!19, !51}
+!19 = distinct !{!19, !50}
 !20 = !{!"p1 _ZTS12diff_options", !13, i64 0}
 !21 = !{!"p1 _ZTS6strvec", !13, i64 0}
 !22 = !{!"range_diff_options", !9, i64 0, !9, i64 4, !9, i64 4, !9, i64 4, !9, i64 4, !12, i64 8, !20, i64 16, !21, i64 24}
-!23 = !{!22, !9, i64 0}
-!24 = !{!22, !12, i64 8}
-!25 = !{!22, !20, i64 16}
-!26 = !{!22, !21, i64 24}
-!27 = !{!16, !15, i64 8}
-!28 = !{!16, !12, i64 24}
-!29 = !{!16, !15, i64 32}
-!30 = !{!16, !15, i64 40}
-!31 = !{!16, !13, i64 56}
-!32 = !{!16, !12, i64 64}
-!33 = !{!"p1 _ZTS10repository", !13, i64 0}
-!34 = !{!33, !33, i64 0}
-!35 = !{!"any p2 pointer", !13, i64 0}
-!36 = !{!"p2 _ZTS17re_pattern_buffer", !35, i64 0}
-!37 = !{!"diff_flags", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44, !9, i64 48, !9, i64 52, !9, i64 56, !9, i64 60, !9, i64 64, !9, i64 68, !9, i64 72, !9, i64 76, !9, i64 80, !9, i64 84, !9, i64 88, !9, i64 92, !9, i64 96, !9, i64 100, !9, i64 104, !9, i64 108, !9, i64 112, !9, i64 116, !9, i64 120, !9, i64 124, !9, i64 128, !9, i64 132, !9, i64 136, !9, i64 140}
-!38 = !{!"p2 omnipotent char", !35, i64 0}
-!39 = !{!"p1 _ZTS6oidset", !13, i64 0}
-!40 = !{!"p1 _ZTS8_IO_FILE", !13, i64 0}
-!41 = !{!"p1 _ZTS13pathspec_item", !13, i64 0}
-!42 = !{!"pathspec", !9, i64 0, !9, i64 4, !9, i64 4, !9, i64 4, !9, i64 8, !9, i64 12, !41, i64 16}
-!43 = !{!"p1 _ZTS20emitted_diff_symbols", !13, i64 0}
-!44 = !{!"p1 _ZTS6strmap", !13, i64 0}
-!45 = !{!"diff_options", !15, i64 0, !15, i64 8, !9, i64 16, !9, i64 20, !15, i64 24, !9, i64 32, !36, i64 40, !12, i64 48, !12, i64 56, !15, i64 64, !15, i64 72, !15, i64 80, !15, i64 88, !37, i64 96, !9, i64 240, !9, i64 244, !9, i64 248, !9, i64 252, !9, i64 256, !9, i64 260, !9, i64 264, !9, i64 268, !9, i64 272, !9, i64 276, !9, i64 280, !9, i64 284, !9, i64 288, !9, i64 292, !9, i64 296, !9, i64 300, !9, i64 304, !9, i64 308, !9, i64 312, !9, i64 316, !9, i64 320, !9, i64 324, !15, i64 328, !9, i64 336, !15, i64 344, !9, i64 352, !9, i64 356, !38, i64 360, !12, i64 368, !12, i64 376, !9, i64 384, !9, i64 388, !9, i64 392, !9, i64 396, !15, i64 400, !9, i64 408, !9, i64 412, !39, i64 416, !9, i64 424, !9, i64 428, !9, i64 432, !13, i64 440, !40, i64 448, !9, i64 456, !8, i64 460, !42, i64 464, !13, i64 488, !13, i64 496, !13, i64 504, !13, i64 512, !13, i64 520, !13, i64 528, !13, i64 536, !13, i64 544, !9, i64 552, !43, i64 560, !9, i64 568, !9, i64 572, !33, i64 576, !44, i64 584, !9, i64 592, !9, i64 596, !9, i64 600}
-!46 = !{!45, !9, i64 248}
-!47 = !{!"strvec", !38, i64 0, !12, i64 8, !12, i64 16}
-!48 = !{!47, !12, i64 8}
-!49 = !{!47, !38, i64 0}
-!50 = !{!15, !15, i64 0}
-!51 = !{!"llvm.loop.mustprogress"}
-!52 = !{!"strbuf", !12, i64 0, !12, i64 8, !15, i64 16}
-!53 = !{!52, !15, i64 16}
-!54 = !{!12, !12, i64 0}
+!23 = !{!22, !12, i64 8}
+!24 = !{!22, !20, i64 16}
+!25 = !{!22, !21, i64 24}
+!26 = !{!16, !15, i64 8}
+!27 = !{!16, !12, i64 24}
+!28 = !{!16, !15, i64 32}
+!29 = !{!16, !15, i64 40}
+!30 = !{!16, !13, i64 56}
+!31 = !{!16, !12, i64 64}
+!32 = !{!"p1 _ZTS10repository", !13, i64 0}
+!33 = !{!32, !32, i64 0}
+!34 = !{!"any p2 pointer", !13, i64 0}
+!35 = !{!"p2 _ZTS17re_pattern_buffer", !34, i64 0}
+!36 = !{!"diff_flags", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 24, !9, i64 28, !9, i64 32, !9, i64 36, !9, i64 40, !9, i64 44, !9, i64 48, !9, i64 52, !9, i64 56, !9, i64 60, !9, i64 64, !9, i64 68, !9, i64 72, !9, i64 76, !9, i64 80, !9, i64 84, !9, i64 88, !9, i64 92, !9, i64 96, !9, i64 100, !9, i64 104, !9, i64 108, !9, i64 112, !9, i64 116, !9, i64 120, !9, i64 124, !9, i64 128, !9, i64 132, !9, i64 136, !9, i64 140}
+!37 = !{!"p2 omnipotent char", !34, i64 0}
+!38 = !{!"p1 _ZTS6oidset", !13, i64 0}
+!39 = !{!"p1 _ZTS8_IO_FILE", !13, i64 0}
+!40 = !{!"p1 _ZTS13pathspec_item", !13, i64 0}
+!41 = !{!"pathspec", !9, i64 0, !9, i64 4, !9, i64 4, !9, i64 4, !9, i64 8, !9, i64 12, !40, i64 16}
+!42 = !{!"p1 _ZTS20emitted_diff_symbols", !13, i64 0}
+!43 = !{!"p1 _ZTS6strmap", !13, i64 0}
+!44 = !{!"diff_options", !15, i64 0, !15, i64 8, !9, i64 16, !9, i64 20, !15, i64 24, !9, i64 32, !35, i64 40, !12, i64 48, !12, i64 56, !15, i64 64, !15, i64 72, !15, i64 80, !15, i64 88, !36, i64 96, !9, i64 240, !9, i64 244, !9, i64 248, !9, i64 252, !9, i64 256, !9, i64 260, !9, i64 264, !9, i64 268, !9, i64 272, !9, i64 276, !9, i64 280, !9, i64 284, !9, i64 288, !9, i64 292, !9, i64 296, !9, i64 300, !9, i64 304, !9, i64 308, !9, i64 312, !9, i64 316, !9, i64 320, !9, i64 324, !15, i64 328, !9, i64 336, !15, i64 344, !9, i64 352, !9, i64 356, !37, i64 360, !12, i64 368, !12, i64 376, !9, i64 384, !9, i64 388, !9, i64 392, !9, i64 396, !15, i64 400, !9, i64 408, !9, i64 412, !38, i64 416, !9, i64 424, !9, i64 428, !9, i64 432, !13, i64 440, !39, i64 448, !9, i64 456, !8, i64 460, !41, i64 464, !13, i64 488, !13, i64 496, !13, i64 504, !13, i64 512, !13, i64 520, !13, i64 528, !13, i64 536, !13, i64 544, !9, i64 552, !42, i64 560, !9, i64 568, !9, i64 572, !32, i64 576, !43, i64 584, !9, i64 592, !9, i64 596, !9, i64 600}
+!45 = !{!44, !9, i64 248}
+!46 = !{!"strvec", !37, i64 0, !12, i64 8, !12, i64 16}
+!47 = !{!46, !12, i64 8}
+!48 = !{!46, !37, i64 0}
+!49 = !{!15, !15, i64 0}
+!50 = !{!"llvm.loop.mustprogress"}
+!51 = !{!"strbuf", !12, i64 0, !12, i64 8, !15, i64 16}
+!52 = !{!51, !15, i64 16}
+!53 = !{!12, !12, i64 0}
 end_hunk_0

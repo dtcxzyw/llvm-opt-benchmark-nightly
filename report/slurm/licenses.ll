@@ -202,7 +202,7 @@ bb.x:                                             ; preds = %bb.w, %bb.u, %bb.v,
 define dso_local noundef i32 @license_job_return(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.foreach_license_print_t, align 8 ; 5 uses
-  %2 = alloca %struct.license_return_args_t, align 8 ; 9 uses
+  %2 = alloca %struct.license_return_args_t, align 8 ; 8 uses
   %i.a = tail call i32 @pthread_mutex_lock(ptr noundef nonnull @license_mutex) #15 ; 2 uses
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.c, label %bb.b
@@ -216,15 +216,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @cluster_license_list, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 0, ptr %2, align 8
-  store ptr %0, ptr %3, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store ptr %i.c, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i8 1, ptr %i.e, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.f, i8 0, i64 7, i1 false)
+  %i.d = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %0, ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store ptr %i.c, ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store i64 1, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 544 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8
   %.not.i = icmp eq ptr %i.h, null

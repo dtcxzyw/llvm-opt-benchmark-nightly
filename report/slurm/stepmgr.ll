@@ -202,7 +202,7 @@ define dso_local ptr @step_layout_create(ptr nofree noundef captures(none) %0, p
 bb.a:
   %i.a = alloca ptr, align 8                      ; 8 uses
   %7 = alloca %struct.slurm_step_layout_req_t, align 8 ; 12 uses
-  %8 = alloca %struct.gres_stepmgr_step_test_args, align 8 ; 18 uses
+  %8 = alloca %struct.gres_stepmgr_step_test_args, align 8 ; 17 uses
   %i.b = alloca i32, align 4                      ; 11 uses
   %i.c = alloca i32, align 4                      ; 6 uses
   %i.d = zext i32 %2 to i64                       ; 3 uses
@@ -227,9 +227,7 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 17
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.o, i8 0, i64 14, i1 false)
-  store i16 1, ptr %i.q, align 8
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %9, i8 0, i64 6, i1 false)
+  store i64 1, ptr %i.q, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.t = getelementptr inbounds nuw i8, ptr %i.h, i64 360
   %i.u = load ptr, ptr %i.t, align 8
@@ -254,9 +252,9 @@ bb.a:
   %i.ah = load i32, ptr %i.ag, align 8
   store i32 %i.ah, ptr %i.af, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %8, i64 68 ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 4 uses
   store i32 0, ptr %i.ai, align 4
-  %i.aj = load i64, ptr %10, align 8              ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 4 uses
+  %i.aj = load i64, ptr %9, align 8               ; 2 uses
   %.not = icmp eq i64 %i.aj, 0
   br i1 %.not, label %.thread, label %bb.b
 
@@ -300,7 +298,7 @@ bb.g:                                             ; preds = %bb.e, %_is_mem_resv
   br i1 %i.at, label %.thread.sink.split, label %.thread
 
 .thread.sink.split:                               ; preds = %bb.g, %bb.f
-  store i64 0, ptr %10, align 8
+  store i64 0, ptr %9, align 8
   br label %.thread
 
 .thread:                                          ; preds = %.thread.sink.split, %bb.a, %bb.g
@@ -308,7 +306,7 @@ bb.g:                                             ; preds = %bb.e, %_is_mem_resv
   %i.av = load ptr, ptr %i.au, align 8
   %i.aw = tail call i32 @bit_set_count(ptr noundef %i.av) #15
   store i32 %i.aw, ptr %i.aa, align 8
-  %i.ax = load i64, ptr %10, align 8
+  %i.ax = load i64, ptr %9, align 8
   %.not127 = icmp eq i64 %i.ax, 0
   br i1 %.not127, label %bb.h, label %bb.k
 
@@ -540,7 +538,7 @@ bb.ae:                                            ; preds = %bb.ad, %bb.z
   br i1 %i.ek, label %bb.aq, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
-  %i.el = load i64, ptr %10, align 8              ; 2 uses
+  %i.el = load i64, ptr %9, align 8               ; 2 uses
   %.not140 = icmp sgt i64 %i.el, -1
   br i1 %.not140, label %bb.aj, label %bb.ag
 
@@ -943,7 +941,7 @@ bb.a:
   %i.e = alloca ptr, align 8                      ; 14 uses
   %i.f = alloca ptr, align 8                      ; 24 uses
   %i.g = alloca ptr, align 8                      ; 11 uses
-  %5 = alloca %struct.gres_stepmgr_step_test_args, align 8 ; 19 uses
+  %5 = alloca %struct.gres_stepmgr_step_test_args, align 8 ; 18 uses
   %i.h = alloca ptr, align 8                      ; 15 uses
   %i.i = alloca ptr, align 8                      ; 11 uses
   %i.j = alloca i32, align 4                      ; 8 uses
@@ -976,9 +974,7 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 17 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.u, i8 0, i64 14, i1 false)
-  store i16 1, ptr %i.w, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %6, i8 0, i64 6, i1 false)
+  store i64 1, ptr %i.w, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 360
   %i.aa = load ptr, ptr %i.z, align 8
@@ -1000,11 +996,10 @@ bb.a:
   %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 56
   store ptr %2, ptr %i.ak, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 64
-  store i32 -2, ptr %i.al, align 8
-  %i.am = getelementptr inbounds nuw i8, ptr %5, i64 68 ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.s, i64 88 ; 4 uses
-  store i32 0, ptr %i.am, align 4
-  %i.an = load i32, ptr %7, align 8
+  %i.am = getelementptr inbounds nuw i8, ptr %5, i64 68 ; 3 uses
+  store i64 4294967294, ptr %i.al, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.s, i64 88 ; 4 uses
+  %i.an = load i32, ptr %6, align 8
   store i32 0, ptr %4, align 4
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 656 ; 10 uses
   %i.ap = load ptr, ptr %i.ao, align 8
@@ -1407,7 +1402,7 @@ bb.en:                                            ; preds = %bb.el, %bb.em, %bb.
   br label %.thread760
 
 bb.eo:                                            ; preds = %bb.ej, %bb.ei, %bb.eh
-  store i32 0, ptr %7, align 8
+  store i32 0, ptr %6, align 8
   call void @slurm_xfree(ptr noundef nonnull %i.f) #15
   %i.on = load ptr, ptr %i.b, align 8
   br label %bb.kv
@@ -1779,7 +1774,7 @@ bb.gp:                                            ; preds = %bb.go
   br label %.thread760
 
 bb.gq:                                            ; preds = %bb.go, %bb.gp
-  store i32 0, ptr %7, align 8
+  store i32 0, ptr %6, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #15
   br label %bb.gs
 
@@ -2182,7 +2177,7 @@ bb.kp:                                            ; preds = %bb.ko, %bb.kn
   store ptr null, ptr %i.d, align 8
   call void @slurm_xfree(ptr noundef nonnull %i.g) #15
   call void @slurm_xfree(ptr noundef nonnull %i.f) #15
-  store i32 %i.an, ptr %7, align 8
+  store i32 %i.an, ptr %6, align 8
   %i.aco = load i32, ptr %4, align 4
   switch i32 %i.aco, label %bb.kv [
     i32 0, label %bb.kq

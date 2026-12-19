@@ -205,7 +205,7 @@ declare void @_mi_free_subproc_safe(ptr noundef) local_unnamed_addr #6
 ; Function Attrs: nooutline nounwind uwtable
 define hidden void @_mi_arenas_collect(i1 noundef zeroext %0, i1 noundef zeroext %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #5 {
 bb.a:
-  %3 = alloca %struct.mi_purge_visit_info_s, align 8 ; 8 uses
+  %3 = alloca %struct.mi_purge_visit_info_s, align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !111  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -279,10 +279,9 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.ah = add nuw nsw i64 %i.ag, 1
   %i.ai = select i1 %1, i64 %i.y, i64 %i.ah
   %i.aj = getelementptr inbounds nuw i8, ptr %i.b, i64 40
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %i.al = getelementptr inbounds nuw i8, ptr %3, i64 17
-  %i.am = getelementptr inbounds nuw i8, ptr %3, i64 18
+  %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %i.al = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.am = getelementptr inbounds nuw i8, ptr %3, i64 17
   br label %bb.j
 
 bb.j:                                             ; preds = %mi_arena_try_purge.exit.thread92.i, %bb.i
@@ -347,16 +346,15 @@ bb.p:                                             ; preds = %bb.o
 
 mi_arena_purge_delay.exit.i.i:                    ; preds = %bb.p, %bb.o, %bb.n
   %.1.i.i.i = phi i64 [ %.0.i.i.i, %bb.p ], [ -1, %bb.n ], [ 0, %bb.o ]
-  store i64 %.1.i.i.i, ptr %4, align 8, !tbaa !113
-  store i16 1, ptr %i.ak, align 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.am, i8 0, i64 6, i1 false)
+  store i64 %.1.i.i.i, ptr %i.ak, align 8, !tbaa !113
+  store i64 1, ptr %i.al, align 8
   %i.bm = call i64 @_mi_os_minimal_purge_size() #16
   %i.bn = add i64 %i.bm, 65535
   %i.bo = lshr i64 %i.bn, 16
   %i.bp = getelementptr inbounds nuw i8, ptr %i.aq, i64 136
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !77
   %i.br = call zeroext i1 @_mi_bitmap_forall_setc_rangesn(ptr noundef %i.bq, i64 noundef %i.bo, ptr noundef nonnull @mi_arena_try_purge_visitor, ptr noundef nonnull %i.aq, ptr noundef nonnull %3) #16 ; 0 uses
-  %i.bs = load i8, ptr %i.al, align 1, !tbaa !79, !range !26, !noundef !27
+  %i.bs = load i8, ptr %i.am, align 1, !tbaa !79, !range !26, !noundef !27
   %i.bt = trunc nuw i8 %i.bs to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   br i1 %i.bt, label %mi_arena_try_purge.exit.i, label %mi_arena_try_purge.exit.thread92.i

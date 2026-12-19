@@ -32,26 +32,26 @@ target triple = "x86_64-pc-linux-gnu"
 define void @pk__add_module_json() local_unnamed_addr #0 {
 bb.a:
   %0 = alloca %struct.py_TValue, align 8          ; 6 uses
-  %i.a = tail call ptr @py_newmodule(ptr noundef nonnull @.str) #4 ; 7 uses
-  %i.b = tail call ptr @py_name(ptr noundef nonnull @.str.1) #4
-  %i.c = tail call ptr (...) @py_None() #4
-  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.b, ptr noundef %i.c) #4
-  %i.d = tail call ptr @py_name(ptr noundef nonnull @.str.2) #4
-  %i.e = tail call ptr (...) @py_True() #4
-  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.d, ptr noundef %i.e) #4
-  %i.f = tail call ptr @py_name(ptr noundef nonnull @.str.3) #4
-  %i.g = tail call ptr (...) @py_False() #4
-  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.f, ptr noundef %i.g) #4
-  call void @llvm.lifetime.start.p0(ptr nonnull %0) #4
-  call void @py_newfloat(ptr noundef nonnull %0, double noundef +qnan) #4
-  %i.h = call ptr @py_name(ptr noundef nonnull @.str.4) #4
-  call void @py_setdict(ptr noundef %i.a, ptr noundef %i.h, ptr noundef nonnull %0) #4
-  call void @py_newfloat(ptr noundef nonnull %0, double noundef +inf) #4
-  %i.i = call ptr @py_name(ptr noundef nonnull @.str.5) #4
-  call void @py_setdict(ptr noundef %i.a, ptr noundef %i.i, ptr noundef nonnull %0) #4
-  call void @py_bindfunc(ptr noundef %i.a, ptr noundef nonnull @.str.6, ptr noundef nonnull @json_loads) #4
-  call void @py_bind(ptr noundef %i.a, ptr noundef nonnull @.str.7, ptr noundef nonnull @json_dumps) #4
-  call void @llvm.lifetime.end.p0(ptr nonnull %0) #4
+  %i.a = tail call ptr @py_newmodule(ptr noundef nonnull @.str) #3 ; 7 uses
+  %i.b = tail call ptr @py_name(ptr noundef nonnull @.str.1) #3
+  %i.c = tail call ptr (...) @py_None() #3
+  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.b, ptr noundef %i.c) #3
+  %i.d = tail call ptr @py_name(ptr noundef nonnull @.str.2) #3
+  %i.e = tail call ptr (...) @py_True() #3
+  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.d, ptr noundef %i.e) #3
+  %i.f = tail call ptr @py_name(ptr noundef nonnull @.str.3) #3
+  %i.g = tail call ptr (...) @py_False() #3
+  tail call void @py_setdict(ptr noundef %i.a, ptr noundef %i.f, ptr noundef %i.g) #3
+  call void @llvm.lifetime.start.p0(ptr nonnull %0) #3
+  call void @py_newfloat(ptr noundef nonnull %0, double noundef +qnan) #3
+  %i.h = call ptr @py_name(ptr noundef nonnull @.str.4) #3
+  call void @py_setdict(ptr noundef %i.a, ptr noundef %i.h, ptr noundef nonnull %0) #3
+  call void @py_newfloat(ptr noundef nonnull %0, double noundef +inf) #3
+  %i.i = call ptr @py_name(ptr noundef nonnull @.str.5) #3
+  call void @py_setdict(ptr noundef %i.a, ptr noundef %i.i, ptr noundef nonnull %0) #3
+  call void @py_bindfunc(ptr noundef %i.a, ptr noundef nonnull @.str.6, ptr noundef nonnull @json_loads) #3
+  call void @py_bind(ptr noundef %i.a, ptr noundef nonnull @.str.7, ptr noundef nonnull @json_dumps) #3
+  call void @llvm.lifetime.end.p0(ptr nonnull %0) #3
   ret void
 }
 
@@ -81,17 +81,17 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.9, i32 noundef 1, i32 noundef %0) #4
+  %i.a = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.9, i32 noundef 1, i32 noundef %0) #3
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %i.b = tail call zeroext i1 @py_checktype(ptr noundef %1, i16 noundef signext 6) #4
+  %i.b = tail call zeroext i1 @py_checktype(ptr noundef %1, i16 noundef signext 6) #3
   br i1 %i.b, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.c = tail call ptr @py_tostr(ptr noundef %1) #4
-  %i.d = tail call ptr @py_getmodule(ptr noundef nonnull @.str) #4
-  %i.e = tail call zeroext i1 @py_exec(ptr noundef %i.c, ptr noundef nonnull @.str.8, i32 noundef 1, ptr noundef %i.d) #4
+  %i.c = tail call ptr @py_tostr(ptr noundef %1) #3
+  %i.d = tail call ptr @py_getmodule(ptr noundef nonnull @.str) #3
+  %i.e = tail call zeroext i1 @py_exec(ptr noundef %i.c, ptr noundef nonnull @.str.8, i32 noundef 1, ptr noundef %i.d) #3
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
@@ -109,33 +109,33 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.9, i32 noundef 2, i32 noundef %0) #4
+  %i.a = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.9, i32 noundef 2, i32 noundef %0) #3
   br label %bb.g
 
 bb.c:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.c = tail call zeroext i1 @py_checktype(ptr noundef nonnull %i.b, i16 noundef signext 3) #4
+  %i.c = tail call zeroext i1 @py_checktype(ptr noundef nonnull %i.b, i16 noundef signext 3) #3
   br i1 %i.c, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
-  %i.d = tail call i64 @py_toint(ptr noundef nonnull %i.b) #4
+  %i.d = tail call i64 @py_toint(ptr noundef nonnull %i.b) #3
   %i.e = trunc i64 %i.d to i32
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
-  call void @c11_sbuf__ctor(ptr noundef nonnull %2) #4
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #3
+  call void @c11_sbuf__ctor(ptr noundef nonnull %2) #3
   %i.f = call fastcc zeroext i1 @json__write_object(ptr noundef nonnull %2, ptr noundef nonnull %1, i32 noundef %i.e, i32 noundef 0) ; 2 uses
   br i1 %i.f, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  call void @c11_sbuf__dtor(ptr noundef nonnull %2) #4
+  call void @c11_sbuf__dtor(ptr noundef nonnull %2) #3
   br label %py_json_dumps.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.g = call ptr (...) @py_retval() #4
-  call void @c11_sbuf__py_submit(ptr noundef nonnull %2, ptr noundef %i.g) #4
+  %i.g = call ptr (...) @py_retval() #3
+  call void @c11_sbuf__py_submit(ptr noundef nonnull %2, ptr noundef %i.g) #3
   br label %py_json_dumps.exit
 
 py_json_dumps.exit:                               ; preds = %bb.e, %bb.f
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #4
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #3
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.c, %py_json_dumps.exit, %bb.b
@@ -150,22 +150,22 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 define noundef zeroext i1 @py_json_dumps(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.c11_sbuf, align 8           ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
-  call void @c11_sbuf__ctor(ptr noundef nonnull %2) #4
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #3
+  call void @c11_sbuf__ctor(ptr noundef nonnull %2) #3
   %i.a = call fastcc zeroext i1 @json__write_object(ptr noundef nonnull %2, ptr noundef %0, i32 noundef %1, i32 noundef 0) ; 2 uses
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @c11_sbuf__dtor(ptr noundef nonnull %2) #4
+  call void @c11_sbuf__dtor(ptr noundef nonnull %2) #3
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.b = call ptr (...) @py_retval() #4
-  call void @c11_sbuf__py_submit(ptr noundef nonnull %2, ptr noundef %i.b) #4
+  %i.b = call ptr (...) @py_retval() #3
+  call void @c11_sbuf__py_submit(ptr noundef nonnull %2, ptr noundef %i.b) #3
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #4
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #3
   ret i1 %i.a
 }
 
@@ -174,8 +174,8 @@ declare void @c11_sbuf__ctor(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define internal fastcc zeroext i1 @json__write_object(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #0 {
 bb.a:
-  %4 = alloca %struct.json__write_dict_kv_ctx, align 8 ; 9 uses
-  %5 = alloca %struct.json__write_dict_kv_ctx, align 8 ; 9 uses
+  %4 = alloca %struct.json__write_dict_kv_ctx, align 8 ; 8 uses
+  %5 = alloca %struct.json__write_dict_kv_ctx, align 8 ; 8 uses
   %i.a = load i16, ptr %1, align 8, !tbaa !22     ; 2 uses
   switch i16 %i.a, label %bb.ac [
     i16 33, label %bb.b
@@ -190,29 +190,29 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull @.str.1) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull @.str.1) #3
   br label %bb.ad
 
 bb.c:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = load i64, ptr %i.b, align 8, !tbaa !23
-  tail call void @c11_sbuf__write_i64(ptr noundef %0, i64 noundef %i.c) #4
+  tail call void @c11_sbuf__write_i64(ptr noundef %0, i64 noundef %i.c) #3
   br label %bb.ad
 
 bb.d:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.e = load double, ptr %i.d, align 8, !tbaa !23
-  %i.f = tail call i32 @dmath_isnan(double noundef %i.e) #4
+  %i.f = tail call i32 @dmath_isnan(double noundef %i.e) #3
   %.not = icmp eq i32 %i.f, 0
   br i1 %.not, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull @.str.4) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull @.str.4) #3
   br label %bb.ad
 
 bb.f:                                             ; preds = %bb.d
   %i.g = load double, ptr %i.d, align 8, !tbaa !23
-  %i.h = tail call i32 @dmath_isinf(double noundef %i.g) #4
+  %i.h = tail call i32 @dmath_isinf(double noundef %i.g) #3
   %.not61 = icmp eq i32 %i.h, 0
   %i.i = load double, ptr %i.d, align 8, !tbaa !23 ; 2 uses
   br i1 %.not61, label %bb.h, label %bb.g
@@ -220,48 +220,48 @@ bb.f:                                             ; preds = %bb.d
 bb.g:                                             ; preds = %bb.f
   %i.j = fcmp olt double %i.i, 0.000000e+00
   %i.k = select i1 %i.j, ptr @.str.10, ptr @.str.5
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.k) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.k) #3
   br label %bb.ad
 
 bb.h:                                             ; preds = %bb.f
-  tail call void @c11_sbuf__write_f64(ptr noundef %0, double noundef %i.i, i32 noundef -1) #4
+  tail call void @c11_sbuf__write_f64(ptr noundef %0, double noundef %i.i, i32 noundef -1) #3
   br label %bb.ad
 
 bb.i:                                             ; preds = %bb.a
-  %i.l = tail call zeroext i1 @py_tobool(ptr noundef nonnull %1) #4
+  %i.l = tail call zeroext i1 @py_tobool(ptr noundef nonnull %1) #3
   %i.m = select i1 %i.l, ptr @.str.2, ptr @.str.3
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.m) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.m) #3
   br label %bb.ad
 
 bb.j:                                             ; preds = %bb.a
-  %i.n = tail call { ptr, i32 } @py_tosv(ptr noundef nonnull %1) #4 ; 2 uses
+  %i.n = tail call { ptr, i32 } @py_tosv(ptr noundef nonnull %1) #3 ; 2 uses
   %i.o = extractvalue { ptr, i32 } %i.n, 0
   %i.p = extractvalue { ptr, i32 } %i.n, 1
-  tail call void @c11_sbuf__write_quoted(ptr noundef %0, ptr %i.o, i32 %i.p, i8 noundef signext 34) #4
+  tail call void @c11_sbuf__write_quoted(ptr noundef %0, ptr %i.o, i32 %i.p, i8 noundef signext 34) #3
   br label %bb.ad
 
 bb.k:                                             ; preds = %bb.a
-  %i.q = tail call ptr @py_list_data(ptr noundef nonnull %1) #4
-  %i.r = tail call i32 @py_list_len(ptr noundef nonnull %1) #4
+  %i.q = tail call ptr @py_list_data(ptr noundef nonnull %1) #3
+  %i.r = tail call i32 @py_list_len(ptr noundef nonnull %1) #3
   %i.s = add nsw i32 %3, 1
   %i.t = tail call fastcc zeroext i1 @json__write_array(ptr noundef %0, ptr noundef %i.q, i32 noundef %i.r, i32 noundef %2, i32 noundef %i.s)
   br label %bb.ad
 
 bb.l:                                             ; preds = %bb.a
-  %i.u = tail call ptr @py_tuple_data(ptr noundef nonnull %1) #4
-  %i.v = tail call i32 @py_tuple_len(ptr noundef nonnull %1) #4
+  %i.u = tail call ptr @py_tuple_data(ptr noundef nonnull %1) #3
+  %i.v = tail call i32 @py_tuple_len(ptr noundef nonnull %1) #3
   %i.w = add nsw i32 %3, 1
   %i.x = tail call fastcc zeroext i1 @json__write_array(ptr noundef %0, ptr noundef %i.u, i32 noundef %i.v, i32 noundef %2, i32 noundef %i.w)
   br label %bb.ad
 
 bb.m:                                             ; preds = %bb.a
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 123) #4
-  %i.y = tail call i32 @py_dict_len(ptr noundef nonnull %1) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 123) #3
+  %i.y = tail call i32 @py_dict_len(ptr noundef nonnull %1) #3
   %i.z = icmp eq i32 %i.y, 0
   br i1 %i.z, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #3
   br label %bb.ad
 
 bb.o:                                             ; preds = %bb.m
@@ -269,62 +269,60 @@ bb.o:                                             ; preds = %bb.m
   br i1 %i.aa, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #4
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #3
   store ptr %0, ptr %4, align 8, !tbaa !13
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i8 1, ptr %i.ab, align 8, !tbaa !14
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %6, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 12
-  store i32 %2, ptr %i.ac, align 4, !tbaa !15
+  store i32 %2, ptr %i.ac, align 4, !tbaa !14
   %i.ad = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.ae = add nsw i32 %3, 1
-  store i32 %i.ae, ptr %i.ad, align 8, !tbaa !16
+  store i32 %i.ae, ptr %i.ad, align 8, !tbaa !15
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i32 0, ptr %i.af, align 4
-  %i.ag = call zeroext i1 @py_dict_apply(ptr noundef nonnull %1, ptr noundef nonnull @json__write_dict_kv, ptr noundef nonnull %4) #4 ; 2 uses
+  %i.ag = call zeroext i1 @py_dict_apply(ptr noundef nonnull %1, ptr noundef nonnull @json__write_dict_kv, ptr noundef nonnull %4) #3 ; 2 uses
   br i1 %i.ag, label %bb.r, label %bb.t
 
 bb.r:                                             ; preds = %bb.q
   br i1 %i.aa, label %bb.s, label %json__write_indent.exit
 
 bb.s:                                             ; preds = %bb.r
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   %i.ah = mul nsw i32 %3, %2                      ; 2 uses
   %i.ai = icmp sgt i32 %i.ah, 0
   br i1 %i.ai, label %.lr.ph.i, label %json__write_indent.exit
 
 .lr.ph.i:                                         ; preds = %bb.s, %.lr.ph.i
   %.03.i = phi i32 [ %i.aj, %.lr.ph.i ], [ 0, %bb.s ]
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #3
   %i.aj = add nuw nsw i32 %.03.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.aj, %i.ah
   br i1 %exitcond.not.i, label %json__write_indent.exit, label %.lr.ph.i, !llvm.loop !0
 
 json__write_indent.exit:                          ; preds = %.lr.ph.i, %bb.s, %bb.r
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #3
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.q, %json__write_indent.exit
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #4
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #3
   br label %bb.ad
 
 bb.u:                                             ; preds = %bb.a
-  %i.ak = tail call ptr @py_getslot(ptr noundef nonnull %1, i32 noundef 0) #4 ; 2 uses
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 123) #4
+  %i.ak = tail call ptr @py_getslot(ptr noundef nonnull %1, i32 noundef 0) #3 ; 2 uses
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 123) #3
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !23
-  %i.an = tail call ptr @PyObject__dict(ptr noundef %i.am) #4
+  %i.an = tail call ptr @PyObject__dict(ptr noundef %i.am) #3
   %i.ao = load i32, ptr %i.an, align 8, !tbaa !28
   %i.ap = icmp eq i32 %i.ao, 0
   br i1 %i.ap, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #3
   br label %bb.ad
 
 bb.w:                                             ; preds = %bb.u
@@ -332,53 +330,51 @@ bb.w:                                             ; preds = %bb.u
   br i1 %i.aq, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #4
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #3
   store ptr %0, ptr %5, align 8, !tbaa !13
   %i.ar = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i8 1, ptr %i.ar, align 8, !tbaa !14
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %7, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.ar, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 %2, ptr %i.as, align 4, !tbaa !15
+  store i32 %2, ptr %i.as, align 4, !tbaa !14
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.au = add nsw i32 %3, 1
-  store i32 %i.au, ptr %i.at, align 8, !tbaa !16
+  store i32 %i.au, ptr %i.at, align 8, !tbaa !15
   %i.av = getelementptr inbounds nuw i8, ptr %5, i64 20
   store i32 0, ptr %i.av, align 4
-  %i.aw = call zeroext i1 @py_applydict(ptr noundef nonnull %i.ak, ptr noundef nonnull @json__write_namedict_kv, ptr noundef nonnull %5) #4 ; 2 uses
+  %i.aw = call zeroext i1 @py_applydict(ptr noundef nonnull %i.ak, ptr noundef nonnull @json__write_namedict_kv, ptr noundef nonnull %5) #3 ; 2 uses
   br i1 %i.aw, label %bb.z, label %bb.ab
 
 bb.z:                                             ; preds = %bb.y
   br i1 %i.aq, label %bb.aa, label %json__write_indent.exit65
 
 bb.aa:                                            ; preds = %bb.z
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   %i.ax = mul nsw i32 %3, %2                      ; 2 uses
   %i.ay = icmp sgt i32 %i.ax, 0
   br i1 %i.ay, label %.lr.ph.i62, label %json__write_indent.exit65
 
 .lr.ph.i62:                                       ; preds = %bb.aa, %.lr.ph.i62
   %.03.i63 = phi i32 [ %i.az, %.lr.ph.i62 ], [ 0, %bb.aa ]
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #3
   %i.az = add nuw nsw i32 %.03.i63, 1             ; 2 uses
   %exitcond.not.i64 = icmp eq i32 %i.az, %i.ax
   br i1 %exitcond.not.i64, label %json__write_indent.exit65, label %.lr.ph.i62, !llvm.loop !0
 
 json__write_indent.exit65:                        ; preds = %.lr.ph.i62, %bb.aa, %bb.z
-  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #4
+  call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 125) #3
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.y, %json__write_indent.exit65
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #4
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #3
   br label %bb.ad
 
 bb.ac:                                            ; preds = %bb.a
   %i.ba = sext i16 %i.a to i32
-  %i.bb = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.11, i32 noundef %i.ba) #4
+  %i.bb = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.11, i32 noundef %i.ba) #3
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.v, %bb.ab, %bb.e, %bb.h, %bb.g, %bb.ac, %bb.t, %bb.n, %bb.l, %bb.k, %bb.j, %bb.i, %bb.c, %bb.b
@@ -395,8 +391,8 @@ declare ptr @py_retval(...) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define zeroext i1 @py_json_loads(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @py_getmodule(ptr noundef nonnull @.str) #4
-  %i.b = tail call zeroext i1 @py_exec(ptr noundef %0, ptr noundef nonnull @.str.8, i32 noundef 1, ptr noundef %i.a) #4
+  %i.a = tail call ptr @py_getmodule(ptr noundef nonnull @.str) #3
+  %i.b = tail call zeroext i1 @py_exec(ptr noundef %0, ptr noundef nonnull @.str.8, i32 noundef 1, ptr noundef %i.a) #3
   ret i1 %i.b
 }
 
@@ -431,7 +427,7 @@ declare { ptr, i32 } @py_tosv(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define internal fastcc noundef zeroext i1 @json__write_array(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef range(i32 -2147483647, -2147483648) %4) unnamed_addr #0 {
 bb.a:
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 91) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 91) #3
   %i.a = icmp eq i32 %2, 0
   br i1 %i.a, label %.loopexit.sink.split, label %bb.b
 
@@ -440,7 +436,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.b, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -473,7 +469,7 @@ bb.f:                                             ; preds = %json__write_indent.
   br i1 %exitcond52.not, label %.critedge, label %.lr.ph.split.us, !llvm.loop !29
 
 bb.g:                                             ; preds = %.lr.ph.split.us
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.c) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.c) #3
   br label %.lr.ph.i.us.preheader
 
 .lr.ph.i.us.preheader:                            ; preds = %bb.g, %.lr.ph.split.us
@@ -481,7 +477,7 @@ bb.g:                                             ; preds = %.lr.ph.split.us
 
 .lr.ph.i.us:                                      ; preds = %.lr.ph.i.us.preheader, %.lr.ph.i.us
   %.03.i.us = phi i32 [ %i.g, %.lr.ph.i.us ], [ 0, %.lr.ph.i.us.preheader ]
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #3
   %i.g = add nuw nsw i32 %.03.i.us, 1             ; 2 uses
   %exitcond.not.i.us = icmp eq i32 %i.g, %i.d
   br i1 %exitcond.not.i.us, label %json__write_indent.exit.loopexit.us, label %.lr.ph.i.us, !llvm.loop !0
@@ -498,7 +494,7 @@ bb.h:                                             ; preds = %json__write_indent.
 
 json__write_indent.exit:                          ; preds = %bb.e, %bb.h
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.h ], [ 1, %bb.e ] ; 2 uses
-  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.c) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %0, ptr noundef nonnull %i.c) #3
   %i.j = getelementptr inbounds nuw [24 x i8], ptr %1, i64 %indvars.iv
   %i.k = tail call fastcc zeroext i1 @json__write_object(ptr noundef %0, ptr noundef nonnull %i.j, i32 noundef %3, i32 noundef %4)
   br i1 %i.k, label %bb.h, label %.loopexit
@@ -507,20 +503,20 @@ json__write_indent.exit:                          ; preds = %bb.e, %bb.h
   br i1 %i.b, label %bb.i, label %.loopexit.sink.split
 
 bb.i:                                             ; preds = %.critedge
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 10) #3
   %i.l = sub nsw i32 %i.d, %3                     ; 2 uses
   %i.m = icmp sgt i32 %i.l, 0
   br i1 %i.m, label %.lr.ph.i37, label %.loopexit.sink.split
 
 .lr.ph.i37:                                       ; preds = %bb.i, %.lr.ph.i37
   %.03.i38 = phi i32 [ %i.n, %.lr.ph.i37 ], [ 0, %bb.i ]
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 32) #3
   %i.n = add nuw nsw i32 %.03.i38, 1              ; 2 uses
   %exitcond.not.i39 = icmp eq i32 %i.n, %i.l
   br i1 %exitcond.not.i39, label %.loopexit.sink.split, label %.lr.ph.i37, !llvm.loop !0
 
 .loopexit.sink.split:                             ; preds = %.lr.ph.i37, %.critedge, %bb.i, %bb.a
-  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 93) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %0, i8 noundef signext 93) #3
   br label %.loopexit
 
 .loopexit:                                        ; preds = %json__write_indent.exit, %json__write_indent.exit.loopexit.us, %.loopexit.sink.split, %json__write_indent.exit.peel
@@ -540,21 +536,18 @@ declare void @c11_sbuf__write_char(ptr noundef, i8 noundef signext) local_unname
 
 declare i32 @py_dict_len(ptr noundef) local_unnamed_addr #2
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #3
-
 declare zeroext i1 @py_dict_apply(ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
 define internal zeroext i1 @json__write_dict_kv(ptr noundef %0, ptr noundef %1, ptr nofree noundef captures(none) %2) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !15   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !14   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !16
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !15
   %i.e = mul nsw i32 %i.d, %i.b                   ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.g = load i8, ptr %i.f, align 8, !tbaa !14, !range !18, !noundef !19
+  %i.g = load i8, ptr %i.f, align 8, !tbaa !17, !range !18, !noundef !19
   %i.h = trunc nuw i8 %i.g to i1
   br i1 %i.h, label %bb.c, label %bb.b
 
@@ -562,16 +555,16 @@ bb.b:                                             ; preds = %bb.a
   %i.i = icmp sgt i32 %i.b, 0
   %i.j = select i1 %i.i, ptr @.str.12, ptr @.str.13
   %i.k = load ptr, ptr %2, align 8, !tbaa !13
-  tail call void @c11_sbuf__write_cstr(ptr noundef %i.k, ptr noundef nonnull %i.j) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %i.k, ptr noundef nonnull %i.j) #3
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  store i8 0, ptr %i.f, align 8, !tbaa !14
-  %i.l = tail call zeroext i1 @py_istype(ptr noundef %0, i16 noundef signext 6) #4
+  store i8 0, ptr %i.f, align 8, !tbaa !17
+  %i.l = tail call zeroext i1 @py_istype(ptr noundef %0, i16 noundef signext 6) #3
   br i1 %i.l, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.m = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.14) #4
+  %i.m = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.14) #3
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
@@ -581,7 +574,7 @@ bb.e:                                             ; preds = %bb.c
 
 .lr.ph.i:                                         ; preds = %bb.e, %.lr.ph.i
   %.03.i = phi i32 [ %i.p, %.lr.ph.i ], [ 0, %bb.e ]
-  tail call void @c11_sbuf__write_char(ptr noundef %i.n, i8 noundef signext 32) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %i.n, i8 noundef signext 32) #3
   %i.p = add nuw nsw i32 %.03.i, 1                ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.p, %i.e
   br i1 %exitcond.not.i, label %json__write_indent.exit.loopexit, label %.lr.ph.i, !llvm.loop !0
@@ -592,15 +585,15 @@ json__write_indent.exit.loopexit:                 ; preds = %.lr.ph.i
 
 json__write_indent.exit:                          ; preds = %json__write_indent.exit.loopexit, %bb.e
   %i.q = phi ptr [ %.pre, %json__write_indent.exit.loopexit ], [ %i.n, %bb.e ]
-  %i.r = tail call { ptr, i32 } @py_tosv(ptr noundef %0) #4 ; 2 uses
+  %i.r = tail call { ptr, i32 } @py_tosv(ptr noundef %0) #3 ; 2 uses
   %i.s = extractvalue { ptr, i32 } %i.r, 0
   %i.t = extractvalue { ptr, i32 } %i.r, 1
-  tail call void @c11_sbuf__write_quoted(ptr noundef %i.q, ptr %i.s, i32 %i.t, i8 noundef signext 34) #4
+  tail call void @c11_sbuf__write_quoted(ptr noundef %i.q, ptr %i.s, i32 %i.t, i8 noundef signext 34) #3
   %i.u = load ptr, ptr %2, align 8, !tbaa !13
-  tail call void @c11_sbuf__write_cstr(ptr noundef %i.u, ptr noundef nonnull @.str.15) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %i.u, ptr noundef nonnull @.str.15) #3
   %i.v = load ptr, ptr %2, align 8, !tbaa !13
-  %i.w = load i32, ptr %i.a, align 4, !tbaa !15
-  %i.x = load i32, ptr %i.c, align 8, !tbaa !16
+  %i.w = load i32, ptr %i.a, align 4, !tbaa !14
+  %i.x = load i32, ptr %i.c, align 8, !tbaa !15
   %i.y = tail call fastcc zeroext i1 @json__write_object(ptr noundef %i.v, ptr noundef %1, i32 noundef %i.w, i32 noundef %i.x)
   br label %bb.f
 
@@ -619,11 +612,11 @@ declare zeroext i1 @py_applydict(ptr noundef, ptr noundef, ptr noundef) local_un
 define internal zeroext i1 @json__write_namedict_kv(ptr noundef %0, ptr noundef %1, ptr nofree noundef captures(none) %2) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !15   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !14   ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !16
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !15
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.f = load i8, ptr %i.e, align 8, !tbaa !14, !range !18, !noundef !19
+  %i.f = load i8, ptr %i.e, align 8, !tbaa !17, !range !18, !noundef !19
   %i.g = trunc nuw i8 %i.f to i1
   br i1 %i.g, label %bb.c, label %bb.b
 
@@ -631,19 +624,19 @@ bb.b:                                             ; preds = %bb.a
   %i.h = icmp sgt i32 %i.b, 0
   %i.i = select i1 %i.h, ptr @.str.12, ptr @.str.13
   %i.j = load ptr, ptr %2, align 8, !tbaa !13
-  tail call void @c11_sbuf__write_cstr(ptr noundef %i.j, ptr noundef nonnull %i.i) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %i.j, ptr noundef nonnull %i.i) #3
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.k = mul nsw i32 %i.d, %i.b                   ; 2 uses
-  store i8 0, ptr %i.e, align 8, !tbaa !14
+  store i8 0, ptr %i.e, align 8, !tbaa !17
   %i.l = load ptr, ptr %2, align 8, !tbaa !13     ; 2 uses
   %i.m = icmp sgt i32 %i.k, 0
   br i1 %i.m, label %.lr.ph.i, label %json__write_indent.exit
 
 .lr.ph.i:                                         ; preds = %bb.c, %.lr.ph.i
   %.03.i = phi i32 [ %i.n, %.lr.ph.i ], [ 0, %bb.c ]
-  tail call void @c11_sbuf__write_char(ptr noundef %i.l, i8 noundef signext 32) #4
+  tail call void @c11_sbuf__write_char(ptr noundef %i.l, i8 noundef signext 32) #3
   %i.n = add nuw nsw i32 %.03.i, 1                ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.n, %i.k
   br i1 %exitcond.not.i, label %json__write_indent.exit.loopexit, label %.lr.ph.i, !llvm.loop !0
@@ -654,15 +647,15 @@ json__write_indent.exit.loopexit:                 ; preds = %.lr.ph.i
 
 json__write_indent.exit:                          ; preds = %json__write_indent.exit.loopexit, %bb.c
   %i.o = phi ptr [ %.pre, %json__write_indent.exit.loopexit ], [ %i.l, %bb.c ]
-  %i.p = tail call { ptr, i32 } @py_name2sv(ptr noundef %0) #4 ; 2 uses
+  %i.p = tail call { ptr, i32 } @py_name2sv(ptr noundef %0) #3 ; 2 uses
   %i.q = extractvalue { ptr, i32 } %i.p, 0
   %i.r = extractvalue { ptr, i32 } %i.p, 1
-  tail call void @c11_sbuf__write_quoted(ptr noundef %i.o, ptr %i.q, i32 %i.r, i8 noundef signext 34) #4
+  tail call void @c11_sbuf__write_quoted(ptr noundef %i.o, ptr %i.q, i32 %i.r, i8 noundef signext 34) #3
   %i.s = load ptr, ptr %2, align 8, !tbaa !13
-  tail call void @c11_sbuf__write_cstr(ptr noundef %i.s, ptr noundef nonnull @.str.15) #4
+  tail call void @c11_sbuf__write_cstr(ptr noundef %i.s, ptr noundef nonnull @.str.15) #3
   %i.t = load ptr, ptr %2, align 8, !tbaa !13
-  %i.u = load i32, ptr %i.a, align 4, !tbaa !15
-  %i.v = load i32, ptr %i.c, align 8, !tbaa !16
+  %i.u = load i32, ptr %i.a, align 4, !tbaa !14
+  %i.v = load i32, ptr %i.c, align 8, !tbaa !15
   %i.w = tail call fastcc zeroext i1 @json__write_object(ptr noundef %i.t, ptr noundef %1, i32 noundef %i.u, i32 noundef %i.v)
   ret i1 %i.w
 }
@@ -674,14 +667,13 @@ declare { ptr, i32 } @py_name2sv(ptr noundef) local_unnamed_addr #2
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #4 = { nounwind }
+attributes #3 = { nounwind }
 
 !llvm.module.flags = !{!1, !2}
 !llvm.ident = !{!3}
 !llvm.errno.tbaa = !{!8}
 
-!0 = distinct !{!0, !17}
+!0 = distinct !{!0, !16}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260903081701+7ece48b9e5bb-1~exp1~20260903201841.1826)"}
@@ -695,10 +687,10 @@ attributes #4 = { nounwind }
 !11 = !{!"p1 _ZTS8c11_sbuf", !10, i64 0}
 !12 = !{!"", !11, i64 0, !9, i64 8, !6, i64 12, !6, i64 16}
 !13 = !{!12, !11, i64 0}
-!14 = !{!12, !9, i64 8}
-!15 = !{!12, !6, i64 12}
-!16 = !{!12, !6, i64 16}
-!17 = !{!"llvm.loop.mustprogress"}
+!14 = !{!12, !6, i64 12}
+!15 = !{!12, !6, i64 16}
+!16 = !{!"llvm.loop.mustprogress"}
+!17 = !{!12, !9, i64 8}
 !18 = !{i8 0, i8 2}
 !19 = !{}
 !20 = !{!"short", !5, i64 0}
@@ -710,7 +702,7 @@ attributes #4 = { nounwind }
 !26 = !{!"p1 _ZTS11NameDict_KV", !10, i64 0}
 !27 = !{!"NameDict", !6, i64 0, !24, i64 4, !6, i64 8, !6, i64 12, !25, i64 16, !26, i64 24}
 !28 = !{!27, !6, i64 0}
-!29 = distinct !{!29, !17}
-!30 = distinct !{!30, !17, !31}
+!29 = distinct !{!29, !16}
+!30 = distinct !{!30, !16, !31}
 !31 = !{!"llvm.loop.peeled.count", i32 1}
 end_hunk_0

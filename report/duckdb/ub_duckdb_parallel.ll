@@ -205,25 +205,21 @@ declare void @_ZN6duckdb16TextTreeRenderer8ToStringB5cxx11ERKNS_8PipelineE(ptr d
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK6duckdb8Pipeline5PrintEv(ptr noundef nonnull align 8 dereferenceable(224) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !1611 {
 bb.a:
-  %1 = alloca %"class.duckdb::TextTreeRenderer", align 8 ; 22 uses
+  %1 = alloca %"class.duckdb::TextTreeRenderer", align 8 ; 20 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #34
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #34, !noalias !1612
-  %.sroa.99.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 43
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.99.0..sroa_idx.i, i8 0, i64 5, i1 false), !noalias !1612
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN6duckdb16TextTreeRendererE, i64 16), ptr %1, align 8, !tbaa !301, !noalias !1612
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i64 240, ptr %3, align 8, !tbaa !487, !noalias !1612
-  %.sroa.44.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 29, ptr %.sroa.44.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
-  %.sroa.55.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 15, ptr %.sroa.55.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
-  %.sroa.66.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 30, ptr %.sroa.66.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
-  %.sroa.77.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store i16 11264, ptr %.sroa.77.0..sroa_idx.i.a, align 8, !noalias !1612
-  %.sroa.88.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 42
-  store i8 46, ptr %.sroa.88.0..sroa_idx.i, align 2, !tbaa !311, !noalias !1612
+  %.sroa.44.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i64 240, ptr %.sroa.44.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
+  %.sroa.55.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i64 29, ptr %.sroa.55.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
+  %.sroa.66.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store i64 15, ptr %.sroa.66.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
+  %.sroa.77.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store i64 30, ptr %.sroa.77.0..sroa_idx.i.a, align 8, !tbaa !487, !noalias !1612
+  %.sroa.88.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 40
+  store i64 3025920, ptr %.sroa.88.0..sroa_idx.i, align 8, !noalias !1612
   %.sroa.1010.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 48
   store ptr @.str.33, ptr %.sroa.1010.0..sroa_idx.i, align 8, !tbaa !808, !noalias !1612
   %.sroa.1111.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 56

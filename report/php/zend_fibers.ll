@@ -202,7 +202,7 @@ zend_fiber_delegate_transfer_result.exit:         ; preds = %bb.h, %bb.j, %bb.k
 ; Function Attrs: nounwind uwtable
 define dso_local void @zend_fiber_resume_exception(ptr noundef %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef writeonly captures(address_is_null) %2) local_unnamed_addr #7 {
 bb.a:
-  %3 = alloca %struct._zend_fiber_transfer, align 8 ; 10 uses
+  %3 = alloca %struct._zend_fiber_transfer, align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @executor_globals, i64 512), align 8, !tbaa !71 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 296
@@ -230,9 +230,7 @@ zend_fiber_resume_internal.exit:                  ; preds = %bb.a, %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 5 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false), !alias.scope !143
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  store i8 1, ptr %i.l, align 8, !tbaa !89, !alias.scope !143
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %4, i8 0, i64 7, i1 false), !alias.scope !143
+  store i64 1, ptr %i.l, align 8, !alias.scope !143
   %.not.i7 = icmp eq ptr %1, null
   br i1 %.not.i7, label %bb.e, label %bb.c
 
@@ -635,7 +633,7 @@ bb.q:                                             ; preds = %bb.b, %zend_fiber_d
 ; Function Attrs: nounwind uwtable
 define hidden void @zim_Fiber_throw(ptr noundef %0, ptr nofree noundef writeonly captures(address_is_null) %1) #7 {
 bb.a:
-  %2 = alloca %struct._zend_fiber_transfer, align 8 ; 9 uses
+  %2 = alloca %struct._zend_fiber_transfer, align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 44
   %i.c = load i32, ptr %i.b, align 4, !tbaa !60
@@ -749,9 +747,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 0, ptr %i.aj, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  store i8 1, ptr %i.ak, align 8, !tbaa !89, !alias.scope !184
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %3, i8 0, i64 7, i1 false), !alias.scope !184
+  store i64 1, ptr %i.ak, align 8, !alias.scope !184
   %i.al = load ptr, ptr %i.d, align 8, !tbaa !60, !noalias !184 ; 3 uses
   %i.am = load i32, ptr %i.f, align 8, !tbaa !60, !noalias !184 ; 2 uses
   store ptr %i.al, ptr %i.ai, align 8, !tbaa !60, !alias.scope !184
@@ -1147,7 +1143,7 @@ bb.a:
 define internal void @zend_fiber_object_destroy(ptr noundef %0) #7 {
 bb.a:
   %1 = alloca %struct._zval_struct, align 8       ; 5 uses
-  %2 = alloca %struct._zend_fiber_transfer, align 8 ; 9 uses
+  %2 = alloca %struct._zend_fiber_transfer, align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.b = load i32, ptr %i.a, align 8, !tbaa !99
   %.not = icmp eq i32 %i.b, 2
@@ -1189,9 +1185,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 0, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 3 uses
-  store i8 1, ptr %i.r, align 8, !tbaa !89, !alias.scope !199
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 25
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %3, i8 0, i64 7, i1 false), !alias.scope !199
+  store i64 1, ptr %i.r, align 8, !alias.scope !199
   store ptr %i.d, ptr %i.p, align 8, !tbaa !60, !alias.scope !199
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i32 776, ptr %i.s, align 8, !tbaa !60, !alias.scope !199
