@@ -202,18 +202,23 @@ _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_Identi
 define void @_ZN5boost15program_options16validation_error12get_templateB5cxx11ENS1_6kind_tE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string.3") align 8 %0, ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(188) %1, i32 noundef %2) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
-  %switch.tableidx = add i32 %2, -30              ; 2 uses
+  %switch.tableidx = add i32 %2, -30              ; 3 uses
   %i.b = icmp ult i32 %switch.tableidx, 5
   br i1 %i.b, label %switch.lookup, label %bb.b
 
 switch.lookup:                                    ; preds = %bb.a
+  %3 = shl nuw nsw i32 %switch.tableidx, 3
+  %switch.shiftamt = zext nneg i32 %3 to i40
+  %switch.downshift = lshr i40 478695157615, %switch.shiftamt
+  %switch.masked = trunc i40 %switch.downshift to i8
   %i.c = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5boost15program_options16validation_errorC2ENS1_6kind_tERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_i, i64 %i.c
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
-  %.0 = phi ptr [ %switch.load, %switch.lookup ], [ @.str.42, %bb.a ] ; 3 uses
+  %4 = phi i8 [ %switch.masked, %switch.lookup ], [ 117, %bb.a ]
+  %.0 = phi ptr [ %switch.load, %switch.lookup ], [ @.str.42, %bb.a ] ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store ptr %i.d, ptr %0, align 8, !tbaa !40
   %i.e = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #29 ; 4 uses
@@ -237,8 +242,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
   ]
 
 bb.c:                                             ; preds = %._crit_edge.i.i
-  %3 = load i8, ptr %.0, align 1, !tbaa !45
-  store i8 %3, ptr %i.i, align 1, !tbaa !45
+  store i8 %4, ptr %i.i, align 1, !tbaa !45
   br label %bb.e
 
 bb.d:                                             ; preds = %._crit_edge.i.i
@@ -641,18 +645,23 @@ bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5boost15program_options16validation_errorE, i64 16), ptr %0, align 8, !tbaa !36
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
   tail call void @llvm.experimental.noalias.scope.decl(metadata !305)
-  %switch.tableidx = add i32 %1, -30              ; 2 uses
+  %switch.tableidx = add i32 %1, -30              ; 3 uses
   %i.b = icmp ult i32 %switch.tableidx, 5
   br i1 %i.b, label %switch.lookup, label %bb.b
 
 switch.lookup:                                    ; preds = %bb.a
+  %6 = shl nuw nsw i32 %switch.tableidx, 3
+  %switch.shiftamt = zext nneg i32 %6 to i40
+  %switch.downshift = lshr i40 478695157615, %switch.shiftamt
+  %switch.masked = trunc i40 %switch.downshift to i8
   %i.c = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5boost15program_options16validation_errorC2ENS1_6kind_tERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_i, i64 %i.c
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
-  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.42, %bb.a ] ; 3 uses
+  %7 = phi i8 [ %switch.masked, %switch.lookup ], [ 117, %bb.a ]
+  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.42, %bb.a ] ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 7 uses
   store ptr %i.d, ptr %5, align 8, !tbaa !40, !alias.scope !305
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i) #29, !noalias !305 ; 4 uses
@@ -676,8 +685,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
   ]
 
 bb.c:                                             ; preds = %._crit_edge.i.i.i
-  %6 = load i8, ptr %.0.i, align 1, !tbaa !45, !noalias !305
-  store i8 %6, ptr %i.i, align 1, !tbaa !45
+  store i8 %7, ptr %i.i, align 1, !tbaa !45
   br label %_ZN5boost15program_options16validation_error12get_templateB5cxx11ENS1_6kind_tE.exit
 
 bb.d:                                             ; preds = %._crit_edge.i.i.i

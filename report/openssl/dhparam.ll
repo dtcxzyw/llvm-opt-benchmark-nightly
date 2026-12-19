@@ -1,4 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/openssl/original/dhparam?download=true
+loop-unroll.NumCompletelyUnrolled: 1
+loop-unroll.NumUnrolled: 1
 begin_hunk_0_@dhparam_main:bb.a
 bb.q:                                             ; preds = %bb.b, %bb.b
   %i.o = call i32 @opt_rand(i32 noundef %i.f) #3
@@ -200,6 +202,11 @@ bb.au:                                            ; preds = %.preheader.preheade
   call void @OSSL_DECODER_CTX_free(ptr noundef nonnull %i.ca) #3
   br i1 %i.ch, label %.preheader, label %.loopexit
 
+.thread149:                                       ; preds = %bb.av, %.preheader, %.preheader.preheader, %bb.au
+  %.lcssa = phi ptr [ null, %.preheader.preheader ], [ %i.cl, %bb.av ], [ %i.ca, %bb.au ], [ null, %.preheader ]
+  call void @OSSL_DECODER_CTX_free(ptr noundef %.lcssa) #3
+  br label %.loopexit
+
 .preheader:                                       ; preds = %.tail.peel
   %.pre = load i32, ptr %i.c, align 4, !tbaa !15
   %i.ci = icmp eq i32 %.pre, 4                    ; 2 uses
@@ -212,11 +219,6 @@ bb.au:                                            ; preds = %.preheader.preheade
 bb.av:                                            ; preds = %.preheader
   %i.cm = call i32 @OSSL_DECODER_from_bio(ptr noundef nonnull %i.cl, ptr noundef nonnull %i.bu) #3 ; 0 uses
   br label %.thread149
-
-.thread149:                                       ; preds = %bb.av, %.preheader, %bb.au, %.preheader.preheader
-  %.lcssa = phi ptr [ null, %.preheader.preheader ], [ %i.ca, %bb.au ], [ %i.cl, %bb.av ], [ null, %.preheader ]
-  call void @OSSL_DECODER_CTX_free(ptr noundef %.lcssa) #3
-  br label %.loopexit
 
 .loopexit:                                        ; preds = %.tail.peel, %.thread149
   %i.cn = load ptr, ptr %i.a, align 8, !tbaa !11  ; 3 uses

@@ -202,7 +202,8 @@ begin_hunk_0
 @.str.316 = private unnamed_addr constant [13 x i8] c"Only TCPCLv3\00", align 1
 @chdr_missing_choices = internal constant [6 x { ptr, ptr, i32, [4 x i8] }] [{ ptr, ptr, i32, [4 x i8] } { ptr @.str.307, ptr @.str.308, i32 0, [4 x i8] zeroinitializer }, { ptr, ptr, i32, [4 x i8] } { ptr @.str.309, ptr @.str.310, i32 3, [4 x i8] zeroinitializer }, { ptr, ptr, i32, [4 x i8] } { ptr @.str.311, ptr @.str.312, i32 4, [4 x i8] zeroinitializer }, { ptr, ptr, i32, [4 x i8] } { ptr @.str.313, ptr @.str.314, i32 1, [4 x i8] zeroinitializer }, { ptr, ptr, i32, [4 x i8] } { ptr @.str.315, ptr @.str.316, i32 2, [4 x i8] zeroinitializer }, { ptr, ptr, i32, [4 x i8] } zeroinitializer], align 16
 @addresses_ports_reassembly_table_functions = external local_unnamed_addr constant %struct.reassembly_table_functions, align 8
-@switch.table.get_message_len = private unnamed_addr constant [4 x ptr] [ptr @chdr_missing_v3first, ptr @chdr_missing_v3only, ptr @chdr_missing_v4first, ptr @chdr_missing_v4only], align 8
+@switch.table.get_message_len = private unnamed_addr constant [4 x ptr] [ptr @chdr_missing_tls, ptr @chdr_missing_v3, ptr @chdr_missing_tls, ptr @chdr_missing_v4], align 8
+@switch.table.get_message_len.6 = private unnamed_addr constant [4 x ptr] [ptr @chdr_missing_v3first, ptr @chdr_missing_v3only, ptr @chdr_missing_v4first, ptr @chdr_missing_v4only], align 8
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define noalias noundef ptr @tcpcl_dissect_ctx_get(ptr noundef %0, ptr noundef %1, i32 noundef %2) local_unnamed_addr #0 {
@@ -605,17 +606,18 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.g = load i32, ptr @tcpcl_chdr_missing, align 4
-  %switch.tableidx = add i32 %i.g, -1             ; 2 uses
+  %switch.tableidx = add i32 %i.g, -1             ; 3 uses
   %i.h = icmp ult i32 %switch.tableidx, 4
   br i1 %i.h, label %switch.lookup, label %.critedge
 
 switch.lookup:                                    ; preds = %bb.d
   %i.i = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.get_message_len, i64 %i.i
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
-  %4 = load ptr, ptr %switch.load, align 16       ; 2 uses
-  %.not8793 = icmp eq ptr %4, null
-  br i1 %.not8793, label %.critedge90, label %.lr.ph
+  %switch.load = load ptr, ptr %switch.gep, align 8
+  %4 = zext nneg i32 %switch.tableidx to i64
+  %switch.gep99 = getelementptr inbounds nuw [8 x i8], ptr @switch.table.get_message_len.6, i64 %4
+  %switch.load100 = load ptr, ptr %switch.gep99, align 8
+  br label %.lr.ph
 
 bb.e:                                             ; preds = %.lr.ph
   %i.j = getelementptr i8, ptr %.06994, i64 8     ; 2 uses
@@ -624,8 +626,8 @@ bb.e:                                             ; preds = %.lr.ph
   br i1 %.not87, label %.critedge90, label %.lr.ph, !llvm.loop !9
 
 .lr.ph:                                           ; preds = %switch.lookup, %bb.e
-  %i.l = phi ptr [ %i.k, %bb.e ], [ %4, %switch.lookup ]
-  %.06994 = phi ptr [ %i.j, %bb.e ], [ %switch.load, %switch.lookup ]
+  %i.l = phi ptr [ %i.k, %bb.e ], [ %switch.load, %switch.lookup ]
+  %.06994 = phi ptr [ %i.j, %bb.e ], [ %switch.load100, %switch.lookup ]
   %i.m = tail call i32 %i.l(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef nonnull %i.b) ; 2 uses
   %.not88 = icmp eq i32 %i.m, 0
   br i1 %.not88, label %bb.e, label %.critedge90
@@ -688,8 +690,8 @@ bb.k:                                             ; preds = %bb.g, %get_clamped_
   %i.ag = sub i32 %.475, %2
   br label %.critedge90
 
-.critedge90:                                      ; preds = %bb.e, %.lr.ph, %switch.lookup, %bb.k, %bb.j, %bb.i, %.critedge, %bb.h, %bb.f, %bb.a
-  %.9 = phi i32 [ 0, %bb.a ], [ 0, %bb.f ], [ %i.ag, %bb.k ], [ 0, %bb.h ], [ 0, %bb.i ], [ 0, %bb.j ], [ %., %.critedge ], [ 0, %switch.lookup ], [ 0, %bb.e ], [ %i.m, %.lr.ph ]
+.critedge90:                                      ; preds = %bb.e, %.lr.ph, %bb.k, %bb.j, %bb.i, %.critedge, %bb.h, %bb.f, %bb.a
+  %.9 = phi i32 [ 0, %bb.a ], [ 0, %bb.f ], [ %i.ag, %bb.k ], [ 0, %bb.h ], [ 0, %bb.i ], [ 0, %bb.j ], [ %., %.critedge ], [ 0, %bb.e ], [ %i.m, %.lr.ph ]
   ret i32 %.9
 }
 

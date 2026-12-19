@@ -55,7 +55,6 @@ $_ZGVZN4llvh7hashing6detail18get_execution_seedEvE4seed = comdat any
 @_ZGVZN4llvh7hashing6detail18get_execution_seedEvE4seed = linkonce_odr hidden global i64 0, comdat, align 8, !guid !27
 @_ZN4llvh7hashing6detail19fixed_seed_overrideE = external local_unnamed_addr global i64, align 8
 @_ZN4llvhL18BitReverseTable256E = internal unnamed_addr constant [256 x i8] c"\00\80@\C0 \A0`\E0\10\90P\D00\B0p\F0\08\88H\C8(\A8h\E8\18\98X\D88\B8x\F8\04\84D\C4$\A4d\E4\14\94T\D44\B4t\F4\0C\8CL\CC,\ACl\EC\1C\9C\\\DC<\BC|\FC\02\82B\C2\22\A2b\E2\12\92R\D22\B2r\F2\0A\8AJ\CA*\AAj\EA\1A\9AZ\DA:\BAz\FA\06\86F\C6&\A6f\E6\16\96V\D66\B6v\F6\0E\8EN\CE.\AEn\EE\1E\9E^\DE>\BE~\FE\01\81A\C1!\A1a\E1\11\91Q\D11\B1q\F1\09\89I\C9)\A9i\E9\19\99Y\D99\B9y\F9\05\85E\C5%\A5e\E5\15\95U\D55\B5u\F5\0D\8DM\CD-\ADm\ED\1D\9D]\DD=\BD}\FD\03\83C\C3#\A3c\E3\13\93S\D33\B3s\F3\0B\8BK\CB+\ABk\EB\1B\9B[\DB;\BB{\FB\07\87G\C7'\A7g\E7\17\97W\D77\B7w\F7\0F\8FO\CF/\AFo\EF\1F\9F_\DF?\BF\7F\FF", align 16, !guid !28
-@switch.table._ZNK4llvh5APInt8toStringERNS_15SmallVectorImplIcEEjbb = private unnamed_addr constant [15 x ptr] [ptr @.str.1, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.2, ptr poison, ptr @.str, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.3], align 8
 
 @_ZN4llvh5APIntC1EjNS_8ArrayRefImEE = hidden unnamed_addr alias void (ptr, i32, ptr, i64), ptr @_ZN4llvh5APIntC2EjNS_8ArrayRefImEE
 @_ZN4llvh5APIntC1EjjPKm = hidden unnamed_addr alias void (ptr, i32, i32, ptr), ptr @_ZN4llvh5APIntC2EjjPKm
@@ -458,17 +457,32 @@ bb.a:
   %i.a = alloca [65 x i8], align 16               ; 4 uses
   %5 = alloca %"class.llvh::APInt", align 8       ; 9 uses
   %i.b = alloca i64, align 8                      ; 4 uses
-  br i1 %4, label %switch.lookup, label %bb.b
+  br i1 %4, label %6, label %bb.b
 
-switch.lookup:                                    ; preds = %bb.a
-  %6 = sext i32 %2 to i64
-  %7 = getelementptr [8 x i8], ptr @switch.table._ZNK4llvh5APInt8toStringERNS_15SmallVectorImplIcEEjbb, i64 %6
-  %switch.gep = getelementptr i8, ptr %7, i64 -16
-  %switch.load = load ptr, ptr %switch.gep, align 8
+6:                                                ; preds = %bb.a
+  switch i32 %2, label %9 [
+    i32 2, label %7
+    i32 8, label %8
+    i32 10, label %bb.b
+    i32 16, label %switch.lookup
+  ]
+
+7:                                                ; preds = %6
   br label %bb.b
 
-bb.b:                                             ; preds = %switch.lookup, %bb.a
-  %.0 = phi ptr [ @.str, %bb.a ], [ %switch.load, %switch.lookup ] ; 6 uses
+8:                                                ; preds = %6
+  br label %bb.b
+
+switch.lookup:                                    ; preds = %6
+  br label %bb.b
+
+9:                                                ; preds = %6
+  unreachable
+
+bb.b:                                             ; preds = %6, %7, %8, %switch.lookup, %bb.a
+  %.not119 = phi i1 [ false, %7 ], [ false, %8 ], [ true, %6 ], [ false, %switch.lookup ], [ true, %bb.a ] ; 3 uses
+  %10 = phi i8 [ 48, %7 ], [ 48, %8 ], [ 0, %6 ], [ 48, %switch.lookup ], [ 0, %bb.a ] ; 3 uses
+  %.0 = phi ptr [ @.str.1, %7 ], [ @.str.2, %8 ], [ @.str, %6 ], [ @.str.3, %switch.lookup ], [ @.str, %bb.a ] ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !30   ; 15 uses
   %i.e = icmp ult i32 %i.d, 65                    ; 2 uses
@@ -525,10 +539,8 @@ _ZNK4llvh5APInteqEm.exit:                         ; preds = %_ZNK4llvh5APInteqEm
   br i1 %i.x, label %.preheader, label %_ZNK4llvh5APInteqEm.exit.thread
 
 .preheader:                                       ; preds = %_ZNK4llvh5APInteqEm.exit
-  %8 = load i8, ptr %.0, align 1, !tbaa !31       ; 2 uses
-  %.not57132 = icmp eq i8 %8, 0
   %.phi.trans.insert150 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
-  br i1 %.not57132, label %.preheader.._crit_edge135_crit_edge, label %.lr.ph134
+  br i1 %.not119, label %.preheader.._crit_edge135_crit_edge, label %.lr.ph134
 
 .preheader.._crit_edge135_crit_edge:              ; preds = %.preheader
   %.pre151 = load i32, ptr %.phi.trans.insert150, align 8, !tbaa !44
@@ -542,7 +554,7 @@ _ZNK4llvh5APInteqEm.exit:                         ; preds = %_ZNK4llvh5APInteqEm
 
 bb.e:                                             ; preds = %.lr.ph134, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit
   %i.aa = phi i32 [ %.pre149, %.lr.ph134 ], [ %i.ai, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit ] ; 2 uses
-  %i.ab = phi i8 [ %8, %.lr.ph134 ], [ %i.ak, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit ]
+  %i.ab = phi i8 [ %10, %.lr.ph134 ], [ %i.ak, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit ]
   %.1133 = phi ptr [ %.0, %.lr.ph134 ], [ %i.aj, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit ]
   %i.ac = load i32, ptr %i.y, align 4, !tbaa !45
   %.not.i = icmp ult i32 %i.aa, %i.ac
@@ -635,9 +647,7 @@ _ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit65: ; preds = %bb.i, 
 
 bb.k:                                             ; preds = %bb.h, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit65, %_ZNK4llvh5APInt12getSExtValueEv.exit
   %.150 = phi i64 [ %i.az, %_ZNK4llvh5APInt12getSExtValueEv.exit ], [ %i.bm, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit65 ], [ %i.f, %bb.h ] ; 2 uses
-  %9 = load i8, ptr %.0, align 1, !tbaa !31       ; 2 uses
-  %.not55121 = icmp eq i8 %9, 0
-  br i1 %.not55121, label %.preheader108, label %.lr.ph124
+  br i1 %.not119, label %.preheader108, label %.lr.ph124
 
 .lr.ph124:                                        ; preds = %bb.k
   %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
@@ -656,7 +666,7 @@ bb.k:                                             ; preds = %bb.h, %_ZN4llvh23Sm
 
 bb.l:                                             ; preds = %.lr.ph124, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit68
   %i.br = phi i32 [ %.pre148, %.lr.ph124 ], [ %i.bz, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit68 ] ; 2 uses
-  %i.bs = phi i8 [ %9, %.lr.ph124 ], [ %i.cb, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit68 ]
+  %i.bs = phi i8 [ %10, %.lr.ph124 ], [ %i.cb, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit68 ]
   %.2122 = phi ptr [ %.0, %.lr.ph124 ], [ %i.ca, %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit68 ]
   %i.bt = load i32, ptr %i.bo, align 4, !tbaa !45
   %.not.i66 = icmp ult i32 %i.br, %i.bt
@@ -864,8 +874,6 @@ _ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit74: ; preds = %_ZN4ll
   br label %bb.u
 
 bb.u:                                             ; preds = %_ZN4llvh23SmallVectorTemplateBaseIcLb1EE9push_backERKc.exit74, %bb.r, %_ZN4llvh5APIntC2ERKS0_.exit
-  %10 = load i8, ptr %.0, align 1, !tbaa !31      ; 2 uses
-  %.not119 = icmp eq i8 %10, 0
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   br i1 %.not119, label %.._crit_edge_crit_edge, label %.lr.ph
 

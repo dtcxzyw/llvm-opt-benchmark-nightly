@@ -30,7 +30,8 @@ $_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm = comdat
 @.str.17 = private unnamed_addr constant [2 x i8] c"}\00", align 1, !guid !23
 @.str.19 = private unnamed_addr constant [24 x i8] c"basic_string::_M_create\00", align 1, !guid !24
 @.str.20 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1, !guid !25
-@switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev = private unnamed_addr constant [16 x ptr] [ptr @.str, ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr @.str.14, ptr @.str.14, ptr @.str.4, ptr @.str.5, ptr @.str.6, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13], align 8
+@switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev = private unnamed_addr constant [16 x i8] c"CCCO<<VMVRRECOWH", align 1
+@switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev.1 = private unnamed_addr constant [16 x ptr] [ptr @.str, ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr @.str.14, ptr @.str.14, ptr @.str.4, ptr @.str.5, ptr @.str.6, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef nonnull ptr @_ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE(i8 noundef signext %0) local_unnamed_addr #0 !guid !34 {
@@ -41,7 +42,7 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i8 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev, i64 %i.b
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev.1, i64 %i.b
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %bb.b
 
@@ -159,18 +160,22 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit27: ; preds = %b
 
 bb.k:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit27, %bb.g
   %i.ac = trunc i64 %indvars.iv to i8
-  %switch.tableidx = add i8 %i.ac, -1             ; 2 uses
+  %switch.tableidx = add i8 %i.ac, -1             ; 3 uses
   %i.ad = icmp ult i8 %switch.tableidx, 16
   br i1 %i.ad, label %switch.lookup, label %_ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE.exit
 
 switch.lookup:                                    ; preds = %bb.k
+  %2 = zext nneg i8 %switch.tableidx to i64
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev, i64 %2
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !40, !noundef !41
   %i.ae = zext nneg i8 %switch.tableidx to i64
-  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev, i64 %i.ae
+  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev.1, i64 %i.ae
   %switch.load.a = load ptr, ptr %switch.gep.a, align 8
   br label %_ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE.exit
 
 _ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE.exit: ; preds = %bb.k, %switch.lookup
-  %.0.i = phi ptr [ %switch.load.a, %switch.lookup ], [ @.str.14, %bb.k ] ; 4 uses
+  %3 = phi i8 [ %switch.load, %switch.lookup ], [ 60, %bb.k ]
+  %.0.i = phi ptr [ %switch.load.a, %switch.lookup ], [ @.str.14, %bb.k ] ; 3 uses
   %i.af = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i) #9 ; 6 uses
   %i.ag = load i64, ptr %i.b, align 8, !tbaa !32  ; 5 uses
   %i.ah = sub i64 9223372036854775807, %i.ag
@@ -214,8 +219,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %cond.i.i.i33, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %2 = load i8, ptr %.0.i, align 1, !tbaa !29
-  store i8 %2, ptr %i.ap, align 1, !tbaa !29
+  store i8 %3, ptr %i.ap, align 1, !tbaa !29
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit37
 
 bb.o:                                             ; preds = %bb.m
@@ -283,7 +287,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #6
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !41 {
+define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !43 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !32   ; 4 uses
@@ -331,7 +335,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %.0 = phi i64 [ %spec.store.select.i, %bb.e ], [ %i.f, %bb.d ], [ %i.f, %bb.c ] ; 2 uses
   %i.q = add nuw i64 %.0, 1                       ; 2 uses
   %i.r = icmp slt i64 %i.q, 0
-  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !42
+  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !44
 
 bb.g:                                             ; preds = %bb.f
   tail call void @_ZSt17__throw_bad_allocv() #10
@@ -473,12 +477,14 @@ attributes #12 = { builtin allocsize(0) }
 !32 = !{!31, !30, i64 8}
 !33 = !{!31, !27, i64 0}
 !34 = !{i64 8551432052879147948}
-!35 = distinct !{!35, !40}
+!35 = distinct !{!35, !42}
 !36 = !{i64 -1244049052841850553}
 !37 = !{!28, !27, i64 0}
 !38 = !{!"_ZTSSt12_Base_bitsetILm1EE", !30, i64 0}
 !39 = !{!38, !30, i64 0}
-!40 = !{!"llvm.loop.mustprogress"}
-!41 = !{i64 -3904468634405276655}
-!42 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!40 = !{i8 60, i8 88}
+!41 = !{}
+!42 = !{!"llvm.loop.mustprogress"}
+!43 = !{i64 -3904468634405276655}
+!44 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 end_hunk_0

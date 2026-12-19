@@ -205,10 +205,14 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.aa, %bb.ab
   %i.fg = load ptr, ptr %i.bw, align 8, !tbaa !131
   %i.fh = getelementptr inbounds i8, ptr %i.fg, i64 -2
   %i.fi = load i8, ptr %i.fh, align 1, !tbaa !202
-  %i.fj = and i8 %i.fi, 3
+  %i.fj = and i8 %i.fi, 3                         ; 2 uses
+  %28 = shl nuw nsw i8 %i.fj, 3
+  %switch.shiftamt = zext nneg i8 %28 to i32
+  %switch.downshift = lshr i32 1970106990, %switch.shiftamt
+  %switch.masked = trunc i32 %switch.downshift to i8
   %i.fk = zext nneg i8 %i.fj to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN11OpenImageIO4v3_114SoftimageInput13encoding_nameEi, i64 %i.fk
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
   store ptr %i.ca, ptr %18, align 8, !tbaa !134
   %i.fl = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #30 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
@@ -234,8 +238,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.aa, %bb.ab
   ]
 
 bb.ac:                                            ; preds = %._crit_edge.i.i
-  %28 = load i8, ptr %switch.load, align 1, !tbaa !181
-  store i8 %28, ptr %i.fp, align 1, !tbaa !181
+  store i8 %switch.masked, ptr %i.fp, align 1, !tbaa !181
   br label %bb.ae
 
 bb.ad:                                            ; preds = %._crit_edge.i.i
@@ -638,6 +641,7 @@ bb.d:                                             ; preds = %bb.b
   %i.ag = icmp slt i32 %i.z, 1                    ; 2 uses
   %i.ah = sub nsw i32 1, %i.z
   %spec.select = select i1 %i.ag, i32 %i.ah, i32 %i.aa ; 4 uses
+  %spec.select67 = select i1 %i.ag, i16 11621, i16 11109
   %.not = icmp ne i64 %i.v, 1                     ; 3 uses
   %i.ai = add nsw i32 %.lobit, %i.w
   %i.aj = zext i1 %.not to i32
@@ -751,8 +755,7 @@ bb.k:                                             ; preds = %bb.g
 
 bb.l:                                             ; preds = %bb.k, %_ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i.exit
   %.161 = phi ptr [ %i.cd, %_ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i.exit ], [ %i.ci, %bb.k ] ; 3 uses
-  %6 = select i1 %i.ag, i16 11621, i16 11109
-  store i16 %6, ptr %.161, align 1
+  store i16 %spec.select67, ptr %.161, align 1
   %i.cj = getelementptr inbounds nuw i8, ptr %.161, i64 2 ; 2 uses
   br i1 %i.al, label %bb.m, label %bb.n
 
@@ -1155,6 +1158,7 @@ bb.d:                                             ; preds = %bb.b
   %i.ai = icmp slt i32 %i.ab, 1                   ; 2 uses
   %i.aj = sub nsw i32 1, %i.ab
   %spec.select = select i1 %i.ai, i32 %i.aj, i32 %i.ac ; 4 uses
+  %spec.select67 = select i1 %i.ai, i16 11621, i16 11109
   %.not = icmp ne i32 %i.aa, 1                    ; 3 uses
   %i.ak = add nsw i32 %i.aa, %i.d
   %i.al = zext i1 %.not to i32
@@ -1266,8 +1270,7 @@ bb.k:                                             ; preds = %bb.g
 
 bb.l:                                             ; preds = %bb.k, %_ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i.exit
   %.161 = phi ptr [ %i.cd, %_ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i.exit ], [ %i.ci, %bb.k ] ; 3 uses
-  %6 = select i1 %i.ai, i16 11621, i16 11109
-  store i16 %6, ptr %.161, align 1
+  store i16 %spec.select67, ptr %.161, align 1
   %i.cj = getelementptr inbounds nuw i8, ptr %.161, i64 2 ; 2 uses
   br i1 %i.an, label %bb.m, label %bb.n
 

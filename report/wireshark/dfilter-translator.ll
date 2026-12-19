@@ -117,7 +117,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.105 = private unnamed_addr constant [5 x i8] c"lane\00", align 1
 @.str.106 = private unnamed_addr constant [4 x i8] c"llc\00", align 1
 @switch.table.stnode_op_to_pcap_filter = private unnamed_addr constant [17 x ptr] [ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr null, ptr @.str, ptr null, ptr null, ptr @.str.4, ptr null, ptr @.str.5, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr @.str.6], align 8
-@switch.table.pcap_visit_dfilter_node = private unnamed_addr constant [17 x ptr] [ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr poison, ptr @.str, ptr poison, ptr poison, ptr @.str.4, ptr poison, ptr @.str.5, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.6], align 8
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define zeroext i1 @register_dfilter_translator(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
@@ -336,17 +335,37 @@ bb.b:                                             ; preds = %bb.a
   store i32 0, ptr %i.c, align 4
   call void @sttype_oper_get(ptr noundef %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b)
   %i.f = load i32, ptr %i.c, align 4              ; 4 uses
-  %switch.tableidx = add i32 %i.f, -1             ; 3 uses
-  %3 = icmp ult i32 %switch.tableidx, 17
-  %switch.shifted = lshr i32 66199, %switch.tableidx
-  %switch.lobit = trunc i32 %switch.shifted to i1
-  %or.cond78 = select i1 %3, i1 %switch.lobit, i1 false
-  br i1 %or.cond78, label %switch.lookup, label %.critedge56
+  switch i32 %i.f, label %.critedge56 [
+    i32 1, label %switch.lookup
+    i32 2, label %3
+    i32 3, label %4
+    i32 5, label %5
+    i32 8, label %6
+    i32 10, label %7
+    i32 17, label %8
+  ]
 
-switch.lookup:                                    ; preds = %bb.b
-  %4 = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.pcap_visit_dfilter_node, i64 %4
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+3:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+4:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+5:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+6:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+7:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+8:                                                ; preds = %bb.b
+  br label %switch.lookup
+
+switch.lookup:                                    ; preds = %8, %3, %4, %5, %6, %7, %bb.b
+  %.not54 = phi i1 [ false, %bb.b ], [ false, %7 ], [ false, %6 ], [ true, %5 ], [ false, %4 ], [ false, %3 ], [ false, %8 ]
+  %.0.i.ph = phi ptr [ @.str.1, %bb.b ], [ @.str.5, %7 ], [ @.str.4, %6 ], [ @.str, %5 ], [ @.str.3, %4 ], [ @.str.2, %3 ], [ @.str.6, %8 ] ; 2 uses
   %i.g = load ptr, ptr %i.a, align 8
   %i.h = icmp ne ptr %i.g, null                   ; 2 uses
   %i.i = load ptr, ptr %i.b, align 8              ; 2 uses
@@ -413,8 +432,6 @@ g_string_append_c_inline.exit67:                  ; preds = %bb.h, %.critedge.i6
   br i1 %i.ad, label %bb.i, label %.critedge56
 
 bb.i:                                             ; preds = %g_string_append_c_inline.exit67
-  %char0 = load i8, ptr %switch.load, align 1
-  %.not54 = icmp eq i8 %char0, 0
   br i1 %.not54, label %g_string_append_c_inline.exit64, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
@@ -446,7 +463,7 @@ bb.l:                                             ; preds = %bb.k
   br label %g_string_append_c_inline.exit64
 
 g_string_append_c_inline.exit64:                  ; preds = %bb.l, %.critedge.i63, %bb.i
-  call void (ptr, ptr, ...) @g_string_append_printf(ptr noundef %2, ptr noundef @.str.7, ptr noundef nonnull %switch.load)
+  call void (ptr, ptr, ...) @g_string_append_printf(ptr noundef %2, ptr noundef @.str.7, ptr noundef nonnull %.0.i.ph)
   %i.aq = load ptr, ptr %i.b, align 8
   %i.ar = load i32, ptr %i.c, align 4
   %i.as = call zeroext i1 @pcap_visit_dfilter_node(ptr noundef %i.aq, i32 noundef %i.ar, ptr noundef %2)
@@ -522,7 +539,7 @@ bb.u:                                             ; preds = %bb.t
   br label %g_string_append_c_inline.exit
 
 g_string_append_c_inline.exit:                    ; preds = %bb.u, %.critedge.i, %bb.r
-  call void (ptr, ptr, ...) @g_string_append_printf(ptr noundef %2, ptr noundef @.str.7, ptr noundef nonnull %switch.load)
+  call void (ptr, ptr, ...) @g_string_append_printf(ptr noundef %2, ptr noundef @.str.7, ptr noundef nonnull %.0.i.ph)
   %i.bt = load ptr, ptr %i.a, align 8
   %i.bu = load i32, ptr %i.c, align 4
   %i.bv = call zeroext i1 @pcap_visit_dfilter_node(ptr noundef %i.bt, i32 noundef %i.bu, ptr noundef %2)

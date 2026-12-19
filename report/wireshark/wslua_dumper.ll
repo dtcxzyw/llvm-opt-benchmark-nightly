@@ -109,7 +109,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.72 = private unnamed_addr constant [6 x i8] c"encap\00", align 1
 @.str.73 = private unnamed_addr constant [11 x i8] c"encap_name\00", align 1
 @.str.74 = private unnamed_addr constant [18 x i8] c"encap_description\00", align 1
-@switch.table.PseudoHeader_pairs_iter = private unnamed_addr constant [11 x ptr] [ptr @pseudoheader_keys_for.eth_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.atm_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.none_keys, ptr @pseudoheader_keys_for.mtp2_keys], align 8
 @switch.table.PseudoHeader_get_type_name = private unnamed_addr constant [13 x ptr] [ptr @.str.9, ptr @.str.8, ptr @.str.13, ptr @.str.14, ptr @.str.7, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18, ptr @.str.19, ptr @.str.20, ptr @.str.6, ptr @.str.21], align 8
 
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
@@ -512,24 +511,29 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %i.h = load i32, ptr %i.c, align 8
-  %switch.tableidx = add i32 %i.h, -1             ; 2 uses
-  %1 = icmp ult i32 %switch.tableidx, 11
-  br i1 %1, label %switch.lookup, label %pseudoheader_keys_for.exit
+  switch i32 %i.h, label %switch.lookup [
+    i32 1, label %pseudoheader_keys_for.exit
+    i32 4, label %1
+    i32 11, label %2
+  ]
 
-switch.lookup:                                    ; preds = %bb.f
-  %2 = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.PseudoHeader_pairs_iter, i64 %2
-  %switch.load = load ptr, ptr %switch.gep, align 8
+1:                                                ; preds = %bb.f
   br label %pseudoheader_keys_for.exit
 
-pseudoheader_keys_for.exit:                       ; preds = %bb.f, %switch.lookup
-  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @pseudoheader_keys_for.none_keys, %bb.f ] ; 4 uses
+2:                                                ; preds = %bb.f
+  br label %pseudoheader_keys_for.exit
+
+switch.lookup:                                    ; preds = %bb.f
+  br label %pseudoheader_keys_for.exit
+
+pseudoheader_keys_for.exit:                       ; preds = %bb.f, %1, %2, %switch.lookup
+  %.not2834 = phi i1 [ true, %switch.lookup ], [ false, %2 ], [ false, %1 ], [ false, %bb.f ]
+  %3 = phi ptr [ null, %switch.lookup ], [ @.str.31, %2 ], [ @.str.24, %1 ], [ @.str.23, %bb.f ]
+  %.0.i = phi ptr [ @pseudoheader_keys_for.none_keys, %switch.lookup ], [ @pseudoheader_keys_for.mtp2_keys, %2 ], [ @pseudoheader_keys_for.atm_keys, %1 ], [ @pseudoheader_keys_for.eth_keys, %bb.f ] ; 3 uses
   %.not27 = icmp eq ptr %i.g, null
   br i1 %.not27, label %bb.h, label %.preheader
 
 .preheader:                                       ; preds = %pseudoheader_keys_for.exit
-  %3 = load ptr, ptr %.0.i, align 8               ; 2 uses
-  %.not2834 = icmp eq ptr %3, null
   br i1 %.not2834, label %.critedge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader, %bb.g

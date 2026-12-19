@@ -205,12 +205,14 @@ bb.kw:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.byf = load i32, ptr getelementptr inbounds nuw (i8, ptr @v3Global, i64 1080), align 8
   %.fr = freeze i32 %i.byf
   %i.byg = icmp sgt i32 %.fr, 1
-  %or.cond1431 = or i1 %i.bye, %i.byg
+  %or.cond1431 = or i1 %i.bye, %i.byg             ; 2 uses
+  %spec.select = select i1 %or.cond1431, i8 116, i8 102
   %spec.select.a = select i1 %or.cond1431, ptr @.str.732, ptr @.str.733
   br label %_ZNK9V3Options16useTraceParallelEv.exit.thread1426
 
 _ZNK9V3Options16useTraceParallelEv.exit.thread1426: ; preds = %bb.kw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1328
-  %i.byh = phi ptr [ @.str.733, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1328 ], [ %spec.select.a, %bb.kw ] ; 3 uses
+  %96 = phi i8 [ 102, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1328 ], [ %spec.select, %bb.kw ]
+  %i.byh = phi ptr [ @.str.733, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1328 ], [ %spec.select.a, %bb.kw ] ; 2 uses
   %i.byi = getelementptr inbounds nuw i8, ptr %93, i64 16 ; 7 uses
   store ptr %i.byi, ptr %93, align 8, !tbaa !114
   %i.byj = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.byh) #24 ; 4 uses
@@ -237,7 +239,6 @@ _ZNK9V3Options16useTraceParallelEv.exit.thread1426: ; preds = %bb.kw, %_ZNSt7__c
   ]
 
 bb.kx:                                            ; preds = %._crit_edge.i.i1329
-  %96 = load i8, ptr %i.byh, align 1, !tbaa !36
   store i8 %96, ptr %i.byn, align 1, !tbaa !36
   br label %bb.kz
 

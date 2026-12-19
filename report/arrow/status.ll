@@ -67,13 +67,14 @@ $_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm = comdat
 @.str.23 = private unnamed_addr constant [24 x i8] c"basic_string::_M_create\00", align 1, !guid !34
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
 @.str.25 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1, !guid !35
-@switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE = private unnamed_addr constant [43 x ptr] [ptr @.str.3, ptr @.str.4, ptr @.str.5, ptr @.str.6, ptr @.str.7, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.8, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.15, ptr @.str.16, ptr @.str.17], align 8
+@switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE = private unnamed_addr constant [43 x i8] c"OOKTIICICUNSUUUUUUUUUUUUUUUUUUUUUUUUUUUUCEE", align 1
+@switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE.1 = private unnamed_addr constant [43 x ptr] [ptr @.str.3, ptr @.str.4, ptr @.str.5, ptr @.str.6, ptr @.str.7, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.8, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.18, ptr @.str.15, ptr @.str.16, ptr @.str.17], align 8
 
 @_ZN5arrow6StatusC1ENS_10StatusCodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE = unnamed_addr alias void (ptr, i8, ptr), ptr @_ZN5arrow6StatusC2ENS_10StatusCodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
 @_ZN5arrow6StatusC1ENS_10StatusCodeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS_12StatusDetailEE = unnamed_addr alias void (ptr, i8, ptr, ptr), ptr @_ZN5arrow6StatusC2ENS_10StatusCodeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS_12StatusDetailEE
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN5arrow6StatusC2ENS_10StatusCodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %0, i8 noundef signext %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %2) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !68 {
+define void @_ZN5arrow6StatusC2ENS_10StatusCodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %0, i8 noundef signext %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %2) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !69 {
 bb.a:
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %4 = alloca %"class.std::shared_ptr", align 8   ; 4 uses
@@ -153,11 +154,11 @@ bb.h:                                             ; preds = %bb.g
   %i.u = load ptr, ptr %i.o, align 8, !tbaa !54
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %i.w = load ptr, ptr %i.v, align 8
-  call void %i.w(ptr noundef nonnull align 8 dereferenceable(16) %i.o) #20, !inline_history !67
+  call void %i.w(ptr noundef nonnull align 8 dereferenceable(16) %i.o) #20, !inline_history !68
   %i.x = load ptr, ptr %i.o, align 8, !tbaa !54
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 24
   %i.z = load ptr, ptr %i.y, align 8
-  call void %i.z(ptr noundef nonnull align 8 dereferenceable(16) %i.o) #20, !inline_history !67
+  call void %i.z(ptr noundef nonnull align 8 dereferenceable(16) %i.o) #20, !inline_history !68
   br label %_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
 bb.i:                                             ; preds = %bb.g
@@ -216,7 +217,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit6: ; preds = %bb.m
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN5arrow6StatusC2ENS_10StatusCodeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS_12StatusDetailEE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %0, i8 noundef signext %1, ptr noundef %2, ptr nofree noundef captures(none) %3) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !69 {
+define void @_ZN5arrow6StatusC2ENS_10StatusCodeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt10shared_ptrINS_12StatusDetailEE(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(8) %0, i8 noundef signext %1, ptr noundef %2, ptr nofree noundef captures(none) %3) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !70 {
 bb.a:
   %4 = alloca %"class.arrow::util::ArrowLog", align 8 ; 7 uses
   %.not = icmp eq i8 %1, 0
@@ -295,7 +296,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
 declare i32 @__gxx_personality_v0(...)
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !71 {
+define linkonce_odr void @_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !72 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !49   ; 8 uses
@@ -316,11 +317,11 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.b, align 8, !tbaa !54
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.j = load ptr, ptr %i.i, align 8
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !70
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !71
   %i.k = load ptr, ptr %i.b, align 8, !tbaa !54
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.m = load ptr, ptr %i.l, align 8
-  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !70
+  tail call void %i.m(ptr noundef nonnull align 8 dereferenceable(16) %i.b) #20, !inline_history !71
   br label %_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -351,7 +352,7 @@ _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.a, 
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %0) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !72 {
+define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev(ptr noundef nonnull align 8 dead_on_return(32) dereferenceable(32) %0) unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 !guid !73 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !42     ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -374,7 +375,7 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
 declare void @_ZN5arrow4util8ArrowLogC1EPKciNS0_13ArrowLogLevelE(ptr noundef nonnull align 8 dereferenceable(17), ptr noundef, i32 noundef, i32 noundef) unnamed_addr #3
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN5arrow4util12ArrowLogBaselsIA43_cEERS1_RKT_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 1 dereferenceable(43) %1) local_unnamed_addr #0 comdat align 2 !guid !73 {
+define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN5arrow4util12ArrowLogBaselsIA43_cEERS1_RKT_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 1 dereferenceable(43) %1) local_unnamed_addr #0 comdat align 2 !guid !74 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !54
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
@@ -396,7 +397,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN5arrow4util12ArrowLogBaselsIA40_cEERS1_RKT_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 1 dereferenceable(40) %1) local_unnamed_addr #0 comdat align 2 !guid !74 {
+define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN5arrow4util12ArrowLogBaselsIA40_cEERS1_RKT_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 1 dereferenceable(40) %1) local_unnamed_addr #0 comdat align 2 !guid !75 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !54
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
@@ -427,15 +428,15 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 declare noundef nonnull ptr @_Znwm(i64 noundef) local_unnamed_addr #5
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZN5arrow6Status8CopyFromERKS0_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !75 {
+define void @_ZN5arrow6Status8CopyFromERKS0_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !76 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !66     ; 2 uses
   %.not = icmp eq ptr %i.a, null
-  br i1 %.not, label %bb.d, label %bb.b, !prof !76
+  br i1 %.not, label %bb.d, label %bb.b, !prof !77
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  %i.c = load i8, ptr %i.b, align 1, !tbaa !62, !range !77, !noundef !78
+  %i.c = load i8, ptr %i.b, align 1, !tbaa !62, !range !78, !noundef !67
   %i.d = trunc nuw i8 %i.c to i1
   br i1 %i.d, label %bb.d, label %bb.c
 
@@ -450,7 +451,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  %i.h = load i8, ptr %i.g, align 1, !tbaa !62, !range !77, !noundef !78
+  %i.h = load i8, ptr %i.g, align 1, !tbaa !62, !range !78, !noundef !67
   %i.i = trunc nuw i8 %i.h to i1
   br i1 %i.i, label %_ZN5arrow6Status5StateC2ERKS1_.exit, label %bb.f
 
@@ -673,13 +674,17 @@ bb.a:
   br i1 %i.a, label %switch.lookup, label %bb.b
 
 switch.lookup:                                    ; preds = %bb.a
+  %2 = zext nneg i8 %1 to i64
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE, i64 %2
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !83, !noundef !67
   %i.b = zext nneg i8 %1 to i64
-  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE, i64 %i.b
+  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE.1, i64 %i.b
   %switch.load.a = load ptr, ptr %switch.gep.a, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
-  %.0 = phi ptr [ %switch.load.a, %switch.lookup ], [ @.str.18, %bb.a ] ; 3 uses
+  %3 = phi i8 [ %switch.load, %switch.lookup ], [ 85, %bb.a ]
+  %.0 = phi ptr [ %switch.load.a, %switch.lookup ], [ @.str.18, %bb.a ] ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !39
   %i.d = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #20 ; 8 uses
@@ -717,8 +722,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i: ; 
   ]
 
 bb.e:                                             ; preds = %._crit_edge.i.i
-  %2 = load i8, ptr %.0, align 1, !tbaa !45
-  store i8 %2, ptr %i.j, align 1, !tbaa !45
+  store i8 %3, ptr %i.j, align 1, !tbaa !45
   br label %bb.g
 
 bb.f:                                             ; preds = %._crit_edge.i.i
@@ -734,26 +738,26 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %._cri
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZNK5arrow6Status8ToStringB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !85 {
+define void @_ZNK5arrow6Status8ToStringB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !86 {
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !86)
-  %i.a = load ptr, ptr %1, align 8, !tbaa !66, !noalias !86 ; 2 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !87)
+  %i.a = load ptr, ptr %1, align 8, !tbaa !66, !noalias !87 ; 2 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %_ZNK5arrow6Status12CodeAsStringB5cxx11Ev.exit.thread, label %_ZNK5arrow6Status12CodeAsStringB5cxx11Ev.exit
 
 _ZNK5arrow6Status12CodeAsStringB5cxx11Ev.exit.thread: ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  store ptr %i.c, ptr %0, align 8, !tbaa !39, !alias.scope !86
-  store i16 19279, ptr %i.c, align 8, !alias.scope !86
+  store ptr %i.c, ptr %0, align 8, !tbaa !39, !alias.scope !87
+  store i16 19279, ptr %i.c, align 8, !alias.scope !87
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 2, ptr %i.d, align 8, !tbaa !43, !alias.scope !86
+  store i64 2, ptr %i.d, align 8, !tbaa !43, !alias.scope !87
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 18
-  store i8 0, ptr %i.e, align 2, !tbaa !45, !alias.scope !86
+  store i8 0, ptr %i.e, align 2, !tbaa !45, !alias.scope !87
   br label %bb.aa
 
 _ZNK5arrow6Status12CodeAsStringB5cxx11Ev.exit:    ; preds = %bb.a
-  %i.f = load i8, ptr %i.a, align 8, !tbaa !61, !noalias !86
+  %i.f = load i8, ptr %i.a, align 8, !tbaa !61, !noalias !87
   tail call void @_ZN5arrow6Status12CodeAsStringB5cxx11ENS_10StatusCodeE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, i8 noundef signext %i.f)
   %.pre = load ptr, ptr %1, align 8, !tbaa !66
   %i.g = icmp eq ptr %.pre, null
@@ -1048,14 +1052,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit36: ; preds = %bb.
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZNK5arrow6Status27ToStringWithoutContextLinesB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 !guid !87 {
+define void @_ZNK5arrow6Status27ToStringWithoutContextLinesB5cxx11Ev(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %1) local_unnamed_addr #0 align 2 !guid !88 {
 bb.a:
   tail call void @_ZNK5arrow6Status8ToStringB5cxx11Ev(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(8) %1)
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef nonnull align 8 dereferenceable(32) ptr @_ZNK5arrow6Status7messageB5cxx11Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #7 align 2 !guid !88 {
+define noundef nonnull align 8 dereferenceable(32) ptr @_ZNK5arrow6Status7messageB5cxx11Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #7 align 2 !guid !89 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !66     ; 2 uses
   %i.b = icmp eq ptr %i.a, null
@@ -1065,11 +1069,11 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define noundef nonnull align 8 dereferenceable(16) ptr @_ZNK5arrow6Status6detailEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #1 align 2 !guid !89 {
+define noundef nonnull align 8 dereferenceable(16) ptr @_ZNK5arrow6Status6detailEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #1 align 2 !guid !90 {
 bb.a:
   %i.a = load atomic i8, ptr @_ZGVZNK5arrow6Status6detailEvE9no_detail acquire, align 8
   %i.b = icmp eq i8 %i.a, 0
-  br i1 %i.b, label %bb.b, label %bb.d, !prof !90
+  br i1 %i.b, label %bb.b, label %bb.d, !prof !91
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZNK5arrow6Status6detailEvE9no_detail) #20
@@ -1099,7 +1103,7 @@ declare i32 @__cxa_atexit(ptr, ptr, ptr) local_unnamed_addr #8
 declare void @__cxa_guard_release(ptr) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress noreturn uwtable
-define void @_ZNK5arrow6Status5AbortEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #9 align 2 personality ptr @__gxx_personality_v0 !guid !91 {
+define void @_ZNK5arrow6Status5AbortEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #9 align 2 personality ptr @__gxx_personality_v0 !guid !92 {
 bb.a:
   %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
@@ -1133,7 +1137,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.c,
 }
 
 ; Function Attrs: mustprogress noreturn uwtable
-define void @_ZNK5arrow6Status5AbortERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1) local_unnamed_addr #9 align 2 personality ptr @__gxx_personality_v0 !guid !93 {
+define void @_ZNK5arrow6Status5AbortERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1) local_unnamed_addr #9 align 2 personality ptr @__gxx_personality_v0 !guid !94 {
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.a = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.21, i64 noundef 24) ; 0 uses
@@ -1163,7 +1167,7 @@ _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic
   %i.n = load i64, ptr %i.m, align 8
   %i.o = getelementptr inbounds i8, ptr %i.k, i64 %i.n
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 240
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !108  ; 6 uses
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !109  ; 6 uses
   %.not.i.i.i = icmp eq ptr %i.q, null
   br i1 %.not.i.i.i, label %bb.d, label %_ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i
 
@@ -1176,7 +1180,7 @@ bb.d:                                             ; preds = %_ZStlsIcSt11char_tr
 
 _ZSt13__check_facetISt5ctypeIcEERKT_PS3_.exit.i.i: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 56
-  %i.s = load i8, ptr %i.r, align 8, !tbaa !114
+  %i.s = load i8, ptr %i.r, align 8, !tbaa !115
   %.not.i1.i.i = icmp eq i8 %i.s, 0
   br i1 %.not.i1.i.i, label %bb.f, label %bb.e
 
@@ -1194,7 +1198,7 @@ bb.f:                                             ; preds = %_ZSt13__check_facet
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 48
   %i.x = load ptr, ptr %i.w, align 8
   %i.y = invoke noundef signext i8 %i.x(ptr noundef nonnull align 8 dereferenceable(570) %i.q, i8 noundef signext 10)
-          to label %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i unwind label %bb.g, !inline_history !92
+          to label %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i unwind label %bb.g, !inline_history !93
 
 _ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i: ; preds = %.noexc4, %bb.e
   %.0.i.i.i = phi i8 [ %i.u, %bb.e ], [ %i.y, %.noexc4 ]
@@ -1234,7 +1238,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.g,
 declare void @abort() local_unnamed_addr #10
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZNK5arrow6Status4WarnEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !115 {
+define void @_ZNK5arrow6Status4WarnEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !116 {
 bb.a:
   %1 = alloca %"class.arrow::util::ArrowLog", align 8 ; 10 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -1314,7 +1318,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit8: ; preds = %bb.e
 }
 
 ; Function Attrs: mustprogress uwtable
-define void @_ZNK5arrow6Status4WarnERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !117 {
+define void @_ZNK5arrow6Status4WarnERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !118 {
 bb.a:
   %2 = alloca %"class.arrow::util::ArrowLog", align 8 ; 18 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -1348,7 +1352,7 @@ _ZN5arrow4util12ArrowLogBaselsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIc
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   %i.o = load ptr, ptr %i.n, align 8
   %i.p = invoke noundef zeroext i1 %i.o(ptr noundef nonnull align 8 dereferenceable(8) %2)
-          to label %.noexc9 unwind label %bb.f, !inline_history !116
+          to label %.noexc9 unwind label %bb.f, !inline_history !117
 
 .noexc9:                                          ; preds = %_ZN5arrow4util12ArrowLogBaselsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERS1_RKT_.exit
   br i1 %i.p, label %bb.c, label %_ZN5arrow4util12ArrowLogBaselsIA3_cEERS1_RKT_.exit
@@ -1358,7 +1362,7 @@ bb.c:                                             ; preds = %.noexc9
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 24
   %i.s = load ptr, ptr %i.r, align 8
   %i.t = invoke noundef nonnull align 8 dereferenceable(8) ptr %i.s(ptr noundef nonnull align 8 dereferenceable(8) %2)
-          to label %.noexc10 unwind label %bb.f, !inline_history !116
+          to label %.noexc10 unwind label %bb.f, !inline_history !117
 
 .noexc10:                                         ; preds = %bb.c
   %i.u = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.t, ptr noundef nonnull @.str.19, i64 noundef 2)
@@ -1457,12 +1461,12 @@ declare void @_ZSt17__throw_bad_allocv() local_unnamed_addr #11
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #2
 
 ; Function Attrs: mustprogress noinline nounwind uwtable
-define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #12 comdat align 2 personality ptr @__gxx_personality_v0 !guid !119 {
+define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #12 comdat align 2 personality ptr @__gxx_personality_v0 !guid !120 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !54
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #20, !inline_history !118
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #20, !inline_history !119
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !45
   %.not.i = icmp eq i8 %i.e, 0
@@ -1487,7 +1491,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !54
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #20, !inline_history !118
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #20, !inline_history !119
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -1498,7 +1502,7 @@ _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.ex
 declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #13
 
 ; Function Attrs: mustprogress uwtable
-define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !120 {
+define linkonce_odr void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 !guid !121 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load i64, ptr %i.a, align 8, !tbaa !43   ; 4 uses
@@ -1747,58 +1751,59 @@ attributes #22 = { noreturn nounwind }
 !64 = !{!"p1 _ZTSN5arrow6Status5StateE", !36, i64 0}
 !65 = !{!"_ZTSN5arrow6StatusE", !64, i64 0}
 !66 = !{!65, !64, i64 0}
-!67 = distinct !{ptr @_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
-!68 = !{i64 2692634027361805030}
-!69 = !{i64 -8328358083345468133}
-!70 = distinct !{null, null}
-!71 = !{i64 249866223761128313}
-!72 = !{i64 -6530706894303834438}
-!73 = !{i64 -5878226874161719498}
-!74 = !{i64 -3253940575071777369}
-!75 = !{i64 -7772819464248947325}
-!76 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!77 = !{i8 0, i8 2}
-!78 = !{}
+!67 = !{}
+!68 = distinct !{ptr @_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
+!69 = !{i64 2692634027361805030}
+!70 = !{i64 -8328358083345468133}
+!71 = distinct !{null, null}
+!72 = !{i64 249866223761128313}
+!73 = !{i64 -6530706894303834438}
+!74 = !{i64 -5878226874161719498}
+!75 = !{i64 -3253940575071777369}
+!76 = !{i64 -7772819464248947325}
+!77 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!78 = !{i8 0, i8 2}
 !79 = distinct !{null, ptr @_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev, null, null}
 !80 = !{i64 -4520811060228539852}
 !81 = !{i64 -7682691914407790846}
 !82 = !{i64 -6027469595432033292}
-!83 = distinct !{!83, i1 true, !"_ZNK5arrow6Status12CodeAsStringB5cxx11Ev"}
-!84 = distinct !{!84, !83, !"_ZNK5arrow6Status12CodeAsStringB5cxx11Ev: argument 0"}
-!85 = !{i64 -8438666515532271376}
-!86 = !{!84}
-!87 = !{i64 8694850946563363884}
-!88 = !{i64 -4579971594837206063}
-!89 = !{i64 1185502116263551643}
-!90 = !{!"branch_weights", i32 1, i32 1048575}
-!91 = !{i64 -6047012642369520504}
-!92 = distinct !{null, null, null, null}
-!93 = !{i64 -674332988386650958}
-!94 = !{!"_ZTSSt13_Ios_Fmtflags", !5, i64 0}
-!95 = !{!"_ZTSSt12_Ios_Iostate", !5, i64 0}
-!96 = !{!"p1 _ZTSNSt8ios_base14_Callback_listE", !36, i64 0}
-!97 = !{!"_ZTSNSt8ios_base6_WordsE", !36, i64 0, !40, i64 8}
-!98 = !{!"p1 _ZTSNSt8ios_base6_WordsE", !36, i64 0}
-!99 = !{!"p1 _ZTSNSt6locale5_ImplE", !36, i64 0}
-!100 = !{!"_ZTSSt6locale", !99, i64 0}
-!101 = !{!"_ZTSSt8ios_base", !40, i64 8, !40, i64 16, !94, i64 24, !95, i64 28, !95, i64 32, !96, i64 40, !97, i64 48, !5, i64 64, !6, i64 192, !98, i64 200, !100, i64 208}
-!102 = !{!"p1 _ZTSSo", !36, i64 0}
-!103 = !{!"p1 _ZTSSt15basic_streambufIcSt11char_traitsIcEE", !36, i64 0}
-!104 = !{!"p1 _ZTSSt5ctypeIcE", !36, i64 0}
-!105 = !{!"p1 _ZTSSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE", !36, i64 0}
-!106 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !36, i64 0}
-!107 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !101, i64 0, !102, i64 216, !5, i64 224, !56, i64 225, !103, i64 232, !104, i64 240, !105, i64 248, !106, i64 256}
-!108 = !{!107, !104, i64 240}
-!109 = !{!"_ZTSNSt6locale5facetE", !6, i64 8}
-!110 = !{!"p1 _ZTS15__locale_struct", !36, i64 0}
-!111 = !{!"p1 int", !36, i64 0}
-!112 = !{!"p1 short", !36, i64 0}
-!113 = !{!"_ZTSSt5ctypeIcE", !109, i64 0, !110, i64 16, !56, i64 24, !111, i64 32, !111, i64 40, !112, i64 48, !5, i64 56, !5, i64 57, !5, i64 313, !5, i64 569}
-!114 = !{!113, !5, i64 56}
-!115 = !{i64 1389653328247965401}
-!116 = distinct !{null}
-!117 = !{i64 6726451090831954192}
-!118 = distinct !{null}
-!119 = !{i64 -227505617863360783}
-!120 = !{i64 -3904468634405276655}
+!83 = !{i8 67, i8 86}
+!84 = distinct !{!84, i1 true, !"_ZNK5arrow6Status12CodeAsStringB5cxx11Ev"}
+!85 = distinct !{!85, !84, !"_ZNK5arrow6Status12CodeAsStringB5cxx11Ev: argument 0"}
+!86 = !{i64 -8438666515532271376}
+!87 = !{!85}
+!88 = !{i64 8694850946563363884}
+!89 = !{i64 -4579971594837206063}
+!90 = !{i64 1185502116263551643}
+!91 = !{!"branch_weights", i32 1, i32 1048575}
+!92 = !{i64 -6047012642369520504}
+!93 = distinct !{null, null, null, null}
+!94 = !{i64 -674332988386650958}
+!95 = !{!"_ZTSSt13_Ios_Fmtflags", !5, i64 0}
+!96 = !{!"_ZTSSt12_Ios_Iostate", !5, i64 0}
+!97 = !{!"p1 _ZTSNSt8ios_base14_Callback_listE", !36, i64 0}
+!98 = !{!"_ZTSNSt8ios_base6_WordsE", !36, i64 0, !40, i64 8}
+!99 = !{!"p1 _ZTSNSt8ios_base6_WordsE", !36, i64 0}
+!100 = !{!"p1 _ZTSNSt6locale5_ImplE", !36, i64 0}
+!101 = !{!"_ZTSSt6locale", !100, i64 0}
+!102 = !{!"_ZTSSt8ios_base", !40, i64 8, !40, i64 16, !95, i64 24, !96, i64 28, !96, i64 32, !97, i64 40, !98, i64 48, !5, i64 64, !6, i64 192, !99, i64 200, !101, i64 208}
+!103 = !{!"p1 _ZTSSo", !36, i64 0}
+!104 = !{!"p1 _ZTSSt15basic_streambufIcSt11char_traitsIcEE", !36, i64 0}
+!105 = !{!"p1 _ZTSSt5ctypeIcE", !36, i64 0}
+!106 = !{!"p1 _ZTSSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE", !36, i64 0}
+!107 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !36, i64 0}
+!108 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !102, i64 0, !103, i64 216, !5, i64 224, !56, i64 225, !104, i64 232, !105, i64 240, !106, i64 248, !107, i64 256}
+!109 = !{!108, !105, i64 240}
+!110 = !{!"_ZTSNSt6locale5facetE", !6, i64 8}
+!111 = !{!"p1 _ZTS15__locale_struct", !36, i64 0}
+!112 = !{!"p1 int", !36, i64 0}
+!113 = !{!"p1 short", !36, i64 0}
+!114 = !{!"_ZTSSt5ctypeIcE", !110, i64 0, !111, i64 16, !56, i64 24, !112, i64 32, !112, i64 40, !113, i64 48, !5, i64 56, !5, i64 57, !5, i64 313, !5, i64 569}
+!115 = !{!114, !5, i64 56}
+!116 = !{i64 1389653328247965401}
+!117 = distinct !{null}
+!118 = !{i64 6726451090831954192}
+!119 = distinct !{null}
+!120 = !{i64 -227505617863360783}
+!121 = !{i64 -3904468634405276655}
 end_hunk_0
