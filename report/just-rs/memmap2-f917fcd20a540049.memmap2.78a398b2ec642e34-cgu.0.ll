@@ -202,21 +202,19 @@ _RNvMNtCsam9QwBXndzI_7memmap22osNtB2_9MmapInner6unlock.exit: ; preds = %bb.a, %_
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs9_Csam9QwBXndzI_7memmap2NtB5_7MmapMut8map_anon(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, i64 noundef %1) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 10 uses
+  %i.a = alloca [32 x i8], align 8                ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %i.b, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i8 0, ptr %i.c, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 26
-  store i8 0, ptr %i.d, align 2
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 27
-  store i8 0, ptr %i.e, align 1
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store i8 0, ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 26
+  store i16 0, ptr %i.e, align 2
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 28
   store i8 0, ptr %i.f, align 4
   store i64 1, ptr %i.a, align 8
-  store i64 %1, ptr %2, align 8
+  store i64 %1, ptr %i.c, align 8
   call void @_RNvMs0_Csam9QwBXndzI_7memmap2NtB5_11MmapOptions8map_anon(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void

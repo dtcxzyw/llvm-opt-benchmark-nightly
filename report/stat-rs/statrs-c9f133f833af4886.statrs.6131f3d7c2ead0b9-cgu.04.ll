@@ -204,8 +204,7 @@ bb.a:
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
+  store i16 1, ptr %0, align 8
   br label %bb.g
 
 bb.c:                                             ; preds = %bb.a
@@ -219,8 +218,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %spec.select.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
+  store i16 257, ptr %0, align 8
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
@@ -228,11 +226,10 @@ bb.f:                                             ; preds = %bb.d
   store double %1, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   store double %2, ptr %i.e, align 8
+  store i8 0, ptr %0, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.b
-  %.sink = phi i8 [ 0, %bb.f ], [ 1, %bb.e ], [ 1, %bb.b ]
-  store i8 %.sink, ptr %0, align 8
   ret void
 }
 

@@ -202,8 +202,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 64 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 3712), i8 0, i64 16, i1 false)
-  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 3728), align 16, !tbaa !36
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 3732), align 4
+  store i64 2, ptr getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 3728), align 16
   tail call void @_mi_random_init(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 48)) #13
   %i.b = tail call i64 @_mi_theap_random_next(ptr noundef nonnull @mi_theap_main) #13
   store i64 %i.b, ptr getelementptr inbounds nuw (i8, ptr @mi_theap_main, i64 40), align 8, !tbaa !76
@@ -223,8 +222,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1456), i8 0, i64 16, i1 false)
-  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1472), align 64, !tbaa !36
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1476), align 4
+  store i64 2, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1472), align 64
   store ptr @mi_process_heap_main, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1376), align 32, !tbaa !46
   store atomic i64 1, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1448) seq_cst, align 8, !tbaa !78
   store atomic i64 1, ptr getelementptr inbounds nuw (i8, ptr @subproc_main, i64 1440) seq_cst, align 32, !tbaa !79

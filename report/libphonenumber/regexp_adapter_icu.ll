@@ -168,7 +168,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN4i18n12phonenumbers9IcuRegExpC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(32) %1) unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = alloca i64, align 8                      ; 5 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %4 = alloca %struct.UParseError, align 4        ; 4 uses
@@ -303,11 +303,9 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   store ptr %i.ak, ptr %2, align 8, !tbaa !31
-  store i8 10, ptr %i.ak, align 8, !tbaa !33
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 1, ptr %i.al, align 8, !tbaa !16
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  store i8 0, ptr %7, align 1, !tbaa !33
+  store i16 10, ptr %i.ak, align 8
   %i.am = load ptr, ptr %i.aj, align 8, !tbaa !9
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 24
   %i.ao = load ptr, ptr %i.an, align 8
@@ -710,7 +708,7 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr void @_ZN4i18n12phonenumbers13LoggerHandlerD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !30     ; 3 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.d, label %bb.b
@@ -719,11 +717,9 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #15
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.b, ptr %1, align 8, !tbaa !31
-  store i8 10, ptr %i.b, align 8, !tbaa !33
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.c, align 8, !tbaa !16
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %2, align 1, !tbaa !33
+  store i16 10, ptr %i.b, align 8
   %i.d = load ptr, ptr %i.a, align 8, !tbaa !9
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.f = load ptr, ptr %i.e, align 8

@@ -114,11 +114,9 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   br i1 %or.cond6, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.ab = load ptr, ptr %0, align 8, !tbaa !27    ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
-  store i32 41, ptr %2, align 8, !tbaa !32
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 44
-  store i32 65500, ptr %i.ac, align 4, !tbaa !33
+  %i.ab = load ptr, ptr %0, align 8, !tbaa !27
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
+  store i64 281320357888041, ptr %i.ac, align 8
   %i.ad = load ptr, ptr %0, align 8, !tbaa !27
   %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !34
   tail call void %i.ae(ptr noundef %0) #6
