@@ -204,7 +204,7 @@ bb.a:
   %i.ah = alloca [24 x i8], align 8               ; 7 uses
   %i.ai = alloca [24 x i8], align 8               ; 7 uses
   %i.aj = alloca [24 x i8], align 8               ; 7 uses
-  %i.ak = alloca [200 x i8], align 8              ; 22 uses
+  %i.ak = alloca [200 x i8], align 8              ; 24 uses
   %i.al = alloca [200 x i8], align 8              ; 13 uses
   %i.am = alloca [200 x i8], align 8              ; 22 uses
   %i.an = alloca [200 x i8], align 8              ; 53 uses
@@ -292,7 +292,11 @@ bb.d:                                             ; preds = %.noexc, %bb.a
   %i.bs = zext i1 %8 to i8
   store i8 %i.bs, ptr %i.br, align 2
   %i.bt = getelementptr inbounds nuw i8, ptr %i.ak, i64 187
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.bt, i8 0, i64 6, i1 false)
+  store i8 0, ptr %i.bt, align 1
+  %22 = getelementptr inbounds nuw i8, ptr %i.ak, i64 188
+  store i32 0, ptr %22, align 4
+  %23 = getelementptr inbounds nuw i8, ptr %i.ak, i64 192
+  store i8 0, ptr %23, align 8
   store i64 2, ptr %i.ak, align 8
   %i.bu = getelementptr inbounds nuw i8, ptr %i.ak, i64 176
   store i64 0, ptr %i.bu, align 8

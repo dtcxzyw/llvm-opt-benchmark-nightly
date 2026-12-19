@@ -202,10 +202,8 @@ declare i32 @Abc_NtkGetChoiceNum(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @Abc_NtkMultiSetBounds(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i32 noundef %2) unnamed_addr #0 {
 .critedge.preheader:
-  %i.a = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #8 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
-  store i32 0, ptr %3, align 4, !tbaa !29
-  store i32 10, ptr %i.a, align 8, !tbaa !42
+  %i.a = tail call noalias noundef dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #8 ; 5 uses
+  store i64 10, ptr %i.a, align 8
   %i.b = tail call noalias dereferenceable_or_null(80) ptr @malloc(i64 noundef 80) #8 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   store ptr %i.b, ptr %i.c, align 8, !tbaa !31
@@ -275,7 +273,11 @@ bb.c:                                             ; preds = %bb.b
   %i.ae = getelementptr i8, ptr %i.ad, i64 4
   %.val66 = load i32, ptr %i.ae, align 4, !tbaa !29
   %i.af = icmp sgt i32 %.val66, 0
-  br i1 %i.af, label %.lr.ph68.a, label %.critedge6
+  br i1 %i.af, label %.lr.ph68, label %.critedge6
+
+.lr.ph68:                                         ; preds = %.critedge4.preheader
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  br label %.lr.ph68.a
 
 .critedge2:                                       ; preds = %.critedge2.preheader, %.critedge2
   %indvars.iv71 = phi i64 [ %indvars.iv.next72, %.critedge2 ], [ 0, %.critedge2.preheader ] ; 2 uses
@@ -307,9 +309,9 @@ bb.c:                                             ; preds = %bb.b
   %i.au = icmp slt i64 %indvars.iv.next72, %i.at
   br i1 %i.au, label %.critedge2, label %.critedge4.preheader.loopexit, !llvm.loop !57
 
-.lr.ph68.a:                                       ; preds = %.critedge4.preheader, %.critedge4
-  %i.av = phi ptr [ %i.bd, %.critedge4 ], [ %i.ad, %.critedge4.preheader ] ; 3 uses
-  %indvars.iv74 = phi i64 [ %indvars.iv.next75, %.critedge4 ], [ 0, %.critedge4.preheader ] ; 2 uses
+.lr.ph68.a:                                       ; preds = %.lr.ph68, %.critedge4
+  %i.av = phi ptr [ %i.ad, %.lr.ph68 ], [ %i.bd, %.critedge4 ] ; 3 uses
+  %indvars.iv74 = phi i64 [ 0, %.lr.ph68 ], [ %indvars.iv.next75, %.critedge4 ] ; 2 uses
   %i.aw = getelementptr i8, ptr %i.av, i64 8
   %.val48.val = load ptr, ptr %i.aw, align 8, !tbaa !31
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %.val48.val, i64 %indvars.iv74
@@ -712,13 +714,12 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #8 ; 7 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 4 ; 4 uses
-  store i32 10, ptr %i.c, align 8, !tbaa !42
+  %i.c = tail call noalias noundef dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #8 ; 7 uses
+  store i64 10, ptr %i.c, align 8
   %i.d = tail call noalias dereferenceable_or_null(80) ptr @malloc(i64 noundef 80) #8
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 5 uses
   store ptr %i.d, ptr %i.e, align 8, !tbaa !31
-  store i32 0, ptr %2, align 4, !tbaa !29
+  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 4 ; 3 uses
   %.val6.i = load ptr, ptr %1, align 8, !tbaa !36
   %i.f = getelementptr i8, ptr %1, i64 32         ; 2 uses
   %.val7.i = load ptr, ptr %i.f, align 8, !tbaa !37

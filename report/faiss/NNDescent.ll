@@ -205,9 +205,11 @@ define void @_ZN5faiss9NNDescentC2Eii(ptr nofree noundef nonnull writeonly align
 bb.a:
   store i8 0, ptr %0, align 8, !tbaa !78
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store <4 x i32> <i32 10, i32 100, i32 10, i32 0>, ptr %i.a, align 4, !tbaa !51
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i32 2021, ptr %i.b, align 4, !tbaa !79
+  store i32 10, ptr %i.a, align 4, !tbaa !79
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 42949673060, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 8680128905216, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 %2, ptr %i.c, align 8, !tbaa !80
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28
@@ -610,7 +612,7 @@ _ZNSt6vectorIN5faiss9nndescent8NeighborESaIS2_EE7reserveEm.exit: ; preds = %_ZNS
   %i.bm = phi ptr [ %i.bj, %_ZNSt12_Vector_baseIN5faiss9nndescent8NeighborESaIS2_EE13_M_deallocateEPS2_m.exit.i ], [ %i.ao, %bb.g ]
   %i.bn = getelementptr inbounds nuw i8, ptr %i.r, i64 64 ; 2 uses
   %i.bo = load i32, ptr %i.bn, align 8, !tbaa !37
-  %i.bp = load i32, ptr %i.o, align 4, !tbaa !90  ; 3 uses
+  %i.bp = load i32, ptr %i.o, align 4, !tbaa !79  ; 3 uses
   %i.bq = add nsw i32 %i.bp, %i.bo
   %i.br = ptrtoint ptr %i.bm to i64
   %i.bs = sub i64 %i.br, %.pre-phi
@@ -631,7 +633,7 @@ _ZNSt6vectorIN5faiss9nndescent8NeighborESaIS2_EE7reserveEm.exit: ; preds = %_ZNS
   %.02839 = phi i32 [ 0, %.lr.ph.preheader ], [ %spec.select, %.lr.ph ]
   %i.by = getelementptr inbounds nuw [12 x i8], ptr %i.bl, i64 %indvars.iv
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 8
-  %i.ca = load i8, ptr %i.bz, align 4, !tbaa !91, !range !92, !noundef !93
+  %i.ca = load i8, ptr %i.bz, align 4, !tbaa !90, !range !91, !noundef !92
   %i.cb = zext nneg i8 %i.ca to i32
   %spec.select = add nuw nsw i32 %.02839, %i.cb   ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 3 uses
@@ -682,7 +684,7 @@ bb.a:
   %i.d = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.f = load i32, ptr %i.e, align 4, !tbaa !79
+  %i.f = load i32, ptr %i.e, align 4, !tbaa !93
   %i.g = tail call i32 @omp_get_thread_num()
   %i.h = mul nsw i32 %i.f, 5081
   %i.i = add nsw i32 %i.h, %i.g
@@ -893,7 +895,7 @@ bb.m:                                             ; preds = %.lr.ph, %bb.ao
   %i.di = load ptr, ptr %i.ag, align 8, !tbaa !83
   %i.dj = getelementptr inbounds nuw [168 x i8], ptr %i.di, i64 %i.dh ; 12 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %i.df, i64 8 ; 2 uses
-  %i.dl = load i8, ptr %i.dk, align 4, !tbaa !91, !range !92, !noundef !93
+  %i.dl = load i8, ptr %i.dk, align 4, !tbaa !90, !range !91, !noundef !92
   %i.dm = trunc nuw i8 %i.dl to i1
   br i1 %i.dm, label %bb.n, label %bb.ab
 
@@ -1168,7 +1170,7 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit55:        ; preds = %_ZNSt6vectorIiSaIiE
 
 bb.aa:                                            ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit55, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
   %i.ip = phi i64 [ %i.in, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit55 ], [ %i.dd, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
-  store i8 0, ptr %i.dk, align 4, !tbaa !91
+  store i8 0, ptr %i.dk, align 4, !tbaa !90
   br label %bb.ao
 
 bb.ab:                                            ; preds = %bb.m
@@ -1571,7 +1573,7 @@ bb.b:                                             ; preds = %.noexc21, %_ZNSt12_
   store ptr %.0.lcssa.i.i.i.i.i, ptr %i.w, align 8, !tbaa !99
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %i.z = load i32, ptr %i.y, align 4, !tbaa !79
+  %i.z = load i32, ptr %i.y, align 4, !tbaa !93
   %i.aa = mul nsw i32 %i.z, 6577
   %i.ab = zext i32 %i.aa to i64                   ; 2 uses
   store i64 %i.ab, ptr %5, align 8, !tbaa !71
@@ -1974,7 +1976,7 @@ _ZNSt12_Vector_baseIN5faiss9nndescent5NhoodESaIS2_EE13_M_deallocateEPS2_m.exit.i
 _ZNSt6vectorIN5faiss9nndescent5NhoodESaIS2_EE7reserveEm.exit: ; preds = %bb.c, %_ZNSt12_Vector_baseIN5faiss9nndescent5NhoodESaIS2_EE13_M_deallocateEPS2_m.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %i.ae = load i32, ptr %i.ad, align 4, !tbaa !79
+  %i.ae = load i32, ptr %i.ad, align 4, !tbaa !93
   %i.af = mul nsw i32 %i.ae, 6007
   %i.ag = zext i32 %i.af to i64                   ; 2 uses
   store i64 %i.ag, ptr %2, align 8, !tbaa !71
@@ -2038,7 +2040,7 @@ bb.g:                                             ; preds = %.lr.ph, %_ZN5faiss9
   %.05 = phi i32 [ 0, %.lr.ph ], [ %i.cr, %_ZN5faiss9nndescent5NhoodD2Ev.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.bm = load i32, ptr %i.ay, align 8, !tbaa !82
-  %i.bn = load i32, ptr %i.az, align 4, !tbaa !90
+  %i.bn = load i32, ptr %i.az, align 4, !tbaa !79
   call void @_ZN5faiss9nndescent5NhoodC1EiiRSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEi(ptr noundef nonnull align 8 dereferenceable(168) %3, i32 noundef %i.bm, i32 noundef %i.bn, ptr noundef nonnull align 8 dereferenceable(5000) %2, i32 noundef %i.bl)
   %i.bo = load ptr, ptr %i.ba, align 8, !tbaa !84 ; 3 uses
   %i.bp = load ptr, ptr %i.f, align 8, !tbaa !85
@@ -2147,7 +2149,7 @@ bb.a:
   %i.d = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %i.f = load i32, ptr %i.e, align 4, !tbaa !79
+  %i.f = load i32, ptr %i.e, align 4, !tbaa !93
   %i.g = tail call i32 @omp_get_thread_num()
   %i.h = mul nsw i32 %i.f, 7741
   %i.i = add nsw i32 %i.h, %i.g
@@ -2216,7 +2218,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %.lr.ph54, %_ZNSt6vectorIiSaIiEED2Ev.exit
   %indvars.iv60 = phi i64 [ %i.aj, %.lr.ph54 ], [ %indvars.iv.next61, %_ZNSt6vectorIiSaIiEED2Ev.exit ] ; 7 uses
-  %i.ak = load i32, ptr %i.ag, align 4, !tbaa !90 ; 3 uses
+  %i.ak = load i32, ptr %i.ag, align 4, !tbaa !79 ; 3 uses
   %i.al = sext i32 %i.ak to i64                   ; 3 uses
   %i.am = icmp slt i32 %i.ak, 0
   br i1 %i.am, label %.invoke, label %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
@@ -2246,13 +2248,13 @@ _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc30
 _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc30, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
   %.sroa.9.0 = phi ptr [ %i.ap, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.ap, %.noexc30 ], [ null, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i ]
   %.sroa.044.0 = phi ptr [ %i.ao, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.ao, %.noexc30 ], [ null, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i ] ; 5 uses
-  %i.at = load i32, ptr %i.ag, align 4, !tbaa !90
+  %i.at = load i32, ptr %i.ag, align 4, !tbaa !79
   %i.au = load i32, ptr %i.z, align 4, !tbaa !87
   invoke void @_ZN5faiss9nndescent10gen_randomERSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEPiii(ptr noundef nonnull align 8 dereferenceable(5000) %4, ptr noundef %.sroa.044.0, i32 noundef %i.at, i32 noundef %i.au)
           to label %.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .preheader:                                       ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
-  %i.av = load i32, ptr %i.ag, align 4, !tbaa !90
+  %i.av = load i32, ptr %i.ag, align 4, !tbaa !79
   %i.aw = icmp sgt i32 %i.av, 0
   br i1 %i.aw, label %.lr.ph, label %._crit_edge
 
@@ -2453,7 +2455,7 @@ _ZNSt6vectorIN5faiss9nndescent8NeighborESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__
 
 _ZNSt6vectorIN5faiss9nndescent8NeighborESaIS2_EE9push_backEOS2_.exit: ; preds = %bb.q, %_ZNSt6vectorIN5faiss9nndescent8NeighborESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i, %bb.n
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.eb = load i32, ptr %i.ag, align 4, !tbaa !90
+  %i.eb = load i32, ptr %i.ag, align 4, !tbaa !79
   %i.ec = sext i32 %i.eb to i64
   %i.ed = icmp slt i64 %indvars.iv.next, %i.ec
   br i1 %i.ed, label %bb.n, label %._crit_edge, !llvm.loop !143
@@ -2856,7 +2858,7 @@ bb.s:                                             ; preds = %bb.j
 
 bb.t:                                             ; preds = %bb.s
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.am = load i32, ptr %i.al, align 4, !tbaa !90
+  %i.am = load i32, ptr %i.al, align 4, !tbaa !79
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ao = load i32, ptr %i.an, align 8, !tbaa !94
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -3045,7 +3047,7 @@ define void @_ZNK5faiss9NNDescent6searchERNS_16DistanceComputerEiPlPfRNS_12Visit
 bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %7 = alloca %"class.std::mersenne_twister_engine", align 8 ; 9 uses
-  %i.a = load i8, ptr %0, align 8, !tbaa !78, !range !92, !noundef !93
+  %i.a = load i8, ptr %0, align 8, !tbaa !78, !range !91, !noundef !92
   %i.b = trunc nuw i8 %i.a to i1
   br i1 %i.b, label %bb.j, label %bb.b
 
@@ -3179,7 +3181,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_
   %.sroa.0108.0 = phi ptr [ %i.ag, %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i ], [ %i.ag, %.noexc96 ], [ null, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %i.am = load i32, ptr %i.al, align 4, !tbaa !79
+  %i.am = load i32, ptr %i.al, align 4, !tbaa !93
   %i.an = zext i32 %i.am to i64                   ; 2 uses
   store i64 %i.an, ptr %7, align 8, !tbaa !71
   br label %bb.m
@@ -3287,12 +3289,12 @@ bb.q:                                             ; preds = %.lr.ph142, %.loopex
   %i.cd = sext i32 %.074141 to i64
   %i.ce = getelementptr inbounds nuw [12 x i8], ptr %i.y, i64 %i.cd ; 2 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 8 ; 2 uses
-  %i.cg = load i8, ptr %i.cf, align 4, !tbaa !91, !range !92, !noundef !93
+  %i.cg = load i8, ptr %i.cf, align 4, !tbaa !90, !range !91, !noundef !92
   %i.ch = trunc nuw i8 %i.cg to i1
   br i1 %i.ch, label %bb.r, label %.loopexit
 
 bb.r:                                             ; preds = %bb.q
-  store i8 0, ptr %i.cf, align 4, !tbaa !91
+  store i8 0, ptr %i.cf, align 4, !tbaa !90
   %i.ci = load i32, ptr %i.ce, align 4, !tbaa !66
   %i.cj = load i32, ptr %i.bs, align 8, !tbaa !80 ; 2 uses
   %i.ck = icmp sgt i32 %i.cj, 0
@@ -3695,7 +3697,7 @@ attributes #29 = { cold nounwind }
 !76 = !{!"_ZTSSt6vectorIN5faiss9nndescent5NhoodESaIS2_EE", !75, i64 0}
 !77 = !{!"_ZTSN5faiss9NNDescentE", !60, i64 0, !19, i64 4, !19, i64 8, !19, i64 12, !19, i64 16, !19, i64 20, !19, i64 24, !19, i64 28, !19, i64 32, !19, i64 36, !76, i64 40, !35, i64 64}
 !78 = !{!77, !60, i64 0}
-!79 = !{!77, !19, i64 20}
+!79 = !{!77, !19, i64 4}
 !80 = !{!77, !19, i64 24}
 !81 = !{!77, !19, i64 28}
 !82 = !{!77, !19, i64 32}
@@ -3706,10 +3708,10 @@ attributes #29 = { cold nounwind }
 !87 = !{!77, !19, i64 36}
 !88 = !{i64 2, i64 -1, i64 -1, i1 true}
 !89 = !{!88}
-!90 = !{!77, !19, i64 4}
-!91 = !{!64, !60, i64 8}
-!92 = !{i8 0, i8 2}
-!93 = !{}
+!90 = !{!64, !60, i64 8}
+!91 = !{i8 0, i8 2}
+!92 = !{}
+!93 = !{!77, !19, i64 20}
 !94 = !{!77, !19, i64 8}
 !95 = !{!"p1 _ZTSSt6vectorIiSaIiEE", !22, i64 0}
 !96 = !{!"_ZTSNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE17_Vector_impl_dataE", !95, i64 0, !95, i64 8, !95, i64 16}

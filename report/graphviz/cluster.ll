@@ -34,38 +34,28 @@ bb.a:
   %i.b = load ptr, ptr %1, align 8, !tbaa !15     ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   %i.c = load ptr, ptr @stdout, align 8, !tbaa !11
-  br label %openFile.exit.i.sink.split
-
-openFile.exit.i.sink.split:                       ; preds = %openFile.exit.i, %bb.a
-  %.sink = phi i8 [ 0, %bb.a ], [ 1, %openFile.exit.i ]
-  %.sroa.9.0.ph = phi i32 [ 0, %bb.a ], [ %.sroa.9.0.ph74, %openFile.exit.i ]
-  %.sroa.6.0.ph = phi i32 [ 0, %bb.a ], [ %.sroa.6.0.ph78, %openFile.exit.i ]
-  %.sroa.0.0.ph = phi ptr [ %i.c, %bb.a ], [ %.sroa.0.0, %openFile.exit.i ]
-  store i8 %.sink, ptr @Verbose, align 1, !tbaa !16
+  store i8 0, ptr @Verbose, align 1, !tbaa !16
   br label %openFile.exit.i.outer
 
-openFile.exit.i.outer:                            ; preds = %openFile.exit.i.sink.split, %bb.b
-  %.sroa.9.0.ph74 = phi i32 [ %.sroa.9.0.ph, %openFile.exit.i.sink.split ], [ %i.h, %bb.b ] ; 2 uses
-  %.sroa.6.0.ph75 = phi i32 [ %.sroa.6.0.ph, %openFile.exit.i.sink.split ], [ %.sroa.6.0.ph78, %bb.b ]
-  %.sroa.0.0.ph76 = phi ptr [ %.sroa.0.0.ph, %openFile.exit.i.sink.split ], [ %.sroa.0.0, %bb.b ]
+openFile.exit.i.outer:                            ; preds = %openFile.exit.i.outer.backedge, %bb.a
+  %.sroa.6.0.ph = phi i64 [ 0, %bb.a ], [ %.sroa.6.0.ph.be, %openFile.exit.i.outer.backedge ] ; 4 uses
+  %.sroa.0.0.ph76 = phi ptr [ %i.c, %bb.a ], [ %.sroa.0.0.ph79, %openFile.exit.i.outer.backedge ]
   br label %openFile.exit.i.outer77
 
-openFile.exit.i.outer77:                          ; preds = %openFile.exit.i.outer, %bb.d
-  %.sroa.6.0.ph78 = phi i32 [ %.sroa.6.0.ph75, %openFile.exit.i.outer ], [ %i.m, %bb.d ] ; 3 uses
-  %.sroa.0.0.ph79 = phi ptr [ %.sroa.0.0.ph76, %openFile.exit.i.outer ], [ %.sroa.0.0, %bb.d ]
+openFile.exit.i.outer77:                          ; preds = %openFile.exit.i.outer, %bb.f
+  %.sroa.0.0.ph79 = phi ptr [ %.sroa.0.0.ph76, %openFile.exit.i.outer ], [ %i.p, %bb.f ] ; 2 uses
   br label %openFile.exit.i
 
-openFile.exit.i:                                  ; preds = %openFile.exit.i.outer77, %bb.f
-  %.sroa.0.0 = phi ptr [ %i.p, %bb.f ], [ %.sroa.0.0.ph79, %openFile.exit.i.outer77 ] ; 4 uses
+openFile.exit.i:                                  ; preds = %openFile.exit.i.outer77, %5
   %i.d = call i32 @getopt(i32 noundef %0, ptr noundef nonnull %1, ptr noundef nonnull @.str) #11
   switch i32 %i.d, label %bb.k [
     i32 -1, label %init.exit
     i32 99, label %bb.b
     i32 67, label %bb.d
     i32 111, label %bb.f
-    i32 118, label %openFile.exit.i.sink.split
+    i32 118, label %5
     i32 63, label %bb.h
-  ], !llvm.loop !12
+  ]
 
 bb.b:                                             ; preds = %openFile.exit.i
   %i.e = load ptr, ptr @optarg, align 8, !tbaa !15
@@ -74,11 +64,22 @@ bb.b:                                             ; preds = %openFile.exit.i
   %i.h = load i32, ptr %i.a, align 4              ; 2 uses
   %i.i = icmp slt i32 %i.h, 0
   %or.cond.i = select i1 %i.g, i1 true, i1 %i.i
-  br i1 %or.cond.i, label %bb.c, label %openFile.exit.i.outer, !llvm.loop !12
+  br i1 %or.cond.i, label %bb.c, label %3
 
 bb.c:                                             ; preds = %bb.b
   call fastcc void @usage(ptr noundef %i.b, i32 noundef 1)
   unreachable
+
+3:                                                ; preds = %bb.b
+  %.sroa.6.20.insert.ext = zext nneg i32 %i.h to i64
+  %.sroa.6.20.insert.shift = shl nuw nsw i64 %.sroa.6.20.insert.ext, 32
+  %.sroa.6.20.insert.mask = and i64 %.sroa.6.0.ph, 4294967295
+  %.sroa.6.20.insert.insert = or disjoint i64 %.sroa.6.20.insert.shift, %.sroa.6.20.insert.mask
+  br label %openFile.exit.i.outer.backedge
+
+openFile.exit.i.outer.backedge:                   ; preds = %3, %4
+  %.sroa.6.0.ph.be = phi i64 [ %.sroa.6.16.insert.insert, %4 ], [ %.sroa.6.20.insert.insert, %3 ]
+  br label %openFile.exit.i.outer, !llvm.loop !12
 
 bb.d:                                             ; preds = %openFile.exit.i
   %i.j = load ptr, ptr @optarg, align 8, !tbaa !15
@@ -87,17 +88,23 @@ bb.d:                                             ; preds = %openFile.exit.i
   %i.m = load i32, ptr %i.a, align 4              ; 2 uses
   %i.n = icmp slt i32 %i.m, 0
   %or.cond3.i = select i1 %i.l, i1 true, i1 %i.n
-  br i1 %or.cond3.i, label %bb.e, label %openFile.exit.i.outer77, !llvm.loop !12
+  br i1 %or.cond3.i, label %bb.e, label %4
 
 bb.e:                                             ; preds = %bb.d
   call fastcc void @usage(ptr noundef %i.b, i32 noundef 1)
   unreachable
 
+4:                                                ; preds = %bb.d
+  %.sroa.6.16.insert.ext = zext nneg i32 %i.m to i64
+  %.sroa.6.16.insert.mask = and i64 %.sroa.6.0.ph, -4294967296
+  %.sroa.6.16.insert.insert = or disjoint i64 %.sroa.6.16.insert.mask, %.sroa.6.16.insert.ext
+  br label %openFile.exit.i.outer.backedge
+
 bb.f:                                             ; preds = %openFile.exit.i
   %i.o = load ptr, ptr @optarg, align 8, !tbaa !15 ; 3 uses
   %i.p = call noalias ptr @fopen(ptr noundef %i.o, ptr noundef nonnull @.str.2) ; 2 uses
   %i.q = icmp eq ptr %i.p, null
-  br i1 %i.q, label %bb.g, label %openFile.exit.i, !llvm.loop !12
+  br i1 %i.q, label %bb.g, label %openFile.exit.i.outer77, !llvm.loop !12
 
 bb.g:                                             ; preds = %bb.f
   %i.r = load ptr, ptr @stderr, align 8, !tbaa !11
@@ -105,6 +112,10 @@ bb.g:                                             ; preds = %bb.f
   call void @perror(ptr noundef %i.o) #13
   call fastcc void @graphviz_exit(i32 noundef 1) #14
   unreachable
+
+5:                                                ; preds = %openFile.exit.i
+  store i8 1, ptr @Verbose, align 1, !tbaa !16
+  br label %openFile.exit.i, !llvm.loop !12
 
 bb.h:                                             ; preds = %openFile.exit.i
   %i.t = load i32, ptr @optopt, align 4, !tbaa !18 ; 2 uses
@@ -139,11 +150,17 @@ init.exit:                                        ; preds = %openFile.exit.i
   %i.ab = call ptr @newIngraph(ptr noundef nonnull %2, ptr noundef %.sink.i) #11 ; 0 uses
   %i.ac = call ptr @nextGraph(ptr noundef nonnull %2) #11 ; 2 uses
   %.not23 = icmp eq ptr %i.ac, null
-  br i1 %.not23, label %._crit_edge, label %.lr.ph.a
+  br i1 %.not23, label %._crit_edge, label %.lr.ph
 
-.lr.ph.a:                                         ; preds = %init.exit, %bb.m
-  %i.ad = phi ptr [ %i.ag, %bb.m ], [ %i.ac, %init.exit ] ; 4 uses
-  %.024 = phi ptr [ %i.ad, %bb.m ], [ null, %init.exit ] ; 2 uses
+.lr.ph:                                           ; preds = %init.exit
+  %.sroa.6.16.extract.trunc = trunc i64 %.sroa.6.0.ph to i32
+  %.sroa.6.20.extract.shift = lshr i64 %.sroa.6.0.ph, 32
+  %.sroa.6.20.extract.trunc = trunc nuw nsw i64 %.sroa.6.20.extract.shift to i32
+  br label %.lr.ph.a
+
+.lr.ph.a:                                         ; preds = %.lr.ph, %bb.m
+  %i.ad = phi ptr [ %i.ac, %.lr.ph ], [ %i.ag, %bb.m ] ; 4 uses
+  %.024 = phi ptr [ null, %.lr.ph ], [ %i.ad, %bb.m ] ; 2 uses
   %.not7 = icmp eq ptr %.024, null
   br i1 %.not7, label %bb.m, label %bb.l
 
@@ -153,8 +170,8 @@ bb.l:                                             ; preds = %.lr.ph.a
 
 bb.m:                                             ; preds = %bb.l, %.lr.ph.a
   call void @initDotIO(ptr noundef nonnull %i.ad) #11
-  call void @attached_clustering(ptr noundef nonnull %i.ad, i32 noundef %.sroa.6.0.ph78, i32 noundef %.sroa.9.0.ph74) #11
-  %i.af = call i32 @agwrite(ptr noundef nonnull %i.ad, ptr noundef %.sroa.0.0) #11 ; 0 uses
+  call void @attached_clustering(ptr noundef nonnull %i.ad, i32 noundef %.sroa.6.16.extract.trunc, i32 noundef %.sroa.6.20.extract.trunc) #11
+  %i.af = call i32 @agwrite(ptr noundef nonnull %i.ad, ptr noundef %.sroa.0.0.ph79) #11 ; 0 uses
   %i.ag = call ptr @nextGraph(ptr noundef nonnull %2) #11 ; 2 uses
   %.not = icmp eq ptr %i.ag, null
   br i1 %.not, label %._crit_edge, label %.lr.ph.a, !llvm.loop !13

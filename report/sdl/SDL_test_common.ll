@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.c, %bb.e, %bb.d
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !10
 
 ._crit_edge:                                      ; preds = %bb.f, %get_environment_bool_variable.exit
-  %i.q = tail call noalias dereferenceable_or_null(504) ptr @SDL_calloc(i64 noundef 1, i64 noundef 504) #11 ; 35 uses
+  %i.q = tail call noalias dereferenceable_or_null(504) ptr @SDL_calloc(i64 noundef 1, i64 noundef 504) #11 ; 39 uses
   %.not67 = icmp eq ptr %i.q, null
   br i1 %.not67, label %bb.h, label %bb.g
 
@@ -218,7 +218,11 @@ bb.g:                                             ; preds = %._crit_edge
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   store i64 8, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 60
-  store <4 x i32> <i32 536805376, i32 536805376, i32 640, i32 480>, ptr %i.v, align 4
+  store i32 536805376, ptr %i.v, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 64
+  store i64 2749315874816, ptr %2, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 72
+  store i32 480, ptr %3, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.q, i64 112
   store i32 0, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.q, i64 176
@@ -226,17 +230,21 @@ bb.g:                                             ; preds = %._crit_edge
   %i.y = getelementptr inbounds nuw i8, ptr %i.q, i64 248
   store i32 22050, ptr %i.y, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.q, i64 240
-  store i32 32784, ptr %i.z, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.q, i64 244
-  store i32 2, ptr %i.aa, align 4
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.q, i64 256
-  store <4 x i32> splat (i32 8), ptr %i.ab, align 8
+  store i64 8589967376, ptr %i.z, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.q, i64 256
+  store i64 34359738376, ptr %i.aa, align 8
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.q, i64 264
+  store i64 34359738376, ptr %i.ab, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %i.q, i64 272
-  store <4 x i32> <i32 0, i32 16, i32 0, i32 1>, ptr %i.ac, align 8
+  store i64 68719476736, ptr %i.ac, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.q, i64 280
+  store i64 4294967296, ptr %4, align 8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.q, i64 288
   %i.ae = getelementptr inbounds nuw i8, ptr %i.q, i64 312
+  store i64 0, ptr %i.ae, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 320
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ad, i8 0, i64 20, i1 false)
-  store <4 x i32> <i32 0, i32 0, i32 1, i32 -1>, ptr %i.ae, align 8
+  store i64 -4294967295, ptr %5, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %i.q, i64 336
   store i32 0, ptr %i.af, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %i.q, i64 376 ; 2 uses

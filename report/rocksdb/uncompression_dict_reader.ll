@@ -183,9 +183,11 @@ _ZNKSt14default_deleteIN7rocksdb23UncompressionDictReaderEEclEPS1_.exit.i.i: ; p
   br label %_ZNSt10unique_ptrIN7rocksdb23UncompressionDictReaderESt14default_deleteIS1_EE5resetEPS1_.exit
 
 _ZNSt10unique_ptrIN7rocksdb23UncompressionDictReaderESt14default_deleteIS1_EE5resetEPS1_.exit: ; preds = %bb.l, %_ZNKSt14default_deleteIN7rocksdb23UncompressionDictReaderEEclEPS1_.exit.i.i
-  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr null, ptr %i.au, align 8, !tbaa !42, !alias.scope !177
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !tbaa !9, !alias.scope !177
+  store i32 0, ptr %0, align 8, !alias.scope !177
+  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i16 0, ptr %i.au, align 4, !alias.scope !177
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr null, ptr %10, align 8, !tbaa !42, !alias.scope !177
   br label %.critedge22
 
 .critedge22:                                      ; preds = %_ZNSt10unique_ptrIN7rocksdb23UncompressionDictReaderESt14default_deleteIS1_EE5resetEPS1_.exit, %bb.c
@@ -438,9 +440,11 @@ _ZN7rocksdb13CachableEntryINS_16DecompressorDictEE5ResetEv.exit.i: ; preds = %bb
   br label %_ZN7rocksdb13CachableEntryINS_16DecompressorDictEE15SetUnownedValueEPS1_.exit
 
 _ZN7rocksdb13CachableEntryINS_16DecompressorDictEE15SetUnownedValueEPS1_.exit: ; preds = %_ZNK7rocksdb13CachableEntryINS_16DecompressorDictEE7IsEmptyEv.exit.thread, %_ZN7rocksdb13CachableEntryINS_16DecompressorDictEE5ResetEv.exit.i
-  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr null, ptr %i.af, align 8, !tbaa !42, !alias.scope !232
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !tbaa !9, !alias.scope !232
+  store i32 0, ptr %0, align 8, !alias.scope !232
+  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i16 0, ptr %i.af, align 4, !alias.scope !232
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr null, ptr %7, align 8, !tbaa !42, !alias.scope !232
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.a

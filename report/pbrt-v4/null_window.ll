@@ -131,7 +131,9 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 3368
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 3372
   call void @_glfwGetMonitorPosNull(ptr noundef %i.d, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #11
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 3376
   %i.g = load <2 x i32>, ptr %4, align 8, !tbaa !52
+  store <2 x i32> %i.g, ptr %5, align 8, !tbaa !52
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
   br label %createNativeWindow.exit
 
@@ -141,21 +143,28 @@ bb.c:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.k = load i32, ptr %i.j, align 4, !tbaa !161  ; 2 uses
   %i.l = icmp eq i32 %i.k, -2147483648
-  %or.cond.i = select i1 %i.i, i1 %i.l, i1 false  ; 2 uses
-  %..i = select i1 %or.cond.i, i32 17, i32 %i.h
-  %.29.i = select i1 %or.cond.i, i32 17, i32 %i.k
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 3368
-  store i32 %..i, ptr %i.m, align 8, !tbaa !57
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 3372
-  store i32 %.29.i, ptr %5, align 4, !tbaa !58
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %7 = load <2 x i32>, ptr %6, align 8, !tbaa !52
+  %or.cond.i = select i1 %i.i, i1 %i.l, i1 false
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 3368 ; 2 uses
+  br i1 %or.cond.i, label %6, label %._crit_edge.i
+
+6:                                                ; preds = %bb.c
+  store i64 73014444049, ptr %i.m, align 8
+  br label %8
+
+._crit_edge.i:                                    ; preds = %bb.c
+  store i32 %i.h, ptr %i.m, align 8, !tbaa !57
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 3372
+  store i32 %i.k, ptr %7, align 4, !tbaa !58
+  br label %8
+
+8:                                                ; preds = %._crit_edge.i, %6
+  %9 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 3376
+  %11 = load <2 x i32>, ptr %9, align 8, !tbaa !52
+  store <2 x i32> %11, ptr %10, align 8, !tbaa !52
   br label %createNativeWindow.exit
 
-createNativeWindow.exit:                          ; preds = %bb.b, %bb.c
-  %8 = phi <2 x i32> [ %7, %bb.c ], [ %i.g, %bb.b ]
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 3376
-  store <2 x i32> %8, ptr %9, align 8, !tbaa !52
+createNativeWindow.exit:                          ; preds = %bb.b, %8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 2 uses
   %i.o = load i32, ptr %i.n, align 4, !tbaa !162
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 3384 ; 3 uses

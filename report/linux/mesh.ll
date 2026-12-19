@@ -52,7 +52,7 @@ target triple = "x86_64-unknown-linux-gnu"
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local i32 @__cfg80211_join_mesh(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %4 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %4 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %i.a = getelementptr i8, ptr %1, i64 1080
   %i.b = load ptr, ptr %i.a, align 8              ; 7 uses
   %i.c = getelementptr i8, ptr %i.b, i64 8
@@ -411,8 +411,10 @@ bb.ab:                                            ; preds = %bb.aa
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   store i32 7, ptr %4, align 4
-  %i.dk = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i64 0, ptr %i.dk, align 4
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
+  store i32 0, ptr %5, align 4
+  %i.dk = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store i32 0, ptr %i.dk, align 4
   %i.dl = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.e, ptr noundef %2, ptr noundef nonnull %4) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br i1 %i.dl, label %bb.ad, label %.critedge

@@ -202,9 +202,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i64 0, ptr %i.c, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 4 uses
-  store <4 x i32> <i32 0, i32 0, i32 -1, i32 0>, ptr %i.c, align 8, !tbaa !35
+  store i64 4294967295, ptr %i.d, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !49
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !53

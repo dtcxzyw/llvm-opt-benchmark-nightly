@@ -204,9 +204,13 @@ png_set_cHRM_fixed.exit:                          ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 344
   store i32 45455, ptr %i.f, align 8, !tbaa !60, !alias.scope !134
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 312
-  store <4 x i32> <i32 64000, i32 33000, i32 30000, i32 60000>, ptr %i.g, align 8, !tbaa !47, !alias.scope !135
+  store i64 141733920832000, ptr %i.g, align 8, !alias.scope !135
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 320
+  store i64 257698037790000, ptr %3, align 8, !alias.scope !135
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 328
-  store <4 x i32> <i32 15000, i32 6000, i32 31270, i32 32900>, ptr %i.h, align 8, !tbaa !47, !alias.scope !135
+  store i64 25769803791000, ptr %i.h, align 8, !alias.scope !135
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 336
+  store i64 141304424069670, ptr %4, align 8, !alias.scope !135
   %i.i = or i32 %i.e, 2053
   store i32 %i.i, ptr %i.d, align 8, !tbaa !28, !alias.scope !135
   br label %bb.b

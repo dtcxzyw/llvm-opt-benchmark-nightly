@@ -202,7 +202,7 @@ bb.a:
   %i.b = alloca [272 x i8], align 8               ; 4 uses
   %i.c = alloca [272 x i8], align 8               ; 4 uses
   %i.d = alloca [72 x i8], align 8                ; 2 uses
-  %i.e = alloca [6312 x i8], align 8              ; 19 uses
+  %i.e = alloca [6312 x i8], align 8              ; 20 uses
   %i.f = alloca [8 x i8], align 8                 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   store ptr null, ptr %i.f, align 8
@@ -299,9 +299,11 @@ _RNvMs7_NtCsacUAxWRcRNR_9__iceoryx215service_builderNtB5_14ServiceBuilder18___re
   %.sroa.42.sroa.11.0..sroa.42.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 1224
   store ptr %i.s, ptr %.sroa.42.sroa.11.0..sroa.42.0..sroa_idx.sroa_idx.i, align 8, !alias.scope !3788
   %.sroa.42.sroa.12.0..sroa.42.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 6264
-  %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 6280
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %.sroa.42.sroa.12.0..sroa.42.0..sroa_idx.sroa_idx.i, i8 0, i64 10, i1 false), !alias.scope !3788
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.x, i8 0, i64 32, i1 false), !alias.scope !3788
+  store i64 0, ptr %.sroa.42.sroa.12.0..sroa.42.0..sroa_idx.sroa_idx.i, align 8, !alias.scope !3788
+  %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 6272
+  store i16 0, ptr %i.x, align 8, !alias.scope !3788
+  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 6280
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %2, i8 0, i64 32, i1 false), !alias.scope !3788
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3791
   call void @_RNvXs3_NtCsacUAxWRcRNR_9__iceoryx232service_builder_request_responseNtB5_29ServiceBuilderRequestResponseNtNtCsfiHF0WWtlOy_4pyo310conversion12IntoPyObject13into_pyobject(ptr noalias nofree noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.a, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(6312) %i.e) #16, !noalias !3792
   %i.y = load i64, ptr %i.a, align 8, !range !35, !noalias !3791, !noundef !37

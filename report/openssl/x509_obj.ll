@@ -54,7 +54,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.n, label %.lr.ph176, label %._crit_edge177
 
 .lr.ph176:                                        ; preds = %.preheader
-  %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %.not132 = icmp eq ptr %.0148.ph, null
   %i.q = getelementptr inbounds nuw i8, ptr %.0148.ph, i64 8
@@ -119,7 +119,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %i.as = icmp sgt i32 %i.aj, 0
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false), !tbaa !31
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   br i1 %i.as, label %.lr.ph.preheader, label %._crit_edge.thread
 
 .lr.ph.preheader:                                 ; preds = %bb.l
@@ -167,15 +167,18 @@ bb.o:                                             ; preds = %bb.n, %.lr.ph.1
   br i1 %i.bd, label %._crit_edge.thread, label %bb.p
 
 bb.p:                                             ; preds = %._crit_edge
-  store <4 x i32> splat (i32 1), ptr %i.a, align 16, !tbaa !31
+  store i64 4294967297, ptr %i.o, align 8
+  store i64 4294967297, ptr %i.a, align 16
   br label %bb.r
 
 ._crit_edge.thread:                               ; preds = %bb.l, %._crit_edge
-  store <4 x i32> <i32 0, i32 0, i32 0, i32 1>, ptr %i.a, align 16, !tbaa !31
+  store i64 0, ptr %i.a, align 16
+  store i64 4294967296, ptr %i.o, align 8
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.k
-  store <4 x i32> splat (i32 1), ptr %i.a, align 16, !tbaa !31
+  store i64 4294967297, ptr %i.o, align 8
+  store i64 4294967297, ptr %i.a, align 16
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.p, %._crit_edge.thread, %bb.q

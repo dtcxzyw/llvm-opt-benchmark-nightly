@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph107
 .loopexit:                                        ; preds = %.lr.ph, %.loopexit.loopexit73, %.preheader52
   %.246 = phi i64 [ %i.i, %.loopexit.loopexit73 ], [ %.04457.lcssa, %.preheader52 ], [ %i.o, %.lr.ph ] ; 3 uses
   %.2 = phi i32 [ %i.s, %.loopexit.loopexit73 ], [ %i.b, %.preheader52 ], [ %i.p, %.lr.ph ] ; 5 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 3 uses
   %i.u = load i32, ptr %i.t, align 4, !tbaa !44
   %reass.sub = sub i32 %i.u, %.2
   %i.v = add i32 %reass.sub, 1                    ; 2 uses
@@ -213,7 +213,10 @@ bb.b:                                             ; preds = %.lr.ph107
   br i1 %i.w, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.loopexit
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(10) %0, i8 0, i64 10, i1 false), !tbaa !36
+  store i32 0, ptr %0, align 4, !tbaa !43
+  store i32 0, ptr %i.t, align 4, !tbaa !44
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i16 0, ptr %2, align 4
   br label %_ZN8simdjson8internal12_GLOBAL__N_14trimERNS0_7decimalE.exit
 
 bb.d:                                             ; preds = %.loopexit

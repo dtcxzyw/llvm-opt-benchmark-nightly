@@ -205,11 +205,15 @@ bb.d:                                             ; preds = %bb.a
   %i.t = load i8, ptr %i.s, align 4, !tbaa !304, !range !163, !noundef !164 ; 2 uses
   %i.u = trunc nuw i8 %i.t to i1                  ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #19
-  %i.v = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %13, i64 64
-  store i8 0, ptr %i.w, align 8, !tbaa !305
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(65) %13, i8 0, i64 13, i1 false), !tbaa !13
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(30) %i.v, i8 0, i64 30, i1 false), !tbaa !13
+  store i64 0, ptr %13, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 2 uses
+  store i32 0, ptr %i.v, align 8, !tbaa !141
+  %i.w = getelementptr inbounds nuw i8, ptr %13, i64 12 ; 6 uses
+  store i8 0, ptr %i.w, align 4, !tbaa !168
+  %14 = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 3 uses
+  %15 = getelementptr inbounds nuw i8, ptr %13, i64 64
+  store i8 0, ptr %15, align 8, !tbaa !305
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(30) %14, i8 0, i64 30, i1 false)
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 68
   %i.y = load float, ptr %i.x, align 4, !tbaa !307 ; 2 uses
   %i.z = fsub float %3, %i.y
@@ -229,7 +233,7 @@ bb.d:                                             ; preds = %bb.a
   br i1 %i.al, label %.lr.ph, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.d
-  store ptr %6, ptr %i.v, align 8
+  store ptr %6, ptr %14, align 8
   %.sroa.6.0..sroa_idx212 = getelementptr inbounds nuw i8, ptr %13, i64 24
   store ptr %7, ptr %.sroa.6.0..sroa_idx212, align 8
   br label %bb.w
@@ -241,7 +245,6 @@ bb.d:                                             ; preds = %bb.a
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 256
   %i.aq = sext i32 %i.ao to i64
   %i.ar = getelementptr inbounds nuw [12 x i8], ptr %i.ap, i64 %i.aq ; 5 uses
-  %14 = getelementptr inbounds nuw i8, ptr %13, i64 12 ; 5 uses
   %wide.trip.count = zext nneg i32 %i.ak to i64   ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
   %i.as = icmp ult i32 %i.ak, 4
@@ -281,7 +284,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not70.epil, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  store i8 1, ptr %14, align 4, !tbaa !168
+  store i8 1, ptr %i.w, align 4, !tbaa !168
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
@@ -293,7 +296,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e
 ._crit_edge:                                      ; preds = %bb.h, %._crit_edge.unr-lcssa
   %.pre = load i32, ptr %13, align 8, !tbaa !141
   %i.bb = icmp eq i32 %.pre, 0
-  store ptr %6, ptr %i.v, align 8
+  store ptr %6, ptr %14, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %13, i64 24
   store ptr %7, ptr %.sroa.6.0..sroa_idx, align 8
   br i1 %i.bb, label %bb.w, label %bb.v
@@ -318,7 +321,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not70, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  store i8 1, ptr %14, align 4, !tbaa !168
+  store i8 1, ptr %i.w, align 4, !tbaa !168
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k, %bb.i
@@ -340,7 +343,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not70.1, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  store i8 1, ptr %14, align 4, !tbaa !168
+  store i8 1, ptr %i.w, align 4, !tbaa !168
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l
@@ -362,7 +365,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not70.2, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  store i8 1, ptr %14, align 4, !tbaa !168
+  store i8 1, ptr %i.w, align 4, !tbaa !168
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p, %bb.o
@@ -384,7 +387,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %.not70.3, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  store i8 1, ptr %14, align 4, !tbaa !168
+  store i8 1, ptr %i.w, align 4, !tbaa !168
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
@@ -442,8 +445,7 @@ bb.z:                                             ; preds = %bb.x, %bb.y
 bb.aa:                                            ; preds = %bb.z, %bb.w
   %.163.1 = phi i64 [ 1, %bb.z ], [ 0, %bb.w ]
   %.1.1 = phi i32 [ %i.dg, %bb.z ], [ %.1, %bb.w ]
-  %15 = getelementptr inbounds nuw i8, ptr %13, i64 8
-  %i.dh = load i32, ptr %15, align 8, !tbaa !141
+  %i.dh = load i32, ptr %i.v, align 8, !tbaa !141
   %.not68.2 = icmp eq i32 %i.dh, 0
   br i1 %.not68.2, label %bb.af, label %bb.ab
 

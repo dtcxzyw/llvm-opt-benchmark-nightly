@@ -205,25 +205,41 @@ bb.a:
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: write) uwtable
 define internal fastcc void @crc32c_zeros(ptr nofree noundef writeonly captures(none) %0, i64 noundef range(i64 256, 8193) %1) unnamed_addr #7 {
 bb.a:
-  %i.a = alloca [32 x i32], align 16              ; 17 uses
+  %i.a = alloca [32 x i32], align 16              ; 25 uses
   %i.b = alloca [32 x i32], align 16              ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
-  store <4 x i32> <i32 -2097792136, i32 1, i32 2, i32 4>, ptr %i.a, align 16, !tbaa !13
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store <4 x i32> <i32 8, i32 16, i32 32, i32 64>, ptr %i.c, align 16, !tbaa !13
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store <4 x i32> <i32 128, i32 256, i32 512, i32 1024>, ptr %i.d, align 16, !tbaa !13
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  store <4 x i32> <i32 2048, i32 4096, i32 8192, i32 16384>, ptr %i.e, align 16, !tbaa !13
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 64
-  store <4 x i32> <i32 32768, i32 65536, i32 131072, i32 262144>, ptr %i.f, align 16, !tbaa !13
-  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 80
-  store <4 x i32> <i32 524288, i32 1048576, i32 2097152, i32 4194304>, ptr %i.g, align 16, !tbaa !13
-  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store <4 x i32> <i32 8388608, i32 16777216, i32 33554432, i32 67108864>, ptr %i.h, align 16, !tbaa !13
-  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 112
-  store <4 x i32> <i32 134217728, i32 268435456, i32 536870912, i32 1073741824>, ptr %i.i, align 16, !tbaa !13
+  store i64 6492142456, ptr %i.a, align 16
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  store i64 17179869186, ptr %2, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store i64 68719476744, ptr %3, align 16
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store i64 274877906976, ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 32
+  store i64 1099511627904, ptr %5, align 16
+  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 40
+  store i64 4398046511616, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 48
+  store i64 17592186046464, ptr %7, align 16
+  %8 = getelementptr inbounds nuw i8, ptr %i.a, i64 56
+  store i64 70368744185856, ptr %8, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 64
+  store i64 281474976743424, ptr %9, align 16
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 72
+  store i64 1125899906973696, ptr %i.c, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 80
+  store i64 4503599627894784, ptr %i.d, align 16
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 88
+  store i64 18014398511579136, ptr %i.e, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 96
+  store i64 72057594046316544, ptr %i.f, align 16
+  %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 104
+  store i64 288230376185266176, ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  store i64 1152921504741064704, ptr %i.h, align 16
+  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 120
+  store i64 4611686018964258816, ptr %i.i, align 8
   br label %.preheader66.i
 
 .preheader66.i:                                   ; preds = %gf2_matrix_times.exit.i.i, %bb.a

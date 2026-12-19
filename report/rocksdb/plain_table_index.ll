@@ -151,9 +151,11 @@ bb.e:                                             ; preds = %_ZN7rocksdb14GetVar
   %i.ad = getelementptr inbounds nuw [4 x i8], ptr %.1.i14.i5, i64 %i.w
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 24
   store ptr %i.ad, ptr %i.ae, align 8, !tbaa !156
-  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr null, ptr %i.af, align 8, !tbaa !158, !alias.scope !159
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !tbaa !10, !alias.scope !159
+  store i32 0, ptr %0, align 8, !alias.scope !157
+  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i16 0, ptr %i.af, align 4, !alias.scope !157
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr null, ptr %8, align 8, !tbaa !159, !alias.scope !157
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %_ZN7rocksdb11GetVarint32EPNS_5SliceEPj.exit7, %_ZN7rocksdb11GetVarint32EPNS_5SliceEPj.exit
@@ -556,9 +558,9 @@ attributes #19 = { builtin nounwind }
 !154 = distinct !{!154, !153, !"_ZN7rocksdb6Status2OKEv: argument 0"}
 !155 = !{!19, !7, i64 4}
 !156 = !{!19, !13, i64 24}
-!157 = !{!"_ZTSSt10_Head_baseILm0EPKcLb0EE", !13, i64 0}
-!158 = !{!157, !13, i64 0}
-!159 = !{!154}
+!157 = !{!154}
+!158 = !{!"_ZTSSt10_Head_baseILm0EPKcLb0EE", !13, i64 0}
+!159 = !{!158, !13, i64 0}
 !160 = !{!139, !42, i64 1904}
 !161 = !{i8 0, i8 2}
 !162 = !{}

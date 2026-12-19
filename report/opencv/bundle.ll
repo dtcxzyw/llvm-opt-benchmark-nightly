@@ -134,7 +134,7 @@ bb.a:
   %17 = alloca %"class.cv::_OutputArray", align 8 ; 7 uses
   %18 = alloca %"struct.cv::usac::CameraPose", align 16 ; 15 uses
   %19 = alloca %"class.cv::Vec", align 16         ; 6 uses
-  %20 = alloca %"class.cv::Mat", align 16         ; 12 uses
+  %20 = alloca %"class.cv::Mat", align 8          ; 13 uses
   %21 = alloca %"class.cv::Matx", align 8         ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #13
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -217,16 +217,17 @@ bb.a:
   %i.bh = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.bi = getelementptr inbounds nuw i8, ptr %3, i64 48
   %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 64
-  %.sroa.5118.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %18, i64 16
-  %.sroa.6119.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 24
-  %.sroa.8120.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 40
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 48
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 64
-  %i.bk = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %i.bl = getelementptr inbounds nuw i8, ptr %12, i64 24
-  %i.bm = getelementptr inbounds nuw i8, ptr %21, i64 8
-  %i.bn = getelementptr inbounds nuw i8, ptr %12, i64 40
-  %i.bo = getelementptr inbounds nuw i8, ptr %21, i64 16
+  %.sroa.5118.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 16
+  %.sroa.5118.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %18, i64 24
+  %.sroa.6119.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 40
+  %.sroa.8120.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 48
+  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %18, i64 64
+  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8
+  %i.bk = getelementptr inbounds nuw i8, ptr %12, i64 24
+  %i.bl = getelementptr inbounds nuw i8, ptr %21, i64 8
+  %i.bm = getelementptr inbounds nuw i8, ptr %12, i64 40
+  %i.bn = getelementptr inbounds nuw i8, ptr %21, i64 16
+  %i.bo = getelementptr inbounds nuw i8, ptr %20, i64 8
   %i.bp = getelementptr inbounds nuw i8, ptr %20, i64 16
   %i.bq = getelementptr inbounds nuw i8, ptr %20, i64 24
   %i.br = getelementptr inbounds nuw i8, ptr %20, i64 72
@@ -528,8 +529,8 @@ bb.f:                                             ; preds = %bb.d
   %i.jj = shufflevector <2 x double> %i.ho, <2 x double> %i.jg, <2 x i32> <i32 0, i32 2>
   %i.jk = fadd <2 x double> %i.fs, %i.jj
   store <2 x double> %i.jk, ptr %18, align 16, !tbaa !22
-  store double %i.ja, ptr %.sroa.5118.0..sroa_idx.a, align 16, !tbaa !22
-  store double %i.jb, ptr %.sroa.8120.0..sroa_idx, align 8, !tbaa !22
+  store double %i.ja, ptr %.sroa.5118.0..sroa_idx, align 16, !tbaa !22
+  store double %i.jb, ptr %.sroa.6119.0..sroa_idx, align 8, !tbaa !22
   %i.jl = insertelement <2 x double> poison, double %i.hr, i64 0
   %i.jm = insertelement <2 x double> %i.jl, double %i.id, i64 1
   %i.jn = shufflevector <2 x double> %i.iv, <2 x double> poison, <2 x i32> zeroinitializer
@@ -537,36 +538,37 @@ bb.f:                                             ; preds = %bb.d
   %i.jp = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.jm, <2 x double> %i.jn, <2 x double> %i.jo) ; 2 uses
   %i.jq = shufflevector <2 x double> %i.ia, <2 x double> %i.jp, <2 x i32> <i32 0, i32 2>
   %i.jr = fadd <2 x double> %i.hs, %i.jq
-  store <2 x double> %i.jr, ptr %.sroa.6119.0..sroa_idx, align 8, !tbaa !22
+  store <2 x double> %i.jr, ptr %.sroa.5118.0..sroa_idx.a, align 8, !tbaa !22
   %i.js = shufflevector <2 x double> %i.im, <2 x double> %i.jp, <2 x i32> <i32 0, i32 3>
   %i.jt = fadd <2 x double> %i.ie, %i.js
-  store <2 x double> %i.jt, ptr %.sroa.9.0..sroa_idx, align 16, !tbaa !22
-  store double %i.ji, ptr %.sroa.11.0..sroa_idx, align 16, !tbaa !22
+  store <2 x double> %i.jt, ptr %.sroa.8120.0..sroa_idx, align 16, !tbaa !22
+  store double %i.ji, ptr %.sroa.9.0..sroa_idx, align 16, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #13
   call void @llvm.experimental.noalias.scope.decl(metadata !79)
   %i.ju = load double, ptr %12, align 8, !tbaa !9, !noalias !79
   %i.jv = call double @llvm.fmuladd.f64(double %i.ju, double %i.ec, double 0.000000e+00)
-  %i.jw = load <2 x double>, ptr %i.bk, align 8, !tbaa !9, !noalias !79
+  %i.jw = load <2 x double>, ptr %.sroa.11.0..sroa_idx, align 8, !tbaa !9, !noalias !79
   %i.jx = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.jv, i64 0
   %i.jy = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.jw, <2 x double> %i.ej, <2 x double> %i.jx) ; 2 uses
   %i.jz = extractelement <2 x double> %i.jy, i64 0
   store double %i.jz, ptr %21, align 8, !tbaa !9, !alias.scope !79
-  %i.ka = load <2 x double>, ptr %i.bl, align 8, !tbaa !9, !noalias !79
+  %i.ka = load <2 x double>, ptr %i.bk, align 8, !tbaa !9, !noalias !79
   %i.kb = shufflevector <2 x double> %i.jy, <2 x double> <double poison, double 0.000000e+00>, <2 x i32> <i32 1, i32 3>
   %i.kc = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ka, <2 x double> %i.ej, <2 x double> %i.kb) ; 2 uses
   %i.kd = extractelement <2 x double> %i.kc, i64 0
-  store double %i.kd, ptr %i.bm, align 8, !tbaa !9, !alias.scope !79
-  %i.ke = load double, ptr %i.bn, align 8, !tbaa !9, !noalias !79
+  store double %i.kd, ptr %i.bl, align 8, !tbaa !9, !alias.scope !79
+  %i.ke = load double, ptr %i.bm, align 8, !tbaa !9, !noalias !79
   %i.kf = extractelement <2 x double> %i.kc, i64 1
   %i.kg = call double @llvm.fmuladd.f64(double %i.ke, double %i.ee, double %i.kf)
-  store double %i.kg, ptr %i.bo, align 8, !tbaa !9, !alias.scope !79
-  store <4 x i32> <i32 1124024326, i32 2, i32 3, i32 1>, ptr %20, align 16, !tbaa !27
-  store i32 153, ptr %i.bp, align 16, !tbaa !80
+  store double %i.kg, ptr %i.bn, align 8, !tbaa !9, !alias.scope !79
+  store i64 9713958918, ptr %20, align 8
+  store i64 4294967299, ptr %i.bo, align 8
+  store i32 153, ptr %i.bp, align 8, !tbaa !80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.bq, i8 0, i64 48, i1 false), !tbaa !81
   call void @_ZN2cv8MatShapeC1EmPKiNS_10DataLayoutEi(ptr noundef nonnull align 4 dereferenceable(52) %i.br, i64 noundef 2, ptr noundef null, i32 noundef 0, i32 noundef 0)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %i.bs, i8 0, i64 80, i1 false), !tbaa !36
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.bs, i8 0, i64 80, i1 false), !tbaa !36
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #13
   call void @_ZN2cv3MatC1EiiiPvm(ptr noundef nonnull align 8 dereferenceable(208) %6, i32 noundef 3, i32 noundef 1, i32 noundef 6, ptr noundef nonnull align 8 dereferenceable(24) %21, i64 noundef 0)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13

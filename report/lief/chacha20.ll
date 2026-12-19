@@ -46,7 +46,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define hidden noundef i32 @mbedtls_chacha20_setkey(ptr nofree noundef writeonly captures(none) initializes((0, 48)) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #2 {
 bb.a:
-  store <4 x i32> <i32 1634760805, i32 857760878, i32 2036477234, i32 1797285236>, ptr %0, align 8, !tbaa !11
+  store i64 3684054920433006693, ptr %0, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 7719281312240119090, ptr %2, align 8
   %.0.copyload.i26 = load i32, ptr %1, align 1
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 %.0.copyload.i26, ptr %i.a, align 8, !tbaa !11
@@ -449,23 +451,25 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 ; Function Attrs: nounwind uwtable
 define hidden noundef i32 @mbedtls_chacha20_crypt(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(none) %4, ptr nofree noundef writeonly captures(none) %5) local_unnamed_addr #0 {
 bb.a:
-  %6 = alloca %struct.mbedtls_chacha20_context, align 16 ; 13 uses
+  %6 = alloca %struct.mbedtls_chacha20_context, align 8 ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %6, i64 noundef 64) #9
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 64 ; 2 uses
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.a, i64 noundef 64) #9
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 128 ; 2 uses
-  store i64 64, ptr %i.b, align 16, !tbaa !10
-  store <4 x i32> <i32 1634760805, i32 857760878, i32 2036477234, i32 1797285236>, ptr %6, align 16, !tbaa !11
+  store i64 64, ptr %i.b, align 8, !tbaa !10
+  store i64 3684054920433006693, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 7719281312240119090, ptr %7, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.d = load <4 x i32>, ptr %0, align 1
-  store <4 x i32> %i.d, ptr %i.c, align 16, !tbaa !11
+  store <4 x i32> %i.d, ptr %i.c, align 8, !tbaa !11
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 32
   %i.g = load <4 x i32>, ptr %i.e, align 1
-  store <4 x i32> %i.g, ptr %i.f, align 16, !tbaa !11
+  store <4 x i32> %i.g, ptr %i.f, align 8, !tbaa !11
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 48
-  store i32 %2, ptr %i.h, align 16, !tbaa !11
+  store i32 %2, ptr %i.h, align 8, !tbaa !11
   %i.i = getelementptr inbounds nuw i8, ptr %6, i64 52
   %i.j = load <2 x i32>, ptr %1, align 1
   store <2 x i32> %i.j, ptr %i.i, align 4, !tbaa !11
@@ -474,7 +478,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %6, i64 60
   store i32 %.0.copyload.i.i10, ptr %i.l, align 4, !tbaa !11
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.a, i64 noundef 64) #9
-  store i64 64, ptr %i.b, align 16, !tbaa !10
+  store i64 64, ptr %i.b, align 8, !tbaa !10
   %i.m = call i32 @mbedtls_chacha20_update(ptr noundef nonnull %6, i64 noundef %3, ptr noundef %4, ptr noundef %5) ; 0 uses
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %6, i64 noundef 136) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
@@ -484,12 +488,13 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define hidden range(i32 -1, 1) i32 @mbedtls_chacha20_self_test(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.mbedtls_chacha20_context, align 16 ; 17 uses
+  %1 = alloca %struct.mbedtls_chacha20_context, align 8 ; 18 uses
   %i.a = alloca [381 x i8], align 16              ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %.not20 = icmp eq i32 %0, 0                     ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 4 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 4 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 4 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 4 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 60
@@ -502,12 +507,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #9
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %1, i64 noundef 64) #9
-  call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.b, i64 noundef 64) #9
-  store i64 64, ptr %i.c, align 16, !tbaa !10
-  store <4 x i32> <i32 1634760805, i32 857760878, i32 2036477234, i32 1797285236>, ptr %1, align 16, !tbaa !11
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.d, i8 0, i64 48, i1 false), !tbaa !11
-  call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.b, i64 noundef 64) #9
-  store i64 64, ptr %i.c, align 16, !tbaa !10
+  call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 64) #9
+  store i64 64, ptr %i.b, align 8, !tbaa !10
+  store i64 3684054920433006693, ptr %1, align 8
+  store i64 7719281312240119090, ptr %i.c, align 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.d, i8 0, i64 48, i1 false)
+  call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 64) #9
+  store i64 64, ptr %i.b, align 8, !tbaa !10
   %i.h = call i32 @mbedtls_chacha20_update(ptr noundef nonnull %1, i64 noundef 64, ptr noundef nonnull readonly @test_input, ptr noundef nonnull %i.a) ; 0 uses
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %1, i64 noundef 136) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #9
@@ -533,14 +539,15 @@ bb.g:                                             ; preds = %bb.f
 .thread:                                          ; preds = %bb.f, %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #9
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %1, i64 noundef 64) #9
-  call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.b, i64 noundef 64) #9
-  store i64 64, ptr %i.c, align 16, !tbaa !10
-  store <4 x i32> <i32 1634760805, i32 857760878, i32 2036477234, i32 1797285236>, ptr %1, align 16, !tbaa !11
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(28) %i.d, i8 0, i64 28, i1 false), !tbaa !11
+  call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 64) #9
+  store i64 64, ptr %i.b, align 8, !tbaa !10
+  store i64 3684054920433006693, ptr %1, align 8
+  store i64 7719281312240119090, ptr %i.c, align 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.d, i8 0, i64 28, i1 false)
   store <4 x i32> <i32 16777216, i32 1, i32 0, i32 0>, ptr %i.e, align 4, !tbaa !11
   store i32 33554432, ptr %i.f, align 4, !tbaa !11
-  call void @mbedtls_platform_zeroize(ptr noundef nonnull %i.b, i64 noundef 64) #9
-  store i64 64, ptr %i.c, align 16, !tbaa !10
+  call void @mbedtls_platform_zeroize(ptr noundef nonnull %2, i64 noundef 64) #9
+  store i64 64, ptr %i.b, align 8, !tbaa !10
   %i.k = call i32 @mbedtls_chacha20_update(ptr noundef nonnull %1, i64 noundef 375, ptr noundef nonnull readonly getelementptr inbounds nuw (i8, ptr @test_input, i64 375), ptr noundef nonnull %i.a) ; 0 uses
   call void @mbedtls_platform_zeroize(ptr noundef nonnull %1, i64 noundef 136) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #9

@@ -202,13 +202,17 @@ bb.i:                                             ; preds = %bb.g
   %i.cs = load i8, ptr %i.cr, align 8
   %i.ct = and i8 %i.cs, -2
   store i8 %i.ct, ptr %i.cr, align 8
-  store i16 %i.b, ptr %0, align 8, !tbaa !91
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2
-  store i16 %i.x, ptr %.sroa.5.0..sroa_idx, align 2, !tbaa !91
+  %.sroa.062.sroa.5.0.insert.ext = zext i16 %i.x to i32
+  %.sroa.062.sroa.5.0.insert.shift = shl nuw i32 %.sroa.062.sroa.5.0.insert.ext, 16
+  %.sroa.062.sroa.0.0.insert.ext = zext i16 %i.b to i32
+  %.sroa.062.sroa.0.0.insert.insert = or disjoint i32 %.sroa.062.sroa.5.0.insert.shift, %.sroa.062.sroa.0.0.insert.ext
+  store i32 %.sroa.062.sroa.0.0.insert.insert, ptr %0, align 8, !tbaa !91
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i8 %i.co, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !92
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 5
-  store i8 %i.cn, ptr %.sroa.7.0..sroa_idx, align 1, !tbaa !92
+  %.sroa.6.sroa.5.0.insert.ext = zext nneg i8 %i.cn to i16
+  %.sroa.6.sroa.5.0.insert.shift = shl nuw nsw i16 %.sroa.6.sroa.5.0.insert.ext, 8
+  %.sroa.6.sroa.0.0.insert.ext = zext nneg i8 %i.co to i16
+  %.sroa.6.sroa.0.0.insert.insert = or disjoint i16 %.sroa.6.sroa.5.0.insert.shift, %.sroa.6.sroa.0.0.insert.ext
+  store i16 %.sroa.6.sroa.0.0.insert.insert, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !92
   %.sroa.863.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.bp, ptr %.sroa.863.0..sroa_idx, align 8, !tbaa !9
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16

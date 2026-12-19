@@ -202,13 +202,10 @@ bb.e:                                             ; preds = %bb.b
 
 common.resume:                                    ; preds = %bb.l, %bb.f
   %.sink3 = phi i64 [ 120, %bb.l ], [ 56, %bb.f ]
-  %.sink2 = phi i64 [ 121, %bb.l ], [ 57, %bb.f ]
   %.sink1 = phi i64 [ 122, %bb.l ], [ 58, %bb.f ]
   %common.resume.op = phi { ptr, i32 } [ %i.v, %bb.l ], [ %i.l, %bb.f ]
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 %.sink3
-  store i8 0, ptr %1, align 8
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 %.sink2
-  store i8 0, ptr %i.j, align 1
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 %.sink3
+  store i16 0, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 %.sink1
   store i8 0, ptr %i.k, align 2
   resume { ptr, i32 } %common.resume.op
@@ -220,9 +217,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i8 0, ptr %i.m, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 57
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 58
   store i8 0, ptr %i.n, align 2
   br label %common.ret
@@ -261,9 +256,7 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.k
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i8 0, ptr %i.w, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 121
-  store i8 0, ptr %3, align 1
+  store i16 0, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 122
   store i8 0, ptr %i.x, align 2
   br label %common.ret
@@ -529,15 +522,23 @@ bb.ab:                                            ; preds = %bb.m
           cleanup
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 244
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.bs, i8 0, i64 5, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %i.bt, i8 0, i64 6, i1 false)
+  store i32 0, ptr %i.bt, align 4
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 248
+  store i16 0, ptr %1, align 8
+  store i32 0, ptr %i.bs, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 236
+  store i8 0, ptr %2, align 4
   br label %.body
 
 bb.ac:                                            ; preds = %bb.m
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 244
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.bu, i8 0, i64 5, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %i.bv, i8 0, i64 6, i1 false)
+  store i32 0, ptr %i.bv, align 4
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 248
+  store i16 0, ptr %3, align 8
+  store i32 0, ptr %i.bu, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 236
+  store i8 0, ptr %4, align 4
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMs8_NtNtCsjZG7hsAZr3B_5tokio4sync5mutexINtBJ_5MutexNtNtNtCsl8OoimOLbh_6qdrant6common9telemetry18TelemetryCollectorE4lock0EB1A_.exit
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.ad, %bb.ae, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMs8_NtNtCsjZG7hsAZr3B_5tokio4sync5mutexINtBJ_5MutexNtNtNtCsl8OoimOLbh_6qdrant6common9telemetry18TelemetryCollectorE4lock0EB1A_.exit
