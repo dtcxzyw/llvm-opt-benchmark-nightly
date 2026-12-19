@@ -205,7 +205,8 @@ _ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909.thread: ; preds = %_ZNK6
   br label %bb.cp
 
 bb.cp:                                            ; preds = %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909.thread
-  %i.ahm = phi ptr [ @.str.93, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909.thread ], [ @.str.131, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909 ] ; 3 uses
+  %188 = phi i8 [ 0, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909.thread ], [ 46, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909 ]
+  %i.ahm = phi ptr [ @.str.93, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909.thread ], [ @.str.131, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit909 ] ; 2 uses
   store ptr %i.ro, ptr %40, align 8, !tbaa !77
   %i.ahn = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ahm) #26 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #26
@@ -231,7 +232,6 @@ bb.cp:                                            ; preds = %_ZNK6casadi13Generi
   ]
 
 bb.cq:                                            ; preds = %._crit_edge.i.i910
-  %188 = load i8, ptr %i.ahm, align 1, !tbaa !46
   store i8 %188, ptr %i.ahr, align 1, !tbaa !46
   br label %bb.cs
 
@@ -634,7 +634,8 @@ _ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155.thread: ; preds = %_ZNK
   br label %bb.el
 
 bb.el:                                            ; preds = %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155.thread
-  %i.awh = phi ptr [ @.str.93, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155.thread ], [ @.str.131, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155 ] ; 3 uses
+  %189 = phi i8 [ 0, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155.thread ], [ 46, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155 ]
+  %i.awh = phi ptr [ @.str.93, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155.thread ], [ @.str.131, %_ZNK6casadi13GenericMatrixINS_2MXEE9is_scalarEb.exit1155 ] ; 2 uses
   store ptr %i.ri, ptr %45, align 8, !tbaa !77
   %i.awi = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.awh) #26 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #26
@@ -660,7 +661,6 @@ bb.el:                                            ; preds = %_ZNK6casadi13Generi
   ]
 
 bb.em:                                            ; preds = %._crit_edge.i.i1156
-  %189 = load i8, ptr %i.awh, align 1, !tbaa !46
   store i8 %189, ptr %i.awm, align 1, !tbaa !46
   br label %bb.eo
 

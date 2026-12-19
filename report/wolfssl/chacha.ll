@@ -77,6 +77,8 @@ bb.c:                                             ; preds = %bb.b, %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %.val41, ptr %i.i, align 4, !tbaa !10
   %i.j = icmp eq i32 %2, 32                       ; 3 uses
+  %3 = select i1 %i.j, i32 857760878, i32 824206446
+  %4 = select i1 %i.j, i32 2036477234, i32 2036477238
   %.0.idx = select i1 %i.j, i64 16, i64 0
   %.0 = getelementptr inbounds nuw i8, ptr %1, i64 %.0.idx ; 4 uses
   %.0.val = load i32, ptr %.0, align 1
@@ -95,10 +97,8 @@ bb.c:                                             ; preds = %bb.b, %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 44
   store i32 %.val, ptr %i.q, align 4, !tbaa !10
   store i32 1634760805, ptr %0, align 4, !tbaa !10
-  %3 = select i1 %i.j, i32 857760878, i32 824206446
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %3, ptr %i.r, align 4, !tbaa !10
-  %4 = select i1 %i.j, i32 2036477234, i32 2036477238
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %4, ptr %i.s, align 4, !tbaa !10
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 12

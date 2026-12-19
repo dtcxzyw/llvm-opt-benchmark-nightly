@@ -204,8 +204,8 @@ bb.c:                                             ; preds = %bb.b
 
 .thread20:                                        ; preds = %bb.c
   %.not31 = icmp eq i32 %i.f, 127                 ; 2 uses
-  %spec.select = select i1 %.not31, i32 %1, i32 %i.f
-  %spec.select19 = select i1 %.not31, ptr @.str.22, ptr @.str.23
+  %spec.select = select i1 %.not31, ptr @.str.22, ptr @.str.23
+  %spec.select27 = select i1 %.not31, i32 %1, i32 %i.f
   br label %bb.d
 
 .thread:                                          ; preds = %bb.c
@@ -219,8 +219,8 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.e
 
 bb.d:                                             ; preds = %.thread20, %.thread
-  %.027 = phi ptr [ %spec.select19, %.thread20 ], [ @.str.22, %.thread ]
-  %.01525 = phi i32 [ %spec.select, %.thread20 ], [ %i.i, %.thread ]
+  %.027 = phi ptr [ @.str.22, %.thread ], [ %spec.select, %.thread20 ]
+  %.01525 = phi i32 [ %i.i, %.thread ], [ %spec.select27, %.thread20 ]
   tail call void @lua_pushnil(ptr noundef %0) #18
   %i.k = sext i32 %.01525 to i64
   br label %bb.e
