@@ -204,11 +204,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i16 2, ptr %i.b, align 8, !tbaa !23
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i32 -1, ptr %i.c, align 8, !tbaa !35
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 84
+  store i64 4294967295, ptr %i.c, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 0, ptr %i.e, align 8, !tbaa !23
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %i.d, i8 0, i64 28, i1 false), !tbaa !23
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !107
   ret void
 }
 
@@ -611,7 +611,7 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 16
   invoke void @_ZN6icu_787UVector10addElementEPvR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(40) %3, ptr noundef nonnull %i.ag, ptr noundef nonnull align 4 dereferenceable(4) %2)
-          to label %.preheader unwind label %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit, !llvm.loop !107
+          to label %.preheader unwind label %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit, !llvm.loop !108
 
 bb.s:                                             ; preds = %bb.k, %bb.m, %.preheader78, %bb.n
   %i.ah = landingpad { ptr, i32 }
@@ -624,7 +624,7 @@ _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit: ; preds = %bb.o, %bb
   %i.aj = load ptr, ptr %i.y, align 8, !tbaa !22
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.al = load ptr, ptr %i.ak, align 8
-  call void %i.al(ptr noundef nonnull align 8 dereferenceable(116) %i.y) #14, !inline_history !108
+  call void %i.al(ptr noundef nonnull align 8 dereferenceable(116) %i.y) #14, !inline_history !109
   br label %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit60
 
 .critedge2:                                       ; preds = %.preheader
@@ -635,11 +635,11 @@ _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit: ; preds = %bb.o, %bb
   %i.an = load ptr, ptr %i.y, align 8, !tbaa !22
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %i.ap = load ptr, ptr %i.ao, align 8
-  call void %i.ap(ptr noundef nonnull align 8 dereferenceable(116) %i.y) #14, !inline_history !108
+  call void %i.ap(ptr noundef nonnull align 8 dereferenceable(116) %i.y) #14, !inline_history !109
   br label %.preheader78.backedge
 
 .preheader78.backedge:                            ; preds = %.critedge2.thread, %.critedge2, %bb.m
-  br label %.preheader78, !llvm.loop !109
+  br label %.preheader78, !llvm.loop !110
 
 .critedge:                                        ; preds = %bb.i, %bb.j
   %i.aq = call noundef ptr @_ZN6icu_787UMemorynwEm(i64 noundef 128) #14 ; 6 uses
@@ -668,7 +668,7 @@ bb.w:                                             ; preds = %_ZN6icu_7812LocalPo
   %i.av = load ptr, ptr %i.aq, align 8, !tbaa !22
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 8
   %i.ax = load ptr, ptr %i.aw, align 8
-  call void %i.ax(ptr noundef nonnull align 8 dereferenceable(116) %i.aq) #14, !inline_history !108
+  call void %i.ax(ptr noundef nonnull align 8 dereferenceable(116) %i.aq) #14, !inline_history !109
   br label %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit59.thread
 
 bb.x:                                             ; preds = %bb.t
@@ -682,7 +682,7 @@ _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit60: ; preds = %bb.x, %
   %i.az = load ptr, ptr %i.h, align 8, !tbaa !22
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 8
   %i.bb = load ptr, ptr %i.ba, align 8
-  call void %i.bb(ptr noundef nonnull align 8 dereferenceable(116) %i.h) #14, !inline_history !108
+  call void %i.bb(ptr noundef nonnull align 8 dereferenceable(116) %i.h) #14, !inline_history !109
   br label %bb.y
 
 _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit59: ; preds = %_ZN6icu_7812LocalPointerINS_17StringEnumerationEEC2EPS1_R10UErrorCode.exit
@@ -693,7 +693,7 @@ _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit59.thread: ; preds = %
   %i.bc = load ptr, ptr %i.h, align 8, !tbaa !22
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
   %i.be = load ptr, ptr %i.bd, align 8
-  call void %i.be(ptr noundef nonnull align 8 dereferenceable(116) %i.h) #14, !inline_history !108
+  call void %i.be(ptr noundef nonnull align 8 dereferenceable(116) %i.h) #14, !inline_history !109
   br label %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit61
 
 _ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit61: ; preds = %_ZN6icu_7812LocalPointerINS_17StringEnumerationEEC2EPS1_R10UErrorCode.exit.thread, %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit59, %_ZN6icu_7812LocalPointerINS_17StringEnumerationEED2Ev.exit59.thread
@@ -794,7 +794,7 @@ bb.g:                                             ; preds = %.lr.ph
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.w = load i32, ptr %i.v, align 8, !tbaa !28
   %.not20 = icmp slt i32 %i.t, %i.w
-  br i1 %.not20, label %.lr.ph, label %._crit_edge, !llvm.loop !110
+  br i1 %.not20, label %.lr.ph, label %._crit_edge, !llvm.loop !111
 
 ._crit_edge:                                      ; preds = %bb.g, %.critedge, %.preheader, %bb.f, %_ZN6icu_7813umtx_initOnceERNS_9UInitOnceEPFvR10UErrorCodeES3_.exit
   %.3 = phi i8 [ 0, %_ZN6icu_7813umtx_initOnceERNS_9UInitOnceEPFvR10UErrorCodeES3_.exit ], [ 1, %bb.f ], [ 0, %.preheader ], [ 1, %bb.g ], [ 0, %.critedge ]
@@ -905,7 +905,7 @@ _ZN6icu_7812LocalPointerINS_13UnicodeStringEED2Ev.exit: ; preds = %_ZN6icu_7812L
   %i.u = add nuw nsw i32 %.02155, 1
   %i.v = load i32, ptr %2, align 4, !tbaa !15
   %i.w = icmp sgt i32 %i.v, 0
-  br i1 %i.w, label %.loopexit, label %bb.g, !llvm.loop !111
+  br i1 %i.w, label %.loopexit, label %bb.g, !llvm.loop !112
 
 bb.n:                                             ; preds = %bb.k
   %i.x = landingpad { ptr, i32 }
@@ -1228,9 +1228,10 @@ attributes #16 = { noreturn nounwind }
 !104 = !{!77}
 !105 = !{!79}
 !106 = !{!85}
-!107 = distinct !{!107, !24}
-!108 = distinct !{null}
-!109 = distinct !{!109, !24}
+!107 = !{!10, !10, i64 0}
+!108 = distinct !{!108, !24}
+!109 = distinct !{null}
 !110 = distinct !{!110, !24}
 !111 = distinct !{!111, !24}
+!112 = distinct !{!112, !24}
 end_hunk_1

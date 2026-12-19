@@ -101,7 +101,9 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 152
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.g, i8 0, i64 48, i1 false), !tbaa !83
-  store <4 x i32> <i32 2147483647, i32 2147483647, i32 -2147483648, i32 -2147483648>, ptr %i.h, align 8, !tbaa !13
+  store i64 9223372034707292159, ptr %i.h, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 160
+  store i64 -9223372034707292160, ptr %1, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 168
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.i, i8 0, i64 56, i1 false), !tbaa !83
   ret void
@@ -111,7 +113,7 @@ bb.a:
 define void @_ZN27OpenImageIO_v3_1_Imf__3_3_521CompositeDeepScanLineC2Ev(ptr nofree noundef nonnull writeonly align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 !guid !187 {
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN27OpenImageIO_v3_1_Imf__3_3_521CompositeDeepScanLineE, i64 16), ptr %0, align 8, !tbaa !85
-  %i.a = tail call noalias noundef nonnull dereferenceable(224) ptr @_Znwm(i64 noundef 224) #25 ; 11 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(224) ptr @_Znwm(i64 noundef 224) #25 ; 12 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 56 ; 3 uses
   store i32 0, ptr %i.b, align 8, !tbaa !39
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 64
@@ -128,7 +130,9 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 152
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.h, i8 0, i64 48, i1 false), !tbaa !83
-  store <4 x i32> <i32 2147483647, i32 2147483647, i32 -2147483648, i32 -2147483648>, ptr %i.i, align 8, !tbaa !13
+  store i64 9223372034707292159, ptr %i.i, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 160
+  store i64 -9223372034707292160, ptr %1, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 168
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.j, i8 0, i64 56, i1 false), !tbaa !83
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8

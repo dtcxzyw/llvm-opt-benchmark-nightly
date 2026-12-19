@@ -202,9 +202,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !43
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
-  store i32 0, ptr %i.b, align 8, !tbaa !44
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  store i32 256, ptr %i.c, align 4, !tbaa !53
+  store i64 1099511627776, ptr %i.b, align 8
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.d = icmp ugt i64 %.8.val, 256
   br i1 %i.d, label %.thread.i, label %bb.b
 

@@ -203,37 +203,46 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m
   %i.ga = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137456), align 8, !tbaa !102
   %i.gb = tail call i32 %i.ga(ptr noundef %i.fz, ptr noundef nonnull @registryListener, ptr noundef null) #9, !inline_history !142 ; 0 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1210) getelementptr inbounds nuw (i8, ptr @_glfw, i64 134168), i8 -1, i64 1210, i1 false)
-  store <8 x i16> <i16 87, i16 69, i16 82, i16 84, i16 89, i16 85, i16 73, i16 79>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134202), align 2, !tbaa !208
-  store <8 x i16> <i16 70, i16 71, i16 72, i16 74, i16 75, i16 76, i16 59, i16 39>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134234), align 2, !tbaa !208
-  store <8 x i16> <i16 256, i16 49, i16 50, i16 51, i16 52, i16 53, i16 54, i16 55>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134170), align 2, !tbaa !208
-  store <8 x i16> <i16 96, i16 340, i16 92, i16 90, i16 88, i16 67, i16 86, i16 66>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134250), align 2, !tbaa !208
-  store i16 345, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134362), align 2, !tbaa !208
+  store i32 3276849, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134172), align 4
+  store i64 15199876379050035, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134176), align 8
+  store i64 13511043698917431, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134184), align 8
+  store i64 23081244448718929, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134200), align 8
+  store i64 20548038377930836, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134208), align 8
+  store i64 26177563681357903, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134216), align 8
+  store i64 20266503270432836, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134232), align 8
+  store i64 16607350048358474, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134240), align 8
+  store i64 24207135765692506, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134256), align 8
+  store i64 12385229692862530, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134264), align 8
+  store i16 256, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134170), align 2, !tbaa !208
+  store i64 25897158152552487, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134248), align 8
   store i16 346, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134368), align 8, !tbaa !208
   store i16 343, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134418), align 2, !tbaa !208
-  store i16 347, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134420), align 4, !tbaa !208
-  store i16 348, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134422), align 2, !tbaa !208
+  store i32 22806875, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134420), align 4
   store i16 283, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134588), align 4, !tbaa !208
   store i16 284, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134406), align 2, !tbaa !208
-  store i16 261, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134390), align 2, !tbaa !208
-  store <8 x i16> <i16 56, i16 57, i16 48, i16 45, i16 61, i16 259, i16 258, i16 81>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134186), align 2, !tbaa !208
-  store <8 x i16> <i16 80, i16 91, i16 93, i16 257, i16 341, i16 65, i16 83, i16 68>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134218), align 2, !tbaa !208
-  store i16 260, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134388), align 4, !tbaa !208
-  store <8 x i16> <i16 268, i16 265, i16 266, i16 263, i16 262, i16 269, i16 264, i16 267>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134372), align 4, !tbaa !208
-  store <8 x i16> <i16 32, i16 280, i16 290, i16 291, i16 292, i16 293, i16 294, i16 295>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134282), align 2, !tbaa !208
-  store i16 300, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134342), align 2, !tbaa !208
+  store i64 72621656391876653, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134192), align 8
+  store i64 23362702262206721, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134224), align 8
+  store i64 75717894033834250, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134376), align 8
+  store i64 73466085630476552, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134384), align 8
+  store i32 17367308, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134372), align 4
+  store i64 81628945839030614, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134280), align 8
+  store i64 82754901597487395, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134288), align 8
+  store i64 83880818684461351, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134296), align 8
   store i16 301, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134344), align 8, !tbaa !208
-  store <8 x i16> <i16 302, i16 303, i16 304, i16 305, i16 306, i16 307, i16 308, i16 309>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134534), align 2, !tbaa !208
-  store <4 x i16> <i16 310, i16 311, i16 312, i16 313>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134550), align 2, !tbaa !208
+  store i16 302, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134534), align 2, !tbaa !208
+  store i64 86132652858409263, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134536), align 8
+  store i64 87258569945383219, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134544), align 8
+  store i32 20447543, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134552), align 8
+  store i16 313, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134556), align 4, !tbaa !208
   store i16 331, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134364), align 4, !tbaa !208
-  store <8 x i16> <i16 78, i16 77, i16 44, i16 46, i16 47, i16 344, i16 332, i16 342>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134266), align 2, !tbaa !208
-  store i16 320, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134332), align 4, !tbaa !208
-  store i16 323, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134330), align 2, !tbaa !208
-  store <8 x i16> <i16 296, i16 297, i16 298, i16 299, i16 282, i16 281, i16 327, i16 328>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134298), align 2, !tbaa !208
-  store <8 x i16> <i16 329, i16 333, i16 324, i16 325, i16 326, i16 334, i16 321, i16 322>, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134314), align 2, !tbaa !208
-  store i16 330, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134334), align 2, !tbaa !208
+  store i64 93451169739767854, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134272), align 8
+  store i64 90354902064562501, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134320), align 8
+  store i64 92043524288676139, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134304), align 8
+  store i64 91199322699923784, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134312), align 8
+  store i64 92888116725219650, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134328), align 8
   store i16 336, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134402), align 2, !tbaa !208
-  store i16 335, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134360), align 8, !tbaa !208
-  store i16 162, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134340), align 4, !tbaa !208
+  store i32 22610255, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134360), align 8
+  store i32 19660962, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 134340), align 4
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.u, %bb.p

@@ -79,8 +79,9 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
   store ptr %1, ptr %4, align 8, !tbaa !34
-  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 12
+  store i64 0, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i32 %2, ptr %i.f, align 4, !tbaa !35

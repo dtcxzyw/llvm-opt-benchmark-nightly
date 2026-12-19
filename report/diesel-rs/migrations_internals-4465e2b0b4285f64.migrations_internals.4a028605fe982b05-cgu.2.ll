@@ -73,14 +73,15 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMs2_NtCsgczF5crJ4sT_3std2fsNtB6_4File4openRNtNtB8_4path4PathECs6lX4jqJppWb_20migrations_internals(ptr dead_on_unwind noalias noundef writable sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !26 {
 bb.a:
-  %i.a = alloca [16 x i8], align 4                ; 6 uses
+  %i.a = alloca [16 x i8], align 4                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i32 0, ptr %i.a, align 4
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   store i32 438, ptr %.sroa.4.0..sroa_idx, align 4
-  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %.sroa.5.0..sroa_idx.a, i8 0, i64 6, i1 false)
-  store i8 1, ptr %.sroa.5.0..sroa_idx.a, align 4
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  store i16 0, ptr %.sroa.5.0..sroa_idx.a, align 4
+  store i32 1, ptr %.sroa.5.0..sroa_idx, align 4
   call void @_RNvMsj_NtCsgczF5crJ4sT_3std2fsNtB5_11OpenOptions5__open(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(16) %i.a, ptr noalias noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void

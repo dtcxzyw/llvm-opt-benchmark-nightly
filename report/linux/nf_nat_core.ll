@@ -204,7 +204,7 @@ declare dso_local zeroext i1 @nf_ct_invert_tuple(ptr noundef, ptr noundef) local
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local range(i32 0, 2) i32 @nf_nat_alloc_null_binding(ptr noundef %0, i32 noundef %1) #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.nf_nat_range2, align 4      ; 7 uses
+  %2 = alloca %struct.nf_nat_range2, align 4      ; 8 uses
   %i.a = icmp ne i32 %1, 4
   %i.b = icmp ne i32 %1, 1
   %i.c = and i1 %i.a, %i.b                        ; 2 uses
@@ -217,8 +217,10 @@ bb.a:
   store i32 1, ptr %2, align 4
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.g, ptr noundef align 4 dereferenceable(16) %i.e, i64 16, i1 false)
-  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 36
-  store i64 0, ptr %i.h, align 4
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 36
+  store i32 0, ptr %3, align 4
+  %i.h = getelementptr inbounds nuw i8, ptr %2, i64 40
+  store i32 0, ptr %i.h, align 4
   %i.i = call range(i32 0, 2) i32 @nf_nat_setup_info(ptr noundef %0, ptr noundef nonnull %2, i32 noundef %i.d) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #13
   ret i32 %i.i
@@ -259,7 +261,7 @@ declare dso_local i32 @nf_nat_manip_pkt(ptr noundef, ptr noundef, i32 noundef, i
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local i32 @nf_nat_inet_fn(ptr nofree noundef captures(address) %0, ptr noundef %1, ptr noundef %2) #0 align 16 prefalign(16) {
 bb.a:
-  %3 = alloca %struct.nf_nat_range2, align 4      ; 7 uses
+  %3 = alloca %struct.nf_nat_range2, align 4      ; 8 uses
   %i.a = load i8, ptr %2, align 8                 ; 4 uses
   %.not = icmp eq i8 %i.a, 4                      ; 2 uses
   %i.b = icmp eq i8 %i.a, 1
@@ -365,8 +367,10 @@ bb.i:                                             ; preds = %bb.h
   store i32 1, ptr %3, align 4
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.al, ptr noundef align 4 dereferenceable(16) %i.aj, i64 16, i1 false)
-  %i.am = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i64 0, ptr %i.am, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 36
+  store i32 0, ptr %4, align 4
+  %i.am = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i32 0, ptr %i.am, align 4
   %i.an = call range(i32 0, 2) i32 @nf_nat_setup_info(ptr noundef nonnull %i.g, ptr noundef nonnull %3, i32 noundef %i.ai) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
   %.not56.not = icmp eq i32 %i.an, 0
@@ -769,7 +773,7 @@ define internal range(i32 -2147483648, 1) i32 @nfnetlink_parse_nat_setup(ptr nou
 bb.a:
   %i.a = alloca [3 x ptr], align 16               ; 7 uses
   %i.b = alloca [6 x ptr], align 16               ; 11 uses
-  %3 = alloca %struct.nf_nat_range2, align 4      ; 7 uses
+  %3 = alloca %struct.nf_nat_range2, align 4      ; 8 uses
   %4 = alloca %struct.nf_nat_range2, align 4      ; 21 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
   %i.c = icmp eq i32 %1, 0                        ; 2 uses
@@ -800,8 +804,10 @@ bb.c:                                             ; preds = %.critedge
   store i32 1, ptr %3, align 4
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.k, ptr noundef align 4 dereferenceable(16) %i.i, i64 16, i1 false)
-  %i.l = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i64 0, ptr %i.l, align 4
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 36
+  store i32 0, ptr %5, align 4
+  %i.l = getelementptr inbounds nuw i8, ptr %3, i64 40
+  store i32 0, ptr %i.l, align 4
   %i.m = call range(i32 0, 2) i32 @nf_nat_setup_info(ptr noundef %0, ptr noundef nonnull %3, i32 noundef %1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #13
   %i.n = icmp eq i32 %i.m, 0

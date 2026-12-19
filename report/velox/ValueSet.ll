@@ -118,15 +118,17 @@ $_ZZN8facebook5velox19HashStringAllocator11InputStream9readBytesEPhiE18veloxChec
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK8facebook5velox9aggregate8ValueSet5writeERKNS0_10BaseVectorEiRNS0_19HashStringAllocator8PositionE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(94) %1, i32 noundef %2, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(16) %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !75 {
 bb.a:
-  %4 = alloca %"class.facebook::velox::ByteOutputStream", align 8 ; 12 uses
+  %4 = alloca %"class.facebook::velox::ByteOutputStream", align 8 ; 13 uses
   %5 = alloca %"struct.std::pair", align 8        ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
   %i.a = load ptr, ptr %0, align 8, !tbaa !49     ; 3 uses
   store ptr %i.a, ptr %4, align 8, !tbaa !82
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.c, i8 0, i64 48, i1 false), !tbaa !53
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.b, i8 0, i64 5, i1 false), !tbaa !83
+  store i32 0, ptr %i.b, align 8
+  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 12
+  store i8 0, ptr %i.c, align 4, !tbaa !83
+  %6 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %6, i8 0, i64 48, i1 false), !tbaa !53
   %i.d = load ptr, ptr %3, align 8, !tbaa !84     ; 2 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.b, label %bb.d
@@ -166,7 +168,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #9
-  %i.k = load ptr, ptr %i.c, align 8, !tbaa !86   ; 3 uses
+  %i.k = load ptr, ptr %6, align 8, !tbaa !86     ; 3 uses
   %.not.i.i.i.i = icmp eq ptr %i.k, null
   br i1 %.not.i.i.i.i, label %_ZN8facebook5velox16ByteOutputStreamD2Ev.exit, label %bb.i
 
@@ -191,7 +193,7 @@ bb.j:                                             ; preds = %bb.g
 
 bb.k:                                             ; preds = %bb.j, %bb.e
   %.pn = phi { ptr, i32 } [ %i.q, %bb.j ], [ %i.i, %bb.e ]
-  %i.r = load ptr, ptr %i.c, align 8, !tbaa !86   ; 3 uses
+  %i.r = load ptr, ptr %6, align 8, !tbaa !86     ; 3 uses
   %.not.i.i.i.i11 = icmp eq ptr %i.r, null
   br i1 %.not.i.i.i.i11, label %_ZN8facebook5velox16ByteOutputStreamD2Ev.exit12, label %bb.l
 
@@ -594,7 +596,7 @@ attributes #11 = { noreturn }
 !80 = !{!"_ZTSSt6vectorIN8facebook5velox9ByteRangeESaIS2_EE", !79, i64 0}
 !81 = !{!"_ZTSN8facebook5velox16ByteOutputStreamE", !76, i64 0, !50, i64 8, !50, i64 9, !50, i64 10, !50, i64 11, !50, i64 12, !80, i64 16, !52, i64 40, !51, i64 48, !52, i64 56}
 !82 = !{!81, !76, i64 0}
-!83 = !{!50, !50, i64 0}
+!83 = !{!81, !50, i64 12}
 !84 = !{!56, !54, i64 0}
 !85 = !{!55, !55, i64 0}
 !86 = !{!77, !51, i64 0}

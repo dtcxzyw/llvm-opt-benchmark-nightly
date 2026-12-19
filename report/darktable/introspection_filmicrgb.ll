@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca [2 x ptr], align 8                ; 3 uses
   %i.d = alloca [3 x ptr], align 8                ; 4 uses
   %i.e = alloca [3 x ptr], align 16               ; 3 uses
-  %i.f = tail call ptr @dt_alloc_aligned(i64 noundef 640) #20 ; 38 uses
+  %i.f = tail call ptr @dt_alloc_aligned(i64 noundef 640) #20 ; 39 uses
   %.not.i.i = icmp eq ptr %i.f, null
   br i1 %.not.i.i, label %_iop_gui_alloc.exit, label %bb.b
 
@@ -217,7 +217,9 @@ _iop_gui_alloc.exit:                              ; preds = %bb.a, %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 704
   store ptr %i.f, ptr %i.g, align 16, !tbaa !101
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 464
-  store <4 x i32> <i32 0, i32 0, i32 1, i32 0>, ptr %i.h, align 16, !tbaa !14
+  store i64 0, ptr %i.h, align 16
+  %1 = getelementptr inbounds nuw i8, ptr %i.f, i64 472
+  store i64 1, ptr %1, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 480
   store i32 0, ptr %i.i, align 32, !tbaa !190
   %i.j = tail call ptr @dt_ui_resize_wrap(ptr noundef null, i32 noundef 0, ptr noundef nonnull @.str.28) #20 ; 2 uses

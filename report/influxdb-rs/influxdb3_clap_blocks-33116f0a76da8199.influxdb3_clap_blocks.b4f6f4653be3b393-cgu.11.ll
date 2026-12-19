@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [72 x i8], align 8                ; 2 uses
   %i.b = alloca [72 x i8], align 8                ; 7 uses
   %i.c = alloca [128 x i8], align 8               ; 5 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 3 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 168 ; 5 uses
   %i.e = load i8, ptr %i.d, align 8, !range !26, !noundef !14
   switch i8 %i.e, label %default.unreachable31 [
     i8 0, label %bb.b
@@ -218,11 +218,15 @@ default.unreachable31:                            ; preds = %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 170
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 169
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 172
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 160
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 128
   %i.i = load ptr, ptr %i.h, align 8, !nonnull !14, !align !16, !noundef !14 ; 2 uses
   store ptr %i.i, ptr %i.g, align 8
+  store i8 0, ptr %4, align 4
+  store i16 1, ptr %3, align 2
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 328
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 136
   %i.l = load ptr, ptr %i.k, align 8, !nonnull !14, !noundef !14
@@ -231,7 +235,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.l, ptr %i.j, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 336
   store i64 %i.n, ptr %i.o, align 8
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.f, align 1
+  store i8 1, ptr %i.f, align 1
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 344
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %i.p, ptr noundef nonnull align 8 dereferenceable(128) %1, i64 128, i1 false)
   %i.q = getelementptr i8, ptr %i.i, i64 8
@@ -290,12 +294,11 @@ bb.j:                                             ; preds = %bb.h
   br i1 %i.z, label %bb.k, label %bb.l
 
 common.ret:                                       ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultNtCs1LivM9IBWqb_12object_store9PutResultNtB2q_5ErrorENtNtB4_6marker4SendEL_EEECsfxgMthLVlAZ_21influxdb3_clap_blocks.exit, %bb.aa, %bb.k
-  %.sink = phi i8 [ 1, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultNtCs1LivM9IBWqb_12object_store9PutResultNtB2q_5ErrorENtNtB4_6marker4SendEL_EEECsfxgMthLVlAZ_21influxdb3_clap_blocks.exit ], [ 4, %bb.aa ], [ 3, %bb.k ]
-  store i8 %.sink, ptr %i.d, align 8
   ret void
 
 bb.k:                                             ; preds = %bb.j
   store i64 -2, ptr %0, align 8
+  store i8 3, ptr %i.d, align 8
   br label %common.ret
 
 bb.l:                                             ; preds = %bb.j
@@ -432,6 +435,7 @@ bb.z:                                             ; preds = %bb.x
 bb.aa:                                            ; preds = %bb.z
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   store i64 -2, ptr %0, align 8
+  store i8 4, ptr %i.d, align 8
   br label %common.ret
 
 bb.ab:                                            ; preds = %bb.z
@@ -477,11 +481,10 @@ bb.ag:                                            ; preds = %bb.af
   br label %.body17
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultNtCs1LivM9IBWqb_12object_store9PutResultNtB2q_5ErrorENtNtB4_6marker4SendEL_EEECsfxgMthLVlAZ_21influxdb3_clap_blocks.exit: ; preds = %bb.ae, %bb.ad
-  %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 169
-  store i8 0, ptr %i.ce, align 1
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 170
-  store i8 0, ptr %3, align 2
+  %i.ce = getelementptr inbounds nuw i8, ptr %1, i64 170
+  store i8 0, ptr %i.ce, align 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr noundef nonnull align 8 dereferenceable(72) %i.a, i64 72, i1 false)
+  store i16 1, ptr %i.d, align 8
   br label %common.ret
 
 bb.ah:                                            ; preds = %bb.ai, %.body17

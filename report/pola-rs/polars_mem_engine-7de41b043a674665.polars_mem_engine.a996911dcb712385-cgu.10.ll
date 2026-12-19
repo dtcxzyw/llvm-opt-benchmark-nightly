@@ -204,14 +204,20 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13732), !dbg !13739
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13733), !dbg !13740
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13734), !dbg !13741
-  %i.m = getelementptr inbounds nuw [48 x i8], ptr %i.e, i64 %i.g, !dbg !13742 ; 5 uses
+  %i.m = getelementptr inbounds nuw [48 x i8], ptr %i.e, i64 %i.g, !dbg !13742 ; 8 uses
   store ptr %i.i, ptr %i.m, align 8, !dbg !13743, !noalias !13727
-  %.sroa.44.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8, !dbg !13743
-  store i8 %i.k, ptr %.sroa.44.0..sroa_idx.i, align 8, !dbg !13743, !noalias !13727
-  %i.n = getelementptr i8, ptr %i.m, i64 16, !dbg !13743
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.n, i8 0, i64 14, i1 false), !dbg !13743, !noalias !13727
-  %i.o = getelementptr i8, ptr %i.m, i64 32, !dbg !13743
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.o, i8 0, i64 10, i1 false), !dbg !13743, !noalias !13727
+  %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8, !dbg !13743
+  store i8 %i.k, ptr %.sroa.46.0..sroa_idx.i, align 8, !dbg !13743, !noalias !13727
+  %.sroa.68.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16, !dbg !13743
+  store i64 0, ptr %.sroa.68.0..sroa_idx.i, align 8, !dbg !13743, !noalias !13727
+  %.sroa.79.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 24, !dbg !13743
+  store i32 0, ptr %.sroa.79.0..sroa_idx.i, align 8, !dbg !13743, !noalias !13727
+  %.sroa.44.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 28, !dbg !13743
+  store i16 0, ptr %.sroa.44.0..sroa_idx.i, align 4, !dbg !13743, !noalias !13727
+  %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 32, !dbg !13743
+  store i64 0, ptr %i.n, align 8, !dbg !13743, !noalias !13727
+  %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 40, !dbg !13743
+  store i16 0, ptr %i.o, align 8, !dbg !13743, !noalias !13727
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 44, !dbg !13743
   store i32 0, ptr %.sroa.8.0..sroa_idx.i, align 4, !dbg !13743, !noalias !13727
   %i.p = add i64 %i.g, 1, !dbg !13744             ; 2 uses
@@ -614,7 +620,7 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !dbg !21581
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !21582
   %i.ak = getelementptr inbounds nuw i8, ptr %i.s, i64 8, !dbg !21582
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.ak, align 4, !dbg !21582
+  store i32 16842752, ptr %i.ak, align 4, !dbg !21582
   store i32 0, ptr %i.s, align 4, !dbg !21582
   invoke void @_RNvXs1_NtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array3ops4sortINtB9_12ChunkedArrayNtNtBb_9datatypes16BinaryOffsetTypeEINtB7_9ChunkSortB1k_E8arg_sort(ptr noalias noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.t, ptr noundef nonnull align 8 %i.w, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.s)
           to label %bb.k unwind label %bb.bu, !dbg !21583
@@ -675,7 +681,7 @@ bb.q:                                             ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !dbg !21599
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !dbg !21501
   %i.av = getelementptr inbounds nuw i8, ptr %i.l, i64 8, !dbg !21600
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %i.av, align 4, !dbg !21600
+  store i32 65536, ptr %i.av, align 4, !dbg !21600
   store i32 0, ptr %i.l, align 4, !dbg !21600
   invoke void @_RNvNtNtNtCsePnBjWcsLF5_10polars_ops6series3ops7various14is_sorted_impl(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.m, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.o, ptr noalias noundef nonnull align 4 captures(address) dereferenceable(12) %i.l)
           to label %bb.t unwind label %bb.s, !dbg !21601

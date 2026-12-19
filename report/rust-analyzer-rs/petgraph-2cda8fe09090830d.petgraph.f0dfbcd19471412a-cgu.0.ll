@@ -204,13 +204,13 @@ bb.e:                                             ; preds = %bb.f
 bb.f:                                             ; preds = %.preheader56.i.i.i.i.i.i.i
   %i.u = zext i8 %i.t to i32
   %i.v = add nsw i32 %i.u, -48                    ; 2 uses
-  %2 = icmp ugt i32 %i.v, 1                       ; 3 uses
-  br i1 %2, label %.loopexit.i.i.i.i.i.i.i, label %bb.e
+  %2 = icmp ult i32 %i.v, 2
+  br i1 %2, label %bb.e, label %.loopexit.i.i.i.i.i.i.i
 
 bb.g:                                             ; preds = %.preheader56.i.i.i.i.i.i.i
   %i.w = and i8 %i.t, -2
   %i.x = icmp eq i8 %i.w, 48
-  %spec.select.i.i.i.i.i = select i1 %i.x, i8 2, i8 1
+  %spec.select.i.i.i.i.i = select i1 %i.x, i16 513, i16 257
   br label %.loopexit.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i:                             ; preds = %.preheader.i.i.i.i.i.i.i, %bb.h
@@ -220,8 +220,8 @@ bb.g:                                             ; preds = %.preheader56.i.i.i.
   %i.y = load i8, ptr %.sroa.0.270.i.i.i.i.i.i.i, align 1, !alias.scope !125, !noalias !126, !noundef !9
   %i.z = zext i8 %i.y to i32
   %i.aa = add nsw i32 %i.z, -48                   ; 2 uses
-  %3 = icmp ugt i32 %i.aa, 1                      ; 3 uses
-  br i1 %3, label %.loopexit.i.i.i.i.i.i.i, label %bb.h
+  %3 = icmp ult i32 %i.aa, 2
+  br i1 %3, label %bb.h, label %.loopexit.i.i.i.i.i.i.i
 
 bb.h:                                             ; preds = %.lr.ph.i.i.i.i.i.i.i
   %i.ab = shl i64 %.sroa.042.268.i.i.i.i.i.i.i, 1
@@ -234,8 +234,7 @@ bb.h:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
 
 .loopexit.i.i.i.i.i.i.i:                          ; preds = %bb.f, %bb.e, %bb.h, %.lr.ph.i.i.i.i.i.i.i, %bb.g, %.preheader.i.i.i.i.i.i.i, %bb.c, %bb.c, %bb.b
   %.sroa.11.0.i.i.i.i.i = phi i64 [ undef, %bb.c ], [ undef, %bb.g ], [ 0, %.preheader.i.i.i.i.i.i.i ], [ undef, %.lr.ph.i.i.i.i.i.i.i ], [ undef, %bb.b ], [ undef, %bb.c ], [ %i.af, %bb.h ], [ undef, %bb.f ], [ %i.r, %bb.e ]
-  %.sroa.43.0.i.i.i.i.i = phi i8 [ 1, %bb.c ], [ %spec.select.i.i.i.i.i, %bb.g ], [ undef, %.preheader.i.i.i.i.i.i.i ], [ 1, %bb.h ], [ 0, %bb.b ], [ 1, %bb.c ], [ 1, %.lr.ph.i.i.i.i.i.i.i ], [ 1, %bb.e ], [ 1, %bb.f ]
-  %.sink.i.i.i.i.i.i.i = phi i1 [ true, %bb.c ], [ true, %bb.g ], [ false, %.preheader.i.i.i.i.i.i.i ], [ %3, %bb.h ], [ true, %bb.b ], [ true, %bb.c ], [ %3, %.lr.ph.i.i.i.i.i.i.i ], [ %2, %bb.e ], [ %2, %bb.f ]
+  %.sroa.02.0.i.i.i.i.i = phi i16 [ 257, %bb.c ], [ %spec.select.i.i.i.i.i, %bb.g ], [ 0, %.preheader.i.i.i.i.i.i.i ], [ 257, %.lr.ph.i.i.i.i.i.i.i ], [ 1, %bb.b ], [ 257, %bb.c ], [ 0, %bb.h ], [ 257, %bb.f ], [ 0, %bb.e ] ; 2 uses
   %i.ag = icmp eq i64 %.sroa.0.0.copyload.i.i.i.i, 0
   br i1 %i.ag, label %_RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis0_0B7_.exit.i.i.i.i.i, label %bb.i
 
@@ -244,11 +243,14 @@ bb.i:                                             ; preds = %.loopexit.i.i.i.i.i
   br label %_RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis0_0B7_.exit.i.i.i.i.i
 
 _RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis0_0B7_.exit.i.i.i.i.i: ; preds = %bb.i, %.loopexit.i.i.i.i.i.i.i
-  br i1 %.sink.i.i.i.i.i.i.i, label %bb.j, label %_RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis1_0B7_.exit.i.i.i.i.i.i, !prof !11
+  %4 = trunc i16 %.sroa.02.0.i.i.i.i.i to i1
+  br i1 %4, label %bb.j, label %_RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis1_0B7_.exit.i.i.i.i.i.i, !prof !11
 
 bb.j:                                             ; preds = %_RNCNvNtNtCskGak5u691mU_8petgraph6graph614graph6_encoder13bits_to_asciis0_0B7_.exit.i.i.i.i.i
+  %.sroa.02.1.extract.shift.i.i.i.i.i = lshr i16 %.sroa.02.0.i.i.i.i.i, 8
+  %.sroa.02.1.extract.trunc.i.i.i.i.i = trunc nuw nsw i16 %.sroa.02.1.extract.shift.i.i.i.i.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !128
-  store i8 %.sroa.43.0.i.i.i.i.i, ptr %i.a, align 1, !noalias !128
+  store i8 %.sroa.02.1.extract.trunc.i.i.i.i.i, ptr %i.a, align 1, !noalias !128
   call void @_RNvNtCshzWfHUSfYae_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @3, i64 noundef 43, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @2, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1) #21, !noalias !129
   unreachable
 

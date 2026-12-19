@@ -205,9 +205,7 @@ _RNvMs1_NtCsiTTz6JxaXqu_5ahash12random_stateNtB5_11RandomState3new.exit: ; preds
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 176
   store i64 30000, ptr %.sroa.12.0..sroa_idx, align 8
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 184
-  store i8 1, ptr %.sroa.13.0..sroa_idx, align 8
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 185
-  store i8 0, ptr %.sroa.14.0..sroa_idx, align 1
+  store i16 1, ptr %.sroa.13.0..sroa_idx, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.b
@@ -610,7 +608,7 @@ bb.a:
   %i.a = alloca [64 x i8], align 8                ; 5 uses
   %i.b = alloca [32 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
-  %i.d = alloca [192 x i8], align 8               ; 13 uses
+  %i.d = alloca [192 x i8], align 8               ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2494)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -679,9 +677,7 @@ _RNvXs1_NtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe7trainerNtB5_17BpeTrainerBuil
   %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 176
   store i64 30000, ptr %.sroa.12.0..sroa_idx.i, align 8, !alias.scope !2494
   %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 184
-  store i8 1, ptr %.sroa.13.0..sroa_idx.i, align 8, !alias.scope !2494
-  %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 185
-  store i8 0, ptr %.sroa.14.0..sroa_idx.i, align 1, !alias.scope !2494
+  store i16 1, ptr %.sroa.13.0..sroa_idx.i, align 8, !alias.scope !2494
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @_RNvMs2_NtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe7trainerNtB5_17BpeTrainerBuilder5build(ptr noalias noundef nonnull sret([256 x i8]) align 8 captures(none) dereferenceable(256) %0, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(192) %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)

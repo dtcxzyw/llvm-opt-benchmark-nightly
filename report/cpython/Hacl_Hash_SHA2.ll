@@ -202,11 +202,15 @@ bb.a:
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_hash_256(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #2 !guid !49 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 8 uses
-  %i.b = alloca [8 x i32], align 16               ; 8 uses
+  %i.b = alloca [8 x i32], align 16               ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
-  store <4 x i32> <i32 1779033703, i32 -1150833019, i32 1013904242, i32 -1521486534>, ptr %i.b, align 16, !tbaa !11
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  store <4 x i32> <i32 1359893119, i32 -1694144372, i32 528734635, i32 1541459225>, ptr %i.c, align 16, !tbaa !11
+  store i64 -4942790177982912921, ptr %i.b, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store i64 -6534734903820487822, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store i64 -7276294671082564993, ptr %4, align 16
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  store i64 6620516960021240235, ptr %i.c, align 8
   %i.d = and i32 %2, 63                           ; 2 uses
   %i.e = zext i32 %2 to i64                       ; 2 uses
   %i.f = lshr i32 %2, 6                           ; 2 uses
@@ -256,7 +260,7 @@ _Py_LibHacl_Hacl_Hash_SHA2_sha256_update_last.exit: ; preds = %_Py_LibHacl_Hacl_
   %i.r = tail call <4 x i32> @llvm.bswap.v4i32(<4 x i32> %i.q)
   store <4 x i32> %i.r, ptr %0, align 1
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.s = load <4 x i32>, ptr %i.c, align 16, !tbaa !11
+  %i.s = load <4 x i32>, ptr %4, align 16, !tbaa !11
   %i.t = tail call <4 x i32> @llvm.bswap.v4i32(<4 x i32> %i.s)
   store <4 x i32> %i.t, ptr %.sroa.8.0..sroa_idx.i, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
@@ -411,11 +415,15 @@ bb.a:
 define hidden void @_Py_LibHacl_Hacl_Hash_SHA2_hash_224(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #2 !guid !55 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 8 uses
-  %i.b = alloca [8 x i32], align 16               ; 10 uses
+  %i.b = alloca [8 x i32], align 16               ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
-  store <4 x i32> <i32 -1056596264, i32 914150663, i32 812702999, i32 -150054599>, ptr %i.b, align 16, !tbaa !11
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
-  store <4 x i32> <i32 -4191439, i32 1750603025, i32 1694076839, i32 -1090891868>, ptr %i.c, align 16, !tbaa !11
+  store i64 3926247204440088280, ptr %i.b, align 16
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store i64 -644479594506691305, ptr %3, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  store i64 7518782744944446257, ptr %4, align 16
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
+  store i64 -4685344894838272089, ptr %i.c, align 8
   %i.d = and i32 %2, 63                           ; 2 uses
   %i.e = zext i32 %2 to i64                       ; 2 uses
   %i.f = lshr i32 %2, 6                           ; 2 uses
@@ -460,14 +468,13 @@ bb.b:                                             ; preds = %_Py_LibHacl_Hacl_Ha
   br label %_Py_LibHacl_Hacl_Hash_SHA2_sha224_update_last.exit
 
 _Py_LibHacl_Hacl_Hash_SHA2_sha224_update_last.exit: ; preds = %_Py_LibHacl_Hacl_Hash_SHA2_sha224_update_nblocks.exit, %bb.b
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 20
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
-  %i.r = load i32, ptr %i.c, align 16, !tbaa !11
+  %i.r = load i32, ptr %4, align 16, !tbaa !11
   %i.s = tail call noundef i32 @llvm.bswap.i32(i32 %i.r)
   %i.t = load i32, ptr %i.q, align 4, !tbaa !11
   %i.u = tail call noundef i32 @llvm.bswap.i32(i32 %i.t)
-  %i.v = load i32, ptr %3, align 8, !tbaa !11
+  %i.v = load i32, ptr %i.c, align 8, !tbaa !11
   %i.w = tail call noundef i32 @llvm.bswap.i32(i32 %i.v)
   %i.x = load <4 x i32>, ptr %i.b, align 16, !tbaa !11
   %i.y = tail call <4 x i32> @llvm.bswap.v4i32(<4 x i32> %i.x)

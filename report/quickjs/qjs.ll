@@ -121,7 +121,7 @@ bb.a:
   %2 = alloca %struct.trace_malloc_data, align 8  ; 5 uses
   %i.c = alloca [4096 x i8], align 16             ; 5 uses
   %i.d = alloca [32 x ptr], align 16              ; 5 uses
-  %3 = alloca [3 x %struct.JSValue], align 16     ; 11 uses
+  %3 = alloca [3 x %struct.JSValue], align 16     ; 10 uses
   %4 = alloca %struct.JSMemoryUsage, align 8      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   store i64 0, ptr %2, align 8
@@ -524,26 +524,21 @@ bb.di:                                            ; preds = %bb.dh
   store i64 %i.ha, ptr %i.gx, align 16, !tbaa !14
   %.sroa.429.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   store i64 %i.hb, ptr %.sroa.429.0..sroa_idx, align 8, !tbaa !23
-  %i.hc = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 3 uses
+  %i.hc = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
   %.not475 = icmp eq ptr %.6295640, null
-  br i1 %.not475, label %5, label %bb.dj
+  br i1 %.not475, label %bb.dk, label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di
   %i.hd = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.6295640) #21
   %i.he = call { i64, i64 } @JS_NewStringLen(ptr noundef nonnull %i.fg, ptr noundef nonnull %.6295640, i64 noundef %i.hd) #19 ; 2 uses
   %i.hf = extractvalue { i64, i64 } %i.he, 0
   %i.hg = extractvalue { i64, i64 } %i.he, 1
-  store i64 %i.hf, ptr %i.hc, align 16, !tbaa !14
   br label %bb.dk
 
-5:                                                ; preds = %bb.di
-  store i32 0, ptr %i.hc, align 16, !tbaa !14
-  %.sroa.224.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i32 0, ptr %.sroa.224.0..sroa_idx, align 4, !tbaa !14
-  br label %bb.dk
-
-bb.dk:                                            ; preds = %bb.dj, %5
-  %.sink = phi i64 [ 3, %5 ], [ %i.hg, %bb.dj ]
+bb.dk:                                            ; preds = %bb.di, %bb.dj
+  %.sink1199 = phi i64 [ %i.hf, %bb.dj ], [ 0, %bb.di ]
+  %.sink = phi i64 [ %i.hg, %bb.dj ], [ 3, %bb.di ]
+  store i64 %.sink1199, ptr %i.hc, align 16
   %i.hh = getelementptr inbounds nuw i8, ptr %3, i64 40 ; 2 uses
   store i64 %.sink, ptr %i.hh, align 8, !tbaa !23
   %i.hi = call { i64, i64 } @JS_Call(ptr noundef nonnull %i.fg, i64 %i.gp, i64 %i.gq, i64 0, i64 3, i32 noundef 3, ptr noundef nonnull %3) #19 ; 2 uses

@@ -205,9 +205,11 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 128
   store i32 %i.l, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 160
-  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 136
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.r, i8 0, i64 5, i1 false)
-  store ptr %2, ptr %i.s, align 8
+  store i32 0, ptr %i.r, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 164
+  store i8 0, ptr %i.s, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 136
+  store ptr %2, ptr %4, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 144
   store i64 %3, ptr %i.t, align 8
   store i64 0, ptr %0, align 8

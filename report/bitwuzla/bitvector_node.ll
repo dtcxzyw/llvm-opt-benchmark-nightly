@@ -204,7 +204,11 @@ _ZNSt6vectorImSaImEE5clearEv.exit:                ; preds = %bb.a, %_ZSt8_Destro
 
 bb.b:                                             ; preds = %_ZNSt6vectorImSaImEE5clearEv.exit
   %.not = icmp eq i64 %i.g, -1
-  br i1 %.not, label %bb.c, label %bb.u
+  br i1 %.not, label %bb.c, label %7
+
+7:                                                ; preds = %bb.b
+  store i16 256, ptr %0, align 8
+  br label %bb.u
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load i8, ptr @_ZN4bzla2ls4NodeINS_9BitVectorEE20s_path_sel_essentialE, align 1, !tbaa !183, !range !14, !noundef !15
@@ -354,7 +358,7 @@ bb.p:                                             ; preds = %bb.o
   %i.bj = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %i.bi
   %i.bk = load i64, ptr %i.bj, align 8, !tbaa !86 ; 2 uses
   %i.bl = icmp eq i64 %i.bk, -1
-  br i1 %i.bl, label %.thread, label %bb.u
+  br i1 %i.bl, label %.thread, label %8
 
 .thread:                                          ; preds = %._crit_edge, %bb.c, %bb.e, %bb.p
   %.03337 = phi i8 [ 1, %bb.p ], [ 0, %bb.e ], [ 0, %bb.c ], [ 1, %._crit_edge ] ; 2 uses
@@ -374,7 +378,7 @@ bb.q:                                             ; preds = %.thread
 
 bb.r:                                             ; preds = %bb.q
   %i.bv = select i1 %i.bu, i64 2, i64 1
-  br label %bb.u
+  br label %8
 
 bb.s:                                             ; preds = %.thread
   %i.bw = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -399,15 +403,18 @@ bb.t:                                             ; preds = %bb.s
   %i.ci = urem i64 %i.cb, %i.ch
   %i.cj = getelementptr inbounds nuw [8 x i8], ptr %i.bm, i64 %i.ci
   %i.ck = load i64, ptr %i.cj, align 8, !tbaa !86
+  br label %8
+
+8:                                                ; preds = %bb.r, %bb.t, %bb.p
+  %.03336 = phi i8 [ %.03337, %bb.r ], [ %.03337, %bb.t ], [ 1, %bb.p ]
+  %.1 = phi i64 [ %i.bv, %bb.r ], [ %i.ck, %bb.t ], [ %i.bk, %bb.p ]
+  store i8 %.03336, ptr %0, align 8, !tbaa !186
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 1
+  store i8 0, ptr %9, align 1, !tbaa !188
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.p, %bb.t, %bb.r, %bb.b
-  %.03336.sink = phi i8 [ 0, %bb.b ], [ %.03337, %bb.r ], [ %.03337, %bb.t ], [ 1, %bb.p ]
-  %.sink = phi i8 [ 1, %bb.b ], [ 0, %bb.r ], [ 0, %bb.t ], [ 0, %bb.p ]
-  %.1.sink = phi i64 [ %i.g, %bb.b ], [ %i.bv, %bb.r ], [ %i.ck, %bb.t ], [ %i.bk, %bb.p ]
-  store i8 %.03336.sink, ptr %0, align 8, !tbaa !186
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sink, ptr %7, align 1, !tbaa !188
+bb.u:                                             ; preds = %8, %7
+  %.1.sink = phi i64 [ %.1, %8 ], [ %i.g, %7 ]
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.1.sink, ptr %i.cl, align 8, !tbaa !190
   %i.cm = load ptr, ptr %6, align 8, !tbaa !87    ; 3 uses

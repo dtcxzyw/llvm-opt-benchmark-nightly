@@ -202,9 +202,10 @@ bb.h:                                             ; preds = %bb.g
   %i.w = load i32, ptr %i.d, align 4, !tbaa !9
   %i.x = call i32 (ptr, i64, ptr, ...) @PyOS_snprintf(ptr noundef nonnull %i.h, i64 noundef 32, ptr noundef nonnull @.str.102, i32 noundef %i.w) #11 ; 0 uses
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %2, i8 0, i64 48, i1 false)
-  store i32 2, ptr %i.y, align 8, !tbaa !796
-  store i32 4, ptr %2, align 8, !tbaa !797
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.y, i8 0, i64 40, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i32 2, ptr %3, align 8, !tbaa !796
+  store i64 4, ptr %2, align 8
   %i.z = call ptr @PyEval_SaveThread() #11
   %i.aa = load ptr, ptr %i.c, align 8, !tbaa !768
   %i.ab = call i32 @getaddrinfo(ptr noundef %i.aa, ptr noundef nonnull %i.h, ptr noundef nonnull %2, ptr noundef nonnull %i.i) #11 ; 4 uses

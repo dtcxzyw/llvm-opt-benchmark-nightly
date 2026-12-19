@@ -202,7 +202,7 @@ bb.a:
   %i.j = alloca [104 x i8], align 8               ; 4 uses
   %i.k = alloca [20 x i8], align 1                ; 4 uses
   %i.l = alloca [20 x i8], align 1                ; 6 uses
-  %i.m = alloca [104 x i8], align 8               ; 13 uses
+  %i.m = alloca [104 x i8], align 8               ; 14 uses
   %i.n = alloca [40 x i8], align 8                ; 9 uses
   %i.o = alloca [24 x i8], align 8                ; 12 uses
   %i.p = alloca [16 x i8], align 8                ; 9 uses
@@ -458,7 +458,9 @@ bb.x:                                             ; preds = %bb.v
 bb.y:                                             ; preds = %bb.x
   store i64 0, ptr %i.m, align 8, !alias.scope !642
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 3 uses
-  store <4 x i32> <i32 1732584193, i32 -271733879, i32 -1732584194, i32 271733878>, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !642
+  store i64 -1167088121787636991, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !642
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 16
+  store i64 1167088121787636990, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !642
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   store i32 -1009589776, ptr %.sroa.8.0..sroa_idx.i, align 8, !alias.scope !642
   call void @llvm.experimental.noalias.scope.decl(metadata !643)
@@ -861,7 +863,7 @@ bb.ab:                                            ; preds = %.lr.ph.i
   br i1 %.not53.i, label %.loopexit, label %.lr.ph.i
 
 .loopexit:                                        ; preds = %.preheader56.i.preheader, %bb.aa, %.preheader56.i, %.lr.ph.i, %bb.ab, %.preheader.i, %bb.y, %bb.y, %bb.x
-  %.sink.i = phi i64 [ 0, %bb.y ], [ 0, %.preheader.i ], [ %.sroa.329.0, %bb.x ], [ 0, %bb.y ], [ 0, %.lr.ph.i ], [ %i.cm, %bb.ab ], [ 0, %bb.aa ], [ %i.cc, %.preheader56.i ], [ 0, %.preheader56.i.preheader ]
+  %.sink.i = phi i64 [ 0, %bb.y ], [ %.sroa.329.0, %bb.x ], [ 0, %.preheader.i ], [ 0, %bb.y ], [ 0, %.lr.ph.i ], [ %i.cm, %bb.ab ], [ 0, %bb.aa ], [ %i.cc, %.preheader56.i ], [ 0, %.preheader56.i.preheader ]
   store i64 %.sink.i, ptr %i.p, align 8
   %i.cn = load atomic i64, ptr @_RNvCse7cAXHj51Pq_3log20MAX_LOG_LEVEL_FILTER monotonic, align 8 ; 2 uses
   %i.co = icmp ult i64 %i.cn, 6
@@ -1240,7 +1242,7 @@ bb.a:
   %i.r = alloca [32 x i8], align 8                ; 7 uses
   %i.s = alloca [104 x i8], align 8               ; 4 uses
   %i.t = alloca [20 x i8], align 1                ; 4 uses
-  %i.u = alloca [104 x i8], align 8               ; 13 uses
+  %i.u = alloca [104 x i8], align 8               ; 14 uses
   %i.v = alloca [16 x i8], align 8                ; 7 uses
   %i.w = alloca [48 x i8], align 8                ; 13 uses
   %i.x = alloca [24 x i8], align 8                ; 8 uses
@@ -1287,6 +1289,7 @@ bb.a:
   %i.bd = getelementptr inbounds nuw i8, ptr %i.v, i64 4
   %i.be = getelementptr inbounds nuw i8, ptr %i.u, i64 32 ; 5 uses
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.u, i64 8 ; 3 uses
+  %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %.sroa.8.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   %i.bf = getelementptr inbounds nuw i8, ptr %i.w, i64 40 ; 3 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.w, i64 16 ; 4 uses
@@ -1557,7 +1560,8 @@ bb.u:                                             ; preds = %.noexc33
 
 _RNvXsf_NtNtCsl2BbkTbfUYR_6digest8core_api7wrapperINtB5_11CoreWrapperNtCs18FmLiCbOr5_4sha18Sha1CoreENtNtCs3oUPovFnLWP_4core7default7Default7defaultCskuiImRAV2ip_9elfshaker.exit.i.i: ; preds = %.noexc34
   store i64 0, ptr %i.u, align 8, !alias.scope !773, !noalias !770
-  store <4 x i32> <i32 1732584193, i32 -271733879, i32 -1732584194, i32 271733878>, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !773, !noalias !770
+  store i64 -1167088121787636991, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !773, !noalias !770
+  store i64 1167088121787636990, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8, !alias.scope !773, !noalias !770
   store i32 -1009589776, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8, !alias.scope !773, !noalias !770
   %.pre.i.i32 = load i64, ptr %i.bg, align 8, !alias.scope !774, !noalias !770
   %.pre26.i.i = load i64, ptr %i.bh, align 8, !alias.scope !774, !noalias !770
@@ -1773,7 +1777,15 @@ bb.ak:                                            ; preds = %bb.ag
 _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit.i: ; preds = %bb.ak, %bb.aj, %bb.ai, %.noexc.i
   %.sroa.0.0.i.i = phi i8 [ %i.ge, %bb.ak ], [ %switch.idx.cast.i.i.i.i, %bb.ai ], [ %i.gc, %bb.aj ], [ %i.fx, %.noexc.i ]
   %i.gf = icmp eq i8 %.sroa.0.0.i.i, 0
-  br i1 %i.gf, label %bb.al, label %7
+  br i1 %i.gf, label %bb.al, label %.thread
+
+.thread:                                          ; preds = %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i) ]
+  store i64 -9223372036854775808, ptr %0, align 8
+  %.sroa.4.0..sroa_idx72 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.val.i, ptr %.sroa.4.0..sroa_idx72, align 8
+  br label %bb.ck
 
 bb.al:                                            ; preds = %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !789
@@ -1800,7 +1812,7 @@ bb.an:                                            ; preds = %bb.al
   invoke void @_RNvXsd_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_11CustomOwnerNtNtNtB9_3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.bw)
           to label %.thread95 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !791
 
-.thread95:                                        ; preds = %bb.al, %bb.al, %bb.am, %bb.an
+.thread95:                                        ; preds = %bb.an, %bb.am, %bb.al, %bb.al
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !789
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
   br label %bb.ar
@@ -1844,8 +1856,8 @@ bb.aq:                                            ; preds = %bb.ad, %bb.ae
   %i.gw = or i128 %i.go, %i.gv
   %i.gx = icmp ne i128 %i.gw, 0
   %i.gy = zext i1 %i.gx to i32
-  %6 = icmp eq i32 %i.gy, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
+  %6 = icmp eq i32 %i.gy, 0
   br i1 %6, label %bb.cn, label %bb.ar
 
 bb.ar:                                            ; preds = %.thread95, %bb.aq
@@ -2237,7 +2249,7 @@ bb.cj:                                            ; preds = %.noexc53, %bb.cg
 .noexc54:                                         ; preds = %bb.cj
   unreachable
 
-bb.ck:                                            ; preds = %7, %bb.cd
+bb.ck:                                            ; preds = %.thread, %bb.cd
   invoke void @_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VechENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCskuiImRAV2ip_9elfshaker(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ag)
           to label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsaL1QbXo9JQH_3std3ffi6os_str8OsStringECskuiImRAV2ip_9elfshaker.exit.i unwind label %bb.cl
 
@@ -2369,14 +2381,6 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtCs96EQFXyf2I9_3url3UrlECskuiImRAV2ip_9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am)
   %i.jx = icmp eq ptr %i.cq, %i.as
   br i1 %i.jx, label %._crit_edge, label %bb.b
-
-7:                                                ; preds = %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i) ]
-  store i64 -9223372036854775808, ptr %0, align 8
-  %.sroa.4.0..sroa_idx70 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.val.i, ptr %.sroa.4.0..sroa_idx70, align 8
-  br label %bb.ck
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsaL1QbXo9JQH_3std4path7PathBufECskuiImRAV2ip_9elfshaker.exit: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtCsaL1QbXo9JQH_3std3ffi6os_str8OsStringECskuiImRAV2ip_9elfshaker.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag)

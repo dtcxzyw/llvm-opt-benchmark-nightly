@@ -204,7 +204,7 @@ declare <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8>, <16 x i8>) #8
 ; Function Attrs: nounwind memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @_GLOBAL__sub_I_meshletcodec.cpp() #9 section ".text.startup" {
 bb.a:
-  %i.a = alloca [16 x i8], align 16               ; 14 uses
+  %i.a = alloca [16 x i8], align 16               ; 13 uses
   %i.b = alloca [16 x i8], align 16               ; 10 uses
   %i.c = tail call { i32, i32, i32, i32 } asm "  xchg$(q$|$)  $(%$|$)rbx,${1:q}\0A  cpuid\0A  xchg$(q$|$)  $(%$|$)rbx,${1:q}", "={ax},=r,={cx},={dx},0,~{dirflag},~{fpsr},~{flags}"(i32 1) #12, !srcloc !32
   %i.d = extractvalue { i32, i32, i32, i32 } %i.c, 2
@@ -214,7 +214,6 @@ bb.a:
 
 .preheader119.i.i:                                ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 6 ; 2 uses
-  %0 = getelementptr inbounds nuw i8, ptr %i.a, i64 7
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 15
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
@@ -237,8 +236,7 @@ bb.b:                                             ; preds = %bb.k, %.preheader11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
-  store i8 12, ptr %i.f, align 2, !tbaa !11
-  store i8 13, ptr %0, align 1, !tbaa !11
+  store i16 3340, ptr %i.f, align 2
   store i8 14, ptr %i.g, align 8, !tbaa !11
   store i8 15, ptr %i.h, align 1, !tbaa !11
   %i.u = trunc nuw nsw i64 %indvars.iv.i.i to i32 ; 4 uses
@@ -513,7 +511,8 @@ bb.k:                                             ; preds = %bb.j, %bb.f
   br i1 %exitcond145.not.i.i, label %.split127.us.peel.i.i, label %.split127.us.i.i, !llvm.loop !31
 
 .split127.us.peel.i.i:                            ; preds = %.split127.us.i.i
-  store <16 x i8> <i8 0, i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8, i8 9, i8 10, i8 11, i8 12, i8 13, i8 14, i8 15>, ptr getelementptr inbounds nuw (i8, ptr @_ZN7meshoptL17kDecodeTableVertsE, i64 4080), align 16
+  store i64 506097522914230528, ptr getelementptr inbounds nuw (i8, ptr @_ZN7meshoptL17kDecodeTableVertsE, i64 4080), align 16
+  store i64 1084818905618843912, ptr getelementptr inbounds nuw (i8, ptr @_ZN7meshoptL17kDecodeTableVertsE, i64 4088), align 8
   store i8 16, ptr getelementptr inbounds nuw (i8, ptr @_ZN7meshoptL18kDecodeTableLengthE, i64 255), align 1, !tbaa !11
   br label %__cxx_global_var_init.exit
 

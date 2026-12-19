@@ -204,7 +204,8 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   store i32 %.1, ptr @ii_arr, align 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ii_arr, i64 4), i8 0, i64 6, i1 false)
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @ii_arr, i64 4), align 4
+  store i16 0, ptr getelementptr inbounds nuw (i8, ptr @ii_arr, i64 8), align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(44) getelementptr inbounds nuw (i8, ptr @ii_arr, i64 12), i8 0, i64 44, i1 false)
   switch i32 %.1, label %default.unreachable144 [
     i32 1, label %bb.h
