@@ -148,7 +148,6 @@ $_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = comdat any
 @_ZTSSt19_Sp_make_shared_tag = linkonce_odr constant [24 x i8] c"St19_Sp_make_shared_tag\00", comdat, align 1
 @_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = linkonce_odr constant [16 x i8] zeroinitializer, comdat, align 8
 @llvm.global_ctors = appending global [1 x { i32, ptr, ptr }] [{ i32, ptr, ptr } { i32 65535, ptr @_GLOBAL__sub_I_GradingHueCurve.cpp, ptr null }]
-@switch.table._ZNK16OpenColorIO_v2_519GradingHueCurveImpl8validateEv.1 = private unnamed_addr constant [8 x ptr] [ptr @.str.26, ptr @.str.27, ptr @.str.28, ptr @.str.29, ptr @.str.30, ptr @.str.31, ptr @.str.32, ptr @.str.33], align 8
 @switch.table._ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE = private unnamed_addr constant [8 x i8] c"\02\03\03\05\01\01\05\04", align 4
 
 @_ZN16OpenColorIO_v2_519GradingHueCurveImplC1Ev = hidden unnamed_addr alias void (ptr), ptr @_ZN16OpenColorIO_v2_519GradingHueCurveImplC2Ev
@@ -551,7 +550,7 @@ bb.a:
           to label %bb.o unwind label %bb.b
 
 bb.b:                                             ; preds = %bb.aj, %bb.ah, %bb.af, %bb.ad, %bb.ab, %bb.z, %bb.x, %bb.a
-  %.02656.lcssa.wide = phi i64 [ 0, %bb.a ], [ 1, %bb.x ], [ 2, %bb.z ], [ 3, %bb.ab ], [ 4, %bb.ad ], [ 5, %bb.af ], [ 6, %bb.ah ], [ 7, %bb.aj ]
+  %switch.load = phi ptr [ @.str.26, %bb.a ], [ @.str.27, %bb.x ], [ @.str.28, %bb.z ], [ @.str.29, %bb.ab ], [ @.str.30, %bb.ad ], [ @.str.31, %bb.af ], [ @.str.32, %bb.ah ], [ @.str.33, %bb.aj ]
   %i.f = landingpad { ptr, i32 }
           cleanup
           catch ptr @_ZTIN16OpenColorIO_v2_59ExceptionE ; 3 uses
@@ -572,8 +571,6 @@ bb.d:                                             ; preds = %bb.c
           to label %switch.lookup unwind label %bb.j ; 0 uses
 
 switch.lookup:                                    ; preds = %bb.d
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK16OpenColorIO_v2_519GradingHueCurveImpl8validateEv.1, i64 %.02656.lcssa.wide
-  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.m = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull %switch.load)
           to label %bb.e unwind label %bb.j       ; 3 uses
 
@@ -677,15 +674,13 @@ _ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCu
   br i1 %.not, label %bb.x, label %bb.p
 
 bb.p:                                             ; preds = %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.7, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.6, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.5, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.4, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.3, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.2, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.1, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit
-  %.02656.lcssa58.wide = phi i64 [ 0, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit ], [ 1, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.1 ], [ 2, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.2 ], [ 3, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.3 ], [ 4, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.4 ], [ 5, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.5 ], [ 6, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.6 ], [ 7, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.7 ]
+  %switch.load68 = phi ptr [ @.str.26, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit ], [ @.str.27, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.1 ], [ @.str.28, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.2 ], [ @.str.29, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.3 ], [ @.str.30, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.4 ], [ @.str.31, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.5 ], [ @.str.32, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.6 ], [ @.str.33, %_ZN16OpenColorIO_v2_515GradingHueCurve29GetBSplineTypeForHueCurveTypeENS_12HueCurveTypeE.exit.7 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %3)
   %i.ao = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull @.str.23, i64 noundef 36)
           to label %switch.lookup66 unwind label %bb.t ; 0 uses
 
 switch.lookup66:                                  ; preds = %bb.p
-  %switch.gep67 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK16OpenColorIO_v2_519GradingHueCurveImpl8validateEv.1, i64 %.02656.lcssa58.wide
-  %switch.load68 = load ptr, ptr %switch.gep67, align 8
   %i.ap = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull %switch.load68)
           to label %bb.q unwind label %bb.t       ; 2 uses
 

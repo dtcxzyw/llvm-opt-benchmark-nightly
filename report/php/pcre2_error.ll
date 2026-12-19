@@ -27,10 +27,10 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.d, label %select.unfold, label %.preheader31.preheader
 
 select.unfold:                                    ; preds = %bb.d, %bb.c
-  %.022 = phi ptr [ @compile_error_texts, %bb.c ], [ @match_error_texts, %bb.d ] ; 3 uses
+  %.022 = phi ptr [ @compile_error_texts, %bb.c ], [ @match_error_texts, %bb.d ] ; 2 uses
   %.0 = phi i32 [ %i.c, %bb.c ], [ %i.e, %bb.d ]  ; 2 uses
   %i.f = icmp sgt i32 %.0, 0
-  br i1 %i.f, label %.preheader31.preheader, label %.preheader
+  br i1 %i.f, label %.preheader31.preheader, label %.lr.ph
 
 .preheader31.preheader:                           ; preds = %bb.d, %select.unfold
   %.135.ph = phi i32 [ 1, %bb.d ], [ %.0, %select.unfold ]
@@ -52,14 +52,9 @@ bb.e:                                             ; preds = %.preheader31
   %i.j = icmp eq i8 %i.i, 0
   br i1 %i.j, label %.loopexit, label %bb.e
 
-.preheader:                                       ; preds = %select.unfold
-  %.pre = load i8, ptr %.022, align 16, !tbaa !15 ; 2 uses
-  %.not36 = icmp eq i8 %.pre, 0
-  br i1 %.not36, label %._crit_edge, label %.lr.ph
-
-.lr.ph:                                           ; preds = %bb.e, %.preheader
-  %.123.lcssa56 = phi ptr [ %.022, %.preheader ], [ %scevgep43, %bb.e ]
-  %i.k = phi i8 [ %.pre, %.preheader ], [ %i.i, %bb.e ]
+.lr.ph:                                           ; preds = %bb.e, %select.unfold
+  %.123.lcssa56 = phi ptr [ %.022, %select.unfold ], [ %scevgep43, %bb.e ]
+  %i.k = phi i8 [ 110, %select.unfold ], [ %i.i, %bb.e ]
   %i.l = add i64 %2, -1                           ; 3 uses
   %exitcond.not63 = icmp eq i64 %i.l, 0
   br i1 %exitcond.not63, label %._crit_edge67, label %.lr.ph66
@@ -80,16 +75,15 @@ bb.f:                                             ; preds = %.lr.ph66
   %i.o = getelementptr inbounds nuw i8, ptr %.33765, i64 1 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 %.0213864
   store i8 %i.n, ptr %i.p, align 1, !tbaa !15
-  %i.q = add i64 %.0213864, 1                     ; 3 uses
+  %i.q = add i64 %.0213864, 1                     ; 4 uses
   %i.r = load i8, ptr %i.o, align 1, !tbaa !15    ; 2 uses
   %.not = icmp eq i8 %i.r, 0
   br i1 %.not, label %._crit_edge, label %bb.f, !llvm.loop !13
 
-._crit_edge:                                      ; preds = %.lr.ph66, %.preheader
-  %.021.lcssa = phi i64 [ 0, %.preheader ], [ %i.q, %.lr.ph66 ] ; 2 uses
-  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 %.021.lcssa
+._crit_edge:                                      ; preds = %.lr.ph66
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 %i.q
   store i8 0, ptr %i.s, align 1, !tbaa !15
-  %i.t = trunc i64 %.021.lcssa to i32
+  %i.t = trunc i64 %i.q to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader31, %bb.a, %._crit_edge, %._crit_edge67

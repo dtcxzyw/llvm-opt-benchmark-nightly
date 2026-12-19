@@ -36,7 +36,6 @@ $_ZNSt6vectorIPN7CaDiCaL6ClauseESaIS2_EE17_M_default_appendEm = comdat any
 @.str.8 = private unnamed_addr constant [37 x i8] c"%.2f million propagations per second\00", align 1
 @.str.9 = private unnamed_addr constant [31 x i8] c"%.2f thousand flips per second\00", align 1
 @.str.10 = private unnamed_addr constant [40 x i8] c"aborted due to inconsistent assumptions\00", align 1
-@_ZN7CaDiCaLL6cbvalsE = internal unnamed_addr constant [6 x [2 x double]] [[2 x double] [double 0.000000e+00, double 2.000000e+00], [2 x double] [double 3.000000e+00, double 2.500000e+00], [2 x double] [double 4.000000e+00, double 2.850000e+00], [2 x double] [double 5.000000e+00, double 3.700000e+00], [2 x double] [double 6.000000e+00, double 5.100000e+00], [2 x double] [double 7.000000e+00, double 7.400000e+00]], align 16
 @.str.11 = private unnamed_addr constant [26 x i8] c"vector::_M_realloc_insert\00", align 1
 @.str.12 = private unnamed_addr constant [23 x i8] c"new global minimum %ld\00", align 1
 @.str.13 = private unnamed_addr constant [8 x i8] c"\1B[1;33m\00", align 1
@@ -96,25 +95,22 @@ bb.b:                                             ; preds = %bb.a
   %i.v = fcmp olt double %2, 5.000000e+00
   %i.w = fcmp ogt double %2, 6.000000e+00
   %or.cond26.i = or i1 %i.v, %i.w
-  %spec.select.i = select i1 %or.cond26.i, i64 4, i64 3
+  br i1 %or.cond26.i, label %.critedge2.3.i, label %_ZN7CaDiCaLL8fitcbvalEd.exit
+
+.critedge2.3.i:                                   ; preds = %.critedge2.2.i
   br label %_ZN7CaDiCaLL8fitcbvalEd.exit
 
-_ZN7CaDiCaLL8fitcbvalEd.exit:                     ; preds = %bb.b, %.critedge2.i, %.critedge2.1.i, %.critedge2.2.i
-  %.0.lcssa.i = phi i64 [ 2, %.critedge2.1.i ], [ 0, %bb.b ], [ 1, %.critedge2.i ], [ %spec.select.i, %.critedge2.2.i ]
-  %4 = getelementptr inbounds nuw [16 x i8], ptr @_ZN7CaDiCaLL6cbvalsE, i64 %.0.lcssa.i ; 4 uses
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %6 = load double, ptr %5, align 16, !tbaa !165
-  %7 = load double, ptr %4, align 16, !tbaa !165  ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %9 = load double, ptr %8, align 8, !tbaa !165
-  %10 = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %11 = load double, ptr %10, align 8, !tbaa !165 ; 2 uses
-  %i.x = fsub double %6, %7
-  %i.y = fsub double %9, %11
-  %i.z = fsub double %2, %7
+_ZN7CaDiCaLL8fitcbvalEd.exit:                     ; preds = %bb.b, %.critedge2.i, %.critedge2.1.i, %.critedge2.2.i, %.critedge2.3.i
+  %4 = phi double [ 7.000000e+00, %.critedge2.3.i ], [ 3.000000e+00, %bb.b ], [ 4.000000e+00, %.critedge2.i ], [ 6.000000e+00, %.critedge2.2.i ], [ 5.000000e+00, %.critedge2.1.i ]
+  %5 = phi double [ 6.000000e+00, %.critedge2.3.i ], [ 0.000000e+00, %bb.b ], [ 3.000000e+00, %.critedge2.i ], [ 5.000000e+00, %.critedge2.2.i ], [ 4.000000e+00, %.critedge2.1.i ] ; 2 uses
+  %6 = phi double [ 7.400000e+00, %.critedge2.3.i ], [ 2.500000e+00, %bb.b ], [ 2.850000e+00, %.critedge2.i ], [ 5.100000e+00, %.critedge2.2.i ], [ 3.700000e+00, %.critedge2.1.i ]
+  %7 = phi double [ 5.100000e+00, %.critedge2.3.i ], [ 2.000000e+00, %bb.b ], [ 2.500000e+00, %.critedge2.i ], [ 3.700000e+00, %.critedge2.2.i ], [ 2.850000e+00, %.critedge2.1.i ] ; 2 uses
+  %i.x = fsub double %4, %5
+  %i.y = fsub nnan ninf double %6, %7
+  %i.z = fsub double %2, %5
   %i.aa = fmul double %i.z, %i.y
   %i.ab = fdiv double %i.aa, %i.x
-  %i.ac = fadd double %11, %i.ab
+  %i.ac = fadd double %7, %i.ab
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %_ZN7CaDiCaLL8fitcbvalEd.exit

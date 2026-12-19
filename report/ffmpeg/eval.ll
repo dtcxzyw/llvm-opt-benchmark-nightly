@@ -8,14 +8,12 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 %struct.anon = type { double, double, i8 }
-%struct.anon.0 = type { ptr, double }
 %struct.Parser = type { ptr, i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, i32, ptr, ptr, ptr }
 
 @.str = private unnamed_addr constant [50 x i8] c"Invalid chars '%s' at the end of expression '%s'\0A\00", align 1
 @si_prefixes = internal unnamed_addr constant <{ { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, { double, double, i8, [7 x i8] }, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, %struct.anon, %struct.anon, %struct.anon, { double, double, i8, [7 x i8] }, { double, double, i8, [7 x i8] } }> <{ { double, double, i8, [7 x i8] } { double f0x43B0000000000000, double 1.000000e+18, i8 18, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x41D0000000000000, double 1.000000e+09, i8 9, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double 1.024000e+03, double 1.000000e+03, i8 3, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x4130000000000000, double 1.000000e+06, i8 6, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x4310000000000000, double 1.000000e+15, i8 15, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x4270000000000000, double 1.000000e+12, i8 12, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x44F0000000000000, double f0x44EA784379D99DB4, i8 24, [7 x i8] zeroinitializer }, { double, double, i8, [7 x i8] } { double f0x4450000000000000, double 1.000000e+21, i8 21, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3C30000000000000, double 1.000000e-18, i8 -18, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3F8428A2F98D728A, double 1.000000e-02, i8 -2, [7 x i8] zeroinitializer }, { double, double, i8, [7 x i8] } { double f0x3FB965FEA53D6E3C, double 1.000000e-01, i8 -1, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3CD0000000000000, double 1.000000e-15, i8 -15, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x405965FEA53D6E3E, double 1.000000e+02, i8 2, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double 1.024000e+03, double 1.000000e+03, i8 3, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3F50000000000000, double 1.000000e-03, i8 -3, [7 x i8] zeroinitializer }, { double, double, i8, [7 x i8] } { double f0x3E10000000000000, double 1.000000e-09, i8 -9, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3D70000000000000, double f0x3D719799812DEA11, i8 -12, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3EB0000000000000, double f0x3EB0C6F7A0B5ED8D, i8 -6, [7 x i8] zeroinitializer }, %struct.anon zeroinitializer, %struct.anon zeroinitializer, %struct.anon zeroinitializer, { double, double, i8, [7 x i8] } { double f0x3AF0000000000000, double f0x3AF357C299A88EA7, i8 -24, [7 x i8] zeroinitializer }, { double, double, i8, [7 x i8] } { double f0x3B90000000000000, double f0x3B92E3B40A0E9B4F, i8 -21, [7 x i8] zeroinitializer } }>, align 16
 @.str.2 = private unnamed_addr constant [5 x i8] c"Eval\00", align 1
 @eval_class = internal constant { ptr, ptr, ptr, i32, i32, i32, i32, ptr, ptr, ptr, ptr, i32, [4 x i8] } { ptr @.str.2, ptr @av_default_item_name, ptr null, i32 3998052, i32 80, i32 88, i32 0, ptr null, ptr null, ptr null, ptr null, i32 0, [4 x i8] zeroinitializer }, align 8
-@constants = internal unnamed_addr constant [4 x %struct.anon.0] [%struct.anon.0 { ptr @.str.59, double f0x4005BF0A8B145769 }, %struct.anon.0 { ptr @.str.60, double f0x400921FB54442D18 }, %struct.anon.0 { ptr @.str.61, double f0x3FF9E3779B97F4A8 }, %struct.anon.0 { ptr @.str.62, double 1.180000e+02 }], align 16
 @.str.4 = private unnamed_addr constant [43 x i8] c"Undefined constant or missing '(' in '%s'\0A\00", align 1
 @.str.5 = private unnamed_addr constant [21 x i8] c"Missing ')' in '%s'\0A\00", align 1
 @.str.6 = private unnamed_addr constant [38 x i8] c"Missing ')' or too many args in '%s'\0A\00", align 1
@@ -71,10 +69,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.56 = private unnamed_addr constant [5 x i8] c"lerp\00", align 1
 @.str.57 = private unnamed_addr constant [4 x i8] c"sgn\00", align 1
 @.str.58 = private unnamed_addr constant [26 x i8] c"Unknown function in '%s'\0A\00", align 1
-@.str.59 = private unnamed_addr constant [2 x i8] c"E\00", align 1
-@.str.60 = private unnamed_addr constant [3 x i8] c"PI\00", align 1
-@.str.61 = private unnamed_addr constant [4 x i8] c"PHI\00", align 1
-@.str.62 = private unnamed_addr constant [10 x i8] c"QP2LAMBDA\00", align 1
 @.str.63 = private unnamed_addr constant [4 x i8] c"%f\0A\00", align 1
 @ff_reverse = external local_unnamed_addr constant [256 x i8], align 16
 
@@ -477,14 +471,12 @@ strmatch.exit178:                                 ; preds = %.lr.ph.i167.prehead
   br i1 %narrow.i177.not, label %.lr.ph.i167.preheader.1thread-pre-split, label %bb.s
 
 bb.s:                                             ; preds = %strmatch.exit178.3, %strmatch.exit178.2, %strmatch.exit178.1, %strmatch.exit178
-  %.lcssa293 = phi ptr [ @constants, %strmatch.exit178 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 16), %strmatch.exit178.1 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 32), %strmatch.exit178.2 ], [ getelementptr inbounds nuw (i8, ptr @constants, i64 48), %strmatch.exit178.3 ]
+  %2 = phi double [ f0x4005BF0A8B145769, %strmatch.exit178 ], [ f0x400921FB54442D18, %strmatch.exit178.1 ], [ f0x3FF9E3779B97F4A8, %strmatch.exit178.2 ], [ 1.180000e+02, %strmatch.exit178.3 ]
   %.lcssa291 = phi i64 [ 1, %strmatch.exit178 ], [ 2, %strmatch.exit178.1 ], [ 3, %strmatch.exit178.2 ], [ 9, %strmatch.exit178.3 ]
   %i.cg = getelementptr inbounds nuw i8, ptr %i.au, i64 %.lcssa291
   store ptr %i.cg, ptr %i.d, align 8, !tbaa !33
   store i8 0, ptr %i.c, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa293, i64 8
-  %3 = load double, ptr %2, align 8, !tbaa !75
-  store double %3, ptr %i.at, align 8, !tbaa !41
+  store double %2, ptr %i.at, align 8, !tbaa !41
   store ptr %i.c, ptr %0, align 8, !tbaa !20
   br label %bb.eo
 
@@ -887,6 +879,4 @@ attributes #18 = { nounwind willreturn memory(none) }
 !71 = distinct !{null}
 !72 = distinct !{null, null}
 !73 = distinct !{!73, !24}
-!74 = !{!"", !12, i64 0, !14, i64 8}
-!75 = !{!74, !14, i64 8}
 end_hunk_2

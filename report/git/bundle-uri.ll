@@ -204,24 +204,19 @@ bb.ai:                                            ; preds = %bb.aa
   tail call void @hashmap_add(ptr noundef nonnull %i.dg, ptr noundef nonnull %i.cv) #14
   br label %.thread45
 
-bb.aj:                                            ; preds = %fetch_bundle_list_in_config_format.exit.thread, %fetch_bundle_list_in_config_format.exit, %copy_uri_to_file.exit
-  %.str.27.sink = phi ptr [ @.str.27, %copy_uri_to_file.exit ], [ @.str.28, %fetch_bundle_list_in_config_format.exit ], [ @.str.28, %fetch_bundle_list_in_config_format.exit.thread ] ; 3 uses
+bb.aj:                                            ; preds = %copy_uri_to_file.exit, %fetch_bundle_list_in_config_format.exit, %fetch_bundle_list_in_config_format.exit.thread
+  %.str.27.sink = phi ptr [ @.str.27, %copy_uri_to_file.exit ], [ @.str.28, %fetch_bundle_list_in_config_format.exit ], [ @.str.28, %fetch_bundle_list_in_config_format.exit.thread ] ; 2 uses
   %.0.ph.ph = phi i32 [ %.07.i, %copy_uri_to_file.exit ], [ %.0.i58, %fetch_bundle_list_in_config_format.exit ], [ %.0.i58.ph, %fetch_bundle_list_in_config_format.exit.thread ] ; 2 uses
-  %8 = load i8, ptr %.str.27.sink, align 1, !tbaa !33
-  %.not.i59 = icmp eq i8 %8, 0
-  br i1 %.not.i59, label %_.exit62, label %9
+  %8 = load i32, ptr @git_gettext_enabled, align 4, !tbaa !32
+  %.not.i59 = icmp eq i32 %8, 0
+  br i1 %.not.i59, label %_.exit62, label %bb.ak
 
-9:                                                ; preds = %bb.aj
-  %10 = load i32, ptr @git_gettext_enabled, align 4, !tbaa !32
-  %.not4.i60 = icmp eq i32 %10, 0
-  br i1 %.not4.i60, label %_.exit62, label %bb.ak
-
-bb.ak:                                            ; preds = %9
+bb.ak:                                            ; preds = %bb.aj
   %i.dh = tail call ptr @dcgettext(ptr noundef null, ptr noundef nonnull %.str.27.sink, i32 noundef 5) #14
   br label %_.exit62
 
-_.exit62:                                         ; preds = %bb.aj, %9, %bb.ak
-  %.0.i61 = phi ptr [ %i.dh, %bb.ak ], [ @.str.9, %bb.aj ], [ %.str.27.sink, %9 ]
+_.exit62:                                         ; preds = %bb.aj, %bb.ak
+  %.0.i61 = phi ptr [ %i.dh, %bb.ak ], [ %.str.27.sink, %bb.aj ]
   %i.di = load ptr, ptr %i.d, align 8, !tbaa !26
   tail call void (ptr, ...) @warning(ptr noundef %.0.i61, ptr noundef %i.di) #14
   %.pr = load ptr, ptr %i.k, align 8, !tbaa !27   ; 2 uses

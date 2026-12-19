@@ -7,12 +7,10 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.anon = type { i16, i32 }
 %"struct.bssl::VersionInfo" = type { i16, ptr }
 %struct.cbs_st = type { ptr, i64 }
 
 @.str = private unnamed_addr constant [50 x i8] c"/opt-bench/work/aws-lc/aws-lc/ssl/ssl_versions.cc\00", align 1
-@_ZN4bsslL17kProtocolVersionsE = internal unnamed_addr constant [4 x %struct.anon] [%struct.anon { i16 769, i32 67108864 }, %struct.anon { i16 770, i32 268435456 }, %struct.anon { i16 771, i32 134217728 }, %struct.anon { i16 772, i32 536870912 }], align 16
 @_ZN4bsslL15kUnknownVersionE = internal unnamed_addr constant ptr @.str.1, align 8
 @_ZN4bsslL13kVersionNamesE = internal unnamed_addr constant [6 x %"struct.bssl::VersionInfo"] [%"struct.bssl::VersionInfo" { i16 772, ptr @.str.2 }, %"struct.bssl::VersionInfo" { i16 771, ptr @.str.3 }, %"struct.bssl::VersionInfo" { i16 770, ptr @.str.4 }, %"struct.bssl::VersionInfo" { i16 769, ptr @.str.5 }, %"struct.bssl::VersionInfo" { i16 -257, ptr @.str.6 }, %"struct.bssl::VersionInfo" { i16 -259, ptr @.str.7 }], align 16
 @_ZN4bsslL13kDTLSVersionsE = internal constant [2 x i16] [i16 -259, i16 -257], align 2
@@ -156,13 +154,6 @@ bb.f:                                             ; preds = %bb.e
   %spec.select79 = zext i1 %.not29 to i8
   br label %.thread62
 
-.thread:                                          ; preds = %bb.q, %bb.m, %bb.i
-  %.14156.lcssa60 = phi i16 [ %.2.2, %bb.q ], [ %.265, %bb.i ], [ %.2.171, %bb.m ]
-  %.lcssa59 = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZN4bsslL17kProtocolVersionsE, i64 24), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @_ZN4bsslL17kProtocolVersionsE, i64 8), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @_ZN4bsslL17kProtocolVersionsE, i64 16), %bb.m ]
-  %3 = getelementptr i8, ptr %.lcssa59, i64 -8
-  %4 = load i16, ptr %3, align 8, !tbaa !213
-  br label %bb.s
-
 bb.g:                                             ; preds = %bb.e
   %.not80 = icmp eq i16 %spec.select50, 770
   br i1 %.not80, label %.thread62, label %bb.k
@@ -180,7 +171,7 @@ bb.h:                                             ; preds = %.thread62
   br i1 %.not29.1, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  br i1 %i.t, label %.thread, label %.thread68
+  br i1 %i.t, label %bb.s, label %.thread68
 
 bb.j:                                             ; preds = %bb.h
   %spec.select51.1 = select i1 %i.t, i16 %.265, i16 770
@@ -203,7 +194,7 @@ bb.l:                                             ; preds = %.thread68
   br i1 %.not29.2, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  br i1 %i.x, label %.thread, label %bb.o
+  br i1 %i.x, label %bb.s, label %bb.o
 
 bb.n:                                             ; preds = %bb.l
   %spec.select51.2 = select i1 %i.x, i16 %.2.171, i16 771
@@ -222,7 +213,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not29.3, label %.thread73, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  br i1 %i.aa, label %.thread, label %.thread76
+  br i1 %i.aa, label %bb.s, label %.thread76
 
 .thread73:                                        ; preds = %bb.p
   %spec.select51.3 = select i1 %i.aa, i16 %.2.2, i16 772
@@ -238,9 +229,9 @@ bb.r:                                             ; preds = %bb.o, %.thread68, %
   tail call void @ERR_put_error(i32 noundef 16, i32 noundef 0, i32 noundef 280, ptr noundef nonnull @.str, i32 noundef 226) #8
   br label %bb.t
 
-bb.s:                                             ; preds = %.thread73, %.thread, %bb.r
-  %.14155 = phi i16 [ %.14156.lcssa60, %.thread ], [ %.141.lcssa, %bb.r ], [ %spec.select51.3, %.thread73 ]
-  %.03849 = phi i16 [ %4, %.thread ], [ %.139.ph, %bb.r ], [ 772, %.thread73 ]
+bb.s:                                             ; preds = %.thread73, %bb.i, %bb.m, %bb.q, %bb.r
+  %.14155 = phi i16 [ %.141.lcssa, %bb.r ], [ %.2.2, %bb.q ], [ %.265, %bb.i ], [ %.2.171, %bb.m ], [ %spec.select51.3, %.thread73 ]
+  %.03849 = phi i16 [ %.139.ph, %bb.r ], [ 771, %bb.q ], [ 769, %bb.i ], [ 770, %bb.m ], [ 772, %.thread73 ]
   store i16 %.14155, ptr %1, align 2, !tbaa !9
   store i16 %.03849, ptr %2, align 2, !tbaa !9
   br label %bb.t
@@ -258,7 +249,7 @@ declare void @ERR_put_error(i32 noundef, i32 noundef, i32 noundef, ptr noundef, 
 define hidden noundef zeroext range(i16 0, 773) i16 @_ZN4bssl20ssl_protocol_versionEPK6ssl_st(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load i16, ptr %i.a, align 8, !tbaa !214  ; 2 uses
+  %i.b = load i16, ptr %i.a, align 8, !tbaa !212  ; 2 uses
   switch i16 %i.b, label %_ZN4bssl30ssl_protocol_version_from_wireEPtt.exit [
     i16 769, label %.sink.split.i
     i16 770, label %.sink.split.i
@@ -532,7 +523,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %3, i64 16, i1 false), !tbaa.struct !217
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %3, i64 16, i1 false), !tbaa.struct !215
   %i.u = call i64 @CBS_len(ptr noundef nonnull %4) #8
   %.not2849 = icmp eq i64 %i.u, 0
   br i1 %.not2849, label %._crit_edge, label %.lr.ph
@@ -545,7 +536,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %.lr.ph
   call void @ERR_put_error(i32 noundef 16, i32 noundef 0, i32 noundef 137, ptr noundef nonnull @.str, i32 noundef 305) #8
-  store i8 50, ptr %1, align 1, !tbaa !218
+  store i8 50, ptr %1, align 1, !tbaa !216
   br label %bb.j
 
 bb.g:                                             ; preds = %.lr.ph
@@ -561,7 +552,7 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.y = call i64 @CBS_len(ptr noundef nonnull %4) #8
   %.not28 = icmp eq i64 %i.y, 0
-  br i1 %.not28, label %._crit_edge, label %.lr.ph, !llvm.loop !215
+  br i1 %.not28, label %._crit_edge, label %.lr.ph, !llvm.loop !213
 
 ._crit_edge:                                      ; preds = %bb.i, %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
@@ -579,7 +570,7 @@ bb.j:                                             ; preds = %bb.h, %bb.f
 
 ._crit_edge54:                                    ; preds = %.thread35
   call void @ERR_put_error(i32 noundef 16, i32 noundef 0, i32 noundef 240, ptr noundef nonnull @.str, i32 noundef 317) #8
-  store i8 70, ptr %1, align 1, !tbaa !218
+  store i8 70, ptr %1, align 1, !tbaa !216
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %._crit_edge54
@@ -736,7 +727,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 82
-  %i.e = load i16, ptr %i.d, align 2, !tbaa !220
+  %i.e = load i16, ptr %i.d, align 2, !tbaa !218
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -755,7 +746,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %i.e = load i16, ptr %i.d, align 8, !tbaa !221
+  %i.e = load i16, ptr %i.d, align 8, !tbaa !219
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1158,14 +1149,12 @@ begin_hunk_1_@SSL_in_early_data
 !209 = !{!136, !5, i64 184}
 !210 = !{!100, !17, i64 8}
 !211 = !{!136, !134, i64 208}
-!212 = !{!"_ZTSN4bssl3$_0E", !8, i64 0, !5, i64 4}
-!213 = !{!212, !8, i64 0}
-!214 = !{!136, !8, i64 16}
-!215 = distinct !{!215, !219}
-!216 = !{!19, !19, i64 0}
-!217 = !{i64 0, i64 8, !169, i64 8, i64 8, !216}
-!218 = !{!4, !4, i64 0}
-!219 = !{!"llvm.loop.mustprogress"}
-!220 = !{!190, !8, i64 82}
-!221 = !{!190, !8, i64 80}
+!212 = !{!136, !8, i64 16}
+!213 = distinct !{!213, !217}
+!214 = !{!19, !19, i64 0}
+!215 = !{i64 0, i64 8, !169, i64 8, i64 8, !214}
+!216 = !{!4, !4, i64 0}
+!217 = !{!"llvm.loop.mustprogress"}
+!218 = !{!190, !8, i64 82}
+!219 = !{!190, !8, i64 80}
 end_hunk_1

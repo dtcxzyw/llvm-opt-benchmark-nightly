@@ -7,10 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@pio2_tab = internal unnamed_addr constant [3 x double] [double f0x3FF921FB54400000, double f0x3DD0B4611A600000, double f0x3BA3198A2E000000], align 16
-@pio2_t_tab = internal unnamed_addr constant [3 x double] [double f0x3DD0B4611A626331, double f0x3BA3198A2E037073, double f0x397B839A252049C1], align 16
-@atanhi = internal unnamed_addr constant [4 x double] [double f0x3FDDAC670561BB4F, double f0x3FE921FB54442D18, double f0x3FEF730BD281F69B, double f0x3FF921FB54442D18], align 16
-@atanlo = internal unnamed_addr constant [4 x double] [double f0x3C7A2B7F222F65E2, double f0x3C81A62633145C07, double f0x3C7007887AF0CBBD, double f0x3C91A62633145C07], align 16
 @aT_even = internal unnamed_addr constant [6 x double] [double f0x3FD555555555550D, double f0x3FC24924920083FF, double f0x3FB745CDC54C206E, double f0x3FB10D66A0D03D51, double f0x3FA97B4B24760DEB, double f0x3F90AD3AE322DA11], align 16
 @aT_odd = internal unnamed_addr constant [5 x double] [double f0xBFC999999998EBC4, double f0xBFBC71C6FE231671, double f0xBFB3B0F2AF749A6D, double f0xBFADDE2D52DEFD9A, double f0xBFA2B4442C6A6C2F], align 16
 @ln2HI = internal unnamed_addr constant [2 x double] [double f0x3FE62E42FEE00000, double f0xBFE62E42FEE00000], align 16
@@ -413,13 +409,10 @@ bb.d:                                             ; preds = %bb.c
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
   %i.x = phi double [ %i.z, %bb.e ], [ %i.p, %.lr.ph.preheader ]
   %i.y = phi i1 [ true, %bb.e ], [ false, %.lr.ph.preheader ]
-  %indvars.iv60 = phi i64 [ 2, %bb.e ], [ 1, %.lr.ph.preheader ] ; 2 uses
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @pio2_tab, i64 %indvars.iv60
-  %3 = load double, ptr %2, align 8, !tbaa !15
+  %2 = phi double [ f0x397B839A252049C1, %bb.e ], [ f0x3BA3198A2E037073, %.lr.ph.preheader ]
+  %3 = phi double [ f0x3BA3198A2E000000, %bb.e ], [ f0x3DD0B4611A600000, %.lr.ph.preheader ]
   %i.z = tail call double @llvm.fmuladd.f64(double %i.o, double %3, double %i.x) ; 4 uses
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @pio2_t_tab, i64 %indvars.iv60
-  %5 = load double, ptr %4, align 8, !tbaa !15
-  %i.aa = fmul double %.046, %5                   ; 3 uses
+  %i.aa = fmul nnan double %.046, %2              ; 3 uses
   %i.ab = fsub double %i.z, %i.aa                 ; 3 uses
   br i1 %i.y, label %._crit_edge, label %bb.e
 
@@ -822,7 +815,8 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %bb.g, %bb.k, %bb.j, %bb.n, %bb.m
   %.046 = phi double [ %i.ab, %bb.n ], [ %i.t, %bb.j ], [ %i.w, %bb.k ], [ %i.aa, %bb.m ], [ %0, %bb.g ] ; 6 uses
-  %.0 = phi i64 [ 3, %bb.n ], [ 0, %bb.j ], [ 1, %bb.k ], [ 2, %bb.m ], [ 4294967295, %bb.g ] ; 2 uses
+  %1 = phi double [ f0x3FF921FB54442D18, %bb.n ], [ f0x3FDDAC670561BB4F, %bb.j ], [ f0x3FE921FB54442D18, %bb.k ], [ f0x3FEF730BD281F69B, %bb.m ], [ poison, %bb.g ]
+  %2 = phi double [ f0x3C91A62633145C07, %bb.n ], [ f0x3C7A2B7F222F65E2, %bb.j ], [ f0x3C81A62633145C07, %bb.k ], [ f0x3C7007887AF0CBBD, %bb.m ], [ poison, %bb.g ]
   %i.ac = fmul double %.046, %.046                ; 3 uses
   %i.ad = fmul double %i.ac, %i.ac                ; 3 uses
   br label %bb.p
@@ -848,29 +842,24 @@ eval_poly.exit:                                   ; preds = %bb.p, %eval_poly.ex
   br i1 %.not.i53, label %eval_poly.exit54, label %eval_poly.exit, !llvm.loop !0
 
 eval_poly.exit54:                                 ; preds = %eval_poly.exit
-  %i.ak = fmul double %i.ac, %i.ag                ; 2 uses
-  %i.al = fmul double %i.ad, %i.aj                ; 2 uses
+  %i.ak = fmul double %i.ac, %i.ag
+  %i.al = fmul double %i.ad, %i.aj
+  %3 = fadd double %i.ak, %i.al                   ; 2 uses
   br i1 %i.k, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %eval_poly.exit54
-  %1 = fadd double %i.ak, %i.al
   %i.am = fneg double %.046
-  %i.an = tail call double @llvm.fmuladd.f64(double %i.am, double %1, double %.046)
+  %i.an = tail call double @llvm.fmuladd.f64(double %i.am, double %3, double %.046)
   br label %bb.s
 
 bb.r:                                             ; preds = %eval_poly.exit54
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @atanhi, i64 %.0
-  %3 = load double, ptr %2, align 8, !tbaa !15
-  %4 = fadd double %i.ak, %i.al
-  %5 = getelementptr inbounds nuw [8 x i8], ptr @atanlo, i64 %.0
-  %6 = load double, ptr %5, align 8, !tbaa !15
-  %i.ao = fneg double %6
-  %i.ap = tail call double @llvm.fmuladd.f64(double %.046, double %4, double %i.ao)
-  %i.aq = fsub double %i.ap, %.046
-  %7 = fsub double %3, %i.aq                      ; 2 uses
+  %i.ao = fneg double %2
+  %i.ap = tail call double @llvm.fmuladd.f64(double %.046, double %3, double %i.ao)
+  %i.aq = fsub double %.046, %i.ap
+  %4 = fadd double %1, %i.aq                      ; 2 uses
   %i.ar = icmp slt i64 %i.a, 0
-  %i.as = fneg double %7
-  %i.at = select i1 %i.ar, double %i.as, double %7
+  %i.as = fneg double %4
+  %i.at = select i1 %i.ar, double %i.as, double %4
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.g, %bb.e, %bb.r, %bb.q, %bb.d

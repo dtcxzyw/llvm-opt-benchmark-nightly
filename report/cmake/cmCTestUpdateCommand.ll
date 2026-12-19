@@ -204,7 +204,7 @@ bb.az:                                            ; preds = %.critedge331
 switch.lookup:                                    ; preds = %bb.az
   %i.jx = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK20cmCTestUpdateCommand13ExecuteUpdateERNS_15UpdateArgumentsER17cmExecutionStatus, i64 %i.jx
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 4 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %49) #21
   %i.jy = getelementptr inbounds nuw i8, ptr %49, i64 16 ; 7 uses
   store ptr %i.jy, ptr %49, align 8, !tbaa !28
@@ -232,8 +232,7 @@ switch.lookup:                                    ; preds = %bb.az
   ]
 
 bb.ba:                                            ; preds = %._crit_edge.i.i409
-  %103 = load i8, ptr %switch.load, align 1, !tbaa !31
-  store i8 %103, ptr %i.kd, align 1, !tbaa !31
+  store i8 67, ptr %i.kd, align 1, !tbaa !31
   br label %bb.bc
 
 bb.bb:                                            ; preds = %._crit_edge.i.i409

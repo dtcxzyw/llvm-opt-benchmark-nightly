@@ -205,21 +205,18 @@ _ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3: ; preds = %bb.v, %bb.u
   br i1 %.not442.3, label %_ZL11walkContouriiiiR20rcCompactHeightfieldPKtR12rcTempVectorIiE.exit, label %bb.w
 
 bb.w:                                             ; preds = %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.2, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit
-  %.0211460.lcssa.wide = phi i64 [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit ], [ 1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.1 ], [ 2, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.2 ], [ 3, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3 ] ; 3 uses
-  %10 = trunc nuw nsw i64 %.0211460.lcssa.wide to i32 ; 3 uses
-  %i.hr = mul nuw nsw i32 %10, 6
+  %10 = phi i32 [ -1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit ], [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.1 ], [ 1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.2 ], [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3 ]
+  %11 = phi i32 [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit ], [ 1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.1 ], [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.2 ], [ -1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3 ]
+  %.0211460.lcssa.wide = phi i32 [ 0, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit ], [ 1, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.1 ], [ 2, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.2 ], [ 3, %_ZL11isSolidEdgeR20rcCompactHeightfieldPKtiiii.exit.3 ] ; 3 uses
+  %i.hr = mul nuw nsw i32 %.0211460.lcssa.wide, 6
   %i.hs = lshr i32 %i.fh, %i.hr
   %i.ht = and i32 %i.hs, 63                       ; 2 uses
   %.not.i282 = icmp eq i32 %i.ht, 63
   br i1 %.not.i282, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %11 = getelementptr inbounds nuw [4 x i8], ptr @_ZZ15rcGetDirOffsetXiE6offset, i64 %.0211460.lcssa.wide
-  %12 = load i32, ptr %11, align 4, !tbaa !86
-  %i.hu = add nsw i32 %12, %i.cb
-  %13 = getelementptr inbounds nuw [4 x i8], ptr @_ZZ15rcGetDirOffsetYiE6offset, i64 %.0211460.lcssa.wide
-  %14 = load i32, ptr %13, align 4, !tbaa !86
-  %i.hv = add nsw i32 %14, %i.ad
+  %i.hu = add nsw i32 %10, %i.cb
+  %i.hv = add nsw i32 %11, %i.ad
   %i.hw = load ptr, ptr %i.u, align 8, !tbaa !88
   %i.hx = load i32, ptr %4, align 8, !tbaa !69
   %i.hy = mul nsw i32 %i.hx, %i.hv
@@ -365,7 +362,7 @@ bb.ab:                                            ; preds = %_ZN12rcVectorBaseIi
   %.094.i719 = phi i32 [ %i.cb, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.2.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 4 uses
   %.097.i718 = phi i32 [ %i.ad, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.299.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 4 uses
   %.0101.i717 = phi i32 [ %i.kc, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.2103.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 4 uses
-  %.0105.i716 = phi i32 [ %10, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.2107.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 3 uses
+  %.0105.i716 = phi i32 [ %.0211460.lcssa.wide, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.2107.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 3 uses
   %.1112.i715 = phi i16 [ %.0111.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %.3114.i, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 3 uses
   %i.ke = phi ptr [ %i.ka, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit.i ], [ %i.nc, %_ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i ] ; 4 uses
   %i.kf = load ptr, ptr %i.w, align 8, !tbaa !72
@@ -546,7 +543,7 @@ _ZN12rcVectorBaseIiL11rcAllocHint1EE9push_backERKi.exit125.i: ; preds = %_ZL11is
   %.2107.i = and i32 %i.nd, 3                     ; 2 uses
   %i.ne = zext i32 %.2103.i to i64
   %i.nf = icmp eq i64 %indvars.iv529, %i.ne
-  %i.ng = icmp eq i32 %.2107.i, %10
+  %i.ng = icmp eq i32 %.0211460.lcssa.wide, %.2107.i
   %or.cond.i = select i1 %i.nf, i1 %i.ng, i1 false
   %i.nh = add nuw nsw i32 %i.kd, 1
   %exitcond.not.i284 = icmp eq i32 %i.kd, 39999

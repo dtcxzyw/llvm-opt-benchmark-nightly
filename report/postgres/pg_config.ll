@@ -7,15 +7,12 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.InfoItem = type { ptr, ptr }
-
 @.str = private unnamed_addr constant [13 x i8] c"pg_config-19\00", align 1
 @progname = internal unnamed_addr global ptr null, align 8
 @.str.1 = private unnamed_addr constant [7 x i8] c"--help\00", align 1
 @stderr = external local_unnamed_addr global ptr, align 8
 @.str.3 = private unnamed_addr constant [43 x i8] c"%s: could not find own program executable\0A\00", align 1
 @.str.4 = private unnamed_addr constant [9 x i8] c"%s = %s\0A\00", align 1
-@info_items = internal unnamed_addr constant [24 x %struct.InfoItem] [%struct.InfoItem { ptr @.str.40, ptr @.str.41 }, %struct.InfoItem { ptr @.str.42, ptr @.str.43 }, %struct.InfoItem { ptr @.str.44, ptr @.str.45 }, %struct.InfoItem { ptr @.str.46, ptr @.str.47 }, %struct.InfoItem { ptr @.str.48, ptr @.str.49 }, %struct.InfoItem { ptr @.str.50, ptr @.str.51 }, %struct.InfoItem { ptr @.str.52, ptr @.str.53 }, %struct.InfoItem { ptr @.str.54, ptr @.str.55 }, %struct.InfoItem { ptr @.str.56, ptr @.str.57 }, %struct.InfoItem { ptr @.str.58, ptr @.str.59 }, %struct.InfoItem { ptr @.str.60, ptr @.str.61 }, %struct.InfoItem { ptr @.str.62, ptr @.str.63 }, %struct.InfoItem { ptr @.str.64, ptr @.str.65 }, %struct.InfoItem { ptr @.str.66, ptr @.str.67 }, %struct.InfoItem { ptr @.str.68, ptr @.str.69 }, %struct.InfoItem { ptr @.str.70, ptr @.str.71 }, %struct.InfoItem { ptr @.str.72, ptr @.str.73 }, %struct.InfoItem { ptr @.str.74, ptr @.str.75 }, %struct.InfoItem { ptr @.str.76, ptr @.str.77 }, %struct.InfoItem { ptr @.str.78, ptr @.str.79 }, %struct.InfoItem { ptr @.str.80, ptr @.str.81 }, %struct.InfoItem { ptr @.str.82, ptr @.str.83 }, %struct.InfoItem { ptr @.str.84, ptr @.str.85 }, %struct.InfoItem zeroinitializer], align 16
 @.str.5 = private unnamed_addr constant [26 x i8] c"%s: invalid argument: %s\0A\00", align 1
 @.str.6 = private unnamed_addr constant [70 x i8] c"\0A%s provides information about the installed version of PostgreSQL.\0A\0A\00", align 1
 @.str.7 = private unnamed_addr constant [8 x i8] c"Usage:\0A\00", align 1
@@ -326,9 +323,7 @@ bb.aa:                                            ; preds = %bb.z
   unreachable
 
 bb.ab:                                            ; preds = %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %.preheader33
-  %.lcssa = phi ptr [ @info_items, %.preheader33 ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 16), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 32), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 48), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 64), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 80), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 96), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 112), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 128), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 144), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 160), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 176), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 192), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 208), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 224), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 240), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 256), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 272), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 288), %bb.v ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 304), %bb.w ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 320), %bb.x ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 336), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @info_items, i64 352), %bb.z ]
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %3 = load ptr, ptr %2, align 8
+  %.lcssa = phi ptr [ @.str.41, %.preheader33 ], [ @.str.43, %bb.e ], [ @.str.45, %bb.f ], [ @.str.47, %bb.g ], [ @.str.49, %bb.h ], [ @.str.51, %bb.i ], [ @.str.53, %bb.j ], [ @.str.55, %bb.k ], [ @.str.57, %bb.l ], [ @.str.59, %bb.m ], [ @.str.61, %bb.n ], [ @.str.63, %bb.o ], [ @.str.65, %bb.p ], [ @.str.67, %bb.q ], [ @.str.69, %bb.r ], [ @.str.71, %bb.s ], [ @.str.73, %bb.t ], [ @.str.75, %bb.u ], [ @.str.77, %bb.v ], [ @.str.79, %bb.w ], [ @.str.81, %bb.x ], [ @.str.83, %bb.y ], [ @.str.85, %bb.z ]
   %i.ci = load i64, ptr %i.a, align 8             ; 2 uses
   %.not.i = icmp eq i64 %i.ci, 0
   br i1 %.not.i, label %show_item.exit, label %.lr.ph.i
@@ -338,7 +333,7 @@ bb.ab:                                            ; preds = %bb.z, %bb.y, %bb.x,
   %.08.i = phi i32 [ %i.cr, %bb.ad ], [ 0, %bb.ab ]
   %i.ck = getelementptr inbounds [16 x i8], ptr %i.w, i64 %i.cj ; 2 uses
   %i.cl = load ptr, ptr %i.ck, align 8
-  %i.cm = call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %3, ptr noundef nonnull dereferenceable(1) %i.cl) #6
+  %i.cm = call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %.lcssa, ptr noundef nonnull dereferenceable(1) %i.cl) #6
   %i.cn = icmp eq i32 %i.cm, 0
   br i1 %i.cn, label %bb.ac, label %bb.ad
 

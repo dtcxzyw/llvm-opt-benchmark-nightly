@@ -204,7 +204,6 @@ $_ZTV13BaseException = comdat any
 @.str.73 = private unnamed_addr constant [8 x i8] c"deflate\00", align 1
 @.str.74 = private unnamed_addr constant [5 x i8] c"zstd\00", align 1
 @_ZL9hex_chars = internal unnamed_addr constant [17 x i8] c"0123456789abcdef\00", align 16
-@__const._Z22time_to_daynight_ratiofb.values = private unnamed_addr constant [9 x [2 x float]] [[2 x float] [float 4.375000e+03, float 1.750000e+02], [2 x float] [float 4.625000e+03, float 1.750000e+02], [2 x float] [float 4.875000e+03, float 2.500000e+02], [2 x float] [float 5.125000e+03, float 3.500000e+02], [2 x float] [float 5.375000e+03, float 5.000000e+02], [2 x float] [float 5.625000e+03, float 6.750000e+02], [2 x float] [float 5.875000e+03, float 8.750000e+02], [2 x float] [float 6.125000e+03, float 1.000000e+03], [2 x float] [float 6.375000e+03, float 1.000000e+03]], align 16
 @.str.77 = private unnamed_addr constant [50 x i8] c"basic_string: construction from null is not valid\00", align 1
 @_ZTTNSt7__cxx1119basic_istringstreamIcSt11char_traitsIcESaIcEEE = external unnamed_addr constant [4 x ptr], align 8
 @_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE = external constant { [16 x ptr] }, align 8
@@ -607,23 +606,16 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.t, label %bb.g, label %.preheader.1.i
 
 bb.g:                                             ; preds = %.preheader.7.i, %.preheader.6.i, %.preheader.5.i, %.preheader.4.i, %.preheader.3.i, %.preheader.2.i, %.preheader.1.i, %.preheader.preheader.i
-  %.04263.lcssa.wide.i = phi i64 [ 0, %.preheader.preheader.i ], [ 1, %.preheader.1.i ], [ 2, %.preheader.2.i ], [ 3, %.preheader.3.i ], [ 4, %.preheader.4.i ], [ 5, %.preheader.5.i ], [ 6, %.preheader.6.i ], [ 7, %.preheader.7.i ] ; 2 uses
-  %.lcssa.i.a = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
-  %1 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %.04263.lcssa.wide.i
-  %2 = add nuw nsw i64 %.04263.lcssa.wide.i, 4294967295
-  %3 = and i64 %2, 4294967295
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %3 ; 2 uses
-  %5 = load float, ptr %4, align 8, !tbaa !169    ; 2 uses
-  %i.u = fsub nsz float %.lcssa.i.a, %5
-  %i.v = fsub nsz float %.241.i, %5
+  %.lcssa.i.a = phi float [ 1.750000e+02, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 2.500000e+02, %.preheader.2.i ], [ 3.500000e+02, %.preheader.3.i ], [ 5.000000e+02, %.preheader.4.i ], [ 6.750000e+02, %.preheader.5.i ], [ 8.750000e+02, %.preheader.6.i ], [ 1.000000e+03, %.preheader.7.i ]
+  %1 = phi float [ poison, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 1.750000e+02, %.preheader.2.i ], [ 2.500000e+02, %.preheader.3.i ], [ 3.500000e+02, %.preheader.4.i ], [ 5.000000e+02, %.preheader.5.i ], [ 6.750000e+02, %.preheader.6.i ], [ 8.750000e+02, %.preheader.7.i ]
+  %2 = phi float [ poison, %.preheader.preheader.i ], [ 4.375000e+03, %.preheader.1.i ], [ 4.625000e+03, %.preheader.2.i ], [ 4.875000e+03, %.preheader.3.i ], [ 5.125000e+03, %.preheader.4.i ], [ 5.375000e+03, %.preheader.5.i ], [ 5.625000e+03, %.preheader.6.i ], [ 5.875000e+03, %.preheader.7.i ] ; 2 uses
+  %.lcssa.i = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
+  %i.u = fsub nsz float %.lcssa.i, %2
+  %i.v = fsub nsz float %.241.i, %2
   %i.w = fdiv nsz float %i.v, %i.u                ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %7 = load float, ptr %6, align 4, !tbaa !169
   %i.x = fsub nsz float 1.000000e+00, %i.w
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  %9 = load float, ptr %8, align 4, !tbaa !169
-  %i.y = fmul nsz float %9, %i.x
-  %i.z = tail call nsz float @llvm.fmuladd.f32(float %i.w, float %7, float %i.y)
+  %i.y = fmul nsz float %1, %i.x
+  %i.z = tail call nsz float @llvm.fmuladd.f32(float %i.w, float %.lcssa.i.a, float %i.y)
   %i.aa = fptoui float %i.z to i32
   %i.ab = uitofp nsz i32 %i.aa to float
   br label %_Z22time_to_daynight_ratiofb.exit
@@ -1026,7 +1018,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_sESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit: ; preds = %.lr.ph, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 72) #26
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !170
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !169
 
 ._crit_edge:                                      ; preds = %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_sESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS8_E.exit, %bb.a
   ret void
@@ -1047,13 +1039,13 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !106  ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.07, i64 32
   %i.f = getelementptr inbounds nuw i8, ptr %.07, i64 64
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !174  ; 3 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !173  ; 3 uses
   %.not.i.i.i.i.i.i.i = icmp eq ptr %i.g, null
   br i1 %.not.i.i.i.i.i.i.i, label %_ZN12ToolGroupCapD2Ev.exit.i.i.i, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
   %i.h = getelementptr inbounds nuw i8, ptr %.07, i64 80
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !175
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !174
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = ptrtoint ptr %i.g to i64
   %i.l = sub i64 %i.j, %i.k
@@ -1075,7 +1067,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12ToolGroupCapESt10_Select1stIS9_ESt4lessIS5_ESaIS9_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS9_E.exit: ; preds = %_ZN12ToolGroupCapD2Ev.exit.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 96) #26
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !171
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !170
 
 ._crit_edge:                                      ; preds = %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12ToolGroupCapESt10_Select1stIS9_ESt4lessIS5_ESaIS9_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS9_E.exit, %bb.a
   ret void
@@ -1161,13 +1153,13 @@ bb.e:                                             ; preds = %.lr.ph
   %spec.select = add nuw i64 %.128, 1
   %i.q = add i64 %spec.select, %i.p               ; 3 uses
   %i.r = icmp ult i64 %i.q, %1
-  br i1 %i.r, label %.lr.ph, label %.backedge, !llvm.loop !176
+  br i1 %i.r, label %.lr.ph, label %.backedge, !llvm.loop !175
 
 .backedge:                                        ; preds = %.lr.ph, %bb.e, %bb.c, %bb.d, %bb.h
   %.3.sink = phi i64 [ %.031, %bb.h ], [ %i.f, %bb.c ], [ %i.k, %bb.d ], [ %i.q, %bb.e ], [ %.128, %.lr.ph ]
   %i.s = add i64 %.3.sink, 1                      ; 2 uses
   %i.t = icmp ult i64 %i.s, %1
-  br i1 %i.t, label %.lr.ph32, label %._crit_edge, !llvm.loop !177
+  br i1 %i.t, label %.lr.ph32, label %._crit_edge, !llvm.loop !176
 
 bb.f:                                             ; preds = %.lr.ph32
   %i.u = load i64, ptr %i.b, align 8, !tbaa !60   ; 4 uses
@@ -1479,13 +1471,12 @@ attributes #28 = { nounwind willreturn memory(read) }
 !166 = !{!165, !45, i64 32}
 !167 = !{!"short", !8, i64 0}
 !168 = !{!167, !167, i64 0}
-!169 = !{!78, !78, i64 0}
+!169 = distinct !{!169, !91}
 !170 = distinct !{!170, !91}
-!171 = distinct !{!171, !91}
-!172 = !{!"p1 _ZTSSt4pairIifE", !12, i64 0}
-!173 = !{!"_ZTSNSt12_Vector_baseISt4pairIifESaIS1_EE17_Vector_impl_dataE", !172, i64 0, !172, i64 8, !172, i64 16}
-!174 = !{!173, !172, i64 0}
-!175 = !{!173, !172, i64 16}
+!171 = !{!"p1 _ZTSSt4pairIifE", !12, i64 0}
+!172 = !{!"_ZTSNSt12_Vector_baseISt4pairIifESaIS1_EE17_Vector_impl_dataE", !171, i64 0, !171, i64 8, !171, i64 16}
+!173 = !{!172, !171, i64 0}
+!174 = !{!172, !171, i64 16}
+!175 = distinct !{!175, !91}
 !176 = distinct !{!176, !91}
-!177 = distinct !{!177, !91}
 end_hunk_2

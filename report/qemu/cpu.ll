@@ -204,13 +204,12 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not34.1.i8, label %.critedge.1.i, label %.lr.ph.1.i
 
 bb.d:                                             ; preds = %.critedge.i, %.critedge.1.i
-  %.lcssa.i = phi ptr [ @builtin_avx10_defs, %.critedge.i ], [ getelementptr inbounds nuw (i8, ptr @builtin_avx10_defs, i64 24), %.critedge.1.i ] ; 2 uses
+  %5 = phi i8 [ 0, %.critedge.i ], [ 1, %.critedge.1.i ]
+  %.lcssa.i = phi ptr [ @builtin_avx10_defs, %.critedge.i ], [ getelementptr inbounds nuw (i8, ptr @builtin_avx10_defs, i64 24), %.critedge.1.i ]
   %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 30592
   store i8 %i.d, ptr %i.ab, align 16
-  %5 = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 9
-  %6 = load i8, ptr %5, align 1
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 30593
-  store i8 %6, ptr %i.ac, align 1
+  store i8 %5, ptr %i.ac, align 1
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.d, %.critedge.1.i

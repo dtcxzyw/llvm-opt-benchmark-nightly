@@ -202,7 +202,8 @@ bb.fg:                                            ; preds = %bb.m
   br label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fg, %bb.ff, %bb.fe, %bb.m
-  %.sroa.0114.0.i = phi ptr [ %.683.i, %bb.fg ], [ %..i, %bb.fe ], [ @38, %bb.ff ], [ @23, %bb.m ] ; 2 uses
+  %1 = phi i1 [ false, %bb.fg ], [ false, %bb.fe ], [ true, %bb.ff ], [ false, %bb.m ]
+  %.sroa.0114.0.i = phi ptr [ %.683.i, %bb.fg ], [ %..i, %bb.fe ], [ @38, %bb.ff ], [ @23, %bb.m ]
   %.sroa.018.0.i = phi ptr [ %.684.i, %bb.fg ], [ %.680.i, %bb.fe ], [ null, %bb.ff ], [ null, %bb.m ] ; 2 uses
   %.sroa.016.0.i = phi ptr [ %i.dv, %bb.fg ], [ %i.dv, %bb.fe ], [ %i.dv, %bb.ff ], [ null, %bb.m ] ; 9 uses
   %.sroa.014.0.i = phi ptr [ %i.du, %bb.fg ], [ %i.du, %bb.fe ], [ %i.du, %bb.ff ], [ null, %bb.m ] ; 2 uses
@@ -605,8 +606,6 @@ bb.ii:                                            ; preds = %bb.ie
           to label %.body185.i unwind label %bb.ev, !noalias !603
 
 bb.ij:                                            ; preds = %bb.ih, %bb.id
-  %lhsc.i = load i8, ptr %.sroa.0114.0.i, align 1, !noalias !603
-  %1 = icmp eq i8 %lhsc.i, 105
   br i1 %1, label %bb.il, label %bb.ik
 
 bb.ik:                                            ; preds = %bb.ip, %bb.ij

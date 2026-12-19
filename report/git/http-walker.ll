@@ -48,7 +48,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.27 = private unnamed_addr constant [6 x i8] c"https\00", align 1
 @.str.28 = private unnamed_addr constant [4 x i8] c"ftp\00", align 1
 @.str.29 = private unnamed_addr constant [5 x i8] c"ftps\00", align 1
-@__const.is_alternate_allowed.protocols = private unnamed_addr constant [4 x ptr] [ptr @.str.26, ptr @.str.27, ptr @.str.28, ptr @.str.29], align 16
 @http_follow_config = external local_unnamed_addr global i32, align 4
 @.str.30 = private unnamed_addr constant [47 x i8] c"alternate disabled by http.followRedirects: %s\00", align 1
 @.str.31 = private unnamed_addr constant [45 x i8] c"ignoring alternate with unknown protocol: %s\00", align 1
@@ -451,10 +450,8 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.fx, label %bb.as, label %.loopexit.thread.i.thread
 
 bb.as:                                            ; preds = %bb.ar, %bb.ao, %bb.al, %bb.ai
-  %.lcssa.i = phi i64 [ 0, %bb.ai ], [ 1, %bb.al ], [ 2, %bb.ao ], [ 3, %bb.ar ]
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @__const.is_alternate_allowed.protocols, i64 %.lcssa.i
-  %3 = load ptr, ptr %2, align 8, !tbaa !156
-  %i.fy = call i32 @is_transport_allowed(ptr noundef %3, i32 noundef 0) #10
+  %2 = phi ptr [ @.str.26, %bb.ai ], [ @.str.27, %bb.al ], [ @.str.28, %bb.ao ], [ @.str.29, %bb.ar ]
+  %i.fy = call i32 @is_transport_allowed(ptr noundef nonnull %2, i32 noundef 0) #10
   %.not13.i = icmp eq i32 %i.fy, 0
   br i1 %.not13.i, label %.loopexit.thread.i.thread, label %is_alternate_allowed.exit
 
@@ -846,5 +843,4 @@ attributes #13 = { cold nounwind }
 !153 = !{!83, !81, i64 24}
 !154 = !{!44, !44, i64 0}
 !155 = !{!64, !44, i64 0}
-!156 = !{!14, !14, i64 0}
 end_hunk_1

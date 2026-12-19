@@ -10,11 +10,10 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.2 = private unnamed_addr constant [5 x i8] c"EXIF\00", align 1
 @.str.3 = private unnamed_addr constant [4 x i8] c"GPS\00", align 1
 @.str.4 = private unnamed_addr constant [17 x i8] c"Interoperability\00", align 1
-@ExifIfdTable = internal unnamed_addr constant [6 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.1 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.2 }, { i32, [4 x i8], ptr } { i32 3, [4 x i8] zeroinitializer, ptr @.str.3 }, { i32, [4 x i8], ptr } { i32 4, [4 x i8] zeroinitializer, ptr @.str.4 }, { i32, [4 x i8], ptr } zeroinitializer], align 16
-@switch.table.exif_ifd_get_name = private unnamed_addr constant [5 x ptr] [ptr @ExifIfdTable, ptr getelementptr inbounds nuw (i8, ptr @ExifIfdTable, i64 16), ptr getelementptr inbounds nuw (i8, ptr @ExifIfdTable, i64 32), ptr getelementptr inbounds nuw (i8, ptr @ExifIfdTable, i64 48), ptr getelementptr inbounds nuw (i8, ptr @ExifIfdTable, i64 64)], align 8
+@switch.table.exif_ifd_get_name = private unnamed_addr constant [5 x ptr] [ptr @.str, ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr @.str.4], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define ptr @exif_ifd_get_name(i32 noundef %0) local_unnamed_addr #0 {
+define noundef ptr @exif_ifd_get_name(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = icmp ult i32 %0, 5
   br i1 %i.a, label %switch.lookup, label %bb.b
@@ -26,10 +25,8 @@ switch.lookup:                                    ; preds = %bb.a
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %switch.lookup
-  %.lcssa = phi ptr [ %switch.load, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @ExifIfdTable, i64 80), %bb.a ]
-  %1 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %2 = load ptr, ptr %1, align 8, !tbaa !11
-  ret ptr %2
+  %.lcssa = phi ptr [ %switch.load, %switch.lookup ], [ null, %bb.a ]
+  ret ptr %.lcssa
 }
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -46,8 +43,4 @@ attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{!"any pointer", !4, i64 0}
-!9 = !{!"p1 omnipotent char", !8, i64 0}
-!10 = !{!"", !5, i64 0, !9, i64 8}
-!11 = !{!10, !9, i64 8}
 end_hunk_0

@@ -7,14 +7,12 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 %struct.anon = type { i64, [20 x i8] }
-%struct.anon.0 = type { ptr, i16 }
 
 @_ZZN6LibRaw18GetNormalizedModelEvE6unique = internal constant [81 x %struct.anon] [%struct.anon { i64 1042, [20 x i8] c"EOS M50\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2065, [20 x i8] c"EOS M6 Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2066, [20 x i8] c"EOS M200\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 18087936, [20 x i8] c"EOS D30\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 23494656, [20 x i8] c"EOS D60\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 57933824, [20 x i8] c"EOS M3\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 58982400, [20 x i8] c"EOS M10\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 60030976, [20 x i8] c"EOS M5\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 60293120, [20 x i8] c"EOS M100\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 67567616, [20 x i8] c"EOS M6\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 1073742360, [20 x i8] c"EOS R5 C\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147483649, [20 x i8] c"EOS-1D\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484007, [20 x i8] c"EOS-1Ds\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484008, [20 x i8] c"EOS 10D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484009, [20 x i8] c"EOS-1D Mark III\00\00\00\00\00" }, %struct.anon { i64 2147484016, [20 x i8] c"EOS 300D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484020, [20 x i8] c"EOS-1D Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484021, [20 x i8] c"EOS 20D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484022, [20 x i8] c"EOS 450D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484040, [20 x i8] c"EOS-1Ds Mark II\00\00\00\00\00" }, %struct.anon { i64 2147484041, [20 x i8] c"EOS 350D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484048, [20 x i8] c"EOS 40D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484179, [20 x i8] c"EOS 5D\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484181, [20 x i8] c"EOS-1Ds Mark III\00\00\00\00" }, %struct.anon { i64 2147484184, [20 x i8] c"EOS 5D Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484210, [20 x i8] c"EOS-1D Mark II N\00\00\00\00" }, %struct.anon { i64 2147484212, [20 x i8] c"EOS 30D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484214, [20 x i8] c"EOS 400D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484240, [20 x i8] c"EOS 7D\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484242, [20 x i8] c"EOS 500D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484244, [20 x i8] c"EOS 1000D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484257, [20 x i8] c"EOS 50D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484265, [20 x i8] c"EOS-1D X\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484272, [20 x i8] c"EOS 550D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484289, [20 x i8] c"EOS-1D Mark IV\00\00\00\00\00\00" }, %struct.anon { i64 2147484293, [20 x i8] c"EOS 5D Mark III\00\00\00\00\00" }, %struct.anon { i64 2147484294, [20 x i8] c"EOS 600D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484295, [20 x i8] c"EOS 60D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484296, [20 x i8] c"EOS 1100D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484297, [20 x i8] c"EOS 7D Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484417, [20 x i8] c"EOS 650D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484418, [20 x i8] c"EOS 6D\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484452, [20 x i8] c"EOS-1D C\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484453, [20 x i8] c"EOS 70D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484454, [20 x i8] c"EOS 700D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484455, [20 x i8] c"EOS 1200D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484456, [20 x i8] c"EOS-1D X Mark II\00\00\00\00" }, %struct.anon { i64 2147484465, [20 x i8] c"EOS M\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484486, [20 x i8] c"EOS 100D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484487, [20 x i8] c"EOS 760D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484489, [20 x i8] c"EOS 5D Mark IV\00\00\00\00\00\00" }, %struct.anon { i64 2147484496, [20 x i8] c"EOS 80D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484501, [20 x i8] c"EOS M2\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484546, [20 x i8] c"EOS 5DS\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484563, [20 x i8] c"EOS 750D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484673, [20 x i8] c"EOS 5DS R\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484676, [20 x i8] c"EOS 1300D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484677, [20 x i8] c"EOS 800D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484678, [20 x i8] c"EOS 6D Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484680, [20 x i8] c"EOS 77D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484695, [20 x i8] c"EOS 200D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484705, [20 x i8] c"EOS R5\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484706, [20 x i8] c"EOS 3000D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484708, [20 x i8] c"EOS R\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484712, [20 x i8] c"EOS-1D X Mark III\00\00\00" }, %struct.anon { i64 2147484722, [20 x i8] c"EOS 1500D\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484723, [20 x i8] c"EOS RP\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484725, [20 x i8] c"EOS 850D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484726, [20 x i8] c"EOS 250D\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484727, [20 x i8] c"EOS 90D\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484752, [20 x i8] c"EOS R3\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484755, [20 x i8] c"EOS R6\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484772, [20 x i8] c"EOS R7\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484773, [20 x i8] c"EOS R10\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484776, [20 x i8] c"EOS M50 Mark II\00\00\00\00\00" }, %struct.anon { i64 2147484800, [20 x i8] c"EOS R50\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484801, [20 x i8] c"EOS R6 Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484807, [20 x i8] c"EOS R8\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484821, [20 x i8] c"EOS R1\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 2147484822, [20 x i8] c"EOS R5 Mark II\00\00\00\00\00\00" }, %struct.anon { i64 2147484824, [20 x i8] c"EOS R100\00\00\00\00\00\00\00\00\00\00\00\00" }], align 16
 @_ZZN6LibRaw18GetNormalizedModelEvE7sonique = internal constant [105 x %struct.anon] [%struct.anon { i64 2, [20 x i8] c"DSC-R1\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 256, [20 x i8] c"DSLR-A100\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 257, [20 x i8] c"DSLR-A900\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 258, [20 x i8] c"DSLR-A700\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 259, [20 x i8] c"DSLR-A200\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 260, [20 x i8] c"DSLR-A350\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 261, [20 x i8] c"DSLR-A300\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 262, [20 x i8] c"DSLR-A900\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 263, [20 x i8] c"DSLR-A380\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 264, [20 x i8] c"DSLR-A330\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 265, [20 x i8] c"DSLR-A230\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 266, [20 x i8] c"DSLR-A290\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 269, [20 x i8] c"DSLR-A850\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 270, [20 x i8] c"DSLR-A850\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 273, [20 x i8] c"DSLR-A550\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 274, [20 x i8] c"DSLR-A500\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 275, [20 x i8] c"DSLR-A450\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 278, [20 x i8] c"NEX-5\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 279, [20 x i8] c"NEX-3\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 280, [20 x i8] c"SLT-A33\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 281, [20 x i8] c"SLT-A55\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 282, [20 x i8] c"DSLR-A560\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 283, [20 x i8] c"DSLR-A580\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 284, [20 x i8] c"NEX-C3\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 285, [20 x i8] c"SLT-A35\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 286, [20 x i8] c"SLT-A65\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 287, [20 x i8] c"SLT-A77\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 288, [20 x i8] c"NEX-5N\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 289, [20 x i8] c"NEX-7\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 290, [20 x i8] c"NEX-VG20\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 291, [20 x i8] c"SLT-A37\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 292, [20 x i8] c"SLT-A57\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 293, [20 x i8] c"NEX-F3\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 294, [20 x i8] c"SLT-A99\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 295, [20 x i8] c"NEX-6\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 296, [20 x i8] c"NEX-5R\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 297, [20 x i8] c"DSC-RX100\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 298, [20 x i8] c"DSC-RX1\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 299, [20 x i8] c"NEX-VG900\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 300, [20 x i8] c"NEX-VG30\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 302, [20 x i8] c"ILCE-3000\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 303, [20 x i8] c"SLT-A58\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 305, [20 x i8] c"NEX-3N\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 306, [20 x i8] c"ILCE-7\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 307, [20 x i8] c"NEX-5T\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 308, [20 x i8] c"DSC-RX100M2\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 309, [20 x i8] c"DSC-RX10\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 310, [20 x i8] c"DSC-RX1R\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 311, [20 x i8] c"ILCE-7R\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 312, [20 x i8] c"ILCE-6000\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 313, [20 x i8] c"ILCE-5000\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 317, [20 x i8] c"DSC-RX100M3\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 318, [20 x i8] c"ILCE-7S\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 319, [20 x i8] c"ILCA-77M2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 339, [20 x i8] c"ILCE-5100\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 340, [20 x i8] c"ILCE-7M2\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 341, [20 x i8] c"DSC-RX100M4\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 342, [20 x i8] c"DSC-RX10M2\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 344, [20 x i8] c"DSC-RX1RM2\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 346, [20 x i8] c"ILCE-QX1\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 347, [20 x i8] c"ILCE-7RM2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 350, [20 x i8] c"ILCE-7SM2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 353, [20 x i8] c"ILCA-68\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 354, [20 x i8] c"ILCA-99M2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 355, [20 x i8] c"DSC-RX10M3\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 356, [20 x i8] c"DSC-RX100M5\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 357, [20 x i8] c"ILCE-6300\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 358, [20 x i8] c"ILCE-9\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 360, [20 x i8] c"ILCE-6500\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 362, [20 x i8] c"ILCE-7RM3\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 363, [20 x i8] c"ILCE-7M3\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 364, [20 x i8] c"DSC-RX0\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 365, [20 x i8] c"DSC-RX10M4\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 366, [20 x i8] c"DSC-RX100M6\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 367, [20 x i8] c"DSC-HX99\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 369, [20 x i8] c"DSC-RX100M5A\00\00\00\00\00\00\00\00" }, %struct.anon { i64 371, [20 x i8] c"ILCE-6400\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 372, [20 x i8] c"DSC-RX0M2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 373, [20 x i8] c"DSC-HX95\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 374, [20 x i8] c"DSC-RX100M7\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 375, [20 x i8] c"ILCE-7RM4\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 376, [20 x i8] c"ILCE-9M2\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 378, [20 x i8] c"ILCE-6600\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 379, [20 x i8] c"ILCE-6100\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 380, [20 x i8] c"ZV-1\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 381, [20 x i8] c"ILCE-7C\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 382, [20 x i8] c"ZV-E10\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 383, [20 x i8] c"ILCE-7SM3\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 384, [20 x i8] c"ILCE-1\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 400, [20 x i8] c"ILCE-1M2\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 385, [20 x i8] c"ILME-FX3\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 386, [20 x i8] c"ILCE-7RM3A\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 387, [20 x i8] c"ILCE-7RM4A\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 388, [20 x i8] c"ILCE-7M4\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 390, [20 x i8] c"ILCE-7RM5\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 391, [20 x i8] c"ILME-FX30\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 392, [20 x i8] c"ILCE-9M3\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 393, [20 x i8] c"ZV-E1\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 394, [20 x i8] c"ILCE-6700\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 395, [20 x i8] c"ZV-1M2\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 396, [20 x i8] c"ILCE-7CR\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 397, [20 x i8] c"ILCE-7CM2\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 398, [20 x i8] c"ILX-LR1\00\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 399, [20 x i8] c"ZV-E10M2\00\00\00\00\00\00\00\00\00\00\00\00" }, %struct.anon { i64 406, [20 x i8] c"ILME-FX2\00\00\00\00\00\00\00\00\00\00\00\00" }], align 16
 @_ZZN6LibRaw18GetNormalizedModelEvE4orig = internal unnamed_addr global ptr null, align 8
 @_ZZN6LibRaw18GetNormalizedModelEvE9fujialias = internal constant [37 x [16 x i8]] [[16 x i8] c"@DBP for GX680\00\00", [16 x i8] c"DX-2000\00\00\00\00\00\00\00\00\00", [16 x i8] c"@F500EXR\00\00\00\00\00\00\00\00", [16 x i8] c"F505EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@F600EXR\00\00\00\00\00\00\00\00", [16 x i8] c"F605EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@F770EXR\00\00\00\00\00\00\00\00", [16 x i8] c"F775EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@HS10\00\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"HS10 HS11\00\00\00\00\00\00\00", [16 x i8] c"@HS20EXR\00\00\00\00\00\00\00\00", [16 x i8] c"HS22EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@HS30EXR\00\00\00\00\00\00\00\00", [16 x i8] c"HS33EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"HS35EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S5100\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"S5500\00\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S5200\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"S5600\00\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S6000fd\00\00\00\00\00\00\00\00", [16 x i8] c"S6500fd\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S9000\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"S9500\00\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S9100\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"S9600\00\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"@S200EXR\00\00\00\00\00\00\00\00", [16 x i8] c"S205EXR\00\00\00\00\00\00\00\00\00", [16 x i8] c"@X-T1 IR\00\00\00\00\00\00\00\00", [16 x i8] c"X-T1IR\00\00\00\00\00\00\00\00\00\00", [16 x i8] c"@GFX 100 II\00\00\00\00\00", [16 x i8] c"GFX100 II\00\00\00\00\00\00\00", [16 x i8] c"@GFX 100S II\00\00\00\00", [16 x i8] c"GFX100S II\00\00\00\00\00\00", [16 x i8] c"@GFX 100S\00\00\00\00\00\00\00", [16 x i8] c"GFX100S\00\00\00\00\00\00\00\00\00", [16 x i8] c"@GFX 50S II\00\00\00\00\00", [16 x i8] c"GFX50S II\00\00\00\00\00\00\00"], align 16
 @_ZZN6LibRaw18GetNormalizedModelEvE10kodakalias = internal constant [24 x [16 x i8]] [[16 x i8] c"@DCS Pro 14N\00\00\00\00", [16 x i8] c"Camerz ZDS 14\00\00\00", [16 x i8] c"@DCS720X\00\00\00\00\00\00\00\00", [16 x i8] c"SCS2000\00\00\00\00\00\00\00\00\00", [16 x i8] c"@DCS520C\00\00\00\00\00\00\00\00", [16 x i8] c"EOS D2000C\00\00\00\00\00\00", [16 x i8] c"EOS D2000\00\00\00\00\00\00\00", [16 x i8] c"@DCS560C\00\00\00\00\00\00\00\00", [16 x i8] c"EOS D6000C\00\00\00\00\00\00", [16 x i8] c"EOS D6000\00\00\00\00\00\00\00", [16 x i8] c"@DCS460M\00\00\00\00\00\00\00\00", [16 x i8] c"DCS460A\00\00\00\00\00\00\00\00\00", [16 x i8] c"@DCS460\00\00\00\00\00\00\00\00\00", [16 x i8] c"DCS460C\00\00\00\00\00\00\00\00\00", [16 x i8] c"DCS460D\00\00\00\00\00\00\00\00\00", [16 x i8] c"@DCS465\00\00\00\00\00\00\00\00\00", [16 x i8] c"DCS465C\00\00\00\00\00\00\00\00\00", [16 x i8] c"DCS465D\00\00\00\00\00\00\00\00\00", [16 x i8] c"@EOSDCS1\00\00\00\00\00\00\00\00", [16 x i8] c"EOSDCS1B\00\00\00\00\00\00\00\00", [16 x i8] c"EOSDCS1C\00\00\00\00\00\00\00\00", [16 x i8] c"@EOSDCS3\00\00\00\00\00\00\00\00", [16 x i8] c"EOSDCS3B\00\00\00\00\00\00\00\00", [16 x i8] c"EOSDCS3C\00\00\00\00\00\00\00\00"], align 16
-@_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts = internal unnamed_addr constant [9 x %struct.anon.0] [%struct.anon.0 { ptr @.str, i16 42 }, %struct.anon.0 { ptr @.str.1, i16 5 }, %struct.anon.0 { ptr @.str.2, i16 5 }, %struct.anon.0 { ptr @.str.3, i16 27 }, %struct.anon.0 { ptr @.str.4, i16 5 }, %struct.anon.0 { ptr @.str.5, i16 27 }, %struct.anon.0 { ptr @.str.6, i16 10 }, %struct.anon.0 { ptr @.str.7, i16 42 }, %struct.anon.0 { ptr @.str.8, i16 5 }], align 16
 @.str = private unnamed_addr constant [7 x i8] c"DCS465\00", align 1
 @.str.1 = private unnamed_addr constant [5 x i8] c"DCS5\00", align 1
 @.str.2 = private unnamed_addr constant [14 x i8] c"DCS Pro SLR/c\00", align 1
@@ -417,10 +415,8 @@ bb.hc:                                            ; preds = %bb.hb
   br i1 %.not232.8, label %bb.hd, label %.thread273
 
 bb.hd:                                            ; preds = %bb.hc, %bb.hb, %bb.ha, %bb.gz, %bb.gy, %bb.gx, %bb.gw, %bb.gv, %bb.gu
-  %.lcssa = phi ptr [ @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, %bb.gu ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 16), %bb.gv ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 32), %bb.gw ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 48), %bb.gx ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 64), %bb.gy ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 80), %bb.gz ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 96), %bb.ha ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 112), %bb.hb ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6LibRaw18GetNormalizedModelEvE12Kodak_mounts, i64 128), %bb.hc ]
-  %1 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %2 = load i16, ptr %1, align 8, !tbaa !108
-  store i16 %2, ptr %i.rw, align 2, !tbaa !90
+  %1 = phi i16 [ 42, %bb.gu ], [ 5, %bb.gv ], [ 5, %bb.gw ], [ 27, %bb.gx ], [ 5, %bb.gy ], [ 27, %bb.gz ], [ 10, %bb.ha ], [ 42, %bb.hb ], [ 5, %bb.hc ]
+  store i16 %1, ptr %i.rw, align 2, !tbaa !90
   br label %.thread273
 
 bb.he:                                            ; preds = %bb.fq
@@ -605,7 +601,7 @@ bb.ie:                                            ; preds = %bb.id, %bb.ic
   %i.tv = getelementptr inbounds nuw i8, ptr %0, i64 1354
   store i16 43, ptr %i.tv, align 2, !tbaa !90
   %i.tw = getelementptr inbounds nuw i8, ptr %0, i64 3600
-  store i16 1, ptr %i.tw, align 8, !tbaa !109
+  store i16 1, ptr %i.tw, align 8, !tbaa !107
   br label %.thread273
 
 bb.if:                                            ; preds = %bb.fq
@@ -664,7 +660,7 @@ bb.in:                                            ; preds = %.thread273
 
 bb.io:                                            ; preds = %bb.in
   %i.uj = getelementptr inbounds nuw i8, ptr %0, i64 2040
-  %i.uk = load i16, ptr %i.uj, align 8, !tbaa !110 ; 2 uses
+  %i.uk = load i16, ptr %i.uj, align 8, !tbaa !108 ; 2 uses
   %.not249 = icmp eq i16 %i.uk, 0
   br i1 %.not249, label %.thread275thread-pre-split, label %bb.ip
 
@@ -714,7 +710,7 @@ bb.is:                                            ; preds = %bb.ir
 
 bb.it:                                            ; preds = %.thread275
   %i.vb = getelementptr inbounds nuw i8, ptr %0, i64 632
-  %i.vc = load ptr, ptr %i.vb, align 8, !tbaa !111 ; 4 uses
+  %i.vc = load ptr, ptr %i.vb, align 8, !tbaa !109 ; 4 uses
   %.not250 = icmp eq ptr %i.vc, null
   br i1 %.not250, label %.thread276, label %bb.iu
 
@@ -848,10 +844,10 @@ declare i32 @strcasecmp(ptr noundef captures(none), ptr noundef captures(none)) 
 define void @_ZN6LibRaw22SetStandardIlluminantsEjPKc(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(768512) %0, i32 noundef %1, ptr nofree noundef readnone captures(none) %2) local_unnamed_addr #5 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 187496 ; 4 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !113
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !111
   %.not = icmp eq i32 %i.b, 0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 187560 ; 3 uses
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !113  ; 3 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !111  ; 3 uses
   br i1 %.not, label %bb.b, label %.critedge.thread
 
 bb.b:                                             ; preds = %bb.a
@@ -869,7 +865,7 @@ bb.c:                                             ; preds = %.loopexit34.1, %.pr
   %.pr58 = phi i32 [ 0, %.preheader37 ], [ %.pr57.1, %.loopexit34.1 ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.preheader37 ], [ %indvars.iv.next.1, %.loopexit34.1 ] ; 3 uses
   %i.i = getelementptr inbounds nuw [20 x i8], ptr %i.g, i64 %indvars.iv ; 3 uses
-  %i.j = load float, ptr %i.i, align 8, !tbaa !114 ; 3 uses
+  %i.j = load float, ptr %i.i, align 8, !tbaa !112 ; 3 uses
   %i.k = fcmp reassoc nsz arcp contract afn une float %i.j, 0.000000e+00
   br i1 %i.k, label %bb.d, label %.critedge
 
@@ -879,9 +875,9 @@ bb.d:                                             ; preds = %bb.c
 
 .preheader33.preheader:                           ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 4
-  %i.n = load <4 x float>, ptr %i.m, align 4, !tbaa !114
+  %i.n = load <4 x float>, ptr %i.m, align 4, !tbaa !112
   %i.o = fptosi <4 x float> %i.n to <4 x i32>     ; 2 uses
-  store <4 x i32> %i.o, ptr %i.a, align 8, !tbaa !113
+  store <4 x i32> %i.o, ptr %i.a, align 8, !tbaa !111
   %i.p = extractelement <4 x i32> %i.o, i64 0
   br label %.loopexit34
 
@@ -891,9 +887,9 @@ bb.e:                                             ; preds = %bb.d
 
 .preheader35.preheader:                           ; preds = %bb.e
   %i.r = getelementptr inbounds nuw i8, ptr %i.i, i64 4
-  %i.s = load <4 x float>, ptr %i.r, align 4, !tbaa !114
+  %i.s = load <4 x float>, ptr %i.r, align 4, !tbaa !112
   %i.t = fptosi <4 x float> %i.s to <4 x i32>     ; 2 uses
-  store <4 x i32> %i.t, ptr %i.c, align 8, !tbaa !113
+  store <4 x i32> %i.t, ptr %i.c, align 8, !tbaa !111
   %i.u = extractelement <4 x i32> %i.t, i64 0
   br label %.loopexit34
 
@@ -902,7 +898,7 @@ bb.e:                                             ; preds = %bb.d
   %.pr57 = phi i32 [ %.pr58, %.preheader35.preheader ], [ %i.p, %.preheader33.preheader ], [ %.pr58, %bb.e ] ; 3 uses
   %i.w = getelementptr inbounds nuw [20 x i8], ptr %i.g, i64 %indvars.iv ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 20
-  %i.y = load float, ptr %i.x, align 4, !tbaa !114 ; 3 uses
+  %i.y = load float, ptr %i.x, align 4, !tbaa !112 ; 3 uses
   %i.z = fcmp reassoc nsz arcp contract afn une float %i.y, 0.000000e+00
   br i1 %i.z, label %bb.f, label %.critedge
 
@@ -916,17 +912,17 @@ bb.g:                                             ; preds = %bb.f
 
 .preheader35.preheader.1:                         ; preds = %bb.g
   %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 24
-  %i.ad = load <4 x float>, ptr %i.ac, align 8, !tbaa !114
+  %i.ad = load <4 x float>, ptr %i.ac, align 8, !tbaa !112
   %i.ae = fptosi <4 x float> %i.ad to <4 x i32>   ; 2 uses
-  store <4 x i32> %i.ae, ptr %i.c, align 8, !tbaa !113
+  store <4 x i32> %i.ae, ptr %i.c, align 8, !tbaa !111
   %i.af = extractelement <4 x i32> %i.ae, i64 0
   br label %.loopexit34.1
 
 .preheader33.preheader.1:                         ; preds = %bb.f
   %i.ag = getelementptr inbounds nuw i8, ptr %i.w, i64 24
-  %i.ah = load <4 x float>, ptr %i.ag, align 8, !tbaa !114
+  %i.ah = load <4 x float>, ptr %i.ag, align 8, !tbaa !112
   %i.ai = fptosi <4 x float> %i.ah to <4 x i32>   ; 2 uses
-  store <4 x i32> %i.ai, ptr %i.a, align 8, !tbaa !113
+  store <4 x i32> %i.ai, ptr %i.a, align 8, !tbaa !111
   %i.aj = extractelement <4 x i32> %i.ai, i64 0
   br label %.loopexit34.1
 
@@ -935,7 +931,7 @@ bb.g:                                             ; preds = %bb.f
   %.pr57.1 = phi i32 [ %.pr57, %.preheader35.preheader.1 ], [ %i.aj, %.preheader33.preheader.1 ], [ %.pr57, %bb.g ] ; 2 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %exitcond.not.1 = icmp eq i64 %indvars.iv.next.1, 64
-  br i1 %exitcond.not.1, label %.critedge, label %bb.c, !llvm.loop !112
+  br i1 %exitcond.not.1, label %.critedge, label %bb.c, !llvm.loop !110
 
 .critedge:                                        ; preds = %.loopexit34.1, %.loopexit34, %bb.c
   %i.al = phi i32 [ %i.ak, %.loopexit34.1 ], [ %i.h, %bb.c ], [ %i.v, %.loopexit34 ] ; 2 uses
@@ -946,13 +942,13 @@ bb.g:                                             ; preds = %bb.f
 .critedge.thread61:                               ; preds = %bb.b, %.critedge
   %i.an = phi i32 [ %i.al, %.critedge ], [ %i.d, %bb.b ] ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 187272 ; 2 uses
-  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !113
+  %i.ap = load i32, ptr %i.ao, align 8, !tbaa !111
   %.not28 = icmp eq i32 %i.ap, 0
   br i1 %.not28, label %.critedge.thread, label %.preheader32.preheader
 
 .preheader32.preheader:                           ; preds = %.critedge.thread61
-  %i.aq = load <4 x i32>, ptr %i.ao, align 8, !tbaa !113
-  store <4 x i32> %i.aq, ptr %i.a, align 8, !tbaa !113
+  %i.aq = load <4 x i32>, ptr %i.ao, align 8, !tbaa !111
+  store <4 x i32> %i.aq, ptr %i.a, align 8, !tbaa !111
   br label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %bb.a, %.preheader32.preheader, %.critedge.thread61, %.critedge
@@ -963,13 +959,13 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.critedge.thread
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 187432 ; 2 uses
-  %i.au = load i32, ptr %i.at, align 8, !tbaa !113
+  %i.au = load i32, ptr %i.at, align 8, !tbaa !111
   %.not30 = icmp eq i32 %i.au, 0
   br i1 %.not30, label %.loopexit, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.h
-  %i.av = load <4 x i32>, ptr %i.at, align 8, !tbaa !113
-  store <4 x i32> %i.av, ptr %i.as, align 8, !tbaa !113
+  %i.av = load <4 x i32>, ptr %i.at, align 8, !tbaa !111
+  store <4 x i32> %i.av, ptr %i.as, align 8, !tbaa !111
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader.preheader, %bb.h, %.critedge.thread
@@ -1104,12 +1100,10 @@ attributes #9 = { nounwind }
 !104 = !{!33, !33, i64 0}
 !105 = !{!88, !8, i64 540}
 !106 = !{!88, !8, i64 544}
-!107 = !{!"_ZTSZN6LibRaw18GetNormalizedModelEvE3$_1", !33, i64 0, !30, i64 8}
-!108 = !{!107, !30, i64 8}
-!109 = !{!88, !30, i64 3600}
-!110 = !{!88, !30, i64 2040}
-!111 = !{!88, !33, i64 632}
-!112 = distinct !{!112, !12}
-!113 = !{!8, !8, i64 0}
-!114 = !{!11, !11, i64 0}
+!107 = !{!88, !30, i64 3600}
+!108 = !{!88, !30, i64 2040}
+!109 = !{!88, !33, i64 632}
+!110 = distinct !{!110, !12}
+!111 = !{!8, !8, i64 0}
+!112 = !{!11, !11, i64 0}
 end_hunk_1

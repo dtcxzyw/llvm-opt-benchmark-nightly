@@ -204,7 +204,7 @@ declare i32 @sigaction(i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr
 define internal void @_ZN5nglog12_GLOBAL__N_120FailureSignalHandlerEiP9siginfo_tPv(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(address_is_null) %2) #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %3 = alloca %struct.sigaction, align 8          ; 6 uses
-  %i.a = alloca [256 x i8], align 16              ; 34 uses
+  %i.a = alloca [256 x i8], align 16              ; 28 uses
   %4 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 21 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.b = alloca [256 x i8], align 16              ; 17 uses
@@ -213,12 +213,6 @@ bb.a:
   %i.d = tail call align 4 ptr @llvm.threadlocal.address.p0(ptr align 4 @_ZN5nglog12_GLOBAL__N_132t_failure_signal_handler_enteredE) ; 3 uses
   %i.e = load volatile i32, ptr %i.d, align 4, !tbaa !57
   %.not = icmp eq i32 %i.e, 0
-  %.sink.sroa.gep = getelementptr inbounds nuw i8, ptr %i.a, i64 15
-  %.sink.sroa.gep88 = getelementptr inbounds nuw i8, ptr %i.a, i64 7
-  %.sink34.sroa.gep = getelementptr inbounds nuw i8, ptr %i.a, i64 14
-  %.sink34.sroa.gep89 = getelementptr inbounds nuw i8, ptr %i.a, i64 6
-  %.sink35.sroa.gep = getelementptr inbounds nuw i8, ptr %i.a, i64 13
-  %.sink35.sroa.gep90 = getelementptr inbounds nuw i8, ptr %i.a, i64 5
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -621,17 +615,11 @@ _ZN5nglog12_GLOBAL__N_112DumpTimeInfoEv.exit.i:   ; preds = %bb.bm, %bb.bl, %bb.
 switch.lookup:                                    ; preds = %_ZN5nglog12_GLOBAL__N_112DumpTimeInfoEv.exit.i
   %i.eb = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5nglog12_GLOBAL__N_120FailureSignalHandlerEiP9siginfo_tPv, i64 %i.eb
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 5 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
   store <4 x i8> <i8 42, i8 42, i8 42, i8 32>, ptr %i.a, align 16, !tbaa !35
-  %.ptr199.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 5 uses
-  %7 = load i8, ptr %switch.load, align 1, !tbaa !35 ; 2 uses
-  %.not9.i.i.i = icmp eq i8 %7, 0
-  br i1 %.not9.i.i.i, label %.thread379.i.i, label %.lr.ph.i.i.i.preheader
-
-.thread379.i.i:                                   ; preds = %switch.lookup
-  store i8 32, ptr %.ptr199.i.i, align 4, !tbaa !35
-  br label %.sink.split
+  %.ptr199.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 4 uses
+  br label %.lr.ph.i.i.i.preheader
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader
   %i.ec = getelementptr inbounds nuw i8, ptr %.ptr199.i.i, i64 %i.eq
@@ -664,9 +652,9 @@ switch.lookup:                                    ; preds = %_ZN5nglog12_GLOBAL_
   %exitcond.not.i8.i.3 = icmp eq i64 %i.el, 252
   br i1 %exitcond.not.i8.i.3, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit23.loopexit.i.i, label %.lr.ph.i.i.i.preheader, !llvm.loop !1
 
-.lr.ph.i.i.i.preheader:                           ; preds = %switch.lookup, %.lr.ph.i.i.i.3
-  %.010.i20.i.i46 = phi i64 [ %i.el, %.lr.ph.i.i.i.3 ], [ 0, %switch.lookup ] ; 5 uses
-  %i.eo = phi i8 [ %i.en, %.lr.ph.i.i.i.3 ], [ %7, %switch.lookup ]
+.lr.ph.i.i.i.preheader:                           ; preds = %.lr.ph.i.i.i.3, %switch.lookup
+  %.010.i20.i.i46 = phi i64 [ 0, %switch.lookup ], [ %i.el, %.lr.ph.i.i.i.3 ] ; 5 uses
+  %i.eo = phi i8 [ 83, %switch.lookup ], [ %i.en, %.lr.ph.i.i.i.3 ]
   %i.ep = getelementptr inbounds nuw i8, ptr %.ptr199.i.i, i64 %.010.i20.i.i46
   store i8 %i.eo, ptr %i.ep, align 4, !tbaa !35
   %i.eq = or disjoint i64 %.010.i20.i.i46, 1      ; 3 uses
@@ -716,8 +704,8 @@ split.i.i14.i:                                    ; preds = %bb.bo
 
 .thread75.i:                                      ; preds = %split.i.i14.i
   %.ptr.i957.i = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i8 32, ptr %.ptr.i957.i, align 4, !tbaa !35
-  br label %.sink.split
+  store <4 x i8> <i8 32, i8 40, i8 64, i8 48>, ptr %.ptr.i957.i, align 4, !tbaa !35
+  br label %bb.bt
 
 .lr.ph.i.i.preheader.i.i15.i:                     ; preds = %bb.bn, %split.i.i14.i
   %.pre-phi.i357.i.i = phi i64 [ %indvars.iv.next.i13.i, %split.i.i14.i ], [ 245, %bb.bn ] ; 2 uses
@@ -770,18 +758,8 @@ bb.bs:                                            ; preds = %bb.br
   %exitcond277.4.not.i.i = icmp eq i64 %.sroa.5.0.idx.i.i, 252
   br i1 %exitcond277.4.not.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit33.i.i, label %bb.bt
 
-.sink.split:                                      ; preds = %.thread379.i.i, %.thread75.i
-  %.sink35.sroa.phi = phi ptr [ %.sink35.sroa.gep, %.thread75.i ], [ %.sink35.sroa.gep90, %.thread379.i.i ]
-  %.sink34.sroa.phi = phi ptr [ %.sink34.sroa.gep, %.thread75.i ], [ %.sink34.sroa.gep89, %.thread379.i.i ]
-  %.sink.sroa.phi = phi ptr [ %.sink.sroa.gep, %.thread75.i ], [ %.sink.sroa.gep88, %.thread379.i.i ]
-  %.sroa.5.0.idx362368373378383.i.i.ph = phi i64 [ 12, %.thread75.i ], [ 4, %.thread379.i.i ]
-  store i8 40, ptr %.sink35.sroa.phi, align 1, !tbaa !35
-  store i8 64, ptr %.sink34.sroa.phi, align 2, !tbaa !35
-  store i8 48, ptr %.sink.sroa.phi, align 1, !tbaa !35
-  br label %bb.bt
-
-bb.bt:                                            ; preds = %.sink.split, %bb.bs
-  %.sroa.5.0.idx362368373378383.i.i = phi i64 [ %.sroa.5.0.idx.i.i, %bb.bs ], [ %.sroa.5.0.idx362368373378383.i.i.ph, %.sink.split ] ; 2 uses
+bb.bt:                                            ; preds = %bb.bs, %.thread75.i
+  %.sroa.5.0.idx362368373378383.i.i = phi i64 [ 12, %.thread75.i ], [ %.sroa.5.0.idx.i.i, %bb.bs ] ; 2 uses
   %i.fk = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.5.0.idx362368373378383.i.i
   %.ptr.4.i.i = getelementptr inbounds nuw i8, ptr %i.fk, i64 4
   store i8 120, ptr %.ptr.4.i.i, align 1, !tbaa !35

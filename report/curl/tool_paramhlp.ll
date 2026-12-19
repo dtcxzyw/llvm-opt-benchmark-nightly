@@ -37,7 +37,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [25 x i8] c"Accept: application/json\00", align 1
 @.str.21 = private unnamed_addr constant [5 x i8] c"host\00", align 1
 @.str.22 = private unnamed_addr constant [6 x i8] c"proxy\00", align 1
-@str2tls_max.tls_max_array = internal unnamed_addr constant [5 x { ptr, i8, [7 x i8] }] [{ ptr, i8, [7 x i8] } { ptr @.str.23, i8 0, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.24, i8 1, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.25, i8 2, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.26, i8 3, [7 x i8] zeroinitializer }, { ptr, i8, [7 x i8] } { ptr @.str.27, i8 4, [7 x i8] zeroinitializer }], align 16
 @.str.23 = private unnamed_addr constant [8 x i8] c"default\00", align 1
 @.str.24 = private unnamed_addr constant [4 x i8] c"1.0\00", align 1
 @.str.25 = private unnamed_addr constant [4 x i8] c"1.1\00", align 1
@@ -440,10 +439,8 @@ bb.a:
   br i1 %.not9.4, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @str2tls_max.tls_max_array, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 16), %.preheader.1 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 32), %.preheader.2 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 48), %.preheader.3 ], [ getelementptr inbounds nuw (i8, ptr @str2tls_max.tls_max_array, i64 64), %.preheader.4 ]
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %3 = load i8, ptr %2, align 8, !tbaa !54
-  store i8 %3, ptr %0, align 1, !tbaa !21
+  %2 = phi i8 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ], [ 2, %.preheader.2 ], [ 3, %.preheader.3 ], [ 4, %.preheader.4 ]
+  store i8 %2, ptr %0, align 1, !tbaa !21
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader.4, %bb.a, %bb.b
@@ -531,6 +528,4 @@ attributes #13 = { nounwind willreturn memory(read) }
 !50 = !{!18, !9, i64 216}
 !51 = !{!18, !9, i64 824}
 !52 = !{!18, !9, i64 280}
-!53 = !{!"s_tls_max", !9, i64 0, !4, i64 8}
-!54 = !{!53, !4, i64 8}
 end_hunk_1

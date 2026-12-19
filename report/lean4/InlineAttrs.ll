@@ -204,30 +204,17 @@ bb.bq:                                            ; preds = %bb.bp
 lean_dec.exit197:                                 ; preds = %lean_inc.exit174, %bb.bo, %bb.bp, %bb.bq, %bb.bh
   %.0164 = phi ptr [ %i.ck, %bb.bh ], [ inttoptr (i64 1 to ptr), %bb.bq ], [ inttoptr (i64 1 to ptr), %bb.bp ], [ inttoptr (i64 1 to ptr), %bb.bo ], [ inttoptr (i64 1 to ptr), %lean_inc.exit174 ]
   %i.dd = icmp ult i8 %2, 4
-  br i1 %i.dd, label %switch.lookup, label %l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString.exit
+  br i1 %i.dd, label %switch.lookup, label %lean_dec_ref.exit222
 
 switch.lookup:                                    ; preds = %lean_dec.exit197
   %i.de = zext nneg i8 %2 to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_initFn___lam__1_00___x40_Lean_Compiler_InlineAttrs_1525986753____hygCtx___hyg_2_, i64 %i.de
   %switch.load = load ptr, ptr %switch.gep, align 8
-  br label %l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString.exit
-
-l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString.exit: ; preds = %lean_dec.exit197, %switch.lookup
-  %.0.i273 = phi ptr [ %switch.load, %switch.lookup ], [ @l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString___closed__4_value, %lean_dec.exit197 ] ; 3 uses
-  %5 = tail call ptr @lean_string_append(ptr noundef nonnull @l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_initFn___lam__1___closed__8_00___x40_Lean_Compiler_InlineAttrs_1525986753____hygCtx___hyg_2__value, ptr noundef nonnull %.0.i273) #7
-  %6 = load i32, ptr %.0.i273, align 8, !tbaa !10 ; 2 uses
-  %7 = icmp sgt i32 %6, 1
-  br i1 %7, label %lean_dec_ref.exit222, label %8, !prof !11
-
-8:                                                ; preds = %l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString.exit
-  %.not.i221 = icmp eq i32 %6, 0
-  br i1 %.not.i221, label %lean_dec_ref.exit222, label %9
-
-9:                                                ; preds = %8
-  tail call void @lean_dec_ref_cold(ptr noundef nonnull %.0.i273) #7
   br label %lean_dec_ref.exit222
 
-lean_dec_ref.exit222:                             ; preds = %l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString.exit, %8, %9
+lean_dec_ref.exit222:                             ; preds = %lean_dec.exit197, %switch.lookup
+  %.0.i273 = phi ptr [ %switch.load, %switch.lookup ], [ @l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_InlineAttributeKind_toAttrString___closed__4_value, %lean_dec.exit197 ]
+  %5 = tail call ptr @lean_string_append(ptr noundef nonnull @l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_initFn___lam__1___closed__8_00___x40_Lean_Compiler_InlineAttrs_1525986753____hygCtx___hyg_2__value, ptr noundef nonnull %.0.i273) #7
   %i.df = tail call ptr @lean_string_append(ptr noundef %5, ptr noundef nonnull @l___private_Lean_Compiler_InlineAttrs_0__Lean_Compiler_initFn___lam__1___closed__9_00___x40_Lean_Compiler_InlineAttrs_1525986753____hygCtx___hyg_2__value) #7
   %i.dg = tail call ptr @lean_string_append(ptr noundef %i.df, ptr noundef %i.ct) #7
   %i.dh = ptrtoint ptr %i.ct to i64

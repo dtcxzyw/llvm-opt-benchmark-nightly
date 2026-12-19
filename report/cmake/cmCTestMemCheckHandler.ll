@@ -19,7 +19,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
 %"class.std::ios_base" = type { ptr, i64, i64, i32, i32, i32, ptr, %"struct.std::ios_base::_Words", [8 x %"struct.std::ios_base::_Words"], i32, ptr, %"class.std::locale" }
 %"struct.std::ios_base::_Words" = type { ptr, i64 }
 %"class.std::locale" = type { ptr }
-%struct.CatToErrorType = type { ptr, i32 }
 %"class.std::__cxx11::basic_ostringstream" = type { %"class.std::basic_ostream.base", %"class.std::__cxx11::basic_stringbuf", %"class.std::basic_ios" }
 %"class.std::basic_ostream.base" = type { ptr }
 %"class.std::__cxx11::basic_stringbuf" = type { %"class.std::basic_streambuf", i32, %"class.std::__cxx11::basic_string" }
@@ -411,7 +410,6 @@ $_ZTS21cmBoundsCheckerParser = comdat any
 @.str.222 = private unnamed_addr constant [17 x i8] c"Dangling Pointer\00", align 1
 @.str.223 = private unnamed_addr constant [3 x i8] c":\0A\00", align 1
 @.str.224 = private unnamed_addr constant [4 x i8] c"   \00", align 1
-@_ZL28cmCTestMemCheckBoundsChecker = internal unnamed_addr constant [7 x %struct.CatToErrorType] [%struct.CatToErrorType { ptr @.str.228, i32 1 }, %struct.CatToErrorType { ptr @.str.229, i32 0 }, %struct.CatToErrorType { ptr @.str.230, i32 1 }, %struct.CatToErrorType { ptr @.str.231, i32 7 }, %struct.CatToErrorType { ptr @.str.232, i32 9 }, %struct.CatToErrorType { ptr @.str.222, i32 8 }, %struct.CatToErrorType zeroinitializer], align 16
 @.str.225 = private unnamed_addr constant [14 x i8] c"ErrorCategory\00", align 1
 @.str.226 = private unnamed_addr constant [41 x i8] c"No Category found in Bounds checker XML\0A\00", align 1
 @.str.228 = private unnamed_addr constant [14 x i8] c"Write Overrun\00", align 1
@@ -814,9 +812,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i20
   br i1 %i.cd, label %bb.n, label %.lr.ph.1
 
 bb.n:                                             ; preds = %.lr.ph.5, %.lr.ph.4, %.lr.ph.3, %.lr.ph.2, %.lr.ph.1, %.lr.ph
-  %.01530.lcssa = phi ptr [ @_ZL28cmCTestMemCheckBoundsChecker, %.lr.ph ], [ getelementptr inbounds nuw (i8, ptr @_ZL28cmCTestMemCheckBoundsChecker, i64 16), %.lr.ph.1 ], [ getelementptr inbounds nuw (i8, ptr @_ZL28cmCTestMemCheckBoundsChecker, i64 32), %.lr.ph.2 ], [ getelementptr inbounds nuw (i8, ptr @_ZL28cmCTestMemCheckBoundsChecker, i64 48), %.lr.ph.3 ], [ getelementptr inbounds nuw (i8, ptr @_ZL28cmCTestMemCheckBoundsChecker, i64 64), %.lr.ph.4 ], [ getelementptr inbounds nuw (i8, ptr @_ZL28cmCTestMemCheckBoundsChecker, i64 80), %.lr.ph.5 ]
+  %4 = phi i32 [ 1, %.lr.ph ], [ 0, %.lr.ph.1 ], [ 1, %.lr.ph.2 ], [ 7, %.lr.ph.3 ], [ 9, %.lr.ph.4 ], [ 8, %.lr.ph.5 ] ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.01530.lcssa, i64 8 ; 2 uses
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
   %i.cg = load ptr, ptr %i.cf, align 8, !tbaa !118 ; 4 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 3 uses
@@ -825,8 +822,7 @@ bb.n:                                             ; preds = %.lr.ph.5, %.lr.ph.4
   br i1 %.not.i23, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %5 = load i32, ptr %4, align 4, !tbaa !120
-  store i32 %5, ptr %i.cg, align 4, !tbaa !120
+  store i32 %4, ptr %i.cg, align 4, !tbaa !120
   %i.cj = getelementptr inbounds nuw i8, ptr %i.cg, i64 4
   store ptr %i.cj, ptr %i.cf, align 8, !tbaa !118
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
@@ -855,8 +851,7 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.p
   %i.cu = shl nuw nsw i64 %i.ct, 2
   %i.cv = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cu) #27 ; 4 uses
   %i.cw = getelementptr inbounds i8, ptr %i.cv, i64 %i.cn ; 2 uses
-  %6 = load i32, ptr %4, align 4, !tbaa !120
-  store i32 %6, ptr %i.cw, align 4, !tbaa !120
+  store i32 %4, ptr %i.cw, align 4, !tbaa !120
   %i.cx = icmp sgt i64 %i.cn, 0
   br i1 %i.cx, label %bb.r, label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
 

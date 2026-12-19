@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.h, label %_RINvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB7_4IterNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXs_NtNtNtBU_6crypto9aws_lc_rs4signNtB2u_13RsaSigningKeyNtNtB2y_6signer10SigningKey13choose_scheme0EBU_.exit, label %_RINvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB7_4IterNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXs_NtNtNtBU_6crypto9aws_lc_rs4signNtB2u_13RsaSigningKeyNtNtB2y_6signer10SigningKey13choose_scheme0EBU_.exit.thread
 
 _RINvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB7_4IterNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXs_NtNtNtBU_6crypto9aws_lc_rs4signNtB2u_13RsaSigningKeyNtNtB2y_6signer10SigningKey13choose_scheme0EBU_.exit: ; preds = %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.ptr.lcssa = phi ptr [ @73, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @73, i64 4), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @73, i64 8), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @73, i64 12), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @73, i64 16), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @73, i64 20), %bb.f ] ; 2 uses
+  %3 = phi i16 [ 10, %bb.a ], [ 9, %bb.b ], [ 8, %bb.c ], [ 6, %bb.d ], [ 4, %bb.e ], [ 2, %bb.f ] ; 2 uses
   %i.i = load ptr, ptr %0, align 8, !nonnull !5, !noundef !5 ; 5 uses
   %i.j = atomicrmw add ptr %i.i, i64 1 monotonic, align 8
   %i.k = icmp slt i64 %i.j, 0
@@ -218,11 +218,9 @@ _RINvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB7_4IterNtNtCs7ZUl82OSlxp_6rustls
   ret { ptr, ptr } %i.m
 
 bb.g:                                             ; preds = %_RINvXs2J_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB7_4IterNtNtCs7ZUl82OSlxp_6rustls5enums15SignatureSchemeENtNtNtNtBb_4iter6traits8iterator8Iterator4findNCNvXs_NtNtNtBU_6crypto9aws_lc_rs4signNtB2u_13RsaSigningKeyNtNtB2y_6signer10SigningKey13choose_scheme0EBU_.exit
-  %3 = load <2 x i16>, ptr %.ptr.lcssa, align 2
-  %4 = load i16, ptr %.ptr.lcssa, align 2, !range !24, !noundef !5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   store ptr %i.i, ptr %i.b, align 8
-  %switch.tableidx = add nsw i16 %4, -2           ; 3 uses
+  %switch.tableidx = add nsw i16 %3, -2           ; 3 uses
   %i.n = icmp ult i16 %switch.tableidx, 9
   %switch.shifted = lshr i16 469, %switch.tableidx
   %switch.lobit = trunc i16 %switch.shifted to i1
@@ -240,7 +238,7 @@ switch.lookup:                                    ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %i.i, ptr %i.a, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store <2 x i16> %3, ptr %i.p, align 8
+  store i16 %3, ptr %i.p, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr %switch.load, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 16

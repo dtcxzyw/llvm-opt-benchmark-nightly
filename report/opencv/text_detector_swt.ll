@@ -7,11 +7,11 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
+%"struct.cv::detail::CheckContext" = type { ptr, ptr, i32, i32, ptr, ptr, ptr }
+%"struct.std::nothrow_t" = type { i8 }
 %"class.cv::Scalar_" = type { %"class.cv::Vec" }
 %"class.cv::Vec" = type { %"class.cv::Matx" }
 %"class.cv::Matx" = type { [4 x double] }
-%"struct.cv::detail::CheckContext" = type { ptr, ptr, i32, i32, ptr, ptr, ptr }
-%"struct.std::nothrow_t" = type { i8 }
 %"class.cv::_InputOutputArray" = type { %"class.cv::_OutputArray" }
 %"class.cv::_OutputArray" = type { %"class.cv::_InputArray" }
 %"class.cv::_InputArray" = type { i32, ptr, %"class.cv::Size_" }
@@ -101,9 +101,6 @@ $_ZNSt6vectorIiSaIiEEaSERKS1_ = comdat any
 
 $_ZZN2cv11_InputArrayC1INS_5Rect_IiEEEERKSt6vectorIT_SaIS5_EEE15__cv_check__174 = comdat any
 
-@_ZN2cv4text12_GLOBAL__N_14BLUEE = internal unnamed_addr constant %"class.cv::Scalar_" { %"class.cv::Vec" { %"class.cv::Matx" { [4 x double] [double 2.550000e+02, double 0.000000e+00, double 0.000000e+00, double 0.000000e+00] } } }, align 8
-@_ZN2cv4text12_GLOBAL__N_15GREENE = internal unnamed_addr constant %"class.cv::Scalar_" { %"class.cv::Vec" { %"class.cv::Matx" { [4 x double] [double 0.000000e+00, double 2.550000e+02, double 0.000000e+00, double 0.000000e+00] } } }, align 8
-@_ZN2cv4text12_GLOBAL__N_13REDE = internal unnamed_addr constant %"class.cv::Scalar_" { %"class.cv::Vec" { %"class.cv::Matx" { [4 x double] [double 0.000000e+00, double 0.000000e+00, double 2.550000e+02, double 0.000000e+00] } } }, align 8
 @_ZZN2cv4text13detectTextSWTERKNS_11_InputArrayERSt6vectorINS_5Rect_IiEESaIS6_EEbRKNS_12_OutputArrayESC_E15__cv_check__812 = internal constant %"struct.cv::detail::CheckContext" { ptr @.str, ptr @.str.3, i32 812, i32 1, ptr @.str.4, ptr @.str.5, ptr @.str.6 }, align 8
 @.str = private unnamed_addr constant [116 x i8] c"void cv::text::detectTextSWT(InputArray, std::vector<cv::Rect> &, bool, const _OutputArray &, const _OutputArray &)\00", align 1
 @.str.3 = private unnamed_addr constant [77 x i8] c"/opt-bench/work/opencv/opencv_contrib/modules/text/src/text_detector_swt.cpp\00", align 1
@@ -141,7 +138,7 @@ $_ZZN2cv11_InputArrayC1INS_5Rect_IiEEEERKSt6vectorIT_SaIS5_EEE15__cv_check__174 
 ; Function Attrs: mustprogress uwtable
 define void @_ZN2cv4text13detectTextSWTERKNS_11_InputArrayERSt6vectorINS_5Rect_IiEESaIS6_EEbRKNS_12_OutputArrayESC_(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr nofree noundef nonnull align 8 captures(none) dereferenceable(24) %1, i1 noundef zeroext %2, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(24) %4) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %5 = alloca %"class.cv::Scalar_", align 8       ; 8 uses
+  %5 = alloca %"class.cv::Scalar_", align 16      ; 7 uses
   %6 = alloca %"class.cv::_InputOutputArray", align 8 ; 6 uses
   %7 = alloca %"class.cv::_InputArray", align 8   ; 6 uses
   %i.a = alloca double, align 8                   ; 4 uses
@@ -544,7 +541,6 @@ _ZNK2cv11_InputArray6getMatEi.exit.i:             ; preds = %bb.mo, %bb.mn
   br i1 %.not.i647.i, label %_ZN2cv4text12_GLOBAL__N_118renderComponentBBsERKSt6vectorINS1_9ComponentESaIS3_EERNS_3MatE.exit.i, label %.lr.ph.i656.i
 
 .lr.ph.i656.i:                                    ; preds = %_ZNK2cv11_InputArray6getMatEi.exit.i
-  %65 = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.coz = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.cpa = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.cpb = getelementptr inbounds nuw i8, ptr %6, i64 8
@@ -559,7 +555,7 @@ bb.mp:                                            ; preds = %.noexc660.i, %.lr.p
   %.020.i.i = phi i64 [ 0, %.lr.ph.i656.i ], [ %i.cpm, %.noexc660.i ] ; 3 uses
   %i.cph = getelementptr inbounds nuw [72 x i8], ptr %i.cea, i64 %.020.i.i ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23, !noalias !267
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, i8 0, i64 16, i1 false), !tbaa !242, !noalias !267
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %5, i8 0, i64 16, i1 false), !tbaa !242, !noalias !267
   %i.cpi = urem i64 %.020.i.i, 3
   switch i64 %i.cpi, label %bb.mr [
     i64 0, label %bb.ms
@@ -573,17 +569,11 @@ bb.mr:                                            ; preds = %bb.mp
   br label %bb.ms
 
 bb.ms:                                            ; preds = %bb.mp, %bb.mr, %bb.mq
-  %.sink1469 = phi double [ 0.000000e+00, %bb.mr ], [ 0.000000e+00, %bb.mq ], [ 2.550000e+02, %bb.mp ]
-  %.sink.in = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_13REDE, i64 8), %bb.mr ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_15GREENE, i64 8), %bb.mq ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_14BLUEE, i64 8), %bb.mp ]
-  %.sink.in.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_13REDE, i64 16), %bb.mr ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_15GREENE, i64 16), %bb.mq ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_14BLUEE, i64 16), %bb.mp ]
-  %.sink.in.i.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_13REDE, i64 24), %bb.mr ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_15GREENE, i64 24), %bb.mq ], [ getelementptr inbounds nuw (i8, ptr @_ZN2cv4text12_GLOBAL__N_14BLUEE, i64 24), %bb.mp ]
-  store double %.sink1469, ptr %5, align 8, !tbaa !242, !noalias !267
-  %.sink = load double, ptr %.sink.in, align 8, !tbaa !242, !noalias !267
-  store double %.sink, ptr %65, align 8, !tbaa !242, !noalias !267
-  %.sink.i160 = load double, ptr %.sink.in.i, align 8, !tbaa !242, !noalias !267
-  store double %.sink.i160, ptr %i.coz, align 8, !tbaa !242, !noalias !267
-  %.sink.i657.i = load double, ptr %.sink.in.i.i, align 8, !tbaa !242, !noalias !267
-  store double %.sink.i657.i, ptr %i.cpa, align 8, !tbaa !242, !noalias !267
+  %.sink1469 = phi double [ 2.550000e+02, %bb.mr ], [ 0.000000e+00, %bb.mq ], [ 0.000000e+00, %bb.mp ]
+  %65 = phi <2 x double> [ zeroinitializer, %bb.mr ], [ <double 0.000000e+00, double 2.550000e+02>, %bb.mq ], [ <double 2.550000e+02, double 0.000000e+00>, %bb.mp ]
+  store <2 x double> %65, ptr %5, align 16, !tbaa !242, !noalias !267
+  store double %.sink1469, ptr %i.coz, align 16, !tbaa !242, !noalias !267
+  store double 0.000000e+00, ptr %i.cpa, align 8, !tbaa !242, !noalias !267
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23, !noalias !267
   store i64 0, ptr %i.cpc, align 8, !noalias !267
   store i32 50397184, ptr %6, align 8, !tbaa !238, !noalias !267

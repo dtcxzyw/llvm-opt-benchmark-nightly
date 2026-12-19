@@ -205,10 +205,6 @@ $_ZTIN13sentencepiece6random16ReservoirSamplerISt4pairINSt7__cxx1112basic_string
 
 $_ZTSN13sentencepiece6random16ReservoirSamplerISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEEE = comdat any
 
-$_ZN13sentencepiece24ModelProto_SentencePiece7UNKNOWNE = comdat any
-
-$_ZN13sentencepiece24ModelProto_SentencePiece7CONTROLE = comdat any
-
 $_ZSt19piecewise_construct = comdat any
 
 $_ZTVN13sentencepiece6random16ReservoirSamplerINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE = comdat any
@@ -373,8 +369,6 @@ $_ZZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17FlatHashSetPoli
 @.str.126 = private unnamed_addr constant [33 x i8] c"), which may slow down training.\00", align 1
 @.str.127 = private unnamed_addr constant [79 x i8] c"Consider using --input_sentence_size=<size> and --shuffle_input_sentence=true.\00", align 1
 @.str.128 = private unnamed_addr constant [71 x i8] c"They allow to randomly sample <size> sentences from the entire corpus.\00", align 1
-@_ZN13sentencepiece24ModelProto_SentencePiece7UNKNOWNE = linkonce_odr local_unnamed_addr constant i32 2, comdat, align 4
-@_ZN13sentencepiece24ModelProto_SentencePiece7CONTROLE = linkonce_odr local_unnamed_addr constant i32 3, comdat, align 4
 @_ZSt19piecewise_construct = linkonce_odr constant %"struct.std::piecewise_construct_t" zeroinitializer, comdat, align 1
 @_ZN13sentencepiece11TrainerSpec56_i_give_permission_to_break_this_code_default_unk_piece_E = external global %"class.google::protobuf::internal::LazyString", align 8
 @_ZN13sentencepiece11TrainerSpec56_i_give_permission_to_break_this_code_default_bos_piece_E = external global %"class.google::protobuf::internal::LazyString", align 8
@@ -777,7 +771,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit1
   br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17.thread6
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17.thread6: ; preds = %_ZNK13sentencepiece11TrainerSpec9unk_pieceB5cxx11Ev.exit15, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17.thread
-  %5 = phi ptr [ @_ZN13sentencepiece24ModelProto_SentencePiece7UNKNOWNE, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17.thread ], [ @_ZN13sentencepiece24ModelProto_SentencePiece7CONTROLE, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17 ], [ @_ZN13sentencepiece24ModelProto_SentencePiece7CONTROLE, %_ZNK13sentencepiece11TrainerSpec9unk_pieceB5cxx11Ev.exit15 ]
+  %5 = phi i32 [ 2, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17.thread ], [ 3, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit17 ], [ 3, %_ZNK13sentencepiece11TrainerSpec9unk_pieceB5cxx11Ev.exit15 ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !727)
   %i.bs = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 11 uses
   store ptr %i.bs, ptr %4, align 8, !tbaa !46, !alias.scope !727
@@ -819,8 +813,7 @@ _ZSt9make_pairIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN13senten
   store i8 0, ptr %i.cc, align 1, !tbaa !48
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #34, !noalias !727
   %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
-  %6 = load i32, ptr %5, align 4, !tbaa !268, !noalias !727
-  store i32 %6, ptr %i.cd, align 8, !tbaa !269, !alias.scope !727
+  store i32 %5, ptr %i.cd, align 8, !tbaa !268, !alias.scope !727
   %i.ce = load ptr, ptr %i.g, align 8, !tbaa !79  ; 2 uses
   %.not10.i.i.i.i = icmp eq ptr %i.ce, null
   br i1 %.not10.i.i.i.i, label %.critedge.i, label %.lr.ph.i.i.i.i
@@ -942,9 +935,9 @@ _ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece2
   %i.dg = phi ptr [ %i.cp, %bb.z ], [ %i.bs, %bb.aa ], [ %i.cs, %bb.v ], [ %.pre.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i ]
   store i64 0, ptr %i.ca, align 8, !tbaa !47
   store i8 0, ptr %i.dg, align 1, !tbaa !48
-  %i.dh = load i32, ptr %i.cd, align 8, !tbaa !268
+  %i.dh = load i32, ptr %i.cd, align 8, !tbaa !269
   %i.di = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i, i64 72
-  store i32 %i.dh, ptr %i.di, align 8, !tbaa !269
+  store i32 %i.dh, ptr %i.di, align 8, !tbaa !268
   %i.dj = load ptr, ptr %4, align 8, !tbaa !50    ; 2 uses
   %i.dk = icmp eq ptr %i.dj, %i.bs
   br i1 %i.dk, label %_ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -1321,7 +1314,7 @@ bb.u:                                             ; preds = %_ZNSt3mapIiSt4pairI
 _ZNSt3mapIiSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEESt4lessIiESaIS0_IKiS9_EEEixEOi.exit: ; preds = %bb.u, %.critedge.i
   %.sroa.06.0.i = phi ptr [ %i.dc, %.critedge.i ], [ %.19.i.i.i.i, %bb.u ]
   %i.dd = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i, i64 72
-  store i32 %3, ptr %i.dd, align 8, !tbaa !269
+  store i32 %3, ptr %i.dd, align 8, !tbaa !268
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #34
   br label %bb.av
 
@@ -1417,7 +1410,7 @@ bb.aa:                                            ; preds = %_ZNSt3mapIiSt4pairI
 _ZNSt3mapIiSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEESt4lessIiESaIS0_IKiS9_EEEixEOi.exit50: ; preds = %bb.aa, %.critedge.i48
   %.sroa.06.0.i47 = phi ptr [ %i.ej, %.critedge.i48 ], [ %.19.i.i.i.i41, %bb.aa ]
   %i.ek = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i47, i64 72
-  store i32 %3, ptr %i.ek, align 8, !tbaa !269
+  store i32 %3, ptr %i.ek, align 8, !tbaa !268
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #34
   br label %bb.av
 
@@ -1513,7 +1506,7 @@ bb.ag:                                            ; preds = %_ZNSt3mapIiSt4pairI
 _ZNSt3mapIiSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEESt4lessIiESaIS0_IKiS9_EEEixEOi.exit67: ; preds = %bb.ag, %.critedge.i65
   %.sroa.06.0.i64 = phi ptr [ %i.fq, %.critedge.i65 ], [ %.19.i.i.i.i58, %bb.ag ]
   %i.fr = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i64, i64 72
-  store i32 %3, ptr %i.fr, align 8, !tbaa !269
+  store i32 %3, ptr %i.fr, align 8, !tbaa !268
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #34
   br label %bb.av
 
@@ -1605,7 +1598,7 @@ _ZSt9make_pairIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN13sentenc
   store i8 0, ptr %i.gq, align 1, !tbaa !48
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #34, !noalias !748
   %i.gr = getelementptr inbounds nuw i8, ptr %20, i64 32 ; 2 uses
-  store i32 %3, ptr %i.gr, align 8, !tbaa !269, !alias.scope !748
+  store i32 %3, ptr %i.gr, align 8, !tbaa !268, !alias.scope !748
   %i.gs = load ptr, ptr %1, align 8, !tbaa !747, !nonnull !53, !align !270 ; 2 uses
   %i.gt = load ptr, ptr %i.ft, align 8, !tbaa !79 ; 2 uses
   %.not10.i.i.i.i68 = icmp eq ptr %i.gt, null
@@ -1728,9 +1721,9 @@ _ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece2
   %i.hv = phi ptr [ %i.he, %bb.as ], [ %i.gg, %bb.at ], [ %i.hh, %bb.ao ], [ %.pre.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i ]
   store i64 0, ptr %i.go, align 8, !tbaa !47
   store i8 0, ptr %i.hv, align 1, !tbaa !48
-  %i.hw = load i32, ptr %i.gr, align 8, !tbaa !268
+  %i.hw = load i32, ptr %i.gr, align 8, !tbaa !269
   %i.hx = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i78, i64 72
-  store i32 %i.hw, ptr %i.hx, align 8, !tbaa !269
+  store i32 %i.hw, ptr %i.hx, align 8, !tbaa !268
   %i.hy = load ptr, ptr %20, align 8, !tbaa !50   ; 2 uses
   %i.hz = icmp eq ptr %i.hy, %i.gg
   br i1 %i.hz, label %_ZNSt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -2133,7 +2126,7 @@ bb.a:
   store i64 0, ptr %i.i, align 8, !tbaa !47
   store i8 0, ptr %i.h, align 8, !tbaa !48
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 0, ptr %i.j, align 8, !tbaa !269
+  store i32 0, ptr %i.j, align 8, !tbaa !268
   store ptr %i.b, ptr %i.a, align 8, !tbaa !282
   %i.k = invoke { ptr, ptr } @_ZNSt8_Rb_treeIiSt4pairIKiS0_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEEESt10_Select1stISB_ESt4lessIiESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS1_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 4 dereferenceable(4) %i.c)
           to label %bb.b unwind label %bb.e       ; 2 uses
@@ -2467,7 +2460,7 @@ bb.a:
   store i64 0, ptr %i.i, align 8, !tbaa !47
   store i8 0, ptr %i.h, align 8, !tbaa !48
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 72
-  store i32 0, ptr %i.j, align 8, !tbaa !269
+  store i32 0, ptr %i.j, align 8, !tbaa !268
   store ptr %i.b, ptr %i.a, align 8, !tbaa !282
   %i.k = invoke { ptr, ptr } @_ZNSt8_Rb_treeIiSt4pairIKiS0_INSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13sentencepiece29ModelProto_SentencePiece_TypeEEESt10_Select1stISB_ESt4lessIiESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS1_(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, ptr noundef nonnull align 4 dereferenceable(4) %i.c)
           to label %bb.b unwind label %bb.e       ; 2 uses
@@ -2870,8 +2863,8 @@ begin_hunk_3_@llvm.log.f64
 !265 = !{!264, !172, i64 72}
 !266 = !{!"p1 _ZTSN13sentencepiece10filesystem12WritableFileE", !22, i64 0}
 !267 = !{!266, !266, i64 0}
-!268 = !{!250, !250, i64 0}
-!269 = !{!251, !250, i64 32}
+!268 = !{!251, !250, i64 32}
+!269 = !{!250, !250, i64 0}
 !270 = !{i64 4}
 !271 = !{!76, !75, i64 24}
 !272 = !{!76, !75, i64 16}

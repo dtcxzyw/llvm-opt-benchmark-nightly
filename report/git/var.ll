@@ -196,10 +196,8 @@ bb.i:                                             ; preds = %bb.h, %bb.c
   unreachable
 
 get_git_var.exit:                                 ; preds = %.lr.ph.i14.10, %.lr.ph.i14.9, %.lr.ph.i14.8, %.lr.ph.i14.7, %.lr.ph.i14.6, %.lr.ph.i14.5, %.lr.ph.i14.4, %.lr.ph.i14.3, %.lr.ph.i14.2, %.lr.ph.i14.1, %.tail.thread
-  %.08.i.lcssa = phi ptr [ @git_vars, %.tail.thread ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 24), %.lr.ph.i14.1 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 48), %.lr.ph.i14.2 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 72), %.lr.ph.i14.3 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 96), %.lr.ph.i14.4 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 120), %.lr.ph.i14.5 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 144), %.lr.ph.i14.6 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 168), %.lr.ph.i14.7 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 192), %.lr.ph.i14.8 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 216), %.lr.ph.i14.9 ], [ getelementptr inbounds nuw (i8, ptr @git_vars, i64 240), %.lr.ph.i14.10 ]
-  %5 = getelementptr inbounds nuw i8, ptr %.08.i.lcssa, i64 8
-  %6 = load ptr, ptr %5, align 8, !tbaa !32
-  %i.bd = tail call ptr %6(i32 noundef 1) #9      ; 3 uses
+  %.08.i.lcssa = phi ptr [ @committer, %.tail.thread ], [ @author, %.lr.ph.i14.1 ], [ @editor, %.lr.ph.i14.2 ], [ @sequence_editor, %.lr.ph.i14.3 ], [ @pager, %.lr.ph.i14.4 ], [ @default_branch, %.lr.ph.i14.5 ], [ @shell_path, %.lr.ph.i14.6 ], [ @git_attr_val_system, %.lr.ph.i14.7 ], [ @git_attr_val_global, %.lr.ph.i14.8 ], [ @git_config_val_system, %.lr.ph.i14.9 ], [ @git_config_val_global, %.lr.ph.i14.10 ]
+  %i.bd = tail call ptr %.08.i.lcssa(i32 noundef 1) #9 ; 3 uses
   %.not13 = icmp eq ptr %i.bd, null
   br i1 %.not13, label %list_vars.exit, label %bb.j
 

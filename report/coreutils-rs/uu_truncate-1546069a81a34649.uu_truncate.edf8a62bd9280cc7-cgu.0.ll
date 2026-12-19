@@ -205,14 +205,13 @@ _RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit: ; preds = %_RNCNvCskqImE9wp
 
 _RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit.thread: ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCs2vKOLqTMYjT_3std2fs8MetadataNtNtNtB4_2io5error5ErrorEECskqImE9wpq17_11uu_truncate.exit.i, %_RNCNvCskqImE9wpq17_11uu_truncate13file_truncate0B3_.exit.i, %_RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit
   %.sroa.02.0.i197 = phi ptr [ %i.ano, %_RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit ], [ %i.afd, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCs2vKOLqTMYjT_3std2fs8MetadataNtNtNtB4_2io5error5ErrorEECskqImE9wpq17_11uu_truncate.exit.i ], [ %.sroa.0.0.i27.i, %_RNCNvCskqImE9wpq17_11uu_truncate13file_truncate0B3_.exit.i ] ; 2 uses
-  %.sroa.4.0.i196 = phi ptr [ @12, %_RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit ], [ @15, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCs2vKOLqTMYjT_3std2fs8MetadataNtNtNtB4_2io5error5ErrorEECskqImE9wpq17_11uu_truncate.exit.i ], [ @15, %_RNCNvCskqImE9wpq17_11uu_truncate13file_truncate0B3_.exit.i ] ; 2 uses
+  %6 = phi ptr [ @_RNvYNtNtNtCsh036I4OHgIr_6uucore4mods5error8UIoErrorNtB4_6UError4codeCskqImE9wpq17_11uu_truncate, %_RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit ], [ @_RNvXs2_NtNtCsh036I4OHgIr_6uucore4mods5errorNtB5_12USimpleErrorNtB5_6UError4code, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCs2vKOLqTMYjT_3std2fs8MetadataNtNtNtB4_2io5error5ErrorEECskqImE9wpq17_11uu_truncate.exit.i ], [ @_RNvXs2_NtNtCsh036I4OHgIr_6uucore4mods5errorNtB5_12USimpleErrorNtB5_6UError4code, %_RNCNvCskqImE9wpq17_11uu_truncate13file_truncate0B3_.exit.i ]
+  %.sroa.4.0.i196 = phi ptr [ @12, %_RNvCskqImE9wpq17_11uu_truncate13file_truncate.exit ], [ @15, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCs2vKOLqTMYjT_3std2fs8MetadataNtNtNtB4_2io5error5ErrorEECskqImE9wpq17_11uu_truncate.exit.i ], [ @15, %_RNCNvCskqImE9wpq17_11uu_truncate13file_truncate0B3_.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bo)
   store ptr %.sroa.02.0.i197, ptr %i.bo, align 8
   store ptr %.sroa.4.0.i196, ptr %i.ace, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %.sroa.4.0.i196, i64 88
-  %7 = load ptr, ptr %6, align 8, !invariant.load !4, !nonnull !4
-  %i.anu = call noundef i32 %7(ptr noundef nonnull %.sroa.02.0.i197) #25
+  %i.anu = call noundef i32 %6(ptr noundef nonnull %.sroa.02.0.i197) #25
   call void @_RNvNtNtCsh036I4OHgIr_6uucore4mods5error13set_exit_code(i32 noundef %i.anu) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bn)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bm)

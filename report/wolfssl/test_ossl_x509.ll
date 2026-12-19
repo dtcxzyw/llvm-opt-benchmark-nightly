@@ -5,8 +5,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.anon.0 = type { ptr, ptr, i32, i32, ptr }
-
 @test_wolfssl_local_IsValidFQDN.test_cases = internal unnamed_addr constant [30 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.1, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.2, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.3, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.4, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.5, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.6, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.7, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.8, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.9, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.10, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.11, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.12, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.13, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.14, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.15, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.16, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.17, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.18, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.19, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.20, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.21, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.22, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.23, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } zeroinitializer, { ptr, i32, [4 x i8] } { ptr @.str.24, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.25, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.26, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.27, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.28, i32 1, [4 x i8] zeroinitializer }], align 16
 @.str = private unnamed_addr constant [12 x i8] c"example.com\00", align 1
 @.str.1 = private unnamed_addr constant [13 x i8] c"example.com.\00", align 1
@@ -54,7 +52,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.41 = private unnamed_addr constant [2 x i8] c"1\00", align 1
 @.str.42 = private unnamed_addr constant [2 x i8] c"0\00", align 1
 @.str.43 = private unnamed_addr constant [44 x i8] c"wolfssl_local_IsValidFQDN(\22example.com\22, 0)\00", align 1
-@test_wolfSSL_MatchDomainName_idn.cases = internal unnamed_addr constant [15 x %struct.anon.0] [%struct.anon.0 { ptr @.str.44, ptr @.str.45, i32 0, i32 0, ptr @.str.46 }, %struct.anon.0 { ptr @.str.47, ptr @.str.45, i32 0, i32 0, ptr @.str.48 }, %struct.anon.0 { ptr @.str.49, ptr @.str.45, i32 0, i32 0, ptr @.str.50 }, %struct.anon.0 { ptr @.str.49, ptr @.str.51, i32 0, i32 0, ptr @.str.52 }, %struct.anon.0 { ptr @.str.44, ptr @.str.53, i32 0, i32 0, ptr @.str.54 }, %struct.anon.0 { ptr @.str.49, ptr @.str.55, i32 0, i32 1, ptr @.str.56 }, %struct.anon.0 { ptr @.str.45, ptr @.str.45, i32 0, i32 1, ptr @.str.57 }, %struct.anon.0 { ptr @.str.49, ptr @.str.58, i32 0, i32 1, ptr @.str.59 }, %struct.anon.0 { ptr @.str.44, ptr @.str.58, i32 0, i32 1, ptr @.str.60 }, %struct.anon.0 { ptr @.str, ptr @.str.1, i32 0, i32 1, ptr @.str.61 }, %struct.anon.0 { ptr @.str.1, ptr @.str, i32 0, i32 1, ptr @.str.62 }, %struct.anon.0 { ptr @.str.1, ptr @.str.1, i32 0, i32 1, ptr @.str.63 }, %struct.anon.0 { ptr @.str.49, ptr @.str.64, i32 0, i32 1, ptr @.str.65 }, %struct.anon.0 { ptr @.str.49, ptr @.str.66, i32 0, i32 0, ptr @.str.67 }, %struct.anon.0 { ptr @.str.49, ptr @.str.64, i32 64, i32 1, ptr @.str.68 }], align 16
 @.str.44 = private unnamed_addr constant [15 x i8] c"x*.example.com\00", align 1
 @.str.45 = private unnamed_addr constant [25 x i8] c"xn--rger-koa.example.com\00", align 1
 @.str.46 = private unnamed_addr constant [28 x i8] c"partial wildcard vs A-label\00", align 1
@@ -272,18 +269,18 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 
 .thread.thread289:                                ; preds = %bb.d
   %i.k = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1662) ; 0 uses
-  %i.l = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.l = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.l) ; 0 uses
   %i.m = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.32, ptr noundef nonnull @.str.33, ptr noundef nonnull @.str.34) ; 0 uses
-  %i.n = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.n = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite208 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.n) ; 0 uses
   %i.o = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.36, i32 noundef %i.g, i32 noundef %i.i) ; 0 uses
-  %i.p = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.p = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite209 = tail call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.p) ; 0 uses
-  %i.q = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.q = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.r = tail call i32 @fflush(ptr noundef %i.q)  ; 0 uses
   %.0328335 = trunc i64 %indvars.iv to i32        ; 2 uses
-  %i.s = load ptr, ptr @stderr, align 8, !tbaa !12
+  %i.s = load ptr, ptr @stderr, align 8, !tbaa !11
   %.not210 = icmp eq i32 %.0328335, 24
   %spec.select = select i1 %.not210, ptr @.str.39, ptr %i.c
   %i.t = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.s, ptr noundef nonnull @.str.38, i32 noundef %.0328335, ptr noundef %spec.select) #10 ; 0 uses
@@ -292,7 +289,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 .thread.thread:                                   ; preds = %bb.d
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 30
-  br i1 %exitcond.not, label %.loopexit, label %bb.b, !llvm.loop !13
+  br i1 %exitcond.not, label %.loopexit, label %bb.b, !llvm.loop !12
 
 .loopexit:                                        ; preds = %.thread.thread, %.thread.thread289
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
@@ -320,15 +317,15 @@ bb.e:                                             ; preds = %.loopexit
 
 bb.f:                                             ; preds = %bb.e
   %i.ae = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1682) ; 0 uses
-  %i.af = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.af = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite211 = call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.af) ; 0 uses
   %i.ag = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.32, ptr noundef nonnull @.str.40, ptr noundef nonnull @.str.41) ; 0 uses
-  %i.ah = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.ah = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite212 = call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.ah) ; 0 uses
   %i.ai = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.36, i32 noundef %i.ac, i32 noundef 1) ; 0 uses
-  %i.aj = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.aj = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite213 = call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.aj) ; 0 uses
-  %i.ak = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.ak = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.al = call i32 @fflush(ptr noundef %i.ak)     ; 0 uses
   br label %.thread257.critedge
 
@@ -349,15 +346,15 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %.thread246
   %i.ar = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1691) ; 0 uses
-  %i.as = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.as = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite214 = call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.as) ; 0 uses
   %i.at = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.32, ptr noundef nonnull @.str.40, ptr noundef nonnull @.str.42) ; 0 uses
-  %i.au = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.au = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite215 = call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.au) ; 0 uses
   %i.av = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.36, i32 noundef %i.ap, i32 noundef 0) ; 0 uses
-  %i.aw = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.aw = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite216 = call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.aw) ; 0 uses
-  %i.ax = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.ax = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.ay = call i32 @fflush(ptr noundef %i.ax)     ; 0 uses
   br label %.critedge
 
@@ -394,15 +391,15 @@ bb.g:                                             ; preds = %.thread246
   %.str.43.sink = phi ptr [ @.str.40, %.thread257 ], [ @.str.43, %.thread268.thread ]
   %.sink = phi i32 [ %i.be, %.thread257 ], [ %i.bg, %.thread268.thread ]
   %i.bi = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef %.sink363) ; 0 uses
-  %i.bj = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.bj = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite220 = call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.bj) ; 0 uses
   %i.bk = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.32, ptr noundef nonnull %.str.43.sink, ptr noundef nonnull @.str.42) ; 0 uses
-  %i.bl = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.bl = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite221 = call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.bl) ; 0 uses
   %i.bm = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.36, i32 noundef %.sink, i32 noundef 0) ; 0 uses
-  %i.bn = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.bn = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite222 = call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.bn) ; 0 uses
-  %i.bo = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.bo = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.bp = call i32 @fflush(ptr noundef %i.bo)     ; 0 uses
   br label %bb.h
 
@@ -445,27 +442,25 @@ bb.a:
   br i1 %i.b, label %.thread.thread, label %.thread.thread90
 
 .thread.thread90:                                 ; preds = %.thread.thread.13, %.thread.thread.12, %.thread.thread.11, %.thread.thread.10, %.thread.thread.9, %.thread.thread.8, %.thread.thread.7, %.thread.thread.6, %.thread.thread.5, %.thread.thread.4, %.thread.thread.3, %.thread.thread.2, %.thread.thread.1, %.thread.thread, %bb.a
-  %.lcssa163 = phi ptr [ @test_wolfSSL_MatchDomainName_idn.cases, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 32), %.thread.thread ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 64), %.thread.thread.1 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 96), %.thread.thread.2 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 128), %.thread.thread.3 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 160), %.thread.thread.4 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 192), %.thread.thread.5 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 224), %.thread.thread.6 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 256), %.thread.thread.7 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 288), %.thread.thread.8 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 320), %.thread.thread.9 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 352), %.thread.thread.10 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 384), %.thread.thread.11 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 416), %.thread.thread.12 ], [ getelementptr inbounds nuw (i8, ptr @test_wolfSSL_MatchDomainName_idn.cases, i64 448), %.thread.thread.13 ]
+  %.lcssa163 = phi ptr [ @.str.46, %bb.a ], [ @.str.48, %.thread.thread ], [ @.str.50, %.thread.thread.1 ], [ @.str.52, %.thread.thread.2 ], [ @.str.54, %.thread.thread.3 ], [ @.str.56, %.thread.thread.4 ], [ @.str.57, %.thread.thread.5 ], [ @.str.59, %.thread.thread.6 ], [ @.str.60, %.thread.thread.7 ], [ @.str.61, %.thread.thread.8 ], [ @.str.62, %.thread.thread.9 ], [ @.str.63, %.thread.thread.10 ], [ @.str.65, %.thread.thread.11 ], [ @.str.67, %.thread.thread.12 ], [ @.str.68, %.thread.thread.13 ]
   %.lcssa161 = phi ptr [ @.str.44, %bb.a ], [ @.str.47, %.thread.thread ], [ @.str.49, %.thread.thread.1 ], [ @.str.49, %.thread.thread.2 ], [ @.str.44, %.thread.thread.3 ], [ @.str.49, %.thread.thread.4 ], [ @.str.45, %.thread.thread.5 ], [ @.str.49, %.thread.thread.6 ], [ @.str.44, %.thread.thread.7 ], [ @.str, %.thread.thread.8 ], [ @.str.1, %.thread.thread.9 ], [ @.str.1, %.thread.thread.10 ], [ @.str.49, %.thread.thread.11 ], [ @.str.49, %.thread.thread.12 ], [ @.str.49, %.thread.thread.13 ]
   %.lcssa159 = phi ptr [ @.str.45, %bb.a ], [ @.str.45, %.thread.thread ], [ @.str.45, %.thread.thread.1 ], [ @.str.51, %.thread.thread.2 ], [ @.str.53, %.thread.thread.3 ], [ @.str.55, %.thread.thread.4 ], [ @.str.45, %.thread.thread.5 ], [ @.str.58, %.thread.thread.6 ], [ @.str.58, %.thread.thread.7 ], [ @.str.1, %.thread.thread.8 ], [ @.str, %.thread.thread.9 ], [ @.str.1, %.thread.thread.10 ], [ @.str.64, %.thread.thread.11 ], [ @.str.66, %.thread.thread.12 ], [ @.str.64, %.thread.thread.13 ]
   %.lcssa157 = phi i32 [ 0, %bb.a ], [ 0, %.thread.thread ], [ 0, %.thread.thread.1 ], [ 0, %.thread.thread.2 ], [ 0, %.thread.thread.3 ], [ 0, %.thread.thread.4 ], [ 0, %.thread.thread.5 ], [ 0, %.thread.thread.6 ], [ 0, %.thread.thread.7 ], [ 0, %.thread.thread.8 ], [ 0, %.thread.thread.9 ], [ 0, %.thread.thread.10 ], [ 0, %.thread.thread.11 ], [ 0, %.thread.thread.12 ], [ 64, %.thread.thread.13 ]
   %.lcssa155 = phi i32 [ %i.a, %bb.a ], [ %i.m, %.thread.thread ], [ %i.o, %.thread.thread.1 ], [ %i.q, %.thread.thread.2 ], [ %i.s, %.thread.thread.3 ], [ %i.u, %.thread.thread.4 ], [ %i.w, %.thread.thread.5 ], [ %i.y, %.thread.thread.6 ], [ %i.aa, %.thread.thread.7 ], [ %i.ac, %.thread.thread.8 ], [ %i.ae, %.thread.thread.9 ], [ %i.ag, %.thread.thread.10 ], [ %i.ai, %.thread.thread.11 ], [ %i.ak, %.thread.thread.12 ], [ %i.am, %.thread.thread.13 ] ; 2 uses
   %.lcssa = phi i32 [ 0, %bb.a ], [ 0, %.thread.thread ], [ 0, %.thread.thread.1 ], [ 0, %.thread.thread.2 ], [ 0, %.thread.thread.3 ], [ 1, %.thread.thread.4 ], [ 1, %.thread.thread.5 ], [ 1, %.thread.thread.6 ], [ 1, %.thread.thread.7 ], [ 1, %.thread.thread.8 ], [ 1, %.thread.thread.9 ], [ 1, %.thread.thread.10 ], [ 1, %.thread.thread.11 ], [ 0, %.thread.thread.12 ], [ 1, %.thread.thread.13 ] ; 2 uses
   %i.c = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1784) ; 0 uses
-  %i.d = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.d = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.d) ; 0 uses
   %i.e = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.32, ptr noundef nonnull @.str.69, ptr noundef nonnull @.str.70) ; 0 uses
-  %i.f = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.f = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite67 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.f) ; 0 uses
   %i.g = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.36, i32 noundef %.lcssa155, i32 noundef %.lcssa) ; 0 uses
-  %i.h = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.h = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite68 = tail call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.h) ; 0 uses
-  %i.i = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.i = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.j = tail call i32 @fflush(ptr noundef %i.i)  ; 0 uses
-  %i.k = load ptr, ptr @stderr, align 8, !tbaa !12
-  %0 = getelementptr inbounds nuw i8, ptr %.lcssa163, i64 24
-  %1 = load ptr, ptr %0, align 8, !tbaa !20
-  %i.l = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.k, ptr noundef nonnull @.str.71, ptr noundef nonnull %.lcssa161, ptr noundef nonnull %.lcssa159, i32 noundef %.lcssa157, i32 noundef %.lcssa155, i32 noundef %.lcssa, ptr noundef %1) #10 ; 0 uses
+  %i.k = load ptr, ptr @stderr, align 8, !tbaa !11
+  %i.l = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.k, ptr noundef nonnull @.str.71, ptr noundef nonnull %.lcssa161, ptr noundef nonnull %.lcssa159, i32 noundef %.lcssa157, i32 noundef %.lcssa155, i32 noundef %.lcssa, ptr noundef nonnull %.lcssa163) #10 ; 0 uses
   br label %.loopexit
 
 .thread.thread:                                   ; preds = %bb.a
@@ -555,10 +550,10 @@ bb.a:
 
 .thread:                                          ; preds = %bb.a
   %i.c = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1813) ; 0 uses
-  %i.d = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.d = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.d) ; 0 uses
   %i.e = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.73, ptr noundef nonnull @.str.74) ; 0 uses
-  %i.f = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.f = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite59 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.f) ; 0 uses
   %i.g = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.75) ; 0 uses
   br label %.sink.split
@@ -570,18 +565,18 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.i = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1820) ; 0 uses
-  %i.j = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.j = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite61 = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.j) ; 0 uses
   %i.k = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.76, ptr noundef nonnull @.str.77, ptr noundef nonnull @.str.78) ; 0 uses
-  %i.l = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.l = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite62 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.l) ; 0 uses
   %i.m = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.79, i32 noundef 1, i32 noundef 1) ; 0 uses
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.c, %.thread
-  %i.n = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.n = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite60 = tail call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.n) ; 0 uses
-  %i.o = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.o = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.p = tail call i32 @fflush(ptr noundef %i.o)  ; 0 uses
   br label %bb.d
 
@@ -609,10 +604,10 @@ bb.a:
 
 .thread:                                          ; preds = %bb.a
   %i.c = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1841) ; 0 uses
-  %i.d = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.d = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.d) ; 0 uses
   %i.e = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.73, ptr noundef nonnull @.str.74) ; 0 uses
-  %i.f = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.f = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite59 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.f) ; 0 uses
   %i.g = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.75) ; 0 uses
   br label %.sink.split
@@ -624,18 +619,18 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.i = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.29, ptr noundef nonnull @.str.30, i32 noundef 1847) ; 0 uses
-  %i.j = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.j = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite61 = tail call i64 @fwrite(ptr nonnull @.str.31, i64 15, i64 1, ptr %i.j) ; 0 uses
   %i.k = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.76, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.78) ; 0 uses
-  %i.l = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.l = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite62 = tail call i64 @fwrite(ptr nonnull @.str.35, i64 15, i64 1, ptr %i.l) ; 0 uses
   %i.m = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.79, i32 noundef 1, i32 noundef 1) ; 0 uses
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.c, %.thread
-  %i.n = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.n = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite60 = tail call i64 @fwrite(ptr nonnull @.str.37, i64 2, i64 1, ptr %i.n) ; 0 uses
-  %i.o = load ptr, ptr @stdout, align 8, !tbaa !12
+  %i.o = load ptr, ptr @stdout, align 8, !tbaa !11
   %i.p = tail call i32 @fflush(ptr noundef %i.o)  ; 0 uses
   br label %bb.d
 
@@ -692,15 +687,13 @@ attributes #10 = { cold nounwind }
 !7 = !{!"__libc_errno", !6, i64 0}
 !8 = !{!7, !6, i64 0}
 !9 = !{!"any pointer", !5, i64 0}
-!10 = !{!"p1 omnipotent char", !9, i64 0}
-!11 = !{!"p1 _ZTS8_IO_FILE", !9, i64 0}
-!12 = !{!11, !11, i64 0}
-!13 = distinct !{!13, !17}
-!14 = !{!"", !10, i64 0, !6, i64 8}
-!15 = !{!14, !10, i64 0}
+!10 = !{!"p1 _ZTS8_IO_FILE", !9, i64 0}
+!11 = !{!10, !10, i64 0}
+!12 = distinct !{!12, !17}
+!13 = !{!"p1 omnipotent char", !9, i64 0}
+!14 = !{!"", !13, i64 0, !6, i64 8}
+!15 = !{!14, !13, i64 0}
 !16 = !{!14, !6, i64 8}
 !17 = !{!"llvm.loop.mustprogress"}
 !18 = !{!5, !5, i64 0}
-!19 = !{!"", !10, i64 0, !10, i64 8, !6, i64 16, !6, i64 20, !10, i64 24}
-!20 = !{!19, !10, i64 24}
 end_hunk_0

@@ -36,7 +36,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.27 = private unnamed_addr constant [29 x i8] c"Name of Creating Application\00", align 1
 @.str.28 = private unnamed_addr constant [9 x i8] c"Security\00", align 1
 @.str.29 = private unnamed_addr constant [10 x i8] c"Locale ID\00", align 1
-@vn = internal unnamed_addr constant [20 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.10 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.11 }, { i32, [4 x i8], ptr } { i32 3, [4 x i8] zeroinitializer, ptr @.str.12 }, { i32, [4 x i8], ptr } { i32 4, [4 x i8] zeroinitializer, ptr @.str.13 }, { i32, [4 x i8], ptr } { i32 5, [4 x i8] zeroinitializer, ptr @.str.14 }, { i32, [4 x i8], ptr } { i32 6, [4 x i8] zeroinitializer, ptr @.str.15 }, { i32, [4 x i8], ptr } { i32 7, [4 x i8] zeroinitializer, ptr @.str.16 }, { i32, [4 x i8], ptr } { i32 8, [4 x i8] zeroinitializer, ptr @.str.17 }, { i32, [4 x i8], ptr } { i32 9, [4 x i8] zeroinitializer, ptr @.str.18 }, { i32, [4 x i8], ptr } { i32 10, [4 x i8] zeroinitializer, ptr @.str.19 }, { i32, [4 x i8], ptr } { i32 11, [4 x i8] zeroinitializer, ptr @.str.20 }, { i32, [4 x i8], ptr } { i32 12, [4 x i8] zeroinitializer, ptr @.str.21 }, { i32, [4 x i8], ptr } { i32 13, [4 x i8] zeroinitializer, ptr @.str.22 }, { i32, [4 x i8], ptr } { i32 14, [4 x i8] zeroinitializer, ptr @.str.23 }, { i32, [4 x i8], ptr } { i32 15, [4 x i8] zeroinitializer, ptr @.str.24 }, { i32, [4 x i8], ptr } { i32 16, [4 x i8] zeroinitializer, ptr @.str.25 }, { i32, [4 x i8], ptr } { i32 17, [4 x i8] zeroinitializer, ptr @.str.26 }, { i32, [4 x i8], ptr } { i32 18, [4 x i8] zeroinitializer, ptr @.str.27 }, { i32, [4 x i8], ptr } { i32 19, [4 x i8] zeroinitializer, ptr @.str.28 }, { i32, [4 x i8], ptr } { i32 -2147483648, [4 x i8] zeroinitializer, ptr @.str.29 }], align 16
 @llvm.compiler.used = appending global [1 x ptr] [ptr @rcsid], section "llvm.metadata"
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
@@ -439,10 +438,8 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %.fold.split30, %.fold.split29, %.fold.split28, %.fold.split27, %.fold.split26, %.fold.split25, %.fold.split24, %.fold.split23, %.fold.split22, %.fold.split21, %.fold.split20, %.fold.split19, %.fold.split18, %.fold.split17, %.fold.split16, %.fold.split15, %.fold.split14, %.fold.split13, %.fold.split
-  %.lcssa = phi ptr [ @vn, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 288), %.fold.split29 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 16), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 32), %.fold.split13 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 48), %.fold.split14 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 64), %.fold.split15 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 80), %.fold.split16 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 96), %.fold.split17 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 112), %.fold.split18 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 128), %.fold.split19 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 144), %.fold.split20 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 160), %.fold.split21 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 176), %.fold.split22 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 192), %.fold.split23 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 208), %.fold.split24 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 224), %.fold.split25 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 240), %.fold.split26 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 256), %.fold.split27 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 272), %.fold.split28 ], [ getelementptr inbounds nuw (i8, ptr @vn, i64 304), %.fold.split30 ]
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %4 = load ptr, ptr %3, align 8, !tbaa !96
-  %i.b = tail call i32 (ptr, i64, ptr, ...) @ap_php_snprintf(ptr noundef %0, i64 noundef %1, ptr noundef nonnull @.str.4, ptr noundef %4) #19
+  %.lcssa = phi ptr [ @.str.10, %bb.a ], [ @.str.28, %.fold.split29 ], [ @.str.11, %.fold.split ], [ @.str.12, %.fold.split13 ], [ @.str.13, %.fold.split14 ], [ @.str.14, %.fold.split15 ], [ @.str.15, %.fold.split16 ], [ @.str.16, %.fold.split17 ], [ @.str.17, %.fold.split18 ], [ @.str.18, %.fold.split19 ], [ @.str.19, %.fold.split20 ], [ @.str.20, %.fold.split21 ], [ @.str.21, %.fold.split22 ], [ @.str.22, %.fold.split23 ], [ @.str.23, %.fold.split24 ], [ @.str.24, %.fold.split25 ], [ @.str.25, %.fold.split26 ], [ @.str.26, %.fold.split27 ], [ @.str.27, %.fold.split28 ], [ @.str.29, %.fold.split30 ]
+  %i.b = tail call i32 (ptr, i64, ptr, ...) @ap_php_snprintf(ptr noundef %0, i64 noundef %1, ptr noundef nonnull @.str.4, ptr noundef nonnull %.lcssa) #19
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
@@ -531,7 +528,7 @@ bb.b:                                             ; preds = %.lr.ph
   store i8 %i.c, ptr %i.d, align 1, !tbaa !47
   %i.e = add nuw i64 %.011, 1                     ; 2 uses
   %exitcond.not = icmp eq i64 %i.e, %1
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !97
+  br i1 %exitcond.not, label %.critedge, label %.lr.ph, !llvm.loop !95
 
 .critedge:                                        ; preds = %.lr.ph, %bb.b, %bb.a
   %.0.lcssa = phi i64 [ 0, %bb.a ], [ %1, %bb.b ], [ %.011, %.lr.ph ]
@@ -683,7 +680,5 @@ attributes #24 = { nounwind allocsize(1) }
 !92 = !{!"", !16, i64 0, !10, i64 8}
 !93 = !{!92, !16, i64 0}
 !94 = !{!49, !11, i64 0}
-!95 = !{!"", !11, i64 0, !21, i64 8}
-!96 = !{!95, !21, i64 8}
-!97 = distinct !{!97, !14}
+!95 = distinct !{!95, !14}
 end_hunk_1

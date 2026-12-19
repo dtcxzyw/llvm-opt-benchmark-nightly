@@ -26,23 +26,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.9 = private unnamed_addr constant [4 x i8] c"111\00", align 1
 @.str.10 = private unnamed_addr constant [4 x i8] c"xxx\00", align 1
 @.str.11 = private unnamed_addr constant [37 x i8] c"Hex string exceeds maximum length: '\00", align 1
-@.str.12 = private unnamed_addr constant [5 x i8] c"0000\00", align 1
-@.str.13 = private unnamed_addr constant [5 x i8] c"0001\00", align 1
-@.str.14 = private unnamed_addr constant [5 x i8] c"0010\00", align 1
-@.str.15 = private unnamed_addr constant [5 x i8] c"0011\00", align 1
-@.str.16 = private unnamed_addr constant [5 x i8] c"0100\00", align 1
-@.str.17 = private unnamed_addr constant [5 x i8] c"0101\00", align 1
-@.str.18 = private unnamed_addr constant [5 x i8] c"0110\00", align 1
-@.str.19 = private unnamed_addr constant [5 x i8] c"0111\00", align 1
-@.str.20 = private unnamed_addr constant [5 x i8] c"1000\00", align 1
-@.str.21 = private unnamed_addr constant [5 x i8] c"1001\00", align 1
-@.str.22 = private unnamed_addr constant [5 x i8] c"1010\00", align 1
-@.str.23 = private unnamed_addr constant [5 x i8] c"1011\00", align 1
-@.str.24 = private unnamed_addr constant [5 x i8] c"1100\00", align 1
-@.str.25 = private unnamed_addr constant [5 x i8] c"1101\00", align 1
-@.str.26 = private unnamed_addr constant [5 x i8] c"1110\00", align 1
-@.str.27 = private unnamed_addr constant [5 x i8] c"1111\00", align 1
-@.str.28 = private unnamed_addr constant [5 x i8] c"xxxx\00", align 1
 @.str.29 = private unnamed_addr constant [4 x i8] c"#PI\00", align 1
 @.str.30 = private unnamed_addr constant [3 x i8] c"#E\00", align 1
 @.str.31 = private unnamed_addr constant [5 x i8] c"#DEG\00", align 1
@@ -445,14 +428,13 @@ bb.bu:                                            ; preds = %bb.be, %bb.be
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.be, %bb.bf, %bb.bg, %bb.bh, %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn, %bb.bo, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %bb.bu
-  %.0315 = phi ptr [ @.str.28, %bb.bu ], [ @.str.27, %bb.bt ], [ @.str.13, %bb.bf ], [ @.str.14, %bb.bg ], [ @.str.15, %bb.bh ], [ @.str.16, %bb.bi ], [ @.str.17, %bb.bj ], [ @.str.18, %bb.bk ], [ @.str.19, %bb.bl ], [ @.str.20, %bb.bm ], [ @.str.21, %bb.bn ], [ @.str.22, %bb.bo ], [ @.str.23, %bb.bp ], [ @.str.24, %bb.bq ], [ @.str.25, %bb.br ], [ @.str.26, %bb.bs ], [ @.str.12, %bb.be ]
+  %2 = phi i32 [ 2021161080, %bb.bu ], [ 825307441, %bb.bt ], [ 825241648, %bb.bf ], [ 808529968, %bb.bg ], [ 825307184, %bb.bh ], [ 808464688, %bb.bi ], [ 825241904, %bb.bj ], [ 808530224, %bb.bk ], [ 825307440, %bb.bl ], [ 808464433, %bb.bm ], [ 825241649, %bb.bn ], [ 808529969, %bb.bo ], [ 825307185, %bb.bp ], [ 808464689, %bb.bq ], [ 825241905, %bb.br ], [ 808530225, %bb.bs ], [ 808464432, %bb.be ]
   %i.gi = add i64 %.0319, 4                       ; 3 uses
   %i.gj = icmp ugt i64 %i.gi, 255
   br i1 %i.gj, label %bb.by, label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv
   %i.gk = getelementptr inbounds nuw i8, ptr %i.f, i64 %.0319
-  %2 = load i32, ptr %.0315, align 1
   store i32 %2, ptr %i.gk, align 1
   %i.gl = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.gi
   store i8 0, ptr %i.gl, align 1, !tbaa !38

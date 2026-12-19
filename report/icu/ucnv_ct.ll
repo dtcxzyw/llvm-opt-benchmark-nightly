@@ -205,14 +205,13 @@ bb.ag:                                            ; preds = %.preheader158.10, %
   br i1 %.not141, label %iter.check, label %.lr.ph174.preheader
 
 .lr.ph174.preheader:                              ; preds = %bb.ag
-  %i.cj = getelementptr inbounds nuw [5 x i8], ptr @_ZL18escSeqCompoundText, i64 %.1106170.lcssa.wide ; 2 uses
-  %2 = load i8, ptr %i.cj, align 1, !tbaa !24
+  %i.cj = getelementptr inbounds nuw [5 x i8], ptr @_ZL18escSeqCompoundText, i64 %.1106170.lcssa.wide
   br label %.lr.ph174
 
 .lr.ph174:                                        ; preds = %.lr.ph174.preheader, %.lr.ph174
   %indvars.iv206 = phi i64 [ 0, %.lr.ph174.preheader ], [ %indvars.iv.next207, %.lr.ph174 ] ; 2 uses
   %indvars.iv204 = phi i64 [ 0, %.lr.ph174.preheader ], [ %indvars.iv.next205, %.lr.ph174 ]
-  %i.ck = phi i8 [ %2, %.lr.ph174.preheader ], [ %i.cn, %.lr.ph174 ]
+  %i.ck = phi i8 [ 27, %.lr.ph174.preheader ], [ %i.cn, %.lr.ph174 ]
   %indvars.iv.next207 = add nuw nsw i64 %indvars.iv206, 1 ; 2 uses
   %i.cl = getelementptr inbounds nuw i8, ptr %i.a, i64 %indvars.iv206
   store i8 %i.ck, ptr %i.cl, align 1, !tbaa !24

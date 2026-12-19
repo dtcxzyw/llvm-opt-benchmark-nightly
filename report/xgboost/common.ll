@@ -33,9 +33,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87", target_cpu:
 @.str.6 = private unnamed_addr constant [3 x i8] c"\\r\00", align 1
 @.str.7 = private unnamed_addr constant [3 x i8] c"\\t\00", align 1
 @.str.8 = private unnamed_addr constant [7 x i8] c"\\u%04x\00", align 1
-@.str.9 = private unnamed_addr constant [3 x i8] c"GB\00", align 1
-@.str.10 = private unnamed_addr constant [3 x i8] c"MB\00", align 1
-@.str.11 = private unnamed_addr constant [3 x i8] c"KB\00", align 1
 @.str.12 = private unnamed_addr constant [2 x i8] c"B\00", align 1
 @.str.13 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
 @_ZTTNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE = external unnamed_addr constant [10 x ptr], align 8
@@ -292,7 +289,7 @@ bb.a:                                             ; preds = %.critedge.2
           to label %_ZNSolsEd.exit36 unwind label %.loopexit.split-lp.loopexit.split-lp
 
 bb.b:                                             ; preds = %.critedge.2, %.critedge.1, %.critedge
-  %.sroa.752.0.copyload.lcssa = phi ptr [ @.str.9, %.critedge ], [ @.str.10, %.critedge.1 ], [ @.str.11, %.critedge.2 ] ; 2 uses
+  %3 = phi i8 [ 71, %.critedge ], [ 77, %.critedge.1 ], [ 75, %.critedge.2 ]
   %exp2.lcssa = phi double [ f0x41D0000000000000, %.critedge ], [ f0x4130000000000000, %.critedge.1 ], [ 1.024000e+03, %.critedge.2 ]
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.h = fdiv double %i.a, %exp2.lcssa
@@ -300,14 +297,11 @@ bb.b:                                             ; preds = %.critedge.2, %.crit
           to label %.lr.ph.i unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 .lr.ph.i:                                         ; preds = %bb.b
-  %3 = load i8, ptr %.sroa.752.0.copyload.lcssa, align 1, !tbaa !15
   %i.j = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo3putEc(ptr noundef nonnull align 8 dereferenceable(8) %i.i, i8 noundef signext %3)
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .noexc:                                           ; preds = %.lr.ph.i
-  %.010.i.ptr.1 = getelementptr inbounds nuw i8, ptr %.sroa.752.0.copyload.lcssa, i64 1
-  %4 = load i8, ptr %.010.i.ptr.1, align 1, !tbaa !15
-  %i.k = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo3putEc(ptr noundef nonnull align 8 dereferenceable(8) %i.i, i8 noundef signext %4)
+  %i.k = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo3putEc(ptr noundef nonnull align 8 dereferenceable(8) %i.i, i8 noundef signext 66)
           to label %.noexc.1 unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .noexc.1:                                         ; preds = %.noexc

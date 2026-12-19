@@ -93,11 +93,8 @@ $_ZTSN17grpc_event_engine12experimental10ExtensibleE = comdat any
 
 @.str = private unnamed_addr constant [18 x i8] c"Unparsable name: \00", align 1
 @.str.1 = private unnamed_addr constant [44 x i8] c"No port in name %s or default_port argument\00", align 1
-@.str.2 = private unnamed_addr constant [5 x i8] c"http\00", align 1
 @.str.3 = private unnamed_addr constant [3 x i8] c"80\00", align 1
-@.str.4 = private unnamed_addr constant [6 x i8] c"https\00", align 1
 @.str.5 = private unnamed_addr constant [4 x i8] c"443\00", align 1
-@__const._ZN17grpc_event_engine12experimental22LookupHostnameBlockingESt17basic_string_viewIcSt11char_traitsIcEES4_.svc = private unnamed_addr constant [2 x [2 x ptr]] [[2 x ptr] [ptr @.str.2, ptr @.str.3], [2 x ptr] [ptr @.str.4, ptr @.str.5]], align 16
 @.str.6 = private unnamed_addr constant [63 x i8] c"Address lookup failed for %s os_error: %s syscall: getaddrinfo\00", align 1
 @_ZTVN17grpc_event_engine12experimental22NativePosixDNSResolverE = constant { [8 x ptr] } { [8 x ptr] [ptr null, ptr @_ZTIN17grpc_event_engine12experimental22NativePosixDNSResolverE, ptr @_ZN17grpc_event_engine12experimental10Extensible14QueryExtensionESt17basic_string_viewIcSt11char_traitsIcEE, ptr @_ZN17grpc_event_engine12experimental22NativePosixDNSResolverD2Ev, ptr @_ZN17grpc_event_engine12experimental22NativePosixDNSResolverD0Ev, ptr @_ZN17grpc_event_engine12experimental22NativePosixDNSResolver14LookupHostnameEN4absl12lts_2025051212AnyInvocableIFvNS3_8StatusOrISt6vectorINS0_11EventEngine15ResolvedAddressESaIS8_EEEEEEESt17basic_string_viewIcSt11char_traitsIcEESH_, ptr @_ZN17grpc_event_engine12experimental22NativePosixDNSResolver9LookupSRVEN4absl12lts_2025051212AnyInvocableIFvNS3_8StatusOrISt6vectorINS0_11EventEngine11DNSResolver9SRVRecordESaIS9_EEEEEEESt17basic_string_viewIcSt11char_traitsIcEE, ptr @_ZN17grpc_event_engine12experimental22NativePosixDNSResolver9LookupTXTEN4absl12lts_2025051212AnyInvocableIFvNS3_8StatusOrISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISC_EEEEEEESt17basic_string_viewIcSA_E] }, align 8
 @_ZTIN17grpc_event_engine12experimental22NativePosixDNSResolverE = constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN17grpc_event_engine12experimental22NativePosixDNSResolverE, ptr @_ZTIN17grpc_event_engine12experimental11EventEngine11DNSResolverE }, align 8
@@ -500,12 +497,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   br i1 %i.cu, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread, label %.loopexit.thread
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.1
-  %.021115.lcssa = phi i64 [ 0, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.1 ]
-  %21 = getelementptr inbounds nuw [16 x i8], ptr @__const._ZN17grpc_event_engine12experimental22LookupHostnameBlockingESt17basic_string_viewIcSt11char_traitsIcEES4_.svc, i64 %.021115.lcssa
-  %22 = load ptr, ptr %9, align 8, !tbaa !23
-  %23 = getelementptr inbounds nuw i8, ptr %21, i64 8
-  %i.cv = load ptr, ptr %23, align 8, !tbaa !77
-  %i.cw = invoke i32 @getaddrinfo(ptr noundef %22, ptr noundef %i.cv, ptr noundef nonnull %8, ptr noundef nonnull %i.b)
+  %21 = phi ptr [ @.str.3, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ @.str.5, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.1 ]
+  %i.cv = load ptr, ptr %9, align 8, !tbaa !23
+  %i.cw = invoke i32 @getaddrinfo(ptr noundef %i.cv, ptr noundef nonnull %21, ptr noundef nonnull %8, ptr noundef nonnull %i.b)
           to label %.loopexit unwind label %bb.ak ; 2 uses
 
 bb.ak:                                            ; preds = %bb.a, %bb.ai, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread

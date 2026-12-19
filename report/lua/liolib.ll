@@ -40,8 +40,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.23 = private unnamed_addr constant [3 x i8] c"%s\00", align 1
 @.str.24 = private unnamed_addr constant [15 x i8] c"invalid format\00", align 1
 @.str.25 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
-@.str.29 = private unnamed_addr constant [3 x i8] c"pP\00", align 1
-@.str.30 = private unnamed_addr constant [3 x i8] c"eE\00", align 1
 @.str.31 = private unnamed_addr constant [13 x i8] c"invalid mode\00", align 1
 @.str.32 = private unnamed_addr constant [4 x i8] c"rwa\00", align 1
 @.str.33 = private unnamed_addr constant [2 x i8] c"b\00", align 1
@@ -444,7 +442,8 @@ test2.exit25.i:                                   ; preds = %bb.w, %bb.v
 
 test2.exit21.thread.i:                            ; preds = %bb.t, %test2.exit25.i, %test2.exit.i
   %.09.i = phi i32 [ 0, %test2.exit.i ], [ 0, %test2.exit25.i ], [ 1, %bb.t ]
-  %.not14.i = phi ptr [ @.str.30, %test2.exit.i ], [ @.str.29, %test2.exit25.i ], [ @.str.30, %bb.t ] ; 2 uses
+  %6 = phi i32 [ 101, %test2.exit.i ], [ 112, %test2.exit25.i ], [ 101, %bb.t ]
+  %7 = phi i32 [ 69, %test2.exit.i ], [ 80, %test2.exit25.i ], [ 69, %bb.t ]
   %.0.i = phi i32 [ 0, %test2.exit.i ], [ 1, %test2.exit25.i ], [ 0, %bb.t ] ; 2 uses
   %i.cd = call fastcc i32 @readdigits(ptr noundef %4, i32 noundef %.0.i)
   %i.ce = add nsw i32 %i.cd, %.09.i               ; 3 uses
@@ -502,28 +501,21 @@ test2.exit29.thread.i:                            ; preds = %bb.ac, %bb.y, %test
   %.pre48.i = phi i32 [ %.pre48.pre.i, %bb.ac ], [ %i.cf, %test2.exit21.thread.i ], [ %i.cf, %bb.y ] ; 6 uses
   %.1.i = phi i32 [ %i.da, %bb.ac ], [ %i.ce, %test2.exit21.thread.i ], [ %i.ce, %bb.y ]
   %i.db = icmp sgt i32 %.1.i, 0
-  br i1 %i.db, label %6, label %readdigits.exit.i
+  br i1 %i.db, label %bb.ad, label %readdigits.exit.i
 
-6:                                                ; preds = %test2.exit29.thread.i
-  %7 = load i8, ptr %.not14.i, align 1, !tbaa !20
-  %8 = sext i8 %7 to i32
-  %9 = icmp eq i32 %.pre48.i, %8
-  br i1 %9, label %bb.ae, label %bb.ad
+bb.ad:                                            ; preds = %test2.exit29.thread.i
+  %8 = icmp eq i32 %.pre48.i, %6
+  %9 = icmp eq i32 %.pre48.i, %7
+  %or.cond = or i1 %8, %9
+  br i1 %or.cond, label %bb.ae, label %readdigits.exit.i
 
-bb.ad:                                            ; preds = %6
-  %10 = getelementptr inbounds nuw i8, ptr %.not14.i, i64 1
-  %11 = load i8, ptr %10, align 1, !tbaa !20
-  %12 = sext i8 %11 to i32
-  %13 = icmp eq i32 %.pre48.i, %12
-  br i1 %13, label %bb.ae, label %readdigits.exit.i
-
-bb.ae:                                            ; preds = %bb.ad, %6
+bb.ae:                                            ; preds = %bb.ad
   %i.dc = load i32, ptr %i.i, align 4, !tbaa !29  ; 3 uses
   %i.dd = icmp sgt i32 %i.dc, 199
   br i1 %i.dd, label %readdigits.exit.i.sink.split, label %bb.af, !prof !17
 
 bb.af:                                            ; preds = %bb.ae
-  %i.de = trunc nsw i32 %.pre48.i to i8
+  %i.de = trunc nuw nsw i32 %.pre48.i to i8
   %i.df = add nsw i32 %i.dc, 1
   store i32 %i.df, ptr %i.i, align 4, !tbaa !29
   %i.dg = sext i32 %i.dc to i64
@@ -656,7 +648,7 @@ readdigits.exit.i.sink.split:                     ; preds = %.lr.ph18.i.i, %bb.a
   store i8 0, ptr %i.m, align 8, !tbaa !20
   br label %readdigits.exit.i
 
-readdigits.exit.i:                                ; preds = %bb.ar, %readdigits.exit.i.sink.split, %test2.exit37.i, %bb.ad, %test2.exit29.thread.i
+readdigits.exit.i:                                ; preds = %bb.ar, %readdigits.exit.i.sink.split, %bb.ad, %test2.exit37.i, %test2.exit29.thread.i
   %i.fl = phi i32 [ %.pre48.i, %test2.exit29.thread.i ], [ %i.ei, %test2.exit37.i ], [ %.pre48.i, %bb.ad ], [ %.ph, %readdigits.exit.i.sink.split ], [ %i.fg, %bb.ar ]
   %i.fm = load ptr, ptr %4, align 8, !tbaa !28    ; 2 uses
   %i.fn = call i32 @ungetc(i32 noundef %i.fl, ptr noundef %i.fm) ; 0 uses

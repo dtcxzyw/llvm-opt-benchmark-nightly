@@ -204,10 +204,9 @@ bb.bm:                                            ; preds = %bb.bi
 
 bb.bn:                                            ; preds = %bb.cu, %bb.cq, %bb.cm, %bb.ci, %bb.cd, %bb.bz, %bb.bu, %bb.bm
   %.sroa.043.0 = phi ptr [ %i.fj, %bb.cu ], [ %i.ea, %bb.bm ], [ %i.eh, %bb.bu ], [ %i.el, %bb.bz ], [ %i.er, %bb.cd ], [ %i.et, %bb.ci ], [ %i.fa, %bb.cm ], [ %i.fd, %bb.cq ] ; 4 uses
-  %.sroa.944.0.a = phi ptr [ @56, %bb.cu ], [ @32, %bb.bm ], [ @32, %bb.bu ], [ @36, %bb.bz ], [ @40, %bb.cd ], [ @44, %bb.ci ], [ @48, %bb.cm ], [ @52, %bb.cq ] ; 4 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.944.0.a, i64 24
-  %3 = load ptr, ptr %2, align 8, !invariant.load !9, !nonnull !9
-  %i.ee = invoke noundef i64 %3(ptr noundef nonnull %.sroa.043.0)
+  %.sroa.944.0.a = phi ptr [ @_RNvXs1_NtNtCseeQwDhuaSHd_4rtcp15extended_report7unknownNtB5_18UnknownReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.cu ], [ @_RNvXs3_NtNtCseeQwDhuaSHd_4rtcp15extended_report3rleNtB5_14RLEReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.bm ], [ @_RNvXs3_NtNtCseeQwDhuaSHd_4rtcp15extended_report3rleNtB5_14RLEReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.bu ], [ @_RNvXs1_NtNtCseeQwDhuaSHd_4rtcp15extended_report3prtNtB5_29PacketReceiptTimesReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.bz ], [ @_RNvXs1_NtNtCseeQwDhuaSHd_4rtcp15extended_report3rrtNtB5_32ReceiverReferenceTimeReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.cd ], [ @_RNvXs2_NtNtCseeQwDhuaSHd_4rtcp15extended_report4dlrrNtB5_15DLRRReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.ci ], [ @_RNvXs3_NtNtCseeQwDhuaSHd_4rtcp15extended_report3ssrNtB5_28StatisticsSummaryReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.cm ], [ @_RNvXs1_NtNtCseeQwDhuaSHd_4rtcp15extended_report2vmNtB5_22VoIPMetricsReportBlockNtNtCslqlypCAacxc_11webrtc_util7marshal11MarshalSize12marshal_size, %bb.cq ]
+  %.sroa.944.0 = phi ptr [ @56, %bb.cu ], [ @32, %bb.bm ], [ @32, %bb.bu ], [ @36, %bb.bz ], [ @40, %bb.cd ], [ @44, %bb.ci ], [ @48, %bb.cm ], [ @52, %bb.cq ] ; 3 uses
+  %i.ee = invoke noundef i64 %.sroa.944.0.a(ptr noundef nonnull %.sroa.043.0)
           to label %bb.cv unwind label %bb.da
 
 bb.bo:                                            ; preds = %bb.aa
@@ -505,7 +504,7 @@ bb.cw:                                            ; preds = %bb.cv
 bb.cx:                                            ; preds = %bb.cw
   %i.fu = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCseeQwDhuaSHd_4rtcp6packet6PacketNtNtB4_6marker4SendNtB1O_4SyncEL_EECs4KPtkQIfQGm_13libp2p_webrtc(ptr nonnull %.sroa.043.0, ptr nonnull readonly align 8 dereferenceable(112) %.sroa.944.0.a) #38
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCseeQwDhuaSHd_4rtcp6packet6PacketNtNtB4_6marker4SendNtB1O_4SyncEL_EECs4KPtkQIfQGm_13libp2p_webrtc(ptr nonnull %.sroa.043.0, ptr nonnull readonly align 8 dereferenceable(112) %.sroa.944.0) #38
           to label %.body unwind label %bb.cy
 
 bb.cy:                                            ; preds = %bb.cx
@@ -519,7 +518,7 @@ bb.cz:                                            ; preds = %bb.cw, %bb.cv
   %i.fx = getelementptr inbounds nuw [16 x i8], ptr %i.fw, i64 %i.fr ; 2 uses
   store ptr %.sroa.043.0, ptr %i.fx, align 8, !noalias !1586
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 8
-  store ptr %.sroa.944.0.a, ptr %i.fy, align 8, !noalias !1586
+  store ptr %.sroa.944.0, ptr %i.fy, align 8, !noalias !1586
   %i.fz = add i64 %i.fr, 1
   store i64 %i.fz, ptr %i.ap, align 8, !alias.scope !1585
   %i.ga = add i64 %i.ee, %.sroa.014.0
@@ -528,7 +527,7 @@ bb.cz:                                            ; preds = %bb.cw, %bb.cv
 bb.da:                                            ; preds = %bb.bn
   %i.gb = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCseeQwDhuaSHd_4rtcp6packet6PacketNtNtB4_6marker4SendNtB1O_4SyncEL_EECs4KPtkQIfQGm_13libp2p_webrtc(ptr nonnull %.sroa.043.0, ptr nonnull %.sroa.944.0.a) #38
+  invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCseeQwDhuaSHd_4rtcp6packet6PacketNtNtB4_6marker4SendNtB1O_4SyncEL_EECs4KPtkQIfQGm_13libp2p_webrtc(ptr nonnull %.sroa.043.0, ptr nonnull %.sroa.944.0) #38
           to label %.body unwind label %bb.db
 
 bb.db:                                            ; preds = %bb.da, %.body

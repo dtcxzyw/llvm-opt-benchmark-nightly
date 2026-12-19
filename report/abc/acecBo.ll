@@ -205,10 +205,8 @@ bb.b:                                             ; preds = %bb.a, %bb.ao
   %i.g = phi ptr [ %i.d, %bb.a ], [ %i.cb, %bb.ao ]
   %i.h = phi i32 [ 100, %bb.a ], [ %i.ca, %bb.ao ]
   %i.i = phi i32 [ 0, %bb.a ], [ %i.cc, %bb.ao ]
-  %0 = phi i1 [ true, %bb.a ], [ false, %bb.ao ]
-  %indvars.iv92 = phi i64 [ 0, %bb.a ], [ 1, %bb.ao ]
-  %1 = getelementptr inbounds nuw [4 x i8], ptr @s_Truths5, i64 %indvars.iv92
-  %2 = load i32, ptr %1, align 4, !tbaa !31
+  %0 = phi i32 [ -1431655766, %bb.a ], [ -858993460, %bb.ao ]
+  %1 = phi i1 [ true, %bb.a ], [ false, %bb.ao ]
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.an, %bb.b
@@ -220,12 +218,12 @@ bb.c:                                             ; preds = %bb.an, %bb.b
   %i.n = getelementptr inbounds nuw [4 x i8], ptr @s_Truths5, i64 %indvars.iv
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.p = load i32, ptr %i.o, align 4, !tbaa !31
-  %i.q = and i32 %i.p, %2                         ; 6 uses
+  %i.q = and i32 %i.p, %0                         ; 6 uses
   %.not64 = icmp eq i64 %indvars.iv, 0
   br i1 %.not64, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.r = and i32 %i.q, -252645136
+  %i.r = and i32 %i.q, -522133280
   %i.s = icmp eq i32 %i.m, %i.l
   br i1 %i.s, label %bb.e, label %Vec_IntPush.exit
 
@@ -281,7 +279,7 @@ Vec_IntPush.exit:                                 ; preds = %bb.d, %bb.i, %Vec_I
   %i.af = sext i32 %i.m to i64
   %i.ag = getelementptr inbounds [4 x i8], ptr %i.ad, i64 %i.af
   store i32 %i.r, ptr %i.ag, align 4, !tbaa !31
-  %i.ah = and i32 %i.q, 252645135
+  %i.ah = and i32 %i.q, 235802126
   %i.ai = load i32, ptr %i.b, align 8, !tbaa !39  ; 2 uses
   %i.aj = icmp eq i32 %i.ae, %i.ai
   br i1 %i.aj, label %bb.m, label %bb.p
@@ -327,7 +325,7 @@ bb.p:                                             ; preds = %Vec_IntGrow.exit11.
   %i.ax = phi ptr [ %i.ar, %bb.p ], [ %i.k, %bb.c ] ; 6 uses
   %i.ay = phi i32 [ %i.as, %bb.p ], [ %i.l, %bb.c ] ; 5 uses
   %i.az = phi ptr [ %i.aq, %bb.p ], [ %i.j, %bb.c ] ; 2 uses
-  %i.ba = and i32 %i.q, -16711936
+  %i.ba = and i32 %i.q, -301928960
   %i.bb = icmp eq i32 %i.aw, %i.ay
   br i1 %i.bb, label %bb.q, label %Vec_IntPush.exit.1
 
@@ -383,7 +381,7 @@ Vec_IntPush.exit.1:                               ; preds = %Vec_IntGrow.exit11.
   %i.bo = sext i32 %i.aw to i64
   %i.bp = getelementptr inbounds [4 x i8], ptr %i.bm, i64 %i.bo
   store i32 %i.ba, ptr %i.bp, align 4, !tbaa !31
-  %i.bq = and i32 %i.q, 16711935
+  %i.bq = and i32 %i.q, 15597806
   %i.br = load i32, ptr %i.b, align 8, !tbaa !39  ; 2 uses
   %i.bs = icmp eq i32 %i.bn, %i.br
   br i1 %i.bs, label %bb.y, label %bb.ab
@@ -429,7 +427,7 @@ bb.ab:                                            ; preds = %Vec_IntPush.exit.1,
   %i.cg = phi ptr [ %i.cb, %bb.ab ], [ %i.ar, %bb.p ] ; 6 uses
   %i.ch = phi i32 [ %i.ca, %bb.ab ], [ %i.as, %bb.p ] ; 5 uses
   %i.ci = phi ptr [ %i.bz, %bb.ab ], [ %i.aq, %bb.p ] ; 2 uses
-  %i.cj = and i32 %i.q, -65536
+  %i.cj = and i32 %i.q, -286392320
   %i.ck = icmp eq i32 %i.cf, %i.ch
   br i1 %i.ck, label %bb.ac, label %Vec_IntPush.exit.2
 
@@ -485,7 +483,7 @@ Vec_IntPush.exit.2:                               ; preds = %Vec_IntGrow.exit11.
   %i.cx = sext i32 %i.cf to i64
   %i.cy = getelementptr inbounds [4 x i8], ptr %i.cv, i64 %i.cx
   store i32 %i.cj, ptr %i.cy, align 4, !tbaa !31
-  %i.cz = and i32 %i.q, 65535
+  %i.cz = and i32 %i.q, 61166
   %i.da = load i32, ptr %i.b, align 8, !tbaa !39  ; 2 uses
   %i.db = icmp eq i32 %i.cw, %i.da
   br i1 %i.db, label %bb.ak, label %bb.an
@@ -526,7 +524,7 @@ bb.an:                                            ; preds = %Vec_IntPush.exit.2,
   br label %bb.c
 
 bb.ao:                                            ; preds = %bb.ab
-  br i1 %0, label %bb.b, label %bb.ap, !llvm.loop !35
+  br i1 %1, label %bb.b, label %bb.ap, !llvm.loop !35
 
 bb.ap:                                            ; preds = %bb.ao
   %i.dn = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.1, i32 noundef %i.cc) ; 0 uses

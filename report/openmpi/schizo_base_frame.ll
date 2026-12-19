@@ -17,7 +17,6 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.pmix_list_t = type { %struct.pmix_object_t, %struct.pmix_list_item_t, i64 }
 %struct.pmix_object_t = type { %union.pthread_mutex_t, ptr, i32, %struct.pmix_tma }
 %struct.pmix_list_item_t = type { %struct.pmix_object_t, ptr, ptr, i32 }
-%struct.prte_synonym_t = type { ptr, ptr }
 
 @prte_mca_schizo_ompi_component = external constant %struct.pmix_mca_base_component_2_1_0_t, align 8
 @prte_mca_schizo_prte_component = external constant %struct.pmix_mca_base_component_2_1_0_t, align 8
@@ -170,10 +169,8 @@ target triple = "x86_64-pc-linux-gnu"
 @pmix_class_init_epoch = external local_unnamed_addr global i32, align 4
 @pmix_list_t_class = external global %struct.pmix_class_t, align 8
 @.str.128 = private unnamed_addr constant [21 x i8] c"pthread_mutex_lock()\00", align 1
-@synonyms = internal unnamed_addr constant [3 x %struct.prte_synonym_t] [%struct.prte_synonym_t { ptr @.str.129, ptr @.str.130 }, %struct.prte_synonym_t { ptr @.str.131, ptr @.str.132 }, %struct.prte_synonym_t zeroinitializer], align 16
 @.str.129 = private unnamed_addr constant [12 x i8] c"machinefile\00", align 1
 @.str.130 = private unnamed_addr constant [9 x i8] c"hostfile\00", align 1
-@.str.131 = private unnamed_addr constant [3 x i8] c"wd\00", align 1
 @.str.132 = private unnamed_addr constant [5 x i8] c"wdir\00", align 1
 @.str.133 = private unnamed_addr constant [19 x i8] c"too-many-instances\00", align 1
 @.str.134 = private unnamed_addr constant [5 x i8] c"path\00", align 1
@@ -576,25 +573,19 @@ sub_1:                                            ; preds = %sub_0
   %i.bw = icmp eq i8 %i.bv, 0
   br i1 %i.bw, label %check_synonym.exit.a, label %pmix_cmd_line_get_param.exit
 
-check_synonym.exit.a:                             ; preds = %bb.l, %.tail
-  %.lcssa.i = phi ptr [ @synonyms, %bb.l ], [ getelementptr inbounds nuw (i8, ptr @synonyms, i64 16), %.tail ]
-  %i.bx = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
-  %i.by = load ptr, ptr %i.bx, align 8, !tbaa !63 ; 4 uses
+check_synonym.exit.a:                             ; preds = %.tail, %bb.l
+  %.lcssa.i = phi ptr [ @.str.130, %bb.l ], [ @.str.132, %.tail ] ; 3 uses
+  %i.bx = getelementptr inbounds nuw i8, ptr %.080177, i64 152 ; 2 uses
+  %i.by = load ptr, ptr %i.bx, align 8, !tbaa !38 ; 2 uses
   %.not113 = icmp eq ptr %i.by, null
-  br i1 %.not113, label %pmix_cmd_line_get_param.exit, label %1
+  br i1 %.not113, label %bb.m, label %.preheader
 
-1:                                                ; preds = %check_synonym.exit.a
-  %2 = getelementptr inbounds nuw i8, ptr %.080177, i64 152 ; 2 uses
-  %3 = load ptr, ptr %2, align 8, !tbaa !38       ; 2 uses
-  %4 = icmp eq ptr %3, null
-  br i1 %4, label %bb.m, label %.preheader
-
-.preheader:                                       ; preds = %1
-  %i.bz = load ptr, ptr %3, align 8, !tbaa !34    ; 2 uses
+.preheader:                                       ; preds = %check_synonym.exit.a
+  %i.bz = load ptr, ptr %i.by, align 8, !tbaa !34 ; 2 uses
   %.not114173 = icmp eq ptr %i.bz, null
   br i1 %.not114173, label %pmix_cmd_line_get_param.exit, label %.lr.ph
 
-bb.m:                                             ; preds = %1
+bb.m:                                             ; preds = %check_synonym.exit.a
   %.09.i = load ptr, ptr %i.m, align 8, !tbaa !32 ; 2 uses
   %.not10.i = icmp eq ptr %.09.i, %i.l
   br i1 %.not10.i, label %.loopexit164, label %.lr.ph.i
@@ -603,7 +594,7 @@ bb.m:                                             ; preds = %1
   %.011.i = phi ptr [ %.0.i152, %bb.n ], [ %.09.i, %bb.m ] ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %.011.i, i64 144
   %i.cb = load ptr, ptr %i.ca, align 8, !tbaa !37
-  %i.cc = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.cb, ptr noundef nonnull readonly dereferenceable(1) %i.by) #21
+  %i.cc = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.cb, ptr noundef nonnull readonly dereferenceable(1) %.lcssa.i) #21
   %i.cd = icmp eq i32 %i.cc, 0
   br i1 %i.cd, label %pmix_cmd_line_get_param.exit, label %bb.n
 
@@ -615,7 +606,7 @@ bb.n:                                             ; preds = %.lr.ph.i
 
 .loopexit164:                                     ; preds = %bb.n, %bb.m
   %i.cf = tail call fastcc ptr @pmix_obj_new_tma() ; 5 uses
-  %i.cg = tail call noalias ptr @strdup(ptr noundef nonnull %i.by) #17
+  %i.cg = tail call noalias ptr @strdup(ptr noundef nonnull %.lcssa.i) #17
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cf, i64 144
   store ptr %i.cg, ptr %i.ch, align 8, !tbaa !37
   %i.ci = load ptr, ptr %i.bl, align 8, !tbaa !31 ; 2 uses
@@ -633,7 +624,7 @@ bb.n:                                             ; preds = %.lr.ph.i
 
 bb.o:                                             ; preds = %.lr.ph
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.co = load ptr, ptr %2, align 8, !tbaa !38
+  %i.co = load ptr, ptr %i.bx, align 8, !tbaa !38
   %i.cp = getelementptr inbounds nuw [8 x i8], ptr %i.co, i64 %indvars.iv.next
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !34 ; 2 uses
   %.not114 = icmp eq ptr %i.cq, null
@@ -643,11 +634,11 @@ bb.o:                                             ; preds = %.lr.ph
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.o ], [ 0, %.preheader ]
   %i.cr = phi ptr [ %i.cq, %bb.o ], [ %i.bz, %.preheader ]
   %i.cs = load ptr, ptr %i.bn, align 8, !tbaa !37
-  %i.ct = tail call i32 @prte_schizo_base_add_directive(ptr noundef %0, ptr noundef %i.cs, ptr noundef nonnull %i.by, ptr noundef nonnull %i.cr, i1 noundef zeroext false) #17 ; 2 uses
+  %i.ct = tail call i32 @prte_schizo_base_add_directive(ptr noundef %0, ptr noundef %i.cs, ptr noundef nonnull %.lcssa.i, ptr noundef nonnull %i.cr, i1 noundef zeroext false) #17 ; 2 uses
   %.not115 = icmp eq i32 %i.ct, 0
   br i1 %.not115, label %bb.o, label %.loopexit
 
-pmix_cmd_line_get_param.exit:                     ; preds = %bb.o, %.lr.ph.i, %sub_1, %sub_0, %.preheader, %.tail, %check_synonym.exit.a, %.loopexit164
+pmix_cmd_line_get_param.exit:                     ; preds = %bb.o, %.lr.ph.i, %sub_1, %sub_0, %.preheader, %.tail, %.loopexit164
   %i.cu = getelementptr inbounds nuw i8, ptr %.080177, i64 120
   %.080 = load ptr, ptr %i.cu, align 8, !tbaa !32 ; 2 uses
   %.not = icmp eq ptr %.080, %i.l
@@ -882,7 +873,7 @@ bb.b:                                             ; preds = %.lr.ph
 ; Function Attrs: inlinehint nounwind uwtable
 define internal fastcc noundef ptr @pmix_obj_new_tma() unnamed_addr #6 {
 bb.a:
-  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_cli_item_t_class, i64 56), align 8, !tbaa !64
+  %i.a = load i64, ptr getelementptr inbounds nuw (i8, ptr @pmix_cli_item_t_class, i64 56), align 8, !tbaa !62
   %i.b = tail call noalias noundef ptr @malloc(i64 noundef %i.a) #22 ; 8 uses
   %i.c = load i32, ptr @pmix_class_init_epoch, align 4, !tbaa !22
   %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @pmix_cli_item_t_class, i64 32), align 8, !tbaa !24
@@ -1221,7 +1212,7 @@ bb.ae:                                            ; preds = %bb.ac, %bb.w, %bb.q
   %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %indvars.iv.next
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !34 ; 2 uses
   %.not107 = icmp eq ptr %i.az, null
-  br i1 %.not107, label %._crit_edge, label %.lr.ph, !llvm.loop !65
+  br i1 %.not107, label %._crit_edge, label %.lr.ph, !llvm.loop !63
 
 ._crit_edge:                                      ; preds = %bb.ae, %.lr.ph176
   tail call void @PMIx_Argv_free(ptr noundef nonnull %i.e) #17
@@ -1230,7 +1221,7 @@ bb.ae:                                            ; preds = %bb.ac, %bb.w, %bb.q
   %i.bb = getelementptr inbounds nuw [8 x i8], ptr %i.ba, i64 %indvars.iv.next219
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !34 ; 2 uses
   %.not = icmp eq ptr %i.bc, null
-  br i1 %.not, label %.loopexit131, label %.lr.ph176, !llvm.loop !66
+  br i1 %.not, label %.loopexit131, label %.lr.ph176, !llvm.loop !64
 
 .loopexit131.sink.split:                          ; preds = %bb.ac, %bb.w, %bb.q, %bb.n, %bb.k, %bb.h, %bb.d, %bb.ad, %bb.x, %bb.r, %bb.o, %bb.l, %bb.i, %bb.e, %bb.f, %bb.v, %bb.ab
   %.092.ph = phi i32 [ -6, %bb.f ], [ %i.r, %bb.i ], [ -6, %bb.ab ], [ %i.v, %bb.l ], [ -6, %bb.v ], [ %i.z, %bb.o ], [ %i.ad, %bb.r ], [ %i.an, %bb.x ], [ %i.aw, %bb.ad ], [ %i.m, %bb.e ], [ %i.an, %bb.w ], [ %i.ad, %bb.q ], [ %i.z, %bb.n ], [ %i.v, %bb.k ], [ %i.r, %bb.h ], [ %i.m, %bb.d ], [ %i.aw, %bb.ac ]
@@ -1361,7 +1352,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ac = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %indvars.iv.next
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !34 ; 2 uses
   %.not208 = icmp eq ptr %i.ad, null
-  br i1 %.not208, label %._crit_edge, label %.lr.ph, !llvm.loop !67
+  br i1 %.not208, label %._crit_edge, label %.lr.ph, !llvm.loop !65
 
 ._crit_edge:                                      ; preds = %.thread, %bb.b
   call void @PMIx_Argv_free(ptr noundef nonnull %i.n) #17
@@ -1679,7 +1670,7 @@ bb.bg:                                            ; preds = %bb.be, %bb.as, %bb.
   %i.ck = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv.next620
   %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !34 ; 2 uses
   %.not206 = icmp eq ptr %i.cl, null
-  br i1 %.not206, label %._crit_edge464, label %.lr.ph463, !llvm.loop !68
+  br i1 %.not206, label %._crit_edge464, label %.lr.ph463, !llvm.loop !66
 
 ._crit_edge464:                                   ; preds = %bb.bg, %.lr.ph471
   %.1167.lcssa = phi ptr [ %.0166467, %.lr.ph471 ], [ %.4170, %bb.bg ] ; 3 uses
@@ -1690,7 +1681,7 @@ bb.bg:                                            ; preds = %bb.be, %bb.as, %bb.
   %i.cn = getelementptr inbounds nuw [8 x i8], ptr %i.cm, i64 %indvars.iv.next623
   %i.co = load ptr, ptr %i.cn, align 8, !tbaa !34
   %.not = icmp eq ptr %i.co, null
-  br i1 %.not, label %._crit_edge472, label %.lr.ph471, !llvm.loop !69
+  br i1 %.not, label %._crit_edge472, label %.lr.ph471, !llvm.loop !67
 
 ._crit_edge472:                                   ; preds = %._crit_edge464
   %.not204 = icmp eq ptr %.1167.lcssa, null
@@ -1844,12 +1835,10 @@ attributes #22 = { nounwind allocsize(0) }
 !59 = distinct !{!59, !29}
 !60 = distinct !{!60, !29}
 !61 = distinct !{!61, !29}
-!62 = !{!"", !21, i64 0, !21, i64 8}
-!63 = !{!62, !21, i64 8}
-!64 = !{!23, !19, i64 56}
+!62 = !{!23, !19, i64 56}
+!63 = distinct !{!63, !29}
+!64 = distinct !{!64, !29}
 !65 = distinct !{!65, !29}
 !66 = distinct !{!66, !29}
 !67 = distinct !{!67, !29}
-!68 = distinct !{!68, !29}
-!69 = distinct !{!69, !29}
 end_hunk_1

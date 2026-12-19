@@ -7,8 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@_ZL12UNESCAPE_MAP = internal unnamed_addr constant [16 x i16] [i16 97, i16 7, i16 98, i16 8, i16 101, i16 27, i16 102, i16 12, i16 110, i16 10, i16 114, i16 13, i16 116, i16 9, i16 118, i16 11], align 16
-
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define ptr @u_strFindFirst_78(ptr nofree noundef readonly captures(address, ret: address, provenance) %0, i32 noundef %1, ptr noundef %2, i32 noundef %3) local_unnamed_addr #0 {
 bb.a:
@@ -411,7 +409,7 @@ bb.g:                                             ; preds = %bb.b
 
 .critedge.preheader.preheader:                    ; preds = %bb.g
   %i.o = icmp eq i16 %i.e, 97
-  br i1 %i.o, label %4, label %bb.y
+  br i1 %i.o, label %.thread153, label %bb.y
 
 bb.h:                                             ; preds = %bb.d, %bb.e, %bb.b, %bb.f, %bb.c
   %.0107 = phi i32 [ 1, %bb.e ], [ 1, %bb.d ], [ 4, %bb.b ], [ 8, %bb.c ], [ 1, %bb.f ] ; 2 uses
@@ -584,8 +582,8 @@ bb.u:                                             ; preds = %bb.t
 
 .critedge:                                        ; preds = %bb.y
   switch i16 %i.e, label %bb.v [
-    i16 98, label %4
-    i16 101, label %.fold.split
+    i16 98, label %.thread153
+    i16 101, label %.thread153.fold.split
   ]
 
 bb.v:                                             ; preds = %.critedge
@@ -594,8 +592,8 @@ bb.v:                                             ; preds = %.critedge
 
 .critedge.2:                                      ; preds = %bb.v
   switch i16 %i.e, label %bb.w [
-    i16 102, label %4
-    i16 110, label %.fold.split256
+    i16 102, label %.thread153
+    i16 110, label %.thread153.fold.split256
   ]
 
 bb.w:                                             ; preds = %.critedge.2
@@ -604,7 +602,7 @@ bb.w:                                             ; preds = %.critedge.2
 
 .critedge.4:                                      ; preds = %bb.w
   %i.cc = icmp eq i16 %i.e, 114
-  br i1 %i.cc, label %4, label %bb.x
+  br i1 %i.cc, label %.thread153, label %bb.x
 
 bb.x:                                             ; preds = %.critedge.4
   %i.cd = icmp ult i16 %i.e, 114
@@ -612,30 +610,13 @@ bb.x:                                             ; preds = %.critedge.4
 
 .critedge.5:                                      ; preds = %bb.x
   switch i16 %i.e, label %.critedge.7.thread [
-    i16 116, label %4
-    i16 118, label %.fold.split271
+    i16 116, label %.thread153
+    i16 118, label %.thread153.fold.split271
   ]
 
 bb.y:                                             ; preds = %.critedge.preheader.preheader
   %i.ce = icmp ult i16 %i.e, 97
   br i1 %i.ce, label %.critedge.7.thread, label %.critedge
-
-.fold.split:                                      ; preds = %.critedge
-  br label %4
-
-.fold.split256:                                   ; preds = %.critedge.2
-  br label %4
-
-.fold.split271:                                   ; preds = %.critedge.5
-  br label %4
-
-4:                                                ; preds = %.critedge.5, %.fold.split271, %.critedge.2, %.fold.split256, %.critedge, %.fold.split, %.critedge.4, %.critedge.preheader.preheader
-  %.lcssa189 = phi i64 [ 0, %.critedge.preheader.preheader ], [ 2, %.critedge ], [ 8, %.fold.split256 ], [ 6, %.critedge.2 ], [ 4, %.fold.split ], [ 10, %.critedge.4 ], [ 12, %.critedge.5 ], [ 14, %.fold.split271 ]
-  %5 = getelementptr inbounds nuw [2 x i8], ptr @_ZL12UNESCAPE_MAP, i64 %.lcssa189
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 2
-  %7 = load i16, ptr %6, align 2, !tbaa !20
-  %8 = zext i16 %7 to i32
-  br label %.thread153
 
 .critedge.7:                                      ; preds = %bb.v
   %i.cf = icmp eq i16 %i.e, 99
@@ -711,8 +692,17 @@ _ZL8_digit16Ds.exit.thread.thread:                ; preds = %bb.h, %.thread246, 
   store i32 %i.b, ptr %1, align 4, !tbaa !24
   br label %.thread153
 
-.thread153:                                       ; preds = %bb.z, %.critedge.7.thread, %bb.af, %bb.ag, %.thread154, %4, %bb.p, %.thread, %_ZL8_digit16Ds.exit.thread.thread, %bb.ae
-  %.2118 = phi i32 [ -1, %_ZL8_digit16Ds.exit.thread.thread ], [ %8, %4 ], [ %i.cy, %bb.ae ], [ %.1111.lcssa244250, %bb.p ], [ %i.dk, %.thread154 ], [ %.2, %.thread ], [ %i.f, %bb.ag ], [ %i.f, %.critedge.7.thread ], [ %i.f, %bb.af ], [ 99, %bb.z ]
+.thread153.fold.split:                            ; preds = %.critedge
+  br label %.thread153
+
+.thread153.fold.split256:                         ; preds = %.critedge.2
+  br label %.thread153
+
+.thread153.fold.split271:                         ; preds = %.critedge.5
+  br label %.thread153
+
+.thread153:                                       ; preds = %.critedge.5, %.thread153.fold.split271, %.critedge.2, %.thread153.fold.split256, %.critedge, %.thread153.fold.split, %.critedge.preheader.preheader, %.critedge.4, %bb.z, %.critedge.7.thread, %bb.af, %bb.ag, %.thread154, %bb.p, %.thread, %_ZL8_digit16Ds.exit.thread.thread, %bb.ae
+  %.2118 = phi i32 [ -1, %_ZL8_digit16Ds.exit.thread.thread ], [ 99, %bb.z ], [ %i.cy, %bb.ae ], [ %.1111.lcssa244250, %bb.p ], [ %i.dk, %.thread154 ], [ %.2, %.thread ], [ %i.f, %bb.ag ], [ %i.f, %.critedge.7.thread ], [ %i.f, %bb.af ], [ 7, %.critedge.preheader.preheader ], [ 8, %.critedge ], [ 10, %.thread153.fold.split256 ], [ 12, %.critedge.2 ], [ 27, %.thread153.fold.split ], [ 13, %.critedge.4 ], [ 9, %.critedge.5 ], [ 11, %.thread153.fold.split271 ]
   ret i32 %.2118
 }
 

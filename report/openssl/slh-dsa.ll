@@ -94,13 +94,10 @@ bb.c:                                             ; preds = %bb.b
   br label %.thread
 
 .thread:                                          ; preds = %bb.b, %..thread_crit_edge
-  %.pre-phi = phi i64 [ 2, %..thread_crit_edge ], [ 3, %bb.b ]
+  %2 = phi ptr [ @slh_dsa_export_import, %..thread_crit_edge ], [ @slh_dsa_sign_verify, %bb.b ]
   %i.p = phi ptr [ %.pre10, %..thread_crit_edge ], [ null, %bb.b ]
   %i.q = phi ptr [ %.pre, %..thread_crit_edge ], [ null, %bb.b ]
-  %2 = getelementptr inbounds nuw [32 x i8], ptr @ops, i64 %.pre-phi
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %4 = load ptr, ptr %3, align 16, !tbaa !22
-  call void %4(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, ptr noundef %i.q, ptr noundef %i.p, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #5
+  call void %2(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, ptr noundef %i.q, ptr noundef %i.p, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f) #5
   %.pre11 = load ptr, ptr %i.e, align 8, !tbaa !10
   %.pre12 = load ptr, ptr %i.f, align 8, !tbaa !10
   br label %bb.d
@@ -379,7 +376,7 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #5
-  store ptr null, ptr %i.b, align 8, !tbaa !24
+  store ptr null, ptr %i.b, align 8, !tbaa !23
   %i.c = call i32 @EVP_PKEY_todata(ptr noundef %2, i32 noundef 135, ptr noundef nonnull %i.b) #5
   %i.d = icmp eq i32 %i.c, 1
   br i1 %i.d, label %bb.c, label %bb.b
@@ -417,7 +414,7 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 bb.i:                                             ; preds = %bb.g
-  %i.h = load ptr, ptr %i.b, align 8, !tbaa !24
+  %i.h = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.i = call i32 @EVP_PKEY_fromdata(ptr noundef nonnull %i.e, ptr noundef nonnull %i.a, i32 noundef 135, ptr noundef %i.h) #5
   %i.j = icmp eq i32 %i.i, 1
   br i1 %i.j, label %bb.k, label %bb.j
@@ -440,9 +437,9 @@ bb.m:                                             ; preds = %bb.k
   %i.n = load ptr, ptr %i.a, align 8, !tbaa !19
   call void @EVP_PKEY_free(ptr noundef %i.n) #5
   call void @EVP_PKEY_CTX_free(ptr noundef nonnull %i.e) #5
-  %i.o = load ptr, ptr %i.b, align 8, !tbaa !24
+  %i.o = load ptr, ptr %i.b, align 8, !tbaa !23
   call void @OSSL_PARAM_free(ptr noundef %i.o) #5
-  store ptr null, ptr %i.b, align 8, !tbaa !24
+  store ptr null, ptr %i.b, align 8, !tbaa !23
   store ptr null, ptr %i.a, align 8, !tbaa !19
   %i.p = call i32 @EVP_PKEY_todata(ptr noundef %3, i32 noundef 135, ptr noundef nonnull %i.b) #5
   %i.q = icmp eq i32 %i.p, 1
@@ -481,7 +478,7 @@ bb.t:                                             ; preds = %bb.s
   unreachable
 
 bb.u:                                             ; preds = %bb.s
-  %i.u = load ptr, ptr %i.b, align 8, !tbaa !24
+  %i.u = load ptr, ptr %i.b, align 8, !tbaa !23
   %i.v = call i32 @EVP_PKEY_fromdata(ptr noundef nonnull %i.r, ptr noundef nonnull %i.a, i32 noundef 135, ptr noundef %i.u) #5
   %i.w = icmp eq i32 %i.v, 1
   br i1 %i.w, label %bb.w, label %bb.v
@@ -515,7 +512,7 @@ bb.aa:                                            ; preds = %bb.y
   call void @EVP_PKEY_CTX_free(ptr noundef nonnull %i.r) #5
   %i.ad = load ptr, ptr %i.a, align 8, !tbaa !19
   call void @EVP_PKEY_free(ptr noundef %i.ad) #5
-  %i.ae = load ptr, ptr %i.b, align 8, !tbaa !24
+  %i.ae = load ptr, ptr %i.b, align 8, !tbaa !23
   call void @OSSL_PARAM_free(ptr noundef %i.ae) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #5
@@ -901,7 +898,6 @@ attributes #6 = { noreturn nounwind }
 !19 = !{!18, !18, i64 0}
 !20 = !{!"op_table_entry", !14, i64 0, !9, i64 8, !9, i64 16, !9, i64 24}
 !21 = !{!20, !9, i64 8}
-!22 = !{!20, !9, i64 16}
-!23 = !{!"p1 _ZTS13ossl_param_st", !9, i64 0}
-!24 = !{!23, !23, i64 0}
+!22 = !{!"p1 _ZTS13ossl_param_st", !9, i64 0}
+!23 = !{!22, !22, i64 0}
 end_hunk_0

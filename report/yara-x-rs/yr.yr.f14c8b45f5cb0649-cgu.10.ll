@@ -166,14 +166,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @152 = private unnamed_addr constant [21 x i8] c"CannotBorrowOwnedData", align 1
 @153 = private unnamed_addr constant [22 x i8] c"SequenceMustHaveLength", align 1
 @154 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @7, [16 x i8] c"\17\00\00\00\00\00\00\00|\0B\00\00\1F\00\00\00" }>, align 8
-@155 = private unnamed_addr constant [4 x i8] c"Wide", align 1
-@156 = private unnamed_addr constant [6 x i8] c"Nocase", align 1
-@157 = private unnamed_addr constant [11 x i8] c"LastInChain", align 1
-@158 = private unnamed_addr constant [12 x i8] c"FullwordLeft", align 1
-@159 = private unnamed_addr constant [13 x i8] c"FullwordRight", align 1
-@160 = private unnamed_addr constant [12 x i8] c"GreedyRegexp", align 1
-@161 = private unnamed_addr constant [10 x i8] c"FastRegexp", align 1
-@162 = private unnamed_addr constant <{ ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8], ptr, [10 x i8], [6 x i8] }> <{ ptr @155, [10 x i8] c"\04\00\00\00\00\00\00\00\01\00", [6 x i8] undef, ptr @156, [10 x i8] c"\06\00\00\00\00\00\00\00\02\00", [6 x i8] undef, ptr @157, [10 x i8] c"\0B\00\00\00\00\00\00\00\04\00", [6 x i8] undef, ptr @158, [10 x i8] c"\0C\00\00\00\00\00\00\00\08\00", [6 x i8] undef, ptr @159, [10 x i8] c"\0D\00\00\00\00\00\00\00\10\00", [6 x i8] undef, ptr @160, [10 x i8] c"\0C\00\00\00\00\00\00\00 \00", [6 x i8] undef, ptr @161, [10 x i8] c"\0A\00\00\00\00\00\00\00@\00", [6 x i8] undef }>, align 8
 @switch.table._RINvMs3_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Compiler10add_sourceNtB6_10SourceCodeECskIqAKC4t9Ft_2yr.482 = private unnamed_addr constant [25 x i8] c"\0E\13\11\10\10\17\12\12\0C\10\11\0B\0E\10\0D\15\12\12\0C\0B\13\0B\12\11\19", align 8
 @switch.table._RINvMs3_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Compiler10add_sourceNtB6_10SourceCodeECskIqAKC4t9Ft_2yr.483 = private unnamed_addr constant [25 x ptr] [ptr @107, ptr @108, ptr @109, ptr @110, ptr @111, ptr @112, ptr @113, ptr @114, ptr @115, ptr @116, ptr @117, ptr @118, ptr @119, ptr @120, ptr @121, ptr @122, ptr @123, ptr @124, ptr @125, ptr @126, ptr @127, ptr @128, ptr @123, ptr @129, ptr @130], align 8
 @switch.table._RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtCslcwApyVHiOd_7bincode8features5serde11DecodeErrorNtB6_5Debug3fmtCskIqAKC4t9Ft_2yr = private unnamed_addr constant [4 x i8] c"\0F\16\16\15", align 8
@@ -576,9 +568,9 @@ bb.a:
     i64 13, label %bb.f
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.b, %bb.c, %bb.g, %bb.d, %bb.f, %bb.h, %2
-  %.sroa.4.0 = phi i16 [ %.val, %2 ], [ undef, %bb.b ], [ undef, %bb.a ], [ undef, %bb.f ], [ undef, %bb.h ], [ undef, %bb.d ], [ undef, %bb.g ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i16 [ 1, %2 ], [ 0, %bb.b ], [ 0, %bb.a ], [ 0, %bb.f ], [ 0, %bb.h ], [ 0, %bb.d ], [ 0, %bb.g ], [ 0, %bb.c ]
+.loopexit:                                        ; preds = %bb.h, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %.preheader.6.thread
+  %.sroa.4.0 = phi i16 [ 16, %bb.f ], [ undef, %bb.a ], [ 32, %bb.g ], [ undef, %.preheader.6.thread ], [ 64, %bb.h ], [ 1, %bb.b ], [ 2, %bb.c ], [ 4, %bb.d ], [ 8, %bb.e ]
+  %.sroa.0.0 = phi i16 [ 1, %bb.f ], [ 0, %bb.a ], [ 1, %bb.g ], [ 0, %.preheader.6.thread ], [ %spec.select13, %bb.h ], [ 1, %bb.b ], [ 1, %bb.c ], [ 1, %bb.d ], [ 1, %bb.e ]
   %i.a = insertvalue { i16, i16 } poison, i16 %.sroa.0.0, 0
   %i.b = insertvalue { i16, i16 } %i.a, i16 %.sroa.4.0, 1
   ret { i16, i16 } %i.b
@@ -588,7 +580,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = icmp ne i32 1701079383, %i.c
   %i.e = zext i1 %i.d to i32
   %i.f = icmp eq i32 %i.e, 0
-  br i1 %i.f, label %2, label %.loopexit
+  br i1 %i.f, label %.loopexit, label %.preheader.6.thread
 
 bb.c:                                             ; preds = %bb.a
   %i.g = load i32, ptr %0, align 1
@@ -601,7 +593,7 @@ bb.c:                                             ; preds = %bb.a
   %i.n = icmp ne i32 %i.m, 0
   %i.o = zext i1 %i.n to i32
   %i.p = icmp eq i32 %i.o, 0
-  br i1 %i.p, label %2, label %.loopexit
+  br i1 %i.p, label %.loopexit, label %.preheader.6.thread
 
 bb.d:                                             ; preds = %bb.a
   %i.q = load i64, ptr %0, align 1
@@ -613,7 +605,7 @@ bb.d:                                             ; preds = %bb.a
   %i.w = icmp ne i64 %i.v, 0
   %i.x = zext i1 %i.w to i32
   %i.y = icmp eq i32 %i.x, 0
-  br i1 %i.y, label %2, label %.loopexit
+  br i1 %i.y, label %.loopexit, label %.preheader.6.thread
 
 bb.e:                                             ; preds = %bb.a
   %i.z = load i64, ptr %0, align 1
@@ -626,7 +618,7 @@ bb.e:                                             ; preds = %bb.a
   %i.ag = icmp ne i64 %i.af, 0
   %i.ah = zext i1 %i.ag to i32
   %i.ai = icmp eq i32 %i.ah, 0
-  br i1 %i.ai, label %2, label %bb.g
+  br i1 %i.ai, label %.loopexit, label %bb.g
 
 bb.f:                                             ; preds = %bb.a
   %i.aj = load i64, ptr %0, align 1
@@ -638,7 +630,7 @@ bb.f:                                             ; preds = %bb.a
   %i.ap = icmp ne i64 %i.ao, 0
   %i.aq = zext i1 %i.ap to i32
   %i.ar = icmp eq i32 %i.aq, 0
-  br i1 %i.ar, label %2, label %.loopexit
+  br i1 %i.ar, label %.loopexit, label %.preheader.6.thread
 
 bb.g:                                             ; preds = %bb.e
   %i.as = load i64, ptr %0, align 1
@@ -651,7 +643,10 @@ bb.g:                                             ; preds = %bb.e
   %i.az = icmp ne i64 %i.ay, 0
   %i.ba = zext i1 %i.az to i32
   %i.bb = icmp eq i32 %i.ba, 0
-  br i1 %i.bb, label %2, label %.loopexit
+  br i1 %i.bb, label %.loopexit, label %.preheader.6.thread
+
+.preheader.6.thread:                              ; preds = %bb.f, %bb.d, %bb.g, %bb.c, %bb.b
+  br label %.loopexit
 
 bb.h:                                             ; preds = %bb.a
   %i.bc = load i64, ptr %0, align 1
@@ -664,12 +659,7 @@ bb.h:                                             ; preds = %bb.a
   %i.bj = icmp ne i64 %i.bi, 0
   %i.bk = zext i1 %i.bj to i32
   %i.bl = icmp eq i32 %i.bk, 0
-  br i1 %i.bl, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @162, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @162, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @162, i64 48), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @162, i64 72), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @162, i64 96), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @162, i64 120), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @162, i64 144), %bb.h ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i16, ptr %3, align 2, !noundef !6
+  %spec.select13 = zext i1 %i.bl to i16
   br label %.loopexit
 }
 

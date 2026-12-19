@@ -91,7 +91,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.63 = private unnamed_addr constant [8 x i8] c"OBLIQUE\00", align 1
 @.str.64 = private unnamed_addr constant [8 x i8] c"REGULAR\00", align 1
 @.str.65 = private unnamed_addr constant [6 x i8] c"ROMAN\00", align 1
-@facelist = internal unnamed_addr constant [11 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.55 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.56 }, { i32, [4 x i8], ptr } { i32 4, [4 x i8] zeroinitializer, ptr @.str.57 }, { i32, [4 x i8], ptr } { i32 8, [4 x i8] zeroinitializer, ptr @.str.58 }, { i32, [4 x i8], ptr } { i32 16, [4 x i8] zeroinitializer, ptr @.str.59 }, { i32, [4 x i8], ptr } { i32 32, [4 x i8] zeroinitializer, ptr @.str.60 }, { i32, [4 x i8], ptr } { i32 64, [4 x i8] zeroinitializer, ptr @.str.61 }, { i32, [4 x i8], ptr } { i32 128, [4 x i8] zeroinitializer, ptr @.str.62 }, { i32, [4 x i8], ptr } { i32 256, [4 x i8] zeroinitializer, ptr @.str.63 }, { i32, [4 x i8], ptr } { i32 512, [4 x i8] zeroinitializer, ptr @.str.64 }, { i32, [4 x i8], ptr } { i32 512, [4 x i8] zeroinitializer, ptr @.str.65 }], align 16
 @.str.67 = private unnamed_addr constant [16 x i8] c"AvantGarde-Book\00", align 1
 @.str.68 = private unnamed_addr constant [5 x i8] c"book\00", align 1
 @.str.69 = private unnamed_addr constant [11 x i8] c"sans-Serif\00", align 1
@@ -389,8 +388,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %.not.10.i, label %.loopexit.i, label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i
-  %.lcssa.i21 = phi ptr [ @facelist, %bb.i ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 16), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 32), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 48), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 64), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 80), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 96), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 112), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 128), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 144), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @facelist, i64 160), %bb.s ]
-  %5 = load i32, ptr %.lcssa.i21, align 16, !tbaa !49, !noalias !27
+  %5 = phi i32 [ 1, %bb.i ], [ 2, %bb.j ], [ 4, %bb.k ], [ 8, %bb.l ], [ 16, %bb.m ], [ 32, %bb.n ], [ 64, %bb.o ], [ 128, %bb.p ], [ 256, %bb.q ], [ 512, %bb.r ], [ 512, %bb.s ]
   %i.bw = or i32 %5, %.01115.i
   br label %.loopexit.i
 
@@ -423,7 +421,7 @@ strview_str.exit.i:                               ; preds = %bb.g, %get_faces.ex
   %.sink141.i = phi ptr [ %i.bx, %bb.u ], [ null, %get_faces.exit.thread ], [ null, %gv_calloc.exit.split ], [ null, %get_faces.exit ], [ null, %bb.g ]
   %.sink.i = phi i32 [ %.1.i, %bb.u ], [ 0, %get_faces.exit.thread ], [ 0, %gv_calloc.exit.split ], [ 0, %get_faces.exit ], [ 0, %bb.g ]
   %i.cc = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
-  store ptr %.sink141.i, ptr %i.cc, align 8, !tbaa !50, !alias.scope !27
+  store ptr %.sink141.i, ptr %i.cc, align 8, !tbaa !48, !alias.scope !27
   %i.cd = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
   store i32 %.sink.i, ptr %i.cd, align 8, !tbaa !31, !alias.scope !27
   %i.ce = add nuw nsw i64 %.05598.i, 1            ; 2 uses
@@ -520,9 +518,9 @@ agxbfree.exit15:                                  ; preds = %agxbfree.exit, %bb.
 bb.z:                                             ; preds = %gv_get_ps_fontlist.exit, %gv_get_font.exit
   %.0116 = phi i64 [ 0, %gv_get_ps_fontlist.exit ], [ %i.ot, %gv_get_font.exit ] ; 5 uses
   %i.dj = getelementptr inbounds nuw [72 x i8], ptr @postscript_alias, i64 %.0116 ; 5 uses
-  %i.dk = load ptr, ptr %i.dj, align 8, !tbaa !53 ; 11 uses
+  %i.dk = load ptr, ptr %i.dj, align 8, !tbaa !51 ; 11 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.dj, i64 40 ; 2 uses
-  %i.dm = load i32, ptr %i.dl, align 8, !tbaa !54
+  %i.dm = load i32, ptr %i.dl, align 8, !tbaa !52
   %i.dn = sext i32 %i.dm to i64                   ; 3 uses
   %i.do = getelementptr inbounds [16 x i8], ptr %i.e, i64 %i.dn
   store ptr %i.dk, ptr %i.do, align 8, !tbaa !15
@@ -542,7 +540,7 @@ bb.ab:                                            ; preds = %bb.eb, %bb.dz, %bb.
   %.lcssa151.i = phi ptr [ %1, %bb.aa ], [ %i.ci, %bb.dl ], [ %i.ck, %bb.dn ], [ %i.cm, %bb.dp ], [ %i.co, %bb.dr ], [ %i.cq, %bb.dt ], [ %i.cs, %bb.dv ], [ %i.cu, %bb.dx ], [ %i.cw, %bb.dz ], [ %i.cy, %bb.eb ]
   %.lcssa.i = phi i32 [ %i.dp, %bb.aa ], [ %i.nq, %bb.dl ], [ %i.nt, %bb.dn ], [ %i.nw, %bb.dp ], [ %i.nz, %bb.dr ], [ %i.oc, %bb.dt ], [ %i.of, %bb.dv ], [ %i.oi, %bb.dx ], [ %i.ol, %bb.dz ], [ %i.oo, %bb.eb ] ; 10 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %.lcssa151.i, i64 8
-  %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !50
+  %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !48
   call void (ptr, ptr, ...) @agxbprint(ptr noundef nonnull %3, ptr noundef nonnull @.str.110, ptr noundef %i.dt)
   %i.du = and i32 %.lcssa.i, 1
   %.not.i.i = icmp eq i32 %i.du, 0
@@ -709,7 +707,7 @@ get_avail_faces.exit.i:                           ; preds = %bb.ah, %agxbclear.e
   br i1 %.not45.i.not, label %bb.bb, label %bb.bn
 
 bb.bb:                                            ; preds = %get_avail_faces.exit.i
-  %i.ev = load ptr, ptr %i.es, align 8, !tbaa !55
+  %i.ev = load ptr, ptr %i.es, align 8, !tbaa !53
   %i.ew = call ptr @strcasestr(ptr noundef %i.er, ptr noundef nonnull %i.ev) #23
   %.not48.i = icmp eq ptr %i.ew, null
   br i1 %.not48.i, label %copyUpper.exit.i, label %agxbsizeof.exit.i.i
@@ -755,7 +753,7 @@ bb.bf:                                            ; preds = %bb.bd
   br label %agxbputc.exit.i
 
 agxbputc.exit.i:                                  ; preds = %bb.bf, %bb.be
-  %i.fj = load ptr, ptr %i.es, align 8, !tbaa !55 ; 2 uses
+  %i.fj = load ptr, ptr %i.es, align 8, !tbaa !53 ; 2 uses
   %i.fk = load i8, ptr %i.fj, align 1, !tbaa !13  ; 2 uses
   %.not3.i.i = icmp eq i8 %i.fk, 0
   br i1 %.not3.i.i, label %copyUpper.exit.i, label %.lr.ph.i.i
@@ -968,7 +966,7 @@ copyUpper.exit.i:                                 ; preds = %agxbputc.exit.i.i, 
   br i1 %.not49.i, label %copyUpper.exit102.i, label %bb.bx
 
 bb.bx:                                            ; preds = %copyUpper.exit.i
-  %i.hz = load ptr, ptr %i.hx, align 8, !tbaa !56
+  %i.hz = load ptr, ptr %i.hx, align 8, !tbaa !54
   %i.ia = call ptr @strcasestr(ptr noundef %i.er, ptr noundef nonnull %i.hz) #23
   %.not50.i = icmp eq ptr %i.ia, null
   br i1 %.not50.i, label %copyUpper.exit102.i, label %agxbsizeof.exit.i78.i
@@ -1014,7 +1012,7 @@ bb.cb:                                            ; preds = %bb.bz
   br label %agxbputc.exit85.i
 
 agxbputc.exit85.i:                                ; preds = %bb.cb, %bb.ca
-  %i.in = load ptr, ptr %i.hx, align 8, !tbaa !56 ; 2 uses
+  %i.in = load ptr, ptr %i.hx, align 8, !tbaa !54 ; 2 uses
   %i.io = load i8, ptr %i.in, align 1, !tbaa !13  ; 2 uses
   %.not3.i86.i = icmp eq i8 %i.io, 0
   br i1 %.not3.i86.i, label %copyUpper.exit102.i, label %.lr.ph.i87.i
@@ -1130,7 +1128,7 @@ agxbputc.exit.i100.i:                             ; preds = %bb.ci, %.thread87
 
 copyUpper.exit102.i:                              ; preds = %agxbputc.exit.i100.i, %agxbputc.exit85.i, %bb.bx, %copyUpper.exit.i
   %i.jx = getelementptr inbounds nuw i8, ptr %i.dj, i64 32 ; 2 uses
-  %i.jy = load ptr, ptr %i.jx, align 8, !tbaa !57 ; 3 uses
+  %i.jy = load ptr, ptr %i.jx, align 8, !tbaa !55 ; 3 uses
   %i.jz = shl nuw i64 1, %.0116
   %i.ka = and i64 %i.jz, 22440686421
   %.not51.i.not = icmp eq i64 %i.ka, 0
@@ -1182,7 +1180,7 @@ bb.cn:                                            ; preds = %bb.cl
   br label %agxbputc.exit113.i
 
 agxbputc.exit113.i:                               ; preds = %bb.cn, %bb.cm
-  %i.ko = load ptr, ptr %i.jx, align 8, !tbaa !57 ; 2 uses
+  %i.ko = load ptr, ptr %i.jx, align 8, !tbaa !55 ; 2 uses
   %i.kp = load i8, ptr %i.ko, align 1, !tbaa !13  ; 2 uses
   %.not3.i114.i = icmp eq i8 %i.kp, 0
   br i1 %.not3.i114.i, label %copyUpper.exit130.ithread-pre-split, label %.lr.ph.i115.i
@@ -1457,7 +1455,7 @@ agxbputc.exit.i146.i:                             ; preds = %.thread.i147.i, %bb
 agxbdisown.exit.i:                                ; preds = %agxbputc.exit.i146.i, %agxblen.exit.i142.i
   %.0.i.i = phi ptr [ %i.np, %agxbputc.exit.i146.i ], [ %i.nd, %agxblen.exit.i142.i ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %3, i8 0, i64 32, i1 false)
-  %.pre137.a = load i32, ptr %i.dl, align 8, !tbaa !54
+  %.pre137.a = load i32, ptr %i.dl, align 8, !tbaa !52
   %.pre138 = sext i32 %.pre137.a to i64
   br label %gv_get_font.exit
 
@@ -1626,7 +1624,7 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.d, %bb.e
   %i.h = add nuw nsw i64 %.013, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.h, 35
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !58
+  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !56
 }
 
 ; Function Attrs: cold inlinehint nofree noreturn nounwind uwtable
@@ -1959,7 +1957,7 @@ attributes #25 = { cold noreturn nounwind }
 !21 = distinct !{!21, !12}
 !22 = distinct !{!22, !12}
 !23 = distinct !{!23, !12}
-!24 = distinct !{!24, !12, !51}
+!24 = distinct !{!24, !12, !49}
 !25 = distinct !{!25, !12}
 !26 = distinct !{!26, !12}
 !27 = !{!18}
@@ -1983,15 +1981,13 @@ attributes #25 = { cold noreturn nounwind }
 !45 = !{!44, !44, i64 0}
 !46 = !{!"p1 _ZTS14_PangoFontFace", !8, i64 0}
 !47 = !{!46, !46, i64 0}
-!48 = !{!"", !5, i64 0, !11, i64 8}
-!49 = !{!48, !5, i64 0}
-!50 = !{!29, !11, i64 8}
-!51 = !{!"llvm.loop.unswitch.partial.disable"}
-!52 = !{!"_PostscriptAlias", !11, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32, !5, i64 40, !11, i64 48, !11, i64 56, !11, i64 64}
-!53 = !{!52, !11, i64 0}
-!54 = !{!52, !5, i64 40}
-!55 = !{!52, !11, i64 16}
-!56 = !{!52, !11, i64 24}
-!57 = !{!52, !11, i64 32}
-!58 = distinct !{!58, !12}
+!48 = !{!29, !11, i64 8}
+!49 = !{!"llvm.loop.unswitch.partial.disable"}
+!50 = !{!"_PostscriptAlias", !11, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !11, i64 32, !5, i64 40, !11, i64 48, !11, i64 56, !11, i64 64}
+!51 = !{!50, !11, i64 0}
+!52 = !{!50, !5, i64 40}
+!53 = !{!50, !11, i64 16}
+!54 = !{!50, !11, i64 24}
+!55 = !{!50, !11, i64 32}
+!56 = distinct !{!56, !12}
 end_hunk_0

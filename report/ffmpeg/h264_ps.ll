@@ -28,7 +28,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.17 = private unnamed_addr constant [24 x i8] c"Overread %s by %d bits\0A\00", align 1
 @.str.18 = private unnamed_addr constant [4 x i8] c"VUI\00", align 1
 @.str.19 = private unnamed_addr constant [4 x i8] c"SPS\00", align 1
-@level_max_dpb_mbs = internal unnamed_addr constant [16 x [2 x i32]] [[2 x i32] [i32 10, i32 396], [2 x i32] [i32 11, i32 900], [2 x i32] [i32 12, i32 2376], [2 x i32] [i32 13, i32 2376], [2 x i32] [i32 20, i32 2376], [2 x i32] [i32 21, i32 4752], [2 x i32] [i32 22, i32 8100], [2 x i32] [i32 30, i32 8100], [2 x i32] [i32 31, i32 18000], [2 x i32] [i32 32, i32 20480], [2 x i32] [i32 40, i32 32768], [2 x i32] [i32 41, i32 32768], [2 x i32] [i32 42, i32 34816], [2 x i32] [i32 50, i32 110400], [2 x i32] [i32 51, i32 184320], [2 x i32] [i32 52, i32 184320]], align 16
 @ff_h264_decode_seq_parameter_set.csp = internal constant [4 x [5 x i8]] [[5 x i8] c"Gray\00", [5 x i8] c"420\00\00", [5 x i8] c"422\00\00", [5 x i8] c"444\00\00"], align 16
 @.str.20 = private unnamed_addr constant [88 x i8] c"sps:%u profile:%d/%d poc:%d ref:%d %dx%d %s %s crop:%u/%u/%u/%u %s %s %d/%d b%d reo:%d\0A\00", align 1
 @.str.21 = private unnamed_addr constant [4 x i8] c"FRM\00", align 1
@@ -70,7 +69,7 @@ target triple = "x86_64-pc-linux-gnu"
 @ff_h264_dequant4_coeff_init = external local_unnamed_addr constant [6 x [3 x i8]], align 16
 @ff_h264_dequant8_coeff_init = external local_unnamed_addr constant [6 x [6 x i8]], align 16
 @ff_h264_dequant8_coeff_init_scan = external local_unnamed_addr constant [16 x i8], align 16
-@switch.table.ff_h264_decode_seq_parameter_set = private unnamed_addr constant [43 x i8] [i8 0, i8 1, i8 2, i8 3, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 4, i8 5, i8 6, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 7, i8 8, i8 9, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 10, i8 11, i8 12, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 13, i8 14, i8 15], align 8
+@switch.table.ff_h264_decode_seq_parameter_set = private unnamed_addr constant [43 x i32] [i32 396, i32 900, i32 2376, i32 2376, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 2376, i32 4752, i32 8100, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 8100, i32 18000, i32 20480, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 32768, i32 32768, i32 34816, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 110400, i32 184320, i32 184320], align 4
 
 ; Function Attrs: nounwind uwtable
 define void @ff_h264_ps_uninit(ptr noundef %0) local_unnamed_addr #0 {
@@ -473,12 +472,8 @@ bb.bh:                                            ; preds = %bb.bg, %bb.bf
 
 switch.lookup:                                    ; preds = %bb.bh
   %i.rn = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.ff_h264_decode_seq_parameter_set, i64 %i.rn
-  %switch.load = load i8, ptr %switch.gep, align 1, !range !92
-  %switch.ext = zext nneg i8 %switch.load to i64
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @level_max_dpb_mbs, i64 %switch.ext
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  %i.ro = load i32, ptr %5, align 4, !tbaa !33
+  %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.ff_h264_decode_seq_parameter_set, i64 %i.rn
+  %i.ro = load i32, ptr %switch.gep, align 4, !range !92
   %i.rp = load i32, ptr %i.mc, align 8, !tbaa !79
   %i.rq = load i32, ptr %i.mf, align 4, !tbaa !80
   %i.rr = mul nsw i32 %i.rq, %i.rp
@@ -881,7 +876,7 @@ attributes #11 = { nounwind }
 !89 = !{!21, !6, i64 92}
 !90 = !{!21, !6, i64 96}
 !91 = !{!48, !6, i64 516}
-!92 = !{i8 0, i8 16}
+!92 = !{i32 396, i32 184321}
 !93 = !{!14, !14, i64 0}
 !94 = !{!21, !6, i64 180}
 !95 = !{!21, !6, i64 1708}

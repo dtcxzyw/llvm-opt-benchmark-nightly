@@ -202,7 +202,7 @@ switch.lookup:                                    ; preds = %lean_dec_ref.exit63
   br label %bb.l
 
 bb.l:                                             ; preds = %lean_dec_ref.exit63, %switch.lookup
-  %.054 = phi ptr [ %switch.load, %switch.lookup ], [ @l_Std_Http_Response_instToStringHead___lam__2___closed__15_value, %lean_dec_ref.exit63 ] ; 3 uses
+  %.054 = phi ptr [ %switch.load, %switch.lookup ], [ @l_Std_Http_Response_instToStringHead___lam__2___closed__15_value, %lean_dec_ref.exit63 ]
   %i.s = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !10   ; 5 uses
   %.val.i.i70 = load i32, ptr %i.t, align 4, !tbaa !12 ; 3 uses
@@ -230,30 +230,17 @@ lean_inc_ref.exit72:                              ; preds = %bb.m, %bb.n, %bb.o
 bb.p:                                             ; preds = %lean_inc_ref.exit72
   %i.z = add nsw i32 %i.x, -1
   store i32 %i.z, ptr %i.j, align 8, !tbaa !12
-  br label %lean_dec_ref.exit61
+  br label %lean_inc_ref.exit75
 
 bb.q:                                             ; preds = %lean_inc_ref.exit72
   %.not.i60 = icmp eq i32 %i.x, 0
-  br i1 %.not.i60, label %lean_dec_ref.exit61, label %bb.r
+  br i1 %.not.i60, label %lean_inc_ref.exit75, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   tail call void @lean_dec_ref_cold(ptr noundef nonnull %i.j) #4
-  br label %lean_dec_ref.exit61
-
-lean_dec_ref.exit61:                              ; preds = %bb.p, %bb.q, %bb.r
-  %.val.i.i73 = load i32, ptr %.054, align 8, !tbaa !12 ; 2 uses
-  %2 = icmp sgt i32 %.val.i.i73, 0
-  br i1 %2, label %lean_inc_ref.exit75, label %3, !prof !13
-
-3:                                                ; preds = %lean_dec_ref.exit61
-  %.not.i.i74 = icmp eq i32 %.val.i.i73, 0
-  br i1 %.not.i.i74, label %lean_inc_ref.exit75, label %4
-
-4:                                                ; preds = %3
-  %5 = atomicrmw add ptr %.054, i32 -1 monotonic, align 4 ; 0 uses
   br label %lean_inc_ref.exit75
 
-lean_inc_ref.exit75:                              ; preds = %lean_dec_ref.exit61, %3, %4
+lean_inc_ref.exit75:                              ; preds = %bb.p, %bb.q, %bb.r
   %i.aa = tail call ptr @lean_string_append(ptr noundef nonnull %.054, ptr noundef nonnull @l_Std_Http_Response_instToStringHead___lam__2___closed__0_value) #4
   %i.ab = tail call zeroext i16 @l_Std_Http_Status_toCode(ptr noundef %i.b) #4
   %i.ac = zext i16 %i.ab to i64

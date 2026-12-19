@@ -205,9 +205,9 @@ bb.a:
     i64 24, label %bb.f
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.e, %bb.b, %bb.d, %bb.f, %bb.g, %2
-  %.sroa.4.0 = phi i32 [ %.val, %2 ], [ undef, %bb.e ], [ undef, %bb.a ], [ undef, %bb.g ], [ undef, %bb.f ], [ undef, %bb.d ], [ undef, %bb.b ]
-  %.sroa.0.0 = phi i32 [ 1, %2 ], [ 0, %bb.e ], [ 0, %bb.a ], [ 0, %bb.g ], [ 0, %bb.f ], [ 0, %bb.d ], [ 0, %bb.b ]
+.loopexit:                                        ; preds = %bb.g, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %.preheader.5.thread
+  %.sroa.4.0 = phi i32 [ 32, %bb.f ], [ undef, %bb.a ], [ undef, %.preheader.5.thread ], [ 64, %bb.g ], [ 2, %bb.b ], [ 4, %bb.c ], [ 8, %bb.d ], [ 16, %bb.e ]
+  %.sroa.0.0 = phi i32 [ 1, %bb.f ], [ 0, %bb.a ], [ 0, %.preheader.5.thread ], [ %spec.select13, %bb.g ], [ 1, %bb.b ], [ 1, %bb.c ], [ 1, %bb.d ], [ 1, %bb.e ]
   %i.a = insertvalue { i32, i32 } poison, i32 %.sroa.0.0, 0
   %i.b = insertvalue { i32, i32 } %i.a, i32 %.sroa.4.0, 1
   ret { i32, i32 } %i.b
@@ -222,14 +222,14 @@ bb.b:                                             ; preds = %bb.a
   %i.i = icmp ne i64 %i.h, 0
   %i.j = zext i1 %i.i to i32
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %2, label %.loopexit
+  br i1 %i.k, label %.loopexit, label %.preheader.5.thread
 
 bb.c:                                             ; preds = %bb.a
   %i.l = load i128, ptr %0, align 1
   %i.m = icmp ne i128 110685902139060220988811192344573464133, %i.l
   %i.n = zext i1 %i.m to i32
   %i.o = icmp eq i32 %i.n, 0
-  br i1 %i.o, label %2, label %bb.e
+  br i1 %i.o, label %.loopexit, label %bb.e
 
 bb.d:                                             ; preds = %bb.a
   %i.p = load i128, ptr %0, align 1
@@ -242,14 +242,14 @@ bb.d:                                             ; preds = %bb.a
   %i.w = icmp ne i128 %i.v, 0
   %i.x = zext i1 %i.w to i32
   %i.y = icmp eq i32 %i.x, 0
-  br i1 %i.y, label %2, label %.loopexit
+  br i1 %i.y, label %.loopexit, label %.preheader.5.thread
 
 bb.e:                                             ; preds = %bb.c
   %i.z = load i128, ptr %0, align 1
   %i.aa = icmp ne i128 110763765833529832946183799244152983109, %i.z
   %i.ab = zext i1 %i.aa to i32
   %i.ac = icmp eq i32 %i.ab, 0
-  br i1 %i.ac, label %2, label %.loopexit
+  br i1 %i.ac, label %.loopexit, label %.preheader.5.thread
 
 bb.f:                                             ; preds = %bb.a
   %i.ad = load i128, ptr %0, align 1
@@ -262,7 +262,10 @@ bb.f:                                             ; preds = %bb.a
   %i.ak = icmp ne i128 %i.aj, 0
   %i.al = zext i1 %i.ak to i32
   %i.am = icmp eq i32 %i.al, 0
-  br i1 %i.am, label %2, label %.loopexit
+  br i1 %i.am, label %.loopexit, label %.preheader.5.thread
+
+.preheader.5.thread:                              ; preds = %bb.f, %bb.d, %bb.b, %bb.e
+  br label %.loopexit
 
 bb.g:                                             ; preds = %bb.a
   %i.an = load i128, ptr %0, align 1
@@ -274,12 +277,7 @@ bb.g:                                             ; preds = %bb.a
   %i.at = icmp ne i128 %i.as, 0
   %i.au = zext i1 %i.at to i32
   %i.av = icmp eq i32 %i.au, 0
-  br i1 %i.av, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @17, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @17, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @17, i64 48), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @17, i64 72), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @17, i64 96), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @17, i64 120), %bb.g ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i32, ptr %3, align 4, !noundef !11
+  %spec.select13 = zext i1 %i.av to i32
   br label %.loopexit
 }
 

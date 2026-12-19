@@ -202,17 +202,15 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %.fold.split18, %.fold.split17, %.fold.split16, %.fold.split
-  %.lcssa = phi ptr [ @kCipherOIDs, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 72), %.fold.split17 ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 24), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 48), %.fold.split16 ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 96), %.fold.split18 ] ; 2 uses
+  %3 = phi i64 [ 8, %bb.a ], [ 9, %.fold.split17 ], [ 8, %.fold.split ], [ 9, %.fold.split16 ], [ 9, %.fold.split18 ]
+  %.lcssa = phi ptr [ @kCipherOIDs, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 72), %.fold.split17 ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 24), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 48), %.fold.split16 ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 96), %.fold.split18 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
   %i.a = call i32 @CBB_add_asn1(ptr noundef nonnull %0, ptr noundef nonnull %2, i32 noundef 6) #4
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.f, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 9
-  %4 = load i8, ptr %3, align 1, !tbaa !10
-  %5 = zext i8 %4 to i64
-  %i.b = call i32 @CBB_add_bytes(ptr noundef nonnull %2, ptr noundef nonnull %.lcssa, i64 noundef %5) #4
+  %i.b = call i32 @CBB_add_bytes(ptr noundef nonnull %2, ptr noundef nonnull %.lcssa, i64 noundef %3) #4
   %.not11 = icmp eq i32 %i.b, 0
   br i1 %.not11, label %bb.f, label %bb.e
 
@@ -382,7 +380,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n,
   br label %bb.as
 
 bb.r:                                             ; preds = %bb.p
-  %i.q = load i64, ptr %i.a, align 8, !tbaa !12
+  %i.q = load i64, ptr %i.a, align 8, !tbaa !9
   %i.r = call i32 @pkcs12_iterations_acceptable(i64 noundef %i.q) #4
   %.not30 = icmp eq i32 %i.r, 0
   br i1 %.not30, label %bb.s, label %bb.t
@@ -407,7 +405,7 @@ bb.v:                                             ; preds = %bb.u
   br label %.critedge
 
 bb.w:                                             ; preds = %bb.u
-  %i.u = load i64, ptr %i.b, align 8, !tbaa !12
+  %i.u = load i64, ptr %i.b, align 8, !tbaa !9
   %i.v = call i32 @EVP_CIPHER_key_length(ptr noundef nonnull %i.k) #4
   %i.w = zext i32 %i.v to i64
   %.not33 = icmp eq i64 %i.u, %i.w
@@ -517,7 +515,7 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
   br label %bb.ar
 
 bb.aq:                                            ; preds = %bb.ao
-  %i.al = load i64, ptr %i.a, align 8, !tbaa !12
+  %i.al = load i64, ptr %i.a, align 8, !tbaa !9
   %i.am = trunc i64 %i.al to i32
   %i.an = call ptr @CBS_data(ptr noundef nonnull %11) #4
   %i.ao = call i64 @CBS_len(ptr noundef nonnull %11) #4
@@ -591,10 +589,8 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.4, label %.loopexit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.lcssa = phi ptr [ @kCipherOIDs, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 24), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 48), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 72), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @kCipherOIDs, i64 96), %bb.e ]
-  %1 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 16
-  %2 = load ptr, ptr %1, align 8, !tbaa !13
-  %i.f = tail call ptr %2() #4
+  %.lcssa = phi ptr [ @EVP_rc2_cbc, %bb.a ], [ @EVP_des_ede3_cbc, %bb.b ], [ @EVP_aes_128_cbc, %bb.c ], [ @EVP_aes_192_cbc, %bb.d ], [ @EVP_aes_256_cbc, %bb.e ]
+  %i.f = tail call ptr %.lcssa() #4
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.e, %bb.f
@@ -647,10 +643,6 @@ attributes #5 = { noreturn nounwind }
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{!"any pointer", !4, i64 0}
-!9 = !{!"", !4, i64 0, !4, i64 9, !5, i64 12, !8, i64 16}
-!10 = !{!9, !4, i64 9}
-!11 = !{!"long", !4, i64 0}
-!12 = !{!11, !11, i64 0}
-!13 = !{!9, !8, i64 16}
+!8 = !{!"long", !4, i64 0}
+!9 = !{!8, !8, i64 0}
 end_hunk_0

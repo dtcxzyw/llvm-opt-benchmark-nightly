@@ -50,7 +50,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.25 = private unnamed_addr constant [19 x i8] c"privilegeWithdrawn\00", align 1
 @.str.26 = private unnamed_addr constant [14 x i8] c"AA Compromise\00", align 1
 @.str.27 = private unnamed_addr constant [13 x i8] c"AACompromise\00", align 1
-@reason_flags = internal unnamed_addr constant [10 x { i32, [4 x i8], ptr, ptr }] [{ i32, [4 x i8], ptr, ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.10, ptr @.str.11 }, { i32, [4 x i8], ptr, ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.12, ptr @.str.13 }, { i32, [4 x i8], ptr, ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.14, ptr @.str.15 }, { i32, [4 x i8], ptr, ptr } { i32 3, [4 x i8] zeroinitializer, ptr @.str.16, ptr @.str.17 }, { i32, [4 x i8], ptr, ptr } { i32 4, [4 x i8] zeroinitializer, ptr @.str.18, ptr @.str.19 }, { i32, [4 x i8], ptr, ptr } { i32 5, [4 x i8] zeroinitializer, ptr @.str.20, ptr @.str.21 }, { i32, [4 x i8], ptr, ptr } { i32 6, [4 x i8] zeroinitializer, ptr @.str.22, ptr @.str.23 }, { i32, [4 x i8], ptr, ptr } { i32 7, [4 x i8] zeroinitializer, ptr @.str.24, ptr @.str.25 }, { i32, [4 x i8], ptr, ptr } { i32 8, [4 x i8] zeroinitializer, ptr @.str.26, ptr @.str.27 }, { i32, [4 x i8], ptr, ptr } { i32 -1, [4 x i8] zeroinitializer, ptr null, ptr null }], align 16
 @.str.29 = private unnamed_addr constant [14 x i8] c"name.fullname\00", align 1
 @GENERAL_NAME_it = external constant %struct.ASN1_ITEM_st, align 8
 @.str.30 = private unnamed_addr constant [18 x i8] c"name.relativename\00", align 1
@@ -453,8 +452,7 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph
   br i1 %.not32, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.f
-  %.042.lcssa = phi ptr [ @reason_flags, %bb.f ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 24), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 48), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 72), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 96), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 120), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 144), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 168), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @reason_flags, i64 192), %bb.o ]
-  %2 = load i32, ptr %.042.lcssa, align 8, !tbaa !51
+  %2 = phi i32 [ 0, %bb.f ], [ 1, %bb.h ], [ 2, %bb.i ], [ 3, %bb.j ], [ 4, %bb.k ], [ 5, %bb.l ], [ 6, %bb.m ], [ 7, %bb.n ], [ 8, %bb.o ]
   %i.n = tail call i32 @ASN1_BIT_STRING_set_bit(ptr noundef nonnull %i.l, i32 noundef %2, i32 noundef 1) #5
   %.not33 = icmp eq i32 %i.n, 0
   br i1 %.not33, label %select.unfold, label %bb.d
@@ -565,7 +563,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define internal noundef i32 @dpn_cb(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree readnone captures(none) %2, ptr nofree readnone captures(none) %3) #0 {
 bb.a:
-  %i.a = load ptr, ptr %1, align 8, !tbaa !53     ; 2 uses
+  %i.a = load ptr, ptr %1, align 8, !tbaa !51     ; 2 uses
   switch i32 %0, label %bb.d [
     i32 1, label %bb.b
     i32 3, label %bb.c
@@ -868,8 +866,6 @@ attributes #6 = { nounwind willreturn memory(read) }
 !47 = !{!14, !14, i64 0}
 !48 = distinct !{!48, !20}
 !49 = !{!15, !15, i64 0}
-!50 = !{!"", !6, i64 0, !10, i64 8, !10, i64 16}
-!51 = !{!50, !6, i64 0}
-!52 = !{!"p1 _ZTS13ASN1_VALUE_st", !9, i64 0}
-!53 = !{!52, !52, i64 0}
+!50 = !{!"p1 _ZTS13ASN1_VALUE_st", !9, i64 0}
+!51 = !{!50, !50, i64 0}
 end_hunk_1

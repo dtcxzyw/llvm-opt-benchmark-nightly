@@ -200,9 +200,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @179 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs4KzxGwe94yc_9yara_x_ls, [16 x i8] c"\18\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXsr_NtCsexYYUdYSQU6_5alloc6stringNtB5_6StringNtNtCskKLDkoKarTP_4core3fmt5Debug3fmt }>, align 8
 @180 = private unnamed_addr constant [5 x i8] c"Error", align 1
 @181 = private unnamed_addr constant [7 x i8] c"message", align 1
-@182 = private unnamed_addr constant [10 x i8] c"Definition", align 1
-@183 = private unnamed_addr constant [11 x i8] c"Declaration", align 1
-@184 = private unnamed_addr constant <{ ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8] }> <{ ptr @182, [12 x i8] c"\0A\00\00\00\00\00\00\00\01\00\00\00", [4 x i8] undef, ptr @183, [12 x i8] c"\0B\00\00\00\00\00\00\00\02\00\00\00", [4 x i8] undef }>, align 8
 @switch.table._RINvMs3_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Compiler10add_sourceNtB6_10SourceCodeECs4KzxGwe94yc_9yara_x_ls.446 = private unnamed_addr constant [25 x i8] c"\0E\13\11\10\10\17\12\12\0C\10\11\0B\0E\10\0D\15\12\12\0C\0B\13\0B\12\11\19", align 8
 @switch.table._RINvMs3_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Compiler10add_sourceNtB6_10SourceCodeECs4KzxGwe94yc_9yara_x_ls.447 = private unnamed_addr constant [25 x ptr] [ptr @71, ptr @72, ptr @73, ptr @74, ptr @75, ptr @76, ptr @77, ptr @78, ptr @79, ptr @80, ptr @81, ptr @82, ptr @83, ptr @84, ptr @85, ptr @86, ptr @87, ptr @88, ptr @89, ptr @90, ptr @91, ptr @92, ptr @87, ptr @93, ptr @94], align 8
 
@@ -605,9 +602,10 @@ bb.a:
     i64 10, label %bb.b
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.b, %bb.c, %2
-  %.sroa.4.0 = phi i32 [ %.val, %2 ], [ undef, %bb.b ], [ undef, %bb.a ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i32 [ 1, %2 ], [ 0, %bb.b ], [ 0, %bb.a ], [ 0, %bb.c ]
+.loopexit:                                        ; preds = %bb.c, %bb.b, %bb.a
+  %.sroa.4.0 = phi i32 [ 2, %bb.c ], [ undef, %bb.a ], [ 1, %bb.b ]
+  %.sroa.0.0.shrunk = phi i1 [ %i.u, %bb.c ], [ false, %bb.a ], [ %i.l, %bb.b ]
+  %.sroa.0.0 = zext i1 %.sroa.0.0.shrunk to i32
   %i.a = insertvalue { i32, i32 } poison, i32 %.sroa.0.0, 0
   %i.b = insertvalue { i32, i32 } %i.a, i32 %.sroa.4.0, 1
   ret { i32, i32 } %i.b
@@ -623,7 +621,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = icmp ne i64 %i.i, 0
   %i.k = zext i1 %i.j to i32
   %i.l = icmp eq i32 %i.k, 0
-  br i1 %i.l, label %2, label %.loopexit
+  br label %.loopexit
 
 bb.c:                                             ; preds = %bb.a
   %i.m = load i64, ptr %0, align 1
@@ -635,12 +633,6 @@ bb.c:                                             ; preds = %bb.a
   %i.s = icmp ne i64 %i.r, 0
   %i.t = zext i1 %i.s to i32
   %i.u = icmp eq i32 %i.t, 0
-  br i1 %i.u, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @184, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @184, i64 24), %bb.c ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i32, ptr %3, align 4, !noundef !5
   br label %.loopexit
 }
 

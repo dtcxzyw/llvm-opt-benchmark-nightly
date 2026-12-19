@@ -9,7 +9,6 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 %struct.SDL_MessageBoxColor = type { i8, i8, i8 }
-%struct.SDL_Locale = type { ptr, ptr }
 %struct.XRectangle = type { i16, i16, i16, i16 }
 %struct.XCharStruct = type { i16, i16, i16, i16, i16, i16 }
 %struct.XSetWindowAttributes = type { i64, i64, i64, i64, i32, i32, i32, i64, i64, i32, i64, i64, i32, i64, i64 }
@@ -123,7 +122,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.36 = private unnamed_addr constant [42 x i8] c"-*-*-medium-r-*--*-%d-*-*-*-*-iso8859-1,*\00", align 1
 @.str.37 = private unnamed_addr constant [39 x i8] c"-misc-*-*-*-*--*-*-*-*-*-*-iso8859-1,*\00", align 1
 @.str.38 = private unnamed_addr constant [36 x i8] c"-*-*-*-*-*--*-*-*-*-*-*-iso8859-1,*\00", align 1
-@X11Toolkit_ShouldFlipUI.rtl_locales = internal unnamed_addr constant [11 x %struct.SDL_Locale] [%struct.SDL_Locale { ptr @.str.39, ptr null }, %struct.SDL_Locale { ptr @.str.40, ptr @.str.41 }, %struct.SDL_Locale { ptr @.str.40, ptr @.str.42 }, %struct.SDL_Locale { ptr @.str.43, ptr null }, %struct.SDL_Locale { ptr @.str.44, ptr null }, %struct.SDL_Locale { ptr @.str.45, ptr null }, %struct.SDL_Locale { ptr @.str.46, ptr null }, %struct.SDL_Locale { ptr @.str.47, ptr null }, %struct.SDL_Locale { ptr @.str.48, ptr null }, %struct.SDL_Locale { ptr @.str.49, ptr @.str.50 }, %struct.SDL_Locale { ptr @.str.51, ptr null }], align 16
 @.str.39 = private unnamed_addr constant [3 x i8] c"ar\00", align 1
 @.str.40 = private unnamed_addr constant [3 x i8] c"fa\00", align 1
 @.str.41 = private unnamed_addr constant [3 x i8] c"AF\00", align 1
@@ -526,19 +524,17 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
 
 bb.ag:                                            ; preds = %.preheader.10.i, %.preheader.9.i, %.preheader.8.i, %.preheader.7.i, %.preheader.6.i, %.preheader.5.i, %.preheader.4.i, %.preheader.3.i, %.preheader.2.i, %.preheader.1.i, %.preheader.preheader.i
   %.lcssa13.i = phi i64 [ 0, %.preheader.preheader.i ], [ 1, %.preheader.1.i ], [ 2, %.preheader.2.i ], [ 3, %.preheader.3.i ], [ 4, %.preheader.4.i ], [ 5, %.preheader.5.i ], [ 6, %.preheader.6.i ], [ 7, %.preheader.7.i ], [ 8, %.preheader.8.i ], [ 9, %.preheader.9.i ], [ 10, %.preheader.10.i ]
-  %.lcssa.i = phi ptr [ @X11Toolkit_ShouldFlipUI.rtl_locales, %.preheader.preheader.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 16), %.preheader.1.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 32), %.preheader.2.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 48), %.preheader.3.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 64), %.preheader.4.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 80), %.preheader.5.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 96), %.preheader.6.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 112), %.preheader.7.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 128), %.preheader.8.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 144), %.preheader.9.i ], [ getelementptr inbounds nuw (i8, ptr @X11Toolkit_ShouldFlipUI.rtl_locales, i64 160), %.preheader.10.i ]
+  %.lcssa.i = phi ptr [ null, %.preheader.preheader.i ], [ @.str.41, %.preheader.1.i ], [ @.str.42, %.preheader.2.i ], [ null, %.preheader.3.i ], [ null, %.preheader.4.i ], [ null, %.preheader.5.i ], [ null, %.preheader.6.i ], [ null, %.preheader.7.i ], [ null, %.preheader.8.i ], [ @.str.50, %.preheader.9.i ], [ null, %.preheader.10.i ]
   %i.kq = shl nuw nsw i64 1, %.lcssa13.i
   %i.kr = and i64 %i.kq, 1529
   %.not.not.i = icmp eq i64 %i.kr, 0
   br i1 %.not.not.i, label %bb.ah, label %X11Toolkit_ShouldFlipUI.exit
 
 bb.ah:                                            ; preds = %bb.ag
-  %5 = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
-  %6 = load ptr, ptr %5, align 8
   %i.ks = load ptr, ptr %i.jg, align 8
   %i.kt = getelementptr inbounds nuw i8, ptr %i.ks, i64 8
   %i.ku = load ptr, ptr %i.kt, align 8
-  %i.kv = call zeroext i1 @SDL_startswith(ptr noundef %i.ku, ptr noundef %6) #14
+  %i.kv = call zeroext i1 @SDL_startswith(ptr noundef %i.ku, ptr noundef %.lcssa.i) #14
   %i.kw = zext i1 %i.kv to i8
   br label %X11Toolkit_ShouldFlipUI.exit
 

@@ -74,7 +74,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.32 = private unnamed_addr constant [11 x i8] c"LOG_LOCAL5\00", align 1
 @.str.33 = private unnamed_addr constant [11 x i8] c"LOG_LOCAL6\00", align 1
 @.str.34 = private unnamed_addr constant [11 x i8] c"LOG_LOCAL7\00", align 1
-@facilitymap = internal unnamed_addr constant [22 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str.15, i32 32, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.16, i32 80, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.17, i32 72, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.18, i32 24, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.19, i32 88, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.20, i32 0, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.21, i32 48, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.22, i32 16, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.23, i32 56, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.15, i32 32, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.24, i32 40, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.25, i32 8, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.26, i32 64, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.27, i32 128, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.28, i32 136, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.29, i32 144, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.30, i32 152, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.31, i32 160, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.32, i32 168, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.33, i32 176, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.34, i32 184, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr null, i32 -1, [4 x i8] zeroinitializer }], align 16
 @str = private unnamed_addr constant [43 x i8] c"WARNING: File locking not supported (NFS?)\00", align 1
 
 ; Function Attrs: nounwind uwtable
@@ -477,116 +476,111 @@ declare i32 @cli_chomp(ptr noundef) local_unnamed_addr #8
 
 declare void @syslog(i32 noundef, ptr noundef, ...) local_unnamed_addr #8
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define i32 @logg_facility(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #12 {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
+define range(i32 -1, 185) i32 @logg_facility(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #12 {
 bb.a:
   %i.a = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.15, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7 = icmp eq i32 %i.a, 0
-  br i1 %.not7, label %bb.t, label %bb.b
+  br i1 %.not7, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(13) @.str.16, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.1 = icmp eq i32 %i.b, 0
-  br i1 %.not7.1, label %bb.t, label %bb.c
+  br i1 %.not7.1, label %.loopexit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.c = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.17, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.2 = icmp eq i32 %i.c, 0
-  br i1 %.not7.2, label %bb.t, label %bb.d
+  br i1 %.not7.2, label %.loopexit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.18, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.3 = icmp eq i32 %i.d, 0
-  br i1 %.not7.3, label %bb.t, label %bb.e
+  br i1 %.not7.3, label %.loopexit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.19, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.4 = icmp eq i32 %i.e, 0
-  br i1 %.not7.4, label %bb.t, label %bb.f
+  br i1 %.not7.4, label %.loopexit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.f = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.20, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.5 = icmp eq i32 %i.f, 0
-  br i1 %.not7.5, label %bb.t, label %bb.g
+  br i1 %.not7.5, label %.loopexit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.g = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(8) @.str.21, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.6 = icmp eq i32 %i.g, 0
-  br i1 %.not7.6, label %bb.t, label %bb.h
+  br i1 %.not7.6, label %.loopexit, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.h = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.22, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.7 = icmp eq i32 %i.h, 0
-  br i1 %.not7.7, label %bb.t, label %bb.i
+  br i1 %.not7.7, label %.loopexit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.i = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.23, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.8 = icmp eq i32 %i.i, 0
-  br i1 %.not7.8, label %bb.t, label %bb.j
+  br i1 %.not7.8, label %.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   %i.j = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.24, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.10 = icmp eq i32 %i.j, 0
-  br i1 %.not7.10, label %bb.t, label %bb.k
+  br i1 %.not7.10, label %.loopexit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.k = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.25, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.11 = icmp eq i32 %i.k, 0
-  br i1 %.not7.11, label %bb.t, label %bb.l
+  br i1 %.not7.11, label %.loopexit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.l = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(9) @.str.26, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.12 = icmp eq i32 %i.l, 0
-  br i1 %.not7.12, label %bb.t, label %bb.m
+  br i1 %.not7.12, label %.loopexit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.m = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.27, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.13 = icmp eq i32 %i.m, 0
-  br i1 %.not7.13, label %bb.t, label %bb.n
+  br i1 %.not7.13, label %.loopexit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.n = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.28, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.14 = icmp eq i32 %i.n, 0
-  br i1 %.not7.14, label %bb.t, label %bb.o
+  br i1 %.not7.14, label %.loopexit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.o = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.29, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.15 = icmp eq i32 %i.o, 0
-  br i1 %.not7.15, label %bb.t, label %bb.p
+  br i1 %.not7.15, label %.loopexit, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %i.p = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.30, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.16 = icmp eq i32 %i.p, 0
-  br i1 %.not7.16, label %bb.t, label %bb.q
+  br i1 %.not7.16, label %.loopexit, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.q = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.31, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.17 = icmp eq i32 %i.q, 0
-  br i1 %.not7.17, label %bb.t, label %bb.r
+  br i1 %.not7.17, label %.loopexit, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %i.r = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.32, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.18 = icmp eq i32 %i.r, 0
-  br i1 %.not7.18, label %bb.t, label %bb.s
+  br i1 %.not7.18, label %.loopexit, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.s = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.33, ptr noundef nonnull dereferenceable(1) %0) #17
   %.not7.19 = icmp eq i32 %i.s, 0
-  br i1 %.not7.19, label %bb.t, label %1
+  br i1 %.not7.19, label %.loopexit, label %bb.t
 
-1:                                                ; preds = %bb.s
-  %2 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.34, ptr noundef nonnull dereferenceable(1) %0) #17
-  %.not7.20 = icmp eq i32 %2, 0
-  br i1 %.not7.20, label %bb.t, label %.loopexit
-
-bb.t:                                             ; preds = %1, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.lcssa = phi ptr [ @facilitymap, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 16), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 32), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 48), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 64), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 80), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 112), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 128), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 320), %1 ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 160), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 176), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 192), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 208), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 224), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 240), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 256), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 272), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 288), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @facilitymap, i64 304), %bb.s ]
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %4 = load i32, ptr %3, align 8, !tbaa !28
+bb.t:                                             ; preds = %bb.s
+  %1 = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(11) @.str.34, ptr noundef nonnull dereferenceable(1) %0) #17
+  %.not7.20 = icmp eq i32 %1, 0
+  %spec.select = select i1 %.not7.20, i32 184, i32 -1
   br label %.loopexit
 
-.loopexit:                                        ; preds = %1, %bb.t
-  %.05 = phi i32 [ %4, %bb.t ], [ -1, %1 ]
+.loopexit:                                        ; preds = %bb.t, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s
+  %.05 = phi i32 [ %spec.select, %bb.t ], [ 32, %bb.a ], [ 80, %bb.b ], [ 72, %bb.c ], [ 24, %bb.d ], [ 88, %bb.e ], [ 0, %bb.f ], [ 48, %bb.g ], [ 16, %bb.h ], [ 56, %bb.i ], [ 40, %bb.j ], [ 8, %bb.k ], [ 64, %bb.l ], [ 128, %bb.m ], [ 136, %bb.n ], [ 144, %bb.o ], [ 152, %bb.p ], [ 160, %bb.q ], [ 168, %bb.r ], [ 176, %bb.s ]
   ret i32 %.05
 }
 
@@ -632,7 +626,7 @@ attributes #8 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "t
 attributes #9 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #10 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #12 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #12 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #13 = { mustprogress nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite, errnomem: write) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #14 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #15 = { nofree nounwind }
@@ -673,6 +667,4 @@ attributes #20 = { nounwind allocsize(0,1) }
 !24 = !{!23, !13, i64 48}
 !25 = !{!"flock", !14, i64 0, !14, i64 2, !13, i64 8, !13, i64 16, !5, i64 24}
 !26 = !{!25, !14, i64 0}
-!27 = !{!"facstruct", !10, i64 0, !5, i64 8}
-!28 = !{!27, !5, i64 8}
 end_hunk_1

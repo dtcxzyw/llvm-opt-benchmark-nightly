@@ -9,7 +9,6 @@ target triple = "x86_64-pc-linux-gnu"
 
 %struct.SDL_AtomicInt = type { i32 }
 %struct.SDL_InitState = type { %struct.SDL_AtomicInt, i64, ptr }
-%struct.anon = type { ptr, ptr }
 %struct.GetOneObjectData = type { i32, ptr, i32, i32 }
 
 @SDL_GetNextObjectID.last_id = internal global %struct.SDL_AtomicInt zeroinitializer, align 4
@@ -22,7 +21,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.3 = private unnamed_addr constant [10 x i8] c"localhost\00", align 1
 @.str.4 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @SDL_string_storage = internal global %struct.SDL_AtomicInt zeroinitializer, align 4
-@SDL_CreateDeviceName.replacements = internal unnamed_addr constant [14 x %struct.anon] [%struct.anon { ptr @.str.5, ptr @.str.4 }, %struct.anon { ptr @.str.6, ptr @.str.7 }, %struct.anon { ptr @.str.8, ptr @.str.9 }, %struct.anon { ptr @.str.10, ptr @.str.11 }, %struct.anon { ptr @.str.12, ptr @.str.13 }, %struct.anon { ptr @.str.14, ptr @.str.15 }, %struct.anon { ptr @.str.16, ptr @.str.15 }, %struct.anon { ptr @.str.17, ptr @.str.18 }, %struct.anon { ptr @.str.19, ptr @.str.20 }, %struct.anon { ptr @.str.21, ptr @.str.4 }, %struct.anon { ptr @.str.22, ptr @.str.23 }, %struct.anon { ptr @.str.24, ptr @.str.25 }, %struct.anon { ptr @.str.26, ptr @.str.25 }, %struct.anon { ptr @.str.27, ptr @.str.4 }], align 16
 @.str.5 = private unnamed_addr constant [27 x i8] c"(Standard system devices) \00", align 1
 @.str.6 = private unnamed_addr constant [16 x i8] c"8BitDo Tech Ltd\00", align 1
 @.str.7 = private unnamed_addr constant [7 x i8] c"8BitDo\00", align 1
@@ -425,16 +423,14 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.cd, label %bb.af, label %.thread137
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %.preheader
-  %.lcssa166 = phi ptr [ @SDL_CreateDeviceName.replacements, %.preheader ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 16), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 32), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 48), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 64), %bb.v ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 80), %bb.w ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 96), %bb.x ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 112), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 128), %bb.z ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 144), %bb.aa ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 160), %bb.ab ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 176), %bb.ac ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 192), %bb.ad ], [ getelementptr inbounds nuw (i8, ptr @SDL_CreateDeviceName.replacements, i64 208), %bb.ae ]
+  %.lcssa166 = phi ptr [ @.str.4, %.preheader ], [ @.str.7, %bb.s ], [ @.str.9, %bb.t ], [ @.str.11, %bb.u ], [ @.str.13, %bb.v ], [ @.str.15, %bb.w ], [ @.str.15, %bb.x ], [ @.str.18, %bb.y ], [ @.str.20, %bb.z ], [ @.str.4, %bb.aa ], [ @.str.23, %bb.ab ], [ @.str.25, %bb.ac ], [ @.str.25, %bb.ad ], [ @.str.4, %bb.ae ] ; 2 uses
   %.lcssa164 = phi i64 [ %i.ad, %.preheader ], [ %i.ar, %bb.s ], [ %i.au, %bb.t ], [ %i.ax, %bb.u ], [ %i.ba, %bb.v ], [ %i.bd, %bb.w ], [ %i.bg, %bb.x ], [ %i.bj, %bb.y ], [ %i.bm, %bb.z ], [ %i.bp, %bb.aa ], [ %i.bs, %bb.ab ], [ %i.bv, %bb.ac ], [ %i.by, %bb.ad ], [ %i.cb, %bb.ae ] ; 4 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.lcssa166, i64 8
-  %6 = load ptr, ptr %5, align 8                  ; 2 uses
-  %i.ce = tail call i64 @SDL_strlen_REAL(ptr noundef %6) #11 ; 4 uses
+  %i.ce = tail call i64 @SDL_strlen_REAL(ptr noundef nonnull %.lcssa166) #11 ; 4 uses
   %.not126 = icmp ugt i64 %i.ce, %.lcssa164
   br i1 %.not126, label %.thread137, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.0104135, ptr align 1 %6, i64 %i.ce, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.0104135, ptr nonnull align 1 %.lcssa166, i64 %i.ce, i1 false)
   %i.cf = getelementptr inbounds nuw i8, ptr %.0104135, i64 %i.ce
   %i.cg = getelementptr inbounds nuw i8, ptr %.0104135, i64 %.lcssa164
   %i.ch = add i64 %.199.lcssa, 1

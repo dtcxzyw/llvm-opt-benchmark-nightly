@@ -205,7 +205,6 @@ begin_hunk_0
 @lre_ctype_bits = external local_unnamed_addr constant [256 x i8], align 16
 @.str.142 = private unnamed_addr constant [9 x i8] c"Infinity\00", align 1
 @.str.143 = private unnamed_addr constant [32 x i8] c"BigInt is too large to allocate\00", align 1
-@js_pow_dec = internal unnamed_addr constant [10 x i32] [i32 1, i32 10, i32 100, i32 1000, i32 10000, i32 100000, i32 1000000, i32 10000000, i32 100000000, i32 1000000000], align 16
 @.str.144 = private unnamed_addr constant [21 x i8] c"invalid array length\00", align 1
 @.str.146 = private unnamed_addr constant [20 x i8] c"[function bytecode]\00", align 1
 @.str.147 = private unnamed_addr constant [32 x i8] c"cannot convert symbol to string\00", align 1
@@ -608,7 +607,7 @@ js_to_digit.exit256.thread353.8:                  ; preds = %js_to_digit.exit256
   br label %.thread356
 
 .thread356:                                       ; preds = %js_to_digit.exit256.thread353, %js_to_digit.exit256.thread353.1, %js_to_digit.exit256.thread353.2, %js_to_digit.exit256.thread353.3, %js_to_digit.exit256.thread353.4, %js_to_digit.exit256.thread353.5, %js_to_digit.exit256.thread353.6, %js_to_digit.exit256.thread353.7, %js_to_digit.exit256.thread353.8
-  %.085.i411 = phi i64 [ 9, %js_to_digit.exit256.thread353.8 ], [ 8, %js_to_digit.exit256.thread353.7 ], [ 7, %js_to_digit.exit256.thread353.6 ], [ 6, %js_to_digit.exit256.thread353.5 ], [ 5, %js_to_digit.exit256.thread353.4 ], [ 4, %js_to_digit.exit256.thread353.3 ], [ 3, %js_to_digit.exit256.thread353.2 ], [ 2, %js_to_digit.exit256.thread353.1 ], [ 1, %js_to_digit.exit256.thread353 ] ; 2 uses
+  %.085.i411 = phi i64 [ 1000000000, %js_to_digit.exit256.thread353.8 ], [ 100000000, %js_to_digit.exit256.thread353.7 ], [ 10000000, %js_to_digit.exit256.thread353.6 ], [ 1000000, %js_to_digit.exit256.thread353.5 ], [ 100000, %js_to_digit.exit256.thread353.4 ], [ 10000, %js_to_digit.exit256.thread353.3 ], [ 1000, %js_to_digit.exit256.thread353.2 ], [ 100, %js_to_digit.exit256.thread353.1 ], [ 10, %js_to_digit.exit256.thread353 ] ; 4 uses
   %.083.i409 = phi i32 [ %i.kq, %js_to_digit.exit256.thread353.8 ], [ %i.kl, %js_to_digit.exit256.thread353.7 ], [ %i.kf, %js_to_digit.exit256.thread353.6 ], [ %i.jz, %js_to_digit.exit256.thread353.5 ], [ %i.jt, %js_to_digit.exit256.thread353.4 ], [ %i.jn, %js_to_digit.exit256.thread353.3 ], [ %i.jh, %js_to_digit.exit256.thread353.2 ], [ %i.jb, %js_to_digit.exit256.thread353.1 ], [ %i.iu, %js_to_digit.exit256.thread353 ] ; 4 uses
   %.3.i407 = phi ptr [ %scevgep555, %js_to_digit.exit256.thread353.8 ], [ %i.kj, %js_to_digit.exit256.thread353.7 ], [ %i.kd, %js_to_digit.exit256.thread353.6 ], [ %i.jx, %js_to_digit.exit256.thread353.5 ], [ %i.jr, %js_to_digit.exit256.thread353.4 ], [ %i.jl, %js_to_digit.exit256.thread353.3 ], [ %i.jf, %js_to_digit.exit256.thread353.2 ], [ %i.iz, %js_to_digit.exit256.thread353.1 ], [ %i.iv, %js_to_digit.exit256.thread353 ] ; 2 uses
   switch i32 %.088.i553, label %.lr.ph.i [
@@ -617,9 +616,6 @@ js_to_digit.exit256.thread353.8:                  ; preds = %js_to_digit.exit256
   ]
 
 .lr.ph.i:                                         ; preds = %.thread356
-  %7 = getelementptr inbounds nuw [4 x i8], ptr @js_pow_dec, i64 %.085.i411
-  %8 = load i32, ptr %7, align 4, !tbaa !191
-  %9 = zext i32 %8 to i64                         ; 3 uses
   %i.kr = zext nneg i32 %.083.i409 to i64
   %wide.trip.count.i = zext i32 %.088.i553 to i64 ; 2 uses
   %xtraiter561 = and i64 %wide.trip.count.i, 1
@@ -633,8 +629,8 @@ bb.cr:                                            ; preds = %bb.cr, %.lr.ph.i
   %i.ks = getelementptr inbounds nuw [4 x i8], ptr %i.iq, i64 %indvars.iv.i246 ; 2 uses
   %i.kt = load i32, ptr %i.ks, align 4, !tbaa !191
   %i.ku = zext i32 %i.kt to i64
-  %i.kv = mul nuw i64 %i.ku, %9
-  %i.kw = add nuw i64 %i.kv, %.01112.i247         ; 2 uses
+  %i.kv = mul nuw nsw i64 %.085.i411, %i.ku
+  %i.kw = add nuw nsw i64 %i.kv, %.01112.i247     ; 2 uses
   %i.kx = trunc i64 %i.kw to i32
   store i32 %i.kx, ptr %i.ks, align 4, !tbaa !191
   %i.ky = lshr i64 %i.kw, 32
@@ -642,8 +638,8 @@ bb.cr:                                            ; preds = %bb.cr, %.lr.ph.i
   %i.la = getelementptr inbounds nuw i8, ptr %i.kz, i64 4 ; 2 uses
   %i.lb = load i32, ptr %i.la, align 4, !tbaa !191
   %i.lc = zext i32 %i.lb to i64
-  %i.ld = mul nuw i64 %i.lc, %9
-  %i.le = add nuw i64 %i.ld, %i.ky                ; 2 uses
+  %i.ld = mul nuw nsw i64 %.085.i411, %i.lc
+  %i.le = add nuw nsw i64 %i.ld, %i.ky            ; 2 uses
   %i.lf = trunc i64 %i.le to i32
   store i32 %i.lf, ptr %i.la, align 4, !tbaa !191
   %i.lg = lshr i64 %i.le, 32                      ; 3 uses
@@ -662,8 +658,8 @@ bb.cr:                                            ; preds = %bb.cr, %.lr.ph.i
   %i.lh = getelementptr inbounds nuw [4 x i8], ptr %i.iq, i64 %indvars.iv.next.i248.1 ; 2 uses
   %i.li = load i32, ptr %i.lh, align 4, !tbaa !191
   %i.lj = zext i32 %i.li to i64
-  %i.lk = mul nuw i64 %i.lj, %9
-  %i.ll = add nuw i64 %i.lk, %i.lg                ; 2 uses
+  %i.lk = mul nuw nsw i64 %.085.i411, %i.lj
+  %i.ll = add nuw nsw i64 %i.lk, %i.lg            ; 2 uses
   %i.lm = trunc i64 %i.ll to i32
   store i32 %i.lm, ptr %i.lh, align 4, !tbaa !191
   %i.ln = lshr i64 %i.ll, 32
@@ -671,7 +667,7 @@ bb.cr:                                            ; preds = %bb.cr, %.lr.ph.i
 
 ._crit_edge.loopexit.i:                           ; preds = %._crit_edge.loopexit.i.unr-lcssa, %.epil.preheader
   %.lcssa = phi i64 [ %i.lg, %._crit_edge.loopexit.i.unr-lcssa ], [ %i.ln, %.epil.preheader ]
-  %i.lo = trunc nuw i64 %.lcssa to i32
+  %i.lo = trunc nuw nsw i64 %.lcssa to i32
   br label %js_mp_mul1.exit250
 
 bb.cs:                                            ; preds = %.thread356
@@ -680,17 +676,14 @@ bb.cs:                                            ; preds = %.thread356
   br i1 %i.lq, label %bb.ct, label %.split92.i
 
 .split92.i:                                       ; preds = %bb.cs
-  %10 = getelementptr inbounds nuw [4 x i8], ptr @js_pow_dec, i64 %.085.i411
-  %11 = load i32, ptr %10, align 4, !tbaa !191
-  %12 = zext i32 %11 to i64
   %i.lr = zext nneg i32 %.083.i409 to i64
   %i.ls = zext i32 %i.lp to i64
-  %i.lt = mul nuw i64 %i.ls, %12
-  %i.lu = add nuw i64 %i.lt, %i.lr                ; 2 uses
+  %i.lt = mul nuw nsw i64 %.085.i411, %i.ls
+  %i.lu = add nuw nsw i64 %i.lt, %i.lr            ; 2 uses
   %i.lv = trunc i64 %i.lu to i32
   store i32 %i.lv, ptr %i.iq, align 4, !tbaa !191
   %i.lw = lshr i64 %i.lu, 32
-  %i.lx = trunc nuw i64 %i.lw to i32
+  %i.lx = trunc nuw nsw i64 %i.lw to i32
   br label %js_mp_mul1.exit250
 
 bb.ct:                                            ; preds = %bb.cs

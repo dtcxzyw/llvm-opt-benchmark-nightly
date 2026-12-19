@@ -75,16 +75,6 @@ $_ZZN6ImPlot16GetDateTimeWidthE18ImPlotDateTimeSpecE11t_max_width = comdat any
 
 $_ZGVZN6ImPlot16GetDateTimeWidthE18ImPlotDateTimeSpecE11t_max_width = comdat any
 
-$_ZZN6ImPlot11GetTimeStepEiiE4step = comdat any
-
-$_ZZN6ImPlot11GetTimeStepEiiE4step_0 = comdat any
-
-$_ZZN6ImPlot11GetTimeStepEiiE4step_1 = comdat any
-
-$_ZZN6ImPlot11GetTimeStepEiiE4step_2 = comdat any
-
-$_ZZN6ImPlot11GetTimeStepEiiE4step_3 = comdat any
-
 @GImPlot = dso_local local_unnamed_addr global ptr null, align 8
 @_ZZN6ImPlot17GetStyleColorNameEiE9col_names = internal unnamed_addr constant [21 x ptr] [ptr @.str, ptr @.str.1, ptr @.str.2, ptr @.str.3, ptr @.str.4, ptr @.str.5, ptr @.str.6, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18, ptr @.str.19, ptr @.str.20], align 16
 @.str = private unnamed_addr constant [5 x i8] c"Line\00", align 1
@@ -487,11 +477,6 @@ begin_hunk_1
 @_ZZN6ImPlot15GetUnitForRangeEdE7cutoffs = linkonce_odr dso_local local_unnamed_addr global [8 x double] [double 1.000000e-03, double 1.000000e+00, double 6.000000e+01, double 3.600000e+03, double 8.640000e+04, double 2.629800e+06, double 3.155760e+07, double f0x421E457B30000000], comdat, align 16
 @_ZZN6ImPlot16GetDateTimeWidthE18ImPlotDateTimeSpecE11t_max_width = linkonce_odr dso_local global %struct.ImPlotTime zeroinitializer, comdat, align 8
 @_ZGVZN6ImPlot16GetDateTimeWidthE18ImPlotDateTimeSpecE11t_max_width = linkonce_odr dso_local global i64 0, comdat, align 8
-@_ZZN6ImPlot11GetTimeStepEiiE4step = linkonce_odr dso_local local_unnamed_addr constant [11 x i32] [i32 500, i32 250, i32 200, i32 100, i32 50, i32 25, i32 20, i32 10, i32 5, i32 2, i32 1], comdat, align 16
-@_ZZN6ImPlot11GetTimeStepEiiE4step_0 = linkonce_odr dso_local local_unnamed_addr constant [5 x i32] [i32 30, i32 15, i32 10, i32 5, i32 1], comdat, align 16
-@_ZZN6ImPlot11GetTimeStepEiiE4step_1 = linkonce_odr dso_local local_unnamed_addr constant [5 x i32] [i32 12, i32 6, i32 3, i32 2, i32 1], comdat, align 16
-@_ZZN6ImPlot11GetTimeStepEiiE4step_2 = linkonce_odr dso_local local_unnamed_addr constant [4 x i32] [i32 14, i32 7, i32 2, i32 1], comdat, align 16
-@_ZZN6ImPlot11GetTimeStepEiiE4step_3 = linkonce_odr dso_local local_unnamed_addr constant [4 x i32] [i32 6, i32 3, i32 2, i32 1], comdat, align 16
 @_ZN15ImGuiTextBuffer11EmptyStringE = external global [1 x i8], align 1
 @_ZN6ImPlotL17GPlotStyleVarInfoE = internal unnamed_addr constant [27 x %"struct.ImPlot::ImPlotStyleVarInfo"] [%"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 0 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 4, i32 1, i32 4 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 8 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 12 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 16 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 20 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 24 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 28 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 32 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 36 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 1, i32 40 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 44 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 52 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 60 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 68 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 76 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 84 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 92 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 100 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 108 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 116 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 124 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 132 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 140 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 148 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 156 }, %"struct.ImPlot::ImPlotStyleVarInfo" { i32 8, i32 2, i32 164 }], align 16
 @.str.422 = private unnamed_addr constant [4 x i8] c"(?)\00", align 1
@@ -894,49 +879,44 @@ bb.l:                                             ; preds = %bb.k
 
 .lr.ph.i.preheader.i:                             ; preds = %bb.l
   %i.ce = icmp samesign ult i32 %i.cc, 4
-  br i1 %i.ce, label %.sink.split.i.i, label %.lr.ph.i.1.i
+  br i1 %i.ce, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.1.i
 
 .lr.ph.i.1.i:                                     ; preds = %.lr.ph.i.preheader.i
   %i.cf = icmp eq i32 %i.cc, 4
-  br i1 %i.cf, label %.sink.split.i.i, label %.lr.ph.i.2.i
+  br i1 %i.cf, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.2.i
 
 .lr.ph.i.2.i:                                     ; preds = %.lr.ph.i.1.i
   %i.cg = icmp samesign ult i32 %i.cc, 10
-  br i1 %i.cg, label %.sink.split.i.i, label %.lr.ph.i.3.i
+  br i1 %i.cg, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.3.i
 
 .lr.ph.i.3.i:                                     ; preds = %.lr.ph.i.2.i
   %i.ch = icmp samesign ult i32 %i.cc, 20
-  br i1 %i.ch, label %.sink.split.i.i, label %.lr.ph.i.4.i
+  br i1 %i.ch, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.4.i
 
 .lr.ph.i.4.i:                                     ; preds = %.lr.ph.i.3.i
   %i.ci = icmp samesign ult i32 %i.cc, 40
-  br i1 %i.ci, label %.sink.split.i.i, label %.lr.ph.i.5.i
+  br i1 %i.ci, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.5.i
 
 .lr.ph.i.5.i:                                     ; preds = %.lr.ph.i.4.i
   %i.cj = icmp samesign ult i32 %i.cc, 50
-  br i1 %i.cj, label %.sink.split.i.i, label %.lr.ph.i.6.i
+  br i1 %i.cj, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.6.i
 
 .lr.ph.i.6.i:                                     ; preds = %.lr.ph.i.5.i
   %i.ck = icmp samesign ult i32 %i.cc, 100
-  br i1 %i.ck, label %.sink.split.i.i, label %.lr.ph.i.7.i
+  br i1 %i.ck, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.7.i
 
 .lr.ph.i.7.i:                                     ; preds = %.lr.ph.i.6.i
   %i.cl = icmp samesign ult i32 %i.cc, 200
-  br i1 %i.cl, label %.sink.split.i.i, label %.lr.ph.i.8.i
+  br i1 %i.cl, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.8.i
 
 .lr.ph.i.8.i:                                     ; preds = %.lr.ph.i.7.i
   %i.cm = icmp samesign ult i32 %i.cc, 500
-  br i1 %i.cm, label %.sink.split.i.i, label %.lr.ph.i.9.i
+  br i1 %i.cm, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i.9.i
 
 .lr.ph.i.9.i:                                     ; preds = %.lr.ph.i.8.i
   %i.cn = icmp samesign ult i32 %i.cc, 1000
-  %spec.select.i227 = select i1 %i.cn, i64 10, i64 11
-  br label %.sink.split.i.i
-
-.sink.split.i.i:                                  ; preds = %.lr.ph.i.9.i, %.lr.ph.i.8.i, %.lr.ph.i.7.i, %.lr.ph.i.6.i, %.lr.ph.i.5.i, %.lr.ph.i.4.i, %.lr.ph.i.3.i, %.lr.ph.i.2.i, %.lr.ph.i.1.i, %.lr.ph.i.preheader.i
-  %indvars.iv.lcssa.sink.i.i = phi i64 [ 1, %.lr.ph.i.preheader.i ], [ 6, %.lr.ph.i.5.i ], [ 2, %.lr.ph.i.1.i ], [ %spec.select.i227, %.lr.ph.i.9.i ], [ 3, %.lr.ph.i.2.i ], [ 8, %.lr.ph.i.7.i ], [ 4, %.lr.ph.i.3.i ], [ 9, %.lr.ph.i.8.i ], [ 5, %.lr.ph.i.4.i ], [ 7, %.lr.ph.i.6.i ]
-  %16 = getelementptr [4 x i8], ptr @_ZZN6ImPlot11GetTimeStepEiiE4step, i64 %indvars.iv.lcssa.sink.i.i
-  br label %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
+  %spec.select.i227 = select i1 %i.cn, i32 2, i32 1
+  br label %_ZN6ImPlot11GetTimeStepEii.exit
 
 bb.m:                                             ; preds = %bb.k
   %i.co = icmp samesign ult i32 %i.aa, 4
@@ -948,25 +928,20 @@ bb.n:                                             ; preds = %bb.m
 
 .lr.ph.i18.preheader.i:                           ; preds = %bb.n
   %i.cq = icmp samesign ult i32 %i.cc, 4
-  br i1 %i.cq, label %.sink.split.i23.i, label %.lr.ph.i18.1.i
+  br i1 %i.cq, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i18.1.i
 
 .lr.ph.i18.1.i:                                   ; preds = %.lr.ph.i18.preheader.i
   %i.cr = icmp samesign ult i32 %i.cc, 6
-  br i1 %i.cr, label %.sink.split.i23.i, label %.lr.ph.i18.2.i
+  br i1 %i.cr, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i18.2.i
 
 .lr.ph.i18.2.i:                                   ; preds = %.lr.ph.i18.1.i
   %i.cs = icmp samesign ult i32 %i.cc, 12
-  br i1 %i.cs, label %.sink.split.i23.i, label %.lr.ph.i18.3.i
+  br i1 %i.cs, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i18.3.i
 
 .lr.ph.i18.3.i:                                   ; preds = %.lr.ph.i18.2.i
   %i.ct = icmp samesign ult i32 %i.cc, 60
-  %spec.select59.i = select i1 %i.ct, i64 4, i64 5
-  br label %.sink.split.i23.i
-
-.sink.split.i23.i:                                ; preds = %.lr.ph.i18.3.i, %.lr.ph.i18.2.i, %.lr.ph.i18.1.i, %.lr.ph.i18.preheader.i
-  %indvars.iv.lcssa.sink.i24.i = phi i64 [ 1, %.lr.ph.i18.preheader.i ], [ 3, %.lr.ph.i18.2.i ], [ 2, %.lr.ph.i18.1.i ], [ %spec.select59.i, %.lr.ph.i18.3.i ]
-  %17 = getelementptr [4 x i8], ptr @_ZZN6ImPlot11GetTimeStepEiiE4step_0, i64 %indvars.iv.lcssa.sink.i24.i
-  br label %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
+  %spec.select59.i = select i1 %i.ct, i32 5, i32 1
+  br label %_ZN6ImPlot11GetTimeStepEii.exit
 
 bb.o:                                             ; preds = %bb.m
   switch i32 %i.aa, label %default.unreachable430 [
@@ -980,79 +955,58 @@ bb.p:                                             ; preds = %bb.o
 
 .lr.ph.i28.preheader.i:                           ; preds = %bb.p
   %i.cu = icmp samesign ult i32 %i.cc, 4
-  br i1 %i.cu, label %.sink.split.i33.i, label %.lr.ph.i28.1.i
+  br i1 %i.cu, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i28.1.i
 
 .lr.ph.i28.1.i:                                   ; preds = %.lr.ph.i28.preheader.i
   %i.cv = icmp samesign ult i32 %i.cc, 8
-  br i1 %i.cv, label %.sink.split.i33.i, label %.lr.ph.i28.2.i
+  br i1 %i.cv, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i28.2.i
 
 .lr.ph.i28.2.i:                                   ; preds = %.lr.ph.i28.1.i
   %i.cw = icmp samesign ult i32 %i.cc, 12
-  br i1 %i.cw, label %.sink.split.i33.i, label %.lr.ph.i28.3.i
+  br i1 %i.cw, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i28.3.i
 
 .lr.ph.i28.3.i:                                   ; preds = %.lr.ph.i28.2.i
   %i.cx = icmp samesign ult i32 %i.cc, 24
-  %spec.select60.i = select i1 %i.cx, i64 4, i64 5
-  br label %.sink.split.i33.i
-
-.sink.split.i33.i:                                ; preds = %.lr.ph.i28.3.i, %.lr.ph.i28.2.i, %.lr.ph.i28.1.i, %.lr.ph.i28.preheader.i
-  %indvars.iv.lcssa.sink.i34.i = phi i64 [ 1, %.lr.ph.i28.preheader.i ], [ 3, %.lr.ph.i28.2.i ], [ 2, %.lr.ph.i28.1.i ], [ %spec.select60.i, %.lr.ph.i28.3.i ]
-  %18 = getelementptr [4 x i8], ptr @_ZZN6ImPlot11GetTimeStepEiiE4step_1, i64 %indvars.iv.lcssa.sink.i34.i
-  br label %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
+  %spec.select60.i = select i1 %i.cx, i32 2, i32 1
+  br label %_ZN6ImPlot11GetTimeStepEii.exit
 
 bb.q:                                             ; preds = %bb.o
   br i1 %i.cp, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i38.preheader.i
 
 .lr.ph.i38.preheader.i:                           ; preds = %bb.q
   %i.cy = icmp samesign ult i32 %i.cc, 4
-  br i1 %i.cy, label %.sink.split.i43.i, label %.lr.ph.i38.1.i
+  br i1 %i.cy, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i38.1.i
 
 .lr.ph.i38.1.i:                                   ; preds = %.lr.ph.i38.preheader.i
   %i.cz = icmp samesign ult i32 %i.cc, 14
-  br i1 %i.cz, label %.sink.split.i43.i, label %.lr.ph.i38.2.i
+  br i1 %i.cz, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i38.2.i
 
 .lr.ph.i38.2.i:                                   ; preds = %.lr.ph.i38.1.i
   %i.da = icmp samesign ult i32 %i.cc, 28
-  %spec.select61.i = select i1 %i.da, i64 3, i64 4
-  br label %.sink.split.i43.i
-
-.sink.split.i43.i:                                ; preds = %.lr.ph.i38.2.i, %.lr.ph.i38.1.i, %.lr.ph.i38.preheader.i
-  %indvars.iv.lcssa.sink.i44.i = phi i64 [ 1, %.lr.ph.i38.preheader.i ], [ %spec.select61.i, %.lr.ph.i38.2.i ], [ 2, %.lr.ph.i38.1.i ]
-  %19 = getelementptr [4 x i8], ptr @_ZZN6ImPlot11GetTimeStepEiiE4step_2, i64 %indvars.iv.lcssa.sink.i44.i
-  br label %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
+  %spec.select61.i = select i1 %i.da, i32 2, i32 1
+  br label %_ZN6ImPlot11GetTimeStepEii.exit
 
 bb.r:                                             ; preds = %bb.o
   br i1 %i.cp, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i48.preheader.i
 
 .lr.ph.i48.preheader.i:                           ; preds = %bb.r
   %i.db = icmp samesign ult i32 %i.cc, 4
-  br i1 %i.db, label %.sink.split.i53.i, label %.lr.ph.i48.1.i
+  br i1 %i.db, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i48.1.i
 
 .lr.ph.i48.1.i:                                   ; preds = %.lr.ph.i48.preheader.i
   %i.dc = icmp samesign ult i32 %i.cc, 6
-  br i1 %i.dc, label %.sink.split.i53.i, label %.lr.ph.i48.2.i
+  br i1 %i.dc, label %_ZN6ImPlot11GetTimeStepEii.exit, label %.lr.ph.i48.2.i
 
 .lr.ph.i48.2.i:                                   ; preds = %.lr.ph.i48.1.i
   %i.dd = icmp samesign ult i32 %i.cc, 12
-  %spec.select62.i = select i1 %i.dd, i64 3, i64 4
-  br label %.sink.split.i53.i
-
-.sink.split.i53.i:                                ; preds = %.lr.ph.i48.2.i, %.lr.ph.i48.1.i, %.lr.ph.i48.preheader.i
-  %indvars.iv.lcssa.sink.i54.i = phi i64 [ 1, %.lr.ph.i48.preheader.i ], [ %spec.select62.i, %.lr.ph.i48.2.i ], [ 2, %.lr.ph.i48.1.i ]
-  %20 = getelementptr [4 x i8], ptr @_ZZN6ImPlot11GetTimeStepEiiE4step_3, i64 %indvars.iv.lcssa.sink.i54.i
-  br label %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
-
-_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i: ; preds = %.sink.split.i53.i, %.sink.split.i43.i, %.sink.split.i33.i, %.sink.split.i23.i, %.sink.split.i.i
-  %.sink63.i = phi ptr [ %20, %.sink.split.i53.i ], [ %19, %.sink.split.i43.i ], [ %18, %.sink.split.i33.i ], [ %17, %.sink.split.i23.i ], [ %16, %.sink.split.i.i ]
-  %21 = getelementptr i8, ptr %.sink63.i, i64 -4
-  %22 = load i32, ptr %21, align 4, !tbaa !29
+  %spec.select62.i = select i1 %i.dd, i32 2, i32 1
   br label %_ZN6ImPlot11GetTimeStepEii.exit
 
 default.unreachable430:                           ; preds = %bb.o
   unreachable
 
-_ZN6ImPlot11GetTimeStepEii.exit:                  ; preds = %bb.l, %bb.n, %bb.p, %bb.q, %bb.r, %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i
-  %.0.i = phi i32 [ %22, %_ZN6ImPlot14LowerBoundStepEiPKiS1_i.exit.sink.split.i ], [ 0, %bb.n ], [ 0, %bb.p ], [ 0, %bb.q ], [ 0, %bb.r ], [ 0, %bb.l ] ; 2 uses
+_ZN6ImPlot11GetTimeStepEii.exit:                  ; preds = %bb.l, %.lr.ph.i.preheader.i, %.lr.ph.i.1.i, %.lr.ph.i.2.i, %.lr.ph.i.3.i, %.lr.ph.i.4.i, %.lr.ph.i.5.i, %.lr.ph.i.6.i, %.lr.ph.i.7.i, %.lr.ph.i.8.i, %.lr.ph.i.9.i, %bb.n, %.lr.ph.i18.preheader.i, %.lr.ph.i18.1.i, %.lr.ph.i18.2.i, %.lr.ph.i18.3.i, %bb.p, %.lr.ph.i28.preheader.i, %.lr.ph.i28.1.i, %.lr.ph.i28.2.i, %.lr.ph.i28.3.i, %bb.q, %.lr.ph.i38.preheader.i, %.lr.ph.i38.1.i, %.lr.ph.i38.2.i, %bb.r, %.lr.ph.i48.preheader.i, %.lr.ph.i48.1.i, %.lr.ph.i48.2.i
+  %.0.i = phi i32 [ %spec.select60.i, %.lr.ph.i28.3.i ], [ 6, %.lr.ph.i48.preheader.i ], [ 25, %.lr.ph.i.5.i ], [ 10, %.lr.ph.i18.2.i ], [ 3, %.lr.ph.i28.2.i ], [ 0, %bb.l ], [ 0, %bb.n ], [ 0, %bb.p ], [ 0, %bb.q ], [ 0, %bb.r ], [ 500, %.lr.ph.i.preheader.i ], [ 7, %.lr.ph.i38.1.i ], [ 250, %.lr.ph.i.1.i ], [ %spec.select62.i, %.lr.ph.i48.2.i ], [ 200, %.lr.ph.i.2.i ], [ 10, %.lr.ph.i.7.i ], [ 100, %.lr.ph.i.3.i ], [ 5, %.lr.ph.i.8.i ], [ 50, %.lr.ph.i.4.i ], [ 20, %.lr.ph.i.6.i ], [ 30, %.lr.ph.i18.preheader.i ], [ %spec.select.i227, %.lr.ph.i.9.i ], [ 15, %.lr.ph.i18.1.i ], [ 3, %.lr.ph.i48.1.i ], [ 12, %.lr.ph.i28.preheader.i ], [ %spec.select59.i, %.lr.ph.i18.3.i ], [ 6, %.lr.ph.i28.1.i ], [ %spec.select61.i, %.lr.ph.i38.2.i ], [ 14, %.lr.ph.i38.preheader.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #31
   %i.de = load double, ptr %1, align 8, !tbaa !272 ; 3 uses

@@ -204,7 +204,7 @@ bb.go:                                            ; preds = %bb.gj
   br label %bb.gp
 
 bb.gp:                                            ; preds = %bb.go, %bb.gn, %bb.gm, %bb.gl, %bb.gj
-  %.sroa.6.0.i.i.i = phi ptr [ @1107, %bb.gl ], [ @1108, %bb.gm ], [ @1111, %bb.go ], [ @1110, %bb.gn ], [ @1109, %bb.gj ]
+  %.sroa.6.0.i.i.i = phi ptr [ @_RNvXs0_NtNtNtCsPYQCUnoTxQ_10collection6shards11local_shard9shard_opsNtB7_10LocalShardNtNtB9_11shard_trait14ShardOperation18local_scroll_by_id, %bb.gl ], [ @_RNvXs_NtNtCsPYQCUnoTxQ_10collection6shards11proxy_shardNtB4_10ProxyShardNtNtB6_11shard_trait14ShardOperation18local_scroll_by_id, %bb.gm ], [ @_RNvXs1_NtNtCsPYQCUnoTxQ_10collection6shards11dummy_shardNtB5_10DummyShardNtNtB7_11shard_trait14ShardOperation18local_scroll_by_id, %bb.go ], [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards17queue_proxy_shardNtB5_15QueueProxyShardNtNtB7_11shard_trait14ShardOperation18local_scroll_by_id, %bb.gn ], [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards19forward_proxy_shardNtB5_17ForwardProxyShardNtNtB7_11shard_trait14ShardOperation18local_scroll_by_id, %bb.gj ]
   %.sroa.0.0.i.i.i = phi ptr [ %i.tv, %bb.gl ], [ %i.tw, %bb.gm ], [ %i.ty, %bb.go ], [ %i.tx, %bb.gn ], [ %i.tq, %bb.gj ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !43195
   store i8 %.sroa.0128.0.i.i, ptr %i.n, align 8, !noalias !43195
@@ -274,9 +274,7 @@ bb.gv:                                            ; preds = %bb.gs
   %i.uy = getelementptr inbounds nuw i8, ptr %1, i64 756
   %i.uz = load i8, ptr %i.uy, align 4, !range !113, !noalias !43195, !noundef !111
   %i.va = trunc nuw i8 %i.uz to i1
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.6.0.i.i.i, i64 40
-  %4 = load ptr, ptr %3, align 8, !invariant.load !111, !noalias !43195, !nonnull !111
-  %i.vb = invoke { ptr, ptr } %4(ptr noundef nonnull %.sroa.0.0.i.i.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.n, i64 noundef 1001, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.tz, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.ub, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(104) %i.ux, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.uw, i64 undef, i32 noundef -1, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.m, i1 noundef zeroext %i.va)
+  %i.vb = invoke { ptr, ptr } %.sroa.6.0.i.i.i(ptr noundef nonnull %.sroa.0.0.i.i.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.n, i64 noundef 1001, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.tz, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.ub, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable_or_null(104) %i.ux, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.uw, i64 undef, i32 noundef -1, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.m, i1 noundef zeroext %i.va)
           to label %bb.gx unwind label %bb.gw, !noalias !43196, !inline_history !43068 ; 2 uses
 
 bb.gw:                                            ; preds = %bb.gv
@@ -679,7 +677,7 @@ bb.br:                                            ; preds = %bb.bb
   br label %bb.bw
 
 bb.bs:                                            ; preds = %bb.bb, %bb.bq, %bb.bp, %bb.bo
-  %.sroa.6.0.i = phi ptr [ @1109, %bb.bb ], [ @1108, %bb.bo ], [ @1111, %bb.bq ], [ @1110, %bb.bp ]
+  %.sroa.6.0.i = phi ptr [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards19forward_proxy_shardNtB5_17ForwardProxyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.bb ], [ @_RNvXs_NtNtCsPYQCUnoTxQ_10collection6shards11proxy_shardNtB4_10ProxyShardNtNtB6_11shard_trait14ShardOperation6update, %bb.bo ], [ @_RNvXs1_NtNtCsPYQCUnoTxQ_10collection6shards11dummy_shardNtB5_10DummyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.bq ], [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards17queue_proxy_shardNtB5_15QueueProxyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.bp ]
   %.sroa.0.0.i = phi ptr [ %i.ec, %bb.bb ], [ %i.fl, %bb.bo ], [ %i.fn, %bb.bq ], [ %i.fm, %bb.bp ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   %i.fw = getelementptr inbounds nuw i8, ptr %1, i64 737
@@ -697,9 +695,7 @@ bb.bs:                                            ; preds = %bb.bb, %bb.bq, %bb.
   store i8 0, ptr %i.ge, align 8
   %i.gf = getelementptr inbounds nuw i8, ptr %1, i64 656
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %i.gf, i64 32, i1 false)
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.6.0.i, i64 24
-  %4 = load ptr, ptr %3, align 8, !invariant.load !111, !nonnull !111
-  %i.gg = invoke { ptr, ptr } %4(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(288) %i.i, i8 noundef %i.fz, i64 %i.gb, i32 noundef %i.gd, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.h)
+  %i.gg = invoke { ptr, ptr } %.sroa.6.0.i(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(288) %i.i, i8 noundef %i.fz, i64 %i.gb, i32 noundef %i.gd, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.h)
           to label %bb.bu unwind label %bb.bt     ; 2 uses
 
 bb.bt:                                            ; preds = %bb.bs

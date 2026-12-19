@@ -47,13 +47,8 @@ target triple = "x86_64-unknown-linux-gnu"
 @38 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @26, [16 x i8] c"c\00\00\00\00\00\00\00\AA\0B\00\00\0D\00\00\00" }>, align 8
 @39 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @26, [16 x i8] c"c\00\00\00\00\00\00\00K\0B\00\00 \00\00\00" }>, align 8
 @40 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @26, [16 x i8] c"c\00\00\00\00\00\00\00]\0B\00\00%\00\00\00" }>, align 8
-@41 = private unnamed_addr constant [1 x i8] c"<", align 1
-@42 = private unnamed_addr constant [1 x i8] c">", align 1
-@43 = private unnamed_addr constant [1 x i8] c"&", align 1
-@44 = private unnamed_addr constant [1 x i8] c"'", align 1
-@45 = private unnamed_addr constant [1 x i8] c"\22", align 1
-@46 = private unnamed_addr constant [116 x i8] c"/home/opt-bench/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/slice.rs\00", align 1
-@47 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @46, [16 x i8] c"s\00\00\00\00\00\00\00C\03\00\00!\00\00\00" }>, align 8
+@41 = private unnamed_addr constant [116 x i8] c"/home/opt-bench/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/slice.rs\00", align 1
+@42 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @41, [16 x i8] c"s\00\00\00\00\00\00\00C\03\00\00!\00\00\00" }>, align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvMs0_NtCslNOSSXeKrwO_9quick_xml5utilsINtB6_6CowRefeE15deserialize_strNtNtNtCs7N5MyPZKytm_10serde_core2de5impls10StrVisitorNtNtNtB8_6errors9serialize7DeErrorECs2zvA5OmMqFb_10ufo2fontir(ptr dead_on_unwind noalias nofree noundef writable sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -456,7 +451,7 @@ bb.q:                                             ; preds = %bb.o
 .sink.split.i.i:                                  ; preds = %bb.q, %bb.p, %bb.l, %bb.j, %bb.i
   %.sink9.i.i = phi i64 [ 1, %bb.j ], [ 1, %bb.i ], [ 3, %bb.p ], [ 2, %bb.l ], [ 3, %bb.q ]
   %.sink8.i.i = phi i8 [ 116, %bb.j ], [ 116, %bb.i ], [ 115, %bb.p ], [ 112, %bb.l ], [ 116, %bb.q ]
-  %.sink6.i.i = phi ptr [ @42, %bb.j ], [ @41, %bb.i ], [ @44, %bb.p ], [ @43, %bb.l ], [ @45, %bb.q ]
+  %3 = phi i8 [ 62, %bb.j ], [ 60, %bb.i ], [ 39, %bb.p ], [ 38, %bb.l ], [ 34, %bb.q ]
   %i.aj = getelementptr inbounds nuw i8, ptr %i.o, i64 %.sink9.i.i
   %i.ak = load i8, ptr %i.aj, align 1, !alias.scope !1376, !noundef !5
   %i.al = icmp eq i8 %i.ak, %.sink8.i.i
@@ -486,7 +481,6 @@ bb.u:                                             ; preds = %bb.s
   %i.as = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.at = load ptr, ptr %i.as, align 8, !alias.scope !1377, !nonnull !5, !noundef !5
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 %i.aq
-  %3 = load i8, ptr %.sink6.i.i, align 1
   store i8 %3, ptr %i.au, align 1
   %.pre.i = load i64, ptr %i.ap, align 8, !alias.scope !1377
   %i.av = add i64 %.pre.i, 1
@@ -889,7 +883,7 @@ bb.a:
   br i1 %.not.i, label %bb.b, label %.preheader.i, !prof !8
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking9panic_fmt(ptr noundef nonnull @31, ptr noundef nonnull inttoptr (i64 19 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @47) #24, !noalias !1543
+  tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking9panic_fmt(ptr noundef nonnull @31, ptr noundef nonnull inttoptr (i64 19 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @42) #24, !noalias !1543
   unreachable
 
 .preheader.i:                                     ; preds = %bb.a

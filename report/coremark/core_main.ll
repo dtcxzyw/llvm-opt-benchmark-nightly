@@ -14,11 +14,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.2 = private unnamed_addr constant [6 x i8] c"Stack\00", align 1
 @mem_name = dso_local local_unnamed_addr global [3 x ptr] [ptr @.str, ptr @.str.1, ptr @.str.2], align 16
 @default_num_contexts = external local_unnamed_addr global i32, align 4
-@list_known_crc = internal unnamed_addr constant [5 x i16] [i16 -11088, i16 13120, i16 27257, i16 -6380, i16 -7231], align 2
 @.str.8 = private unnamed_addr constant [47 x i8] c"[%u]ERROR! list crc 0x%04x - should be 0x%04x\0A\00", align 1
-@matrix_known_crc = internal unnamed_addr constant [5 x i16] [i16 -16814, i16 4505, i16 22024, i16 8151, i16 1863], align 2
 @.str.9 = private unnamed_addr constant [49 x i8] c"[%u]ERROR! matrix crc 0x%04x - should be 0x%04x\0A\00", align 1
-@state_known_crc = internal unnamed_addr constant [5 x i16] [i16 24135, i16 14783, i16 -6748, i16 -29126, i16 -29308], align 2
 @.str.10 = private unnamed_addr constant [48 x i8] c"[%u]ERROR! state crc 0x%04x - should be 0x%04x\0A\00", align 1
 @.str.11 = private unnamed_addr constant [24 x i8] c"CoreMark Size    : %lu\0A\00", align 1
 @.str.12 = private unnamed_addr constant [24 x i8] c"Total ticks      : %lu\0A\00", align 1
@@ -329,22 +326,18 @@ bb.r:                                             ; preds = %bb.n
 bb.s:                                             ; preds = %bb.n, %bb.r, %bb.q, %bb.p, %bb.o
   %str.sink = phi ptr [ @str, %bb.r ], [ @str.1, %bb.q ], [ @str.2, %bb.p ], [ @str.3, %bb.o ], [ @str.4, %bb.n ]
   %i.cr = phi i1 [ false, %bb.r ], [ true, %bb.q ], [ false, %bb.p ], [ false, %bb.o ], [ false, %bb.n ] ; 2 uses
-  %.0129 = phi i64 [ 4, %bb.r ], [ 3, %bb.q ], [ 2, %bb.p ], [ 1, %bb.o ], [ 0, %bb.n ] ; 3 uses
+  %3 = phi i32 [ 58305, %bb.r ], [ 59156, %bb.q ], [ 27257, %bb.p ], [ 13120, %bb.o ], [ 54448, %bb.n ] ; 2 uses
+  %4 = phi i32 [ 1863, %bb.r ], [ 8151, %bb.q ], [ 22024, %bb.p ], [ 4505, %bb.o ], [ 48722, %bb.n ] ; 2 uses
+  %5 = phi i32 [ 36228, %bb.r ], [ 36410, %bb.q ], [ 58788, %bb.p ], [ 14783, %bb.o ], [ 24135, %bb.n ] ; 2 uses
   %puts = call i32 @puts(ptr nonnull dereferenceable(1) %str.sink) ; 0 uses
   %i.cs = load i32, ptr @default_num_contexts, align 4, !tbaa !29
   %.not209.a = icmp eq i32 %i.cs, 0
-  br i1 %.not209.a, label %.thread, label %.lr.ph
+  br i1 %.not209.a, label %.thread, label %bb.t
 
-.lr.ph:                                           ; preds = %bb.s
-  %3 = getelementptr inbounds nuw [2 x i8], ptr @list_known_crc, i64 %.0129
-  %4 = getelementptr inbounds nuw [2 x i8], ptr @matrix_known_crc, i64 %.0129
-  %5 = getelementptr inbounds nuw [2 x i8], ptr @state_known_crc, i64 %.0129
-  br label %bb.t
-
-bb.t:                                             ; preds = %.lr.ph, %bb.ac
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.ac ] ; 2 uses
-  %i.ct = phi i32 [ 0, %.lr.ph ], [ %i.dw, %bb.ac ] ; 3 uses
-  %.1194 = phi i16 [ 0, %.lr.ph ], [ %i.dv, %bb.ac ]
+bb.t:                                             ; preds = %bb.s, %bb.ac
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.ac ], [ 0, %bb.s ] ; 2 uses
+  %i.ct = phi i32 [ %i.dw, %bb.ac ], [ 0, %bb.s ] ; 3 uses
+  %.1194 = phi i16 [ %i.dv, %bb.ac ], [ 0, %bb.s ]
   %i.cu = getelementptr inbounds nuw [112 x i8], ptr %2, i64 %indvars.iv ; 5 uses
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 104 ; 7 uses
   store i16 0, ptr %i.cv, align 8, !tbaa !35
@@ -356,15 +349,13 @@ bb.t:                                             ; preds = %.lr.ph, %bb.ac
 
 bb.u:                                             ; preds = %bb.t
   %i.cz = getelementptr inbounds nuw i8, ptr %i.cu, i64 98
-  %i.da = load i16, ptr %i.cz, align 2, !tbaa !19 ; 2 uses
-  %6 = load i16, ptr %3, align 2, !tbaa !38       ; 2 uses
-  %.not163 = icmp eq i16 %i.da, %6
+  %i.da = load i16, ptr %i.cz, align 2, !tbaa !19
+  %6 = zext i16 %i.da to i32                      ; 2 uses
+  %.not163 = icmp eq i32 %3, %6
   br i1 %.not163, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %7 = zext i16 %6 to i32
-  %8 = zext i16 %i.da to i32
-  %i.db = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.8, i32 noundef %i.ct, i32 noundef %8, i32 noundef %7) ; 0 uses
+  %i.db = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.8, i32 noundef %i.ct, i32 noundef %6, i32 noundef %3) ; 0 uses
   %i.dc = load i16, ptr %i.cv, align 8, !tbaa !35
   %i.dd = add i16 %i.dc, 1                        ; 2 uses
   store i16 %i.dd, ptr %i.cv, align 8, !tbaa !35
@@ -380,15 +371,13 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t
 
 bb.x:                                             ; preds = %bb.w
   %i.dh = getelementptr inbounds nuw i8, ptr %i.cu, i64 100
-  %i.di = load i16, ptr %i.dh, align 4, !tbaa !39 ; 2 uses
-  %9 = load i16, ptr %4, align 2, !tbaa !38       ; 2 uses
-  %.not165 = icmp eq i16 %i.di, %9
+  %i.di = load i16, ptr %i.dh, align 4, !tbaa !38
+  %7 = zext i16 %i.di to i32                      ; 2 uses
+  %.not165 = icmp eq i32 %4, %7
   br i1 %.not165, label %bb.z, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %10 = zext i16 %9 to i32
-  %11 = zext i16 %i.di to i32
-  %i.dj = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.9, i32 noundef %i.ct, i32 noundef %11, i32 noundef %10) ; 0 uses
+  %i.dj = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.9, i32 noundef %i.ct, i32 noundef %7, i32 noundef %4) ; 0 uses
   %i.dk = load i16, ptr %i.cv, align 8, !tbaa !35
   %i.dl = add i16 %i.dk, 1                        ; 2 uses
   store i16 %i.dl, ptr %i.cv, align 8, !tbaa !35
@@ -404,15 +393,13 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w
 
 bb.aa:                                            ; preds = %bb.z
   %i.dp = getelementptr inbounds nuw i8, ptr %i.cu, i64 102
-  %i.dq = load i16, ptr %i.dp, align 2, !tbaa !40 ; 2 uses
-  %12 = load i16, ptr %5, align 2, !tbaa !38      ; 2 uses
-  %.not167 = icmp eq i16 %i.dq, %12
+  %i.dq = load i16, ptr %i.dp, align 2, !tbaa !39
+  %8 = zext i16 %i.dq to i32                      ; 2 uses
+  %.not167 = icmp eq i32 %5, %8
   br i1 %.not167, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %13 = zext i16 %12 to i32
-  %14 = zext i16 %i.dq to i32
-  %i.dr = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.10, i32 noundef %i.ct, i32 noundef %14, i32 noundef %13) ; 0 uses
+  %i.dr = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.10, i32 noundef %i.ct, i32 noundef %8, i32 noundef %5) ; 0 uses
   %i.ds = load i16, ptr %i.cv, align 8, !tbaa !35
   %i.dt = add i16 %i.ds, 1                        ; 2 uses
   store i16 %i.dt, ptr %i.cv, align 8, !tbaa !35
@@ -514,7 +501,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   %i.fv = phi i32 [ %i.gb, %.lr.ph198 ], [ 0, %.loopexit188 ]
   %i.fw = getelementptr inbounds nuw [112 x i8], ptr %2, i64 %indvars.iv216
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 100
-  %i.fy = load i16, ptr %i.fx, align 4, !tbaa !39
+  %i.fy = load i16, ptr %i.fx, align 4, !tbaa !38
   %i.fz = zext i16 %i.fy to i32
   %i.ga = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.25, i32 noundef %i.fv, i32 noundef %i.fz) ; 0 uses
   %indvars.iv.next217 = add nuw i64 %indvars.iv216, 1 ; 2 uses
@@ -541,7 +528,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   %i.gi = phi i32 [ %i.go, %.lr.ph200 ], [ 0, %.loopexit186 ]
   %i.gj = getelementptr inbounds nuw [112 x i8], ptr %2, i64 %indvars.iv218
   %i.gk = getelementptr inbounds nuw i8, ptr %i.gj, i64 102
-  %i.gl = load i16, ptr %i.gk, align 2, !tbaa !40
+  %i.gl = load i16, ptr %i.gk, align 2, !tbaa !39
   %i.gm = zext i16 %i.gl to i32
   %i.gn = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.26, i32 noundef %i.gi, i32 noundef %i.gm) ; 0 uses
   %indvars.iv.next219 = add nuw i64 %indvars.iv218, 1 ; 2 uses
@@ -694,7 +681,6 @@ attributes #6 = { nounwind }
 !35 = !{!16, !9, i64 104}
 !36 = !{!16, !6, i64 40}
 !37 = !{!16, !11, i64 56}
-!38 = !{!9, !9, i64 0}
-!39 = !{!16, !9, i64 100}
-!40 = !{!16, !9, i64 102}
+!38 = !{!16, !9, i64 100}
+!39 = !{!16, !9, i64 102}
 end_hunk_0

@@ -17,7 +17,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.5 = private unnamed_addr constant [6 x i8] c"queue\00", align 1
 @.str.6 = private unnamed_addr constant [16 x i8] c"Already closing\00", align 1
 @.str.7 = private unnamed_addr constant [2 x i8] c"r\00", align 1
-@AsyncFileModeValid.mode_map = internal unnamed_addr constant [4 x { ptr, ptr, i8, [7 x i8] }] [{ ptr, ptr, i8, [7 x i8] } { ptr @.str.7, ptr @.str.8, i8 1, [7 x i8] zeroinitializer }, { ptr, ptr, i8, [7 x i8] } { ptr @.str.9, ptr @.str.10, i8 0, [7 x i8] zeroinitializer }, { ptr, ptr, i8, [7 x i8] } { ptr @.str.11, ptr @.str.12, i8 0, [7 x i8] zeroinitializer }, { ptr, ptr, i8, [7 x i8] } { ptr @.str.13, ptr @.str.14, i8 0, [7 x i8] zeroinitializer }], align 16
 @.str.8 = private unnamed_addr constant [3 x i8] c"rb\00", align 1
 @.str.9 = private unnamed_addr constant [2 x i8] c"w\00", align 1
 @.str.10 = private unnamed_addr constant [3 x i8] c"wb\00", align 1
@@ -49,43 +48,37 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.c = tail call i32 @SDL_strcmp_REAL(ptr noundef nonnull %1, ptr noundef nonnull @.str.7) #5
   %i.d = icmp eq i32 %i.c, 0                      ; 2 uses
-  br i1 %i.d, label %AsyncFileModeValid.exit, label %bb.f
+  br i1 %i.d, label %bb.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.e = tail call i32 @SDL_strcmp_REAL(ptr noundef nonnull %1, ptr noundef nonnull @.str.9) #5
   %i.f = icmp eq i32 %i.e, 0
-  br i1 %i.f, label %AsyncFileModeValid.exit, label %bb.g
+  br i1 %i.f, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.g = tail call i32 @SDL_strcmp_REAL(ptr noundef nonnull %1, ptr noundef nonnull @.str.11) #5
   %i.h = icmp eq i32 %i.g, 0
-  br i1 %i.h, label %AsyncFileModeValid.exit, label %bb.h
+  br i1 %i.h, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.i = tail call i32 @SDL_strcmp_REAL(ptr noundef nonnull %1, ptr noundef nonnull @.str.13) #5
   %i.j = icmp eq i32 %i.i, 0
-  br i1 %i.j, label %AsyncFileModeValid.exit, label %AsyncFileModeValid.exit.thread
+  br i1 %i.j, label %bb.i, label %AsyncFileModeValid.exit.thread
 
-AsyncFileModeValid.exit:                          ; preds = %bb.e, %bb.f, %bb.g, %bb.h
-  %.lcssa.i = phi ptr [ @AsyncFileModeValid.mode_map, %bb.e ], [ getelementptr inbounds nuw (i8, ptr @AsyncFileModeValid.mode_map, i64 24), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @AsyncFileModeValid.mode_map, i64 48), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @AsyncFileModeValid.mode_map, i64 72), %bb.h ]
-  %2 = zext i1 %i.d to i8
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa.i, i64 8
-  %4 = load ptr, ptr %3, align 8                  ; 2 uses
-  %.not21 = icmp eq ptr %4, null
-  br i1 %.not21, label %AsyncFileModeValid.exit.thread, label %bb.i
-
-AsyncFileModeValid.exit.thread:                   ; preds = %bb.h, %AsyncFileModeValid.exit
+AsyncFileModeValid.exit.thread:                   ; preds = %bb.h
   %i.k = tail call zeroext i1 (ptr, ...) @SDL_SetError_REAL(ptr noundef nonnull @.str.3) #5 ; 0 uses
   br label %bb.n
 
-bb.i:                                             ; preds = %AsyncFileModeValid.exit
+bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e
+  %2 = phi ptr [ @.str.8, %bb.e ], [ @.str.10, %bb.f ], [ @.str.12, %bb.g ], [ @.str.14, %bb.h ]
   %i.l = tail call noalias dereferenceable_or_null(208) ptr @SDL_calloc_REAL(i64 noundef 1, i64 noundef 208) #6 ; 7 uses
   %.not22 = icmp eq ptr %i.l, null
   br i1 %.not22, label %bb.n, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
+  %3 = zext i1 %i.d to i8
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 201
-  store i8 %2, ptr %i.m, align 1
+  store i8 %3, ptr %i.m, align 1
   %i.n = tail call ptr @SDL_CreateMutex_REAL() #5 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.l, i64 48 ; 2 uses
   store ptr %i.n, ptr %i.o, align 8
@@ -97,7 +90,7 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.n
 
 bb.l:                                             ; preds = %bb.j
-  %i.p = tail call zeroext i1 @SDL_SYS_AsyncIOFromFile(ptr noundef nonnull %0, ptr noundef nonnull %4, ptr noundef nonnull %i.l) #5
+  %i.p = tail call zeroext i1 @SDL_SYS_AsyncIOFromFile(ptr noundef nonnull %0, ptr noundef nonnull %2, ptr noundef nonnull %i.l) #5
   br i1 %i.p, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l

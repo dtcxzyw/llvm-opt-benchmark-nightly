@@ -204,7 +204,7 @@ bb.ay:                                            ; preds = %_ZNSt7__cxx1112basi
   br i1 %i.ke, label %_ZNK7cmValue4IsOnEv.exit.thread, label %.thread205
 
 .thread205:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit134, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162, %bb.ay
-  %.0209 = phi ptr [ @.str.51, %bb.ay ], [ @.str.48, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit134 ], [ @.str.50, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ] ; 3 uses
+  %.0209 = phi ptr [ @.str.51, %bb.ay ], [ @.str.48, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit134 ], [ @.str.50, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit162 ] ; 2 uses
   %i.kf = getelementptr inbounds nuw i8, ptr %0, i64 2872 ; 2 uses
   %i.kg = load i8, ptr %i.kf, align 8, !tbaa !947, !range !317, !noundef !318
   %i.kh = trunc nuw i8 %i.kg to i1
@@ -242,8 +242,7 @@ bb.az:                                            ; preds = %.thread205
   ]
 
 bb.ba:                                            ; preds = %._crit_edge.i.i169
-  %17 = load i8, ptr %.0209, align 1, !tbaa !79
-  store i8 %17, ptr %i.kq, align 1, !tbaa !79
+  store i8 67, ptr %i.kq, align 1, !tbaa !79
   br label %bb.bc
 
 bb.bb:                                            ; preds = %._crit_edge.i.i169

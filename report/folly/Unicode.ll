@@ -37,7 +37,6 @@ $_ZN5folly6detail18ToAppendStrImplAllISt16integer_sequenceImJLm0ELm1ELm2ELm3ELm4
 @.str.1 = private unnamed_addr constant [24 x i8] c"basic_string::_M_create\00", align 1
 @.str.2 = private unnamed_addr constant [44 x i8] c"folly::utf8ToCodePoint empty/invalid string\00", align 1
 @_ZTISt13runtime_error = external constant ptr
-@_ZZN5folly15utf8ToCodePointERPKhS1_bE7bitMask = internal unnamed_addr constant [4 x i32] [i32 127, i32 2047, i32 65535, i32 2097151], align 16
 @.str.3 = private unnamed_addr constant [30 x i8] c"folly::utf8ToCodePoint i=0 d=\00", align 1
 @.str.4 = private unnamed_addr constant [26 x i8] c"folly::utf8ToCodePoint i=\00", align 1
 @.str.5 = private unnamed_addr constant [6 x i8] c" tmp=\00", align 1
@@ -440,18 +439,14 @@ bb.y:                                             ; preds = %bb.r
   br i1 %.not68, label %bb.z, label %bb.at
 
 bb.z:                                             ; preds = %bb.ay, %bb.av, %bb.y
+  %7 = phi i32 [ 2047, %bb.y ], [ 65535, %bb.av ], [ 2097151, %bb.ay ]
+  %8 = phi i32 [ -128, %bb.y ], [ -2048, %bb.av ], [ -65536, %bb.ay ]
   %i.am = phi i1 [ false, %bb.y ], [ true, %bb.av ], [ false, %bb.ay ]
-  %storemerge121.lcssa129.wide = phi i64 [ 1, %bb.y ], [ 2, %bb.av ], [ 3, %bb.ay ] ; 3 uses
+  %storemerge121.lcssa129.wide = phi i64 [ 1, %bb.y ], [ 2, %bb.av ], [ 3, %bb.ay ]
   %.lcssa124 = phi i32 [ %i.al, %bb.y ], [ %i.bt, %bb.av ], [ %i.cb, %bb.ay ]
-  %7 = getelementptr inbounds nuw [4 x i8], ptr @_ZZN5folly15utf8ToCodePointERPKhS1_bE7bitMask, i64 %storemerge121.lcssa129.wide
-  %8 = load i32, ptr %7, align 4, !tbaa !22
-  %i.an = and i32 %8, %.lcssa124                  ; 5 uses
+  %i.an = and i32 %7, %.lcssa124                  ; 5 uses
   store i32 %i.an, ptr %i.a, align 4, !tbaa !22
-  %9 = getelementptr [4 x i8], ptr @_ZZN5folly15utf8ToCodePointERPKhS1_bE7bitMask, i64 %storemerge121.lcssa129.wide
-  %10 = getelementptr i8, ptr %9, i64 -4
-  %11 = load i32, ptr %10, align 4, !tbaa !22
-  %12 = xor i32 %11, -1
-  %i.ao = and i32 %i.an, %12
+  %i.ao = and i32 %i.an, %8
   %i.ap = icmp eq i32 %i.ao, 0
   br i1 %i.ap, label %bb.aa, label %bb.ag
 
@@ -504,7 +499,7 @@ bb.af:                                            ; preds = %_ZNKSt7__cxx1112bas
   br label %bb.az
 
 bb.ag:                                            ; preds = %bb.z
-  %i.ay = and i32 %i.an, -2048
+  %i.ay = and i32 %i.an, 2095104
   %or.cond = icmp eq i32 %i.ay, 55296
   %or.cond80 = and i1 %i.am, %or.cond
   br i1 %or.cond80, label %bb.ah, label %bb.an

@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f
   br label %.thread
 
 .thread:                                          ; preds = %l_Lake_Toml_isEscapeChar.exit, %l_Lake_Toml_isEscapeChar.exit, %.thread.fold.split147, %.thread.fold.split
-  %.393 = phi ptr [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__2_value, %l_Lake_Toml_isEscapeChar.exit ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__2_value, %l_Lake_Toml_isEscapeChar.exit ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__6_value, %.thread.fold.split ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__5_value, %.thread.fold.split147 ] ; 3 uses
+  %.393 = phi ptr [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__2_value, %l_Lake_Toml_isEscapeChar.exit ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__2_value, %l_Lake_Toml_isEscapeChar.exit ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__6_value, %.thread.fold.split ], [ @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__5_value, %.thread.fold.split147 ]
   %i.x = icmp eq i8 %0, 0
   br i1 %i.x, label %bb.j, label %bb.n
 
@@ -276,20 +276,7 @@ bb.v:                                             ; preds = %bb.u
 
 lean_dec.exit99:                                  ; preds = %bb.v, %bb.u, %bb.t, %lean_inc.exit125
   %i.al = phi ptr [ %i.ag, %lean_inc.exit125 ], [ %i.ah, %bb.t ], [ %i.ah, %bb.u ], [ %i.ah, %bb.v ]
-  %.val.i.i126 = load i32, ptr %.393, align 8, !tbaa !10 ; 2 uses
-  %3 = icmp sgt i32 %.val.i.i126, 0
-  br i1 %3, label %lean_inc_ref.exit128, label %4, !prof !11
-
-4:                                                ; preds = %lean_dec.exit99
-  %.not.i.i127 = icmp eq i32 %.val.i.i126, 0
-  br i1 %.not.i.i127, label %lean_inc_ref.exit128, label %5
-
-5:                                                ; preds = %4
-  %6 = atomicrmw add ptr %.393, i32 -1 monotonic, align 4 ; 0 uses
-  br label %lean_inc_ref.exit128
-
-lean_inc_ref.exit128:                             ; preds = %lean_dec.exit99, %4, %5
-  %7 = tail call ptr @lean_apply_2(ptr noundef nonnull %.393, ptr noundef nonnull %1, ptr noundef %i.al) #5
+  %3 = tail call ptr @lean_apply_2(ptr noundef nonnull %.393, ptr noundef nonnull %1, ptr noundef %i.al) #5
   br label %lean_dec_ref.exit114
 
 bb.w:                                             ; preds = %l_Lake_Toml_isEscapeChar.exit
@@ -511,8 +498,8 @@ lean_dec_ref.exit108:                             ; preds = %bb.bg, %bb.bh, %bb.
   %i.ce = tail call ptr @l_Lean_Parser_ParserState_mkEOIError(ptr noundef nonnull %2, ptr noundef nonnull @l___private_Lake_Toml_Grammar_0__Lake_Toml_escapeSeqFn___closed__1_value) #5
   br label %lean_dec_ref.exit114
 
-lean_dec_ref.exit114:                             ; preds = %bb.be, %bb.bd, %bb.bc, %bb.at, %bb.as, %bb.ar, %bb.ah, %bb.ag, %bb.af, %bb.i, %lean_inc_ref.exit128, %lean_dec_ref.exit116, %lean_dec_ref.exit108
-  %.7 = phi ptr [ %i.ce, %lean_dec_ref.exit108 ], [ %i.bk, %bb.at ], [ %i.aw, %bb.ah ], [ %i.w, %bb.i ], [ %i.ab, %lean_dec_ref.exit116 ], [ %7, %lean_inc_ref.exit128 ], [ %i.aw, %bb.af ], [ %i.aw, %bb.ag ], [ %i.bk, %bb.ar ], [ %i.bk, %bb.as ], [ %i.bx, %bb.bc ], [ %i.bx, %bb.bd ], [ %i.bx, %bb.be ]
+lean_dec_ref.exit114:                             ; preds = %bb.be, %bb.bd, %bb.bc, %bb.at, %bb.as, %bb.ar, %bb.ah, %bb.ag, %bb.af, %bb.i, %lean_dec.exit99, %lean_dec_ref.exit116, %lean_dec_ref.exit108
+  %.7 = phi ptr [ %i.ce, %lean_dec_ref.exit108 ], [ %i.bk, %bb.at ], [ %i.aw, %bb.ah ], [ %i.w, %bb.i ], [ %i.ab, %lean_dec_ref.exit116 ], [ %3, %lean_dec.exit99 ], [ %i.aw, %bb.af ], [ %i.aw, %bb.ag ], [ %i.bk, %bb.ar ], [ %i.bk, %bb.as ], [ %i.bx, %bb.bc ], [ %i.bx, %bb.bd ], [ %i.bx, %bb.be ]
   ret ptr %.7
 }
 

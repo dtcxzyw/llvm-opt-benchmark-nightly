@@ -129,8 +129,9 @@ define hidden noundef i32 @mbedtls_internal_sha256_process(ptr nofree noundef ca
   br label %bb.b
 
 bb.a:                                             ; preds = %.preheader148, %bb.a
+  %3 = phi i32 [ 1116352408, %.preheader148 ], [ -670586216, %bb.a ]
   %i.z = phi i1 [ true, %.preheader148 ], [ false, %bb.a ]
-  %indvars.iv = phi i64 [ 0, %.preheader148 ], [ 8, %bb.a ] ; 9 uses
+  %indvars.iv = phi i64 [ 0, %.preheader148 ], [ 8, %bb.a ] ; 8 uses
   %i.aa = phi i32 [ %.promoted, %.preheader148 ], [ %i.fs, %bb.a ]
   %i.ab = phi i32 [ %.promoted151, %.preheader148 ], [ %i.jb, %bb.a ] ; 11 uses
   %i.ac = phi i32 [ %.promoted152, %.preheader148 ], [ %i.gv, %bb.a ] ; 3 uses
@@ -148,11 +149,9 @@ bb.a:                                             ; preds = %.preheader148, %bb.
   %i.ao = xor i32 %i.ad, %i.ac
   %i.ap = and i32 %i.ao, %i.ab
   %i.aq = xor i32 %i.ap, %i.ac
-  %3 = getelementptr inbounds nuw [4 x i8], ptr @_ZL1K, i64 %indvars.iv
-  %4 = load i32, ptr %3, align 16, !tbaa !7
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv
   %i.as = load i32, ptr %i.ar, align 4, !tbaa !7
-  %i.at = add i32 %i.an, %4
+  %i.at = add i32 %i.an, %3
   %i.au = add i32 %i.at, %i.as
   %i.av = add i32 %i.au, %i.aq                    ; 2 uses
   %i.aw = tail call i32 @llvm.fshl.i32(i32 %i.ae, i32 %i.ae, i32 30)

@@ -205,25 +205,20 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %i.cr, label %bb.at, label %.thread101
 
 bb.ar:                                            ; preds = %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m
-  %.lcssa = phi ptr [ @the_predefined_attr_typenames, %bb.m ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 24), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 48), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 72), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 96), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 120), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 144), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 168), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 192), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 216), %bb.v ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 240), %bb.w ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 264), %bb.x ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 288), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 312), %bb.z ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 336), %bb.aa ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 360), %bb.ab ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 384), %bb.ac ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 408), %bb.ad ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 432), %bb.ae ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 456), %bb.af ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 480), %bb.ag ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 504), %bb.ah ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 528), %bb.ai ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 552), %bb.aj ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 576), %bb.ak ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 600), %bb.al ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 624), %bb.am ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 648), %bb.an ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 672), %bb.ao ], [ getelementptr inbounds nuw (i8, ptr @the_predefined_attr_typenames, i64 696), %bb.ap ] ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 16
-  %8 = load i64, ptr %7, align 8, !tbaa !47
-  %i.cs = call fastcc i32 @create_attr_block(ptr noundef %0, ptr noundef %i.a, i64 noundef %8, i32 noundef %4, ptr noundef %5, ptr noundef nonnull %2, i32 noundef %i.aa, ptr noundef null, i32 noundef 0) ; 2 uses
+  %7 = phi i64 [ 16, %bb.m ], [ 16, %bb.n ], [ 32, %bb.o ], [ 16, %bb.p ], [ 32, %bb.q ], [ 0, %bb.r ], [ 0, %bb.s ], [ 0, %bb.t ], [ 0, %bb.u ], [ 16, %bb.v ], [ 0, %bb.w ], [ 28, %bb.x ], [ 0, %bb.y ], [ 36, %bb.z ], [ 72, %bb.aa ], [ 64, %bb.ab ], [ 128, %bb.ac ], [ 24, %bb.ad ], [ 8, %bb.ae ], [ 16, %bb.af ], [ 16, %bb.ag ], [ 9, %bb.ah ], [ 8, %bb.ai ], [ 8, %bb.aj ], [ 8, %bb.ak ], [ 16, %bb.al ], [ 12, %bb.am ], [ 12, %bb.an ], [ 24, %bb.ao ], [ 0, %bb.ap ]
+  %.lcssa = phi ptr [ @.str.16, %bb.m ], [ @.str.17, %bb.n ], [ @.str.18, %bb.o ], [ @.str.19, %bb.p ], [ @.str.20, %bb.q ], [ @.str.21, %bb.r ], [ @.str.22, %bb.s ], [ @.str.23, %bb.t ], [ @.str.24, %bb.u ], [ @.str.25, %bb.v ], [ @.str.26, %bb.w ], [ @.str.27, %bb.x ], [ @.str.28, %bb.y ], [ @.str.29, %bb.z ], [ @.str.30, %bb.aa ], [ @.str.31, %bb.ab ], [ @.str.32, %bb.ac ], [ @.str.33, %bb.ad ], [ @.str.34, %bb.ae ], [ @.str.35, %bb.af ], [ @.str.36, %bb.ag ], [ @.str.37, %bb.ah ], [ @.str.38, %bb.ai ], [ @.str.39, %bb.aj ], [ @.str.40, %bb.ak ], [ @.str.41, %bb.al ], [ @.str.42, %bb.am ], [ @.str.43, %bb.an ], [ @.str.44, %bb.ao ], [ @.str.45, %bb.ap ]
+  %8 = phi i8 [ 5, %bb.m ], [ 5, %bb.n ], [ 5, %bb.o ], [ 6, %bb.p ], [ 14, %bb.q ], [ 11, %bb.r ], [ 6, %bb.s ], [ 6, %bb.t ], [ 5, %bb.u ], [ 11, %bb.v ], [ 3, %bb.w ], [ 7, %bb.x ], [ 9, %bb.y ], [ 4, %bb.z ], [ 4, %bb.aa ], [ 4, %bb.ab ], [ 4, %bb.ac ], [ 7, %bb.ad ], [ 8, %bb.ae ], [ 6, %bb.af ], [ 12, %bb.ag ], [ 8, %bb.ah ], [ 8, %bb.ai ], [ 3, %bb.aj ], [ 3, %bb.ak ], [ 3, %bb.al ], [ 3, %bb.am ], [ 3, %bb.an ], [ 3, %bb.ao ], [ 14, %bb.ap ]
+  %9 = phi i32 [ 1, %bb.m ], [ 2, %bb.n ], [ 3, %bb.o ], [ 4, %bb.p ], [ 5, %bb.q ], [ 6, %bb.r ], [ 7, %bb.s ], [ 8, %bb.t ], [ 9, %bb.u ], [ 10, %bb.v ], [ 11, %bb.w ], [ 12, %bb.x ], [ 13, %bb.y ], [ 14, %bb.z ], [ 15, %bb.aa ], [ 16, %bb.ab ], [ 17, %bb.ac ], [ 18, %bb.ad ], [ 19, %bb.ae ], [ 20, %bb.af ], [ 21, %bb.ag ], [ 22, %bb.ah ], [ 23, %bb.ai ], [ 24, %bb.aj ], [ 25, %bb.ak ], [ 26, %bb.al ], [ 27, %bb.am ], [ 28, %bb.an ], [ 29, %bb.ao ], [ 30, %bb.ap ]
+  %i.cs = call fastcc i32 @create_attr_block(ptr noundef %0, ptr noundef %i.a, i64 noundef %7, i32 noundef %4, ptr noundef %5, ptr noundef nonnull %2, i32 noundef %i.aa, ptr noundef null, i32 noundef 0) ; 2 uses
   %i.ct = icmp eq i32 %i.cs, 0
   br i1 %i.ct, label %bb.as, label %.thread101
 
 bb.as:                                            ; preds = %bb.ar
-  %9 = load ptr, ptr %.lcssa, align 8, !tbaa !48
   %i.cu = load ptr, ptr %i.a, align 8, !tbaa !29  ; 3 uses
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 8
-  store ptr %9, ptr %i.cv, align 8, !tbaa !42
-  %10 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %11 = load i32, ptr %10, align 8, !tbaa !49
-  %12 = trunc i32 %11 to i8
+  store ptr %.lcssa, ptr %i.cv, align 8, !tbaa !42
   %i.cw = getelementptr inbounds nuw i8, ptr %i.cu, i64 17
-  store i8 %12, ptr %i.cw, align 1, !tbaa !38
-  %13 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 12
-  %14 = load i32, ptr %13, align 4, !tbaa !50
+  store i8 %8, ptr %i.cw, align 1, !tbaa !38
   br label %bb.au
 
 bb.at:                                            ; preds = %bb.aq
@@ -232,7 +227,7 @@ bb.at:                                            ; preds = %bb.aq
 
 bb.au:                                            ; preds = %bb.at, %bb.as
   %.sink118 = phi ptr [ %i.cx, %bb.at ], [ %i.cu, %bb.as ] ; 4 uses
-  %.sink = phi i32 [ 31, %bb.at ], [ %14, %bb.as ]
+  %.sink = phi i32 [ 31, %bb.at ], [ %9, %bb.as ]
   %i.cy = getelementptr inbounds nuw i8, ptr %.sink118, i64 20
   store i32 %.sink, ptr %i.cy, align 4, !tbaa !33
   %i.cz = tail call fastcc i32 @add_to_list(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %.sink118) ; 2 uses
@@ -250,7 +245,7 @@ bb.av:                                            ; preds = %bb.au
   br i1 %.not94, label %bb.ax, label %bb.aw
 
 bb.aw:                                            ; preds = %.thread101
-  store ptr null, ptr %5, align 8, !tbaa !51
+  store ptr null, ptr %5, align 8, !tbaa !46
   br label %bb.ax
 
 bb.ax:                                            ; preds = %bb.av, %bb.aw, %.thread101, %bb.f, %bb.g, %bb.a, %bb.l, %bb.j, %bb.h, %bb.d
@@ -308,7 +303,7 @@ bb.i:                                             ; preds = %bb.g
   br i1 %i.l, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  store ptr null, ptr %4, align 8, !tbaa !51
+  store ptr null, ptr %4, align 8, !tbaa !46
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
@@ -443,19 +438,19 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %.068 = phi i64 [ %spec.store.select1, %bb.d ], [ 0, %bb.c ]
   %.3 = phi i64 [ %i.o, %bb.d ], [ %.267, %bb.c ]
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !52
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !47
   %i.r = tail call ptr %i.q(i64 noundef %.3) #8   ; 9 uses
   %.not82 = icmp eq ptr %i.r, null
   br i1 %.not82, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !53
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !48
   %i.u = tail call i32 %i.t(ptr noundef nonnull %0, i32 noundef 1) #8
   br label %bb.q
 
 bb.g:                                             ; preds = %bb.e
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.r, i8 0, i64 32, i1 false), !tbaa.struct !54
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.r, i8 0, i64 32, i1 false), !tbaa.struct !49
   store ptr %i.r, ptr %1, align 8, !tbaa !29
   %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 32 ; 4 uses
   br i1 %.not, label %bb.i, label %bb.h
@@ -506,11 +501,11 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %i.ai = getelementptr inbounds nuw i8, ptr %.2, i64 %.068
-  store ptr %i.ai, ptr %4, align 8, !tbaa !51
+  store ptr %i.ai, ptr %4, align 8, !tbaa !46
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.n
-  store ptr null, ptr %4, align 8, !tbaa !51
+  store ptr null, ptr %4, align 8, !tbaa !46
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.m, %bb.p, %bb.o, %bb.f
@@ -540,7 +535,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = add nsw i64 %i.k, 1
   %spec.select = select i1 %i.l, i64 %i.m, i64 %i.j ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !52
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !47
   %i.p = shl nsw i64 %spec.select, 4
   %i.q = tail call ptr %i.o(i64 noundef %i.p) #8  ; 7 uses
   %.not84.not = icmp eq ptr %i.q, null
@@ -551,7 +546,7 @@ bb.b:                                             ; preds = %bb.a
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !28
   tail call void %i.s(ptr noundef %2) #8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !53
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !48
   %i.v = tail call i32 %i.u(ptr noundef nonnull %0, i32 noundef 1) #8
   br label %exr_attr_list_remove.exit
 
@@ -954,7 +949,7 @@ bb.l:                                             ; preds = %bb.h
   %i.aa = zext nneg i32 %3 to i64
   %i.ab = getelementptr [24 x i8], ptr @the_predefined_attr_typenames, i64 %i.aa ; 4 uses
   %i.ac = getelementptr i8, ptr %i.ab, i64 -8
-  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !47 ; 3 uses
+  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !51 ; 3 uses
   %.not.i = icmp eq i64 %i.k, 0                   ; 2 uses
   %narrow.i = add nuw nsw i64 %i.k, 33
   %.065.i = select i1 %.not.i, i64 32, i64 %narrow.i ; 3 uses
@@ -990,13 +985,13 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %.068.i = phi i64 [ %spec.store.select1.i, %bb.o ], [ 0, %bb.n ]
   %.3.i = phi i64 [ %i.ap, %bb.o ], [ %.267.i, %bb.n ]
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !52
-  %i.as = tail call ptr %i.ar(i64 noundef %.3.i) #8, !inline_history !55 ; 12 uses
+  %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !47
+  %i.as = tail call ptr %i.ar(i64 noundef %.3.i) #8, !inline_history !52 ; 12 uses
   %.not82.i = icmp eq ptr %i.as, null
   br i1 %.not82.i, label %create_attr_block.exit, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.as, i8 0, i64 32, i1 false), !tbaa.struct !54
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.as, i8 0, i64 32, i1 false), !tbaa.struct !49
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 32 ; 4 uses
   br i1 %.not.i, label %bb.s, label %bb.r
 
@@ -1029,28 +1024,28 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 create_attr_block.exit.thread.sink.split:         ; preds = %bb.u
   %i.bb = getelementptr inbounds nuw i8, ptr %.2.i, i64 %.068.i
   %.sink = select i1 %i.aj, ptr %i.bb, ptr null
-  store ptr %.sink, ptr %5, align 8, !tbaa !51
+  store ptr %.sink, ptr %5, align 8, !tbaa !46
   br label %create_attr_block.exit.thread
 
 create_attr_block.exit:                           ; preds = %bb.p
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !53
-  %i.be = tail call i32 %i.bd(ptr noundef nonnull %0, i32 noundef 1) #8, !inline_history !55 ; 2 uses
+  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !48
+  %i.be = tail call i32 %i.bd(ptr noundef nonnull %0, i32 noundef 1) #8, !inline_history !52 ; 2 uses
   %i.bf = icmp eq i32 %i.be, 0
   br i1 %i.bf, label %create_attr_block.exit.thread, label %.thread
 
 create_attr_block.exit.thread:                    ; preds = %create_attr_block.exit.thread.sink.split, %bb.u, %create_attr_block.exit
   %i.bg = getelementptr i8, ptr %i.ab, i64 -24
-  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !48
+  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !53
   %i.bi = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   store ptr %i.bh, ptr %i.bi, align 8, !tbaa !42
   %i.bj = getelementptr i8, ptr %i.ab, i64 -16
-  %i.bk = load i32, ptr %i.bj, align 8, !tbaa !49
+  %i.bk = load i32, ptr %i.bj, align 8, !tbaa !54
   %i.bl = trunc i32 %i.bk to i8
   %i.bm = getelementptr inbounds nuw i8, ptr %i.as, i64 17
   store i8 %i.bl, ptr %i.bm, align 1, !tbaa !38
   %i.bn = getelementptr i8, ptr %i.ab, i64 -12
-  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !50
+  %i.bo = load i32, ptr %i.bn, align 4, !tbaa !55
   %i.bp = getelementptr inbounds nuw i8, ptr %i.as, i64 20
   store i32 %i.bo, ptr %i.bp, align 4, !tbaa !33
   %i.bq = tail call fastcc i32 @add_to_list(ptr noundef %0, ptr noundef %1, ptr noundef %i.as) ; 2 uses
@@ -1068,7 +1063,7 @@ bb.v:                                             ; preds = %create_attr_block.e
   br i1 %.not67, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %.thread
-  store ptr null, ptr %5, align 8, !tbaa !51
+  store ptr null, ptr %5, align 8, !tbaa !46
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.v, %bb.w, %.thread, %bb.c, %bb.d, %bb.a, %bb.k, %bb.j, %bb.g, %bb.e
@@ -1146,7 +1141,7 @@ bb.l:                                             ; preds = %bb.h
   %i.aa = zext nneg i32 %3 to i64
   %i.ab = getelementptr [24 x i8], ptr @the_predefined_attr_typenames, i64 %i.aa ; 4 uses
   %i.ac = getelementptr i8, ptr %i.ab, i64 -8
-  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !47 ; 4 uses
+  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !51 ; 4 uses
   %.not81.i = icmp eq i64 %i.ad, 0
   %i.ae = add i64 %i.ad, 32                       ; 2 uses
   %i.af = icmp sgt i32 %4, 0                      ; 2 uses
@@ -1166,14 +1161,14 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   %.068.i = phi i64 [ %spec.store.select1.i, %bb.m ], [ 0, %bb.l ]
   %.3.i = phi i64 [ %i.al, %bb.m ], [ %i.ae, %bb.l ]
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.an = load ptr, ptr %i.am, align 8, !tbaa !52
-  %i.ao = tail call ptr %i.an(i64 noundef %.3.i) #8, !inline_history !55 ; 12 uses
+  %i.an = load ptr, ptr %i.am, align 8, !tbaa !47
+  %i.ao = tail call ptr %i.an(i64 noundef %.3.i) #8, !inline_history !52 ; 12 uses
   %.not82.i = icmp eq ptr %i.ao, null
   br i1 %.not82.i, label %create_attr_block.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ap, i8 0, i64 16, i1 false), !tbaa.struct !54
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ap, i8 0, i64 16, i1 false), !tbaa.struct !49
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ao, i64 32 ; 3 uses
   br i1 %.not81.i, label %bb.q, label %bb.p
 
@@ -1191,32 +1186,32 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 create_attr_block.exit.thread.sink.split:         ; preds = %bb.q
   %i.at = getelementptr inbounds nuw i8, ptr %.2.i, i64 %.068.i
   %.sink = select i1 %i.af, ptr %i.at, ptr null
-  store ptr %.sink, ptr %5, align 8, !tbaa !51
+  store ptr %.sink, ptr %5, align 8, !tbaa !46
   br label %create_attr_block.exit.thread
 
 create_attr_block.exit:                           ; preds = %bb.n
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.av = load ptr, ptr %i.au, align 8, !tbaa !53
-  %i.aw = tail call i32 %i.av(ptr noundef nonnull %0, i32 noundef 1) #8, !inline_history !55 ; 2 uses
+  %i.av = load ptr, ptr %i.au, align 8, !tbaa !48
+  %i.aw = tail call i32 %i.av(ptr noundef nonnull %0, i32 noundef 1) #8, !inline_history !52 ; 2 uses
   %i.ax = icmp eq i32 %i.aw, 0
   br i1 %i.ax, label %create_attr_block.exit.thread, label %.thread
 
 create_attr_block.exit.thread:                    ; preds = %create_attr_block.exit.thread.sink.split, %bb.q, %create_attr_block.exit
   %i.ay = getelementptr i8, ptr %i.ab, i64 -24
   store ptr %2, ptr %i.ao, align 8, !tbaa !43
-  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !48
+  %i.az = load ptr, ptr %i.ay, align 8, !tbaa !53
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   store ptr %i.az, ptr %i.ba, align 8, !tbaa !42
   %i.bb = trunc nuw i64 %i.m to i8
   %i.bc = getelementptr inbounds nuw i8, ptr %i.ao, i64 16
   store i8 %i.bb, ptr %i.bc, align 8, !tbaa !37
   %i.bd = getelementptr i8, ptr %i.ab, i64 -16
-  %i.be = load i32, ptr %i.bd, align 8, !tbaa !49
+  %i.be = load i32, ptr %i.bd, align 8, !tbaa !54
   %i.bf = trunc i32 %i.be to i8
   %i.bg = getelementptr inbounds nuw i8, ptr %i.ao, i64 17
   store i8 %i.bf, ptr %i.bg, align 1, !tbaa !38
   %i.bh = getelementptr i8, ptr %i.ab, i64 -12
-  %i.bi = load i32, ptr %i.bh, align 4, !tbaa !50
+  %i.bi = load i32, ptr %i.bh, align 4, !tbaa !55
   %i.bj = getelementptr inbounds nuw i8, ptr %i.ao, i64 20
   store i32 %i.bi, ptr %i.bj, align 4, !tbaa !33
   %i.bk = tail call fastcc i32 @add_to_list(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %i.ao) ; 2 uses
@@ -1234,7 +1229,7 @@ bb.r:                                             ; preds = %create_attr_block.e
   br i1 %.not67, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %.thread
-  store ptr null, ptr %5, align 8, !tbaa !51
+  store ptr null, ptr %5, align 8, !tbaa !46
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.r, %bb.s, %.thread, %bb.c, %bb.d, %bb.a, %bb.k, %bb.j, %bb.g, %bb.e
@@ -1478,16 +1473,16 @@ attributes #8 = { nounwind }
 !43 = !{!32, !16, i64 0}
 !44 = !{!13, !12, i64 16}
 !45 = !{!27, !7, i64 2}
-!46 = !{!"_internal_exr_attr_map", !16, i64 0, !8, i64 8, !8, i64 12, !19, i64 16}
-!47 = !{!46, !19, i64 16}
-!48 = !{!46, !16, i64 0}
-!49 = !{!46, !8, i64 8}
-!50 = !{!46, !8, i64 12}
-!51 = !{!16, !16, i64 0}
-!52 = !{!27, !11, i64 88}
-!53 = !{!27, !11, i64 56}
-!54 = !{i64 0, i64 8, !51, i64 8, i64 8, !51, i64 16, i64 1, !34, i64 17, i64 1, !34, i64 18, i64 2, !34, i64 20, i64 4, !31, i64 24, i64 8, !34}
-!55 = !{ptr @create_attr_block}
+!46 = !{!16, !16, i64 0}
+!47 = !{!27, !11, i64 88}
+!48 = !{!27, !11, i64 56}
+!49 = !{i64 0, i64 8, !46, i64 8, i64 8, !46, i64 16, i64 1, !34, i64 17, i64 1, !34, i64 18, i64 2, !34, i64 20, i64 4, !31, i64 24, i64 8, !34}
+!50 = !{!"_internal_exr_attr_map", !16, i64 0, !8, i64 8, !8, i64 12, !19, i64 16}
+!51 = !{!50, !19, i64 16}
+!52 = !{ptr @create_attr_block}
+!53 = !{!50, !16, i64 0}
+!54 = !{!50, !8, i64 8}
+!55 = !{!50, !8, i64 12}
 !56 = distinct !{!56, !30}
 !57 = !{!12, !12, i64 0}
 !58 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !57, i64 16, i64 8, !57}
@@ -1520,7 +1515,7 @@ attributes #8 = { nounwind }
 !85 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 4, !31, i64 12, i64 4, !31}
 !86 = !{!18, !18, i64 0}
 !87 = !{i64 0, i64 4, !86, i64 4, i64 4, !86, i64 8, i64 4, !86, i64 12, i64 4, !86}
-!88 = !{i64 0, i64 8, !36, i64 8, i64 8, !51, i64 16, i64 4, !31, i64 24, i64 8, !51}
+!88 = !{i64 0, i64 8, !36, i64 8, i64 8, !46, i64 16, i64 4, !31, i64 24, i64 8, !46}
 !89 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !29}
 !90 = !{i64 0, i64 4, !86, i64 4, i64 4, !86, i64 8, i64 4, !86, i64 12, i64 4, !86, i64 16, i64 4, !86, i64 20, i64 4, !86, i64 24, i64 4, !86, i64 28, i64 4, !86}
 !91 = !{!39, !39, i64 0}
@@ -1529,8 +1524,8 @@ attributes #8 = { nounwind }
 !94 = !{i64 0, i64 36, !34}
 !95 = !{i64 0, i64 72, !34}
 !96 = !{i64 0, i64 64, !34}
-!97 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !36, i64 16, i64 8, !51}
-!98 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !51}
+!97 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !36, i64 16, i64 8, !46}
+!98 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 8, !46}
 !99 = !{i64 0, i64 4, !31, i64 4, i64 4, !31, i64 8, i64 1, !34}
 !100 = !{!"double", !7, i64 0}
 !101 = !{!100, !100, i64 0}

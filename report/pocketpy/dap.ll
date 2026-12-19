@@ -8,7 +8,6 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 %struct.c11_dap_server = type { i32, [1024 x i8], ptr, i32, ptr, ptr, i8, i8, i8, i8, i8 }
-%struct.dap_command_entry = type { ptr, ptr }
 %struct.c11_sbuf = type { %struct.c11_vector }
 %struct.c11_vector = type { ptr, i32, i32, i32 }
 %struct.__va_list_tag = type { i32, i32, ptr, ptr }
@@ -39,7 +38,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.22 = private unnamed_addr constant [4 x i8] c"seq\00", align 1
 @.str.23 = private unnamed_addr constant [73 x i8] c"[DEBUGGER ERROR] an error occurred while parsing request sequence number\00", align 1
 @.str.24 = private unnamed_addr constant [61 x i8] c"{\22seq\22:%d,\22type\22:\22response\22,\22request_seq\22:%d,\22command\22:\22%s\22,\00", align 1
-@dap_command_table = internal unnamed_addr constant [17 x %struct.dap_command_entry] [%struct.dap_command_entry { ptr @.str.57, ptr @c11_dap_handle_initialize }, %struct.dap_command_entry { ptr @.str.58, ptr @c11_dap_handle_setBreakpoints }, %struct.dap_command_entry { ptr @.str.59, ptr @c11_dap_handle_attach }, %struct.dap_command_entry { ptr @.str.60, ptr @c11_dap_handle_launch }, %struct.dap_command_entry { ptr @.str.61, ptr @c11_dap_handle_next }, %struct.dap_command_entry { ptr @.str.62, ptr @c11_dap_handle_stepIn }, %struct.dap_command_entry { ptr @.str.63, ptr @c11_dap_handle_stepOut }, %struct.dap_command_entry { ptr @.str.64, ptr @c11_dap_handle_continue }, %struct.dap_command_entry { ptr @.str.65, ptr @c11_dap_handle_stackTrace }, %struct.dap_command_entry { ptr @.str.66, ptr @c11_dap_handle_scopes }, %struct.dap_command_entry { ptr @.str.67, ptr @c11_dap_handle_variables }, %struct.dap_command_entry { ptr @.str.68, ptr @c11_dap_handle_threads }, %struct.dap_command_entry { ptr @.str.69, ptr @c11_dap_handle_configurationDone }, %struct.dap_command_entry { ptr @.str.70, ptr @c11_dap_handle_ready }, %struct.dap_command_entry { ptr @.str.71, ptr @c11_dap_handle_evaluate }, %struct.dap_command_entry { ptr @.str.72, ptr @c11_dap_handle_exceptionInfo }, %struct.dap_command_entry zeroinitializer], align 16
 @.str.25 = private unnamed_addr constant [16 x i8] c"\22success\22:true}\00", align 1
 @.str.26 = private unnamed_addr constant [49 x i8] c"{\22seq\22:%d,\22type\22:\22event\22,\22event\22:\22%s\22,\22body\22:%s}\00", align 1
 @.str.27 = private unnamed_addr constant [23 x i8] c"Content-Length: %d\0D\0A\0D\0A\00", align 1
@@ -92,7 +90,7 @@ target triple = "x86_64-pc-linux-gnu"
 @str.6 = private unnamed_addr constant [30 x i8] c"[DEBUGGER INFO] : client quit\00", align 1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_initialize(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_initialize(ptr nofree readnone captures(none) %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_sbuf__write_cstr(ptr noundef %1, ptr noundef nonnull @.str) #17
   tail call void @c11_sbuf__write_char(ptr noundef %1, i8 noundef signext 44) #17
@@ -104,28 +102,28 @@ declare void @c11_sbuf__write_cstr(ptr noundef, ptr noundef) local_unnamed_addr 
 declare void @c11_sbuf__write_char(ptr noundef, i8 noundef signext) local_unnamed_addr #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define void @c11_dap_handle_attach(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #2 {
+define void @c11_dap_handle_attach(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #2 {
 bb.a:
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1065), align 1, !tbaa !12
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define void @c11_dap_handle_launch(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #2 {
+define void @c11_dap_handle_launch(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #2 {
 bb.a:
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1065), align 1, !tbaa !12
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define void @c11_dap_handle_ready(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #2 {
+define void @c11_dap_handle_ready(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #2 {
 bb.a:
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1068), align 4, !tbaa !13
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_next(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 {
+define void @c11_dap_handle_next(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_debugger_set_step_mode(i32 noundef 1) #17
   ret void
@@ -134,28 +132,28 @@ bb.a:
 declare void @c11_debugger_set_step_mode(i32 noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_stepIn(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 {
+define void @c11_dap_handle_stepIn(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_debugger_set_step_mode(i32 noundef 0) #17
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_stepOut(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 {
+define void @c11_dap_handle_stepOut(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_debugger_set_step_mode(i32 noundef 2) #17
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_continue(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 {
+define void @c11_dap_handle_continue(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_debugger_set_step_mode(i32 noundef 3) #17
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_threads(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_threads(ptr nofree readnone captures(none) %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_sbuf__write_cstr(ptr noundef %1, ptr noundef nonnull @.str.1) #17
   tail call void @c11_sbuf__write_char(ptr noundef %1, i8 noundef signext 44) #17
@@ -163,14 +161,14 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define void @c11_dap_handle_configurationDone(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #2 {
+define void @c11_dap_handle_configurationDone(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) local_unnamed_addr #2 {
 bb.a:
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1064), align 8, !tbaa !14
   ret void
 }
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_setBreakpoints(ptr noundef %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_setBreakpoints(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call zeroext i1 (ptr, ptr, ...) @py_smarteval(ptr noundef nonnull @.str.2, ptr noundef null, ptr noundef %0) #17
   br i1 %i.a, label %bb.c, label %bb.b
@@ -268,7 +266,7 @@ declare i32 @c11_debugger_setbreakpoint(ptr noundef, i32 noundef) local_unnamed_
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_exceptionInfo(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_exceptionInfo(ptr nofree readnone captures(none) %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.c11_sbuf, align 8           ; 5 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
@@ -299,7 +297,7 @@ bb.a:
 declare ptr @c11_debugger_excinfo(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_stackTrace(ptr nofree readnone captures(none) %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_stackTrace(ptr nofree readnone captures(none) %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   tail call void @c11_sbuf__write_cstr(ptr noundef %1, ptr noundef nonnull @.str.4) #17
   tail call void @c11_debugger_frames(ptr noundef %1) #17
@@ -310,7 +308,7 @@ bb.a:
 declare void @c11_debugger_frames(ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_evaluate(ptr noundef %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_evaluate(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call i32 @py_dict_getitem_by_str(ptr noundef %0, ptr noundef nonnull @.str.7) #17
   %i.b = icmp slt i32 %i.a, 1
@@ -410,7 +408,7 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #7
 declare void @pk_sprintf(ptr noundef, ptr noundef, ...) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_scopes(ptr noundef %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_scopes(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call i32 @py_dict_getitem_by_str(ptr noundef %0, ptr noundef nonnull @.str.11) #17 ; 2 uses
   %i.b = icmp slt i32 %i.a, 1
@@ -448,7 +446,7 @@ bb.e:                                             ; preds = %bb.a
 declare void @c11_debugger_scopes(i32 noundef, ptr noundef) local_unnamed_addr #1
 
 ; Function Attrs: nounwind uwtable
-define void @c11_dap_handle_variables(ptr noundef %0, ptr noundef %1) #0 {
+define void @c11_dap_handle_variables(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call i32 @py_dict_getitem_by_str(ptr noundef %0, ptr noundef nonnull @.str.14) #17 ; 2 uses
   %i.b = icmp slt i32 %i.a, 1
@@ -578,10 +576,8 @@ bb.k:                                             ; preds = %bb.h, %bb.j
   br i1 %i.ad, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.k
-  %.031.lcssa = phi ptr [ @dap_command_table, %bb.k ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 16), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 32), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 48), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 64), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 80), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 96), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 112), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 128), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 144), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 160), %bb.v ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 176), %bb.w ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 192), %bb.x ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 208), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 224), %bb.z ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 240), %bb.aa ]
-  %2 = getelementptr inbounds nuw i8, ptr %.031.lcssa, i64 8
-  %3 = load ptr, ptr %2, align 8, !tbaa !36
-  call void %3(ptr noundef nonnull %i.e, ptr noundef nonnull %1) #17
+  %.031.lcssa = phi ptr [ @c11_dap_handle_initialize, %bb.k ], [ @c11_dap_handle_setBreakpoints, %bb.m ], [ @c11_dap_handle_attach, %bb.n ], [ @c11_dap_handle_launch, %bb.o ], [ @c11_dap_handle_next, %bb.p ], [ @c11_dap_handle_stepIn, %bb.q ], [ @c11_dap_handle_stepOut, %bb.r ], [ @c11_dap_handle_continue, %bb.s ], [ @c11_dap_handle_stackTrace, %bb.t ], [ @c11_dap_handle_scopes, %bb.u ], [ @c11_dap_handle_variables, %bb.v ], [ @c11_dap_handle_threads, %bb.w ], [ @c11_dap_handle_configurationDone, %bb.x ], [ @c11_dap_handle_ready, %bb.y ], [ @c11_dap_handle_evaluate, %bb.z ], [ @c11_dap_handle_exceptionInfo, %bb.aa ]
+  call void %.031.lcssa(ptr noundef nonnull %i.e, ptr noundef nonnull %1) #17
   br label %.loopexit
 
 bb.m:                                             ; preds = %bb.k
@@ -982,7 +978,7 @@ bb.a:
   %0 = alloca %struct.c11_sbuf, align 8           ; 6 uses
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
   %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.e = sub nsw i32 1024, %i.d
   %i.f = tail call i32 @c11_socket_recv(ptr noundef %i.b, ptr noundef %i.c, i32 noundef %i.e) #17 ; 3 uses
   %i.g = icmp eq i32 %i.f, 0
@@ -998,9 +994,9 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.n, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.i = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.i = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.j = add nsw i32 %i.i, %i.f                   ; 2 uses
-  store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %bb.n, label %bb.e
 
@@ -1051,7 +1047,7 @@ c11_dap_read_content_length.exit:                 ; preds = %bb.i
 
 c11_dap_read_content_length.exit.thread:          ; preds = %bb.h, %bb.f, %c11_dap_read_content_length.exit.thread29, %c11_dap_read_content_length.exit
   %puts22 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.5) ; 0 uses
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
   br label %bb.n
 
@@ -1061,12 +1057,12 @@ bb.j:                                             ; preds = %c11_dap_read_conten
   %i.ab = zext nneg i32 %i.z to i64
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.ab
   store ptr %i.ac, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.ad = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.ad = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.ae = sub nsw i32 %i.ad, %i.z
-  store i32 %i.ae, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.ae, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #17
   call void @c11_sbuf__ctor(ptr noundef nonnull %0) #17
-  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38 ; 2 uses
+  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36 ; 2 uses
   %i.ag = icmp slt i32 %i.af, %i.w
   br i1 %i.ag, label %.lr.ph, label %._crit_edge
 
@@ -1075,7 +1071,7 @@ bb.j:                                             ; preds = %c11_dap_read_conten
   %.01634 = phi i32 [ %i.ak, %.backedge ], [ %i.w, %bb.j ]
   %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
   call void @c11_sbuf__write_cstrn(ptr noundef nonnull %0, ptr noundef %i.ai, i32 noundef %i.ah) #17
-  %i.aj = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.aj = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.ak = sub nsw i32 %.01634, %i.aj              ; 3 uses
   %i.al = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
   %i.am = call i32 @c11_socket_recv(ptr noundef %i.al, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @server, i64 4), i32 noundef 1024) #17 ; 4 uses
@@ -1092,18 +1088,18 @@ bb.l:                                             ; preds = %.lr.ph
   br i1 %i.ao, label %..backedge_crit_edge, label %bb.m
 
 ..backedge_crit_edge:                             ; preds = %bb.l
-  %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   br label %.backedge
 
 bb.m:                                             ; preds = %bb.l
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  store i32 %i.am, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.am, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   br label %.backedge
 
 .backedge:                                        ; preds = %..backedge_crit_edge, %bb.m
   %i.ap = phi i32 [ %.pre, %..backedge_crit_edge ], [ %i.am, %bb.m ] ; 2 uses
   %i.aq = icmp sgt i32 %i.ak, %i.ap
-  br i1 %i.aq, label %.lr.ph, label %._crit_edge, !llvm.loop !37
+  br i1 %i.aq, label %.lr.ph, label %._crit_edge, !llvm.loop !35
 
 ._crit_edge:                                      ; preds = %.backedge, %bb.j
   %.016.lcssa = phi i32 [ %i.w, %bb.j ], [ %i.ak, %.backedge ] ; 3 uses
@@ -1113,9 +1109,9 @@ bb.m:                                             ; preds = %bb.l
   %i.at = sext i32 %.016.lcssa to i64
   %i.au = getelementptr inbounds i8, ptr %i.as, i64 %i.at ; 2 uses
   store ptr %i.au, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.av = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.av = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.aw = sub nsw i32 %i.av, %.016.lcssa          ; 2 uses
-  store i32 %i.aw, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.aw, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !36
   %i.ax = sext i32 %i.aw to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr align 1 %i.au, i64 %i.ax, i1 false)
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
@@ -1225,7 +1221,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c, %bb.b
   %i.r = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1064), align 8, !tbaa !14, !range !29, !noundef !30
   %i.s = icmp eq i8 %i.r, 0
-  br i1 %i.s, label %.lr.ph, label %.loopexit, !llvm.loop !39
+  br i1 %i.s, label %.lr.ph, label %.loopexit, !llvm.loop !37
 
 .loopexit:                                        ; preds = %bb.e, %bb.a, %bb.d
   ret void
@@ -1279,7 +1275,7 @@ bb.g:                                             ; preds = %bb.e
   tail call fastcc void @c11_dap_handle_message()
   %i.e = tail call i32 @c11_debugger_should_keep_pause() #17
   %.not10 = icmp eq i32 %i.e, 0
-  br i1 %.not10, label %._crit_edge, label %.lr.ph, !llvm.loop !40
+  br i1 %.not10, label %._crit_edge, label %.lr.ph, !llvm.loop !38
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.g
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
@@ -1330,7 +1326,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.n = tail call i32 @c11_socket_close(ptr noundef %i.m) #17 ; 0 uses
   %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1064), align 8, !tbaa !14, !range !29
   %i.o = trunc nuw i8 %.pre to i1
-  br i1 %i.o, label %._crit_edge, label %.lr.ph, !llvm.loop !41
+  br i1 %i.o, label %._crit_edge, label %.lr.ph, !llvm.loop !39
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b, %bb.a
   %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
@@ -1431,7 +1427,7 @@ bb.b:                                             ; preds = %.lr.ph
 c11_dap_handle_message.exit:                      ; preds = %.lr.ph, %bb.b
   %i.l = call i32 @c11_debugger_should_keep_pause() #17
   %.not = icmp eq i32 %i.l, 0
-  br i1 %.not, label %.loopexit.backedge, label %.lr.ph, !llvm.loop !42
+  br i1 %.not, label %.loopexit.backedge, label %.lr.ph, !llvm.loop !40
 }
 
 declare void @c11_debugger_exception_on_trace(ptr noundef) local_unnamed_addr #1
@@ -1536,12 +1532,10 @@ attributes #21 = { cold noreturn nounwind }
 !32 = !{!11, !10, i64 1066}
 !33 = distinct !{!33, !15, !34}
 !34 = !{!"llvm.loop.peeled.count", i32 1}
-!35 = !{!"", !9, i64 0, !8, i64 8}
-!36 = !{!35, !8, i64 8}
+!35 = distinct !{!35, !15}
+!36 = !{!11, !5, i64 1040}
 !37 = distinct !{!37, !15}
-!38 = !{!11, !5, i64 1040}
+!38 = distinct !{!38, !15}
 !39 = distinct !{!39, !15}
 !40 = distinct !{!40, !15}
-!41 = distinct !{!41, !15}
-!42 = distinct !{!42, !15}
 end_hunk_0

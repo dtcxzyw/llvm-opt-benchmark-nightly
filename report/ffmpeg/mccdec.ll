@@ -204,11 +204,10 @@ av_isspace.exit.thread.i:                         ; preds = %bb.j, %bb.j, %bb.j,
   br label %bb.j, !llvm.loop !32
 
 .critedge.i:                                      ; preds = %bb.j, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q
-  %.lcssa.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 64), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 80), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 96), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 16), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 32), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @valid_time_code_rates, i64 48), %bb.n ], [ @valid_time_code_rates, %bb.j ]
-  %7 = load i64, ptr %.lcssa.i, align 16          ; 4 uses
+  %7 = phi i64 [ 4294967346, %bb.o ], [ 4299262323296, %bb.p ], [ 4294967356, %bb.q ], [ 4294967321, %bb.l ], [ 4299262293296, %bb.m ], [ 4294967326, %bb.n ], [ 4294967320, %bb.j ] ; 4 uses
   %.sroa.0.0.extract.trunc.i.i = trunc i64 %7 to i32
   %.sroa.4.0.extract.shift.i.i = lshr i64 %7, 32  ; 2 uses
-  %.sroa.4.0.extract.trunc.i.i = trunc nuw i64 %.sroa.4.0.extract.shift.i.i to i32
+  %.sroa.4.0.extract.trunc.i.i = trunc nuw nsw i64 %.sroa.4.0.extract.shift.i.i to i32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %5, i8 0, i64 40, i1 false)
   %i.bg = icmp eq i64 %.sroa.4.0.extract.shift.i.i, 1001
   %i.bh = zext i1 %i.bg to i32

@@ -204,7 +204,7 @@ bb.cl:                                            ; preds = %bb.bv
   br label %bb.cq
 
 bb.cm:                                            ; preds = %bb.ck, %bb.cj, %bb.ci, %bb.bv
-  %.sroa.6.0.i.i.i = phi ptr [ @200, %bb.bv ], [ @199, %bb.ci ], [ @202, %bb.ck ], [ @201, %bb.cj ]
+  %.sroa.6.0.i.i.i = phi ptr [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards19forward_proxy_shardNtB5_17ForwardProxyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.bv ], [ @_RNvXs_NtNtCsPYQCUnoTxQ_10collection6shards11proxy_shardNtB4_10ProxyShardNtNtB6_11shard_trait14ShardOperation6update, %bb.ci ], [ @_RNvXs1_NtNtCsPYQCUnoTxQ_10collection6shards11dummy_shardNtB5_10DummyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.ck ], [ @_RNvXs0_NtNtCsPYQCUnoTxQ_10collection6shards17queue_proxy_shardNtB5_15QueueProxyShardNtNtB7_11shard_trait14ShardOperation6update, %bb.cj ]
   %.sroa.0.0.i.i.i = phi ptr [ %i.hk, %bb.bv ], [ %i.jb, %bb.ci ], [ %i.jd, %bb.ck ], [ %i.jc, %bb.cj ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !15843
   %i.jm = getelementptr inbounds nuw i8, ptr %i.av, i64 1081
@@ -222,9 +222,7 @@ bb.cm:                                            ; preds = %bb.ck, %bb.cj, %bb.
   store i8 0, ptr %i.ju, align 8, !noalias !15843
   %i.jv = getelementptr inbounds nuw i8, ptr %i.av, i64 1000
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, ptr noundef nonnull align 8 dereferenceable(32) %i.jv, i64 32, i1 false), !noalias !15843
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.6.0.i.i.i, i64 24
-  %4 = load ptr, ptr %3, align 8, !invariant.load !25, !noalias !15843, !nonnull !25
-  %i.jw = invoke { ptr, ptr } %4(ptr noundef nonnull %.sroa.0.0.i.i.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(288) %i.i, i8 noundef %i.jp, i64 %i.jr, i32 noundef %i.jt, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.h)
+  %i.jw = invoke { ptr, ptr } %.sroa.6.0.i.i.i(ptr noundef nonnull %.sroa.0.0.i.i.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(288) %i.i, i8 noundef %i.jp, i64 %i.jr, i32 noundef %i.jt, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.h)
           to label %bb.co unwind label %bb.cn, !noalias !15844, !inline_history !15808 ; 2 uses
 
 bb.cn:                                            ; preds = %bb.cm

@@ -204,7 +204,6 @@ begin_hunk_0
 @.str.295 = private unnamed_addr constant [3 x i8] c"19\00", align 1
 @.str.296 = private unnamed_addr constant [30 x i8] c"could not write file \22%s\22: %m\00", align 1
 @.str.297 = private unnamed_addr constant [19 x i8] c"%s/postgresql.conf\00", align 1
-@test_config_settings.trial_conns = internal unnamed_addr constant [5 x i32] [i32 100, i32 50, i32 40, i32 30, i32 20], align 16
 @.str.298 = private unnamed_addr constant [52 x i8] c"selecting dynamic shared memory implementation ... \00", align 1
 @dynamic_shared_memory_type = internal unnamed_addr global ptr null, align 8
 @.str.299 = private unnamed_addr constant [41 x i8] c"selecting default \22max_connections\22 ... \00", align 1
@@ -607,16 +606,14 @@ bb.ba:                                            ; preds = %bb.az
   br label %.thread.i
 
 bb.bb:                                            ; preds = %bb.ad, %bb.ac, %bb.ab, %bb.aa, %choose_dsm_implementation.exit.i
-  %.019.lcssa.i = phi i64 [ 0, %choose_dsm_implementation.exit.i ], [ 3, %bb.ac ], [ 1, %bb.aa ], [ 4, %bb.ad ], [ 2, %bb.ab ]
+  %5 = phi i32 [ 100, %choose_dsm_implementation.exit.i ], [ 30, %bb.ac ], [ 50, %bb.aa ], [ 20, %bb.ad ], [ 40, %bb.ab ] ; 2 uses
   %.not.13.i = phi i1 [ false, %choose_dsm_implementation.exit.i ], [ true, %bb.ac ], [ false, %bb.aa ], [ true, %bb.ad ], [ true, %bb.ab ]
   %.not.14.i = phi i1 [ false, %choose_dsm_implementation.exit.i ], [ true, %bb.ac ], [ false, %bb.aa ], [ true, %bb.ad ], [ false, %bb.ab ]
   %.not.15.i = phi i1 [ false, %choose_dsm_implementation.exit.i ], [ false, %bb.ac ], [ false, %bb.aa ], [ true, %bb.ad ], [ false, %bb.ab ]
   %.not.16.i = phi i1 [ false, %choose_dsm_implementation.exit.i ], [ false, %bb.ac ], [ false, %bb.aa ], [ %not..i, %bb.ad ], [ false, %bb.ab ]
   %.0.i = phi i32 [ 1000, %choose_dsm_implementation.exit.i ], [ 300, %bb.ac ], [ 500, %bb.aa ], [ %spec.select51.i, %bb.ad ], [ 400, %bb.ab ] ; 4 uses
-  %5 = getelementptr inbounds nuw [4 x i8], ptr @test_config_settings.trial_conns, i64 %.019.lcssa.i
-  %6 = load i32, ptr %5, align 4                  ; 2 uses
-  store i32 %6, ptr @n_connections, align 4
-  %i.eh = call i32 (ptr, ...) @pg_printf(ptr noundef nonnull @.str.300, i32 noundef %6) #17 ; 0 uses
+  store i32 %5, ptr @n_connections, align 4
+  %i.eh = call i32 (ptr, ...) @pg_printf(ptr noundef nonnull @.str.300, i32 noundef %5) #17 ; 0 uses
   %i.ei = call i32 (ptr, ...) @pg_printf(ptr noundef nonnull @.str.301) #17 ; 0 uses
   %i.ej = load ptr, ptr @stdout, align 8
   %i.ek = call i32 @fflush(ptr noundef %i.ej)     ; 0 uses
