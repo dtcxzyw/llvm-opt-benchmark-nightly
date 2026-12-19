@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
   store i64 536870912, ptr %2, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   store i64 0, ptr %i.g, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.h = tail call ptr @gdk_display_get_default() #23
   %i.i = tail call ptr @gdk_keymap_get_for_display(ptr noundef %i.h) #23
   %i.j = tail call i32 @gdk_keymap_get_modifier_mask(ptr noundef %i.i, i32 noundef 0) #23
