@@ -184,7 +184,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local range(i32 -1, -2147483648) i32 @peernet2id_alloc(ptr noundef %0, ptr noundef %1, i32 noundef %2) #0 align 16 prefalign(16) {
 bb.a:
-  %3 = alloca %struct.net_fill_args, align 4      ; 9 uses
+  %3 = alloca %struct.net_fill_args, align 4      ; 10 uses
   %i.a = getelementptr i8, ptr %0, i64 192
   %i.b = load volatile i32, ptr %i.a, align 4
   %.not30 = icmp eq i32 %i.b, 0
@@ -316,16 +316,18 @@ put_net.exit:                                     ; preds = %maybe_get_net.exit.
 bb.m:                                             ; preds = %put_net.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   store i32 0, ptr %3, align 4
-  %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 4
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
+  store i32 0, ptr %4, align 4
+  %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i32 0, ptr %i.ar, align 4
-  %i.as = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 0, ptr %i.as, align 4
-  %i.at = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 88, ptr %i.at, align 4
-  %i.au = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i32 %i.w, ptr %i.au, align 4
-  %i.av = getelementptr inbounds nuw i8, ptr %3, i64 20
-  store i64 0, ptr %i.av, align 4
+  %i.as = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 88, ptr %i.as, align 4
+  %i.at = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i32 %i.w, ptr %i.at, align 4
+  %i.au = getelementptr inbounds nuw i8, ptr %3, i64 20
+  store i32 0, ptr %i.au, align 4
+  %i.av = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i32 0, ptr %i.av, align 4
   %i.aw = tail call ptr @__alloc_skb(i32 noundef 36, i32 noundef %2, i32 noundef 0, i32 noundef -1) #13 ; 4 uses
   %.not19.i = icmp eq ptr %i.aw, null
   br i1 %.not19.i, label %bb.q, label %bb.n
@@ -728,7 +730,7 @@ bb.a:
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal i32 @rtnl_net_newid(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr noundef %2) #0 align 16 prefalign(16) {
 bb.a:
-  %3 = alloca %struct.net_fill_args, align 4      ; 9 uses
+  %3 = alloca %struct.net_fill_args, align 4      ; 10 uses
   %i.a = alloca [6 x ptr], align 16               ; 7 uses
   %i.b = getelementptr i8, ptr %0, i64 24
   %i.c = load ptr, ptr %i.b, align 8
@@ -948,14 +950,16 @@ bb.ac:                                            ; preds = %bb.ab
 bb.ad:                                            ; preds = %bb.ac, %bb.ab
   %i.bi = phi i32 [ %i.bh, %bb.ac ], [ 0, %bb.ab ]
   store i32 %i.bi, ptr %i.bf, align 4
-  %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i32 0, ptr %i.bj, align 4
-  %i.bk = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i32 88, ptr %i.bk, align 4
-  %i.bl = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i32 %i.bb, ptr %i.bl, align 4
-  %i.bm = getelementptr inbounds nuw i8, ptr %3, i64 20
-  store i64 0, ptr %i.bm, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 0, ptr %4, align 4
+  %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 88, ptr %i.bj, align 4
+  %i.bk = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i32 %i.bb, ptr %i.bk, align 4
+  %i.bl = getelementptr inbounds nuw i8, ptr %3, i64 20
+  store i32 0, ptr %i.bl, align 4
+  %i.bm = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i32 0, ptr %i.bm, align 4
   %i.bn = call ptr @__alloc_skb(i32 noundef 36, i32 noundef 3264, i32 noundef 0, i32 noundef -1) #13 ; 4 uses
   %.not19.i = icmp eq ptr %i.bn, null
   br i1 %.not19.i, label %bb.ah, label %bb.ae
@@ -1094,9 +1098,11 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 12
   store i32 88, ptr %i.k, align 4
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 2 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.l, i8 0, i64 12, i1 false)
+  store i32 0, ptr %i.l, align 4
+  %i.m = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 3 uses
+  store i32 0, ptr %i.m, align 4
+  %i.n = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
+  store i32 0, ptr %i.n, align 4
   %i.o = tail call zeroext i1 @netlink_strict_get_check(ptr noundef %0) #13
   %i.p = load i32, ptr %1, align 4                ; 3 uses
   %i.q = icmp ult i32 %i.p, 17                    ; 2 uses

@@ -202,7 +202,7 @@ declare i32 @av_image_get_buffer_size(i32 noundef, i32 noundef, i32 noundef, i32
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 -2147483647, -2147483648) i32 @mmap_init(ptr noundef %0) unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.v4l2_requestbuffers, align 4 ; 10 uses
+  %1 = alloca %struct.v4l2_requestbuffers, align 4 ; 11 uses
   %i.a = alloca [64 x i8], align 1                ; 3 uses
   %2 = alloca [8 x %struct.v4l2_plane], align 16  ; 4 uses
   %3 = alloca %struct.v4l2_buffer, align 8        ; 12 uses
@@ -219,9 +219,11 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i32 1, ptr %i.i, align 4, !tbaa !169
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 160 ; 2 uses
-  store i64 0, ptr %i.j, align 4
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !33
+  store i32 0, ptr %i.j, align 4, !tbaa !170
+  %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i32 0, ptr %i.k, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 160 ; 2 uses
+  %i.l = load ptr, ptr %4, align 8, !tbaa !33
   %i.m = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 3 uses
   %i.n = load i32, ptr %i.m, align 8, !tbaa !32
   %i.o = call i32 (i32, i64, ...) %i.l(i32 noundef %i.n, i64 noundef 3222558216, ptr noundef nonnull %1) #10
@@ -296,7 +298,7 @@ bb.g:                                             ; preds = %.lr.ph, %bb.r
   store i32 %i.ap, ptr %i.ag, align 8, !tbaa !60
   store i32 0, ptr %i.ah, align 4, !tbaa !79
   store i64 0, ptr %i.ai, align 8
-  %i.aq = load ptr, ptr %i.k, align 8, !tbaa !33
+  %i.aq = load ptr, ptr %4, align 8, !tbaa !33
   %i.ar = load i32, ptr %i.m, align 8, !tbaa !32
   %i.as = call i32 (i32, i64, ...) %i.aq(i32 noundef %i.ar, i64 noundef 3227014665, ptr noundef nonnull %3) #10
   %i.at = icmp slt i32 %i.as, 0
@@ -328,7 +330,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.j
   %i.ba = load ptr, ptr %i.ae, align 8, !tbaa !37 ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 4
-  %i.bc = load i32, ptr %i.bb, align 4, !tbaa !170
+  %i.bc = load i32, ptr %i.bb, align 4, !tbaa !171
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
   %i.be = load i32, ptr %i.bd, align 8, !tbaa !37
   br label %bb.n
@@ -489,7 +491,7 @@ bb.d:                                             ; preds = %bb.b
   %i.af = add nuw nsw i32 %.02430, 1              ; 2 uses
   %i.ag = load i32, ptr %i.f, align 8, !tbaa !62  ; 2 uses
   %i.ah = icmp slt i32 %i.af, %i.ag
-  br i1 %i.ah, label %bb.b, label %._crit_edge, !llvm.loop !171
+  br i1 %i.ah, label %bb.b, label %._crit_edge, !llvm.loop !172
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.a
   %.lcssa = phi i32 [ %i.g, %bb.a ], [ %i.ag, %bb.d ]
@@ -626,7 +628,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 bb.h:                                             ; preds = %bb.g
   call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 48, ptr noundef nonnull @.str.72) #10
   %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 28
-  store i32 1, ptr %i.aa, align 4, !tbaa !172
+  store i32 1, ptr %i.aa, align 4, !tbaa !173
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -693,7 +695,7 @@ bb.a:
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !33
   %i.r = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.s = load i32, ptr %i.r, align 8, !tbaa !32
-  %i.t = call i32 (i32, i64, ...) %i.q(i32 noundef %i.s, i64 noundef 3227014671, ptr noundef nonnull %3) #10, !inline_history !173
+  %i.t = call i32 (i32, i64, ...) %i.q(i32 noundef %i.s, i64 noundef 3227014671, ptr noundef nonnull %3) #10, !inline_history !174
   %i.u = icmp slt i32 %i.t, 0
   br i1 %i.u, label %bb.b, label %bb.c
 
@@ -944,8 +946,9 @@ attributes #13 = { nounwind willreturn memory(read) }
 !167 = !{!166, !7, i64 0}
 !168 = !{!166, !7, i64 4}
 !169 = !{!166, !7, i64 8}
-!170 = !{!63, !7, i64 4}
-!171 = distinct !{!171, !36}
-!172 = !{!31, !7, i64 28}
-!173 = distinct !{null}
+!170 = !{!166, !7, i64 12}
+!171 = !{!63, !7, i64 4}
+!172 = distinct !{!172, !36}
+!173 = !{!31, !7, i64 28}
+!174 = distinct !{null}
 end_hunk_0

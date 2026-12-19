@@ -202,7 +202,7 @@ bb.a:
   %1 = alloca %struct.run_command_args_t, align 8 ; 12 uses
   %i.f = alloca i32, align 4                      ; 5 uses
   %i.g = alloca ptr, align 8                      ; 7 uses
-  %2 = alloca %struct.run_command_args_t, align 8 ; 12 uses
+  %2 = alloca %struct.run_command_args_t, align 8 ; 13 uses
   %i.h = load i8, ptr @plugin_disabled, align 1, !range !8, !noundef !9
   %i.i = trunc nuw i8 %i.h to i1
   br i1 %i.i, label %bb.ch, label %bb.b
@@ -284,10 +284,10 @@ bb.k:                                             ; preds = %bb.j
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %1, i8 0, i64 32, i1 false)
-  store i32 10000, ptr %i.aj, align 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 36
+  store i64 10000, ptr %i.aj, align 8
+  %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 40
+  store ptr null, ptr %i.ak, align 8
   %3 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.ak, i8 0, i64 12, i1 false)
   %i.al = load ptr, ptr %i.ag, align 8
   store ptr %i.al, ptr %3, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 56
@@ -663,9 +663,11 @@ bb.bs:                                            ; preds = %bb.br
   %i.ex = mul i32 %i.ew, 1000
   store i32 %i.ex, ptr %i.eu, align 8
   %i.ey = getelementptr inbounds nuw i8, ptr %2, i64 36
-  %i.ez = getelementptr inbounds nuw i8, ptr %2, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.ey, i8 0, i64 12, i1 false)
-  store ptr %i.es, ptr %i.ez, align 8
+  store i32 0, ptr %i.ey, align 4
+  %i.ez = getelementptr inbounds nuw i8, ptr %2, i64 40
+  store ptr null, ptr %i.ez, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 48
+  store ptr %i.es, ptr %4, align 8
   %i.fa = getelementptr inbounds nuw i8, ptr %2, i64 56
   store ptr @.str.54, ptr %i.fa, align 8
   %i.fb = getelementptr inbounds nuw i8, ptr %2, i64 64
@@ -822,7 +824,7 @@ bb.a:
   %i.c = alloca ptr, align 8                      ; 9 uses
   %i.d = alloca i32, align 4                      ; 7 uses
   %i.e = alloca ptr, align 8                      ; 5 uses
-  %1 = alloca %struct.run_command_args_t, align 8 ; 11 uses
+  %1 = alloca %struct.run_command_args_t, align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
   store ptr null, ptr %i.b, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
@@ -853,9 +855,11 @@ bb.b:                                             ; preds = %bb.a
   %i.q = mul i32 %i.p, 1000
   store i32 %i.q, ptr %i.n, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 36
-  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.r, i8 0, i64 12, i1 false)
-  store ptr %i.l, ptr %i.s, align 8
+  store i32 0, ptr %i.r, align 4
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 40
+  store ptr null, ptr %i.s, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 48
+  store ptr %i.l, ptr %2, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 56
   store ptr @.str.87, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 64

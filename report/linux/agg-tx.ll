@@ -148,7 +148,7 @@ bb.a:
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local range(i32 -114, 1) i32 @__ieee80211_stop_tx_ba_session(ptr noundef %0, i16 noundef zeroext %1, i32 noundef %2) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %3 = alloca %struct.ieee80211_ampdu_params, align 8 ; 10 uses
+  %3 = alloca %struct.ieee80211_ampdu_params, align 8 ; 12 uses
   %i.a = getelementptr i8, ptr %0, i64 72
   %i.b = load ptr, ptr %i.a, align 8              ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
@@ -156,10 +156,14 @@ bb.a:
   %i.d = getelementptr i8, ptr %0, i64 2784
   store i64 0, ptr %3, align 8
   store ptr %i.d, ptr %i.c, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i16 %1, ptr %i.e, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.f, i8 0, i64 14, i1 false)
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i16 %1, ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 18
+  store i16 0, ptr %5, align 2
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 20
+  store i32 0, ptr %i.e, align 4
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i64 0, ptr %i.f, align 8
   switch i32 %2, label %bb.c [
     i32 0, label %bb.d
     i32 1, label %bb.d
@@ -319,7 +323,7 @@ declare dso_local void @synchronize_net() local_unnamed_addr #2
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local void @ieee80211_tx_ba_session_handle_start(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.ieee80211_ampdu_params, align 8 ; 8 uses
+  %2 = alloca %struct.ieee80211_ampdu_params, align 8 ; 9 uses
   %i.a = getelementptr i8, ptr %0, i64 72
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = getelementptr i8, ptr %0, i64 80
@@ -333,12 +337,14 @@ bb.a:
   %i.h = trunc i32 %1 to i16                      ; 3 uses
   store i16 %i.h, ptr %i.g, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 18 ; 2 uses
-  %i.j = getelementptr i8, ptr %0, i64 904
-  %3 = sext i32 %1 to i64                         ; 2 uses
-  %4 = getelementptr [8 x i8], ptr %i.j, i64 %3   ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 20
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.k, i8 0, i64 12, i1 false)
-  %i.l = load ptr, ptr %4, align 8                ; 8 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 20
+  store i32 0, ptr %i.j, align 4
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store i64 0, ptr %3, align 8
+  %i.k = getelementptr i8, ptr %0, i64 904
+  %4 = sext i32 %1 to i64                         ; 2 uses
+  %5 = getelementptr [8 x i8], ptr %i.k, i64 %4   ; 2 uses
+  %i.l = load ptr, ptr %5, align 8                ; 8 uses
   %i.m = getelementptr i8, ptr %i.l, i64 128      ; 4 uses
   tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock andb ${1:b},$0", "=*m,iq,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i8) %i.m, i32 -17, ptr elementtype(i8) %i.m) #8, !srcloc !13
   tail call void @synchronize_net() #7
@@ -347,7 +353,7 @@ bb.a:
   %i.p = zext i1 %i.n to i8
   store i8 %i.p, ptr %i.o, align 2
   %i.q = getelementptr i8, ptr %0, i64 490
-  %i.r = getelementptr [2 x i8], ptr %i.q, i64 %3
+  %i.r = getelementptr [2 x i8], ptr %i.q, i64 %4
   %i.s = load i16, ptr %i.r, align 2
   %i.t = lshr i16 %i.s, 4
   store i16 %i.t, ptr %i.i, align 2
@@ -370,7 +376,7 @@ bb.c:                                             ; preds = %bb.a
   call void @_raw_spin_lock_bh(ptr noundef %i.x) #7
   call fastcc void @ieee80211_agg_splice_packets(ptr noundef %i.d, ptr noundef %i.l, i16 noundef zeroext %i.h) #9, !srcloc !37
   call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #8, !srcloc !10
-  store volatile ptr null, ptr %4, align 8
+  store volatile ptr null, ptr %5, align 8
   %i.y = getelementptr i8, ptr %i.d, i64 7211
   %i.z = and i16 %i.h, 7
   %i.aa = zext nneg i16 %i.z to i64
@@ -773,28 +779,31 @@ bb.h:                                             ; preds = %bb.b, %bb.f, %bb.g,
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc void @ieee80211_agg_tx_operational(ptr noundef %0, ptr noundef %1, i16 noundef zeroext %2) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %3 = alloca %struct.ieee80211_ampdu_params, align 8 ; 9 uses
+  %3 = alloca %struct.ieee80211_ampdu_params, align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
   store i64 6, ptr %3, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.b = getelementptr i8, ptr %1, i64 2784
   store ptr %i.b, ptr %i.a, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i16 %2, ptr %i.c, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 18
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 20
-  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 22
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i16 %2, ptr %4, align 8
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 18
+  store i16 0, ptr %i.c, align 2
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 20 ; 2 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 22
+  store i32 0, ptr %i.d, align 4
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i64 0, ptr %i.f, align 8
   %i.g = getelementptr i8, ptr %1, i64 904
   %i.h = zext i16 %2 to i64
   %i.i = getelementptr [8 x i8], ptr %i.g, i64 %i.h
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.d, i8 0, i64 14, i1 false)
   %i.j = load ptr, ptr %i.i, align 8              ; 4 uses
   %i.k = getelementptr i8, ptr %i.j, i64 150
   %i.l = load i16, ptr %i.k, align 2
-  store i16 %i.l, ptr %i.e, align 4
+  store i16 %i.l, ptr %i.d, align 4
   %i.m = getelementptr i8, ptr %i.j, i64 157
   %i.n = load i8, ptr %i.m, align 1, !range !14, !noundef !15
-  store i8 %i.n, ptr %i.f, align 2
+  store i8 %i.n, ptr %i.e, align 2
   %i.o = getelementptr i8, ptr %1, i64 80         ; 3 uses
   %i.p = load ptr, ptr %i.o, align 8
   %i.q = call i32 @drv_ampdu_action(ptr noundef %0, ptr noundef %i.p, ptr noundef nonnull %3) #7 ; 0 uses
