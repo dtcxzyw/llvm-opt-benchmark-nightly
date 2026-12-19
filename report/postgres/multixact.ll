@@ -102,7 +102,7 @@ define internal void @MultiXactShmemRequest(ptr nofree readnone captures(none) %
 bb.a:
   %1 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
   %2 = alloca %struct.SlruOpts, align 8           ; 12 uses
-  %3 = alloca %struct.SlruOpts, align 8           ; 13 uses
+  %3 = alloca %struct.SlruOpts, align 8           ; 12 uses
   %i.a = load i32, ptr @MaxBackends, align 4
   %i.b = load i32, ptr @max_prepared_xacts, align 4
   %i.c = add i32 %i.b, %i.a
@@ -136,8 +136,8 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 64
   store ptr @.str.43, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 72
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 80
   store i64 0, ptr %i.u, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 80
   store ptr @MultiXactOffsetPagePrecedes, ptr %4, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 88
   store ptr @MultiXactOffsetIoErrorDetail, ptr %i.v, align 8
@@ -159,9 +159,7 @@ bb.a:
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 64
   store ptr @.str.45, ptr %i.ad, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 72
-  store i8 1, ptr %i.ae, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 73
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %5, i8 0, i64 7, i1 false)
+  store i64 1, ptr %i.ae, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %3, i64 80
   store ptr @MultiXactMemberPagePrecedes, ptr %i.af, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 88

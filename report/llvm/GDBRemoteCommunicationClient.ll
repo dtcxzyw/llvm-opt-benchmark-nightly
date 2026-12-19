@@ -205,8 +205,6 @@ bb.a:
   %29 = alloca %"class.lldb_private::Status", align 8 ; 5 uses
   tail call void @_ZN12lldb_private6StatusC1Ev(ptr noundef nonnull align 8 dereferenceable(40) %0) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i.sroa.0)
-  %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 81 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.12.0..sroa_idx.i, i8 0, i64 3, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i.sroa.0, i8 0, i64 16, i1 false), !tbaa !28
   %.sroa.0.i.sroa.0.16..sroa_idx487 = getelementptr inbounds nuw i8, ptr %.sroa.0.i.sroa.0, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i.sroa.0.16..sroa_idx487, i8 -1, i64 16, i1 false)
@@ -224,9 +222,8 @@ bb.a:
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 4 uses
   store i64 4294967295, ptr %.sroa.10.0..sroa_idx.i, align 8
   %.sroa.112.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 80 ; 2 uses
-  store i8 0, ptr %.sroa.112.0..sroa_idx.i, align 8
-  %.sroa.123.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 84 ; 3 uses
-  store i32 0, ptr %.sroa.123.0..sroa_idx.i, align 4
+  %.sroa.123.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %3, i64 84
+  store i64 0, ptr %.sroa.112.0..sroa_idx.i, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 112 ; 6 uses
   %i.j = load i8, ptr %i.i, align 8, !tbaa !133, !range !134, !noundef !135
   %i.k = trunc nuw i8 %i.j to i1
@@ -629,7 +626,6 @@ bb.bs:                                            ; preds = %bb.br
 
 bb.bt:                                            ; preds = %bb.br
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i229.sroa.0)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.12.0..sroa_idx.i, i8 0, i64 3, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i229.sroa.0, i8 0, i64 16, i1 false), !tbaa !28
   %.sroa.0.i229.sroa.0.16..sroa_idx488 = getelementptr inbounds nuw i8, ptr %.sroa.0.i229.sroa.0, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.i229.sroa.0.16..sroa_idx488, i8 -1, i64 16, i1 false)
@@ -640,8 +636,7 @@ bb.bt:                                            ; preds = %bb.br
   store i64 0, ptr %.sroa.81.0..sroa_idx.i, align 8
   store i64 -1, ptr %.sroa.9.0..sroa_idx.i, align 8
   store i64 4294967295, ptr %.sroa.10.0..sroa_idx.i, align 8
-  store i8 0, ptr %.sroa.112.0..sroa_idx.i, align 8
-  store i32 0, ptr %.sroa.123.0..sroa_idx.i, align 4
+  store i64 0, ptr %.sroa.112.0..sroa_idx.i, align 8
   %i.nu = load i8, ptr %i.i, align 8, !tbaa !133, !range !134, !noundef !135
   %i.nv = trunc nuw i8 %i.nu to i1
   br i1 %i.nv, label %bb.bu, label %_ZN12lldb_private16MemoryRegionInfo5ClearEv.exit240

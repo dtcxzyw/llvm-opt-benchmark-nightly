@@ -202,7 +202,7 @@ declare ptr @expert_add_info(ptr noundef, ptr noundef, ptr noundef) local_unname
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define hidden void @xmpp_presence(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca [7 x %struct._xmpp_attr_info], align 16 ; 27 uses
+  %4 = alloca [7 x %struct._xmpp_attr_info], align 16 ; 25 uses
   %5 = alloca [9 x %struct._xmpp_elem_info], align 16 ; 37 uses
   %i.a = getelementptr i8, ptr %2, i64 416        ; 10 uses
   %i.b = load ptr, ptr %i.a, align 8
@@ -220,10 +220,10 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 48
   store ptr @hf_xmpp_id, ptr %i.i, align 16
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 56
-  store i16 256, ptr %i.j, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 58
+  store i64 256, ptr %i.j, align 8
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 64
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 80
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.k, i8 0, i64 22, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.k, i8 0, i64 16, i1 false)
   store ptr @.str.9, ptr %i.l, align 16
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 88
   store ptr @hf_xmpp_to, ptr %i.m, align 8
@@ -234,9 +234,7 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 128
   store ptr @hf_xmpp_type, ptr %i.p, align 16
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 136
-  store i16 256, ptr %i.q, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 138
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %6, i8 0, i64 6, i1 false)
+  store i64 256, ptr %i.q, align 8
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 144
   store ptr @xmpp_val_enum_list, ptr %i.r, align 16
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 152
@@ -249,9 +247,7 @@ bb.a:
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 208
   store ptr @hf_xmpp_presence_show, ptr %i.v, align 16
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 216
-  store i16 256, ptr %i.w, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 218
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %7, i8 0, i64 6, i1 false)
+  store i64 256, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 224
   store ptr @xmpp_val_enum_list, ptr %i.x, align 16
   %i.y = getelementptr inbounds nuw i8, ptr %4, i64 232
@@ -488,7 +484,7 @@ declare i32 @g_hash_table_insert(ptr noundef, ptr noundef, ptr noundef) local_un
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define hidden void @xmpp_message(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca [6 x %struct._xmpp_attr_info], align 16 ; 24 uses
+  %4 = alloca [6 x %struct._xmpp_attr_info], align 16 ; 23 uses
   %5 = alloca [9 x %struct._xmpp_elem_info], align 16 ; 36 uses
   %i.a = getelementptr i8, ptr %2, i64 416        ; 6 uses
   %i.b = load ptr, ptr %i.a, align 8
@@ -504,10 +500,10 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 48
   store ptr @hf_xmpp_id, ptr %i.g, align 16
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 56
-  store i16 256, ptr %i.h, align 8
-  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 58
+  store i64 256, ptr %i.h, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %4, i64 64
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 80
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.i, i8 0, i64 22, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
   store ptr @.str.9, ptr %i.j, align 16
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 88
   store ptr @hf_xmpp_to, ptr %i.k, align 8
@@ -518,9 +514,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 128
   store ptr @hf_xmpp_type, ptr %i.n, align 16
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 136
-  store i16 256, ptr %i.o, align 8
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 138
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %6, i8 0, i64 6, i1 false)
+  store i64 256, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 144
   store ptr @xmpp_val_enum_list, ptr %i.p, align 16
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 152
@@ -533,9 +527,9 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 208
   store ptr @hf_xmpp_message_chatstate, ptr %i.t, align 16
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 216
-  store i16 256, ptr %i.u, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %4, i64 218
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.v, i8 0, i64 22, i1 false)
+  store i64 256, ptr %i.u, align 8
+  %i.v = getelementptr inbounds nuw i8, ptr %4, i64 224
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.v, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #4
   store i64 2, ptr %5, align 16
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 8

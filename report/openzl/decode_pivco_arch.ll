@@ -100,15 +100,15 @@ bb.a:
   %9 = alloca %struct.MergeSource, align 8        ; 5 uses
   store ptr %4, ptr %8, align 8, !tbaa !15, !alias.scope !31
   %i.a = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %10 = getelementptr inbounds nuw i8, ptr %8, i64 16
   store i64 0, ptr %i.a, align 8, !alias.scope !31
+  %10 = getelementptr inbounds nuw i8, ptr %8, i64 16
   store i64 %5, ptr %10, align 8, !tbaa !16, !alias.scope !31
   %i.b = getelementptr inbounds nuw i8, ptr %8, i64 24
   store i64 0, ptr %i.b, align 8, !tbaa !17, !alias.scope !31
   store ptr %6, ptr %9, align 8, !tbaa !15, !alias.scope !32
   %i.c = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %11 = getelementptr inbounds nuw i8, ptr %9, i64 16
   store i64 0, ptr %i.c, align 8, !alias.scope !32
+  %11 = getelementptr inbounds nuw i8, ptr %9, i64 16
   store i64 %7, ptr %11, align 8, !tbaa !16, !alias.scope !32
   %i.d = getelementptr inbounds nuw i8, ptr %9, i64 24
   store i64 0, ptr %i.d, align 8, !tbaa !17, !alias.scope !32
@@ -132,8 +132,8 @@ bb.a:
   store i64 0, ptr %i.d, align 8, !tbaa !17, !alias.scope !37
   store ptr %6, ptr %9, align 8, !tbaa !15, !alias.scope !39
   %i.e = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %10 = getelementptr inbounds nuw i8, ptr %9, i64 16
   store i64 0, ptr %i.e, align 8, !alias.scope !39
+  %10 = getelementptr inbounds nuw i8, ptr %9, i64 16
   store i64 %7, ptr %10, align 8, !tbaa !16, !alias.scope !39
   %i.f = getelementptr inbounds nuw i8, ptr %9, i64 24
   store i64 0, ptr %i.f, align 8, !tbaa !17, !alias.scope !39

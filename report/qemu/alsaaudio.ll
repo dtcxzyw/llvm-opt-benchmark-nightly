@@ -202,7 +202,7 @@ bb.a:
   %i.g = alloca i32, align 4                      ; 6 uses
   %i.h = alloca i32, align 4                      ; 5 uses
   %i.i = alloca i32, align 4                      ; 6 uses
-  %5 = alloca %struct.audsettings, align 4        ; 5 uses
+  %5 = alloca %struct.audsettings, align 4        ; 7 uses
   %i.j = select i1 %0, ptr @.str.10, ptr @.str.11 ; 12 uses
   %.in.v = select i1 %0, i64 24, i64 32
   %.in = getelementptr inbounds nuw i8, ptr %4, i64 %.in.v
@@ -452,8 +452,12 @@ bb.al:                                            ; preds = %bb.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #11
   %i.ch = load i32, ptr %i.b, align 4
   store i32 %i.ch, ptr %5, align 4
-  %i.ci = getelementptr inbounds nuw i8, ptr %5, i64 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.ci, i8 0, i64 12, i1 false)
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i32 0, ptr %6, align 4
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i32 0, ptr %7, align 4
+  %i.ci = getelementptr inbounds nuw i8, ptr %5, i64 12
+  store i32 0, ptr %i.ci, align 4
   %i.cj = load ptr, ptr %i.a, align 8
   %i.ck = call i32 @audio_buffer_frames(ptr noundef nonnull %i.k, ptr noundef nonnull %5, i32 noundef %i.cg) #11
   %i.cl = sext i32 %i.ck to i64

@@ -81,20 +81,20 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !58
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !55
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !58
-  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !58
+  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !55
+  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !55
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !58
+  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !55
   %.sroa.26.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !58
+  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !55
   %.sroa.22.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !58
+  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !55
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !58
+  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !55
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !58
+  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !55
   br label %bb.f
 
 .lr.ph:                                           ; preds = %bb.a
@@ -184,7 +184,7 @@ b2Normalize.exit:                                 ; preds = %bb.d, %bb.e
   %.sroa.012.0.i = phi <2 x float> [ %i.bb, %bb.e ], [ zeroinitializer, %bb.d ]
   store <2 x float> %.sroa.012.0.i, ptr %i.ar, align 4, !tbaa !20
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.k
-  br i1 %exitcond.not, label %.lr.ph.i, label %bb.d, !llvm.loop !57
+  br i1 %exitcond.not, label %.lr.ph.i, label %bb.d, !llvm.loop !54
 
 bb.f:                                             ; preds = %b2ComputePolygonCentroid.exit, %bb.b
   ret void
@@ -194,33 +194,33 @@ bb.f:                                             ; preds = %b2ComputePolygonCen
 define void @b2MakeSquare(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b2Polygon) align 4 captures(none) initializes((0, 144)) %0, float noundef %1) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.a, i8 0, i64 96, i1 false), !alias.scope !61
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.a, i8 0, i64 96, i1 false), !alias.scope !58
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 4, ptr %i.b, align 4, !tbaa !19, !alias.scope !61
+  store i32 4, ptr %i.b, align 4, !tbaa !19, !alias.scope !58
   %i.c = fneg float %1                            ; 4 uses
-  store float %i.c, ptr %0, align 4, !tbaa !20, !alias.scope !61
+  store float %i.c, ptr %0, align 4, !tbaa !20, !alias.scope !58
   %.sroa.214.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store float %i.c, ptr %.sroa.214.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store float %i.c, ptr %.sroa.214.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store float %1, ptr %i.d, align 4, !tbaa !20, !alias.scope !61
+  store float %1, ptr %i.d, align 4, !tbaa !20, !alias.scope !58
   %.sroa.212.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store float %i.c, ptr %.sroa.212.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store float %i.c, ptr %.sroa.212.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %1, ptr %i.e, align 4, !tbaa !20, !alias.scope !61
+  store float %1, ptr %i.e, align 4, !tbaa !20, !alias.scope !58
   %.sroa.210.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store float %1, ptr %.sroa.210.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store float %1, ptr %.sroa.210.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store float %i.c, ptr %i.f, align 4, !tbaa !20, !alias.scope !61
+  store float %i.c, ptr %i.f, align 4, !tbaa !20, !alias.scope !58
   %.sroa.28.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store float %1, ptr %.sroa.28.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store float %1, ptr %.sroa.28.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %.sroa.26.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %.sroa.22.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !61
+  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !58
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !61
+  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !58
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !61
+  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !58
   ret void
 }
 
@@ -233,36 +233,36 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite, inaccessiblemem: readwrite) uwtable
 define void @b2MakeOffsetPolygon(ptr dead_on_unwind noalias nofree writable sret(%struct.b2Polygon) align 4 captures(none) initializes((0, 144)) %0, ptr nofree noundef readonly captures(none) %1, <2 x float> %2, <2 x float> %3) local_unnamed_addr #6 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !68)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !65)
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !17, !noalias !68 ; 5 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !17, !noalias !65 ; 5 uses
   %i.c = icmp slt i32 %i.b, 3
   br i1 %i.c, label %bb.b, label %.new
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !69
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !66
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !69
-  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !69
+  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !66
+  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !66
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !69
+  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !66
   %.sroa.26.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i.i, align 4, !tbaa !20, !alias.scope !69
+  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i.i, align 4, !tbaa !20, !alias.scope !66
   %.sroa.22.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i.i, align 4, !tbaa !20, !alias.scope !69
+  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i.i, align 4, !tbaa !20, !alias.scope !66
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !69
+  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !66
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !69
+  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !66
   br label %b2MakeOffsetRoundedPolygon.exit
 
 .new:                                             ; preds = %bb.a
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(144) %0, i8 0, i64 136, i1 false), !alias.scope !68
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(144) %0, i8 0, i64 136, i1 false), !alias.scope !65
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 %i.b, ptr %i.i, align 4, !tbaa !19, !alias.scope !68
+  store i32 %i.b, ptr %i.i, align 4, !tbaa !19, !alias.scope !65
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store float 0.000000e+00, ptr %i.j, align 4, !tbaa !21, !alias.scope !68
+  store float 0.000000e+00, ptr %i.j, align 4, !tbaa !21, !alias.scope !65
   %wide.trip.count.i = zext nneg i32 %i.b to i64  ; 4 uses
   %xtraiter = and i64 %wide.trip.count.i, 1
   %unroll_iter = and i64 %wide.trip.count.i, 2147483646
@@ -279,7 +279,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.assume(i1 %lcmp.mod13)
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next.i.1
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv.next.i.1
-  %i.o = load <2 x float>, ptr %i.n, align 4, !noalias !68 ; 2 uses
+  %i.o = load <2 x float>, ptr %i.n, align 4, !noalias !65 ; 2 uses
   %i.p = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> zeroinitializer
   %i.q = fmul <2 x float> %3, %i.p                ; 2 uses
   %i.r = shufflevector <2 x float> %3, <2 x float> poison, <2 x i32> <i32 1, i32 0>
@@ -289,7 +289,7 @@ bb.b:                                             ; preds = %bb.a
   %i.v = fadd <2 x float> %i.q, %i.t
   %i.w = shufflevector <2 x float> %i.u, <2 x float> %i.v, <2 x i32> <i32 0, i32 3>
   %i.x = fadd <2 x float> %2, %i.w
-  store <2 x float> %i.x, ptr %i.m, align 4, !tbaa !20, !alias.scope !68
+  store <2 x float> %i.x, ptr %i.m, align 4, !tbaa !20, !alias.scope !65
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.unr-lcssa, %.epil.preheader
@@ -301,7 +301,7 @@ bb.c:                                             ; preds = %bb.c, %.new
   %niter = phi i64 [ 0, %.new ], [ %niter.next.1, %bb.c ]
   %i.z = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.i
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv.i
-  %i.ab = load <2 x float>, ptr %i.aa, align 4, !noalias !68 ; 2 uses
+  %i.ab = load <2 x float>, ptr %i.aa, align 4, !noalias !65 ; 2 uses
   %i.ac = shufflevector <2 x float> %i.ab, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ad = fmul <2 x float> %3, %i.ac              ; 2 uses
   %i.ae = shufflevector <2 x float> %i.ab, <2 x float> poison, <2 x i32> <i32 1, i32 1>
@@ -310,11 +310,11 @@ bb.c:                                             ; preds = %bb.c, %.new
   %i.ah = fadd <2 x float> %i.ad, %i.af
   %i.ai = shufflevector <2 x float> %i.ag, <2 x float> %i.ah, <2 x i32> <i32 0, i32 3>
   %i.aj = fadd <2 x float> %2, %i.ai
-  store <2 x float> %i.aj, ptr %i.z, align 4, !tbaa !20, !alias.scope !68
+  store <2 x float> %i.aj, ptr %i.z, align 4, !tbaa !20, !alias.scope !65
   %indvars.iv.next.i = or disjoint i64 %indvars.iv.i, 1 ; 2 uses
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next.i
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %indvars.iv.next.i
-  %i.am = load <2 x float>, ptr %i.al, align 4, !noalias !68 ; 2 uses
+  %i.am = load <2 x float>, ptr %i.al, align 4, !noalias !65 ; 2 uses
   %i.an = shufflevector <2 x float> %i.am, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ao = fmul <2 x float> %3, %i.an              ; 2 uses
   %i.ap = shufflevector <2 x float> %i.am, <2 x float> poison, <2 x i32> <i32 1, i32 1>
@@ -323,18 +323,18 @@ bb.c:                                             ; preds = %bb.c, %.new
   %i.as = fadd <2 x float> %i.ao, %i.aq
   %i.at = shufflevector <2 x float> %i.ar, <2 x float> %i.as, <2 x i32> <i32 0, i32 3>
   %i.au = fadd <2 x float> %2, %i.at
-  store <2 x float> %i.au, ptr %i.ak, align 4, !tbaa !20, !alias.scope !68
+  store <2 x float> %i.au, ptr %i.ak, align 4, !tbaa !20, !alias.scope !65
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 3 uses
   %niter.next.1 = add nuw nsw i64 %niter, 2       ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %.lr.ph.i.unr-lcssa, label %bb.c, !llvm.loop !1
 
 .lr.ph.i.i:                                       ; preds = %b2Normalize.exit.i
-  %.sroa.013.0.copyload.i.i = load <2 x float>, ptr %0, align 4, !tbaa !20, !alias.scope !68 ; 3 uses
+  %.sroa.013.0.copyload.i.i = load <2 x float>, ptr %0, align 4, !tbaa !20, !alias.scope !65 ; 3 uses
   %i.av = add nsw i32 %i.b, -1
   %wide.trip.count.i.i = zext nneg i32 %i.av to i64
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.pre.i.i = load <2 x float>, ptr %.phi.trans.insert.i.i, align 4, !alias.scope !68
+  %.pre.i.i = load <2 x float>, ptr %.phi.trans.insert.i.i, align 4, !alias.scope !65
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.d, %.lr.ph.i.i
@@ -344,7 +344,7 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i.i
   %.052.i.i = phi float [ 0.000000e+00, %.lr.ph.i.i ], [ %i.bl, %bb.d ]
   %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1 ; 3 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next.i.i
-  %i.ay = load <2 x float>, ptr %i.ax, align 4, !alias.scope !68 ; 2 uses
+  %i.ay = load <2 x float>, ptr %i.ax, align 4, !alias.scope !65 ; 2 uses
   %i.az = fsub <2 x float> %i.aw, %.sroa.013.0.copyload.i.i ; 2 uses
   %i.ba = fsub <2 x float> %i.ay, %.sroa.013.0.copyload.i.i ; 2 uses
   %i.bb = shufflevector <2 x float> %i.ba, <2 x float> poison, <2 x i32> <i32 1, i32 0>
@@ -370,7 +370,7 @@ b2ComputePolygonCentroid.exit.i:                  ; preds = %bb.d
   %i.bp = shufflevector <2 x float> %i.bo, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bq = fmul <2 x float> %i.bp, %i.bk
   %i.br = fadd <2 x float> %.sroa.013.0.copyload.i.i, %i.bq
-  store <2 x float> %i.br, ptr %i.bm, align 4, !tbaa !20, !alias.scope !68
+  store <2 x float> %i.br, ptr %i.bm, align 4, !tbaa !20, !alias.scope !65
   br label %b2MakeOffsetRoundedPolygon.exit
 
 bb.e:                                             ; preds = %b2Normalize.exit.i, %.lr.ph.i
@@ -380,8 +380,8 @@ bb.e:                                             ; preds = %b2Normalize.exit.i,
   %i.bt = select i1 %i.bs, i64 %indvars.iv.next38.i, i64 0
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.bt
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv37.i
-  %i.bw = load <2 x float>, ptr %i.bu, align 4, !alias.scope !68
-  %i.bx = load <2 x float>, ptr %i.bv, align 4, !alias.scope !68
+  %i.bw = load <2 x float>, ptr %i.bu, align 4, !alias.scope !65
+  %i.bx = load <2 x float>, ptr %i.bv, align 4, !alias.scope !65
   %i.by = getelementptr inbounds nuw [8 x i8], ptr %i.y, i64 %indvars.iv37.i
   %i.bz = fsub <2 x float> %i.bw, %i.bx           ; 4 uses
   %i.ca = fmul <2 x float> %i.bz, %i.bz
@@ -401,7 +401,7 @@ bb.f:                                             ; preds = %bb.e
 
 b2Normalize.exit.i:                               ; preds = %bb.f, %bb.e
   %.sroa.012.0.i.i = phi <2 x float> [ %i.ci, %bb.f ], [ zeroinitializer, %bb.e ]
-  store <2 x float> %.sroa.012.0.i.i, ptr %i.by, align 4, !tbaa !20, !alias.scope !68
+  store <2 x float> %.sroa.012.0.i.i, ptr %i.by, align 4, !tbaa !20, !alias.scope !65
   %exitcond41.not.i = icmp eq i64 %indvars.iv.next38.i, %wide.trip.count.i
   br i1 %exitcond41.not.i, label %.lr.ph.i.i, label %bb.e, !llvm.loop !2
 
@@ -419,20 +419,20 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !74
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.d, i8 0, i64 96, i1 false), !alias.scope !71
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !74
-  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !74
+  store i32 4, ptr %i.e, align 4, !tbaa !19, !alias.scope !71
+  store <4 x float> <float -5.000000e-01, float -5.000000e-01, float 5.000000e-01, float -5.000000e-01>, ptr %0, align 4, !tbaa !20, !alias.scope !71
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !74
+  store <4 x float> <float 5.000000e-01, float 5.000000e-01, float -5.000000e-01, float 5.000000e-01>, ptr %i.f, align 4, !tbaa !20, !alias.scope !71
   %.sroa.26.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !74
+  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !71
   %.sroa.22.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !74
+  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i.i, align 4, !tbaa !20, !alias.scope !71
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 136
-  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !74
+  store float 0.000000e+00, ptr %i.g, align 4, !tbaa !21, !alias.scope !71
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !74
+  store i64 0, ptr %i.h, align 4, !tbaa !20, !alias.scope !71
   br label %bb.g
 
 .new:                                             ; preds = %bb.a
@@ -629,33 +629,33 @@ bb.a:
 define void @b2MakeRoundedBox(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.b2Polygon) align 4 captures(none) initializes((0, 144)) %0, float noundef %1, float noundef %2, float noundef %3) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.a, i8 0, i64 96, i1 false), !alias.scope !77
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(96) %i.a, i8 0, i64 96, i1 false), !alias.scope !74
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 140
-  store i32 4, ptr %i.b, align 4, !tbaa !19, !alias.scope !77
+  store i32 4, ptr %i.b, align 4, !tbaa !19, !alias.scope !74
   %i.c = fneg float %1                            ; 2 uses
   %i.d = fneg float %2                            ; 2 uses
-  store float %i.c, ptr %0, align 4, !tbaa !20, !alias.scope !77
+  store float %i.c, ptr %0, align 4, !tbaa !20, !alias.scope !74
   %.sroa.214.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store float %i.d, ptr %.sroa.214.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store float %i.d, ptr %.sroa.214.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store float %1, ptr %i.e, align 4, !tbaa !20, !alias.scope !77
+  store float %1, ptr %i.e, align 4, !tbaa !20, !alias.scope !74
   %.sroa.212.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store float %i.d, ptr %.sroa.212.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store float %i.d, ptr %.sroa.212.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %1, ptr %i.f, align 4, !tbaa !20, !alias.scope !77
+  store float %1, ptr %i.f, align 4, !tbaa !20, !alias.scope !74
   %.sroa.210.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store float %2, ptr %.sroa.210.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store float %2, ptr %.sroa.210.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store float %i.c, ptr %i.g, align 4, !tbaa !20, !alias.scope !77
+  store float %i.c, ptr %i.g, align 4, !tbaa !20, !alias.scope !74
   %.sroa.28.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store float %2, ptr %.sroa.28.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store float %2, ptr %.sroa.28.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %.sroa.26.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store <2 x float> <float -1.000000e+00, float 1.000000e+00>, ptr %.sroa.26.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %.sroa.22.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !77
+  store <2 x float> <float 1.000000e+00, float -1.000000e+00>, ptr %.sroa.22.0..sroa_idx.i, align 4, !tbaa !20, !alias.scope !74
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store i64 0, ptr %i.i, align 4, !tbaa !20, !alias.scope !77
+  store i64 0, ptr %i.i, align 4, !tbaa !20, !alias.scope !74
   store float %3, ptr %i.h, align 4, !tbaa !21
   ret void
 }
@@ -839,7 +839,7 @@ bb.a:
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
 define void @b2TransformPolygon(ptr dead_on_unwind noalias nofree writable sret(%struct.b2Polygon) align 4 captures(none) initializes((0, 144)) %0, <2 x float> %1, <2 x float> %2, ptr nofree noundef readonly captures(none) %3) local_unnamed_addr #3 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(144) %0, ptr noundef nonnull align 4 dereferenceable(144) %3, i64 144, i1 false), !tbaa.struct !79
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(144) %0, ptr noundef nonnull align 4 dereferenceable(144) %3, i64 144, i1 false), !tbaa.struct !76
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 140
   %i.b = load i32, ptr %i.a, align 4, !tbaa !19   ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
@@ -892,7 +892,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   store <2 x float> %i.aj, ptr %i.ab, align 4, !tbaa !20
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !78
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !75
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
@@ -1128,7 +1128,7 @@ b2Normalize.exit:                                 ; preds = %bb.f, %bb.g
   store <2 x float> %i.cj, ptr %i.cf, align 8, !tbaa !20
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %bb.f, !llvm.loop !80
+  br i1 %exitcond.not, label %.loopexit, label %bb.f, !llvm.loop !77
 
 .loopexit:                                        ; preds = %b2Normalize.exit
   %i.ck = icmp sgt i32 %i.b, 2
@@ -1149,7 +1149,7 @@ b2Normalize.exit:                                 ; preds = %bb.f, %bb.g
   %.sroa.039.0.lcssa = phi <2 x float> [ zeroinitializer, %.loopexit ], [ zeroinitializer, %.preheader ], [ zeroinitializer, %.preheader150 ], [ %i.du, %bb.h ]
   %i.cn = phi <2 x float> [ zeroinitializer, %.preheader ], [ %i.bu, %.loopexit ], [ zeroinitializer, %.preheader150 ], [ %.sroa.031.0.copyload185, %bb.h ]
   %i.co = fmul float %1, %.092.lcssa              ; 2 uses
-  store float %i.co, ptr %2, align 8, !tbaa !84
+  store float %i.co, ptr %2, align 8, !tbaa !81
   %i.cp = fdiv float 1.000000e+00, %.092.lcssa
   %i.cq = insertelement <2 x float> poison, float %i.cp, i64 0
   %i.cr = shufflevector <2 x float> %i.cq, <2 x float> poison, <2 x i32> zeroinitializer
@@ -1166,7 +1166,7 @@ b2Normalize.exit:                                 ; preds = %bb.f, %bb.g
   %i.cw = fmul float %i.co, %i.cv
   %i.cx = fsub float %i.cu, %i.cw
   %.12..12..12..12..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 12
-  store float %i.cx, ptr %.12..12..12..12..sroa_idx, align 4, !tbaa !85
+  store float %i.cx, ptr %.12..12..12..12..sroa_idx, align 4, !tbaa !82
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   %.0..0..0..0..fca.0.load.pre = load <2 x float>, ptr %2, align 8
   %.8..8..8..8..fca.1.gep.sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -1220,7 +1220,7 @@ bb.h:                                             ; preds = %.lr.ph159, %bb.h
   %i.ef = fmul float %i.ed, %i.ee
   %i.eg = fadd float %.093156, %i.ef              ; 2 uses
   %exitcond171.not = icmp eq i64 %indvars.iv.next168, %wide.trip.count170
-  br i1 %exitcond171.not, label %._crit_edge, label %bb.h, !llvm.loop !81
+  br i1 %exitcond171.not, label %._crit_edge, label %bb.h, !llvm.loop !78
 
 bb.i:                                             ; preds = %._crit_edge, %bb.c, %bb.b
   %.8..8..8..fca.1.load = phi <2 x float> [ %.8..8..8..8..fca.1.load.pre, %._crit_edge ], [ %.sroa.3.12.vec.insert.i, %bb.c ], [ %.sroa.4.12.vec.insert.i, %bb.b ]
@@ -1403,7 +1403,7 @@ bb.a:
 define hidden { <2 x float>, <2 x float> } @b2ComputeFatShapeAABB(ptr nofree noundef readonly captures(none) %0, <2 x float> %1, <2 x float> %2, float noundef %3) local_unnamed_addr #10 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !93
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !90
   switch i32 %i.b, label %bb.g [
     i32 1, label %bb.b
     i32 0, label %bb.c
@@ -1806,13 +1806,13 @@ b2GetLengthAndNormalize.exit:                     ; preds = %bb.a
 b2GetLengthAndNormalize.exit.thread:              ; preds = %bb.a, %b2GetLengthAndNormalize.exit
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.h = load float, ptr %i.g, align 4, !tbaa !28 ; 3 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !100)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !100
-  %i.i = load <2 x float>, ptr %2, align 4, !noalias !100 ; 3 uses
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !97)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !97
+  %i.i = load <2 x float>, ptr %2, align 4, !noalias !97 ; 3 uses
   %i.j = fsub <2 x float> %i.i, %.sroa.079.0.copyload ; 6 uses
   %i.k = fmul float %i.h, %i.h                    ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.m = load <2 x float>, ptr %i.l, align 4, !noalias !100 ; 4 uses
+  %i.m = load <2 x float>, ptr %i.l, align 4, !noalias !97 ; 4 uses
   %i.n = fmul <2 x float> %i.m, %i.m
   %i.o = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %i.n) ; 2 uses
   %i.p = fcmp ogt float %i.o, f0x057A0000
@@ -1848,20 +1848,20 @@ b2GetLengthAndNormalize.exit.thread.i:            ; preds = %b2GetLengthAndNorma
 
 bb.b:                                             ; preds = %b2GetLengthAndNormalize.exit.thread.i
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %i.i, ptr %i.aj, align 4, !tbaa !20, !alias.scope !100
+  store <2 x float> %i.i, ptr %i.aj, align 4, !tbaa !20, !alias.scope !97
   br label %.sink.split.i
 
 bb.c:                                             ; preds = %b2GetLengthAndNormalize.exit.i
   %i.ak = fneg float %i.x
   %i.al = fsub float %i.k, %i.ae
-  %i.am = tail call float @sqrtf(float noundef %i.al) #19, !noalias !100
+  %i.am = tail call float @sqrtf(float noundef %i.al) #19, !noalias !97
   %i.an = fsub float %i.ak, %i.am                 ; 5 uses
   %i.ao = fcmp olt float %i.an, 0.000000e+00
   br i1 %i.ao, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.aq = load float, ptr %i.ap, align 4, !tbaa !15, !noalias !100
+  %i.aq = load float, ptr %i.ap, align 4, !tbaa !15, !noalias !97
   %i.ar = fmul float %sqrt.i.i, %i.aq
   %i.as = fcmp olt float %i.ar, %i.an
   br i1 %i.as, label %bb.e, label %bb.g
@@ -1874,7 +1874,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %i.i, ptr %i.aw, align 4, !tbaa !20, !alias.scope !100
+  store <2 x float> %i.i, ptr %i.aw, align 4, !tbaa !20, !alias.scope !97
   br label %.sink.split.i
 
 bb.g:                                             ; preds = %bb.d
@@ -1884,7 +1884,7 @@ bb.g:                                             ; preds = %bb.d
   %i.ba = fadd float %i.v, %i.az                  ; 3 uses
   %i.bb = fdiv float %i.an, %sqrt.i.i
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %i.bb, ptr %i.bc, align 4, !tbaa !35, !alias.scope !100
+  store float %i.bb, ptr %i.bc, align 4, !tbaa !35, !alias.scope !97
   %i.bd = fmul float %i.ay, %i.ay
   %i.be = fmul float %i.ba, %i.ba
   %i.bf = fadd float %i.bd, %i.be                 ; 2 uses
@@ -1902,18 +1902,18 @@ bb.h:                                             ; preds = %bb.g
 
 b2Normalize.exit.i:                               ; preds = %bb.h, %bb.g
   %.sroa.012.0.i.i = phi <2 x float> [ %.sroa.012.4.vec.insert.i.i, %bb.h ], [ zeroinitializer, %bb.g ] ; 2 uses
-  store <2 x float> %.sroa.012.0.i.i, ptr %0, align 4, !tbaa !20, !alias.scope !100
+  store <2 x float> %.sroa.012.0.i.i, ptr %0, align 4, !tbaa !20, !alias.scope !97
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.bl = insertelement <2 x float> poison, float %i.h, i64 0
   %i.bm = shufflevector <2 x float> %i.bl, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bn = fmul <2 x float> %i.bm, %.sroa.012.0.i.i
   %i.bo = fadd <2 x float> %.sroa.079.0.copyload, %i.bn
-  store <2 x float> %i.bo, ptr %i.bk, align 4, !tbaa !20, !alias.scope !100
+  store <2 x float> %i.bo, ptr %i.bk, align 4, !tbaa !20, !alias.scope !97
   br label %.sink.split.i
 
 .sink.split.i:                                    ; preds = %b2Normalize.exit.i, %bb.f, %bb.b
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 1, ptr %i.bp, align 4, !tbaa !36, !alias.scope !100
+  store i8 1, ptr %i.bp, align 4, !tbaa !36, !alias.scope !97
   br label %b2RayCastCircle.exit
 
 bb.i:                                             ; preds = %b2GetLengthAndNormalize.exit
@@ -1947,8 +1947,8 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.cj, label %bb.k, label %bb.s
 
 bb.k:                                             ; preds = %bb.j
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !101)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !101
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !98)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !98
   %i.ck = fmul <2 x float> %.sroa.057.0.copyload, %.sroa.057.0.copyload
   %i.cl = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %i.ck) ; 2 uses
   %i.cm = fcmp ogt float %i.cl, f0x057A0000
@@ -1982,20 +1982,20 @@ b2GetLengthAndNormalize.exit.thread.i171:         ; preds = %bb.k
 
 bb.l:                                             ; preds = %b2GetLengthAndNormalize.exit.thread.i171
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %.sroa.058.0.copyload, ptr %i.de, align 4, !tbaa !20, !alias.scope !101
+  store <2 x float> %.sroa.058.0.copyload, ptr %i.de, align 4, !tbaa !20, !alias.scope !98
   br label %.sink.split.i172
 
 bb.m:                                             ; preds = %b2GetLengthAndNormalize.exit.i173
   %i.df = fneg float %i.cs
   %i.dg = fsub float %i.ch, %i.cz
-  %i.dh = tail call float @sqrtf(float noundef %i.dg) #19, !noalias !101
+  %i.dh = tail call float @sqrtf(float noundef %i.dg) #19, !noalias !98
   %i.di = fsub float %i.df, %i.dh                 ; 5 uses
   %i.dj = fcmp olt float %i.di, 0.000000e+00
   br i1 %i.dj, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.dk = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.dl = load float, ptr %i.dk, align 4, !tbaa !15, !noalias !101
+  %i.dl = load float, ptr %i.dk, align 4, !tbaa !15, !noalias !98
   %i.dm = fmul float %sqrt.i.i174, %i.dl
   %i.dn = fcmp olt float %i.dm, %i.di
   br i1 %i.dn, label %bb.o, label %bb.q
@@ -2008,7 +2008,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 
 bb.p:                                             ; preds = %bb.o
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %.sroa.058.0.copyload, ptr %i.dr, align 4, !tbaa !20, !alias.scope !101
+  store <2 x float> %.sroa.058.0.copyload, ptr %i.dr, align 4, !tbaa !20, !alias.scope !98
   br label %.sink.split.i172
 
 bb.q:                                             ; preds = %bb.n
@@ -2018,7 +2018,7 @@ bb.q:                                             ; preds = %bb.n
   %i.dv = fadd float %i.bs, %i.du                 ; 3 uses
   %i.dw = fdiv float %i.di, %sqrt.i.i174
   %i.dx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %i.dw, ptr %i.dx, align 4, !tbaa !35, !alias.scope !101
+  store float %i.dw, ptr %i.dx, align 4, !tbaa !35, !alias.scope !98
   %i.dy = fmul float %i.dt, %i.dt
   %i.dz = fmul float %i.dv, %i.dv
   %i.ea = fadd float %i.dy, %i.dz                 ; 2 uses
@@ -2036,18 +2036,18 @@ bb.r:                                             ; preds = %bb.q
 
 b2Normalize.exit.i175:                            ; preds = %bb.r, %bb.q
   %.sroa.012.0.i.i176 = phi <2 x float> [ %.sroa.012.4.vec.insert.i.i183, %bb.r ], [ zeroinitializer, %bb.q ] ; 2 uses
-  store <2 x float> %.sroa.012.0.i.i176, ptr %0, align 4, !tbaa !20, !alias.scope !101
+  store <2 x float> %.sroa.012.0.i.i176, ptr %0, align 4, !tbaa !20, !alias.scope !98
   %i.ef = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.eg = insertelement <2 x float> poison, float %i.bv, i64 0
   %i.eh = shufflevector <2 x float> %i.eg, <2 x float> poison, <2 x i32> zeroinitializer
   %i.ei = fmul <2 x float> %i.eh, %.sroa.012.0.i.i176
   %i.ej = fadd <2 x float> %.sroa.079.0.copyload, %i.ei
-  store <2 x float> %i.ej, ptr %i.ef, align 4, !tbaa !20, !alias.scope !101
+  store <2 x float> %i.ej, ptr %i.ef, align 4, !tbaa !20, !alias.scope !98
   br label %.sink.split.i172
 
 .sink.split.i172:                                 ; preds = %b2Normalize.exit.i175, %bb.p, %bb.l
   %i.ek = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 1, ptr %i.ek, align 4, !tbaa !36, !alias.scope !101
+  store i8 1, ptr %i.ek, align 4, !tbaa !36, !alias.scope !98
   br label %b2RayCastCircle.exit
 
 bb.s:                                             ; preds = %bb.j
@@ -2055,8 +2055,8 @@ bb.s:                                             ; preds = %bb.j
   br i1 %i.el, label %bb.t, label %bb.ab
 
 bb.t:                                             ; preds = %bb.s
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !102)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !102
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !99)
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %0, i8 0, i64 28, i1 false), !alias.scope !99
   %i.em = fsub <2 x float> %.sroa.058.0.copyload, %.sroa.075.0.copyload ; 6 uses
   %i.en = fmul <2 x float> %.sroa.057.0.copyload, %.sroa.057.0.copyload
   %i.eo = tail call reassoc float @llvm.vector.reduce.fadd.v2f32(float -0.000000e+00, <2 x float> %i.en) ; 2 uses
@@ -2093,20 +2093,20 @@ b2GetLengthAndNormalize.exit.thread.i192:         ; preds = %bb.t
 
 bb.u:                                             ; preds = %b2GetLengthAndNormalize.exit.thread.i192
   %i.fj = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %.sroa.058.0.copyload, ptr %i.fj, align 4, !tbaa !20, !alias.scope !102
+  store <2 x float> %.sroa.058.0.copyload, ptr %i.fj, align 4, !tbaa !20, !alias.scope !99
   br label %.sink.split.i193
 
 bb.v:                                             ; preds = %b2GetLengthAndNormalize.exit.i194
   %i.fk = fneg float %i.ex
   %i.fl = fsub float %i.ch, %i.fe
-  %i.fm = tail call float @sqrtf(float noundef %i.fl) #19, !noalias !102
+  %i.fm = tail call float @sqrtf(float noundef %i.fl) #19, !noalias !99
   %i.fn = fsub float %i.fk, %i.fm                 ; 5 uses
   %i.fo = fcmp olt float %i.fn, 0.000000e+00
   br i1 %i.fo, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
   %i.fp = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.fq = load float, ptr %i.fp, align 4, !tbaa !15, !noalias !102
+  %i.fq = load float, ptr %i.fp, align 4, !tbaa !15, !noalias !99
   %i.fr = fmul float %sqrt.i.i195, %i.fq
   %i.fs = fcmp olt float %i.fr, %i.fn
   br i1 %i.fs, label %bb.x, label %bb.z
@@ -2119,7 +2119,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
 
 bb.y:                                             ; preds = %bb.x
   %i.fw = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <2 x float> %.sroa.058.0.copyload, ptr %i.fw, align 4, !tbaa !20, !alias.scope !102
+  store <2 x float> %.sroa.058.0.copyload, ptr %i.fw, align 4, !tbaa !20, !alias.scope !99
   br label %.sink.split.i193
 
 bb.z:                                             ; preds = %bb.w
@@ -2129,7 +2129,7 @@ bb.z:                                             ; preds = %bb.w
   %i.ga = fadd float %i.ev, %i.fz                 ; 3 uses
   %i.gb = fdiv float %i.fn, %sqrt.i.i195
   %i.gc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store float %i.gb, ptr %i.gc, align 4, !tbaa !35, !alias.scope !102
+  store float %i.gb, ptr %i.gc, align 4, !tbaa !35, !alias.scope !99
   %i.gd = fmul float %i.fy, %i.fy
   %i.ge = fmul float %i.ga, %i.ga
   %i.gf = fadd float %i.gd, %i.ge                 ; 2 uses
@@ -2147,18 +2147,18 @@ bb.aa:                                            ; preds = %bb.z
 
 b2Normalize.exit.i196:                            ; preds = %bb.aa, %bb.z
   %.sroa.012.0.i.i197 = phi <2 x float> [ %.sroa.012.4.vec.insert.i.i204, %bb.aa ], [ zeroinitializer, %bb.z ] ; 2 uses
-  store <2 x float> %.sroa.012.0.i.i197, ptr %0, align 4, !tbaa !20, !alias.scope !102
+  store <2 x float> %.sroa.012.0.i.i197, ptr %0, align 4, !tbaa !20, !alias.scope !99
   %i.gk = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.gl = insertelement <2 x float> poison, float %i.bv, i64 0
   %i.gm = shufflevector <2 x float> %i.gl, <2 x float> poison, <2 x i32> zeroinitializer
   %i.gn = fmul <2 x float> %i.gm, %.sroa.012.0.i.i197
   %i.go = fadd <2 x float> %.sroa.075.0.copyload, %i.gn
-  store <2 x float> %i.go, ptr %i.gk, align 4, !tbaa !20, !alias.scope !102
+  store <2 x float> %i.go, ptr %i.gk, align 4, !tbaa !20, !alias.scope !99
   br label %.sink.split.i193
 
 .sink.split.i193:                                 ; preds = %b2Normalize.exit.i196, %bb.y, %bb.u
   %i.gp = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 1, ptr %i.gp, align 4, !tbaa !36, !alias.scope !102
+  store i8 1, ptr %i.gp, align 4, !tbaa !36, !alias.scope !99
   br label %b2RayCastCircle.exit
 
 bb.ab:                                            ; preds = %bb.s
@@ -2170,7 +2170,7 @@ bb.ab:                                            ; preds = %bb.s
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i32 0, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !24
   %.sroa.11107.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 1, ptr %.sroa.11107.0..sroa_idx, align 4, !tbaa !103
+  store i8 1, ptr %.sroa.11107.0..sroa_idx, align 4, !tbaa !100
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 25
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.13.0..sroa_idx, i8 0, i64 3, i1 false), !tbaa.struct !37
   br label %b2RayCastCircle.exit
@@ -2307,7 +2307,7 @@ bb.ao:                                            ; preds = %bb.am
   %.sroa.11.0..sroa_idx105 = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i32 0, ptr %.sroa.11.0..sroa_idx105, align 4, !tbaa !24
   %.sroa.11107.0..sroa_idx112 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 1, ptr %.sroa.11107.0..sroa_idx112, align 4, !tbaa !103
+  store i8 1, ptr %.sroa.11107.0..sroa_idx112, align 4, !tbaa !100
   %.sroa.13.0..sroa_idx116 = getelementptr inbounds nuw i8, ptr %0, i64 25
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.13.0..sroa_idx116, i8 0, i64 3, i1 false), !tbaa.struct !37
   br label %b2RayCastCircle.exit
@@ -2452,7 +2452,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.j
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %bb.d, !llvm.loop !104
+  br i1 %exitcond.not, label %._crit_edge, label %bb.d, !llvm.loop !101
 
 bb.d:                                             ; preds = %.lr.ph, %bb.c
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.c ] ; 4 uses
@@ -2730,9 +2730,7 @@ bb.b:                                             ; preds = %bb.a
   %i.q = load i64, ptr %6, align 8, !tbaa !20
   store i64 %i.q, ptr %i.p, align 4, !tbaa !20
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 1, ptr %i.r, align 4, !tbaa !52
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %7, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.r, align 4
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -2790,9 +2788,7 @@ bb.b:                                             ; preds = %bb.a
   %i.q = load i64, ptr %6, align 8, !tbaa !20
   store i64 %i.q, ptr %i.p, align 4, !tbaa !20
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 1, ptr %i.r, align 4, !tbaa !52
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %7, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.r, align 4
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -2853,9 +2849,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = load i64, ptr %6, align 8, !tbaa !20
   store i64 %i.t, ptr %i.s, align 4, !tbaa !20
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 1, ptr %i.u, align 4, !tbaa !52
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %7, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.u, align 4
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -2910,9 +2904,7 @@ bb.b:                                             ; preds = %bb.a
   %i.n = load i64, ptr %6, align 8, !tbaa !20
   store i64 %i.n, ptr %i.m, align 4, !tbaa !20
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 1, ptr %i.o, align 4, !tbaa !52
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %7, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.o, align 4
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -3016,59 +3008,56 @@ attributes #19 = { nounwind }
 !47 = !{i8 0, i8 2}
 !48 = !{!"b2DistanceInput", !38, i64 0, !38, i64 72, !40, i64 144, !29, i64 160}
 !49 = !{!48, !29, i64 160}
-!50 = !{!"b2Plane", !13, i64 0, !12, i64 8}
-!51 = !{!"b2PlaneResult", !50, i64 0, !13, i64 12, !29, i64 20}
-!52 = !{!51, !29, i64 20}
-!53 = distinct !{!53, i1 true, !"b2MakeSquare"}
-!54 = distinct !{!54, !53, !"b2MakeSquare: argument 0"}
-!55 = distinct !{!55, i1 true, !"b2MakeBox"}
-!56 = distinct !{!56, !55, !"b2MakeBox: argument 0"}
-!57 = distinct !{!57, !22}
-!58 = !{!56, !54}
-!59 = distinct !{!59, i1 true, !"b2MakeBox"}
-!60 = distinct !{!60, !59, !"b2MakeBox: argument 0"}
-!61 = !{!60}
-!62 = distinct !{!62, i1 true, !"b2MakeOffsetRoundedPolygon"}
-!63 = distinct !{!63, !62, !"b2MakeOffsetRoundedPolygon: argument 0"}
-!64 = distinct !{!64, i1 true, !"b2MakeSquare"}
-!65 = distinct !{!65, !64, !"b2MakeSquare: argument 0"}
-!66 = distinct !{!66, i1 true, !"b2MakeBox"}
-!67 = distinct !{!67, !66, !"b2MakeBox: argument 0"}
-!68 = !{!63}
-!69 = !{!67, !65, !63}
-!70 = distinct !{!70, i1 true, !"b2MakeSquare"}
-!71 = distinct !{!71, !70, !"b2MakeSquare: argument 0"}
+!50 = distinct !{!50, i1 true, !"b2MakeSquare"}
+!51 = distinct !{!51, !50, !"b2MakeSquare: argument 0"}
+!52 = distinct !{!52, i1 true, !"b2MakeBox"}
+!53 = distinct !{!53, !52, !"b2MakeBox: argument 0"}
+!54 = distinct !{!54, !22}
+!55 = !{!53, !51}
+!56 = distinct !{!56, i1 true, !"b2MakeBox"}
+!57 = distinct !{!57, !56, !"b2MakeBox: argument 0"}
+!58 = !{!57}
+!59 = distinct !{!59, i1 true, !"b2MakeOffsetRoundedPolygon"}
+!60 = distinct !{!60, !59, !"b2MakeOffsetRoundedPolygon: argument 0"}
+!61 = distinct !{!61, i1 true, !"b2MakeSquare"}
+!62 = distinct !{!62, !61, !"b2MakeSquare: argument 0"}
+!63 = distinct !{!63, i1 true, !"b2MakeBox"}
+!64 = distinct !{!64, !63, !"b2MakeBox: argument 0"}
+!65 = !{!60}
+!66 = !{!64, !62, !60}
+!67 = distinct !{!67, i1 true, !"b2MakeSquare"}
+!68 = distinct !{!68, !67, !"b2MakeSquare: argument 0"}
+!69 = distinct !{!69, i1 true, !"b2MakeBox"}
+!70 = distinct !{!70, !69, !"b2MakeBox: argument 0"}
+!71 = !{!70, !68}
 !72 = distinct !{!72, i1 true, !"b2MakeBox"}
 !73 = distinct !{!73, !72, !"b2MakeBox: argument 0"}
-!74 = !{!73, !71}
-!75 = distinct !{!75, i1 true, !"b2MakeBox"}
-!76 = distinct !{!76, !75, !"b2MakeBox: argument 0"}
-!77 = !{!76}
+!74 = !{!73}
+!75 = distinct !{!75, !22}
+!76 = !{i64 0, i64 64, !23, i64 64, i64 64, !23, i64 128, i64 4, !20, i64 132, i64 4, !20, i64 136, i64 4, !20, i64 140, i64 4, !24}
+!77 = distinct !{!77, !22, !79}
 !78 = distinct !{!78, !22}
-!79 = !{i64 0, i64 64, !23, i64 64, i64 64, !23, i64 128, i64 4, !20, i64 132, i64 4, !20, i64 136, i64 4, !20, i64 140, i64 4, !24}
-!80 = distinct !{!80, !22, !82}
-!81 = distinct !{!81, !22}
-!82 = !{!"llvm.loop.peeled.count", i32 1}
-!83 = !{!"b2MassData", !12, i64 0, !13, i64 4, !12, i64 12}
-!84 = !{!83, !12, i64 0}
-!85 = !{!83, !12, i64 12}
-!86 = !{!"long", !8, i64 0}
-!87 = !{!"b2SurfaceMaterial", !12, i64 0, !12, i64 4, !12, i64 8, !12, i64 12, !86, i64 16, !9, i64 24}
-!88 = !{!"b2AABB", !13, i64 0, !13, i64 8}
-!89 = !{!"b2Filter", !86, i64 0, !86, i64 8, !9, i64 16}
-!90 = !{!"any pointer", !8, i64 0}
-!91 = !{!"short", !8, i64 0}
-!92 = !{!"b2Shape", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !87, i64 24, !12, i64 56, !12, i64 60, !88, i64 64, !88, i64 80, !13, i64 96, !9, i64 104, !89, i64 112, !90, i64 136, !8, i64 144, !91, i64 288, !29, i64 290, !29, i64 291, !29, i64 292, !29, i64 293, !29, i64 294, !29, i64 295}
-!93 = !{!92, !9, i64 20}
-!94 = distinct !{!94, i1 true, !"b2RayCastCircle"}
-!95 = distinct !{!95, !94, !"b2RayCastCircle: argument 0"}
-!96 = distinct !{!96, i1 true, !"b2RayCastCircle"}
-!97 = distinct !{!97, !96, !"b2RayCastCircle: argument 0"}
-!98 = distinct !{!98, i1 true, !"b2RayCastCircle"}
-!99 = distinct !{!99, !98, !"b2RayCastCircle: argument 0"}
-!100 = !{!95}
-!101 = !{!97}
-!102 = !{!99}
-!103 = !{!29, !29, i64 0}
-!104 = distinct !{!104, !22}
+!79 = !{!"llvm.loop.peeled.count", i32 1}
+!80 = !{!"b2MassData", !12, i64 0, !13, i64 4, !12, i64 12}
+!81 = !{!80, !12, i64 0}
+!82 = !{!80, !12, i64 12}
+!83 = !{!"long", !8, i64 0}
+!84 = !{!"b2SurfaceMaterial", !12, i64 0, !12, i64 4, !12, i64 8, !12, i64 12, !83, i64 16, !9, i64 24}
+!85 = !{!"b2AABB", !13, i64 0, !13, i64 8}
+!86 = !{!"b2Filter", !83, i64 0, !83, i64 8, !9, i64 16}
+!87 = !{!"any pointer", !8, i64 0}
+!88 = !{!"short", !8, i64 0}
+!89 = !{!"b2Shape", !9, i64 0, !9, i64 4, !9, i64 8, !9, i64 12, !9, i64 16, !9, i64 20, !84, i64 24, !12, i64 56, !12, i64 60, !85, i64 64, !85, i64 80, !13, i64 96, !9, i64 104, !86, i64 112, !87, i64 136, !8, i64 144, !88, i64 288, !29, i64 290, !29, i64 291, !29, i64 292, !29, i64 293, !29, i64 294, !29, i64 295}
+!90 = !{!89, !9, i64 20}
+!91 = distinct !{!91, i1 true, !"b2RayCastCircle"}
+!92 = distinct !{!92, !91, !"b2RayCastCircle: argument 0"}
+!93 = distinct !{!93, i1 true, !"b2RayCastCircle"}
+!94 = distinct !{!94, !93, !"b2RayCastCircle: argument 0"}
+!95 = distinct !{!95, i1 true, !"b2RayCastCircle"}
+!96 = distinct !{!96, !95, !"b2RayCastCircle: argument 0"}
+!97 = !{!92}
+!98 = !{!94}
+!99 = !{!96}
+!100 = !{!29, !29, i64 0}
+!101 = distinct !{!101, !22}
 end_hunk_1

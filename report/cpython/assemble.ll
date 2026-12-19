@@ -204,36 +204,36 @@ bb.bo:                                            ; preds = %bb.bn
   %i.ni = trunc i64 %i.nh to i32
   store i32 %i.ni, ptr %8, align 16, !tbaa !71
   %i.nj = getelementptr inbounds nuw i8, ptr %8, i64 4
-  store i8 2, ptr %i.nj, align 4, !tbaa !72
+  store i32 2, ptr %i.nj, align 4
   %i.nk = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.nl = load i64, ptr %i.mw, align 8, !tbaa !68
   %i.nm = trunc i64 %i.nl to i32
   store i32 %i.nm, ptr %i.nk, align 8, !tbaa !71
   %i.nn = getelementptr inbounds nuw i8, ptr %8, i64 12
-  store i8 6, ptr %i.nn, align 4, !tbaa !72
+  store i32 6, ptr %i.nn, align 4
   %i.no = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.np = load i64, ptr %i.mz, align 8, !tbaa !69
   %i.nq = trunc i64 %i.np to i32
   store i32 %i.nq, ptr %i.no, align 16, !tbaa !71
   %i.nr = getelementptr inbounds nuw i8, ptr %8, i64 20
-  store i8 4, ptr %i.nr, align 4, !tbaa !72
+  store i32 4, ptr %i.nr, align 4
   %i.ns = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.nt = lshr i32 %6, 2
   %.lobit.i.i = and i32 %i.nt, 1
   store i32 %.lobit.i.i, ptr %i.ns, align 8, !tbaa !71
   %i.nu = getelementptr inbounds nuw i8, ptr %8, i64 28
-  store i8 10, ptr %i.nu, align 4, !tbaa !72
+  store i32 10, ptr %i.nu, align 4
   %i.nv = getelementptr inbounds nuw i8, ptr %8, i64 32
   %i.nw = lshr i32 %6, 3
   %.lobit68.i.i = and i32 %i.nw, 1
   store i32 %.lobit68.i.i, ptr %i.nv, align 16, !tbaa !71
   %i.nx = getelementptr inbounds nuw i8, ptr %8, i64 36
-  store i8 12, ptr %i.nx, align 4, !tbaa !72
+  store i32 12, ptr %i.nx, align 4
   %i.ny = getelementptr inbounds nuw i8, ptr %8, i64 40
+  store i64 4294967295, ptr %i.ny, align 8
   %i.nz = getelementptr i8, ptr %0, i64 32        ; 3 uses
   %i.oa = getelementptr i8, ptr %0, i64 56
   %i.ob = getelementptr i8, ptr %0, i64 40        ; 3 uses
-  store i64 4294967295, ptr %i.ny, align 8
   br label %bb.bp
 
 bb.bp:                                            ; preds = %.critedge.i36.i, %bb.bo
@@ -254,7 +254,7 @@ bb.bp:                                            ; preds = %.critedge.i36.i, %b
   br label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bv, %.lr.ph.i38.i
-  %i.ok = load ptr, ptr %i.nz, align 8, !tbaa !73
+  %i.ok = load ptr, ptr %i.nz, align 8, !tbaa !72
   %i.ol = call i32 @PyDict_Next(ptr noundef %i.ok, ptr noundef nonnull %i.c, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #5
   %.not.i39.i = icmp eq i32 %i.ol, 0
   br i1 %.not.i39.i, label %.critedge.i36.i, label %bb.br
@@ -271,7 +271,7 @@ bb.bs:                                            ; preds = %bb.br
   br i1 %.not69.i.i, label %bb.bt, label %compute_localsplus_info.exit.thread.i
 
 bb.bt:                                            ; preds = %bb.bs, %bb.br
-  %i.oq = load i8, ptr %i.oj, align 4, !tbaa !72
+  %i.oq = load i8, ptr %i.oj, align 4, !tbaa !73
   %i.or = load ptr, ptr %i.oa, align 8, !tbaa !74
   %i.os = load ptr, ptr %i.a, align 8, !tbaa !60
   %i.ot = call i32 @PyDict_Contains(ptr noundef %i.or, ptr noundef %i.os) #5 ; 2 uses
@@ -304,7 +304,7 @@ bb.bv:                                            ; preds = %bb.bu
   br i1 %exitcond.i.i, label %.critedge81.i.i, label %bb.bp, !llvm.loop !36
 
 .critedge81.i.i:                                  ; preds = %.critedge.i36.i
-  %i.pd = load ptr, ptr %i.nz, align 8, !tbaa !73
+  %i.pd = load ptr, ptr %i.nz, align 8, !tbaa !72
   %i.pe = getelementptr i8, ptr %i.pd, i64 16
   %.val.i37.i = load i64, ptr %i.pe, align 8, !tbaa !66
   %i.pf = trunc i64 %.val.i37.i to i32            ; 2 uses
@@ -317,7 +317,7 @@ bb.bv:                                            ; preds = %bb.bu
 .lr.ph95.i.i:                                     ; preds = %.critedge81.i.i, %bb.cb
   %.0.neg94.i.i = phi i32 [ %.0.neg.i.i, %bb.cb ], [ 0, %.critedge81.i.i ]
   %.093.i.i = phi i32 [ %.1.i.i, %bb.cb ], [ 0, %.critedge81.i.i ] ; 2 uses
-  %i.pi = load ptr, ptr %i.nz, align 8, !tbaa !73
+  %i.pi = load ptr, ptr %i.nz, align 8, !tbaa !72
   %i.pj = load ptr, ptr %i.a, align 8, !tbaa !60
   %i.pk = call i32 @PyDict_Contains(ptr noundef %i.pi, ptr noundef %i.pj) #5 ; 2 uses
   %i.pl = icmp slt i32 %i.pk, 0
@@ -720,8 +720,8 @@ attributes #5 = { nounwind }
 !69 = !{!54, !17, i64 80}
 !70 = !{!"", !9, i64 0, !8, i64 4}
 !71 = !{!70, !9, i64 0}
-!72 = !{!70, !8, i64 4}
-!73 = !{!54, !14, i64 32}
+!72 = !{!54, !14, i64 32}
+!73 = !{!70, !8, i64 4}
 !74 = !{!54, !14, i64 56}
 !75 = !{!54, !14, i64 40}
 !76 = !{!54, !14, i64 48}

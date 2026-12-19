@@ -204,9 +204,9 @@ nam_writew.exit:                                  ; preds = %bb.w, %bb.v, %bb.u,
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc void @mixer_reset(ptr noundef %0) unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.Volume, align 4             ; 8 uses
-  %2 = alloca %struct.Volume, align 4             ; 9 uses
-  %3 = alloca %struct.Volume, align 4             ; 9 uses
+  %1 = alloca %struct.Volume, align 4             ; 7 uses
+  %2 = alloca %struct.Volume, align 4             ; 8 uses
+  %3 = alloca %struct.Volume, align 4             ; 8 uses
   %i.a = alloca [3 x i8], align 1                 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 2864 ; 2 uses
@@ -240,9 +240,7 @@ bb.a:
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 3128 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  store i8 1, ptr %3, align 4
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %4, i8 0, i64 3, i1 false)
+  store i32 1, ptr %3, align 4
   %i.v = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 2, ptr %i.v, align 4
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 8
@@ -272,9 +270,7 @@ bb.a:
   %i.an = load ptr, ptr %i.r, align 16
   %i.ao = load ptr, ptr %i.t, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  store i8 1, ptr %2, align 4
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %5, i8 0, i64 3, i1 false)
+  store i32 1, ptr %2, align 4
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 4
   store i32 2, ptr %i.ap, align 4
   %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -291,9 +287,7 @@ bb.a:
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 3120
   %i.av = load ptr, ptr %i.au, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  store i8 1, ptr %1, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %6, i8 0, i64 3, i1 false)
+  store i32 1, ptr %1, align 4
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 4
   store i32 2, ptr %i.aw, align 4
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 8

@@ -110,7 +110,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define hidden void @xmpp_conference_info(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca [5 x %struct._xmpp_attr_info], align 16 ; 22 uses
+  %4 = alloca [5 x %struct._xmpp_attr_info], align 16 ; 21 uses
   %5 = alloca [3 x %struct._xmpp_elem_info], align 16 ; 4 uses
   %i.a = getelementptr i8, ptr %2, i64 416
   %i.b = load ptr, ptr %i.a, align 8
@@ -120,10 +120,10 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr @hf_xmpp_xmlns, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i16 257, ptr %i.e, align 16
-  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 18
+  store i64 257, ptr %i.e, align 16
+  %i.f = getelementptr inbounds nuw i8, ptr %4, i64 24
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 40
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(62) %i.f, i8 0, i64 62, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.f, i8 0, i64 56, i1 false)
   store ptr @.str.5, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 56
   store i16 257, ptr %i.h, align 8
@@ -132,9 +132,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 88
   store ptr null, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 96
-  store i16 256, ptr %i.k, align 16
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 98
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %6, i8 0, i64 6, i1 false)
+  store i64 256, ptr %i.k, align 16
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 104
   store ptr @xmpp_val_enum_list, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 112
@@ -150,9 +148,9 @@ bb.a:
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 168
   store ptr @hf_xmpp_conf_info_sid, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 176
-  store i16 256, ptr %i.s, align 16
-  %i.t = getelementptr inbounds nuw i8, ptr %4, i64 178
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.t, i8 0, i64 22, i1 false)
+  store i64 256, ptr %i.s, align 16
+  %i.t = getelementptr inbounds nuw i8, ptr %4, i64 184
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.t, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %5, ptr noundef align 16 dereferenceable(96) @__const.xmpp_conference_info.elems_info, i64 96, i1 false)
   %i.u = getelementptr i8, ptr %2, i64 8

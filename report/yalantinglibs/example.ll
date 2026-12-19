@@ -205,9 +205,7 @@ _ZN4asio15basic_streambufISaIcEE7consumeEm.exit164: ; preds = %bb.az, %.thread41
   store ptr %i.jj, ptr %.reload.addr818, align 8, !tbaa !493, !alias.scope !13887
   %i.jk = getelementptr inbounds nuw i8, ptr %0, i64 200
   store i64 7, ptr %i.jk, align 8, !tbaa !494, !alias.scope !13887
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 215
-  store i8 0, ptr %1, align 1, !tbaa !486
-  store i16 -6141, ptr %i.jj, align 8
+  store i64 59395, ptr %i.jj, align 8
   %i.jl = getelementptr inbounds nuw i8, ptr %0, i64 210
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(5) %i.jl, ptr noundef nonnull align 1 dereferenceable(5) @.str.1346, i64 5, i1 false)
   %i.jm = getelementptr inbounds nuw i8, ptr %0, i64 142 ; 2 uses

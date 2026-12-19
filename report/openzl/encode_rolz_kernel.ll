@@ -80,7 +80,7 @@ bb.a:
   %4 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
   %5 = alloca %struct.ZS_RolzSeqStore, align 8    ; 6 uses
   %6 = alloca %struct.ZS_window, align 8          ; 5 uses
-  %7 = alloca %struct.ZS_EncoderParameters, align 16 ; 10 uses
+  %7 = alloca %struct.ZS_EncoderParameters, align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
@@ -99,20 +99,16 @@ bb.a:
   %i.j = zext i1 %.not to i32
   %i.k = or i32 %i.g, %i.j
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #6
-  store <4 x i32> <i32 2, i32 12, i32 4, i32 3>, ptr %7, align 16, !tbaa !22, !alias.scope !35
+  store <4 x i32> <i32 2, i32 12, i32 4, i32 3>, ptr %7, align 16, !tbaa !22, !alias.scope !34
   %i.l = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i8 1, ptr %i.l, align 16, !tbaa !25, !alias.scope !35
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %8, i8 0, i64 3, i1 false), !alias.scope !35
-  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 20
-  store <4 x i32> <i32 7, i32 3, i32 0, i32 0>, ptr %i.m, align 4, !tbaa !22, !alias.scope !35
+  store <4 x i32> <i32 1, i32 7, i32 3, i32 0>, ptr %i.l, align 16, !alias.scope !34
+  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 32
+  store i32 0, ptr %i.m, align 16, !tbaa !25, !alias.scope !34
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 36
-  store i32 1, ptr %i.n, align 4, !tbaa !26, !alias.scope !35
+  store i32 1, ptr %i.n, align 4, !tbaa !26, !alias.scope !34
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 40
-  store i8 1, ptr %i.o, align 8, !tbaa !27, !alias.scope !35
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %9, i8 0, i64 3, i1 false), !alias.scope !35
-  %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 8), align 8, !tbaa !28
+  store i32 1, ptr %i.o, align 8, !alias.scope !34
+  %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 8), align 8, !tbaa !27
   %i.q = call ptr %i.p(ptr noundef nonnull %7) #6 ; 3 uses
   %.not28 = icmp eq ptr %i.q, null
   %i.r = zext i1 %.not28 to i32
@@ -122,9 +118,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.t = call i32 @ZS_window_update(ptr noundef nonnull %6, ptr noundef %2, i64 noundef %3) #6 ; 0 uses
-  %i.u = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_lazyMatchFinder, i64 48), align 8, !tbaa !29
+  %i.u = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_lazyMatchFinder, i64 48), align 8, !tbaa !28
   call void %i.u(ptr noundef %i.i, ptr noundef nonnull %5, ptr noundef %2, i64 noundef %3) #6
-  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 40), align 8, !tbaa !30
+  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 40), align 8, !tbaa !29
   %i.w = call i64 %i.v(ptr noundef %i.q, ptr noundef %0, i64 noundef %1, ptr noundef nonnull %5) #6 ; 2 uses
   %i.x = icmp eq i64 %i.w, 0
   br i1 %i.x, label %bb.c, label %bb.d
@@ -139,9 +135,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.b, %bb.c
   %.sroa.027.0 = phi i32 [ %i.z, %bb.c ], [ 0, %bb.b ]
   %.sroa.5.0 = phi i64 [ %i.ab, %bb.c ], [ %i.w, %bb.b ]
-  %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 16), align 8, !tbaa !31
+  %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_experimentalEncoder, i64 16), align 8, !tbaa !30
   call void %i.ac(ptr noundef %i.q) #6
-  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_lazyMatchFinder, i64 40), align 8, !tbaa !32
+  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_lazyMatchFinder, i64 40), align 8, !tbaa !31
   call void %i.ad(ptr noundef %i.i) #6
   call void @ZS_RolzSeqStore_destroy(ptr noundef nonnull %5) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #6
@@ -181,7 +177,7 @@ bb.a:
   %4 = alloca %struct.ZL_ErrorContext, align 8    ; 5 uses
   %5 = alloca %struct.ZS_RolzSeqStore, align 8    ; 6 uses
   %6 = alloca %struct.ZS_window, align 8          ; 5 uses
-  %7 = alloca %struct.ZS_EncoderParameters, align 16 ; 10 uses
+  %7 = alloca %struct.ZS_EncoderParameters, align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
@@ -200,20 +196,16 @@ bb.a:
   %i.j = zext i1 %.not to i32
   %i.k = or i32 %i.g, %i.j
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #6
-  store <4 x i32> <i32 2, i32 12, i32 4, i32 3>, ptr %7, align 16, !tbaa !22, !alias.scope !38
+  store <4 x i32> <i32 2, i32 12, i32 4, i32 3>, ptr %7, align 16, !tbaa !22, !alias.scope !37
   %i.l = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i8 1, ptr %i.l, align 16, !tbaa !25, !alias.scope !38
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %8, i8 0, i64 3, i1 false), !alias.scope !38
-  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 20
-  store <4 x i32> <i32 7, i32 3, i32 0, i32 0>, ptr %i.m, align 4, !tbaa !22, !alias.scope !38
+  store <4 x i32> <i32 1, i32 7, i32 3, i32 0>, ptr %i.l, align 16, !alias.scope !37
+  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 32
+  store i32 0, ptr %i.m, align 16, !tbaa !25, !alias.scope !37
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 36
-  store i32 1, ptr %i.n, align 4, !tbaa !26, !alias.scope !38
+  store i32 1, ptr %i.n, align 4, !tbaa !26, !alias.scope !37
   %i.o = getelementptr inbounds nuw i8, ptr %7, i64 40
-  store i8 1, ptr %i.o, align 8, !tbaa !27, !alias.scope !38
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %9, i8 0, i64 3, i1 false), !alias.scope !38
-  %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 8), align 8, !tbaa !28
+  store i32 1, ptr %i.o, align 8, !alias.scope !37
+  %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 8), align 8, !tbaa !27
   %i.q = call ptr %i.p(ptr noundef nonnull %7) #6 ; 3 uses
   %.not28 = icmp eq ptr %i.q, null
   %i.r = zext i1 %.not28 to i32
@@ -223,9 +215,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.t = call i32 @ZS_window_update(ptr noundef nonnull %6, ptr noundef %2, i64 noundef %3) #6 ; 0 uses
-  %i.u = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_doubleFastLzMatchFinder, i64 48), align 8, !tbaa !29
+  %i.u = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_doubleFastLzMatchFinder, i64 48), align 8, !tbaa !28
   call void %i.u(ptr noundef %i.i, ptr noundef nonnull %5, ptr noundef %2, i64 noundef %3) #6
-  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 40), align 8, !tbaa !30
+  %i.v = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 40), align 8, !tbaa !29
   %i.w = call i64 %i.v(ptr noundef %i.q, ptr noundef %0, i64 noundef %1, ptr noundef nonnull %5) #6 ; 2 uses
   %i.x = icmp eq i64 %i.w, 0
   br i1 %i.x, label %bb.c, label %bb.d
@@ -240,9 +232,9 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 bb.d:                                             ; preds = %bb.b, %bb.c
   %.sroa.027.0 = phi i32 [ %i.z, %bb.c ], [ 0, %bb.b ]
   %.sroa.5.0 = phi i64 [ %i.ab, %bb.c ], [ %i.w, %bb.b ]
-  %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 16), align 8, !tbaa !31
+  %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_fastEncoder, i64 16), align 8, !tbaa !30
   call void %i.ac(ptr noundef %i.q) #6
-  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_doubleFastLzMatchFinder, i64 40), align 8, !tbaa !32
+  %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ZS_doubleFastLzMatchFinder, i64 40), align 8, !tbaa !31
   call void %i.ad(ptr noundef %i.i) #6
   call void @ZS_RolzSeqStore_destroy(ptr noundef nonnull %5) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #6
@@ -295,18 +287,17 @@ attributes #7 = { nounwind willreturn memory(none) }
 !22 = !{!8, !8, i64 0}
 !23 = !{!"_Bool", !7, i64 0}
 !24 = !{!"", !8, i64 0, !8, i64 4, !8, i64 8, !8, i64 12, !23, i64 16, !8, i64 20, !8, i64 24, !8, i64 28, !8, i64 32, !8, i64 36, !23, i64 40}
-!25 = !{!24, !23, i64 16}
+!25 = !{!24, !8, i64 32}
 !26 = !{!24, !8, i64 36}
-!27 = !{!24, !23, i64 40}
-!28 = !{!13, !11, i64 8}
-!29 = !{!20, !11, i64 48}
-!30 = !{!13, !11, i64 40}
-!31 = !{!13, !11, i64 16}
-!32 = !{!20, !11, i64 40}
-!33 = distinct !{!33, i1 true, !"ZS_encoderParams"}
-!34 = distinct !{!34, !33, !"ZS_encoderParams: argument 0"}
-!35 = !{!34}
-!36 = distinct !{!36, i1 true, !"ZS_encoderParams"}
-!37 = distinct !{!37, !36, !"ZS_encoderParams: argument 0"}
-!38 = !{!37}
+!27 = !{!13, !11, i64 8}
+!28 = !{!20, !11, i64 48}
+!29 = !{!13, !11, i64 40}
+!30 = !{!13, !11, i64 16}
+!31 = !{!20, !11, i64 40}
+!32 = distinct !{!32, i1 true, !"ZS_encoderParams"}
+!33 = distinct !{!33, !32, !"ZS_encoderParams: argument 0"}
+!34 = !{!33}
+!35 = distinct !{!35, i1 true, !"ZS_encoderParams"}
+!36 = distinct !{!36, !35, !"ZS_encoderParams: argument 0"}
+!37 = !{!36}
 end_hunk_0

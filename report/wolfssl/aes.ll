@@ -206,7 +206,7 @@ bb.m:                                             ; preds = %bb.a, %GMULT.exit19
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, target_mem: none) uwtable
 define range(i32 -226, 1) i32 @wc_AesGcmEncrypt(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef %4, i32 noundef %5, ptr noundef %6, i32 noundef %7, ptr noundef %8, i32 noundef %9) local_unnamed_addr #6 {
 bb.a:
-  %i.a = alloca [16 x i8], align 16               ; 17 uses
+  %i.a = alloca [16 x i8], align 16               ; 16 uses
   %i.b = alloca [16 x i8], align 16               ; 4 uses
   %i.c = alloca [16 x i8], align 16               ; 37 uses
   %i.d = ptrtoaddr ptr %i.c to i64                ; 7 uses
@@ -260,9 +260,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(12) %i.a, ptr noundef nonnull align 1 dereferenceable(12) %4, i64 12, i1 false)
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %i.s, i8 0, i64 3, i1 false)
-  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 15
-  store i8 1, ptr %10, align 1, !tbaa !21
+  store i32 16777216, ptr %i.s, align 4
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f
@@ -665,7 +663,7 @@ bb.x:                                             ; preds = %bb.a, %bb.c, %bb.d,
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, target_mem: none) uwtable
 define i32 @wc_AesGcmDecrypt(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, ptr noundef %4, i32 noundef %5, ptr nofree noundef readonly captures(address_is_null) %6, i32 noundef %7, ptr noundef %8, i32 noundef %9) local_unnamed_addr #6 {
 bb.a:
-  %i.a = alloca [16 x i8], align 16               ; 17 uses
+  %i.a = alloca [16 x i8], align 16               ; 16 uses
   %i.b = alloca [16 x i8], align 16               ; 32 uses
   %i.c = alloca [16 x i8], align 16               ; 10 uses
   %i.d = alloca [16 x i8], align 16               ; 4 uses
@@ -712,9 +710,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(12) %i.a, ptr noundef nonnull align 1 dereferenceable(12) %4, i64 12, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %i.p, i8 0, i64 3, i1 false)
-  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 15
-  store i8 1, ptr %10, align 1, !tbaa !21
+  store i32 16777216, ptr %i.p, align 4
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.f

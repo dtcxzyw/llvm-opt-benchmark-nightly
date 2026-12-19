@@ -202,7 +202,7 @@ bb.l:                                             ; preds = %bb.j, %bb.k, %bb.g,
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local range(i32 -2147483648, 1) i32 @io_accept(ptr noundef %0, i32 noundef %1) local_unnamed_addr #2 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.proto_accept_arg, align 4   ; 6 uses
+  %2 = alloca %struct.proto_accept_arg, align 4   ; 7 uses
   %i.a = icmp slt i32 %1, 0                       ; 2 uses
   %i.b = getelementptr i8, ptr %0, i64 32         ; 2 uses
   %i.c = load i32, ptr %i.b, align 8
@@ -211,10 +211,13 @@ bb.a:
   %i.d = select i1 %i.a, i32 2048, i32 0
   store i32 %i.d, ptr %2, align 4
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 6 uses
-  %i.g = getelementptr i8, ptr %0, i64 72         ; 4 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.e, i8 0, i64 12, i1 false)
-  %i.h = load i64, ptr %i.g, align 8
+  store i32 0, ptr %i.e, align 4
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 7 uses
+  store i32 0, ptr %i.f, align 4
+  %i.g = getelementptr inbounds nuw i8, ptr %2, i64 12
+  store i32 0, ptr %i.g, align 4
+  %3 = getelementptr i8, ptr %0, i64 72           ; 4 uses
+  %i.h = load i64, ptr %3, align 8
   %i.i = and i64 %i.h, 16384
   %.not52 = icmp eq i64 %i.i, 0
   br i1 %.not52, label %bb.b, label %bb.c
@@ -320,7 +323,7 @@ bb.o:                                             ; preds = %.thread, %bb.n
   %spec.select63 = phi i32 [ %spec.select59, %.thread ], [ %spec.select, %bb.n ] ; 2 uses
   %.not5562 = phi i1 [ %.not5558, %.thread ], [ %.not55, %bb.n ]
   %.04761 = phi i32 [ %.1, %.thread ], [ %.047, %bb.n ] ; 2 uses
-  %i.ao = load i64, ptr %i.g, align 8
+  %i.ao = load i64, ptr %3, align 8
   %i.ap = and i64 %i.ao, 134217728
   %.not56 = icmp eq i64 %i.ap, 0
   br i1 %.not56, label %bb.r, label %bb.p
@@ -350,14 +353,14 @@ bb.r:                                             ; preds = %bb.p, %bb.o
   store i32 %.04760.ph, ptr %i.aw, align 8
   %i.ax = getelementptr i8, ptr %0, i64 92
   store i32 %spec.select64.ph, ptr %i.ax, align 4
-  %i.ay = load i64, ptr %i.g, align 8             ; 2 uses
+  %i.ay = load i64, ptr %3, align 8               ; 2 uses
   %i.az = or i64 %i.ay, 256                       ; 2 uses
   %i.ba = and i64 %i.ay, 64
   %.not.i = icmp eq i64 %i.ba, 0
   %i.bb = and i64 %i.az, -8388673
   %i.bc = or disjoint i64 %i.bb, 8388608
   %storemerge.i = select i1 %.not.i, i64 %i.az, i64 %i.bc
-  store i64 %storemerge.i, ptr %i.g, align 8
+  store i64 %storemerge.i, ptr %3, align 8
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.q, %bb.e, %bb.r, %.loopexit82, %bb.j, %bb.b

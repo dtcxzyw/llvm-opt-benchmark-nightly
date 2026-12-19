@@ -204,11 +204,11 @@ bb.ax:                                            ; preds = %bb.av, %bb.au, %bb.
   %i.gf = load i32, ptr @fsmonitor__ipc_threads, align 4, !tbaa !56
   store i32 %i.gf, ptr %5, align 4, !tbaa !109
   %i.gg = getelementptr inbounds nuw i8, ptr %5, i64 4
-  %10 = getelementptr inbounds nuw i8, ptr %6, i64 320 ; 5 uses
-  %i.gh = getelementptr inbounds nuw i8, ptr %6, i64 344 ; 2 uses
   store i32 0, ptr %i.gg, align 4
-  %i.gi = load ptr, ptr %i.gh, align 8, !tbaa !110
-  %i.gj = call i32 @ipc_server_init_async(ptr noundef nonnull %10, ptr noundef %i.gi, ptr noundef nonnull %5, ptr noundef nonnull @handle_client, ptr noundef nonnull %6) #16
+  %i.gh = getelementptr inbounds nuw i8, ptr %6, i64 320 ; 5 uses
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 344 ; 2 uses
+  %i.gi = load ptr, ptr %10, align 8, !tbaa !110
+  %i.gj = call i32 @ipc_server_init_async(ptr noundef nonnull %i.gh, ptr noundef %i.gi, ptr noundef nonnull %5, ptr noundef nonnull @handle_client, ptr noundef nonnull %6) #16
   %.not.i41.i.i = icmp eq i32 %i.gj, 0
   br i1 %.not.i41.i.i, label %bb.ba, label %bb.ay
 
@@ -223,7 +223,7 @@ bb.az:                                            ; preds = %bb.ay
 
 _.exit.i.i.i:                                     ; preds = %bb.az, %bb.ay
   %.0.i.i.i.i = phi ptr [ %i.gl, %bb.az ], [ @.str.56, %bb.ay ]
-  %i.gm = load ptr, ptr %i.gh, align 8, !tbaa !110
+  %i.gm = load ptr, ptr %10, align 8, !tbaa !110
   %i.gn = call i32 (ptr, ...) @error_errno(ptr noundef %.0.i.i.i.i, ptr noundef %i.gm) #16 ; 0 uses
   br label %fsmonitor_run_daemon_1.exit.i.i
 
@@ -233,7 +233,7 @@ bb.ba:                                            ; preds = %bb.ax
   br i1 %.not28.not.i.i.i, label %bb.bd, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %i.gp = load ptr, ptr %10, align 8, !tbaa !111
+  %i.gp = load ptr, ptr %i.gh, align 8, !tbaa !111
   %i.gq = call i32 @ipc_server_stop_async(ptr noundef %i.gp) #16 ; 0 uses
   %i.gr = load i32, ptr @git_gettext_enabled, align 4, !tbaa !56
   %.not4.i35.i.i.i = icmp eq i32 %i.gr, 0
@@ -247,7 +247,7 @@ bb.bd:                                            ; preds = %bb.ba
   %i.gt = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   %i.gu = call i32 @pthread_create(ptr noundef nonnull %i.gt, ptr noundef null, ptr noundef nonnull @fsm_health__thread_proc, ptr noundef nonnull %6) #16
   %.not29.not.i.i.i = icmp eq i32 %i.gu, 0
-  %i.gv = load ptr, ptr %10, align 8, !tbaa !111  ; 2 uses
+  %i.gv = load ptr, ptr %i.gh, align 8, !tbaa !111 ; 2 uses
   br i1 %.not29.not.i.i.i, label %.split.critedge.i.i.i, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
@@ -263,7 +263,7 @@ bb.bf:                                            ; preds = %bb.be
 _.exit40.i.i.i:                                   ; preds = %bb.bf, %bb.be
   %.0.i39.i.i.i = phi ptr [ %i.gy, %bb.bf ], [ @.str.58, %bb.be ]
   %i.gz = call i32 (ptr, ...) @error(ptr noundef %.0.i39.i.i.i) #16 ; 0 uses
-  %i.ha = load ptr, ptr %10, align 8, !tbaa !111
+  %i.ha = load ptr, ptr %i.gh, align 8, !tbaa !111
   %i.hb = call i32 @ipc_server_await(ptr noundef %i.ha) #16 ; 0 uses
   call void @fsm_listen__stop_async(ptr noundef nonnull %6) #16
   %i.hc = load i64, ptr %6, align 8, !tbaa !112
@@ -273,7 +273,7 @@ _.exit40.i.i.i:                                   ; preds = %bb.bf, %bb.be
 .thread51.i.i.i:                                  ; preds = %bb.bc, %bb.bb
   %.0.i36.i.i.i = phi ptr [ %i.gs, %bb.bc ], [ @.str.57, %bb.bb ]
   %i.he = call i32 (ptr, ...) @error(ptr noundef %.0.i36.i.i.i) #16 ; 0 uses
-  %i.hf = load ptr, ptr %10, align 8, !tbaa !111
+  %i.hf = load ptr, ptr %i.gh, align 8, !tbaa !111
   %i.hg = call i32 @ipc_server_await(ptr noundef %i.hf) #16 ; 0 uses
   br label %fsmonitor_run_daemon_1.exit.i.i
 

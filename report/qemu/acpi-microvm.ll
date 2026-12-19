@@ -48,7 +48,7 @@ define dso_local void @acpi_setup_microvm(ptr noundef %0) local_unnamed_addr #0 
 bb.a:
   %i.a = alloca i64, align 8                      ; 5 uses
   %i.b = alloca i8, align 1                       ; 5 uses
-  %1 = alloca %struct.AcpiTable, align 8          ; 9 uses
+  %1 = alloca %struct.AcpiTable, align 8          ; 8 uses
   %i.c = alloca i8, align 1                       ; 5 uses
   %i.d = alloca i32, align 4                      ; 5 uses
   %i.e = alloca i32, align 4                      ; 5 uses
@@ -122,9 +122,7 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #6
   store ptr @.str.11, ptr %1, align 8
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 2, ptr %i.ai, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %5, i8 0, i64 7, i1 false)
+  store i64 2, ptr %i.ai, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ah, i64 1056
   %i.al = load <2 x ptr>, ptr %i.ak, align 16
@@ -302,11 +300,11 @@ acpi_build_microvm.exit:                          ; preds = %build_dsdt_microvm.
   %i.dd = load ptr, ptr %i.cn, align 16
   store ptr %i.dd, ptr %3, align 8
   %i.de = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i8 2, ptr %i.de, align 8
-  %i.df = getelementptr inbounds nuw i8, ptr %3, i64 9
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.df, i8 0, i64 15, i1 false)
-  store ptr %i.e, ptr %6, align 8
+  store i64 2, ptr %i.de, align 8
+  %i.df = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store ptr null, ptr %i.df, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store ptr %i.e, ptr %5, align 8
   %i.dg = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8
   %i.di = load ptr, ptr %i.ac, align 8

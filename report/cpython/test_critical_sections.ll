@@ -204,8 +204,8 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i64 4, ptr %i.f, align 8, !tbaa !63
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
-  %.not = icmp eq ptr %i.a, null
   store i64 0, ptr %i.g, align 8
+  %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -300,8 +300,8 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i64 3, ptr %i.d, align 8, !tbaa !67
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
-  %.not = icmp eq ptr %i.a, null
   store i64 0, ptr %i.e, align 8
+  %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.b, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.a

@@ -205,11 +205,11 @@ declare void @_ZN4mlir23FrozenRewritePatternSetD1Ev(ptr noundef nonnull align 8 
 define dso_local range(i8 0, 2) i8 @_ZN4mlir5spirv25unrollVectorsInFuncBodiesEPNS_9OperationE(ptr noundef %0) local_unnamed_addr #0 {
 _ZN4mlir6vector19UnrollVectorOptionsD2Ev.exit:
   %i.a = alloca i8, align 1                       ; 3 uses
-  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 12 uses
+  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 10 uses
   %i.b = alloca i8, align 1                       ; 3 uses
-  %2 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %2 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %i.c = alloca i8, align 1                       ; 3 uses
-  %3 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %3 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %4 = alloca %"class.mlir::RewritePatternSet", align 8 ; 16 uses
   %5 = alloca %"struct.mlir::vector::UnrollVectorOptions", align 8 ; 12 uses
   %6 = alloca %"class.mlir::PatternBenefit", align 2 ; 2 uses
@@ -256,8 +256,6 @@ _ZN4mlir6vector19UnrollVectorOptionsD2Ev.exit:
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef nonnull align 8 dereferenceable(176) %4, ptr null, i64 0, ptr null, i64 0) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  %.sroa.11106.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11106.0..sroa_idx, i8 0, i64 5, i1 false)
   %.sroa.498.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %3, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.498.0..sroa_idx, align 4
@@ -268,9 +266,7 @@ _ZN4mlir6vector19UnrollVectorOptionsD2Ev.exit:
   %.sroa.7101.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 32
   %.sroa.9104.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7101.0..sroa_idx, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9104.0..sroa_idx, align 8
-  %.sroa.10105.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 50
-  store i8 0, ptr %.sroa.10105.0..sroa_idx, align 2
+  store i64 257, ptr %.sroa.9104.0..sroa_idx, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 3 uses
   %i.t = load i32, ptr %i.s, align 4              ; 3 uses
   %i.u = and i32 %i.t, 8388607                    ; 2 uses
@@ -419,8 +415,6 @@ bb.e:                                             ; preds = %_ZN4mlir17RewritePa
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %11, ptr noundef nonnull align 8 dereferenceable(176) %8, ptr null, i64 0, ptr null, i64 0) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %.sroa.1190.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.1190.0..sroa_idx, i8 0, i64 5, i1 false)
   %.sroa.482.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %2, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.482.0..sroa_idx, align 4
@@ -431,9 +425,7 @@ bb.e:                                             ; preds = %_ZN4mlir17RewritePa
   %.sroa.785.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 32
   %.sroa.988.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.785.0..sroa_idx, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.988.0..sroa_idx, align 8
-  %.sroa.1089.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 50
-  store i8 0, ptr %.sroa.1089.0..sroa_idx, align 2
+  store i64 257, ptr %.sroa.988.0..sroa_idx, align 8
   %i.by = load i32, ptr %i.s, align 4             ; 3 uses
   %i.bz = and i32 %i.by, 8388607                  ; 2 uses
   %i.ca = icmp eq i32 %i.bz, 0
@@ -557,8 +549,6 @@ bb.g:                                             ; preds = %_ZN4mlir17RewritePa
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #19
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %15, ptr noundef nonnull align 8 dereferenceable(176) %12, ptr null, i64 0, ptr null, i64 0) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11.0..sroa_idx, i8 0, i64 5, i1 false)
   %.sroa.473.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %1, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.473.0..sroa_idx, align 4
@@ -569,9 +559,7 @@ bb.g:                                             ; preds = %_ZN4mlir17RewritePa
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9.0..sroa_idx, align 8
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 50
-  store i8 0, ptr %.sroa.10.0..sroa_idx, align 2
+  store i64 257, ptr %.sroa.9.0..sroa_idx, align 8
   %i.dv = load i32, ptr %i.s, align 4             ; 3 uses
   %i.dw = and i32 %i.dv, 8388607                  ; 2 uses
   %i.dx = icmp eq i32 %i.dw, 0

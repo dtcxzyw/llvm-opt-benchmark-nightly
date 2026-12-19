@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.a, %bb.d
 ; Function Attrs: nounwind uwtable
 define internal fastcc i32 @v4l2_release_buffers(ptr nofree noundef readonly captures(none) %0) unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.v4l2_requestbuffers, align 4 ; 7 uses
+  %1 = alloca %struct.v4l2_requestbuffers, align 4 ; 8 uses
   %i.a = alloca [64 x i8], align 1                ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #7
   store i32 0, ptr %1, align 4, !tbaa !50
@@ -213,9 +213,11 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i32 1, ptr %i.e, align 4, !tbaa !52
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
-  store i64 0, ptr %i.f, align 4
-  %i.h = load i32, ptr %i.g, align 8, !tbaa !35   ; 2 uses
+  store i32 0, ptr %i.f, align 4, !tbaa !112
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i32 0, ptr %i.g, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
+  %i.h = load i32, ptr %2, align 8, !tbaa !35     ; 2 uses
   %i.i = icmp sgt i32 %i.h, 0
   br i1 %i.i, label %.lr.ph24, label %._crit_edge25
 
@@ -229,7 +231,7 @@ bb.b:                                             ; preds = %.lr.ph24, %._crit_e
   %i.l = load ptr, ptr %i.j, align 8, !tbaa !36
   %i.m = getelementptr inbounds nuw [832 x i8], ptr %i.l, i64 %indvars.iv27 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 216 ; 2 uses
-  %i.o = load i32, ptr %i.n, align 8, !tbaa !112
+  %i.o = load i32, ptr %i.n, align 8, !tbaa !113
   %i.p = icmp sgt i32 %i.o, 0
   br i1 %i.p, label %.lr.ph, label %._crit_edge
 
@@ -241,13 +243,13 @@ bb.c:                                             ; preds = %.lr.ph, %bb.g
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.g ] ; 2 uses
   %i.r = getelementptr inbounds nuw [24 x i8], ptr %i.q, i64 %indvars.iv ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !114  ; 2 uses
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !115  ; 2 uses
   %.not = icmp eq ptr %i.t, null
   br i1 %.not, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  %i.v = load i64, ptr %i.u, align 8, !tbaa !115  ; 2 uses
+  %i.v = load i64, ptr %i.u, align 8, !tbaa !116  ; 2 uses
   %.not20 = icmp eq i64 %i.v, 0
   br i1 %.not20, label %bb.g, label %bb.e
 
@@ -284,13 +286,13 @@ logger.exit:                                      ; preds = %bb.f, %switch.looku
 
 bb.g:                                             ; preds = %bb.e, %logger.exit, %bb.d, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.aj = load i32, ptr %i.n, align 8, !tbaa !112
+  %i.aj = load i32, ptr %i.n, align 8, !tbaa !113
   %i.ak = sext i32 %i.aj to i64
   %i.al = icmp slt i64 %indvars.iv.next, %i.ak
   br i1 %i.al, label %bb.c, label %._crit_edge.loopexit, !llvm.loop !110
 
 ._crit_edge.loopexit:                             ; preds = %bb.g
-  %.pre = load i32, ptr %i.g, align 8, !tbaa !35
+  %.pre = load i32, ptr %2, align 8, !tbaa !35
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
@@ -487,7 +489,7 @@ logger.exit72:                                    ; preds = %bb.g, %switch.looku
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.i ], [ 0, %.preheader ] ; 3 uses
   %i.be = load ptr, ptr %i.av, align 8, !tbaa !36
   %i.bf = getelementptr inbounds nuw [832 x i8], ptr %i.be, i64 %indvars.iv ; 2 uses
-  store ptr %0, ptr %i.bf, align 8, !tbaa !117
+  store ptr %0, ptr %i.bf, align 8, !tbaa !118
   %i.bg = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
   %i.bh = call i32 @ff_v4l2_buffer_initialize(ptr noundef nonnull %i.bf, i32 noundef %i.bg) #7 ; 3 uses
   %i.bi = icmp slt i32 %i.bh, 0
@@ -523,7 +525,7 @@ bb.i:                                             ; preds = %.lr.ph
   %i.bs = load i32, ptr %1, align 4, !tbaa !50
   %i.bt = zext i32 %i.bs to i64
   %i.bu = icmp samesign ult i64 %indvars.iv.next, %i.bt
-  br i1 %i.bu, label %.lr.ph, label %._crit_edge, !llvm.loop !116
+  br i1 %i.bu, label %.lr.ph, label %._crit_edge, !llvm.loop !117
 
 ._crit_edge:                                      ; preds = %bb.i, %.preheader
   %i.bv = load i32, ptr %i.d, align 8, !tbaa !17  ; 2 uses
@@ -729,10 +731,11 @@ attributes #8 = { nounwind willreturn memory(none) }
 !109 = !{!108, !97, i64 16}
 !110 = distinct !{!110, !34}
 !111 = distinct !{!111, !34}
-!112 = !{!41, !8, i64 216}
-!113 = !{!"V4L2Plane_info", !8, i64 0, !11, i64 8, !23, i64 16}
-!114 = !{!113, !11, i64 8}
-!115 = !{!113, !23, i64 16}
-!116 = distinct !{!116, !34}
-!117 = !{!41, !37, i64 0}
+!112 = !{!49, !8, i64 12}
+!113 = !{!41, !8, i64 216}
+!114 = !{!"V4L2Plane_info", !8, i64 0, !11, i64 8, !23, i64 16}
+!115 = !{!114, !11, i64 8}
+!116 = !{!114, !23, i64 16}
+!117 = distinct !{!117, !34}
+!118 = !{!41, !37, i64 0}
 end_hunk_0

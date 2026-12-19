@@ -202,7 +202,7 @@ bb.a:
   %0 = alloca %struct.reftable_buf, align 8       ; 5 uses
   %i.a = alloca [256 x i8], align 16              ; 5 uses
   %1 = alloca %struct.reftable_write_options, align 8 ; 5 uses
-  %2 = alloca %struct.reftable_log_record, align 8 ; 16 uses
+  %2 = alloca %struct.reftable_log_record, align 8 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #6
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #6
@@ -232,13 +232,11 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 112
   store i64 1581450866, ptr %i.j, align 8, !tbaa !50
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 120
-  store i16 100, ptr %i.k, align 8, !tbaa !51
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 122
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %3, i8 0, i64 6, i1 false)
+  store i64 100, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 128
   store ptr %i.a, ptr %i.l, align 8, !tbaa !25
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 136
-  store i64 0, ptr %i.m, align 8, !tbaa !52
+  store i64 0, ptr %i.m, align 8, !tbaa !51
   %i.n = call ptr @cl_reftable_strbuf_writer(ptr noundef nonnull %0, ptr noundef nonnull %1) #6 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(255) %i.a, i8 120, i64 255, i1 false)
   %i.o = call i32 @reftable_writer_set_limits(ptr noundef %i.n, i64 noundef 5, i64 noundef 5) #6 ; 0 uses
@@ -535,7 +533,7 @@ bb.a:
   store ptr @.str.30, ptr %4, align 8, !tbaa !19
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !54
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.e, i8 0, i64 16, i1 false), !tbaa !53
   store i64 1, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.g, i8 0, i64 112, i1 false)
@@ -560,7 +558,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   store i8 %i.o, ptr %i.p, align 1, !tbaa !17
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 99
-  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !53
+  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !52
 
 bb.c:                                             ; preds = %bb.b
   %i.q = call i32 @reftable_writer_set_limits(ptr noundef %i.d, i64 noundef 1, i64 noundef 1) #6 ; 0 uses
@@ -700,9 +698,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %5, i8 0, i64 48, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i32 %3, ptr %i.a, align 4, !tbaa !58
+  store i32 %3, ptr %i.a, align 4, !tbaa !57
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 %4, ptr %i.b, align 4, !tbaa !59
+  store i32 %4, ptr %i.b, align 4, !tbaa !58
   %i.c = add nuw nsw i32 %2, 1
   %i.d = zext nneg i32 %i.c to i64
   %i.e = tail call ptr @reftable_calloc(i64 noundef %i.d, i64 noundef 8) #6 ; 2 uses
@@ -738,7 +736,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   tail call void @cl_reftable_set_hash(ptr noundef nonnull %i.v, i32 noundef %i.o, i32 noundef 89) #6
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %i.h
-  br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !55
+  br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !54
 
 .preheader:                                       ; preds = %bb.b, %.preheader
   %indvars.iv50 = phi i64 [ %indvars.iv.next51, %.preheader ], [ 0, %bb.b ] ; 4 uses
@@ -758,7 +756,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   store ptr @.str.71, ptr %i.ae, align 8, !tbaa !17
   %indvars.iv.next51 = add nuw nsw i64 %indvars.iv50, 1 ; 2 uses
   %exitcond54.not = icmp eq i64 %indvars.iv.next51, %i.h
-  br i1 %exitcond54.not, label %bb.c, label %.preheader, !llvm.loop !56
+  br i1 %exitcond54.not, label %bb.c, label %.preheader, !llvm.loop !55
 
 bb.c:                                             ; preds = %.preheader
   call void @cl_reftable_write_to_buf(ptr noundef nonnull %1, ptr noundef nonnull %i.i, i64 noundef %i.h, ptr noundef nonnull %i.l, i64 noundef %i.h, ptr noundef nonnull %5) #6
@@ -891,11 +889,11 @@ bb.a:
   br i1 %.not40, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i64 0, ptr %i.j, align 8, !tbaa !61
+  store i64 0, ptr %i.j, align 8, !tbaa !60
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.k = load i64, ptr %i.j, align 8, !tbaa !61
+  %i.k = load i64, ptr %i.j, align 8, !tbaa !60
   %i.l = icmp ne i64 %i.k, 0
   %i.m = zext i1 %i.l to i32
   call void @clar__assert(i32 noundef %i.m, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.t_table_read_write_seek, i64 noundef 464, ptr noundef nonnull @.str.73, ptr noundef null, i32 noundef 1) #6
@@ -937,7 +935,7 @@ bb.e:                                             ; preds = %bb.d, %bb.e
   call void @reftable_iterator_destroy(ptr noundef nonnull %4) #6
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 50
-  br i1 %exitcond.not, label %bb.f, label %bb.e, !llvm.loop !60
+  br i1 %exitcond.not, label %bb.f, label %bb.e, !llvm.loop !59
 
 bb.f:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw i8, ptr %i.n, i64 392
@@ -1121,7 +1119,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #6
   %i.ax = add nuw nsw i32 %.04352, 1              ; 2 uses
   %exitcond.not = icmp eq i32 %i.ax, 50
-  br i1 %exitcond.not, label %bb.f, label %bb.b, !llvm.loop !62
+  br i1 %exitcond.not, label %bb.f, label %bb.b, !llvm.loop !61
 
 bb.f:                                             ; preds = %bb.e
   %i.ay = call i32 @reftable_writer_close(ptr noundef %i.f) #6
@@ -1139,7 +1137,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.f
   %i.bc = getelementptr inbounds nuw i8, ptr %.pre, i64 88
-  store i32 0, ptr %i.bc, align 8, !tbaa !63
+  store i32 0, ptr %i.bc, align 8, !tbaa !62
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -1312,7 +1310,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   %i.k = add nuw nsw i32 %.019, 1                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.k, 256
-  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !64
+  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !63
 
 bb.c:                                             ; preds = %bb.b
   %i.l = call i32 @reftable_writer_close(ptr noundef %i.c) #6
@@ -1371,7 +1369,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #6
   %i.n = add nuw nsw i32 %.016, 1                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.n, 256
-  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !65
+  br i1 %exitcond.not, label %bb.c, label %bb.b, !llvm.loop !64
 
 bb.c:                                             ; preds = %bb.b
   %i.o = call i32 @reftable_writer_close(ptr noundef %i.c) #6
@@ -1506,7 +1504,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #6
   %i.q = add nuw nsw i32 %.030, 1                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.q, 100
-  br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !66
+  br i1 %exitcond.not, label %.preheader, label %bb.b, !llvm.loop !65
 
 bb.c:                                             ; preds = %.preheader, %bb.c
   %.131 = phi i32 [ 0, %.preheader ], [ %i.v, %bb.c ] ; 3 uses
@@ -1525,23 +1523,23 @@ bb.c:                                             ; preds = %.preheader, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   %i.v = add nuw nsw i32 %.131, 1                 ; 2 uses
   %exitcond32.not = icmp eq i32 %i.v, 100
-  br i1 %exitcond32.not, label %bb.d, label %bb.c, !llvm.loop !67
+  br i1 %exitcond32.not, label %bb.d, label %bb.c, !llvm.loop !66
 
 bb.d:                                             ; preds = %bb.c
   %i.w = call i32 @reftable_writer_close(ptr noundef %i.d) #6 ; 0 uses
   %i.x = call ptr @reftable_writer_stats(ptr noundef %i.d) #6 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 40
-  %i.z = load i64, ptr %i.y, align 8, !tbaa !68
+  %i.z = load i64, ptr %i.y, align 8, !tbaa !67
   %i.aa = icmp ne i64 %i.z, 0
   %i.ab = zext i1 %i.aa to i32
   call void @clar__assert(i32 noundef %i.ab, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.test_reftable_readwrite__write_multiple_indices, i64 noundef 828, ptr noundef nonnull @.str.59, ptr noundef null, i32 noundef 1) #6
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 80
-  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !69
+  %i.ad = load i64, ptr %i.ac, align 8, !tbaa !68
   %i.ae = icmp ne i64 %i.ad, 0
   %i.af = zext i1 %i.ae to i32
   call void @clar__assert(i32 noundef %i.af, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.test_reftable_readwrite__write_multiple_indices, i64 noundef 829, ptr noundef nonnull @.str.60, ptr noundef null, i32 noundef 1) #6
   %i.ag = getelementptr inbounds nuw i8, ptr %i.x, i64 160
-  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !70
+  %i.ah = load i64, ptr %i.ag, align 8, !tbaa !69
   %i.ai = icmp ne i64 %i.ah, 0
   %i.aj = zext i1 %i.ai to i32
   call void @clar__assert(i32 noundef %i.aj, ptr noundef nonnull @.str, ptr noundef nonnull @__func__.test_reftable_readwrite__write_multiple_indices, i64 noundef 830, ptr noundef nonnull @.str.61, ptr noundef null, i32 noundef 1) #6
@@ -1608,7 +1606,7 @@ bb.b:                                             ; preds = %bb.c
   %i.i = call i32 @reftable_writer_close(ptr noundef %i.d) #6 ; 0 uses
   %i.j = call ptr @reftable_writer_stats(ptr noundef %i.d) #6
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !72
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !71
   %i.m = sext i32 %i.l to i64                     ; 2 uses
   call void (ptr, ptr, i64, i32, i32, i64, i64, ptr, ptr, ...) @clar__assert_compare_i(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.test_reftable_readwrite__write_multi_level_index, i64 noundef 886, i32 noundef 1, i32 noundef 0, i64 noundef %i.m, i64 noundef 2, ptr noundef nonnull @.str.63, ptr noundef nonnull @.str.2, i64 noundef %i.m, i64 noundef 2) #6
   call void @block_source_from_buf(ptr noundef nonnull %3, ptr noundef nonnull %1) #6
@@ -1657,7 +1655,7 @@ bb.c:                                             ; preds = %bb.a, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   %i.z = add nuw nsw i64 %.022, 1                 ; 2 uses
   %exitcond.not = icmp eq i64 %i.z, 200
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !71
+  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !70
 }
 
 ; Function Attrs: nounwind uwtable
@@ -1789,26 +1787,25 @@ attributes #6 = { nounwind }
 !48 = !{!47, !13, i64 0}
 !49 = !{!18, !14, i64 8}
 !50 = !{!22, !14, i64 80}
-!51 = !{!22, !21, i64 88}
-!52 = !{!22, !14, i64 104}
-!53 = distinct !{!53, !36}
-!54 = !{!14, !14, i64 0}
+!51 = !{!22, !14, i64 104}
+!52 = distinct !{!52, !36}
+!53 = !{!14, !14, i64 0}
+!54 = distinct !{!54, !36}
 !55 = distinct !{!55, !36}
-!56 = distinct !{!56, !36}
-!57 = !{!"reftable_write_options", !9, i64 0, !9, i64 4, !9, i64 8, !21, i64 10, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 20, !8, i64 21, !14, i64 24, !12, i64 32, !12, i64 40}
-!58 = !{!57, !9, i64 4}
-!59 = !{!57, !9, i64 12}
-!60 = distinct !{!60, !36}
-!61 = !{!45, !14, i64 80}
-!62 = distinct !{!62, !36}
-!63 = !{!45, !9, i64 88}
+!56 = !{!"reftable_write_options", !9, i64 0, !9, i64 4, !9, i64 8, !21, i64 10, !9, i64 12, !9, i64 16, !9, i64 20, !9, i64 20, !8, i64 21, !14, i64 24, !12, i64 32, !12, i64 40}
+!57 = !{!56, !9, i64 4}
+!58 = !{!56, !9, i64 12}
+!59 = distinct !{!59, !36}
+!60 = !{!45, !14, i64 80}
+!61 = distinct !{!61, !36}
+!62 = !{!45, !9, i64 88}
+!63 = distinct !{!63, !36}
 !64 = distinct !{!64, !36}
 !65 = distinct !{!65, !36}
 !66 = distinct !{!66, !36}
-!67 = distinct !{!67, !36}
-!68 = !{!32, !14, i64 40}
-!69 = !{!32, !14, i64 80}
-!70 = !{!32, !14, i64 160}
-!71 = distinct !{!71, !36}
-!72 = !{!32, !9, i64 24}
+!67 = !{!32, !14, i64 40}
+!68 = !{!32, !14, i64 80}
+!69 = !{!32, !14, i64 160}
+!70 = distinct !{!70, !36}
+!71 = !{!32, !9, i64 24}
 end_hunk_0

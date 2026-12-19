@@ -204,8 +204,8 @@ features_index_add_single.exit55:                 ; preds = %.split65.us
   %i.at = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 %2, ptr %i.at, align 8, !tbaa !149
   %i.au = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %7 = ptrtoint ptr %4 to i64
   store i64 0, ptr %i.au, align 8
+  %7 = ptrtoint ptr %4 to i64
   %i.av = call i32 @rb_st_update(ptr noundef %.val.i54, i64 noundef %i.as, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %7) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br i1 %.not47, label %bb.h, label %features_index_add_single.exit58

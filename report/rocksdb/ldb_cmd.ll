@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   store ptr %i.ae, ptr %12, align 8, !tbaa !116, !alias.scope !3111
   %i.af = getelementptr inbounds nuw i8, ptr %12, i64 8
   store i64 3, ptr %i.af, align 8, !tbaa !118, !alias.scope !3111
-  store <4 x i8> <i8 49, i8 50, i8 48, i8 0>, ptr %i.ae, align 8, !tbaa !102
+  store i32 3158577, ptr %i.ae, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !3112)
   %i.ag = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @.str.460, i64 noundef 11)
           to label %.noexc57 unwind label %bb.ai, !noalias !3112 ; 6 uses

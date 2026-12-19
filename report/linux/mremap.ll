@@ -202,7 +202,7 @@ bb.a:
   %1 = alloca %struct.vma_iterator, align 8       ; 9 uses
   %i.a = alloca ptr, align 8                      ; 9 uses
   %2 = alloca %struct.pagetable_move_control, align 8 ; 12 uses
-  %3 = alloca %struct.pagetable_move_control, align 8 ; 11 uses
+  %3 = alloca %struct.pagetable_move_control, align 8 ; 10 uses
   %i.b = tail call i64 asm "movq %gs:${1:a}, $0", "=r,i,~{dirflag},~{fpsr},~{flags}"(ptr @current_task) #9, !srcloc !16
   %i.c = inttoptr i64 %i.b to ptr
   %i.d = getelementptr i8, ptr %i.c, i64 1400     ; 4 uses
@@ -357,8 +357,8 @@ vma_start_write.exit:                             ; preds = %__is_vma_write_lock
   %i.bq = getelementptr inbounds nuw i8, ptr %2, i64 40
   store i64 %i.bl, ptr %i.bq, align 8
   %i.br = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
-  %4 = getelementptr i8, ptr %0, i64 16           ; 3 uses
   store i64 0, ptr %i.br, align 8
+  %4 = getelementptr i8, ptr %0, i64 16           ; 3 uses
   %i.bs = load i64, ptr %4, align 8
   %i.bt = call ptr @copy_vma(ptr noundef nonnull %i.a, i64 noundef %i.bp, i64 noundef %i.bs, i64 noundef %i.bh, ptr noundef nonnull %i.br) #7 ; 6 uses
   %.not.i26 = icmp eq ptr %i.bt, null
@@ -437,10 +437,8 @@ bb.t:                                             ; preds = %bb.s
   store i64 %i.cv, ptr %i.cu, align 8
   %i.cw = getelementptr inbounds nuw i8, ptr %3, i64 40
   store i64 %i.cf, ptr %i.cw, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %i.cx = getelementptr inbounds nuw i8, ptr %3, i64 50
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.cx, i8 0, i64 6, i1 false)
-  store i16 1, ptr %5, align 8
+  %i.cx = getelementptr inbounds nuw i8, ptr %3, i64 48
+  store i64 1, ptr %i.cx, align 8
   %i.cy = call i64 @move_page_tables(ptr noundef nonnull %3) #8 ; 0 uses
   store ptr %i.bt, ptr %i.f, align 8
   %i.cz = load i64, ptr %4, align 8

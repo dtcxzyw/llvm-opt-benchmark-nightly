@@ -205,11 +205,9 @@ diff_free_filespec_data.exit101:                  ; preds = %diff_free_filespec_
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 0, 2) i32 @diff_filespec_check_stat_unmatch(ptr noundef %0, ptr nofree noundef captures(none) %1) unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.diff_populate_filespec_options, align 8 ; 8 uses
+  %2 = alloca %struct.diff_populate_filespec_options, align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #32
-  store i8 1, ptr %2, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 1
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %3, i8 0, i64 7, i1 false)
+  store i64 1, ptr %2, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr @diff_queued_diff_prefetch, ptr %i.a, align 8, !tbaa !119
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16

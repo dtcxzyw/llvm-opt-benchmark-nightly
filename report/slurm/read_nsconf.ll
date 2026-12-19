@@ -63,7 +63,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
   %i.c = alloca ptr, align 8                      ; 9 uses
-  %0 = alloca %struct.ns_node_conf_t, align 8     ; 8 uses
+  %0 = alloca %struct.ns_node_conf_t, align 8     ; 6 uses
   %i.d = alloca ptr, align 8                      ; 4 uses
   %.b = load i1, ptr @slurm_ns_conf_inited, align 1
   br i1 %.b, label %_dump_ns_conf.exit, label %bb.b
@@ -114,14 +114,10 @@ bb.h:                                             ; preds = %bb.g
 .thread.i:                                        ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #8
   store ptr null, ptr %0, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.m, ptr %1, align 8
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i32 16843009, ptr %i.p, align 8
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i8 1, ptr %i.q, align 4
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %2, i8 0, i64 3, i1 false)
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %i.m, ptr %i.p, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 4311810305, ptr %i.q, align 8
   call fastcc void @_swap_slurm_ns_conf(ptr noundef %0)
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #8
   %.pre.i = load ptr, ptr %i.c, align 8

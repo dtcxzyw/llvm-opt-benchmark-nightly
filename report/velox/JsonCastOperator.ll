@@ -205,17 +205,13 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox6Buffer4TypeENS0_9formatterIS9_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !6092 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.800", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.800", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #38
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !2150
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1679
-  %scevgep.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1679
-  store i32 -1, ptr %i.b, align 4, !tbaa !2178
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1679
   %i.d = load ptr, ptr %1, align 8, !tbaa !2363   ; 7 uses
@@ -618,17 +614,13 @@ declare noundef zeroext i1 @_ZNK8facebook5velox4Type10kindEqualsERKSt10shared_pt
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customISt10shared_ptrIKN8facebook5velox4TypeEENS0_9formatterISB_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !6535 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.900", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.900", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #38
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !2150
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1679
-  %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1679
-  store i32 -1, ptr %i.b, align 4, !tbaa !2178
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1679
   %i.d = load ptr, ptr %1, align 8, !tbaa !2363   ; 7 uses
@@ -1031,17 +1023,13 @@ _ZN8facebook5velox4bits11forEachWordIZNS1_8andRangeILb1EEEvPmPKmS6_iiEUlimE_ZNS3
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox8TypeKindENS0_9formatterIS8_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #0 comdat align 2 !guid !7439 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.1062", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.1062", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #38
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
-  store i32 32768, ptr %3, align 8, !tbaa !2150
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i8 32, ptr %4, align 4, !tbaa !1679
-  %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false), !tbaa !1679
-  store i32 -1, ptr %i.b, align 4, !tbaa !2178
+  store i64 137438986240, ptr %3, align 8
+  %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i64 -4294967296, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.c, align 8, !tbaa !1679
   %i.d = load ptr, ptr %1, align 8, !tbaa !2363   ; 7 uses

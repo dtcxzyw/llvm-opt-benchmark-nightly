@@ -202,7 +202,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = alloca ptr, align 8                      ; 6 uses
   %i.c = alloca i32, align 4                      ; 7 uses
-  %15 = alloca %struct.topology_eval, align 8     ; 35 uses
+  %15 = alloca %struct.topology_eval, align 8     ; 34 uses
   %i.d = alloca i32, align 4                      ; 8 uses
   %i.e = zext i1 %11 to i8
   %i.f = getelementptr i8, ptr %0, i64 256        ; 3 uses
@@ -241,9 +241,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store ptr null, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %15, i64 40 ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %15, i64 41 ; 2 uses
-  store i16 1, ptr %i.y, align 8
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 42
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %16, i8 0, i64 6, i1 false)
+  store i64 1, ptr %i.y, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %15, i64 48
   store ptr %0, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %15, i64 56
@@ -646,10 +644,10 @@ bb.a:
   %i.y = load ptr, ptr %i.x, align 8              ; 2 uses
   store ptr %i.y, ptr %i.w, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %10, i64 40 ; 2 uses
+  store i64 0, ptr %i.z, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %10, i64 48
   %i.ab = getelementptr inbounds nuw [32 x i8], ptr %4, i64 %i.i ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8
-  store i64 0, ptr %i.z, align 8
   %i.ad = load ptr, ptr %i.ac, align 8            ; 2 uses
   %.not = icmp eq ptr %i.ad, null
   br i1 %.not, label %bb.b, label %bb.c

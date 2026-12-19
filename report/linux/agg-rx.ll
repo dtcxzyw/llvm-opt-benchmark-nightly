@@ -26,7 +26,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local void @__ieee80211_stop_rx_ba_session(ptr noundef %0, i16 noundef zeroext %1, i16 noundef zeroext %2, i16 noundef zeroext %3, i1 noundef zeroext %4) local_unnamed_addr #0 align 16 prefalign(16) {
 arch_test_bit.exit:
-  %5 = alloca %struct.ieee80211_ampdu_params, align 8 ; 7 uses
+  %5 = alloca %struct.ieee80211_ampdu_params, align 8 ; 9 uses
   %i.a = getelementptr i8, ptr %0, i64 72
   %i.b = load ptr, ptr %i.a, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #8
@@ -34,13 +34,17 @@ arch_test_bit.exit:
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.d = getelementptr i8, ptr %0, i64 2784       ; 3 uses
   store ptr %i.d, ptr %i.c, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i16 %1, ptr %i.e, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 18
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store i16 %1, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 18
+  store i16 0, ptr %7, align 2
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 20
+  store i32 0, ptr %i.e, align 4
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store i64 0, ptr %i.f, align 8
   %i.g = getelementptr i8, ptr %0, i64 696
   %i.h = zext i16 %1 to i64                       ; 3 uses
   %i.i = getelementptr [8 x i8], ptr %i.g, i64 %i.h ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.f, i8 0, i64 14, i1 false)
   %i.j = load ptr, ptr %i.i, align 8              ; 6 uses
   %i.k = getelementptr i8, ptr %0, i64 864
   %i.l = tail call i8 asm sideeffect " btq  $2,$1", "={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.k, i64 range(i64 0, 65536) %i.h) #8, !srcloc !10 ; 2 uses
@@ -409,10 +413,10 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i64 %2, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i8 -48, ptr %i.g, align 8
-  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 25
+  store i64 208, ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %i.h, i8 0, i64 31, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false)
   store i64 4294967295, ptr %i.i, align 8
   %i.j = call ptr @ieee802_11_parse_elems_full(ptr noundef nonnull %4) #9 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
@@ -815,10 +819,10 @@ bb.b:                                             ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i64 %i.l, ptr %i.s, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i8 -48, ptr %i.t, align 8
-  %i.u = getelementptr inbounds nuw i8, ptr %4, i64 25
+  store i64 208, ptr %i.t, align 8
+  %i.u = getelementptr inbounds nuw i8, ptr %4, i64 32
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 56
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %i.u, i8 0, i64 31, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, i8 0, i64 24, i1 false)
   store i64 4294967295, ptr %i.v, align 8
   %i.w = call ptr @ieee802_11_parse_elems_full(ptr noundef nonnull %4) #9 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #8

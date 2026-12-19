@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %_ZNSt7__cxx1112basi
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK6duckdb13QueryProfiler17QueryTreeToStreamERSo(ptr noundef nonnull align 8 dereferenceable(536) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !6328 {
 bb.a:
-  %2 = alloca %"class.duckdb::TextTreeRenderer", align 8 ; 22 uses
+  %2 = alloca %"class.duckdb::TextTreeRenderer", align 8 ; 20 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
@@ -607,19 +607,15 @@ _ZNK6duckdb13QueryProfiler20PrintOptimizerOutputEv.exit.thread269: ; preds = %_Z
 
 bb.bg:                                            ; preds = %_ZNK6duckdb13QueryProfiler20PrintOptimizerOutputEv.exit.thread269
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
-  %.sroa.911.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 43
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.911.0..sroa_idx.i, i8 0, i64 5, i1 false)
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN6duckdb16TextTreeRendererE, i64 16), ptr %2, align 8, !tbaa !1153
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 240, ptr %14, align 8, !tbaa !1209
-  %.sroa.46.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 29, ptr %.sroa.46.0..sroa_idx.i.a, align 8, !tbaa !1209
-  %.sroa.57.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 24
-  store i64 15, ptr %.sroa.57.0..sroa_idx.i.a, align 8, !tbaa !1209
-  %.sroa.79.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
-  store i16 11264, ptr %.sroa.79.0..sroa_idx.i.a, align 8
-  %.sroa.810.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 42
-  store i8 46, ptr %.sroa.810.0..sroa_idx.i, align 2, !tbaa !1235
+  %.sroa.46.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i64 240, ptr %.sroa.46.0..sroa_idx.i.a, align 8, !tbaa !1209
+  %.sroa.57.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store i64 29, ptr %.sroa.57.0..sroa_idx.i.a, align 8, !tbaa !1209
+  %.sroa.79.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store i64 15, ptr %.sroa.79.0..sroa_idx.i.a, align 8, !tbaa !1209
+  %.sroa.810.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
+  store i64 3025920, ptr %.sroa.810.0..sroa_idx.i, align 8
   %.sroa.1012.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 48
   store ptr @.str.622, ptr %.sroa.1012.0..sroa_idx.i, align 8, !tbaa !1984
   %.sroa.1113.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 56
@@ -662,7 +658,7 @@ bb.bh:                                            ; preds = %_ZNK6duckdb13QueryP
   %storemerge.i = phi i8 [ 0, %_ZNK6duckdb13QueryProfiler17IsDetailedEnabledEv.exit.thread.i ], [ 1, %_ZNK6duckdb13QueryProfiler17IsDetailedEnabledEv.exit.i ]
   %.sroa.68.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 32
   store i64 %storemerge21.i, ptr %.sroa.68.0..sroa_idx.i, align 8, !tbaa !2718
-  store i8 %storemerge.i, ptr %.sroa.79.0..sroa_idx.i.a, align 8, !tbaa !2719
+  store i8 %storemerge.i, ptr %.sroa.810.0..sroa_idx.i, align 8, !tbaa !2719
   invoke void @_ZN6duckdb16TextTreeRenderer6RenderERKNS_13ProfilingNodeERSo(ptr noundef nonnull align 8 dereferenceable(136) %2, ptr noundef nonnull align 8 dereferenceable(208) %i.ic, ptr noundef nonnull align 8 dereferenceable(8) %1)
           to label %_ZNK6duckdb13QueryProfiler6RenderERKNS_13ProfilingNodeERSo.exit unwind label %bb.bf
 

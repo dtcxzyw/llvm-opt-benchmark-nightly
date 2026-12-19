@@ -205,17 +205,17 @@ bb.a:
   %3 = alloca %"class.fmt::v11::parse_context", align 8 ; 4 uses
   %4 = alloca %"class.fmt::v11::context", align 8 ; 5 uses
   %5 = alloca %class.anon.185, align 8            ; 5 uses
-  %6 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
-  %7 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
+  %6 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
+  %7 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
   %8 = alloca %class.anon.156, align 8            ; 5 uses
-  %9 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
+  %9 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
   %10 = alloca %"class.fmt::v11::parse_context", align 8 ; 4 uses
   %11 = alloca %"class.fmt::v11::context", align 8 ; 5 uses
   %12 = alloca %class.anon.185, align 8           ; 5 uses
-  %13 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
-  %14 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
+  %13 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
+  %14 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
   %15 = alloca %class.anon.156, align 8           ; 5 uses
-  %16 = alloca %"struct.fmt::v11::format_specs", align 8 ; 7 uses
+  %16 = alloca %"struct.fmt::v11::format_specs", align 8 ; 6 uses
   %17 = alloca %struct.id_adapter, align 8        ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 %1 ; 8 uses
   %.not226 = icmp samesign eq i64 %1, 0
@@ -226,28 +226,22 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 4 uses
-  %18 = getelementptr inbounds nuw i8, ptr %13, i64 8
-  %scevgep.i.i.i65 = getelementptr inbounds nuw i8, ptr %13, i64 9
-  %19 = getelementptr inbounds nuw i8, ptr %13, i64 16
-  %20 = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %14, i64 9
-  %.sroa.2.0..sroa_idx.i.i61 = getelementptr inbounds nuw i8, ptr %14, i64 8
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %14, i64 16
-  %i.f = getelementptr inbounds nuw i8, ptr %16, i64 8
-  %scevgep.i.i.i = getelementptr inbounds nuw i8, ptr %16, i64 9
-  %i.g = getelementptr inbounds nuw i8, ptr %16, i64 16
-  %.sroa.2.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %15, i64 8
-  %i.h = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %i.i = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %scevgep.i.i.i134 = getelementptr inbounds nuw i8, ptr %6, i64 9
-  %i.k = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.l = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %.sroa.3.0..sroa_idx.i.i124 = getelementptr inbounds nuw i8, ptr %7, i64 9
-  %.sroa.2.0..sroa_idx.i.i125 = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %.sroa.4.0..sroa_idx.i.i126 = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %i.m = getelementptr inbounds nuw i8, ptr %9, i64 8
-  %scevgep.i.i.i110 = getelementptr inbounds nuw i8, ptr %9, i64 9
+  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %13, i64 8
+  %i.f = getelementptr inbounds nuw i8, ptr %13, i64 16
+  %scevgep.i.i.i = getelementptr inbounds nuw i8, ptr %12, i64 8
+  %i.g = getelementptr inbounds nuw i8, ptr %14, i64 8
+  %.sroa.2.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %14, i64 16
+  %i.h = getelementptr inbounds nuw i8, ptr %16, i64 8
+  %i.i = getelementptr inbounds nuw i8, ptr %16, i64 16
+  %i.j = getelementptr inbounds nuw i8, ptr %15, i64 8
+  %scevgep.i.i.i134 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  %i.k = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 2 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %.sroa.3.0..sroa_idx.i.i124 = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %.sroa.2.0..sroa_idx.i.i125 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %.sroa.4.0..sroa_idx.i.i126 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %i.m = getelementptr inbounds nuw i8, ptr %7, i64 16
+  %scevgep.i.i.i110 = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %9, i64 16
   %.sroa.2.0..sroa_idx.i.i.i111 = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 8
@@ -557,14 +551,13 @@ bb.y:                                             ; preds = %_ZNK3fmt3v117contex
   %i.ej = trunc i128 %.sroa.0170.0.copyload.sink355 to i1 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #12
   store i64 32768, ptr %16, align 8, !tbaa !299
-  store i8 32, ptr %i.f, align 8, !tbaa !206
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i, i8 0, i64 7, i1 false), !tbaa !206
-  store i32 -1, ptr %i.g, align 8, !tbaa !301
+  store i64 32, ptr %i.h, align 8
+  store i32 -1, ptr %i.i, align 8, !tbaa !301
   %i.ek = select i1 %i.ej, ptr @.str.35, ptr @.str.36
   %i.el = select i1 %i.ej, i64 4, i64 5           ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #12
   store ptr %i.ek, ptr %15, align 8, !tbaa !280
-  store i64 %i.el, ptr %.sroa.2.0..sroa_idx.i.i.i.a, align 8, !tbaa !281
+  store i64 %i.el, ptr %i.j, align 8, !tbaa !281
   %i.em = call ptr @_ZN3fmt3v116detail12write_paddedIcLNS0_5alignE1ENS0_14basic_appenderIcEERZNS1_11write_bytesIcLS3_1ES5_EET1_S7_NS0_17basic_string_viewIcEERKNS0_12format_specsEEUlS5_E_EES7_S7_SC_mmOT2_(ptr %.sroa.0.0.copyload.i, ptr noundef nonnull align 8 dereferenceable(20) %16, i64 noundef %i.el, i64 noundef %i.el, ptr noundef nonnull align 8 dereferenceable(16) %15) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #12
@@ -619,10 +612,9 @@ bb.ad:                                            ; preds = %_ZNK3fmt3v117contex
   %extract.t323 = trunc i128 %.sroa.0170.0.copyload.sink355 to i80
   %.sroa.0170.0..sroa.0170.0..sroa.0170.0.172 = bitcast i80 %extract.t323 to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %14)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.3.0..sroa_idx.i.i, i8 0, i64 7, i1 false)
   store i64 32768, ptr %14, align 8
-  store i8 32, ptr %.sroa.2.0..sroa_idx.i.i61, align 8
-  store i32 -1, ptr %.sroa.4.0..sroa_idx.i.i, align 8
+  store i64 32, ptr %i.g, align 8
+  store i32 -1, ptr %.sroa.2.0..sroa_idx.i.i.i.a, align 8
   %i.fc = call ptr @_ZN3fmt3v116detail11write_floatIcNS0_14basic_appenderIcEEeEET0_S5_T1_NS0_12format_specsENS1_10locale_refE(ptr %.sroa.0.0.copyload.i, x86_fp80 noundef %.sroa.0170.0..sroa.0170.0..sroa.0170.0.172, ptr noundef nonnull byval(%"struct.fmt::v11::format_specs") align 8 %14, ptr null) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %14)
   br label %_ZN3fmt3v116detail14format_handlerIcE20on_replacement_fieldEiPKc.exit34
@@ -649,9 +641,8 @@ bb.ag:                                            ; preds = %_ZNK3fmt3v117contex
 bb.ah:                                            ; preds = %_ZNK3fmt3v117context3argEi.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #12
   store i64 32768, ptr %13, align 8, !tbaa !299
-  store i8 32, ptr %18, align 8, !tbaa !206
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i65, i8 0, i64 7, i1 false), !tbaa !206
-  store i32 -1, ptr %19, align 8, !tbaa !301
+  store i64 32, ptr %.sroa.4.0..sroa_idx.i.i, align 8
+  store i32 -1, ptr %i.f, align 8, !tbaa !301
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ai, %bb.ah
@@ -667,7 +658,7 @@ _ZN3fmt3v116detail21default_arg_formatterIcEclIPKvTnNSt9enable_ifIXsr10is_builti
   %i.fk = zext i32 %narrow.i.i.i to i64           ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #12
   store i64 %extract.t320, ptr %12, align 8, !tbaa !303
-  store i32 %i.fi, ptr %20, align 8, !tbaa !304
+  store i32 %i.fi, ptr %scevgep.i.i.i, align 8, !tbaa !304
   %i.fl = call ptr @_ZN3fmt3v116detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_9write_ptrIcS5_mEET0_S7_T1_PKNS0_12format_specsEEUlS5_E_EES8_S8_RSA_mmOT2_(ptr %.sroa.0.0.copyload.i, ptr noundef nonnull align 8 dereferenceable(20) %13, i64 noundef %i.fk, i64 noundef %i.fk, ptr noundef nonnull align 8 dereferenceable(12) %12) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #12
@@ -679,7 +670,7 @@ bb.aj:                                            ; preds = %_ZNK3fmt3v117contex
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %10, i8 0, i64 20, i1 false), !tbaa !206
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #12
   store ptr %.sroa.0.0.copyload.i, ptr %11, align 8, !tbaa !286
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, i8 0, i64 24, i1 false), !tbaa !206
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %scevgep.i.i.i134, i8 0, i64 24, i1 false), !tbaa !206
   call void %.sroa.0170.8..sroa.0170.8..sroa.0170.8..sroa.2.0.copyload.i.i33(ptr noundef %.sroa.0170.0..sroa.0170.0..sroa.0170.0..sroa.0.0.copyload.i.i31, ptr noundef nonnull align 8 dereferenceable(20) %10, ptr noundef nonnull align 8 dereferenceable(32) %11), !inline_history !838
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #12
@@ -716,9 +707,9 @@ _ZN3fmt3v116detail14format_handlerIcE9on_arg_idEv.exit68: ; preds = %bb.al
 bb.an:                                            ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #12
   store ptr %2, ptr %17, align 8, !tbaa !844
-  store i32 0, ptr %i.i, align 8, !tbaa !307
+  store i32 0, ptr %i.k, align 8, !tbaa !307
   %i.fs = call noundef ptr @_ZN3fmt3v116detail12parse_arg_idIcRZNS1_23parse_replacement_fieldIcRNS1_14format_handlerIcEEEEPKT_S9_S9_OT0_E10id_adapterEES9_S9_S9_SB_(ptr noundef nonnull %i.p, ptr noundef nonnull %i.a, ptr noundef nonnull align 8 dereferenceable(12) %17) ; 4 uses
-  %i.ft = load i32, ptr %i.i, align 8, !tbaa !307 ; 6 uses
+  %i.ft = load i32, ptr %i.k, align 8, !tbaa !307 ; 6 uses
   %.not.i = icmp eq ptr %i.fs, %i.a
   br i1 %.not.i, label %.thread201, label %bb.ao
 
@@ -994,8 +985,7 @@ bb.bh:                                            ; preds = %_ZNK3fmt3v117contex
   %i.kh = trunc i128 %.sroa.0149.0.copyload.sink359 to i1 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #12
   store i64 32768, ptr %9, align 8, !tbaa !299
-  store i8 32, ptr %i.m, align 8, !tbaa !206
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i110, i8 0, i64 7, i1 false), !tbaa !206
+  store i64 32, ptr %scevgep.i.i.i110, align 8
   store i32 -1, ptr %i.n, align 8, !tbaa !301
   %i.ki = select i1 %i.kh, ptr @.str.35, ptr @.str.36
   %i.kj = select i1 %i.kh, i64 4, i64 5           ; 3 uses
@@ -1056,10 +1046,9 @@ bb.bm:                                            ; preds = %_ZNK3fmt3v117contex
   %extract.t337 = trunc i128 %.sroa.0149.0.copyload.sink359 to i80
   %.sroa.0149.0..sroa.0149.0..sroa.0149.0.151 = bitcast i80 %extract.t337 to x86_fp80
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.3.0..sroa_idx.i.i124, i8 0, i64 7, i1 false)
   store i64 32768, ptr %7, align 8
-  store i8 32, ptr %.sroa.2.0..sroa_idx.i.i125, align 8
-  store i32 -1, ptr %.sroa.4.0..sroa_idx.i.i126, align 8
+  store i64 32, ptr %.sroa.4.0..sroa_idx.i.i126, align 8
+  store i32 -1, ptr %i.m, align 8
   %i.la = call ptr @_ZN3fmt3v116detail11write_floatIcNS0_14basic_appenderIcEEeEET0_S5_T1_NS0_12format_specsENS1_10locale_refE(ptr %.sroa.0.0.copyload.i71, x86_fp80 noundef %.sroa.0149.0..sroa.0149.0..sroa.0149.0.151, ptr noundef nonnull byval(%"struct.fmt::v11::format_specs") align 8 %7, ptr null) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   br label %.thread204
@@ -1086,9 +1075,8 @@ bb.bp:                                            ; preds = %_ZNK3fmt3v117contex
 bb.bq:                                            ; preds = %_ZNK3fmt3v117context3argEi.exit70
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #12
   store i64 32768, ptr %6, align 8, !tbaa !299
-  store i8 32, ptr %i.j, align 8, !tbaa !206
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i134, i8 0, i64 7, i1 false), !tbaa !206
-  store i32 -1, ptr %i.k, align 8, !tbaa !301
+  store i64 32, ptr %i.l, align 8
+  store i32 -1, ptr %.sroa.3.0..sroa_idx.i.i124, align 8, !tbaa !301
   br label %bb.br
 
 bb.br:                                            ; preds = %bb.br, %bb.bq
@@ -1104,7 +1092,7 @@ _ZN3fmt3v116detail21default_arg_formatterIcEclIPKvTnNSt9enable_ifIXsr10is_builti
   %i.li = zext i32 %narrow.i.i.i138 to i64        ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #12
   store i64 %extract.t334, ptr %5, align 8, !tbaa !303
-  store i32 %i.lg, ptr %i.l, align 8, !tbaa !304
+  store i32 %i.lg, ptr %.sroa.2.0..sroa_idx.i.i125, align 8, !tbaa !304
   %i.lj = call ptr @_ZN3fmt3v116detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_9write_ptrIcS5_mEET0_S7_T1_PKNS0_12format_specsEEUlS5_E_EES8_S8_RSA_mmOT2_(ptr %.sroa.0.0.copyload.i71, ptr noundef nonnull align 8 dereferenceable(20) %6, i64 noundef %i.li, i64 noundef %i.li, ptr noundef nonnull align 8 dereferenceable(12) %5) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #12
@@ -1507,7 +1495,7 @@ bb.a:
   %19 = alloca %"class.fmt::v11::loc_value", align 16 ; 5 uses
   %20 = alloca %"class.fmt::v11::loc_value", align 16 ; 5 uses
   %21 = alloca %"class.fmt::v11::loc_value", align 16 ; 5 uses
-  %22 = alloca %"struct.fmt::v11::detail::dynamic_format_specs", align 8 ; 51 uses
+  %22 = alloca %"struct.fmt::v11::detail::dynamic_format_specs", align 8 ; 50 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.c = load i64, ptr %i.b, align 8, !tbaa !295, !noalias !1124 ; 3 uses
@@ -1604,10 +1592,8 @@ _ZN3fmt3v1116basic_format_argINS0_7contextEE13format_customEPKcRNS0_13parse_cont
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.aq, i8 0, i64 40, i1 false)
   store i64 32768, ptr %22, align 8, !tbaa !299
   %i.ar = getelementptr inbounds nuw i8, ptr %22, i64 8
-  store i8 32, ptr %i.ar, align 8, !tbaa !206
-  %scevgep.i.i.i = getelementptr inbounds nuw i8, ptr %22, i64 9
+  store i64 32, ptr %i.ar, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %22, i64 16 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i, i8 0, i64 7, i1 false), !tbaa !206
   store i32 -1, ptr %i.as, align 8, !tbaa !301
   %i.at = getelementptr inbounds nuw i8, ptr %22, i64 24
   %i.au = getelementptr inbounds nuw i8, ptr %22, i64 40 ; 2 uses

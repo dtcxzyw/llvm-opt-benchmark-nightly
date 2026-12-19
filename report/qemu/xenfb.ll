@@ -204,10 +204,8 @@ bb.c:                                             ; preds = %xenfb_queue_full.ex
   %i.k = getelementptr inbounds nuw i8, ptr %.val, i64 1024
   %i.l = urem i32 %i.e, 25
   %i.m = zext nneg i32 %i.l to i64
-  %i.n = getelementptr inbounds nuw [40 x i8], ptr %i.k, i64 %i.m ; 4 uses
-  store i8 1, ptr %i.n, align 4
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.6.0..sroa_idx.i, i8 0, i64 3, i1 false)
+  %i.n = getelementptr inbounds nuw [40 x i8], ptr %i.k, i64 %i.m ; 3 uses
+  store i32 1, ptr %i.n, align 4
   %.sroa.61.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 4
   store i32 %i.j, ptr %.sroa.61.0..sroa_idx.i, align 4
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.n, i64 8
@@ -610,10 +608,8 @@ bb.h:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 1024
   %i.ab = urem i32 %i.v, 51
   %i.ac = zext nneg i32 %i.ab to i64
-  %i.ad = getelementptr inbounds nuw [40 x i8], ptr %i.aa, i64 %i.ac ; 6 uses
-  store i8 4, ptr %i.ad, align 4
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.6.0..sroa_idx.i, i8 0, i64 3, i1 false)
+  %i.ad = getelementptr inbounds nuw [40 x i8], ptr %i.aa, i64 %i.ac ; 5 uses
+  store i32 4, ptr %i.ad, align 4
   %.sroa.63.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 4
   store i32 %i.n, ptr %.sroa.63.0..sroa_idx.i, align 4
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
@@ -651,10 +647,8 @@ bb.l:                                             ; preds = %bb.j
   %i.am = getelementptr inbounds nuw i8, ptr %i.r, i64 1024
   %i.an = urem i32 %i.ah, 51
   %i.ao = zext nneg i32 %i.an to i64
-  %i.ap = getelementptr inbounds nuw [40 x i8], ptr %i.am, i64 %i.ao ; 6 uses
-  store i8 1, ptr %i.ap, align 4
-  %.sroa.6.0..sroa_idx.i21 = getelementptr inbounds nuw i8, ptr %i.ap, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.6.0..sroa_idx.i21, i8 0, i64 3, i1 false)
+  %i.ap = getelementptr inbounds nuw [40 x i8], ptr %i.am, i64 %i.ao ; 5 uses
+  store i32 1, ptr %i.ap, align 4
   %.sroa.63.0..sroa_idx.i22 = getelementptr inbounds nuw i8, ptr %i.ap, i64 4
   store i32 %i.n, ptr %.sroa.63.0..sroa_idx.i22, align 4
   %.sroa.7.0..sroa_idx.i23 = getelementptr inbounds nuw i8, ptr %i.ap, i64 8

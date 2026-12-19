@@ -205,7 +205,7 @@ declare dso_local void @skb_trim(ptr noundef, i32 noundef) local_unnamed_addr #2
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local noundef i32 @ieee80211_monitor_start_xmit(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %i.a = getelementptr i8, ptr %1, i64 1080
   %i.b = load ptr, ptr %i.a, align 8              ; 2 uses
   %.not.i = icmp eq ptr %i.b, null
@@ -416,8 +416,10 @@ bb.t:                                             ; preds = %.thread135
   %i.ch = load i32, ptr %i.bs, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   store i32 %i.ch, ptr %2, align 4
-  %i.ci = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i64 0, ptr %i.ci, align 4
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  store i32 0, ptr %3, align 4
+  %i.ci = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i32 0, ptr %i.ci, align 4
   %i.cj = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.cg, ptr noundef nonnull %.2138, ptr noundef nonnull %2) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   br i1 %i.cj, label %bb.u, label %.thread163

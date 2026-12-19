@@ -205,7 +205,7 @@ bb.a:
 define internal void @_ZN12_GLOBAL__N_127TestVectorUnrollingPatterns14runOnOperationEv(ptr noundef nonnull align 8 dereferenceable(800) %0) unnamed_addr #0 align 2 {
 _ZNSt8functionIFN4llvm13LogicalResultEPN4mlir9OperationEEEC2EOS6_.exit.i.i:
   %i.a = alloca i8, align 1                       ; 3 uses
-  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 11 uses
+  %1 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 9 uses
   %2 = alloca %"class.std::function.184", align 8 ; 6 uses
   %3 = alloca %"class.std::function.184", align 8 ; 6 uses
   %4 = alloca %"class.std::function.184", align 8 ; 6 uses
@@ -608,8 +608,6 @@ bb.az:                                            ; preds = %_ZN4mlir6vector19Un
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #23
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %44, ptr noundef nonnull align 8 dereferenceable(176) %10, ptr null, i64 0, ptr null, i64 0) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.11.0..sroa_idx, i8 0, i64 5, i1 false)
   %.sroa.4176.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %1, i8 0, i64 12, i1 false)
   store i32 2, ptr %.sroa.4176.0..sroa_idx, align 4
@@ -620,9 +618,7 @@ bb.az:                                            ; preds = %_ZN4mlir6vector19Un
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
-  store i16 257, ptr %.sroa.9.0..sroa_idx, align 8
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 50
-  store i8 0, ptr %.sroa.10.0..sroa_idx, align 2
+  store i64 257, ptr %.sroa.9.0..sroa_idx, align 8
   %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 44
   %i.ja = load i32, ptr %i.iz, align 4            ; 3 uses
   %i.jb = and i32 %i.ja, 8388607                  ; 2 uses

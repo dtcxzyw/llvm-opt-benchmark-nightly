@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.g, %bb.f, %bb.e,
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal i32 @nl80211_join_ibss(ptr nofree readnone captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %3 = alloca %struct.cfg80211_ibss_params, align 8 ; 21 uses
   %i.a = alloca i8, align 1                       ; 6 uses
   %i.b = getelementptr i8, ptr %1, i64 48
@@ -327,8 +327,10 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 bb.m:                                             ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
   store i32 1, ptr %2, align 4
-  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i64 0, ptr %i.bc, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  store i32 0, ptr %4, align 4
+  %i.bc = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i32 0, ptr %i.bc, align 4
   %i.bd = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.z, ptr noundef nonnull %i.ba, ptr noundef nonnull %2) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   br i1 %i.bd, label %bb.n, label %is_valid_ether_addr.exit.thread
@@ -731,7 +733,7 @@ cfg80211_free_coalesce.exit99:                    ; preds = %._crit_edge.i94, %.
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal i32 @nl80211_channel_switch(ptr nofree readnone captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 7 uses
+  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %3 = alloca %struct.cfg80211_csa_settings, align 8 ; 29 uses
   %i.a = getelementptr i8, ptr %1, i64 48
   %i.b = load ptr, ptr %i.a, align 8              ; 11 uses
@@ -932,9 +934,7 @@ bb.v:                                             ; preds = %bb.u, %bb.o
   %i.cm = getelementptr inbounds nuw i8, ptr %2, i64 4
   store i32 0, ptr %i.cm, align 4
   %i.cn = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i8 1, ptr %i.cn, align 4
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %4, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.cn, align 4
   %i.co = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.o, ptr noundef nonnull %3, ptr noundef nonnull %2) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   br i1 %i.co, label %bb.w, label %bb.ag
@@ -1337,7 +1337,7 @@ rdev_del_tx_ts.exit:                              ; preds = %bb.k, %arch_test_bi
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal i32 @nl80211_tdls_channel_switch(ptr nofree readnone captures(none) %0, ptr nofree noundef readonly captures(none) %1) #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 7 uses
+  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %3 = alloca %struct.cfg80211_chan_def, align 8  ; 9 uses
   %i.a = getelementptr i8, ptr %1, i64 48
   %i.b = load ptr, ptr %i.a, align 8              ; 5 uses
@@ -1407,9 +1407,7 @@ bb.h:                                             ; preds = %bb.g
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 4
   store i32 0, ptr %i.af, align 4
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i8 1, ptr %i.ag, align 4
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %4, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.ag, align 4
   %i.ah = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.j, ptr noundef nonnull %3, ptr noundef nonnull %2) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   br i1 %i.ah, label %bb.i, label %bb.k
@@ -1812,7 +1810,7 @@ declare dso_local i32 @cfg80211_dev_rename(ptr noundef, ptr noundef) local_unnam
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc i32 @__nl80211_set_channel(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(none) %2, i32 noundef range(i32 -1, 256) %3) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %4 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 7 uses
+  %4 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %5 = alloca %struct.cfg80211_chan_def, align 8  ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %5, i8 0, i64 48, i1 false), !annotation !44
@@ -1880,9 +1878,7 @@ bb.h:                                             ; preds = %bb.g, %bb.g
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 4
   store i32 0, ptr %i.r, align 4
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 8
-  store i8 1, ptr %i.s, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %6, i8 0, i64 3, i1 false)
+  store i32 1, ptr %i.s, align 4
   %i.t = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.q, ptr noundef nonnull %5, ptr noundef nonnull %4) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #29
   br i1 %i.t, label %bb.i, label %nl80211_can_set_dev_channel.exit
@@ -2285,11 +2281,11 @@ declare dso_local void @cfg80211_stop_p2p_device(ptr noundef, ptr noundef) local
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc i32 @nl80211_parse_nan_conf(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2, ptr nofree noundef writeonly captures(address_is_null) %3, i1 noundef zeroext %4) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %5 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %5 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %6 = alloca %struct.cfg80211_chan_def, align 8  ; 6 uses
-  %7 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %7 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %8 = alloca %struct.cfg80211_chan_def, align 8  ; 6 uses
-  %9 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %9 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %10 = alloca %struct.cfg80211_chan_def, align 8 ; 6 uses
   %i.a = alloca [9 x ptr], align 16               ; 12 uses
   %i.b = alloca [7 x ptr], align 16               ; 12 uses
@@ -2376,8 +2372,10 @@ bb.j:                                             ; preds = %bb.i
   call void @cfg80211_chandef_create(ptr noundef nonnull %10, ptr noundef nonnull %i.aa, i32 noundef 0) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #29
   store i32 12, ptr %9, align 4
-  %i.ab = getelementptr inbounds nuw i8, ptr %9, i64 4
-  store i64 0, ptr %i.ab, align 4
+  %11 = getelementptr inbounds nuw i8, ptr %9, i64 4
+  store i32 0, ptr %11, align 4
+  %i.ab = getelementptr inbounds nuw i8, ptr %9, i64 8
+  store i32 0, ptr %i.ab, align 4
   %i.ac = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %0, ptr noundef nonnull %10, ptr noundef nonnull %9) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #29
   br i1 %i.ac, label %bb.k, label %nl80211_get_nan_channel.exit.thread
@@ -2511,7 +2509,8 @@ bb.x:                                             ; preds = %bb.w
   %i.bx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.by = getelementptr i8, ptr %0, i64 1236
   %i.bz = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.ca = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %12 = getelementptr inbounds nuw i8, ptr %7, i64 4
+  %i.ca = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.cb = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.cc = getelementptr inbounds nuw i8, ptr %i.b, i64 32 ; 2 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %i.b, i64 40
@@ -2631,7 +2630,8 @@ bb.ak:                                            ; preds = %bb.aj
   call void @cfg80211_chandef_create(ptr noundef nonnull %8, ptr noundef nonnull %i.dh, i32 noundef 0) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #29
   store i32 12, ptr %7, align 4
-  store i64 0, ptr %i.ca, align 4
+  store i32 0, ptr %12, align 4
+  store i32 0, ptr %i.ca, align 4
   %i.di = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %0, ptr noundef nonnull %8, ptr noundef nonnull %7) #27 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #29
   %..i.i = select i1 %i.di, ptr %i.dh, ptr null
@@ -2792,8 +2792,10 @@ bb.bb:                                            ; preds = %bb.ba
   call void @cfg80211_chandef_create(ptr noundef nonnull %6, ptr noundef nonnull %i.fb, i32 noundef 0) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
   store i32 12, ptr %5, align 4
-  %i.fc = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i64 0, ptr %i.fc, align 4
+  %13 = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i32 0, ptr %13, align 4
+  %i.fc = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i32 0, ptr %i.fc, align 4
   %i.fd = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %0, ptr noundef nonnull %6, ptr noundef nonnull %5) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #29
   br i1 %i.fd, label %.thread184, label %bb.bc
@@ -2852,7 +2854,7 @@ bb.bh:                                            ; preds = %bb.bg
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc ptr @nl80211_get_nan_channel(ptr noundef %0, i32 noundef range(i32 0, 65536) %1) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %2 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %3 = alloca %struct.cfg80211_chan_def, align 8  ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #29
   %trunc = trunc nuw i32 %1 to i16
@@ -2873,8 +2875,10 @@ bb.c:                                             ; preds = %bb.b
   call void @cfg80211_chandef_create(ptr noundef nonnull %3, ptr noundef nonnull %i.b, i32 noundef 0) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
   store i32 12, ptr %2, align 4
-  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i64 0, ptr %i.c, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  store i32 0, ptr %4, align 4
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i32 0, ptr %i.c, align 4
   %i.d = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %0, ptr noundef nonnull %3, ptr noundef nonnull %2) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   %. = select i1 %i.d, ptr %i.b, ptr null
@@ -3277,7 +3281,7 @@ declare dso_local i32 @__SCT__tp_func_rdev_set_epcs(ptr noundef, ptr noundef, pt
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc i32 @nl80211_parse_nan_channel(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(none) %2, ptr noundef %3, i8 noundef zeroext %4, i1 noundef zeroext %5) unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %6 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 5 uses
+  %6 = alloca %struct.cfg80211_beaconing_check_config, align 4 ; 6 uses
   %7 = alloca %struct.cfg80211_chan_def, align 8  ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #29
   %i.a = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 96), align 16
@@ -3346,8 +3350,10 @@ bb.i:                                             ; preds = %bb.f
   %i.s = getelementptr i8, ptr %0, i64 992
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #29
   store i32 12, ptr %6, align 4
-  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 4
-  store i64 0, ptr %i.t, align 4
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 4
+  store i32 0, ptr %8, align 4
+  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i32 0, ptr %i.t, align 4
   %i.u = call zeroext i1 @cfg80211_reg_check_beaconing(ptr noundef %i.s, ptr noundef nonnull %7, ptr noundef nonnull %6) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
   br i1 %i.u, label %bb.l, label %bb.j
