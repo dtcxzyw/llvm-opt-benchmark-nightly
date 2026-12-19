@@ -205,12 +205,10 @@ bb.at:                                            ; preds = %bb.as
   br label %bb.av
 
 .critedge:                                        ; preds = %.preheader311.3, %.preheader311.2, %.preheader311.1, %.preheader311.preheader
-  %.lcssa329 = phi ptr [ @_ZL10time_units, %.preheader311.preheader ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 32), %.preheader311.1 ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 64), %.preheader311.2 ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 96), %.preheader311.3 ]
+  %.lcssa329 = phi ptr [ @.str.28, %.preheader311.preheader ], [ @.str.30, %.preheader311.1 ], [ @.str.32, %.preheader311.2 ], [ @.str.34, %.preheader311.3 ]
   %.0126324.lcssa.wide = phi i32 [ 0, %.preheader311.preheader ], [ 1, %.preheader311.1 ], [ 2, %.preheader311.2 ], [ 3, %.preheader311.3 ]
   store i32 %.0126324.lcssa.wide, ptr %i.a, align 8, !tbaa !41
-  %1 = getelementptr inbounds nuw i8, ptr %.lcssa329, i64 24
-  %2 = load ptr, ptr %1, align 8, !tbaa !71
-  tail call void (ptr, ptr, ...) @_Z14proj_log_traceP8PJconstsPKcz(ptr noundef nonnull %0, ptr noundef nonnull @.str.23, ptr noundef %2)
+  tail call void (ptr, ptr, ...) @_Z14proj_log_traceP8PJconstsPKcz(ptr noundef nonnull %0, ptr noundef nonnull @.str.23, ptr noundef nonnull %.lcssa329)
   br label %bb.au
 
 bb.au:                                            ; preds = %.critedge, %.thread298
@@ -247,12 +245,10 @@ bb.au:                                            ; preds = %.critedge, %.thread
   br label %bb.av
 
 .critedge8:                                       ; preds = %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @_ZL10time_units, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 32), %.preheader.1 ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 64), %.preheader.2 ], [ getelementptr inbounds nuw (i8, ptr @_ZL10time_units, i64 96), %.preheader.3 ]
+  %.lcssa = phi ptr [ @.str.28, %.preheader.preheader ], [ @.str.30, %.preheader.1 ], [ @.str.32, %.preheader.2 ], [ @.str.34, %.preheader.3 ]
   %.1127325.lcssa.wide = phi i32 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ], [ 2, %.preheader.2 ], [ 3, %.preheader.3 ]
   store i32 %.1127325.lcssa.wide, ptr %i.o, align 4, !tbaa !42
-  %3 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 24
-  %4 = load ptr, ptr %3, align 8, !tbaa !71
-  tail call void (ptr, ptr, ...) @_Z14proj_log_traceP8PJconstsPKcz(ptr noundef nonnull %0, ptr noundef nonnull @.str.26, ptr noundef %4)
+  tail call void (ptr, ptr, ...) @_Z14proj_log_traceP8PJconstsPKcz(ptr noundef nonnull %0, ptr noundef nonnull @.str.26, ptr noundef nonnull %.lcssa)
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.ar, %bb.aj, %bb.aa, %bb.o, %bb.au, %.critedge8, %.critedge183, %.critedge182, %bb.at, %bb.ac, %bb.b
@@ -275,9 +271,9 @@ bb.a:
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %.sroa.3.0.copyload = load double, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = load double, ptr %i.c, align 8, !tbaa !45, !noalias !74
+  %i.d = load double, ptr %i.c, align 8, !tbaa !45, !noalias !73
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.f = load double, ptr %i.e, align 8, !tbaa !46, !noalias !74
+  %i.f = load double, ptr %i.e, align 8, !tbaa !46, !noalias !73
   %i.g = fmul double %.sroa.3.0.copyload, %i.f
   %i.h = load <2 x double>, ptr %0, align 8, !tbaa !43
   %i.i = insertelement <2 x double> poison, double %i.d, i64 0
@@ -329,9 +325,9 @@ bb.a:
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %.sroa.3.0.copyload = load double, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = load double, ptr %i.c, align 8, !tbaa !45, !noalias !77
+  %i.d = load double, ptr %i.c, align 8, !tbaa !45, !noalias !76
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.f = load double, ptr %i.e, align 8, !tbaa !46, !noalias !77
+  %i.f = load double, ptr %i.e, align 8, !tbaa !46, !noalias !76
   %i.g = fdiv double %.sroa.3.0.copyload, %i.f
   %i.h = load <2 x double>, ptr %0, align 8, !tbaa !43
   %i.i = insertelement <2 x double> poison, double %i.d, i64 0
@@ -533,7 +529,7 @@ bb.c:                                             ; preds = %_ZL12is_leap_yearl.
 bb.d:                                             ; preds = %_ZL12is_leap_yearl.exit.thread, %_ZL12is_leap_yearl.exit, %bb.c
   %i.w = phi double [ %.023, %bb.c ], [ %i.v, %_ZL12is_leap_yearl.exit ], [ %i.t, %_ZL12is_leap_yearl.exit.thread ] ; 2 uses
   %i.x = icmp samesign ugt i64 %.01624.in, 1860
-  br i1 %i.x, label %.lr.ph, label %.loopexit, !llvm.loop !78
+  br i1 %i.x, label %.lr.ph, label %.loopexit, !llvm.loop !77
 
 .loopexit:                                        ; preds = %bb.d, %_ZL12days_in_yearl.exit, %bb.a
   %.017 = phi double [ 0.000000e+00, %bb.a ], [ %i.o, %_ZL12days_in_yearl.exit ], [ %i.w, %bb.d ]
@@ -568,7 +564,7 @@ _ZL12days_in_yearl.exit:                          ; preds = %.lr.ph, %_ZL12is_le
   %i.h = fadd double %.01334, %i.g                ; 4 uses
   %i.i = add nuw nsw i32 %.035, 1
   %i.j = fcmp ult double %0, %i.h
-  br i1 %i.j, label %._crit_edge, label %.lr.ph, !llvm.loop !79
+  br i1 %i.j, label %._crit_edge, label %.lr.ph, !llvm.loop !78
 
 ._crit_edge:                                      ; preds = %_ZL12days_in_yearl.exit
   %i.k = and i32 %.035, 3
@@ -712,7 +708,7 @@ _ZL13days_in_monthmm.exit32.us.i:                 ; preds = %_ZL13days_in_monthm
   %indvars.iv.next41.i.1 = add nuw nsw i64 %indvars.iv40.i, 2 ; 2 uses
   %niter39.next.1 = add nuw i64 %niter39, 2       ; 2 uses
   %niter39.ncmp.1 = icmp eq i64 %niter39.next.1, %unroll_iter38
-  br i1 %niter39.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa, label %_ZL13days_in_monthmm.exit32.us.i, !llvm.loop !80
+  br i1 %niter39.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa, label %_ZL13days_in_monthmm.exit32.us.i, !llvm.loop !79
 
 _ZL13days_in_monthmm.exit32.i:                    ; preds = %_ZL13days_in_monthmm.exit32.i, %_ZL13days_in_monthmm.exit32.i.preheader.new
   %indvars.iv.i = phi i64 [ 1, %_ZL13days_in_monthmm.exit32.i.preheader.new ], [ %indvars.iv.next.i.1, %_ZL13days_in_monthmm.exit32.i ] ; 3 uses
@@ -735,7 +731,7 @@ _ZL13days_in_monthmm.exit32.i:                    ; preds = %_ZL13days_in_monthm
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, label %_ZL13days_in_monthmm.exit32.i, !llvm.loop !80
+  br i1 %niter.ncmp.1, label %_ZL17daynumber_in_yearmmm.exit.loopexit30.unr-lcssa, label %_ZL13days_in_monthmm.exit32.i, !llvm.loop !79
 
 _ZL17daynumber_in_yearmmm.exit.loopexit.unr-lcssa: ; preds = %_ZL13days_in_monthmm.exit32.us.i
   %lcmp.mod35.not = icmp eq i64 %xtraiter34, 0
@@ -799,7 +795,7 @@ _ZL12days_in_yearl.exit:                          ; preds = %.lr.ph, %_ZL12is_le
   %i.bq = phi double [ 3.660000e+02, %.lr.ph ], [ %i.bp, %_ZL12is_leap_yearl.exit.i ]
   %i.br = fadd double %.019, %i.bq                ; 2 uses
   %i.bs = icmp samesign ugt i64 %.014.in18, 1860
-  br i1 %i.bs, label %.lr.ph, label %._crit_edge, !llvm.loop !81
+  br i1 %i.bs, label %.lr.ph, label %._crit_edge, !llvm.loop !80
 
 ._crit_edge:                                      ; preds = %_ZL12days_in_yearl.exit, %_ZL17daynumber_in_yearmmm.exit
   %.0.lcssa = phi double [ %i.bj, %_ZL17daynumber_in_yearmmm.exit ], [ %i.br, %_ZL12days_in_yearl.exit ]
@@ -837,7 +833,7 @@ _ZL12days_in_yearl.exit:                          ; preds = %.lr.ph, %_ZL12is_le
   %i.h = add i32 %i.g, %.02253                    ; 3 uses
   %i.i = add i32 %.02154, 1
   %.not = icmp ugt i32 %i.h, %i.b
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !82
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !81
 
 ._crit_edge:                                      ; preds = %_ZL12days_in_yearl.exit, %bb.a
   %.022.lcssa = phi i32 [ 45, %bb.a ], [ %i.h, %_ZL12days_in_yearl.exit ] ; 3 uses
@@ -887,7 +883,7 @@ _ZL13days_in_monthmm.exit42.us:                   ; preds = %_ZL13days_in_monthm
   %spec.select.i34.us = add i32 %i.ac, %i.w
   %i.af = add i32 %spec.select.i34.us, %i.ae
   %.not24.us = icmp ugt i32 %i.af, %i.b
-  br i1 %.not24.us, label %.split.us, label %_ZL13days_in_monthmm.exit42.us, !llvm.loop !83
+  br i1 %.not24.us, label %.split.us, label %_ZL13days_in_monthmm.exit42.us, !llvm.loop !82
 
 _ZL12days_in_yearl.exit30.split:                  ; preds = %._crit_edge
   %i.ag = add i32 %.022.lcssa, -366               ; 2 uses
@@ -916,7 +912,7 @@ _ZL13days_in_monthmm.exit42:                      ; preds = %_ZL12days_in_yearl.
   %spec.select.i3444 = add i32 %i.aq, %i.ak
   %i.at = add i32 %spec.select.i3444, %i.as
   %.not2445 = icmp ugt i32 %i.at, %i.b
-  br i1 %.not2445, label %.split.us, label %_ZL13days_in_monthmm.exit42, !llvm.loop !83
+  br i1 %.not2445, label %.split.us, label %_ZL13days_in_monthmm.exit42, !llvm.loop !82
 
 .split.us:                                        ; preds = %_ZL13days_in_monthmm.exit42, %_ZL13days_in_monthmm.exit42.us, %_ZL12days_in_yearl.exit30.split, %_ZL12days_in_yearl.exit30.split.us
   %.us-phi = phi i32 [ %i.w, %_ZL13days_in_monthmm.exit42.us ], [ %i.q, %_ZL12days_in_yearl.exit30.split.us ], [ %i.ag, %_ZL12days_in_yearl.exit30.split ], [ %i.ak, %_ZL13days_in_monthmm.exit42 ]
@@ -1046,17 +1042,16 @@ attributes #13 = { nounwind }
 !68 = !{!67, !10, i64 0}
 !69 = !{!67, !14, i64 24}
 !70 = !{!67, !10, i64 16}
-!71 = !{!47, !10, i64 24}
-!72 = distinct !{!72, i1 true, !"_ZL10forward_3d6PJ_LPZP8PJconsts"}
-!73 = distinct !{!73, !72, !"_ZL10forward_3d6PJ_LPZP8PJconsts: argument 0"}
-!74 = !{!73}
-!75 = distinct !{!75, i1 true, !"_ZL10reverse_3d6PJ_XYZP8PJconsts"}
-!76 = distinct !{!76, !75, !"_ZL10reverse_3d6PJ_XYZP8PJconsts: argument 0"}
-!77 = !{!76}
+!71 = distinct !{!71, i1 true, !"_ZL10forward_3d6PJ_LPZP8PJconsts"}
+!72 = distinct !{!72, !71, !"_ZL10forward_3d6PJ_LPZP8PJconsts: argument 0"}
+!73 = !{!72}
+!74 = distinct !{!74, i1 true, !"_ZL10reverse_3d6PJ_XYZP8PJconsts"}
+!75 = distinct !{!75, !74, !"_ZL10reverse_3d6PJ_XYZP8PJconsts: argument 0"}
+!76 = !{!75}
+!77 = distinct !{!77, !44}
 !78 = distinct !{!78, !44}
 !79 = distinct !{!79, !44}
 !80 = distinct !{!80, !44}
 !81 = distinct !{!81, !44}
 !82 = distinct !{!82, !44}
-!83 = distinct !{!83, !44}
 end_hunk_0

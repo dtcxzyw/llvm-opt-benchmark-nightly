@@ -205,10 +205,6 @@ begin_hunk_0
 @354 = private unnamed_addr constant <{ [22 x i8], [10 x i8] }> <{ [22 x i8] c"\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\FC\FF\FF\03\00", [10 x i8] undef }>, align 16, !guid !18
 @355 = private unnamed_addr constant <{ [22 x i8], [10 x i8] }> <{ [22 x i8] c"\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\81\FF\FF\FF\03\00", [10 x i8] undef }>, align 16, !guid !18
 @356 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -654675508425364404 to ptr), ptr inttoptr (i64 7626636266285069727 to ptr) }>, align 8, !guid !18
-@357 = private unnamed_addr constant [5 x i8] c"TYPES", align 1, !guid !18
-@358 = private unnamed_addr constant [6 x i8] c"VALUES", align 1, !guid !18
-@359 = private unnamed_addr constant [6 x i8] c"MACROS", align 1, !guid !18
-@360 = private unnamed_addr constant <{ ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8] }> <{ ptr @357, [12 x i8] c"\05\00\00\00\00\00\00\00\01\00\00\00", [4 x i8] undef, ptr @358, [12 x i8] c"\06\00\00\00\00\00\00\00\02\00\00\00", [4 x i8] undef, ptr @359, [12 x i8] c"\06\00\00\00\00\00\00\00\04\00\00\00", [4 x i8] undef }>, align 8, !guid !18
 @llvm.used = appending global [9 x ptr] [ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def9lang_item1__1__6___CTOR, ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def9lang_items0_1__1__6___CTOR, ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def9lang_items_1__1__6___CTOR, ptr @_RNvNvNvNvMs2_NtCsileJQcQObtj_7hir_def17unstable_featuresNtBb_16UnstableFeatures5query1__1__6___CTOR, ptr @_RNvNvNvNvMs7_NtCsileJQcQObtj_7hir_def10visibilityNtNtBd_10signatures13VariantFields18field_visibilities1__1__6___CTOR, ptr @_RNvNvNvNvMs8_NtCsileJQcQObtj_7hir_def10visibilityNtBd_11AssocItemId16assoc_visibility1__1__6___CTOR, ptr @_RNvNvNvNvMsi_NtNtCsileJQcQObtj_7hir_def10expr_store5scopeNtBb_10ExprScopes14variant_scopes1__1__6___CTOR, ptr @_RNvNvNvNvMsi_NtNtCsileJQcQObtj_7hir_def10expr_store5scopeNtBb_10ExprScopes15sig_expr_scopes1__1__6___CTOR, ptr @_RNvNvNvNvMsi_NtNtCsileJQcQObtj_7hir_def10expr_store5scopeNtBb_10ExprScopes16body_expr_scopes1__1__6___CTOR], section "llvm.metadata"
 @switch.table._RNvNtCsileJQcQObtj_7hir_def9find_path9find_path = private unnamed_addr constant [6 x ptr] [ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols5isize10SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols2i810SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3i1610SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3i3210SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3i6410SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols4i12810SYMBOL_STR], align 8
 @switch.table._RNvNtCsileJQcQObtj_7hir_def9find_path9find_path.293 = private unnamed_addr constant [6 x ptr] [ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols5usize10SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols2u810SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3u1610SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3u3210SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols3u6410SYMBOL_STR, ptr @_RNvNvNtNtCs39E2wp1vf7X_6intern6symbol7symbols4u12810SYMBOL_STR], align 8
@@ -611,9 +607,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.af, label %bb.e, label %.loopexit
 
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @360, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @360, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @360, i64 48), %bb.d ]
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i32, ptr %2, align 4, !noundef !60
+  %.val = phi i32 [ 1, %bb.b ], [ 2, %bb.c ], [ 4, %bb.d ]
   br label %.loopexit
 }
 

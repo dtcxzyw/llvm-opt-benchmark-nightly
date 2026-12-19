@@ -202,12 +202,17 @@ switch.lookup:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %.sroa.2.0.extract.shift = lshr i64 %1, 32
+  %.sroa.2.0.extract.shift = lshr i64 %1, 32      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
+  %5 = trunc i64 %1 to i40
+  %switch.cast = shl i40 %5, 3
+  %switch.shiftamt = and i40 %switch.cast, 34359738360
+  %switch.downshift = lshr i40 482922754157, %switch.shiftamt
+  %switch.masked = trunc i40 %switch.downshift to i8
   %i.c = and i64 %1, 4294967295
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN4llvm22AnnotateInlinePassNameB5cxx11ENS_13InlineContextE, i64 %i.c
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
   store ptr %i.d, ptr %3, align 8, !tbaa !48
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #19 ; 4 uses
@@ -231,8 +236,7 @@ bb.a:                                             ; preds = %switch.lookup
   ]
 
 bb.b:                                             ; preds = %._crit_edge.i.i
-  %5 = load i8, ptr %switch.load, align 1, !tbaa !30
-  store i8 %5, ptr %i.i, align 1, !tbaa !30
+  store i8 %switch.masked, ptr %i.i, align 1, !tbaa !30
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
 
 bb.c:                                             ; preds = %._crit_edge.i.i
@@ -291,8 +295,11 @@ _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_.ex
   store i64 0, ptr %i.aa, align 8, !tbaa !50
   store i8 0, ptr %i.s, align 8, !tbaa !30
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
+  %switch.shiftamt21 = shl nuw nsw i64 %.sroa.2.0.extract.shift, 3
+  %switch.downshift22 = lshr i64 8318837276019090273, %switch.shiftamt21
+  %switch.masked23 = trunc i64 %switch.downshift22 to i8
   %switch.gep20 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN4llvm22AnnotateInlinePassNameB5cxx11ENS_13InlineContextE.39, i64 %.sroa.2.0.extract.shift
-  %switch.load21 = load ptr, ptr %switch.gep20, align 8 ; 3 uses
+  %switch.load21 = load ptr, ptr %switch.gep20, align 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 5 uses
   store ptr %i.ac, ptr %4, align 8, !tbaa !48
   %i.ad = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load21) #19 ; 4 uses
@@ -316,8 +323,7 @@ bb.f:                                             ; preds = %_ZStplIcSt11char_tr
   ]
 
 bb.g:                                             ; preds = %._crit_edge.i.i2
-  %6 = load i8, ptr %switch.load21, align 1, !tbaa !30
-  store i8 %6, ptr %i.ah, align 1, !tbaa !30
+  store i8 %switch.masked23, ptr %i.ah, align 1, !tbaa !30
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit3
 
 bb.h:                                             ; preds = %._crit_edge.i.i2

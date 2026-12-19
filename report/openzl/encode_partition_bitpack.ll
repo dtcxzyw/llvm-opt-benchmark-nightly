@@ -40,7 +40,6 @@ target triple = "x86_64-pc-linux-gnu"
 @EI_partitionBitpackDynGraph.__zl_static_error_info.13 = internal constant { i32, [4 x i8], ptr, ptr, ptr, i32, [4 x i8] } { i32 1, [4 x i8] zeroinitializer, ptr @.str.7, ptr @.str.1, ptr @.str.2, i32 996, [4 x i8] zeroinitializer }, align 8
 @EI_partitionBitpackDynGraph.__zl_static_error_info.14 = internal constant { i32, [4 x i8], ptr, ptr, ptr, i32, [4 x i8] } { i32 1, [4 x i8] zeroinitializer, ptr @.str.7, ptr @.str.1, ptr @.str.2, i32 1000, [4 x i8] zeroinitializer }, align 8
 @EI_partitionBitpackDynGraph.__zl_static_error_info.15 = internal constant { i32, [4 x i8], ptr, ptr, ptr, i32, [4 x i8] } { i32 1, [4 x i8] zeroinitializer, ptr @.str.7, ptr @.str.1, ptr @.str.2, i32 1002, [4 x i8] zeroinitializer }, align 8
-@__const.PB_fixedPartition.trialCounts = private unnamed_addr constant [2 x i64] [i64 16, i64 32], align 16
 
 ; Function Attrs: nounwind uwtable
 define { i32, i64 } @EI_partitionBitpackDynGraph(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, i64 noundef %2) local_unnamed_addr #0 {
@@ -443,12 +442,10 @@ bb.q:                                             ; preds = %PB_buildCumHist.exi
   br label %bb.r
 
 bb.r:                                             ; preds = %PB_fixedPartitionFastInner.exit.thread.i, %bb.q
+  %.035110.i = phi i64 [ 16, %bb.q ], [ 32, %PB_fixedPartitionFastInner.exit.thread.i ] ; 6 uses
   %7 = phi i1 [ true, %bb.q ], [ false, %PB_fixedPartitionFastInner.exit.thread.i ]
-  %.035110.i = phi i64 [ 0, %bb.q ], [ 1, %PB_fixedPartitionFastInner.exit.thread.i ]
-  %.036109.i = phi i64 [ -1, %bb.q ], [ %.2.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 9 uses
-  %.037108.i.a = phi i64 [ 0, %bb.q ], [ %.239.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 8 uses
-  %8 = getelementptr inbounds nuw [8 x i8], ptr @__const.PB_fixedPartition.trialCounts, i64 %.035110.i
-  %9 = load i64, ptr %8, align 8, !tbaa !55, !noalias !53 ; 6 uses
+  %.037108.i.a = phi i64 [ -1, %bb.q ], [ %.2.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 8 uses
+  %.037108.i = phi i64 [ 0, %bb.q ], [ %.239.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 7 uses
   br i1 %i.aa, label %bb.an, label %PB_isLegalPartition.exit.i.i.i.i.i
 
 PB_isLegalPartition.exit.i.i.i.i.i:               ; preds = %bb.r
@@ -505,7 +502,7 @@ bb.s:                                             ; preds = %PB_isLegalPartition
   br label %.critedge.preheader.i.i.i.i
 
 .critedge.loopexit.i.i.i.i:                       ; preds = %PB_partitionSplitGain.exit101.i.i.i.i, %PB_partitionSplitGain.exit101.i.i.i.i.1, %.preheader.i.i.i.i
-  %exitcond.not.i.i.i = icmp eq i64 %i.km, %9
+  %exitcond.not.i.i.i = icmp eq i64 %i.km, %.035110.i
   br i1 %exitcond.not.i.i.i, label %PB_dividePartitions.exit.i.i.i, label %.preheader110.i.i.i.i
 
 .preheader110.i.i.i.i:                            ; preds = %.critedge.loopexit.i.i.i.i, %.critedge.preheader.i.i.i.i
@@ -576,7 +573,7 @@ PB_dividePartitionAt.exit.i.i.i.i:                ; preds = %.lr.ph.preheader.i.
   %i.kk = shl nuw i32 1, %i.kj
   %i.kl = add i32 %i.kk, %i.js
   store i32 %i.kl, ptr %i.jv, align 4, !tbaa !61, !noalias !53
-  %i.km = add nuw i64 %.sroa.33.0.i.i.i, 1        ; 2 uses
+  %i.km = add nuw nsw i64 %.sroa.33.0.i.i.i, 1    ; 2 uses
   br i1 %i.jz, label %.lr.ph121.preheader.i.i.i.i, label %.preheader.i.i.i.i
 
 .lr.ph121.preheader.i.i.i.i:                      ; preds = %PB_dividePartitionAt.exit.i.i.i.i
@@ -769,7 +766,7 @@ PB_partitionSplitGain.exit101.i.i.i.i.1:          ; preds = %bb.y, %bb.x, %PB_is
   br label %.critedge.loopexit.i.i.i.i
 
 PB_dividePartitions.exit.i.i.i:                   ; preds = %.thread.i.cont.i.i.i, %._crit_edge.i.i.i.i, %.critedge.loopexit.i.i.i.i
-  %.sroa.33.1.i.i.i = phi i64 [ %.sroa.33.0.i.i.i, %._crit_edge.i.i.i.i ], [ %.sroa.33.0.i.i.i, %.thread.i.cont.i.i.i ], [ %9, %.critedge.loopexit.i.i.i.i ] ; 19 uses
+  %.sroa.33.1.i.i.i = phi i64 [ %.sroa.33.0.i.i.i, %._crit_edge.i.i.i.i ], [ %.sroa.33.0.i.i.i, %.thread.i.cont.i.i.i ], [ %.035110.i, %.critedge.loopexit.i.i.i.i ] ; 18 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8, !noalias !53
   %i.oy = load i32, ptr %i.hs, align 4, !tbaa !61, !noalias !53 ; 2 uses
   %i.oz = icmp ult i32 %i.oy, 10000
@@ -831,7 +828,7 @@ bb.aa:                                            ; preds = %PB_isLegalPartition
   br i1 %.not.i12.i.i.i, label %.split.us.i.i.i.i, label %PB_partitionEnd.exit.i11.i.i.i, !llvm.loop !24
 
 .split.us.i.i.i.i:                                ; preds = %bb.aa
-  %i.qd = add i64 %9, -1
+  %i.qd = add nsw i64 %.035110.i, -1
   %i.qe = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, -1) %i.qd, i1 true)
   %i.qf = sub nuw nsw i64 64, %i.qe
   %i.qg = zext i32 %i.oy to i64
@@ -869,7 +866,7 @@ bb.ab:                                            ; preds = %PB_tryMutation.exit
   %i.rb = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %i.qj ; 2 uses
   store i32 %i.ra, ptr %i.rb, align 4, !tbaa !61, !noalias !53
   %i.rc = add nuw nsw i64 %indvar.i.i.i, 2        ; 4 uses
-  %.not4952.i.us.i.i.i.i = icmp ult i64 %i.rc, %.sroa.33.1.i.i.i ; 2 uses
+  %.not4952.i.us.i.i.i.i = icmp samesign ult i64 %i.rc, %.sroa.33.1.i.i.i ; 2 uses
   br i1 %.not4952.i.us.i.i.i.i, label %.lr.ph.i.us.i.i.i.i, label %PB_growPartitions.exit.us.i.i.i.i
 
 .lr.ph.i.us.i.i.i.i:                              ; preds = %bb.ab, %bb.ac
@@ -903,11 +900,11 @@ bb.ac:                                            ; preds = %.lr.ph.i.us.i.i.i.i
 PB_growPartitions.exit.us.i.i.i.i:                ; preds = %bb.ac, %.lr.ph.i.us.i.i.i.i, %bb.ab
   %.lcssa.i.us.i.i.i.i = phi i64 [ %i.rc, %bb.ab ], [ %.sroa.33.1.i.i.i, %bb.ac ], [ %i.re, %.lr.ph.i.us.i.i.i.i ]
   %spec.select.i.us.i.i.i.i = tail call i64 @llvm.umin.i64(i64 %.lcssa.i.us.i.i.i.i, i64 range(i64 2, 0) %.sroa.33.1.i.i.i) ; 9 uses
-  %.not46.i.i.us.i.i.i.i = icmp ult i64 %indvar.i.i.i, %spec.select.i.us.i.i.i.i
+  %.not46.i.i.us.i.i.i.i = icmp samesign ult i64 %indvar.i.i.i, %spec.select.i.us.i.i.i.i
   br i1 %.not46.i.i.us.i.i.i.i, label %.lr.ph.i.i.us.i.i.i.i, label %.loopexit.us.i.i.i.i
 
 .lr.ph.i.i.us.i.i.i.i:                            ; preds = %PB_growPartitions.exit.us.i.i.i.i
-  %i.rv = icmp ult i64 %i.qj, %spec.select.i.us.i.i.i.i ; 2 uses
+  %i.rv = icmp samesign ult i64 %i.qj, %spec.select.i.us.i.i.i.i ; 2 uses
   %.0.in.peel.i.i.us.v.i.i.i.i = select i1 %i.rv, ptr %i.c, ptr %i.e
   %.0.in.peel.i.i.us.i.i.i.i = getelementptr inbounds nuw [4 x i8], ptr %.0.in.peel.i.i.us.v.i.i.i.i, i64 %i.qj
   %.0.peel.i.i.us.i.i.i.i = load i32, ptr %.0.in.peel.i.i.us.i.i.i.i, align 4, !tbaa !61, !noalias !53 ; 3 uses
@@ -954,7 +951,7 @@ bb.ad:                                            ; preds = %PB_isLegalPartition
   br i1 %i.su, label %bb.ae, label %.sink.split.i.i.i
 
 .sink.split.i.i.i:                                ; preds = %.peel.next.i.i.us.i.i.i.i
-  %i.sv = icmp ult i64 %i.st, %spec.select.i.us.i.i.i.i
+  %i.sv = icmp samesign ult i64 %i.st, %spec.select.i.us.i.i.i.i
   %..i.i.i = select i1 %i.sv, ptr %i.c, ptr %i.e
   %i.sw = getelementptr inbounds nuw [4 x i8], ptr %..i.i.i, i64 %i.st
   %.0.in.i.i.us.i.sroa.speculate.load.17.i.i.i = load i32, ptr %i.sw, align 4, !tbaa !61, !noalias !53
@@ -1056,7 +1053,7 @@ middle.block364:                                  ; preds = %vector.body357
   br i1 %i.rv, label %.lr.ph59.i.us.i.preheader.i.i.i, label %PB_partitionEnd.exit.i.us.i.i.i.i.preheader
 
 .lr.ph59.i.us.i.preheader.i.i.i:                  ; preds = %.preheader.i.us.i.i.i.i
-  %i.ui = add i64 %spec.select.i.us.i.i.i.i, %i.qm
+  %i.ui = add nsw i64 %spec.select.i.us.i.i.i.i, %i.qm
   %i.uj = shl nuw nsw i64 %i.ui, 2
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep61.i.i.i, ptr align 4 %scevgep62.i.i.i, i64 %i.uj, i1 false), !tbaa !61, !noalias !53
   br label %PB_partitionEnd.exit.i.us.i.i.i.i.preheader
@@ -1145,12 +1142,12 @@ bb.ai:                                            ; preds = %bb.ah
 PB_shrinkPartitions.exit.us.i.i.i.i:              ; preds = %bb.ai, %bb.ah, %.lr.ph.i66.us.i.i.i.i
   %.lcssa.i64.us.i.i.i.i = phi i64 [ %.sroa.33.1.i.i.i, %bb.ai ], [ %i.vn, %bb.ah ], [ %i.vn, %.lr.ph.i66.us.i.i.i.i ]
   %spec.select.i65.us.i.i.i.i = tail call i64 @llvm.umin.i64(i64 %.lcssa.i64.us.i.i.i.i, i64 range(i64 2, 0) %.sroa.33.1.i.i.i) ; 2 uses
-  %.not46.i.i69.us.i.i.i.i = icmp ult i64 %indvar.i.i.i, %spec.select.i65.us.i.i.i.i
+  %.not46.i.i69.us.i.i.i.i = icmp samesign ult i64 %indvar.i.i.i, %spec.select.i65.us.i.i.i.i
   br i1 %.not46.i.i69.us.i.i.i.i, label %.lr.ph.i.i71.thread142.us.i.i.i.i, label %PB_tryMutation.exit.us.i.i.i.i
 
 .lr.ph.i.i71.thread142.us.i.i.i.i:                ; preds = %PB_shrinkPartitions.exit.us.i.i.i.i, %bb.ag
   %.5.i127145.us.i.i.i.i = phi i64 [ %spec.select.i65.us.i.i.i.i, %PB_shrinkPartitions.exit.us.i.i.i.i ], [ %.sroa.33.1.i.i.i, %bb.ag ] ; 8 uses
-  %i.wc = icmp ult i64 %i.qj, %.5.i127145.us.i.i.i.i ; 2 uses
+  %i.wc = icmp samesign ult i64 %i.qj, %.5.i127145.us.i.i.i.i ; 2 uses
   %.0.in.peel.i.i73.us.v.i.i.i.i = select i1 %i.wc, ptr %i.c, ptr %i.e
   %.0.in.peel.i.i73.us.i.i.i.i = getelementptr inbounds nuw [4 x i8], ptr %.0.in.peel.i.i73.us.v.i.i.i.i, i64 %i.qj
   %.0.peel.i.i74.us.i.i.i.i = load i32, ptr %.0.in.peel.i.i73.us.i.i.i.i, align 4, !tbaa !61, !noalias !53 ; 3 uses
@@ -1197,7 +1194,7 @@ bb.aj:                                            ; preds = %PB_isLegalPartition
   br i1 %i.xb, label %bb.ak, label %.sink.split119.i.i.i
 
 .sink.split119.i.i.i:                             ; preds = %.peel.next.i.i79.us.i.i.i.i
-  %i.xc = icmp ult i64 %i.xa, %.5.i127145.us.i.i.i.i
+  %i.xc = icmp samesign ult i64 %i.xa, %.5.i127145.us.i.i.i.i
   %.121.i.i.i = select i1 %i.xc, ptr %i.c, ptr %i.e
   %i.xd = getelementptr inbounds nuw [4 x i8], ptr %.121.i.i.i, i64 %i.xa
   %.0.in.i.i83.us.i.sroa.speculate.load.16.i.i.i = load i32, ptr %i.xd, align 4, !tbaa !61, !noalias !53
@@ -1299,7 +1296,7 @@ middle.block349:                                  ; preds = %vector.body342
   br i1 %i.wc, label %.lr.ph59.i108.us.i.preheader.i.i.i, label %PB_partitionEnd.exit.i104.us.i.i.i.i.preheader
 
 .lr.ph59.i108.us.i.preheader.i.i.i:               ; preds = %.preheader.i98.us.i.i.i.i
-  %i.yp = add i64 %.5.i127145.us.i.i.i.i, %i.qm
+  %i.yp = add nsw i64 %.5.i127145.us.i.i.i.i, %i.qm
   %i.yq = shl nuw nsw i64 %i.yp, 2
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep61.i.i.i, ptr align 4 %scevgep62.i.i.i, i64 %i.yq, i1 false), !tbaa !61, !noalias !53
   br label %PB_partitionEnd.exit.i104.us.i.i.i.i.preheader
@@ -1373,16 +1370,15 @@ PB_tryMutation.exit.us.i.i.i.i:                   ; preds = %PB_isLegalPartition
   br label %PB_iterativeImprovement.exit.i.i.i
 
 PB_iterativeImprovement.exit.i.i.i:               ; preds = %.thread120.i.i.i.i, %PB_dividePartitions.exit.i.i.i
-  %exitcond.i.i.i.i295 = icmp eq i64 %.sroa.33.1.i.i.i, 0
-  br i1 %exitcond.i.i.i.i295, label %PB_greedyOptimize.exit.i.thread.i, label %PB_partitionEnd.exit.i15.i.i.i
+  br label %PB_partitionEnd.exit.i15.i.i.i
 
 bb.am:                                            ; preds = %PB_isLegalPartition.exit.i17.i.i.i
   %exitcond.i.i.i.i = icmp eq i64 %i.zy, %.sroa.33.1.i.i.i
   br i1 %exitcond.i.i.i.i, label %PB_greedyOptimize.exit.i.thread.i, label %PB_partitionEnd.exit.i15.i.i.i, !llvm.loop !32
 
-PB_greedyOptimize.exit.i.thread.i:                ; preds = %bb.am, %PB_iterativeImprovement.exit.i.i.i
+PB_greedyOptimize.exit.i.thread.i:                ; preds = %bb.am
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8, !noalias !53
-  br label %PB_fixedPartitionFastInner.exit.i
+  br label %bb.aw
 
 PB_partitionEnd.exit.i15.i.i.i:                   ; preds = %PB_iterativeImprovement.exit.i.i.i, %bb.am
   %.015.i.i.i.i296 = phi i64 [ %i.zy, %bb.am ], [ 0, %PB_iterativeImprovement.exit.i.i.i ] ; 2 uses
@@ -1418,17 +1414,17 @@ PB_greedyOptimize.exit.i.i:                       ; preds = %PB_isLegalPartition
   br label %PB_fixedPartitionFastInner.exit.thread.i
 
 bb.an:                                            ; preds = %bb.r
-  %i.aak = add i64 %9, -1
+  %i.aak = add nsw i64 %.035110.i, -1
   %i.aal = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 range(i64 1, -1) %i.aak, i1 true)
   %i.aam = trunc nuw nsw i64 %i.aal to i32
   %i.aan = sub nuw nsw i32 64, %i.aam             ; 2 uses
-  %i.aao = trunc i64 %9 to i32                    ; 2 uses
+  %i.aao = trunc nuw nsw i64 %.035110.i to i32
   %i.aap = tail call i32 @llvm.umin.i32(i32 %.sroa.12.0.i, i32 %i.aao) ; 2 uses
-  %i.aaq = add i32 %i.aap, 1
-  %i.aar = zext i32 %i.aaq to i64
-  %i.aas = mul nuw i64 %i.aar, %i.ig              ; 2 uses
-  %i.aat = shl i64 %i.aas, 3                      ; 2 uses
-  %i.aau = shl i64 %i.aas, 2                      ; 2 uses
+  %i.aaq = add nuw nsw i32 %i.aap, 1
+  %i.aar = zext nneg i32 %i.aaq to i64
+  %i.aas = mul nuw nsw i64 %i.aar, %i.ig          ; 2 uses
+  %i.aat = shl nuw nsw i64 %i.aas, 3              ; 2 uses
+  %i.aau = shl nuw nsw i64 %i.aas, 2              ; 2 uses
   %i.aav = tail call ptr @ZL_Graph_getScratchSpace(ptr noundef %0, i64 noundef %i.aat) #8, !noalias !53 ; 7 uses
   %i.aaw = tail call ptr @ZL_Graph_getScratchSpace(ptr noundef %0, i64 noundef %i.aau) #8, !noalias !53 ; 6 uses
   %i.aax = icmp ne ptr %i.aav, null
@@ -1441,28 +1437,16 @@ bb.ao:                                            ; preds = %bb.an
   tail call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.aaw, i8 -1, i64 %i.aau, i1 false), !noalias !53
   store i64 0, ptr %i.aav, align 8, !tbaa !55, !noalias !53
   store i32 0, ptr %i.aaw, align 4, !tbaa !61, !noalias !53
-  br i1 %i.ih, label %.lr.ph127.i.i.i, label %._crit_edge.i.i.i
-
-.lr.ph127.i.i.i:                                  ; preds = %bb.ao
-  %.not113120.i.i.i = icmp eq i32 %i.aao, 0
-  br i1 %.not113120.i.i.i, label %.lr.ph132.i.preheader.i.i, label %.lr.ph123.i.preheader.i.i
-
-.lr.ph123.i.preheader.i.i:                        ; preds = %.lr.ph127.i.i.i
-  %10 = and i64 %9, 4294967295
-  br label %.lr.ph123.i.i.i
+  br i1 %i.ih, label %.lr.ph123.i.i.i, label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %._crit_edge124.i.i.i, %bb.ao
-  %i.aaz = zext i32 %i.aap to i64
-  br label %.lr.ph132.i.preheader.i.i
-
-.lr.ph132.i.preheader.i.i:                        ; preds = %._crit_edge.i.i.i, %.lr.ph127.i.i.i
-  %11 = phi i64 [ %i.aaz, %._crit_edge.i.i.i ], [ 0, %.lr.ph127.i.i.i ] ; 2 uses
+  %i.aaz = zext nneg i32 %i.aap to i64            ; 2 uses
   br label %.lr.ph132.i.i.i
 
-.lr.ph123.i.i.i:                                  ; preds = %._crit_edge124.i.i.i, %.lr.ph123.i.preheader.i.i
-  %indvars.iv142.i.i.i = phi i64 [ %indvars.iv.next143.i.i.i, %._crit_edge124.i.i.i ], [ 1, %.lr.ph123.i.preheader.i.i ] ; 8 uses
+.lr.ph123.i.i.i:                                  ; preds = %bb.ao, %._crit_edge124.i.i.i
+  %indvars.iv142.i.i.i = phi i64 [ %indvars.iv.next143.i.i.i, %._crit_edge124.i.i.i ], [ 1, %bb.ao ] ; 8 uses
   %umin36.i.i = tail call i64 @llvm.umin.i64(i64 %indvars.iv142.i.i.i, i64 %.pre-phi.i)
-  %umin37.i.i = tail call i64 @llvm.umin.i64(i64 %umin36.i.i, i64 %10)
+  %umin37.i.i = tail call i64 @llvm.umin.i64(i64 %umin36.i.i, i64 %.035110.i)
   %umax38.i.i = tail call i64 @llvm.umax.i64(i64 %umin37.i.i, i64 1) ; 2 uses
   %i.aba = trunc nuw i64 %indvars.iv142.i.i.i to i32 ; 4 uses
   %i.abb = icmp eq i64 %indvars.iv142.i.i.i, %.pre-phi.i
@@ -1618,9 +1602,9 @@ PB_dpBucketCost.exit.thread.i.i.i:                ; preds = %bb.au, %PB_dpBucket
   %exitcond.not.i.i = icmp eq i64 %indvars.iv.i.i.i, %umax38.i.i
   br i1 %exitcond.not.i.i, label %._crit_edge124.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !34
 
-.lr.ph132.i.i.i:                                  ; preds = %bb.av, %.lr.ph132.i.preheader.i.i
-  %.0130.i.i.i = phi i64 [ %i.aem, %bb.av ], [ %11, %.lr.ph132.i.preheader.i.i ] ; 2 uses
-  %.095.in129.i.i.i = phi i32 [ %i.ael, %bb.av ], [ %.sroa.12.0.i, %.lr.ph132.i.preheader.i.i ]
+.lr.ph132.i.i.i:                                  ; preds = %bb.av, %._crit_edge.i.i.i
+  %.0130.i.i.i = phi i64 [ %i.aem, %bb.av ], [ %i.aaz, %._crit_edge.i.i.i ] ; 2 uses
+  %.095.in129.i.i.i = phi i32 [ %i.ael, %bb.av ], [ %.sroa.12.0.i, %._crit_edge.i.i.i ]
   %.095.i.i.i = zext i32 %.095.in129.i.i.i to i64
   %i.aei = mul i64 %.0130.i.i.i, %i.ig
   %i.aej = getelementptr [4 x i8], ptr %i.aaw, i64 %i.aei
@@ -1634,16 +1618,12 @@ bb.av:                                            ; preds = %.lr.ph132.i.i.i
   %i.aen = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.aem
   store i32 %i.ael, ptr %i.aen, align 4, !tbaa !61, !noalias !53
   %.not.i9.i.i = icmp eq i32 %i.ael, 0
-  br i1 %.not.i9.i.i, label %PB_fixedPartitionFastInner.exit.i, label %.lr.ph132.i.i.i, !llvm.loop !36
+  br i1 %.not.i9.i.i, label %bb.aw, label %.lr.ph132.i.i.i, !llvm.loop !36
 
-PB_fixedPartitionFastInner.exit.i:                ; preds = %bb.av, %PB_greedyOptimize.exit.i.thread.i
-  %.0.i45.i = phi i64 [ %.sroa.33.1.i.i.i, %PB_greedyOptimize.exit.i.thread.i ], [ %11, %bb.av ] ; 5 uses
-  %12 = icmp eq i64 %.0.i45.i, 0
-  br i1 %12, label %PB_fixedPartitionFastInner.exit.thread.i, label %bb.aw
-
-bb.aw:                                            ; preds = %PB_fixedPartitionFastInner.exit.i
+bb.aw:                                            ; preds = %bb.av, %PB_greedyOptimize.exit.i.thread.i
+  %.0.i45.i135 = phi i64 [ %.sroa.33.1.i.i.i, %PB_greedyOptimize.exit.i.thread.i ], [ %i.aaz, %bb.av ] ; 4 uses
   %i.aeo = load i32, ptr %i.hs, align 4, !tbaa !61, !noalias !53
-  %i.aep = add i64 %.0.i45.i, -1
+  %i.aep = add i64 %.0.i45.i135, -1
   %i.aeq = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.aep, i1 false)
   %i.aer = sub nuw nsw i64 64, %i.aeq
   %i.aes = zext i32 %i.aeo to i64
@@ -1656,7 +1636,7 @@ bb.ax:                                            ; preds = %bb.ay, %bb.aw
   %i.aeu = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %.02737.i.i
   %i.aev = load i32, ptr %i.aeu, align 4, !tbaa !61, !noalias !53 ; 2 uses
   %i.aew = add nuw nsw i64 %.02737.i.i, 1         ; 3 uses
-  %.not.i.i = icmp eq i64 %i.aew, %.0.i45.i       ; 2 uses
+  %.not.i.i = icmp eq i64 %i.aew, %.0.i45.i135    ; 2 uses
   br i1 %.not.i.i, label %.cont.i, label %.else.i
 
 .else.i:                                          ; preds = %bb.ax
@@ -1704,22 +1684,22 @@ PB_fixedBucketCost.exit.i:                        ; preds = %bb.ay
 bb.az:                                            ; preds = %PB_fixedBucketCost.exit.i
   %i.afw = lshr i64 %i.afu, 6
   %i.afx = add i64 %i.afw, %i.afu
-  %i.afy = icmp ult i64 %i.afx, %.036109.i
+  %i.afy = icmp ult i64 %i.afx, %.037108.i.a
   br i1 %i.afy, label %bb.ba, label %bb.bb
 
 bb.ba:                                            ; preds = %bb.az
-  %i.afz = shl nuw nsw i64 %.0.i45.i, 2
+  %i.afz = shl nuw nsw i64 %.0.i45.i135, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.d, ptr nonnull align 16 %i.e, i64 %i.afz, i1 false), !noalias !53
   br label %PB_fixedPartitionFastInner.exit.thread.i
 
-PB_fixedPartitionFastInner.exit.thread.i:         ; preds = %.lr.ph132.i.i.i, %PB_isLegalPartition.exit.i.i, %.cont.i, %bb.ba, %PB_fixedBucketCost.exit.i, %PB_fixedPartitionFastInner.exit.i, %bb.an, %PB_greedyOptimize.exit.i.i
-  %.239.ph.i = phi i64 [ %.037108.i.a, %PB_greedyOptimize.exit.i.i ], [ %.037108.i.a, %PB_fixedPartitionFastInner.exit.i ], [ %.0.i45.i, %bb.ba ], [ %.037108.i.a, %PB_fixedBucketCost.exit.i ], [ %.037108.i.a, %bb.an ], [ %.037108.i.a, %PB_isLegalPartition.exit.i.i ], [ %.037108.i.a, %.cont.i ], [ %.037108.i.a, %.lr.ph132.i.i.i ] ; 2 uses
-  %.2.ph.i = phi i64 [ %.036109.i, %PB_greedyOptimize.exit.i.i ], [ %.036109.i, %PB_fixedPartitionFastInner.exit.i ], [ %i.afu, %bb.ba ], [ %.036109.i, %PB_fixedBucketCost.exit.i ], [ %.036109.i, %bb.an ], [ %.036109.i, %PB_isLegalPartition.exit.i.i ], [ %.036109.i, %.cont.i ], [ %.036109.i, %.lr.ph132.i.i.i ] ; 2 uses
+PB_fixedPartitionFastInner.exit.thread.i:         ; preds = %.lr.ph132.i.i.i, %PB_isLegalPartition.exit.i.i, %.cont.i, %bb.ba, %PB_fixedBucketCost.exit.i, %bb.an, %PB_greedyOptimize.exit.i.i
+  %.239.ph.i = phi i64 [ %.037108.i, %PB_greedyOptimize.exit.i.i ], [ %.037108.i, %PB_isLegalPartition.exit.i.i ], [ %.0.i45.i135, %bb.ba ], [ %.037108.i, %PB_fixedBucketCost.exit.i ], [ %.037108.i, %bb.an ], [ %.037108.i, %.cont.i ], [ %.037108.i, %.lr.ph132.i.i.i ] ; 2 uses
+  %.2.ph.i = phi i64 [ %.037108.i.a, %PB_greedyOptimize.exit.i.i ], [ %.037108.i.a, %PB_isLegalPartition.exit.i.i ], [ %i.afu, %bb.ba ], [ %.037108.i.a, %PB_fixedBucketCost.exit.i ], [ %.037108.i.a, %bb.an ], [ %.037108.i.a, %.cont.i ], [ %.037108.i.a, %.lr.ph132.i.i.i ] ; 2 uses
   br i1 %7, label %bb.r, label %bb.bb, !llvm.loop !37
 
 bb.bb:                                            ; preds = %PB_fixedPartitionFastInner.exit.thread.i, %bb.az
-  %.037.lcssa.i = phi i64 [ %.037108.i.a, %bb.az ], [ %.239.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 10 uses
-  %.036.lcssa.i = phi i64 [ %.036109.i, %bb.az ], [ %.2.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 2 uses
+  %.037.lcssa.i = phi i64 [ %.037108.i, %bb.az ], [ %.239.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 10 uses
+  %.036.lcssa.i = phi i64 [ %.037108.i.a, %bb.az ], [ %.2.ph.i, %PB_fixedPartitionFastInner.exit.thread.i ] ; 2 uses
   %i.aga = icmp eq i64 %.037.lcssa.i, 0
   br i1 %i.aga, label %PB_fixedPartition.exit.thread141, label %bb.bc
 

@@ -13,8 +13,6 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.doubles = type { ptr, ptr, ptr }
 %struct.unsigneds = type { ptr, ptr, ptr }
 
-@cbvals = internal unnamed_addr constant [6 x [2 x double]] [[2 x double] [double 0.000000e+00, double 2.000000e+00], [2 x double] [double 3.000000e+00, double 2.500000e+00], [2 x double] [double 4.000000e+00, double 2.850000e+00], [2 x double] [double 5.000000e+00, double 3.700000e+00], [2 x double] [double 6.000000e+00, double 5.100000e+00], [2 x double] [double 7.000000e+00, double 7.400000e+00]], align 16
-
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define zeroext i1 @kissat_walking(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
@@ -417,25 +415,22 @@ bb.al:                                            ; preds = %connect_large_count
   %i.jy = fcmp olt double %i.jo, 5.000000e+00
   %i.jz = fcmp ogt double %i.jo, 6.000000e+00
   %or.cond25.i.i.i.i = or i1 %i.jy, %i.jz
-  %spec.select.i.i.i.i = select i1 %or.cond25.i.i.i.i, i64 4, i64 3
+  br i1 %or.cond25.i.i.i.i, label %.critedge2.3.i.i.i.i, label %fit_cbval.exit.i.i.i
+
+.critedge2.3.i.i.i.i:                             ; preds = %.critedge2.2.i.i.i.i
   br label %fit_cbval.exit.i.i.i
 
-fit_cbval.exit.i.i.i:                             ; preds = %.critedge2.2.i.i.i.i, %.critedge2.1.i.i.i.i, %.critedge2.i.i.i.i, %bb.al
-  %.0.lcssa.i.i.i.i = phi i64 [ 2, %.critedge2.1.i.i.i.i ], [ 0, %bb.al ], [ 1, %.critedge2.i.i.i.i ], [ %spec.select.i.i.i.i, %.critedge2.2.i.i.i.i ]
-  %3 = getelementptr [16 x i8], ptr @cbvals, i64 %.0.lcssa.i.i.i.i ; 4 uses
-  %4 = getelementptr i8, ptr %3, i64 16
-  %5 = load double, ptr %4, align 16, !tbaa !134
-  %6 = load double, ptr %3, align 16, !tbaa !134  ; 2 uses
-  %7 = getelementptr i8, ptr %3, i64 24
-  %8 = load double, ptr %7, align 8, !tbaa !134
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %10 = load double, ptr %9, align 8, !tbaa !134  ; 2 uses
-  %i.ka = fsub double %5, %6
-  %i.kb = fsub double %8, %10
-  %i.kc = fsub double %i.jo, %6
+fit_cbval.exit.i.i.i:                             ; preds = %.critedge2.3.i.i.i.i, %.critedge2.2.i.i.i.i, %.critedge2.1.i.i.i.i, %.critedge2.i.i.i.i, %bb.al
+  %3 = phi double [ 7.000000e+00, %.critedge2.3.i.i.i.i ], [ 3.000000e+00, %bb.al ], [ 4.000000e+00, %.critedge2.i.i.i.i ], [ 6.000000e+00, %.critedge2.2.i.i.i.i ], [ 5.000000e+00, %.critedge2.1.i.i.i.i ]
+  %4 = phi double [ 6.000000e+00, %.critedge2.3.i.i.i.i ], [ 0.000000e+00, %bb.al ], [ 3.000000e+00, %.critedge2.i.i.i.i ], [ 5.000000e+00, %.critedge2.2.i.i.i.i ], [ 4.000000e+00, %.critedge2.1.i.i.i.i ] ; 2 uses
+  %5 = phi double [ 7.400000e+00, %.critedge2.3.i.i.i.i ], [ 2.500000e+00, %bb.al ], [ 2.850000e+00, %.critedge2.i.i.i.i ], [ 5.100000e+00, %.critedge2.2.i.i.i.i ], [ 3.700000e+00, %.critedge2.1.i.i.i.i ]
+  %6 = phi double [ 5.100000e+00, %.critedge2.3.i.i.i.i ], [ 2.000000e+00, %bb.al ], [ 2.500000e+00, %.critedge2.i.i.i.i ], [ 3.700000e+00, %.critedge2.2.i.i.i.i ], [ 2.850000e+00, %.critedge2.1.i.i.i.i ] ; 2 uses
+  %i.ka = fsub double %3, %4
+  %i.kb = fsub nnan ninf double %5, %6
+  %i.kc = fsub double %i.jo, %4
   %i.kd = fmul double %i.kc, %i.kb
   %i.ke = fdiv double %i.kd, %i.ka
-  %i.kf = fadd double %10, %i.ke
+  %i.kf = fadd double %6, %i.ke
   br label %bb.am
 
 bb.am:                                            ; preds = %fit_cbval.exit.i.i.i, %connect_large_counters.exit.i.i
@@ -456,7 +451,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.km = shl nuw nsw i64 %i.kl, 3
   %i.kn = call ptr @kissat_malloc(ptr noundef nonnull %i.jb, i64 noundef %i.km) #8 ; 2 uses
   %i.ko = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 3 uses
-  store ptr %i.kn, ptr %i.ko, align 8, !tbaa !135
+  store ptr %i.kn, ptr %i.ko, align 8, !tbaa !134
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ap, %bb.ao
@@ -465,7 +460,7 @@ bb.ap:                                            ; preds = %bb.ap, %bb.ao
   %i.kp = add i32 %.02026.i.i.i, 1
   %i.kq = zext i32 %.02026.i.i.i to i64
   %i.kr = getelementptr inbounds nuw [8 x i8], ptr %i.kn, i64 %i.kq
-  store double %.125.i.i.i, ptr %i.kr, align 8, !tbaa !134
+  store double %.125.i.i.i, ptr %i.kr, align 8, !tbaa !135
   %i.ks = fmul double %i.kh, %.125.i.i.i          ; 2 uses
   %i.kt = fcmp une double %i.ks, 0.000000e+00
   br i1 %i.kt, label %bb.ap, label %init_walker.exit.i, !llvm.loop !78
@@ -752,7 +747,7 @@ break_value.exit.i.i.i.i:                         ; preds = %.critedge.loopexit.
   %i.qr = zext i32 %.018.lcssa.i.i.i.i.i to i64
   %i.qs = getelementptr inbounds nuw [8 x i8], ptr %i.qq, i64 %i.qr
   %.0.in.i.i.i.i.i = select i1 %i.qp, ptr %i.qs, ptr %i.kv
-  %.0.i67.i.i.i.i = load double, ptr %.0.in.i.i.i.i.i, align 8, !tbaa !134 ; 2 uses
+  %.0.i67.i.i.i.i = load double, ptr %.0.in.i.i.i.i.i, align 8, !tbaa !135 ; 2 uses
   %i.qt = load ptr, ptr %i.lv, align 8, !tbaa !153 ; 2 uses
   %i.qu = load ptr, ptr %i.lw, align 8, !tbaa !154
   %i.qv = icmp eq ptr %i.qt, %i.qu
@@ -767,7 +762,7 @@ bb.ba:                                            ; preds = %bb.az, %break_value
   %i.qw = phi ptr [ %.pre.i.i.i10.i, %bb.az ], [ %i.qt, %break_value.exit.i.i.i.i ] ; 2 uses
   %i.qx = getelementptr inbounds nuw i8, ptr %i.qw, i64 8
   store ptr %i.qx, ptr %i.lv, align 8, !tbaa !153
-  store double %.0.i67.i.i.i.i, ptr %i.qw, align 8, !tbaa !134
+  store double %.0.i67.i.i.i.i, ptr %i.qw, align 8, !tbaa !135
   %i.qy = fadd double %.05776.i.i.i.i, %.0.i67.i.i.i.i
   br label %bb.bb
 
@@ -791,7 +786,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.av
 
 bb.bc:                                            ; preds = %.lr.ph85.i.i.i.i
   %i.re = getelementptr inbounds nuw i8, ptr %.05182.i.i.i.i, i64 8
-  %i.rf = load double, ptr %.05182.i.i.i.i, align 8, !tbaa !134
+  %i.rf = load double, ptr %.05182.i.i.i.i, align 8, !tbaa !135
   %i.rg = fadd double %.25981.i.i.i.i, %i.rf      ; 2 uses
   %i.rh = fcmp olt double %i.od, %i.rg
   br i1 %i.rh, label %pick_literal.exit.i.i.i, label %bb.bd
@@ -1194,7 +1189,7 @@ save_walker_trail.exit.i.i:                       ; preds = %save_walker_trail.e
 walking_phase.exit:                               ; preds = %local_search_round.exit.i, %save_walker_trail.exit.i.i
   %i.ahd = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.ahe = load ptr, ptr %2, align 8, !tbaa !104  ; 11 uses
-  %i.ahf = load ptr, ptr %i.ko, align 8, !tbaa !135
+  %i.ahf = load ptr, ptr %i.ko, align 8, !tbaa !134
   %i.ahg = load i32, ptr %i.ku, align 4, !tbaa !136
   %i.ahh = zext i32 %i.ahg to i64
   call void @kissat_dealloc(ptr noundef %i.ahe, ptr noundef %i.ahf, i64 noundef %i.ahh, i64 noundef 8) #8
@@ -1578,8 +1573,8 @@ attributes #8 = { nounwind }
 !131 = !{!103, !5, i64 24}
 !132 = !{!103, !5, i64 16}
 !133 = !{!103, !5, i64 28}
-!134 = !{!27, !27, i64 0}
-!135 = !{!103, !25, i64 72}
+!134 = !{!103, !25, i64 72}
+!135 = !{!27, !27, i64 0}
 !136 = !{!103, !5, i64 20}
 !137 = !{!103, !27, i64 176}
 !138 = !{!57, !36, i64 4416}

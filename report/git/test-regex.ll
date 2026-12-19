@@ -27,7 +27,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.14 = private unnamed_addr constant [7 x i8] c"NOTBOL\00", align 1
 @.str.15 = private unnamed_addr constant [7 x i8] c"NOTEOL\00", align 1
 @.str.16 = private unnamed_addr constant [9 x i8] c"STARTEND\00", align 1
-@reg_flags = internal unnamed_addr constant [7 x { ptr, i32, [4 x i8] }] [{ ptr, i32, [4 x i8] } { ptr @.str.11, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.12, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.13, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.14, i32 1, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.15, i32 2, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } { ptr @.str.16, i32 4, [4 x i8] zeroinitializer }, { ptr, i32, [4 x i8] } zeroinitializer], align 16
 
 ; Function Attrs: nounwind uwtable
 define dso_local i32 @cmd__regex(i32 noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 {
@@ -151,10 +150,8 @@ bb.r:                                             ; preds = %bb.q
   unreachable
 
 bb.s:                                             ; preds = %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %.preheader
-  %.067.lcssa = phi ptr [ @reg_flags, %.preheader ], [ getelementptr inbounds nuw (i8, ptr @reg_flags, i64 16), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @reg_flags, i64 32), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @reg_flags, i64 48), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @reg_flags, i64 64), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @reg_flags, i64 80), %bb.q ]
-  %6 = getelementptr inbounds nuw i8, ptr %.067.lcssa, i64 8
-  %7 = load i32, ptr %6, align 8, !tbaa !19
-  %i.aa = or i32 %7, %.03870                      ; 2 uses
+  %6 = phi i32 [ 1, %.preheader ], [ 4, %bb.m ], [ 2, %bb.n ], [ 1, %bb.o ], [ 2, %bb.p ], [ 4, %bb.q ]
+  %i.aa = or i32 %6, %.03870                      ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.14369, i64 8 ; 2 uses
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !15 ; 2 uses
   %.not55 = icmp eq ptr %i.ac, null
@@ -262,13 +259,11 @@ attributes #7 = { noreturn nounwind }
 !9 = !{!"int", !8, i64 0}
 !10 = !{!"__libc_errno", !9, i64 0}
 !11 = !{!10, !9, i64 0}
-!12 = distinct !{!12, !20}
+!12 = distinct !{!12, !18}
 !13 = !{!"any pointer", !8, i64 0}
 !14 = !{!"p1 omnipotent char", !13, i64 0}
 !15 = !{!14, !14, i64 0}
 !16 = !{!"", !9, i64 0, !9, i64 4}
 !17 = !{!16, !9, i64 0}
-!18 = !{!"reg_flag", !14, i64 0, !9, i64 8}
-!19 = !{!18, !9, i64 8}
-!20 = !{!"llvm.loop.mustprogress"}
+!18 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

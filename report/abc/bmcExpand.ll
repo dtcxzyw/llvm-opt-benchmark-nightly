@@ -8,9 +8,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@.str = private unnamed_addr constant [4 x i8] c" 1\0A\00", align 1
-@.str.1 = private unnamed_addr constant [4 x i8] c" 0\0A\00", align 1
-
 ; Function Attrs: nounwind uwtable
 define i32 @Abc_ObjExpandCubesTry(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #0 {
 bb.a:
@@ -413,11 +410,10 @@ Vec_IntAlloc.exit:                                ; preds = %bb.a, %bb.b
   br i1 %i.o, label %.lr.ph.i, label %bb.ad
 
 .lr.ph.i:                                         ; preds = %bb.ad, %Vec_IntAlloc.exit
-  %3 = phi ptr [ @.str.1, %Vec_IntAlloc.exit ], [ @.str, %bb.ad ] ; 3 uses
+  %3 = phi i8 [ 48, %Vec_IntAlloc.exit ], [ 49, %bb.ad ]
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 12 uses
   store i32 0, ptr %i.p, align 4, !tbaa !20
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 14 uses
-  %4 = load i8, ptr %3, align 1, !tbaa !17
   %i.r = load i32, ptr %0, align 8, !tbaa !21
   %i.s = icmp eq i32 %i.r, 0
   %i.t = load ptr, ptr %i.q, align 8, !tbaa !11   ; 3 uses
@@ -450,9 +446,7 @@ Vec_StrPush.exit.i:                               ; preds = %.lr.ph.i, %Vec_StrG
   store i32 %i.z, ptr %i.p, align 4, !tbaa !20
   %i.aa = sext i32 %i.x to i64
   %i.ab = getelementptr inbounds i8, ptr %i.y, i64 %i.aa
-  store i8 %4, ptr %i.ab, align 1, !tbaa !17
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 1
-  %6 = load i8, ptr %5, align 1, !tbaa !17
+  store i8 32, ptr %i.ab, align 1, !tbaa !17
   %i.ac = load i32, ptr %i.p, align 4, !tbaa !20  ; 7 uses
   %i.ad = load i32, ptr %0, align 8, !tbaa !21
   %i.ae = icmp eq i32 %i.ac, %i.ad
@@ -515,9 +509,7 @@ Vec_StrPush.exit.i.1:                             ; preds = %Vec_StrGrow.exit11.
   store i32 %i.ar, ptr %i.p, align 4, !tbaa !20
   %i.as = sext i32 %i.ap to i64
   %i.at = getelementptr inbounds i8, ptr %i.aq, i64 %i.as
-  store i8 %6, ptr %i.at, align 1, !tbaa !17
-  %7 = getelementptr inbounds nuw i8, ptr %3, i64 2
-  %8 = load i8, ptr %7, align 1, !tbaa !17
+  store i8 %3, ptr %i.at, align 1, !tbaa !17
   %i.au = load i32, ptr %i.p, align 4, !tbaa !20  ; 7 uses
   %i.av = load i32, ptr %0, align 8, !tbaa !21
   %i.aw = icmp eq i32 %i.au, %i.av
@@ -580,7 +572,7 @@ Vec_StrPush.exit.i.2:                             ; preds = %Vec_StrGrow.exit11.
   store i32 %i.bj, ptr %i.p, align 4, !tbaa !20
   %i.bk = sext i32 %i.bh to i64
   %i.bl = getelementptr inbounds i8, ptr %i.bi, i64 %i.bk
-  store i8 %8, ptr %i.bl, align 1, !tbaa !17
+  store i8 10, ptr %i.bl, align 1, !tbaa !17
   %i.bm = load i32, ptr %i.p, align 4, !tbaa !20  ; 7 uses
   %i.bn = load i32, ptr %0, align 8, !tbaa !21
   %i.bo = icmp eq i32 %i.bm, %i.bn

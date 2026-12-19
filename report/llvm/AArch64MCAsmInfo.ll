@@ -202,10 +202,7 @@ bb.h:                                             ; preds = %_ZN4llvm11raw_ostre
 _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.g, %bb.h
   %.0.i.i = phi ptr [ %i.x, %bb.g ], [ %1, %bb.h ] ; 4 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 26
-  %i.ab = load i8, ptr %i.aa, align 2, !tbaa !145
-  %3 = zext nneg i8 %i.ab to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4llvm17AArch64AuthMCExpr5printERNS_11raw_ostreamEPKNS_9MCAsmInfoE, i64 %3
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %i.ab = load i8, ptr %i.aa, align 2, !tbaa !145 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 24
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !77
   %i.ae = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 32 ; 3 uses
@@ -217,14 +214,20 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.g, %bb.h
   br i1 %i.aj, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
+  %3 = zext nneg i8 %i.ab to i64
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4llvm17AArch64AuthMCExpr5printERNS_11raw_ostreamEPKNS_9MCAsmInfoE, i64 %3
+  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.ak = tail call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i, ptr noundef nonnull %switch.load, i64 noundef 2) #14 ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ak, i64 32
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !76
   br label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit
 
 bb.j:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
-  %4 = load i16, ptr %switch.load, align 1
-  store i16 %4, ptr %i.af, align 1
+  %switch.cast = zext i8 %i.ab to i64
+  %switch.shiftamt = shl nuw nsw i64 %switch.cast, 4
+  %switch.downshift = lshr i64 7089898797163700585, %switch.shiftamt
+  %switch.masked = trunc i64 %switch.downshift to i16
+  store i16 %switch.masked, ptr %i.af, align 1
   %i.al = load ptr, ptr %i.ae, align 8, !tbaa !76
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 2 ; 2 uses
   store ptr %i.am, ptr %i.ae, align 8, !tbaa !76

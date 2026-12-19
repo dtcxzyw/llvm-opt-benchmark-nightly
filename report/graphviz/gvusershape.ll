@@ -28,27 +28,16 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.8 = private unnamed_addr constant [4 x i8] c"svg\00", align 1
 @.str.10 = private unnamed_addr constant [5 x i8] c"webp\00", align 1
 @.str.11 = private unnamed_addr constant [6 x i8] c"(lib)\00", align 1
-@.str.12 = private unnamed_addr constant [9 x i8] c"\89PNG\0D\0A\1A\0A\00", align 1
 @.str.13 = private unnamed_addr constant [4 x i8] c"png\00", align 1
-@.str.14 = private unnamed_addr constant [12 x i8] c"%!PS-Adobe-\00", align 1
 @.str.15 = private unnamed_addr constant [3 x i8] c"ps\00", align 1
-@.str.16 = private unnamed_addr constant [3 x i8] c"BM\00", align 1
 @.str.17 = private unnamed_addr constant [4 x i8] c"bmp\00", align 1
-@.str.18 = private unnamed_addr constant [5 x i8] c"GIF8\00", align 1
 @.str.19 = private unnamed_addr constant [4 x i8] c"gif\00", align 1
-@.str.20 = private unnamed_addr constant [4 x i8] c"\FF\D8\FF\00", align 1
 @.str.21 = private unnamed_addr constant [5 x i8] c"jpeg\00", align 1
-@.str.22 = private unnamed_addr constant [6 x i8] c"%PDF-\00", align 1
 @.str.23 = private unnamed_addr constant [4 x i8] c"pdf\00", align 1
-@.str.24 = private unnamed_addr constant [5 x i8] c"\C5\D0\D3\C6\00", align 1
 @.str.25 = private unnamed_addr constant [4 x i8] c"eps\00", align 1
-@.str.26 = private unnamed_addr constant [6 x i8] c"<?xml\00", align 1
 @.str.27 = private unnamed_addr constant [4 x i8] c"xml\00", align 1
-@.str.28 = private unnamed_addr constant [5 x i8] c"RIFF\00", align 1
 @.str.29 = private unnamed_addr constant [5 x i8] c"riff\00", align 1
-@.str.30 = private unnamed_addr constant [5 x i8] c"\00\00\01\00\00", align 1
 @.str.31 = private unnamed_addr constant [4 x i8] c"ico\00", align 1
-@knowntypes = internal unnamed_addr constant [10 x { ptr, i64, i32, [4 x i8], ptr }] [{ ptr, i64, i32, [4 x i8], ptr } { ptr @.str.12, i64 8, i32 3, [4 x i8] zeroinitializer, ptr @.str.13 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.14, i64 11, i32 6, [4 x i8] zeroinitializer, ptr @.str.15 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.16, i64 2, i32 1, [4 x i8] zeroinitializer, ptr @.str.17 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.18, i64 4, i32 2, [4 x i8] zeroinitializer, ptr @.str.19 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.20, i64 3, i32 4, [4 x i8] zeroinitializer, ptr @.str.21 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.22, i64 5, i32 5, [4 x i8] zeroinitializer, ptr @.str.23 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.24, i64 4, i32 7, [4 x i8] zeroinitializer, ptr @.str.25 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.26, i64 5, i32 9, [4 x i8] zeroinitializer, ptr @.str.27 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.28, i64 4, i32 10, [4 x i8] zeroinitializer, ptr @.str.29 }, { ptr, i64, i32, [4 x i8], ptr } { ptr @.str.30, i64 4, i32 12, [4 x i8] zeroinitializer, ptr @.str.31 }], align 16
 @.str.33 = private unnamed_addr constant [24 x i8] c"Parsing of \22%s\22 failed\0A\00", align 1
 @.str.34 = private unnamed_addr constant [15 x i8] c"%%BoundingBox:\00", align 1
 @.str.35 = private unnamed_addr constant [29 x i8] c"%%%%BoundingBox: %d %d %d %d\00", align 1
@@ -327,12 +316,12 @@ bb.l:                                             ; preds = %gv_alloc.exit.i
   %i.al = getelementptr inbounds nuw i8, ptr %i.ac, i64 32 ; 3 uses
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !23 ; 5 uses
   %.not.i29.i = icmp eq ptr %i.am, null
-  br i1 %.not.i29.i, label %imagetype.exit.thread37.i, label %bb.m
+  br i1 %.not.i29.i, label %bb.r, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.an = call i64 @fread(ptr noundef nonnull %i.a, i64 noundef 1, i64 noundef 20, ptr noundef nonnull %i.am)
   %i.ao = icmp eq i64 %i.an, 20
-  br i1 %i.ao, label %.preheader59.preheader.i.i, label %imagetype.exit.thread37.i
+  br i1 %i.ao, label %.preheader59.preheader.i.i, label %bb.r
 
 .preheader59.preheader.i.i:                       ; preds = %bb.m
   %lhsv66.i.i = load i64, ptr %i.a, align 16      ; 3 uses
@@ -341,22 +330,19 @@ bb.m:                                             ; preds = %bb.l
   br i1 %.not67.i.i, label %.thread78.i.i, label %.preheader59.1.i.i
 
 .thread78.i.i:                                    ; preds = %.preheader59.8.i.i, %.preheader59.6.i.i, %.preheader59.5.i.i, %.preheader59.4.i.i, %.preheader59.3.i.i, %.preheader59.2.i.i, %.preheader59.1.i.i, %.preheader59.preheader.i.i
-  %.lcssa.ph.i.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 288), %.preheader59.8.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 192), %.preheader59.6.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 160), %.preheader59.5.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 128), %.preheader59.4.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 96), %.preheader59.3.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 64), %.preheader59.2.i.i ], [ getelementptr inbounds nuw (i8, ptr @knowntypes, i64 32), %.preheader59.1.i.i ], [ @knowntypes, %.preheader59.preheader.i.i ] ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa.ph.i.i, i64 24
-  %3 = load ptr, ptr %2, align 8, !tbaa !72
+  %.lcssa.ph.i.i = phi ptr [ @.str.31, %.preheader59.8.i.i ], [ @.str.25, %.preheader59.6.i.i ], [ @.str.23, %.preheader59.5.i.i ], [ @.str.21, %.preheader59.4.i.i ], [ @.str.19, %.preheader59.3.i.i ], [ @.str.17, %.preheader59.2.i.i ], [ @.str.15, %.preheader59.1.i.i ], [ @.str.13, %.preheader59.preheader.i.i ]
+  %.ph78.i.i = phi i32 [ 12, %.preheader59.8.i.i ], [ 7, %.preheader59.6.i.i ], [ 5, %.preheader59.5.i.i ], [ 4, %.preheader59.4.i.i ], [ 2, %.preheader59.3.i.i ], [ 1, %.preheader59.2.i.i ], [ 6, %.preheader59.1.i.i ], [ 3, %.preheader59.preheader.i.i ] ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ac, i64 48
-  store ptr %3, ptr %i.aq, align 8, !tbaa !73
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa.ph.i.i, i64 16
-  %5 = load i32, ptr %4, align 16, !tbaa !74      ; 2 uses
+  store ptr %.lcssa.ph.i.i, ptr %i.aq, align 8, !tbaa !71
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ac, i64 40
-  store i32 %5, ptr %i.ar, align 8, !tbaa !75
+  store i32 %.ph78.i.i, ptr %i.ar, align 8, !tbaa !72
   br label %imagetype.exit.i
 
 bb.n:                                             ; preds = %.preheader59.7.i.i
   %i.as = getelementptr inbounds nuw i8, ptr %i.ac, i64 48 ; 2 uses
-  store ptr @.str.27, ptr %i.as, align 8, !tbaa !73
+  store ptr @.str.27, ptr %i.as, align 8, !tbaa !71
   %i.at = getelementptr inbounds nuw i8, ptr %i.ac, i64 40 ; 2 uses
-  store i32 9, ptr %i.at, align 8, !tbaa !75
+  store i32 9, ptr %i.at, align 8, !tbaa !72
   %i.au = call ptr @memchr(ptr noundef nonnull dereferenceable(1) %i.a, i32 noundef 62, i64 noundef 20) #24
   %i.av = icmp eq ptr %i.au, null
   br i1 %i.av, label %.preheader58.i.i, label %.thread49.i.i
@@ -390,8 +376,8 @@ imagetype.exit.thread51.i:                        ; preds = %.preheader58.i.i
   br label %bb.o
 
 ._crit_edge.i.i:                                  ; preds = %bb.p, %.preheader.i.i
-  store ptr @.str.8, ptr %i.as, align 8, !tbaa !73
-  store i32 8, ptr %i.at, align 8, !tbaa !75
+  store ptr @.str.8, ptr %i.as, align 8, !tbaa !71
+  store i32 8, ptr %i.at, align 8, !tbaa !72
   br label %.thread52.i.i
 
 bb.o:                                             ; preds = %bb.p, %.lr.ph.i.i
@@ -414,9 +400,9 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %.preheader59.8.i.i
   %i.bc = getelementptr inbounds nuw i8, ptr %i.ac, i64 48 ; 2 uses
-  store ptr @.str.29, ptr %i.bc, align 8, !tbaa !73
+  store ptr @.str.29, ptr %i.bc, align 8, !tbaa !71
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ac, i64 40 ; 2 uses
-  store i32 10, ptr %i.bd, align 8, !tbaa !75
+  store i32 10, ptr %i.bd, align 8, !tbaa !72
   %i.be = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %lhsv.i.i = load i32, ptr %i.be, align 8
   %.not43.i.i = icmp eq i32 %lhsv.i.i, 1346520407
@@ -427,8 +413,8 @@ imagetype.exit.thread.i:                          ; preds = %bb.q
   br label %bb.ad
 
 imagetype.exit.thread39.i:                        ; preds = %bb.q
-  store ptr @.str.10, ptr %i.bc, align 8, !tbaa !73
-  store i32 11, ptr %i.bd, align 8, !tbaa !75
+  store ptr @.str.10, ptr %i.bc, align 8, !tbaa !71
+  store i32 11, ptr %i.bd, align 8, !tbaa !72
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   br label %bb.z
 
@@ -497,24 +483,16 @@ imagetype.exit.thread39.i:                        ; preds = %bb.q
   br i1 %.not42.7.i.i, label %bb.n, label %.preheader59.8.i.i
 
 .preheader59.8.i.i:                               ; preds = %.preheader59.7.i.i
-  switch i32 %i.ap, label %imagetype.exit.thread37.i [
+  switch i32 %i.ap, label %bb.r [
     i32 1179011410, label %bb.q
     i32 65536, label %.thread78.i.i
   ]
 
-imagetype.exit.thread37.i:                        ; preds = %.preheader59.8.i.i, %bb.m, %bb.l
-  %6 = getelementptr inbounds nuw i8, ptr %i.ac, i64 48
-  store ptr @.str.11, ptr %6, align 8, !tbaa !73
-  %7 = getelementptr inbounds nuw i8, ptr %i.ac, i64 40
-  store i32 0, ptr %7, align 8, !tbaa !75
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
-  br label %bb.r
-
 imagetype.exit.i:                                 ; preds = %.thread52.i.i, %.thread78.i.i
-  %.7.i.i = phi i32 [ %.5.i.i, %.thread52.i.i ], [ %5, %.thread78.i.i ]
+  %.7.i.i = phi i32 [ %.5.i.i, %.thread52.i.i ], [ %.ph78.i.i, %.thread78.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   switch i32 %.7.i.i, label %bb.ad [
-    i32 0, label %bb.r
+    i32 12, label %bb.ac
     i32 2, label %bb.u
     i32 3, label %bb.v
     i32 1, label %bb.w
@@ -523,28 +501,32 @@ imagetype.exit.i:                                 ; preds = %.thread52.i.i, %.th
     i32 11, label %bb.z
     i32 8, label %bb.aa
     i32 5, label %bb.ab
-    i32 12, label %bb.ac
   ]
 
-bb.r:                                             ; preds = %imagetype.exit.i, %imagetype.exit.thread37.i
+bb.r:                                             ; preds = %.preheader59.8.i.i, %bb.m, %bb.l
+  %2 = getelementptr inbounds nuw i8, ptr %i.ac, i64 48
+  store ptr @.str.11, ptr %2, align 8, !tbaa !71
+  %3 = getelementptr inbounds nuw i8, ptr %i.ac, i64 40
+  store i32 0, ptr %3, align 8, !tbaa !72
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
   %i.cp = load ptr, ptr %i.ah, align 8, !tbaa !24 ; 4 uses
-  %8 = call ptr @find_user_shape(ptr noundef %i.cp) #19 ; 2 uses
+  %4 = tail call ptr @find_user_shape(ptr noundef %i.cp) #19 ; 2 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %i.ac, i64 96
-  store ptr %8, ptr %i.cq, align 8, !tbaa !34
-  %.not27.i = icmp eq ptr %8, null
+  store ptr %4, ptr %i.cq, align 8, !tbaa !34
+  %.not27.i = icmp eq ptr %4, null
   br i1 %.not27.i, label %bb.s, label %bb.ad
 
 bb.s:                                             ; preds = %bb.r
-  call void (ptr, ...) @agwarningf(ptr noundef nonnull @.str.3, ptr noundef %i.cp) #19
+  tail call void (ptr, ...) @agwarningf(ptr noundef nonnull @.str.3, ptr noundef %i.cp) #19
   %.not.i14 = icmp eq ptr %i.cp, null
   br i1 %.not.i14, label %freeUsershape.exit, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %9 = call i32 @agstrfree(ptr noundef null, ptr noundef nonnull %i.cp, i1 noundef zeroext false) #19 ; 0 uses
+  %5 = tail call i32 @agstrfree(ptr noundef null, ptr noundef nonnull %i.cp, i1 noundef zeroext false) #19 ; 0 uses
   br label %freeUsershape.exit
 
 freeUsershape.exit:                               ; preds = %bb.s, %bb.t
-  call void @free(ptr noundef nonnull %i.ac) #19
+  tail call void @free(ptr noundef nonnull %i.ac) #19
   br label %gvusershape_size_dpi.exit
 
 bb.u:                                             ; preds = %imagetype.exit.i
@@ -947,7 +929,7 @@ bb.a:
   %i.l = load ptr, ptr %i.g, align 8, !tbaa !23
   %i.m = call ptr @fgets(ptr noundef nonnull %i.a, i32 noundef 8192, ptr noundef %i.l)
   %.not.not = icmp eq ptr %i.m, null
-  br i1 %.not.not, label %.critedge, label %.lr.ph, !llvm.loop !76
+  br i1 %.not.not, label %.critedge, label %.lr.ph, !llvm.loop !73
 
 bb.b:                                             ; preds = %.lr.ph
   %i.n = call i32 (ptr, ptr, ...) @__isoc99_sscanf(ptr noundef nonnull %i.k, ptr noundef nonnull @.str.35, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c, ptr noundef nonnull %i.d, ptr noundef nonnull %i.e) #19
@@ -1339,7 +1321,7 @@ agxbuse.exit:                                     ; preds = %agxbclear.exit.i, %
   %i.bh = add nsw i32 %i.bg, -65
   %i.bi = icmp ult i32 %i.bh, 26
   %i.bj = add i64 %storemerge39.i, 1
-  br i1 %i.bi, label %.preheader, label %bb.m, !llvm.loop !77
+  br i1 %i.bi, label %.preheader, label %bb.m, !llvm.loop !74
 
 bb.m:                                             ; preds = %.preheader
   %i.bk = icmp eq i8 %i.be, 61
@@ -1370,7 +1352,7 @@ bb.p:                                             ; preds = %bb.q, %bb.o
 bb.q:                                             ; preds = %bb.p
   %i.bt = add i64 %.2.i, 1
   %i.bu = add i64 %storemerge.i, 1
-  br label %bb.p, !llvm.loop !78
+  br label %bb.p, !llvm.loop !75
 
 bb.r:                                             ; preds = %.lr.ph.i
   %i.bv = add i64 %.03245.i, 1                    ; 2 uses
@@ -1383,7 +1365,7 @@ bb.r:                                             ; preds = %.lr.ph.i
   %.3.i = phi i64 [ %i.bv, %bb.r ], [ %.1.i, %bb.n ], [ %.1.i, %bb.m ] ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %.050225, i64 %.3.i
   %.not.i63 = icmp eq i8 %i.bw, 0
-  br i1 %.not.i63, label %find_attribute.exit.thread, label %.lr.ph.i, !llvm.loop !79
+  br i1 %.not.i63, label %find_attribute.exit.thread, label %.lr.ph.i, !llvm.loop !76
 
 find_attribute.exit:                              ; preds = %bb.p
   %i.by = getelementptr inbounds nuw i8, ptr %i.bq, i64 %storemerge.i
@@ -1712,7 +1694,7 @@ bb.au:                                            ; preds = %svg_units_convert.e
   %.sroa.035.3 = phi i8 [ 0, %svg_units_convert.exit ], [ %.sroa.035.2, %svg_units_convert.exit88 ], [ %.sroa.035.1226, %bb.at ], [ %.sroa.035.1226, %bb.ap ] ; 2 uses
   %i.ge = load i8, ptr %i.bz, align 1, !tbaa !31  ; 2 uses
   %.not44.i = icmp eq i8 %i.ge, 0
-  br i1 %.not44.i, label %find_attribute.exit.thread, label %.lr.ph.i.preheader, !llvm.loop !80
+  br i1 %.not44.i, label %find_attribute.exit.thread, label %.lr.ph.i.preheader, !llvm.loop !77
 
 find_attribute.exit.thread:                       ; preds = %svg_units_convert.exit, %svg_units_convert.exit88, %bb.au, %.loopexit41.i, %bb.p, %agxbuse.exit
   %.sroa.022.1177 = phi i1 [ %.sroa.022.1221, %bb.p ], [ %.sroa.022.1221, %.loopexit41.i ], [ %.sroa.022.0524, %agxbuse.exit ], [ %.sroa.022.1221, %svg_units_convert.exit ], [ %.sroa.022.1221, %svg_units_convert.exit88 ], [ %.sroa.022.3, %bb.au ] ; 2 uses
@@ -1979,7 +1961,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !81   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !78   ; 2 uses
   %.not10 = icmp eq ptr %i.g, null
   br i1 %.not10, label %bb.f, label %bb.e
 
@@ -2382,15 +2364,12 @@ attributes #26 = { cold noreturn nounwind }
 !68 = !{!"layout_t", !20, i64 0, !20, i64 8, !20, i64 16, !20, i64 24, !52, i64 32, !52, i64 48, !52, i64 64, !18, i64 80, !18, i64 81, !18, i64 82, !5, i64 84, !8, i64 88, !17, i64 96}
 !69 = !{!68, !20, i64 24}
 !70 = !{!8, !8, i64 0}
-!71 = !{!"", !17, i64 0, !21, i64 8, !5, i64 16, !17, i64 24}
-!72 = !{!71, !17, i64 24}
-!73 = !{!22, !17, i64 48}
-!74 = !{!71, !5, i64 16}
-!75 = !{!22, !5, i64 40}
+!71 = !{!22, !17, i64 48}
+!72 = !{!22, !5, i64 40}
+!73 = distinct !{!73, !37}
+!74 = distinct !{!74, !37}
+!75 = distinct !{!75, !37}
 !76 = distinct !{!76, !37}
 !77 = distinct !{!77, !37}
-!78 = distinct !{!78, !37}
-!79 = distinct !{!79, !37}
-!80 = distinct !{!80, !37}
-!81 = !{!22, !8, i64 112}
+!78 = !{!22, !8, i64 112}
 end_hunk_2

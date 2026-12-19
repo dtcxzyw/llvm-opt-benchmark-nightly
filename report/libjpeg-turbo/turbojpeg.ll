@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %or.cond91.15, label %.sink.split, label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f
-  %.07397.lcssa.wide = phi i64 [ 0, %bb.f ], [ 1, %bb.g ], [ 2, %bb.h ], [ 3, %bb.i ], [ 4, %bb.j ], [ 5, %bb.k ], [ 6, %bb.l ], [ 7, %bb.m ], [ 8, %bb.n ], [ 9, %bb.o ], [ 10, %bb.p ], [ 11, %bb.q ], [ 12, %bb.r ], [ 13, %bb.s ], [ 14, %bb.t ], [ 15, %bb.u ]
+  %.07397.lcssa.wide = phi i64 [ 4294967298, %bb.f ], [ 34359738383, %bb.g ], [ 17179869191, %bb.h ], [ 34359738381, %bb.i ], [ 8589934595, %bb.j ], [ 34359738379, %bb.k ], [ 17179869189, %bb.l ], [ 34359738377, %bb.m ], [ 4294967297, %bb.n ], [ 34359738375, %bb.o ], [ 17179869187, %bb.p ], [ 34359738373, %bb.q ], [ 8589934593, %bb.r ], [ 34359738371, %bb.s ], [ 17179869185, %bb.t ], [ 34359738369, %bb.u ]
   %.lcssa99 = phi i32 [ %i.w, %bb.f ], [ %i.aa, %bb.g ], [ %i.ag, %bb.h ], [ %i.am, %bb.i ], [ %i.as, %bb.j ], [ %i.ay, %bb.k ], [ %i.be, %bb.l ], [ %i.bk, %bb.m ], [ %i.r, %bb.n ], [ %i.bp, %bb.o ], [ %i.bt, %bb.p ], [ %i.bx, %bb.q ], [ %i.cb, %bb.r ], [ %i.cf, %bb.s ], [ %i.cj, %bb.t ], [ %i.cn, %bb.u ]
   %.lcssa = phi i32 [ %i.x, %bb.f ], [ %i.ad, %bb.g ], [ %i.aj, %bb.h ], [ %i.ap, %bb.i ], [ %i.av, %bb.j ], [ %i.bb, %bb.k ], [ %i.bh, %bb.l ], [ %i.bn, %bb.m ], [ %i.t, %bb.n ], [ %i.br, %bb.o ], [ %i.bv, %bb.p ], [ %i.bz, %bb.q ], [ %i.cd, %bb.r ], [ %i.ch, %bb.s ], [ %i.cl, %bb.t ], [ %i.cp, %bb.u ]
   %i.cq = getelementptr inbounds nuw i8, ptr %0, i64 1064
@@ -223,9 +223,7 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.w, %bb.v
   call fastcc void @processFlags(ptr noundef %0, i32 noundef %8, i32 noundef 2)
-  %9 = getelementptr inbounds nuw [8 x i8], ptr @sf, i64 %.07397.lcssa.wide
-  %10 = load i64, ptr %9, align 8
-  %i.cu = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %10)
+  %i.cu = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %.07397.lcssa.wide)
   %i.cv = icmp eq i32 %i.cu, -1
   br i1 %i.cv, label %bb.ac, label %bb.y
 
@@ -628,7 +626,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %.not70.15, label %.sink.split, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.u, %bb.f, %bb.ai, %bb.ag, %bb.ae, %bb.ac, %bb.aa, %bb.y, %bb.w, %bb.t, %bb.r, %bb.p, %bb.n, %bb.l, %bb.j, %bb.h
-  %.06073.lcssa.wide = phi i64 [ 0, %bb.f ], [ 1, %bb.h ], [ 2, %bb.j ], [ 3, %bb.l ], [ 4, %bb.n ], [ 5, %bb.p ], [ 6, %bb.r ], [ 7, %bb.t ], [ 8, %bb.u ], [ 9, %bb.w ], [ 10, %bb.y ], [ 11, %bb.aa ], [ 12, %bb.ac ], [ 13, %bb.ae ], [ 14, %bb.ag ], [ 15, %bb.ai ]
+  %.06073.lcssa.wide = phi i64 [ 4294967298, %bb.f ], [ 34359738383, %bb.h ], [ 17179869191, %bb.j ], [ 34359738381, %bb.l ], [ 8589934595, %bb.n ], [ 34359738379, %bb.p ], [ 17179869189, %bb.r ], [ 34359738377, %bb.t ], [ 4294967297, %bb.u ], [ 34359738375, %bb.w ], [ 17179869187, %bb.y ], [ 34359738373, %bb.aa ], [ 8589934593, %bb.ac ], [ 34359738371, %bb.ae ], [ 17179869185, %bb.ag ], [ 34359738369, %bb.ai ]
   %i.cu = lshr i32 %7, 1
   %.lobit.i = and i32 %i.cu, 1
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 1792
@@ -683,9 +681,7 @@ bb.an:                                            ; preds = %bb.am
   br label %processFlags.exit
 
 processFlags.exit:                                ; preds = %bb.am, %bb.an
-  %8 = getelementptr inbounds nuw [8 x i8], ptr @sf, i64 %.06073.lcssa.wide
-  %9 = load i64, ptr %8, align 8
-  %i.dm = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %9)
+  %i.dm = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %.06073.lcssa.wide)
   %i.dn = icmp eq i32 %i.dm, -1
   br i1 %i.dn, label %bb.ar, label %bb.ao
 
@@ -1088,7 +1084,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %.not77.15, label %.sink.split, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.u, %bb.f, %bb.ai, %bb.ag, %bb.ae, %bb.ac, %bb.aa, %bb.y, %bb.w, %bb.t, %bb.r, %bb.p, %bb.n, %bb.l, %bb.j, %bb.h
-  %.06680.lcssa.wide = phi i64 [ 0, %bb.f ], [ 1, %bb.h ], [ 2, %bb.j ], [ 3, %bb.l ], [ 4, %bb.n ], [ 5, %bb.p ], [ 6, %bb.r ], [ 7, %bb.t ], [ 8, %bb.u ], [ 9, %bb.w ], [ 10, %bb.y ], [ 11, %bb.aa ], [ 12, %bb.ac ], [ 13, %bb.ae ], [ 14, %bb.ag ], [ 15, %bb.ai ]
+  %.06680.lcssa.wide = phi i64 [ 4294967298, %bb.f ], [ 34359738383, %bb.h ], [ 17179869191, %bb.j ], [ 34359738381, %bb.l ], [ 8589934595, %bb.n ], [ 34359738379, %bb.p ], [ 17179869189, %bb.r ], [ 34359738377, %bb.t ], [ 4294967297, %bb.u ], [ 34359738375, %bb.w ], [ 17179869187, %bb.y ], [ 34359738373, %bb.aa ], [ 8589934593, %bb.ac ], [ 34359738371, %bb.ae ], [ 17179869185, %bb.ag ], [ 34359738369, %bb.ai ]
   %i.cu = lshr i32 %7, 1
   %.lobit.i = and i32 %i.cu, 1
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 1792
@@ -1143,9 +1139,7 @@ bb.an:                                            ; preds = %bb.am
   br label %processFlags.exit
 
 processFlags.exit:                                ; preds = %bb.am, %bb.an
-  %8 = getelementptr inbounds nuw [8 x i8], ptr @sf, i64 %.06680.lcssa.wide
-  %9 = load i64, ptr %8, align 8
-  %i.dm = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %9)
+  %i.dm = call i32 @tj3SetScalingFactor(ptr noundef nonnull %0, i64 %.06680.lcssa.wide)
   %i.dn = icmp eq i32 %i.dm, -1
   br i1 %i.dn, label %bb.ar, label %bb.ao
 

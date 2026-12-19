@@ -204,9 +204,8 @@ initconfig_find_spec.exit22.thread:               ; preds = %.lr.ph.i18.9
   br label %bb.c
 
 initconfig_find_spec.exit22:                      ; preds = %.lr.ph.i18.9, %.lr.ph.i18.8, %.lr.ph.i18.7, %.lr.ph.i18.6, %.lr.ph.i18.5, %.lr.ph.i18.4, %.lr.ph.i18.3, %.lr.ph.i18.2, %.lr.ph.i18.1, %.lr.ph.i18.preheader
-  %.069.i19.lcssa = phi ptr [ @PYPRECONFIG_SPEC, %.lr.ph.i18.preheader ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 48), %.lr.ph.i18.1 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 96), %.lr.ph.i18.2 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 144), %.lr.ph.i18.3 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 192), %.lr.ph.i18.4 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 240), %.lr.ph.i18.5 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 288), %.lr.ph.i18.6 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 336), %.lr.ph.i18.7 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 384), %.lr.ph.i18.8 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 432), %.lr.ph.i18.9 ] ; 2 uses
-  %3 = getelementptr i8, ptr %.069.i19.lcssa, i64 8
-  %.val17 = load i64, ptr %3, align 8, !tbaa !500
+  %.val17 = phi i64 [ 36, %.lr.ph.i18.preheader ], [ 20, %.lr.ph.i18.1 ], [ 24, %.lr.ph.i18.2 ], [ 16, %.lr.ph.i18.3 ], [ 28, %.lr.ph.i18.4 ], [ 0, %.lr.ph.i18.5 ], [ 32, %.lr.ph.i18.6 ], [ 8, %.lr.ph.i18.7 ], [ 4, %.lr.ph.i18.8 ], [ 12, %.lr.ph.i18.9 ]
+  %.069.i19.lcssa = phi ptr [ @PYPRECONFIG_SPEC, %.lr.ph.i18.preheader ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 48), %.lr.ph.i18.1 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 96), %.lr.ph.i18.2 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 144), %.lr.ph.i18.3 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 192), %.lr.ph.i18.4 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 240), %.lr.ph.i18.5 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 288), %.lr.ph.i18.6 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 336), %.lr.ph.i18.7 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 384), %.lr.ph.i18.8 ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 432), %.lr.ph.i18.9 ]
   %i.ad = getelementptr i8, ptr %0, i64 %.val17
   store ptr %i.ad, ptr %2, align 8, !tbaa !533
   br label %bb.c
@@ -609,7 +608,7 @@ config_find_spec.exit:                            ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.k = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %0, ptr noundef nonnull dereferenceable(10) @.str.276) #29
   %i.l = icmp eq i32 %i.k, 0
-  br i1 %i.l, label %select.unfold, label %.lr.ph.i.1.i
+  br i1 %i.l, label %bb.e, label %.lr.ph.i.1.i
 
 .lr.ph.i.1.i:                                     ; preds = %bb.d
   %i.m = tail call i32 @strcmp(ptr noundef nonnull readonly dereferenceable(1) %0, ptr noundef nonnull dereferenceable(16) @.str.277) #29
@@ -631,26 +630,19 @@ bb.d:                                             ; preds = %bb.c
   %i.t = icmp eq i32 %i.s, 0
   br i1 %i.t, label %select.unfold, label %preconfig_find_spec.exit
 
-select.unfold:                                    ; preds = %.lr.ph.i.4.i, %bb.d, %.lr.ph.i.1.i, %.lr.ph.i.3.i, %.lr.ph.i.2.i
-  %.0.i.i14.ph = phi ptr [ @PYPRECONFIG_SPEC, %bb.d ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 96), %.lr.ph.i.2.i ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 144), %.lr.ph.i.3.i ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 48), %.lr.ph.i.1.i ], [ getelementptr inbounds nuw (i8, ptr @PYPRECONFIG_SPEC, i64 192), %.lr.ph.i.4.i ] ; 2 uses
-  %1 = getelementptr i8, ptr %.0.i.i14.ph, i64 8
-  %.val = load i64, ptr %1, align 8, !tbaa !500
-  %i.u = getelementptr i8, ptr %.0.i.i14.ph, i64 16
-  %.val13 = load i32, ptr %i.u, align 8, !tbaa !501
-  %2 = getelementptr i8, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 10616), i64 %.val
-  %3 = load i32, ptr %2, align 4, !tbaa !15       ; 2 uses
-  %4 = icmp eq i32 %.val13, 3
-  br i1 %4, label %bb.e, label %7
-
-bb.e:                                             ; preds = %select.unfold
-  %5 = icmp ne i32 %3, 0
-  %6 = zext i1 %5 to i64
-  %i.v = tail call ptr @PyBool_FromLong(i64 noundef %6) #28
+select.unfold:                                    ; preds = %.lr.ph.i.4.i, %.lr.ph.i.1.i, %.lr.ph.i.3.i, %.lr.ph.i.2.i
+  %.val.ph = phi i64 [ 28, %.lr.ph.i.4.i ], [ 20, %.lr.ph.i.1.i ], [ 16, %.lr.ph.i.3.i ], [ 24, %.lr.ph.i.2.i ]
+  %i.u = getelementptr i8, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 10616), i64 %.val.ph
+  %.val13 = load i32, ptr %i.u, align 4, !tbaa !15
+  %1 = icmp ne i32 %.val13, 0
+  %2 = zext i1 %1 to i64
+  %3 = tail call ptr @PyBool_FromLong(i64 noundef %2) #28
   br label %preconfig_get.exit
 
-7:                                                ; preds = %select.unfold
-  %8 = sext i32 %3 to i64
-  %9 = tail call ptr @PyLong_FromLong(i64 noundef %8) #28
+bb.e:                                             ; preds = %bb.d
+  %4 = load i32, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 10652), align 4, !tbaa !15
+  %5 = sext i32 %4 to i64
+  %i.v = tail call ptr @PyLong_FromLong(i64 noundef %5) #28
   br label %preconfig_get.exit
 
 preconfig_find_spec.exit:                         ; preds = %.lr.ph.i.4.i
@@ -658,8 +650,8 @@ preconfig_find_spec.exit:                         ; preds = %.lr.ph.i.4.i
   %i.x = tail call ptr (ptr, ptr, ...) @PyErr_Format(ptr noundef %i.w, ptr noundef nonnull @.str.286, ptr noundef nonnull %0) #28 ; 0 uses
   br label %preconfig_get.exit
 
-preconfig_get.exit:                               ; preds = %7, %bb.e, %preconfig_find_spec.exit, %config_find_spec.exit
-  %.0 = phi ptr [ %i.j, %config_find_spec.exit ], [ null, %preconfig_find_spec.exit ], [ %i.v, %bb.e ], [ %9, %7 ]
+preconfig_get.exit:                               ; preds = %bb.e, %select.unfold, %preconfig_find_spec.exit, %config_find_spec.exit
+  %.0 = phi ptr [ %i.j, %config_find_spec.exit ], [ null, %preconfig_find_spec.exit ], [ %3, %select.unfold ], [ %i.v, %bb.e ]
   ret ptr %.0
 }
 

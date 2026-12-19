@@ -205,14 +205,11 @@ bb.ak:                                            ; preds = %bb.aj
 
 .sink.split.i157:                                 ; preds = %bb.ar, %.lr.ph, %bb.aj, %bb.ak, %.preheader
   %.sroa.0223.7.lcssa = phi ptr [ %.sroa.0218.2, %.preheader ], [ %.sroa.0223.7286, %bb.ak ], [ %.sroa.0223.7286, %bb.aj ], [ %.sroa.0223.7286, %.lr.ph ], [ %.sroa.0223.8, %bb.ar ]
-  %.0241.ph = phi i64 [ 0, %.preheader ], [ 3, %bb.ak ], [ 2, %bb.aj ], [ 1, %.lr.ph ], [ 0, %bb.ar ] ; 2 uses
+  %13 = phi i32 [ 2, %.preheader ], [ poison, %bb.ak ], [ 1, %bb.aj ], [ 0, %.lr.ph ], [ 2, %bb.ar ]
+  %14 = phi i32 [ 1, %.preheader ], [ poison, %bb.ak ], [ 0, %bb.aj ], [ 2, %.lr.ph ], [ 1, %bb.ar ]
   store i32 4, ptr %2, align 4, !tbaa !456
-  %13 = getelementptr inbounds nuw [4 x i8], ptr @_ZN4CGAL26Triangulation_utils_base_3IvE6cw_mapE, i64 %.0241.ph
-  %14 = load i32, ptr %13, align 4, !tbaa !233
-  store i32 %14, ptr %3, align 4, !tbaa !233
-  %15 = getelementptr inbounds nuw [4 x i8], ptr @_ZN4CGAL26Triangulation_utils_base_3IvE7ccw_mapE, i64 %.0241.ph
-  %16 = load i32, ptr %15, align 4, !tbaa !233
-  store i32 %16, ptr %4, align 4, !tbaa !233
+  store i32 %13, ptr %3, align 4, !tbaa !233
+  store i32 %14, ptr %4, align 4, !tbaa !233
   br label %.critedge
 
 _ZN5boost6random17variate_generatorIRNS0_6rand48ENS0_16uniform_smallintIiEEEclEv.exit164: ; preds = %bb.ak
@@ -615,16 +612,11 @@ _ZNK4CGAL28Triangulation_ds_cell_base_3INS_30Triangulation_data_structure_3INS_2
   br label %_ZNK4CGAL15Triangulation_3INS_28Robust_circumcenter_traits_3INS_5EpickEEENS_30Triangulation_data_structure_3INS_26Surface_mesh_vertex_base_3IS3_NS_27Triangulation_vertex_base_3IS3_NS_30Triangulation_ds_vertex_base_3IvEEEEEENS_52Delaunay_triangulation_cell_base_with_circumcenter_3IS3_NS_24Surface_mesh_cell_base_3IS3_NS_34Delaunay_triangulation_cell_base_3IS3_NS_25Triangulation_cell_base_3IS3_NS_28Triangulation_ds_cell_base_3IvEEEEEEEEEENS_14Sequential_tagEEENS_7DefaultEE15side_of_segmentERKNS_7Point_3IS2_EESS_SS_RNSO_11Locate_typeERi.exit
 
 .sink.split.i:                                    ; preds = %bb.e, %bb.d, %bb.c, %bb.b
-  %.088.ph = phi i64 [ 2, %bb.d ], [ 0, %bb.b ], [ 1, %bb.c ], [ 3, %bb.e ] ; 2 uses
-  %6 = getelementptr inbounds nuw [4 x i8], ptr @_ZN4CGAL26Triangulation_utils_base_3IvE7ccw_mapE, i64 %.088.ph
-  %7 = load i32, ptr %6, align 4, !tbaa !233
-  %8 = zext nneg i32 %7 to i64
-  %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %8
+  %.088.ph = phi i64 [ 0, %bb.d ], [ 1, %bb.b ], [ 2, %bb.c ], [ poison, %bb.e ]
+  %6 = phi i64 [ 1, %bb.d ], [ 2, %bb.b ], [ 0, %bb.c ], [ poison, %bb.e ]
+  %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %.088.ph
   %.sroa.0.0.copyload.i32 = load ptr, ptr %i.u, align 8, !tbaa !188
-  %9 = getelementptr inbounds nuw [4 x i8], ptr @_ZN4CGAL26Triangulation_utils_base_3IvE6cw_mapE, i64 %.088.ph
-  %10 = load i32, ptr %9, align 4, !tbaa !233
-  %11 = zext nneg i32 %10 to i64
-  %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %11
+  %i.v = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %6
   %.sroa.0.0.copyload.i34 = load ptr, ptr %i.v, align 8, !tbaa !188
   %i.w = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i32, i64 16 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i34, i64 16 ; 2 uses

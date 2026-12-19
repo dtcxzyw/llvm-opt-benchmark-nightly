@@ -202,7 +202,8 @@ g_strdup_inline.exit:                             ; preds = %sub_0, %.tail
   br label %is_help_option.exit
 
 is_help_option.exit:                              ; preds = %.tail.thread.i, %g_strdup_inline.exit54
-  %.043 = phi ptr [ @.str.44, %g_strdup_inline.exit54 ], [ @.str.8, %.tail.thread.i ] ; 2 uses
+  %.not5290 = phi ptr [ @.str.17, %g_strdup_inline.exit54 ], [ @.str.18, %.tail.thread.i ]
+  %.043 = phi ptr [ @.str.44, %g_strdup_inline.exit54 ], [ @.str.8, %.tail.thread.i ]
   %.0 = phi i8 [ 0, %g_strdup_inline.exit54 ], [ %i.aq, %.tail.thread.i ] ; 2 uses
   %i.ar = trunc nuw i8 %.0 to i1
   %.not = xor i1 %i.ar, true
@@ -218,10 +219,7 @@ bb.h:                                             ; preds = %is_help_option.exit
   br i1 %i.av, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %6 = load i8, ptr %.043, align 1
-  %.not51 = icmp eq i8 %6, 0
-  %7 = select i1 %.not51, ptr @.str.18, ptr @.str.17
-  %i.aw = tail call i32 (ptr, ...) @error_printf(ptr noundef nonnull @.str.47, ptr noundef nonnull %7) #17 ; 0 uses
+  %i.aw = tail call i32 (ptr, ...) @error_printf(ptr noundef nonnull @.str.47, ptr noundef nonnull %.not5290) #17 ; 0 uses
   br label %get_opt_value.exit
 
 bb.j:                                             ; preds = %bb.h

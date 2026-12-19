@@ -205,10 +205,7 @@ begin_hunk_0
 @482 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCshzWfHUSfYae_4core3fmtRINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBB_9HirFileIdINtNtCsdovh4xi6v3I_4span6ast_id9FileAstIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9BlockExprEENtB6_5Debug3fmtCsileJQcQObtj_7hir_def }>, align 8, !guid !56
 @483 = private unnamed_addr constant [9 x i8] c"BlockExpr", align 1, !guid !56
 @484 = private unnamed_addr constant [2 x i8] c"id", align 1, !guid !56
-@485 = private unnamed_addr constant [21 x i8] c"ALLOW_INTERNAL_UNSAFE", align 1, !guid !56
-@486 = private unnamed_addr constant [11 x i8] c"LOCAL_INNER", align 1, !guid !56
-@487 = private unnamed_addr constant <{ ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8] }> <{ ptr @485, [9 x i8] c"\15\00\00\00\00\00\00\00\01", [7 x i8] undef, ptr @486, [9 x i8] c"\0B\00\00\00\00\00\00\00\02", [7 x i8] undef }>, align 8, !guid !56
-@488 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -654675508425364404 to ptr), ptr inttoptr (i64 7626636266285069727 to ptr) }>, align 8, !guid !56
+@485 = private unnamed_addr constant <{ ptr, ptr }> <{ ptr inttoptr (i64 -654675508425364404 to ptr), ptr inttoptr (i64 7626636266285069727 to ptr) }>, align 8, !guid !56
 @llvm.used = appending global [25 x ptr] [ptr @_RNvNvNvCsileJQcQObtj_7hir_def1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs0_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs1_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs2_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs3_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs4_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs5_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs6_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs7_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs8_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs9_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defs_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsa_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsb_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsc_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsd_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defse_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsg_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsh_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defsi_1__1__6___CTOR, ptr @_RNvNvNvCsileJQcQObtj_7hir_defss_1__1__6___CTOR, ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def7nameres1__1__6___CTOR, ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def7nameress0_1__1__6___CTOR, ptr @_RNvNvNvNtCsileJQcQObtj_7hir_def7nameress_1__1__6___CTOR, ptr @_RNvNvNvNvMs7y_CsileJQcQObtj_7hir_defNtBc_7MacroId10definition1__1__6___CTOR], section "llvm.metadata"
 
 ; Function Attrs: alwaysinline mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
@@ -611,9 +608,9 @@ bb.a:
     i64 21, label %bb.b
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.b, %bb.c, %2
-  %.sroa.4.0 = phi i8 [ %.val, %2 ], [ undef, %bb.b ], [ undef, %bb.a ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i1 [ true, %2 ], [ false, %bb.b ], [ false, %bb.a ], [ false, %bb.c ]
+.loopexit:                                        ; preds = %bb.c, %bb.b, %bb.a
+  %.sroa.4.0 = phi i8 [ 2, %bb.c ], [ undef, %bb.a ], [ 1, %bb.b ]
+  %.sroa.0.0 = phi i1 [ %i.t, %bb.c ], [ false, %bb.a ], [ %i.k, %bb.b ]
   %i.a = insertvalue { i1, i8 } poison, i1 %.sroa.0.0, 0
   %i.b = insertvalue { i1, i8 } %i.a, i8 %.sroa.4.0, 1
   ret { i1, i8 } %i.b
@@ -628,7 +625,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = icmp ne i128 %i.h, 0
   %i.j = zext i1 %i.i to i32
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %2, label %.loopexit
+  br label %.loopexit
 
 bb.c:                                             ; preds = %bb.a
   %i.l = load i64, ptr %0, align 1
@@ -640,12 +637,6 @@ bb.c:                                             ; preds = %bb.a
   %i.r = icmp ne i64 %i.q, 0
   %i.s = zext i1 %i.r to i32
   %i.t = icmp eq i32 %i.s, 0
-  br i1 %i.t, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @487, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @487, i64 24), %bb.c ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i8, ptr %3, align 1, !noundef !110
   br label %.loopexit
 }
 
@@ -721,7 +712,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNod
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
 define internal void @_RNvYNtNtCsaMQbKjKCVRW_12tracing_core8callsite15DefaultCallsiteNtB4_8Callsite15private_type_idCsileJQcQObtj_7hir_def(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr nofree nonnull readnone align 8 captures(none) %1) unnamed_addr #7 !guid !11695 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @488, i64 16, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @485, i64 16, i1 false)
   ret void
 }
 

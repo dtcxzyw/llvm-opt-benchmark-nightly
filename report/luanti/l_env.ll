@@ -204,7 +204,6 @@ $_ZTS17ScriptApiNodemeta = comdat any
 @_ZN13ModifySafeMapItSt10unique_ptrI18ServerActiveObjectSt14default_deleteIS1_EEE10null_valueE = linkonce_odr dso_local global { { { ptr } } } zeroinitializer, comdat, align 8
 @_ZGVN13ModifySafeMapItSt10unique_ptrI18ServerActiveObjectSt14default_deleteIS1_EEE10null_valueE = linkonce_odr dso_local local_unnamed_addr global i64 0, comdat($_ZN13ModifySafeMapItSt10unique_ptrI18ServerActiveObjectSt14default_deleteIS1_EEE10null_valueE), align 8
 @__dso_handle = external hidden global i8
-@__const._Z22time_to_daynight_ratiofb.values = private unnamed_addr constant [9 x [2 x float]] [[2 x float] [float 4.375000e+03, float 1.750000e+02], [2 x float] [float 4.625000e+03, float 1.750000e+02], [2 x float] [float 4.875000e+03, float 2.500000e+02], [2 x float] [float 5.125000e+03, float 3.500000e+02], [2 x float] [float 5.375000e+03, float 5.000000e+02], [2 x float] [float 5.625000e+03, float 6.750000e+02], [2 x float] [float 5.875000e+03, float 8.750000e+02], [2 x float] [float 6.125000e+03, float 1.000000e+03], [2 x float] [float 6.375000e+03, float 1.000000e+03]], align 16
 @_ZTV17ItemStackMetadata = external constant { [19 x ptr] }, align 8
 @_ZTT17ItemStackMetadata = external unnamed_addr constant [4 x ptr], align 8
 @_ZTVN10__cxxabiv117__class_type_infoE = external global [0 x ptr]
@@ -607,23 +606,16 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.p, label %bb.f, label %.preheader.1.i
 
 bb.f:                                             ; preds = %.preheader.7.i, %.preheader.6.i, %.preheader.5.i, %.preheader.4.i, %.preheader.3.i, %.preheader.2.i, %.preheader.1.i, %.preheader.preheader.i
-  %.04263.lcssa.wide.i = phi i64 [ 0, %.preheader.preheader.i ], [ 1, %.preheader.1.i ], [ 2, %.preheader.2.i ], [ 3, %.preheader.3.i ], [ 4, %.preheader.4.i ], [ 5, %.preheader.5.i ], [ 6, %.preheader.6.i ], [ 7, %.preheader.7.i ] ; 2 uses
-  %.lcssa.i.a = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
-  %1 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %.04263.lcssa.wide.i
-  %2 = add nuw nsw i64 %.04263.lcssa.wide.i, 4294967295
-  %3 = and i64 %2, 4294967295
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %3 ; 2 uses
-  %5 = load float, ptr %4, align 8, !tbaa !85     ; 2 uses
-  %i.q = fsub nsz float %.lcssa.i.a, %5
-  %i.r = fsub nsz float %.241.i, %5
+  %.lcssa.i.a = phi float [ 1.750000e+02, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 2.500000e+02, %.preheader.2.i ], [ 3.500000e+02, %.preheader.3.i ], [ 5.000000e+02, %.preheader.4.i ], [ 6.750000e+02, %.preheader.5.i ], [ 8.750000e+02, %.preheader.6.i ], [ 1.000000e+03, %.preheader.7.i ]
+  %1 = phi float [ poison, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 1.750000e+02, %.preheader.2.i ], [ 2.500000e+02, %.preheader.3.i ], [ 3.500000e+02, %.preheader.4.i ], [ 5.000000e+02, %.preheader.5.i ], [ 6.750000e+02, %.preheader.6.i ], [ 8.750000e+02, %.preheader.7.i ]
+  %2 = phi float [ poison, %.preheader.preheader.i ], [ 4.375000e+03, %.preheader.1.i ], [ 4.625000e+03, %.preheader.2.i ], [ 4.875000e+03, %.preheader.3.i ], [ 5.125000e+03, %.preheader.4.i ], [ 5.375000e+03, %.preheader.5.i ], [ 5.625000e+03, %.preheader.6.i ], [ 5.875000e+03, %.preheader.7.i ] ; 2 uses
+  %.lcssa.i = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
+  %i.q = fsub nsz float %.lcssa.i, %2
+  %i.r = fsub nsz float %.241.i, %2
   %i.s = fdiv nsz float %i.r, %i.q                ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %7 = load float, ptr %6, align 4, !tbaa !85
   %i.t = fsub nsz float 1.000000e+00, %i.s
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  %9 = load float, ptr %8, align 4, !tbaa !85
-  %i.u = fmul nsz float %9, %i.t
-  %i.v = tail call nsz float @llvm.fmuladd.f32(float %i.s, float %7, float %i.u)
+  %i.u = fmul nsz float %1, %i.t
+  %i.v = tail call nsz float @llvm.fmuladd.f32(float %i.s, float %.lcssa.i.a, float %i.u)
   %i.w = fptoui float %i.v to i32
   br label %_Z22time_to_daynight_ratiofb.exit
 
@@ -801,23 +793,16 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ad, label %bb.j, label %.preheader.1.i
 
 bb.j:                                             ; preds = %.preheader.7.i, %.preheader.6.i, %.preheader.5.i, %.preheader.4.i, %.preheader.3.i, %.preheader.2.i, %.preheader.1.i, %.preheader.preheader.i
-  %.04263.lcssa.wide.i = phi i64 [ 0, %.preheader.preheader.i ], [ 1, %.preheader.1.i ], [ 2, %.preheader.2.i ], [ 3, %.preheader.3.i ], [ 4, %.preheader.4.i ], [ 5, %.preheader.5.i ], [ 6, %.preheader.6.i ], [ 7, %.preheader.7.i ] ; 2 uses
-  %.lcssa.i.a = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
-  %1 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %.04263.lcssa.wide.i
-  %2 = add nuw nsw i64 %.04263.lcssa.wide.i, 4294967295
-  %3 = and i64 %2, 4294967295
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @__const._Z22time_to_daynight_ratiofb.values, i64 %3 ; 2 uses
-  %5 = load float, ptr %4, align 8, !tbaa !85     ; 2 uses
-  %i.ae = fsub nsz float %.lcssa.i.a, %5
-  %i.af = fsub nsz float %.241.i, %5
+  %.lcssa.i.a = phi float [ 1.750000e+02, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 2.500000e+02, %.preheader.2.i ], [ 3.500000e+02, %.preheader.3.i ], [ 5.000000e+02, %.preheader.4.i ], [ 6.750000e+02, %.preheader.5.i ], [ 8.750000e+02, %.preheader.6.i ], [ 1.000000e+03, %.preheader.7.i ]
+  %1 = phi float [ poison, %.preheader.preheader.i ], [ 1.750000e+02, %.preheader.1.i ], [ 1.750000e+02, %.preheader.2.i ], [ 2.500000e+02, %.preheader.3.i ], [ 3.500000e+02, %.preheader.4.i ], [ 5.000000e+02, %.preheader.5.i ], [ 6.750000e+02, %.preheader.6.i ], [ 8.750000e+02, %.preheader.7.i ]
+  %2 = phi float [ poison, %.preheader.preheader.i ], [ 4.375000e+03, %.preheader.1.i ], [ 4.625000e+03, %.preheader.2.i ], [ 4.875000e+03, %.preheader.3.i ], [ 5.125000e+03, %.preheader.4.i ], [ 5.375000e+03, %.preheader.5.i ], [ 5.625000e+03, %.preheader.6.i ], [ 5.875000e+03, %.preheader.7.i ] ; 2 uses
+  %.lcssa.i = phi float [ 4.375000e+03, %.preheader.preheader.i ], [ 4.625000e+03, %.preheader.1.i ], [ 4.875000e+03, %.preheader.2.i ], [ 5.125000e+03, %.preheader.3.i ], [ 5.375000e+03, %.preheader.4.i ], [ 5.625000e+03, %.preheader.5.i ], [ 5.875000e+03, %.preheader.6.i ], [ 6.125000e+03, %.preheader.7.i ]
+  %i.ae = fsub nsz float %.lcssa.i, %2
+  %i.af = fsub nsz float %.241.i, %2
   %i.ag = fdiv nsz float %i.af, %i.ae             ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %7 = load float, ptr %6, align 4, !tbaa !85
   %i.ah = fsub nsz float 1.000000e+00, %i.ag
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  %9 = load float, ptr %8, align 4, !tbaa !85
-  %i.ai = fmul nsz float %9, %i.ah
-  %i.aj = call nsz float @llvm.fmuladd.f32(float %i.ag, float %7, float %i.ai)
+  %i.ai = fmul nsz float %1, %i.ah
+  %i.aj = call nsz float @llvm.fmuladd.f32(float %i.ag, float %.lcssa.i.a, float %i.ai)
   %i.ak = fptoui float %i.aj to i32
   br label %_Z22time_to_daynight_ratiofb.exit
 

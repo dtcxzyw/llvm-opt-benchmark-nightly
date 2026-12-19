@@ -77,10 +77,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.55 = private unnamed_addr constant [43 x i8] c"Invalid \\uXXXX\\uXXXX surrogate pair escape\00", align 1
 @.str.56 = private unnamed_addr constant [15 x i8] c"Invalid escape\00", align 1
 @.str.57 = private unnamed_addr constant [78 x i8] c"Invalid string: control characters from U+0000 through U+001F must be escaped\00", align 1
-@.str.58 = private unnamed_addr constant [5 x i8] c"true\00", align 1
-@.str.59 = private unnamed_addr constant [6 x i8] c"false\00", align 1
 @.str.60 = private unnamed_addr constant [46 x i8] c"Invalid string literal; expected \22, but got '\00", align 1
-@.str.61 = private unnamed_addr constant [5 x i8] c"null\00", align 1
 @.str.62 = private unnamed_addr constant [16 x i8] c"Invalid literal\00", align 1
 @.str.63 = private unnamed_addr constant [24 x i8] c"Invalid numeric literal\00", align 1
 
@@ -483,7 +480,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 3 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !24   ; 3 uses
-  %i.f = load i8, ptr %i.e, align 1, !tbaa !21
+  %i.f = load i8, ptr %i.e, align 1, !tbaa !21    ; 2 uses
   switch i8 %i.f, label %.critedge [
     i8 116, label %bb.c
     i8 102, label %bb.d
@@ -517,7 +514,10 @@ bb.h:                                             ; preds = %bb.c, %bb.d, %bb.g
   %.pn = phi { i64, ptr } [ %i.m, %bb.g ], [ %i.g, %bb.c ], [ %i.h, %bb.d ] ; 2 uses
   %exitcond.not.3 = phi i1 [ true, %bb.g ], [ true, %bb.c ], [ false, %bb.d ]
   %.045 = phi i32 [ 4, %bb.g ], [ 4, %bb.c ], [ 5, %bb.d ]
-  %.040 = phi ptr [ @.str.61, %bb.g ], [ @.str.58, %bb.c ], [ @.str.59, %bb.d ] ; 5 uses
+  %1 = phi i8 [ 117, %bb.g ], [ 114, %bb.c ], [ 97, %bb.d ]
+  %2 = phi i8 [ 108, %bb.g ], [ 117, %bb.c ], [ 108, %bb.d ]
+  %3 = phi i8 [ 108, %bb.g ], [ 101, %bb.c ], [ 115, %bb.d ]
+  %4 = phi i8 [ 0, %bb.g ], [ 0, %bb.c ], [ 101, %bb.d ]
   %.sroa.6.0 = extractvalue { i64, ptr } %.pn, 1  ; 3 uses
   %.sroa.021.0 = extractvalue { i64, ptr } %.pn, 0 ; 3 uses
   %i.n = load i32, ptr %i.a, align 8, !tbaa !25
@@ -526,33 +526,26 @@ bb.h:                                             ; preds = %bb.c, %bb.d, %bb.g
 
 .preheader:                                       ; preds = %bb.h
   %i.o = load ptr, ptr %i.d, align 8, !tbaa !24   ; 5 uses
-  %1 = load i8, ptr %i.o, align 1, !tbaa !21
-  %i.p = load i8, ptr %.040, align 1, !tbaa !21
-  %.not50 = icmp eq i8 %1, %i.p
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !21
+  %.not50 = icmp eq i8 %i.p, %i.f
   br i1 %.not50, label %bb.i, label %value.exit.thread
 
 bb.i:                                             ; preds = %.preheader
   %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 1
-  %2 = load i8, ptr %i.q, align 1, !tbaa !21
-  %3 = getelementptr inbounds nuw i8, ptr %.040, i64 1
-  %i.r = load i8, ptr %3, align 1, !tbaa !21
-  %.not50.1 = icmp eq i8 %2, %i.r
+  %i.r = load i8, ptr %i.q, align 1, !tbaa !21
+  %.not50.1 = icmp eq i8 %i.r, %1
   br i1 %.not50.1, label %bb.j, label %value.exit.thread
 
 bb.j:                                             ; preds = %bb.i
   %i.s = getelementptr inbounds nuw i8, ptr %i.o, i64 2
-  %4 = load i8, ptr %i.s, align 1, !tbaa !21
-  %5 = getelementptr inbounds nuw i8, ptr %.040, i64 2
-  %i.t = load i8, ptr %5, align 1, !tbaa !21
-  %.not50.2 = icmp eq i8 %4, %i.t
+  %i.t = load i8, ptr %i.s, align 1, !tbaa !21
+  %.not50.2 = icmp eq i8 %i.t, %2
   br i1 %.not50.2, label %bb.k, label %value.exit.thread
 
 bb.k:                                             ; preds = %bb.j
   %i.u = getelementptr inbounds nuw i8, ptr %i.o, i64 3
-  %6 = load i8, ptr %i.u, align 1, !tbaa !21
-  %7 = getelementptr inbounds nuw i8, ptr %.040, i64 3
-  %i.v = load i8, ptr %7, align 1, !tbaa !21
-  %.not50.3 = icmp eq i8 %6, %i.v
+  %i.v = load i8, ptr %i.u, align 1, !tbaa !21
+  %.not50.3 = icmp eq i8 %i.v, %3
   br i1 %.not50.3, label %bb.l, label %value.exit.thread
 
 bb.l:                                             ; preds = %bb.k
@@ -560,10 +553,8 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 4
-  %8 = load i8, ptr %i.w, align 1, !tbaa !21
-  %9 = getelementptr inbounds nuw i8, ptr %.040, i64 4
-  %i.x = load i8, ptr %9, align 1, !tbaa !21
-  %.not50.4 = icmp eq i8 %8, %i.x
+  %i.x = load i8, ptr %i.w, align 1, !tbaa !21
+  %.not50.4 = icmp eq i8 %i.x, %4
   br i1 %.not50.4, label %.critedge54, label %value.exit.thread
 
 .critedge54:                                      ; preds = %bb.m, %bb.l

@@ -205,8 +205,10 @@ bb.s:                                             ; preds = %bb.n
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.m, %bb.s
-  %.sroa.01.1 = phi i8 [ 1, %bb.s ], [ 0, %bb.m ] ; 10 uses
-  %.sroa.3.0 = phi ptr [ @256, %bb.s ], [ @255, %bb.m ] ; 7 uses
+  %.sroa.01.1 = phi i8 [ 1, %bb.s ], [ 0, %bb.m ] ; 8 uses
+  %2 = phi ptr [ @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs8ulvy0Wg6Ot_12delta_kernel6engine7default7parquet18PresignedUrlOpenerECs14kWLkQVSKO_14deltalake_core, %bb.s ], [ @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs8ulvy0Wg6Ot_12delta_kernel6engine7default7parquet13ParquetOpenerECs14kWLkQVSKO_14deltalake_core, %bb.m ]
+  %3 = phi i64 [ 48, %bb.s ], [ 56, %bb.m ]       ; 2 uses
+  %.sroa.3.0 = phi ptr [ @256, %bb.s ], [ @255, %bb.m ] ; 2 uses
   %.sroa.0.0 = phi ptr [ %i.ar, %bb.s ], [ %i.am, %bb.m ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %.val39 = load ptr, ptr %i.j, align 8, !nonnull !95, !noundef !95
@@ -230,7 +232,7 @@ bb.v:                                             ; preds = %bb.t
 bb.w:                                             ; preds = %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   invoke void @_RNvXs_NtCs8ulvy0Wg6Ot_12delta_kernel5errorNtB4_5ErrorINtNtCsbvkFyIu7lgC_4core7convert4FromNtNtCsfYVtenZkBsn_12arrow_schema5error10ArrowErrorE4from(ptr noalias noundef nonnull sret([96 x i8]) align 16 captures(address) dereferenceable(96) %i.b, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(32) %.sroa.83)
-          to label %2 unwind label %bb.ab
+          to label %bb.ap unwind label %bb.ab
 
 bb.x:                                             ; preds = %bb.v
   %.sroa.10.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
@@ -409,39 +411,18 @@ bb.ao:                                            ; preds = %bb.ae
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.89)
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit
 
-2:                                                ; preds = %bb.w
-  %3 = load ptr, ptr %.sroa.3.0, align 8, !invariant.load !95 ; 2 uses
-  %.not.i = icmp eq ptr %3, null
-  br i1 %.not.i, label %4, label %bb.ap
+bb.ap:                                            ; preds = %bb.w
+  invoke void %2(ptr noundef nonnull %.sroa.0.0)
+          to label %bb.aq unwind label %bb.ar, !inline_history !34808
 
-bb.ap:                                            ; preds = %2
-  invoke void %3(ptr noundef nonnull %.sroa.0.0)
-          to label %4 unwind label %10, !inline_history !34808
-
-4:                                                ; preds = %bb.ap, %2
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.3.0, i64 8
-  %6 = load i64, ptr %5, align 8, !range !109, !invariant.load !95 ; 2 uses
-  %7 = icmp eq i64 %6, 0
-  br i1 %7, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit, label %bb.aq
-
-bb.aq:                                            ; preds = %4
-  %8 = getelementptr inbounds nuw i8, ptr %.sroa.3.0, i64 16
-  %9 = load i64, ptr %8, align 8, !range !107, !invariant.load !95
-  call void @_RNvCs8mYq7K4qqSA_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0.0, i64 noundef range(i64 1, 0) %6, i64 noundef range(i64 1, 536870913) %9) #33
+bb.aq:                                            ; preds = %bb.ap
+  call void @_RNvCs8mYq7K4qqSA_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0.0, i64 noundef range(i64 1, 0) %3, i64 noundef range(i64 1, 536870913) 8) #33
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit
 
-10:                                               ; preds = %bb.ap
-  %11 = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.sroa.3.0, i64 8
-  %13 = load i64, ptr %12, align 8, !range !109, !invariant.load !95 ; 2 uses
-  %14 = icmp eq i64 %13, 0
-  br i1 %14, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit72, label %bb.ar
-
-bb.ar:                                            ; preds = %10
-  %15 = getelementptr inbounds nuw i8, ptr %.sroa.3.0, i64 16
-  %16 = load i64, ptr %15, align 8, !range !107, !invariant.load !95
-  call void @_RNvCs8mYq7K4qqSA_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0.0, i64 noundef range(i64 1, 0) %13, i64 noundef range(i64 1, 536870913) %16) #33
+bb.ar:                                            ; preds = %bb.ap
+  %4 = landingpad { ptr, i32 }
+          cleanup
+  call void @_RNvCs8mYq7K4qqSA_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.0.0, i64 noundef range(i64 1, 0) %3, i64 noundef range(i64 1, 536870913) 8) #33
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit72
 
 bb.as:                                            ; preds = %bb.ab, %bb.z, %bb.u
@@ -455,9 +436,9 @@ bb.at:                                            ; preds = %bb.bk, %bb.bh, %bb.
   call void @_RNvNtCsbvkFyIu7lgC_4core9panicking16panic_in_cleanup() #38
   unreachable
 
-_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.ao, %4, %bb.aq, %bb.aw, %bb.av, %bb.ax
-  %.sroa.01.529 = phi i8 [ 1, %bb.aw ], [ 1, %bb.ax ], [ 1, %bb.av ], [ %.sroa.01.1, %bb.aq ], [ %.sroa.01.1, %4 ], [ %.sroa.01.1, %bb.ao ] ; 4 uses
-  %.sroa.08.528 = phi i8 [ 1, %bb.aw ], [ 1, %bb.ax ], [ 1, %bb.av ], [ 1, %bb.aq ], [ 1, %4 ], [ 0, %bb.ao ] ; 2 uses
+_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.ao, %bb.aq, %bb.aw, %bb.av, %bb.ax
+  %.sroa.01.529 = phi i8 [ 1, %bb.aw ], [ 1, %bb.ax ], [ 1, %bb.av ], [ %.sroa.01.1, %bb.aq ], [ %.sroa.01.1, %bb.ao ] ; 4 uses
+  %.sroa.08.528 = phi i8 [ 1, %bb.aw ], [ 1, %bb.ax ], [ 1, %bb.av ], [ 1, %bb.aq ], [ 0, %bb.ao ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.experimental.noalias.scope.decl(metadata !34809)
   call void @llvm.experimental.noalias.scope.decl(metadata !34810)
@@ -490,10 +471,10 @@ bb.ax:                                            ; preds = %bb.aw
   invoke void @_RNvMsn_NtCs6Po7BT7Nknu_5alloc4syncINtB5_3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateE9drop_slowBK_(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.i) #42
           to label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit unwind label %bb.az
 
-_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit72: ; preds = %.body35, %.body37, %bb.ah, %bb.ad, %bb.ar, %10, %bb.as, %bb.bg, %.thread43, %bb.bh, %bb.az
-  %.pn27 = phi { ptr, i32 } [ %i.co, %bb.az ], [ %i.z, %bb.bg ], [ %i.bn, %bb.ah ], [ %i.z, %bb.bh ], [ %i.z, %.thread43 ], [ %11, %10 ], [ %11, %bb.ar ], [ %i.bi, %bb.ad ], [ %.pn20, %bb.as ], [ %i.ao, %.body35 ], [ %.pn12, %.body37 ] ; 2 uses
-  %.sroa.08.7 = phi i8 [ 1, %bb.az ], [ 1, %bb.bg ], [ 0, %bb.ah ], [ 1, %bb.bh ], [ 1, %.thread43 ], [ 1, %10 ], [ 1, %bb.ar ], [ 0, %bb.ad ], [ 1, %bb.as ], [ 1, %.body35 ], [ 1, %.body37 ] ; 2 uses
-  %.sroa.01.7 = phi i8 [ 1, %bb.az ], [ 1, %bb.bg ], [ %.sroa.01.1, %bb.ah ], [ 1, %bb.bh ], [ 1, %.thread43 ], [ %.sroa.01.1, %10 ], [ %.sroa.01.1, %bb.ar ], [ %.sroa.01.1, %bb.ad ], [ %.sroa.01.1, %bb.as ], [ 0, %.body35 ], [ 1, %.body37 ] ; 2 uses
+_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCs8ulvy0Wg6Ot_12delta_kernel11expressions9PredicateEEECs14kWLkQVSKO_14deltalake_core.exit72: ; preds = %.body35, %.body37, %bb.ah, %bb.ad, %bb.ar, %bb.as, %bb.bg, %.thread43, %bb.bh, %bb.az
+  %.pn27 = phi { ptr, i32 } [ %i.co, %bb.az ], [ %i.z, %bb.bg ], [ %.pn20, %bb.as ], [ %i.z, %bb.bh ], [ %i.z, %.thread43 ], [ %i.bn, %bb.ah ], [ %4, %bb.ar ], [ %i.bi, %bb.ad ], [ %i.ao, %.body35 ], [ %.pn12, %.body37 ] ; 2 uses
+  %.sroa.08.7 = phi i8 [ 1, %bb.az ], [ 1, %bb.bg ], [ 1, %bb.as ], [ 1, %bb.bh ], [ 1, %.thread43 ], [ 0, %bb.ah ], [ 1, %bb.ar ], [ 0, %bb.ad ], [ 1, %.body35 ], [ 1, %.body37 ] ; 2 uses
+  %.sroa.01.7 = phi i8 [ 1, %bb.az ], [ 1, %bb.bg ], [ %.sroa.01.1, %bb.as ], [ 1, %bb.bh ], [ 1, %.thread43 ], [ %.sroa.01.1, %bb.ah ], [ %.sroa.01.1, %bb.ar ], [ %.sroa.01.1, %bb.ad ], [ 0, %.body35 ], [ 1, %.body37 ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   call void @llvm.experimental.noalias.scope.decl(metadata !34813)
   call void @llvm.experimental.noalias.scope.decl(metadata !34814)

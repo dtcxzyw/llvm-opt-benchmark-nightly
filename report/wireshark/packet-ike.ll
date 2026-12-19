@@ -204,7 +204,7 @@ begin_hunk_0
 @.str.1791 = private unnamed_addr constant [107 x i8] c"Length of SK_ar (%u octets) does not match the key length (%u octets) of the selected integrity algorithm.\00", align 1
 @switch.table.dissect_payloads = private unnamed_addr constant [14 x ptr] [ptr @hf_isakmp_trans_encr, ptr @hf_isakmp_trans_prf, ptr @hf_isakmp_trans_integ, ptr @hf_isakmp_trans_ke, ptr @hf_isakmp_trans_sn, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_id_v2, ptr @hf_isakmp_trans_kwa, ptr @hf_isakmp_trans_gcauth], align 8
 @switch.table.dissect_payloads.1 = private unnamed_addr constant [5 x ptr] [ptr @hf_isakmp_notify_data_rohc_attr_max_cid, ptr @hf_isakmp_notify_data_rohc_attr_profile, ptr @hf_isakmp_notify_data_rohc_attr_integ, ptr @hf_isakmp_notify_data_rohc_attr_icv_len, ptr @hf_isakmp_notify_data_rohc_attr_mrru], align 8
-@switch.table.ikev2_uat_data_update_cb = private unnamed_addr constant [15 x ptr] [ptr @ikev2_auth_algs, ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 24), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 48), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 120), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 144), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 168), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 192), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 216), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 240), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 264), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 288), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 312), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 336), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 72), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 96)], align 8
+@switch.table.isakmp_init_protocol = private unnamed_addr constant [15 x ptr] [ptr @ikev2_auth_algs, ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 24), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 48), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 120), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 144), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 168), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 192), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 216), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 240), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 264), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 288), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 312), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 336), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 72), ptr getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 96)], align 8
 @switch.table.ikev2_decrypt_find_encr_spec = private unnamed_addr constant [119 x ptr] [ptr @ikev2_encr_algs, ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 32), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 64), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 96), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 128), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 160), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 192), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 224), ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 256), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 288), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 320), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 352), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 384), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 416), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 448), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 480), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 512), ptr null, ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 544), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 576), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 608), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 640), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 672), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 704), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 736), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 768), ptr getelementptr inbounds nuw (i8, ptr @ikev2_encr_algs, i64 800)], align 8
 @switch.table.prepare_decrypt = private unnamed_addr constant [6 x i8] [i8 1, i8 2, i8 poison, i8 8, i8 9, i8 10], align 4
 
@@ -607,7 +607,7 @@ bb.a:
 
 switch.lookup:                                    ; preds = %.lr.ph21
   %i.as = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.ikev2_uat_data_update_cb, i64 %i.as
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.isakmp_init_protocol, i64 %i.as
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %ikev2_decrypt_find_auth_spec.exit
 
@@ -1010,9 +1010,67 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.e
   %i.l = getelementptr i8, ptr %0, i64 36
   %i.m = load i32, ptr %i.l, align 4
-  %switch.tableidx = add i32 %i.m, -1             ; 2 uses
-  %2 = icmp ult i32 %switch.tableidx, 15
-  br i1 %2, label %switch.lookup, label %bb.h
+  switch i32 %i.m, label %bb.h [
+    i32 1, label %.thread
+    i32 2, label %switch.lookup
+    i32 3, label %.fold.split8.i
+    i32 14, label %.fold.split9.i
+    i32 15, label %.fold.split10.i
+    i32 4, label %.fold.split11.i
+    i32 5, label %.fold.split12.i
+    i32 6, label %.fold.split13.i
+    i32 7, label %.fold.split14.i
+    i32 8, label %.fold.split15.i
+    i32 9, label %.fold.split16.i
+    i32 10, label %.fold.split17.i
+    i32 11, label %.fold.split18.i
+    i32 12, label %.fold.split19.i
+    i32 13, label %.fold.split20.i
+  ]
+
+.thread:                                          ; preds = %bb.g
+  %2 = getelementptr i8, ptr %0, i64 112
+  store ptr @ikev2_auth_algs, ptr %2, align 8
+  br label %bb.j
+
+.fold.split8.i:                                   ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split9.i:                                   ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split10.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split11.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split12.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split13.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split14.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split15.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split16.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split17.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split18.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split19.i:                                  ; preds = %bb.g
+  br label %switch.lookup
+
+.fold.split20.i:                                  ; preds = %bb.g
+  br label %switch.lookup
 
 bb.h:                                             ; preds = %bb.g
   %i.n = getelementptr i8, ptr %0, i64 112
@@ -1020,23 +1078,17 @@ bb.h:                                             ; preds = %bb.g
   tail call void (ptr, ...) @proto_report_dissector_bug(ptr noundef @.str.1785) #24
   unreachable
 
-switch.lookup:                                    ; preds = %bb.g
-  %3 = zext nneg i32 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.ikev2_uat_data_update_cb, i64 %3
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+switch.lookup:                                    ; preds = %bb.g, %.fold.split16.i, %.fold.split19.i, %.fold.split13.i, %.fold.split8.i, %.fold.split18.i, %.fold.split9.i, %.fold.split15.i, %.fold.split10.i, %.fold.split17.i, %.fold.split11.i, %.fold.split14.i, %.fold.split12.i, %.fold.split20.i
+  %3 = phi i32 [ 0, %.fold.split20.i ], [ 32, %.fold.split12.i ], [ 64, %.fold.split14.i ], [ 32, %.fold.split11.i ], [ 0, %.fold.split17.i ], [ 20, %.fold.split10.i ], [ 0, %.fold.split15.i ], [ 16, %.fold.split9.i ], [ 0, %.fold.split18.i ], [ 20, %.fold.split8.i ], [ 48, %.fold.split13.i ], [ 0, %.fold.split16.i ], [ 0, %.fold.split19.i ], [ 16, %bb.g ]
+  %.05.i.ph = phi ptr [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 336), %.fold.split20.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 144), %.fold.split12.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 192), %.fold.split14.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 120), %.fold.split11.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 264), %.fold.split17.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 96), %.fold.split10.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 216), %.fold.split15.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 72), %.fold.split9.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 288), %.fold.split18.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 48), %.fold.split8.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 168), %.fold.split13.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 240), %.fold.split16.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 312), %.fold.split19.i ], [ getelementptr inbounds nuw (i8, ptr @ikev2_auth_algs, i64 24), %bb.g ]
   %i.o = getelementptr i8, ptr %0, i64 112
-  store ptr %switch.load, ptr %i.o, align 8
+  store ptr %.05.i.ph, ptr %i.o, align 8
   %i.p = getelementptr i8, ptr %i.i, i64 28
   %i.q = load i32, ptr %i.p, align 4
   %.not45 = icmp eq i32 %i.q, 0
-  br i1 %.not45, label %bb.j, label %4
+  br i1 %.not45, label %bb.j, label %bb.i
 
-4:                                                ; preds = %switch.lookup
-  %5 = load i32, ptr %switch.load, align 4
-  %.not46 = icmp eq i32 %5, 1
-  br i1 %.not46, label %bb.j, label %bb.i
-
-bb.i:                                             ; preds = %4
+bb.i:                                             ; preds = %switch.lookup
   %i.r = load i32, ptr %i.i, align 4
   %i.s = tail call ptr @val_to_str(ptr noundef null, i32 noundef %i.r, ptr noundef @vs_ikev2_encr_algs, ptr noundef @.str.1786) ; 2 uses
   %i.t = tail call noalias ptr (ptr, ptr, ...) @wmem_strdup_printf(ptr noundef null, ptr noundef @.str.1787, ptr noundef %i.s)
@@ -1044,7 +1096,8 @@ bb.i:                                             ; preds = %4
   tail call void @wmem_free(ptr noundef null, ptr noundef %i.s)
   br label %bb.r
 
-bb.j:                                             ; preds = %4, %switch.lookup
+bb.j:                                             ; preds = %.thread, %switch.lookup
+  %4 = phi i32 [ 0, %.thread ], [ %3, %switch.lookup ] ; 4 uses
   %i.u = getelementptr i8, ptr %0, i64 48
   %i.v = load i32, ptr %i.u, align 8              ; 4 uses
   %i.w = getelementptr i8, ptr %i.i, i64 4
@@ -1070,25 +1123,23 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l
   %i.ac = getelementptr i8, ptr %0, i64 80
-  %6 = load i32, ptr %i.ac, align 8               ; 4 uses
-  %7 = getelementptr i8, ptr %switch.load, i64 8
-  %i.ad = load i32, ptr %7, align 4               ; 2 uses
-  %.not49 = icmp eq i32 %6, %i.ad
+  %i.ad = load i32, ptr %i.ac, align 8            ; 2 uses
+  %.not49 = icmp eq i32 %i.ad, %4
   br i1 %.not49, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.ae = tail call noalias ptr (ptr, ptr, ...) @wmem_strdup_printf(ptr noundef null, ptr noundef @.str.1790, i32 noundef %6, i32 noundef %i.ad)
+  %i.ae = tail call noalias ptr (ptr, ptr, ...) @wmem_strdup_printf(ptr noundef null, ptr noundef @.str.1790, i32 noundef %i.ad, i32 noundef %4)
   store ptr %i.ae, ptr %1, align 8
   br label %bb.r
 
 bb.p:                                             ; preds = %bb.n
   %i.af = getelementptr i8, ptr %0, i64 96
   %i.ag = load i32, ptr %i.af, align 8            ; 2 uses
-  %.not50 = icmp eq i32 %i.ag, %6
+  %.not50 = icmp eq i32 %i.ag, %4
   br i1 %.not50, label %bb.r, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.ah = tail call noalias ptr (ptr, ptr, ...) @wmem_strdup_printf(ptr noundef null, ptr noundef @.str.1791, i32 noundef %i.ag, i32 noundef %6)
+  %i.ah = tail call noalias ptr (ptr, ptr, ...) @wmem_strdup_printf(ptr noundef null, ptr noundef @.str.1791, i32 noundef %i.ag, i32 noundef %4)
   store ptr %i.ah, ptr %1, align 8
   br label %bb.r
 

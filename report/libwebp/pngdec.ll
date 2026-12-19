@@ -7,7 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.anon = type { ptr, ptr, i64 }
 %struct.PNGReadContext = type { ptr, i64, i64 }
 
 @.str = private unnamed_addr constant [7 x i8] c"1.6.43\00", align 1
@@ -15,7 +14,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.1 = private unnamed_addr constant [32 x i8] c"Error extracting PNG metadata!\0A\00", align 1
 @.str.2 = private unnamed_addr constant [18 x i8] c"libpng error: %s\0A\00", align 1
 @.str.3 = private unnamed_addr constant [42 x i8] c"ReadFunc: invalid read length (overflow)!\00", align 1
-@kPNGMetadataMap = internal unnamed_addr constant [6 x %struct.anon] [%struct.anon { ptr @.str.6, ptr @ProcessRawProfile, i64 0 }, %struct.anon { ptr @.str.7, ptr @ProcessRawProfile, i64 32 }, %struct.anon { ptr @.str.8, ptr @ProcessRawProfile, i64 0 }, %struct.anon { ptr @.str.9, ptr @ProcessRawProfile, i64 0 }, %struct.anon { ptr @.str.10, ptr @MetadataCopy, i64 32 }, %struct.anon zeroinitializer], align 16
 @.str.4 = private unnamed_addr constant [26 x i8] c"Ignoring additional '%s'\0A\00", align 1
 @.str.5 = private unnamed_addr constant [25 x i8] c"Failed to process: '%s'\0A\00", align 1
 @.str.6 = private unnamed_addr constant [22 x i8] c"Raw profile type exif\00", align 1
@@ -418,10 +416,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not46.4, label %bb.h, label %.loopexit
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e, %bb.d, %.preheader
-  %.lcssa = phi ptr [ @kPNGMetadataMap, %.preheader ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 24), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 48), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 72), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 96), %bb.g ] ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 16
-  %5 = load i64, ptr %4, align 8, !tbaa !42
-  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 %5 ; 2 uses
+  %4 = phi i64 [ 0, %.preheader ], [ 32, %bb.d ], [ 0, %bb.e ], [ 0, %bb.f ], [ 32, %bb.g ]
+  %5 = phi ptr [ @ProcessRawProfile, %.preheader ], [ @ProcessRawProfile, %bb.d ], [ @ProcessRawProfile, %bb.e ], [ @ProcessRawProfile, %bb.f ], [ @MetadataCopy, %bb.g ]
+  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 %4 ; 2 uses
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !21
   %.not47 = icmp eq ptr %i.y, null
   br i1 %.not47, label %bb.j, label %bb.i
@@ -432,17 +429,15 @@ bb.i:                                             ; preds = %bb.h
   br label %.loopexit
 
 bb.j:                                             ; preds = %bb.h
-  %i.ab = load i32, ptr %i.p, align 8, !tbaa !43
+  %i.ab = load i32, ptr %i.p, align 8, !tbaa !41
   %.off = add i32 %i.ab, -1
   %switch = icmp ult i32 %.off, 2
   %.0.in.v = select i1 %switch, i64 32, i64 24
   %.0.in = getelementptr inbounds nuw i8, ptr %i.p, i64 %.0.in.v
-  %.0 = load i64, ptr %.0.in, align 8, !tbaa !44
-  %6 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %7 = load ptr, ptr %6, align 8, !tbaa !45
+  %.0 = load i64, ptr %.0.in, align 8, !tbaa !42
   %i.ac = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !46
-  %i.ae = call i32 %7(ptr noundef %i.ad, i64 noundef %.0, ptr noundef nonnull %i.x) #14
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !43
+  %i.ae = call i32 %5(ptr noundef %i.ad, i64 noundef %.0, ptr noundef nonnull %i.x) #14
   %.not48 = icmp eq i32 %i.ae, 0
   br i1 %.not48, label %.critedge50, label %.loopexit
 
@@ -542,10 +537,9 @@ bb.p:                                             ; preds = %bb.o
   br i1 %.not46.4.1, label %bb.q, label %.loopexit.1
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n, %bb.m, %.preheader.1
-  %.lcssa.1 = phi ptr [ @kPNGMetadataMap, %.preheader.1 ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 24), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 48), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 72), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @kPNGMetadataMap, i64 96), %bb.p ] ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %.lcssa.1, i64 16
-  %9 = load i64, ptr %8, align 8, !tbaa !42
-  %i.bi = getelementptr inbounds nuw i8, ptr %3, i64 %9 ; 2 uses
+  %6 = phi i64 [ 0, %.preheader.1 ], [ 32, %bb.m ], [ 0, %bb.n ], [ 0, %bb.o ], [ 32, %bb.p ]
+  %7 = phi ptr [ @ProcessRawProfile, %.preheader.1 ], [ @ProcessRawProfile, %bb.m ], [ @ProcessRawProfile, %bb.n ], [ @ProcessRawProfile, %bb.o ], [ @MetadataCopy, %bb.p ]
+  %i.bi = getelementptr inbounds nuw i8, ptr %3, i64 %6 ; 2 uses
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !21
   %.not47.1 = icmp eq ptr %i.bj, null
   br i1 %.not47.1, label %bb.s, label %bb.r
@@ -556,17 +550,15 @@ bb.r:                                             ; preds = %bb.q
   br label %.loopexit.1
 
 bb.s:                                             ; preds = %bb.q
-  %i.bm = load i32, ptr %i.ba, align 8, !tbaa !43
+  %i.bm = load i32, ptr %i.ba, align 8, !tbaa !41
   %.off.1 = add i32 %i.bm, -1
   %switch.1 = icmp ult i32 %.off.1, 2
   %.0.in.v.1 = select i1 %switch.1, i64 32, i64 24
   %.0.in.1 = getelementptr inbounds nuw i8, ptr %i.ba, i64 %.0.in.v.1
-  %.0.1 = load i64, ptr %.0.in.1, align 8, !tbaa !44
-  %10 = getelementptr inbounds nuw i8, ptr %.lcssa.1, i64 8
-  %11 = load ptr, ptr %10, align 8, !tbaa !45
+  %.0.1 = load i64, ptr %.0.in.1, align 8, !tbaa !42
   %i.bn = getelementptr inbounds nuw i8, ptr %i.ba, i64 16
-  %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !46
-  %i.bp = call i32 %11(ptr noundef %i.bo, i64 noundef %.0.1, ptr noundef nonnull %i.bi) #14
+  %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !43
+  %i.bp = call i32 %7(ptr noundef %i.bo, i64 noundef %.0.1, ptr noundef nonnull %i.bi) #14
   %.not48.1 = icmp eq i32 %i.bp, 0
   br i1 %.not48.1, label %.critedge50, label %.loopexit.1
 
@@ -639,7 +631,7 @@ declare i32 @png_get_text(ptr noundef, ptr noundef, ptr noundef, ptr noundef) lo
 
 declare i32 @png_get_eXIf_1(ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
-declare i32 @MetadataCopy(ptr noundef, i64 noundef, ptr noundef) #2
+declare i32 @MetadataCopy(ptr noundef, i64 noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #11
@@ -647,7 +639,7 @@ declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) loca
 declare i32 @png_get_iCCP(ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define internal range(i32 0, 2) i32 @ProcessRawProfile(ptr noundef %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) #0 {
+define internal range(i32 0, 2) i32 @ProcessRawProfile(ptr noundef %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca [3 x i8], align 1                 ; 7 uses
@@ -659,7 +651,7 @@ bb.a:
   br i1 %or.cond, label %bb.n, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = load i8, ptr %0, align 1, !tbaa !49      ; 2 uses
+  %i.f = load i8, ptr %0, align 1, !tbaa !46      ; 2 uses
   %.not = icmp eq i8 %i.f, 10
   br i1 %.not, label %bb.d, label %bb.c
 
@@ -675,20 +667,20 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.f, %bb.d
   %.0 = phi ptr [ %i.j, %bb.d ], [ %i.l, %bb.f ]  ; 3 uses
-  %i.k = load i8, ptr %.0, align 1, !tbaa !49     ; 2 uses
+  %i.k = load i8, ptr %.0, align 1, !tbaa !46     ; 2 uses
   %.not20 = icmp eq i8 %i.k, 0
   br i1 %.not20, label %.critedge, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %.0, i64 1 ; 2 uses
   %.not21 = icmp eq i8 %i.k, 10
-  br i1 %.not21, label %.critedge, label %bb.e, !llvm.loop !47
+  br i1 %.not21, label %.critedge, label %bb.e, !llvm.loop !44
 
 .critedge:                                        ; preds = %bb.e, %bb.f
   %.1 = phi ptr [ %i.l, %bb.f ], [ %.0, %bb.e ]
   %i.m = call i64 @strtol(ptr noundef nonnull %.1, ptr noundef nonnull %i.c, i32 noundef 10) #14
   %i.n = load ptr, ptr %i.c, align 8, !tbaa !12   ; 2 uses
-  %i.o = load i8, ptr %i.n, align 1, !tbaa !49    ; 2 uses
+  %i.o = load i8, ptr %i.n, align 1, !tbaa !46    ; 2 uses
   %.not22 = icmp eq i8 %i.o, 10
   br i1 %.not22, label %bb.h, label %bb.g
 
@@ -720,27 +712,27 @@ bb.i:                                             ; preds = %select.unfold.i, %.
   %.01839.i = phi ptr [ %i.v, %.lr.ph.i ], [ %.1.ph.i, %select.unfold.i ] ; 3 uses
   %.01938.i = phi i64 [ 0, %.lr.ph.i ], [ %.120.ph.i, %select.unfold.i ] ; 4 uses
   %.02137.i = phi ptr [ %i.s, %.lr.ph.i ], [ %i.aj, %select.unfold.i ] ; 4 uses
-  %i.z = load i8, ptr %.02137.i, align 1, !tbaa !49
+  %i.z = load i8, ptr %.02137.i, align 1, !tbaa !46
   %.not.i = icmp eq i8 %i.z, 0
   br i1 %.not.i, label %.critedge.i, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
-  %i.aa = load i8, ptr %.02137.i, align 1, !tbaa !49 ; 2 uses
+  %i.aa = load i8, ptr %.02137.i, align 1, !tbaa !46 ; 2 uses
   %i.ab = icmp eq i8 %i.aa, 10
   br i1 %i.ab, label %select.unfold.i, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.ac = getelementptr inbounds nuw i8, ptr %.02137.i, i64 1 ; 2 uses
-  store i8 %i.aa, ptr %i.b, align 1, !tbaa !49
-  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !49
-  store i8 %i.ad, ptr %i.x, align 1, !tbaa !49
-  store i8 0, ptr %i.y, align 1, !tbaa !49
+  store i8 %i.aa, ptr %i.b, align 1, !tbaa !46
+  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !46
+  store i8 %i.ad, ptr %i.x, align 1, !tbaa !46
+  store i8 0, ptr %i.y, align 1, !tbaa !46
   %i.ae = call i64 @strtol(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, i32 noundef 16) #14
   %i.af = trunc i64 %i.ae to i8
   %i.ag = getelementptr inbounds nuw i8, ptr %.01839.i, i64 1
-  store i8 %i.af, ptr %.01839.i, align 1, !tbaa !49
+  store i8 %i.af, ptr %.01839.i, align 1, !tbaa !46
   %i.ah = load ptr, ptr %i.a, align 8, !tbaa !12
   %.not25.i = icmp eq ptr %i.ah, %i.y
   %i.ai = add nuw i64 %.01938.i, 1
@@ -759,7 +751,7 @@ select.unfold.i:                                  ; preds = %bb.k, %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   %i.aj = getelementptr inbounds nuw i8, ptr %.122.ph.i, i64 1
   %i.ak = icmp ult i64 %.120.ph.i, %i.u
-  br i1 %i.ak, label %bb.i, label %.critedge.i, !llvm.loop !48
+  br i1 %i.ak, label %bb.i, label %.critedge.i, !llvm.loop !45
 
 .critedge.i:                                      ; preds = %select.unfold.i, %bb.i, %bb.l, %.preheader.i
   %.01936.i = phi i64 [ %.01938.i, %bb.l ], [ 0, %.preheader.i ], [ %.120.ph.i, %select.unfold.i ], [ %.01938.i, %bb.i ]
@@ -777,7 +769,7 @@ HexStringToBytes.exit.thread:                     ; preds = %bb.h, %bb.m
 HexStringToBytes.exit:                            ; preds = %.critedge.i
   store ptr %i.v, ptr %2, align 8, !tbaa !21
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 %i.u, ptr %i.al, align 8, !tbaa !50
+  store i64 %i.u, ptr %i.al, align 8, !tbaa !47
   br label %bb.n
 
 bb.n:                                             ; preds = %HexStringToBytes.exit.thread, %bb.a, %HexStringToBytes.exit, %bb.g, %bb.c
@@ -859,14 +851,11 @@ attributes #20 = { nounwind willreturn memory(read) }
 !38 = !{!37, !37, i64 0}
 !39 = !{!"png_text_struct", !6, i64 0, !11, i64 8, !11, i64 16, !13, i64 24, !13, i64 32, !11, i64 40, !11, i64 48}
 !40 = !{!39, !11, i64 8}
-!41 = !{!"", !11, i64 0, !9, i64 8, !13, i64 16}
-!42 = !{!41, !13, i64 16}
-!43 = !{!39, !6, i64 0}
-!44 = !{!13, !13, i64 0}
-!45 = !{!41, !9, i64 8}
-!46 = !{!39, !11, i64 16}
-!47 = distinct !{!47, !17}
-!48 = distinct !{!48, !17}
-!49 = !{!5, !5, i64 0}
-!50 = !{!20, !13, i64 8}
+!41 = !{!39, !6, i64 0}
+!42 = !{!13, !13, i64 0}
+!43 = !{!39, !11, i64 16}
+!44 = distinct !{!44, !17}
+!45 = distinct !{!45, !17}
+!46 = !{!5, !5, i64 0}
+!47 = !{!20, !13, i64 8}
 end_hunk_1

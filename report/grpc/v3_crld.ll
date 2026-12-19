@@ -10,7 +10,6 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.ASN1_ITEM_st = type { i8, i32, ptr, i64, ptr, i64, ptr }
 %struct.v3_ext_method = type { i32, i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr }
 %struct.ASN1_TEMPLATE_st = type { i32, i32, i64, ptr, ptr }
-%struct.BIT_STRING_BITNAME = type { i32, ptr, ptr }
 %struct.ASN1_AUX_st = type { ptr, i32, i32, ptr, i32 }
 %struct.X509_name_st = type { ptr, i32, ptr, ptr, i32 }
 
@@ -38,7 +37,6 @@ $sk_DIST_POINT_call_free_func = comdat any
 @.str.4 = private unnamed_addr constant [9 x i8] c"fullname\00", align 1
 @.str.5 = private unnamed_addr constant [82 x i8] c"/opt-bench/work/grpc/grpc/third_party/boringssl-with-bazel/crypto/x509/v3_crld.cc\00", align 1
 @.str.6 = private unnamed_addr constant [13 x i8] c"relativename\00", align 1
-@_ZL12reason_flags = internal unnamed_addr constant [10 x %struct.BIT_STRING_BITNAME] [%struct.BIT_STRING_BITNAME { i32 0, ptr @.str.7, ptr @.str.8 }, %struct.BIT_STRING_BITNAME { i32 1, ptr @.str.9, ptr @.str.10 }, %struct.BIT_STRING_BITNAME { i32 2, ptr @.str.11, ptr @.str.12 }, %struct.BIT_STRING_BITNAME { i32 3, ptr @.str.13, ptr @.str.14 }, %struct.BIT_STRING_BITNAME { i32 4, ptr @.str.15, ptr @.str.16 }, %struct.BIT_STRING_BITNAME { i32 5, ptr @.str.17, ptr @.str.18 }, %struct.BIT_STRING_BITNAME { i32 6, ptr @.str.19, ptr @.str.20 }, %struct.BIT_STRING_BITNAME { i32 7, ptr @.str.21, ptr @.str.22 }, %struct.BIT_STRING_BITNAME { i32 8, ptr @.str.23, ptr @.str.24 }, %struct.BIT_STRING_BITNAME { i32 -1, ptr null, ptr null }], align 16
 @.str.7 = private unnamed_addr constant [7 x i8] c"Unused\00", align 1
 @.str.8 = private unnamed_addr constant [7 x i8] c"unused\00", align 1
 @.str.9 = private unnamed_addr constant [15 x i8] c"Key Compromise\00", align 1
@@ -441,8 +439,7 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph
   br i1 %.not32, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.f
-  %.042.lcssa = phi ptr [ @_ZL12reason_flags, %bb.f ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 24), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 48), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 72), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 96), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 120), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 144), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 168), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @_ZL12reason_flags, i64 192), %bb.o ]
-  %2 = load i32, ptr %.042.lcssa, align 8, !tbaa !54
+  %2 = phi i32 [ 0, %bb.f ], [ 1, %bb.h ], [ 2, %bb.i ], [ 3, %bb.j ], [ 4, %bb.k ], [ 5, %bb.l ], [ 6, %bb.m ], [ 7, %bb.n ], [ 8, %bb.o ]
   %i.n = tail call i32 @ASN1_BIT_STRING_set_bit(ptr noundef nonnull %i.l, i32 noundef %2, i32 noundef 1) #5
   %.not33 = icmp eq i32 %i.n, 0
   br i1 %.not33, label %select.unfold, label %bb.d
@@ -553,7 +550,7 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define internal noundef i32 @_ZL6dpn_cbiPP13ASN1_VALUE_stPK12ASN1_ITEM_stPv(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree readnone captures(none) %2, ptr nofree readnone captures(none) %3) #0 {
 bb.a:
-  %i.a = load ptr, ptr %1, align 8, !tbaa !56     ; 2 uses
+  %i.a = load ptr, ptr %1, align 8, !tbaa !54     ; 2 uses
   switch i32 %0, label %bb.d [
     i32 1, label %bb.b
     i32 3, label %bb.c
@@ -859,8 +856,6 @@ attributes #6 = { nounwind willreturn memory(read) }
 !50 = !{!17, !17, i64 0}
 !51 = distinct !{!51, !23}
 !52 = !{!18, !18, i64 0}
-!53 = !{!"_ZTS18BIT_STRING_BITNAME", !9, i64 0, !13, i64 8, !13, i64 16}
-!54 = !{!53, !9, i64 0}
-!55 = !{!"p1 _ZTS13ASN1_VALUE_st", !12, i64 0}
-!56 = !{!55, !55, i64 0}
+!53 = !{!"p1 _ZTS13ASN1_VALUE_st", !12, i64 0}
+!54 = !{!53, !53, i64 0}
 end_hunk_1

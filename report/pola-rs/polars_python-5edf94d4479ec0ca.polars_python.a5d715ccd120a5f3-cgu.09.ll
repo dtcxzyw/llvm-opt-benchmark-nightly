@@ -205,10 +205,6 @@ begin_hunk_0
 @2212 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2163, [16 x i8] c"-\00\00\00\00\00\00\00\AF\00\00\00\0D\00\00\00" }>, align 8, !guid !2854
 @2213 = private unnamed_addr constant [52 x i8] c"/`remainder` operation not supported for dtype `\C0\01`\00", align 1, !guid !2854
 @2214 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @2163, [16 x i8] c"-\00\00\00\00\00\00\00\BB\00\00\00\0D\00\00\00" }>, align 8, !guid !2854
-@2215 = private unnamed_addr constant [12 x i8] c"NANO_SECONDS", align 1, !guid !2854
-@2216 = private unnamed_addr constant [13 x i8] c"MICRO_SECONDS", align 1, !guid !2854
-@2217 = private unnamed_addr constant [13 x i8] c"MILLI_SECONDS", align 1, !guid !2854
-@2218 = private unnamed_addr constant <{ ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8] }> <{ ptr @2215, [9 x i8] c"\0C\00\00\00\00\00\00\00\01", [7 x i8] undef, ptr @2216, [9 x i8] c"\0D\00\00\00\00\00\00\00\02", [7 x i8] undef, ptr @2217, [9 x i8] c"\0D\00\00\00\00\00\00\00\04", [7 x i8] undef }>, align 8, !guid !2854
 @llvm.used = appending global [122 x ptr] [ptr @_RNvNvNtCseeLknQCOKOd_13polars_python11lazygroupbys0_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr7rolling1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr8datatypes_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python4expr8selectors_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetic1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics0_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics10_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics11_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics12_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics13_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics14_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics15_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics16_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics17_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics18_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics19_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1A_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1B_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1C_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1D_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1E_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1F_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1G_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1H_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1I_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1J_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1K_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1L_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1M_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1N_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1O_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1a_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1b_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1c_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1d_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1e_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1f_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1g_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1h_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1i_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1j_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1k_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1l_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1m_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1n_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1o_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1p_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1q_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1r_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1s_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1t_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1u_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1v_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1w_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1x_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1y_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics1z_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics2_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics3_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics4_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics5_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics6_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics7_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics8_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics9_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsA_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsB_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsC_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsD_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsE_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsF_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsG_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsH_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsI_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsJ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsK_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsL_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsM_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsN_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsO_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsP_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsQ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsR_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsS_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsT_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsU_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsV_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsW_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsX_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsY_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsZ_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmetics_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsa_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsb_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsc_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsd_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticse_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsf_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsg_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsh_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsi_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsj_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsk_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsl_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsm_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsn_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticso_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsp_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsq_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsr_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticss_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticst_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsu_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsv_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsw_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsx_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsy_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python6series10arithmeticsz_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5serde1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5visits1_1__6___CTOR, ptr @_RNvNvNtNtCseeLknQCOKOd_13polars_python9lazyframe5visits2_1__6___CTOR], section "llvm.metadata"
 @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__ = private unnamed_addr constant [24 x i8] c"\0A\06\05\04\0D\06\07\04\06\06\0D\0E\05\08\04\05\0B\05\07\0A\04\0C\0B\02", align 8
 @switch.table._RNvMs1_NtNtCseeLknQCOKOd_13polars_python9lazyframe7generalNtB7_11PyLazyFrame23___pymethod__node_name__.781 = private unnamed_addr constant [24 x ptr] [ptr @250, ptr @182, ptr @251, ptr @253, ptr @257, ptr @260, ptr @261, ptr @266, ptr @167, ptr @272, ptr @274, ptr @278, ptr @280, ptr @288, ptr @166, ptr @192, ptr @292, ptr @293, ptr @295, ptr @296, ptr @298, ptr @300, ptr @301, ptr @303], align 8
@@ -611,62 +607,60 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
-define hidden { i1, i8 } @_RNvYNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl8selector11TimeUnitSetNtNtCsc91YB1gQebm_8bitflags6traits5Flags9from_nameCseeLknQCOKOd_13polars_python(ptr noalias noundef nonnull readonly captures(none) %0, i64 noundef %1) unnamed_addr #19 !dbg !235120 !guid !235135 {
+define hidden { i1, i8 } @_RNvYNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl8selector11TimeUnitSetNtNtCsc91YB1gQebm_8bitflags6traits5Flags9from_nameCseeLknQCOKOd_13polars_python(ptr noalias noundef nonnull readonly captures(none) %0, i64 noundef %1) unnamed_addr #19 !dbg !235120 !guid !235134 {
 bb.a:
   switch i64 %1, label %.loopexit [
     i64 13, label %bb.c
     i64 12, label %bb.b
-  ], !dbg !235148
+  ], !dbg !235145
 
 .loopexit:                                        ; preds = %bb.a, %bb.d, %bb.b, %bb.e
   %.sroa.4.0 = phi i8 [ %.val, %bb.e ], [ undef, %bb.a ], [ undef, %bb.b ], [ undef, %bb.d ]
-  %.sroa.0.0 = phi i1 [ true, %bb.e ], [ false, %bb.a ], [ false, %bb.b ], [ false, %bb.d ], !dbg !235149
-  %i.a = insertvalue { i1, i8 } poison, i1 %.sroa.0.0, 0, !dbg !235150
-  %i.b = insertvalue { i1, i8 } %i.a, i8 %.sroa.4.0, 1, !dbg !235150
-  ret { i1, i8 } %i.b, !dbg !235150
+  %.sroa.0.0 = phi i1 [ true, %bb.e ], [ false, %bb.a ], [ false, %bb.b ], [ false, %bb.d ], !dbg !235146
+  %i.a = insertvalue { i1, i8 } poison, i1 %.sroa.0.0, 0, !dbg !235147
+  %i.b = insertvalue { i1, i8 } %i.a, i8 %.sroa.4.0, 1, !dbg !235147
+  ret { i1, i8 } %i.b, !dbg !235147
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load i64, ptr %0, align 1, !dbg !235151
-  %i.d = xor i64 4847372242751734094, %i.c, !dbg !235151
-  %i.e = getelementptr i8, ptr %0, i64 8, !dbg !235151
-  %i.f = load i32, ptr %i.e, align 1, !dbg !235151
-  %i.g = zext i32 %i.f to i64, !dbg !235151
-  %i.h = xor i64 1396985423, %i.g, !dbg !235151
-  %i.i = or i64 %i.d, %i.h, !dbg !235151
-  %i.j = icmp ne i64 %i.i, 0, !dbg !235151
-  %i.k = zext i1 %i.j to i32, !dbg !235151
-  %i.l = icmp eq i32 %i.k, 0, !dbg !235151
-  br i1 %i.l, label %bb.e, label %.loopexit, !dbg !235137
+  %i.c = load i64, ptr %0, align 1, !dbg !235148
+  %i.d = xor i64 4847372242751734094, %i.c, !dbg !235148
+  %i.e = getelementptr i8, ptr %0, i64 8, !dbg !235148
+  %i.f = load i32, ptr %i.e, align 1, !dbg !235148
+  %i.g = zext i32 %i.f to i64, !dbg !235148
+  %i.h = xor i64 1396985423, %i.g, !dbg !235148
+  %i.i = or i64 %i.d, %i.h, !dbg !235148
+  %i.j = icmp ne i64 %i.i, 0, !dbg !235148
+  %i.k = zext i1 %i.j to i32, !dbg !235148
+  %i.l = icmp eq i32 %i.k, 0, !dbg !235148
+  br i1 %i.l, label %bb.e, label %.loopexit, !dbg !235136
 
 bb.c:                                             ; preds = %bb.a
-  %i.m = load i64, ptr %0, align 1, !dbg !235151
-  %i.n = xor i64 4995441205971208525, %i.m, !dbg !235151
-  %i.o = getelementptr i8, ptr %0, i64 5, !dbg !235151
-  %i.p = load i64, ptr %i.o, align 1, !dbg !235151
-  %i.q = xor i64 6000006705902343007, %i.p, !dbg !235151
-  %i.r = or i64 %i.n, %i.q, !dbg !235151
-  %i.s = icmp ne i64 %i.r, 0, !dbg !235151
-  %i.t = zext i1 %i.s to i32, !dbg !235151
-  %i.u = icmp eq i32 %i.t, 0, !dbg !235151
-  br i1 %i.u, label %bb.e, label %bb.d, !dbg !235137
+  %i.m = load i64, ptr %0, align 1, !dbg !235148
+  %i.n = xor i64 4995441205971208525, %i.m, !dbg !235148
+  %i.o = getelementptr i8, ptr %0, i64 5, !dbg !235148
+  %i.p = load i64, ptr %i.o, align 1, !dbg !235148
+  %i.q = xor i64 6000006705902343007, %i.p, !dbg !235148
+  %i.r = or i64 %i.n, %i.q, !dbg !235148
+  %i.s = icmp ne i64 %i.r, 0, !dbg !235148
+  %i.t = zext i1 %i.s to i32, !dbg !235148
+  %i.u = icmp eq i32 %i.t, 0, !dbg !235148
+  br i1 %i.u, label %bb.e, label %bb.d, !dbg !235136
 
 bb.d:                                             ; preds = %bb.c
-  %i.v = load i64, ptr %0, align 1, !dbg !235151
-  %i.w = xor i64 4995441180101331277, %i.v, !dbg !235151
-  %i.x = getelementptr i8, ptr %0, i64 5, !dbg !235151
-  %i.y = load i64, ptr %i.x, align 1, !dbg !235151
-  %i.z = xor i64 6000006705902343007, %i.y, !dbg !235151
-  %i.aa = or i64 %i.w, %i.z, !dbg !235151
-  %i.ab = icmp ne i64 %i.aa, 0, !dbg !235151
-  %i.ac = zext i1 %i.ab to i32, !dbg !235151
-  %i.ad = icmp eq i32 %i.ac, 0, !dbg !235151
-  br i1 %i.ad, label %bb.e, label %.loopexit, !dbg !235137
+  %i.v = load i64, ptr %0, align 1, !dbg !235148
+  %i.w = xor i64 4995441180101331277, %i.v, !dbg !235148
+  %i.x = getelementptr i8, ptr %0, i64 5, !dbg !235148
+  %i.y = load i64, ptr %i.x, align 1, !dbg !235148
+  %i.z = xor i64 6000006705902343007, %i.y, !dbg !235148
+  %i.aa = or i64 %i.w, %i.z, !dbg !235148
+  %i.ab = icmp ne i64 %i.aa, 0, !dbg !235148
+  %i.ac = zext i1 %i.ab to i32, !dbg !235148
+  %i.ad = icmp eq i32 %i.ac, 0, !dbg !235148
+  br i1 %i.ad, label %bb.e, label %.loopexit, !dbg !235136
 
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr9.lcssa = phi ptr [ @2218, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @2218, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @2218, i64 48), %bb.d ], !dbg !235152
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr9.lcssa, i64 16, !dbg !235153
-  %.val = load i8, ptr %2, align 1, !dbg !235154, !noundef !3015
-  br label %.loopexit, !dbg !235155
+  %.val = phi i8 [ 1, %bb.b ], [ 2, %bb.c ], [ 4, %bb.d ], !dbg !235149
+  br label %.loopexit, !dbg !235150
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
@@ -1069,26 +1063,21 @@ begin_hunk_2_@memcmp
 !235131 = distinct !DISubprogram(name: "next<bitflags::traits::Flag<polars_plan::dsl::selector::TimeUnitSet>>", linkageName: "_RNvXs2J_NtNtCscgRAwXFJnXP_4core5slice4iterINtB6_4IterINtNtCsc91YB1gQebm_8bitflags6traits4FlagNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl8selector11TimeUnitSetEENtNtNtNtBa_4iter6traits8iterator8Iterator4nextCseeLknQCOKOd_13polars_python", scope: !3272, file: !3271, line: 157, type: !3016, scopeLine: 157, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
 !235132 = distinct !DILexicalBlock(scope: !235131, file: !3271, line: 161, column: 17)
 !235133 = distinct !DILexicalBlock(scope: !235132, file: !3271, line: 162, column: 17)
-!235134 = distinct !DISubprogram(name: "value<polars_plan::dsl::selector::TimeUnitSet>", linkageName: "_RNvMNtCsc91YB1gQebm_8bitflags6traitsINtB2_4FlagNtNtNtCsfcROwRM8ZtH_11polars_plan3dsl8selector11TimeUnitSetE5valueCseeLknQCOKOd_13polars_python", scope: !235145, file: !4478, line: 42, type: !3016, scopeLine: 42, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !3015)
-!235135 = !{i64 8449676812247833805}
-!235136 = !DILexicalBlockFile(scope: !235127, file: !3128, discriminator: 2)
-!235137 = !DILocation(line: 219, column: 16, scope: !235124)
-!235138 = !DILocation(line: 2124, column: 13, scope: !235125, inlinedAt: !235137)
-!235139 = !DILocation(line: 30, column: 9, scope: !235126, inlinedAt: !235138)
-!235140 = !DILocation(line: 2124, column: 13, scope: !235136, inlinedAt: !235139)
-!235141 = !DILocation(line: 25, column: 22, scope: !235129, inlinedAt: !235140)
-!235142 = !DILexicalBlockFile(scope: !235123, file: !4478, discriminator: 2)
-!235143 = !DILocation(line: 218, column: 21, scope: !235142)
-!235144 = !DILocation(line: 185, column: 40, scope: !235133, inlinedAt: !235143)
-!235145 = !DINamespace(name: "Flag", scope: !4480)
-!235146 = !DILocation(line: 220, column: 57, scope: !235124)
-!235147 = !DILexicalBlockFile(scope: !235120, file: !3178, discriminator: 0)
-!235148 = !DILocation(line: 214, column: 12, scope: !235120)
-!235149 = !DILocation(line: 0, scope: !235120)
-!235150 = !DILocation(line: 225, column: 6, scope: !235120)
-!235151 = !DILocation(line: 158, column: 13, scope: !235122, inlinedAt: !235141)
-!235152 = !DILocation(line: 659, column: 28, scope: !235130, inlinedAt: !235144)
-!235153 = !DILocation(line: 43, column: 9, scope: !235134, inlinedAt: !235146)
-!235154 = !DILocation(line: 220, column: 65, scope: !235124)
-!235155 = !DILocation(line: 0, scope: !235147)
+!235134 = !{i64 8449676812247833805}
+!235135 = !DILexicalBlockFile(scope: !235127, file: !3128, discriminator: 2)
+!235136 = !DILocation(line: 219, column: 16, scope: !235124)
+!235137 = !DILocation(line: 2124, column: 13, scope: !235125, inlinedAt: !235136)
+!235138 = !DILocation(line: 30, column: 9, scope: !235126, inlinedAt: !235137)
+!235139 = !DILocation(line: 2124, column: 13, scope: !235135, inlinedAt: !235138)
+!235140 = !DILocation(line: 25, column: 22, scope: !235129, inlinedAt: !235139)
+!235141 = !DILexicalBlockFile(scope: !235123, file: !4478, discriminator: 2)
+!235142 = !DILocation(line: 218, column: 21, scope: !235141)
+!235143 = !DILocation(line: 185, column: 40, scope: !235133, inlinedAt: !235142)
+!235144 = !DILexicalBlockFile(scope: !235120, file: !3178, discriminator: 0)
+!235145 = !DILocation(line: 214, column: 12, scope: !235120)
+!235146 = !DILocation(line: 0, scope: !235120)
+!235147 = !DILocation(line: 225, column: 6, scope: !235120)
+!235148 = !DILocation(line: 158, column: 13, scope: !235122, inlinedAt: !235140)
+!235149 = !DILocation(line: 659, column: 28, scope: !235130, inlinedAt: !235143)
+!235150 = !DILocation(line: 0, scope: !235144)
 end_hunk_2

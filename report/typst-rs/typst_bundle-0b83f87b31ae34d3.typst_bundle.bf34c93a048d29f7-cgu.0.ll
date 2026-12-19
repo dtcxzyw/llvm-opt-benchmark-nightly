@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/typst-rs/original/typst_bundle-0b83f87b31ae34d3.typst_bundle.bf34c93a048d29f7-cgu.0?download=true
-inline.NumInlined: 6006
+inline.NumInlined: 6008
 inline.NumDeleted: 2956
 loop-unroll.NumCompletelyUnrolled: 7
 loop-unroll.NumRuntimeUnrolled: 20
@@ -202,11 +202,6 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
 define internal noundef i64 @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page(ptr nofree nonnull readnone align 8 captures(none) %0, i128 %1) unnamed_addr #24 {
 bb.a:
-  ret i64 0
-}
-
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef i64 @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector5pages(ptr nofree nonnull readnone align 8 captures(none) %0, i128 %1) unnamed_addr #24 {
   ret i64 0
 }
 
@@ -612,10 +607,10 @@ bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr %i.a, align 8, !range !26, !noundef !21
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.d = trunc nuw i64 %i.b to i1
+  %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering
   %.pn = load ptr, ptr %i.c, align 8, !nonnull !21, !noundef !21
   %.sroa.01.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 16
-  %2 = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering
-  %i.e = tail call noundef align 8 ptr %2(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
+  %i.e = tail call noundef align 8 ptr %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector14page_numbering(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -759,10 +754,10 @@ bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr %i.a, align 8, !range !26, !noundef !21
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.d = trunc nuw i64 %i.b to i1
+  %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement
   %.pn = load ptr, ptr %i.c, align 8, !nonnull !21, !noundef !21
   %.sroa.01.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 16
-  %2 = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement
-  %i.e = tail call noundef align 8 ptr %2(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
+  %i.e = tail call noundef align 8 ptr %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector15page_supplement(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -984,10 +979,10 @@ bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr %i.a, align 8, !range !26, !noundef !21
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.d = trunc nuw i64 %i.b to i1
+  %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page
   %.pn = load ptr, ptr %i.c, align 8, !nonnull !21, !noundef !21
   %.sroa.01.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 16
-  %2 = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page
-  %i.e = tail call noundef i64 %2(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
+  %i.e = tail call noundef i64 %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector4page(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1186,20 +1181,22 @@ define noundef i64 @_RNvXs_NtCsgpMJJHpo27b_12typst_bundle10introspectNtB4_18Bund
 bb.a:
   %i.a = tail call fastcc noundef align 8 ptr @_RNvMNtCsgpMJJHpo27b_12typst_bundle10introspectNtB2_18BundleIntrospector5child(ptr noundef nonnull align 8 %0, i128 noundef %1) ; 3 uses
   %.not = icmp eq ptr %i.a, null
-  br i1 %.not, label %bb.c, label %bb.b
+  br i1 %.not, label %bb.c, label %2
 
-bb.b:                                             ; preds = %bb.a
-  %2 = load i64, ptr %i.a, align 8, !range !26, !noundef !21
+2:                                                ; preds = %bb.a
+  %3 = load i64, ptr %i.a, align 8, !range !26, !noundef !21
+  %4 = trunc nuw i64 %3 to i1
+  br i1 %4, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %2
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %3 = trunc nuw i64 %2 to i1
   %.pn = load ptr, ptr %i.b, align 8, !nonnull !21, !noundef !21
-  %.sroa.01.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 16
-  %4 = select i1 %3, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector5pages, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector5pages
-  %5 = tail call noundef i64 %4(ptr noundef nonnull %.sroa.01.0, i128 noundef %1) #50
+  %.sroa.01.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 264
+  %5 = load i64, ptr %.sroa.01.0, align 8, !range !62, !noundef !21
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sroa.0.0 = phi i64 [ %5, %bb.b ], [ 0, %bb.a ]
+bb.c:                                             ; preds = %2, %bb.b, %bb.a
+  %.sroa.0.0 = phi i64 [ 0, %bb.a ], [ %5, %bb.b ], [ 0, %2 ]
   ret i64 %.sroa.0.0
 }
 
@@ -1602,10 +1599,10 @@ bb.b:                                             ; preds = %bb.a
   %i.b = load i64, ptr %i.a, align 8, !range !26, !noundef !21
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.d = trunc nuw i64 %i.b to i1
+  %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position
   %.pn = load ptr, ptr %i.c, align 8, !nonnull !21, !noundef !21
   %.sroa.0.0 = getelementptr inbounds nuw i8, ptr %.pn, i64 16
-  %3 = select i1 %i.d, ptr @_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position, ptr @_RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position
-  tail call void %3(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(address) dereferenceable(40) %0, ptr noundef nonnull %.sroa.0.0, i128 noundef %2) #50
+  tail call void %_RNvXs_NtCs9gmjTwvRRSu_10typst_html10introspectNtB4_16HtmlIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position._RNvXs_NtCs7tN9tvpkfrg_12typst_layout10introspectNtB4_17PagedIntrospectorNtNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector12Introspector8position(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(address) dereferenceable(40) %0, ptr noundef nonnull %.sroa.0.0, i128 noundef %2) #50
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a

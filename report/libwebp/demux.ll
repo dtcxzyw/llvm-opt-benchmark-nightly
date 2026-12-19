@@ -9,8 +9,6 @@ target triple = "x86_64-pc-linux-gnu"
 
 %struct.WebPBitstreamFeatures = type { i32, i32, i32, i32, i32, [5 x i32] }
 
-@kMasterChunks = internal constant [4 x { [4 x i8], [4 x i8], ptr, ptr }] [{ [4 x i8], [4 x i8], ptr, ptr } { [4 x i8] c"VP8 ", [4 x i8] zeroinitializer, ptr @ParseSingleImage, ptr @IsValidSimpleFormat }, { [4 x i8], [4 x i8], ptr, ptr } { [4 x i8] c"VP8L", [4 x i8] zeroinitializer, ptr @ParseSingleImage, ptr @IsValidSimpleFormat }, { [4 x i8], [4 x i8], ptr, ptr } { [4 x i8] c"VP8X", [4 x i8] zeroinitializer, ptr @ParseVP8X, ptr @IsValidExtendedFormat }, { [4 x i8], [4 x i8], ptr, ptr } { [4 x i8] c"0000", [4 x i8] zeroinitializer, ptr null, ptr null }], align 16
-
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef i32 @WebPGetDemuxVersion() local_unnamed_addr #0 {
 bb.a:
@@ -232,7 +230,7 @@ bb.t:                                             ; preds = %.thread
 
 bb.u:                                             ; preds = %bb.z, %bb.y, %bb.t
   %.lcssa = phi ptr [ @ParseSingleImage, %bb.t ], [ @ParseSingleImage, %bb.y ], [ @ParseVP8X, %bb.z ]
-  %.034113.lcssa = phi ptr [ @kMasterChunks, %bb.t ], [ getelementptr inbounds nuw (i8, ptr @kMasterChunks, i64 24), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @kMasterChunks, i64 48), %bb.z ]
+  %.034113.lcssa = phi ptr [ @IsValidSimpleFormat, %bb.t ], [ @IsValidSimpleFormat, %bb.y ], [ @IsValidExtendedFormat, %bb.z ]
   %i.bt = tail call i32 %.lcssa(ptr noundef nonnull %i.bh) #11 ; 3 uses
   %i.bu = icmp eq i32 %i.bt, 0
   br i1 %i.bu, label %bb.v, label %bb.w
@@ -249,9 +247,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   br i1 %.not50.not, label %bb.x, label %.critedge
 
 bb.x:                                             ; preds = %bb.w
-  %5 = getelementptr inbounds nuw i8, ptr %.034113.lcssa, i64 16
-  %6 = load ptr, ptr %5, align 8, !tbaa !80
-  %i.bw = tail call i32 %6(ptr noundef nonnull %i.bh) #11
+  %i.bw = tail call i32 %.034113.lcssa(ptr noundef nonnull %i.bh) #11
   %.not51 = icmp eq i32 %i.bw, 0
   br i1 %.not51, label %.critedge, label %.loopexit
 
@@ -317,11 +313,11 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !37   ; 2 uses
   tail call void @WebPSafeFree(ptr noundef nonnull %.01216) #11
   %.not = icmp eq ptr %i.e, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !81
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !79
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !83   ; 2 uses
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !81   ; 2 uses
   %.not1417 = icmp eq ptr %i.g, null
   br i1 %.not1417, label %._crit_edge21, label %.lr.ph20
 
@@ -331,7 +327,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !45   ; 2 uses
   tail call void @WebPSafeFree(ptr noundef nonnull %.018) #11
   %.not14 = icmp eq ptr %i.i, null
-  br i1 %.not14, label %._crit_edge21, label %.lr.ph20, !llvm.loop !82
+  br i1 %.not14, label %._crit_edge21, label %.lr.ph20, !llvm.loop !80
 
 ._crit_edge21:                                    ; preds = %.lr.ph20, %._crit_edge
   tail call void @WebPSafeFree(ptr noundef nonnull %0) #11
@@ -734,7 +730,7 @@ bb.b:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %.0914.i, i64 16
   %.09.i = load ptr, ptr %i.p, align 8, !tbaa !61 ; 2 uses
   %.not.i = icmp eq ptr %.09.i, null
-  br i1 %.not.i, label %ChunkCount.exit, label %.lr.ph.i, !llvm.loop !84
+  br i1 %.not.i, label %ChunkCount.exit, label %.lr.ph.i, !llvm.loop !82
 
 ChunkCount.exit:                                  ; preds = %.lr.ph.i
   %i.q = icmp eq i32 %spec.select.i, 0
@@ -762,7 +758,7 @@ bb.c:                                             ; preds = %ChunkCount.exit
   %spec.select.i3441 = phi i32 [ %spec.select.i34, %.lr.ph.i32 ], [ %i.y, %.lr.ph.i32.preheader ]
   %.01318.i40 = phi ptr [ %.013.i35, %.lr.ph.i32 ], [ %.0911.i, %.lr.ph.i32.preheader ]
   %i.aa = getelementptr inbounds nuw i8, ptr %.01318.i40, i64 16
-  %.013.i35 = load ptr, ptr %i.aa, align 8, !tbaa !61, !nonnull !85, !noundef !85 ; 3 uses
+  %.013.i35 = load ptr, ptr %i.aa, align 8, !tbaa !61, !nonnull !83, !noundef !83 ; 3 uses
   %i.ab = load i64, ptr %.013.i35, align 8, !tbaa !62 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.ab
   %i.ad = load i32, ptr %i.ac, align 1
@@ -786,9 +782,9 @@ GetChunk.exit:                                    ; preds = %.lr.ph.i32, %.lr.ph
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !64
   %i.ap = add i64 %i.ao, -8
   %i.aq = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 %i.ap, ptr %i.aq, align 8, !tbaa !86
+  store i64 %i.ap, ptr %i.aq, align 8, !tbaa !84
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 4
-  store i32 %spec.select.i, ptr %i.ar, align 4, !tbaa !87
+  store i32 %spec.select.i, ptr %i.ar, align 4, !tbaa !85
   store i32 %spec.select, ptr %2, align 8, !tbaa !65
   br label %ChunkCount.exit.thread
 
@@ -1177,7 +1173,7 @@ bb.f:                                             ; preds = %.lr.ph, %CheckFrame
 bb.g:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw i8, ptr %.14375, i64 40 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.14375, i64 56 ; 2 uses
-  br i1 %or.cond57, label %.critedge, label %bb.h, !llvm.loop !88
+  br i1 %or.cond57, label %.critedge, label %bb.h, !llvm.loop !86
 
 bb.h:                                             ; preds = %bb.g
   %i.ac = getelementptr inbounds nuw i8, ptr %.14375, i64 36
@@ -1195,28 +1191,28 @@ bb.j:                                             ; preds = %bb.i
   %i.ah = getelementptr inbounds nuw i8, ptr %.14375, i64 48
   %i.ai = load i64, ptr %i.ah, align 8, !tbaa !27
   %i.aj = icmp eq i64 %i.ai, 0
-  br i1 %i.aj, label %.critedge, label %.thread, !llvm.loop !88
+  br i1 %i.aj, label %.critedge, label %.thread, !llvm.loop !86
 
 bb.k:                                             ; preds = %bb.i
   %i.ak = load i64, ptr %i.ab, align 8, !tbaa !26
   %i.al = load i64, ptr %i.aa, align 8, !tbaa !26
   %i.am = icmp ugt i64 %i.ak, %i.al
-  br i1 %i.am, label %.critedge, label %.thread, !llvm.loop !88
+  br i1 %i.am, label %.critedge, label %.thread, !llvm.loop !86
 
 .thread:                                          ; preds = %bb.j, %bb.k
   %i.an = getelementptr inbounds nuw i8, ptr %.14375, i64 8
   %i.ao = load i32, ptr %i.an, align 8, !tbaa !30 ; 2 uses
   %i.ap = icmp slt i32 %i.ao, 1
-  br i1 %i.ap, label %.critedge, label %bb.l, !llvm.loop !88
+  br i1 %i.ap, label %.critedge, label %bb.l, !llvm.loop !86
 
 bb.l:                                             ; preds = %.thread
   %i.aq = getelementptr inbounds nuw i8, ptr %.14375, i64 12
   %i.ar = load i32, ptr %i.aq, align 4, !tbaa !31
   %i.as = icmp slt i32 %i.ar, 1
-  br i1 %i.as, label %.critedge, label %.thread90, !llvm.loop !88
+  br i1 %i.as, label %.critedge, label %.thread90, !llvm.loop !86
 
 bb.m:                                             ; preds = %bb.h
-  br i1 %i.r, label %.critedge, label %bb.n, !llvm.loop !88
+  br i1 %i.r, label %.critedge, label %bb.n, !llvm.loop !86
 
 bb.n:                                             ; preds = %bb.m
   %i.at = getelementptr inbounds nuw i8, ptr %.14375, i64 64
@@ -1234,13 +1230,13 @@ bb.p:                                             ; preds = %bb.o
   %i.ax = load i64, ptr %i.ab, align 8, !tbaa !26
   %i.ay = load i64, ptr %i.aa, align 8, !tbaa !26
   %i.az = icmp ugt i64 %i.ax, %i.ay
-  br i1 %i.az, label %.critedge, label %bb.q, !llvm.loop !88
+  br i1 %i.az, label %.critedge, label %bb.q, !llvm.loop !86
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
   %i.ba = getelementptr inbounds nuw i8, ptr %.14375, i64 72
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !37
   %.not54 = icmp eq ptr %i.bb, null
-  br i1 %.not54, label %bb.r, label %.critedge, !llvm.loop !88
+  br i1 %.not54, label %bb.r, label %.critedge, !llvm.loop !86
 
 bb.r:                                             ; preds = %bb.q
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.14375, i64 8
@@ -1271,7 +1267,7 @@ bb.u:                                             ; preds = %bb.t
   %or.cond64 = and i1 %.not19.i, %.not18.i
   %.not20.i = icmp eq i32 %i.bf, %i.m
   %or.cond65 = and i1 %.not20.i, %or.cond64
-  br i1 %or.cond65, label %CheckFrameBounds.exit, label %.critedge, !llvm.loop !88
+  br i1 %or.cond65, label %CheckFrameBounds.exit, label %.critedge, !llvm.loop !86
 
 bb.v:                                             ; preds = %bb.s
   %i.bk = icmp slt i32 %i.bh, 0
@@ -1287,13 +1283,13 @@ bb.w:                                             ; preds = %bb.v
   %i.bq = add nuw nsw i32 %i.bm, %i.bf
   %i.br = icmp sgt i32 %i.bq, %i.m
   %or.cond69 = select i1 %or.cond67, i1 true, i1 %i.br
-  br i1 %or.cond69, label %.critedge, label %CheckFrameBounds.exit, !llvm.loop !88
+  br i1 %or.cond69, label %.critedge, label %CheckFrameBounds.exit, !llvm.loop !86
 
 CheckFrameBounds.exit:                            ; preds = %bb.w, %bb.u, %.thread90, %bb.r
   %i.bs = getelementptr inbounds nuw i8, ptr %.14375, i64 72
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !37 ; 2 uses
   %.not50 = icmp eq ptr %i.bt, null
-  br i1 %.not50, label %.critedge, label %bb.f, !llvm.loop !89
+  br i1 %.not50, label %.critedge, label %bb.f, !llvm.loop !87
 
 .critedge:                                        ; preds = %CheckFrameBounds.exit, %bb.w, %bb.u, %bb.v, %bb.t, %bb.l, %bb.p, %bb.m, %.thread, %bb.q, %bb.k, %bb.j, %bb.g, %bb.e, %bb.d, %bb.b, %bb.c, %bb.a
   %.4 = phi i32 [ 0, %bb.c ], [ 1, %bb.a ], [ 0, %bb.b ], [ 0, %bb.d ], [ %.mux, %bb.e ], [ 1, %CheckFrameBounds.exit ], [ 0, %bb.u ], [ 0, %bb.v ], [ 0, %bb.t ], [ 0, %bb.l ], [ 0, %bb.p ], [ 0, %bb.m ], [ 0, %.thread ], [ 0, %bb.q ], [ 0, %bb.k ], [ 0, %bb.j ], [ 0, %bb.g ], [ 0, %bb.w ]
@@ -1443,7 +1439,7 @@ bb.n:                                             ; preds = %bb.m
   %spec.select79 = select i1 %i.aw, i32 1, i32 %spec.select ; 2 uses
   %i.ax = icmp eq i32 %spec.select79, 0
   %i.ay = select i1 %.not78, i1 %i.ax, i1 false
-  br i1 %i.ay, label %bb.b, label %.critedge, !llvm.loop !90
+  br i1 %i.ay, label %bb.b, label %.critedge, !llvm.loop !88
 
 .critedge:                                        ; preds = %bb.c, %bb.g, %bb.b, %bb.m, %bb.n, %.thread, %bb.a
   %.4 = phi i32 [ 1, %bb.a ], [ %.172.ph, %.thread ], [ 2, %bb.b ], [ 2, %bb.g ], [ 2, %bb.c ], [ %spec.select79, %bb.n ], [ %spec.select, %bb.m ]
@@ -1633,7 +1629,7 @@ NewFrame.exit.i:                                  ; preds = %bb.n
   %i.cq = add i64 %i.av, 15                       ; 2 uses
   store i64 %i.cq, ptr %0, align 8, !tbaa !66
   %i.cr = getelementptr inbounds nuw i8, ptr %i.as, i64 20
-  store i32 %i.cp, ptr %i.cr, align 4, !tbaa !92
+  store i32 %i.cp, ptr %i.cr, align 4, !tbaa !90
   %i.cs = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.cq
   %i.ct = load i8, ptr %i.cs, align 1, !tbaa !71  ; 2 uses
   %i.cu = add i64 %i.av, 16                       ; 2 uses
@@ -1641,7 +1637,7 @@ NewFrame.exit.i:                                  ; preds = %bb.n
   %i.cv = and i8 %i.ct, 1
   %i.cw = zext nneg i8 %i.cv to i32
   %i.cx = getelementptr inbounds nuw i8, ptr %i.as, i64 24
-  store i32 %i.cw, ptr %i.cx, align 8, !tbaa !93
+  store i32 %i.cw, ptr %i.cx, align 8, !tbaa !91
   %i.cy = lshr i8 %i.ct, 1
   %.lobit.i = and i8 %i.cy, 1
   %i.cz = zext nneg i8 %.lobit.i to i32
@@ -1777,7 +1773,7 @@ bb.z:                                             ; preds = %ParseAnimationFrame
   %i.en = icmp ult i64 %i.em, 8
   %spec.select = select i1 %i.en, i32 1, i32 %.1  ; 2 uses
   %i.eo = icmp eq i32 %spec.select, 0
-  br i1 %i.eo, label %bb.b, label %.thread81, !llvm.loop !91
+  br i1 %i.eo, label %bb.b, label %.thread81, !llvm.loop !89
 
 .thread81:                                        ; preds = %.thread76, %bb.e, %bb.d, %bb.c, %bb.k, %bb.b, %bb.g, %bb.z, %ParseAnimationFrame.exit
   %.254 = phi i32 [ %.1, %ParseAnimationFrame.exit ], [ %spec.select, %bb.z ], [ 2, %bb.g ], [ 2, %bb.b ], [ 2, %bb.k ], [ 2, %bb.c ], [ 2, %bb.d ], [ 2, %bb.e ], [ 2, %.thread76 ]
@@ -1886,19 +1882,17 @@ attributes #11 = { nounwind }
 !76 = !{!11, !11, i64 0}
 !77 = !{!28, !6, i64 0}
 !78 = !{!28, !6, i64 4}
-!79 = !{!"ChunkParser", !5, i64 0, !10, i64 8, !10, i64 16}
-!80 = !{!79, !10, i64 16}
-!81 = distinct !{!81, !43}
+!79 = distinct !{!79, !43}
+!80 = distinct !{!80, !43}
+!81 = !{!20, !18, i64 88}
 !82 = distinct !{!82, !43}
-!83 = !{!20, !18, i64 88}
-!84 = distinct !{!84, !43}
-!85 = !{}
-!86 = !{!59, !12, i64 16}
-!87 = !{!59, !6, i64 4}
+!83 = !{}
+!84 = !{!59, !12, i64 16}
+!85 = !{!59, !6, i64 4}
+!86 = distinct !{!86, !43}
+!87 = distinct !{!87, !43}
 !88 = distinct !{!88, !43}
 !89 = distinct !{!89, !43}
-!90 = distinct !{!90, !43}
-!91 = distinct !{!91, !43}
-!92 = !{!29, !6, i64 20}
-!93 = !{!29, !6, i64 24}
+!90 = !{!29, !6, i64 20}
+!91 = !{!29, !6, i64 24}
 end_hunk_1

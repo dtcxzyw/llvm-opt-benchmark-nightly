@@ -202,17 +202,11 @@ upb_MiniTableField_CType.exit213.thread238:       ; preds = %bb.as
 
 bb.at:                                            ; preds = %bb.as
   switch i8 %.val9.i176, label %upb_MiniTableField_CType.exit213.thread [
-    i8 5, label %upb_MiniTableField_CType.exit213.thread.thread
-    i8 12, label %4
+    i8 5, label %upb_Message_Array_DeepClone.exit
+    i8 12, label %upb_MiniTableField_CType.exit213.thread.thread
   ]
 
-4:                                                ; preds = %bb.at
-  br label %upb_MiniTableField_CType.exit213.thread.thread
-
-upb_MiniTableField_CType.exit213.thread.thread:   ; preds = %4, %bb.at
-  %.0.i.i212.ph.pn.ph = phi i64 [ 8, %4 ], [ 13, %bb.at ]
-  %.in249284 = getelementptr inbounds nuw [4 x i8], ptr @upb_FieldType_CType.c_type, i64 %.0.i.i212.ph.pn.ph
-  %5 = load i32, ptr %.in249284, align 4, !tbaa !6
+upb_MiniTableField_CType.exit213.thread.thread:   ; preds = %bb.at
   br label %upb_Message_Array_DeepClone.exit
 
 upb_MiniTableField_CType.exit213.thread:          ; preds = %bb.at
@@ -240,10 +234,10 @@ bb.au:                                            ; preds = %upb_MiniTableField_
   %i.fe = load ptr, ptr %i.fd, align 8, !tbaa !19
   br label %upb_Message_Array_DeepClone.exit
 
-upb_Message_Array_DeepClone.exit:                 ; preds = %upb_MiniTableField_CType.exit213.thread.thread, %upb_MiniTableField_CType.exit210, %bb.au
-  %6 = phi i32 [ %i.ew, %bb.au ], [ %i.ew, %upb_MiniTableField_CType.exit210 ], [ %5, %upb_MiniTableField_CType.exit213.thread.thread ]
-  %7 = phi ptr [ %i.fe, %bb.au ], [ null, %upb_MiniTableField_CType.exit210 ], [ null, %upb_MiniTableField_CType.exit213.thread.thread ]
-  %i.ff = tail call ptr @upb_Array_DeepClone(ptr noundef nonnull %i.eo, i32 noundef %6, ptr noundef %7, ptr noundef %3), !inline_history !49 ; 4 uses
+upb_Message_Array_DeepClone.exit:                 ; preds = %bb.at, %upb_MiniTableField_CType.exit213.thread.thread, %upb_MiniTableField_CType.exit210, %bb.au
+  %4 = phi i32 [ %i.ew, %bb.au ], [ %i.ew, %upb_MiniTableField_CType.exit210 ], [ 5, %bb.at ], [ 10, %upb_MiniTableField_CType.exit213.thread.thread ]
+  %5 = phi ptr [ %i.fe, %bb.au ], [ null, %upb_MiniTableField_CType.exit210 ], [ null, %bb.at ], [ null, %upb_MiniTableField_CType.exit213.thread.thread ]
+  %i.ff = tail call ptr @upb_Array_DeepClone(ptr noundef nonnull %i.eo, i32 noundef %4, ptr noundef %5, ptr noundef %3), !inline_history !49 ; 4 uses
   %.val.i198 = load i8, ptr %i.j, align 1, !tbaa !17 ; 3 uses
   %i.fg = and i8 %.val.i198, 8
   %.not.i199 = icmp eq i8 %i.fg, 0
@@ -378,18 +372,9 @@ upb_MiniTableExtension_CType.exit.thread240:      ; preds = %bb.bf
 
 bb.bg:                                            ; preds = %bb.bf
   switch i8 %.val.i179, label %upb_MiniTableExtension_CType.exit.thread [
-    i8 5, label %upb_MiniTableExtension_CType.exit.thread.thread
-    i8 12, label %8
+    i8 5, label %.critedge148
+    i8 12, label %bb.bi
   ]
-
-8:                                                ; preds = %bb.bg
-  br label %upb_MiniTableExtension_CType.exit.thread.thread
-
-upb_MiniTableExtension_CType.exit.thread.thread:  ; preds = %8, %bb.bg
-  %.0.i.i.i.ph.pn.ph = phi i64 [ 8, %8 ], [ 13, %bb.bg ]
-  %.in287 = getelementptr inbounds nuw [4 x i8], ptr @upb_FieldType_CType.c_type, i64 %.0.i.i.i.ph.pn.ph
-  %9 = load i32, ptr %.in287, align 4, !tbaa !6
-  br label %upb_MiniTableExtension_GetSubMessage.exit224
 
 upb_MiniTableExtension_CType.exit.thread:         ; preds = %bb.bg
   %i.gy = add nuw nsw i64 %i.gu, 4294967295
@@ -402,7 +387,7 @@ upb_MiniTableExtension_CType.exit.i223:           ; preds = %upb_MiniTableExtens
   %.pre-phi267 = phi i64 [ %.pre266, %upb_MiniTableExtension_CType.exit.thread ], [ %i.gx, %upb_MiniTableExtension_CType.exit.thread240 ]
   %.pn292 = phi i64 [ %i.gz, %upb_MiniTableExtension_CType.exit.thread ], [ %i.gx, %upb_MiniTableExtension_CType.exit.thread240 ]
   %.in291 = getelementptr inbounds nuw [4 x i8], ptr @upb_FieldType_CType.c_type, i64 %.pn292
-  %i.ha = load i32, ptr %.in291, align 4, !tbaa !6 ; 2 uses
+  %i.ha = load i32, ptr %.in291, align 4, !tbaa !6
   %i.hb = add nsw i64 %.pre-phi267, -9
   %i.hc = icmp ult i64 %i.hb, 2
   br i1 %i.hc, label %bb.bh, label %upb_MiniTableExtension_GetSubMessage.exit224
@@ -412,10 +397,9 @@ bb.bh:                                            ; preds = %upb_MiniTableExtens
   %i.he = load ptr, ptr %i.hd, align 8
   br label %upb_MiniTableExtension_GetSubMessage.exit224
 
-upb_MiniTableExtension_GetSubMessage.exit224:     ; preds = %upb_MiniTableExtension_CType.exit.thread.thread, %upb_MiniTableExtension_CType.exit.i223, %bb.bh
-  %10 = phi i32 [ %i.ha, %bb.bh ], [ %i.ha, %upb_MiniTableExtension_CType.exit.i223 ], [ %9, %upb_MiniTableExtension_CType.exit.thread.thread ]
-  %.0.i222 = phi ptr [ %i.he, %bb.bh ], [ null, %upb_MiniTableExtension_CType.exit.i223 ], [ null, %upb_MiniTableExtension_CType.exit.thread.thread ] ; 2 uses
-  switch i32 %10, label %bb.bk [
+upb_MiniTableExtension_GetSubMessage.exit224:     ; preds = %upb_MiniTableExtension_CType.exit.i223, %bb.bh
+  %.0.i222 = phi ptr [ %i.he, %bb.bh ], [ null, %upb_MiniTableExtension_CType.exit.i223 ] ; 2 uses
+  switch i32 %i.ha, label %bb.bk [
     i32 1, label %.critedge148
     i32 2, label %.critedge148
     i32 3, label %.critedge148
@@ -429,7 +413,7 @@ upb_MiniTableExtension_GetSubMessage.exit224:     ; preds = %upb_MiniTableExtens
     i32 6, label %upb_Clone_MessageValue.exit
   ]
 
-bb.bi:                                            ; preds = %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224
+bb.bi:                                            ; preds = %bb.bg, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224
   %.sroa.08.0.copyload.i = load ptr, ptr %i.gq, align 8, !tbaa !21
   %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.gl, i64 16 ; 2 uses
   %.sroa.49.0.copyload.i = load i64, ptr %.sroa.49.0..sroa_idx.i, align 8, !tbaa !10
@@ -554,7 +538,7 @@ bb.bt:                                            ; preds = %bb.bs
   %i.it = tail call zeroext i1 @_upb_Message_AddUnknownSlowPath_dont_copy_me__upb_internal_use_only(ptr noundef %0, ptr noundef %i.iq, i64 noundef %i.is, ptr noundef %3, i1 noundef zeroext false) #7
   br i1 %i.it, label %.critedge148, label %.critedge143
 
-.critedge148:                                     ; preds = %bb.bj, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_Clone_MessageValue.exit, %bb.br, %bb.bs, %bb.bt
+.critedge148:                                     ; preds = %bb.bg, %bb.bj, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_MiniTableExtension_GetSubMessage.exit224, %upb_Clone_MessageValue.exit, %bb.br, %bb.bs, %bb.bt
   %i.iu = add nuw nsw i64 %.0255, 1               ; 2 uses
   %i.iv = load i32, ptr %i.gc, align 8, !tbaa !6
   %i.iw = zext i32 %i.iv to i64

@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 25 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 7 uses
@@ -221,35 +221,32 @@ bb.b:                                             ; preds = %_ZN5boost9iterators
 
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %0, align 8, !tbaa !75
-  %i.k = load i8, ptr %i.j, align 1, !tbaa !64    ; 2 uses
+  %i.k = load i8, ptr %i.j, align 1, !tbaa !64    ; 3 uses
   %switch.tableidx = add i8 %i.k, -34             ; 4 uses
   %i.l = icmp ult i8 %switch.tableidx, 29
-  br i1 %i.l, label %switch.hole_check, label %1
-
-1:                                                ; preds = %switch.hole_check, %bb.c
-  store <2 x ptr> <ptr @.str.16, ptr @.str.16>, ptr %i.d, align 8, !tbaa !75
-  br label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i
+  br i1 %i.l, label %switch.hole_check, label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i
 
 switch.hole_check:                                ; preds = %bb.c
   %switch.maskindex = zext nneg i8 %switch.tableidx to i32
   %switch.shifted = lshr i32 335544369, %switch.maskindex
   %switch.lobit = trunc i32 %switch.shifted to i1
-  br i1 %switch.lobit, label %switch.lookup, label %1
+  br i1 %switch.lobit, label %switch.lookup, label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i
 
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.m = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5boost7archive9iterators13wchar_from_mbINS1_10xml_escapeIPKcEEE5drainEv, i64 %i.m
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.n = zext nneg i8 %switch.tableidx to i64
   %switch.gep9 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5boost7archive9iterators13wchar_from_mbINS1_10xml_escapeIPKcEEE5drainEv.1, i64 %i.n
   %switch.load10 = load ptr, ptr %switch.gep9, align 8
-  store ptr %switch.load, ptr %i.d, align 8, !tbaa !75
-  store ptr %switch.load10, ptr %i.e, align 8, !tbaa !75
-  %2 = load i8, ptr %switch.load, align 1, !tbaa !64
   br label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i
 
-_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i: ; preds = %switch.lookup, %1
-  %.0.i.i.i.i.i = phi i8 [ %i.k, %1 ], [ %2, %switch.lookup ] ; 2 uses
+_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKcEES5_E16dereference_implEv.exit.i.i.i: ; preds = %switch.lookup, %switch.hole_check, %bb.c
+  %storemerge1.i.i.i.i = phi ptr [ @.str.16, %bb.c ], [ %switch.load, %switch.lookup ], [ @.str.16, %switch.hole_check ]
+  %storemerge.i.i.i.i = phi ptr [ @.str.16, %bb.c ], [ %switch.load10, %switch.lookup ], [ @.str.16, %switch.hole_check ]
+  %.0.i.i.i.i.i = phi i8 [ %i.k, %bb.c ], [ 38, %switch.lookup ], [ %i.k, %switch.hole_check ] ; 2 uses
+  store ptr %storemerge1.i.i.i.i, ptr %i.d, align 8, !tbaa !75
+  store ptr %storemerge.i.i.i.i, ptr %i.e, align 8, !tbaa !75
   store i8 %.0.i.i.i.i.i, ptr %i.f, align 1, !tbaa !177
   store i8 1, ptr %i.c, align 8, !tbaa !176
   br label %_ZNK5boost9iterators6detail20iterator_facade_baseINS_7archive9iterators10xml_escapeIPKcEEcNS0_25single_pass_traversal_tagEclLb0ELb0EEdeEv.exit
@@ -390,17 +387,16 @@ bb.c:                                             ; preds = %bb.b
 switch.lookup:                                    ; preds = %bb.c
   %i.k = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.4, i64 %i.k
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.l = zext nneg i32 %switch.tableidx to i64
   %switch.gep4 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.5, i64 %i.l
   %switch.load5 = load ptr, ptr %switch.gep4, align 8
   store ptr %switch.load, ptr %i.c, align 8, !tbaa !108
   store ptr %switch.load5, ptr %i.d, align 8, !tbaa !108
-  %4 = load i32, ptr %switch.load, align 4, !tbaa !99
   br label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit.i.i.i
 
 _ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit.i.i.i: ; preds = %bb.c, %switch.lookup
-  %.0.i.i.i.i.i = phi i32 [ %4, %switch.lookup ], [ %i.i, %bb.c ] ; 2 uses
+  %.0.i.i.i.i.i = phi i32 [ 38, %switch.lookup ], [ %i.i, %bb.c ] ; 2 uses
   store i32 %.0.i.i.i.i.i, ptr %i.e, align 4, !tbaa !97
   store i8 1, ptr %i.b, align 8, !tbaa !109
   br label %_ZNK5boost9iterators6detail20iterator_facade_baseINS_7archive9iterators10xml_escapeIPKwEEwNS0_25single_pass_traversal_tagEwlLb0ELb0EEdeEv.exit
@@ -490,17 +486,16 @@ switch.lookup:                                    ; preds = %bb.c
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.l = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.4, i64 %i.l
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.m = zext nneg i32 %switch.tableidx to i64
   %switch.gep12 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.5, i64 %i.m
   %switch.load13 = load ptr, ptr %switch.gep12, align 8
   store ptr %switch.load, ptr %i.k, align 8, !tbaa !108
   store ptr %switch.load13, ptr %i.j, align 8, !tbaa !108
-  %2 = load i32, ptr %switch.load, align 4, !tbaa !99
   br label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit
 
 _ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit: ; preds = %bb.c, %switch.lookup
-  %.0.i.i = phi i32 [ %2, %switch.lookup ], [ %i.h, %bb.c ]
+  %.0.i.i = phi i32 [ 38, %switch.lookup ], [ %i.h, %bb.c ]
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 28
   store i32 %.0.i.i, ptr %i.n, align 4, !tbaa !97
   store i8 1, ptr %i.d, align 8, !tbaa !109
@@ -524,17 +519,16 @@ switch.lookup16:                                  ; preds = %bb.e
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.t = zext nneg i32 %switch.tableidx14 to i64
   %switch.gep19 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.4, i64 %i.t
-  %switch.load20 = load ptr, ptr %switch.gep19, align 8 ; 2 uses
+  %switch.load20 = load ptr, ptr %switch.gep19, align 8
   %i.u = zext nneg i32 %switch.tableidx14 to i64
   %switch.gep21 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E5equalERKS7_.5, i64 %i.u
   %switch.load22 = load ptr, ptr %switch.gep21, align 8
   store ptr %switch.load20, ptr %i.s, align 8, !tbaa !108
   store ptr %switch.load22, ptr %i.r, align 8, !tbaa !108
-  %3 = load i32, ptr %switch.load20, align 4, !tbaa !99
   br label %_ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit11
 
 _ZN5boost7archive9iterators6escapeINS1_10xml_escapeIPKwEES5_E16dereference_implEv.exit11: ; preds = %bb.e, %switch.lookup16
-  %.0.i.i10 = phi i32 [ %3, %switch.lookup16 ], [ %i.p, %bb.e ]
+  %.0.i.i10 = phi i32 [ 38, %switch.lookup16 ], [ %i.p, %bb.e ]
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %.0.i.i10, ptr %i.v, align 4, !tbaa !97
   store i8 1, ptr %i.a, align 8, !tbaa !109

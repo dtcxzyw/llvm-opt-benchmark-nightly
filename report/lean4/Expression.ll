@@ -204,30 +204,17 @@ bb.sx:                                            ; preds = %bb.sw
 lean_dec.exit704:                                 ; preds = %bb.sx, %bb.sw, %bb.sv, %lean_dec.exit706
   %i.afs = and i64 %.pre, 504
   %i.aft = icmp eq i64 %i.afs, 0
-  br i1 %i.aft, label %switch.lookup, label %l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString.exit
+  br i1 %i.aft, label %switch.lookup, label %lean_dec_ref.exit859
 
 switch.lookup:                                    ; preds = %lean_dec.exit704
   %i.afu = and i64 %i.yf, 3
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_elabArrayTable, i64 %i.afu
   %switch.load = load ptr, ptr %switch.gep, align 8
-  br label %l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString.exit
-
-l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString.exit: ; preds = %lean_dec.exit704, %switch.lookup
-  %.0.i1087 = phi ptr [ %switch.load, %switch.lookup ], [ @l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString___closed__4_value, %lean_dec.exit704 ] ; 3 uses
-  %4 = tail call ptr @lean_string_append(ptr noundef nonnull @l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00__private_Lake_Toml_Elab_Expression_0__Lake_Toml_elabSubKeys_spec__1___closed__0_value, ptr noundef nonnull %.0.i1087) #6
-  %5 = load i32, ptr %.0.i1087, align 8, !tbaa !10 ; 2 uses
-  %6 = icmp sgt i32 %5, 1
-  br i1 %6, label %lean_dec_ref.exit859, label %7, !prof !11
-
-7:                                                ; preds = %l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString.exit
-  %.not.i858 = icmp eq i32 %5, 0
-  br i1 %.not.i858, label %lean_dec_ref.exit859, label %8
-
-8:                                                ; preds = %7
-  tail call void @lean_dec_ref_cold(ptr noundef nonnull %.0.i1087) #6
   br label %lean_dec_ref.exit859
 
-lean_dec_ref.exit859:                             ; preds = %l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString.exit, %7, %8
+lean_dec_ref.exit859:                             ; preds = %lean_dec.exit704, %switch.lookup
+  %.0.i1087 = phi ptr [ %switch.load, %switch.lookup ], [ @l___private_Lake_Toml_Elab_Expression_0__Lake_Toml_KeyTy_toString___closed__4_value, %lean_dec.exit704 ]
+  %4 = tail call ptr @lean_string_append(ptr noundef nonnull @l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00__private_Lake_Toml_Elab_Expression_0__Lake_Toml_elabSubKeys_spec__1___closed__0_value, ptr noundef nonnull %.0.i1087) #6
   %i.afv = tail call ptr @lean_string_append(ptr noundef %4, ptr noundef nonnull @l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00__private_Lake_Toml_Elab_Expression_0__Lake_Toml_elabSubKeys_spec__1___closed__2_value) #6
   %i.afw = tail call ptr @l_Lean_Name_toStringWithToken___at___00Lean_Name_toString_spec__0(ptr noundef %i.xm, i8 noundef zeroext %i.mt) #6 ; 4 uses
   %i.afx = tail call ptr @lean_string_append(ptr noundef %i.afv, ptr noundef %i.afw) #6

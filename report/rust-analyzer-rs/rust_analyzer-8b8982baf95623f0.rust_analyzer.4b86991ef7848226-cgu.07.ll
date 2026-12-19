@@ -205,7 +205,6 @@ begin_hunk_0
 @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp8to_proto16completion_items = private unnamed_addr constant [30 x i8] c"\02\02\14\18\08\02\02\0C\04\02\01\00\0D\05\18\05\02\02\08\0B\18\0B\15\08\07\15\18\15\0B\13", align 1
 @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp8to_proto19call_hierarchy_item = private unnamed_addr constant [31 x i8] c"\0B\0B\0B\0D\0D\03\0B\0B\09\07\0B\05\12\0C\0C\0C\0C\0B\0B\01\0C\19\0D\16\01\0A\19\19\16\0C\15", align 1
 @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request22handle_document_symbol = private unnamed_addr constant [30 x i8] c"\0B\0B\0D\0D\03\0B\0B\09\07\0B\05\12\0C\0C\0C\0C\0B\0B\01\0C\19\0D\16\01\0A\19\19\16\0C\15", align 1
-@switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request22resource_ops_supported = private unnamed_addr constant [3 x ptr] [ptr @310, ptr @311, ptr @312], align 8
 @switch.table._RNvNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request23handle_workspace_symbol10exec_query = private unnamed_addr constant [31 x i8] c"\0C\0B\0B\0D\0D\03\0B\0B\09\07\0B\05\12\0C\0C\0C\0C\0B\0B\01\0C\19\0D\16\01\0A\19\19\16\0C\15", align 1
 @switch.table._RNvXs1_NtCsd9Lm8bEdjjY_5salsa9cancelledNtB5_9CancelledNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt = private unnamed_addr constant [3 x i8] c"\05\0C\0F", align 8
 @switch.table._RNvXs1_NtCsd9Lm8bEdjjY_5salsa9cancelledNtB5_9CancelledNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt.356 = private unnamed_addr constant [3 x ptr] [ptr @461, ptr @462, ptr @463], align 8
@@ -608,7 +607,7 @@ bb.ao:                                            ; preds = %.lr.ph
 
 bb.ap:                                            ; preds = %bb.ao, %bb.an, %.lr.ph
   %.sink.i = phi i8 [ 2, %bb.ao ], [ 1, %bb.an ], [ 0, %.lr.ph ]
-  %3 = phi i64 [ 2, %bb.ao ], [ 1, %bb.an ], [ 0, %.lr.ph ]
+  %switch.load = phi ptr [ @312, %bb.ao ], [ @311, %bb.an ], [ @310, %.lr.ph ]
   store i8 %.sink.i, ptr %i.d, align 1, !noalias !6534
   %i.cn = getelementptr inbounds nuw i8, ptr %i.ci, i64 4384
   %i.co = load i64, ptr %i.cn, align 8, !range !170, !alias.scope !6535, !noundef !144
@@ -630,8 +629,6 @@ switch.lookup:                                    ; preds = %.noexc108, %bb.ap
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !6534
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !6534
   %i.cu = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request22resource_ops_supported, i64 %3
-  %switch.load = load ptr, ptr %switch.gep, align 8
   store ptr %switch.load, ptr %i.b, align 8, !noalias !6534, !captures !194
   store i64 6, ptr %i.cu, align 8, !noalias !6534
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !6534
@@ -1034,7 +1031,7 @@ bb.cn:                                            ; preds = %bb.ck
 
 bb.co:                                            ; preds = %bb.cn, %bb.cm, %bb.ck
   %.sink.i203 = phi i8 [ 2, %bb.cn ], [ 1, %bb.cm ], [ 0, %bb.ck ]
-  %3 = phi i64 [ 2, %bb.cn ], [ 1, %bb.cm ], [ 0, %bb.ck ]
+  %switch.load = phi ptr [ @312, %bb.cn ], [ @311, %bb.cm ], [ @310, %bb.ck ]
   store i8 %.sink.i203, ptr %i.d, align 1, !noalias !6937
   %i.gs = getelementptr inbounds nuw i8, ptr %i.gn, i64 4384
   %i.gt = load i64, ptr %i.gs, align 8, !range !170, !alias.scope !6938, !noundef !144
@@ -1056,8 +1053,6 @@ switch.lookup:                                    ; preds = %.noexc205, %bb.co
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !6937
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !6937
   %i.gz = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request22resource_ops_supported, i64 %3
-  %switch.load = load ptr, ptr %switch.gep, align 8
   store ptr %switch.load, ptr %i.b, align 8, !noalias !6937, !captures !194
   store i64 6, ptr %i.gz, align 8, !noalias !6937
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !6937
@@ -1460,7 +1455,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.a, %bb.d, %bb.c
   %.sink = phi i8 [ 2, %bb.d ], [ 1, %bb.c ], [ 0, %bb.a ]
-  %1 = phi i64 [ 2, %bb.d ], [ 1, %bb.c ], [ 0, %bb.a ]
+  %switch.load = phi ptr [ @312, %bb.d ], [ @311, %bb.c ], [ @310, %bb.a ]
   store i8 %.sink, ptr %i.d, align 1
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 4376
   %i.j = load i64, ptr %i.i, align 8, !range !170, !alias.scope !7173, !noundef !144
@@ -1479,8 +1474,6 @@ switch.lookup:                                    ; preds = %bb.f, %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvNtNtCs6u1mgJOKDyY_13rust_analyzer8handlers7request22resource_ops_supported, i64 %1
-  %switch.load = load ptr, ptr %switch.gep, align 8
   store ptr %switch.load, ptr %i.b, align 8, !captures !194
   store i64 6, ptr %i.p, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)

@@ -9,7 +9,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str = private unnamed_addr constant [11 x i8] c"url_parser\00", align 1
 @.str.1 = private unnamed_addr constant [27 x i8] c"http_parser/libhttp_parser\00", align 1
 @.str.2 = private unnamed_addr constant [20 x i8] c"url_parser/internal\00", align 1
-@__const.url_parser_g_init.url_parser_types = private unnamed_addr constant [2 x ptr] [ptr @.str.1, ptr @.str.2], align 16
 @.str.3 = private unnamed_addr constant [32 x i8] c"%s: pthread_rwlock_wrlock(): %m\00", align 1
 @__func__.url_parser_g_init = private unnamed_addr constant [18 x i8] c"url_parser_g_init\00", align 1
 @plugin_inited = internal unnamed_addr global i1 false, align 4
@@ -70,22 +69,12 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.013 = phi ptr [ %i.d, %bb.e ], [ @.str.1, %bb.f ]
   %.pre = load ptr, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 1608), align 8
   %i.g = icmp eq ptr %.pre, null
-  br label %0
-
-0:                                                ; preds = %bb.i, %bb.g
-  %.not21 = phi i1 [ %i.g, %bb.g ], [ true, %bb.i ]
-  %1 = phi i1 [ true, %bb.g ], [ false, %bb.i ]
-  %indvars.iv = phi i64 [ 0, %bb.g ], [ 1, %bb.i ]
-  %.128 = phi ptr [ %.013, %bb.g ], [ %.2, %bb.i ]
-  br i1 %.not21, label %2, label %bb.h
-
-2:                                                ; preds = %0
-  %3 = getelementptr inbounds nuw [8 x i8], ptr @__const.url_parser_g_init.url_parser_types, i64 %indvars.iv
-  %4 = load ptr, ptr %3, align 8
+  %0 = select i1 %i.g, ptr @.str.1, ptr %.013
   br label %bb.h
 
-bb.h:                                             ; preds = %2, %0
-  %.2 = phi ptr [ %.128, %0 ], [ %4, %2 ]         ; 3 uses
+bb.h:                                             ; preds = %bb.i, %bb.g
+  %.2 = phi ptr [ %0, %bb.g ], [ @.str.2, %bb.i ] ; 2 uses
+  %1 = phi i1 [ true, %bb.g ], [ false, %bb.i ]
   %i.h = call ptr @plugin_context_create(ptr noundef nonnull @.str, ptr noundef %.2, ptr noundef nonnull @ops, ptr noundef nonnull @syms, i64 noundef 8) #6 ; 2 uses
   store ptr %i.h, ptr @g_context, align 8
   %.not22.not.not = icmp ne ptr %i.h, null        ; 2 uses
@@ -99,7 +88,7 @@ bb.i:                                             ; preds = %bb.h
   %i.k = load ptr, ptr getelementptr inbounds nuw (i8, ptr @slurm_conf, i64 1608), align 8
   %.not24 = icmp eq ptr %i.k, null
   %or.cond = and i1 %.not24, %1
-  br i1 %or.cond, label %0, label %bb.j, !llvm.loop !8
+  br i1 %or.cond, label %bb.h, label %bb.j, !llvm.loop !8
 
 bb.j:                                             ; preds = %bb.i
   %.b.pr = load i1, ptr @plugin_inited, align 4

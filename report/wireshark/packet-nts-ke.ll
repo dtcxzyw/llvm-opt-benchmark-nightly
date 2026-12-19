@@ -167,7 +167,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.110 = private unnamed_addr constant [2 x i8] c"s\00", align 1
 @.str.111 = private unnamed_addr constant [12 x i8] c"%u Cookie%s\00", align 1
 @switch.table.nts_find_aead = private unnamed_addr constant [16 x ptr] [ptr @nts_ke_aead_gcry_map, ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 10), ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 20), ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 30)], align 8
-@switch.table.nts_new_cookie_copy = private unnamed_addr constant [16 x ptr] [ptr @nts_ke_aead_gcry_map, ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 10), ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 20), ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 30)], align 8
+@switch.table.nts_new_cookie_copy = private unnamed_addr constant [16 x i8] [i8 32, i8 48, i8 64, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 16], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind null_pointer_is_valid sspstrong willreturn memory(none) uwtable
 define hidden noundef ptr @nts_find_aead(i16 noundef zeroext %0) local_unnamed_addr #0 {
@@ -275,7 +275,7 @@ bb.a:
   br label %nts_find_aead.exit
 
 bb.b:                                             ; preds = %bb.a
-  %switch.tableidx = add i16 %1, -15              ; 3 uses
+  %switch.tableidx = add i16 %1, -15              ; 4 uses
   %i.t = icmp ult i16 %switch.tableidx, 16
   %switch.shifted = lshr i16 -32761, %switch.tableidx
   %switch.lobit = trunc i16 %switch.shifted to i1
@@ -283,13 +283,19 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond51, label %switch.lookup, label %nts_find_aead.exit.thread
 
 switch.lookup:                                    ; preds = %bb.b
+  %3 = zext nneg i16 %switch.tableidx to i64
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.nts_new_cookie_copy, i64 %3
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !8
+  %switch.ext = zext nneg i8 %switch.load to i32
   %i.u = zext nneg i16 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.nts_new_cookie_copy, i64 %i.u
-  %switch.load = load ptr, ptr %switch.gep, align 8
+  %switch.gep51 = getelementptr inbounds nuw i8, ptr @switch.table.nts_new_cookie_copy, i64 %i.u
+  %switch.load52 = load i8, ptr %switch.gep51, align 1, !range !8
+  %switch.ext53 = zext nneg i8 %switch.load52 to i64
   br label %nts_find_aead.exit
 
 nts_find_aead.exit:                               ; preds = %switch.lookup, %.thread
-  %.05.i = phi ptr [ %switch.load, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @nts_ke_aead_gcry_map, i64 30), %.thread ]
+  %4 = phi i32 [ %switch.ext, %switch.lookup ], [ 16, %.thread ] ; 2 uses
+  %5 = phi i64 [ %switch.ext53, %switch.lookup ], [ 16, %.thread ] ; 2 uses
   %.not49 = icmp eq i32 %i.e, 0
   br i1 %.not49, label %nts_find_aead.exit.thread, label %bb.c
 
@@ -307,11 +313,8 @@ bb.c:                                             ; preds = %nts_find_aead.exit
   br i1 %.not, label %bb.d, label %nts_find_aead.exit.thread
 
 bb.d:                                             ; preds = %bb.c
-  %3 = getelementptr i8, ptr %.05.i, i64 6
-  %4 = load i16, ptr %3, align 2                  ; 2 uses
-  %5 = zext i16 %4 to i32                         ; 2 uses
-  %i.ae = call zeroext i1 @tls13_exporter(ptr noundef %2, i1 noundef zeroext false, ptr noundef @.str, ptr noundef nonnull %i.d, i32 noundef 5, i32 noundef %5, ptr noundef nonnull %i.a)
-  %i.af = call zeroext i1 @tls13_exporter(ptr noundef %2, i1 noundef zeroext false, ptr noundef @.str, ptr noundef nonnull %i.c, i32 noundef 5, i32 noundef %5, ptr noundef nonnull %i.b)
+  %i.ae = call zeroext i1 @tls13_exporter(ptr noundef %2, i1 noundef zeroext false, ptr noundef @.str, ptr noundef nonnull %i.d, i32 noundef 5, i32 noundef %4, ptr noundef nonnull %i.a)
+  %i.af = call zeroext i1 @tls13_exporter(ptr noundef %2, i1 noundef zeroext false, ptr noundef @.str, ptr noundef nonnull %i.c, i32 noundef 5, i32 noundef %4, ptr noundef nonnull %i.b)
   %i.ag = call ptr @wmem_file_scope()
   %i.ah = call noalias dereferenceable_or_null(160) ptr @wmem_alloc(ptr noundef %i.ag, i64 noundef 160) #10 ; 9 uses
   %i.ai = getelementptr i8, ptr %2, i64 20
@@ -335,11 +338,10 @@ bb.e:                                             ; preds = %bb.d
   store i8 1, ptr %i.ar, align 2
   %i.as = getelementptr i8, ptr %i.ah, i64 27
   %i.at = load ptr, ptr %i.a, align 8             ; 2 uses
-  %6 = zext i16 %4 to i64                         ; 2 uses
-  %i.au = call ptr @__memcpy_chk(ptr noundef %i.as, ptr noundef %i.at, i64 noundef range(i64 0, 65536) %6, i64 noundef 133) #9, !alias.scope !15 ; 0 uses
+  %i.au = call ptr @__memcpy_chk(ptr noundef %i.as, ptr noundef %i.at, i64 noundef range(i64 0, 65536) %5, i64 noundef 133) #9, !alias.scope !16 ; 0 uses
   %i.av = getelementptr i8, ptr %i.ah, i64 91
   %i.aw = load ptr, ptr %i.b, align 8
-  %i.ax = call ptr @__memcpy_chk(ptr noundef %i.av, ptr noundef %i.aw, i64 noundef range(i64 0, 65536) %6, i64 noundef 69) #9, !alias.scope !16 ; 0 uses
+  %i.ax = call ptr @__memcpy_chk(ptr noundef %i.av, ptr noundef %i.aw, i64 noundef range(i64 0, 65536) %5, i64 noundef 69) #9, !alias.scope !17 ; 0 uses
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
@@ -410,8 +412,9 @@ bb.a:
 
 switch.lookup:                                    ; preds = %bb.a
   %i.e = zext nneg i16 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.nts_new_cookie_copy, i64 %i.e
-  %switch.load = load ptr, ptr %switch.gep, align 8
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table.nts_new_cookie_copy, i64 %i.e
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !8
+  %switch.ext = zext nneg i8 %switch.load to i64  ; 2 uses
   %.not36 = icmp eq i32 %i.a, 0
   br i1 %.not36, label %nts_find_aead.exit.thread, label %bb.b
 
@@ -453,13 +456,10 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.ad = getelementptr i8, ptr %i.p, i64 27
   %i.ae = getelementptr i8, ptr %1, i64 27
-  %3 = getelementptr i8, ptr %switch.load, i64 6
-  %4 = load i16, ptr %3, align 2
-  %5 = zext i16 %4 to i64                         ; 2 uses
-  %i.af = tail call ptr @__memcpy_chk(ptr noundef %i.ad, ptr noundef %i.ae, i64 noundef range(i64 0, 65536) %5, i64 noundef 133) #9, !alias.scope !23 ; 0 uses
+  %i.af = tail call ptr @__memcpy_chk(ptr noundef %i.ad, ptr noundef %i.ae, i64 noundef range(i64 0, 65536) %switch.ext, i64 noundef 133) #9, !alias.scope !24 ; 0 uses
   %i.ag = getelementptr i8, ptr %i.p, i64 91
   %i.ah = getelementptr i8, ptr %1, i64 91
-  %i.ai = tail call ptr @__memcpy_chk(ptr noundef %i.ag, ptr noundef %i.ah, i64 noundef range(i64 0, 65536) %5, i64 noundef 69) #9, !alias.scope !24 ; 0 uses
+  %i.ai = tail call ptr @__memcpy_chk(ptr noundef %i.ag, ptr noundef %i.ah, i64 noundef range(i64 0, 65536) %switch.ext, i64 noundef 69) #9, !alias.scope !25 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d
@@ -733,7 +733,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.f = add i32 %i.d, %.01112                    ; 2 uses
   %i.g = tail call i32 @tvb_captured_length_remaining(ptr noundef %1, i32 noundef %i.f)
   %i.h = icmp ugt i32 %i.g, 3
-  br i1 %i.h, label %bb.b, label %bb.c, !llvm.loop !25
+  br i1 %i.h, label %bb.b, label %bb.c, !llvm.loop !26
 
 bb.c:                                             ; preds = %bb.b
   ret i32 %i.e
@@ -940,7 +940,7 @@ bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #9
   %i.cg = load i32, ptr %i.a, align 4
   %i.ch = icmp ult i32 %i.ca, %i.cg
-  br i1 %i.ch, label %.lr.ph246, label %._crit_edge, !llvm.loop !26
+  br i1 %i.ch, label %.lr.ph246, label %._crit_edge, !llvm.loop !27
 
 ._crit_edge:                                      ; preds = %.lr.ph246, %.preheader
   %.2203.lcssa = phi i32 [ %i.bl, %.preheader ], [ %i.bz, %.lr.ph246 ]
@@ -1015,7 +1015,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.di = add i32 %.1196242, 1                    ; 2 uses
   %i.dj = load i32, ptr %i.a, align 4
   %i.dk = icmp ult i32 %i.dh, %i.dj
-  br i1 %i.dk, label %.lr.ph, label %.loopexit, !llvm.loop !27
+  br i1 %i.dk, label %.lr.ph, label %.loopexit, !llvm.loop !28
 
 bb.ab:                                            ; preds = %bb.k
   %i.dl = load i8, ptr @nts_ke_extract_keys, align 1, !range !6, !noundef !7
@@ -1102,7 +1102,7 @@ bb.al:                                            ; preds = %bb.k
   call void @proto_item_set_end(ptr noundef %i.au, ptr noundef %0, i32 noundef %.4)
   %i.ew = call i32 @tvb_reported_length_remaining(ptr noundef %0, i32 noundef %.4)
   %i.ex = icmp ugt i32 %i.ew, 3
-  br i1 %i.ex, label %.lr.ph253, label %._crit_edge254.loopexit, !llvm.loop !28
+  br i1 %i.ex, label %.lr.ph253, label %._crit_edge254.loopexit, !llvm.loop !29
 
 ._crit_edge254.loopexit:                          ; preds = %.loopexit
   %i.ey = trunc nuw i8 %.1 to i1
@@ -1304,25 +1304,26 @@ attributes #11 = { nounwind willreturn memory(read) }
 !5 = !{!"Ubuntu clang version 24.0.0 (++20260805082234+d31b11c260ae-1~exp1~20260805082243.1767)"}
 !6 = !{i8 0, i8 2}
 !7 = !{}
-!8 = !{!"llvm.loop.mustprogress"}
-!9 = distinct !{!9, i1 true, !"memcpy.inline"}
-!10 = distinct !{!10, !9, !"memcpy.inline: argument 1"}
-!11 = distinct !{!11, !9, !"memcpy.inline: argument 0"}
-!12 = distinct !{!12, i1 true, !"memcpy.inline"}
-!13 = distinct !{!13, !12, !"memcpy.inline: argument 1"}
-!14 = distinct !{!14, !12, !"memcpy.inline: argument 0"}
-!15 = !{!11, !10}
-!16 = !{!14, !13}
-!17 = distinct !{!17, i1 true, !"memcpy.inline"}
-!18 = distinct !{!18, !17, !"memcpy.inline: argument 1"}
-!19 = distinct !{!19, !17, !"memcpy.inline: argument 0"}
-!20 = distinct !{!20, i1 true, !"memcpy.inline"}
-!21 = distinct !{!21, !20, !"memcpy.inline: argument 1"}
-!22 = distinct !{!22, !20, !"memcpy.inline: argument 0"}
-!23 = !{!19, !18}
-!24 = !{!22, !21}
-!25 = distinct !{!25, !8}
-!26 = distinct !{!26, !8}
-!27 = distinct !{!27, !8}
-!28 = distinct !{!28, !8}
+!8 = !{i8 16, i8 65}
+!9 = !{!"llvm.loop.mustprogress"}
+!10 = distinct !{!10, i1 true, !"memcpy.inline"}
+!11 = distinct !{!11, !10, !"memcpy.inline: argument 1"}
+!12 = distinct !{!12, !10, !"memcpy.inline: argument 0"}
+!13 = distinct !{!13, i1 true, !"memcpy.inline"}
+!14 = distinct !{!14, !13, !"memcpy.inline: argument 1"}
+!15 = distinct !{!15, !13, !"memcpy.inline: argument 0"}
+!16 = !{!12, !11}
+!17 = !{!15, !14}
+!18 = distinct !{!18, i1 true, !"memcpy.inline"}
+!19 = distinct !{!19, !18, !"memcpy.inline: argument 1"}
+!20 = distinct !{!20, !18, !"memcpy.inline: argument 0"}
+!21 = distinct !{!21, i1 true, !"memcpy.inline"}
+!22 = distinct !{!22, !21, !"memcpy.inline: argument 1"}
+!23 = distinct !{!23, !21, !"memcpy.inline: argument 0"}
+!24 = !{!20, !19}
+!25 = !{!23, !22}
+!26 = distinct !{!26, !9}
+!27 = distinct !{!27, !9}
+!28 = distinct !{!28, !9}
+!29 = distinct !{!29, !9}
 end_hunk_0

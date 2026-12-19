@@ -202,7 +202,7 @@ smart_str_alloc.exit856:                          ; preds = %bb.ve, %bb.vf
   br label %.loopexit1830
 
 .loopexit1830:                                    ; preds = %bb.b, %.loopexit1830.loopexit
-  %.2751 = phi ptr [ @.str.66, %.loopexit1830.loopexit ], [ @.str.67, %bb.b ] ; 2 uses
+  %4 = phi i16 [ 11051, %.loopexit1830.loopexit ], [ 11565, %bb.b ] ; 2 uses
   %i.cjh = icmp samesign ugt i32 %.tr18242096, 240
   br i1 %i.cjh, label %bb.vg, label %.critedge851
 
@@ -263,7 +263,6 @@ bb.vl:                                            ; preds = %bb.vk, %bb.vj
   %.1.i885 = phi i64 [ %i.cjx, %bb.vj ], [ %.0.i884, %bb.vk ] ; 2 uses
   %i.ckb = getelementptr inbounds nuw i8, ptr %i.cka, i64 24
   %i.ckc = getelementptr inbounds nuw i8, ptr %i.ckb, i64 %i.cjz
-  %4 = load i16, ptr %.2751, align 1
   store i16 %4, ptr %i.ckc, align 1
   %i.ckd = load ptr, ptr %0, align 8, !tbaa !117  ; 2 uses
   %i.cke = getelementptr inbounds nuw i8, ptr %i.ckd, i64 16
@@ -318,8 +317,7 @@ smart_str_alloc.exit:                             ; preds = %bb.vn, %bb.vo
   %.1.i = phi i64 [ %i.ckr, %bb.vn ], [ %.0.i, %bb.vo ]
   %i.ckv = getelementptr inbounds nuw i8, ptr %i.cku, i64 24
   %i.ckw = getelementptr inbounds nuw i8, ptr %i.ckv, i64 %i.ckt
-  %5 = load i16, ptr %.2751, align 1
-  store i16 %5, ptr %i.ckw, align 1
+  store i16 %4, ptr %i.ckw, align 1
   %i.ckx = load ptr, ptr %0, align 8, !tbaa !117
   %i.cky = getelementptr inbounds nuw i8, ptr %i.ckx, i64 16
   store i64 %.1.i, ptr %i.cky, align 8, !tbaa !64

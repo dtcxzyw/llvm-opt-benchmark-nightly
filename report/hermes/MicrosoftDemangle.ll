@@ -68,8 +68,6 @@ $_ZN4llvh11ms_demangle14ArenaAllocator5allocINS0_17PrimitiveTypeNodeEJNS0_13Prim
 @.str.74 = private unnamed_addr constant [15 x i8] c"  [%d] - %.*s\0A\00", align 1, !guid !30
 @.str.76 = private unnamed_addr constant [24 x i8] c"%d name backreferences\0A\00", align 1, !guid !31
 @switch.table._Z30translateIntrinsicFunctionCodec27FunctionIdentifierCodeGroup = private unnamed_addr constant [3 x ptr] [ptr @_ZZ30translateIntrinsicFunctionCodec27FunctionIdentifierCodeGroupE5Basic, ptr @_ZZ30translateIntrinsicFunctionCodec27FunctionIdentifierCodeGroupE5Under, ptr @_ZZ30translateIntrinsicFunctionCodec27FunctionIdentifierCodeGroupE11DoubleUnder], align 8
-@switch.table._ZN12_GLOBAL__N_19Demangler5parseER10StringView = private unnamed_addr constant [16 x ptr] [ptr @.str.35, ptr @.str.36, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.38, ptr @.str.37], align 8
-@switch.table._ZN12_GLOBAL__N_19Demangler5parseER10StringView.5 = private unnamed_addr constant [16 x ptr] [ptr getelementptr inbounds nuw (i8, ptr @.str.35, i64 9), ptr getelementptr inbounds nuw (i8, ptr @.str.36, i64 9), ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @.str.38, i64 30), ptr getelementptr inbounds nuw (i8, ptr @.str.37, i64 15)], align 8
 @switch.table._ZN12_GLOBAL__N_19Demangler21demangleStringLiteralER10StringView = private unnamed_addr constant [4 x i8] [i8 0, i8 1, i8 poison, i8 2], align 4
 @switch.table._ZN12_GLOBAL__N_19Demangler20demangleFunctionTypeER10StringViewb.10 = private unnamed_addr constant [17 x i8] c"\01\01\02\02\03\03\04\04\05\05\00\00\06\06\07\07\08", align 1
 @switch.table._ZN12_GLOBAL__N_19Demangler24demangleVariableEncodingER10StringViewN4llvh11ms_demangle12StorageClassE.11 = private unnamed_addr constant [20 x i8] [i8 0, i8 1, i8 2, i8 3, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 0, i8 1, i8 2, i8 3], align 1
@@ -472,7 +470,8 @@ bb.o:                                             ; preds = %_ZNK10StringView10s
 
 _ZN10StringView12consumeFrontES_.exit.i:          ; preds = %.thread154.thread, %.thread154, %bb.k, %_ZNK10StringView10startsWithES_.exit.i17.i, %_ZNK10StringView10startsWithES_.exit.i.i
   %.sink162 = phi i64 [ 5, %bb.k ], [ 4, %_ZNK10StringView10startsWithES_.exit.i.i ], [ 4, %_ZNK10StringView10startsWithES_.exit.i17.i ], [ 4, %.thread154 ], [ 4, %.thread154.thread ]
-  %.0.i24.ph = phi i64 [ 14, %bb.k ], [ 0, %_ZNK10StringView10startsWithES_.exit.i.i ], [ 1, %_ZNK10StringView10startsWithES_.exit.i17.i ], [ 15, %.thread154 ], [ 15, %.thread154.thread ] ; 2 uses
+  %switch.load = phi ptr [ @.str.38, %bb.k ], [ @.str.35, %_ZNK10StringView10startsWithES_.exit.i.i ], [ @.str.36, %_ZNK10StringView10startsWithES_.exit.i17.i ], [ @.str.37, %.thread154 ], [ @.str.37, %.thread154.thread ]
+  %switch.load182 = phi ptr [ getelementptr inbounds nuw (i8, ptr @.str.38, i64 30), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @.str.35, i64 9), %_ZNK10StringView10startsWithES_.exit.i.i ], [ getelementptr inbounds nuw (i8, ptr @.str.36, i64 9), %_ZNK10StringView10startsWithES_.exit.i17.i ], [ getelementptr inbounds nuw (i8, ptr @.str.37, i64 15), %.thread154 ], [ getelementptr inbounds nuw (i8, ptr @.str.37, i64 15), %.thread154.thread ]
   %i.fp = getelementptr inbounds nuw i8, ptr %i.c, i64 %.sink162
   store ptr %i.fp, ptr %1, align 8, !tbaa !74
   %i.fq = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
@@ -520,10 +519,6 @@ _ZN4llvh11ms_demangle14ArenaAllocator5allocINS0_19NamedIdentifierNodeEJEEEPT_DpO
   %i.gm = getelementptr inbounds nuw i8, ptr %.sink13.i.i, i64 24 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.gm, i8 0, i64 16, i1 false), !tbaa !74
   %.sroa.489.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sink13.i.i, i64 32
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_19Demangler5parseER10StringView, i64 %.0.i24.ph
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %switch.gep181 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_19Demangler5parseER10StringView.5, i64 %.0.i24.ph
-  %switch.load182 = load ptr, ptr %switch.gep181, align 8
   store ptr %switch.load, ptr %i.gm, align 8, !tbaa !74
   store ptr %switch.load182, ptr %.sroa.489.0..sroa_idx, align 8, !tbaa !74
   %i.gn = tail call fastcc noundef ptr @_ZN12_GLOBAL__N_19Demangler22demangleNameScopeChainER10StringViewPN4llvh11ms_demangle14IdentifierNodeE(ptr noundef nonnull align 8 dereferenceable(200) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull %.sink13.i.i), !inline_history !156

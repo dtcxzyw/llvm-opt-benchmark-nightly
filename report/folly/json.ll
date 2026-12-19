@@ -205,9 +205,6 @@ $_ZTVN5folly4json11parse_errorE = comdat any
 @.str.96 = private unnamed_addr constant [31 x i8] c"expected string for object key\00", align 1
 @.str.97 = private unnamed_addr constant [23 x i8] c"duplicate key inserted\00", align 1
 @.str.99 = private unnamed_addr constant [28 x i8] c"unescaped newline in string\00", align 1
-@.str.100 = private unnamed_addr constant [3 x i8] c"\0D\0A\00", align 1
-@.str.101 = private unnamed_addr constant [2 x i8] c"\0D\00", align 1
-@.str.102 = private unnamed_addr constant [2 x i8] c"\0A\00", align 1
 @.str.103 = private unnamed_addr constant [2 x i8] c"'\00", align 1
 @.str.104 = private unnamed_addr constant [16 x i8] c"unknown escape \00", align 1
 @.str.105 = private unnamed_addr constant [11 x i8] c" in string\00", align 1
@@ -610,8 +607,7 @@ _ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i:   ; preds = %_ZN5folly4json12_GL
   br i1 %i.bm, label %_ZN5folly5RangeIPKcE7advanceEm.exit.i75, label %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEE7consumeENS_5RangeIPKcEE.exit.thread
 
 _ZN5folly5RangeIPKcE7advanceEm.exit.i75:          ; preds = %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.3, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.2, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.1, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i
-  %.lcssa194 = phi ptr [ @.str.100, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i ], [ @.str.103, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.3 ], [ @.str.102, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.2 ], [ @.str.101, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.1 ]
-  %i.bn = phi i1 [ false, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i ], [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.3 ], [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.2 ], [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.1 ]
+  %i.bn = phi i1 [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i ], [ false, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.3 ], [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.2 ], [ true, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.1 ]
   %.lcssa = phi i64 [ 2, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i ], [ 1, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.3 ], [ 1, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.2 ], [ 1, %_ZNK5folly5RangeIPKcE10startsWithERKS3_.exit.i.1 ]
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bb, i64 %.lcssa ; 3 uses
   store ptr %i.bo, ptr %1, align 8, !tbaa !458
@@ -626,14 +622,9 @@ bb.p:                                             ; preds = %_ZN5folly5RangeIPKc
 bb.q:                                             ; preds = %bb.p, %_ZN5folly5RangeIPKcE7advanceEm.exit.i75
   %i.bs = phi i32 [ %i.br, %bb.p ], [ -1, %_ZN5folly5RangeIPKcE7advanceEm.exit.i75 ]
   store i32 %i.bs, ptr %i.n, align 4, !tbaa !505
-  br i1 %i.bn, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, label %.thread173
+  br i1 %i.bn, label %.thread173, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit
 
-_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i:   ; preds = %bb.q
-  %lhsc230 = load i8, ptr %.lcssa194, align 1
-  %5 = icmp eq i8 %lhsc230, 39
-  br i1 %5, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit, label %.thread173
-
-_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i
+_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ENSt15__type_identityIS5_E4typeE.exit: ; preds = %bb.q
   %i.bt = load i64, ptr %i.p, align 8, !tbaa !48  ; 5 uses
   %i.bu = icmp eq i64 %i.bt, 9223372036854775807
   br i1 %i.bu, label %bb.r, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i
@@ -1036,7 +1027,7 @@ _ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit155: ; p
   store i32 %i.ko, ptr %i.n, align 4, !tbaa !505
   br label %.thread173
 
-.thread173:                                       ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, %bb.q, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit, %_ZN5folly4json12_GLOBAL__N_119decodeUnicodeEscapeIPKNS0_18serialization_optsEEEvRNS1_5InputIT_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit136, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit128, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit120, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit112, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit104, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit96, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit88, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit80, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit155
+.thread173:                                       ; preds = %bb.q, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit, %_ZN5folly4json12_GLOBAL__N_119decodeUnicodeEscapeIPKNS0_18serialization_optsEEEvRNS1_5InputIT_EERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit136, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit128, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit120, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit112, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit104, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit96, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit88, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit80, %_ZN5folly4json12_GLOBAL__N_15InputIPKNS0_18serialization_optsEEppEv.exit155
   %.pre = load ptr, ptr %i.h, align 8, !tbaa !459
   %.pre199 = load ptr, ptr %1, align 8, !tbaa !458
   br label %bb.c

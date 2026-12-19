@@ -3,9 +3,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@atanhi = internal unnamed_addr constant [4 x double] [double f0x3FDDAC670561BB4F, double f0x3FE921FB54442D18, double f0x3FEF730BD281F69B, double f0x3FF921FB54442D18], align 16
-@atanlo = internal unnamed_addr constant [4 x double] [double f0x3C7A2B7F222F65E2, double f0x3C81A62633145C07, double f0x3C7007887AF0CBBD, double f0x3C91A62633145C07], align 16
-
 ; Function Attrs: nounwind uwtable
 define hidden double @SDL_uclibc_atan(double noundef %0) local_unnamed_addr #0 {
 bb.a:
@@ -83,7 +80,8 @@ bb.n:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.g, %bb.k, %bb.j, %bb.n, %bb.m
-  %.057 = phi i64 [ 3, %bb.n ], [ 0, %bb.j ], [ 1, %bb.k ], [ 2, %bb.m ], [ 4294967295, %bb.g ] ; 2 uses
+  %1 = phi double [ f0x3FF921FB54442D18, %bb.n ], [ f0x3FDDAC670561BB4F, %bb.j ], [ f0x3FE921FB54442D18, %bb.k ], [ f0x3FEF730BD281F69B, %bb.m ], [ poison, %bb.g ]
+  %2 = phi double [ f0x3C91A62633145C07, %bb.n ], [ f0x3C7A2B7F222F65E2, %bb.j ], [ f0x3C81A62633145C07, %bb.k ], [ f0x3C7007887AF0CBBD, %bb.m ], [ poison, %bb.g ]
   %.056 = phi double [ %i.aa, %bb.n ], [ %i.s, %bb.j ], [ %i.v, %bb.k ], [ %i.z, %bb.m ], [ %0, %bb.g ] ; 6 uses
   %i.ab = fmul double %.056, %.056                ; 3 uses
   %i.ac = fmul double %i.ab, %i.ab                ; 5 uses
@@ -95,33 +93,28 @@ bb.o:                                             ; preds = %bb.g, %bb.k, %bb.j,
   %i.ai = shufflevector <2 x double> %i.ad, <2 x double> poison, <2 x i32> zeroinitializer
   %i.aj = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ai, <2 x double> %i.ah, <2 x double> <double f0x3FD555555555550D, double f0xBFADDE2D52DEFD9A>) ; 2 uses
   %i.ak = extractelement <2 x double> %i.aj, i64 0
-  %i.al = fmul double %i.ab, %i.ak                ; 2 uses
+  %i.al = fmul double %i.ab, %i.ak
   %i.am = extractelement <2 x double> %i.aj, i64 1
   %i.an = tail call double @llvm.fmuladd.f64(double %i.ac, double %i.am, double f0xBFB3B0F2AF749A6D)
   %i.ao = tail call double @llvm.fmuladd.f64(double %i.ac, double %i.an, double f0xBFBC71C6FE231671)
   %i.ap = tail call double @llvm.fmuladd.f64(double %i.ac, double %i.ao, double f0xBFC999999998EBC4)
-  %i.aq = fmul double %i.ac, %i.ap                ; 2 uses
+  %i.aq = fmul double %i.ac, %i.ap
+  %3 = fadd double %i.aq, %i.al                   ; 2 uses
   br i1 %i.j, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  %1 = fadd double %i.aq, %i.al
   %i.ar = fneg double %.056
-  %i.as = tail call double @llvm.fmuladd.f64(double %i.ar, double %1, double %.056)
+  %i.as = tail call double @llvm.fmuladd.f64(double %i.ar, double %3, double %.056)
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.o
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @atanhi, i64 %.057
-  %3 = load double, ptr %2, align 8
-  %4 = fadd double %i.aq, %i.al
-  %5 = getelementptr inbounds nuw [8 x i8], ptr @atanlo, i64 %.057
-  %6 = load double, ptr %5, align 8
-  %i.at = fneg double %6
-  %i.au = tail call double @llvm.fmuladd.f64(double %.056, double %4, double %i.at)
-  %i.av = fsub double %i.au, %.056
-  %7 = fsub double %3, %i.av                      ; 2 uses
+  %i.at = fneg double %2
+  %i.au = tail call double @llvm.fmuladd.f64(double %.056, double %3, double %i.at)
+  %i.av = fsub double %.056, %i.au
+  %4 = fadd double %1, %i.av                      ; 2 uses
   %i.aw = icmp slt i64 %i.a, 0
-  %i.ax = fneg double %7
-  %i.ay = select i1 %i.aw, double %i.ax, double %7
+  %i.ax = fneg double %4
+  %i.ay = select i1 %i.aw, double %i.ax, double %4
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.g, %bb.d, %bb.e, %bb.q, %bb.p

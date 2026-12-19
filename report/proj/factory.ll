@@ -205,14 +205,17 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN5osgeo4proj2io9SQLValuesD2Ev.exit:             ; preds = %.noexc.i58, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #33
   %i.ap = call noundef i32 @_ZNK5osgeo4proj6common13UnitOfMeasure4typeEv(ptr noundef nonnull align 8 dereferenceable(24) %2) #38
-  %switch.tableidx = add i32 %i.ap, -2            ; 2 uses
+  %switch.tableidx = add i32 %i.ap, -2            ; 3 uses
   %i.aq = icmp ult i32 %switch.tableidx, 4
   br i1 %i.aq, label %switch.lookup, label %_ZN5osgeo4proj2ioL19getUnitDatabaseTypeERKNS0_6common13UnitOfMeasureE.exit
 
 switch.lookup:                                    ; preds = %_ZN5osgeo4proj2io9SQLValuesD2Ev.exit
+  %switch.shiftamt = shl nuw nsw i32 %switch.tableidx, 3
+  %switch.downshift = lshr i32 1953721441, %switch.shiftamt
+  %switch.masked = trunc i32 %switch.downshift to i8
   %i.ar = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN5osgeo4proj2io15DatabaseContext7Private16identifyOrInsertERKN7dropbox6oxygen2nnISt10shared_ptrIS2_EEERKNS0_6common13UnitOfMeasureERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSL_SO_RSt6vectorISL_SaISL_EE, i64 %i.ar
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
   %i.as = load i64, ptr %i.v, align 8, !tbaa !168
   %i.at = add i64 %i.as, -4611686018427387891
   %i.au = icmp ult i64 %i.at, 13
@@ -250,8 +253,7 @@ bb.h:                                             ; preds = %_ZNSt7__cxx1112basi
   ]
 
 bb.i:                                             ; preds = %._crit_edge.i.i61
-  %12 = load i8, ptr %switch.load, align 1, !tbaa !166
-  store i8 %12, ptr %i.bb, align 1, !tbaa !166
+  store i8 %switch.masked, ptr %i.bb, align 1, !tbaa !166
   br label %bb.k
 
 bb.j:                                             ; preds = %._crit_edge.i.i61
@@ -654,7 +656,8 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.bv, label %bb.i, label %_ZN5osgeo4proj2ioL17getCSDatabaseTypeERKN7dropbox6oxygen2nnISt10shared_ptrINS0_2cs16CoordinateSystemEEEE.exit
 
 bb.i:                                             ; preds = %bb.g, %bb.f, %bb.h
-  %.0.i.ph = phi ptr [ @.str.288, %bb.h ], [ @.str.282, %bb.f ], [ @.str.284, %bb.g ] ; 3 uses
+  %13 = phi i8 [ 118, %bb.h ], [ 101, %bb.f ], [ 67, %bb.g ]
+  %.0.i.ph = phi ptr [ @.str.288, %bb.h ], [ @.str.282, %bb.f ], [ @.str.284, %bb.g ] ; 2 uses
   %i.bw = load i64, ptr %i.aq, align 8, !tbaa !168
   %i.bx = add i64 %i.bw, -4611686018427387891
   %i.by = icmp ult i64 %i.bx, 13
@@ -692,7 +695,6 @@ bb.j:                                             ; preds = %_ZNSt7__cxx1112basi
   ]
 
 bb.k:                                             ; preds = %._crit_edge.i.i71
-  %13 = load i8, ptr %.0.i.ph, align 1, !tbaa !166
   store i8 %13, ptr %i.cf, align 1, !tbaa !166
   br label %bb.m
 
@@ -1095,7 +1097,8 @@ bb.x:                                             ; preds = %bb.s, %_ZN9__gnu_cx
   br label %.critedge113
 
 .critedge:                                        ; preds = %.critedge109, %bb.u, %bb.c, %bb.b, %.critedge107, %bb.g, %.critedge103, %bb.d
-  %.5 = phi ptr [ @.str.116, %bb.g ], [ @.str.165, %bb.b ], [ @.str.121, %.critedge103 ], [ @.str.116, %bb.d ], [ @.str.166, %bb.c ], [ @.str.121, %.critedge107 ], [ @.str.143, %.critedge109 ], [ @.str.167, %bb.u ] ; 5 uses
+  %13 = phi i8 [ 103, %bb.g ], [ 112, %bb.b ], [ 118, %.critedge103 ], [ 103, %bb.d ], [ 101, %bb.c ], [ 118, %.critedge107 ], [ 99, %.critedge109 ], [ 99, %bb.u ]
+  %.5 = phi ptr [ @.str.116, %bb.g ], [ @.str.165, %bb.b ], [ @.str.121, %.critedge103 ], [ @.str.116, %bb.d ], [ @.str.166, %bb.c ], [ @.str.121, %.critedge107 ], [ @.str.143, %.critedge109 ], [ @.str.167, %bb.u ] ; 4 uses
   br i1 %4, label %.noexc.i, label %bb.am
 
 .noexc.i:                                         ; preds = %.critedge
@@ -1493,7 +1496,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit143: ; preds = %._
   ]
 
 bb.ap:                                            ; preds = %._crit_edge.i.i144
-  %13 = load i8, ptr %.5, align 1, !tbaa !166
   store i8 %13, ptr %i.ft, align 1, !tbaa !166
   br label %bb.ba
 

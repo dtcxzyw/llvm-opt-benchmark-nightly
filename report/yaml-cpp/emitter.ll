@@ -202,18 +202,23 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %0, align 8, !tbaa !11
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 60
   %i.g = load i32, ptr %i.f, align 4, !tbaa !54
-  %switch.tableidx = add i32 %i.g, -9             ; 2 uses
+  %switch.tableidx = add i32 %i.g, -9             ; 3 uses
   %i.h = icmp ult i32 %switch.tableidx, 3
   br i1 %i.h, label %switch.lookup, label %_ZNK4YAML7Emitter15ComputeNullNameEv.exit
 
 switch.lookup:                                    ; preds = %bb.b
+  %switch.cast = trunc nuw nsw i32 %switch.tableidx to i24
+  %switch.shiftamt = shl nuw nsw i24 %switch.cast, 3
+  %switch.downshift = lshr i24 5131886, %switch.shiftamt
+  %switch.masked = trunc i24 %switch.downshift to i8
   %i.i = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN4YAML7Emitter5WriteERKNS_5_NullE, i64 %i.i
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %_ZNK4YAML7Emitter15ComputeNullNameEv.exit
 
 _ZNK4YAML7Emitter15ComputeNullNameEv.exit:        ; preds = %bb.b, %switch.lookup
-  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.40, %bb.b ] ; 3 uses
+  %3 = phi i8 [ %switch.masked, %switch.lookup ], [ 126, %bb.b ]
+  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.40, %bb.b ] ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 5 uses
   store ptr %i.j, ptr %2, align 8, !tbaa !44
   %i.k = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i) #16 ; 4 uses
@@ -237,7 +242,6 @@ _ZNK4YAML7Emitter15ComputeNullNameEv.exit:        ; preds = %bb.b, %switch.looku
   ]
 
 bb.c:                                             ; preds = %._crit_edge.i.i
-  %3 = load i8, ptr %.0.i, align 1, !tbaa !22
   store i8 %3, ptr %i.o, align 1, !tbaa !22
   br label %bb.e
 

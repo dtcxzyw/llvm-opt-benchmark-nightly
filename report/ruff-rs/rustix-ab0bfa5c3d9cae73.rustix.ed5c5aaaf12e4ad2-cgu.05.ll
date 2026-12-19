@@ -9,12 +9,6 @@ target triple = "x86_64-unknown-linux-gnu"
 
 @0 = private unnamed_addr constant [4 x i8] zeroinitializer, align 4, !guid !3
 @1 = private unnamed_addr constant [6 x i8] c"\C1 \00\80`\00", align 1, !guid !3
-@2 = private unnamed_addr constant [5 x i8] c"DSYNC", align 1, !guid !3
-@3 = private unnamed_addr constant [5 x i8] c"HIPRI", align 1, !guid !3
-@4 = private unnamed_addr constant [4 x i8] c"SYNC", align 1, !guid !3
-@5 = private unnamed_addr constant [6 x i8] c"NOWAIT", align 1, !guid !3
-@6 = private unnamed_addr constant [6 x i8] c"APPEND", align 1, !guid !3
-@7 = private unnamed_addr constant <{ ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8] }> <{ ptr @2, [12 x i8] c"\05\00\00\00\00\00\00\00\02\00\00\00", [4 x i8] undef, ptr @3, [12 x i8] c"\05\00\00\00\00\00\00\00\01\00\00\00", [4 x i8] undef, ptr @4, [12 x i8] c"\04\00\00\00\00\00\00\00\04\00\00\00", [4 x i8] undef, ptr @5, [12 x i8] c"\06\00\00\00\00\00\00\00\08\00\00\00", [4 x i8] undef, ptr @6, [12 x i8] c"\06\00\00\00\00\00\00\00\10\00\00\00", [4 x i8] undef, ptr inttoptr (i64 1 to ptr), [12 x i8] c"\00\00\00\00\00\00\00\00\FF\FF\FF\FF", [4 x i8] undef }>, align 8, !guid !3
 
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXsA_NvNtNtNtCsknsSkIKTXOw_6rustix7backend2io5types1__NtB7_7FdFlagsNtNtCs4NRVxsYgnAr_4core3fmt6Binary3fmt(ptr noalias noundef readonly align 4 captures(none) dereferenceable(4) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #0 !guid !10 {
@@ -417,9 +411,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.at, label %bb.g, label %.loopexit
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr9.lcssa = phi ptr [ @7, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @7, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @7, i64 48), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @7, i64 72), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @7, i64 96), %bb.f ]
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr9.lcssa, i64 16
-  %.val = load i32, ptr %2, align 4, !noundef !4
+  %.val = phi i32 [ 2, %bb.b ], [ 1, %bb.c ], [ 4, %bb.d ], [ 8, %bb.e ], [ 16, %bb.f ]
   br label %.loopexit
 }
 

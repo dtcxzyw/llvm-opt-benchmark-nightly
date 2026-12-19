@@ -204,7 +204,6 @@ $_ZTS11ServerError = comdat any
 @.str.143 = private unnamed_addr constant [11 x i8] c"speedtests\00", align 1
 @.str.144 = private unnamed_addr constant [34 x i8] c"Enabling trace level debug output\00", align 1
 @_ZN7porting9path_userB5cxx11E = external global %"class.std::__cxx11::basic_string", align 8
-@_ZN12_GLOBAL__N_113debuggerNamesE = internal unnamed_addr constant [2 x ptr] [ptr @.str.153, ptr @.str.154], align 16
 @.str.145 = private unnamed_addr constant [61 x i8] c"Couldn't find a debugger to use. Try installing gdb or lldb.\00", align 1
 @verbosestream = external thread_local global %class.LogStream, align 8
 @.str.146 = private unnamed_addr constant [16 x i8] c"Found debugger \00", align 1
@@ -607,11 +606,10 @@ bb.fy:                                            ; preds = %.noexc313
   br label %bb.fz
 
 bb.fz:                                            ; preds = %bb.gz, %bb.fy
+  %90 = phi ptr [ @.str.153, %bb.fy ], [ @.str.154, %bb.gz ] ; 2 uses
   %i.aol = phi i1 [ true, %bb.fy ], [ false, %bb.gz ]
-  %indvars.iv.i274 = phi i64 [ 0, %bb.fy ], [ 1, %bb.gz ] ; 2 uses
+  %indvars.iv.i274 = phi i1 [ false, %bb.fy ], [ true, %bb.gz ]
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #29
-  %90 = getelementptr inbounds nuw [8 x i8], ptr @_ZN12_GLOBAL__N_113debuggerNamesE, i64 %indvars.iv.i274
-  %91 = load ptr, ptr %90, align 8, !tbaa !38     ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !320)
   %i.aom = call ptr @getenv(ptr noundef nonnull @.str.151) #29, !noalias !320 ; 4 uses
   %.not.i.i275 = icmp eq ptr %i.aom, null
@@ -781,7 +779,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit25.i.i: ; preds = 
 
 bb.go:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit.i.i, %bb.gj, %bb.gi
   %i.aqe = phi i64 [ %.pre.i.i309, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit.i.i ], [ %i.api, %bb.gj ], [ 0, %bb.gi ]
-  %i.aqf = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %91) #29, !noalias !320 ; 2 uses
+  %i.aqf = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %90) #29, !noalias !320 ; 2 uses
   %i.aqg = sub i64 4611686018427387903, %i.aqe
   %i.aqh = icmp ult i64 %i.aqg, %i.aqf
   br i1 %i.aqh, label %bb.gp, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
@@ -794,7 +792,7 @@ bb.gp:                                            ; preds = %bb.go
   unreachable
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i: ; preds = %bb.go
-  %i.aqi = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull %91, i64 noundef %i.aqf)
+  %i.aqi = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull %90, i64 noundef %i.aqf)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !320 ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
@@ -1197,8 +1195,7 @@ _ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i.i.i: ; preds = %.noexc156.
 bb.ia:                                            ; preds = %_ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i.i.i
   store ptr %i.avw, ptr %i.avx, align 8, !tbaa !38
   %i.avy = getelementptr inbounds nuw i8, ptr %i.avx, i64 8 ; 2 uses
-  %trunc.i = trunc nuw i64 %indvars.iv.i274 to i1
-  br i1 %trunc.i, label %_ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i19.i.i, label %_ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i.i63.i
+  br i1 %indvars.iv.i274, label %_ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i19.i.i, label %_ZNKSt6vectorIPKcSaIS1_EE12_M_check_lenEmS1_.exit.i.i.i63.i
 
 bb.ib:                                            ; preds = %bb.im, %bb.ij, %bb.ig, %bb.id
   %.sroa.0.12.i.lcssa = phi ptr [ %.sroa.0.13.i.7, %bb.im ], [ %.sroa.0.13.i.6, %bb.ij ], [ %.sroa.0.13.i.5, %bb.ig ], [ %i.awg, %bb.id ]

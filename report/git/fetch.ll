@@ -204,14 +204,16 @@ skip_prefix_impl.exit70.11.i:                     ; preds = %skip_prefix_impl.ex
 skip_prefix_impl.exit70.12.i:                     ; preds = %skip_prefix_impl.exit70.11.i
   %i.gc = getelementptr inbounds nuw i8, ptr %i.df, i64 188
   %i.gd = load i8, ptr %i.gc, align 1, !tbaa !19
-  %i.ge = icmp eq i8 %i.gd, 47                    ; 2 uses
-  %spec.select.i = select i1 %i.ge, ptr %scevgep122146.i2756, ptr %i.dg
-  %spec.select151.i = select i1 %i.ge, ptr @.str.218, ptr @.str
+  %i.ge = icmp eq i8 %i.gd, 47
+  br i1 %i.ge, label %skip_prefix_impl.exit70.13.i, label %skip_prefix_impl.exit74.i
+
+skip_prefix_impl.exit70.13.i:                     ; preds = %skip_prefix_impl.exit70.12.i
   br label %skip_prefix_impl.exit74.i
 
-skip_prefix_impl.exit74.i:                        ; preds = %.preheader.3.i, %.preheader.2.i, %skip_prefix_impl.exit70.12.i, %skip_prefix_impl.exit70.11.i, %skip_prefix_impl.exit70.10.i, %skip_prefix_impl.exit70.9.i, %skip_prefix_impl.exit70.8.i, %skip_prefix_impl.exit70.7.i, %skip_prefix_impl.exit70.6.i, %skip_prefix_impl.exit70.5.i, %skip_prefix_impl.exit70.4.i, %skip_prefix_impl.exit.9.i, %.preheader.10.i, %.preheader.1.i, %.preheader.preheader.i, %bb.z
-  %.285.i = phi ptr [ @.str, %bb.z ], [ %scevgep121143.i2352, %skip_prefix_impl.exit.9.i ], [ %scevgep.i, %.preheader.10.i ], [ %i.dg, %skip_prefix_impl.exit70.8.i ], [ %i.dg, %.preheader.1.i ], [ %i.dg, %.preheader.preheader.i ], [ %i.dg, %skip_prefix_impl.exit70.6.i ], [ %spec.select.i, %skip_prefix_impl.exit70.12.i ], [ %i.dg, %skip_prefix_impl.exit70.10.i ], [ %i.dg, %skip_prefix_impl.exit70.7.i ], [ %i.dg, %.preheader.2.i ], [ %i.dg, %skip_prefix_impl.exit70.11.i ], [ %i.dg, %skip_prefix_impl.exit70.4.i ], [ %i.dg, %skip_prefix_impl.exit70.9.i ], [ %i.dg, %skip_prefix_impl.exit70.5.i ], [ %i.dg, %.preheader.3.i ] ; 2 uses
-  %.039.i = phi ptr [ @.str, %bb.z ], [ @.str.177, %skip_prefix_impl.exit.9.i ], [ @.str.217, %.preheader.10.i ], [ @.str, %skip_prefix_impl.exit70.8.i ], [ @.str, %.preheader.1.i ], [ @.str, %.preheader.preheader.i ], [ @.str, %skip_prefix_impl.exit70.6.i ], [ %spec.select151.i, %skip_prefix_impl.exit70.12.i ], [ @.str, %skip_prefix_impl.exit70.10.i ], [ @.str, %skip_prefix_impl.exit70.7.i ], [ @.str, %.preheader.2.i ], [ @.str, %skip_prefix_impl.exit70.11.i ], [ @.str, %skip_prefix_impl.exit70.4.i ], [ @.str, %skip_prefix_impl.exit70.9.i ], [ @.str, %skip_prefix_impl.exit70.5.i ], [ @.str, %.preheader.3.i ] ; 4 uses
+skip_prefix_impl.exit74.i:                        ; preds = %.preheader.3.i, %.preheader.2.i, %skip_prefix_impl.exit70.13.i, %skip_prefix_impl.exit70.12.i, %skip_prefix_impl.exit70.11.i, %skip_prefix_impl.exit70.10.i, %skip_prefix_impl.exit70.9.i, %skip_prefix_impl.exit70.8.i, %skip_prefix_impl.exit70.7.i, %skip_prefix_impl.exit70.6.i, %skip_prefix_impl.exit70.5.i, %skip_prefix_impl.exit70.4.i, %skip_prefix_impl.exit.9.i, %.preheader.10.i, %.preheader.1.i, %.preheader.preheader.i, %bb.z
+  %.285.i = phi ptr [ @.str, %bb.z ], [ %scevgep121143.i2352, %skip_prefix_impl.exit.9.i ], [ %scevgep.i, %.preheader.10.i ], [ %i.dg, %skip_prefix_impl.exit70.8.i ], [ %i.dg, %.preheader.1.i ], [ %scevgep122146.i2756, %skip_prefix_impl.exit70.13.i ], [ %i.dg, %.preheader.preheader.i ], [ %i.dg, %skip_prefix_impl.exit70.12.i ], [ %i.dg, %skip_prefix_impl.exit70.6.i ], [ %i.dg, %skip_prefix_impl.exit70.7.i ], [ %i.dg, %.preheader.2.i ], [ %i.dg, %skip_prefix_impl.exit70.11.i ], [ %i.dg, %skip_prefix_impl.exit70.4.i ], [ %i.dg, %skip_prefix_impl.exit70.9.i ], [ %i.dg, %skip_prefix_impl.exit70.5.i ], [ %i.dg, %skip_prefix_impl.exit70.10.i ], [ %i.dg, %.preheader.3.i ] ; 2 uses
+  %.not59.i = phi i1 [ true, %bb.z ], [ false, %skip_prefix_impl.exit.9.i ], [ false, %.preheader.10.i ], [ true, %skip_prefix_impl.exit70.8.i ], [ true, %.preheader.1.i ], [ false, %skip_prefix_impl.exit70.13.i ], [ true, %.preheader.preheader.i ], [ true, %skip_prefix_impl.exit70.12.i ], [ true, %skip_prefix_impl.exit70.6.i ], [ true, %skip_prefix_impl.exit70.7.i ], [ true, %.preheader.2.i ], [ true, %skip_prefix_impl.exit70.11.i ], [ true, %skip_prefix_impl.exit70.4.i ], [ true, %skip_prefix_impl.exit70.9.i ], [ true, %skip_prefix_impl.exit70.5.i ], [ true, %skip_prefix_impl.exit70.10.i ], [ true, %.preheader.3.i ] ; 2 uses
+  %.039.i = phi ptr [ @.str, %bb.z ], [ @.str.177, %skip_prefix_impl.exit.9.i ], [ @.str.217, %.preheader.10.i ], [ @.str, %skip_prefix_impl.exit70.8.i ], [ @.str, %.preheader.1.i ], [ @.str.218, %skip_prefix_impl.exit70.13.i ], [ @.str, %.preheader.preheader.i ], [ @.str, %skip_prefix_impl.exit70.12.i ], [ @.str, %skip_prefix_impl.exit70.6.i ], [ @.str, %skip_prefix_impl.exit70.7.i ], [ @.str, %.preheader.2.i ], [ @.str, %skip_prefix_impl.exit70.11.i ], [ @.str, %skip_prefix_impl.exit70.4.i ], [ @.str, %skip_prefix_impl.exit70.9.i ], [ @.str, %skip_prefix_impl.exit70.5.i ], [ @.str, %skip_prefix_impl.exit70.10.i ], [ @.str, %.preheader.3.i ] ; 2 uses
   store i64 0, ptr %i.ae, align 8, !tbaa !121
   %i.gf = load ptr, ptr %i.af, align 8, !tbaa !82 ; 2 uses
   %.not9.i.i = icmp eq ptr %i.gf, @strbuf_slopbuf
@@ -236,8 +238,6 @@ strbuf_setlen.exit.i:                             ; preds = %bb.ab, %bb.aa
   br i1 %.not58.i, label %bb.ag, label %bb.ad
 
 bb.ad:                                            ; preds = %strbuf_setlen.exit.i
-  %12 = load i8, ptr %.039.i, align 1, !tbaa !19
-  %.not59.i = icmp eq i8 %12, 0
   br i1 %.not59.i, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
@@ -640,9 +640,7 @@ bb.cg:                                            ; preds = %append_fetch_head.e
   br i1 %or.cond.i, label %bb.ch, label %bb.ci
 
 bb.ch:                                            ; preds = %bb.cg
-  %13 = load i8, ptr %.039.i, align 1, !tbaa !19
-  %.not61.i = icmp eq i8 %13, 0
-  %i.mp = select i1 %.not61.i, ptr @.str.217, ptr %.039.i
+  %i.mp = select i1 %.not59.i, ptr @.str.217, ptr %.039.i
   %i.mq = load ptr, ptr %i.b, align 8, !tbaa !87  ; 3 uses
   %i.mr = getelementptr inbounds nuw i8, ptr %i.mq, i64 176
   %i.ms = getelementptr inbounds nuw i8, ptr %i.mq, i64 44

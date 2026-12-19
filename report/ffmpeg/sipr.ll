@@ -80,16 +80,14 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.i = icmp sgt i64 %i.f, 5750                  ; 2 uses
   %. = select i1 %i.i, i32 2, i32 3
-  %.42 = select i1 %i.i, i64 2, i64 3
+  %.str.6..str.7 = select i1 %i.i, ptr @.str.6, ptr @.str.7
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f
   %.sink = phi i32 [ 0, %bb.f ], [ 1, %bb.g ], [ %., %bb.h ]
-  %1 = phi i64 [ 0, %bb.f ], [ 1, %bb.g ], [ %.42, %bb.h ]
+  %1 = phi ptr [ @.str.4, %bb.f ], [ @.str.5, %bb.g ], [ %.str.6..str.7, %bb.h ]
   store i32 %.sink, ptr %i.b, align 16, !tbaa !30
-  %2 = getelementptr inbounds nuw [40 x i8], ptr @modes, i64 %1
-  %3 = load ptr, ptr %2, align 8, !tbaa !43
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 24, ptr noundef nonnull @.str.2, i32 noundef %i.d, ptr noundef %3, i64 noundef %i.f) #6
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef nonnull %0, i32 noundef 24, ptr noundef nonnull @.str.2, i32 noundef %i.d, ptr noundef nonnull %1, i64 noundef %i.f) #6
   %.pre = load i32, ptr %i.b, align 16, !tbaa !30
   %i.j = zext i32 %.pre to i64
   br label %bb.j

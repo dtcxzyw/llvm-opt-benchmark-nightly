@@ -7,7 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.fs_types_t = type { i64, i64, ptr }
 %struct.stat = type { i64, i64, i64, i32, i32, i32, i32, i64, i64, i64, i64, %struct.timespec, %struct.timespec, %struct.timespec, [3 x i64] }
 %struct.timespec = type { i64, i64 }
 %struct.statfs = type { i64, i64, i64, i64, i64, i64, i64, %struct.__fsid_t, i64, i64, i64, [4 x i64] }
@@ -16,7 +15,6 @@ target triple = "x86_64-pc-linux-gnu"
 
 @.str.1 = private unnamed_addr constant [5 x i8] c"%s%s\00", align 1
 @.str.2 = private unnamed_addr constant [5 x i8] c"PATH\00", align 1
-@opal_path_nfs.fs_types = internal unnamed_addr constant [6 x %struct.fs_types_t] [%struct.fs_types_t { i64 198183888, i64 4294967295, ptr @.str.4 }, %struct.fs_types_t { i64 26985, i64 65535, ptr @.str.5 }, %struct.fs_types_t { i64 391, i64 65535, ptr @.str.6 }, %struct.fs_types_t { i64 2866260714, i64 4294967295, ptr @.str.7 }, %struct.fs_types_t { i64 1196443219, i64 4294967295, ptr @.str.8 }, %struct.fs_types_t { i64 537068840, i64 4294967295, ptr @.str.9 }], align 16
 @.str.4 = private unnamed_addr constant [7 x i8] c"lustre\00", align 1
 @.str.5 = private unnamed_addr constant [4 x i8] c"nfs\00", align 1
 @.str.6 = private unnamed_addr constant [7 x i8] c"autofs\00", align 1
@@ -419,7 +417,7 @@ bb.j:                                             ; preds = %bb.i, %bb.g
   br label %.thread124
 
 .thread124:                                       ; preds = %.preheader90.split.3, %.thread124.fold.split133, %.thread124.fold.split, %.preheader90.split.1, %.preheader90.split.preheader
-  %.lcssa104.ph = phi ptr [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 96), %.thread124.fold.split ], [ @opal_path_nfs.fs_types, %.preheader90.split.preheader ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 72), %.preheader90.split.3 ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 24), %.preheader90.split.1 ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 120), %.thread124.fold.split133 ]
+  %.lcssa104.ph = phi ptr [ @.str.8, %.thread124.fold.split ], [ @.str.4, %.preheader90.split.preheader ], [ @.str.7, %.preheader90.split.3 ], [ @.str.5, %.preheader90.split.1 ], [ @.str.9, %.thread124.fold.split133 ]
   call void @free(ptr noundef %i.a) #14
   br label %.thread
 
@@ -506,18 +504,13 @@ bb.p:                                             ; preds = %.preheader.5
   br i1 %.not68, label %.thread88, label %.thread88.sink.split
 
 .thread:                                          ; preds = %.thread124, %bb.k, %._crit_edge.i, %opal_check_mtab.exit
-  %.lcssa104126 = phi ptr [ %.lcssa104.ph, %.thread124 ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 48), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 48), %._crit_edge.i ], [ getelementptr inbounds nuw (i8, ptr @opal_path_nfs.fs_types, i64 48), %opal_check_mtab.exit ]
+  %.lcssa104126 = phi ptr [ %.lcssa104.ph, %.thread124 ], [ @.str.6, %bb.k ], [ @.str.6, %._crit_edge.i ], [ @.str.6, %opal_check_mtab.exit ]
   %.not70 = icmp eq ptr %1, null
-  br i1 %.not70, label %.thread88, label %.thread86
+  br i1 %.not70, label %.thread88, label %.thread88.sink.split.sink.split
 
-.thread86:                                        ; preds = %.thread
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa104126, i64 16
-  %5 = load ptr, ptr %4, align 8, !tbaa !33
-  br label %.thread88.sink.split.sink.split
-
-.thread88.sink.split.sink.split:                  ; preds = %bb.o, %.thread86
-  %.sink134 = phi ptr [ %5, %.thread86 ], [ %.lcssa, %bb.o ]
-  %i.bc = call noalias ptr @strdup(ptr noundef %.sink134) #14
+.thread88.sink.split.sink.split:                  ; preds = %.thread, %bb.o
+  %.sink134 = phi ptr [ %.lcssa, %bb.o ], [ %.lcssa104126, %.thread ]
+  %i.bc = call noalias ptr @strdup(ptr noundef nonnull %.sink134) #14
   br label %.thread88.sink.split
 
 .thread88.sink.split:                             ; preds = %.thread88.sink.split.sink.split, %bb.p, %.split99, %bb.j, %bb.f
@@ -562,7 +555,7 @@ bb.a:
   br i1 %or.cond, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  store i64 0, ptr %1, align 8, !tbaa !35
+  store i64 0, ptr %1, align 8, !tbaa !32
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %bb.b
@@ -576,19 +569,19 @@ bb.c:                                             ; preds = %bb.c, %bb.b
   %i.h = add nsw i32 %.0, -1
   %i.i = icmp samesign ugt i32 %.0, 1
   %or.cond17 = select i1 %or.cond3, i1 %i.i, i1 false
-  br i1 %or.cond17, label %bb.c, label %.critedge, !llvm.loop !34
+  br i1 %or.cond17, label %bb.c, label %.critedge, !llvm.loop !31
 
 .critedge:                                        ; preds = %bb.c
   br i1 %i.f, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %.critedge
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.k = load i64, ptr %i.j, align 8, !tbaa !38
+  %i.k = load i64, ptr %i.j, align 8, !tbaa !35
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %i.m = load i64, ptr %i.l, align 8, !tbaa !39
+  %i.m = load i64, ptr %i.l, align 8, !tbaa !36
   %i.n = call i64 @llvm.smax.i64(i64 %i.m, i64 0)
   %i.o = mul i64 %i.n, %i.k
-  store i64 %i.o, ptr %1, align 8, !tbaa !35
+  store i64 %i.o, ptr %1, align 8, !tbaa !32
   br label %bb.e
 
 bb.e:                                             ; preds = %.critedge, %bb.a, %bb.d
@@ -669,13 +662,10 @@ attributes #17 = { nounwind willreturn memory(none) }
 !28 = !{!"mntent", !11, i64 0, !11, i64 8, !11, i64 16, !11, i64 24, !6, i64 32, !6, i64 36}
 !29 = !{!28, !11, i64 8}
 !30 = !{!28, !11, i64 16}
-!31 = !{!"long long", !5, i64 0}
-!32 = !{!"fs_types_t", !31, i64 0, !31, i64 8, !11, i64 16}
-!33 = !{!32, !11, i64 16}
-!34 = distinct !{!34, !17}
-!35 = !{!13, !13, i64 0}
-!36 = !{!"", !5, i64 0}
-!37 = !{!"statfs", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48, !36, i64 56, !13, i64 64, !13, i64 72, !13, i64 80, !5, i64 88}
-!38 = !{!37, !13, i64 8}
-!39 = !{!37, !13, i64 32}
+!31 = distinct !{!31, !17}
+!32 = !{!13, !13, i64 0}
+!33 = !{!"", !5, i64 0}
+!34 = !{!"statfs", !13, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32, !13, i64 40, !13, i64 48, !33, i64 56, !13, i64 64, !13, i64 72, !13, i64 80, !5, i64 88}
+!35 = !{!34, !13, i64 8}
+!36 = !{!34, !13, i64 32}
 end_hunk_1

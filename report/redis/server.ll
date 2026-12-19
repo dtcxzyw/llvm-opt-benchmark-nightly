@@ -205,46 +205,32 @@ connAddrPeerName.exit:                            ; preds = %bb.ci
 bb.cj:                                            ; preds = %connAddrPeerName.exit, %bb.cg
   %.0287 = phi ptr [ %i.xk, %bb.cg ], [ %i.i, %connAddrPeerName.exit ]
   %i.xw = getelementptr inbounds nuw i8, ptr %i.xi, i64 356
-  %i.xx = load i32, ptr %i.xw, align 4, !tbaa !826 ; 2 uses
-  switch i32 %i.xx, label %bb.ck [
-    i32 6, label %replstateToString.exit
-    i32 7, label %replstateToString.exit
-    i32 11, label %replstateToString.exit
-    i32 12, label %8
-    i32 8, label %9
+  %i.xx = load i32, ptr %i.xw, align 4, !tbaa !826
+  switch i32 %i.xx, label %connAddrPeerName.exit.thread [
     i32 9, label %.thread537
+    i32 8, label %bb.ck
+    i32 12, label %bb.cl
+    i32 6, label %.thread767.fold.split
+    i32 7, label %.thread767.fold.split
+    i32 11, label %.thread767.fold.split
   ]
 
-8:                                                ; preds = %bb.cj
-  br label %replstateToString.exit
-
-9:                                                ; preds = %bb.cj
-  br label %replstateToString.exit
-
 bb.ck:                                            ; preds = %bb.cj
-  br label %replstateToString.exit
+  br label %bb.cl
 
-replstateToString.exit:                           ; preds = %bb.cj, %bb.cj, %bb.cj, %8, %9, %bb.ck
-  %.0.i448 = phi ptr [ @.str.234, %bb.ck ], [ @.str.346, %bb.cj ], [ @.str.347, %8 ], [ @.str.348, %9 ], [ @.str.346, %bb.cj ], [ @.str.346, %bb.cj ] ; 3 uses
-  %10 = load i8, ptr %.0.i448, align 1, !tbaa !687
-  %11 = icmp eq i8 %10, 0
-  br i1 %11, label %connAddrPeerName.exit.thread, label %12, !llvm.loop !1494
-
-12:                                               ; preds = %replstateToString.exit
-  %13 = icmp eq i32 %i.xx, 9
-  br i1 %13, label %.thread537, label %bb.cl
-
-.thread537:                                       ; preds = %bb.cj, %12
-  %.0.i448536540 = phi ptr [ %.0.i448, %12 ], [ @.str.349, %bb.cj ]
+.thread537:                                       ; preds = %bb.cj
   %i.xy = call i64 @time(ptr noundef null) #38
   %i.xz = getelementptr inbounds nuw i8, ptr %i.xi, i64 448
   %i.ya = load i64, ptr %i.xz, align 8, !tbaa !827
   %i.yb = sub nsw i64 %i.xy, %i.ya
   br label %bb.cl
 
-bb.cl:                                            ; preds = %.thread537, %12
-  %.0.i448536539 = phi ptr [ %.0.i448536540, %.thread537 ], [ %.0.i448, %12 ]
-  %.0286 = phi i64 [ %i.yb, %.thread537 ], [ 0, %12 ]
+.thread767.fold.split:                            ; preds = %bb.cj, %bb.cj, %bb.cj
+  br label %bb.cl
+
+bb.cl:                                            ; preds = %bb.cj, %.thread767.fold.split, %bb.ck, %.thread537
+  %.0.i448536539 = phi ptr [ @.str.349, %.thread537 ], [ @.str.347, %bb.cj ], [ @.str.348, %bb.ck ], [ @.str.346, %.thread767.fold.split ]
+  %.0286 = phi i64 [ %i.yb, %.thread537 ], [ 0, %bb.cj ], [ 0, %bb.ck ], [ 0, %.thread767.fold.split ]
   %i.yc = getelementptr inbounds nuw i8, ptr %i.xi, i64 524
   %i.yd = load i32, ptr %i.yc, align 4, !tbaa !1598
   %i.ye = getelementptr inbounds nuw i8, ptr %i.xi, i64 432
@@ -256,9 +242,9 @@ bb.cl:                                            ; preds = %.thread537, %12
   %i.yk = add nsw i32 %.0288692, 1
   br label %connAddrPeerName.exit.thread
 
-connAddrPeerName.exit.thread:                     ; preds = %bb.ch, %bb.ci, %bb.cl, %replstateToString.exit, %connAddrPeerName.exit, %bb.cf, %.lr.ph695
-  %.24 = phi ptr [ %.22690, %bb.cf ], [ %.22690, %.lr.ph695 ], [ %.22690, %connAddrPeerName.exit ], [ %i.yj, %bb.cl ], [ %.22690, %replstateToString.exit ], [ %.22690, %bb.ch ], [ %.22690, %bb.ci ] ; 2 uses
-  %.2 = phi i32 [ %.0288692, %bb.cf ], [ %.0288692, %.lr.ph695 ], [ %.0288692, %connAddrPeerName.exit ], [ %i.yk, %bb.cl ], [ %.0288692, %replstateToString.exit ], [ %.0288692, %bb.ch ], [ %.0288692, %bb.ci ]
+connAddrPeerName.exit.thread:                     ; preds = %bb.cj, %bb.ch, %bb.ci, %bb.cl, %connAddrPeerName.exit, %bb.cf, %.lr.ph695
+  %.24 = phi ptr [ %.22690, %bb.cf ], [ %.22690, %.lr.ph695 ], [ %.22690, %connAddrPeerName.exit ], [ %i.yj, %bb.cl ], [ %.22690, %bb.ci ], [ %.22690, %bb.ch ], [ %.22690, %bb.cj ] ; 2 uses
+  %.2 = phi i32 [ %.0288692, %bb.cf ], [ %.0288692, %.lr.ph695 ], [ %.0288692, %connAddrPeerName.exit ], [ %i.yk, %bb.cl ], [ %.0288692, %bb.ci ], [ %.0288692, %bb.ch ], [ %.0288692, %bb.cj ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #38
   %i.yl = call ptr @listNext(ptr noundef nonnull %3) #38 ; 2 uses

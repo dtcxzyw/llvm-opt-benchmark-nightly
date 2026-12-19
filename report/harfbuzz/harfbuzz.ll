@@ -205,7 +205,6 @@ begin_hunk_0
 @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SD_mappings = internal unnamed_addr constant [9 x %struct.thai_pua_mapping_t] [%struct.thai_pua_mapping_t { i16 3656, i16 -2294, i16 -1909 }, %struct.thai_pua_mapping_t { i16 3657, i16 -2293, i16 -1906 }, %struct.thai_pua_mapping_t { i16 3658, i16 -2292, i16 -1903 }, %struct.thai_pua_mapping_t { i16 3659, i16 -2291, i16 -1900 }, %struct.thai_pua_mapping_t { i16 3660, i16 -2290, i16 -1897 }, %struct.thai_pua_mapping_t { i16 3640, i16 -2280, i16 -1893 }, %struct.thai_pua_mapping_t { i16 3641, i16 -2279, i16 -1892 }, %struct.thai_pua_mapping_t { i16 3642, i16 -2278, i16 -1891 }, %struct.thai_pua_mapping_t zeroinitializer], align 16
 @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE12SDL_mappings = internal unnamed_addr constant [6 x %struct.thai_pua_mapping_t] [%struct.thai_pua_mapping_t { i16 3656, i16 -2299, i16 -1908 }, %struct.thai_pua_mapping_t { i16 3657, i16 -2298, i16 -1905 }, %struct.thai_pua_mapping_t { i16 3658, i16 -2297, i16 -1902 }, %struct.thai_pua_mapping_t { i16 3659, i16 -2296, i16 -1899 }, %struct.thai_pua_mapping_t { i16 3660, i16 -2295, i16 -1896 }, %struct.thai_pua_mapping_t zeroinitializer], align 16
 @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SL_mappings = internal unnamed_addr constant [13 x %struct.thai_pua_mapping_t] [%struct.thai_pua_mapping_t { i16 3656, i16 -2285, i16 -1910 }, %struct.thai_pua_mapping_t { i16 3657, i16 -2284, i16 -1907 }, %struct.thai_pua_mapping_t { i16 3658, i16 -2283, i16 -1904 }, %struct.thai_pua_mapping_t { i16 3659, i16 -2282, i16 -1901 }, %struct.thai_pua_mapping_t { i16 3660, i16 -2281, i16 -1898 }, %struct.thai_pua_mapping_t { i16 3633, i16 -2288, i16 -1916 }, %struct.thai_pua_mapping_t { i16 3636, i16 -2303, i16 -1915 }, %struct.thai_pua_mapping_t { i16 3637, i16 -2302, i16 -1914 }, %struct.thai_pua_mapping_t { i16 3638, i16 -2301, i16 -1913 }, %struct.thai_pua_mapping_t { i16 3639, i16 -2300, i16 -1912 }, %struct.thai_pua_mapping_t { i16 3655, i16 -2286, i16 -1911 }, %struct.thai_pua_mapping_t { i16 3661, i16 -2287, i16 -1895 }, %struct.thai_pua_mapping_t zeroinitializer], align 16
-@_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11RD_mappings = internal unnamed_addr constant [3 x %struct.thai_pua_mapping_t] [%struct.thai_pua_mapping_t { i16 3597, i16 -2289, i16 -1894 }, %struct.thai_pua_mapping_t { i16 3600, i16 -2304, i16 -1890 }, %struct.thai_pua_mapping_t zeroinitializer], align 16
 @_ZL32_use_syllable_machine_trans_keys = internal unnamed_addr constant [255 x i8] c"13\008\0B8\0B8\015\0E0\0E/\0E/\0E/\0E.\0E.\0E\0E\0E0\0E0\0E0\01\0E\0E0\0E5\0E5\0E5\0E5\0C5\0E5\0C5\0C5\0C5\0B8\01\0E\010\0E*\0E*\0B8\015\0E0\0E/\0E/\0E/\0E.\0E.\0E\0E\0E0\0E0\0E0\01\0E\0E0\0E5\0E5\0E5\0E5\0C5\0E5\0C5\0C5\0C5\0B8\01\0E\01\0E\010\0E\0E\0D\0E\04\0E\0B8\0B8\015\0E0\0E/\0E/\0E/\0E.\0E.\0E\0E\0E0\0E0\0E0\01\0E\0E0\0E5\0E5\0E5\0E5\0C5\0E5\0C5\0C5\0C5\0B8\01\0E\01\0E\010\0E\0E\0B8\015\0E0\0E/\0E/\0E/\0E.\0E.\0E\0E\0E0\0E0\0E0\01\0E\0E0\0E5\0E5\0E5\0E5\0C5\0E5\0C5\0C5\0C5\0B8\01\0E\010\04\0E\0D\0E\018\0E*\0E*\01\05\0E7\0E3\0E4\0E6\0B8\00", align 16
 @_ZL30_use_syllable_machine_indicies = internal unnamed_addr constant [4451 x i8] c"\01\00\02\00\03\04\05\05\06\07\05\05\05\05\05\08\09\0A\0B\05\05\05\0C\05\05\05\0D\0E\0F\10\11\12\13\14\15\08\16\17\18\19\05\1A\1B\1C\05\1D\1E\1F !\22# \01\05$\05%\05\05&\05()'*'''''''+,-./0123(4567'89:';<'=>?@=''''A''@'()'*'''''''+,-./0123(4567'89:''''=>?@=''''A''@'(''''''''''''*'''''''',-./''''''''''89:'''''>?@B'''','*'''''''',-./''''''''''89:'''''>?@B'*'''''''''-./''''''''''''''''''>?@'*''''''''''./''''''''''''''''''>?@'*'''''''''''/''''''''''''''''''>?@'*''''''''''''''''''''''''''''''>?'*'''''''''''''''''''''''''''''''?'*'*'''''''''-./''''''''''89:'''''>?@B'*'''''''''-./'''''''''''9:'''''>?@B'*'''''''''-./'''''''''''':'''''>?@B'C''''''''''''*'*'''''''''-./''''''''''''''''''>?@B'*'''''''+,-./''''''567'89:'''''>?@B'''','*'''''''',-./''''''567'89:'''''>?@B'''','*'''''''',-./'''''''67'89:'''''>?@B'''','*'''''''',-./''''''''7'89:'''''>?@B'''','D'*'''''''+,-./'12'''567'89:'''''>?@B'''','*'''''''',-./''''''''''89:'''''>?@B'''','D'*'''''''+,-./''2'''567'89:'''''>?@B'''','D'*'''''''+,-./''''''567'89:'''''>?@B'''','D'*'''''''+,-./012'''567'89:'''''>?@B'''','()'*'''''''+,-./0123'4567'89:''''=>?@=''''A''@'(''''''''''''*'(''''''''''''*'''''''',-./''''''''''89:'''''>?@B'*'''''''''''''''''''''''''';<'*'''''''''''''''''''''''''''<'\04FEGEEEEEEEHIJKLMNOP\04QRSTEUVWEEEEXYZ[\\EEEE]EE^E\04EEEEEEEEEEEEGEEEEEEEEIJKLEEEEEEEEEEUVWEEEEEYZ[_EEEEIEGEEEEEEEEIJKLEEEEEEEEEEUVWEEEEEYZ[_EGEEEEEEEEEJKLEEEEEEEEEEEEEEEEEEYZ[EGEEEEEEEEEEKLEEEEEEEEEEEEEEEEEEYZ[EGEEEEEEEEEEELEEEEEEEEEEEEEEEEEEYZ[EGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEYZEGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEZEGEGEEEEEEEEEJKLEEEEEEEEEEUVWEEEEEYZ[_EGEEEEEEEEEJKLEEEEEEEEEEEVWEEEEEYZ[_EGEEEEEEEEEJKLEEEEEEEEEEEEWEEEEEYZ[_Ea````````````b`GEEEEEEEEEJKLEEEEEEEEEEEEEEEEEEYZ[_EGEEEEEEEHIJKLEEEEEERSTEUVWEEEEEYZ[_EEEEIEGEEEEEEEEIJKLEEEEEERSTEUVWEEEEEYZ[_EEEEIEGEEEEEEEEIJKLEEEEEEESTEUVWEEEEEYZ[_EEEEIEGEEEEEEEEIJKLEEEEEEEETEUVWEEEEEYZ[_EEEEIEcEGEEEEEEEHIJKLENOEEERSTEUVWEEEEEYZ[_EEEEIEGEEEEEEEEIJKLEEEEEEEEEEUVWEEEEEYZ[_EEEEIEcEGEEEEEEEHIJKLEEOEEERSTEUVWEEEEEYZ[_EEEEIEcEGEEEEEEEHIJKLEEEEEERSTEUVWEEEEEYZ[_EEEEIEcEGEEEEEEEHIJKLMNOEEERSTEUVWEEEEEYZ[_EEEEIE\04FEGEEEEEEEHIJKLMNOPEQRSTEUVWEEEEXYZ[\\EEEE]EE^E\04dddddddddddded\04````````````b`\04EEEEEEEEEEEEGEEEEEEEEIJKLEEEEEEEEEEUVWEEEEEYZ[_Eedghf\06iiiiiiiiijiklEGEEEEEEEmnopqrstukvwxyEz{|E;<E}~\7F\80\81EEEE\82EE\83EklEGEEEEEEEmnopqrstukvwxyEz{|EEEE}~\7F\80\81EEEE\82EE\83EkEEEEEEEEEEEEGEEEEEEEEnopqEEEEEEEEEEz{|EEEEE~\7F\80\84EEEEnEGEEEEEEEEnopqEEEEEEEEEEz{|EEEEE~\7F\80\84EGEEEEEEEEEopqEEEEEEEEEEEEEEEEEE~\7F\80EGEEEEEEEEEEpqEEEEEEEEEEEEEEEEEE~\7F\80EGEEEEEEEEEEEqEEEEEEEEEEEEEEEEEE~\7F\80EGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE~\7FEGEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE\7FEGEGEEEEEEEEEopqEEEEEEEEEEz{|EEEEE~\7F\80\84EGEEEEEEEEEopqEEEEEEEEEEE{|EEEEE~\7F\80\84EGEEEEEEEEEopqEEEEEEEEEEEE|EEEEE~\7F\80\84E\85````````````b`GEEEEEEEEEopqEEEEEEEEEEEEEEEEEE~\7F\80\84EGEEEEEEEmnopqEEEEEEwxyEz{|EEEEE~\7F\80\84EEEEnEGEEEEEEEEnopqEEEEEEwxyEz{|EEEEE~\7F\80\84EEEEnEGEEEEEEEEnopqEEEEEEExyEz{|EEEEE~\7F\80\84EEEEnEGEEEEEEEEnopqEEEEEEEEyEz{|EEEEE~\7F\80\84EEEEnE\86EGEEEEEEEmnopqEstEEEwxyEz{|EEEEE~\7F\80\84EEEEnEGEEEEEEEEnopqEEEEEEEEEEz{|EEEEE~\7F\80\84EEEEnE\86EGEEEEEEEmnopqEEtEEEwxyEz{|EEEEE~\7F\80\84EEEEnE\86EGEEEEEEEmnopqEEEEEEwxyEz{|EEEEE~\7F\80\84EEEEnE\86EGEEEEEEEmnopqrstEEEwxyEz{|EEEEE~\7F\80\84EEEEnEklEGEEEEEEEmnopqrstuEvwxyEz{|EEEE}~\7F\80\81EEEE\82EE\83Ekddddddddddddedk````````````b`kEEEEEEEEEEEEGEEEEEEEEnopqEEEEEEEEEEz{|EEEEE~\7F\80\84Eed\08\09\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\12\13\14\15\08\16\17\18\19\87\1A\1B\1C\87\87\87\87 !\22& \87\87\87\87%\87\87&\87\08\87\87\87\87\87\87\87\87\87\87\87\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\87\87\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\87\87\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\0B\87\87\87\87\87\87\87\87\87\0F\10\11\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87!\22&\87\0B\87\87\87\87\87\87\87\87\87\87\10\11\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87!\22&\87\0B\87\87\87\87\87\87\87\87\87\87\87\11\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87!\22&\87\0B\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87!\22\87\0B\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\22\87\0B\89\0B\87\87\87\87\87\87\87\87\87\0F\10\11\87\87\87\87\87\87\87\87\87\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\0B\87\87\87\87\87\87\87\87\87\0F\10\11\87\87\87\87\87\87\87\87\87\87\87\1B\1C\87\87\87\87\87!\22&\88\87\0B\87\87\87\87\87\87\87\87\87\0F\10\11\87\87\87\87\87\87\87\87\87\87\87\87\1C\87\87\87\87\87!\22&\88\87\8A\87\87\87\87\87\87\87\87\87\87\87\87\0B\87\0B\87\87\87\87\87\87\87\87\87\0F\10\11\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87!\22&\88\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\87\87\87\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\87\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\8B\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\87\13\14\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\87\87\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\8B\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\87\87\14\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\8B\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\87\87\87\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\8B\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\12\13\14\87\87\87\17\18\19\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\87\87\87\0E\87\08\09\87\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\12\13\14\15\87\16\17\18\19\87\1A\1B\1C\87\87\87\87 !\22& \87\87\87\87%\87\87&\87\08\87\87\87\87\87\87\87\87\87\87\87\87\0B\87\08\87\87\87\87\87\87\87\87\87\87\87\87\0B\87\87\87\87\87\87\87\87\0E\0F\10\11\87\87\87\87\87\87\87\87\87\87\1A\1B\1C\87\87\87\87\87!\22&\88\87\8C\87\87\87\87\87\87\87\87\87\0B\87\0A\0B\87\04\87\87\87\04\87\87\87\87\87\08\09\0A\0B\87\87\87\87\87\87\87\0D\0E\0F\10\11\12\13\14\15\08\16\17\18\19\87\1A\1B\1C\87\1D\1E\87 !\22& \87\87\87\87%\87\87&\87\0B\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\1D\1E\87\0B\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\87\1E\87\04\8D\8D\8D\04\8D\8F\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\90\8E\91\8E\91\92\8E\8F\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\01\90\90\8E\8F\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\90\8E\91\8E\8F\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\8E\90\8E\91\8E\91\8E()'*'''''''+,-./0123(4567'89:';<'=>?@=\01'\02'A''@'\00", align 16
 @_ZL35_use_syllable_machine_index_offsets = internal unnamed_addr constant [127 x i16] [i16 0, i16 4, i16 62, i16 109, i16 156, i16 210, i16 246, i16 281, i16 316, i16 351, i16 385, i16 419, i16 421, i16 457, i16 493, i16 529, i16 544, i16 580, i16 621, i16 662, i16 703, i16 744, i16 787, i16 828, i16 871, i16 914, i16 957, i16 1004, i16 1019, i16 1068, i16 1098, i16 1128, i16 1175, i16 1229, i16 1265, i16 1300, i16 1335, i16 1370, i16 1404, i16 1438, i16 1440, i16 1476, i16 1512, i16 1548, i16 1563, i16 1599, i16 1640, i16 1681, i16 1722, i16 1763, i16 1806, i16 1847, i16 1890, i16 1933, i16 1976, i16 2023, i16 2038, i16 2053, i16 2102, i16 2104, i16 2107, i16 2119, i16 2166, i16 2213, i16 2267, i16 2303, i16 2338, i16 2373, i16 2408, i16 2442, i16 2476, i16 2478, i16 2514, i16 2550, i16 2586, i16 2601, i16 2637, i16 2678, i16 2719, i16 2760, i16 2801, i16 2844, i16 2885, i16 2928, i16 2971, i16 3014, i16 3061, i16 3076, i16 3091, i16 3140, i16 3142, i16 3189, i16 3243, i16 3279, i16 3314, i16 3349, i16 3384, i16 3418, i16 3452, i16 3454, i16 3490, i16 3526, i16 3562, i16 3577, i16 3613, i16 3654, i16 3695, i16 3736, i16 3777, i16 3820, i16 3861, i16 3904, i16 3947, i16 3990, i16 4037, i16 4052, i16 4101, i16 4113, i16 4116, i16 4173, i16 4203, i16 4233, i16 4239, i16 4282, i16 4321, i16 4361, i16 4403], align 16
@@ -608,11 +607,9 @@ _ZN11hb_buffer_t15unsafe_to_breakEjj.exit.i:      ; preds = %bb.af, %bb.ae, %bb.
   br label %bb.ag
 
 bb.ag:                                            ; preds = %.fold.split.i, %.lr.ph.i.i
-  %.126.i.lcssa.i = phi ptr [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11RD_mappings, %.lr.ph.i.i ], [ getelementptr inbounds nuw (i8, ptr @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11RD_mappings, i64 6), %.fold.split.i ] ; 2 uses
+  %4 = phi i32 [ 63247, %.lr.ph.i.i ], [ 63232, %.fold.split.i ] ; 2 uses
+  %5 = phi i32 [ 63642, %.lr.ph.i.i ], [ 63646, %.fold.split.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #59
-  %4 = getelementptr inbounds nuw i8, ptr %.126.i.lcssa.i, i64 2
-  %5 = load i16, ptr %4, align 2, !tbaa !3039
-  %6 = zext i16 %5 to i32                         ; 2 uses
   store i32 0, ptr %i.b, align 4, !tbaa !323
   %i.fu = load ptr, ptr %i.ee, align 8, !tbaa !637 ; 2 uses
   %i.fv = load ptr, ptr %i.ef, align 8, !tbaa !638
@@ -630,14 +627,11 @@ bb.ah:                                            ; preds = %bb.ag
 
 hb_font_get_glyph.exit.i.i:                       ; preds = %bb.ah, %bb.ag
   %i.gc = phi ptr [ %i.gb, %bb.ah ], [ null, %bb.ag ]
-  %i.gd = call noundef i32 %i.fz(ptr noundef nonnull align 8 dereferenceable(192) %2, ptr noundef %i.fv, i32 noundef %6, ptr noundef nonnull %i.b, ptr noundef %i.gc) #59, !inline_history !3023
+  %i.gd = call noundef i32 %i.fz(ptr noundef nonnull align 8 dereferenceable(192) %2, ptr noundef %i.fv, i32 noundef %4, ptr noundef nonnull %i.b, ptr noundef %i.gc) #59, !inline_history !3023
   %.not18.i.i = icmp eq i32 %i.gd, 0
   br i1 %.not18.i.i, label %bb.ai, label %.loopexit.sink.split.i.i
 
 bb.ai:                                            ; preds = %hb_font_get_glyph.exit.i.i
-  %7 = getelementptr inbounds nuw i8, ptr %.126.i.lcssa.i, i64 4
-  %8 = load i16, ptr %7, align 2, !tbaa !3040
-  %9 = zext i16 %8 to i32                         ; 2 uses
   store i32 0, ptr %i.b, align 4, !tbaa !323
   %i.ge = load ptr, ptr %i.ee, align 8, !tbaa !637 ; 2 uses
   %i.gf = load ptr, ptr %i.ef, align 8, !tbaa !638
@@ -655,13 +649,13 @@ bb.aj:                                            ; preds = %bb.ai
 
 hb_font_get_glyph.exit21.i.i:                     ; preds = %bb.aj, %bb.ai
   %i.gm = phi ptr [ %i.gl, %bb.aj ], [ null, %bb.ai ]
-  %i.gn = call noundef i32 %i.gj(ptr noundef nonnull align 8 dereferenceable(192) %2, ptr noundef %i.gf, i32 noundef %9, ptr noundef nonnull %i.b, ptr noundef %i.gm) #59, !inline_history !3023
+  %i.gn = call noundef i32 %i.gj(ptr noundef nonnull align 8 dereferenceable(192) %2, ptr noundef %i.gf, i32 noundef %5, ptr noundef nonnull %i.b, ptr noundef %i.gm) #59, !inline_history !3023
   %.not19.i.i = icmp eq i32 %i.gn, 0
-  %spec.select.i.i = select i1 %.not19.i.i, i32 %i.ft, i32 %9
+  %spec.select.i.i = select i1 %.not19.i.i, i32 %i.ft, i32 %5
   br label %.loopexit.sink.split.i.i
 
 .loopexit.sink.split.i.i:                         ; preds = %hb_font_get_glyph.exit21.i.i, %hb_font_get_glyph.exit.i.i
-  %.116.ph.i.i = phi i32 [ %6, %hb_font_get_glyph.exit.i.i ], [ %spec.select.i.i, %hb_font_get_glyph.exit21.i.i ]
+  %.116.ph.i.i = phi i32 [ %4, %hb_font_get_glyph.exit.i.i ], [ %spec.select.i.i, %hb_font_get_glyph.exit21.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #59
   br label %_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit.i
 
@@ -671,32 +665,30 @@ _ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit.i: ; preds = %.loopexit.sink
   br label %bb.at
 
 bb.ak:                                            ; preds = %_ZN11hb_buffer_t15unsafe_to_breakEjj.exit.i
-  %i.go = load i32, ptr %i.eg, align 4, !tbaa !636 ; 5 uses
-  switch i32 %i.fk, label %unreachable.i.i.a [
+  %i.go = load i32, ptr %i.eg, align 4, !tbaa !636 ; 4 uses
+  switch i32 %i.fk, label %bb.an [
     i32 0, label %_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit61.i
-    i32 1, label %bb.an
-    i32 3, label %bb.al
-    i32 2, label %bb.am
+    i32 1, label %bb.al
+    i32 3, label %bb.am
+    i32 2, label %unreachable.i.i.a
   ]
 
-bb.al:                                            ; preds = %bb.ak
-  br label %bb.an
+bb.al:                                            ; preds = %unreachable.i.i.a, %bb.am, %bb.ak
+  %.126.i49.i.ph = phi ptr [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SD_mappings, %bb.ak ], [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE12SDL_mappings, %bb.am ], [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SL_mappings, %unreachable.i.i.a ]
+  br label %.lr.ph.i48.i
 
 bb.am:                                            ; preds = %bb.ak
-  br label %bb.an
+  br label %bb.al
 
 unreachable.i.i.a:                                ; preds = %bb.ak
+  br label %bb.al
+
+bb.an:                                            ; preds = %bb.ak
   unreachable
 
-bb.an:                                            ; preds = %bb.am, %bb.al, %bb.ak
-  %.014.i.i = phi ptr [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SD_mappings, %bb.ak ], [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE11SL_mappings, %bb.am ], [ @_ZZL14thai_pua_shapej13thai_action_tP9hb_font_tE12SDL_mappings, %bb.al ] ; 2 uses
-  %10 = load i16, ptr %.014.i.i, align 16, !tbaa !3041 ; 2 uses
-  %.not25.i.i = icmp eq i16 %10, 0
-  br i1 %.not25.i.i, label %_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit61.i, label %.lr.ph.i48.i
-
-.lr.ph.i48.i:                                     ; preds = %bb.an, %bb.as
-  %i.gp = phi i16 [ %i.ht, %bb.as ], [ %10, %bb.an ]
-  %.126.i49.i = phi ptr [ %i.hs, %bb.as ], [ %.014.i.i, %bb.an ] ; 3 uses
+.lr.ph.i48.i:                                     ; preds = %bb.al, %bb.as
+  %i.gp = phi i16 [ %i.ht, %bb.as ], [ 3656, %bb.al ]
+  %.126.i49.i = phi ptr [ %i.hs, %bb.as ], [ %.126.i49.i.ph, %bb.al ] ; 3 uses
   %i.gq = zext i16 %i.gp to i32
   %i.gr = icmp eq i32 %i.go, %i.gq
   br i1 %i.gr, label %bb.ao, label %bb.as
@@ -764,8 +756,8 @@ bb.as:                                            ; preds = %.lr.ph.i48.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #59
   br label %_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit61.i
 
-_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit61.i: ; preds = %bb.as, %.loopexit.sink.split.i55.i, %bb.an, %bb.ak
-  %.116.i51.i = phi i32 [ %i.go, %bb.ak ], [ %i.go, %bb.an ], [ %.116.ph.i56.i, %.loopexit.sink.split.i55.i ], [ %i.go, %bb.as ]
+_ZL14thai_pua_shapej13thai_action_tP9hb_font_t.exit61.i: ; preds = %bb.as, %.loopexit.sink.split.i55.i, %bb.ak
+  %.116.i51.i = phi i32 [ %i.go, %bb.ak ], [ %.116.ph.i56.i, %.loopexit.sink.split.i55.i ], [ %i.go, %bb.as ]
   store i32 %.116.i51.i, ptr %i.eg, align 4, !tbaa !636
   br label %bb.at
 

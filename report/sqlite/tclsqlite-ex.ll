@@ -206,7 +206,7 @@ bb.dm:                                            ; preds = %bb.dl
   br label %.critedge1183
 
 bb.dn:                                            ; preds = %bb.dl, %bb.dk, %bb.dj, %bb.di, %bb.dh, %bb.dg, %bb.df, %bb.de, %bb.dd, %bb.dc, %bb.db, %bb.da, %bb.cz, %bb.cy, %bb.cx, %bb.cw
-  %.lcssa1451 = phi i64 [ 0, %bb.cw ], [ 1, %bb.cx ], [ 2, %bb.cy ], [ 3, %bb.cz ], [ 4, %bb.da ], [ 5, %bb.db ], [ 6, %bb.dc ], [ 7, %bb.dd ], [ 8, %bb.de ], [ 9, %bb.df ], [ 10, %bb.dg ], [ 11, %bb.dh ], [ 12, %bb.di ], [ 13, %bb.dj ], [ 14, %bb.dk ], [ 15, %bb.dl ]
+  %6 = phi i32 [ 1010, %bb.cw ], [ 1014, %bb.cx ], [ 1013, %bb.cy ], [ 1002, %bb.cz ], [ 1007, %bb.da ], [ 1003, %bb.db ], [ 1015, %bb.dc ], [ 1004, %bb.dd ], [ 1012, %bb.de ], [ 1016, %bb.df ], [ 1005, %bb.dg ], [ 1006, %bb.dh ], [ 1009, %bb.di ], [ 1008, %bb.dj ], [ 1017, %bb.dk ], [ 1011, %bb.dl ]
   %i.qj = icmp eq i32 %2, 4
   br i1 %i.qj, label %bb.do, label %bb.dp
 
@@ -227,10 +227,7 @@ bb.do:                                            ; preds = %bb.dn
 bb.dp:                                            ; preds = %._crit_edge1501, %bb.dn
   %i.qq = phi i32 [ %.pre1502.a, %._crit_edge1501 ], [ -1, %bb.dn ]
   %i.qr = load ptr, ptr %0, align 8, !tbaa !117
-  %6 = getelementptr inbounds nuw [16 x i8], ptr @DbObjCmd.aDbConfig, i64 %.lcssa1451
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %8 = load i32, ptr %7, align 8, !tbaa !361
-  %i.qs = call i32 (ptr, i32, ...) @sqlite3_db_config(ptr noundef %i.qr, i32 noundef %8, i32 noundef %i.qq, ptr noundef nonnull %i.m) #20 ; 0 uses
+  %i.qs = call i32 (ptr, i32, ...) @sqlite3_db_config(ptr noundef %i.qr, i32 noundef %6, i32 noundef %i.qq, ptr noundef nonnull %i.m) #20 ; 0 uses
   %i.qt = load ptr, ptr @tclStubsPtr, align 8, !tbaa !98
   %i.qu = getelementptr inbounds nuw i8, ptr %i.qt, i64 432
   %i.qv = load ptr, ptr %i.qu, align 8, !tbaa !150
@@ -577,8 +574,8 @@ bb.eo:                                            ; preds = %bb.em
   %i.wt = getelementptr inbounds nuw i8, ptr %i.ws, i64 1376
   %i.wu = load ptr, ptr %i.wt, align 8, !tbaa !367
   %i.wv = call i32 %i.wu(ptr noundef nonnull %i.vr, ptr noundef nonnull %i.wn) #20
-  %9 = icmp sgt i32 %i.wv, -1
-  br i1 %9, label %.lr.ph1447, label %.loopexit1332
+  %7 = icmp slt i32 %i.wv, 0
+  br i1 %7, label %.loopexit1332, label %.lr.ph1447
 
 .lr.ph1447:                                       ; preds = %bb.eo
   %i.ww = icmp sgt i32 %i.to, 0
@@ -739,11 +736,12 @@ bb.fb:                                            ; preds = %._crit_edge1444
   %i.zb = getelementptr inbounds nuw i8, ptr %i.za, i64 1376
   %i.zc = load ptr, ptr %i.zb, align 8, !tbaa !367
   %i.zd = call i32 %i.zc(ptr noundef nonnull %i.vr, ptr noundef nonnull %i.wn) #20
-  %10 = icmp sgt i32 %i.zd, -1
-  br i1 %10, label %bb.ep, label %.loopexit1332
+  %8 = icmp slt i32 %i.zd, 0
+  br i1 %8, label %.loopexit1332, label %bb.ep
 
 .loopexit1332:                                    ; preds = %bb.fb, %bb.eo, %.thread1250
-  %.2951 = phi ptr [ @.str.243, %.thread1250 ], [ @.str.241, %bb.eo ], [ @.str.241, %bb.fb ] ; 2 uses
+  %9 = phi i1 [ false, %.thread1250 ], [ true, %bb.eo ], [ true, %bb.fb ]
+  %.2951 = phi ptr [ @.str.243, %.thread1250 ], [ @.str.241, %bb.eo ], [ @.str.241, %bb.fb ]
   %.1948 = phi i32 [ %i.wy, %.thread1250 ], [ 0, %bb.eo ], [ %i.wy, %bb.fb ] ; 2 uses
   %i.ze = load i32, ptr %i.wn, align 8, !tbaa !143 ; 2 uses
   %i.zf = add nsw i32 %i.ze, -1
@@ -768,9 +766,7 @@ bb.fd:                                            ; preds = %bb.fc, %.loopexit13
   %i.zp = call i32 @sqlite3_finalize(ptr noundef %i.zo) #20 ; 0 uses
   %i.zq = load ptr, ptr %0, align 8, !tbaa !117
   %i.zr = call i32 @sqlite3_exec(ptr noundef %i.zq, ptr noundef nonnull %.2951, ptr noundef null, ptr noundef null, ptr noundef null) #20 ; 0 uses
-  %11 = load i8, ptr %.2951, align 1, !tbaa !29
-  %12 = icmp eq i8 %11, 67
-  br i1 %12, label %bb.fe, label %bb.ff
+  br i1 %9, label %bb.fe, label %bb.ff
 
 bb.fe:                                            ; preds = %bb.fd
   %i.zs = load ptr, ptr @tclStubsPtr, align 8, !tbaa !98

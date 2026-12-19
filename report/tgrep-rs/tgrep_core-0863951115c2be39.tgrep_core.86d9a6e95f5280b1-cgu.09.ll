@@ -202,11 +202,11 @@ bb.f:                                             ; preds = %bb.e
           to label %bb.h unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.g:                                             ; preds = %bb.e
+  %. = select i1 %.not114, i64 3544421246975493972, i64 3616478841013421908
   %i.ac = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.ad = load ptr, ptr %i.ac, align 8, !nonnull !5, !noundef !5
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 %i.x
-  %6 = select i1 %.not114, i64 3544421246975493972, i64 3616478841013421908
-  store i64 %6, ptr %i.ae, align 1
+  store i64 %., ptr %i.ae, align 1
   %i.af = add nuw i64 %i.x, 8                     ; 2 uses
   store i64 %i.af, ptr %i.w, align 8
   br label %bb.j

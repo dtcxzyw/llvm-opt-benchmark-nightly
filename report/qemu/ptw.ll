@@ -143,7 +143,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 declare void @g_assertion_message_expr(ptr noundef, ptr noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind sspstrong uwtable
-define dso_local zeroext i8 @round_down_to_parange_bit_size(i8 noundef zeroext %0) local_unnamed_addr #0 {
+define dso_local zeroext range(i8 32, 53) i8 @round_down_to_parange_bit_size(i8 noundef zeroext %0) local_unnamed_addr #0 {
 bb.a:
   %.not.i = icmp ult i8 %0, 52
   br i1 %.not.i, label %bb.b, label %round_down_to_parange_index.exit
@@ -177,10 +177,8 @@ bb.h:                                             ; preds = %bb.g
   unreachable
 
 round_down_to_parange_index.exit:                 ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g
-  %.0712.lcssa.i = phi i64 [ 6, %bb.a ], [ 5, %bb.b ], [ 4, %bb.c ], [ 3, %bb.d ], [ 2, %bb.e ], [ 1, %bb.f ], [ 0, %bb.g ]
-  %1 = getelementptr inbounds nuw i8, ptr @pamax_map, i64 %.0712.lcssa.i
-  %2 = load i8, ptr %1, align 1
-  ret i8 %2
+  %1 = phi i8 [ 52, %bb.a ], [ 48, %bb.b ], [ 44, %bb.c ], [ 42, %bb.d ], [ 40, %bb.e ], [ 36, %bb.f ], [ 32, %bb.g ]
+  ret i8 %1
 }
 
 ; Function Attrs: nounwind sspstrong uwtable

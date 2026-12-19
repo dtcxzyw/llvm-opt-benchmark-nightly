@@ -205,6 +205,7 @@ bb.d:                                             ; preds = %bb.b
   %i.ag = icmp slt i32 %i.z, 1                    ; 2 uses
   %i.ah = sub nsw i32 1, %i.z
   %spec.select = select i1 %i.ag, i32 %i.ah, i32 %i.aa ; 4 uses
+  %spec.select67 = select i1 %i.ag, i16 11621, i16 11109
   %.not = icmp ne i64 %i.v, 1                     ; 3 uses
   %i.ai = add nsw i32 %.lobit, %i.w
   %i.aj = zext i1 %.not to i32
@@ -318,8 +319,7 @@ bb.k:                                             ; preds = %bb.g
 
 bb.l:                                             ; preds = %bb.k, %_ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i.exit
   %.161 = phi ptr [ %i.cd, %_ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i.exit ], [ %i.ci, %bb.k ] ; 3 uses
-  %6 = select i1 %i.ag, i16 11621, i16 11109
-  store i16 %6, ptr %.161, align 1
+  store i16 %spec.select67, ptr %.161, align 1
   %i.cj = getelementptr inbounds nuw i8, ptr %.161, i64 2 ; 2 uses
   br i1 %i.al, label %bb.m, label %bb.n
 
@@ -722,6 +722,7 @@ bb.d:                                             ; preds = %bb.b
   %i.ai = icmp slt i32 %i.ab, 1                   ; 2 uses
   %i.aj = sub nsw i32 1, %i.ab
   %spec.select = select i1 %i.ai, i32 %i.aj, i32 %i.ac ; 4 uses
+  %spec.select67 = select i1 %i.ai, i16 11621, i16 11109
   %.not = icmp ne i32 %i.aa, 1                    ; 3 uses
   %i.ak = add nsw i32 %i.aa, %i.d
   %i.al = zext i1 %.not to i32
@@ -833,8 +834,7 @@ bb.k:                                             ; preds = %bb.g
 
 bb.l:                                             ; preds = %bb.k, %_ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i.exit
   %.161 = phi ptr [ %i.cd, %_ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i.exit ], [ %i.ci, %bb.k ] ; 3 uses
-  %6 = select i1 %i.ai, i16 11621, i16 11109
-  store i16 %6, ptr %.161, align 1
+  store i16 %spec.select67, ptr %.161, align 1
   %i.cj = getelementptr inbounds nuw i8, ptr %.161, i64 2 ; 2 uses
   br i1 %i.an, label %bb.m, label %bb.n
 

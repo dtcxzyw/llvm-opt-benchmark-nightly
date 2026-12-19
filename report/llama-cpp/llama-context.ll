@@ -205,11 +205,9 @@ _ZNSt10unique_ptrI19llama_io_write_hostSt14default_deleteIS0_EED2Ev.exit: ; pred
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt10unique_ptrI19llama_io_write_hostSt14default_deleteIS0_EED2Ev.exit, %_ZNSt10unique_ptrI21llama_io_write_deviceSt14default_deleteIS0_EED2Ev.exit
-  %i.y = phi ptr [ getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTV19llama_io_write_host, i64 16), %_ZNSt10unique_ptrI19llama_io_write_hostSt14default_deleteIS0_EED2Ev.exit ], [ getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTV21llama_io_write_device, i64 16), %_ZNSt10unique_ptrI21llama_io_write_deviceSt14default_deleteIS0_EED2Ev.exit ]
+  %i.y = phi ptr [ @_ZN19llama_io_write_host5writeEPKvm, %_ZNSt10unique_ptrI19llama_io_write_hostSt14default_deleteIS0_EED2Ev.exit ], [ @_ZN21llama_io_write_device5writeEPKvm, %_ZNSt10unique_ptrI21llama_io_write_deviceSt14default_deleteIS0_EED2Ev.exit ]
   %.sroa.028.0 = phi ptr [ %i.u, %_ZNSt10unique_ptrI19llama_io_write_hostSt14default_deleteIS0_EED2Ev.exit ], [ %i.p, %_ZNSt10unique_ptrI21llama_io_write_deviceSt14default_deleteIS0_EED2Ev.exit ] ; 10 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.y, i64 16
-  %8 = load ptr, ptr %7, align 8
-  invoke void %8(ptr noundef nonnull align 8 dereferenceable(8) %.sroa.028.0, ptr noundef nonnull @_ZL8io_magic, i64 noundef 4)
+  invoke void %i.y(ptr noundef nonnull align 8 dereferenceable(8) %.sroa.028.0, ptr noundef nonnull @_ZL8io_magic, i64 noundef 4)
           to label %bb.e unwind label %bb.h
 
 bb.e:                                             ; preds = %bb.d

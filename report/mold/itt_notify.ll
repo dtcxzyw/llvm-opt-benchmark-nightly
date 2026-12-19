@@ -14,8 +14,6 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.__pthread_mutex_s = type { i32, i32, i32, i32, i32, i16, i16, %struct.__pthread_internal_list }
 %struct.__pthread_internal_list = type { ptr, ptr }
 %struct.___itt_domain = type { i32, ptr, ptr, i32, ptr, ptr }
-%struct.___itt_group_list = type { i32, ptr }
-%struct.___itt_group_alias = type { ptr, i32 }
 %struct.___itt_id = type { i64, i64, i64 }
 %union.pthread_mutexattr_t = type { i32 }
 %struct.__va_list_tag = type { i32, i32, ptr, ptr }
@@ -343,27 +341,8 @@ target triple = "x86_64-pc-linux-gnu"
 @_ZZL17__itt_get_env_varPKcE8env_buff = internal global [4086 x i8] zeroinitializer, align 16
 @_ZZL17__itt_get_env_varPKcE9env_value = internal unnamed_addr global ptr @_ZZL17__itt_get_env_varPKcE8env_buff, align 8
 @.str.159 = private unnamed_addr constant [23 x i8] c"INTEL_ITTNOTIFY_GROUPS\00", align 1
-@_ZL10group_list = internal unnamed_addr constant [17 x %struct.___itt_group_list] [%struct.___itt_group_list { i32 -1, ptr @.str.161 }, %struct.___itt_group_list { i32 2, ptr @.str.162 }, %struct.___itt_group_list { i32 4, ptr @.str.163 }, %struct.___itt_group_list { i32 8, ptr @.str.164 }, %struct.___itt_group_list { i32 16, ptr @.str.165 }, %struct.___itt_group_list { i32 32, ptr @.str.166 }, %struct.___itt_group_list { i32 64, ptr @.str.167 }, %struct.___itt_group_list { i32 128, ptr @.str.168 }, %struct.___itt_group_list { i32 256, ptr @.str.169 }, %struct.___itt_group_list { i32 512, ptr @.str.170 }, %struct.___itt_group_list { i32 1024, ptr @.str.171 }, %struct.___itt_group_list { i32 2048, ptr @.str.172 }, %struct.___itt_group_list { i32 4096, ptr @.str.173 }, %struct.___itt_group_list { i32 8192, ptr @.str.174 }, %struct.___itt_group_list { i32 16384, ptr @.str.175 }, %struct.___itt_group_list { i32 32768, ptr @.str.176 }, %struct.___itt_group_list zeroinitializer], align 16
-@_ZL11group_alias = internal unnamed_addr constant [4 x %struct.___itt_group_alias] [%struct.___itt_group_alias { ptr @.str.177, i32 30 }, %struct.___itt_group_alias { ptr @.str.178, i32 8254 }, %struct.___itt_group_alias zeroinitializer, %struct.___itt_group_alias { ptr @_ZL11api_version, i32 0 }], align 16
-@.str.161 = private unnamed_addr constant [4 x i8] c"all\00", align 1
-@.str.162 = private unnamed_addr constant [8 x i8] c"control\00", align 1
-@.str.163 = private unnamed_addr constant [7 x i8] c"thread\00", align 1
-@.str.164 = private unnamed_addr constant [5 x i8] c"mark\00", align 1
-@.str.165 = private unnamed_addr constant [5 x i8] c"sync\00", align 1
-@.str.166 = private unnamed_addr constant [6 x i8] c"fsync\00", align 1
-@.str.167 = private unnamed_addr constant [4 x i8] c"jit\00", align 1
-@.str.168 = private unnamed_addr constant [6 x i8] c"model\00", align 1
-@.str.169 = private unnamed_addr constant [8 x i8] c"counter\00", align 1
-@.str.170 = private unnamed_addr constant [6 x i8] c"frame\00", align 1
-@.str.171 = private unnamed_addr constant [7 x i8] c"stitch\00", align 1
-@.str.172 = private unnamed_addr constant [5 x i8] c"heap\00", align 1
-@.str.173 = private unnamed_addr constant [10 x i8] c"structure\00", align 1
-@.str.174 = private unnamed_addr constant [9 x i8] c"suppress\00", align 1
-@.str.175 = private unnamed_addr constant [7 x i8] c"arrays\00", align 1
-@.str.176 = private unnamed_addr constant [7 x i8] c"module\00", align 1
 @.str.177 = private unnamed_addr constant [17 x i8] c"KMP_FOR_TPROFILE\00", align 1
 @.str.178 = private unnamed_addr constant [15 x i8] c"KMP_FOR_TCHECK\00", align 1
-@_ZL11api_version = internal constant [52 x i8] c"ITT-API-Version 3.26.3 (20250807)\00\0A@(#) $Revision$\0A\00", align 16
 @.str.179 = private unnamed_addr constant [16 x i8] c"libittnotify.so\00", align 1
 
 ; Function Attrs: mustprogress sspstrong uwtable
@@ -766,8 +745,7 @@ bb.an:                                            ; preds = %bb.am
   br i1 %.not43.15.i, label %bb.ao, label %.loopexit62.i
 
 bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.al, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i
-  %.lcssa89.i = phi ptr [ @_ZL10group_list, %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 16), %bb.z ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 32), %bb.aa ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 48), %bb.ab ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 64), %bb.ac ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 80), %bb.ad ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 96), %bb.ae ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 112), %bb.af ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 128), %bb.ag ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 144), %bb.ah ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 160), %bb.ai ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 176), %bb.aj ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 192), %bb.ak ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 208), %bb.al ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 224), %bb.am ], [ getelementptr inbounds nuw (i8, ptr @_ZL10group_list, i64 240), %bb.an ]
-  %3 = load i32, ptr %.lcssa89.i, align 16, !tbaa !127
+  %3 = phi i32 [ -1, %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.i ], [ 2, %bb.z ], [ 4, %bb.aa ], [ 8, %bb.ab ], [ 16, %bb.ac ], [ 32, %bb.ad ], [ 64, %bb.ae ], [ 128, %bb.af ], [ 256, %bb.ag ], [ 512, %bb.ah ], [ 1024, %bb.ai ], [ 2048, %bb.aj ], [ 4096, %bb.ak ], [ 8192, %bb.al ], [ 16384, %bb.am ], [ 32768, %bb.an ]
   %i.fl = or i32 %3, %.026.i105
   br label %.loopexit62.i
 
@@ -797,7 +775,7 @@ bb.aq:                                            ; preds = %bb.ap
   br label %bb.as
 
 bb.ar:                                            ; preds = %bb.at, %bb.ap
-  %.lcssa81.i = phi ptr [ @_ZL11group_alias, %bb.ap ], [ getelementptr inbounds nuw (i8, ptr @_ZL11group_alias, i64 16), %bb.at ]
+  %4 = phi i32 [ 30, %bb.ap ], [ 8254, %bb.at ]
   %.lcssa79.i = phi ptr [ %i.al, %bb.ap ], [ %i.fz, %bb.at ]
   %.lcssa78.i = phi i64 [ %i.fn, %bb.ap ], [ %i.ga, %bb.at ] ; 2 uses
   %.lcssa77.i = phi ptr [ %i.fo, %bb.ap ], [ %i.gb, %bb.at ]
@@ -817,8 +795,6 @@ bb.ar:                                            ; preds = %bb.at, %bb.ap
   %i.fx = getelementptr i8, ptr %i.fv, i64 %.lcssa78.i
   %i.fy = getelementptr i8, ptr %i.fx, i64 1
   store ptr %i.fy, ptr @_ZZL17__itt_get_env_varPKcE9env_value, align 8, !tbaa !77
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa81.i, i64 8
-  %5 = load i32, ptr %4, align 8, !tbaa !129
   br label %_ZL16__itt_get_groupsv.exit
 
 bb.as:                                            ; preds = %bb.aq, %_ZL17__itt_get_env_varPKc.exit.i
@@ -840,7 +816,7 @@ bb.au:                                            ; preds = %bb.at
   br label %_ZL16__itt_get_groupsv.exit
 
 _ZL16__itt_get_groupsv.exit:                      ; preds = %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.thread.i, %bb.ar, %bb.as, %bb.au
-  %.030.i = phi i32 [ %spec.select.11.i, %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.thread.i ], [ %5, %bb.ar ], [ 0, %bb.au ], [ 0, %bb.as ] ; 2 uses
+  %.030.i = phi i32 [ %spec.select.11.i, %_ZL12__itt_fsplitPKcS0_PS0_Pi.exit.thread.i ], [ %4, %bb.ar ], [ 0, %bb.au ], [ 0, %bb.as ] ; 2 uses
   %i.gf = icmp ne ptr @dlopen, null
   %i.gg = icmp ne ptr @dlsym, null
   %or.cond14 = and i1 %i.gf, %i.gg
@@ -889,7 +865,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax
   %i.gp = phi ptr [ %i.hq, %bb.bd ], [ %i.go, %.lr.ph109.preheader ]
   %i.gq = phi ptr [ %i.hp, %bb.bd ], [ %i.gn, %.lr.ph109.preheader ] ; 3 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %i.gq, i64 32
-  %i.gs = load i32, ptr %i.gr, align 8, !tbaa !130
+  %i.gs = load i32, ptr %i.gr, align 8, !tbaa !126
   %.reass.reass = and i32 %i.gs, %invariant.op
   %.not83 = icmp eq i32 %.reass.reass, 0
   br i1 %.not83, label %bb.bc, label %bb.ba
@@ -1050,7 +1026,7 @@ bb.bl:                                            ; preds = %bb.bj, %bb.bk, %bb.
 
 bb.bm:                                            ; preds = %.lr.ph113
   %i.je = getelementptr inbounds nuw i8, ptr %i.iy, i64 32
-  %i.jf = load i32, ptr %i.je, align 8, !tbaa !130
+  %i.jf = load i32, ptr %i.je, align 8, !tbaa !126
   %i.jg = and i32 %i.jf, %1
   %.not86 = icmp eq i32 %i.jg, 0
   br i1 %.not86, label %bb.bn, label %._crit_edge114
@@ -1154,7 +1130,7 @@ bb.a:
   tail call void @free(ptr noundef %i.d) #17
   tail call void @free(ptr noundef nonnull %.035) #17
   %.not = icmp eq ptr %i.c, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !131
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !127
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 152), align 8, !tbaa !46
@@ -1171,7 +1147,7 @@ bb.a:
   tail call void @free(ptr noundef %i.i) #17
   tail call void @free(ptr noundef nonnull %.02737) #17
   %.not30 = icmp eq ptr %i.g, null
-  br i1 %.not30, label %._crit_edge40, label %.lr.ph39, !llvm.loop !132
+  br i1 %.not30, label %._crit_edge40, label %.lr.ph39, !llvm.loop !128
 
 ._crit_edge40:                                    ; preds = %.lr.ph39, %._crit_edge
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 144), align 8, !tbaa !36
@@ -1190,7 +1166,7 @@ bb.a:
   tail call void @free(ptr noundef %i.o) #17
   tail call void @free(ptr noundef nonnull %.02942) #17
   %.not31 = icmp eq ptr %i.l, null
-  br i1 %.not31, label %._crit_edge45, label %.lr.ph44, !llvm.loop !133
+  br i1 %.not31, label %._crit_edge45, label %.lr.ph44, !llvm.loop !129
 
 ._crit_edge45:                                    ; preds = %.lr.ph44, %._crit_edge40
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 168), align 8, !tbaa !57
@@ -1207,7 +1183,7 @@ bb.a:
   tail call void @free(ptr noundef %i.t) #17
   tail call void @free(ptr noundef nonnull %.02847) #17
   %.not32 = icmp eq ptr %i.r, null
-  br i1 %.not32, label %._crit_edge50, label %.lr.ph49, !llvm.loop !134
+  br i1 %.not32, label %._crit_edge50, label %.lr.ph49, !llvm.loop !130
 
 ._crit_edge50:                                    ; preds = %.lr.ph49, %._crit_edge45
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 184), align 8, !tbaa !61
@@ -1224,7 +1200,7 @@ bb.a:
   tail call void @free(ptr noundef %i.y) #17
   tail call void @free(ptr noundef nonnull %.02652) #17
   %.not33 = icmp eq ptr %i.w, null
-  br i1 %.not33, label %._crit_edge55, label %.lr.ph54, !llvm.loop !135
+  br i1 %.not33, label %._crit_edge55, label %.lr.ph54, !llvm.loop !131
 
 ._crit_edge55:                                    ; preds = %.lr.ph54, %._crit_edge50
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 192), align 8, !tbaa !67
@@ -1337,7 +1313,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.r = tail call i32 @sched_yield() #17         ; 0 uses
   %i.s = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 40), align 8, !tbaa !29
   %.not27 = icmp eq i64 %i.s, 0
-  br i1 %.not27, label %.lr.ph, label %.loopexit, !llvm.loop !136
+  br i1 %.not27, label %.lr.ph, label %.loopexit, !llvm.loop !132
 
 .loopexit:                                        ; preds = %.lr.ph, %.preheader, %bb.l, %bb.b
   %i.t = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 56)) #17 ; 0 uses
@@ -1452,7 +1428,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.r = tail call i32 @sched_yield() #17         ; 0 uses
   %i.s = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 40), align 8, !tbaa !29
   %.not31 = icmp eq i64 %i.s, 0
-  br i1 %.not31, label %.lr.ph, label %.loopexit, !llvm.loop !137
+  br i1 %.not31, label %.lr.ph, label %.loopexit, !llvm.loop !133
 
 .thread:                                          ; preds = %bb.a
   tail call fastcc void @_ZL30__itt_free_allocated_resourcesv()
@@ -1580,7 +1556,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.s = tail call i32 @sched_yield() #17         ; 0 uses
   %i.t = load volatile i64, ptr getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 40), align 8, !tbaa !29
   %.not18 = icmp eq i64 %i.t, 0
-  br i1 %.not18, label %.lr.ph, label %.loopexit, !llvm.loop !138
+  br i1 %.not18, label %.lr.ph, label %.loopexit, !llvm.loop !134
 
 .loopexit:                                        ; preds = %.lr.ph, %.preheader, %bb.l, %bb.b
   %i.u = call i32 @pthread_mutex_lock(ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__itt__ittapi_global, i64 56)) #17 ; 0 uses
@@ -1592,12 +1568,12 @@ bb.m:                                             ; preds = %.loopexit, %bb.a
   br i1 %i.w, label %bb.n, label %bb.r
 
 bb.n:                                             ; preds = %bb.m
-  %i.x = call ptr @getenv(ptr noundef nonnull @.str.158) #17, !inline_history !139 ; 3 uses
+  %i.x = call ptr @getenv(ptr noundef nonnull @.str.158) #17, !inline_history !135 ; 3 uses
   %.not29.i.i = icmp eq ptr %i.x, null
   br i1 %.not29.i.i, label %_ZL18__itt_get_lib_namev.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.y = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.x) #18, !inline_history !139 ; 4 uses
+  %i.y = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.x) #18, !inline_history !135 ; 4 uses
   %i.z = load ptr, ptr @_ZZL17__itt_get_env_varPKcE9env_value, align 8, !tbaa !77 ; 2 uses
   %i.aa = ptrtoint ptr %i.z to i64                ; 3 uses
   %i.ab = sub i64 add (i64 ptrtoint (ptr @_ZZL17__itt_get_env_varPKcE8env_buff to i64), i64 4086), %i.aa
@@ -1606,7 +1582,7 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.o
   %i.ac = sub i64 add (i64 ptrtoint (ptr @_ZZL17__itt_get_env_varPKcE8env_buff to i64), i64 4085), %i.aa
-  call void (i32, ...) @_ZL18__itt_report_erroriz(i32 noundef 5, ptr noundef nonnull @.str.158, i64 noundef %i.y, i64 noundef %i.ac), !inline_history !139
+  call void (i32, ...) @_ZL18__itt_report_erroriz(i32 noundef 5, ptr noundef nonnull @.str.158, i64 noundef %i.y, i64 noundef %i.ac), !inline_history !135
   br label %_ZL18__itt_get_lib_namev.exit
 
 bb.q:                                             ; preds = %bb.o
@@ -1829,18 +1805,14 @@ attributes #20 = { nounwind willreturn memory(none) }
 !123 = distinct !{!123, !30}
 !124 = distinct !{!124, !30}
 !125 = distinct !{!125, !30}
-!126 = !{!"_ZTS17___itt_group_list", !71, i64 0, !31, i64 8}
-!127 = !{!126, !71, i64 0}
-!128 = !{!"_ZTS18___itt_group_alias", !31, i64 0, !71, i64 8}
-!129 = !{!128, !71, i64 8}
-!130 = !{!72, !71, i64 32}
+!126 = !{!72, !71, i64 32}
+!127 = distinct !{!127, !30}
+!128 = distinct !{!128, !30}
+!129 = distinct !{!129, !30}
+!130 = distinct !{!130, !30}
 !131 = distinct !{!131, !30}
 !132 = distinct !{!132, !30}
 !133 = distinct !{!133, !30}
 !134 = distinct !{!134, !30}
-!135 = distinct !{!135, !30}
-!136 = distinct !{!136, !30}
-!137 = distinct !{!137, !30}
-!138 = distinct !{!138, !30}
-!139 = distinct !{ptr @_ZL18__itt_get_lib_namev, null}
+!135 = distinct !{ptr @_ZL18__itt_get_lib_namev, null}
 end_hunk_1

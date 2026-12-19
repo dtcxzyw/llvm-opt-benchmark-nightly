@@ -61,7 +61,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.33 = private unnamed_addr constant [21 x i8] c"ati-linear-aperture0\00", align 1
 @.str.34 = private unnamed_addr constant [9 x i8] c"rage128p\00", align 1
 @.str.35 = private unnamed_addr constant [6 x i8] c"rv100\00", align 1
-@ati_model_aliases = internal unnamed_addr constant [2 x { ptr, i16, [6 x i8] }] [{ ptr, i16, [6 x i8] } { ptr @.str.34, i16 20550, [6 x i8] zeroinitializer }, { ptr, i16, [6 x i8] } { ptr @.str.35, i16 20825, [6 x i8] zeroinitializer }], align 16
 @__func__.DEVICE = private unnamed_addr constant [7 x i8] c"DEVICE\00", align 1
 @.str.37 = private unnamed_addr constant [10 x i8] c"i2c-slave\00", align 1
 @.str.38 = private unnamed_addr constant [47 x i8] c"/opt-bench/work/qemu/qemu/include/hw/i2c/i2c.h\00", align 1
@@ -215,11 +214,9 @@ bb.b:                                             ; preds = %.preheader.1
   br label %bb.d
 
 bb.c:                                             ; preds = %.preheader.1, %.preheader.preheader
-  %.lcssa = phi ptr [ @ati_model_aliases, %.preheader.preheader ], [ getelementptr inbounds nuw (i8, ptr @ati_model_aliases, i64 16), %.preheader.1 ]
-  %2 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %3 = load i16, ptr %2, align 8
+  %2 = phi i16 [ 20550, %.preheader.preheader ], [ 20825, %.preheader.1 ]
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 70904
-  store i16 %3, ptr %i.g, align 8
+  store i16 %2, ptr %i.g, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a

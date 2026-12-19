@@ -165,7 +165,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.85 = private unnamed_addr constant [17 x i8] c"descriptor table\00", align 1
 @.str.86 = private unnamed_addr constant [15 x i8] c"available ring\00", align 1
 @.str.87 = private unnamed_addr constant [10 x i8] c"used ring\00", align 1
-@__const.vhost_verify_ring_mappings.part_name = private unnamed_addr constant [3 x ptr] [ptr @.str.85, ptr @.str.86, ptr @.str.87], align 16
 @.str.88 = private unnamed_addr constant [29 x i8] c"Unable to map %s for ring %d\00", align 1
 @.str.89 = private unnamed_addr constant [25 x i8] c"%s relocated for ring %d\00", align 1
 @_TRACE_VHOST_REJECT_SECTION_DSTATE = external local_unnamed_addr global i16, align 2
@@ -568,7 +567,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %vhost_verify_ring_part_mapping.exit.i, %.lr.ph.i
-  %.04293.i = phi i32 [ 0, %.lr.ph.i ], [ %i.ex, %vhost_verify_ring_part_mapping.exit.i ] ; 3 uses
+  %.04293.i = phi i32 [ 0, %.lr.ph.i ], [ %i.ex, %vhost_verify_ring_part_mapping.exit.i ] ; 4 uses
   %i.de = sext i32 %.04293.i to i64
   %i.df = getelementptr inbounds [128 x i8], ptr %i.db, i64 %i.de ; 9 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %i.df, i64 40
@@ -591,13 +590,13 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.o
   %i.ds = icmp ugt i64 %i.dp, %i.dd
-  br i1 %i.ds, label %vhost_verify_ring_mappings.exit, label %bb.q
+  br i1 %i.ds, label %vhost_verify_ring_part_mapping.exit.thread76.thread.i, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.dt = sub i64 %i.dh, %i.ct
   %i.du = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.dt
   %.not.i52.i = icmp eq ptr %i.dk, %i.du
-  br i1 %.not.i52.i, label %select.unfold.i, label %vhost_verify_ring_mappings.exit
+  br i1 %.not.i52.i, label %select.unfold.i, label %vhost_verify_ring_part_mapping.exit.thread76.thread86.i
 
 select.unfold.i:                                  ; preds = %bb.q, %bb.o
   %i.dv = getelementptr inbounds nuw i8, ptr %i.df, i64 16
@@ -616,13 +615,13 @@ select.unfold.i:                                  ; preds = %bb.q, %bb.o
 
 bb.r:                                             ; preds = %select.unfold.i
   %i.eg = icmp ugt i64 %i.ed, %i.dd
-  br i1 %i.eg, label %vhost_verify_ring_mappings.exit, label %bb.s
+  br i1 %i.eg, label %vhost_verify_ring_part_mapping.exit.thread76.thread.i, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.eh = sub i64 %i.dy, %i.ct
   %i.ei = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.eh
   %.not.i55.i = icmp eq ptr %i.dw, %i.ei
-  br i1 %.not.i55.i, label %select.unfold66.i, label %vhost_verify_ring_mappings.exit
+  br i1 %.not.i55.i, label %select.unfold66.i, label %vhost_verify_ring_part_mapping.exit.thread76.thread86.i
 
 select.unfold66.i:                                ; preds = %bb.s, %select.unfold.i
   %i.ej = getelementptr inbounds nuw i8, ptr %i.df, i64 24
@@ -641,25 +640,30 @@ select.unfold66.i:                                ; preds = %bb.s, %select.unfol
 
 bb.t:                                             ; preds = %select.unfold66.i
   %i.eu = icmp ugt i64 %i.er, %i.dd
-  br i1 %i.eu, label %vhost_verify_ring_mappings.exit, label %bb.u
+  br i1 %i.eu, label %vhost_verify_ring_part_mapping.exit.thread76.thread.i, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %i.ev = sub i64 %i.em, %i.ct
   %i.ew = getelementptr inbounds nuw i8, ptr %i.cs, i64 %i.ev
   %.not.i60.i = icmp eq ptr %i.ek, %i.ew
-  br i1 %.not.i60.i, label %vhost_verify_ring_part_mapping.exit.i, label %vhost_verify_ring_mappings.exit
+  br i1 %.not.i60.i, label %vhost_verify_ring_part_mapping.exit.i, label %vhost_verify_ring_part_mapping.exit.thread76.thread86.i
 
 vhost_verify_ring_part_mapping.exit.i:            ; preds = %bb.u, %select.unfold66.i, %bb.n
   %i.ex = add nuw i32 %.04293.i, 1                ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.ex, %i.da
   br i1 %exitcond.not.i, label %.loopexit, label %bb.n, !llvm.loop !32
 
-vhost_verify_ring_mappings.exit:                  ; preds = %bb.q, %bb.s, %bb.u, %bb.p, %bb.r, %bb.t
-  %.24189.i.sink = phi i64 [ 1, %bb.r ], [ 2, %bb.t ], [ 0, %bb.p ], [ 2, %bb.u ], [ 1, %bb.s ], [ 0, %bb.q ]
-  %.str.89.sink = phi ptr [ @.str.88, %bb.r ], [ @.str.88, %bb.t ], [ @.str.88, %bb.p ], [ @.str.89, %bb.u ], [ @.str.89, %bb.s ], [ @.str.89, %bb.q ]
-  %1 = getelementptr inbounds nuw [8 x i8], ptr @__const.vhost_verify_ring_mappings.part_name, i64 %.24189.i.sink
-  %2 = load ptr, ptr %1, align 8
-  tail call void (ptr, ...) @error_report(ptr noundef nonnull %.str.89.sink, ptr noundef %2, i32 noundef %.04293.i) #15
+vhost_verify_ring_part_mapping.exit.thread76.thread.i: ; preds = %bb.t, %bb.r, %bb.p
+  %1 = phi ptr [ @.str.87, %bb.t ], [ @.str.85, %bb.p ], [ @.str.86, %bb.r ]
+  tail call void (ptr, ...) @error_report(ptr noundef nonnull @.str.88, ptr noundef nonnull %1, i32 noundef %.04293.i) #15
+  br label %vhost_verify_ring_mappings.exit
+
+vhost_verify_ring_part_mapping.exit.thread76.thread86.i: ; preds = %bb.u, %bb.s, %bb.q
+  %2 = phi ptr [ @.str.87, %bb.u ], [ @.str.86, %bb.s ], [ @.str.85, %bb.q ]
+  tail call void (ptr, ...) @error_report(ptr noundef nonnull @.str.89, ptr noundef nonnull %2, i32 noundef %.04293.i) #15
+  br label %vhost_verify_ring_mappings.exit
+
+vhost_verify_ring_mappings.exit:                  ; preds = %vhost_verify_ring_part_mapping.exit.thread76.thread86.i, %vhost_verify_ring_part_mapping.exit.thread76.thread.i
   %i.ey = load ptr, ptr %i.a, align 8
   tail call void (ptr, ptr, ...) @virtio_error(ptr noundef %i.ey, ptr noundef nonnull @.str.81, i32 noundef %.2116) #15
   br label %trace_vhost_commit.exit99

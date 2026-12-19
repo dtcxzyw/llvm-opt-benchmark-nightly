@@ -205,7 +205,6 @@ begin_hunk_0
 @.str.352 = private unnamed_addr constant [57 x i8] c"Number of PP ranks has a prime factor that is too large.\00", align 1
 @.str.353 = private unnamed_addr constant [49 x i8] c"Some GPUs were not detected or are incompatible.\00", align 1
 @.str.354 = private unnamed_addr constant [19 x i8] c"An error occurred.\00", align 1
-@__const._ZL12do_the_testsP8_IO_FILEPPciiiPKcPP6t_perfPiiiibS1_S1_S1_S1_PK8t_filenmiilbS4_.ParseLog = private unnamed_addr constant [11 x ptr] [ptr @.str.344, ptr @.str.345, ptr @.str.346, ptr @.str.347, ptr @.str.348, ptr @.str.349, ptr @.str.350, ptr @.str.351, ptr @.str.352, ptr @.str.353, ptr @.str.354], align 16
 @.str.355 = private unnamed_addr constant [9 x i8] c"cmd_stub\00", align 1
 @.str.356 = private unnamed_addr constant [5 x i8] c"%s%s\00", align 1
 @.str.357 = private unnamed_addr constant [8 x i8] c"%s%s%s \00", align 1
@@ -608,7 +607,7 @@ bb.td:                                            ; preds = %bb.sy, %bb.rr, %bb.
   %or.cond3.jt3.i = phi i1 [ false, %bb.tc ], [ false, %.loopexit.i.i ], [ false, %bb.sz ], [ false, %bb.ru ], [ false, %bb.rw ], [ false, %bb.ry ], [ false, %bb.sa ], [ %i.azp, %bb.sh ]
   %.str.378..str.379.i = phi ptr [ @.str.379, %bb.tc ], [ @.str.379, %.loopexit.i.i ], [ @.str.378, %bb.sz ], [ @.str.379, %bb.ru ], [ @.str.379, %bb.rw ], [ @.str.379, %bb.ry ], [ @.str.379, %bb.sa ], [ @.str.379, %bb.sh ]
   %i.buv = phi i1 [ false, %bb.tc ], [ false, %.loopexit.i.i ], [ true, %bb.sz ], [ false, %bb.ru ], [ false, %bb.rw ], [ false, %bb.ry ], [ false, %bb.sa ], [ false, %bb.sh ]
-  %.058.i.jt3.i = phi i64 [ 2, %bb.tc ], [ 3, %.loopexit.i.i ], [ 10, %bb.sz ], [ 8, %bb.ru ], [ 6, %bb.rw ], [ 7, %bb.ry ], [ 9, %bb.sa ], [ 4, %bb.sh ]
+  %71 = phi ptr [ @.str.346, %bb.tc ], [ @.str.347, %.loopexit.i.i ], [ @.str.354, %bb.sz ], [ @.str.352, %bb.ru ], [ @.str.350, %bb.rw ], [ @.str.351, %bb.ry ], [ @.str.353, %bb.sa ], [ @.str.348, %bb.sh ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z) #25
@@ -624,7 +623,7 @@ bb.td:                                            ; preds = %bb.sy, %bb.rr, %bb.
   br i1 %i.bux, label %bb.th, label %bb.tj
 
 bb.te:                                            ; preds = %bb.sh, %bb.rs, %bb.ql
-  %.058.i.jt1.i = phi i64 [ 1, %bb.ql ], [ 0, %bb.sh ], [ 5, %bb.rs ]
+  %72 = phi ptr [ @.str.345, %bb.ql ], [ @.str.344, %bb.sh ], [ @.str.349, %bb.rs ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z) #25
@@ -713,9 +712,7 @@ bb.tr:                                            ; preds = %bb.tp, %bb.tn
   %i.bvx = getelementptr inbounds nuw [4 x i8], ptr %i.bvw, i64 %indvars.iv.i193
   %i.bvy = load float, ptr %i.bvx, align 4, !tbaa !72
   %i.bvz = fpext float %i.bvy to double
-  %71 = getelementptr inbounds nuw [8 x i8], ptr @__const._ZL12do_the_testsP8_IO_FILEPPciiiPKcPP6t_perfPiiiibS1_S1_S1_S1_PK8t_filenmiilbS4_.ParseLog, i64 %.058.i.jt3.i
-  %72 = load ptr, ptr %71, align 8, !tbaa !14
-  %i.bwa = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.qy, ptr noundef nonnull @.str.376, i32 noundef %i.bvs, ptr noundef nonnull %i.ad, double noundef %i.bvv, double noundef %i.bvz, ptr noundef nonnull %i.ae, ptr noundef %72) #25 ; 0 uses
+  %i.bwa = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.qy, ptr noundef nonnull @.str.376, i32 noundef %i.bvs, ptr noundef nonnull %i.ad, double noundef %i.bvv, double noundef %i.bvz, ptr noundef nonnull %i.ae, ptr noundef nonnull %71) #25 ; 0 uses
   %i.bwb = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.qy, ptr noundef nonnull @.str.377, ptr noundef nonnull %.str.378..str.379.i) #25 ; 0 uses
   br label %bb.tt
 
@@ -728,9 +725,7 @@ bb.ts:                                            ; preds = %bb.tq, %bb.to
   %i.bwh = getelementptr inbounds nuw [4 x i8], ptr %i.bwg, i64 %indvars.iv.i193
   %i.bwi = load float, ptr %i.bwh, align 4, !tbaa !72
   %i.bwj = fpext float %i.bwi to double
-  %73 = getelementptr inbounds nuw [8 x i8], ptr @__const._ZL12do_the_testsP8_IO_FILEPPciiiPKcPP6t_perfPiiiibS1_S1_S1_S1_PK8t_filenmiilbS4_.ParseLog, i64 %.058.i.jt1.i
-  %74 = load ptr, ptr %73, align 8, !tbaa !14
-  %i.bwk = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.qy, ptr noundef nonnull @.str.376, i32 noundef %i.bwc, ptr noundef nonnull %i.ad, double noundef %i.bwf, double noundef %i.bwj, ptr noundef nonnull %i.ae, ptr noundef %74) #25 ; 0 uses
+  %i.bwk = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.qy, ptr noundef nonnull @.str.376, i32 noundef %i.bwc, ptr noundef nonnull %i.ad, double noundef %i.bwf, double noundef %i.bwj, ptr noundef nonnull %i.ae, ptr noundef nonnull %72) #25 ; 0 uses
   br label %bb.tt
 
 bb.tt:                                            ; preds = %bb.ts, %bb.tr

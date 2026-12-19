@@ -34,7 +34,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.9 = private unnamed_addr constant [11 x i8] c"intra_node\00", align 1
 @.str.10 = private unnamed_addr constant [11 x i8] c"inter_node\00", align 1
 @.str.11 = private unnamed_addr constant [20 x i8] c"global_communicator\00", align 1
-@level_enumerator = internal unnamed_addr constant [4 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.9 }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.10 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.11 }, { i32, [4 x i8], ptr } zeroinitializer], align 16
 @.str.13 = private unnamed_addr constant [9 x i8] c"priority\00", align 1
 @.str.14 = private unnamed_addr constant [35 x i8] c"Priority of the HAN coll component\00", align 1
 @.str.15 = private unnamed_addr constant [8 x i8] c"verbose\00", align 1
@@ -87,7 +86,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.62 = private unnamed_addr constant [128 x i8] c"Number of dynamic rules module/function errors printed on rank 0 with a 0 verbosity.Useless if coll_base_verbose is 30 or more.\00", align 1
 @opal_uses_threads = external local_unnamed_addr global i8, align 1
 @switch.table.han_register = private unnamed_addr constant [16 x i8] [i8 0, i8 poison, i8 2, i8 poison, i8 poison, i8 poison, i8 poison, i8 7, i8 poison, i8 poison, i8 poison, i8 11, i8 poison, i8 poison, i8 poison, i8 15], align 4
-@switch.table.mca_coll_han_topo_lvl_to_str = private unnamed_addr constant [3 x ptr] [ptr @level_enumerator, ptr getelementptr inbounds nuw (i8, ptr @level_enumerator, i64 16), ptr getelementptr inbounds nuw (i8, ptr @level_enumerator, i64 32)], align 8
+@switch.table.mca_coll_han_topo_lvl_to_str = private unnamed_addr constant [3 x ptr] [ptr @.str.9, ptr @.str.10, ptr @.str.11], align 8
 
 ; Function Attrs: nounwind uwtable
 define internal i32 @han_open() #0 {
@@ -490,7 +489,7 @@ declare i32 @mca_coll_han_init_query(i1 noundef zeroext, i1 noundef zeroext) #1
 declare ptr @mca_coll_han_comm_query(ptr noundef, ptr noundef) #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define ptr @mca_coll_han_topo_lvl_to_str(i32 noundef %0) local_unnamed_addr #2 {
+define noundef nonnull ptr @mca_coll_han_topo_lvl_to_str(i32 noundef %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = icmp ult i32 %0, 3
   br i1 %i.a, label %switch.lookup, label %.split.loop.exit
@@ -498,9 +497,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %0 to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.mca_coll_han_topo_lvl_to_str, i64 %i.b
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
-  %i.c = load ptr, ptr %1, align 8, !tbaa !89
+  %i.c = load ptr, ptr %switch.gep, align 8
   br label %.split.loop.exit
 
 .split.loop.exit:                                 ; preds = %bb.a, %switch.lookup
@@ -685,6 +682,4 @@ attributes #12 = { nounwind willreturn memory(read) }
 !85 = !{!18, !12, i64 656}
 !86 = !{!18, !15, i64 649}
 !87 = !{!18, !5, i64 1208}
-!88 = !{!"mca_base_var_enum_value_t", !5, i64 0, !12, i64 8}
-!89 = !{!88, !12, i64 8}
 end_hunk_1

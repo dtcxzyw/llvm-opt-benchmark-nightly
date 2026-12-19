@@ -204,7 +204,6 @@ begin_hunk_0
 @php_cli_server_client_read_request.settings = internal constant %struct.php_http_parser_settings { ptr @php_cli_server_client_read_request_on_message_begin, ptr @php_cli_server_client_read_request_on_path, ptr @php_cli_server_client_read_request_on_query_string, ptr @php_cli_server_client_read_request_on_url, ptr @php_cli_server_client_read_request_on_fragment, ptr @php_cli_server_client_read_request_on_header_field, ptr @php_cli_server_client_read_request_on_header_value, ptr @php_cli_server_client_read_request_on_headers_complete, ptr @php_cli_server_client_read_request_on_body, ptr @php_cli_server_client_read_request_on_message_complete }, align 8
 @.str.2245 = private unnamed_addr constant [24 x i8] c"Unsupported SSL request\00", align 1
 @.str.2246 = private unnamed_addr constant [23 x i8] c"Malformed HTTP request\00", align 1
-@php_cli_server_request_translate_vpath.index_files = internal unnamed_addr constant [3 x ptr] [ptr @.str.2249, ptr @.str.2250, ptr null], align 16
 @.str.2249 = private unnamed_addr constant [10 x i8] c"index.php\00", align 1
 @.str.2250 = private unnamed_addr constant [11 x i8] c"index.html\00", align 1
 @.str.2251 = private unnamed_addr constant [11 x i8] c"%s Closing\00", align 1
@@ -607,14 +606,11 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not98.1.i, label %.thread4.i, label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.j
-  %.08119.lcssa.i = phi ptr [ @php_cli_server_request_translate_vpath.index_files, %bb.j ], [ getelementptr inbounds nuw (i8, ptr @php_cli_server_request_translate_vpath.index_files, i64 8), %bb.l ]
   %.lcssa.i = phi i64 [ 9, %bb.j ], [ 10, %bb.l ]
   %i.ar = getelementptr inbounds nuw i8, ptr %.185.i, i64 %.lcssa.i
-  %.pr.i = load ptr, ptr %.08119.lcssa.i, align 8, !tbaa !98
-  %.not99.not.i = icmp eq ptr %.pr.i, null
-  br i1 %.not99.not.i, label %.thread4.i, label %.critedge105.i
+  br label %.critedge105.i
 
-.thread4.i:                                       ; preds = %bb.m, %bb.l, %bb.k
+.thread4.i:                                       ; preds = %bb.l, %bb.k
   %.not100.i = icmp eq ptr %.08714.i.lcssa, null
   br i1 %.not100.i, label %bb.o, label %bb.n
 

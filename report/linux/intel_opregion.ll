@@ -9,7 +9,6 @@ target triple = "x86_64-unknown-linux-gnu"
 
 %struct.static_call_key = type { ptr, %union.anon.49 }
 %union.anon.49 = type { i64 }
-%struct.anon.50 = type { i32, i32 }
 %struct.dmi_system_id = type { ptr, ptr, [4 x %struct.dmi_strmatch], ptr }
 %struct.dmi_strmatch = type { i8, [79 x i8] }
 %struct.drm_connector_list_iter = type { ptr, ptr }
@@ -20,7 +19,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @intel_opregion_notify_encoder.__UNIQUE_ID_addressable___SCK__WARN_trap_673 = internal global ptr @__SCK__WARN_trap, section ".discard.addressable", align 8
 @__SCK__WARN_trap = external dso_local global %struct.static_call_key, align 8
 @.str.2 = private unnamed_addr constant [46 x i8] c"drivers/gpu/drm/i915/display/intel_opregion.c\00", align 1
-@power_state_map = internal unnamed_addr constant [5 x %struct.anon.50] [%struct.anon.50 zeroinitializer, %struct.anon.50 { i32 1, i32 1 }, %struct.anon.50 { i32 2, i32 2 }, %struct.anon.50 { i32 3, i32 4 }, %struct.anon.50 { i32 4, i32 4 }], align 16
 @.str.3 = private unnamed_addr constant [38 x i8] c"graphic opregion physical addr: 0x%x\0A\00", align 1
 @.str.4 = private unnamed_addr constant [30 x i8] c"ACPI OpRegion not supported!\0A\00", align 1
 @.str.6 = private unnamed_addr constant [29 x i8] c"opregion signature mismatch\0A\00", align 1
@@ -423,22 +421,27 @@ bb.a:
   %i.d = load i16, ptr %i.c, align 2
   %i.e = and i16 %i.d, 8
   %.not = icmp eq i16 %i.e, 0
-  br i1 %.not, label %.loopexit, label %.preheader.preheader.a
+  br i1 %.not, label %.loopexit, label %.preheader.preheader
 
-.preheader.preheader.a:                           ; preds = %bb.a
-  %2 = icmp ult i32 %1, 5
-  br i1 %2, label %switch.lookup, label %.loopexit
+.preheader.preheader:                             ; preds = %bb.a
+  switch i32 %1, label %.loopexit [
+    i32 0, label %switch.lookup
+    i32 1, label %switch.lookup
+    i32 2, label %switch.lookup
+    i32 3, label %.preheader.preheader.a
+    i32 4, label %.preheader.preheader.a
+  ]
 
-switch.lookup:                                    ; preds = %.preheader.preheader.a
-  %switch.idx.cast = zext nneg i32 %1 to i64
-  %3 = getelementptr [8 x i8], ptr @power_state_map, i64 %switch.idx.cast
-  %4 = getelementptr i8, ptr %3, i64 4
-  %5 = load i32, ptr %4, align 4
-  %i.f = tail call fastcc i32 @swsci(ptr noundef %0, i32 noundef 1804, i32 noundef %5, ptr noundef null) #13, !srcloc !11
+.preheader.preheader.a:                           ; preds = %.preheader.preheader, %.preheader.preheader
+  br label %switch.lookup
+
+switch.lookup:                                    ; preds = %.preheader.preheader, %.preheader.preheader, %.preheader.preheader, %.preheader.preheader.a
+  %2 = phi i32 [ %1, %.preheader.preheader ], [ 4, %.preheader.preheader.a ], [ %1, %.preheader.preheader ], [ %1, %.preheader.preheader ]
+  %i.f = tail call fastcc i32 @swsci(ptr noundef %0, i32 noundef 1804, i32 noundef %2, ptr noundef null) #13, !srcloc !11
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.preheader.preheader.a, %bb.a, %switch.lookup
-  %.07 = phi i32 [ %i.f, %switch.lookup ], [ 0, %bb.a ], [ -22, %.preheader.preheader.a ]
+.loopexit:                                        ; preds = %.preheader.preheader, %bb.a, %switch.lookup
+  %.07 = phi i32 [ %i.f, %switch.lookup ], [ 0, %bb.a ], [ -22, %.preheader.preheader ]
   ret i32 %.07
 }
 
@@ -841,20 +844,27 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr i8, ptr %i.d, i64 46
   %i.f = load i16, ptr %i.e, align 2
   %i.g = and i16 %i.f, 8
-  %.not.i = icmp ne i16 %i.g, 0
-  %2 = icmp ult i32 %1, 5
-  %or.cond = and i1 %2, %.not.i
-  br i1 %or.cond, label %switch.lookup.i, label %intel_opregion_notify_adapter.exit
+  %.not.i = icmp eq i16 %i.g, 0
+  br i1 %.not.i, label %intel_opregion_notify_adapter.exit, label %.preheader.preheader.i
 
-switch.lookup.i:                                  ; preds = %bb.b
-  %switch.idx.cast.i = zext nneg i32 %1 to i64
-  %3 = getelementptr [8 x i8], ptr @power_state_map, i64 %switch.idx.cast.i
-  %4 = getelementptr i8, ptr %3, i64 4
-  %5 = load i32, ptr %4, align 4
-  %i.h = tail call fastcc i32 @swsci(ptr noundef readonly %0, i32 noundef 1804, i32 noundef %5, ptr noundef null) #13, !srcloc !11 ; 0 uses
+.preheader.preheader.i:                           ; preds = %bb.b
+  switch i32 %1, label %intel_opregion_notify_adapter.exit [
+    i32 0, label %switch.lookup.i
+    i32 1, label %switch.lookup.i
+    i32 2, label %switch.lookup.i
+    i32 3, label %.fold.split15.i
+    i32 4, label %.fold.split15.i
+  ]
+
+.fold.split15.i:                                  ; preds = %.preheader.preheader.i, %.preheader.preheader.i
+  br label %switch.lookup.i
+
+switch.lookup.i:                                  ; preds = %.preheader.preheader.i, %.preheader.preheader.i, %.fold.split15.i, %.preheader.preheader.i
+  %2 = phi i32 [ %1, %.preheader.preheader.i ], [ 4, %.fold.split15.i ], [ %1, %.preheader.preheader.i ], [ %1, %.preheader.preheader.i ]
+  %i.h = tail call fastcc i32 @swsci(ptr noundef readonly %0, i32 noundef 1804, i32 noundef %2, ptr noundef null) #13, !srcloc !11 ; 0 uses
   br label %intel_opregion_notify_adapter.exit
 
-intel_opregion_notify_adapter.exit:               ; preds = %bb.b, %switch.lookup.i
+intel_opregion_notify_adapter.exit:               ; preds = %bb.b, %.preheader.preheader.i, %switch.lookup.i
   %i.i = getelementptr i8, ptr %0, i64 1188
   %i.j = load i8, ptr %i.i, align 4
   %.not5 = icmp eq i8 %i.j, 0

@@ -38,24 +38,20 @@ bb.f:                                             ; preds = %bb.b
   br i1 %.not27.2.not, label %._crit_edge, label %.thread41
 
 .thread41:                                        ; preds = %bb.f, %bb.e, %bb.d
-  %.lcssa39 = phi i64 [ 1, %bb.e ], [ 0, %bb.d ], [ 2, %bb.f ] ; 2 uses
-  %.023.lcssa.a = phi i64 [ 2, %bb.e ], [ 1, %bb.d ], [ 3, %bb.f ] ; 2 uses
-  %2 = getelementptr inbounds nuw [10 x i8], ptr @_ZZN6LibRaw18canon_600_fixed_wbEiE3mul, i64 %.lcssa39
-  %3 = load i16, ptr %2, align 2, !tbaa !12
-  %4 = sext i16 %3 to i32                         ; 2 uses
-  %i.a = sub nsw i32 %1, %4
+  %2 = phi i32 [ 731, %bb.e ], [ 667, %bb.d ], [ 1119, %bb.f ] ; 2 uses
+  %.023.lcssa.a = phi i64 [ 1, %bb.e ], [ 0, %bb.d ], [ 2, %bb.f ]
+  %3 = phi i32 [ 1119, %bb.e ], [ 731, %bb.d ], [ 1399, %bb.f ]
+  %.023.lcssa = phi i64 [ 2, %bb.e ], [ 1, %bb.d ], [ 3, %bb.f ]
+  %i.a = sub nsw i32 %1, %2
   %i.b = sitofp reassoc nsz arcp contract afn i32 %i.a to float
-  %5 = getelementptr inbounds nuw [10 x i8], ptr @_ZZN6LibRaw18canon_600_fixed_wbEiE3mul, i64 %.023.lcssa.a
-  %6 = load i16, ptr %5, align 2, !tbaa !12
-  %7 = sext i16 %6 to i32
-  %i.c = sub nsw i32 %7, %4
+  %i.c = sub nsw i32 %3, %2
   %i.d = sitofp reassoc nsz arcp contract afn i32 %i.c to float
   %i.e = fdiv reassoc nsz arcp contract afn float %i.b, %i.d
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.f, %bb.e, %bb.d, %bb.a, %.thread41
-  %.pre-phi35 = phi i64 [ %.lcssa39, %.thread41 ], [ 0, %bb.d ], [ 2, %bb.f ], [ 1, %bb.e ], [ 3, %bb.a ]
-  %.pre-phi = phi i64 [ %.023.lcssa.a, %.thread41 ], [ 0, %bb.d ], [ 2, %bb.f ], [ 1, %bb.e ], [ 3, %bb.a ]
+  %.pre-phi35 = phi i64 [ %.023.lcssa.a, %.thread41 ], [ 0, %bb.d ], [ 2, %bb.f ], [ 1, %bb.e ], [ 3, %bb.a ]
+  %.pre-phi = phi i64 [ %.023.lcssa, %.thread41 ], [ 0, %bb.d ], [ 2, %bb.f ], [ 1, %bb.e ], [ 3, %bb.a ]
   %.0 = phi nsz float [ %i.e, %.thread41 ], [ 0.000000e+00, %bb.d ], [ 0.000000e+00, %bb.f ], [ 0.000000e+00, %bb.e ], [ 0.000000e+00, %bb.a ]
   %i.f = getelementptr inbounds nuw [10 x i8], ptr @_ZZN6LibRaw18canon_600_fixed_wbEiE3mul, i64 %.pre-phi
   %i.g = getelementptr inbounds nuw [10 x i8], ptr @_ZZN6LibRaw18canon_600_fixed_wbEiE3mul, i64 %.pre-phi35

@@ -8,8 +8,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@.str = private unnamed_addr constant [4 x i8] c" 0\0A\00", align 1
-@.str.1 = private unnamed_addr constant [4 x i8] c" 1\0A\00", align 1
 @Kit_PlaToTruth6.Truth = internal unnamed_addr constant [8 x i64] [i64 -6148914691236517206, i64 -3689348814741910324, i64 -1085102592571150096, i64 -71777214294589696, i64 -281470681808896, i64 -4294967296, i64 0, i64 -1], align 16
 @str = private unnamed_addr constant [50 x i8] c"Kit_PlaToTruth(): SOP is represented incorrectly.\00", align 1
 
@@ -412,11 +410,10 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %.lr.ph.i.i, label %bb.ac
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %bb.b
-  %4 = phi ptr [ @.str.1, %bb.b ], [ @.str, %bb.a ] ; 3 uses
+  %4 = phi i8 [ 49, %bb.b ], [ 48, %bb.a ]
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 12 uses
   store i32 0, ptr %i.f, align 4, !tbaa !27
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 15 uses
-  %5 = load i8, ptr %4, align 1, !tbaa !13
   %i.h = load i32, ptr %3, align 8, !tbaa !28
   %i.i = icmp eq i32 %i.h, 0
   %i.j = load ptr, ptr %i.g, align 8, !tbaa !29   ; 3 uses
@@ -449,9 +446,7 @@ Vec_StrPush.exit.i.i:                             ; preds = %.lr.ph.i.i, %Vec_St
   store i32 %i.p, ptr %i.f, align 4, !tbaa !27
   %i.q = sext i32 %i.n to i64
   %i.r = getelementptr inbounds i8, ptr %i.o, i64 %i.q
-  store i8 %5, ptr %i.r, align 1, !tbaa !13
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 1
-  %7 = load i8, ptr %6, align 1, !tbaa !13
+  store i8 32, ptr %i.r, align 1, !tbaa !13
   %i.s = load i32, ptr %i.f, align 4, !tbaa !27   ; 7 uses
   %i.t = load i32, ptr %3, align 8, !tbaa !28
   %i.u = icmp eq i32 %i.s, %i.t
@@ -514,9 +509,7 @@ Vec_StrPush.exit.i.i.1:                           ; preds = %Vec_StrGrow.exit11.
   store i32 %i.ah, ptr %i.f, align 4, !tbaa !27
   %i.ai = sext i32 %i.af to i64
   %i.aj = getelementptr inbounds i8, ptr %i.ag, i64 %i.ai
-  store i8 %7, ptr %i.aj, align 1, !tbaa !13
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 2
-  %9 = load i8, ptr %8, align 1, !tbaa !13
+  store i8 %4, ptr %i.aj, align 1, !tbaa !13
   %i.ak = load i32, ptr %i.f, align 4, !tbaa !27  ; 7 uses
   %i.al = load i32, ptr %3, align 8, !tbaa !28
   %i.am = icmp eq i32 %i.ak, %i.al
@@ -579,7 +572,7 @@ Vec_StrPush.exit.i.i.2:                           ; preds = %Vec_StrGrow.exit11.
   store i32 %i.az, ptr %i.f, align 4, !tbaa !27
   %i.ba = sext i32 %i.ax to i64
   %i.bb = getelementptr inbounds i8, ptr %i.ay, i64 %i.ba
-  store i8 %9, ptr %i.bb, align 1, !tbaa !13
+  store i8 10, ptr %i.bb, align 1, !tbaa !13
   %.pr = load i32, ptr %i.f, align 4, !tbaa !27   ; 7 uses
   %i.bc = load i32, ptr %3, align 8, !tbaa !28
   %i.bd = icmp eq i32 %.pr, %i.bc

@@ -204,11 +204,9 @@ $_ZZN7testing8internal31CanonicalizeForStdLibVersioningENSt7__cxx1112basic_strin
 @.str.76 = private unnamed_addr constant [10 x i8] c"kPadding0\00", align 1
 @.str.77 = private unnamed_addr constant [12 x i8] c"\22kPadding1\22\00", align 1
 @.str.78 = private unnamed_addr constant [10 x i8] c"kPadding1\00", align 1
-@__const._ZN40Symbolize_SymbolizeWithMultipleMaps_Test8TestBodyEv.ptrs = private unnamed_addr constant [2 x ptr] [ptr @_ZL9kPadding0, ptr @_ZL9kPadding1], align 16
 @.str.79 = private unnamed_addr constant [5 x i8] c"addr\00", align 1
 @.str.80 = private unnamed_addr constant [14 x i8] c"((void *) -1)\00", align 1
 @.str.81 = private unnamed_addr constant [4 x i8] c"ret\00", align 1
-@__const._ZN40Symbolize_SymbolizeWithMultipleMaps_Test8TestBodyEv.expected = private unnamed_addr constant [2 x ptr] [ptr @.str.76, ptr @.str.78], align 16
 @.str.82 = private unnamed_addr constant [12 x i8] c"expected[i]\00", align 1
 @_ZN33Symbolize_SetSymbolDecorator_Test10test_info_E = dso_local global ptr null, align 8
 @.str.84 = private unnamed_addr constant [19 x i8] c"SetSymbolDecorator\00", align 1
@@ -611,16 +609,13 @@ bb.bk:                                            ; preds = %_ZN7testing7Message
   br label %.loopexit.sink.split
 
 .preheader:                                       ; preds = %.critedge73, %_ZN7testing15AssertionResultD2Ev.exit146.3
-  %18 = phi i1 [ true, %.critedge73 ], [ false, %_ZN7testing15AssertionResultD2Ev.exit146.3 ]
-  %indvars.iv = phi i64 [ 0, %.critedge73 ], [ 1, %_ZN7testing15AssertionResultD2Ev.exit146.3 ] ; 2 uses
-  %19 = getelementptr inbounds nuw [8 x i8], ptr @__const._ZN40Symbolize_SymbolizeWithMultipleMaps_Test8TestBodyEv.ptrs, i64 %indvars.iv
-  %20 = load ptr, ptr %19, align 8, !tbaa !22     ; 4 uses
-  %21 = getelementptr inbounds nuw [8 x i8], ptr @__const._ZN40Symbolize_SymbolizeWithMultipleMaps_Test8TestBodyEv.expected, i64 %indvars.iv
+  %18 = phi ptr [ @_ZL9kPadding0, %.critedge73 ], [ @_ZL9kPadding1, %_ZN7testing15AssertionResultD2Ev.exit146.3 ] ; 4 uses
+  %19 = phi ptr [ @.str.76, %.critedge73 ], [ @.str.78, %_ZN7testing15AssertionResultD2Ev.exit146.3 ] ; 4 uses
+  %20 = phi i1 [ true, %.critedge73 ], [ false, %_ZN7testing15AssertionResultD2Ev.exit146.3 ]
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
-  %i.eq = call noundef zeroext i1 @_ZN4absl12lts_202605269SymbolizeEPKvPci(ptr noundef %20, ptr noundef nonnull %i.a, i32 noundef 512) ; 0 uses
+  %i.eq = call noundef zeroext i1 @_ZN4absl12lts_202605269SymbolizeEPKvPci(ptr noundef nonnull %18, ptr noundef nonnull %i.a, i32 noundef 512) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
-  %22 = load ptr, ptr %21, align 8, !tbaa !22     ; 4 uses
-  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef %22, ptr noundef nonnull %i.a)
+  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef nonnull %19, ptr noundef nonnull %i.a)
   %i.er = load i8, ptr %15, align 8, !tbaa !34, !range !35, !noundef !36
   %i.es = trunc nuw i8 %i.er to i1
   br i1 %i.es, label %bb.bu, label %bb.bl
@@ -728,10 +723,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit146:         ; preds = %bb.bu, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i144
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #33
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
-  %i.fn = getelementptr inbounds nuw i8, ptr %20, i64 65536
+  %i.fn = getelementptr inbounds nuw i8, ptr %18, i64 65536
   %i.fo = call noundef zeroext i1 @_ZN4absl12lts_202605269SymbolizeEPKvPci(ptr noundef nonnull %i.fn, ptr noundef nonnull %i.a, i32 noundef 512) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
-  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef %22, ptr noundef nonnull %i.a)
+  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef nonnull %19, ptr noundef nonnull %i.a)
   %i.fp = load i8, ptr %15, align 8, !tbaa !34, !range !35, !noundef !36
   %i.fq = trunc nuw i8 %i.fp to i1
   br i1 %i.fq, label %bb.cb, label %bb.bw
@@ -802,10 +797,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit146.1:       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i144.1, %bb.cb
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #33
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
-  %i.ge = getelementptr inbounds nuw i8, ptr %20, i64 131072
+  %i.ge = getelementptr inbounds nuw i8, ptr %18, i64 131072
   %i.gf = call noundef zeroext i1 @_ZN4absl12lts_202605269SymbolizeEPKvPci(ptr noundef nonnull %i.ge, ptr noundef nonnull %i.a, i32 noundef 512) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
-  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef %22, ptr noundef nonnull %i.a)
+  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef nonnull %19, ptr noundef nonnull %i.a)
   %i.gg = load i8, ptr %15, align 8, !tbaa !34, !range !35, !noundef !36
   %i.gh = trunc nuw i8 %i.gg to i1
   br i1 %i.gh, label %bb.ci, label %bb.cd
@@ -876,10 +871,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit146.2:       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i144.2, %bb.ci
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #33
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
-  %i.gv = getelementptr inbounds nuw i8, ptr %20, i64 196608
+  %i.gv = getelementptr inbounds nuw i8, ptr %18, i64 196608
   %i.gw = call noundef zeroext i1 @_ZN4absl12lts_202605269SymbolizeEPKvPci(ptr noundef nonnull %i.gv, ptr noundef nonnull %i.a, i32 noundef 512) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #33
-  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef %22, ptr noundef nonnull %i.a)
+  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %15, ptr noundef nonnull @.str.82, ptr noundef nonnull @.str.75, ptr noundef nonnull %19, ptr noundef nonnull %i.a)
   %i.gx = load i8, ptr %15, align 8, !tbaa !34, !range !35, !noundef !36
   %i.gy = trunc nuw i8 %i.gx to i1
   br i1 %i.gy, label %bb.cp, label %bb.ck
@@ -949,7 +944,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit146.3:       ; preds = %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i144.3, %bb.cp
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #33
-  br i1 %18, label %.preheader, label %.loopexit, !llvm.loop !133
+  br i1 %20, label %.preheader, label %.loopexit, !llvm.loop !133
 
 .loopexit.sink.split:                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit125, %.critedge71
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #33

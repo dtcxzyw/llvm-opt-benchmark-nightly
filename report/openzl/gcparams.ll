@@ -65,7 +65,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.41 = private unnamed_addr constant [86 x i8] c"Unconditional failure: Compression parameter invalid: Ternary param value invalid: %d\00", align 1
 @.str.42 = private unnamed_addr constant [16 x i8] c"setTernaryParam\00", align 1
 @.str.43 = private unnamed_addr constant [55 x i8] c"Unconditional failure: Ternary param value invalid: %d\00", align 1
-@switch.table.GCParams_paramToStr = private unnamed_addr constant [12 x ptr] [ptr @GCParams_kAllParams, ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 24), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 48), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 72), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 96), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 120), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 144), ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 192), ptr getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 168)], align 8
+@switch.table.GCParams_paramToStr = private unnamed_addr constant [12 x ptr] [ptr @.compoundliteral, ptr @.compoundliteral.2, ptr @.compoundliteral.4, ptr @.compoundliteral.6, ptr @.compoundliteral.8, ptr @.compoundliteral.10, ptr @.compoundliteral.12, ptr poison, ptr poison, ptr poison, ptr @.compoundliteral.16, ptr @.compoundliteral.14], align 8
 
 ; Function Attrs: nounwind uwtable
 define { i32, i64 } @GCParams_setParameter(ptr nofree noundef writeonly captures(none) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
@@ -129,7 +129,7 @@ setTernaryParam.exit:                             ; preds = %bb.e
   call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.j, ptr %i.k, ptr noundef nonnull @.str.28) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #11
   %.not69 = icmp eq i32 %i.j, 0
-  br i1 %.not69, label %bb.s, label %bb.f, !prof !38
+  br i1 %.not69, label %bb.s, label %bb.f, !prof !33
 
 bb.f:                                             ; preds = %setTernaryParam.exit
   %i.l = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %7, i32 %i.j, ptr %i.k, ptr nonnull @GCParams_setParameter.__zl_static_error_info, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, i32 noundef 97, ptr noundef nonnull @.str.20, ptr noundef nonnull @.str.21) #11 ; 2 uses
@@ -159,7 +159,7 @@ setTernaryParam.exit75:                           ; preds = %bb.g
   call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.s, ptr %i.t, ptr noundef nonnull @.str.28) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #11
   %.not68 = icmp eq i32 %i.s, 0
-  br i1 %.not68, label %bb.s, label %bb.h, !prof !38
+  br i1 %.not68, label %bb.s, label %bb.h, !prof !33
 
 bb.h:                                             ; preds = %setTernaryParam.exit75
   %i.u = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %7, i32 %i.s, ptr %i.t, ptr nonnull @GCParams_setParameter.__zl_static_error_info.22, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, i32 noundef 101, ptr noundef nonnull @.str.20, ptr noundef nonnull @.str.21) #11 ; 2 uses
@@ -189,7 +189,7 @@ setTernaryParam.exit81:                           ; preds = %bb.i
   call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.ab, ptr %i.ac, ptr noundef nonnull @.str.28) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
   %.not67 = icmp eq i32 %i.ab, 0
-  br i1 %.not67, label %bb.s, label %bb.j, !prof !38
+  br i1 %.not67, label %bb.s, label %bb.j, !prof !33
 
 bb.j:                                             ; preds = %setTernaryParam.exit81
   %i.ad = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %7, i32 %i.ab, ptr %i.ac, ptr nonnull @GCParams_setParameter.__zl_static_error_info.23, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, i32 noundef 104, ptr noundef nonnull @.str.20, ptr noundef nonnull @.str.21) #11 ; 2 uses
@@ -219,7 +219,7 @@ setTernaryParam.exit87:                           ; preds = %bb.k
   call void (i32, ptr, ptr, ...) @ZL_E_appendToMessage(i32 %i.ak, ptr %i.al, ptr noundef nonnull @.str.28) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #11
   %.not = icmp eq i32 %i.ak, 0
-  br i1 %.not, label %bb.s, label %bb.l, !prof !38
+  br i1 %.not, label %bb.s, label %bb.l, !prof !33
 
 bb.l:                                             ; preds = %setTernaryParam.exit87
   %i.am = call { i32, ptr } (ptr, i32, ptr, ptr, ptr, ptr, i32, ptr, ...) @ZL_E_addFrame(ptr noundef nonnull %7, i32 %i.ak, ptr %i.al, ptr nonnull @GCParams_setParameter.__zl_static_error_info.24, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.19, i32 noundef 107, ptr noundef nonnull @.str.20, ptr noundef nonnull @.str.21) #11 ; 2 uses
@@ -433,7 +433,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load i32, ptr %i.c, align 8, !tbaa !25   ; 2 uses
   %.not = icmp eq i32 %i.d, 0
-  br i1 %.not, label %.thread, label %bb.b, !prof !39
+  br i1 %.not, label %.thread, label %bb.b, !prof !34
 
 .thread:                                          ; preds = %bb.a
   %i.e = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @GCParams_finalize.__zl_static_error_info, ptr noundef nonnull %1, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.32, i32 noundef 171, i32 noundef 61, ptr noundef nonnull @.str.33, ptr noundef nonnull @.str.5, ptr noundef nonnull @.str.34, ptr noundef nonnull @.str.35, i32 noundef 0, i32 noundef 0) #11 ; 2 uses
@@ -552,7 +552,7 @@ bb.a:                                             ; preds = %GCParams_getParamet
   %i.k = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 1, i32 noundef %.0.i) #11 ; 2 uses
   %i.l = extractvalue { i32, i64 } %i.k, 0        ; 2 uses
   %.not24 = icmp eq i32 %i.l, 0
-  br i1 %.not24, label %GCParams_getParameter.exit.1, label %bb.j, !prof !40
+  br i1 %.not24, label %GCParams_getParameter.exit.1, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.1:                     ; preds = %GCParams_getParameter.exit, %bb.a
   %.0.i.1 = load i32, ptr %0, align 4, !tbaa !23  ; 2 uses
@@ -563,7 +563,7 @@ bb.b:                                             ; preds = %GCParams_getParamet
   %i.m = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 2, i32 noundef %.0.i.1) #11 ; 2 uses
   %i.n = extractvalue { i32, i64 } %i.m, 0        ; 2 uses
   %.not24.1 = icmp eq i32 %i.n, 0
-  br i1 %.not24.1, label %GCParams_getParameter.exit.2, label %bb.j, !prof !40
+  br i1 %.not24.1, label %GCParams_getParameter.exit.2, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.2:                     ; preds = %bb.b, %GCParams_getParameter.exit.1
   %.0.i.2 = load i32, ptr %i.i, align 4, !tbaa !23 ; 2 uses
@@ -574,7 +574,7 @@ bb.c:                                             ; preds = %GCParams_getParamet
   %i.o = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 3, i32 noundef %.0.i.2) #11 ; 2 uses
   %i.p = extractvalue { i32, i64 } %i.o, 0        ; 2 uses
   %.not24.2 = icmp eq i32 %i.p, 0
-  br i1 %.not24.2, label %GCParams_getParameter.exit.3, label %bb.j, !prof !40
+  br i1 %.not24.2, label %GCParams_getParameter.exit.3, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.3:                     ; preds = %bb.c, %GCParams_getParameter.exit.2
   %.0.i.3 = load i32, ptr %i.g, align 4, !tbaa !23 ; 2 uses
@@ -585,7 +585,7 @@ bb.d:                                             ; preds = %GCParams_getParamet
   %i.q = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 4, i32 noundef %.0.i.3) #11 ; 2 uses
   %i.r = extractvalue { i32, i64 } %i.q, 0        ; 2 uses
   %.not24.3 = icmp eq i32 %i.r, 0
-  br i1 %.not24.3, label %GCParams_getParameter.exit.4, label %bb.j, !prof !40
+  br i1 %.not24.3, label %GCParams_getParameter.exit.4, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.4:                     ; preds = %bb.d, %GCParams_getParameter.exit.3
   %.0.i.4 = load i32, ptr %i.h, align 4, !tbaa !23 ; 2 uses
@@ -596,7 +596,7 @@ bb.e:                                             ; preds = %GCParams_getParamet
   %i.s = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 5, i32 noundef %.0.i.4) #11 ; 2 uses
   %i.t = extractvalue { i32, i64 } %i.s, 0        ; 2 uses
   %.not24.4 = icmp eq i32 %i.t, 0
-  br i1 %.not24.4, label %GCParams_getParameter.exit.5, label %bb.j, !prof !40
+  br i1 %.not24.4, label %GCParams_getParameter.exit.5, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.5:                     ; preds = %bb.e, %GCParams_getParameter.exit.4
   %.0.i.5 = load i32, ptr %i.f, align 4, !tbaa !23 ; 2 uses
@@ -607,7 +607,7 @@ bb.f:                                             ; preds = %GCParams_getParamet
   %i.u = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 6, i32 noundef %.0.i.5) #11 ; 2 uses
   %i.v = extractvalue { i32, i64 } %i.u, 0        ; 2 uses
   %.not24.5 = icmp eq i32 %i.v, 0
-  br i1 %.not24.5, label %GCParams_getParameter.exit.6, label %bb.j, !prof !40
+  br i1 %.not24.5, label %GCParams_getParameter.exit.6, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.6:                     ; preds = %bb.f, %GCParams_getParameter.exit.5
   %.0.i.6 = load i32, ptr %i.e, align 4, !tbaa !23 ; 2 uses
@@ -618,7 +618,7 @@ bb.g:                                             ; preds = %GCParams_getParamet
   %i.w = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 7, i32 noundef %.0.i.6) #11 ; 2 uses
   %i.x = extractvalue { i32, i64 } %i.w, 0        ; 2 uses
   %.not24.6 = icmp eq i32 %i.x, 0
-  br i1 %.not24.6, label %GCParams_getParameter.exit.7, label %bb.j, !prof !40
+  br i1 %.not24.6, label %GCParams_getParameter.exit.7, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.7:                     ; preds = %bb.g, %GCParams_getParameter.exit.6
   %.0.i.7 = load i32, ptr %i.d, align 4, !tbaa !23 ; 2 uses
@@ -629,7 +629,7 @@ bb.h:                                             ; preds = %GCParams_getParamet
   %i.y = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 12, i32 noundef %.0.i.7) #11 ; 2 uses
   %i.z = extractvalue { i32, i64 } %i.y, 0        ; 2 uses
   %.not24.7 = icmp eq i32 %i.z, 0
-  br i1 %.not24.7, label %GCParams_getParameter.exit.8, label %bb.j, !prof !40
+  br i1 %.not24.7, label %GCParams_getParameter.exit.8, label %bb.j, !prof !35
 
 GCParams_getParameter.exit.8:                     ; preds = %bb.h, %GCParams_getParameter.exit.7
   %.0.i.8 = load i32, ptr %i.c, align 4, !tbaa !23 ; 2 uses
@@ -640,7 +640,7 @@ bb.i:                                             ; preds = %GCParams_getParamet
   %i.aa = tail call { i32, i64 } %1(ptr noundef %2, i32 noundef 11, i32 noundef %.0.i.8) #11 ; 2 uses
   %i.ab = extractvalue { i32, i64 } %i.aa, 0      ; 2 uses
   %.not24.8 = icmp eq i32 %i.ab, 0
-  br i1 %.not24.8, label %.loopexit, label %bb.j, !prof !40
+  br i1 %.not24.8, label %.loopexit, label %bb.j, !prof !35
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
   %.lcssa37 = phi { i32, i64 } [ %i.k, %bb.a ], [ %i.m, %bb.b ], [ %i.o, %bb.c ], [ %i.q, %bb.d ], [ %i.s, %bb.e ], [ %i.u, %bb.f ], [ %i.w, %bb.g ], [ %i.y, %bb.h ], [ %i.aa, %bb.i ]
@@ -713,7 +713,7 @@ define { i32, i64 } @GCParams_strToParam(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:                                             ; preds = %.preheader
   %bcmp = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.d, i64 %i.c)
   %.not = icmp eq i32 %bcmp, 0
-  br i1 %.not, label %2, label %.preheader.1
+  br i1 %.not, label %bb.j, label %.preheader.1
 
 .preheader.1:                                     ; preds = %bb.a, %.preheader
   %i.g = load ptr, ptr @.compoundliteral.2, align 8, !tbaa !32 ; 2 uses
@@ -724,7 +724,7 @@ bb.a:                                             ; preds = %.preheader
 bb.b:                                             ; preds = %.preheader.1
   %bcmp.1 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.g, i64 %i.c)
   %.not.1 = icmp eq i32 %bcmp.1, 0
-  br i1 %.not.1, label %2, label %.preheader.2
+  br i1 %.not.1, label %bb.j, label %.preheader.2
 
 .preheader.2:                                     ; preds = %bb.b, %.preheader.1
   %i.j = load ptr, ptr @.compoundliteral.4, align 8, !tbaa !32 ; 2 uses
@@ -735,7 +735,7 @@ bb.b:                                             ; preds = %.preheader.1
 bb.c:                                             ; preds = %.preheader.2
   %bcmp.2 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.j, i64 %i.c)
   %.not.2 = icmp eq i32 %bcmp.2, 0
-  br i1 %.not.2, label %2, label %.preheader.3
+  br i1 %.not.2, label %bb.j, label %.preheader.3
 
 .preheader.3:                                     ; preds = %bb.c, %.preheader.2
   %i.m = load ptr, ptr @.compoundliteral.6, align 8, !tbaa !32 ; 2 uses
@@ -746,7 +746,7 @@ bb.c:                                             ; preds = %.preheader.2
 bb.d:                                             ; preds = %.preheader.3
   %bcmp.3 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.m, i64 %i.c)
   %.not.3 = icmp eq i32 %bcmp.3, 0
-  br i1 %.not.3, label %2, label %.preheader.4
+  br i1 %.not.3, label %bb.j, label %.preheader.4
 
 .preheader.4:                                     ; preds = %bb.d, %.preheader.3
   %i.p = load ptr, ptr @.compoundliteral.8, align 8, !tbaa !32 ; 2 uses
@@ -757,7 +757,7 @@ bb.d:                                             ; preds = %.preheader.3
 bb.e:                                             ; preds = %.preheader.4
   %bcmp.4 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.p, i64 %i.c)
   %.not.4 = icmp eq i32 %bcmp.4, 0
-  br i1 %.not.4, label %2, label %.preheader.5
+  br i1 %.not.4, label %bb.j, label %.preheader.5
 
 .preheader.5:                                     ; preds = %bb.e, %.preheader.4
   %i.s = load ptr, ptr @.compoundliteral.10, align 8, !tbaa !32 ; 2 uses
@@ -768,7 +768,7 @@ bb.e:                                             ; preds = %.preheader.4
 bb.f:                                             ; preds = %.preheader.5
   %bcmp.5 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.s, i64 %i.c)
   %.not.5 = icmp eq i32 %bcmp.5, 0
-  br i1 %.not.5, label %2, label %.preheader.6
+  br i1 %.not.5, label %bb.j, label %.preheader.6
 
 .preheader.6:                                     ; preds = %bb.f, %.preheader.5
   %i.v = load ptr, ptr @.compoundliteral.12, align 8, !tbaa !32 ; 2 uses
@@ -779,7 +779,7 @@ bb.f:                                             ; preds = %.preheader.5
 bb.g:                                             ; preds = %.preheader.6
   %bcmp.6 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.v, i64 %i.c)
   %.not.6 = icmp eq i32 %bcmp.6, 0
-  br i1 %.not.6, label %2, label %.preheader.7
+  br i1 %.not.6, label %bb.j, label %.preheader.7
 
 .preheader.7:                                     ; preds = %bb.g, %.preheader.6
   %i.y = load ptr, ptr @.compoundliteral.14, align 8, !tbaa !32 ; 2 uses
@@ -790,7 +790,7 @@ bb.g:                                             ; preds = %.preheader.6
 bb.h:                                             ; preds = %.preheader.7
   %bcmp.7 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.y, i64 %i.c)
   %.not.7 = icmp eq i32 %bcmp.7, 0
-  br i1 %.not.7, label %2, label %.preheader.8
+  br i1 %.not.7, label %bb.j, label %.preheader.8
 
 .preheader.8:                                     ; preds = %bb.h, %.preheader.7
   %i.ab = load ptr, ptr @.compoundliteral.16, align 8, !tbaa !32 ; 2 uses
@@ -801,7 +801,7 @@ bb.h:                                             ; preds = %.preheader.7
 bb.i:                                             ; preds = %.preheader.8
   %bcmp.8 = tail call i32 @bcmp(ptr nonnull %0, ptr nonnull %i.ab, i64 %i.c)
   %.not.8 = icmp eq i32 %bcmp.8, 0
-  br i1 %.not.8, label %2, label %.thread30
+  br i1 %.not.8, label %bb.j, label %.thread30
 
 .thread30:                                        ; preds = %bb.i, %.preheader.8
   %i.ae = call { i32, ptr } (ptr, ptr, ptr, ptr, i32, i32, ptr, ...) @ZL_E_create(ptr noundef nonnull @GCParams_strToParam.__zl_static_error_info, ptr noundef nonnull %1, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.39, i32 noundef 271, i32 noundef 20, ptr noundef nonnull @.str.40, ptr noundef nonnull %0) #11 ; 2 uses
@@ -811,15 +811,9 @@ bb.i:                                             ; preds = %.preheader.8
   %i.ah = ptrtoint ptr %i.ag to i64
   br label %bb.j
 
-2:                                                ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.lcssa = phi ptr [ @GCParams_kAllParams, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 24), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 48), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 72), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 96), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 120), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 144), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 168), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @GCParams_kAllParams, i64 192), %bb.i ]
-  %3 = load i32, ptr %.lcssa, align 8, !tbaa !41
-  %4 = zext i32 %3 to i64
-  br label %bb.j
-
-bb.j:                                             ; preds = %2, %.thread30
-  %.sroa.020.5 = phi i32 [ %i.af, %.thread30 ], [ 0, %2 ]
-  %.sroa.4.5 = phi i64 [ %i.ah, %.thread30 ], [ %4, %2 ]
+bb.j:                                             ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %.thread30
+  %.sroa.020.5 = phi i32 [ %i.af, %.thread30 ], [ 0, %bb.i ], [ 0, %bb.h ], [ 0, %bb.g ], [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %bb.d ], [ 0, %bb.c ], [ 0, %bb.b ], [ 0, %bb.a ]
+  %.sroa.4.5 = phi i64 [ %i.ah, %.thread30 ], [ 11, %bb.i ], [ 12, %bb.h ], [ 7, %bb.g ], [ 6, %bb.f ], [ 5, %bb.e ], [ 4, %bb.d ], [ 3, %bb.c ], [ 2, %bb.b ], [ 1, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
   %.fca.0.insert = insertvalue { i32, i64 } poison, i32 %.sroa.020.5, 0
   %.fca.1.insert = insertvalue { i32, i64 } %.fca.0.insert, i64 %.sroa.4.5, 1
@@ -843,9 +837,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   %i.b = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.GCParams_paramToStr, i64 %i.b
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
-  %i.c = load ptr, ptr %1, align 8, !tbaa !42
+  %i.c = load ptr, ptr %switch.gep, align 8
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !32
   br label %.loopexit
 
@@ -909,14 +901,7 @@ attributes #13 = { nounwind willreturn memory(read) }
 !30 = !{!19, !8, i64 20}
 !31 = !{!19, !8, i64 24}
 !32 = !{!14, !14, i64 0}
-!33 = !{!"any p2 pointer", !11, i64 0}
-!34 = !{!"p2 omnipotent char", !33, i64 0}
-!35 = !{!"long", !7, i64 0}
-!36 = !{!"", !34, i64 0, !35, i64 8}
-!37 = !{!"", !8, i64 0, !36, i64 8}
-!38 = !{!"branch_weights", !"expected", i32 2145337238, i32 2146410}
-!39 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!40 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!41 = !{!37, !8, i64 0}
-!42 = !{!37, !34, i64 8}
+!33 = !{!"branch_weights", !"expected", i32 2145337238, i32 2146410}
+!34 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!35 = !{!"branch_weights", !"expected", i32 2000, i32 1}
 end_hunk_0

@@ -37,8 +37,6 @@ $_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_col
 @__dso_handle = external hidden global i8
 @_ZN12cmStateEnumsL16AllTargetDomainsE = internal global %"class.cm::enum_set" zeroinitializer, align 8
 @.str = private unnamed_addr constant [42 x i8] c"called with incorrect number of arguments\00", align 1
-@.str.2 = private unnamed_addr constant [2 x i8] c"1\00", align 1
-@.str.5 = private unnamed_addr constant [2 x i8] c"0\00", align 1
 @.str.6 = private unnamed_addr constant [29 x i8] c"CMAKE_POLICY_WARNING_CMP0102\00", align 1
 @.str.7 = private unnamed_addr constant [48 x i8] c"Policy CMP0102 is not set: The variable named \22\00", align 1
 @.str.8 = private unnamed_addr constant [250 x i8] c"\22 is not in the cache. This results in an empty cache entry which is no longer created when policy CMP0102 is set to NEW. Run \22cmake --help-policy CMP0102\22 for policy details. Use the cmake_policy command to set the policy and suppress this warning.\00", align 1
@@ -180,7 +178,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83.thread: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %bb.e
   %.045 = phi i32 [ 0, %bb.e ], [ %spec.select, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83 ], [ 1, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ] ; 2 uses
-  %.144 = phi ptr [ @.str.2, %bb.e ], [ @.str.2, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83 ], [ @.str.5, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
+  %10 = phi i8 [ 49, %bb.e ], [ 49, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83 ], [ 48, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
   %.041 = phi i1 [ false, %bb.e ], [ %i.au, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit83 ], [ true, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ]
   %i.av = load ptr, ptr %1, align 8, !tbaa !52, !nonnull !53, !align !54 ; 4 uses
   %i.aw = tail call noundef ptr @_ZNK10cmMakefile8GetStateEv(ptr noundef nonnull align 8 dereferenceable(2952) %i.av) ; 6 uses
@@ -459,7 +457,6 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit118: ; preds = %bb
   store i8 0, ptr %i.br, align 8, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #9
   store ptr %i.bs, ptr %9, align 8, !tbaa !38
-  %10 = load i8, ptr %.144, align 1, !tbaa !13
   store i8 %10, ptr %i.bs, align 8, !tbaa !13
   store i64 1, ptr %i.bt, align 8, !tbaa !41
   store i8 0, ptr %i.bu, align 1, !tbaa !13

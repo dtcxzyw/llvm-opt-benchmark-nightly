@@ -204,9 +204,12 @@ bb.a:
   br i1 %i.c, label %switch.lookup, label %bb.e
 
 switch.lookup:                                    ; preds = %bb.a
+  %switch.shiftamt = shl nuw nsw i32 %1, 3
+  %switch.downshift = lshr i32 1178949449, %switch.shiftamt
+  %switch.masked = trunc i32 %switch.downshift to i8
   %i.d = zext nneg i32 %1 to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN4absl12lts_2026052615AbslUnparseFlagB5cxx11ENS0_11LogSeverityE, i64 %i.d
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 3 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   store ptr %i.e, ptr %0, align 8, !tbaa !33
   %i.f = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #17 ; 4 uses
@@ -230,8 +233,7 @@ switch.lookup:                                    ; preds = %bb.a
   ]
 
 bb.b:                                             ; preds = %._crit_edge.i.i
-  %3 = load i8, ptr %switch.load, align 1, !tbaa !11
-  store i8 %3, ptr %i.j, align 1, !tbaa !11
+  store i8 %switch.masked, ptr %i.j, align 1, !tbaa !11
   br label %bb.d
 
 bb.c:                                             ; preds = %._crit_edge.i.i

@@ -30,7 +30,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.17 = private unnamed_addr constant [4 x i8] c"Nov\00", align 1
 @.str.18 = private unnamed_addr constant [4 x i8] c"Dec\00", align 1
 @Curl_month = local_unnamed_addr constant [12 x ptr] [ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18], align 16
-@weekday = internal unnamed_addr constant [7 x ptr] [ptr @.str.19, ptr @.str.20, ptr @.str.21, ptr @.str.22, ptr @.str.23, ptr @.str.24, ptr @.str.25], align 16
 @.str.19 = private unnamed_addr constant [7 x i8] c"Monday\00", align 1
 @.str.20 = private unnamed_addr constant [8 x i8] c"Tuesday\00", align 1
 @.str.21 = private unnamed_addr constant [10 x i8] c"Wednesday\00", align 1
@@ -158,8 +157,13 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.aa, label %bb.i, label %select.unfold.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.013.i.i = phi ptr [ @weekday, %bb.g ], [ @Curl_wkday, %bb.h ] ; 7 uses
-  %3 = load ptr, ptr %.013.i.i, align 16, !tbaa !18 ; 2 uses
+  %3 = phi ptr [ @.str.19, %bb.g ], [ @.str, %bb.h ] ; 2 uses
+  %4 = phi ptr [ @.str.20, %bb.g ], [ @.str.1, %bb.h ] ; 2 uses
+  %5 = phi ptr [ @.str.21, %bb.g ], [ @.str.2, %bb.h ] ; 2 uses
+  %6 = phi ptr [ @.str.22, %bb.g ], [ @.str.3, %bb.h ] ; 2 uses
+  %7 = phi ptr [ @.str.23, %bb.g ], [ @.str.4, %bb.h ] ; 2 uses
+  %.013.i.i = phi ptr [ @.str.24, %bb.g ], [ @.str.5, %bb.h ] ; 2 uses
+  %8 = phi ptr [ @.str.25, %bb.g ], [ @.str.6, %bb.h ] ; 2 uses
   %i.ab = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %3) #5
   %i.ac = icmp eq i64 %i.ab, %.032.i
   br i1 %i.ac, label %bb.j, label %bb.k
@@ -170,74 +174,62 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not.i.i, label %bb.k, label %.thread61.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %4 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 8
-  %5 = load ptr, ptr %4, align 8, !tbaa !18       ; 2 uses
-  %i.ae = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #5
+  %i.ae = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #5
   %i.af = icmp eq i64 %i.ae, %.032.i
   br i1 %i.af, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.ag = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %5, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.ag = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %4, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.1.i.i = icmp eq i32 %i.ag, 0
   br i1 %.not.1.i.i, label %bb.m, label %.thread61.i
 
 bb.m:                                             ; preds = %bb.l, %bb.k
-  %6 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 16
-  %7 = load ptr, ptr %6, align 16, !tbaa !18      ; 2 uses
-  %i.ah = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #5
+  %i.ah = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %5) #5
   %i.ai = icmp eq i64 %i.ah, %.032.i
   br i1 %i.ai, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %i.aj = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %7, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.aj = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %5, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.2.i.i = icmp eq i32 %i.aj, 0
   br i1 %.not.2.i.i, label %bb.o, label %.thread61.i
 
 bb.o:                                             ; preds = %bb.n, %bb.m
-  %8 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 24
-  %9 = load ptr, ptr %8, align 8, !tbaa !18       ; 2 uses
-  %i.ak = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %9) #5
+  %i.ak = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %6) #5
   %i.al = icmp eq i64 %i.ak, %.032.i
   br i1 %i.al, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  %i.am = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %9, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.am = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %6, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.3.i.i = icmp eq i32 %i.am, 0
   br i1 %.not.3.i.i, label %bb.q, label %.thread61.i
 
 bb.q:                                             ; preds = %bb.p, %bb.o
-  %10 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 32
-  %11 = load ptr, ptr %10, align 16, !tbaa !18    ; 2 uses
-  %i.an = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %11) #5
+  %i.an = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #5
   %i.ao = icmp eq i64 %i.an, %.032.i
   br i1 %i.ao, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q
-  %i.ap = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %11, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.ap = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %7, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.4.i.i = icmp eq i32 %i.ap, 0
   br i1 %.not.4.i.i, label %bb.s, label %.thread61.i
 
 bb.s:                                             ; preds = %bb.r, %bb.q
-  %12 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 40
-  %13 = load ptr, ptr %12, align 8, !tbaa !18     ; 2 uses
-  %i.aq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %13) #5
+  %i.aq = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.013.i.i) #5
   %i.ar = icmp eq i64 %i.aq, %.032.i
   br i1 %i.ar, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
-  %i.as = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %13, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.as = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %.013.i.i, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.5.i.i = icmp eq i32 %i.as, 0
   br i1 %.not.5.i.i, label %bb.u, label %.thread61.i
 
 bb.u:                                             ; preds = %bb.t, %bb.s
-  %14 = getelementptr inbounds nuw i8, ptr %.013.i.i, i64 48
-  %15 = load ptr, ptr %14, align 16, !tbaa !18    ; 2 uses
-  %i.at = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %15) #5
+  %i.at = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #5
   %i.au = icmp eq i64 %i.at, %.032.i
   br i1 %i.au, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  %i.av = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %15, i64 noundef range(i64 13, 12) %.032.i) #4
+  %i.av = call i32 @curl_strnequal(ptr noundef nonnull %.272, ptr noundef nonnull %8, i64 noundef range(i64 13, 12) %.032.i) #4
   %.not.6.i.i = icmp eq i32 %i.av, 0
   br i1 %.not.6.i.i, label %bb.w, label %.thread61.i
 
@@ -349,7 +341,7 @@ checktz.exit.thread56.i:                          ; preds = %bb.aa
 
 checktz.exit.i:                                   ; preds = %bb.y
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bo, i64 6
-  %i.bu = load i16, ptr %i.bt, align 2, !tbaa !21
+  %i.bu = load i16, ptr %i.bt, align 2, !tbaa !18
   %i.bv = sext i16 %i.bu to i32
   %i.bw = mul nsw i32 %i.bv, 60
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #4
@@ -457,13 +449,13 @@ oneortwodigit.exit23.i.i:                         ; preds = %bb.ai
 match_time.exit.thread.i:                         ; preds = %oneortwodigit.exit23.i.i, %oneortwodigit.exit20.i.i, %bb.af, %bb.ae, %bb.ad, %bb.ac
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
-  store ptr %.272, ptr %i.b, align 8, !tbaa !18
+  store ptr %.272, ptr %i.b, align 8, !tbaa !21
   %i.dr = call i32 @curlx_str_number(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, i64 noundef 99999999) #4
   %.not79.i = icmp eq i32 %i.dr, 0
   br i1 %.not79.i, label %bb.aj, label %.critedge.i20
 
 bb.aj:                                            ; preds = %match_time.exit.thread.i
-  %i.ds = load ptr, ptr %i.b, align 8, !tbaa !18  ; 2 uses
+  %i.ds = load ptr, ptr %i.b, align 8, !tbaa !21  ; 2 uses
   %i.dt = ptrtoint ptr %i.ds to i64
   %i.du = ptrtoint ptr %.272 to i64
   %i.dv = sub i64 %i.dt, %i.du
@@ -704,11 +696,11 @@ attributes #5 = { nounwind willreturn memory(read) }
 !13 = distinct !{!13, !15}
 !14 = !{!4, !4, i64 0}
 !15 = !{!"llvm.loop.mustprogress"}
-!16 = !{!"any pointer", !4, i64 0}
-!17 = !{!"p1 omnipotent char", !16, i64 0}
-!18 = !{!17, !17, i64 0}
-!19 = !{!"short", !4, i64 0}
-!20 = !{!"tzinfo", !4, i64 0, !19, i64 6}
-!21 = !{!20, !19, i64 6}
+!16 = !{!"short", !4, i64 0}
+!17 = !{!"tzinfo", !4, i64 0, !16, i64 6}
+!18 = !{!17, !16, i64 6}
+!19 = !{!"any pointer", !4, i64 0}
+!20 = !{!"p1 omnipotent char", !19, i64 0}
+!21 = !{!20, !20, i64 0}
 !22 = !{!5, !5, i64 0}
 end_hunk_0

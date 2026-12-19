@@ -205,7 +205,10 @@ _RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i: ; preds = %bb.z
   br label %bb.ab
 
 bb.ab:                                            ; preds = %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143
-  %.sroa.3.0.i = phi ptr [ @74, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ @73, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ] ; 7 uses
+  %3 = phi ptr [ @_RNvXs3_NtNtCs2vKOLqTMYjT_3std2io5stdioNtB5_5StdinNtNtNtCs7tKScEop1B6_5alloc2io4read4Read14read_to_string, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ @_RNvXsa_NtCs2vKOLqTMYjT_3std2fsNtB5_4FileNtNtNtCs7tKScEop1B6_5alloc2io4read4Read14read_to_string, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ]
+  %.not.i20.i = phi i1 [ true, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ false, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ] ; 2 uses
+  %.sroa.3.0.i = phi ptr [ null, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ @_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs2vKOLqTMYjT_3std2fs4FileECsgy7pbN39oAf_6uu_ptx, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ] ; 2 uses
+  %4 = phi i64 [ 8, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ 4, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ] ; 4 uses
   %.sroa.02.0.i = phi ptr [ %i.by, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit.i143 ], [ %i.ce, %_RNvNtCs7tKScEop1B6_5alloc5boxed14box_new_uninit.exit14.i ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !3895
   store i64 0, ptr %i.k, align 8, !noalias !3895
@@ -213,15 +216,13 @@ bb.ab:                                            ; preds = %_RNvNtCs7tKScEop1B6
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.4.0..sroa_idx.i142, align 8, !noalias !3895
   %.sroa.510.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
   store i64 0, ptr %.sroa.510.0..sroa_idx.i, align 8, !noalias !3895
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 56
-  %4 = load ptr, ptr %3, align 8, !invariant.load !7, !noalias !3895, !nonnull !7
-  %i.cg = call { i64, ptr } %4(ptr noundef nonnull %.sroa.02.0.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k) #29, !noalias !3895, !inline_history !3741 ; 2 uses
+  %i.cg = call { i64, ptr } %3(ptr noundef nonnull %.sroa.02.0.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k) #29, !noalias !3895, !inline_history !3741 ; 2 uses
   %i.ch = extractvalue { i64, ptr } %i.cg, 0
   %i.ci = trunc nuw i64 %i.ch to i1
   br i1 %i.ci, label %bb.ac, label %bb.af
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.cj = extractvalue { i64, ptr } %i.cg, 1      ; 2 uses
+  %i.cj = extractvalue { i64, ptr } %i.cg, 1
   call void @llvm.experimental.noalias.scope.decl(metadata !3902)
   %.val.i.i = load i64, ptr %i.k, align 8, !range !14, !alias.scope !3902, !noalias !3895, !noundef !7 ; 2 uses
   %i.ck = icmp eq i64 %.val.i.i, 0
@@ -234,24 +235,14 @@ bb.ad:                                            ; preds = %bb.ac
 
 _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit.i: ; preds = %bb.ad, %bb.ac
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !3895
-  %5 = load ptr, ptr %.sroa.3.0.i, align 8, !invariant.load !7, !noalias !3895 ; 2 uses
-  %.not.i15.i = icmp eq ptr %5, null
-  br i1 %.not.i15.i, label %6, label %bb.ae
+  br i1 %.not.i20.i, label %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit.i
-  call void %5(ptr noundef nonnull %.sroa.02.0.i) #29, !noalias !3895, !inline_history !3744
-  br label %6
+  call void %.sroa.3.0.i(ptr noundef nonnull %.sroa.02.0.i) #29, !noalias !3895, !inline_history !3744
+  br label %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i
 
-6:                                                ; preds = %bb.ae, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit.i
-  %7 = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 8
-  %8 = load i64, ptr %7, align 8, !range !14, !invariant.load !7, !noalias !3895 ; 2 uses
-  %9 = icmp eq i64 %8, 0
-  br i1 %9, label %_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit.thread, label %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i
-
-_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i: ; preds = %6
-  %10 = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 16
-  %11 = load i64, ptr %10, align 8, !range !10, !invariant.load !7, !noalias !3895
-  call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.02.0.i, i64 noundef %8, i64 noundef range(i64 1, -9223372036854775807) %11) #28, !noalias !3895
+_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i: ; preds = %bb.ae, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit.i
+  call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.02.0.i, i64 noundef %4, i64 noundef range(i64 1, -9223372036854775807) %4) #28, !noalias !3895
   br label %_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit.thread
 
 bb.af:                                            ; preds = %bb.ab
@@ -387,32 +378,19 @@ bb.ai:                                            ; preds = %_RINvXs7_NtNtNtCs2v
 
 _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit19.i: ; preds = %bb.ai, %_RINvXs7_NtNtNtCs2vKOLqTMYjT_3std11collections4hash3setINtB6_7HashSetcEINtNtNtNtCs6JMX4GRUq9U_4core4iter6traits7collect12FromIteratorcE9from_iterNtNtNtB1f_3str4iter5CharsECsgy7pbN39oAf_6uu_ptx.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !3895
-  %12 = load ptr, ptr %.sroa.3.0.i, align 8, !invariant.load !7, !noalias !3895 ; 2 uses
-  %.not.i20.i = icmp eq ptr %12, null
-  br i1 %.not.i20.i, label %13, label %bb.aj
+  br i1 %.not.i20.i, label %_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit, label %bb.aj
 
 bb.aj:                                            ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit19.i
-  call void %12(ptr noundef nonnull %.sroa.02.0.i) #29, !noalias !3895, !inline_history !3744
-  br label %13
-
-13:                                               ; preds = %bb.aj, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit19.i
-  %14 = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 8
-  %15 = load i64, ptr %14, align 8, !range !14, !invariant.load !7, !noalias !3895 ; 2 uses
-  %16 = icmp eq i64 %15, 0
-  br i1 %16, label %_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit, label %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i21.i
-
-_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i21.i: ; preds = %13
-  %17 = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 16
-  %18 = load i64, ptr %17, align 8, !range !10, !invariant.load !7, !noalias !3895
-  call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.02.0.i, i64 noundef %15, i64 noundef range(i64 1, -9223372036854775807) %18) #28, !noalias !3895
+  call void %.sroa.3.0.i(ptr noundef nonnull %.sroa.02.0.i) #29, !noalias !3895, !inline_history !3744
   br label %_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit
 
-_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit.thread: ; preds = %6, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i, %bb.y
-  %.sroa.7240.0.ph = phi ptr [ %i.cb, %bb.y ], [ %i.cj, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i ], [ %i.cj, %6 ]
+_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit.thread: ; preds = %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i, %bb.y
+  %.sroa.7240.0.ph = phi ptr [ %i.cb, %bb.y ], [ %i.cj, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   br label %bb.ak
 
-_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit: ; preds = %13, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i21.i
+_RNvCsgy7pbN39oAf_6uu_ptx21read_char_filter_file.exit: ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs7tKScEop1B6_5alloc6string6StringECsgy7pbN39oAf_6uu_ptx.exit19.i, %bb.aj
+  call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.02.0.i, i64 noundef %4, i64 noundef range(i64 1, -9223372036854775807) %4) #28, !noalias !3895
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.el = icmp eq ptr %.sroa.0239.0.copyload, null
   br i1 %i.el, label %bb.ak, label %bb.as

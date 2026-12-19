@@ -43,9 +43,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @33 = private unnamed_addr constant [3 x i8] c"xor", align 1
 @34 = private unnamed_addr constant [12 x i8] c"\04xor(\C0\01-\C0\01)\00", align 1
 @35 = private unnamed_addr constant [9 x i8] c"\04xor(\C0\01)\00", align 1
-@36 = private unnamed_addr constant [7 x i8] c"Private", align 1
-@37 = private unnamed_addr constant [6 x i8] c"Global", align 1
-@38 = private unnamed_addr constant <{ ptr, [9 x i8], [7 x i8], ptr, [9 x i8], [7 x i8] }> <{ ptr @36, [9 x i8] c"\07\00\00\00\00\00\00\00\01", [7 x i8] undef, ptr @37, [9 x i8] c"\06\00\00\00\00\00\00\00\02", [7 x i8] undef }>, align 8
 @switch.table._RNvXsz_NtCsfF8zpZz1lvn_13yara_x_parser3astNtB5_4MetaNtB5_8WithSpan4span = private unnamed_addr constant [5 x i8] c"\0C\10\10\18\18", align 8
 
 ; Function Attrs: nonlazybind uwtable
@@ -448,9 +445,9 @@ bb.a:
     i64 7, label %bb.b
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.b, %bb.c, %2
-  %.sroa.4.0 = phi i8 [ %.val, %2 ], [ undef, %bb.b ], [ undef, %bb.a ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i1 [ true, %2 ], [ false, %bb.b ], [ false, %bb.a ], [ false, %bb.c ]
+.loopexit:                                        ; preds = %bb.c, %bb.b, %bb.a
+  %.sroa.4.0 = phi i8 [ 2, %bb.c ], [ undef, %bb.a ], [ 1, %bb.b ]
+  %.sroa.0.0 = phi i1 [ %i.u, %bb.c ], [ false, %bb.a ], [ %i.k, %bb.b ]
   %i.a = insertvalue { i1, i8 } poison, i1 %.sroa.0.0, 0
   %i.b = insertvalue { i1, i8 } %i.a, i8 %.sroa.4.0, 1
   ret { i1, i8 } %i.b
@@ -465,7 +462,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = icmp ne i32 %i.h, 0
   %i.j = zext i1 %i.i to i32
   %i.k = icmp eq i32 %i.j, 0
-  br i1 %i.k, label %2, label %.loopexit
+  br label %.loopexit
 
 bb.c:                                             ; preds = %bb.a
   %i.l = load i32, ptr %0, align 1
@@ -478,12 +475,6 @@ bb.c:                                             ; preds = %bb.a
   %i.s = icmp ne i32 %i.r, 0
   %i.t = zext i1 %i.s to i32
   %i.u = icmp eq i32 %i.t, 0
-  br i1 %i.u, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @38, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @38, i64 24), %bb.c ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i8, ptr %3, align 1, !noundef !9
   br label %.loopexit
 }
 

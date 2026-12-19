@@ -34,7 +34,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.28 = private unnamed_addr constant [51 x i8] c"Truncated data detected when parsing chunk header.\00", align 1
 @.str.29 = private unnamed_addr constant [37 x i8] c"Size of chunk payload is over limit.\00", align 1
 @.str.30 = private unnamed_addr constant [52 x i8] c"Truncated data detected when parsing chunk payload.\00", align 1
-@kWebPChunkTags = internal unnamed_addr constant [9 x i32] [i32 540561494, i32 1278758998, i32 1480085590, i32 1213221953, i32 1296649793, i32 1179471425, i32 1346585417, i32 1179211845, i32 542133592], align 16
 @.str.31 = private unnamed_addr constant [39 x i8] c"ANMF chunk size should always be even.\00", align 1
 @.str.32 = private unnamed_addr constant [40 x i8] c"Unknown chunk at offset %6d, length %6d\00", align 1
 @.str.33 = private unnamed_addr constant [42 x i8] c"Chunk %c%c%c%c at offset %6d, length %6d\0A\00", align 1
@@ -437,7 +436,7 @@ bb.ai:                                            ; preds = %bb.ah
 
 bb.aj:                                            ; preds = %bb.ah
   %i.dh = getelementptr i8, ptr %i.by, i64 %.sroa.0.174.i ; 3 uses
-  %.val3.i.i.i.i = load i32, ptr %i.dh, align 1
+  %.val3.i.i.i.i = load i32, ptr %i.dh, align 1   ; 9 uses
   %i.di = getelementptr i8, ptr %i.dh, i64 4
   %.val3.i.i45.i.i = load i32, ptr %i.di, align 1 ; 3 uses
   %i.dj = add i64 %.sroa.0.174.i, 8               ; 7 uses
@@ -536,13 +535,13 @@ bb.au:                                            ; preds = %.preheader.preheade
   br i1 %.not.i30.jt2.i, label %bb.bb, label %bb.cw
 
 bb.av:                                            ; preds = %.thread50.fold.split57.i.i, %.preheader.preheader.i.i
-  %.047.lcssa.wide.ph.sink.i.ph.jt8.i = phi i64 [ 8, %.thread50.fold.split57.i.i ], [ 7, %.preheader.preheader.i.i ] ; 2 uses
+  %.047.lcssa.wide.ph.sink.i.ph.jt8.i = phi i64 [ 8, %.thread50.fold.split57.i.i ], [ 7, %.preheader.preheader.i.i ]
   %i.eg = load i32, ptr %i.am, align 4, !tbaa !24
   %.not.i30.jt8.i = icmp eq i32 %i.eg, 0
   br i1 %.not.i30.jt8.i, label %bb.bc, label %bb.ge
 
 bb.aw:                                            ; preds = %.thread50.i.i, %.preheader.preheader.i.i
-  %i.eh = phi i64 [ 0, %.thread50.i.i ], [ 1, %.preheader.preheader.i.i ] ; 3 uses
+  %i.eh = phi i64 [ 0, %.thread50.i.i ], [ 1, %.preheader.preheader.i.i ] ; 2 uses
   %i.ei = phi i1 [ true, %.thread50.i.i ], [ false, %.preheader.preheader.i.i ] ; 3 uses
   %.sroa.19.060.jt0.i = getelementptr inbounds nuw i8, ptr %i.by, i64 %i.dj ; 2 uses
   %i.ej = load i32, ptr %i.am, align 4, !tbaa !24
@@ -577,31 +576,27 @@ bb.bb:                                            ; preds = %bb.au
   br label %bb.cw
 
 bb.bc:                                            ; preds = %bb.av
-  %4 = getelementptr inbounds nuw [4 x i8], ptr @kWebPChunkTags, i64 %.047.lcssa.wide.ph.sink.i.ph.jt8.i
-  %5 = load i32, ptr %4, align 4, !tbaa !19       ; 4 uses
-  %i.eu = shl i32 %5, 24
+  %i.eu = shl i32 %.val3.i.i.i.i, 24
   %i.ev = ashr exact i32 %i.eu, 24
-  %i.ew = shl i32 %5, 16
+  %i.ew = shl i32 %.val3.i.i.i.i, 16
   %i.ex = ashr i32 %i.ew, 24
-  %i.ey = shl i32 %5, 8
+  %i.ey = shl i32 %.val3.i.i.i.i, 8
   %i.ez = ashr i32 %i.ey, 24
-  %6 = ashr i32 %5, 24
+  %4 = lshr i32 %.val3.i.i.i.i, 24
   %i.fa = trunc i64 %.sroa.0.174.i to i32
-  %i.fb = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.33, i32 noundef %i.ev, i32 noundef %i.ex, i32 noundef %i.ez, i32 noundef %6, i32 noundef %i.fa, i32 noundef %i.dm) ; 0 uses
+  %i.fb = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.33, i32 noundef %i.ev, i32 noundef %i.ex, i32 noundef %i.ez, i32 noundef %4, i32 noundef %i.fa, i32 noundef %i.dm) ; 0 uses
   br label %bb.ge
 
 bb.bd:                                            ; preds = %bb.aw
-  %7 = getelementptr inbounds nuw [4 x i8], ptr @kWebPChunkTags, i64 %i.eh
-  %8 = load i32, ptr %7, align 4, !tbaa !19       ; 4 uses
-  %i.fc = shl i32 %8, 24
+  %i.fc = shl i32 %.val3.i.i.i.i, 24
   %i.fd = ashr exact i32 %i.fc, 24
-  %i.fe = shl i32 %8, 16
+  %i.fe = shl i32 %.val3.i.i.i.i, 16
   %i.ff = ashr i32 %i.fe, 24
-  %i.fg = shl i32 %8, 8
+  %i.fg = shl i32 %.val3.i.i.i.i, 8
   %i.fh = ashr i32 %i.fg, 24
-  %9 = ashr i32 %8, 24
+  %5 = lshr i32 %.val3.i.i.i.i, 24
   %i.fi = trunc i64 %.sroa.0.174.i to i32
-  %i.fj = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.33, i32 noundef %i.fd, i32 noundef %i.ff, i32 noundef %i.fh, i32 noundef %9, i32 noundef %i.fi, i32 noundef %i.dm) ; 0 uses
+  %i.fj = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.33, i32 noundef %i.fd, i32 noundef %i.ff, i32 noundef %i.fh, i32 noundef %5, i32 noundef %i.fi, i32 noundef %i.dm) ; 0 uses
   br label %bb.bf
 
 bb.be:                                            ; preds = %bb.ax

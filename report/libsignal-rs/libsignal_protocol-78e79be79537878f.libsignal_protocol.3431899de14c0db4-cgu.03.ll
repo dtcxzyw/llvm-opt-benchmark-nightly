@@ -45,10 +45,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @34 = private unnamed_addr constant [13 x i8] c"Kyber1024 key", align 1, !guid !4
 @35 = private unnamed_addr constant [4 x i8] zeroinitializer, align 4, !guid !4
 @36 = private unnamed_addr constant [6 x i8] c"\C1 \00\80`\00", align 1, !guid !4
-@37 = private unnamed_addr constant [8 x i8] c"NotStale", align 1, !guid !4
-@38 = private unnamed_addr constant [20 x i8] c"EstablishedWithPqxdh", align 1, !guid !4
-@39 = private unnamed_addr constant [4 x i8] c"Spqr", align 1, !guid !4
-@40 = private unnamed_addr constant <{ ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8], ptr, [12 x i8], [4 x i8] }> <{ ptr @37, [12 x i8] c"\08\00\00\00\00\00\00\00\01\00\00\00", [4 x i8] undef, ptr @38, [12 x i8] c"\14\00\00\00\00\00\00\00\02\00\00\00", [4 x i8] undef, ptr @39, [12 x i8] c"\04\00\00\00\00\00\00\00\04\00\00\00", [4 x i8] undef }>, align 8, !guid !4
 
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto7storage17session_structure13PendingPreKeyEEB15_(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !14 {
@@ -451,9 +447,9 @@ bb.a:
     i64 20, label %bb.c
   ]
 
-.loopexit:                                        ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %2
-  %.sroa.4.0 = phi i32 [ %.val, %2 ], [ undef, %bb.b ], [ undef, %bb.a ], [ undef, %bb.d ], [ undef, %bb.c ]
-  %.sroa.0.0 = phi i32 [ 1, %2 ], [ 0, %bb.b ], [ 0, %bb.a ], [ 0, %bb.d ], [ 0, %bb.c ]
+.loopexit:                                        ; preds = %bb.d, %bb.a, %bb.b, %bb.c, %.preheader.2.thread
+  %.sroa.4.0 = phi i32 [ 2, %bb.c ], [ undef, %bb.a ], [ undef, %.preheader.2.thread ], [ 4, %bb.d ], [ 1, %bb.b ]
+  %.sroa.0.0 = phi i32 [ 1, %bb.c ], [ 0, %bb.a ], [ 0, %.preheader.2.thread ], [ %spec.select10, %bb.d ], [ 1, %bb.b ]
   %i.a = insertvalue { i32, i32 } poison, i32 %.sroa.0.0, 0
   %i.b = insertvalue { i32, i32 } %i.a, i32 %.sroa.4.0, 1
   ret { i32, i32 } %i.b
@@ -463,7 +459,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = icmp ne i64 7308323447559712590, %i.c
   %i.e = zext i1 %i.d to i32
   %i.f = icmp eq i32 %i.e, 0
-  br i1 %i.f, label %2, label %.loopexit
+  br i1 %i.f, label %.loopexit, label %.preheader.2.thread
 
 bb.c:                                             ; preds = %bb.a
   %i.g = load i128, ptr %0, align 1
@@ -476,19 +472,17 @@ bb.c:                                             ; preds = %bb.a
   %i.n = icmp ne i128 %i.m, 0
   %i.o = zext i1 %i.n to i32
   %i.p = icmp eq i32 %i.o, 0
-  br i1 %i.p, label %2, label %.loopexit
+  br i1 %i.p, label %.loopexit, label %.preheader.2.thread
+
+.preheader.2.thread:                              ; preds = %bb.c, %bb.b
+  br label %.loopexit
 
 bb.d:                                             ; preds = %bb.a
   %i.q = load i32, ptr %0, align 1
   %i.r = icmp ne i32 1920036947, %i.q
   %i.s = zext i1 %i.r to i32
   %i.t = icmp eq i32 %i.s, 0
-  br i1 %i.t, label %2, label %.loopexit
-
-2:                                                ; preds = %bb.d, %bb.c, %bb.b
-  %.sroa.03.0.ptr8.lcssa = phi ptr [ @40, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @40, i64 24), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @40, i64 48), %bb.d ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.03.0.ptr8.lcssa, i64 16
-  %.val = load i32, ptr %3, align 4, !noundef !6
+  %spec.select10 = zext i1 %i.t to i32
   br label %.loopexit
 }
 

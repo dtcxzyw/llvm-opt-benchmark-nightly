@@ -205,9 +205,8 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.p
 
 bb.g:                                             ; preds = %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.sroa.0.0.ptr.lcssa = phi ptr [ @31, %bb.a ], [ getelementptr inbounds nuw (i8, ptr @31, i64 40), %bb.b ], [ getelementptr inbounds nuw (i8, ptr @31, i64 80), %bb.c ], [ getelementptr inbounds nuw (i8, ptr @31, i64 120), %bb.d ], [ getelementptr inbounds nuw (i8, ptr @31, i64 160), %bb.e ]
+  %.val = phi i64 [ 1099511627776, %bb.a ], [ 1073741824, %bb.b ], [ 1048576, %bb.c ], [ 1024, %bb.d ], [ 1, %bb.e ]
   %.lcssa34.neg = phi i64 [ -2, %bb.a ], [ -2, %bb.b ], [ -2, %bb.c ], [ -2, %bb.d ], [ -1, %bb.e ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.ptr.lcssa, i64 32
   %i.n = add i64 %.lcssa34.neg, %2
   %i.o = tail call { ptr, i64 } @_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %i.n) ; 2 uses
   %i.p = extractvalue { ptr, i64 } %i.o, 0        ; 3 uses
@@ -326,7 +325,6 @@ bb.m:                                             ; preds = %.lr.ph.i
 
 _RNvMsv_NtCs4NRVxsYgnAr_4core3numj16from_ascii_radix.exit: ; preds = %.preheader56.i, %bb.m, %.preheader.i
   %.sroa.1214.0 = phi i64 [ %i.ar, %bb.m ], [ 0, %.preheader.i ], [ %i.ah, %.preheader56.i ]
-  %.val = load i64, ptr %3, align 8, !noundef !9
   tail call void @llvm.experimental.noalias.scope.decl(metadata !958)
   %i.av = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %.sroa.1214.0, i64 %.val) ; 2 uses
   %i.aw = extractvalue { i64, i1 } %i.av, 1

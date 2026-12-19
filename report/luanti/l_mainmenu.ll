@@ -202,18 +202,23 @@ _ZN15RenderingEngine14get_raw_deviceEv.exit:      ; preds = %bb.b
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !133
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 392
   %i.g = load ptr, ptr %i.f, align 8
-  %i.h = tail call noundef i32 %i.g(ptr noundef nonnull align 8 dereferenceable(8) %i.d), !inline_history !403 ; 2 uses
+  %i.h = tail call noundef i32 %i.g(ptr noundef nonnull align 8 dereferenceable(8) %i.d), !inline_history !403 ; 3 uses
   %i.i = icmp ult i32 %i.h, 6
   br i1 %i.i, label %switch.lookup, label %"_ZZN14ModApiMainMenu28l_get_active_irrlicht_deviceEP9lua_StateENK3$_0clEv.exit"
 
 switch.lookup:                                    ; preds = %_ZN15RenderingEngine14get_raw_deviceEv.exit
+  %3 = shl nuw nsw i32 %i.h, 3
+  %switch.shiftamt = zext nneg i32 %3 to i48
+  %switch.downshift = lshr i48 71834725734487, %switch.shiftamt
+  %switch.masked = trunc i48 %switch.downshift to i8
   %i.j = zext nneg i32 %i.h to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN14ModApiMainMenu28l_get_active_irrlicht_deviceEP9lua_State, i64 %i.j
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %"_ZZN14ModApiMainMenu28l_get_active_irrlicht_deviceEP9lua_StateENK3$_0clEv.exit"
 
 "_ZZN14ModApiMainMenu28l_get_active_irrlicht_deviceEP9lua_StateENK3$_0clEv.exit": ; preds = %_ZN15RenderingEngine14get_raw_deviceEv.exit, %switch.lookup
-  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.137, %_ZN15RenderingEngine14get_raw_deviceEv.exit ] ; 3 uses
+  %4 = phi i8 [ %switch.masked, %switch.lookup ], [ 85, %_ZN15RenderingEngine14get_raw_deviceEv.exit ]
+  %.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.137, %_ZN15RenderingEngine14get_raw_deviceEv.exit ] ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 7 uses
   store ptr %i.k, ptr %1, align 8, !tbaa !24
   %i.l = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i) #28 ; 4 uses
@@ -237,8 +242,7 @@ switch.lookup:                                    ; preds = %_ZN15RenderingEngin
   ]
 
 bb.d:                                             ; preds = %._crit_edge.i.i
-  %3 = load i8, ptr %.0.i, align 1, !tbaa !26
-  store i8 %3, ptr %i.p, align 1, !tbaa !26
+  store i8 %4, ptr %i.p, align 1, !tbaa !26
   br label %bb.f
 
 bb.e:                                             ; preds = %._crit_edge.i.i

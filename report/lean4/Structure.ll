@@ -204,7 +204,7 @@ bb.mp:                                            ; preds = %bb.mm, %bb.mn, %bb.
 
 lean_dec.exit1540.thread2154:                     ; preds = %bb.qd, %bb.qe, %bb.qa, %bb.qc, %lean_inc_n.exit1963
   %.01361 = phi ptr [ %i.yk, %lean_inc_n.exit1963 ], [ %i.zc, %bb.qd ], [ %i.zc, %bb.qc ], [ %i.zc, %bb.qa ], [ %i.zc, %bb.qe ]
-  %.01360 = phi ptr [ @l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__6_value, %lean_inc_n.exit1963 ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qd ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qc ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qa ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qe ] ; 3 uses
+  %.01360 = phi ptr [ @l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__6_value, %lean_inc_n.exit1963 ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qd ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qc ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qa ], [ @l_Lean_Elab_elabVisibility___at___00Lean_Elab_elabModifiers___at___00__private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor_spec__2_spec__5___closed__6_value, %bb.qe ]
   %i.vg = ptrtoint ptr %i.ait to i64
   %i.vh = and i64 %i.vg, 1
   %.not.i1410 = icmp eq i64 %i.vh, 0              ; 2 uses
@@ -236,27 +236,14 @@ lean_inc.exit1411:                                ; preds = %bb.mt, %bb.ms, %bb.
 
 bb.mu:                                            ; preds = %lean_inc.exit1411
   %i.vo = load ptr, ptr @l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__4, align 8, !tbaa !15
-  br label %lean_obj_once.exit1942
+  br label %lean_inc_ref.exit1945
 
 bb.mv:                                            ; preds = %lean_inc.exit1411
   %i.vp = tail call ptr @lean_obj_once_cold(ptr noundef nonnull @l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__4, ptr noundef nonnull @l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__4_once, ptr noundef nonnull @_init_l___private_Lean_Elab_Structure_0__Lean_Elab_Command_Structure_expandCtor___closed__4) #9
-  br label %lean_obj_once.exit1942
-
-lean_obj_once.exit1942:                           ; preds = %bb.mu, %bb.mv
-  %.0.i1941 = phi ptr [ %i.vo, %bb.mu ], [ %i.vp, %bb.mv ]
-  %.val.i.i1943 = load i32, ptr %.01360, align 8, !tbaa !11 ; 2 uses
-  %10 = icmp sgt i32 %.val.i.i1943, 0
-  br i1 %10, label %lean_inc_ref.exit1945, label %11, !prof !16
-
-11:                                               ; preds = %lean_obj_once.exit1942
-  %.not.i.i1944 = icmp eq i32 %.val.i.i1943, 0
-  br i1 %.not.i.i1944, label %lean_inc_ref.exit1945, label %12
-
-12:                                               ; preds = %11
-  %13 = atomicrmw add ptr %.01360, i32 -1 monotonic, align 4 ; 0 uses
   br label %lean_inc_ref.exit1945
 
-lean_inc_ref.exit1945:                            ; preds = %lean_obj_once.exit1942, %11, %12
+lean_inc_ref.exit1945:                            ; preds = %bb.mu, %bb.mv
+  %.0.i1941 = phi ptr [ %i.vo, %bb.mu ], [ %i.vp, %bb.mv ]
   %i.vq = tail call fastcc ptr @lean_alloc_ctor(i32 noundef 1, i32 noundef 1, i32 noundef 0) ; 2 uses
   %i.vr = getelementptr inbounds nuw i8, ptr %i.vq, i64 8
   store ptr %.01360, ptr %i.vr, align 8, !tbaa !15

@@ -58,7 +58,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.45 = private unnamed_addr constant [3 x i8] c"DC\00", align 1, !guid !54
 @x509_attrs = internal unnamed_addr constant [29 x { ptr, i64, ptr, i32, [4 x i8] }] [{ ptr, i64, ptr, i32, [4 x i8] } { ptr @.str, i64 2, ptr @.str.1, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.2, i64 10, ptr @.str.1, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.3, i64 1, ptr @.str.4, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.5, i64 11, ptr @.str.4, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.6, i64 1, ptr @.str.7, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.8, i64 16, ptr @.str.7, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.9, i64 1, ptr @.str.10, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.11, i64 8, ptr @.str.10, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.12, i64 1, ptr @.str.13, i32 22, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.14, i64 2, ptr @.str.15, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.16, i64 22, ptr @.str.15, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.17, i64 2, ptr @.str.18, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.19, i64 19, ptr @.str.18, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.20, i64 12, ptr @.str.13, i32 22, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.21, i64 12, ptr @.str.22, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.23, i64 13, ptr @.str.24, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.25, i64 10, ptr @.str.26, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.27, i64 11, ptr @.str.28, i32 19, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.29, i64 5, ptr @.str.30, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.31, i64 7, ptr @.str.32, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.33, i64 2, ptr @.str.32, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.34, i64 9, ptr @.str.35, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.36, i64 2, ptr @.str.35, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.37, i64 8, ptr @.str.38, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.39, i64 9, ptr @.str.40, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.41, i64 19, ptr @.str.42, i32 12, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.43, i64 15, ptr @.str.44, i32 22, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr @.str.45, i64 2, ptr @.str.44, i32 22, [4 x i8] zeroinitializer }, { ptr, i64, ptr, i32, [4 x i8] } { ptr null, i64 0, ptr null, i32 5, [4 x i8] zeroinitializer }], align 16, !guid !55
 @.str.47 = private unnamed_addr constant [11 x i8] c" ,=+<>#;\22\\\00", align 1, !guid !56
-@switch.table.mbedtls_x509_string_to_names = private unnamed_addr constant [16 x ptr] [ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 64), ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 192), ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 128), ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 256)], align 8
+@switch.table.mbedtls_x509_string_to_names = private unnamed_addr constant [16 x ptr] [ptr @.str.4, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.10, ptr poison, ptr poison, ptr @.str.7, ptr poison, ptr poison, ptr @.str.13], align 8
+@switch.table.mbedtls_x509_string_to_names.1 = private unnamed_addr constant [16 x ptr] [ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 64), ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 192), ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 128), ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 256)], align 8
 
 ; Function Attrs: nounwind uwtable
 define range(i32 -10368, 1) i32 @mbedtls_x509_string_to_names(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 !guid !77 {
@@ -140,7 +141,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   %rhsc.i = load i8, ptr %.058206, align 1
-  %switch.tableidx = add i8 %rhsc.i, -67          ; 3 uses
+  %switch.tableidx = add i8 %rhsc.i, -67          ; 4 uses
   %i.t = icmp ult i8 %switch.tableidx, 16
   br i1 %i.t, label %switch.hole_check, label %x509_attr_descr_from_name.exit
 
@@ -310,24 +311,26 @@ switch.hole_check:                                ; preds = %bb.f
   br i1 %switch.lobit, label %switch.lookup, label %x509_attr_descr_from_name.exit
 
 switch.lookup:                                    ; preds = %switch.hole_check
+  %3 = zext nneg i8 %switch.tableidx to i64
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table.mbedtls_x509_string_to_names, i64 %3
+  %switch.load = load ptr, ptr %switch.gep, align 8
   %i.ce = zext nneg i8 %switch.tableidx to i64
-  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table.mbedtls_x509_string_to_names, i64 %i.ce
+  %switch.gep.a = getelementptr inbounds nuw [8 x i8], ptr @switch.table.mbedtls_x509_string_to_names.1, i64 %i.ce
   %switch.load.a = load ptr, ptr %switch.gep.a, align 8
   br label %bb.v
 
 bb.v:                                             ; preds = %switch.lookup, %.tail184.thread, %.tail172.thread238, %.tail.thread, %bb.e, %.tail188, %bb.r, %bb.g, %bb.u, %bb.n, %bb.h, %bb.t, %.tail180, %bb.i, %.thread85.i, %bb.o, %.thread91.thread.i, %bb.j, %bb.q, %.tail176, %.tail184, %bb.k, %bb.p, %bb.l, %bb.s, %bb.m
-  %..0.i.ph.a = phi ptr [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 448), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 672), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 416), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 544), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 384), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 352), %.tail176 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 576), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 320), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 736), %.thread91.thread.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 288), %.tail172.thread238 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 512), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 32), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 768), %.thread85.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 224), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 640), %.tail180 ], [ @x509_attrs, %.tail.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 800), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 160), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 480), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 832), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 608), %bb.r ], [ %switch.load.a, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 864), %.tail188 ] ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %..0.i.ph.a, i64 16
-  %4 = load ptr, ptr %3, align 8, !tbaa !81       ; 2 uses
-  %i.cf = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #7 ; 3 uses
-  store i64 %i.cf, ptr %i.g, align 8, !tbaa !82
+  %..0.i.ph.a = phi ptr [ @.str.22, %bb.m ], [ @.str.35, %bb.s ], [ @.str.13, %bb.l ], [ @.str.28, %bb.p ], [ @.str.18, %bb.k ], [ @.str.35, %.tail184 ], [ @.str.18, %.tail176 ], [ @.str.30, %bb.q ], [ @.str.15, %bb.j ], [ @.str.38, %.thread91.thread.i ], [ @.str.15, %.tail172.thread238 ], [ @.str.26, %bb.o ], [ @.str.1, %bb.e ], [ @.str.40, %.thread85.i ], [ @.str.10, %bb.i ], [ @.str.32, %.tail180 ], [ @.str.1, %.tail.thread ], [ @.str.42, %bb.t ], [ @.str.7, %bb.h ], [ @.str.24, %bb.n ], [ @.str.35, %.tail184.thread ], [ @.str.44, %bb.u ], [ @.str.4, %bb.g ], [ @.str.32, %bb.r ], [ %switch.load, %switch.lookup ], [ @.str.44, %.tail188 ] ; 2 uses
+  %..0.i.ph = phi ptr [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 448), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 672), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 416), %bb.l ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 544), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 384), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 352), %.tail176 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 576), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 320), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 736), %.thread91.thread.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 288), %.tail172.thread238 ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 512), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 32), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 768), %.thread85.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 224), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 640), %.tail180 ], [ @x509_attrs, %.tail.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 800), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 160), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 480), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 704), %.tail184.thread ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 832), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 96), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 608), %bb.r ], [ %switch.load.a, %switch.lookup ], [ getelementptr inbounds nuw (i8, ptr @x509_attrs, i64 864), %.tail188 ]
+  %i.cf = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %..0.i.ph.a) #7 ; 3 uses
+  store i64 %i.cf, ptr %i.g, align 8, !tbaa !80
   %i.cg = call noalias ptr @calloc(i64 noundef 1, i64 noundef %i.cf) #9 ; 2 uses
-  store ptr %i.cg, ptr %i.h, align 8, !tbaa !83
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cg, ptr nonnull align 1 %4, i64 %i.cf, i1 false)
+  store ptr %i.cg, ptr %i.h, align 8, !tbaa !81
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cg, ptr nonnull align 1 %..0.i.ph.a, i64 %i.cf, i1 false)
   br label %bb.w
 
 bb.w:                                             ; preds = %x509_attr_descr_from_name.exit, %bb.v
-  %..0.i138 = phi ptr [ %..0.i.ph.a, %bb.v ], [ null, %x509_attr_descr_from_name.exit ]
+  %..0.i138 = phi ptr [ %..0.i.ph, %bb.v ], [ null, %x509_attr_descr_from_name.exit ]
   %.1 = phi i32 [ 0, %bb.v ], [ 1, %x509_attr_descr_from_name.exit ]
   %i.ch = getelementptr inbounds nuw i8, ptr %.054208, i64 1
   %.pre = load i8, ptr %.054208, align 1, !tbaa !60
@@ -358,7 +361,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.y
   br i1 %i.cn, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.co = load ptr, ptr %i.h, align 8, !tbaa !83
+  %i.co = load ptr, ptr %i.h, align 8, !tbaa !81
   br label %.critedge86.sink.split
 
 bb.ac:                                            ; preds = %bb.aa
@@ -527,7 +530,7 @@ parse_attribute_value_hex_der_encoded.exit.thread.sink.split: ; preds = %hexpair
 
 parse_attribute_value_hex_der_encoded.exit.thread: ; preds = %bb.ae, %bb.af, %bb.ad, %parse_attribute_value_hex_der_encoded.exit.thread.sink.split
   %.243.i153 = phi i32 [ -9088, %parse_attribute_value_hex_der_encoded.exit.thread.sink.split ], [ -10368, %bb.af ], [ -9088, %bb.ae ], [ -9088, %bb.ad ]
-  %i.eu = load ptr, ptr %i.h, align 8, !tbaa !83
+  %i.eu = load ptr, ptr %i.h, align 8, !tbaa !81
   br label %.critedge86.sink.split
 
 bb.at:                                            ; preds = %bb.ac
@@ -535,7 +538,7 @@ bb.at:                                            ; preds = %bb.ac
   br i1 %.not81, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %i.ev = load ptr, ptr %i.h, align 8, !tbaa !83
+  %i.ev = load ptr, ptr %i.h, align 8, !tbaa !81
   br label %.critedge86.sink.split
 
 bb.av:                                            ; preds = %bb.at
@@ -660,25 +663,25 @@ bb.bk:                                            ; preds = %bb.bj, %bb.bh, %.lr
   br i1 %exitcond, label %bb.bl, label %bb.aw
 
 bb.bl:                                            ; preds = %hexpair_to_int.exit.i97, %bb.bj, %bb.bi, %bb.bk
-  %i.gm = load ptr, ptr %i.h, align 8, !tbaa !83
+  %i.gm = load ptr, ptr %i.h, align 8, !tbaa !81
   br label %.critedge86.sink.split
 
 .loopexit:                                        ; preds = %bb.aw, %bb.av
   %.pre-phi40.i = phi i64 [ 0, %bb.av ], [ %.038.i.add, %bb.aw ] ; 2 uses
   store i64 %.pre-phi40.i, ptr %i.c, align 8, !tbaa !78
   %i.gn = getelementptr inbounds nuw i8, ptr %.153.ph, i64 24
-  %i.go = load i32, ptr %i.gn, align 8, !tbaa !84
+  %i.go = load i32, ptr %i.gn, align 8, !tbaa !83
   br label %bb.bm
 
 bb.bm:                                            ; preds = %parse_attribute_value_hex_der_encoded.exit, %.loopexit
   %i.gp = phi i64 [ %i.ek, %parse_attribute_value_hex_der_encoded.exit ], [ %.pre-phi40.i, %.loopexit ]
   %.1101 = phi i32 [ %i.eg, %parse_attribute_value_hex_der_encoded.exit ], [ %i.go, %.loopexit ]
-  %i.gq = load ptr, ptr %i.h, align 8, !tbaa !83
-  %i.gr = load i64, ptr %i.g, align 8, !tbaa !82
+  %i.gq = load ptr, ptr %i.h, align 8, !tbaa !81
+  %i.gr = load i64, ptr %i.g, align 8, !tbaa !80
   %i.gs = call ptr @mbedtls_asn1_store_named_data(ptr noundef nonnull %0, ptr noundef %i.gq, i64 noundef %i.gr, ptr noundef nonnull %i.b, i64 noundef %i.gp) #8 ; 2 uses
-  %i.gt = load ptr, ptr %i.h, align 8, !tbaa !83
+  %i.gt = load ptr, ptr %i.h, align 8, !tbaa !81
   call void @free(ptr noundef %i.gt) #8
-  store ptr null, ptr %i.h, align 8, !tbaa !83
+  store ptr null, ptr %i.h, align 8, !tbaa !81
   %.not84 = icmp eq ptr %i.gs, null
   br i1 %.not84, label %.critedge86, label %bb.bn
 
@@ -719,7 +722,7 @@ bb.bp:                                            ; preds = %.critedge, %bb.c, %
   br i1 %.not75, label %._crit_edge, label %bb.b, !llvm.loop !76
 
 ._crit_edge:                                      ; preds = %bb.bp
-  %.pre223 = load ptr, ptr %i.h, align 8, !tbaa !83 ; 2 uses
+  %.pre223 = load ptr, ptr %i.h, align 8, !tbaa !81 ; 2 uses
   %.not76 = icmp eq ptr %.pre223, null
   br i1 %.not76, label %.critedge86, label %.critedge86.sink.split
 
@@ -760,7 +763,7 @@ declare ptr @mbedtls_asn1_store_named_data(ptr noundef, ptr noundef, i64 noundef
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define range(i32 -10368, 1) i32 @mbedtls_x509_set_extension(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nofree noundef readonly captures(none) %4, i64 noundef %5) local_unnamed_addr #0 !guid !85 {
+define range(i32 -10368, 1) i32 @mbedtls_x509_set_extension(ptr noundef %0, ptr noundef %1, i64 noundef %2, i32 noundef %3, ptr nofree noundef readonly captures(none) %4, i64 noundef %5) local_unnamed_addr #0 !guid !84 {
 bb.a:
   %i.a = icmp eq i64 %5, -1
   br i1 %i.a, label %bb.d, label %bb.b
@@ -787,7 +790,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define i32 @mbedtls_x509_write_names(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #0 !guid !87 {
+define i32 @mbedtls_x509_write_names(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #0 !guid !86 {
 bb.a:
   %.not30 = icmp eq ptr %2, null
   br i1 %.not30, label %._crit_edge, label %.lr.ph
@@ -853,7 +856,7 @@ bb.g:                                             ; preds = %x509_write_name.exi
   %i.ah = getelementptr inbounds nuw i8, ptr %.032, i64 48
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !71 ; 2 uses
   %.not = icmp eq ptr %i.ai, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !86
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !85
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.a
   %.021.lcssa = phi i64 [ 0, %bb.a ], [ %i.ag, %bb.g ] ; 2 uses
@@ -882,7 +885,7 @@ declare i32 @mbedtls_asn1_write_len(ptr noundef, ptr noundef, i64 noundef) local
 declare i32 @mbedtls_asn1_write_tag(ptr noundef, ptr noundef, i8 noundef zeroext) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define i32 @mbedtls_x509_write_sig(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(none) %4, i64 noundef %5, i32 noundef %6) local_unnamed_addr #0 !guid !88 {
+define i32 @mbedtls_x509_write_sig(ptr noundef %0, ptr noundef %1, ptr noundef %2, i64 noundef %3, ptr nofree noundef readonly captures(none) %4, i64 noundef %5, i32 noundef %6) local_unnamed_addr #0 !guid !87 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !64     ; 3 uses
   %i.b = icmp ult ptr %i.a, %1
@@ -942,7 +945,7 @@ bb.h:                                             ; preds = %bb.f, %bb.e, %bb.d,
 declare i32 @mbedtls_asn1_write_algorithm_identifier_ext(ptr noundef, ptr noundef, ptr noundef, i64 noundef, i64 noundef, i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define i32 @mbedtls_x509_write_extensions(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #0 !guid !90 {
+define i32 @mbedtls_x509_write_extensions(ptr noundef %0, ptr noundef %1, ptr nofree noundef readonly captures(address_is_null) %2) local_unnamed_addr #0 !guid !89 {
 bb.a:
   %.not14 = icmp eq ptr %2, null
   br i1 %.not14, label %x509_write_extension.exit.thread, label %.lr.ph
@@ -1041,7 +1044,7 @@ bb.l:                                             ; preds = %x509_write_extensio
   %i.ax = getelementptr inbounds nuw i8, ptr %.016, i64 48
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !71 ; 2 uses
   %.not = icmp eq ptr %i.ay, null
-  br i1 %.not, label %x509_write_extension.exit.thread, label %.lr.ph, !llvm.loop !89
+  br i1 %.not, label %x509_write_extension.exit.thread, label %.lr.ph, !llvm.loop !88
 
 x509_write_extension.exit.thread:                 ; preds = %x509_write_extension.exit, %.lr.ph, %bb.b, %bb.c, %bb.e, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.a
   %.011 = phi i32 [ 0, %bb.a ], [ %i.k, %bb.b ], [ %i.g, %.lr.ph ], [ %i.aw, %bb.l ], [ %i.aq, %bb.k ], [ %i.ao, %bb.j ], [ %i.ag, %bb.i ], [ %i.ae, %bb.h ], [ %i.ab, %bb.g ], [ %i.t, %bb.e ], [ %i.m, %bb.c ], [ %i.au, %x509_write_extension.exit ]
@@ -1159,15 +1162,14 @@ attributes #9 = { nounwind allocsize(0,1) }
 !77 = !{i64 -8860705904518358384}
 !78 = !{!57, !57, i64 0}
 !79 = !{!59, !59, i64 0}
-!80 = !{!"", !61, i64 0, !57, i64 8, !61, i64 16, !6, i64 24}
-!81 = !{!80, !61, i64 16}
-!82 = !{!62, !57, i64 8}
-!83 = !{!62, !61, i64 16}
-!84 = !{!80, !6, i64 24}
-!85 = !{i64 4016465755701988726}
-!86 = distinct !{!86, !63}
-!87 = !{i64 -8503224361785464038}
-!88 = !{i64 -366126438288042420}
-!89 = distinct !{!89, !63}
-!90 = !{i64 8955472580430074863}
+!80 = !{!62, !57, i64 8}
+!81 = !{!62, !61, i64 16}
+!82 = !{!"", !61, i64 0, !57, i64 8, !61, i64 16, !6, i64 24}
+!83 = !{!82, !6, i64 24}
+!84 = !{i64 4016465755701988726}
+!85 = distinct !{!85, !63}
+!86 = !{i64 -8503224361785464038}
+!87 = !{i64 -366126438288042420}
+!88 = distinct !{!88, !63}
+!89 = !{i64 8955472580430074863}
 end_hunk_0

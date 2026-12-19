@@ -204,7 +204,8 @@ _ZNK10reflection5Field15default_integerEv.exit.thread.i: ; preds = %_ZNK10reflec
   br label %bb.eu
 
 bb.eu:                                            ; preds = %_ZNK10reflection5Field15default_integerEv.exit.thread.i, %_ZNK10reflection5Field15default_integerEv.exit.i
-  %i.aoi = phi ptr [ @.str.202, %_ZNK10reflection5Field15default_integerEv.exit.thread.i ], [ @.str.201, %_ZNK10reflection5Field15default_integerEv.exit.i ] ; 3 uses
+  %92 = phi i8 [ 102, %_ZNK10reflection5Field15default_integerEv.exit.thread.i ], [ 116, %_ZNK10reflection5Field15default_integerEv.exit.i ]
+  %i.aoi = phi ptr [ @.str.202, %_ZNK10reflection5Field15default_integerEv.exit.thread.i ], [ @.str.201, %_ZNK10reflection5Field15default_integerEv.exit.i ] ; 2 uses
   %i.aoj = getelementptr inbounds nuw i8, ptr %49, i64 16 ; 3 uses
   store ptr %i.aoj, ptr %49, align 8, !tbaa !23, !alias.scope !815
   %i.aok = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aoi) #26, !noalias !815 ; 4 uses
@@ -231,7 +232,6 @@ bb.eu:                                            ; preds = %_ZNK10reflection5Fi
   ]
 
 bb.ev:                                            ; preds = %._crit_edge.i.i47.i
-  %92 = load i8, ptr %i.aoi, align 1, !tbaa !26, !noalias !815
   store i8 %92, ptr %i.aoo, align 1, !tbaa !26
   br label %bb.ex
 

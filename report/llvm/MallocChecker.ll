@@ -204,18 +204,23 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.b, %bb.c
 
 bb.d:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
   %i.y = urem i32 %i.b, 10
-  %switch.tableidx = add nsw i32 %i.y, -1         ; 2 uses
+  %switch.tableidx = add nsw i32 %i.y, -1         ; 3 uses
   %i.z = icmp ult i32 %switch.tableidx, 3
   br i1 %i.z, label %switch.lookup, label %_ZN4llvm16getOrdinalSuffixEj.exit
 
 switch.lookup:                                    ; preds = %bb.d
+  %6 = shl nuw nsw i32 %switch.tableidx, 4
+  %switch.shiftamt = zext nneg i32 %6 to i48
+  %switch.downshift = lshr i48 110442474009715, %switch.shiftamt
+  %switch.masked = trunc i48 %switch.downshift to i16
   %i.aa = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN12_GLOBAL__N_116MallocBugVisitor39StackHintGeneratorForReallocationFailed16getMessageForArgB5cxx11EPKN5clang4ExprEj, i64 %i.aa
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %_ZN4llvm16getOrdinalSuffixEj.exit
 
 _ZN4llvm16getOrdinalSuffixEj.exit:                ; preds = %bb.d, %switch.lookup, %_ZN4llvm11raw_ostreamlsEPKc.exit
-  %.sroa.0.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.113, %_ZN4llvm11raw_ostreamlsEPKc.exit ], [ @.str.113, %bb.d ] ; 2 uses
+  %7 = phi i16 [ %switch.masked, %switch.lookup ], [ 26740, %_ZN4llvm11raw_ostreamlsEPKc.exit ], [ 26740, %bb.d ]
+  %.sroa.0.0.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.113, %_ZN4llvm11raw_ostreamlsEPKc.exit ], [ @.str.113, %bb.d ]
   %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 24
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !958
   %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 32 ; 3 uses
@@ -233,8 +238,7 @@ bb.e:                                             ; preds = %_ZN4llvm16getOrdina
   br label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit
 
 bb.f:                                             ; preds = %_ZN4llvm16getOrdinalSuffixEj.exit
-  %6 = load i16, ptr %.sroa.0.0.i, align 1
-  store i16 %6, ptr %i.ae, align 1
+  store i16 %7, ptr %i.ae, align 1
   %i.ak = load ptr, ptr %i.ad, align 8, !tbaa !959
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 2 ; 2 uses
   store ptr %i.al, ptr %i.ad, align 8, !tbaa !959

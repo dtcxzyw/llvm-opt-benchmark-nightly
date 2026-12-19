@@ -70,7 +70,6 @@ $_ZNSt6vectorIdSaIdEE17_M_default_appendEm = comdat any
 @.str.19 = private unnamed_addr constant [4 x i8] c"psi\00", align 1
 @.str.20 = private unnamed_addr constant [4 x i8] c"rho\00", align 1
 @.str.21 = private unnamed_addr constant [6 x i8] c"theta\00", align 1
-@__const._ZL7xvgrstrRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPK16gmx_output_env_tPci.symc = private unnamed_addr constant [12 x i8] c"bcdhlmwfyrq\00", align 1
 @.str.22 = private unnamed_addr constant [60 x i8] c"/opt-bench/work/gromacs/gromacs/src/gromacs/fileio/xvgr.cpp\00", align 1
 @.str.23 = private unnamed_addr constant [79 x i8] c"Output buffer length in xvgstr (%d) too small to process xvg input string '%s'\00", align 1
 @.str.25 = private unnamed_addr constant [5 x i8] c"\\f{}\00", align 1
@@ -473,10 +472,8 @@ bb.ad:                                            ; preds = %.preheader.10
   br label %bb.an
 
 .critedge:                                        ; preds = %.preheader.10, %.preheader.9, %.preheader.8, %.preheader.7, %.preheader.6, %.preheader.5, %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
-  %.lcssa131 = phi i64 [ 0, %.preheader.preheader ], [ 1, %.preheader.1 ], [ 2, %.preheader.2 ], [ 3, %.preheader.3 ], [ 4, %.preheader.4 ], [ 5, %.preheader.5 ], [ 6, %.preheader.6 ], [ 7, %.preheader.7 ], [ 8, %.preheader.8 ], [ 9, %.preheader.9 ], [ 10, %.preheader.10 ]
+  %4 = phi i8 [ 98, %.preheader.preheader ], [ 99, %.preheader.1 ], [ 100, %.preheader.2 ], [ 104, %.preheader.3 ], [ 108, %.preheader.4 ], [ 109, %.preheader.5 ], [ 119, %.preheader.6 ], [ 102, %.preheader.7 ], [ 121, %.preheader.8 ], [ 114, %.preheader.9 ], [ 113, %.preheader.10 ] ; 2 uses
   %.lcssa = phi i64 [ 4, %.preheader.preheader ], [ 3, %.preheader.1 ], [ 5, %.preheader.2 ], [ 3, %.preheader.3 ], [ 6, %.preheader.4 ], [ 2, %.preheader.5 ], [ 5, %.preheader.6 ], [ 3, %.preheader.7 ], [ 3, %.preheader.8 ], [ 3, %.preheader.9 ], [ 5, %.preheader.10 ] ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr @__const._ZL7xvgrstrRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPK16gmx_output_env_tPci.symc, i64 %.lcssa131
-  %5 = load i8, ptr %4, align 1, !tbaa !16        ; 2 uses
   %i.ci = load ptr, ptr %0, align 8, !tbaa !15
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 %i.l ; 2 uses
   %i.ck = load i8, ptr %i.cj, align 1, !tbaa !16
@@ -486,13 +483,13 @@ bb.ad:                                            ; preds = %.preheader.10
   br i1 %.not120, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %.critedge
-  %6 = sext i8 %5 to i32
-  %i.cn = tail call i32 @toupper(i32 noundef %6) #26
+  %5 = zext nneg i8 %4 to i32
+  %i.cn = tail call i32 @toupper(i32 noundef %5) #26
   %i.co = trunc i32 %i.cn to i8
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ae, %.critedge
-  %.0111 = phi i8 [ %i.co, %bb.ae ], [ %5, %.critedge ] ; 2 uses
+  %.0111 = phi i8 [ %i.co, %bb.ae ], [ %4, %.critedge ] ; 2 uses
   %i.cp = sext i32 %.0113128 to i64
   %i.cq = getelementptr inbounds i8, ptr %2, i64 %i.cp ; 3 uses
   switch i32 %i.a, label %bb.ai [

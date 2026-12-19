@@ -84,7 +84,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.48 = private unnamed_addr constant [57 x i8] c"jsonb_object_agg_transfn called in non-aggregate context\00", align 1
 @__func__.jsonb_object_agg_transfn_worker = private unnamed_addr constant [32 x i8] c"jsonb_object_agg_transfn_worker\00", align 1
 @.str.49 = private unnamed_addr constant [28 x i8] c"field name must not be null\00", align 1
-@cannotCastJsonbValue.messages = internal unnamed_addr constant [7 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.50 }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.51 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.52 }, { i32, [4 x i8], ptr } { i32 3, [4 x i8] zeroinitializer, ptr @.str.53 }, { i32, [4 x i8], ptr } { i32 16, [4 x i8] zeroinitializer, ptr @.str.54 }, { i32, [4 x i8], ptr } { i32 17, [4 x i8] zeroinitializer, ptr @.str.55 }, { i32, [4 x i8], ptr } { i32 18, [4 x i8] zeroinitializer, ptr @.str.56 }], align 16
 @.str.50 = private unnamed_addr constant [34 x i8] c"cannot cast jsonb null to type %s\00", align 1
 @.str.51 = private unnamed_addr constant [36 x i8] c"cannot cast jsonb string to type %s\00", align 1
 @.str.52 = private unnamed_addr constant [37 x i8] c"cannot cast jsonb numeric to type %s\00", align 1
@@ -94,7 +93,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.56 = private unnamed_addr constant [45 x i8] c"cannot cast jsonb array or object to type %s\00", align 1
 @__func__.cannotCastJsonbValue = private unnamed_addr constant [21 x i8] c"cannotCastJsonbValue\00", align 1
 @.str.57 = private unnamed_addr constant [23 x i8] c"unknown jsonb type: %d\00", align 1
-@switch.table.cannotCastJsonbValue = private unnamed_addr constant [19 x ptr] [ptr @cannotCastJsonbValue.messages, ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 16), ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 32), ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 48), ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 64), ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 80), ptr getelementptr inbounds nuw (i8, ptr @cannotCastJsonbValue.messages, i64 96)], align 8
+@switch.table.cannotCastJsonbValue = private unnamed_addr constant [19 x ptr] [ptr @.str.50, ptr @.str.51, ptr @.str.52, ptr @.str.53, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr poison, ptr @.str.54, ptr @.str.55, ptr @.str.56], align 8
 
 ; Function Attrs: nounwind uwtable
 define dso_local i64 @jsonb_in(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
@@ -497,9 +496,7 @@ switch.lookup:                                    ; preds = %bb.a
 
 bb.c:                                             ; preds = %switch.lookup
   %i.f = tail call i32 @errcode(i32 noundef 50856066) #10 ; 0 uses
-  %3 = getelementptr inbounds nuw i8, ptr %switch.load, i64 8
-  %4 = load ptr, ptr %3, align 8
-  %i.g = tail call i32 (ptr, ...) @errmsg(ptr noundef %4, ptr noundef %1) #10 ; 0 uses
+  %i.g = tail call i32 (ptr, ...) @errmsg(ptr noundef nonnull %switch.load, ptr noundef %1) #10 ; 0 uses
   tail call void @errsave_finish(ptr noundef %2, ptr noundef nonnull @.str.1, i32 noundef 1812, ptr noundef nonnull @__func__.cannotCastJsonbValue) #10
   br label %bb.d
 

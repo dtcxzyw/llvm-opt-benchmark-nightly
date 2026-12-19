@@ -9,7 +9,6 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 %struct.VoxVector3 = type { float, float, float }
-%struct.m3dpd_t = type { i8, i8 }
 %struct.m3dcd_t = type { i8, [8 x i8] }
 %struct.Vector3 = type { float, float, float }
 %struct.tinyobj_vertex_index_t = type { i32, i32, i32 }
@@ -56,7 +55,6 @@ target triple = "x86_64-pc-linux-gnu"
 @FacesPerSideNormal = hidden local_unnamed_addr constant [6 x %struct.VoxVector3] [%struct.VoxVector3 { float -1.000000e+00, float 0.000000e+00, float 0.000000e+00 }, %struct.VoxVector3 { float 1.000000e+00, float 0.000000e+00, float 0.000000e+00 }, %struct.VoxVector3 { float 0.000000e+00, float -1.000000e+00, float 0.000000e+00 }, %struct.VoxVector3 { float 0.000000e+00, float 1.000000e+00, float 0.000000e+00 }, %struct.VoxVector3 { float 0.000000e+00, float 0.000000e+00, float -1.000000e+00 }, %struct.VoxVector3 { float 0.000000e+00, float 0.000000e+00, float 1.000000e+00 }], align 16
 @.str.5 = private unnamed_addr constant [5 x i8] c"VOX \00", align 1
 @.str.9 = private unnamed_addr constant [5 x i8] c".png\00", align 1
-@m3d_propertytypes = internal unnamed_addr constant [17 x %struct.m3dpd_t] [%struct.m3dpd_t zeroinitializer, %struct.m3dpd_t { i8 0, i8 1 }, %struct.m3dpd_t { i8 0, i8 2 }, %struct.m3dpd_t { i8 4, i8 3 }, %struct.m3dpd_t { i8 0, i8 4 }, %struct.m3dpd_t { i8 0, i8 5 }, %struct.m3dpd_t { i8 4, i8 6 }, %struct.m3dpd_t { i8 4, i8 7 }, %struct.m3dpd_t { i8 1, i8 8 }, %struct.m3dpd_t { i8 4, i8 64 }, %struct.m3dpd_t { i8 4, i8 65 }, %struct.m3dpd_t { i8 4, i8 66 }, %struct.m3dpd_t { i8 4, i8 67 }, %struct.m3dpd_t { i8 4, i8 68 }, %struct.m3dpd_t { i8 5, i8 -122 }, %struct.m3dpd_t { i8 5, i8 -120 }, %struct.m3dpd_t { i8 5, i8 -63 }], align 16
 @m3d_commandtypes = internal unnamed_addr constant [38 x %struct.m3dcd_t] [%struct.m3dcd_t { i8 1, [8 x i8] c"\01\00\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\02\05\06\05\00\00\00\00" }, %struct.m3dcd_t { i8 1, [8 x i8] c"\03\03\05\06\05\00\00\00" }, %struct.m3dcd_t { i8 1, [8 x i8] c"\07\00\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\07\07\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 1, [8 x i8] c"\07\00\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\07\07\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 1, [8 x i8] c"\08\00\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\08\08\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 1, [8 x i8] c"\04\00\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\04\04\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\07\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\07\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\04\09\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\04\09\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\04\09\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 4, [8 x i8] c"\0B\05\04\05\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\05\04\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\05\05\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 4, [8 x i8] c"\0B\05\04\05\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\05\04\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\0B\05\05\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 6, [8 x i8] c"\09\04\09\09\04\09\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\0B\05\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\05\06\07\00\00\00\00\00" }, %struct.m3dcd_t { i8 6, [8 x i8] c"\05\06\07\05\06\07\00\00" }, %struct.m3dcd_t { i8 2, [8 x i8] c"\05\07\00\00\00\00\00\00" }, %struct.m3dcd_t { i8 4, [8 x i8] c"\05\06\07\07\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\05\05\05\00\00\00\00\00" }, %struct.m3dcd_t { i8 3, [8 x i8] c"\05\05\05\00\00\00\00\00" }], align 16
 @par_shapes__epsilon_welded_normals = internal unnamed_addr global float 1.000000e-03, align 4
 @par_shapes__epsilon_degenerate_sphere = internal unnamed_addr global float f0x38D1B717, align 4
@@ -459,11 +457,11 @@ bb.gn:                                            ; preds = %._crit_edge3348, %b
   br i1 %i.aji, label %.lr.ph2916, label %._crit_edge2917
 
 .lr.ph2916:                                       ; preds = %.preheader2738, %bb.he
-  %.142915 = phi ptr [ %.15, %bb.he ], [ %.0.i23642599, %.preheader2738 ] ; 9 uses
+  %.142915 = phi ptr [ %.15, %bb.he ], [ %.0.i23642599, %.preheader2738 ] ; 7 uses
   %i.ajj = load i8, ptr %i.ajc, align 8           ; 2 uses
   %i.ajk = add i8 %i.ajj, 1
   store i8 %i.ajk, ptr %i.ajc, align 8
-  %i.ajl = getelementptr inbounds nuw i8, ptr %.142915, i64 1 ; 13 uses
+  %i.ajl = getelementptr inbounds nuw i8, ptr %.142915, i64 1 ; 11 uses
   %i.ajm = load i8, ptr %.142915, align 1
   %i.ajn = load ptr, ptr %i.ajh, align 8
   %i.ajo = zext i8 %i.ajj to i64                  ; 5 uses
@@ -474,81 +472,30 @@ bb.gn:                                            ; preds = %._crit_edge3348, %b
   %i.ajs = getelementptr inbounds nuw i8, ptr %i.ajr, i64 4
   store i32 0, ptr %i.ajs, align 4
   %i.ajt = load ptr, ptr %i.ajh, align 8
-  %i.aju = getelementptr inbounds nuw [8 x i8], ptr %i.ajt, i64 %i.ajo ; 8 uses
+  %i.aju = getelementptr inbounds nuw [8 x i8], ptr %i.ajt, i64 %i.ajo ; 6 uses
   %i.ajv = load i8, ptr %i.aju, align 4           ; 2 uses
   %i.ajw = icmp slt i8 %i.ajv, 0
   br i1 %i.ajw, label %.thread2605, label %.preheader2727.preheader
 
 .preheader2727.preheader:                         ; preds = %.lr.ph2916
   switch i8 %i.ajv, label %.thread3483 [
-    i8 0, label %4
-    i8 1, label %.fold.split
-    i8 2, label %.fold.split3571
-    i8 3, label %.fold.split3572
-    i8 4, label %.fold.split3573
-    i8 5, label %.fold.split3574
-    i8 6, label %.fold.split3575
-    i8 7, label %.fold.split3576
-    i8 8, label %.fold.split3577
-    i8 64, label %.fold.split3578
-    i8 65, label %.fold.split3579
-    i8 66, label %.fold.split3580
-    i8 67, label %.fold.split3581
-    i8 68, label %.fold.split3582
-  ]
-
-.fold.split:                                      ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3571:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3572:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3573:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3574:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3575:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3576:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3577:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3578:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3579:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3580:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3581:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-.fold.split3582:                                  ; preds = %.preheader2727.preheader
-  br label %4
-
-4:                                                ; preds = %.preheader2727.preheader, %.fold.split3582, %.fold.split3581, %.fold.split3580, %.fold.split3579, %.fold.split3578, %.fold.split3577, %.fold.split3576, %.fold.split3575, %.fold.split3574, %.fold.split3573, %.fold.split3572, %.fold.split3571, %.fold.split
-  %.lcssa3070 = phi ptr [ @m3d_propertytypes, %.preheader2727.preheader ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 24), %.fold.split3581 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 2), %.fold.split ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 4), %.fold.split3571 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 6), %.fold.split3572 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 8), %.fold.split3573 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 10), %.fold.split3574 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 12), %.fold.split3575 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 14), %.fold.split3576 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 16), %.fold.split3577 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 18), %.fold.split3578 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 20), %.fold.split3579 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 22), %.fold.split3580 ], [ getelementptr inbounds nuw (i8, ptr @m3d_propertytypes, i64 26), %.fold.split3582 ]
-  %5 = load i8, ptr %.lcssa3070, align 2
-  switch i8 %5, label %.thread3483 [
     i8 0, label %bb.go
-    i8 1, label %bb.gw
-    i8 2, label %6
-    i8 3, label %11
-    i8 4, label %bb.gx
-    i8 5, label %.thread2605
+    i8 1, label %bb.go
+    i8 2, label %bb.go
+    i8 3, label %bb.gx
+    i8 4, label %bb.go
+    i8 5, label %bb.go
+    i8 6, label %bb.gx
+    i8 7, label %bb.gx
+    i8 8, label %bb.gw
+    i8 64, label %bb.gx
+    i8 65, label %bb.gx
+    i8 66, label %bb.gx
+    i8 67, label %bb.gx
+    i8 68, label %bb.gx
   ]
 
-bb.go:                                            ; preds = %4
+bb.go:                                            ; preds = %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader
   %i.ajx = load i8, ptr %i.ei, align 1
   switch i8 %i.ajx, label %bb.he [
     i8 1, label %bb.gp
@@ -601,7 +548,7 @@ bb.gv:                                            ; preds = %bb.go
   %i.akq = getelementptr inbounds nuw i8, ptr %.142915, i64 5
   br label %bb.he
 
-bb.gw:                                            ; preds = %4
+bb.gw:                                            ; preds = %.preheader2727.preheader
   %i.akr = getelementptr inbounds nuw i8, ptr %.142915, i64 2
   %i.aks = load i8, ptr %i.ajl, align 1
   %i.akt = zext i8 %i.aks to i32
@@ -609,29 +556,14 @@ bb.gw:                                            ; preds = %4
   store i32 %i.akt, ptr %i.aku, align 4
   br label %bb.he
 
-6:                                                ; preds = %4
-  %7 = load i16, ptr %i.ajl, align 2
-  %8 = zext i16 %7 to i32
-  %9 = getelementptr inbounds nuw i8, ptr %i.aju, i64 4
-  store i32 %8, ptr %9, align 4
-  %10 = getelementptr inbounds nuw i8, ptr %.142915, i64 3
-  br label %bb.he
-
-11:                                               ; preds = %4
-  %12 = load i32, ptr %i.ajl, align 4
-  %13 = getelementptr inbounds nuw i8, ptr %i.aju, i64 4
-  store i32 %12, ptr %13, align 4
-  %14 = getelementptr inbounds nuw i8, ptr %.142915, i64 5
-  br label %bb.he
-
-bb.gx:                                            ; preds = %4
+bb.gx:                                            ; preds = %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader, %.preheader2727.preheader
   %i.akv = load float, ptr %i.ajl, align 4
   %i.akw = getelementptr inbounds nuw i8, ptr %i.aju, i64 4
   store float %i.akv, ptr %i.akw, align 4
   %i.akx = getelementptr inbounds nuw i8, ptr %.142915, i64 5
   br label %bb.he
 
-.thread2605:                                      ; preds = %.lr.ph2916, %4
+.thread2605:                                      ; preds = %.lr.ph2916
   %i.aky = load i8, ptr %i.ec, align 4
   switch i8 %i.aky, label %_m3d_getidx.exit2370.thread [
     i8 1, label %bb.gy
@@ -699,12 +631,12 @@ bb.hd:                                            ; preds = %bb.hc
   store i8 %i.amc, ptr %i.ajc, align 8
   br label %bb.he
 
-.thread3483:                                      ; preds = %.preheader2727.preheader, %4
+.thread3483:                                      ; preds = %.preheader2727.preheader
   store i8 -66, ptr %i.jx, align 1
   br label %._crit_edge2917.loopexit
 
-bb.he:                                            ; preds = %bb.hc, %bb.hd, %bb.go, %bb.gr, %bb.gu, %bb.gv, %bb.gx, %11, %6, %bb.gw
-  %.15 = phi ptr [ %.0.i23692610, %bb.hc ], [ %i.ajl, %bb.go ], [ %i.akf, %bb.gr ], [ %i.akn, %bb.gu ], [ %i.akq, %bb.gv ], [ %i.akr, %bb.gw ], [ %10, %6 ], [ %14, %11 ], [ %i.akx, %bb.gx ], [ %.0.i23692610, %bb.hd ] ; 2 uses
+bb.he:                                            ; preds = %bb.hc, %bb.hd, %bb.go, %bb.gr, %bb.gu, %bb.gv, %bb.gx, %bb.gw
+  %.15 = phi ptr [ %.0.i23692610, %bb.hc ], [ %i.ajl, %bb.go ], [ %i.akf, %bb.gr ], [ %i.akn, %bb.gu ], [ %i.akq, %bb.gv ], [ %i.akr, %bb.gw ], [ %i.akx, %bb.gx ], [ %.0.i23692610, %bb.hd ] ; 2 uses
   %i.amd = icmp ult ptr %.15, %i.lq
   br i1 %i.amd, label %.lr.ph2916, label %._crit_edge2917.loopexit
 

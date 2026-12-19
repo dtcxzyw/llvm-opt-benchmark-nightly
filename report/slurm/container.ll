@@ -202,14 +202,11 @@ switch.lookup:                                    ; preds = %bb.c
   br label %_generate_spooldir_pattern.exit
 
 _generate_spooldir_pattern.exit:                  ; preds = %bb.c, %switch.lookup
-  %.06.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.25, %bb.c ] ; 2 uses
+  %.06.i = phi ptr [ %switch.load, %switch.lookup ], [ @.str.25, %bb.c ]
   %.not11.i = icmp eq ptr %0, null                ; 3 uses
-  %.str.27..str.26.i = select i1 %.not11.i, ptr @.str.27, ptr @.str.26
-  %1 = load i8, ptr %.06.i, align 1
-  %.not12.i = icmp eq i8 %1, 0
-  %i.n = select i1 %.not12.i, ptr @.str.27, ptr @.str.29
-  %i.o = select i1 %.not11.i, ptr @.str.27, ptr @.str.29
-  %i.p = tail call ptr (ptr, ...) @xstrdup_printf(ptr noundef nonnull @.str.28, ptr noundef %i.h, ptr noundef nonnull %i.n, ptr noundef nonnull %.06.i, ptr noundef nonnull %i.o, ptr noundef nonnull %.str.27..str.26.i) #9 ; 3 uses
+  %i.n = select i1 %.not11.i, ptr @.str.27, ptr @.str.29
+  %i.o = select i1 %.not11.i, ptr @.str.27, ptr @.str.26
+  %i.p = tail call ptr (ptr, ...) @xstrdup_printf(ptr noundef nonnull @.str.28, ptr noundef %i.h, ptr noundef nonnull @.str.29, ptr noundef nonnull %.06.i, ptr noundef nonnull %i.n, ptr noundef nonnull %i.o) #9 ; 3 uses
   call void @slurm_xfree(ptr noundef nonnull %i.a) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   store ptr %i.p, ptr %i.b, align 8

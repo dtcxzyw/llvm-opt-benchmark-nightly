@@ -14,7 +14,6 @@ target triple = "x86_64-unknown-linux-gnu"
 @.str.3 = private unnamed_addr constant [5 x i8] c"MFVC\00", align 1
 @.str.4 = private unnamed_addr constant [3 x i8] c"VC\00", align 1
 @.str.5 = private unnamed_addr constant [4 x i8] c"VC9\00", align 1
-@vc_caps = internal unnamed_addr constant [3 x { i16, [6 x i8], ptr }] [{ i16, [6 x i8], ptr } { i16 8, [6 x i8] zeroinitializer, ptr @.str.3 }, { i16, [6 x i8], ptr } { i16 2, [6 x i8] zeroinitializer, ptr @.str.4 }, { i16, [6 x i8], ptr } { i16 9, [6 x i8] zeroinitializer, ptr @.str.5 }], align 16
 @.str.7 = private unnamed_addr constant [42 x i8] c"VC save buffer size does not match @0x%x\0A\00", align 1
 @.str.8 = private unnamed_addr constant [37 x i8] c"VC arbitration table failed to load\0A\00", align 1
 @.str.9 = private unnamed_addr constant [44 x i8] c"VC%d port arbitration table failed to load\0A\00", align 1
@@ -31,12 +30,25 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call ptr @pci_find_saved_ext_cap(ptr noundef %0, i16 noundef zeroext 8) #4 ; 2 uses
   %.not24 = icmp eq ptr %i.c, null
-  br i1 %.not24, label %.thread.sink.split, label %bb.c
+  br i1 %.not24, label %1, label %bb.c
+
+1:                                                ; preds = %bb.h, %bb.e, %bb.b
+  %2 = phi ptr [ @.str.3, %bb.b ], [ @.str.4, %bb.e ], [ @.str.5, %bb.h ]
+  %3 = getelementptr i8, ptr %0, i64 200
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %3, ptr noundef @.str, ptr noundef nonnull %2, ptr noundef @__func__.pci_save_vc_state) #5
+  br label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  %i.d = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.b, ptr noundef nonnull %i.c, i1 noundef zeroext true) #5, !srcloc !10 ; 2 uses
+  %i.d = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.b, ptr noundef nonnull %i.c, i1 noundef zeroext true) #6, !srcloc !10 ; 2 uses
   %.not25 = icmp eq i32 %i.d, 0
-  br i1 %.not25, label %bb.d, label %.thread.sink.split
+  br i1 %.not25, label %bb.d, label %4
+
+4:                                                ; preds = %bb.i, %bb.f, %bb.c
+  %5 = phi ptr [ @.str.3, %bb.c ], [ @.str.4, %bb.f ], [ @.str.5, %bb.i ]
+  %.lcssa = phi i32 [ %i.d, %bb.c ], [ %i.h, %bb.f ], [ %i.l, %bb.i ]
+  %6 = getelementptr i8, ptr %0, i64 200
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %6, ptr noundef @.str.1, ptr noundef nonnull %5, ptr noundef @__func__.pci_save_vc_state) #5
+  br label %.thread
 
 bb.d:                                             ; preds = %bb.a, %bb.c
   %i.e = tail call zeroext i16 @pci_find_ext_capability(ptr noundef %0, i32 noundef 2) #4 ; 2 uses
@@ -47,12 +59,12 @@ bb.d:                                             ; preds = %bb.a, %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.g = tail call ptr @pci_find_saved_ext_cap(ptr noundef %0, i16 noundef zeroext 2) #4 ; 2 uses
   %.not24.1 = icmp eq ptr %i.g, null
-  br i1 %.not24.1, label %.thread.sink.split, label %bb.f
+  br i1 %.not24.1, label %1, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.h = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.f, ptr noundef nonnull %i.g, i1 noundef zeroext true) #5, !srcloc !10 ; 2 uses
+  %i.h = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.f, ptr noundef nonnull %i.g, i1 noundef zeroext true) #6, !srcloc !10 ; 2 uses
   %.not25.1 = icmp eq i32 %i.h, 0
-  br i1 %.not25.1, label %bb.g, label %.thread.sink.split
+  br i1 %.not25.1, label %bb.g, label %4
 
 bb.g:                                             ; preds = %bb.f, %bb.d
   %i.i = tail call zeroext i16 @pci_find_ext_capability(ptr noundef %0, i32 noundef 9) #4 ; 2 uses
@@ -63,25 +75,15 @@ bb.g:                                             ; preds = %bb.f, %bb.d
 bb.h:                                             ; preds = %bb.g
   %i.k = tail call ptr @pci_find_saved_ext_cap(ptr noundef %0, i16 noundef zeroext 9) #4 ; 2 uses
   %.not24.2 = icmp eq ptr %i.k, null
-  br i1 %.not24.2, label %.thread.sink.split, label %bb.i
+  br i1 %.not24.2, label %1, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.j, ptr noundef nonnull %i.k, i1 noundef zeroext true) #5, !srcloc !10 ; 2 uses
+  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.j, ptr noundef nonnull %i.k, i1 noundef zeroext true) #6, !srcloc !10 ; 2 uses
   %.not25.2 = icmp eq i32 %i.l, 0
-  br i1 %.not25.2, label %.thread, label %.thread.sink.split
+  br i1 %.not25.2, label %.thread, label %4
 
-.thread.sink.split:                               ; preds = %bb.c, %bb.f, %bb.i, %bb.b, %bb.e, %bb.h
-  %.lcssa31.sink = phi ptr [ getelementptr inbounds nuw (i8, ptr @vc_caps, i64 32), %bb.h ], [ @vc_caps, %bb.b ], [ getelementptr inbounds nuw (i8, ptr @vc_caps, i64 16), %bb.e ], [ @vc_caps, %bb.c ], [ getelementptr inbounds nuw (i8, ptr @vc_caps, i64 16), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @vc_caps, i64 32), %bb.i ]
-  %.str.sink = phi ptr [ @.str, %bb.h ], [ @.str, %bb.b ], [ @.str, %bb.e ], [ @.str.1, %bb.c ], [ @.str.1, %bb.f ], [ @.str.1, %bb.i ]
-  %.2.ph = phi i32 [ -12, %bb.h ], [ -12, %bb.b ], [ -12, %bb.e ], [ %i.d, %bb.c ], [ %i.h, %bb.f ], [ %i.l, %bb.i ]
-  %1 = getelementptr i8, ptr %0, i64 200
-  %2 = getelementptr i8, ptr %.lcssa31.sink, i64 8
-  %3 = load ptr, ptr %2, align 8
-  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %1, ptr noundef %.str.sink, ptr noundef %3, ptr noundef @__func__.pci_save_vc_state) #6
-  br label %.thread
-
-.thread:                                          ; preds = %.thread.sink.split, %bb.g, %bb.i
-  %.2 = phi i32 [ 0, %bb.i ], [ 0, %bb.g ], [ %.2.ph, %.thread.sink.split ]
+.thread:                                          ; preds = %bb.g, %bb.i, %1, %4
+  %.2 = phi i32 [ %.lcssa, %4 ], [ -12, %1 ], [ 0, %bb.i ], [ 0, %bb.g ]
   ret i32 %.2
 }
 
@@ -120,13 +122,13 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr i8, ptr %2, i64 20
   %i.n = load i32, ptr %i.m, align 4
-  %i.o = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %1, ptr noundef null, i1 noundef zeroext %3) #5, !srcloc !14
+  %i.o = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %1, ptr noundef null, i1 noundef zeroext %3) #6, !srcloc !14
   %.not115 = icmp eq i32 %i.n, %i.o
   br i1 %.not115, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.p = getelementptr i8, ptr %0, i64 200
-  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.p, ptr noundef @.str.7, i32 noundef %1) #6
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.p, ptr noundef @.str.7, i32 noundef %1) #5
   br label %bb.bc
 
 bb.d:                                             ; preds = %bb.b, %bb.a
@@ -252,7 +254,7 @@ pci_vc_save_restore_dwords.exit.thread150:        ; preds = %.lr.ph.split.i, %pc
 
 bb.p:                                             ; preds = %pci_vc_save_restore_dwords.exit.thread150
   %i.bl = getelementptr i8, ptr %0, i64 200
-  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.bl, ptr noundef @.str.8) #6
+  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.bl, ptr noundef @.str.8) #5
   br label %pci_vc_load_arb_table.exit
 
 pci_vc_load_arb_table.exit:                       ; preds = %pci_vc_save_restore_dwords.exit.thread150, %bb.p
@@ -418,7 +420,7 @@ bb.af:                                            ; preds = %bb.ae
   br i1 %.not.i146, label %bb.ag, label %pci_vc_load_port_arb_table.exit
 
 bb.ag:                                            ; preds = %bb.af
-  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.br, ptr noundef @.str.9, i32 noundef range(i32 -2147483648, 8) %.0101159) #6
+  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.br, ptr noundef @.str.9, i32 noundef range(i32 -2147483648, 8) %.0101159) #5
   br label %pci_vc_load_port_arb_table.exit
 
 pci_vc_load_port_arb_table.exit:                  ; preds = %bb.af, %bb.ag
@@ -553,7 +555,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   br i1 %.not50.i, label %bb.au, label %bb.av
 
 bb.au:                                            ; preds = %.thread.i
-  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.br, ptr noundef @.str.10, i32 noundef %i.ea) #6
+  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.br, ptr noundef @.str.10, i32 noundef %i.ea) #5
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %.thread.i
@@ -567,7 +569,7 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.aw
   %i.fu = getelementptr i8, ptr %.1.i, i64 200
-  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.fu, ptr noundef @.str.10, i32 noundef %i.ea) #6
+  call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.fu, ptr noundef @.str.10, i32 noundef %i.ea) #5
   br label %pci_vc_enable.exit
 
 pci_vc_enable.exit:                               ; preds = %bb.ai, %bb.aj, %bb.av, %bb.aw, %bb.ax
@@ -619,7 +621,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = zext i16 %i.a to i32
-  %i.f = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.e, ptr noundef nonnull %i.b, i1 noundef zeroext false) #5, !srcloc !17 ; 0 uses
+  %i.f = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.e, ptr noundef nonnull %i.b, i1 noundef zeroext false) #6, !srcloc !17 ; 0 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -632,7 +634,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 
 bb.d:                                             ; preds = %bb.c
   %i.k = zext i16 %i.g to i32
-  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.k, ptr noundef nonnull %i.h, i1 noundef zeroext false) #5, !srcloc !17 ; 0 uses
+  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.k, ptr noundef nonnull %i.h, i1 noundef zeroext false) #6, !srcloc !17 ; 0 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -645,7 +647,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 
 bb.f:                                             ; preds = %bb.e
   %i.q = zext i16 %i.m to i32
-  %i.r = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.q, ptr noundef nonnull %i.n, i1 noundef zeroext false) #5, !srcloc !17 ; 0 uses
+  %i.r = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.q, ptr noundef nonnull %i.n, i1 noundef zeroext false) #6, !srcloc !17 ; 0 uses
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -662,13 +664,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = zext i16 %i.b to i32
-  %i.d = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.c, ptr noundef null, i1 noundef zeroext false) #5, !srcloc !18
+  %i.d = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.c, ptr noundef null, i1 noundef zeroext false) #6, !srcloc !18
   %i.e = tail call i32 @pci_add_ext_cap_save_buffer(ptr noundef %0, i16 noundef zeroext 8, i32 noundef %i.d) #4
   %.not13 = icmp eq i32 %i.e, 0
   br i1 %.not13, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.3) #6
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.3) #5
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
@@ -678,13 +680,13 @@ bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
 
 bb.e:                                             ; preds = %bb.d
   %i.g = zext i16 %i.f to i32
-  %i.h = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.g, ptr noundef null, i1 noundef zeroext false) #5, !srcloc !18
+  %i.h = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.g, ptr noundef null, i1 noundef zeroext false) #6, !srcloc !18
   %i.i = tail call i32 @pci_add_ext_cap_save_buffer(ptr noundef %0, i16 noundef zeroext 2, i32 noundef %i.h) #4
   %.not13.1 = icmp eq i32 %i.i, 0
   br i1 %.not13.1, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.4) #6
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.4) #5
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
@@ -694,13 +696,13 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
 
 bb.h:                                             ; preds = %bb.g
   %i.k = zext i16 %i.j to i32
-  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.k, ptr noundef null, i1 noundef zeroext false) #5, !srcloc !18
+  %i.l = tail call fastcc i32 @pci_vc_do_save_buffer(ptr noundef %0, i32 noundef %i.k, ptr noundef null, i1 noundef zeroext false) #6, !srcloc !18
   %i.m = tail call i32 @pci_add_ext_cap_save_buffer(ptr noundef %0, i16 noundef zeroext 9, i32 noundef %i.l) #4
   %.not13.2 = icmp eq i32 %i.m, 0
   br i1 %.not13.2, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.5) #6
+  tail call void (ptr, ptr, ...) @_dev_err(ptr noundef %i.a, ptr noundef @.str.2, ptr noundef @.str.5) #5
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
@@ -730,8 +732,8 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: re
 attributes #2 = { noredzone null_pointer_is_valid "no-builtin-wcslen" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoline-indirect-branches,+retpoline-indirect-calls,-aes,-amx-avx512,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bmm,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-mmx,-pclmul,-sha,-sha512,-sm3,-sm4,-sse,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-x87,-xop" "tune-cpu"="generic" }
 attributes #3 = { cold noredzone null_pointer_is_valid "no-builtin-wcslen" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoline-indirect-branches,+retpoline-indirect-calls,-aes,-amx-avx512,-avx,-avx10.1,-avx10.2,-avx2,-avx512bf16,-avx512bitalg,-avx512bmm,-avx512bw,-avx512cd,-avx512dq,-avx512f,-avx512fp16,-avx512ifma,-avx512vbmi,-avx512vbmi2,-avx512vl,-avx512vnni,-avx512vp2intersect,-avx512vpopcntdq,-avxifma,-avxneconvert,-avxvnni,-avxvnniint16,-avxvnniint8,-f16c,-fma,-fma4,-gfni,-kl,-mmx,-pclmul,-sha,-sha512,-sm3,-sm4,-sse,-sse2,-sse3,-sse4.1,-sse4.2,-sse4a,-ssse3,-vaes,-vpclmulqdq,-widekl,-x87,-xop" "tune-cpu"="generic" }
 attributes #4 = { noredzone nounwind "no-builtin-wcslen" }
-attributes #5 = { noredzone "no-builtin-wcslen" }
-attributes #6 = { cold noredzone nounwind "no-builtin-wcslen" }
+attributes #5 = { cold noredzone nounwind "no-builtin-wcslen" }
+attributes #6 = { noredzone "no-builtin-wcslen" }
 attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6, !7, !8}

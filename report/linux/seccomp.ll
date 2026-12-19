@@ -204,9 +204,8 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not9.7.i.i.i, label %bb.m, label %seccomp_actions_logged_from_names.exit.i
 
 bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e
-  %.013.lcssa.i.i.i = phi ptr [ @seccomp_log_names, %bb.e ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 16), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 32), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 48), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 64), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 80), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 96), %bb.k ], [ getelementptr inbounds nuw (i8, ptr @seccomp_log_names, i64 112), %bb.l ]
-  %7 = load i32, ptr %.013.lcssa.i.i.i, align 8
-  %i.w = or i32 %7, %.030                         ; 2 uses
+  %.0.ph.i.i = phi i32 [ 1, %bb.e ], [ 32, %bb.k ], [ 16, %bb.j ], [ 128, %bb.i ], [ 8, %bb.h ], [ 4, %bb.g ], [ 2, %bb.f ], [ 64, %bb.l ]
+  %i.w = or i32 %.0.ph.i.i, %.030                 ; 2 uses
   %i.x = call ptr @strsep(ptr noundef nonnull %i.d, ptr noundef @.str.16) #16 ; 2 uses
   %.not.i.i = icmp eq ptr %i.x, null
   br i1 %.not.i.i, label %.loopexit.i, label %.lr.ph.i.i, !llvm.loop !109

@@ -33,7 +33,6 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.9 = private unnamed_addr constant [5 x i8] c"JIPS\00", align 1
 @.str.10 = private unnamed_addr constant [5 x i8] c"jips\00", align 1
 @.str.11 = private unnamed_addr constant [10 x i8] c",swaplfnl\00", align 1
-@_ZL13gb18030Ranges = internal unnamed_addr constant [14 x [4 x i32]] [[4 x i32] [i32 65536, i32 1114111, i32 1876218, i32 2924793], [4 x i32] [i32 40870, i32 55295, i32 1706261, i32 1720686], [4 x i32] [i32 1106, i32 7742, i32 1688038, i32 1694674], [4 x i32] [i32 7744, i32 8207, i32 1694676, i32 1695139], [4 x i32] [i32 59493, i32 63787, i32 1720768, i32 1725062], [4 x i32] [i32 9795, i32 11904, i32 1696437, i32 1698546], [4 x i32] [i32 64042, i32 65071, i32 1725296, i32 1726325], [4 x i32] [i32 15585, i32 16469, i32 1701916, i32 1702800], [4 x i32] [i32 13851, i32 14615, i32 1700191, i32 1700955], [4 x i32] [i32 18872, i32 19574, i32 1705179, i32 1705881], [4 x i32] [i32 16736, i32 17206, i32 1703065, i32 1703535], [4 x i32] [i32 18318, i32 18758, i32 1704636, i32 1705076], [4 x i32] [i32 17623, i32 17995, i32 1703947, i32 1704319], [4 x i32] [i32 65510, i32 65535, i32 1726612, i32 1726637]], align 16
 @switch.table.ucnv_MBCSGetFilteredUnicodeSetForUnicode_78 = private unnamed_addr constant [8 x i8] c"\03\04\02\02\02\02\02\03", align 4
 
 ; Function Attrs: mustprogress uwtable
@@ -436,12 +435,11 @@ bb.dl:                                            ; preds = %bb.dk
   br i1 %.not47.i, label %.critedge.i, label %bb.dm
 
 bb.dm:                                            ; preds = %bb.ej, %bb.ei, %bb.eh, %bb.ef, %bb.ed, %bb.eb, %bb.ea, %bb.dy, %bb.dw, %bb.du, %bb.ds, %bb.dq, %bb.do, %bb.dl
-  %.0392.lcssa.i = phi ptr [ @_ZL13gb18030Ranges, %bb.dl ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 16), %bb.do ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 32), %bb.dq ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 48), %bb.ds ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 64), %bb.du ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 80), %bb.dw ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 96), %bb.dy ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 112), %bb.ea ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 128), %bb.eb ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 144), %bb.ed ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 160), %bb.ef ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 176), %bb.eh ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 192), %bb.ei ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 208), %bb.ej ]
+  %2 = phi i32 [ 65536, %bb.dl ], [ 40870, %bb.do ], [ 1106, %bb.dq ], [ 7744, %bb.ds ], [ 59493, %bb.du ], [ 9795, %bb.dw ], [ 64042, %bb.dy ], [ 15585, %bb.ea ], [ 13851, %bb.eb ], [ 18872, %bb.ed ], [ 16736, %bb.ef ], [ 18318, %bb.eh ], [ 17623, %bb.ei ], [ 65510, %bb.ej ]
   %.lcssa.neg.i = phi i32 [ -1876218, %bb.dl ], [ -1706261, %bb.do ], [ -1688038, %bb.dq ], [ -1694676, %bb.ds ], [ -1720768, %bb.du ], [ -1696437, %bb.dw ], [ -1725296, %bb.dy ], [ -1701916, %bb.ea ], [ -1700191, %bb.eb ], [ -1705179, %bb.ed ], [ -1703065, %bb.ef ], [ -1704636, %bb.eh ], [ -1703947, %bb.ei ], [ -1726612, %bb.ej ]
   store i32 0, ptr %1, align 4, !tbaa !29
-  %2 = load i32, ptr %.0392.lcssa.i, align 4, !tbaa !26
-  %i.abk = add nsw i32 %.lcssa.neg.i, %i.abj
-  %i.abl = add i32 %i.abk, %2
+  %i.abk = add nuw nsw i32 %2, %i.abj
+  %i.abl = add nsw i32 %i.abk, %.lcssa.neg.i
   call void @ucnv_toUWriteCodePoint_78(ptr noundef nonnull %i.k, i32 noundef %i.abl, ptr noundef nonnull %i.h, ptr noundef nonnull %i.pd, ptr noundef nonnull %i.i, i32 noundef %.6227, ptr noundef nonnull %1)
   br label %_ZL7_extToUP10UConverterPK20UConverterSharedDataaPPKhS5_PPDsPKDsPPiiaP10UErrorCode.exit
 
@@ -844,14 +842,12 @@ bb.d:                                             ; preds = %.preheader.preheade
   br i1 %.not48, label %.critedge, label %bb.e
 
 bb.e:                                             ; preds = %.preheader.13, %.preheader.11, %.preheader.9, %.preheader.7, %.preheader.6, %.preheader.4, %bb.j, %bb.i, %bb.h, %bb.g, %.preheader.3.thread22, %.preheader.2.thread, %bb.f, %bb.d
-  %.0422.lcssa = phi ptr [ @_ZL13gb18030Ranges, %bb.d ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 16), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 32), %.preheader.2.thread ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 48), %.preheader.3.thread22 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 64), %.preheader.4 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 80), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 96), %.preheader.6 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 112), %.preheader.7 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 128), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 144), %.preheader.9 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 160), %bb.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 176), %.preheader.11 ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 192), %bb.j ], [ getelementptr inbounds nuw (i8, ptr @_ZL13gb18030Ranges, i64 208), %.preheader.13 ]
+  %10 = phi i32 [ 1876218, %bb.d ], [ 1706261, %bb.f ], [ 1688038, %.preheader.2.thread ], [ 1694676, %.preheader.3.thread22 ], [ 1720768, %.preheader.4 ], [ 1696437, %bb.g ], [ 1725296, %.preheader.6 ], [ 1701916, %.preheader.7 ], [ 1700191, %bb.h ], [ 1705179, %.preheader.9 ], [ 1703065, %bb.i ], [ 1704636, %.preheader.11 ], [ 1703947, %bb.j ], [ 1726612, %.preheader.13 ]
   %.lcssa.neg = phi i32 [ -65536, %bb.d ], [ -40870, %bb.f ], [ -1106, %.preheader.2.thread ], [ -7744, %.preheader.3.thread22 ], [ -59493, %.preheader.4 ], [ -9795, %bb.g ], [ -64042, %.preheader.6 ], [ -15585, %.preheader.7 ], [ -13851, %bb.h ], [ -18872, %.preheader.9 ], [ -16736, %bb.i ], [ -18318, %.preheader.11 ], [ -17623, %bb.j ], [ -65510, %.preheader.13 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
-  %10 = getelementptr inbounds nuw i8, ptr %.0422.lcssa, i64 8
-  %11 = load i32, ptr %10, align 4, !tbaa !26
   %i.g = add nsw i32 %.lcssa.neg, %1
   %i.h = add nsw i32 %i.g, -1687218
-  %i.i = add i32 %i.h, %11                        ; 4 uses
+  %i.i = add nsw i32 %i.h, %10                    ; 4 uses
   %i.j = urem i32 %i.i, 10
   %i.k = trunc nuw nsw i32 %i.j to i8
   %i.l = or disjoint i8 %i.k, 48

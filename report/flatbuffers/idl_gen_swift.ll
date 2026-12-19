@@ -202,18 +202,23 @@ _ZNK11flatbuffers5Namer6MethodINS_8FieldDefEEENSt7__cxx1112basic_stringIcSt11cha
 bb.h:                                             ; preds = %_ZNK11flatbuffers5Namer6MethodINS_8FieldDefEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKT_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #24
   %i.fz = load i32, ptr %i.fy, align 8, !tbaa !257
-  %switch.tableidx = add i32 %i.fz, -14           ; 2 uses
+  %switch.tableidx = add i32 %i.fz, -14           ; 3 uses
   %i.ga = icmp ult i32 %switch.tableidx, 5
   br i1 %i.ga, label %switch.lookup, label %switch.edge
 
 switch.lookup:                                    ; preds = %bb.h
+  %68 = shl nuw nsw i32 %switch.tableidx, 3
+  %switch.shiftamt = zext nneg i32 %68 to i40
+  %switch.downshift = lshr i40 370812659798, %switch.shiftamt
+  %switch.masked = trunc i40 %switch.downshift to i8
   %i.gb = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN11flatbuffers5swift14SwiftGenerator20GenTableWriterFieldsERKNS_8FieldDefEPSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EESE_, i64 %i.gb
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %switch.edge
 
 switch.edge:                                      ; preds = %bb.h, %switch.lookup
-  %i.gc = phi ptr [ %switch.load, %switch.lookup ], [ @.str.354, %bb.h ] ; 3 uses
+  %69 = phi i8 [ %switch.masked, %switch.lookup ], [ 40, %bb.h ]
+  %i.gc = phi ptr [ %switch.load, %switch.lookup ], [ @.str.354, %bb.h ] ; 2 uses
   store ptr %i.am, ptr %10, align 8, !tbaa !20
   %i.gd = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.gc) #24 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #24
@@ -239,8 +244,7 @@ switch.edge:                                      ; preds = %bb.h, %switch.looku
   ]
 
 bb.i:                                             ; preds = %._crit_edge.i.i178
-  %68 = load i8, ptr %i.gc, align 1, !tbaa !21
-  store i8 %68, ptr %i.gh, align 1, !tbaa !21
+  store i8 %69, ptr %i.gh, align 1, !tbaa !21
   br label %bb.k
 
 bb.j:                                             ; preds = %._crit_edge.i.i178
@@ -643,18 +647,23 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #24
   %i.di = load i32, ptr %i.u, align 8, !tbaa !257
-  %switch.tableidx = add i32 %i.di, -14           ; 2 uses
+  %switch.tableidx = add i32 %i.di, -14           ; 3 uses
   %i.dj = icmp ult i32 %switch.tableidx, 5
   br i1 %i.dj, label %switch.lookup, label %switch.edge
 
 switch.lookup:                                    ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i346
+  %78 = shl nuw nsw i32 %switch.tableidx, 3
+  %switch.shiftamt = zext nneg i32 %78 to i40
+  %switch.downshift = lshr i40 370812659798, %switch.shiftamt
+  %switch.masked = trunc i40 %switch.downshift to i8
   %i.dk = zext nneg i32 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN11flatbuffers5swift14SwiftGenerator20GenTableWriterFieldsERKNS_8FieldDefEPSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISB_EESE_, i64 %i.dk
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %switch.edge
 
 switch.edge:                                      ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i346, %switch.lookup
-  %i.dl = phi ptr [ %switch.load, %switch.lookup ], [ @.str.354, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i346 ] ; 3 uses
+  %79 = phi i8 [ %switch.masked, %switch.lookup ], [ 40, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i346 ]
+  %i.dl = phi ptr [ %switch.load, %switch.lookup ], [ @.str.354, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i346 ] ; 2 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %17, i64 16 ; 7 uses
   store ptr %i.dm, ptr %17, align 8, !tbaa !20
   %i.dn = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.dl) #24 ; 4 uses
@@ -681,8 +690,7 @@ switch.edge:                                      ; preds = %_ZNKSt7__cxx1112bas
   ]
 
 bb.k:                                             ; preds = %._crit_edge.i.i348
-  %78 = load i8, ptr %i.dl, align 1, !tbaa !21
-  store i8 %78, ptr %i.dr, align 1, !tbaa !21
+  store i8 %79, ptr %i.dr, align 1, !tbaa !21
   br label %bb.m
 
 bb.l:                                             ; preds = %._crit_edge.i.i348
@@ -1085,7 +1093,7 @@ bb.a:
   br i1 %i.k, label %.critedge, label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.thread292
-  %i.l = phi ptr [ @.str.450, %.thread292 ], [ @.str.451, %bb.a ] ; 3 uses
+  %i.l = phi ptr [ @.str.450, %.thread292 ], [ @.str.451, %bb.a ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 216
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !294  ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 13 uses
@@ -1212,8 +1220,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   ]
 
 bb.e:                                             ; preds = %._crit_edge.i.i96
-  %22 = load i8, ptr %i.l, align 1, !tbaa !21
-  store i8 %22, ptr %i.bb, align 1, !tbaa !21
+  store i8 118, ptr %i.bb, align 1, !tbaa !21
   br label %bb.g
 
 bb.f:                                             ; preds = %._crit_edge.i.i96

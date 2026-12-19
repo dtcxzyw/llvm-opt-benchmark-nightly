@@ -206,20 +206,16 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.r, label %bb.i, label %_RNvMs0_NtNtCskTBvlRM5ILY_4moka6common11timer_wheelINtB5_10TimerWheelNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyE14bucket_indicesCsfR8GmIBoxTX_21lance_namespace_impls.exit
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e
-  %.sroa.0.01.i.lcssa23.a = phi i64 [ 0, %bb.e ], [ 1, %bb.f ], [ 2, %bb.g ], [ 3, %bb.h ] ; 3 uses
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @3210, i64 %.sroa.0.01.i.lcssa23.a
-  %3 = load i64, ptr %2, align 8, !noundef !519
-  %4 = and i64 %3, 63
-  %i.s = lshr i64 %i.n, %4
-  %5 = getelementptr inbounds nuw [8 x i8], ptr @3211, i64 %.sroa.0.01.i.lcssa23.a
-  %6 = load i64, ptr %5, align 8, !noundef !519
-  %7 = add i64 %6, -1
-  %i.t = and i64 %i.s, %7
+  %.sroa.0.01.i.lcssa23.a = phi i64 [ 30, %bb.e ], [ 36, %bb.f ], [ 42, %bb.g ], [ 47, %bb.h ]
+  %2 = phi i64 [ 63, %bb.e ], [ 63, %bb.f ], [ 31, %bb.g ], [ 3, %bb.h ]
+  %.sroa.0.01.i.lcssa23 = phi i64 [ 0, %bb.e ], [ 1, %bb.f ], [ 2, %bb.g ], [ 3, %bb.h ]
+  %i.s = lshr i64 %i.n, %.sroa.0.01.i.lcssa23.a
+  %i.t = and i64 %i.s, %2
   br label %_RNvMs0_NtNtCskTBvlRM5ILY_4moka6common11timer_wheelINtB5_10TimerWheelNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyE14bucket_indicesCsfR8GmIBoxTX_21lance_namespace_impls.exit
 
 _RNvMs0_NtNtCskTBvlRM5ILY_4moka6common11timer_wheelINtB5_10TimerWheelNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyE14bucket_indicesCsfR8GmIBoxTX_21lance_namespace_impls.exit: ; preds = %bb.h, %bb.i
   %.sroa.3.0.i = phi i64 [ %i.t, %bb.i ], [ 0, %bb.h ] ; 4 uses
-  %.sroa.0.0.i = phi i64 [ %.sroa.0.01.i.lcssa23.a, %bb.i ], [ 4, %bb.h ] ; 4 uses
+  %.sroa.0.0.i = phi i64 [ %.sroa.0.01.i.lcssa23, %bb.i ], [ 4, %bb.h ] ; 4 uses
   %i.u = load i8, ptr %1, align 8, !range !531, !noundef !519
   %i.v = trunc nuw i8 %i.u to i1
   br i1 %i.v, label %bb.o, label %bb.p, !prof !542
@@ -261,7 +257,7 @@ _RNvMNtNtCskTBvlRM5ILY_4moka6common11timer_wheelINtB2_9TimerNodeNtNtNtCsjjbR6Jfs
 
 bb.o:                                             ; preds = %_RNvMs0_NtNtCskTBvlRM5ILY_4moka6common11timer_wheelINtB5_10TimerWheelNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyE14bucket_indicesCsfR8GmIBoxTX_21lance_namespace_impls.exit
   %i.ag = trunc nuw nsw i64 %.sroa.0.0.i to i8
-  %i.ah = trunc i64 %.sroa.3.0.i to i8
+  %i.ah = trunc nsw i64 %.sroa.3.0.i to i8
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 1
   store i8 1, ptr %i.ai, align 1
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 2
@@ -664,23 +660,19 @@ bb.az:                                            ; preds = %bb.ay
   br i1 %i.fb, label %bb.ba, label %.loopexit.i
 
 bb.ba:                                            ; preds = %bb.az, %bb.ay, %bb.ax, %bb.aw
-  %.sroa.0.01.i.i.lcssa64.a = phi i64 [ 0, %bb.aw ], [ 1, %bb.ax ], [ 2, %bb.ay ], [ 3, %bb.az ] ; 3 uses
-  %2 = getelementptr inbounds nuw [8 x i8], ptr @3210, i64 %.sroa.0.01.i.i.lcssa64.a
-  %3 = load i64, ptr %2, align 8, !noalias !220467, !noundef !519
-  %4 = and i64 %3, 63
-  %i.fc = lshr i64 %i.ex, %4
-  %5 = getelementptr inbounds nuw [8 x i8], ptr @3211, i64 %.sroa.0.01.i.i.lcssa64.a
-  %6 = load i64, ptr %5, align 8, !noalias !220467, !noundef !519
-  %7 = add i64 %6, -1
-  %i.fd = and i64 %i.fc, %7
+  %.sroa.0.01.i.i.lcssa64.a = phi i64 [ 30, %bb.aw ], [ 36, %bb.ax ], [ 42, %bb.ay ], [ 47, %bb.az ]
+  %2 = phi i64 [ 63, %bb.aw ], [ 63, %bb.ax ], [ 31, %bb.ay ], [ 3, %bb.az ]
+  %.sroa.0.01.i.i.lcssa64 = phi i64 [ 0, %bb.aw ], [ 1, %bb.ax ], [ 2, %bb.ay ], [ 3, %bb.az ]
+  %i.fc = lshr i64 %i.ex, %.sroa.0.01.i.i.lcssa64.a
+  %i.fd = and i64 %i.fc, %2
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.az, %bb.ba
   %.sroa.3.0.i.i = phi i64 [ %i.fd, %bb.ba ], [ 0, %bb.az ] ; 4 uses
-  %.sroa.0.0.i.i = phi i64 [ %.sroa.0.01.i.i.lcssa64.a, %bb.ba ], [ 4, %bb.az ] ; 4 uses
+  %.sroa.0.0.i.i = phi i64 [ %.sroa.0.01.i.i.lcssa64, %bb.ba ], [ 4, %bb.az ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !220467
   %i.fe = trunc nuw nsw i64 %.sroa.0.0.i.i to i8
-  %i.ff = trunc i64 %.sroa.3.0.i.i to i8
+  %i.ff = trunc nsw i64 %.sroa.3.0.i.i to i8
   %i.fg = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.fg, i8 0, i64 16, i1 false), !noalias !220467
   store i8 1, ptr %i.a, align 8, !noalias !220467

@@ -81,7 +81,6 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 @.str.27 = private unnamed_addr constant [43 x i8] c"\016Aperture too small (%d MB) than (%d MB)\0A\00", align 1
 @.str.28 = private unnamed_addr constant [24 x i8] c"setting up Nforce3 AGP\0A\00", align 1
 @.str.29 = private unnamed_addr constant [37 x i8] c"can't find Nforce3 secondary device\0A\00", align 1
-@nforce3_sizes = internal unnamed_addr constant [5 x %struct.aper_size_info_32] [%struct.aper_size_info_32 { i32 512, i32 131072, i32 7, i32 0 }, %struct.aper_size_info_32 { i32 256, i32 65536, i32 6, i32 8 }, %struct.aper_size_info_32 { i32 128, i32 32768, i32 5, i32 12 }, %struct.aper_size_info_32 { i32 64, i32 16384, i32 4, i32 14 }, %struct.aper_size_info_32 { i32 32, i32 8192, i32 3, i32 15 }], align 16
 @.str.30 = private unnamed_addr constant [30 x i8] c"no NForce3 size found for %d\0A\00", align 1
 @.str.31 = private unnamed_addr constant [20 x i8] c"aperture base > 4G\0A\00", align 1
 @.str.32 = private unnamed_addr constant [20 x i8] c"setting up ULi AGP\0A\00", align 1
@@ -484,29 +483,41 @@ amd64_fetch_size.exit:                            ; preds = %bb.d, %bb.a, %bb.b,
   br i1 %i.ah, label %.preheader.preheader.split, label %bb.f
 
 .preheader.preheader.split:                       ; preds = %.preheader.preheader
-  %i.ai = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.011.i, i1 true) ; 2 uses
-  %switch.tableidx = add nsw i32 %i.ai, -5
-  %1 = icmp ult i32 %switch.tableidx, 5
-  br i1 %1, label %switch.lookup, label %bb.f
+  %i.ai = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.011.i, i1 true)
+  switch i32 %i.ai, label %bb.f [
+    i32 9, label %switch.lookup
+    i32 8, label %.thread.fold.split
+    i32 7, label %.thread.fold.split45
+    i32 6, label %.thread.fold.split46
+    i32 5, label %.thread.fold.split47
+  ]
 
 bb.e:                                             ; preds = %amd64_fetch_size.exit
   call void (ptr, ptr, ...) @_dev_info(ptr noundef %i.ab, ptr noundef @.str.29) #11
   br label %bb.j
 
-bb.f:                                             ; preds = %.preheader.preheader.split, %.preheader.preheader
+bb.f:                                             ; preds = %.preheader.preheader, %.preheader.preheader.split
   call void (ptr, ptr, ...) @_dev_info(ptr noundef %i.ab, ptr noundef @.str.30, i32 noundef %.011.i) #11
   br label %bb.i
 
-switch.lookup:                                    ; preds = %.preheader.preheader.split
-  %narrow = sub nsw i32 9, %i.ai
-  %switch.offset = zext i32 %narrow to i64
+.thread.fold.split:                               ; preds = %.preheader.preheader.split
+  br label %switch.lookup
+
+.thread.fold.split45:                             ; preds = %.preheader.preheader.split
+  br label %switch.lookup
+
+.thread.fold.split46:                             ; preds = %.preheader.preheader.split
+  br label %switch.lookup
+
+.thread.fold.split47:                             ; preds = %.preheader.preheader.split
+  br label %switch.lookup
+
+switch.lookup:                                    ; preds = %.preheader.preheader.split, %.thread.fold.split47, %.thread.fold.split46, %.thread.fold.split45, %.thread.fold.split
+  %1 = phi i32 [ 0, %.preheader.preheader.split ], [ 14, %.thread.fold.split46 ], [ 8, %.thread.fold.split ], [ 12, %.thread.fold.split45 ], [ 15, %.thread.fold.split47 ]
   %i.aj = call i32 @pci_read_config_dword(ptr noundef nonnull %i.ae, i32 noundef 168, ptr noundef nonnull %i.b) #10 ; 0 uses
   %i.ak = load i32, ptr %i.b, align 4
   %i.al = and i32 %i.ak, -16
-  %2 = getelementptr [16 x i8], ptr @nforce3_sizes, i64 %switch.offset
-  %3 = getelementptr i8, ptr %2, i64 12
-  %4 = load i32, ptr %3, align 4
-  %i.am = or i32 %4, %i.al                        ; 2 uses
+  %i.am = or disjoint i32 %1, %i.al               ; 2 uses
   store i32 %i.am, ptr %i.b, align 4
   %i.an = call i32 @pci_write_config_dword(ptr noundef nonnull %i.ae, i32 noundef 168, i32 noundef %i.am) #10 ; 0 uses
   %i.ao = call ptr @node_to_amd_nb(i32 noundef 0) #10

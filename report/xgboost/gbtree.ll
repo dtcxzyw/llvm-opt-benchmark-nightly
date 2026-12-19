@@ -205,7 +205,7 @@ bb.av:                                            ; preds = %bb.at
   unreachable
 
 bb.aw:                                            ; preds = %bb.ar, %bb.aq, %bb.ap
-  %.0.i.ph.i = phi ptr [ @.str.48, %bb.ar ], [ @.str.49, %bb.aq ], [ @.str.99, %bb.ap ] ; 3 uses
+  %.0.i.ph.i = phi ptr [ @.str.48, %bb.ar ], [ @.str.49, %bb.aq ], [ @.str.99, %bb.ap ] ; 2 uses
   %i.jx = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 3 uses
   store ptr %i.jx, ptr %16, align 8, !tbaa !134, !alias.scope !527
   %i.jy = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i.ph.i) #23, !noalias !527 ; 4 uses
@@ -229,8 +229,7 @@ bb.aw:                                            ; preds = %bb.ar, %bb.aq, %bb.
   ]
 
 bb.ax:                                            ; preds = %._crit_edge.i.i.i
-  %20 = load i8, ptr %.0.i.ph.i, align 1, !tbaa !55, !noalias !527
-  store i8 %20, ptr %i.kc, align 1, !tbaa !55
+  store i8 103, ptr %i.kc, align 1, !tbaa !55
   br label %bb.az
 
 bb.ay:                                            ; preds = %._crit_edge.i.i.i
@@ -394,7 +393,7 @@ bb.bn:                                            ; preds = %bb.bl
   unreachable
 
 bb.bo:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, %bb.bd, %bb.bb, %bb.ba
-  %.011.i.ph.i = phi ptr [ @.str.104, %bb.bd ], [ @.str.104, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ @.str.105, %bb.bb ], [ @.str.104, %bb.ba ] ; 3 uses
+  %.011.i.ph.i = phi ptr [ @.str.104, %bb.bd ], [ @.str.104, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ @.str.105, %bb.bb ], [ @.str.104, %bb.ba ] ; 2 uses
   %i.lk = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 3 uses
   store ptr %i.lk, ptr %16, align 8, !tbaa !134, !alias.scope !527
   %i.ll = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.011.i.ph.i) #23, !noalias !527 ; 4 uses
@@ -418,8 +417,7 @@ bb.bo:                                            ; preds = %_ZNSt7__cxx1112basi
   ]
 
 bb.bp:                                            ; preds = %._crit_edge.i.i17.i
-  %21 = load i8, ptr %.011.i.ph.i, align 1, !tbaa !55, !noalias !527
-  store i8 %21, ptr %i.lp, align 1, !tbaa !55
+  store i8 103, ptr %i.lp, align 1, !tbaa !55
   br label %bb.br
 
 bb.bq:                                            ; preds = %._crit_edge.i.i17.i

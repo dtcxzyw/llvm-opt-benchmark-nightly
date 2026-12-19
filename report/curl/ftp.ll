@@ -204,7 +204,8 @@ begin_hunk_0
 @.str.182 = private unnamed_addr constant [41 x i8] c"in shutdown, waiting for server response\00", align 1
 @switch.table.ftp_state_quote = private unnamed_addr constant [4 x i16] [i16 1288, i16 1288, i16 1288, i16 1280], align 8
 @switch.table.ftp_wait_resp = private unnamed_addr constant [3 x i32] [i32 1, i32 1, i32 -1], align 4
-@switch.table.ftp_wait_resp.7 = private unnamed_addr constant [3 x i8] c"\00\00\01", align 8
+@switch.table.ftp_wait_resp.6 = private unnamed_addr constant [3 x i8] c"\00\00\01", align 4
+@switch.table.ftp_wait_resp.7 = private unnamed_addr constant [3 x ptr] [ptr @.str.140, ptr @.str.140, ptr @.str.141], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
 define zeroext i1 @ftp_213_date(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef captures(none) %1, ptr nofree noundef captures(none) %2, ptr nofree noundef captures(none) %3, ptr nofree noundef captures(none) %4, ptr nofree noundef captures(none) %5, ptr nofree noundef captures(none) %6) local_unnamed_addr #0 {
@@ -607,20 +608,17 @@ switch.lookup:                                    ; preds = %bb.h
   %switch.gep = getelementptr inbounds nuw [4 x i8], ptr @switch.table.ftp_wait_resp, i64 %i.n
   %switch.load = load i32, ptr %switch.gep, align 4, !range !243, !noundef !108
   %i.o = zext nneg i8 %i.k to i64
-  %switch.gep45 = getelementptr inbounds nuw i8, ptr @switch.table.ftp_wait_resp.7, i64 %i.o
+  %switch.gep45 = getelementptr inbounds nuw i8, ptr @switch.table.ftp_wait_resp.6, i64 %i.o
   %switch.load46 = load i8, ptr %switch.gep45, align 1, !range !107, !noundef !108
   %switch.ext = zext nneg i8 %switch.load46 to i32
   %i.p = zext nneg i8 %i.k to i64
-  %switch.gep47 = getelementptr inbounds nuw i8, ptr @switch.table.ftp_wait_resp.7, i64 %i.p
-  %switch.load48 = load i8, ptr %switch.gep47, align 1, !range !107, !noundef !108
-  %switch.ext49 = zext nneg i8 %switch.load48 to i64
+  %switch.gep47 = getelementptr inbounds nuw [8 x i8], ptr @switch.table.ftp_wait_resp.7, i64 %i.p
+  %switch.load48 = load ptr, ptr %switch.gep47, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 236
   store i32 %switch.load, ptr %i.q, align 4, !tbaa !129
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 232
   store i32 %switch.ext, ptr %i.r, align 8, !tbaa !121
-  %4 = getelementptr inbounds nuw [8 x i8], ptr @ftpauth, i64 %switch.ext49
-  %5 = load ptr, ptr %4, align 8, !tbaa !27
-  %i.s = tail call i32 (ptr, ptr, ptr, ...) @Curl_pp_sendf(ptr noundef nonnull %0, ptr noundef nonnull %2, ptr noundef nonnull @.str.126, ptr noundef %5) #10 ; 2 uses
+  %i.s = tail call i32 (ptr, ptr, ptr, ...) @Curl_pp_sendf(ptr noundef nonnull %0, ptr noundef nonnull %2, ptr noundef nonnull @.str.126, ptr noundef nonnull %switch.load48) #10 ; 2 uses
   %.not34 = icmp eq i32 %i.s, 0
   br i1 %.not34, label %bb.j, label %ftp_state_user.exit
 

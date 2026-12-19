@@ -7,9 +7,6 @@ begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-%struct.StandardFilters = type { i32, i32, i32 }
-
-@_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList = internal unnamed_addr constant [6 x %struct.StandardFilters] [%struct.StandardFilters { i32 53, i32 -1386780537, i32 1 }, %struct.StandardFilters { i32 57, i32 1020781950, i32 2 }, %struct.StandardFilters { i32 120, i32 929663295, i32 3 }, %struct.StandardFilters { i32 29, i32 235276157, i32 6 }, %struct.StandardFilters { i32 149, i32 472669640, i32 4 }, %struct.StandardFilters { i32 216, i32 -1132075263, i32 5 }], align 16
 @_ZZN5RarVM21ExecuteStandardFilterE18VM_StandardFiltersE5Masks = internal unnamed_addr constant [16 x i8] c"\04\04\06\06\00\00\07\07\04\04\00\00\04\04\00\00", align 16
 
 @_ZN5RarVMC1Ev = unnamed_addr alias void (ptr), ptr @_ZN5RarVMC2Ev
@@ -412,10 +409,8 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.u, label %bb.d, label %.loopexit
 
 bb.d:                                             ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.c
-  %.lcssa = phi ptr [ @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, %bb.c ], [ getelementptr inbounds nuw (i8, ptr @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, i64 12), %bb.e ], [ getelementptr inbounds nuw (i8, ptr @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, i64 24), %bb.f ], [ getelementptr inbounds nuw (i8, ptr @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, i64 36), %bb.g ], [ getelementptr inbounds nuw (i8, ptr @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, i64 48), %bb.h ], [ getelementptr inbounds nuw (i8, ptr @_ZZN5RarVM7PrepareEPhjP18VM_PreparedProgramE7StdList, i64 60), %bb.i ]
-  %4 = getelementptr inbounds nuw i8, ptr %.lcssa, i64 8
-  %5 = load i32, ptr %4, align 4, !tbaa !33
-  store i32 %5, ptr %3, align 8, !tbaa !14
+  %4 = phi i32 [ 1, %bb.c ], [ 2, %bb.e ], [ 3, %bb.f ], [ 6, %bb.g ], [ 4, %bb.h ], [ 5, %bb.i ]
+  store i32 %4, ptr %3, align 8, !tbaa !14
   br label %.loopexit
 
 bb.e:                                             ; preds = %bb.b
@@ -635,6 +630,4 @@ attributes #14 = { builtin allocsize(0) }
 !29 = distinct !{!29, !17, !31, !30}
 !30 = !{!"llvm.loop.isvectorized", i32 1}
 !31 = !{!"llvm.loop.unroll.runtime.disable"}
-!32 = !{!"_ZTSZN5RarVM7PrepareEPhjP18VM_PreparedProgramE15StandardFilters", !5, i64 0, !5, i64 4, !12, i64 8}
-!33 = !{!32, !12, i64 8}
 end_hunk_1
