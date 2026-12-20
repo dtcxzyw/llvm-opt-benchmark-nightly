@@ -204,8 +204,8 @@ bb.o:                                             ; preds = %_ZNSt6vectorIjSaIjE
   %i.ea = add i64 %i.dr, %i.dz
   %i.eb = add i64 %i.ea, %i.dx
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #15
-  %.sroa.speculated = call i32 @llvm.umax.i32(i32 %.us-phi132, i32 1)
-  %i.ec = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %.sroa.speculated, i1 true)
+  %8 = or i32 %.us-phi132, 1
+  %i.ec = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %8, i1 true)
   %i.ed = xor i32 %i.ec, 30
   %.not.not = icmp eq ptr %3, null
   br i1 %.not.not, label %.critedge62.thread, label %.noexc.i

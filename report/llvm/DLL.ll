@@ -204,8 +204,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_116OrdinalOnlyChunkEJRNS1_17COFFLinkerContextE
   store ptr %1, ptr %i.gu, align 8, !tbaa !99
   %i.gv = load i64, ptr %i.co, align 8, !tbaa !375
   %i.gw = trunc i64 %i.gv to i32
-  %7 = call i32 @llvm.umax.i32(i32 %i.gw, i32 1)
-  %i.gx = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %7, i1 true)
+  %7 = or i32 %i.gw, 1
+  %i.gx = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %7, i1 true)
   %i.gy = trunc nuw nsw i32 %i.gx to i8
   %i.gz = shl nuw nsw i8 %i.gy, 1
   %i.ha = xor i8 %i.gz, 63
@@ -246,8 +246,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_116OrdinalOnlyChunkEJRNS1_17COFFLinkerContextE
   store ptr %1, ptr %i.hq, align 8, !tbaa !99
   %i.hr = load i64, ptr %i.co, align 8, !tbaa !375
   %i.hs = trunc i64 %i.hr to i32
-  %8 = call i32 @llvm.umax.i32(i32 %i.hs, i32 1)
-  %i.ht = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %8, i1 true)
+  %8 = or i32 %i.hs, 1
+  %i.ht = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %8, i1 true)
   %i.hu = trunc nuw nsw i32 %i.ht to i8
   %i.hv = shl nuw nsw i8 %i.hu, 1
   %i.hw = xor i8 %i.hv, 63
@@ -327,8 +327,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_111LookupChunkEJRNS1_17COFFLinkerContextERPNS2
   store ptr %1, ptr %i.jc, align 8, !tbaa !99
   %i.jd = load i64, ptr %i.co, align 8, !tbaa !375
   %i.je = trunc i64 %i.jd to i32
-  %9 = call i32 @llvm.umax.i32(i32 %i.je, i32 1)
-  %i.jf = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %9, i1 true)
+  %9 = or i32 %i.je, 1
+  %i.jf = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %9, i1 true)
   %i.jg = trunc nuw nsw i32 %i.jf to i8
   %i.jh = shl nuw nsw i8 %i.jg, 1
   %i.ji = xor i8 %i.jh, 63
@@ -369,8 +369,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_111LookupChunkEJRNS1_17COFFLinkerContextERPNS2
   store ptr %1, ptr %i.jy, align 8, !tbaa !99
   %i.jz = load i64, ptr %i.co, align 8, !tbaa !375
   %i.ka = trunc i64 %i.jz to i32
-  %10 = call i32 @llvm.umax.i32(i32 %i.ka, i32 1)
-  %i.kb = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %10, i1 true)
+  %10 = or i32 %i.ka, 1
+  %i.kb = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %10, i1 true)
   %i.kc = trunc nuw nsw i32 %i.kb to i8
   %i.kd = shl nuw nsw i8 %i.kc, 1
   %i.ke = xor i8 %i.kd, 63
@@ -494,8 +494,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i167, align 8, !tbaa !80
   %i.ly = getelementptr inbounds nuw i8, ptr %.0.i.i.i167, i64 16
   store i64 %.val.i, ptr %i.ly, align 8, !tbaa !83
-  %11 = call i32 @llvm.umax.i32(i32 %i.lt, i32 1)
-  %i.lz = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %11, i1 true)
+  %11 = or i32 %i.lt, 1
+  %i.lz = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %11, i1 true)
   %i.ma = trunc nuw nsw i32 %i.lz to i8
   %i.mb = shl nuw nsw i8 %i.ma, 1
   %i.mc = xor i8 %i.mb, 63
@@ -533,8 +533,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i168, align 8, !tbaa !80
   %i.ms = getelementptr inbounds nuw i8, ptr %.0.i.i.i168, i64 16
   store i64 %.val.i169, ptr %i.ms, align 8, !tbaa !83
-  %12 = call i32 @llvm.umax.i32(i32 %i.mn, i32 1)
-  %i.mt = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %12, i1 true)
+  %12 = or i32 %i.mn, 1
+  %i.mt = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %12, i1 true)
   %i.mu = trunc nuw nsw i32 %i.mt to i8
   %i.mv = shl nuw nsw i8 %i.mu, 1
   %i.mw = xor i8 %i.mv, 63
@@ -937,8 +937,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i202, align 8, !tbaa !80
   %i.xt = getelementptr inbounds nuw i8, ptr %.0.i.i.i202, i64 16
   store i64 %.val.i203, ptr %i.xt, align 8, !tbaa !83
-  %13 = call i32 @llvm.umax.i32(i32 %i.xo, i32 1)
-  %i.xu = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %13, i1 true)
+  %13 = or i32 %i.xo, 1
+  %i.xu = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %13, i1 true)
   %i.xv = trunc nuw nsw i32 %i.xu to i8
   %i.xw = shl nuw nsw i8 %i.xv, 1
   %i.xx = xor i8 %i.xw, 63
@@ -1039,8 +1039,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i213, align 8, !tbaa !80
   %i.zj = getelementptr inbounds nuw i8, ptr %.0.i.i.i213, i64 16
   store i64 %.val.i214, ptr %i.zj, align 8, !tbaa !83
-  %14 = call i32 @llvm.umax.i32(i32 %i.ze, i32 1)
-  %i.zk = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %14, i1 true)
+  %14 = or i32 %i.ze, 1
+  %i.zk = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %14, i1 true)
   %i.zl = trunc nuw nsw i32 %i.zk to i8
   %i.zm = shl nuw nsw i8 %i.zl, 1
   %i.zn = xor i8 %i.zm, 63
@@ -1153,8 +1153,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i224, align 8, !tbaa !80
   %i.abb = getelementptr inbounds nuw i8, ptr %.0.i.i.i224, i64 16
   store i64 %.val.i225, ptr %i.abb, align 8, !tbaa !83
-  %15 = call i32 @llvm.umax.i32(i32 %i.aaw, i32 1)
-  %i.abc = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %15, i1 true)
+  %15 = or i32 %i.aaw, 1
+  %i.abc = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %15, i1 true)
   %i.abd = trunc nuw nsw i32 %i.abc to i8
   %i.abe = shl nuw nsw i8 %i.abd, 1
   %i.abf = xor i8 %i.abe, 63
@@ -1265,8 +1265,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i235, align 8, !tbaa !80
   %i.acs = getelementptr inbounds nuw i8, ptr %.0.i.i.i235, i64 16
   store i64 %.val.i236, ptr %i.acs, align 8, !tbaa !83
-  %16 = call i32 @llvm.umax.i32(i32 %i.acn, i32 1)
-  %i.act = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %16, i1 true)
+  %16 = or i32 %i.acn, 1
+  %i.act = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %16, i1 true)
   %i.acu = trunc nuw nsw i32 %i.act to i8
   %i.acv = shl nuw nsw i8 %i.acu, 1
   %i.acw = xor i8 %i.acv, 63
@@ -1376,8 +1376,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i246, align 8, !tbaa !80
   %i.ael = getelementptr inbounds nuw i8, ptr %.0.i.i.i246, i64 16
   store i64 %.val.i247, ptr %i.ael, align 8, !tbaa !83
-  %17 = call i32 @llvm.umax.i32(i32 %i.aeg, i32 1)
-  %i.aem = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %17, i1 true)
+  %17 = or i32 %i.aeg, 1
+  %i.aem = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %17, i1 true)
   %i.aen = trunc nuw nsw i32 %i.aem to i8
   %i.aeo = shl nuw nsw i8 %i.aen, 1
   %i.aep = xor i8 %i.aeo, 63
@@ -1478,8 +1478,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i257, align 8, !tbaa !80
   %i.agb = getelementptr inbounds nuw i8, ptr %.0.i.i.i257, i64 16
   store i64 %.val.i258, ptr %i.agb, align 8, !tbaa !83
-  %18 = call i32 @llvm.umax.i32(i32 %i.afw, i32 1)
-  %i.agc = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %18, i1 true)
+  %18 = or i32 %i.afw, 1
+  %i.agc = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %18, i1 true)
   %i.agd = trunc nuw nsw i32 %i.agc to i8
   %i.age = shl nuw nsw i8 %i.agd, 1
   %i.agf = xor i8 %i.age, 63
@@ -1882,8 +1882,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_117DelayAddressChunkEJRNS1_17COFFLinkerContext
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ef, i64 4160
   %i.ex = load i64, ptr %i.ew, align 8, !tbaa !375
   %i.ey = trunc i64 %i.ex to i32
-  %10 = call i32 @llvm.umax.i32(i32 %i.ey, i32 1)
-  %i.ez = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %10, i1 true)
+  %10 = or i32 %i.ey, 1
+  %i.ez = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %10, i1 true)
   %i.fa = trunc nuw nsw i32 %i.ez to i8
   %i.fb = shl nuw nsw i8 %i.fa, 1
   %i.fc = xor i8 %i.fb, 63
@@ -2068,8 +2068,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_116OrdinalOnlyChunkEJRNS1_17COFFLinkerContextE
   %i.hu = getelementptr inbounds nuw i8, ptr %i.ha, i64 4160
   %i.hv = load i64, ptr %i.hu, align 8, !tbaa !375
   %i.hw = trunc i64 %i.hv to i32
-  %11 = call i32 @llvm.umax.i32(i32 %i.hw, i32 1)
-  %i.hx = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %11, i1 true)
+  %11 = or i32 %i.hw, 1
+  %i.hx = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %11, i1 true)
   %i.hy = trunc nuw nsw i32 %i.hx to i8
   %i.hz = shl nuw nsw i8 %i.hy, 1
   %i.ia = xor i8 %i.hz, 63
@@ -2211,8 +2211,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_111LookupChunkEJRNS1_17COFFLinkerContextERPNS2
   %i.ke = getelementptr inbounds nuw i8, ptr %i.jn, i64 4160
   %i.kf = load i64, ptr %i.ke, align 8, !tbaa !375
   %i.kg = trunc i64 %i.kf to i32
-  %12 = call i32 @llvm.umax.i32(i32 %i.kg, i32 1)
-  %i.kh = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %12, i1 true)
+  %12 = or i32 %i.kg, 1
+  %i.kh = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %12, i1 true)
   %i.ki = trunc nuw nsw i32 %i.kh to i8
   %i.kj = shl nuw nsw i8 %i.ki, 1
   %i.kk = xor i8 %i.kj, 63
@@ -2615,8 +2615,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i110.i.i.i, align 8, !tbaa !80
   %i.qo = getelementptr inbounds nuw i8, ptr %.0.i.i.i110.i.i.i, i64 16
   store i64 %.val.i.i.i.i, ptr %i.qo, align 8, !tbaa !83
-  %13 = call i32 @llvm.umax.i32(i32 %i.qj, i32 1)
-  %i.qp = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %13, i1 true)
+  %13 = or i32 %i.qj, 1
+  %i.qp = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %13, i1 true)
   %i.qq = trunc nuw nsw i32 %i.qp to i8
   %i.qr = shl nuw nsw i8 %i.qq, 1
   %i.qs = xor i8 %i.qr, 63
@@ -2719,8 +2719,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEEEEPT_Dp
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i119.i.i.i, align 8, !tbaa !80
   %i.sg = getelementptr inbounds nuw i8, ptr %.0.i.i.i119.i.i.i, i64 16
   store i64 %.val.i120.i.i.i, ptr %i.sg, align 8, !tbaa !83
-  %14 = call i32 @llvm.umax.i32(i32 %i.sb, i32 1)
-  %i.sh = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %14, i1 true)
+  %14 = or i32 %i.sb, 1
+  %i.sh = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %14, i1 true)
   %i.si = trunc nuw nsw i32 %i.sh to i8
   %i.sj = shl nuw nsw i8 %i.si, 1
   %i.sk = xor i8 %i.sj, 63
@@ -2994,8 +2994,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEiEEEPT_D
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i144.i.i.i, align 8, !tbaa !80
   %i.wr = getelementptr inbounds nuw i8, ptr %.0.i.i.i144.i.i.i, i64 16
   store i64 8, ptr %i.wr, align 8, !tbaa !83
-  %15 = call i32 @llvm.umax.i32(i32 %i.wm, i32 1)
-  %i.ws = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %15, i1 true)
+  %15 = or i32 %i.wm, 1
+  %i.ws = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %15, i1 true)
   %i.wt = trunc nuw nsw i32 %i.ws to i8
   %i.wu = shl nuw nsw i8 %i.wt, 1
   %i.wv = xor i8 %i.wu, 63
@@ -3101,8 +3101,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEiEEEPT_D
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i154.i.i.i, align 8, !tbaa !80
   %i.ym = getelementptr inbounds nuw i8, ptr %.0.i.i.i154.i.i.i, i64 16
   store i64 8, ptr %i.ym, align 8, !tbaa !83
-  %16 = call i32 @llvm.umax.i32(i32 %i.yh, i32 1)
-  %i.yn = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %16, i1 true)
+  %16 = or i32 %i.yh, 1
+  %i.yn = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %16, i1 true)
   %i.yo = trunc nuw nsw i32 %i.yn to i8
   %i.yp = shl nuw nsw i8 %i.yo, 1
   %i.yq = xor i8 %i.yp, 63
@@ -3214,8 +3214,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEiEEEPT_D
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i165.i.i.i, align 8, !tbaa !80
   %i.aak = getelementptr inbounds nuw i8, ptr %.0.i.i.i165.i.i.i, i64 16
   store i64 8, ptr %i.aak, align 8, !tbaa !83
-  %17 = call i32 @llvm.umax.i32(i32 %i.aaf, i32 1)
-  %i.aal = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %17, i1 true)
+  %17 = or i32 %i.aaf, 1
+  %i.aal = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %17, i1 true)
   %i.aam = trunc nuw nsw i32 %i.aal to i8
   %i.aan = shl nuw nsw i8 %i.aam, 1
   %i.aao = xor i8 %i.aan, 63
@@ -3321,8 +3321,8 @@ _ZN3lld4makeINS_4coff12_GLOBAL__N_19NullChunkEJRNS1_17COFFLinkerContextEiEEEPT_D
   store ptr getelementptr inbounds nuw inrange(-16, 96) (i8, ptr @_ZTVN3lld4coff12_GLOBAL__N_19NullChunkE, i64 16), ptr %.0.i.i.i176.i.i.i, align 8, !tbaa !80
   %i.acf = getelementptr inbounds nuw i8, ptr %.0.i.i.i176.i.i.i, i64 16
   store i64 8, ptr %i.acf, align 8, !tbaa !83
-  %18 = call i32 @llvm.umax.i32(i32 %i.aca, i32 1)
-  %i.acg = call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %18, i1 true)
+  %18 = or i32 %i.aca, 1
+  %i.acg = call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %18, i1 true)
   %i.ach = trunc nuw nsw i32 %i.acg to i8
   %i.aci = shl nuw nsw i8 %i.ach, 1
   %i.acj = xor i8 %i.aci, 63
