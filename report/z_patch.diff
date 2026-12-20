@@ -1,0 +1,64 @@
+diff --git a/llvm/lib/Analysis/BasicAliasAnalysis.cpp b/llvm/lib/Analysis/BasicAliasAnalysis.cpp
+index 6e199c4d285de..8b4d8bf13ca20 100644
+--- a/llvm/lib/Analysis/BasicAliasAnalysis.cpp
++++ b/llvm/lib/Analysis/BasicAliasAnalysis.cpp
+@@ -1645,14 +1645,14 @@ AliasResult BasicAAResult::aliasCheck(const Value *V1, LocationSize V1Size,
+                                   O1, dyn_cast<Instruction>(O2), /*OrAt=*/true,
+                                   /*ReturnCaptures=*/false)))
+       return AliasResult::NoAlias;
+-  }
+ 
+-  // If the size of one access is larger than the entire object on the other
+-  // side, then we know such behavior is undefined and can assume no alias.
+-  bool NullIsValidLocation = NullPointerIsDefined(&F);
+-  if (isObjectSmallerThan(O2, *V1, V1Size, DL, TLI, NullIsValidLocation) ||
+-      isObjectSmallerThan(O1, *V2, V2Size, DL, TLI, NullIsValidLocation))
+-    return AliasResult::NoAlias;
++    // If the size of one access is larger than the entire object on the other
++    // side, then we know such behavior is undefined and can assume no alias.
++    bool NullIsValidLocation = NullPointerIsDefined(&F);
++    if (isObjectSmallerThan(O2, *V1, V1Size, DL, TLI, NullIsValidLocation) ||
++        isObjectSmallerThan(O1, *V2, V2Size, DL, TLI, NullIsValidLocation))
++      return AliasResult::NoAlias;
++  }
+ 
+   if (Opts.basic_aa_separate_storage) {
+     for (AssumptionCache::ResultElem &Elem : AC.assumptionsFor(O1)) {
+diff --git a/llvm/test/Analysis/MemoryDependenceAnalysis/load-size-cache.ll b/llvm/test/Analysis/MemoryDependenceAnalysis/load-size-cache.ll
+index ba1b4ceff1439..37e82c1186e45 100644
+--- a/llvm/test/Analysis/MemoryDependenceAnalysis/load-size-cache.ll
++++ b/llvm/test/Analysis/MemoryDependenceAnalysis/load-size-cache.ll
+@@ -19,7 +19,8 @@ define i8 @f(i1 %arg0, i1 %arg1, i1 %arg2) {
+ ; CHECK:       [[BB5]]:
+ ; CHECK-NEXT:    br i1 [[ARG1]], label %[[BB7:.*]], label %[[BB6:.*]]
+ ; CHECK:       [[BB6]]:
+-; CHECK-NEXT:    call void @use(i64 undef)
++; CHECK-NEXT:    [[LOAD:%.*]] = load i64, ptr [[CALL]], align 4
++; CHECK-NEXT:    call void @use(i64 [[LOAD]])
+ ; CHECK-NEXT:    br label %[[BB9:.*]]
+ ; CHECK:       [[BB7]]:
+ ; CHECK-NEXT:    [[LOAD8:%.*]] = load i8, ptr [[CALL]], align 4
+diff --git a/llvm/test/Transforms/MemCpyOpt/lifetime.ll b/llvm/test/Transforms/MemCpyOpt/lifetime.ll
+index 4eab12a4edda9..6021f085bc928 100644
+--- a/llvm/test/Transforms/MemCpyOpt/lifetime.ll
++++ b/llvm/test/Transforms/MemCpyOpt/lifetime.ll
+@@ -15,6 +15,7 @@ define void @call_slot(ptr nocapture dereferenceable(16) %arg1) {
+ ; CHECK-NEXT:    call void @llvm.lifetime.start.p0(ptr [[TMP]])
+ ; CHECK-NEXT:    [[TMP10:%.*]] = getelementptr inbounds i8, ptr [[TMP]], i64 7
+ ; CHECK-NEXT:    store i8 0, ptr [[TMP10]], align 1
++; CHECK-NEXT:    call void @llvm.memcpy.p0.p0.i64(ptr align 8 [[ARG1:%.*]], ptr align 8 [[TMP]], i64 16, i1 false)
+ ; CHECK-NEXT:    call void @llvm.lifetime.end.p0(ptr [[TMP]])
+ ; CHECK-NEXT:    ret void
+ ;
+diff --git a/llvm/test/Transforms/MemCpyOpt/mixed-sizes.ll b/llvm/test/Transforms/MemCpyOpt/mixed-sizes.ll
+index 0e312bc42d463..91981faf433cd 100644
+--- a/llvm/test/Transforms/MemCpyOpt/mixed-sizes.ll
++++ b/llvm/test/Transforms/MemCpyOpt/mixed-sizes.ll
+@@ -17,6 +17,7 @@ define i32 @foo(i1 %z) {
+ ; CHECK-NEXT:    [[SCEVGEP:%.*]] = getelementptr [10 x i32], ptr [[S]], i64 0, i64 1
+ ; CHECK-NEXT:    br i1 [[Z:%.*]], label [[FOR_BODY3_LR_PH:%.*]], label [[FOR_INC7_1:%.*]]
+ ; CHECK:       for.body3.lr.ph:
++; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr align 4 [[A]], i8 0, i64 36, i1 false)
+ ; CHECK-NEXT:    br label [[FOR_INC7_1]]
+ ; CHECK:       for.inc7.1:
+ ; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr align 4 [[A]], i8 0, i64 4, i1 false)
