@@ -204,10 +204,10 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.k
   %i.m = load i32, ptr %i.l, align 4, !tbaa !107, !noalias !574 ; 2 uses
   %.not33.i = icmp eq i32 %i.m, 0
-  br i1 %.not33.i, label %_ZNSt6vectorIjSaIjEED2Ev.exit, label %_ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit.i
+  br i1 %.not33.i, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit, label %_ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit.i
 
 _ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.a
-  %i.n = zext i32 %i.m to i64                     ; 5 uses
+  %i.n = zext i32 %i.m to i64                     ; 3 uses
   %i.o = shl nuw nsw i64 %i.n, 2
   %i.p = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.o) #25 ; 8 uses
   store i32 0, ptr %i.p, align 4, !tbaa !68
@@ -222,9 +222,11 @@ _ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i: ; preds = %_ZNKSt6vector
   br label %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i
 
 _ZNSt6vectorIjSaIjEE6resizeEm.exit.i:             ; preds = %_ZNKSt6vectorIjSaIjEE12_M_check_lenEmPKc.exit.i, %_ZSt6fill_nIPjmjET_S1_T0_RKT1_.exit.loopexit.i.i.i30.i
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.n
   %.pre.i = load i32, ptr %1, align 4, !tbaa !68, !noalias !574 ; 2 uses
   %.pre27.i = sext i32 %.pre.i to i64
   %.pre28.i = sub nsw i64 0, %.pre27.i
+  %5 = ptrtoint ptr %4 to i64                     ; 3 uses
   %.phi.trans.insert = getelementptr inbounds i8, ptr %1, i64 %.pre28.i
   %.phi.trans.insert41 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert, i64 6
   %.pre42 = load i16, ptr %.phi.trans.insert41, align 2, !tbaa !70, !noalias !574 ; 2 uses
@@ -237,7 +239,7 @@ _ZNSt6vectorIjSaIjEE6resizeEm.exit.i:             ; preds = %_ZNKSt6vectorIjSaIj
   %i.t = icmp ne i16 %.pre42, 0
   %i.u = icmp eq i32 %.pre48, 0
   tail call void @llvm.assume(i1 %i.t)
-  br i1 %i.u, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.preheader
+  br i1 %i.u, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.preheader
 
 _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.preheader: ; preds = %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 %.phi.trans.insert43
@@ -287,7 +289,7 @@ _ZNK10reflection5Field2idEv.exit.i.peel:          ; preds = %bb.b, %_ZNK11flatbu
   %i.ba = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.az
   store i32 0, ptr %i.ba, align 4, !tbaa !68
   %exitcond.peel.not = icmp ult i32 %i.ah, 2
-  br i1 %exitcond.peel.not, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.peel.next
+  br i1 %exitcond.peel.not, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.peel.next
 
 _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i.peel.next: ; preds = %_ZNK10reflection5Field2idEv.exit.i.peel
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ag, i64 4
@@ -329,16 +331,24 @@ _ZNK10reflection5Field2idEv.exit.i:               ; preds = %bb.c, %_ZNK11flatbu
   store i32 %i.bc, ptr %i.bw, align 4, !tbaa !68
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next.i, %umax
-  br i1 %exitcond.not, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i, !llvm.loop !571
+  br i1 %exitcond.not, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i18.i, !llvm.loop !571
 
-_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a: ; preds = %_ZNK10reflection5Field2idEv.exit.i, %_ZNK10reflection5Field2idEv.exit.i.peel, %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i
-  %.idx = shl nuw nsw i64 %i.n, 2                 ; 3 uses
+_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit: ; preds = %_ZNK10reflection5Field2idEv.exit.i, %bb.a, %_ZNK10reflection5Field2idEv.exit.i.peel, %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i
+  %.sroa.13.065 = phi i64 [ %5, %_ZNK10reflection5Field2idEv.exit.i.peel ], [ %5, %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i ], [ 0, %bb.a ], [ %5, %_ZNK10reflection5Field2idEv.exit.i ] ; 2 uses
+  %.sroa.0.063 = phi ptr [ %i.p, %_ZNK10reflection5Field2idEv.exit.i.peel ], [ %i.p, %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i ], [ null, %bb.a ], [ %i.p, %_ZNK10reflection5Field2idEv.exit.i ] ; 6 uses
+  %6 = ptrtoint ptr %.sroa.0.063 to i64           ; 2 uses
+  %7 = sub i64 %.sroa.13.065, %6                  ; 4 uses
+  %8 = ashr exact i64 %7, 2                       ; 2 uses
+  %.not = icmp eq i64 %.sroa.13.065, %6
+  br i1 %.not, label %._crit_edge, label %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a
+
+_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a: ; preds = %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit
   %i.bx = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   %i.by = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   br i1 %2, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a
-  %i.bz = getelementptr i8, ptr %i.p, i64 %.idx
+  %i.bz = getelementptr i8, ptr %.sroa.0.063, i64 %7
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %bb.f
@@ -391,14 +401,18 @@ bb.e:                                             ; preds = %_ZNK10reflection6Ob
 bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.cz = add nuw i64 %.030.us, 1                 ; 2 uses
-  %exitcond40.not = icmp eq i64 %i.cz, %i.n
-  br i1 %exitcond40.not, label %._crit_edge.a, label %.lr.ph.split.us, !llvm.loop !573
+  %exitcond40.not = icmp eq i64 %i.cz, %8
+  br i1 %exitcond40.not, label %._crit_edge, label %.lr.ph.split.us, !llvm.loop !573
 
-._crit_edge.a:                                    ; preds = %bb.i, %bb.f
-  call void @_ZdlPvm(ptr noundef nonnull %i.p, i64 noundef %.idx) #27
+._crit_edge:                                      ; preds = %bb.f, %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit
+  %.not.i.i.i = icmp eq ptr %.sroa.0.063, null
+  br i1 %.not.i.i.i, label %_ZNSt6vectorIjSaIjEED2Ev.exit, label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %bb.i, %._crit_edge
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.063, i64 noundef %7) #27
   br label %_ZNSt6vectorIjSaIjEED2Ev.exit
 
-_ZNSt6vectorIjSaIjEED2Ev.exit:                    ; preds = %bb.a, %._crit_edge.a
+_ZNSt6vectorIjSaIjEED2Ev.exit:                    ; preds = %._crit_edge, %._crit_edge.a
   ret void
 
 .lr.ph.split:                                     ; preds = %_ZN11flatbuffers12_GLOBAL__N_114FieldIdToIndexEPKN10reflection6ObjectE.exit.a, %bb.i
@@ -427,7 +441,7 @@ bb.g:                                             ; preds = %_ZNK11flatbuffers5T
 
 _ZNK10reflection6Object6fieldsEv.exit:            ; preds = %bb.g, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i8, %.lr.ph.split
   %i.dn = phi ptr [ %i.dm, %bb.g ], [ null, %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i8 ], [ null, %.lr.ph.split ]
-  %i.do = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %.030
+  %i.do = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0.063, i64 %.030
   %i.dp = load i32, ptr %i.do, align 4, !tbaa !68
   %i.dq = getelementptr inbounds nuw i8, ptr %i.dn, i64 4
   %i.dr = shl i32 %i.dp, 2
@@ -457,13 +471,13 @@ bb.h:                                             ; preds = %_ZNK10reflection6Ob
 bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.dz = add nuw i64 %.030, 1                    ; 2 uses
-  %exitcond38.not = icmp eq i64 %i.dz, %i.n
+  %exitcond38.not = icmp eq i64 %i.dz, %8
   br i1 %exitcond38.not, label %._crit_edge.a, label %.lr.ph.split, !llvm.loop !573
 
 _ZNSt6vectorIjSaIjEED2Ev.exit12.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.e, %bb.h, %.split.us
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
-  call void @_ZdlPvm(ptr noundef nonnull %i.p, i64 noundef %.idx) #27
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.063, i64 noundef %7) #27
   resume { ptr, i32 } %lpad.loopexit.split-lp
 }
 

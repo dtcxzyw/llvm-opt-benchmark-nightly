@@ -204,7 +204,7 @@ _.exit92:                                         ; preds = %bb.g, %bb.h
 bb.i:                                             ; preds = %bb.f
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 5
   %i.r = load i8, ptr %i.q, align 1, !tbaa !90    ; 2 uses
-  %i.s = tail call zeroext i8 @oid_version(ptr noundef nonnull %i.b) #21
+  %i.s = tail call zeroext i8 @oid_version(ptr noundef %i.b) #21
   %.not81 = icmp eq i8 %i.r, %i.s
   br i1 %.not81, label %bb.l, label %bb.j
 
@@ -607,7 +607,7 @@ repo_find_commit_pos_in_graph.exit:               ; preds = %.lr.ph.i.i.i
 
 repo_find_commit_pos_in_graph.exit.thread8:       ; preds = %repo_find_commit_pos_in_graph.exit, %commit_graph_position.exit.i.i
   %.012 = phi i32 [ %i.ab, %repo_find_commit_pos_in_graph.exit ], [ %i.l, %commit_graph_position.exit.i.i ]
-  call fastcc void @fill_commit_graph_info(ptr noundef nonnull %1, ptr noundef nonnull %i.b, i32 noundef %.012)
+  call fastcc void @fill_commit_graph_info(ptr noundef %1, ptr noundef nonnull %i.b, i32 noundef %.012)
   br label %repo_find_commit_pos_in_graph.exit.thread
 
 repo_find_commit_pos_in_graph.exit.thread:        ; preds = %bb.e, %bb.a, %repo_find_commit_pos_in_graph.exit.thread8
@@ -1010,7 +1010,7 @@ bb.ap:                                            ; preds = %bb.ao
 oidread.exit149.i:                                ; preds = %bb.ap, %bb.ao, %bb.an
   %.2.i.i148.i = phi i32 [ %spec.select.i.i147.i, %bb.ap ], [ 0, %bb.an ], [ 1, %bb.ao ]
   store i32 %.2.i.i148.i, ptr %i.u, align 4, !tbaa !101
-  %i.em = call ptr @lookup_commit(ptr noundef %i.ac, ptr noundef nonnull %4) #21 ; 12 uses
+  %i.em = call ptr @lookup_commit(ptr noundef %i.ac, ptr noundef nonnull %4) #21 ; 13 uses
   %i.en = call ptr @alloc_commit_node(ptr noundef %i.ac) #21
   %i.eo = call ptr @create_object(ptr noundef %i.ac, ptr noundef nonnull %4, ptr noundef %i.en) #21 ; 5 uses
   %i.ep = call i32 @repo_parse_commit_internal(ptr noundef %i.ac, ptr noundef %i.eo, i32 noundef 0, i32 noundef 0) #21
@@ -1413,11 +1413,15 @@ commit_graph_generation_from_graph.exit193.i:     ; preds = %commit_graph_data_s
   %i.kj = getelementptr inbounds nuw i8, ptr %i.kg, i64 8
   %i.kk = load i64, ptr %i.kj, align 8, !tbaa !60
   %.fr.i = freeze i64 %i.kk
-  %i.kl = icmp eq i64 %.fr.i, 0
-  br i1 %i.kl, label %.thread313.thread.i, label %.thread313.i
+  %i.kl = icmp eq i64 %.fr.i, 0                   ; 2 uses
+  %spec.select = select i1 %i.kl, ptr %i.em, ptr %.095251.i
+  %spec.select35 = select i1 %i.kl, ptr %.092252.i, ptr %i.em
+  br label %.thread313.i
 
 .thread313.i:                                     ; preds = %commit_graph_generation_from_graph.exit193.i, %commit_graph_data_slab_peek.exit.i192.i
-  %.not116.i = icmp eq ptr %.095251.i, null
+  %5 = phi ptr [ %spec.select, %commit_graph_generation_from_graph.exit193.i ], [ %.095251.i, %commit_graph_data_slab_peek.exit.i192.i ] ; 2 uses
+  %6 = phi ptr [ %spec.select35, %commit_graph_generation_from_graph.exit193.i ], [ %i.em, %commit_graph_data_slab_peek.exit.i192.i ] ; 2 uses
+  %.not116.i = icmp eq ptr %5, null
   br i1 %.not116.i, label %commit_graph_data_slab_peek.exit.i198.i, label %.thread313.thread.i
 
 .thread313.i.thread:                              ; preds = %bb.bq
@@ -1455,6 +1459,7 @@ commit_graph_data_slab_peek.exit.i198.i:          ; preds = %.thread313.i
 
 commit_graph_generation.exit.i:                   ; preds = %.thread, %commit_graph_data_slab_peek.exit.i198.i, %.thread325.i
   %or.cond327.i = phi i1 [ %or.cond.i, %commit_graph_data_slab_peek.exit.i198.i ], [ %or.cond326.i, %.thread325.i ], [ %or.cond.i34, %.thread ]
+  %7 = phi ptr [ %6, %commit_graph_data_slab_peek.exit.i198.i ], [ %i.em, %.thread325.i ], [ %i.em, %.thread ] ; 2 uses
   %.0.i195.i = phi i64 [ %spec.select339.i, %commit_graph_data_slab_peek.exit.i198.i ], [ 9223372036854775807, %.thread325.i ], [ 9223372036854775807, %.thread ] ; 2 uses
   %i.kx = add i64 %.0218.i, 1
   %i.ky = select i1 %or.cond327.i, i64 1073741823, i64 %i.kx ; 2 uses
@@ -1501,9 +1506,9 @@ _.exit204.i:                                      ; preds = %bb.bv, %bb.bu
   call void (ptr, ...) @graph_report(ptr noundef %.0.i203.i, ptr noundef %i.lj, i64 noundef %i.lk, i64 noundef %i.ll)
   br label %.thread313.thread.i
 
-.thread313.thread.i:                              ; preds = %.thread313.i.thread, %_.exit204.i, %bb.bt, %.thread313.thread323.i, %.thread313.i, %commit_graph_generation_from_graph.exit193.i, %_.exit152.i
-  %.297.i = phi ptr [ %.095251.i, %_.exit152.i ], [ %.095251.i, %.thread313.i ], [ null, %_.exit204.i ], [ null, %bb.bt ], [ %.095251.i, %.thread313.thread323.i ], [ %i.em, %commit_graph_generation_from_graph.exit193.i ], [ %.095251.i, %.thread313.i.thread ] ; 3 uses
-  %.294.i = phi ptr [ %.092252.i, %_.exit152.i ], [ %i.em, %.thread313.i ], [ %i.em, %_.exit204.i ], [ %i.em, %bb.bt ], [ %i.em, %.thread313.thread323.i ], [ %.092252.i, %commit_graph_generation_from_graph.exit193.i ], [ %i.em, %.thread313.i.thread ] ; 3 uses
+.thread313.thread.i:                              ; preds = %.thread313.i.thread, %_.exit204.i, %bb.bt, %.thread313.thread323.i, %.thread313.i, %_.exit152.i
+  %.297.i = phi ptr [ %.095251.i, %_.exit152.i ], [ %5, %.thread313.i ], [ null, %_.exit204.i ], [ null, %bb.bt ], [ %.095251.i, %.thread313.thread323.i ], [ %.095251.i, %.thread313.i.thread ] ; 3 uses
+  %.294.i = phi ptr [ %.092252.i, %_.exit152.i ], [ %6, %.thread313.i ], [ %7, %_.exit204.i ], [ %7, %bb.bt ], [ %i.em, %.thread313.thread323.i ], [ %i.em, %.thread313.i.thread ] ; 3 uses
   %indvars.iv.next280.i = add nuw nsw i64 %indvars.iv279.i, 1 ; 2 uses
   %i.lm = load i32, ptr %i.al, align 4, !tbaa !103
   %i.ln = zext i32 %i.lm to i64

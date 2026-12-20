@@ -205,7 +205,11 @@ _ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit: ; preds
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %.not = icmp eq i64 %i.l, 0
-  br i1 %.not, label %bb.c, label %bb.d
+  br i1 %.not, label %bb.c, label %5
+
+5:                                                ; preds = %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit
+  %6 = bitcast ptr %1 to b64
+  br label %bb.d
 
 bb.c:                                             ; preds = %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
@@ -231,15 +235,15 @@ bb.c:                                             ; preds = %_ZN14regex_automata
   store ptr %1, ptr %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx, align 8
   br label %bb.d
 
-bb.d:                                             ; preds = %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit, %bb.c
-  %.sink27 = phi i64 [ 72, %bb.c ], [ 16, %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit ]
-  %.sink26 = phi i64 [ 2, %bb.c ], [ 3, %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit ]
-  %.sink = phi ptr [ inttoptr (i64 18 to ptr), %bb.c ], [ %1, %_ZN14regex_automata4util6search5Input8set_span17h7cd254e077faf750E.exit ]
+bb.d:                                             ; preds = %bb.c, %5
+  %.sink27 = phi i64 [ 72, %bb.c ], [ 16, %5 ]
+  %.sink26 = phi i64 [ 2, %bb.c ], [ 3, %5 ]
+  %.sink = phi b64 [ 18, %bb.c ], [ %6, %5 ]
   %.sroa.4.sroa.7.0..sroa.4.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 %.sink27
   store i64 %2, ptr %.sroa.4.sroa.7.0..sroa.4.0..sroa_idx.sroa_idx, align 8
   store i64 %.sink26, ptr %0, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink, ptr %i.m, align 8
+  store b64 %.sink, ptr %i.m, align 8
   ret void
 }
 

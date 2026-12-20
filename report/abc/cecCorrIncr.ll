@@ -202,15 +202,16 @@ bb.ba:                                            ; preds = %.lr.ph197, %bb.ba
   tail call fastcc void @Gia_ManAppendCo(ptr noundef nonnull %i.u, i32 noundef %i.jl)
   %indvars.iv.next204 = add nuw nsw i64 %indvars.iv203, 1 ; 2 uses
   %exitcond206.not = icmp eq i64 %indvars.iv.next204, %wide.trip.count
-  br i1 %exitcond206.not, label %.critedge6, label %bb.ba, !llvm.loop !91
+  br i1 %exitcond206.not, label %bb.bb, label %bb.ba, !llvm.loop !91
 
-.critedge6:                                       ; preds = %bb.ba, %.preheader178.lr.ph, %._crit_edge, %.preheader
-  %6 = phi ptr [ %i.en, %.preheader178.lr.ph ], [ %i.jd, %.preheader ], [ %i.en, %._crit_edge ], [ %i.jd, %bb.ba ] ; 2 uses
+.critedge6:                                       ; preds = %.preheader178.lr.ph, %._crit_edge, %.preheader
+  %6 = phi ptr [ %i.jd, %.preheader ], [ %i.en, %._crit_edge ], [ %i.en, %.preheader178.lr.ph ] ; 2 uses
   %.not.i174 = icmp eq ptr %6, null
   br i1 %.not.i174, label %Vec_IntFree.exit, label %bb.bb
 
-bb.bb:                                            ; preds = %.critedge6
-  tail call void @free(ptr noundef nonnull %6) #21
+bb.bb:                                            ; preds = %bb.ba, %.critedge6
+  %7 = phi ptr [ %6, %.critedge6 ], [ %i.jd, %bb.ba ]
+  tail call void @free(ptr noundef nonnull %7) #21
   br label %Vec_IntFree.exit
 
 Vec_IntFree.exit:                                 ; preds = %.critedge6, %bb.bb

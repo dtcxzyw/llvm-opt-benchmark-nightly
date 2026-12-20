@@ -204,15 +204,19 @@ Dec_GraphFree.exit:                               ; preds = %.lr.ph, %bb.b
   br i1 %i.y, label %.lr.ph, label %.critedge, !llvm.loop !59
 
 .critedge:                                        ; preds = %Dec_GraphFree.exit, %.preheader
-  %i.z = phi ptr [ %i.e, %.preheader ], [ %i.s, %Dec_GraphFree.exit ] ; 6 uses
+  %i.z = phi ptr [ %i.e, %.preheader ], [ %i.s, %Dec_GraphFree.exit ] ; 7 uses
   %indvars.iv.next69 = add nuw nsw i64 %indvars.iv68, 1 ; 2 uses
   %i.aa = getelementptr i8, ptr %i.z, i64 4
   %.val = load i32, ptr %i.aa, align 4, !tbaa !64 ; 3 uses
   %i.ab = sext i32 %.val to i64
   %i.ac = icmp slt i64 %indvars.iv.next69, %i.ab
-  br i1 %i.ac, label %.preheader, label %._crit_edge.a, !llvm.loop !60
+  br i1 %i.ac, label %.preheader, label %._crit_edge, !llvm.loop !60
 
-._crit_edge.a:                                    ; preds = %.critedge
+._crit_edge:                                      ; preds = %.critedge
+  %.not40 = icmp eq ptr %i.z, null
+  br i1 %.not40, label %.thread, label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %._crit_edge
   %i.ad = getelementptr i8, ptr %i.z, i64 4
   %i.ae = icmp sgt i32 %.val, 0
   br i1 %i.ae, label %.lr.ph.i, label %.critedge.i
@@ -267,7 +271,7 @@ Vec_VecFree.exit:                                 ; preds = %.critedge.i, %bb.g
   tail call void @free(ptr noundef nonnull %.lcssa87) #17
   br label %.thread
 
-.thread:                                          ; preds = %bb.a, %Vec_VecFree.exit
+.thread:                                          ; preds = %bb.a, %Vec_VecFree.exit, %._crit_edge
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !36 ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 8

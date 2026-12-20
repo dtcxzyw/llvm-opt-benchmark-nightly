@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %mbedtls_cipher_get_
 
 mbedtls_cipher_get_block_size.exit60:             ; preds = %mbedtls_cipher_get_block_size.exit, %mbedtls_cipher_get_iv_size.exit
   %i.ar = phi i32 [ %i.t, %mbedtls_cipher_get_block_size.exit ], [ %.pre65, %mbedtls_cipher_get_iv_size.exit ]
-  %i.as = phi ptr [ %i.a, %mbedtls_cipher_get_block_size.exit ], [ %.pre, %mbedtls_cipher_get_iv_size.exit ]
+  %i.as = phi ptr [ %i.a, %mbedtls_cipher_get_block_size.exit ], [ %.pre, %mbedtls_cipher_get_iv_size.exit ] ; 2 uses
   %i.at = getelementptr i8, ptr %i.as, i64 8
   %.val = load i32, ptr %i.at, align 8            ; 2 uses
   %i.au = lshr i32 %.val, 26
@@ -214,11 +214,13 @@ mbedtls_cipher_get_block_size.exit60:             ; preds = %mbedtls_cipher_get_
   %i.ba = load ptr, ptr %i.az, align 8, !tbaa !32
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !21
+  %4 = icmp eq ptr %i.as, null
   %i.bd = and i32 %.val, 31
   %i.be = zext nneg i32 %i.bd to i64
+  %5 = select i1 %4, i64 0, i64 %i.be
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.bh = tail call i32 %i.ba(ptr noundef %i.bc, i32 noundef %i.ar, i64 noundef %i.be, ptr noundef nonnull %i.bf, ptr noundef nonnull %i.bg, ptr noundef %1) #15 ; 2 uses
+  %i.bh = tail call i32 %i.ba(ptr noundef %i.bc, i32 noundef %i.ar, i64 noundef %5, ptr noundef nonnull %i.bf, ptr noundef nonnull %i.bg, ptr noundef %1) #15 ; 2 uses
   %.not50 = icmp eq i32 %i.bh, 0
   br i1 %.not50, label %bb.l, label %switch.lookup
 

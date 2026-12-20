@@ -205,7 +205,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.d = load i64, ptr %i.c, align 8, !range !19, !alias.scope !1920, !noundef !13
   %i.e = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %8 = load i64, ptr %i.e, align 8, !alias.scope !1920
+  %8 = load b64, ptr %i.e, align 8, !alias.scope !1920
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1921
   %i.f = load ptr, ptr %1, align 8, !alias.scope !1919, !nonnull !13, !noundef !13
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -223,11 +223,11 @@ bb.a:
   %.not.i = icmp eq i64 %i.q, -1
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.s = load ptr, ptr %i.r, align 8, !noalias !1921 ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %9 = load ptr, ptr %i.t, align 8, !noalias !1921 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   br i1 %.not.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %.sroa.520.0.copyload26.i = load b64, ptr %i.t, align 8, !noalias !1921
   %.sroa.621.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   %.sroa.1320.24..sroa.621.0..sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %.sroa.15.24..sroa.621.0..sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 56
@@ -243,17 +243,17 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1921
   store i64 %i.q, ptr %0, align 8
   store i64 %i.u, ptr %.sroa.412.0..sroa_idx, align 8
-  store ptr %9, ptr %.sroa.412.sroa.4.0..sroa.412.0..sroa_idx.sroa_idx, align 8
+  store b64 %.sroa.520.0.copyload26.i, ptr %.sroa.412.sroa.4.0..sroa.412.0..sroa_idx.sroa_idx, align 8
   store <2 x i64> %i.v, ptr %.sroa.412.sroa.5.0..sroa.412.0..sroa_idx.sroa_idx, align 8
   store <2 x ptr> %i.w, ptr %.sroa.412.sroa.7.0..sroa.412.0..sroa_idx.sroa_idx, align 8
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
+  %9 = load ptr, ptr %i.t, align 8, !noalias !1921, !nonnull !13, !align !20, !noundef !13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1921
-  %10 = inttoptr i64 %8 to ptr
   store i64 %i.d, ptr %i.b, align 8
   %.sroa.6.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr %10, ptr %.sroa.6.sroa.7.0..sroa_idx, align 8
+  store b64 %8, ptr %.sroa.6.sroa.7.0..sroa_idx, align 8
   %.sroa.6.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.6.sroa.8.0..sroa_idx, align 8
   %.sroa.6.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 32
@@ -656,7 +656,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %7, i64 16
   %i.c = load i64, ptr %i.b, align 8, !range !19, !noundef !13
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %8 = load i64, ptr %i.d, align 8
+  %8 = load b64, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.e = load ptr, ptr %1, align 8, !nonnull !13, !noundef !13
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
@@ -672,24 +672,25 @@ bb.a:
   call void %i.o(ptr noalias nofree noundef nonnull sret([88 x i8]) align 8 captures(address) dereferenceable(88) %i.a, ptr noundef nonnull %i.m, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(64) %7) #25
   %i.p = load i64, ptr %i.a, align 8, !range !18, !noundef !13 ; 2 uses
   %.not = icmp eq i64 %i.p, -1
-  %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.r = load ptr, ptr %i.q, align 8              ; 2 uses
-  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %9 = load ptr, ptr %i.s, align 8                ; 2 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %.sroa.520.0.copyload26 = load b64, ptr %i.s, align 8
   %.sroa.621.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.511.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(64) %.sroa.621.0..sroa_idx, i64 64, i1 false)
+  %.sroa.625.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.625.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(64) %.sroa.621.0..sroa_idx, i64 64, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
+  %9 = load ptr, ptr %i.s, align 8, !nonnull !13, !align !20, !noundef !13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.c, ptr %i.t, align 8
-  %10 = inttoptr i64 %8 to ptr
+  %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 0, ptr %.sroa.511.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %i.r, ptr %.sroa.7.0..sroa_idx, align 8
@@ -698,11 +699,11 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sink26 = phi i64 [ 48, %bb.c ], [ 8, %bb.b ]
   %.sink = phi ptr [ %9, %bb.c ], [ %i.r, %bb.b ]
-  %.sroa.520.0.copyload.sink = phi ptr [ %10, %bb.c ], [ %9, %bb.b ]
+  %.sroa.520.0.copyload.sink = phi b64 [ %8, %bb.c ], [ %.sroa.520.0.copyload26, %bb.b ]
   %.sroa.813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 %.sink26
   store ptr %.sink, ptr %.sroa.813.0..sroa_idx, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.520.0.copyload.sink, ptr %i.u, align 8
+  store b64 %.sroa.520.0.copyload.sink, ptr %i.u, align 8
   store i64 %i.p, ptr %0, align 8
   ret void
 }

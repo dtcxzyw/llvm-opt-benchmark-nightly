@@ -202,15 +202,16 @@ bb.l:                                             ; preds = %_ZNSt3__16__treeIjN
 _ZNSt3__13setIjNS_4lessIjEENS_9allocatorIjEEE4findB8ne180100ERKj.exit42.thread: ; preds = %bb.l, %_ZNSt3__16__treeIjNS_4lessIjEENS_9allocatorIjEEE13__lower_boundIjEENS_15__tree_iteratorIjPNS_11__tree_nodeIjPvEElEERKT_SB_PNS_15__tree_end_nodeIPNS_16__tree_node_baseIS9_EEEE.exit.i.i38
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge.split, label %.lr.ph.i.i.i30.preheader, !llvm.loop !122
+  br i1 %exitcond.not, label %bb.m, label %.lr.ph.i.i.i30.preheader, !llvm.loop !122
 
-._crit_edge.split:                                ; preds = %_ZNSt3__13setIjNS_4lessIjEENS_9allocatorIjEEE4findB8ne180100ERKj.exit42.thread, %.critedge.i.i, %.critedge.i.i.thread
-  %.pre84 = phi ptr [ %.pre82, %.critedge.i.i.thread ], [ %.pre, %.critedge.i.i ], [ %.pre, %_ZNSt3__13setIjNS_4lessIjEENS_9allocatorIjEEE4findB8ne180100ERKj.exit42.thread ] ; 2 uses
+._crit_edge.split:                                ; preds = %.critedge.i.i, %.critedge.i.i.thread
+  %.pre84 = phi ptr [ %.pre82, %.critedge.i.i.thread ], [ %.pre, %.critedge.i.i ] ; 2 uses
   %.not.i45 = icmp eq ptr %.pre84, null
   br i1 %.not.i45, label %heif_free_list_of_compatible_brands.exit46, label %bb.m
 
-bb.m:                                             ; preds = %._crit_edge.split
-  call void @free(ptr noundef nonnull %.pre84) #20
+bb.m:                                             ; preds = %_ZNSt3__13setIjNS_4lessIjEENS_9allocatorIjEEE4findB8ne180100ERKj.exit42.thread, %._crit_edge.split
+  %.pre8488 = phi ptr [ %.pre84, %._crit_edge.split ], [ %.pre, %_ZNSt3__13setIjNS_4lessIjEENS_9allocatorIjEEE4findB8ne180100ERKj.exit42.thread ]
+  call void @free(ptr noundef nonnull %.pre8488) #20
   br label %heif_free_list_of_compatible_brands.exit46
 
 heif_free_list_of_compatible_brands.exit46:       ; preds = %bb.m, %._crit_edge.split, %.thread59, %heif_free_list_of_compatible_brands.exit

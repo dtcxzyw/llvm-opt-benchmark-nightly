@@ -159,7 +159,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  tail call void @rb_class_classext_free_subclasses(ptr noundef nonnull %1, i64 noundef %0, i1 noundef zeroext false)
+  tail call void @rb_class_classext_free_subclasses(ptr noundef %1, i64 noundef %0, i1 noundef zeroext false)
   %i.j = load i8, ptr %i.c, align 1
   %i.k = and i8 %i.j, 32
   %.not15 = icmp eq i8 %i.k, 0
@@ -175,7 +175,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %2, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  tail call void @ruby_xfree(ptr noundef nonnull %1) #18
+  tail call void @ruby_xfree(ptr noundef %1) #18
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
@@ -341,11 +341,11 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  tail call void @rb_class_classext_free_subclasses(ptr noundef nonnull %1, i64 noundef %0, i1 noundef zeroext false)
+  tail call void @rb_class_classext_free_subclasses(ptr noundef %1, i64 noundef %0, i1 noundef zeroext false)
   br i1 %2, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  tail call void @ruby_xfree(ptr noundef nonnull %1) #18
+  tail call void @ruby_xfree(ptr noundef %1) #18
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -428,8 +428,8 @@ bb.f:                                             ; preds = %bb.e
   br label %iclass_free_orphan_classext.exit
 
 iclass_free_orphan_classext.exit:                 ; preds = %bb.e, %bb.f
-  tail call void @rb_class_classext_free_subclasses(ptr noundef nonnull %i.h, i64 noundef %i.b, i1 noundef zeroext true)
-  tail call void @ruby_xfree(ptr noundef nonnull %i.h) #18
+  tail call void @rb_class_classext_free_subclasses(ptr noundef %i.h, i64 noundef %i.b, i1 noundef zeroext true)
+  tail call void @ruby_xfree(ptr noundef %i.h) #18
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.b
@@ -599,7 +599,7 @@ duplicate_classext_id_table.exit:                 ; preds = %bb.k, %bb.l, %bb.m
   %.0.i61 = phi ptr [ %i.bc, %bb.m ], [ %i.ba, %bb.l ], [ null, %bb.k ]
   %i.bd = getelementptr inbounds nuw i8, ptr %i.b, i64 56 ; 2 uses
   store ptr %.0.i61, ptr %i.bd, align 8, !tbaa !76
-  call fastcc void @duplicate_classext_subclasses(ptr noundef nonnull %0, ptr noundef %i.b)
+  call fastcc void @duplicate_classext_subclasses(ptr noundef %0, ptr noundef %i.b)
   %i.be = getelementptr i8, ptr %0, i64 96
   %i.bf = load i64, ptr %i.be, align 8, !tbaa !102 ; 4 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.b, i64 96
@@ -1002,7 +1002,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr i8, ptr %i.a, i64 32
   %i.h = load i64, ptr %i.g, align 8, !tbaa !279
-  %i.i = tail call ptr @rb_resolve_refined_method(i64 noundef 4, ptr noundef nonnull %i.a) #18 ; 4 uses
+  %i.i = tail call ptr @rb_resolve_refined_method(i64 noundef 4, ptr noundef %i.a) #18 ; 4 uses
   %.not = icmp eq ptr %i.i, null
   br i1 %.not, label %bb.i, label %bb.c
 
@@ -1019,13 +1019,17 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not25, label %.critedge, label %bb.i
 
 .critedge:                                        ; preds = %bb.c, %bb.d, %bb.a
-  %.020 = phi ptr [ %i.a, %bb.a ], [ %i.i, %bb.d ], [ %i.i, %bb.c ] ; 2 uses
+  %.020 = phi ptr [ %i.a, %bb.a ], [ %i.i, %bb.d ], [ %i.i, %bb.c ] ; 3 uses
   %i.n = load ptr, ptr %2, align 8, !tbaa !148
   %i.o = tail call i32 @rb_st_lookup(ptr noundef %i.n, i64 noundef %0, ptr noundef null) #18
   %.not26 = icmp eq i32 %i.o, 0
-  br i1 %.not26, label %bb.e, label %bb.i
+  br i1 %.not26, label %3, label %bb.i
 
-bb.e:                                             ; preds = %.critedge
+3:                                                ; preds = %.critedge
+  %.not27 = icmp eq ptr %.020, null
+  br i1 %.not27, label %bb.h, label %bb.e
+
+bb.e:                                             ; preds = %3
   %i.p = getelementptr i8, ptr %.020, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !135  ; 2 uses
   %.not28 = icmp eq ptr %i.q, null
@@ -1043,8 +1047,8 @@ bb.g:                                             ; preds = %bb.f
   %i.w = and i64 %i.v, 3
   br label %bb.h
 
-bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g
-  %.019 = phi i64 [ %i.w, %bb.g ], [ 0, %bb.f ], [ 0, %bb.e ]
+bb.h:                                             ; preds = %3, %bb.e, %bb.f, %bb.g
+  %.019 = phi i64 [ %i.w, %bb.g ], [ 0, %bb.f ], [ 0, %bb.e ], [ 0, %3 ]
   %i.x = load ptr, ptr %2, align 8, !tbaa !148
   tail call void @rb_st_add_direct(ptr noundef %i.x, i64 noundef %0, i64 noundef %.019) #18
   br label %bb.i
@@ -1447,13 +1451,13 @@ RCLASS_EXT_WRITABLE.exit:                         ; preds = %bb.c, %.split.i, %.
 
 bb.f:                                             ; preds = %RCLASS_EXT_WRITABLE.exit
   store i64 0, ptr %i.x, align 8, !tbaa !59
-  %i.z = tail call ptr @rb_method_entry_clone(ptr noundef nonnull %i.a) #18
+  %i.z = tail call ptr @rb_method_entry_clone(ptr noundef %i.a) #18
   tail call void @rb_method_table_insert(i64 noundef %i.g, ptr noundef %i.v, i64 noundef %0, ptr noundef %i.z) #18
-  tail call void @rb_method_entry_copy(ptr noundef nonnull %i.a, ptr noundef nonnull %i.y) #18
+  tail call void @rb_method_entry_copy(ptr noundef %i.a, ptr noundef nonnull %i.y) #18
   br label %bb.h
 
 bb.g:                                             ; preds = %RCLASS_EXT_WRITABLE.exit
-  tail call void @rb_method_table_insert(i64 noundef %i.g, ptr noundef %i.v, i64 noundef %0, ptr noundef nonnull %i.a) #18
+  tail call void @rb_method_table_insert(i64 noundef %i.g, ptr noundef %i.v, i64 noundef %0, ptr noundef %i.a) #18
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.a, %bb.f, %bb.g

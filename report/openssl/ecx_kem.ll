@@ -153,12 +153,16 @@ define internal range(i32 -2, 2) i32 @ecxkem_encapsulate_init(ptr nofree noundef
 bb.a:
   %i.a = tail call i32 @ossl_prov_is_running() #5
   %.not.i = icmp eq i32 %i.a, 0
-  br i1 %.not.i, label %ecxkem_init.exit, label %bb.b
+  br i1 %.not.i, label %ecxkem_init.exit, label %3
 
-bb.b:                                             ; preds = %bb.a
-  %3 = load ptr, ptr %0, align 8, !tbaa !26
-  tail call void @ossl_ecx_key_free(ptr noundef %3) #5
+3:                                                ; preds = %bb.a
+  %4 = load ptr, ptr %0, align 8, !tbaa !26
+  tail call void @ossl_ecx_key_free(ptr noundef %4) #5
   store ptr null, ptr %0, align 8, !tbaa !26
+  %.not.i.i = icmp eq ptr %1, null
+  br i1 %.not.i.i, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %3
   %i.b = getelementptr i8, ptr %1, i64 96
   %.val.i.i = load i32, ptr %i.b, align 8, !tbaa !14
   %i.c = icmp eq i32 %.val.i.i, 0
@@ -174,10 +178,13 @@ bb.c:                                             ; preds = %bb.b
   store ptr @.str.2, ptr %i.g, align 8, !tbaa !28
   %i.h = tail call i32 @ossl_ecx_key_up_ref(ptr noundef nonnull %1) #5
   %.not11.i.i = icmp eq i32 %i.h, 0
-  br i1 %.not11.i.i, label %ecxkem_init.exit, label %bb.d
+  br i1 %.not11.i.i, label %ecxkem_init.exit, label %5
 
-bb.d:                                             ; preds = %bb.c
+5:                                                ; preds = %bb.c
   store ptr %1, ptr %0, align 8, !tbaa !26
+  br label %bb.d
+
+bb.d:                                             ; preds = %5, %3
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 4096, ptr %i.i, align 4, !tbaa !29
   %i.j = tail call i32 @ecxkem_set_ctx_params(ptr noundef nonnull %0, ptr noundef %2)
@@ -428,12 +435,16 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr i8, ptr %1, i64 80
   %.val27.i = load ptr, ptr %i.b, align 8, !tbaa !36
   %i.c = icmp eq ptr %.val27.i, null
-  br i1 %i.c, label %ecxkem_init.exit, label %bb.c
+  br i1 %i.c, label %ecxkem_init.exit, label %3
 
-bb.c:                                             ; preds = %bb.b
-  %3 = load ptr, ptr %0, align 8, !tbaa !26
-  tail call void @ossl_ecx_key_free(ptr noundef %3) #5
+3:                                                ; preds = %bb.b
+  %4 = load ptr, ptr %0, align 8, !tbaa !26
+  tail call void @ossl_ecx_key_free(ptr noundef %4) #5
   store ptr null, ptr %0, align 8, !tbaa !26
+  %.not.i.i = icmp eq ptr %1, null
+  br i1 %.not.i.i, label %bb.e, label %bb.c
+
+bb.c:                                             ; preds = %3
   %i.d = getelementptr i8, ptr %1, i64 96
   %.val.i.i = load i32, ptr %i.d, align 8, !tbaa !14
   %i.e = icmp eq i32 %.val.i.i, 0
@@ -449,10 +460,13 @@ bb.d:                                             ; preds = %bb.c
   store ptr @.str.2, ptr %i.i, align 8, !tbaa !28
   %i.j = tail call i32 @ossl_ecx_key_up_ref(ptr noundef nonnull %1) #5
   %.not11.i.i = icmp eq i32 %i.j, 0
-  br i1 %.not11.i.i, label %ecxkem_init.exit, label %bb.e
+  br i1 %.not11.i.i, label %ecxkem_init.exit, label %5
 
-bb.e:                                             ; preds = %bb.d
+5:                                                ; preds = %bb.d
   store ptr %1, ptr %0, align 8, !tbaa !26
+  br label %bb.e
+
+bb.e:                                             ; preds = %5, %3
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 8192, ptr %i.k, align 4, !tbaa !29
   %i.l = tail call i32 @ecxkem_set_ctx_params(ptr noundef nonnull %0, ptr noundef %2)
@@ -782,13 +796,17 @@ bb.b:                                             ; preds = %bb.a
   %.val27 = load ptr, ptr %i.c, align 8, !tbaa !36
   %i.d = icmp eq ptr %.val27, null
   %narrow.not = and i1 %i.b, %i.d
-  br i1 %narrow.not, label %recipient_key_set.exit.thread, label %bb.c
+  br i1 %narrow.not, label %recipient_key_set.exit.thread, label %5
 
-bb.c:                                             ; preds = %bb.b
-  %5 = load ptr, ptr %0, align 8, !tbaa !26
-  tail call void @ossl_ecx_key_free(ptr noundef %5) #5
+5:                                                ; preds = %bb.b
+  %6 = load ptr, ptr %0, align 8, !tbaa !26
+  tail call void @ossl_ecx_key_free(ptr noundef %6) #5
   store ptr null, ptr %0, align 8, !tbaa !26
-  %i.e = getelementptr i8, ptr %2, i64 96         ; 2 uses
+  %.not.i = icmp eq ptr %2, null
+  br i1 %.not.i, label %bb.e, label %bb.c
+
+bb.c:                                             ; preds = %5
+  %i.e = getelementptr i8, ptr %2, i64 96
   %.val.i = load i32, ptr %i.e, align 8, !tbaa !14
   %i.f = icmp eq i32 %.val.i, 0
   %.str.5..str.6.i.i = select i1 %i.f, ptr @.str.5, ptr @.str.6
@@ -803,17 +821,21 @@ bb.d:                                             ; preds = %bb.c
   store ptr @.str.2, ptr %i.j, align 8, !tbaa !28
   %i.k = tail call i32 @ossl_ecx_key_up_ref(ptr noundef nonnull %2) #5
   %.not11.i = icmp eq i32 %i.k, 0
-  br i1 %.not11.i, label %recipient_key_set.exit.thread, label %bb.e
+  br i1 %.not11.i, label %recipient_key_set.exit.thread, label %7
 
-bb.e:                                             ; preds = %bb.d
+7:                                                ; preds = %bb.d
   store ptr %2, ptr %0, align 8, !tbaa !26
+  br label %bb.e
+
+bb.e:                                             ; preds = %7, %5
   %.not23 = icmp eq ptr %3, null
   br i1 %.not23, label %bb.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 96
   %i.m = load i32, ptr %i.l, align 8, !tbaa !14
-  %i.n = load i32, ptr %i.e, align 8, !tbaa !14
+  %8 = getelementptr inbounds nuw i8, ptr %2, i64 96
+  %i.n = load i32, ptr %8, align 8, !tbaa !14
   %i.o = icmp eq i32 %i.m, %i.n
   br i1 %i.o, label %ecx_match_params.exit, label %recipient_key_set.exit.thread
 

@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw [4 x i8], ptr @ps_tableinit.iid_par_dequant, i64 %indvars.iv198
   %i.ag = load float, ptr %i.af, align 4, !tbaa !12 ; 8 uses
   %i.ah = getelementptr inbounds nuw [128 x i8], ptr @HA, i64 %indvars.iv198
-  %i.ai = tail call nsz float @llvm.fmuladd.f32(float %i.ag, float %i.ag, float -1.000000e+00)
+  %i.ai = tail call nsz float @llvm.fmuladd.f32(float %i.ag, float %i.ag, float -1.000000e+00) ; 3 uses
   %i.aj = getelementptr inbounds nuw [128 x i8], ptr @HB, i64 %indvars.iv198
   %i.ak = fdiv nsz float 1.000000e+00, %i.ag
   %i.al = fadd nsz float %i.ag, %i.ak             ; 2 uses
@@ -226,7 +226,7 @@ bb.f:                                             ; preds = %bb.e
   %broadcast.splatinsert224 = insertelement <4 x float> poison, float %i.am, i64 0
   %broadcast.splat225 = shufflevector <4 x float> %broadcast.splatinsert224, <4 x float> poison, <4 x i32> zeroinitializer
   %i.at = insertelement <2 x float> poison, float %i.ai, i64 0
-  %0 = shufflevector <2 x float> %i.at, <2 x float> poison, <4 x i32> zeroinitializer
+  %0 = shufflevector <2 x float> %i.at, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 poison, i32 poison>
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %.preheader175
@@ -258,9 +258,15 @@ vector.body:                                      ; preds = %vector.body, %.preh
   %i.bo = getelementptr inbounds nuw [4 x i8], ptr @ps_tableinit.icc_invq, i64 %index
   %wide.load226 = load <4 x float>, ptr %i.bo, align 16, !tbaa !12
   %predphi = select nsz <4 x i1> %i.bn, <4 x float> %wide.load226, <4 x float> splat (float 5.000000e-02) ; 3 uses
-  %i.bp = fmul nsz <4 x float> %broadcast.splat223, %predphi
+  %i.bp = fmul nsz <4 x float> %broadcast.splat223, %predphi ; 3 uses
+  %1 = extractelement <4 x float> %i.bp, i64 2
+  %2 = tail call nsz float @llvm.atan2.f32(float %1, float %i.ai)
+  %3 = extractelement <4 x float> %i.bp, i64 3
+  %4 = tail call nsz float @llvm.atan2.f32(float %3, float %i.ai)
   %i.bq = tail call nsz <4 x float> @llvm.atan2.v4f32(<4 x float> %i.bp, <4 x float> %0)
-  %i.br = fmul nsz <4 x float> %i.bq, splat (float 5.000000e-01) ; 3 uses
+  %5 = insertelement <4 x float> %i.bq, float %2, i64 2
+  %6 = insertelement <4 x float> %5, float %4, i64 3
+  %i.br = fmul nsz <4 x float> %6, splat (float 5.000000e-01) ; 3 uses
   %i.bs = fmul nsz <4 x float> %predphi, splat (float 4.000000e+00)
   %i.bt = tail call nsz <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bs, <4 x float> %predphi, <4 x float> splat (float -4.000000e+00))
   %i.bu = fdiv nsz <4 x float> %i.bt, %broadcast.splat225
@@ -663,12 +669,15 @@ declare double @hypot(double noundef, double noundef) local_unnamed_addr #8
 declare float @llvm.sqrt.f32(float) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.atan2.f32(float, float) #9
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.atan.f32(float) #9
 
 ; Function Attrs: cold nofree norecurse nosync nounwind optsize memory(argmem: readwrite) uwtable
 define internal fastcc void @make_filters_from_proto(ptr nofree noundef writeonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef range(i32 4, 13) %2) unnamed_addr #10 {
 bb.a:
-  %i.a = uitofp nneg i32 %2 to double
+  %i.a = uitofp nsz nneg i32 %2 to double
   %wide.trip.count = zext nneg i32 %2 to i64
   br label %.preheader
 

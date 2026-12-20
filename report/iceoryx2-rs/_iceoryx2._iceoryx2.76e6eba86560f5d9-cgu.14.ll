@@ -202,8 +202,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @_RNvXsn_NtCsfiHF0WWtlOy_4pyo36pycellNtNtB7_3err5PyErrINtNtCs8Chj7Szqq0n_4core7convert4FromNtB5_13PyBorrowErrorE4from(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(none) dereferenceable(64) %i.b) #16
-  %.sroa.54.8.copyload = load ptr, ptr %i.b, align 8
-  %2 = ptrtoint ptr %.sroa.54.8.copyload to i64
+  %.sroa.54.8.copyload21 = load b64, ptr %i.b, align 8
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.418.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(56) %i.e, i64 56, i1 false)
   br label %bb.d
@@ -216,10 +215,10 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink20 = phi i64 [ %2, %bb.b ], [ 1, %bb.c ]
+  %.sink20 = phi b64 [ %.sroa.54.8.copyload21, %bb.b ], [ 1, %bb.c ]
   %.sink = phi i64 [ 1, %bb.b ], [ 0, %bb.c ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink20, ptr %i.f, align 8
+  store b64 %.sink20, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -583,8 +582,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @_RNvXsn_NtCsfiHF0WWtlOy_4pyo36pycellNtNtB7_3err5PyErrINtNtCs8Chj7Szqq0n_4core7convert4FromNtB5_13PyBorrowErrorE4from(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(none) dereferenceable(64) %i.b) #16
-  %.sroa.54.8.copyload = load ptr, ptr %i.b, align 8
-  %2 = ptrtoint ptr %.sroa.54.8.copyload to i64
+  %.sroa.54.8.copyload21 = load b64, ptr %i.b, align 8
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.418.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(56) %i.e, i64 56, i1 false)
   br label %bb.d
@@ -597,10 +595,10 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink20 = phi i64 [ %2, %bb.b ], [ 1, %bb.c ]
+  %.sink20 = phi b64 [ %.sroa.54.8.copyload21, %bb.b ], [ 1, %bb.c ]
   %.sink = phi i64 [ 1, %bb.b ], [ 0, %bb.c ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink20, ptr %i.f, align 8
+  store b64 %.sink20, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -1003,8 +1001,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx212service_type11ServiceTypeENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !2774
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !2774, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !2774, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx212service_type11ServiceTypeENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -1012,6 +1009,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !2774, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2774
   store ptr %4, ptr %i.a, align 8, !noalias !2774
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -1024,11 +1022,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !2774, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !2774 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2774
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !2771
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -1431,8 +1430,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx218waitset_run_result16WaitSetRunResultENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3077
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3077, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3077, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx218waitset_run_result16WaitSetRunResultENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -1440,6 +1438,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3077, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3077
   store ptr %4, ptr %i.a, align 8, !noalias !3077
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -1452,11 +1451,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3077, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3077 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3077
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3074
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -1859,8 +1859,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx219allocation_strategy18AllocationStrategyENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3194
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3194, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3194, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx219allocation_strategy18AllocationStrategyENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -1868,6 +1867,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3194, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3194
   store ptr %4, ptr %i.a, align 8, !noalias !3194
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -1880,11 +1880,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3194, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3194 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3194
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3191
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -2287,8 +2288,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx220signal_handling_mode18SignalHandlingModeENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3331
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3331, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3331, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx220signal_handling_mode18SignalHandlingModeENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -2296,6 +2296,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3331, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3331
   store ptr %4, ptr %i.a, align 8, !noalias !3331
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -2308,11 +2309,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3331, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3331 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3331
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3328
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -2715,8 +2717,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx221backpressure_strategy20BackpressureStrategyENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3420
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3420, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3420, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx221backpressure_strategy20BackpressureStrategyENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -2724,6 +2725,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3420, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3420
   store ptr %4, ptr %i.a, align 8, !noalias !3420
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -2736,11 +2738,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3420, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3420 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3420
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3417
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -3143,8 +3146,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx217messaging_pattern16MessagingPatternENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3562
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3562, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3562, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx217messaging_pattern16MessagingPatternENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -3152,6 +3154,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3562, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3562
   store ptr %4, ptr %i.a, align 8, !noalias !3562
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -3164,11 +3167,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3562, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3562 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3562
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3559
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -3571,8 +3575,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   call void @_RNvXs2_NtNtCsfiHF0WWtlOy_4pyo37pyclass5guardINtB5_12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx29log_level8LogLevelENtNtB9_10conversion12FromPyObject7extractB14_(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull %.val40) #16, !noalias !3706
   %i.ao = load i64, ptr %i.b, align 8, !range !35, !noalias !3706, !noundef !37
   %i.ap = trunc nuw i64 %i.ao to i1
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = load ptr, ptr %i.aq, align 8, !noalias !3706, !noundef !37 ; 3 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.ap, label %bb.n, label %bb.m
 
 .thread.i:                                        ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultINtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard12PyClassGuardNtNtCsacUAxWRcRNR_9__iceoryx29log_level8LogLevelENtB10_17PyClassGuardErrorEEB1T_.exit4.i
@@ -3580,6 +3583,7 @@ bb.l:                                             ; preds = %_RINvNtCs8Chj7Szqq0
   br label %bb.p
 
 bb.m:                                             ; preds = %bb.l
+  %4 = load ptr, ptr %i.aq, align 8, !noalias !3706, !nonnull !37, !noundef !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !3706
   store ptr %4, ptr %i.a, align 8, !noalias !3706
   %i.as = getelementptr inbounds nuw i8, ptr %4, i64 16
@@ -3592,11 +3596,12 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.p
 
 bb.n:                                             ; preds = %bb.l
+  %5 = load i64, ptr %i.aq, align 8, !noalias !3706, !noundef !37
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.aw = load ptr, ptr %i.av, align 8, !noalias !3706 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3706
   call void @_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsfiHF0WWtlOy_4pyo33err5PyErrECsacUAxWRcRNR_9__iceoryx2(ptr noalias nofree noundef nonnull readonly align 8 dereferenceable(64) %i.an) #16, !noalias !3703
-  %i.ax = icmp eq ptr %4, null
+  %i.ax = icmp eq i64 %5, 0
   br i1 %i.ax, label %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueINtNtB4_6result6ResultiNtNtNtCsfiHF0WWtlOy_4pyo37pyclass5guard17PyClassGuardErrorEECsacUAxWRcRNR_9__iceoryx2.exit.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
@@ -3999,8 +4004,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @_RNvXsn_NtCsfiHF0WWtlOy_4pyo36pycellNtNtB7_3err5PyErrINtNtCs8Chj7Szqq0n_4core7convert4FromNtB5_13PyBorrowErrorE4from(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(none) dereferenceable(64) %i.b) #16
-  %.sroa.54.8.copyload = load ptr, ptr %i.b, align 8
-  %2 = ptrtoint ptr %.sroa.54.8.copyload to i64
+  %.sroa.54.8.copyload21 = load b64, ptr %i.b, align 8
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.418.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(56) %i.e, i64 56, i1 false)
   br label %bb.d
@@ -4013,10 +4017,10 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink20 = phi i64 [ %2, %bb.b ], [ 1, %bb.c ]
+  %.sink20 = phi b64 [ %.sroa.54.8.copyload21, %bb.b ], [ 1, %bb.c ]
   %.sink = phi i64 [ 1, %bb.b ], [ 0, %bb.c ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink20, ptr %i.f, align 8
+  store b64 %.sink20, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -4342,8 +4346,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   call void @_RNvXsn_NtCsfiHF0WWtlOy_4pyo36pycellNtNtB7_3err5PyErrINtNtCs8Chj7Szqq0n_4core7convert4FromNtB5_13PyBorrowErrorE4from(ptr noalias nofree noundef nonnull sret([64 x i8]) align 8 captures(none) dereferenceable(64) %i.b) #16
-  %.sroa.54.8.copyload = load ptr, ptr %i.b, align 8
-  %2 = ptrtoint ptr %.sroa.54.8.copyload to i64
+  %.sroa.54.8.copyload21 = load b64, ptr %i.b, align 8
   %.sroa.418.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.418.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(56) %i.e, i64 56, i1 false)
   br label %bb.d
@@ -4356,10 +4359,10 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink20 = phi i64 [ %2, %bb.b ], [ 1, %bb.c ]
+  %.sink20 = phi b64 [ %.sroa.54.8.copyload21, %bb.b ], [ 1, %bb.c ]
   %.sink = phi i64 [ 1, %bb.b ], [ 0, %bb.c ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink20, ptr %i.f, align 8
+  store b64 %.sink20, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }

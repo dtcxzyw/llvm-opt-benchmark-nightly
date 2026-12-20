@@ -206,7 +206,7 @@ bb.i:                                             ; preds = %bb.h
   unreachable
 
 shell_check_oom.exit.i.i:                         ; preds = %bb.h, %bb.f
-  %.136.i.i = phi ptr [ %.035.i.i, %bb.f ], [ %i.ax, %bb.h ] ; 7 uses
+  %.136.i.i = phi ptr [ %.035.i.i, %bb.f ], [ %i.ax, %bb.h ] ; 8 uses
   %.133.i.i = phi i32 [ %.032.i.i, %bb.f ], [ %i.av, %bb.h ] ; 2 uses
   %i.az = sext i32 %.0.i.i to i64
   %i.ba = getelementptr i8, ptr %.136.i.i, i64 %i.az ; 3 uses
@@ -224,11 +224,7 @@ shell_check_oom.exit.i.i:                         ; preds = %bb.h, %bb.f
 
 bb.j:                                             ; preds = %shell_check_oom.exit.i.i
   %i.bh = icmp eq i32 %.0.i.i, 0
-  br i1 %i.bh, label %one_input_line.exit.sink.split, label %2
-
-2:                                                ; preds = %bb.j
-  store i8 0, ptr %i.ba, align 1, !tbaa !52
-  br label %bb.ad
+  br i1 %i.bh, label %one_input_line.exit.sink.split, label %one_input_line.exit
 
 bb.k:                                             ; preds = %.preheader.preheader.i.i
   %i.bi = zext nneg i32 %i.bf to i64
@@ -437,12 +433,17 @@ bb.y:                                             ; preds = %.loopexit.i
   tail call void @add_history(ptr noundef nonnull %.0.lcssa.i) #45
   br label %bb.ad
 
+one_input_line.exit:                              ; preds = %bb.j
+  store i8 0, ptr %i.ba, align 1, !tbaa !52
+  %2 = icmp eq ptr %.136.i.i, null
+  br i1 %2, label %one_input_line.exit.a, label %bb.ad
+
 one_input_line.exit.sink.split:                   ; preds = %bb.j, %bb.g
   %.136.i.i.lcssa.lcssa.sink = phi ptr [ %.035.i.i, %bb.g ], [ %.136.i.i, %bb.j ]
   tail call void @free(ptr noundef %.136.i.i.lcssa.lcssa.sink) #45
   br label %one_input_line.exit.a
 
-one_input_line.exit.a:                            ; preds = %.lr.ph.i, %one_input_line.exit.sink.split
+one_input_line.exit.a:                            ; preds = %one_input_line.exit, %.lr.ph.i, %one_input_line.exit.sink.split
   %i.ds = load ptr, ptr %i.m, align 8, !tbaa !354
   %i.dt = icmp eq ptr %i.ds, null
   %i.du = load i32, ptr @stdin_is_interactive, align 4
@@ -472,8 +473,8 @@ bb.ac:                                            ; preds = %bb.aa, %bb.z
   %fputc = tail call i32 @fputc(i32 10, ptr %i.dw) ; 0 uses
   br label %cli_puts.exit
 
-bb.ad:                                            ; preds = %2, %bb.y, %.loopexit.i, %bb.n
-  %.1.i.ph = phi ptr [ %.136.i.i, %bb.n ], [ %.0.lcssa.i, %.loopexit.i ], [ %.0.lcssa.i, %bb.y ], [ %.136.i.i, %2 ] ; 20 uses
+bb.ad:                                            ; preds = %bb.n, %.loopexit.i, %bb.y, %one_input_line.exit
+  %.1.i.ph = phi ptr [ %.136.i.i, %one_input_line.exit ], [ %.136.i.i, %bb.n ], [ %.0.lcssa.i, %.loopexit.i ], [ %.0.lcssa.i, %bb.y ] ; 20 uses
   %i.ec = load volatile i32, ptr @seenInterrupt, align 4, !tbaa !53
   %.not = icmp eq i32 %i.ec, 0
   br i1 %.not, label %bb.ag, label %bb.ae

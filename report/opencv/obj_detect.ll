@@ -204,18 +204,19 @@ bb.dj:                                            ; preds = %_ZStlsISt11char_tra
   %i.om = fmul <4 x float> %i.ma, %i.ol
   call void @llvm.lifetime.start.p0(ptr nonnull %47) #18
   store double 2.550000e+02, ptr %47, align 8, !tbaa !56
-  %i.on = fptosi <4 x float> %i.om to <4 x i32>   ; 3 uses
-  %i.oo = extractelement <4 x i32> %i.on, i64 0
+  %i.on = fptosi <4 x float> %i.om to <4 x i32>   ; 4 uses
+  %i.oo = extractelement <4 x i32> %i.on, i64 2
   %i.op = zext i32 %i.oo to i64
-  %56 = shufflevector <4 x i32> %i.on, <4 x i32> poison, <2 x i32> <i32 2, i32 3>
-  %57 = zext <2 x i32> %56 to <2 x i64>
-  %58 = shl nuw <2 x i64> %57, splat (i64 32)     ; 2 uses
-  %59 = extractelement <2 x i64> %58, i64 0
-  %.sroa.0445.0.insert.insert = or disjoint i64 %59, %i.op ; 2 uses
-  %i.oq = extractelement <4 x i32> %i.on, i64 1
+  %.sroa.2446.0.insert.shift = shl nuw i64 %i.op, 32
+  %56 = extractelement <4 x i32> %i.on, i64 0
+  %57 = zext i32 %56 to i64
+  %.sroa.0445.0.insert.insert = or disjoint i64 %.sroa.2446.0.insert.shift, %57 ; 2 uses
+  %i.oq = extractelement <4 x i32> %i.on, i64 3
   %i.or = zext i32 %i.oq to i64
-  %60 = extractelement <2 x i64> %58, i64 1
-  %.sroa.0443.0.insert.insert = or disjoint i64 %60, %i.or
+  %.sroa.2444.0.insert.shift = shl nuw i64 %i.or, 32
+  %58 = extractelement <4 x i32> %i.on, i64 1
+  %59 = zext i32 %58 to i64
+  %.sroa.0443.0.insert.insert = or disjoint i64 %.sroa.2444.0.insert.shift, %59
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.lw, i8 0, i64 24, i1 false), !tbaa !56
   invoke void @_ZN2cv9rectangleERKNS_17_InputOutputArrayENS_6Point_IiEES4_RKNS_7Scalar_IdEEiii(ptr noundef nonnull align 8 dereferenceable(24) %46, i64 %.sroa.0445.0.insert.insert, i64 %.sroa.0443.0.insert.insert, ptr noundef nonnull align 8 dereferenceable(32) %47, i32 noundef 2, i32 noundef 8, i32 noundef 0)
           to label %bb.dk unwind label %bb.do

@@ -202,15 +202,16 @@ bb.n:                                             ; preds = %.lr.ph27, %bb.n
   tail call void @Hop_ObjDelete_rec(ptr noundef nonnull %0, ptr noundef %i.aq) #14
   %indvars.iv.next30 = add nuw nsw i64 %indvars.iv29, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next30, %wide.trip.count
-  br i1 %exitcond.not, label %.critedge, label %bb.n, !llvm.loop !43
+  br i1 %exitcond.not, label %bb.o, label %bb.n, !llvm.loop !43
 
-.critedge:                                        ; preds = %bb.n, %bb.a, %.preheader
-  %1 = phi ptr [ %i.c, %bb.a ], [ %i.aj, %.preheader ], [ %i.aj, %bb.n ] ; 2 uses
+.critedge:                                        ; preds = %bb.a, %.preheader
+  %1 = phi ptr [ %i.aj, %.preheader ], [ %i.c, %bb.a ] ; 2 uses
   %.not.i = icmp eq ptr %1, null
   br i1 %.not.i, label %Vec_PtrFree.exit, label %bb.o
 
-bb.o:                                             ; preds = %.critedge
-  tail call void @free(ptr noundef nonnull %1) #14
+bb.o:                                             ; preds = %bb.n, %.critedge
+  %2 = phi ptr [ %1, %.critedge ], [ %i.aj, %bb.n ]
+  tail call void @free(ptr noundef nonnull %2) #14
   br label %Vec_PtrFree.exit
 
 Vec_PtrFree.exit:                                 ; preds = %.critedge, %bb.o

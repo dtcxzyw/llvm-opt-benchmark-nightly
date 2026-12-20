@@ -205,7 +205,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define hidden range(i32 0, 7) i32 @af_shaper_get_coverage(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef captures(address_is_null) %2, i8 noundef zeroext %3) local_unnamed_addr #0 {
+define hidden range(i32 0, 7) i32 @af_shaper_get_coverage(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1, ptr nofree noundef captures(address_is_null) %2, i8 noundef zeroext %3) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [4 x i32], align 16               ; 9 uses
   %i.b = alloca i32, align 4                      ; 17 uses
@@ -223,9 +223,11 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
+  %4 = icmp ne ptr %0, null
   %i.h = icmp ne ptr %1, null
+  %or.cond.i = and i1 %4, %i.h
   %i.i = icmp ne ptr %2, null
-  %or.cond3.i = and i1 %i.h, %i.i
+  %or.cond3.i = and i1 %or.cond.i, %i.i
   br i1 %or.cond3.i, label %bb.c, label %af_shaper_get_coverage_hb.exit
 
 bb.c:                                             ; preds = %bb.b

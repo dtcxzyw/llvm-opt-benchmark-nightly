@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %qobject_type.exit.i
   br label %qobject_check_type.exit
 
 qobject_check_type.exit:                          ; preds = %qobject_type.exit.i, %bb.l
-  %.0.i = phi ptr [ null, %bb.l ], [ %i.j, %qobject_type.exit.i ] ; 3 uses
+  %.0.i = phi ptr [ null, %bb.l ], [ %i.j, %qobject_type.exit.i ] ; 4 uses
   %i.s = tail call ptr (ptr, ...) @qmp(ptr noundef nonnull @.str.26, ptr noundef %i.h, ptr noundef nonnull @.str.108) ; 4 uses
   %i.t = tail call ptr @qdict_get(ptr noundef %i.s, ptr noundef nonnull @.str.20) #10 ; 4 uses
   %.not.i45 = icmp eq ptr %i.t, null              ; 2 uses
@@ -259,7 +259,7 @@ bb.t:                                             ; preds = %qobject_type.exit.i
   br label %qobject_check_type.exit55
 
 qobject_check_type.exit55:                        ; preds = %qobject_type.exit.i53, %bb.t
-  %.0.i54 = phi ptr [ null, %bb.t ], [ %i.t, %qobject_type.exit.i53 ] ; 3 uses
+  %.0.i54 = phi ptr [ null, %bb.t ], [ %i.t, %qobject_type.exit.i53 ] ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.ad = load i32, ptr %i.ac, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
@@ -294,13 +294,17 @@ qtest_end.exit:                                   ; preds = %qobject_check_type.
   %i.aw = load i8, ptr %i.av, align 4, !range !13, !noundef !14
   %i.ax = zext nneg i8 %i.aw to i32
   %.not40 = icmp eq i32 %i.au, %i.ax
-  br i1 %.not40, label %bb.w, label %bb.v, !prof !10
+  br i1 %.not40, label %1, label %bb.v, !prof !10
 
 bb.v:                                             ; preds = %qtest_end.exit
   tail call void @g_assertion_message_expr(ptr noundef null, ptr noundef nonnull @.str.5, i32 noundef 165, ptr noundef nonnull @__func__.test_feature_flag, ptr noundef nonnull @.str.109) #11
   unreachable
 
-bb.w:                                             ; preds = %qtest_end.exit
+1:                                                ; preds = %qtest_end.exit
+  %.not41 = icmp eq ptr %.0.i, null
+  br i1 %.not41, label %qobject_unref_impl.exit, label %bb.w
+
+bb.w:                                             ; preds = %1
   %i.ay = getelementptr inbounds nuw i8, ptr %.0.i, i64 8 ; 2 uses
   %i.az = load i64, ptr %i.ay, align 8
   %.not6.i = icmp eq i64 %i.az, 0
@@ -313,13 +317,17 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.w
   %i.ba = atomicrmw add ptr %i.ay, i64 -1 seq_cst, align 8
   %i.bb = icmp eq i64 %i.ba, 1
-  br i1 %i.bb, label %bb.z, label %qobject_unref_impl.exit.a
+  br i1 %i.bb, label %bb.z, label %qobject_unref_impl.exit
 
 bb.z:                                             ; preds = %bb.y
   tail call void @qobject_destroy(ptr noundef nonnull %.0.i) #10
-  br label %qobject_unref_impl.exit.a
+  br label %qobject_unref_impl.exit
 
-qobject_unref_impl.exit.a:                        ; preds = %bb.z, %bb.y
+qobject_unref_impl.exit:                          ; preds = %1, %bb.y, %bb.z
+  %.not42 = icmp eq ptr %.0.i54, null
+  br i1 %.not42, label %qobject_unref_impl.exit60, label %qobject_unref_impl.exit.a
+
+qobject_unref_impl.exit.a:                        ; preds = %qobject_unref_impl.exit
   %i.bc = getelementptr inbounds nuw i8, ptr %.0.i54, i64 8 ; 2 uses
   %i.bd = load i64, ptr %i.bc, align 8
   %.not6.i59 = icmp eq i64 %i.bd, 0
@@ -338,7 +346,7 @@ bb.ac:                                            ; preds = %bb.ab
   tail call void @qobject_destroy(ptr noundef nonnull %.0.i54) #10
   br label %qobject_unref_impl.exit60
 
-qobject_unref_impl.exit60:                        ; preds = %bb.ab, %bb.ac
+qobject_unref_impl.exit60:                        ; preds = %qobject_unref_impl.exit, %bb.ab, %bb.ac
   tail call void @g_free(ptr noundef %i.h) #10
   tail call void @g_free(ptr noundef %.0) #10
   ret void

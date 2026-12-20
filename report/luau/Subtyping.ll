@@ -205,12 +205,15 @@ bb.s:                                             ; preds = %bb.p
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bk, i64 16
   %i.br = load i8, ptr %i.bq, align 8, !tbaa !116, !range !97, !noundef !98
   %i.bs = trunc nuw i8 %i.br to i1
-  br i1 %i.bs, label %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60, label %.critedge47
+  br i1 %i.bs, label %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60, label %6
 
 _ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60: ; preds = %bb.s
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
-  %5 = load ptr, ptr %i.bt, align 8, !tbaa !113
-  %6 = ptrtoint ptr %5 to i64
+  %5 = load b64, ptr %i.bt, align 8, !tbaa !113
+  br label %.critedge47
+
+6:                                                ; preds = %bb.s
+  %7 = bitcast i64 %i.ax to b64
   br label %.critedge47
 
 .critedge45:                                      ; preds = %bb.r, %bb.q, %bb.n, %bb.m
@@ -263,12 +266,12 @@ bb.w:                                             ; preds = %bb.v
   call void @_ZdlPvm(ptr noundef nonnull %i.cj, i64 noundef %i.co) #33
   br label %_ZNSt6vectorImSaImEED2Ev.exit
 
-.critedge47:                                      ; preds = %bb.s, %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60
-  %.sink = phi i32 [ 0, %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60 ], [ 1, %bb.s ]
-  %.lcssa106.sink = phi i64 [ %6, %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60 ], [ %i.ax, %bb.s ]
+.critedge47:                                      ; preds = %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60, %6
+  %.sink = phi i32 [ 0, %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60 ], [ 1, %6 ]
+  %.lcssa106.sink = phi b64 [ %5, %_ZNKRSt8optionalIPKN4Luau11TypePackVarEE5valueEv.exit60 ], [ %7, %6 ]
   store i32 %.sink, ptr %0, align 8, !tbaa !118
   %i.cp = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.lcssa106.sink, ptr %i.cp, align 8, !tbaa !108
+  store b64 %.lcssa106.sink, ptr %i.cp, align 8, !tbaa !108
   %.not.i.i.i72 = icmp eq ptr %i.at, null
   br i1 %.not.i.i.i72, label %_ZNSt6vectorImSaImEED2Ev.exit73, label %bb.x
 

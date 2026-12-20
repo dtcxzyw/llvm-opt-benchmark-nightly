@@ -85,7 +85,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.k = add i32 %i.i, -1
-  %i.l = load ptr, ptr @BufferDescriptors, align 8
+  %i.l = load ptr, ptr @BufferDescriptors, align 8 ; 2 uses
   %i.m = zext i32 %i.k to i64
   %i.n = getelementptr inbounds nuw [64 x i8], ptr %i.l, i64 %i.m ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 24 ; 3 uses
@@ -124,10 +124,14 @@ bb.f:                                             ; preds = %bb.e
   %.val.i = load i32, ptr %i.y, align 4
   %i.z = add i32 %.val.i, 1
   tail call void @TrackNewBufferPin(i32 noundef %i.z) #7
+  %.not38 = icmp eq ptr %i.l, null
+  br i1 %.not38, label %GetBufferFromRing.exit.thread, label %3
+
+3:                                                ; preds = %bb.f
   store i8 1, ptr %2, align 1
   br label %bb.x
 
-GetBufferFromRing.exit.thread:                    ; preds = %.backedge.i, %bb.c, %bb.b, %bb.a
+GetBufferFromRing.exit.thread:                    ; preds = %.backedge.i, %bb.c, %bb.b, %bb.f, %bb.a
   %i.aa = load ptr, ptr @StrategyControl, align 8 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
   %i.ac = load volatile i32, ptr %i.ab, align 4   ; 2 uses
@@ -301,8 +305,8 @@ bb.w:                                             ; preds = %bb.t, %bb.r
   %.1 = extractvalue { i64, i8 } %.pn, 0
   br label %.backedge
 
-bb.x:                                             ; preds = %.thread, %bb.f
-  %.232 = phi ptr [ %i.n, %bb.f ], [ %i.bk, %.thread ]
+bb.x:                                             ; preds = %.thread, %3
+  %.232 = phi ptr [ %i.n, %3 ], [ %i.bk, %.thread ]
   ret ptr %.232
 }
 

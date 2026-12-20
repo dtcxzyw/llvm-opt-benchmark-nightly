@@ -205,7 +205,7 @@ bb.au:                                            ; preds = %._crit_edge
   %.sroa.17.0.lcssa367 = phi ptr [ %.sroa.17.1199.ph, %._crit_edge ], [ %.sroa.0132.5, %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EE7reserveEm.exit108 ] ; 2 uses
   %.sroa.0132.0.lcssa366 = phi ptr [ %.sroa.0132.1197.ph, %._crit_edge ], [ %.sroa.0132.5, %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EE7reserveEm.exit108 ] ; 4 uses
   %i.eu = ptrtoint ptr %.sroa.17.0.lcssa367 to i64
-  %i.ev = ptrtoint ptr %.sroa.0132.0.lcssa366 to i64
+  %i.ev = ptrtoint ptr %.sroa.0132.0.lcssa366 to i64 ; 2 uses
   %i.ew = sub i64 %i.eu, %i.ev
   %i.ex = icmp eq i64 %i.ew, 8
   br i1 %i.ex, label %_ZN4Luau16IntersectionTypeD2Ev.exit.thread, label %bb.av
@@ -275,17 +275,21 @@ bb.az:                                            ; preds = %bb.ay
   br label %.body
 
 _ZN4Luau16IntersectionTypeD2Ev.exit:              ; preds = %bb.am, %bb.al, %bb.au
-  %.sroa.0132.0289 = phi ptr [ %.sroa.0132.1197.ph, %bb.au ], [ %.sroa.0132.0293, %bb.al ], [ %.sroa.0132.0293, %bb.am ] ; 2 uses
+  %.sroa.0132.0289 = phi ptr [ %.sroa.0132.1197.ph, %bb.au ], [ %.sroa.0132.0293, %bb.al ], [ %.sroa.0132.0293, %bb.am ] ; 3 uses
   %.sroa.26.0278 = phi ptr [ %.sroa.26.1201.ph, %bb.au ], [ %.sroa.26.0295, %bb.al ], [ %.sroa.26.0295, %bb.am ]
   %.not.i.i.i123 = icmp eq ptr %.sroa.0132.0289, null
-  br i1 %.not.i.i.i123, label %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit, label %bb.ba
+  br i1 %.not.i.i.i123, label %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit, label %_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge
 
-bb.ba:                                            ; preds = %_ZN4Luau16IntersectionTypeD2Ev.exit.thread, %_ZN4Luau16IntersectionTypeD2Ev.exit
-  %.sroa.26.0278373 = phi ptr [ %.sroa.26.0.lcssa368, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread ], [ %.sroa.26.0278, %_ZN4Luau16IntersectionTypeD2Ev.exit ]
-  %.sroa.0132.0289372 = phi ptr [ %.sroa.0132.0.lcssa366, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread ], [ %.sroa.0132.0289, %_ZN4Luau16IntersectionTypeD2Ev.exit ] ; 2 uses
-  %10 = ptrtoint ptr %.sroa.26.0278373 to i64
-  %i.fy = ptrtoint ptr %.sroa.0132.0289372 to i64
-  %i.fz = sub i64 %10, %i.fy
+_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge:   ; preds = %_ZN4Luau16IntersectionTypeD2Ev.exit
+  %.pre345 = ptrtoint ptr %.sroa.0132.0289 to i64
+  br label %bb.ba
+
+bb.ba:                                            ; preds = %_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread
+  %.pre-phi = phi i64 [ %.pre345, %_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge ], [ %i.ev, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread ]
+  %.sroa.0132.0289372 = phi ptr [ %.sroa.0132.0289, %_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge ], [ %.sroa.0132.0.lcssa366, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread ]
+  %.sroa.26.0284 = phi ptr [ %.sroa.26.0278, %_ZN4Luau16IntersectionTypeD2Ev.exit._crit_edge ], [ %.sroa.26.0.lcssa368, %_ZN4Luau16IntersectionTypeD2Ev.exit.thread ]
+  %i.fy = ptrtoint ptr %.sroa.26.0284 to i64
+  %i.fz = sub i64 %i.fy, %.pre-phi
   tail call void @_ZdlPvm(ptr noundef nonnull %.sroa.0132.0289372, i64 noundef %i.fz) #31
   br label %_ZNSt6vectorIPKN4Luau4TypeESaIS3_EED2Ev.exit
 

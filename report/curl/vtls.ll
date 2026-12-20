@@ -202,7 +202,7 @@ bb.a:
   %i.d = load ptr, ptr %.in, align 8, !tbaa !184
   %i.e = getelementptr i8, ptr %2, i64 720
   %.val = load i32, ptr %i.e, align 8
-  %i.f = call fastcc i32 @cf_ssl_create(ptr noundef %i.b, ptr noundef %0, i32 %.val) ; 3 uses
+  %i.f = call fastcc i32 @cf_ssl_create(ptr noundef %i.b, ptr noundef %0, i32 %.val) ; 2 uses
   %.not = icmp eq i32 %i.f, 0
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !139 ; 3 uses
   br i1 %.not, label %bb.b, label %.thread
@@ -220,23 +220,23 @@ bb.b:                                             ; preds = %bb.a
   %i.n = call i32 @Curl_ssl_peer_init(ptr noundef nonnull %i.m, ptr noundef %1, ptr noundef %i.d, ptr noundef nonnull %i.g, ptr noundef nonnull %i.a, i8 noundef zeroext 3) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   %.not15 = icmp eq i32 %i.n, 0
-  br i1 %.not15, label %bb.c, label %.thread.thread
+  br i1 %.not15, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  call void @Curl_conn_cf_add(ptr noundef %0, ptr noundef nonnull %2, i32 noundef %3, ptr noundef nonnull %.pre) #15
+  call void @Curl_conn_cf_add(ptr noundef %0, ptr noundef nonnull %2, i32 noundef %3, ptr noundef %.pre) #15
   br label %bb.d
 
-.thread:                                          ; preds = %bb.a
+.thread:                                          ; preds = %bb.a, %bb.b
+  %.021 = phi i32 [ %i.n, %bb.b ], [ %i.f, %bb.a ] ; 2 uses
   %.not16 = icmp eq ptr %.pre, null
   br i1 %.not16, label %bb.d, label %.thread.thread
 
-.thread.thread:                                   ; preds = %bb.b, %.thread
-  %.02125 = phi i32 [ %i.f, %.thread ], [ %i.n, %bb.b ]
+.thread.thread:                                   ; preds = %.thread
   call void @Curl_conn_cf_discard_chain(ptr noundef nonnull %i.b, ptr noundef %0) #15
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread, %.thread.thread, %bb.c
-  %.020 = phi i32 [ %i.f, %.thread ], [ %.02125, %.thread.thread ], [ 0, %bb.c ]
+  %.020 = phi i32 [ %.021, %.thread ], [ %.021, %.thread.thread ], [ 0, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
   ret i32 %.020
 }
@@ -331,7 +331,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !136
   %i.e = getelementptr i8, ptr %i.d, i64 720
   %.val = load i32, ptr %i.e, align 8
-  %i.f = call fastcc i32 @cf_ssl_create(ptr noundef %i.b, ptr noundef %1, i32 %.val) ; 3 uses
+  %i.f = call fastcc i32 @cf_ssl_create(ptr noundef %i.b, ptr noundef %1, i32 %.val) ; 2 uses
   %.not = icmp eq i32 %i.f, 0
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !139 ; 3 uses
   br i1 %.not, label %bb.b, label %.thread
@@ -350,23 +350,23 @@ bb.b:                                             ; preds = %bb.a
   %i.o = call i32 @Curl_ssl_peer_init(ptr noundef nonnull %i.n, ptr noundef %2, ptr noundef %3, ptr noundef nonnull %i.h, ptr noundef nonnull %i.a, i8 noundef zeroext 3) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   %.not10 = icmp eq i32 %i.o, 0
-  br i1 %.not10, label %bb.c, label %.thread.thread
+  br i1 %.not10, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  call void @Curl_conn_cf_insert_after(ptr noundef nonnull %0, ptr noundef nonnull %.pre) #15
+  call void @Curl_conn_cf_insert_after(ptr noundef nonnull %0, ptr noundef %.pre) #15
   br label %bb.d
 
-.thread:                                          ; preds = %bb.a
+.thread:                                          ; preds = %bb.a, %bb.b
+  %.016 = phi i32 [ %i.o, %bb.b ], [ %i.f, %bb.a ] ; 2 uses
   %.not11 = icmp eq ptr %.pre, null
   br i1 %.not11, label %bb.d, label %.thread.thread
 
-.thread.thread:                                   ; preds = %bb.b, %.thread
-  %.01620 = phi i32 [ %i.f, %.thread ], [ %i.o, %bb.b ]
+.thread.thread:                                   ; preds = %.thread
   call void @Curl_conn_cf_discard_chain(ptr noundef nonnull %i.b, ptr noundef %1) #15
   br label %bb.d
 
 bb.d:                                             ; preds = %.thread, %.thread.thread, %bb.c
-  %.015 = phi i32 [ %i.f, %.thread ], [ %.01620, %.thread.thread ], [ 0, %bb.c ]
+  %.015 = phi i32 [ %.016, %.thread ], [ %.016, %.thread.thread ], [ 0, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
   ret i32 %.015
 }
@@ -440,7 +440,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.i
 
 bb.f:                                             ; preds = %bb.d
-  %i.z = load ptr, ptr %i.b, align 8              ; 3 uses
+  %i.z = load ptr, ptr %i.b, align 8              ; 4 uses
   store ptr %i.z, ptr %i.c, align 8, !tbaa !139
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
   %i.aa = load ptr, ptr %i.d, align 8, !tbaa !136
@@ -453,21 +453,25 @@ bb.f:                                             ; preds = %bb.d
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !103
   %i.ag = call i64 %i.af(ptr noundef nonnull %i.a, i64 noundef 79) #15, !inline_history !4 ; 0 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %.val, i64 8
-  %i.ai = call i32 @Curl_ssl_peer_init(ptr noundef nonnull %i.ah, ptr noundef %2, ptr noundef null, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.a, i8 noundef zeroext 3) ; 2 uses
+  %i.ai = call i32 @Curl_ssl_peer_init(ptr noundef nonnull %i.ah, ptr noundef %2, ptr noundef null, ptr noundef nonnull %i.ab, ptr noundef nonnull %i.a, i8 noundef zeroext 3) ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   %.not9 = icmp eq i32 %i.ai, 0
-  br i1 %.not9, label %bb.g, label %bb.h
+  br i1 %.not9, label %bb.g, label %3
 
 bb.g:                                             ; preds = %bb.f
-  call void @Curl_conn_cf_insert_after(ptr noundef nonnull %0, ptr noundef nonnull %i.z) #15
+  call void @Curl_conn_cf_insert_after(ptr noundef nonnull %0, ptr noundef %i.z) #15
   br label %bb.i
 
-bb.h:                                             ; preds = %bb.f
-  call void @Curl_conn_cf_discard_chain(ptr noundef nonnull %i.c, ptr noundef nonnull %1) #15
+3:                                                ; preds = %bb.f
+  %.not10 = icmp eq ptr %i.z, null
+  br i1 %.not10, label %bb.i, label %bb.h
+
+bb.h:                                             ; preds = %3
+  call void @Curl_conn_cf_discard_chain(ptr noundef nonnull %i.c, ptr noundef %1) #15
   br label %bb.i
 
-bb.i:                                             ; preds = %.thread18, %bb.h, %bb.g
-  %.016 = phi i32 [ %.01224.i.ph, %.thread18 ], [ %i.ai, %bb.h ], [ 0, %bb.g ]
+bb.i:                                             ; preds = %.thread18, %3, %bb.h, %bb.g
+  %.016 = phi i32 [ %i.ai, %3 ], [ %i.ai, %bb.h ], [ 0, %bb.g ], [ %.01224.i.ph, %.thread18 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #15
   ret i32 %.016
 }

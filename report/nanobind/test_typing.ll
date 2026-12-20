@@ -202,10 +202,14 @@ bb.a:
   %.val4 = load i64, ptr %i.b, align 8, !tbaa !74
   %i.c = and i64 %.val4, 33554432
   %i.d = icmp ne i64 %i.c, 0                      ; 2 uses
-  br i1 %i.d, label %bb.b, label %bb.d
+  br i1 %i.d, label %6, label %bb.d
 
-bb.b:                                             ; preds = %bb.a
+6:                                                ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
+  %.not.i.i.i = icmp eq ptr %1, null
+  br i1 %.not.i.i.i, label %_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit, label %bb.b
+
+bb.b:                                             ; preds = %6
   %i.e = load i32, ptr %1, align 8, !tbaa !13
   %i.f = add i32 %i.e, 1                          ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
@@ -215,7 +219,7 @@ bb.c:                                             ; preds = %bb.b
   store i32 %i.f, ptr %1, align 8, !tbaa !13
   br label %_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit
 
-_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit: ; preds = %bb.c, %bb.b
+_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit: ; preds = %bb.c, %bb.b, %6
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   %i.h = load ptr, ptr %0, align 8, !tbaa !24
   store ptr %i.h, ptr %4, align 8, !tbaa !24
@@ -618,7 +622,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = invoke ptr @PyUnicode_AsUTF8AndSize(ptr noundef nonnull %1, ptr noundef nonnull %i.d) #24
+  %i.e = invoke ptr @PyUnicode_AsUTF8AndSize(ptr noundef %1, ptr noundef nonnull %i.d) #24
           to label %bb.c unwind label %bb.f       ; 2 uses
 
 bb.c:                                             ; preds = %bb.b

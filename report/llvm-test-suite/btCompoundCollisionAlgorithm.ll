@@ -205,7 +205,7 @@ bb.a:
   %.sroa.15.32.copyload = load float, ptr %.sroa.15.32..sroa_idx, align 4, !tbaa !80 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   %.sroa.20.48..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 60
-  %i.l = load <4 x float>, ptr %i.k, align 8, !tbaa !80 ; 2 uses
+  %i.l = load <4 x float>, ptr %i.k, align 8, !tbaa !80 ; 3 uses
   %.sroa.20.48.copyload = load float, ptr %.sroa.20.48..sroa_idx, align 4, !tbaa !80
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 72
@@ -261,6 +261,9 @@ bb.a:
   %i.be = fmul float %.sroa.15.32.copyload, %i.ao
   %i.bf = tail call float @llvm.fmuladd.f32(float %i.ah, float %i.ba, float %i.be)
   %i.bg = tail call noundef float @llvm.fmuladd.f32(float %i.ai, float %i.aw, float %i.bf)
+  %11 = extractelement <4 x float> %i.l, i64 2
+  %12 = fadd float %11, %i.bg
+  %.sroa.3.12.vec.insert.i.i = insertelement <2 x float> <float poison, float 0.000000e+00>, float %12, i64 0
   %i.bh = load <2 x float>, ptr %i.aa, align 4, !tbaa !79, !noalias !155 ; 2 uses
   %i.bi = load float, ptr %i.ad, align 4, !tbaa !79, !noalias !155
   %i.bj = load <2 x float>, ptr %i.z, align 4, !tbaa !79, !noalias !155 ; 2 uses
@@ -289,13 +292,11 @@ bb.a:
   %i.cg = shufflevector <2 x float> %i.ax, <2 x float> %i.bl, <4 x i32> <i32 0, i32 1, i32 3, i32 poison>
   %i.ch = insertelement <4 x float> %i.cg, float %i.aw, i64 3
   %i.ci = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.ay, <4 x float> %i.ch, <4 x float> %i.cb) ; 2 uses
-  %11 = shufflevector <4 x float> %i.l, <4 x float> poison, <2 x i32> <i32 2, i32 0>
-  %12 = shufflevector <4 x float> %i.ci, <4 x float> poison, <2 x i32> <i32 poison, i32 3>
-  %13 = insertelement <2 x float> %12, float %i.bg, i64 0
-  %14 = fadd <2 x float> %11, %13                 ; 2 uses
-  %i.cj = insertelement <2 x float> %14, float 0.000000e+00, i64 1
-  %15 = shufflevector <2 x float> %14, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %.sroa.0.4.vec.insert.i.i = insertelement <2 x float> %15, float %i.bd, i64 1
+  %shift = shufflevector <4 x float> %i.ci, <4 x float> poison, <4 x i32> <i32 3, i32 poison, i32 poison, i32 poison>
+  %foldExtExtBinop = fadd <4 x float> %i.l, %shift
+  %13 = extractelement <4 x float> %foldExtExtBinop, i64 0
+  %i.cj = insertelement <2 x float> poison, float %13, i64 0
+  %.sroa.0.4.vec.insert.i.i = insertelement <2 x float> %i.cj, float %i.bd, i64 1
   store <4 x float> %i.cf, ptr %4, align 16, !tbaa !80, !alias.scope !154
   %i.ck = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   %i.cl = insertelement <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, float %.sroa.10.16.copyload, i64 0
@@ -315,7 +316,7 @@ bb.a:
   %i.cx = getelementptr inbounds nuw i8, ptr %4, i64 48 ; 3 uses
   store <2 x float> %.sroa.0.4.vec.insert.i.i, ptr %i.cx, align 16, !tbaa !80, !alias.scope !154
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 56
-  store <2 x float> %i.cj, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !80, !alias.scope !154
+  store <2 x float> %.sroa.3.12.vec.insert.i.i, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !80, !alias.scope !154
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #14

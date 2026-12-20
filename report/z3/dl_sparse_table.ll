@@ -205,13 +205,14 @@ _ZNK6vectorImLb0EjE4sizeEv.exit:                  ; preds = %_ZNK6vectorImLb0EjE
   %i.ck = icmp ult i32 %storemerge22, %i.cj
   br i1 %i.ck, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i14, label %.critedge
 
-.critedge:                                        ; preds = %_ZNK6vectorImLb0EjE4sizeEv.exit, %bb.q, %_ZNK6vectorImLb0EjE4sizeEv.exit.us, %_ZN6vectorIjLb0EjE9push_backERKj.exit.us, %.preheader
-  %.pre3258 = phi ptr [ %i.b, %.preheader ], [ null, %_ZNK6vectorImLb0EjE4sizeEv.exit.us ], [ null, %_ZN6vectorIjLb0EjE9push_backERKj.exit.us ], [ %i.b, %bb.q ], [ %i.b, %_ZNK6vectorImLb0EjE4sizeEv.exit ] ; 2 uses
+.critedge:                                        ; preds = %_ZNK6vectorImLb0EjE4sizeEv.exit, %_ZNK6vectorImLb0EjE4sizeEv.exit.us, %_ZN6vectorIjLb0EjE9push_backERKj.exit.us, %.preheader
+  %.pre3258 = phi ptr [ null, %_ZNK6vectorImLb0EjE4sizeEv.exit.us ], [ %i.b, %.preheader ], [ null, %_ZN6vectorIjLb0EjE9push_backERKj.exit.us ], [ %i.b, %_ZNK6vectorImLb0EjE4sizeEv.exit ] ; 2 uses
   %.not.i.i = icmp eq ptr %.pre3258, null
   br i1 %.not.i.i, label %_ZN6vectorIjLb0EjED2Ev.exit, label %bb.m
 
-bb.m:                                             ; preds = %.critedge
-  %i.cl = getelementptr inbounds i8, ptr %.pre3258, i64 -8
+bb.m:                                             ; preds = %bb.q, %.critedge
+  %.pre325866 = phi ptr [ %.pre3258, %.critedge ], [ %i.b, %bb.q ]
+  %i.cl = getelementptr inbounds i8, ptr %.pre325866, i64 -8
   invoke void @_ZN6memory10deallocateEPv(ptr noundef nonnull %i.cl)
           to label %_ZN6vectorIjLb0EjED2Ev.exit unwind label %bb.n
 
@@ -288,7 +289,7 @@ bb.q:                                             ; preds = %_ZN6vectorIjLb0EjE9
   %i.dk = phi ptr [ %.pre, %_ZN6vectorIjLb0EjE9push_backERKj.exit ], [ %i.ch, %_ZNK8uint_set8containsEj.exit ] ; 2 uses
   %i.dl = add nuw i32 %storemerge22, 1
   %i.dm = icmp eq ptr %i.dk, null
-  br i1 %i.dm, label %.critedge, label %_ZNK6vectorImLb0EjE4sizeEv.exit, !llvm.loop !269
+  br i1 %i.dm, label %bb.m, label %_ZNK6vectorImLb0EjE4sizeEv.exit, !llvm.loop !269
 
 .body:                                            ; preds = %.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.h, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread.i
   %.pn = phi { ptr, i32 } [ %i.bk, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.thread.i ], [ %i.bp, %bb.h ], [ %lpad.loopexit.split-lp70, %.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]

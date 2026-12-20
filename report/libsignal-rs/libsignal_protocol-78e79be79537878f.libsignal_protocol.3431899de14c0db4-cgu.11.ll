@@ -204,10 +204,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %bb.c
   %.sink2 = phi ptr [ null, %bb.c ], [ @17, %bb.a ]
-  %.sink = phi ptr [ %i.k, %bb.c ], [ inttoptr (i64 22 to ptr), %bb.a ]
+  %.sink = phi b64 [ %2, %bb.c ], [ 22, %bb.a ]
   store ptr %.sink2, ptr %0, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink, ptr %i.d, align 8
+  store b64 %.sink, ptr %i.d, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.a
@@ -220,6 +220,7 @@ bb.c:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !nonnull !7, !noundef !7
   %i.k = getelementptr inbounds nuw [112 x i8], ptr %i.j, i64 %.sroa.0.0
+  %2 = bitcast ptr %i.k to b64
   br label %bb.b
 }
 
@@ -622,10 +623,10 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a, %bb.c
   %.sink2 = phi ptr [ null, %bb.c ], [ @17, %bb.a ]
-  %.sink = phi ptr [ %i.k, %bb.c ], [ inttoptr (i64 22 to ptr), %bb.a ]
+  %.sink = phi b64 [ %2, %bb.c ], [ 22, %bb.a ]
   store ptr %.sink2, ptr %0, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink, ptr %i.d, align 8
+  store b64 %.sink, ptr %i.d, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.a
@@ -638,6 +639,7 @@ bb.c:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.j = load ptr, ptr %i.i, align 8, !nonnull !7, !noundef !7
   %i.k = getelementptr inbounds nuw [112 x i8], ptr %i.j, i64 %.sroa.0.0
+  %2 = bitcast ptr %i.k to b64
   br label %bb.b
 }
 

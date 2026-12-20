@@ -204,21 +204,25 @@ bb.c:                                             ; preds = %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
   %.01529 = phi ptr [ %.015, %bb.c ], [ %.01527, %bb.b ] ; 2 uses
-  %i.d = load ptr, ptr %.01529, align 8, !tbaa !138 ; 2 uses
+  %i.d = load ptr, ptr %.01529, align 8, !tbaa !138 ; 3 uses
   %i.e = getelementptr i8, ptr %i.d, i64 952
   %.val = load ptr, ptr %i.e, align 8, !tbaa !173
   %i.f = getelementptr inbounds nuw i8, ptr %.val, i64 496
   %i.g = tail call i32 @g_strcmp0(ptr noundef nonnull %i.f, ptr noundef nonnull @.str.46) #25
   %.not.i.not = icmp eq i32 %i.g, 0
-  br i1 %.not.i.not, label %.thread, label %bb.c
+  br i1 %.not.i.not, label %._crit_edge, label %bb.c
 
-.thread:                                          ; preds = %.lr.ph, %bb.a
-  %.01626 = phi i32 [ %2, %bb.a ], [ 0, %.lr.ph ]
-  %.325 = phi ptr [ %1, %bb.a ], [ %i.d, %.lr.ph ]
+._crit_edge:                                      ; preds = %.lr.ph
+  %.not21 = icmp eq ptr %i.d, null
+  br i1 %.not21, label %.loopexit, label %.thread
+
+.thread:                                          ; preds = %bb.a, %._crit_edge
+  %.01626 = phi i32 [ 0, %._crit_edge ], [ %2, %bb.a ]
+  %.325 = phi ptr [ %i.d, %._crit_edge ], [ %1, %bb.a ]
   tail call fastcc void @_dev_add_history_item_ext(ptr noundef %0, ptr noundef nonnull %.325, i32 noundef %.01626, i32 noundef 0, i32 noundef %3, i32 noundef 1, i32 noundef 1)
   br label %bb.d
 
-.loopexit:                                        ; preds = %bb.c, %bb.b
+.loopexit:                                        ; preds = %bb.c, %bb.b, %._crit_edge
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.47) #25
   br label %bb.d
 
@@ -324,21 +328,25 @@ bb.g:                                             ; preds = %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.f, %bb.g
   %.01529.i = phi ptr [ %.015.i, %bb.g ], [ %.01527.i, %bb.f ] ; 2 uses
-  %i.u = load ptr, ptr %.01529.i, align 8, !tbaa !138 ; 2 uses
+  %i.u = load ptr, ptr %.01529.i, align 8, !tbaa !138 ; 3 uses
   %i.v = getelementptr i8, ptr %i.u, i64 952
   %.val.i = load ptr, ptr %i.v, align 8, !tbaa !173
   %i.w = getelementptr inbounds nuw i8, ptr %.val.i, i64 496
   %i.x = tail call i32 @g_strcmp0(ptr noundef nonnull %i.w, ptr noundef nonnull @.str.46) #25
   %.not.i.not.i = icmp eq i32 %i.x, 0
-  br i1 %.not.i.not.i, label %.thread.i, label %bb.g
+  br i1 %.not.i.not.i, label %._crit_edge.i, label %bb.g
 
-.thread.i:                                        ; preds = %.lr.ph.i, %bb.e
-  %.01626.i = phi i32 [ %2, %bb.e ], [ 0, %.lr.ph.i ]
-  %.325.i = phi ptr [ %1, %bb.e ], [ %i.u, %.lr.ph.i ]
+._crit_edge.i:                                    ; preds = %.lr.ph.i
+  %.not21.i = icmp eq ptr %i.u, null
+  br i1 %.not21.i, label %.loopexit.i, label %.thread.i
+
+.thread.i:                                        ; preds = %._crit_edge.i, %bb.e
+  %.01626.i = phi i32 [ 0, %._crit_edge.i ], [ %2, %bb.e ]
+  %.325.i = phi ptr [ %i.u, %._crit_edge.i ], [ %1, %bb.e ]
   tail call fastcc void @_dev_add_history_item_ext(ptr noundef nonnull %0, ptr noundef nonnull %.325.i, i32 noundef %.01626.i, i32 noundef 0, i32 noundef 0, i32 noundef 1, i32 noundef 1)
   br label %dt_dev_add_masks_history_item_ext.exit
 
-.loopexit.i:                                      ; preds = %bb.g, %bb.f
+.loopexit.i:                                      ; preds = %bb.g, %._crit_edge.i, %bb.f
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.47) #25
   br label %dt_dev_add_masks_history_item_ext.exit
 

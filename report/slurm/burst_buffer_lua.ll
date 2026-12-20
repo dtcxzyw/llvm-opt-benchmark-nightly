@@ -204,8 +204,7 @@ bb.f:                                             ; preds = %bb.e, %bb.c
 bb.g:                                             ; preds = %bb.d
   %i.q = tail call ptr @data_get_string(ptr noundef nonnull %i.m) #13
   %i.r = tail call ptr @xstrdup(ptr noundef %i.q) #13
-  %2 = ptrtoint ptr %i.r to i64
-  store i64 %2, ptr %i.i, align 8
+  store ptr %i.r, ptr %i.i, align 8
   %i.s = tail call ptr @data_key_get(ptr noundef %0, ptr noundef nonnull @.str.92) #13 ; 3 uses
   %.not.i28 = icmp eq ptr %i.s, null
   br i1 %.not.i28, label %bb.k, label %bb.h

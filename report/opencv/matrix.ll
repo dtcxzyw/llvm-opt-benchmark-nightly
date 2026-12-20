@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %6 = alloca %"class.std::allocator", align 1    ; 3 uses
   %i.a = load i32, ptr %0, align 4, !tbaa !32     ; 2 uses
-  %.sroa.speculated = tail call i32 @llvm.smax.i32(i32 %i.a, i32 0) ; 9 uses
+  %.sroa.speculated = tail call i32 @llvm.smax.i32(i32 %i.a, i32 0) ; 10 uses
   %i.b = add nuw nsw i32 %.sroa.speculated, 1
   %i.c = icmp slt i32 %i.a, 9
   br i1 %i.c, label %bb.g, label %bb.b
@@ -298,14 +298,17 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29: ; preds = %bb.
 
 bb.m:                                             ; preds = %bb.g
   store i32 %i.b, ptr %0, align 4, !tbaa !29
-  %i.x = trunc nuw nsw i64 %i.o to i32            ; 3 uses
+  %i.x = trunc nuw nsw i64 %i.o to i32            ; 4 uses
   %.not26.not31 = icmp samesign ugt i32 %.sroa.speculated, %i.x
   br i1 %.not26.not31, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.m
   %i.y = sub nuw i32 %.sroa.speculated, %i.x      ; 3 uses
-  %min.iters.check = icmp samesign ult i32 %i.y, 16
-  br i1 %min.iters.check, label %.lr.ph.preheader40, label %vector.memcheck
+  %min.iters.check = icmp samesign ult i32 %i.y, 28
+  %.neg = add i32 %i.x, 1
+  %7 = icmp ugt i32 %.neg, %.sroa.speculated
+  %or.cond40 = or i1 %min.iters.check, %7
+  br i1 %or.cond40, label %.lr.ph.preheader40, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.preheader
   %i.z = add nsw i32 %.sroa.speculated, -1

@@ -204,7 +204,7 @@ ssl_check_peer_crt_unchanged.exit.peel.i:         ; preds = %bb.y
   br i1 %.not63.peel.i, label %bb.z, label %.thread67.sink.split
 
 bb.z:                                             ; preds = %ssl_check_peer_crt_unchanged.exit.peel.i
-  tail call fastcc void @ssl_clear_peer_cert(ptr noundef nonnull %.val67.peel.i)
+  tail call fastcc void @ssl_clear_peer_cert(ptr noundef %.val67.peel.i)
   %.pre.i = load ptr, ptr %i.bi, align 8, !tbaa !201
   br label %bb.aa
 
@@ -607,17 +607,21 @@ declare i32 @mbedtls_x509_crt_check_extended_key_usage(ptr noundef, ptr noundef,
 declare i32 @mbedtls_x509_crt_verify_restartable(ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef, ptr noundef) local_unnamed_addr #6
 
 ; Function Attrs: nounwind uwtable
-define hidden i32 @mbedtls_ssl_export_keying_material(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4, ptr noundef %5, i64 noundef %6, i32 noundef %7) local_unnamed_addr #4 {
+define hidden i32 @mbedtls_ssl_export_keying_material(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3, i64 noundef %4, ptr noundef %5, i64 noundef %6, i32 noundef %7) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %.val = load i32, ptr %i.a, align 8, !tbaa !37
   %i.b = icmp slt i32 %.val, 27
   %i.c = icmp ugt i64 %2, 8160
   %or.cond = or i1 %i.c, %i.b
-  br i1 %or.cond, label %mbedtls_ssl_tls12_export_keying_material.exit, label %bb.b
+  br i1 %or.cond, label %mbedtls_ssl_tls12_export_keying_material.exit, label %8
 
-bb.b:                                             ; preds = %bb.a
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
+8:                                                ; preds = %bb.a
+  %9 = icmp eq ptr %0, null
+  br i1 %9, label %mbedtls_ssl_get_ciphersuite_id_from_ssl.exit, label %bb.b
+
+bb.b:                                             ; preds = %8
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !98   ; 2 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %mbedtls_ssl_get_ciphersuite_id_from_ssl.exit, label %bb.c
@@ -627,8 +631,8 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load i32, ptr %i.g, align 8, !tbaa !114
   br label %mbedtls_ssl_get_ciphersuite_id_from_ssl.exit
 
-mbedtls_ssl_get_ciphersuite_id_from_ssl.exit:     ; preds = %bb.b, %bb.c
-  %.0.i = phi i32 [ %i.h, %bb.c ], [ 0, %bb.b ]
+mbedtls_ssl_get_ciphersuite_id_from_ssl.exit:     ; preds = %8, %bb.b, %bb.c
+  %.0.i = phi i32 [ %i.h, %bb.c ], [ 0, %bb.b ], [ 0, %8 ]
   %i.i = tail call ptr @mbedtls_ssl_ciphersuite_from_id(i32 noundef %.0.i) #24
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 17
   %i.k = load i8, ptr %i.j, align 1, !tbaa !63    ; 2 uses
@@ -678,7 +682,8 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %i.aa = load ptr, ptr %i.d, align 8, !tbaa !98
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %i.aa = load ptr, ptr %10, align 8, !tbaa !98
   %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 64
   %i.ac = tail call fastcc i32 @tls_prf_generic(i32 noundef range(i32 0, 256) %i.l, ptr noundef nonnull %i.ab, i64 noundef 48, ptr noundef %3, i64 noundef %4, ptr noundef nonnull %i.p, i64 noundef %.0.i28, ptr noundef %1, i64 noundef range(i64 0, 8161) %2)
   tail call void @free(ptr noundef nonnull %i.p) #24
@@ -706,7 +711,8 @@ bb.l:                                             ; preds = %bb.k, %switch.looku
   br i1 %i.aj, label %mbedtls_ssl_tls12_export_keying_material.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.ak = load ptr, ptr %i.d, align 8, !tbaa !98
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %i.ak = load ptr, ptr %11, align 8, !tbaa !98
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 364
   %i.am = tail call i32 @mbedtls_ssl_tls13_exporter(i32 noundef %i.af, ptr noundef nonnull %i.al, i64 noundef %i.ai, ptr noundef %3, i64 noundef %4, ptr noundef %i.ad, i64 noundef %i.ae, ptr noundef %1, i64 noundef range(i64 0, 8161) %2) #24
   br label %mbedtls_ssl_tls12_export_keying_material.exit

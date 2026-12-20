@@ -202,19 +202,23 @@ bb.a:
   %i.a = alloca [48 x i8], align 8                ; 2 uses
   %i.b = alloca [48 x i8], align 8                ; 2 uses
   %.not = icmp eq ptr %1, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %5
+
+5:                                                ; preds = %bb.a
+  %6 = bitcast i64 %2 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   call void @_ZN3std9backtrace9Backtrace7capture17h7feb9ff6f8afe076E(ptr nonnull sret([48 x i8]) align 8 %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.b, ptr noundef nonnull align 8 dereferenceable(48) %i.a, i64 48, i1 false)
   %i.c = call ptr @"_ZN6anyhow5error31_$LT$impl$u20$anyhow..Error$GT$22construct_from_display17hd8bcdf8f67b34de2E"(ptr align 1 %3, i64 %4, ptr nonnull align 8 %i.b)
-  %5 = ptrtoint ptr %i.c to i64
+  %7 = bitcast ptr %i.c to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink6 = phi i64 [ %5, %bb.b ], [ %2, %bb.a ]
+bb.c:                                             ; preds = %5, %bb.b
+  %.sink6 = phi b64 [ %7, %bb.b ], [ %6, %5 ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink6, ptr %i.d, align 8
+  store b64 %.sink6, ptr %i.d, align 8
   store ptr %1, ptr %0, align 8
   ret void
 }

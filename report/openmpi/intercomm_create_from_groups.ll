@@ -97,8 +97,10 @@ bb.n:                                             ; preds = %bb.l
   br i1 %i.t, label %bb.o, label %bb.s
 
 bb.o:                                             ; preds = %bb.n
+  %8 = icmp eq ptr %0, null
   %i.u = icmp eq ptr %2, null
-  br i1 %i.u, label %bb.p, label %bb.q
+  %or.cond3 = or i1 %8, %i.u
+  br i1 %or.cond3, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
   %i.v = tail call i32 @ompi_errhandler_invoke(ptr noundef nonnull %6, ptr noundef nonnull @ompi_mpi_comm_null, i32 noundef 1, i32 noundef 9, ptr noundef nonnull @FUNC_NAME) #2

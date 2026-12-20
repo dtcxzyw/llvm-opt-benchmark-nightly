@@ -205,13 +205,11 @@ _ZSt3getIN8WasmEdge3AST9Component11TypeSectionEJNS1_13CustomSectionENS2_17CoreMo
   %i.jt = sub i32 %i.jm, %.07570.i
   %i.ju = zext i32 %i.jt to i64
   %i.jv = shl nuw nsw i64 %i.ju, 6
-  %scevgep.le.i = getelementptr i8, ptr %i.jq, i64 %i.jv ; 4 uses
+  %scevgep.le.i = getelementptr i8, ptr %i.jq, i64 %i.jv ; 3 uses
   %i.jw = getelementptr inbounds nuw i8, ptr %scevgep.le.i, i64 56
   %i.jx = load i8, ptr %i.jw, align 8, !tbaa !322
-  %47 = icmp ne i8 %i.jx, 3
-  %.not171 = icmp eq ptr %scevgep.le.i, null
-  %or.cond = or i1 %.not171, %47
-  br i1 %or.cond, label %.critedge179, label %bb.bx
+  %.not171 = icmp eq i8 %i.jx, 3
+  br i1 %.not171, label %bb.bx, label %.critedge179
 
 .lr.ph862:                                        ; preds = %.lr.ph67.i.preheader, %.lr.ph67.i
   %.17665.i861 = phi i32 [ %i.jy, %.lr.ph67.i ], [ %.07570.i, %.lr.ph67.i.preheader ]

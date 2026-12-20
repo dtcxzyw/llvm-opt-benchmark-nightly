@@ -202,7 +202,7 @@ bb.ij:                                            ; preds = %bb.ih
 bb.ik:                                            ; preds = %bb.ij
   %i.qq = icmp ne ptr %i.qn, null
   %i.qr = zext i1 %i.qq to i64
-  %14 = inttoptr i64 %i.qr to ptr
+  %14 = bitcast i64 %i.qr to b64
   br label %bb.ip
 
 bb.il:                                            ; preds = %bb.ij
@@ -241,11 +241,12 @@ agxbfree.exit:                                    ; preds = %bb.im, %bb.in
 bb.io:                                            ; preds = %agxbfree.exit, %bb.il
   %.0 = phi ptr [ %i.qn, %bb.il ], [ %i.qw, %agxbfree.exit ]
   %i.rb = call ptr @agxget(ptr noundef nonnull %i.qk, ptr noundef %.0) #22
+  %15 = bitcast ptr %i.rb to b64
   br label %bb.ip
 
 bb.ip:                                            ; preds = %bb.io, %bb.ik
-  %storemerge690 = phi ptr [ %i.rb, %bb.io ], [ %14, %bb.ik ]
-  store ptr %storemerge690, ptr %9, align 8, !tbaa !39
+  %storemerge690 = phi b64 [ %15, %bb.io ], [ %14, %bb.ik ]
+  store b64 %storemerge690, ptr %9, align 8, !tbaa !39
   br label %bb.kx
 
 bb.iq:                                            ; preds = %bb.b

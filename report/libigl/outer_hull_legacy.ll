@@ -205,11 +205,13 @@ bb.hv:                                            ; preds = %_ZNK4CGAL4LazyINS_1
   br label %.body172
 
 .body172:                                         ; preds = %.loopexit.split-lp342.loopexit.split-lp, %.loopexit.split-lp337.loopexit.split-lp, %.loopexit.split-lp362.loopexit.split-lp, %.loopexit.split-lp357.loopexit.split-lp, %bb.hv, %.loopexit.split-lp382.loopexit.split-lp, %.loopexit.split-lp377.loopexit.split-lp, %.loopexit.split-lp367.loopexit.split-lp, %.loopexit.split-lp372.loopexit.split-lp, %.loopexit.split-lp347.loopexit.split-lp, %.loopexit.split-lp352.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp, %.loopexit.split-lp332.loopexit.split-lp
-  %i.aby = phi ptr [ %.pre520, %.loopexit.split-lp332.loopexit.split-lp ], [ %.pre520, %.loopexit.split-lp.loopexit.split-lp ], [ %i.pw, %.loopexit.split-lp342.loopexit.split-lp ], [ %i.pw, %.loopexit.split-lp337.loopexit.split-lp ], [ %i.sc, %.loopexit.split-lp352.loopexit.split-lp ], [ %i.sc, %.loopexit.split-lp347.loopexit.split-lp ], [ %i.ui, %.loopexit.split-lp362.loopexit.split-lp ], [ %i.ui, %.loopexit.split-lp357.loopexit.split-lp ], [ %i.wn, %.loopexit.split-lp372.loopexit.split-lp ], [ %i.wn, %.loopexit.split-lp367.loopexit.split-lp ], [ %i.abw, %bb.hv ], [ %i.yt, %.loopexit.split-lp377.loopexit.split-lp ], [ %i.yt, %.loopexit.split-lp382.loopexit.split-lp ] ; 2 uses
+  %i.aby = phi ptr [ %.pre520, %.loopexit.split-lp332.loopexit.split-lp ], [ %.pre520, %.loopexit.split-lp.loopexit.split-lp ], [ %i.pw, %.loopexit.split-lp342.loopexit.split-lp ], [ %i.pw, %.loopexit.split-lp337.loopexit.split-lp ], [ %i.sc, %.loopexit.split-lp352.loopexit.split-lp ], [ %i.sc, %.loopexit.split-lp347.loopexit.split-lp ], [ %i.ui, %.loopexit.split-lp362.loopexit.split-lp ], [ %i.ui, %.loopexit.split-lp357.loopexit.split-lp ], [ %i.wn, %.loopexit.split-lp372.loopexit.split-lp ], [ %i.wn, %.loopexit.split-lp367.loopexit.split-lp ], [ %i.abw, %bb.hv ], [ %i.yt, %.loopexit.split-lp377.loopexit.split-lp ], [ %i.yt, %.loopexit.split-lp382.loopexit.split-lp ] ; 3 uses
   %eh.lpad-body173 = phi { ptr, i32 } [ %lpad.loopexit.split-lp, %.loopexit.split-lp332.loopexit.split-lp ], [ %lpad.loopexit.split-lp896, %.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit.split-lp903, %.loopexit.split-lp342.loopexit.split-lp ], [ %lpad.loopexit.split-lp900, %.loopexit.split-lp337.loopexit.split-lp ], [ %lpad.loopexit.split-lp909, %.loopexit.split-lp352.loopexit.split-lp ], [ %lpad.loopexit.split-lp906, %.loopexit.split-lp347.loopexit.split-lp ], [ %lpad.loopexit.split-lp915, %.loopexit.split-lp362.loopexit.split-lp ], [ %lpad.loopexit.split-lp912, %.loopexit.split-lp357.loopexit.split-lp ], [ %lpad.loopexit.split-lp921, %.loopexit.split-lp372.loopexit.split-lp ], [ %lpad.loopexit.split-lp918, %.loopexit.split-lp367.loopexit.split-lp ], [ %i.abx, %bb.hv ], [ %lpad.loopexit.split-lp924, %.loopexit.split-lp377.loopexit.split-lp ], [ %lpad.loopexit.split-lp927, %.loopexit.split-lp382.loopexit.split-lp ]
   %i.abz = load i64, ptr %i.ju, align 8, !tbaa !234 ; 2 uses
-  %.not752 = icmp eq i64 %i.abz, 0
-  br i1 %.not752, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecision6numberINS5_8backends16rational_adaptorINS7_15cpp_int_backendILm0ELm0ELNS5_16cpp_integer_typeE1ELNS5_18cpp_int_check_typeE0ESaIyEEEEELNS5_26expression_template_optionE1EEEEELi1ELin1ELi1ELi1ELin1EEEED2Ev.exit166, label %.preheader.i.i.i.i160
+  %34 = icmp ne ptr %i.aby, null
+  %35 = icmp ne i64 %i.abz, 0
+  %or.cond.i.i.i.i159 = and i1 %34, %35
+  br i1 %or.cond.i.i.i.i159, label %.preheader.i.i.i.i160, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecision6numberINS5_8backends16rational_adaptorINS7_15cpp_int_backendILm0ELm0ELNS5_16cpp_integer_typeE1ELNS5_18cpp_int_check_typeE0ESaIyEEEEELNS5_26expression_template_optionE1EEEEELi1ELin1ELi1ELi1ELin1EEEED2Ev.exit166
 
 .preheader.i.i.i.i160:                            ; preds = %.body172, %_ZN4CGAL6HandleD2Ev.exit.i.i.i.i164
   %.0.i.i.i.i161 = phi i64 [ %i.aca, %_ZN4CGAL6HandleD2Ev.exit.i.i.i.i164 ], [ %i.abz, %.body172 ]
@@ -268,7 +270,7 @@ _ZN4CGAL6HandleD2Ev.exit.i.i.i.i164:              ; preds = %bb.id, %bb.ic, %bb.
   br i1 %.old1.not.i.i.i.i165, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecision6numberINS5_8backends16rational_adaptorINS7_15cpp_int_backendILm0ELm0ELNS5_16cpp_integer_typeE1ELNS5_18cpp_int_check_typeE0ESaIyEEEEELNS5_26expression_template_optionE1EEEEELi1ELin1ELi1ELi1ELin1EEEED2Ev.exit166, label %.preheader.i.i.i.i160
 
 _ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecision6numberINS5_8backends16rational_adaptorINS7_15cpp_int_backendILm0ELm0ELNS5_16cpp_integer_typeE1ELNS5_18cpp_int_check_typeE0ESaIyEEEEELNS5_26expression_template_optionE1EEEEELi1ELin1ELi1ELi1ELin1EEEED2Ev.exit166: ; preds = %_ZN4CGAL6HandleD2Ev.exit.i.i.i.i164, %.body172
-  call void @free(ptr noundef nonnull %i.aby) #22
+  call void @free(ptr noundef %i.aby) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %33) #22
   br label %.body
 

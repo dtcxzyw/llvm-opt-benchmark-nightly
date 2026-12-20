@@ -202,29 +202,30 @@ bb.q:                                             ; preds = %bb.p
 bb.r:                                             ; preds = %bb.q
   %i.ba = load i64, ptr %i.g, align 8, !range !130, !noundef !7 ; 2 uses
   %i.bb = icmp eq i64 %i.ba, -2
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  %2 = load ptr, ptr %i.bc, align 8               ; 2 uses
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   br i1 %i.bb, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
+  %2 = load b64, ptr %i.bc, align 8, !noundef !7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %3 = ptrtoint ptr %2 to i64
   br label %bb.u
 
 bb.t:                                             ; preds = %bb.r
+  %.sroa.439.0.copyload = load ptr, ptr %i.bc, align 8
   %.sroa.540.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %.sroa.59.sroa.6.0..sroa.59.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.59.sroa.6.0..sroa.59.0..sroa_idx.sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.540.0..sroa_idx, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
+  %3 = bitcast i64 %i.ba to b64
   %.sroa.59.sroa.5.0..sroa.59.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %2, ptr %.sroa.59.sroa.5.0..sroa.59.0..sroa_idx.sroa_idx, align 8
+  store ptr %.sroa.439.0.copyload, ptr %.sroa.59.sroa.5.0..sroa.59.0..sroa_idx.sroa_idx, align 8
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
-  %.sink74 = phi i64 [ %3, %bb.s ], [ %i.ba, %bb.t ]
+  %.sink74 = phi b64 [ %2, %bb.s ], [ %3, %bb.t ]
   %.sink73 = phi i64 [ -2, %bb.s ], [ -9223372036854775808, %bb.t ]
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink74, ptr %i.bd, align 8
+  store b64 %.sink74, ptr %i.bd, align 8
   store i64 %.sink73, ptr %0, align 8
   br label %bb.l
 

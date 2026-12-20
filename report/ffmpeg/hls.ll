@@ -204,7 +204,7 @@ current_segment.exit138:                          ; preds = %bb.ar
   call void @llvm.assume(i1 %.not.i136)
   %i.gx = load ptr, ptr %i.t, align 8, !tbaa !76
   %i.gy = getelementptr inbounds [8 x i8], ptr %i.gx, i64 %i.gu
-  %i.gz = load ptr, ptr %i.gy, align 8, !tbaa !77 ; 7 uses
+  %i.gz = load ptr, ptr %i.gy, align 8, !tbaa !77 ; 8 uses
   %i.ha = getelementptr i8, ptr %i.gz, i64 16     ; 2 uses
   %.val = load i64, ptr %i.ha, align 8, !tbaa !185 ; 2 uses
   %i.hb = icmp sgt i64 %.val, -1
@@ -607,8 +607,10 @@ next_segment.exit147:                             ; preds = %bb.cz
   %i.os = getelementptr inbounds [8 x i8], ptr %i.or, i64 %i.oo
   %i.ot = load ptr, ptr %i.os, align 8, !tbaa !77 ; 6 uses
   %i.ou = icmp ne ptr %i.ok, null
+  %4 = icmp ne ptr %i.gz, null
+  %or.cond.i148 = and i1 %4, %i.ou
   %i.ov = icmp ne ptr %i.ot, null
-  %or.cond3.i149 = and i1 %i.ou, %i.ov
+  %or.cond3.i149 = and i1 %or.cond.i148, %i.ov
   br i1 %or.cond3.i149, label %bb.da, label %segment_reusable.exit152.thread
 
 bb.da:                                            ; preds = %next_segment.exit147

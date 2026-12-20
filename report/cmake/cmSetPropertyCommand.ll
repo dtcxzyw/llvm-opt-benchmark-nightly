@@ -204,9 +204,10 @@ bb.a:
   %8 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 19 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %10 = load ptr, ptr %i.a, align 8, !tbaa !75    ; 4 uses
+  %10 = load i64, ptr %i.a, align 8, !tbaa !75
+  %.ptr46 = inttoptr i64 %10 to ptr               ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 9 uses
-  %.not4547 = icmp eq ptr %10, %i.b
+  %.not4547 = icmp eq ptr %i.b, %.ptr46
   br i1 %.not4547, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
@@ -214,7 +215,7 @@ bb.a:
   br i1 %5, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %bb.b
-  %storemerge.in48.us = phi ptr [ %i.d, %bb.b ], [ %10, %.lr.ph ] ; 3 uses
+  %storemerge.in48.us = phi ptr [ %i.d, %bb.b ], [ %.ptr46, %.lr.ph ] ; 3 uses
   %i.d = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %storemerge.in48.us) #27 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %storemerge.in48.us, i64 32
   %i.f = tail call noundef ptr @_ZNK10cmMakefile7GetTestERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.e) ; 2 uses
@@ -251,7 +252,7 @@ bb.b:                                             ; preds = %_ZNSt3setINSt7__cxx
   br i1 %6, label %.lr.ph.split.split.us, label %.lr.ph.split.split
 
 .lr.ph.split.split.us:                            ; preds = %.lr.ph.split, %bb.c
-  %storemerge.in48.us49 = phi ptr [ %i.p, %bb.c ], [ %10, %.lr.ph.split ] ; 3 uses
+  %storemerge.in48.us49 = phi ptr [ %i.p, %bb.c ], [ %.ptr46, %.lr.ph.split ] ; 3 uses
   %i.p = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %storemerge.in48.us49) #27 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %storemerge.in48.us49, i64 32
   %i.r = tail call noundef ptr @_ZNK10cmMakefile7GetTestERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.q) ; 2 uses
@@ -285,7 +286,7 @@ bb.c:                                             ; preds = %_ZNSt3setINSt7__cxx
   br i1 %.not45.us55, label %._crit_edge, label %.lr.ph.split.split.us, !llvm.loop !272
 
 .lr.ph.split.split:                               ; preds = %.lr.ph.split, %bb.d
-  %storemerge.in48 = phi ptr [ %i.ab, %bb.d ], [ %10, %.lr.ph.split ] ; 3 uses
+  %storemerge.in48 = phi ptr [ %i.ab, %bb.d ], [ %.ptr46, %.lr.ph.split ] ; 3 uses
   %i.ab = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %storemerge.in48) #27 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %storemerge.in48, i64 32
   %i.ad = tail call noundef ptr @_ZNK10cmMakefile7GetTestERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %7, ptr noundef nonnull align 8 dereferenceable(32) %i.ac) ; 2 uses

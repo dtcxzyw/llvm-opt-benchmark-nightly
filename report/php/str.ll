@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.e) #15 ; 3 uses
+  %i.g = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.e) #15 ; 3 uses
   %i.h = icmp eq ptr %i.g, null
   br i1 %i.h, label %bb.e, label %bb.d
 
@@ -244,7 +244,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.j, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %bb.d
-  %i.k = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.h) #15 ; 3 uses
+  %i.k = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.h) #15 ; 3 uses
   %i.l = icmp eq ptr %i.k, null
   br i1 %i.l, label %.critedge, label %bb.f
 
@@ -290,7 +290,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.f) #15 ; 3 uses
+  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.f) #15 ; 3 uses
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %.critedge, label %bb.d
 
@@ -304,7 +304,7 @@ bb.e:                                             ; preds = %bb.d, %bb.b
   %i.l = phi ptr [ %i.i, %bb.d ], [ %.val, %bb.b ] ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.k
   %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 %3
-  tail call void @llvm.memmove.p0.p0.i64(ptr align 1 %i.n, ptr nonnull align 1 %i.l, i64 %i.k, i1 false)
+  tail call void @llvm.memmove.p0.p0.i64(ptr align 1 %i.n, ptr align 1 %i.l, i64 %i.k, i1 false)
   %i.o = load ptr, ptr %0, align 8, !tbaa !17
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.o, ptr align 1 %2, i64 %3, i1 false)
   %i.p = load i64, ptr %i.a, align 8, !tbaa !18
@@ -340,7 +340,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.d) #15 ; 3 uses
+  %i.g = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.d) #15 ; 3 uses
   %i.h = icmp eq ptr %i.g, null
   br i1 %i.h, label %bb.f, label %bb.d
 
@@ -390,7 +390,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.f) #15 ; 3 uses
+  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.f) #15 ; 3 uses
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %.critedge, label %bb.d
 
@@ -511,7 +511,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val, i64 noundef %i.f) #15 ; 2 uses
+  %i.i = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val, i64 noundef %i.f) #15 ; 2 uses
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %.critedge, label %bb.d
 
@@ -562,7 +562,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.aa, label %bb.k, label %bb.m
 
 bb.k:                                             ; preds = %bb.j
-  %i.ab = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val.i, i64 noundef %i.y) #15 ; 3 uses
+  %i.ab = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val.i, i64 noundef %i.y) #15 ; 3 uses
   %i.ac = icmp eq ptr %i.ab, null
   br i1 %i.ac, label %.critedge, label %bb.l
 
@@ -603,7 +603,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.ap, label %bb.p, label %lexbor_str_append.exit55
 
 bb.p:                                             ; preds = %bb.o
-  %i.aq = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val.i51, i64 noundef %i.an) #15 ; 3 uses
+  %i.aq = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val.i51, i64 noundef %i.an) #15 ; 3 uses
   %i.ar = icmp eq ptr %i.aq, null
   br i1 %i.ar, label %.critedge, label %bb.q
 
@@ -643,7 +643,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.bg, label %bb.t, label %lexbor_str_append.exit60
 
 bb.t:                                             ; preds = %bb.s
-  %i.bh = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val.i56, i64 noundef %i.be) #15 ; 3 uses
+  %i.bh = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val.i56, i64 noundef %i.be) #15 ; 3 uses
   %i.bi = icmp eq ptr %i.bh, null
   br i1 %i.bi, label %.critedge, label %bb.u
 
@@ -654,7 +654,7 @@ bb.u:                                             ; preds = %bb.t
 
 lexbor_str_append.exit60:                         ; preds = %bb.u, %bb.s
   %i.bj = phi i64 [ %.pre.i59, %bb.u ], [ %i.ba, %bb.s ]
-  %i.bk = phi ptr [ %i.bh, %bb.u ], [ %.val.i56, %bb.s ]
+  %i.bk = phi ptr [ %i.bh, %bb.u ], [ %.val.i56, %bb.s ] ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 %i.bj
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bl, ptr readonly align 1 %.04368, i64 %i.n, i1 false)
   %i.bm = load i64, ptr %i.a, align 8, !tbaa !18
@@ -663,15 +663,16 @@ lexbor_str_append.exit60:                         ; preds = %bb.u, %bb.s
   %i.bo = load ptr, ptr %0, align 8, !tbaa !17
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 %i.bn
   store i8 0, ptr %i.bp, align 1, !tbaa !19
-  br label %.critedge50
+  %4 = icmp eq ptr %i.bk, null
+  br i1 %4, label %.critedge, label %.critedge50
 
-.critedge50:                                      ; preds = %lexbor_str_append.exit55, %lexbor_str_append.exit60, %bb.e
+.critedge50:                                      ; preds = %lexbor_str_append.exit55, %bb.e, %lexbor_str_append.exit60
   %i.bq = load ptr, ptr %0, align 8, !tbaa !17
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 %i.b
   br label %.critedge
 
-.critedge:                                        ; preds = %bb.n, %bb.p, %bb.k, %bb.i, %lexbor_str_append.exit, %bb.t, %bb.r, %bb.c, %bb.a, %.critedge50
-  %.1 = phi ptr [ null, %bb.t ], [ %i.br, %.critedge50 ], [ null, %bb.c ], [ null, %bb.r ], [ null, %bb.a ], [ null, %lexbor_str_append.exit ], [ null, %bb.i ], [ null, %bb.k ], [ null, %bb.p ], [ null, %bb.n ]
+.critedge:                                        ; preds = %bb.n, %bb.p, %bb.k, %bb.i, %lexbor_str_append.exit, %bb.t, %bb.r, %bb.c, %bb.a, %lexbor_str_append.exit60, %.critedge50
+  %.1 = phi ptr [ null, %bb.t ], [ %i.br, %.critedge50 ], [ null, %lexbor_str_append.exit60 ], [ null, %bb.r ], [ null, %bb.a ], [ null, %bb.c ], [ null, %lexbor_str_append.exit ], [ null, %bb.i ], [ null, %bb.k ], [ null, %bb.p ], [ null, %bb.n ]
   ret ptr %.1
 }
 
@@ -1074,7 +1075,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = add i64 %2, 1
-  %i.c = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef nonnull %.val.i, i64 noundef %i.b) #15 ; 3 uses
+  %i.c = tail call ptr @lexbor_mraw_realloc(ptr noundef %1, ptr noundef %.val.i, i64 noundef %i.b) #15 ; 3 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %lexbor_str_length_set.exit, label %lexbor_str_realloc.exit.thread.i
 

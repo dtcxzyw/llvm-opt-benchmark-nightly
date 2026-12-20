@@ -204,9 +204,10 @@ begin_hunk_0_@_ZN23b3Generic6DofConstraint7setAxisERK9b3Vector3S2_PK15b3RigidBod
   %i.kg = insertelement <4 x float> %i.kf, float 0.000000e+00, i64 1
   store <4 x float> %i.kg, ptr %.sroa.10.16..sroa_idx, align 8, !tbaa !9
   %.sroa.1558.32..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 168
-  %4 = shufflevector <4 x float> %i.jd, <4 x float> poison, <2 x i32> <i32 2, i32 poison>
-  %5 = insertelement <2 x float> %4, float 0.000000e+00, i64 1
-  store <2 x float> %5, ptr %.sroa.1558.32..sroa_idx, align 8, !tbaa !9
+  %4 = extractelement <4 x float> %i.jd, i64 2
+  store float %4, ptr %.sroa.1558.32..sroa_idx, align 8, !tbaa !9
+  %.sroa.1659.32..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 172
+  store float 0.000000e+00, ptr %.sroa.1659.32..sroa_idx, align 4, !tbaa !9
   %i.kh = getelementptr inbounds nuw i8, ptr %0, i64 176
   store <2 x float> %i.jp, ptr %i.kh, align 16, !tbaa !9
   %.sroa.19.48..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 184

@@ -202,26 +202,27 @@ _RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsgamQOnaNDe8_14cargo_metadata6error
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !212
   %i.br = load i64, ptr %i.b, align 8, !range !7, !noalias !212, !noundef !5 ; 2 uses
   %i.bs = icmp eq i64 %i.br, -1
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %2 = load ptr, ptr %i.bt, align 8, !noalias !212 ; 2 uses
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %.sroa.4.0..sroa_idx12.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br i1 %i.bs, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsgamQOnaNDe8_14cargo_metadata6errors5ErrorEBF_.exit
+  %2 = load ptr, ptr %i.bt, align 8, !noalias !212, !nonnull !5, !align !6, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !212
   store ptr %2, ptr %.sroa.4.0..sroa_idx12.i, align 8, !alias.scope !211
   br label %_RINvMs9_CsgamQOnaNDe8_14cargo_metadataNtB6_15MetadataCommand5parseReEB6_.exit
 
 bb.q:                                             ; preds = %_RINvNtCs8Chj7Szqq0n_4core3ptr9drop_glueNtNtCsgamQOnaNDe8_14cargo_metadata6errors5ErrorEBF_.exit
+  %.sroa.48.0.copyload14.i = load b64, ptr %i.bt, align 8, !noalias !212
   %.sroa.59.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(192) %.sroa.4.0..sroa_idx12.i, ptr noundef nonnull align 8 dereferenceable(192) %.sroa.59.0..sroa_idx.i, i64 192, i1 false), !noalias !213
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !212
   br label %_RINvMs9_CsgamQOnaNDe8_14cargo_metadataNtB6_15MetadataCommand5parseReEB6_.exit
 
 _RINvMs9_CsgamQOnaNDe8_14cargo_metadataNtB6_15MetadataCommand5parseReEB6_.exit: ; preds = %bb.p, %bb.q
-  %.sroa.48.0.copyload.sink.i = phi ptr [ inttoptr (i64 -9223372036854775804 to ptr), %bb.p ], [ %2, %bb.q ]
+  %.sroa.48.0.copyload.sink.i = phi b64 [ -9223372036854775804, %bb.p ], [ %.sroa.48.0.copyload14.i, %bb.q ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.48.0.copyload.sink.i, ptr %i.bu, align 8, !alias.scope !211
+  store b64 %.sroa.48.0.copyload.sink.i, ptr %i.bu, align 8, !alias.scope !211
   store i64 %i.br, ptr %0, align 8, !alias.scope !211
   call void @_RNvXsp_NtCsbqH9stoieM8_5alloc3vecINtB5_3VechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCsgamQOnaNDe8_14cargo_metadata(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.i) #13
   call void @_RNvXs1_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVechENtNtNtCs8Chj7Szqq0n_4core3ops4drop4Drop4dropCsgamQOnaNDe8_14cargo_metadata(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.i) #13

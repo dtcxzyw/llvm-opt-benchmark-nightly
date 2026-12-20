@@ -202,12 +202,13 @@ bb.cg:                                            ; preds = %.noexc6.i
   %i.hj = load ptr, ptr %i.ac, align 8, !noalias !258, !noundef !6 ; 2 uses
   %.not9.i.i = icmp eq ptr %i.hj, null            ; 3 uses
   %i.hk = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
-  %0 = load i64, ptr %i.hk, align 8
-  %1 = inttoptr i64 %0 to ptr                     ; 2 uses
-  %.sroa.9.2 = select i1 %.not9.i.i, ptr undef, ptr %1
-  %.sink15.i.i = select i1 %.not9.i.i, ptr %1, ptr %i.hj
+  %0 = load b64, ptr %i.hk, align 8               ; 2 uses
+  %.cast = bitcast b64 %0 to ptr
+  %1 = bitcast ptr %i.hj to b64
+  %.sroa.9.2 = select i1 %.not9.i.i, ptr undef, ptr %.cast
+  %.sink15.i.i = select i1 %.not9.i.i, b64 %0, b64 %1
   %.sink.i.i = select i1 %.not9.i.i, i64 -1, i64 -9223372036854775805
-  %2 = ptrtoint ptr %.sink15.i.i to i64
+  %2 = bitcast b64 %.sink15.i.i to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !258
   br label %bb.ch
 

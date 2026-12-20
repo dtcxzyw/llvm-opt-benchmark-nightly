@@ -204,7 +204,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 264
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !45   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !45   ; 3 uses
   %i.d = getelementptr i8, ptr %i.c, i64 32
   %.val = load ptr, ptr %i.d, align 8, !tbaa !56  ; 2 uses
   %i.e = load ptr, ptr %.val, align 8, !tbaa !58  ; 2 uses
@@ -217,16 +217,20 @@ bb.c:                                             ; preds = %bb.b
   %i.i = and i64 %i.h, 32767
   %i.j = and i64 %i.f, -65536
   %.sroa.0.0.insert.insert.i.i = or disjoint i64 %i.i, %i.j
-  br label %bb.e
+  br label %ompi_group_get_proc_name.exit
 
 bb.d:                                             ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 40
   %.sroa.0.0.copyload.i = load i64, ptr %i.k, align 8, !tbaa !13
-  br label %bb.e
+  br label %ompi_group_get_proc_name.exit
 
-bb.e:                                             ; preds = %bb.d, %bb.c
+ompi_group_get_proc_name.exit:                    ; preds = %bb.c, %bb.d
   %.sroa.0.0.i = phi i64 [ %.sroa.0.0.insert.insert.i.i, %bb.c ], [ %.sroa.0.0.copyload.i, %bb.d ]
   %.sroa.0.0.extract.trunc = trunc i64 %.sroa.0.0.i to i32 ; 2 uses
+  %.not.i = icmp eq ptr %i.c, null
+  br i1 %.not.i, label %.loopexit, label %bb.e
+
+bb.e:                                             ; preds = %ompi_group_get_proc_name.exit
   %i.l = getelementptr i8, ptr %i.c, i64 16
   %.val17.i = load i32, ptr %i.l, align 8, !tbaa !48 ; 2 uses
   %.not1618.i = icmp sgt i32 %.val17.i, 0
@@ -267,7 +271,7 @@ ompi_group_get_proc_name.exit.i:                  ; preds = %bb.i, %bb.h
   %.not15.not.i = icmp eq i32 %.sroa.0.0.extract.trunc, %.sroa.0.0.extract.trunc.i
   br i1 %.not15.not.i, label %bb.f, label %ompi_dpm_group_is_dyn.exit
 
-.loopexit:                                        ; preds = %bb.f, %bb.e
+.loopexit:                                        ; preds = %bb.f, %bb.e, %ompi_group_get_proc_name.exit
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 272
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !82   ; 3 uses
   %.not.i9 = icmp eq ptr %i.v, null

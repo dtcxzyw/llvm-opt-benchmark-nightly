@@ -202,8 +202,8 @@ _ZN4LIEF6resultINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEECI2N2tl8
   store i16 0, ptr %i.b, align 8, !tbaa !45
   br label %bb.t
 
-bb.e:                                             ; preds = %.preheader, %bb.o
-  %.0 = phi i64 [ %i.aw, %bb.o ], [ %i.p, %.preheader ] ; 4 uses
+bb.e:                                             ; preds = %.preheader, %..critedge_crit_edge
+  %.0 = phi i64 [ %i.aw, %..critedge_crit_edge ], [ %i.p, %.preheader ] ; 4 uses
   %i.an = load i64, ptr %i.o, align 8, !tbaa !15  ; 2 uses
   store i64 %.0, ptr %i.o, align 8, !tbaa !15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
@@ -314,41 +314,54 @@ _ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_mutateEmmPKDsm.exit:
   br label %bb.n
 
 bb.n:                                             ; preds = %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_mutateEmmPKDsm.exit, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5.thread
-  %i.bt = phi ptr [ %i.bm, %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_mutateEmmPKDsm.exit ], [ %i.az, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5 ], [ %i.az, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5.thread ] ; 3 uses
+  %i.bt = phi ptr [ %i.bm, %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_mutateEmmPKDsm.exit ], [ %i.az, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5 ], [ %i.az, %_ZNKSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE8capacityEv.exit.i5.thread ] ; 4 uses
   %i.bu = getelementptr inbounds nuw [2 x i8], ptr %i.bt, i64 %i.ax
   store i16 %i.av, ptr %i.bu, align 2, !tbaa !45
   store i64 %i.ay, ptr %i.c, align 8, !tbaa !41
   %i.bv = getelementptr inbounds nuw [2 x i8], ptr %i.bt, i64 %i.ay
   store i16 0, ptr %i.bv, align 2, !tbaa !45
   %.not = icmp eq i16 %i.av, 0
-  br i1 %.not, label %.critedge, label %bb.o
+  br i1 %.not, label %bb.o, label %..critedge_crit_edge
 
 bb.o:                                             ; preds = %bb.n
-  %3 = load ptr, ptr %1, align 8, !tbaa !19
-  %i.bw = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %4 = load ptr, ptr %i.bw, align 8
-  %5 = call noundef i64 %4(ptr noundef nonnull align 8 dereferenceable(24) %1) #12
-  %6 = icmp ult i64 %i.aw, %5
-  br i1 %6, label %bb.e, label %..critedge_crit_edge, !llvm.loop !66
+  %3 = getelementptr [2 x i8], ptr %i.bt, i64 %i.ay
+  %i.bw = getelementptr i8, ptr %3, i64 -2
+  store i16 0, ptr %i.bw, align 2, !tbaa !45
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
+  store ptr %4, ptr %0, align 8, !tbaa !42
+  br label %.preheader.i.i.i.i.i.i.i.i.i.i.preheader
 
-..critedge_crit_edge:                             ; preds = %bb.o
+..critedge_crit_edge:                             ; preds = %bb.n
+  %5 = load ptr, ptr %1, align 8, !tbaa !19
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %.pre35.a = load ptr, ptr %6, align 8
+  %7 = call noundef i64 %.pre35.a(ptr noundef nonnull align 8 dereferenceable(24) %1) #12
+  %8 = icmp ult i64 %i.aw, %7
+  br i1 %8, label %bb.e, label %.critedge, !llvm.loop !66
+
+.critedge:                                        ; preds = %..critedge_crit_edge
   %.pre34 = load i64, ptr %i.c, align 8, !tbaa !41
-  %.pre35.a = load ptr, ptr %2, align 8, !tbaa !43
-  br label %.critedge, !llvm.loop !66
-
-.critedge:                                        ; preds = %bb.n, %..critedge_crit_edge
-  %7 = phi ptr [ %.pre35.a, %..critedge_crit_edge ], [ %i.bt, %bb.n ] ; 4 uses
-  %8 = phi i64 [ %.pre34, %..critedge_crit_edge ], [ %i.ay, %bb.n ]
-  %i.bx = getelementptr [2 x i8], ptr %7, i64 %8
+  %.pre35 = load ptr, ptr %2, align 8, !tbaa !43  ; 3 uses
+  %i.bx = getelementptr [2 x i8], ptr %.pre35, i64 %.pre34
   %i.by = getelementptr i8, ptr %i.bx, i64 -2
   store i16 0, ptr %i.by, align 2, !tbaa !45
-  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.bz, ptr %0, align 8, !tbaa !42
+  %9 = icmp eq ptr %.pre35, null
+  br i1 %9, label %12, label %.preheader.i.i.i.i.i.i.i.i.i.i.preheader
+
+.preheader.i.i.i.i.i.i.i.i.i.i.preheader:         ; preds = %bb.o, %.critedge
+  %10 = phi ptr [ %4, %bb.o ], [ %i.bz, %.critedge ] ; 2 uses
+  %11 = phi ptr [ %i.bt, %bb.o ], [ %.pre35, %.critedge ] ; 3 uses
   br label %.preheader.i.i.i.i.i.i.i.i.i.i
 
-.preheader.i.i.i.i.i.i.i.i.i.i:                   ; preds = %.critedge, %.preheader.i.i.i.i.i.i.i.i.i.i
-  %.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.cd, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ 0, %.critedge ] ; 8 uses
-  %i.ca = getelementptr inbounds nuw [2 x i8], ptr %7, i64 %.0.i.i.i.i.i.i.i.i.i.i.i
+12:                                               ; preds = %.critedge
+  call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.104) #13
+  unreachable
+
+.preheader.i.i.i.i.i.i.i.i.i.i:                   ; preds = %.preheader.i.i.i.i.i.i.i.i.i.i.preheader, %.preheader.i.i.i.i.i.i.i.i.i.i
+  %.0.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.cd, %.preheader.i.i.i.i.i.i.i.i.i.i ], [ 0, %.preheader.i.i.i.i.i.i.i.i.i.i.preheader ] ; 8 uses
+  %i.ca = getelementptr inbounds nuw [2 x i8], ptr %11, i64 %.0.i.i.i.i.i.i.i.i.i.i.i
   %i.cb = load i16, ptr %i.ca, align 2, !tbaa !45
   %i.cc = icmp eq i16 %i.cb, 0
   %i.cd = add i64 %.0.i.i.i.i.i.i.i.i.i.i.i, 1
@@ -371,23 +384,23 @@ _ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_createERmm.exit.i.i.
   %i.cg = add nuw nsw i64 %.idx.i.i.i.i.i.i.i.i.i.i, 2
   %i.ch = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cg) #15 ; 2 uses
   store ptr %i.ch, ptr %0, align 8, !tbaa !43
-  store i64 %.0.i.i.i.i.i.i.i.i.i.i.i, ptr %i.bz, align 8, !tbaa !17
+  store i64 %.0.i.i.i.i.i.i.i.i.i.i.i, ptr %10, align 8, !tbaa !17
   br label %._crit_edge.i.i.i.i.i.i.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i.i.i.i.i.i.i:                ; preds = %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_createERmm.exit.i.i.i.i.i.i.i.i.i.i.i, %_ZNSt11char_traitsIDsE6lengthEPKDs.exit.i.i.i.i.i.i.i.i.i.i
-  %.pre7.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ch, %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_createERmm.exit.i.i.i.i.i.i.i.i.i.i.i ], [ %i.bz, %_ZNSt11char_traitsIDsE6lengthEPKDs.exit.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %.pre7.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.ch, %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEE9_M_createERmm.exit.i.i.i.i.i.i.i.i.i.i.i ], [ %10, %_ZNSt11char_traitsIDsE6lengthEPKDs.exit.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   switch i64 %.0.i.i.i.i.i.i.i.i.i.i.i, label %bb.s [
     i64 1, label %bb.r
     i64 0, label %_ZN4LIEF6resultINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEECI2N2tl8expectedIS6_11lief_errorsEEIPKDsTnPNSt9enable_ifIXsr3std14is_convertibleIOT_S6_EE5valueEvE4typeELPv0ETnPNSD_IXaaaaaasr3std16is_constructibleIS6_SF_EE5valuentsr3std7is_sameINSt5decayISE_E4typeENS8_10in_place_tEEE5valuentsr3std7is_sameINS9_IS6_SA_EESM_EE5valuentsr3std7is_sameINS8_10unexpectedISA_EESM_EE5valueEvE4typeELSJ_0EEESF_.exit
   ]
 
 bb.r:                                             ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i
-  %i.ci = load i16, ptr %7, align 2, !tbaa !45
+  %i.ci = load i16, ptr %11, align 2, !tbaa !45
   store i16 %i.ci, ptr %.pre7.i.i.i.i.i.i.i.i.i.i.i, align 2, !tbaa !45
   br label %_ZN4LIEF6resultINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEECI2N2tl8expectedIS6_11lief_errorsEEIPKDsTnPNSt9enable_ifIXsr3std14is_convertibleIOT_S6_EE5valueEvE4typeELPv0ETnPNSD_IXaaaaaasr3std16is_constructibleIS6_SF_EE5valuentsr3std7is_sameINSt5decayISE_E4typeENS8_10in_place_tEEE5valuentsr3std7is_sameINS9_IS6_SA_EESM_EE5valuentsr3std7is_sameINS8_10unexpectedISA_EESM_EE5valueEvE4typeELSJ_0EEESF_.exit
 
 bb.s:                                             ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 2 %.pre7.i.i.i.i.i.i.i.i.i.i.i, ptr nonnull align 2 %7, i64 %.idx.i.i.i.i.i.i.i.i.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 2 %.pre7.i.i.i.i.i.i.i.i.i.i.i, ptr nonnull align 2 %11, i64 %.idx.i.i.i.i.i.i.i.i.i.i, i1 false)
   br label %_ZN4LIEF6resultINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEECI2N2tl8expectedIS6_11lief_errorsEEIPKDsTnPNSt9enable_ifIXsr3std14is_convertibleIOT_S6_EE5valueEvE4typeELPv0ETnPNSD_IXaaaaaasr3std16is_constructibleIS6_SF_EE5valuentsr3std7is_sameINSt5decayISE_E4typeENS8_10in_place_tEEE5valuentsr3std7is_sameINS9_IS6_SA_EESM_EE5valuentsr3std7is_sameINS8_10unexpectedISA_EESM_EE5valueEvE4typeELSJ_0EEESF_.exit
 
 _ZN4LIEF6resultINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEECI2N2tl8expectedIS6_11lief_errorsEEIPKDsTnPNSt9enable_ifIXsr3std14is_convertibleIOT_S6_EE5valueEvE4typeELPv0ETnPNSD_IXaaaaaasr3std16is_constructibleIS6_SF_EE5valuentsr3std7is_sameINSt5decayISE_E4typeENS8_10in_place_tEEE5valuentsr3std7is_sameINS9_IS6_SA_EESM_EE5valuentsr3std7is_sameINS8_10unexpectedISA_EESM_EE5valueEvE4typeELSJ_0EEESF_.exit: ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i, %bb.r, %bb.s

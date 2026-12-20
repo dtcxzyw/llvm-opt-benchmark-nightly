@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.critedge
 
 bb.e:                                             ; preds = %bb.c
-  %i.p = load ptr, ptr %i.e, align 8, !tbaa !111  ; 14 uses
+  %i.p = load ptr, ptr %i.e, align 8, !tbaa !111  ; 15 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 1264 ; 2 uses
   %i.r = load i8, ptr %i.q, align 8, !tbaa !102
   switch i8 %i.r, label %.preheader151 [
@@ -221,8 +221,10 @@ bb.g:                                             ; preds = %bb.f
   %i.t = getelementptr i8, ptr %i.p, i64 %i.s
   %i.u = getelementptr i8, ptr %i.t, i64 -1
   %i.v = load i8, ptr %i.u, align 1, !tbaa !11
-  %.not113.a = icmp eq i8 %i.v, 47
-  br i1 %.not113.a, label %.thread, label %.thread141
+  %.not113 = icmp eq i8 %i.v, 47
+  %.not113.a = icmp eq ptr %i.p, null
+  %or.cond172 = select i1 %.not113, i1 true, i1 %.not113.a
+  br i1 %or.cond172, label %.thread, label %.thread141
 
 bb.h:                                             ; preds = %bb.e
   %i.w = call ptr @strrchr(ptr noundef nonnull dereferenceable(1) %i.p, i32 noundef 47) #9 ; 4 uses
@@ -323,8 +325,8 @@ bb.o:                                             ; preds = %bb.n, %select.unfol
   %.not119 = icmp eq ptr %i.p, null
   br i1 %.not119, label %.thread, label %.thread141
 
-.thread141:                                       ; preds = %bb.o, %bb.j, %bb.g, %bb.h, %.loopexit
-  %.2144 = phi ptr [ %i.p, %.loopexit ], [ %i.ai, %bb.j ], [ %i.p, %bb.g ], [ %i.p, %bb.h ], [ %i.bf, %bb.o ] ; 3 uses
+.thread141:                                       ; preds = %bb.o, %bb.g, %bb.j, %bb.h, %.loopexit
+  %.2144 = phi ptr [ %i.p, %.loopexit ], [ %i.ai, %bb.j ], [ %i.p, %bb.h ], [ %i.p, %bb.g ], [ %i.bf, %bb.o ] ; 3 uses
   %i.bg = load i8, ptr %.2144, align 1, !tbaa !11
   %.not120 = icmp eq i8 %i.bg, 0
   br i1 %.not120, label %.thread, label %bb.p

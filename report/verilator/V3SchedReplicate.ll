@@ -204,7 +204,7 @@ bb.y:                                             ; preds = %_ZNSt7__cxx1112basi
   %.val21 = load ptr, ptr %i.cl, align 8, !tbaa !247 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %0, i8 0, i64 120, i1 false), !tbaa !25, !alias.scope !248
   %.not1012.i = icmp eq ptr %.val21, null
-  br i1 %.not1012.i, label %_ZNKSt14default_deleteIN7V3Sched12_GLOBAL__N_15GraphEEclEPS2_.exit.i, label %.lr.ph.i41
+  br i1 %.not1012.i, label %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit, label %.lr.ph.i41
 
 .lr.ph.i41:                                       ; preds = %bb.y
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -364,15 +364,18 @@ bb.am:                                            ; preds = %"_ZZN7V3Sched12_GLO
 _ZN6V3ListI13V3GraphVertexXadL_ZNS0_5linksEvEES0_E19SimpleItertatorImplIS0_Lb0EEppEv.exit.i: ; preds = %.noexc57.i, %"_ZZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphEENK3$_0clERNS_12LogicByScopeE.exit53.i", %bb.aa
   %i.eb = load ptr, ptr %i.cq, align 8, !tbaa !245 ; 2 uses
   %.not10.i = icmp eq ptr %i.eb, null
-  br i1 %.not10.i, label %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit, label %bb.z
+  br i1 %.not10.i, label %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit.loopexit, label %bb.z
 
-_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit: ; preds = %_ZN6V3ListI13V3GraphVertexXadL_ZNS0_5linksEvEES0_E19SimpleItertatorImplIS0_Lb0EEppEv.exit.i
-  %.pre = load ptr, ptr %6, align 8, !tbaa !21    ; 2 uses
-  %.not.i44 = icmp eq ptr %.pre, null
+_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit.loopexit: ; preds = %_ZN6V3ListI13V3GraphVertexXadL_ZNS0_5linksEvEES0_E19SimpleItertatorImplIS0_Lb0EEppEv.exit.i
+  %.pre = load ptr, ptr %6, align 8, !tbaa !21
+  br label %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit
+
+_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit: ; preds = %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit.loopexit, %bb.y
+  %9 = phi ptr [ %.pre, %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit.loopexit ], [ %.val, %bb.y ] ; 3 uses
+  %.not.i44 = icmp eq ptr %9, null
   br i1 %.not.i44, label %_ZNSt10unique_ptrIN7V3Sched12_GLOBAL__N_15GraphESt14default_deleteIS2_EED2Ev.exit, label %_ZNKSt14default_deleteIN7V3Sched12_GLOBAL__N_15GraphEEclEPS2_.exit.i
 
-_ZNKSt14default_deleteIN7V3Sched12_GLOBAL__N_15GraphEEclEPS2_.exit.i: ; preds = %bb.y, %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit
-  %9 = phi ptr [ %.pre, %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit ], [ %.val, %bb.y ] ; 2 uses
+_ZNKSt14default_deleteIN7V3Sched12_GLOBAL__N_15GraphEEclEPS2_.exit.i: ; preds = %_ZN7V3Sched12_GLOBAL__N_19replicateEPNS0_5GraphE.exit
   call void @_ZN7V3GraphD2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %9) #25
   call void @_ZdlPvm(ptr noundef nonnull %9, i64 noundef 24) #27
   br label %_ZNSt10unique_ptrIN7V3Sched12_GLOBAL__N_15GraphESt14default_deleteIS2_EED2Ev.exit

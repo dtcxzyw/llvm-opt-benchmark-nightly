@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   call void @_Z18gmx_mtop_moleculesRK10gmx_mtop_t(ptr dead_on_unwind nonnull writable sret(%"class.gmx::RangePartitioning") align 8 %16, ptr noundef nonnull align 8 dereferenceable(768) %5)
   %i.s = getelementptr inbounds nuw i8, ptr %16, i64 8
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !195
-  %i.u = load ptr, ptr %16, align 8, !tbaa !196   ; 3 uses
+  %i.u = load ptr, ptr %16, align 8, !tbaa !196   ; 4 uses
   %i.v = ptrtoint ptr %i.t to i64
   %i.w = ptrtoint ptr %i.u to i64                 ; 2 uses
   %i.x = sub i64 %i.v, %i.w
@@ -217,7 +217,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ac = getelementptr i8, ptr %i.aa, i64 4
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !197 ; 2 uses
   %.not.i.i = icmp sgt i32 %i.ab, %i.ad
-  br i1 %.not.i.i, label %bb.h, label %_ZN3gmx17RangePartitioningD2Ev.exit.a
+  br i1 %.not.i.i, label %bb.h, label %47
 
 bb.h:                                             ; preds = %bb.g
   invoke void @_ZN3gmx8internal13assertHandlerEPKcS2_S2_S2_i(ptr noundef nonnull @.str.40, ptr noundef nonnull @.str.41, ptr noundef nonnull @__PRETTY_FUNCTION__._ZZN3gmx5RangeIiEC1EiiENKUlvE_clEv, ptr noundef nonnull @.str.42, i32 noundef 111) #27
@@ -226,15 +226,22 @@ bb.h:                                             ; preds = %bb.g
 .noexc:                                           ; preds = %bb.h
   unreachable
 
-_ZN3gmx17RangePartitioningD2Ev.exit.a:            ; preds = %bb.g
-  %47 = sub nsw i32 %i.ad, %i.ab
-  %48 = getelementptr inbounds nuw i8, ptr %3, i64 412
-  store i32 %47, ptr %48, align 4, !tbaa !401
+47:                                               ; preds = %bb.g
+  %48 = sub nsw i32 %i.ad, %i.ab
+  %49 = getelementptr inbounds nuw i8, ptr %3, i64 412
+  store i32 %48, ptr %49, align 4, !tbaa !401
+  %.not.i.i.i.i = icmp eq ptr %i.u, null
+  br i1 %.not.i.i.i.i, label %_ZN3gmx17RangePartitioningD2Ev.exit, label %_ZN3gmx17RangePartitioningD2Ev.exit.a
+
+_ZN3gmx17RangePartitioningD2Ev.exit.a:            ; preds = %47
   %i.ae = getelementptr inbounds nuw i8, ptr %16, i64 16
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !198
   %i.ag = ptrtoint ptr %i.af to i64
   %i.ah = sub i64 %i.ag, %i.w
   call void @_ZdlPvm(ptr noundef nonnull %i.u, i64 noundef %i.ah) #29
+  br label %_ZN3gmx17RangePartitioningD2Ev.exit
+
+_ZN3gmx17RangePartitioningD2Ev.exit:              ; preds = %47, %_ZN3gmx17RangePartitioningD2Ev.exit.a
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #28
   br label %bb.l
 
@@ -263,7 +270,7 @@ bb.k:                                             ; preds = %bb.f
   store i32 0, ptr %i.ap, align 4, !tbaa !401
   br label %bb.l
 
-bb.l:                                             ; preds = %bb.k, %_ZN3gmx17RangePartitioningD2Ev.exit.a
+bb.l:                                             ; preds = %bb.k, %_ZN3gmx17RangePartitioningD2Ev.exit
   %i.aq = getelementptr inbounds nuw i8, ptr %4, i64 364 ; 4 uses
   %i.ar = load i32, ptr %i.aq, align 4, !tbaa !402
   switch i32 %i.ar, label %bb.q [

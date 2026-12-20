@@ -202,7 +202,7 @@ bb.ag:                                            ; preds = %bb.af
 
 .lr.ph:                                           ; preds = %bb.ag, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109
   %.043180 = phi i16 [ %i.ga, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109 ], [ 0, %bb.ag ]
-  %.146179 = phi ptr [ %i.ct, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109 ], [ %.045181, %bb.ag ] ; 4 uses
+  %.146179 = phi ptr [ %i.ct, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109 ], [ %.045181, %bb.ag ] ; 5 uses
   %i.ce = phi i64 [ %i.cq, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109 ], [ %.promoted, %bb.ag ] ; 3 uses
   %i.cf = sub i64 %2, %i.ce
   %i.cg = icmp ult i64 %i.cf, 2
@@ -327,7 +327,7 @@ bb.au:                                            ; preds = %bb.ao
   %i.dd = getelementptr i8, ptr %i.ct, i64 -1
   %i.de = load i8, ptr %i.dd, align 1, !tbaa !20
   %.not75 = icmp eq i8 %i.de, 0
-  br i1 %.not75, label %bb.ba, label %bb.av
+  br i1 %.not75, label %17, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
   %i.df = call ptr @__cxa_allocate_exception(i64 40) #24 ; 3 uses
@@ -378,9 +378,20 @@ bb.az:                                            ; preds = %_ZNKSt7__cxx1112bas
   call void @__cxa_free_exception(ptr %i.df) #24
   br label %.body91
 
-bb.ba:                                            ; preds = %bb.au
+17:                                               ; preds = %bb.au
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #24
   store ptr %i.bu, ptr %15, align 8, !tbaa !15
+  %18 = icmp eq ptr %.146179, null
+  br i1 %18, label %19, label %bb.ba
+
+19:                                               ; preds = %17
+  invoke void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.10) #23
+          to label %.noexc101 unwind label %bb.bl
+
+.noexc101:                                        ; preds = %19
+  unreachable
+
+bb.ba:                                            ; preds = %17
   %i.dn = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.146179) #24 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
   store i64 %i.dn, ptr %i.a, align 8, !tbaa !17
@@ -594,7 +605,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit109: ; preds = %_Z
   %exitcond.not = icmp eq i16 %i.ga, %i.cd
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !76
 
-bb.bl:                                            ; preds = %.noexc.i100
+bb.bl:                                            ; preds = %.noexc.i100, %19
   %i.gb = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit112
@@ -612,8 +623,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i11
   call void @_ZdlPvm(ptr noundef %i.gc, i64 noundef %i.gf) #25
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit112
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit112: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i110, %bb.bl
-  %.pn76 = phi { ptr, i32 } [ %i.gb, %bb.bl ], [ %lpad.loopexit.split-lp296, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i110 ], [ %lpad.loopexit.split-lp296, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit112: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.bl, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i110
+  %.pn76 = phi { ptr, i32 } [ %lpad.loopexit.split-lp296, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i110 ], [ %i.gb, %bb.bl ], [ %lpad.loopexit.split-lp296, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #24
   br label %.body91
 

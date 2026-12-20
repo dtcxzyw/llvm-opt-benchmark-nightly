@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %brmerge, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.noexc
-  %i.aj = load float, ptr %i.s, align 8, !tbaa !28, !alias.scope !71
+  %i.aj = load float, ptr %i.s, align 8, !tbaa !28, !alias.scope !71 ; 3 uses
   %i.ak = load float, ptr %i.t, align 8, !tbaa !30, !alias.scope !71
   %broadcast.splatinsert45 = insertelement <4 x float> poison, float %i.ak, i64 0
   %broadcast.splat46 = shufflevector <4 x float> %broadcast.splatinsert45, <4 x float> poison, <4 x i32> zeroinitializer
@@ -210,7 +210,7 @@ vector.ph:                                        ; preds = %.noexc
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.al, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer
   %i.am = insertelement <2 x float> poison, float %i.aj, i64 0
-  %6 = shufflevector <2 x float> %i.am, <2 x float> poison, <4 x i32> zeroinitializer
+  %6 = shufflevector <2 x float> %i.am, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 poison, i32 poison>
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -218,9 +218,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.ai, i64 %index ; 2 uses
   %wide.load = load <4 x float>, ptr %i.an, align 4, !tbaa !37, !alias.scope !72, !noalias !71
   %i.ao = fmul fast <4 x float> %broadcast.splat, %wide.load
-  %i.ap = fadd fast <4 x float> %i.ao, %broadcast.splat46
+  %i.ap = fadd fast <4 x float> %i.ao, %broadcast.splat46 ; 3 uses
+  %7 = extractelement <4 x float> %i.ap, i64 2
+  %8 = call fast float @llvm.pow.f32(float %i.aj, float %7)
+  %9 = extractelement <4 x float> %i.ap, i64 3
+  %10 = call fast float @llvm.pow.f32(float %i.aj, float %9)
   %i.aq = call fast <4 x float> @llvm.pow.v4f32(<4 x float> %6, <4 x float> %i.ap)
-  store <4 x float> %i.aq, ptr %i.an, align 4, !tbaa !37, !alias.scope !72, !noalias !71
+  %11 = insertelement <4 x float> %i.aq, float %8, i64 2
+  %12 = insertelement <4 x float> %11, float %10, i64 3
+  store <4 x float> %12, ptr %i.an, align 4, !tbaa !37, !alias.scope !72, !noalias !71
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ar = icmp eq i64 %index.next, %n.vec
   br i1 %i.ar, label %middle.block, label %vector.body, !llvm.loop !68

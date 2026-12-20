@@ -202,6 +202,7 @@ _RNvMs0_NtNtCsa9sSWSfjDbm_4jiff4util5roundNtB5_9RoundMode13round_by_i128.exit: ;
 
 bb.o:                                             ; preds = %_RNvMs0_NtNtCsa9sSWSfjDbm_4jiff4util5roundNtB5_9RoundMode13round_by_i128.exit
   %i.ad = tail call noundef ptr @_RNvXNtNtCsa9sSWSfjDbm_4jiff4util1bNtNtB6_5error5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtB2_11BoundsErrorE4from(i8 noundef 23)
+  %6 = bitcast ptr %i.ad to b64
   br label %bb.q
 
 bb.p:                                             ; preds = %_RNvMs0_NtNtCsa9sSWSfjDbm_4jiff4util5roundNtB5_9RoundMode13round_by_i128.exit
@@ -211,16 +212,16 @@ bb.p:                                             ; preds = %_RNvMs0_NtNtCsa9sSW
   %i.ag = mul i128 %i.ae, 1000000000
   %.decomposed3 = sub i128 %.sroa.0.0.i.frozen, %i.ag
   %i.ah = trunc nsw i128 %.decomposed3 to i32
-  %6 = inttoptr i64 %i.af to ptr
+  %7 = bitcast i64 %i.af to b64
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 %i.ah, ptr %i.ai, align 8
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o
-  %.sink = phi ptr [ %6, %bb.p ], [ %i.ad, %bb.o ]
+  %.sink = phi b64 [ %7, %bb.p ], [ %6, %bb.o ]
   %storemerge = phi i64 [ 0, %bb.p ], [ 1, %bb.o ]
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink, ptr %i.aj, align 8
+  store b64 %.sink, ptr %i.aj, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }
@@ -623,19 +624,20 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call noundef ptr @_RNvXNtNtCsa9sSWSfjDbm_4jiff4util1bNtNtB6_5error5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtB2_11BoundsErrorE4from(i8 noundef 23)
-  %3 = ptrtoint ptr %i.b to i64
+  %3 = bitcast ptr %i.b to b64
   br label %bb.c
 
 _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCsa9sSWSfjDbm_4jiff.exit: ; preds = %bb.a
+  %4 = bitcast i64 %1 to b64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 %2, ptr %i.c, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCsa9sSWSfjDbm_4jiff.exit, %bb.b
-  %.sink = phi i64 [ %3, %bb.b ], [ %1, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCsa9sSWSfjDbm_4jiff.exit ]
+  %.sink = phi b64 [ %3, %bb.b ], [ %4, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCsa9sSWSfjDbm_4jiff.exit ]
   %storemerge = phi i64 [ 1, %bb.b ], [ 0, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCsa9sSWSfjDbm_4jiff.exit ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink, ptr %i.d, align 8
+  store b64 %.sink, ptr %i.d, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }

@@ -205,9 +205,9 @@ bb.e:                                             ; preds = %.noexc121
 _ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit: ; preds = %.noexc121, %.noexc
   %.sink = phi ptr [ %i.c, %.noexc ], [ %i.p, %.noexc121 ] ; 24 uses
   store ptr %.sink, ptr %5, align 8, !tbaa !54
-  %i.ac = ptrtoint ptr %.sink to i64              ; 3 uses
+  %i.ac = ptrtoint ptr %.sink to i64
   %i.ad = load i32, ptr %2, align 8, !tbaa !47
-  switch i32 %i.ad, label %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145 [
+  switch i32 %i.ad, label %.loopexit [
     i32 0, label %bb.f
     i32 1, label %bb.h
     i32 2, label %bb.h
@@ -311,7 +311,7 @@ bb.h:                                             ; preds = %_ZNSt10unique_ptrIN
 bb.i:                                             ; preds = %bb.h
   %i.cx = load i32, ptr %2, align 8, !tbaa !47
   %i.cy = icmp eq i32 %i.cx, 1
-  br i1 %i.cy, label %.preheader, label %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145
+  br i1 %i.cy, label %.preheader, label %.loopexit
 
 .preheader:                                       ; preds = %bb.i
   %i.cz = getelementptr inbounds nuw i8, ptr %2, i64 32
@@ -410,7 +410,7 @@ bb.n:                                             ; preds = %bb.m
   %i.fg = extractelement <2 x i32> %i.fb, i64 0
   %i.fh = extractelement <2 x i32> %i.fb, i64 1
   invoke void %i.fc(ptr noundef %i.fe, ptr noundef %i.fd, i32 noundef %i.fg, i32 noundef %i.fh, i32 noundef %i.ez, i32 noundef %i.fa, i32 noundef %i.ff)
-          to label %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %.loopexit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.o:                                             ; preds = %.preheader156
   %i.fi = getelementptr inbounds nuw i8, ptr %2, i64 32
@@ -432,9 +432,13 @@ bb.p:                                             ; preds = %bb.o
   %i.fu = load <2 x i32>, ptr %i.ah, align 8, !tbaa !8
   br label %.invoke
 
-_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145: ; preds = %bb.i, %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit, %.invoke.invoke, %bb.a
-  %storemerge = phi i64 [ 0, %bb.a ], [ %i.ac, %.invoke.invoke ], [ %i.ac, %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit ], [ %i.ac, %bb.i ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !54
+.loopexit:                                        ; preds = %.invoke.invoke, %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit, %bb.i
+  %6 = bitcast i64 %i.ac to b64
+  br label %_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145
+
+_ZNSt10unique_ptrIN8ultrahdr18uhdr_raw_image_extESt14default_deleteIS1_EED2Ev.exit145: ; preds = %bb.a, %.loopexit
+  %storemerge = phi b64 [ %6, %.loopexit ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !54
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #20
   ret void
 

@@ -202,7 +202,7 @@ bb.bf:                                            ; preds = %.thread.i
   %i.ja = getelementptr inbounds nuw i8, ptr %0, i64 36
   %i.jb = load i32, ptr %i.ja, align 4, !tbaa !100
   %i.jc = getelementptr i8, ptr %0, i64 8         ; 4 uses
-  %.val81.i = load ptr, ptr %i.jc, align 8, !tbaa !84 ; 3 uses
+  %.val81.i = load ptr, ptr %i.jc, align 8, !tbaa !84 ; 4 uses
   %i.jd = getelementptr i8, ptr %.val81.i, i64 1448
   %.val81.val.i = load i32, ptr %i.jd, align 8, !tbaa !113 ; 2 uses
   %i.je = icmp slt i32 %.val81.val.i, 1
@@ -215,10 +215,14 @@ bb.bg:                                            ; preds = %bb.bf
   %i.jh = getelementptr inbounds nuw i8, ptr %i.jg, i64 56
   %i.ji = load ptr, ptr %i.jh, align 8, !tbaa !96 ; 5 uses
   %.not.i95.i = icmp eq ptr %i.ji, null
-  br i1 %.not.i95.i, label %first_interesting_parent.exit.i, label %bb.bh
+  br i1 %.not.i95.i, label %first_interesting_parent.exit.i, label %3
 
-bb.bh:                                            ; preds = %bb.bg
-  %3 = load ptr, ptr %i.ji, align 8, !tbaa !98    ; 2 uses
+3:                                                ; preds = %bb.bg
+  %4 = load ptr, ptr %i.ji, align 8, !tbaa !98    ; 2 uses
+  %.not.i.i97.i = icmp eq ptr %.val81.i, null
+  br i1 %.not.i.i97.i, label %graph_is_interesting.exit.i.i, label %bb.bh
+
+bb.bh:                                            ; preds = %3
   %i.jj = getelementptr inbounds nuw i8, ptr %.val81.i, i64 332
   %i.jk = load i64, ptr %i.jj, align 4
   %i.jl = and i64 %i.jk, 12582912
@@ -226,13 +230,13 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %.not6.i.i.i, label %graph_is_interesting.exit.i.i, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.jm = load i64, ptr %3, align 8
+  %i.jm = load i64, ptr %4, align 8
   %i.jn = and i64 %i.jm, 274877906944
   %.not7.i.i.i = icmp eq i64 %i.jn, 0
   br i1 %.not7.i.i.i, label %graph_is_interesting.exit.i.i, label %.loopexit135.i
 
-graph_is_interesting.exit.i.i:                    ; preds = %bb.bi, %bb.bh
-  %i.jo = tail call i32 @get_commit_action(ptr noundef nonnull %.val81.i, ptr noundef %3) #16
+graph_is_interesting.exit.i.i:                    ; preds = %bb.bi, %bb.bh, %3
+  %i.jo = tail call i32 @get_commit_action(ptr noundef %.val81.i, ptr noundef %4) #16
   %.not14.i.i = icmp eq i32 %i.jo, 1
   br i1 %.not14.i.i, label %.loopexit135.i, label %bb.bj
 

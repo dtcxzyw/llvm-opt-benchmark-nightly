@@ -202,7 +202,7 @@ resume.entry:
   %.reload.addr232.a = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 12 uses
   %.reload.addr233 = getelementptr inbounds nuw i8, ptr %0, i64 336 ; 3 uses
   %.reload.addr236.a = getelementptr inbounds nuw i8, ptr %0, i64 344 ; 9 uses
-  %.reload.addr239 = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 14 uses
+  %.reload.addr239 = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 13 uses
   %.reload.addr240 = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 4 uses
   %.reload.addr242 = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 3 uses
   %.reload.addr247 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
@@ -550,27 +550,22 @@ bb.w:                                             ; preds = %bb.v
 _ZN5folly4coro6detail27CommutativeWrapperAwaitableINS1_12TryAwaitableENS0_4TaskIvEEED2Ev.exit: ; preds = %_ZN5folly4coro6detail27CommutativeWrapperAwaitableINS1_12TryAwaitableENS0_4TaskIvE7AwaiterEED2Ev.exit39, %bb.v
   %i.ck = load i8, ptr %.reload.addr232.a, align 8, !tbaa !64, !range !50, !noundef !51
   %i.cl = trunc nuw i8 %i.ck to i1
-  br i1 %i.cl, label %.thread, label %bb.x
+  br i1 %i.cl, label %_ZN5folly17exception_wrapperD2Ev.exit48, label %bb.x
 
 bb.x:                                             ; preds = %_ZN5folly4coro6detail27CommutativeWrapperAwaitableINS1_12TryAwaitableENS0_4TaskIvEEED2Ev.exit
   %.reload.addr = getelementptr inbounds nuw i8, ptr %0, i64 376 ; 2 uses
   %.reload = load ptr, ptr %.reload.addr, align 8, !tbaa !596
   %i.cm = getelementptr inbounds nuw i8, ptr %.reload, i64 80
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 328 ; 2 uses
-  %2 = load i64, ptr %i.cn, align 8, !noalias !611 ; 3 uses
+  %2 = load ptr, ptr %i.cn, align 8, !noalias !611 ; 3 uses
   store i64 0, ptr %i.cn, align 8, !noalias !611
-  store i64 %2, ptr %.reload.addr239, align 8
+  store ptr %2, ptr %.reload.addr239, align 8
   %i.co = load ptr, ptr %i.cm, align 8, !tbaa !115
   %.not.i41 = icmp eq ptr %i.co, null
-  %3 = inttoptr i64 %2 to ptr
   br i1 %.not.i41, label %bb.y, label %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread
 
-.thread:                                          ; preds = %_ZN5folly4coro6detail27CommutativeWrapperAwaitableINS1_12TryAwaitableENS0_4TaskIvEEED2Ev.exit
-  store i64 0, ptr %.reload.addr239, align 8
-  br label %_ZN5folly17exception_wrapperD2Ev.exit48
-
 bb.y:                                             ; preds = %bb.x
-  %.not77 = icmp eq i64 %2, 0
+  %.not77 = icmp eq ptr %2, null
   br i1 %.not77, label %_ZN5folly17exception_wrapperD2Ev.exit48, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
@@ -628,7 +623,7 @@ _ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exi
   br label %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread
 
 _ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread: ; preds = %bb.x, %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread.from._ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.threadthread-pre-split
-  %.pr = phi ptr [ %.pr.pr, %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread.from._ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.threadthread-pre-split ], [ %3, %bb.x ]
+  %.pr = phi ptr [ %.pr.pr, %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread.from._ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.threadthread-pre-split ], [ %2, %bb.x ]
   %.not.i.i47 = icmp eq ptr %.pr, null
   br i1 %.not.i.i47, label %_ZN5folly17exception_wrapperD2Ev.exit48, label %bb.af
 
@@ -636,7 +631,7 @@ bb.af:                                            ; preds = %_ZNK5folly17excepti
   tail call void @_ZNSt15__exception_ptr13exception_ptr10_M_releaseEv(ptr noundef nonnull align 8 dereferenceable(8) %.reload.addr239) #22
   br label %_ZN5folly17exception_wrapperD2Ev.exit48
 
-_ZN5folly17exception_wrapperD2Ev.exit48:          ; preds = %.thread, %bb.af, %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread, %bb.y
+_ZN5folly17exception_wrapperD2Ev.exit48:          ; preds = %bb.af, %_ZNK5folly17exception_wrapper13get_exceptionINS_18OperationCancelledEEEPKT_v.exit.thread, %bb.y, %_ZN5folly4coro6detail27CommutativeWrapperAwaitableINS1_12TryAwaitableENS0_4TaskIvEEED2Ev.exit
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 328 ; 2 uses
   %i.dd = load i8, ptr %.reload.addr232.a, align 8, !tbaa !64, !range !50, !noundef !51
   %i.de = trunc nuw i8 %i.dd to i1

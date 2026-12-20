@@ -52,12 +52,13 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 define hidden void @_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionINtNtNtB5_3ptr8non_null7NonNullhEE5ok_orNtCskqTXHgZZ9qE_8smallvec18CollectionAllocErrECsdRQZeuthqIE_14manyhow_macros(ptr nofree writeonly sret([16 x i8]) align 8 captures(none) initializes((0, 16)) %0, ptr %1, i64 %2, i64 %3) unnamed_addr #1 !guid !5 {
 bb.a:
   %.not = icmp eq ptr %1, null                    ; 2 uses
-  %4 = inttoptr i64 %3 to ptr
+  %4 = bitcast i64 %3 to b64
+  %5 = bitcast ptr %1 to b64
   %spec.select = select i1 %.not, i64 %2, i64 -1
-  %spec.select3 = select i1 %.not, ptr %4, ptr %1
+  %.sink = select i1 %.not, b64 %4, b64 %5
   store i64 %spec.select, ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %spec.select3, ptr %i.a, align 8
+  store b64 %.sink, ptr %i.a, align 8
   ret void
 }
 

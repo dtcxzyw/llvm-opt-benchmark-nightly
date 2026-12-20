@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.m
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.w
-  %indvars.iv = phi i64 [ %i.r, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.w ] ; 4 uses
+  %indvars.iv = phi i64 [ %i.r, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.w ] ; 5 uses
   %i.bd = sub nsw i64 1024, %indvars.iv
   %i.be = getelementptr inbounds i8, ptr %i.a, i64 %i.bd
   %bcmp = call i32 @bcmp(ptr nonnull %i.be, ptr nonnull %1, i64 %i.q)
@@ -244,24 +244,21 @@ bb.r:                                             ; preds = %mz_stream_is_open.e
 .thread:                                          ; preds = %bb.p, %bb.q
   %.0.i103.ph.ph.ph = phi i64 [ -1, %bb.q ], [ -102, %bb.p ]
   %i.bo = zext nneg i32 %.071139 to i64           ; 2 uses
-  %5 = and i64 %indvars.iv, 4294967295            ; 2 uses
-  %i.bp = sub nsw i64 %i.bo, %5
-  %i.bq = add nsw i64 %i.bp, %.0.i103.ph.ph.ph
+  %i.bp = sub nsw i64 %i.bo, %indvars.iv
+  %i.bq = add i64 %i.bp, %.0.i103.ph.ph.ph
   br label %bb.t
 
 bb.s:                                             ; preds = %mz_stream_is_open.exit.i101, %bb.r
   %.pr = phi ptr [ %.pr.pre, %bb.r ], [ %.pr.pre157, %mz_stream_is_open.exit.i101 ] ; 2 uses
   %.0.i103.ph.ph = phi i64 [ %i.bn, %bb.r ], [ -1, %mz_stream_is_open.exit.i101 ]
   %i.br = zext nneg i32 %.071139 to i64           ; 2 uses
-  %6 = and i64 %indvars.iv, 4294967295            ; 2 uses
-  %i.bs = sub nsw i64 %i.br, %6
+  %i.bs = sub nsw i64 %i.br, %indvars.iv
   %i.bt = add i64 %i.bs, %.0.i103.ph.ph
   %.not14.i106 = icmp eq ptr %.pr, null
   br i1 %.not14.i106, label %mz_stream_seek.exit.thread, label %bb.t
 
 bb.t:                                             ; preds = %.thread, %bb.s
   %i.bu = phi i64 [ %i.bq, %.thread ], [ %i.bt, %bb.s ] ; 2 uses
-  %7 = phi i64 [ %5, %.thread ], [ %6, %bb.s ]
   %i.bv = phi i64 [ %i.bo, %.thread ], [ %i.br, %bb.s ]
   %.pr181 = phi ptr [ %i.bf, %.thread ], [ %.pr, %bb.s ] ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %.pr181, i64 40
@@ -293,7 +290,7 @@ mz_stream_seek.exit112:                           ; preds = %mz_stream_is_open.e
 bb.v:                                             ; preds = %mz_stream_seek.exit112
   %.neg132 = add i64 %.0.i, %i.bv
   %.neg133 = add i64 %.neg132, %.068.neg143
-  %i.cg = sub i64 %.neg133, %7
+  %i.cg = sub i64 %.neg133, %indvars.iv
   store i64 %i.cg, ptr %4, align 8, !tbaa !27
   br label %mz_stream_seek.exit.thread
 

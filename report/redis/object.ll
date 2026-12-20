@@ -202,6 +202,7 @@ bb.g:                                             ; preds = %bb.b
 
 sdslen.exit:                                      ; preds = %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g
   %.0.i = phi i64 [ %i.t, %bb.g ], [ %i.i, %bb.c ], [ %i.l, %bb.d ], [ %i.o, %bb.e ], [ %i.r, %bb.f ], [ 0, %bb.b ] ; 4 uses
+  %.not = icmp eq ptr %0, null
   %i.u = getelementptr i8, ptr %0, i64 -1
   %.val.i45 = load i8, ptr %i.u, align 1, !tbaa !144 ; 3 uses
   %i.v = and i8 %.val.i45, 7                      ; 2 uses
@@ -243,8 +244,10 @@ bb.l:                                             ; preds = %sdslen.exit
 
 sdslen.exit47:                                    ; preds = %sdslen.exit, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l
   %.0.i46 = phi i64 [ %i.ai, %bb.l ], [ %i.x, %bb.h ], [ %i.aa, %bb.i ], [ %i.ad, %bb.j ], [ %i.ag, %bb.k ], [ 0, %sdslen.exit ]
-  %i.aj = add i64 %.0.i, 23
-  %i.ak = add i64 %i.aj, %.0.i46
+  %3 = add i64 %.0.i46, 19
+  %4 = select i1 %.not, i64 16, i64 %3
+  %i.aj = add i64 %.0.i, 4
+  %i.ak = add i64 %i.aj, %4
   %i.al = icmp ult i64 %i.ak, 65
   br i1 %i.al, label %bb.m, label %bb.v
 
@@ -326,13 +329,13 @@ sdsReqSize.exit.i:                                ; preds = %sdslen.exit.i, %swi
   %switch.masked = trunc i64 %switch.downshift to i8
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bn, i64 17 ; 2 uses
   store i8 %switch.masked, ptr %i.bs, align 8, !tbaa !144
-  %i.bv = call ptr @sdsnewplacement(ptr noundef nonnull %i.bu, i64 noundef %i.bh, i8 noundef signext %i.bc, ptr noundef nonnull %0, i64 noundef %.0.i.i) #13 ; 0 uses
+  %i.bv = call ptr @sdsnewplacement(ptr noundef nonnull %i.bu, i64 noundef %i.bh, i8 noundef signext %i.bc, ptr noundef %0, i64 noundef %.0.i.i) #13 ; 0 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bu, i64 %i.bh
   %i.bx = load i64, ptr %i.a, align 8, !tbaa !148
   %i.by = add i64 %i.bh, %i.bi
   %reass.sub = sub i64 %i.bx, %i.by
   %i.bz = add i64 %reass.sub, -17
-  %i.ca = call ptr @sdsnewplacement(ptr noundef nonnull %i.bw, i64 noundef %i.bz, i8 noundef signext 1, ptr noundef nonnull %i.e, i64 noundef %.0.i) #13
+  %i.ca = call ptr @sdsnewplacement(ptr noundef nonnull %i.bw, i64 noundef %i.bz, i8 noundef signext 1, ptr noundef %i.e, i64 noundef %.0.i) #13
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bn, i64 8
   store ptr %i.ca, ptr %i.cb, align 8, !tbaa !153
   %i.cc = load i64, ptr %i.bn, align 8            ; 2 uses
@@ -361,8 +364,8 @@ kvobjCreateEmbedString.exit:                      ; preds = %bb.t, %bb.u
   br label %bb.ad
 
 bb.v:                                             ; preds = %sdslen.exit47
-  %i.ch = tail call ptr @sdsnewlen(ptr noundef nonnull %i.e, i64 noundef %.0.i) #13
-  %i.ci = tail call ptr @kvobjCreate(i32 noundef 0, ptr noundef nonnull %0, ptr noundef %i.ch, i32 noundef %2)
+  %i.ch = tail call ptr @sdsnewlen(ptr noundef %i.e, i64 noundef %.0.i) #13
+  %i.ci = tail call ptr @kvobjCreate(i32 noundef 0, ptr noundef %0, ptr noundef %i.ch, i32 noundef %2)
   br label %bb.ad
 
 bb.w:                                             ; preds = %bb.a
@@ -765,7 +768,7 @@ bb.i:                                             ; preds = %bb.d
 
 sdslen.exit:                                      ; preds = %bb.d, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i
   %.0.i = phi i64 [ %i.x, %bb.i ], [ %i.m, %bb.e ], [ %i.p, %bb.f ], [ %i.s, %bb.g ], [ %i.v, %bb.h ], [ 0, %bb.d ]
-  %i.y = tail call ptr @sdsnewlen(ptr noundef nonnull %i.i, i64 noundef %.0.i) #13
+  %i.y = tail call ptr @sdsnewlen(ptr noundef %i.i, i64 noundef %.0.i) #13
   %i.z = tail call noalias noundef dereferenceable_or_null(16) ptr @zmalloc(i64 noundef 16) #15 ; 3 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 8
   store ptr %i.y, ptr %i.aa, align 8, !tbaa !153
@@ -824,7 +827,7 @@ sdslen.exit13:                                    ; preds = %bb.j, %bb.k, %bb.l,
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 16
   %i.av = load i64, ptr %i.a, align 8, !tbaa !148
   %i.aw = add i64 %i.av, -16
-  %i.ax = call ptr @sdsnewplacement(ptr noundef nonnull %i.au, i64 noundef %i.aw, i8 noundef signext 1, ptr noundef nonnull %i.ac, i64 noundef %.0.i12) #13
+  %i.ax = call ptr @sdsnewplacement(ptr noundef nonnull %i.au, i64 noundef %i.aw, i8 noundef signext 1, ptr noundef %i.ac, i64 noundef %.0.i12) #13
   %i.ay = getelementptr inbounds nuw i8, ptr %i.at, i64 8
   store ptr %i.ax, ptr %i.ay, align 8, !tbaa !153
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
@@ -1227,7 +1230,7 @@ bb.f:                                             ; preds = %bb.a
 
 sdslen.exit:                                      ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f
   %.0.i = phi i64 [ %i.o, %bb.f ], [ %i.d, %bb.b ], [ %i.g, %bb.c ], [ %i.j, %bb.d ], [ %i.m, %bb.e ], [ 0, %bb.a ]
-  %i.p = tail call i32 @string2ll(ptr noundef nonnull %0, i64 noundef %.0.i, ptr noundef %1) #13
+  %i.p = tail call i32 @string2ll(ptr noundef %0, i64 noundef %.0.i, ptr noundef %1) #13
   %.not = icmp eq i32 %i.p, 0
   %i.q = sext i1 %.not to i32
   ret i32 %i.q
@@ -1308,7 +1311,7 @@ bb.k:                                             ; preds = %bb.f
 
 isSdsRepresentableAsLongLong.exit:                ; preds = %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
   %.0.i.i = phi i64 [ %i.y, %bb.k ], [ %i.n, %bb.g ], [ %i.q, %bb.h ], [ %i.t, %bb.i ], [ %i.w, %bb.j ], [ 0, %bb.f ]
-  %i.z = tail call i32 @string2ll(ptr noundef nonnull %i.j, i64 noundef %.0.i.i, ptr noundef %1) #13
+  %i.z = tail call i32 @string2ll(ptr noundef %i.j, i64 noundef %.0.i.i, ptr noundef %1) #13
   %.not.i = icmp eq i32 %i.z, 0
   %i.aa = sext i1 %.not.i to i32
   br label %bb.l
@@ -1532,7 +1535,7 @@ sdslen.exit:                                      ; preds = %bb.f, %bb.g, %bb.h,
 
 sdslen.exit.thread:                               ; preds = %bb.e, %sdslen.exit
   %.0.i40 = phi i64 [ %.0.i, %sdslen.exit ], [ 0, %bb.e ]
-  %i.ab = call i32 @string2l(ptr noundef nonnull %i.d, i64 noundef %.0.i40, ptr noundef nonnull %i.b) #13
+  %i.ab = call i32 @string2l(ptr noundef %i.d, i64 noundef %.0.i40, ptr noundef nonnull %i.b) #13
   %.not32 = icmp eq i32 %i.ab, 0
   %.pre = load i64, ptr %0, align 8               ; 3 uses
   br i1 %.not32, label %.thread, label %bb.k
@@ -1655,7 +1658,7 @@ sdslen.exit37:                                    ; preds = %bb.t, %bb.u, %bb.v,
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 16
   %i.bt = load i64, ptr %i.a, align 8, !tbaa !148
   %i.bu = add i64 %i.bt, -16
-  %i.bv = call ptr @sdsnewplacement(ptr noundef nonnull %i.bs, i64 noundef %i.bu, i8 noundef signext 1, ptr noundef nonnull %i.d, i64 noundef %.0.i36) #13
+  %i.bv = call ptr @sdsnewplacement(ptr noundef nonnull %i.bs, i64 noundef %i.bu, i8 noundef signext 1, ptr noundef %i.d, i64 noundef %.0.i36) #13
   %i.bw = getelementptr inbounds nuw i8, ptr %i.br, i64 8
   store ptr %i.bv, ptr %i.bw, align 8, !tbaa !153
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #13
@@ -2058,12 +2061,12 @@ sdslen.exit40:                                    ; preds = %bb.q, %bb.p, %bb.o,
   br i1 %.not, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %sdslen.exit40
-  %i.bf = call i32 @strcoll(ptr noundef nonnull %.031, ptr noundef nonnull %.030) #16
+  %i.bf = call i32 @strcoll(ptr noundef %.031, ptr noundef %.030) #16
   br label %bb.u
 
 bb.t:                                             ; preds = %sdslen.exit40
   %i.bg = call i64 @llvm.umin.i64(i64 %.029, i64 %.0)
-  %i.bh = call i32 @memcmp(ptr noundef nonnull %.031, ptr noundef nonnull %.030, i64 noundef %i.bg) #16 ; 2 uses
+  %i.bh = call i32 @memcmp(ptr noundef %.031, ptr noundef %.030, i64 noundef %i.bg) #16 ; 2 uses
   %i.bi = icmp eq i32 %i.bh, 0
   %i.bj = sub i64 %.029, %.0
   %i.bk = trunc i64 %i.bj to i32
@@ -2394,7 +2397,7 @@ bb.j:                                             ; preds = %bb.e
 
 sdslen.exit:                                      ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j
   %.0.i = phi i64 [ %i.y, %bb.j ], [ %i.n, %bb.f ], [ %i.q, %bb.g ], [ %i.t, %bb.h ], [ %i.w, %bb.i ], [ 0, %bb.e ]
-  %i.z = call i32 @string2d(ptr noundef nonnull %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
+  %i.z = call i32 @string2d(ptr noundef %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
   %.not = icmp eq i32 %i.z, 0
   br i1 %.not, label %bb.n, label %sdslen.exit._crit_edge
 
@@ -2534,7 +2537,7 @@ bb.j:                                             ; preds = %bb.e
 
 sdslen.exit:                                      ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j
   %.0.i = phi i64 [ %i.y, %bb.j ], [ %i.n, %bb.f ], [ %i.q, %bb.g ], [ %i.t, %bb.h ], [ %i.w, %bb.i ], [ 0, %bb.e ]
-  %i.z = call i32 @string2ld(ptr noundef nonnull %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
+  %i.z = call i32 @string2ld(ptr noundef %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
   %.not = icmp eq i32 %i.z, 0
   br i1 %.not, label %bb.n, label %sdslen.exit._crit_edge
 
@@ -2672,7 +2675,7 @@ bb.j:                                             ; preds = %bb.e
 
 sdslen.exit:                                      ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j
   %.0.i = phi i64 [ %i.y, %bb.j ], [ %i.n, %bb.f ], [ %i.q, %bb.g ], [ %i.t, %bb.h ], [ %i.w, %bb.i ], [ 0, %bb.e ]
-  %i.z = call i32 @string2ll(ptr noundef nonnull %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
+  %i.z = call i32 @string2ll(ptr noundef %i.j, i64 noundef %.0.i, ptr noundef nonnull %i.a) #13
   %i.aa = icmp eq i32 %i.z, 0
   br i1 %i.aa, label %bb.o, label %bb.m
 
@@ -3075,7 +3078,7 @@ bb.ab:                                            ; preds = %bb.w
 
 sdslen.exit:                                      ; preds = %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab
   %.0.i169 = phi i64 [ %i.fl, %bb.ab ], [ %i.fa, %bb.x ], [ %i.fd, %bb.y ], [ %i.fg, %bb.z ], [ %i.fj, %bb.aa ], [ 0, %bb.w ]
-  call void @addReplyVerbatim(ptr noundef nonnull %0, ptr noundef nonnull %i.ew, i64 noundef %.0.i169, ptr noundef nonnull @.str.124) #13
+  call void @addReplyVerbatim(ptr noundef nonnull %0, ptr noundef %i.ew, i64 noundef %.0.i169, ptr noundef nonnull @.str.124) #13
   %i.fm = load ptr, ptr %i.d, align 8, !tbaa !268
   call void @sdsfree(ptr noundef %i.fm) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #13
@@ -3135,8 +3138,8 @@ bb.aj:                                            ; preds = %bb.ae
 
 sdslen.exit172:                                   ; preds = %bb.ae, %bb.af, %bb.ag, %bb.ah, %bb.ai, %bb.aj
   %.0.i171 = phi i64 [ %i.gg, %bb.aj ], [ %i.fv, %bb.af ], [ %i.fy, %bb.ag ], [ %i.gb, %bb.ah ], [ %i.ge, %bb.ai ], [ 0, %bb.ae ]
-  tail call void @addReplyVerbatim(ptr noundef nonnull %0, ptr noundef nonnull %i.fr, i64 noundef %.0.i171, ptr noundef nonnull @.str.124) #13
-  tail call void @sdsfree(ptr noundef nonnull %i.fr) #13
+  tail call void @addReplyVerbatim(ptr noundef nonnull %0, ptr noundef %i.fr, i64 noundef %.0.i171, ptr noundef nonnull @.str.124) #13
+  tail call void @sdsfree(ptr noundef %i.fr) #13
   br label %bb.aq
 
 bb.ak:                                            ; preds = %bb.ad, %bb.ac

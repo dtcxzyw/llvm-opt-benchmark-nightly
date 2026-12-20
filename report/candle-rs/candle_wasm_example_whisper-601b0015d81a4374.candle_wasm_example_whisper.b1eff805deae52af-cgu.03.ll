@@ -202,13 +202,17 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false), !noalias !991
   tail call void @llvm.experimental.noalias.scope.decl(metadata !994)
   %i.d = call { i64, ptr } @_RINvXs2_NtNtCsaPlfBUY5LAj_10serde_json5value2deNtB8_5ValueNtNtCseZbltJ5Yqe_10serde_core2de12Deserializer15deserialize_u64NtNvXs1a_NtBW_5implsjNtBW_11Deserialize11deserialize16PrimitiveVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.a), !noalias !995 ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %spec.select.i.i = add i64 %i.e, 1
-  %2 = extractvalue { i64, ptr } %i.d, 1
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.d, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.e to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.i.a to b64
+  %.sink2.i.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i.i = add i64 %i.e, 1
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.i.a, ptr %i.f, align 8, !alias.scope !996
-  store i64 %spec.select.i.i, ptr %0, align 8, !alias.scope !996
+  store b64 %.sink2.i.i, ptr %i.f, align 8, !alias.scope !996
+  store i64 %.sink.i.i, ptr %0, align 8, !alias.scope !996
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !993
   br label %_RINvXs2_NtNtCsaPlfBUY5LAj_10serde_json5value2deNtB8_5ValueNtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_optionINtNtBW_5impls13OptionVisitorjEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit
 
@@ -251,12 +255,16 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.experimental.noalias.scope.decl(metadata !1008)
   %i.l = call { i64, ptr } @_RINvXs5_NtCsaPlfBUY5LAj_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer15deserialize_u64NtNvXs1a_NtB1l_5implsjNtB1l_11Deserialize11deserialize16PrimitiveVisitorECsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %1), !noalias !1009 ; 2 uses
-  %i.m = extractvalue { i64, ptr } %i.l, 0
-  %spec.select.i.i = add i64 %i.m, 1
-  %2 = extractvalue { i64, ptr } %i.l, 1
+  %i.m = extractvalue { i64, ptr } %i.l, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.l, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.m to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.i.a to b64
+  %.sink2.i.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i.i = add i64 %i.m, 1
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.i.a, ptr %i.n, align 8, !alias.scope !1009
+  store b64 %.sink2.i.i, ptr %i.n, align 8, !alias.scope !1009
   br label %_RINvXs5_NtCsaPlfBUY5LAj_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorjEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit
 
 bb.e:                                             ; preds = %bb.c
@@ -275,7 +283,7 @@ bb.f:                                             ; preds = %bb.e, %bb.b
   br label %_RINvXs5_NtCsaPlfBUY5LAj_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorjEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit
 
 _RINvXs5_NtCsaPlfBUY5LAj_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCseZbltJ5Yqe_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorjEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit: ; preds = %bb.d, %bb.e, %bb.f
-  %.sink8.i = phi i64 [ 2, %bb.f ], [ %spec.select.i.i, %bb.d ], [ 0, %bb.e ]
+  %.sink8.i = phi i64 [ 2, %bb.f ], [ %.sink.i.i, %bb.d ], [ 0, %bb.e ]
   store i64 %.sink8.i, ptr %0, align 8, !alias.scope !1005
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1007
   ret void

@@ -204,12 +204,13 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !127
   %i.g = ptrtoint ptr %i.f to i64
+  %2 = bitcast i64 %i.g to b64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink1 = phi i64 [ %i.g, %bb.b ], [ 0, %bb.a ]
+  %.sink1 = phi b64 [ %2, %bb.b ], [ 0, %bb.a ]
   %.sink = phi i8 [ 0, %bb.b ], [ 1, %bb.a ]
-  store i64 %.sink1, ptr %0, align 8, !tbaa !192
+  store b64 %.sink1, ptr %0, align 8, !tbaa !192
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.h, align 8, !tbaa !214
   ret void
@@ -227,9 +228,10 @@ bb.a:
   %or.cond = select i1 %switch, i1 true, i1 %.not ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.f = ptrtoint ptr %i.e to i64
-  %.sink1 = select i1 %or.cond, i64 0, i64 %i.f
+  %2 = bitcast i64 %i.f to b64
+  %.sink1 = select i1 %or.cond, b64 0, b64 %2
   %.sink = zext i1 %or.cond to i8
-  store i64 %.sink1, ptr %0, align 8, !tbaa !192
+  store b64 %.sink1, ptr %0, align 8, !tbaa !192
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.g, align 8, !tbaa !214
   ret void

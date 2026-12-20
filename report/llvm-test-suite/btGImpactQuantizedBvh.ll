@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 ; Function Attrs: uwtable
 define dso_local void @_ZN21btGImpactQuantizedBvh14find_collisionEPS_RK11btTransformS0_S3_R9btPairSet(ptr noundef %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(64) %1, ptr noundef %2, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(64) %3, ptr noundef nonnull align 8 dereferenceable(25) %4) local_unnamed_addr #5 align 2 !guid !84 {
 bb.a:
-  %5 = alloca %class.BT_BOX_BOX_TRANSFORM_CACHE, align 8 ; 20 uses
+  %5 = alloca %class.BT_BOX_BOX_TRANSFORM_CACHE, align 8 ; 21 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !27
   %i.b = icmp eq i32 %i.a, 0
   br i1 %i.b, label %bb.d, label %bb.b
@@ -336,9 +336,11 @@ bb.c:                                             ; preds = %bb.b
   %i.dm = extractelement <4 x float> %i.cs, i64 1
   store float %i.dm, ptr %i.dl, align 8, !tbaa !15
   %.sroa.65.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %5, i64 20
-  %i.dn = extractelement <4 x float> %i.cs, i64 3
-  %6 = shufflevector <4 x float> %i.cs, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  store <2 x float> %6, ptr %.sroa.65.0..sroa_idx.i, align 4, !tbaa !15
+  %i.dn = extractelement <4 x float> %i.cs, i64 2
+  store float %i.dn, ptr %.sroa.65.0..sroa_idx.i, align 4, !tbaa !15
+  %.sroa.96.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %5, i64 24
+  %6 = extractelement <4 x float> %i.cs, i64 3    ; 2 uses
+  store float %6, ptr %.sroa.96.0..sroa_idx.i, align 8, !tbaa !15
   %.sroa.127.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %5, i64 28
   store float 0.000000e+00, ptr %.sroa.127.0..sroa_idx.i, align 4, !tbaa !15
   %i.do = getelementptr inbounds nuw i8, ptr %5, i64 32
@@ -370,7 +372,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ee = shufflevector <4 x float> %i.ed, <4 x float> poison, <2 x i32> <i32 1, i32 2>
   %i.ef = fadd <2 x float> %i.ee, splat (float f0x358637BD)
   store <2 x float> %i.ef, ptr %i.ec, align 8, !tbaa !17
-  %i.eg = tail call noundef float @llvm.fabs.f32(float %i.dn)
+  %i.eg = tail call noundef float @llvm.fabs.f32(float %6)
   %i.eh = fadd float %i.eg, f0x358637BD
   %i.ei = getelementptr inbounds nuw i8, ptr %5, i64 72
   store float %i.eh, ptr %i.ei, align 8, !tbaa !17

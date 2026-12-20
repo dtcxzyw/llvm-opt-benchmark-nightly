@@ -205,7 +205,7 @@ _ZN11hb_buffer_t14merge_clustersEjj.exit:         ; preds = %bb.e, %bb.g, %bb.h,
   %i.av = sub nuw i32 %.0.lcssa, %.1.lcssa
   %i.aw = zext i32 %i.av to i64
   %i.ax = mul nuw nsw i64 %i.aw, 20               ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr nonnull align 4 %i.s, i64 %i.ax, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr align 4 %i.s, i64 %i.ax, i1 false)
   %i.ay = sub i32 %2, %.1.lcssa
   %i.az = add i32 %i.ay, %.0.lcssa                ; 4 uses
   %i.ba = zext i32 %i.az to i64                   ; 3 uses
@@ -534,7 +534,7 @@ _ZN11hb_buffer_t14merge_clustersEjj.exit.1:       ; preds = %bb.u, %bb.t, %bb.s,
   %i.ft = sub nuw i32 %.0.lcssa.1, %.1.lcssa.1
   %i.fu = zext i32 %i.ft to i64
   %i.fv = mul nuw nsw i64 %i.fu, 20               ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr nonnull align 4 %i.eq, i64 %i.fv, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr align 4 %i.eq, i64 %i.fv, i1 false)
   %i.fw = sub i32 %.379, %.1.lcssa.1
   %i.fx = add i32 %i.fw, %.0.lcssa.1              ; 2 uses
   %i.fy = zext i32 %i.fx to i64                   ; 3 uses
@@ -937,13 +937,14 @@ bb.d:                                             ; preds = %_ZN12hb_extents_tIf
   br label %_ZNK14hb_transform_tIfE17transform_extentsER12hb_extents_tIfE.exit
 
 _ZNK14hb_transform_tIfE17transform_extentsER12hb_extents_tIfE.exit: ; preds = %_ZN12hb_extents_tIfE9add_pointEff.exit.2.i, %bb.d
-  %i.bj = phi <4 x float> [ %i.bi, %bb.d ], [ %i.av, %_ZN12hb_extents_tIfE9add_pointEff.exit.2.i ] ; 9 uses
-  %3 = shufflevector <4 x float> %i.bj, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %4 = shufflevector <4 x float> %i.bj, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %5 = fcmp ult <2 x float> %3, %4                ; 2 uses
-  %6 = extractelement <2 x i1> %5, i64 0
-  %7 = extractelement <2 x i1> %5, i64 1
-  %.not44 = select i1 %6, i1 %7, i1 false         ; 2 uses
+  %i.bj = phi <4 x float> [ %i.bi, %bb.d ], [ %i.av, %_ZN12hb_extents_tIfE9add_pointEff.exit.2.i ] ; 11 uses
+  %3 = extractelement <4 x float> %i.bj, i64 0
+  %4 = extractelement <4 x float> %i.bj, i64 2
+  %5 = fcmp ult float %3, %4
+  %6 = extractelement <4 x float> %i.bj, i64 1
+  %7 = extractelement <4 x float> %i.bj, i64 3
+  %8 = fcmp ult float %6, %7
+  %.not44 = select i1 %5, i1 %8, i1 false         ; 2 uses
   %i.bk = select i1 %.not44, i32 1, i32 2         ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
@@ -975,26 +976,28 @@ bb.f:                                             ; preds = %_ZN11hb_vector_tI11
 
 bb.g:                                             ; preds = %bb.f
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 4
-  %i.bu = load <4 x float>, ptr %i.bt, align 4    ; 5 uses
-  %8 = shufflevector <4 x float> %i.bu, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %9 = shufflevector <4 x float> %i.bu, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %10 = fcmp oge <2 x float> %8, %9               ; 2 uses
-  %11 = extractelement <2 x i1> %10, i64 0
-  %12 = extractelement <2 x i1> %10, i64 1
-  %i.bv = select i1 %11, i1 true, i1 %12
+  %i.bu = load <4 x float>, ptr %i.bt, align 4    ; 7 uses
+  %9 = extractelement <4 x float> %i.bu, i64 0
+  %10 = extractelement <4 x float> %i.bu, i64 2
+  %11 = fcmp oge float %9, %10
+  %12 = extractelement <4 x float> %i.bu, i64 1
+  %13 = extractelement <4 x float> %i.bu, i64 3
+  %14 = fcmp oge float %12, %13
+  %i.bv = select i1 %11, i1 true, i1 %14
   br i1 %i.bv, label %_ZN11hb_bounds_tIfE9intersectERKS0_.exit, label %_ZN12hb_extents_tIfE9intersectERKS0_.exit.i
 
 _ZN12hb_extents_tIfE9intersectERKS0_.exit.i:      ; preds = %bb.g
   %i.bw = fcmp oge <4 x float> %i.bj, %i.bu
   %i.bx = fcmp ole <4 x float> %i.bj, %i.bu
   %i.by = shufflevector <4 x i1> %i.bw, <4 x i1> %i.bx, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %i.bz = select <4 x i1> %i.by, <4 x float> %i.bj, <4 x float> %i.bu ; 3 uses
-  %13 = shufflevector <4 x float> %i.bz, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %14 = shufflevector <4 x float> %i.bz, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %15 = fcmp oge <2 x float> %13, %14             ; 2 uses
-  %16 = extractelement <2 x i1> %15, i64 0
-  %17 = extractelement <2 x i1> %15, i64 1
-  %i.ca = select i1 %16, i1 true, i1 %17
+  %i.bz = select <4 x i1> %i.by, <4 x float> %i.bj, <4 x float> %i.bu ; 5 uses
+  %15 = extractelement <4 x float> %i.bz, i64 0
+  %16 = extractelement <4 x float> %i.bz, i64 2
+  %17 = fcmp oge float %15, %16
+  %18 = extractelement <4 x float> %i.bz, i64 1
+  %19 = extractelement <4 x float> %i.bz, i64 3
+  %20 = fcmp oge float %18, %19
+  %i.ca = select i1 %17, i1 true, i1 %20
   %spec.select = select i1 %i.ca, i32 2, i32 1
   br label %_ZN11hb_bounds_tIfE9intersectERKS0_.exit
 
@@ -1397,7 +1400,7 @@ bb.b:                                             ; preds = %_ZN11hb_vector_tI11
 _ZN11hb_vector_tI11hb_bounds_tIfELb0EE4tailEv.exit: ; preds = %_ZN11hb_vector_tI11hb_bounds_tIfELb0EE3popEv.exit.thread, %bb.b
   %.sroa.0.049 = phi i32 [ %.sroa.0.050, %_ZN11hb_vector_tI11hb_bounds_tIfELb0EE3popEv.exit.thread ], [ %.sroa.0.0.copyload6, %bb.b ] ; 3 uses
   %.0.i.i = phi ptr [ @_hb_CrapPool, %_ZN11hb_vector_tI11hb_bounds_tIfELb0EE3popEv.exit.thread ], [ %i.l, %bb.b ] ; 14 uses
-  %i.m = phi <4 x float> [ %i.i, %_ZN11hb_vector_tI11hb_bounds_tIfELb0EE3popEv.exit.thread ], [ %i.h, %bb.b ] ; 14 uses
+  %i.m = phi <4 x float> [ %i.i, %_ZN11hb_vector_tI11hb_bounds_tIfELb0EE3popEv.exit.thread ], [ %i.h, %bb.b ] ; 18 uses
   switch i32 %1, label %bb.l [
     i32 0, label %bb.c
     i32 1, label %bb.d
@@ -1443,22 +1446,24 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   %i.o = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 4 ; 3 uses
-  %2 = shufflevector <4 x float> %i.m, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %3 = shufflevector <4 x float> %i.m, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %4 = fcmp oge <2 x float> %2, %3                ; 2 uses
-  %5 = extractelement <2 x i1> %4, i64 0
-  %6 = extractelement <2 x i1> %4, i64 1
-  %i.p = select i1 %5, i1 true, i1 %6
+  %2 = extractelement <4 x float> %i.m, i64 0
+  %3 = extractelement <4 x float> %i.m, i64 2
+  %4 = fcmp oge float %2, %3
+  %5 = extractelement <4 x float> %i.m, i64 1
+  %6 = extractelement <4 x float> %i.m, i64 3
+  %7 = fcmp oge float %5, %6
+  %i.p = select i1 %4, i1 true, i1 %7
   br i1 %i.p, label %_ZN12hb_extents_tIfE9intersectERKS0_.exit.thread.i, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.q = load <4 x float>, ptr %i.o, align 4      ; 5 uses
-  %7 = shufflevector <4 x float> %i.q, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %8 = shufflevector <4 x float> %i.q, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %9 = fcmp oge <2 x float> %7, %8                ; 2 uses
-  %10 = extractelement <2 x i1> %9, i64 0
-  %11 = extractelement <2 x i1> %9, i64 1
-  %i.r = select i1 %10, i1 true, i1 %11
+  %i.q = load <4 x float>, ptr %i.o, align 4      ; 7 uses
+  %8 = extractelement <4 x float> %i.q, i64 0
+  %9 = extractelement <4 x float> %i.q, i64 2
+  %10 = fcmp oge float %8, %9
+  %11 = extractelement <4 x float> %i.q, i64 1
+  %12 = extractelement <4 x float> %i.q, i64 3
+  %13 = fcmp oge float %11, %12
+  %i.r = select i1 %10, i1 true, i1 %13
   br i1 %i.r, label %_ZN12hb_extents_tIfE9intersectERKS0_.exit.thread.i, label %_ZN12hb_extents_tIfE9intersectERKS0_.exit.i
 
 _ZN12hb_extents_tIfE9intersectERKS0_.exit.thread.i: ; preds = %bb.j, %bb.i
@@ -1469,14 +1474,15 @@ _ZN12hb_extents_tIfE9intersectERKS0_.exit.i:      ; preds = %bb.j
   %i.s = fcmp oge <4 x float> %i.q, %i.m
   %i.t = fcmp ole <4 x float> %i.q, %i.m
   %i.u = shufflevector <4 x i1> %i.s, <4 x i1> %i.t, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %i.v = select <4 x i1> %i.u, <4 x float> %i.q, <4 x float> %i.m ; 3 uses
+  %i.v = select <4 x i1> %i.u, <4 x float> %i.q, <4 x float> %i.m ; 5 uses
   store <4 x float> %i.v, ptr %i.o, align 4, !tbaa !303
-  %12 = shufflevector <4 x float> %i.v, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %13 = shufflevector <4 x float> %i.v, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %14 = fcmp oge <2 x float> %12, %13             ; 2 uses
-  %15 = extractelement <2 x i1> %14, i64 0
-  %16 = extractelement <2 x i1> %14, i64 1
-  %i.w = select i1 %15, i1 true, i1 %16
+  %14 = extractelement <4 x float> %i.v, i64 0
+  %15 = extractelement <4 x float> %i.v, i64 2
+  %16 = fcmp oge float %14, %15
+  %17 = extractelement <4 x float> %i.v, i64 1
+  %18 = extractelement <4 x float> %i.v, i64 3
+  %19 = fcmp oge float %17, %18
+  %i.w = select i1 %16, i1 true, i1 %19
   br i1 %i.w, label %bb.k, label %_ZN11hb_bounds_tIfE9intersectERKS0_.exit
 
 bb.k:                                             ; preds = %_ZN12hb_extents_tIfE9intersectERKS0_.exit.i, %_ZN12hb_extents_tIfE9intersectERKS0_.exit.thread.i
@@ -1508,22 +1514,24 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.n
   %i.y = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 4 ; 3 uses
-  %17 = shufflevector <4 x float> %i.m, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %18 = shufflevector <4 x float> %i.m, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %19 = fcmp oge <2 x float> %17, %18             ; 2 uses
-  %20 = extractelement <2 x i1> %19, i64 0
-  %21 = extractelement <2 x i1> %19, i64 1
-  %i.z = select i1 %20, i1 true, i1 %21
+  %20 = extractelement <4 x float> %i.m, i64 0
+  %21 = extractelement <4 x float> %i.m, i64 2
+  %22 = fcmp oge float %20, %21
+  %23 = extractelement <4 x float> %i.m, i64 1
+  %24 = extractelement <4 x float> %i.m, i64 3
+  %25 = fcmp oge float %23, %24
+  %i.z = select i1 %22, i1 true, i1 %25
   br i1 %i.z, label %_ZN11hb_bounds_tIfE9intersectERKS0_.exit, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.aa = load <4 x float>, ptr %i.y, align 4     ; 5 uses
-  %22 = shufflevector <4 x float> %i.aa, <4 x float> poison, <2 x i32> <i32 0, i32 1>
-  %23 = shufflevector <4 x float> %i.aa, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %24 = fcmp oge <2 x float> %22, %23             ; 2 uses
-  %25 = extractelement <2 x i1> %24, i64 0
-  %26 = extractelement <2 x i1> %24, i64 1
-  %i.ab = select i1 %25, i1 true, i1 %26
+  %i.aa = load <4 x float>, ptr %i.y, align 4     ; 7 uses
+  %26 = extractelement <4 x float> %i.aa, i64 0
+  %27 = extractelement <4 x float> %i.aa, i64 2
+  %28 = fcmp oge float %26, %27
+  %29 = extractelement <4 x float> %i.aa, i64 1
+  %30 = extractelement <4 x float> %i.aa, i64 3
+  %31 = fcmp oge float %29, %30
+  %i.ab = select i1 %28, i1 true, i1 %31
   br i1 %i.ab, label %bb.r, label %bb.s
 
 bb.r:                                             ; preds = %bb.q

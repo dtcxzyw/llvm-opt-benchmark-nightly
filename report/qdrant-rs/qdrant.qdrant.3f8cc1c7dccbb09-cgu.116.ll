@@ -202,18 +202,23 @@ bb.a:
   %i.b = extractvalue { i64, ptr } %i.a, 0
   %i.c = extractvalue { i64, ptr } %i.a, 1        ; 2 uses
   %i.d = trunc nuw i64 %i.b to i1
-  br i1 %i.d, label %bb.b, label %bb.c
+  br i1 %i.d, label %bb.b, label %4
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call noundef nonnull align 8 ptr @_RNvNtCsb1niVrFge6n_11tonic_prost5codec17from_decode_error(ptr noalias noundef nonnull align 8 %i.c)
+  %3 = bitcast ptr %i.e to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink7.in = phi ptr [ %i.e, %bb.b ], [ %i.c, %bb.a ]
-  %.sink = phi i64 [ 2, %bb.b ], [ 1, %bb.a ]
-  %.sink7 = ptrtoint ptr %.sink7.in to i64
+4:                                                ; preds = %bb.a
+  %5 = ptrtoint ptr %i.c to i64
+  %6 = bitcast i64 %5 to b64
+  br label %bb.c
+
+bb.c:                                             ; preds = %4, %bb.b
+  %.sink7 = phi b64 [ %3, %bb.b ], [ %6, %4 ]
+  %.sink = phi i64 [ 2, %bb.b ], [ 1, %4 ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink7, ptr %i.f, align 8
+  store b64 %.sink7, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }

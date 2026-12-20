@@ -202,22 +202,26 @@ define void @_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultINtNtCs1xwejQucwHj_5a
 bb.a:
   %i.a = load i64, ptr %1, align 8
   %.not = icmp eq i64 %i.a, -2
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %2
+
+2:                                                ; preds = %bb.a
+  %3 = bitcast ptr %1 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = tail call { ptr, i64 } @_RNvXs2_NtCs1xwejQucwHj_5alloc6borrowINtB5_3CoweENtNtNtCs3oUPovFnLWP_4core3ops5deref5Deref5derefCsiHivYpkJ4Hu_2cc(ptr nonnull align 8 %i.b) ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0
   %i.e = extractvalue { ptr, i64 } %i.c, 1
-  %2 = inttoptr i64 %i.e to ptr
+  %4 = bitcast i64 %i.e to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink2 = phi ptr [ %i.d, %bb.b ], [ null, %bb.a ]
-  %.sink = phi ptr [ %2, %bb.b ], [ %1, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %2
+  %.sink2 = phi ptr [ %i.d, %bb.b ], [ null, %2 ]
+  %.sink = phi b64 [ %4, %bb.b ], [ %3, %2 ]
   store ptr %.sink2, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink, ptr %i.f, align 8
+  store b64 %.sink, ptr %i.f, align 8
   ret void
 }
 

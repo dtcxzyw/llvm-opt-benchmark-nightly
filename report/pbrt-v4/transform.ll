@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %"class.pbrt::SquareMatrix.0", align 4 ; 6 uses
   %5 = alloca %"class.pbrt::Transform", align 4   ; 4 uses
   %6 = alloca %"class.pbrt::Transform", align 8   ; 23 uses
-  %7 = alloca %"class.pbrt::Transform", align 4   ; 19 uses
+  %7 = alloca %"class.pbrt::Transform", align 4   ; 20 uses
   %8 = alloca %"class.pbrt::Transform", align 4   ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 264
   %i.b = load i8, ptr %i.a, align 4, !tbaa !65, !range !15, !noundef !16
@@ -445,10 +445,11 @@ _ZN4pbrt5SlerpEfNS_10QuaternionES0_.exit:         ; preds = %_ZN4pbrt9SinXOverXE
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 112
   store <4 x float> <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 1.000000e+00>, ptr %.sroa.15.0..sroa_idx.i, align 8, !tbaa !9, !alias.scope !142
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #28
-  %i.da = getelementptr inbounds nuw i8, ptr %7, i64 40
-  %i.db = getelementptr inbounds nuw i8, ptr %7, i64 44
-  %i.dc = getelementptr inbounds nuw i8, ptr %7, i64 60
-  %i.dd = getelementptr inbounds nuw i8, ptr %7, i64 64
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 40
+  %i.da = getelementptr inbounds nuw i8, ptr %7, i64 44
+  %i.db = getelementptr inbounds nuw i8, ptr %7, i64 60
+  %i.dc = getelementptr inbounds nuw i8, ptr %7, i64 64
+  %i.dd = getelementptr inbounds nuw i8, ptr %7, i64 68
   %i.de = getelementptr inbounds nuw i8, ptr %7, i64 76
   store i32 0, ptr %i.de, align 4
   %i.df = getelementptr inbounds nuw i8, ptr %7, i64 88
@@ -505,17 +506,18 @@ _ZN4pbrt5SlerpEfNS_10QuaternionES0_.exit:         ; preds = %_ZN4pbrt9SinXOverXE
   %i.fa = shufflevector <4 x float> <float 1.000000e+00, float poison, float 1.000000e+00, float poison>, <4 x float> %i.ez, <4 x i32> <i32 0, i32 5, i32 2, i32 poison>
   %i.fb = insertelement <4 x float> %i.fa, float %i.em, i64 3
   %i.fc = fsub <4 x float> %i.fb, %i.ey           ; 2 uses
+  %10 = extractelement <4 x float> %i.fc, i64 0
+  store float %10, ptr %i.dc, align 4, !tbaa !11
   %i.fd = shufflevector <4 x float> %i.ey, <4 x float> poison, <2 x i32> <i32 poison, i32 1>
   %i.fe = insertelement <2 x float> %i.fd, float %i.en, i64 0
   %i.ff = fadd <2 x float> %i.el, %i.fe
-  %9 = shufflevector <4 x float> %i.fc, <4 x float> poison, <8 x i32> <i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
   %i.fg = shufflevector <2 x float> %i.ff, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.fh = shufflevector <4 x float> %i.fc, <4 x float> %i.fg, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 poison, i32 poison>
   %i.fi = shufflevector <8 x float> %i.fh, <8 x float> <float poison, float poison, float poison, float 1.000000e+00, float poison, float poison, float poison, float 1.000000e+00>, <8 x i32> <i32 0, i32 1, i32 4, i32 11, i32 5, i32 2, i32 3, i32 15> ; 2 uses
-  %i.fj = fmul <8 x float> %i.fi, <float 1.000000e+00, float 2.000000e+00, float 2.000000e+00, float 0.000000e+00, float 2.000000e+00, float 1.000000e+00, float 2.000000e+00, float 0.000000e+00> ; 3 uses
+  %i.fj = fmul <8 x float> %i.fi, <float poison, float 2.000000e+00, float 2.000000e+00, float 0.000000e+00, float 2.000000e+00, float poison, float 2.000000e+00, float 0.000000e+00> ; 3 uses
   %i.fk = shufflevector <8 x float> %i.fi, <8 x float> %i.fj, <8 x i32> <i32 0, i32 9, i32 10, i32 11, i32 12, i32 5, i32 14, i32 15> ; 2 uses
-  %10 = shufflevector <8 x float> %9, <8 x float> %i.fj, <2 x i32> <i32 0, i32 12>
-  store <2 x float> %10, ptr %i.dd, align 4, !tbaa !11
+  %11 = extractelement <8 x float> %i.fj, i64 4
+  store float %11, ptr %i.dd, align 4, !tbaa !11
   %i.fl = extractelement <2 x float> %i.el, i64 0
   %i.fm = fsub float %i.fl, %i.en
   %i.fn = fmul float %i.fm, 2.000000e+00          ; 2 uses
@@ -536,9 +538,9 @@ _ZN4pbrt5SlerpEfNS_10QuaternionES0_.exit:         ; preds = %_ZN4pbrt9SinXOverXE
   store float %i.fn, ptr %.sroa.11.0..sroa_idx.i56, align 4, !tbaa !9
   %.sroa.12.0..sroa_idx.i57 = getelementptr inbounds nuw i8, ptr %7, i64 36
   store float %i.fq, ptr %.sroa.12.0..sroa_idx.i57, align 4, !tbaa !9
-  store float %i.fu, ptr %i.da, align 4, !tbaa !9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.db, i8 0, i64 16, i1 false), !tbaa !9
-  store float 1.000000e+00, ptr %i.dc, align 4, !tbaa !9
+  store float %i.fu, ptr %9, align 4, !tbaa !9
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.da, i8 0, i64 16, i1 false), !tbaa !9
+  store float 1.000000e+00, ptr %i.db, align 4, !tbaa !9
   call void @_ZNK4pbrt9TransformmlERKS0_(ptr dead_on_unwind nonnull writable sret(%"class.pbrt::Transform") align 4 %5, ptr noundef nonnull align 4 dereferenceable(128) %6, ptr noundef nonnull align 4 dereferenceable(128) %7)
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #28
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(128) %8, ptr noundef nonnull align 4 dereferenceable(64) %4, i64 64, i1 false), !tbaa.struct !17

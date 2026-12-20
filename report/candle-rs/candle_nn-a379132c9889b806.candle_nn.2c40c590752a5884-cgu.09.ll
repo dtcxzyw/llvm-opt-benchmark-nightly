@@ -202,26 +202,27 @@ bb.a:
   call void @_RINvMs1_NtCsltEA4u8Pgfu_11candle_core6tensorNtB6_6Tensor3newdECs3NyA1pFSltE_9candle_nn(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.a, double noundef %1, ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) @2)
   %i.b = load i64, ptr %i.a, align 8, !range !10, !noundef !5 ; 2 uses
   %.not = icmp eq i64 %i.b, -1
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8                ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %.sroa.410.0.copyload15 = load b64, ptr %i.c, align 8
   %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(64) %.sroa.511.0..sroa_idx, i64 64, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
+  %2 = load ptr, ptr %i.c, align 8, !nonnull !5, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   store ptr %2, ptr %i.d, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sroa.410.0.copyload.sink = phi ptr [ inttoptr (i64 1 to ptr), %bb.c ], [ %2, %bb.b ]
+  %.sroa.410.0.copyload.sink = phi b64 [ 1, %bb.c ], [ %.sroa.410.0.copyload15, %bb.b ]
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.410.0.copyload.sink, ptr %i.e, align 8
+  store b64 %.sroa.410.0.copyload.sink, ptr %i.e, align 8
   store i64 %i.b, ptr %0, align 8
   ret void
 }
@@ -234,26 +235,27 @@ bb.a:
   call void @_RINvMs1_NtCsltEA4u8Pgfu_11candle_core6tensorNtB6_6Tensor3newfECs3NyA1pFSltE_9candle_nn(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.a, float noundef %1, ptr noalias nofree noundef readonly captures(address, read_provenance) dereferenceable(1) @2)
   %i.b = load i64, ptr %i.a, align 8, !range !10, !noundef !5 ; 2 uses
   %.not = icmp eq i64 %i.b, -1
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8                ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %.sroa.410.0.copyload15 = load b64, ptr %i.c, align 8
   %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(64) %.sroa.511.0..sroa_idx, i64 64, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
+  %2 = load ptr, ptr %i.c, align 8, !nonnull !5, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   store ptr %2, ptr %i.d, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sroa.410.0.copyload.sink = phi ptr [ inttoptr (i64 1 to ptr), %bb.c ], [ %2, %bb.b ]
+  %.sroa.410.0.copyload.sink = phi b64 [ 1, %bb.c ], [ %.sroa.410.0.copyload15, %bb.b ]
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.410.0.copyload.sink, ptr %i.e, align 8
+  store b64 %.sroa.410.0.copyload.sink, ptr %i.e, align 8
   store i64 %i.b, ptr %0, align 8
   ret void
 }

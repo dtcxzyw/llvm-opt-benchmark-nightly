@@ -202,12 +202,14 @@ bb.ax:                                            ; preds = %bb.aw
   br label %_ZNSt6vectorIN6duckdb13ColumnBindingESaIS1_EED2Ev.exit
 
 bb.ay:                                            ; preds = %._crit_edge
+  %14 = ptrtoint ptr %i.y to i64
+  %15 = bitcast i64 %14 to b64
   store ptr null, ptr %4, align 8, !tbaa !318
   br label %bb.az
 
 bb.az:                                            ; preds = %._crit_edge, %bb.ay
-  %.sink = phi ptr [ %i.y, %bb.ay ], [ null, %._crit_edge ]
-  store ptr %.sink, ptr %0, align 8, !tbaa !318
+  %.sink = phi b64 [ %15, %bb.ay ], [ 0, %._crit_edge ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !318
   %i.fd = load ptr, ptr %7, align 8, !tbaa !97    ; 2 uses
   %.not.i.i.i60 = icmp eq ptr %i.fd, null
   br i1 %.not.i.i.i60, label %_ZNSt6vectorIN6duckdb13ColumnBindingESaIS1_EED2Ev.exit61, label %bb.ba

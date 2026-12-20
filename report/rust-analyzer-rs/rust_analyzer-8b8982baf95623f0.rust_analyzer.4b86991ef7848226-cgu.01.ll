@@ -205,6 +205,8 @@ bb.fk:                                            ; preds = %bb.ff, %bb.fa
   %.sroa.519.0.i.i.i.i = select i1 %.not56.i.i.i.i, i8 undef, i8 %.val97.i.i.i.i
   %.not53.i.i.i.i = icmp eq i8 %i.ma, -1
   %.sroa.515.0.i.i.i.i = select i1 %.not53.i.i.i.i, i8 undef, i8 %.val93.i.i.i.i
+  %3 = shufflevector <8 x i8> %i.kc, <8 x i8> poison, <4 x i32> <i32 0, i32 2, i32 4, i32 6>
+  %4 = icmp eq <4 x i8> %3, splat (i8 -1)
   %.not58.i.i.i.i = icmp eq i8 %i.mm, 2           ; 2 uses
   %.sroa.038.0.extract.trunc.i.i.i.i = trunc i32 %.val99.i.i.i.i to i8
   %.sroa.021.0.i.i.i.i = select i1 %.not58.i.i.i.i, i8 2, i8 %.sroa.038.0.extract.trunc.i.i.i.i
@@ -277,9 +279,9 @@ bb.fk:                                            ; preds = %bb.ff, %bb.fa
   %.sroa.2480.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bw, i64 725
   store i24 %.sroa.5.sroa.0.0.i.i.i.i, ptr %.sroa.2480.0..sroa_idx.i.i.i, align 1, !noalias !2831
   %.sroa.2581.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bw, i64 728
-  %3 = icmp eq <8 x i8> %i.kc, splat (i8 -1)
-  %4 = shufflevector <8 x i1> %3, <8 x i1> <i1 false, i1 poison, i1 false, i1 poison, i1 false, i1 poison, i1 false, i1 poison>, <8 x i32> <i32 8, i32 0, i32 10, i32 2, i32 12, i32 4, i32 14, i32 6>
-  %i.pz = select <8 x i1> %4, <8 x i8> <i8 poison, i8 undef, i8 poison, i8 undef, i8 poison, i8 undef, i8 poison, i8 undef>, <8 x i8> %i.kc
+  %5 = shufflevector <4 x i1> %4, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
+  %6 = shufflevector <8 x i1> %5, <8 x i1> <i1 false, i1 poison, i1 false, i1 poison, i1 false, i1 poison, i1 false, i1 poison>, <8 x i32> <i32 8, i32 0, i32 10, i32 1, i32 12, i32 2, i32 14, i32 3>
+  %i.pz = select <8 x i1> %6, <8 x i8> <i8 poison, i8 undef, i8 poison, i8 undef, i8 poison, i8 undef, i8 poison, i8 undef>, <8 x i8> %i.kc
   store <8 x i8> %i.pz, ptr %.sroa.2581.0..sroa_idx.i.i.i, align 8, !noalias !2831
   %.sroa.33.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bw, i64 736
   store i8 %i.ma, ptr %.sroa.33.0..sroa_idx.i.i.i, align 8, !noalias !2831

@@ -202,31 +202,36 @@ _RNvMNtCsexYYUdYSQU6_5alloc6stringNtB2_6String8push_str.exit: ; preds = %bb.a, %
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvXs_NtNtNtCsdc6yCHiM2ZJ_4pyo311conversions3std5sliceRShNtNtBa_10conversion12FromPyObject7extract(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 24)) %0, ptr noundef nonnull %1) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 5 uses
+  %i.a = alloca [16 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @_RINvNvMsb_NtCsdc6yCHiM2ZJ_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types5bytes7PyBytesEBa_(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noundef nonnull %1)
   %i.b = load ptr, ptr %i.a, align 8, !noundef !4 ; 2 uses
   %.not = icmp eq ptr %i.b, null
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8, !nonnull !4, !noundef !4 ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  br i1 %.not, label %bb.b, label %bb.c
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  br i1 %.not, label %bb.b, label %2
 
-bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { ptr, i64 } @_RNvMs0_NtNtCsdc6yCHiM2ZJ_4pyo35types5bytesINtNtB9_8instance8BorrowedNtB5_7PyBytesE8as_bytes(ptr noundef nonnull %2) ; 2 uses
-  %i.e = extractvalue { ptr, i64 } %i.d, 0
-  %i.f = extractvalue { ptr, i64 } %i.d, 1
-  %3 = inttoptr i64 %i.f to ptr
+2:                                                ; preds = %bb.a
+  %3 = load b64, ptr %i.c, align 8, !noundef !4
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink2 = phi ptr [ %i.e, %bb.b ], [ %i.b, %bb.a ]
-  %.sink = phi ptr [ %3, %bb.b ], [ %2, %bb.a ]
-  %storemerge = phi i64 [ 0, %bb.b ], [ 1, %bb.a ]
+bb.b:                                             ; preds = %bb.a
+  %4 = load ptr, ptr %i.c, align 8, !nonnull !4, !noundef !4
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
+  %i.d = tail call { ptr, i64 } @_RNvMs0_NtNtCsdc6yCHiM2ZJ_4pyo35types5bytesINtNtB9_8instance8BorrowedNtB5_7PyBytesE8as_bytes(ptr noundef nonnull %4) ; 2 uses
+  %i.e = extractvalue { ptr, i64 } %i.d, 0
+  %i.f = extractvalue { ptr, i64 } %i.d, 1
+  %5 = bitcast i64 %i.f to b64
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %2
+  %.sink2 = phi ptr [ %i.e, %bb.b ], [ %i.b, %2 ]
+  %.sink = phi b64 [ %5, %bb.b ], [ %3, %2 ]
+  %storemerge = phi i64 [ 0, %bb.b ], [ 1, %2 ]
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink2, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.h, align 8
+  store b64 %.sink, ptr %i.h, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }

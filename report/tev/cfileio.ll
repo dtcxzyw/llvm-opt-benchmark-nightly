@@ -205,7 +205,7 @@ bb.fw:                                            ; preds = %bb.fr
 fits_get_token2.exit.thread:                      ; preds = %fits_get_token2.exit, %.thread531.thread, %._crit_edge.i, %bb.y
   %.0221651 = phi i32 [ %.0221693, %bb.y ], [ %.5226569, %.thread531.thread ], [ %.0221693, %._crit_edge.i ], [ %.0221693, %fits_get_token2.exit ]
   %.0218632 = phi i32 [ %.0218694, %bb.y ], [ %.2220571, %.thread531.thread ], [ %.0218694, %._crit_edge.i ], [ %.0218694, %fits_get_token2.exit ]
-  %.0215612 = phi ptr [ %.0215695, %bb.y ], [ %.6573, %.thread531.thread ], [ %.0215695, %._crit_edge.i ], [ %.0215695, %fits_get_token2.exit ] ; 4 uses
+  %.0215612 = phi ptr [ %.0215695, %bb.y ], [ %.6573, %.thread531.thread ], [ %.0215695, %._crit_edge.i ], [ %.0215695, %fits_get_token2.exit ] ; 5 uses
   %.1477506 = phi ptr [ null, %bb.y ], [ null, %.thread531.thread ], [ null, %._crit_edge.i ], [ %i.cg, %fits_get_token2.exit ] ; 5 uses
   %i.my = icmp ne i32 %.0218632, 0
   %i.mz = icmp eq i32 %.0221651, 0
@@ -237,16 +237,23 @@ bb.fx:                                            ; preds = %.lr.ph709
 bb.fy:                                            ; preds = %bb.fx
   call void @ffpmsg(ptr noundef nonnull @.str.93) #28
   call void @ffpmsg(ptr noundef %.1477506) #28
-  call void @free(ptr noundef nonnull %.0215612) #28
-  %4 = load ptr, ptr %i.k, align 8, !tbaa !50     ; 2 uses
-  %.not290.a = icmp eq ptr %4, null
-  br i1 %.not290.a, label %bb.ga, label %bb.fz
+  %.not290.a = icmp eq ptr %.0215612, null
+  br i1 %.not290.a, label %5, label %4
 
-bb.fz:                                            ; preds = %bb.fy
-  call void @free(ptr noundef nonnull %4) #28
+4:                                                ; preds = %bb.fy
+  call void @free(ptr noundef nonnull %.0215612) #28
+  br label %5
+
+5:                                                ; preds = %4, %bb.fy
+  %6 = load ptr, ptr %i.k, align 8, !tbaa !50     ; 2 uses
+  %.not290 = icmp eq ptr %6, null
+  br i1 %.not290, label %bb.ga, label %bb.fz
+
+bb.fz:                                            ; preds = %5
+  call void @free(ptr noundef nonnull %6) #28
   br label %bb.ga
 
-bb.ga:                                            ; preds = %bb.fz, %bb.fy
+bb.ga:                                            ; preds = %bb.fz, %5
   %.not291 = icmp eq ptr %.1477506, null
   br i1 %.not291, label %bb.gc, label %bb.gb
 
@@ -261,13 +268,13 @@ bb.gc:                                            ; preds = %bb.gb, %bb.ga
 bb.gd:                                            ; preds = %.lr.ph709, %bb.fx
   %indvars.iv.next = add nsw i64 %indvars.iv, -1
   %i.nl = icmp sgt i64 %indvars.iv, 1
-  br i1 %i.nl, label %.lr.ph709, label %.loopexit.thread893, !llvm.loop !121
+  br i1 %i.nl, label %.lr.ph709, label %.loopexit, !llvm.loop !121
 
-.loopexit:                                        ; preds = %fits_get_token2.exit.thread
+.loopexit:                                        ; preds = %bb.gd, %fits_get_token2.exit.thread
   %.not292 = icmp eq ptr %.0215612, null
   br i1 %.not292, label %.loopexit.thread, label %.loopexit.thread893
 
-.loopexit.thread893:                              ; preds = %bb.gd, %.loopexit
+.loopexit.thread893:                              ; preds = %.loopexit
   call void @free(ptr noundef nonnull %.0215612) #28
   br label %.loopexit.thread
 

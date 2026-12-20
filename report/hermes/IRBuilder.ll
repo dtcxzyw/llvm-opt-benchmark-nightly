@@ -202,9 +202,10 @@ define hidden void @_ZN6hermes9IRBuilder17setInsertionBlockEPNS_10BasicBlockE(pt
 bb.a:
   %.not = icmp eq ptr %1, null
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %spec.select = select i1 %.not, ptr null, ptr %i.a
+  %2 = bitcast ptr %i.a to b64
+  %.sink4 = select i1 %.not, b64 0, b64 %2
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %spec.select, ptr %i.b, align 8
+  store b64 %.sink4, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %1, ptr %i.c, align 8, !tbaa !55
   ret void

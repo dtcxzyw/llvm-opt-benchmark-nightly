@@ -205,9 +205,9 @@ bb.av:                                            ; preds = %bb.at
           to label %bb.ay unwind label %.body.i.i.i.i.i.i.i, !noalias !1391
 
 bb.aw:                                            ; preds = %bb.at
+  %1 = ptrtoint ptr %i.ej to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1398
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1391
-  %1 = ptrtoint ptr %i.ej to i64
   %i.ez = insertelement <2 x i64> <i64 poison, i64 undef>, i64 %1, i64 0
   br label %bb.ax
 
@@ -610,9 +610,9 @@ bb.ae:                                            ; preds = %bb.ac
           to label %bb.ah unwind label %.body.i.i.i, !noalias !4248
 
 bb.af:                                            ; preds = %bb.ac
+  %4 = ptrtoint ptr %i.cz to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4255
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !4224
-  %4 = ptrtoint ptr %i.cz to i64
   %i.dp = insertelement <2 x i64> <i64 poison, i64 undef>, i64 %4, i64 0
   br label %bb.ag
 
@@ -1015,12 +1015,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.m = call noundef nonnull ptr @_ZN4zstd14map_error_code17hbea915cc59164225E(i64 noundef %.sroa.5.0.i)
-  %6 = ptrtoint ptr %i.m to i64
+  %6 = bitcast ptr %i.m to b64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.n = load i64, ptr %i.d, align 8, !noundef !12
   %i.o = call noundef i64 @"_ZN9zstd_safe18OutBuffer$LT$C$GT$3pos17ha1150b54b03dabbeE"(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.a)
+  %7 = bitcast i64 %.sroa.5.0.i to b64
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %i.n, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.55.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1028,12 +1029,12 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sroa.5.0.i.sink = phi i64 [ %6, %bb.b ], [ %.sroa.5.0.i, %bb.c ]
+  %.sroa.5.0.i.sink = phi b64 [ %6, %bb.b ], [ %7, %bb.c ]
   %.sink = phi i64 [ 1, %bb.b ], [ 0, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.5.0.i.sink, ptr %i.p, align 8
+  store b64 %.sroa.5.0.i.sink, ptr %i.p, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -1436,9 +1437,9 @@ bb.aw:                                            ; preds = %bb.au
           to label %bb.az unwind label %.body.i.i.i, !noalias !11978
 
 bb.ax:                                            ; preds = %bb.au
+  %1 = ptrtoint ptr %i.ei to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !11986
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !11985
-  %1 = ptrtoint ptr %i.ei to i64
   %i.ey = insertelement <2 x i64> <i64 poison, i64 undef>, i64 %1, i64 0
   br label %bb.ay
 

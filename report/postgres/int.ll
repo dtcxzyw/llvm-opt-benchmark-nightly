@@ -202,7 +202,7 @@ is_funcclause.exit:                               ; preds = %bb.b
 
 list_length.exit.a:                               ; preds = %is_funcclause.exit
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 32
-  %i.k = load ptr, ptr %i.j, align 8              ; 2 uses
+  %i.k = load ptr, ptr %i.j, align 8              ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = getelementptr i8, ptr %i.k, i64 16       ; 3 uses
@@ -214,12 +214,16 @@ list_length.exit.a:                               ; preds = %is_funcclause.exit
   %i.r = getelementptr inbounds nuw i8, ptr %.val39, i64 8
   %i.s = load ptr, ptr %i.r, align 8
   %i.t = tail call ptr @estimate_expression_value(ptr noundef %i.q, ptr noundef %i.s) #11 ; 3 uses
+  %.not.i41 = icmp eq ptr %i.k, null
+  br i1 %.not.i41, label %bb.d, label %list_length.exit
+
+list_length.exit:                                 ; preds = %list_length.exit.a
   %1 = getelementptr inbounds nuw i8, ptr %i.k, i64 4
   %2 = load i32, ptr %1, align 4
   %3 = icmp sgt i32 %2, 2
   br i1 %3, label %bb.c, label %bb.d
 
-bb.c:                                             ; preds = %list_length.exit.a
+bb.c:                                             ; preds = %list_length.exit
   %i.u = load ptr, ptr %i.l, align 8
   %.val = load ptr, ptr %i.n, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %.val, i64 16
@@ -227,8 +231,8 @@ bb.c:                                             ; preds = %list_length.exit.a
   %i.x = tail call ptr @estimate_expression_value(ptr noundef %i.u, ptr noundef %i.w) #11
   br label %bb.d
 
-bb.d:                                             ; preds = %list_length.exit.a, %bb.c
-  %.0 = phi ptr [ %i.x, %bb.c ], [ null, %list_length.exit.a ] ; 5 uses
+bb.d:                                             ; preds = %list_length.exit.a, %list_length.exit, %bb.c
+  %.0 = phi ptr [ %i.x, %bb.c ], [ null, %list_length.exit ], [ null, %list_length.exit.a ] ; 5 uses
   %i.y = load i32, ptr %i.p, align 4
   %i.z = icmp ne i32 %i.y, 7                      ; 3 uses
   br i1 %i.z, label %bb.f, label %bb.e

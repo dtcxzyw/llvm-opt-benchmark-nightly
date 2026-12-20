@@ -205,9 +205,10 @@ bb.a:
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2552
   store float %i.bp, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !149
   %.sroa.617.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2556
-  %1 = shufflevector <4 x float> %i.bm, <4 x float> poison, <2 x i32> <i32 poison, i32 3>
-  %2 = insertelement <2 x float> %1, float 0.000000e+00, i64 0
-  store <2 x float> %2, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  store float 0.000000e+00, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 2560
+  %2 = extractelement <4 x float> %i.bm, i64 3
+  store float %2, ptr %1, align 8, !tbaa !149
   %.sroa.918.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2564
   store float %i.br, ptr %.sroa.918.16..sroa_idx.i, align 4, !tbaa !149
   %.sroa.10.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2568
@@ -610,11 +611,11 @@ bb.e:                                             ; preds = %bb.e, %._crit_edge.
   %niter79.ncmp.1 = icmp eq i64 %niter79.next.1, %unroll_iter78
   br i1 %niter79.ncmp.1, label %.split.us.loopexit.unr-lcssa, label %bb.e, !llvm.loop !214
 
-._crit_edge:                                      ; preds = %.loopexit
+._crit_edge:                                      ; preds = %.split.us, %.loopexit
   %.not.i.i.i25.not = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i25.not, label %_ZN20btAlignedObjectArrayI9btVector3ED2Ev.exit, label %._crit_edge.thread50
 
-._crit_edge.thread50:                             ; preds = %.split.us, %._crit_edge
+._crit_edge.thread50:                             ; preds = %._crit_edge
   invoke void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %i.j)
           to label %_ZN20btAlignedObjectArrayI9btVector3ED2Ev.exit unwind label %bb.f
 
@@ -687,7 +688,7 @@ bb.g:                                             ; preds = %bb.b
   %i.ed = load i32, ptr %i.e, align 4, !tbaa !140
   %i.ee = sext i32 %i.ed to i64
   %i.ef = icmp slt i64 %indvars.iv.next44, %i.ee
-  br i1 %i.ef, label %.preheader, label %._crit_edge.thread50, !llvm.loop !215
+  br i1 %i.ef, label %.preheader, label %._crit_edge, !llvm.loop !215
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1090,9 +1091,10 @@ bb.a:
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2552
   store float %i.bw, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !149
   %.sroa.617.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2556
-  %3 = shufflevector <4 x float> %i.bt, <4 x float> poison, <2 x i32> <i32 poison, i32 3>
-  %4 = insertelement <2 x float> %3, float 0.000000e+00, i64 0
-  store <2 x float> %4, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  store float 0.000000e+00, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 2560
+  %4 = extractelement <4 x float> %i.bt, i64 3
+  store float %4, ptr %3, align 8, !tbaa !149
   %.sroa.918.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2564
   store float %i.by, ptr %.sroa.918.16..sroa_idx.i, align 4, !tbaa !149
   %.sroa.10.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2568
@@ -1321,9 +1323,10 @@ scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.blo
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2552
   store float %i.bx, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !149
   %.sroa.617.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2556
-  %3 = shufflevector <4 x float> %i.bu, <4 x float> poison, <2 x i32> <i32 poison, i32 3>
-  %4 = insertelement <2 x float> %3, float 0.000000e+00, i64 0
-  store <2 x float> %4, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  store float 0.000000e+00, ptr %.sroa.617.0..sroa_idx.i, align 4, !tbaa !149
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 2560
+  %4 = extractelement <4 x float> %i.bu, i64 3
+  store float %4, ptr %3, align 8, !tbaa !149
   %.sroa.918.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2564
   store float %i.bz, ptr %.sroa.918.16..sroa_idx.i, align 4, !tbaa !149
   %.sroa.10.16..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 2568

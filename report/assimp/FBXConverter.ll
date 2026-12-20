@@ -205,7 +205,7 @@ _ZN6Assimp3FBX21SkeletonBoneContainerD2Ev.exit:   ; preds = %_ZNSt3mapIP6aiMeshP
 
 bb.bk:                                            ; preds = %._crit_edge745, %bb.aw, %bb.ax, %_ZN6Assimp3FBX21SkeletonBoneContainerD2Ev.exit, %bb.av
   %i.si = invoke noundef nonnull align 8 dereferenceable(56) ptr @_ZNK6Assimp3FBX8Geometry14GetBlendShapesEv(ptr noundef nonnull align 8 dereferenceable(120) %1)
-          to label %bb.bl unwind label %13
+          to label %bb.bl unwind label %17
 
 bb.bl:                                            ; preds = %bb.bk
   %i.sj = getelementptr inbounds nuw i8, ptr %i.si, i64 16
@@ -608,7 +608,7 @@ bb.di:                                            ; preds = %._crit_edge660
   %i.abp = icmp ugt i64 %i.sz, 2305843009213693951
   %i.abq = select i1 %i.abp, i64 -1, i64 %i.sy
   %i.abr = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.abq) #30
-          to label %.lr.ph666.preheader unwind label %13
+          to label %.lr.ph666.preheader unwind label %17
 
 .lr.ph666.preheader:                              ; preds = %bb.di
   %i.abs = getelementptr inbounds nuw i8, ptr %i.h, i64 1272 ; 6 uses
@@ -652,16 +652,9 @@ bb.di:                                            ; preds = %._crit_edge660
   %niter1046.ncmp.3 = icmp eq i64 %niter1046.next.3, %unroll_iter1045
   br i1 %niter1046.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.lr.ph666, !llvm.loop !508
 
-13:                                               ; preds = %bb.bk, %bb.di
-  %.sroa.0363.3 = phi ptr [ null, %bb.bk ], [ %.sroa.0363.1.lcssa, %bb.di ]
-  %.sroa.16.3 = phi ptr [ null, %bb.bk ], [ %.sroa.16.1.lcssa, %bb.di ]
-  %14 = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.dk
-
 .loopexit.loopexit.unr-lcssa:                     ; preds = %.lr.ph666
   %lcmp.mod1043.not = icmp eq i64 %xtraiter1041, 0
-  br i1 %lcmp.mod1043.not, label %.loopexit, label %.lr.ph666.epil.preheader
+  br i1 %lcmp.mod1043.not, label %.loopexit.thread846, label %.lr.ph666.epil.preheader
 
 .lr.ph666.epil.preheader:                         ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph666.preheader
   %.0664.epil.init = phi i64 [ 0, %.lr.ph666.preheader ], [ %i.acn, %.loopexit.loopexit.unr-lcssa ]
@@ -680,9 +673,23 @@ bb.di:                                            ; preds = %._crit_edge660
   %i.acs = add nuw i64 %.0664.epil, 1
   %epil.iter1042.next = add i64 %epil.iter1042, 1 ; 2 uses
   %epil.iter1042.cmp.not = icmp eq i64 %epil.iter1042.next, %xtraiter1041
-  br i1 %epil.iter1042.cmp.not, label %.loopexit, label %.lr.ph666.epil, !llvm.loop !509
+  br i1 %epil.iter1042.cmp.not, label %.loopexit.thread846, label %.lr.ph666.epil, !llvm.loop !509
 
-.loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph666.epil, %._crit_edge660
+.loopexit.thread846:                              ; preds = %.lr.ph666.epil, %.loopexit.loopexit.unr-lcssa
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %15 = load ptr, ptr %14, align 8
+  %16 = load ptr, ptr %13, align 8
+  br label %bb.dj
+
+17:                                               ; preds = %bb.bk, %bb.di
+  %.sroa.0363.3 = phi ptr [ null, %bb.bk ], [ %.sroa.0363.1.lcssa, %bb.di ]
+  %.sroa.16.3 = phi ptr [ null, %bb.bk ], [ %.sroa.16.1.lcssa, %bb.di ]
+  %18 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb.dk
+
+.loopexit:                                        ; preds = %._crit_edge660
   %i.act = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.acu = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.acv = load ptr, ptr %i.acu, align 8          ; 2 uses
@@ -690,15 +697,17 @@ bb.di:                                            ; preds = %._crit_edge660
   %.not.i.i.i332 = icmp eq ptr %.sroa.0363.1.lcssa, null
   br i1 %.not.i.i.i332, label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit, label %bb.dj
 
-bb.dj:                                            ; preds = %.loopexit
+bb.dj:                                            ; preds = %.loopexit.thread846, %.loopexit
+  %19 = phi ptr [ %16, %.loopexit.thread846 ], [ %i.acw, %.loopexit ]
+  %20 = phi ptr [ %15, %.loopexit.thread846 ], [ %i.acv, %.loopexit ]
   %i.acx = ptrtoint ptr %.sroa.16.1.lcssa to i64
   %i.acy = sub i64 %i.acx, %i.sx
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.0363.1.lcssa, i64 noundef %i.acy) #29
   br label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit
 
 _ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit:      ; preds = %.loopexit.thread, %.loopexit, %bb.dj
-  %i.acz = phi ptr [ %i.sn, %.loopexit.thread ], [ %i.acw, %.loopexit ], [ %i.acw, %bb.dj ]
-  %i.ada = phi ptr [ %i.sm, %.loopexit.thread ], [ %i.acv, %.loopexit ], [ %i.acv, %bb.dj ]
+  %i.acz = phi ptr [ %i.sn, %.loopexit.thread ], [ %i.acw, %.loopexit ], [ %19, %bb.dj ]
+  %i.ada = phi ptr [ %i.sm, %.loopexit.thread ], [ %i.acv, %.loopexit ], [ %20, %bb.dj ]
   %i.adb = ptrtoint ptr %i.ada to i64
   %i.adc = ptrtoint ptr %i.acz to i64
   %i.add = sub i64 %i.adb, %i.adc
@@ -707,10 +716,10 @@ _ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit:      ; preds = %.loopexit.thread, %
   %i.adg = add i32 %i.adf, -1
   ret i32 %i.adg
 
-bb.dk:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329, %bb.cn, %13
-  %.sroa.0363.4 = phi ptr [ %.sroa.0363.3, %13 ], [ %.sroa.0363.2632, %bb.cn ], [ %.sroa.0363.2632, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ] ; 3 uses
-  %.sroa.16.4 = phi ptr [ %.sroa.16.3, %13 ], [ %.sroa.16.2634, %bb.cn ], [ %.sroa.16.2634, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ]
-  %.pn238.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %14, %13 ], [ %i.vy, %bb.cn ], [ %.pn238.pn.pn.pn.pn.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ] ; 2 uses
+bb.dk:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329, %bb.cn, %17
+  %.sroa.0363.4 = phi ptr [ %.sroa.0363.3, %17 ], [ %.sroa.0363.2632, %bb.cn ], [ %.sroa.0363.2632, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ] ; 3 uses
+  %.sroa.16.4 = phi ptr [ %.sroa.16.3, %17 ], [ %.sroa.16.2634, %bb.cn ], [ %.sroa.16.2634, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ]
+  %.pn238.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %18, %17 ], [ %i.vy, %bb.cn ], [ %.pn238.pn.pn.pn.pn.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit329 ] ; 2 uses
   %.not.i.i.i333 = icmp eq ptr %.sroa.0363.4, null
   br i1 %.not.i.i.i333, label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit334, label %bb.dl
 
@@ -1113,7 +1122,7 @@ bb.co:                                            ; preds = %bb.cn
 
 bb.cp:                                            ; preds = %bb.co, %bb.cn
   %i.ni = invoke noundef nonnull align 8 dereferenceable(56) ptr @_ZNK6Assimp3FBX8Geometry14GetBlendShapesEv(ptr noundef nonnull align 8 dereferenceable(120) %1)
-          to label %bb.cq unwind label %10
+          to label %bb.cq unwind label %14
 
 bb.cq:                                            ; preds = %bb.cp
   %i.nj = getelementptr inbounds nuw i8, ptr %i.ni, i64 16
@@ -1516,7 +1525,7 @@ bb.eb:                                            ; preds = %._crit_edge657
   %i.uw = icmp ugt i64 %i.nu, 2305843009213693951
   %i.ux = select i1 %i.uw, i64 -1, i64 %i.nt
   %i.uy = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.ux) #30
-          to label %.lr.ph663.preheader unwind label %10
+          to label %.lr.ph663.preheader unwind label %14
 
 .lr.ph663.preheader:                              ; preds = %bb.eb
   %i.uz = getelementptr inbounds nuw i8, ptr %i.d, i64 1272 ; 6 uses
@@ -1560,16 +1569,9 @@ bb.eb:                                            ; preds = %._crit_edge657
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.lr.ph663, !llvm.loop !554
 
-10:                                               ; preds = %bb.cp, %bb.eb
-  %.sroa.0374.3 = phi ptr [ null, %bb.cp ], [ %.sroa.0374.1.lcssa, %bb.eb ]
-  %.sroa.16.3 = phi ptr [ null, %bb.cp ], [ %.sroa.16.1.lcssa, %bb.eb ]
-  %11 = landingpad { ptr, i32 }
-          cleanup
-  br label %bb.eg
-
 .loopexit.loopexit.unr-lcssa:                     ; preds = %.lr.ph663
   %lcmp.mod980.not = icmp eq i64 %xtraiter979, 0
-  br i1 %lcmp.mod980.not, label %.loopexit, label %.lr.ph663.epil.preheader
+  br i1 %lcmp.mod980.not, label %.loopexit.thread818, label %.lr.ph663.epil.preheader
 
 .lr.ph663.epil.preheader:                         ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph663.preheader
   %.0661.epil.init = phi i64 [ 0, %.lr.ph663.preheader ], [ %i.vu, %.loopexit.loopexit.unr-lcssa ]
@@ -1588,9 +1590,23 @@ bb.eb:                                            ; preds = %._crit_edge657
   %i.vz = add nuw i64 %.0661.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter979
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.lr.ph663.epil, !llvm.loop !555
+  br i1 %epil.iter.cmp.not, label %.loopexit.thread818, label %.lr.ph663.epil, !llvm.loop !555
 
-.loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph663.epil, %._crit_edge657
+.loopexit.thread818:                              ; preds = %.lr.ph663.epil, %.loopexit.loopexit.unr-lcssa
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %12 = load ptr, ptr %11, align 8
+  %13 = load ptr, ptr %10, align 8
+  br label %bb.ec
+
+14:                                               ; preds = %bb.cp, %bb.eb
+  %.sroa.0374.3 = phi ptr [ null, %bb.cp ], [ %.sroa.0374.1.lcssa, %bb.eb ]
+  %.sroa.16.3 = phi ptr [ null, %bb.cp ], [ %.sroa.16.1.lcssa, %bb.eb ]
+  %15 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb.eg
+
+.loopexit:                                        ; preds = %._crit_edge657
   %i.wa = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.wb = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.wc = load ptr, ptr %i.wb, align 8            ; 2 uses
@@ -1598,15 +1614,17 @@ bb.eb:                                            ; preds = %._crit_edge657
   %.not.i.i.i327 = icmp eq ptr %.sroa.0374.1.lcssa, null
   br i1 %.not.i.i.i327, label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit, label %bb.ec
 
-bb.ec:                                            ; preds = %.loopexit
+bb.ec:                                            ; preds = %.loopexit.thread818, %.loopexit
+  %16 = phi ptr [ %13, %.loopexit.thread818 ], [ %i.wd, %.loopexit ]
+  %17 = phi ptr [ %12, %.loopexit.thread818 ], [ %i.wc, %.loopexit ]
   %i.we = ptrtoint ptr %.sroa.16.1.lcssa to i64
   %i.wf = sub i64 %i.we, %i.ns
   call void @_ZdlPvm(ptr noundef nonnull %.sroa.0374.1.lcssa, i64 noundef %i.wf) #29
   br label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit
 
 _ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit:      ; preds = %.loopexit.thread, %.loopexit, %bb.ec
-  %i.wg = phi ptr [ %i.nn, %.loopexit.thread ], [ %i.wd, %.loopexit ], [ %i.wd, %bb.ec ]
-  %i.wh = phi ptr [ %i.nm, %.loopexit.thread ], [ %i.wc, %.loopexit ], [ %i.wc, %bb.ec ]
+  %i.wg = phi ptr [ %i.nn, %.loopexit.thread ], [ %i.wd, %.loopexit ], [ %16, %bb.ec ]
+  %i.wh = phi ptr [ %i.nm, %.loopexit.thread ], [ %i.wc, %.loopexit ], [ %17, %bb.ec ]
   %.sroa.0.0..sroa.0.0..sroa.0.0.753 = load ptr, ptr %.sroa.0, align 8 ; 3 uses
   %.not.i.i.i328 = icmp eq ptr %.sroa.0.0..sroa.0.0..sroa.0.0.753, null
   br i1 %.not.i.i.i328, label %_ZNSt6vectorI10aiVector3tIfESaIS1_EED2Ev.exit, label %bb.ed
@@ -1656,10 +1674,10 @@ _ZNSt6vectorIjSaIjEED2Ev.exit:                    ; preds = %_ZNSt3mapIjjSt4less
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #27
   ret i32 %i.wz
 
-bb.eg:                                            ; preds = %.loopexit.split-lp426.loopexit.split-lp, %.body318, %.loopexit.split-lp431.loopexit.split-lp, %10
-  %.sroa.0374.4 = phi ptr [ %.sroa.0374.3, %10 ], [ %.sroa.0374.2629, %.loopexit.split-lp431.loopexit.split-lp ], [ %.sroa.0374.2629, %.body318 ], [ %.sroa.0374.2629, %.loopexit.split-lp426.loopexit.split-lp ] ; 3 uses
-  %.sroa.16.4 = phi ptr [ %.sroa.16.3, %10 ], [ %.sroa.16.2631, %.loopexit.split-lp431.loopexit.split-lp ], [ %.sroa.16.2631, %.body318 ], [ %.sroa.16.2631, %.loopexit.split-lp426.loopexit.split-lp ]
-  %.pn253.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %11, %10 ], [ %lpad.loopexit.split-lp927, %.loopexit.split-lp431.loopexit.split-lp ], [ %.pn253.pn, %.body318 ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp426.loopexit.split-lp ] ; 2 uses
+bb.eg:                                            ; preds = %.loopexit.split-lp426.loopexit.split-lp, %.body318, %.loopexit.split-lp431.loopexit.split-lp, %14
+  %.sroa.0374.4 = phi ptr [ %.sroa.0374.3, %14 ], [ %.sroa.0374.2629, %.loopexit.split-lp431.loopexit.split-lp ], [ %.sroa.0374.2629, %.body318 ], [ %.sroa.0374.2629, %.loopexit.split-lp426.loopexit.split-lp ] ; 3 uses
+  %.sroa.16.4 = phi ptr [ %.sroa.16.3, %14 ], [ %.sroa.16.2631, %.loopexit.split-lp431.loopexit.split-lp ], [ %.sroa.16.2631, %.body318 ], [ %.sroa.16.2631, %.loopexit.split-lp426.loopexit.split-lp ]
+  %.pn253.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %15, %14 ], [ %lpad.loopexit.split-lp927, %.loopexit.split-lp431.loopexit.split-lp ], [ %.pn253.pn, %.body318 ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp426.loopexit.split-lp ] ; 2 uses
   %.not.i.i.i330 = icmp eq ptr %.sroa.0374.4, null
   br i1 %.not.i.i.i330, label %.body, label %bb.eh
 

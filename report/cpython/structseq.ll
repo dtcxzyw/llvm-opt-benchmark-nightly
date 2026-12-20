@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %initialize_members.
 
 bb.j:                                             ; preds = %bb.i, %count_members.exit
   %.0 = phi ptr [ %i.u, %bb.i ], [ null, %count_members.exit ] ; 2 uses
-  %i.bk = tail call i32 @_PyStaticType_InitBuiltin(ptr noundef %0, ptr noundef nonnull %1) #10
+  %i.bk = tail call i32 @_PyStaticType_InitBuiltin(ptr noundef %0, ptr noundef %1) #10
   %i.bl = icmp slt i32 %i.bk, 0
   br i1 %i.bl, label %bb.k, label %bb.l
 
@@ -215,8 +215,8 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.j
-  %i.bp = tail call ptr @_PyType_GetDict(ptr noundef nonnull %1) #10
-  %i.bq = tail call fastcc i32 @initialize_structseq_dict(ptr noundef nonnull %2, ptr noundef %i.bp, i64 noundef %.0.lcssa.i, i64 noundef %.2)
+  %i.bp = tail call ptr @_PyType_GetDict(ptr noundef %1) #10
+  %i.bq = tail call fastcc i32 @initialize_structseq_dict(ptr noundef %2, ptr noundef %i.bp, i64 noundef %.0.lcssa.i, i64 noundef %.2)
   %i.br = icmp slt i32 %i.bq, 0
   br i1 %i.br, label %bb.m, label %.thread
 
@@ -619,7 +619,7 @@ Py_XDECREF.exit:                                  ; preds = %bb.b, %bb.c, %bb.d,
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !109
 
 ._crit_edge:                                      ; preds = %Py_XDECREF.exit, %bb.a
-  tail call void @PyObject_GC_Del(ptr noundef nonnull %0) #10
+  tail call void @PyObject_GC_Del(ptr noundef %0) #10
   %i.o = getelementptr i8, ptr %.val, i64 168
   %.val13 = load i64, ptr %i.o, align 8, !tbaa !64
   %i.p = and i64 %.val13, 512
@@ -1022,12 +1022,14 @@ structseq_new_impl.exit:                          ; preds = %.loopexit.i, %bb.ax
 define internal i32 @structseq_traverse(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) #0 !guid !123 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8          ; 2 uses
-  %.val33 = load ptr, ptr %i.a, align 8, !tbaa !57 ; 3 uses
+  %.val33 = load ptr, ptr %i.a, align 8, !tbaa !57 ; 4 uses
   %i.b = getelementptr i8, ptr %.val33, i64 168
   %i.c = load i64, ptr %i.b, align 8, !tbaa !64
   %i.d = and i64 %i.c, 512
-  %.not.a = icmp eq i64 %i.d, 0
-  br i1 %.not.a, label %bb.c, label %bb.b
+  %.not = icmp eq i64 %i.d, 0
+  %.not.a = icmp eq ptr %.val33, null
+  %or.cond = or i1 %.not.a, %.not
+  br i1 %or.cond, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call i32 %1(ptr noundef nonnull %.val33, ptr noundef %2) #10 ; 2 uses
@@ -1144,7 +1146,7 @@ bb.a:
   br i1 %i.g, label %Py_DECREF.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.h = tail call ptr @_PyType_GetDict(ptr noundef nonnull %.val44) #10
+  %i.h = tail call ptr @_PyType_GetDict(ptr noundef %.val44) #10
   %i.i = tail call ptr @PyDict_GetItemWithError(ptr noundef %i.h, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 92536)) #10 ; 2 uses
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %bb.c, label %get_type_attr_as_size.exit
@@ -1297,7 +1299,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.j, label %Py_DECREF.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.k = tail call ptr @_PyType_GetDict(ptr noundef nonnull %.val56) #10
+  %i.k = tail call ptr @_PyType_GetDict(ptr noundef %.val56) #10
   %i.l = tail call ptr @PyDict_GetItemWithError(ptr noundef %i.k, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 92536)) #10 ; 2 uses
   %i.m = icmp eq ptr %i.l, null
   br i1 %i.m, label %bb.e, label %get_type_attr_as_size.exit

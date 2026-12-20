@@ -202,24 +202,27 @@ bb.y:                                             ; preds = %bb.v, %bb.u, %bb.t,
 
 .thread213.i:                                     ; preds = %..thread213_crit_edge.i, %.split.i
   %i.bh = phi ptr [ %.pre.i, %..thread213_crit_edge.i ], [ %.val.i, %.split.i ]
-  %.0136204216.i = phi ptr [ %.0.i190.i, %..thread213_crit_edge.i ], [ %i.ap, %.split.i ] ; 3 uses
+  %.0136204216.i = phi ptr [ %.0.i190.i, %..thread213_crit_edge.i ], [ %i.ap, %.split.i ] ; 2 uses
   %.not.i191.i = icmp eq ptr %i.bh, null
-  br i1 %.not.i191.i, label %bb.z, label %mev_pollset_diff.exit
+  br i1 %.not.i191.i, label %mev_sh_entry_conn_add.exit.thread.i, label %mev_pollset_diff.exit
+
+mev_sh_entry_conn_add.exit.thread.i:              ; preds = %.thread213.i
+  %4 = getelementptr inbounds nuw i8, ptr %.0136204216.i, i64 48
+  store ptr %2, ptr %4, align 8, !tbaa !97
+  br label %bb.z
 
 .thread206.i:                                     ; preds = %bb.y, %bb.x
   %.0136204210.i = phi ptr [ %.0.i190.i, %bb.y ], [ %i.ap, %bb.x ] ; 2 uses
   %.val188.i = load i32, ptr %i.v, align 8, !tbaa !110
   %i.bi = call zeroext i1 @Curl_uint32_spbset_add(ptr noundef nonnull %.0136204210.i, i32 noundef %.val188.i) #4
-  br i1 %i.bi, label %.thread218.i, label %mev_pollset_diff.exit
+  br i1 %i.bi, label %bb.z, label %mev_pollset_diff.exit
 
-bb.z:                                             ; preds = %.thread213.i
-  %4 = getelementptr inbounds nuw i8, ptr %.0136204216.i, i64 48
-  store ptr %2, ptr %4, align 8, !tbaa !97
+bb.z:                                             ; preds = %.thread206.i, %mev_sh_entry_conn_add.exit.thread.i
+  %.not179211.i = phi i1 [ false, %mev_sh_entry_conn_add.exit.thread.i ], [ true, %.thread206.i ] ; 2 uses
+  %.0136204209.i = phi ptr [ %.0136204216.i, %mev_sh_entry_conn_add.exit.thread.i ], [ %.0136204210.i, %.thread206.i ] ; 7 uses
   br i1 %.not175.i, label %mev_sh_entry_conn_add.exit.i, label %.thread218.i
 
-.thread218.i:                                     ; preds = %bb.z, %.thread206.i
-  %.0136204209223.i = phi ptr [ %.0136204216.i, %bb.z ], [ %.0136204210.i, %.thread206.i ] ; 6 uses
-  %.not179211222.i = phi i1 [ false, %bb.z ], [ true, %.thread206.i ] ; 2 uses
+.thread218.i:                                     ; preds = %bb.z
   %i.bj = load i64, ptr %i.y, align 1
   %i.bk = and i64 %i.bj, 536870912
   %.not181.i = icmp eq i64 %i.bk, 0
@@ -245,8 +248,8 @@ bb.ac:                                            ; preds = %bb.aa
   br i1 %.old3.i, label %bb.ad, label %mev_sh_entry_conn_add.exit.i
 
 bb.ad:                                            ; preds = %bb.ac, %bb.ab
-  %i.br = select i1 %.not179211222.i, ptr @.str.6, ptr @.str.5
-  br i1 %.not179211222.i, label %bb.af, label %bb.ae
+  %i.br = select i1 %.not179211.i, ptr @.str.6, ptr @.str.5
+  br i1 %.not179211.i, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
   %i.bs = load i64, ptr %i.aa, align 8, !tbaa !116
@@ -259,8 +262,8 @@ bb.af:                                            ; preds = %bb.ad
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae
   %i.bv = phi i64 [ %i.bs, %bb.ae ], [ %i.bu, %bb.af ]
-  %i.bw = call i32 @Curl_uint32_spbset_count(ptr noundef nonnull %.0136204209223.i) #4
-  %i.bx = getelementptr inbounds nuw i8, ptr %.0136204209223.i, i64 48
+  %i.bw = call i32 @Curl_uint32_spbset_count(ptr noundef nonnull %.0136204209.i) #4
+  %i.bx = getelementptr inbounds nuw i8, ptr %.0136204209.i, i64 48
   %i.by = load ptr, ptr %i.bx, align 8, !tbaa !97
   %.not183.i = icmp ne ptr %i.by, null
   %i.bz = zext i1 %.not183.i to i32
@@ -286,7 +289,7 @@ bb.aj:                                            ; preds = %bb.ai
   br label %mev_sh_entry_conn_add.exit.i
 
 mev_sh_entry_conn_add.exit.i:                     ; preds = %bb.ah, %bb.aj, %bb.ag, %bb.ac, %bb.ab, %.thread218.i, %bb.z, %.preheader235.i
-  %.0136203.i = phi ptr [ %.0136204209223.i, %bb.ag ], [ %.0136204209223.i, %bb.ab ], [ %.0136204209223.i, %bb.ac ], [ %.0136204209223.i, %.thread218.i ], [ %.0136204216.i, %bb.z ], [ %i.ap, %bb.aj ], [ %i.ap, %.preheader235.i ], [ %i.ap, %bb.ah ]
+  %.0136203.i = phi ptr [ %.0136204209.i, %bb.ag ], [ %.0136204209.i, %bb.ab ], [ %.0136204209.i, %bb.ac ], [ %.0136204209.i, %.thread218.i ], [ %.0136204209.i, %bb.z ], [ %i.ap, %bb.aj ], [ %i.ap, %.preheader235.i ], [ %i.ap, %bb.ah ]
   %.0131.i = phi i8 [ 0, %bb.ag ], [ 0, %bb.ab ], [ 0, %bb.ac ], [ 0, %.thread218.i ], [ 0, %bb.z ], [ %i.cf, %bb.aj ], [ 0, %.preheader235.i ], [ 0, %bb.ah ]
   %i.cg = load ptr, ptr %i.ab, align 8, !tbaa !117
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 %indvars.iv261.i

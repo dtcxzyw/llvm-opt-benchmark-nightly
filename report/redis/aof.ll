@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.b
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
   %.0.i = phi i64 [ %i.s, %bb.g ], [ %i.h, %bb.c ], [ %i.k, %bb.d ], [ %i.n, %bb.e ], [ %i.q, %bb.f ], [ 0, %bb.b ]
-  %i.t = tail call ptr @sdscatrepr(ptr noundef %i.c, ptr noundef nonnull %i.d, i64 noundef %.0.i) #17 ; 3 uses
+  %i.t = tail call ptr @sdscatrepr(ptr noundef %i.c, ptr noundef %i.d, i64 noundef %.0.i) #17 ; 3 uses
   %.not21 = icmp eq ptr %i.t, null
   br i1 %.not21, label %.thread, label %bb.i
 
@@ -607,7 +607,7 @@ sdslen.exit:                                      ; preds = %bb.l, %bb.m, %bb.n,
   br i1 %.not, label %.thread136, label %bb.q
 
 bb.q:                                             ; preds = %sdslen.exit
-  %i.au = call ptr @sdssplitargs(ptr noundef nonnull %i.ae, ptr noundef nonnull %i.b) #17 ; 5 uses
+  %i.au = call ptr @sdssplitargs(ptr noundef %i.ae, ptr noundef nonnull %i.b) #17 ; 5 uses
   %i.av = icmp ne ptr %i.au, null                 ; 2 uses
   %i.aw = load i32, ptr %i.b, align 4             ; 3 uses
   %i.ax = icmp sgt i32 %i.aw, 5
@@ -759,7 +759,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 bb.al:                                            ; preds = %bb.ai, %bb.ak, %bb.ah
   %.181 = phi i64 [ %.080.ph, %bb.ah ], [ %.080.ph, %bb.ai ], [ %i.cu, %bb.ak ]
-  call void @sdsfree(ptr noundef nonnull %i.ae) #17
+  call void @sdsfree(ptr noundef %i.ae) #17
   br label %.outer
 
 bb.am:                                            ; preds = %bb.h
@@ -1162,11 +1162,11 @@ sdsavail.exit:                                    ; preds = %bb.bu, %sdslen.exit
   br i1 %i.gx, label %bb.bv, label %bb.bw
 
 bb.bv:                                            ; preds = %sdsavail.exit
-  tail call void @sdsclear(ptr noundef nonnull %i.fn) #17
+  tail call void @sdsclear(ptr noundef %i.fn) #17
   br label %bb.bx
 
 bb.bw:                                            ; preds = %sdsavail.exit
-  tail call void @sdsfree(ptr noundef nonnull %i.fn) #17
+  tail call void @sdsfree(ptr noundef %i.fn) #17
   %i.gy = tail call ptr @sdsempty() #17
   store ptr %i.gy, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6752), align 8, !tbaa !292
   br label %bb.bx
@@ -1569,7 +1569,7 @@ bb.k:                                             ; preds = %sdslen.exit
 
 sdslen.exit23:                                    ; preds = %sdslen.exit, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
   %.0.i22 = phi i64 [ %i.bd, %bb.k ], [ %i.as, %bb.g ], [ %i.av, %bb.h ], [ %i.ay, %bb.i ], [ %i.bb, %bb.j ], [ 0, %sdslen.exit ]
-  %i.be = call ptr @sdscatlen(ptr noundef %i.an, ptr noundef nonnull %i.ao, i64 noundef %.0.i22) #17
+  %i.be = call ptr @sdscatlen(ptr noundef %i.an, ptr noundef %i.ao, i64 noundef %.0.i22) #17
   %i.bf = call ptr @sdscatlen(ptr noundef %i.be, ptr noundef nonnull @.str.87, i64 noundef 2) #17 ; 2 uses
   call void @decrRefCount(ptr noundef nonnull %i.o) #17
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -1664,7 +1664,7 @@ declare ptr @sdscatfmt(ptr noundef, ptr noundef, ...) local_unnamed_addr #3
 define dso_local void @feedAppendOnlyFile(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #0 !guid !421 {
 bb.a:
   %i.a = alloca [64 x i8], align 16               ; 5 uses
-  %i.b = tail call ptr @sdsempty() #17            ; 3 uses
+  %i.b = tail call ptr @sdsempty() #17            ; 4 uses
   %i.c = icmp eq i32 %0, -1                       ; 2 uses
   %i.d = icmp sgt i32 %0, -1
   %i.e = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6516), align 4
@@ -1694,11 +1694,11 @@ bb.e:                                             ; preds = %bb.d
   store i64 %i.m, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6800), align 8, !tbaa !299
   %i.n = tail call ptr @sdsempty() #17
   %i.o = load i64, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6800), align 8, !tbaa !299
-  %i.p = tail call ptr (ptr, ptr, ...) @sdscatfmt(ptr noundef %i.n, ptr noundef nonnull @.str.88, i64 noundef %i.o) #17 ; 6 uses
+  %i.p = tail call ptr (ptr, ptr, ...) @sdscatfmt(ptr noundef %i.n, ptr noundef nonnull @.str.88, i64 noundef %i.o) #17 ; 7 uses
   %i.q = getelementptr i8, ptr %i.p, i64 -1
   %.val.i.i = load i8, ptr %i.q, align 1, !tbaa !217
   %i.r = and i8 %.val.i.i, 7
-  switch i8 %i.r, label %bb.j [
+  switch i8 %i.r, label %genAofTimestampAnnotationIfNeeded.exit [
     i8 4, label %bb.h
     i8 3, label %bb.g
     i8 2, label %bb.f
@@ -1731,13 +1731,17 @@ bb.i:                                             ; preds = %sdslen.exit.i
   tail call void @abort() #18
   unreachable
 
-bb.j:                                             ; preds = %sdslen.exit.i, %bb.e
+genAofTimestampAnnotationIfNeeded.exit:           ; preds = %bb.e
+  %.not22 = icmp eq ptr %i.p, null
+  br i1 %.not22, label %genAofTimestampAnnotationIfNeeded.exit.a, label %bb.j
+
+bb.j:                                             ; preds = %sdslen.exit.i, %genAofTimestampAnnotationIfNeeded.exit
   %i.ab = tail call ptr @sdscatsds(ptr noundef %i.b, ptr noundef nonnull %i.p) #17
   tail call void @sdsfree(ptr noundef nonnull %i.p) #17
   br label %genAofTimestampAnnotationIfNeeded.exit.a
 
-genAofTimestampAnnotationIfNeeded.exit.a:         ; preds = %bb.d, %bb.j, %bb.c
-  %.1 = phi ptr [ %i.b, %bb.c ], [ %i.ab, %bb.j ], [ %i.b, %bb.d ] ; 2 uses
+genAofTimestampAnnotationIfNeeded.exit.a:         ; preds = %bb.d, %genAofTimestampAnnotationIfNeeded.exit, %bb.j, %bb.c
+  %.1 = phi ptr [ %i.b, %bb.c ], [ %i.ab, %bb.j ], [ %i.b, %genAofTimestampAnnotationIfNeeded.exit ], [ %i.b, %bb.d ] ; 2 uses
   %i.ac = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6764), align 4
   %.not24 = icmp eq i32 %0, %i.ac
   %or.cond25 = select i1 %i.c, i1 true, i1 %.not24
@@ -1809,7 +1813,7 @@ bb.s:                                             ; preds = %bb.n
 
 sdslen.exit:                                      ; preds = %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s
   %.0.i26 = phi i64 [ %i.bb, %bb.s ], [ %i.aq, %bb.o ], [ %i.at, %bb.p ], [ %i.aw, %bb.q ], [ %i.az, %bb.r ], [ 0, %bb.n ]
-  %i.bc = call ptr @sdscatlen(ptr noundef %i.am, ptr noundef nonnull %i.ag, i64 noundef %.0.i26) #17
+  %i.bc = call ptr @sdscatlen(ptr noundef %i.am, ptr noundef %i.ag, i64 noundef %.0.i26) #17
   store ptr %i.bc, ptr getelementptr inbounds nuw (i8, ptr @server, i64 6752), align 8, !tbaa !292
   br label %bb.t
 
@@ -2212,7 +2216,7 @@ bb.h:                                             ; preds = %bb.c
 
 sdslen.exit:                                      ; preds = %bb.c, %bb.d, %bb.e, %bb.f, %bb.g, %bb.h
   %.0.i = phi i64 [ %i.y, %bb.h ], [ %i.n, %bb.d ], [ %i.q, %bb.e ], [ %i.t, %bb.f ], [ %i.w, %bb.g ], [ 0, %bb.c ]
-  %i.z = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.j, i64 noundef %.0.i) #17
+  %i.z = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.j, i64 noundef %.0.i) #17
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.a
@@ -2615,7 +2619,7 @@ bb.x:                                             ; preds = %bb.s
 
 sdslen.exit:                                      ; preds = %bb.s, %bb.t, %bb.u, %bb.v, %bb.w, %bb.x
   %.0.i = phi i64 [ %i.bq, %bb.x ], [ %i.bf, %bb.t ], [ %i.bi, %bb.u ], [ %i.bl, %bb.v ], [ %i.bo, %bb.w ], [ 0, %bb.s ]
-  %i.br = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.aq, i64 noundef %.0.i) #17
+  %i.br = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.aq, i64 noundef %.0.i) #17
   %.not73 = icmp eq i64 %i.br, 0
   br i1 %.not73, label %.critedge89.thread, label %bb.y
 
@@ -3018,9 +3022,9 @@ bb.f:                                             ; preds = %bb.a
 
 sdslen.exit:                                      ; preds = %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %bb.f
   %.0.i = phi i64 [ %i.t, %bb.f ], [ %i.i, %bb.b ], [ %i.l, %bb.c ], [ %i.o, %bb.d ], [ %i.r, %bb.e ], [ 0, %bb.a ]
-  %i.u = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.e, i64 noundef %.0.i) #17
+  %i.u = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.e, i64 noundef %.0.i) #17
   %i.v = trunc i64 %i.u to i32
-  tail call void @sdsfree(ptr noundef nonnull %i.e) #17
+  tail call void @sdsfree(ptr noundef %i.e) #17
   ret i32 %i.v
 }
 
@@ -3093,7 +3097,7 @@ bb.j:                                             ; preds = %bb.e
 
 sdslen.exit:                                      ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j
   %.0.i = phi i64 [ %i.y, %bb.j ], [ %i.n, %bb.f ], [ %i.q, %bb.g ], [ %i.t, %bb.h ], [ %i.w, %bb.i ], [ 0, %bb.e ]
-  %i.z = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.j, i64 noundef %.0.i) #17
+  %i.z = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.j, i64 noundef %.0.i) #17
   %i.aa = icmp eq i64 %i.z, 0
   br i1 %i.aa, label %bb.x, label %bb.k
 
@@ -3149,8 +3153,8 @@ bb.q:                                             ; preds = %bb.l
 
 rioWriteBulkStreamID.exit:                        ; preds = %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q
   %.0.i.i = phi i64 [ %i.aw, %bb.q ], [ %i.al, %bb.m ], [ %i.ao, %bb.n ], [ %i.ar, %bb.o ], [ %i.au, %bb.p ], [ 0, %bb.l ]
-  %i.ax = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.ah, i64 noundef %.0.i.i) #17
-  call void @sdsfree(ptr noundef nonnull %i.ah) #17
+  %i.ax = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.ah, i64 noundef %.0.i.i) #17
+  call void @sdsfree(ptr noundef %i.ah) #17
   %i.ay = and i64 %i.ax, 4294967295
   %i.az = icmp eq i64 %i.ay, 0
   br i1 %i.az, label %bb.x, label %bb.r
@@ -3268,7 +3272,7 @@ bb.k:                                             ; preds = %bb.f
 
 sdslen.exit:                                      ; preds = %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k
   %.0.i = phi i64 [ %i.aa, %bb.k ], [ %i.p, %bb.g ], [ %i.s, %bb.h ], [ %i.v, %bb.i ], [ %i.y, %bb.j ], [ 0, %bb.f ]
-  %i.ab = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.l, i64 noundef %.0.i) #17
+  %i.ab = tail call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.l, i64 noundef %.0.i) #17
   %i.ac = icmp ne i64 %i.ab, 0
   %. = zext i1 %i.ac to i32
   br label %bb.l
@@ -3380,8 +3384,8 @@ bb.j:                                             ; preds = %bb.e
 
 rioWriteBulkStreamID.exit:                        ; preds = %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j
   %.0.i.i = phi i64 [ %i.ak, %bb.j ], [ %i.z, %bb.f ], [ %i.ac, %bb.g ], [ %i.af, %bb.h ], [ %i.ai, %bb.i ], [ 0, %bb.e ]
-  %i.al = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.v, i64 noundef %.0.i.i) #17
-  call void @sdsfree(ptr noundef nonnull %i.v) #17
+  %i.al = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.v, i64 noundef %.0.i.i) #17
+  call void @sdsfree(ptr noundef %i.v) #17
   %i.am = and i64 %i.al, 4294967295
   %.not102 = icmp eq i64 %i.am, 0
   br i1 %.not102, label %bb.k, label %.preheader
@@ -3509,8 +3513,8 @@ bb.x:                                             ; preds = %bb.s
 
 rioWriteBulkStreamID.exit112:                     ; preds = %bb.s, %bb.t, %bb.u, %bb.v, %bb.w, %bb.x
   %.0.i.i111 = phi i64 [ %i.bv, %bb.x ], [ %i.bk, %bb.t ], [ %i.bn, %bb.u ], [ %i.bq, %bb.v ], [ %i.bt, %bb.w ], [ 0, %bb.s ]
-  %i.bw = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef nonnull %i.bg, i64 noundef %.0.i.i111) #17
-  call void @sdsfree(ptr noundef nonnull %i.bg) #17
+  %i.bw = call i64 @rioWriteBulkString(ptr noundef %0, ptr noundef %i.bg, i64 noundef %.0.i.i111) #17
+  call void @sdsfree(ptr noundef %i.bg) #17
   %i.bx = and i64 %i.bw, 4294967295
   %.not74 = icmp eq i64 %i.bx, 0
   br i1 %.not74, label %bb.aa, label %bb.y
@@ -3913,7 +3917,7 @@ bb.ac:                                            ; preds = %rioWrite.exit19.i
 
 sdslen.exit.i66:                                  ; preds = %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %rioWrite.exit19.i
   %.0.i.i67 = phi i64 [ %i.df, %bb.ac ], [ %i.cu, %bb.y ], [ %i.cx, %bb.z ], [ %i.da, %bb.aa ], [ %i.dd, %bb.ab ], [ 0, %rioWrite.exit19.i ]
-  %i.dg = call i64 @rioWriteBulkString(ptr noundef nonnull %0, ptr noundef nonnull %i.cq, i64 noundef %.0.i.i67) #17
+  %i.dg = call i64 @rioWriteBulkString(ptr noundef nonnull %0, ptr noundef %i.cq, i64 noundef %.0.i.i67) #17
   %i.dh = icmp eq i64 %i.dg, 0
   br i1 %i.dh, label %.thread23.i, label %bb.ad
 

@@ -85,10 +85,11 @@ for_each_cell_setup.exit:                         ; preds = %.lr.ph131, %bb.e
   %i.h = load ptr, ptr %i.d, align 8
   %i.i = getelementptr inbounds nuw [8 x i8], ptr %i.h, i64 %indvars.iv177 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8              ; 4 uses
-  %i.k = load ptr, ptr %i.a, align 8              ; 2 uses
-  %i.l = getelementptr i8, ptr %i.k, i64 4
+  %i.k = load ptr, ptr %i.a, align 8
+  %.fr = freeze ptr %i.k                          ; 3 uses
+  %i.l = getelementptr i8, ptr %.fr, i64 4
   %.val = load i32, ptr %i.l, align 4             ; 3 uses
-  %i.m = getelementptr i8, ptr %i.k, i64 16
+  %i.m = getelementptr i8, ptr %.fr, i64 16
   %.val92 = load ptr, ptr %i.m, align 8           ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 2 uses
   %i.o = sext i32 %.val to i64                    ; 2 uses
@@ -100,9 +101,12 @@ for_each_cell_setup.exit:                         ; preds = %.lr.ph131, %bb.e
   %i.s = sub i64 %i.q, %i.r
   %i.t = lshr exact i64 %i.s, 3
   %i.u = trunc i64 %i.t to i32
-  %i.v = select i1 %.not99, i32 %i.u, i32 %.val   ; 2 uses
+  %.not.i.i = icmp ne ptr %.fr, null              ; 2 uses
+  %spec.select = select i1 %.not.i.i, i32 %.val, i32 0
+  %i.v = select i1 %.not99, i32 %i.u, i32 %spec.select ; 2 uses
   %i.w = icmp slt i32 %i.v, %.val
-  br i1 %i.w, label %.lr.ph, label %.critedge87
+  %or.cond129 = select i1 %.not.i.i, i1 %i.w, i1 false
+  br i1 %or.cond129, label %.lr.ph, label %.critedge87
 
 .lr.ph:                                           ; preds = %for_each_cell_setup.exit
   %i.x = getelementptr inbounds nuw i8, ptr %i.j, i64 8
