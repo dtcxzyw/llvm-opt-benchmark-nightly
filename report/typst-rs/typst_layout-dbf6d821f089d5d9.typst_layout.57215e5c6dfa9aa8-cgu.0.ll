@@ -205,10 +205,9 @@ define internal fastcc void @_RNvMs0_NtNtCsdaEETE4DqmE_13typst_library13introspe
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   %i.b = load i64, ptr %2, align 16, !range !105, !noundef !39
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1)
-  switch i64 %3, label %bb.b [
-    i64 1, label %bb.c
-    i64 2, label %bb.i
+  switch i64 %i.b, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.i
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -611,10 +610,9 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49368)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49369)
   %i.g = load i64, ptr %2, align 16, !range !105, !alias.scope !49369, !noundef !39
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 1)
-  switch i64 %3, label %bb.b [
-    i64 1, label %bb.c
-    i64 2, label %bb.i
+  switch i64 %i.g, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.i
   ]
 
 bb.b:                                             ; preds = %bb.a

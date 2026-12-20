@@ -205,20 +205,19 @@ bb.lo:                                            ; preds = %bb.ln
   %i.apt = load <2 x float>, ptr %11, align 8, !tbaa !190 ; 2 uses
   %i.apu = load <2 x float>, ptr %i.aa, align 4, !tbaa !190
   %i.apv = fadd <2 x float> %i.apt, %i.apu
-  %23 = bitcast <2 x float> %i.apv to i64
   br label %bb.lp
 
 .critedge1391:                                    ; preds = %bb.ln
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #39
   %i.apw = getelementptr inbounds nuw i8, ptr %.21264, i64 280
-  %24 = load i64, ptr %i.apw, align 8, !tbaa !190
+  %23 = load <2 x float>, ptr %i.apw, align 8, !tbaa !190
   %i.apx = load <2 x float>, ptr %11, align 8, !tbaa !190
   br label %bb.lp
 
 bb.lp:                                            ; preds = %bb.lo, %.critedge1391
-  %storemerge = phi i64 [ %24, %.critedge1391 ], [ %23, %bb.lo ]
+  %storemerge = phi <2 x float> [ %23, %.critedge1391 ], [ %i.apv, %bb.lo ]
   %i.apy = phi <2 x float> [ %i.apx, %.critedge1391 ], [ %i.apt, %bb.lo ] ; 4 uses
-  store i64 %storemerge, ptr %18, align 8
+  store <2 x float> %storemerge, ptr %18, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #39
   %i.apz = insertelement <2 x float> %i.ae, float %.sroa.0780.2, i64 0
   %i.aqa = fadd <2 x float> %i.apz, %i.apy        ; 3 uses
@@ -621,9 +620,9 @@ bb.i:                                             ; preds = %bb.h
   br label %_ZN5ImStbL18stb_textedit_clampEP19ImGuiInputTextStatePNS_17STB_TexteditStateE.exit.i
 
 _ZN5ImStbL18stb_textedit_clampEP19ImGuiInputTextStatePNS_17STB_TexteditStateE.exit.i: ; preds = %bb.i, %bb.h
-  tail call fastcc void @_ZN5ImStbL29stb_textedit_delete_selectionEP19ImGuiInputTextStatePNS_17STB_TexteditStateE(ptr noundef nonnull %0, ptr noundef nonnull %1)
+  tail call fastcc void @_ZN5ImStbL29stb_textedit_delete_selectionEP19ImGuiInputTextStatePNS_17STB_TexteditStateE(ptr noundef %0, ptr noundef nonnull %1)
   %i.m = load i32, ptr %1, align 4, !tbaa !388
-  %i.n = tail call fastcc noundef i32 @_ZN5ImStbL24STB_TEXTEDIT_INSERTCHARSEP19ImGuiInputTextStateiPKci(ptr noundef nonnull %0, i32 noundef %i.m, ptr noundef %2, i32 noundef range(i32 -2147483648, 2147483647) %3) ; 3 uses
+  %i.n = tail call fastcc noundef i32 @_ZN5ImStbL24STB_TEXTEDIT_INSERTCHARSEP19ImGuiInputTextStateiPKci(ptr noundef %0, i32 noundef %i.m, ptr noundef %2, i32 noundef range(i32 -2147483648, 2147483647) %3) ; 3 uses
   %.not.i = icmp eq i32 %i.n, 0
   br i1 %.not.i, label %_ZN5ImStbL27stb_textedit_paste_internalEP19ImGuiInputTextStatePNS_17STB_TexteditStateEPci.exit, label %bb.j
 

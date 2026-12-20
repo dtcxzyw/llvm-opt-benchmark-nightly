@@ -204,8 +204,7 @@ bb.ay:                                            ; preds = %bb.as
   unreachable, !nosanitize !9
 
 .split1019.us:                                    ; preds = %b3ExecuteMainStage.exit215.us.us.us
-  %1 = and i64 %indvars.iv1615, 4294967295
-  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @263, i64 %1, i64 1) #11, !nosanitize !9
+  call void @__ubsan_handle_add_overflow_abort(ptr nonnull @263, i64 %indvars.iv1615, i64 1) #11, !nosanitize !9
   unreachable, !nosanitize !9
 
 .split1067.us:                                    ; preds = %.preheader.split.preheader

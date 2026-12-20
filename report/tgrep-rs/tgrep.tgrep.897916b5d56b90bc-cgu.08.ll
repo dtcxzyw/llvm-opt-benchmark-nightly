@@ -204,7 +204,6 @@ _RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i
   %.sroa.5.042.i = select i1 %i.dt, i64 %i.dv, i64 undef
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !776
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !776
-  %4 = inttoptr i64 %.sroa.5.042.i to ptr
   br label %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit.thread
 
 _RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.thread.i: ; preds = %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i, %bb.h
@@ -246,8 +245,7 @@ _RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit
   %.sroa.613.0.i = select i1 %.not35.i, i64 %.sroa.510.0.copyload.i, i64 undef
   %.sroa.011.0.i = zext i1 %.not35.i to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !788
-  %5 = inttoptr i64 %.sroa.49.0.copyload.i to ptr
-  %6 = select i1 %.not35.i, ptr %5, ptr undef
+  %4 = select i1 %.not35.i, i64 %.sroa.49.0.copyload.i, i64 undef
   br label %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit.thread
 
 bb.x:                                             ; preds = %bb.a
@@ -321,11 +319,12 @@ _RNvMNtCsbNLsQi0JuJ4_5tgrep8matchingNtB2_9LineIndex9line_text.exit38: ; preds = 
 
 _RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit.thread: ; preds = %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i, %_RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i
   %.sroa.0.046 = phi i64 [ %.sroa.011.0.i, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit ], [ 0, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i ], [ %i.ds, %_RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i ]
-  %.sroa.7.045 = phi ptr [ %6, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit ], [ undef, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i ], [ %4, %_RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i ]
+  %.sroa.7.045 = phi i64 [ %4, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit ], [ undef, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i ], [ %.sroa.5.042.i, %_RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i ]
   %.sroa.11.144 = phi i64 [ %.sroa.613.0.i, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher15find_first_span.exit ], [ undef, %_RNvMs_NtCsbNLsQi0JuJ4_5tgrep8matchingNtB4_13SearchMatcher9ruled_out.exit.i ], [ %.sroa.741.0.i, %_RNvMs0_NtNtCs22empcGmRho_14regex_automata4meta5regexNtB5_5Regex6search.exit.i.i ]
+  %5 = inttoptr i64 %.sroa.7.045 to ptr
   store i64 %.sroa.0.046, ptr %i.j, align 8
   %.sroa.426.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  store ptr %.sroa.7.045, ptr %.sroa.426.0..sroa_idx, align 8
+  store ptr %5, ptr %.sroa.426.0..sroa_idx, align 8
   %.sroa.527.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   store i64 %.sroa.11.144, ptr %.sroa.527.0..sroa_idx, align 8
   call void @_RNvXs_NtNtCsgCecv3eZDcN_5alloc3vec21spec_from_iter_nestedINtB6_3VecTjjEEINtB4_18SpecFromIterNestedB13_INtNtCsf3Ta7LF998c_4core6option8IntoIterB13_EE9from_iterCsbNLsQi0JuJ4_5tgrep(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.l, ptr noalias nofree noundef nonnull readonly align 8 captures(address) dereferenceable(24) %i.j)

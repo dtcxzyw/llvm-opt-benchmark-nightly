@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.a
 define void @_RNvMNtNtNtNtCslghKHtsL3a4_5tokio3net4unix8datagram6socketNtB2_12UnixDatagram13try_recv_from(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([136 x i8]) align 8 captures(none) dereferenceable(136) initializes((0, 16)) %0, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) %1, ptr noalias nofree noundef nonnull %2, i64 noundef range(i64 0, -9223372036854775808) %3) unnamed_addr #1 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [136 x i8], align 8               ; 7 uses
+  %i.b = alloca [136 x i8], align 8               ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %1, ptr %i.a, align 8
@@ -214,29 +214,22 @@ bb.a:
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.e = load i64, ptr %i.b, align 8, !range !8, !noundef !4
   %i.f = trunc nuw i64 %i.e to i1
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  br i1 %i.f, label %4, label %bb.b
-
-4:                                                ; preds = %bb.a
-  %5 = load ptr, ptr %i.g, align 8, !nonnull !4, !noundef !4
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %6 = ptrtoint ptr %5 to i64
-  br label %bb.c
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %4 = load b64, ptr %i.g, align 8
+  br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %.sroa.04.0.copyload = load i64, ptr %i.g, align 8
   %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(116) %.sroa.4.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(116) %.sroa.45.0..sroa_idx, i64 116, i1 false)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %4
-  %.sroa.04.0.copyload.sink = phi i64 [ %6, %4 ], [ %.sroa.04.0.copyload, %bb.b ]
-  %.sink = phi i64 [ 1, %4 ], [ 0, %bb.b ]
+bb.c:                                             ; preds = %bb.a, %bb.b
+  %.sroa.04.0.copyload.sink = phi i64 [ 0, %bb.b ], [ 1, %bb.a ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.04.0.copyload.sink, ptr %i.h, align 8
-  store i64 %.sink, ptr %0, align 8
+  store b64 %4, ptr %i.h, align 8
+  store i64 %.sroa.04.0.copyload.sink, ptr %0, align 8
   ret void
 }
 

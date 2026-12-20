@@ -202,12 +202,11 @@ bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.k = load i8, ptr %i.j, align 8, !range !19, !noundef !5 ; 2 uses
   %i.l = icmp eq i8 %i.k, 2
-  %2 = load ptr, ptr %i.a, align 8
-  %.sink1 = ptrtoint ptr %2 to i64
-  %.sink = select i1 %i.l, i8 -1, i8 %i.k
-  store i64 %.sink1, ptr %0, align 8
+  %spec.select = select i1 %i.l, i8 -1, i8 %i.k
+  %.sink1 = load b64, ptr %i.a, align 8, !noundef !5
+  store b64 %.sink1, ptr %0, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 %.sink, ptr %i.m, align 8
+  store i8 %spec.select, ptr %i.m, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.d
 

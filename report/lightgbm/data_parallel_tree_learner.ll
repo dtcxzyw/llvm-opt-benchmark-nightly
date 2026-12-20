@@ -204,7 +204,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc38, %_ZNSt6ve
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 592
   %brmerge = select i1 %i.an, i1 true, i1 %i.as
   %i.au = add nsw i64 %i.ar, -1                   ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ar, 9
+  %min.iters.check = icmp ult i64 %i.ar, 5
   %n.vec = and i64 %i.au, -4                      ; 3 uses
   %i.av = or disjoint i64 %n.vec, 1
   %cmp.n = icmp eq i64 %i.au, %n.vec
@@ -278,7 +278,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %brmerge, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.n
-  %.pre.i = load i32, ptr %.sroa.096.0, align 4, !tbaa !204 ; 3 uses
+  %.pre.i = load i32, ptr %.sroa.096.0, align 4, !tbaa !204 ; 2 uses
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -290,9 +290,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.phi = phi <2 x i32> [ %broadcast.splat, %vector.ph ], [ %i.cf, %vector.body ] ; 2 uses
   %vec.phi131 = phi <2 x i32> [ %broadcast.splat, %vector.ph ], [ %i.cg, %vector.body ] ; 2 uses
-  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
-  %vec.phi132 = phi <2 x i64> [ poison, %vector.ph ], [ %i.cd, %vector.body ]
-  %vec.phi133 = phi <2 x i64> [ poison, %vector.ph ], [ %i.ce, %vector.body ]
+  %vec.ind = phi <2 x i64> [ <i64 1, i64 2>, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
+  %vec.phi132 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cd, %vector.body ]
+  %vec.phi133 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ce, %vector.body ]
   %step.add = add nuw <2 x i64> %vec.ind, splat (i64 2)
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %.sroa.096.0, i64 %index ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 4
@@ -312,7 +312,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.cf, <2 x i32> %i.cg)
-  %i.ci = call i32 @llvm.vector.reduce.smin.v2i32(<2 x i32> %rdx.minmax) ; 3 uses
+  %i.ci = call i32 @llvm.vector.reduce.smin.v2i32(<2 x i32> %rdx.minmax) ; 2 uses
   %broadcast.splatinsert135 = insertelement <2 x i32> poison, i32 %i.ci, i64 0
   %broadcast.splat136 = shufflevector <2 x i32> %broadcast.splatinsert135, <2 x i32> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.cj = icmp eq <2 x i32> %i.cf, %broadcast.splat136
@@ -320,16 +320,13 @@ middle.block:                                     ; preds = %vector.body
   %i.cl = select <2 x i1> %i.ck, <2 x i64> %i.ce, <2 x i64> splat (i64 -1) ; 2 uses
   %i.cm = call <2 x i64> @llvm.umin.v2i64(<2 x i64> %i.cd, <2 x i64> %i.cl)
   %rdx.minmax137 = select <2 x i1> %i.cj, <2 x i64> %i.cm, <2 x i64> %i.cl
-  %i.cn = call i64 @llvm.vector.reduce.umin.v2i64(<2 x i64> %rdx.minmax137)
-  %3 = add i64 %i.cn, 1
-  %4 = icmp eq i32 %i.ci, %.pre.i
-  %5 = select i1 %4, i64 0, i64 %3                ; 2 uses
+  %i.cn = call i64 @llvm.vector.reduce.umin.v2i64(<2 x i64> %rdx.minmax137) ; 2 uses
   br i1 %cmp.n, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i, %middle.block
   %.ph = phi i32 [ %.pre.i, %.lr.ph.preheader.i ], [ %i.ci, %middle.block ]
   %.013.i.ph = phi i64 [ 1, %.lr.ph.preheader.i ], [ %i.av, %middle.block ]
-  %.01012.i.ph = phi i64 [ 0, %.lr.ph.preheader.i ], [ %5, %middle.block ]
+  %.01012.i.ph = phi i64 [ 0, %.lr.ph.preheader.i ], [ %i.cn, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
@@ -346,7 +343,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %exitcond.not.i, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit, label %.lr.ph.i, !llvm.loop !351
 
 _ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit: ; preds = %.lr.ph.i, %middle.block
-  %spec.select.i.lcssa = phi i64 [ %5, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
+  %spec.select.i.lcssa = phi i64 [ %i.cn, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
   %i.cu = shl i64 %spec.select.i.lcssa, 32
   %i.cv = ashr exact i64 %i.cu, 32
   br label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit
@@ -749,7 +746,7 @@ _ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit:            ; preds = %.noexc38, %_ZNSt6ve
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 592
   %brmerge = select i1 %i.an, i1 true, i1 %i.as
   %i.au = add nsw i64 %i.ar, -1                   ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ar, 9
+  %min.iters.check = icmp ult i64 %i.ar, 5
   %n.vec = and i64 %i.au, -4                      ; 3 uses
   %i.av = or disjoint i64 %n.vec, 1
   %cmp.n = icmp eq i64 %i.au, %n.vec
@@ -823,7 +820,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %brmerge, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit, label %.lr.ph.preheader.i
 
 .lr.ph.preheader.i:                               ; preds = %bb.n
-  %.pre.i = load i32, ptr %.sroa.096.0, align 4, !tbaa !204 ; 3 uses
+  %.pre.i = load i32, ptr %.sroa.096.0, align 4, !tbaa !204 ; 2 uses
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -835,9 +832,9 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %vec.phi = phi <2 x i32> [ %broadcast.splat, %vector.ph ], [ %i.cf, %vector.body ] ; 2 uses
   %vec.phi131 = phi <2 x i32> [ %broadcast.splat, %vector.ph ], [ %i.cg, %vector.body ] ; 2 uses
-  %vec.ind = phi <2 x i64> [ <i64 0, i64 1>, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
-  %vec.phi132 = phi <2 x i64> [ poison, %vector.ph ], [ %i.cd, %vector.body ]
-  %vec.phi133 = phi <2 x i64> [ poison, %vector.ph ], [ %i.ce, %vector.body ]
+  %vec.ind = phi <2 x i64> [ <i64 1, i64 2>, %vector.ph ], [ %vec.ind.next, %vector.body ] ; 3 uses
+  %vec.phi132 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.cd, %vector.body ]
+  %vec.phi133 = phi <2 x i64> [ zeroinitializer, %vector.ph ], [ %i.ce, %vector.body ]
   %step.add = add nuw <2 x i64> %vec.ind, splat (i64 2)
   %i.by = getelementptr inbounds nuw [4 x i8], ptr %.sroa.096.0, i64 %index ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 4
@@ -857,7 +854,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 middle.block:                                     ; preds = %vector.body
   %rdx.minmax = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.cf, <2 x i32> %i.cg)
-  %i.ci = call i32 @llvm.vector.reduce.smin.v2i32(<2 x i32> %rdx.minmax) ; 3 uses
+  %i.ci = call i32 @llvm.vector.reduce.smin.v2i32(<2 x i32> %rdx.minmax) ; 2 uses
   %broadcast.splatinsert135 = insertelement <2 x i32> poison, i32 %i.ci, i64 0
   %broadcast.splat136 = shufflevector <2 x i32> %broadcast.splatinsert135, <2 x i32> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.cj = icmp eq <2 x i32> %i.cf, %broadcast.splat136
@@ -865,16 +862,13 @@ middle.block:                                     ; preds = %vector.body
   %i.cl = select <2 x i1> %i.ck, <2 x i64> %i.ce, <2 x i64> splat (i64 -1) ; 2 uses
   %i.cm = call <2 x i64> @llvm.umin.v2i64(<2 x i64> %i.cd, <2 x i64> %i.cl)
   %rdx.minmax137 = select <2 x i1> %i.cj, <2 x i64> %i.cm, <2 x i64> %i.cl
-  %i.cn = call i64 @llvm.vector.reduce.umin.v2i64(<2 x i64> %rdx.minmax137)
-  %3 = add i64 %i.cn, 1
-  %4 = icmp eq i32 %i.ci, %.pre.i
-  %5 = select i1 %4, i64 0, i64 %3                ; 2 uses
+  %i.cn = call i64 @llvm.vector.reduce.umin.v2i64(<2 x i64> %rdx.minmax137) ; 2 uses
   br i1 %cmp.n, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit, label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i, %middle.block
   %.ph = phi i32 [ %.pre.i, %.lr.ph.preheader.i ], [ %i.ci, %middle.block ]
   %.013.i.ph = phi i64 [ 1, %.lr.ph.preheader.i ], [ %i.av, %middle.block ]
-  %.01012.i.ph = phi i64 [ 0, %.lr.ph.preheader.i ], [ %5, %middle.block ]
+  %.01012.i.ph = phi i64 [ 0, %.lr.ph.preheader.i ], [ %i.cn, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %.lr.ph.i
@@ -891,7 +885,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %exitcond.not.i, label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit, label %.lr.ph.i, !llvm.loop !356
 
 _ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit.loopexit: ; preds = %.lr.ph.i, %middle.block
-  %spec.select.i.lcssa = phi i64 [ %5, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
+  %spec.select.i.lcssa = phi i64 [ %i.cn, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
   %i.cu = shl i64 %spec.select.i.lcssa, 32
   %i.cv = ashr exact i64 %i.cu, 32
   br label %_ZN8LightGBM9ArrayArgsIiE6ArgMinERKSt6vectorIiSaIiEE.exit

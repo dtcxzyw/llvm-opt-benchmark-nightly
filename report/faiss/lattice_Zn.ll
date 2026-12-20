@@ -204,11 +204,11 @@ bb.f:                                             ; preds = %bb.c
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %_ZNSt6vectorIfSaIfEED2Ev.exit.us
-  %.promoted73.us.us122 = phi ptr [ %.promoted73.us.us123148, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 3 uses
-  %i.s = phi ptr [ %13, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 4 uses
-  %i.t = phi ptr [ %12, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 3 uses
-  %i.u = phi ptr [ %11, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 3 uses
-  %.13792.us = phi i32 [ %10, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ %2, %.lr.ph.split.us.preheader ] ; 5 uses
+  %.promoted73.us.us122 = phi ptr [ %.promoted73.us.us123, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 2 uses
+  %i.s = phi ptr [ %5, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 3 uses
+  %i.t = phi ptr [ %6, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 2 uses
+  %i.u = phi ptr [ %7, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ null, %.lr.ph.split.us.preheader ] ; 2 uses
+  %.13792.us = phi i32 [ %i.ca, %_ZNSt6vectorIfSaIfEED2Ev.exit.us ], [ %2, %.lr.ph.split.us.preheader ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.v = uitofp nneg i32 %.13792.us to float      ; 4 uses
   %i.w = fmul nnan float %i.v, %i.v
@@ -370,23 +370,18 @@ _ZNSt6vectorIfSaIfEE9push_backERKf.exit.us.us:    ; preds = %_ZNSt6vectorIfSaIfE
 ._crit_edge.us.us:                                ; preds = %_ZNSt6vectorIfSaIfEE9push_backERKf.exit.us.us
   %i.by = add i64 %.03174.us.us, %i.q             ; 2 uses
   %i.bz = icmp ult i64 %i.by, %i.ad
-  br i1 %i.bz, label %.lr.ph75.us, label %._crit_edge76.split.us.us.thread, !llvm.loop !132
+  br i1 %i.bz, label %.lr.ph75.us, label %._crit_edge76.split.us.us, !llvm.loop !132
 
-._crit_edge76.split.us.us.thread:                 ; preds = %._crit_edge.us.us
-  %5 = add nsw i32 %.13792.us, -1
-  br label %bb.p
-
-._crit_edge76.split.us.us:                        ; preds = %.preheader56.us
-  %i.ca = add nsw i32 %.13792.us, -1              ; 2 uses
+._crit_edge76.split.us.us:                        ; preds = %._crit_edge.us.us, %.preheader56.us
+  %.promoted73.us.us123 = phi ptr [ %.promoted73.us.us122, %.preheader56.us ], [ %.promoted73.us.us125, %._crit_edge.us.us ]
+  %5 = phi ptr [ %i.s, %.preheader56.us ], [ %i.bv, %._crit_edge.us.us ]
+  %6 = phi ptr [ %i.t, %.preheader56.us ], [ %i.bw, %._crit_edge.us.us ]
+  %7 = phi ptr [ %i.u, %.preheader56.us ], [ %i.bx, %._crit_edge.us.us ]
+  %i.ca = add nsw i32 %.13792.us, -1
   %.not.i.i.i.us = icmp eq ptr %i.z, null
   br i1 %.not.i.i.i.us, label %_ZNSt6vectorIfSaIfEED2Ev.exit.us, label %bb.p
 
-bb.p:                                             ; preds = %._crit_edge76.split.us.us.thread, %._crit_edge76.split.us.us
-  %6 = phi i32 [ %5, %._crit_edge76.split.us.us.thread ], [ %i.ca, %._crit_edge76.split.us.us ]
-  %7 = phi ptr [ %i.bx, %._crit_edge76.split.us.us.thread ], [ %i.u, %._crit_edge76.split.us.us ]
-  %8 = phi ptr [ %i.bw, %._crit_edge76.split.us.us.thread ], [ %i.t, %._crit_edge76.split.us.us ]
-  %9 = phi ptr [ %i.bv, %._crit_edge76.split.us.us.thread ], [ %i.s, %._crit_edge76.split.us.us ]
-  %.promoted73.us.us123147 = phi ptr [ %.promoted73.us.us125, %._crit_edge76.split.us.us.thread ], [ %.promoted73.us.us122, %._crit_edge76.split.us.us ]
+bb.p:                                             ; preds = %._crit_edge76.split.us.us
   %i.cb = load ptr, ptr %i.r, align 8, !tbaa !47
   %i.cc = ptrtoint ptr %i.cb to i64
   %i.cd = sub i64 %i.cc, %i.ab
@@ -394,11 +389,6 @@ bb.p:                                             ; preds = %._crit_edge76.split
   br label %_ZNSt6vectorIfSaIfEED2Ev.exit.us
 
 _ZNSt6vectorIfSaIfEED2Ev.exit.us:                 ; preds = %bb.p, %._crit_edge76.split.us.us
-  %10 = phi i32 [ %6, %bb.p ], [ %i.ca, %._crit_edge76.split.us.us ]
-  %11 = phi ptr [ %7, %bb.p ], [ %i.u, %._crit_edge76.split.us.us ]
-  %12 = phi ptr [ %8, %bb.p ], [ %i.t, %._crit_edge76.split.us.us ]
-  %13 = phi ptr [ %9, %bb.p ], [ %i.s, %._crit_edge76.split.us.us ]
-  %.promoted73.us.us123148 = phi ptr [ %.promoted73.us.us123147, %bb.p ], [ %.promoted73.us.us122, %._crit_edge76.split.us.us ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   %i.ce = icmp sgt i32 %.13792.us, 0
   br i1 %i.ce, label %.lr.ph.split.us, label %.loopexit60, !llvm.loop !133
