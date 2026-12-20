@@ -206,45 +206,68 @@ bb.bs:                                            ; preds = %.noexc24.i
 
 .noexc25.i:                                       ; preds = %bb.bs
   %i.mw = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
-  %2 = load ptr, ptr %i.mw, align 8, !noalias !8891, !nonnull !18, !noundef !18 ; 3 uses
+  %2 = load i64, ptr %i.mw, align 8, !noalias !8891, !noundef !18
   %i.mx = getelementptr inbounds nuw i8, ptr %i.ao, i64 16
   %i.my = load i64, ptr %i.mx, align 8, !noalias !8891, !noundef !18 ; 2 uses
   %i.mz = icmp sgt i64 %i.my, -1
   call void @llvm.assume(i1 %i.mz)
-  %i.na = load i64, ptr %i.ao, align 8, !range !22, !noalias !8891, !noundef !18 ; 5 uses
+  %i.na = load i64, ptr %i.ao, align 8, !noalias !8891, !noundef !18 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ao), !noalias !8891
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ap), !noalias !8891
+  %3 = inttoptr i64 %2 to ptr                     ; 5 uses
+  %4 = icmp eq i64 %i.na, -1
+  br i1 %4, label %bb.fn, label %5
+
+5:                                                ; preds = %.noexc25.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an), !noalias !8893
   invoke void @_RNvXsM_NtCsdnE3c6dgt4b_5ascii9ascii_strShNtB5_10AsAsciiStr12as_ascii_str(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.an, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.03.0.i, i64 noundef %.sroa.45.0.i)
           to label %.noexc.i.i unwind label %bb.bu, !noalias !8894
 
-.noexc.i.i:                                       ; preds = %.noexc25.i
+.noexc.i.i:                                       ; preds = %5
   %i.nb = load ptr, ptr %i.an, align 8, !noalias !8893, !noundef !18
   %i.nc = icmp eq ptr %i.nb, null
-  br i1 %i.nc, label %bb.bw, label %bb.bt
+  br i1 %i.nc, label %_RINvMNtCs3oUPovFnLWP_4core6resultINtB3_6ResultNtNtCsdnE3c6dgt4b_5ascii12ascii_string11AsciiStringINtBK_14FromAsciiErrorReEE2oruECsc4241EHy6Do_9typst_kit.exit.thread.i.i, label %bb.bt
 
 bb.bt:                                            ; preds = %.noexc.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am), !noalias !8893
   invoke void @_RNvXsE_NtCs1xwejQucwHj_5alloc3vecINtB5_3VechEINtNtCs3oUPovFnLWP_4core7convert4FromReE4from(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.am, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.03.0.i, i64 noundef %.sroa.45.0.i)
-          to label %bb.fo unwind label %bb.bu, !noalias !8894
+          to label %bb.bw unwind label %bb.bu, !noalias !8894
 
-bb.bu:                                            ; preds = %bb.bt, %.noexc25.i
+bb.bu:                                            ; preds = %bb.bt, %5
   %i.nd = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.ne = icmp eq i64 %i.na, 0
   br i1 %i.ne, label %.body33.i, label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bu
-  call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %2, i64 noundef %i.na, i64 noundef range(i64 1, -9223372036854775807) 1) #40, !noalias !8895
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %3, i64 noundef %i.na, i64 noundef range(i64 1, -9223372036854775807) 1) #40, !noalias !8895
   br label %.body33.i
 
-bb.bw:                                            ; preds = %.noexc.i.i
+_RINvMNtCs3oUPovFnLWP_4core6resultINtB3_6ResultNtNtCsdnE3c6dgt4b_5ascii12ascii_string11AsciiStringINtBK_14FromAsciiErrorReEE2oruECsc4241EHy6Do_9typst_kit.exit.thread.i.i: ; preds = %.noexc.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.an), !noalias !8893
-  %i.nf = icmp eq i64 %i.na, 0
-  br i1 %i.nf, label %bb.fn, label %bb.bx
+  br label %12
 
-bb.bx:                                            ; preds = %bb.bw
-  call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %2, i64 noundef %i.na, i64 noundef range(i64 1, -9223372036854775807) 1) #40, !noalias !8895
+bb.bw:                                            ; preds = %bb.bt
+  %6 = getelementptr inbounds nuw i8, ptr %i.am, i64 8
+  %7 = load b64, ptr %6, align 8, !noalias !8893, !noundef !18
+  %8 = getelementptr inbounds nuw i8, ptr %i.am, i64 16
+  %9 = load i64, ptr %8, align 8, !noalias !8893, !noundef !18 ; 2 uses
+  %10 = icmp sgt i64 %9, -1
+  call void @llvm.assume(i1 %10)
+  %11 = load i64, ptr %i.am, align 8, !noalias !8893, !noundef !18 ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !8893
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.an), !noalias !8893
+  %i.nf = icmp eq i64 %11, -1
+  br i1 %i.nf, label %12, label %bb.fo
+
+12:                                               ; preds = %bb.bw, %_RINvMNtCs3oUPovFnLWP_4core6resultINtB3_6ResultNtNtCsdnE3c6dgt4b_5ascii12ascii_string11AsciiStringINtBK_14FromAsciiErrorReEE2oruECsc4241EHy6Do_9typst_kit.exit.thread.i.i
+  %13 = icmp eq i64 %i.na, 0
+  br i1 %13, label %bb.fn, label %bb.bx
+
+bb.bx:                                            ; preds = %12
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %3, i64 noundef %i.na, i64 noundef range(i64 1, -9223372036854775807) 1) #40, !noalias !8895
   br label %bb.fn
 
 bb.by:                                            ; preds = %bb.ae
@@ -647,36 +670,27 @@ bb.fm:                                            ; preds = %bb.fn, %bb.bs, %.th
           cleanup
   br label %.body33.i
 
-bb.fn:                                            ; preds = %bb.bx, %bb.bw, %bb.br
+bb.fn:                                            ; preds = %bb.bx, %12, %.noexc25.i, %bb.br
   invoke void @_RNvNtCs3oUPovFnLWP_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @188, i64 noundef 43, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @196, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @266) #47
           to label %.noexc.i unwind label %bb.fm, !noalias !8928
 
 .noexc.i:                                         ; preds = %bb.fn
   unreachable
 
-bb.fo:                                            ; preds = %bb.bt
-  %3 = getelementptr inbounds nuw i8, ptr %i.am, i64 8
-  %4 = load ptr, ptr %3, align 8, !noalias !8893, !nonnull !18, !noundef !18
-  %5 = getelementptr inbounds nuw i8, ptr %i.am, i64 16
-  %6 = load i64, ptr %5, align 8, !noalias !8893, !noundef !18 ; 2 uses
-  %7 = icmp sgt i64 %6, -1
-  call void @llvm.assume(i1 %7)
-  %8 = load i64, ptr %i.am, align 8, !range !22, !noalias !8893, !noundef !18
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !8893
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.an), !noalias !8893
+bb.fo:                                            ; preds = %bb.bw
   call void @llvm.experimental.noalias.scope.decl(metadata !8929)
   call void @llvm.experimental.noalias.scope.decl(metadata !8930)
   store i64 %i.na, ptr %i.au, align 8, !alias.scope !8931, !noalias !8890
   %.sroa.7.0..sroa_idx.i50 = getelementptr inbounds nuw i8, ptr %i.au, i64 8
-  store ptr %2, ptr %.sroa.7.0..sroa_idx.i50, align 8, !alias.scope !8931, !noalias !8890
+  store ptr %3, ptr %.sroa.7.0..sroa_idx.i50, align 8, !alias.scope !8931, !noalias !8890
   %.sroa.8.0..sroa_idx.i51 = getelementptr inbounds nuw i8, ptr %i.au, i64 16
   store i64 %i.my, ptr %.sroa.8.0..sroa_idx.i51, align 8, !alias.scope !8931, !noalias !8890
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.au, i64 24
-  store i64 %8, ptr %.sroa.9.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
+  store i64 %11, ptr %.sroa.9.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.au, i64 32
-  store ptr %4, ptr %.sroa.10.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
+  store b64 %7, ptr %.sroa.10.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.au, i64 40
-  store i64 %6, ptr %.sroa.11.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
+  store i64 %9, ptr %.sroa.11.0..sroa_idx.i, align 8, !alias.scope !8931, !noalias !8890
   %i.agw = load i64, ptr %i.mt, align 8, !alias.scope !8932, !noalias !8890, !noundef !18 ; 3 uses
   %i.agx = load i64, ptr %i.av, align 8, !range !22, !alias.scope !8932, !noalias !8890, !noundef !18
   %i.agy = icmp eq i64 %i.agw, %i.agx

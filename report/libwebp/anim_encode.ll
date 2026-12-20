@@ -205,7 +205,7 @@ CopyMaskedPixels.exit.thread.i:                   ; preds = %._crit_edge.i143.i,
 CopyMaskedPixels.exit.i:                          ; preds = %bb.aw, %DisposeFrameRectangle.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #14
-  br label %.thread161.i
+  br label %bb.be
 
 bb.bc:                                            ; preds = %CopyMaskedPixels.exit.thread.i, %bb.at
   %i.id = phi ptr [ %i.es, %CopyMaskedPixels.exit.thread.i ], [ %i.eo, %bb.at ]
@@ -241,15 +241,28 @@ bb.bd:                                            ; preds = %.sink.split.i, %bb.
   %i.io = load i64, ptr %i.in, align 8, !tbaa !77
   %i.ip = add i64 %i.io, 1
   store i64 %i.ip, ptr %i.in, align 8, !tbaa !77
-  br i1 %i.im, label %CacheFrame.exit.thread.a, label %.thread161.i
+  br i1 %i.im, label %CacheFrame.exit.thread, label %.thread161.i
 
-.thread161.i:                                     ; preds = %bb.bd, %.thread204.i, %CopyMaskedPixels.exit.i, %bb.al, %bb.aj, %bb.ah, %bb.ad
-  %.5168.i = phi i32 [ 0, %bb.bd ], [ %i.bg, %bb.ad ], [ %i.dh, %bb.ah ], [ 4, %CopyMaskedPixels.exit.i ], [ %i.dh, %bb.aj ], [ %i.do, %bb.al ], [ 0, %.thread204.i ] ; 3 uses
-  %9 = phi i1 [ false, %bb.bd ], [ true, %bb.ad ], [ true, %bb.ah ], [ true, %CopyMaskedPixels.exit.i ], [ true, %bb.aj ], [ true, %bb.al ], [ false, %.thread204.i ]
+CacheFrame.exit.thread:                           ; preds = %bb.bd
+  %9 = load ptr, ptr %i.ap, align 8, !tbaa !67
+  %10 = getelementptr inbounds nuw i8, ptr %9, i64 136
+  store i32 0, ptr %10, align 8, !tbaa !58
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+  br label %CacheFrame.exit.thread.a
+
+.thread161.i:                                     ; preds = %bb.bd, %.thread204.i, %bb.al, %bb.aj, %bb.ah, %bb.ad
+  %.5168.i = phi i32 [ 0, %bb.bd ], [ %i.bg, %bb.ad ], [ %i.dh, %bb.ah ], [ %i.do, %bb.al ], [ %i.dh, %bb.aj ], [ 0, %.thread204.i ] ; 2 uses
+  %.0104166.i = phi i32 [ 1, %bb.bd ], [ 0, %bb.ad ], [ 0, %bb.ah ], [ 0, %bb.al ], [ 0, %bb.aj ], [ 1, %.thread204.i ] ; 2 uses
+  %11 = phi i1 [ false, %bb.bd ], [ true, %bb.ad ], [ true, %bb.ah ], [ true, %bb.al ], [ true, %bb.aj ], [ false, %.thread204.i ] ; 2 uses
   %.not.i149.i = icmp eq ptr %i.bd, null
   br i1 %.not.i149.i, label %FrameRelease.exit.i, label %bb.be
 
-bb.be:                                            ; preds = %.thread161.i
+bb.be:                                            ; preds = %.thread161.i, %CopyMaskedPixels.exit.i
+  %12 = phi i1 [ true, %CopyMaskedPixels.exit.i ], [ %11, %.thread161.i ]
+  %.0104166174.i = phi i32 [ 0, %CopyMaskedPixels.exit.i ], [ %.0104166.i, %.thread161.i ]
+  %.5168172.i = phi i32 [ 4, %CopyMaskedPixels.exit.i ], [ %.5168.i, %.thread161.i ]
   %i.iq = load ptr, ptr %i.bd, align 8, !tbaa !54
   call void @WebPFree(ptr noundef %i.iq) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bd, i8 0, i64 16, i1 false)
@@ -260,6 +273,9 @@ bb.be:                                            ; preds = %.thread161.i
   br label %FrameRelease.exit.i
 
 FrameRelease.exit.i:                              ; preds = %bb.be, %.thread161.i
+  %13 = phi i1 [ %11, %.thread161.i ], [ %12, %bb.be ]
+  %.0104166175.i = phi i32 [ %.0104166.i, %.thread161.i ], [ %.0104166174.i, %bb.be ]
+  %.5168173.i = phi i32 [ %.5168.i, %.thread161.i ], [ %.5168172.i, %bb.be ] ; 2 uses
   %i.it = load i64, ptr %i.ay, align 8, !tbaa !59
   %i.iu = add i64 %i.it, -1
   store i64 %i.iu, ptr %i.ay, align 8, !tbaa !59
@@ -275,28 +291,28 @@ bb.bf:                                            ; preds = %FrameRelease.exit.i
   br label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf, %FrameRelease.exit.i
-  br i1 %9, label %CacheFrame.exit, label %CacheFrame.exit.thread.a
+  br i1 %13, label %14, label %CacheFrame.exit
 
-CacheFrame.exit:                                  ; preds = %bb.bg
-  %10 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 100, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.15, i32 noundef %.5168.i) #14 ; 0 uses
+14:                                               ; preds = %bb.bg
+  %15 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 100, ptr noundef nonnull @.str.16, ptr noundef nonnull @.str.15, i32 noundef %.5168173.i) #14 ; 0 uses
+  br label %CacheFrame.exit
+
+CacheFrame.exit:                                  ; preds = %bb.bg, %14
   %i.iz = load ptr, ptr %i.ap, align 8, !tbaa !67
   %i.ja = getelementptr inbounds nuw i8, ptr %i.iz, i64 136
-  store i32 %.5168.i, ptr %i.ja, align 8, !tbaa !58
+  store i32 %.5168173.i, ptr %i.ja, align 8, !tbaa !58
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+  %.not64 = icmp eq i32 %.0104166175.i, 0
+  br i1 %.not64, label %.thread, label %CacheFrame.exit.thread.a
+
+.thread:                                          ; preds = %CacheFrame.exit
   store ptr null, ptr %i.ap, align 8, !tbaa !67
   store i32 1, ptr %i.aq, align 8, !tbaa !30
   br label %.critedge
 
-CacheFrame.exit.thread.a:                         ; preds = %bb.bg, %bb.bd
-  %.5168.i.sink = phi i32 [ 0, %bb.bd ], [ %.5168.i, %bb.bg ]
-  %11 = load ptr, ptr %i.ap, align 8, !tbaa !67
-  %12 = getelementptr inbounds nuw i8, ptr %11, i64 136
-  store i32 %.5168.i.sink, ptr %12, align 8, !tbaa !58
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+CacheFrame.exit.thread.a:                         ; preds = %CacheFrame.exit, %CacheFrame.exit.thread
   %i.jb = call fastcc i32 @FlushFrames(ptr noundef %0)
   %.not69 = icmp eq i32 %i.jb, 0
   store ptr null, ptr %i.ap, align 8, !tbaa !67
@@ -308,8 +324,8 @@ bb.bh:                                            ; preds = %CacheFrame.exit.thr
   store i32 %2, ptr %i.jc, align 4, !tbaa !57
   br label %.critedge
 
-.critedge:                                        ; preds = %CacheFrame.exit, %bb.f, %bb.g, %bb.i, %CacheFrame.exit.thread.a, %bb.bh, %bb.a, %bb.z, %bb.w, %bb.t, %bb.o, %bb.l
-  %.1 = phi i32 [ 0, %CacheFrame.exit.thread.a ], [ 1, %bb.l ], [ 0, %bb.o ], [ 0, %bb.a ], [ 0, %bb.w ], [ 0, %bb.z ], [ 0, %bb.t ], [ 1, %bb.bh ], [ 0, %bb.i ], [ 0, %bb.g ], [ 0, %bb.f ], [ 0, %CacheFrame.exit ]
+.critedge:                                        ; preds = %.thread, %bb.f, %bb.g, %bb.i, %CacheFrame.exit.thread.a, %bb.bh, %bb.a, %bb.z, %bb.w, %bb.t, %bb.o, %bb.l
+  %.1 = phi i32 [ 0, %CacheFrame.exit.thread.a ], [ 1, %bb.l ], [ 0, %bb.o ], [ 0, %bb.a ], [ 0, %bb.w ], [ 0, %bb.z ], [ 0, %bb.t ], [ 1, %bb.bh ], [ 0, %bb.i ], [ 0, %bb.g ], [ 0, %bb.f ], [ 0, %.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #14
   ret i32 %.1
 }
@@ -328,7 +344,7 @@ bb.a:
   %i.f = getelementptr i8, ptr %0, i64 1112
   %.val37 = load i64, ptr %i.f, align 8, !tbaa !69
   %i.g = getelementptr [104 x i8], ptr %.val36, i64 %.val37
-  %i.h = getelementptr [104 x i8], ptr %i.g, i64 %i.d ; 13 uses
+  %i.h = getelementptr [104 x i8], ptr %i.g, i64 %i.d ; 12 uses
   %i.i = getelementptr i8, ptr %i.h, i64 -80      ; 2 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !118
   %i.k = add nsw i32 %i.j, %1                     ; 3 uses
@@ -361,7 +377,7 @@ bb.c:                                             ; preds = %bb.b
   %i.t = select i1 %.not33, i64 72, i64 28
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.c, %bb.b
+bb.d:                                             ; preds = %bb.b, %bb.c
   %i.u = phi i64 [ 28, %bb.b ], [ %i.t, %bb.c ]
   %. = phi ptr [ %2, %bb.b ], [ %i.s, %bb.c ]     ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.h, i64 96
@@ -378,21 +394,17 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i32 0, ptr %i.aa, align 4, !tbaa !123
   %i.ab = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   store i32 %1, ptr %i.ab, align 8, !tbaa !118
-  %i.ac = icmp eq ptr %i.h, null
-  br i1 %i.ac, label %.critedge, label %4
-
-4:                                                ; preds = %bb.d
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.h, i8 0, i64 16, i1 false)
-  %5 = call ptr @WebPMalloc(i64 noundef %i.u) #14 ; 3 uses
-  store ptr %5, ptr %i.h, align 8, !tbaa !54
-  %6 = icmp eq ptr %5, null
-  br i1 %6, label %.critedge, label %bb.e
+  %4 = call ptr @WebPMalloc(i64 noundef %i.u) #14 ; 3 uses
+  store ptr %4, ptr %i.h, align 8, !tbaa !54
+  %i.ac = icmp eq ptr %4, null
+  br i1 %i.ac, label %.critedge, label %bb.e
 
-bb.e:                                             ; preds = %4
+bb.e:                                             ; preds = %bb.d
   %i.ad = getelementptr inbounds nuw i8, ptr %., i64 8
   %i.ae = load ptr, ptr %., align 8, !tbaa !54
   %i.af = load i64, ptr %i.ad, align 8, !tbaa !78 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %5, ptr align 1 %i.ae, i64 %i.af, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %4, ptr align 1 %i.ae, i64 %i.af, i1 false)
   %i.ag = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store i64 %i.af, ptr %i.ag, align 8, !tbaa !78
   %i.ah = load i64, ptr %i.c, align 8, !tbaa !59  ; 2 uses
@@ -420,7 +432,7 @@ bb.f:                                             ; preds = %bb.a
   store i32 %i.k, ptr %i.ap, align 8, !tbaa !124
   br label %bb.g
 
-.critedge:                                        ; preds = %4, %bb.d
+.critedge:                                        ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
@@ -459,7 +471,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.f
   %.val44 = phi i64 [ %.val44.pre, %.lr.ph ], [ %i.ah, %bb.f ]
   %.val = load ptr, ptr %i.c, align 8, !tbaa !39
-  %i.i = getelementptr [104 x i8], ptr %.val, i64 %.val44 ; 7 uses
+  %i.i = getelementptr [104 x i8], ptr %.val, i64 %.val44 ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 96
   %i.k = load i32, ptr %i.j, align 8, !tbaa !72
   %.not40 = icmp eq i32 %i.k, 0
@@ -478,7 +490,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.f
 bb.c:                                             ; preds = %bb.b
   %i.q = load i32, ptr %i.f, align 8, !tbaa !63
   %.not42 = icmp eq i32 %i.q, 0
-  br i1 %.not42, label %2, label %bb.d
+  br i1 %.not42, label %FrameRelease.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.r = load ptr, ptr @stderr, align 8, !tbaa !18
@@ -491,26 +503,19 @@ bb.d:                                             ; preds = %bb.c
   %i.y = getelementptr inbounds nuw i8, ptr %i.l, i64 36
   %i.z = load i32, ptr %i.y, align 4, !tbaa !125
   %i.aa = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.r, ptr noundef nonnull @.str.14, i32 noundef %i.t, i32 noundef %i.v, i32 noundef %i.x, i32 noundef %i.z) #15 ; 0 uses
-  br label %2
-
-2:                                                ; preds = %bb.d, %bb.c
-  %3 = load i64, ptr %i.g, align 8, !tbaa !85
-  %4 = add i64 %3, 1
-  store i64 %4, ptr %i.g, align 8, !tbaa !85
-  %.not.i = icmp eq ptr %i.i, null
-  br i1 %.not.i, label %FrameRelease.exit, label %5
-
-5:                                                ; preds = %2
-  %6 = load ptr, ptr %i.i, align 8, !tbaa !54
-  tail call void @WebPFree(ptr noundef %6) #14
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
-  %7 = getelementptr inbounds nuw i8, ptr %i.i, i64 48
-  %8 = load ptr, ptr %7, align 8, !tbaa !54
-  tail call void @WebPFree(ptr noundef %8) #14
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %i.i, i8 0, i64 104, i1 false)
   br label %FrameRelease.exit
 
-FrameRelease.exit:                                ; preds = %2, %5
+FrameRelease.exit:                                ; preds = %bb.d, %bb.c
+  %2 = load i64, ptr %i.g, align 8, !tbaa !85
+  %3 = add i64 %2, 1
+  store i64 %3, ptr %i.g, align 8, !tbaa !85
+  %4 = load ptr, ptr %i.i, align 8, !tbaa !54
+  tail call void @WebPFree(ptr noundef %4) #14
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
+  %5 = getelementptr inbounds nuw i8, ptr %i.i, i64 48
+  %6 = load ptr, ptr %5, align 8, !tbaa !54
+  tail call void @WebPFree(ptr noundef %6) #14
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %i.i, i8 0, i64 104, i1 false)
   %i.ab = load i64, ptr %i.a, align 8, !tbaa !73
   %i.ac = add i64 %i.ab, -1                       ; 2 uses
   store i64 %i.ac, ptr %i.a, align 8, !tbaa !73

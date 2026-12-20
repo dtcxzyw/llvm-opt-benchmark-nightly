@@ -205,7 +205,7 @@ bb.a:
   %i.ac = getelementptr inbounds nuw i8, ptr %i.w, i64 312
   %i.ad = getelementptr inbounds nuw i8, ptr %i.w, i64 304
   %i.ae = getelementptr inbounds nuw i8, ptr %i.w, i64 4592
-  br i1 %i.z, label %._crit_edge.split, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i.i.i.preheader
+  br i1 %i.z, label %_ZN6vectorIjLb0EjE3endEv.exit, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i.i.i.preheader
 
 _ZNK6vectorIjLb0EjE4sizeEv.exit.i.i.i.preheader:  ; preds = %.lr.ph65
   %wide.trip.count77 = and i64 %i.k, 4294967295
@@ -232,11 +232,11 @@ bb.d:                                             ; preds = %bb.c
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.lr.ph65, label %bb.c, !llvm.loop !679
 
-._crit_edge.split:                                ; preds = %_ZNK3nla4core12is_monic_varEj.exit.thread, %.lr.ph65
-  %i.al = icmp eq ptr %i.s, null                  ; 3 uses
+._crit_edge.split:                                ; preds = %_ZNK3nla4core12is_monic_varEj.exit.thread
+  %i.al = icmp eq ptr %i.s, null
   br i1 %i.al, label %"_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit", label %_ZN6vectorIjLb0EjE3endEv.exit
 
-_ZN6vectorIjLb0EjE3endEv.exit:                    ; preds = %._crit_edge.split
+_ZN6vectorIjLb0EjE3endEv.exit:                    ; preds = %.lr.ph65, %._crit_edge.split
   %i.am = getelementptr i8, ptr %i.q, i64 4
   %i.an = load i32, ptr %i.am, align 4, !tbaa !259 ; 4 uses
   %i.ao = zext i32 %i.an to i64                   ; 2 uses
@@ -591,6 +591,7 @@ _ZNK3nla4core12is_monic_varEj.exit.thread:        ; preds = %.lr.ph63.prol.loope
 
 "_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit": ; preds = %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit.i28.i.i.i, %"_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_comp_iterIZN3nla7grobner13set_level2varEvE3$_0EEEvT_T0_.exit.i.i.i.i", %._crit_edge.split, %.preheader.i.i.i.i, %_ZN6vectorIjLb0EjE3endEv.exit
   %i.gv = phi ptr [ %i.s, %"_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_comp_iterIZN3nla7grobner13set_level2varEvE3$_0EEEvT_T0_.exit.i.i.i.i" ], [ null, %._crit_edge.split ], [ %i.s, %_ZN6vectorIjLb0EjE3endEv.exit ], [ %i.s, %.preheader.i.i.i.i ], [ %i.s, %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit.i28.i.i.i ] ; 4 uses
+  %4 = phi i1 [ false, %"_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_comp_iterIZN3nla7grobner13set_level2varEvE3$_0EEEvT_T0_.exit.i.i.i.i" ], [ true, %._crit_edge.split ], [ false, %_ZN6vectorIjLb0EjE3endEv.exit ], [ false, %.preheader.i.i.i.i ], [ false, %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit.i28.i.i.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   store ptr null, ptr %3, align 8, !tbaa !228
   %i.gw = shl nsw i64 %i.k, 2
@@ -637,7 +638,7 @@ scalar.ph.preheader:                              ; preds = %.lr.ph67, %middle.b
   br label %scalar.ph
 
 ._crit_edge68:                                    ; preds = %scalar.ph, %middle.block, %"_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit.thread"
-  %i.hh = phi i1 [ true, %"_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit.thread" ], [ %i.al, %middle.block ], [ %i.al, %scalar.ph ]
+  %i.hh = phi i1 [ true, %"_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit.thread" ], [ %4, %middle.block ], [ %4, %scalar.ph ]
   %i.hi = phi ptr [ null, %"_ZSt4sortIPjZN3nla7grobner13set_level2varEvE3$_0EvT_S4_T0_.exit.thread" ], [ %i.gv, %middle.block ], [ %i.gv, %scalar.ph ]
   %i.hj = getelementptr inbounds nuw i8, ptr %0, i64 200
   invoke void @_ZN2dd11pdd_manager5resetERK7svectorIjjE(ptr noundef nonnull align 8 dereferenceable(952) %i.hj, ptr noundef nonnull align 8 dereferenceable(8) %3)

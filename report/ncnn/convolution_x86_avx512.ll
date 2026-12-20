@@ -205,7 +205,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .preheader.preheader.i:                           ; preds = %.preheader.preheader.i.preheader, %.preheader.preheader.i
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.preheader.preheader.i ], [ %indvars.iv.i.ph, %.preheader.preheader.i.preheader ] ; 2 uses
-  %.110.i = phi ptr [ %i.ht, %.preheader.preheader.i ], [ %.110.i.ph, %.preheader.preheader.i.preheader ] ; 14 uses
+  %.110.i = phi ptr [ %i.ht, %.preheader.preheader.i ], [ %.110.i.ph, %.preheader.preheader.i.preheader ] ; 15 uses
   %i.ff = add nsw i64 %indvars.iv.i, %i.ay
   %.idx.i = mul nsw i64 %i.ff, 36
   %i.fg = getelementptr inbounds i8, ptr %i.bk, i64 %.idx.i ; 4 uses
@@ -278,17 +278,18 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   store float %i.hn, ptr %i.gx, align 4, !tbaa !43
   store <2 x float> %i.hm, ptr %i.gy, align 4, !tbaa !43
   %i.ho = getelementptr inbounds nuw i8, ptr %.110.i, i64 44
-  %12 = fadd fast float %i.ge, %i.gc
-  %13 = fadd fast float %12, %i.gz
-  %14 = fsub fast float %i.gc, %i.ge
+  %12 = extractelement <3 x float> %i.hd, i64 2
+  store float %12, ptr %i.ho, align 4, !tbaa !43
+  %13 = getelementptr inbounds nuw i8, ptr %.110.i, i64 48
+  %14 = fadd fast float %i.ge, %i.gc
   %i.hp = fadd fast float %14, %i.gz
-  %15 = shufflevector <3 x float> %i.hd, <3 x float> poison, <2 x i32> <i32 2, i32 poison>
-  %16 = insertelement <2 x float> %15, float %i.fs, i64 1
-  store <2 x float> %16, ptr %i.ho, align 4, !tbaa !43
+  %15 = fsub fast float %i.gc, %i.ge
+  %16 = fadd fast float %15, %i.gz
+  store float %i.fs, ptr %13, align 4, !tbaa !43
   %i.hq = getelementptr inbounds nuw i8, ptr %.110.i, i64 52
-  store float %13, ptr %i.hq, align 4, !tbaa !43
+  store float %i.hp, ptr %i.hq, align 4, !tbaa !43
   %i.hr = getelementptr inbounds nuw i8, ptr %.110.i, i64 56
-  store float %i.hp, ptr %i.hr, align 4, !tbaa !43
+  store float %16, ptr %i.hr, align 4, !tbaa !43
   %i.hs = getelementptr inbounds nuw i8, ptr %.110.i, i64 60
   store float %i.fk, ptr %i.hs, align 4, !tbaa !43
   %i.ht = getelementptr inbounds nuw i8, ptr %.110.i, i64 64 ; 2 uses

@@ -204,7 +204,7 @@ bb.ae:                                            ; preds = %.noexc13.i.i
   br label %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEEC2ERKS4_.exit.i.i.i
 
 _ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEEC2ERKS4_.exit.i.i.i: ; preds = %bb.ae, %.noexc13.i.i
-  %i.da = phi ptr [ %.pre.i.i.i.i, %bb.ae ], [ null, %.noexc13.i.i ] ; 3 uses
+  %i.da = phi ptr [ %.pre.i.i.i.i, %bb.ae ], [ null, %.noexc13.i.i ] ; 4 uses
   invoke void @_ZN4absl12lts_202505125Mutex6UnlockEv(ptr noundef nonnull align 8 dereferenceable(8) %i.cv)
           to label %bb.ag unwind label %bb.af, !noalias !540
 
@@ -219,16 +219,20 @@ bb.ag:                                            ; preds = %_ZN9grpc_core13RefC
   %i.dd = getelementptr i8, ptr %i.da, i64 104
   %.val9.i.i = load i8, ptr %i.dd, align 8, !noalias !538
   %i.de = trunc nuw i8 %.val9.i.i to i1
-  %12 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
-  %13 = atomicrmw add ptr %12, i64 -1 acq_rel, align 8, !noalias !538
-  %i.df = icmp eq i64 %13, 1
-  br i1 %i.df, label %bb.ah, label %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i, !prof !101
+  %i.df = icmp eq ptr %i.da, null
+  br i1 %i.df, label %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i, label %12
 
-bb.ah:                                            ; preds = %bb.ag
+12:                                               ; preds = %bb.ag
+  %13 = getelementptr inbounds nuw i8, ptr %i.da, i64 8
+  %14 = atomicrmw add ptr %13, i64 -1 acq_rel, align 8, !noalias !538
+  %15 = icmp eq i64 %14, 1
+  br i1 %15, label %bb.ah, label %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i, !prof !101
+
+bb.ah:                                            ; preds = %12
   call fastcc void @_ZNK9grpc_core11UnrefDeleteclIKNS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEEEvPT_(ptr noundef nonnull align 8 dereferenceable(16) %i.da), !noalias !538
   br label %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i
 
-_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i: ; preds = %bb.ah, %bb.ag
+_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i: ; preds = %bb.ah, %12, %bb.ag
   br i1 %i.de, label %bb.ai, label %_ZN9grpc_core12_GLOBAL__N_118OutlierDetectionLb17SubchannelWrapperC2ESt10shared_ptrINS_14WorkSerializerEENS_13RefCountedPtrINS1_15SubchannelStateEEENS6_INS_19SubchannelInterfaceEEE.exit.i
 
 bb.ai:                                            ; preds = %_ZN9grpc_core13RefCountedPtrINS_12_GLOBAL__N_118OutlierDetectionLb13EndpointStateEED2Ev.exit.i.i

@@ -205,15 +205,16 @@ begin_hunk_0
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define hidden void @_RINvMCskqoA5J4kFRc_10rayon_condINtB3_12CondIteratorINtNtCsgbNVBrIJ05E_5rayon5slice4IterNtNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encoding8EncodingEINtNtNtCs4NRVxsYgnAr_4core5slice4iter4IterB1n_EE3newRSB1n_EB1t_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 24)) %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %1, i64 noundef range(i64 0, 36028797018963968) %2, i1 noundef zeroext %3) unnamed_addr #0 !guid !47 {
 bb.a:
-  %4 = inttoptr i64 %2 to ptr
+  %4 = bitcast i64 %2 to b64
   %i.a = getelementptr inbounds nuw [256 x i8], ptr %1, i64 %2
-  %.sink = select i1 %3, ptr %4, ptr %i.a
+  %5 = bitcast ptr %i.a to b64
+  %.sink = select i1 %3, b64 %4, b64 %5
   %not. = xor i1 %3, true
   %storemerge = zext i1 %not. to i64
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %1, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.c, align 8
+  store b64 %.sink, ptr %i.c, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }
@@ -224,16 +225,17 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.val2 = load ptr, ptr %i.a, align 8, !nonnull !21, !noundef !21 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.val3 = load i64, ptr %i.b, align 8, !noundef !21 ; 2 uses
-  %3 = inttoptr i64 %.val3 to ptr
-  %i.c = getelementptr inbounds nuw [256 x i8], ptr %.val2, i64 %.val3
-  %.sink = select i1 %2, ptr %3, ptr %i.c
+  %.val34 = load b64, ptr %i.b, align 8           ; 2 uses
+  %.val1.cast = bitcast b64 %.val34 to i64
+  %i.c = getelementptr inbounds nuw [256 x i8], ptr %.val2, i64 %.val1.cast
+  %3 = bitcast ptr %i.c to b64
+  %.sink = select i1 %2, b64 %.val34, b64 %3
   %not. = xor i1 %2, true
   %storemerge = zext i1 %not. to i64
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.val2, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.e, align 8
+  store b64 %.sink, ptr %i.e, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }
@@ -241,15 +243,16 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define hidden void @_RINvMCskqoA5J4kFRc_10rayon_condINtB3_12CondIteratorINtNtCsgbNVBrIJ05E_5rayon5slice7IterMutNtNtNtCs2JiOgHzbbc7_10tokenizers9tokenizer8encoding8EncodingEINtNtNtCs4NRVxsYgnAr_4core5slice4iter7IterMutB1q_EE3newQSB1q_EB1w_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 24)) %0, ptr noalias noundef nonnull align 8 %1, i64 noundef range(i64 0, 36028797018963968) %2, i1 noundef zeroext %3) unnamed_addr #0 !guid !49 {
 bb.a:
-  %4 = inttoptr i64 %2 to ptr
+  %4 = bitcast i64 %2 to b64
   %i.a = getelementptr inbounds nuw [256 x i8], ptr %1, i64 %2
-  %.sink = select i1 %3, ptr %4, ptr %i.a
+  %5 = bitcast ptr %i.a to b64
+  %.sink = select i1 %3, b64 %4, b64 %5
   %not. = xor i1 %3, true
   %storemerge = zext i1 %not. to i64
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %1, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.c, align 8
+  store b64 %.sink, ptr %i.c, align 8
   store i64 %storemerge, ptr %0, align 8
   ret void
 }
@@ -424,14 +427,13 @@ define hidden void @_RINvMs0_CskqoA5J4kFRc_10rayon_condINtB6_12CondIteratorINtNt
 bb.a:
   %i.a = load i64, ptr %1, align 8, !range !22, !noundef !21
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %2 = load ptr, ptr %i.b, align 8
-  %.sink = ptrtoint ptr %2 to i64
+  %.sink = load b64, ptr %i.b, align 8, !noundef !21
   %.sink1.in = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sink1 = load ptr, ptr %.sink1.in, align 8, !nonnull !21, !noundef !21
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink1, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sink, ptr %i.d, align 8
+  store b64 %.sink, ptr %i.d, align 8
   store i64 %i.a, ptr %0, align 8
   ret void
 }
@@ -834,15 +836,16 @@ bb.a:
   br i1 %i.a, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.c, %bb.a
-  %3 = inttoptr i64 %2 to ptr
+  %3 = bitcast i64 %2 to b64
   %i.b = getelementptr inbounds nuw [24 x i8], ptr %1, i64 %2
-  %.sink.i = select i1 %i.a, ptr %3, ptr %i.b
+  %4 = bitcast ptr %i.b to b64
+  %.sink.i = select i1 %i.a, b64 %3, b64 %4
   %not..i = xor i1 %i.a, true
   %storemerge.i = zext i1 %not..i to i64
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %1, ptr %i.c, align 8, !alias.scope !2599
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink.i, ptr %i.d, align 8, !alias.scope !2599
+  store b64 %.sink.i, ptr %i.d, align 8, !alias.scope !2599
   store i64 %storemerge.i, ptr %0, align 8, !alias.scope !2599
   ret void
 

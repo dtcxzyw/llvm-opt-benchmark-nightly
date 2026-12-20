@@ -202,20 +202,24 @@ define hidden void @"_ZN6anyhow7context112_$LT$impl$u20$anyhow..Context$LT$T$C$c
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 4 uses
   %.not = icmp eq ptr %1, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %5
+
+5:                                                ; preds = %bb.a
+  %6 = bitcast i64 %2 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @_ZN3std9backtrace9Backtrace7capture17h7feb9ff6f8afe076E(ptr noalias noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.a)
   %i.b = call noundef nonnull ptr @"_ZN6anyhow5error31_$LT$impl$u20$anyhow..Error$GT$22construct_from_display17h6063357cbf49eab1E"(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %3, i64 noundef %4, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(48) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %5 = ptrtoint ptr %i.b to i64
+  %7 = bitcast ptr %i.b to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink5 = phi i64 [ %5, %bb.b ], [ %2, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %5
+  %.sink5 = phi b64 [ %7, %bb.b ], [ %6, %5 ]
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink5, ptr %i.c, align 8
+  store b64 %.sink5, ptr %i.c, align 8
   store ptr %1, ptr %0, align 8
   ret void
 }

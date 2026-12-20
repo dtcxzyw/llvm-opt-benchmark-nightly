@@ -205,22 +205,23 @@ bb.aa:                                            ; preds = %_ZNK5boost6system10
   %i.dv = getelementptr inbounds nuw i8, ptr %2, i64 80
   %i.dw = load i8, ptr %i.du, align 8, !tbaa !826, !range !583, !noalias !2815, !noundef !584
   %i.dx = zext nneg i8 %i.dw to i32
-  %20 = ptrtoint ptr %i.dv to i64
+  %20 = bitcast ptr %i.dv to b64
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit
 
 bb.ab:                                            ; preds = %_ZNK5boost6system10error_codecvbEv.exit44.thread134
   %i.dy = getelementptr inbounds nuw i8, ptr %2, i64 144
   %i.dz = load ptr, ptr %i.dy, align 8, !tbaa !570, !noalias !2815
+  %21 = bitcast i64 %i.ds to b64
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %13, i64 16
   store ptr %i.dz, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !713, !alias.scope !2815
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit
 
 _ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit: ; preds = %bb.aa, %bb.ab
   %.sink4.i = phi i32 [ %i.dx, %bb.aa ], [ 2, %bb.ab ]
-  %.sink.i = phi i64 [ %20, %bb.aa ], [ %i.ds, %bb.ab ]
+  %.sink.i = phi b64 [ %20, %bb.aa ], [ %21, %bb.ab ]
   store i32 %.sink4.i, ptr %13, align 8, !tbaa !828, !alias.scope !2815
   %i.ea = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 %.sink.i, ptr %i.ea, align 8, !tbaa !546, !alias.scope !2815
+  store b64 %.sink.i, ptr %i.ea, align 8, !tbaa !546, !alias.scope !2815
   %i.eb = load i32, ptr %2, align 8, !tbaa !568
   %i.ec = icmp slt i32 %i.eb, 7
   br i1 %i.ec, label %_ZN5boost5redis6detail3logIA38_cJNS1_16any_address_viewEEEEvRNS1_15buffered_loggerENS0_6logger5levelERKT_DpRKT0_.exit, label %bb.ac
@@ -365,22 +366,23 @@ bb.am:                                            ; preds = %_ZNK5boost6system10
   %i.fu = getelementptr inbounds nuw i8, ptr %2, i64 80
   %i.fv = load i8, ptr %i.ft, align 8, !tbaa !826, !range !583, !noalias !2817, !noundef !584
   %i.fw = zext nneg i8 %i.fv to i32
-  %21 = ptrtoint ptr %i.fu to i64
+  %22 = bitcast ptr %i.fu to b64
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit58
 
 bb.an:                                            ; preds = %_ZNK5boost6system10error_codecvbEv.exit54.thread
   %i.fx = getelementptr inbounds nuw i8, ptr %2, i64 144
   %i.fy = load ptr, ptr %i.fx, align 8, !tbaa !570, !noalias !2817
+  %23 = bitcast i64 %i.fr to b64
   %.sroa.2.0..sroa_idx.i.i55 = getelementptr inbounds nuw i8, ptr %14, i64 16
   store ptr %i.fy, ptr %.sroa.2.0..sroa_idx.i.i55, align 8, !tbaa !713, !alias.scope !2817
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit58
 
 _ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit58: ; preds = %bb.am, %bb.an
   %.sink4.i56 = phi i32 [ %i.fw, %bb.am ], [ 2, %bb.an ]
-  %.sink.i57 = phi i64 [ %21, %bb.am ], [ %i.fr, %bb.an ]
+  %.sink.i57 = phi b64 [ %22, %bb.am ], [ %23, %bb.an ]
   store i32 %.sink4.i56, ptr %14, align 8, !tbaa !828, !alias.scope !2817
   %i.fz = getelementptr inbounds nuw i8, ptr %14, i64 8
-  store i64 %.sink.i57, ptr %i.fz, align 8, !tbaa !546, !alias.scope !2817
+  store b64 %.sink.i57, ptr %i.fz, align 8, !tbaa !546, !alias.scope !2817
   %i.ga = load i32, ptr %2, align 8, !tbaa !568
   %i.gb = icmp slt i32 %i.ga, 4
   br i1 %i.gb, label %_ZN5boost5redis6detail7log_errIJA38_cNS1_16any_address_viewEA3_cNS_6system10error_codeEEEEvRNS1_15buffered_loggerEDpRKT_.exit, label %bb.ao
@@ -435,22 +437,23 @@ bb.aq:                                            ; preds = %_ZNK5boost6system10
   %i.gr = getelementptr inbounds nuw i8, ptr %2, i64 80
   %i.gs = load i8, ptr %i.gq, align 8, !tbaa !826, !range !583, !noalias !2818, !noundef !584
   %i.gt = zext nneg i8 %i.gs to i32
-  %22 = ptrtoint ptr %i.gr to i64
+  %24 = bitcast ptr %i.gr to b64
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit64
 
 bb.ar:                                            ; preds = %_ZNK5boost6system10error_codecvbEv.exit54.thread138
   %i.gu = getelementptr inbounds nuw i8, ptr %2, i64 144
   %i.gv = load ptr, ptr %i.gu, align 8, !tbaa !570, !noalias !2818
+  %25 = bitcast i64 %i.go to b64
   %.sroa.2.0..sroa_idx.i.i61 = getelementptr inbounds nuw i8, ptr %15, i64 16
   store ptr %i.gv, ptr %.sroa.2.0..sroa_idx.i.i61, align 8, !tbaa !713, !alias.scope !2818
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit64
 
 _ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit64: ; preds = %bb.aq, %bb.ar
   %.sink4.i62 = phi i32 [ %i.gt, %bb.aq ], [ 2, %bb.ar ]
-  %.sink.i63 = phi i64 [ %22, %bb.aq ], [ %i.go, %bb.ar ]
+  %.sink.i63 = phi b64 [ %24, %bb.aq ], [ %25, %bb.ar ]
   store i32 %.sink4.i62, ptr %15, align 8, !tbaa !828, !alias.scope !2818
   %i.gw = getelementptr inbounds nuw i8, ptr %15, i64 8
-  store i64 %.sink.i63, ptr %i.gw, align 8, !tbaa !546, !alias.scope !2818
+  store b64 %.sink.i63, ptr %i.gw, align 8, !tbaa !546, !alias.scope !2818
   %i.gx = load i32, ptr %2, align 8, !tbaa !568
   %i.gy = icmp slt i32 %i.gx, 7
   br i1 %i.gy, label %_ZN5boost5redis6detail3logIA30_cJNS1_16any_address_viewEEEEvRNS1_15buffered_loggerENS0_6logger5levelERKT_DpRKT0_.exit, label %bb.as
@@ -853,22 +856,23 @@ bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.f = load i8, ptr %i.d, align 8, !tbaa !826, !range !583, !noalias !2828, !noundef !584
   %i.g = zext nneg i8 %i.f to i32
-  %2 = ptrtoint ptr %i.e to i64
+  %2 = bitcast ptr %i.e to b64
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 144
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !570, !noalias !2828
+  %3 = bitcast i64 %i.b to b64
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.i, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !713, !alias.scope !2828
   br label %_ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit
 
 _ZN5boost5redis6detail18get_server_addressERKNS1_16connection_stateE.exit: ; preds = %bb.b, %bb.c
   %.sink4.i = phi i32 [ %i.g, %bb.b ], [ 2, %bb.c ]
-  %.sink.i = phi i64 [ %2, %bb.b ], [ %i.b, %bb.c ]
+  %.sink.i = phi b64 [ %2, %bb.b ], [ %3, %bb.c ]
   store i32 %.sink4.i, ptr %0, align 8, !tbaa !828, !alias.scope !2828
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink.i, ptr %i.j, align 8, !tbaa !546, !alias.scope !2828
+  store b64 %.sink.i, ptr %i.j, align 8, !tbaa !546, !alias.scope !2828
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 344
   %i.m = load <2 x i64>, ptr %i.l, align 8, !tbaa !548
@@ -1271,18 +1275,19 @@ bb.ad:                                            ; preds = %bb.ac
   %i.dk = getelementptr inbounds nuw i8, ptr %i.de, i64 1600
   %i.dl = load i8, ptr %i.dj, align 8, !tbaa !826, !range !583, !noalias !3043, !noundef !584
   %i.dm = zext nneg i8 %i.dl to i32
-  %15 = ptrtoint ptr %i.dk to i64
+  %15 = bitcast ptr %i.dk to b64
   br label %_ZN5boost5redis6detail23make_run_connect_paramsERKNS1_16connection_stateE.exit
 
 bb.ae:                                            ; preds = %bb.ac
   %i.dn = getelementptr inbounds nuw i8, ptr %i.de, i64 1664
   %i.do = load ptr, ptr %i.dn, align 8, !tbaa !570, !noalias !3043
+  %16 = bitcast i64 %i.dh to b64
   br label %_ZN5boost5redis6detail23make_run_connect_paramsERKNS1_16connection_stateE.exit
 
 _ZN5boost5redis6detail23make_run_connect_paramsERKNS1_16connection_stateE.exit: ; preds = %bb.ad, %bb.ae
   %.sroa.6.0 = phi ptr [ undef, %bb.ad ], [ %i.do, %bb.ae ]
   %.sink4.i.i = phi i32 [ %i.dm, %bb.ad ], [ 2, %bb.ae ] ; 2 uses
-  %.sink.i.i = phi i64 [ %15, %bb.ad ], [ %i.dh, %bb.ae ]
+  %.sink.i.i = phi b64 [ %15, %bb.ad ], [ %16, %bb.ae ]
   %i.dp = getelementptr inbounds nuw i8, ptr %i.de, i64 1864
   %i.dq = getelementptr inbounds nuw i8, ptr %i.de, i64 1880
   %i.dr = load i64, ptr %i.dq, align 8, !tbaa !548, !noalias !3044
@@ -1297,7 +1302,7 @@ _ZN5boost5redis6detail23make_run_connect_paramsERKNS1_16connection_stateE.exit: 
   %.sroa.619.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 24
   store i32 %.sink4.i.i, ptr %.sroa.619.0..sroa_idx, align 8, !tbaa !982
   %.sroa.821.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store i64 %.sink.i.i, ptr %.sroa.821.0..sroa_idx, align 8, !tbaa !546
+  store b64 %.sink.i.i, ptr %.sroa.821.0..sroa_idx, align 8, !tbaa !546
   %.sroa.922.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 40
   store ptr %.sroa.6.0, ptr %.sroa.922.0..sroa_idx, align 8, !tbaa !546
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %4, i64 48

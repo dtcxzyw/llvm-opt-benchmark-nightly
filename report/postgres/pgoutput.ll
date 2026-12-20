@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %.lr.ph337
   br i1 %i.aa, label %list_length.exit, label %bb.s
 
 list_length.exit:                                 ; preds = %bb.r
-  %i.cp = call ptr @get_partition_ancestors(i32 noundef %i.ci) #12 ; 2 uses
+  %i.cp = call ptr @get_partition_ancestors(i32 noundef %i.ci) #12 ; 3 uses
   %i.cq = getelementptr i8, ptr %i.cp, i64 4
   %.val = load i32, ptr %i.cq, align 4            ; 2 uses
   %i.cr = getelementptr i8, ptr %i.cp, i64 16
@@ -216,8 +216,10 @@ list_length.exit:                                 ; preds = %bb.r
   %i.cw = getelementptr inbounds nuw i8, ptr %i.ch, i64 18
   %i.cx = load i8, ptr %i.cw, align 2, !range !4, !noundef !5
   %i.cy = trunc nuw i8 %i.cx to i1                ; 2 uses
+  %.not.i166 = icmp ne ptr %i.cp, null
   %spec.select201 = select i1 %i.cy, i32 %i.cv, i32 %i.ci
-  %spec.select202 = select i1 %i.cy, i32 %.val, i32 0
+  %2 = and i1 %.not.i166, %i.cy
+  %spec.select202 = select i1 %2, i32 %.val, i32 0
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.r, %list_length.exit

@@ -205,15 +205,15 @@ _ZN4pstd8optionalIN4pbrt17ShapeIntersectionEEptEv.exit121: ; preds = %bb.h
   %i.ho = inttoptr i64 %i.gd to ptr               ; 9 uses
   %i.hp = call { <2 x float>, <2 x float> } @_ZNK4pbrt22DenselySampledSpectrum6SampleERKNS_18SampledWavelengthsE(ptr noundef nonnull align 8 dereferenceable(124) %i.ho, ptr noundef nonnull align 4 dereferenceable(32) %3), !noalias !987 ; 2 uses
   %i.hq = extractvalue { <2 x float>, <2 x float> } %i.hp, 0
-  %i.hr = extractvalue { <2 x float>, <2 x float> } %i.hp, 1
+  %i.hr = extractvalue { <2 x float>, <2 x float> } %i.hp, 1 ; 2 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %i.ho, i64 40 ; 2 uses
   %i.ht = call { <2 x float>, <2 x float> } @_ZNK4pbrt22DenselySampledSpectrum6SampleERKNS_18SampledWavelengthsE(ptr noundef nonnull align 8 dereferenceable(40) %i.hs, ptr noundef nonnull align 4 dereferenceable(32) %3), !noalias !987 ; 2 uses
   %i.hu = extractvalue { <2 x float>, <2 x float> } %i.ht, 0
-  %i.hv = extractvalue { <2 x float>, <2 x float> } %i.ht, 1
+  %i.hv = extractvalue { <2 x float>, <2 x float> } %i.ht, 1 ; 2 uses
   %i.hw = shufflevector <2 x float> %i.hr, <2 x float> %i.hq, <4 x i32> <i32 1, i32 0, i32 3, i32 2>
   %i.hx = shufflevector <2 x float> %i.hv, <2 x float> %i.hu, <4 x i32> <i32 1, i32 0, i32 3, i32 2>
-  %i.hy = fadd <4 x float> %i.hw, %i.hx           ; 7 uses
-  %i.hz = extractelement <4 x float> %i.hy, i64 3 ; 3 uses
+  %i.hy = fadd <4 x float> %i.hw, %i.hx           ; 6 uses
+  %i.hz = extractelement <4 x float> %i.hy, i64 3 ; 4 uses
   %i.ia = fcmp oeq float %i.hz, 0.000000e+00
   %i.ib = getelementptr inbounds nuw i8, ptr %i.ho, i64 32 ; 4 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %i.ho, i64 16 ; 4 uses
@@ -224,18 +224,19 @@ _ZN4pstd8optionalIN4pbrt18RayMajorantSegmentEEptEv.exit.us.i.i.i.i.i: ; preds = 
   %i.ie = call float @llvm.fabs.f32(float %sqrt.i.i.i.i.i.i)
   %i.if = fcmp oeq float %i.ie, +inf
   %.neg314.i.i.i.i.i = fneg float %sqrt.i.i.i.i.i.i
-  %i.ig = select i1 %i.if, float f0xFF7FFFFF, float %.neg314.i.i.i.i.i
-  %i.ih = insertelement <2 x float> poison, float %i.ig, i64 0 ; 2 uses
+  %i.ig = select i1 %i.if, float f0xFF7FFFFF, float %.neg314.i.i.i.i.i ; 3 uses
+  %i.ih = insertelement <2 x float> poison, float %i.ig, i64 0
   %i.ii = shufflevector <2 x float> %i.ih, <2 x float> poison, <2 x i32> zeroinitializer
-  %29 = shufflevector <4 x float> %i.hy, <4 x float> poison, <2 x i32> <i32 0, i32 1>
+  %29 = fadd <2 x float> %i.hr, %i.hv
   %i.ij = fmul <2 x float> %i.ii, %29
-  %30 = shufflevector <2 x float> %i.ij, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %31 = shufflevector <2 x float> %i.ih, <2 x float> poison, <2 x i32> zeroinitializer
-  %32 = shufflevector <4 x float> %i.hy, <4 x float> poison, <2 x i32> <i32 3, i32 2>
-  %33 = fmul <2 x float> %31, %32
+  %30 = fmul float %i.ig, %i.hz
+  %.sroa.0.0.vec.insert.i.i95.i.i.i.i.i = insertelement <2 x float> poison, float %30, i64 0
+  %31 = extractelement <4 x float> %i.hy, i64 2
+  %32 = fmul float %i.ig, %31
+  %.sroa.0.4.vec.insert.i.i97.i.i.i.i.i = insertelement <2 x float> %.sroa.0.0.vec.insert.i.i95.i.i.i.i.i, float %32, i64 1
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #38
-  store <2 x float> %33, ptr %24, align 8
-  store <2 x float> %30, ptr %i.fd, align 8
+  store <2 x float> %.sroa.0.4.vec.insert.i.i97.i.i.i.i.i, ptr %24, align 8
+  store <2 x float> %i.ij, ptr %i.fd, align 8
   %i.ik = call { <2 x float>, <2 x float> } @_ZN4pbrt7FastExpERKNS_15SampledSpectrumE(ptr noundef nonnull align 4 dereferenceable(16) %24) ; 2 uses
   %i.il = extractvalue { <2 x float>, <2 x float> } %i.ik, 0
   %i.im = extractvalue { <2 x float>, <2 x float> } %i.ik, 1

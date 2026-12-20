@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %.lr.ph138, %bb.i
   br i1 %i.cw, label %.critedge, label %.critedge2, !llvm.loop !136
 
 .critedge2:                                       ; preds = %.critedge, %.critedge.preheader
-  %i.cx = tail call i32 @Abc_NtkCheck(ptr noundef nonnull %i.b) #18
+  %i.cx = tail call i32 @Abc_NtkCheck(ptr noundef %i.b) #18
   %.not101 = icmp eq i32 %i.cx, 0
   br i1 %.not101, label %bb.j, label %bb.k
 
@@ -491,10 +491,17 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.e = tail call ptr @Abc_NtkWriteMiniMapping(ptr noundef %i.b) ; 2 uses
+  %i.e = tail call ptr @Abc_NtkWriteMiniMapping(ptr noundef %i.b) ; 3 uses
   %i.f = getelementptr i8, ptr %i.e, i64 8
   %.val = load ptr, ptr %i.f, align 8, !tbaa !13
-  tail call void @free(ptr noundef %i.e) #18
+  %.not14 = icmp eq ptr %i.e, null
+  br i1 %.not14, label %2, label %1
+
+1:                                                ; preds = %bb.f
+  tail call void @free(ptr noundef nonnull %i.e) #18
+  br label %2
+
+2:                                                ; preds = %bb.f, %1
   ret ptr %.val
 }
 

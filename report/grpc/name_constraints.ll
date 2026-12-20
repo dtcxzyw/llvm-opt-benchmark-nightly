@@ -103,7 +103,7 @@ _ZSt11make_uniqueIN4bssl15NameConstraintsEJEENSt8__detail9_MakeUniqIT_E15__singl
           to label %bb.f unwind label %_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit
 
 bb.f:                                             ; preds = %_ZSt11make_uniqueIN4bssl15NameConstraintsEJEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit
-  br i1 %i.f, label %_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit8, label %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7
+  br i1 %i.f, label %.thread, label %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7
 
 _ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZSt11make_uniqueIN4bssl15NameConstraintsEJEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_.exit
   %i.g = landingpad { ptr, i32 }
@@ -111,14 +111,19 @@ _ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit: ; p
   tail call void @_ZN4bssl15NameConstraintsD1Ev(ptr noundef nonnull align 8 dead_on_return(500) dereferenceable(500) %i.a) #14
   br label %common.resume
 
+.thread:                                          ; preds = %bb.f
+  %5 = ptrtoint ptr %i.a to i64
+  %6 = bitcast i64 %5 to b64
+  br label %_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit8
+
 _ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7: ; preds = %bb.f
   tail call void @_ZN4bssl15NameConstraintsD1Ev(ptr noundef nonnull align 8 dead_on_return(500) dereferenceable(500) %i.a) #14
   tail call void @_ZdlPvm(ptr noundef nonnull %i.a, i64 noundef 504) #17
   br label %_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit8
 
-_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit8: ; preds = %bb.f, %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7
-  %.sink = phi ptr [ null, %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7 ], [ %i.a, %bb.f ]
-  store ptr %.sink, ptr %0, align 8, !tbaa !32
+_ZNSt10unique_ptrIN4bssl15NameConstraintsESt14default_deleteIS1_EED2Ev.exit8: ; preds = %.thread, %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7
+  %.sink = phi b64 [ %6, %.thread ], [ 0, %_ZNKSt14default_deleteIN4bssl15NameConstraintsEEclEPS1_.exit.i7 ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !32
   ret void
 }
 

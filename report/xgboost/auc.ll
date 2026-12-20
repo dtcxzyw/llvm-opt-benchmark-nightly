@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 40
   %i.e = load i64, ptr %i.d, align 8, !tbaa !38   ; 11 uses
   %.not = icmp eq i64 %i.e, 0
-  br i1 %.not, label %._crit_edge.thread.a, label %.lr.ph
+  br i1 %.not, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
   %i.f = load i64, ptr %5, align 8, !tbaa !50     ; 2 uses
@@ -323,7 +323,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.split
   %i.bn = extractelement <2 x double> %i.bk, i64 0
   %i.bo = fcmp ole double %i.bn, 0.000000e+00
   %or.cond = select i1 %i.bm, i1 true, i1 %i.bo
-  br i1 %or.cond, label %._crit_edge.thread.a, label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.i
+  br i1 %or.cond, label %._crit_edge.thread, label %_ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.i
 
 .lr.ph.split:                                     ; preds = %.lr.ph.split, %.lr.ph.split.preheader123.new
   %storemerge54 = phi i64 [ 0, %.lr.ph.split.preheader123.new ], [ %i.cr, %.lr.ph.split ] ; 4 uses
@@ -364,6 +364,13 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.split
 bb.c:                                             ; preds = %.lr.ph.split.preheader
   call void @_ZSt9terminatev() #35
   unreachable
+
+._crit_edge.thread:                               ; preds = %bb.a, %._crit_edge
+  store <2 x double> <double +qnan, double 1.000000e+00>, ptr %0, align 8, !tbaa !60
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store double 1.000000e+00, ptr %9, align 8, !tbaa !58
+  %.pre = load ptr, ptr %8, align 8, !tbaa !20
+  br label %._crit_edge.thread.a
 
 _ZNSt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS5_EED2Ev.exit.i: ; preds = %._crit_edge
   %.sroa.034.0.copyload = load i64, ptr %4, align 8, !tbaa !46 ; 2 uses
@@ -680,7 +687,7 @@ bb.t:                                             ; preds = %bb.f
   call void @__clang_call_terminate(ptr %i.hh) #35, !noalias !207
   unreachable
 
-.thread:                                          ; preds = %bb.m, %.thread.i.i.i
+.thread:                                          ; preds = %.thread.i.i.i, %bb.m
   %.03237.i.i.i = phi double [ %i.eo, %bb.m ], [ %.03238.i.i.i, %.thread.i.i.i ]
   %.pn.i.i.i = phi double [ %i.fg, %bb.m ], [ %i.fh, %.thread.i.i.i ]
   %.0.i.i.i = fdiv double %.pn.i.i.i, %.03237.i.i.i
@@ -692,23 +699,19 @@ bb.t:                                             ; preds = %bb.f
   store double %.2.i, ptr %0, align 8, !tbaa !56, !alias.scope !208
   %i.hl = getelementptr inbounds nuw i8, ptr %0, i64 8
   store <2 x double> splat (double 1.000000e+00), ptr %i.hl, align 8, !tbaa !60, !alias.scope !208
-  br label %bb.v
+  br label %._crit_edge.thread.a
 
 bb.u:                                             ; preds = %_ZN4dmlc11LogCheck_EQImmEESt10unique_ptrINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14default_deleteIS7_EERKT_RKT0_.exit.i
   %i.hm = landingpad { ptr, i32 }
           cleanup
   br label %.body
 
-._crit_edge.thread.a:                             ; preds = %bb.a, %._crit_edge
-  store <2 x double> <double +qnan, double 1.000000e+00>, ptr %0, align 8, !tbaa !60
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store double 1.000000e+00, ptr %9, align 8, !tbaa !58
-  %.pre = load ptr, ptr %8, align 8, !tbaa !20    ; 2 uses
-  %.not.i.i.i = icmp eq ptr %.pre, null
+._crit_edge.thread.a:                             ; preds = %.thread, %._crit_edge.thread
+  %10 = phi ptr [ %i.dk, %.thread ], [ %.pre, %._crit_edge.thread ] ; 3 uses
+  %.not.i.i.i = icmp eq ptr %10, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorImSaImEED2Ev.exit, label %bb.v
 
-bb.v:                                             ; preds = %.thread, %._crit_edge.thread.a
-  %10 = phi ptr [ %i.dk, %.thread ], [ %.pre, %._crit_edge.thread.a ] ; 2 uses
+bb.v:                                             ; preds = %._crit_edge.thread.a
   %i.hn = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.ho = load ptr, ptr %i.hn, align 8, !tbaa !21
   %i.hp = ptrtoint ptr %i.ho to i64

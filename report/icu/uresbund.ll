@@ -202,7 +202,7 @@ _ZL16ures_freeResPathP15UResourceBundle.exit:     ; preds = %bb.q, %bb.r
   br label %bb.s
 
 bb.s:                                             ; preds = %.sink.split, %bb.p
-  %.079 = phi ptr [ %7, %bb.p ], [ %.sink142, %.sink.split ] ; 24 uses
+  %.079 = phi ptr [ %7, %bb.p ], [ %.sink142, %.sink.split ] ; 25 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.079, i64 8 ; 2 uses
   store ptr %0, ptr %i.ad, align 8, !tbaa !17
   tail call void @umtx_lock_78(ptr noundef nonnull @_ZL9resbMutex)
@@ -247,7 +247,7 @@ _ZL13entryIncreaseP18UResourceDataEntry.exit:     ; preds = %._crit_edge.i
   store ptr %2, ptr %.079, align 8, !tbaa !36
   %i.au = getelementptr inbounds nuw i8, ptr %.079, i64 24
   store ptr %4, ptr %i.au, align 8, !tbaa !40
-  %i.av = getelementptr inbounds nuw i8, ptr %.079, i64 32 ; 17 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %.079, i64 32 ; 18 uses
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !28 ; 3 uses
   %.not93 = icmp eq ptr %5, %i.aw
   br i1 %.not93, label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit, label %bb.u
@@ -322,7 +322,7 @@ _ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit: ; preds = %bb.a
 bb.ae:                                            ; preds = %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit
   %i.bt = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #25
   %i.bu = trunc i64 %i.bt to i32
-  %i.bv = getelementptr inbounds nuw i8, ptr %.079, i64 104 ; 4 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %.079, i64 104 ; 5 uses
   %i.bw = load i32, ptr %i.bv, align 8, !tbaa !29 ; 2 uses
   %i.bx = load ptr, ptr %i.av, align 8, !tbaa !28 ; 2 uses
   %i.by = icmp eq ptr %i.bx, null
@@ -352,15 +352,8 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.ah
   %i.ci = tail call noalias ptr @uprv_malloc_78(i64 noundef %i.ch) #23 ; 4 uses
   store ptr %i.ci, ptr %i.av, align 8, !tbaa !28
-  %9 = icmp eq ptr %i.ci, null
-  br i1 %9, label %10, label %11
-
-10:                                               ; preds = %bb.ai
-  store i32 7, ptr %8, align 4, !tbaa !32
-  br label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101
-
-11:                                               ; preds = %bb.ai
-  %12 = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.ci, ptr noundef nonnull dereferenceable(1) %i.cf) #22 ; 0 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.ci) ]
+  %9 = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.ci, ptr noundef nonnull dereferenceable(1) %i.cf) #22 ; 0 uses
   br label %bb.al
 
 bb.aj:                                            ; preds = %bb.ah
@@ -376,24 +369,35 @@ bb.ak:                                            ; preds = %bb.aj
   store ptr %i.cj, ptr %i.av, align 8, !tbaa !28
   br label %bb.al
 
-bb.al:                                            ; preds = %bb.ak, %11, %bb.ag
-  %i.ck = phi ptr [ %i.cj, %bb.ak ], [ %i.ci, %11 ], [ %i.ca, %bb.ag ]
+bb.al:                                            ; preds = %bb.ak, %bb.ai, %bb.ag
+  %i.ck = phi ptr [ %i.cj, %bb.ak ], [ %i.ci, %bb.ai ], [ %i.ca, %bb.ag ]
   %i.cl = sext i32 %i.bw to i64
   %i.cm = getelementptr inbounds i8, ptr %i.ck, i64 %i.cl
   %i.cn = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.cm, ptr noundef nonnull readonly dereferenceable(1) %2) #22 ; 0 uses
   br label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101
 
-_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101: ; preds = %10, %.thread.i100, %bb.al
-  %i.co = load ptr, ptr %i.av, align 8, !tbaa !28 ; 4 uses
+_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101: ; preds = %bb.al, %.thread.i100
+  %i.co = load ptr, ptr %i.av, align 8, !tbaa !28 ; 5 uses
   %i.cp = load i32, ptr %i.bv, align 8, !tbaa !29 ; 4 uses
   %i.cq = sext i32 %i.cp to i64                   ; 2 uses
   %i.cr = getelementptr i8, ptr %i.co, i64 %i.cq
   %i.cs = getelementptr i8, ptr %i.cr, i64 -1
   %i.ct = load i8, ptr %i.cs, align 1, !tbaa !33
   %.not96 = icmp eq i8 %i.ct, 47
-  br i1 %.not96, label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit104, label %bb.am
+  br i1 %.not96, label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit104, label %10
 
-bb.am:                                            ; preds = %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101
+10:                                               ; preds = %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit101
+  %11 = icmp eq ptr %i.co, null
+  br i1 %11, label %.thread, label %bb.am
+
+.thread:                                          ; preds = %10
+  %12 = getelementptr inbounds nuw i8, ptr %.079, i64 40 ; 3 uses
+  store ptr %12, ptr %i.av, align 8, !tbaa !28
+  store i8 0, ptr %12, align 8, !tbaa !33
+  store i32 1, ptr %i.bv, align 8, !tbaa !29
+  br label %bb.at
+
+bb.am:                                            ; preds = %10
   %i.cu = add nsw i32 %i.cp, 1
   store i32 %i.cu, ptr %i.bv, align 8, !tbaa !29
   %i.cv = icmp sgt i32 %i.cp, 61
@@ -433,8 +437,8 @@ bb.as:                                            ; preds = %bb.ar
   store ptr %i.dd, ptr %i.av, align 8, !tbaa !28
   br label %bb.at
 
-bb.at:                                            ; preds = %bb.as, %bb.aq, %bb.am
-  %13 = phi ptr [ %i.dd, %bb.as ], [ %i.da, %bb.aq ], [ %i.co, %bb.am ]
+bb.at:                                            ; preds = %.thread, %bb.as, %bb.aq, %bb.am
+  %13 = phi ptr [ %i.dd, %bb.as ], [ %i.da, %bb.aq ], [ %i.co, %bb.am ], [ %12, %.thread ]
   %i.de = getelementptr inbounds i8, ptr %13, i64 %i.cq
   store i16 47, ptr %i.de, align 1
   br label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit104
@@ -837,10 +841,10 @@ bb.bf:                                            ; preds = %bb.be
   br i1 %.not180, label %bb.br, label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf, %bb.be
-  %i.df = getelementptr inbounds nuw i8, ptr %i.cz, i64 32 ; 7 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %i.cz, i64 32 ; 8 uses
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !28 ; 3 uses
   %.not.i201 = icmp eq ptr %i.dg, null
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.cz, i64 40 ; 7 uses
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.cz, i64 40 ; 10 uses
   %.not6.i = icmp eq ptr %i.dg, %i.dh
   %or.cond.i = select i1 %.not.i201, i1 true, i1 %.not6.i
   br i1 %or.cond.i, label %bb.bi, label %bb.bh
@@ -851,7 +855,7 @@ bb.bh:                                            ; preds = %bb.bg
 
 bb.bi:                                            ; preds = %bb.bg, %bb.bh
   store ptr null, ptr %i.df, align 8, !tbaa !28
-  %i.di = getelementptr inbounds nuw i8, ptr %i.cz, i64 104 ; 4 uses
+  %i.di = getelementptr inbounds nuw i8, ptr %i.cz, i64 104 ; 5 uses
   store i32 0, ptr %i.di, align 8, !tbaa !29
   %i.dj = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.1121220) #25 ; 2 uses
   %i.dk = trunc i64 %i.dj to i32                  ; 2 uses
@@ -876,16 +880,26 @@ bb.bj:                                            ; preds = %bb.bi
 _ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit: ; preds = %.noexc204, %bb.bi
   %i.dq = phi ptr [ %i.dh, %bb.bi ], [ %i.do, %.noexc204 ]
   %i.dr = call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %i.dq, ptr noundef nonnull readonly dereferenceable(1) %.1121220) #22 ; 0 uses
-  %.pre257 = load ptr, ptr %i.df, align 8, !tbaa !28 ; 4 uses
+  %.pre257 = load ptr, ptr %i.df, align 8, !tbaa !28 ; 5 uses
   %i.ds = load i32, ptr %i.di, align 8, !tbaa !29 ; 4 uses
   %i.dt = sext i32 %i.ds to i64                   ; 2 uses
   %i.du = getelementptr i8, ptr %.pre257, i64 %i.dt
   %i.dv = getelementptr i8, ptr %i.du, i64 -1
   %i.dw = load i8, ptr %i.dv, align 1, !tbaa !33
   %.not181 = icmp eq i8 %i.dw, 47
-  br i1 %.not181, label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit210, label %bb.bk
+  br i1 %.not181, label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit210, label %15
 
-bb.bk:                                            ; preds = %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit
+15:                                               ; preds = %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit
+  %16 = icmp eq ptr %.pre257, null
+  br i1 %16, label %.thread223, label %bb.bk
+
+.thread223:                                       ; preds = %15
+  store ptr %i.dh, ptr %i.df, align 8, !tbaa !28
+  store i8 0, ptr %i.dh, align 8, !tbaa !33
+  store i32 1, ptr %i.di, align 8, !tbaa !29
+  br label %bb.bq
+
+bb.bk:                                            ; preds = %15
   %i.dx = add nsw i32 %i.ds, 1
   store i32 %i.dx, ptr %i.di, align 8, !tbaa !29
   %i.dy = icmp sgt i32 %i.ds, 61
@@ -922,9 +936,9 @@ bb.bp:                                            ; preds = %.noexc209
   store ptr %i.ef, ptr %i.df, align 8, !tbaa !28
   br label %bb.bq
 
-bb.bq:                                            ; preds = %bb.bp, %bb.bn, %bb.bk
-  %15 = phi ptr [ %i.ef, %bb.bp ], [ %i.ec, %bb.bn ], [ %.pre257, %bb.bk ]
-  %i.eg = getelementptr inbounds i8, ptr %15, i64 %i.dt
+bb.bq:                                            ; preds = %.thread223, %bb.bp, %bb.bn, %bb.bk
+  %17 = phi ptr [ %i.ef, %bb.bp ], [ %i.ec, %bb.bn ], [ %.pre257, %bb.bk ], [ %i.dh, %.thread223 ]
+  %i.eg = getelementptr inbounds i8, ptr %17, i64 %i.dt
   store i16 47, ptr %i.eg, align 1
   br label %_ZL18ures_appendResPathP15UResourceBundlePKciP10UErrorCode.exit210
 

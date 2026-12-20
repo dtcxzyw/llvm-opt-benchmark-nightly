@@ -205,7 +205,7 @@ _ZN5ImGui19FindRenderedTextEndEPKcS1_.exit:       ; preds = %.critedge2.i, %bb.c
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %_ZN5ImGui19FindRenderedTextEndEPKcS1_.exit
-  %13 = load i64, ptr %7, align 4, !tbaa !77
+  %13 = load <2 x float>, ptr %7, align 4, !tbaa !77
   br label %bb.h
 
 bb.e:                                             ; preds = %_ZN5ImGui19FindRenderedTextEndEPKcS1_.exit
@@ -216,7 +216,7 @@ bb.e:                                             ; preds = %_ZN5ImGui19FindRend
 
 bb.f:                                             ; preds = %bb.e
   %.sroa.0.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %i.l, i64 1
-  br label %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit
+  br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 6520
@@ -227,23 +227,17 @@ bb.g:                                             ; preds = %bb.e
   %i.r = fptosi float %i.q to i32
   %i.s = sitofp i32 %i.r to float
   %.sroa.0.0.vec.insert.i = insertelement <2 x float> %i.p, float %i.s, i64 0
-  br label %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit
-
-_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit:            ; preds = %bb.f, %bb.g
-  %.sroa.0.0.i = phi <2 x float> [ %.sroa.0.4.vec.insert.i, %bb.f ], [ %.sroa.0.0.vec.insert.i, %bb.g ]
-  %14 = bitcast <2 x float> %.sroa.0.0.i to i64
   br label %bb.h
 
-bb.h:                                             ; preds = %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit, %bb.d
-  %storemerge = phi i64 [ %13, %bb.d ], [ %14, %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit ] ; 2 uses
-  store i64 %storemerge, ptr %8, align 8
-  %15 = trunc i64 %storemerge to i32
-  %16 = bitcast i32 %15 to float
+bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d
+  %storemerge = phi <2 x float> [ %13, %bb.d ], [ %.sroa.0.4.vec.insert.i, %bb.f ], [ %.sroa.0.0.vec.insert.i, %bb.g ] ; 2 uses
+  store <2 x float> %storemerge, ptr %8, align 8
+  %14 = extractelement <2 x float> %storemerge, i64 0
   %i.t = load float, ptr %2, align 4, !tbaa !189
   %i.u = load float, ptr %1, align 4, !tbaa !189
   %i.v = fsub float %i.t, %i.u
-  %17 = fcmp olt float %i.v, %16
-  br i1 %17, label %bb.i, label %bb.q
+  %15 = fcmp ogt float %14, %i.v
+  br i1 %15, label %bb.i, label %bb.q
 
 bb.i:                                             ; preds = %bb.h
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
@@ -646,16 +640,20 @@ _ZN5ImGui20GetTopMostPopupModalEv.exit:           ; preds = %bb.n
 
 bb.p:                                             ; preds = %_ZN5ImGui20GetTopMostPopupModalEv.exit
   %i.cq = getelementptr inbounds nuw i8, ptr %.5.i, i64 832
-  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !395 ; 2 uses
+  %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !395 ; 3 uses
   %i.cs = getelementptr i8, ptr %i.cr, i64 832
   %.val.i = load ptr, ptr %i.cs, align 8, !tbaa !395
   %i.ct = getelementptr inbounds nuw i8, ptr %.val.i, i64 840
   %i.cu = load ptr, ptr %i.ct, align 8, !tbaa !530 ; 2 uses
   %i.cv = icmp eq ptr %i.cu, %i.cl
-  br i1 %i.cv, label %_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit, label %.lr.ph.i105
+  br i1 %i.cv, label %_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit, label %.preheader.i
 
-.lr.ph.i105:                                      ; preds = %bb.p, %bb.q
-  %.01012.i = phi ptr [ %i.cz, %bb.q ], [ %i.cr, %bb.p ] ; 3 uses
+.preheader.i:                                     ; preds = %bb.p
+  %.not11.i = icmp eq ptr %i.cr, null
+  br i1 %.not11.i, label %_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit, label %.lr.ph.i105
+
+.lr.ph.i105:                                      ; preds = %.preheader.i, %bb.q
+  %.01012.i = phi ptr [ %i.cz, %bb.q ], [ %i.cr, %.preheader.i ] ; 3 uses
   %i.cw = icmp eq ptr %.01012.i, %i.cl            ; 3 uses
   %i.cx = icmp eq ptr %.01012.i, %i.cu
   %or.cond152 = or i1 %i.cw, %i.cx
@@ -667,9 +665,9 @@ bb.q:                                             ; preds = %.lr.ph.i105
   %.not.i106 = icmp eq ptr %i.cz, null
   br i1 %.not.i106, label %_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit, label %.lr.ph.i105, !llvm.loop !38
 
-_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit: ; preds = %bb.o, %bb.q, %.lr.ph.i105, %_ZL17FindHoveredWindowv.exit, %bb.p, %_ZN5ImGui20GetTopMostPopupModalEv.exit
-  %0 = phi i1 [ true, %_ZN5ImGui20GetTopMostPopupModalEv.exit ], [ true, %bb.q ], [ false, %_ZL17FindHoveredWindowv.exit ], [ true, %bb.p ], [ true, %.lr.ph.i105 ], [ false, %bb.o ] ; 3 uses
-  %.079.not = phi i1 [ true, %_ZN5ImGui20GetTopMostPopupModalEv.exit ], [ %i.cw, %bb.q ], [ true, %_ZL17FindHoveredWindowv.exit ], [ true, %bb.p ], [ %i.cw, %.lr.ph.i105 ], [ true, %bb.o ] ; 2 uses
+_ZN5ImGui15IsWindowChildOfEP11ImGuiWindowS1_b.exit: ; preds = %bb.o, %bb.q, %.lr.ph.i105, %.preheader.i, %_ZL17FindHoveredWindowv.exit, %bb.p, %_ZN5ImGui20GetTopMostPopupModalEv.exit
+  %0 = phi i1 [ true, %_ZN5ImGui20GetTopMostPopupModalEv.exit ], [ true, %bb.q ], [ true, %bb.p ], [ true, %.preheader.i ], [ false, %_ZL17FindHoveredWindowv.exit ], [ true, %.lr.ph.i105 ], [ false, %bb.o ] ; 3 uses
+  %.079.not = phi i1 [ true, %_ZN5ImGui20GetTopMostPopupModalEv.exit ], [ %i.cw, %bb.q ], [ true, %bb.p ], [ false, %.preheader.i ], [ true, %_ZL17FindHoveredWindowv.exit ], [ %i.cw, %.lr.ph.i105 ], [ true, %bb.o ] ; 2 uses
   %i.da = load i32, ptr %i.b, align 8, !tbaa !531 ; 3 uses
   %i.db = icmp sgt i32 %i.ce, 0                   ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 1056
@@ -980,10 +978,14 @@ bb.b:                                             ; preds = %bb.a
 _ZL21GetCombinedRootWindowP11ImGuiWindowb.exit:   ; preds = %bb.a, %bb.b
   %.0.i = phi ptr [ %i.c, %bb.b ], [ %.val, %bb.a ] ; 2 uses
   %i.d = icmp eq ptr %.0.i, %1
-  br i1 %i.d, label %.loopexit, label %.lr.ph
+  br i1 %i.d, label %.loopexit, label %.preheader
 
-.lr.ph:                                           ; preds = %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit, %bb.c
-  %.01012 = phi ptr [ %i.h, %bb.c ], [ %0, %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit ] ; 3 uses
+.preheader:                                       ; preds = %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit
+  %.not11 = icmp eq ptr %0, null
+  br i1 %.not11, label %.loopexit, label %.lr.ph
+
+.lr.ph:                                           ; preds = %.preheader, %bb.c
+  %.01012 = phi ptr [ %i.h, %bb.c ], [ %0, %.preheader ] ; 3 uses
   %i.e = icmp eq ptr %.01012, %1                  ; 3 uses
   %i.f = icmp eq ptr %.01012, %.0.i
   %or.cond = or i1 %i.e, %i.f
@@ -995,8 +997,8 @@ bb.c:                                             ; preds = %.lr.ph
   %.not = icmp eq ptr %i.h, null
   br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !38
 
-.loopexit:                                        ; preds = %.lr.ph, %bb.c, %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit
-  %.0 = phi i1 [ true, %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit ], [ %i.e, %bb.c ], [ %i.e, %.lr.ph ]
+.loopexit:                                        ; preds = %.lr.ph, %bb.c, %.preheader, %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit
+  %.0 = phi i1 [ true, %_ZL21GetCombinedRootWindowP11ImGuiWindowb.exit ], [ false, %.preheader ], [ %i.e, %bb.c ], [ %i.e, %.lr.ph ]
   ret i1 %.0
 }
 

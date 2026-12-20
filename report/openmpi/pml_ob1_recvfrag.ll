@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.val5.i = load i8, ptr %i.u, align 2, !tbaa !66, !range !63, !noundef !64
   %i.ax = trunc nuw i8 %.val5.i to i1
-  br i1 %i.ax, label %pml_ob1_frag_is_revoked.exit, label %.thread
+  br i1 %i.ax, label %pml_ob1_frag_is_revoked.exit, label %pml_ob1_frag_is_revoked.exit.thread
 
 pml_ob1_frag_is_revoked.exit:                     ; preds = %bb.n
   %i.ay = getelementptr inbounds nuw i8, ptr %.0.val, i64 8
@@ -214,7 +214,7 @@ pml_ob1_frag_is_revoked.exit:                     ; preds = %bb.n
   %i.bb = add i32 %i.az, 30
   %i.bc = icmp ult i32 %i.bb, 4
   %.not96 = or i1 %or.cond.i.i, %i.bc
-  br i1 %.not96, label %.thread, label %pml_ob1_frag_is_revoked.exit.thread82
+  br i1 %.not96, label %pml_ob1_frag_is_revoked.exit.thread, label %pml_ob1_frag_is_revoked.exit.thread82
 
 pml_ob1_frag_is_revoked.exit.thread82:            ; preds = %bb.m, %pml_ob1_frag_is_revoked.exit
   %i.bd = getelementptr inbounds nuw i8, ptr %.0100, i64 16 ; 3 uses
@@ -230,7 +230,7 @@ pml_ob1_frag_is_revoked.exit.thread82:            ; preds = %bb.m, %pml_ob1_frag
   %i.bl = load volatile i64, ptr %i.ar, align 8, !tbaa !76
   %i.bm = add i64 %i.bl, -1
   store volatile i64 %i.bm, ptr %i.ar, align 8, !tbaa !76
-  %i.bn = load volatile ptr, ptr %i.bf, align 8, !tbaa !31 ; 2 uses
+  %i.bn = load volatile ptr, ptr %i.bf, align 8, !tbaa !31
   %i.bo = load volatile ptr, ptr %i.ab, align 8, !tbaa !31
   store volatile ptr %i.bo, ptr %i.bf, align 8, !tbaa !31
   %i.bp = load volatile ptr, ptr %i.ab, align 8, !tbaa !31
@@ -241,17 +241,20 @@ pml_ob1_frag_is_revoked.exit.thread82:            ; preds = %bb.m, %pml_ob1_frag
   %i.br = load volatile i64, ptr %i.ac, align 8, !tbaa !76
   %i.bs = add i64 %i.br, 1
   store volatile i64 %i.bs, ptr %i.ac, align 8, !tbaa !76
-  %.not59 = icmp eq ptr %i.bn, null
+  br label %pml_ob1_frag_is_revoked.exit.thread
+
+pml_ob1_frag_is_revoked.exit.thread:              ; preds = %bb.n, %pml_ob1_frag_is_revoked.exit.thread82, %pml_ob1_frag_is_revoked.exit
+  %.1 = phi ptr [ %i.bn, %pml_ob1_frag_is_revoked.exit.thread82 ], [ %.0100, %pml_ob1_frag_is_revoked.exit ], [ %.0100, %bb.n ] ; 2 uses
+  %.not59 = icmp eq ptr %.1, null
   br i1 %.not59, label %bb.o, label %.thread
 
-.thread:                                          ; preds = %bb.n, %pml_ob1_frag_is_revoked.exit, %pml_ob1_frag_is_revoked.exit.thread82
-  %.186 = phi ptr [ %i.bn, %pml_ob1_frag_is_revoked.exit.thread82 ], [ %.0100, %pml_ob1_frag_is_revoked.exit ], [ %.0100, %bb.n ]
-  %i.bt = getelementptr inbounds nuw i8, ptr %.186, i64 16
+.thread:                                          ; preds = %pml_ob1_frag_is_revoked.exit.thread
+  %i.bt = getelementptr inbounds nuw i8, ptr %.1, i64 16
   %i.bu = load volatile ptr, ptr %i.bt, align 8, !tbaa !30
   br label %bb.o
 
-bb.o:                                             ; preds = %pml_ob1_frag_is_revoked.exit.thread82, %.thread
-  %i.bv = phi ptr [ %i.bu, %.thread ], [ null, %pml_ob1_frag_is_revoked.exit.thread82 ] ; 2 uses
+bb.o:                                             ; preds = %pml_ob1_frag_is_revoked.exit.thread, %.thread
+  %i.bv = phi ptr [ %i.bu, %.thread ], [ null, %pml_ob1_frag_is_revoked.exit.thread ] ; 2 uses
   %.not53 = icmp eq ptr %i.bv, %i.ap
   br i1 %.not53, label %._crit_edge, label %bb.l, !llvm.loop !181
 

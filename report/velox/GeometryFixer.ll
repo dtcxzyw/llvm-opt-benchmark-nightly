@@ -202,21 +202,25 @@ bb.f:                                             ; preds = %bb.c
   call void @_ZNK4geos4geom4util13GeometryFixer20fixLinearRingElementEPKNS0_10LinearRingE(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %6, ptr noundef nonnull readonly align 8 dereferenceable(17) %1, ptr noundef %i.al), !noalias !158
   %i.am = load ptr, ptr %6, align 8, !noalias !158 ; 2 uses
   %.not.i.i6 = icmp eq ptr %i.am, null
-  br i1 %.not.i.i6, label %bb.g, label %_ZNK4geos4geom4util13GeometryFixer13fixLinearRingEPKNS0_10LinearRingE.exit
+  br i1 %.not.i.i6, label %bb.g, label %.thread.i
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #16, !noalias !158
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ao = load ptr, ptr %i.an, align 8, !tbaa !58, !noalias !158
   call void @_ZNK4geos4geom15GeometryFactory16createLinearRingEv(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.26") align 8 %7, ptr noundef nonnull align 8 dereferenceable(45) %i.ao), !noalias !158
-  %11 = load ptr, ptr %7, align 8, !tbaa !68, !noalias !158
+  %11 = load b64, ptr %7, align 8, !tbaa !68, !noalias !158
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #16, !noalias !158
   br label %_ZNK4geos4geom4util13GeometryFixer13fixLinearRingEPKNS0_10LinearRingE.exit
 
-_ZNK4geos4geom4util13GeometryFixer13fixLinearRingEPKNS0_10LinearRingE.exit: ; preds = %bb.f, %bb.g
-  %.sink.in = phi ptr [ %11, %bb.g ], [ %i.am, %bb.f ]
-  %.sink = ptrtoint ptr %.sink.in to i64
-  store i64 %.sink, ptr %0, align 8, !tbaa !62, !alias.scope !158
+.thread.i:                                        ; preds = %bb.f
+  %12 = ptrtoint ptr %i.am to i64
+  %13 = bitcast i64 %12 to b64
+  br label %_ZNK4geos4geom4util13GeometryFixer13fixLinearRingEPKNS0_10LinearRingE.exit
+
+_ZNK4geos4geom4util13GeometryFixer13fixLinearRingEPKNS0_10LinearRingE.exit: ; preds = %bb.g, %.thread.i
+  %.sink = phi b64 [ %11, %bb.g ], [ %13, %.thread.i ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !62, !alias.scope !158
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #16, !noalias !158
   br label %bb.w
 
@@ -227,21 +231,25 @@ bb.h:                                             ; preds = %bb.c
   call void @_ZNK4geos4geom4util13GeometryFixer20fixLineStringElementEPKNS0_10LineStringE(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr") align 8 %4, ptr noundef nonnull readonly align 8 dereferenceable(17) %1, ptr noundef %i.ap), !noalias !159
   %i.aq = load ptr, ptr %4, align 8, !noalias !159 ; 2 uses
   %.not.i.i7 = icmp eq ptr %i.aq, null
-  br i1 %.not.i.i7, label %bb.i, label %_ZNK4geos4geom4util13GeometryFixer13fixLineStringEPKNS0_10LineStringE.exit
+  br i1 %.not.i.i7, label %bb.i, label %.thread.i8
 
 bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #16, !noalias !159
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !58, !noalias !159
   call void @_ZNK4geos4geom15GeometryFactory16createLineStringEm(ptr dead_on_unwind nonnull writable sret(%"class.std::unique_ptr.69") align 8 %5, ptr noundef nonnull align 8 dereferenceable(45) %i.as, i64 noundef 2), !noalias !159
-  %12 = load ptr, ptr %5, align 8, !tbaa !70, !noalias !159
+  %14 = load b64, ptr %5, align 8, !tbaa !70, !noalias !159
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #16, !noalias !159
   br label %_ZNK4geos4geom4util13GeometryFixer13fixLineStringEPKNS0_10LineStringE.exit
 
-_ZNK4geos4geom4util13GeometryFixer13fixLineStringEPKNS0_10LineStringE.exit: ; preds = %bb.h, %bb.i
-  %.sink15.in = phi ptr [ %12, %bb.i ], [ %i.aq, %bb.h ]
-  %.sink15 = ptrtoint ptr %.sink15.in to i64
-  store i64 %.sink15, ptr %0, align 8, !tbaa !62, !alias.scope !159
+.thread.i8:                                       ; preds = %bb.h
+  %15 = ptrtoint ptr %i.aq to i64
+  %16 = bitcast i64 %15 to b64
+  br label %_ZNK4geos4geom4util13GeometryFixer13fixLineStringEPKNS0_10LineStringE.exit
+
+_ZNK4geos4geom4util13GeometryFixer13fixLineStringEPKNS0_10LineStringE.exit: ; preds = %bb.i, %.thread.i8
+  %.sink15 = phi b64 [ %14, %bb.i ], [ %16, %.thread.i8 ]
+  store b64 %.sink15, ptr %0, align 8, !tbaa !62, !alias.scope !159
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #16, !noalias !159
   br label %bb.w
 

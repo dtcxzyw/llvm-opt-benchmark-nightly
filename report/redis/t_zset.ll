@@ -204,7 +204,7 @@ sdsHdrSize.exit:                                  ; preds = %sdslen.exit, %switc
   store ptr null, ptr %i.ab, align 8, !tbaa !120
   %i.ac = add nsw i64 %.0.i28, %i.w               ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.w
-  %i.ae = call ptr @sdsnewplacement(ptr noundef nonnull %i.ad, i64 noundef %i.y, i8 noundef signext %i.q, ptr noundef nonnull %3, i64 noundef %.0.i) #16
+  %i.ae = call ptr @sdsnewplacement(ptr noundef nonnull %i.ad, i64 noundef %i.y, i8 noundef signext %i.q, ptr noundef %3, i64 noundef %.0.i) #16
   %i.af = shl i32 %1, 16
   %i.ag = and i32 %i.af, 16711680
   %.sroa.4.0.insert.shift.i = zext nneg i32 %i.ag to i64
@@ -607,13 +607,13 @@ bb.cc:                                            ; preds = %._crit_edge
 
 .preheader264:                                    ; preds = %bb.cc
   %.not389 = icmp eq i64 %2, -1
-  br i1 %.not389, label %zslGetElementByRankFromNode.exit183.thread242, label %.lr.ph349
+  br i1 %.not389, label %zslGetElementByRankFromNode.exit183, label %.lr.ph349
 
 .lr.ph349:                                        ; preds = %.preheader264, %.lr.ph349
   %indvars.iv428 = phi i64 [ %indvars.iv.next429, %.lr.ph349 ], [ 0, %.preheader264 ]
   %.7347 = phi ptr [ %i.lu, %.lr.ph349 ], [ %.5.lcssa, %.preheader264 ]
   %i.lt = getelementptr inbounds nuw i8, ptr %.7347, i64 8
-  %i.lu = load ptr, ptr %i.lt, align 8, !tbaa !120 ; 3 uses
+  %i.lu = load ptr, ptr %i.lt, align 8, !tbaa !120 ; 2 uses
   %indvars.iv.next429 = add nuw nsw i64 %indvars.iv428, 1 ; 2 uses
   %i.lv = xor i64 %2, %indvars.iv.next429
   %exitcond.not = icmp eq i64 %i.lv, -1
@@ -714,12 +714,13 @@ zslGetNodeSpanAtLevel.exit25.i165:                ; preds = %zslGetNodeSpanAtLev
   %i.nc = icmp eq i64 %.01845.i156, %i.ly
   br i1 %i.nc, label %zslGetElementByRankFromNode.exit183.thread242, label %zslIsInLexRange.exit.thread
 
-zslGetElementByRankFromNode.exit183:              ; preds = %.lr.ph349
-  %.not255 = icmp eq ptr %i.lu, null
+zslGetElementByRankFromNode.exit183:              ; preds = %.lr.ph349, %.preheader264
+  %.7.lcssa = phi ptr [ %.5.lcssa, %.preheader264 ], [ %i.lu, %.lr.ph349 ] ; 2 uses
+  %.not255 = icmp eq ptr %.7.lcssa, null
   br i1 %.not255, label %zslIsInLexRange.exit.thread, label %zslGetElementByRankFromNode.exit183.thread242
 
-zslGetElementByRankFromNode.exit183.thread242:    ; preds = %.critedge.i167, %.preheader264, %.critedge.thread.i181, %.critedge.i167.thread, %zslGetElementByRankFromNode.exit183
-  %.8244 = phi ptr [ %i.lu, %zslGetElementByRankFromNode.exit183 ], [ %.lcssa414, %.critedge.i167.thread ], [ %.01944.i157, %.critedge.thread.i181 ], [ %.5.lcssa, %.preheader264 ], [ %.120.lcssa.i168, %.critedge.i167 ] ; 4 uses
+zslGetElementByRankFromNode.exit183.thread242:    ; preds = %.critedge.i167, %.critedge.thread.i181, %.critedge.i167.thread, %zslGetElementByRankFromNode.exit183
+  %.8244 = phi ptr [ %.7.lcssa, %zslGetElementByRankFromNode.exit183 ], [ %.lcssa414, %.critedge.i167.thread ], [ %.01944.i157, %.critedge.thread.i181 ], [ %.120.lcssa.i168, %.critedge.i167 ] ; 4 uses
   %i.nd = getelementptr inbounds nuw i8, ptr %.8244, i64 24
   %i.ne = load i16, ptr %i.nd, align 2, !tbaa !105
   %i.nf = zext i16 %i.ne to i64
@@ -1122,7 +1123,7 @@ zzlCompareElements.exit:                          ; preds = %._crit_edge.i, %bb.
   %.0.i35 = phi ptr [ %i.c, %bb.n ], [ %i.ah, %._crit_edge.i ]
   %i.am = call i32 @llvm.umin.i32(i32 %i.al, i32 %i.ag)
   %i.an = sext i32 %i.am to i64
-  %i.ao = call i32 @memcmp(ptr noundef nonnull %.0.i35, ptr noundef nonnull readonly %1, i64 noundef %i.an) #18 ; 2 uses
+  %i.ao = call i32 @memcmp(ptr noundef nonnull %.0.i35, ptr noundef readonly %1, i64 noundef %i.an) #18 ; 2 uses
   %i.ap = icmp eq i32 %i.ao, 0
   %i.aq = sub i32 %i.al, %i.ag
   %.010.i = select i1 %i.ap, i32 %i.aq, i32 %i.ao
@@ -1525,7 +1526,7 @@ bb.g:                                             ; preds = %bb.b
 sdslen.exit:                                      ; preds = %bb.b, %bb.c, %bb.d, %bb.e, %bb.f, %bb.g
   %.0.i = phi i64 [ %i.t, %bb.g ], [ %i.i, %bb.c ], [ %i.l, %bb.d ], [ %i.o, %bb.e ], [ %i.r, %bb.f ], [ 0, %bb.b ]
   %i.u = trunc i64 %.0.i to i32
-  %i.v = tail call ptr @lpFind(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef nonnull %1, i32 noundef %i.u, i32 noundef 1) #16 ; 4 uses
+  %i.v = tail call ptr @lpFind(ptr noundef %0, ptr noundef nonnull %i.d, ptr noundef %1, i32 noundef %i.u, i32 noundef 1) #16 ; 4 uses
   %.not = icmp eq ptr %i.v, null
   br i1 %.not, label %bb.n, label %bb.h
 
@@ -1822,7 +1823,7 @@ bb.af:                                            ; preds = %bb.ac
 
 bb.ag:                                            ; preds = %sdslen.exit119
   %i.cg = load ptr, ptr %i.n, align 8, !tbaa !145
-  %i.ch = call ptr @zzlInsert(ptr noundef %i.cg, ptr noundef nonnull %2, double noundef %1)
+  %i.ch = call ptr @zzlInsert(ptr noundef %i.cg, ptr noundef %2, double noundef %1)
   store ptr %i.ch, ptr %i.n, align 8, !tbaa !145
   %.not105 = icmp eq ptr %5, null
   br i1 %.not105, label %bb.ai, label %bb.ah
@@ -2225,7 +2226,7 @@ default.unreachable:                              ; preds = %bb.bk
 sdslen.exit334.thread:                            ; preds = %bb.bp, %bb.bo, %bb.bn, %bb.bm, %bb.bl, %zslInsert.exit, %sdslen.exit334
   %.0.i336468 = phi i64 [ %.0.i336469474, %zslInsert.exit ], [ %.0.i336469474, %sdslen.exit334 ], [ %i.hx, %bb.bp ], [ %i.hm, %bb.bl ], [ %i.hp, %bb.bm ], [ %i.hs, %bb.bn ], [ %i.hv, %bb.bo ]
   %i.hy = phi i64 [ %i.ep, %zslInsert.exit ], [ %i.hj, %sdslen.exit334 ], [ %i.hj, %bb.bp ], [ %i.hj, %bb.bl ], [ %i.hj, %bb.bm ], [ %i.hj, %bb.bn ], [ %i.hj, %bb.bo ]
-  call void @sdsfree(ptr noundef nonnull %.0.i) #16
+  call void @sdsfree(ptr noundef %.0.i) #16
   br label %zuiDiscardDirtyValue.exit
 
 zuiDiscardDirtyValue.exit.thread:                 ; preds = %bb.az, %bb.ba
@@ -2489,10 +2490,10 @@ bb.co:                                            ; preds = %bb.co, %sdslen.exit
 
 zslRandomLevel.exit:                              ; preds = %bb.co
   %i.lf = call range(i32 0, 33) i32 @llvm.umin.i32(i32 %.0.i353, i32 32)
-  %i.lg = call fastcc ptr @zslCreateNode(ptr noundef %i.lb, i32 noundef %i.lf, double noundef %spec.store.select15, ptr noundef nonnull %.0.i340)
+  %i.lg = call fastcc ptr @zslCreateNode(ptr noundef %i.lb, i32 noundef %i.lf, double noundef %spec.store.select15, ptr noundef %.0.i340)
   %i.lh = load ptr, ptr %.0258, align 8, !tbaa !160
   call void @dictSetKeyAtLink(ptr noundef %i.lh, ptr noundef %i.lg, ptr noundef nonnull %i.g, i32 noundef 1) #16
-  call void @sdsfree(ptr noundef nonnull %.0.i340) #16
+  call void @sdsfree(ptr noundef %.0.i340) #16
   br label %bb.ct
 
 bb.cp:                                            ; preds = %zuiSdsFromValue.exit
@@ -2895,7 +2896,7 @@ sdslen.exit35.i:                                  ; preds = %bb.ad, %bb.ac, %bb.
   %i.ct = load i64, ptr %4, align 8, !tbaa !114
   %i.cu = add i64 %i.ct, %.0.i34.i
   store i64 %i.cu, ptr %4, align 8, !tbaa !114
-  call void @sdsfree(ptr noundef nonnull %.0.i.i) #16
+  call void @sdsfree(ptr noundef %.0.i.i) #16
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.g, %.lr.ph.i, %sdslen.exit35.i
@@ -3061,7 +3062,7 @@ sdsHdrSize.exit.i.us.i:                           ; preds = %sdslen.exit.i35.us.
   store ptr null, ptr %i.ez, align 8, !tbaa !120
   %i.fa = add nuw nsw i64 %.0.i28.i.us.i, %i.eu   ; 2 uses
   %i.fb = getelementptr inbounds nuw i8, ptr %i.ey, i64 %i.eu
-  %i.fc = call ptr @sdsnewplacement(ptr noundef nonnull %i.fb, i64 noundef %i.ew, i8 noundef signext %i.ep, ptr noundef nonnull %.0.i.us.i, i64 noundef %.0.i.i36.us.i) #16
+  %i.fc = call ptr @sdsnewplacement(ptr noundef nonnull %i.fb, i64 noundef %i.ew, i8 noundef signext %i.ep, ptr noundef %.0.i.us.i, i64 noundef %.0.i.i36.us.i) #16
   %i.fd = shl nuw nsw i32 %i.dz, 16
   %.sroa.4.0.insert.shift.i.i.us.i = zext nneg i32 %i.fd to i64
   %.sroa.0.0.insert.insert.i.i.us.i = or disjoint i64 %i.fa, %.sroa.4.0.insert.shift.i.i.us.i
@@ -3082,7 +3083,7 @@ zslCreateNode.exit.us.i:                          ; preds = %sdsHdrSize.exit.i.u
   %i.fl = load ptr, ptr %2, align 8, !tbaa !160
   %i.fm = call i32 @dictAdd(ptr noundef %i.fl, ptr noundef nonnull %i.ey, ptr noundef null) #16 ; 0 uses
   %i.fn = add nsw i32 %.1.us.i, 1                 ; 2 uses
-  call void @sdsfree(ptr noundef nonnull %.0.i.us.i) #16
+  call void @sdsfree(ptr noundef %.0.i.us.i) #16
   %i.fo = icmp eq i32 %i.fn, 0
   br i1 %i.fo, label %.thread.i, label %.split.us.i, !llvm.loop !398
 
@@ -3485,9 +3486,9 @@ bb.ar:                                            ; preds = %bb.am
 
 sdslen.exit.peel:                                 ; preds = %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %bb.am
   %.0.i163.peel = phi i64 [ %i.ck, %bb.an ], [ %i.cv, %bb.ar ], [ %i.ct, %bb.aq ], [ %i.cq, %bb.ap ], [ %i.cn, %bb.ao ], [ 0, %bb.am ]
-  call void @addReplyBulkCBuffer(ptr noundef nonnull %0, ptr noundef nonnull %.1.peel, i64 noundef %.0.i163.peel) #16
+  call void @addReplyBulkCBuffer(ptr noundef nonnull %0, ptr noundef %.1.peel, i64 noundef %.0.i163.peel) #16
   call void @addReplyDouble(ptr noundef nonnull %0, double noundef %.0133.peel) #16
-  call void @sdsfree(ptr noundef nonnull %.1.peel) #16
+  call void @sdsfree(ptr noundef %.1.peel) #16
   %i.cw = add nsw i64 %i.ag, -1                   ; 2 uses
   %.not160.peel = icmp eq i64 %i.cw, 0
   br i1 %.not160.peel, label %.loopexit179, label %.peel.next
@@ -3679,9 +3680,9 @@ bb.bn:                                            ; preds = %bb.bi
 
 sdslen.exit:                                      ; preds = %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn
   %.0.i163 = phi i64 [ %i.ew, %bb.bn ], [ %i.el, %bb.bj ], [ %i.eo, %bb.bk ], [ %i.er, %bb.bl ], [ %i.eu, %bb.bm ], [ 0, %bb.bi ]
-  call void @addReplyBulkCBuffer(ptr noundef nonnull %0, ptr noundef nonnull %.1, i64 noundef %.0.i163) #16
+  call void @addReplyBulkCBuffer(ptr noundef nonnull %0, ptr noundef %.1, i64 noundef %.0.i163) #16
   call void @addReplyDouble(ptr noundef nonnull %0, double noundef %.0133) #16
-  call void @sdsfree(ptr noundef nonnull %.1) #16
+  call void @sdsfree(ptr noundef %.1) #16
   %i.ex = add nsw i64 %.0130, -1                  ; 2 uses
   %.not160 = icmp eq i64 %i.ex, 0
   br i1 %.not160, label %.loopexit179, label %.peel.next, !llvm.loop !444

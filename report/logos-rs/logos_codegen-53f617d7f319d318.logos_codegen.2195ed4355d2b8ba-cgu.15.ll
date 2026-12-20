@@ -202,24 +202,28 @@ bb.a:
   %i.c = call i64 @_RINvYNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateNtNtCskKLDkoKarTP_4core4hash11BuildHasher8hash_oneRNtNtCs2SM5xCHwwDm_13logos_codegen5graph5StateEB1I_(ptr nonnull align 8 %i.b, ptr nonnull align 8 %i.a) ; 2 uses
   %i.d = call ptr @_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtCs2SM5xCHwwDm_13logos_codegen5graph5StateNtBS_9ByteClassEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1z_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0EBU_(ptr align 8 %1, i64 %i.c, ptr nonnull align 8 %i.a) #17 ; 2 uses
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %3
+
+3:                                                ; preds = %bb.a
+  %4 = bitcast ptr %i.d to b64
+  %5 = bitcast ptr %1 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   call void @_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtCs2SM5xCHwwDm_13logos_codegen5graph5StateNtBS_9ByteClassEE7reserveNCINvNtB8_3map11make_hasherBQ_B1z_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0EBU_(ptr align 8 %1, i64 1, ptr nonnull align 8 %i.b)
-  %3 = load i64, ptr %i.a, align 8
-  %4 = inttoptr i64 %i.c to ptr
-  %5 = inttoptr i64 %3 to ptr
+  %6 = load b64, ptr %i.a, align 8
+  %7 = bitcast i64 %i.c to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink4 = phi ptr [ %1, %bb.b ], [ null, %bb.a ]
-  %.sink3 = phi ptr [ %4, %bb.b ], [ %i.d, %bb.a ]
-  %.sink = phi ptr [ %5, %bb.b ], [ %1, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %3
+  %.sink4 = phi ptr [ %1, %bb.b ], [ null, %3 ]
+  %.sink3 = phi b64 [ %7, %bb.b ], [ %4, %3 ]
+  %.sink = phi b64 [ %6, %bb.b ], [ %5, %3 ]
   store ptr %.sink4, ptr %0, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sink3, ptr %i.e, align 8
+  store b64 %.sink3, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.f, align 8
+  store b64 %.sink, ptr %i.f, align 8
   ret void
 }
 
@@ -232,23 +236,27 @@ bb.a:
   %i.c = call i64 @_RINvYNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateNtNtCskKLDkoKarTP_4core4hash11BuildHasher8hash_oneRRNtNtCs2SM5xCHwwDm_13logos_codegen5graph9StateDataEB1J_(ptr nonnull align 8 %i.b, ptr nonnull align 8 %i.a) ; 2 uses
   %i.d = call ptr @_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTRNtNtCs2SM5xCHwwDm_13logos_codegen5graph9StateDataNtBT_5StateEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1E_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0EBV_(ptr align 8 %1, i64 %i.c, ptr nonnull align 8 %i.a) #17 ; 2 uses
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %3
+
+3:                                                ; preds = %bb.a
+  %4 = bitcast ptr %1 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   call void @_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTRNtNtCs2SM5xCHwwDm_13logos_codegen5graph9StateDataNtBT_5StateEE7reserveNCINvNtB8_3map11make_hasherBQ_B1E_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE0EBV_(ptr align 8 %1, i64 1, ptr nonnull align 8 %i.b)
   %i.e = load ptr, ptr %i.a, align 8
-  %3 = inttoptr i64 %i.c to ptr
+  %5 = bitcast i64 %i.c to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink4 = phi ptr [ %i.e, %bb.b ], [ null, %bb.a ]
-  %.sink3 = phi ptr [ %1, %bb.b ], [ %i.d, %bb.a ]
-  %.sink = phi ptr [ %3, %bb.b ], [ %1, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %3
+  %.sink4 = phi ptr [ %i.e, %bb.b ], [ null, %3 ]
+  %.sink3 = phi ptr [ %1, %bb.b ], [ %i.d, %3 ]
+  %.sink = phi b64 [ %5, %bb.b ], [ %4, %3 ]
   store ptr %.sink4, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink3, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %i.g, align 8
+  store b64 %.sink, ptr %i.g, align 8
   ret void
 }
 

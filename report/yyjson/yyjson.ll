@@ -205,18 +205,19 @@ bb.nv:                                            ; preds = %bb.nu
   store i8 0, ptr %i.cet, align 1, !tbaa !100
   store ptr %i.cer, ptr %i.l, align 8, !tbaa !107
   %i.ceu = select i1 %i.ced, i64 1025, i64 769
+  %15 = bitcast ptr %i.cdu to b64
   br label %read_nan.exit832
 
 bb.nw:                                            ; preds = %bb.nu
-  %15 = select i1 %i.cdz, ptr inttoptr (i64 -2251799813685248 to ptr), ptr inttoptr (i64 9221120237041090560 to ptr)
+  %16 = select i1 %i.cdz, b64 -2251799813685248, b64 9221120237041090560
   br label %read_nan.exit832
 
 read_nan.exit832:                                 ; preds = %bb.nv, %bb.nw
   %.sink7457 = phi i64 [ 20, %bb.nw ], [ %i.ceu, %bb.nv ]
-  %.sink = phi ptr [ %15, %bb.nw ], [ %i.cdu, %bb.nv ]
+  %.sink = phi b64 [ %16, %bb.nw ], [ %15, %bb.nv ]
   store i64 %.sink7457, ptr %.13673.i, align 8, !tbaa !99
   %i.cev = getelementptr inbounds nuw i8, ptr %.13673.i, i64 8
-  store ptr %.sink, ptr %i.cev, align 8, !tbaa !100
+  store b64 %.sink, ptr %i.cev, align 8, !tbaa !100
   br label %.preheader5096
 
 bb.nx:                                            ; preds = %bb.jp
@@ -619,18 +620,19 @@ bb.ahf:                                           ; preds = %bb.ahe
   store i8 0, ptr %i.ghs, align 1, !tbaa !100
   store ptr %i.ghq, ptr %i.l, align 8, !tbaa !107
   %i.ght = select i1 %i.ghc, i64 1025, i64 769
+  %17 = bitcast ptr %i.eem to b64
   br label %read_nan.exit834
 
 bb.ahg:                                           ; preds = %bb.ahe
-  %16 = select i1 %i.ggy, ptr inttoptr (i64 -2251799813685248 to ptr), ptr inttoptr (i64 9221120237041090560 to ptr)
+  %18 = select i1 %i.ggy, b64 -2251799813685248, b64 9221120237041090560
   br label %read_nan.exit834
 
 read_nan.exit834:                                 ; preds = %bb.ahf, %bb.ahg
   %.sink7459 = phi i64 [ 20, %bb.ahg ], [ %i.ght, %bb.ahf ]
-  %.sink7458 = phi ptr [ %16, %bb.ahg ], [ %i.eem, %bb.ahf ]
+  %.sink7458 = phi b64 [ %18, %bb.ahg ], [ %17, %bb.ahf ]
   store i64 %.sink7459, ptr %i.ggt, align 8, !tbaa !99
   %i.ghu = getelementptr inbounds nuw i8, ptr %.30690.i.ph, i64 24
-  store ptr %.sink7458, ptr %i.ghu, align 8, !tbaa !100
+  store b64 %.sink7458, ptr %i.ghu, align 8, !tbaa !100
   br label %.preheader5101
 
 bb.ahh:                                           ; preds = %bb.agv
@@ -1033,18 +1035,19 @@ bb.awk:                                           ; preds = %bb.awj
   store i8 0, ptr %i.jrc, align 1, !tbaa !100
   store ptr %i.jra, ptr %i.h, align 8, !tbaa !107
   %i.jrd = select i1 %i.jqm, i64 1025, i64 769
+  %19 = bitcast ptr %i.jqd to b64
   br label %read_nan.exit
 
 bb.awl:                                           ; preds = %bb.awj
-  %17 = select i1 %i.jqi, ptr inttoptr (i64 -2251799813685248 to ptr), ptr inttoptr (i64 9221120237041090560 to ptr)
+  %20 = select i1 %i.jqi, b64 -2251799813685248, b64 9221120237041090560
   br label %read_nan.exit
 
 read_nan.exit:                                    ; preds = %bb.awk, %bb.awl
   %.sink7461 = phi i64 [ 20, %bb.awl ], [ %i.jrd, %bb.awk ]
-  %.sink7460 = phi ptr [ %17, %bb.awl ], [ %i.jqd, %bb.awk ]
+  %.sink7460 = phi b64 [ %20, %bb.awl ], [ %19, %bb.awk ]
   store i64 %.sink7461, ptr %.13673.i275, align 8, !tbaa !99
   %i.jre = getelementptr inbounds nuw i8, ptr %.13673.i275, i64 8
-  store ptr %.sink7460, ptr %i.jre, align 8, !tbaa !100
+  store b64 %.sink7460, ptr %i.jre, align 8, !tbaa !100
   br label %.preheader5006
 
 bb.awm:                                           ; preds = %bb.ase
@@ -1447,18 +1450,19 @@ bb.boz:                                           ; preds = %bb.boy
   store i8 0, ptr %i.nrs, align 1, !tbaa !100
   store ptr %i.nrq, ptr %i.h, align 8, !tbaa !107
   %i.nrt = select i1 %i.nrc, i64 1025, i64 769
+  %21 = bitcast ptr %i.loo to b64
   br label %read_nan.exit830
 
 bb.bpa:                                           ; preds = %bb.boy
-  %18 = select i1 %i.nqy, ptr inttoptr (i64 -2251799813685248 to ptr), ptr inttoptr (i64 9221120237041090560 to ptr)
+  %22 = select i1 %i.nqy, b64 -2251799813685248, b64 9221120237041090560
   br label %read_nan.exit830
 
 read_nan.exit830:                                 ; preds = %bb.boz, %bb.bpa
   %.sink7463 = phi i64 [ 20, %bb.bpa ], [ %i.nrt, %bb.boz ]
-  %.sink7462 = phi ptr [ %18, %bb.bpa ], [ %i.loo, %bb.boz ]
+  %.sink7462 = phi b64 [ %22, %bb.bpa ], [ %21, %bb.boz ]
   store i64 %.sink7463, ptr %i.nqt, align 8, !tbaa !99
   %i.nru = getelementptr inbounds nuw i8, ptr %.30690.i226.ph, i64 24
-  store ptr %.sink7462, ptr %i.nru, align 8, !tbaa !100
+  store b64 %.sink7462, ptr %i.nru, align 8, !tbaa !100
   br label %.preheader5011
 
 bb.bpb:                                           ; preds = %bb.bop

@@ -204,13 +204,17 @@ bb.ao:                                            ; preds = %bb.ai, %bb.al, %bb.
 bb.ap:                                            ; preds = %bb.ae, %bb.af, %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.am, %bb.an, %bb.m, %bb.o, %bb.n, %bb.f, %bb.c, %bb.c
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1392)
   %i.dr = tail call fastcc { i64, ptr } @_RINvXs8_NtCskItKYAOUBlG_10serde_yaml2deQNtB6_22DeserializerFromEventsNtNtCs54qMqBN3zRt_10serde_core2de12Deserializer15deserialize_u64NtNvXs1a_NtB17_5implsjNtB17_11Deserialize11deserialize16PrimitiveVisitorECskeugdADtBsi_12pingora_core(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %1), !noalias !1392 ; 2 uses
-  %i.ds = extractvalue { i64, ptr } %i.dr, 0
-  %spec.select.i = add i64 %i.ds, 1
-  %2 = extractvalue { i64, ptr } %i.dr, 1
+  %i.ds = extractvalue { i64, ptr } %i.dr, 0      ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.dr, 1         ; 2 uses
+  %3 = trunc nuw i64 %i.ds to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.a to b64
+  %.sink2.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i = add i64 %i.ds, 1
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.a, ptr %i.dt, align 8, !alias.scope !1392
-  store i64 %spec.select.i, ptr %0, align 8, !alias.scope !1392
+  store b64 %.sink2.i, ptr %i.dt, align 8, !alias.scope !1392
+  store i64 %.sink.i, ptr %0, align 8, !alias.scope !1392
   br label %bb.k
 }
 
@@ -540,13 +544,17 @@ bb.ao:                                            ; preds = %bb.ai, %bb.al, %bb.
 bb.ap:                                            ; preds = %bb.ae, %bb.af, %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.am, %bb.an, %bb.m, %bb.o, %bb.n, %bb.f, %bb.c, %bb.c
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1398)
   %i.dr = tail call fastcc { i64, ptr } @_RINvXs8_NtCskItKYAOUBlG_10serde_yaml2deQNtB6_22DeserializerFromEventsNtNtCs54qMqBN3zRt_10serde_core2de12Deserializer15deserialize_u64NtNvXs17_NtB17_5implsyNtB17_11Deserialize11deserialize16PrimitiveVisitorECskeugdADtBsi_12pingora_core(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %1), !noalias !1398 ; 2 uses
-  %i.ds = extractvalue { i64, ptr } %i.dr, 0
-  %spec.select.i = add i64 %i.ds, 1
-  %2 = extractvalue { i64, ptr } %i.dr, 1
+  %i.ds = extractvalue { i64, ptr } %i.dr, 0      ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.dr, 1         ; 2 uses
+  %3 = trunc nuw i64 %i.ds to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.a to b64
+  %.sink2.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i = add i64 %i.ds, 1
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.a, ptr %i.dt, align 8, !alias.scope !1398
-  store i64 %spec.select.i, ptr %0, align 8, !alias.scope !1398
+  store b64 %.sink2.i, ptr %i.dt, align 8, !alias.scope !1398
+  store i64 %.sink.i, ptr %0, align 8, !alias.scope !1398
   br label %bb.k
 }
 

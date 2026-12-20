@@ -204,8 +204,9 @@ bb.ao:                                            ; preds = %bb.al, %.thread213
   br label %bb.ap
 
 bb.ap:                                            ; preds = %bb.as, %bb.ao
-  %.sink = phi ptr [ %i.bt, %bb.as ], [ %.sroa.7.0218, %bb.ao ]
-  store ptr inttoptr (i64 1 to ptr), ptr %0, align 8
+  %storemerge = phi b64 [ bitcast (ptr inttoptr (i64 1 to ptr) to b64), %bb.ao ], [ 1, %bb.as ]
+  %.sink = phi ptr [ %.sroa.7.0218, %bb.ao ], [ %i.bt, %bb.as ]
+  store b64 %storemerge, ptr %0, align 8
   %.sroa.4161.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink, ptr %.sroa.4161.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q)

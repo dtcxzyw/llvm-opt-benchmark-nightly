@@ -205,7 +205,7 @@ name_commit.exit.i:                               ; preds = %commit_name_slab_at
   %i.aek = getelementptr inbounds nuw i8, ptr %.0.i.i231, i64 8
   store i32 0, ptr %i.aek, align 8, !tbaa !52
   %i.ael = add nsw i32 %.313.i, 1
-  %i.aem = call fastcc i32 @name_first_parent_chain(ptr noundef nonnull %i.aah) ; 0 uses
+  %i.aem = call fastcc i32 @name_first_parent_chain(ptr noundef %i.aah) ; 0 uses
   %.pre.i.i.i79.pre.i = load ptr, ptr @name_slab.3, align 8, !tbaa !27 ; 2 uses
   br label %bb.dn
 
@@ -608,7 +608,7 @@ bb.a:
   %.pre.i.i.i.pre37 = load ptr, ptr @name_slab.3, align 8, !tbaa !27
   br label %.lr.ph
 
-.lr.ph:                                           ; preds = %bb.s, %.lr.ph.preheader
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.s
   %.pre.i.i.i.i48 = phi ptr [ %.pre.i.i.i.i49, %bb.s ], [ %.pre.i.i.i.pre37, %.lr.ph.preheader ] ; 2 uses
   %.01032 = phi i32 [ %i.ff, %bb.s ], [ 0, %.lr.ph.preheader ] ; 4 uses
   %.01131 = phi ptr [ %i.ap, %bb.s ], [ %0, %.lr.ph.preheader ] ; 2 uses
@@ -722,7 +722,7 @@ bb.e:                                             ; preds = %commit_to_name.exit
   br i1 %.not15, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !43 ; 3 uses
+  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !43 ; 4 uses
   %i.aq = getelementptr i8, ptr %i.ap, i64 72     ; 2 uses
   %.val = load i32, ptr %i.aq, align 8, !tbaa !44 ; 2 uses
   %i.ar = udiv i32 %.val, 65532                   ; 7 uses
@@ -1051,17 +1051,18 @@ bb.r:                                             ; preds = %bb.q
 
 ._crit_edge.i:                                    ; preds = %bb.r, %bb.q
   %i.fe = load ptr, ptr %i.dp, align 8, !tbaa !53
-  tail call fastcc void @name_commit(ptr noundef nonnull readonly %i.ap, ptr noundef %i.fe, i32 noundef %.pre9.i)
+  tail call fastcc void @name_commit(ptr noundef readonly %i.ap, ptr noundef %i.fe, i32 noundef %.pre9.i)
   %.pre.i.i.i.pre = load ptr, ptr @name_slab.3, align 8, !tbaa !27
   br label %bb.s
 
 bb.s:                                             ; preds = %._crit_edge.i, %bb.r, %commit_to_name.exit20.i
   %.pre.i.i.i.i49 = phi ptr [ %.pre.i.i.i.pre, %._crit_edge.i ], [ %.pre.i.i.i.i50, %bb.r ], [ %.pre.i.i.i.i50, %commit_to_name.exit20.i ]
-  %i.ff = add nuw nsw i32 %.01032, 1
-  br label %.lr.ph
+  %i.ff = add nuw nsw i32 %.01032, 1              ; 2 uses
+  %.not = icmp eq ptr %i.ap, null
+  br i1 %.not, label %.thread, label %.lr.ph
 
-.thread:                                          ; preds = %bb.e, %commit_to_name.exit, %commit_to_name.exit26, %bb.a
-  %.010.lcssa = phi i32 [ 0, %bb.a ], [ %.01032, %commit_to_name.exit26 ], [ %.01032, %commit_to_name.exit ], [ %.01032, %bb.e ]
+.thread:                                          ; preds = %bb.s, %bb.e, %commit_to_name.exit, %commit_to_name.exit26, %bb.a
+  %.010.lcssa = phi i32 [ 0, %bb.a ], [ %.01032, %commit_to_name.exit26 ], [ %.01032, %commit_to_name.exit ], [ %.01032, %bb.e ], [ %i.ff, %bb.s ]
   ret i32 %.010.lcssa
 }
 

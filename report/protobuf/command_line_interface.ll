@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %.lr.ph
 .loopexit:                                        ; preds = %.lr.ph
   %lpad.loopexit25 = landingpad { ptr, i32 }
           cleanup
-  br label %.body
+  br label %bb.l
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.d, %bb.c, %bb.b
   %lpad.loopexit.split-lp123 = landingpad { ptr, i32 }
@@ -217,22 +217,25 @@ bb.k:                                             ; preds = %.lr.ph
           cleanup
   br label %.body
 
-.body:                                            ; preds = %.loopexit, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i
-  %.sroa.0.4 = phi ptr [ %.sroa.0.378, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %.sroa.0.2, %.loopexit ], [ %.sroa.0.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
-  %.sroa.14.4 = phi ptr [ %.sroa.14.380, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %.sroa.14.2, %.loopexit ], [ %.sroa.14.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  %eh.lpad-body = phi { ptr, i32 } [ %lpad.loopexit.split-lp108, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %lpad.loopexit25, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+.body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i
+  %.sroa.0.4 = phi ptr [ %.sroa.0.378, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %.sroa.0.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
+  %.sroa.14.4 = phi ptr [ %.sroa.14.380, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %.sroa.14.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %eh.lpad-body = phi { ptr, i32 } [ %lpad.loopexit.split-lp108, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit47.i ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.not.i.i.i = icmp eq ptr %.sroa.0.4, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorIPKN6google8protobuf10DescriptorESaIS4_EED2Ev.exit, label %bb.l
 
-bb.l:                                             ; preds = %.body
-  %i.bw = ptrtoint ptr %.sroa.14.4 to i64
-  %i.bx = ptrtoint ptr %.sroa.0.4 to i64
+bb.l:                                             ; preds = %.loopexit, %.body
+  %eh.lpad-body94 = phi { ptr, i32 } [ %lpad.loopexit25, %.loopexit ], [ %eh.lpad-body, %.body ]
+  %.sroa.14.493 = phi ptr [ %.sroa.14.2, %.loopexit ], [ %.sroa.14.4, %.body ]
+  %.sroa.0.492 = phi ptr [ %.sroa.0.2, %.loopexit ], [ %.sroa.0.4, %.body ] ; 2 uses
+  %i.bw = ptrtoint ptr %.sroa.14.493 to i64
+  %i.bx = ptrtoint ptr %.sroa.0.492 to i64
   %i.by = sub i64 %i.bw, %i.bx
-  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.4, i64 noundef %i.by) #42
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0.492, i64 noundef %i.by) #42
   br label %_ZNSt6vectorIPKN6google8protobuf10DescriptorESaIS4_EED2Ev.exit
 
 _ZNSt6vectorIPKN6google8protobuf10DescriptorESaIS4_EED2Ev.exit: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.body, %bb.l
-  %eh.lpad-body86 = phi { ptr, i32 } [ %eh.lpad-body, %bb.l ], [ %eh.lpad-body, %.body ], [ %lpad.loopexit.split-lp123, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %eh.lpad-body86 = phi { ptr, i32 } [ %eh.lpad-body94, %bb.l ], [ %eh.lpad-body, %.body ], [ %lpad.loopexit.split-lp123, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZN4absl12lts_2025051218container_internal15btree_containerINS1_5btreeINS1_10set_paramsISt4pairIiiESt4lessIS6_ESaIS6_ELi256ELb0EEEEEED2Ev(ptr noundef nonnull align 8 dereferenceable(24) %14) #37
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #37
   resume { ptr, i32 } %eh.lpad-body86

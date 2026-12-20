@@ -204,20 +204,21 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !noalias !573, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !573
+  %5 = bitcast i64 %i.c to b64
   %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.e, ptr %.sroa.513.0..sroa_idx, align 8
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !573
-  %5 = ptrtoint ptr %1 to i64
+  %6 = bitcast ptr %1 to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink17 = phi i64 [ %5, %bb.c ], [ %i.c, %bb.b ]
+  %.sink17 = phi b64 [ %6, %bb.c ], [ %5, %bb.b ]
   %.sink = phi i64 [ -1, %bb.c ], [ -9223372036854775808, %bb.b ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink17, ptr %i.f, align 8
+  store b64 %.sink17, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -467,20 +468,21 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
+  %3 = bitcast i64 %i.c to b64
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.e, ptr %.sroa.5.0..sroa_idx, align 8
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %3 = ptrtoint ptr %1 to i64
+  %4 = bitcast ptr %1 to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink1 = phi i64 [ %3, %bb.c ], [ %i.c, %bb.b ]
+  %.sink1 = phi b64 [ %4, %bb.c ], [ %3, %bb.b ]
   %.sink = phi i64 [ -1, %bb.c ], [ -9223372036854775808, %bb.b ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink1, ptr %i.f, align 8
+  store b64 %.sink1, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }
@@ -500,20 +502,21 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !noalias !672, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !672
+  %5 = bitcast i64 %i.c to b64
   %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %i.e, ptr %.sroa.513.0..sroa_idx, align 8
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !672
-  %5 = ptrtoint ptr %1 to i64
+  %6 = bitcast ptr %1 to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink17 = phi i64 [ %5, %bb.c ], [ %i.c, %bb.b ]
+  %.sink17 = phi b64 [ %6, %bb.c ], [ %5, %bb.b ]
   %.sink = phi i64 [ -1, %bb.c ], [ -9223372036854775808, %bb.b ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink17, ptr %i.f, align 8
+  store b64 %.sink17, ptr %i.f, align 8
   store i64 %.sink, ptr %0, align 8
   ret void
 }

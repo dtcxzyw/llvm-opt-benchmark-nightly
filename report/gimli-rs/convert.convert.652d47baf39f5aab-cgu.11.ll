@@ -84,6 +84,8 @@ bb.b:                                             ; preds = %bb.a
   %i.o = zext i32 %.sroa.03.0.i40 to i64          ; 2 uses
   %i.p = zext i32 %.sroa.03.0.i41 to i64
   %i.q = add nuw nsw i64 %i.p, %i.o
+  %5 = bitcast i64 %i.j to b64
+  %6 = bitcast ptr %3 to b64
   %.sroa.625.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %4, ptr %.sroa.625.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -93,12 +95,12 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink43 = phi i64 [ %i.j, %bb.b ], [ ptrtoint (ptr @0 to i64), %bb.a ]
-  %.sink42 = phi ptr [ %3, %bb.b ], [ inttoptr (i64 42 to ptr), %bb.a ]
+  %.sink43 = phi b64 [ %5, %bb.b ], [ bitcast (ptr @0 to b64), %bb.a ]
+  %.sink42 = phi b64 [ %6, %bb.b ], [ 42, %bb.a ]
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink43, ptr %i.r, align 8
+  store b64 %.sink43, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink42, ptr %i.s, align 8
+  store b64 %.sink42, ptr %i.s, align 8
   store ptr %i.h, ptr %0, align 8
   ret void
 }
@@ -134,6 +136,8 @@ bb.b:                                             ; preds = %bb.a
   %i.o = zext i32 %.sroa.03.0.i40 to i64          ; 2 uses
   %i.p = zext i32 %.sroa.03.0.i41 to i64
   %i.q = add nuw nsw i64 %i.p, %i.o
+  %5 = bitcast i64 %i.j to b64
+  %6 = bitcast ptr %3 to b64
   %.sroa.625.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %4, ptr %.sroa.625.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -143,12 +147,12 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink43 = phi i64 [ %i.j, %bb.b ], [ ptrtoint (ptr @0 to i64), %bb.a ]
-  %.sink42 = phi ptr [ %3, %bb.b ], [ inttoptr (i64 42 to ptr), %bb.a ]
+  %.sink43 = phi b64 [ %5, %bb.b ], [ bitcast (ptr @0 to b64), %bb.a ]
+  %.sink42 = phi b64 [ %6, %bb.b ], [ 42, %bb.a ]
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink43, ptr %i.r, align 8
+  store b64 %.sink43, ptr %i.r, align 8
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink42, ptr %i.s, align 8
+  store b64 %.sink42, ptr %i.s, align 8
   store ptr %i.h, ptr %0, align 8
   ret void
 }

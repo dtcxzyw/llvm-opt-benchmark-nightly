@@ -202,17 +202,21 @@ bb.c:                                             ; preds = %.lr.ph
 define void @"_ZN4core6option15Option$LT$T$GT$10ok_or_else17he5ecd86dd609f3ceE"(ptr nofree writeonly sret([16 x i8]) align 8 captures(none) initializes((0, 16)) %0, ptr align 1 %1, i64 %2) unnamed_addr #0 !guid !41 {
 bb.a:
   %.not = icmp eq ptr %1, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %3
+
+3:                                                ; preds = %bb.a
+  %4 = bitcast i64 %2 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.a = tail call ptr @"_ZN12vergen_gitcl5gitcl5Gitcl25add_git_timestamp_entries28_$u7b$$u7b$closure$u7d$$u7d$17h1e61b357ac6ebb63E"()
-  %3 = ptrtoint ptr %i.a to i64
+  %5 = bitcast ptr %i.a to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink3 = phi i64 [ %3, %bb.b ], [ %2, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %3
+  %.sink3 = phi b64 [ %5, %bb.b ], [ %4, %3 ]
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink3, ptr %i.b, align 8
+  store b64 %.sink3, ptr %i.b, align 8
   store ptr %1, ptr %0, align 8
   ret void
 }

@@ -205,18 +205,21 @@ bb.a:
   %5 = alloca %struct.nk_image, align 8           ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #49
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %6 = load i16, ptr %i.a, align 4, !tbaa !106    ; 4 uses
+  %7 = getelementptr inbounds nuw i8, ptr %3, i64 18
+  %8 = load i16, ptr %7, align 2, !tbaa !106      ; 4 uses
   %i.b = load i64, ptr %3, align 8, !tbaa !56
   store i64 %i.b, ptr %5, align 8, !tbaa !56
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 12 ; 8 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 14 ; 7 uses
-  %i.g = load <4 x i16>, ptr %i.c, align 8, !tbaa !106 ; 4 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 14 ; 8 uses
+  %i.g = load <4 x i16>, ptr %i.c, align 8, !tbaa !106 ; 3 uses
   store <4 x i16> %i.g, ptr %i.d, align 8, !tbaa !106
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 6 uses
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 9 uses
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 26 ; 4 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 18 ; 8 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 18 ; 9 uses
   %.sroa.0143.0.vec.extract = extractelement <2 x float> %1, i64 0 ; 2 uses
   %.sroa.0143.4.vec.extract = extractelement <2 x float> %1, i64 1 ; 2 uses
   %i.l = load <2 x i16>, ptr %i.h, align 8, !tbaa !106 ; 3 uses
@@ -226,28 +229,23 @@ bb.a:
   store i16 %i.n, ptr %i.k, align 2, !tbaa !106
   %i.o = uitofp <2 x i16> %i.l to <2 x float>
   %.sroa.0.0.vec.insert.i = shufflevector <2 x float> %1, <2 x float> poison, <2 x i32> <i32 0, i32 poison> ; 2 uses
-  %6 = extractelement <4 x i16> %i.g, i64 2       ; 5 uses
-  %7 = extractelement <4 x i16> %i.g, i64 3       ; 5 uses
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 28 ; 6 uses
-  %.sroa.19.8.vec.extract = extractelement <2 x float> %2, i64 0 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 30 ; 4 uses
-  %.sroa.19.12.vec.extract = extractelement <2 x float> %2, i64 1 ; 2 uses
-  %10 = shufflevector <4 x i16> %i.g, <4 x i16> poison, <2 x i32> <i32 2, i32 3>
-  %11 = load <2 x i16>, ptr %i.a, align 8, !tbaa !106 ; 3 uses
   call void @nk_draw_image(ptr noundef %0, <2 x float> %1, <2 x float> %i.o, ptr noundef nonnull %5, i32 %4)
-  %12 = load i16, ptr %i.h, align 8, !tbaa !132   ; 3 uses
-  %13 = add i16 %12, %6
-  store i16 %13, ptr %i.e, align 4, !tbaa !106
-  store i16 %7, ptr %i.f, align 2, !tbaa !106
-  %i.p = load i16, ptr %8, align 4, !tbaa !133    ; 2 uses
-  %i.q = add i16 %12, %i.p
-  %14 = extractelement <2 x i16> %11, i64 0       ; 3 uses
-  %i.r = sub i16 %14, %i.q
+  %9 = load i16, ptr %i.h, align 8, !tbaa !132    ; 3 uses
+  %10 = extractelement <4 x i16> %i.g, i64 2      ; 6 uses
+  %11 = add i16 %9, %10
+  store i16 %11, ptr %i.e, align 4, !tbaa !106
+  %12 = extractelement <4 x i16> %i.g, i64 3      ; 6 uses
+  store i16 %12, ptr %i.f, align 2, !tbaa !106
+  %13 = getelementptr inbounds nuw i8, ptr %3, i64 28 ; 6 uses
+  %i.p = load i16, ptr %13, align 4, !tbaa !133   ; 2 uses
+  %i.q = add i16 %9, %i.p
+  %i.r = sub i16 %6, %i.q
   store i16 %i.r, ptr %i.i, align 8, !tbaa !106
   %i.s = load i16, ptr %i.j, align 2, !tbaa !134  ; 2 uses
   store i16 %i.s, ptr %i.k, align 2, !tbaa !106
-  %i.t = uitofp i16 %12 to float                  ; 2 uses
+  %i.t = uitofp i16 %9 to float                   ; 2 uses
   %i.u = fadd float %.sroa.0143.0.vec.extract, %i.t
+  %.sroa.19.8.vec.extract = extractelement <2 x float> %2, i64 0 ; 2 uses
   %i.v = fsub float %.sroa.19.8.vec.extract, %i.t
   %i.w = uitofp i16 %i.p to float
   %i.x = fsub float %i.v, %i.w
@@ -256,11 +254,11 @@ bb.a:
   %.sroa.3.8.vec.insert.i198 = insertelement <2 x float> poison, float %i.x, i64 0
   %.sroa.3.12.vec.insert.i199 = insertelement <2 x float> %.sroa.3.8.vec.insert.i198, float %i.y, i64 1
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i197, <2 x float> %.sroa.3.12.vec.insert.i199, ptr noundef nonnull %5, i32 %4)
-  %i.z = add i16 %14, %6                          ; 3 uses
-  %i.aa = load i16, ptr %8, align 4, !tbaa !133   ; 3 uses
+  %i.z = add i16 %6, %10                          ; 3 uses
+  %i.aa = load i16, ptr %13, align 4, !tbaa !133  ; 3 uses
   %i.ab = sub i16 %i.z, %i.aa
   store i16 %i.ab, ptr %i.e, align 4, !tbaa !106
-  store i16 %7, ptr %i.f, align 2, !tbaa !106
+  store i16 %12, ptr %i.f, align 2, !tbaa !106
   store i16 %i.aa, ptr %i.i, align 8, !tbaa !106
   %i.ac = load i16, ptr %i.j, align 2, !tbaa !134 ; 2 uses
   store i16 %i.ac, ptr %i.k, align 2, !tbaa !106
@@ -268,22 +266,23 @@ bb.a:
   %i.ae = uitofp i16 %i.ac to float
   %.sroa.3.8.vec.insert.i204 = insertelement <2 x float> poison, float %i.ad, i64 0
   %.sroa.3.12.vec.insert.i205 = insertelement <2 x float> %.sroa.3.8.vec.insert.i204, float %i.ae, i64 1
-  %15 = extractelement <2 x i16> %11, i64 1       ; 3 uses
-  %i.af = add i16 %15, %7                         ; 3 uses
+  %14 = getelementptr inbounds nuw i8, ptr %3, i64 30 ; 4 uses
+  %.sroa.19.12.vec.extract = extractelement <2 x float> %2, i64 1 ; 2 uses
+  %i.af = add i16 %8, %12                         ; 3 uses
   %i.ag = fadd <2 x float> %1, %2                 ; 3 uses
   %i.ah = extractelement <2 x float> %i.ag, i64 0 ; 2 uses
   %i.ai = fsub float %i.ah, %i.ad
   %.sroa.0.4.vec.insert.i203 = insertelement <2 x float> %1, float %i.ai, i64 0
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i203, <2 x float> %.sroa.3.12.vec.insert.i205, ptr noundef nonnull %5, i32 %4)
-  store i16 %6, ptr %i.e, align 4, !tbaa !106
+  store i16 %10, ptr %i.e, align 4, !tbaa !106
   %i.aj = load i16, ptr %i.j, align 2, !tbaa !134 ; 3 uses
-  %i.ak = add i16 %i.aj, %7
+  %i.ak = add i16 %i.aj, %12
   store i16 %i.ak, ptr %i.f, align 2, !tbaa !106
   %i.al = load i16, ptr %i.h, align 8, !tbaa !132 ; 2 uses
   store i16 %i.al, ptr %i.i, align 8, !tbaa !106
-  %i.am = load i16, ptr %9, align 2, !tbaa !135   ; 2 uses
+  %i.am = load i16, ptr %14, align 2, !tbaa !135  ; 2 uses
   %i.an = add i16 %i.aj, %i.am
-  %i.ao = sub i16 %15, %i.an
+  %i.ao = sub i16 %8, %i.an
   store i16 %i.ao, ptr %i.k, align 2, !tbaa !106
   %i.ap = uitofp i16 %i.aj to float               ; 2 uses
   %i.aq = fadd float %.sroa.0143.4.vec.extract, %i.ap
@@ -295,29 +294,38 @@ bb.a:
   %.sroa.3.8.vec.insert.i210 = insertelement <2 x float> poison, float %i.ar, i64 0
   %.sroa.3.12.vec.insert.i211 = insertelement <2 x float> %.sroa.3.8.vec.insert.i210, float %i.au, i64 1
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i209, <2 x float> %.sroa.3.12.vec.insert.i211, ptr noundef nonnull %5, i32 %4)
-  %i.av = load <2 x i16>, ptr %i.h, align 8, !tbaa !106 ; 3 uses
-  %16 = add <2 x i16> %i.av, %10
-  store <2 x i16> %16, ptr %i.e, align 4, !tbaa !106
-  %i.aw = load <2 x i16>, ptr %8, align 4, !tbaa !106 ; 2 uses
+  %i.av = load <2 x i16>, ptr %i.h, align 8, !tbaa !106 ; 5 uses
+  %15 = extractelement <2 x i16> %i.av, i64 0
+  %16 = add i16 %15, %10
+  store i16 %16, ptr %i.e, align 4, !tbaa !106
+  %17 = extractelement <2 x i16> %i.av, i64 1
+  %18 = add i16 %17, %12
+  store i16 %18, ptr %i.f, align 2, !tbaa !106
+  %i.aw = load <2 x i16>, ptr %13, align 4, !tbaa !106 ; 3 uses
+  %foldExtExtBinop = add <2 x i16> %i.av, %i.aw
+  %19 = extractelement <2 x i16> %foldExtExtBinop, i64 0
+  %20 = sub i16 %6, %19
+  store i16 %20, ptr %i.i, align 8, !tbaa !106
   %i.ax = add <2 x i16> %i.av, %i.aw
-  %17 = sub <2 x i16> %11, %i.ax
-  store <2 x i16> %17, ptr %i.i, align 8, !tbaa !106
+  %21 = extractelement <2 x i16> %i.ax, i64 1
+  %22 = sub i16 %8, %21
+  store i16 %22, ptr %i.k, align 2, !tbaa !106
   %i.ay = uitofp <2 x i16> %i.av to <2 x float>   ; 2 uses
   %i.az = fadd <2 x float> %1, %i.ay
   %i.ba = fsub <2 x float> %2, %i.ay
   %i.bb = uitofp <2 x i16> %i.aw to <2 x float>
   %i.bc = fsub <2 x float> %i.ba, %i.bb
   call void @nk_draw_image(ptr noundef %0, <2 x float> %i.az, <2 x float> %i.bc, ptr noundef nonnull %5, i32 %4)
-  %i.bd = load i16, ptr %8, align 4, !tbaa !133   ; 3 uses
+  %i.bd = load i16, ptr %13, align 4, !tbaa !133  ; 3 uses
   %i.be = sub i16 %i.z, %i.bd
   store i16 %i.be, ptr %i.e, align 4, !tbaa !106
   %i.bf = load i16, ptr %i.j, align 2, !tbaa !134 ; 3 uses
-  %i.bg = add i16 %i.bf, %7
+  %i.bg = add i16 %i.bf, %12
   store i16 %i.bg, ptr %i.f, align 2, !tbaa !106
   store i16 %i.bd, ptr %i.i, align 8, !tbaa !106
-  %i.bh = load i16, ptr %9, align 2, !tbaa !135   ; 2 uses
+  %i.bh = load i16, ptr %14, align 2, !tbaa !135  ; 2 uses
   %i.bi = add i16 %i.bf, %i.bh
-  %i.bj = sub i16 %15, %i.bi
+  %i.bj = sub i16 %8, %i.bi
   store i16 %i.bj, ptr %i.k, align 2, !tbaa !106
   %i.bk = uitofp i16 %i.bd to float               ; 2 uses
   %i.bl = fsub float %i.ah, %i.bk
@@ -331,8 +339,8 @@ bb.a:
   %.sroa.3.8.vec.insert.i222 = insertelement <2 x float> poison, float %i.bk, i64 0
   %.sroa.3.12.vec.insert.i223 = insertelement <2 x float> %.sroa.3.8.vec.insert.i222, float %i.bq, i64 1
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i221, <2 x float> %.sroa.3.12.vec.insert.i223, ptr noundef nonnull %5, i32 %4)
-  store i16 %6, ptr %i.e, align 4, !tbaa !106
-  %i.br = load i16, ptr %9, align 2, !tbaa !135   ; 3 uses
+  store i16 %10, ptr %i.e, align 4, !tbaa !106
+  %i.br = load i16, ptr %14, align 2, !tbaa !135  ; 3 uses
   %i.bs = sub i16 %i.af, %i.br
   store i16 %i.bs, ptr %i.f, align 2, !tbaa !106
   %i.bt = load i16, ptr %i.h, align 8, !tbaa !132 ; 2 uses
@@ -347,14 +355,14 @@ bb.a:
   %.sroa.3.12.vec.insert.i229 = insertelement <2 x float> %.sroa.3.8.vec.insert.i228, float %i.bu, i64 1
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i227, <2 x float> %.sroa.3.12.vec.insert.i229, ptr noundef nonnull %5, i32 %4)
   %i.by = load i16, ptr %i.h, align 8, !tbaa !132 ; 3 uses
-  %i.bz = add i16 %i.by, %6
+  %i.bz = add i16 %i.by, %10
   store i16 %i.bz, ptr %i.e, align 4, !tbaa !106
-  %i.ca = load i16, ptr %9, align 2, !tbaa !135   ; 3 uses
+  %i.ca = load i16, ptr %14, align 2, !tbaa !135  ; 3 uses
   %i.cb = sub i16 %i.af, %i.ca
   store i16 %i.cb, ptr %i.f, align 2, !tbaa !106
-  %i.cc = load i16, ptr %8, align 4, !tbaa !133   ; 2 uses
+  %i.cc = load i16, ptr %13, align 4, !tbaa !133  ; 2 uses
   %i.cd = add i16 %i.by, %i.cc
-  %i.ce = sub i16 %14, %i.cd
+  %i.ce = sub i16 %6, %i.cd
   store i16 %i.ce, ptr %i.i, align 8, !tbaa !106
   store i16 %i.ca, ptr %i.k, align 2, !tbaa !106
   %i.cf = uitofp i16 %i.by to float               ; 2 uses
@@ -369,7 +377,7 @@ bb.a:
   %.sroa.3.8.vec.insert.i234 = insertelement <2 x float> poison, float %i.cl, i64 0
   %.sroa.3.12.vec.insert.i235 = insertelement <2 x float> %.sroa.3.8.vec.insert.i234, float %i.ch, i64 1
   call void @nk_draw_image(ptr noundef %0, <2 x float> %.sroa.0.4.vec.insert.i233, <2 x float> %.sroa.3.12.vec.insert.i235, ptr noundef nonnull %5, i32 %4)
-  %i.cm = load <2 x i16>, ptr %8, align 4, !tbaa !106 ; 3 uses
+  %i.cm = load <2 x i16>, ptr %13, align 4, !tbaa !106 ; 3 uses
   %i.cn = extractelement <2 x i16> %i.cm, i64 0   ; 2 uses
   %i.co = sub i16 %i.z, %i.cn
   store i16 %i.co, ptr %i.e, align 4, !tbaa !106

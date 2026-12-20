@@ -205,16 +205,17 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit9: ; preds = %bb.d
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.a
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %2 = load ptr, ptr %i.x, align 8, !tbaa !219    ; 2 uses
+  %2 = load i64, ptr %i.x, align 8, !tbaa !219
+  %.ptr16 = inttoptr i64 %2 to ptr                ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %.not15 = icmp eq ptr %2, %i.y
+  %.not15 = icmp eq ptr %i.y, %.ptr16
   br i1 %.not15, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.e
   ret void
 
 .lr.ph:                                           ; preds = %bb.e, %bb.g
-  %storemerge.in16 = phi ptr [ %i.z, %bb.g ], [ %2, %bb.e ] ; 3 uses
+  %storemerge.in16 = phi ptr [ %i.z, %bb.g ], [ %.ptr16, %bb.e ] ; 3 uses
   %i.z = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef %storemerge.in16) #46 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %storemerge.in16, i64 136
   %i.ab = load i8, ptr %i.aa, align 8, !tbaa !282, !range !87, !noundef !88

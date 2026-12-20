@@ -205,7 +205,7 @@ RSTRING_PTR.exit:                                 ; preds = %bb.a, %bb.b
   br i1 %.not.i40, label %rb_enc_asciicompat.exit, label %rb_enc_asciicompat.exit.thread
 
 rb_enc_asciicompat.exit:                          ; preds = %RSTRING_PTR.exit
-  %i.m = tail call i32 @rb_enc_dummy_p(ptr noundef nonnull readonly %i.c) #27
+  %i.m = tail call i32 @rb_enc_dummy_p(ptr noundef readonly %i.c) #27
   %.not3.i = icmp eq i32 %i.m, 0
   br i1 %.not3.i, label %bb.c, label %rb_enc_asciicompat.exit.thread
 
@@ -266,14 +266,14 @@ bb.g:                                             ; preds = %.preheader
   %i.ac = ptrtoint ptr %scevgep56 to i64
   %i.ad = ptrtoint ptr %.033 to i64
   %i.ae = sub i64 %i.ac, %i.ad
-  %i.af = tail call i64 @rb_check_id_cstr(ptr noundef %.033, i64 noundef %i.ae, ptr noundef nonnull %i.c) #25
+  %i.af = tail call i64 @rb_check_id_cstr(ptr noundef %.033, i64 noundef %i.ae, ptr noundef %i.c) #25
   br label %bb.l
 
 bb.h:                                             ; preds = %.preheader
   %i.ag = ptrtoint ptr %.151 to i64               ; 2 uses
   %i.ah = ptrtoint ptr %.033 to i64
   %i.ai = sub i64 %i.ag, %i.ah
-  %i.aj = tail call i64 @rb_check_id_cstr(ptr noundef %.033, i64 noundef %i.ai, ptr noundef nonnull %i.c) #25 ; 2 uses
+  %i.aj = tail call i64 @rb_check_id_cstr(ptr noundef %.033, i64 noundef %i.ai, ptr noundef %i.c) #25 ; 2 uses
   %i.ak = load i8, ptr %.151, align 1, !tbaa !117
   %i.al = icmp eq i8 %i.ak, 58
   br i1 %i.al, label %bb.i, label %bb.l
@@ -676,7 +676,7 @@ bb.a:
   br i1 %.not.i, label %autoloading_const_entry.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call ptr @rb_check_typeddata(i64 noundef %i.a, ptr noundef nonnull @autoload_const_type) #25 ; 3 uses
+  %i.b = tail call ptr @rb_check_typeddata(i64 noundef %i.a, ptr noundef nonnull @autoload_const_type) #25 ; 4 uses
   %i.c = getelementptr i8, ptr %i.b, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !202
   %i.e = tail call ptr @rb_check_typeddata(i64 noundef %i.d, ptr noundef nonnull @autoload_data_type) #25 ; 3 uses
@@ -711,8 +711,10 @@ autoload_by_current.exit.i:                       ; preds = %bb.d
 bb.e:                                             ; preds = %autoload_by_current.exit.i
   %i.l = getelementptr i8, ptr %i.b, i64 48
   %i.m = load i64, ptr %i.l, align 8, !tbaa !205  ; 2 uses
-  %i.n = icmp eq i64 %i.m, 36
-  br i1 %i.n, label %autoloading_const_entry.exit.thread, label %autoloading_const_entry.exit
+  %4 = icmp eq i64 %i.m, 36
+  %i.n = icmp eq ptr %i.b, null
+  %or.cond = or i1 %i.n, %4
+  br i1 %or.cond, label %autoloading_const_entry.exit.thread, label %autoloading_const_entry.exit
 
 autoloading_const_entry.exit:                     ; preds = %bb.e
   %.not12 = icmp eq ptr %2, null
@@ -733,7 +735,7 @@ bb.h:                                             ; preds = %bb.g
   br label %autoloading_const_entry.exit.thread
 
 autoloading_const_entry.exit.thread:              ; preds = %.thread.i, %bb.d, %autoload_by_current.exit.i, %bb.e, %bb.b, %bb.a, %bb.g, %bb.h
-  %.0 = phi i32 [ 1, %bb.g ], [ 1, %bb.h ], [ 0, %bb.a ], [ 0, %bb.b ], [ 0, %bb.e ], [ 0, %autoload_by_current.exit.i ], [ 0, %bb.d ], [ 0, %.thread.i ]
+  %.0 = phi i32 [ 0, %.thread.i ], [ 1, %bb.h ], [ 1, %bb.g ], [ 0, %bb.a ], [ 0, %bb.b ], [ 0, %bb.e ], [ 0, %autoload_by_current.exit.i ], [ 0, %bb.d ]
   ret i32 %.0
 }
 
@@ -1136,7 +1138,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not.i.i, label %rb_autoloading_value.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.f = tail call ptr @rb_check_typeddata(i64 noundef %i.e, ptr noundef nonnull @autoload_const_type) #25 ; 2 uses
+  %i.f = tail call ptr @rb_check_typeddata(i64 noundef %i.e, ptr noundef nonnull @autoload_const_type) #25 ; 3 uses
   %i.g = getelementptr i8, ptr %i.f, i64 16
   %i.h = load i64, ptr %i.g, align 8, !tbaa !202
   %i.i = tail call ptr @rb_check_typeddata(i64 noundef %i.h, ptr noundef nonnull @autoload_data_type) #25 ; 3 uses
@@ -1171,12 +1173,14 @@ autoload_by_current.exit.i.i:                     ; preds = %bb.f
 bb.g:                                             ; preds = %autoload_by_current.exit.i.i
   %i.p = getelementptr i8, ptr %i.f, i64 48
   %i.q = load i64, ptr %i.p, align 8, !tbaa !205
-  %i.r = icmp eq i64 %i.q, 36
-  %i.s = zext i1 %i.r to i32
+  %2 = icmp eq i64 %i.q, 36
+  %i.r = icmp eq ptr %i.f, null
+  %or.cond.i.not.not = or i1 %i.r, %2
+  %i.s = zext i1 %or.cond.i.not.not to i32
   br label %rb_autoloading_value.exit
 
 rb_autoloading_value.exit:                        ; preds = %autoload_by_current.exit.i.i, %bb.f, %.thread.i.i, %bb.d, %bb.c, %bb.g, %bb.a, %bb.b
-  %.0 = phi i32 [ 0, %bb.a ], [ 0, %bb.b ], [ 1, %bb.f ], [ 1, %.thread.i.i ], [ 1, %bb.c ], [ 1, %bb.d ], [ %i.s, %bb.g ], [ 1, %autoload_by_current.exit.i.i ]
+  %.0 = phi i32 [ 0, %bb.a ], [ 0, %bb.b ], [ 1, %.thread.i.i ], [ 1, %bb.f ], [ 1, %autoload_by_current.exit.i.i ], [ 1, %bb.c ], [ 1, %bb.d ], [ %i.s, %bb.g ]
   ret i32 %.0
 }
 
@@ -1579,7 +1583,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not.i.i, label %rb_autoloading_value.exit.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.t = call ptr @rb_check_typeddata(i64 noundef %i.s, ptr noundef nonnull @autoload_const_type) #25 ; 2 uses
+  %i.t = call ptr @rb_check_typeddata(i64 noundef %i.s, ptr noundef nonnull @autoload_const_type) #25 ; 3 uses
   %i.u = getelementptr i8, ptr %i.t, i64 16
   %i.v = load i64, ptr %i.u, align 8, !tbaa !202
   %i.w = call ptr @rb_check_typeddata(i64 noundef %i.v, ptr noundef nonnull @autoload_data_type) #25 ; 3 uses
@@ -1614,8 +1618,10 @@ autoload_by_current.exit.i.i:                     ; preds = %bb.h
 bb.i:                                             ; preds = %autoload_by_current.exit.i.i
   %i.ad = getelementptr i8, ptr %i.t, i64 48
   %i.ae = load i64, ptr %i.ad, align 8, !tbaa !205
-  %i.af = icmp eq i64 %i.ae, 36
-  br i1 %i.af, label %rb_autoloading_value.exit.thread, label %rb_autoloading_value.exit
+  %5 = icmp eq i64 %i.ae, 36
+  %i.af = icmp eq ptr %i.t, null
+  %or.cond.i = or i1 %i.af, %5
+  br i1 %or.cond.i, label %rb_autoloading_value.exit.thread, label %rb_autoloading_value.exit
 
 rb_autoloading_value.exit:                        ; preds = %bb.i, %bb.d, %bb.c
   br i1 %i.b, label %bb.j, label %bb.k
@@ -1717,8 +1723,8 @@ bb.s:                                             ; preds = %bb.r
   %i.bi = load i64, ptr @rb_cObject, align 8, !tbaa !93
   br label %.split42
 
-rb_autoloading_value.exit.thread:                 ; preds = %bb.r, %._crit_edge40, %._crit_edge.split.us.us, %.lr.ph.us.1, %.split42.us.split.1, %.lr.ph.us.us, %.split42.us.split.us, %bb.h, %autoload_by_current.exit.i.i, %bb.i, %bb.f, %bb.e, %.thread.i.i, %bb.j, %bb.b, %bb.k
-  %.021 = phi i32 [ 0, %bb.j ], [ 0, %autoload_by_current.exit.i.i ], [ 20, %bb.k ], [ 0, %bb.b ], [ 0, %bb.h ], [ 0, %.thread.i.i ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %bb.i ], [ 0, %.lr.ph.us.us ], [ 0, %._crit_edge.split.us.us ], [ 0, %.split42.us.split.us ], [ 0, %.split42.us.split.1 ], [ 0, %.lr.ph.us.1 ], [ 0, %._crit_edge40 ], [ 0, %bb.r ]
+rb_autoloading_value.exit.thread:                 ; preds = %bb.r, %._crit_edge40, %._crit_edge.split.us.us, %.lr.ph.us.1, %.split42.us.split.1, %.lr.ph.us.us, %.split42.us.split.us, %autoload_by_current.exit.i.i, %bb.i, %bb.f, %bb.e, %bb.h, %.thread.i.i, %bb.j, %bb.b, %bb.k
+  %.021 = phi i32 [ 0, %bb.j ], [ 0, %bb.i ], [ 20, %bb.k ], [ 0, %bb.b ], [ 0, %autoload_by_current.exit.i.i ], [ 0, %.thread.i.i ], [ 0, %bb.h ], [ 0, %bb.e ], [ 0, %bb.f ], [ 0, %.lr.ph.us.us ], [ 0, %._crit_edge.split.us.us ], [ 0, %.split42.us.split.us ], [ 0, %.split42.us.split.1 ], [ 0, %.lr.ph.us.1 ], [ 0, %._crit_edge40 ], [ 0, %bb.r ]
   ret i32 %.021
 }
 
@@ -2121,7 +2127,7 @@ bb.a:
   br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !507
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
-  tail call void @ruby_xfree(ptr noundef nonnull %0) #25
+  tail call void @ruby_xfree(ptr noundef %0) #25
   ret void
 }
 
@@ -2524,7 +2530,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %.not.i63.peel, label %bb.ad, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
-  %i.bz = call ptr @rb_check_typeddata(i64 noundef %i.by, ptr noundef nonnull @autoload_const_type) #25 ; 3 uses
+  %i.bz = call ptr @rb_check_typeddata(i64 noundef %i.by, ptr noundef nonnull @autoload_const_type) #25 ; 4 uses
   %i.ca = getelementptr i8, ptr %i.bz, i64 16
   %i.cb = load i64, ptr %i.ca, align 8, !tbaa !202
   %i.cc = call ptr @rb_check_typeddata(i64 noundef %i.cb, ptr noundef nonnull @autoload_data_type) #25 ; 3 uses
@@ -2559,8 +2565,10 @@ autoload_by_current.exit.i.peel:                  ; preds = %bb.ab
 bb.ac:                                            ; preds = %autoload_by_current.exit.i.peel
   %i.cj = getelementptr i8, ptr %i.bz, i64 48
   %i.ck = load i64, ptr %i.cj, align 8, !tbaa !205 ; 2 uses
-  %i.cl = icmp eq i64 %i.ck, 36
-  br i1 %i.cl, label %bb.ad, label %autoloading_const_entry.exit
+  %6 = icmp eq i64 %i.ck, 36
+  %i.cl = icmp eq ptr %i.bz, null
+  %or.cond110.peel = or i1 %i.cl, %6
+  br i1 %or.cond110.peel, label %bb.ad, label %autoloading_const_entry.exit
 
 bb.ad:                                            ; preds = %bb.y, %bb.z, %.thread.i.peel, %bb.ab, %autoload_by_current.exit.i.peel, %bb.ac
   %i.cm = call i64 @rb_autoload_load(i64 noundef %.042, i64 noundef %1) ; 0 uses

@@ -204,15 +204,19 @@ bb.d:                                             ; preds = %.lr.ph58
 
 .lr.ph58:                                         ; preds = %bb.c, %bb.d
   %.056 = phi ptr [ %.0, %bb.d ], [ %.054, %bb.c ] ; 2 uses
-  %i.i = load ptr, ptr %.056, align 8, !tbaa !26  ; 2 uses
+  %i.i = load ptr, ptr %.056, align 8, !tbaa !26  ; 3 uses
   %i.j = getelementptr i8, ptr %i.i, i64 952
   %.val = load ptr, ptr %i.j, align 8, !tbaa !112
   %i.k = getelementptr inbounds nuw i8, ptr %.val, i64 496
   %i.l = tail call i32 @g_strcmp0(ptr noundef nonnull %i.k, ptr noundef nonnull @.str.1) #17
   %.not.i46.not = icmp eq i32 %i.l, 0
-  br i1 %.not.i46.not, label %._crit_edge59.a, label %bb.d
+  br i1 %.not.i46.not, label %._crit_edge59, label %bb.d
 
-._crit_edge59.a:                                  ; preds = %.lr.ph58
+._crit_edge59:                                    ; preds = %.lr.ph58
+  %.not45 = icmp eq ptr %i.i, null
+  br i1 %.not45, label %.thread, label %._crit_edge59.a
+
+._crit_edge59.a:                                  ; preds = %._crit_edge59
   %i.m = load ptr, ptr %i.e, align 8, !tbaa !119
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 680 ; 2 uses
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !120
@@ -235,7 +239,7 @@ bb.f:                                             ; preds = %._crit_edge59.a
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.13) #17
   br label %bb.g
 
-.thread:                                          ; preds = %bb.b, %bb.d, %bb.c, %bb.a, %._crit_edge
+.thread:                                          ; preds = %bb.b, %bb.d, %bb.c, %bb.a, %._crit_edge, %._crit_edge59
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.14) #17
   br label %bb.g
 
@@ -638,13 +642,13 @@ bb.c:                                             ; preds = %._crit_edge
 
 .lr.ph56:                                         ; preds = %bb.c, %bb.d
   %.054 = phi ptr [ %i.r, %bb.d ], [ %i.l, %bb.c ] ; 2 uses
-  %i.m = load ptr, ptr %.054, align 8, !tbaa !26  ; 2 uses
+  %i.m = load ptr, ptr %.054, align 8, !tbaa !26  ; 3 uses
   %i.n = getelementptr i8, ptr %i.m, i64 952
   %.val = load ptr, ptr %i.n, align 8, !tbaa !112
   %i.o = getelementptr inbounds nuw i8, ptr %.val, i64 496
   %i.p = tail call i32 @g_strcmp0(ptr noundef nonnull %i.o, ptr noundef nonnull @.str) #17
   %.not.i46.not = icmp eq i32 %i.p, 0
-  br i1 %.not.i46.not, label %._crit_edge57.a, label %bb.d
+  br i1 %.not.i46.not, label %._crit_edge57, label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph56
   %i.q = getelementptr inbounds nuw i8, ptr %.054, i64 16
@@ -652,7 +656,11 @@ bb.d:                                             ; preds = %.lr.ph56
   %.not43 = icmp eq ptr %i.r, null
   br i1 %.not43, label %.thread, label %.lr.ph56
 
-._crit_edge57.a:                                  ; preds = %.lr.ph56
+._crit_edge57:                                    ; preds = %.lr.ph56
+  %.not45 = icmp eq ptr %i.m, null
+  br i1 %.not45, label %.thread, label %._crit_edge57.a
+
+._crit_edge57.a:                                  ; preds = %._crit_edge57
   %i.s = load ptr, ptr %i.h, align 8, !tbaa !119
   %i.t = getelementptr inbounds nuw i8, ptr %i.m, i64 680 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !120
@@ -675,7 +683,7 @@ bb.f:                                             ; preds = %._crit_edge57.a
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.17) #17
   br label %bb.g
 
-.thread:                                          ; preds = %bb.b, %bb.d, %bb.c, %bb.a, %._crit_edge
+.thread:                                          ; preds = %bb.b, %bb.d, %bb.c, %bb.a, %._crit_edge, %._crit_edge57
   tail call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.18) #17
   br label %bb.g
 
@@ -1078,7 +1086,7 @@ dt_iop_estimate_exp.exit:                         ; preds = %bb.f, %bb.g
   %.135.2.i = phi nsz float [ %i.ci, %bb.g ], [ %.135.1.i, %bb.f ]
   %.1.2.i = phi i32 [ %i.cj, %bb.g ], [ %.1.1.i, %bb.f ] ; 2 uses
   %.not.i = icmp eq i32 %.1.2.i, 0
-  %i.ck = uitofp nneg i32 %.1.2.i to float
+  %i.ck = uitofp reassoc nsz arcp contract afn nneg i32 %.1.2.i to float
   %i.cl = fdiv reassoc nsz arcp contract afn float %.135.2.i, %i.ck
   %.2.i = select nsz i1 %.not.i, float 1.000000e+00, float %i.cl
   store float 1.000000e+00, ptr %3, align 4, !tbaa !16
@@ -1168,7 +1176,7 @@ dt_iop_estimate_exp.exit.1:                       ; preds = %bb.o, %bb.n
   %.135.2.i.1 = phi nsz float [ %i.eg, %bb.o ], [ %.135.1.i.1, %bb.n ]
   %.1.2.i.1 = phi i32 [ %i.eh, %bb.o ], [ %.1.1.i.1, %bb.n ] ; 2 uses
   %.not.i.1 = icmp eq i32 %.1.2.i.1, 0
-  %i.ei = uitofp nneg i32 %.1.2.i.1 to float
+  %i.ei = uitofp reassoc nsz arcp contract afn nneg i32 %.1.2.i.1 to float
   %i.ej = fdiv reassoc nsz arcp contract afn float %.135.2.i.1, %i.ei
   %.2.i.1 = select nsz i1 %.not.i.1, float 1.000000e+00, float %i.ej
   store float 1.000000e+00, ptr %4, align 4, !tbaa !16
@@ -1259,7 +1267,7 @@ dt_iop_estimate_exp.exit.2:                       ; preds = %bb.w, %bb.v
   %.135.2.i.2 = phi nsz float [ %i.gf, %bb.w ], [ %.135.1.i.2, %bb.v ]
   %.1.2.i.2 = phi i32 [ %i.gg, %bb.w ], [ %.1.1.i.2, %bb.v ] ; 2 uses
   %.not.i.2 = icmp eq i32 %.1.2.i.2, 0
-  %i.gh = uitofp nneg i32 %.1.2.i.2 to float
+  %i.gh = uitofp reassoc nsz arcp contract afn nneg i32 %.1.2.i.2 to float
   %i.gi = fdiv reassoc nsz arcp contract afn float %.135.2.i.2, %i.gh
   %.2.i.2 = select nsz i1 %.not.i.2, float 1.000000e+00, float %i.gi
   store float 1.000000e+00, ptr %5, align 4, !tbaa !16

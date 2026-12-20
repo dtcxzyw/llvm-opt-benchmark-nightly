@@ -205,7 +205,7 @@ bb.gz:                                            ; preds = %.noexc462
 .lr.ph.i.i.i.i457:                                ; preds = %.lr.ph.i.i.i.i457.preheader, %"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS5_EESt6vectorIS8_SaIS8_EEEENS0_5__ops14_Val_comp_iterIZNS4_17AbstractionModule27rank_lemmas_by_circuit_sizeEvE3$_1EEEvT_T0_.exit.i.i.i.i"
   %.pre1253 = phi ptr [ %.pre12531255, %"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS5_EESt6vectorIS8_SaIS8_EEEENS0_5__ops14_Val_comp_iterIZNS4_17AbstractionModule27rank_lemmas_by_circuit_sizeEvE3$_1EEEvT_T0_.exit.i.i.i.i" ], [ %.pre1253.pre1254, %.lr.ph.i.i.i.i457.preheader ] ; 2 uses
   %.sroa.0.022.i.i.i.i = phi ptr [ %i.alx, %"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS5_EESt6vectorIS8_SaIS8_EEEENS0_5__ops14_Val_comp_iterIZNS4_17AbstractionModule27rank_lemmas_by_circuit_sizeEvE3$_1EEEvT_T0_.exit.i.i.i.i" ], [ %i.afr, %.lr.ph.i.i.i.i457.preheader ] ; 4 uses
-  %i.afs = load i64, ptr %.sroa.0.022.i.i.i.i, align 8, !tbaa !135
+  %i.afs = load i64, ptr %.sroa.0.022.i.i.i.i, align 8, !tbaa !135 ; 2 uses
   %i.aft = inttoptr i64 %i.afs to ptr             ; 4 uses
   store ptr null, ptr %.sroa.0.022.i.i.i.i, align 8, !tbaa !135
   %i.afu = getelementptr i8, ptr %i.aft, i64 16
@@ -453,7 +453,7 @@ common.resume.i.i.i.i.i:                          ; preds = %_ZNSt10_HashtableIN
   %.sink.i.i.i.i.i = phi ptr [ %i.agl, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i.i.i.i.i ], [ %i.agl, %bb.hm ], [ %i.ajg, %bb.ig ], [ %i.ajg, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i10.i.i.i.i.i ]
   %common.resume.op.i.i.i.i.i = phi { ptr, i32 } [ %i.ail, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i.i.i.i.i ], [ %i.aht, %bb.hm ], [ %i.ako, %bb.ig ], [ %i.alg, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i10.i.i.i.i.i ]
   call void @_ZdlPvm(ptr noundef nonnull %.sink.i.i.i.i.i, i64 noundef 24) #25
-  br label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i
+  br label %.body.i.i.i.i
 
 _ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i.i.i.i.i: ; preds = %.noexc.i.i.i.i
   %i.ail = landingpad { ptr, i32 }
@@ -738,10 +738,14 @@ _ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EEaSEO
 _ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.i.i.i.i: ; preds = %.loopexit.i.i9.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i
   %i.alp = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i
+  br label %.body.i.i.i.i
 
-_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i: ; preds = %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.i.i.i.i, %common.resume.i.i.i.i.i
-  %eh.lpad-body.i.i.i.i = phi { ptr, i32 } [ %i.alp, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.i.i.i.i ], [ %common.resume.op.i.i.i.i.i, %common.resume.i.i.i.i.i ]
+.body.i.i.i.i:                                    ; preds = %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.i.i.i.i, %common.resume.i.i.i.i.i
+  %eh.lpad-body.i.i.i.i = phi { ptr, i32 } [ %i.alp, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.i.i.i.i ], [ %common.resume.op.i.i.i.i.i, %common.resume.i.i.i.i.i ] ; 2 uses
+  %.not.i.i.i.i.i.i = icmp eq i64 %i.afs, 0
+  br i1 %.not.i.i.i.i.i.i, label %.body397, label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i
+
+_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i: ; preds = %.body.i.i.i.i
   %i.alq = load ptr, ptr %i.aft, align 8, !tbaa !42
   %i.alr = getelementptr inbounds nuw i8, ptr %i.alq, i64 8
   %i.als = load ptr, ptr %i.alr, align 8
@@ -945,8 +949,8 @@ _ZNSolsEPFRSoS_E.exit490:                         ; preds = %_ZStlsISt11char_tra
   call void @abort() #28
   unreachable
 
-.body397:                                         ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.iw, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i413, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i429, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i393, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i
-  %.pn163.pn.pn = phi { ptr, i32 } [ %eh.lpad-body.i.i.i.i, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i ], [ %i.acs, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i413 ], [ %i.adr, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i429 ], [ %i.anc, %bb.iw ], [ %i.abc, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i393 ], [ %lpad.loopexit.split-lp1749, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.body397:                                         ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.iw, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i413, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i429, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i393, %.body.i.i.i.i, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i
+  %.pn163.pn.pn = phi { ptr, i32 } [ %eh.lpad-body.i.i.i.i, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body.i.i.i.i ], [ %eh.lpad-body.i.i.i.i, %.body.i.i.i.i ], [ %i.adr, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i429 ], [ %i.anc, %bb.iw ], [ %i.abc, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i393 ], [ %i.acs, %_ZNSt10_HashtableIN4bzla4node4KindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i413 ], [ %lpad.loopexit.split-lp1749, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZNSt13unordered_mapIN4bzla8abstract9LemmaKindEmSt4hashIS2_ESt8equal_toIS2_ESaISt4pairIKS2_mEEED2Ev(ptr noundef nonnull align 8 dead_on_return(56) dereferenceable(56) %44) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %44) #24
   br label %bb.iy
@@ -1349,7 +1353,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt10uni
   %i.d = getelementptr i8, ptr %.val.i, i64 16
   %.val.val.i = load i32, ptr %i.d, align 8, !tbaa !131
   %i.e = call fastcc noundef zeroext i1 @"_ZZN4bzla8abstract17AbstractionModule27rank_lemmas_by_circuit_sizeEvENK3$_1clISt10unique_ptrINS0_16AbstractionLemmaESt14default_deleteIS5_EES8_EEDaRKT_RKT0_"(ptr noundef nonnull readonly align 8 dereferenceable(8) %3, i32 %.val.val.i, ptr noundef nonnull readonly align 8 dereferenceable(8) %0)
-  %i.f = load i64, ptr %.sroa.018.043, align 8, !tbaa !135
+  %i.f = load i64, ptr %.sroa.018.043, align 8, !tbaa !135 ; 2 uses
   %i.g = inttoptr i64 %i.f to ptr                 ; 5 uses
   store ptr null, ptr %.sroa.018.043, align 8, !tbaa !135
   br i1 %i.e, label %bb.c, label %bb.d
@@ -1463,7 +1467,7 @@ common.resume.i:                                  ; preds = %_ZNSt10_HashtableIN
   %.sink.i = phi ptr [ %i.bm, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i10.i ], [ %i.an, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i ]
   %common.resume.op.i = phi { ptr, i32 } [ %i.bq, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i10.i ], [ %i.ar, %_ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i ]
   tail call void @_ZdlPvm(ptr noundef nonnull %.sink.i, i64 noundef 24) #25
-  br label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body
+  br label %.body
 
 _ZNSt10_HashtableIN4bzla8abstract9LemmaKindESt4pairIKS2_mESaIS5_ENSt8__detail10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i.i: ; preds = %.noexc
   %i.ar = landingpad { ptr, i32 }
@@ -1560,14 +1564,21 @@ _ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EEaSEO
 _ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.a: ; preds = %.loopexit.i.i9.i, %.loopexit.i.i.i
   %i.by = landingpad { ptr, i32 }
           cleanup
-  br label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body
+  br label %.body
 
-_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body: ; preds = %common.resume.i, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.a
+.body:                                            ; preds = %common.resume.i, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.a
   %eh.lpad-body = phi { ptr, i32 } [ %i.by, %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.a ], [ %common.resume.op.i, %common.resume.i ]
+  %.not.i.i = icmp eq i64 %i.f, 0
+  br i1 %.not.i.i, label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i, label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body
+
+_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body: ; preds = %.body
   %i.bz = load ptr, ptr %i.g, align 8, !tbaa !42
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 8
   %i.cb = load ptr, ptr %i.ca, align 8
   tail call void %i.cb(ptr noundef nonnull align 8 dereferenceable(20) %i.g) #24, !inline_history !2091
+  br label %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i
+
+_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i: ; preds = %_ZNSt10unique_ptrIN4bzla8abstract16AbstractionLemmaESt14default_deleteIS2_EED2Ev.exit.i.body, %.body
   resume { ptr, i32 } %eh.lpad-body
 
 bb.l:                                             ; preds = %"_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN4bzla8abstract17AbstractionModule27rank_lemmas_by_circuit_sizeEvE3$_1EclISt10unique_ptrINS3_16AbstractionLemmaESt14default_deleteIS9_EENS_17__normal_iteratorIPSC_St6vectorISC_SaISC_EEEEEEbRT_T0_.exit.i"

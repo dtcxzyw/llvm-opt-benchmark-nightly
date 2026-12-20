@@ -205,24 +205,28 @@ bb.b:                                             ; preds = %bb.a
   %i.k = zext i16 %i.j to i32                     ; 3 uses
   %i.l = add nuw nsw i32 %i.k, 9                  ; 3 uses
   store i32 %i.l, ptr %i.b, align 4, !tbaa !56
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 1028
-  %2 = load i8, ptr %1, align 4, !tbaa !51
-  %.not.i132.a = icmp eq i8 %2, 0
-  br i1 %.not.i132.a, label %.thread, label %IsEncryptionOn.exit
+  %.not.i132.a = icmp eq ptr %0, null
+  br i1 %.not.i132.a, label %bb.c, label %1
 
-IsEncryptionOn.exit:                              ; preds = %bb.b
+1:                                                ; preds = %bb.b
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1028
+  %3 = load i8, ptr %2, align 4, !tbaa !51
+  %.not.i132 = icmp eq i8 %3, 0
+  br i1 %.not.i132, label %.thread, label %IsEncryptionOn.exit
+
+IsEncryptionOn.exit:                              ; preds = %1
   %.in.in.i = getelementptr inbounds nuw i8, ptr %0, i64 297
   %.in.i = load i8, ptr %.in.in.i, align 1, !tbaa !52
   %.not148 = icmp eq i8 %.in.i, 0
   br i1 %.not148, label %.thread, label %bb.c
 
-bb.c:                                             ; preds = %IsEncryptionOn.exit
+bb.c:                                             ; preds = %IsEncryptionOn.exit, %bb.b
   %i.m = add nuw nsw i32 %i.k, 111                ; 2 uses
   store i32 %i.m, ptr %i.b, align 4, !tbaa !56
   br label %.thread
 
-.thread:                                          ; preds = %IsEncryptionOn.exit, %bb.b, %bb.c
-  %i.n = phi i32 [ %i.l, %bb.b ], [ %i.m, %bb.c ], [ %i.l, %IsEncryptionOn.exit ] ; 3 uses
+.thread:                                          ; preds = %IsEncryptionOn.exit, %1, %bb.c
+  %i.n = phi i32 [ %i.m, %bb.c ], [ %i.l, %1 ], [ %i.l, %IsEncryptionOn.exit ] ; 3 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 1048
   store i8 1, ptr %i.o, align 8, !tbaa !272
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 408 ; 2 uses

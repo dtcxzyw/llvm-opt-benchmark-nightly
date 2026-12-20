@@ -204,25 +204,27 @@ bb.aj:                                            ; preds = %bb.ai
   %i.nj = fmul contract <4 x float> %i.ni, splat (float 2.550000e+02)
   %i.nk = fadd contract <4 x float> %i.nj, <float 5.000000e-01, float 5.000000e-01, float -0.000000e+00, float -0.000000e+00>
   %i.nl = fadd contract <4 x float> %i.nk, <float 1.280000e+02, float 1.280000e+02, float 5.000000e-01, float 5.000000e-01> ; 4 uses
-  %i.nm = fcmp contract olt <4 x float> %i.nl, zeroinitializer ; 3 uses
+  %i.nm = fcmp contract olt <4 x float> %i.nl, zeroinitializer ; 4 uses
+  %5 = extractelement <4 x i1> %i.nm, i64 3
+  %6 = extractelement <4 x i1> %i.nm, i64 2
   %i.nn = extractelement <4 x i1> %i.nm, i64 1
   %i.no = fcmp contract oge <4 x float> %i.nl, splat (float 2.550000e+02)
   %i.np = fcmp contract ogt <4 x float> %i.nl, splat (float 2.550000e+02)
   %i.nq = shufflevector <4 x i1> %i.np, <4 x i1> %i.no, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %i.nr = select <4 x i1> %i.nq, <4 x float> splat (float 2.550000e+02), <4 x float> %i.nl ; 3 uses
-  %5 = shufflevector <4 x float> %i.nr, <4 x float> poison, <2 x i32> <i32 2, i32 3>
-  %6 = fptoui <2 x float> %5 to <2 x i8>
-  %7 = shufflevector <4 x i1> %i.nm, <4 x i1> poison, <2 x i32> <i32 2, i32 3>
-  %8 = select <2 x i1> %7, <2 x i8> zeroinitializer, <2 x i8> %6 ; 2 uses
-  %9 = extractelement <2 x i8> %8, i64 1
-  store i8 %9, ptr %i.mx, align 1, !tbaa !55
+  %i.nr = select <4 x i1> %i.nq, <4 x float> splat (float 2.550000e+02), <4 x float> %i.nl ; 4 uses
+  %7 = extractelement <4 x float> %i.nr, i64 3
+  %spec.select799 = fptoui float %7 to i8
+  %8 = select i1 %5, i8 0, i8 %spec.select799
+  %9 = extractelement <4 x float> %i.nr, i64 2
+  %spec.select800 = fptoui float %9 to i8
+  %10 = select i1 %6, i8 0, i8 %spec.select800
+  store i8 %8, ptr %i.mx, align 1, !tbaa !55
   %i.ns = load i32, ptr %i.jc, align 8, !tbaa !10
   %i.nt = zext i32 %i.ns to i64
   %i.nu = mul nuw i64 %i.ji, %i.nt
   %i.nv = getelementptr inbounds nuw i8, ptr %.pre735, i64 %i.nu
   %i.nw = getelementptr inbounds nuw i8, ptr %i.nv, i64 %.0334530
   %i.nx = getelementptr inbounds nuw i8, ptr %i.nw, i64 1
-  %10 = extractelement <2 x i8> %8, i64 0
   store i8 %10, ptr %i.nx, align 1, !tbaa !55
   %i.ny = extractelement <4 x float> %i.nr, i64 1
   %i.nz = extractelement <4 x i1> %i.nm, i64 0

@@ -58,7 +58,7 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: nounwind uwtable
-define dso_local void @st_EntryCreate(ptr nofree noundef captures(none) %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 !guid !34 {
+define dso_local void @st_EntryCreate(ptr nofree noundef captures(address) %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 !guid !34 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
@@ -313,10 +313,12 @@ bb.r:                                             ; preds = %bb.p, %bb.q, %bb.o
 .critedge:                                        ; preds = %bb.r, %bb.g
   %.1.val = phi ptr [ %.0.val91, %bb.g ], [ %.0.val, %bb.r ]
   %.063.lcssa = phi ptr [ undef, %bb.g ], [ %.472, %bb.r ]
-  %.0.lcssa = phi ptr [ %0, %bb.g ], [ %.221.i73, %bb.r ] ; 2 uses
+  %.0.lcssa = phi ptr [ %0, %bb.g ], [ %.221.i73, %bb.r ] ; 3 uses
   %i.ce = load i32, ptr @cont_BINDINGS, align 4
   %i.cf = icmp eq i32 %i.ce, 0
-  br i1 %i.cf, label %bb.s, label %.critedge.thread
+  %4 = icmp ne ptr %.0.lcssa, null
+  %or.cond = and i1 %4, %i.cf
+  br i1 %or.cond, label %bb.s, label %.critedge.thread
 
 bb.s:                                             ; preds = %.critedge
   %i.cg = getelementptr i8, ptr %.0.lcssa, i64 16

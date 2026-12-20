@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 .thread:                                          ; preds = %_ZN3npy8npy_dataIfED2Ev.exit, %bb.e, %bb.d, %bb.c
-  %i.ae = phi ptr [ %i.o, %bb.e ], [ %i.o, %bb.d ], [ %i.o, %bb.c ], [ null, %_ZN3npy8npy_dataIfED2Ev.exit ] ; 4 uses
+  %i.ae = phi ptr [ %i.o, %bb.e ], [ %i.o, %bb.d ], [ %i.o, %bb.c ], [ null, %_ZN3npy8npy_dataIfED2Ev.exit ] ; 5 uses
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !164 ; 2 uses
   %i.ah = load ptr, ptr %1, align 8, !tbaa !124   ; 17 uses
@@ -390,7 +390,7 @@ bb.aa:                                            ; preds = %bb.x
 _ZN4ncnn3MatD2Ev.exit71:                          ; preds = %bb.v, %_ZN4ncnn3MatD2Ev.exit72, %bb.x, %bb.y, %bb.z
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #20
-  br label %.thread243
+  br label %13
 
 bb.ab:                                            ; preds = %bb.m
   %i.co = landingpad { ptr, i32 }
@@ -617,7 +617,7 @@ bb.be:                                            ; preds = %bb.bb
 _ZN4ncnn3MatD2Ev.exit67:                          ; preds = %bb.az, %_ZN4ncnn3MatD2Ev.exit68, %bb.bb, %bb.bc, %bb.bd
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #20
-  br label %.thread243
+  br label %13
 
 bb.bf:                                            ; preds = %bb.aq
   %i.ff = landingpad { ptr, i32 }
@@ -848,7 +848,7 @@ bb.ci:                                            ; preds = %bb.cf
 _ZN4ncnn3MatD2Ev.exit63:                          ; preds = %bb.cd, %_ZN4ncnn3MatD2Ev.exit64, %bb.cf, %bb.cg, %bb.ch
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #20
-  br label %.thread243
+  br label %13
 
 bb.cj:                                            ; preds = %bb.bu
   %i.ia = landingpad { ptr, i32 }
@@ -1083,7 +1083,7 @@ bb.dm:                                            ; preds = %bb.dj
 _ZN4ncnn3MatD2Ev.exit59:                          ; preds = %bb.dh, %_ZN4ncnn3MatD2Ev.exit60, %bb.dj, %bb.dk, %bb.dl
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #20
-  br label %.thread243
+  br label %13
 
 bb.dn:                                            ; preds = %bb.cy
   %i.kz = landingpad { ptr, i32 }
@@ -1191,16 +1191,19 @@ _ZN4ncnn3MatD2Ev.exit:                            ; preds = %bb.dw, %bb.dv, %bb.
   %i.mc = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.md = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i64 0, ptr %i.md, align 8, !tbaa !135
-  %.not.i.i.i = icmp eq ptr %i.ae, null
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %0, i8 0, i64 28, i1 false), !tbaa !51
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.mc, i8 0, i64 28, i1 false), !tbaa !51
+  br label %13
+
+13:                                               ; preds = %._crit_edge.thread, %_ZN4ncnn3MatD2Ev.exit59, %_ZN4ncnn3MatD2Ev.exit63, %_ZN4ncnn3MatD2Ev.exit67, %_ZN4ncnn3MatD2Ev.exit71
+  %.not.i.i.i = icmp eq ptr %i.ae, null
   br i1 %.not.i.i.i, label %_ZNSt6vectorImSaImEED2Ev.exit, label %.thread243
 
-.thread243:                                       ; preds = %_ZN4ncnn3MatD2Ev.exit71, %_ZN4ncnn3MatD2Ev.exit67, %_ZN4ncnn3MatD2Ev.exit63, %_ZN4ncnn3MatD2Ev.exit59, %._crit_edge.thread
+.thread243:                                       ; preds = %13
   call void @_ZdlPv(ptr noundef nonnull %i.ae) #37
   br label %_ZNSt6vectorImSaImEED2Ev.exit
 
-_ZNSt6vectorImSaImEED2Ev.exit:                    ; preds = %._crit_edge.thread, %.thread243
+_ZNSt6vectorImSaImEED2Ev.exit:                    ; preds = %13, %.thread243
   %i.me = load ptr, ptr %i.f, align 8, !tbaa !141 ; 2 uses
   %.not.i.i.i.i167 = icmp eq ptr %i.me, null
   br i1 %.not.i.i.i.i167, label %_ZNSt6vectorImSaImEED2Ev.exit.i168, label %bb.ec
@@ -1222,13 +1225,17 @@ _ZN3npy8npy_dataIfED2Ev.exit170:                  ; preds = %_ZNSt6vectorImSaImE
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   ret void
 
-bb.ee:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit69, %_ZN4ncnn3MatD2Ev.exit65, %_ZN4ncnn3MatD2Ev.exit61, %_ZN4ncnn3MatD2Ev.exit
-  %.pn53.pn = phi { ptr, i32 } [ %.pn53, %_ZN4ncnn3MatD2Ev.exit69 ], [ %.pn51, %_ZN4ncnn3MatD2Ev.exit65 ], [ %.pn49, %_ZN4ncnn3MatD2Ev.exit61 ], [ %.pn, %_ZN4ncnn3MatD2Ev.exit ]
+bb.ee:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit, %_ZN4ncnn3MatD2Ev.exit61, %_ZN4ncnn3MatD2Ev.exit65, %_ZN4ncnn3MatD2Ev.exit69
+  %.pn53.pn = phi { ptr, i32 } [ %.pn53, %_ZN4ncnn3MatD2Ev.exit69 ], [ %.pn51, %_ZN4ncnn3MatD2Ev.exit65 ], [ %.pn49, %_ZN4ncnn3MatD2Ev.exit61 ], [ %.pn, %_ZN4ncnn3MatD2Ev.exit ] ; 2 uses
+  %.not.i.i.i171 = icmp eq ptr %i.ae, null
+  br i1 %.not.i.i.i171, label %_ZNSt6vectorImSaImEED2Ev.exit172, label %14
+
+14:                                               ; preds = %bb.ee
   call void @_ZdlPv(ptr noundef nonnull %i.ae) #37
   br label %_ZNSt6vectorImSaImEED2Ev.exit172
 
-_ZNSt6vectorImSaImEED2Ev.exit172:                 ; preds = %bb.i, %bb.ee, %bb.f
-  %.merged = phi { ptr, i32 } [ %i.s, %bb.f ], [ %i.as, %bb.i ], [ %.pn53.pn, %bb.ee ]
+_ZNSt6vectorImSaImEED2Ev.exit172:                 ; preds = %bb.i, %bb.ee, %14, %bb.f
+  %.merged = phi { ptr, i32 } [ %i.s, %bb.f ], [ %i.as, %bb.i ], [ %.pn53.pn, %bb.ee ], [ %.pn53.pn, %14 ]
   call void @_ZN3npy8npy_dataIfED2Ev(ptr noundef nonnull align 8 dead_on_return(49) dereferenceable(49) %3) #20
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   resume { ptr, i32 } %.merged

@@ -205,19 +205,25 @@ vector.memcheck:                                  ; preds = %bb.b
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.e, 4611686018427387900      ; 4 uses
   %i.k = add i64 %.sroa.5.0.copyload, %n.vec      ; 2 uses
-  %i.l = load float, ptr %.sroa.8.0.copyload, align 4, !dbg !67750, !alias.scope !67729, !noalias !67730
+  %i.l = load float, ptr %.sroa.8.0.copyload, align 4, !dbg !67750, !alias.scope !67729, !noalias !67730 ; 3 uses
   %i.m = insertelement <2 x float> poison, float %i.l, i64 0, !dbg !67751
-  %3 = shufflevector <2 x float> %i.m, <2 x float> poison, <4 x i32> zeroinitializer
+  %3 = shufflevector <2 x float> %i.m, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 poison, i32 poison>
   %i.n = getelementptr [4 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body, !dbg !67749
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ], !dbg !67749 ; 3 uses
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %index, !dbg !67752
-  %wide.load = load <4 x float>, ptr %i.o, align 4, !dbg !67753, !alias.scope !67732, !noalias !67733
+  %wide.load = load <4 x float>, ptr %i.o, align 4, !dbg !67753, !alias.scope !67732, !noalias !67733 ; 3 uses
+  %4 = extractelement <4 x float> %wide.load, i64 2
+  %5 = tail call float @llvm.pow.f32(float %4, float %i.l), !dbg !67751
+  %6 = extractelement <4 x float> %wide.load, i64 3
+  %7 = tail call float @llvm.pow.f32(float %6, float %i.l), !dbg !67751
   %i.p = tail call <4 x float> @llvm.pow.v4f32(<4 x float> %wide.load, <4 x float> %3)
+  %8 = insertelement <4 x float> %i.p, float %5, i64 2
+  %9 = insertelement <4 x float> %8, float %7, i64 3
   %i.q = getelementptr [4 x i8], ptr %i.n, i64 %index, !dbg !67754
-  store <4 x float> %i.p, ptr %i.q, align 4, !dbg !67755, !alias.scope !67734, !noalias !67735
+  store <4 x float> %9, ptr %i.q, align 4, !dbg !67755, !alias.scope !67734, !noalias !67735
   %index.next = add nuw i64 %index, 4, !dbg !67749 ; 2 uses
   %i.r = icmp eq i64 %index.next, %n.vec, !dbg !67756
   br i1 %i.r, label %middle.block, label %vector.body, !dbg !67756, !llvm.loop !67717

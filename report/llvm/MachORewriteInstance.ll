@@ -205,7 +205,8 @@ _ZN4llvm5ErrorD2Ev.exit:
 _ZNSt10unique_ptrIN4llvm4bolt20MachORewriteInstanceESt14default_deleteIS2_EED2Ev.exit.thread: ; preds = %_ZN4llvm5ErrorD2Ev.exit
   %i.e = and i8 %i.d, -2
   store i8 %i.e, ptr %i.c, align 8
-  store ptr %i.a, ptr %0, align 8, !tbaa !33
+  %5 = ptrtoint ptr %i.a to i64
+  store i64 %5, ptr %0, align 8, !tbaa !33
   br label %_ZN4llvm5ErrorD2Ev.exit1
 
 _ZNSt10unique_ptrIN4llvm4bolt20MachORewriteInstanceESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN4llvm5ErrorD2Ev.exit

@@ -204,14 +204,16 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %cf_scache_session_remove.exit
   %.08 = phi ptr [ %i.d, %cf_scache_session_remove.exit ], [ %i.b, %bb.a ] ; 2 uses
-  %i.c = tail call ptr @Curl_node_elem(ptr noundef nonnull %.08) #8 ; 6 uses
+  %i.c = tail call ptr @Curl_node_elem(ptr noundef nonnull %.08) #8 ; 7 uses
   %i.d = tail call ptr @Curl_node_next(ptr noundef nonnull %.08) #8 ; 2 uses
   %i.e = getelementptr i8, ptr %i.c, i64 16
   %.val = load i64, ptr %i.e, align 8, !tbaa !30  ; 2 uses
-  %2 = icmp sgt i64 %.val, 0
-  %3 = icmp slt i64 %.val, %1
-  %spec.select.i = and i1 %2, %3
-  br i1 %spec.select.i, label %bb.b, label %cf_scache_session_remove.exit
+  %2 = icmp slt i64 %.val, 1
+  %3 = icmp sge i64 %.val, %1
+  %spec.select.i.not9 = or i1 %2, %3
+  %.not.i.i = icmp eq ptr %i.c, null
+  %or.cond = select i1 %spec.select.i.not9, i1 true, i1 %.not.i.i
+  br i1 %or.cond, label %cf_scache_session_remove.exit, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 64 ; 2 uses

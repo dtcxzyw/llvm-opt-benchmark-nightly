@@ -202,7 +202,12 @@ bb.a:
   tail call void @_ZN8facebook6hermes3cdp7message8debugger19ResumedNotificationC2Ev(ptr noundef nonnull align 8 dereferenceable(40) %i.a), !noalias !2929
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.c = tail call noundef zeroext i1 @_ZN8facebook6hermes3cdp7message6assignINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEA7_cEEbRT_PKN6hermes6parser10JSONObjectERKT0_(ptr noundef nonnull align 8 dereferenceable(32) %i.b, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(7) @.str.38)
-  br i1 %i.c, label %_ZNSt10unique_ptrIN8facebook6hermes3cdp7message8debugger19ResumedNotificationESt14default_deleteIS5_EED2Ev.exit, label %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i
+  br i1 %i.c, label %.thread, label %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i
+
+.thread:                                          ; preds = %bb.a
+  %2 = ptrtoint ptr %i.a to i64
+  %3 = bitcast i64 %2 to b64
+  br label %_ZNSt10unique_ptrIN8facebook6hermes3cdp7message8debugger19ResumedNotificationESt14default_deleteIS5_EED2Ev.exit
 
 _ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i: ; preds = %bb.a
   %i.d = load ptr, ptr %i.a, align 8, !tbaa !541
@@ -211,9 +216,9 @@ _ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificati
   tail call void %i.f(ptr noundef nonnull align 8 dereferenceable(40) %i.a) #21, !inline_history !2927
   br label %_ZNSt10unique_ptrIN8facebook6hermes3cdp7message8debugger19ResumedNotificationESt14default_deleteIS5_EED2Ev.exit
 
-_ZNSt10unique_ptrIN8facebook6hermes3cdp7message8debugger19ResumedNotificationESt14default_deleteIS5_EED2Ev.exit: ; preds = %bb.a, %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i
-  %.sink = phi ptr [ null, %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i ], [ %i.a, %bb.a ]
-  store ptr %.sink, ptr %0, align 8, !tbaa !2931
+_ZNSt10unique_ptrIN8facebook6hermes3cdp7message8debugger19ResumedNotificationESt14default_deleteIS5_EED2Ev.exit: ; preds = %.thread, %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i
+  %.sink = phi b64 [ %3, %.thread ], [ 0, %_ZNKSt14default_deleteIN8facebook6hermes3cdp7message8debugger19ResumedNotificationEEclEPS5_.exit.i ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !2931
   ret void
 }
 

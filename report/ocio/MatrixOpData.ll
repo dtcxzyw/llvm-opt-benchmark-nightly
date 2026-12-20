@@ -205,7 +205,7 @@ _ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i: ; preds = %bb.b
   %.pre-phi73 = phi i64 [ %.pre72, %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i ], [ %i.f, %bb.a ]
   %.pre-phi = phi i64 [ %.pre71, %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i ], [ %i.e, %bb.a ]
   %i.j = phi ptr [ %.pre, %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i ], [ %i.d, %bb.a ] ; 2 uses
-  %i.k = phi ptr [ %i.i, %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i ], [ null, %bb.a ] ; 60 uses
+  %i.k = phi ptr [ %i.i, %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i ], [ null, %bb.a ] ; 61 uses
   %i.l = sub i64 %.pre-phi, %.pre-phi73           ; 3 uses
   %i.m = icmp sgt i64 %i.l, 8
   br i1 %i.m, label %bb.c, label %bb.d, !prof !49
@@ -608,8 +608,8 @@ begin_hunk_1_@_ZNK16OpenColorIO_v2_512MatrixOpData11MatrixArray5innerERKS1_:bb.a
   %i.ks = getelementptr inbounds nuw i8, ptr %i.al, i64 120
   store double %i.kr, ptr %i.ks, align 8, !tbaa !26
   tail call void @_ZdlPvm(ptr noundef nonnull %i.z, i64 noundef %i.v) #28, !inline_history !46
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef %i.g) #28, !inline_history !46
-  ret void
+  %.not.i.i.i.i43 = icmp eq ptr %i.k, null
+  br i1 %.not.i.i.i.i43, label %_ZN16OpenColorIO_v2_56ArrayTIdED2Ev.exit44, label %3
 
 bb.j:                                             ; preds = %_ZNSt15__new_allocatorIdE8allocateEmPKv.exit.i.i.i.i.i.i37, %.noexc.i.i.i.i39
   %i.kt = landingpad { ptr, i32 }
@@ -620,6 +620,13 @@ bb.k:                                             ; preds = %_ZN16OpenColorIO_v2
   %i.ku = landingpad { ptr, i32 }
           cleanup
   br label %.body
+
+3:                                                ; preds = %.preheader60.preheader
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef %i.g) #28, !inline_history !46
+  br label %_ZN16OpenColorIO_v2_56ArrayTIdED2Ev.exit44
+
+_ZN16OpenColorIO_v2_56ArrayTIdED2Ev.exit44:       ; preds = %.preheader60.preheader, %3
+  ret void
 
 .body:                                            ; preds = %bb.k, %_ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpData11MatrixArrayESaIvELN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit9.i.i.i.i
   %.pn = phi { ptr, i32 } [ %i.am, %_ZNSt15__allocated_ptrISaISt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpData11MatrixArrayESaIvELN9__gnu_cxx12_Lock_policyE2EEEED2Ev.exit9.i.i.i.i ], [ %i.ku, %bb.k ] ; 2 uses

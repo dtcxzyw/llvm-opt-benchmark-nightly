@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.15.0.i = load i8, ptr %i.g, align 8, !range !8, !alias.scope !89, !noundef !5
   %.sroa.15.48.insert.ext.i = zext nneg i8 %.sroa.15.0.i to i64
   %.sroa.021.0.i = load ptr, ptr %.sroa.021.0.in.i, align 8, !alias.scope !89, !nonnull !5, !align !11, !noundef !5
-  %.sroa.3.0.i = load ptr, ptr %i.j, align 8, !alias.scope !89, !nonnull !5, !noundef !5
+  %.sroa.3.055.i = load b64, ptr %i.j, align 8, !alias.scope !89, !noundef !5
   %.sroa.522.0.i = load i64, ptr %i.i, align 8, !alias.scope !89, !noundef !5
   %.sroa.723.0.i = load i8, ptr %i.h, align 8, !range !8, !alias.scope !89, !noundef !5
   %i.k = sub nuw i64 %.sroa.12.0.i, %2
@@ -217,6 +217,7 @@ bb.e:                                             ; preds = %bb.c
   %i.s = load i64, ptr %i.r, align 8, !alias.scope !91, !noundef !5
   %i.t = getelementptr inbounds nuw i8, ptr %5, i64 48
   %.val.i1.i = load i8, ptr %i.t, align 8, !range !8, !alias.scope !91, !noundef !5
+  %7 = bitcast i64 %4 to b64
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.u = load <2 x ptr>, ptr %5, align 8, !alias.scope !92
   store <2 x ptr> %i.u, ptr %.sroa.6.0..sroa_idx, align 8
@@ -233,7 +234,7 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 72
   store ptr %.sroa.021.0.i, ptr %.sroa.7.0..sroa_idx, align 8
   %.sroa.7.sroa.0.sroa.5.0..sroa.7.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store ptr %.sroa.3.0.i, ptr %.sroa.7.sroa.0.sroa.5.0..sroa.7.0..sroa_idx.sroa_idx, align 8
+  store b64 %.sroa.3.055.i, ptr %.sroa.7.sroa.0.sroa.5.0..sroa.7.0..sroa_idx.sroa_idx, align 8
   %.sroa.7.sroa.0.sroa.6.0..sroa.7.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 88
   store i64 %.sroa.522.0.i, ptr %.sroa.7.sroa.0.sroa.6.0..sroa.7.0..sroa_idx.sroa_idx, align 8
   %.sroa.7.sroa.0.sroa.7.0..sroa.7.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 96
@@ -249,10 +250,10 @@ bb.e:                                             ; preds = %bb.c
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %.sink64 = phi i64 [ 17, %bb.d ], [ %4, %bb.e ]
+  %.sink64 = phi b64 [ bitcast (ptr inttoptr (i64 17 to ptr) to b64), %bb.d ], [ %7, %bb.e ]
   %.sink = phi i64 [ %i.f, %bb.d ], [ %6, %bb.e ]
   %.sroa.07.0.i.sink = phi i8 [ 2, %bb.d ], [ %.sroa.07.0.i, %bb.e ]
-  store i64 %.sink64, ptr %0, align 8
+  store b64 %.sink64, ptr %0, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sink, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 132

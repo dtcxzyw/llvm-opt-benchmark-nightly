@@ -205,10 +205,9 @@ bb.a:
   call void @_RINvXs3s_NtNtCs1gOyXocuPRE_10serde_core2de5implsINtNtCs6Po7BT7Nknu_5alloc4sync3ArcSTaIBL_NtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEEENtB9_11Deserialize11deserializeQINtNtCseqDwI8vvjGQ_10serde_json2de12DeserializerINtNtB2L_4read6IoReadRShEEECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(104) %1)
   %i.b = load ptr, ptr %i.a, align 8, !noundef !55
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8
-  %.sink1 = ptrtoint ptr %2 to i64
+  %2 = load b64, ptr %i.c, align 8, !noundef !55
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink1, ptr %i.d, align 8
+  store b64 %2, ptr %i.d, align 8
   store ptr %i.b, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -222,10 +221,9 @@ bb.a:
   call void @_RINvXs3s_NtNtCs1gOyXocuPRE_10serde_core2de5implsINtNtCs6Po7BT7Nknu_5alloc4sync3ArcSTaIBL_NtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEEENtB9_11Deserialize11deserializeQINtNtCseqDwI8vvjGQ_10serde_json2de12DeserializerNtNtB2L_4read9SliceReadEECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
   %i.b = load ptr, ptr %i.a, align 8, !noundef !55
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8
-  %.sink1 = ptrtoint ptr %2 to i64
+  %2 = load b64, ptr %i.c, align 8, !noundef !55
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink1, ptr %i.d, align 8
+  store b64 %2, ptr %i.d, align 8
   store ptr %i.b, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -239,10 +237,9 @@ bb.a:
   call void @_RINvXs3s_NtNtCs1gOyXocuPRE_10serde_core2de5implsINtNtCs6Po7BT7Nknu_5alloc4sync3ArcSIBL_NtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEENtB9_11Deserialize11deserializeQINtNtCseqDwI8vvjGQ_10serde_json2de12DeserializerINtNtB2I_4read6IoReadRShEEECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(104) %1)
   %i.b = load ptr, ptr %i.a, align 8, !noundef !55
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8
-  %.sink1 = ptrtoint ptr %2 to i64
+  %2 = load b64, ptr %i.c, align 8, !noundef !55
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink1, ptr %i.d, align 8
+  store b64 %2, ptr %i.d, align 8
   store ptr %i.b, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -256,10 +253,9 @@ bb.a:
   call void @_RINvXs3s_NtNtCs1gOyXocuPRE_10serde_core2de5implsINtNtCs6Po7BT7Nknu_5alloc4sync3ArcSIBL_NtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEENtB9_11Deserialize11deserializeQINtNtCseqDwI8vvjGQ_10serde_json2de12DeserializerNtNtB2I_4read9SliceReadEECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(64) %1)
   %i.b = load ptr, ptr %i.a, align 8, !noundef !55
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = load ptr, ptr %i.c, align 8
-  %.sink1 = ptrtoint ptr %2 to i64
+  %2 = load b64, ptr %i.c, align 8, !noundef !55
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink1, ptr %i.d, align 8
+  store b64 %2, ptr %i.d, align 8
   store ptr %i.b, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void
@@ -662,13 +658,17 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false), !noalias !26831
   tail call void @llvm.experimental.noalias.scope.decl(metadata !26834)
   %i.d = call { i64, ptr } @_RINvXs2_NtNtCseqDwI8vvjGQ_10serde_json5value2deNtB8_5ValueNtNtCs1gOyXocuPRE_10serde_core2de12Deserializer15deserialize_i64NtNvXsU_NtBW_5implsxNtBW_11Deserialize11deserialize16PrimitiveVisitorECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 captures(address) dereferenceable(32) %i.a), !noalias !26835 ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %spec.select.i.i = add i64 %i.e, 1
-  %2 = extractvalue { i64, ptr } %i.d, 1
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.d, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.e to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.i.a to b64
+  %.sink2.i.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i.i = add i64 %i.e, 1
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.i.a, ptr %i.f, align 8, !alias.scope !26836
-  store i64 %spec.select.i.i, ptr %0, align 8, !alias.scope !26836
+  store b64 %.sink2.i.i, ptr %i.f, align 8, !alias.scope !26836
+  store i64 %.sink.i.i, ptr %0, align 8, !alias.scope !26836
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !26833
   br label %_RINvXs2_NtNtCseqDwI8vvjGQ_10serde_json5value2deNtB8_5ValueNtNtCs1gOyXocuPRE_10serde_core2de12Deserializer18deserialize_optionINtNtBW_5impls13OptionVisitorxEECs14kWLkQVSKO_14deltalake_core.exit
 
@@ -711,12 +711,16 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   call void @llvm.experimental.noalias.scope.decl(metadata !26849)
   %i.l = call { i64, ptr } @_RINvXs5_NtCseqDwI8vvjGQ_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs1gOyXocuPRE_10serde_core2de12Deserializer15deserialize_i64NtNvXsU_NtB1l_5implsxNtB1l_11Deserialize11deserialize16PrimitiveVisitorECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(64) %1), !noalias !26850 ; 2 uses
-  %i.m = extractvalue { i64, ptr } %i.l, 0
-  %spec.select.i.i = add i64 %i.m, 1
-  %2 = extractvalue { i64, ptr } %i.l, 1
+  %i.m = extractvalue { i64, ptr } %i.l, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.l, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.m to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.i.a to b64
+  %.sink2.i.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i.i = add i64 %i.m, 1
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.i.a, ptr %i.n, align 8, !alias.scope !26850
+  store b64 %.sink2.i.i, ptr %i.n, align 8, !alias.scope !26850
   br label %_RINvXs5_NtCseqDwI8vvjGQ_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs1gOyXocuPRE_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorxEECs14kWLkQVSKO_14deltalake_core.exit
 
 bb.e:                                             ; preds = %bb.c
@@ -735,7 +739,7 @@ bb.f:                                             ; preds = %bb.e, %bb.b
   br label %_RINvXs5_NtCseqDwI8vvjGQ_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs1gOyXocuPRE_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorxEECs14kWLkQVSKO_14deltalake_core.exit
 
 _RINvXs5_NtCseqDwI8vvjGQ_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs1gOyXocuPRE_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorxEECs14kWLkQVSKO_14deltalake_core.exit: ; preds = %bb.d, %bb.e, %bb.f
-  %.sink9.i = phi i64 [ 2, %bb.f ], [ %spec.select.i.i, %bb.d ], [ 0, %bb.e ]
+  %.sink9.i = phi i64 [ 2, %bb.f ], [ %.sink.i.i, %bb.d ], [ 0, %bb.e ]
   store i64 %.sink9.i, ptr %0, align 8, !alias.scope !26846
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !26848
   ret void

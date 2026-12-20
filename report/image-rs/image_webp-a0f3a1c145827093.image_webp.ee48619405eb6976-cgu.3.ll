@@ -205,14 +205,14 @@ bb.fo:                                            ; preds = %bb.fl
 
 _RNvXs3_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter14ChunksExactMuthEINtBZ_11ChunksExacthEEINtB5_7ZipImplBW_B1z_E4nextCsksn9slvsHfS_10image_webp.exit.i110: ; preds = %bb.fn, %bb.gq
   %i.agk = phi i64 [ %i.air, %bb.gq ], [ %i.agh, %bb.fn ] ; 3 uses
-  %i.agl = phi <4 x i8> [ %i.aiq, %bb.gq ], [ %i.age, %bb.fn ] ; 4 uses
+  %i.agl = phi <4 x i8> [ %i.aiq, %bb.gq ], [ %i.age, %bb.fn ] ; 5 uses
   %i.agm = phi <4 x i8> [ %i.aix, %bb.gq ], [ %i.agf, %bb.fn ]
   %i.agn = zext <4 x i8> %i.agm to <4 x i16>
   %i.ago = zext <4 x i8> %i.agl to <4 x i16>      ; 2 uses
   %i.agp = add nuw i64 %i.agk, 1
   store i64 %i.agp, ptr %i.cf, align 8, !alias.scope !331, !noalias !325
   %i.agq = call { ptr, i64 } @_RNvXs1y_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_14ChunksExactMuthENtNtNtNtBa_4iter6traits8iterator8Iterator24___iterator_get_uncheckedCsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.q, i64 noundef %i.agk), !noalias !332 ; 2 uses
-  %i.agr = extractvalue { ptr, i64 } %i.agq, 0    ; 11 uses
+  %i.agr = extractvalue { ptr, i64 } %i.agq, 0    ; 12 uses
   %i.ags = extractvalue { ptr, i64 } %i.agq, 1    ; 9 uses
   %i.agt = call { ptr, i64 } @_RNvXs1q_NtNtCsj6eKBz9Db1c_4core5slice4iterINtB6_11ChunksExacthENtNtNtNtBa_4iter6traits8iterator8Iterator24___iterator_get_uncheckedCsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.ch, i64 noundef %i.agk), !noalias !332 ; 2 uses
   %i.agu = extractvalue { ptr, i64 } %i.agt, 0    ; 5 uses
@@ -369,15 +369,17 @@ bb.gn:                                            ; preds = %bb.gk
 
 bb.go:                                            ; preds = %bb.gm
   %i.aio = getelementptr inbounds nuw i8, ptr %i.agr, i64 2
-  %8 = load <2 x i8>, ptr %i.aio, align 1
-  %9 = shufflevector <4 x i8> %i.agl, <4 x i8> poison, <2 x i32> <i32 2, i32 3>
-  %10 = add <2 x i8> %8, %9                       ; 2 uses
+  %8 = load i8, ptr %i.aio, align 1, !noundef !5
+  %9 = extractelement <4 x i8> %i.agl, i64 2
+  %10 = add i8 %8, %9
+  %11 = getelementptr inbounds nuw i8, ptr %i.agr, i64 3
+  %12 = load i8, ptr %11, align 1, !noundef !5
+  %i.aip = extractelement <4 x i8> %i.agl, i64 3
+  %13 = add i8 %12, %i.aip
   store i8 %i.aii, ptr %i.p, align 1, !noalias !325
   store i8 %i.aim, ptr %i.cl, align 1, !noalias !325
-  %i.aip = extractelement <2 x i8> %10, i64 0
-  store i8 %i.aip, ptr %i.cm, align 1, !noalias !325
-  %11 = extractelement <2 x i8> %10, i64 1
-  store i8 %11, ptr %i.cn, align 1, !noalias !325
+  store i8 %10, ptr %i.cm, align 1, !noalias !325
+  store i8 %13, ptr %i.cn, align 1, !noalias !325
   call void @_RINvNtCsj6eKBz9Db1c_4core5slice20copy_from_slice_implhECsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull %i.agr, i64 noundef %i.ags, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.p, i64 noundef 4, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @125)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !325
   br label %bb.gq

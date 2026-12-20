@@ -204,10 +204,14 @@ bb.a:
   %.val4 = load i64, ptr %i.b, align 8, !tbaa !537
   %i.c = and i64 %.val4, 536870912
   %i.d = icmp ne i64 %i.c, 0                      ; 2 uses
-  br i1 %i.d, label %bb.b, label %bb.d
+  br i1 %i.d, label %6, label %bb.d
 
-bb.b:                                             ; preds = %bb.a
+6:                                                ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
+  %.not.i.i.i = icmp eq ptr %1, null
+  br i1 %.not.i.i.i, label %_ZN8nanobind6borrowINS_6kwargsEEET_NS_6handleE.exit, label %bb.b
+
+bb.b:                                             ; preds = %6
   %i.e = load i32, ptr %1, align 8, !tbaa !16
   %i.f = add i32 %i.e, 1                          ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
@@ -217,7 +221,7 @@ bb.c:                                             ; preds = %bb.b
   store i32 %i.f, ptr %1, align 8, !tbaa !16
   br label %_ZN8nanobind6borrowINS_6kwargsEEET_NS_6handleE.exit
 
-_ZN8nanobind6borrowINS_6kwargsEEET_NS_6handleE.exit: ; preds = %bb.c, %bb.b
+_ZN8nanobind6borrowINS_6kwargsEEET_NS_6handleE.exit: ; preds = %bb.c, %bb.b, %6
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   %i.h = load ptr, ptr %0, align 8, !tbaa !23
   store ptr %i.h, ptr %4, align 8, !tbaa !23

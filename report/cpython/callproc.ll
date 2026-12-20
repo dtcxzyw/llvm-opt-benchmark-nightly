@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.c, label %Py_XDECREF.exit14, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = call ptr @PyErr_GetRaisedException() #10 ; 5 uses
+  %i.d = call ptr @PyErr_GetRaisedException() #10 ; 6 uses
   %i.e = getelementptr i8, ptr %i.d, i64 8
   %.val = load ptr, ptr %i.e, align 8, !tbaa !123
   %i.f = call ptr @PyType_GetName(ptr noundef %.val) #10 ; 2 uses
@@ -217,14 +217,14 @@ bb.c:                                             ; preds = %bb.b
   call void @PyUnicode_AppendAndDel(ptr noundef nonnull %i.a, ptr noundef %i.g) #10
   %i.h = load ptr, ptr %i.a, align 8, !tbaa !101
   %i.i = icmp eq ptr %i.h, null
-  br i1 %i.i, label %bb.i, label %bb.e
+  br i1 %i.i, label %3, label %bb.e
 
 bb.d:                                             ; preds = %bb.b
   call void @PyErr_Clear() #10
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d
-  %i.j = call ptr @PyObject_Str(ptr noundef nonnull %i.d) #10 ; 2 uses
+  %i.j = call ptr @PyObject_Str(ptr noundef %i.d) #10 ; 2 uses
   %.not11 = icmp eq ptr %i.j, null
   br i1 %.not11, label %bb.f, label %bb.g
 
@@ -238,13 +238,17 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   call void @PyUnicode_AppendAndDel(ptr noundef nonnull %i.a, ptr noundef %.sink) #10
   %i.l = load ptr, ptr %i.a, align 8, !tbaa !101  ; 2 uses
   %i.m = icmp eq ptr %i.l, null
-  br i1 %i.m, label %bb.i, label %bb.h
+  br i1 %i.m, label %3, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   call void @PyErr_SetObject(ptr noundef %0, ptr noundef nonnull %i.l) #10
-  br label %bb.i
+  br label %3
 
-bb.i:                                             ; preds = %bb.h, %bb.c, %bb.g
+3:                                                ; preds = %bb.g, %bb.c, %bb.h
+  %.not.i = icmp eq ptr %i.d, null
+  br i1 %.not.i, label %Py_XDECREF.exit, label %bb.i
+
+bb.i:                                             ; preds = %3
   %i.n = load i32, ptr %i.d, align 8, !tbaa !104  ; 2 uses
   %.not.i.i = icmp sgt i32 %i.n, -1
   br i1 %.not.i.i, label %bb.j, label %Py_XDECREF.exit
@@ -259,7 +263,7 @@ bb.k:                                             ; preds = %bb.j
   call void @_Py_Dealloc(ptr noundef nonnull %i.d) #10
   br label %Py_XDECREF.exit
 
-Py_XDECREF.exit:                                  ; preds = %bb.i, %bb.j, %bb.k
+Py_XDECREF.exit:                                  ; preds = %3, %bb.i, %bb.j, %bb.k
   %i.q = load ptr, ptr %i.a, align 8, !tbaa !101  ; 4 uses
   %.not.i12 = icmp eq ptr %i.q, null
   br i1 %.not.i12, label %Py_XDECREF.exit14, label %bb.l
@@ -662,7 +666,7 @@ PyStgInfo_FromType.exit.i115:                     ; preds = %bb.al
   br i1 %.not.i116, label %bb.as, label %bb.am
 
 bb.am:                                            ; preds = %PyStgInfo_FromType.exit.i115
-  %i.ec = call i32 @_ctypes_simple_instance(ptr noundef nonnull %0, ptr noundef nonnull %5) #10
+  %i.ec = call i32 @_ctypes_simple_instance(ptr noundef %0, ptr noundef nonnull %5) #10
   %.not28.i = icmp eq i32 %i.ec, 0
   br i1 %.not28.i, label %bb.an, label %bb.as
 
@@ -698,7 +702,7 @@ bb.ar:                                            ; preds = %bb.aq
   br label %Py_XDECREF.exit.i117
 
 bb.as:                                            ; preds = %bb.am, %PyStgInfo_FromType.exit.i115
-  %i.ep = call ptr @PyCData_FromBaseObj(ptr noundef nonnull %0, ptr noundef nonnull %5, ptr noundef null, i64 noundef 0, ptr noundef nonnull %i.bh) #10
+  %i.ep = call ptr @PyCData_FromBaseObj(ptr noundef %0, ptr noundef nonnull %5, ptr noundef null, i64 noundef 0, ptr noundef nonnull %i.bh) #10
   br label %Py_XDECREF.exit.i117
 
 Py_XDECREF.exit.i117:                             ; preds = %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.an
@@ -809,7 +813,7 @@ bb.b:                                             ; preds = %bb.a
 PyStgInfo_FromObject.exit:                        ; preds = %bb.b
   %i.j = getelementptr i8, ptr %i.h, i64 80
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !166
-  %i.l = tail call ptr %i.k(ptr noundef nonnull %0, ptr noundef nonnull %1) #10 ; 4 uses
+  %i.l = tail call ptr %i.k(ptr noundef %0, ptr noundef %1) #10 ; 4 uses
   %i.m = icmp eq ptr %i.l, null
   br i1 %i.m, label %bb.ab, label %bb.c
 
@@ -958,7 +962,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %.not63, label %bb.aa, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.bd = call fastcc i32 @ConvParam(ptr noundef nonnull %0, ptr noundef nonnull %i.bc, i64 noundef %2, ptr noundef nonnull %3) ; 3 uses
+  %i.bd = call fastcc i32 @ConvParam(ptr noundef %0, ptr noundef nonnull %i.bc, i64 noundef %2, ptr noundef %3) ; 3 uses
   %i.be = load ptr, ptr %i.a, align 8, !tbaa !101 ; 3 uses
   %i.bf = load i32, ptr %i.be, align 8, !tbaa !104 ; 2 uses
   %.not.i = icmp sgt i32 %i.bf, -1
@@ -1012,7 +1016,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not2, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = call i32 @PyUnicode_EqualToUTF8(ptr noundef nonnull %i.c, ptr noundef nonnull @.str.54) #10
+  %i.g = call i32 @PyUnicode_EqualToUTF8(ptr noundef %i.c, ptr noundef nonnull @.str.54) #10
   %.not3 = icmp eq i32 %i.g, 0
   br i1 %.not3, label %._crit_edge, label %bb.d
 
@@ -1245,25 +1249,25 @@ bb.a:
   br i1 %.not12.i, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.g = tail call i32 @PyObject_IsInstance(ptr noundef nonnull %1, ptr noundef %i.f) #10
+  %i.g = tail call i32 @PyObject_IsInstance(ptr noundef %1, ptr noundef %i.f) #10
   %.not.i.i = icmp eq i32 %i.g, 0
   br i1 %.not.i.i, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.e, align 8, !tbaa !114
-  %i.i = tail call ptr @PyObject_GetTypeData(ptr noundef nonnull %1, ptr noundef %i.h) #10 ; 2 uses
+  %i.i = tail call ptr @PyObject_GetTypeData(ptr noundef %1, ptr noundef %i.h) #10 ; 2 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !122
   %.not8.i.i = icmp eq i32 %i.j, 0
   br i1 %.not8.i.i, label %bb.f, label %PyStgInfo_FromAny.exit
 
 bb.d:                                             ; preds = %bb.a
-  %i.k = tail call i32 @PyObject_IsInstance(ptr noundef nonnull %.val7.i, ptr noundef %i.f) #10
+  %i.k = tail call i32 @PyObject_IsInstance(ptr noundef %.val7.i, ptr noundef %i.f) #10
   %.not.i8.i = icmp eq i32 %i.k, 0
   br i1 %.not.i8.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.l = load ptr, ptr %i.e, align 8, !tbaa !114
-  %i.m = tail call ptr @PyObject_GetTypeData(ptr noundef nonnull %.val7.i, ptr noundef %i.l) #10 ; 2 uses
+  %i.m = tail call ptr @PyObject_GetTypeData(ptr noundef %.val7.i, ptr noundef %i.l) #10 ; 2 uses
   %i.n = load i32, ptr %i.m, align 8, !tbaa !122
   %.not8.i9.i = icmp eq i32 %i.n, 0
   br i1 %.not8.i9.i, label %bb.f, label %PyStgInfo_FromAny.exit
@@ -1666,25 +1670,25 @@ bb.a:
   br i1 %.not12.i, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.g = tail call i32 @PyObject_IsInstance(ptr noundef nonnull %1, ptr noundef %i.f) #10
+  %i.g = tail call i32 @PyObject_IsInstance(ptr noundef %1, ptr noundef %i.f) #10
   %.not.i.i = icmp eq i32 %i.g, 0
   br i1 %.not.i.i, label %bb.f, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.e, align 8, !tbaa !114
-  %i.i = tail call ptr @PyObject_GetTypeData(ptr noundef nonnull %1, ptr noundef %i.h) #10 ; 2 uses
+  %i.i = tail call ptr @PyObject_GetTypeData(ptr noundef %1, ptr noundef %i.h) #10 ; 2 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !122
   %.not8.i.i = icmp eq i32 %i.j, 0
   br i1 %.not8.i.i, label %bb.f, label %PyStgInfo_FromAny.exit
 
 bb.d:                                             ; preds = %bb.a
-  %i.k = tail call i32 @PyObject_IsInstance(ptr noundef nonnull %.val7.i, ptr noundef %i.f) #10
+  %i.k = tail call i32 @PyObject_IsInstance(ptr noundef %.val7.i, ptr noundef %i.f) #10
   %.not.i8.i = icmp eq i32 %i.k, 0
   br i1 %.not.i8.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.l = load ptr, ptr %i.e, align 8, !tbaa !114
-  %i.m = tail call ptr @PyObject_GetTypeData(ptr noundef nonnull %.val7.i, ptr noundef %i.l) #10 ; 2 uses
+  %i.m = tail call ptr @PyObject_GetTypeData(ptr noundef %.val7.i, ptr noundef %i.l) #10 ; 2 uses
   %i.n = load i32, ptr %i.m, align 8, !tbaa !122
   %.not8.i9.i = icmp eq i32 %i.n, 0
   br i1 %.not8.i9.i, label %bb.f, label %PyStgInfo_FromAny.exit
@@ -1899,11 +1903,11 @@ bb.b:                                             ; preds = %PyObject_TypeCheck.
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !139
   %i.h = getelementptr i8, ptr %i.g, i64 24
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !140
-  tail call void @_PyArg_BadArgument(ptr noundef nonnull @.str.26, ptr noundef nonnull @.str.77, ptr noundef %i.i, ptr noundef nonnull %1) #10
+  tail call void @_PyArg_BadArgument(ptr noundef nonnull @.str.26, ptr noundef nonnull @.str.77, ptr noundef %i.i, ptr noundef %1) #10
   br label %_ctypes_addressof_impl.exit
 
 PyObject_TypeCheck.exit.thread:                   ; preds = %bb.a, %PyObject_TypeCheck.exit
-  %i.j = tail call i32 (ptr, ptr, ...) @PySys_Audit(ptr noundef nonnull @.str.78, ptr noundef nonnull @.str.79, ptr noundef nonnull %1) #10
+  %i.j = tail call i32 (ptr, ptr, ...) @PySys_Audit(ptr noundef nonnull @.str.78, ptr noundef nonnull @.str.79, ptr noundef %1) #10
   %i.k = icmp slt i32 %i.j, 0
   br i1 %i.k, label %_ctypes_addressof_impl.exit, label %bb.c
 
@@ -2088,7 +2092,7 @@ bb.d:                                             ; preds = %bb.c
 PyCArg_clear.exit:                                ; preds = %bb.a, %bb.b, %bb.c, %bb.d
   %i.g = getelementptr i8, ptr %.val, i64 320
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !194
-  tail call void %i.h(ptr noundef nonnull %0) #10
+  tail call void %i.h(ptr noundef %0) #10
   %i.i = load i32, ptr %.val, align 8, !tbaa !104 ; 2 uses
   %.not.i = icmp sgt i32 %i.i, -1
   br i1 %.not.i, label %bb.e, label %Py_DECREF.exit
@@ -2325,13 +2329,13 @@ switch.early.test54:                              ; preds = %bb.r
 
 bb.s:                                             ; preds = %switch.early.test54
   %i.bi = zext i8 %.pre48 to i32
-  %i.bj = tail call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.40, i32 noundef %i.bi, ptr noundef nonnull %0) #10
+  %i.bj = tail call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.40, i32 noundef %i.bi, ptr noundef %0) #10
   br label %Py_DECREF.exit
 
 is_literal_char.exit36.thread:                    ; preds = %switch.early.test54, %switch.early.test54, %bb.r, %bb.q
   %i.bk = phi i8 [ %i.b, %bb.q ], [ %.pre48, %switch.early.test54 ], [ %.pre48, %bb.r ], [ %.pre48, %switch.early.test54 ]
   %i.bl = zext i8 %i.bk to i32
-  %i.bm = tail call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.41, i32 noundef %i.bl, ptr noundef nonnull %0) #10
+  %i.bm = tail call ptr (ptr, ...) @PyUnicode_FromFormat(ptr noundef nonnull @.str.41, i32 noundef %i.bl, ptr noundef %0) #10
   br label %Py_DECREF.exit
 
 Py_DECREF.exit:                                   ; preds = %bb.l, %bb.k, %bb.j, %bb.i, %is_literal_char.exit36.thread, %bb.s, %bb.p, %is_literal_char.exit.thread, %bb.o, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b

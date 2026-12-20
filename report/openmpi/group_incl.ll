@@ -55,8 +55,10 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.g = icmp eq ptr %0, @ompi_mpi_group_null
+  %4 = icmp eq ptr %0, null
+  %or.cond = or i1 %i.g, %4
   %i.h = icmp eq ptr %3, null
-  %or.cond3 = or i1 %i.g, %i.h
+  %or.cond3 = or i1 %or.cond, %i.h
   br i1 %or.cond3, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d

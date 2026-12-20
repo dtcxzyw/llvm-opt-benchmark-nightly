@@ -204,17 +204,18 @@ bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 536
   %i.d = load i16, ptr %i.c, align 8
   %i.e = zext i16 %i.d to i64
+  %3 = bitcast i64 %i.b to b64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %3 = ptrtoint ptr %1 to i64
+  %4 = bitcast ptr %1 to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink26 = phi i64 [ %3, %bb.c ], [ %i.b, %bb.b ]
+  %.sink26 = phi b64 [ %4, %bb.c ], [ %3, %bb.b ]
   %.sink25 = phi i64 [ %2, %bb.c ], [ %i.e, %bb.b ]
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink26, ptr %i.f, align 8
+  store b64 %.sink26, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sink25, ptr %i.g, align 8
   store ptr %i.a, ptr %0, align 8

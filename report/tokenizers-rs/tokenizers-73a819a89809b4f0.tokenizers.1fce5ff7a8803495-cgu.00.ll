@@ -202,16 +202,20 @@ bb.b:                                             ; preds = %bb.a
 .sink.split:                                      ; preds = %bb.a, %bb.b
   %.sink8 = phi ptr [ %i.c, %bb.b ], [ %1, %bb.a ]
   %i.d = tail call fastcc { i64, ptr } @_RINvXs1a_NtNtCsboAIIHEtPkY_10serde_core2de5implsjNtB9_11Deserialize11deserializeINtNtNtNtCsctIyQp3ax5j_5serde7private2de7content22ContentRefDeserializerNtNtCs5PtHgSLqj5O_10serde_json5error5ErrorEECs2JiOgHzbbc7_10tokenizers(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sink8), !noalias !6 ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %spec.select.i1 = add i64 %i.e, 1
-  %2 = extractvalue { i64, ptr } %i.d, 1
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.d, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.e to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i2 = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i2 to b64
+  %.sink2.i1 = select i1 %3, b64 %4, b64 %5
+  %.sink.i2 = add i64 %i.e, 1
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i2, ptr %i.f, align 8
+  store b64 %.sink2.i1, ptr %i.f, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %.sink.split, %bb.a, %bb.a
-  %.sink = phi i64 [ 0, %bb.a ], [ 0, %bb.a ], [ %spec.select.i1, %.sink.split ]
+  %.sink = phi i64 [ 0, %bb.a ], [ 0, %bb.a ], [ %.sink.i2, %.sink.split ]
   store i64 %.sink, ptr %0, align 8
   ret void
 }

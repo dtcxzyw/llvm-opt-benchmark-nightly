@@ -202,9 +202,10 @@ _RINvMNtNtCshZ6DQpzuDsL_7cap_std2fs3dirNtB3_3Dir16open_ambient_dirRNtNtCsG258MDv
 
 bb.e:                                             ; preds = %_RINvMNtNtCshZ6DQpzuDsL_7cap_std2fs3dirNtB3_3Dir16open_ambient_dirRNtNtCsG258MDvU3F_3std4path7PathBufECs3WYoaQ2jqaU_5wasmi.exit.i.i.i.i.i
   %i.x = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %2 = load ptr, ptr %i.x, align 8, !noalias !348, !nonnull !5, !noundef !5 ; 2 uses
+  %2 = load i64, ptr %i.x, align 8, !noalias !348, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !348
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !347
+  %3 = inttoptr i64 %2 to ptr                     ; 2 uses
   %i.y = load ptr, ptr %i.f, align 8, !alias.scope !356, !noalias !357, !noundef !5
   %i.z = icmp eq ptr %i.y, null
   br i1 %i.z, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtB4_6result6ResultzNtCscK5W4trzgIe_6anyhow5ErrorEEECs3WYoaQ2jqaU_5wasmi.exit.i.i.i.i.i, label %bb.f
@@ -216,11 +217,11 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.aa = landingpad { ptr, i32 }
           cleanup
-  store ptr %2, ptr %i.f, align 8, !alias.scope !342, !noalias !357
+  store ptr %3, ptr %i.f, align 8, !alias.scope !342, !noalias !357
   resume { ptr, i32 } %i.aa
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtB4_6result6ResultzNtCscK5W4trzgIe_6anyhow5ErrorEEECs3WYoaQ2jqaU_5wasmi.exit.i.i.i.i.i: ; preds = %bb.f, %bb.e
-  store ptr %2, ptr %i.f, align 8, !alias.scope !342, !noalias !357
+  store ptr %3, ptr %i.f, align 8, !alias.scope !342, !noalias !357
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowTRNtNtCsG258MDvU3F_3std4path4PathNtNtNtCshZ6DQpzuDsL_7cap_std2fs3dir3DirEEECs3WYoaQ2jqaU_5wasmi.exit
 
 bb.h:                                             ; preds = %_RINvMNtNtCshZ6DQpzuDsL_7cap_std2fs3dirNtB3_3Dir16open_ambient_dirRNtNtCsG258MDvU3F_3std4path7PathBufECs3WYoaQ2jqaU_5wasmi.exit.i.i.i.i.i

@@ -204,11 +204,15 @@ bb.a:
   %i.e = load ptr, ptr %i.a, align 8
   %i.f = icmp eq ptr %i.e, null
   %or.cond = select i1 %i.d, i1 true, i1 %i.f
-  br i1 %or.cond, label %bb.b, label %compile_trampoline.exit.thread
+  br i1 %or.cond, label %1, label %compile_trampoline.exit.thread
 
-bb.b:                                             ; preds = %bb.a
-  %1 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2816), align 8, !tbaa !203 ; 3 uses
-  %i.g = getelementptr i8, ptr %1, i64 32
+1:                                                ; preds = %bb.a
+  %2 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2816), align 8, !tbaa !203 ; 4 uses
+  %3 = icmp eq ptr %2, null
+  br i1 %3, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %1
+  %i.g = getelementptr i8, ptr %2, i64 32
   %i.h = load i64, ptr %i.g, align 8, !tbaa !205  ; 2 uses
   %i.i = load i64, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2856), align 8, !tbaa !198
   %i.j = add i64 %i.i, %i.h                       ; 3 uses
@@ -217,12 +221,12 @@ bb.b:                                             ; preds = %bb.a
   %i.m = sub nsw i64 16, %i.k
   %i.n = select i1 %i.l, i64 0, i64 %i.m
   %.0.i.i = add i64 %i.n, %i.j
-  %i.o = getelementptr i8, ptr %1, i64 24
+  %i.o = getelementptr i8, ptr %2, i64 24
   %i.p = load i64, ptr %i.o, align 8, !tbaa !206
   %.not.i = icmp ugt i64 %i.p, %.0.i.i
   br i1 %.not.i, label %bb.d, label %bb.c
 
-bb.c:                                             ; preds = %bb.b
+bb.c:                                             ; preds = %bb.b, %1
   %i.q = call fastcc i32 @new_code_arena()
   %i.r = icmp slt i32 %i.q, 0
   br i1 %i.r, label %compile_trampoline.exit.thread, label %._crit_edge.i
@@ -238,7 +242,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %._crit_edge.i, %bb.b
   %i.s = phi i64 [ %.pre2.i, %._crit_edge.i ], [ %i.h, %bb.b ]
   %.pre-phi.i = phi i64 [ %.pre4.i, %._crit_edge.i ], [ %i.j, %bb.b ] ; 3 uses
-  %i.t = phi ptr [ %.pre.i, %._crit_edge.i ], [ %1, %bb.b ] ; 2 uses
+  %i.t = phi ptr [ %.pre.i, %._crit_edge.i ], [ %2, %bb.b ] ; 2 uses
   %i.u = getelementptr i8, ptr %i.t, i64 8        ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !207  ; 4 uses
   %i.w = load i64, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2864), align 8, !tbaa !199 ; 3 uses
@@ -322,11 +326,15 @@ bb.b:                                             ; preds = %bb.a
   %i.i = load ptr, ptr %i.a, align 8              ; 2 uses
   %i.j = icmp eq ptr %i.i, null
   %or.cond3 = select i1 %i.h, i1 true, i1 %i.j
-  br i1 %or.cond3, label %bb.c, label %bb.h
+  br i1 %or.cond3, label %3, label %bb.h
 
-bb.c:                                             ; preds = %bb.b
-  %3 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2816), align 8, !tbaa !203 ; 3 uses
-  %i.k = getelementptr i8, ptr %3, i64 32
+3:                                                ; preds = %bb.b
+  %4 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2816), align 8, !tbaa !203 ; 4 uses
+  %5 = icmp eq ptr %4, null
+  br i1 %5, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %3
+  %i.k = getelementptr i8, ptr %4, i64 32
   %i.l = load i64, ptr %i.k, align 8, !tbaa !205  ; 2 uses
   %i.m = load i64, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2856), align 8, !tbaa !198
   %i.n = add i64 %i.m, %i.l                       ; 3 uses
@@ -335,12 +343,12 @@ bb.c:                                             ; preds = %bb.b
   %i.q = sub nsw i64 16, %i.o
   %i.r = select i1 %i.p, i64 0, i64 %i.q
   %.0.i.i = add i64 %i.r, %i.n
-  %i.s = getelementptr i8, ptr %3, i64 24
+  %i.s = getelementptr i8, ptr %4, i64 24
   %i.t = load i64, ptr %i.s, align 8, !tbaa !206
   %.not.i = icmp ugt i64 %i.t, %.0.i.i
   br i1 %.not.i, label %bb.e, label %bb.d
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.c, %3
   %i.u = call fastcc i32 @new_code_arena()
   %i.v = icmp slt i32 %i.u, 0
   br i1 %i.v, label %.thread, label %._crit_edge.i
@@ -356,7 +364,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %._crit_edge.i, %bb.c
   %i.w = phi i64 [ %.pre2.i, %._crit_edge.i ], [ %i.l, %bb.c ]
   %.pre-phi.i = phi i64 [ %.pre4.i, %._crit_edge.i ], [ %i.n, %bb.c ] ; 3 uses
-  %i.x = phi ptr [ %.pre.i, %._crit_edge.i ], [ %3, %bb.c ] ; 2 uses
+  %i.x = phi ptr [ %.pre.i, %._crit_edge.i ], [ %4, %bb.c ] ; 2 uses
   %i.y = getelementptr i8, ptr %i.x, i64 8        ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !207  ; 6 uses
   %i.aa = load i64, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2864), align 8, !tbaa !199 ; 3 uses
@@ -486,7 +494,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.c, label %.thread
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @_PyInterpreterState_SetEvalFrameFunc(ptr noundef nonnull %i.e, ptr noundef null) #10
+  tail call void @_PyInterpreterState_SetEvalFrameFunc(ptr noundef %i.e, ptr noundef null) #10
   %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2800), align 8, !tbaa !214
   %i.i = icmp eq i32 %.pre, 1
   br i1 %i.i, label %.thread, label %bb.d
@@ -573,7 +581,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %.not7, label %free_code_arenas.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.j = tail call ptr @_PyInterpreterState_GetEvalFrameFunc(ptr noundef nonnull %i.f) #10
+  %i.j = tail call ptr @_PyInterpreterState_GetEvalFrameFunc(ptr noundef %i.f) #10
   store ptr %i.j, ptr getelementptr inbounds nuw (i8, ptr @_PyRuntime, i64 2888), align 8, !tbaa !215
   %i.k = load ptr, ptr %i.e, align 8, !tbaa !212
   tail call void @_PyInterpreterState_SetEvalFrameFunc(ptr noundef %i.k, ptr noundef nonnull @py_trampoline_evaluator) #10

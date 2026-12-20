@@ -205,7 +205,7 @@ _RINvXsf_NtCsgkljs906P5b_3nom8internalNCINvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modul
   br i1 %i.dy, label %bb.aj, label %bb.ak
 
 bb.aj:                                            ; preds = %_RINvXsf_NtCsgkljs906P5b_3nom8internalNCINvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtBI_2PE10parse_infoNCNvBI_15utf16_le_string0INtNtB8_10combinator7SuccessuINtNtB8_5error5ErrorRShEENtNtCsexYYUdYSQU6_5alloc6string6StringuE0INtB6_6ParserB2X_E7processINtB6_7OutputMNtB6_4EmitB4l_NtB6_9StreamingEEBO_.exit.i
-  %3 = inttoptr i64 %.sroa.9.sroa.5.0.sink.i.i to ptr
+  %3 = bitcast i64 %.sroa.9.sroa.5.0.sink.i.i to b64
   br label %_RNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtB5_2PE25parse_file_version_string.exit
 
 bb.ak:                                            ; preds = %_RINvXsf_NtCsgkljs906P5b_3nom8internalNCINvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtBI_2PE10parse_infoNCNvBI_15utf16_le_string0INtNtB8_10combinator7SuccessuINtNtB8_5error5ErrorRShEENtNtCsexYYUdYSQU6_5alloc6string6StringuE0INtB6_6ParserB2X_E7processINtB6_7OutputMNtB6_4EmitB4l_NtB6_9StreamingEEBO_.exit.i
@@ -213,19 +213,20 @@ bb.ak:                                            ; preds = %_RINvXsf_NtCsgkljs9
   %.sroa.16.i.0..sroa.16.i.0..sroa.16.i.0..sroa.16.0..sroa.16.0..sroa.16.16.copyload.i = load i64, ptr %.sroa.16.i, align 8, !noalias !13566
   %i.dz = inttoptr i64 %.sroa.9.sroa.5.0.sink.i.i to ptr
   %.not.i.i.i = icmp eq i64 %.sroa.9.sroa.0.0.sink.i.i, -1 ; 3 uses
-  %.sroa.55.sroa.0.0.i.i.i = select i1 %.not.i.i.i, ptr inttoptr (i64 1 to ptr), ptr %i.dz
   %.sroa.55.sroa.5.0.i.i.i = select i1 %.not.i.i.i, i64 0, i64 %.sroa.16.i.0..sroa.16.i.0..sroa.16.i.0..sroa.16.0..sroa.16.0..sroa.16.16.copyload.i
   %.sroa.03.0.i.i.i = select i1 %.not.i.i.i, i64 0, i64 %.sroa.9.sroa.0.0.sink.i.i
   store ptr %.sroa.06.0.i, ptr %0, align 8, !alias.scope !13567
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.4.0.i, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !13567
+  %4 = bitcast ptr %i.dz to b64
+  %5 = select i1 %.not.i.i.i, b64 bitcast (ptr inttoptr (i64 1 to ptr) to b64), b64 %4
   %.sroa.5.i.sroa.6.0..sroa.5.0..sroa_idx.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %.sroa.55.sroa.5.0.i.i.i, ptr %.sroa.5.i.sroa.6.0..sroa.5.0..sroa_idx.i.sroa_idx.i, align 8, !alias.scope !13523, !noalias !13568
   br label %_RNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtB5_2PE25parse_file_version_string.exit
 
 _RNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtB5_2PE25parse_file_version_string.exit: ; preds = %bb.aj, %bb.ak
   %.sroa.03.0.i.i.sink.i = phi i64 [ %.sroa.9.sroa.0.0.sink.i.i, %bb.aj ], [ %.sroa.03.0.i.i.i, %bb.ak ]
-  %.sroa.55.sroa.0.0.i.i.sink.i = phi ptr [ %3, %bb.aj ], [ %.sroa.55.sroa.0.0.i.i.i, %bb.ak ]
+  %.sroa.55.sroa.0.0.i.i.sink.i = phi b64 [ %3, %bb.aj ], [ %5, %bb.ak ]
   %i.ea = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %.sroa.14.05667.sink.i.i, ptr %i.ea, align 8, !alias.scope !13523, !noalias !13568
   %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -233,7 +234,7 @@ _RNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtB5_2PE25parse_file_versio
   %i.ec = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %.sroa.03.0.i.i.sink.i, ptr %i.ec, align 8, !alias.scope !13523, !noalias !13568
   %i.ed = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr %.sroa.55.sroa.0.0.i.i.sink.i, ptr %i.ed, align 8, !alias.scope !13523, !noalias !13568
+  store b64 %.sroa.55.sroa.0.0.i.i.sink.i, ptr %i.ed, align 8, !alias.scope !13523, !noalias !13568
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %.sroa.6.i.0..sroa.6.i.0..sroa.6.i.0..sroa.6.0..sroa.6.0..sroa.6.16..i, ptr %i.ee, align 8, !alias.scope !13523
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i)

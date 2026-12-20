@@ -109,7 +109,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !38   ; 5 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !38   ; 6 uses
   %i.j = sext i32 %i.f to i64
   %i.k = getelementptr i8, ptr %i.i, i64 %i.j
   %i.l = getelementptr i8, ptr %i.k, i64 -1
@@ -140,8 +140,10 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e, %bb.f, %bb.d
   %.055 = phi i1 [ false, %bb.d ], [ false, %bb.e ], [ %i.ab, %bb.f ] ; 2 uses
-  %or.cond.i.i146 = icmp ugt i32 %i.f, 268435391
-  br i1 %or.cond.i.i146, label %.thread98, label %bb.h
+  %or.cond.i.i148 = icmp ult i32 %i.f, 268435392
+  %2 = icmp ne ptr %i.i, null
+  %or.cond3.i.i = and i1 %or.cond.i.i148, %2
+  br i1 %or.cond3.i.i, label %bb.h, label %.thread98
 
 bb.h:                                             ; preds = %bb.g
   %i.ac = load i8, ptr %i.i, align 1, !tbaa !39   ; 2 uses

@@ -189,22 +189,23 @@ tailrecurse.loopexit.i:                           ; preds = %bb.j, %vector.early
 
 .preheader.i:                                     ; preds = %.preheader.i.preheader, %tailrecurse.loopexit.i
   %i.al = phi i32 [ %i.aj, %tailrecurse.loopexit.i ], [ %.ph, %.preheader.i.preheader ] ; 3 uses
-  %i.am = phi i32 [ %i.ai, %tailrecurse.loopexit.i ], [ %.ph114, %.preheader.i.preheader ] ; 5 uses
+  %i.am = phi i32 [ %i.ai, %tailrecurse.loopexit.i ], [ %.ph114, %.preheader.i.preheader ]
   %i.an = phi i32 [ %i.ah, %tailrecurse.loopexit.i ], [ 1, %.preheader.i.preheader ] ; 4 uses
   %i.ao = phi i32 [ %i.ag, %tailrecurse.loopexit.i ], [ 1, %.preheader.i.preheader ] ; 5 uses
   %.tr4261.i = phi i32 [ %.03655.i.lcssa73, %tailrecurse.loopexit.i ], [ 0, %.preheader.i.preheader ] ; 2 uses
+  %7 = freeze i32 %i.am                           ; 5 uses
   br i1 %min.iters.check94, label %scalar.ph93.preheader, label %vector.ph95
 
 vector.ph95:                                      ; preds = %.preheader.i
-  %i.ap = mul i32 %n.vec96, %i.am
+  %i.ap = mul i32 %n.vec96, %7
   %i.aq = add i32 %i.an, %i.ap
-  %broadcast.splatinsert99 = insertelement <16 x i32> poison, i32 %i.am, i64 0
+  %broadcast.splatinsert99 = insertelement <16 x i32> poison, i32 %7, i64 0
   %broadcast.splat100 = shufflevector <16 x i32> %broadcast.splatinsert99, <16 x i32> poison, <16 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert101 = insertelement <16 x i32> poison, i32 %i.an, i64 0
   %broadcast.splat102 = shufflevector <16 x i32> %broadcast.splatinsert101, <16 x i32> poison, <16 x i32> zeroinitializer
   %i.ar = mul <16 x i32> %broadcast.splat100, <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
   %induction = add <16 x i32> %broadcast.splat102, %i.ar
-  %i.as = shl i32 %i.am, 4
+  %i.as = shl i32 %7, 4
   %broadcast.splatinsert103 = insertelement <16 x i32> poison, i32 %i.as, i64 0
   %broadcast.splat104 = shufflevector <16 x i32> %broadcast.splatinsert103, <16 x i32> poison, <16 x i32> zeroinitializer
   br label %vector.body105
@@ -245,7 +246,7 @@ vector.early.exit.check:                          ; preds = %vector.body105
 vector.early.exit.1:                              ; preds = %vector.early.exit.check
   %i.bd = trunc i64 %first.active.lane to i32
   %i.be = add i32 %index106, %i.bd
-  %i.bf = mul i32 %i.be, %i.am
+  %i.bf = mul i32 %i.be, %7
   %i.bg = add i32 %i.an, %i.bf
   br label %tailrecurse.loopexit.i
 
@@ -257,7 +258,7 @@ bb.i:                                             ; preds = %bb.j
 scalar.ph93:                                      ; preds = %scalar.ph93.preheader, %bb.i
   %.056.i = phi i32 [ %i.bh, %bb.i ], [ %.056.i.ph, %scalar.ph93.preheader ] ; 2 uses
   %.03655.i = phi i32 [ %i.bi, %bb.i ], [ %.03655.i.ph, %scalar.ph93.preheader ] ; 3 uses
-  %i.bi = add i32 %.03655.i, %i.am                ; 3 uses
+  %i.bi = add i32 %.03655.i, %7                   ; 3 uses
   %i.bj = icmp eq i32 %0, %i.bi
   br i1 %i.bj, label %search_tree.exit, label %bb.j
 

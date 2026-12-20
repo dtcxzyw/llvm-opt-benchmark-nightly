@@ -202,20 +202,20 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.b, ptr noundef nonnull align 8 dereferenceable(48) %i.c, i64 48, i1 false)
   %i.e = call fastcc noundef nonnull align 8 ptr @_RNCINvXNvXs3_Cs2q1kWf087dH_15humantime_serdeINtBb_5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationENtNtCs5CfTnloWo2c_10serde_core2de11Deserialize11deserializeNtB5_1VNtB1w_7Visitor9visit_strNtNtCsdLkRf3gRIi6_10serde_json5error5ErrorE0CsbakdBCgU4AF_16influxdb3_server(ptr nonnull %1, i64 %2, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.a, ptr noalias noundef align 8 captures(address) dereferenceable(48) %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
+  %3 = bitcast ptr %i.e to b64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %3 = load i64, ptr %i.f, align 8, !noundef !18
+  %4 = load b64, ptr %i.f, align 8, !noundef !18
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.h = load i32, ptr %i.g, align 8, !range !2151, !noundef !18
-  %4 = inttoptr i64 %3 to ptr
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.sink2 = phi ptr [ %4, %bb.c ], [ %i.e, %bb.b ]
+  %.sink2 = phi b64 [ %4, %bb.c ], [ %3, %bb.b ]
   %.sink = phi i32 [ %i.h, %bb.c ], [ -1, %bb.b ]
-  store ptr %.sink2, ptr %0, align 8
+  store b64 %.sink2, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %.sink, ptr %i.i, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
@@ -364,6 +364,7 @@ bb.d:                                             ; preds = %bb.c
 
 _RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit.thread: ; preds = %bb.b, %bb.d
   %.sink.i = phi ptr [ %i.f, %bb.b ], [ %i.p, %bb.d ]
+  %2 = ptrtoint ptr %.sink.i to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2175
   br label %bb.e
 
@@ -372,7 +373,7 @@ _RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceR
   call void @_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer15deserialize_strNtNvXs3_Cs2q1kWf087dH_15humantime_serdeINtB2t_5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationENtB1l_11Deserialize11deserialize1VECsbakdBCgU4AF_16influxdb3_server(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(64) %1), !noalias !2179
   %i.q = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.r = load i32, ptr %i.q, align 8, !range !2180, !noalias !2178, !noundef !18 ; 2 uses
-  %2 = load ptr, ptr %i.a, align 8, !noalias !2178 ; 2 uses
+  %.sink1.i1.i.i = load i64, ptr %i.a, align 8, !noalias !2178, !noundef !18 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2178
   %spec.select.i.i = call i32 @llvm.umin.i32(i32 %i.r, i32 -2) ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2175
@@ -380,15 +381,15 @@ _RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceR
   br i1 %i.s, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit.thread, %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit
-  %.sroa.0.06 = phi ptr [ %.sink.i, %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit.thread ], [ %2, %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit ]
-  store ptr %.sroa.0.06, ptr %0, align 8
+  %.sroa.0.06 = phi i64 [ %2, %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit.thread ], [ %.sink1.i1.i.i, %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit ]
+  %3 = inttoptr i64 %.sroa.0.06 to ptr
+  store ptr %3, ptr %0, align 8
   br label %bb.h
 
 bb.f:                                             ; preds = %_RINvXs5_NtCsdLkRf3gRIi6_10serde_json2deQINtB6_12DeserializerNtNtB8_4read9SliceReadENtNtCs5CfTnloWo2c_10serde_core2de12Deserializer18deserialize_optionINtNtB1l_5impls13OptionVisitorINtCs2q1kWf087dH_15humantime_serde5SerdeNtNtCs4NRVxsYgnAr_4core4time8DurationEEECsbakdBCgU4AF_16influxdb3_server.exit
-  %.sink1.i.sink.i.i = ptrtoint ptr %2 to i64
   %i.t = icmp ult i32 %i.r, 1000000000
   call void @llvm.assume(i1 %i.t)
-  store i64 %.sink1.i.sink.i.i, ptr %0, align 8
+  store i64 %.sink1.i1.i.i, ptr %0, align 8
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.d

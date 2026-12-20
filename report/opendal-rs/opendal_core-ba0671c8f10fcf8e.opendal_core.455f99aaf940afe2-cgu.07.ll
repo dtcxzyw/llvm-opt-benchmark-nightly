@@ -204,13 +204,17 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false), !noalias !470
   tail call void @llvm.experimental.noalias.scope.decl(metadata !473)
   %i.d = call { i64, ptr } @_RINvXs2_NtNtCsdMEyVxnODSb_10serde_json5value2deNtB8_5ValueNtNtCskkYVyhWgx5W_10serde_core2de12Deserializer15deserialize_u64NtNvXs1a_NtBW_5implsjNtBW_11Deserialize11deserialize16PrimitiveVisitorECs5XgW7KoffLW_12opendal_core(ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.a), !noalias !474 ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %spec.select.i.i = add i64 %i.e, 1
-  %2 = extractvalue { i64, ptr } %i.d, 1
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %2 = extractvalue { i64, ptr } %i.d, 1          ; 2 uses
+  %3 = trunc nuw i64 %i.e to i1
+  %4 = bitcast ptr %2 to b64
   %.sink2.i.i.a = ptrtoint ptr %2 to i64
+  %5 = bitcast i64 %.sink2.i.i.a to b64
+  %.sink2.i.i = select i1 %3, b64 %4, b64 %5
+  %.sink.i.i = add i64 %i.e, 1
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink2.i.i.a, ptr %i.f, align 8, !alias.scope !475
-  store i64 %spec.select.i.i, ptr %0, align 8, !alias.scope !475
+  store b64 %.sink2.i.i, ptr %i.f, align 8, !alias.scope !475
+  store i64 %.sink.i.i, ptr %0, align 8, !alias.scope !475
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !472
   br label %_RINvXs2_NtNtCsdMEyVxnODSb_10serde_json5value2deNtB8_5ValueNtNtCskkYVyhWgx5W_10serde_core2de12Deserializer18deserialize_optionINtNtBW_5impls13OptionVisitorjEECs5XgW7KoffLW_12opendal_core.exit
 

@@ -201,7 +201,7 @@ bb.o:                                             ; preds = %._crit_edge191.thre
 
 .thread150:                                       ; preds = %._crit_edge191, %._crit_edge191.thread
   %.082.lcssa210 = phi i64 [ %.082.lcssa211, %._crit_edge191.thread ], [ %i.aw, %._crit_edge191 ]
-  %.4100 = phi ptr [ %i.ax, %._crit_edge191.thread ], [ %.399, %._crit_edge191 ] ; 5 uses
+  %.4100 = phi ptr [ %i.ax, %._crit_edge191.thread ], [ %.399, %._crit_edge191 ] ; 7 uses
   %i.ba = getelementptr i8, ptr %.4100, i64 %.082.lcssa210 ; 3 uses
   %i.bb = getelementptr i8, ptr %i.ba, i64 -1
   store i8 41, ptr %i.bb, align 1, !tbaa !18
@@ -212,7 +212,7 @@ bb.o:                                             ; preds = %._crit_edge191.thre
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   %i.be = call i32 @cli_regcomp(ptr noundef nonnull @authreg, ptr noundef %.4100, i32 noundef 7) #9
   %.not128 = icmp eq i32 %i.be, 0
-  br i1 %.not128, label %bb.q, label %bb.p
+  br i1 %.not128, label %2, label %bb.p
 
 .thread145:                                       ; preds = %bb.o, %bb.c, %.thread138
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
@@ -228,20 +228,28 @@ bb.o:                                             ; preds = %._crit_edge191.thre
   br label %bb.r
 
 bb.p:                                             ; preds = %.thread150
-  %i.bh = call i32 (i32, ptr, ...) @logg(i32 noundef 5, ptr noundef nonnull @.str.8, ptr noundef nonnull %.4100) #9 ; 0 uses
+  %i.bh = call i32 (i32, ptr, ...) @logg(i32 noundef 5, ptr noundef nonnull @.str.8, ptr noundef %.4100) #9 ; 0 uses
+  %.not130 = icmp eq ptr %.4100, null
+  br i1 %.not130, label %bb.r, label %1
+
+1:                                                ; preds = %bb.p
   call void @free(ptr noundef nonnull %.4100) #9
   br label %bb.r
 
-bb.q:                                             ; preds = %.thread150
+2:                                                ; preds = %.thread150
+  %.not129 = icmp eq ptr %.4100, null
+  br i1 %.not129, label %.thread162, label %bb.q
+
+bb.q:                                             ; preds = %2
   call void @free(ptr noundef nonnull %.4100) #9
   br label %.thread162
 
-.thread162:                                       ; preds = %.thread155, %bb.q
+.thread162:                                       ; preds = %.thread155, %bb.q, %2
   store i32 1, ptr @skipauth, align 4, !tbaa !19
   br label %bb.r
 
-bb.r:                                             ; preds = %.thread165, %.thread145, %bb.p, %.thread162
-  %.5110 = phi i32 [ 1, %.thread165 ], [ 0, %.thread162 ], [ 1, %bb.p ], [ 1, %.thread145 ]
+bb.r:                                             ; preds = %.thread165, %.thread145, %bb.p, %1, %.thread162
+  %.5110 = phi i32 [ 1, %.thread165 ], [ 0, %.thread162 ], [ 1, %1 ], [ 1, %bb.p ], [ 1, %.thread145 ]
   ret i32 %.5110
 }
 

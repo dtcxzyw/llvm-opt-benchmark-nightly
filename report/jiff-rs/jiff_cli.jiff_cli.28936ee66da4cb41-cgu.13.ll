@@ -202,20 +202,24 @@ define hidden void @_RINvXs_NtCs8WPnInWCYsb_6anyhow7contextINtNtCs3oUPovFnLWP_4c
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 4 uses
   %.not = icmp eq ptr %1, null
-  br i1 %.not, label %bb.b, label %bb.c
+  br i1 %.not, label %bb.b, label %5
+
+5:                                                ; preds = %bb.a
+  %6 = bitcast i64 %2 to b64
+  br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @_RNvMs2_NtCsaL1QbXo9JQH_3std9backtraceNtB5_9Backtrace7capture(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(address) dereferenceable(48) %i.a) #23
   %i.b = call noundef nonnull ptr @_RINvMNtCs8WPnInWCYsb_6anyhow5errorNtB5_5Error22construct_from_displayReECs3tZ2SXJA1qv_8jiff_cli(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %3, i64 noundef %4, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(48) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %5 = ptrtoint ptr %i.b to i64
+  %7 = bitcast ptr %i.b to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink4 = phi i64 [ %5, %bb.b ], [ %2, %bb.a ]
+bb.c:                                             ; preds = %bb.b, %5
+  %.sink4 = phi b64 [ %7, %bb.b ], [ %6, %5 ]
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink4, ptr %i.c, align 8
+  store b64 %.sink4, ptr %i.c, align 8
   store ptr %1, ptr %0, align 8
   ret void
 }
@@ -618,8 +622,6 @@ bb.d:                                             ; preds = %bb.c
   %.not.i = icmp eq i64 %i.ay, -1
   %i.az = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %i.ba = load ptr, ptr %i.az, align 8, !alias.scope !130, !nonnull !6 ; 2 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.as, i64 16
-  %2 = load i64, ptr %1, align 8, !alias.scope !130 ; 2 uses
   br i1 %.not.i, label %bb.e, label %_RNvMNtNtNtCs3tZ2SXJA1qv_8jiff_cli3cmd8generate13windows_zonesNtB2_6Config13windows_zones.exit
 
 bb.e:                                             ; preds = %bb.d
@@ -636,6 +638,8 @@ bb.f:                                             ; preds = %.noexc85
   br label %bb.cn
 
 _RNvMNtNtNtCs3tZ2SXJA1qv_8jiff_cli3cmd8generate13windows_zonesNtB2_6Config13windows_zones.exit: ; preds = %bb.d
+  %1 = getelementptr inbounds nuw i8, ptr %i.as, i64 16
+  %2 = load i64, ptr %1, align 8, !alias.scope !130 ; 2 uses
   %i.bc = load i64, ptr %i.at, align 8, !range !5, !noundef !6
   %.not66 = icmp eq i64 %i.bc, -1                 ; 2 uses
   %i.bd = load ptr, ptr %.sroa.542.0..sroa_idx43, align 8, !nonnull !6

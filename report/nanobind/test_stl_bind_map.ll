@@ -202,7 +202,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
-  %i.e = invoke ptr @PyUnicode_AsUTF8AndSize(ptr noundef nonnull %1, ptr noundef nonnull %i.a) #23
+  %i.e = invoke ptr @PyUnicode_AsUTF8AndSize(ptr noundef %1, ptr noundef nonnull %i.a) #23
           to label %bb.c unwind label %bb.h       ; 3 uses
 
 bb.c:                                             ; preds = %bb.b
@@ -605,10 +605,14 @@ bb.a:
   %.val4 = load i64, ptr %i.b, align 8, !tbaa !101
   %i.c = and i64 %.val4, 536870912
   %i.d = icmp ne i64 %i.c, 0                      ; 2 uses
-  br i1 %i.d, label %bb.b, label %bb.d
+  br i1 %i.d, label %6, label %bb.d
 
-bb.b:                                             ; preds = %bb.a
+6:                                                ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #24
+  %.not.i.i.i = icmp eq ptr %1, null
+  br i1 %.not.i.i.i, label %_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit, label %bb.b
+
+bb.b:                                             ; preds = %6
   %i.e = load i32, ptr %1, align 8, !tbaa !17
   %i.f = add i32 %i.e, 1                          ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
@@ -618,7 +622,7 @@ bb.c:                                             ; preds = %bb.b
   store i32 %i.f, ptr %1, align 8, !tbaa !17
   br label %_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit
 
-_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit: ; preds = %bb.c, %bb.b
+_ZN8nanobind6objectC2ENS_6handleENS_6detail8borrow_tE.exit: ; preds = %bb.c, %bb.b, %6
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
   %i.h = load ptr, ptr %0, align 8, !tbaa !26
   store ptr %i.h, ptr %4, align 8, !tbaa !26

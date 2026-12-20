@@ -202,7 +202,7 @@ bb.a:
   %i.c = alloca [16 x i8], align 8                ; 5 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
   %i.e = icmp eq ptr %1, null
-  br i1 %i.e, label %bb.b, label %bb.c
+  br i1 %i.e, label %bb.b, label %5
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -236,13 +236,17 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !89
   %i.p = call fastcc noundef nonnull ptr @_RINvXNtNtCs8WPnInWCYsb_6anyhow7context3extNtNtCsaL1QbXo9JQH_3std4path16StripPrefixErrorNtB3_8StdError11ext_contextNtNtCs1xwejQucwHj_5alloc6string6StringECs3tZ2SXJA1qv_8jiff_cli(ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %4 = ptrtoint ptr %i.p to i64
+  %4 = bitcast ptr %i.p to b64
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sink4 = phi i64 [ %4, %bb.b ], [ %2, %bb.a ]
+5:                                                ; preds = %bb.a
+  %6 = bitcast i64 %2 to b64
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %5
+  %.sink4 = phi b64 [ %4, %bb.b ], [ %6, %5 ]
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sink4, ptr %i.q, align 8
+  store b64 %.sink4, ptr %i.q, align 8
   store ptr %1, ptr %0, align 8
   ret void
 }

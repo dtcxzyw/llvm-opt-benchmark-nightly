@@ -204,7 +204,7 @@ Tim_ManBoxNum.exit178:                            ; preds = %.critedge6
 
 Tim_ManPiNum.exit184:                             ; preds = %Tim_ManBoxNum.exit178
   %i.ik = tail call i32 @Tim_ManBoxOutputFirst(ptr noundef nonnull %0, i32 noundef 0) #20
-  %.pre266 = load ptr, ptr %0, align 8, !tbaa !38 ; 4 uses
+  %.pre266 = load ptr, ptr %0, align 8, !tbaa !38 ; 5 uses
   %.not.i185 = icmp eq ptr %.pre266, null
   br i1 %.not.i185, label %Tim_ManBoxNum.exit187, label %bb.o
 
@@ -302,7 +302,7 @@ bb.u:                                             ; preds = %Tim_ManBoxNum.exit1
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.q, %bb.u
-  %i.jz = phi ptr [ %.pre267, %bb.u ], [ %i.iy, %bb.q ] ; 2 uses
+  %i.jz = phi ptr [ %.pre267, %bb.u ], [ %i.iy, %bb.q ] ; 3 uses
   %.1114 = phi i32 [ %i.jw, %bb.u ], [ %.0113231, %bb.q ]
   %.1 = phi i32 [ %i.jy, %bb.u ], [ %.0232, %bb.q ]
   %indvars.iv.next257 = add nuw nsw i64 %indvars.iv256, 1 ; 2 uses
@@ -313,9 +313,12 @@ bb.v:                                             ; preds = %bb.q, %bb.u
   br i1 %i.kc, label %bb.q, label %Tim_ManBoxNum.exit.i193, !llvm.loop !85
 
 Tim_ManBoxNum.exit.i193:                          ; preds = %bb.v, %Vec_PtrAlloc.exit
+  %.lcssa = phi ptr [ %.pre266, %Vec_PtrAlloc.exit ], [ %i.jz, %bb.v ]
   %.val.lcssa = phi i32 [ %.val228, %Vec_PtrAlloc.exit ], [ %.val, %bb.v ] ; 2 uses
+  %.not.i.i192 = icmp eq ptr %.lcssa, null
   %i.kd = icmp eq i32 %.val.lcssa, 0
-  br i1 %i.kd, label %Tim_ManPoNum.exit198, label %Tim_ManBoxNum.exit10.i195
+  %or.cond = or i1 %.not.i.i192, %i.kd
+  br i1 %or.cond, label %Tim_ManPoNum.exit198, label %Tim_ManBoxNum.exit10.i195
 
 Tim_ManBoxNum.exit10.i195:                        ; preds = %Tim_ManBoxNum.exit.i193
   %i.ke = add nsw i32 %.val.lcssa, -1             ; 2 uses

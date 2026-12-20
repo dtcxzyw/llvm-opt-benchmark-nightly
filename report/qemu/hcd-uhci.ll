@@ -204,7 +204,7 @@ uhci_resume.exit:                                 ; preds = %bb.a, %uhci_update_
 define internal void @uhci_detach(ptr nofree noundef readonly captures(none) %0) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load ptr, ptr %i.a, align 8              ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8              ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.d = load i32, ptr %i.c, align 8
   %i.e = sext i32 %i.d to i64
@@ -244,16 +244,20 @@ uhci_async_cancel_device.exit:                    ; preds = %bb.c, %bb.a
   %i.u = and i16 %i.t, 4
   %.not12 = icmp ne i16 %i.u, 0                   ; 2 uses
   %i.v = or i1 %.not12, %.not
-  br i1 %i.v, label %bb.d, label %bb.e
+  br i1 %i.v, label %bb.d, label %1
 
 bb.d:                                             ; preds = %uhci_async_cancel_device.exit
   %i.w = and i16 %i.t, -13
   %i.x = or disjoint i16 %i.w, 8
   %simplifycfg.merge = select i1 %.not12, i16 %i.x, i16 %i.t
   store i16 %simplifycfg.merge, ptr %i.p, align 8
-  br label %bb.e
+  br label %1
 
-bb.e:                                             ; preds = %uhci_async_cancel_device.exit, %bb.d
+1:                                                ; preds = %uhci_async_cancel_device.exit, %bb.d
+  %.not.i13 = icmp eq ptr %i.b, null
+  br i1 %.not.i13, label %uhci_resume.exit, label %bb.e
+
+bb.e:                                             ; preds = %1
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 3232 ; 2 uses
   %i.z = load i16, ptr %i.y, align 16             ; 2 uses
   %i.aa = and i16 %i.z, 8
@@ -315,7 +319,7 @@ uhci_update_irq.exit.i:                           ; preds = %bb.i, %._crit_edge.
   tail call void @qemu_set_irq(ptr noundef %i.at, i32 noundef %.0.i.i) #9
   br label %uhci_resume.exit
 
-uhci_resume.exit:                                 ; preds = %bb.e, %uhci_update_irq.exit.i
+uhci_resume.exit:                                 ; preds = %1, %bb.e, %uhci_update_irq.exit.i
   ret void
 }
 
@@ -356,7 +360,7 @@ uhci_async_cancel_device.exit:                    ; preds = %bb.c, %bb.a
 define internal void @uhci_wakeup(ptr nofree noundef readonly captures(none) %0) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.b = load ptr, ptr %i.a, align 8              ; 7 uses
+  %i.b = load ptr, ptr %i.a, align 8              ; 8 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.d = load i32, ptr %i.c, align 8
   %i.e = sext i32 %i.d to i64
@@ -365,11 +369,15 @@ bb.a:
   %i.h = load i16, ptr %i.g, align 8              ; 2 uses
   %i.i = and i16 %i.h, 4160
   %or.cond = icmp eq i16 %i.i, 4096
-  br i1 %or.cond, label %bb.b, label %uhci_resume.exit
+  br i1 %or.cond, label %1, label %uhci_resume.exit
 
-bb.b:                                             ; preds = %bb.a
-  %1 = or disjoint i16 %i.h, 64
-  store i16 %1, ptr %i.g, align 8
+1:                                                ; preds = %bb.a
+  %2 = or disjoint i16 %i.h, 64
+  store i16 %2, ptr %i.g, align 8
+  %.not.i = icmp eq ptr %i.b, null
+  br i1 %.not.i, label %uhci_resume.exit, label %bb.b
+
+bb.b:                                             ; preds = %1
   %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 3232 ; 2 uses
   %i.k = load i16, ptr %i.j, align 16             ; 2 uses
   %i.l = and i16 %i.k, 8
@@ -431,7 +439,7 @@ uhci_update_irq.exit.i:                           ; preds = %bb.f, %._crit_edge.
   tail call void @qemu_set_irq(ptr noundef %i.ae, i32 noundef %.0.i.i) #9
   br label %uhci_resume.exit
 
-uhci_resume.exit:                                 ; preds = %uhci_update_irq.exit.i, %bb.b, %bb.a
+uhci_resume.exit:                                 ; preds = %uhci_update_irq.exit.i, %bb.b, %1, %bb.a
   ret void
 }
 

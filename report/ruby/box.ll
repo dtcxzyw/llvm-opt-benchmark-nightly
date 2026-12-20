@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %.preheader.i.i.i
   br label %rb_get_box_t.exit
 
 rb_get_box_t.exit:                                ; preds = %bb.f, %bb.a, %RTYPEDDATA_GET_DATA.exit.i.i.i, %.critedge.i.i.i
-  %.0.i = phi ptr [ @root_box, %bb.a ], [ %i.w, %.critedge.i.i.i ], [ %i.r, %RTYPEDDATA_GET_DATA.exit.i.i.i ], [ %i.r, %bb.f ] ; 4 uses
+  %.0.i = phi ptr [ @root_box, %bb.a ], [ %i.w, %.critedge.i.i.i ], [ %i.r, %RTYPEDDATA_GET_DATA.exit.i.i.i ], [ %i.r, %bb.f ] ; 5 uses
   %i.x = tail call i64 @rb_str_new_static(ptr noundef nonnull @.str.50, i64 noundef 12) #25 ; 7 uses
   %i.y = getelementptr i8, ptr %.0.i, i64 8
   %i.z = load i64, ptr %i.y, align 8, !tbaa !131  ; 3 uses
@@ -235,20 +235,24 @@ rb_long2num_inline.exit:                          ; preds = %bb.g, %bb.h
   %.lcssa.i = phi i64 [ %.pr.i, %rb_long2num_inline.exit ], [ %i.ae, %.lr.ph.i ]
   %i.af = tail call i64 (i64, i64, i32, ...) @rb_funcall(i64 noundef %.0.i25, i64 noundef %.lcssa.i, i32 noundef 0) #25
   %i.ag = tail call i64 @rb_str_concat(i64 noundef %i.x, i64 noundef %i.af) #25 ; 0 uses
-  %1 = getelementptr i8, ptr %.0.i, i64 128       ; 3 uses
-  %2 = load i8, ptr %1, align 8, !tbaa !116, !range !91, !noundef !92
-  %3 = trunc nuw i8 %2 to i1
-  br i1 %3, label %.critedge, label %bb.i
+  %.not = icmp eq ptr %.0.i, null
+  br i1 %.not, label %.critedge24, label %1
 
-bb.i:                                             ; preds = %.loopexit
+1:                                                ; preds = %.loopexit
+  %2 = getelementptr i8, ptr %.0.i, i64 128       ; 3 uses
+  %3 = load i8, ptr %2, align 8, !tbaa !116, !range !91, !noundef !92
+  %4 = trunc nuw i8 %3 to i1
+  br i1 %4, label %.critedge, label %bb.i
+
+bb.i:                                             ; preds = %1
   %i.ah = tail call i64 @rb_str_cat(i64 noundef %i.x, ptr noundef nonnull @.str.51, i64 noundef 5) #25 ; 0 uses
-  %.pre = load i8, ptr %1, align 8, !tbaa !116, !range !91
+  %.pre = load i8, ptr %2, align 8, !tbaa !116, !range !91
   %i.ai = trunc nuw i8 %.pre to i1
   br i1 %i.ai, label %.critedge, label %.critedge23
 
-.critedge:                                        ; preds = %.loopexit, %bb.i
+.critedge:                                        ; preds = %1, %bb.i
   %i.aj = tail call i64 @rb_str_cat(i64 noundef %i.x, ptr noundef nonnull @.str.52, i64 noundef 5) #25 ; 0 uses
-  %.pre28 = load i8, ptr %1, align 8, !tbaa !116, !range !91
+  %.pre28 = load i8, ptr %2, align 8, !tbaa !116, !range !91
   %i.ak = trunc nuw i8 %.pre28 to i1
   br i1 %i.ak, label %bb.j, label %.critedge23
 
@@ -272,7 +276,7 @@ bb.k:                                             ; preds = %bb.j
   %i.aq = tail call i64 @rb_str_cat(i64 noundef %i.x, ptr noundef nonnull @.str.54, i64 noundef 9) #25 ; 0 uses
   br label %.critedge24
 
-.critedge24:                                      ; preds = %.critedge23, %.critedge23.thread, %bb.k
+.critedge24:                                      ; preds = %.loopexit, %.critedge23, %.critedge23.thread, %bb.k
   %i.ar = tail call i64 @rb_str_cat(i64 noundef %i.x, ptr noundef nonnull @.str.55, i64 noundef 1) #25 ; 0 uses
   br label %bb.l
 
@@ -326,7 +330,7 @@ bb.f:                                             ; preds = %bb.e
   br label %box_root_free.exit
 
 box_root_free.exit:                               ; preds = %bb.e, %bb.f
-  tail call void @ruby_xfree(ptr noundef nonnull %0) #25
+  tail call void @ruby_xfree(ptr noundef %0) #25
   ret void
 }
 

@@ -205,6 +205,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.c, ptr %3, align 8, !tbaa !718
   %i.e = load ptr, ptr %4, align 8, !tbaa !716    ; 3 uses
   %.not.i = icmp eq ptr %i.e, null
+  %7 = ptrtoint ptr %i.c to i64
   br i1 %.not.i, label %_ZNSt10unique_ptrIKN6hermes6BufferESt14default_deleteIS2_EED2Ev.exit, label %_ZNKSt14default_deleteIKN6hermes6BufferEEclEPS2_.exit.i
 
 _ZNKSt14default_deleteIKN6hermes6BufferEEclEPS2_.exit.i: ; preds = %bb.b
@@ -268,14 +269,14 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %._cri
   br i1 %i.x, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
+  %8 = bitcast i64 %7 to b64
   store ptr null, ptr %3, align 8, !tbaa !718
-  %7 = ptrtoint ptr %i.c to i64
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.y = phi ptr [ null, %bb.f ], [ %i.c, %bb.e ] ; 3 uses
-  %.sink = phi i64 [ %7, %bb.f ], [ 0, %bb.e ]
-  store i64 %.sink, ptr %0, align 8, !tbaa !718
+  %.sink = phi b64 [ %8, %bb.f ], [ 0, %bb.e ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !718
   store ptr null, ptr %6, align 8, !tbaa !718
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
