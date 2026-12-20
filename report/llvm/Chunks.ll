@@ -204,9 +204,9 @@ bb.b:                                             ; preds = %bb.a
   %i.k = sub nuw nsw i64 64, %i.j
   %i.l = shl nuw nsw i64 1, %i.k
   %i.m = trunc i64 %i.l to i32
-  %i.n = tail call i32 @llvm.umax.i32(i32 %i.m, i32 1)
-  %3 = tail call i32 @llvm.umin.i32(i32 %i.n, i32 32)
-  %i.o = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %i.n = tail call i32 @llvm.umin.i32(i32 %i.m, i32 32)
+  %3 = or i32 %i.n, 1
+  %i.o = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
   %i.p = trunc nuw nsw i32 %i.o to i8
   %i.q = shl nuw nsw i8 %i.p, 1
   %i.r = xor i8 %i.q, 62
@@ -609,8 +609,8 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 4160
   %i.h = load i64, ptr %i.g, align 8, !tbaa !450
   %i.i = trunc i64 %i.h to i32
-  %3 = tail call i32 @llvm.umax.i32(i32 %i.i, i32 1)
-  %i.j = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %3, i1 true)
+  %3 = or i32 %i.i, 1
+  %i.j = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %3, i1 true)
   %i.k = trunc nuw nsw i32 %i.j to i8
   %i.l = shl nuw nsw i8 %i.k, 1
   %i.m = xor i8 %i.l, 63
@@ -1013,8 +1013,8 @@ bb.a:
   tail call void @_ZN4llvm18StringTableBuilderC1ENS0_4KindENS_5AlignE(ptr noundef nonnull align 8 dereferenceable(62) %i.f, i32 noundef 6, i8 %i.j) #27
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 104
   store i8 0, ptr %i.k, align 8, !tbaa !486
-  %2 = tail call i32 @llvm.umax.i32(i32 %1, i32 1)
-  %i.l = tail call range(i32 0, 33) i32 @llvm.ctlz.i32(i32 %2, i1 true)
+  %2 = or i32 %1, 1
+  %i.l = tail call range(i32 0, 32) i32 @llvm.ctlz.i32(i32 %2, i1 true)
   %i.m = trunc nuw nsw i32 %i.l to i8
   %i.n = load i8, ptr %i.b, align 1
   %i.o = shl nuw nsw i8 %i.m, 1
@@ -1417,32 +1417,29 @@ _ZNSt3_V26rotateIN9__gnu_cxx17__normal_iteratorIPN3lld4coff23Arm64XDynamicRelocE
   ret ptr %.sroa.032.0
 }
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #24
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #25
+declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #24
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #26
+declare void @llvm.experimental.noalias.scope.decl(metadata) #25
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #24
+declare i64 @llvm.umin.i64(i64, i64) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #24
+declare i32 @llvm.umin.i32(i32, i32) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #24
+declare i64 @llvm.umax.i64(i64, i64) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.umax.i8(i8, i8) #24
+declare i8 @llvm.umax.i8(i8, i8) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #24
+declare range(i32 -1, 2) i32 @llvm.ucmp.i32.i32(i32, i32) #26
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smin.i64(i64, i64) #24
+declare i64 @llvm.smin.i64(i64, i64) #26
 
 attributes #0 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -1468,9 +1465,9 @@ attributes #20 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-prote
 attributes #21 = { mustprogress noinline nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #22 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #23 = { nobuiltin nounwind allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #24 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #25 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #26 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #24 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #25 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #26 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #27 = { nounwind }
 attributes #28 = { builtin nounwind }
 attributes #29 = { noreturn nounwind }
