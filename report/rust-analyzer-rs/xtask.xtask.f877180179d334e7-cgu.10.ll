@@ -204,10 +204,9 @@ _RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date15checked_add_std.exit: ; preds = %bb.i
   %i.bw = icmp eq i32 %i.bv, 0
   %i.bx = and i1 %.sroa.0.0.i.i.i, %i.bw
   %i.by = shl nuw i32 %i.bo, 10
-  %4 = add nsw i32 %i.by, 1858256896
-  %i.bz = select i1 %i.bx, i32 512, i32 0
-  %5 = or disjoint i32 %i.bz, %4
-  %i.ca = or i32 %5, %i.bu                        ; 2 uses
+  %i.bz = select i1 %i.bx, i32 1858257408, i32 1858256896
+  %4 = add nsw i32 %i.bz, %i.by
+  %i.ca = or i32 %4, %i.bu                        ; 2 uses
   %i.cb = icmp ne i32 %i.ca, 0
   tail call void @llvm.assume(i1 %i.cb)
   br label %_RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date8next_day.exit.thread
@@ -297,10 +296,9 @@ bb.n:                                             ; preds = %bb.l
   %i.dx = icmp eq i32 %i.dw, 0
   %i.dy = and i1 %.sroa.0.0.i.i.i17, %i.dx
   %i.dz = shl nuw i32 %i.dp, 10
-  %6 = add nsw i32 %i.dz, 1858256896
-  %i.ea = select i1 %i.dy, i32 512, i32 0
-  %7 = or disjoint i32 %i.ea, %6
-  %i.eb = or i32 %7, %i.dv                        ; 5 uses
+  %i.ea = select i1 %i.dy, i32 1858257408, i32 1858256896
+  %5 = add nsw i32 %i.ea, %i.dz
+  %i.eb = or i32 %5, %i.dv                        ; 5 uses
   %i.ec = icmp ne i32 %i.eb, 0
   tail call void @llvm.assume(i1 %i.ec)
   %i.ed = and i32 %i.eb, 1023
@@ -329,9 +327,8 @@ bb.q:                                             ; preds = %bb.p
   %i.em = and i32 %i.el, 100695055
   %i.en = icmp samesign ult i32 %i.em, 31745
   %i.eo = shl i32 %i.ei, 10
-  %i.ep = select i1 %i.en, i32 512, i32 0
-  %8 = or disjoint i32 %i.ep, %i.eo
-  %i.eq = or disjoint i32 %8, 1
+  %i.ep = select i1 %i.en, i32 513, i32 1
+  %i.eq = or disjoint i32 %i.ep, %i.eo
   br label %_RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date8next_day.exit.thread
 
 bb.r:                                             ; preds = %bb.j, %bb.k, %bb.l
@@ -734,10 +731,9 @@ _RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date15checked_sub_std.exit: ; preds = %bb.g
   %i.bw = icmp eq i32 %i.bv, 0
   %i.bx = and i1 %.sroa.0.0.i.i.i, %i.bw
   %i.by = shl nuw i32 %i.bo, 10
-  %4 = add nsw i32 %i.by, 1858256896
-  %i.bz = select i1 %i.bx, i32 512, i32 0
-  %5 = or disjoint i32 %i.bz, %4
-  %i.ca = or i32 %5, %i.bu                        ; 2 uses
+  %i.bz = select i1 %i.bx, i32 1858257408, i32 1858256896
+  %4 = add nsw i32 %i.bz, %i.by
+  %i.ca = or i32 %4, %i.bu                        ; 2 uses
   %i.cb = icmp ne i32 %i.ca, 0
   tail call void @llvm.assume(i1 %i.cb)
   br label %_RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date12previous_day.exit.thread
@@ -827,10 +823,9 @@ bb.l:                                             ; preds = %bb.j
   %i.dx = icmp eq i32 %i.dw, 0
   %i.dy = and i1 %.sroa.0.0.i.i.i17, %i.dx
   %i.dz = shl nuw i32 %i.dp, 10
-  %6 = add nsw i32 %i.dz, 1858256896              ; 2 uses
-  %i.ea = select i1 %i.dy, i32 512, i32 0
-  %7 = or disjoint i32 %i.ea, %6
-  %i.eb = or i32 %7, %i.dv                        ; 3 uses
+  %i.ea = select i1 %i.dy, i32 1858257408, i32 1858256896
+  %5 = add nsw i32 %i.ea, %i.dz                   ; 2 uses
+  %i.eb = or i32 %5, %i.dv                        ; 3 uses
   %i.ec = icmp ne i32 %i.eb, 0
   tail call void @llvm.assume(i1 %i.ec)
   %.not.i = icmp eq i32 %i.dv, 1
@@ -847,19 +842,17 @@ bb.n:                                             ; preds = %bb.l
   br label %_RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date12previous_day.exit.thread
 
 bb.o:                                             ; preds = %bb.m
-  %i.eg = ashr exact i32 %6, 10                   ; 3 uses
+  %i.eg = ashr i32 %5, 10                         ; 3 uses
   %i.eh = add nsw i32 %i.eg, -1                   ; 2 uses
   %i.ei = icmp slt i32 %i.eg, 1
   %i.ej = sub nsw i32 1, %i.eg
   %.sroa.04.0.i = select i1 %i.ei, i32 %i.ej, i32 %i.eh
   %i.ek = mul i32 %.sroa.04.0.i, 33555415
   %i.el = and i32 %i.ek, 100695055
-  %i.em = icmp samesign ult i32 %i.el, 31745      ; 2 uses
-  %8 = select i1 %i.em, i32 512, i32 0
-  %.sroa.01.0.i = select i1 %i.em, i32 366, i32 365
+  %i.em = icmp samesign ult i32 %i.el, 31745
   %i.en = shl nsw i32 %i.eh, 10
-  %9 = or disjoint i32 %8, %i.en
-  %i.eo = or disjoint i32 %9, %.sroa.01.0.i
+  %6 = select i1 %i.em, i32 878, i32 365
+  %i.eo = or disjoint i32 %6, %i.en
   br label %_RNvMNtCsjsYc2335iSi_4time4dateNtB2_4Date12previous_day.exit.thread
 
 bb.p:                                             ; preds = %bb.h, %bb.i, %bb.j

@@ -204,10 +204,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #15
+  %10 = sub i64 %4, %3
   %.not = icmp eq i16 %8, 0                       ; 3 uses
-  %i.c = select i1 %.not, i64 0, i64 8
-  %reass.sub = sub i64 %4, %3
-  %10 = add i64 %reass.sub, 16
+  %i.c = select i1 %.not, i64 16, i64 24
   %i.d = add i64 %10, %i.c
   %i.e = icmp slt i64 %5, %i.d
   br i1 %i.e, label %bb.b, label %bb.c

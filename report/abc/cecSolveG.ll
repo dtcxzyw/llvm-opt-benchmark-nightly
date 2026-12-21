@@ -202,14 +202,13 @@ Bar_ProgressUpdate.exit:                          ; preds = %bb.m, %bb.n
   %i.bu = call i32 @CecG_ManSatCheckNode(ptr noundef %i.x, ptr noundef %i.bt) ; 2 uses
   %i.bv = icmp eq i32 %i.bu, 0                    ; 2 uses
   %i.bw = load i64, ptr %i.ap, align 4
-  %7 = select i1 %i.bv, i64 1073741824, i64 0
   %i.bx = and i64 %i.bw, -4611686019501129729
-  %8 = or disjoint i64 %i.bx, %7
-  %9 = icmp eq i32 %i.bu, 1                       ; 2 uses
-  %i.by = select i1 %9, i64 4611686018427387904, i64 0
-  %i.bz = or disjoint i64 %8, %i.by
+  %7 = icmp eq i32 %i.bu, 1                       ; 2 uses
+  %8 = select i1 %7, i64 4611686018427387904, i64 0
+  %i.by = select i1 %i.bv, i64 1073741824, i64 %8
+  %i.bz = or disjoint i64 %i.by, %i.bx
   store i64 %i.bz, ptr %i.ap, align 4
-  %or.cond = select i1 %i.aj, i1 %9, i1 false
+  %or.cond = select i1 %i.aj, i1 %7, i1 false
   br i1 %or.cond, label %.thread, label %bb.o
 
 .thread:                                          ; preds = %Bar_ProgressUpdate.exit

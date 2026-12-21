@@ -204,9 +204,8 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %.0.i.i.i = select i1 %i.g, i64 32, i64 %i.h    ; 2 uses
   %i.i = icmp samesign ult i64 %.0.i.i.i, 513     ; 2 uses
   %.neg.i.i.i = select i1 %i.i, i64 -8, i64 -64
-  %i.j = select i1 %i.i, i64 8, i64 64
-  %4 = add nsw i64 %.0.i.i.i, -1
-  %i.k = add nuw nsw i64 %4, %i.j
+  %i.j = select i1 %i.i, i64 7, i64 63
+  %i.k = add nuw nsw i64 %i.j, %.0.i.i.i
   %i.l = and i64 %i.k, %.neg.i.i.i                ; 3 uses
   %i.m = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.l) #25
           to label %bb.c unwind label %.loopexit  ; 6 uses

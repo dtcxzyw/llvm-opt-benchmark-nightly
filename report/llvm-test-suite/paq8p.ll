@@ -205,7 +205,7 @@ declare double @sqrt(double noundef) local_unnamed_addr #22
 declare double @llvm.floor.f64(double) #21
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local noundef i32 @_Z6execxtii(i32 noundef %0, i32 noundef %1) local_unnamed_addr #23 !guid !654 {
+define dso_local noundef range(i32 0, -229376) i32 @_Z6execxtii(i32 noundef %0, i32 noundef %1) local_unnamed_addr #23 !guid !654 {
 bb.a:
   %i.a = load i32, ptr @pos, align 4, !tbaa !18   ; 2 uses
   %reass.sub = sub i32 %i.a, %0                   ; 3 uses
@@ -253,19 +253,17 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.ai = select i1 %i.ah, i32 3, i32 0
   %i.aj = add nuw nsw i32 %i.ag, %i.ai
   %i.ak = icmp eq i8 %i.n, 15
-  %2 = select i1 %i.ak, i32 4, i32 0
-  %3 = add nuw nsw i32 %i.aj, %2
   %i.al = icmp eq i8 %i.n, 102
-  %4 = select i1 %i.al, i32 8, i32 0
-  %5 = add nuw nsw i32 %3, %4
-  %6 = icmp eq i8 %i.n, 103
-  %i.am = select i1 %6, i32 12, i32 0
-  %i.an = add nuw nsw i32 %5, %i.am
+  %2 = icmp eq i8 %i.n, 103
+  %3 = select i1 %2, i32 12, i32 0
+  %4 = select i1 %i.al, i32 8, i32 %3
+  %i.am = select i1 %i.ak, i32 4, i32 %4
+  %i.an = add nuw nsw i32 %i.aj, %i.am
   %i.ao = shl nuw nsw i32 %i.ab, 4
-  %7 = shl i32 %1, 20
-  %8 = or disjoint i32 %i.ao, %7
-  %i.ap = or i32 %8, %i.an
-  %i.aq = or i32 %i.ap, %i.aa
+  %5 = or i32 %i.an, %i.ao
+  %6 = shl i32 %1, 20
+  %i.ap = or disjoint i32 %5, %6
+  %i.aq = or disjoint i32 %i.ap, %i.aa
   ret i32 %i.aq
 }
 
@@ -328,14 +326,12 @@ bb.e:                                             ; preds = %bb.d, %bb.b, %bb.a
   %i.ah = select i1 %i.ag, i32 3, i32 0
   %i.ai = add nuw nsw i32 %i.af, %i.ah
   %i.aj = icmp eq i8 %i.p, 15
-  %1 = select i1 %i.aj, i32 4, i32 0
-  %2 = add nuw nsw i32 %i.ai, %1
-  %i.ak = icmp eq i8 %i.p, 102
-  %i.al = select i1 %i.ak, i32 8, i32 0
-  %3 = add nuw nsw i32 %2, %i.al
-  %4 = icmp eq i8 %i.p, 103
-  %i.am = select i1 %4, i32 12, i32 0
-  %i.an = add nuw nsw i32 %3, %i.am
+  %1 = icmp eq i8 %i.p, 102
+  %i.ak = icmp eq i8 %i.p, 103
+  %i.al = select i1 %i.ak, i32 12, i32 0
+  %2 = select i1 %1, i32 8, i32 %i.al
+  %i.am = select i1 %i.aj, i32 4, i32 %2
+  %i.an = add nuw nsw i32 %i.ai, %i.am
   %i.ao = shl nuw nsw i32 %i.aa, 4
   %i.ap = or i32 %i.an, %i.ao
   %i.aq = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZZ8exeModelR5MixerE2cm, i64 136), align 8, !tbaa !422 ; 4 uses
@@ -403,20 +399,18 @@ _Z6execxtii.exit:                                 ; preds = %.peel.next, %_Z6exe
   %i.cn = select i1 %i.cm, i32 3, i32 0
   %i.co = add nuw nsw i32 %i.cl, %i.cn
   %i.cp = icmp eq i8 %i.bt, 15
-  %5 = select i1 %i.cp, i32 4, i32 0
-  %6 = add nuw nsw i32 %i.co, %5
-  %i.cq = icmp eq i8 %i.bt, 102
-  %i.cr = select i1 %i.cq, i32 8, i32 0
-  %7 = add nuw nsw i32 %6, %i.cr
-  %8 = icmp eq i8 %i.bt, 103
-  %i.cs = select i1 %8, i32 12, i32 0
-  %i.ct = add nuw nsw i32 %7, %i.cs
+  %3 = icmp eq i8 %i.bt, 102
+  %i.cq = icmp eq i8 %i.bt, 103
+  %i.cr = select i1 %i.cq, i32 12, i32 0
+  %4 = select i1 %3, i32 8, i32 %i.cr
+  %i.cs = select i1 %i.cp, i32 4, i32 %4
+  %i.ct = add nuw nsw i32 %i.co, %i.cs
   %i.cu = shl nuw nsw i32 %i.cg, 4
-  %9 = shl nuw nsw i32 %i.bi, 20
-  %10 = select i1 %i.bj, i32 %9, i32 0
-  %11 = or disjoint i32 %i.cu, %10
-  %i.cv = or i32 %i.ct, %11
-  %i.cw = or i32 %i.cv, %i.cf
+  %5 = or i32 %i.ct, %i.cu
+  %6 = shl nuw nsw i32 %i.bi, 20
+  %7 = select i1 %i.bj, i32 %6, i32 0
+  %i.cv = or disjoint i32 %5, %7
+  %i.cw = or disjoint i32 %i.cv, %i.cf
   %i.cx = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZZ8exeModelR5MixerE2cm, i64 136), align 8, !tbaa !422 ; 4 uses
   %i.cy = add nsw i32 %i.cx, 1
   store i32 %i.cy, ptr getelementptr inbounds nuw (i8, ptr @_ZZ8exeModelR5MixerE2cm, i64 136), align 8, !tbaa !422
@@ -819,7 +813,6 @@ bb.bl:                                            ; preds = %bb.bk
 
 bb.bm:                                            ; preds = %bb.bk, %bb.bl, %_ZN13RunContextMap3mixER5Mixer.exit82
   %i.uk = tail call i32 @llvm.smax.i32(i32 %i.rg, i32 2)
-  %spec.store.select4 = add nsw i32 %i.uk, -2
   %i.ul = load i32, ptr @pos, align 4, !tbaa !18  ; 3 uses
   %i.um = add nsw i32 %i.ul, -1
   %i.un = load i32, ptr @buf, align 8, !tbaa !364
@@ -870,14 +863,14 @@ bb.bm:                                            ; preds = %bb.bk, %bb.bl, %_ZN
   %i.wa = lshr i32 %i.vz, 2
   %i.wb = and i32 %i.wa, 56
   %i.wc = icmp eq i8 %i.ut, %i.uz
-  %0 = select i1 %i.wc, i32 64, i32 0
   %i.wd = load i32, ptr @_ZZ13contextModel2vE8filetype, align 4, !tbaa !449
   %i.we = icmp eq i32 %i.wd, 8
-  %i.wf = select i1 %i.we, i32 128, i32 0
-  %i.wg = add nuw i32 %spec.store.select4, %0
+  %0 = select i1 %i.we, i32 128, i32 0
+  %i.wf = select i1 %i.wc, i32 62, i32 -2
+  %i.wg = add i32 %i.uk, %i.wf
   %i.wh = add i32 %i.wg, %i.vy
   %i.wi = add i32 %i.wh, %i.wb
-  %i.wj = add i32 %i.wi, %i.wf
+  %i.wj = add i32 %i.wi, %0
   %i.wk = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZZ13contextModel2vE1m, i64 88), align 8, !tbaa !393 ; 2 uses
   %i.wl = add nsw i32 %i.wk, 1
   store i32 %i.wl, ptr getelementptr inbounds nuw (i8, ptr @_ZZ13contextModel2vE1m, i64 88), align 8, !tbaa !393

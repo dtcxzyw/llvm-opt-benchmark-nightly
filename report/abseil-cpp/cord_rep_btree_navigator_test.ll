@@ -204,9 +204,8 @@ _ZN4absl12lts_2026052613cord_internal7CordRep5UnrefEPS2_.exit: ; preds = %bb.l, 
   %.0.i.i.i = select i1 %i.br, i64 32, i64 %i.bs  ; 2 uses
   %i.bt = icmp samesign ult i64 %.0.i.i.i, 513    ; 2 uses
   %.neg.i.i.i = select i1 %i.bt, i64 -8, i64 -64
-  %i.bu = select i1 %i.bt, i64 8, i64 64
-  %5 = add nsw i64 %.0.i.i.i, -1
-  %i.bv = add nuw nsw i64 %5, %i.bu
+  %i.bu = select i1 %i.bt, i64 7, i64 63
+  %i.bv = add nuw nsw i64 %i.bu, %.0.i.i.i
   %i.bw = and i64 %i.bv, %.neg.i.i.i              ; 3 uses
   %i.bx = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bw) #36
           to label %bb.n unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
@@ -269,9 +268,8 @@ _ZN4absl12lts_2026052613cord_internal7CordRep5UnrefEPS2_.exit19: ; preds = %bb.q
   %.0.i.i.i23 = select i1 %i.cn, i64 32, i64 %i.co ; 2 uses
   %i.cp = icmp samesign ult i64 %.0.i.i.i23, 513  ; 2 uses
   %.neg.i.i.i24 = select i1 %i.cp, i64 -8, i64 -64
-  %i.cq = select i1 %i.cp, i64 8, i64 64
-  %6 = add nsw i64 %.0.i.i.i23, -1
-  %i.cr = add nuw nsw i64 %6, %i.cq
+  %i.cq = select i1 %i.cp, i64 7, i64 63
+  %i.cr = add nuw nsw i64 %i.cq, %.0.i.i.i23
   %i.cs = and i64 %i.cr, %.neg.i.i.i24            ; 3 uses
   %i.ct = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cs) #36
           to label %bb.s unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
@@ -674,9 +672,8 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %.0.i.i.i = select i1 %i.g, i64 32, i64 %i.h    ; 2 uses
   %i.i = icmp samesign ult i64 %.0.i.i.i, 513     ; 2 uses
   %.neg.i.i.i = select i1 %i.i, i64 -8, i64 -64
-  %i.j = select i1 %i.i, i64 8, i64 64
-  %4 = add nsw i64 %.0.i.i.i, -1
-  %i.k = add nuw nsw i64 %4, %i.j
+  %i.j = select i1 %i.i, i64 7, i64 63
+  %i.k = add nuw nsw i64 %i.j, %.0.i.i.i
   %i.l = and i64 %i.k, %.neg.i.i.i                ; 3 uses
   %i.m = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.l) #36
           to label %bb.c unwind label %.loopexit  ; 6 uses

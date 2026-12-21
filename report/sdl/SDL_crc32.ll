@@ -41,11 +41,10 @@ bb.a:
   %i.s = select i1 %.not.6.i, i32 1994146192, i32 0
   %i.t = and i32 %i.p, 2
   %.not.7.i = icmp eq i32 %i.t, 0
-  %3 = select i1 %.not.7.i, i32 -306674912, i32 0
   %i.u = lshr i32 %i.q, 2
+  %3 = select i1 %.not.7.i, i32 314082080, i32 -16777216
   %4 = lshr i32 %.078, 8
-  %5 = or disjoint i32 %4, -16777216
-  %i.v = xor i32 %5, %i.u
+  %i.v = xor i32 %i.u, %4
   %i.w = xor i32 %i.v, %i.s
   %i.x = xor i32 %i.w, %3                         ; 2 uses
   %i.y = add nuw i64 %.09, 1                      ; 2 uses

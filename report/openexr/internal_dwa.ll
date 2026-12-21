@@ -205,8 +205,8 @@ bb.fk:                                            ; preds = %bb.e
 
 bb.fl:                                            ; preds = %bb.fk
   %i.nn = lshr i32 %i.k, %i.j
-  %spec.store.select = tail call i32 @llvm.umax.i32(i32 %i.nn, i32 1)
-  %i.no = tail call range(i32 21, 32) i32 @llvm.ctlz.i32(i32 range(i32 0, 256) %spec.store.select, i1 true)
+  %4 = or i32 %i.nn, 1
+  %i.no = tail call range(i32 23, 32) i32 @llvm.ctlz.i32(i32 %4, i1 true)
   %i.np = sub nuw nsw i32 32, %i.no               ; 2 uses
   %i.nq = shl nuw nsw i32 1, %i.np                ; 3 uses
   %i.nr = sub nsw i32 0, %i.nq                    ; 4 uses
@@ -607,9 +607,6 @@ declare void @llvm.prefetch.p0(ptr readonly captures(none), i32 immarg range(i32
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #9
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.ctpop.i16(i16) #9

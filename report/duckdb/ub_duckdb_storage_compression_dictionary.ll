@@ -204,11 +204,9 @@ bb.g:                                             ; preds = %.noexc39, %.lr.ph.i
 
 bb.h:                                             ; preds = %._crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %i.a, i8 0, i64 128, i1 false)
   %i.bf = getelementptr inbounds nuw [4 x i8], ptr %i.aq, i64 %i.aw
-  %i.bg = shl nuw nsw i64 %i.av, 2                ; 3 uses
-  %2 = sub nuw nsw i64 128, %i.bg
-  %3 = getelementptr i8, ptr %i.a, i64 %i.bg
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %3, i8 0, i64 %2, i1 false)
+  %i.bg = shl nuw nsw i64 %i.av, 2
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 4 %i.bf, i64 %i.bg, i1 false)
   %i.bh = zext i8 %i.au to i64
   %i.bi = mul i64 %i.aw, %i.bh

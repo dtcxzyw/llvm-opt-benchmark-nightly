@@ -114,14 +114,13 @@ bb.c:                                             ; preds = %bb.b
 .thread.i:                                        ; preds = %bb.c, %bb.b
   %i.o = phi i64 [ %i.k, %bb.c ], [ 0, %bb.b ]    ; 8 uses
   %i.p = phi i64 [ %i.n, %bb.c ], [ 0, %bb.b ]    ; 7 uses
-  %.not67.i = icmp eq i64 %i.o, 0                 ; 2 uses
-  %2 = select i1 %.not67.i, i64 0, i64 2
-  %.not68.i.a = icmp eq i64 %i.p, 0               ; 2 uses
-  %i.q = select i1 %.not68.i.a, i64 0, i64 2
-  %i.r = add i64 %i.o, 24
-  %3 = add i64 %i.r, %i.p
-  %4 = add i64 %3, %2
-  %i.s = add i64 %4, %i.q                         ; 7 uses
+  %2 = add i64 %i.p, %i.o
+  %.not68.i.a = icmp eq i64 %i.o, 0               ; 2 uses
+  %i.q = select i1 %.not68.i.a, i64 14, i64 16
+  %i.r = add i64 %2, %i.q
+  %.not68.i = icmp eq i64 %i.p, 0                 ; 2 uses
+  %3 = select i1 %.not68.i, i64 10, i64 12
+  %i.s = add i64 %i.r, %3                         ; 7 uses
   %.not14.i.i = icmp eq i64 %i.s, 0
   br i1 %.not14.i.i, label %mqtt_encode_len.exit.i, label %.lr.ph.i.i
 
@@ -236,7 +235,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.f
   %i.be = add nuw nsw i32 %.010.lcssa.i.i, 25
   %i.bf = zext nneg i32 %i.be to i64              ; 2 uses
   %i.bg = add i64 %i.o, %i.bf                     ; 2 uses
-  br i1 %.not67.i, label %bb.l, label %bb.k
+  br i1 %.not68.i.a, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.bh = icmp ugt i64 %i.o, 65535
@@ -265,7 +264,7 @@ add_user.exit.i:                                  ; preds = %bb.k
 
 bb.l:                                             ; preds = %add_user.exit.thread.i, %bb.j
   %.0.i = phi i64 [ %i.bj, %add_user.exit.thread.i ], [ %i.bg, %bb.j ]
-  br i1 %.not68.i.a, label %bb.n, label %bb.m
+  br i1 %.not68.i, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.bs = icmp ugt i64 %i.p, 65535

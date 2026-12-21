@@ -205,9 +205,8 @@ bb.z:                                             ; preds = %bb.q
   br i1 %i.gw, label %.lr.ph89.i.us, label %_RINvNtCsdEEMmLUVy6d_5rav1e3lrf20wiener_stripe_filterhECs2mu2Cb9JdUH_5ravif.exit.us
 
 .lr.ph89.i.us:                                    ; preds = %bb.z
-  %4 = add i64 %i.ge, 8
-  %.98.neg91.i.us = select i1 %i.gm, i64 27, i64 29
-  %i.gx = add i64 %4, %.98.neg91.i.us
+  %.98.neg91.i.us = select i1 %i.gm, i64 3, i64 5
+  %i.gx = add i64 %.98.neg91.i.us, %i.ge
   %i.gy = trunc i64 %i.gx to i32
   %i.gz = and i32 %i.gy, 31
   %notmask.i.us = shl nsw i32 -1, %i.gz
@@ -610,9 +609,8 @@ bb.z:                                             ; preds = %bb.q
   br i1 %i.gz, label %.lr.ph89.i.us, label %_RINvNtCsdEEMmLUVy6d_5rav1e3lrf20wiener_stripe_filtertECs2mu2Cb9JdUH_5ravif.exit.us
 
 .lr.ph89.i.us:                                    ; preds = %bb.z
-  %4 = add i64 %i.gh, 8
-  %.98.neg91.i.us = select i1 %i.gp, i64 27, i64 29
-  %i.ha = add i64 %4, %.98.neg91.i.us
+  %.98.neg91.i.us = select i1 %i.gp, i64 3, i64 5
+  %i.ha = add i64 %.98.neg91.i.us, %i.gh
   %i.hb = trunc i64 %i.ha to i32
   %i.hc = and i32 %i.hb, 31
   %notmask.i.us = shl nsw i32 -1, %i.hc

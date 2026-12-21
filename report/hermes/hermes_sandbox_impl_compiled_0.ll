@@ -205,10 +205,9 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %.01802 = phi i32 [ %i.ag, %bb.k ], [ %i.ah, %bb.j ] ; 3 uses
   %i.an = icmp slt i32 %4, 0
   %i.ao = select i1 %i.an, i32 6, i32 %4          ; 6 uses
-  %7 = add i32 %i.b, -512
   %.inv = icmp slt i32 %.01806, 0                 ; 2 uses
-  %i.ap = select i1 %.inv, i32 0, i32 288
-  %i.aq = add i32 %7, %i.ap                       ; 10 uses
+  %i.ap = select i1 %.inv, i32 -512, i32 -224
+  %i.aq = add i32 %i.ap, %i.b                     ; 10 uses
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.m, %bb.l
@@ -611,15 +610,14 @@ bb.av:                                            ; preds = %.loopexit8202
   %i.ut = getelementptr inbounds nuw i8, ptr %i.us, i64 8
   %.0.copyload.i7727 = load i32, ptr %i.ut, align 1 ; 5 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i7727) #16, !srcloc !559
-  %3 = add i32 %.36580, 4
   %.val7388 = load ptr, ptr %i.f, align 8, !tbaa !558
   %i.uu = getelementptr inbounds nuw i8, ptr %.val7388, i64 %i.ur
   %i.uv = getelementptr inbounds nuw i8, ptr %i.uu, i64 4
   %.0.copyload.i7728 = load i32, ptr %i.uv, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i7728) #16, !srcloc !559
   %i.uw = icmp eq i32 %.0.copyload.i7727, %.0.copyload.i7728
-  %i.ux = select i1 %i.uw, i32 12, i32 8
-  %i.uy = add i32 %3, %i.ux
+  %i.ux = select i1 %i.uw, i32 16, i32 12
+  %i.uy = add i32 %i.ux, %.36580
   %i.uz = zext i32 %i.uy to i64
   %.val7387 = load ptr, ptr %i.f, align 8, !tbaa !558
   %i.va = getelementptr inbounds nuw i8, ptr %.val7387, i64 %i.uz
@@ -1022,15 +1020,14 @@ bb.fl:                                            ; preds = %.loopexit8171, %bb.
   %i.atr = getelementptr inbounds nuw i8, ptr %i.atq, i64 8
   %.0.copyload.i7885 = load i32, ptr %i.atr, align 1 ; 5 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i7885) #16, !srcloc !559
-  %4 = add i32 %.256641, 4
   %.val7244 = load ptr, ptr %i.f, align 8, !tbaa !558
   %i.ats = getelementptr inbounds nuw i8, ptr %.val7244, i64 %i.atp
   %i.att = getelementptr inbounds nuw i8, ptr %i.ats, i64 4
   %.0.copyload.i7886 = load i32, ptr %i.att, align 1 ; 2 uses
   tail call void asm sideeffect "", "r,~{dirflag},~{fpsr},~{flags}"(i32 %.0.copyload.i7886) #16, !srcloc !559
   %i.atu = icmp eq i32 %.0.copyload.i7885, %.0.copyload.i7886
-  %i.atv = select i1 %i.atu, i32 12, i32 8
-  %i.atw = add i32 %4, %i.atv
+  %i.atv = select i1 %i.atu, i32 16, i32 12
+  %i.atw = add i32 %i.atv, %.256641
   %i.atx = zext i32 %i.atw to i64
   %.val7243 = load ptr, ptr %i.f, align 8, !tbaa !558
   %i.aty = getelementptr inbounds nuw i8, ptr %.val7243, i64 %i.atx

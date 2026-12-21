@@ -202,19 +202,17 @@ bb.k:                                             ; preds = %.critedge
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %i.au = load i64, ptr %i.at, align 8, !tbaa !39 ; 2 uses
   %i.av = add nuw i64 %indvars.iv, 1              ; 3 uses
-  %i.aw = icmp ugt i64 %.3, %i.av                 ; 2 uses
+  %i.aw = icmp ugt i64 %.3, %i.av
+  %3 = select i1 %i.aw, i64 3, i64 1              ; 2 uses
   br i1 %.not199, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %.lr.ph223
-  %3 = select i1 %i.aw, i64 3, i64 1
-  %i.ax = add i64 %3, %i.au
+  %i.ax = add i64 %i.au, %3
   %i.ay = tail call noalias ptr @_emalloc(i64 noundef %i.ax) #25
   br label %bb.n
 
 bb.m:                                             ; preds = %.lr.ph223
-  %4 = select i1 %i.aw, i64 2, i64 0
-  %5 = add i64 %.0222, 1
-  %i.az = add i64 %5, %4
+  %i.az = add i64 %3, %.0222
   %i.ba = add i64 %i.az, %i.au
   %i.bb = tail call ptr @_erealloc(ptr noundef nonnull %.0177220, i64 noundef %i.ba) #26
   br label %bb.n

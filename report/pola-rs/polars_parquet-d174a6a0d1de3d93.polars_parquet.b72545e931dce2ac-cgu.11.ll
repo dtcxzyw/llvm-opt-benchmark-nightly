@@ -205,10 +205,8 @@ bb.h:                                             ; preds = %bb.f
 
 _RNvXs_NtNtNtCscgRAwXFJnXP_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5slice4iter11ChunksExactyEINtNtNtB8_7sources4once4OnceRSyEENtNtNtB8_6traits8iterator8Iterator9size_hintCsfISxE4fmY1Y_14polars_parquet.exit.i.i.i: ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !7103
-  %5 = shl nuw nsw i64 %i.j, 3, !dbg !7104        ; 3 uses
-  %6 = sub nuw nsw i64 512, %5, !dbg !7105
-  %7 = getelementptr i8, ptr %i.g, i64 %5, !dbg !7105
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %7, i8 0, i64 %6, i1 false), !dbg !7105, !alias.scope !7052
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(512) %i.g, i8 0, i64 512, i1 false), !dbg !7104, !alias.scope !7048
+  %5 = shl nuw nsw i64 %i.j, 3, !dbg !7105
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.g, ptr align 8 %i.i, i64 range(i64 0, 505) %5, i1 false), !dbg !7106
   %i.af = icmp eq i64 %4, 0, !dbg !7107
   br i1 %i.af, label %_RINvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB6_3ZipINtNtB8_5chain5ChainINtNtNtBc_5slice4iter11ChunksExactyEINtNtNtBa_7sources4once4OnceRSyEEINtB1k_9ChunksMuthEEINtB6_7ZipImplBX_B2o_E4folduNCINvNvNtNtNtBa_6traits8iterator8Iterator8for_each4callTB2j_QShENCINvNtNtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpacked6encode6encodeyE0E0EB4p_.exit, label %bb.i, !dbg !7107
@@ -611,15 +609,15 @@ begin_hunk_1_@llvm.memmove.p0.p0.i64
 !6906 = distinct !DILocation(line: 31, column: 13, scope: !6880, inlinedAt: !6883)
 !6907 = distinct !DISubprogram(name: "chunks_mut<u8>", linkageName: "_RNvMNtCscgRAwXFJnXP_4core5sliceSh10chunks_mutCsfISxE4fmY1Y_14polars_parquet", scope: !1355, file: !1353, line: 1199, type: !1310, scopeLine: 1199, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
 !6908 = distinct !DILexicalBlock(scope: !6820, file: !7009, line: 16, column: 9)
-!6909 = distinct !DISubprogram(name: "spec_next<usize>", linkageName: "_RNvXs3_NtNtCscgRAwXFJnXP_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCsfISxE4fmY1Y_14polars_parquet", scope: !1529, file: !1527, line: 780, type: !1310, scopeLine: 780, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
-!6910 = distinct !DILexicalBlock(scope: !6908, file: !7009, line: 17, column: 9)
-!6911 = distinct !DILexicalBlock(scope: !6910, file: !7009, line: 18, column: 9)
-!6912 = distinct !DISubprogram(name: "next<usize>", linkageName: "_RNvXs4_NtNtCscgRAwXFJnXP_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCsfISxE4fmY1Y_14polars_parquet", scope: !1530, file: !1527, line: 865, type: !1310, scopeLine: 865, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
-!6913 = distinct !DISubprogram(name: "zero", linkageName: "_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero", scope: !7051, file: !7045, line: 165, type: !1310, scopeLine: 165, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
-!6914 = distinct !DILocation(line: 17, column: 30, scope: !6908)
-!6915 = distinct !{!6915, i1 true, !"_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero"}
-!6916 = distinct !{!6916, !6915, !"_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero: argument 0"}
-!6917 = distinct !DILexicalBlock(scope: !6911, file: !7009, line: 18, column: 9)
+!6909 = distinct !{!6909, i1 true, !"_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero"}
+!6910 = distinct !{!6910, !6909, !"_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero: argument 0"}
+!6911 = distinct !DISubprogram(name: "zero", linkageName: "_RNvXs5_NtNtNtCsfISxE4fmY1Y_14polars_parquet7parquet8encoding9bitpackedAyj40_INtB5_8UnpackedyE4zero", scope: !7049, file: !7045, line: 165, type: !1310, scopeLine: 165, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
+!6912 = distinct !DILocation(line: 17, column: 30, scope: !6908)
+!6913 = distinct !DISubprogram(name: "spec_next<usize>", linkageName: "_RNvXs3_NtNtCscgRAwXFJnXP_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtB5_17RangeIteratorImpl9spec_nextCsfISxE4fmY1Y_14polars_parquet", scope: !1529, file: !1527, line: 780, type: !1310, scopeLine: 780, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
+!6914 = distinct !DILexicalBlock(scope: !6908, file: !7009, line: 17, column: 9)
+!6915 = distinct !DILexicalBlock(scope: !6914, file: !7009, line: 18, column: 9)
+!6916 = distinct !DISubprogram(name: "next<usize>", linkageName: "_RNvXs4_NtNtCscgRAwXFJnXP_4core4iter5rangeINtNtNtB9_3ops5range5RangejENtNtNtB7_6traits8iterator8Iterator4nextCsfISxE4fmY1Y_14polars_parquet", scope: !1530, file: !1527, line: 865, type: !1310, scopeLine: 865, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
+!6917 = distinct !DILexicalBlock(scope: !6915, file: !7009, line: 18, column: 9)
 !6918 = distinct !DISubprogram(name: "size_hint<u8>", linkageName: "_RNvXs1f_NtNtCscgRAwXFJnXP_4core5slice4iterINtB6_9ChunksMuthENtNtNtNtBa_4iter6traits8iterator8Iterator9size_hintCsfISxE4fmY1Y_14polars_parquet", scope: !7053, file: !1511, line: 1694, type: !1321, scopeLine: 1694, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
 !6919 = distinct !DISubprogram(name: "size_hint<core::iter::adapters::chain::Chain<core::slice::iter::ChunksExact<u64>, core::iter::sources::once::Once<&[u64]>>, core::slice::iter::ChunksMut<u8>>", linkageName: "_RNvXs1_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3zipINtB5_3ZipINtNtB7_5chain5ChainINtNtNtBb_5slice4iter11ChunksExactyEINtNtNtB9_7sources4once4OnceRSyEEINtB1j_9ChunksMuthEEINtB5_7ZipImplBW_B2n_E9size_hintCsfISxE4fmY1Y_14polars_parquet", scope: !7054, file: !7025, line: 220, type: !1310, scopeLine: 220, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1309)
 !6920 = distinct !DILexicalBlock(scope: !6919, file: !7025, line: 221, column: 9)
@@ -750,15 +748,15 @@ begin_hunk_1_@llvm.memmove.p0.p0.i64
 !7045 = !DIFile(filename: "crates/polars-parquet/src/parquet/encoding/bitpacked/mod.rs", directory: "/opt-bench/work/pola-rs/polars", checksumkind: CSK_MD5, checksum: "d496a0c7d31f93fc6367d3a67e68c6fb")
 !7046 = !DINamespace(name: "{impl#10}", scope: !7010)
 !7047 = !DILocation(line: 16, column: 36, scope: !6820)
-!7048 = !DILexicalBlockFile(scope: !6911, file: !7009, discriminator: 2)
-!7049 = !DILocation(line: 18, column: 18, scope: !7048)
-!7050 = !DILocation(line: 866, column: 14, scope: !6912, inlinedAt: !7049)
-!7051 = !DINamespace(name: "{impl#7}", scope: !7010)
-!7052 = !{!6916}
+!7048 = !{!6910}
+!7049 = !DINamespace(name: "{impl#7}", scope: !7010)
+!7050 = !DILexicalBlockFile(scope: !6915, file: !7009, discriminator: 2)
+!7051 = !DILocation(line: 18, column: 18, scope: !7050)
+!7052 = !DILocation(line: 866, column: 14, scope: !6916, inlinedAt: !7051)
 !7053 = !DINamespace(name: "{impl#79}", scope: !1512)
 !7054 = !DINamespace(name: "{impl#3}", scope: !7026)
 !7055 = !DINamespace(name: "{impl#21}", scope: !7026)
-!7056 = !DILocation(line: 25, column: 14, scope: !6910)
+!7056 = !DILocation(line: 25, column: 14, scope: !6914)
 !7057 = !DILocation(line: 887, column: 14, scope: !6926, inlinedAt: !7056)
 !7058 = !DINamespace(name: "{impl#90}", scope: !1512)
 !7059 = !DIFile(filename: "library/core/src/iter/adapters/chain.rs", directory: "/rustc/48cc71ee88cd0f11217eced958b9930970da998b", checksumkind: CSK_MD5, checksum: "1ecf4dff947fa1d47b5744c5d044ec9e")
@@ -806,8 +804,8 @@ begin_hunk_1_@llvm.memmove.p0.p0.i64
 !7101 = !DILocation(line: 34, column: 2, scope: !6804)
 !7102 = !DILocation(line: 1200, column: 9, scope: !6907, inlinedAt: !7047)
 !7103 = !DILocation(line: 17, column: 13, scope: !6908)
-!7104 = !DILocation(line: 781, column: 12, scope: !6909, inlinedAt: !7050)
-!7105 = !DILocation(line: 166, column: 9, scope: !6913, inlinedAt: !6914)
+!7104 = !DILocation(line: 166, column: 9, scope: !6911, inlinedAt: !6912)
+!7105 = !DILocation(line: 781, column: 12, scope: !6913, inlinedAt: !7052)
 !7106 = !DILocation(line: 19, column: 13, scope: !6917)
 !7107 = !DILocation(line: 1695, column: 12, scope: !6918, inlinedAt: !6930)
 !7108 = !DILocation(line: 1905, column: 17, scope: !6931, inlinedAt: !6935)

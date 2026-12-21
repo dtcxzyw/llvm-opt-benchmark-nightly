@@ -140,19 +140,16 @@ bb.o:                                             ; preds = %bb.n
   %i.ay = and i16 %i.ax, 3
   %i.az = lshr i16 %i.ax, 2
   %i.ba = and i16 %i.az, 7                        ; 2 uses
-  %i.bb = icmp eq i32 %i.ap, 1                    ; 3 uses
+  %i.bb = icmp eq i32 %i.ap, 1
   %i.bc = lshr i16 %i.ax, 5                       ; 2 uses
   %i.bd = shl nuw nsw i16 %i.ba, 3
   %i.be = or disjoint i16 %i.bd, %i.ay
   %i.bf = shl nuw nsw i16 %i.ba, 7
-  %0 = select i1 %i.bb, i16 %i.bf, i16 0
-  %1 = or disjoint i16 %i.be, %0
   %i.bg = shl nuw nsw i16 %i.bc, 10
-  %2 = select i1 %i.bb, i16 %i.bg, i16 0
-  %i.bh = or disjoint i16 %1, %2
+  %i.bh = or disjoint i16 %i.bf, %i.bg
   %i.bi = shl nuw i16 %i.bc, 13
-  %i.bj = select i1 %i.bb, i16 0, i16 %i.bi
-  %i.bk = or disjoint i16 %i.bh, %i.bj
+  %i.bj = select i1 %i.bb, i16 %i.bh, i16 %i.bi
+  %i.bk = or disjoint i16 %i.bj, %i.be
   %i.bl = getelementptr inbounds nuw [2 x i8], ptr @_ZN4ojph5local9uvlc_tbl0E, i64 %indvars.iv.i.i1
   store i16 %i.bk, ptr %i.bl, align 2, !tbaa !21
   br label %bb.v
@@ -272,19 +269,16 @@ bb.x:                                             ; preds = %bb.w
   %i.eg = and i16 %i.ef, 3
   %i.eh = lshr i16 %i.ef, 2
   %i.ei = and i16 %i.eh, 7                        ; 2 uses
-  %i.ej = icmp eq i32 %i.dz, 1                    ; 3 uses
+  %i.ej = icmp eq i32 %i.dz, 1
   %i.ek = lshr i16 %i.ef, 5                       ; 2 uses
   %i.el = shl nuw nsw i16 %i.ei, 3
   %i.em = or disjoint i16 %i.el, %i.eg
   %i.en = shl nuw nsw i16 %i.ei, 7
-  %3 = select i1 %i.ej, i16 %i.en, i16 0
-  %4 = or disjoint i16 %i.em, %3
   %i.eo = shl nuw nsw i16 %i.ek, 10
-  %5 = select i1 %i.ej, i16 %i.eo, i16 0
-  %i.ep = or disjoint i16 %4, %5
+  %i.ep = or disjoint i16 %i.en, %i.eo
   %i.eq = shl nuw i16 %i.ek, 13
-  %i.er = select i1 %i.ej, i16 0, i16 %i.eq
-  %i.es = or disjoint i16 %i.ep, %i.er
+  %i.er = select i1 %i.ej, i16 %i.ep, i16 %i.eq
+  %i.es = or disjoint i16 %i.er, %i.em
   br label %bb.z
 
 bb.y:                                             ; preds = %bb.w

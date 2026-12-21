@@ -160,7 +160,7 @@ define internal fastcc range(i64 16, 1) i64 @cts128_cs1_encrypt(ptr noundef %0, 
 bb.a:
   %4 = alloca %union.aligned_16bytes, align 8     ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #7
-  %i.a = and i64 %3, 15                           ; 5 uses
+  %i.a = and i64 %3, 15                           ; 3 uses
   %i.b = and i64 %3, -16                          ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !17
@@ -177,9 +177,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 %i.b
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 %i.b
-  %5 = sub nuw nsw i64 16, %i.a
-  %6 = getelementptr i8, ptr %4, i64 %i.a
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %6, i8 0, i64 %5, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %4, ptr align 1 %i.i, i64 %i.a, i1 false)
   %i.k = load ptr, ptr %i.c, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
@@ -201,7 +199,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 define internal fastcc i64 @cts128_cs2_encrypt(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %2, i64 noundef range(i64 16, 0) %3) unnamed_addr #2 {
 bb.a:
   %4 = alloca %union.aligned_16bytes, align 8     ; 5 uses
-  %i.a = and i64 %3, 15                           ; 5 uses
+  %i.a = and i64 %3, 15                           ; 3 uses
   %i.b = icmp eq i64 %i.a, 0
   br i1 %i.b, label %bb.b, label %bb.c
 
@@ -243,9 +241,7 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 %i.o
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 %i.o ; 2 uses
-  %5 = sub nuw nsw i64 16, %i.a
-  %6 = getelementptr i8, ptr %4, i64 %i.a
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %6, i8 0, i64 %5, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %4, ptr noundef nonnull align 1 dereferenceable(1) %i.u, i64 %i.a, i1 false)
   %i.w = getelementptr inbounds i8, ptr %i.v, i64 -16 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.v, ptr noundef nonnull align 1 dereferenceable(1) %i.w, i64 %i.a, i1 false)
@@ -288,7 +284,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.h = and i64 %3, 15                           ; 2 uses
   %i.i = icmp eq i64 %i.h, 0
-  %spec.store.select = select i1 %i.i, i64 16, i64 %i.h ; 5 uses
+  %spec.store.select = select i1 %i.i, i64 16, i64 %i.h ; 3 uses
   %i.j = sub nuw i64 %3, %spec.store.select       ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !17
@@ -301,9 +297,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 %i.j
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 %i.j ; 2 uses
-  %5 = sub nuw nsw i64 16, %spec.store.select
-  %6 = getelementptr i8, ptr %4, i64 %spec.store.select
-  call void @llvm.memset.p0.i64(ptr align 1 %6, i8 0, i64 %5, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %4, ptr noundef nonnull align 1 dereferenceable(1) %i.p, i64 %spec.store.select, i1 false)
   %i.r = getelementptr inbounds i8, ptr %i.q, i64 -16 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.q, ptr noundef nonnull align 1 dereferenceable(1) %i.r, i64 %spec.store.select, i1 false)

@@ -205,10 +205,10 @@ bb.l:                                             ; preds = %bb.l, %bb.k
   %i.dl = load i8, ptr %i.dk, align 1, !tbaa !65
   %.not32 = icmp eq i8 %i.dl, %i.df
   %i.dm = add i8 %.053, -1
-  br i1 %.not32, label %.loopexit.loopexit, label %bb.l, !llvm.loop !191
+  br i1 %.not32, label %.loopexit, label %bb.l, !llvm.loop !191
 
 bb.m:                                             ; preds = %bb.j
-  %i.dn = select i1 %.not30, i8 56, i8 0          ; 2 uses
+  %i.dn = select i1 %.not30, i8 56, i8 0
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.n, %bb.m
@@ -227,20 +227,14 @@ bb.o:                                             ; preds = %bb.j
   br i1 %or.cond, label %bb.p, label %bb.q, !llvm.loop !193
 
 bb.p:                                             ; preds = %bb.o
-  %5 = add i8 %i.dh, -65
-  %i.du = select i1 %.not30, i8 56, i8 0          ; 2 uses
-  %i.dv = add i8 %5, %i.du                        ; 2 uses
+  %i.du = select i1 %.not30, i8 -9, i8 -65
+  %i.dv = add i8 %i.du, %i.dh                     ; 2 uses
   %.pre = zext i8 %i.dv to i64
   br label %.loopexit
 
-.loopexit.loopexit:                               ; preds = %bb.l
-  %.pre65 = select i1 %.not30, i8 56, i8 0
-  br label %.loopexit
-
-.loopexit:                                        ; preds = %bb.n, %.loopexit.loopexit, %bb.p
-  %.pre-phi66 = phi i8 [ %i.du, %bb.p ], [ %.pre65, %.loopexit.loopexit ], [ %i.dn, %bb.n ] ; 2 uses
-  %.pre-phi = phi i64 [ %.pre, %bb.p ], [ %i.dj, %.loopexit.loopexit ], [ %i.do, %bb.n ] ; 3 uses
-  %.2 = phi i8 [ %i.dv, %bb.p ], [ %.053, %.loopexit.loopexit ], [ %.154, %bb.n ] ; 2 uses
+.loopexit:                                        ; preds = %bb.n, %bb.l, %bb.p
+  %.pre-phi = phi i64 [ %i.dj, %bb.l ], [ %.pre, %bb.p ], [ %i.do, %bb.n ] ; 3 uses
+  %.2 = phi i8 [ %.053, %bb.l ], [ %i.dv, %bb.p ], [ %.154, %bb.n ] ; 2 uses
   %i.dw = zext i1 %.not30 to i64
   %i.dx = getelementptr inbounds nuw [8 x i8], ptr %i.cw, i64 %i.dw
   %i.dy = load i64, ptr %i.dx, align 8, !tbaa !56
@@ -271,10 +265,11 @@ bb.p:                                             ; preds = %bb.o
   store i8 %.2, ptr %i.et, align 1, !tbaa !126
   %i.eu = and i32 %i.eh, 5
   %.not.i38 = icmp eq i32 %i.eu, 0                ; 2 uses
-  %i.ev = select i1 %.not.i38, i8 2, i8 6
-  %i.ew = or disjoint i8 %i.ev, %.pre-phi66
+  %5 = select i1 %.not.i38, i8 2, i8 6
+  %i.ev = select i1 %.not30, i8 56, i8 0          ; 2 uses
+  %i.ew = or disjoint i8 %5, %i.ev
   %i.ex = select i1 %.not.i38, i8 3, i8 5
-  %i.ey = or disjoint i8 %i.ex, %.pre-phi66
+  %i.ey = or disjoint i8 %i.ex, %i.ev
   %i.ez = getelementptr inbounds nuw [512 x i8], ptr @_ZN9Stockfish9BetweenBBE, i64 %.pre-phi
   %i.fa = zext nneg i8 %i.ey to i64
   %i.fb = getelementptr inbounds nuw [8 x i8], ptr %i.ez, i64 %i.fa

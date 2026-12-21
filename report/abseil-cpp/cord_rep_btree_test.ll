@@ -205,9 +205,8 @@ bb.c:                                             ; preds = %bb.b
   %.0.i.i.i = select i1 %i.k, i64 32, i64 %i.l    ; 2 uses
   %i.m = icmp samesign ult i64 %.0.i.i.i, 513     ; 2 uses
   %.neg.i.i.i = select i1 %i.m, i64 -8, i64 -64
-  %i.n = select i1 %i.m, i64 8, i64 64
-  %5 = add nsw i64 %.0.i.i.i, -1
-  %i.o = add nuw nsw i64 %5, %i.n
+  %i.n = select i1 %i.m, i64 7, i64 63
+  %i.o = add nuw nsw i64 %i.n, %.0.i.i.i
   %i.p = and i64 %i.o, %.neg.i.i.i                ; 3 uses
   %i.q = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.p) #35
           to label %bb.d unwind label %bb.f       ; 5 uses
@@ -610,9 +609,8 @@ bb.be:                                            ; preds = %_ZNSt6vectorIPN4abs
   %.0.i.i.i.i = select i1 %i.gn, i64 32, i64 %i.go ; 2 uses
   %i.gp = icmp samesign ult i64 %.0.i.i.i.i, 513  ; 2 uses
   %.neg.i.i.i.i = select i1 %i.gp, i64 -8, i64 -64
-  %i.gq = select i1 %i.gp, i64 8, i64 64
-  %56 = add nsw i64 %.0.i.i.i.i, -1
-  %i.gr = add nuw nsw i64 %56, %i.gq
+  %i.gq = select i1 %i.gp, i64 7, i64 63
+  %i.gr = add nuw nsw i64 %i.gq, %.0.i.i.i.i
   %i.gs = and i64 %i.gr, %.neg.i.i.i.i            ; 3 uses
   %i.gt = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.gs) #35
           to label %bb.bf unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !1995 ; 6 uses
@@ -1015,9 +1013,8 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %.0.i.i.i = select i1 %i.g, i64 32, i64 %i.h    ; 2 uses
   %i.i = icmp samesign ult i64 %.0.i.i.i, 513     ; 2 uses
   %.neg.i.i.i = select i1 %i.i, i64 -8, i64 -64
-  %i.j = select i1 %i.i, i64 8, i64 64
-  %4 = add nsw i64 %.0.i.i.i, -1
-  %i.k = add nuw nsw i64 %4, %i.j
+  %i.j = select i1 %i.i, i64 7, i64 63
+  %i.k = add nuw nsw i64 %i.j, %.0.i.i.i
   %i.l = and i64 %i.k, %.neg.i.i.i                ; 3 uses
   %i.m = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.l) #35
           to label %bb.c unwind label %.loopexit  ; 6 uses
@@ -1420,9 +1417,8 @@ bb.e:                                             ; preds = %bb.d, %.noexc82
   %.0.i.i.i85 = select i1 %i.ai, i64 32, i64 %i.aj ; 2 uses
   %i.ak = icmp samesign ult i64 %.0.i.i.i85, 513  ; 2 uses
   %.neg.i.i.i86 = select i1 %i.ak, i64 -8, i64 -64
-  %i.al = select i1 %i.ak, i64 8, i64 64
-  %46 = add nsw i64 %.0.i.i.i85, -1
-  %i.am = add nuw nsw i64 %46, %i.al
+  %i.al = select i1 %i.ak, i64 7, i64 63
+  %i.am = add nuw nsw i64 %i.al, %.0.i.i.i85
   %i.an = and i64 %i.am, %.neg.i.i.i86            ; 3 uses
   %i.ao = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.an) #35
           to label %bb.f unwind label %bb.j       ; 8 uses

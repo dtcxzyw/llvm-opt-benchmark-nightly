@@ -205,10 +205,9 @@ bb.g:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %i.b
   %i.ab = load i64, ptr %i.aa, align 8, !tbaa !643
   %i.ac = or i64 %.0.i.i, %i.ab                   ; 2 uses
-  %isneg.i.inv.i = icmp slt i64 %i.ac, 0
-  %i.ad = select i1 %isneg.i.inv.i, i64 0, i64 9223372036854775807
-  %6 = xor i64 %i.ac, %i.ad
-  %i.ae = xor i64 %6, -9223372036854775808
+  %isneg.i.inv.inv.i = icmp sgt i64 %i.ac, -1
+  %i.ad = select i1 %isneg.i.inv.inv.i, i64 -1, i64 -9223372036854775808
+  %i.ae = xor i64 %i.ad, %i.ac
   store i64 %i.ae, ptr %3, align 8, !tbaa !966
   br label %_ZZNK8facebook5velox9functions7qdigest14QuantileDigestIdSaIdEE6getMaxEvENKUliE_clEi.exit
 
@@ -271,10 +270,9 @@ bb.g:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw [8 x i8], ptr %i.aa, i64 %i.b
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !643
   %i.ad = and i64 %.0.i.i, %i.ac                  ; 2 uses
-  %isneg.i.inv.i = icmp slt i64 %i.ad, 0
-  %i.ae = select i1 %isneg.i.inv.i, i64 0, i64 9223372036854775807
-  %6 = xor i64 %i.ad, %i.ae
-  %i.af = xor i64 %6, -9223372036854775808
+  %isneg.i.inv.inv.i = icmp sgt i64 %i.ad, -1
+  %i.ae = select i1 %isneg.i.inv.inv.i, i64 -1, i64 -9223372036854775808
+  %i.af = xor i64 %i.ae, %i.ad
   store i64 %i.af, ptr %3, align 8, !tbaa !966
   br label %_ZZNK8facebook5velox9functions7qdigest14QuantileDigestIdSaIdEE6getMinEvENKUliE_clEi.exit
 
@@ -677,10 +675,9 @@ bb.g:                                             ; preds = %bb.f
   %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %i.b
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !585
   %i.ab = or i32 %.0.i.i, %i.aa                   ; 2 uses
-  %isneg.i.inv.i = icmp slt i32 %i.ab, 0
-  %i.ac = select i1 %isneg.i.inv.i, i32 0, i32 2147483647
-  %6 = xor i32 %i.ab, %i.ac
-  %i.ad = xor i32 %6, -2147483648
+  %isneg.i.inv.inv.i = icmp sgt i32 %i.ab, -1
+  %i.ac = select i1 %isneg.i.inv.inv.i, i32 -1, i32 -2147483648
+  %i.ad = xor i32 %i.ac, %i.ab
   store i32 %i.ad, ptr %3, align 4, !tbaa !1229
   br label %_ZZNK8facebook5velox9functions7qdigest14QuantileDigestIfSaIfEE6getMaxEvENKUliE_clEi.exit
 
@@ -742,10 +739,9 @@ bb.g:                                             ; preds = %bb.f
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.z, i64 %i.b
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !585
   %i.ac = and i32 %.0.i.i, %i.ab                  ; 2 uses
-  %isneg.i.inv.i = icmp slt i32 %i.ac, 0
-  %i.ad = select i1 %isneg.i.inv.i, i32 0, i32 2147483647
-  %6 = xor i32 %i.ac, %i.ad
-  %i.ae = xor i32 %6, -2147483648
+  %isneg.i.inv.inv.i = icmp sgt i32 %i.ac, -1
+  %i.ad = select i1 %isneg.i.inv.inv.i, i32 -1, i32 -2147483648
+  %i.ae = xor i32 %i.ad, %i.ac
   store i32 %i.ae, ptr %3, align 4, !tbaa !1229
   br label %_ZZNK8facebook5velox9functions7qdigest14QuantileDigestIfSaIfEE6getMinEvENKUliE_clEi.exit
 

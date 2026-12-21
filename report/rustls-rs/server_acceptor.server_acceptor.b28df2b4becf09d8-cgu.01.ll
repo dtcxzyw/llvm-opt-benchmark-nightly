@@ -202,10 +202,9 @@ bb.l:                                             ; preds = %bb.k
   %i.cj = icmp eq i32 %i.ci, 0
   %i.ck = and i1 %.sroa.0.0.i.i.i.i, %i.cj
   %i.cl = shl nuw i32 %i.cb, 10
-  %4 = add nsw i32 %i.cl, 1858256896
-  %i.cm = select i1 %i.ck, i32 512, i32 0
-  %5 = or disjoint i32 %i.cm, %4
-  %i.cn = or i32 %5, %i.ch                        ; 2 uses
+  %i.cm = select i1 %i.ck, i32 1858257408, i32 1858256896
+  %4 = add nsw i32 %i.cm, %i.cl
+  %i.cn = or i32 %4, %i.ch                        ; 2 uses
   %i.co = icmp ne i32 %i.cn, 0
   call void @llvm.assume(i1 %i.co)
   br label %bb.w
@@ -289,10 +288,9 @@ bb.s:                                             ; preds = %bb.r
   %i.eo = icmp eq i32 %i.en, 0
   %i.ep = and i1 %.sroa.0.0.i.i.i20.i, %i.eo
   %i.eq = shl nuw i32 %i.eg, 10
-  %6 = add nsw i32 %i.eq, 1858256896
-  %i.er = select i1 %i.ep, i32 512, i32 0
-  %7 = or disjoint i32 %i.er, %6
-  %i.es = or i32 %7, %i.em                        ; 2 uses
+  %i.er = select i1 %i.ep, i32 1858257408, i32 1858256896
+  %5 = add nsw i32 %i.er, %i.eq
+  %i.es = or i32 %5, %i.em                        ; 2 uses
   %i.et = icmp ne i32 %i.es, 0
   call void @llvm.assume(i1 %i.et)
   br label %_RNvMNtCsf4CGChoNMwa_4time4dateNtB2_4Date15checked_add_std.exit22.i
@@ -325,9 +323,8 @@ bb.v:                                             ; preds = %bb.u
   %i.fd = and i32 %i.fc, 100695055
   %i.fe = icmp samesign ult i32 %i.fd, 31745
   %i.ff = shl i32 %i.ez, 10
-  %i.fg = select i1 %i.fe, i32 512, i32 0
-  %8 = or disjoint i32 %i.fg, %i.ff
-  %i.fh = or disjoint i32 %8, 1
+  %i.fg = select i1 %i.fe, i32 513, i32 1
+  %i.fh = or disjoint i32 %i.fg, %i.ff
   br label %bb.w
 
 _RNvMNtCsf4CGChoNMwa_4time4dateNtB2_4Date8next_day.exit.i.invoke: ; preds = %bb.u, %bb.m, %bb.q, %bb.r, %bb.f, %bb.j, %bb.k

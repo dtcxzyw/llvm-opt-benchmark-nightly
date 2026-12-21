@@ -202,16 +202,17 @@ bb.eq:                                            ; preds = %.lr.ph3018, %bb.es
   call void @_RINvMNtCs2O29vuvTAEJ_14ty_python_core5placeNtB3_9PlaceExpr13try_from_exprRNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprEB5_(ptr noalias noundef nonnull sret([40 x i8]) align 8 captures(address) dereferenceable(40) %i.dx, ptr noundef nonnull align 8 %.sroa.0185.03016)
   %i.akd = load i8, ptr %i.no, align 1, !range !29, !noundef !5 ; 3 uses
   %.not415 = icmp eq i8 %i.akd, -2
-  br i1 %.not415, label %bb.es, label %2
+  br i1 %.not415, label %bb.es, label %bb.er
 
-2:                                                ; preds = %bb.eq
-  %.sroa.43856.0.copyload = load i8, ptr %.sroa.43856.0..sroa_idx, align 8 ; 3 uses
+bb.er:                                            ; preds = %bb.eq
+  %.sroa.43856.0.copyload = load i8, ptr %.sroa.43856.0..sroa_idx, align 8 ; 2 uses
   %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8
   %.not416 = icmp eq i8 %i.akd, -1
-  br i1 %.not416, label %3, label %bb.er
-
-bb.er:                                            ; preds = %3, %2
-  %.sroa.43856.0 = phi i8 [ %7, %3 ], [ %.sroa.43856.0.copyload, %2 ]
+  %2 = and i8 %.sroa.43856.0.copyload, 3
+  %or.cond.i = icmp eq i8 %2, 0
+  %3 = select i1 %or.cond.i, i8 3, i8 35
+  %4 = select i1 %.not416, i8 %3, i8 0
+  %.sroa.43856.0 = or i8 %.sroa.43856.0.copyload, %4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dw)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dw, ptr noundef nonnull align 8 dereferenceable(16) %i.dx, i64 16, i1 false)
   store i8 %.sroa.43856.0, ptr %.sroa.43856.0..sroa_idx3857, align 8
@@ -228,14 +229,6 @@ bb.er:                                            ; preds = %3, %2
   %i.akh = load i64, ptr %i.kp, align 8, !alias.scope !2227, !noundef !5 ; 2 uses
   %.not.i.i.i.i571 = icmp eq i64 %i.akh, 0
   br i1 %.not.i.i.i.i571, label %.noexc573, label %_RNvMs2_NtCs2O29vuvTAEJ_14ty_python_core7builderNtB5_20SemanticIndexBuilder13current_scope.exit.i.i572, !prof !8
-
-3:                                                ; preds = %2
-  %4 = and i8 %.sroa.43856.0.copyload, 3
-  %or.cond.i = icmp eq i8 %4, 0
-  %5 = select i1 %or.cond.i, i8 2, i8 34
-  %6 = or i8 %.sroa.43856.0.copyload, %5
-  %7 = or i8 %6, 1
-  br label %bb.er
 
 .noexc573:                                        ; preds = %bb.er
   call void @_RNvNtCs4NRVxsYgnAr_4core6option13expect_failed(ptr noalias noundef nonnull readonly captures(address, read_provenance) @55, i64 noundef 53, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @56) #25, !noalias !2227

@@ -202,7 +202,7 @@ bb.av:                                            ; preds = %bb.at, %bb.au, %bb.
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.de = load i64, ptr %i.dd, align 8, !tbaa !35
   %.not123 = icmp eq i64 %i.de, 0
-  %i.df = select i1 %.not123, i32 0, i32 8
+  %i.df = select i1 %.not123, i32 64, i32 72
   %i.dg = or disjoint i32 %i.dc, %i.df
   %i.dh = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.di = load i32, ptr %i.dh, align 8, !tbaa !33
@@ -215,9 +215,8 @@ bb.av:                                            ; preds = %bb.at, %bb.au, %bb.
   %i.dp = zext i1 %i.do to i32
   %i.dq = or disjoint i32 %i.dl, %i.dp
   %i.dr = trunc nuw nsw i32 %i.dq to i8
-  %8 = or i8 %i.dr, 64
   %i.ds = getelementptr inbounds nuw i8, ptr %1, i64 5
-  store i8 %8, ptr %i.cu, align 1, !tbaa !22
+  store i8 %i.dr, ptr %i.cu, align 1, !tbaa !22
   %i.dt = load i32, ptr %i.c, align 8, !tbaa !86
   %.tr = trunc i32 %i.dt to i8
   %i.du = shl i8 %.tr, 4
@@ -620,9 +619,8 @@ bb.bh:                                            ; preds = %bb.be
   store i64 %i.fh, ptr %i.n, align 8, !tbaa !72
   %i.fi = load i32, ptr %i.y, align 4, !tbaa !76
   %.not669 = icmp eq i32 %i.fi, 0
-  %i.fj = select i1 %.not669, i64 0, i64 4
-  %6 = add i64 %i.fh, 4
-  %i.fk = add i64 %6, %i.fj
+  %i.fj = select i1 %.not669, i64 4, i64 8
+  %i.fk = add i64 %i.fj, %i.fh
   br label %.thread725.thread
 
 bb.bi:                                            ; preds = %.outer910
@@ -689,12 +687,11 @@ bb.bm:                                            ; preds = %bb.bl
   br label %bb.bo
 
 bb.bn:                                            ; preds = %.loopexit1128
+  %6 = sub nuw i64 %i.gl, %i.gj
   %i.go = load i32, ptr %i.y, align 4, !tbaa !76
   %.not650 = icmp eq i32 %i.go, 0
-  %i.gp = select i1 %.not650, i64 0, i64 4
-  %reass.sub = sub nuw i64 %i.gl, %i.gj
-  %7 = add i64 %reass.sub, 4
-  %i.gq = add i64 %7, %i.gp
+  %i.gp = select i1 %.not650, i64 4, i64 8
+  %i.gq = add i64 %6, %i.gp
   br label %.thread725.thread
 
 bb.bo:                                            ; preds = %.thread746, %.loopexit1141

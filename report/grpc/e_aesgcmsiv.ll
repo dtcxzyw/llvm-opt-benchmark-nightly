@@ -205,16 +205,14 @@ _ZL14OPENSSL_memcpyPvPKvm.exit.i:                 ; preds = %bb.a, %._crit_edge.
 _ZN12_GLOBAL__N_128crypto_polyval_update_blocksEPNS_11polyval_ctxEPKhm.exit: ; preds = %._crit_edge.i, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #7
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
-  %i.at = and i64 %4, 15                          ; 4 uses
+  %i.at = and i64 %4, 15                          ; 2 uses
   %.not = icmp eq i64 %i.at, 0
   br i1 %.not, label %bb.b, label %._crit_edge.i37
 
 ._crit_edge.i37:                                  ; preds = %_ZN12_GLOBAL__N_128crypto_polyval_update_blocksEPNS_11polyval_ctxEPKhm.exit
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 %i.w
-  %9 = sub nuw nsw i64 16, %i.at
-  %i.au = getelementptr i8, ptr %i.i, i64 %i.at
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.au, i8 0, i64 %9, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.i, ptr readonly align 1 %8, i64 %i.at, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
+  %i.au = getelementptr inbounds nuw i8, ptr %3, i64 %i.w
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.i, ptr readonly align 1 %i.au, i64 %i.at, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, ptr noundef nonnull readonly align 16 dereferenceable(16) %i.i, i64 16, i1 false)
   %.0.copyload.i.i.i34 = load i64, ptr %i.f, align 8
@@ -307,16 +305,14 @@ _ZL14OPENSSL_memcpyPvPKvm.exit.i42:               ; preds = %bb.b, %._crit_edge.
 
 _ZN12_GLOBAL__N_128crypto_polyval_update_blocksEPNS_11polyval_ctxEPKhm.exit54: ; preds = %._crit_edge.i52, %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #7
-  %i.bw = and i64 %2, 15                          ; 4 uses
+  %i.bw = and i64 %2, 15                          ; 2 uses
   %.not24 = icmp eq i64 %i.bw, 0
   br i1 %.not24, label %._crit_edge.i81, label %._crit_edge.i67
 
 ._crit_edge.i67:                                  ; preds = %_ZN12_GLOBAL__N_128crypto_polyval_update_blocksEPNS_11polyval_ctxEPKhm.exit54
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 %i.az
-  %11 = sub nuw nsw i64 16, %i.bw
-  %i.bx = getelementptr i8, ptr %i.i, i64 %i.bw
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.bx, i8 0, i64 %11, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.i, ptr readonly align 1 %10, i64 %i.bw, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
+  %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 %i.az
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.i, ptr readonly align 1 %i.bx, i64 %i.bw, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, ptr noundef nonnull readonly align 16 dereferenceable(16) %i.i, i64 16, i1 false)
   %.0.copyload.i.i.i64 = load i64, ptr %i.d, align 8

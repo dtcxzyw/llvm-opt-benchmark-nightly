@@ -205,10 +205,10 @@ bb.ab:                                            ; preds = %bb.aa
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %i.jp, i8 0, i64 1024, i1 false)
   %i.kv = and i64 %i.kt, 4294966272
   %.not.i = icmp eq i64 %i.kv, 0
-  %spec.select.i = select i1 %.not.i, i32 %i.ku, i32 1023 ; 6 uses
+  %spec.select.i = select i1 %.not.i, i32 %i.ku, i32 1023 ; 5 uses
   store i32 %spec.select.i, ptr %7, align 4
   %i.kw = load ptr, ptr %8, align 8
-  %i.kx = zext i32 %spec.select.i to i64          ; 8 uses
+  %i.kx = zext i32 %spec.select.i to i64          ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.jp, ptr align 1 %i.kw, i64 %i.kx, i1 false)
   %i.ky = getelementptr inbounds nuw i8, ptr %i.jp, i64 %i.kx
   store i8 0, ptr %i.ky, align 1
@@ -256,12 +256,8 @@ bb.ag:                                            ; preds = %bb.af
 
 .noexc261:                                        ; preds = %bb.ag
   %i.lk = getelementptr inbounds nuw i8, ptr %i.lj, i64 4 ; 3 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %i.lk, i8 0, i64 1024, i1 false)
   store i32 %spec.select.i, ptr %i.lj, align 4
-  %13 = icmp ugt i32 %spec.select.i, 1023
-  %14 = sub nsw i64 1024, %i.kx
-  %15 = select i1 %13, i64 0, i64 %14
-  %16 = getelementptr i8, ptr %i.lk, i64 %i.kx
-  call void @llvm.memset.p0.i64(ptr align 1 %16, i8 0, i64 %15, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.lk, ptr nonnull align 4 %i.jp, i64 %i.kx, i1 false)
   %i.ll = getelementptr inbounds nuw i8, ptr %i.lk, i64 %i.kx
   store i8 0, ptr %i.ll, align 1

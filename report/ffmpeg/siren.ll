@@ -205,10 +205,9 @@ bb.i:                                             ; preds = %bb.i, %.preheader14
 
 .preheader146.2.i:                                ; preds = %.preheader146.2.i.unr-lcssa, %.epil.preheader
   %.lcssa438 = phi i32 [ %i.go, %.preheader146.2.i.unr-lcssa ], [ %i.ha, %.epil.preheader ]
-  %spec.select.i = add nsw i32 %i.fo, -32
   %.not.1.i = icmp slt i32 %.lcssa438, %i.fn
-  %i.hb = select i1 %.not.1.i, i32 0, i32 16
-  %spec.select.1.i = or disjoint i32 %i.hb, %spec.select.i ; 2 uses
+  %i.hb = select i1 %.not.1.i, i32 -32, i32 -16
+  %spec.select.1.i = add nsw i32 %i.hb, %i.fo     ; 2 uses
   %i.hc = or disjoint i32 %spec.select.1.i, 8     ; 3 uses
   %xtraiter450 = and i64 %wide.trip.count.i181, 1
   %i.hd = icmp eq i64 %i.do, 0
