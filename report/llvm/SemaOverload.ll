@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.clang::Qualifiers", align 8 ; 6 uses
   %10 = alloca %"class.clang::OpaqueValueExpr", align 8 ; 17 uses
   %11 = alloca %"class.clang::QualType", align 8  ; 11 uses
-  %.sroa.0127.0.extract.trunc = trunc i32 %4 to i16 ; 5 uses
+  %.sroa.0127.0.extract.trunc = trunc i32 %4 to i16 ; 6 uses
   %i.a = and i64 %3, -16
   %i.b = inttoptr i64 %i.a to ptr
   %i.c = load ptr, ptr %i.b, align 16, !tbaa !74  ; 4 uses
@@ -608,8 +608,10 @@ _ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95.thread: ; preds = %_ZN5clang
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hu, i64 16
   %i.hy = load i64, ptr %i.hx, align 16
   %i.hz = and i64 %i.hy, 1572864
-  %.not48183.a = icmp eq i64 %i.hz, 1048576
-  %i.ia = select i1 %.not48183.a, i64 0, i64 137438953472
+  %.not48183 = icmp eq i64 %i.hz, 1048576
+  %12 = select i1 %.not48183, i64 0, i64 137438953472
+  %.not48183.a = icmp eq i16 %.sroa.0127.0.extract.trunc, 0
+  %i.ia = select i1 %.not48183.a, i64 103079215104, i64 652835028992
   br label %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit99
 
 _ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95: ; preds = %_ZN5clang26ImplicitConversionSequence11setStandardEv.exit
@@ -624,8 +626,10 @@ _ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95: ; preds = %_ZN5clang26Impli
   %i.id = getelementptr inbounds nuw i8, ptr %i.ib, i64 16
   %i.ie = load i64, ptr %i.id, align 16
   %i.if = and i64 %i.ie, 1572864
-  %.not48.a = icmp eq i64 %i.if, 1048576
-  %i.ig = select i1 %.not48.a, i64 0, i64 137438953472 ; 2 uses
+  %.not48 = icmp eq i64 %i.if, 1048576
+  %13 = select i1 %.not48, i64 0, i64 137438953472 ; 2 uses
+  %.not48.a = icmp eq i16 %.sroa.0127.0.extract.trunc, 0
+  %i.ig = select i1 %.not48.a, i64 103079215104, i64 652835028992 ; 2 uses
   br i1 %i.ic, label %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit99, label %bb.aj
 
 bb.aj:                                            ; preds = %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95
@@ -634,18 +638,17 @@ bb.aj:                                            ; preds = %_ZNK5clang13CXXMeth
 
 _ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit99: ; preds = %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95.thread, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95, %bb.aj
   %i.ii = phi i64 [ %i.ig, %bb.aj ], [ %i.ig, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95 ], [ %i.ia, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95.thread ]
+  %14 = phi i64 [ %13, %bb.aj ], [ %13, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95 ], [ %12, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95.thread ]
   %.1.i.i98 = phi ptr [ %i.ih, %bb.aj ], [ %.pre175, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95 ], [ %i.hu, %_ZNK5clang13CXXMethodDecl15getRefQualifierEv.exit95.thread ]
-  %.not151185 = icmp eq i16 %.sroa.0127.0.extract.trunc, 0
   %i.ij = getelementptr inbounds nuw i8, ptr %.1.i.i98, i64 16
   %i.ik = load i64, ptr %i.ij, align 16
   %i.il = and i64 %i.ik, 1572864
   %i.im = icmp eq i64 %i.il, 0
-  %12 = select i1 %i.im, i64 1099511627776, i64 0
-  %i.in = select i1 %.not151185, i64 103079215104, i64 652835028992
-  %i.io = or disjoint i64 %i.in, %i.df
+  %i.in = select i1 %i.im, i64 1099511627776, i64 0
+  %i.io = or disjoint i64 %i.df, %i.ii
   %i.ip = or disjoint i64 %i.io, %.045
-  %i.iq = or disjoint i64 %i.ip, %i.ii
-  %i.ir = or disjoint i64 %i.iq, %12
+  %i.iq = or disjoint i64 %i.ip, %14
+  %i.ir = or disjoint i64 %i.iq, %i.in
   store i64 %i.ir, ptr %i.dd, align 8
   br label %.critedge
 
@@ -1048,9 +1051,9 @@ _ZN5clang20OverloadCandidateSet34AddDeferredMethodTemplateCandidateEPNS_20Functi
   store i32 %i.ba, ptr %i.av, align 8
   store ptr null, ptr %.0.i.i.i, align 8, !tbaa !1588
   %i.bb = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 8
-  %i.bc = select i1 %10, i8 64, i8 0
-  %i.bd = select i1 %9, i8 33, i8 1
-  %i.be = or disjoint i8 %i.bc, %i.bd
+  %i.bc = select i1 %9, i8 33, i8 1
+  %i.bd = select i1 %10, i8 64, i8 0
+  %i.be = or disjoint i8 %i.bd, %i.bc
   store i8 %i.be, ptr %i.bb, align 8
   %i.bf = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 16
   store ptr %1, ptr %i.bf, align 8, !tbaa !1593
@@ -1453,8 +1456,8 @@ _ZN5clang20OverloadCandidateSet25allocateDeferredCandidateINS_39DeferredMethodTe
   store i32 %i.z, ptr %i.u, align 8
   store ptr null, ptr %.0.i.i, align 8, !tbaa !1588
   %i.aa = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 8
-  %i.ab = select i1 %8, i8 64, i8 0
-  %i.ac = select i1 %7, i8 33, i8 1
+  %i.ab = select i1 %7, i8 33, i8 1
+  %i.ac = select i1 %8, i8 64, i8 0
   %i.ad = or disjoint i8 %i.ac, %i.ab
   store i8 %i.ad, ptr %i.aa, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 16
@@ -1857,7 +1860,7 @@ _ZL29isAllowableExplicitConversionRN5clang4SemaENS_8QualTypeES2_b.exit.thread: ;
   store i32 1, ptr %i.gt, align 4, !tbaa !1554
   %i.gu = and i32 %i.gs, -162
   %i.gv = select i1 %10, i32 161, i32 129
-  %i.gw = or disjoint i32 %i.gv, %i.gu
+  %i.gw = or disjoint i32 %i.gu, %i.gv
   store i32 %i.gw, ptr %i.gr, align 8
   br i1 %8, label %bb.v, label %bb.t
 
@@ -2260,9 +2263,9 @@ _ZN5clang20OverloadCandidateSet38AddDeferredConversionTemplateCandidateEPNS_20Fu
   store i32 %i.bc, ptr %i.ax, align 8
   store ptr null, ptr %.0.i.i.i, align 8, !tbaa !1588
   %i.bd = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 8
-  %i.be = select i1 %9, i8 8, i8 0
-  %i.bf = select i1 %7, i8 6, i8 2
-  %i.bg = or disjoint i8 %i.be, %i.bf
+  %i.be = select i1 %7, i8 6, i8 2
+  %i.bf = select i1 %9, i8 8, i8 0
+  %i.bg = or disjoint i8 %i.bf, %i.be
   store i8 %i.bg, ptr %i.bd, align 8
   %i.bh = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 16
   store ptr %1, ptr %i.bh, align 8, !tbaa !1623
@@ -2574,8 +2577,8 @@ _ZN5clang20OverloadCandidateSet25allocateDeferredCandidateINS_43DeferredConversi
   store i32 %i.z, ptr %i.u, align 8
   store ptr null, ptr %.0.i.i, align 8, !tbaa !1588
   %i.aa = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 8
-  %i.ab = select i1 %8, i8 8, i8 0
-  %i.ac = select i1 %6, i8 6, i8 2
+  %i.ab = select i1 %6, i8 6, i8 2
+  %i.ac = select i1 %8, i8 8, i8 0
   %i.ad = or disjoint i8 %i.ac, %i.ab
   store i8 %i.ad, ptr %i.aa, align 8
   %i.ae = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 16
@@ -2978,10 +2981,9 @@ bb.eg:                                            ; preds = %_ZNK5clang8QualType
   %i.uh = getelementptr inbounds nuw i8, ptr %i.ug, i64 16
   %i.ui = load i8, ptr %i.uh, align 16
   %i.uj = icmp eq i8 %i.ui, 42
-  %21 = select i1 %i.uj, i64 137438953472, i64 0
   %i.uk = and i64 %i.ub, -8658654068737
-  %22 = or disjoint i64 %i.uk, %21
-  %i.ul = or disjoint i64 %22, 549755813888
+  %21 = select i1 %i.uj, i64 687194767360, i64 549755813888
+  %i.ul = or disjoint i64 %21, %i.uk
   store i64 %i.ul, ptr %.v.sroa.sel, align 8
   br label %bb.eh
 
@@ -3384,9 +3386,8 @@ bb.bc:                                            ; preds = %_ZNK5clang12Functio
   %i.kj = shl nuw nsw i64 %i.ki, 37
   %i.kk = and i64 %i.kg, -8693013807105
   %i.kl = or disjoint i64 %i.kk, %i.kj
-  %i.km = select i1 %i.ke, i64 0, i64 549755813888
-  %13 = or disjoint i64 %i.kl, %i.km
-  %i.kn = or disjoint i64 %13, 34359738368
+  %i.km = select i1 %i.ke, i64 34359738368, i64 584115552256
+  %i.kn = or disjoint i64 %i.kl, %i.km
   store i64 %i.kn, ptr %i.kf, align 8
   br label %_ZNK5clang10Qualifiers18compatiblyIncludesES0_RKNS_10ASTContextE.exit.thread
 

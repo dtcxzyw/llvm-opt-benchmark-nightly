@@ -204,6 +204,7 @@ _ZN5clang4ExprC2ENS_4Stmt9StmtClassENS_8QualTypeENS_13ExprValueKindENS_14ExprObj
   store i64 %1, ptr %i.g, align 8, !tbaa !12
   %.not = icmp eq ptr %8, null                    ; 2 uses
   %i.n = inttoptr i64 %5 to ptr
+  %spec.select = select i1 %.not, i32 0, i32 16777216
   %spec.select13 = select i1 %.not, ptr %i.n, ptr %8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.p = ptrtoint ptr %spec.select13 to i64
@@ -211,9 +212,8 @@ _ZN5clang4ExprC2ENS_4Stmt9StmtClassENS_8QualTypeENS_13ExprValueKindENS_14ExprObj
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.r = load i32, ptr %i.q, align 8
   %i.s = and i32 %i.r, -134217728
-  %12 = select i1 %11, i32 67108864, i32 0        ; 2 uses
-  %i.t = select i1 %.not, i32 65536, i32 16842752
-  %i.u = or disjoint i32 %i.t, %i.s
+  %i.t = select i1 %11, i32 67174400, i32 65536   ; 2 uses
+  %i.u = or disjoint i32 %spec.select, %i.s
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 0, ptr %i.v, align 4, !tbaa !49
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -230,7 +230,7 @@ _ZN5clang4ExprC2ENS_4Stmt9StmtClassENS_8QualTypeENS_13ExprValueKindENS_14ExprObj
   %i.y = trunc i64 %.sroa.22.0.copyload to i32
   %i.z = and i32 %i.y, 65535
   %i.aa = or disjoint i32 %i.u, %i.z
-  %i.ab = or disjoint i32 %i.aa, %12              ; 2 uses
+  %i.ab = or disjoint i32 %i.aa, %i.t             ; 2 uses
   store i32 %i.ab, ptr %i.q, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %.not914.i = icmp eq i64 %.sroa.22.0.copyload, 0
@@ -286,6 +286,7 @@ middle.block:                                     ; preds = %vector.body
   %i.ar = and i32 %i.ab, -452853761
   %i.as = or disjoint i32 %i.ar, %i.aq
   store i32 %i.as, ptr %i.q, align 8
+  %12 = and i32 %i.t, 67108864
   %i.at = or i32 %12, %7
   %or.cond.not.not.i = icmp eq i32 %i.at, 0
   br i1 %or.cond.not.not.i, label %bb.c, label %_ZN5clang15ObjCMessageExpr18initArgsAndSelLocsEN4llvm8ArrayRefIPNS_4ExprEEENS2_INS_14SourceLocationEEENS_21SelectorLocationsKindE.exit

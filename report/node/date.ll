@@ -204,19 +204,21 @@ bb.a:
   %i.h = load i32, ptr %i.a, align 4              ; 4 uses
   %i.i = and i32 %i.h, 3
   %.not.i.i = icmp eq i32 %i.i, 0
-  br i1 %.not.i.i, label %bb.b, label %_ZN2v88internal9DateCache14EquivalentYearEi.exit
+  br i1 %.not.i.i, label %2, label %_ZN2v88internal9DateCache14EquivalentYearEi.exit
 
-bb.b:                                             ; preds = %bb.a
-  %2 = srem i32 %i.h, 100
-  %.not.i4.i = icmp ne i32 %2, 0
+2:                                                ; preds = %bb.a
+  %3 = srem i32 %i.h, 100
+  %.not.i4.i = icmp eq i32 %3, 0
+  br i1 %.not.i4.i, label %bb.b, label %_ZN2v88internal9DateCache14EquivalentYearEi.exit
+
+bb.b:                                             ; preds = %2
   %i.j = srem i32 %i.h, 400
   %i.k = icmp eq i32 %i.j, 0
-  %or.cond.i = or i1 %.not.i4.i, %i.k
-  %spec.select.i6 = select i1 %or.cond.i, i8 -92, i8 -81
+  %spec.select.i6 = select i1 %i.k, i8 32, i8 43
   br label %_ZN2v88internal9DateCache14EquivalentYearEi.exit
 
-_ZN2v88internal9DateCache14EquivalentYearEi.exit: ; preds = %bb.a, %bb.b
-  %3 = phi i8 [ %spec.select.i6, %bb.b ], [ -81, %bb.a ]
+_ZN2v88internal9DateCache14EquivalentYearEi.exit: ; preds = %bb.a, %2, %bb.b
+  %4 = phi i8 [ 32, %2 ], [ %spec.select.i6, %bb.b ], [ 43, %bb.a ]
   %i.l = add nsw i32 %i.h, 399999                 ; 4 uses
   %i.m = sdiv i32 %i.l, 4
   %i.n = mul nsw i32 %i.l, 365
@@ -234,8 +236,7 @@ _ZN2v88internal9DateCache14EquivalentYearEi.exit: ; preds = %bb.a, %bb.b
   %.lhs.trunc.i = mul nsw i16 %i.w, 12
   %i.x = srem i16 %.lhs.trunc.i, 28
   %.sext.i = trunc nsw i16 %i.x to i8
-  %4 = add i8 %.sext.i, 124
-  %.lhs.trunc6.i = add i8 %4, %3
+  %.lhs.trunc6.i = add nsw i8 %4, %.sext.i
   %i.y = urem i8 %.lhs.trunc6.i, 28
   %.zext.i = zext nneg i8 %i.y to i32
   %i.z = load i32, ptr %i.b, align 4              ; 2 uses

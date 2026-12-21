@@ -205,9 +205,9 @@ bb.do:                                            ; preds = %bb.dn, %bb.dm
   %.0333.lcssa = phi i32 [ 0, %bb.do ], [ %spec.select551, %._crit_edge.loopexit ]
   %i.sr = and i1 %i.cg, %i.si                     ; 3 uses
   %i.ss = select i1 %i.sr, i32 3, i32 1
-  %i.st = add nuw nsw i32 %i.ss, %.0336.lcssa
-  %i.su = add nuw nsw i32 %i.st, %.0333.lcssa     ; 2 uses
-  %4 = icmp samesign ugt i32 %i.su, 350
+  %i.st = add nuw i32 %.0336.lcssa, %i.ss
+  %i.su = add nsw i32 %i.st, %.0333.lcssa         ; 2 uses
+  %4 = icmp sgt i32 %i.su, 350
   br i1 %4, label %bb.dp, label %bb.dq
 
 bb.dp:                                            ; preds = %._crit_edge
@@ -610,7 +610,6 @@ define internal fastcc void @sqlite3CodeSubselect(ptr noundef %0, ptr nofree nou
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
   %.sroa.0 = alloca [12 x i8], align 8            ; 5 uses
-  %.sroa.6 = alloca { ptr, [1 x ptr] }, align 8   ; 5 uses
   %2 = alloca %struct.SelectDest, align 4         ; 8 uses
   %3 = alloca %struct.SelectDest, align 4         ; 9 uses
   %i.b = tail call fastcc ptr @sqlite3GetVdbe(ptr noundef %0) ; 48 uses
@@ -795,8 +794,7 @@ sqlite3VdbeAddOp2.exit:                           ; preds = %bb.m, %resizeOpArra
 
 bb.n:                                             ; preds = %sqlite3VdbeAddOp2.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
-  %i.by = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
+  %i.by = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   br label %tailrecurse.i
 
 tailrecurse.i:                                    ; preds = %bb.o, %bb.n
@@ -913,7 +911,6 @@ sqlite3VdbeAddOp1.exit118:                        ; preds = %resizeOpArray.exit.
   %i.du = phi i32 [ %.pre204, %resizeOpArray.exit._crit_edge.i.i114 ], [ %.pre205, %resizeOpArray.exit.i.i111 ] ; 3 uses
   %.0.i.i113 = phi i32 [ %i.cp, %resizeOpArray.exit._crit_edge.i.i114 ], [ 0, %resizeOpArray.exit.i.i111 ] ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.0, i8 0, i64 12, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6, i8 0, i64 16, i1 false)
   %i.dv = load i32, ptr %i.cn, align 8, !tbaa !1561
   %i.dw = load i32, ptr %i.cq, align 4, !tbaa !916 ; 6 uses
   %.not.i.i119 = icmp sgt i32 %i.dw, %i.du
@@ -1026,10 +1023,11 @@ bb.ad:                                            ; preds = %bb.ac
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fj, i64 16
   %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !1503
   %i.fp = load ptr, ptr %i.fo, align 8, !tbaa !1506
-  %i.fq = tail call fastcc ptr @sqlite3BinaryCompareCollSeq(ptr noundef nonnull %0, ptr noundef %i.fm, ptr noundef %i.fp) ; 0 uses
+  %i.fq = tail call fastcc ptr @sqlite3BinaryCompareCollSeq(ptr noundef nonnull %0, ptr noundef %i.fm, ptr noundef %i.fp)
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ab, %bb.ac, %bb.ad
+  %.sroa.6265.0 = phi ptr [ null, %bb.ab ], [ %i.fq, %bb.ad ], [ null, %bb.ac ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #44
   br label %sqlite3ReleaseTempReg.exit158
 
@@ -1042,6 +1040,9 @@ bb.af:                                            ; preds = %sqlite3VdbeAddOp2.e
 bb.ag:                                            ; preds = %bb.af
   %.not87 = icmp eq i8 %.0.i, 0
   %spec.select = select i1 %.not87, i8 98, i8 %.0.i
+  %4 = load ptr, ptr %i.by, align 8, !tbaa !1498
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %6 = load ptr, ptr %5, align 8, !tbaa !1598     ; 3 uses
   %i.ft = getelementptr inbounds nuw i8, ptr %0, i64 37 ; 7 uses
   %i.fu = load i8, ptr %i.ft, align 1, !tbaa !1638 ; 3 uses
   %.not.i = icmp eq i8 %i.fu, 0
@@ -1389,7 +1390,8 @@ bb.be:                                            ; preds = %bb.bd
   br label %sqlite3ReleaseTempReg.exit158
 
 sqlite3ReleaseTempReg.exit158:                    ; preds = %bb.be, %bb.bd, %sqlite3ReleaseTempReg.exit, %bb.ae, %bb.af
-  %.3 = phi i32 [ %.076, %bb.ae ], [ %.076, %bb.af ], [ %.1.lcssa, %sqlite3ReleaseTempReg.exit ], [ %.1.lcssa, %bb.bd ], [ %.1.lcssa, %bb.be ]
+  %.sroa.6265.1 = phi ptr [ null, %bb.af ], [ %6, %sqlite3ReleaseTempReg.exit ], [ %6, %bb.be ], [ %6, %bb.bd ], [ %.sroa.6265.0, %bb.ae ]
+  %.3 = phi i32 [ %.076, %bb.af ], [ %.1.lcssa, %sqlite3ReleaseTempReg.exit ], [ %.1.lcssa, %bb.be ], [ %.1.lcssa, %bb.bd ], [ %.076, %bb.ae ]
   %i.ky = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %i.kz = load ptr, ptr %i.ky, align 8, !tbaa !909 ; 2 uses
   %i.la = icmp eq ptr %i.kz, null
@@ -1423,7 +1425,7 @@ bb.bi:                                            ; preds = %bb.bh, %bb.bg
   %i.lo = load ptr, ptr %i.ln, align 8, !tbaa !839
   call fastcc void @freeP4(i32 noundef %i.lm, ptr noundef %i.lo)
   store ptr null, ptr %i.ln, align 8, !tbaa !839
-  %i.lp = call ptr @sqlite3_malloc(i32 noundef 33) ; 5 uses
+  %i.lp = call ptr @sqlite3_malloc(i32 noundef 33) ; 6 uses
   store ptr %i.lp, ptr %i.ln, align 8, !tbaa !839
   %.not56.i = icmp eq ptr %i.lp, null
   br i1 %.not56.i, label %bb.bk, label %bb.bj
@@ -1433,7 +1435,9 @@ bb.bj:                                            ; preds = %bb.bi
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.lp, i64 12
   store i32 1, ptr %.sroa.5.0..sroa_idx, align 4
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.lp, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6, i64 16, i1 false)
+  store ptr null, ptr %.sroa.6.0..sroa_idx, align 8
+  %.sroa.6265.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.lp, i64 24
+  store ptr %.sroa.6265.1, ptr %.sroa.6265.0..sroa_idx, align 8
   br label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bi
@@ -1449,7 +1453,6 @@ bb.bl:                                            ; preds = %bb.bk, %bb.bj
 
 sqlite3VdbeChangeP4.exit:                         ; preds = %sqlite3ReleaseTempReg.exit158, %bb.bf, %bb.bh, %bb.bl
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)
   br label %bb.cc
 
 bb.bm:                                            ; preds = %sqlite3VdbeAddOp2.exit, %sqlite3VdbeAddOp2.exit
@@ -1692,7 +1695,6 @@ bb.cf:                                            ; preds = %bb.ce
 .critedge94:                                      ; preds = %bb.aa
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #44
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)
   br label %sqlite3VdbeJumpHere.exit
 
 .critedge96:                                      ; preds = %sqlite3Expr.exit
@@ -2095,7 +2097,6 @@ computeJD.exit18:                                 ; preds = %bb.e, %bb.d
   %i.bd = add nsw i32 %i.bc, 1900
   %i.be = getelementptr inbounds nuw i8, ptr %i.ba, i64 16
   %i.bf = load i32, ptr %i.be, align 8, !tbaa !3308 ; 2 uses
-  %2 = add nsw i32 %i.bf, 1
   %i.bg = getelementptr inbounds nuw i8, ptr %i.ba, i64 12
   %i.bh = load i32, ptr %i.bg, align 4, !tbaa !3309
   %i.bi = getelementptr inbounds nuw i8, ptr %i.ba, i64 8
@@ -2114,8 +2115,8 @@ computeJD.exit18:                                 ; preds = %bb.e, %bb.d
   %i.bt = sitofp i32 %i.bs to double
   %i.bu = fmul nnan double %i.bt, 3.652500e+02
   %i.bv = fptosi double %i.bu to i32
-  %i.bw = select i1 %i.bp, i32 13, i32 1
-  %i.bx = add i32 %2, %i.bw
+  %i.bw = select i1 %i.bp, i32 14, i32 2
+  %i.bx = add i32 %i.bw, %i.bf
   %i.by = sitofp i32 %i.bx to double
   %i.bz = fmul nnan double %i.by, 3.060010e+01
   %i.ca = fptosi double %i.bz to i32
