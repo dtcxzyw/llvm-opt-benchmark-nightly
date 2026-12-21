@@ -202,10 +202,9 @@ bb.ag:                                            ; preds = %.lr.ph154, %._crit_
   %i.gw = srem i32 %i.gv, 8
   %i.gx = sub nsw i32 %i.gv, %i.gw                ; 3 uses
   %i.gy = load i32, ptr %i.dz, align 8, !tbaa !89
-  %4 = trunc nuw nsw i64 %indvars.iv167 to i32
-  %5 = add nsw i32 %i.gy, %4
-  %6 = sext i32 %5 to i64
-  %i.gz = getelementptr inbounds [4 x i8], ptr %i.bx, i64 %6
+  %4 = sext i32 %i.gy to i64
+  %5 = getelementptr [4 x i8], ptr %i.bx, i64 %indvars.iv167
+  %i.gz = getelementptr [4 x i8], ptr %5, i64 %4
   store i32 %i.gx, ptr %i.gz, align 4, !tbaa !7
   %i.ha = getelementptr inbounds nuw [56 x i8], ptr %i.ev, i64 %indvars.iv167 ; 2 uses
   %i.hb = getelementptr inbounds nuw i8, ptr %i.ha, i64 4 ; 2 uses

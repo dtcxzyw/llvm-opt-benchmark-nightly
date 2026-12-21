@@ -202,8 +202,7 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.q
 
 bb.k:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77
-  %7 = trunc nuw i64 %i.bm to i32
-  %i.ax = icmp slt i32 %7, 1
+  %i.ax = icmp slt i64 %.in, 2
   br i1 %i.ax, label %._crit_edge, label %bb.q, !llvm.loop !20
 
 bb.l:                                             ; preds = %bb.b
@@ -259,10 +258,10 @@ bb.p:                                             ; preds = %_ZNSt7__cxx1112basi
   br label %bb.ag
 
 bb.q:                                             ; preds = %.lr.ph, %bb.k
-  %.in = phi i64 [ %i.av, %.lr.ph ], [ %i.bm, %bb.k ]
+  %.in = phi i64 [ %i.av, %.lr.ph ], [ %i.bm, %bb.k ] ; 2 uses
   %.022145 = phi i32 [ %i.aw, %.lr.ph ], [ %.219.i89, %bb.k ] ; 2 uses
   %.036144 = phi ptr [ undef, %.lr.ph ], [ %.238, %bb.k ]
-  %i.bm = add nsw i64 %.in, -1                    ; 3 uses
+  %i.bm = add nsw i64 %.in, -1                    ; 2 uses
   %i.bn = getelementptr inbounds nuw [4 x i8], ptr %i.an, i64 %i.bm
   %i.bo = load i32, ptr %i.bn, align 4, !tbaa !37 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
