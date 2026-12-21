@@ -205,11 +205,10 @@ bb.fq:                                            ; preds = %var_add.exit108
 
 lex_check.exit:                                   ; preds = %var_add.exit108
   call void @lj_lex_next(ptr noundef nonnull %0) #12
-  %27 = select i1 %i.aid, i32 72, i32 88
   %i.akq = shl i32 %i.adi, 8
   %i.akr = add i32 %i.akq, 768                    ; 3 uses
-  %28 = or disjoint i32 %i.akr, %27
-  %i.aks = or i32 %28, 2147418112
+  %27 = select i1 %i.aid, i32 2147418184, i32 2147418200
+  %i.aks = or i32 %27, %i.akr
   %i.akt = call fastcc i32 @bcemit_INS(ptr noundef nonnull %i.adg, i32 noundef %i.aks), !inline_history !130 ; 3 uses
   %i.aku = load i32, ptr %i.adm, align 8, !tbaa !67
   %i.akv = trunc i32 %i.aku to i8
@@ -402,11 +401,10 @@ gola_new.exit.i:                                  ; preds = %bb.ga, %._crit_edge
   br label %fscope_continue.exit
 
 fscope_continue.exit:                             ; preds = %jmp_patchins.exit96, %gola_new.exit.i
-  %29 = select i1 %i.aid, i32 70, i32 69
   %i.aoe = shl i32 %.0.i.i52.lcssa, 24
-  %30 = add i32 %i.aoe, -33554432
-  %31 = or disjoint i32 %29, %30
-  %i.aof = or i32 %i.akr, %31
+  %28 = select i1 %i.aid, i32 -33554362, i32 -33554363
+  %29 = add i32 %i.aoe, %28
+  %i.aof = or i32 %i.akr, %29
   %i.aog = or i32 %i.aof, 196608
   %i.aoh = call fastcc i32 @bcemit_INS(ptr noundef nonnull %i.adg, i32 noundef %i.aog), !inline_history !130 ; 0 uses
   %i.aoi = or i32 %i.akr, 2147418194

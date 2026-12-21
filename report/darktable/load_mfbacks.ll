@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k
   %i.ca = zext i32 %i.bz to i64
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %i.ca
   %i.cc = and i32 %i.bs, 1
-  %i.cd = xor i32 %i.bl, %i.cc
+  %i.cd = xor i32 %i.cc, %i.bl
   %i.ce = zext nneg i32 %i.cd to i64
   %i.cf = getelementptr inbounds nuw [2 x i8], ptr %i.cb, i64 %i.ce
   store i16 %i.bw, ptr %i.cf, align 2, !tbaa !78
@@ -312,7 +312,7 @@ bb.s:                                             ; preds = %bb.r
   %i.ea = zext i32 %i.dz to i64
   %i.eb = getelementptr inbounds nuw [8 x i8], ptr %i.dx, i64 %i.ea
   %i.ec = and i32 %i.ds, 1
-  %i.ed = xor i32 %i.dn, %i.ec
+  %i.ed = xor i32 %i.ec, %i.dn
   %i.ee = zext nneg i32 %i.ed to i64
   %i.ef = getelementptr inbounds nuw [2 x i8], ptr %i.eb, i64 %i.ee
   store i16 %i.dw, ptr %i.ef, align 2, !tbaa !78
@@ -419,7 +419,7 @@ bb.z:                                             ; preds = %bb.y
   %i.ga = zext i32 %i.fz to i64
   %i.gb = getelementptr inbounds nuw [8 x i8], ptr %i.fx, i64 %i.ga
   %i.gc = and i32 %i.fs, 1
-  %i.gd = xor i32 %i.fn, %i.gc
+  %i.gd = xor i32 %i.gc, %i.fn
   %i.ge = zext nneg i32 %i.gd to i64
   %i.gf = getelementptr inbounds nuw [2 x i8], ptr %i.gb, i64 %i.ge
   store i16 %i.fw, ptr %i.gf, align 2, !tbaa !78
@@ -527,7 +527,7 @@ bb.ag:                                            ; preds = %bb.af
   %i.ia = zext i32 %i.hz to i64
   %i.ib = getelementptr inbounds nuw [8 x i8], ptr %i.hx, i64 %i.ia
   %i.ic = and i32 %i.hs, 1
-  %i.id = xor i32 %i.hn, %i.ic
+  %i.id = xor i32 %i.ic, %i.hn
   %i.ie = zext nneg i32 %i.id to i64
   %i.if = getelementptr inbounds nuw [2 x i8], ptr %i.ib, i64 %i.ie
   store i16 %i.hw, ptr %i.if, align 2, !tbaa !78

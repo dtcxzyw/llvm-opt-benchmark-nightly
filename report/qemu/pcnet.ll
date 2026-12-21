@@ -205,20 +205,19 @@ bb.az:                                            ; preds = %pcnet_rmd_load.exit
   %i.pn = load i16, ptr %i.d, align 2
   %.not272 = icmp sgt i16 %i.pn, -1               ; 3 uses
   %i.po = and i1 %.0209, %.not272
-  %i.pp = select i1 %i.po, i16 64, i16 0
+  %i.pp = select i1 %i.po, i16 320, i16 256
   %i.pq = or disjoint i16 %i.pm, %i.pp
   %i.pr = and i1 %.0211, %.not272
   %i.ps = select i1 %i.pr, i16 32, i16 0
   %i.pt = or disjoint i16 %i.pq, %i.ps
   %i.pu = and i1 %.0210, %.not272
   %i.pv = select i1 %i.pu, i16 16, i16 0
-  %12 = or disjoint i16 %i.pt, %i.pv              ; 2 uses
-  %i.pw = or disjoint i16 %12, 256                ; 2 uses
+  %i.pw = or disjoint i16 %i.pt, %i.pv            ; 3 uses
   store i16 %i.pw, ptr %i.hw, align 2
   br i1 %.0213, label %bb.bc, label %bb.ba
 
 bb.ba:                                            ; preds = %bb.az
-  %i.px = or i16 %12, 18688
+  %i.px = or i16 %i.pw, 18432
   br label %.sink.split
 
 bb.bb:                                            ; preds = %pcnet_rmd_load.exit287

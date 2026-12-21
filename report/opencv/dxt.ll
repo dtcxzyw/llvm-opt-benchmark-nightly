@@ -205,11 +205,9 @@ bb.p:                                             ; preds = %bb.p, %.lr.ph.new
 
 vector.ph:                                        ; preds = %.lr.ph253.preheader
   %i.dd = lshr i64 %i.dc, 1
-  %7 = add nuw i64 %i.dd, 1
-  %8 = and i64 %i.dc, 2
-  %.not308 = icmp eq i64 %8, 0
-  %.neg309 = select i1 %.not308, i64 -1, i64 -2
-  %n.vec = add i64 %.neg309, %7                   ; 2 uses
+  %7 = shl i64 %i.dc, 62
+  %sext = ashr i64 %7, 63
+  %n.vec = add nsw i64 %i.dd, %sext               ; 2 uses
   %i.de = shl i64 %n.vec, 1
   %i.df = or disjoint i64 %i.de, 1
   %broadcast.splatinsert = insertelement <2 x float> poison, float %i.h, i64 0

@@ -205,12 +205,12 @@ bb.f:                                             ; preds = %_ZN5prost8encoding5
   %i.bm = mul nuw nsw i32 %i.bl, 9
   %i.bn = add nuw nsw i32 %i.bm, 73
   %i.bo = lshr i32 %i.bn, 6
-  %narrow.i.i.i = add nuw nsw i32 %i.bo, 3
+  %narrow.i.i.i = add nuw nsw i32 %i.bo, 1
   %i.bp = zext nneg i32 %narrow.i.i.i to i64
   br label %"_ZN4core6option15Option$LT$T$GT$6map_or17h09c1910730b504f1E.exit.i.i.i.i"
 
 "_ZN4core6option15Option$LT$T$GT$6map_or17h09c1910730b504f1E.exit.i.i.i.i": ; preds = %_ZN5prost8encoding5int6418encoded_len_packed17hbb7a30423ae696ddE.exit, %bb.f
-  %.sroa.02.0.i.i.i.i.i = phi i64 [ %i.bp, %bb.f ], [ 2, %_ZN5prost8encoding5int6418encoded_len_packed17hbb7a30423ae696ddE.exit ]
+  %.sroa.02.0.i.i.i.i.i = phi i64 [ %i.bp, %bb.f ], [ 0, %_ZN5prost8encoding5int6418encoded_len_packed17hbb7a30423ae696ddE.exit ]
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.br = load i32, ptr %i.bq, align 8, !range !9, !alias.scope !3173, !noundef !8
   %i.bs = trunc nuw i32 %i.br to i1
@@ -282,13 +282,13 @@ bb.i:                                             ; preds = %"_ZN4core6option15O
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.de = load i32, ptr %i.dd, align 8, !range !9, !alias.scope !3173, !noundef !8
   %i.df = trunc nuw i32 %i.de to i1
-  %spec.select.i.i.i.i.i = select i1 %i.df, i64 5, i64 0
-  %i.dg = add nuw nsw i64 %.sroa.02.0.i10.i.i.i.i, %.sroa.02.0.i.i.i.i.i
-  %i.dh = add nuw nsw i64 %i.dg, %.sroa.02.0.i14.i.i.i.i
-  %i.di = add nuw nsw i64 %i.dh, %.sroa.02.0.i18.i.i.i.i
-  %i.dj = add nuw nsw i64 %i.di, %spec.select.i.i.i.i
-  %1 = add nuw nsw i64 %i.dj, %.sroa.05.0.i.i.i.i
-  %i.dk = add nuw nsw i64 %1, %spec.select.i.i.i.i.i
+  %1 = add nuw nsw i64 %.sroa.02.0.i10.i.i.i.i, %.sroa.02.0.i.i.i.i.i
+  %i.dg = add nuw nsw i64 %1, %.sroa.02.0.i14.i.i.i.i
+  %i.dh = add nuw nsw i64 %i.dg, %.sroa.02.0.i18.i.i.i.i
+  %i.di = add nuw nsw i64 %i.dh, %spec.select.i.i.i.i
+  %i.dj = add nuw nsw i64 %i.di, %.sroa.05.0.i.i.i.i
+  %2 = select i1 %i.df, i64 7, i64 2
+  %i.dk = add nuw nsw i64 %i.dj, %2
   br label %"_ZN4core6option15Option$LT$T$GT$6map_or17h5f5b4429f8c98213E.exit"
 
 "_ZN4core6option15Option$LT$T$GT$6map_or17h5f5b4429f8c98213E.exit": ; preds = %_ZN5prost8encoding5int6418encoded_len_packed17hbb7a30423ae696ddE.exit, %"_ZN105_$LT$anki_proto..deck_config..deck_configs_for_update..CurrentDeck$u20$as$u20$prost..message..Message$GT$11encoded_len28_$u7b$$u7b$closure$u7d$$u7d$17h1ee2b0ec9f2e8424E.exit.i"

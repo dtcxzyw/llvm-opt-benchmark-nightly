@@ -202,12 +202,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #17
-  %6 = zext i32 %2 to i64                         ; 3 uses
-  %7 = icmp ugt i32 %2, 63
-  %8 = sub nsw i64 64, %6
-  %9 = select i1 %7, i64 0, i64 %8
-  %10 = getelementptr i8, ptr %i.c, i64 %6
-  call void @llvm.memset.p0.i64(ptr align 1 %10, i8 0, i64 %9, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.c, i8 0, i64 64, i1 false)
+  %6 = zext i32 %2 to i64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %3, i64 %6, i1 false)
   %i.d = icmp eq i32 %4, 0                        ; 2 uses
   call fastcc void @update_block(ptr noundef nonnull %0, ptr noundef nonnull %1, i1 noundef zeroext %i.d, i1 noundef zeroext false, i64 noundef 64, ptr noundef nonnull %i.c)

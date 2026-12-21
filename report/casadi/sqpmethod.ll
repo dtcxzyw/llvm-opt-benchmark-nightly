@@ -205,14 +205,14 @@ bb.nf:                                            ; preds = %_ZN6casadi21casadi_
   %..i = select i1 %or.cond.i, i64 %i.bpj, i64 0
   %i.bpm = add i64 %i.bpl, %..i
   %i.bpn = add nsw i64 %i.bok, %i.bpm
-  %spec.select = select i1 %or.cond.i, i64 %i.bpn, i64 %i.bpl
   %i.bpo = add nsw i64 %reass.add.i, %i.bpe
   %.not.i1341 = icmp eq i8 %i.bop, 0
   %i.bpp = mul i64 %i.bpe, 13
-  %i.bpq = select i1 %.not.i1341, i64 0, i64 %i.bpp
-  %i.bpr = add i64 %spec.select, %i.bpq
-  %i.bps = select i1 %i.bpf, i64 %i.bpo, i64 0
-  %.2 = add nsw i64 %i.bpr, %i.bps
+  %157 = select i1 %.not.i1341, i64 0, i64 %i.bpp
+  %i.bpq = select i1 %i.bpf, i64 %i.bpo, i64 0
+  %i.bpr = add i64 %i.bpn, %i.bpq
+  %i.bps = select i1 %or.cond.i, i64 %i.bpr, i64 %i.bpl
+  %.2 = add i64 %i.bps, %157
   invoke void @_ZN6casadi16FunctionInternal7alloc_wEmb(ptr noundef nonnull align 8 dereferenceable(1312) %0, i64 noundef %.2, i1 noundef zeroext true)
           to label %bb.ng unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

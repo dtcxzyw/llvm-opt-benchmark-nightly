@@ -204,15 +204,14 @@ bb.h:                                             ; preds = %bb.f
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ah, i64 60
   %i.ax = load i32, ptr %i.aw, align 4, !tbaa !63
   %i.ay = and i32 %i.ax, -2621441
-  %masksel = select i1 %.not, i32 0, i32 524288
-  %7 = or disjoint i32 %i.ay, %masksel
-  %8 = getelementptr inbounds nuw i8, ptr %i.ah, i64 60 ; 3 uses
-  %i.az = or disjoint i32 %7, 2097152
-  store i32 %i.az, ptr %8, align 4, !tbaa !63
+  %7 = getelementptr inbounds nuw i8, ptr %i.ah, i64 60 ; 3 uses
+  %8 = select i1 %.not, i32 2097152, i32 2621440
+  %i.az = or disjoint i32 %i.ay, %8
+  store i32 %i.az, ptr %7, align 4, !tbaa !63
   tail call void @luaD_call(ptr noundef nonnull %0, ptr noundef %i.t, i32 noundef %2) #14
-  %i.ba = load i32, ptr %8, align 4, !tbaa !63
+  %i.ba = load i32, ptr %7, align 4, !tbaa !63
   %i.bb = and i32 %i.ba, -2097153
-  store i32 %i.bb, ptr %8, align 4, !tbaa !63
+  store i32 %i.bb, ptr %7, align 4, !tbaa !63
   %i.bc = load i64, ptr %i.at, align 8, !tbaa !22
   store i64 %i.bc, ptr %i.ar, align 8, !tbaa !97
   br label %bb.i

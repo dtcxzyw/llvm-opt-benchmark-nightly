@@ -205,7 +205,7 @@ aes_nohw_expand_round_keys.exit:                  ; preds = %.preheader.i
   br label %._crit_edge.loopexit.i
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.e, %aes_nohw_expand_round_keys.exit
-  %.038 = phi i64 [ %2, %aes_nohw_expand_round_keys.exit ], [ %i.mu, %bb.e ] ; 4 uses
+  %.038 = phi i64 [ %2, %aes_nohw_expand_round_keys.exit ], [ %i.mu, %bb.e ] ; 3 uses
   %.036 = phi ptr [ %1, %aes_nohw_expand_round_keys.exit ], [ %i.nj, %bb.e ] ; 4 uses
   %.034 = phi ptr [ %0, %aes_nohw_expand_round_keys.exit ], [ %i.ni, %bb.e ] ; 4 uses
   %.032 = phi i32 [ %i.cp, %aes_nohw_expand_round_keys.exit ], [ %i.nk, %bb.e ] ; 9 uses
@@ -234,12 +234,8 @@ aes_nohw_expand_round_keys.exit:                  ; preds = %.preheader.i
   store i32 %i.de, ptr %.124..124..sroa_idx, align 4
   %i.df = tail call i64 @llvm.umin.i64(i64 %.038, i64 8) ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #46
-  %7 = shl nuw nsw i64 %i.df, 4                   ; 4 uses
-  %8 = icmp ugt i64 %.038, 7
-  %9 = sub nsw i64 128, %7
-  %10 = select i1 %8, i64 0, i64 %9
-  %11 = getelementptr i8, ptr %6, i64 %7
-  call void @llvm.memset.p0.i64(ptr align 16 %11, i8 0, i64 %10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %6, i8 0, i64 128, i1 false)
+  %7 = shl nuw nsw i64 %i.df, 4                   ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %6, ptr nonnull align 16 %i.a, i64 %7, i1 false)
   %.pre.i = load <2 x i64>, ptr %6, align 16, !tbaa !78 ; 2 uses
   %.pre9.i = load <2 x i64>, ptr %.phi.trans.insert.i, align 16, !tbaa !78 ; 2 uses
@@ -642,17 +638,13 @@ aes_nohw_from_batch.exit:                         ; preds = %.preheader, %._crit
   %.sroa.0.1 = phi <2 x i64> [ %.sroa.0.0.copyload, %.preheader ], [ %.sroa.0.0.copyload115, %._crit_edge ]
   %.145 = phi ptr [ %1, %.preheader ], [ %i.pj, %._crit_edge ] ; 11 uses
   %.143 = phi ptr [ %0, %.preheader ], [ %i.pi, %._crit_edge ] ; 3 uses
-  %.1 = phi i64 [ %i.b, %.preheader ], [ %i.pg, %._crit_edge ] ; 10 uses
+  %.1 = phi i64 [ %i.b, %.preheader ], [ %i.pg, %._crit_edge ] ; 9 uses
   %i.fs = tail call i64 @llvm.umin.i64(i64 %.1, i64 8) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #46
-  %i.ft = shl nuw nsw i64 %i.fs, 4                ; 6 uses
+  %i.ft = shl nuw nsw i64 %i.fs, 4                ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.a, ptr align 1 %.143, i64 %i.ft, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #46
-  %9 = icmp ugt i64 %.1, 7
-  %10 = sub nsw i64 128, %i.ft
-  %11 = select i1 %9, i64 0, i64 %10
-  %12 = getelementptr i8, ptr %8, i64 %i.ft
-  call void @llvm.memset.p0.i64(ptr align 16 %12, i8 0, i64 %11, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %8, i8 0, i64 128, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %8, ptr align 1 %.143, i64 %i.ft, i1 false)
   %.pre.i55 = load <2 x i64>, ptr %8, align 16, !tbaa !78 ; 2 uses
   %.pre9.i57 = load <2 x i64>, ptr %.phi.trans.insert.i56, align 16, !tbaa !78 ; 2 uses
@@ -1055,7 +1047,6 @@ ec_GFp_mont_comb_stride.exit:                     ; preds = %bb.b, %bn_minimal_w
   %i.t = icmp ne i64 %i.s, 0
   %i.u = lshr i64 %i.s, 32                        ; 2 uses
   %.not.i.i.i.i = icmp eq i64 %i.u, 0             ; 2 uses
-  %4 = select i1 %.not.i.i.i.i, i32 0, i32 32
   %i.v = zext i1 %i.t to i32
   %i.w = select i1 %.not.i.i.i.i, i64 %i.s, i64 %i.u ; 2 uses
   %i.x = lshr i64 %i.w, 16                        ; 2 uses
@@ -1077,13 +1068,13 @@ ec_GFp_mont_comb_stride.exit:                     ; preds = %bb.b, %bn_minimal_w
   %i.aj = icmp samesign ugt i64 %i.ai, 1
   %.neg.i.i.i.i = zext i1 %i.aj to i32
   %i.ak = or disjoint i32 %i.p, %i.v
-  %5 = or disjoint i32 %i.ak, %4
-  %i.al = or disjoint i32 %5, %i.y
-  %i.am = or disjoint i32 %i.al, %i.ab
-  %i.an = or disjoint i32 %i.am, 4
+  %4 = select i1 %.not.i.i.i.i, i32 4, i32 36
+  %i.al = or disjoint i32 %i.ak, %4
+  %i.am = or disjoint i32 %i.al, %i.y
+  %i.an = or disjoint i32 %i.am, %i.ab
   %i.ao = add i32 %i.an, %i.ae
-  %6 = add i32 %i.ao, %i.ah
-  %i.ap = add i32 %6, %.neg.i.i.i.i
+  %5 = or disjoint i32 %i.ao, %i.ah
+  %i.ap = add i32 %5, %.neg.i.i.i.i
   %.fr = freeze i32 %i.ap                         ; 2 uses
   %i.aq = udiv i32 %.fr, 5                        ; 4 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(216) %3, ptr noundef nonnull align 8 dereferenceable(216) %2, i64 216, i1 false), !tbaa.struct !2020
@@ -1341,7 +1332,6 @@ ec_GFp_mont_comb_stride.exit:                     ; preds = %bb.b, %bn_minimal_w
   %i.t = icmp ne i64 %i.s, 0
   %i.u = lshr i64 %i.s, 32                        ; 2 uses
   %.not.i.i.i.i = icmp eq i64 %i.u, 0             ; 2 uses
-  %9 = select i1 %.not.i.i.i.i, i32 0, i32 32
   %i.v = zext i1 %i.t to i32
   %i.w = select i1 %.not.i.i.i.i, i64 %i.s, i64 %i.u ; 2 uses
   %i.x = lshr i64 %i.w, 16                        ; 2 uses
@@ -1363,13 +1353,13 @@ ec_GFp_mont_comb_stride.exit:                     ; preds = %bb.b, %bn_minimal_w
   %i.aj = icmp samesign ugt i64 %i.ai, 1
   %.neg.i.i.i.i = zext i1 %i.aj to i32
   %i.ak = or disjoint i32 %i.p, %i.v
-  %10 = or disjoint i32 %i.ak, %9
-  %i.al = or disjoint i32 %10, %i.y
-  %i.am = or disjoint i32 %i.al, %i.ab
-  %i.an = or disjoint i32 %i.am, 4
+  %9 = select i1 %.not.i.i.i.i, i32 4, i32 36
+  %i.al = or disjoint i32 %i.ak, %9
+  %i.am = or disjoint i32 %i.al, %i.y
+  %i.an = or disjoint i32 %i.am, %i.ab
   %i.ao = add i32 %i.an, %i.ae
-  %11 = add i32 %i.ao, %i.ah
-  %i.ap = add i32 %11, %.neg.i.i.i.i              ; 3 uses
+  %10 = or disjoint i32 %i.ao, %i.ah
+  %i.ap = add i32 %10, %.neg.i.i.i.i              ; 3 uses
   %i.aq = udiv i32 %i.ap, 5                       ; 3 uses
   %.not = icmp ult i32 %i.ap, 5
   br i1 %.not, label %.critedge46, label %bb.d
@@ -1496,7 +1486,6 @@ bn_minimal_width.exit.thread7.i.i.i:              ; preds = %bb.b, %bn_minimal_w
   %i.w = icmp ne i64 %i.v, 0
   %i.x = lshr i64 %i.v, 32                        ; 2 uses
   %.not.i.i.i.i = icmp eq i64 %i.x, 0             ; 2 uses
-  %5 = select i1 %.not.i.i.i.i, i32 0, i32 32
   %i.y = zext i1 %i.w to i32
   %i.z = select i1 %.not.i.i.i.i, i64 %i.v, i64 %i.x ; 2 uses
   %i.aa = lshr i64 %i.z, 16                       ; 2 uses
@@ -1518,13 +1507,13 @@ bn_minimal_width.exit.thread7.i.i.i:              ; preds = %bb.b, %bn_minimal_w
   %i.am = icmp samesign ugt i64 %i.al, 1
   %.neg.i.i.i.i = zext i1 %i.am to i32
   %i.an = or disjoint i32 %i.s, %i.y
-  %6 = or disjoint i32 %i.an, %5
-  %i.ao = or disjoint i32 %6, %i.ab
-  %i.ap = or disjoint i32 %i.ao, %i.ae
-  %i.aq = or disjoint i32 %i.ap, 4
+  %5 = select i1 %.not.i.i.i.i, i32 4, i32 36
+  %i.ao = or disjoint i32 %i.an, %5
+  %i.ap = or disjoint i32 %i.ao, %i.ab
+  %i.aq = or disjoint i32 %i.ap, %i.ae
   %i.ar = add i32 %i.aq, %i.ah
-  %7 = add i32 %i.ar, %i.ak
-  %i.as = add i32 %7, %.neg.i.i.i.i
+  %6 = or disjoint i32 %i.ar, %i.ak
+  %i.as = add i32 %6, %.neg.i.i.i.i
   %i.at = udiv i32 %i.as, 5
   %i.au = zext nneg i32 %i.at to i64
   br label %ec_GFp_mont_comb_stride.exit

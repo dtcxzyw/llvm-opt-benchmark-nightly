@@ -204,8 +204,8 @@ _ZN5folly11checked_mulImvEEbPT_S1_S1_.exit:       ; preds = %_ZNK5folly12small_v
 
 bb.h:                                             ; preds = %_ZNK5folly12small_vectorIPNS_11AsyncSocket23LegacyLifecycleObserverELm2EvE14computeNewSizeEv.exit
   %i.p = shl nuw i64 %.sroa.speculated36, 3
-  %4 = icmp samesign ult i64 %.sroa.speculated36, 100 ; 3 uses
-  %i.q = select i1 %4, i64 0, i64 8               ; 4 uses
+  %4 = icmp samesign ugt i64 %.sroa.speculated36, 99 ; 2 uses
+  %i.q = select i1 %4, i64 8, i64 0               ; 4 uses
   %i.r = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.p, i64 %i.q) ; 2 uses
   %i.s = extractvalue { i64, i1 } %i.r, 1
   %i.t = extractvalue { i64, i1 } %i.r, 0         ; 4 uses
@@ -325,10 +325,12 @@ _ZN5folly12small_vectorIPNS_11AsyncSocket23LegacyLifecycleObserverELm2EvE8freeHe
   store ptr %spec.select, ptr %i.af, align 8, !tbaa !14450
   %i.ay = load i64, ptr %0, align 8
   %i.az = and i64 %i.ay, 4611686018427387903
-  %storemerge.i28 = select i1 %4, i64 -9223372036854775808, i64 -4611686018427387904
-  %storemerge.i29 = or disjoint i64 %storemerge.i28, %i.az
+  %storemerge.i28 = select i1 %4, i64 -4611686018427387904, i64 -9223372036854775808 ; 2 uses
+  %storemerge.i29 = or disjoint i64 %i.az, %storemerge.i28
   store i64 %storemerge.i29, ptr %0, align 8, !tbaa !14692
-  br i1 %4, label %_ZN5folly12small_vectorIPNS_11AsyncSocket23LegacyLifecycleObserverELm2EvE11setCapacityEm.exit, label %bb.s
+  %5 = and i64 %storemerge.i28, 4611686018427387904
+  %.not.i30 = icmp eq i64 %5, 0
+  br i1 %.not.i30, label %_ZN5folly12small_vectorIPNS_11AsyncSocket23LegacyLifecycleObserverELm2EvE11setCapacityEm.exit, label %bb.s
 
 bb.s:                                             ; preds = %_ZN5folly12small_vectorIPNS_11AsyncSocket23LegacyLifecycleObserverELm2EvE8freeHeapEv.exit
   %i.ba = getelementptr inbounds i8, ptr %spec.select, i64 -8

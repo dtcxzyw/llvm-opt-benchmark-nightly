@@ -204,19 +204,17 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #25
   %i.rh = load i16, ptr %i.jg, align 8            ; 6 uses
   %i.ri = and i16 %i.rh, 32
-  %.not1046 = icmp eq i16 %i.ri, 0                ; 3 uses
+  %.not1046 = icmp eq i16 %i.ri, 0                ; 2 uses
   %i.rj = getelementptr inbounds nuw i8, ptr %i.qt, i64 313 ; 5 uses
   %i.rk = load i16, ptr %i.rj, align 1
-  %51 = select i1 %.not1046, i16 4, i16 0
   %i.rl = and i16 %i.rk, -20549
-  %i.rm = select i1 %.not1046, i16 4096, i16 0
+  %i.rm = select i1 %.not1046, i16 4100, i16 0
   %i.rn = shl i16 %i.rh, 6
   %i.ro = and i16 %i.rn, 64
   %i.rp = shl i16 %i.rh, 8
   %i.rq = and i16 %i.rp, 16384
-  %52 = or disjoint i16 %i.ro, %i.rl
-  %i.rr = or disjoint i16 %52, %i.rq
-  %i.rs = or disjoint i16 %i.rr, %51
+  %i.rr = or disjoint i16 %i.ro, %i.rl
+  %i.rs = or disjoint i16 %i.rr, %i.rq
   %i.rt = or disjoint i16 %i.rs, %i.rm            ; 2 uses
   %i.ru = trunc i16 %i.rh to i8
   %i.rv = lshr i8 %i.ru, 4

@@ -205,10 +205,9 @@ bb.f:                                             ; preds = %bb.e
   %i.bd = icmp eq i32 %i.bc, 0
   %i.be = and i1 %.sroa.0.0.i.i.i.i, %i.bd
   %i.bf = shl nuw i32 %i.av, 10
-  %1 = add nsw i32 %i.bf, 1858256896
-  %i.bg = select i1 %i.be, i32 512, i32 0
-  %2 = or disjoint i32 %i.bg, %1
-  %i.bh = or i32 %2, %i.bb                        ; 2 uses
+  %i.bg = select i1 %i.be, i32 1858257408, i32 1858256896
+  %1 = add nsw i32 %i.bg, %i.bf
+  %i.bh = or i32 %1, %i.bb                        ; 2 uses
   %i.bi = icmp ne i32 %i.bh, 0
   call void @llvm.assume(i1 %i.bi)
   br label %_RNvXsf_NtCsbPuM0779rnk_4time16offset_date_timeNtB5_14OffsetDateTimeINtNtNtCsf3Ta7LF998c_4core3ops5arith3SubNtNtB1a_4time8DurationE3sub.exit
@@ -265,10 +264,9 @@ bb.k:                                             ; preds = %bb.j
   %i.cn = icmp eq i32 %i.cm, 0
   %i.co = and i1 %.sroa.0.0.i.i.i20.i, %i.cn
   %i.cp = shl nuw i32 %i.cf, 10
-  %3 = add nsw i32 %i.cp, 1858256896
-  %i.cq = select i1 %i.co, i32 512, i32 0
-  %4 = or disjoint i32 %i.cq, %3
-  %i.cr = or i32 %4, %i.cl                        ; 2 uses
+  %i.cq = select i1 %i.co, i32 1858257408, i32 1858256896
+  %2 = add nsw i32 %i.cq, %i.cp
+  %i.cr = or i32 %2, %i.cl                        ; 2 uses
   %i.cs = icmp ne i32 %i.cr, 0
   call void @llvm.assume(i1 %i.cs)
   br label %_RNvMNtCsbPuM0779rnk_4time4dateNtB2_4Date15checked_sub_std.exit22.i
@@ -301,12 +299,10 @@ bb.o:                                             ; preds = %bb.m
   %.sroa.07.0.i.i = select i1 %i.cz, i32 %i.da, i32 %i.cy
   %i.db = mul i32 %.sroa.07.0.i.i, 33555415
   %i.dc = and i32 %i.db, 100695055
-  %i.dd = icmp samesign ult i32 %i.dc, 31745      ; 2 uses
-  %5 = select i1 %i.dd, i32 512, i32 0
-  %.sroa.04.0.i.i = select i1 %i.dd, i32 366, i32 365
+  %i.dd = icmp samesign ult i32 %i.dc, 31745
   %i.de = shl i32 %i.cy, 10
-  %6 = or disjoint i32 %5, %i.de
-  %i.df = or disjoint i32 %6, %.sroa.04.0.i.i
+  %3 = select i1 %i.dd, i32 878, i32 365
+  %i.df = or disjoint i32 %3, %i.de
   br label %_RNvXsf_NtCsbPuM0779rnk_4time16offset_date_timeNtB5_14OffsetDateTimeINtNtNtCsf3Ta7LF998c_4core3ops5arith3SubNtNtB1a_4time8DurationE3sub.exit
 
 bb.p:                                             ; preds = %_RNvMs2_NtCsbPuM0779rnk_4time4timeNtB5_4Time17adjusting_sub_std.exit.i.thread, %bb.j, %bb.g
@@ -394,10 +390,9 @@ bb.u:                                             ; preds = %bb.t
   %i.et = icmp eq i32 %i.es, 0
   %i.eu = and i1 %.sroa.0.0.i.i.i.i7, %i.et
   %i.ev = shl nuw i32 %i.el, 10
-  %7 = add nsw i32 %i.ev, 1858256896
-  %i.ew = select i1 %i.eu, i32 512, i32 0
-  %8 = or disjoint i32 %i.ew, %7
-  %i.ex = or i32 %8, %i.er
+  %i.ew = select i1 %i.eu, i32 1858257408, i32 1858256896
+  %4 = add nsw i32 %i.ew, %i.ev
+  %i.ex = or i32 %4, %i.er
   br label %_RNvXsb_NtCsbPuM0779rnk_4time16offset_date_timeNtB5_14OffsetDateTimeINtNtNtCsf3Ta7LF998c_4core3ops5arith3AddNtNtB1a_4time8DurationE3add.exit
 
 bb.v:                                             ; preds = %_RNvMs2_NtCsbPuM0779rnk_4time4timeNtB5_4Time17adjusting_add_std.exit.i.thread, %bb.t, %bb.s

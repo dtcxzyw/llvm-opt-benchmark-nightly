@@ -202,9 +202,8 @@ define hidden range(i32 3, 16711940) i32 @_RNcNtNtNtNtCsaR3IayqLkK5_9jiff_core2t
 bb.a:
   %.sroa.3.0.insert.ext = zext i8 %1 to i32
   %.sroa.3.0.insert.shift = shl nuw nsw i32 %.sroa.3.0.insert.ext, 16
-  %.sroa.2.0.insert.shift = select i1 %0, i32 256, i32 0
-  %.sroa.2.0.insert.insert = or disjoint i32 %.sroa.3.0.insert.shift, %.sroa.2.0.insert.shift
-  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.2.0.insert.insert, 3
+  %.sroa.2.0.insert.shift = select i1 %0, i32 259, i32 3
+  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.3.0.insert.shift, %.sroa.2.0.insert.shift
   ret i32 %.sroa.0.0.insert.insert
 }
 
@@ -213,9 +212,8 @@ define hidden range(i32 4, 16711941) i32 @_RNcNtNtNtNtCsaR3IayqLkK5_9jiff_core2t
 bb.a:
   %.sroa.3.0.insert.ext = zext i8 %1 to i32
   %.sroa.3.0.insert.shift = shl nuw nsw i32 %.sroa.3.0.insert.ext, 16
-  %.sroa.2.0.insert.shift = select i1 %0, i32 256, i32 0
-  %.sroa.2.0.insert.insert = or disjoint i32 %.sroa.3.0.insert.shift, %.sroa.2.0.insert.shift
-  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.2.0.insert.insert, 4
+  %.sroa.2.0.insert.shift = select i1 %0, i32 260, i32 4
+  %.sroa.0.0.insert.insert = or disjoint i32 %.sroa.3.0.insert.shift, %.sroa.2.0.insert.shift
   ret i32 %.sroa.0.0.insert.insert
 }
 

@@ -205,12 +205,12 @@ bb.e:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.612), !dbg !224816
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !224816
   %.sroa.033.0.insert.ext = zext i1 %3 to i56, !dbg !224840
-  %.sroa.033.2.insert.shift = select i1 %4, i56 65536, i56 0, !dbg !224840
+  %.sroa.033.2.insert.shift = select i1 %2, i56 256, i56 0, !dbg !224840
+  %.sroa.033.1.insert.insert = or disjoint i56 %.sroa.033.2.insert.shift, %.sroa.033.0.insert.ext, !dbg !224840
+  %.sroa.033.1.insert.insert.a = select i1 %4, i56 16842752, i56 16777216, !dbg !224840
+  %.sroa.033.2.insert.insert = or disjoint i56 %.sroa.033.1.insert.insert, %.sroa.033.1.insert.insert.a, !dbg !224840
   %.sroa.033.6.insert.shift = select i1 %5, i56 281474976710656, i56 0, !dbg !224840
-  %.sroa.033.1.insert.insert.a = select i1 %2, i56 16777472, i56 16777216, !dbg !224840
-  %.sroa.033.2.insert.insert = or disjoint i56 %.sroa.033.1.insert.insert.a, %.sroa.033.0.insert.ext, !dbg !224840
-  %.sroa.033.3.insert.insert = or disjoint i56 %.sroa.033.2.insert.insert, %.sroa.033.2.insert.shift, !dbg !224840
-  %.sroa.033.6.insert.insert = or disjoint i56 %.sroa.033.3.insert.insert, %.sroa.033.6.insert.shift, !dbg !224840
+  %.sroa.033.6.insert.insert = or disjoint i56 %.sroa.033.2.insert.insert, %.sroa.033.6.insert.shift, !dbg !224840
   call fastcc void @_RINvNtNtCs7Ga9Brpi21q_11polars_lazy3dsl9functions11concat_implINtNtCsgZ49sUHp3tW_5alloc3vec3VecNtNtB6_5frame9LazyFrameEECseeLknQCOKOd_13polars_python(ptr noalias noundef align 16 captures(none) dereferenceable(384) %i.b, ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.c, i56 noundef %.sroa.033.6.insert.insert), !dbg !224840
   %i.n = load i64, ptr %i.b, align 16, !dbg !224841, !range !5287, !noundef !4357 ; 2 uses
   %i.o = icmp eq i64 %i.n, -9223372036854775778, !dbg !224841

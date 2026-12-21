@@ -204,9 +204,8 @@ bb.g:                                             ; preds = %.lr.ph97, %bb.h
   %i.ax = load i8, ptr %i.aw, align 1, !tbaa !80  ; 2 uses
   %i.ay = sext i8 %i.ax to i32
   %i.az = icmp slt i8 %i.ax, 58
-  %.v = select i1 %i.az, i32 -48, i32 -87
-  %6 = add nsw i32 %i.ay, 1
-  %i.ba = add nsw i32 %6, %.v                     ; 2 uses
+  %.v = select i1 %i.az, i32 -47, i32 -86
+  %i.ba = add nsw i32 %.v, %i.ay                  ; 2 uses
   %i.bb = icmp ult i32 %i.ba, %2
   br i1 %i.bb, label %.thread, label %bb.h
 
@@ -609,11 +608,13 @@ bb.l:                                             ; preds = %bb.k
 
 .split206:                                        ; preds = %bb.l
   %i.bd = trunc i64 %i.ba to i1
-  %i.be = load i16, ptr %2, align 4               ; 2 uses
+  %i.be = load i16, ptr %2, align 4
+  %10 = and i16 %i.be, -37                        ; 2 uses
   br i1 %i.bd, label %bb.m, label %bb.n
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread: ; preds = %bb.l, %bb.l, %bb.l
   %i.bf = load i16, ptr %2, align 4
+  %11 = and i16 %i.bf, -37
   br label %bb.m
 
 .split208:                                        ; preds = %bb.l, %bb.l
@@ -624,17 +625,20 @@ _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread: ; preds = %bb.l, %bb.
   %i.bk = load i32, ptr %i.bj, align 4, !tbaa !96
   %i.bl = call noundef i32 @_ZN6hermes6bigint7compareENS0_18ImmutableBigIntRefEl(ptr nonnull %i.bi, i32 %i.bk, i64 noundef 0) #18
   %.not227 = icmp eq i32 %i.bl, 0
-  %i.bm = load i16, ptr %2, align 4               ; 2 uses
+  %i.bm = load i16, ptr %2, align 4
+  %12 = and i16 %i.bm, -37                        ; 2 uses
   br i1 %.not227, label %bb.n, label %bb.m
 
 .split:                                           ; preds = %bb.l
   %i.bn = bitcast i64 %i.ba to double
   %spec.select.i111 = fcmp ueq double %i.bn, 0.000000e+00
-  %i.bo = load i16, ptr %2, align 4               ; 2 uses
+  %i.bo = load i16, ptr %2, align 4
+  %13 = and i16 %i.bo, -37                        ; 2 uses
   br i1 %spec.select.i111, label %bb.n, label %bb.m
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread202: ; preds = %bb.l, %bb.l
   %i.bp = load i16, ptr %2, align 4
+  %14 = and i16 %i.bp, -37
   br label %bb.n
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112: ; preds = %bb.l, %bb.l
@@ -645,18 +649,18 @@ _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112: ; preds = %bb.l, %bb.l
   %.fr228 = freeze i32 %i.bt
   %i.bu = and i32 %.fr228, 2147483647
   %.not229 = icmp eq i32 %i.bu, 0
-  %i.bv = load i16, ptr %2, align 4               ; 2 uses
+  %i.bv = load i16, ptr %2, align 4
+  %15 = and i16 %i.bv, -37                        ; 2 uses
   br i1 %.not229, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %.split208, %.split206, %.split, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112
-  %i.bw = phi i16 [ %i.bf, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread ], [ %i.bv, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112 ], [ %i.bo, %.split ], [ %i.be, %.split206 ], [ %i.bm, %.split208 ]
+  %i.bw = phi i16 [ %11, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread ], [ %15, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112 ], [ %13, %.split ], [ %10, %.split206 ], [ %12, %.split208 ]
   br label %bb.n
 
 bb.n:                                             ; preds = %.split208, %.split206, %.split, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread202, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112, %bb.m
-  %i.bx = phi i16 [ %i.bw, %bb.m ], [ %i.bv, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112 ], [ %i.bp, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread202 ], [ %i.bo, %.split ], [ %i.be, %.split206 ], [ %i.bm, %.split208 ]
+  %i.bx = phi i16 [ %i.bw, %bb.m ], [ %15, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112 ], [ %14, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread202 ], [ %13, %.split ], [ %10, %.split206 ], [ %12, %.split208 ]
   %i.by = phi i16 [ 36, %bb.m ], [ 32, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112 ], [ 32, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit112.thread202 ], [ 32, %.split ], [ 32, %.split206 ], [ 32, %.split208 ]
-  %10 = and i16 %i.bx, -37
-  %i.bz = or disjoint i16 %i.by, %10
+  %i.bz = or disjoint i16 %i.by, %i.bx
   store i16 %i.bz, ptr %2, align 4
   br label %bb.o
 
@@ -710,11 +714,13 @@ bb.t:                                             ; preds = %bb.s
 
 .split217:                                        ; preds = %bb.t
   %i.co = trunc i64 %i.cl to i1
-  %i.cp = load i16, ptr %2, align 4               ; 2 uses
+  %i.cp = load i16, ptr %2, align 4
+  %16 = and i16 %i.cp, -19                        ; 2 uses
   br i1 %i.co, label %bb.u, label %bb.v
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread: ; preds = %bb.t, %bb.t, %bb.t
   %i.cq = load i16, ptr %2, align 4
+  %17 = and i16 %i.cq, -19
   br label %bb.u
 
 .split219:                                        ; preds = %bb.t, %bb.t
@@ -725,17 +731,20 @@ _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread: ; preds = %bb.t, %bb.
   %i.cv = load i32, ptr %i.cu, align 4, !tbaa !96
   %i.cw = call noundef i32 @_ZN6hermes6bigint7compareENS0_18ImmutableBigIntRefEl(ptr nonnull %i.ct, i32 %i.cv, i64 noundef 0) #18
   %.not231 = icmp eq i32 %i.cw, 0
-  %i.cx = load i16, ptr %2, align 4               ; 2 uses
+  %i.cx = load i16, ptr %2, align 4
+  %18 = and i16 %i.cx, -19                        ; 2 uses
   br i1 %.not231, label %bb.v, label %bb.u
 
 .split215:                                        ; preds = %bb.t
   %i.cy = bitcast i64 %i.cl to double
   %spec.select.i130 = fcmp ueq double %i.cy, 0.000000e+00
-  %i.cz = load i16, ptr %2, align 4               ; 2 uses
+  %i.cz = load i16, ptr %2, align 4
+  %19 = and i16 %i.cz, -19                        ; 2 uses
   br i1 %spec.select.i130, label %bb.v, label %bb.u
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread212: ; preds = %bb.t, %bb.t
   %i.da = load i16, ptr %2, align 4
+  %20 = and i16 %i.da, -19
   br label %bb.v
 
 _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131: ; preds = %bb.t, %bb.t
@@ -746,18 +755,18 @@ _ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131: ; preds = %bb.t, %bb.t
   %.fr232 = freeze i32 %i.de
   %i.df = and i32 %.fr232, 2147483647
   %.not233 = icmp eq i32 %i.df, 0
-  %i.dg = load i16, ptr %2, align 4               ; 2 uses
+  %i.dg = load i16, ptr %2, align 4
+  %21 = and i16 %i.dg, -19                        ; 2 uses
   br i1 %.not233, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %.split219, %.split217, %.split215, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131
-  %i.dh = phi i16 [ %i.cq, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread ], [ %i.dg, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131 ], [ %i.cz, %.split215 ], [ %i.cp, %.split217 ], [ %i.cx, %.split219 ]
+  %i.dh = phi i16 [ %17, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread ], [ %21, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131 ], [ %19, %.split215 ], [ %16, %.split217 ], [ %18, %.split219 ]
   br label %bb.v
 
 bb.v:                                             ; preds = %.split219, %.split217, %.split215, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread212, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131, %bb.u
-  %i.di = phi i16 [ %i.dh, %bb.u ], [ %i.dg, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131 ], [ %i.da, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread212 ], [ %i.cz, %.split215 ], [ %i.cp, %.split217 ], [ %i.cx, %.split219 ]
+  %i.di = phi i16 [ %i.dh, %bb.u ], [ %21, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131 ], [ %20, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread212 ], [ %19, %.split215 ], [ %16, %.split217 ], [ %18, %.split219 ]
   %i.dj = phi i16 [ 18, %bb.u ], [ 16, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131 ], [ 16, %_ZN6hermes2vm9toBooleanENS0_11HermesValueE.exit131.thread212 ], [ 16, %.split215 ], [ 16, %.split217 ], [ 16, %.split219 ]
-  %11 = and i16 %i.di, -19
-  %i.dk = or disjoint i16 %i.dj, %11
+  %i.dk = or disjoint i16 %i.dj, %i.di
   store i16 %i.dk, ptr %2, align 4
   br label %bb.w
 

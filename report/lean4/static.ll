@@ -206,7 +206,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = load i8, ptr %i.q, align 8, !tbaa !176, !range !114, !noundef !115
   %i.s = trunc nuw i8 %i.r to i1
   %i.t = select i1 %i.s, i64 24, i64 40
-  %i.u = mul nuw nsw i64 %i.p, %i.t
+  %i.u = mul nuw nsw i64 %i.t, %i.p
   %i.v = add nuw nsw i64 %i.u, 192                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #50
   %i.w = invoke noundef ptr @_Z21_mi_arena_meta_zallocmP10mi_memid_s(i64 noundef %i.v, ptr noundef nonnull %7)
@@ -609,10 +609,9 @@ bb.ag:                                            ; preds = %bb.af, %._crit_edge
   %i.if = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.ig = load i32, ptr %i.if, align 8, !tbaa !227
   %i.ih = icmp eq i32 %i.ig, 1
-  %6 = select i1 %i.ih, i8 4, i8 0
   %i.ii = and i8 %i.ie, -6
-  %7 = or disjoint i8 %i.ii, %6
-  %i.ij = or disjoint i8 %7, 1
+  %6 = select i1 %i.ih, i8 5, i8 1
+  %i.ij = or disjoint i8 %i.ii, %6
   store i8 %i.ij, ptr %i.id, align 8
   %i.ik = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 2 uses
   %i.il = load i64, ptr %i.ik, align 8, !tbaa !195

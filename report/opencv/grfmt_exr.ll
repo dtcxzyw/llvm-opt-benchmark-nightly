@@ -204,11 +204,10 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
   %i.o = phi i32 [ %i.g, %bb.b ], [ 4, %bb.c ], [ %spec.select, %bb.d ]
   %i.p = trunc nuw i8 %i.b to i1
-  %1 = select i1 %i.p, i32 5, i32 4
   %i.q = shl i32 %i.o, 5
-  %2 = add i32 %i.q, -32
-  %3 = or disjoint i32 %2, %1
-  ret i32 %3
+  %1 = select i1 %i.p, i32 -27, i32 -28
+  %2 = add i32 %i.q, %1
+  ret i32 %2
 }
 
 ; Function Attrs: mustprogress uwtable

@@ -206,7 +206,7 @@ bb.f:                                             ; preds = %bb.c, %bb.d, %bb.e,
 define void @GHASH(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, i32 noundef %4, ptr nofree noundef writeonly captures(none) %5, i32 noundef %6) local_unnamed_addr #7 {
 bb.a:
   %i.a = alloca [16 x i8], align 16               ; 24 uses
-  %i.b = alloca [16 x i8], align 16               ; 21 uses
+  %i.b = alloca [16 x i8], align 16               ; 22 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %i.c = icmp eq ptr %0, null
@@ -421,10 +421,8 @@ GMULT.exit:                                       ; preds = %bb.e
   br i1 %.not41, label %bb.g, label %.lr.ph.i.i73
 
 .lr.ph.i.i73:                                     ; preds = %._crit_edge
-  %7 = zext nneg i32 %i.g to i64                  ; 3 uses
-  %8 = sub nuw nsw i64 16, %7
-  %9 = getelementptr i8, ptr %i.b, i64 %7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %9, i8 0, i64 %8, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
+  %7 = zext nneg i32 %i.g to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull align 1 %.032.lcssa, i64 %7, i1 false)
   %.0. = load i64, ptr %i.b, align 16, !tbaa !20
   %i.fc = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -773,11 +771,9 @@ GMULT.exit119:                                    ; preds = %bb.j
   br i1 %.not43, label %.lr.ph.i.i187, label %.lr.ph.i.i149
 
 .lr.ph.i.i149:                                    ; preds = %._crit_edge262
-  %10 = zext nneg i32 %i.jz to i64                ; 3 uses
-  %11 = sub nuw nsw i64 16, %10
-  %12 = getelementptr i8, ptr %i.b, i64 %10
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %12, i8 0, i64 %11, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull align 1 %.033.lcssa, i64 %10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
+  %8 = zext nneg i32 %i.jz to i64
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %i.b, ptr nonnull align 1 %.033.lcssa, i64 %8, i1 false)
   %.0.279 = load i64, ptr %i.b, align 16, !tbaa !20
   %i.pv = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.pw = xor i64 %i.pu, %.0.279                  ; 3 uses
@@ -885,12 +881,12 @@ GMULT.exit157:                                    ; preds = %bb.k
   %i.sx = trunc nuw nsw i32 %i.sv to i8
   %.3..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 3
   store i8 %i.sx, ptr %.3..sroa_idx, align 1, !tbaa !21
-  %.4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 4
-  %13 = tail call i32 @llvm.bswap.i32(i32 %i.sw)
-  store i32 %13, ptr %.4..sroa_idx, align 4, !tbaa !21
+  %9 = tail call i32 @llvm.bswap.i32(i32 %i.sw)
+  %.4..4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 4
+  store i32 %9, ptr %.4..4..sroa_idx, align 4, !tbaa !21
   %i.sy = lshr i32 %4, 29
   %i.sz = shl i32 %4, 3
-  %.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
+  %.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store i8 0, ptr %.8..sroa_idx, align 8, !tbaa !21
   %.9..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 9
   store i8 0, ptr %.9..sroa_idx, align 1, !tbaa !21
@@ -899,14 +895,15 @@ GMULT.exit157:                                    ; preds = %bb.k
   %i.ta = trunc nuw nsw i32 %i.sy to i8
   %.11..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 11
   store i8 %i.ta, ptr %.11..sroa_idx, align 1, !tbaa !21
-  %.12..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  %14 = tail call i32 @llvm.bswap.i32(i32 %i.sz)
-  store i32 %14, ptr %.12..sroa_idx, align 4, !tbaa !21
+  %10 = tail call i32 @llvm.bswap.i32(i32 %i.sz)
+  %.12..12..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12
+  store i32 %10, ptr %.12..12..sroa_idx, align 4, !tbaa !21
   %.0.280 = load i64, ptr %i.b, align 16, !tbaa !20
   %i.tb = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.tc = xor i64 %i.su, %.0.280                  ; 3 uses
   store i64 %i.tc, ptr %i.a, align 16, !tbaa !20
-  %.8.282 = load i64, ptr %.8..sroa_idx, align 8, !tbaa !20
+  %.8..8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %.8.282 = load i64, ptr %.8..8..sroa_idx, align 8, !tbaa !20
   %i.td = xor i64 %i.st, %.8.282
   store i64 %i.td, ptr %i.tb, align 8, !tbaa !20
   %i.te = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses

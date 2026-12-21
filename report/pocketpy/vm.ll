@@ -205,21 +205,21 @@ bb.j:                                             ; preds = %bb.f
 
 bb.k:                                             ; preds = %bb.d
   %i.ba = ptrtoint ptr %i.j to i64
-  %not.161 = xor i1 %i.u, true
-  %4 = zext i1 %not.161 to i64
-  %i.bb = add nuw nsw i64 %4, %i.f                ; 2 uses
+  %.idx.neg162 = mul nuw nsw i64 %i.f, 24
+  %.neg163 = select i1 %i.u, i64 0, i64 24
+  %i.bb = add nuw nsw i64 %.neg163, %.idx.neg162
+  %.lhs.trunc = trunc nuw nsw i64 %i.bb to i32
+  %4 = udiv exact i32 %.lhs.trunc, 24             ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.z, i64 272
   %i.bd = load i32, ptr %i.bc, align 8, !tbaa !69 ; 2 uses
-  %5 = sext i32 %i.bd to i64
-  %.not162 = icmp eq i64 %i.bb, %5
+  %.not162 = icmp eq i32 %4, %i.bd
   br i1 %.not162, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.be = getelementptr inbounds nuw i8, ptr %i.z, i64 24
   %i.bf = load ptr, ptr %i.be, align 8, !tbaa !70
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 4
-  %6 = trunc nuw nsw i64 %i.bb to i32
-  %i.bh = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.bg, i32 noundef %i.bd, i32 noundef %6) #15 ; 0 uses
+  %i.bh = tail call zeroext i1 (i16, ptr, ...) @py_exception(i16 noundef signext 45, ptr noundef nonnull @.str.40, ptr noundef nonnull %i.bg, i32 noundef %i.bd, i32 noundef %4) #15 ; 0 uses
   br label %bb.ak
 
 bb.m:                                             ; preds = %bb.k
@@ -323,11 +323,12 @@ bb.x:                                             ; preds = %bb.w
 ._crit_edge:                                      ; preds = %bb.w
   %i.cw = zext i1 %i.u to i64
   %i.cx = getelementptr inbounds nuw [24 x i8], ptr %i.t, i64 %i.cw
-  %not. = xor i1 %i.u, true
-  %7 = zext i1 %not. to i64
-  %i.cy = add nuw nsw i64 %7, %i.f
+  %.idx.neg = mul nuw nsw i64 %i.f, 24
+  %.neg = select i1 %i.u, i64 0, i64 24
+  %i.cy = add nuw nsw i64 %.neg, %.idx.neg
   %i.cz = trunc nuw nsw i64 %i.cy to i32
-  %i.da = tail call zeroext i1 %.pre(i32 noundef %i.cz, ptr noundef nonnull %i.cx) #15
+  %5 = udiv exact i32 %i.cz, 24
+  %i.da = tail call zeroext i1 %.pre(i32 noundef %5, ptr noundef nonnull %i.cx) #15
   store ptr %i.l, ptr %i.a, align 8, !tbaa !51
   %i.db = zext i1 %i.da to i32
   br label %bb.ak

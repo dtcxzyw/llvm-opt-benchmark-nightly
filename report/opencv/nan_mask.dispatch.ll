@@ -205,12 +205,11 @@ _ZN2cv5utils5trace7details6RegionD2Ev.exit:       ; preds = %._crit_edge, %bb.d
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define hidden noundef ptr @_ZN2cv12cpu_baseline17getFiniteMaskFuncEbi(i1 noundef zeroext %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = select i1 %0, i32 4, i32 0
-  %i.b = add nsw i32 %i.a, %1
+  %i.a = select i1 %0, i32 3, i32 -1
+  %i.b = add i32 %i.a, %1
   %i.c = sext i32 %i.b to i64
-  %i.d = getelementptr [8 x i8], ptr @_ZZN2cv12cpu_baseline17getFiniteMaskFuncEbiE3tab, i64 %i.c
-  %2 = getelementptr i8, ptr %i.d, i64 -8
-  %i.e = load ptr, ptr %2, align 8, !tbaa !18
+  %i.d = getelementptr inbounds [8 x i8], ptr @_ZZN2cv12cpu_baseline17getFiniteMaskFuncEbiE3tab, i64 %i.c
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !18
   ret ptr %i.e
 }
 
@@ -613,12 +612,11 @@ bb.aa:                                            ; preds = %bb.z
           to label %.noexc64 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc64:                                         ; preds = %bb.aa
-  %i.as = select i1 %i.l, i32 4, i32 0
-  %i.at = add nuw nsw i32 %i.as, %i.b
+  %i.as = select i1 %i.l, i32 3, i32 -1
+  %i.at = add nsw i32 %i.as, %i.b
   %i.au = zext nneg i32 %i.at to i64
-  %i.av = getelementptr [8 x i8], ptr @_ZZN2cv12cpu_baseline17getFiniteMaskFuncEbiE3tab, i64 %i.au
-  %12 = getelementptr i8, ptr %i.av, i64 -8
-  %i.aw = load ptr, ptr %12, align 8, !tbaa !18
+  %i.av = getelementptr inbounds nuw [8 x i8], ptr @_ZZN2cv12cpu_baseline17getFiniteMaskFuncEbiE3tab, i64 %i.au
+  %i.aw = load ptr, ptr %i.av, align 8, !tbaa !18
   %i.ax = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ay = load i32, ptr %i.ax, align 8, !tbaa !14
   %.not.i.i = icmp eq i32 %i.ay, 0

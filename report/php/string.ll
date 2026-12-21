@@ -205,10 +205,9 @@ bb.f:                                             ; preds = %bb.e
   %.neg.i = select i1 %isneg.i, i8 9, i8 0
   %i.ay = add i8 %.neg.i, %i.y
   %i.az = shl i8 %i.ay, 4
-  %2 = add i8 %i.am, -16
   %isneg39.i = icmp slt i32 %i.aq, 0
-  %.neg40.i = select i1 %isneg39.i, i8 -39, i8 0
-  %i.ba = add i8 %2, %.neg40.i
+  %.neg40.i = select i1 %isneg39.i, i8 -55, i8 -16
+  %i.ba = add i8 %.neg40.i, %i.am
   %i.bb = or i8 %i.ba, %i.az
   %i.bc = getelementptr inbounds nuw i8, ptr %i.w, i64 %.03543.i
   store i8 %i.bb, ptr %i.bc, align 1, !tbaa !32
@@ -611,21 +610,18 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %next.gep = getelementptr i8, ptr %.176.i, i64 %index
   %next.gep76 = getelementptr i8, ptr %.180.i, i64 %index
   %wide.load = load <16 x i8>, ptr %next.gep76, align 1, !tbaa !32
-  %i.bk = freeze <16 x i8> %wide.load             ; 7 uses
+  %i.bk = freeze <16 x i8> %wide.load             ; 5 uses
   %i.bl = add <16 x i8> %i.bk, splat (i8 -123)
   %i.bm = icmp ult <16 x i8> %i.bl, splat (i8 -26)
   %i.bn = add <16 x i8> %i.bk, splat (i8 -91)
   %i.bo = icmp ult <16 x i8> %i.bn, splat (i8 -26)
   %i.bp = icmp ult <16 x i8> %i.bk, splat (i8 78)
-  %i.bq = select <16 x i1> %i.bp, <16 x i8> splat (i8 -52), <16 x i8> splat (i8 -78)
-  %2 = add nuw <16 x i8> %i.bk, splat (i8 65)
-  %3 = add <16 x i8> %2, %i.bq
+  %i.bq = select <16 x i1> %i.bp, <16 x i8> splat (i8 13), <16 x i8> splat (i8 -13)
   %i.br = icmp ult <16 x i8> %i.bk, splat (i8 110)
-  %i.bs = select <16 x i1> %i.br, <16 x i8> splat (i8 -84), <16 x i8> splat (i8 -110)
-  %4 = add nuw <16 x i8> %i.bk, splat (i8 97)
-  %5 = add <16 x i8> %4, %i.bs
-  %predphi = select <16 x i1> %i.bo, <16 x i8> %i.bk, <16 x i8> %3
-  %predphi77 = select <16 x i1> %i.bm, <16 x i8> %predphi, <16 x i8> %5
+  %i.bs = select <16 x i1> %i.br, <16 x i8> splat (i8 13), <16 x i8> splat (i8 -13)
+  %2 = select <16 x i1> %i.bo, <16 x i8> zeroinitializer, <16 x i8> %i.bq
+  %predphi = select <16 x i1> %i.bm, <16 x i8> %2, <16 x i8> %i.bs
+  %predphi77 = add <16 x i8> %i.bk, %predphi
   store <16 x i8> %predphi77, ptr %next.gep, align 1, !tbaa !32
   %index.next = add nuw i64 %index, 16            ; 2 uses
   %i.bt = icmp eq i64 %index.next, %n.vec
@@ -651,21 +647,18 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %next.gep80 = getelementptr i8, ptr %.176.i, i64 %index79
   %next.gep81 = getelementptr i8, ptr %.180.i, i64 %index79
   %wide.load82 = load <8 x i8>, ptr %next.gep81, align 1, !tbaa !32
-  %i.bw = freeze <8 x i8> %wide.load82            ; 7 uses
+  %i.bw = freeze <8 x i8> %wide.load82            ; 5 uses
   %i.bx = add <8 x i8> %i.bw, splat (i8 -123)
   %i.by = icmp ult <8 x i8> %i.bx, splat (i8 -26)
   %i.bz = add <8 x i8> %i.bw, splat (i8 -91)
   %i.ca = icmp ult <8 x i8> %i.bz, splat (i8 -26)
   %i.cb = icmp ult <8 x i8> %i.bw, splat (i8 78)
-  %i.cc = select <8 x i1> %i.cb, <8 x i8> splat (i8 -52), <8 x i8> splat (i8 -78)
-  %6 = add nuw <8 x i8> %i.bw, splat (i8 65)
-  %7 = add <8 x i8> %6, %i.cc
+  %i.cc = select <8 x i1> %i.cb, <8 x i8> splat (i8 13), <8 x i8> splat (i8 -13)
   %i.cd = icmp ult <8 x i8> %i.bw, splat (i8 110)
-  %i.ce = select <8 x i1> %i.cd, <8 x i8> splat (i8 -84), <8 x i8> splat (i8 -110)
-  %8 = add nuw <8 x i8> %i.bw, splat (i8 97)
-  %9 = add <8 x i8> %8, %i.ce
-  %predphi83 = select <8 x i1> %i.ca, <8 x i8> %i.bw, <8 x i8> %7
-  %predphi84 = select <8 x i1> %i.by, <8 x i8> %predphi83, <8 x i8> %9
+  %i.ce = select <8 x i1> %i.cd, <8 x i8> splat (i8 13), <8 x i8> splat (i8 -13)
+  %3 = select <8 x i1> %i.ca, <8 x i8> zeroinitializer, <8 x i8> %i.cc
+  %predphi83 = select <8 x i1> %i.by, <8 x i8> %3, <8 x i8> %i.ce
+  %predphi84 = add <8 x i8> %i.bw, %predphi83
   store <8 x i8> %predphi84, ptr %next.gep80, align 1, !tbaa !32
   %index.next85 = add nuw i64 %index79, 8         ; 2 uses
   %i.cf = icmp eq i64 %index.next85, %n.vec78
@@ -691,9 +684,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 bb.e:                                             ; preds = %.lr.ph.i
   %.cmp.i = icmp samesign ult i8 %.fr.i, 110
-  %.v102.i = select i1 %.cmp.i, i8 -84, i8 -110
-  %10 = add nuw i8 %.fr.i, 97
-  %i.ci = add i8 %10, %.v102.i
+  %.v102.i = select i1 %.cmp.i, i8 13, i8 -13
+  %i.ci = add i8 %.v102.i, %.fr.i
   br label %bb.h
 
 bb.f:                                             ; preds = %.lr.ph.i
@@ -703,9 +695,8 @@ bb.f:                                             ; preds = %.lr.ph.i
 
 bb.g:                                             ; preds = %bb.f
   %.cmp93.i = icmp samesign ult i8 %.fr.i, 78
-  %.v.i = select i1 %.cmp93.i, i8 -52, i8 -78
-  %11 = add nuw i8 %.fr.i, 65
-  %i.ck = add i8 %11, %.v.i
+  %.v.i = select i1 %.cmp93.i, i8 13, i8 -13
+  %i.ck = add nsw i8 %.v.i, %.fr.i
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e

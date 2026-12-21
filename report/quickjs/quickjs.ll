@@ -205,11 +205,10 @@ bb.bc:                                            ; preds = %string_skip_char.ex
 
 bb.bd:                                            ; preds = %bb.bc
   %i.aaj = icmp slt i32 %.019.i125.i.lcssa, 100
-  %5 = select i1 %i.aaj, i32 1900, i32 0
-  %6 = add nsw i32 %5, %.019.i125.i.lcssa
-  %7 = icmp slt i32 %.019.i125.i.lcssa, 50
-  %i.aak = select i1 %7, i32 100, i32 0
-  %i.aal = add nsw i32 %6, %i.aak
+  %5 = icmp slt i32 %.019.i125.i.lcssa, 50
+  %6 = select i1 %5, i32 2000, i32 1900
+  %i.aak = select i1 %i.aaj, i32 %6, i32 0
+  %i.aal = add nsw i32 %i.aak, %.019.i125.i.lcssa
   store i32 %i.aal, ptr %i.d, align 16, !tbaa !191
   br label %string_skip_until.exit.i
 
@@ -564,11 +563,10 @@ bb.bx:                                            ; preds = %bb.bw
   %i.afe = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %i.aff = load i32, ptr %i.afe, align 4, !tbaa !191 ; 3 uses
   %i.afg = icmp slt i32 %i.aff, 100
-  %8 = select i1 %i.afg, i32 1900, i32 0
-  %9 = add nsw i32 %8, %i.aff
-  %10 = icmp slt i32 %i.aff, 50
-  %i.afh = select i1 %10, i32 100, i32 0
-  %i.afi = add nsw i32 %9, %i.afh
+  %7 = icmp slt i32 %i.aff, 50
+  %8 = select i1 %7, i32 2000, i32 1900
+  %i.afh = select i1 %i.afg, i32 %8, i32 0
+  %i.afi = add i32 %i.afh, %i.aff
   store i32 %i.afi, ptr %i.d, align 16, !tbaa !191
   %i.afj = load i32, ptr %i.b, align 4, !tbaa !191
   br label %thread-pre-split.sink.split.i
@@ -584,11 +582,10 @@ bb.bz:                                            ; preds = %bb.br
   %i.afn = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.afo = load i32, ptr %i.afn, align 4, !tbaa !191 ; 3 uses
   %i.afp = icmp slt i32 %i.afo, 100
-  %11 = select i1 %i.afp, i32 1900, i32 0
-  %12 = add nsw i32 %11, %i.afo
-  %13 = icmp slt i32 %i.afo, 50
-  %i.afq = select i1 %13, i32 100, i32 0
-  %i.afr = add nsw i32 %12, %i.afq
+  %9 = icmp slt i32 %i.afo, 50
+  %10 = select i1 %9, i32 2000, i32 1900
+  %i.afq = select i1 %i.afp, i32 %10, i32 0
+  %i.afr = add i32 %i.afq, %i.afo
   store i32 %i.afr, ptr %i.d, align 16, !tbaa !191
   %i.afs = load i32, ptr %i.b, align 4, !tbaa !191
   %i.aft = getelementptr inbounds nuw i8, ptr %i.b, i64 4
@@ -991,7 +988,7 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay
   %i.hc = add nsw i32 %1, -4
   %or.cond36 = icmp ult i32 %i.hc, 3
   %i.hd = icmp eq i32 %1, 8
-  %i.he = icmp eq i32 %1, 9
+  %i.he = icmp eq i32 %1, 9                       ; 2 uses
   %i.hf = and i32 %1, 2147483646
   %i.hg = icmp eq i32 %i.hf, 8                    ; 2 uses
   %i.hh = or i1 %or.cond36, %i.hg
@@ -999,12 +996,11 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay
   %i.hj = icmp ne i32 %1, 3                       ; 3 uses
   %i.hk = icmp ne i32 %1, 7                       ; 4 uses
   %i.hl = and i1 %i.hj, %i.hk
-  %i.hm = select i1 %i.he, i64 32768, i64 0       ; 2 uses
-  %i.hn = select i1 %i.hl, i64 1536, i64 0
-  %9 = or disjoint i64 %i.hn, %i.gy
-  %i.ho = or disjoint i64 %9, %i.hb
-  %i.hp = or disjoint i64 %i.ho, %i.hm
-  %i.hq = or disjoint i64 %i.hp, %i.hi            ; 4 uses
+  %i.hm = select i1 %i.hl, i64 1536, i64 0
+  %i.hn = select i1 %i.he, i64 32768, i64 %i.gy
+  %i.ho = or disjoint i64 %i.hm, %i.hn
+  %i.hp = or disjoint i64 %i.ho, %i.hb
+  %i.hq = or disjoint i64 %i.hp, %i.hi            ; 3 uses
   store i64 %i.hq, ptr %i.gz, align 4
   br i1 %i.hj, label %bb.bc, label %bb.bb
 
@@ -1034,20 +1030,19 @@ bb.bb:                                            ; preds = %bb.ba
   br label %bb.bf
 
 bb.bc:                                            ; preds = %bb.ba
+  %9 = and i64 %i.hq, -30721                      ; 2 uses
   br i1 %i.hk, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %10 = and i64 %i.hq, -30721
-  %i.ig = or disjoint i64 %10, 10240
+  %i.ig = or disjoint i64 %9, 10240
   br label %bb.bf
 
 bb.be:                                            ; preds = %bb.bc
-  %11 = lshr exact i64 %i.hm, 3
-  %12 = and i64 %i.hq, -30721
-  %i.ih = or disjoint i64 %11, %12
-  %13 = shl nuw nsw i64 %i.hi, 10
-  %i.ii = or disjoint i64 %i.ih, %13
-  %i.ij = or disjoint i64 %i.ii, 18432
+  %10 = select i1 %i.he, i64 6144, i64 2048
+  %11 = shl nuw nsw i64 %i.hi, 10
+  %i.ih = or disjoint i64 %11, %10
+  %i.ii = or disjoint i64 %9, %i.ih
+  %i.ij = or disjoint i64 %i.ii, 16384
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.bd, %bb.be, %bb.bb
@@ -1450,7 +1445,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.ew = icmp eq i32 %3, 2
   %i.ex = and i8 %i.ev, -7
   %i.ey = select i1 %i.ew, i8 6, i8 2
-  %i.ez = or disjoint i8 %i.ey, %i.ex
+  %i.ez = or disjoint i8 %i.ex, %i.ey
   store i8 %i.ez, ptr %i.eu, align 4
   br label %add_scope_var.exit
 
@@ -1853,7 +1848,7 @@ bb.b:                                             ; preds = %bb.a
   %i.z = load i8, ptr %i.y, align 4
   %i.aa = and i8 %i.z, -12
   %i.ab = select i1 %3, i8 11, i8 3
-  %i.ac = or disjoint i8 %i.ab, %i.aa
+  %i.ac = or disjoint i8 %i.aa, %i.ab
   store i8 %i.ac, ptr %i.y, align 4
   br label %add_scope_var.exit.thread
 
@@ -2256,7 +2251,7 @@ bb.ce:                                            ; preds = %bb.cc
   %i.nr = load i8, ptr %i.cn, align 8
   %i.ns = and i8 %i.nr, -4
   %i.nt = select i1 %2, i8 3, i8 1
-  %i.nu = or disjoint i8 %i.nt, %i.ns
+  %i.nu = or disjoint i8 %i.ns, %i.nt
   store i8 %i.nu, ptr %i.cn, align 8
   %i.nv = load i32, ptr %i.ck, align 4, !tbaa !916
   %i.nw = add nsw i32 %i.nv, 2
@@ -2659,7 +2654,6 @@ bb.n:                                             ; preds = %bb.m
   %i.au = load i8, ptr %i.at, align 1, !tbaa !218
   %i.av = icmp eq i8 %i.au, 75                    ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ap, i64 3
-  %spec.select = select i1 %i.av, i32 2, i32 0
   %spec.select60 = select i1 %i.av, ptr %i.aw, ptr %i.at ; 2 uses
   %i.ax = load i8, ptr %spec.select60, align 1, !tbaa !218 ; 2 uses
   %.off = add i8 %i.ax, -67
@@ -2702,8 +2696,8 @@ bb.r:                                             ; preds = %bb.k, %JS_FreeCStri
 
 bb.s:                                             ; preds = %bb.o
   %i.bn = zext nneg i8 %i.ax to i32
-  %6 = add nsw i32 %i.bn, -67
-  %i.bo = add nuw nsw i32 %6, %spec.select        ; 2 uses
+  %6 = select i1 %i.av, i32 -65, i32 -67
+  %i.bo = add nsw i32 %6, %i.bn                   ; 2 uses
   %i.bp = load ptr, ptr %i.z, align 8, !tbaa !233
   %i.bq = getelementptr inbounds i8, ptr %i.ap, i64 -28 ; 2 uses
   %i.br = load i32, ptr %i.bq, align 4, !tbaa !191 ; 2 uses

@@ -204,12 +204,11 @@ bb.mb:                                            ; preds = %bb.ma
 vector.memcheck:                                  ; preds = %.lr.ph12255.preheader
   %i.bcz = zext nneg i32 %.09034 to i64
   %i.bda = shl nuw nsw i64 %i.bcz, 3
-  %7 = select i1 %i.bcb, i64 8, i64 0
-  %8 = add i64 %i.bda, %i.bcu
-  %i.bdb = add i64 %8, %7
-  %i.bdc = sub i64 %i.bdb, %.4.val1028714961
-  %9 = add i64 %i.bdc, 79
-  %diff.check = icmp ult i64 %9, 31
+  %7 = add i64 %i.bda, %i.bcu
+  %8 = select i1 %i.bcb, i64 88, i64 80
+  %i.bdb = add i64 %7, %8
+  %i.bdc = sub i64 %.4.val1028714961, %i.bdb
+  %diff.check = icmp ugt i64 %i.bdc, -32
   br i1 %diff.check, label %.lr.ph12255.preheader14981, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
@@ -612,12 +611,11 @@ _PyFrame_PushUnchecked.exit10826:                 ; preds = %.lr.ph.i.i10823, %_
 vector.memcheck14969:                             ; preds = %.lr.ph12251.preheader
   %i.ddx = zext nneg i32 %.09034 to i64
   %i.ddy = shl nuw nsw i64 %i.ddx, 3
-  %10 = select i1 %i.dby, i64 8, i64 0
-  %11 = add i64 %i.ddy, %i.dch
-  %i.ddz = add i64 %11, %10
-  %i.dea = sub i64 %i.ddz, %.4.val100611164114966
-  %12 = add i64 %i.dea, 79
-  %diff.check14970 = icmp ult i64 %12, 31
+  %9 = add i64 %i.ddy, %i.dch
+  %10 = select i1 %i.dby, i64 88, i64 80
+  %i.ddz = add i64 %9, %10
+  %i.dea = sub i64 %.4.val100611164114966, %i.ddz
+  %diff.check14970 = icmp ugt i64 %i.dea, -32
   br i1 %diff.check14970, label %.lr.ph12251.preheader14982, label %vector.ph14971
 
 vector.ph14971:                                   ; preds = %vector.memcheck14969

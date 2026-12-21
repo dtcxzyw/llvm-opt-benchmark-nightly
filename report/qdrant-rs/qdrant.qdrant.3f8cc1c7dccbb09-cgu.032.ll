@@ -205,6 +205,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qd
 
 bb.e:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5MatchE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_len0ECsl8OoimOLbh_6qdrant.exit
   %i.x = trunc nuw i64 %i.w to i1
+  %spec.select.i.i.i.i.i = select i1 %i.x, i64 9, i64 0
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.z = load i64, ptr %i.y, align 8, !range !33, !alias.scope !2428, !noundef !7
   %i.aa = trunc nuw i64 %i.z to i1
@@ -216,11 +217,10 @@ bb.e:                                             ; preds = %_RINvMNtCskKLDkoKar
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.af = load i64, ptr %i.ae, align 8, !range !33, !alias.scope !2428, !noundef !7
   %i.ag = trunc nuw i64 %i.af to i1
-  %spec.select.i9.i.i.i.i = select i1 %i.ag, i64 9, i64 0
-  %1 = select i1 %i.x, i64 11, i64 2
-  %i.ah = add nuw nsw i64 %spec.select.i5.i.i.i.i, %1
-  %2 = add nuw nsw i64 %i.ah, %spec.select.i7.i.i.i.i
-  %i.ai = add nuw nsw i64 %2, %spec.select.i9.i.i.i.i
+  %1 = add nuw nsw i64 %spec.select.i5.i.i.i.i, %spec.select.i.i.i.i.i
+  %i.ah = add nuw nsw i64 %1, %spec.select.i7.i.i.i.i
+  %2 = select i1 %i.ag, i64 11, i64 2
+  %i.ai = add nuw nsw i64 %i.ah, %2
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5RangeE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens_0ECsl8OoimOLbh_6qdrant.exit
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5RangeE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens_0ECsl8OoimOLbh_6qdrant.exit: ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5MatchE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_len0ECsl8OoimOLbh_6qdrant.exit, %bb.e
@@ -271,7 +271,7 @@ _RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfM
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14GeoBoundingBoxE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit: ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5RangeE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens_0ECsl8OoimOLbh_6qdrant.exit, %_RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0Csl8OoimOLbh_6qdrant.exit.i
   %.sroa.02.0.i19 = phi i64 [ %i.ba, %_RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0Csl8OoimOLbh_6qdrant.exit.i ], [ 0, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant5RangeE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens_0ECsl8OoimOLbh_6qdrant.exit ]
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.bc = load i64, ptr %i.bb, align 8, !range !13, !noundef !7
+  %i.bc = load i64, ptr %i.bb, align 8, !range !13, !noundef !7 ; 2 uses
   switch i64 %i.bc, label %bb.h [
     i64 2, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant9GeoRadiusE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens1_0ECsl8OoimOLbh_6qdrant.exit
     i64 0, label %_RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens1_0Csl8OoimOLbh_6qdrant.exit.i
@@ -285,16 +285,16 @@ bb.h:                                             ; preds = %_RINvMNtCskKLDkoKar
   %i.bf = fcmp une double %.val.i.i.i.i.i22, 0.000000e+00
   %i.bg = fcmp une double %.val4.i.i.i.i.i23, 0.000000e+00
   %.sroa.01.0.i.i.i.i.i.i.i.i24 = select i1 %i.bg, i64 9, i64 0
-  %i.bh = select i1 %i.bf, i64 13, i64 4
+  %i.bh = select i1 %i.bf, i64 11, i64 2
   %i.bi = add nuw nsw i64 %.sroa.01.0.i.i.i.i.i.i.i.i24, %i.bh
   br label %_RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens1_0Csl8OoimOLbh_6qdrant.exit.i
 
 _RNCNvXs2t_NtNtCshMzyYDJGtjv_3api4grpc6qdrantNtB8_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens1_0Csl8OoimOLbh_6qdrant.exit.i: ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14GeoBoundingBoxE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit, %bb.h
-  %.sroa.02.0.i.i.i.i.i20 = phi i64 [ %i.bi, %bb.h ], [ 2, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14GeoBoundingBoxE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit ]
+  %.sroa.02.0.i.i.i.i.i20 = phi i64 [ %i.bi, %bb.h ], [ %i.bc, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14GeoBoundingBoxE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens0_0ECsl8OoimOLbh_6qdrant.exit ]
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.bk = load float, ptr %i.bj, align 8, !alias.scope !2433, !noundef !7
   %i.bl = fcmp une float %i.bk, 0.000000e+00
-  %.sroa.01.0.i.i.i.i = select i1 %i.bl, i64 5, i64 0
+  %.sroa.01.0.i.i.i.i = select i1 %i.bl, i64 7, i64 2
   %i.bm = add nuw nsw i64 %.sroa.01.0.i.i.i.i, %.sroa.02.0.i.i.i.i.i20
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant9GeoRadiusE6map_orjNCNvXs2t_BL_NtBL_14FieldConditionNtNtCs4J2qyOfMFpM_5prost7message7Message11encoded_lens1_0ECsl8OoimOLbh_6qdrant.exit
 

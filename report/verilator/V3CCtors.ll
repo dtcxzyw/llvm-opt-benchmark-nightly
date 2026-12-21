@@ -202,13 +202,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit43: ; preds = %bb.
   %i.cl = load i16, ptr %i.ck, align 1
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.cn = load i8, ptr %i.cm, align 8, !tbaa !221 ; 2 uses
-  %.not = icmp eq i8 %i.cn, 1                     ; 2 uses
-  %8 = select i1 %.not, i16 0, i16 1024
+  %.not = icmp eq i8 %i.cn, 1
   %i.co = and i16 %i.cl, -1082
-  %i.cp = select i1 %.not, i16 0, i16 32
-  %9 = or disjoint i16 %i.co, %8
-  %10 = or disjoint i16 %9, %i.cp
-  %i.cq = or disjoint i16 %10, 24
+  %i.cp = select i1 %.not, i16 24, i16 1080
+  %i.cq = or disjoint i16 %i.cp, %i.co
   store i16 %i.cq, ptr %i.ck, align 1
   %i.cr = icmp eq i8 %i.cn, 2
   br i1 %i.cr, label %.thread, label %bb.p

@@ -206,11 +206,11 @@ bb.b:                                             ; preds = %bb.a
   %i.al = load i8, ptr %i.ak, align 1, !range !4, !alias.scope !1427, !noundef !5
   %i.am = shl nuw nsw i8 %i.al, 6
   %i.an = zext nneg i8 %i.am to i16
-  %spec.select.v = select i1 %3, i16 1, i16 5
-  %.sroa.0.1.v = select i1 %5, i16 16520, i16 136
-  %.sroa.0.2.i.i.a = or disjoint i16 %.sroa.0.1.v, %spec.select.v
-  %i.ao = or disjoint i16 %.sroa.0.2.i.i.a, %i.aj
-  %.sroa.0.1 = or disjoint i16 %i.ao, %i.an       ; 5 uses
+  %spec.select.v = select i1 %3, i16 137, i16 141
+  %.sroa.0.2.i.i = or disjoint i16 %i.aj, %spec.select.v
+  %.sroa.0.2.i.i.a = or disjoint i16 %.sroa.0.2.i.i, %i.an ; 2 uses
+  %i.ao = or disjoint i16 %.sroa.0.2.i.i.a, 16384
+  %.sroa.0.1 = select i1 %5, i16 %i.ao, i16 %.sroa.0.2.i.i.a ; 5 uses
   br i1 %4, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -239,8 +239,8 @@ bb.g:                                             ; preds = %bb.d
 bb.h:                                             ; preds = %bb.d
   %i.at = zext nneg i8 %i.af to i16
   %i.au = shl nuw nsw i16 %i.at, 12
-  %spec.select80 = or disjoint i16 %.sroa.0.1, %i.au
-  %i.av = or disjoint i16 %spec.select80, 2080
+  %spec.select80 = or i16 %i.au, %.sroa.0.1
+  %i.av = or i16 %spec.select80, 2080
   br label %bb.e
 
 .preheader:                                       ; preds = %bb.f, %_RNvNtNtCs8frGy5WneL6_4fish6reader6reader14is_backslashed.exit

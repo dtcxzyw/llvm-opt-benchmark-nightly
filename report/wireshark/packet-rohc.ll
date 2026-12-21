@@ -202,14 +202,13 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   %i.ck = load i32, ptr @hf_rohc_compressed_list_mask_size, align 4
   %i.cl = tail call ptr @proto_tree_add_item(ptr noundef %i.e, i32 noundef %i.ck, ptr noundef %1, i32 noundef %i.ci, i32 noundef 1, i32 noundef 0) ; 0 uses
   %.not147 = icmp sgt i8 %i.cj, -1                ; 2 uses
-  %.sink6 = select i1 %.not147, i32 7, i32 15
-  %.sink3 = select i1 %.not147, i32 1, i32 2
+  %.sink3 = select i1 %.not147, i32 7, i32 15
   %i.cm = load i32, ptr @hf_rohc_compressed_list_ins_bit_mask, align 4
   %i.cn = shl i32 %i.ci, 3
   %i.co = or disjoint i32 %i.cn, 1
-  %i.cp = tail call ptr @proto_tree_add_bits_item(ptr noundef %i.e, i32 noundef %i.cm, ptr noundef %1, i32 noundef %i.co, i32 noundef %.sink6, i32 noundef 0) ; 0 uses
-  %3 = add i32 %i.ci, %.sink3
-  %i.cq = add i32 %3, 1
+  %i.cp = tail call ptr @proto_tree_add_bits_item(ptr noundef %i.e, i32 noundef %i.cm, ptr noundef %1, i32 noundef %i.co, i32 noundef %.sink3, i32 noundef 0) ; 0 uses
+  %3 = select i1 %.not147, i32 2, i32 3
+  %i.cq = add i32 %i.ci, %3
   br label %bb.u
 
 default.unreachable1:                             ; preds = %bb.a

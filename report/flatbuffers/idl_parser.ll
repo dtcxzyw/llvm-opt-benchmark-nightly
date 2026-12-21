@@ -205,6 +205,7 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !397  ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 7 uses
   store ptr %i.b, ptr %i.c, align 8, !tbaa !365
+  %.neg = select i1 %3, i64 -4, i64 0
   %i.d = select i1 %3, i64 4, i64 0               ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 8 uses
   %i.f = load i64, ptr %i.e, align 8, !tbaa !374  ; 2 uses
@@ -218,9 +219,8 @@ bb.b:                                             ; preds = %bb.a
 _ZN11flatbuffers21FlatBufferBuilderImplILb0EE13TrackMinAlignEm.exit.i: ; preds = %bb.b, %bb.a
   %i.h = phi i64 [ 4, %bb.b ], [ %i.f, %bb.a ]
   %.not = icmp eq ptr %2, null                    ; 2 uses
-  %.neg40 = select i1 %.not, i64 0, i64 -4
-  %.neg39 = select i1 %3, i64 -8, i64 -4
-  %.neg41.a = add nsw i64 %.neg39, %.neg40
+  %.neg39 = select i1 %.not, i64 -4, i64 -8
+  %.neg41.a = add nsw i64 %.neg, %.neg39
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 18 uses
   %i.j = load i32, ptr %i.i, align 8, !tbaa !354  ; 2 uses
   %i.k = zext i32 %i.j to i64

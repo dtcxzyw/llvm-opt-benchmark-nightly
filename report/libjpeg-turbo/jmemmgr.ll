@@ -205,11 +205,10 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %.neg = select i1 %i.f, i64 4294967264, i64 4294967232
-  %i.n = select i1 %i.f, i64 32, i64 64
-  %i.o = add nuw nsw i64 %i.g, 4294967295
-  %4 = add nuw nsw i64 %i.o, %i.n
-  %i.p = and i64 %4, %.neg                        ; 19 uses
+  %i.n = select i1 %i.f, i64 31, i64 63
+  %i.o = add nuw nsw i64 %i.n, %i.g
+  %4 = select i1 %i.f, i64 4294967264, i64 4294967232
+  %i.p = and i64 %i.o, %4                         ; 19 uses
   %i.q = zext i1 %i.f to i64                      ; 4 uses
   %i.r = shl nuw nsw i64 %i.p, %i.q               ; 2 uses
   %i.s = udiv i64 999999976, %i.r

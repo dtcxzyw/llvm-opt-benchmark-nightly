@@ -205,9 +205,7 @@ bb.a:
   br i1 %i.d, label %.lr.ph.i.i.i.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %5 = sub nuw nsw i64 15, %4
-  %6 = getelementptr i8, ptr %i.c, i64 %4
-  call void @llvm.memset.p0.i64(ptr align 1 %6, i8 0, i64 %5, i1 false), !noalias !342
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.c, i8 0, i64 15, i1 false), !noalias !342
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.c, ptr noundef nonnull readonly align 1 dereferenceable(1) %3, i64 range(i64 0, -9223372036854775808) %4, i1 false), !noalias !343
   %.0..0..0..0..0..0..sroa.0.0.copyload1.pre.i.i = load ptr, ptr %i.c, align 8, !noalias !344
   %.8..8..8..8..8..8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -610,9 +608,7 @@ bb.a:
   br i1 %i.c, label %.lr.ph.i.i.i.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %5 = sub nuw nsw i64 15, %4
-  %6 = getelementptr i8, ptr %i.b, i64 %4
-  call void @llvm.memset.p0.i64(ptr align 1 %6, i8 0, i64 %5, i1 false), !noalias !880
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.b, i8 0, i64 15, i1 false), !noalias !880
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.b, ptr noundef nonnull readonly align 1 dereferenceable(1) %3, i64 range(i64 0, -9223372036854775808) %4, i1 false), !noalias !881
   %.0..0..0..0..0..0..sroa.0.0.copyload1.pre.i.i = load ptr, ptr %i.b, align 8, !noalias !882
   %.8..8..8..8..8..8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -1015,13 +1011,11 @@ bb.m:                                             ; preds = %bb.k, %bb.j, %bb.i
 
 bb.n:                                             ; preds = %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !10298
-  %i.ch = and i64 %i.k, 1                         ; 3 uses
+  %i.ch = and i64 %i.k, 1                         ; 2 uses
   %i.ci = icmp eq i64 %i.ch, 0
-  %..i = xor i64 %i.ch, 11                        ; 3 uses
+  %..i = xor i64 %i.ch, 11                        ; 2 uses
   %.6.i = select i1 %i.ci, ptr @886, ptr @888
-  %3 = or disjoint i64 %i.ch, 4
-  %4 = getelementptr i8, ptr %i.b, i64 %..i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %4, i8 0, i64 %3, i1 false), !noalias !10298
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.b, i8 0, i64 15, i1 false), !noalias !10298
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.b, ptr noundef nonnull readonly align 1 dereferenceable(1) %.6.i, i64 range(i64 0, -9223372036854775808) %..i, i1 false), !noalias !10298
   %i.cj = trunc nuw nsw i64 %..i to i8
   %i.ck = or disjoint i8 %i.cj, -128
@@ -1424,7 +1418,7 @@ bb.et:                                            ; preds = %bb.es
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RNvNtCs9gmjTwvRRSu_10typst_html7convert11handle_text(ptr noalias nofree noundef nonnull align 8 captures(none) dereferenceable(64) %0, ptr noalias nofree noundef nonnull align 8 captures(address) dead_on_return dereferenceable(16) %1, i64 noundef range(i64 1, 0) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [15 x i8], align 8                ; 8 uses
+  %i.a = alloca [15 x i8], align 8                ; 5 uses
   %.sroa.0.i96 = alloca i32, align 4              ; 14 uses
   %i.b = alloca [16 x i8], align 8                ; 7 uses
   %i.c = alloca [15 x i8], align 8                ; 6 uses
@@ -1441,10 +1435,6 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.o = load i8, ptr %i.n, align 8, !range !63, !noundef !51
   %i.p = trunc nuw i8 %i.o to i1
-  %.sroa.0.05.i.i.sroa.gep = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  %.sroa.0.05.i.i.sroa.gep141 = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  %.sroa.0.05.i.i.sroa.gep142 = getelementptr inbounds nuw i8, ptr %i.a, i64 3
-  %.sroa.0.05.i.i.sroa.gep143 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   br i1 %i.p, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -1847,10 +1837,8 @@ _RNvMNtCs3oUPovFnLWP_4core5sliceSh11starts_withCs9gmjTwvRRSu_10typst_html.exit.t
           to label %bb.at unwind label %.body.thread152.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bb:                                            ; preds = %bb.aq, %bb.ap, %bb.an, %bb.am
-  %.sroa.0.05.i.i.sroa.phi = phi ptr [ %.sroa.0.05.i.i.sroa.gep, %bb.am ], [ %.sroa.0.05.i.i.sroa.gep141, %bb.an ], [ %.sroa.0.05.i.i.sroa.gep142, %bb.ap ], [ %.sroa.0.05.i.i.sroa.gep143, %bb.aq ]
-  %.sroa.0.05.i.i = phi i64 [ 1, %bb.am ], [ 2, %bb.an ], [ 3, %bb.ap ], [ 4, %bb.aq ] ; 3 uses
-  %3 = xor i64 %.sroa.0.05.i.i, 15
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.sroa.0.05.i.i.sroa.phi, i8 0, i64 %3, i1 false), !noalias !16840
+  %.sroa.0.05.i.i = phi i64 [ 1, %bb.am ], [ 2, %bb.an ], [ 3, %bb.ap ], [ 4, %bb.aq ] ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false), !noalias !16840
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.a, ptr noundef nonnull readonly align 4 dereferenceable(1) %.sroa.0.i96, i64 range(i64 0, -9223372036854775808) %.sroa.0.05.i.i, i1 false), !noalias !16840
   %i.hy = trunc nuw nsw i64 %.sroa.0.05.i.i to i8
   %i.hz = or disjoint i8 %i.hy, -128
@@ -2253,12 +2241,9 @@ _RNvXs7_NvNtNtCsdaEETE4DqmE_13typst_library13introspection12introspector1__NtB5_
 define void @_RNvXs4_NtCs9gmjTwvRRSu_10typst_html5typedNtB5_13TrueFalseBoolNtB5_8IntoAttr9into_attr(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, i1 noundef zeroext %1) unnamed_addr #17 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [15 x i8], align 8                ; 3 uses
-  %. = select i1 %1, i64 4, i64 5                 ; 3 uses
+  %. = select i1 %1, i64 4, i64 5                 ; 2 uses
   %.1 = select i1 %1, ptr @912, ptr @910
-  %2 = xor i64 %., 15
-  %..sroa.sel.v = select i1 %1, i64 4, i64 5
-  %..sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..sroa.sel, i8 0, i64 %2, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(4) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(4) %.1, i64 range(i64 0, -9223372036854775808) %., i1 false)
   %i.b = trunc nuw nsw i64 %. to i8
   %i.c = or disjoint i8 %i.b, -128
@@ -2281,12 +2266,9 @@ bb.a:
 define void @_RNvXs5_NtCs9gmjTwvRRSu_10typst_html5typedNtB5_9YesNoBoolNtB5_8IntoAttr9into_attr(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, i1 noundef zeroext %1) unnamed_addr #17 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [15 x i8], align 8                ; 3 uses
-  %. = select i1 %1, i64 3, i64 2                 ; 3 uses
+  %. = select i1 %1, i64 3, i64 2                 ; 2 uses
   %.1 = select i1 %1, ptr @1557, ptr @1556
-  %2 = xor i64 %., 15
-  %..sroa.sel.v = select i1 %1, i64 3, i64 2
-  %..sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..sroa.sel, i8 0, i64 %2, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(2) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(2) %.1, i64 range(i64 0, -9223372036854775808) %., i1 false)
   %i.b = trunc nuw nsw i64 %. to i8
   %i.c = or disjoint i8 %i.b, -128
@@ -2315,12 +2297,9 @@ switch.lookup:
 define void @_RNvXs6_NtCs9gmjTwvRRSu_10typst_html5typedNtB5_9OnOffBoolNtB5_8IntoAttr9into_attr(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, i1 noundef zeroext %1) unnamed_addr #17 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [15 x i8], align 8                ; 3 uses
-  %. = select i1 %1, i64 2, i64 3                 ; 3 uses
+  %. = select i1 %1, i64 2, i64 3                 ; 2 uses
   %.1 = select i1 %1, ptr @1561, ptr @1356
-  %2 = xor i64 %., 15
-  %..sroa.sel.v = select i1 %1, i64 2, i64 3
-  %..sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..sroa.sel, i8 0, i64 %2, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(2) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(2) %.1, i64 range(i64 0, -9223372036854775808) %., i1 false)
   %i.b = trunc nuw nsw i64 %. to i8
   %i.c = or disjoint i8 %i.b, -128
@@ -2723,14 +2702,11 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.i = load i8, ptr %i.e, align 8, !range !63, !noalias !22435, !noundef !51
-  %i.j = trunc nuw i8 %i.i to i1                  ; 3 uses
+  %i.j = trunc nuw i8 %i.i to i1                  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !22435
-  %..i.i = select i1 %i.j, i64 4, i64 5           ; 3 uses
+  %..i.i = select i1 %i.j, i64 4, i64 5           ; 2 uses
   %.1.i.i = select i1 %i.j, ptr @912, ptr @910
-  %2 = xor i64 %..i.i, 15
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.j, i64 4, i64 5
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel, i8 0, i64 %2, i1 false), !noalias !22435
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false), !noalias !22435
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(4) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(4) %.1.i.i, i64 range(i64 0, -9223372036854775808) %..i.i, i1 false), !noalias !22435
   %i.k = trunc nuw nsw i64 %..i.i to i8
   %i.l = or disjoint i8 %i.k, -128
@@ -2920,14 +2896,11 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.i = load i8, ptr %i.e, align 8, !range !63, !noalias !22458, !noundef !51
-  %i.j = trunc nuw i8 %i.i to i1                  ; 3 uses
+  %i.j = trunc nuw i8 %i.i to i1                  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !22458
-  %..i.i = select i1 %i.j, i64 2, i64 3           ; 3 uses
+  %..i.i = select i1 %i.j, i64 2, i64 3           ; 2 uses
   %.1.i.i = select i1 %i.j, ptr @1561, ptr @1356
-  %2 = xor i64 %..i.i, 15
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.j, i64 2, i64 3
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel, i8 0, i64 %2, i1 false), !noalias !22458
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false), !noalias !22458
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(2) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(2) %.1.i.i, i64 range(i64 0, -9223372036854775808) %..i.i, i1 false), !noalias !22458
   %i.k = trunc nuw nsw i64 %..i.i to i8
   %i.l = or disjoint i8 %i.k, -128
@@ -2971,14 +2944,11 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.i = load i8, ptr %i.e, align 8, !range !63, !noalias !22464, !noundef !51
-  %i.j = trunc nuw i8 %i.i to i1                  ; 3 uses
+  %i.j = trunc nuw i8 %i.i to i1                  ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !22464
-  %..i.i = select i1 %i.j, i64 3, i64 2           ; 3 uses
+  %..i.i = select i1 %i.j, i64 3, i64 2           ; 2 uses
   %.1.i.i = select i1 %i.j, ptr @1557, ptr @1556
-  %2 = xor i64 %..i.i, 15
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.j, i64 3, i64 2
-  %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %i.a, i64 %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %..i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel, i8 0, i64 %2, i1 false), !noalias !22464
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.a, i8 0, i64 15, i1 false), !noalias !22464
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(2) %i.a, ptr noundef nonnull readonly align 1 dereferenceable(2) %.1.i.i, i64 range(i64 0, -9223372036854775808) %..i.i, i1 false), !noalias !22464
   %i.k = trunc nuw nsw i64 %..i.i to i8
   %i.l = or disjoint i8 %i.k, -128

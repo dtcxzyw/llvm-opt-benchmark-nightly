@@ -202,17 +202,17 @@ bb.a:
   %i.f = load i64, ptr %i.e, align 8, !range !14, !noundef !5
   %.not47 = icmp ne i64 %i.f, 2                   ; 2 uses
   %.sroa.06.0 = zext i1 %.not47 to i64
+  %2 = select i1 %.not, i64 2, i64 3
+  %3 = add nuw nsw i64 %2, %.sroa.06.0
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.h = load i64, ptr %i.g, align 8, !range !14, !noundef !5
   %.not48 = icmp ne i64 %i.h, 2                   ; 2 uses
   %.sroa.07.0 = zext i1 %.not48 to i64
+  %4 = add nuw nsw i64 %3, %.sroa.07.0
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8, !range !6, !noundef !5
   %.not49 = icmp ne i64 %i.j, -3                  ; 2 uses
   %.sroa.08.0 = zext i1 %.not49 to i64
-  %2 = select i1 %.not, i64 2, i64 3
-  %3 = add nuw nsw i64 %2, %.sroa.06.0
-  %4 = add nuw nsw i64 %3, %.sroa.07.0
   %i.k = add nuw nsw i64 %4, %.sroa.08.0
   call void @_RNvXs_NtNtCs8O45qwFIwQX_10serde_json5value3serNtB4_10SerializerNtNtCs4NSHK7GLW4I_10serde_core3ser10Serializer16serialize_struct(ptr noalias nofree noundef nonnull sret([96 x i8]) align 8 captures(address) dereferenceable(96) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @80, i64 noundef 12, i64 noundef %i.k)
   %i.l = load i64, ptr %i.b, align 8, !range !4, !noundef !5 ; 2 uses

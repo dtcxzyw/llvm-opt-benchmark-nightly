@@ -66,25 +66,23 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.p = call ptr @index_form_tuple(ptr noundef %i.o, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b) #9 ; 7 uses
   %i.q = getelementptr i8, ptr %i.p, i64 6
   %.val60 = load i16, ptr %i.q, align 2           ; 2 uses
-  %i.r = and i16 %.val60, 8191                    ; 2 uses
-  %i.s = zext nneg i16 %i.r to i64                ; 2 uses
+  %i.r = and i16 %.val60, 8191
+  %i.s = zext nneg i16 %i.r to i64                ; 3 uses
   %i.t = icmp slt i16 %.val60, 0
   br i1 %i.t, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %8 = zext nneg i16 %i.r to i32
   %i.u = load i8, ptr %i.c, align 8, !range !4, !noundef !5
   %i.v = trunc nuw i8 %i.u to i1
-  %9 = select i1 %i.v, i32 17, i32 19
-  %10 = call i32 @llvm.umax.i32(i32 %9, i32 %8)
-  %11 = zext nneg i32 %10 to i64
+  %8 = select i1 %i.v, i64 17, i64 19
+  %9 = call i64 @llvm.umax.i64(i64 %i.s, i64 %8)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %.053 = phi i64 [ %11, %bb.e ], [ %i.s, %bb.d ]
+  %.053 = phi i64 [ %9, %bb.e ], [ %i.s, %bb.d ]
   %i.w = trunc nuw nsw i64 %.053 to i32
   %i.x = add nuw nsw i32 %i.w, 1
-  %i.y = and i32 %i.x, 2147483646                 ; 2 uses
+  %i.y = and i32 %i.x, -2                         ; 2 uses
   store i16 -32768, ptr %i.p, align 2
   %i.z = trunc nuw nsw i32 %i.y to i16
   %i.aa = getelementptr inbounds nuw i8, ptr %i.p, i64 2
@@ -487,7 +485,7 @@ declare void @XLogRegisterBufData(i8 noundef zeroext, ptr noundef, i32 noundef) 
 declare i32 @BufferGetBlockNumber(i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umax.i32(i32, i32) #8
+declare i64 @llvm.umax.i64(i64, i64) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.umax.i16(i16, i16) #8

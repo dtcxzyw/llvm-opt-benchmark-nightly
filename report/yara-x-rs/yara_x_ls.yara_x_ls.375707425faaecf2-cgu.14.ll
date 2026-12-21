@@ -202,12 +202,12 @@ bb.a:
   %i.g = load i8, ptr %i.f, align 4, !range !25, !noundef !8
   %.not43 = icmp ne i8 %i.g, 2                    ; 2 uses
   %.sroa.06.0 = zext i1 %.not43 to i64
+  %2 = select i1 %.not, i64 3, i64 4
+  %3 = add nuw nsw i64 %2, %.sroa.06.0
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 152 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !range !9, !noundef !8
   %.not44 = icmp ne i64 %i.i, -1                  ; 2 uses
   %.sroa.07.0 = zext i1 %.not44 to i64
-  %2 = select i1 %.not, i64 3, i64 4
-  %3 = add nuw nsw i64 %2, %.sroa.06.0
   %i.j = add nuw nsw i64 %3, %.sroa.07.0
   call void @_RNvXs_NtNtCsbbTh99npV2h_10serde_json5value3serNtB4_10SerializerNtNtCsaeRQ2XwCvzm_10serde_core3ser10Serializer16serialize_struct(ptr noalias nofree noundef nonnull sret([96 x i8]) align 8 captures(address) dereferenceable(96) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 17, i64 noundef %i.j)
   %i.k = load i64, ptr %i.b, align 8, !range !9, !noundef !8 ; 2 uses
@@ -367,12 +367,12 @@ bb.a:
   %i.g = load i64, ptr %i.f, align 8, !range !9, !noundef !8
   %.not43 = icmp ne i64 %i.g, -1                  ; 2 uses
   %.sroa.06.0 = zext i1 %.not43 to i64
+  %2 = select i1 %.not, i64 3, i64 4
+  %3 = add nuw nsw i64 %2, %.sroa.06.0
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 176 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !range !20, !noundef !8
   %.not44 = icmp ne i64 %i.i, -1                  ; 2 uses
   %.sroa.07.0 = zext i1 %.not44 to i64
-  %2 = select i1 %.not, i64 3, i64 4
-  %3 = add nuw nsw i64 %2, %.sroa.06.0
   %i.j = add nuw nsw i64 %3, %.sroa.07.0
   call void @_RNvXs_NtNtCsbbTh99npV2h_10serde_json5value3serNtB4_10SerializerNtNtCsaeRQ2XwCvzm_10serde_core3ser10Serializer16serialize_struct(ptr noalias nofree noundef nonnull sret([96 x i8]) align 8 captures(address) dereferenceable(96) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @27, i64 noundef 15, i64 noundef %i.j)
   %i.k = load i64, ptr %i.b, align 8, !range !9, !noundef !8 ; 2 uses

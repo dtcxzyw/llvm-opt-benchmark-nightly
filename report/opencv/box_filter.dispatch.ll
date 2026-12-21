@@ -205,10 +205,11 @@ bb.o:                                             ; preds = %bb.i
   %found.conflict457 = and i1 %bound0455, %bound1456
   %stride.check458 = icmp slt i32 %3, 0
   %i.df = or i1 %found.conflict457, %stride.check458
-  %i.dg = and i64 %i.cr, 4294967294
-  %i.dh = add nuw nsw i64 %i.dg, 2                ; 2 uses
+  %i.dg = and i64 %i.cr, 4294967294               ; 2 uses
+  %i.dh = add nuw nsw i64 %i.dg, 2
   %broadcast.splatinsert477 = insertelement <2 x double> poison, double %i.b, i64 0
   %broadcast.splat478 = shufflevector <2 x double> %broadcast.splatinsert477, <2 x double> poison, <2 x i32> zeroinitializer
+  %ind.escape483 = add nuw nsw i64 %i.dg, 2
   %i.di = insertelement <2 x double> poison, double %i.b, i64 0
   %i.dj = shufflevector <2 x double> %i.di, <2 x double> poison, <2 x i32> zeroinitializer
   %i.dk = and i64 %i.cr, 4294967294               ; 2 uses
@@ -393,10 +394,10 @@ scalar.ph452:                                     ; preds = %scalar.ph452.prehea
   %indvar.next388 = add i64 %indvar387, 1
   br i1 %.not130.us, label %._crit_edge, label %.preheader133.us, !llvm.loop !1085
 
-..preheader_crit_edge.us:                         ; preds = %vector.body479, %scalar.ph452
-  %indvar389.lcssa = phi i64 [ %indvar389, %scalar.ph452 ], [ %i.de, %vector.body479 ]
-  %indvars.iv187.lcssa = phi i64 [ %indvars.iv187, %scalar.ph452 ], [ %i.dh, %vector.body479 ] ; 4 uses
-  %indvars.iv.next185.lcssa = phi i64 [ %indvars.iv.next185, %scalar.ph452 ], [ %i.dh, %vector.body479 ]
+..preheader_crit_edge.us:                         ; preds = %scalar.ph452, %vector.body479
+  %indvar389.lcssa = phi i64 [ %i.de, %vector.body479 ], [ %indvar389, %scalar.ph452 ]
+  %indvars.iv187.lcssa = phi i64 [ %ind.escape483, %vector.body479 ], [ %indvars.iv187, %scalar.ph452 ] ; 4 uses
+  %indvars.iv.next185.lcssa = phi i64 [ %i.dh, %vector.body479 ], [ %indvars.iv.next185, %scalar.ph452 ]
   %i.gn = trunc nuw nsw i64 %indvars.iv.next185.lcssa to i32
   %i.go = icmp sgt i32 %5, %i.gn
   br i1 %i.go, label %.lr.ph153.us.preheader, label %.loopexit.us
@@ -500,8 +501,9 @@ middle.block422:                                  ; preds = %vector.body416
   %found.conflict323 = and i1 %bound0321, %bound1322
   %stride.check = icmp slt i32 %3, 0
   %i.ie = or i1 %found.conflict323, %stride.check
-  %i.if = and i64 %i.ho, 4294967294
-  %i.ig = add nuw nsw i64 %i.if, 2                ; 2 uses
+  %i.if = and i64 %i.ho, 4294967294               ; 2 uses
+  %9 = add nuw nsw i64 %i.if, 2
+  %i.ig = add nuw nsw i64 %i.if, 2
   %i.ih = icmp eq i64 %i.ib, 0
   %unroll_iter = and i64 %i.ic, 4294967294
   %i.ii = and i64 %i.ho, 2
@@ -659,10 +661,10 @@ scalar.ph318.epil.preheader:                      ; preds = %..preheader134_crit
   %indvars.iv.next174.epil = add nuw nsw i64 %indvars.iv173.epil.init, 2
   br label %..preheader134_crit_edge
 
-..preheader134_crit_edge:                         ; preds = %vector.body342, %scalar.ph318.epil.preheader, %..preheader134_crit_edge.loopexit.unr-lcssa
-  %indvar258.lcssa = phi i64 [ %indvar258.epil.init, %scalar.ph318.epil.preheader ], [ %indvar.next259, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %i.id, %vector.body342 ]
-  %indvars.iv176.lcssa = phi i64 [ %indvars.iv176.epil.init, %scalar.ph318.epil.preheader ], [ %indvars.iv.next177, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %i.ig, %vector.body342 ] ; 4 uses
-  %indvars.iv.next174.lcssa = phi i64 [ %indvars.iv.next174.epil, %scalar.ph318.epil.preheader ], [ %indvars.iv.next174.1, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %i.ig, %vector.body342 ]
+..preheader134_crit_edge:                         ; preds = %scalar.ph318.epil.preheader, %..preheader134_crit_edge.loopexit.unr-lcssa, %vector.body342
+  %indvar258.lcssa = phi i64 [ %i.id, %vector.body342 ], [ %indvar.next259, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %indvar258.epil.init, %scalar.ph318.epil.preheader ]
+  %indvars.iv176.lcssa = phi i64 [ %i.ig, %vector.body342 ], [ %indvars.iv.next177, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %indvars.iv176.epil.init, %scalar.ph318.epil.preheader ] ; 4 uses
+  %indvars.iv.next174.lcssa = phi i64 [ %9, %vector.body342 ], [ %indvars.iv.next174.1, %..preheader134_crit_edge.loopexit.unr-lcssa ], [ %indvars.iv.next174.epil, %scalar.ph318.epil.preheader ]
   %i.kt = trunc nuw nsw i64 %indvars.iv.next174.lcssa to i32
   %i.ku = icmp sgt i32 %5, %i.kt
   br i1 %i.ku, label %.lr.ph147.preheader, label %.loopexit135

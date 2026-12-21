@@ -205,7 +205,6 @@ bb.ba:                                            ; preds = %.noexc53
   %scevgep76 = getelementptr i8, ptr %i.dk, i64 8
   %i.dl = add nsw i64 %.idx.i, -32                ; 3 uses
   %i.dm = lshr exact i64 %i.dl, 5
-  %20 = add nuw nsw i64 %i.dm, 1
   %min.iters.check = icmp ult i64 %i.dl, 64
   %bound0 = icmp ult ptr %i.cz, %scevgep
   %bound1 = icmp ult ptr %i.cu, %scevgep76
@@ -213,11 +212,10 @@ bb.ba:                                            ; preds = %.noexc53
   %i.dn = or i64 %i.cw, %i.db
   %i.do = icmp slt i64 %i.dn, 0
   %i.dp = or i1 %found.conflict, %i.do
-  %21 = and i64 %i.dl, 32
-  %.not81 = icmp eq i64 %21, 0
-  %.neg = select i1 %.not81, i64 -1, i64 -2
-  %n.vec = add nsw i64 %.neg, %20                 ; 3 uses
-  %i.dq = shl i64 %n.vec, 3
+  %20 = shl i64 %i.dl, 58
+  %sext = ashr exact i64 %20, 63
+  %n.vec = add nsw i64 %i.dm, %sext               ; 3 uses
+  %i.dq = shl nsw i64 %n.vec, 3
   %i.dr = shl i64 %n.vec, 5
   br label %.lr.ph.preheader.i
 
@@ -620,7 +618,6 @@ bb.l:                                             ; preds = %.noexc96
   %scevgep110 = getelementptr i8, ptr %i.bh, i64 8
   %i.bi = add nsw i64 %.idx.i, -32                ; 3 uses
   %i.bj = lshr exact i64 %i.bi, 5
-  %23 = add nuw nsw i64 %i.bj, 1
   %min.iters.check = icmp ult i64 %i.bi, 64
   %bound0 = icmp ult ptr %i.aw, %scevgep
   %bound1 = icmp ult ptr %i.ar, %scevgep110
@@ -628,11 +625,10 @@ bb.l:                                             ; preds = %.noexc96
   %i.bk = or i64 %i.at, %i.ay
   %i.bl = icmp slt i64 %i.bk, 0
   %i.bm = or i1 %found.conflict, %i.bl
-  %24 = and i64 %i.bi, 32
-  %.not = icmp eq i64 %24, 0
-  %.neg = select i1 %.not, i64 -1, i64 -2
-  %n.vec = add nsw i64 %.neg, %23                 ; 3 uses
-  %i.bn = shl i64 %n.vec, 3
+  %23 = shl i64 %i.bi, 58
+  %sext = ashr exact i64 %23, 63
+  %n.vec = add nsw i64 %i.bj, %sext               ; 3 uses
+  %i.bn = shl nsw i64 %n.vec, 3
   %i.bo = shl i64 %n.vec, 5
   br label %.lr.ph.preheader.i
 
@@ -1035,11 +1031,9 @@ bb.p:                                             ; preds = %._crit_edge
 
 vector.ph:                                        ; preds = %.lr.ph113.preheader
   %i.fc = lshr exact i64 %i.fb, 5
-  %26 = add nuw nsw i64 %i.fc, 1
-  %27 = and i64 %i.fb, 32
-  %.not128 = icmp eq i64 %27, 0
-  %.neg = select i1 %.not128, i64 -1, i64 -2
-  %n.vec = add nsw i64 %.neg, %26                 ; 2 uses
+  %26 = shl i64 %i.fb, 58
+  %sext = ashr exact i64 %26, 63
+  %n.vec = add nsw i64 %i.fc, %sext               ; 2 uses
   %i.fd = shl i64 %n.vec, 5
   %i.fe = getelementptr i8, ptr %i.ev, i64 %i.fd
   br label %vector.body

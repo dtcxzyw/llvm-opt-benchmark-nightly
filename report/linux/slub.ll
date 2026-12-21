@@ -205,9 +205,8 @@ bb.al:                                            ; preds = %bb.ak, %bb.ak
   br label %_static_cpu_has.exit
 
 _static_cpu_has.exit:                             ; preds = %bb.ak, %bb.al
-  %i.fo = phi i64 [ 14073748835532800, %bb.al ], [ 35184372088832, %bb.ak ]
-  %5 = add i64 %i.fn, -1
-  %i.fp = add i64 %5, %i.fo
+  %i.fo = phi i64 [ 14073748835532799, %bb.al ], [ 35184372088831, %bb.ak ]
+  %i.fp = add i64 %i.fo, %i.fn
   %i.fq = load i64, ptr @__default_kernel_pte_mask, align 8
   %i.fr = and i64 %i.fq, -9223372036854775453
   %i.fs = zext nneg i32 %i.fm to i64

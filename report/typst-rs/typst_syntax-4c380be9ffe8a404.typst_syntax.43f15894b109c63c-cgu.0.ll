@@ -205,9 +205,7 @@ bb.a:
   br i1 %i.f, label %.lr.ph.i.i.i.i.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %3 = sub nuw nsw i64 15, %2
-  %4 = getelementptr i8, ptr %i.b, i64 %2
-  call void @llvm.memset.p0.i64(ptr align 1 %4, i8 0, i64 %3, i1 false), !noalias !671
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.b, i8 0, i64 15, i1 false), !noalias !671
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1) %i.b, ptr noundef nonnull readonly align 1 dereferenceable(1) %1, i64 range(i64 0, -9223372036854775808) %2, i1 false), !noalias !672
   %.0..0..0..0..0..0..sroa.0.0.copyload1.pre.i.i = load ptr, ptr %i.b, align 8, !noalias !673
   %.8..8..8..8..8..8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
