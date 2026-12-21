@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %_RINvNtCslwFuT2d6EC
   %i.cg = add nsw i64 %.idx.i.i, -16              ; 2 uses
   %i.ch = lshr exact i64 %i.cg, 4
   %i.ci = add nuw nsw i64 %i.ch, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.cg, 48
+  %min.iters.check = icmp eq i64 %i.cg, 0
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader105, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
@@ -608,10 +608,10 @@ bb.o:                                             ; preds = %bb.m
   %.sroa.048.0.copyload144.in.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.bn = load <2 x double>, ptr %.sroa.048.0.copyload144.in.i, align 8, !alias.scope !138690 ; 3 uses
   %i.bo = add i64 %i.bm, -16
-  %i.bp = sub i64 %i.bo, %.sroa.456.0.copyload.pre.pre114132143.i39 ; 2 uses
-  %i.bq = lshr i64 %i.bp, 4
+  %i.bp = sub i64 %i.bo, %.sroa.456.0.copyload.pre.pre114132143.i39
+  %i.bq = lshr i64 %i.bp, 4                       ; 2 uses
   %i.br = add nuw nsw i64 %i.bq, 1                ; 2 uses
-  %min.iters.check41 = icmp ult i64 %i.bp, 48
+  %min.iters.check41 = icmp eq i64 %i.bq, 0
   br i1 %min.iters.check41, label %.lr.ph.i.i.preheader, label %vector.ph42
 
 vector.ph42:                                      ; preds = %.lr.ph.i.preheader.i
@@ -1014,7 +1014,7 @@ bb.bk:                                            ; preds = %bb.bj
   %i.mm = add nsw i64 %.idx.i.i.i, -16            ; 2 uses
   %i.mn = lshr exact i64 %i.mm, 4
   %i.mo = add nuw nsw i64 %i.mn, 1                ; 2 uses
-  %min.iters.check614 = icmp ult i64 %i.mm, 48
+  %min.iters.check614 = icmp eq i64 %i.mm, 0
   br i1 %min.iters.check614, label %.lr.ph.i.i.i.preheader630, label %vector.ph615
 
 vector.ph615:                                     ; preds = %.lr.ph.i.i.i.preheader
@@ -1417,7 +1417,7 @@ bb.dd:                                            ; preds = %bb.dc
   %i.xn = add nsw i64 %.idx.i.i371.i, -16         ; 2 uses
   %i.xo = lshr exact i64 %i.xn, 4
   %i.xp = add nuw nsw i64 %i.xo, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.xn, 48
+  %min.iters.check = icmp eq i64 %i.xn, 0
   br i1 %min.iters.check, label %.lr.ph.i.i372.i.preheader691, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i372.i.preheader
@@ -1820,7 +1820,7 @@ bb.v:                                             ; preds = %_RINvNtCslwFuT2d6EC
   %i.cg = add nsw i64 %.idx.i.i, -16              ; 2 uses
   %i.ch = lshr exact i64 %i.cg, 4
   %i.ci = add nuw nsw i64 %i.ch, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.cg, 48
+  %min.iters.check = icmp eq i64 %i.cg, 0
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader105, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i.preheader
@@ -2223,10 +2223,10 @@ bb.o:                                             ; preds = %bb.m
   %.sroa.048.0.copyload144.in.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.bn = load <2 x double>, ptr %.sroa.048.0.copyload144.in.i, align 8, !alias.scope !139297 ; 3 uses
   %i.bo = add i64 %i.bm, -16
-  %i.bp = sub i64 %i.bo, %.sroa.456.0.copyload.pre.pre114132143.i39 ; 2 uses
-  %i.bq = lshr i64 %i.bp, 4
+  %i.bp = sub i64 %i.bo, %.sroa.456.0.copyload.pre.pre114132143.i39
+  %i.bq = lshr i64 %i.bp, 4                       ; 2 uses
   %i.br = add nuw nsw i64 %i.bq, 1                ; 2 uses
-  %min.iters.check41 = icmp ult i64 %i.bp, 48
+  %min.iters.check41 = icmp eq i64 %i.bq, 0
   br i1 %min.iters.check41, label %.lr.ph.i.i.preheader, label %vector.ph42
 
 vector.ph42:                                      ; preds = %.lr.ph.i.preheader.i
@@ -2629,7 +2629,7 @@ bb.bk:                                            ; preds = %bb.bj
   %i.mn = add nsw i64 %.idx.i.i.i, -16            ; 2 uses
   %i.mo = lshr exact i64 %i.mn, 4
   %i.mp = add nuw nsw i64 %i.mo, 1                ; 2 uses
-  %min.iters.check614 = icmp ult i64 %i.mn, 48
+  %min.iters.check614 = icmp eq i64 %i.mn, 0
   br i1 %min.iters.check614, label %.lr.ph.i.i.i.preheader630, label %vector.ph615
 
 vector.ph615:                                     ; preds = %.lr.ph.i.i.i.preheader
@@ -3032,7 +3032,7 @@ bb.dd:                                            ; preds = %bb.dc
   %i.xo = add nsw i64 %.idx.i.i371.i, -16         ; 2 uses
   %i.xp = lshr exact i64 %i.xo, 4
   %i.xq = add nuw nsw i64 %i.xp, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.xo, 48
+  %min.iters.check = icmp eq i64 %i.xo, 0
   br i1 %min.iters.check, label %.lr.ph.i.i372.i.preheader691, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.i372.i.preheader
@@ -3435,7 +3435,7 @@ bb.x:                                             ; preds = %bb.v
   %i.dv = add i64 %.idx.i.i, -16                  ; 2 uses
   %i.dw = lshr exact i64 %i.dv, 4
   %i.dx = add nuw nsw i64 %i.dw, 1                ; 2 uses
-  %min.iters.check48 = icmp ult i64 %i.dv, 48
+  %min.iters.check48 = icmp eq i64 %i.dv, 0
   br i1 %min.iters.check48, label %.lr.ph.i.i.preheader63, label %vector.ph49
 
 vector.ph49:                                      ; preds = %.lr.ph.i.i.preheader
@@ -3838,7 +3838,7 @@ bb.x:                                             ; preds = %bb.v
   %i.dv = add i64 %.idx.i.i, -16                  ; 2 uses
   %i.dw = lshr exact i64 %i.dv, 4
   %i.dx = add nuw nsw i64 %i.dw, 1                ; 2 uses
-  %min.iters.check48 = icmp ult i64 %i.dv, 48
+  %min.iters.check48 = icmp eq i64 %i.dv, 0
   br i1 %min.iters.check48, label %.lr.ph.i.i.preheader63, label %vector.ph49
 
 vector.ph49:                                      ; preds = %.lr.ph.i.i.preheader
@@ -4241,7 +4241,7 @@ bb.dw:                                            ; preds = %bb.dv
   %i.tu = add nsw i64 %i.pp, -16                  ; 2 uses
   %i.tv = lshr exact i64 %i.tu, 4
   %i.tw = add nuw nsw i64 %i.tv, 1                ; 2 uses
-  %min.iters.check518 = icmp ult i64 %i.tu, 48
+  %min.iters.check518 = icmp eq i64 %i.tu, 0
   br i1 %min.iters.check518, label %.lr.ph.i171.i.preheader532, label %vector.ph519
 
 vector.ph519:                                     ; preds = %.lr.ph.i171.i.preheader
@@ -4644,7 +4644,7 @@ bb.dw:                                            ; preds = %bb.dv
   %i.tu = add nsw i64 %i.pp, -16                  ; 2 uses
   %i.tv = lshr exact i64 %i.tu, 4
   %i.tw = add nuw nsw i64 %i.tv, 1                ; 2 uses
-  %min.iters.check518 = icmp ult i64 %i.tu, 48
+  %min.iters.check518 = icmp eq i64 %i.tu, 0
   br i1 %min.iters.check518, label %.lr.ph.i171.i.preheader532, label %vector.ph519
 
 vector.ph519:                                     ; preds = %.lr.ph.i171.i.preheader
@@ -5047,10 +5047,10 @@ bb.z:                                             ; preds = %bb.x
   %.sroa.431.0.copyload.i.pre92432.i159 = ptrtoaddr ptr %.sroa.431.0.copyload.i.pre92432.i to i64
   %i.dj = ptrtoaddr ptr %i.dg to i64
   %i.dk = add i64 %i.dj, -16
-  %i.dl = sub i64 %i.dk, %.sroa.431.0.copyload.i.pre92432.i159 ; 2 uses
-  %i.dm = lshr i64 %i.dl, 4
+  %i.dl = sub i64 %i.dk, %.sroa.431.0.copyload.i.pre92432.i159
+  %i.dm = lshr i64 %i.dl, 4                       ; 2 uses
   %i.dn = add nuw nsw i64 %i.dm, 1                ; 2 uses
-  %min.iters.check161 = icmp ult i64 %i.dl, 48
+  %min.iters.check161 = icmp eq i64 %i.dm, 0
   br i1 %min.iters.check161, label %.lr.ph.i.i.i.preheader, label %vector.ph162
 
 vector.ph162:                                     ; preds = %.lr.ph.i.i.preheader.i
@@ -5453,10 +5453,10 @@ bb.z:                                             ; preds = %bb.x
   %.sroa.431.0.copyload.i.pre92432.i159 = ptrtoaddr ptr %.sroa.431.0.copyload.i.pre92432.i to i64
   %i.dj = ptrtoaddr ptr %i.dg to i64
   %i.dk = add i64 %i.dj, -16
-  %i.dl = sub i64 %i.dk, %.sroa.431.0.copyload.i.pre92432.i159 ; 2 uses
-  %i.dm = lshr i64 %i.dl, 4
+  %i.dl = sub i64 %i.dk, %.sroa.431.0.copyload.i.pre92432.i159
+  %i.dm = lshr i64 %i.dl, 4                       ; 2 uses
   %i.dn = add nuw nsw i64 %i.dm, 1                ; 2 uses
-  %min.iters.check161 = icmp ult i64 %i.dl, 48
+  %min.iters.check161 = icmp eq i64 %i.dm, 0
   br i1 %min.iters.check161, label %.lr.ph.i.i.i.preheader, label %vector.ph162
 
 vector.ph162:                                     ; preds = %.lr.ph.i.i.preheader.i
@@ -5859,7 +5859,7 @@ _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc3vec9into_ite
   %i.af = add nsw i64 %.idx64, -16                ; 2 uses
   %i.ag = lshr exact i64 %i.af, 4
   %i.ah = add nuw nsw i64 %i.ag, 1                ; 2 uses
-  %min.iters.check = icmp ult i64 %i.af, 48
+  %min.iters.check = icmp eq i64 %i.af, 0
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph63

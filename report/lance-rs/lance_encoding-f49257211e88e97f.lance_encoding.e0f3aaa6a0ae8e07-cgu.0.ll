@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %2
   %i.ag = add nsw i64 %2, -1
   %i.ah = tail call i64 @llvm.umin.i64(i64 %2, i64 %i.ag) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.ah, 4
+  %min.iters.check = icmp samesign ult i64 %i.ah, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -608,7 +608,7 @@ bb.e:                                             ; preds = %bb.d
   %i.bh = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %3
   %i.bi = add nsw i64 %3, -1
   %i.bj = tail call i64 @llvm.umin.i64(i64 %3, i64 %i.bi) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.bj, 4
+  %min.iters.check = icmp samesign ult i64 %i.bj, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -1011,7 +1011,7 @@ bb.g:                                             ; preds = %_RINvXs2J_NtNtCscI6
 .lr.ph.i.preheader:                               ; preds = %bb.g
   %i.ck = add nsw i64 %2, -1
   %i.cl = tail call i64 @llvm.umin.i64(i64 %2, i64 %i.ck) ; 2 uses
-  %min.iters.check108 = icmp samesign ult i64 %i.cl, 4
+  %min.iters.check108 = icmp samesign ult i64 %i.cl, 2
   br i1 %min.iters.check108, label %.lr.ph.i.preheader120, label %vector.ph109
 
 .lr.ph.i.preheader120:                            ; preds = %vector.body111, %.lr.ph.i.preheader
@@ -1414,7 +1414,7 @@ bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %3
   %i.f = add nsw i64 %3, -1
   %i.g = tail call i64 @llvm.umin.i64(i64 %3, i64 %i.f) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.g, 4
+  %min.iters.check = icmp samesign ult i64 %i.g, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -1817,7 +1817,7 @@ _RINvXs2J_NtNtCscI6d9CVNmLh_4core5slice4iterINtB7_4IterINtNtNtBb_3ops5range5Rang
   br i1 %i.u, label %bb.b, label %.preheader.i.i.i.i.i.preheader
 
 .preheader.i.i.i.i.i.preheader:                   ; preds = %_RINvXs2J_NtNtCscI6d9CVNmLh_4core5slice4iterINtB7_4IterINtNtNtBb_3ops5range5RangeyEENtNtNtNtBb_4iter6traits8iterator8Iterator4foldyNCINvNtNtB1p_8adapters3map8map_foldRBQ_yyNCNvXs1_NtNtNtNtCsjjpCCFGI3ul_14lance_encoding9encodings7logical9primitive8constantNtB2R_21ConstantPageSchedulerNtB2T_23StructuralPageScheduler15schedule_ranges0NCINvXsC_NtB1n_5accumyNtB5t_3Sum3sumINtB29_3MapBF_B2J_EE0E0EB2Z_.exit.thread
-  %min.iters.check73 = icmp samesign ult i64 %3, 4
+  %min.iters.check73 = icmp eq i64 %3, 1
   br i1 %min.iters.check73, label %.preheader.i.i.i.i.i.preheader83, label %vector.ph74
 
 vector.ph74:                                      ; preds = %.preheader.i.i.i.i.i.preheader
@@ -2220,7 +2220,7 @@ bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %3
   %i.f = add nsw i64 %3, -1
   %i.g = tail call i64 @llvm.umin.i64(i64 %3, i64 %i.f) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.g, 4
+  %min.iters.check = icmp samesign ult i64 %i.g, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
@@ -2623,7 +2623,7 @@ bb.s:                                             ; preds = %bb.r
   %i.de = and i64 %.val46, 1152921504606846975
   %i.df = add i64 %.val46, -1
   %i.dg = call i64 @llvm.umin.i64(i64 %i.de, i64 %i.df) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.dg, 4
+  %min.iters.check = icmp samesign ult i64 %i.dg, 2
   br i1 %min.iters.check, label %.lr.ph.i.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i.i
@@ -3026,7 +3026,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %.preheader.i.i.i.i.i.preheader
 
 .preheader.i.i.i.i.i.preheader:                   ; preds = %bb.b
-  %min.iters.check = icmp samesign ult i64 %3, 4
+  %min.iters.check = icmp eq i64 %3, 1
   br i1 %min.iters.check, label %.preheader.i.i.i.i.i.preheader131, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader.i.i.i.i.i.preheader
