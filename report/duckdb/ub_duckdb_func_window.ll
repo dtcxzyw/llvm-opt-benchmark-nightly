@@ -205,7 +205,7 @@ _ZSt11lower_boundIN9__gnu_cxx17__normal_iteratorIPKjSt6vectorIjSaIjEEEEmET_S8_S8
   %i.cl = getelementptr inbounds nuw i8, ptr %i.cb, i64 32
   %i.cm = ptrtoint ptr %i.ce to i64               ; 2 uses
   %umax = tail call i64 @llvm.umax.i64(i64 %i.ck, i64 1) ; 5 uses
-  %min.iters.check534 = icmp ult i64 %i.ck, 4
+  %min.iters.check534 = icmp ult i64 %i.ck, 2
   %n.vec536 = and i64 %umax, -2                   ; 3 uses
   %cmp.n543 = icmp eq i64 %i.ck, %n.vec536
   br label %bb.e
@@ -232,7 +232,7 @@ _ZNK6duckdb6vectorINS_11FrameBoundsELb1ESaIS1_EEixEm.exit.lr.ph: ; preds = %bb.e
 
 .lr.ph364:                                        ; preds = %._crit_edge357
   %i.cu = shl i64 %.1291, 6                       ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ck, 4
+  %min.iters.check = icmp ult i64 %i.ck, 2
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph364
@@ -635,7 +635,7 @@ _ZSt11lower_boundIN9__gnu_cxx17__normal_iteratorIPKmSt6vectorImSaImEEEEmET_S8_S8
   %i.cj = getelementptr inbounds nuw i8, ptr %i.bz, i64 32
   %i.ck = ptrtoint ptr %i.cc to i64               ; 2 uses
   %umax = tail call i64 @llvm.umax.i64(i64 %i.ci, i64 1) ; 5 uses
-  %min.iters.check534 = icmp ult i64 %i.ci, 4
+  %min.iters.check534 = icmp ult i64 %i.ci, 2
   %n.vec536 = and i64 %umax, -2                   ; 3 uses
   %cmp.n543 = icmp eq i64 %i.ci, %n.vec536
   br label %bb.e
@@ -662,7 +662,7 @@ _ZNK6duckdb6vectorINS_11FrameBoundsELb1ESaIS1_EEixEm.exit.lr.ph: ; preds = %bb.e
 
 .lr.ph364:                                        ; preds = %._crit_edge357
   %i.cs = shl i64 %.1291, 6                       ; 2 uses
-  %min.iters.check = icmp ult i64 %i.ci, 4
+  %min.iters.check = icmp ult i64 %i.ci, 2
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph364

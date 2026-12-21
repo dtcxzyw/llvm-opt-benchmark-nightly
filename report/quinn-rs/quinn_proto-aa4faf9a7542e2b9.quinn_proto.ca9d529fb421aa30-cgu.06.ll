@@ -204,16 +204,14 @@ bb.a:
     #dbg_value(i64 %3, !26420, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !26428)
     #dbg_value(i64 %1, !26421, !DIExpression(), !26429)
   %i.a = icmp eq i64 %1, %3, !dbg !26443
-  br i1 %i.a, label %.preheader, label %bb.b, !dbg !26443, !prof !5606
+  br i1 %i.a, label %.lr.ph.preheader.a, label %bb.b, !dbg !26443, !prof !5606
 
-.preheader:                                       ; preds = %bb.a
+.lr.ph.preheader.a:                               ; preds = %bb.a
     #dbg_value(i64 0, !26423, !DIExpression(), !26430)
-  %.not = icmp eq i64 %1, 0, !dbg !26444
-  br i1 %.not, label %._crit_edge, label %.lr.ph.preheader.a, !dbg !26444
-
-.lr.ph.preheader.a:                               ; preds = %.preheader
-  %min.iters.check = icmp samesign ult i64 %1, 4, !dbg !26444
-  br i1 %min.iters.check, label %.lr.ph.preheader18, label %vector.ph, !dbg !26444
+  switch i64 %1, label %vector.ph [
+    i64 0, label %._crit_edge
+    i64 1, label %.lr.ph.preheader18
+  ], !dbg !26444
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.a
   %n.vec = and i64 %1, 576460752303423486         ; 3 uses
@@ -246,7 +244,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_RNvNtCskKLDkoKarTP_4core9panicking9panic_fmt(ptr noundef nonnull @165, ptr noundef nonnull inttoptr (i64 105 to ptr), ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %4) #31, !dbg !26450
   unreachable, !dbg !26450
 
-._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %.preheader
+._crit_edge:                                      ; preds = %.lr.ph, %middle.block, %.lr.ph.preheader.a
   ret void, !dbg !26451
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader18, %.lr.ph

@@ -204,7 +204,7 @@ bb.a:
   %i.p = add nuw nsw i64 %i.o, 16
   %i.q = shl nuw nsw i64 %i.e, 4
   %i.r = shl nuw nsw i64 %i.e, 4
-  %min.iters.check131 = icmp ult i32 %4, 4
+  %min.iters.check131 = icmp eq i32 %4, 1
   %n.vec137 = and i64 %i.e, 2147483646            ; 3 uses
   %cmp.n144 = icmp eq i64 %n.vec137, %i.e
   %min.iters.check102 = icmp ult i32 %4, 4
@@ -607,7 +607,7 @@ bb.a:
   %stride.check486 = icmp slt i64 %i.bq, 0
   %n.vec488 = and i64 %i.ad, 2147483646           ; 3 uses
   %cmp.n495 = icmp eq i64 %n.vec488, %i.ad
-  %min.iters.check456 = icmp ult i32 %i.x, 4
+  %min.iters.check456 = icmp eq i32 %i.x, 1
   %n.vec462 = and i64 %i.ad, 2147483646           ; 3 uses
   %cmp.n469 = icmp eq i64 %n.vec462, %i.ad
   %min.iters.check427 = icmp ult i32 %i.x, 4
@@ -620,7 +620,7 @@ bb.a:
   %stride.check406 = icmp slt i64 %i.ay, 0
   %n.vec408 = and i64 %i.ad, 2147483646           ; 3 uses
   %cmp.n415 = icmp eq i64 %n.vec408, %i.ad
-  %min.iters.check376 = icmp ult i32 %i.x, 4
+  %min.iters.check376 = icmp eq i32 %i.x, 1
   %n.vec382 = and i64 %i.ad, 2147483646           ; 3 uses
   %cmp.n389 = icmp eq i64 %n.vec382, %i.ad
   %min.iters.check349 = icmp ult i32 %i.x, 4
@@ -1023,7 +1023,7 @@ bb.a:
   br i1 %.not, label %.lr.ph.preheader.i.us.us.preheader, label %.lr.ph.preheader.i.us.preheader
 
 .lr.ph.preheader.i.us.preheader:                  ; preds = %.lr.ph.split.us
-  %min.iters.check = icmp ult i32 %2, 4
+  %min.iters.check = icmp eq i32 %2, 1
   %bound0 = icmp ult ptr %4, %scevgep59
   %bound1 = icmp ult ptr %3, %scevgep60
   %found.conflict = and i1 %bound0, %bound1
@@ -1032,7 +1032,7 @@ bb.a:
   br label %.lr.ph.preheader.i.us
 
 .lr.ph.preheader.i.us.us.preheader:               ; preds = %.lr.ph.split.us
-  %min.iters.check62 = icmp ult i32 %2, 4
+  %min.iters.check62 = icmp eq i32 %2, 1
   %bound064 = icmp ult ptr %4, %scevgep59
   %bound165 = icmp ult ptr %3, %scevgep60
   %found.conflict66 = and i1 %bound064, %bound165

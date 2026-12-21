@@ -205,7 +205,7 @@ Move_Zp2_Point.exit.us.us9.i:                     ; preds = %bb.nk, %bb.nj
 
 Move_Zp2_Point.exit.us.preheader.i:               ; preds = %.lr.ph.split.us.split.split.i
   %wide.trip.count.i522 = zext i16 %.016.i to i64 ; 3 uses
-  %min.iters.check = icmp ult i16 %.016.i, 4
+  %min.iters.check = icmp eq i16 %.016.i, 1
   br i1 %min.iters.check, label %Move_Zp2_Point.exit.us.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %Move_Zp2_Point.exit.us.preheader.i
@@ -608,7 +608,7 @@ bb.d:                                             ; preds = %.lr.ph66
   br i1 %i.ab, label %.lr.ph.i.preheader, label %.preheader.i
 
 .lr.ph.i.preheader:                               ; preds = %.preheader30.i
-  %min.iters.check97 = icmp ult i64 %indvar, 4
+  %min.iters.check97 = icmp ult i64 %indvar, 2
   br i1 %min.iters.check97, label %.lr.ph.i.preheader110, label %vector.ph98
 
 vector.ph98:                                      ; preds = %.lr.ph.i.preheader
@@ -647,7 +647,7 @@ middle.block105:                                  ; preds = %vector.body100
   %wide.trip.count39.i = sext i16 %i.e to i64
   %i.ak = add i64 %indvar, %i.g
   %i.al = sub i64 %i.h, %i.ak                     ; 3 uses
-  %min.iters.check = icmp ult i64 %i.al, 4
+  %min.iters.check = icmp ult i64 %i.al, 2
   br i1 %min.iters.check, label %.lr.ph34.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph34.preheader.i

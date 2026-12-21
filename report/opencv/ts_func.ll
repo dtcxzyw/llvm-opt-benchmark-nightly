@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %bb.al, %bb.ak
   %.0140 = phi i32 [ %i.al, %bb.ak ], [ %i.an, %bb.al ] ; 2 uses
   %i.bl = and i32 %6, 2
   %.not53 = icmp eq i32 %i.bl, 0                  ; 3 uses
-  %.0142 = select i1 %.not53, i32 %i.ah, i32 %i.af ; 13 uses
+  %.0142 = select i1 %.not53, i32 %i.ah, i32 %i.af ; 14 uses
   %.0139 = select i1 %.not53, i32 %i.ap, i32 %i.al ; 2 uses
   %.0138 = select i1 %.not53, i32 %i.al, i32 %i.ap ; 4 uses
   %i.bm = invoke noundef zeroext i1 @_ZNK2cv3Mat5emptyEv(ptr noundef nonnull align 8 dereferenceable(208) %9)
@@ -608,7 +608,7 @@ middle.block296:                                  ; preds = %vector.body293
   %i.ue = shl nuw nsw i64 %wide.trip.count155.i, 4
   %i.uf = getelementptr i8, ptr %i.ou, i64 %i.ud
   %scevgep270 = getelementptr i8, ptr %i.uf, i64 %i.ue
-  %min.iters.check.a = icmp ugt i32 %.0142, 3     ; 2 uses
+  %min.iters.check.a = icmp ugt i32 %.0142, 3
   %ident.check.not = icmp eq i32 %.1, 1
   %or.cond430 = select i1 %min.iters.check.a, i1 %ident.check.not, i1 false
   %bound0 = icmp ult ptr %i.ou, %scevgep
@@ -639,6 +639,7 @@ middle.block296:                                  ; preds = %vector.body293
   %i.us = shufflevector <2 x double> %i.ur, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ut = insertelement <2 x double> poison, double %i.pb, i64 0
   %i.uu = shufflevector <2 x double> %i.ut, <2 x double> poison, <2 x i32> zeroinitializer
+  %min.iters.check = icmp eq i32 %.0142, 1
   %n.vec = and i64 %wide.trip.count155.i, 2147483646 ; 3 uses
   %broadcast.splatinsert = insertelement <2 x double> poison, double %i.pb, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
@@ -814,7 +815,7 @@ middle.block284:                                  ; preds = %vector.body280
   br i1 %i.xv, label %._crit_edge104.split.split.i, label %.preheader87.i74
 
 .preheader87.us106.i.preheader:                   ; preds = %.preheader88.i72
-  br i1 %min.iters.check.a, label %vector.body, label %.preheader87.us106.i.preheader457
+  br i1 %min.iters.check, label %.preheader87.us106.i.preheader457, label %vector.body
 
 vector.body:                                      ; preds = %.preheader87.us106.i.preheader, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %.preheader87.us106.i.preheader ] ; 3 uses

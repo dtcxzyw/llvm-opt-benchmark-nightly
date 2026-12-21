@@ -202,7 +202,7 @@ define hidden void @_RNvXs5_NtCsexYYUdYSQU6_5alloc5sliceSINtCshqfBqtY9aGF_8index
 bb.a:
   tail call void @_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecINtCshqfBqtY9aGF_8indexmap6BucketxuEE8truncateCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %2, i64 noundef %1)
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.b = load i64, ptr %i.a, align 8, !noundef !6 ; 8 uses
+  %i.b = load i64, ptr %i.a, align 8, !noundef !6 ; 7 uses
   %i.c = icmp ult i64 %i.b, 576460752303423488
   tail call void @llvm.assume(i1 %i.c)
   %.not.i = icmp samesign ugt i64 %i.b, %1
@@ -217,14 +217,12 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.d, align 8, !nonnull !6, !noundef !6 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1012)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1013)
-  %.not.i1 = icmp eq i64 %i.b, 0
-  br i1 %.not.i1, label %_RNvXs3_NtCskKLDkoKarTP_4core5sliceSINtCshqfBqtY9aGF_8indexmap6BucketxuEINtB5_13CloneFromSpecBx_E15spec_clone_fromCsl8OoimOLbh_6qdrant.exit, label %.lr.ph.i.preheader
+  switch i64 %i.b, label %vector.ph [
+    i64 0, label %_RNvXs3_NtCskKLDkoKarTP_4core5sliceSINtCshqfBqtY9aGF_8indexmap6BucketxuEINtB5_13CloneFromSpecBx_E15spec_clone_fromCsl8OoimOLbh_6qdrant.exit
+    i64 1, label %.lr.ph.i.preheader4
+  ]
 
-.lr.ph.i.preheader:                               ; preds = %.preheader.i
-  %min.iters.check = icmp samesign ult i64 %i.b, 4
-  br i1 %min.iters.check, label %.lr.ph.i.preheader4, label %vector.ph
-
-vector.ph:                                        ; preds = %.lr.ph.i.preheader
+vector.ph:                                        ; preds = %.preheader.i
   %n.vec = and i64 %i.b, 576460752303423486       ; 3 uses
   br label %vector.body
 
@@ -247,8 +245,8 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.b, %n.vec
   br i1 %cmp.n, label %_RNvXs3_NtCskKLDkoKarTP_4core5sliceSINtCshqfBqtY9aGF_8indexmap6BucketxuEINtB5_13CloneFromSpecBx_E15spec_clone_fromCsl8OoimOLbh_6qdrant.exit, label %.lr.ph.i.preheader4
 
-.lr.ph.i.preheader4:                              ; preds = %.lr.ph.i.preheader, %middle.block
-  %.sroa.0.01.i.ph = phi i64 [ 0, %.lr.ph.i.preheader ], [ %n.vec, %middle.block ]
+.lr.ph.i.preheader4:                              ; preds = %.preheader.i, %middle.block
+  %.sroa.0.01.i.ph = phi i64 [ 0, %.preheader.i ], [ %n.vec, %middle.block ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader4, %.lr.ph.i

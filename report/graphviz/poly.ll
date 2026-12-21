@@ -204,16 +204,14 @@ bb.aa:                                            ; preds = %gv_calloc.exit84, %
   %i.do = fcmp une double %2, 1.000000e+00
   %i.dp = fcmp une double %3, 1.000000e+00
   %or.cond = or i1 %i.do, %i.dp
-  %.pr.pre105 = load i64, ptr %i.a, align 8, !tbaa !35 ; 6 uses
-  br i1 %or.cond, label %4, label %inflatePts.exit
+  %.pr.pre105 = load i64, ptr %i.a, align 8, !tbaa !35 ; 5 uses
+  br i1 %or.cond, label %.lr.ph.i.preheader.a, label %inflatePts.exit
 
-4:                                                ; preds = %bb.aa
-  %.not.i91 = icmp eq i64 %.pr.pre105, 0
-  br i1 %.not.i91, label %inflatePts.exit.thread, label %.lr.ph.i.preheader.a
-
-.lr.ph.i.preheader.a:                             ; preds = %4
-  %min.iters.check = icmp ult i64 %.pr.pre105, 4
-  br i1 %min.iters.check, label %.lr.ph.i.preheader129, label %vector.ph119
+.lr.ph.i.preheader.a:                             ; preds = %bb.aa
+  switch i64 %.pr.pre105, label %vector.ph119 [
+    i64 0, label %inflatePts.exit.thread
+    i64 1, label %.lr.ph.i.preheader129
+  ]
 
 vector.ph119:                                     ; preds = %.lr.ph.i.preheader.a
   %n.vec = and i64 %.pr.pre105, -2                ; 4 uses
@@ -250,7 +248,7 @@ middle.block126:                                  ; preds = %vector.body120
   %i.ea = insertelement <2 x double> %i.dz, double %3, i64 1
   br label %.lr.ph.i
 
-inflatePts.exit.thread:                           ; preds = %4
+inflatePts.exit.thread:                           ; preds = %.lr.ph.i.preheader.a
   %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr %.1, ptr %i.eb, align 8, !tbaa !14
   %i.ec = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -618,7 +616,7 @@ gv_calloc.exit.preheader:                         ; preds = %bb.c
 
 gv_calloc.exit.preheader14:                       ; preds = %gv_calloc.exit.preheader
   %wide.trip.count = zext nneg i32 %1 to i64      ; 3 uses
-  %min.iters.check = icmp ult i32 %1, 4
+  %min.iters.check = icmp eq i32 %1, 1
   br i1 %min.iters.check, label %gv_calloc.exit.preheader20, label %vector.ph
 
 vector.ph:                                        ; preds = %gv_calloc.exit.preheader14
@@ -707,7 +705,7 @@ gv_calloc.exit.preheader:                         ; preds = %bb.c
 
 gv_calloc.exit.preheader71:                       ; preds = %gv_calloc.exit.preheader
   %wide.trip.count = zext nneg i32 %1 to i64      ; 3 uses
-  %min.iters.check = icmp ult i32 %1, 4
+  %min.iters.check = icmp eq i32 %1, 1
   br i1 %min.iters.check, label %gv_calloc.exit.preheader91, label %vector.ph
 
 vector.ph:                                        ; preds = %gv_calloc.exit.preheader71

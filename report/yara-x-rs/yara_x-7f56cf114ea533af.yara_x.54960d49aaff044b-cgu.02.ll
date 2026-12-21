@@ -204,7 +204,7 @@ _RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs7gfv
   %i.p = and i64 %i.e, 1152921504606846975
   %i.q = add i64 %i.i, -1
   %i.r = tail call i64 @llvm.umin.i64(i64 %i.p, i64 %i.q) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.r, 4
+  %min.iters.check = icmp samesign ult i64 %i.r, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader6, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader
@@ -299,7 +299,7 @@ _RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs7gfv
   %i.p = and i64 %i.e, 1152921504606846975
   %i.q = add i64 %i.i, -1
   %i.r = tail call i64 @llvm.umin.i64(i64 %i.p, i64 %i.q) ; 2 uses
-  %min.iters.check = icmp samesign ult i64 %i.r, 4
+  %min.iters.check = icmp samesign ult i64 %i.r, 2
   br i1 %min.iters.check, label %.lr.ph.i.preheader6, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.i.preheader

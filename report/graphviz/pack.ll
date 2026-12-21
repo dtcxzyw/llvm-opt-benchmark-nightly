@@ -204,19 +204,17 @@ bb.l:                                             ; preds = %bb.p, %.lr.ph3.i.us
   %i.az = getelementptr inbounds nuw [56 x i8], ptr %i.ay, i64 %.0442.i.us.us ; 6 uses
   %.sroa.0.0.copyload.i.us.us = load ptr, ptr %i.az, align 8, !tbaa !90 ; 3 uses
   %.sroa.5.0..sroa_idx.i.us.us = getelementptr inbounds nuw i8, ptr %i.az, i64 8
-  %.sroa.5.0.copyload.i.us.us = load i64, ptr %.sroa.5.0..sroa_idx.i.us.us, align 8, !tbaa !80 ; 5 uses
+  %.sroa.5.0.copyload.i.us.us = load i64, ptr %.sroa.5.0..sroa_idx.i.us.us, align 8, !tbaa !80 ; 4 uses
   %.sroa.6.0..sroa_idx.i.us.us = getelementptr inbounds nuw i8, ptr %i.az, i64 16
   %.sroa.6.0.copyload.i.us.us = load i32, ptr %.sroa.6.0..sroa_idx.i.us.us, align 8, !tbaa !76
   %.sroa.7.0..sroa_idx.i.us.us = getelementptr inbounds nuw i8, ptr %i.az, i64 20
   %.sroa.7.0.copyload.i.us.us = load i32, ptr %.sroa.7.0..sroa_idx.i.us.us, align 4, !tbaa !76
-  %.not5.i.us.us = icmp eq i64 %.sroa.5.0.copyload.i.us.us, 0
-  br i1 %.not5.i.us.us, label %._crit_edge.i.us.us, label %.lr.ph.i.us.us.preheader
+  switch i64 %.sroa.5.0.copyload.i.us.us, label %vector.ph [
+    i64 0, label %._crit_edge.i.us.us
+    i64 1, label %.lr.ph.i.us.us.preheader81
+  ]
 
-.lr.ph.i.us.us.preheader:                         ; preds = %bb.l
-  %min.iters.check = icmp ult i64 %.sroa.5.0.copyload.i.us.us, 4
-  br i1 %min.iters.check, label %.lr.ph.i.us.us.preheader81, label %vector.ph
-
-vector.ph:                                        ; preds = %.lr.ph.i.us.us.preheader
+vector.ph:                                        ; preds = %bb.l
   %n.vec = and i64 %.sroa.5.0.copyload.i.us.us, -2 ; 3 uses
   br label %vector.body
 
@@ -239,8 +237,8 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %.sroa.5.0.copyload.i.us.us, %n.vec
   br i1 %cmp.n, label %._crit_edge.i.us.us, label %.lr.ph.i.us.us.preheader81
 
-.lr.ph.i.us.us.preheader81:                       ; preds = %.lr.ph.i.us.us.preheader, %middle.block
-  %.01.i.us.us.ph = phi i64 [ 0, %.lr.ph.i.us.us.preheader ], [ %n.vec, %middle.block ]
+.lr.ph.i.us.us.preheader81:                       ; preds = %bb.l, %middle.block
+  %.01.i.us.us.ph = phi i64 [ 0, %bb.l ], [ %n.vec, %middle.block ]
   br label %.lr.ph.i.us.us
 
 .lr.ph.i.us.us:                                   ; preds = %.lr.ph.i.us.us.preheader81, %.lr.ph.i.us.us

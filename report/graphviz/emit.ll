@@ -205,8 +205,8 @@ isRect.exit.thread.i:                             ; preds = %bb.x, %isRect.exit.
   br i1 %or.cond189.i, label %.thread.i, label %bb.y
 
 bb.y:                                             ; preds = %isRect.exit.thread.i
-  %i.dy = icmp ult i64 %i.dh, 3
-  %spec.select190.i = select i1 %i.dy, i64 1, i64 %i.dh ; 10 uses
+  %i.dy = icmp ult i64 %i.dh, 3                   ; 2 uses
+  %spec.select190.i = select i1 %i.dy, i64 1, i64 %i.dh ; 9 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %i.df, i64 8 ; 2 uses
   %i.ea = load i64, ptr %i.dz, align 8, !tbaa !327
   %i.eb = tail call i64 @llvm.umax.i64(i64 %i.ea, i64 1) ; 3 uses
@@ -225,7 +225,7 @@ bb.aa:                                            ; preds = %bb.z, %bb.y
   %.0166.i = phi i32 [ %i.eg, %bb.z ], [ 0, %bb.y ] ; 2 uses
   %i.eh = add i32 %.0166.i, -61
   %or.cond7.i = icmp ult i32 %i.eh, -57
-  %narrow.i = select i1 %or.cond7.i, i32 20, i32 %.0166.i ; 7 uses
+  %narrow.i = select i1 %or.cond7.i, i32 20, i32 %.0166.i ; 6 uses
   %i.ei = sext i32 %narrow.i to i64               ; 14 uses
   %i.ej = load i64, ptr %i.dz, align 8, !tbaa !327
   %i.ek = icmp ne i64 %i.ej, 0
@@ -311,14 +311,12 @@ bb.ai:                                            ; preds = %bb.ag
   %i.fy = getelementptr i8, ptr %i.fv, i64 -8
   %i.fz = load double, ptr %i.fy, align 8, !tbaa !125
   %i.ga = tail call fastcc ptr @pEllipse(double noundef %i.fx, double noundef %i.fz, i64 noundef %i.ei) ; 6 uses
-  %.not212.i = icmp eq i32 %narrow.i, 0
-  br i1 %.not212.i, label %.loopexit.i, label %.lr.ph.i.preheader
+  switch i32 %narrow.i, label %vector.ph67 [
+    i32 0, label %.loopexit.i
+    i32 1, label %.lr.ph.i.preheader77
+  ]
 
-.lr.ph.i.preheader:                               ; preds = %bb.ai
-  %min.iters.check66 = icmp ult i32 %narrow.i, 4
-  br i1 %min.iters.check66, label %.lr.ph.i.preheader77, label %vector.ph67
-
-vector.ph67:                                      ; preds = %.lr.ph.i.preheader
+vector.ph67:                                      ; preds = %bb.ai
   %n.vec68 = and i64 %i.ei, -2                    ; 3 uses
   br label %vector.body69
 
@@ -341,8 +339,8 @@ middle.block74:                                   ; preds = %vector.body69
   %cmp.n75 = icmp eq i64 %n.vec68, %i.ei
   br i1 %cmp.n75, label %.loopexit.i, label %.lr.ph.i.preheader77
 
-.lr.ph.i.preheader77:                             ; preds = %.lr.ph.i.preheader, %middle.block74
-  %.0165211.i.ph = phi i64 [ 0, %.lr.ph.i.preheader ], [ %n.vec68, %middle.block74 ]
+.lr.ph.i.preheader77:                             ; preds = %bb.ai, %middle.block74
+  %.0165211.i.ph = phi i64 [ 0, %bb.ai ], [ %n.vec68, %middle.block74 ]
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader77, %.lr.ph.i
@@ -434,8 +432,7 @@ bb.aq:                                            ; preds = %bb.ao
 
 gv_calloc.exit196.preheader.i:                    ; preds = %bb.aq
   %invariant.gep208.i = getelementptr [16 x i8], ptr %i.ed, i64 %i.gm ; 3 uses
-  %min.iters.check = icmp ult i64 %spec.select190.i, 4
-  br i1 %min.iters.check, label %gv_calloc.exit196.i.preheader, label %vector.ph
+  br i1 %i.dy, label %gv_calloc.exit196.i.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %gv_calloc.exit196.preheader.i
   %n.vec = and i64 %spec.select190.i, 1152921504606846974 ; 3 uses
@@ -539,7 +536,7 @@ gv_calloc.exit192.i.epil.preheader:               ; preds = %.loopexit.i.loopexi
   store <2 x double> %i.iw, ptr %i.iu, align 8, !tbaa !110
   br label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %gv_calloc.exit192.i.epil.preheader, %.loopexit.i.loopexit79.unr-lcssa, %gv_calloc.exit196.i, %.lr.ph.i, %middle.block, %middle.block74, %.loopexit.sink.split.i, %bb.ai
+.loopexit.i:                                      ; preds = %gv_calloc.exit192.i.epil.preheader, %.loopexit.i.loopexit79.unr-lcssa, %gv_calloc.exit196.i, %.lr.ph.i, %middle.block, %middle.block74, %bb.ai, %.loopexit.sink.split.i
   %.2172.i = phi i64 [ 0, %bb.ai ], [ 2, %.loopexit.sink.split.i ], [ %i.ei, %middle.block74 ], [ %spec.select190.i, %middle.block ], [ %i.ei, %.lr.ph.i ], [ %spec.select190.i, %gv_calloc.exit196.i ], [ %i.ei, %.loopexit.i.loopexit79.unr-lcssa ], [ %i.ei, %gv_calloc.exit192.i.epil.preheader ] ; 2 uses
   %.2.i = phi ptr [ %i.ga, %bb.ai ], [ %.sink231.i, %.loopexit.sink.split.i ], [ %i.ga, %middle.block74 ], [ %i.hj, %middle.block ], [ %i.ga, %.lr.ph.i ], [ %i.hj, %gv_calloc.exit196.i ], [ %i.gr, %.loopexit.i.loopexit79.unr-lcssa ], [ %i.gr, %gv_calloc.exit192.i.epil.preheader ] ; 3 uses
   %i.ix = and i32 %i.ak, 8192
