@@ -204,8 +204,7 @@ bb.ah:                                            ; preds = %bb.l
 bb.ai:                                            ; preds = %.lr.ph396, %._crit_edge367
   %.0176394 = phi i64 [ 0, %.lr.ph396 ], [ %i.qk, %._crit_edge367 ] ; 4 uses
   %.2189393 = phi i64 [ 0, %.lr.ph396 ], [ %.3190.lcssa, %._crit_edge367 ] ; 4 uses
-  %.8206391 = phi double [ 0.000000e+00, %.lr.ph396 ], [ %8, %._crit_edge367 ]
-  %i.lq = phi <2 x double> [ zeroinitializer, %.lr.ph396 ], [ %i.qj, %._crit_edge367 ] ; 4 uses
+  %i.lq = phi <2 x double> [ zeroinitializer, %.lr.ph396 ], [ %i.qj, %._crit_edge367 ] ; 5 uses
   %i.lr = getelementptr inbounds nuw [56 x i8], ptr %i.lc, i64 %.0176394 ; 2 uses
   %i.ls = load i32, ptr %i.lr, align 8, !tbaa !227
   %i.lt = sext i32 %i.ls to i64
@@ -234,17 +233,21 @@ bb.ai:                                            ; preds = %.lr.ph396, %._crit_
   %i.mf = sitofp i32 %.mux to float               ; 6 uses
   %i.mg = sext i32 %.mux to i64
   %i.mh = mul nsw i64 %i.ln, %i.mg                ; 2 uses
-  br i1 %3, label %.lr.ph366.split.us.split.us, label %.lr.ph366.split.us.split.preheader
+  br i1 %3, label %.lr.ph366.split.us.split.us.preheader, label %.lr.ph366.split.us.split.preheader
 
 .lr.ph366.split.us.split.preheader:               ; preds = %.lr.ph366.split.us
   %i.mi = insertelement <2 x float> poison, float %i.mf, i64 0
   %i.mj = shufflevector <2 x float> %i.mi, <2 x float> poison, <2 x i32> zeroinitializer ; 5 uses
   br label %.lr.ph366.split.us.split
 
-.lr.ph366.split.us.split.us:                      ; preds = %.lr.ph366.split.us, %._crit_edge353.split.us.us.us
-  %indvars.iv476 = phi i64 [ %indvars.iv.next477, %._crit_edge353.split.us.us.us ], [ 0, %.lr.ph366.split.us ] ; 2 uses
-  %.3190363.us.us = phi i64 [ %i.nz, %._crit_edge353.split.us.us.us ], [ %.2189393, %.lr.ph366.split.us ]
-  %.9207361.us.us = phi double [ %.11209.us.us.us.lcssa, %._crit_edge353.split.us.us.us ], [ %.8206391, %.lr.ph366.split.us ] ; 2 uses
+.lr.ph366.split.us.split.us.preheader:            ; preds = %.lr.ph366.split.us
+  %8 = extractelement <2 x double> %i.lq, i64 0
+  br label %.lr.ph366.split.us.split.us
+
+.lr.ph366.split.us.split.us:                      ; preds = %.lr.ph366.split.us.split.us.preheader, %._crit_edge353.split.us.us.us
+  %indvars.iv476 = phi i64 [ %indvars.iv.next477, %._crit_edge353.split.us.us.us ], [ 0, %.lr.ph366.split.us.split.us.preheader ] ; 2 uses
+  %.3190363.us.us = phi i64 [ %i.nz, %._crit_edge353.split.us.us.us ], [ %.2189393, %.lr.ph366.split.us.split.us.preheader ]
+  %.9207361.us.us = phi double [ %.11209.us.us.us.lcssa, %._crit_edge353.split.us.us.us ], [ %8, %.lr.ph366.split.us.split.us.preheader ] ; 2 uses
   br i1 %brmerge, label %.lr.ph352.us.us, label %.split385.us
 
 .lr.ph352.us.us:                                  ; preds = %.lr.ph366.split.us.split.us
@@ -487,8 +490,7 @@ bb.ak:                                            ; preds = %bb.ak, %.epil.prehe
 
 ._crit_edge367:                                   ; preds = %._crit_edge353.split.us381, %._crit_edge367.loopexit, %.lr.ph366.split, %bb.ai
   %.3190.lcssa = phi i64 [ %.2189393, %bb.ai ], [ %i.nz, %._crit_edge367.loopexit ], [ %.2189393, %.lr.ph366.split ], [ %i.qh, %._crit_edge353.split.us381 ] ; 2 uses
-  %i.qj = phi <2 x double> [ %i.lq, %bb.ai ], [ %i.qi, %._crit_edge367.loopexit ], [ %i.lq, %.lr.ph366.split ], [ %.lcssa548, %._crit_edge353.split.us381 ] ; 3 uses
-  %8 = extractelement <2 x double> %i.qj, i64 0
+  %i.qj = phi <2 x double> [ %i.lq, %bb.ai ], [ %i.qi, %._crit_edge367.loopexit ], [ %i.lq, %.lr.ph366.split ], [ %.lcssa548, %._crit_edge353.split.us381 ] ; 2 uses
   %i.qk = add nuw i64 %.0176394, 1                ; 2 uses
   %exitcond481.not = icmp eq i64 %i.qk, %i.lg
   br i1 %exitcond481.not, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %bb.ai, !llvm.loop !148

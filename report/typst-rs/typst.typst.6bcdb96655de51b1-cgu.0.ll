@@ -206,7 +206,7 @@ bb.a:
   %i.ad = alloca [104 x i8], align 8              ; 5 uses
   %i.ae = alloca [16 x i8], align 16              ; 6 uses
   %i.af = alloca [128 x i8], align 8              ; 8 uses
-  %i.ag = alloca [104 x i8], align 16             ; 11 uses
+  %i.ag = alloca [104 x i8], align 16             ; 12 uses
   %i.ah = alloca [104 x i8], align 8              ; 4 uses
   %.sroa.10.i17 = alloca [16 x i8], align 8       ; 8 uses
   %.sroa.12.i18 = alloca [56 x i8], align 8       ; 6 uses
@@ -609,7 +609,8 @@ bb.ag:                                            ; preds = %bb.af
   br i1 %i.df, label %_RINvMs1_NtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches11arg_matchesNtB6_10ArgMatches16try_remove_arg_tNtNtCs9fPPV5zPXBl_5typst4args7FeatureEB1J_.exit.thread.i, label %bb.ai
 
 bb.ah:                                            ; preds = %bb.af
-  %i.dg = load <2 x i64>, ptr %i.ag, align 16, !noalias !42393 ; 3 uses
+  %i.dg = load <2 x i64>, ptr %i.ag, align 16, !noalias !42393 ; 2 uses
+  %.sroa.0.0.copyload.i32 = load i64, ptr %i.ag, align 16, !noalias !42393
   %.sroa.10.0..sroa_idx.i35 = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10.i17, ptr noundef nonnull align 16 dereferenceable(16) %.sroa.10.0..sroa_idx.i35, i64 16, i1 false), !noalias !42389
   %.sroa.11.0..sroa_idx.i36 = getelementptr inbounds nuw i8, ptr %i.ag, i64 32
@@ -663,9 +664,8 @@ _RNvXs1_NtCs1xwejQucwHj_5alloc5allocNtB5_6GlobalNtNtCs3oUPovFnLWP_4core5alloc9Al
   br label %common.resume
 
 _RINvMs1_NtNtNtCsj1PC5XHMKi0_12clap_builder6parser7matches11arg_matchesNtB6_10ArgMatches16try_remove_arg_tNtNtCs9fPPV5zPXBl_5typst4args7FeatureEB1J_.exit.i: ; preds = %_RNvXs1_NtCs1xwejQucwHj_5alloc5allocNtB5_6GlobalNtNtCs3oUPovFnLWP_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i.i.i40, %bb.ah
-  %2 = extractelement <2 x i64> %i.dg, i64 0
   %i.dm = extractelement <2 x i64> %i.dg, i64 1
-  switch i64 %2, label %bb.am [
+  switch i64 %.sroa.0.0.copyload.i32, label %bb.am [
     i64 -1, label %bb.ap
     i64 2, label %bb.bh
   ]

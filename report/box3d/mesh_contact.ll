@@ -205,12 +205,11 @@ bb.an:                                            ; preds = %b3Bump.exit961
 
 bb.ao:                                            ; preds = %.lr.ph1574, %bb.ca
   %indvars.iv1697 = phi i64 [ 0, %.lr.ph1574 ], [ %indvars.iv.next1698, %bb.ca ] ; 2 uses
-  %.08301572 = phi i32 [ 0, %.lr.ph1574 ], [ %.4834.ph.a, %bb.ca ] ; 9 uses
-  %.08351571 = phi i32 [ 0, %.lr.ph1574 ], [ %29, %bb.ca ] ; 4 uses
-  %.08411570 = phi i32 [ 0, %.lr.ph1574 ], [ %30, %bb.ca ] ; 2 uses
+  %.08301572 = phi i32 [ 0, %.lr.ph1574 ], [ %.4834.ph, %bb.ca ] ; 9 uses
+  %.08351571 = phi i32 [ 0, %.lr.ph1574 ], [ %.4839.ph, %bb.ca ] ; 10 uses
+  %.08411570 = phi i32 [ 0, %.lr.ph1574 ], [ %.4834.ph.a, %bb.ca ] ; 8 uses
   %.08481569 = phi i32 [ 0, %.lr.ph1574 ], [ %.2850.ph, %bb.ca ] ; 4 uses
   %.08511568 = phi i32 [ 0, %.lr.ph1574 ], [ %.2853.ph, %bb.ca ] ; 3 uses
-  %24 = phi <2 x i32> [ zeroinitializer, %.lr.ph1574 ], [ %28, %bb.ca ] ; 6 uses
   %i.op = getelementptr inbounds nuw [20 x i8], ptr %i.nx, i64 %indvars.iv1697 ; 4 uses
   %i.oq = load i32, ptr %i.op, align 4, !tbaa !115 ; 3 uses
   %i.or = load i32, ptr %i.og, align 8, !tbaa !112
@@ -613,30 +612,33 @@ b3AddVertex.exit1206:                             ; preds = %.lr.ph.i1198, %.cri
 bb.by:                                            ; preds = %._crit_edge
   %i.aaz = getelementptr inbounds nuw i8, ptr %i.qt, i64 52
   %i.aba = load float, ptr %i.aaz, align 4, !tbaa !161
+  %24 = add nsw i32 %.08411570, 1
   %i.abb = sext i32 %.08411570 to i64
   %i.abc = getelementptr inbounds [8 x i8], ptr %.1.i952, i64 %i.abb ; 2 uses
   store float %i.aba, ptr %i.abc, align 4, !tbaa !106
   %.sroa.4468.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.abc, i64 4
   store i32 %.08351571, ptr %.sroa.4468.0..sroa_idx, align 4, !tbaa !14
-  %25 = add nsw <2 x i32> %24, splat (i32 1)
+  %25 = add nsw i32 %.08351571, 1
   br label %.sink.split
 
 bb.bz:                                            ; preds = %b3MakeNormalFromPoints.exit
   %i.abd = getelementptr inbounds nuw i8, ptr %i.qt, i64 52
   %i.abe = load float, ptr %i.abd, align 4, !tbaa !161
+  %26 = add nsw i32 %.08411570, 1
   %i.abf = sext i32 %.08411570 to i64
   %i.abg = getelementptr inbounds [8 x i8], ptr %.1.i952, i64 %i.abf ; 2 uses
   store float %i.abe, ptr %i.abg, align 4, !tbaa !106
   %.sroa.4466.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.abg, i64 4
   store i32 %.08351571, ptr %.sroa.4466.0..sroa_idx, align 4, !tbaa !14
-  %26 = add nsw <2 x i32> %24, splat (i32 1)
+  %27 = add nsw i32 %.08351571, 1
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.bz, %b3AddVertex.exit1062, %b3AddVertex.exit1206, %bb.by, %b3AddVertex.exit1134
   %.08301572.sink = phi i32 [ %.08301572, %b3AddVertex.exit1134 ], [ %.08351571, %bb.by ], [ %.08301572, %b3AddVertex.exit1206 ], [ %.08301572, %b3AddVertex.exit1062 ], [ %.08351571, %bb.bz ]
   %.1.i14901494.sink = phi ptr [ %.1.i14901494, %b3AddVertex.exit1134 ], [ %.1.i9501496, %bb.by ], [ %.1.i14901494, %b3AddVertex.exit1206 ], [ %.1.i14901494, %b3AddVertex.exit1062 ], [ %.1.i9501496, %bb.bz ]
-  %.4834.ph.ph.a = phi i32 [ %i.xs, %b3AddVertex.exit1134 ], [ %.08301572, %bb.by ], [ %i.aay, %b3AddVertex.exit1206 ], [ %i.vc, %b3AddVertex.exit1062 ], [ %.08301572, %bb.bz ]
-  %27 = phi <2 x i32> [ %24, %b3AddVertex.exit1134 ], [ %25, %bb.by ], [ %24, %b3AddVertex.exit1206 ], [ %24, %b3AddVertex.exit1062 ], [ %26, %bb.bz ]
+  %.4845.ph.ph = phi i32 [ %.08411570, %b3AddVertex.exit1134 ], [ %24, %bb.by ], [ %.08411570, %b3AddVertex.exit1206 ], [ %.08411570, %b3AddVertex.exit1062 ], [ %26, %bb.bz ]
+  %.4834.ph.ph.a = phi i32 [ %.08351571, %b3AddVertex.exit1134 ], [ %25, %bb.by ], [ %.08351571, %b3AddVertex.exit1206 ], [ %.08351571, %b3AddVertex.exit1062 ], [ %27, %bb.bz ]
+  %.4834.ph.ph = phi i32 [ %i.xs, %b3AddVertex.exit1134 ], [ %.08301572, %bb.by ], [ %i.aay, %b3AddVertex.exit1206 ], [ %i.vc, %b3AddVertex.exit1062 ], [ %.08301572, %bb.bz ]
   %i.abh = sext i32 %.08301572.sink to i64
   %i.abi = getelementptr inbounds [8 x i8], ptr %.1.i14901494.sink, i64 %i.abh
   store ptr %i.qt, ptr %i.abi, align 8, !tbaa !163
@@ -645,10 +647,9 @@ bb.bz:                                            ; preds = %b3MakeNormalFromPoi
 bb.ca:                                            ; preds = %.sink.split, %bb.ay
   %.2853.ph = phi i32 [ %.08511568, %bb.ay ], [ %i.rn, %.sink.split ]
   %.2850.ph = phi i32 [ %.08481569, %bb.ay ], [ %i.ro, %.sink.split ] ; 2 uses
-  %.4834.ph.a = phi i32 [ %.08301572, %bb.ay ], [ %.4834.ph.ph.a, %.sink.split ] ; 5 uses
-  %28 = phi <2 x i32> [ %24, %bb.ay ], [ %27, %.sink.split ] ; 3 uses
-  %29 = extractelement <2 x i32> %28, i64 1       ; 3 uses
-  %30 = extractelement <2 x i32> %28, i64 0       ; 5 uses
+  %.4834.ph.a = phi i32 [ %.08411570, %bb.ay ], [ %.4845.ph.ph, %.sink.split ] ; 5 uses
+  %.4839.ph = phi i32 [ %.08351571, %bb.ay ], [ %.4834.ph.ph.a, %.sink.split ] ; 3 uses
+  %.4834.ph = phi i32 [ %.08301572, %bb.ay ], [ %.4834.ph.ph, %.sink.split ] ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #7
   %indvars.iv.next1698 = add nuw nsw i64 %indvars.iv1697, 1 ; 2 uses
   %i.abj = icmp samesign uge i64 %indvars.iv.next1698, %i.oo
@@ -667,22 +668,22 @@ bb.cb:                                            ; preds = %bb.ar
   br i1 %i.abm, label %bb.cc, label %.preheader1544
 
 .preheader1544:                                   ; preds = %._crit_edge1575
-  %i.abn = icmp sgt i32 %29, 0
+  %i.abn = icmp sgt i32 %.4839.ph, 0
   br i1 %i.abn, label %.lr.ph1581, label %.loopexit1538
 
 .lr.ph1581:                                       ; preds = %.preheader1544
   %i.abo = load i32, ptr %i.jd, align 8           ; 2 uses
   %.not16.i = icmp sgt i32 %i.abo, 0              ; 3 uses
   %wide.trip.count.i1281 = zext nneg i32 %i.abo to i64 ; 3 uses
-  %wide.trip.count1703 = zext nneg i32 %29 to i64
+  %wide.trip.count1703 = zext nneg i32 %.4839.ph to i64
   br label %bb.dk
 
 bb.cc:                                            ; preds = %._crit_edge1575
-  %i.abp = icmp sgt i32 %30, 1
+  %i.abp = icmp sgt i32 %.4834.ph.a, 1
   br i1 %i.abp, label %bb.cd, label %bb.db
 
 bb.cd:                                            ; preds = %bb.cc
-  %i.abq = add nsw i32 %30, -1
+  %i.abq = add nsw i32 %.4834.ph.a, -1
   %i.abr = zext nneg i32 %i.abq to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #7
   br label %.outer
@@ -917,16 +918,16 @@ bb.da:                                            ; preds = %._crit_edge1589
   br label %bb.db
 
 bb.db:                                            ; preds = %bb.da, %bb.cc
-  %i.afa = icmp sgt i32 %30, 0
+  %i.afa = icmp sgt i32 %.4834.ph.a, 0
   br i1 %i.afa, label %.lr.ph1595.preheader, label %.loopexit1538
 
 .lr.ph1595.preheader:                             ; preds = %bb.db
-  %wide.trip.count1708 = zext nneg i32 %30 to i64
+  %wide.trip.count1708 = zext nneg i32 %.4834.ph.a to i64
   br label %.lr.ph1595
 
 .lr.ph1595:                                       ; preds = %.lr.ph1595.preheader, %.critedge943
   %indvars.iv1705 = phi i64 [ 0, %.lr.ph1595.preheader ], [ %indvars.iv.next1706, %.critedge943 ] ; 2 uses
-  %.61593 = phi i32 [ %.4834.ph.a, %.lr.ph1595.preheader ], [ %.7, %.critedge943 ] ; 9 uses
+  %.61593 = phi i32 [ %.4834.ph, %.lr.ph1595.preheader ], [ %.7, %.critedge943 ] ; 9 uses
   %i.afb = getelementptr inbounds nuw [8 x i8], ptr %.1.i952, i64 %indvars.iv1705
   %i.afc = getelementptr inbounds nuw i8, ptr %i.afb, i64 4
   %i.afd = load i32, ptr %i.afc, align 4, !tbaa !169
@@ -1215,7 +1216,7 @@ bb.dj:                                            ; preds = %.split1531, %.split
 
 bb.dk:                                            ; preds = %.lr.ph1581, %b3FindEdge.exit
   %indvars.iv1700 = phi i64 [ 0, %.lr.ph1581 ], [ %indvars.iv.next1701, %b3FindEdge.exit ] ; 2 uses
-  %.81580 = phi i32 [ %.4834.ph.a, %.lr.ph1581 ], [ %.9, %b3FindEdge.exit ] ; 6 uses
+  %.81580 = phi i32 [ %.4834.ph, %.lr.ph1581 ], [ %.9, %b3FindEdge.exit ] ; 6 uses
   %i.aib = getelementptr inbounds nuw [8 x i8], ptr %.1.i9501496, i64 %indvars.iv1700
   %i.aic = load ptr, ptr %i.aib, align 8, !tbaa !163 ; 8 uses
   %i.aid = getelementptr inbounds nuw i8, ptr %i.aic, i64 60
@@ -1328,7 +1329,7 @@ b3FindEdge.exit:                                  ; preds = %.lr.ph.i1282, %.lr.
   br i1 %exitcond1704.not, label %.loopexit1538, label %bb.dk, !llvm.loop !28
 
 .loopexit1538:                                    ; preds = %b3FindEdge.exit, %.critedge943, %.preheader1544, %bb.db
-  %.10 = phi i32 [ %.7, %.critedge943 ], [ %.4834.ph.a, %bb.db ], [ %.4834.ph.a, %.preheader1544 ], [ %.9, %b3FindEdge.exit ] ; 6 uses
+  %.10 = phi i32 [ %.7, %.critedge943 ], [ %.4834.ph, %bb.db ], [ %.4834.ph, %.preheader1544 ], [ %.9, %b3FindEdge.exit ] ; 6 uses
   %i.akd = icmp eq i32 %.10, 0
   br i1 %i.akd, label %.loopexit1538.thread, label %bb.ds
 

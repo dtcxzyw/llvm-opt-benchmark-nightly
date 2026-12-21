@@ -204,11 +204,10 @@ bb.t:                                             ; preds = %._crit_edge, %.thre
   %..i.i.i = select i1 %i.bj, i64 %i.bi, i64 1024, !dbg !10910
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 1664, !dbg !10908
   store i64 %..i.i.i, ptr %i.bk, align 8, !dbg !10908, !noalias !10785
-  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 1624, !dbg !10911
-  %.val.i.i = load ptr, ptr %i.bl, align 8, !dbg !10912, !noalias !10785, !nonnull !787, !noundef !787 ; 2 uses
-  %2 = getelementptr i8, ptr %0, i64 1632, !dbg !10912
-  %.val11.i.i = load ptr, ptr %2, align 8, !dbg !10912, !noalias !10785 ; 2 uses
-  %i.bm = atomicrmw add ptr %.val.i.i, i64 1 monotonic, align 8, !dbg !10913, !noalias !10786
+  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 1624, !dbg !10911 ; 2 uses
+  %2 = load <2 x ptr>, ptr %i.bl, align 8, !dbg !10912, !noalias !10785 ; 2 uses
+  %.val11.i.i = load ptr, ptr %i.bl, align 8, !dbg !10912, !noalias !10785, !nonnull !787, !noundef !787
+  %i.bm = atomicrmw add ptr %.val11.i.i, i64 1 monotonic, align 8, !dbg !10913, !noalias !10786
   %i.bn = icmp slt i64 %i.bm, 0, !dbg !10914
   br i1 %i.bn, label %bb.u, label %.thread.i.i, !dbg !10914
 
@@ -217,11 +216,10 @@ bb.u:                                             ; preds = %bb.t
   unreachable, !dbg !10915
 
 .thread.i.i:                                      ; preds = %bb.t
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11.i.i) ]
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1672, !dbg !10911
-  store ptr %.val.i.i, ptr %3, align 8, !dbg !10911, !noalias !10785
-  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 1680, !dbg !10911
-  store ptr %.val11.i.i, ptr %i.bo, align 8, !dbg !10911, !noalias !10785
+  %3 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 1672, !dbg !10911
+  store <2 x ptr> %2, ptr %i.bo, align 8, !dbg !10911, !noalias !10785
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !dbg !10916, !noalias !10785
   store i8 0, ptr %i.bc, align 2, !dbg !10917, !noalias !10785
   store i8 0, ptr %i.bd, align 1, !dbg !10918, !noalias !10785
@@ -624,11 +622,10 @@ bb.br:                                            ; preds = %bb.bq, %.thread112.
   %..i.i49.i = select i1 %i.gf, i64 %i.ge, i64 1024, !dbg !11007
   %i.gg = getelementptr inbounds nuw i8, ptr %0, i64 1680, !dbg !11005
   store i64 %..i.i49.i, ptr %i.gg, align 8, !dbg !11005, !noalias !10820
-  %i.gh = getelementptr inbounds nuw i8, ptr %0, i64 1640, !dbg !11008
-  %.val.i50.i = load ptr, ptr %i.gh, align 8, !dbg !11009, !noalias !10820, !nonnull !787, !noundef !787 ; 2 uses
-  %4 = getelementptr i8, ptr %0, i64 1648, !dbg !11009
-  %.val11.i51.i = load ptr, ptr %4, align 8, !dbg !11009, !noalias !10820 ; 2 uses
-  %i.gi = atomicrmw add ptr %.val.i50.i, i64 1 monotonic, align 8, !dbg !11010, !noalias !10821
+  %i.gh = getelementptr inbounds nuw i8, ptr %0, i64 1640, !dbg !11008 ; 2 uses
+  %4 = load <2 x ptr>, ptr %i.gh, align 8, !dbg !11009, !noalias !10820 ; 2 uses
+  %.val11.i51.i = load ptr, ptr %i.gh, align 8, !dbg !11009, !noalias !10820, !nonnull !787, !noundef !787
+  %i.gi = atomicrmw add ptr %.val11.i51.i, i64 1 monotonic, align 8, !dbg !11010, !noalias !10821
   %i.gj = icmp slt i64 %i.gi, 0, !dbg !11011
   br i1 %i.gj, label %bb.bs, label %.thread.i52.i, !dbg !11011
 
@@ -637,11 +634,10 @@ bb.bs:                                            ; preds = %bb.br
   unreachable, !dbg !11012
 
 .thread.i52.i:                                    ; preds = %bb.br
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11.i51.i) ]
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1688, !dbg !11008
-  store ptr %.val.i50.i, ptr %5, align 8, !dbg !11008, !noalias !10820
-  %i.gk = getelementptr inbounds nuw i8, ptr %0, i64 1696, !dbg !11008
-  store ptr %.val11.i51.i, ptr %i.gk, align 8, !dbg !11008, !noalias !10820
+  %5 = extractelement <2 x ptr> %4, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5) ]
+  %i.gk = getelementptr inbounds nuw i8, ptr %0, i64 1688, !dbg !11008
+  store <2 x ptr> %4, ptr %i.gk, align 8, !dbg !11008, !noalias !10820
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !dbg !11013, !noalias !10820
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.025.i.i), !dbg !11013
   store i8 0, ptr %i.fx, align 2, !dbg !11014, !noalias !10820

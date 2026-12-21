@@ -204,7 +204,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !nonnull !7, !align !8, !noundef !7 ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %i.a, align 8 ; 4 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.sroa.5.sroa.0.0.copyload = load ptr, ptr %.sroa.5.0..sroa_idx, align 8 ; 3 uses
+  %.sroa.5.sroa.0.0.copyload = load ptr, ptr %.sroa.5.0..sroa_idx, align 8 ; 2 uses
   store ptr null, ptr %i.a, align 8
   %.not = icmp eq ptr %.sroa.0.0.copyload, null
   br i1 %.not, label %bb.d, label %bb.b, !prof !15
@@ -212,11 +212,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !422)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !423)
-  %2 = load ptr, ptr %.sroa.0.0.copyload, align 8, !alias.scope !424, !noundef !7 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload, i64 8
-  %i.b = load ptr, ptr %3, align 8, !alias.scope !424 ; 2 uses
+  %2 = load <2 x ptr>, ptr %.sroa.0.0.copyload, align 8, !alias.scope !424 ; 2 uses
+  %i.b = load ptr, ptr %.sroa.0.0.copyload, align 8, !alias.scope !424, !noundef !7
   store ptr null, ptr %.sroa.0.0.copyload, align 8, !alias.scope !424
-  %.not.i.i.i = icmp eq ptr %2, null
+  %.not.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i, label %bb.c, label %_RNCINvMNtNtCs9k3SxhrAWiO_3std4sync9once_lockINtB5_8OnceLockNtNtNtCs5XgW7KoffLW_12opendal_core5types14http_transport15HttpTransporterE10initializeNCINvB4_11get_or_initNCNvB4_10try_insert0E0zE0Cskg2ocPruTU7_30opendal_http_transport_reqwest.exit, !prof !15
 
 bb.c:                                             ; preds = %bb.b
@@ -224,10 +223,9 @@ bb.c:                                             ; preds = %bb.b
   unreachable
 
 _RNCINvMNtNtCs9k3SxhrAWiO_3std4sync9once_lockINtB5_8OnceLockNtNtNtCs5XgW7KoffLW_12opendal_core5types14http_transport15HttpTransporterE10initializeNCINvB4_11get_or_initNCNvB4_10try_insert0E0zE0Cskg2ocPruTU7_30opendal_http_transport_reqwest.exit: ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.b), "nonnull"(ptr %.sroa.5.sroa.0.0.copyload) ]
-  store ptr %2, ptr %.sroa.5.sroa.0.0.copyload, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.5.sroa.0.0.copyload, i64 8
-  store ptr %i.b, ptr %4, align 8
+  %3 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3), "nonnull"(ptr %.sroa.5.sroa.0.0.copyload) ]
+  store <2 x ptr> %2, ptr %.sroa.5.sroa.0.0.copyload, align 8
   ret void
 
 bb.d:                                             ; preds = %bb.a
@@ -242,7 +240,7 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !434)
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.a, align 8, !alias.scope !434, !noalias !435 ; 4 uses
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.sroa.5.sroa.0.0.copyload.i.i = load ptr, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !434, !noalias !435 ; 3 uses
+  %.sroa.5.sroa.0.0.copyload.i.i = load ptr, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !434, !noalias !435 ; 2 uses
   store ptr null, ptr %i.a, align 8, !alias.scope !434, !noalias !435
   %.not.i.i = icmp eq ptr %.sroa.0.0.copyload.i.i, null
   br i1 %.not.i.i, label %bb.d, label %bb.b, !prof !15
@@ -250,11 +248,10 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !436)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !437)
-  %2 = load ptr, ptr %.sroa.0.0.copyload.i.i, align 8, !alias.scope !438, !noalias !439, !noundef !7 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i, i64 8
-  %i.b = load ptr, ptr %3, align 8, !alias.scope !438, !noalias !439 ; 2 uses
+  %2 = load <2 x ptr>, ptr %.sroa.0.0.copyload.i.i, align 8, !alias.scope !438, !noalias !439 ; 2 uses
+  %i.b = load ptr, ptr %.sroa.0.0.copyload.i.i, align 8, !alias.scope !438, !noalias !439, !noundef !7
   store ptr null, ptr %.sroa.0.0.copyload.i.i, align 8, !alias.scope !438, !noalias !439
-  %.not.i.i.i.i.i = icmp eq ptr %2, null
+  %.not.i.i.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i.i.i, label %bb.c, label %_RNvYNCINvMs0_NtNtCs9k3SxhrAWiO_3std4sync4onceNtBb_4Once15call_once_forceNCINvMNtBd_9once_lockINtB1e_8OnceLockNtNtNtCs5XgW7KoffLW_12opendal_core5types14http_transport15HttpTransporterE10initializeNCINvB1d_11get_or_initNCNvB1d_10try_insert0E0zE0E0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceTRNtBb_9OnceStateEE9call_onceCskg2ocPruTU7_30opendal_http_transport_reqwest.exit, !prof !15
 
 bb.c:                                             ; preds = %bb.b
@@ -266,10 +263,9 @@ bb.d:                                             ; preds = %bb.a
   unreachable
 
 _RNvYNCINvMs0_NtNtCs9k3SxhrAWiO_3std4sync4onceNtBb_4Once15call_once_forceNCINvMNtBd_9once_lockINtB1e_8OnceLockNtNtNtCs5XgW7KoffLW_12opendal_core5types14http_transport15HttpTransporterE10initializeNCINvB1d_11get_or_initNCNvB1d_10try_insert0E0zE0E0INtNtNtCsgxBkk5gSRhY_4core3ops8function6FnOnceTRNtBb_9OnceStateEE9call_onceCskg2ocPruTU7_30opendal_http_transport_reqwest.exit: ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.b), "nonnull"(ptr %.sroa.5.sroa.0.0.copyload.i.i) ]
-  store ptr %2, ptr %.sroa.5.sroa.0.0.copyload.i.i, align 8, !noalias !439
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.5.sroa.0.0.copyload.i.i, i64 8
-  store ptr %i.b, ptr %4, align 8, !noalias !439
+  %3 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3), "nonnull"(ptr %.sroa.5.sroa.0.0.copyload.i.i) ]
+  store <2 x ptr> %2, ptr %.sroa.5.sroa.0.0.copyload.i.i, align 8, !noalias !439
   ret void
 }
 

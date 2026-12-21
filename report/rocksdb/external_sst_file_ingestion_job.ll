@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %"class.rocksdb::Slice", align 8    ; 5 uses
   %10 = alloca %"class.rocksdb::Slice", align 8   ; 5 uses
   %11 = alloca %"class.rocksdb::Slice", align 8   ; 5 uses
-  %12 = alloca %"class.rocksdb::Status", align 8  ; 19 uses
+  %12 = alloca %"class.rocksdb::Status", align 8  ; 21 uses
   %i.c = alloca i64, align 8                      ; 7 uses
   %13 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
   %14 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
@@ -608,14 +608,16 @@ _ZNK7rocksdb24ExternalFileRangeChecker8OverlapsERKNS_12KeyRangeInfoERKNS_11Inter
   br i1 %i.hp, label %.critedge82, label %.lr.ph164
 
 .lr.ph164:                                        ; preds = %.critedge78
-  %i.hq = getelementptr inbounds nuw i8, ptr %21, i64 1 ; 2 uses
-  %i.hr = getelementptr inbounds nuw i8, ptr %12, i64 1 ; 3 uses
+  %23 = getelementptr inbounds nuw i8, ptr %21, i64 1 ; 2 uses
+  %24 = getelementptr inbounds nuw i8, ptr %12, i64 1 ; 4 uses
+  %i.hq = getelementptr inbounds nuw i8, ptr %12, i64 2 ; 2 uses
+  %i.hr = getelementptr inbounds nuw i8, ptr %12, i64 3 ; 2 uses
   %i.hs = getelementptr inbounds nuw i8, ptr %21, i64 4 ; 2 uses
-  %i.ht = getelementptr inbounds nuw i8, ptr %12, i64 4 ; 3 uses
+  %i.ht = getelementptr inbounds nuw i8, ptr %12, i64 4 ; 4 uses
   %i.hu = getelementptr inbounds nuw i8, ptr %21, i64 5 ; 4 uses
   %i.hv = getelementptr inbounds nuw i8, ptr %12, i64 5 ; 6 uses
   %i.hw = getelementptr inbounds nuw i8, ptr %21, i64 8 ; 6 uses
-  %i.hx = load <4 x i8>, ptr %i.hr, align 1
+  %i.hx = load <4 x i8>, ptr %24, align 1
   %.promoted182 = load i8, ptr %i.hv, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #27
   store i32 0, ptr %i.d, align 4, !tbaa !441
@@ -625,7 +627,7 @@ _ZNK7rocksdb24ExternalFileRangeChecker8OverlapsERKNS_12KeyRangeInfoERKNS_11Inter
 
 bb.ai:                                            ; preds = %.lr.ph164
   %i.hy = load i8, ptr %21, align 8, !tbaa !478   ; 2 uses
-  %i.hz = load <4 x i8>, ptr %i.hq, align 1, !tbaa !47 ; 4 uses
+  %i.hz = load <4 x i8>, ptr %23, align 1, !tbaa !47 ; 5 uses
   store <4 x i8> zeroinitializer, ptr %21, align 8, !tbaa !47
   store i8 0, ptr %i.hs, align 4, !tbaa !189
   %i.ia = load i8, ptr %i.hu, align 1, !tbaa !47  ; 3 uses
@@ -648,8 +650,10 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 _ZN7rocksdb6StatusaSEOS0_.exit.thread.peel:       ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.peel, %_ZN7rocksdb6StatusaSEOS0_.exit.peel, %bb.ai
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #27
   %i.ic = icmp eq i8 %i.hy, 0
-  %i.id = extractelement <4 x i8> %i.hz, i64 3
-  %23 = insertelement <4 x i8> %i.hz, i8 %i.hy, i64 3
+  %25 = extractelement <4 x i8> %i.hz, i64 0      ; 2 uses
+  %26 = extractelement <4 x i8> %i.hz, i64 1      ; 2 uses
+  %i.id = extractelement <4 x i8> %i.hz, i64 2    ; 2 uses
+  %27 = extractelement <4 x i8> %i.hz, i64 3      ; 2 uses
   br i1 %i.ic, label %bb.aj, label %.loopexit234
 
 bb.aj:                                            ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel
@@ -675,7 +679,7 @@ bb.aj:                                            ; preds = %_ZN7rocksdb6Statusa
 
 bb.ak:                                            ; preds = %.peel.next
   %i.ik = load i8, ptr %21, align 8, !tbaa !478   ; 2 uses
-  %i.il = load <4 x i8>, ptr %i.hq, align 1, !tbaa !47 ; 4 uses
+  %i.il = load <4 x i8>, ptr %23, align 1, !tbaa !47 ; 9 uses
   store <4 x i8> zeroinitializer, ptr %21, align 8, !tbaa !47
   store i8 0, ptr %i.hs, align 4, !tbaa !189
   %i.im = load i8, ptr %i.hu, align 1, !tbaa !47  ; 3 uses
@@ -701,19 +705,26 @@ _ZN7rocksdb6StatusaSEOS0_.exit.thread:            ; preds = %bb.ak, %_ZNKSt14def
   br i1 %i.io, label %bb.ar, label %.loopexit234.loopexit
 
 .loopexit234.loopexit:                            ; preds = %_ZN7rocksdb6StatusaSEOS0_.exit.thread
-  %24 = insertelement <4 x i8> %i.il, i8 %i.ik, i64 3
+  %28 = extractelement <4 x i8> %i.il, i64 0
+  %29 = extractelement <4 x i8> %i.il, i64 1
+  %30 = extractelement <4 x i8> %i.il, i64 2
   %i.ip = extractelement <4 x i8> %i.il, i64 3
   br label %.loopexit234
 
 .loopexit234:                                     ; preds = %.loopexit234.loopexit, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel
-  %.lcssa215 = phi i8 [ %i.id, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %i.ip, %.loopexit234.loopexit ]
+  %.lcssa223 = phi i8 [ %i.hy, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %i.ik, %.loopexit234.loopexit ]
+  %.lcssa221 = phi i8 [ %25, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %28, %.loopexit234.loopexit ]
+  %.lcssa219 = phi i8 [ %26, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %29, %.loopexit234.loopexit ]
+  %.lcssa217 = phi i8 [ %i.id, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %30, %.loopexit234.loopexit ]
+  %.lcssa215 = phi i8 [ %27, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %i.ip, %.loopexit234.loopexit ]
   %.lcssa213 = phi i8 [ %i.ia, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %i.im, %.loopexit234.loopexit ]
   %.lcssa211 = phi ptr [ %i.ib, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %i.in, %.loopexit234.loopexit ]
-  %25 = phi <4 x i8> [ %23, %_ZN7rocksdb6StatusaSEOS0_.exit.thread.peel ], [ %24, %.loopexit234.loopexit ]
+  store i8 %.lcssa221, ptr %24, align 1
+  store i8 %.lcssa219, ptr %i.hq, align 2
+  store i8 %.lcssa217, ptr %i.hr, align 1
   store i8 %.lcssa215, ptr %i.ht, align 4
   store i8 %.lcssa213, ptr %i.hv, align 1
-  %26 = shufflevector <4 x i8> %25, <4 x i8> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  store <4 x i8> %26, ptr %12, align 8
+  store i8 %.lcssa223, ptr %12, align 8
   store ptr %.lcssa211, ptr %i.y, align 8
   %i.iq = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.ir = load ptr, ptr %i.iq, align 8, !tbaa !193, !nonnull !177, !align !194
@@ -780,7 +791,7 @@ bb.ao:                                            ; preds = %.loopexit.split-lp,
   %.lcssa190 = phi ptr [ %i.ii, %.loopexit ], [ %.promoted157, %.loopexit.split-lp ]
   %lpad.phi233 = phi { ptr, i32 } [ %lpad.loopexit232, %.loopexit ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp ]
   %i.jg = phi <4 x i8> [ %i.ij, %.loopexit ], [ %i.hx, %.loopexit.split-lp ]
-  store <4 x i8> %i.jg, ptr %i.hr, align 1
+  store <4 x i8> %i.jg, ptr %24, align 1
   store i8 %.lcssa208, ptr %i.hv, align 1
   store i8 %.lcssa193, ptr %12, align 8
   store ptr %.lcssa190, ptr %i.y, align 8
@@ -816,7 +827,7 @@ bb.ar:                                            ; preds = %_ZN7rocksdb6Statusa
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #27
   %i.jp = getelementptr inbounds nuw i8, ptr %.sroa.0111.0163, i64 176 ; 2 uses
   %i.jq = icmp eq ptr %i.jp, %i.ho
-  br i1 %i.jq, label %..critedge82_crit_edge, label %.peel.next, !llvm.loop !887
+  br i1 %i.jq, label %..critedge82_crit_edge.loopexit, label %.peel.next, !llvm.loop !887
 
 bb.as:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit97, %bb.ao
   %.pn69.pn = phi { ptr, i32 } [ %.pn69, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit97 ], [ %lpad.phi233, %bb.ao ]
@@ -827,11 +838,24 @@ bb.at:                                            ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #27
   br label %.critedge80
 
-..critedge82_crit_edge:                           ; preds = %bb.ar, %bb.aj
-  %.lcssa214 = phi i8 [ %i.ia, %bb.aj ], [ %i.im, %bb.ar ]
-  %.lcssa212 = phi ptr [ %i.ib, %bb.aj ], [ %i.in, %bb.ar ]
-  %27 = phi <4 x i8> [ %i.hz, %bb.aj ], [ %i.il, %bb.ar ]
-  store <4 x i8> %27, ptr %i.hr, align 1
+..critedge82_crit_edge.loopexit:                  ; preds = %bb.ar
+  %31 = extractelement <4 x i8> %i.il, i64 0
+  %32 = extractelement <4 x i8> %i.il, i64 1
+  %33 = extractelement <4 x i8> %i.il, i64 2
+  %34 = extractelement <4 x i8> %i.il, i64 3
+  br label %..critedge82_crit_edge
+
+..critedge82_crit_edge:                           ; preds = %..critedge82_crit_edge.loopexit, %bb.aj
+  %.lcssa222 = phi i8 [ %25, %bb.aj ], [ %31, %..critedge82_crit_edge.loopexit ]
+  %.lcssa220 = phi i8 [ %26, %bb.aj ], [ %32, %..critedge82_crit_edge.loopexit ]
+  %.lcssa218 = phi i8 [ %i.id, %bb.aj ], [ %33, %..critedge82_crit_edge.loopexit ]
+  %.lcssa216 = phi i8 [ %27, %bb.aj ], [ %34, %..critedge82_crit_edge.loopexit ]
+  %.lcssa214 = phi i8 [ %i.ia, %bb.aj ], [ %i.im, %..critedge82_crit_edge.loopexit ]
+  %.lcssa212 = phi ptr [ %i.ib, %bb.aj ], [ %i.in, %..critedge82_crit_edge.loopexit ]
+  store i8 %.lcssa222, ptr %24, align 1
+  store i8 %.lcssa220, ptr %i.hq, align 2
+  store i8 %.lcssa218, ptr %i.hr, align 1
+  store i8 %.lcssa216, ptr %i.ht, align 4
   store i8 %.lcssa214, ptr %i.hv, align 1
   br label %.critedge82
 

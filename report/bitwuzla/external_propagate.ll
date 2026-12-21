@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 760
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 712
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 976
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1088 ; 5 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1088 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1104 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 4032 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 528
@@ -242,8 +242,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ad, label %bb.g, label %.thread
 
 bb.g:                                             ; preds = %bb.f
-  %i.ae = load <2 x ptr>, ptr %i.k, align 8, !tbaa !194
-  %4 = load ptr, ptr %i.k, align 8, !tbaa !170    ; 2 uses
+  %i.ae = load <2 x ptr>, ptr %i.k, align 8, !tbaa !194 ; 2 uses
   %i.af = load ptr, ptr %i.l, align 8, !tbaa !196
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.k, i8 0, i64 24, i1 false), !tbaa !194
   %i.ag = load i64, ptr %i.m, align 8, !tbaa !201
@@ -261,6 +260,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   %i.an = landingpad { ptr, i32 }
           cleanup
+  %4 = extractelement <2 x ptr> %i.ae, i64 0      ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %4, null
   br i1 %.not.i.i.i.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit.i, label %bb.i
 

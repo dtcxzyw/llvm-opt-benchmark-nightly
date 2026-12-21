@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %i.a, i8 0, i64 64, i1 false), !annotation !9
   %spec.store.select = tail call i32 @llvm.umin.i32(i32 %i.n, i32 6) ; 2 uses
   %i.p = shl nuw nsw i32 1, %spec.store.select
-  %i.q = zext nneg i32 %i.p to i64                ; 5 uses
+  %i.q = zext nneg i32 %i.p to i64                ; 6 uses
   %i.r = add nuw nsw i64 %i.q, 4294967295
   %i.s = getelementptr inbounds nuw i8, ptr %i.d, i64 64
   store i32 1, ptr %i.s, align 8
@@ -217,38 +217,35 @@ bb.c:                                             ; preds = %bb.b
   store i64 %i.f, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 48 ; 8 uses
   store i64 %i.h, ptr %i.x, align 8
-  %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 56 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 56 ; 4 uses
   store i64 %i.j, ptr %i.y, align 8
   %i.z = zext nneg i32 %spec.store.select to i64
   %i.aa = lshr i64 %i.f, %i.z                     ; 2 uses
   %.not100 = icmp eq i64 %i.aa, 0
-  br i1 %.not100, label %._crit_edge, label %.lr.ph.preheader
+  br i1 %.not100, label %._crit_edge, label %.lr.ph
 
-.lr.ph.preheader:                                 ; preds = %bb.c
-  %2 = insertelement <2 x i64> poison, i64 %i.q, i64 0
-  %3 = shufflevector <2 x i64> %2, <2 x i64> poison, <2 x i32> zeroinitializer
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
-  %i.ab = phi i64 [ %6, %.lr.ph ], [ %i.j, %.lr.ph.preheader ]
-  %.099 = phi i32 [ %i.af, %.lr.ph ], [ 0, %.lr.ph.preheader ]
+.lr.ph:                                           ; preds = %bb.c, %.lr.ph
+  %i.ab = phi i64 [ %3, %.lr.ph ], [ %i.j, %bb.c ]
+  %.099 = phi i32 [ %i.af, %.lr.ph ], [ 0, %bb.c ]
   call void @physical_memory_read(i64 noundef %i.ab, ptr noundef nonnull %i.a, i64 noundef %i.q) #6
   %i.ac = load i64, ptr %i.x, align 8
   call void @physical_memory_write(i64 noundef %i.ac, ptr noundef nonnull %i.a, i64 noundef %i.q) #6
-  %4 = load <2 x i64>, ptr %i.x, align 8
-  %5 = add <2 x i64> %4, %3                       ; 2 uses
-  store <2 x i64> %5, ptr %i.x, align 8
+  %2 = load i64, ptr %i.y, align 8
+  %3 = add i64 %2, %i.q                           ; 3 uses
+  store i64 %3, ptr %i.y, align 8
+  %4 = load i64, ptr %i.x, align 8
+  %5 = add i64 %4, %i.q
+  store i64 %5, ptr %i.x, align 8
   %i.ad = load i64, ptr %i.w, align 8
   %i.ae = sub i64 %i.ad, %i.q
   store i64 %i.ae, ptr %i.w, align 8
   %i.af = add i32 %.099, 1                        ; 2 uses
   %i.ag = sext i32 %i.af to i64
   %i.ah = icmp ugt i64 %i.aa, %i.ag
-  %6 = extractelement <2 x i64> %5, i64 1         ; 2 uses
   br i1 %i.ah, label %.lr.ph, label %._crit_edge, !llvm.loop !8
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.c
-  %i.ai = phi i64 [ %i.j, %bb.c ], [ %6, %.lr.ph ]
+  %i.ai = phi i64 [ %i.j, %bb.c ], [ %3, %.lr.ph ]
   %i.aj = and i64 %i.f, 4294967295
   %i.ak = and i64 %i.aj, %i.r                     ; 5 uses
   %.not97 = icmp eq i64 %i.ak, 0

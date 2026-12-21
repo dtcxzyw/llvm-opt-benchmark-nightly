@@ -204,10 +204,8 @@ bb.cz:                                            ; preds = %bb.cq
           to label %bb.da unwind label %bb.de
 
 bb.da:                                            ; preds = %bb.cz
-  %17 = icmp sge i32 %.14356, %i.t
-  %or.cond.not = icmp ugt i32 %1, 19
-  %or.cond = or i1 %or.cond.not, %17
-  br i1 %or.cond, label %bb.dk, label %bb.db
+  %.not699 = icmp slt i32 %.14356, %i.t
+  br i1 %.not699, label %bb.db, label %bb.dk
 
 bb.db:                                            ; preds = %bb.da
   store i32 %i.l, ptr %i.ax, align 8, !tbaa !59

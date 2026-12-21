@@ -205,8 +205,8 @@ bb.a:
   %i.fg = alloca [24 x i8], align 8               ; 4 uses
   %i.fh = alloca [16 x i8], align 8               ; 5 uses
   %i.fi = alloca [24 x i8], align 8               ; 9 uses
-  %i.fj = alloca [24 x i8], align 8               ; 6 uses
-  %i.fk = alloca [16 x i8], align 16              ; 7 uses
+  %i.fj = alloca [24 x i8], align 8               ; 7 uses
+  %i.fk = alloca [16 x i8], align 8               ; 8 uses
   %i.fl = alloca [56 x i8], align 8               ; 7 uses
   %i.fm = alloca [16 x i8], align 8               ; 5 uses
   %i.fn = alloca [16 x i8], align 8               ; 5 uses
@@ -609,6 +609,8 @@ _ZN4rhai6parser9eat_token17h748fc12e2bd8feeaE.exit148.i: ; preds = %bb.kf
   %.sroa.612.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.fi, i64 20
   %.sroa.612.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.fi, i64 22
   %i.akf = getelementptr inbounds nuw i8, ptr %i.fj, i64 8
+  %.sroa.41720.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fj, i64 16
+  %.sroa.41718.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fk, i64 8
   %.sroa.4.0..sroa_idx.i840 = getelementptr inbounds nuw i8, ptr %i.fe, i64 8
   %i.akg = getelementptr inbounds nuw i8, ptr %i.fe, i64 16
   %.sroa.4.0..sroa_idx.i.i845 = getelementptr inbounds nuw i8, ptr %i.ej, i64 4
@@ -1011,12 +1013,14 @@ bb.mv:                                            ; preds = %bb.mq
 bb.mw:                                            ; preds = %bb.mv
   %i.anh = load i64, ptr %i.fj, align 8, !range !72, !noalias !43523, !noundef !64
   %i.ani = trunc nuw i64 %i.anh to i1
-  %5 = load <2 x i64>, ptr %i.akf, align 8, !noalias !43523 ; 3 uses
+  %.sroa.01715.0.copyload = load i64, ptr %i.akf, align 8, !noalias !43523 ; 2 uses
+  %.sroa.41716.0.copyload = load i64, ptr %.sroa.41720.0..sroa_idx, align 8, !noalias !43523 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fj), !noalias !43523
-  br i1 %i.ani, label %.loopexit4023.loopexit, label %bb.mx
+  br i1 %i.ani, label %.loopexit4023, label %bb.mx
 
 bb.mx:                                            ; preds = %bb.mw
-  store <2 x i64> %5, ptr %i.fk, align 16, !noalias !43523
+  store i64 %.sroa.01715.0.copyload, ptr %i.fk, align 8, !noalias !43523
+  store i64 %.sroa.41716.0.copyload, ptr %.sroa.41718.0..sroa_idx, align 8, !noalias !43523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fh), !noalias !43523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fg), !noalias !43523
   invoke fastcc void @"_ZN75_$LT$smartstring..SmartString$LT$Mode$GT$$u20$as$u20$core..clone..Clone$GT$5clone17he46ba88336015572E"(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.fg, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.gy)
@@ -1051,7 +1055,7 @@ bb.na:                                            ; preds = %bb.mz
 bb.nb:                                            ; preds = %"_ZN4core3ptr78drop_in_place$LT$core..option..Option$LT$rhai..types..dynamic..Dynamic$GT$$GT$17hdf0e05376a644c8bE.exit"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ff), !noalias !43523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fe), !noalias !43523
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.akg, ptr noundef nonnull align 16 dereferenceable(16) %i.fk, i64 16, i1 false), !noalias !43523
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.akg, ptr noundef nonnull align 8 dereferenceable(16) %i.fk, i64 16, i1 false), !noalias !43523
   store ptr %i.anl, ptr %i.fe, align 8, !noalias !43523
   store <2 x i16> %i.amf, ptr %.sroa.4.0..sroa_idx.i840, align 8, !noalias !43523
   invoke fastcc void @"_ZN8smallvec17SmallVec$LT$A$GT$4push17h6ab1f4df851e8d01E"(ptr noalias noundef align 8 dereferenceable(104) %i.he, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.fe)
@@ -1319,14 +1323,9 @@ bb.of:                                            ; preds = %bb.na, %"_ZN4core3p
   invoke void @"_ZN4core3ptr42drop_in_place$LT$rhai..ast..expr..Expr$GT$17h95304b11a9a8ee5eE"(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.fk) #72
           to label %.thread1977 unwind label %bb.lc, !noalias !43524, !inline_history !43033
 
-.loopexit4023.loopexit:                           ; preds = %bb.mw
-  %6 = extractelement <2 x i64> %5, i64 1
-  %7 = extractelement <2 x i64> %5, i64 0
-  br label %.loopexit4023
-
-.loopexit4023:                                    ; preds = %.loopexit4023.loopexit, %bb.mu
-  %.sroa.22.sroa.25.10.in.in = phi i64 [ %.sroa.5.sroa.0.0.copyload56.i, %bb.mu ], [ %7, %.loopexit4023.loopexit ]
-  %.sroa.44.10 = phi i64 [ %.sroa.5.sroa.6.0.copyload59.i, %bb.mu ], [ %6, %.loopexit4023.loopexit ]
+.loopexit4023:                                    ; preds = %bb.mw, %bb.mu
+  %.sroa.22.sroa.25.10.in.in = phi i64 [ %.sroa.5.sroa.0.0.copyload56.i, %bb.mu ], [ %.sroa.01715.0.copyload, %bb.mw ]
+  %.sroa.44.10 = phi i64 [ %.sroa.5.sroa.6.0.copyload59.i, %bb.mu ], [ %.sroa.41716.0.copyload, %bb.mw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fk), !noalias !43523
   br label %bb.og
 

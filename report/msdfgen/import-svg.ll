@@ -86,12 +86,10 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
-  %.sroa.28.0 = phi double [ 0.000000e+00, %bb.a ], [ %16, %.backedge ]
-  %.sroa.0314.0 = phi double [ 0.000000e+00, %bb.a ], [ %15, %.backedge ]
   %.0358 = phi i8 [ 0, %bb.a ], [ %.2360571, %.backedge ]
   %.0 = phi ptr [ %1, %bb.a ], [ %.2530, %.backedge ] ; 2 uses
   %.0152 = phi i1 [ false, %bb.a ], [ %.1153, %.backedge ]
-  %i.ad = phi <2 x double> [ zeroinitializer, %bb.a ], [ %i.tt, %.backedge ]
+  %i.ad = phi <2 x double> [ zeroinitializer, %bb.a ], [ %i.tt, %.backedge ] ; 3 uses
   br i1 %.0152, label %.critedge, label %.preheader441
 
 .preheader441:                                    ; preds = %bb.b, %.critedge.i.i
@@ -128,6 +126,8 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit:           ; preds = %bb.c
   %i.aj = call noundef nonnull align 8 dereferenceable(24) ptr @_ZN7msdfgen5Shape10addContourEv(ptr noundef nonnull align 8 dereferenceable(25) %0) ; 14 uses
   %i.ak = load i8, ptr %.1, align 1, !tbaa !11    ; 2 uses
   %.not736 = icmp eq i8 %i.ak, 0
+  %13 = extractelement <2 x double> %i.ad, i64 0
+  %14 = extractelement <2 x double> %i.ad, i64 1
   br i1 %.not736, label %.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.critedge, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283
@@ -136,12 +136,10 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit:           ; preds = %bb.c
   %.0155745 = phi i1 [ %i.tm, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ true, %.critedge ] ; 3 uses
   %.2744 = phi ptr [ %.65, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %.1, %.critedge ] ; 11 uses
   %.2360743 = phi i8 [ %.5363, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %.1359, %.critedge ] ; 24 uses
-  %.sroa.0289.0742 = phi double [ %14, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
-  %.sroa.43.0741 = phi double [ %13, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ 0.000000e+00, %.critedge ]
   %i.am = phi <2 x double> [ %i.tg, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ %i.ad, %.critedge ] ; 34 uses
   %i.an = phi <2 x double> [ %i.th, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 13 uses
   %i.ao = phi <2 x double> [ %i.ti, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 9 uses
-  %i.ap = phi <2 x double> [ %i.tg, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 8 uses
+  %i.ap = phi <2 x double> [ %i.tg, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 10 uses
   %i.aq = phi <2 x double> [ %i.tj, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ], [ zeroinitializer, %.critedge ] ; 11 uses
   switch i8 %.2360743, label %_ZN7msdfgenL12readNodeTypeERcRPKc.exit.thread [
     i8 77, label %bb.d
@@ -185,7 +183,7 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit:           ; preds = %bb.c
   br label %bb.g
 
 bb.d:                                             ; preds = %.lr.ph, %.lr.ph
-  br i1 %.0155745, label %.preheader, label %.loopexit.loopexit.split.loop.exit.a
+  br i1 %.0155745, label %.preheader, label %.loopexit.loopexit.split.loop.exit
 
 .preheader:                                       ; preds = %bb.d, %.critedge.i.i.i
   %i.ar = phi i8 [ %.pre1058, %.critedge.i.i.i ], [ %i.al, %bb.d ]
@@ -366,8 +364,9 @@ bb.l:                                             ; preds = %_ZN7msdfgenL14skipE
   %i.ct = select <2 x i1> %i.cq, <2 x double> %i.cr, <2 x double> %i.cs ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #12
   %i.cu = extractelement <2 x double> %i.am, i64 0
-  %i.cv = extractelement <2 x double> %i.ct, i64 1
-  %i.cw = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.co, double %i.cu, double %i.cv, double %.sroa.43.0741, i32 noundef 7)
+  %15 = extractelement <2 x double> %i.ct, i64 1
+  %i.cv = extractelement <2 x double> %i.ap, i64 0
+  %i.cw = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.co, double %i.cu, double %15, double %i.cv, i32 noundef 7)
   store ptr %i.cw, ptr %6, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %6)
           to label %bb.m unwind label %bb.n
@@ -419,8 +418,9 @@ bb.p:                                             ; preds = %_ZN7msdfgenL14skipE
   %i.dj = select <2 x i1> %i.dg, <2 x double> %i.dh, <2 x double> %i.di ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #12
   %i.dk = extractelement <2 x double> %i.am, i64 1
-  %i.dl = extractelement <2 x double> %i.dj, i64 0
-  %i.dm = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.dk, double %i.de, double %.sroa.0289.0742, double %i.dl, i32 noundef 7)
+  %16 = extractelement <2 x double> %i.dj, i64 0
+  %i.dl = extractelement <2 x double> %i.ap, i64 1
+  %i.dm = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %i.dk, double %i.de, double %i.dl, double %16, i32 noundef 7)
   store ptr %i.dm, ptr %7, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %7)
           to label %bb.q unwind label %bb.r
@@ -823,24 +823,25 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit283:        ; preds = %bb.bc, %bb.bc, %bb.
   %.5363 = phi i8 [ %spec.select, %bb.bd ], [ %.3361, %bb.bc ], [ %.3361, %bb.bc ], [ %.3361, %bb.bc ], [ %.3361, %bb.bc ] ; 2 uses
   %.65 = phi ptr [ %spec.select439, %bb.bd ], [ %.64, %bb.bc ], [ %.64, %bb.bc ], [ %.64, %bb.bc ], [ %.64, %bb.bc ] ; 2 uses
   %.not = icmp eq i8 %i.tq, 0
-  %13 = extractelement <2 x double> %i.tg, i64 0  ; 2 uses
-  %14 = extractelement <2 x double> %i.tg, i64 1  ; 2 uses
-  br i1 %.not, label %.loopexit, label %.lr.ph, !llvm.loop !34
+  br i1 %.not, label %.loopexit.loopexit.split.loop.exit.a, label %.lr.ph, !llvm.loop !34
 
-.loopexit.loopexit.split.loop.exit.a:             ; preds = %bb.d
-  %i.tr = extractelement <2 x double> %i.am, i64 0
-  %i.ts = extractelement <2 x double> %i.am, i64 1
+.loopexit.loopexit.split.loop.exit:               ; preds = %bb.d
+  %17 = extractelement <2 x double> %i.am, i64 0
+  %18 = extractelement <2 x double> %i.am, i64 1
   br label %.loopexit
 
-.loopexit:                                        ; preds = %.loopexit.loopexit.split.loop.exit.a, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283, %.critedge, %bb.f
-  %.sroa.28.1735 = phi double [ %i.bj, %bb.f ], [ %.sroa.28.0, %.critedge ], [ %i.tr, %.loopexit.loopexit.split.loop.exit.a ], [ %13, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
-  %.sroa.0314.1694 = phi double [ %i.bk, %bb.f ], [ %.sroa.0314.0, %.critedge ], [ %i.ts, %.loopexit.loopexit.split.loop.exit.a ], [ %14, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 2 uses
-  %.2360571 = phi i8 [ %.2360743, %bb.f ], [ %.1359, %.critedge ], [ %.2360743, %.loopexit.loopexit.split.loop.exit.a ], [ %.5363, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
-  %.2530 = phi ptr [ %.2744, %bb.f ], [ %.1, %.critedge ], [ %.2744, %.loopexit.loopexit.split.loop.exit.a ], [ %.65, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
-  %.1153 = phi i1 [ false, %bb.f ], [ false, %.critedge ], [ true, %.loopexit.loopexit.split.loop.exit.a ], [ false, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ]
-  %i.tt = phi <2 x double> [ %i.an, %bb.f ], [ zeroinitializer, %.critedge ], [ %i.an, %.loopexit.loopexit.split.loop.exit.a ], [ %i.th, %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283 ] ; 3 uses
-  %15 = extractelement <2 x double> %i.tt, i64 1  ; 3 uses
-  %16 = extractelement <2 x double> %i.tt, i64 0  ; 3 uses
+.loopexit.loopexit.split.loop.exit.a:             ; preds = %_ZN7msdfgenL12readNodeTypeERcRPKc.exit283
+  %i.tr = extractelement <2 x double> %i.tg, i64 0
+  %i.ts = extractelement <2 x double> %i.tg, i64 1
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit.split.loop.exit, %.loopexit.loopexit.split.loop.exit.a, %.critedge, %bb.f
+  %.sroa.28.1735 = phi double [ %i.bj, %bb.f ], [ %13, %.critedge ], [ %17, %.loopexit.loopexit.split.loop.exit ], [ %i.tr, %.loopexit.loopexit.split.loop.exit.a ] ; 2 uses
+  %.sroa.0314.1694 = phi double [ %i.bk, %bb.f ], [ %14, %.critedge ], [ %18, %.loopexit.loopexit.split.loop.exit ], [ %i.ts, %.loopexit.loopexit.split.loop.exit.a ] ; 2 uses
+  %.2360571 = phi i8 [ %.2360743, %bb.f ], [ %.1359, %.critedge ], [ %.2360743, %.loopexit.loopexit.split.loop.exit ], [ %.5363, %.loopexit.loopexit.split.loop.exit.a ]
+  %.2530 = phi ptr [ %.2744, %bb.f ], [ %.1, %.critedge ], [ %.2744, %.loopexit.loopexit.split.loop.exit ], [ %.65, %.loopexit.loopexit.split.loop.exit.a ]
+  %.1153 = phi i1 [ false, %bb.f ], [ false, %.critedge ], [ true, %.loopexit.loopexit.split.loop.exit ], [ false, %.loopexit.loopexit.split.loop.exit.a ]
+  %i.tt = phi <2 x double> [ %i.an, %bb.f ], [ zeroinitializer, %.critedge ], [ %i.an, %.loopexit.loopexit.split.loop.exit ], [ %i.th, %.loopexit.loopexit.split.loop.exit.a ] ; 3 uses
   %i.tu = load ptr, ptr %i.aj, align 8, !tbaa !39
   %i.tv = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 2 uses
   %i.tw = load ptr, ptr %i.tv, align 8, !tbaa !39 ; 2 uses
@@ -848,8 +849,10 @@ _ZN7msdfgenL12readNodeTypeERcRPKc.exit283:        ; preds = %bb.bc, %bb.bc, %bb.
   br i1 %i.tx, label %.backedge, label %bb.be
 
 bb.be:                                            ; preds = %.loopexit
-  %i.ty = fcmp une double %.sroa.0314.1694, %15
-  %i.tz = fcmp une double %.sroa.28.1735, %16
+  %19 = extractelement <2 x double> %i.tt, i64 1  ; 2 uses
+  %i.ty = fcmp une double %.sroa.0314.1694, %19
+  %20 = extractelement <2 x double> %i.tt, i64 0  ; 2 uses
+  %i.tz = fcmp une double %.sroa.28.1735, %20
   %i.ua = select i1 %i.ty, i1 true, i1 %i.tz
   br i1 %i.ua, label %bb.bf, label %.backedge
 
@@ -901,7 +904,7 @@ bb.bg:                                            ; preds = %bb.bf
 
 bb.bh:                                            ; preds = %bb.bf
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #12
-  %i.vk = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %.sroa.0314.1694, double %.sroa.28.1735, double %15, double %16, i32 noundef 7)
+  %i.vk = call noundef ptr @_ZN7msdfgen11EdgeSegment6createENS_7Vector2ES1_NS_9EdgeColorE(double %.sroa.0314.1694, double %.sroa.28.1735, double %19, double %20, i32 noundef 7)
   store ptr %i.vk, ptr %12, align 8, !tbaa !38
   invoke void @_ZN7msdfgen7Contour7addEdgeEONS_10EdgeHolderE(ptr noundef nonnull align 8 dereferenceable(24) %i.aj, ptr noundef nonnull align 8 dereferenceable(8) %12)
           to label %bb.bi unwind label %bb.bj

@@ -205,8 +205,7 @@ bb.fs:                                            ; preds = %bb.fr
   br label %bb.ft
 
 bb.ft:                                            ; preds = %.thread368, %bb.fs
-  %7 = add i32 %i.aa, -6
-  %or.cond9 = icmp ult i32 %7, -3
+  %or.cond9 = icmp ult i32 %i.aa, 3
   br i1 %or.cond9, label %.loopexit380.loopexit, label %.loopexit380
 
 .loopexit380.loopexit:                            ; preds = %bb.ft

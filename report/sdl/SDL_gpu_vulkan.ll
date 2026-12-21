@@ -205,7 +205,8 @@ bb.c:                                             ; preds = %bb.b, %._crit_edge
 
 bb.d:                                             ; preds = %.lr.ph210, %bb.p
   %indvars.iv222 = phi i64 [ 0, %.lr.ph210 ], [ %indvars.iv.next223, %bb.p ] ; 2 uses
-  %7 = phi <2 x i32> [ zeroinitializer, %.lr.ph210 ], [ %12, %bb.p ] ; 2 uses
+  %.0164207 = phi i32 [ 0, %.lr.ph210 ], [ %.1165, %bb.p ] ; 2 uses
+  %.0166206 = phi i32 [ 0, %.lr.ph210 ], [ %.1167, %bb.p ] ; 2 uses
   %i.bb = getelementptr inbounds nuw [64 x i8], ptr %1, i64 %indvars.iv222 ; 9 uses
   %i.bc = load ptr, ptr %i.bb, align 8            ; 2 uses
   %i.bd = load i32, ptr %i.bc, align 8
@@ -286,13 +287,17 @@ bb.j:                                             ; preds = %bb.i, %._crit_edge2
 
 VULKAN_INTERNAL_TrackTexture.exit:                ; preds = %bb.h, %bb.j
   %i.cs = getelementptr inbounds nuw i8, ptr %i.bb, i64 36
-  %i.ct = load i32, ptr %i.cs, align 4
-  %8 = add <2 x i32> %7, splat (i32 1)
-  %9 = add i32 %i.ct, -2
-  %10 = icmp ult i32 %9, 2
-  br i1 %10, label %bb.k, label %bb.p
+  %i.ct = load i32, ptr %i.cs, align 4            ; 2 uses
+  %7 = icmp eq i32 %i.ct, 2
+  br i1 %7, label %bb.k, label %8
 
-bb.k:                                             ; preds = %VULKAN_INTERNAL_TrackTexture.exit
+8:                                                ; preds = %VULKAN_INTERNAL_TrackTexture.exit
+  %9 = add i32 %.0166206, 1
+  %10 = add i32 %.0164207, 1
+  %11 = icmp eq i32 %i.ct, 3
+  br i1 %11, label %bb.k, label %bb.p
+
+bb.k:                                             ; preds = %8, %VULKAN_INTERNAL_TrackTexture.exit
   %i.cu = getelementptr inbounds nuw i8, ptr %i.bb, i64 40
   %i.cv = load ptr, ptr %i.cu, align 8
   %i.cw = getelementptr inbounds nuw i8, ptr %i.bb, i64 52
@@ -363,23 +368,23 @@ bb.o:                                             ; preds = %bb.n, %._crit_edge2
   br label %VULKAN_INTERNAL_TrackTexture.exit187
 
 VULKAN_INTERNAL_TrackTexture.exit187:             ; preds = %bb.m, %bb.o
-  %11 = add <2 x i32> %7, splat (i32 2)
+  %12 = add i32 %.0164207, 2
+  %13 = add i32 %.0166206, 2
   br label %bb.p
 
-bb.p:                                             ; preds = %VULKAN_INTERNAL_TrackTexture.exit, %VULKAN_INTERNAL_TrackTexture.exit187
-  %12 = phi <2 x i32> [ %11, %VULKAN_INTERNAL_TrackTexture.exit187 ], [ %8, %VULKAN_INTERNAL_TrackTexture.exit ] ; 3 uses
+bb.p:                                             ; preds = %VULKAN_INTERNAL_TrackTexture.exit187, %8
+  %.1167 = phi i32 [ %13, %VULKAN_INTERNAL_TrackTexture.exit187 ], [ %9, %8 ] ; 2 uses
+  %.1165 = phi i32 [ %12, %VULKAN_INTERNAL_TrackTexture.exit187 ], [ %10, %8 ] ; 2 uses
   %indvars.iv.next223 = add nuw nsw i64 %indvars.iv222, 1 ; 2 uses
   %exitcond226.not = icmp eq i64 %indvars.iv.next223, %wide.trip.count225
   br i1 %exitcond226.not, label %._crit_edge211.loopexit, label %bb.d, !llvm.loop !97
 
 ._crit_edge211.loopexit:                          ; preds = %bb.p
-  %13 = extractelement <2 x i32> %12, i64 1
-  %i.ei = zext i32 %13 to i64
-  %14 = extractelement <2 x i32> %12, i64 0
+  %i.ei = zext i32 %.1165 to i64
   br label %._crit_edge211
 
 ._crit_edge211:                                   ; preds = %._crit_edge211.loopexit, %bb.c
-  %.0166.lcssa = phi i32 [ 0, %bb.c ], [ %14, %._crit_edge211.loopexit ] ; 2 uses
+  %.0166.lcssa = phi i32 [ 0, %bb.c ], [ %.1167, %._crit_edge211.loopexit ] ; 2 uses
   %.0164.lcssa = phi i64 [ 0, %bb.c ], [ %i.ei, %._crit_edge211.loopexit ]
   br i1 %.not, label %.split, label %.split170
 

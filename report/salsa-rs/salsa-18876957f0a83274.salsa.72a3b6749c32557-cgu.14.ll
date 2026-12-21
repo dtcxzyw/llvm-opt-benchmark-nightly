@@ -204,7 +204,7 @@ bb.x:                                             ; preds = %bb.v, %bb.w
 define void @_RNvNtCsC8CapfvpQ1_5salsa8function32collect_minimum_serialized_edges(ptr noundef nonnull %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(48) %1, ptr noundef nonnull align 8 %2, ptr noalias nofree noundef readonly align 4 captures(address) dead_on_return dereferenceable(12) %3, ptr noalias noundef align 8 dereferenceable(56) %4, ptr noalias noundef align 8 dereferenceable(32) %5) unnamed_addr #0 !guid !472 {
 bb.a:
   %i.a = alloca [12 x i8], align 4                ; 8 uses
-  %i.b = alloca [12 x i8], align 8                ; 14 uses
+  %i.b = alloca [12 x i8], align 8                ; 13 uses
   %i.c = alloca [32 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 8 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
@@ -269,7 +269,6 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8, !nonnull !8, !noundef !8 ; 3 uses
   %i.t = trunc nuw i64 %.sroa.0.0.copyload to i1
-  %.sroa.11.4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %.sroa.12.4..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
@@ -333,13 +332,12 @@ bb.i:                                             ; preds = %bb.h
   %.sroa.4.025 = phi ptr [ %i.ar, %.backedge ], [ %.sroa.4.0.copyload, %.split ] ; 3 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.sroa.4.025, i64 8 ; 2 uses
   %i.as = getelementptr inbounds nuw i8, ptr %.sroa.4.025, i64 4
-  %i.at = load i32, ptr %i.as, align 4, !noalias !474, !noundef !8 ; 2 uses
-  %6 = and i32 %i.at, 1048575
+  %i.at = load i32, ptr %i.as, align 4, !noalias !474, !noundef !8
+  %6 = load <2 x i32>, ptr %.sroa.4.025, align 4, !noalias !473 ; 2 uses
   %i.au = lshr i32 %i.at, 20                      ; 2 uses
-  %.sroa.8.1.ph = load i32, ptr %.sroa.4.025, align 4, !noalias !473 ; 2 uses
+  %7 = and <2 x i32> %6, <i32 -1, i32 1048575>
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i32 %.sroa.8.1.ph, ptr %i.b, align 8
-  store i32 %6, ptr %.sroa.11.4..sroa_idx, align 4
+  store <2 x i32> %7, ptr %i.b, align 8
   store i32 %i.au, ptr %.sroa.12.4..sroa_idx, align 8
   %i.av = call noundef zeroext i1 @_RINvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB6_7HashMapNtNtCsC8CapfvpQ1_5salsa11zalsa_local9QueryEdgeuINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCs3CTDFEpwZhE_10rustc_hash8FxHasherEE12contains_keyBO_EBS_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %5, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(12) %i.b)
   br i1 %i.av, label %.backedge, label %bb.k
@@ -358,7 +356,8 @@ bb.k:                                             ; preds = %.lr.ph
   br i1 %i.ay, label %.backedge, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.az = icmp ne i32 %.sroa.8.1.ph, -1
+  %8 = extractelement <2 x i32> %6, i64 0
+  %i.az = icmp ne i32 %8, -1
   call void @llvm.assume(i1 %i.az)
   %i.ba = zext nneg i32 %i.au to i64              ; 3 uses
   %i.bb = load i64, ptr %i.u, align 8, !noundef !8 ; 2 uses

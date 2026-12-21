@@ -205,8 +205,9 @@ bb.bk:                                            ; preds = %bb.bj
 .thread756:                                       ; preds = %bb.bj, %bb.bk, %bb.bi, %.preheader853
   %.1275808 = phi i32 [ %.1273.ph, %bb.bk ], [ 0, %.preheader853 ], [ %.1273.ph, %bb.bi ], [ %.1273.ph, %bb.bj ] ; 8 uses
   %.sroa.0117.1 = phi i32 [ 1, %bb.bk ], [ 0, %.preheader853 ], [ 0, %bb.bi ], [ 0, %bb.bj ] ; 4 uses
-  %.sroa.12.1.a = phi i32 [ 12, %bb.bk ], [ 8, %.preheader853 ], [ 8, %bb.bi ], [ 8, %bb.bj ] ; 5 uses
-  %10 = phi <4 x i32> [ <i32 3, i32 0, i32 4, i32 4>, %bb.bk ], [ <i32 2, i32 0, i32 4, i32 0>, %.preheader853 ], [ <i32 2, i32 0, i32 4, i32 0>, %bb.bi ], [ <i32 2, i32 0, i32 4, i32 0>, %bb.bj ] ; 5 uses
+  %.sroa.11.1 = phi i32 [ 4, %bb.bk ], [ 0, %.preheader853 ], [ 0, %bb.bi ], [ 0, %bb.bj ] ; 5 uses
+  %.sroa.12.1.a = phi i32 [ 3, %bb.bk ], [ 2, %.preheader853 ], [ 2, %bb.bi ], [ 2, %bb.bj ] ; 4 uses
+  %.sroa.12.1 = phi i32 [ 12, %bb.bk ], [ 8, %.preheader853 ], [ 8, %bb.bi ], [ 8, %bb.bj ] ; 5 uses
   br i1 %or.cond359, label %.critedge.jt8.1, label %.thread756.1
 
 .critedge.jt8.1:                                  ; preds = %.thread756
@@ -225,13 +226,13 @@ bb.bm:                                            ; preds = %bb.bl
   br i1 %.not356.jt8.1, label %.thread756.1, label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm
-  %11 = or <4 x i32> %10, <i32 0, i32 0, i32 0, i32 1>
-  %i.jz = or i32 %.sroa.12.1.a, 1
+  %10 = or i32 %.sroa.11.1, 1
+  %i.jz = or i32 %.sroa.12.1, 1
   br label %.thread756.1
 
 .thread756.1:                                     ; preds = %bb.bn, %bb.bm, %bb.bl, %.critedge.jt8.1, %.thread756
-  %.sroa.12.1.1.a = phi i32 [ %i.jz, %bb.bn ], [ %.sroa.12.1.a, %.critedge.jt8.1 ], [ %.sroa.12.1.a, %bb.bl ], [ %.sroa.12.1.a, %bb.bm ], [ %.sroa.12.1.a, %.thread756 ] ; 4 uses
-  %12 = phi <4 x i32> [ %11, %bb.bn ], [ %10, %.critedge.jt8.1 ], [ %10, %bb.bl ], [ %10, %bb.bm ], [ %10, %.thread756 ] ; 4 uses
+  %.sroa.12.1.1.a = phi i32 [ %10, %bb.bn ], [ %.sroa.11.1, %.critedge.jt8.1 ], [ %.sroa.11.1, %bb.bl ], [ %.sroa.11.1, %bb.bm ], [ %.sroa.11.1, %.thread756 ] ; 4 uses
+  %.sroa.12.1.1 = phi i32 [ %i.jz, %bb.bn ], [ %.sroa.12.1, %.critedge.jt8.1 ], [ %.sroa.12.1, %bb.bl ], [ %.sroa.12.1, %bb.bm ], [ %.sroa.12.1, %.thread756 ] ; 4 uses
   %.not344.2 = icmp eq i32 %.2259, -1
   br i1 %.not344.2, label %.thread756.2, label %bb.bo
 
@@ -285,14 +286,16 @@ bb.br:                                            ; preds = %bb.bq
   br i1 %.not356.2, label %.thread756.2, label %bb.bs
 
 bb.bs:                                            ; preds = %bb.br
-  %13 = or <4 x i32> %12, <i32 0, i32 1, i32 1, i32 2>
-  %i.kz = or i32 %.sroa.12.1.1.a, 2
+  %11 = or i32 %.sroa.12.1.1.a, 2
+  %i.kz = or i32 %.sroa.12.1.1, 2
   br label %.thread756.2
 
 .thread756.2:                                     ; preds = %.thread756.1, %bb.bq, %bb.br, %bb.bs
   %.1275808.2 = phi i32 [ %.1275.ph.2, %bb.br ], [ %.1275.ph.2, %bb.bs ], [ %.1275.ph.2, %bb.bq ], [ %.1275808, %.thread756.1 ] ; 4 uses
-  %.sroa.12.1.2 = phi i32 [ %.sroa.12.1.1.a, %bb.br ], [ %i.kz, %bb.bs ], [ %.sroa.12.1.1.a, %bb.bq ], [ %.sroa.12.1.1.a, %.thread756.1 ] ; 4 uses
-  %14 = phi <4 x i32> [ %12, %bb.br ], [ %13, %bb.bs ], [ %12, %bb.bq ], [ %12, %.thread756.1 ] ; 5 uses
+  %.sroa.11.1.2 = phi i32 [ %.sroa.12.1.1.a, %bb.br ], [ %11, %bb.bs ], [ %.sroa.12.1.1.a, %bb.bq ], [ %.sroa.12.1.1.a, %.thread756.1 ] ; 4 uses
+  %.sroa.18.1.2 = phi i32 [ 0, %bb.br ], [ 1, %bb.bs ], [ 0, %bb.bq ], [ 0, %.thread756.1 ] ; 5 uses
+  %.sroa.12.1.2 = phi i32 [ %.sroa.12.1.1, %bb.br ], [ %i.kz, %bb.bs ], [ %.sroa.12.1.1, %bb.bq ], [ %.sroa.12.1.1, %.thread756.1 ] ; 4 uses
+  %.sroa.20.1.2 = phi i32 [ 4, %bb.br ], [ 5, %bb.bs ], [ 4, %bb.bq ], [ 4, %.thread756.1 ] ; 5 uses
   br i1 %or.cond361, label %.critedge.jt6.3, label %.thread756.3
 
 .critedge.jt6.3:                                  ; preds = %.thread756.2
@@ -311,11 +314,13 @@ bb.bu:                                            ; preds = %bb.bt
   br i1 %.not356.jt6.3, label %.thread756.3, label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bu
-  %15 = or <4 x i32> %14, <i32 0, i32 2, i32 2, i32 0>
+  %12 = or i32 %.sroa.18.1.2, 2
+  %13 = or i32 %.sroa.20.1.2, 2
   br label %.thread756.3
 
 .thread756.3:                                     ; preds = %bb.bv, %bb.bu, %bb.bt, %.critedge.jt6.3, %.thread756.2
-  %16 = phi <4 x i32> [ %15, %bb.bv ], [ %14, %bb.bt ], [ %14, %bb.bu ], [ %14, %.thread756.2 ], [ %14, %.critedge.jt6.3 ] ; 4 uses
+  %.sroa.18.1.3 = phi i32 [ %12, %bb.bv ], [ %.sroa.18.1.2, %bb.bt ], [ %.sroa.18.1.2, %bb.bu ], [ %.sroa.18.1.2, %.thread756.2 ], [ %.sroa.18.1.2, %.critedge.jt6.3 ] ; 4 uses
+  %.sroa.20.1.3 = phi i32 [ %13, %bb.bv ], [ %.sroa.20.1.2, %bb.bt ], [ %.sroa.20.1.2, %bb.bu ], [ %.sroa.20.1.2, %.thread756.2 ], [ %.sroa.20.1.2, %.critedge.jt6.3 ] ; 4 uses
   %.not344.4 = icmp eq i32 %.4261, -1
   br i1 %.not344.4, label %.thread756.4, label %bb.bw
 
@@ -373,14 +378,17 @@ bb.ca:                                            ; preds = %bb.bz
   br i1 %.not356.4, label %.thread756.4, label %bb.cb
 
 bb.cb:                                            ; preds = %bb.ca
-  %17 = or <4 x i32> %16, <i32 0, i32 8, i32 8, i32 0>
+  %14 = or i32 %.sroa.18.1.3, 8
+  %15 = or i32 %.sroa.20.1.3, 8
   br label %.thread756.4
 
 .thread756.4:                                     ; preds = %.thread756.3, %bb.bz, %bb.ca, %bb.cb
   %.1273810.4 = phi i32 [ %.1273.ph.4, %bb.ca ], [ %.1273.ph.4, %bb.bz ], [ %.1275808, %.thread756.3 ], [ %.1273.ph.4, %bb.cb ]
   %.1275808.4 = phi i32 [ %.1275.ph.4, %bb.ca ], [ %.1275.ph.4, %bb.bz ], [ %.1275808.2, %.thread756.3 ], [ %.1275.ph.4, %bb.cb ] ; 4 uses
-  %18 = phi <4 x i32> [ %16, %bb.ca ], [ %16, %bb.bz ], [ %16, %.thread756.3 ], [ %17, %bb.cb ] ; 4 uses
-  %19 = phi <2 x i32> [ <i32 0, i32 1>, %bb.ca ], [ <i32 0, i32 1>, %bb.bz ], [ <i32 0, i32 1>, %.thread756.3 ], [ <i32 2, i32 3>, %bb.cb ] ; 5 uses
+  %.sroa.18.1.4 = phi i32 [ %.sroa.18.1.3, %bb.ca ], [ %.sroa.18.1.3, %bb.bz ], [ %.sroa.18.1.3, %.thread756.3 ], [ %14, %bb.cb ] ; 4 uses
+  %.sroa.25.1.4 = phi i32 [ 0, %bb.ca ], [ 0, %bb.bz ], [ 0, %.thread756.3 ], [ 2, %bb.cb ] ; 5 uses
+  %.sroa.20.1.4 = phi i32 [ %.sroa.20.1.3, %bb.ca ], [ %.sroa.20.1.3, %bb.bz ], [ %.sroa.20.1.3, %.thread756.3 ], [ %15, %bb.cb ] ; 4 uses
+  %.sroa.28.1.4 = phi i32 [ 1, %bb.ca ], [ 1, %bb.bz ], [ 1, %.thread756.3 ], [ 3, %bb.cb ] ; 5 uses
   br i1 %or.cond, label %.critedge.jt0.5, label %.thread756.5
 
 .critedge.jt0.5:                                  ; preds = %.thread756.4
@@ -399,11 +407,13 @@ bb.cd:                                            ; preds = %bb.cc
   br i1 %.not356.jt0.5, label %.thread756.5, label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cd
-  %20 = or <2 x i32> %19, splat (i32 8)
+  %16 = or i32 %.sroa.25.1.4, 8
+  %17 = or i32 %.sroa.28.1.4, 8
   br label %.thread756.5
 
 .thread756.5:                                     ; preds = %bb.ce, %bb.cd, %bb.cc, %.critedge.jt0.5, %.thread756.4
-  %21 = phi <2 x i32> [ %19, %.critedge.jt0.5 ], [ %20, %bb.ce ], [ %19, %.thread756.4 ], [ %19, %bb.cc ], [ %19, %bb.cd ] ; 4 uses
+  %.sroa.25.1.5 = phi i32 [ %.sroa.25.1.4, %.critedge.jt0.5 ], [ %16, %bb.ce ], [ %.sroa.25.1.4, %.thread756.4 ], [ %.sroa.25.1.4, %bb.cc ], [ %.sroa.25.1.4, %bb.cd ] ; 4 uses
+  %.sroa.28.1.5 = phi i32 [ %.sroa.28.1.4, %.critedge.jt0.5 ], [ %17, %bb.ce ], [ %.sroa.28.1.4, %.thread756.4 ], [ %.sroa.28.1.4, %bb.cc ], [ %.sroa.28.1.4, %bb.cd ] ; 4 uses
   %.not344.6 = icmp eq i32 %.6263, -1
   br i1 %.not344.6, label %.thread756.6, label %bb.cf
 
@@ -457,16 +467,18 @@ bb.ci:                                            ; preds = %bb.ch
   br i1 %.not356.6, label %.thread756.6, label %bb.cj
 
 bb.cj:                                            ; preds = %bb.ci
-  %22 = or <2 x i32> %21, splat (i32 4)
+  %18 = or i32 %.sroa.25.1.5, 4
+  %19 = or i32 %.sroa.28.1.5, 4
   %i.ng = or i32 %.sroa.0117.1, 8
-  %23 = or <4 x i32> %18, <i32 8, i32 0, i32 0, i32 0>
+  %20 = or i32 %.sroa.12.1.a, 8
   br label %.thread756.6
 
 .thread756.6:                                     ; preds = %.thread756.5, %bb.ch, %bb.ci, %bb.cj
   %.1275808.6 = phi i32 [ %.1275.ph.6, %bb.ci ], [ %.1275.ph.6, %bb.ch ], [ %.1275.ph.6, %bb.cj ], [ %.1275808.4, %.thread756.5 ]
   %.sroa.0117.1.6 = phi i32 [ %.sroa.0117.1, %bb.ci ], [ %.sroa.0117.1, %bb.ch ], [ %i.ng, %bb.cj ], [ %.sroa.0117.1, %.thread756.5 ] ; 5 uses
-  %24 = phi <4 x i32> [ %18, %bb.ci ], [ %18, %bb.ch ], [ %23, %bb.cj ], [ %18, %.thread756.5 ] ; 5 uses
-  %25 = phi <2 x i32> [ %21, %bb.ci ], [ %21, %bb.ch ], [ %22, %bb.cj ], [ %21, %.thread756.5 ] ; 2 uses
+  %.sroa.25.1.6 = phi i32 [ %.sroa.25.1.5, %bb.ci ], [ %.sroa.25.1.5, %bb.ch ], [ %18, %bb.cj ], [ %.sroa.25.1.5, %.thread756.5 ] ; 4 uses
+  %.sroa.095.1.6 = phi i32 [ %.sroa.12.1.a, %bb.ci ], [ %.sroa.12.1.a, %bb.ch ], [ %20, %bb.cj ], [ %.sroa.12.1.a, %.thread756.5 ] ; 5 uses
+  %.sroa.28.1.6 = phi i32 [ %.sroa.28.1.5, %bb.ci ], [ %.sroa.28.1.5, %bb.ch ], [ %19, %bb.cj ], [ %.sroa.28.1.5, %.thread756.5 ] ; 4 uses
   br i1 %or.cond3, label %.critedge.jt2.7, label %.thread756.7
 
 .critedge.jt2.7:                                  ; preds = %.thread756.6
@@ -486,18 +498,12 @@ bb.cl:                                            ; preds = %bb.ck
 
 bb.cm:                                            ; preds = %bb.cl
   %i.nl = or i32 %.sroa.0117.1.6, 4
-  %26 = or <4 x i32> %24, <i32 4, i32 0, i32 0, i32 0>
+  %21 = or i32 %.sroa.095.1.6, 4
   br label %.thread756.7
 
 .thread756.7:                                     ; preds = %bb.cm, %bb.cl, %bb.ck, %.critedge.jt2.7, %.thread756.6
   %.sroa.0117.1.7 = phi i32 [ %.sroa.0117.1.6, %bb.ck ], [ %.sroa.0117.1.6, %.critedge.jt2.7 ], [ %.sroa.0117.1.6, %.thread756.6 ], [ %i.nl, %bb.cm ], [ %.sroa.0117.1.6, %bb.cl ] ; 4 uses
-  %27 = phi <4 x i32> [ %24, %bb.ck ], [ %24, %.critedge.jt2.7 ], [ %24, %.thread756.6 ], [ %26, %bb.cm ], [ %24, %bb.cl ] ; 4 uses
-  %28 = extractelement <2 x i32> %25, i64 1       ; 4 uses
-  %29 = extractelement <2 x i32> %25, i64 0       ; 4 uses
-  %30 = extractelement <4 x i32> %27, i64 3       ; 4 uses
-  %31 = extractelement <4 x i32> %27, i64 2       ; 4 uses
-  %32 = extractelement <4 x i32> %27, i64 1       ; 4 uses
-  %33 = extractelement <4 x i32> %27, i64 0       ; 4 uses
+  %.sroa.095.1.7 = phi i32 [ %.sroa.095.1.6, %bb.ck ], [ %.sroa.095.1.6, %.critedge.jt2.7 ], [ %.sroa.095.1.6, %.thread756.6 ], [ %21, %bb.cm ], [ %.sroa.095.1.6, %bb.cl ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #34
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, i8 0, i64 12, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #34
@@ -536,7 +542,7 @@ bb.co:                                            ; preds = %.preheader843
   br label %bb.cp
 
 bb.cp:                                            ; preds = %bb.co, %.preheader843
-  %i.of = icmp eq i32 %30, %i.nq
+  %i.of = icmp eq i32 %.sroa.11.1.2, %i.nq
   br i1 %i.of, label %bb.cq, label %bb.cr
 
 bb.cq:                                            ; preds = %bb.cp
@@ -546,7 +552,7 @@ bb.cq:                                            ; preds = %bb.cp
   br label %bb.cr
 
 bb.cr:                                            ; preds = %bb.cq, %bb.cp
-  %i.oi = icmp eq i32 %32, %i.nq
+  %i.oi = icmp eq i32 %.sroa.18.1.4, %i.nq
   br i1 %i.oi, label %bb.cs, label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cr
@@ -556,7 +562,7 @@ bb.cs:                                            ; preds = %bb.cr
   br label %bb.ct
 
 bb.ct:                                            ; preds = %bb.cs, %bb.cr
-  %i.ol = icmp eq i32 %29, %i.nq
+  %i.ol = icmp eq i32 %.sroa.25.1.6, %i.nq
   br i1 %i.ol, label %bb.cu, label %bb.cv
 
 bb.cu:                                            ; preds = %bb.ct
@@ -566,7 +572,7 @@ bb.cu:                                            ; preds = %bb.ct
   br label %bb.cv
 
 bb.cv:                                            ; preds = %bb.cu, %bb.ct
-  %i.oo = icmp eq i32 %33, %i.nq
+  %i.oo = icmp eq i32 %.sroa.095.1.7, %i.nq
   br i1 %i.oo, label %bb.cw, label %bb.cx
 
 bb.cw:                                            ; preds = %bb.cv
@@ -586,7 +592,7 @@ bb.cy:                                            ; preds = %bb.cx
   br label %bb.cz
 
 bb.cz:                                            ; preds = %bb.cy, %bb.cx
-  %i.ou = icmp eq i32 %31, %i.nq
+  %i.ou = icmp eq i32 %.sroa.20.1.4, %i.nq
   br i1 %i.ou, label %bb.da, label %bb.db
 
 bb.da:                                            ; preds = %bb.cz
@@ -596,7 +602,7 @@ bb.da:                                            ; preds = %bb.cz
   br label %bb.db
 
 bb.db:                                            ; preds = %bb.da, %bb.cz
-  %i.ox = icmp eq i32 %28, %i.nq
+  %i.ox = icmp eq i32 %.sroa.28.1.6, %i.nq
   br i1 %i.ox, label %bb.dc, label %bb.dd
 
 bb.dc:                                            ; preds = %bb.db
@@ -618,7 +624,7 @@ bb.de:                                            ; preds = %bb.dd
   br label %bb.df
 
 bb.df:                                            ; preds = %bb.de, %bb.dd
-  %i.pf = icmp eq i32 %30, %i.pb
+  %i.pf = icmp eq i32 %.sroa.11.1.2, %i.pb
   br i1 %i.pf, label %bb.dg, label %bb.dh
 
 bb.dg:                                            ; preds = %bb.df
@@ -628,7 +634,7 @@ bb.dg:                                            ; preds = %bb.df
   br label %bb.dh
 
 bb.dh:                                            ; preds = %bb.dg, %bb.df
-  %i.pi = icmp eq i32 %32, %i.pb
+  %i.pi = icmp eq i32 %.sroa.18.1.4, %i.pb
   br i1 %i.pi, label %bb.di, label %bb.dj
 
 bb.di:                                            ; preds = %bb.dh
@@ -638,7 +644,7 @@ bb.di:                                            ; preds = %bb.dh
   br label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di, %bb.dh
-  %i.pl = icmp eq i32 %29, %i.pb
+  %i.pl = icmp eq i32 %.sroa.25.1.6, %i.pb
   br i1 %i.pl, label %bb.dk, label %bb.dl
 
 bb.dk:                                            ; preds = %bb.dj
@@ -648,7 +654,7 @@ bb.dk:                                            ; preds = %bb.dj
   br label %bb.dl
 
 bb.dl:                                            ; preds = %bb.dk, %bb.dj
-  %i.po = icmp eq i32 %33, %i.pb
+  %i.po = icmp eq i32 %.sroa.095.1.7, %i.pb
   br i1 %i.po, label %bb.dm, label %bb.dn
 
 bb.dm:                                            ; preds = %bb.dl
@@ -668,7 +674,7 @@ bb.do:                                            ; preds = %bb.dn
   br label %bb.dp
 
 bb.dp:                                            ; preds = %bb.do, %bb.dn
-  %i.pu = icmp eq i32 %31, %i.pb
+  %i.pu = icmp eq i32 %.sroa.20.1.4, %i.pb
   br i1 %i.pu, label %bb.dq, label %bb.dr
 
 bb.dq:                                            ; preds = %bb.dp
@@ -678,7 +684,7 @@ bb.dq:                                            ; preds = %bb.dp
   br label %bb.dr
 
 bb.dr:                                            ; preds = %bb.dq, %bb.dp
-  %i.px = icmp eq i32 %28, %i.pb
+  %i.px = icmp eq i32 %.sroa.28.1.6, %i.pb
   br i1 %i.px, label %bb.ds, label %bb.dt
 
 bb.ds:                                            ; preds = %bb.dr
@@ -701,7 +707,7 @@ bb.du:                                            ; preds = %bb.dt
   br label %bb.dv
 
 bb.dv:                                            ; preds = %bb.du, %bb.dt
-  %i.qf = icmp eq i32 %30, %i.qb
+  %i.qf = icmp eq i32 %.sroa.11.1.2, %i.qb
   %or.cond1080.2 = and i1 %i.qf, %i.nn
   br i1 %or.cond1080.2, label %bb.dw, label %bb.dx
 
@@ -712,7 +718,7 @@ bb.dw:                                            ; preds = %bb.dv
   br label %bb.dx
 
 bb.dx:                                            ; preds = %bb.dw, %bb.dv
-  %i.qi = icmp eq i32 %32, %i.qb
+  %i.qi = icmp eq i32 %.sroa.18.1.4, %i.qb
   %or.cond1081.2 = and i1 %i.qi, %i.nn
   br i1 %or.cond1081.2, label %bb.dy, label %bb.dz
 
@@ -723,7 +729,7 @@ bb.dy:                                            ; preds = %bb.dx
   br label %bb.dz
 
 bb.dz:                                            ; preds = %bb.dy, %bb.dx
-  %i.ql = icmp eq i32 %29, %i.qb
+  %i.ql = icmp eq i32 %.sroa.25.1.6, %i.qb
   %or.cond1082.2 = and i1 %i.ql, %i.nn
   br i1 %or.cond1082.2, label %bb.ea, label %bb.eb
 
@@ -734,7 +740,7 @@ bb.ea:                                            ; preds = %bb.dz
   br label %bb.eb
 
 bb.eb:                                            ; preds = %bb.ea, %bb.dz
-  %i.qo = icmp eq i32 %33, %i.qb
+  %i.qo = icmp eq i32 %.sroa.095.1.7, %i.qb
   %or.cond1083.2 = and i1 %i.qo, %i.nn
   br i1 %or.cond1083.2, label %bb.ec, label %bb.ed
 
@@ -756,7 +762,7 @@ bb.ee:                                            ; preds = %bb.ed
   br label %bb.ef
 
 bb.ef:                                            ; preds = %bb.ee, %bb.ed
-  %i.qu = icmp eq i32 %31, %i.qb
+  %i.qu = icmp eq i32 %.sroa.20.1.4, %i.qb
   %or.cond1085.2 = and i1 %i.qu, %i.nn
   br i1 %or.cond1085.2, label %bb.eg, label %bb.eh
 
@@ -767,7 +773,7 @@ bb.eg:                                            ; preds = %bb.ef
   br label %bb.eh
 
 bb.eh:                                            ; preds = %bb.eg, %bb.ef
-  %i.qx = icmp eq i32 %28, %i.qb
+  %i.qx = icmp eq i32 %.sroa.28.1.6, %i.qb
   %or.cond1086.2 = and i1 %i.qx, %i.nn
   br i1 %or.cond1086.2, label %bb.ei, label %bb.ej
 
@@ -791,7 +797,7 @@ bb.ek:                                            ; preds = %bb.ej
   br label %bb.el
 
 bb.el:                                            ; preds = %bb.ek, %bb.ej
-  %i.rf = icmp eq i32 %30, %i.rb
+  %i.rf = icmp eq i32 %.sroa.11.1.2, %i.rb
   %or.cond1080.3 = and i1 %i.rf, %i.nn
   br i1 %or.cond1080.3, label %bb.em, label %bb.en
 
@@ -802,7 +808,7 @@ bb.em:                                            ; preds = %bb.el
   br label %bb.en
 
 bb.en:                                            ; preds = %bb.em, %bb.el
-  %i.ri = icmp eq i32 %32, %i.rb
+  %i.ri = icmp eq i32 %.sroa.18.1.4, %i.rb
   %or.cond1081.3 = and i1 %i.ri, %i.nn
   br i1 %or.cond1081.3, label %bb.eo, label %bb.ep
 
@@ -813,7 +819,7 @@ bb.eo:                                            ; preds = %bb.en
   br label %bb.ep
 
 bb.ep:                                            ; preds = %bb.eo, %bb.en
-  %i.rl = icmp eq i32 %29, %i.rb
+  %i.rl = icmp eq i32 %.sroa.25.1.6, %i.rb
   %or.cond1082.3 = and i1 %i.rl, %i.nn
   br i1 %or.cond1082.3, label %bb.eq, label %bb.er
 
@@ -824,7 +830,7 @@ bb.eq:                                            ; preds = %bb.ep
   br label %bb.er
 
 bb.er:                                            ; preds = %bb.eq, %bb.ep
-  %i.ro = icmp eq i32 %33, %i.rb
+  %i.ro = icmp eq i32 %.sroa.095.1.7, %i.rb
   %or.cond1083.3 = and i1 %i.ro, %i.nn
   br i1 %or.cond1083.3, label %bb.es, label %bb.et
 
@@ -846,7 +852,7 @@ bb.eu:                                            ; preds = %bb.et
   br label %bb.ev
 
 bb.ev:                                            ; preds = %bb.eu, %bb.et
-  %i.ru = icmp eq i32 %31, %i.rb
+  %i.ru = icmp eq i32 %.sroa.20.1.4, %i.rb
   %or.cond1085.3 = and i1 %i.ru, %i.nn
   br i1 %or.cond1085.3, label %bb.ew, label %bb.ex
 
@@ -857,7 +863,7 @@ bb.ew:                                            ; preds = %bb.ev
   br label %bb.ex
 
 bb.ex:                                            ; preds = %bb.ew, %bb.ev
-  %i.rx = icmp eq i32 %28, %i.rb
+  %i.rx = icmp eq i32 %.sroa.28.1.6, %i.rb
   %or.cond1086.3 = and i1 %i.rx, %i.nn
   br i1 %or.cond1086.3, label %bb.ey, label %bb.ez
 

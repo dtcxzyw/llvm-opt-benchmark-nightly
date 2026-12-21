@@ -6,46 +6,53 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define void @DES_cbc_encrypt(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i64 noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [2 x i32], align 8                ; 16 uses
+  %i.a = alloca [2 x i32], align 8                ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   %.not = icmp eq i32 %5, 0
-  %6 = load <2 x i32>, ptr %4, align 1            ; 6 uses
+  %6 = load i32, ptr %4, align 1                  ; 4 uses
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 4
+  %8 = load i32, ptr %7, align 1                  ; 4 uses
   %i.b = icmp sgt i64 %2, 7                       ; 2 uses
-  br i1 %.not, label %bb.l, label %bb.b
+  br i1 %.not, label %19, label %9
 
-bb.b:                                             ; preds = %bb.a
-  %7 = extractelement <2 x i32> %6, i64 0
-  %8 = extractelement <2 x i32> %6, i64 1
-  br i1 %i.b, label %.lr.ph, label %._crit_edge
+9:                                                ; preds = %bb.a
+  br i1 %i.b, label %bb.b, label %._crit_edge
+
+bb.b:                                             ; preds = %9
+  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
+  br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
-  %.0.in223 = phi i64 [ %.0, %.lr.ph ], [ %2, %bb.b ] ; 2 uses
-  %.0200220 = phi ptr [ %i.c, %.lr.ph ], [ %0, %bb.b ] ; 2 uses
-  %.0208219 = phi ptr [ %i.d, %.lr.ph ], [ %1, %bb.b ] ; 2 uses
-  %9 = phi <2 x i32> [ %12, %.lr.ph ], [ %6, %bb.b ]
+  %.0.in223 = phi i64 [ %2, %bb.b ], [ %.0, %.lr.ph ] ; 2 uses
+  %.0192222 = phi i32 [ %8, %bb.b ], [ %18, %.lr.ph ]
+  %.0193221 = phi i32 [ %6, %bb.b ], [ %16, %.lr.ph ]
+  %.0200220 = phi ptr [ %0, %bb.b ], [ %i.c, %.lr.ph ] ; 3 uses
+  %.0208219 = phi ptr [ %1, %bb.b ], [ %i.d, %.lr.ph ] ; 3 uses
   %.0 = add nsw i64 %.0.in223, -8                 ; 2 uses
+  %11 = load i32, ptr %.0200220, align 1
+  %12 = getelementptr inbounds nuw i8, ptr %.0200220, i64 4
+  %13 = load i32, ptr %12, align 1
   %i.c = getelementptr inbounds nuw i8, ptr %.0200220, i64 8 ; 2 uses
-  %10 = load <2 x i32>, ptr %.0200220, align 1
-  %11 = xor <2 x i32> %10, %9
-  store <2 x i32> %11, ptr %i.a, align 8, !tbaa !10
+  %14 = xor i32 %11, %.0193221
+  store i32 %14, ptr %i.a, align 8, !tbaa !10
+  %15 = xor i32 %13, %.0192222
+  store i32 %15, ptr %10, align 4, !tbaa !10
   call void @DES_encrypt1(ptr noundef nonnull %i.a, ptr noundef %3, i32 noundef 1) #3
-  %12 = load <2 x i32>, ptr %i.a, align 8, !tbaa !10 ; 4 uses
-  store <2 x i32> %12, ptr %.0208219, align 1
+  %16 = load i32, ptr %i.a, align 8, !tbaa !10    ; 3 uses
+  store i32 %16, ptr %.0208219, align 1
+  %17 = getelementptr inbounds nuw i8, ptr %.0208219, i64 4
+  %18 = load i32, ptr %10, align 4, !tbaa !10     ; 3 uses
+  store i32 %18, ptr %17, align 1
   %i.d = getelementptr inbounds nuw i8, ptr %.0208219, i64 8 ; 2 uses
   %i.e = icmp samesign ugt i64 %.0.in223, 15
-  br i1 %i.e, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !8
+  br i1 %i.e, label %.lr.ph, label %._crit_edge, !llvm.loop !8
 
-._crit_edge.loopexit:                             ; preds = %.lr.ph
-  %13 = extractelement <2 x i32> %12, i64 1
-  %14 = extractelement <2 x i32> %12, i64 0
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
-  %.0208.lcssa = phi ptr [ %1, %bb.b ], [ %i.d, %._crit_edge.loopexit ]
-  %.0200.lcssa = phi ptr [ %0, %bb.b ], [ %i.c, %._crit_edge.loopexit ]
-  %.0193.lcssa = phi i32 [ %7, %bb.b ], [ %14, %._crit_edge.loopexit ] ; 2 uses
-  %.0192.lcssa = phi i32 [ %8, %bb.b ], [ %13, %._crit_edge.loopexit ] ; 6 uses
-  %.0.in.lcssa = phi i64 [ %2, %bb.b ], [ %.0, %._crit_edge.loopexit ] ; 3 uses
+._crit_edge:                                      ; preds = %.lr.ph, %9
+  %.0208.lcssa = phi ptr [ %1, %9 ], [ %i.d, %.lr.ph ]
+  %.0200.lcssa = phi ptr [ %0, %9 ], [ %i.c, %.lr.ph ]
+  %.0193.lcssa = phi i32 [ %6, %9 ], [ %16, %.lr.ph ] ; 2 uses
+  %.0192.lcssa = phi i32 [ %8, %9 ], [ %18, %.lr.ph ] ; 6 uses
+  %.0.in.lcssa = phi i64 [ %2, %9 ], [ %.0, %.lr.ph ] ; 3 uses
   %.not218 = icmp eq i64 %.0.in.lcssa, 0
   br i1 %.not218, label %bb.u, label %bb.c
 
@@ -141,39 +148,44 @@ bb.k:                                             ; preds = %bb.j, %bb.c
   store <2 x i32> %i.ao, ptr %.0208.lcssa, align 1
   br label %bb.u
 
-bb.l:                                             ; preds = %bb.a
-  %15 = extractelement <2 x i32> %6, i64 0
-  %16 = extractelement <2 x i32> %6, i64 1
-  br i1 %i.b, label %.lr.ph234, label %._crit_edge235
+19:                                               ; preds = %bb.a
+  br i1 %i.b, label %bb.l, label %._crit_edge235
+
+bb.l:                                             ; preds = %19
+  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
+  br label %.lr.ph234
 
 .lr.ph234:                                        ; preds = %bb.l, %.lr.ph234
-  %.1.in232 = phi i64 [ %.1, %.lr.ph234 ], [ %2, %bb.l ] ; 2 uses
-  %.8229 = phi ptr [ %i.ap, %.lr.ph234 ], [ %0, %bb.l ] ; 2 uses
-  %.1209228 = phi ptr [ %i.aq, %.lr.ph234 ], [ %1, %bb.l ] ; 2 uses
-  %17 = phi <2 x i32> [ %18, %.lr.ph234 ], [ %6, %bb.l ]
+  %.1.in232 = phi i64 [ %2, %bb.l ], [ %.1, %.lr.ph234 ] ; 2 uses
+  %.0190231 = phi i32 [ %8, %bb.l ], [ %22, %.lr.ph234 ]
+  %.0191230 = phi i32 [ %6, %bb.l ], [ %21, %.lr.ph234 ]
+  %.8229 = phi ptr [ %0, %bb.l ], [ %23, %.lr.ph234 ] ; 3 uses
+  %.1209228 = phi ptr [ %1, %bb.l ], [ %i.aq, %.lr.ph234 ] ; 3 uses
   %.1 = add nsw i64 %.1.in232, -8                 ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %.8229, i64 8 ; 2 uses
-  %18 = load <2 x i32>, ptr %.8229, align 1       ; 4 uses
-  store <2 x i32> %18, ptr %i.a, align 8, !tbaa !10
+  %21 = load i32, ptr %.8229, align 1             ; 3 uses
+  %i.ap = getelementptr inbounds nuw i8, ptr %.8229, i64 4
+  store i32 %21, ptr %i.a, align 8, !tbaa !10
+  %22 = load i32, ptr %i.ap, align 1              ; 3 uses
+  %23 = getelementptr inbounds nuw i8, ptr %.8229, i64 8 ; 2 uses
+  store i32 %22, ptr %20, align 4, !tbaa !10
   call void @DES_encrypt1(ptr noundef nonnull %i.a, ptr noundef %3, i32 noundef 0) #3
-  %19 = load <2 x i32>, ptr %i.a, align 8, !tbaa !10
-  %20 = xor <2 x i32> %19, %17
-  store <2 x i32> %20, ptr %.1209228, align 1
+  %24 = load i32, ptr %i.a, align 8, !tbaa !10
+  %25 = xor i32 %24, %.0191230
+  %26 = load i32, ptr %20, align 4, !tbaa !10
+  %27 = xor i32 %26, %.0190231
+  store i32 %25, ptr %.1209228, align 1
+  %28 = getelementptr inbounds nuw i8, ptr %.1209228, i64 4
+  store i32 %27, ptr %28, align 1
   %i.aq = getelementptr inbounds nuw i8, ptr %.1209228, i64 8 ; 2 uses
   %i.ar = icmp samesign ugt i64 %.1.in232, 15
-  br i1 %i.ar, label %.lr.ph234, label %._crit_edge235.loopexit, !llvm.loop !9
+  br i1 %i.ar, label %.lr.ph234, label %._crit_edge235, !llvm.loop !9
 
-._crit_edge235.loopexit:                          ; preds = %.lr.ph234
-  %21 = extractelement <2 x i32> %18, i64 1
-  %22 = extractelement <2 x i32> %18, i64 0
-  br label %._crit_edge235
-
-._crit_edge235:                                   ; preds = %._crit_edge235.loopexit, %bb.l
-  %.1209.lcssa = phi ptr [ %1, %bb.l ], [ %i.aq, %._crit_edge235.loopexit ]
-  %.8.lcssa = phi ptr [ %0, %bb.l ], [ %i.ap, %._crit_edge235.loopexit ]
-  %.0191.lcssa = phi i32 [ %15, %bb.l ], [ %22, %._crit_edge235.loopexit ]
-  %.0190.lcssa = phi i32 [ %16, %bb.l ], [ %21, %._crit_edge235.loopexit ]
-  %.1.in.lcssa = phi i64 [ %2, %bb.l ], [ %.1, %._crit_edge235.loopexit ] ; 3 uses
+._crit_edge235:                                   ; preds = %.lr.ph234, %19
+  %.1209.lcssa = phi ptr [ %1, %19 ], [ %i.aq, %.lr.ph234 ]
+  %.8.lcssa = phi ptr [ %0, %19 ], [ %23, %.lr.ph234 ]
+  %.0191.lcssa = phi i32 [ %6, %19 ], [ %21, %.lr.ph234 ]
+  %.0190.lcssa = phi i32 [ %8, %19 ], [ %22, %.lr.ph234 ]
+  %.1.in.lcssa = phi i64 [ %2, %19 ], [ %.1, %.lr.ph234 ] ; 3 uses
   %.not217 = icmp eq i64 %.1.in.lcssa, 0
   br i1 %.not217, label %bb.u, label %bb.m
 

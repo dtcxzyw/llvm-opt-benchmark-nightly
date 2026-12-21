@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.f, %.noexc
   %i.ad = add i64 %.sroa.01.0.i.i.i, %i.ac
   %i.ae = and i64 %i.ad, %i.u
   %i.af = sub nsw i64 0, %i.ae
-  %i.ag = getelementptr inbounds [216 x i8], ptr %i.v, i64 %i.af ; 13 uses
+  %i.ag = getelementptr inbounds [216 x i8], ptr %i.v, i64 %i.af ; 11 uses
   %i.ah = getelementptr inbounds i8, ptr %i.ag, i64 -216
   %i.ai = invoke noundef zeroext i1 @_RNvXCs37Y8JGf013z_9hashbrownNtNtCseO5Jl7W60Eg_16rustls_pki_types11server_name10ServerNameINtB2_10EquivalentBq_E10equivalentCs7ZUl82OSlxp_6rustls(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(216) %i.ah)
           to label %.noexc15 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1346
@@ -333,15 +333,14 @@ bb.q:                                             ; preds = %bb.m
   br i1 %i.bt, label %bb.u, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.bu = getelementptr inbounds i8, ptr %i.ag, i64 -112
-  %.val.i = load ptr, ptr %i.bu, align 8, !alias.scope !1347, !nonnull !6, !noundef !6 ; 3 uses
-  %3 = getelementptr inbounds i8, ptr %i.ag, i64 -104
-  %.val3.i = load ptr, ptr %3, align 8, !alias.scope !1347 ; 2 uses
-  %i.bv = icmp eq ptr %.val.i, inttoptr (i64 -1 to ptr)
+  %i.bu = getelementptr inbounds i8, ptr %i.ag, i64 -112 ; 2 uses
+  %3 = load <2 x ptr>, ptr %i.bu, align 8, !alias.scope !1347 ; 2 uses
+  %.val3.i = load ptr, ptr %i.bu, align 8, !alias.scope !1347, !nonnull !6, !noundef !6 ; 2 uses
+  %i.bv = icmp eq ptr %.val3.i, inttoptr (i64 -1 to ptr)
   br i1 %i.bv, label %bb.v, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.bw = getelementptr inbounds nuw i8, ptr %.val.i, i64 8
+  %i.bw = getelementptr inbounds nuw i8, ptr %.val3.i, i64 8
   %i.bx = atomicrmw add ptr %i.bw, i64 1 monotonic, align 8, !noalias !1349
   %i.by = icmp slt i64 %i.bx, 0
   br i1 %i.by, label %bb.t, label %bb.v
@@ -355,16 +354,16 @@ bb.u:                                             ; preds = %bb.q
   unreachable
 
 bb.v:                                             ; preds = %bb.s, %bb.r
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val3.i) ]
-  %i.bz = getelementptr inbounds i8, ptr %i.ag, i64 -96
-  %.val4.i = load ptr, ptr %i.bz, align 8, !alias.scope !1347, !nonnull !6, !noundef !6 ; 3 uses
-  %4 = getelementptr inbounds i8, ptr %i.ag, i64 -88
-  %.val5.i = load ptr, ptr %4, align 8, !alias.scope !1347 ; 2 uses
-  %i.ca = icmp eq ptr %.val4.i, inttoptr (i64 -1 to ptr)
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
+  %i.bz = getelementptr inbounds i8, ptr %i.ag, i64 -96 ; 2 uses
+  %5 = load <2 x ptr>, ptr %i.bz, align 8, !alias.scope !1347 ; 2 uses
+  %.val5.i = load ptr, ptr %i.bz, align 8, !alias.scope !1347, !nonnull !6, !noundef !6 ; 2 uses
+  %i.ca = icmp eq ptr %.val5.i, inttoptr (i64 -1 to ptr)
   br i1 %i.ca, label %bb.aa, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %i.cb = getelementptr inbounds nuw i8, ptr %.val4.i, i64 8
+  %i.cb = getelementptr inbounds nuw i8, ptr %.val5.i, i64 8
   %i.cc = atomicrmw add ptr %i.cb, i64 1 monotonic, align 8, !noalias !1349
   %i.cd = icmp slt i64 %i.cc, 0
   br i1 %i.cd, label %bb.x, label %bb.aa
@@ -384,7 +383,8 @@ bb.z:                                             ; preds = %_RINvMs1_NtCs37Y8JG
   br label %bb.g
 
 bb.aa:                                            ; preds = %bb.w, %bb.v
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val5.i) ]
+  %6 = extractelement <2 x ptr> %5, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %6) ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %i.b, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1348
@@ -396,13 +396,9 @@ bb.aa:                                            ; preds = %bb.w, %bb.v
   %.sroa.05.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.br, ptr %.sroa.05.sroa.5.0..sroa_idx, align 8
   %.sroa.05.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %.val.i, ptr %.sroa.05.sroa.6.0..sroa_idx, align 8
-  %.sroa.05.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store ptr %.val3.i, ptr %.sroa.05.sroa.7.0..sroa_idx, align 8
+  store <2 x ptr> %3, ptr %.sroa.05.sroa.6.0..sroa_idx, align 8
   %.sroa.05.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %.val4.i, ptr %.sroa.05.sroa.8.0..sroa_idx, align 8
-  %.sroa.05.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store ptr %.val5.i, ptr %.sroa.05.sroa.9.0..sroa_idx, align 8
+  store <2 x ptr> %5, ptr %.sroa.05.sroa.8.0..sroa_idx, align 8
   %.sroa.05.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 %i.bn, ptr %.sroa.05.sroa.10.0..sroa_idx, align 8
   %.sroa.05.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 80

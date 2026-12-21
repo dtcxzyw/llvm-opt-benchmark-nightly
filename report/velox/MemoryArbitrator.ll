@@ -205,19 +205,16 @@ _ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5St
 
 bb.r:                                             ; preds = %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit40, %bb.j, %._crit_edge
   %.1 = phi i64 [ %i.bl, %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit40 ], [ %.0.lcssa, %bb.j ], [ %.0.lcssa, %._crit_edge ] ; 3 uses
-  %i.cj = load <2 x ptr>, ptr %3, align 8, !tbaa !253 ; 3 uses
+  %i.cj = load <2 x ptr>, ptr %3, align 8, !tbaa !253 ; 2 uses
+  %4 = load ptr, ptr %3, align 8, !tbaa !305      ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %3, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false), !tbaa !253
   %i.cl = load i64, ptr %i.ck, align 8, !tbaa !309 ; 2 uses
   %i.cm = icmp sgt i64 %.1, %1
-  br i1 %i.cm, label %.lr.ph.i.preheader, label %.critedge.i
+  br i1 %i.cm, label %.lr.ph.i, label %.critedge.i
 
-.lr.ph.i.preheader:                               ; preds = %bb.r
-  %4 = extractelement <2 x ptr> %i.cj, i64 0      ; 2 uses
-  br label %.lr.ph.i
-
-.lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit.i
-  %.06.i = phi i64 [ %.097.i, %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit.i ], [ %.1, %.lr.ph.i.preheader ] ; 4 uses
+.lr.ph.i:                                         ; preds = %bb.r, %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit.i
+  %.06.i = phi i64 [ %.097.i, %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit.i ], [ %.1, %bb.r ] ; 4 uses
   %.097.in.i = add nsw i64 %.06.i, -1
   %.097.i = sdiv i64 %.097.in.i, 2                ; 4 uses
   %i.cn = getelementptr inbounds [24 x i8], ptr %0, i64 %.097.i ; 5 uses
@@ -620,11 +617,11 @@ bb.q:                                             ; preds = %_ZZN8facebook5velox
 ; Function Attrs: mustprogress uwtable
 define internal fastcc void @"_ZSt25__unguarded_linear_insertIN9__gnu_cxx17__normal_iteratorIPZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS4_10MemoryPoolEmmRNS5_5StatsEE9CandidateSt6vectorISA_SaISA_EEEENS0_5__ops14_Val_comp_iterIZNS5_7reclaimES7_mmS9_E3$_0EEEvT_T0_"(ptr nofree captures(none) %0) unnamed_addr #0 personality ptr @__gxx_personality_v0 !guid !768 {
 bb.a:
-  %i.a = load <2 x ptr>, ptr %0, align 8, !tbaa !253 ; 3 uses
+  %i.a = load <2 x ptr>, ptr %0, align 8, !tbaa !253 ; 2 uses
+  %1 = load ptr, ptr %0, align 8, !tbaa !305      ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 16, i1 false), !tbaa !253
   %i.c = load i64, ptr %i.b, align 8, !tbaa !309  ; 2 uses
-  %1 = extractelement <2 x ptr> %i.a, i64 0       ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZZN8facebook5velox6memory15MemoryReclaimer7reclaimEPNS1_10MemoryPoolEmmRNS2_5StatsEEN9CandidateaSEOS7_.exit, %bb.a

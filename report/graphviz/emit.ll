@@ -205,7 +205,7 @@ find_prev_distinct.exit.i.i:                      ; preds = %bb.lq, %.find_prev_
   br i1 %exitcond.not.i505.i332, label %process_corner.exit.i.i, label %.lr.ph334.preheader
 
 .lr.ph334.preheader:                              ; preds = %find_prev_distinct.exit.i.i
-  %i.atl = load <2 x double>, ptr %i.atc, align 8, !tbaa !110 ; 9 uses
+  %i.atl = load <2 x double>, ptr %i.atc, align 8, !tbaa !110 ; 17 uses
   br label %.lr.ph334
 
 bb.lr:                                            ; preds = %.lr.ph334
@@ -225,8 +225,6 @@ bb.lr:                                            ; preds = %.lr.ph334
   br i1 %i.ats, label %bb.lr, label %find_next_distinct.exit.i.i, !llvm.loop !364
 
 find_next_distinct.exit.i.i:                      ; preds = %.lr.ph334
-  %19 = extractelement <2 x double> %i.atl, i64 1 ; 5 uses
-  %20 = extractelement <2 x double> %i.atl, i64 0 ; 5 uses
   %i.att = icmp eq i64 %.017.lcssa.i.i.i, -1
   br i1 %i.att, label %process_corner.exit.i.i, label %bb.ls
 
@@ -328,10 +326,12 @@ bb.lx:                                            ; preds = %bb.lv
   br i1 %or.cond5.i.i.i.i, label %bb.ly, label %bb.lz
 
 bb.ly:                                            ; preds = %bb.lx
-  %i.avz = fsub double %20, %.1388.i
+  %19 = extractelement <2 x double> %i.atl, i64 0
+  %i.avz = fsub double %19, %.1388.i
   %i.awa = getelementptr inbounds nuw i8, ptr %i.ava, i64 40
   store double %i.avz, ptr %i.awa, align 8, !tbaa !399
-  %i.awb = fadd double %.1388.i, %19
+  %20 = extractelement <2 x double> %i.atl, i64 1
+  %i.awb = fadd double %.1388.i, %20
   %i.awc = getelementptr inbounds nuw i8, ptr %i.ava, i64 48
   store double %i.awb, ptr %i.awc, align 8, !tbaa !400
   store <2 x double> <double f0xBFF921FB54442D18, double 0.000000e+00>, ptr %i.avy, align 8, !tbaa !110
@@ -340,20 +340,23 @@ bb.ly:                                            ; preds = %bb.lx
 bb.lz:                                            ; preds = %bb.lx
   %i.awd = fcmp olt double %i.avq, 0.000000e+00
   %or.cond7.i.i.i.i = and i1 %i.awd, %i.avt
-  %i.awe = fadd double %.1388.i, %20
+  %21 = extractelement <2 x double> %i.atl, i64 0
+  %i.awe = fadd double %.1388.i, %21
   %i.awf = getelementptr inbounds nuw i8, ptr %i.ava, i64 40
   store double %i.awe, ptr %i.awf, align 8, !tbaa !399
   %i.awg = getelementptr inbounds nuw i8, ptr %i.ava, i64 48 ; 2 uses
   br i1 %or.cond7.i.i.i.i, label %bb.ma, label %bb.mb
 
 bb.ma:                                            ; preds = %bb.lz
-  %i.awh = fsub double %19, %.1388.i
+  %22 = extractelement <2 x double> %i.atl, i64 1
+  %i.awh = fsub double %22, %.1388.i
   store double %i.awh, ptr %i.awg, align 8, !tbaa !400
   store <2 x double> <double f0x3FF921FB54442D18, double f0x400921FB54442D18>, ptr %i.avy, align 8, !tbaa !110
   br label %process_corner.exit.i.i
 
 bb.mb:                                            ; preds = %bb.lz
-  %i.awi = fadd double %.1388.i, %19
+  %23 = extractelement <2 x double> %i.atl, i64 1
+  %i.awi = fadd double %.1388.i, %23
   store double %i.awi, ptr %i.awg, align 8, !tbaa !400
   store <2 x double> <double f0x400921FB54442D18, double f0x4012D97C7F3321D2>, ptr %i.avy, align 8, !tbaa !110
   br label %process_corner.exit.i.i
@@ -381,10 +384,12 @@ bb.me:                                            ; preds = %bb.mc
   br i1 %or.cond11.i.i.i.i, label %bb.mf, label %bb.mg
 
 bb.mf:                                            ; preds = %bb.me
-  %i.aws = fsub double %20, %.1388.i
+  %24 = extractelement <2 x double> %i.atl, i64 0
+  %i.aws = fsub double %24, %.1388.i
   %i.awt = getelementptr inbounds nuw i8, ptr %i.ava, i64 40
   store double %i.aws, ptr %i.awt, align 8, !tbaa !399
-  %i.awu = fadd double %.1388.i, %19
+  %25 = extractelement <2 x double> %i.atl, i64 1
+  %i.awu = fadd double %.1388.i, %25
   store double %i.awu, ptr %i.awr, align 8, !tbaa !400
   %i.awv = getelementptr inbounds nuw i8, ptr %i.ava, i64 56
   store <2 x double> <double f0x4012D97C7F3321D2, double f0x401921FB54442D18>, ptr %i.awv, align 8, !tbaa !110
@@ -394,19 +399,22 @@ bb.mg:                                            ; preds = %bb.me
   %i.aww = fcmp ogt double %i.awj, 0.000000e+00
   %or.cond13.i.i.i.i = and i1 %i.aww, %i.awm
   %i.awx = getelementptr inbounds nuw i8, ptr %i.ava, i64 40 ; 2 uses
-  %i.awy = fsub double %19, %.1388.i              ; 2 uses
+  %26 = extractelement <2 x double> %i.atl, i64 1
+  %i.awy = fsub double %26, %.1388.i              ; 2 uses
   %i.awz = getelementptr inbounds nuw i8, ptr %i.ava, i64 56 ; 2 uses
   br i1 %or.cond13.i.i.i.i, label %bb.mh, label %bb.mi
 
 bb.mh:                                            ; preds = %bb.mg
-  %i.axa = fadd double %.1388.i, %20
+  %27 = extractelement <2 x double> %i.atl, i64 0
+  %i.axa = fadd double %.1388.i, %27
   store double %i.axa, ptr %i.awx, align 8, !tbaa !399
   store double %i.awy, ptr %i.awr, align 8, !tbaa !400
   store <2 x double> <double f0x3FF921FB54442D18, double f0x400921FB54442D18>, ptr %i.awz, align 8, !tbaa !110
   br label %process_corner.exit.i.i
 
 bb.mi:                                            ; preds = %bb.mg
-  %i.axb = fsub double %20, %.1388.i
+  %28 = extractelement <2 x double> %i.atl, i64 0
+  %i.axb = fsub double %28, %.1388.i
   store double %i.axb, ptr %i.awx, align 8, !tbaa !399
   store double %i.awy, ptr %i.awr, align 8, !tbaa !400
   store <2 x double> <double 0.000000e+00, double f0x3FF921FB54442D18>, ptr %i.awz, align 8, !tbaa !110

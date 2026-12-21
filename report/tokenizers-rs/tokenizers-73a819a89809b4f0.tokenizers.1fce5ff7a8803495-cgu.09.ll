@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: cold nonlazybind uwtable
 define internal fastcc void @_RINvMs4_NtCs5NXVUOdy9du_10rayon_core8registryNtB6_8Registry14in_worker_coldNCINvNtB8_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB1N_9enumerate17EnumerateProducerINtNtB1P_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB1N_3map11MapConsumerINtNtB1N_6reduce14ReduceConsumerNCNvMs4_NtB43_7trainerNtB5Y_10BpeTrainer11count_pairss0_0NCB5S_s_0ENCB5S_0EE0NCB1G_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB7g_B7W_INtNtB7k_8hash_set8AHashSetjEEEB7e_E0TB7e_B7e_EEB47_(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(256) %0, ptr noundef nonnull align 128 %1, ptr noalias noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(136) %2) unnamed_addr #4 personality ptr @rust_eh_personality !guid !255 {
 bb.a:
-  %i.a = alloca [408 x i8], align 8               ; 10 uses
+  %i.a = alloca [408 x i8], align 8               ; 9 uses
   %.sroa.6.i = alloca [240 x i8], align 8         ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !256)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i)
@@ -226,10 +226,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %.sroa.3.0.copyload.i.i.i = load i64, ptr %i.d, align 8, !noalias !257
-  %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 152
-  %.sroa.4.0.copyload.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !noalias !257 ; 4 uses
-  %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 160
-  %.sroa.5.0.copyload.i.i.i = load ptr, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8, !noalias !257 ; 3 uses
+  %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 152 ; 2 uses
+  %3 = load <2 x ptr>, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !noalias !257 ; 2 uses
+  %.sroa.5.0.copyload.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !noalias !257 ; 3 uses
   switch i64 %.sroa.3.0.copyload.i.i.i, label %default.unreachable1.i.i.i.i.i [
     i64 0, label %.noexc.i.i.i
     i64 1, label %_RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10rayon_core5latch9LockLatchE8try_withNCINvMs4_NtBY_8registryNtB1X_8Registry14in_worker_coldNCINvNtBY_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3i_9enumerate17EnumerateProducerINtNtB3k_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3i_3map11MapConsumerINtNtB3i_6reduce14ReduceConsumerNCNvMs4_NtB5y_7trainerNtB7t_10BpeTrainer11count_pairss0_0NCB7n_s_0ENCB7n_0EE0NCB3b_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8L_B9r_INtNtB8P_8hash_set8AHashSetjEEEB8J_E0TB8J_B8J_EE0Bah_EB5C_.exit.i
@@ -244,8 +243,9 @@ default.unreachable1.i.i.i.i.i:                   ; preds = %bb.c
   unreachable
 
 .noexc6.i.i.i:                                    ; preds = %bb.c
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload.i.i.i), "nonnull"(ptr %.sroa.5.0.copyload.i.i.i) ]
-  call void @_RNvNtCs5NXVUOdy9du_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.4.0.copyload.i.i.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.5.0.copyload.i.i.i) #32, !noalias !259
+  %4 = extractelement <2 x ptr> %3, i64 1         ; 2 uses
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0.copyload.i.i.i), "nonnull"(ptr %4) ]
+  call void @_RNvNtCs5NXVUOdy9du_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.5.0.copyload.i.i.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %4) #32, !noalias !259
   unreachable
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCs5NXVUOdy9du_10rayon_core3job8StackJobINtNtBG_5latch8LatchRefNtB1m_9LockLatchENCNCINvMs4_NtBG_8registryNtB28_8Registry14in_worker_coldNCINvNtBG_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3t_9enumerate17EnumerateProducerINtNtB3v_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3t_3map11MapConsumerINtNtB3t_6reduce14ReduceConsumerNCNvMs4_NtB5J_7trainerNtB7E_10BpeTrainer11count_pairss0_0NCB7y_s_0ENCB7y_0EE0NCB3m_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8W_B9C_INtNtB90_8hash_set8AHashSetjEEEB8U_E0TB8U_B8U_EE00Bas_EEB5N_.exit.i.i.i: ; preds = %bb.d
@@ -267,7 +267,7 @@ _RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10r
   %.sroa.6.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 168
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(240) %.sroa.6.i, ptr noundef nonnull align 8 dereferenceable(240) %.sroa.6.0..sroa_idx.i.i.i, i64 240, i1 false), !noalias !260
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !257
-  %i.g = icmp eq ptr %.sroa.4.0.copyload.i.i.i, null
+  %i.g = icmp eq ptr %.sroa.5.0.copyload.i.i.i, null
   br i1 %i.g, label %bb.f, label %_RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10rayon_core5latch9LockLatchE4withNCINvMs4_NtBY_8registryNtB1T_8Registry14in_worker_coldNCINvNtBY_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3e_9enumerate17EnumerateProducerINtNtB3g_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3e_3map11MapConsumerINtNtB3e_6reduce14ReduceConsumerNCNvMs4_NtB5u_7trainerNtB7p_10BpeTrainer11count_pairss0_0NCB7j_s_0ENCB7j_0EE0NCB37_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8H_B9n_INtNtB8L_8hash_set8AHashSetjEEEB8F_E0TB8F_B8F_EE0Bad_EB5y_.exit, !prof !27
 
 bb.f:                                             ; preds = %_RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10rayon_core5latch9LockLatchE8try_withNCINvMs4_NtBY_8registryNtB1X_8Registry14in_worker_coldNCINvNtBY_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3i_9enumerate17EnumerateProducerINtNtB3k_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3i_3map11MapConsumerINtNtB3i_6reduce14ReduceConsumerNCNvMs4_NtB5y_7trainerNtB7t_10BpeTrainer11count_pairss0_0NCB7n_s_0ENCB7n_0EE0NCB3b_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8L_B9r_INtNtB8P_8hash_set8AHashSetjEEEB8J_E0TB8J_B8J_EE0Bah_EB5C_.exit.i
@@ -275,9 +275,7 @@ bb.f:                                             ; preds = %_RINvMs2_NtNtCs2AWt
   unreachable
 
 _RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10rayon_core5latch9LockLatchE4withNCINvMs4_NtBY_8registryNtB1T_8Registry14in_worker_coldNCINvNtBY_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3e_9enumerate17EnumerateProducerINtNtB3g_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3e_3map11MapConsumerINtNtB3e_6reduce14ReduceConsumerNCNvMs4_NtB5u_7trainerNtB7p_10BpeTrainer11count_pairss0_0NCB7j_s_0ENCB7j_0EE0NCB37_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8H_B9n_INtNtB8L_8hash_set8AHashSetjEEEB8F_E0TB8F_B8F_EE0Bad_EB5y_.exit: ; preds = %_RINvMs2_NtNtCs2AWtUsOyxgP_3std6thread5localINtB6_8LocalKeyNtNtCs5NXVUOdy9du_10rayon_core5latch9LockLatchE8try_withNCINvMs4_NtBY_8registryNtB1X_8Registry14in_worker_coldNCINvNtBY_4join12join_contextNCINvNvNtNtCsgbNVBrIJ05E_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3i_9enumerate17EnumerateProducerINtNtB3k_5slice12IterProducerNtNtNtNtCs2JiOgHzbbc7_10tokenizers6models3bpe4word4WordEEINtNtB3i_3map11MapConsumerINtNtB3i_6reduce14ReduceConsumerNCNvMs4_NtB5y_7trainerNtB7t_10BpeTrainer11count_pairss0_0NCB7n_s_0ENCB7n_0EE0NCB3b_s_0TINtNtCsiTTz6JxaXqu_5ahash8hash_map8AHashMapTmmElEIB8L_B9r_INtNtB8P_8hash_set8AHashSetjEEEB8J_E0TB8J_B8J_EE0Bah_EB5C_.exit.i
-  store ptr %.sroa.4.0.copyload.i.i.i, ptr %0, align 8, !alias.scope !256
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.5.0.copyload.i.i.i, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !256
+  store <2 x ptr> %3, ptr %0, align 8, !alias.scope !256
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(240) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(240) %.sroa.6.i, i64 240, i1 false), !noalias !262
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i)

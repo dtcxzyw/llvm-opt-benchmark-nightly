@@ -204,6 +204,7 @@ bb.a:
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 64
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ai = load <2 x float>, ptr %i.c, align 8, !tbaa !18, !noalias !111
   %i.aj = load <2 x float>, ptr %i.d, align 8, !tbaa !18, !noalias !111
   %i.ak = load <2 x float>, ptr %i.e, align 8, !tbaa !18, !noalias !111
@@ -219,10 +220,11 @@ bb.a:
   %i.at = load <3 x float>, ptr %i.x, align 8, !tbaa !18
   %i.au = fsub <3 x float> %i.as, %i.at           ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(84) %1, ptr noundef nonnull align 4 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !40
-  %5 = load float, ptr %1, align 4, !tbaa !18
   %i.av = load <3 x float>, ptr %1, align 4, !tbaa !18 ; 4 uses
   %i.aw = shufflevector <3 x float> %i.av, <3 x float> poison, <3 x i32> <i32 1, i32 2, i32 0>
   %i.ax = extractelement <3 x float> %i.av, i64 1
+  %6 = load <1 x float>, ptr %5, align 4
+  %7 = shufflevector <1 x float> %6, <1 x float> poison, <3 x i32> <i32 0, i32 poison, i32 poison>
   %i.ay = fneg <3 x float> %i.av                  ; 2 uses
   %i.az = fneg float %i.ax
   %i.ba = fmul <3 x float> %i.ao, %i.ay
@@ -242,9 +244,9 @@ bb.a:
   %.sroa.3.12.vec.insert.i18.i = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.bn, i64 0
   store <2 x float> %i.bh, ptr %i.ae, align 4, !tbaa !39
   store <2 x float> %.sroa.3.12.vec.insert.i18.i, ptr %.sroa.46.0..sroa_idx.i, align 4, !tbaa !39
-  %6 = shufflevector <3 x float> %i.av, <3 x float> poison, <3 x i32> <i32 2, i32 poison, i32 1>
-  %7 = insertelement <3 x float> %6, float %5, i64 1
-  %i.bo = fmul <3 x float> %i.au, %7
+  %8 = shufflevector <3 x float> %i.av, <3 x float> poison, <3 x i32> <i32 poison, i32 0, i32 1>
+  %9 = shufflevector <3 x float> %7, <3 x float> %8, <3 x i32> <i32 0, i32 4, i32 5>
+  %i.bo = fmul <3 x float> %i.au, %9
   %i.bp = shufflevector <3 x float> %i.bo, <3 x float> poison, <3 x i32> <i32 1, i32 2, i32 0>
   %i.bq = insertelement <3 x float> poison, float %i.az, i64 0
   %i.br = shufflevector <3 x float> %i.bq, <3 x float> %i.ay, <3 x i32> <i32 0, i32 5, i32 3>

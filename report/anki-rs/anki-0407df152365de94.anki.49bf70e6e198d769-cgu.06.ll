@@ -205,7 +205,7 @@ bb.a:
 define hidden void @"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8try_fold17h7fec7315a1a1b34eE"(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(40) %1, ptr noalias nofree noundef nonnull readnone align 1 captures(none) %2, ptr noalias noundef align 8 dereferenceable(112) %3) unnamed_addr #1 personality ptr @rust_eh_personality !guid !2858 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
-  %i.b = alloca [112 x i8], align 8               ; 10 uses
+  %i.b = alloca [112 x i8], align 8               ; 15 uses
   %i.c = alloca [56 x i8], align 8                ; 9 uses
   %.sroa.93.sroa.5.sroa.5.sroa.5.sroa.5.sroa.5.sroa.7.i.i = alloca [32 x i8], align 8 ; 6 uses
   %.sroa.0.i.i.i = alloca [37 x i8], align 8      ; 5 uses
@@ -248,7 +248,12 @@ bb.a:
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %.sroa.6.i.sroa.6.0..sroa_idx7.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %.sroa.6.i.sroa.8.0..sroa_idx9.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  %.sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  %.sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 40
+  %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 64
   %i.z = load ptr, ptr %i.e, align 8, !nonnull !8, !align !22
@@ -427,8 +432,12 @@ bb.o:                                             ; preds = %"_ZN9itertools11gro
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2873
   %i.bm = load i64, ptr %i.b, align 8, !range !29, !noalias !2873, !noundef !8 ; 3 uses
   %.not.i.i4.i = icmp eq i64 %i.bm, -9223372036854775773
-  %4 = load <6 x i64>, ptr %i.y, align 8, !noalias !2873 ; 7 uses
-  %5 = load <2 x i64>, ptr %i.y, align 8, !noalias !2873 ; 4 uses
+  %.sroa.6.i.sroa.0.0.copyload6.i.i = load i64, ptr %i.y, align 8, !noalias !2873 ; 4 uses
+  %.sroa.6.i.sroa.6.0.copyload8.i.i = load i64, ptr %.sroa.6.i.sroa.6.0..sroa_idx7.i.i, align 8, !noalias !2873 ; 3 uses
+  %.sroa.6.i.sroa.8.sroa.0.0.copyload11.i.i = load i64, ptr %.sroa.6.i.sroa.8.0..sroa_idx9.i.i, align 8, !noalias !2873 ; 3 uses
+  %.sroa.6.i.sroa.8.sroa.6.sroa.0.0.copyload14.i.i = load i64, ptr %.sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.i.i, align 8, !noalias !2873 ; 3 uses
+  %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.0.0.copyload17.i.i = load i64, ptr %.sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.i.i, align 8, !noalias !2873 ; 3 uses
+  %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload20.i.i = load i64, ptr %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.i.i, align 8, !noalias !2873 ; 3 uses
   %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload23.i.i = load i64, ptr %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.sroa_idx.i.i, align 8, !noalias !2873 ; 3 uses
   %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.6.0.copyload25.i.i = load i64, ptr %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.sroa.6.0..sroa.6.i.sroa.8.sroa.6.0..sroa.6.i.sroa.8.0..sroa_idx9.sroa_idx.sroa_idx.sroa_idx.sroa_idx.sroa_idx.i.i, align 8, !noalias !2873 ; 3 uses
   br i1 %.not.i.i4.i, label %bb.r, label %bb.p
@@ -452,8 +461,7 @@ bb.r:                                             ; preds = %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2873
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !2869
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.93.sroa.5.sroa.5.sroa.5.sroa.5.sroa.5.sroa.7.i.i)
-  %6 = extractelement <2 x i64> %5, i64 0
-  %.sroa.6.i.sroa.0.0.copyload6.i.off.i = add i64 %6, 9223372036854775807
+  %.sroa.6.i.sroa.0.0.copyload6.i.off.i = add i64 %.sroa.6.i.sroa.0.0.copyload6.i.i, 9223372036854775807
   %switch.i = icmp ult i64 %.sroa.6.i.sroa.0.0.copyload6.i.off.i, 2
   br i1 %switch.i, label %"_ZN95_$LT$core..ops..control_flow..ControlFlow$LT$B$C$C$GT$$u20$as$u20$core..ops..try_trait..Try$GT$6branch17ha3f2f7582294f60fE.exit.i", label %.loopexit.i
 
@@ -462,23 +470,17 @@ bb.s:                                             ; preds = %bb.q
           cleanup
   store i64 %i.bm, ptr %3, align 8, !noalias !2876
   %.sroa.524.0..8.val.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %7 = extractelement <2 x i64> %5, i64 0
-  store i64 %7, ptr %.sroa.524.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2876
+  store i64 %.sroa.6.i.sroa.0.0.copyload6.i.i, ptr %.sroa.524.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2876
   %.sroa.6.0..8.val.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 16
-  %8 = extractelement <2 x i64> %5, i64 1
-  store i64 %8, ptr %.sroa.6.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2876
+  store i64 %.sroa.6.i.sroa.6.0.copyload8.i.i, ptr %.sroa.6.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2876
   %.sroa.7.0..8.val.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %9 = extractelement <6 x i64> %4, i64 2
-  store i64 %9, ptr %.sroa.7.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.0.0.copyload11.i.i, ptr %.sroa.7.0..8.val.sroa_idx.i.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.6.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 32
-  %10 = extractelement <6 x i64> %4, i64 3
-  store i64 %10, ptr %.sroa.6.sroa.6.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.0.0.copyload14.i.i, ptr %.sroa.6.sroa.6.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 40
-  %11 = extractelement <6 x i64> %4, i64 4
-  store i64 %11, ptr %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.0.0.copyload17.i.i, ptr %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.8.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 48
-  %12 = extractelement <6 x i64> %4, i64 5
-  store i64 %12, ptr %.sroa.6.sroa.8.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload20.i.i, ptr %.sroa.6.sroa.8.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.9.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 56
   store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload23.i.i, ptr %.sroa.6.sroa.9.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.10.0..sroa.7.0..8.val.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 64
@@ -492,13 +494,17 @@ bb.s:                                             ; preds = %bb.q
 "_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i": ; preds = %bb.q, %bb.p
   store i64 %i.bm, ptr %3, align 8, !noalias !2876
   %.sroa.524.0..8.val.sroa_idx25.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store <2 x i64> %5, ptr %.sroa.524.0..8.val.sroa_idx25.i.i.i, align 8, !noalias !2876
+  store i64 %.sroa.6.i.sroa.0.0.copyload6.i.i, ptr %.sroa.524.0..8.val.sroa_idx25.i.i.i, align 8, !noalias !2876
+  %.sroa.6.0..8.val.sroa_idx27.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 16
+  store i64 %.sroa.6.i.sroa.6.0.copyload8.i.i, ptr %.sroa.6.0..8.val.sroa_idx27.i.i.i, align 8, !noalias !2876
   %.sroa.7.0..8.val.sroa_idx29.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 24
-  %13 = shufflevector <6 x i64> %4, <6 x i64> poison, <2 x i32> <i32 2, i32 3>
-  store <2 x i64> %13, ptr %.sroa.7.0..8.val.sroa_idx29.i.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.0.0.copyload11.i.i, ptr %.sroa.7.0..8.val.sroa_idx29.i.i.i, align 8, !noalias !2877
+  %.sroa.6.sroa.6.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 32
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.0.0.copyload14.i.i, ptr %.sroa.6.sroa.6.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 40
-  %14 = shufflevector <6 x i64> %4, <6 x i64> poison, <2 x i32> <i32 4, i32 5>
-  store <2 x i64> %14, ptr %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i, align 8, !noalias !2877
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.0.0.copyload17.i.i, ptr %.sroa.6.sroa.7.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i, align 8, !noalias !2877
+  %.sroa.6.sroa.8.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 48
+  store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload20.i.i, ptr %.sroa.6.sroa.8.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.9.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 56
   store i64 %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload23.i.i, ptr %.sroa.6.sroa.9.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i, align 8, !noalias !2877
   %.sroa.6.sroa.10.0..sroa.7.0..8.val.sroa_idx29.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %3, i64 64
@@ -519,10 +525,25 @@ bb.s:                                             ; preds = %bb.q
 .loopexit.i:                                      ; preds = %bb.r, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i"
   %.sroa.78.sroa.10.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.6.0.copyload25.i.i, %bb.r ]
   %.sroa.78.sroa.9.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload23.i.i, %bb.r ]
-  %15 = phi <6 x i64> [ <i64 -9223372036854775807, i64 undef, i64 undef, i64 undef, i64 undef, i64 undef>, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %4, %bb.r ]
+  %.sroa.78.sroa.8.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.6.sroa.0.0.copyload20.i.i, %bb.r ]
+  %.sroa.78.sroa.7.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.6.sroa.6.sroa.0.0.copyload17.i.i, %bb.r ]
+  %.sroa.78.sroa.6.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.6.sroa.0.0.copyload14.i.i, %bb.r ]
+  %.sroa.78.sroa.5.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.8.sroa.0.0.copyload11.i.i, %bb.r ]
+  %.sroa.78.sroa.0.0.ph.i = phi i64 [ undef, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.6.0.copyload8.i.i, %bb.r ]
+  %.sroa.55.0.ph.i = phi i64 [ -9223372036854775807, %"_ZN4core4iter8adapters3map12map_try_fold28_$u7b$$u7b$closure$u7d$$u7d$17hef4474cf053a9543E.exit.thread44.i" ], [ %.sroa.6.i.sroa.0.0.copyload6.i.i, %bb.r ]
   store i64 %i.bd, ptr %0, align 8, !alias.scope !2878
   %.sroa.223.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store <6 x i64> %15, ptr %.sroa.223.0..sroa_idx.i, align 8, !alias.scope !2878
+  store i64 %.sroa.55.0.ph.i, ptr %.sroa.223.0..sroa_idx.i, align 8, !alias.scope !2878
+  %.sroa.324.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.78.sroa.0.0.ph.i, ptr %.sroa.324.0..sroa_idx.i, align 8, !alias.scope !2878
+  %.sroa.425.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i64 %.sroa.78.sroa.5.0.ph.i, ptr %.sroa.425.0..sroa_idx.i, align 8, !alias.scope !2878
+  %.sroa.526.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i64 %.sroa.78.sroa.6.0.ph.i, ptr %.sroa.526.0..sroa_idx.i, align 8, !alias.scope !2878
+  %.sroa.627.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store i64 %.sroa.78.sroa.7.0.ph.i, ptr %.sroa.627.0..sroa_idx.i, align 8, !alias.scope !2878
+  %.sroa.728.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store i64 %.sroa.78.sroa.8.0.ph.i, ptr %.sroa.728.0..sroa_idx.i, align 8, !alias.scope !2878
   %.sroa.829.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %.sroa.78.sroa.9.0.ph.i, ptr %.sroa.829.0..sroa_idx.i, align 8, !alias.scope !2878
   br label %_ZN4core4iter6traits8iterator8Iterator8try_fold17hbe5a780d0c1cd2fbE.exit

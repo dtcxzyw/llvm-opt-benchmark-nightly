@@ -205,7 +205,7 @@ bb.a:
   %20 = alloca %"struct.std::pair.143", align 4   ; 6 uses
   %i.j = alloca i32, align 4                      ; 8 uses
   %i.k = alloca float, align 4                    ; 8 uses
-  %21 = alloca %"struct.faiss::HNSWStats", align 16 ; 5 uses
+  %21 = alloca %"struct.faiss::HNSWStats", align 16 ; 6 uses
   %22 = alloca %"struct.faiss::MinimaxHeapT.161", align 8 ; 18 uses
   %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %24 = alloca %"class.std::priority_queue.145", align 8 ; 13 uses
@@ -273,36 +273,40 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %_ZN5f
   br i1 %i.al, label %.lr.ph.i, label %._crit_edge.i
 
 .lr.ph.i:                                         ; preds = %bb.g
-  %i.am = getelementptr inbounds nuw i8, ptr %21, i64 16
+  %26 = getelementptr inbounds nuw i8, ptr %21, i64 16
+  %i.am = getelementptr inbounds nuw i8, ptr %21, i64 24
   br label %bb.h
 
 ._crit_edge.i.loopexit:                           ; preds = %bb.h
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 24
   store <2 x i64> %i.at, ptr %0, align 8
-  store <2 x i64> %31, ptr %i.an, align 8
-  %26 = add <2 x i64> %i.at, splat (i64 1)
-  %27 = extractelement <2 x i64> %31, i64 0
-  %28 = extractelement <2 x i64> %31, i64 1
+  store i64 %32, ptr %i.an, align 8
+  store i64 %34, ptr %27, align 8
+  %28 = add <2 x i64> %i.at, splat (i64 1)
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.i.loopexit, %bb.g
-  %i.ao = phi i64 [ 0, %bb.g ], [ %27, %._crit_edge.i.loopexit ] ; 4 uses
-  %.promoted = phi i64 [ 0, %bb.g ], [ %28, %._crit_edge.i.loopexit ] ; 2 uses
-  %i.ap = phi <2 x i64> [ splat (i64 1), %bb.g ], [ %26, %._crit_edge.i.loopexit ] ; 4 uses
+  %i.ao = phi i64 [ 0, %bb.g ], [ %32, %._crit_edge.i.loopexit ] ; 4 uses
+  %.promoted = phi i64 [ 0, %bb.g ], [ %34, %._crit_edge.i.loopexit ] ; 2 uses
+  %i.ap = phi <2 x i64> [ splat (i64 1), %bb.g ], [ %28, %._crit_edge.i.loopexit ] ; 4 uses
   %.sroa.speculated.i = tail call i32 @llvm.smax.i32(i32 %.029.i, i32 %spec.select.i.i) ; 8 uses
   %i.aq = trunc nuw i8 %.145.i to i1
   br i1 %i.aq, label %bb.i, label %bb.w
 
 bb.h:                                             ; preds = %bb.h, %.lr.ph.i
+  %29 = phi i64 [ 0, %.lr.ph.i ], [ %34, %bb.h ]
+  %30 = phi i64 [ 0, %.lr.ph.i ], [ %32, %bb.h ]
   %.043107.i = phi i32 [ %i.ak, %.lr.ph.i ], [ %i.au, %bb.h ] ; 3 uses
-  %29 = phi <2 x i64> [ zeroinitializer, %.lr.ph.i ], [ %i.at, %bb.h ]
-  %i.ar = phi <2 x i64> [ zeroinitializer, %.lr.ph.i ], [ %31, %bb.h ]
+  %i.ar = phi <2 x i64> [ zeroinitializer, %.lr.ph.i ], [ %i.at, %bb.h ]
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #20, !noalias !861
   call fastcc void @_ZN5faiss12_GLOBAL__N_126greedy_update_nearest_implINS_4CMinIflEEEENS_9HNSWStatsERKNS_4HNSWERNS_16DistanceComputerEiRiRf(ptr dead_on_unwind noalias nonnull writable align 8 %21, ptr noundef nonnull readonly align 8 dereferenceable(5206) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, i32 noundef %.043107.i, ptr noundef nonnull align 4 dereferenceable(4) %i.j, ptr noundef nonnull align 4 dereferenceable(4) %i.k), !noalias !861
   %i.as = load <2 x i64>, ptr %21, align 16, !tbaa !69, !noalias !861
-  %i.at = add <2 x i64> %i.as, %29                ; 3 uses
-  %30 = load <2 x i64>, ptr %i.am, align 16, !tbaa !69, !noalias !861
-  %31 = add <2 x i64> %30, %i.ar                  ; 4 uses
+  %i.at = add <2 x i64> %i.as, %i.ar              ; 3 uses
+  %31 = load i64, ptr %26, align 16, !tbaa !185, !noalias !861
+  %32 = add i64 %31, %30                          ; 3 uses
+  %33 = load i64, ptr %i.am, align 8, !tbaa !186, !noalias !861
+  %34 = add i64 %33, %29                          ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #20, !noalias !861
   %i.au = add nsw i32 %.043107.i, -1
   %i.av = icmp samesign ugt i32 %.043107.i, 1

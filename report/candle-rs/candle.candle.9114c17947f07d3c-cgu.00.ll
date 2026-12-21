@@ -202,7 +202,7 @@ bb.a:
   %i.a = alloca [0 x i8], align 1
   %i.b = alloca [56 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 6 uses
-  %i.d = alloca [24 x i8], align 8                ; 6 uses
+  %i.d = alloca [24 x i8], align 8                ; 7 uses
   %i.e = alloca [48 x i8], align 8                ; 8 uses
   %i.f = alloca [80 x i8], align 8                ; 4 uses
   %i.g = alloca [48 x i8], align 8                ; 8 uses
@@ -420,6 +420,7 @@ bb.r:                                             ; preds = %bb.o
   %.sroa.4136.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ab, i64 32
   %.sroa.5.i.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 16
   %.sroa.5.i.sroa.7.0..sroa_idx75 = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
+  %.sroa.5.i.sroa.8.0..sroa_idx79 = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   br label %bb.s
 
 bb.s:                                             ; preds = %bb.ae, %.lr.ph.i
@@ -480,7 +481,10 @@ bb.x:                                             ; preds = %bb.u
 bb.y:                                             ; preds = %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !1651
   store ptr %.sroa.5.i.sroa.0.0.copyload74, ptr %i.d, align 8, !noalias !1651
-  store <2 x i64> %i.cc, ptr %.sroa.5.i.sroa.7.0..sroa_idx75, align 8, !noalias !1651
+  %3 = extractelement <2 x i64> %i.cc, i64 0      ; 2 uses
+  store i64 %3, ptr %.sroa.5.i.sroa.7.0..sroa_idx75, align 8, !noalias !1651
+  %4 = extractelement <2 x i64> %i.cc, i64 1
+  store i64 %4, ptr %.sroa.5.i.sroa.8.0..sroa_idx79, align 8, !noalias !1651
   %i.cd = load i64, ptr %i.aw, align 8, !alias.scope !1657, !noalias !1651, !noundef !5 ; 3 uses
   %i.ce = load i64, ptr %i.af, align 8, !range !8, !alias.scope !1657, !noalias !1651, !noundef !5
   %i.cf = icmp eq i64 %i.cd, %i.ce
@@ -497,7 +501,6 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %switch.i.i.i, label %.body230.i, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %3 = extractelement <2 x i64> %i.cc, i64 0
   %i.ch = inttoptr i64 %3 to ptr
   %i.ci = atomicrmw add ptr %i.ch, i64 -1 release, align 8, !noalias !1659
   %i.cj = icmp eq i64 %i.ci, 1

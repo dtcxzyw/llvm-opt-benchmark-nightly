@@ -205,11 +205,10 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.d, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCs5yXxDE1DkoT_4tera5value5ValueB19_ENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_7sort_byNCNvNtB1e_7filters4sort0E0EB1e_.exit, !dbg !6501
 
 bb.d:                                             ; preds = %.lr.ph
-  %4 = load ptr, ptr %.sroa.0.014, align 8, !dbg !6506, !nonnull !558, !align !747, !noundef !558 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.014, i64 8, !dbg !6506
-  %i.g = load ptr, ptr %5, align 8, !dbg !6506, !nonnull !558, !align !747, !noundef !558 ; 2 uses
-    #dbg_value(ptr %4, !1806, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6448)
-    #dbg_value(ptr %i.g, !1806, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6448)
+  %4 = load <2 x ptr>, ptr %.sroa.0.014, align 8, !dbg !6506 ; 2 uses
+  %i.g = load ptr, ptr %.sroa.0.014, align 8, !dbg !6506, !nonnull !558, !align !747, !noundef !558 ; 2 uses
+    #dbg_value(ptr %i.g, !1806, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6448)
+    #dbg_value(ptr poison, !1806, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6448)
     #dbg_value(ptr undef, !1807, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6424)
     #dbg_value(ptr %.sroa.0.014, !1807, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6424)
     #dbg_value(i64 1, !1807, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !6424)
@@ -249,7 +248,7 @@ bb.e:                                             ; preds = %bb.f
     #dbg_value(ptr poison, !1242, !DIExpression(), !6457)
     #dbg_value(ptr poison, !1238, !DIExpression(), !6458)
     #dbg_value(ptr poison, !1246, !DIExpression(), !6459)
-  %i.k = invoke noundef range(i8 -1, 2) i8 @_RNvXs6_NtCs5yXxDE1DkoT_4tera5valueNtB5_5ValueNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %4, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.val17.i)
+  %i.k = invoke noundef range(i8 -1, 2) i8 @_RNvXs6_NtCs5yXxDE1DkoT_4tera5valueNtB5_5ValueNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.g, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.val17.i)
           to label %bb.f unwind label %bb.g, !dbg !6511
 
 bb.f:                                             ; preds = %.lr.ph27
@@ -258,15 +257,13 @@ bb.f:                                             ; preds = %.lr.ph27
   br i1 %i.l, label %bb.e, label %._crit_edge28, !dbg !6510
 
 ._crit_edge28:                                    ; preds = %bb.e, %bb.f, %bb.d
-  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6513 ; 2 uses
+  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6513
     #dbg_value(ptr undef, !1820, !DIExpression(), !6415)
     #dbg_value(ptr undef, !1816, !DIExpression(), !6414)
     #dbg_value(ptr undef, !1824, !DIExpression(), !6423)
     #dbg_value(ptr %.sroa.0.0.i.lcssa, !1825, !DIExpression(), !6423)
     #dbg_value(i64 1, !1826, !DIExpression(), !6423)
-  store ptr %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6514, !noalias !6494
-  %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.lcssa, i64 8, !dbg !6514
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !dbg !6514, !noalias !6494
+  store <2 x ptr> %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6514, !noalias !6494
   br label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCs5yXxDE1DkoT_4tera5value5ValueB19_ENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_7sort_byNCNvNtB1e_7filters4sort0E0EB1e_.exit, !dbg !6515
 
 bb.g:                                             ; preds = %.lr.ph27
@@ -277,9 +274,10 @@ bb.g:                                             ; preds = %.lr.ph27
     #dbg_value(ptr undef, !1824, !DIExpression(), !6421)
     #dbg_value(ptr %.sroa.0.0.i25, !1825, !DIExpression(), !6421)
     #dbg_value(i64 1, !1826, !DIExpression(), !6421)
-  store ptr %4, ptr %.sroa.0.0.i25, align 8, !dbg !6516, !noalias !6495
+  store ptr %i.g, ptr %.sroa.0.0.i25, align 8, !dbg !6516, !noalias !6495
   %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i25, i64 8, !dbg !6516
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6516, !noalias !6495
+  %5 = extractelement <2 x ptr> %4, i64 1, !dbg !6516
+  store ptr %5, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6516, !noalias !6495
   resume { ptr, i32 } %i.m, !dbg !6517
 
 _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCs5yXxDE1DkoT_4tera5value5ValueB19_ENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_7sort_byNCNvNtB1e_7filters4sort0E0EB1e_.exit: ; preds = %.lr.ph, %._crit_edge28
@@ -366,11 +364,10 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.sroa.0.0.i.i.i.i, label %bb.d, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapINtNtB29_3vec3VechEE0E0EB1g_.exit, !dbg !6607
 
 bb.d:                                             ; preds = %.lr.ph
-  %4 = load ptr, ptr %.sroa.0.014, align 8, !dbg !6613, !nonnull !558, !align !1002, !noundef !558 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.014, i64 8, !dbg !6613
-  %i.g = load ptr, ptr %5, align 8, !dbg !6613, !nonnull !558, !align !747, !noundef !558 ; 2 uses
-    #dbg_value(ptr %4, !1850, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6558)
-    #dbg_value(ptr %i.g, !1850, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6558)
+  %4 = load <2 x ptr>, ptr %.sroa.0.014, align 8, !dbg !6613 ; 2 uses
+  %i.g = load ptr, ptr %.sroa.0.014, align 8, !dbg !6613, !nonnull !558, !align !1002, !noundef !558 ; 2 uses
+    #dbg_value(ptr %i.g, !1850, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6558)
+    #dbg_value(ptr poison, !1850, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6558)
     #dbg_value(ptr undef, !1851, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6538)
     #dbg_value(ptr %.sroa.0.014, !1851, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6538)
     #dbg_value(i64 1, !1851, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !6538)
@@ -404,9 +401,9 @@ bb.e:                                             ; preds = %bb.f
     #dbg_value(ptr poison, !1008, !DIExpression(), !6560)
     #dbg_value(ptr poison, !1015, !DIExpression(), !6562)
     #dbg_value(ptr poison, !1018, !DIExpression(), !6562)
-    #dbg_value(ptr %4, !1023, !DIExpression(), !6564)
+    #dbg_value(ptr poison, !1023, !DIExpression(), !6564)
     #dbg_value(ptr %.val17.i, !1026, !DIExpression(), !6564)
-  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %4, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
+  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %i.g, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
           to label %bb.f unwind label %bb.g, !dbg !6618 ; 2 uses
 
 bb.f:                                             ; preds = %.lr.ph27
@@ -417,15 +414,13 @@ bb.f:                                             ; preds = %.lr.ph27
   br i1 %.sroa.0.0.i.i.i21.i, label %bb.e, label %._crit_edge28, !dbg !6617
 
 ._crit_edge28:                                    ; preds = %bb.e, %bb.f, %bb.d
-  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6621 ; 2 uses
+  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6621
     #dbg_value(ptr undef, !1864, !DIExpression(), !6529)
     #dbg_value(ptr undef, !1860, !DIExpression(), !6528)
     #dbg_value(ptr undef, !1868, !DIExpression(), !6537)
     #dbg_value(ptr %.sroa.0.0.i.lcssa, !1869, !DIExpression(), !6537)
     #dbg_value(i64 1, !1870, !DIExpression(), !6537)
-  store ptr %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6622, !noalias !6600
-  %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.lcssa, i64 8, !dbg !6622
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !dbg !6622, !noalias !6600
+  store <2 x ptr> %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6622, !noalias !6600
   br label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapINtNtB29_3vec3VechEE0E0EB1g_.exit, !dbg !6623
 
 bb.g:                                             ; preds = %.lr.ph27
@@ -436,9 +431,10 @@ bb.g:                                             ; preds = %.lr.ph27
     #dbg_value(ptr undef, !1868, !DIExpression(), !6535)
     #dbg_value(ptr %.sroa.0.0.i25, !1869, !DIExpression(), !6535)
     #dbg_value(i64 1, !1870, !DIExpression(), !6535)
-  store ptr %4, ptr %.sroa.0.0.i25, align 8, !dbg !6624, !noalias !6601
+  store ptr %i.g, ptr %.sroa.0.0.i25, align 8, !dbg !6624, !noalias !6601
   %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i25, i64 8, !dbg !6624
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6624, !noalias !6601
+  %5 = extractelement <2 x ptr> %4, i64 1, !dbg !6624
+  store ptr %5, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6624, !noalias !6601
   resume { ptr, i32 } %i.m, !dbg !6625
 
 _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapINtNtB29_3vec3VechEE0E0EB1g_.exit: ; preds = %.lr.ph, %._crit_edge28
@@ -525,11 +521,10 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.sroa.0.0.i.i.i.i, label %bb.d, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapNtNtNtBa_2io4util4SinkE0E0EB1g_.exit, !dbg !6715
 
 bb.d:                                             ; preds = %.lr.ph
-  %4 = load ptr, ptr %.sroa.0.014, align 8, !dbg !6721, !nonnull !558, !align !1002, !noundef !558 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.014, i64 8, !dbg !6721
-  %i.g = load ptr, ptr %5, align 8, !dbg !6721, !nonnull !558, !align !747, !noundef !558 ; 2 uses
-    #dbg_value(ptr %4, !1891, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6666)
-    #dbg_value(ptr %i.g, !1891, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6666)
+  %4 = load <2 x ptr>, ptr %.sroa.0.014, align 8, !dbg !6721 ; 2 uses
+  %i.g = load ptr, ptr %.sroa.0.014, align 8, !dbg !6721, !nonnull !558, !align !1002, !noundef !558 ; 2 uses
+    #dbg_value(ptr %i.g, !1891, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6666)
+    #dbg_value(ptr poison, !1891, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6666)
     #dbg_value(ptr undef, !1892, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6646)
     #dbg_value(ptr %.sroa.0.014, !1892, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6646)
     #dbg_value(i64 1, !1892, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !6646)
@@ -563,9 +558,9 @@ bb.e:                                             ; preds = %bb.f
     #dbg_value(ptr poison, !1067, !DIExpression(), !6668)
     #dbg_value(ptr poison, !1015, !DIExpression(), !6670)
     #dbg_value(ptr poison, !1018, !DIExpression(), !6670)
-    #dbg_value(ptr %4, !1023, !DIExpression(), !6672)
+    #dbg_value(ptr poison, !1023, !DIExpression(), !6672)
     #dbg_value(ptr %.val17.i, !1026, !DIExpression(), !6672)
-  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %4, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
+  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %i.g, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
           to label %bb.f unwind label %bb.g, !dbg !6726 ; 2 uses
 
 bb.f:                                             ; preds = %.lr.ph27
@@ -576,15 +571,13 @@ bb.f:                                             ; preds = %.lr.ph27
   br i1 %.sroa.0.0.i.i.i21.i, label %bb.e, label %._crit_edge28, !dbg !6725
 
 ._crit_edge28:                                    ; preds = %bb.e, %bb.f, %bb.d
-  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6729 ; 2 uses
+  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6729
     #dbg_value(ptr undef, !1864, !DIExpression(), !6637)
     #dbg_value(ptr undef, !1860, !DIExpression(), !6636)
     #dbg_value(ptr undef, !1868, !DIExpression(), !6645)
     #dbg_value(ptr %.sroa.0.0.i.lcssa, !1869, !DIExpression(), !6645)
     #dbg_value(i64 1, !1870, !DIExpression(), !6645)
-  store ptr %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6730, !noalias !6708
-  %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.lcssa, i64 8, !dbg !6730
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !dbg !6730, !noalias !6708
+  store <2 x ptr> %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6730, !noalias !6708
   br label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapNtNtNtBa_2io4util4SinkE0E0EB1g_.exit, !dbg !6731
 
 bb.g:                                             ; preds = %.lr.ph27
@@ -595,9 +588,10 @@ bb.g:                                             ; preds = %.lr.ph27
     #dbg_value(ptr undef, !1868, !DIExpression(), !6643)
     #dbg_value(ptr %.sroa.0.0.i25, !1869, !DIExpression(), !6643)
     #dbg_value(i64 1, !1870, !DIExpression(), !6643)
-  store ptr %4, ptr %.sroa.0.0.i25, align 8, !dbg !6732, !noalias !6709
+  store ptr %i.g, ptr %.sroa.0.0.i25, align 8, !dbg !6732, !noalias !6709
   %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i25, i64 8, !dbg !6732
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6732, !noalias !6709
+  %5 = extractelement <2 x ptr> %4, i64 1, !dbg !6732
+  store ptr %5, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6732, !noalias !6709
   resume { ptr, i32 } %i.m, !dbg !6733
 
 _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapNtNtNtBa_2io4util4SinkE0E0EB1g_.exit: ; preds = %.lr.ph, %._crit_edge28
@@ -684,11 +678,10 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.sroa.0.0.i.i.i.i, label %bb.d, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapQINtNtB29_3vec3VechEE0E0EB1g_.exit, !dbg !6823
 
 bb.d:                                             ; preds = %.lr.ph
-  %4 = load ptr, ptr %.sroa.0.014, align 8, !dbg !6829, !nonnull !558, !align !1002, !noundef !558 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.014, i64 8, !dbg !6829
-  %i.g = load ptr, ptr %5, align 8, !dbg !6829, !nonnull !558, !align !747, !noundef !558 ; 2 uses
-    #dbg_value(ptr %4, !1909, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6774)
-    #dbg_value(ptr %i.g, !1909, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6774)
+  %4 = load <2 x ptr>, ptr %.sroa.0.014, align 8, !dbg !6829 ; 2 uses
+  %i.g = load ptr, ptr %.sroa.0.014, align 8, !dbg !6829, !nonnull !558, !align !1002, !noundef !558 ; 2 uses
+    #dbg_value(ptr %i.g, !1909, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6774)
+    #dbg_value(ptr poison, !1909, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6774)
     #dbg_value(ptr undef, !1910, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !6754)
     #dbg_value(ptr %.sroa.0.014, !1910, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !6754)
     #dbg_value(i64 1, !1910, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !6754)
@@ -722,9 +715,9 @@ bb.e:                                             ; preds = %bb.f
     #dbg_value(ptr poison, !1081, !DIExpression(), !6776)
     #dbg_value(ptr poison, !1015, !DIExpression(), !6778)
     #dbg_value(ptr poison, !1018, !DIExpression(), !6778)
-    #dbg_value(ptr %4, !1023, !DIExpression(), !6780)
+    #dbg_value(ptr poison, !1023, !DIExpression(), !6780)
     #dbg_value(ptr %.val17.i, !1026, !DIExpression(), !6780)
-  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %4, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
+  %i.k = invoke noundef i8 @_RNvXs1_NtNtCs5yXxDE1DkoT_4tera5value3keyNtB5_3KeyNtNtCsf3Ta7LF998c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %i.g, ptr noalias nofree noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(32) %.val17.i)
           to label %bb.f unwind label %bb.g, !dbg !6834 ; 2 uses
 
 bb.f:                                             ; preds = %.lr.ph27
@@ -735,15 +728,13 @@ bb.f:                                             ; preds = %.lr.ph27
   br i1 %.sroa.0.0.i.i.i21.i, label %bb.e, label %._crit_edge28, !dbg !6833
 
 ._crit_edge28:                                    ; preds = %bb.e, %bb.f, %bb.d
-  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6837 ; 2 uses
+  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i25, %bb.f ], !dbg !6837
     #dbg_value(ptr undef, !1864, !DIExpression(), !6745)
     #dbg_value(ptr undef, !1860, !DIExpression(), !6744)
     #dbg_value(ptr undef, !1868, !DIExpression(), !6753)
     #dbg_value(ptr %.sroa.0.0.i.lcssa, !1869, !DIExpression(), !6753)
     #dbg_value(i64 1, !1870, !DIExpression(), !6753)
-  store ptr %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6838, !noalias !6816
-  %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.lcssa, i64 8, !dbg !6838
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !dbg !6838, !noalias !6816
+  store <2 x ptr> %4, ptr %.sroa.0.0.i.lcssa, align 8, !dbg !6838, !noalias !6816
   br label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapQINtNtB29_3vec3VechEE0E0EB1g_.exit, !dbg !6839
 
 bb.g:                                             ; preds = %.lr.ph27
@@ -754,9 +745,10 @@ bb.g:                                             ; preds = %.lr.ph27
     #dbg_value(ptr undef, !1868, !DIExpression(), !6751)
     #dbg_value(ptr %.sroa.0.0.i25, !1869, !DIExpression(), !6751)
     #dbg_value(i64 1, !1870, !DIExpression(), !6751)
-  store ptr %4, ptr %.sroa.0.0.i25, align 8, !dbg !6840, !noalias !6817
+  store ptr %i.g, ptr %.sroa.0.0.i25, align 8, !dbg !6840, !noalias !6817
   %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i25, i64 8, !dbg !6840
-  store ptr %i.g, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6840, !noalias !6817
+  %5 = extractelement <2 x ptr> %4, i64 1, !dbg !6840
+  store ptr %5, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !dbg !6840, !noalias !6817
   resume { ptr, i32 } %i.m, !dbg !6841
 
 _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTRNtNtNtCs5yXxDE1DkoT_4tera5value3key3KeyRNtB1e_5ValueENCINvMNtCsgCecv3eZDcN_5alloc5sliceSB18_11sort_by_keyB19_NCINvB1e_10format_mapQINtNtB29_3vec3VechEE0E0EB1g_.exit: ; preds = %.lr.ph, %._crit_edge28

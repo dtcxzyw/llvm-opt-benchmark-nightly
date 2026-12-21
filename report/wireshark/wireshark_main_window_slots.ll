@@ -202,10 +202,10 @@ _ZN7QStringD2Ev.exit50:                           ; preds = %bb.a, %bb.j, %_ZN17
 define void @_ZN19WiresharkMainWindow21filterMenuAboutToShowEv(ptr noundef align 8 dereferenceable_or_null(1136) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %class.QString, align 16            ; 5 uses
-  %2 = alloca %class.QString, align 16            ; 6 uses
+  %2 = alloca %class.QString, align 8             ; 6 uses
   %3 = alloca %class.QString, align 8             ; 9 uses
   %4 = alloca %class.QString, align 16            ; 8 uses
-  %5 = alloca %class.QString, align 16            ; 7 uses
+  %5 = alloca %class.QString, align 8             ; 8 uses
   %6 = alloca %class.QList.10, align 8            ; 9 uses
   %i.a = tail call noundef ptr @_ZNK7QObject6senderEv(ptr noundef align 8 dereferenceable_or_null(16) %0)
   %i.b = tail call noundef ptr @_ZNK11QMetaObject4castEPK7QObject(ptr noundef align 8 dereferenceable_or_null(56) @_ZN5QMenu16staticMetaObjectE, ptr noundef %i.a) ; 4 uses
@@ -284,18 +284,19 @@ bb.g:                                             ; preds = %_ZNK11CaptureFile7c
 _ZN7QStringD2Ev.exit.i:                           ; preds = %.split.i.i, %bb.g
   %.sink5.i.i = phi i64 [ %i.w, %.split.i.i ], [ 0, %bb.g ]
   call void @_ZN7QString8fromUtf8E14QByteArrayView(ptr dead_on_unwind nonnull writable sret(%class.QString) align 8 %2, i64 %.sink5.i.i, ptr %i.v)
-  %7 = load <2 x ptr>, ptr %2, align 16
-  %i.x = load ptr, ptr %2, align 16               ; 2 uses
+  %7 = load ptr, ptr %2, align 8                  ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.x = load ptr, ptr %8, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.z = load i64, ptr %i.y, align 16
+  %i.z = load i64, ptr %i.y, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   invoke void @wmem_free(ptr noundef null, ptr noundef %i.v)
           to label %_ZNK11CaptureFile7capFileEv.exit.thread unwind label %bb.w
 
 _ZNK11CaptureFile7capFileEv.exit.thread:          ; preds = %.noexc, %_ZN7QStringD2Ev.exit.i, %_ZNK11CaptureFile7capFileEv.exit27, %_ZNK11CaptureFile7capFileEv.exit
-  %.sroa.076.0.a = phi ptr [ null, %_ZNK11CaptureFile7capFileEv.exit ], [ null, %_ZNK11CaptureFile7capFileEv.exit27 ], [ %i.x, %_ZN7QStringD2Ev.exit.i ], [ null, %.noexc ] ; 10 uses
+  %.sroa.076.0 = phi ptr [ null, %_ZNK11CaptureFile7capFileEv.exit ], [ null, %_ZNK11CaptureFile7capFileEv.exit27 ], [ %7, %_ZN7QStringD2Ev.exit.i ], [ null, %.noexc ] ; 11 uses
+  %.sroa.076.0.a = phi ptr [ null, %_ZNK11CaptureFile7capFileEv.exit ], [ null, %_ZNK11CaptureFile7capFileEv.exit27 ], [ %i.x, %_ZN7QStringD2Ev.exit.i ], [ null, %.noexc ]
   %.sroa.14.0 = phi i64 [ 0, %_ZNK11CaptureFile7capFileEv.exit ], [ 0, %_ZNK11CaptureFile7capFileEv.exit27 ], [ %i.z, %_ZN7QStringD2Ev.exit.i ], [ 0, %.noexc ] ; 2 uses
-  %8 = phi <2 x ptr> [ splat (ptr null), %_ZNK11CaptureFile7capFileEv.exit ], [ splat (ptr null), %_ZNK11CaptureFile7capFileEv.exit27 ], [ %7, %_ZN7QStringD2Ev.exit.i ], [ splat (ptr null), %.noexc ]
   %i.aa = icmp ne i64 %.sroa.14.0, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   invoke void @_ZNK7QObject10objectNameEv(ptr dead_on_unwind nonnull writable sret(%class.QString) align 8 %3, ptr noundef align 8 dereferenceable_or_null(16) %i.b)
@@ -353,14 +354,16 @@ _ZN7QStringD2Ev.exit46:                           ; preds = %_ZN7QStringD2Ev.exi
 
 bb.l:                                             ; preds = %_ZN7QStringD2Ev.exit46
   %i.am = icmp eq i32 %i.af, 0
-  store <2 x ptr> %8, ptr %5, align 16
+  store ptr %.sroa.076.0, ptr %5, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store ptr %.sroa.076.0.a, ptr %9, align 8
   %i.an = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i64 %.sroa.14.0, ptr %i.an, align 16
-  %.not.i.i.i47 = icmp eq ptr %.sroa.076.0.a, null ; 2 uses
+  store i64 %.sroa.14.0, ptr %i.an, align 8
+  %.not.i.i.i47 = icmp eq ptr %.sroa.076.0, null  ; 2 uses
   br i1 %.not.i.i.i47, label %_ZN7QStringC2ERKS_.exit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.ao = atomicrmw add ptr %.sroa.076.0.a, i32 1 acq_rel, align 4 ; 0 uses
+  %i.ao = atomicrmw add ptr %.sroa.076.0, i32 1 acq_rel, align 4 ; 0 uses
   br label %_ZN7QStringC2ERKS_.exit
 
 _ZN7QStringC2ERKS_.exit:                          ; preds = %bb.l, %bb.m
@@ -368,7 +371,7 @@ _ZN7QStringC2ERKS_.exit:                          ; preds = %bb.l, %bb.m
           to label %bb.n unwind label %bb.x
 
 bb.n:                                             ; preds = %_ZN7QStringC2ERKS_.exit
-  %i.aq = load ptr, ptr %5, align 16              ; 2 uses
+  %i.aq = load ptr, ptr %5, align 8               ; 2 uses
   %.not.i.i.i48 = icmp eq ptr %i.aq, null
   br i1 %.not.i.i.i48, label %_ZN7QStringD2Ev.exit51, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i49
 
@@ -378,7 +381,7 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i49:    ; preds = %bb.n
   br i1 %.not.i.i50, label %bb.o, label %_ZN7QStringD2Ev.exit51
 
 bb.o:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i49
-  %i.as = load ptr, ptr %5, align 16
+  %i.as = load ptr, ptr %5, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.as, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit51
 
@@ -411,12 +414,12 @@ _ZN5QListIP7QActionED2Ev.exit:                    ; preds = %bb.q, %_ZN17QArrayD
   br i1 %.not.i.i.i47, label %_ZN7QStringD2Ev.exit57, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i55
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i55:    ; preds = %_ZN5QListIP7QActionED2Ev.exit
-  %i.aw = atomicrmw add ptr %.sroa.076.0.a, i32 -1 acq_rel, align 4
+  %i.aw = atomicrmw add ptr %.sroa.076.0, i32 -1 acq_rel, align 4
   %.not.i.i56 = icmp eq i32 %i.aw, 1
   br i1 %.not.i.i56, label %bb.s, label %_ZN7QStringD2Ev.exit57
 
 bb.s:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i55
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.076.0.a, i64 noundef 2, i64 noundef 8) #25
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.076.0, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit57
 
 _ZN7QStringD2Ev.exit57:                           ; preds = %_ZN5QListIP7QActionED2Ev.exit, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i55, %bb.s
@@ -451,7 +454,7 @@ _ZN7QStringD2Ev.exit61:                           ; preds = %bb.v, %_ZN17QArrayD
   br label %_ZN7QStringD2Ev.exit65
 
 bb.w:                                             ; preds = %_ZNK11CaptureFile7capFileEv.exit29, %bb.d, %bb.b, %bb.a, %_ZNK11CaptureFile7capFileEv.exit31, %_ZN7QStringD2Ev.exit.i, %_ZN7QStringD2Ev.exit46
-  %.sroa.076.1 = phi ptr [ %.sroa.076.0.a, %_ZN7QStringD2Ev.exit46 ], [ %i.x, %_ZN7QStringD2Ev.exit.i ], [ null, %_ZNK11CaptureFile7capFileEv.exit31 ], [ null, %_ZNK11CaptureFile7capFileEv.exit29 ], [ null, %bb.d ], [ null, %bb.b ], [ null, %bb.a ]
+  %.sroa.076.1 = phi ptr [ %.sroa.076.0, %_ZN7QStringD2Ev.exit46 ], [ %7, %_ZN7QStringD2Ev.exit.i ], [ null, %_ZNK11CaptureFile7capFileEv.exit31 ], [ null, %_ZNK11CaptureFile7capFileEv.exit29 ], [ null, %bb.d ], [ null, %bb.b ], [ null, %bb.a ]
   %i.bc = landingpad { ptr, i32 }
           cleanup
   br label %_ZN7QStringD2Ev.exit65
@@ -459,7 +462,7 @@ bb.w:                                             ; preds = %_ZNK11CaptureFile7c
 bb.x:                                             ; preds = %_ZN7QStringC2ERKS_.exit
   %i.bd = landingpad { ptr, i32 }
           cleanup                                 ; 3 uses
-  %i.be = load ptr, ptr %5, align 16              ; 2 uses
+  %i.be = load ptr, ptr %5, align 8               ; 2 uses
   %.not.i.i.i62 = icmp eq ptr %i.be, null
   br i1 %.not.i.i.i62, label %_ZN7QStringD2Ev.exit65, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63
 
@@ -469,7 +472,7 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63:    ; preds = %bb.x
   br i1 %.not.i.i64, label %bb.y, label %_ZN7QStringD2Ev.exit65
 
 bb.y:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63
-  %i.bg = load ptr, ptr %5, align 16
+  %i.bg = load ptr, ptr %5, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.bg, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit65
 
@@ -501,7 +504,7 @@ _ZN5QListIP7QActionED2Ev.exit69:                  ; preds = %bb.ab, %_ZN17QArray
   br label %_ZN7QStringD2Ev.exit65
 
 _ZN7QStringD2Ev.exit65:                           ; preds = %bb.y, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63, %bb.x, %_ZN7QStringD2Ev.exit61, %bb.w, %_ZN5QListIP7QActionED2Ev.exit69
-  %.sroa.076.2 = phi ptr [ %.sroa.076.0.a, %_ZN5QListIP7QActionED2Ev.exit69 ], [ %.sroa.076.0.a, %bb.y ], [ %.sroa.076.1, %bb.w ], [ %.sroa.076.0.a, %_ZN7QStringD2Ev.exit61 ], [ %.sroa.076.0.a, %bb.x ], [ %.sroa.076.0.a, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63 ] ; 3 uses
+  %.sroa.076.2 = phi ptr [ %.sroa.076.0, %_ZN5QListIP7QActionED2Ev.exit69 ], [ %.sroa.076.0, %bb.y ], [ %.sroa.076.1, %bb.w ], [ %.sroa.076.0, %_ZN7QStringD2Ev.exit61 ], [ %.sroa.076.0, %bb.x ], [ %.sroa.076.0, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63 ] ; 3 uses
   %.pn21.pn.pn.pn = phi { ptr, i32 } [ %.pn21, %_ZN5QListIP7QActionED2Ev.exit69 ], [ %i.bd, %bb.y ], [ %i.bc, %bb.w ], [ %.pn19, %_ZN7QStringD2Ev.exit61 ], [ %i.bd, %bb.x ], [ %i.bd, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i63 ]
   %.not.i.i.i70 = icmp eq ptr %.sroa.076.2, null
   br i1 %.not.i.i.i70, label %_ZN7QStringD2Ev.exit73, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i71
@@ -904,8 +907,8 @@ begin_hunk_1_@_ZN19WiresharkMainWindow28connectStatisticsMenuActionsEv:bb.a
 ; Function Attrs: mustprogress null_pointer_is_valid sspstrong uwtable
 define void @_ZN19WiresharkMainWindow27showResolvedAddressesDialogEv(ptr noundef align 8 dereferenceable_or_null(1136) %0) #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %class.QString, align 16            ; 6 uses
-  %2 = alloca %class.QString, align 16            ; 7 uses
+  %1 = alloca %class.QString, align 8             ; 6 uses
+  %2 = alloca %class.QString, align 8             ; 8 uses
   %i.a = getelementptr i8, ptr %0, i64 40         ; 3 uses
   %i.b = invoke noundef zeroext i1 @_ZNK11CaptureFile7isValidEv(ptr noundef align 8 dereferenceable_or_null(48) %i.a)
           to label %bb.b unwind label %bb.n
@@ -943,10 +946,11 @@ _ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPoi
           to label %bb.e unwind label %bb.n
 
 bb.e:                                             ; preds = %_ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPointerIT_EE5valueEbE4typeELb1EEERKS4_.exit.i
-  %3 = load <2 x ptr>, ptr %1, align 16
-  %i.j = load ptr, ptr %1, align 16               ; 2 uses
+  %3 = load ptr, ptr %1, align 8                  ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.j = load ptr, ptr %4, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.l = load i64, ptr %i.k, align 16
+  %i.l = load i64, ptr %i.k, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #25
   %i.m = invoke noundef zeroext i1 @_ZNK11CaptureFile7isValidEv(ptr noundef align 8 dereferenceable_or_null(48) %i.a)
           to label %.noexc11 unwind label %bb.n
@@ -966,22 +970,24 @@ _ZNK11CaptureFile7capFileEv.exit12:               ; preds = %bb.f, %.noexc11
   br label %bb.g
 
 bb.g:                                             ; preds = %_ZNK11CaptureFile7capFileEv.exit12, %bb.b
-  %.sroa.0.0.a = phi ptr [ %i.j, %_ZNK11CaptureFile7capFileEv.exit12 ], [ null, %bb.b ] ; 7 uses
+  %.sroa.0.0 = phi ptr [ %3, %_ZNK11CaptureFile7capFileEv.exit12 ], [ null, %bb.b ] ; 8 uses
+  %.sroa.0.0.a = phi ptr [ %i.j, %_ZNK11CaptureFile7capFileEv.exit12 ], [ null, %bb.b ]
   %.sroa.14.0 = phi i64 [ %i.l, %_ZNK11CaptureFile7capFileEv.exit12 ], [ 0, %bb.b ]
   %.07 = phi ptr [ %i.r, %_ZNK11CaptureFile7capFileEv.exit12 ], [ null, %bb.b ]
-  %4 = phi <2 x ptr> [ %3, %_ZNK11CaptureFile7capFileEv.exit12 ], [ splat (ptr null), %bb.b ]
   %i.s = invoke noalias noundef dereferenceable_or_null(176) ptr @_Znwm(i64 noundef 176) #29
           to label %bb.h unwind label %bb.n       ; 3 uses
 
 bb.h:                                             ; preds = %bb.g
-  store <2 x ptr> %4, ptr %2, align 16
+  store ptr %.sroa.0.0, ptr %2, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %.sroa.0.0.a, ptr %5, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i64 %.sroa.14.0, ptr %i.t, align 16
-  %.not.i.i.i13 = icmp eq ptr %.sroa.0.0.a, null  ; 2 uses
+  store i64 %.sroa.14.0, ptr %i.t, align 8
+  %.not.i.i.i13 = icmp eq ptr %.sroa.0.0, null    ; 2 uses
   br i1 %.not.i.i.i13, label %_ZN7QStringC2ERKS_.exit, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.u = atomicrmw add ptr %.sroa.0.0.a, i32 1 acq_rel, align 4 ; 0 uses
+  %i.u = atomicrmw add ptr %.sroa.0.0, i32 1 acq_rel, align 4 ; 0 uses
   br label %_ZN7QStringC2ERKS_.exit
 
 _ZN7QStringC2ERKS_.exit:                          ; preds = %bb.h, %bb.i
@@ -989,7 +995,7 @@ _ZN7QStringC2ERKS_.exit:                          ; preds = %bb.h, %bb.i
           to label %bb.j unwind label %bb.o
 
 bb.j:                                             ; preds = %_ZN7QStringC2ERKS_.exit
-  %i.v = load ptr, ptr %2, align 16               ; 2 uses
+  %i.v = load ptr, ptr %2, align 8                ; 2 uses
   %.not.i.i.i14 = icmp eq ptr %i.v, null
   br i1 %.not.i.i.i14, label %_ZN7QStringD2Ev.exit, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i
 
@@ -999,7 +1005,7 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i:      ; preds = %bb.j
   br i1 %.not.i.i15, label %bb.k, label %_ZN7QStringD2Ev.exit
 
 bb.k:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i
-  %i.x = load ptr, ptr %2, align 16
+  %i.x = load ptr, ptr %2, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.x, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit
 
@@ -1011,19 +1017,19 @@ bb.l:                                             ; preds = %_ZN7QStringD2Ev.exi
   br i1 %.not.i.i.i13, label %_ZN7QStringD2Ev.exit19, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i17
 
 _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i17:    ; preds = %bb.l
-  %i.y = atomicrmw add ptr %.sroa.0.0.a, i32 -1 acq_rel, align 4
+  %i.y = atomicrmw add ptr %.sroa.0.0, i32 -1 acq_rel, align 4
   %.not.i.i18 = icmp eq i32 %i.y, 1
   br i1 %.not.i.i18, label %bb.m, label %_ZN7QStringD2Ev.exit19
 
 bb.m:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i17
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0.a, i64 noundef 2, i64 noundef 8) #25
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef nonnull %.sroa.0.0, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit19
 
 _ZN7QStringD2Ev.exit19:                           ; preds = %bb.l, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i17, %bb.m
   ret void
 
 bb.n:                                             ; preds = %bb.e, %_ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPointerIT_EE5valueEbE4typeELb1EEERKS4_.exit.i, %bb.c, %bb.a, %_ZN7QStringD2Ev.exit, %bb.g
-  %.sroa.0.1 = phi ptr [ %.sroa.0.0.a, %_ZN7QStringD2Ev.exit ], [ %.sroa.0.0.a, %bb.g ], [ %i.j, %bb.e ], [ null, %_ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPointerIT_EE5valueEbE4typeELb1EEERKS4_.exit.i ], [ null, %bb.c ], [ null, %bb.a ]
+  %.sroa.0.1 = phi ptr [ %.sroa.0.0, %_ZN7QStringD2Ev.exit ], [ %.sroa.0.0, %bb.g ], [ %3, %bb.e ], [ null, %_ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPointerIT_EE5valueEbE4typeELb1EEERKS4_.exit.i ], [ null, %bb.c ], [ null, %bb.a ]
   %i.z = landingpad { ptr, i32 }
           cleanup
   br label %bb.q
@@ -1031,7 +1037,7 @@ bb.n:                                             ; preds = %bb.e, %_ZN14QByteAr
 bb.o:                                             ; preds = %_ZN7QStringC2ERKS_.exit
   %i.aa = landingpad { ptr, i32 }
           cleanup
-  %i.ab = load ptr, ptr %2, align 16              ; 2 uses
+  %i.ab = load ptr, ptr %2, align 8               ; 2 uses
   %.not.i.i.i20 = icmp eq ptr %i.ab, null
   br i1 %.not.i.i.i20, label %_ZN7QStringD2Ev.exit23, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i21
 
@@ -1041,7 +1047,7 @@ _ZN17QArrayDataPointerIDsE5derefEv.exit.i.i21:    ; preds = %bb.o
   br i1 %.not.i.i22, label %bb.p, label %_ZN7QStringD2Ev.exit23
 
 bb.p:                                             ; preds = %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i21
-  %i.ad = load ptr, ptr %2, align 16
+  %i.ad = load ptr, ptr %2, align 8
   call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.ad, i64 noundef 2, i64 noundef 8) #25
   br label %_ZN7QStringD2Ev.exit23
 
@@ -1050,7 +1056,7 @@ _ZN7QStringD2Ev.exit23:                           ; preds = %bb.o, %_ZN17QArrayD
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.n, %_ZN7QStringD2Ev.exit23
-  %.sroa.0.2 = phi ptr [ %.sroa.0.1, %bb.n ], [ %.sroa.0.0.a, %_ZN7QStringD2Ev.exit23 ] ; 3 uses
+  %.sroa.0.2 = phi ptr [ %.sroa.0.1, %bb.n ], [ %.sroa.0.0, %_ZN7QStringD2Ev.exit23 ] ; 3 uses
   %.pn.pn = phi { ptr, i32 } [ %i.z, %bb.n ], [ %i.aa, %_ZN7QStringD2Ev.exit23 ]
   %.not.i.i.i24 = icmp eq ptr %.sroa.0.2, null
   br i1 %.not.i.i.i24, label %_ZN7QStringD2Ev.exit27, label %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i25

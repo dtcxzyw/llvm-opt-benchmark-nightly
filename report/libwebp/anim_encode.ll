@@ -205,6 +205,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 1208
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 1200 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1120 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1144 ; 2 uses
   %.val44.pre = load i64, ptr %i.d, align 8, !tbaa !69
   br label %bb.b
@@ -257,12 +258,15 @@ FrameRelease.exit:                                ; preds = %bb.d, %bb.c
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !54
   tail call void @WebPFree(ptr noundef %i.af) #14
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %i.i, i8 0, i64 104, i1 false)
+  %3 = load i64, ptr %i.d, align 8, !tbaa !69
+  %4 = add i64 %3, 1                              ; 2 uses
+  store i64 %4, ptr %i.d, align 8, !tbaa !69
   %i.ag = load i64, ptr %i.a, align 8, !tbaa !73
   %i.ah = add i64 %i.ag, -1                       ; 2 uses
   store i64 %i.ah, ptr %i.a, align 8, !tbaa !73
-  %2 = load <2 x i64>, ptr %i.d, align 8, !tbaa !33
-  %3 = add <2 x i64> %2, <i64 1, i64 -1>          ; 3 uses
-  store <2 x i64> %3, ptr %i.d, align 8, !tbaa !33
+  %5 = load i64, ptr %2, align 8, !tbaa !59
+  %6 = add i64 %5, -1                             ; 2 uses
+  store i64 %6, ptr %2, align 8, !tbaa !59
   %i.ai = load i32, ptr %i.h, align 8, !tbaa !35  ; 2 uses
   %.not43 = icmp eq i32 %i.ai, -1
   br i1 %.not43, label %bb.f, label %bb.e
@@ -274,15 +278,10 @@ bb.e:                                             ; preds = %FrameRelease.exit
 
 bb.f:                                             ; preds = %FrameRelease.exit, %bb.e
   %.not = icmp eq i64 %i.ah, 0
-  %4 = extractelement <2 x i64> %3, i64 0
-  br i1 %.not, label %._crit_edge.loopexit, label %bb.b
+  br i1 %.not, label %._crit_edge, label %bb.b
 
-._crit_edge.loopexit:                             ; preds = %bb.f
-  %5 = extractelement <2 x i64> %3, i64 1
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.._crit_edge_crit_edge
-  %i.ak = phi i64 [ %.pre, %.._crit_edge_crit_edge ], [ %5, %._crit_edge.loopexit ]
+._crit_edge:                                      ; preds = %bb.f, %.._crit_edge_crit_edge
+  %i.ak = phi i64 [ %.pre, %.._crit_edge_crit_edge ], [ %6, %bb.f ]
   %i.al = icmp eq i64 %i.ak, 1
   br i1 %i.al, label %bb.g, label %bb.j
 

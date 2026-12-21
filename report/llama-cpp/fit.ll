@@ -205,15 +205,10 @@ _ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit: ; preds = %.no
   %umax = call i64 @llvm.umax.i64(i64 %i.al, i64 1)
   br label %bb.ap
 
-.preheader1039.loopexit:                          ; preds = %.critedge
-  %21 = extractelement <2 x i64> %27, i64 1
-  %22 = extractelement <2 x i64> %27, i64 0
-  br label %.preheader1039
-
-.preheader1039:                                   ; preds = %.preheader1039.loopexit, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit
-  %.sroa.12.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %.sroa.12.1.a, %.preheader1039.loopexit ] ; 4 uses
-  %.sroa.8.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %21, %.preheader1039.loopexit ] ; 4 uses
-  %.sroa.0924.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %22, %.preheader1039.loopexit ] ; 4 uses
+.preheader1039:                                   ; preds = %.critedge, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit
+  %.sroa.12.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %.sroa.12.1, %.critedge ] ; 4 uses
+  %.sroa.8.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %.sroa.12.1.a, %.critedge ] ; 4 uses
+  %.sroa.0924.0.lcssa = phi i64 [ 0, %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EEC2EmRKS1_.exit ], [ %.sroa.0924.1, %.critedge ] ; 4 uses
   br i1 %.not.i.i.i.i380, label %._crit_edge1394, label %.lr.ph1393
 
 .lr.ph1393:                                       ; preds = %.preheader1039
@@ -402,9 +397,10 @@ bb.ao:                                            ; preds = %.lr.ph.preheader.i.
   br label %_ZNSt6vectorI27llama_memory_breakdown_dataSaIS0_EED2Ev.exit817
 
 bb.ap:                                            ; preds = %.lr.ph1386, %.critedge
+  %.sroa.0924.01385 = phi i64 [ 0, %.lr.ph1386 ], [ %.sroa.0924.1, %.critedge ] ; 6 uses
   %.sroa.12.01383.a = phi i64 [ 0, %.lr.ph1386 ], [ %.sroa.12.1.a, %.critedge ] ; 6 uses
-  %.sroa.0921.01381 = phi ptr [ %i.jp, %.lr.ph1386 ], [ %i.pg, %.critedge ] ; 5 uses
-  %23 = phi <2 x i64> [ zeroinitializer, %.lr.ph1386 ], [ %27, %.critedge ] ; 6 uses
+  %.sroa.12.01383 = phi i64 [ 0, %.lr.ph1386 ], [ %.sroa.12.1, %.critedge ] ; 6 uses
+  %.sroa.0921.01381 = phi ptr [ %i.jp, %.lr.ph1386 ], [ %i.pg, %.critedge ] ; 6 uses
   %i.nd = getelementptr inbounds nuw i8, ptr %.sroa.0921.01381, i64 32
   %i.ne = load ptr, ptr %i.nd, align 8, !tbaa !275 ; 10 uses
   %i.nf = getelementptr inbounds nuw i8, ptr %.sroa.0921.01381, i64 40 ; 2 uses
@@ -415,11 +411,14 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %i.ng, label %bb.ar, label %bb.av
 
 bb.ar:                                            ; preds = %bb.aq
-  %24 = load <2 x i64>, ptr %i.nf, align 8, !tbaa !19
-  %25 = add <2 x i64> %24, %23                    ; 2 uses
+  %21 = load i64, ptr %i.nf, align 8, !tbaa !109
+  %22 = add i64 %21, %.sroa.0924.01385            ; 2 uses
+  %23 = getelementptr inbounds nuw i8, ptr %.sroa.0921.01381, i64 48
+  %24 = load i64, ptr %23, align 8, !tbaa !110
+  %25 = add i64 %24, %.sroa.12.01383.a            ; 2 uses
   %i.nh = getelementptr inbounds nuw i8, ptr %.sroa.0921.01381, i64 56
   %i.ni = load i64, ptr %i.nh, align 8, !tbaa !50
-  %i.nj = add i64 %i.ni, %.sroa.12.01383.a        ; 2 uses
+  %i.nj = add i64 %i.ni, %.sroa.12.01383          ; 2 uses
   %.02022.i.i.i = load ptr, ptr %i.jg, align 8, !tbaa !276 ; 2 uses
   %.not23.i.i.i = icmp eq ptr %.02022.i.i.i, null
   br i1 %.not23.i.i.i, label %._crit_edge.thread.i.i.i, label %.lr.ph.i.i.i
@@ -577,19 +576,21 @@ _ZNSt8_Rb_treeIP24ggml_backend_buffer_typeS1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_
   br label %.critedge.sink.split
 
 .critedge.sink.split:                             ; preds = %.noexc392, %.noexc416
-  %.sroa.12.1.ph.a = phi i64 [ %i.nj, %.noexc392 ], [ %.sroa.12.01383.a, %.noexc416 ]
-  %26 = phi <2 x i64> [ %25, %.noexc392 ], [ %23, %.noexc416 ]
+  %.sroa.12.1.ph = phi i64 [ %i.nj, %.noexc392 ], [ %.sroa.12.01383, %.noexc416 ]
+  %.sroa.12.1.ph.a = phi i64 [ %25, %.noexc392 ], [ %.sroa.12.01383.a, %.noexc416 ]
+  %.sroa.0924.1.ph = phi i64 [ %22, %.noexc392 ], [ %.sroa.0924.01385, %.noexc416 ]
   %i.pe = load i64, ptr %i.jj, align 8, !tbaa !273
   %i.pf = add i64 %i.pe, 1
   store i64 %i.pf, ptr %i.jj, align 8, !tbaa !273
   br label %.critedge
 
 .critedge:                                        ; preds = %bb.ax, %.critedge.sink.split, %bb.aw, %bb.bb, %bb.at, %bb.ay
-  %.sroa.12.1.a = phi i64 [ %.sroa.12.01383.a, %bb.bb ], [ %.sroa.12.01383.a, %bb.aw ], [ %.sroa.12.01383.a, %bb.ay ], [ %.sroa.12.1.ph.a, %.critedge.sink.split ], [ %i.nj, %bb.at ], [ %.sroa.12.01383.a, %bb.ax ] ; 2 uses
-  %27 = phi <2 x i64> [ %23, %bb.bb ], [ %23, %bb.aw ], [ %23, %bb.ay ], [ %26, %.critedge.sink.split ], [ %25, %bb.at ], [ %23, %bb.ax ] ; 3 uses
+  %.sroa.12.1 = phi i64 [ %.sroa.12.01383, %bb.bb ], [ %.sroa.12.01383, %bb.aw ], [ %.sroa.12.01383, %bb.ay ], [ %.sroa.12.1.ph, %.critedge.sink.split ], [ %i.nj, %bb.at ], [ %.sroa.12.01383, %bb.ax ] ; 2 uses
+  %.sroa.12.1.a = phi i64 [ %.sroa.12.01383.a, %bb.bb ], [ %.sroa.12.01383.a, %bb.aw ], [ %.sroa.12.01383.a, %bb.ay ], [ %.sroa.12.1.ph.a, %.critedge.sink.split ], [ %25, %bb.at ], [ %.sroa.12.01383.a, %bb.ax ] ; 2 uses
+  %.sroa.0924.1 = phi i64 [ %.sroa.0924.01385, %bb.bb ], [ %.sroa.0924.01385, %bb.aw ], [ %.sroa.0924.01385, %bb.ay ], [ %.sroa.0924.1.ph, %.critedge.sink.split ], [ %22, %bb.at ], [ %.sroa.0924.01385, %bb.ax ] ; 2 uses
   %i.pg = call noundef ptr @_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base(ptr noundef %.sroa.0921.01381) #28 ; 2 uses
   %.not1009 = icmp eq ptr %i.pg, %i.jq
-  br i1 %.not1009, label %.preheader1039.loopexit, label %bb.ap
+  br i1 %.not1009, label %.preheader1039, label %bb.ap
 
 ._crit_edge1394:                                  ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit570, %.preheader1039
   %i.ph = add i64 %.sroa.8.0.lcssa, %.sroa.12.0.lcssa

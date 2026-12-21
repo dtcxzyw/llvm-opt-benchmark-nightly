@@ -204,27 +204,29 @@ bb.er:                                            ; preds = %.noexc166
   br i1 %i.aee, label %.lr.ph.split.i, label %.lr.ph.split.us.i
 
 .lr.ph.split.us.i:                                ; preds = %.lr.ph.i169, %.noexc173
+  %.0276 = phi float [ %53, %.noexc173 ], [ 0.000000e+00, %.lr.ph.i169 ]
+  %.0 = phi float [ %54, %.noexc173 ], [ 0.000000e+00, %.lr.ph.i169 ]
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.noexc173 ], [ 0, %.lr.ph.i169 ] ; 3 uses
   %.033.us.i = phi double [ %spec.select29.us.i, %.noexc173 ], [ 0.000000e+00, %.lr.ph.i169 ]
   %.02532.us.i = phi i32 [ %spec.select.us.i, %.noexc173 ], [ 1, %.lr.ph.i169 ] ; 2 uses
-  %50 = phi <2 x float> [ %54, %.noexc173 ], [ zeroinitializer, %.lr.ph.i169 ]
   %i.ael = load ptr, ptr %i.aek, align 8, !tbaa !204
   %i.aem = getelementptr inbounds nuw [36 x i8], ptr %i.ael, i64 %indvars.iv.i ; 2 uses
   %i.aen = getelementptr inbounds nuw i8, ptr %i.aem, i64 4
-  %i.aeo = load float, ptr %i.aen, align 4, !tbaa !208
-  %51 = load <2 x float>, ptr %i.aem, align 4, !tbaa !40
-  %52 = fpext float %i.aeo to double
-  %53 = fadd double %.033.us.i, %52               ; 2 uses
+  %i.aeo = load float, ptr %i.aen, align 4, !tbaa !208 ; 2 uses
+  %50 = fpext float %i.aeo to double
+  %51 = fadd double %.033.us.i, %50               ; 2 uses
+  %52 = load float, ptr %i.aem, align 4, !tbaa !209
   %i.aep = getelementptr inbounds nuw [4 x i8], ptr %i.aeh, i64 %indvars.iv.i
   store i32 %.02532.us.i, ptr %i.aep, align 4, !tbaa !11
-  %i.aeq = invoke noundef zeroext i1 @_Z6is_intd(double noundef %53)
+  %i.aeq = invoke noundef zeroext i1 @_Z6is_intd(double noundef %51)
           to label %.noexc173 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 .noexc173:                                        ; preds = %.lr.ph.split.us.i
-  %54 = fadd <2 x float> %50, %51                 ; 2 uses
+  %53 = fadd float %.0276, %52                    ; 2 uses
+  %54 = fadd float %.0, %i.aeo                    ; 2 uses
   %i.aer = zext i1 %i.aeq to i32
   %spec.select.us.i = add nuw nsw i32 %.02532.us.i, %i.aer
-  %spec.select29.us.i = select i1 %i.aeq, double 0.000000e+00, double %53
+  %spec.select29.us.i = select i1 %i.aeq, double 0.000000e+00, double %51
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %i.aes = load i32, ptr %i.ht, align 8, !tbaa !173
   %i.aet = sext i32 %i.aes to i64
@@ -232,10 +234,11 @@ bb.er:                                            ; preds = %.noexc166
   br i1 %i.aeu, label %.lr.ph.split.us.i, label %.loopexit283, !llvm.loop !90
 
 .lr.ph.split.i:                                   ; preds = %.lr.ph.i169, %.noexc174
+  %.1277 = phi float [ %55, %.noexc174 ], [ 0.000000e+00, %.lr.ph.i169 ]
+  %.1 = phi float [ %56, %.noexc174 ], [ 0.000000e+00, %.lr.ph.i169 ]
   %indvars.iv36.i = phi i64 [ %indvars.iv.next37.i, %.noexc174 ], [ 0, %.lr.ph.i169 ] ; 6 uses
   %.033.i = phi double [ %spec.select29.i, %.noexc174 ], [ 0.000000e+00, %.lr.ph.i169 ]
   %.02532.i = phi i32 [ %spec.select.i, %.noexc174 ], [ 1, %.lr.ph.i169 ] ; 2 uses
-  %55 = phi <2 x float> [ %58, %.noexc174 ], [ zeroinitializer, %.lr.ph.i169 ]
   %i.aev = load ptr, ptr %i.hu, align 8, !tbaa !172 ; 2 uses
   %.not.i170 = icmp eq ptr %i.aev, null
   %.pre.i171 = load ptr, ptr %i.aek, align 8, !tbaa !204 ; 3 uses
@@ -250,7 +253,7 @@ bb.er:                                            ; preds = %.noexc166
 bb.es:                                            ; preds = %.lr.ph.split.i
   %i.aew = getelementptr inbounds nuw [52 x i8], ptr %i.aev, i64 %indvars.iv36.i
   %i.aex = getelementptr inbounds nuw i8, ptr %i.aew, i64 20
-  %i.aey = load float, ptr %i.aex, align 4, !tbaa !211 ; 2 uses
+  %i.aey = load float, ptr %i.aex, align 4, !tbaa !212 ; 2 uses
   %i.aez = getelementptr inbounds nuw [36 x i8], ptr %.pre.i171, i64 %indvars.iv36.i
   %i.afa = getelementptr inbounds nuw i8, ptr %i.aez, i64 4
   store float %i.aey, ptr %i.afa, align 4, !tbaa !208
@@ -261,16 +264,15 @@ bb.et:                                            ; preds = %bb.es, %.lr.ph.spli
   %i.afc = getelementptr inbounds nuw [36 x i8], ptr %.pre.i171, i64 %indvars.iv36.i
   %i.afd = fpext float %i.afb to double
   %i.afe = fadd double %.033.i, %i.afd            ; 2 uses
-  %i.aff = load float, ptr %i.afc, align 4, !tbaa !212
+  %i.aff = load float, ptr %i.afc, align 4, !tbaa !209
   %i.afg = getelementptr inbounds nuw [4 x i8], ptr %i.aeh, i64 %indvars.iv36.i
   store i32 %.02532.i, ptr %i.afg, align 4, !tbaa !11
   %i.afh = invoke noundef zeroext i1 @_Z6is_intd(double noundef %i.afe)
           to label %.noexc174 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 .noexc174:                                        ; preds = %bb.et
-  %56 = insertelement <2 x float> poison, float %i.aff, i64 0
-  %57 = insertelement <2 x float> %56, float %i.afb, i64 1
-  %58 = fadd <2 x float> %55, %57                 ; 2 uses
+  %55 = fadd float %.1277, %i.aff                 ; 2 uses
+  %56 = fadd float %.1, %i.afb                    ; 2 uses
   %i.afi = zext i1 %i.afh to i32
   %spec.select.i = add nuw nsw i32 %.02532.i, %i.afi
   %spec.select29.i = select i1 %i.afh, double 0.000000e+00, double %i.afe
@@ -281,7 +283,8 @@ bb.et:                                            ; preds = %bb.es, %.lr.ph.spli
   br i1 %i.afl, label %.lr.ph.split.i, label %.loopexit283, !llvm.loop !90
 
 .loopexit283:                                     ; preds = %.noexc173, %.noexc174, %.noexc172
-  %59 = phi <2 x float> [ zeroinitializer, %.noexc172 ], [ %58, %.noexc174 ], [ %54, %.noexc173 ]
+  %.2278 = phi float [ 0.000000e+00, %.noexc172 ], [ %55, %.noexc174 ], [ %53, %.noexc173 ]
+  %.2 = phi float [ 0.000000e+00, %.noexc172 ], [ %56, %.noexc174 ], [ %54, %.noexc173 ]
   %i.afm = load ptr, ptr %i.is, align 8, !tbaa !176 ; 3 uses
   %i.afn = icmp eq ptr %i.afm, null
   br i1 %i.afn, label %bb.ex, label %bb.eu
@@ -296,10 +299,9 @@ bb.eu:                                            ; preds = %.loopexit283
   store i64 0, ptr %i.afq, align 8, !tbaa !37
   %i.afr = getelementptr inbounds nuw i8, ptr %43, i64 32
   store i8 1, ptr %i.afr, align 8, !tbaa !179
-  %60 = fpext <2 x float> %59 to <2 x double>     ; 2 uses
-  %61 = extractelement <2 x double> %60, i64 0
-  %62 = extractelement <2 x double> %60, i64 1
-  %i.afs = invoke noundef nonnull align 8 dereferenceable(40) ptr (ptr, ptr, ...) @_ZN3gmx14LogEntryWriter19appendTextFormattedEPKcz(ptr noundef nonnull align 8 dereferenceable(40) %43, ptr noundef nonnull @.str.74, double noundef %62, double noundef %61)
+  %57 = fpext float %.2 to double
+  %58 = fpext float %.2278 to double
+  %i.afs = invoke noundef nonnull align 8 dereferenceable(40) ptr (ptr, ptr, ...) @_ZN3gmx14LogEntryWriter19appendTextFormattedEPKcz(ptr noundef nonnull align 8 dereferenceable(40) %43, ptr noundef nonnull @.str.74, double noundef %57, double noundef %58)
           to label %bb.ev unwind label %bb.ew
 
 bb.ev:                                            ; preds = %bb.eu
@@ -702,10 +704,10 @@ begin_hunk_1_@llvm.masked.store.v4f32.p0
 !206 = !{!"_ZTS12ParticleType", !7, i64 0}
 !207 = !{!"_ZTS6t_atom", !39, i64 0, !39, i64 4, !39, i64 8, !39, i64 12, !205, i64 16, !205, i64 18, !206, i64 20, !8, i64 24, !8, i64 28, !7, i64 32}
 !208 = !{!207, !39, i64 4}
-!209 = !{!"_ZTS13PdbRecordType", !7, i64 0}
-!210 = !{!"_ZTS9t_pdbinfo", !209, i64 0, !8, i64 4, !7, i64 8, !7, i64 9, !39, i64 16, !39, i64 20, !15, i64 24, !7, i64 28}
-!211 = !{!210, !39, i64 20}
-!212 = !{!207, !39, i64 0}
+!209 = !{!207, !39, i64 0}
+!210 = !{!"_ZTS13PdbRecordType", !7, i64 0}
+!211 = !{!"_ZTS9t_pdbinfo", !210, i64 0, !8, i64 4, !7, i64 8, !7, i64 9, !39, i64 16, !39, i64 20, !15, i64 24, !7, i64 28}
+!212 = !{!211, !39, i64 20}
 !213 = !{!"p1 _ZTS6t_mols", !12, i64 0}
 !214 = !{!"_ZTSN3gmx12ArrayRefIterIK6t_molsEE", !213, i64 0}
 !215 = !{!214, !213, i64 0}

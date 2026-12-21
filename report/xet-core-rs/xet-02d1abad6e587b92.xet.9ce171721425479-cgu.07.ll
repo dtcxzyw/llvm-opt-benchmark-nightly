@@ -205,7 +205,7 @@ bb.a:
   %i.v = alloca [40 x i8], align 8                ; 9 uses
   %i.w = alloca [16 x i8], align 8                ; 6 uses
   %i.x = alloca [16 x i8], align 8                ; 6 uses
-  %i.y = alloca [256 x i8], align 8               ; 10 uses
+  %i.y = alloca [256 x i8], align 8               ; 11 uses
   %i.z = alloca [32 x i8], align 8                ; 7 uses
   %i.aa = alloca [8 x i8], align 8                ; 4 uses
   %i.ab = alloca [16 x i8], align 8               ; 5 uses
@@ -220,7 +220,7 @@ bb.a:
   %i.ak = alloca [40 x i8], align 8               ; 7 uses
   %i.al = alloca [8 x i8], align 8                ; 21 uses
   %i.am = alloca [32 x i8], align 8               ; 10 uses
-  %i.an = alloca [248 x i8], align 16             ; 17 uses
+  %i.an = alloca [248 x i8], align 8              ; 18 uses
   %i.ao = alloca [24 x i8], align 8               ; 13 uses
   %i.ap = alloca [24 x i8], align 8               ; 14 uses
   %i.aq = alloca [24 x i8], align 8               ; 15 uses
@@ -518,19 +518,19 @@ bb.ab:                                            ; preds = %bb.y
   %i.ds = getelementptr inbounds nuw i8, ptr %i.ao, i64 16 ; 4 uses
   store i64 0, ptr %i.ds, align 8, !noalias !1388
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an), !noalias !1388
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(32) @228, i64 32, i1 false), !noalias !1388
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(32) @228, i64 32, i1 false), !noalias !1388
   %.sroa.4.0..sroa_idx.i140.i = getelementptr inbounds nuw i8, ptr %i.an, i64 32 ; 2 uses
-  store i64 2, ptr %.sroa.4.0..sroa_idx.i140.i, align 16, !alias.scope !1391, !noalias !1388
+  store i64 2, ptr %.sroa.4.0..sroa_idx.i140.i, align 8, !alias.scope !1391, !noalias !1388
   %.sroa.5.0..sroa_idx.i141.i = getelementptr inbounds nuw i8, ptr %i.an, i64 40 ; 2 uses
   store i64 200, ptr %.sroa.5.0..sroa_idx.i141.i, align 8, !alias.scope !1391, !noalias !1388
   %i.dt = getelementptr inbounds nuw i8, ptr %i.an, i64 48
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %i.dt, i8 0, i64 80, i1 false), !noalias !1388
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.dt, i8 0, i64 80, i1 false), !noalias !1388
   %.sroa.52.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 128
-  store i64 1, ptr %.sroa.52.0..sroa_idx.i.i, align 16, !alias.scope !1391, !noalias !1388
+  store i64 1, ptr %.sroa.52.0..sroa_idx.i.i, align 8, !alias.scope !1391, !noalias !1388
   %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 136
   %.sroa.15.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 208
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 72, i1 false), !alias.scope !1391, !noalias !1388
-  store i64 -1, ptr %.sroa.15.0..sroa_idx.i.i, align 16, !alias.scope !1391, !noalias !1388
+  store i64 -1, ptr %.sroa.15.0..sroa_idx.i.i, align 8, !alias.scope !1391, !noalias !1388
   %.sroa.16.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 216
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.16.0..sroa_idx.i.i, i8 0, i64 32, i1 false), !alias.scope !1391, !noalias !1388
   %i.du = getelementptr inbounds nuw i8, ptr %i.au, i64 8
@@ -568,10 +568,12 @@ bb.ab:                                            ; preds = %bb.y
   %i.eh = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   %i.ei = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.ej = getelementptr inbounds nuw i8, ptr %i.v, i64 8
+  %.sroa.532.i.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 16
   %.sroa.532.i.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   %.sroa.532.i.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 32
   %.sroa.532.i.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 40
   %.sroa.532.i.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 48
+  %.sroa.532.i.sroa.7.0..sroa_idx113 = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %.sroa.532.i.sroa.8.0..sroa_idx117 = getelementptr inbounds nuw i8, ptr %i.an, i64 16
   %.sroa.532.i.sroa.9.0..sroa_idx121 = getelementptr inbounds nuw i8, ptr %i.an, i64 24
   br label %bb.ac
@@ -974,11 +976,11 @@ _RNCINvNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard17session_director
   br label %bb.cd
 
 .loopexit154:                                     ; preds = %bb.bs, %bb.dt, %bb.dj, %bb.cd
-  %.sroa.22.0 = phi i64 [ %.sroa.22.8.copyload46, %bb.cd ], [ %i.kl, %bb.dj ], [ %9, %bb.dt ], [ 7, %bb.bs ]
+  %.sroa.22.0 = phi i64 [ %.sroa.22.8.copyload46, %bb.cd ], [ %i.kl, %bb.dj ], [ %.sroa.532.i.sroa.7.0.copyload116, %bb.dt ], [ 7, %bb.bs ]
   %.sroa.27.0 = phi i64 [ %.sroa.27.8.copyload50, %bb.cd ], [ %.sroa.27.24.copyload52, %bb.dj ], [ %.sroa.532.i.sroa.8.0.copyload120, %bb.dt ], [ undef, %bb.bs ]
   %.sroa.30.0 = phi i64 [ %.sroa.30.8.copyload60, %bb.cd ], [ %.sroa.30.24.copyload62, %bb.dj ], [ %.sroa.532.i.sroa.10.0.copyload128, %bb.dt ], [ undef, %bb.bs ]
   %.sroa.29.0 = phi ptr [ %.sroa.29.8.copyload55, %bb.cd ], [ %.sroa.29.24.copyload57, %bb.dj ], [ %.sroa.532.i.sroa.9.0.copyload124, %bb.dt ], [ undef, %bb.bs ]
-  %.sroa.13.0 = phi i64 [ %.sroa.13.8.copyload42, %bb.cd ], [ %i.kj, %bb.dj ], [ %8, %bb.dt ], [ 18, %bb.bs ]
+  %.sroa.13.0 = phi i64 [ %.sroa.13.8.copyload42, %bb.cd ], [ %i.kj, %bb.dj ], [ %.sroa.532.i.sroa.0.0.copyload112, %bb.dt ], [ 18, %bb.bs ]
   call void @llvm.experimental.noalias.scope.decl(metadata !1410)
   call void @llvm.experimental.noalias.scope.decl(metadata !1411)
   %i.ih = load ptr, ptr %i.al, align 8, !alias.scope !1412, !noalias !1388, !nonnull !10, !noundef !10
@@ -1283,13 +1285,14 @@ bb.dq:                                            ; preds = %bb.dp
 bb.dr:                                            ; preds = %bb.dp
   %i.kx = load ptr, ptr %i.al, align 8, !noalias !1388, !nonnull !10, !noundef !10 ; 2 uses
   %i.ky = getelementptr inbounds nuw i8, ptr %i.kx, i64 88
-  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(248) %i.ky, i64 248, i1 false), !noalias !1389
+  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(248) %i.ky, i64 248, i1 false), !noalias !1389
   br label %_RINvNtCskKLDkoKarTP_4core10intrinsics25typed_swap_nonoverlappingINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsQbU2fm3lSD_3xet.exit190.i
 
 bb.ds:                                            ; preds = %bb.dh
   %i.kz = load i64, ptr %i.y, align 8, !range !14, !noalias !1388, !noundef !10
   %i.la = trunc nuw i64 %i.kz to i1
-  %7 = load <2 x i64>, ptr %i.eh, align 8, !noalias !1388 ; 3 uses
+  %.sroa.532.i.sroa.0.0.copyload112 = load i64, ptr %i.eh, align 8, !noalias !1388 ; 2 uses
+  %.sroa.532.i.sroa.7.0.copyload116 = load i64, ptr %.sroa.532.i.sroa.7.0..sroa_idx, align 8, !noalias !1388 ; 2 uses
   %.sroa.532.i.sroa.8.0.copyload120 = load i64, ptr %.sroa.532.i.sroa.8.0..sroa_idx, align 8, !noalias !1388 ; 2 uses
   %.sroa.532.i.sroa.9.0.copyload124 = load ptr, ptr %.sroa.532.i.sroa.9.0..sroa_idx, align 8, !noalias !1388 ; 2 uses
   %.sroa.532.i.sroa.10.0.copyload128 = load i64, ptr %.sroa.532.i.sroa.10.0..sroa_idx, align 8, !noalias !1388 ; 2 uses
@@ -1299,17 +1302,16 @@ bb.dt:                                            ; preds = %bb.ds
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y), !noalias !1388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !1388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !noalias !1388
-  %8 = extractelement <2 x i64> %7, i64 0
-  %9 = extractelement <2 x i64> %7, i64 1
   br label %.loopexit154
 
 bb.du:                                            ; preds = %bb.ds
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %.sroa.5.0..sroa_idx.i141.i, ptr noundef nonnull align 8 dereferenceable(208) %.sroa.532.i.sroa.11.0..sroa_idx, i64 208, i1 false), !noalias !1388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y), !noalias !1388
-  store <2 x i64> %7, ptr %i.an, align 16, !noalias !1388
-  store i64 %.sroa.532.i.sroa.8.0.copyload120, ptr %.sroa.532.i.sroa.8.0..sroa_idx117, align 16, !noalias !1388
+  store i64 %.sroa.532.i.sroa.0.0.copyload112, ptr %i.an, align 8, !noalias !1388
+  store i64 %.sroa.532.i.sroa.7.0.copyload116, ptr %.sroa.532.i.sroa.7.0..sroa_idx113, align 8, !noalias !1388
+  store i64 %.sroa.532.i.sroa.8.0.copyload120, ptr %.sroa.532.i.sroa.8.0..sroa_idx117, align 8, !noalias !1388
   store ptr %.sroa.532.i.sroa.9.0.copyload124, ptr %.sroa.532.i.sroa.9.0..sroa_idx121, align 8, !noalias !1388
-  store i64 %.sroa.532.i.sroa.10.0.copyload128, ptr %.sroa.4.0..sroa_idx.i140.i, align 16, !noalias !1388
+  store i64 %.sroa.532.i.sroa.10.0.copyload128, ptr %.sroa.4.0..sroa_idx.i140.i, align 8, !noalias !1388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !1388
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !noalias !1388
   invoke void @_RINvNvNtCskKLDkoKarTP_4core3ptr25swap_nonoverlapping_bytes26swap_nonoverlapping_chunksKj8_ECsQbU2fm3lSD_3xet(ptr noundef nonnull %i.ar, ptr noundef nonnull %i.at, i64 noundef 3)
@@ -1341,7 +1343,7 @@ _RINvNtCskKLDkoKarTP_4core10intrinsics25typed_swap_nonoverlappingINtNtCsexYYUdYS
 bb.dw:                                            ; preds = %bb.de
   %i.lf = load ptr, ptr %i.al, align 8, !noalias !1388, !nonnull !10, !noundef !10 ; 2 uses
   %i.lg = getelementptr inbounds nuw i8, ptr %i.lf, i64 88
-  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(248) %i.lg, i64 248, i1 false), !noalias !1389
+  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %i.an, ptr noundef nonnull align 8 dereferenceable(248) %i.lg, i64 248, i1 false), !noalias !1389
   br label %_RINvNtCskKLDkoKarTP_4core10intrinsics25typed_swap_nonoverlappingINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsQbU2fm3lSD_3xet.exit190.i
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard17shard_file_handle12MDBShardFileEECsQbU2fm3lSD_3xet.exit174.i: ; preds = %bb.cf, %.loopexit154

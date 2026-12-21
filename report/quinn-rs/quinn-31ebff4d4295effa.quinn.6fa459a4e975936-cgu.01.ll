@@ -204,7 +204,7 @@ bb.a:
   %i.x = alloca [56 x i8], align 8                ; 4 uses
   %i.y = alloca [24 x i8], align 8                ; 6 uses
   %i.z = alloca [32 x i8], align 8                ; 7 uses
-  %i.aa = alloca [208 x i8], align 8              ; 9 uses
+  %i.aa = alloca [208 x i8], align 8              ; 8 uses
   %i.ab = alloca [16 x i8], align 8               ; 5 uses
   %i.ac = alloca [16 x i8], align 8               ; 5 uses
   %i.ad = alloca [16 x i8], align 8               ; 5 uses
@@ -526,10 +526,9 @@ _RNvMNtCs44jvQwX3bAX_7tracing4spanNtB2_4Span8do_enter.exit: ; preds = %.noexc68,
     #dbg_value(i8 0, !18426, !DIExpression(), !17091)
   %i.cl = getelementptr inbounds nuw i8, ptr %i.az, i64 6720
   %i.cm = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
-  %i.cn = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 3 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 4 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.az, i64 6560 ; 7 uses
-  %i.cp = getelementptr inbounds nuw i8, ptr %i.az, i64 6568 ; 5 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.az, i64 6568 ; 4 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %i.az, i64 6576 ; 4 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.az, i64 6584 ; 4 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.aa, i64 48
@@ -703,10 +702,10 @@ bb.ak:                                            ; preds = %bb.ab
           to label %.noexc85.backedge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !dbg !19157, !noalias !18429
 
 bb.al:                                            ; preds = %bb.ab
-  %3 = load ptr, ptr %i.cn, align 8, !dbg !19158, !noalias !18431, !nonnull !1774, !noundef !1774 ; 3 uses
-  %i.ei = load ptr, ptr %2, align 8, !dbg !19158, !noalias !18431, !nonnull !1774, !align !5118, !noundef !1774 ; 2 uses
-    #dbg_value(ptr %3, !18307, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17145)
-    #dbg_value(ptr %i.ei, !18307, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !17145)
+  %2 = load <2 x ptr>, ptr %i.cn, align 8, !dbg !19158, !noalias !18431 ; 2 uses
+  %i.ei = load ptr, ptr %i.cn, align 8, !dbg !19158, !noalias !18431, !nonnull !1774, !noundef !1774 ; 2 uses
+    #dbg_value(ptr %i.ei, !18307, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !17145)
+    #dbg_value(ptr poison, !18307, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !17145)
   call void @llvm.experimental.noalias.scope.decl(metadata !18463), !dbg !19159
     #dbg_value(ptr %i.co, !5877, !DIExpression(), !17149)
   call void @llvm.experimental.noalias.scope.decl(metadata !18464), !dbg !19160
@@ -732,17 +731,17 @@ bb.am:                                            ; preds = %bb.al
 bb.an:                                            ; preds = %bb.am
   %i.em = landingpad { ptr, i32 }
           cleanup
-  store ptr %3, ptr %i.co, align 16, !dbg !19159, !alias.scope !18290
-  store ptr %i.ei, ptr %i.cp, align 8, !dbg !19159, !alias.scope !18290
+  store ptr %i.ei, ptr %i.co, align 16, !dbg !19159, !alias.scope !18290
+  %3 = extractelement <2 x ptr> %2, i64 1, !dbg !19159
+  store ptr %3, ptr %i.cp, align 8, !dbg !19159, !alias.scope !18290
   br label %.body, !dbg !19166
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtCsB8MOEg02Qk_5quinn7runtime14AsyncUdpSocketEL_EEB1e_.exit.i: ; preds = %bb.am, %bb.al
-  store ptr %3, ptr %i.co, align 16, !dbg !19159, !alias.scope !18290
-  store ptr %i.ei, ptr %i.cp, align 8, !dbg !19159, !alias.scope !18290
+  store <2 x ptr> %2, ptr %i.co, align 16, !dbg !19159, !alias.scope !18290
     #dbg_value(ptr %i.bd, !18421, !DIExpression(DW_OP_plus_uconst, 6544, DW_OP_stack_value), !17164)
-    #dbg_value(ptr %3, !18418, !DIExpression(), !17165)
-    #dbg_value(ptr %3, !18425, !DIExpression(), !17091)
-  %i.en = atomicrmw add ptr %3, i64 1 monotonic, align 8, !dbg !19167, !noalias !18429
+    #dbg_value(ptr poison, !18418, !DIExpression(), !17165)
+    #dbg_value(ptr poison, !18425, !DIExpression(), !17091)
+  %i.en = atomicrmw add ptr %i.ei, i64 1 monotonic, align 8, !dbg !19167, !noalias !18429
     #dbg_value(i64 %i.en, !18422, !DIExpression(), !17166)
   %i.eo = icmp slt i64 %i.en, 0, !dbg !19168
   br i1 %i.eo, label %bb.au, label %bb.ao, !dbg !19168

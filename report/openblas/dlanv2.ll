@@ -58,8 +58,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not18.i, label %dpow_ui.exit, label %.lr.ph.i
 
 dpow_ui.exit:                                     ; preds = %.lr.ph.i, %bb.a, %bb.b
-  %.2.i = phi double [ 1.000000e+00, %bb.a ], [ %spec.select20.i, %bb.b ], [ %spec.select.i, %.lr.ph.i ] ; 4 uses
-  %i.x = fdiv double 1.000000e+00, %.2.i          ; 4 uses
+  %.2.i = phi double [ 1.000000e+00, %bb.a ], [ %spec.select20.i, %bb.b ], [ %spec.select.i, %.lr.ph.i ] ; 5 uses
+  %i.x = fdiv double 1.000000e+00, %.2.i          ; 5 uses
   %i.y = load double, ptr %2, align 8, !tbaa !9   ; 6 uses
   %i.z = fcmp oeq double %i.y, 0.000000e+00
   br i1 %i.z, label %bb.c, label %bb.d
@@ -90,7 +90,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d
   %i.ag = load double, ptr %0, align 8, !tbaa !9
   %i.ah = load double, ptr %3, align 8, !tbaa !9  ; 2 uses
-  %i.ai = fsub double %i.ag, %i.ah                ; 4 uses
+  %i.ai = fsub double %i.ag, %i.ah                ; 3 uses
   %i.aj = fcmp oeq double %i.ai, 0.000000e+00
   br i1 %i.aj, label %bb.g, label %bb.i
 
@@ -166,42 +166,34 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.s
 
 bb.k:                                             ; preds = %bb.i
-  %i.ci = fadd double %i.y, %i.aa                 ; 2 uses
-  %10 = insertelement <2 x double> poison, double %i.ai, i64 0
-  %11 = insertelement <2 x double> %10, double %i.ci, i64 1
-  %12 = insertelement <2 x double> poison, double %.2.i, i64 0
-  %13 = shufflevector <2 x double> %12, <2 x double> poison, <2 x i32> zeroinitializer
-  %14 = insertelement <2 x double> poison, double %i.x, i64 0
-  %15 = shufflevector <2 x double> %14, <2 x double> poison, <2 x i32> zeroinitializer
+  %i.ci = fadd double %i.y, %i.aa
   br label %.backedge
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.k
-  %i.cj = phi double [ %i.ci, %bb.k ], [ %.be, %.backedge.backedge ]
-  %i.ck = phi double [ %i.ai, %bb.k ], [ %.be256, %.backedge.backedge ]
-  %.0 = phi i32 [ 0, %bb.k ], [ %17, %.backedge.backedge ] ; 3 uses
-  %16 = phi <2 x double> [ %11, %bb.k ], [ %.be257, %.backedge.backedge ] ; 5 uses
-  %17 = add nuw nsw i32 %.0, 1
-  %18 = fcmp oge <2 x double> %16, zeroinitializer
-  %19 = fneg <2 x double> %16
-  %20 = select <2 x i1> %18, <2 x double> %16, <2 x double> %19 ; 2 uses
-  %21 = extractelement <2 x double> %20, i64 0    ; 2 uses
-  %22 = extractelement <2 x double> %20, i64 1    ; 2 uses
-  %i.cl = fcmp oge double %21, %22
-  %i.cm = select i1 %i.cl, double %21, double %22 ; 3 uses
+  %i.cj = phi double [ %i.ci, %bb.k ], [ %.be, %.backedge.backedge ] ; 6 uses
+  %i.ck = phi double [ %i.ai, %bb.k ], [ %.be256, %.backedge.backedge ] ; 6 uses
+  %.0 = phi i32 [ 0, %bb.k ], [ %10, %.backedge.backedge ] ; 3 uses
+  %10 = add nuw nsw i32 %.0, 1
+  %11 = fcmp oge double %i.ck, 0.000000e+00
+  %12 = fneg double %i.ck
+  %13 = select i1 %11, double %i.ck, double %12   ; 2 uses
+  %14 = fcmp oge double %i.cj, 0.000000e+00
+  %15 = fneg double %i.cj
+  %16 = select i1 %14, double %i.cj, double %15   ; 2 uses
+  %i.cl = fcmp oge double %13, %16
+  %i.cm = select i1 %i.cl, double %13, double %16 ; 3 uses
   %i.cn = fcmp ult double %i.cm, %i.x
   br i1 %i.cn, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %.backedge
-  %23 = fmul <2 x double> %13, %16                ; 3 uses
-  %24 = extractelement <2 x double> %23, i64 1    ; 3 uses
-  %25 = extractelement <2 x double> %23, i64 0    ; 3 uses
+  %17 = fmul double %.2.i, %i.cj                  ; 3 uses
+  %18 = fmul double %.2.i, %i.ck                  ; 3 uses
   %i.co = icmp samesign ult i32 %.0, 20
   br i1 %i.co, label %.backedge.backedge, label %.thread
 
 .backedge.backedge:                               ; preds = %bb.l, %bb.n
-  %.be = phi double [ %24, %bb.l ], [ %27, %bb.n ]
-  %.be256 = phi double [ %25, %bb.l ], [ %28, %bb.n ]
-  %.be257 = phi <2 x double> [ %23, %bb.l ], [ %26, %bb.n ]
+  %.be = phi double [ %17, %bb.l ], [ %19, %bb.n ]
+  %.be256 = phi double [ %18, %bb.l ], [ %20, %bb.n ]
   br label %.backedge
 
 bb.m:                                             ; preds = %.backedge
@@ -213,20 +205,19 @@ bb.m:                                             ; preds = %.backedge
   br i1 %i.cq, label %.loopexit, label %.thread246
 
 .thread246:                                       ; preds = %.thread
-  %i.cr = fmul double %i.x, %24
-  %i.cs = fmul double %i.x, %25
+  %i.cr = fmul double %i.x, %17
+  %i.cs = fmul double %i.x, %18
   br label %.loopexit
 
 bb.n:                                             ; preds = %bb.m
-  %26 = fmul <2 x double> %15, %16                ; 3 uses
-  %27 = extractelement <2 x double> %26, i64 1    ; 2 uses
-  %28 = extractelement <2 x double> %26, i64 0    ; 2 uses
+  %19 = fmul double %i.x, %i.cj                   ; 2 uses
+  %20 = fmul double %i.x, %i.ck                   ; 2 uses
   %i.ct = icmp samesign ult i32 %.0, 20
   br i1 %i.ct, label %.backedge.backedge, label %.loopexit
 
 .loopexit:                                        ; preds = %bb.n, %bb.m, %.thread246, %.thread
-  %i.cu = phi double [ %24, %.thread ], [ %i.cr, %.thread246 ], [ %i.cj, %bb.m ], [ %27, %bb.n ]
-  %i.cv = phi double [ %25, %.thread ], [ %i.cs, %.thread246 ], [ %i.ck, %bb.m ], [ %28, %bb.n ] ; 2 uses
+  %i.cu = phi double [ %17, %.thread ], [ %i.cr, %.thread246 ], [ %i.cj, %bb.m ], [ %19, %bb.n ]
+  %i.cv = phi double [ %18, %.thread ], [ %i.cs, %.thread246 ], [ %i.ck, %bb.m ], [ %20, %bb.n ] ; 2 uses
   store double %i.cv, ptr %i.a, align 8
   store double %i.cu, ptr %i.c, align 8
   %i.cw = call double @dlapy2_(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a) #6 ; 2 uses

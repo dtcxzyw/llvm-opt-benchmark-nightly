@@ -205,29 +205,28 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.l = icmp eq ptr %i.i, %i.k
   br i1 %i.l, label %._crit_edge, label %.lr.ph
 
-._crit_edge.loopexit:                             ; preds = %.lr.ph
-  %5 = extractelement <2 x i64> %10, i64 1
-  %6 = extractelement <2 x i64> %10, i64 0
-  br label %._crit_edge
-
-._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.c
-  %.021.lcssa = phi i64 [ 0, %bb.c ], [ %5, %._crit_edge.loopexit ] ; 2 uses
-  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %6, %._crit_edge.loopexit ] ; 2 uses
+._crit_edge:                                      ; preds = %.lr.ph, %bb.c
+  %.021.lcssa = phi i64 [ 0, %bb.c ], [ %10, %.lr.ph ] ; 2 uses
+  %.0.lcssa = phi i64 [ 0, %bb.c ], [ %8, %.lr.ph ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 2682
   %i.n = load i8, ptr %i.m, align 2, !tbaa !582, !range !350, !noundef !351
   %i.o = trunc nuw i8 %i.n to i1
   br i1 %i.o, label %bb.d, label %bb.bn
 
 .lr.ph:                                           ; preds = %bb.c, %.lr.ph
+  %.0139 = phi i64 [ %8, %.lr.ph ], [ 0, %bb.c ]
+  %.021138 = phi i64 [ %10, %.lr.ph ], [ 0, %bb.c ]
   %.sroa.0126.0137 = phi ptr [ %i.q, %.lr.ph ], [ %i.i, %bb.c ] ; 2 uses
-  %7 = phi <2 x i64> [ %10, %.lr.ph ], [ zeroinitializer, %bb.c ]
-  %8 = load ptr, ptr %.sroa.0126.0137, align 8, !tbaa !397
-  %i.p = getelementptr inbounds nuw i8, ptr %8, i64 96
-  %9 = load <2 x i64>, ptr %i.p, align 8, !tbaa !69
-  %10 = add nsw <2 x i64> %9, %7                  ; 3 uses
+  %5 = load ptr, ptr %.sroa.0126.0137, align 8, !tbaa !397 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 96
+  %7 = load i64, ptr %6, align 8, !tbaa !433
+  %8 = add nsw i64 %7, %.0139                     ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 104
+  %9 = load i64, ptr %i.p, align 8, !tbaa !481
+  %10 = add nsw i64 %9, %.021138                  ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.sroa.0126.0137, i64 8 ; 2 uses
   %i.r = icmp eq ptr %i.q, %i.k
-  br i1 %i.r, label %._crit_edge.loopexit, label %.lr.ph
+  br i1 %i.r, label %._crit_edge, label %.lr.ph
 
 bb.d:                                             ; preds = %._crit_edge
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 4 uses

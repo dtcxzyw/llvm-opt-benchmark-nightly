@@ -204,30 +204,30 @@ _ZNK4geos9operation12intersection9Rectangle8positionEdd.exit276: ; preds = %bb.a
   %i.is = load double, ptr %i.l, align 8          ; 9 uses
   %i.it = load double, ptr %i.j, align 8          ; 8 uses
   %i.iu = load double, ptr %i.k, align 8          ; 9 uses
-  %13 = extractelement <2 x double> %i.ip, i64 0  ; 8 uses
-  %14 = extractelement <4 x double> %i.ir, i64 0  ; 8 uses
-  %15 = fcmp ogt double %13, %14
-  %16 = fcmp olt double %13, %i.it
-  %or.cond.i277 = select i1 %15, i1 %16, i1 false
-  %17 = fcmp ogt double %i.iq, %i.iu
-  %or.cond29.i278 = select i1 %or.cond.i277, i1 %17, i1 false
-  %18 = fcmp olt double %i.iq, %i.is
-  %or.cond32.i279 = select i1 %or.cond29.i278, i1 %18, i1 false
-  br i1 %or.cond32.i279, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread, label %bb.bd
+  %13 = shufflevector <2 x double> %i.ip, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
+  %14 = shufflevector <4 x double> %13, <4 x double> %i.ir, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %15 = shufflevector <4 x double> %i.ir, <4 x double> %13, <4 x i32> <i32 2, i32 3, i32 4, i32 5>
+  %16 = fcmp olt <4 x double> %14, %15
+  %17 = freeze <4 x i1> %16
+  %18 = bitcast <4 x i1> %17 to i4
+  %19 = icmp eq i4 %18, -1
+  br i1 %19, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread, label %bb.bd
 
 bb.bd:                                            ; preds = %.lr.ph1639
-  %19 = shufflevector <2 x double> %i.ip, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
-  %20 = shufflevector <4 x double> %19, <4 x double> %i.ir, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %21 = shufflevector <4 x double> %i.ir, <4 x double> %19, <4 x i32> <i32 2, i32 3, i32 4, i32 5>
-  %22 = fcmp ogt <4 x double> %20, %21
-  %23 = freeze <4 x i1> %22                       ; 3 uses
-  %24 = bitcast <4 x i1> %23 to i4
-  %.not1650 = icmp eq i4 %24, 0
-  br i1 %.not1650, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread521
+  %20 = extractelement <2 x double> %i.ip, i64 0  ; 8 uses
+  %21 = extractelement <4 x double> %i.ir, i64 0  ; 8 uses
+  %22 = fcmp olt double %20, %21                  ; 2 uses
+  %23 = fcmp ogt double %20, %i.it                ; 2 uses
+  %or.cond34.i280 = select i1 %22, i1 true, i1 %23
+  %24 = fcmp olt double %i.iq, %i.iu
+  %or.cond35.i281 = select i1 %or.cond34.i280, i1 true, i1 %24
+  %25 = fcmp ogt double %i.iq, %i.is
+  %or.cond36.i282 = select i1 %or.cond35.i281, i1 true, i1 %25
+  br i1 %or.cond36.i282, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread521, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287
 
 _ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287: ; preds = %bb.bd
-  %i.iv = fcmp oeq double %13, %14
-  %i.iw = fcmp oeq double %13, %i.it
+  %i.iv = fcmp oeq double %20, %21
+  %i.iw = fcmp oeq double %20, %i.it
   %spec.select.i283 = select i1 %i.iw, i32 16, i32 0
   %.0.i284 = select i1 %i.iv, i32 4, i32 %spec.select.i283 ; 3 uses
   %i.ix = fcmp oeq double %i.iq, %i.iu
@@ -245,30 +245,28 @@ _ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread521: ; pre
   %i.jd = load double, ptr %i.jc, align 8, !tbaa !91 ; 11 uses
   %i.je = getelementptr inbounds nuw i8, ptr %i.jc, i64 8
   %i.jf = load double, ptr %i.je, align 8, !tbaa !90 ; 11 uses
-  %25 = extractelement <4 x i1> %23, i64 2
-  br i1 %25, label %._crit_edge.i.i302, label %bb.bf
+  br i1 %22, label %._crit_edge.i.i302, label %bb.bf
 
 ._crit_edge.i.i302:                               ; preds = %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread521
-  %i.jg = fcmp oeq double %i.jd, %14              ; 2 uses
+  %i.jg = fcmp oeq double %i.jd, %21              ; 2 uses
   %.10516 = select i1 %i.jg, double %i.jf, double %i.iq ; 3 uses
-  %.10 = select i1 %i.jg, double %i.jd, double %13 ; 4 uses
+  %.10 = select i1 %i.jg, double %i.jd, double %20 ; 4 uses
   %i.jh = fcmp une double %.10, %i.jd
   br i1 %i.jh, label %bb.be, label %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.i288
 
 bb.be:                                            ; preds = %._crit_edge.i.i302
   %i.ji = fsub double %i.jf, %.10516
-  %i.jj = fsub double %14, %.10
+  %i.jj = fsub double %21, %.10
   %i.jk = fmul double %i.jj, %i.ji
   br label %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297
 
 bb.bf:                                            ; preds = %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit287.thread521
-  %26 = extractelement <4 x i1> %23, i64 0
-  br i1 %26, label %._crit_edge.i28.i296, label %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.i288
+  br i1 %23, label %._crit_edge.i28.i296, label %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.i288
 
 ._crit_edge.i28.i296:                             ; preds = %bb.bf
   %i.jl = fcmp oeq double %i.jd, %i.it            ; 2 uses
   %.9515 = select i1 %i.jl, double %i.jf, double %i.iq ; 3 uses
-  %.9 = select i1 %i.jl, double %i.jd, double %13 ; 4 uses
+  %.9 = select i1 %i.jl, double %i.jd, double %20 ; 4 uses
   %i.jm = fcmp une double %.9, %i.jd
   br i1 %i.jm, label %bb.bg, label %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.i288
 
@@ -282,7 +280,7 @@ _ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297: ;
   %.sink58.i298 = phi double [ %.9, %bb.bg ], [ %.10, %bb.be ]
   %.sink56.i299 = phi double [ %i.jp, %bb.bg ], [ %i.jk, %bb.be ]
   %.sink54.i300 = phi double [ %.9515, %bb.bg ], [ %.10516, %bb.be ]
-  %.sink.i301 = phi double [ %i.it, %bb.bg ], [ %14, %bb.be ]
+  %.sink.i301 = phi double [ %i.it, %bb.bg ], [ %21, %bb.be ]
   %i.jq = fsub double %i.jd, %.sink58.i298
   %i.jr = fdiv double %.sink56.i299, %i.jq
   %i.js = fadd double %.sink54.i300, %i.jr
@@ -290,7 +288,7 @@ _ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297: ;
 
 _ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.i288: ; preds = %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297, %._crit_edge.i28.i296, %bb.bf, %._crit_edge.i.i302
   %.6512 = phi double [ %i.js, %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297 ], [ %.10516, %._crit_edge.i.i302 ], [ %.9515, %._crit_edge.i28.i296 ], [ %i.iq, %bb.bf ] ; 5 uses
-  %.6504 = phi double [ %.sink.i301, %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297 ], [ %.10, %._crit_edge.i.i302 ], [ %.9, %._crit_edge.i28.i296 ], [ %13, %bb.bf ] ; 3 uses
+  %.6504 = phi double [ %.sink.i301, %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit.sink.split.i297 ], [ %.10, %._crit_edge.i.i302 ], [ %.9, %._crit_edge.i28.i296 ], [ %20, %bb.bf ] ; 3 uses
   %i.jt = fcmp olt double %.6512, %i.iu
   br i1 %i.jt, label %._crit_edge.i31.i295, label %bb.bi
 
@@ -337,7 +335,7 @@ _ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit33.sink.split.i290:
 _ZN4geos9operation12intersection13clip_to_edgesERdS2_ddRKNS1_9RectangleE.exit303: ; preds = %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit33.sink.split.i290, %._crit_edge.i34.i289, %bb.bi, %._crit_edge.i31.i295
   %.11517 = phi double [ %.sink59.i294, %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit33.sink.split.i290 ], [ %.8514, %._crit_edge.i31.i295 ], [ %.7513, %._crit_edge.i34.i289 ], [ %.6512, %bb.bi ] ; 9 uses
   %.11 = phi double [ %i.kh, %_ZN4geos9operation12intersection13clip_one_edgeERdS2_ddd.exit33.sink.split.i290 ], [ %.8, %._crit_edge.i31.i295 ], [ %.7505, %._crit_edge.i34.i289 ], [ %.6504, %bb.bi ] ; 9 uses
-  %i.ki = fcmp ogt double %.11, %14
+  %i.ki = fcmp ogt double %.11, %21
   %i.kj = fcmp olt double %.11, %i.it
   %or.cond.i304 = select i1 %i.ki, i1 %i.kj, i1 false
   %i.kk = fcmp ogt double %.11517, %i.iu
@@ -347,7 +345,7 @@ _ZN4geos9operation12intersection13clip_to_edgesERdS2_ddRKNS1_9RectangleE.exit303
   br i1 %or.cond32.i306, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit314, label %bb.bk
 
 bb.bk:                                            ; preds = %_ZN4geos9operation12intersection13clip_to_edgesERdS2_ddRKNS1_9RectangleE.exit303
-  %i.km = fcmp olt double %.11, %14
+  %i.km = fcmp olt double %.11, %21
   %i.kn = fcmp ogt double %.11, %i.it
   %or.cond34.i307 = select i1 %i.km, i1 true, i1 %i.kn
   %i.ko = fcmp olt double %.11517, %i.iu
@@ -357,7 +355,7 @@ bb.bk:                                            ; preds = %_ZN4geos9operation1
   br i1 %or.cond36.i309, label %_ZNK4geos9operation12intersection9Rectangle8positionEdd.exit314, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk
-  %i.kq = fcmp oeq double %.11, %14
+  %i.kq = fcmp oeq double %.11, %21
   %i.kr = fcmp oeq double %.11, %i.it
   %spec.select.i310 = select i1 %i.kr, i32 16, i32 0
   %.0.i311 = select i1 %i.kq, i32 4, i32 %spec.select.i310 ; 3 uses
@@ -376,7 +374,7 @@ bb.bn:                                            ; preds = %bb.bl
 
 _ZNK4geos9operation12intersection9Rectangle8positionEdd.exit314: ; preds = %_ZN4geos9operation12intersection13clip_to_edgesERdS2_ddRKNS1_9RectangleE.exit303, %bb.bk, %bb.bm, %bb.bn
   %.018.i313 = phi i32 [ 2, %bb.bk ], [ 1, %_ZN4geos9operation12intersection13clip_to_edgesERdS2_ddRKNS1_9RectangleE.exit303 ], [ %spec.select33.i312, %bb.bn ], [ %i.kt, %bb.bm ]
-  %i.kw = fcmp une double %.11, %13
+  %i.kw = fcmp une double %.11, %20
   %i.kx = fcmp une double %.11517, %i.iq
   %.not5.i315 = or i1 %i.kx, %i.kw
   br i1 %.not5.i315, label %bb.bo, label %bb.bp

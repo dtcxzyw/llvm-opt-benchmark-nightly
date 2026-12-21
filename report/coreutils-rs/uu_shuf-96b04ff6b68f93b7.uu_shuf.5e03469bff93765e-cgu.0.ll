@@ -205,7 +205,7 @@ bb.a:
   %.sroa.0.i = alloca [24 x i8], align 8          ; 4 uses
   %i.a = alloca [32 x i8], align 8                ; 12 uses
   %i.b = alloca [24 x i8], align 8                ; 2 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.d = load i64, ptr %i.c, align 8, !noundef !5 ; 2 uses
   %i.e = icmp ult i64 %i.d, %2
   br i1 %i.e, label %.lr.ph, label %._crit_edge
@@ -267,7 +267,7 @@ _RNvXs5_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtCs2v
   br label %bb.e
 
 ._crit_edge:                                      ; preds = %_RNvXs5_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtCs2vKOLqTMYjT_3std2fs4FileENtNtB9_8buf_read7BufRead8fill_bufCs84qwSrTN5pO_7uu_shuf.exit.thread48, %bb.a
-  %.lcssa22 = phi i64 [ %i.d, %bb.a ], [ %7, %_RNvXs5_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtCs2vKOLqTMYjT_3std2fs4FileENtNtB9_8buf_read7BufRead8fill_bufCs84qwSrTN5pO_7uu_shuf.exit.thread48 ] ; 4 uses
+  %.lcssa22 = phi i64 [ %i.d, %bb.a ], [ %8, %_RNvXs5_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtCs2vKOLqTMYjT_3std2fs4FileENtNtB9_8buf_read7BufRead8fill_bufCs84qwSrTN5pO_7uu_shuf.exit.thread48 ] ; 4 uses
   %i.aa = icmp eq i64 %2, -1
   br i1 %i.aa, label %bb.g, label %bb.h
 
@@ -398,14 +398,16 @@ _RNvXs5_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreaderINtB5_9BufReaderNtNtCs2v
   %i.bi = add nuw i64 %i.be, 1
   %..i.i = call noundef i64 @llvm.umin.i64(i64 %i.bf, i64 %i.bi) ; 2 uses
   store i64 %..i.i, ptr %i.g, align 8, !alias.scope !915
+  %3 = load i64, ptr %1, align 8, !noundef !5
+  %4 = shl i64 %3, 8
   %i.bj = zext i8 %i.bh to i64
-  %3 = load <2 x i64>, ptr %1, align 8
-  %4 = shl <2 x i64> %3, splat (i64 8)
-  %5 = insertelement <2 x i64> <i64 poison, i64 255>, i64 %i.bj, i64 0
-  %6 = or disjoint <2 x i64> %4, %5               ; 2 uses
-  store <2 x i64> %6, ptr %1, align 8
-  %7 = extractelement <2 x i64> %6, i64 1         ; 2 uses
-  %i.bk = icmp ult i64 %7, %2
+  %5 = or disjoint i64 %4, %i.bj
+  store i64 %5, ptr %1, align 8
+  %6 = load i64, ptr %i.c, align 8, !noundef !5
+  %7 = shl i64 %6, 8
+  %8 = or disjoint i64 %7, 255                    ; 3 uses
+  store i64 %8, ptr %i.c, align 8
+  %i.bk = icmp ult i64 %8, %2
   br i1 %i.bk, label %.lr.ph.split, label %._crit_edge
 }
 
