@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.ae, %bb.ad
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af, %bb.ae, %bb.ac
-  %.1510 = phi i64 [ %.0509, %bb.ae ], [ 120, %bb.af ], [ %.0509, %bb.ac ] ; 31 uses
+  %.1510 = phi i64 [ %.0509, %bb.ae ], [ 120, %bb.af ], [ %.0509, %bb.ac ] ; 30 uses
   %i.es = call ptr @agget(ptr noundef %0, ptr noundef nonnull @.str.14) #26 ; 2 uses
   %.not533 = icmp eq ptr %i.es, null
   br i1 %.not533, label %bb.aj, label %bb.ah
@@ -608,15 +608,11 @@ bb.cb:                                            ; preds = %gv_calloc.exit545
   %i.ph = fmul <2 x double> %i.pg, splat (double 2.000000e+00) ; 2 uses
   %i.pi = call nsz <2 x double> @llvm.maxnum.v2f64(<2 x double> %i.hx, <2 x double> %i.ph) ; 5 uses
   %i.pj = fdiv <2 x double> %i.pi, %i.ph          ; 3 uses
-  %min.iters.check = icmp eq i64 %.1510, 3
-  br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
-
-vector.ph:                                        ; preds = %.loopexit563
   %n.vec = and i64 %.1510, -2                     ; 3 uses
   br label %vector.body
 
-vector.body:                                      ; preds = %vector.body, %vector.ph
-  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
+vector.body:                                      ; preds = %vector.body, %.loopexit563
+  %index = phi i64 [ 0, %.loopexit563 ], [ %index.next, %vector.body ] ; 3 uses
   %i.pk = getelementptr inbounds nuw [16 x i8], ptr %i.lk, i64 %index ; 2 uses
   %i.pl = getelementptr inbounds nuw [16 x i8], ptr %i.lk, i64 %index
   %i.pm = getelementptr inbounds nuw i8, ptr %i.pl, i64 16 ; 2 uses
@@ -632,14 +628,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %.1510, %n.vec
-  br i1 %cmp.n, label %.loopexit728, label %scalar.ph.preheader
+  br i1 %cmp.n, label %.loopexit728, label %scalar.ph
 
-scalar.ph.preheader:                              ; preds = %.loopexit563, %middle.block
-  %.0474586.ph = phi i64 [ 0, %.loopexit563 ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
-
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %.0474586 = phi i64 [ %i.pt, %scalar.ph ], [ %.0474586.ph, %scalar.ph.preheader ] ; 2 uses
+scalar.ph:                                        ; preds = %middle.block, %scalar.ph
+  %.0474586 = phi i64 [ %i.pt, %scalar.ph ], [ %n.vec, %middle.block ] ; 2 uses
   %i.pq = getelementptr inbounds nuw [16 x i8], ptr %i.lk, i64 %.0474586 ; 2 uses
   %i.pr = load <2 x double>, ptr %i.pq, align 8, !tbaa !10
   %i.ps = fmul <2 x double> %i.pj, %i.pr

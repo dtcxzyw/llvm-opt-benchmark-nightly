@@ -205,15 +205,13 @@ define linkonce_odr void @_ZN6duckdb13UnaryExecutor11ExecuteFlatINS_9hugeint_tES
 bb.a:
   %i.a = load ptr, ptr %3, align 8, !tbaa !260    ; 2 uses
   %.not.i = icmp eq ptr %i.a, null
-  br i1 %.not.i, label %.preheader, label %bb.b
+  br i1 %.not.i, label %.lr.ph82.preheader.a, label %bb.b
 
-.preheader:                                       ; preds = %bb.a
-  %.not84 = icmp eq i64 %2, 0
-  br i1 %.not84, label %.loopexit, label %.lr.ph82.preheader.a
-
-.lr.ph82.preheader.a:                             ; preds = %.preheader
-  %min.iters.check127 = icmp ult i64 %2, 4
-  br i1 %min.iters.check127, label %.lr.ph82.preheader138, label %vector.ph128
+.lr.ph82.preheader.a:                             ; preds = %bb.a
+  switch i64 %2, label %vector.ph128 [
+    i64 0, label %.loopexit
+    i64 1, label %.lr.ph82.preheader138
+  ]
 
 vector.ph128:                                     ; preds = %.lr.ph82.preheader.a
   %n.vec129 = and i64 %2, -2                      ; 3 uses
@@ -358,7 +356,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
 
 .lr.ph.us.preheader:                              ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
   %i.as = sub nuw i64 %i.aq, %.079.us             ; 3 uses
-  %min.iters.check115 = icmp ult i64 %i.as, 4
+  %min.iters.check115 = icmp ult i64 %i.as, 2
   br i1 %min.iters.check115, label %.lr.ph.us.preheader139, label %vector.ph116
 
 vector.ph116:                                     ; preds = %.lr.ph.us.preheader
@@ -424,7 +422,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
 
 .lr.ph.preheader:                                 ; preds = %.preheader71
   %i.bl = sub nuw i64 %i.bj, %.079                ; 3 uses
-  %min.iters.check = icmp ult i64 %i.bl, 4
+  %min.iters.check = icmp ult i64 %i.bl, 2
   br i1 %min.iters.check, label %.lr.ph.preheader141, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
@@ -549,7 +547,7 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph76.1
   %exitcond94.not = icmp eq i64 %i.cy, %2
   br i1 %exitcond94.not, label %.loopexit, label %.lr.ph82, !llvm.loop !7824
 
-.loopexit:                                        ; preds = %.loopexit70, %.loopexit72.us, %.lr.ph82, %middle.block135, %bb.o, %.preheader
+.loopexit:                                        ; preds = %.loopexit70, %.loopexit72.us, %.lr.ph82, %middle.block135, %.lr.ph82.preheader.a, %bb.o
   ret void
 }
 
@@ -632,7 +630,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit37.preheader.new: ; preds = %_ZNK6d
   br label %_ZNK6duckdb15SelectionVector9get_indexEm.exit37
 
 _ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader: ; preds = %.lr.ph42
-  %min.iters.check = icmp ult i64 %2, 4
+  %min.iters.check = icmp eq i64 %2, 1
   br i1 %min.iters.check, label %_ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader64, label %vector.ph
 
 vector.ph:                                        ; preds = %_ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader
@@ -1035,15 +1033,13 @@ define linkonce_odr void @_ZN6duckdb13UnaryExecutor11ExecuteFlatINS_10uhugeint_t
 bb.a:
   %i.a = load ptr, ptr %3, align 8, !tbaa !260    ; 2 uses
   %.not.i = icmp eq ptr %i.a, null
-  br i1 %.not.i, label %.preheader, label %bb.b
+  br i1 %.not.i, label %.lr.ph82.preheader.a, label %bb.b
 
-.preheader:                                       ; preds = %bb.a
-  %.not84 = icmp eq i64 %2, 0
-  br i1 %.not84, label %.loopexit, label %.lr.ph82.preheader.a
-
-.lr.ph82.preheader.a:                             ; preds = %.preheader
-  %min.iters.check127 = icmp ult i64 %2, 4
-  br i1 %min.iters.check127, label %.lr.ph82.preheader138, label %vector.ph128
+.lr.ph82.preheader.a:                             ; preds = %bb.a
+  switch i64 %2, label %vector.ph128 [
+    i64 0, label %.loopexit
+    i64 1, label %.lr.ph82.preheader138
+  ]
 
 vector.ph128:                                     ; preds = %.lr.ph82.preheader.a
   %n.vec129 = and i64 %2, -2                      ; 3 uses
@@ -1188,7 +1184,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us: ; preds = %.l
 
 .lr.ph.us.preheader:                              ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit.us
   %i.as = sub nuw i64 %i.aq, %.079.us             ; 3 uses
-  %min.iters.check115 = icmp ult i64 %i.as, 4
+  %min.iters.check115 = icmp ult i64 %i.as, 2
   br i1 %min.iters.check115, label %.lr.ph.us.preheader139, label %vector.ph116
 
 vector.ph116:                                     ; preds = %.lr.ph.us.preheader
@@ -1254,7 +1250,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE16GetValidityEntryEm.exit: ; preds = %.lr.p
 
 .lr.ph.preheader:                                 ; preds = %.preheader71
   %i.bl = sub nuw i64 %i.bj, %.079                ; 3 uses
-  %min.iters.check = icmp ult i64 %i.bl, 4
+  %min.iters.check = icmp ult i64 %i.bl, 2
   br i1 %min.iters.check, label %.lr.ph.preheader141, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph.preheader
@@ -1379,7 +1375,7 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph76.1
   %exitcond94.not = icmp eq i64 %i.cy, %2
   br i1 %exitcond94.not, label %.loopexit, label %.lr.ph82, !llvm.loop !8214
 
-.loopexit:                                        ; preds = %.loopexit70, %.loopexit72.us, %.lr.ph82, %middle.block135, %bb.o, %.preheader
+.loopexit:                                        ; preds = %.loopexit70, %.loopexit72.us, %.lr.ph82, %middle.block135, %.lr.ph82.preheader.a, %bb.o
   ret void
 }
 
@@ -1462,7 +1458,7 @@ _ZNK6duckdb15SelectionVector9get_indexEm.exit37.preheader.new: ; preds = %_ZNK6d
   br label %_ZNK6duckdb15SelectionVector9get_indexEm.exit37
 
 _ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader: ; preds = %.lr.ph42
-  %min.iters.check = icmp ult i64 %2, 4
+  %min.iters.check = icmp eq i64 %2, 1
   br i1 %min.iters.check, label %_ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader64, label %vector.ph
 
 vector.ph:                                        ; preds = %_ZNK6duckdb15SelectionVector9get_indexEm.exit37.us.preheader
