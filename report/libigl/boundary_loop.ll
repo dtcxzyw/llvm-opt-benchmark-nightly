@@ -205,8 +205,8 @@ bb.s:                                             ; preds = %bb.r, %._crit_edge.
   %i.dl = icmp slt i32 %i.dk, %i.cz
   br i1 %i.dl, label %select.unfold, label %_ZNSt3setIiSt4lessIiESaIiEE6insertESt23_Rb_tree_const_iteratorIiEOi.exit
 
-select.unfold:                                    ; preds = %bb.s, %._crit_edge.thread.i.i, %bb.p
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.da, %bb.p ], [ %.019.lcssa28.i.i, %bb.s ] ; 3 uses
+select.unfold:                                    ; preds = %bb.s, %bb.p, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.da, %bb.p ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.s ] ; 3 uses
   %i.dm = icmp eq ptr %.sroa.12.2.i.ph, %i.bm
   br i1 %i.dm, label %_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE10_M_insert_IiNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIiEPSt18_Rb_tree_node_baseSB_OT_RT0_.exit.i.i.i, label %bb.t
 

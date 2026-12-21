@@ -205,12 +205,12 @@ JS_FreeValue.exit:                                ; preds = %bb.l, %bb.m, %bb.n
   br i1 %i.ck, label %bb.p, label %bb.o
 
 bb.o:                                             ; preds = %JS_FreeValue.exit
-  %i.cl = extractvalue { i64, i64 } %i.ch, 0      ; 2 uses
-  %i.cm = inttoptr i64 %i.cl to ptr               ; 2 uses
+  %i.cl = extractvalue { i64, i64 } %i.ch, 0      ; 3 uses
+  %i.cm = inttoptr i64 %i.cl to ptr
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 48
   store ptr %i.ag, ptr %i.cn, align 8, !tbaa !218
   %i.co = getelementptr inbounds nuw i8, ptr %i.u, i64 112
-  store ptr %i.cm, ptr %i.co, align 8, !tbaa !1001
+  store i64 %i.cl, ptr %i.co, align 8, !tbaa !1001
   br label %js_mallocz.exit.thread
 
 bb.p:                                             ; preds = %async_func_resume.exit.thread, %JS_FreeValue.exit, %async_func_resume.exit

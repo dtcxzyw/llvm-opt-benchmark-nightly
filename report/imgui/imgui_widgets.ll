@@ -205,16 +205,14 @@ bb.b:                                             ; preds = %bb.a
   %i.k = tail call <2 x float> @_ZN5ImGui12CalcTextSizeEPKcS1_bf(ptr noundef %0, ptr noundef %i.j, i1 noundef zeroext false, float noundef -1.000000e+00)
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #39
   %i.l = getelementptr inbounds nuw i8, ptr %i.d, i64 280
-  %13 = load i64, ptr %i.l, align 4, !tbaa !190   ; 3 uses
-  store i64 %13, ptr %9, align 8, !tbaa !190
+  %13 = load <2 x float>, ptr %i.l, align 4, !tbaa !190 ; 3 uses
+  store <2 x float> %13, ptr %9, align 8, !tbaa !190
   %i.m = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 3 uses
   %.sroa.08.0.vec.extract = extractelement <2 x float> %i.k, i64 0 ; 2 uses
   %i.n = fcmp ogt float %.sroa.08.0.vec.extract, 0.000000e+00 ; 2 uses
-  %.cast = bitcast i64 %13 to <2 x float>
   %i.o = load <2 x float>, ptr %1, align 4, !tbaa !190
-  %i.p = fadd <2 x float> %i.o, %.cast            ; 2 uses
+  %i.p = fadd <2 x float> %13, %i.o               ; 2 uses
   store <2 x float> %i.p, ptr %i.m, align 8, !tbaa !190
-  %14 = bitcast i64 %13 to <2 x float>
   br i1 %i.n, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -231,7 +229,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 3288 ; 3 uses
   %i.x = load float, ptr %i.w, align 8, !tbaa !203
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #39
-  %i.y = fsub <2 x float> %i.v, %14
+  %i.y = fsub <2 x float> %i.v, %13
   store <2 x float> %i.y, ptr %8, align 8
   call void @_ZN5ImGui8ItemSizeERK6ImVec2f(ptr noundef nonnull align 4 dereferenceable(8) %8, float noundef %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #39
@@ -634,17 +632,15 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #39
   %i.r = getelementptr inbounds nuw i8, ptr %i.d, i64 280
   %.sroa.0197.0.vec.extract199 = extractelement <2 x float> %i.q, i64 0
-  %17 = load i64, ptr %i.r, align 4, !tbaa !190   ; 4 uses
-  store i64 %17, ptr %11, align 8, !tbaa !190
+  %17 = load <2 x float>, ptr %i.r, align 4, !tbaa !190 ; 5 uses
+  store <2 x float> %17, ptr %11, align 8, !tbaa !190
   %i.s = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %11, i64 4
-  %.cast = bitcast i64 %17 to <2 x float>
-  %i.u = fadd <2 x float> %i.q, %.cast            ; 3 uses
+  %i.u = fadd <2 x float> %i.q, %17               ; 3 uses
   store <2 x float> %i.u, ptr %i.s, align 8, !tbaa !190
   %i.v = load float, ptr %i.n, align 8, !tbaa !197
   %i.w = load <2 x float>, ptr %i.m, align 4, !tbaa !190 ; 2 uses
-  %18 = bitcast i64 %17 to <2 x float>            ; 2 uses
-  %i.x = fadd <2 x float> %i.w, %18               ; 10 uses
+  %i.x = fadd <2 x float> %i.w, %17               ; 10 uses
   %i.y = fsub <2 x float> %i.u, %i.w              ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #39
   %.sroa.052.0.vec.extract = extractelement <2 x float> %i.k, i64 0 ; 2 uses
@@ -661,11 +657,11 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.ad = phi float [ %i.ac, %bb.c ], [ 0.000000e+00, %bb.b ]
   %i.ae = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.ad, i64 0
   %i.af = fadd <2 x float> %i.u, %i.ae            ; 2 uses
-  store i64 %17, ptr %12, align 8, !tbaa !190
+  store <2 x float> %17, ptr %12, align 8, !tbaa !190
   %i.ag = getelementptr inbounds nuw i8, ptr %12, i64 8
   store <2 x float> %i.af, ptr %i.ag, align 8, !tbaa !190
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #39
-  %i.ah = fsub <2 x float> %i.af, %18
+  %i.ah = fsub <2 x float> %i.af, %17
   store <2 x float> %i.ah, ptr %10, align 8
   call void @_ZN5ImGui8ItemSizeERK6ImVec2f(ptr noundef nonnull align 4 dereferenceable(8) %10, float noundef %i.v)
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #39

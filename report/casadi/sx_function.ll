@@ -205,6 +205,7 @@ bb.oe:                                            ; preds = %bb.od
   br i1 %i.cu, label %.lr.ph1500, label %._crit_edge1501
 
 .lr.ph1500:                                       ; preds = %bb.oe
+  %110 = ptrtoint ptr %i.lw to i64
   %i.asx = getelementptr inbounds nuw i8, ptr %0, i64 1584
   %i.asy = getelementptr inbounds nuw i8, ptr %0, i64 1592
   %i.asz = getelementptr inbounds nuw i8, ptr %67, i64 16 ; 7 uses
@@ -303,7 +304,7 @@ bb.oj:                                            ; preds = %bb.oi, %bb.oh
 
 .lr.ph1496:                                       ; preds = %.lr.ph1500.split, %bb.ud
   %.sroa.01095.01494 = phi ptr [ %i.aty, %bb.ud ], [ %i.atv, %.lr.ph1500.split ] ; 16 uses
-  %.sroa.01115.01493 = phi ptr [ %.sroa.01115.1, %bb.ud ], [ %i.lw, %.lr.ph1500.split ] ; 8 uses
+  %.sroa.01115.01492 = phi i64 [ %.sroa.01115.1, %bb.ud ], [ %110, %.lr.ph1500.split ] ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #28
   invoke void @_ZN6casadi6SXElemC1Ev(ptr noundef nonnull align 8 dereferenceable(8) %64)
           to label %bb.ok unwind label %bb.ol
@@ -445,8 +446,9 @@ bb.ot:                                            ; preds = %bb.os
 
 bb.ou:                                            ; preds = %bb.ot
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #28
-  %110 = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -16
-  %i.awe = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -8
+  %111 = add i64 %.sroa.01115.01492, -16
+  %112 = inttoptr i64 %.sroa.01115.01492 to ptr
+  %i.awe = getelementptr inbounds i8, ptr %112, i64 -8
   invoke void @_ZN6casadi6SXElem6binaryExRKS0_S2_(ptr dead_on_unwind nonnull writable sret(%"class.casadi::SXElem") align 8 %65, i64 noundef 32, ptr noundef nonnull align 8 dereferenceable(8) %i.awe, ptr noundef nonnull align 8 dereferenceable(8) %64)
           to label %_ZN6casadi12if_else_zeroERKNS_6SXElemES2_.exit unwind label %bb.ox
 
@@ -520,7 +522,8 @@ bb.pb:                                            ; preds = %bb.pa
 
 bb.pc:                                            ; preds = %bb.pa
   %i.awx = getelementptr inbounds nuw [184 x i8], ptr %i.aws, i64 %i.awq ; 15 uses
-  %i.awy = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -16 ; 2 uses
+  %113 = inttoptr i64 %.sroa.01115.01492 to ptr
+  %i.awy = getelementptr inbounds i8, ptr %113, i64 -16
   %i.awz = invoke noundef ptr @_ZNK6casadi6SXElem3getEv(ptr noundef nonnull align 8 dereferenceable(8) %i.awy)
           to label %bb.pd unwind label %.loopexit.split-lp1359.loopexit.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
@@ -923,6 +926,7 @@ _ZNSt6vectorIN6casadi6SXElemESaIS1_EED2Ev.exit998: ; preds = %_ZSt8_DestroyIPN6c
   call void @llvm.lifetime.end.p0(ptr nonnull %67) #28
   call void @_ZN6casadi8FunctionD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %66) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %66) #28
+  %114 = add i64 %.sroa.01115.01492, -16
   br label %bb.ud
 
 bb.sm:                                            ; preds = %.lr.ph1490, %.loopexit
@@ -1289,7 +1293,8 @@ bb.tj:                                            ; preds = %bb.ti
 
 bb.tk:                                            ; preds = %bb.tj
   call void @llvm.lifetime.start.p0(ptr nonnull %107) #28
-  %i.blw = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -16 ; 2 uses
+  %115 = inttoptr i64 %.sroa.01115.01492 to ptr   ; 2 uses
+  %i.blw = getelementptr inbounds i8, ptr %115, i64 -16
   invoke void @_ZN6casadi6SXElem6binaryExRKS0_S2_(ptr dead_on_unwind nonnull writable sret(%"class.casadi::SXElem") align 8 %107, i64 noundef 3, ptr noundef nonnull align 8 dereferenceable(8) %i.blw, ptr noundef nonnull align 8 dereferenceable(8) %64)
           to label %_ZN6casadimlERKNS_6SXElemES2_.exit unwind label %bb.tp
 
@@ -1320,7 +1325,8 @@ bb.tm:                                            ; preds = %.noexc1039
   call void @_ZN6casadi6SXElemD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %107) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %107) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %108) #28
-  %i.bme = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -8
+  %116 = add i64 %.sroa.01115.01492, -16
+  %i.bme = getelementptr inbounds i8, ptr %115, i64 -8
   invoke void @_ZN6casadi6SXElem6binaryExRKS0_S2_(ptr dead_on_unwind nonnull writable sret(%"class.casadi::SXElem") align 8 %108, i64 noundef 3, ptr noundef nonnull align 8 dereferenceable(8) %i.bme, ptr noundef nonnull align 8 dereferenceable(8) %64)
           to label %_ZN6casadimlERKNS_6SXElemES2_.exit1045 unwind label %bb.ts
 
@@ -1411,7 +1417,9 @@ bb.tw:                                            ; preds = %bb.tv
 
 bb.tx:                                            ; preds = %bb.tw
   call void @llvm.lifetime.start.p0(ptr nonnull %109) #28
-  %i.bnb = getelementptr inbounds i8, ptr %.sroa.01115.01493, i64 -16 ; 2 uses
+  %117 = add i64 %.sroa.01115.01492, -16
+  %118 = inttoptr i64 %.sroa.01115.01492 to ptr
+  %i.bnb = getelementptr inbounds i8, ptr %118, i64 -16
   invoke void @_ZN6casadi6SXElem6binaryExRKS0_S2_(ptr dead_on_unwind nonnull writable sret(%"class.casadi::SXElem") align 8 %109, i64 noundef 3, ptr noundef nonnull align 8 dereferenceable(8) %i.bnb, ptr noundef nonnull align 8 dereferenceable(8) %64)
           to label %_ZN6casadimlERKNS_6SXElemES2_.exit1052 unwind label %bb.ua
 
@@ -1464,7 +1472,7 @@ bb.uc:                                            ; preds = %.body1054, %bb.ua
   br label %.body880
 
 bb.ud:                                            ; preds = %.invoke, %_ZN6casadi17GenericExpressionINS_6SXElemEEpLERKS1_.exit, %bb.tz, %bb.to, %_ZNSt6vectorIN6casadi6SXElemESaIS1_EED2Ev.exit998, %bb.ow
-  %.sroa.01115.1 = phi ptr [ %i.bnb, %bb.tz ], [ %.sroa.01115.01493, %.invoke ], [ %.sroa.01115.01493, %_ZN6casadi17GenericExpressionINS_6SXElemEEpLERKS1_.exit ], [ %i.blw, %bb.to ], [ %110, %bb.ow ], [ %i.awy, %_ZNSt6vectorIN6casadi6SXElemESaIS1_EED2Ev.exit998 ]
+  %.sroa.01115.1 = phi i64 [ %117, %bb.tz ], [ %.sroa.01115.01492, %.invoke ], [ %.sroa.01115.01492, %_ZN6casadi17GenericExpressionINS_6SXElemEEpLERKS1_.exit ], [ %116, %bb.to ], [ %111, %bb.ow ], [ %114, %_ZNSt6vectorIN6casadi6SXElemESaIS1_EED2Ev.exit998 ]
   call void @_ZN6casadi6SXElemD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %64) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #28
   %i.bnl = load ptr, ptr %i.pv, align 8, !tbaa !69, !noalias !929
@@ -1867,9 +1875,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessINSt7__c
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -2272,9 +2280,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessINSt7__c
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

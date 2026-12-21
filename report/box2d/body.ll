@@ -202,15 +202,14 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store float %i.f, ptr %i.aa, align 8, !tbaa !153
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 40
   %.4..4..4..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %.4..4..4. = load i64, ptr %.4..4..4..sroa_idx, align 4 ; 2 uses
-  store i64 %.4..4..4., ptr %i.ab, align 4, !tbaa !15
+  %.4..4..4. = load <2 x float>, ptr %.4..4..4..sroa_idx, align 4, !tbaa !15 ; 4 uses
+  store <2 x float> %.4..4..4., ptr %i.ab, align 4, !tbaa !15
   %i.ac = load <2 x float>, ptr %i.y, align 4
   %i.ad = getelementptr inbounds nuw i8, ptr %i.y, i64 8
   %i.ae = load <2 x float>, ptr %i.ad, align 4    ; 2 uses
-  %.4..cast = bitcast i64 %.4..4..4. to <2 x float> ; 3 uses
-  %i.af = shufflevector <2 x float> %.4..cast, <2 x float> poison, <2 x i32> zeroinitializer
+  %i.af = shufflevector <2 x float> %.4..4..4., <2 x float> poison, <2 x i32> zeroinitializer
   %i.ag = fmul <2 x float> %i.af, %i.ae           ; 2 uses
-  %i.ah = shufflevector <2 x float> %.4..cast, <2 x float> poison, <2 x i32> <i32 1, i32 1>
+  %i.ah = shufflevector <2 x float> %.4..4..4., <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ai = shufflevector <2 x float> %i.ae, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.aj = fmul <2 x float> %i.ah, %i.ai           ; 2 uses
   %i.ak = fsub <2 x float> %i.ag, %i.aj
@@ -248,7 +247,7 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !136
   %i.bd = sext i32 %.047 to i64
   %i.be = getelementptr inbounds [296 x i8], ptr %i.bc, i64 %i.bd ; 2 uses
-  %i.bf = call <2 x float> @b2ComputeShapeExtent(ptr noundef %i.be, <2 x float> %.4..cast) #13 ; 3 uses
+  %i.bf = call <2 x float> @b2ComputeShapeExtent(ptr noundef %i.be, <2 x float> %.4..4..4.) #13 ; 3 uses
   %i.bg = load <2 x float>, ptr %i.ay, align 4, !tbaa !15 ; 3 uses
   %i.bh = shufflevector <2 x float> %i.bg, <2 x float> %i.bf, <2 x i32> <i32 0, i32 3>
   %i.bi = shufflevector <2 x float> %i.bf, <2 x float> %i.bg, <2 x i32> <i32 0, i32 3>

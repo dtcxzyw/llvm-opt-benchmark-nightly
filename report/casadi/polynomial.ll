@@ -204,9 +204,9 @@ _ZSt9transformIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEENS1_IPdS6_EE
   br i1 %.not5.i, label %_ZN6casadi10Polynomial4trimEv.exit, label %.lr.ph.i8
 
 .lr.ph.i8:                                        ; preds = %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEENS1_IPdS6_EES9_St4plusIdEET1_T_SD_T0_SC_T2_.exit, %bb.c
+  %.sroa.04.0..sroa.04.0..sroa.04.0..in.i = phi ptr [ %i.ax, %bb.c ], [ %i.as, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEENS1_IPdS6_EES9_St4plusIdEET1_T_SD_T0_SC_T2_.exit ]
   %.07.i = phi i64 [ %i.ba, %bb.c ], [ %i.aw, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEENS1_IPdS6_EES9_St4plusIdEET1_T_SD_T0_SC_T2_.exit ] ; 2 uses
-  %.sroa.04.06.i = phi ptr [ %i.ax, %bb.c ], [ %i.as, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEENS1_IPdS6_EES9_St4plusIdEET1_T_SD_T0_SC_T2_.exit ]
-  %i.ax = getelementptr inbounds i8, ptr %.sroa.04.06.i, i64 -8 ; 3 uses
+  %i.ax = getelementptr inbounds i8, ptr %.sroa.04.0..sroa.04.0..sroa.04.0..in.i, i64 -8 ; 3 uses
   %i.ay = load double, ptr %i.ax, align 8, !tbaa !16
   %i.az = fcmp oeq double %i.ay, 0.000000e+00
   br i1 %i.az, label %bb.c, label %.critedge.i
@@ -257,16 +257,17 @@ bb.a:
   br i1 %.not5, label %_ZNSt6vectorIdSaIdEE6resizeEm.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
+  %.sroa.04.0..sroa.04.0..sroa.04.0..in = phi ptr [ %1, %bb.b ], [ %i.b, %bb.a ] ; 2 uses
   %.07 = phi i64 [ %i.k, %bb.b ], [ %i.g, %bb.a ] ; 2 uses
-  %.sroa.04.06 = phi ptr [ %i.h, %bb.b ], [ %i.b, %bb.a ]
-  %i.h = getelementptr inbounds i8, ptr %.sroa.04.06, i64 -8 ; 3 uses
+  %i.h = getelementptr inbounds i8, ptr %.sroa.04.0..sroa.04.0..sroa.04.0..in, i64 -8
   %i.i = load double, ptr %i.h, align 8, !tbaa !16
   %i.j = fcmp oeq double %i.i, 0.000000e+00
   br i1 %i.j, label %bb.b, label %.critedge
 
 bb.b:                                             ; preds = %.lr.ph
+  %1 = getelementptr inbounds i8, ptr %.sroa.04.0..sroa.04.0..sroa.04.0..in, i64 -8 ; 2 uses
   %i.k = add i64 %.07, -1                         ; 2 uses
-  %.not = icmp eq ptr %i.h, %i.c
+  %.not = icmp eq ptr %1, %i.c
   br i1 %.not, label %.critedge, label %.lr.ph, !llvm.loop !0
 
 .critedge:                                        ; preds = %.lr.ph, %bb.b
@@ -575,9 +576,9 @@ _ZSt9transformIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEENS1_IPKdS5_EE
   br i1 %.not5.i, label %_ZN6casadi10Polynomial4trimEv.exit, label %.lr.ph.i8
 
 .lr.ph.i8:                                        ; preds = %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEENS1_IPKdS5_EES6_St5minusIdEET1_T_SD_T0_SC_T2_.exit, %bb.c
+  %.sroa.04.0..sroa.04.0..sroa.04.0..in.i = phi ptr [ %i.av, %bb.c ], [ %i.aq, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEENS1_IPKdS5_EES6_St5minusIdEET1_T_SD_T0_SC_T2_.exit ]
   %.07.i = phi i64 [ %i.ay, %bb.c ], [ %i.au, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEENS1_IPKdS5_EES6_St5minusIdEET1_T_SD_T0_SC_T2_.exit ] ; 2 uses
-  %.sroa.04.06.i = phi ptr [ %i.av, %bb.c ], [ %i.aq, %_ZSt9transformIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEENS1_IPKdS5_EES6_St5minusIdEET1_T_SD_T0_SC_T2_.exit ]
-  %i.av = getelementptr inbounds i8, ptr %.sroa.04.06.i, i64 -8 ; 3 uses
+  %i.av = getelementptr inbounds i8, ptr %.sroa.04.0..sroa.04.0..sroa.04.0..in.i, i64 -8 ; 3 uses
   %i.aw = load double, ptr %i.av, align 8, !tbaa !16
   %i.ax = fcmp oeq double %i.aw, 0.000000e+00
   br i1 %i.ax, label %bb.c, label %.critedge.i

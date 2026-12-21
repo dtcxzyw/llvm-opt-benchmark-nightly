@@ -205,7 +205,7 @@ bb.a:
 .lr.ph141:                                        ; preds = %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 140
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 6 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 7 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 7 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 11 uses
@@ -608,17 +608,19 @@ bb.au:                                            ; preds = %bb.at, %.lr.ph140
   br i1 %i.ij, label %.critedge.thread.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit
 
 .critedge.thread.i:                               ; preds = %bb.as, %.critedge.i, %bb.ar
-  %i.il = load ptr, ptr %i.n, align 8, !tbaa !198, !noalias !380
-  br label %bb.av
+  %i.il = load ptr, ptr %i.n, align 8, !tbaa !198, !noalias !380 ; 2 uses
+  %1 = load ptr, ptr %i.m, align 8, !tbaa !198, !noalias !381
+  %.not4952.i = icmp eq ptr %i.il, %1
+  br i1 %.not4952.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit, label %bb.aw
 
-bb.av:                                            ; preds = %bb.ay, %.critedge.thread.i
-  %.sroa.038.0.i = phi ptr [ %i.il, %.critedge.thread.i ], [ %i.in, %bb.ay ] ; 2 uses
+bb.av:                                            ; preds = %bb.ay
   %i.im = load ptr, ptr %i.m, align 8, !tbaa !198, !noalias !381
-  %.not51.i = icmp eq ptr %.sroa.038.0.i, %i.im
-  br i1 %.not51.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit, label %bb.aw
+  %.not51.i = icmp eq ptr %i.in, %i.im
+  br i1 %.not51.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit, label %bb.aw, !llvm.loop !6
 
-bb.aw:                                            ; preds = %bb.av
-  %i.in = getelementptr inbounds i8, ptr %.sroa.038.0.i, i64 -4 ; 3 uses
+bb.aw:                                            ; preds = %.critedge.thread.i, %bb.av
+  %.sroa.038.0.in53.i = phi ptr [ %i.in, %bb.av ], [ %i.il, %.critedge.thread.i ]
+  %i.in = getelementptr inbounds i8, ptr %.sroa.038.0.in53.i, i64 -4 ; 4 uses
   %i.io = load i32, ptr %i.in, align 4, !tbaa !33 ; 2 uses
   %i.ip = sext i32 %i.io to i64
   %i.iq = load ptr, ptr %i.p, align 8, !tbaa !63
@@ -648,9 +650,9 @@ bb.ax:                                            ; preds = %bb.aw
 bb.ay:                                            ; preds = %.sink.split.i, %bb.ax
   %i.iz = phi i32 [ %.pre154, %.sink.split.i ], [ %i.io, %bb.ax ]
   %.not33.i = icmp eq i32 %i.iz, %.sroa.072.0.copyload
-  br i1 %.not33.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit, label %bb.av, !llvm.loop !6
+  br i1 %.not33.i, label %_ZN4Luau6Tarjan8visitSCCEi.exit, label %bb.av
 
-_ZN4Luau6Tarjan8visitSCCEi.exit:                  ; preds = %.thread.i, %.lr.ph.i.backedge, %bb.av, %bb.ay, %.lr.ph.preheader.i, %.critedge.i
+_ZN4Luau6Tarjan8visitSCCEi.exit:                  ; preds = %.thread.i, %.lr.ph.i.backedge, %bb.av, %bb.ay, %.lr.ph.preheader.i, %.critedge.i, %.critedge.thread.i
   %i.ja = load ptr, ptr %i.m, align 8, !tbaa !198
   br label %bb.az
 
@@ -804,7 +806,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw [24 x i8], ptr %i.c, i64 %i.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 17
   %i.f = load i8, ptr %i.e, align 1, !tbaa !186, !range !148, !noundef !149
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 3 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 2 uses
   %i.i = trunc nuw i8 %i.f to i1
   br i1 %i.i, label %.critedge.thread, label %.lr.ph.preheader
@@ -860,17 +862,19 @@ bb.d:                                             ; preds = %bb.c, %.lr.ph80
   br i1 %i.x, label %.critedge.thread, label %.critedge.thread48
 
 .critedge.thread:                                 ; preds = %bb.b, %bb.a, %.critedge
-  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !198, !noalias !392
-  br label %bb.e
+  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !198, !noalias !392 ; 2 uses
+  %2 = load ptr, ptr %i.g, align 8, !tbaa !198, !noalias !393
+  %.not4952 = icmp eq ptr %i.aa, %2
+  br i1 %.not4952, label %.critedge.thread48, label %bb.f
 
-bb.e:                                             ; preds = %bb.h, %.critedge.thread
-  %.sroa.038.0 = phi ptr [ %i.aa, %.critedge.thread ], [ %i.ac, %bb.h ] ; 2 uses
+bb.e:                                             ; preds = %bb.h
   %i.ab = load ptr, ptr %i.g, align 8, !tbaa !198, !noalias !393
-  %.not51 = icmp eq ptr %.sroa.038.0, %i.ab
-  br i1 %.not51, label %.critedge.thread48, label %bb.f
+  %.not51 = icmp eq ptr %i.ac, %i.ab
+  br i1 %.not51, label %.critedge.thread48, label %bb.f, !llvm.loop !6
 
-bb.f:                                             ; preds = %bb.e
-  %i.ac = getelementptr inbounds i8, ptr %.sroa.038.0, i64 -4 ; 3 uses
+bb.f:                                             ; preds = %.critedge.thread, %bb.e
+  %.sroa.038.0.in53 = phi ptr [ %i.ac, %bb.e ], [ %i.aa, %.critedge.thread ]
+  %i.ac = getelementptr inbounds i8, ptr %.sroa.038.0.in53, i64 -4 ; 4 uses
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !33
   %i.ae = sext i32 %i.ad to i64
   %i.af = load ptr, ptr %i.a, align 8, !tbaa !63
@@ -899,9 +903,9 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %.sink.split, %bb.g
   %i.ao = load i32, ptr %i.ac, align 4, !tbaa !33
   %.not33 = icmp eq i32 %i.ao, %1
-  br i1 %.not33, label %.critedge.thread48, label %bb.e, !llvm.loop !6
+  br i1 %.not33, label %.critedge.thread48, label %bb.e
 
-.critedge.thread48:                               ; preds = %.lr.ph.backedge, %.thread, %bb.h, %bb.e, %.lr.ph.preheader, %.critedge
+.critedge.thread48:                               ; preds = %.lr.ph.backedge, %.thread, %bb.e, %bb.h, %.lr.ph.preheader, %.critedge.thread, %.critedge
   ret void
 }
 

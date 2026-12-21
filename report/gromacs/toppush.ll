@@ -205,9 +205,9 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bd, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12ParticleTypeESt10_Select1stIS9_EN3gmx13StringCompareESaIS9_EE24_M_get_insert_unique_posERS7_.exit
 
-_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12ParticleTypeESt10_Select1stIS9_EN3gmx13StringCompareESaIS9_EE24_M_get_insert_unique_posERS7_.exit: ; preds = %bb.u, %._crit_edge.thread.i47, %bb.n, %._crit_edge.thread.i27, %bb.g, %._crit_edge.thread.i, %bb.r, %bb.k, %bb.o, %bb.p, %bb.i, %bb.d
-  %.sroa.070.2 = phi ptr [ null, %bb.p ], [ null, %bb.d ], [ %spec.select, %bb.k ], [ %spec.select72, %bb.r ], [ null, %._crit_edge.thread.i ], [ %i.v, %bb.i ], [ %1, %bb.o ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select.i21, %bb.n ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.an, %bb.p ], [ %i.i, %bb.d ], [ %spec.select71, %bb.k ], [ %spec.select73, %bb.r ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.v, %bb.i ], [ null, %bb.o ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select21.i22, %bb.n ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_12ParticleTypeESt10_Select1stIS9_EN3gmx13StringCompareESaIS9_EE24_M_get_insert_unique_posERS7_.exit: ; preds = %bb.p, %bb.r, %._crit_edge.thread.i47, %bb.u, %bb.i, %bb.k, %._crit_edge.thread.i27, %bb.n, %bb.g, %._crit_edge.thread.i, %bb.o, %bb.d
+  %.sroa.070.2 = phi ptr [ %1, %bb.o ], [ null, %bb.d ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select, %bb.k ], [ %i.v, %bb.i ], [ %spec.select.i21, %bb.n ], [ %spec.select72, %bb.r ], [ null, %bb.p ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.o ], [ %i.i, %bb.d ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select71, %bb.k ], [ %i.v, %bb.i ], [ %spec.select21.i22, %bb.n ], [ %spec.select73, %bb.r ], [ %i.an, %bb.p ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -610,16 +610,12 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.w, %bb.x
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %13, i8 0, i64 24, i1 false), !tbaa !44
-  %i.hv = load ptr, ptr %1, align 8, !tbaa !34    ; 4 uses
+  %i.hv = load ptr, ptr %1, align 8, !tbaa !34    ; 2 uses
   %i.hw = load ptr, ptr %i.gu, align 8, !tbaa !96 ; 2 uses
   %.not244315 = icmp eq ptr %i.hw, %i.hv
   br i1 %.not244315, label %._crit_edge319, label %.lr.ph318
 
 .lr.ph318:                                        ; preds = %bb.y
-  %14 = ptrtoint ptr %i.hw to i64
-  %15 = ptrtoint ptr %i.hv to i64
-  %16 = sub i64 %14, %15
-  %17 = getelementptr inbounds nuw i8, ptr %i.hv, i64 %16
   %i.hx = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 2 uses
   %i.hy = getelementptr inbounds nuw i8, ptr %13, i64 16
   br label %bb.aa
@@ -656,7 +652,7 @@ bb.z:                                             ; preds = %.loopexit.split-lp,
 bb.aa:                                            ; preds = %.lr.ph318, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit
   %i.ie = phi ptr [ null, %.lr.ph318 ], [ %i.ja, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit ] ; 3 uses
   %i.if = phi ptr [ null, %.lr.ph318 ], [ %i.jb, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit ] ; 3 uses
-  %.sroa.0205.0316 = phi ptr [ %17, %.lr.ph318 ], [ %i.ih, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit ]
+  %.sroa.0205.0316 = phi ptr [ %i.hw, %.lr.ph318 ], [ %i.ih, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit ]
   %i.ig = phi ptr [ null, %.lr.ph318 ], [ %i.jc, %_ZNSt6vectorIiSaIiEE12emplace_backIJRKiEEERiDpOT_.exit ] ; 8 uses
   %i.ih = getelementptr inbounds i8, ptr %.sroa.0205.0316, i64 -4 ; 4 uses
   %.not.i188 = icmp eq ptr %i.if, %i.ie

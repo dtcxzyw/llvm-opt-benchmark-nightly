@@ -205,13 +205,13 @@ _ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; pred
   %i.ah = getelementptr inbounds nuw i8, ptr %i.h, i64 32
   store ptr null, ptr %8, align 8, !tbaa !582
   %i.ai = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %43 = load i64, ptr %i.ah, align 8, !tbaa !583  ; 3 uses
-  store i64 %43, ptr %i.ai, align 8, !tbaa !583
+  %43 = load b64, ptr %i.ah, align 8, !tbaa !583  ; 2 uses
+  store b64 %43, ptr %i.ai, align 8, !tbaa !583
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #35
-  %.cast = inttoptr i64 %43 to ptr                ; 3 uses
+  %.cast392 = bitcast b64 %43 to ptr              ; 4 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 7 uses
   store ptr %i.aj, ptr %9, align 8, !tbaa !314
-  %i.ak = icmp eq i64 %43, 0
+  %i.ak = icmp eq ptr %.cast392, null
   br i1 %i.ak, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %_ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
@@ -222,7 +222,7 @@ bb.i:                                             ; preds = %_ZNSt12__shared_ptr
   unreachable
 
 bb.j:                                             ; preds = %_ZNSt12__shared_ptrIN4Luau5ScopeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
-  %i.al = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.cast) #35 ; 4 uses
+  %i.al = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.cast392) #35 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #35
   store i64 %i.al, ptr %i.f, align 8, !tbaa !637
   %i.am = icmp ugt i64 %i.al, 15
@@ -246,12 +246,12 @@ bb.j:                                             ; preds = %_ZNSt12__shared_ptr
   ]
 
 bb.k:                                             ; preds = %._crit_edge.i.i
-  %i.aq = load i8, ptr %.cast, align 1, !tbaa !292
+  %i.aq = load i8, ptr %.cast392, align 1, !tbaa !292
   store i8 %i.aq, ptr %i.ap, align 1, !tbaa !292
   br label %bb.m
 
 bb.l:                                             ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ap, ptr nonnull align 1 %.cast, i64 %i.al, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ap, ptr nonnull align 1 %.cast392, i64 %i.al, i1 false)
   br label %bb.m
 
 bb.m:                                             ; preds = %._crit_edge.i.i, %bb.k, %bb.l
@@ -654,9 +654,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessINSt7__c
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

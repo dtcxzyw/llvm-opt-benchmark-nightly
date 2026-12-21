@@ -205,14 +205,16 @@ define hidden void @_RNvMs2_CskqoA5J4kFRc_10rayon_condINtB5_12CondIteratorINtNtC
 bb.a:
   %i.a = load i64, ptr %1, align 8, !range !22, !noundef !21
   %i.b = trunc nuw i64 %i.a to i1                 ; 3 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.d = load ptr, ptr %i.c, align 8              ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !nonnull !21
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %2 = load i64, ptr %i.e, align 8                ; 2 uses
+  %2 = load b64, ptr %i.e, align 8                ; 2 uses
+  %.cast = bitcast b64 %2 to i64
   %.sink2 = select i1 %i.b, ptr %i.d, ptr null
-  %.sink = select i1 %i.b, i64 0, i64 %2
-  %.val.cast = inttoptr i64 %2 to ptr
-  %.sink1 = select i1 %i.b, ptr %.val.cast, ptr %i.d
+  %.sink = select i1 %i.b, i64 0, i64 %.cast
+  %.val.cast = bitcast b64 %2 to ptr
+  %.val3 = load ptr, ptr %i.c, align 8
+  %.sink1 = select i1 %i.b, ptr %.val.cast, ptr %.val3
   store ptr %.sink2, ptr %0, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink1, ptr %i.f, align 8

@@ -205,7 +205,6 @@ bb.bb:                                            ; preds = %bb.ba, %bb.az
   br i1 %.not.i103.i.us, label %.split153.us, label %_ZN3gmx5RangeIiEC2Eii.exit104.i.us
 
 _ZN3gmx5RangeIiEC2Eii.exit104.i.us:               ; preds = %bb.bb
-  %14 = getelementptr inbounds i8, ptr %.sroa.0113.0156.i.us, i64 -12
   %.sroa.4.0.insert.ext.i.us = zext i32 %i.lj to i64
   %.sroa.4.0.insert.shift.i.us = shl nuw i64 %.sroa.4.0.insert.ext.i.us, 32
   %.sroa.0107.0.insert.ext.i.us = zext i32 %i.lh to i64
@@ -213,6 +212,7 @@ _ZN3gmx5RangeIiEC2Eii.exit104.i.us:               ; preds = %bb.bb
   store i64 %.sroa.0107.0.insert.insert.i.us, ptr %i.le, align 4, !tbaa !141
   %i.lk = sub nsw i32 %.0155.i.us, %.sroa.speculated.i.us ; 2 uses
   %i.ll = add nsw i32 %.sroa.speculated.i.us, %.291157.i.us ; 2 uses
+  %14 = getelementptr inbounds i8, ptr %.sroa.0113.0156.i.us, i64 -12
   %i.lm = icmp sgt i32 %i.lk, 0
   br i1 %i.lm, label %bb.az, label %_ZN3gmx12_GLOBAL__N_129addClusterRangesForGridColumnILb1EEEiRKNS_4GridEiRKNS_11ZoneCornersERKNS0_23DistanceCalculationInfoERKSt6vectorIbSaIbEEPSB_INS_18DomainCommBackward16GridClusterRangeENS_30DefaultInitializationAllocatorISH_SaISH_EEEE.exit.us, !llvm.loop !221
 
@@ -552,7 +552,6 @@ bb.bu:                                            ; preds = %bb.bt
   unreachable
 
 _ZN3gmx5RangeIiEC2Eii.exit93.i:                   ; preds = %bb.bt
-  %15 = getelementptr inbounds i8, ptr %.sroa.09.052.i, i64 -12
   %.sroa.4.0.insert.ext.i79 = zext i32 %i.qq to i64
   %.sroa.4.0.insert.shift.i80 = shl nuw i64 %.sroa.4.0.insert.ext.i79, 32
   %.sroa.03.0.insert.ext.i = zext i32 %i.qo to i64
@@ -560,6 +559,7 @@ _ZN3gmx5RangeIiEC2Eii.exit93.i:                   ; preds = %bb.bt
   store i64 %.sroa.03.0.insert.insert.i, ptr %i.ql, align 4, !tbaa !141
   %i.qr = sub nsw i32 %.051.i, %.sroa.speculated.i78 ; 2 uses
   %i.qs = add nsw i32 %.sroa.speculated.i78, %.28053.i ; 2 uses
+  %15 = getelementptr inbounds i8, ptr %.sroa.09.052.i, i64 -12
   %i.qt = icmp sgt i32 %i.qr, 0
   br i1 %i.qt, label %bb.br, label %_ZN3gmx12_GLOBAL__N_129addClusterRangesForGridColumnILb0EEEiRKNS_4GridEiRKNS_11ZoneCornersERKNS0_23DistanceCalculationInfoERKSt6vectorIbSaIbEEPSB_INS_18DomainCommBackward16GridClusterRangeENS_30DefaultInitializationAllocatorISH_SaISH_EEEE.exit, !llvm.loop !228
 

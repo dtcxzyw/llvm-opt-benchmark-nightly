@@ -205,17 +205,17 @@ shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge: ; preds = %shadow_next
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.lr.ph.preheader, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge, %bb.b
-  %.046.lcssa.a = phi ptr [ %i.p, %bb.b ], [ %i.ad, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.p, %.lr.ph.preheader ], [ %i.ae, %._crit_edge.loopexit ] ; 2 uses
-  %.0.lcssa.a = phi ptr [ %i.r, %bb.b ], [ %i.aa, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.r, %.lr.ph.preheader ], [ %i.aa, %._crit_edge.loopexit ] ; 2 uses
-  %.lcssa = phi ptr [ %i.s, %bb.b ], [ %i.ac, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.s, %.lr.ph.preheader ], [ %i.ac, %._crit_edge.loopexit ] ; 6 uses
-  %i.af = icmp ne ptr %.lcssa, null
-  %i.ag = icmp ne ptr %1, %.lcssa
+  %.046.lcssa.a = phi ptr [ %i.s, %bb.b ], [ %i.ac, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.s, %.lr.ph.preheader ], [ %i.ac, %._crit_edge.loopexit ] ; 6 uses
+  %.0.lcssa.a = phi ptr [ %i.p, %bb.b ], [ %i.ad, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.p, %.lr.ph.preheader ], [ %i.ae, %._crit_edge.loopexit ] ; 2 uses
+  %.lcssa = phi ptr [ %i.r, %bb.b ], [ %i.aa, %shadow_next_periodic.exit.._crit_edge.loopexit_crit_edge ], [ %i.r, %.lr.ph.preheader ], [ %i.aa, %._crit_edge.loopexit ] ; 2 uses
+  %i.af = icmp ne ptr %.046.lcssa.a, null
+  %i.ag = icmp ne ptr %1, %.046.lcssa.a
   %i.ah = and i1 %i.af, %i.ag
   br i1 %i.ah, label %.lr.ph76, label %._crit_edge77
 
 .lr.ph76:                                         ; preds = %._crit_edge
   %i.ai = load i16, ptr %i.a, align 4             ; 2 uses
-  %i.aj = getelementptr i8, ptr %.lcssa, i64 116
+  %i.aj = getelementptr i8, ptr %.046.lcssa.a, i64 116
   %i.ak = load i16, ptr %i.aj, align 4
   %i.al = icmp ugt i16 %i.ai, %i.ak
   br i1 %i.al, label %._crit_edge77, label %.lr.ph102
@@ -227,7 +227,7 @@ bb.c:                                             ; preds = %.lr.ph102
   br i1 %i.ao, label %._crit_edge77.loopexit, label %.lr.ph102, !llvm.loop !97
 
 .lr.ph102:                                        ; preds = %.lr.ph76, %bb.c
-  %.sroa.0.072101 = phi ptr [ %i.ar, %bb.c ], [ %.lcssa, %.lr.ph76 ] ; 5 uses
+  %.sroa.0.072101 = phi ptr [ %i.ar, %bb.c ], [ %.046.lcssa.a, %.lr.ph76 ] ; 5 uses
   %i.ap = getelementptr i8, ptr %.sroa.0.072101, i64 16
   %i.aq = load i64, ptr %i.ap, align 8            ; 2 uses
   %i.ar = inttoptr i64 %i.aq to ptr               ; 5 uses
@@ -247,15 +247,14 @@ bb.c:                                             ; preds = %.lr.ph102
   br label %._crit_edge77
 
 ._crit_edge77:                                    ; preds = %._crit_edge77.loopexit, %.lr.ph76, %.._crit_edge77.loopexit_crit_edge106, %._crit_edge
-  %.sroa.0.0.lcssa = phi ptr [ %.lcssa, %._crit_edge ], [ %i.ar, %.._crit_edge77.loopexit_crit_edge106 ], [ %.lcssa, %.lr.ph76 ], [ %i.ar, %._crit_edge77.loopexit ] ; 3 uses
-  %.147.lcssa = phi ptr [ %.046.lcssa.a, %._crit_edge ], [ %i.av, %.._crit_edge77.loopexit_crit_edge106 ], [ %.046.lcssa.a, %.lr.ph76 ], [ %i.ax, %._crit_edge77.loopexit ]
-  %.1.lcssa = phi ptr [ %.0.lcssa.a, %._crit_edge ], [ %i.aw, %.._crit_edge77.loopexit_crit_edge106 ], [ %.0.lcssa.a, %.lr.ph76 ], [ %i.ay, %._crit_edge77.loopexit ] ; 2 uses
+  %.sroa.0.0.lcssa = phi ptr [ %.046.lcssa.a, %._crit_edge ], [ %i.ar, %.._crit_edge77.loopexit_crit_edge106 ], [ %.046.lcssa.a, %.lr.ph76 ], [ %i.ar, %._crit_edge77.loopexit ] ; 3 uses
+  %.147.lcssa = phi ptr [ %.0.lcssa.a, %._crit_edge ], [ %i.av, %.._crit_edge77.loopexit_crit_edge106 ], [ %.0.lcssa.a, %.lr.ph76 ], [ %i.ax, %._crit_edge77.loopexit ]
+  %.1.lcssa = phi ptr [ %.lcssa, %._crit_edge ], [ %i.aw, %.._crit_edge77.loopexit_crit_edge106 ], [ %.lcssa, %.lr.ph76 ], [ %i.ay, %._crit_edge77.loopexit ] ; 2 uses
   %.not54 = icmp eq ptr %1, %.sroa.0.0.lcssa
   br i1 %.not54, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %._crit_edge77
-  %2 = ptrtoint ptr %.sroa.0.0.lcssa to i64
-  store i64 %2, ptr %i.k, align 8
+  store ptr %.sroa.0.0.lcssa, ptr %i.k, align 8
   %.not55 = icmp eq ptr %.sroa.0.0.lcssa, null
   br i1 %.not55, label %bb.f, label %bb.e
 

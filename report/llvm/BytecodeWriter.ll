@@ -205,13 +205,14 @@ bb.ao:                                            ; preds = %._crit_edge.i.i
 
 bb.ap:                                            ; preds = %bb.ao, %._crit_edge.i.i
   %i.gn = getelementptr inbounds nuw i8, ptr %50, i64 224
-  %i.go = load ptr, ptr %i.gn, align 8, !tbaa !554 ; 2 uses
+  %i.go = load ptr, ptr %i.gn, align 8, !tbaa !554 ; 3 uses
   %i.gp = getelementptr inbounds nuw i8, ptr %50, i64 232
   %i.gq = load ptr, ptr %i.gp, align 8, !tbaa !554 ; 5 uses
-  %.not56.i.i.i = icmp eq ptr %i.go, %i.gq
+  %.not56.i.i.i = icmp eq ptr %i.gq, %i.go
   br i1 %.not56.i.i.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %.lr.ph58.i.i.i
 
 .lr.ph58.i.i.i:                                   ; preds = %bb.ap
+  %51 = ptrtoint ptr %i.go to i64
   %i.gr = ptrtoint ptr %i.gq to i64               ; 2 uses
   %i.gs = getelementptr inbounds nuw i8, ptr %32, i64 8 ; 2 uses
   %.sroa.4.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %30, i64 8
@@ -226,17 +227,18 @@ bb.ap:                                            ; preds = %bb.ao, %._crit_edge
   br label %bb.aq
 
 .loopexit40.i.i.i:                                ; preds = %_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i.i.i, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
-  %.not.i.i25.i = icmp eq ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i, %i.gq
+  %.not.i.i25.i = icmp eq ptr %i.gq, %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i
   br i1 %.not.i.i25.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %bb.aq, !llvm.loop !459
 
 bb.aq:                                            ; preds = %.loopexit40.i.i.i, %.lr.ph58.i.i.i
-  %.sroa.022.057.i.i.i.a = phi ptr [ %i.go, %.lr.ph58.i.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i, %.loopexit40.i.i.i ] ; 5 uses
-  %51 = ptrtoint ptr %.sroa.022.057.i.i.i.a to i64
-  %i.ha = getelementptr inbounds nuw i8, ptr %.sroa.022.057.i.i.i.a, i64 8 ; 4 uses
-  %52 = load ptr, ptr %.sroa.022.057.i.i.i.a, align 8, !tbaa !223
-  %i.hb = load ptr, ptr %52, align 8, !tbaa !555  ; 8 uses
-  %53 = ptrtoint ptr %i.ha to i64
-  %i.hc = sub i64 %i.gr, %53                      ; 3 uses
+  %.sroa.022.057.i.i.i.a = phi ptr [ %i.go, %.lr.ph58.i.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i, %.loopexit40.i.i.i ] ; 3 uses
+  %.sroa.022.057.i.i.i = phi i64 [ %51, %.lr.ph58.i.i.i ], [ %54, %.loopexit40.i.i.i ] ; 2 uses
+  %.cast1.i.i.i.i = inttoptr i64 %.sroa.022.057.i.i.i to ptr
+  %i.ha = getelementptr inbounds nuw i8, ptr %.cast1.i.i.i.i, i64 8 ; 4 uses
+  %52 = ptrtoint ptr %i.ha to i64
+  %i.hb = load ptr, ptr %.sroa.022.057.i.i.i.a, align 8, !tbaa !223
+  %53 = load ptr, ptr %i.hb, align 8, !tbaa !555  ; 8 uses
+  %i.hc = sub i64 %i.gr, %52                      ; 3 uses
   %i.hd = ashr i64 %i.hc, 5                       ; 2 uses
   %i.he = icmp sgt i64 %i.hd, 0
   br i1 %i.he, label %.lr.ph.i.i.i.i24.i.i, label %._crit_edge.i.i.i.i.i.i
@@ -251,28 +253,28 @@ bb.ar:                                            ; preds = %bb.av, %.lr.ph.i.i.
   %.sroa.038.069.i.i.i.i.i.i = phi ptr [ %i.ha, %.lr.ph.i.i.i.i24.i.i ], [ %i.hn, %bb.av ] ; 9 uses
   %i.hg = load ptr, ptr %.sroa.038.069.i.i.i.i.i.i, align 8, !tbaa !223
   %.val1.i.i.i.i.i.i.i = load ptr, ptr %i.hg, align 8, !tbaa !555
-  %.not55.i.i.i.i.i.i = icmp eq ptr %.val1.i.i.i.i.i.i.i, %i.hb
+  %.not55.i.i.i.i.i.i = icmp eq ptr %.val1.i.i.i.i.i.i.i, %53
   br i1 %.not55.i.i.i.i.i.i, label %bb.as, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
 
 bb.as:                                            ; preds = %bb.ar
   %i.hh = getelementptr inbounds nuw i8, ptr %.sroa.038.069.i.i.i.i.i.i, i64 8
   %i.hi = load ptr, ptr %i.hh, align 8, !tbaa !223
   %.val1.i15.i.i.i.i.i.i = load ptr, ptr %i.hi, align 8, !tbaa !555
-  %.not56.i.i.i.i.i.i = icmp eq ptr %.val1.i15.i.i.i.i.i.i, %i.hb
+  %.not56.i.i.i.i.i.i = icmp eq ptr %.val1.i15.i.i.i.i.i.i, %53
   br i1 %.not56.i.i.i.i.i.i, label %bb.at, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit"
 
 bb.at:                                            ; preds = %bb.as
   %i.hj = getelementptr inbounds nuw i8, ptr %.sroa.038.069.i.i.i.i.i.i, i64 16
   %i.hk = load ptr, ptr %i.hj, align 8, !tbaa !223
   %.val1.i16.i.i.i.i.i.i = load ptr, ptr %i.hk, align 8, !tbaa !555
-  %.not57.i.i.i.i.i.i = icmp eq ptr %.val1.i16.i.i.i.i.i.i, %i.hb
+  %.not57.i.i.i.i.i.i = icmp eq ptr %.val1.i16.i.i.i.i.i.i, %53
   br i1 %.not57.i.i.i.i.i.i, label %bb.au, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit245"
 
 bb.au:                                            ; preds = %bb.at
   %i.hl = getelementptr inbounds nuw i8, ptr %.sroa.038.069.i.i.i.i.i.i, i64 24
   %i.hm = load ptr, ptr %i.hl, align 8, !tbaa !223
   %.val1.i17.i.i.i.i.i.i = load ptr, ptr %i.hm, align 8, !tbaa !555
-  %.not58.i.i.i.i.i.i = icmp eq ptr %.val1.i17.i.i.i.i.i.i, %i.hb
+  %.not58.i.i.i.i.i.i = icmp eq ptr %.val1.i17.i.i.i.i.i.i, %53
   br i1 %.not58.i.i.i.i.i.i, label %bb.av, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit247"
 
 bb.av:                                            ; preds = %bb.au
@@ -299,7 +301,7 @@ bb.av:                                            ; preds = %bb.au
 bb.aw:                                            ; preds = %._crit_edge.i.i.i.i.i.i
   %i.hr = load ptr, ptr %.sroa.038.0.lcssa.i.i.i.i.i.i, align 8, !tbaa !223
   %.val1.i18.i.i.i.i.i.i = load ptr, ptr %i.hr, align 8, !tbaa !555
-  %.not.i.i.i.i23.i.i = icmp eq ptr %.val1.i18.i.i.i.i.i.i, %i.hb
+  %.not.i.i.i.i23.i.i = icmp eq ptr %.val1.i18.i.i.i.i.i.i, %53
   br i1 %.not.i.i.i.i23.i.i, label %bb.ax, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
 
 bb.ax:                                            ; preds = %bb.aw
@@ -310,7 +312,7 @@ bb.ax:                                            ; preds = %bb.aw
   %.sroa.038.1.i.i.i.i.i.i = phi ptr [ %i.hs, %bb.ax ], [ %.sroa.038.0.lcssa.i.i.i.i.i.i, %._crit_edge.i.i.i.i.i.i ] ; 3 uses
   %i.ht = load ptr, ptr %.sroa.038.1.i.i.i.i.i.i, align 8, !tbaa !223
   %.val1.i19.i.i.i.i.i.i = load ptr, ptr %i.ht, align 8, !tbaa !555
-  %.not53.i.i.i.i.i.i = icmp eq ptr %.val1.i19.i.i.i.i.i.i, %i.hb
+  %.not53.i.i.i.i.i.i = icmp eq ptr %.val1.i19.i.i.i.i.i.i, %53
   br i1 %.not53.i.i.i.i.i.i, label %bb.ay, label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
 
 bb.ay:                                            ; preds = %._crit_edge._crit_edge.i.i.i.i.i.i
@@ -321,7 +323,7 @@ bb.ay:                                            ; preds = %._crit_edge._crit_e
   %.sroa.038.2.i.i.i.i.i.i = phi ptr [ %i.hu, %bb.ay ], [ %.sroa.038.0.lcssa.i.i.i.i.i.i, %._crit_edge.i.i.i.i.i.i ] ; 2 uses
   %i.hv = load ptr, ptr %.sroa.038.2.i.i.i.i.i.i, align 8, !tbaa !223
   %.val1.i20.i.i.i.i.i.i = load ptr, ptr %i.hv, align 8, !tbaa !555
-  %.not54.i.i.i.i.i.i = icmp eq ptr %.val1.i20.i.i.i.i.i.i, %i.hb
+  %.not54.i.i.i.i.i.i = icmp eq ptr %.val1.i20.i.i.i.i.i.i, %53
   %spec.select.i.i.i.i.i.i = select i1 %.not54.i.i.i.i.i.i, ptr %i.gq, ptr %.sroa.038.2.i.i.i.i.i.i
   br label %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
 
@@ -339,12 +341,12 @@ bb.ay:                                            ; preds = %._crit_edge._crit_e
 
 "_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i": ; preds = %bb.ar, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit245", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit247", %._crit_edge._crit_edge76.i.i.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i.i.i, %bb.aw, %._crit_edge.i.i.i.i.i.i
   %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i = phi ptr [ %.sroa.038.1.i.i.i.i.i.i, %._crit_edge._crit_edge.i.i.i.i.i.i ], [ %spec.select.i.i.i.i.i.i, %._crit_edge._crit_edge76.i.i.i.i.i.i ], [ %i.gq, %._crit_edge.i.i.i.i.i.i ], [ %.sroa.038.0.lcssa.i.i.i.i.i.i, %bb.aw ], [ %i.hy, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit247" ], [ %i.hw, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit" ], [ %i.hx, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail15OpNameNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit245" ], [ %.sroa.038.069.i.i.i.i.i.i, %bb.ar ] ; 5 uses
-  %i.hz = getelementptr inbounds nuw i8, ptr %i.hb, i64 16
+  %54 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i to i64 ; 2 uses
+  %i.hz = getelementptr inbounds nuw i8, ptr %53, i64 16
   %i.ia = load i32, ptr %i.hz, align 8, !tbaa !556
   %i.ib = zext i32 %i.ia to i64
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %36, i64 noundef %i.ib)
-  %54 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i to i64
-  %i.ic = sub i64 %54, %51
+  %i.ic = sub i64 %54, %.sroa.022.057.i.i.i
   %i.id = ashr exact i64 %i.ic, 3
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %36, i64 noundef %i.id)
   %.not3954.i.i.i = icmp eq ptr %.sroa.022.057.i.i.i.a, %.sroa.0.0.in.sroa.speculated.i.i.i.i.i.i
@@ -747,12 +749,13 @@ _ZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNS_15EncodingEmitterE.ex
   %i.qm = sub i64 %i.ql, %i.qk
   %i.qn = ashr exact i64 %i.qm, 3
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %28, i64 noundef %i.qn)
-  %i.qo = load ptr, ptr %i.py, align 8, !tbaa !565 ; 2 uses
+  %i.qo = load ptr, ptr %i.py, align 8, !tbaa !565 ; 3 uses
   %i.qp = load ptr, ptr %i.qa, align 8, !tbaa !565 ; 5 uses
-  %.not44.i.i.i = icmp eq ptr %i.qo, %i.qp
+  %.not44.i.i.i = icmp eq ptr %i.qp, %i.qo
   br i1 %.not44.i.i.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %.lr.ph46.i.i.i
 
 .lr.ph46.i.i.i:                                   ; preds = %_ZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNS_15EncodingEmitterE.exit.i
+  %55 = ptrtoint ptr %i.qo to i64
   %i.qq = ptrtoint ptr %i.qp to i64               ; 2 uses
   %i.qr = getelementptr inbounds nuw i8, ptr %26, i64 8
   %i.qs = getelementptr inbounds nuw i8, ptr %26, i64 16
@@ -779,18 +782,19 @@ _ZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNS_15EncodingEmitterE.ex
 
 .loopexit.i.i40.i:                                ; preds = %_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i.i39.i, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
   %.2.i.i = phi i64 [ %.0.i.i, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i" ], [ %i.wp, %_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i.i39.i ] ; 2 uses
-  %.not.i.i41.i = icmp eq ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i, %i.qp
+  %.not.i.i41.i = icmp eq ptr %i.qp, %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i
   br i1 %.not.i.i41.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %bb.bs, !llvm.loop !477
 
 bb.bs:                                            ; preds = %.loopexit.i.i40.i, %.lr.ph46.i.i.i
   %.0.i.i = phi i64 [ 0, %.lr.ph46.i.i.i ], [ %.2.i.i, %.loopexit.i.i40.i ] ; 2 uses
-  %.sroa.018.045.i.i.i.a = phi ptr [ %i.qo, %.lr.ph46.i.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i, %.loopexit.i.i40.i ] ; 5 uses
-  %55 = ptrtoint ptr %.sroa.018.045.i.i.i.a to i64
-  %i.rm = getelementptr inbounds nuw i8, ptr %.sroa.018.045.i.i.i.a, i64 8 ; 4 uses
+  %.sroa.018.045.i.i.i.a = phi ptr [ %i.qo, %.lr.ph46.i.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i, %.loopexit.i.i40.i ] ; 3 uses
+  %.sroa.018.045.i.i.i = phi i64 [ %55, %.lr.ph46.i.i.i ], [ %57, %.loopexit.i.i40.i ] ; 2 uses
+  %.cast1.i.i.i27.i = inttoptr i64 %.sroa.018.045.i.i.i to ptr
+  %i.rm = getelementptr inbounds nuw i8, ptr %.cast1.i.i.i27.i, i64 8 ; 4 uses
+  %56 = ptrtoint ptr %i.rm to i64
   %i.rn = load ptr, ptr %.sroa.018.045.i.i.i.a, align 8, !tbaa !242
   %i.ro = getelementptr inbounds nuw i8, ptr %i.rn, i64 16
   %i.rp = load ptr, ptr %i.ro, align 8, !tbaa !567 ; 8 uses
-  %56 = ptrtoint ptr %i.rm to i64
   %i.rq = sub i64 %i.qq, %56                      ; 3 uses
   %i.rr = ashr i64 %i.rq, 5                       ; 2 uses
   %i.rs = icmp sgt i64 %i.rr, 0
@@ -901,12 +905,12 @@ bb.ca:                                            ; preds = %._crit_edge._crit_e
 
 "_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i": ; preds = %bb.bt, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit253", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit255", %._crit_edge._crit_edge76.i.i.i.i.i30.i, %._crit_edge._crit_edge.i.i.i.i.i63.i, %bb.by, %._crit_edge.i.i.i.i.i27.i
   %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i = phi ptr [ %.sroa.038.1.i.i.i.i.i64.i, %._crit_edge._crit_edge.i.i.i.i.i63.i ], [ %spec.select.i.i.i.i.i34.i, %._crit_edge._crit_edge76.i.i.i.i.i30.i ], [ %i.qp, %._crit_edge.i.i.i.i.i27.i ], [ %.sroa.038.0.lcssa.i.i.i.i.i29.i, %bb.by ], [ %i.st, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit255" ], [ %i.sr, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit" ], [ %i.ss, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit253" ], [ %.sroa.038.069.i.i.i.i.i72.i, %bb.bt ] ; 5 uses
+  %57 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i to i64 ; 2 uses
   %i.su = getelementptr inbounds nuw i8, ptr %i.rp, i64 16
   %i.sv = load i32, ptr %i.su, align 8, !tbaa !556
   %i.sw = zext i32 %i.sv to i64
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %28, i64 noundef %i.sw)
-  %57 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i to i64
-  %i.sx = sub i64 %57, %55
+  %i.sx = sub i64 %57, %.sroa.018.045.i.i.i
   %i.sy = ashr exact i64 %i.sx, 3
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %28, i64 noundef %i.sy)
   %.not3342.i.i.i = icmp eq ptr %.sroa.018.045.i.i.i.a, %.sroa.0.0.in.sroa.speculated.i.i.i.i.i35.i
@@ -1272,12 +1276,13 @@ _ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i.i3
 
 "_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i": ; preds = %.loopexit.i.i40.i, %_ZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNS_15EncodingEmitterE.exit.i
   %.3.i.i = phi i64 [ 0, %_ZN12_GLOBAL__N_114BytecodeWriter19writeDialectSectionERNS_15EncodingEmitterE.exit.i ], [ %.2.i.i, %.loopexit.i.i40.i ]
-  %i.xs = load ptr, ptr %i.qg, align 8, !tbaa !566 ; 2 uses
+  %i.xs = load ptr, ptr %i.qg, align 8, !tbaa !566 ; 3 uses
   %i.xt = load ptr, ptr %i.qi, align 8, !tbaa !566 ; 5 uses
-  %.not44.i14.i.i = icmp eq ptr %i.xs, %i.xt
+  %.not44.i14.i.i = icmp eq ptr %i.xt, %i.xs
   br i1 %.not44.i14.i.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %.lr.ph46.i15.i.i
 
 .lr.ph46.i15.i.i:                                 ; preds = %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail18AttributeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i"
+  %58 = ptrtoint ptr %i.xs to i64
   %i.xu = ptrtoint ptr %i.xt to i64               ; 2 uses
   %i.xv = getelementptr inbounds nuw i8, ptr %20, i64 8
   %i.xw = getelementptr inbounds nuw i8, ptr %20, i64 16
@@ -1304,18 +1309,19 @@ _ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i.i3
 
 .loopexit.i46.i.i:                                ; preds = %_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i44.i.i, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i"
   %.6.i.i = phi i64 [ %.4.i.i, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i" ], [ %i.adt, %_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE.exit.i44.i.i ]
-  %.not.i47.i.i = icmp eq ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i, %i.xt
+  %.not.i47.i.i = icmp eq ptr %i.xt, %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i
   br i1 %.not.i47.i.i, label %"_ZL20writeDialectGroupingIN4llvm14iterator_rangeINS0_16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS9_SaIS9_EEEES8_EEEERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSH_15EncodingEmitterEE3$_0EvSK_OT_OT0_.exit.i.i", label %bb.db, !llvm.loop !483
 
 bb.db:                                            ; preds = %.loopexit.i46.i.i, %.lr.ph46.i15.i.i
   %.4.i.i = phi i64 [ %.3.i.i, %.lr.ph46.i15.i.i ], [ %.6.i.i, %.loopexit.i46.i.i ] ; 2 uses
-  %.sroa.018.045.i16.i.i.a = phi ptr [ %i.xs, %.lr.ph46.i15.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i, %.loopexit.i46.i.i ] ; 5 uses
-  %58 = ptrtoint ptr %.sroa.018.045.i16.i.i.a to i64
-  %i.yq = getelementptr inbounds nuw i8, ptr %.sroa.018.045.i16.i.i.a, i64 8 ; 4 uses
+  %.sroa.018.045.i16.i.i.a = phi ptr [ %i.xs, %.lr.ph46.i15.i.i ], [ %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i, %.loopexit.i46.i.i ] ; 3 uses
+  %.sroa.018.045.i16.i.i = phi i64 [ %58, %.lr.ph46.i15.i.i ], [ %60, %.loopexit.i46.i.i ] ; 2 uses
+  %.cast1.i.i17.i.i = inttoptr i64 %.sroa.018.045.i16.i.i to ptr
+  %i.yq = getelementptr inbounds nuw i8, ptr %.cast1.i.i17.i.i, i64 8 ; 4 uses
+  %59 = ptrtoint ptr %i.yq to i64
   %i.yr = load ptr, ptr %.sroa.018.045.i16.i.i.a, align 8, !tbaa !261
   %i.ys = getelementptr inbounds nuw i8, ptr %i.yr, i64 16
   %i.yt = load ptr, ptr %i.ys, align 8, !tbaa !567 ; 8 uses
-  %59 = ptrtoint ptr %i.yq to i64
   %i.yu = sub i64 %i.xu, %59                      ; 3 uses
   %i.yv = ashr i64 %i.yu, 5                       ; 2 uses
   %i.yw = icmp sgt i64 %i.yv, 0
@@ -1426,12 +1432,12 @@ bb.dj:                                            ; preds = %._crit_edge._crit_e
 
 "_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i": ; preds = %bb.dc, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit261", %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit263", %._crit_edge._crit_edge76.i.i.i.i20.i.i, %._crit_edge._crit_edge.i.i.i.i71.i.i, %bb.dh, %._crit_edge.i.i.i.i17.i.i
   %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i = phi ptr [ %.sroa.038.1.i.i.i.i72.i.i, %._crit_edge._crit_edge.i.i.i.i71.i.i ], [ %spec.select.i.i.i.i24.i.i, %._crit_edge._crit_edge76.i.i.i.i20.i.i ], [ %i.xt, %._crit_edge.i.i.i.i17.i.i ], [ %.sroa.038.0.lcssa.i.i.i.i19.i.i, %bb.dh ], [ %i.zx, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit263" ], [ %i.zv, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit" ], [ %i.zw, %"_ZSt7find_ifIN4llvm16pointee_iteratorIN9__gnu_cxx17__normal_iteratorIPPN4mlir8bytecode6detail13TypeNumberingESt6vectorIS8_SaIS8_EEEES7_EEZL20writeDialectGroupingINS0_14iterator_rangeISE_EERZN12_GLOBAL__N_114BytecodeWriter20writeAttrTypeSectionERNSI_15EncodingEmitterEE3$_0EvSL_OT_OT0_EUlRKSO_E_ESO_SO_SO_SQ_.exit.i.i.i.loopexit.split.loop.exit261" ], [ %.sroa.038.069.i.i.i.i80.i.i, %bb.dc ] ; 5 uses
+  %60 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i to i64 ; 2 uses
   %i.zy = getelementptr inbounds nuw i8, ptr %i.yt, i64 16
   %i.zz = load i32, ptr %i.zy, align 8, !tbaa !556
   %i.aaa = zext i32 %i.zz to i64
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %28, i64 noundef %i.aaa)
-  %60 = ptrtoint ptr %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i to i64
-  %i.aab = sub i64 %60, %58
+  %i.aab = sub i64 %60, %.sroa.018.045.i16.i.i
   %i.aac = ashr exact i64 %i.aab, 3
   call fastcc void @_ZN12_GLOBAL__N_115EncodingEmitter10emitVarIntEmN4llvm13StringLiteralE(ptr noundef nonnull align 8 dereferenceable(84) %28, i64 noundef %i.aac)
   %.not3342.i26.i.i = icmp eq ptr %.sroa.018.045.i16.i.i.a, %.sroa.0.0.in.sroa.speculated.i.i.i.i25.i.i

@@ -205,11 +205,14 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %_ZN4llvm11raw_ostre
   %i.dv = load ptr, ptr %i.du, align 8, !noalias !1125
   call void %i.dv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.482") align 8 %4, ptr noundef nonnull align 8 dereferenceable(48) %i.ds, i64 %.sroa.0.0.copyload.i72) #34, !noalias !1125, !inline_history !32
   %i.dw = load i8, ptr %i.o, align 8, !noalias !1125
-  %i.dx = trunc i8 %i.dw to i1                    ; 2 uses
-  %14 = load i64, ptr %4, align 8
+  %i.dx = trunc i8 %i.dw to i1                    ; 3 uses
+  %14 = load b64, ptr %4, align 8                 ; 2 uses
+  %.cast = bitcast b64 %14 to i64
+  %15 = inttoptr i64 %.cast to ptr                ; 2 uses
+  %.cast146 = bitcast b64 %14 to ptr
   %i.dy = load i64, ptr %i.p, align 8             ; 2 uses
   %.sroa.5.3 = select i1 %i.dx, i64 %.sroa.5.0143, i64 %i.dy ; 4 uses
-  %.sink.i = inttoptr i64 %14 to ptr              ; 4 uses
+  %.sink.i = select i1 %i.dx, ptr %15, ptr %.cast146 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #34, !noalias !1125
   %i.dz = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %0) #34 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
@@ -219,7 +222,7 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %_ZN4llvm11raw_ostre
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i78: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
   %i.ea = extractvalue { ptr, i64 } %i.dz, 1
   %i.eb = extractvalue { ptr, i64 } %i.dz, 0
-  store ptr %.sink.i, ptr %2, align 8, !tbaa !136, !alias.scope !1126
+  store ptr %15, ptr %2, align 8, !tbaa !136, !alias.scope !1126
   store ptr @.str.18, ptr %3, align 8, !tbaa !149
   %i.ec = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 0, ptr %i.ec, align 8, !tbaa !150
@@ -622,11 +625,14 @@ _ZN4llvm4sortIRNS_11SmallVectorISt4pairImPN12_GLOBAL__N_118DisassemblerTargetEEL
   %i.bxr = load ptr, ptr %i.bxq, align 8, !noalias !3385
   call void %i.bxr(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.482") align 8 %56, ptr noundef nonnull align 8 dereferenceable(48) %i.bxo, i64 %.sroa.0.0.copyload.i1103) #34, !noalias !3385, !inline_history !32
   %i.bxs = load i8, ptr %i.bik, align 8, !noalias !3385
-  %i.bxt = trunc i8 %i.bxs to i1                  ; 2 uses
-  %273 = load i64, ptr %56, align 8
+  %i.bxt = trunc i8 %i.bxs to i1                  ; 3 uses
+  %273 = load b64, ptr %56, align 8               ; 2 uses
+  %.cast = bitcast b64 %273 to i64
+  %274 = inttoptr i64 %.cast to ptr               ; 2 uses
+  %.cast2464 = bitcast b64 %273 to ptr
   %i.bxu = load i64, ptr %i.bil, align 8          ; 2 uses
   %.sroa.51913.3 = select i1 %i.bxt, i64 %.sroa.51913.02451, i64 %i.bxu ; 7 uses
-  %.sink.i = inttoptr i64 %273 to ptr             ; 12 uses
+  %.sink.i = select i1 %i.bxt, ptr %274, ptr %.cast2464 ; 11 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %56) #34, !noalias !3385
   %i.bxv = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %0) #34 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %54)
@@ -636,7 +642,7 @@ _ZN4llvm4sortIRNS_11SmallVectorISt4pairImPN12_GLOBAL__N_118DisassemblerTargetEEL
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i1109: ; preds = %_ZN4llvm4sortIRNS_11SmallVectorISt4pairImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEEEvOT_.exit
   %i.bxw = extractvalue { ptr, i64 } %i.bxv, 1
   %i.bxx = extractvalue { ptr, i64 } %i.bxv, 0
-  store ptr %.sink.i, ptr %54, align 8, !tbaa !136, !alias.scope !3386
+  store ptr %274, ptr %54, align 8, !tbaa !136, !alias.scope !3386
   store ptr @.str.18, ptr %55, align 8, !tbaa !149
   %i.bxy = getelementptr inbounds nuw i8, ptr %55, i64 8
   store i64 0, ptr %i.bxy, align 8, !tbaa !150
@@ -1039,8 +1045,8 @@ _ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12
   br i1 %.not.i, label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISB_E.exit.i.i, label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.thread.i
 
 _ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.thread.i: ; preds = %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i, %bb.u, %._crit_edge.thread.i51.i.i, %bb.r, %bb.n, %._crit_edge.thread.i30.i.i, %bb.k, %bb.g, %._crit_edge.thread.i.i.i, %bb.d
-  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ %.023.lcssa32.i22.i.i, %bb.n ], [ %.023.lcssa32.i.i.i, %bb.g ], [ %spec.select76.i.i, %bb.k ], [ %.023.lcssa33.i52.i.i, %._crit_edge.thread.i51.i.i ], [ %.023.lcssa33.i31.i.i, %._crit_edge.thread.i30.i.i ], [ %.023.lcssa33.i.i.i, %._crit_edge.thread.i.i.i ], [ %spec.select78.i.i, %bb.r ], [ %i.y, %bb.d ], [ %.023.lcssa32.i43.i.i, %bb.u ] ; 3 uses
-  %.sroa.075.2.i9.i = phi ptr [ %.sroa.075.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ null, %bb.n ], [ null, %bb.g ], [ %spec.select.i.i, %bb.k ], [ null, %._crit_edge.thread.i51.i.i ], [ null, %._crit_edge.thread.i30.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ %spec.select77.i.i, %bb.r ], [ null, %bb.d ], [ null, %bb.u ]
+  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ %.023.lcssa32.i22.i.i, %bb.n ], [ %.023.lcssa32.i.i.i, %bb.g ], [ %i.y, %bb.d ], [ %.023.lcssa33.i52.i.i, %._crit_edge.thread.i51.i.i ], [ %spec.select78.i.i, %bb.r ], [ %spec.select76.i.i, %bb.k ], [ %.023.lcssa33.i31.i.i, %._crit_edge.thread.i30.i.i ], [ %.023.lcssa33.i.i.i, %._crit_edge.thread.i.i.i ], [ %.023.lcssa32.i43.i.i, %bb.u ] ; 3 uses
+  %.sroa.075.2.i9.i = phi ptr [ %.sroa.075.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ null, %bb.n ], [ null, %bb.g ], [ null, %bb.d ], [ null, %._crit_edge.thread.i51.i.i ], [ %spec.select77.i.i, %bb.r ], [ %spec.select.i.i, %bb.k ], [ null, %._crit_edge.thread.i30.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ null, %bb.u ]
   %.not.i.i8.i = icmp ne ptr %.sroa.075.2.i9.i, null
   %i.dg = icmp eq ptr %.sroa.12.2.i10.i, %i.b
   %or.cond.i.i.i = select i1 %.not.i.i8.i, i1 true, i1 %i.dg
@@ -1065,7 +1071,7 @@ bb.w:                                             ; preds = %bb.v, %_ZNSt8_Rb_tr
   br label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS4_EESM_IJEEEEESt17_Rb_tree_iteratorISB_ESt23_Rb_tree_const_iteratorISB_EDpOT_.exit
 
 _ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISB_E.exit.i.i: ; preds = %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i, %bb.u, %bb.o, %bb.n, %bb.g
-  %.sroa.01.0.ph.i = phi ptr [ %.sroa.075.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ %.sroa.014.0.i23.i.i, %bb.n ], [ %.sroa.014.0.i.i.i, %bb.g ], [ %.sroa.014.0.i44.i.i, %bb.u ], [ %.08.lcssa.i.i.i17, %bb.o ]
+  %.sroa.01.0.ph.i = phi ptr [ %.sroa.075.2.i.i, %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS4_.exit.i ], [ %.sroa.014.0.i.i.i, %bb.g ], [ %.sroa.014.0.i44.i.i, %bb.u ], [ %.sroa.014.0.i23.i.i, %bb.n ], [ %.08.lcssa.i.i.i17, %bb.o ]
   tail call void @_ZdlPvm(ptr noundef nonnull %i.q, i64 noundef 64) #33
   br label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImPN12_GLOBAL__N_118DisassemblerTargetEELj0EEEESt10_Select1stISB_ESt4lessIS2_ESaISB_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS4_EESM_IJEEEEESt17_Rb_tree_iteratorISB_ESt23_Rb_tree_const_iteratorISB_EDpOT_.exit
 
@@ -1468,9 +1474,9 @@ bb.t:                                             ; preds = %bb.s, %._crit_edge.
   %spec.select21.i42 = select i1 %i.ct, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImcELj0EEEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE24_M_get_insert_unique_posERS4_.exit
 
-_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImcELj0EEEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.t, %._crit_edge.thread.i47, %bb.m, %._crit_edge.thread.i27, %bb.f, %._crit_edge.thread.i, %bb.q, %bb.j, %bb.n, %bb.o, %bb.h, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.o ], [ %spec.select, %bb.j ], [ null, %bb.c ], [ %spec.select72, %bb.q ], [ null, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ %1, %bb.n ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select.i21, %bb.m ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.br, %bb.o ], [ %spec.select71, %bb.j ], [ %i.f, %bb.c ], [ %spec.select73, %bb.q ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ null, %bb.n ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select21.i22, %bb.m ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_NS0_11SmallVectorIS3_ImcELj0EEEESt10_Select1stIS8_ESt4lessIS2_ESaIS8_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.o, %bb.q, %._crit_edge.thread.i47, %bb.t, %bb.h, %bb.j, %._crit_edge.thread.i27, %bb.m, %bb.f, %._crit_edge.thread.i, %bb.n, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.n ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select.i21, %bb.m ], [ %spec.select72, %bb.q ], [ null, %bb.o ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.n ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select71, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select21.i22, %bb.m ], [ %spec.select73, %bb.q ], [ %i.br, %bb.o ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -1873,9 +1879,9 @@ bb.t:                                             ; preds = %bb.s, %._crit_edge.
   %spec.select21.i42 = select i1 %i.ct, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS0_12SymbolInfoTyESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit
 
-_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS0_12SymbolInfoTyESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.t, %._crit_edge.thread.i47, %bb.m, %._crit_edge.thread.i27, %bb.f, %._crit_edge.thread.i, %bb.q, %bb.j, %bb.n, %bb.o, %bb.h, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.o ], [ %spec.select, %bb.j ], [ null, %bb.c ], [ %spec.select72, %bb.q ], [ null, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ %1, %bb.n ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select.i21, %bb.m ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.br, %bb.o ], [ %spec.select71, %bb.j ], [ %i.f, %bb.c ], [ %spec.select73, %bb.q ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ null, %bb.n ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select21.i22, %bb.m ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS0_12SymbolInfoTyESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.o, %bb.q, %._crit_edge.thread.i47, %bb.t, %bb.h, %bb.j, %._crit_edge.thread.i27, %bb.m, %bb.f, %._crit_edge.thread.i, %bb.n, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.n ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select.i21, %bb.m ], [ %spec.select72, %bb.q ], [ null, %bb.o ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.n ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select71, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select21.i22, %bb.m ], [ %spec.select73, %bb.q ], [ %i.br, %bb.o ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -2278,9 +2284,9 @@ bb.t:                                             ; preds = %bb.s, %._crit_edge.
   %spec.select21.i42 = select i1 %i.ct, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS1_13RelocationRefESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit
 
-_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS1_13RelocationRefESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.t, %._crit_edge.thread.i47, %bb.m, %._crit_edge.thread.i27, %bb.f, %._crit_edge.thread.i, %bb.q, %bb.j, %bb.n, %bb.o, %bb.h, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.o ], [ %spec.select, %bb.j ], [ null, %bb.c ], [ %spec.select72, %bb.q ], [ null, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ %1, %bb.n ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select.i21, %bb.m ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.br, %bb.o ], [ %spec.select71, %bb.j ], [ %i.f, %bb.c ], [ %spec.select73, %bb.q ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ak, %bb.h ], [ null, %bb.n ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select21.i22, %bb.m ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIN4llvm6object10SectionRefESt4pairIKS2_St6vectorINS1_13RelocationRefESaIS6_EEESt10_Select1stIS9_ESt4lessIS2_ESaIS9_EE24_M_get_insert_unique_posERS4_.exit: ; preds = %bb.o, %bb.q, %._crit_edge.thread.i47, %bb.t, %bb.h, %bb.j, %._crit_edge.thread.i27, %bb.m, %bb.f, %._crit_edge.thread.i, %bb.n, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.n ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select.i21, %bb.m ], [ %spec.select72, %bb.q ], [ null, %bb.o ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.n ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select71, %bb.j ], [ %i.ak, %bb.h ], [ %spec.select21.i22, %bb.m ], [ %spec.select73, %bb.q ], [ %i.br, %bb.o ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

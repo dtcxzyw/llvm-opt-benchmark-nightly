@@ -204,17 +204,17 @@ bb.av:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !771)
-  %i.dn = load i64, ptr %4, align 16, !tbaa !51, !noalias !771 ; 2 uses
-  %101 = load i64, ptr %i.q, align 8, !tbaa !50, !noalias !771 ; 2 uses
-  %.cast.i = inttoptr i64 %101 to ptr             ; 2 uses
-  %i.do = getelementptr inbounds i8, ptr %.cast.i, i64 -4
+  %i.dn = load i64, ptr %4, align 16, !noalias !771 ; 2 uses
+  %101 = load b64, ptr %i.q, align 8, !tbaa !50, !noalias !771 ; 2 uses
+  %.cast1.i = bitcast b64 %101 to ptr             ; 2 uses
+  %i.do = getelementptr inbounds i8, ptr %.cast1.i, i64 -4
   store ptr %i.do, ptr %i.q, align 8, !tbaa !110, !noalias !771
   %.cast1.i.a = inttoptr i64 %i.dn to ptr
   %i.dp = getelementptr inbounds i8, ptr %.cast1.i.a, i64 -1
   store ptr %i.dp, ptr %4, align 16, !tbaa !112, !noalias !771
   store i64 %i.dn, ptr %16, align 8, !tbaa !51, !alias.scope !771
   %i.dq = getelementptr inbounds nuw i8, ptr %16, i64 8
-  store i64 %101, ptr %i.dq, align 8, !tbaa !50, !alias.scope !771
+  store b64 %101, ptr %i.dq, align 8, !tbaa !50, !alias.scope !771
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !772)
   %i.dr = load ptr, ptr %i.e, align 8, !tbaa !50, !noalias !773 ; 2 uses
@@ -224,7 +224,7 @@ bb.av:                                            ; preds = %_ZNKSt14default_del
   %i.du = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.dv = ptrtoint ptr %i.dr to i64
   store i64 %i.dv, ptr %i.du, align 8, !tbaa !50, !alias.scope !772
-  %i.dw = icmp eq ptr %i.dr, %.cast.i
+  %i.dw = icmp eq ptr %i.dr, %.cast1.i
   br i1 %i.dw, label %bb.aw, label %bb.ax
 
 bb.aw:                                            ; preds = %bb.av
@@ -382,17 +382,17 @@ bb.bl:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !775)
-  %i.fc = load i64, ptr %4, align 16, !tbaa !51, !noalias !775 ; 2 uses
-  %102 = load i64, ptr %i.q, align 8, !tbaa !50, !noalias !775 ; 2 uses
-  %.cast.i339 = inttoptr i64 %102 to ptr          ; 2 uses
-  %i.fd = getelementptr inbounds nuw i8, ptr %.cast.i339, i64 4
+  %i.fc = load i64, ptr %4, align 16, !noalias !775 ; 2 uses
+  %102 = load b64, ptr %i.q, align 8, !tbaa !50, !noalias !775 ; 2 uses
+  %.cast1.i339 = bitcast b64 %102 to ptr          ; 2 uses
+  %i.fd = getelementptr inbounds nuw i8, ptr %.cast1.i339, i64 4
   store ptr %i.fd, ptr %i.q, align 8, !tbaa !110, !noalias !775
   %.cast1.i340 = inttoptr i64 %i.fc to ptr
   %i.fe = getelementptr inbounds nuw i8, ptr %.cast1.i340, i64 1
   store ptr %i.fe, ptr %4, align 16, !tbaa !112, !noalias !775
   store i64 %i.fc, ptr %21, align 8, !tbaa !51, !alias.scope !775
   %i.ff = getelementptr inbounds nuw i8, ptr %21, i64 8
-  store i64 %102, ptr %i.ff, align 8, !tbaa !50, !alias.scope !775
+  store b64 %102, ptr %i.ff, align 8, !tbaa !50, !alias.scope !775
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !776)
   %i.fg = load ptr, ptr %i.l, align 8, !tbaa !50, !noalias !777 ; 2 uses
@@ -402,7 +402,7 @@ bb.bl:                                            ; preds = %_ZNKSt14default_del
   %i.fj = getelementptr inbounds nuw i8, ptr %22, i64 8
   %i.fk = ptrtoint ptr %i.fg to i64
   store i64 %i.fk, ptr %i.fj, align 8, !tbaa !50, !alias.scope !776
-  %i.fl = icmp eq ptr %i.fg, %.cast.i339
+  %i.fl = icmp eq ptr %i.fg, %.cast1.i339
   br i1 %i.fl, label %bb.bm, label %bb.bn
 
 bb.bm:                                            ; preds = %bb.bl
@@ -805,17 +805,17 @@ bb.cb:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !1043)
-  %i.gj = load i64, ptr %4, align 16, !tbaa !51, !noalias !1043 ; 2 uses
-  %109 = load i64, ptr %i.q, align 8, !tbaa !50, !noalias !1043 ; 2 uses
-  %.cast.i = inttoptr i64 %109 to ptr             ; 2 uses
-  %i.gk = getelementptr inbounds i8, ptr %.cast.i, i64 -4
+  %i.gj = load i64, ptr %4, align 16, !noalias !1043 ; 2 uses
+  %109 = load b64, ptr %i.q, align 8, !tbaa !50, !noalias !1043 ; 2 uses
+  %.cast1.i = bitcast b64 %109 to ptr             ; 2 uses
+  %i.gk = getelementptr inbounds i8, ptr %.cast1.i, i64 -4
   store ptr %i.gk, ptr %i.q, align 8, !tbaa !114, !noalias !1043
   %.cast1.i.a = inttoptr i64 %i.gj to ptr
   %i.gl = getelementptr inbounds i8, ptr %.cast1.i.a, i64 -1
   store ptr %i.gl, ptr %4, align 16, !tbaa !116, !noalias !1043
   store i64 %i.gj, ptr %24, align 8, !tbaa !51, !alias.scope !1043
   %i.gm = getelementptr inbounds nuw i8, ptr %24, i64 8
-  store i64 %109, ptr %i.gm, align 8, !tbaa !50, !alias.scope !1043
+  store b64 %109, ptr %i.gm, align 8, !tbaa !50, !alias.scope !1043
   call void @llvm.lifetime.start.p0(ptr nonnull %25) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !1044)
   %i.gn = load ptr, ptr %i.e, align 8, !tbaa !50, !noalias !1045 ; 2 uses
@@ -825,7 +825,7 @@ bb.cb:                                            ; preds = %_ZNKSt14default_del
   %i.gq = getelementptr inbounds nuw i8, ptr %25, i64 8
   %i.gr = ptrtoint ptr %i.gn to i64
   store i64 %i.gr, ptr %i.gq, align 8, !tbaa !50, !alias.scope !1044
-  %i.gs = icmp eq ptr %i.gn, %.cast.i
+  %i.gs = icmp eq ptr %i.gn, %.cast1.i
   br i1 %i.gs, label %bb.cc, label %bb.cd
 
 bb.cc:                                            ; preds = %bb.cb
@@ -983,17 +983,17 @@ bb.cr:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %29) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !1047)
-  %i.hy = load i64, ptr %4, align 16, !tbaa !51, !noalias !1047 ; 2 uses
-  %110 = load i64, ptr %i.q, align 8, !tbaa !50, !noalias !1047 ; 2 uses
-  %.cast.i409 = inttoptr i64 %110 to ptr          ; 2 uses
-  %i.hz = getelementptr inbounds nuw i8, ptr %.cast.i409, i64 4
+  %i.hy = load i64, ptr %4, align 16, !noalias !1047 ; 2 uses
+  %110 = load b64, ptr %i.q, align 8, !tbaa !50, !noalias !1047 ; 2 uses
+  %.cast1.i409 = bitcast b64 %110 to ptr          ; 2 uses
+  %i.hz = getelementptr inbounds nuw i8, ptr %.cast1.i409, i64 4
   store ptr %i.hz, ptr %i.q, align 8, !tbaa !114, !noalias !1047
   %.cast1.i410 = inttoptr i64 %i.hy to ptr
   %i.ia = getelementptr inbounds nuw i8, ptr %.cast1.i410, i64 1
   store ptr %i.ia, ptr %4, align 16, !tbaa !116, !noalias !1047
   store i64 %i.hy, ptr %29, align 8, !tbaa !51, !alias.scope !1047
   %i.ib = getelementptr inbounds nuw i8, ptr %29, i64 8
-  store i64 %110, ptr %i.ib, align 8, !tbaa !50, !alias.scope !1047
+  store b64 %110, ptr %i.ib, align 8, !tbaa !50, !alias.scope !1047
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #27
   call void @llvm.experimental.noalias.scope.decl(metadata !1048)
   %i.ic = load ptr, ptr %i.l, align 8, !tbaa !50, !noalias !1049 ; 2 uses
@@ -1003,7 +1003,7 @@ bb.cr:                                            ; preds = %_ZNKSt14default_del
   %i.if = getelementptr inbounds nuw i8, ptr %30, i64 8
   %i.ig = ptrtoint ptr %i.ic to i64
   store i64 %i.ig, ptr %i.if, align 8, !tbaa !50, !alias.scope !1048
-  %i.ih = icmp eq ptr %i.ic, %.cast.i409
+  %i.ih = icmp eq ptr %i.ic, %.cast1.i409
   br i1 %i.ih, label %bb.cs, label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cr

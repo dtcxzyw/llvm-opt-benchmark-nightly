@@ -205,8 +205,9 @@ bb.a:
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.f = load i8, ptr %i.e, align 8, !range !15, !alias.scope !1632
-  %4 = load i64, ptr %i.e, align 8, !alias.scope !1632 ; 3 uses
-  %.cast.i = inttoptr i64 %4 to ptr
+  %4 = load b64, ptr %i.e, align 8, !alias.scope !1632 ; 2 uses
+  %.cast.i = bitcast b64 %4 to i64                ; 2 uses
+  %.cast12.i = bitcast b64 %4 to ptr
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.h = load i64, ptr %i.g, align 8, !alias.scope !1632 ; 2 uses
   br label %bb.b
@@ -259,7 +260,7 @@ bb.f:                                             ; preds = %bb.d
   %i.z = getelementptr inbounds nuw i8, ptr %.sroa.0.01.i94, i64 16
   %i.aa = load i64, ptr %i.z, align 8, !alias.scope !1633, !noalias !1632, !noundef !4 ; 2 uses
   %spec.store.select.i.i = tail call i64 @llvm.umin.i64(i64 %i.h, i64 %i.aa)
-  %i.ab = tail call i32 @memcmp(ptr nonnull %.cast.i, ptr nonnull %i.y, i64 %spec.store.select.i.i), !noalias !1634 ; 2 uses
+  %i.ab = tail call i32 @memcmp(ptr nonnull %.cast12.i, ptr nonnull %i.y, i64 %spec.store.select.i.i), !noalias !1634 ; 2 uses
   %i.ac = sext i32 %i.ab to i64
   %i.ad = icmp eq i32 %i.ab, 0
   %i.ae = sub i64 %i.h, %i.aa
@@ -269,12 +270,12 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.d
   %i.ag = load i64, ptr %i.x, align 8, !alias.scope !1633, !noalias !1632, !noundef !4
-  %i.ah = tail call i8 @llvm.scmp.i8.i64(i64 %4, i64 %i.ag)
+  %i.ah = tail call i8 @llvm.scmp.i8.i64(i64 %.cast.i, i64 %i.ag)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 bb.h:                                             ; preds = %bb.d
   %i.ai = load i64, ptr %i.x, align 8, !alias.scope !1633, !noalias !1632, !noundef !4
-  %i.aj = tail call i8 @llvm.ucmp.i8.i64(i64 %4, i64 %i.ai)
+  %i.aj = tail call i8 @llvm.ucmp.i8.i64(i64 %.cast.i, i64 %i.ai)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i
 
 switch.lookup.i.i:                                ; preds = %bb.d
@@ -677,8 +678,9 @@ bb.a:
   %i.d = select i1 %i.b, i64 %i.c, i64 0          ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.f = load i8, ptr %i.e, align 8, !range !15, !alias.scope !1819, !noalias !1820
-  %5 = load i64, ptr %i.e, align 8, !alias.scope !1819, !noalias !1820 ; 3 uses
-  %.cast.i16.i = inttoptr i64 %5 to ptr
+  %5 = load b64, ptr %i.e, align 8, !alias.scope !1819, !noalias !1820 ; 2 uses
+  %.cast.i16.i = bitcast b64 %5 to i64            ; 2 uses
+  %.cast12.i17.i = bitcast b64 %5 to ptr
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.h = load i64, ptr %i.g, align 8, !alias.scope !1819, !noalias !1820 ; 2 uses
   br label %bb.m
@@ -691,8 +693,9 @@ bb.a:
   %i.l = select i1 %i.j, i64 %i.k, i64 0          ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.n = load i8, ptr %i.m, align 8, !range !15, !alias.scope !1821, !noalias !1820
-  %6 = load i64, ptr %i.m, align 8, !alias.scope !1821, !noalias !1820 ; 3 uses
-  %.cast.i.i = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %i.m, align 8, !alias.scope !1821, !noalias !1820 ; 2 uses
+  %.cast.i.i = bitcast b64 %6 to i64              ; 2 uses
+  %.cast12.i.i = bitcast b64 %6 to ptr
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.p = load i64, ptr %i.o, align 8, !alias.scope !1821, !noalias !1820 ; 2 uses
   br label %bb.e
@@ -784,7 +787,7 @@ bb.i:                                             ; preds = %bb.g
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.0.01.i.i120, i64 16
   %i.bb = load i64, ptr %i.ba, align 8, !alias.scope !1823, !noalias !1822, !noundef !4 ; 2 uses
   %spec.store.select.i.i.i = tail call i64 @llvm.umin.i64(i64 %i.p, i64 %i.bb)
-  %i.bc = tail call i32 @memcmp(ptr nonnull %.cast.i.i, ptr nonnull %i.az, i64 %spec.store.select.i.i.i), !noalias !1824 ; 2 uses
+  %i.bc = tail call i32 @memcmp(ptr nonnull %.cast12.i.i, ptr nonnull %i.az, i64 %spec.store.select.i.i.i), !noalias !1824 ; 2 uses
   %i.bd = sext i32 %i.bc to i64
   %i.be = icmp eq i32 %i.bc, 0
   %i.bf = sub i64 %i.p, %i.bb
@@ -794,12 +797,12 @@ bb.i:                                             ; preds = %bb.g
 
 bb.j:                                             ; preds = %bb.g
   %i.bh = load i64, ptr %i.ay, align 8, !alias.scope !1823, !noalias !1822, !noundef !4
-  %i.bi = tail call i8 @llvm.scmp.i8.i64(i64 %6, i64 %i.bh)
+  %i.bi = tail call i8 @llvm.scmp.i8.i64(i64 %.cast.i.i, i64 %i.bh)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i.i
 
 bb.k:                                             ; preds = %bb.g
   %i.bj = load i64, ptr %i.ay, align 8, !alias.scope !1823, !noalias !1822, !noundef !4
-  %i.bk = tail call i8 @llvm.ucmp.i8.i64(i64 %6, i64 %i.bj)
+  %i.bk = tail call i8 @llvm.ucmp.i8.i64(i64 %.cast.i.i, i64 %i.bj)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i.i
 
 switch.lookup.i.i.i:                              ; preds = %bb.g
@@ -866,7 +869,7 @@ bb.q:                                             ; preds = %bb.o
   %i.ce = getelementptr inbounds nuw i8, ptr %.sroa.0.01.i18.i111, i64 16
   %i.cf = load i64, ptr %i.ce, align 8, !alias.scope !1826, !noalias !1825, !noundef !4 ; 2 uses
   %spec.store.select.i.i24.i = tail call i64 @llvm.umin.i64(i64 %i.h, i64 %i.cf)
-  %i.cg = tail call i32 @memcmp(ptr nonnull %.cast.i16.i, ptr nonnull %i.cd, i64 %spec.store.select.i.i24.i), !noalias !1827 ; 2 uses
+  %i.cg = tail call i32 @memcmp(ptr nonnull %.cast12.i17.i, ptr nonnull %i.cd, i64 %spec.store.select.i.i24.i), !noalias !1827 ; 2 uses
   %i.ch = sext i32 %i.cg to i64
   %i.ci = icmp eq i32 %i.cg, 0
   %i.cj = sub i64 %i.h, %i.cf
@@ -876,12 +879,12 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.o
   %i.cl = load i64, ptr %i.cc, align 8, !alias.scope !1826, !noalias !1825, !noundef !4
-  %i.cm = tail call i8 @llvm.scmp.i8.i64(i64 %5, i64 %i.cl)
+  %i.cm = tail call i8 @llvm.scmp.i8.i64(i64 %.cast.i16.i, i64 %i.cl)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i19.i
 
 bb.s:                                             ; preds = %bb.o
   %i.cn = load i64, ptr %i.cc, align 8, !alias.scope !1826, !noalias !1825, !noundef !4
-  %i.co = tail call i8 @llvm.ucmp.i8.i64(i64 %5, i64 %i.cn)
+  %i.co = tail call i8 @llvm.ucmp.i8.i64(i64 %.cast.i16.i, i64 %i.cn)
   br label %_RNvXsA_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB5_8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp3Ord3cmp.exit.i19.i
 
 switch.lookup.i.i23.i:                            ; preds = %bb.o
@@ -1284,7 +1287,7 @@ begin_hunk_2_@llvm.memset.p0.i64
 !1631 = !{i64 3039595766739036315}
 !1632 = !{!1627}
 !1633 = !{!1629}
-!1634 = !{!1630, !1629, !1627}
+!1634 = !{!1630, !1629}
 !1635 = distinct !{!1635, i1 true, !"_RNvXNtNtCs4NRVxsYgnAr_4core3str6traitseNtNtB6_3cmp3Ord3cmp"}
 !1636 = distinct !{!1636, !1635, !"_RNvXNtNtCs4NRVxsYgnAr_4core3str6traitseNtNtB6_3cmp3Ord3cmp: argument 1"}
 !1637 = distinct !{!1637, !1635, !"_RNvXNtNtCs4NRVxsYgnAr_4core3str6traitseNtNtB6_3cmp3Ord3cmp: argument 0"}
@@ -1474,10 +1477,10 @@ begin_hunk_2_@llvm.memset.p0.i64
 !1821 = !{!1810}
 !1822 = !{!1810, !1808}
 !1823 = !{!1813}
-!1824 = !{!1814, !1813, !1810, !1808}
+!1824 = !{!1814, !1813}
 !1825 = !{!1806, !1808}
 !1826 = !{!1816}
-!1827 = !{!1817, !1816, !1806, !1808}
+!1827 = !{!1817, !1816}
 !1828 = !{i64 -720097610596719395}
 !1829 = !{i64 -6697839630922217220}
 !1830 = distinct !{!1830, i1 true, !"_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionTNtNtNtCsidB8gjke19X_15influxdb3_cache14distinct_cache5cache5ValueNtNtNtNtCscdodAO9FK5_5alloc11collections5btree7set_val9SetValZSTEEEB14_"}

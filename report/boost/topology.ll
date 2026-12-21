@@ -205,9 +205,9 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bm, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE24_M_get_insert_unique_posERS1_.exit
 
-_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.u, %._crit_edge.thread.i47, %bb.n, %._crit_edge.thread.i27, %bb.g, %._crit_edge.thread.i, %bb.r, %bb.k, %bb.o, %bb.p, %bb.i, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.p ], [ %spec.select, %bb.k ], [ null, %bb.c ], [ %spec.select72, %bb.r ], [ null, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ %1, %bb.o ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select.i21, %bb.n ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.au, %bb.p ], [ %spec.select71, %bb.k ], [ %i.f, %bb.c ], [ %spec.select73, %bb.r ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ null, %bb.o ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select21.i22, %bb.n ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIlSt4pairIKllESt10_Select1stIS2_ESt4lessIlESaIS2_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.p, %bb.r, %._crit_edge.thread.i47, %bb.u, %bb.i, %bb.k, %._crit_edge.thread.i27, %bb.n, %bb.g, %._crit_edge.thread.i, %bb.o, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.o ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select.i21, %bb.n ], [ %spec.select72, %bb.r ], [ null, %bb.p ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.o ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select71, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select21.i22, %bb.n ], [ %spec.select73, %bb.r ], [ %i.au, %bb.p ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -610,13 +610,14 @@ bb.a:
   %10 = alloca %"class.boost::io::bad_format_string", align 8 ; 7 uses
   %11 = alloca %"class.boost::io::bad_format_string", align 8 ; 7 uses
   store i32 -1, ptr %2, align 8, !tbaa !530
-  %12 = load i64, ptr %0, align 8                 ; 15 uses
+  %12 = load b64, ptr %0, align 8                 ; 2 uses
+  %.cast = bitcast b64 %12 to i64                 ; 15 uses
   %i.a = load ptr, ptr %1, align 8, !tbaa !120    ; 2 uses
   %i.b = ptrtoint ptr %i.a to i64
-  %i.c = sub i64 %i.b, %12
+  %i.c = sub i64 %i.b, %.cast
   %i.d = add i64 %i.c, %4                         ; 14 uses
-  %.cast = inttoptr i64 %12 to ptr                ; 3 uses
-  %.not291 = icmp ugt ptr %i.a, %.cast
+  %.cast291 = bitcast b64 %12 to ptr              ; 4 uses
+  %.not291 = icmp ugt ptr %i.a, %.cast291
   br i1 %.not291, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -625,10 +626,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
+  %13 = ptrtoint ptr %.cast291 to i64
+  %14 = sub i64 %4, %.cast
+  %15 = add i64 %14, %13
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %11, align 8, !tbaa !74
   %i.f = getelementptr inbounds nuw i8, ptr %11, i64 8
-  store i64 %4, ptr %i.f, align 8, !tbaa !533
+  store i64 %15, ptr %i.f, align 8, !tbaa !533
   %i.g = getelementptr inbounds nuw i8, ptr %11, i64 16
   store i64 %i.d, ptr %i.g, align 8, !tbaa !534
   invoke void @_ZN5boost15throw_exceptionINS_2io17bad_format_stringEEEvRKT_(ptr noundef nonnull align 8 dereferenceable(24) %11) #33
@@ -649,7 +653,7 @@ bb.e:                                             ; preds = %bb.c
   br label %common.resume
 
 bb.f:                                             ; preds = %bb.a
-  %i.i = load i8, ptr %.cast, align 1, !tbaa !71
+  %i.i = load i8, ptr %.cast291, align 1, !tbaa !71
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 10 uses
   %i.k = load i8, ptr %i.j, align 8, !tbaa !100
   %.not.i207 = icmp eq i8 %i.k, 0
@@ -670,7 +674,7 @@ bb.h:                                             ; preds = %bb.f
   br label %_ZNKSt5ctypeIcE5widenEc.exit
 
 _ZNKSt5ctypeIcE5widenEc.exit:                     ; preds = %bb.g, %bb.h
-  %.pre323341 = phi ptr [ %.cast, %bb.g ], [ %.pre.pre, %bb.h ] ; 2 uses
+  %.pre323341 = phi ptr [ %.cast291, %bb.g ], [ %.pre.pre, %bb.h ] ; 2 uses
   %.0.i = phi i8 [ %i.m, %bb.g ], [ %i.q, %bb.h ]
   %i.r = icmp eq i8 %i.i, %.0.i                   ; 4 uses
   br i1 %i.r, label %bb.i, label %bb.n
@@ -689,7 +693,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   %i.v = ptrtoint ptr %i.s to i64
-  %i.w = sub i64 %4, %12
+  %i.w = sub i64 %4, %.cast
   %i.x = add i64 %i.w, %i.v
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %10, align 8, !tbaa !74
@@ -813,7 +817,7 @@ bb.w:                                             ; preds = %_ZN5boost2io6detail
 
 bb.x:                                             ; preds = %bb.w
   %i.bn = ptrtoint ptr %.sroa.0.0.lcssa.i to i64
-  %i.bo = sub i64 %4, %12
+  %i.bo = sub i64 %4, %.cast
   %i.bp = add i64 %i.bo, %i.bn
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %9, align 8, !tbaa !74
@@ -868,7 +872,7 @@ bb.ad:                                            ; preds = %_ZNKSt5ctypeIcE5wid
 
 bb.ae:                                            ; preds = %bb.ad
   %i.cf = ptrtoint ptr %i.ce to i64
-  %i.cg = sub i64 %4, %12
+  %i.cg = sub i64 %4, %.cast
   %i.ch = add i64 %i.cg, %i.cf
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.ch, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1018,7 +1022,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar, %bb.
 
 bb.au:                                            ; preds = %._crit_edge
   %i.ed = ptrtoint ptr %.lcssa to i64
-  %i.ee = sub i64 %4, %12
+  %i.ee = sub i64 %4, %.cast
   %i.ef = add i64 %i.ee, %i.ed
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %8, align 8, !tbaa !74
@@ -1151,7 +1155,7 @@ bb.bh:                                            ; preds = %bb.bg
 
 bb.bi:                                            ; preds = %bb.bh
   %i.ga = ptrtoint ptr %i.fx to i64
-  %i.gb = sub i64 %4, %12
+  %i.gb = sub i64 %4, %.cast
   %i.gc = add i64 %i.gb, %i.ga
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %7, align 8, !tbaa !74
@@ -1323,7 +1327,7 @@ bb.cb:                                            ; preds = %_ZN5boost2io6detail
 bb.cc:                                            ; preds = %bb.cb
   %i.hz = load ptr, ptr %0, align 8, !tbaa !120
   %i.ia = ptrtoint ptr %i.hz to i64
-  %i.ib = sub i64 %4, %12
+  %i.ib = sub i64 %4, %.cast
   %i.ic = add i64 %i.ib, %i.ia
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.ic, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1335,7 +1339,7 @@ bb.cd:                                            ; preds = %_ZN5boost2io6detail
 bb.ce:                                            ; preds = %bb.cd
   %i.id = load ptr, ptr %0, align 8, !tbaa !120
   %i.ie = ptrtoint ptr %i.id to i64
-  %i.if = sub i64 %4, %12
+  %i.if = sub i64 %4, %.cast
   %i.ig = add i64 %i.if, %i.ie
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.ig, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1347,7 +1351,7 @@ bb.cf:                                            ; preds = %_ZN5boost2io6detail
 bb.cg:                                            ; preds = %bb.cf
   %i.ih = load ptr, ptr %0, align 8, !tbaa !120
   %i.ii = ptrtoint ptr %i.ih to i64
-  %i.ij = sub i64 %4, %12
+  %i.ij = sub i64 %4, %.cast
   %i.ik = add i64 %i.ij, %i.ii
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.ik, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1359,7 +1363,7 @@ bb.ch:                                            ; preds = %_ZN5boost2io6detail
 bb.ci:                                            ; preds = %bb.ch
   %i.il = load ptr, ptr %0, align 8, !tbaa !120
   %i.im = ptrtoint ptr %i.il to i64
-  %i.in = sub i64 %4, %12
+  %i.in = sub i64 %4, %.cast
   %i.io = add i64 %i.in, %i.im
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.io, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1395,7 +1399,7 @@ bb.ck:                                            ; preds = %.loopexit
 
 bb.cl:                                            ; preds = %bb.ck
   %i.iy = ptrtoint ptr %i.iu to i64
-  %i.iz = sub i64 %4, %12
+  %i.iz = sub i64 %4, %.cast
   %i.ja = add i64 %i.iz, %i.iy
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN5boost2io17bad_format_stringE, i64 16), ptr %6, align 8, !tbaa !74
@@ -1605,7 +1609,7 @@ bb.dh:                                            ; preds = %_ZN5boost2io6detail
 
 bb.di:                                            ; preds = %bb.dh
   %i.ll = ptrtoint ptr %i.lj to i64
-  %i.lm = sub i64 %4, %12
+  %i.lm = sub i64 %4, %.cast
   %i.ln = add i64 %i.lm, %i.ll
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.ln, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -1677,7 +1681,7 @@ bb.dr:                                            ; preds = %_ZN5boost2io6detail
 _ZN5boost2io6detail11wrap_narrowIcSt5ctypeIcEEEcRKT0_T_c.exit257.thread: ; preds = %bb.cu, %_ZN5boost2io6detail11wrap_narrowIcSt5ctypeIcEEEcRKT0_T_c.exit257
   %i.mj = load ptr, ptr %0, align 8, !tbaa !120
   %i.mk = ptrtoint ptr %i.mj to i64
-  %i.ml = sub i64 %4, %12
+  %i.ml = sub i64 %4, %.cast
   %i.mm = add i64 %i.ml, %i.mk
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.mm, i64 noundef %i.d)
   br label %bb.ds
@@ -1727,7 +1731,7 @@ bb.dx:                                            ; preds = %_ZNKSt5ctypeIcE5wid
 bb.dy:                                            ; preds = %_ZNKSt5ctypeIcE5widenEc.exit263, %bb.dt
   %i.na = phi ptr [ %.pre337, %_ZNKSt5ctypeIcE5widenEc.exit263 ], [ %i.mo, %bb.dt ]
   %i.nb = ptrtoint ptr %i.na to i64
-  %i.nc = sub i64 %4, %12
+  %i.nc = sub i64 %4, %.cast
   %i.nd = add i64 %i.nc, %i.nb
   tail call void @_ZN5boost2io6detail21maybe_throw_exceptionEhmm(i8 noundef zeroext %5, i64 noundef %i.nd, i64 noundef %i.d)
   br label %_ZN5boost2io6detail21maybe_throw_exceptionEhmm.exit
@@ -2130,9 +2134,9 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bm, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIjSt4pairIKjN5boost6fibers4numa4nodeEESt10_Select1stIS6_ESt4lessIjESaIS6_EE24_M_get_insert_unique_posERS1_.exit
 
-_ZNSt8_Rb_treeIjSt4pairIKjN5boost6fibers4numa4nodeEESt10_Select1stIS6_ESt4lessIjESaIS6_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.u, %._crit_edge.thread.i47, %bb.n, %._crit_edge.thread.i27, %bb.g, %._crit_edge.thread.i, %bb.r, %bb.k, %bb.o, %bb.p, %bb.i, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.p ], [ %spec.select, %bb.k ], [ null, %bb.c ], [ %spec.select72, %bb.r ], [ null, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ %1, %bb.o ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select.i21, %bb.n ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.au, %bb.p ], [ %spec.select71, %bb.k ], [ %i.f, %bb.c ], [ %spec.select73, %bb.r ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ null, %bb.o ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select21.i22, %bb.n ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIjSt4pairIKjN5boost6fibers4numa4nodeEESt10_Select1stIS6_ESt4lessIjESaIS6_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.p, %bb.r, %._crit_edge.thread.i47, %bb.u, %bb.i, %bb.k, %._crit_edge.thread.i27, %bb.n, %bb.g, %._crit_edge.thread.i, %bb.o, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.o ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select.i21, %bb.n ], [ %spec.select72, %bb.r ], [ null, %bb.p ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.o ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select71, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select21.i22, %bb.n ], [ %spec.select73, %bb.r ], [ %i.au, %bb.p ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

@@ -204,9 +204,10 @@ bb.c:                                             ; preds = %bb.a
   %i.p = load i8, ptr %i.o, align 8, !range !18, !alias.scope !2611
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.r = load i128, ptr %i.q, align 16, !alias.scope !2611 ; 2 uses
-  %3 = load i64, ptr %i.o, align 8, !alias.scope !2611 ; 2 uses
+  %3 = load b64, ptr %i.o, align 8, !alias.scope !2611 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64
   %i.s = trunc i128 %i.r to i64                   ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast38.i = bitcast b64 %3 to ptr
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.h, %bb.c
@@ -258,7 +259,7 @@ bb.g:                                             ; preds = %bb.e
 .split26.i:                                       ; preds = %bb.e
   %i.al = getelementptr inbounds i8, ptr %i.ab, i64 -40
   %i.am = load i64, ptr %i.al, align 8, !alias.scope !2618, !noalias !2619, !noundef !13
-  %i.an = icmp eq i64 %i.am, %3
+  %i.an = icmp eq i64 %i.am, %.cast.i
   br i1 %i.an, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.thread.i, !prof !43
 
 .split25.i:                                       ; preds = %bb.e
@@ -270,7 +271,7 @@ bb.g:                                             ; preds = %bb.e
 .split.i:                                         ; preds = %bb.g
   %i.ar = getelementptr inbounds i8, ptr %i.ab, i64 -40
   %i.as = load ptr, ptr %i.ar, align 8, !alias.scope !2618, !noalias !2619, !nonnull !13, !noundef !13
-  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.as, ptr nonnull %.cast.i, i64 %i.s), !noalias !2620
+  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.as, ptr nonnull %.cast38.i, i64 %i.s), !noalias !2620
   %i.at = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.at, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValuejEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_jNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Csl8OoimOLbh_6qdrant.exit.thread.i, !prof !43
 
@@ -673,7 +674,7 @@ begin_hunk_1_@llvm.umin.i64
 !2617 = !{!2606}
 !2618 = !{!2606, !2604}
 !2619 = !{!2608, !2599, !2600, !2596, !2597}
-!2620 = !{!2606, !2609, !2604, !2608, !2599, !2600, !2596, !2597}
+!2620 = !{!2606, !2609, !2604, !2608, !2599, !2600}
 !2621 = distinct !{!2621, i1 true, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCsgGgPqgSfnMH_7storage15content_manager13consensus_ops19ConsensusOperationsINtNtNtCsjZG7hsAZr3B_5tokio4sync9broadcast6SenderINtNtCskKLDkoKarTP_4core6result6ResultbNtNtBU_6errors12StorageErrorEEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B29_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECsl8OoimOLbh_6qdrant"}
 !2622 = distinct !{!2622, !2621, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCsgGgPqgSfnMH_7storage15content_manager13consensus_ops19ConsensusOperationsINtNtNtCsjZG7hsAZr3B_5tokio4sync9broadcast6SenderINtNtCskKLDkoKarTP_4core6result6ResultbNtNtBU_6errors12StorageErrorEEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B29_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECsl8OoimOLbh_6qdrant: argument 0"}
 !2623 = distinct !{!2623, !2621, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCsgGgPqgSfnMH_7storage15content_manager13consensus_ops19ConsensusOperationsINtNtNtCsjZG7hsAZr3B_5tokio4sync9broadcast6SenderINtNtCskKLDkoKarTP_4core6result6ResultbNtNtBU_6errors12StorageErrorEEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B29_NtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECsl8OoimOLbh_6qdrant: argument 1"}

@@ -203,37 +203,39 @@ bb.ck:                                            ; preds = %.noexc
   br label %bb.cl
 
 bb.cl:                                            ; preds = %.noexc, %bb.ck
-  %2 = load i64, ptr %i.f, align 8, !noalias !481 ; 3 uses
-  %3 = load i64, ptr %i.gt, align 8, !noalias !482 ; 3 uses
+  %2 = load b64, ptr %i.f, align 8, !noalias !481 ; 3 uses
+  %3 = load b64, ptr %i.gt, align 8, !noalias !482 ; 3 uses
   %i.hd = invoke noalias noundef nonnull dereferenceable(176) ptr @_Znwm(i64 noundef 176) #28
-          to label %.noexc422 unwind label %bb.eo ; 14 uses
+          to label %.noexc422 unwind label %bb.eo ; 13 uses
 
 .noexc422:                                        ; preds = %bb.cl
+  %4 = insertelement <2 x b64> poison, b64 %2, i64 0
+  %5 = insertelement <2 x b64> %4, b64 %3, i64 1
+  %6 = bitcast <2 x b64> %5 to <2 x ptr>
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_8optionalINS5_INS1_14subrule_parserILi0ENS4_INS4_INS4_ISW_S1S_EESW_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl21operator_questionmarkES1M_S1M_S1P_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEES19_EES1R_EEEEEES14_S1I_EE, i64 16), ptr %i.hd, align 8, !tbaa !75
   %i.he = getelementptr inbounds nuw i8, ptr %i.hd, i64 8
   store ptr %i.h, ptr %i.he, align 8
   %.sroa.62275.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 24
-  store i64 %2, ptr %.sroa.62275.0..sroa_idx, align 8
+  store b64 %2, ptr %.sroa.62275.0..sroa_idx, align 8
   %.sroa.82277.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 40
   store i32 402915620, ptr %.sroa.82277.0..sroa_idx, align 8
   %.sroa.102279.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 48
   store ptr %i.a, ptr %.sroa.102279.0..sroa_idx, align 8
   %.sroa.122281.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 64
-  store i64 %3, ptr %.sroa.122281.0..sroa_idx, align 8
+  store b64 %3, ptr %.sroa.122281.0..sroa_idx, align 8
   %.sroa.142283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 80
   store i32 402915593, ptr %.sroa.142283.0..sroa_idx, align 8
   %.sroa.162285.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 88
   store ptr %i.a, ptr %.sroa.162285.0..sroa_idx, align 8
   %.sroa.182287.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 104
-  store i64 %3, ptr %.sroa.182287.0..sroa_idx, align 8
+  store b64 %3, ptr %.sroa.182287.0..sroa_idx, align 8
   %.sroa.202289.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 120
-  store i64 %2, ptr %.sroa.202289.0..sroa_idx, align 8
-  %.sroa.212290.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 128
-  store i64 %3, ptr %.sroa.212290.0..sroa_idx, align 8
+  %7 = ptrtoint <2 x ptr> %6 to <2 x i64>
+  store <2 x i64> %7, ptr %.sroa.202289.0..sroa_idx, align 8
   %.sroa.232292.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 144
   store ptr %i.go, ptr %.sroa.232292.0..sroa_idx, align 8
   %.sroa.252294.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hd, i64 160
-  store i64 %2, ptr %.sroa.252294.0..sroa_idx, align 8
+  store b64 %2, ptr %.sroa.252294.0..sroa_idx, align 8
   %i.hf = load ptr, ptr %i.g, align 8, !tbaa !203 ; 3 uses
   store ptr %i.hd, ptr %i.g, align 8, !tbaa !203
   %i.hg = icmp eq ptr %i.hf, null
@@ -247,19 +249,20 @@ bb.cm:                                            ; preds = %.noexc422
   br label %bb.cn
 
 bb.cn:                                            ; preds = %bb.cm, %.noexc422
-  %4 = load i64, ptr %i.m, align 8, !noalias !483 ; 5 uses
+  %8 = load b64, ptr %i.m, align 8, !noalias !483 ; 6 uses
   %i.hk = invoke noalias noundef nonnull dereferenceable(176) ptr @_Znwm(i64 noundef 176) #28
           to label %.noexc430 unwind label %bb.eo ; 15 uses
 
 .noexc430:                                        ; preds = %bb.cn
-  %.sroa.0.0.copyload.i.i424.cast = inttoptr i64 %4 to ptr ; 2 uses
+  %.sroa.0.0.copyload.i.i426.cast = bitcast b64 %8 to ptr
+  %9 = ptrtoint ptr %.sroa.0.0.copyload.i.i426.cast to i64
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINS2_14if_else_parserINS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl16operator_to_boolES1M_S1J_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS4_IS1W_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1X_18operator_binary_orES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS1D_INS1E_INS1X_16operator_as_boolES1M_S1J_S1J_S1J_S1J_S1J_S1J_EEEEEEEEEES14_S1I_EE, i64 16), ptr %i.hk, align 8, !tbaa !75
   %i.hl = getelementptr inbounds nuw i8, ptr %i.hk, i64 8
   store ptr %i.o, ptr %i.hl, align 8
   %.sroa.62142.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 24
-  store i64 %4, ptr %.sroa.62142.0..sroa_idx, align 8
+  store b64 %8, ptr %.sroa.62142.0..sroa_idx, align 8
   %.sroa.82144.sroa.0.sroa.5.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 48
-  store ptr %.sroa.0.0.copyload.i.i424.cast, ptr %.sroa.82144.sroa.0.sroa.5.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
+  store b64 %8, ptr %.sroa.82144.sroa.0.sroa.5.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
   %.sroa.82144.sroa.5.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 56
   store i32 402915614, ptr %.sroa.82144.sroa.5.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
   %.sroa.82144.sroa.7.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 64
@@ -267,9 +270,9 @@ bb.cn:                                            ; preds = %bb.cm, %.noexc422
   %.sroa.82144.sroa.8.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 72
   store ptr %i.di, ptr %.sroa.82144.sroa.8.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
   %.sroa.82144.sroa.10.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 88
-  store i64 %4, ptr %.sroa.82144.sroa.10.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
+  store b64 %8, ptr %.sroa.82144.sroa.10.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
   %.sroa.82144.sroa.12.0..sroa.82144.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 104
-  store ptr %.sroa.0.0.copyload.i.i424.cast, ptr %.sroa.82144.sroa.12.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
+  store b64 %8, ptr %.sroa.82144.sroa.12.0..sroa.82144.0..sroa_idx.sroa_idx, align 8
   %.sroa.92145.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 112
   store i32 402915614, ptr %.sroa.92145.0..sroa_idx, align 8
   %.sroa.112147.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 120
@@ -277,9 +280,9 @@ bb.cn:                                            ; preds = %bb.cm, %.noexc422
   %.sroa.122148.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 128
   store ptr %i.o, ptr %.sroa.122148.0..sroa_idx, align 8
   %.sroa.142150.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 144
-  store i64 %4, ptr %.sroa.142150.0..sroa_idx, align 8
+  store b64 %8, ptr %.sroa.142150.0..sroa_idx, align 8
   %.sroa.162152.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hk, i64 160
-  store i64 %4, ptr %.sroa.162152.0..sroa_idx, align 8
+  store i64 %9, ptr %.sroa.162152.0..sroa_idx, align 8
   %i.hm = load ptr, ptr %i.n, align 8, !tbaa !203 ; 3 uses
   store ptr %i.hk, ptr %i.n, align 8, !tbaa !203
   %i.hn = icmp eq ptr %i.hm, null
@@ -293,19 +296,20 @@ bb.co:                                            ; preds = %.noexc430
   br label %bb.cp
 
 bb.cp:                                            ; preds = %bb.co, %.noexc430
-  %5 = load i64, ptr %i.t, align 8, !noalias !484 ; 5 uses
+  %10 = load b64, ptr %i.t, align 8, !noalias !484 ; 6 uses
   %i.hr = invoke noalias noundef nonnull dereferenceable(176) ptr @_Znwm(i64 noundef 176) #28
           to label %.noexc442 unwind label %bb.eo ; 15 uses
 
 .noexc442:                                        ; preds = %bb.cp
-  %.sroa.0.0.copyload.i.i437.cast = inttoptr i64 %5 to ptr ; 2 uses
+  %.sroa.0.0.copyload.i.i432.cast = bitcast b64 %10 to ptr
+  %11 = ptrtoint ptr %.sroa.0.0.copyload.i.i432.cast to i64
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINS2_14if_else_parserINS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl19operator_binary_andES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS4_IS1W_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1X_16operator_to_boolES1M_S1J_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS1D_INS1E_INS1X_16operator_as_boolES1M_S1J_S1J_S1J_S1J_S1J_S1J_EEEEEEEEEES14_S1I_EE, i64 16), ptr %i.hr, align 8, !tbaa !75
   %i.hs = getelementptr inbounds nuw i8, ptr %i.hr, i64 8
   store ptr %i.v, ptr %i.hs, align 8
   %.sroa.62058.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 24
-  store i64 %5, ptr %.sroa.62058.0..sroa_idx, align 8
+  store b64 %10, ptr %.sroa.62058.0..sroa_idx, align 8
   %.sroa.82060.sroa.0.sroa.5.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 48
-  store ptr %.sroa.0.0.copyload.i.i437.cast, ptr %.sroa.82060.sroa.0.sroa.5.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
+  store b64 %10, ptr %.sroa.82060.sroa.0.sroa.5.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
   %.sroa.82060.sroa.5.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 56
   store i32 402915585, ptr %.sroa.82060.sroa.5.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
   %.sroa.82060.sroa.7.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 64
@@ -313,9 +317,9 @@ bb.cp:                                            ; preds = %bb.co, %.noexc430
   %.sroa.82060.sroa.8.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 72
   store ptr %i.v, ptr %.sroa.82060.sroa.8.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
   %.sroa.82060.sroa.10.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 88
-  store i64 %5, ptr %.sroa.82060.sroa.10.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
+  store b64 %10, ptr %.sroa.82060.sroa.10.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
   %.sroa.82060.sroa.12.0..sroa.82060.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 104
-  store i64 %5, ptr %.sroa.82060.sroa.12.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
+  store i64 %11, ptr %.sroa.82060.sroa.12.0..sroa.82060.0..sroa_idx.sroa_idx, align 8
   %.sroa.92061.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 120
   store i32 402915585, ptr %.sroa.92061.0..sroa_idx, align 8
   %.sroa.112063.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 128
@@ -323,9 +327,9 @@ bb.cp:                                            ; preds = %bb.co, %.noexc430
   %.sroa.122064.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 136
   store ptr %i.dp, ptr %.sroa.122064.0..sroa_idx, align 8
   %.sroa.142066.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 152
-  store i64 %5, ptr %.sroa.142066.0..sroa_idx, align 8
+  store b64 %10, ptr %.sroa.142066.0..sroa_idx, align 8
   %.sroa.162068.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hr, i64 168
-  store ptr %.sroa.0.0.copyload.i.i437.cast, ptr %.sroa.162068.0..sroa_idx, align 8
+  store b64 %10, ptr %.sroa.162068.0..sroa_idx, align 8
   %i.ht = load ptr, ptr %i.u, align 8, !tbaa !203 ; 3 uses
   store ptr %i.hr, ptr %i.u, align 8, !tbaa !203
   %i.hu = icmp eq ptr %i.ht, null
@@ -339,16 +343,18 @@ bb.cq:                                            ; preds = %.noexc442
   br label %bb.cr
 
 bb.cr:                                            ; preds = %.noexc442, %bb.cq
-  %6 = load i64, ptr %i.aa, align 8, !noalias !485 ; 3 uses
+  %12 = load b64, ptr %i.aa, align 8, !noalias !485 ; 3 uses
   %i.hy = invoke noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #28
           to label %.noexc448 unwind label %bb.eo ; 9 uses
 
 .noexc448:                                        ; preds = %bb.cr
+  %.sroa.0.0.copyload.i.i444.cast = bitcast b64 %12 to ptr
+  %13 = ptrtoint ptr %.sroa.0.0.copyload.i.i444.cast to i64
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl21operator_binary_bitorES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEEEES14_S1I_EE, i64 16), ptr %i.hy, align 8, !tbaa !75
   %i.hz = getelementptr inbounds nuw i8, ptr %i.hy, i64 8
   store ptr %i.ac, ptr %i.hz, align 8
   %.sroa.61978.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 24
-  store i64 %6, ptr %.sroa.61978.0..sroa_idx, align 8
+  store b64 %12, ptr %.sroa.61978.0..sroa_idx, align 8
   %.sroa.81980.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 40
   store i32 402915588, ptr %.sroa.81980.0..sroa_idx, align 8
   %.sroa.101982.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 48
@@ -356,9 +362,9 @@ bb.cr:                                            ; preds = %.noexc442, %bb.cq
   %.sroa.111983.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 56
   store ptr %i.ac, ptr %.sroa.111983.0..sroa_idx, align 8
   %.sroa.131985.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 72
-  store i64 %6, ptr %.sroa.131985.0..sroa_idx, align 8
+  store b64 %12, ptr %.sroa.131985.0..sroa_idx, align 8
   %.sroa.151987.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.hy, i64 88
-  store i64 %6, ptr %.sroa.151987.0..sroa_idx, align 8
+  store i64 %13, ptr %.sroa.151987.0..sroa_idx, align 8
   %i.ia = load ptr, ptr %i.ab, align 8, !tbaa !203 ; 3 uses
   store ptr %i.hy, ptr %i.ab, align 8, !tbaa !203
   %i.ib = icmp eq ptr %i.ia, null
@@ -372,16 +378,18 @@ bb.cs:                                            ; preds = %.noexc448
   br label %bb.ct
 
 bb.ct:                                            ; preds = %.noexc448, %bb.cs
-  %7 = load i64, ptr %i.ah, align 8, !noalias !486 ; 3 uses
+  %14 = load b64, ptr %i.ah, align 8, !noalias !486 ; 3 uses
   %i.if = invoke noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #28
           to label %.noexc454 unwind label %bb.eo ; 9 uses
 
 .noexc454:                                        ; preds = %bb.ct
+  %.sroa.0.0.copyload.i.i450.cast = bitcast b64 %14 to ptr
+  %15 = ptrtoint ptr %.sroa.0.0.copyload.i.i450.cast to i64
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl22operator_binary_bitxorES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEEEES14_S1I_EE, i64 16), ptr %i.if, align 8, !tbaa !75
   %i.ig = getelementptr inbounds nuw i8, ptr %i.if, i64 8
   store ptr %i.aj, ptr %i.ig, align 8
   %.sroa.61923.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 24
-  store i64 %7, ptr %.sroa.61923.0..sroa_idx, align 8
+  store b64 %14, ptr %.sroa.61923.0..sroa_idx, align 8
   %.sroa.81925.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 40
   store i32 402915590, ptr %.sroa.81925.0..sroa_idx, align 8
   %.sroa.101927.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 48
@@ -389,9 +397,9 @@ bb.ct:                                            ; preds = %.noexc448, %bb.cs
   %.sroa.111928.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 56
   store ptr %i.aj, ptr %.sroa.111928.0..sroa_idx, align 8
   %.sroa.131930.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 72
-  store i64 %7, ptr %.sroa.131930.0..sroa_idx, align 8
+  store b64 %14, ptr %.sroa.131930.0..sroa_idx, align 8
   %.sroa.151932.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.if, i64 88
-  store i64 %7, ptr %.sroa.151932.0..sroa_idx, align 8
+  store i64 %15, ptr %.sroa.151932.0..sroa_idx, align 8
   %i.ih = load ptr, ptr %i.ai, align 8, !tbaa !203 ; 3 uses
   store ptr %i.if, ptr %i.ai, align 8, !tbaa !203
   %i.ii = icmp eq ptr %i.ih, null
@@ -405,16 +413,18 @@ bb.cu:                                            ; preds = %.noexc454
   br label %bb.cv
 
 bb.cv:                                            ; preds = %.noexc454, %bb.cu
-  %8 = load i64, ptr %i.ao, align 8, !noalias !487 ; 3 uses
+  %16 = load b64, ptr %i.ao, align 8, !noalias !487 ; 3 uses
   %i.im = invoke noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #28
           to label %.noexc460 unwind label %bb.eo ; 9 uses
 
 .noexc460:                                        ; preds = %bb.cv
+  %.sroa.0.0.copyload.i.i456.cast = bitcast b64 %16 to ptr
+  %17 = ptrtoint ptr %.sroa.0.0.copyload.i.i456.cast to i64
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl22operator_binary_bitandES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEEEES14_S1I_EE, i64 16), ptr %i.im, align 8, !tbaa !75
   %i.in = getelementptr inbounds nuw i8, ptr %i.im, i64 8
   store ptr %i.aq, ptr %i.in, align 8
   %.sroa.61868.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 24
-  store i64 %8, ptr %.sroa.61868.0..sroa_idx, align 8
+  store b64 %16, ptr %.sroa.61868.0..sroa_idx, align 8
   %.sroa.81870.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 40
   store i32 402915584, ptr %.sroa.81870.0..sroa_idx, align 8
   %.sroa.101872.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 48
@@ -422,9 +432,9 @@ bb.cv:                                            ; preds = %.noexc454, %bb.cu
   %.sroa.111873.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 56
   store ptr %i.aq, ptr %.sroa.111873.0..sroa_idx, align 8
   %.sroa.131875.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 72
-  store i64 %8, ptr %.sroa.131875.0..sroa_idx, align 8
+  store b64 %16, ptr %.sroa.131875.0..sroa_idx, align 8
   %.sroa.151877.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.im, i64 88
-  store i64 %8, ptr %.sroa.151877.0..sroa_idx, align 8
+  store i64 %17, ptr %.sroa.151877.0..sroa_idx, align 8
   %i.io = load ptr, ptr %i.ap, align 8, !tbaa !203 ; 3 uses
   store ptr %i.im, ptr %i.ap, align 8, !tbaa !203
   %i.ip = icmp eq ptr %i.io, null
@@ -438,24 +448,26 @@ bb.cw:                                            ; preds = %.noexc460
   br label %bb.cx
 
 bb.cx:                                            ; preds = %.noexc460, %bb.cw
-  %9 = load i64, ptr %i.av, align 8, !noalias !488 ; 5 uses
+  %18 = load b64, ptr %i.av, align 8, !noalias !488 ; 4 uses
   %i.it = invoke noalias noundef nonnull dereferenceable(160) ptr @_Znwm(i64 noundef 160) #28
           to label %.noexc470 unwind label %bb.eo ; 13 uses
 
 .noexc470:                                        ; preds = %bb.cx
+  %.sroa.0.0.copyload.i.i466.cast = bitcast b64 %18 to ptr
+  %19 = ptrtoint ptr %.sroa.0.0.copyload.i.i466.cast to i64 ; 2 uses
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINST_INS4_ISW_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl18operator_binary_eqES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS4_INSC_11pattern_andISV_EENS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1U_18operator_binary_neES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEEEEEES14_S1I_EE, i64 16), ptr %i.it, align 8, !tbaa !75
   %i.iu = getelementptr inbounds nuw i8, ptr %i.it, i64 8
   store ptr %i.ax, ptr %i.iu, align 8
   %.sroa.61805.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 24
-  store i64 %9, ptr %.sroa.61805.0..sroa_idx, align 8
+  store b64 %18, ptr %.sroa.61805.0..sroa_idx, align 8
   %.sroa.81807.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 40
   store i32 402915599, ptr %.sroa.81807.0..sroa_idx, align 8
   %.sroa.101809.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 48
   store ptr %i.ax, ptr %.sroa.101809.0..sroa_idx, align 8
   %.sroa.121811.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 64
-  store i64 %9, ptr %.sroa.121811.0..sroa_idx, align 8
+  store b64 %18, ptr %.sroa.121811.0..sroa_idx, align 8
   %.sroa.141813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 80
-  store i64 %9, ptr %.sroa.141813.0..sroa_idx, align 8
+  store i64 %19, ptr %.sroa.141813.0..sroa_idx, align 8
   %.sroa.161815.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 96
   store i32 402915613, ptr %.sroa.161815.0..sroa_idx, align 8
   %.sroa.181817.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 104
@@ -463,9 +475,9 @@ bb.cx:                                            ; preds = %.noexc460, %bb.cw
   %.sroa.191818.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 112
   store ptr %i.ax, ptr %.sroa.191818.0..sroa_idx, align 8
   %.sroa.211820.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 128
-  store i64 %9, ptr %.sroa.211820.0..sroa_idx, align 8
+  store b64 %18, ptr %.sroa.211820.0..sroa_idx, align 8
   %.sroa.231822.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.it, i64 144
-  store i64 %9, ptr %.sroa.231822.0..sroa_idx, align 8
+  store i64 %19, ptr %.sroa.231822.0..sroa_idx, align 8
   %i.iv = load ptr, ptr %i.aw, align 8, !tbaa !203 ; 3 uses
   store ptr %i.it, ptr %i.aw, align 8, !tbaa !203
   %i.iw = icmp eq ptr %i.iv, null
@@ -479,48 +491,50 @@ bb.cy:                                            ; preds = %.noexc470
   br label %bb.cz
 
 bb.cz:                                            ; preds = %.noexc470, %bb.cy
-  %10 = load i64, ptr %i.bc, align 8, !noalias !489 ; 9 uses
+  %20 = load b64, ptr %i.bc, align 8, !noalias !489 ; 6 uses
   %i.ja = invoke noalias noundef nonnull dereferenceable(264) ptr @_Znwm(i64 noundef 264) #28
           to label %.noexc488 unwind label %bb.eo ; 20 uses
 
 .noexc488:                                        ; preds = %bb.cz
+  %.sroa.0.0.copyload.i.i484.cast = bitcast b64 %20 to ptr
+  %21 = ptrtoint ptr %.sroa.0.0.copyload.i.i484.cast to i64 ; 4 uses
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN5boost6spirit7classic4impl15concrete_parserINS1_8sequenceINS1_6actionINS1_4ruleINS1_7scannerISt20_List_const_iteratorINS_4wave8cpplexer9lex_tokenINS9_4util13file_positionINSC_11flex_stringIcSt11char_traitsIcESaIcENSC_9CowStringINSC_22AllocatorStringStorageIcSH_EEPcEEEEEEEEENS1_16scanner_policiesINS1_28skip_parser_iteration_policyINS1_11alternativeINST_INS1_5chlitINS9_8token_idEEESW_EESW_EENS1_16iteration_policyEEENS1_12match_policyENS1_13action_policyEEEEENS1_15closure_contextINS9_8grammars8closures16cpp_expr_closureEEENS1_5nil_tEEEN7phoenix5actorINS1C_9compositeINS1C_9assign_opENS1D_INS1C_14closure_memberILi0ENS1C_7closureINS17_13closure_valueENS1C_5nil_tES1J_S1J_S1J_S1J_EEEEEENS1D_INS1C_8argumentILi0EEEEES1J_S1J_S1J_S1J_S1J_EEEEEENS1_11kleene_starINST_INST_INST_INS4_ISW_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS16_4impl22operator_binary_lesseqES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEENS4_ISW_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1U_23operator_binary_greateqES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEENS4_ISW_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1U_20operator_binary_lessES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEENS4_ISW_NS5_IS1B_NS1D_INS1E_IS1F_S1M_NS1D_INS1E_INS1U_23operator_binary_greaterES1M_S1P_S1J_S1J_S1J_S1J_S1J_EEEES1J_S1J_S1J_S1J_S1J_EEEEEEEEEEEEEES14_S1I_EE, i64 16), ptr %i.ja, align 8, !tbaa !75
   %i.jb = getelementptr inbounds nuw i8, ptr %i.ja, i64 8
   store ptr %i.be, ptr %i.jb, align 8
   %.sroa.61683.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 24
-  store i64 %10, ptr %.sroa.61683.0..sroa_idx, align 8
+  store b64 %20, ptr %.sroa.61683.0..sroa_idx, align 8
   %.sroa.81685.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 40
   store i32 402915604, ptr %.sroa.81685.0..sroa_idx, align 8
   %.sroa.101687.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 48
   store ptr %i.be, ptr %.sroa.101687.0..sroa_idx, align 8
   %.sroa.121689.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 64
-  store i64 %10, ptr %.sroa.121689.0..sroa_idx, align 8
+  store b64 %20, ptr %.sroa.121689.0..sroa_idx, align 8
   %.sroa.141691.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 80
-  store i64 %10, ptr %.sroa.141691.0..sroa_idx, align 8
+  store i64 %21, ptr %.sroa.141691.0..sroa_idx, align 8
   %.sroa.161693.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 96
   store i32 402915601, ptr %.sroa.161693.0..sroa_idx, align 8
   %.sroa.181695.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 104
   store ptr %i.be, ptr %.sroa.181695.0..sroa_idx, align 8
   %.sroa.201697.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 120
-  store i64 %10, ptr %.sroa.201697.0..sroa_idx, align 8
+  store b64 %20, ptr %.sroa.201697.0..sroa_idx, align 8
   %.sroa.221699.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 136
-  store i64 %10, ptr %.sroa.221699.0..sroa_idx, align 8
+  store i64 %21, ptr %.sroa.221699.0..sroa_idx, align 8
   %.sroa.241701.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 152
   store i32 402915603, ptr %.sroa.241701.0..sroa_idx, align 8
   %.sroa.261703.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 160
   store ptr %i.be, ptr %.sroa.261703.0..sroa_idx, align 8
   %.sroa.281705.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 176
-  store i64 %10, ptr %.sroa.281705.0..sroa_idx, align 8
+  store b64 %20, ptr %.sroa.281705.0..sroa_idx, align 8
   %.sroa.301707.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 192
-  store i64 %10, ptr %.sroa.301707.0..sroa_idx, align 8
+  store i64 %21, ptr %.sroa.301707.0..sroa_idx, align 8
   %.sroa.321709.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 208
   store i32 402915600, ptr %.sroa.321709.0..sroa_idx, align 8
   %.sroa.341711.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 216
   store ptr %i.be, ptr %.sroa.341711.0..sroa_idx, align 8
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 232
-  store i64 %10, ptr %.sroa.36.0..sroa_idx, align 8
+  store b64 %20, ptr %.sroa.36.0..sroa_idx, align 8
   %.sroa.38.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ja, i64 248
-  store i64 %10, ptr %.sroa.38.0..sroa_idx, align 8
+  store i64 %21, ptr %.sroa.38.0..sroa_idx, align 8
   %i.jc = load ptr, ptr %i.bd, align 8, !tbaa !203 ; 3 uses
   store ptr %i.ja, ptr %i.bd, align 8, !tbaa !203
   %i.jd = icmp eq ptr %i.jc, null

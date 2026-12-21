@@ -204,33 +204,35 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local noundef ptr @_ZNK5scene5SMesh13getMeshBufferERKN5video9SMaterialE(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(127) %1) unnamed_addr #4 comdat align 2 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !590, !noalias !965
-  br label %2
+  %2 = load ptr, ptr %i.b, align 8, !tbaa !590, !noalias !965 ; 2 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !590, !noalias !966
+  %.not9 = icmp eq ptr %2, %i.c
+  br i1 %.not9, label %.loopexit, label %bb.b
 
-2:                                                ; preds = %bb.b, %bb.a
-  %.sroa.05.0 = phi ptr [ %i.c, %bb.a ], [ %i.d, %bb.b ] ; 2 uses
-  %3 = load ptr, ptr %i.a, align 8, !tbaa !590, !noalias !966
-  %.not = icmp eq ptr %.sroa.05.0, %3
-  br i1 %.not, label %.loopexit, label %bb.b
-
-bb.b:                                             ; preds = %2
-  %i.d = getelementptr inbounds i8, ptr %.sroa.05.0, i64 -8 ; 3 uses
+bb.b:                                             ; preds = %bb.a, %3
+  %.sroa.05.0.in10 = phi ptr [ %i.d, %3 ], [ %2, %bb.a ]
+  %i.d = getelementptr inbounds i8, ptr %.sroa.05.0.in10, i64 -8 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !565  ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !55
   %i.g = load ptr, ptr %i.f, align 8
   %i.h = tail call noundef nonnull align 8 dereferenceable(127) ptr %i.g(ptr noundef nonnull align 8 dereferenceable(8) %i.e)
   %i.i = tail call noundef zeroext i1 @_ZNK5video9SMaterialneERKS0_(ptr noundef nonnull align 8 dereferenceable(127) %i.h, ptr noundef nonnull align 8 dereferenceable(127) %1)
-  br i1 %i.i, label %2, label %bb.c, !llvm.loop !964
+  br i1 %i.i, label %3, label %bb.c
+
+3:                                                ; preds = %bb.b
+  %4 = load ptr, ptr %i.a, align 8, !tbaa !590, !noalias !966
+  %.not = icmp eq ptr %i.d, %4
+  br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !964
 
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %i.d, align 8, !tbaa !565
   br label %.loopexit
 
-.loopexit:                                        ; preds = %2, %bb.c
-  %4 = phi ptr [ %i.j, %bb.c ], [ null, %2 ]
-  ret ptr %4
+.loopexit:                                        ; preds = %3, %bb.a, %bb.c
+  %5 = phi ptr [ %i.j, %bb.c ], [ null, %bb.a ], [ null, %3 ]
+  ret ptr %5
 }
 
 ; Function Attrs: mustprogress uwtable

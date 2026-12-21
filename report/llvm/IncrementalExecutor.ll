@@ -204,16 +204,21 @@ _ZNKSt14default_deleteIN4llvm3orc14TaskDispatcherEEclEPS2_.exit.i.i.i: ; preds =
 _ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i: ; preds = %_ZNKSt14default_deleteIN4llvm3orc14TaskDispatcherEEclEPS2_.exit.i.i.i, %bb.z
   %i.if = getelementptr inbounds nuw i8, ptr %43, i64 8
   %i.ig = load i8, ptr %i.if, align 8, !noalias !342
-  %51 = load i64, ptr %43, align 8, !noalias !341
+  %51 = trunc i8 %i.ig to i1                      ; 2 uses
+  %52 = load b64, ptr %43, align 8, !noalias !341 ; 2 uses
+  %.cast.i = bitcast b64 %52 to i64
+  %53 = inttoptr i64 %.cast.i to ptr
+  %54 = bitcast ptr %53 to b64
+  %.sink.i.i = select i1 %51, b64 %54, b64 %52
+  %55 = bitcast b64 %.sink.i.i to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #21, !noalias !342
-  %52 = trunc i8 %i.ig to i1
-  %i.ih = inttoptr i64 %51 to ptr
+  %i.ih = inttoptr i64 %55 to ptr
   br label %bb.aa
 
 bb.aa:                                            ; preds = %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i, %_ZN4llvm5ErrorD2Ev.exit6.i.i
   %.sroa.085.1.i = phi ptr [ %i.ih, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ %i.by, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
   %.sroa.10.0.i = phi i32 [ %i.cb, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ undef, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
-  %.sroa.1287.0.i = phi i1 [ %52, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
+  %.sroa.1287.0.i = phi i1 [ %51, %_ZNSt10unique_ptrIN4llvm3orc31DynamicThreadPoolTaskDispatcherESt14default_deleteIS2_EED2Ev.exit.i.i ], [ true, %_ZN4llvm5ErrorD2Ev.exit6.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #21, !noalias !342
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #21, !noalias !342
   br label %_ZN5clangL14launchExecutorEN4llvm9StringRefESt8functionIFvvEE.exit.i

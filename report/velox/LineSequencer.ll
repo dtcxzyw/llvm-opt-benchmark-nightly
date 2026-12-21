@@ -202,8 +202,8 @@ _ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit6.i.i: ; preds =
   %i.dq = fcmp olt double %i.dn, %i.dp
   br i1 %i.dq, label %bb.v, label %_ZNSt8_Rb_treeIPKN4geos4geom10CoordinateES4_St9_IdentityIS4_ENS1_18CoordinateLessThenESaIS4_EE17_M_insert_unique_IRS4_NS9_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EOT_RT0_.exit.i.i
 
-bb.v:                                             ; preds = %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit6.i.i, %bb.q, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit.i, %._crit_edge.thread.i.i, %._crit_edge.i.thread.i
-  %.sroa.12.2.i.ph = phi ptr [ %.021.lcssa41.i.i, %._crit_edge.i.thread.i ], [ %.021.lcssa42.i.i, %._crit_edge.thread.i.i ], [ %i.cc, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit.i ], [ %i.cc, %bb.q ], [ %.021.lcssa41.i.i, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit6.i.i ] ; 3 uses
+bb.v:                                             ; preds = %bb.q, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit.i, %._crit_edge.i.thread.i, %._crit_edge.thread.i.i, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit6.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %.021.lcssa41.i.i, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit6.i.i ], [ %.021.lcssa42.i.i, %._crit_edge.thread.i.i ], [ %.021.lcssa41.i.i, %._crit_edge.i.thread.i ], [ %i.cc, %_ZNK4geos4geom18CoordinateLessThenclEPKNS0_10CoordinateES4_.exit.i ], [ %i.cc, %bb.q ] ; 3 uses
   %i.dr = icmp eq ptr %.sroa.12.2.i.ph, %i.d
   br i1 %i.dr, label %_ZNSt8_Rb_treeIPKN4geos4geom10CoordinateES4_St9_IdentityIS4_ENS1_18CoordinateLessThenESaIS4_EE10_M_insert_IRS4_NS9_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS4_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i.i.i, label %bb.w
 

@@ -204,12 +204,13 @@ bb.a:
   %i.f = load ptr, ptr %1, align 8, !noundef !14  ; 2 uses
   %i.g = icmp eq ptr %i.f, null
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %4 = load i64, ptr %i.h, align 8                ; 4 uses
+  %4 = load b64, ptr %i.h, align 8                ; 2 uses
+  %.cast = bitcast b64 %4 to i64                  ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = load ptr, ptr %i.i, align 8              ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.l = load i64, ptr %i.k, align 8              ; 2 uses
-  %.val.cast = inttoptr i64 %4 to ptr             ; 3 uses
+  %.val.cast = bitcast b64 %4 to ptr              ; 3 uses
   %.val17.cast = ptrtoint ptr %i.j to i64         ; 5 uses
   br i1 %i.g, label %.lr.ph.split.us, label %.lr.ph.split
 
@@ -252,7 +253,7 @@ _RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_
   %.val.i = load ptr, ptr %i.x, align 8, !noalias !427, !nonnull !14, !noundef !14 ; 3 uses
   %i.y = getelementptr i8, ptr %.sroa.0.030, i64 16
   %.val3.i = load i64, ptr %i.y, align 8, !noalias !427, !noundef !14 ; 7 uses
-  %i.z = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.f, i64 noundef %4), !noalias !429
+  %i.z = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.f, i64 noundef %.cast), !noalias !429
   br i1 %i.z, label %bb.e, label %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25
 
 ._crit_edge:                                      ; preds = %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25, %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25.us, %bb.a
@@ -263,8 +264,8 @@ bb.d:                                             ; preds = %bb.i, %bb.m, %._cri
   ret void
 
 bb.e:                                             ; preds = %.lr.ph.split
-  %i.aa = sub nuw i64 %.val3.i, %4                ; 2 uses
-  %i.ab = getelementptr inbounds nuw i8, ptr %.val.i, i64 %4 ; 2 uses
+  %i.aa = sub nuw i64 %.val3.i, %.cast            ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %.val.i, i64 %.cast ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !430
   store i32 46, ptr %i.a, align 4, !noalias !430
   %i.ac = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ab, i64 noundef %i.aa, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 1), !noalias !429
@@ -370,12 +371,13 @@ bb.a:
   %i.f = load ptr, ptr %1, align 8, !noundef !14  ; 2 uses
   %i.g = icmp eq ptr %i.f, null
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %4 = load i64, ptr %i.h, align 8                ; 4 uses
+  %4 = load b64, ptr %i.h, align 8                ; 2 uses
+  %.cast = bitcast b64 %4 to i64                  ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = load ptr, ptr %i.i, align 8              ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.l = load i64, ptr %i.k, align 8              ; 2 uses
-  %.val.cast = inttoptr i64 %4 to ptr             ; 3 uses
+  %.val.cast = bitcast b64 %4 to ptr              ; 3 uses
   %.val17.cast = ptrtoint ptr %i.j to i64         ; 5 uses
   br i1 %i.g, label %.lr.ph.split.us, label %.lr.ph.split
 
@@ -418,7 +420,7 @@ _RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_
   %.val.i = load ptr, ptr %i.x, align 8, !noalias !441, !nonnull !14, !noundef !14 ; 3 uses
   %i.y = getelementptr i8, ptr %.sroa.0.030, i64 16
   %.val3.i = load i64, ptr %i.y, align 8, !noalias !441, !noundef !14 ; 7 uses
-  %i.z = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.f, i64 noundef %4), !noalias !443
+  %i.z = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.f, i64 noundef %.cast), !noalias !443
   br i1 %i.z, label %bb.e, label %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25
 
 ._crit_edge:                                      ; preds = %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25, %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread25.us, %bb.a
@@ -429,8 +431,8 @@ bb.d:                                             ; preds = %bb.i, %bb.m, %._cri
   ret void
 
 bb.e:                                             ; preds = %.lr.ph.split
-  %i.aa = sub nuw i64 %.val3.i, %4                ; 2 uses
-  %i.ab = getelementptr inbounds nuw i8, ptr %.val.i, i64 %4 ; 2 uses
+  %i.aa = sub nuw i64 %.val3.i, %.cast            ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %.val.i, i64 %.cast ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !444
   store i32 46, ptr %i.a, align 4, !noalias !444
   %i.ac = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ab, i64 noundef %i.aa, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 1), !noalias !443
@@ -540,12 +542,13 @@ bb.a:
   %i.h = load ptr, ptr %1, align 8, !noundef !14  ; 2 uses
   %i.i = icmp eq ptr %i.h, null
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %3 = load i64, ptr %i.j, align 8                ; 4 uses
+  %3 = load b64, ptr %i.j, align 8                ; 2 uses
+  %.cast = bitcast b64 %3 to i64                  ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.l = load ptr, ptr %i.k, align 8              ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.n = load i64, ptr %i.m, align 8              ; 2 uses
-  %.val.cast = inttoptr i64 %3 to ptr             ; 3 uses
+  %.val.cast = bitcast b64 %3 to ptr              ; 3 uses
   %.val17.cast = ptrtoint ptr %i.l to i64         ; 5 uses
   br i1 %i.i, label %.lr.ph.split.us, label %.lr.ph.split
 
@@ -588,7 +591,7 @@ _RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_
   %.val.i = load ptr, ptr %i.aa, align 8, !nonnull !14, !noundef !14 ; 3 uses
   %i.ab = getelementptr i8, ptr %i.z, i64 16
   %.val3.i = load i64, ptr %i.ab, align 8, !noundef !14 ; 8 uses
-  %i.ac = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, i64 noundef %3), !noalias !454
+  %i.ac = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %.val.i, i64 noundef %.val3.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.h, i64 noundef %.cast), !noalias !454
   br i1 %i.ac, label %bb.e, label %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread24
 
 ._crit_edge:                                      ; preds = %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread24, %_RNvMs_NtNtNtCsEhZmuQNqkz_11ruff_linter5rules19flake8_tidy_imports8matchersNtB4_17MatchNameOrParent8is_match.exit.thread24.us, %bb.a
@@ -600,8 +603,8 @@ bb.d:                                             ; preds = %bb.j, %._crit_edge
   ret void
 
 bb.e:                                             ; preds = %.lr.ph.split
-  %i.ad = sub nuw i64 %.val3.i, %3                ; 2 uses
-  %i.ae = getelementptr inbounds nuw i8, ptr %.val.i, i64 %3 ; 2 uses
+  %i.ad = sub nuw i64 %.val3.i, %.cast            ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %.val.i, i64 %.cast ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !455
   store i32 46, ptr %i.a, align 4, !noalias !455
   %i.af = call noundef zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core5sliceSh11starts_withCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ae, i64 noundef %i.ad, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.a, i64 noundef 1), !noalias !454

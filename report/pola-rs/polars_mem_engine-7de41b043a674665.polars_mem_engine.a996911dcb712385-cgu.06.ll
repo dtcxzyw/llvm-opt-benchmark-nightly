@@ -174,12 +174,13 @@ bb.q:                                             ; preds = %bb.n
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.aw = load ptr, ptr %i.av, align 8, !nonnull !1646
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %5 = load i64, ptr %i.ax, align 8               ; 2 uses
+  %5 = load b64, ptr %i.ax, align 8               ; 2 uses
+  %.cast = bitcast b64 %5 to i64
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.az = load ptr, ptr %i.ay, align 8, !nonnull !1646
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.bb = load i64, ptr %i.ba, align 8
-  %.cast = inttoptr i64 %5 to ptr
+  %.cast109 = bitcast b64 %5 to ptr
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.bd = load i64, ptr %i.bc, align 8
   %.sroa.10.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -198,14 +199,14 @@ bb.r:                                             ; preds = %bb.ae, %.lr.ph
 bb.s:                                             ; preds = %bb.r
   %i.bf = icmp ult i64 %.sroa.7.0107, %i.bd, !dbg !1958
   call void @llvm.assume(i1 %i.bf), !dbg !1959
-  %i.bg = getelementptr inbounds nuw [8 x i8], ptr %.cast, i64 %.sroa.7.0107, !dbg !1960
+  %i.bg = getelementptr inbounds nuw [8 x i8], ptr %.cast109, i64 %.sroa.7.0107, !dbg !1960
   %.sroa.05.0.copyload.i = load i64, ptr %i.bg, align 4, !dbg !1961, !noalias !1895 ; 2 uses
   %.sroa.784.sroa.0.0.extract.trunc = trunc i64 %.sroa.05.0.copyload.i to i32, !dbg !1962
   %.sroa.784.sroa.7.0.extract.shift = and i64 %.sroa.05.0.copyload.i, -4294967296, !dbg !1963
   br label %bb.u, !dbg !1964
 
 bb.t:                                             ; preds = %bb.r
-  %i.bh = icmp ult i64 %.sroa.7.0107, %5, !dbg !1965
+  %i.bh = icmp ult i64 %.sroa.7.0107, %.cast, !dbg !1965
   call void @llvm.assume(i1 %i.bh), !dbg !1966
   %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.aw, i64 %.sroa.7.0107, !dbg !1967
   %i.bj = load i32, ptr %i.bi, align 4, !dbg !1968, !noalias !1895, !noundef !1646
@@ -586,12 +587,13 @@ bb.q:                                             ; preds = %bb.n
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.aw = load ptr, ptr %i.av, align 8, !nonnull !1646
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %5 = load i64, ptr %i.ax, align 8               ; 2 uses
+  %5 = load b64, ptr %i.ax, align 8               ; 2 uses
+  %.cast = bitcast b64 %5 to i64
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.az = load ptr, ptr %i.ay, align 8, !nonnull !1646
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.bb = load i64, ptr %i.ba, align 8
-  %.cast = inttoptr i64 %5 to ptr
+  %.cast109 = bitcast b64 %5 to ptr
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.bd = load i64, ptr %i.bc, align 8
   %.sroa.10.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -610,14 +612,14 @@ bb.r:                                             ; preds = %bb.ae, %.lr.ph
 bb.s:                                             ; preds = %bb.r
   %i.bf = icmp ult i64 %.sroa.7.0107, %i.bd, !dbg !2185
   call void @llvm.assume(i1 %i.bf), !dbg !2186
-  %i.bg = getelementptr inbounds nuw [8 x i8], ptr %.cast, i64 %.sroa.7.0107, !dbg !2187
+  %i.bg = getelementptr inbounds nuw [8 x i8], ptr %.cast109, i64 %.sroa.7.0107, !dbg !2187
   %.sroa.05.0.copyload.i = load i64, ptr %i.bg, align 4, !dbg !2188, !noalias !2122 ; 2 uses
   %.sroa.784.sroa.0.0.extract.trunc = trunc i64 %.sroa.05.0.copyload.i to i32, !dbg !2189
   %.sroa.784.sroa.7.0.extract.shift = and i64 %.sroa.05.0.copyload.i, -4294967296, !dbg !2190
   br label %bb.u, !dbg !2191
 
 bb.t:                                             ; preds = %bb.r
-  %i.bh = icmp ult i64 %.sroa.7.0107, %5, !dbg !2192
+  %i.bh = icmp ult i64 %.sroa.7.0107, %.cast, !dbg !2192
   call void @llvm.assume(i1 %i.bh), !dbg !2193
   %i.bi = getelementptr inbounds nuw [4 x i8], ptr %i.aw, i64 %.sroa.7.0107, !dbg !2194
   %i.bj = load i32, ptr %i.bi, align 4, !dbg !2195, !noalias !2122, !noundef !1646
@@ -1020,12 +1022,13 @@ bb.y:                                             ; preds = %bb.v
   %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.bg = load ptr, ptr %i.bf, align 8, !nonnull !1646
   %i.bh = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %5 = load i64, ptr %i.bh, align 8               ; 2 uses
+  %5 = load b64, ptr %i.bh, align 8               ; 2 uses
+  %.cast = bitcast b64 %5 to i64
   %i.bi = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.bj = load ptr, ptr %i.bi, align 8, !nonnull !1646
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.bl = load i64, ptr %i.bk, align 8
-  %.cast = inttoptr i64 %5 to ptr
+  %.cast108 = bitcast b64 %5 to ptr
   %i.bm = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.bn = load i64, ptr %i.bm, align 8
   %.sroa.10.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -1044,14 +1047,14 @@ bb.z:                                             ; preds = %bb.am, %.lr.ph
 bb.aa:                                            ; preds = %bb.z
   %i.bp = icmp ult i64 %.sroa.7.0106, %i.bn, !dbg !2504
   call void @llvm.assume(i1 %i.bp), !dbg !2505
-  %i.bq = getelementptr inbounds nuw [8 x i8], ptr %.cast, i64 %.sroa.7.0106, !dbg !2506
+  %i.bq = getelementptr inbounds nuw [8 x i8], ptr %.cast108, i64 %.sroa.7.0106, !dbg !2506
   %.sroa.05.0.copyload.i = load i64, ptr %i.bq, align 4, !dbg !2507, !noalias !2421 ; 2 uses
   %.sroa.783.sroa.0.0.extract.trunc = trunc i64 %.sroa.05.0.copyload.i to i32, !dbg !2508
   %.sroa.783.sroa.7.0.extract.shift = and i64 %.sroa.05.0.copyload.i, -4294967296, !dbg !2509
   br label %bb.ac, !dbg !2510
 
 bb.ab:                                            ; preds = %bb.z
-  %i.br = icmp ult i64 %.sroa.7.0106, %5, !dbg !2511
+  %i.br = icmp ult i64 %.sroa.7.0106, %.cast, !dbg !2511
   call void @llvm.assume(i1 %i.br), !dbg !2512
   %i.bs = getelementptr inbounds nuw [4 x i8], ptr %i.bg, i64 %.sroa.7.0106, !dbg !2513
   %i.bt = load i32, ptr %i.bs, align 4, !dbg !2514, !noalias !2421, !noundef !1646

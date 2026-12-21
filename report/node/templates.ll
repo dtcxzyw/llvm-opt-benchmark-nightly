@@ -202,9 +202,11 @@ _ZN2v88internal8JSObject17FastPropertyAtPutENS0_10FieldIndexENS0_6TaggedINS0_6Ob
   %.sroa.0180.0326 = phi ptr [ %.sroa.0180.1.ph, %bb.ah ], [ %i.hf, %.critedge129 ] ; 2 uses
   %i.hk = load ptr, ptr %2, align 8
   %i.hl = getelementptr inbounds nuw [8 x i8], ptr %i.hk, i64 %indvars.iv334
-  %4 = load i64, ptr %i.hl, align 8               ; 2 uses
-  %i.hm = inttoptr i64 %4 to ptr                  ; 2 uses
-  %.not319 = icmp eq i64 %4, 0
+  %4 = load b64, ptr %i.hl, align 8               ; 2 uses
+  %.cast = bitcast b64 %4 to i64
+  %i.hm = inttoptr i64 %.cast to ptr              ; 2 uses
+  %.cast319 = bitcast b64 %4 to ptr
+  %.not319 = icmp eq ptr %.cast319, null
   br i1 %.not319, label %bb.ah, label %bb.ae
 
 bb.ae:                                            ; preds = %.lr.ph329
@@ -230,7 +232,7 @@ _ZN2v88internal6HandleINS0_6ObjectEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit: ; p
   %i.hz = inttoptr i64 %i.hy to ptr
   store ptr %i.hz, ptr %i.g, align 8
   store i64 %i.hs, ptr %.0.i.i151, align 8
-  %i.ia = call ptr @_ZN2v88internal3Map24TransitionToDataPropertyEPNS0_7IsolateENS0_12DirectHandleIS1_EENS4_INS0_4NameEEENS4_INS0_6ObjectEEENS0_18PropertyAttributesENS0_17PropertyConstnessENS0_11StoreOriginE(ptr noundef nonnull %i.b, ptr %.sroa.0180.0326, ptr nonnull %.0.i.i151, ptr nonnull %i.hm, i32 noundef 0, i32 noundef 1, i32 noundef 1) #9 ; 4 uses
+  %i.ia = call ptr @_ZN2v88internal3Map24TransitionToDataPropertyEPNS0_7IsolateENS0_12DirectHandleIS1_EENS4_INS0_4NameEEENS4_INS0_6ObjectEEENS0_18PropertyAttributesENS0_17PropertyConstnessENS0_11StoreOriginE(ptr noundef nonnull %i.b, ptr %.sroa.0180.0326, ptr nonnull %.0.i.i151, ptr %i.hm, i32 noundef 0, i32 noundef 1, i32 noundef 1) #9 ; 4 uses
   %i.ib = load i64, ptr %i.ia, align 8
   %i.ic = add i64 %i.ib, 15
   %i.id = inttoptr i64 %i.ic to ptr
@@ -428,9 +430,11 @@ _ZN2v88internal10JSReceiver26set_raw_properties_or_hashENS0_6TaggedINS0_6ObjectE
   %.sroa.041.058 = phi ptr [ %.sroa.041.1, %bb.k ], [ %.0.i.i, %_ZN2v88internal6HandleINS0_6ObjectEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit ] ; 2 uses
   %i.ax = load ptr, ptr %2, align 8
   %i.ay = getelementptr inbounds nuw [8 x i8], ptr %i.ax, i64 %indvars.iv
-  %4 = load i64, ptr %i.ay, align 8               ; 2 uses
-  %i.az = inttoptr i64 %4 to ptr
-  %.not = icmp eq i64 %4, 0
+  %4 = load b64, ptr %i.ay, align 8               ; 2 uses
+  %.cast = bitcast b64 %4 to i64
+  %i.az = inttoptr i64 %.cast to ptr
+  %.cast58 = bitcast b64 %4 to ptr
+  %.not = icmp eq ptr %.cast58, null
   br i1 %.not, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph
@@ -456,7 +460,7 @@ _ZN2v88internal6HandleINS0_6ObjectEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit28: ;
   %i.bm = inttoptr i64 %i.bl to ptr
   store ptr %i.bm, ptr %i.k, align 8
   store i64 %i.bf, ptr %.0.i.i27, align 8
-  %i.bn = tail call ptr @_ZN2v88internal18BaseNameDictionaryINS0_14NameDictionaryENS0_19NameDictionaryShapeEE3AddINS0_6HandleEQsr3stdE16is_convertible_vITL0__IT_ENS0_12DirectHandleIS8_EEEEET_IS2_EPNS0_7IsolateESD_NSA_INS0_4NameEEENSA_INS0_6ObjectEEENS0_15PropertyDetailsEPNS0_13InternalIndexE(ptr noundef nonnull %0, ptr %.sroa.041.058, ptr nonnull %.0.i.i27, ptr nonnull %i.az, i32 0, ptr noundef null) #9
+  %i.bn = tail call ptr @_ZN2v88internal18BaseNameDictionaryINS0_14NameDictionaryENS0_19NameDictionaryShapeEE3AddINS0_6HandleEQsr3stdE16is_convertible_vITL0__IT_ENS0_12DirectHandleIS8_EEEEET_IS2_EPNS0_7IsolateESD_NSA_INS0_4NameEEENSA_INS0_6ObjectEEENS0_15PropertyDetailsEPNS0_13InternalIndexE(ptr noundef nonnull %0, ptr %.sroa.041.058, ptr nonnull %.0.i.i27, ptr %i.az, i32 0, ptr noundef null) #9
   %.pre = load i64, ptr %i.af, align 8
   br label %bb.k
 

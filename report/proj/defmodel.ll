@@ -205,8 +205,8 @@ bb.aw:                                            ; preds = %bb.aq, %bb.aj
   br i1 %.not.i.i.i17.i, label %_ZNSt8_Rb_treeIPKN5osgeo4proj16GenericShiftGridESt4pairIKS4_St10unique_ptrIN12_GLOBAL__N_14GridESt14default_deleteIS9_EEESt10_Select1stISD_ESt4lessIS4_ESaISD_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISD_E.exit.i.i.i.i.i, label %.thread.i.i.i.i
 
 .thread.i.i.i.i:                                  ; preds = %bb.aw, %bb.av, %._crit_edge.thread.i54.i.i.i.i.i, %bb.as, %bb.ao, %._crit_edge.thread.i33.i.i.i.i.i, %bb.al, %bb.ah, %._crit_edge.thread.i.i.i.i.i.i, %bb.ae
-  %.sroa.12.2.i20.i.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i.i, %bb.aw ], [ %.010.lcssa19.i25.i.i.i.i.i, %bb.ao ], [ %.010.lcssa19.i.i.i.i.i.i, %bb.ah ], [ %spec.select22.i.i.i.i.i, %bb.al ], [ %.010.lcssa20.i55.i.i.i.i.i, %._crit_edge.thread.i54.i.i.i.i.i ], [ %.010.lcssa20.i34.i.i.i.i.i, %._crit_edge.thread.i33.i.i.i.i.i ], [ %.010.lcssa20.i.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i.i ], [ %spec.select24.i.i.i.i.i, %bb.as ], [ %i.gs, %bb.ae ], [ %.010.lcssa19.i46.i.i.i.i.i, %bb.av ] ; 3 uses
-  %.sroa.021.2.i19.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %bb.aw ], [ null, %bb.ao ], [ null, %bb.ah ], [ %spec.select.i.i.i.i.i, %bb.al ], [ null, %._crit_edge.thread.i54.i.i.i.i.i ], [ null, %._crit_edge.thread.i33.i.i.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i.i.i ], [ %spec.select23.i.i.i.i.i, %bb.as ], [ null, %bb.ae ], [ null, %bb.av ]
+  %.sroa.12.2.i20.i.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i.i, %bb.aw ], [ %.010.lcssa19.i25.i.i.i.i.i, %bb.ao ], [ %.010.lcssa19.i.i.i.i.i.i, %bb.ah ], [ %i.gs, %bb.ae ], [ %.010.lcssa20.i55.i.i.i.i.i, %._crit_edge.thread.i54.i.i.i.i.i ], [ %spec.select24.i.i.i.i.i, %bb.as ], [ %spec.select22.i.i.i.i.i, %bb.al ], [ %.010.lcssa20.i34.i.i.i.i.i, %._crit_edge.thread.i33.i.i.i.i.i ], [ %.010.lcssa20.i.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i.i ], [ %.010.lcssa19.i46.i.i.i.i.i, %bb.av ] ; 3 uses
+  %.sroa.021.2.i19.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %bb.aw ], [ null, %bb.ao ], [ null, %bb.ah ], [ null, %bb.ae ], [ null, %._crit_edge.thread.i54.i.i.i.i.i ], [ %spec.select23.i.i.i.i.i, %bb.as ], [ %spec.select.i.i.i.i.i, %bb.al ], [ null, %._crit_edge.thread.i33.i.i.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i.i.i ], [ null, %bb.av ]
   %.not.i.i9.i.i.i.i = icmp ne ptr %.sroa.021.2.i19.i.i.i.i, null
   %i.ip = icmp eq ptr %.sroa.12.2.i20.i.i.i.i, %i.ff
   %or.cond.i.i.i.i.i.i = select i1 %.not.i.i9.i.i.i.i, i1 true, i1 %i.ip
@@ -228,7 +228,7 @@ bb.ay:                                            ; preds = %bb.ax, %.thread.i.i
   br label %_ZN12_GLOBAL__N_17GridSet6gridAtEdd.exit
 
 _ZNSt8_Rb_treeIPKN5osgeo4proj16GenericShiftGridESt4pairIKS4_St10unique_ptrIN12_GLOBAL__N_14GridESt14default_deleteIS9_EEESt10_Select1stISD_ESt4lessIS4_ESaISD_EE12_M_drop_nodeEPSt13_Rb_tree_nodeISD_E.exit.i.i.i.i.i: ; preds = %bb.aw, %bb.av, %bb.ap, %bb.ao, %bb.ah
-  %.sroa.011.0.ph.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %bb.aw ], [ %.sroa.01.0.i26.i.i.i.i.i, %bb.ao ], [ %.sroa.01.0.i.i.i.i.i.i, %bb.ah ], [ %.sroa.01.0.i47.i.i.i.i.i, %bb.av ], [ %.08.lcssa.i.i.i20.i.i, %bb.ap ]
+  %.sroa.011.0.ph.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %bb.aw ], [ %.sroa.01.0.i.i.i.i.i.i, %bb.ah ], [ %.sroa.01.0.i47.i.i.i.i.i, %bb.av ], [ %.sroa.01.0.i26.i.i.i.i.i, %bb.ao ], [ %.08.lcssa.i.i.i20.i.i, %bb.ap ]
   call void @_ZdlPvm(ptr noundef nonnull %i.fn, i64 noundef 72) #38
   call void @_ZdlPvm(ptr noundef nonnull %i.gn, i64 noundef 48) #38
   br label %_ZN12_GLOBAL__N_17GridSet6gridAtEdd.exit
@@ -631,8 +631,8 @@ bb.v:                                             ; preds = %bb.p, %bb.i
   br i1 %.not.i.i, label %.thread25.i.i, label %.thread.i.i
 
 .thread.i.i:                                      ; preds = %bb.v, %bb.u, %._crit_edge.thread.i54.i.i.i, %bb.r, %bb.n, %._crit_edge.thread.i33.i.i.i, %bb.k, %bb.g, %._crit_edge.thread.i.i.i.i, %bb.d
-  %.sroa.12.2.i22.i.i = phi ptr [ %.sroa.12.2.i.i.i, %bb.v ], [ %.010.lcssa19.i25.i.i.i, %bb.n ], [ %.010.lcssa19.i.i.i.i, %bb.g ], [ %spec.select22.i.i.i, %bb.k ], [ %.010.lcssa20.i55.i.i.i, %._crit_edge.thread.i54.i.i.i ], [ %.010.lcssa20.i34.i.i.i, %._crit_edge.thread.i33.i.i.i ], [ %.010.lcssa20.i.i.i.i, %._crit_edge.thread.i.i.i.i ], [ %spec.select24.i.i.i, %bb.r ], [ %i.r, %bb.d ], [ %.010.lcssa19.i46.i.i.i, %bb.u ] ; 3 uses
-  %.sroa.021.2.i21.i.i = phi ptr [ %.sroa.021.2.i.i.i, %bb.v ], [ null, %bb.n ], [ null, %bb.g ], [ %spec.select.i.i.i, %bb.k ], [ null, %._crit_edge.thread.i54.i.i.i ], [ null, %._crit_edge.thread.i33.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i ], [ %spec.select23.i.i.i, %bb.r ], [ null, %bb.d ], [ null, %bb.u ]
+  %.sroa.12.2.i22.i.i = phi ptr [ %.sroa.12.2.i.i.i, %bb.v ], [ %.010.lcssa19.i25.i.i.i, %bb.n ], [ %.010.lcssa19.i.i.i.i, %bb.g ], [ %i.r, %bb.d ], [ %.010.lcssa20.i55.i.i.i, %._crit_edge.thread.i54.i.i.i ], [ %spec.select24.i.i.i, %bb.r ], [ %spec.select22.i.i.i, %bb.k ], [ %.010.lcssa20.i34.i.i.i, %._crit_edge.thread.i33.i.i.i ], [ %.010.lcssa20.i.i.i.i, %._crit_edge.thread.i.i.i.i ], [ %.010.lcssa19.i46.i.i.i, %bb.u ] ; 3 uses
+  %.sroa.021.2.i21.i.i = phi ptr [ %.sroa.021.2.i.i.i, %bb.v ], [ null, %bb.n ], [ null, %bb.g ], [ null, %bb.d ], [ null, %._crit_edge.thread.i54.i.i.i ], [ %spec.select23.i.i.i, %bb.r ], [ %spec.select.i.i.i, %bb.k ], [ null, %._crit_edge.thread.i33.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i ], [ null, %bb.u ]
   %.not.i.i9.i.i = icmp ne ptr %.sroa.021.2.i21.i.i, null
   %i.bo = icmp eq ptr %.sroa.12.2.i22.i.i, %i.b
   %or.cond.i.i.i.i = select i1 %.not.i.i9.i.i, i1 true, i1 %i.bo
@@ -654,7 +654,7 @@ bb.x:                                             ; preds = %bb.w, %.thread.i.i
   br label %_ZNSt3mapIPKN12_GLOBAL__N_14GridEN16DeformationModel6GridExIS1_EESt4lessIS3_ESaISt4pairIKS3_S6_EEE12emplace_hintIJS9_IS3_S6_EEEESt17_Rb_tree_iteratorISB_ESt23_Rb_tree_const_iteratorISB_EDpOT_.exit
 
 .thread25.i.i:                                    ; preds = %bb.v, %bb.u, %bb.o, %bb.n, %bb.g
-  %.sroa.013.0.ph.i.i = phi ptr [ %.sroa.021.2.i.i.i, %bb.v ], [ %.sroa.01.0.i26.i.i.i, %bb.n ], [ %.sroa.01.0.i.i.i.i, %bb.g ], [ %.sroa.01.0.i47.i.i.i, %bb.u ], [ %.08.lcssa.i.i.i20, %bb.o ]
+  %.sroa.013.0.ph.i.i = phi ptr [ %.sroa.021.2.i.i.i, %bb.v ], [ %.sroa.01.0.i.i.i.i, %bb.g ], [ %.sroa.01.0.i47.i.i.i, %bb.u ], [ %.sroa.01.0.i26.i.i.i, %bb.n ], [ %.08.lcssa.i.i.i20, %bb.o ]
   tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef 224) #38
   br label %_ZNSt3mapIPKN12_GLOBAL__N_14GridEN16DeformationModel6GridExIS1_EESt4lessIS3_ESaISt4pairIKS3_S6_EEE12emplace_hintIJS9_IS3_S6_EEEESt17_Rb_tree_iteratorISB_ESt23_Rb_tree_const_iteratorISB_EDpOT_.exit
 
@@ -1057,9 +1057,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessIvEclIRK
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %1, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

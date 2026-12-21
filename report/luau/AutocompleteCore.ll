@@ -205,24 +205,24 @@ bb.bl:                                            ; preds = %.noexc225
   br i1 %i.qv, label %_ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i, label %_ZN4LuauL22getParenRecommendationEPKNS_4TypeERKSt6vectorIPNS_7AstNodeESaIS5_EENS_15TypeCorrectKindE.exit
 
 _ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i: ; preds = %bb.bl
-  %.val.i.i = load ptr, ptr %1, align 8
-  %.val16.i.i = load ptr, ptr %i.n, align 8, !tbaa !143, !noalias !585 ; 3 uses
-  %35 = load i32, ptr @_ZN4Luau7AstRttiINS_12AstExprLocalEE5valueE, align 4
-  %36 = load i32, ptr @_ZN4Luau7AstRttiINS_13AstExprGlobalEE5valueE, align 4
+  %.val.i.i = load ptr, ptr %1, align 8           ; 3 uses
+  %.val16.i.i = load ptr, ptr %i.n, align 8, !tbaa !143, !noalias !585 ; 4 uses
+  %.not1620.i.i = icmp eq ptr %.val16.i.i, %.val.i.i
   %i.qw = load i32, ptr @_ZN4Luau7AstRttiINS_16AstExprIndexNameEE5valueE, align 4 ; 2 uses
+  br i1 %.not1620.i.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i, label %.critedge2.i.i.a
+
+.critedge2.i.i.a:                                 ; preds = %_ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i
+  %35 = load i32, ptr @_ZN4Luau7AstRttiINS_12AstExprLocalEE5valueE, align 4, !tbaa !29
+  %36 = load i32, ptr @_ZN4Luau7AstRttiINS_13AstExprGlobalEE5valueE, align 4
   %37 = load i32, ptr @_ZN4Luau7AstRttiINS_16AstExprIndexExprEE5valueE, align 4
-  br label %.critedge2.i.i.a
+  br label %bb.bm
 
-.critedge2.i.i.a:                                 ; preds = %bb.bm, %_ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i
-  %.sroa.05.0.i.i = phi ptr [ %.val16.i.i, %_ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i ], [ %i.qx, %bb.bm ] ; 4 uses
-  %.not16.i.i = icmp eq ptr %.sroa.05.0.i.i, %.val.i.i
-  br i1 %.not16.i.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i, label %bb.bm
-
-bb.bm:                                            ; preds = %.critedge2.i.i.a
-  %i.qx = getelementptr inbounds i8, ptr %.sroa.05.0.i.i, i64 -8 ; 2 uses
-  %i.qy = load ptr, ptr %i.qx, align 8, !tbaa !148 ; 2 uses
+bb.bm:                                            ; preds = %.critedge2.i.i, %.critedge2.i.i.a
+  %.sroa.05.0.in21.i.i = phi ptr [ %.val16.i.i, %.critedge2.i.i.a ], [ %i.qx, %.critedge2.i.i ] ; 2 uses
+  %i.qx = getelementptr inbounds i8, ptr %.sroa.05.0.in21.i.i, i64 -8 ; 4 uses
+  %i.qy = load ptr, ptr %i.qx, align 8, !tbaa !148
   %i.qz = getelementptr inbounds nuw i8, ptr %i.qy, i64 8
-  %i.ra = load i32, ptr %i.qz, align 8, !tbaa !152 ; 5 uses
+  %i.ra = load i32, ptr %i.qz, align 8, !tbaa !152 ; 4 uses
   %i.rb = icmp eq i32 %i.ra, %35
   %i.rc = icmp eq i32 %i.ra, %36
   %or.cond.i.i = select i1 %i.rb, i1 true, i1 %i.rc
@@ -230,23 +230,38 @@ bb.bm:                                            ; preds = %.critedge2.i.i.a
   %or.cond13.i.i = select i1 %or.cond.i.i, i1 true, i1 %i.rd
   %i.re = icmp eq i32 %i.ra, %37
   %or.cond15.i.i = select i1 %or.cond13.i.i, i1 true, i1 %i.re
-  br i1 %or.cond15.i.i, label %.critedge2.i.i.a, label %.critedge.i.i.a, !llvm.loop !10
+  br i1 %or.cond15.i.i, label %.critedge2.i.i, label %.critedge.i.i
 
-.critedge.i.i.a:                                  ; preds = %bb.bm
-  %38 = icmp ne ptr %.sroa.05.0.i.i, %.val16.i.i
-  %i.rf = load i32, ptr @_ZN4Luau7AstRttiINS_11AstExprCallEE5valueE, align 4
-  %i.rg = icmp eq i32 %i.ra, %i.rf
-  %or.cond.i536 = select i1 %38, i1 %i.rg, i1 false
-  br i1 %or.cond.i536, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i
+.critedge2.i.i:                                   ; preds = %bb.bm
+  %.not16.i.i = icmp eq ptr %i.qx, %.val.i.i
+  br i1 %.not16.i.i, label %.critedge.i.i, label %bb.bm, !llvm.loop !10
+
+.critedge.i.i:                                    ; preds = %.critedge2.i.i, %bb.bm
+  %.sroa.05.0.in.lcssa.i.i = phi ptr [ %.sroa.05.0.in21.i.i, %bb.bm ], [ %i.qx, %.critedge2.i.i ] ; 4 uses
+  %38 = icmp eq ptr %.sroa.05.0.in.lcssa.i.i, %.val.i.i
+  %39 = icmp eq ptr %.sroa.05.0.in.lcssa.i.i, %.val16.i.i
+  %or.cond19.i.i = or i1 %38, %39
+  br i1 %or.cond19.i.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i, label %.critedge.i.i.a
+
+.critedge.i.i.a:                                  ; preds = %.critedge.i.i
+  %40 = getelementptr inbounds i8, ptr %.sroa.05.0.in.lcssa.i.i, i64 -8
+  %41 = load ptr, ptr %40, align 8, !tbaa !148    ; 3 uses
+  %42 = getelementptr inbounds nuw i8, ptr %41, i64 8
+  %43 = load i32, ptr %42, align 8, !tbaa !152
+  %i.rf = load i32, ptr @_ZN4Luau7AstRttiINS_11AstExprCallEE5valueE, align 4, !tbaa !29
+  %i.rg = icmp eq i32 %43, %i.rf
+  %.not17.i.i = icmp ne ptr %41, null
+  %.not.not.i.i = and i1 %.not17.i.i, %i.rg
+  br i1 %.not.not.i.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i
 
 _ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.i: ; preds = %.critedge.i.i.a
-  %i.rh = getelementptr inbounds nuw i8, ptr %i.qy, i64 32
+  %i.rh = getelementptr inbounds nuw i8, ptr %41, i64 32
   %i.ri = load ptr, ptr %i.rh, align 8, !tbaa !297
-  %i.rj = load ptr, ptr %.sroa.05.0.i.i, align 8, !tbaa !148
+  %i.rj = load ptr, ptr %.sroa.05.0.in.lcssa.i.i, align 8, !tbaa !148
   %i.rk = icmp eq ptr %i.ri, %i.rj
   br i1 %i.rk, label %.noexc226, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i
 
-_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i: ; preds = %.critedge2.i.i.a, %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.i, %.critedge.i.i.a
+_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread.i: ; preds = %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.i, %.critedge.i.i.a, %.critedge.i.i, %_ZN4Luau3getINS_12FunctionTypeEEEPKT_PKNS_4TypeE.exit.i.i
   %i.rl = getelementptr inbounds i8, ptr %.val16.i.i, i64 -8
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !148 ; 3 uses
   %i.rn = getelementptr inbounds nuw i8, ptr %i.rm, i64 8
@@ -649,22 +664,22 @@ _ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_St10shared_ptrINS0_14NormalizedTypeE
 define internal fastcc noundef range(i32 0, 3) i32 @_ZN4LuauL29getParenRecommendationForFuncEPKNS_12FunctionTypeERKSt6vectorIPNS_7AstNodeESaIS5_EE(ptr nofree noundef nonnull readonly captures(none) %0, ptr nofree readnone captures(address) %.0.val, ptr nofree readonly captures(address) %.8.val) unnamed_addr #6 personality ptr @__gxx_personality_v0 {
 bb.a:
   %1 = alloca %"struct.std::pair.502", align 8    ; 12 uses
-  %2 = load i32, ptr @_ZN4Luau7AstRttiINS_12AstExprLocalEE5valueE, align 4
-  %3 = load i32, ptr @_ZN4Luau7AstRttiINS_13AstExprGlobalEE5valueE, align 4
+  %.not1620.i = icmp eq ptr %.8.val, %.0.val
   %i.a = load i32, ptr @_ZN4Luau7AstRttiINS_16AstExprIndexNameEE5valueE, align 4 ; 2 uses
+  br i1 %.not1620.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread, label %.critedge2.i.a
+
+.critedge2.i.a:                                   ; preds = %bb.a
+  %2 = load i32, ptr @_ZN4Luau7AstRttiINS_12AstExprLocalEE5valueE, align 4, !tbaa !29
+  %3 = load i32, ptr @_ZN4Luau7AstRttiINS_13AstExprGlobalEE5valueE, align 4
   %4 = load i32, ptr @_ZN4Luau7AstRttiINS_16AstExprIndexExprEE5valueE, align 4
-  br label %.critedge2.i.a
+  br label %bb.b
 
-.critedge2.i.a:                                   ; preds = %bb.b, %bb.a
-  %.sroa.05.0.i = phi ptr [ %.8.val, %bb.a ], [ %i.b, %bb.b ] ; 4 uses
-  %.not16.i = icmp eq ptr %.sroa.05.0.i, %.0.val
-  br i1 %.not16.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread, label %bb.b
-
-bb.b:                                             ; preds = %.critedge2.i.a
-  %i.b = getelementptr inbounds i8, ptr %.sroa.05.0.i, i64 -8 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !148  ; 2 uses
+bb.b:                                             ; preds = %.critedge2.i, %.critedge2.i.a
+  %.sroa.05.0.in21.i = phi ptr [ %.8.val, %.critedge2.i.a ], [ %i.b, %.critedge2.i ] ; 2 uses
+  %i.b = getelementptr inbounds i8, ptr %.sroa.05.0.in21.i, i64 -8 ; 4 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !148
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !152  ; 5 uses
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !152  ; 4 uses
   %i.f = icmp eq i32 %i.e, %2
   %i.g = icmp eq i32 %i.e, %3
   %or.cond.i = select i1 %i.f, i1 true, i1 %i.g
@@ -672,23 +687,38 @@ bb.b:                                             ; preds = %.critedge2.i.a
   %or.cond13.i = select i1 %or.cond.i, i1 true, i1 %i.h
   %i.i = icmp eq i32 %i.e, %4
   %or.cond15.i = select i1 %or.cond13.i, i1 true, i1 %i.i
-  br i1 %or.cond15.i, label %.critedge2.i.a, label %.critedge.i.a, !llvm.loop !10
+  br i1 %or.cond15.i, label %.critedge2.i, label %.critedge.i
 
-.critedge.i.a:                                    ; preds = %bb.b
-  %5 = icmp ne ptr %.sroa.05.0.i, %.8.val
-  %i.j = load i32, ptr @_ZN4Luau7AstRttiINS_11AstExprCallEE5valueE, align 4
-  %i.k = icmp eq i32 %i.e, %i.j
-  %or.cond = select i1 %5, i1 %i.k, i1 false
-  br i1 %or.cond, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread
+.critedge2.i:                                     ; preds = %bb.b
+  %.not16.i = icmp eq ptr %i.b, %.0.val
+  br i1 %.not16.i, label %.critedge.i, label %bb.b, !llvm.loop !10
+
+.critedge.i:                                      ; preds = %.critedge2.i, %bb.b
+  %.sroa.05.0.in.lcssa.i = phi ptr [ %.sroa.05.0.in21.i, %bb.b ], [ %i.b, %.critedge2.i ] ; 4 uses
+  %5 = icmp eq ptr %.sroa.05.0.in.lcssa.i, %.0.val
+  %6 = icmp eq ptr %.sroa.05.0.in.lcssa.i, %.8.val
+  %or.cond19.i = or i1 %5, %6
+  br i1 %or.cond19.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread, label %.critedge.i.a
+
+.critedge.i.a:                                    ; preds = %.critedge.i
+  %7 = getelementptr inbounds i8, ptr %.sroa.05.0.in.lcssa.i, i64 -8
+  %8 = load ptr, ptr %7, align 8, !tbaa !148      ; 3 uses
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %10 = load i32, ptr %9, align 8, !tbaa !152
+  %i.j = load i32, ptr @_ZN4Luau7AstRttiINS_11AstExprCallEE5valueE, align 4, !tbaa !29
+  %i.k = icmp eq i32 %10, %i.j
+  %.not17.i = icmp ne ptr %8, null
+  %.not.not.i = and i1 %.not17.i, %i.k
+  br i1 %.not.not.i, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread
 
 _ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit: ; preds = %.critedge.i.a
-  %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 32
+  %i.l = getelementptr inbounds nuw i8, ptr %8, i64 32
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !297
-  %i.n = load ptr, ptr %.sroa.05.0.i, align 8, !tbaa !148
+  %i.n = load ptr, ptr %.sroa.05.0.in.lcssa.i, align 8, !tbaa !148
   %i.o = icmp eq ptr %i.m, %i.n
   br i1 %i.o, label %bb.m, label %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread
 
-_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread: ; preds = %.critedge2.i.a, %.critedge.i.a, %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit
+_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit.thread: ; preds = %bb.a, %.critedge.i.a, %.critedge.i, %_ZN4LuauL16alreadyHasParensERKSt6vectorIPNS_7AstNodeESaIS2_EE.exit
   %i.p = getelementptr inbounds i8, ptr %.8.val, i64 -8
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !148  ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 8

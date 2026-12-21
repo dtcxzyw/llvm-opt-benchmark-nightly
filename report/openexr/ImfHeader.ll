@@ -204,8 +204,8 @@ bb.aa:                                            ; preds = %bb.u, %bb.n
   br i1 %.not.i, label %.thread13.i, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.aa, %bb.z, %._crit_edge.thread.i54.i.i, %bb.w, %bb.s, %._crit_edge.thread.i33.i.i, %bb.p, %bb.l, %._crit_edge.thread.i.i.i, %bb.i
-  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %bb.aa ], [ %.010.lcssa19.i25.i.i, %bb.s ], [ %.010.lcssa19.i.i.i, %bb.l ], [ %spec.select22.i.i, %bb.p ], [ %.010.lcssa20.i55.i.i, %._crit_edge.thread.i54.i.i ], [ %.010.lcssa20.i34.i.i, %._crit_edge.thread.i33.i.i ], [ %.010.lcssa20.i.i.i, %._crit_edge.thread.i.i.i ], [ %spec.select24.i.i, %bb.w ], [ %i.w, %bb.i ], [ %.010.lcssa19.i46.i.i, %bb.z ] ; 3 uses
-  %.sroa.021.2.i9.i = phi ptr [ %.sroa.021.2.i.i, %bb.aa ], [ null, %bb.s ], [ null, %bb.l ], [ %spec.select.i.i, %bb.p ], [ null, %._crit_edge.thread.i54.i.i ], [ null, %._crit_edge.thread.i33.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ %spec.select23.i.i, %bb.w ], [ null, %bb.i ], [ null, %bb.z ]
+  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %bb.aa ], [ %.010.lcssa19.i25.i.i, %bb.s ], [ %.010.lcssa19.i.i.i, %bb.l ], [ %i.w, %bb.i ], [ %.010.lcssa20.i55.i.i, %._crit_edge.thread.i54.i.i ], [ %spec.select24.i.i, %bb.w ], [ %spec.select22.i.i, %bb.p ], [ %.010.lcssa20.i34.i.i, %._crit_edge.thread.i33.i.i ], [ %.010.lcssa20.i.i.i, %._crit_edge.thread.i.i.i ], [ %.010.lcssa19.i46.i.i, %bb.z ] ; 3 uses
+  %.sroa.021.2.i9.i = phi ptr [ %.sroa.021.2.i.i, %bb.aa ], [ null, %bb.s ], [ null, %bb.l ], [ null, %bb.i ], [ null, %._crit_edge.thread.i54.i.i ], [ %spec.select23.i.i, %bb.w ], [ %spec.select.i.i, %bb.p ], [ null, %._crit_edge.thread.i33.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ null, %bb.z ]
   %.not.i.i11.i = icmp ne ptr %.sroa.021.2.i9.i, null
   %i.bt = icmp eq ptr %.sroa.12.2.i10.i, %i.b
   %or.cond.i.i.i = select i1 %.not.i.i11.i, i1 true, i1 %i.bt
@@ -227,7 +227,7 @@ bb.ac:                                            ; preds = %bb.ab, %.thread.i
   br label %_ZNSt8_Rb_treeIPKvSt4pairIKS1_N7Imf_3_412_GLOBAL__N_117CompressionRecordEESt10_Select1stIS7_ESt4lessIS1_ESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOS1_EESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit
 
 .thread13.i:                                      ; preds = %bb.aa, %bb.z, %bb.t, %bb.s, %bb.l
-  %.sroa.01.0.ph.i = phi ptr [ %.sroa.021.2.i.i, %bb.aa ], [ %.sroa.01.0.i26.i.i, %bb.s ], [ %.sroa.01.0.i.i.i, %bb.l ], [ %.sroa.01.0.i47.i.i, %bb.z ], [ %.08.lcssa.i.i.i18, %bb.t ]
+  %.sroa.01.0.ph.i = phi ptr [ %.sroa.021.2.i.i, %bb.aa ], [ %.sroa.01.0.i.i.i, %bb.l ], [ %.sroa.01.0.i47.i.i, %bb.z ], [ %.sroa.01.0.i26.i.i, %bb.s ], [ %.08.lcssa.i.i.i18, %bb.t ]
   tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef 48) #30
   br label %_ZNSt8_Rb_treeIPKvSt4pairIKS1_N7Imf_3_412_GLOBAL__N_117CompressionRecordEESt10_Select1stIS7_ESt4lessIS1_ESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOS1_EESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit
 
@@ -599,9 +599,9 @@ bb.t:                                             ; preds = %bb.s, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bm, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIN7Imf_3_44NameESt4pairIKS1_PNS0_9AttributeEESt10_Select1stIS6_ESt4lessIS1_ESaIS6_EE24_M_get_insert_unique_posERS3_.exit
 
-_ZNSt8_Rb_treeIN7Imf_3_44NameESt4pairIKS1_PNS0_9AttributeEESt10_Select1stIS6_ESt4lessIS1_ESaIS6_EE24_M_get_insert_unique_posERS3_.exit: ; preds = %bb.t, %._crit_edge.thread.i47, %bb.m, %._crit_edge.thread.i27, %bb.f, %._crit_edge.thread.i, %bb.q, %bb.j, %bb.n, %bb.o, %bb.h, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.o ], [ %spec.select, %bb.j ], [ null, %bb.c ], [ %spec.select72, %bb.q ], [ null, %._crit_edge.thread.i ], [ %i.y, %bb.h ], [ %1, %bb.n ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select.i21, %bb.m ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.at, %bb.o ], [ %spec.select71, %bb.j ], [ %i.f, %bb.c ], [ %spec.select73, %bb.q ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.y, %bb.h ], [ null, %bb.n ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select21.i22, %bb.m ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIN7Imf_3_44NameESt4pairIKS1_PNS0_9AttributeEESt10_Select1stIS6_ESt4lessIS1_ESaIS6_EE24_M_get_insert_unique_posERS3_.exit: ; preds = %bb.o, %bb.q, %._crit_edge.thread.i47, %bb.t, %bb.h, %bb.j, %._crit_edge.thread.i27, %bb.m, %bb.f, %._crit_edge.thread.i, %bb.n, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.n ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.f ], [ %spec.select, %bb.j ], [ %i.y, %bb.h ], [ %spec.select.i21, %bb.m ], [ %spec.select72, %bb.q ], [ null, %bb.o ], [ %spec.select.i41, %bb.t ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.n ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.f ], [ %spec.select71, %bb.j ], [ %i.y, %bb.h ], [ %spec.select21.i22, %bb.m ], [ %spec.select73, %bb.q ], [ %i.at, %bb.o ], [ %spec.select21.i42, %bb.t ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

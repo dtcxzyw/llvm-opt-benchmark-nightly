@@ -205,8 +205,9 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.p = load ptr, ptr %i.o, align 8, !nonnull !4
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %1 = load i64, ptr %i.q, align 8                ; 3 uses
-  %.cast = inttoptr i64 %1 to ptr
+  %1 = load b64, ptr %i.q, align 8                ; 2 uses
+  %.cast = bitcast b64 %1 to i64                  ; 2 uses
+  %.cast21 = bitcast b64 %1 to ptr
   %i.r = load i64, ptr %i.k, align 8              ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.t = load i16, ptr %i.s, align 8              ; 2 uses
@@ -222,8 +223,9 @@ bb.a:
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ad = load ptr, ptr %i.ac, align 8, !nonnull !4
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %2 = load i64, ptr %i.ae, align 8               ; 3 uses
-  %.cast21 = inttoptr i64 %2 to ptr
+  %2 = load b64, ptr %i.ae, align 8               ; 2 uses
+  %.cast22 = bitcast b64 %2 to i64                ; 2 uses
+  %.cast23 = bitcast b64 %2 to ptr
   %i.af = load i64, ptr %i.y, align 8             ; 2 uses
   %i.ag = icmp eq i16 %i.c, 0
   br i1 %i.ag, label %_RNvXss_NtCs5JazJsyow1H_14otl_normalizer4gposNtB5_14ResolvedAnchorNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit.thread, label %.lr.ph
@@ -305,7 +307,7 @@ bb.j:                                             ; preds = %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.i, %bb.j
   %.sroa.01.013.i.i.i = phi i64 [ %i.bc, %bb.j ], [ 0, %bb.i ] ; 3 uses
-  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %.cast, i64 %.sroa.01.013.i.i.i
+  %i.bf = getelementptr inbounds nuw [4 x i8], ptr %.cast21, i64 %.sroa.01.013.i.i.i
   %i.bg = getelementptr inbounds nuw [4 x i8], ptr %i.ay, i64 %.sroa.01.013.i.i.i
   %.val10.i.i.i = load i32, ptr %i.bf, align 4, !alias.scope !305, !noalias !307, !noundef !4 ; 2 uses
   %.val11.i.i.i = load i32, ptr %i.bg, align 4, !alias.scope !306, !noalias !307, !noundef !4 ; 2 uses
@@ -335,7 +337,7 @@ bb.m:                                             ; preds = %bb.l
   %i.bu = load i64, ptr %i.bt, align 8, !alias.scope !304, !noundef !4 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !308)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !309)
-  %i.bv = tail call i64 @llvm.umin.i64(i64 range(i64 0, -9223372036854775808) %1, i64 range(i64 0, -9223372036854775808) %i.bu) ; 2 uses
+  %i.bv = tail call i64 @llvm.umin.i64(i64 range(i64 0, -9223372036854775808) %.cast, i64 range(i64 0, -9223372036854775808) %i.bu) ; 2 uses
   %.not.i6.i.i = icmp eq i64 %i.bv, 0
   br i1 %.not.i6.i.i, label %._crit_edge.i14.i.i, label %.lr.ph.i7.i.i
 
@@ -345,7 +347,7 @@ bb.n:                                             ; preds = %.lr.ph.i7.i.i
   br i1 %exitcond.not.i13.i.i, label %._crit_edge.i14.i.i, label %.lr.ph.i7.i.i
 
 ._crit_edge.i14.i.i:                              ; preds = %bb.n, %bb.m
-  %i.bx = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i64(i64 range(i64 0, -9223372036854775808) %1, i64 range(i64 0, -9223372036854775808) %i.bu)
+  %i.bx = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i64(i64 range(i64 0, -9223372036854775808) %.cast, i64 range(i64 0, -9223372036854775808) %i.bu)
   br label %_RNvXsw_NtCs5JazJsyow1H_14otl_normalizer6commonNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit.i
 
 .loopexit.i11.i.i:                                ; preds = %.lr.ph.i7.i.i
@@ -413,7 +415,7 @@ bb.u:                                             ; preds = %.lr.ph.i.i21.i
 
 .lr.ph.i.i21.i:                                   ; preds = %bb.t, %bb.u
   %.sroa.01.013.i.i22.i = phi i64 [ %i.cm, %bb.u ], [ 0, %bb.t ] ; 3 uses
-  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %.cast21, i64 %.sroa.01.013.i.i22.i
+  %i.cp = getelementptr inbounds nuw [4 x i8], ptr %.cast23, i64 %.sroa.01.013.i.i22.i
   %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.ci, i64 %.sroa.01.013.i.i22.i
   %.val10.i.i23.i = load i32, ptr %i.cp, align 4, !alias.scope !312, !noalias !314, !noundef !4 ; 2 uses
   %.val11.i.i24.i = load i32, ptr %i.cq, align 4, !alias.scope !313, !noalias !314, !noundef !4 ; 2 uses
@@ -443,7 +445,7 @@ bb.x:                                             ; preds = %bb.w
   %i.de = load i64, ptr %i.dd, align 8, !alias.scope !311, !noundef !4 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !315)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !316)
-  %i.df = tail call i64 @llvm.umin.i64(i64 range(i64 0, -9223372036854775808) %2, i64 range(i64 0, -9223372036854775808) %i.de) ; 2 uses
+  %i.df = tail call i64 @llvm.umin.i64(i64 range(i64 0, -9223372036854775808) %.cast22, i64 range(i64 0, -9223372036854775808) %i.de) ; 2 uses
   %.not.i6.i12.i = icmp eq i64 %i.df, 0
   br i1 %.not.i6.i12.i, label %._crit_edge.i14.i19.i, label %.lr.ph.i7.i13.i
 
@@ -453,7 +455,7 @@ bb.y:                                             ; preds = %.lr.ph.i7.i13.i
   br i1 %exitcond.not.i13.i18.i, label %._crit_edge.i14.i19.i, label %.lr.ph.i7.i13.i
 
 ._crit_edge.i14.i19.i:                            ; preds = %bb.y, %bb.x
-  %i.dh = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i64(i64 range(i64 0, -9223372036854775808) %2, i64 range(i64 0, -9223372036854775808) %i.de)
+  %i.dh = tail call noundef range(i8 -1, 2) i8 @llvm.ucmp.i8.i64(i64 range(i64 0, -9223372036854775808) %.cast22, i64 range(i64 0, -9223372036854775808) %i.de)
   br label %_RNvXss_NtCs5JazJsyow1H_14otl_normalizer4gposNtB5_14ResolvedAnchorNtNtCsf3Ta7LF998c_4core3cmp3Ord3cmp.exit
 
 .loopexit.i11.i17.i:                              ; preds = %.lr.ph.i7.i13.i

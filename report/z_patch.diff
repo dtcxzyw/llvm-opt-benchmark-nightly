@@ -1,0 +1,166 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp b/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
+index a57c9f92b8e0a..aa2cdc263c5e8 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
+@@ -1143,6 +1143,30 @@ static Instruction *foldLoadOfSelectOfConstPtrs(LoadInst &LI,
+                             cast<Instruction>(Base));
+ }
+ 
++/// Return a load that \p LI can be forwarded from without dropping provenance
++/// or spreading poison. If \p EarlierLI cannot be retyped, return null.
++static LoadInst *getLosslessEarlierLoad(InstCombinerImpl &IC,
++                                        LoadInst &EarlierLI, LoadInst &LI) {
++  Type *EarlierTy = EarlierLI.getType();
++  Type *Ty = getLosslessMergedType(EarlierTy, LI.getType(), IC.getDataLayout());
++  // Integers carry no provenance, so they can also be forwarded from a pointer.
++  if (Ty == EarlierTy ||
++      (EarlierTy->isPointerTy() && LI.getType()->isIntegerTy()))
++    return &EarlierLI;
++
++  if (!EarlierLI.isSimple())
++    return nullptr;
++
++  IRBuilderBase::InsertPointGuard Guard(IC.Builder);
++  IC.Builder.SetInsertPoint(&EarlierLI);
++  LoadInst *NewLoad = IC.combineLoadToNewType(EarlierLI, Ty);
++  IC.replaceInstUsesWith(
++      EarlierLI, IC.Builder.CreateBitCast(NewLoad, EarlierTy,
++                                          EarlierLI.getName() + ".cast"));
++  IC.eraseInstFromFunction(EarlierLI);
++  return NewLoad;
++}
++
+ Instruction *InstCombinerImpl::visitLoadInst(LoadInst &LI) {
+   Value *Op = LI.getOperand(0);
+   if (Value *Res = simplifyLoadInst(&LI, Op, SQ.getWithInstruction(&LI)))
+@@ -1165,12 +1189,18 @@ Instruction *InstCombinerImpl::visitLoadInst(LoadInst &LI) {
+   bool IsLoadCSE = false;
+   BatchAAResults BatchAA(*AA);
+   if (Value *AvailableVal = FindAvailableLoadedValue(&LI, BatchAA, &IsLoadCSE)) {
+-    if (IsLoadCSE)
+-      combineMetadataForCSE(cast<LoadInst>(AvailableVal), &LI, false);
+-
+-    return replaceInstUsesWith(
+-        LI, Builder.CreateBitOrPointerCast(AvailableVal, LI.getType(),
+-                                           LI.getName() + ".cast"));
++    if (!IsLoadCSE)
++      return replaceInstUsesWith(
++          LI, Builder.CreateBitOrPointerCast(AvailableVal, LI.getType(),
++                                             LI.getName() + ".cast"));
++
++    if (LoadInst *EarlierLI =
++            getLosslessEarlierLoad(*this, *cast<LoadInst>(AvailableVal), LI)) {
++      combineMetadataForCSE(EarlierLI, &LI, false);
++      return replaceInstUsesWith(
++          LI, Builder.CreateBitOrPointerCast(EarlierLI, LI.getType(),
++                                             LI.getName() + ".cast"));
++    }
+   }
+ 
+   // None of the following transforms are legal for volatile/ordered atomic
+diff --git a/llvm/test/Transforms/InstCombine/load-store-forward.ll b/llvm/test/Transforms/InstCombine/load-store-forward.ll
+index e4d7f59565f3b..d8f9658ac6dd3 100644
+--- a/llvm/test/Transforms/InstCombine/load-store-forward.ll
++++ b/llvm/test/Transforms/InstCombine/load-store-forward.ll
+@@ -545,12 +545,10 @@ define ptr @load_byte_load_ptr(ptr %p, ptr %q) {
+   ret ptr %l
+ }
+ 
+-; FIXME: This is a miscompile: the first load should be a b64 instead.
+ define b64 @load_ptr_load_byte(ptr %p, ptr %q) {
+ ; CHECK-LABEL: @load_ptr_load_byte(
+-; CHECK-NEXT:    [[A:%.*]] = load ptr, ptr [[P:%.*]], align 8
+-; CHECK-NEXT:    [[L:%.*]] = bitcast ptr [[A]] to b64
+-; CHECK-NEXT:    store ptr [[A]], ptr [[Q:%.*]], align 8
++; CHECK-NEXT:    [[L:%.*]] = load b64, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    store b64 [[L]], ptr [[Q:%.*]], align 8
+ ; CHECK-NEXT:    ret b64 [[L]]
+ ;
+   %a = load ptr, ptr %p
+@@ -559,6 +557,44 @@ define b64 @load_ptr_load_byte(ptr %p, ptr %q) {
+   ret b64 %l
+ }
+ 
++define i64 @load_ptr_load_int(ptr %p, ptr %q) {
++; CHECK-LABEL: @load_ptr_load_int(
++; CHECK-NEXT:    [[A:%.*]] = load ptr, ptr [[P:%.*]], align 8, !nonnull [[META0:![0-9]+]], !noundef [[META0]]
++; CHECK-NEXT:    [[L_CAST:%.*]] = ptrtoint ptr [[A]] to i64
++; CHECK-NEXT:    store ptr [[A]], ptr [[Q:%.*]], align 8
++; CHECK-NEXT:    ret i64 [[L_CAST]]
++;
++  %a = load ptr, ptr %p, !nonnull !{}, !noundef !{}
++  %l = load i64, ptr %p
++  store ptr %a, ptr %q
++  ret i64 %l
++}
++
++define <2 x i32> @load_int_load_vec(ptr %p, ptr %q) {
++; CHECK-LABEL: @load_int_load_vec(
++; CHECK-NEXT:    [[L_CAST:%.*]] = load <2 x i32>, ptr [[P:%.*]], align 4
++; CHECK-NEXT:    store <2 x i32> [[L_CAST]], ptr [[Q:%.*]], align 4
++; CHECK-NEXT:    ret <2 x i32> [[L_CAST]]
++;
++  %a = load i64, ptr %p
++  %l = load <2 x i32>, ptr %p
++  store i64 %a, ptr %q
++  ret <2 x i32> %l
++}
++
++define b64 @load_volatile_ptr_load_byte(ptr %p, ptr %q) {
++; CHECK-LABEL: @load_volatile_ptr_load_byte(
++; CHECK-NEXT:    [[A:%.*]] = load volatile ptr, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    [[L_CAST:%.*]] = load b64, ptr [[P]], align 4
++; CHECK-NEXT:    store ptr [[A]], ptr [[Q:%.*]], align 8
++; CHECK-NEXT:    ret b64 [[L_CAST]]
++;
++  %a = load volatile ptr, ptr %p
++  %l = load b64, ptr %p
++  store ptr %a, ptr %q
++  ret b64 %l
++}
++
+ define ptr @store_byte_load_ptr_size_mismatch(ptr %p, b128 %v) {
+ ; CHECK-LABEL: @store_byte_load_ptr_size_mismatch(
+ ; CHECK-NEXT:    store b128 [[V:%.*]], ptr [[P:%.*]], align 4
+diff --git a/llvm/test/Transforms/InstCombine/load.ll b/llvm/test/Transforms/InstCombine/load.ll
+index 8876bd1daf0ce..208e0a72093c0 100644
+--- a/llvm/test/Transforms/InstCombine/load.ll
++++ b/llvm/test/Transforms/InstCombine/load.ll
+@@ -350,8 +350,9 @@ declare void @use.p1(ptr addrspace(1))
+ 
+ define i64 @test21(ptr %P) {
+ ; CHECK-LABEL: @test21(
+-; CHECK-NEXT:    [[X:%.*]] = load i64, ptr [[P:%.*]], align 8
+-; CHECK-NEXT:    [[Y_CAST:%.*]] = inttoptr i64 [[X]] to ptr
++; CHECK-NEXT:    [[X1:%.*]] = load b64, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    [[X:%.*]] = bitcast b64 [[X1]] to i64
++; CHECK-NEXT:    [[Y_CAST:%.*]] = bitcast b64 [[X1]] to ptr
+ ; CHECK-NEXT:    call void @use(ptr [[Y_CAST]])
+ ; CHECK-NEXT:    ret i64 [[X]]
+ ;
+diff --git a/llvm/test/Transforms/InstCombine/select.ll b/llvm/test/Transforms/InstCombine/select.ll
+index d7134cfe6ca53..08d7fa21a2157 100644
+--- a/llvm/test/Transforms/InstCombine/select.ll
++++ b/llvm/test/Transforms/InstCombine/select.ll
+@@ -1292,7 +1292,7 @@ declare void @scribble_on_i64(ptr)
+ declare void @scribble_on_i128(ptr)
+ 
+ ; Test that we can speculate the load around the select even though they use
+-; differently typed pointers and requires inttoptr casts.
++; differently typed pointers and requires a bitcast from bytes.
+ define ptr @test83(i1 %flag) {
+ ; CHECK-LABEL: define ptr @test83(
+ ; CHECK-SAME: i1 [[FLAG:%.*]]) {
+@@ -1300,9 +1300,9 @@ define ptr @test83(i1 %flag) {
+ ; CHECK-NEXT:    [[Y:%.*]] = alloca i64, align 8
+ ; CHECK-NEXT:    call void @scribble_on_i64(ptr nonnull [[X]])
+ ; CHECK-NEXT:    call void @scribble_on_i64(ptr nonnull [[Y]])
+-; CHECK-NEXT:    [[T:%.*]] = load i64, ptr [[X]], align 4
+-; CHECK-NEXT:    store i64 [[T]], ptr [[Y]], align 4
+-; CHECK-NEXT:    [[V:%.*]] = inttoptr i64 [[T]] to ptr
++; CHECK-NEXT:    [[T1:%.*]] = load b64, ptr [[X]], align 4
++; CHECK-NEXT:    store b64 [[T1]], ptr [[Y]], align 4
++; CHECK-NEXT:    [[V:%.*]] = bitcast b64 [[T1]] to ptr
+ ; CHECK-NEXT:    ret ptr [[V]]
+ ;
+   %x = alloca ptr

@@ -205,11 +205,12 @@ bb.f:                                             ; preds = %bb.c
 bb.g:                                             ; preds = %.thread8.i.i
   %i.ab = load i32, ptr %i.y, align 8, !range !46, !alias.scope !1670, !noalias !1671, !noundef !4
   %i.ac = getelementptr inbounds nuw i8, ptr %i.y, i64 8
-  %3 = load i64, ptr %i.ac, align 8, !alias.scope !1670, !noalias !1671 ; 4 uses
+  %3 = load b64, ptr %i.ac, align 8, !alias.scope !1670, !noalias !1671 ; 2 uses
+  %.cast.i.i.i.i = bitcast b64 %3 to i64          ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.y, i64 16
   %i.ae = load i64, ptr %i.ad, align 8, !alias.scope !1670, !noalias !1671
   %.fr34.i.i.i.i = freeze i64 %i.ae               ; 7 uses
-  %.cast.i.i.i.i = inttoptr i64 %3 to ptr         ; 2 uses
+  %.cast34.i.i.i.i = bitcast b64 %3 to ptr        ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   %i.ag = load i32, ptr %i.af, align 4, !alias.scope !1670, !noalias !1671
   switch i32 %i.ab, label %default.unreachable [
@@ -278,7 +279,7 @@ bb.i:                                             ; preds = %.split.us19.split.u
   br i1 %.not.i.i.i.i.us.us.i.i.i.i, label %bb.j, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us22.us.i.i.i.i
 
 bb.j:                                             ; preds = %bb.i
-  %i.ay = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast.i.i.i.i, i64 noundef %.fr34.i.i.i.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i.i.i.us.us.i.i.i.i, i64 noundef %.fr34.i.i.i.i) #49, !noalias !1672
+  %i.ay = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast34.i.i.i.i, i64 noundef %.fr34.i.i.i.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i.i.i.us.us.i.i.i.i, i64 noundef %.fr34.i.i.i.i) #49
   %i.az = zext i1 %i.ay to i64
   br label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us22.us.i.i.i.i
 
@@ -319,10 +320,10 @@ bb.m:                                             ; preds = %.lr.ph15
   br i1 %.not.i.i.i.i.i.us.i.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us22.i.i.i.i, label %.lr.ph15
 
 .lr.ph15:                                         ; preds = %bb.l, %bb.m
-  %.sroa.0.0.i.i.i.i.i.us.i.i.i.i14 = phi ptr [ %i.bh, %bb.m ], [ %.cast.i.i.i.i, %bb.l ] ; 2 uses
+  %.sroa.0.0.i.i.i.i.i.us.i.i.i.i14 = phi ptr [ %i.bh, %bb.m ], [ %.cast34.i.i.i.i, %bb.l ] ; 2 uses
   %.sroa.05.0.i.i.i.i.i.us.i.i.i.i13 = phi ptr [ %i.bi, %bb.m ], [ %.val.i.i.i.us.i.i.i.i, %bb.l ] ; 2 uses
   %.sroa.58.0.i.i.i.i.i.us.i.i.i.i12 = phi i64 [ %i.bj, %bb.m ], [ %.fr34.i.i.i.i, %bb.l ]
-  %i.bk = load i8, ptr %.sroa.0.0.i.i.i.i.i.us.i.i.i.i14, align 1, !alias.scope !1676, !noalias !1672, !noundef !4 ; 2 uses
+  %i.bk = load i8, ptr %.sroa.0.0.i.i.i.i.i.us.i.i.i.i14, align 1, !alias.scope !1676, !noundef !4 ; 2 uses
   %i.bl = add i8 %i.bk, -65
   %i.bm = icmp ult i8 %i.bl, 26
   %i.bn = select i1 %i.bm, i8 32, i8 0
@@ -356,7 +357,7 @@ bb.n:                                             ; preds = %.split.us26.i.i.i.i
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bw, i64 28
   %i.cb = load i32, ptr %i.ca, align 4, !noalias !1672
   %i.cc = zext i32 %i.cb to i64
-  %i.cd = icmp eq i64 %3, %i.cc
+  %i.cd = icmp eq i64 %.cast.i.i.i.i, %i.cc
   %i.ce = zext i1 %i.cd to i64
   br label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us29.i.i.i.i
 
@@ -373,7 +374,7 @@ bb.o:                                             ; preds = %_RNCINvNtNtNtCskKLD
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cg, i64 84
   %i.cl = load i32, ptr %i.ck, align 4, !noalias !1672
   %i.cm = zext i32 %i.cl to i64
-  %i.cn = icmp eq i64 %3, %i.cm
+  %i.cn = icmp eq i64 %.cast.i.i.i.i, %i.cm
   %i.co = zext i1 %i.cn to i64
   br label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us29.i.i.i.i.1
 
@@ -462,7 +463,7 @@ bb.u:                                             ; preds = %.split.us26.i.i.i.i
   %i.dt = getelementptr inbounds nuw i8, ptr %i.dp, i64 28
   %i.du = load i32, ptr %i.dt, align 4, !noalias !1672
   %i.dv = zext i32 %i.du to i64
-  %i.dw = icmp eq i64 %3, %i.dv
+  %i.dw = icmp eq i64 %.cast.i.i.i.i, %i.dv
   %i.dx = zext i1 %i.dw to i64
   br label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map8map_foldRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe8FunctionjjNCINvNvXs1_NtB6_6filterINtB22_6FilterppENtNtNtB8_6traits8iterator8Iterator5count8to_usizeBU_NCNCNvNtB11_2pe12imports_impl00E0NCINvXsK_NtB2z_5accumjNtB41_3Sum3sumINtB4_3MapINtNtNtBa_5slice4iter4IterBV_EB1R_EE0E0B13_.exit.us29.i.i.i.i.epil
 
@@ -865,10 +866,11 @@ bb.b:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.k = load i32, ptr %1, align 8, !range !46, !alias.scope !8310, !noalias !8311, !noundef !4
-  %2 = load i64, ptr %i.h, align 8, !alias.scope !8310 ; 2 uses
+  %2 = load b64, ptr %i.h, align 8, !alias.scope !8310 ; 2 uses
+  %.cast.i = bitcast b64 %2 to i64
   %i.l = load i64, ptr %i.i, align 8, !alias.scope !8310
   %.fr39.i = freeze i64 %i.l                      ; 7 uses
-  %.cast.i = inttoptr i64 %2 to ptr               ; 2 uses
+  %.cast39.i = bitcast b64 %2 to ptr              ; 2 uses
   %i.m = load i32, ptr %i.j, align 4, !alias.scope !8310
   switch i32 %i.k, label %default.unreachable [
     i32 0, label %_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter4IterNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtBP_2pe12exports_impl0EBR_.exit
@@ -924,7 +926,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.split.us
   br i1 %.not.i.i.i.i.i.i.i.us.us.i, label %.split5.i.i.i.i.us.us.i, label %_RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportuINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3E_NCINvYINtNtNtBf_5slice4iter4IterB26_ENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtB2c_2pe12exports_impl0E0E0E0B2e_.exit.i.i.us22.us.i
 
 .split5.i.i.i.i.us.us.i:                          ; preds = %bb.c
-  %i.af = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast.i, i64 noundef %.fr39.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i.i.i.i.i.i.us.us.i, i64 noundef %.fr39.i) #49, !noalias !8312
+  %i.af = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast39.i, i64 noundef %.fr39.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val.i.i.i.i.i.i.us.us.i, i64 noundef %.fr39.i) #49, !noalias !8311
   br i1 %i.af, label %_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter4IterNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtBP_2pe12exports_impl0EBR_.exit, label %_RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportuINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3E_NCINvYINtNtNtBf_5slice4iter4IterB26_ENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtB2c_2pe12exports_impl0E0E0E0B2e_.exit.i.i.us22.us.i
 
 _RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportuINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3E_NCINvYINtNtNtBf_5slice4iter4IterB26_ENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtB2c_2pe12exports_impl0E0E0E0B2e_.exit.i.i.us22.us.i: ; preds = %.split5.i.i.i.i.us.us.i, %bb.c, %.lr.ph.i.i.split.us21.split.us.i
@@ -962,10 +964,10 @@ bb.f:                                             ; preds = %.lr.ph
   br i1 %.not.i.i.i.i.i.i.i.i.us.i, label %_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter4IterNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtBP_2pe12exports_impl0EBR_.exit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.e, %bb.f
-  %.sroa.0.0.i.i.i.i.i.i.i.i.us.i58 = phi ptr [ %i.ao, %bb.f ], [ %.cast.i, %bb.e ] ; 2 uses
+  %.sroa.0.0.i.i.i.i.i.i.i.i.us.i58 = phi ptr [ %i.ao, %bb.f ], [ %.cast39.i, %bb.e ] ; 2 uses
   %.sroa.05.0.i.i.i.i.i.i.i.i.us.i57 = phi ptr [ %i.ap, %bb.f ], [ %.val.i.i.i.i.i.i.us.i, %bb.e ] ; 2 uses
   %.sroa.58.0.i.i.i.i.i.i.i.i.us.i56 = phi i64 [ %i.aq, %bb.f ], [ %.fr39.i, %bb.e ]
-  %i.ar = load i8, ptr %.sroa.0.0.i.i.i.i.i.i.i.i.us.i58, align 1, !alias.scope !8316, !noalias !8312, !noundef !4 ; 2 uses
+  %i.ar = load i8, ptr %.sroa.0.0.i.i.i.i.i.i.i.i.us.i58, align 1, !alias.scope !8316, !noalias !8311, !noundef !4 ; 2 uses
   %i.as = add i8 %i.ar, -65
   %i.at = icmp ult i8 %i.as, 26
   %i.au = select i1 %i.at, i8 32, i8 0
@@ -996,7 +998,7 @@ _RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepEN
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bc, i64 52
   %i.bj = load i32, ptr %i.bi, align 4, !noalias !8312, !noundef !4
   %i.bk = zext i32 %i.bj to i64
-  %i.bl = icmp eq i64 %2, %i.bk
+  %i.bl = icmp eq i64 %.cast.i, %i.bk
   br i1 %i.bl, label %_RINvYINtNtNtCskKLDkoKarTP_4core5slice4iter4IterNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtBP_2pe12exports_impl0EBR_.exit, label %_RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportuINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3E_NCINvYINtNtNtBf_5slice4iter4IterB26_ENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtB2c_2pe12exports_impl0E0E0E0B2e_.exit.i.i.us30.i
 
 _RNCINvNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos2pe6ExportuINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3E_NCINvYINtNtNtBf_5slice4iter4IterB26_ENtCs2CmfWUMKNor_9itertools9Itertools13find_positionNCNvNtB2c_2pe12exports_impl0E0E0E0B2e_.exit.i.i.us30.i: ; preds = %.split.i.i.i.i.us.i, %.lr.ph.i.i.split.us29.i
@@ -1399,11 +1401,12 @@ bb.a:
   %i.h = icmp ugt i64 %i.e, 15
   %i.i = load i32, ptr %3, align 8, !range !46
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %4 = load i64, ptr %i.j, align 8                ; 2 uses
+  %4 = load b64, ptr %i.j, align 8                ; 2 uses
+  %.cast = bitcast b64 %4 to i64
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.l = load i64, ptr %i.k, align 8
   %.fr66 = freeze i64 %i.l                        ; 7 uses
-  %.cast = inttoptr i64 %4 to ptr                 ; 2 uses
+  %.cast66 = bitcast b64 %4 to ptr                ; 2 uses
   %i.m = icmp ugt i64 %.fr66, 15
   switch i32 %i.c, label %default.unreachable [
     i32 1, label %bb.c
@@ -1472,7 +1475,7 @@ _RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impl0B7_.exit.thread37: ;
   %i.ac = load i32, ptr %i.ab, align 4
   %i.ad = trunc nuw i32 %i.aa to i1
   %i.ae = zext i32 %i.ac to i64
-  %i.af = icmp eq i64 %4, %i.ae
+  %i.af = icmp eq i64 %.cast, %i.ae
   %or.cond.us = select i1 %i.ad, i1 %i.af, i1 false
   br i1 %or.cond.us, label %.split57.us, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread.us55
 
@@ -1501,7 +1504,7 @@ bb.f:                                             ; preds = %.lr.ph.split.split.
   br i1 %.not.i25.us, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.us, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread.us
 
 _RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.us: ; preds = %bb.f
-  %i.am = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast, i64 noundef %.fr66, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.08.0.val.us, i64 noundef %.fr66) #49
+  %i.am = tail call fastcc noundef zeroext i1 @_RINvMNtNtCskKLDkoKarTP_4core5slice5asciiSh27eq_ignore_ascii_case_chunksKj10_ECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.cast66, i64 noundef %.fr66, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.08.0.val.us, i64 noundef %.fr66) #49
   br i1 %i.am, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread40, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread.us
 
 _RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread.us: ; preds = %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.us, %bb.f, %.lr.ph.split.split.split.us
@@ -1590,7 +1593,7 @@ bb.n:                                             ; preds = %.lr.ph118
   br i1 %.not.i.i31, label %_RNCNvNtNtCs7gfv9tzbXmh_6yara_x7modules2pe15import_rva_impls0_0B7_.exit.thread40, label %.lr.ph118
 
 .lr.ph118:                                        ; preds = %bb.m, %bb.n
-  %.sroa.0.0.i.i30117 = phi ptr [ %i.bi, %bb.n ], [ %.cast, %bb.m ] ; 2 uses
+  %.sroa.0.0.i.i30117 = phi ptr [ %i.bi, %bb.n ], [ %.cast66, %bb.m ] ; 2 uses
   %.sroa.05.0.i.i28116 = phi ptr [ %i.bj, %bb.n ], [ %.sroa.08.0.val, %bb.m ] ; 2 uses
   %.sroa.58.0.i.i27115 = phi i64 [ %i.bk, %bb.n ], [ %.fr66, %bb.m ]
   %i.bl = load i8, ptr %.sroa.0.0.i.i30117, align 1, !alias.scope !8428, !noundef !4 ; 2 uses

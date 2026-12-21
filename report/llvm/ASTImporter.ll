@@ -205,10 +205,11 @@ _ZN5clang11ASTImporter6ImportENS_8QualTypeE.exit.thread: ; preds = %bb.a, %_ZN5c
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.ac = load i8, ptr %i.ab, align 8, !noalias !2543
   %i.ad = trunc i8 %i.ac to i1                    ; 2 uses
-  %9 = load i64, ptr %4, align 8                  ; 3 uses
-  %i.ae = inttoptr i64 %9 to ptr                  ; 2 uses
-  %.cast = inttoptr i64 %9 to ptr
-  %.1.i = select i1 %i.ad, ptr null, ptr %.cast
+  %9 = load b64, ptr %4, align 8                  ; 2 uses
+  %.cast = bitcast b64 %9 to i64                  ; 2 uses
+  %i.ae = inttoptr i64 %.cast to ptr              ; 2 uses
+  %.cast86 = bitcast b64 %9 to ptr
+  %.1.i = select i1 %i.ad, ptr null, ptr %.cast86
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #22, !noalias !2543
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #22
   %i.af = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
@@ -385,7 +386,7 @@ bb.p:                                             ; preds = %bb.o
 
 _ZN4llvm11SmallVectorIN5clang22TypeCoupledDeclRefInfoELj1EED2Ev.exit: ; preds = %bb.o, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #22
-  %i.cu = icmp ne i64 %9, 0
+  %i.cu = icmp ne i64 %.cast, 0
   %.not87 = select i1 %i.ad, i1 %i.cu, i1 false
   br i1 %.not87, label %bb.q, label %_ZN4llvm8ExpectedIN5clang8QualTypeEED2Ev.exit
 
@@ -788,11 +789,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_12FunctionDeclEEET_RN4llvm5ErrorER
   %i.tg = getelementptr inbounds nuw i8, ptr %12, i64 8
   %i.th = load i8, ptr %i.tg, align 8, !noalias !4236
   %i.ti = trunc i8 %i.th to i1                    ; 2 uses
-  %60 = load i64, ptr %12, align 8                ; 2 uses
-  %i.tj = inttoptr i64 %60 to ptr
-  %.cast = inttoptr i64 %60 to ptr
+  %60 = load b64, ptr %12, align 8                ; 2 uses
+  %.cast = bitcast b64 %60 to i64
+  %i.tj = inttoptr i64 %.cast to ptr
+  %.cast1068 = bitcast b64 %60 to ptr
   %.sroa.0715.1 = select i1 %i.ti, ptr %i.tj, ptr null ; 2 uses
-  %.1.i540 = select i1 %i.ti, ptr null, ptr %.cast
+  %.1.i540 = select i1 %i.ti, ptr null, ptr %.cast1068
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #22, !noalias !4236
   %i.tk = load ptr, ptr %2, align 8, !tbaa !167
   %i.tl = getelementptr inbounds nuw i8, ptr %i.tk, i64 32
@@ -1195,11 +1197,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_4ExprEEET_RN4llvm5ErrorERKS4_.exit
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.e = load i8, ptr %i.d, align 8, !noalias !7021
   %i.f = trunc i8 %i.e to i1                      ; 2 uses
-  %9 = load i64, ptr %5, align 8                  ; 2 uses
-  %i.g = inttoptr i64 %9 to ptr
-  %.cast = inttoptr i64 %9 to ptr
+  %9 = load b64, ptr %5, align 8                  ; 2 uses
+  %.cast = bitcast b64 %9 to i64
+  %i.g = inttoptr i64 %.cast to ptr
+  %.cast107 = bitcast b64 %9 to ptr
   %.sroa.0.4 = select i1 %i.f, ptr %i.g, ptr null ; 2 uses
-  %.1.i = select i1 %i.f, ptr null, ptr %.cast
+  %.1.i = select i1 %i.f, ptr null, ptr %.cast107
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #22, !noalias !7021
   %i.h = load i16, ptr %2, align 8
   %i.i = and i16 %i.h, 512
@@ -1602,11 +1605,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_20CXXExpansionStmtDeclEEET_RN4llvm
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.k = load i8, ptr %i.j, align 8, !noalias !7643
   %i.l = trunc i8 %i.k to i1                      ; 2 uses
-  %8 = load i64, ptr %5, align 8                  ; 2 uses
-  %i.m = inttoptr i64 %8 to ptr
-  %.cast = inttoptr i64 %8 to ptr
+  %8 = load b64, ptr %5, align 8                  ; 2 uses
+  %.cast = bitcast b64 %8 to i64
+  %i.m = inttoptr i64 %.cast to ptr
+  %.cast92 = bitcast b64 %8 to ptr
   %.sroa.0.5 = select i1 %i.l, ptr %i.m, ptr null ; 2 uses
-  %i.n = select i1 %i.l, ptr null, ptr %.cast
+  %i.n = select i1 %i.l, ptr null, ptr %.cast92
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #22, !noalias !7643
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.p = load i24, ptr %i.o, align 8              ; 2 uses
@@ -2009,11 +2013,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_4ExprEEET_RN4llvm5ErrorERKS4_.exit
   %i.i = getelementptr inbounds nuw i8, ptr %18, i64 8
   %i.j = load i8, ptr %i.i, align 8, !noalias !11361
   %i.k = trunc i8 %i.j to i1                      ; 2 uses
-  %95 = load i64, ptr %18, align 8                ; 2 uses
-  %i.l = inttoptr i64 %95 to ptr
-  %.cast1154 = inttoptr i64 %95 to ptr
+  %95 = load b64, ptr %18, align 8                ; 2 uses
+  %.cast1158 = bitcast b64 %95 to i64
+  %i.l = inttoptr i64 %.cast1158 to ptr
+  %.cast1159 = bitcast b64 %95 to ptr
   %.sroa.0830.32 = select i1 %i.k, ptr %i.l, ptr null ; 2 uses
-  %.1.i = select i1 %i.k, ptr null, ptr %.cast1154
+  %.1.i = select i1 %i.k, ptr null, ptr %.cast1159
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #22, !noalias !11361
   %i.m = load ptr, ptr %2, align 8, !tbaa !11362
   %i.n = call noundef ptr @_ZN5clang11ASTImporter6ImportEPKNS_14IdentifierInfoE(ptr noundef nonnull align 8 dereferenceable(280400) %1, ptr noundef %i.m)
@@ -2156,11 +2161,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_14TypeSourceInfoEEET_RN4llvm5Error
   %i.bo = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.bp = load i8, ptr %i.bo, align 8, !noalias !11369
   %i.bq = trunc i8 %i.bp to i1                    ; 2 uses
-  %96 = load i64, ptr %17, align 8                ; 2 uses
-  %i.br = inttoptr i64 %96 to ptr
-  %.cast1153 = inttoptr i64 %96 to ptr
+  %96 = load b64, ptr %17, align 8                ; 2 uses
+  %.cast1156 = bitcast b64 %96 to i64
+  %i.br = inttoptr i64 %.cast1156 to ptr
+  %.cast1157 = bitcast b64 %96 to ptr
   %.sroa.0830.2 = select i1 %i.bq, ptr %i.br, ptr null ; 2 uses
-  %i.bs = select i1 %i.bq, ptr null, ptr %.cast1153
+  %i.bs = select i1 %i.bq, ptr null, ptr %.cast1157
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #22, !noalias !11369
   %i.bt = load ptr, ptr %2, align 8, !tbaa !11362
   %i.bu = tail call noundef ptr @_ZN5clang11ASTImporter6ImportEPKNS_14IdentifierInfoE(ptr noundef nonnull align 8 dereferenceable(280400) %1, ptr noundef %i.bt)
@@ -2305,11 +2311,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_4ExprEEET_RN4llvm5ErrorERKS4_.exit
   %i.dx = getelementptr inbounds nuw i8, ptr %16, i64 8
   %i.dy = load i8, ptr %i.dx, align 8, !noalias !11377
   %i.dz = trunc i8 %i.dy to i1                    ; 2 uses
-  %97 = load i64, ptr %16, align 8                ; 2 uses
-  %i.ea = inttoptr i64 %97 to ptr
-  %.cast1152 = inttoptr i64 %97 to ptr
+  %97 = load b64, ptr %16, align 8                ; 2 uses
+  %.cast1154 = bitcast b64 %97 to i64
+  %i.ea = inttoptr i64 %.cast1154 to ptr
+  %.cast1155 = bitcast b64 %97 to ptr
   %.sroa.0830.33 = select i1 %i.dz, ptr %i.ea, ptr null ; 2 uses
-  %.1.i678 = select i1 %i.dz, ptr null, ptr %.cast1152
+  %.1.i678 = select i1 %i.dz, ptr null, ptr %.cast1155
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #22, !noalias !11377
   %i.eb = load ptr, ptr %2, align 8, !tbaa !11362
   %i.ec = call noundef ptr @_ZN5clang11ASTImporter6ImportEPKNS_14IdentifierInfoE(ptr noundef nonnull align 8 dereferenceable(280400) %1, ptr noundef %i.eb)
@@ -2595,11 +2602,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_4ExprEEET_RN4llvm5ErrorERKS4_.exit
   %i.iq = getelementptr inbounds nuw i8, ptr %15, i64 8
   %i.ir = load i8, ptr %i.iq, align 8, !noalias !11394
   %i.is = trunc i8 %i.ir to i1                    ; 2 uses
-  %98 = load i64, ptr %15, align 8                ; 2 uses
-  %i.it = inttoptr i64 %98 to ptr
-  %.cast1151 = inttoptr i64 %98 to ptr
+  %98 = load b64, ptr %15, align 8                ; 2 uses
+  %.cast1152 = bitcast b64 %98 to i64
+  %i.it = inttoptr i64 %.cast1152 to ptr
+  %.cast1153 = bitcast b64 %98 to ptr
   %.sroa.0830.34 = select i1 %i.is, ptr %i.it, ptr null ; 2 uses
-  %.1.i683 = select i1 %i.is, ptr null, ptr %.cast1151
+  %.1.i683 = select i1 %i.is, ptr null, ptr %.cast1153
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #22, !noalias !11394
   %i.iu = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.iv = load ptr, ptr %i.iu, align 8, !tbaa !11395
@@ -3002,11 +3010,12 @@ _ZN5clang15ASTNodeImporter13importCheckedIPNS_4ExprEEET_RN4llvm5ErrorERKS4_.exit
   %i.and = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.ane = load i8, ptr %i.and, align 8, !noalias !11515
   %i.anf = trunc i8 %i.ane to i1                  ; 2 uses
-  %99 = load i64, ptr %4, align 8                 ; 2 uses
-  %i.ang = inttoptr i64 %99 to ptr
-  %.cast = inttoptr i64 %99 to ptr
+  %99 = load b64, ptr %4, align 8                 ; 2 uses
+  %.cast = bitcast b64 %99 to i64
+  %i.ang = inttoptr i64 %.cast to ptr
+  %.cast1151 = bitcast b64 %99 to ptr
   %.sroa.0830.45 = select i1 %i.anf, ptr %i.ang, ptr null ; 2 uses
-  %.1.i792 = select i1 %i.anf, ptr null, ptr %.cast
+  %.1.i792 = select i1 %i.anf, ptr null, ptr %.cast1151
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #22, !noalias !11515
   %i.anh = load ptr, ptr %2, align 8, !tbaa !11362
   %i.ani = call noundef ptr @_ZN5clang11ASTImporter6ImportEPKNS_14IdentifierInfoE(ptr noundef nonnull align 8 dereferenceable(280400) %1, ptr noundef %i.anh)

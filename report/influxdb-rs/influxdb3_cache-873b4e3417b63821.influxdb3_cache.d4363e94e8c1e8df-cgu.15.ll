@@ -202,10 +202,11 @@ bb.b:                                             ; preds = %bb.a
   %i.q = select i1 %i.o, i64 %i.p, i64 0          ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.s = load i8, ptr %i.r, align 8, !range !26, !alias.scope !2044
-  %2 = load i64, ptr %i.r, align 8, !alias.scope !2044 ; 3 uses
+  %2 = load b64, ptr %i.r, align 8, !alias.scope !2044 ; 2 uses
+  %.cast.i.i.i = bitcast b64 %2 to i64            ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.u = load i64, ptr %i.t, align 8, !alias.scope !2044 ; 2 uses
-  %.cast.i.i.i = inttoptr i64 %2 to ptr
+  %.cast40.i.i.i = bitcast b64 %2 to ptr
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.g, %bb.b
@@ -258,19 +259,19 @@ bb.f:                                             ; preds = %bb.d
 .split28.i.i.i:                                   ; preds = %bb.d
   %i.an = getelementptr inbounds i8, ptr %i.ad, i64 -192
   %i.ao = load i64, ptr %i.an, align 8, !alias.scope !2049, !noalias !2050, !noundef !4
-  %i.ap = icmp eq i64 %2, %i.ao
+  %i.ap = icmp eq i64 %i.ao, %.cast.i.i.i
   br i1 %i.ap, label %_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBS_14LastCacheStateEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_B1S_E0EBW_.exit.i.i, label %_RNCINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB8_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBU_14LastCacheStateEE4findNCINvNtBa_3map14equivalent_keyBS_BS_B1U_E0E0BY_.exit.thread.i.i.i, !prof !14
 
 .split27.i.i.i:                                   ; preds = %bb.d
   %i.aq = getelementptr inbounds i8, ptr %i.ad, i64 -192
   %i.ar = load i64, ptr %i.aq, align 8, !alias.scope !2049, !noalias !2050, !noundef !4
-  %i.as = icmp eq i64 %2, %i.ar
+  %i.as = icmp eq i64 %i.ar, %.cast.i.i.i
   br i1 %i.as, label %_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBS_14LastCacheStateEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_B1S_E0EBW_.exit.i.i, label %_RNCINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB8_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBU_14LastCacheStateEE4findNCINvNtBa_3map14equivalent_keyBS_BS_B1U_E0E0BY_.exit.thread.i.i.i, !prof !14
 
 .split.i.i.i:                                     ; preds = %bb.f
   %i.at = getelementptr inbounds i8, ptr %i.ad, i64 -192
   %i.au = load ptr, ptr %i.at, align 8, !alias.scope !2049, !noalias !2050, !nonnull !4, !noundef !4
-  %bcmp.i.i.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull %.cast.i.i.i, ptr nonnull %i.au, i64 %i.u), !noalias !2051
+  %bcmp.i.i.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull %.cast40.i.i.i, ptr nonnull %i.au, i64 %i.u), !noalias !2051
   %i.av = icmp eq i32 %bcmp.i.i.i.i.i.i.i, 0
   br i1 %i.av, label %_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBS_14LastCacheStateEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_B1S_E0EBW_.exit.i.i, label %_RNCINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB8_8RawTableTNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtBU_14LastCacheStateEE4findNCINvNtBa_3map14equivalent_keyBS_BS_B1U_E0E0BY_.exit.thread.i.i.i, !prof !14
 
@@ -673,7 +674,7 @@ begin_hunk_1_@llvm.memmove.p0.p0.i64
 !2048 = !{!2031}
 !2049 = !{!2031, !2029, !2027}
 !2050 = !{!2033, !2023, !2020, !2021}
-!2051 = !{!2035, !2031, !2034, !2029, !2027, !2033, !2023, !2020, !2021}
+!2051 = !{!2035, !2031, !2034, !2029, !2027, !2033, !2023}
 !2052 = distinct !{!2052, i1 true, !"_RNCNvMs5_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB7_12LastCacheKey18evaluate_predicates_0Bb_"}
 !2053 = distinct !{!2053, !2052, !"_RNCNvMs5_NtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cacheNtB7_12LastCacheKey18evaluate_predicates_0Bb_: argument 1"}
 !2054 = !{i64 2662908618010817690}

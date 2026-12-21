@@ -202,7 +202,6 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit149
   %.sroa.0187.0616 = phi ptr [ %i.c, %.lr.ph ], [ %14, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit149 ] ; 3 uses
-  %14 = getelementptr inbounds i8, ptr %.sroa.0187.0616, i64 -424 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
   %i.ac = getelementptr inbounds i8, ptr %.sroa.0187.0616, i64 -352 ; 6 uses
@@ -605,6 +604,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i14
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit149: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit146, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i147
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #19
+  %14 = getelementptr inbounds i8, ptr %.sroa.0187.0616, i64 -424 ; 2 uses
   %i.im = load ptr, ptr %i.a, align 8, !tbaa !19, !noalias !164
   %.not = icmp eq ptr %14, %i.im
   br i1 %.not, label %._crit_edge, label %bb.b, !llvm.loop !162

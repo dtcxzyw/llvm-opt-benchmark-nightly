@@ -205,42 +205,52 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = load ptr, ptr %0, align 8, !tbaa !243    ; 2 uses
-  %i.b = load ptr, ptr %1, align 8, !tbaa !243    ; 3 uses
-  %2 = icmp ne ptr %i.a, %0
-  %3 = icmp ne ptr %i.b, %1
-  %or.cond22.i = select i1 %2, i1 %3, i1 false
-  br i1 %or.cond22.i, label %.lr.ph.i.a, label %.critedge.i
+  %i.b = load ptr, ptr %1, align 8, !tbaa !243    ; 2 uses
+  %.not2225.i = icmp eq ptr %i.a, %0
+  br i1 %.not2225.i, label %.critedge.i, label %.lr.ph.preheader.i
 
-.lr.ph.i.a:                                       ; preds = %bb.b, %bb.e
-  %.sroa.016.024.i = phi ptr [ %.sroa.016.1.i, %bb.e ], [ %i.a, %bb.b ] ; 4 uses
-  %.sroa.0.023.i = phi ptr [ %.sroa.0.1.i, %bb.e ], [ %i.b, %bb.b ] ; 4 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %.sroa.0.023.i, i64 16
-  %i.d = getelementptr inbounds nuw i8, ptr %.sroa.016.024.i, i64 16
+.lr.ph.preheader.i:                               ; preds = %bb.b
+  %2 = ptrtoint ptr %i.b to i64
+  br label %.lr.ph.i
+
+.lr.ph.i:                                         ; preds = %bb.e, %.lr.ph.preheader.i
+  %.sroa.016.027.i = phi ptr [ %.sroa.016.1.i, %bb.e ], [ %i.a, %.lr.ph.preheader.i ] ; 4 uses
+  %.sroa.0.026.i = phi i64 [ %.sroa.0.1.i, %bb.e ], [ %2, %.lr.ph.preheader.i ] ; 2 uses
+  %3 = inttoptr i64 %.sroa.0.026.i to ptr         ; 5 uses
+  %.not23.i = icmp eq ptr %1, %3
+  br i1 %.not23.i, label %.critedge.i, label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.lr.ph.i
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.d = getelementptr inbounds nuw i8, ptr %.sroa.016.027.i, i64 16
   %i.e = load i32, ptr %i.c, align 4, !tbaa !170
   %i.f = load i32, ptr %i.d, align 4, !tbaa !170
   %i.g = icmp sgt i32 %i.e, %i.f
   br i1 %i.g, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph.i.a
-  %i.h = load ptr, ptr %.sroa.0.023.i, align 8, !tbaa !243 ; 2 uses
-  tail call void @_ZNSt8__detail15_List_node_base11_M_transferEPS0_S1_(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.016.024.i, ptr noundef nonnull %.sroa.0.023.i, ptr noundef %i.h) #24
+  %i.h = load ptr, ptr %3, align 8, !tbaa !243    ; 2 uses
+  %4 = ptrtoint ptr %i.h to i64
+  tail call void @_ZNSt8__detail15_List_node_base11_M_transferEPS0_S1_(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.016.027.i, ptr noundef nonnull %3, ptr noundef %i.h) #24
   br label %bb.e
 
 bb.d:                                             ; preds = %.lr.ph.i.a
-  %i.i = load ptr, ptr %.sroa.016.024.i, align 8, !tbaa !243
+  %i.i = load ptr, ptr %.sroa.016.027.i, align 8, !tbaa !243
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %.sroa.0.1.i = phi ptr [ %i.h, %bb.c ], [ %.sroa.0.023.i, %bb.d ] ; 3 uses
-  %.sroa.016.1.i = phi ptr [ %.sroa.016.024.i, %bb.c ], [ %i.i, %bb.d ] ; 2 uses
-  %4 = icmp ne ptr %.sroa.016.1.i, %0
-  %5 = icmp ne ptr %.sroa.0.1.i, %1
-  %or.cond.i = and i1 %5, %4
-  br i1 %or.cond.i, label %.lr.ph.i.a, label %.critedge.i, !llvm.loop !3118
+  %.sroa.0.1.i = phi i64 [ %4, %bb.c ], [ %.sroa.0.026.i, %bb.d ] ; 2 uses
+  %.sroa.016.1.i = phi ptr [ %.sroa.016.027.i, %bb.c ], [ %i.i, %bb.d ] ; 2 uses
+  %.not22.i = icmp eq ptr %.sroa.016.1.i, %0
+  br i1 %.not22.i, label %..critedge.loopexit.i_crit_edge, label %.lr.ph.i, !llvm.loop !3118
 
-.critedge.i:                                      ; preds = %bb.e, %bb.b
-  %.sroa.0.0.lcssa.i = phi ptr [ %i.b, %bb.b ], [ %.sroa.0.1.i, %bb.e ] ; 3 uses
-  %.not21.i = icmp eq ptr %.sroa.0.0.lcssa.i, %1
+..critedge.loopexit.i_crit_edge:                  ; preds = %bb.e
+  %.pre = inttoptr i64 %.sroa.0.1.i to ptr
+  br label %.critedge.i, !llvm.loop !3118
+
+.critedge.i:                                      ; preds = %.lr.ph.i, %..critedge.loopexit.i_crit_edge, %bb.b
+  %.sroa.0.0.lcssa.i = phi ptr [ %i.b, %bb.b ], [ %.pre, %..critedge.loopexit.i_crit_edge ], [ %3, %.lr.ph.i ] ; 3 uses
+  %.not21.i = icmp eq ptr %1, %.sroa.0.0.lcssa.i
   br i1 %.not21.i, label %.preheader.i.i.i.i, label %bb.f
 
 bb.f:                                             ; preds = %.critedge.i
@@ -249,7 +259,7 @@ bb.f:                                             ; preds = %.critedge.i
 
 .preheader.i.i.i.i:                               ; preds = %.critedge.i, %bb.f
   %.sroa.0.2.i = phi ptr [ %1, %bb.f ], [ %.sroa.0.0.lcssa.i, %.critedge.i ] ; 2 uses
-  %.not13.i.i.i.i = icmp eq ptr %.sroa.0.2.i, %1
+  %.not13.i.i.i.i = icmp eq ptr %1, %.sroa.0.2.i
   br i1 %.not13.i.i.i.i, label %_ZNSt7__cxx114listIiSaIiEE15_Finalize_mergeD2Ev.exit.i, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %.preheader.i.i.i.i, %.lr.ph.i.i.i.i

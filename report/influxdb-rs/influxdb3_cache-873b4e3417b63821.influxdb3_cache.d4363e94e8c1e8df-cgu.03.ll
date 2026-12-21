@@ -205,16 +205,17 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
 
 bb.c:                                             ; preds = %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit.i, %.split11.i, %.split12.i, %.split13.i, %.split.i
   %.sroa.440.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.pn3, i64 32
-  %.sroa.440.0.copyload.i = load i64, ptr %.sroa.440.0..sroa_idx.i, align 8 ; 5 uses
+  %.sroa.432.0.copyload.i = load b64, ptr %.sroa.440.0..sroa_idx.i, align 8 ; 3 uses
   %.sroa.541.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.pn3, i64 40
   %.sroa.541.0.copyload.i = load i64, ptr %.sroa.541.0..sroa_idx.i, align 8 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.440.0.copyload.i to i8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.0.04, ptr noundef nonnull align 8 dereferenceable(24) %.pn3, i64 24, i1 false)
   %i.aj = icmp eq ptr %.pn3, %0
   br i1 %i.aj, label %.split17._crit_edge.i, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.c
-  %.8..cast.i = inttoptr i64 %.sroa.440.0.copyload.i to ptr
+  %2 = bitcast b64 %.sroa.432.0.copyload.i to i64 ; 3 uses
+  %.sroa.5.0.extract.trunc.i = trunc i64 %2 to i8
+  %.8..cast.i = bitcast b64 %.sroa.432.0.copyload.i to ptr
   br label %bb.d
 
 bb.d:                                             ; preds = %.backedge.i, %.lr.ph.i
@@ -248,17 +249,17 @@ bb.f:                                             ; preds = %bb.e
 
 .split17.i:                                       ; preds = %bb.e
   %i.ar = load i64, ptr %i.ap, align 8, !alias.scope !451, !noundef !4
-  %2 = icmp slt i64 %.sroa.440.0.copyload.i, %i.ar
-  br i1 %2, label %.backedge.i, label %.split17._crit_edge.i
+  %3 = icmp sgt i64 %i.ar, %2
+  br i1 %3, label %.backedge.i, label %.split17._crit_edge.i
 
 .split16.i:                                       ; preds = %bb.e
   %i.as = load i64, ptr %i.ap, align 8, !alias.scope !451, !noundef !4
-  %3 = icmp ult i64 %.sroa.440.0.copyload.i, %i.as
-  br i1 %3, label %.backedge.i, label %.split17._crit_edge.i
+  %4 = icmp ugt i64 %i.as, %2
+  br i1 %4, label %.backedge.i, label %.split17._crit_edge.i
 
 .split15.i:                                       ; preds = %bb.e
   %i.at = load i8, ptr %i.ap, align 8, !range !10, !alias.scope !451, !noundef !4
-  %i.au = icmp samesign ugt i8 %i.at, %.sroa.5.sroa.0.0.extract.trunc.i
+  %i.au = icmp samesign ugt i8 %i.at, %.sroa.5.0.extract.trunc.i
   br i1 %i.au, label %.backedge.i, label %.split17._crit_edge.i
 
 _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i: ; preds = %bb.e
@@ -283,7 +284,7 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
   %.sroa.0.0.lcssa.i = phi ptr [ %0, %bb.c ], [ %0, %.backedge.i ], [ %.sroa.0.019.i, %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i ], [ %.sroa.0.019.i, %.split14.i ], [ %.sroa.0.019.i, %.split15.i ], [ %.sroa.0.019.i, %.split16.i ], [ %.sroa.0.019.i, %.split17.i ] ; 3 uses
   store i64 %i.b, ptr %.sroa.0.0.lcssa.i, align 8, !noalias !453
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i, i64 8
-  store i64 %.sroa.440.0.copyload.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !453
+  store b64 %.sroa.432.0.copyload.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !453
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i, i64 16
   store i64 %.sroa.541.0.copyload.i, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !453
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNvYB18_NtNtBa_3cmp10PartialOrd2ltEB1e_.exit
@@ -686,16 +687,17 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
 
 bb.j:                                             ; preds = %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit.i32.1.i, %.split13.i.1.i, %.split12.i.1.i, %.split11.i.1.i, %.split.i.1.i
   %.sroa.440.0..sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  %.sroa.440.0.copyload.i.1.i = load i64, ptr %.sroa.440.0..sroa_idx.i.1.i, align 8, !alias.scope !844 ; 5 uses
+  %.sroa.432.0.copyload.i.1.i = load b64, ptr %.sroa.440.0..sroa_idx.i.1.i, align 8, !alias.scope !844 ; 3 uses
   %.sroa.541.0..sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %.sroa.541.0.copyload.i.1.i = load i64, ptr %.sroa.541.0..sroa_idx.i.1.i, align 8, !alias.scope !844 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc.i.1.i = trunc i64 %.sroa.440.0.copyload.i.1.i to i8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.u, ptr noundef nonnull align 8 dereferenceable(24) %i.v, i64 24, i1 false), !alias.scope !844
   %i.be = icmp eq i64 %.sroa.05.011.1.i, 1
   br i1 %i.be, label %.split17._crit_edge.i.1.i, label %.lr.ph.i31.1.i
 
 .lr.ph.i31.1.i:                                   ; preds = %bb.j
-  %.8..cast.i.1.i = inttoptr i64 %.sroa.440.0.copyload.i.1.i to ptr
+  %7 = bitcast b64 %.sroa.432.0.copyload.i.1.i to i64 ; 3 uses
+  %.sroa.5.0.extract.trunc.i.1.i = trunc i64 %7 to i8
+  %.8..cast.i.1.i = bitcast b64 %.sroa.432.0.copyload.i.1.i to ptr
   br label %bb.k
 
 bb.k:                                             ; preds = %.backedge.i.1.i, %.lr.ph.i31.1.i
@@ -726,18 +728,18 @@ bb.l:                                             ; preds = %bb.k
 
 .split15.i.1.i:                                   ; preds = %bb.l
   %i.bm = load i8, ptr %i.bl, align 8, !range !10, !alias.scope !848, !noundef !4
-  %i.bn = icmp samesign ugt i8 %i.bm, %.sroa.5.sroa.0.0.extract.trunc.i.1.i
+  %i.bn = icmp samesign ugt i8 %i.bm, %.sroa.5.0.extract.trunc.i.1.i
   br i1 %i.bn, label %.backedge.i.1.i, label %.split17._crit_edge.i.1.i
 
 .split16.i.1.i:                                   ; preds = %bb.l
   %i.bo = load i64, ptr %i.bl, align 8, !alias.scope !848, !noundef !4
-  %7 = icmp ult i64 %.sroa.440.0.copyload.i.1.i, %i.bo
-  br i1 %7, label %.backedge.i.1.i, label %.split17._crit_edge.i.1.i
+  %8 = icmp ugt i64 %i.bo, %7
+  br i1 %8, label %.backedge.i.1.i, label %.split17._crit_edge.i.1.i
 
 .split17.i.1.i:                                   ; preds = %bb.l
   %i.bp = load i64, ptr %i.bl, align 8, !alias.scope !848, !noundef !4
-  %8 = icmp slt i64 %.sroa.440.0.copyload.i.1.i, %i.bp
-  br i1 %8, label %.backedge.i.1.i, label %.split17._crit_edge.i.1.i
+  %9 = icmp sgt i64 %i.bp, %7
+  br i1 %9, label %.backedge.i.1.i, label %.split17._crit_edge.i.1.i
 
 _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i.1.i: ; preds = %bb.l
   %i.bq = load ptr, ptr %i.bl, align 8, !alias.scope !848, !nonnull !4, !noundef !4
@@ -761,7 +763,7 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
   %.sroa.0.0.lcssa.i.1.i = phi ptr [ %i.v, %bb.j ], [ %.sroa.0.019.i.1.i, %.split17.i.1.i ], [ %.sroa.0.019.i.1.i, %.split16.i.1.i ], [ %.sroa.0.019.i.1.i, %.split15.i.1.i ], [ %.sroa.0.019.i.1.i, %.split14.i.1.i ], [ %.sroa.0.019.i.1.i, %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i.1.i ], [ %i.p, %.backedge.i.1.i ] ; 3 uses
   store i64 %i.w, ptr %.sroa.0.0.lcssa.i.1.i, align 8, !alias.scope !844, !noalias !850
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1.i, i64 8
-  store i64 %.sroa.440.0.copyload.i.1.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !844, !noalias !850
+  store b64 %.sroa.432.0.copyload.i.1.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !844, !noalias !850
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1.i, i64 16
   store i64 %.sroa.541.0.copyload.i.1.i, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !844, !noalias !850
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNvYB18_NtNtBa_3cmp10PartialOrd2ltEB1e_.exit.1.i
@@ -1073,16 +1075,17 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
 
 bb.af:                                            ; preds = %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit.i32.i, %.split11.i.i, %.split12.i.i, %.split13.i.i, %.split.i.i
   %.sroa.440.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.fu, i64 8
-  %.sroa.440.0.copyload.i.i = load i64, ptr %.sroa.440.0..sroa_idx.i.i, align 8, !alias.scope !844 ; 5 uses
+  %.sroa.432.0.copyload.i.i = load b64, ptr %.sroa.440.0..sroa_idx.i.i, align 8, !alias.scope !844 ; 3 uses
   %.sroa.541.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.fu, i64 16
   %.sroa.541.0.copyload.i.i = load i64, ptr %.sroa.541.0..sroa_idx.i.i, align 8, !alias.scope !844 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc.i.i = trunc i64 %.sroa.440.0.copyload.i.i to i8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.fu, ptr noundef nonnull align 8 dereferenceable(24) %i.fv, i64 24, i1 false), !alias.scope !844
   %i.he = icmp eq i64 %.sroa.05.011.i, 1
   br i1 %i.he, label %.split17._crit_edge.i.i, label %.lr.ph.i31.i
 
 .lr.ph.i31.i:                                     ; preds = %bb.af
-  %.8..cast.i.i = inttoptr i64 %.sroa.440.0.copyload.i.i to ptr
+  %10 = bitcast b64 %.sroa.432.0.copyload.i.i to i64 ; 3 uses
+  %.sroa.5.0.extract.trunc.i.i = trunc i64 %10 to i8
+  %.8..cast.i.i = bitcast b64 %.sroa.432.0.copyload.i.i to ptr
   br label %bb.ag
 
 bb.ag:                                            ; preds = %.backedge.i.i, %.lr.ph.i31.i
@@ -1116,17 +1119,17 @@ bb.ah:                                            ; preds = %bb.ag
 
 .split17.i.i:                                     ; preds = %bb.ah
   %i.hm = load i64, ptr %i.hk, align 8, !alias.scope !886, !noundef !4
-  %9 = icmp slt i64 %.sroa.440.0.copyload.i.i, %i.hm
-  br i1 %9, label %.backedge.i.i, label %.split17._crit_edge.i.i
+  %11 = icmp sgt i64 %i.hm, %10
+  br i1 %11, label %.backedge.i.i, label %.split17._crit_edge.i.i
 
 .split16.i.i:                                     ; preds = %bb.ah
   %i.hn = load i64, ptr %i.hk, align 8, !alias.scope !886, !noundef !4
-  %10 = icmp ult i64 %.sroa.440.0.copyload.i.i, %i.hn
-  br i1 %10, label %.backedge.i.i, label %.split17._crit_edge.i.i
+  %12 = icmp ugt i64 %i.hn, %10
+  br i1 %12, label %.backedge.i.i, label %.split17._crit_edge.i.i
 
 .split15.i.i:                                     ; preds = %bb.ah
   %i.ho = load i8, ptr %i.hk, align 8, !range !10, !alias.scope !886, !noundef !4
-  %i.hp = icmp samesign ugt i8 %i.ho, %.sroa.5.sroa.0.0.extract.trunc.i.i
+  %i.hp = icmp samesign ugt i8 %i.ho, %.sroa.5.0.extract.trunc.i.i
   br i1 %i.hp, label %.backedge.i.i, label %.split17._crit_edge.i.i
 
 _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i.i: ; preds = %bb.ah
@@ -1151,7 +1154,7 @@ _RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4N
   %.sroa.0.0.lcssa.i.i = phi ptr [ %i.fv, %bb.af ], [ %.sroa.0.019.i.i, %.split17.i.i ], [ %.sroa.0.019.i.i, %.split16.i.i ], [ %.sroa.0.019.i.i, %.split15.i.i ], [ %.sroa.0.019.i.i, %.split14.i.i ], [ %.sroa.0.019.i.i, %_RNvYNvYNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNtNtCs4NRVxsYgnAr_4core3cmp10PartialOrd2ltINtNtNtB1b_3ops8function5FnMutTRB5_B2i_EE8call_mutBb_.exit12.i.i ], [ %2, %.backedge.i.i ] ; 3 uses
   store i64 %i.fw, ptr %.sroa.0.0.lcssa.i.i, align 8, !alias.scope !844, !noalias !850
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.i, i64 8
-  store i64 %.sroa.440.0.copyload.i.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !844, !noalias !850
+  store b64 %.sroa.432.0.copyload.i.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !844, !noalias !850
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.i, i64 16
   store i64 %.sroa.541.0.copyload.i.i, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !844, !noalias !850
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCsidB8gjke19X_15influxdb3_cache10last_cache5cache8KeyValueNvYB18_NtNtBa_3cmp10PartialOrd2ltEB1e_.exit.i
@@ -1554,7 +1557,7 @@ begin_hunk_2_@llvm.memset.p0.i64
 !846 = !{!698}
 !847 = !{!700}
 !848 = !{!700, !698, !696, !685}
-!849 = !{!703, !700, !702, !698, !701, !696, !684}
+!849 = !{!703, !700, !702, !698, !701, !696}
 !850 = !{!707, !705}
 !851 = !{!709}
 !852 = !{!711}
@@ -1592,7 +1595,7 @@ begin_hunk_2_@llvm.memset.p0.i64
 !884 = !{!750}
 !885 = !{!752}
 !886 = !{!752, !750, !748, !685}
-!887 = !{!755, !752, !754, !750, !753, !748, !684}
+!887 = !{!755, !752, !754, !750, !753, !748}
 !888 = !{!757}
 !889 = !{!759}
 !890 = !{!760}

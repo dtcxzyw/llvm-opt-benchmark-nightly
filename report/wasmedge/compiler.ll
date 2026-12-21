@@ -205,9 +205,11 @@ bb.a:
   %i.i = load ptr, ptr %1, align 8, !tbaa !108, !noalias !1303
   %i.j = call ptr @LLVMBuildInBoundsGEP2(ptr noundef %i.i, ptr noundef %i.c, ptr noundef %i.e, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %6) #17, !noalias !1303
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !1303
-  %7 = load i64, ptr %2, align 8, !tbaa !71
-  %i.k = inttoptr i64 %7 to ptr                   ; 2 uses
-  %i.l = call ptr @LLVMPointerType(ptr noundef %i.k, i32 noundef 0) #17, !noalias !1305
+  %7 = load b64, ptr %2, align 8, !tbaa !71       ; 2 uses
+  %.cast = bitcast b64 %7 to i64
+  %i.k = inttoptr i64 %.cast to ptr
+  %.cast9 = bitcast b64 %7 to ptr
+  %i.l = call ptr @LLVMPointerType(ptr noundef %.cast9, i32 noundef 0) #17, !noalias !1305
   %i.m = load ptr, ptr %1, align 8, !tbaa !108, !noalias !1306
   %i.n = call ptr @LLVMBuildBitCast(ptr noundef %i.m, ptr noundef %i.j, ptr noundef %i.l, ptr noundef nonnull @.str.13) #17, !noalias !1306
   call void @llvm.experimental.noalias.scope.decl(metadata !1307)
@@ -490,9 +492,11 @@ bb.a:
   %i.i = load ptr, ptr %0, align 8, !tbaa !108, !noalias !1359
   %i.j = call ptr @LLVMBuildInBoundsGEP2(ptr noundef %i.i, ptr noundef %i.c, ptr noundef %i.e, ptr noundef nonnull %i.a, i32 noundef 1, ptr noundef %5) #17, !noalias !1359
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !1359
-  %6 = load i64, ptr %1, align 8, !tbaa !100
-  %i.k = inttoptr i64 %6 to ptr                   ; 2 uses
-  %i.l = call ptr @LLVMTypeOf(ptr noundef %i.k) #17, !noalias !1361
+  %6 = load b64, ptr %1, align 8, !tbaa !100      ; 2 uses
+  %.cast = bitcast b64 %6 to i64
+  %i.k = inttoptr i64 %.cast to ptr
+  %.cast12 = bitcast b64 %6 to ptr
+  %i.l = call ptr @LLVMTypeOf(ptr noundef %.cast12) #17, !noalias !1361
   %i.m = call ptr @LLVMPointerType(ptr noundef %i.l, i32 noundef 0) #17, !noalias !1362
   %i.n = load ptr, ptr %0, align 8, !tbaa !108, !noalias !1363
   %i.o = call ptr @LLVMBuildBitCast(ptr noundef %i.n, ptr noundef %i.j, ptr noundef %i.m, ptr noundef %5) #17, !noalias !1363
@@ -895,7 +899,7 @@ begin_hunk_1_@bcmp
 !736 = !{!633}
 !737 = !{!637, !635}
 !738 = !{!639, !637, !635}
-!739 = !{!641, !635}
+!739 = !{!641}
 !740 = !{!643, !635}
 !741 = !{!645, !635}
 !742 = !{!647}
@@ -1059,7 +1063,7 @@ begin_hunk_1_@bcmp
 !900 = !{!817}
 !901 = !{!821, !819}
 !902 = !{!823, !821, !819}
-!903 = !{!825, !819}
+!903 = !{!825}
 !904 = !{!827, !819}
 !905 = !{!829, !819}
 !906 = !{!831}
@@ -1462,7 +1466,7 @@ begin_hunk_2_@bcmp
 !4752 = !{!4684}
 !4753 = !{!4688, !4686}
 !4754 = !{!4690, !4688, !4686}
-!4755 = !{!4692, !4686}
+!4755 = !{!4692}
 !4756 = !{!4694, !4686}
 !4757 = !{!4696, !4686}
 !4758 = !{!4698}
@@ -1622,7 +1626,7 @@ begin_hunk_2_@bcmp
 !4912 = !{!4859}
 !4913 = !{!4863, !4861}
 !4914 = !{!4865, !4863, !4861}
-!4915 = !{!4867, !4861}
+!4915 = !{!4867}
 !4916 = !{!4869, !4861}
 !4917 = !{!4871, !4861}
 !4918 = !{!4873}
@@ -1780,7 +1784,7 @@ begin_hunk_2_@bcmp
 !5070 = !{!5003}
 !5071 = !{!5007, !5005}
 !5072 = !{!5009, !5007, !5005}
-!5073 = !{!5011, !5005}
+!5073 = !{!5011}
 !5074 = !{!5013, !5005}
 !5075 = !{!5015, !5005}
 !5076 = !{!5017}
@@ -1923,7 +1927,7 @@ begin_hunk_2_@bcmp
 !5213 = !{!5161}
 !5214 = !{!5165, !5163}
 !5215 = !{!5167, !5165, !5163}
-!5216 = !{!5169, !5163}
+!5216 = !{!5169}
 !5217 = !{!5171, !5163}
 !5218 = !{!5173, !5163}
 !5219 = !{!5175}

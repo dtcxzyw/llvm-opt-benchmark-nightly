@@ -205,8 +205,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.aj = phi i64 [ %i.z, %bb.f ], [ %i.ah, %bb.g ] ; 5 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 32 ; 2 uses
   %.idx.i.i.i.i.i = shl nsw i64 %i.aj, 2
-  %i.al = getelementptr inbounds i8, ptr %i.ai, i64 %.idx.i.i.i.i.i ; 2 uses
-  %i.am = ptrtoint ptr %i.al to i64               ; 3 uses
+  %i.al = getelementptr inbounds i8, ptr %i.ai, i64 %.idx.i.i.i.i.i ; 4 uses
+  %i.am = ptrtoint ptr %i.al to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.an = icmp eq i64 %i.aj, 0
@@ -218,9 +218,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br label %"_ZZN25Benchmark_SortSingle_Test8TestBodyEvENK3$_0clEv.exit.i"
 
 bb.i:                                             ; preds = %bb.h
-  %9 = ptrtoint ptr %i.ai to i64
-  store i64 %i.am, ptr %4, align 8, !tbaa !241
-  store i64 %9, ptr %5, align 8, !tbaa !241
+  store ptr %i.al, ptr %4, align 8, !tbaa !241
+  store ptr %i.ai, ptr %5, align 8, !tbaa !241
   %i.ao = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.aj, i1 true)
   %i.ap = shl nuw nsw i64 %i.ao, 1
   %i.aq = sub nuw nsw i64 126, %i.ap
@@ -231,7 +230,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ar, label %.lr.ph.i.i.i.i.i.i.i.i.i.i, label %"_ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortI8positionZZN25Benchmark_SortSingle_Test8TestBodyEvENK3$_0clEvEUlRKT_RKT0_E_S0_JEEEvSD_T1_DpOT2_EUlSA_SD_E_JETkSt22random_access_iteratorSt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPS3_St6vectorIS3_S4_EEEETkSt22random_access_iteratorST_EEvSH_T2_SA_DpOT0_.exit.thread35.i.i.i.i.i"
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %bb.i
-  store i64 %i.am, ptr %2, align 8, !tbaa !241
+  store ptr %i.al, ptr %2, align 8, !tbaa !241
   %i.as = getelementptr inbounds i8, ptr %i.al, i64 -64 ; 2 uses
   call fastcc void @"_ZSt16__insertion_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt6entityESt6vectorIS4_SaIS4_EEEEENS1_5__ops15_Iter_comp_iterIZNS3_14basic_registryIS4_S7_E4sortI8positionZZN25Benchmark_SortSingle_Test8TestBodyEvENK3$_0clEvEUlRKT_RKT0_E_NS3_8std_sortEJEEEvSM_T1_DpOT2_EUlSJ_SM_E_EEEvSJ_SJ_SM_"(ptr nofreeobj noundef align 8 dead_on_return dereferenceable(8) %2, ptr nonnull %i.as, ptr nonnull readonly %i.u)
   %i.at = getelementptr inbounds nuw i8, ptr %i.u, i64 8
@@ -568,8 +567,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.aj = phi i64 [ %i.z, %bb.f ], [ %i.ah, %bb.g ] ; 5 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.u, i64 32 ; 2 uses
   %.idx.i.i.i = shl nsw i64 %i.aj, 2
-  %i.al = getelementptr inbounds i8, ptr %i.ai, i64 %.idx.i.i.i ; 2 uses
-  %i.am = ptrtoint ptr %i.al to i64               ; 3 uses
+  %i.al = getelementptr inbounds i8, ptr %i.ai, i64 %.idx.i.i.i ; 4 uses
+  %i.am = ptrtoint ptr %i.al to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   %i.an = icmp eq i64 %i.aj, 0
@@ -581,9 +580,8 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br label %"_ZN4entt14basic_registryINS_6entityESaIS1_EE4sortI8positionZN24Benchmark_SortMulti_Test8TestBodyEvE3$_0NS_8std_sortEJEEEvT0_T1_DpOT2_.exit"
 
 bb.i:                                             ; preds = %bb.h
-  %10 = ptrtoint ptr %i.ai to i64
-  store i64 %i.am, ptr %6, align 8, !tbaa !241
-  store i64 %10, ptr %7, align 8, !tbaa !241
+  store ptr %i.al, ptr %6, align 8, !tbaa !241
+  store ptr %i.ai, ptr %7, align 8, !tbaa !241
   %i.ao = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.aj, i1 true)
   %i.ap = shl nuw nsw i64 %i.ao, 1
   %i.aq = sub nuw nsw i64 126, %i.ap
@@ -594,7 +592,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ar, label %.lr.ph.i.i.i.i.i.i.i.i, label %"_ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortI8positionZN24Benchmark_SortMulti_Test8TestBodyEvE3$_0S0_JEEEvT0_T1_DpOT2_EUlT_SA_E_JETkSt22random_access_iteratorSt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPS3_St6vectorIS3_S4_EEEETkSt22random_access_iteratorSO_EEvSB_T2_SF_DpOT0_.exit.thread35.i.i.i"
 
 .lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %bb.i
-  store i64 %i.am, ptr %4, align 8, !tbaa !241
+  store ptr %i.al, ptr %4, align 8, !tbaa !241
   %i.as = getelementptr inbounds i8, ptr %i.al, i64 -64 ; 2 uses
   call fastcc void @"_ZSt16__insertion_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt6entityESt6vectorIS4_SaIS4_EEEEENS1_5__ops15_Iter_comp_iterIZNS3_14basic_registryIS4_S7_E4sortI8positionZN24Benchmark_SortMulti_Test8TestBodyEvE3$_0NS3_8std_sortEJEEEvT0_T1_DpOT2_EUlT_SK_E_EEEvSP_SP_SK_"(ptr nofreeobj noundef align 8 dead_on_return dereferenceable(8) %4, ptr nonnull %i.as, ptr nonnull readonly %i.u)
   %i.at = getelementptr inbounds nuw i8, ptr %i.u, i64 8
@@ -997,8 +995,8 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.bi = phi i64 [ %i.ay, %bb.g ], [ %i.bg, %bb.h ] ; 5 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.hw, i64 32 ; 2 uses
   %.idx.i.i.i.i.i = shl nsw i64 %i.bi, 2
-  %i.bk = getelementptr inbounds i8, ptr %i.bh, i64 %.idx.i.i.i.i.i ; 2 uses
-  %i.bl = ptrtoint ptr %i.bk to i64               ; 3 uses
+  %i.bk = getelementptr inbounds i8, ptr %i.bh, i64 %.idx.i.i.i.i.i ; 4 uses
+  %i.bl = ptrtoint ptr %i.bk to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
   %i.bm = icmp eq i64 %i.bi, 0
@@ -1010,9 +1008,8 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br label %"_ZZN34Benchmark_AlmostSortedStdSort_Test8TestBodyEvENK3$_0clEv.exit.i"
 
 bb.j:                                             ; preds = %bb.i
-  %10 = ptrtoint ptr %i.bh to i64
-  store i64 %i.bl, ptr %4, align 8, !tbaa !241
-  store i64 %10, ptr %5, align 8, !tbaa !241
+  store ptr %i.bk, ptr %4, align 8, !tbaa !241
+  store ptr %i.bh, ptr %5, align 8, !tbaa !241
   %i.bn = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.bi, i1 true)
   %i.bo = shl nuw nsw i64 %i.bn, 1
   %i.bp = sub nuw nsw i64 126, %i.bo
@@ -1023,7 +1020,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.bq, label %.lr.ph.i.i.i.i.i.i.i.i.i.i, label %"_ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortI8positionZZN34Benchmark_AlmostSortedStdSort_Test8TestBodyEvENK3$_0clEvEUlRKT_RKT0_E_S0_JEEEvSD_T1_DpOT2_EUlSA_SD_E_JETkSt22random_access_iteratorSt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPS3_St6vectorIS3_S4_EEEETkSt22random_access_iteratorST_EEvSH_T2_SA_DpOT0_.exit.thread35.i.i.i.i.i"
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i:                       ; preds = %bb.j
-  store i64 %i.bl, ptr %2, align 8, !tbaa !241
+  store ptr %i.bk, ptr %2, align 8, !tbaa !241
   %i.br = getelementptr inbounds i8, ptr %i.bk, i64 -64 ; 2 uses
   call fastcc void @"_ZSt16__insertion_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt6entityESt6vectorIS4_SaIS4_EEEEENS1_5__ops15_Iter_comp_iterIZNS3_14basic_registryIS4_S7_E4sortI8positionZZN34Benchmark_AlmostSortedStdSort_Test8TestBodyEvENK3$_0clEvEUlRKT_RKT0_E_NS3_8std_sortEJEEEvSM_T1_DpOT2_EUlSJ_SM_E_EEEvSJ_SJ_SM_"(ptr nofreeobj noundef align 8 dead_on_return dereferenceable(8) %2, ptr nonnull %i.br, ptr nonnull readonly %i.hw)
   %i.bs = getelementptr inbounds nuw i8, ptr %i.hw, i64 8

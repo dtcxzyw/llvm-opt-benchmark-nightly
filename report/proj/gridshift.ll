@@ -204,8 +204,8 @@ bb.bq:                                            ; preds = %bb.bk, %bb.bd
   br i1 %.not.i.i.i492, label %_ZNSt6vectorIiSaIiEED2Ev.exit.i.i.i.i.i.i.i.i, label %.thread.i.i.i
 
 .thread.i.i.i:                                    ; preds = %bb.bq, %bb.bp, %._crit_edge.thread.i54.i.i.i.i, %bb.bm, %bb.bi, %._crit_edge.thread.i33.i.i.i.i, %bb.bf, %bb.bb, %._crit_edge.thread.i.i.i.i.i, %bb.ay
-  %.sroa.12.2.i21.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i, %bb.bq ], [ %.010.lcssa19.i25.i.i.i.i, %bb.bi ], [ %.010.lcssa19.i.i.i.i.i, %bb.bb ], [ %spec.select22.i.i.i.i, %bb.bf ], [ %.010.lcssa20.i55.i.i.i.i, %._crit_edge.thread.i54.i.i.i.i ], [ %.010.lcssa20.i34.i.i.i.i, %._crit_edge.thread.i33.i.i.i.i ], [ %.010.lcssa20.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i ], [ %spec.select24.i.i.i.i, %bb.bm ], [ %i.qe, %bb.ay ], [ %.010.lcssa19.i46.i.i.i.i, %bb.bp ] ; 3 uses
-  %.sroa.021.2.i20.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i, %bb.bq ], [ null, %bb.bi ], [ null, %bb.bb ], [ %spec.select.i.i.i.i, %bb.bf ], [ null, %._crit_edge.thread.i54.i.i.i.i ], [ null, %._crit_edge.thread.i33.i.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i.i ], [ %spec.select23.i.i.i.i, %bb.bm ], [ null, %bb.ay ], [ null, %bb.bp ]
+  %.sroa.12.2.i21.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i, %bb.bq ], [ %.010.lcssa19.i25.i.i.i.i, %bb.bi ], [ %.010.lcssa19.i.i.i.i.i, %bb.bb ], [ %i.qe, %bb.ay ], [ %.010.lcssa20.i55.i.i.i.i, %._crit_edge.thread.i54.i.i.i.i ], [ %spec.select24.i.i.i.i, %bb.bm ], [ %spec.select22.i.i.i.i, %bb.bf ], [ %.010.lcssa20.i34.i.i.i.i, %._crit_edge.thread.i33.i.i.i.i ], [ %.010.lcssa20.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i ], [ %.010.lcssa19.i46.i.i.i.i, %bb.bp ] ; 3 uses
+  %.sroa.021.2.i20.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i, %bb.bq ], [ null, %bb.bi ], [ null, %bb.bb ], [ null, %bb.ay ], [ null, %._crit_edge.thread.i54.i.i.i.i ], [ %spec.select23.i.i.i.i, %bb.bm ], [ %spec.select.i.i.i.i, %bb.bf ], [ null, %._crit_edge.thread.i33.i.i.i.i ], [ null, %._crit_edge.thread.i.i.i.i.i ], [ null, %bb.bp ]
   %.not.i.i10.i.i.i = icmp ne ptr %.sroa.021.2.i20.i.i.i, null
   %i.sb = icmp eq ptr %.sroa.12.2.i21.i.i.i, %i.j
   %or.cond.i.i.i.i.i = select i1 %.not.i.i10.i.i.i, i1 true, i1 %i.sb
@@ -218,7 +218,7 @@ bb.br:                                            ; preds = %.thread.i.i.i
   br label %.critedge370
 
 _ZNSt6vectorIiSaIiEED2Ev.exit.i.i.i.i.i.i.i.i:    ; preds = %bb.bq, %bb.bp, %bb.bj, %bb.bi, %bb.bb
-  %.sroa.012.0.ph.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i, %bb.bq ], [ %.sroa.01.0.i26.i.i.i.i, %bb.bi ], [ %.sroa.01.0.i.i.i.i.i, %bb.bb ], [ %.sroa.01.0.i47.i.i.i.i, %bb.bp ], [ %.08.lcssa.i.i.i28.i, %bb.bj ]
+  %.sroa.012.0.ph.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i, %bb.bq ], [ %.sroa.01.0.i.i.i.i.i, %bb.bb ], [ %.sroa.01.0.i47.i.i.i.i, %bb.bp ], [ %.sroa.01.0.i26.i.i.i.i, %bb.bi ], [ %.08.lcssa.i.i.i28.i, %bb.bj ]
   call void @_ZdlPvm(ptr noundef nonnull %i.nx, i64 noundef 12) #24
   %.pre.i.i.i = load ptr, ptr %i.pt, align 8, !tbaa !109 ; 3 uses
   %.not.i.i.i1.i.i.i.i.i.i.i.i = icmp eq ptr %.pre.i.i.i, null
@@ -621,9 +621,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessINSt7__c
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ %1, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit ], [ null, %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

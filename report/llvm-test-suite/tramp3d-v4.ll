@@ -205,7 +205,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit43.2:
   %.sroa.11.0 = phi i32 [ %.sroa.11.1.ph, %bb.h ], [ 2, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2 ]
   %.sroa.6.0 = phi i32 [ %.sroa.6.2, %bb.h ], [ 1, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2 ]
   %.sroa.0.0 = phi i32 [ %.sroa.0.2, %bb.h ], [ 0, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2 ]
-  %.sroa.060.079 = phi ptr [ %6, %bb.h ], [ %i.r, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2 ]
+  %.sroa.060.079 = phi ptr [ %13, %bb.h ], [ %i.r, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2 ] ; 3 uses
   br label %.outer
 
 ._crit_edge:                                      ; preds = %bb.h, %_ZNSt6vectorIiSaIiEED2Ev.exit43.2
@@ -264,36 +264,42 @@ bb.c:                                             ; preds = %bb.b
   %i.ba = zext nneg i32 %.sroa.0.2 to i64         ; 3 uses
   %i.bb = getelementptr inbounds nuw [24 x i8], ptr %3, i64 %i.ba ; 2 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 8
-  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !993, !noalias !3006
-  %i.be = load ptr, ptr %i.bb, align 8, !tbaa !993, !noalias !3007 ; 2 uses
-  %6 = getelementptr inbounds i8, ptr %.sroa.060.079, i64 -4 ; 4 uses
-  br label %bb.d
+  %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !993, !noalias !3006 ; 3 uses
+  %i.be = load ptr, ptr %i.bb, align 8, !tbaa !993, !noalias !3007 ; 3 uses
+  %6 = icmp ult ptr %i.be, %i.bd
+  br i1 %6, label %bb.d, label %.loopexit
 
-bb.d:                                             ; preds = %bb.e, %bb.c
-  %.sroa.057.0 = phi ptr [ %i.bd, %bb.c ], [ %8, %bb.e ] ; 3 uses
-  %7 = icmp ult ptr %i.be, %.sroa.057.0
-  br i1 %7, label %bb.e, label %.loopexit
+bb.d:                                             ; preds = %bb.c
+  %7 = getelementptr inbounds i8, ptr %.sroa.060.079, i64 -4
+  %8 = load i32, ptr %7, align 4, !tbaa !163      ; 2 uses
+  br label %bb.e
 
-bb.e:                                             ; preds = %bb.d
-  %8 = getelementptr inbounds i8, ptr %.sroa.057.0, i64 -4 ; 2 uses
-  %9 = load i32, ptr %8, align 4, !tbaa !163      ; 2 uses
-  %i.bf = load i32, ptr %6, align 4, !tbaa !163
-  %i.bg = icmp eq i32 %9, %i.bf
-  br i1 %i.bg, label %bb.f, label %bb.d, !llvm.loop !3003
+bb.e:                                             ; preds = %bb.d, %10
+  %.sroa.057.0.in77 = phi ptr [ %i.bd, %bb.d ], [ %9, %10 ] ; 2 uses
+  %9 = getelementptr inbounds i8, ptr %.sroa.057.0.in77, i64 -4 ; 4 uses
+  %i.bf = load i32, ptr %9, align 4, !tbaa !163
+  %i.bg = icmp eq i32 %i.bf, %8
+  br i1 %i.bg, label %bb.f, label %10
 
 bb.f:                                             ; preds = %bb.e
   %i.bh = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.ba ; 2 uses
   %i.bi = load i32, ptr %i.bh, align 4, !tbaa !163
-  %i.bj = mul nsw i32 %i.bi, %9
+  %i.bj = mul nsw i32 %i.bi, %8
   store i32 %i.bj, ptr %i.bh, align 4, !tbaa !163
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.d, %bb.f
-  %i.bk = icmp eq ptr %.sroa.057.0, %i.be
+10:                                               ; preds = %bb.e
+  %11 = icmp ult ptr %i.be, %9
+  br i1 %11, label %bb.e, label %.loopexit, !llvm.loop !3003
+
+.loopexit:                                        ; preds = %10, %bb.c, %bb.f
+  %.sroa.057.0.in70 = phi ptr [ %.sroa.057.0.in77, %bb.f ], [ %i.bd, %bb.c ], [ %9, %10 ]
+  %i.bk = icmp eq ptr %.sroa.057.0.in70, %i.be
   br i1 %i.bk, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %.loopexit
-  %i.bl = load i32, ptr %6, align 4, !tbaa !163
+  %12 = getelementptr inbounds i8, ptr %.sroa.060.079, i64 -4
+  %i.bl = load i32, ptr %12, align 4, !tbaa !163
   %i.bm = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.ba ; 2 uses
   %i.bn = load i32, ptr %i.bm, align 4, !tbaa !163
   %i.bo = mul nsw i32 %i.bn, %i.bl
@@ -301,7 +307,8 @@ bb.g:                                             ; preds = %.loopexit
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.loopexit
-  %i.bp = icmp ult ptr %i.p, %6
+  %13 = getelementptr inbounds i8, ptr %.sroa.060.079, i64 -4 ; 2 uses
+  %i.bp = icmp ult ptr %i.p, %13
   br i1 %i.bp, label %.preheader, label %._crit_edge, !llvm.loop !3004
 
 bb.i:                                             ; preds = %._crit_edge

@@ -204,9 +204,9 @@ bb.n:                                             ; preds = %bb.l
   %i.ar = extractvalue { ptr, ptr } %i.ap, 1
   br label %bb.o
 
-bb.o:                                             ; preds = %bb.m, %bb.h, %bb.j, %bb.n, %bb.k, %bb.i, %bb.f, %bb.c, %bb.d
-  %.sroa.030.2 = phi ptr [ %i.l, %bb.d ], [ %spec.select, %bb.h ], [ null, %bb.c ], [ %spec.select32, %bb.m ], [ %i.ac, %bb.i ], [ %i.s, %bb.f ], [ %1, %bb.j ], [ %i.aq, %bb.n ], [ null, %bb.k ]
-  %.sroa.12.2 = phi ptr [ %i.m, %bb.d ], [ %spec.select31, %bb.h ], [ %i.f, %bb.c ], [ %spec.select33, %bb.m ], [ %i.ad, %bb.i ], [ %i.s, %bb.f ], [ null, %bb.j ], [ %i.ar, %bb.n ], [ %i.ag, %bb.k ]
+bb.o:                                             ; preds = %bb.n, %bb.k, %bb.m, %bb.i, %bb.f, %bb.h, %bb.j, %bb.c, %bb.d
+  %.sroa.030.2 = phi ptr [ %i.l, %bb.d ], [ null, %bb.c ], [ %1, %bb.j ], [ %spec.select, %bb.h ], [ %i.ac, %bb.i ], [ %i.s, %bb.f ], [ %i.aq, %bb.n ], [ null, %bb.k ], [ %spec.select32, %bb.m ]
+  %.sroa.12.2 = phi ptr [ %i.m, %bb.d ], [ %i.f, %bb.c ], [ null, %bb.j ], [ %spec.select31, %bb.h ], [ %i.ad, %bb.i ], [ %i.s, %bb.f ], [ %i.ar, %bb.n ], [ %i.ag, %bb.k ], [ %spec.select33, %bb.m ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.030.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

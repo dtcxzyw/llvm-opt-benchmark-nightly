@@ -202,9 +202,9 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZN4llvm6detail18Un
   %i.w = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.x = load i8, ptr %i.w, align 8
   %i.y = trunc i8 %i.x to i1                      ; 2 uses
-  %10 = load i64, ptr %7, align 8
-  %.cast = inttoptr i64 %10 to ptr                ; 2 uses
-  %.sink = select i1 %i.y, ptr null, ptr %.cast
+  %10 = load b64, ptr %7, align 8                 ; 2 uses
+  %.cast26 = bitcast b64 %10 to ptr
+  %.sink = select i1 %i.y, ptr null, ptr %.cast26
   store ptr %.sink, ptr %0, align 8, !tbaa !226
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #25
   %i.z = load ptr, ptr %i.l, align 8, !tbaa !72   ; 2 uses
@@ -216,7 +216,9 @@ bb.g:                                             ; preds = %_ZNSt14_Function_ba
   br label %_ZNSt14_Function_baseD2Ev.exit12
 
 _ZNSt14_Function_baseD2Ev.exit12:                 ; preds = %_ZNSt14_Function_baseD2Ev.exit, %bb.g
-  %.017 = select i1 %i.y, ptr %.cast, ptr null
+  %.cast = bitcast b64 %10 to i64
+  %11 = inttoptr i64 %.cast to ptr
+  %.017 = select i1 %i.y, ptr %11, ptr null
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   ret ptr %.017
 }
@@ -283,9 +285,9 @@ _ZNSt14_Function_baseD2Ev.exit:                   ; preds = %_ZN4llvm6detail18Un
   %i.m = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.n = load i8, ptr %i.m, align 8
   %i.o = trunc i8 %i.n to i1                      ; 2 uses
-  %9 = load i64, ptr %6, align 8
-  %.cast = inttoptr i64 %9 to ptr                 ; 2 uses
-  %.sink = select i1 %i.o, ptr null, ptr %.cast
+  %9 = load b64, ptr %6, align 8                  ; 2 uses
+  %.cast21 = bitcast b64 %9 to ptr
+  %.sink = select i1 %i.o, ptr null, ptr %.cast21
   store ptr %.sink, ptr %0, align 8, !tbaa !226
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   %i.p = load ptr, ptr %i.f, align 8, !tbaa !72   ; 2 uses
@@ -297,7 +299,9 @@ bb.e:                                             ; preds = %_ZNSt14_Function_ba
   br label %_ZNSt14_Function_baseD2Ev.exit11
 
 _ZNSt14_Function_baseD2Ev.exit11:                 ; preds = %_ZNSt14_Function_baseD2Ev.exit, %bb.e
-  %.016 = select i1 %i.o, ptr %.cast, ptr null
+  %.cast = bitcast b64 %9 to i64
+  %10 = inttoptr i64 %.cast to ptr
+  %.016 = select i1 %i.o, ptr %10, ptr null
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
   ret ptr %.016
 }
@@ -337,10 +341,11 @@ _ZN4llvm6detail18UniqueFunctionBaseINS_8ExpectedIbEEJRNS_6object7ArchiveENS_15Me
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.f = load i8, ptr %i.e, align 8
   %i.g = trunc i8 %i.f to i1                      ; 2 uses
-  %6 = load i64, ptr %3, align 8                  ; 2 uses
-  %i.h = inttoptr i64 %6 to ptr
-  %.cast = inttoptr i64 %6 to ptr
-  %.sink = select i1 %i.g, ptr null, ptr %.cast
+  %6 = load b64, ptr %3, align 8                  ; 2 uses
+  %.cast = bitcast b64 %6 to i64
+  %i.h = inttoptr i64 %.cast to ptr
+  %.cast12 = bitcast b64 %6 to ptr
+  %.sink = select i1 %i.g, ptr null, ptr %.cast12
   %.010 = select i1 %i.g, ptr %i.h, ptr null
   store ptr %.sink, ptr %0, align 8, !tbaa !226
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
@@ -743,10 +748,11 @@ _ZNSt10unique_ptrIN4llvm12MemoryBufferESt14default_deleteIS1_EED2Ev.exit: ; pred
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.h = load i8, ptr %i.g, align 8
   %i.i = trunc i8 %i.h to i1                      ; 2 uses
-  %4 = load i64, ptr %2, align 8                  ; 2 uses
-  %i.j = inttoptr i64 %4 to ptr
-  %.cast = inttoptr i64 %4 to ptr
-  %.sink = select i1 %i.i, ptr null, ptr %.cast
+  %4 = load b64, ptr %2, align 8                  ; 2 uses
+  %.cast = bitcast b64 %4 to i64
+  %i.j = inttoptr i64 %.cast to ptr
+  %.cast14 = bitcast b64 %4 to ptr
+  %.sink = select i1 %i.i, ptr null, ptr %.cast14
   %.013 = select i1 %i.i, ptr %i.j, ptr null
   store ptr %.sink, ptr %1, align 8, !tbaa !284
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25

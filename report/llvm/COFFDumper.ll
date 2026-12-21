@@ -205,17 +205,18 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %bb.i
   call void %i.fh(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.151") align 8 %3, ptr noundef nonnull align 8 dereferenceable(48) %i.fe, i64 %.sroa.0.0.copyload.i88) #24, !noalias !486, !inline_history !20
   %i.fi = load i8, ptr %i.y, align 8, !noalias !486
   %i.fj = trunc i8 %i.fi to i1
-  %11 = load i64, ptr %3, align 8
+  %11 = load b64, ptr %3, align 8                 ; 2 uses
   %i.fk = load i64, ptr %i.z, align 8
-  %.sink.i = inttoptr i64 %11 to ptr              ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24, !noalias !486
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   br i1 %i.fj, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i95, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit99
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i95: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast.le = bitcast b64 %11 to i64
+  %12 = inttoptr i64 %.cast.le to ptr
   %i.fl = extractvalue { ptr, i64 } %i.fd, 1
   %i.fm = extractvalue { ptr, i64 } %i.fd, 0
-  store ptr %.sink.i, ptr %2, align 8, !tbaa !156, !alias.scope !487
+  store ptr %12, ptr %2, align 8, !tbaa !156, !alias.scope !487
   call void @_ZN4llvm11reportErrorENS_5ErrorENS_9StringRefE(ptr nofree noundef nonnull align 8 dereferenceable(8) %2, ptr %i.fm, i64 %i.fl) #25
   unreachable
 
@@ -223,7 +224,7 @@ _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit99:     ; preds = %_ZNK4llvm6object10S
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   %i.fn = load ptr, ptr %i.a, align 8, !tbaa !217, !nonnull !146, !align !162 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  store ptr %.sink.i, ptr %1, align 8, !tbaa !228
+  store b64 %11, ptr %1, align 8, !tbaa !228
   store i64 %i.fk, ptr %.sroa.4.0..sroa_idx.i100, align 8, !tbaa !216
   %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !73
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fo, i64 304
@@ -626,27 +627,29 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %_ZN4llvmneENS_9Stri
   call void %i.ao(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.151") align 8 %2, ptr noundef nonnull align 8 dereferenceable(48) %i.al, i64 %.sroa.0.0.copyload.i23) #24, !noalias !597, !inline_history !20
   %i.ap = load i8, ptr %i.r, align 8, !noalias !597
   %i.aq = trunc i8 %i.ap to i1
-  %6 = load i64, ptr %2, align 8
+  %6 = load b64, ptr %2, align 8                  ; 2 uses
   %i.ar = load i64, ptr %i.s, align 8
-  %.sink.i = inttoptr i64 %6 to ptr               ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #24, !noalias !597
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   br i1 %i.aq, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i29, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit33
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i29: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast.le = bitcast b64 %6 to i64
+  %7 = inttoptr i64 %.cast.le to ptr
   %i.as = extractvalue { ptr, i64 } %i.ak, 1
   %i.at = extractvalue { ptr, i64 } %i.ak, 0
-  store ptr %.sink.i, ptr %1, align 8, !tbaa !156, !alias.scope !598
+  store ptr %7, ptr %1, align 8, !tbaa !156, !alias.scope !598
   call void @_ZN4llvm11reportErrorENS_5ErrorENS_9StringRefE(ptr nofree noundef nonnull align 8 dereferenceable(8) %1, ptr %i.at, i64 %i.as) #25
   unreachable
 
 _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit33:     ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast50 = bitcast b64 %6 to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
   %i.au = load ptr, ptr %i.t, align 8, !tbaa !217, !nonnull !146, !align !162 ; 2 uses
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !73
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 232
   %i.ax = load ptr, ptr %i.aw, align 8
-  call void %i.ax(ptr noundef nonnull align 8 dereferenceable(44) %i.au, ptr nonnull @.str.180, i64 12, ptr %.sink.i, i64 %i.ar) #24
+  call void %i.ax(ptr noundef nonnull align 8 dereferenceable(44) %i.au, ptr nonnull @.str.180, i64 12, ptr %.cast50, i64 %i.ar) #24
   br label %_ZN4llvmneENS_9StringRefES0_.exit.thread
 
 _ZN4llvmneENS_9StringRefES0_.exit.thread:         ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit, %_ZN4llvmneENS_9StringRefES0_.exit, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit33
@@ -1049,17 +1052,18 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %_ZNK4llvm9StringRef
   call void %i.by(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.151") align 8 %4, ptr noundef nonnull align 8 dereferenceable(48) %i.bv, i64 %.sroa.0.0.copyload.i32) #24, !noalias !717, !inline_history !20
   %i.bz = load i8, ptr %i.x, align 8, !noalias !717
   %i.ca = trunc i8 %i.bz to i1
-  %16 = load i64, ptr %4, align 8
+  %16 = load b64, ptr %4, align 8                 ; 2 uses
   %i.cb = load i64, ptr %i.y, align 8
-  %.sink.i = inttoptr i64 %16 to ptr              ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #24, !noalias !717
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   br i1 %i.ca, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i38, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit42
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i38: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast.le = bitcast b64 %16 to i64
+  %17 = inttoptr i64 %.cast.le to ptr
   %i.cc = extractvalue { ptr, i64 } %i.bu, 1
   %i.cd = extractvalue { ptr, i64 } %i.bu, 0
-  store ptr %.sink.i, ptr %3, align 8, !tbaa !156, !alias.scope !718
+  store ptr %17, ptr %3, align 8, !tbaa !156, !alias.scope !718
   call void @_ZN4llvm11reportErrorENS_5ErrorENS_9StringRefE(ptr nofree noundef nonnull align 8 dereferenceable(8) %3, ptr %i.cd, i64 %i.cc) #25
   unreachable
 
@@ -1421,7 +1425,7 @@ _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_.ex
   %i.hd = load ptr, ptr %14, align 8, !tbaa !232
   %i.he = load i64, ptr %i.at, align 8, !tbaa !233
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  store ptr %.sink.i, ptr %1, align 8, !tbaa !228
+  store b64 %16, ptr %1, align 8, !tbaa !228
   store i64 %i.cb, ptr %.sroa.4.0..sroa_idx.i62, align 8, !tbaa !216
   %i.hf = load ptr, ptr %i.gh, align 8, !tbaa !73
   %i.hg = getelementptr inbounds nuw i8, ptr %i.hf, i64 304
@@ -1824,23 +1828,24 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %_ZN4llvmeqENS_9Stri
   call void %i.bf(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.151") align 8 %7, ptr noundef nonnull align 8 dereferenceable(48) %i.bc, i64 %.sroa.0.0.copyload.i46) #24, !noalias !792, !inline_history !20
   %i.bg = load i8, ptr %i.s, align 8, !noalias !792
   %i.bh = trunc i8 %i.bg to i1
-  %28 = load i64, ptr %7, align 8
+  %28 = load b64, ptr %7, align 8                 ; 2 uses
   %i.bi = load i64, ptr %i.t, align 8
-  %.sink.i = inttoptr i64 %28 to ptr              ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #24, !noalias !792
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   br i1 %i.bh, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i52, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit56
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i52: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast.le = bitcast b64 %28 to i64
+  %29 = inttoptr i64 %.cast.le to ptr
   %i.bj = extractvalue { ptr, i64 } %i.bb, 1
   %i.bk = extractvalue { ptr, i64 } %i.bb, 0
-  store ptr %.sink.i, ptr %6, align 8, !tbaa !156, !alias.scope !793
+  store ptr %29, ptr %6, align 8, !tbaa !156, !alias.scope !793
   call void @_ZN4llvm11reportErrorENS_5ErrorENS_9StringRefE(ptr nofree noundef nonnull align 8 dereferenceable(8) %6, ptr %i.bk, i64 %i.bj) #25
   unreachable
 
 _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit56:     ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
-  store ptr %.sink.i, ptr %11, align 8
+  store b64 %28, ptr %11, align 8
   store i64 %i.bi, ptr %i.u, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #24

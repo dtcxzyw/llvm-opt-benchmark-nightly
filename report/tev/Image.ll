@@ -205,14 +205,18 @@ bb.a:
 define linkonce_odr hidden void @_ZNSt3__113__nth_elementB8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEvT1_S8_S8_T0_(ptr %0, ptr %1, ptr %2, ptr noundef nonnull align 1 dereferenceable(1) %3) local_unnamed_addr #4 comdat {
 bb.a:
   %i.a = icmp eq ptr %1, %2
-  br i1 %i.a, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %.lr.ph171
+  br i1 %i.a, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %.lr.ph175.preheader
 
-.lr.ph171:                                        ; preds = %bb.a, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit
-  %.sroa.0105.0170 = phi ptr [ %.sroa.0105.2, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit ], [ %2, %bb.a ] ; 11 uses
-  %.sroa.0117.0169 = phi ptr [ %.sroa.0117.2, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit ], [ %0, %bb.a ] ; 25 uses
-  %4 = ptrtoint ptr %.sroa.0105.0170 to i64
-  %i.b = ptrtoint ptr %.sroa.0117.0169 to i64
-  %i.c = sub i64 %4, %i.b
+.lr.ph175.preheader:                              ; preds = %bb.a
+  %4 = ptrtoint ptr %0 to i64
+  br label %.lr.ph171
+
+.lr.ph171:                                        ; preds = %.lr.ph175.preheader, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit
+  %.sroa.0105.0170 = phi ptr [ %.sroa.0105.2, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit ], [ %2, %.lr.ph175.preheader ] ; 11 uses
+  %.sroa.0117.0173 = phi i64 [ %.sroa.0117.2, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit ], [ %4, %.lr.ph175.preheader ] ; 3 uses
+  %5 = inttoptr i64 %.sroa.0117.0173 to ptr       ; 23 uses
+  %i.b = ptrtoint ptr %.sroa.0105.0170 to i64
+  %i.c = sub i64 %i.b, %.sroa.0117.0173
   %i.d = ashr exact i64 %i.c, 2                   ; 3 uses
   switch i64 %i.d, label %bb.l [
     i64 0, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
@@ -224,20 +228,20 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph171
   %i.e = getelementptr inbounds i8, ptr %.sroa.0105.0170, i64 -4 ; 2 uses
   %i.f = load float, ptr %i.e, align 4, !tbaa !141 ; 2 uses
-  %i.g = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 2 uses
+  %i.g = load float, ptr %5, align 4, !tbaa !141  ; 2 uses
   %i.h = fcmp olt float %i.f, %i.g
   br i1 %i.h, label %bb.c, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
 
 bb.c:                                             ; preds = %bb.b
-  store float %i.f, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.f, ptr %5, align 4, !tbaa !141
   store float %i.g, ptr %i.e, align 4, !tbaa !141
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
 
 bb.d:                                             ; preds = %.lr.ph171
-  %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0117.0169, i64 4 ; 6 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %5, i64 4 ; 6 uses
   %i.j = getelementptr inbounds i8, ptr %.sroa.0105.0170, i64 -4 ; 5 uses
   %i.k = load float, ptr %i.i, align 4, !tbaa !141 ; 4 uses
-  %i.l = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 5 uses
+  %i.l = load float, ptr %5, align 4, !tbaa !141  ; 5 uses
   %i.m = fcmp olt float %i.k, %i.l
   %i.n = load float, ptr %i.j, align 4, !tbaa !141 ; 3 uses
   %i.o = fcmp olt float %i.n, %i.k                ; 2 uses
@@ -250,12 +254,12 @@ bb.f:                                             ; preds = %bb.e
   store float %i.n, ptr %i.i, align 4, !tbaa !141
   store float %i.k, ptr %i.j, align 4, !tbaa !141
   %i.p = load float, ptr %i.i, align 4, !tbaa !141 ; 2 uses
-  %i.q = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 2 uses
+  %i.q = load float, ptr %5, align 4, !tbaa !141  ; 2 uses
   %i.r = fcmp olt float %i.p, %i.q
   br i1 %i.r, label %bb.g, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
 
 bb.g:                                             ; preds = %bb.f
-  store float %i.p, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.p, ptr %5, align 4, !tbaa !141
   store float %i.q, ptr %i.i, align 4, !tbaa !141
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
 
@@ -263,12 +267,12 @@ bb.h:                                             ; preds = %bb.d
   br i1 %i.o, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store float %i.n, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.n, ptr %5, align 4, !tbaa !141
   store float %i.l, ptr %i.j, align 4, !tbaa !141
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread
 
 bb.j:                                             ; preds = %bb.h
-  store float %i.k, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.k, ptr %5, align 4, !tbaa !141
   store float %i.l, ptr %i.i, align 4, !tbaa !141
   %i.s = load float, ptr %i.j, align 4, !tbaa !141 ; 2 uses
   %i.t = fcmp olt float %i.s, %i.l
@@ -285,11 +289,11 @@ bb.l:                                             ; preds = %.lr.ph171
 
 bb.m:                                             ; preds = %bb.l
   %i.v = getelementptr inbounds i8, ptr %.sroa.0105.0170, i64 -4 ; 2 uses
-  %.not10.i = icmp eq ptr %.sroa.0117.0169, %i.v
+  %.not10.i = icmp eq ptr %i.v, %5
   br i1 %.not10.i, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.m, %_ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_S7_T1_T_.exit.thread.i
-  %.sroa.05.011.i = phi ptr [ %i.x, %_ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_S7_T1_T_.exit.thread.i ], [ %.sroa.0117.0169, %bb.m ] ; 6 uses
+  %.sroa.05.011.i = phi ptr [ %i.x, %_ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_S7_T1_T_.exit.thread.i ], [ %5, %bb.m ] ; 6 uses
   %i.w = icmp eq ptr %.sroa.05.011.i, %.sroa.0105.0170
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.05.011.i, i64 4 ; 4 uses
   %.not11.i.i.i = icmp eq ptr %i.x, %.sroa.0105.0170
@@ -328,10 +332,10 @@ _ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_
 
 bb.o:                                             ; preds = %bb.l
   %i.af = lshr i64 %i.d, 1
-  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0117.0169, i64 %i.af ; 9 uses
+  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %5, i64 %i.af ; 9 uses
   %i.ah = getelementptr inbounds i8, ptr %.sroa.0105.0170, i64 -4 ; 13 uses
   %i.ai = load float, ptr %i.ag, align 4, !tbaa !141 ; 4 uses
-  %i.aj = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 5 uses
+  %i.aj = load float, ptr %5, align 4, !tbaa !141 ; 5 uses
   %i.ak = fcmp olt float %i.ai, %i.aj
   %i.al = load float, ptr %i.ah, align 4, !tbaa !141 ; 3 uses
   %i.am = fcmp olt float %i.al, %i.ai             ; 2 uses
@@ -344,12 +348,12 @@ bb.q:                                             ; preds = %bb.p
   store float %i.al, ptr %i.ag, align 4, !tbaa !141
   store float %i.ai, ptr %i.ah, align 4, !tbaa !141
   %i.an = load float, ptr %i.ag, align 4, !tbaa !141 ; 2 uses
-  %i.ao = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 2 uses
+  %i.ao = load float, ptr %5, align 4, !tbaa !141 ; 2 uses
   %i.ap = fcmp olt float %i.an, %i.ao
   br i1 %i.ap, label %bb.r, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36
 
 bb.r:                                             ; preds = %bb.q
-  store float %i.an, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.an, ptr %5, align 4, !tbaa !141
   store float %i.ao, ptr %i.ag, align 4, !tbaa !141
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36
 
@@ -357,12 +361,12 @@ bb.s:                                             ; preds = %bb.o
   br i1 %i.am, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
-  store float %i.al, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.al, ptr %5, align 4, !tbaa !141
   store float %i.aj, ptr %i.ah, align 4, !tbaa !141
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36
 
 bb.u:                                             ; preds = %bb.s
-  store float %i.ai, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.ai, ptr %5, align 4, !tbaa !141
   store float %i.aj, ptr %i.ag, align 4, !tbaa !141
   %i.aq = load float, ptr %i.ah, align 4, !tbaa !141 ; 2 uses
   %i.ar = fcmp olt float %i.aq, %i.aj
@@ -375,7 +379,7 @@ bb.v:                                             ; preds = %bb.u
 
 _ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36: ; preds = %bb.p, %bb.q, %bb.r, %bb.t, %bb.u, %bb.v
   %.09.i35 = phi i32 [ 1, %bb.t ], [ 1, %bb.q ], [ 0, %bb.p ], [ 2, %bb.r ], [ 2, %bb.v ], [ 1, %bb.u ] ; 2 uses
-  %i.as = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 4 uses
+  %i.as = load float, ptr %5, align 4, !tbaa !141 ; 4 uses
   %i.at = load float, ptr %i.ag, align 4, !tbaa !141 ; 2 uses
   %i.au = fcmp olt float %i.as, %i.at
   br i1 %i.au, label %bb.af, label %.preheader144
@@ -383,7 +387,7 @@ _ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_i
 .preheader144:                                    ; preds = %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36, %bb.w
   %i.av = phi ptr [ %i.aw, %bb.w ], [ %i.ah, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36 ]
   %i.aw = getelementptr inbounds i8, ptr %i.av, i64 -4 ; 5 uses
-  %.not.not.not.i.not = icmp eq ptr %.sroa.0117.0169, %i.aw
+  %.not.not.not.i.not = icmp eq ptr %i.aw, %5
   br i1 %.not.not.not.i.not, label %_ZNSt3__124__nth_element_find_guardB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEEEEbRT0_S8_S7_T_.exit, label %bb.w
 
 bb.w:                                             ; preds = %.preheader144
@@ -392,13 +396,13 @@ bb.w:                                             ; preds = %.preheader144
   br i1 %i.ay, label %bb.x, label %.preheader144, !llvm.loop !3061
 
 bb.x:                                             ; preds = %bb.w
-  store float %i.ax, ptr %.sroa.0117.0169, align 4, !tbaa !141
+  store float %i.ax, ptr %5, align 4, !tbaa !141
   store float %i.as, ptr %i.aw, align 4, !tbaa !141
   %i.az = add nuw nsw i32 %.09.i35, 1
   br label %bb.af
 
 _ZNSt3__124__nth_element_find_guardB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEEEEbRT0_S8_S7_T_.exit: ; preds = %.preheader144
-  %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.0117.0169, i64 4 ; 3 uses
+  %i.ba = getelementptr inbounds nuw i8, ptr %5, i64 4 ; 3 uses
   %i.bb = load float, ptr %i.ah, align 4, !tbaa !141 ; 2 uses
   %i.bc = fcmp olt float %i.as, %i.bb
   br i1 %i.bc, label %bb.aa, label %.preheader142
@@ -432,7 +436,7 @@ bb.aa:                                            ; preds = %bb.y, %_ZNSt3__124_
 .preheader141:                                    ; preds = %bb.aa, %bb.ad
   %.sroa.065.2 = phi ptr [ %i.bn, %bb.ad ], [ %.sroa.065.1, %bb.aa ]
   %.sroa.0.0 = phi ptr [ %i.bo, %bb.ad ], [ %i.ah, %bb.aa ]
-  %i.bk = load float, ptr %.sroa.0117.0169, align 4, !tbaa !141 ; 2 uses
+  %i.bk = load float, ptr %5, align 4, !tbaa !141 ; 2 uses
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.ab, %.preheader141
@@ -460,12 +464,16 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ac
   %i.br = icmp ult ptr %1, %.sroa.065.3
-  br i1 %i.br, label %._ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread.loopexit145_crit_edge174, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit, !llvm.loop !3066
+  br i1 %i.br, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %6
+
+6:                                                ; preds = %bb.ae
+  %7 = ptrtoint ptr %.sroa.065.3 to i64
+  br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit, !llvm.loop !3066
 
 bb.af:                                            ; preds = %bb.x, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36
   %.sroa.0.2 = phi ptr [ %i.ah, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36 ], [ %i.aw, %bb.x ] ; 2 uses
   %.2 = phi i32 [ %.09.i35, %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit36 ], [ %i.az, %bb.x ] ; 2 uses
-  %i.bs = getelementptr inbounds nuw i8, ptr %.sroa.0117.0169, i64 4 ; 3 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %5, i64 4 ; 3 uses
   %i.bt = icmp ult ptr %i.bs, %.sroa.0.2
   br i1 %i.bt, label %.preheader139, label %.loopexit140
 
@@ -529,14 +537,14 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj, %.lo
 
 bb.am:                                            ; preds = %bb.al
   %i.ci = icmp eq i32 %.5, 0
-  br i1 %i.ci, label %bb.an, label %.loopexit.a
+  br i1 %i.ci, label %bb.an, label %.loopexit
 
 bb.an:                                            ; preds = %bb.am
   %i.cj = icmp ult ptr %1, %.sroa.065.6
   br i1 %i.cj, label %.preheader134.a, label %.preheader136
 
 .preheader134.a:                                  ; preds = %bb.an, %bb.ao
-  %.sroa.096.3 = phi ptr [ %i.ck, %bb.ao ], [ %.sroa.0117.0169, %bb.an ] ; 2 uses
+  %.sroa.096.3 = phi ptr [ %i.ck, %bb.ao ], [ %5, %bb.an ] ; 2 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %.sroa.096.3, i64 4 ; 3 uses
   %i.cl = icmp eq ptr %i.ck, %.sroa.065.6
   br i1 %i.cl, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %bb.ao
@@ -545,7 +553,7 @@ bb.ao:                                            ; preds = %.preheader134.a
   %i.cm = load float, ptr %i.ck, align 4, !tbaa !141
   %i.cn = load float, ptr %.sroa.096.3, align 4, !tbaa !141
   %i.co = fcmp olt float %i.cm, %i.cn
-  br i1 %i.co, label %.loopexit.a, label %.preheader134.a, !llvm.loop !3070
+  br i1 %i.co, label %.loopexit, label %.preheader134.a, !llvm.loop !3070
 
 .preheader136:                                    ; preds = %bb.an, %bb.ap
   %.sroa.096.4 = phi ptr [ %i.cp, %bb.ap ], [ %.sroa.065.6, %bb.an ] ; 2 uses
@@ -557,25 +565,24 @@ bb.ap:                                            ; preds = %.preheader136
   %i.cr = load float, ptr %i.cp, align 4, !tbaa !141
   %i.cs = load float, ptr %.sroa.096.4, align 4, !tbaa !141
   %i.ct = fcmp olt float %i.cr, %i.cs
-  br i1 %i.ct, label %.loopexit.a, label %.preheader136, !llvm.loop !3071
+  br i1 %i.ct, label %.loopexit, label %.preheader136, !llvm.loop !3071
 
-.loopexit.a:                                      ; preds = %bb.ap, %bb.ao, %bb.am
-  %5 = icmp ult ptr %1, %.sroa.065.6              ; 2 uses
+.loopexit:                                        ; preds = %bb.ap, %bb.ao, %bb.am
+  %8 = icmp ult ptr %1, %.sroa.065.6
+  br i1 %8, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit, label %.loopexit.a
+
+.loopexit.a:                                      ; preds = %.loopexit
   %i.cu = getelementptr inbounds nuw i8, ptr %.sroa.065.6, i64 4
-  %spec.select131 = select i1 %5, ptr %.sroa.0117.0169, ptr %i.cu
-  %spec.select132 = select i1 %5, ptr %.sroa.065.6, ptr %.sroa.0105.0170
+  %9 = ptrtoint ptr %i.cu to i64
   br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit
 
-_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit: ; preds = %.loopexit.a, %bb.ae
-  %.sroa.0117.2 = phi ptr [ %spec.select131, %.loopexit.a ], [ %.sroa.065.3, %bb.ae ]
-  %.sroa.0105.2 = phi ptr [ %spec.select132, %.loopexit.a ], [ %.sroa.0105.0170, %bb.ae ] ; 2 uses
+_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit: ; preds = %.loopexit, %6, %.loopexit.a
+  %.sroa.0117.2 = phi i64 [ %7, %6 ], [ %9, %.loopexit.a ], [ %.sroa.0117.0173, %.loopexit ]
+  %.sroa.0105.2 = phi ptr [ %.sroa.0105.0170, %6 ], [ %.sroa.0105.0170, %.loopexit.a ], [ %.sroa.065.6, %.loopexit ] ; 2 uses
   %i.cv = icmp eq ptr %1, %.sroa.0105.2
   br i1 %i.cv, label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, label %.lr.ph171
 
-._ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread.loopexit145_crit_edge174: ; preds = %bb.ae
-  br label %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread, !llvm.loop !3066
-
-_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread: ; preds = %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit, %.lr.ph171, %.lr.ph171, %bb.al, %bb.aa, %.preheader142, %bb.z, %.preheader136, %.preheader134.a, %_ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_S7_T1_T_.exit.thread.i, %bb.a, %._ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread.loopexit145_crit_edge174, %bb.m, %bb.j, %bb.i, %bb.g, %bb.f, %bb.e, %bb.c, %bb.b, %bb.k
+_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit.thread: ; preds = %_ZNSt3__17__sort3B8ne180100INS_17_ClassicAlgPolicyERNS_6__lessIvvEENS_11__wrap_iterIPfEEEEjT1_S8_S8_T0_.exit, %.lr.ph171, %.lr.ph171, %bb.ae, %bb.al, %bb.aa, %.preheader142, %bb.z, %.preheader136, %.preheader134.a, %_ZNSt3__113__min_elementB8ne180100IRNS_6__lessIvvEENS_11__wrap_iterIPfEES6_EET0_S7_T1_T_.exit.thread.i, %bb.a, %bb.k, %bb.j, %bb.i, %bb.g, %bb.f, %bb.e, %bb.m, %bb.c, %bb.b
   ret void
 }
 

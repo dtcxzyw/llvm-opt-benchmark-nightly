@@ -202,44 +202,33 @@ bb.a:
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.lr.ph, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSD_EEERS5_DpOT_.exit
-  %.promoted = phi ptr [ %i.b, %.preheader.lr.ph ], [ %i.ah, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSD_EEERS5_DpOT_.exit ] ; 5 uses
+  %.promoted = phi ptr [ %i.b, %.preheader.lr.ph ], [ %i.ah, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSD_EEERS5_DpOT_.exit ] ; 3 uses
   %.not1215 = icmp eq ptr %.promoted, %i.e
-  br i1 %.not1215, label %.critedge, label %.lr.ph.preheader
+  br i1 %.not1215, label %.critedge, label %.lr.ph
 
-.lr.ph.preheader:                                 ; preds = %.preheader
-  %4 = load i8, ptr %.promoted, align 1, !tbaa !15
-  %5 = sext i8 %4 to i32
-  %6 = call i32 @isspace(i32 noundef %5) #23
-  %.not30 = icmp eq i32 %6, 0
-  br i1 %.not30, label %.critedge, label %.lr.ph31
-
-.lr.ph:                                           ; preds = %.lr.ph31
-  %i.h = load i8, ptr %i.k, align 1, !tbaa !15
+.lr.ph:                                           ; preds = %.preheader, %.lr.ph31
+  %4 = phi ptr [ %i.k, %.lr.ph31 ], [ %.promoted, %.preheader ] ; 3 uses
+  %i.h = load i8, ptr %4, align 1, !tbaa !15
   %i.i = sext i8 %i.h to i32
   %i.j = call i32 @isspace(i32 noundef %i.i) #23
   %.not = icmp eq i32 %i.j, 0
-  br i1 %.not, label %.critedge, label %.lr.ph31, !llvm.loop !45
+  br i1 %.not, label %.critedge, label %.lr.ph31
 
-.lr.ph31:                                         ; preds = %.lr.ph.preheader, %.lr.ph
-  %7 = phi ptr [ %i.k, %.lr.ph ], [ %.promoted, %.lr.ph.preheader ]
-  %i.k = getelementptr inbounds nuw i8, ptr %7, i64 1 ; 6 uses
+.lr.ph31:                                         ; preds = %.lr.ph
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 4 uses
   store ptr %i.k, ptr %2, align 8, !tbaa !49
   %.not12 = icmp eq ptr %i.k, %i.e
-  br i1 %.not12, label %..critedge.loopexit_crit_edge, label %.lr.ph, !llvm.loop !45
+  br i1 %.not12, label %.critedge, label %.lr.ph, !llvm.loop !45
 
-..critedge.loopexit_crit_edge:                    ; preds = %.lr.ph31
-  br label %.critedge, !llvm.loop !45
-
-.critedge:                                        ; preds = %.lr.ph, %.lr.ph.preheader, %..critedge.loopexit_crit_edge, %.preheader
-  %.in = phi ptr [ %.promoted, %.preheader ], [ %i.k, %..critedge.loopexit_crit_edge ], [ %.promoted, %.lr.ph.preheader ], [ %i.k, %.lr.ph ] ; 5 uses
-  %8 = ptrtoint ptr %.in to i64                   ; 2 uses
+.critedge:                                        ; preds = %.lr.ph, %.lr.ph31, %.preheader
+  %.promoted17.cast = phi ptr [ %.promoted, %.preheader ], [ %4, %.lr.ph ], [ %i.k, %.lr.ph31 ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
-  store i64 %8, ptr %3, align 8, !tbaa !28
-  %.not1318 = icmp eq ptr %i.e, %.in
+  store ptr %.promoted17.cast, ptr %3, align 8, !tbaa !28
+  %.not1318 = icmp eq ptr %i.e, %.promoted17.cast
   br i1 %.not1318, label %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE12emplace_backIJRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSD_EEERS5_DpOT_.exit, label %.lr.ph19
 
 .lr.ph19:                                         ; preds = %.critedge, %bb.b
-  %i.l = phi ptr [ %i.p, %bb.b ], [ %.in, %.critedge ] ; 3 uses
+  %i.l = phi ptr [ %i.p, %bb.b ], [ %.promoted17.cast, %.critedge ] ; 3 uses
   %i.m = load i8, ptr %i.l, align 1, !tbaa !15
   %i.n = sext i8 %i.m to i32
   %i.o = call i32 @isspace(i32 noundef %i.n) #23
@@ -266,7 +255,8 @@ bb.c:                                             ; preds = %.critedge2
   store i64 0, ptr %i.t, align 8, !tbaa !23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #24
   %i.u = ptrtoint ptr %.lcssa to i64
-  %i.v = sub i64 %i.u, %8                         ; 4 uses
+  %5 = ptrtoint ptr %.promoted17.cast to i64
+  %i.v = sub i64 %i.u, %5                         ; 4 uses
   store i64 %i.v, ptr %i.a, align 8, !tbaa !25
   %i.w = icmp ugt i64 %i.v, 15
   br i1 %i.w, label %.noexc.i.i, label %._crit_edge.i.i.i
@@ -289,12 +279,12 @@ bb.c:                                             ; preds = %.critedge2
   ]
 
 bb.d:                                             ; preds = %._crit_edge.i.i.i
-  %i.aa = load i8, ptr %.in, align 1, !tbaa !15
+  %i.aa = load i8, ptr %.promoted17.cast, align 1, !tbaa !15
   store i8 %i.aa, ptr %i.z, align 1, !tbaa !15
   br label %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE9constructIS5_JRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSC_EEEvPT_DpOT0_.exit.i
 
 bb.e:                                             ; preds = %._crit_edge.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr align 1 %.in, i64 %i.v, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.z, ptr align 1 %.promoted17.cast, i64 %i.v, i1 false)
   br label %_ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE9constructIS5_JRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSC_EEEvPT_DpOT0_.exit.i
 
 _ZNSt15__new_allocatorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE9constructIS5_JRKN9__gnu_cxx17__normal_iteratorIPKcS5_EERSC_EEEvPT_DpOT0_.exit.i: ; preds = %bb.e, %bb.d, %._crit_edge.i.i.i

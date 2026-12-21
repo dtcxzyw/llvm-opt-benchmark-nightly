@@ -204,9 +204,9 @@ bb.q:                                             ; preds = %._crit_edge.i.i.i26
   %i.bt = extractvalue { ptr, ptr } %i.br, 1
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.p, %bb.j, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24, %._crit_edge.i.i.i21, %bb.q, %bb.m, %bb.k, %bb.h, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit, %._crit_edge.i.i.i, %bb.e
-  %.sroa.050.2 = phi ptr [ %i.t, %bb.e ], [ %1, %._crit_edge.i.i.i21 ], [ null, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit ], [ %spec.select56, %bb.p ], [ null, %._crit_edge.i.i.i ], [ %i.ax, %bb.k ], [ %i.ai, %bb.h ], [ %1, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24 ], [ %i.bs, %bb.q ], [ null, %bb.m ], [ %spec.select, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.u, %bb.e ], [ null, %._crit_edge.i.i.i21 ], [ %i.f, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit ], [ %spec.select57, %bb.p ], [ %i.f, %._crit_edge.i.i.i ], [ %i.ay, %bb.k ], [ %i.ai, %bb.h ], [ null, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24 ], [ %i.bt, %bb.q ], [ %i.bd, %bb.m ], [ %spec.select53, %bb.j ]
+bb.r:                                             ; preds = %bb.q, %bb.m, %bb.p, %bb.k, %bb.h, %bb.j, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24, %._crit_edge.i.i.i21, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit, %._crit_edge.i.i.i, %bb.e
+  %.sroa.050.2 = phi ptr [ %i.t, %bb.e ], [ null, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit ], [ %1, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24 ], [ %spec.select, %bb.j ], [ null, %._crit_edge.i.i.i ], [ %1, %._crit_edge.i.i.i21 ], [ %i.ax, %bb.k ], [ %i.ai, %bb.h ], [ %i.bs, %bb.q ], [ null, %bb.m ], [ %spec.select56, %bb.p ]
+  %.sroa.12.2 = phi ptr [ %i.u, %bb.e ], [ %i.f, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit ], [ null, %_ZNKSt4lessISt10type_indexEclERKS0_S3_.exit24 ], [ %spec.select53, %bb.j ], [ %i.f, %._crit_edge.i.i.i ], [ null, %._crit_edge.i.i.i21 ], [ %i.ay, %bb.k ], [ %i.ai, %bb.h ], [ %i.bt, %bb.q ], [ %i.bd, %bb.m ], [ %spec.select57, %bb.p ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.050.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

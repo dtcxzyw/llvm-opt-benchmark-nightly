@@ -205,6 +205,7 @@ bb.a:
   %19 = alloca %"class.clang::CodeGen::RawAddress", align 8 ; 11 uses
   %20 = alloca %"class.clang::CodeGen::RawAddress", align 8 ; 4 uses
   %21 = alloca %"class.llvm::Twine", align 8      ; 8 uses
+  %.sroa.6259 = alloca [23 x i8], align 1         ; 2 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %22 = alloca %"class.clang::CodeGen::Address", align 8 ; 7 uses
   %23 = alloca %"class.clang::CodeGen::RawAddress", align 8 ; 4 uses
@@ -219,17 +220,18 @@ bb.a:
   %30 = alloca %"class.clang::CodeGen::CodeGenFunction::SanitizerScope", align 8 ; 4 uses
   %31 = alloca %"class.llvm::Twine", align 8      ; 4 uses
   %32 = alloca %"class.llvm::Twine", align 8      ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 48 ; 4 uses
   %i.c = load i8, ptr %i.b, align 8, !tbaa !1705, !range !261, !noundef !262
-  %i.d = trunc nuw i8 %i.c to i1                  ; 8 uses
-  %.0.copyload.i.i.i.i.i = load i64, ptr %2, align 8 ; 3 uses
-  %i.e = and i64 %.0.copyload.i.i.i.i.i, -8       ; 2 uses
-  %.0.v.i = select i1 %i.d, i64 %i.e, i64 %.0.copyload.i.i.i.i.i
-  %.0.i = inttoptr i64 %.0.v.i to ptr             ; 2 uses
+  %i.d = trunc nuw i8 %i.c to i1
+  %.0.copyload.i.i.i.i2.i = load b64, ptr %2, align 8 ; 2 uses
+  %.0.copyload.i.i.i.i.cast.i = bitcast b64 %.0.copyload.i.i.i.i2.i to i64
+  %i.e = and i64 %.0.copyload.i.i.i.i.cast.i, -8
+  %33 = inttoptr i64 %i.e to ptr
+  %.cast.i = bitcast b64 %.0.copyload.i.i.i.i2.i to ptr
+  %.0.i = select i1 %i.d, ptr %33, ptr %.cast.i   ; 2 uses
   %i.f = load i8, ptr %.0.i, align 8, !tbaa !730
   %i.g = add i8 %i.f, -14
   %switch.selectcmp.i.i.i.i.i.i.i = icmp ult i8 %i.g, 4
-  %33 = inttoptr i64 %.0.copyload.i.i.i.i.i to ptr ; 2 uses
   br i1 %switch.selectcmp.i.i.i.i.i.i.i, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -282,17 +284,21 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not107, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
+  %34 = load i8, ptr %i.b, align 8, !tbaa !1705, !range !261, !noundef !262
+  %35 = trunc nuw i8 %34 to i1
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #18
-  br i1 %i.d, label %bb.g, label %bb.i
+  br i1 %35, label %bb.g, label %37
 
 bb.g:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 280
+  %.sroa.0305.0.copyload = load i64, ptr %2, align 8, !tbaa !635
   %.sroa.2305.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.sroa.2305.0.copyload = load ptr, ptr %.sroa.2305.0..sroa_idx, align 8, !tbaa !650
   %.sroa.3306.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.3306.0.copyload = load i64, ptr %.sroa.3306.0..sroa_idx, align 8, !tbaa !639
   %i.ac = getelementptr inbounds nuw i8, ptr %17, i64 32
-  %i.ad = inttoptr i64 %i.e to ptr
+  %36 = and i64 %.sroa.0305.0.copyload, -8
+  %i.ad = inttoptr i64 %36 to ptr
   %i.ae = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %.sroa.3306.0.copyload, i1 false)
   %i.af = trunc nuw nsw i64 %i.ae to i16
   %i.ag = sub nsw i16 63, %i.af
@@ -302,6 +308,10 @@ bb.g:                                             ; preds = %bb.f
   %i.ah = call noundef ptr @_ZN4llvm13IRBuilderBase17CreateAlignedLoadEPNS_4TypeEPNS_5ValueENS_10MaybeAlignEbRKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(128) %i.ab, ptr noundef %.sroa.2305.0.copyload, ptr noundef %i.ad, i16 %.sroa.02.0.insert.insert.i, i1 noundef zeroext false, ptr noundef nonnull align 8 dereferenceable(34) %17)
   br label %bb.i
 
+37:                                               ; preds = %bb.f
+  %38 = load ptr, ptr %2, align 8, !tbaa !635
+  br label %bb.i
+
 bb.h:                                             ; preds = %bb.e
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 98
   %i.aj = load i8, ptr %i.ai, align 2
@@ -309,8 +319,8 @@ bb.h:                                             ; preds = %bb.e
   %i.al = icmp eq i8 %i.ak, 20
   br label %bb.j
 
-bb.i:                                             ; preds = %bb.f, %bb.g
-  %i.am = phi ptr [ %i.ah, %bb.g ], [ %33, %bb.f ]
+bb.i:                                             ; preds = %bb.g, %37
+  %i.am = phi ptr [ %i.ah, %bb.g ], [ %38, %37 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #18
   call void @_ZN5clang7CodeGen15CodeGenFunction24setBlockContextParameterEPKNS_17ImplicitParamDeclEjPN4llvm5ValueE(ptr noundef nonnull align 8 dereferenceable(6288) %0, ptr noundef nonnull %1, i32 noundef %3, ptr noundef %i.am) #18
   br label %bb.bx
@@ -328,7 +338,9 @@ bb.j:                                             ; preds = %bb.h, %bb.d
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %19, i8 0, i64 24, i1 false)
   %i.ar = call noundef i32 @_ZN5clang7CodeGen15CodeGenFunction17getEvaluationKindENS_8QualTypeE(i64 %.sroa.0.0.copyload.i) #18
   %i.as = icmp eq i32 %i.ar, 0
-  br i1 %i.d, label %_ZNK5clang7CodeGen7Address15withElementTypeEPN4llvm4TypeE.exit, label %bb.y
+  %39 = load i8, ptr %i.b, align 8, !tbaa !1705, !range !261, !noundef !262
+  %40 = trunc nuw i8 %39 to i1                    ; 6 uses
+  br i1 %40, label %_ZNK5clang7CodeGen7Address15withElementTypeEPN4llvm4TypeE.exit, label %bb.y
 
 _ZNK5clang7CodeGen7Address15withElementTypeEPN4llvm4TypeE.exit: ; preds = %bb.j
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %18, ptr noundef nonnull align 8 dereferenceable(49) %2, i64 48, i1 false)
@@ -446,6 +458,8 @@ _ZNK5clang9NamedDecl7getNameEv.exit137:           ; preds = %bb.n, %bb.o
   %.sink10.i141 = select i1 %i.ck, i64 %i.cl, i64 0
   %.sink.i142 = select i1 %i.ck, ptr %.sroa.2318.0.copyload, ptr null
   %storemerge.i143 = select i1 %i.ck, i64 %.sroa.3319.0.copyload, i64 0
+  %.sroa.6259.7..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.6259, i64 7
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.6259.7..sroa_idx, i8 0, i64 16, i1 false), !tbaa !651
   call void @llvm.lifetime.start.p0(ptr nonnull %15)
   call void @llvm.lifetime.start.p0(ptr nonnull %14)
   store i64 %.sink10.i141, ptr %15, align 8
@@ -455,8 +469,8 @@ _ZNK5clang9NamedDecl7getNameEv.exit137:           ; preds = %bb.n, %bb.o
   store i64 %storemerge.i143, ptr %.sroa.3256.0..sroa_idx, align 8
   %.sroa.4257.0..sroa_idx = getelementptr inbounds nuw i8, ptr %15, i64 24
   store i8 0, ptr %.sroa.4257.0..sroa_idx, align 8
-  %i.cm = getelementptr inbounds nuw i8, ptr %15, i64 32
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cm, i8 0, i64 16, i1 false)
+  %i.cm = getelementptr inbounds nuw i8, ptr %15, i64 25
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(23) %i.cm, ptr noundef nonnull align 1 dereferenceable(23) %.sroa.6259, i64 23, i1 false)
   %i.cn = load ptr, ptr %i.bm, align 8, !tbaa !263, !nonnull !262, !align !264
   call void @_ZN5clang7CodeGen13CodeGenModule17getTBAAAccessInfoENS_8QualTypeE(ptr dead_on_unwind nonnull writable sret(%"struct.clang::CodeGen::TBAAAccessInfo") align 8 %14, ptr noundef nonnull align 8 dereferenceable(4008) %i.cn, i64 %i.bq) #18
   call void @_ZN5clang7CodeGen15CodeGenFunction17EmitStoreOfScalarEPN4llvm5ValueENS0_7AddressEbNS_8QualTypeENS0_14LValueBaseInfoENS0_14TBAAAccessInfoEbb(ptr noundef nonnull align 8 dereferenceable(6288) %0, ptr noundef %.0.i126, ptr noundef nonnull byval(%"class.clang::CodeGen::Address") align 8 %15, i1 noundef zeroext false, i64 %i.bq, i32 2, ptr noundef nonnull byval(%"struct.clang::CodeGen::TBAAAccessInfo") align 8 %14, i1 noundef zeroext false, i1 noundef zeroext false) #18
@@ -721,6 +735,7 @@ _ZNK5clang9NamedDecl7getNameEv.exit165:           ; preds = %bb.ab, %bb.ac
 
 bb.ad:                                            ; preds = %bb.aa, %_ZNK5clang9NamedDecl7getNameEv.exit165
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #18
+  %41 = load ptr, ptr %2, align 8, !tbaa !635
   %.pre394.a = and i64 %.sroa.0.0.copyload.i, -16
   %.pre395 = inttoptr i64 %.pre394.a to ptr
   br label %bb.ae
@@ -728,8 +743,8 @@ bb.ad:                                            ; preds = %bb.aa, %_ZNK5clang9
 bb.ae:                                            ; preds = %bb.w, %bb.x, %bb.v, %bb.u, %bb.t, %bb.ad
   %.pre-phi396 = phi ptr [ %i.cp, %bb.w ], [ %i.cp, %bb.x ], [ %i.cp, %bb.v ], [ %i.cp, %bb.u ], [ %i.cp, %bb.t ], [ %.pre395, %bb.ad ] ; 2 uses
   %.199348 = phi i1 [ %.098344, %bb.w ], [ %.098344, %bb.x ], [ %.098344, %bb.v ], [ %.098344, %bb.u ], [ %.098344, %bb.t ], [ false, %bb.ad ]
-  %i.gy = phi ptr [ null, %bb.w ], [ null, %bb.x ], [ null, %bb.v ], [ null, %bb.u ], [ null, %bb.t ], [ %33, %bb.ad ] ; 4 uses
-  %.094350 = xor i1 %i.d, true                    ; 2 uses
+  %i.gy = phi ptr [ null, %bb.w ], [ null, %bb.x ], [ null, %bb.v ], [ null, %bb.u ], [ null, %bb.t ], [ %41, %bb.ad ] ; 4 uses
+  %.094350 = xor i1 %40, true                     ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5220)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.13)
   call void @llvm.lifetime.start.p0(ptr nonnull %12)
@@ -787,7 +802,7 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %.not.i.i173, label %_ZNK5clang8QualType13getQualifiersEv.exit.thread, label %_ZNK5clang8QualType13getQualifiersEv.exit
 
 _ZNK5clang8QualType13getQualifiersEv.exit.thread: ; preds = %bb.ah
-  br i1 %i.d, label %bb.bc, label %bb.bb
+  br i1 %40, label %bb.bc, label %bb.bb
 
 _ZNK5clang8QualType13getQualifiersEv.exit:        ; preds = %bb.ah
   %i.hv = and i64 %.0.copyload.i.i.i.i.i.i, -16
@@ -842,7 +857,7 @@ _ZNK5clang4Decl7hasAttrINS_14NSConsumedAttrEEEbv.exit: ; preds = %bb.ai, %bb.aj,
   %i.is = icmp slt i8 %i.ir, 0
   %spec.select = select i1 %i.is, i32 1, i32 %i.ia ; 2 uses
   %i.it = icmp eq ptr %i.gy, null
-  %or.cond.not = and i1 %i.it, %i.d
+  %or.cond.not = and i1 %i.it, %40
   br i1 %or.cond.not, label %bb.al, label %bb.am
 
 bb.al:                                            ; preds = %_ZNK5clang4Decl7hasAttrINS_14NSConsumedAttrEEEbv.exit
@@ -961,7 +976,7 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   br i1 %.not.i.i183, label %_ZNK5clang4Decl7hasAttrINS_23ObjCPreciseLifetimeAttrEEEbv.exit.thread17.i, label %bb.au
 
 .split:                                           ; preds = %bb.at
-  br i1 %i.d, label %bb.bc, label %bb.bb
+  br i1 %40, label %bb.bc, label %bb.bb
 
 bb.au:                                            ; preds = %.thread353
   %i.ke = call noundef nonnull align 8 dereferenceable(48) ptr @_ZNK5clang4Decl8getAttrsEv(ptr noundef nonnull align 8 dereferenceable(100) %1) #18 ; 2 uses
@@ -1089,7 +1104,7 @@ _ZL23EmitAutoVarWithLifetimeRN5clang7CodeGen15CodeGenFunctionERKNS_7VarDeclENS0_
   br i1 %.195.ph, label %bb.bb, label %bb.bc
 
 bb.ba:                                            ; preds = %_ZNK5clang8QualType13getQualifiersEv.exit, %bb.ag, %_ZN5clang7CodeGen15CodeGenFunction14MakeAddrLValueENS0_7AddressENS_8QualTypeENS0_15AlignmentSourceE.exit
-  br i1 %i.d, label %bb.bc, label %bb.bb
+  br i1 %40, label %bb.bc, label %bb.bb
 
 bb.bb:                                            ; preds = %.split, %_ZNK5clang8QualType13getQualifiersEv.exit.thread, %_ZL23EmitAutoVarWithLifetimeRN5clang7CodeGen15CodeGenFunctionERKNS_7VarDeclENS0_7AddressENS_10Qualifiers12ObjCLifetimeE.exit, %bb.ba
   %.3413 = phi ptr [ %.193.ph, %_ZL23EmitAutoVarWithLifetimeRN5clang7CodeGen15CodeGenFunctionERKNS_7VarDeclENS0_7AddressENS_10Qualifiers12ObjCLifetimeE.exit ], [ %i.gy, %bb.ba ], [ %i.gy, %_ZNK5clang8QualType13getQualifiersEv.exit.thread ], [ %.092, %.split ]
@@ -1319,17 +1334,19 @@ bb.bu:                                            ; preds = %bb.bt
   %i.pi = load ptr, ptr %i.pc, align 8, !tbaa !1726 ; 2 uses
   %i.pj = load i8, ptr %i.b, align 8, !tbaa !1705, !range !261, !noundef !262
   %i.pk = trunc nuw i8 %i.pj to i1
-  %.0.copyload.i.i.i.i.i207 = load i64, ptr %2, align 8 ; 2 uses
-  %i.pl = and i64 %.0.copyload.i.i.i.i.i207, -8
-  %.0.v.i208 = select i1 %i.pk, i64 %i.pl, i64 %.0.copyload.i.i.i.i.i207
-  %.0.i209 = inttoptr i64 %.0.v.i208 to ptr       ; 2 uses
+  %.0.copyload.i.i.i.i2.i207 = load b64, ptr %2, align 8 ; 2 uses
+  %.0.copyload.i.i.i.i.cast.i208 = bitcast b64 %.0.copyload.i.i.i.i2.i207 to i64
+  %i.pl = and i64 %.0.copyload.i.i.i.i.cast.i208, -8
+  %42 = inttoptr i64 %i.pl to ptr
+  %.cast.i209 = bitcast b64 %.0.copyload.i.i.i.i2.i207 to ptr
+  %.0.i210 = select i1 %i.pk, ptr %42, ptr %.cast.i209 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %31) #18
   %i.pm = getelementptr inbounds nuw i8, ptr %31, i64 32
-  %i.pn = getelementptr inbounds nuw i8, ptr %.0.i209, i64 8
+  %i.pn = getelementptr inbounds nuw i8, ptr %.0.i210, i64 8
   store i16 257, ptr %i.pm, align 8
   %i.po = load ptr, ptr %i.pn, align 8, !tbaa !656
   %i.pp = call noundef ptr @_ZN4llvm8Constant12getNullValueEPNS_4TypeE(ptr noundef %i.po) #18
-  %i.pq = call noundef ptr @_ZN4llvm13IRBuilderBase10CreateICmpENS_7CmpInst9PredicateEPNS_5ValueES4_RKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %i.ph, i32 noundef 33, ptr noundef nonnull %.0.i209, ptr noundef %i.pp, ptr noundef nonnull align 8 dereferenceable(34) %31) ; 2 uses
+  %i.pq = call noundef ptr @_ZN4llvm13IRBuilderBase10CreateICmpENS_7CmpInst9PredicateEPNS_5ValueES4_RKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(88) %i.ph, i32 noundef 33, ptr noundef nonnull %.0.i210, ptr noundef %i.pp, ptr noundef nonnull align 8 dereferenceable(34) %31) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %32) #18
   %i.pr = getelementptr inbounds nuw i8, ptr %32, i64 32
   %i.ps = getelementptr inbounds nuw i8, ptr %0, i64 320

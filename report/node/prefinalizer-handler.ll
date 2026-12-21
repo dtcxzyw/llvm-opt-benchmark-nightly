@@ -204,12 +204,16 @@ bb.h:                                             ; preds = %bb.g, %._crit_edge.
   %storemerge29.i.i = getelementptr inbounds i8, ptr %.sroa.0.0.copyload.i.i.cast.i.i, i64 -16 ; 2 uses
   %i.be = icmp eq ptr %storemerge29.i.i, %i.l
   %or.cond.i = select i1 %i.bd, i1 true, i1 %i.be
-  br i1 %or.cond.i, label %"_ZSt9remove_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEEZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0ET_SE_SE_T0_.exit", label %.lr.ph.i.i
+  br i1 %or.cond.i, label %"_ZSt9remove_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEEZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0ET_SE_SE_T0_.exit", label %.lr.ph.i.preheader.i
 
-.lr.ph.i.i:                                       ; preds = %"_ZSt9__find_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEENS1_5__ops10_Iter_predIZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0EEET_SH_SH_T0_.exit.i.i", %bb.j
-  %.sroa.07.0 = phi ptr [ %.sroa.07.1, %bb.j ], [ %.sroa.0.0.copyload.i.i.cast.i.i, %"_ZSt9__find_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEENS1_5__ops10_Iter_predIZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0EEET_SH_SH_T0_.exit.i.i" ]
-  %.sroa.03.0.i = phi ptr [ %i.bf, %bb.j ], [ %storemerge29.i.i, %"_ZSt9__find_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEENS1_5__ops10_Iter_predIZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0EEET_SH_SH_T0_.exit.i.i" ] ; 2 uses
-  %6 = phi i64 [ %8, %bb.j ], [ %i.bc, %"_ZSt9__find_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEENS1_5__ops10_Iter_predIZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0EEET_SH_SH_T0_.exit.i.i" ] ; 2 uses
+.lr.ph.i.preheader.i:                             ; preds = %"_ZSt9__find_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEENS1_5__ops10_Iter_predIZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0EEET_SH_SH_T0_.exit.i.i"
+  %6 = bitcast i64 %i.bc to b64
+  br label %.lr.ph.i.i
+
+.lr.ph.i.i:                                       ; preds = %bb.j, %.lr.ph.i.preheader.i
+  %.sroa.07.0 = phi ptr [ %.sroa.0.0.copyload.i.i.cast.i.i, %.lr.ph.i.preheader.i ], [ %.sroa.07.1, %bb.j ]
+  %.sroa.03.0.i = phi ptr [ %storemerge29.i.i, %.lr.ph.i.preheader.i ], [ %i.bf, %bb.j ] ; 2 uses
+  %7 = phi b64 [ %6, %.lr.ph.i.preheader.i ], [ %10, %bb.j ] ; 3 uses
   %i.bf = getelementptr inbounds i8, ptr %.sroa.03.0.i, i64 -16 ; 4 uses
   %.val.i.i.i = load ptr, ptr %i.bf, align 8, !noalias !119
   %i.bg = getelementptr i8, ptr %.sroa.03.0.i, i64 -8
@@ -218,15 +222,18 @@ bb.h:                                             ; preds = %bb.g, %._crit_edge.
   br i1 %i.bh, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph.i.i
-  %i.bi = inttoptr i64 %6 to ptr
-  %i.bj = getelementptr inbounds i8, ptr %i.bi, i64 -16 ; 3 uses
+  %.cast.i.i = bitcast b64 %7 to i64
+  %i.bi = inttoptr i64 %.cast.i.i to ptr
+  %i.bj = getelementptr inbounds i8, ptr %i.bi, i64 -16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bj, ptr noundef nonnull align 8 dereferenceable(16) %i.bf, i64 16, i1 false), !noalias !119
-  %7 = ptrtoint ptr %i.bj to i64
+  %.cast9.i.i = bitcast b64 %7 to ptr
+  %8 = getelementptr inbounds i8, ptr %.cast9.i.i, i64 -16 ; 2 uses
+  %9 = bitcast ptr %8 to b64
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %.lr.ph.i.i
-  %.sroa.07.1 = phi ptr [ %.sroa.07.0, %.lr.ph.i.i ], [ %i.bj, %bb.i ] ; 2 uses
-  %8 = phi i64 [ %6, %.lr.ph.i.i ], [ %7, %bb.i ]
+  %.sroa.07.1 = phi ptr [ %.sroa.07.0, %.lr.ph.i.i ], [ %8, %bb.i ] ; 2 uses
+  %10 = phi b64 [ %7, %.lr.ph.i.i ], [ %9, %bb.i ]
   %i.bk = icmp eq ptr %i.bf, %i.l
   br i1 %i.bk, label %"_ZSt9remove_ifISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN5cppgc8internal12PreFinalizerESt6vectorIS5_SaIS5_EEEEEZNS4_19PreFinalizerHandler19InvokePreFinalizersEvE3$_0ET_SE_SE_T0_.exit", label %.lr.ph.i.i, !llvm.loop !110
 

@@ -205,8 +205,8 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread.i.i.i: 
   %i.ch = ashr exact i64 %i.cg, 2
   %i.ci = select i1 %i.cb, i64 %i.cc, i64 %i.ch   ; 6 uses
   %.idx.i.i = shl i64 %i.ci, 2                    ; 2 uses
-  %i.cj = getelementptr inbounds i8, ptr %.pre.i, i64 %.idx.i.i ; 6 uses
-  %i.ck = ptrtoint ptr %i.cj to i64               ; 2 uses
+  %i.cj = getelementptr inbounds i8, ptr %.pre.i, i64 %.idx.i.i ; 7 uses
+  %i.ck = ptrtoint ptr %i.cj to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %10)
   call void @llvm.lifetime.start.p0(ptr nonnull %11)
   %i.cl = icmp eq i64 %i.ci, 0
@@ -218,9 +218,8 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread.i.i.i: 
   br label %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm2ELm0EE6handleEv.exit.i.i62
 
 bb.r:                                             ; preds = %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEENS2_IcS3_SaIcEEEEEENS_9exclude_tIJEEEE4eachIZN43ViewMultiStorage_EachWithSuggestedType_Test8TestBodyEvE3$_0EEvT_.exit"
-  %22 = ptrtoint ptr %.pre.i to i64
-  store i64 %i.ck, ptr %10, align 8, !tbaa !56
-  store i64 %22, ptr %11, align 8, !tbaa !56
+  store ptr %i.cj, ptr %10, align 8, !tbaa !56
+  store ptr %.pre.i, ptr %11, align 8, !tbaa !56
   %i.cm = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.ci, i1 true)
   %i.cn = shl nuw nsw i64 %i.cm, 1
   %i.co = sub nuw nsw i64 126, %i.cn
@@ -569,8 +568,8 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread.i.i.i74
   %i.ir = ashr exact i64 %i.iq, 2
   %i.is = select i1 %i.il, i64 %i.im, i64 %i.ir   ; 6 uses
   %.idx.i.i81 = shl i64 %i.is, 2                  ; 2 uses
-  %i.it = getelementptr inbounds i8, ptr %.pre.i123, i64 %.idx.i.i81 ; 6 uses
-  %i.iu = ptrtoint ptr %i.it to i64               ; 2 uses
+  %i.it = getelementptr inbounds i8, ptr %.pre.i123, i64 %.idx.i.i81 ; 7 uses
+  %i.iu = ptrtoint ptr %i.it to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   %i.iv = icmp eq i64 %i.is, 0
@@ -582,9 +581,8 @@ _ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.thread.i.i.i74
   br label %"_ZN4entt16basic_sparse_setINS_6entityESaIS1_EE4sortIZN43ViewMultiStorage_EachWithSuggestedType_Test8TestBodyEvE3$_3NS_8std_sortEJEEEvT_T0_DpOT1_.exit"
 
 bb.af:                                            ; preds = %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEENS2_IcS3_SaIcEEEEEENS_9exclude_tIJEEEE4eachIZN43ViewMultiStorage_EachWithSuggestedType_Test8TestBodyEvE3$_2EEvT_.exit"
-  %23 = ptrtoint ptr %.pre.i123 to i64
-  store i64 %i.iu, ptr %7, align 8, !tbaa !56
-  store i64 %23, ptr %8, align 8, !tbaa !56
+  store ptr %i.it, ptr %7, align 8, !tbaa !56
+  store ptr %.pre.i123, ptr %8, align 8, !tbaa !56
   %i.iw = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.is, i1 true)
   %i.ix = shl nuw nsw i64 %i.iw, 1
   %i.iy = sub nuw nsw i64 126, %i.ix
@@ -987,8 +985,8 @@ bb.bt:                                            ; preds = %_ZNKSt14default_del
   %i.sl = ashr exact i64 %i.sk, 2
   %i.sm = select i1 %i.sf, i64 %i.sg, i64 %i.sl   ; 6 uses
   %.idx.i.i149 = shl i64 %i.sm, 2                 ; 2 uses
-  %i.sn = getelementptr inbounds i8, ptr %.pre.i191, i64 %.idx.i.i149 ; 6 uses
-  %i.so = ptrtoint ptr %i.sn to i64               ; 2 uses
+  %i.sn = getelementptr inbounds i8, ptr %.pre.i191, i64 %.idx.i.i149 ; 7 uses
+  %i.so = ptrtoint ptr %i.sn to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.sp = icmp eq i64 %i.sm, 0
@@ -1000,9 +998,8 @@ bb.bt:                                            ; preds = %_ZNKSt14default_del
   br label %.loopexit255
 
 bb.bu:                                            ; preds = %._crit_edge
-  %24 = ptrtoint ptr %.pre.i191 to i64
-  store i64 %i.so, ptr %3, align 8, !tbaa !56
-  store i64 %24, ptr %4, align 8, !tbaa !56
+  store ptr %i.sn, ptr %3, align 8, !tbaa !56
+  store ptr %.pre.i191, ptr %4, align 8, !tbaa !56
   %i.sq = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.sm, i1 true)
   %i.sr = shl nuw nsw i64 %i.sq, 1
   %i.ss = sub nuw nsw i64 126, %i.sr
