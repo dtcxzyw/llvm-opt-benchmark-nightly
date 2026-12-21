@@ -205,7 +205,7 @@ define dso_local void @_ZN5clang7CodeGen13CodeGenModule7ReleaseEv(ptr noundef no
 bb.a:
   %1 = alloca %"struct.clang::CodeGen::TBAAAccessInfo", align 8 ; 8 uses
   %i.a = alloca ptr, align 8                      ; 3 uses
-  %2 = alloca %"class.llvm::iterator_range.2349", align 8 ; 13 uses
+  %2 = alloca %"class.llvm::iterator_range.2349", align 8 ; 14 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   %3 = alloca %"class.llvm::Error", align 8       ; 3 uses
   %4 = alloca %"class.llvm::Error", align 8       ; 5 uses
@@ -608,7 +608,8 @@ switch.lookup1000:                                ; preds = %bb.jn
   %.sroa.11.0.copyload.i = load ptr, ptr %.sroa.11.0..sroa_idx.i, align 8
   %.sroa.15.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 24
   %.sroa.15.0.copyload.i = load ptr, ptr %.sroa.15.0..sroa_idx.i, align 8
-  %.sroa.19.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %.sroa.19.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %.sroa.19.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.avg = getelementptr inbounds nuw i8, ptr %2, i64 64
   %.sroa.0.0.copyload.i398 = load ptr, ptr %i.avg, align 8
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 72
@@ -618,11 +619,11 @@ switch.lookup1000:                                ; preds = %bb.jn
   %.sroa.6.0..sroa_idx.i400 = getelementptr inbounds nuw i8, ptr %2, i64 88
   %.sroa.6.0.copyload.i = load ptr, ptr %.sroa.6.0..sroa_idx.i400, align 8
   %.sroa.7.0..sroa_idx.i401 = getelementptr inbounds nuw i8, ptr %2, i64 96
-  %i.avh = load <4 x ptr>, ptr %.sroa.19.0..sroa_idx.i.a, align 8 ; 5 uses
+  %i.avh = load <4 x ptr>, ptr %.sroa.19.0..sroa_idx.i, align 8 ; 4 uses
+  %.sroa.22.0.copyload.i397 = load ptr, ptr %.sroa.19.0..sroa_idx.i.a, align 8 ; 2 uses
   %25 = load <4 x ptr>, ptr %.sroa.7.0..sroa_idx.i401, align 8
   %26 = icmp ne <4 x ptr> %i.avh, %25
-  %27 = extractelement <4 x ptr> %i.avh, i64 0
-  %i.avi = extractelement <4 x ptr> %i.avh, i64 1 ; 2 uses
+  %i.avi = extractelement <4 x ptr> %i.avh, i64 0
   %i.avj = extractelement <4 x ptr> %i.avh, i64 2 ; 2 uses
   %i.avk = extractelement <4 x ptr> %i.avh, i64 3
   %i.avl = freeze <4 x i1> %26
@@ -656,9 +657,9 @@ _ZN4llvm15concat_iteratorINS_11GlobalValueEJNS_14ilist_iteratorINS_12ilist_detai
   %.sroa.01.0.i.ph1022 = phi ptr [ %.sroa.01.0.i.ph1019, %_ZN4llvm15concat_iteratorINS_11GlobalValueEJNS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_8FunctionELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_14GlobalVariableELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalAliasELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalIFuncELb0ELb0EvLb0EvEELb0ELb0EEEEEppEv.exit.i.outer1016 ], [ %.sroa.01.0.i, %bb.jx ]
   %i.avv = icmp ne ptr %.sroa.74.0.i.ph1021, %.sroa.4.0.copyload.i
   %op.rdx = select i1 %i.avn, i1 true, i1 %i.avv
-  %i.avw = icmp eq ptr %.sroa.74.0.i.ph1021, %i.avi
+  %i.avw = icmp eq ptr %.sroa.74.0.i.ph1021, %.sroa.22.0.copyload.i397
   %i.avx = getelementptr inbounds i8, ptr %.sroa.74.0.i.ph1021, i64 -48
-  %i.avy = icmp eq ptr %.sroa.74.0.i.ph1021, %i.avi
+  %i.avy = icmp eq ptr %.sroa.74.0.i.ph1021, %.sroa.22.0.copyload.i397
   br label %_ZN4llvm15concat_iteratorINS_11GlobalValueEJNS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_8FunctionELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_14GlobalVariableELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalAliasELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalIFuncELb0ELb0EvLb0EvEELb0ELb0EEEEEppEv.exit.i
 
 _ZN4llvm15concat_iteratorINS_11GlobalValueEJNS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_8FunctionELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_14GlobalVariableELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalAliasELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalIFuncELb0ELb0EvLb0EvEELb0ELb0EEEEEppEv.exit.i: ; preds = %_ZN4llvm15concat_iteratorINS_11GlobalValueEJNS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_8FunctionELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_14GlobalVariableELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalAliasELb0ELb0EvLb0EvEELb0ELb0EEENS2_INS4_INS_11GlobalIFuncELb0ELb0EvLb0EvEELb0ELb0EEEEEppEv.exit.i.outer1020, %bb.jw
@@ -768,7 +769,7 @@ bb.jv:                                            ; preds = %bb.ju
   br i1 %i.avy, label %bb.jw, label %bb.jx
 
 bb.jw:                                            ; preds = %bb.jv
-  %i.axf = icmp ne ptr %.sroa.01.0.i, %27
+  %i.axf = icmp ne ptr %.sroa.01.0.i, %i.avi
   call void @llvm.assume(i1 %i.axf)
   %i.axg = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i, i64 8
   %i.axh = load ptr, ptr %i.axg, align 8, !tbaa !1188

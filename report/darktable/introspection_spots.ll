@@ -205,8 +205,8 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %3, ptr noundef nonnull align 4 dereferenceable(20) %2, i64 20, i1 false), !tbaa.struct !173
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.j = load <2 x i32>, ptr %i.i, align 4, !tbaa !38
-  %i.k = load <2 x i32>, ptr %3, align 4, !tbaa !38 ; 2 uses
-  %i.l = add nsw <2 x i32> %i.k, %i.j
+  %i.k = load <2 x i32>, ptr %3, align 4, !tbaa !38 ; 4 uses
+  %i.l = add nsw <2 x i32> %i.k, %i.j             ; 4 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !80
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -217,7 +217,8 @@ bb.a:
   %i.t = load i32, ptr %i.s, align 4, !tbaa !45
   %i.u = tail call ptr @dt_masks_get_from_id_ext(ptr noundef %i.r, i32 noundef %i.t) #16 ; 3 uses
   %.not = icmp eq ptr %i.u, null
-  %4 = shufflevector <2 x i32> %i.k, <2 x i32> %i.l, <4 x i32> <i32 1, i32 2, i32 3, i32 0> ; 4 uses
+  %4 = extractelement <2 x i32> %i.k, i64 0       ; 3 uses
+  %5 = extractelement <2 x i32> %i.k, i64 1       ; 3 uses
   br i1 %.not, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -241,7 +242,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.lr.ph, %bb.j
   %.075116 = phi ptr [ %.075110, %.lr.ph ], [ %.075, %bb.j ] ; 2 uses
-  %5 = phi <4 x i32> [ %4, %.lr.ph ], [ %13, %bb.j ] ; 6 uses
+  %6 = phi <2 x i32> [ %i.l, %.lr.ph ], [ %15, %bb.j ] ; 5 uses
+  %7 = phi <2 x i32> [ %i.k, %.lr.ph ], [ %16, %bb.j ] ; 5 uses
   %i.ac = load ptr, ptr %.075116, align 8, !tbaa !41
   %i.ad = load ptr, ptr %i.o, align 8, !tbaa !81
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 2584
@@ -325,31 +327,31 @@ bb.h:                                             ; preds = %bb.g
   %i.bl = load i32, ptr %i.h, align 4, !tbaa !38
   %i.bm = load i32, ptr %i.e, align 4, !tbaa !38
   %i.bn = load i32, ptr %i.f, align 4, !tbaa !38
-  %i.bo = insertelement <2 x i32> poison, i32 %i.bk, i64 0
+  %i.bo = insertelement <2 x i32> poison, i32 %i.bm, i64 0
   %i.bp = insertelement <2 x i32> %i.bo, i32 %i.bl, i64 1
   %i.bq = sitofp reassoc nsz arcp contract afn <2 x i32> %i.bp to <2 x float>
   %i.br = insertelement <2 x float> poison, float %i.bj, i64 0
   %i.bs = shufflevector <2 x float> %i.br, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.bt = fmul reassoc nsz arcp contract afn <2 x float> %i.bs, %i.bq
-  %i.bu = fptosi <2 x float> %i.bt to <2 x i32>
-  %i.bv = insertelement <2 x i32> poison, i32 %i.bn, i64 0
-  %i.bw = insertelement <2 x i32> %i.bv, i32 %i.bm, i64 1
+  %i.bu = fptosi <2 x float> %i.bt to <2 x i32>   ; 2 uses
+  %i.bv = insertelement <2 x i32> poison, i32 %i.bk, i64 0
+  %i.bw = insertelement <2 x i32> %i.bv, i32 %i.bn, i64 1
   %i.bx = sitofp reassoc nsz arcp contract afn <2 x i32> %i.bw to <2 x float>
   %i.by = fmul reassoc nsz arcp contract afn <2 x float> %i.bs, %i.bx
   %i.bz = fptosi <2 x float> %i.by to <2 x i32>   ; 2 uses
-  %i.ca = shufflevector <4 x i32> %5, <4 x i32> poison, <2 x i32> <i32 0, i32 3>
-  %i.cb = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.bz, <2 x i32> %i.ca)
-  %6 = shufflevector <2 x i32> %i.bz, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
-  %7 = add nsw <2 x i32> %6, %i.bu
-  %8 = shufflevector <4 x i32> %5, <4 x i32> poison, <2 x i32> <i32 1, i32 2>
-  %i.cc = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %7, <2 x i32> %8)
-  %9 = shufflevector <2 x i32> %i.cb, <2 x i32> %i.cc, <4 x i32> <i32 0, i32 2, i32 3, i32 1>
-  %10 = sitofp <4 x i32> %9 to <4 x float>
-  %11 = fptosi <4 x float> %10 to <4 x i32>
+  %i.ca = shufflevector <2 x i32> %i.bu, <2 x i32> %i.bz, <2 x i32> <i32 0, i32 3>
+  %i.cb = call <2 x i32> @llvm.smin.v2i32(<2 x i32> %i.ca, <2 x i32> %7)
+  %8 = sitofp <2 x i32> %i.cb to <2 x float>
+  %9 = fptosi <2 x float> %8 to <2 x i32>
+  %10 = add nsw <2 x i32> %i.bz, %i.bu
+  %i.cc = call <2 x i32> @llvm.smax.v2i32(<2 x i32> %10, <2 x i32> %6)
+  %11 = sitofp <2 x i32> %i.cc to <2 x float>
+  %12 = fptosi <2 x float> %11 to <2 x i32>
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h
-  %12 = phi <4 x i32> [ %11, %bb.h ], [ %5, %bb.g ]
+  %13 = phi <2 x i32> [ %12, %bb.h ], [ %6, %bb.g ]
+  %14 = phi <2 x i32> [ %9, %bb.h ], [ %7, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #16
@@ -357,22 +359,29 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   br label %bb.j
 
 bb.j:                                             ; preds = %masks_form_is_in_roi.exit.thread, %bb.i, %bb.c, %masks_form_is_in_roi.exit
-  %13 = phi <4 x i32> [ %5, %masks_form_is_in_roi.exit ], [ %5, %bb.c ], [ %12, %bb.i ], [ %5, %masks_form_is_in_roi.exit.thread ] ; 2 uses
+  %15 = phi <2 x i32> [ %6, %masks_form_is_in_roi.exit ], [ %6, %bb.c ], [ %13, %bb.i ], [ %6, %masks_form_is_in_roi.exit.thread ] ; 2 uses
+  %16 = phi <2 x i32> [ %7, %masks_form_is_in_roi.exit ], [ %7, %bb.c ], [ %14, %bb.i ], [ %7, %masks_form_is_in_roi.exit.thread ] ; 3 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %.075116, i64 8
   %.075 = load ptr, ptr %i.cd, align 8, !tbaa !30 ; 2 uses
   %.not101 = icmp eq ptr %.075, null
-  br i1 %.not101, label %.loopexit, label %bb.c
+  br i1 %.not101, label %.loopexit.loopexit, label %bb.c
 
-.loopexit:                                        ; preds = %bb.j, %.preheader, %bb.b, %bb.a
-  %14 = phi <4 x i32> [ %4, %bb.a ], [ %4, %bb.b ], [ %4, %.preheader ], [ %13, %bb.j ] ; 4 uses
+.loopexit.loopexit:                               ; preds = %bb.j
+  %17 = extractelement <2 x i32> %16, i64 1
+  %18 = extractelement <2 x i32> %16, i64 0
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %.preheader, %bb.b, %bb.a
+  %.481 = phi i32 [ %4, %bb.a ], [ %4, %bb.b ], [ %4, %.preheader ], [ %18, %.loopexit.loopexit ] ; 2 uses
+  %.4 = phi i32 [ %5, %bb.a ], [ %5, %bb.b ], [ %5, %.preheader ], [ %17, %.loopexit.loopexit ]
+  %19 = phi <2 x i32> [ %i.l, %bb.a ], [ %i.l, %bb.b ], [ %i.l, %.preheader ], [ %15, %.loopexit.loopexit ] ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %3, i64 4
   %i.cf = getelementptr inbounds nuw i8, ptr %3, i64 12
   %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 144
   %i.ch = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ci = load float, ptr %i.ch, align 4, !tbaa !92
-  %15 = extractelement <4 x i32> %14, i64 3       ; 2 uses
-  %i.cj = sitofp reassoc nsz arcp contract afn i32 %15 to float
-  %i.ck = call i32 @llvm.smax.i32(i32 %15, i32 0)
+  %i.cj = sitofp reassoc nsz arcp contract afn i32 %.481 to float
+  %i.ck = call i32 @llvm.smax.i32(i32 %.481, i32 0)
   %i.cl = uitofp nsz nneg i32 %i.ck to float
   %i.cm = load <2 x i32>, ptr %i.cg, align 8, !tbaa !38
   %i.cn = sitofp reassoc nsz arcp contract afn <2 x i32> %i.cm to <2 x float>
@@ -385,10 +394,10 @@ bb.j:                                             ; preds = %masks_form_is_in_ro
   %i.cu = select reassoc nsz arcp contract afn i1 %i.ct, float %i.cs, float %i.cl
   %i.cv = fptosi float %i.cu to i32               ; 3 uses
   store i32 %i.cv, ptr %3, align 4, !tbaa !95
-  %i.cw = extractelement <4 x i32> %14, i64 1
+  %i.cw = extractelement <2 x i32> %19, i64 0
   %i.cx = sub nsw i32 %i.cw, %i.cv
-  %16 = shufflevector <4 x i32> %14, <4 x i32> poison, <2 x i32> <i32 0, i32 poison>
-  %i.cy = insertelement <2 x i32> %16, i32 %i.cx, i64 1 ; 2 uses
+  %20 = insertelement <2 x i32> poison, i32 %.4, i64 0
+  %i.cy = insertelement <2 x i32> %20, i32 %i.cx, i64 1 ; 2 uses
   %i.cz = sitofp reassoc nsz arcp contract afn <2 x i32> %i.cy to <2 x float>
   %i.da = sitofp reassoc nsz arcp contract afn i32 %i.cv to float
   %i.db = insertelement <2 x float> <float poison, float 1.000000e+00>, float %i.da, i64 0
@@ -401,7 +410,7 @@ bb.j:                                             ; preds = %masks_form_is_in_ro
   %i.di = fptosi <2 x float> %i.dh to <2 x i32>   ; 2 uses
   store <2 x i32> %i.di, ptr %i.ce, align 4, !tbaa !38
   %i.dj = extractelement <2 x i32> %i.di, i64 0   ; 2 uses
-  %i.dk = extractelement <4 x i32> %14, i64 2
+  %i.dk = extractelement <2 x i32> %19, i64 1
   %i.dl = sub nsw i32 %i.dk, %i.dj                ; 2 uses
   %i.dm = sitofp reassoc nsz arcp contract afn i32 %i.dl to float
   %i.dn = sitofp reassoc nsz arcp contract afn i32 %i.dj to float

@@ -204,12 +204,10 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 
 bb.p:                                             ; preds = %.lr.ph144, %bb.r
   %indvars.iv = phi i64 [ 0, %.lr.ph144 ], [ %indvars.iv.next, %bb.r ] ; 2 uses
-  %.2142 = phi double [ %i.bu, %.lr.ph144 ], [ %.3, %bb.r ] ; 2 uses
-  %.260141 = phi double [ 0.000000e+00, %.lr.ph144 ], [ %8, %bb.r ]
-  %.264140.a = phi double [ 0.000000e+00, %.lr.ph144 ], [ %.365, %bb.r ] ; 2 uses
-  %.269139.a = phi double [ 0.000000e+00, %.lr.ph144 ], [ %.370, %bb.r ] ; 3 uses
-  %.274138 = phi double [ 0.000000e+00, %.lr.ph144 ], [ %7, %bb.r ] ; 2 uses
-  %i.cv = phi <2 x double> [ zeroinitializer, %.lr.ph144 ], [ %i.du, %bb.r ]
+  %.264140.a = phi double [ %i.bu, %.lr.ph144 ], [ %.3, %bb.r ] ; 2 uses
+  %.269139.a = phi double [ 0.000000e+00, %.lr.ph144 ], [ %.365, %bb.r ] ; 2 uses
+  %.274138 = phi double [ 0.000000e+00, %.lr.ph144 ], [ %.370, %bb.r ] ; 3 uses
+  %i.cv = phi <2 x double> [ zeroinitializer, %.lr.ph144 ], [ %i.du, %bb.r ] ; 3 uses
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr %.sroa.096.0.lcssa, i64 %indvars.iv
   %i.cx = load i32, ptr %i.cw, align 4, !tbaa !119
   %i.cy = sext i32 %i.cx to i64                   ; 3 uses
@@ -219,19 +217,21 @@ bb.p:                                             ; preds = %.lr.ph144, %bb.r
   %i.dc = load double, ptr %i.db, align 8, !tbaa !92 ; 2 uses
   %i.dd = getelementptr inbounds [4 x i8], ptr %i.bw, i64 %i.cy
   %i.de = load float, ptr %i.dd, align 4, !tbaa !112
-  %i.df = fcmp une double %i.dc, %.2142
+  %i.df = fcmp une double %i.dc, %.264140.a
   br i1 %i.df, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.dg = call double @llvm.fmuladd.f64(double %.274138, double 5.000000e-01, double %.269139.a)
-  %i.dh = call double @llvm.fmuladd.f64(double %.260141, double %i.dg, double %.264140.a)
-  %i.di = fadd double %.274138, %.269139.a
+  %7 = extractelement <2 x double> %i.cv, i64 1   ; 2 uses
+  %i.dg = call double @llvm.fmuladd.f64(double %7, double 5.000000e-01, double %.274138)
+  %8 = extractelement <2 x double> %i.cv, i64 0
+  %i.dh = call double @llvm.fmuladd.f64(double %8, double %i.dg, double %.269139.a)
+  %i.di = fadd double %7, %.274138
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
-  %.370 = phi double [ %i.di, %bb.q ], [ %.269139.a, %bb.p ] ; 2 uses
-  %.365 = phi double [ %i.dh, %bb.q ], [ %.264140.a, %bb.p ] ; 2 uses
-  %.3 = phi double [ %i.dc, %bb.q ], [ %.2142, %bb.p ]
+  %.370 = phi double [ %i.di, %bb.q ], [ %.274138, %bb.p ] ; 2 uses
+  %.365 = phi double [ %i.dh, %bb.q ], [ %.269139.a, %bb.p ] ; 2 uses
+  %.3 = phi double [ %i.dc, %bb.q ], [ %.264140.a, %bb.p ]
   %i.dj = phi <2 x double> [ zeroinitializer, %bb.q ], [ %i.cv, %bb.p ]
   %i.dk = fcmp ole float %i.da, 0.000000e+00
   %i.dl = fcmp ogt float %i.da, 0.000000e+00
@@ -244,17 +244,20 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.ds = fmul <2 x float> %i.dp, %i.dr
   %i.dt = fpext <2 x float> %i.ds to <2 x double>
   %i.du = fadd <2 x double> %i.dj, %i.dt          ; 3 uses
-  %7 = extractelement <2 x double> %i.du, i64 1   ; 2 uses
-  %8 = extractelement <2 x double> %i.du, i64 0   ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %bb.p, !llvm.loop !332
+  br i1 %exitcond.not, label %.loopexit.loopexit206, label %bb.p, !llvm.loop !332
 
-.loopexit:                                        ; preds = %bb.r, %bb.o, %.preheader115, %.preheader
-  %.476 = phi double [ %i.cu, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %7, %bb.r ] ; 2 uses
-  %.471 = phi double [ %.168, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %.370, %bb.r ] ; 2 uses
-  %.466 = phi double [ %.163, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %.365, %bb.r ]
-  %.4 = phi double [ %i.cr, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %8, %bb.r ]
+.loopexit.loopexit206:                            ; preds = %bb.r
+  %9 = extractelement <2 x double> %i.du, i64 1
+  %10 = extractelement <2 x double> %i.du, i64 0
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.o, %.loopexit.loopexit206, %.preheader115, %.preheader
+  %.476 = phi double [ %9, %.loopexit.loopexit206 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %i.cu, %bb.o ] ; 2 uses
+  %.471 = phi double [ %.370, %.loopexit.loopexit206 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %.168, %bb.o ] ; 2 uses
+  %.466 = phi double [ %.365, %.loopexit.loopexit206 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %.163, %bb.o ]
+  %.4 = phi double [ %10, %.loopexit.loopexit206 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader115 ], [ %i.cr, %bb.o ]
   %i.dv = call double @llvm.fmuladd.f64(double %.476, double 5.000000e-01, double %.471)
   %i.dw = call double @llvm.fmuladd.f64(double %.4, double %i.dv, double %.466)
   %i.dx = fadd double %.476, %.471                ; 4 uses
@@ -657,13 +660,11 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 
 bb.p:                                             ; preds = %.lr.ph160, %bb.r
   %indvars.iv = phi i64 [ 0, %.lr.ph160 ], [ %indvars.iv.next, %bb.r ] ; 2 uses
-  %.2158 = phi double [ %i.bu, %.lr.ph160 ], [ %.3, %bb.r ] ; 2 uses
-  %.271157 = phi double [ 0.000000e+00, %.lr.ph160 ], [ %8, %bb.r ]
-  %.275156.a = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.376, %bb.r ] ; 2 uses
-  %.280155.a = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.381, %bb.r ] ; 2 uses
-  %.285154.a = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.386, %bb.r ] ; 2 uses
-  %.290153 = phi double [ 0.000000e+00, %.lr.ph160 ], [ %7, %bb.r ] ; 3 uses
-  %i.cx = phi <2 x double> [ zeroinitializer, %.lr.ph160 ], [ %i.dy, %bb.r ]
+  %.275156.a = phi double [ %i.bu, %.lr.ph160 ], [ %.3, %bb.r ] ; 2 uses
+  %.280155.a = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.376, %bb.r ] ; 2 uses
+  %.285154.a = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.381, %bb.r ] ; 2 uses
+  %.290153 = phi double [ 0.000000e+00, %.lr.ph160 ], [ %.386, %bb.r ] ; 2 uses
+  %i.cx = phi <2 x double> [ zeroinitializer, %.lr.ph160 ], [ %i.dy, %bb.r ] ; 3 uses
   %i.cy = getelementptr inbounds nuw [4 x i8], ptr %.sroa.0111.0.lcssa, i64 %indvars.iv
   %i.cz = load i32, ptr %i.cy, align 4, !tbaa !119
   %i.da = sext i32 %i.cz to i64                   ; 3 uses
@@ -673,22 +674,24 @@ bb.p:                                             ; preds = %.lr.ph160, %bb.r
   %i.de = load double, ptr %i.dd, align 8, !tbaa !92 ; 2 uses
   %i.df = getelementptr inbounds [4 x i8], ptr %i.bw, i64 %i.da
   %i.dg = load float, ptr %i.df, align 4, !tbaa !112
-  %i.dh = fcmp une double %i.de, %.2158
+  %i.dh = fcmp une double %i.de, %.275156.a
   br i1 %i.dh, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
-  %i.di = fadd double %.290153, %.285154.a        ; 2 uses
-  %i.dj = fadd double %.290153, %.271157
-  %i.dk = fadd double %.280155.a, %i.dj           ; 2 uses
+  %7 = extractelement <2 x double> %i.cx, i64 1   ; 3 uses
+  %i.di = fadd double %7, %.290153                ; 2 uses
+  %8 = extractelement <2 x double> %i.cx, i64 0
+  %i.dj = fadd double %7, %8
+  %i.dk = fadd double %.285154.a, %i.dj           ; 2 uses
   %i.dl = fdiv double %i.di, %i.dk
-  %i.dm = call double @llvm.fmuladd.f64(double %.290153, double %i.dl, double %.275156.a)
+  %i.dm = call double @llvm.fmuladd.f64(double %7, double %i.dl, double %.280155.a)
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
-  %.386 = phi double [ %i.di, %bb.q ], [ %.285154.a, %bb.p ] ; 2 uses
-  %.381 = phi double [ %i.dk, %bb.q ], [ %.280155.a, %bb.p ] ; 2 uses
-  %.376 = phi double [ %i.dm, %bb.q ], [ %.275156.a, %bb.p ] ; 2 uses
-  %.3 = phi double [ %i.de, %bb.q ], [ %.2158, %bb.p ]
+  %.386 = phi double [ %i.di, %bb.q ], [ %.290153, %bb.p ] ; 2 uses
+  %.381 = phi double [ %i.dk, %bb.q ], [ %.285154.a, %bb.p ] ; 2 uses
+  %.376 = phi double [ %i.dm, %bb.q ], [ %.280155.a, %bb.p ] ; 2 uses
+  %.3 = phi double [ %i.de, %bb.q ], [ %.275156.a, %bb.p ]
   %i.dn = phi <2 x double> [ zeroinitializer, %bb.q ], [ %i.cx, %bb.p ]
   %i.do = fcmp ole float %i.dc, 0.000000e+00
   %i.dp = fcmp ogt float %i.dc, 0.000000e+00
@@ -701,18 +704,21 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   %i.dw = fmul <2 x float> %i.dt, %i.dv
   %i.dx = fpext <2 x float> %i.dw to <2 x double>
   %i.dy = fadd <2 x double> %i.dn, %i.dx          ; 3 uses
-  %7 = extractelement <2 x double> %i.dy, i64 1   ; 2 uses
-  %8 = extractelement <2 x double> %i.dy, i64 0   ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.loopexit, label %bb.p, !llvm.loop !361
+  br i1 %exitcond.not, label %.loopexit.loopexit224, label %bb.p, !llvm.loop !361
 
-.loopexit:                                        ; preds = %bb.r, %bb.o, %.preheader130, %.preheader
-  %.492 = phi double [ %i.cw, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %7, %bb.r ] ; 3 uses
-  %.487 = phi double [ %.184, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.386, %bb.r ]
-  %.482 = phi double [ %.179, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.381, %bb.r ]
-  %.477 = phi double [ %.174, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.376, %bb.r ]
-  %.4 = phi double [ %i.ct, %bb.o ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %8, %bb.r ]
+.loopexit.loopexit224:                            ; preds = %bb.r
+  %9 = extractelement <2 x double> %i.dy, i64 1
+  %10 = extractelement <2 x double> %i.dy, i64 0
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.o, %.loopexit.loopexit224, %.preheader130, %.preheader
+  %.492 = phi double [ %9, %.loopexit.loopexit224 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %i.cw, %bb.o ] ; 3 uses
+  %.487 = phi double [ %.386, %.loopexit.loopexit224 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.184, %bb.o ]
+  %.482 = phi double [ %.381, %.loopexit.loopexit224 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.179, %bb.o ]
+  %.477 = phi double [ %.376, %.loopexit.loopexit224 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %.174, %bb.o ]
+  %.4 = phi double [ %10, %.loopexit.loopexit224 ], [ 0.000000e+00, %.preheader ], [ 0.000000e+00, %.preheader130 ], [ %i.ct, %bb.o ]
   %i.dz = fadd double %.492, %.487                ; 4 uses
   %i.ea = fadd double %.492, %.4
   %i.eb = fadd double %.482, %i.ea

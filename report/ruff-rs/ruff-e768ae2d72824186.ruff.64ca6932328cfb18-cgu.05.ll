@@ -205,9 +205,9 @@ bb.a:
   %i.k = alloca [8 x i8], align 4                 ; 5 uses
   %i.l = alloca [8 x i8], align 4                 ; 5 uses
   %i.m = alloca [8 x i8], align 8                 ; 8 uses
-  %i.n = alloca [8 x i8], align 8                 ; 8 uses
+  %i.n = alloca [8 x i8], align 4                 ; 9 uses
   %i.o = alloca [8 x i8], align 8                 ; 8 uses
-  %i.p = alloca [8 x i8], align 8                 ; 8 uses
+  %i.p = alloca [8 x i8], align 4                 ; 9 uses
   %.sroa.0.i.i = alloca [16 x i8], align 8        ; 7 uses
   %i.q = alloca [8 x i8], align 8                 ; 4 uses
   %i.r = alloca [8 x i8], align 8                 ; 4 uses
@@ -281,6 +281,8 @@ bb.g:                                             ; preds = %bb.d
 bb.h:                                             ; preds = %bb.g, %bb.f
   %.sroa.0.0.i = phi i64 [ 4, %bb.f ], [ 1, %bb.g ] ; 4 uses
   %i.aq = sub nuw nsw i64 %.sroa.16.0.lcssa, %i.am ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.p, i64 4 ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %i.n, i64 4 ; 2 uses
   %i.ar = icmp samesign ult i64 %.sroa.0.0.i, %i.am
   br i1 %i.ar, label %.noexc35.i, label %.loopexit4.i
 
@@ -292,15 +294,17 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %.sroa.05.011.1.i = phi i64 [ %i.bk, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtCs5MAO5oZTZb8_16ruff_diagnostics4edit4EditNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyTNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeB2I_ENCINvMNtB1c_3fixNtB3F_3Fix10safe_editsINtNtNtNtBa_4iter8adapters10filter_map9FilterMapINtNtB4g_3zip3ZipINtNtB4g_3map3MapINtNtB8_4iter12ArrayWindowsB2I_Kj2_ENCNvMs0_NtCs8w9c0syp1Hj_13ruff_notebook4cellNtB6d_11CellOffsets6ranges0EB5e_ENCNCNvMs0_NtNtCs8EvorvD8vmS_4ruff8commands6formatNtB7u_13FormatResults14to_diagnostics00EE0E0EB7y_.exit.1.i ], [ %.sroa.0.0.i, %.loopexit4.i ] ; 4 uses
   %i.at = getelementptr inbounds nuw [24 x i8], ptr %i.ao, i64 %.sroa.05.011.1.i ; 3 uses
   %.idx320 = mul nuw nsw i64 %.sroa.05.011.1.i, 24
-  %i.au = getelementptr inbounds nuw i8, ptr %i.ap, i64 %.idx320 ; 8 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %i.ap, i64 %.idx320 ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.au, ptr noundef nonnull align 8 dereferenceable(24) %i.at, i64 24, i1 false), !alias.scope !3523
   %i.av = getelementptr i8, ptr %i.au, i64 16
-  %7 = load <2 x i32>, ptr %i.av, align 8, !alias.scope !3522 ; 5 uses
-  %8 = extractelement <2 x i32> %7, i64 1         ; 4 uses
+  %.val11.i.1.i = load i32, ptr %i.av, align 8, !alias.scope !3522, !noundef !4 ; 4 uses
+  %9 = getelementptr i8, ptr %i.au, i64 20
+  %.val12.i.1.i = load i32, ptr %9, align 4, !alias.scope !3522, !noundef !4 ; 6 uses
   %i.aw = getelementptr i8, ptr %i.au, i64 -8
   %i.ax = getelementptr i8, ptr %i.au, i64 -4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !3523
-  store <2 x i32> %7, ptr %i.p, align 8, !noalias !3523
+  store i32 %.val11.i.1.i, ptr %i.p, align 4, !noalias !3523
+  store i32 %.val12.i.1.i, ptr %7, align 4, !noalias !3523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !3523
   %.val14.i.1.i = load i32, ptr %i.ax, align 4, !alias.scope !3522, !noundef !4
   %i.ay = load <2 x i32>, ptr %i.aw, align 8, !alias.scope !3522
@@ -308,7 +312,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.az = call noundef range(i8 0, 3) i8 @_RINvNtCs4NRVxsYgnAr_4core3cmp21default_chaining_implNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeBO_NvMB2_NtB2_8Ordering5is_ltECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(8) %i.p, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(8) %i.o), !noalias !3523 ; 2 uses
   %.not.i.i.i32.1.i = icmp eq i8 %i.az, 2
   %i.ba = trunc nuw i8 %i.az to i1
-  %i.bb = icmp ult i32 %8, %.val14.i.1.i
+  %i.bb = icmp ult i32 %.val12.i.1.i, %.val14.i.1.i
   %.sroa.0.0.i.i.i33.1.i = select i1 %.not.i.i.i32.1.i, i1 %i.bb, i1 %i.ba
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !3523
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !3523
@@ -334,7 +338,8 @@ bb.j:                                             ; preds = %bb.k
   %i.be = getelementptr i8, ptr %.sroa.5.0.i.1.i310, i64 -32
   %i.bf = getelementptr i8, ptr %.sroa.5.0.i.1.i310, i64 -28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !3523
-  store <2 x i32> %7, ptr %i.n, align 8, !noalias !3523
+  store i32 %.val11.i.1.i, ptr %i.n, align 4, !noalias !3523
+  store i32 %.val12.i.1.i, ptr %8, align 4, !noalias !3523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !3523
   %.val10.i.1.i = load i32, ptr %i.bf, align 4, !alias.scope !3522, !noundef !4
   %i.bg = load <2 x i32>, ptr %i.be, align 8, !alias.scope !3522
@@ -345,7 +350,7 @@ bb.j:                                             ; preds = %bb.k
 bb.k:                                             ; preds = %.lr.ph313
   %.not.i.i15.i.1.i = icmp eq i8 %i.bh, 2
   %i.bi = trunc nuw i8 %i.bh to i1
-  %i.bj = icmp ult i32 %8, %.val10.i.1.i
+  %i.bj = icmp ult i32 %.val12.i.1.i, %.val10.i.1.i
   %.sroa.0.0.i.i16.i.1.i = select i1 %.not.i.i15.i.1.i, i1 %i.bj, i1 %i.bi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !3523
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !3523
@@ -356,10 +361,9 @@ bb.k:                                             ; preds = %.lr.ph313
   %.sroa.0.0.i34.lcssa.1.i = phi ptr [ %i.ap, %bb.i ], [ %i.ap, %bb.j ], [ %.sroa.0.0.i34.1.i311, %bb.k ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.0.i34.lcssa.1.i, ptr noundef nonnull align 8 dereferenceable(16) %i.at, i64 16, i1 false), !alias.scope !3523
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds i8, ptr %.sroa.5.0.i.1.i.lcssa, i64 -8
-  %9 = extractelement <2 x i32> %7, i64 0
-  store i32 %9, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !3522, !noalias !3524
+  store i32 %.val11.i.1.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 8, !alias.scope !3522, !noalias !3524
   %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.1.i = getelementptr inbounds i8, ptr %.sroa.5.0.i.1.i.lcssa, i64 -4
-  store i32 %8, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 4, !alias.scope !3522, !noalias !3524
+  store i32 %.val12.i.1.i, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.1.i, align 4, !alias.scope !3522, !noalias !3524
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i)
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtCs5MAO5oZTZb8_16ruff_diagnostics4edit4EditNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyTNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeB2I_ENCINvMNtB1c_3fixNtB3F_3Fix10safe_editsINtNtNtNtBa_4iter8adapters10filter_map9FilterMapINtNtB4g_3zip3ZipINtNtB4g_3map3MapINtNtB8_4iter12ArrayWindowsB2I_Kj2_ENCNvMs0_NtCs8w9c0syp1Hj_13ruff_notebook4cellNtB6d_11CellOffsets6ranges0EB5e_ENCNCNvMs0_NtNtCs8EvorvD8vmS_4ruff8commands6formatNtB7u_13FormatResults14to_diagnostics00EE0E0EB7y_.exit.1.i
 
@@ -496,15 +500,17 @@ bb.o:                                             ; preds = %bb.n
   %.sroa.05.011.i = phi i64 [ %i.dw, %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtCs5MAO5oZTZb8_16ruff_diagnostics4edit4EditNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyTNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeB2I_ENCINvMNtB1c_3fixNtB3F_3Fix10safe_editsINtNtNtNtBa_4iter8adapters10filter_map9FilterMapINtNtB4g_3zip3ZipINtNtB4g_3map3MapINtNtB8_4iter12ArrayWindowsB2I_Kj2_ENCNvMs0_NtCs8w9c0syp1Hj_13ruff_notebook4cellNtB6d_11CellOffsets6ranges0EB5e_ENCNCNvMs0_NtNtCs8EvorvD8vmS_4ruff8commands6formatNtB7u_13FormatResults14to_diagnostics00EE0E0EB7y_.exit.i ], [ %.sroa.0.0.i, %bb.h ] ; 4 uses
   %i.df = getelementptr inbounds nuw [24 x i8], ptr %.sroa.0.0.ph.lcssa113, i64 %.sroa.05.011.i ; 3 uses
   %.idx = mul nuw nsw i64 %.sroa.05.011.i, 24
-  %i.dg = getelementptr inbounds nuw i8, ptr %2, i64 %.idx ; 8 uses
+  %i.dg = getelementptr inbounds nuw i8, ptr %2, i64 %.idx ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dg, ptr noundef nonnull align 8 dereferenceable(24) %i.df, i64 24, i1 false), !alias.scope !3523
   %i.dh = getelementptr i8, ptr %i.dg, i64 16
-  %10 = load <2 x i32>, ptr %i.dh, align 8, !alias.scope !3522 ; 5 uses
-  %11 = extractelement <2 x i32> %10, i64 1       ; 4 uses
+  %.val11.i.i = load i32, ptr %i.dh, align 8, !alias.scope !3522, !noundef !4 ; 4 uses
+  %10 = getelementptr i8, ptr %i.dg, i64 20
+  %.val12.i.i = load i32, ptr %10, align 4, !alias.scope !3522, !noundef !4 ; 6 uses
   %i.di = getelementptr i8, ptr %i.dg, i64 -8
   %i.dj = getelementptr i8, ptr %i.dg, i64 -4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !3523
-  store <2 x i32> %10, ptr %i.p, align 8, !noalias !3523
+  store i32 %.val11.i.i, ptr %i.p, align 4, !noalias !3523
+  store i32 %.val12.i.i, ptr %7, align 4, !noalias !3523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !3523
   %.val14.i.i = load i32, ptr %i.dj, align 4, !alias.scope !3522, !noundef !4
   %i.dk = load <2 x i32>, ptr %i.di, align 8, !alias.scope !3522
@@ -512,7 +518,7 @@ bb.o:                                             ; preds = %bb.n
   %i.dl = call noundef range(i8 0, 3) i8 @_RINvNtCs4NRVxsYgnAr_4core3cmp21default_chaining_implNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeBO_NvMB2_NtB2_8Ordering5is_ltECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(8) %i.p, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(8) %i.o), !noalias !3523 ; 2 uses
   %.not.i.i.i32.i = icmp eq i8 %i.dl, 2
   %i.dm = trunc nuw i8 %i.dl to i1
-  %i.dn = icmp ult i32 %11, %.val14.i.i
+  %i.dn = icmp ult i32 %.val12.i.i, %.val14.i.i
   %.sroa.0.0.i.i.i33.i = select i1 %.not.i.i.i32.i, i1 %i.dn, i1 %i.dm
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !3523
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !3523
@@ -538,7 +544,8 @@ bb.q:                                             ; preds = %bb.r
   %i.dq = getelementptr i8, ptr %.sroa.5.0.i.i299, i64 -32
   %i.dr = getelementptr i8, ptr %.sroa.5.0.i.i299, i64 -28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !3523
-  store <2 x i32> %10, ptr %i.n, align 8, !noalias !3523
+  store i32 %.val11.i.i, ptr %i.n, align 4, !noalias !3523
+  store i32 %.val12.i.i, ptr %8, align 4, !noalias !3523
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !3523
   %.val10.i.i = load i32, ptr %i.dr, align 4, !alias.scope !3522, !noundef !4
   %i.ds = load <2 x i32>, ptr %i.dq, align 8, !alias.scope !3522
@@ -549,7 +556,7 @@ bb.q:                                             ; preds = %bb.r
 bb.r:                                             ; preds = %.lr.ph302
   %.not.i.i15.i.i = icmp eq i8 %i.dt, 2
   %i.du = trunc nuw i8 %i.dt to i1
-  %i.dv = icmp ult i32 %11, %.val10.i.i
+  %i.dv = icmp ult i32 %.val12.i.i, %.val10.i.i
   %.sroa.0.0.i.i16.i.i = select i1 %.not.i.i15.i.i, i1 %i.dv, i1 %i.du
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !3523
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !3523
@@ -560,28 +567,25 @@ bb.r:                                             ; preds = %.lr.ph302
   %.sroa.0.0.i34.lcssa.i = phi ptr [ %2, %bb.p ], [ %2, %bb.q ], [ %.sroa.0.0.i34.i300, %bb.r ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.0.i34.lcssa.i, ptr noundef nonnull align 8 dereferenceable(16) %i.df, i64 16, i1 false), !alias.scope !3523
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds i8, ptr %.sroa.5.0.i.i.lcssa, i64 -8
-  %12 = extractelement <2 x i32> %10, i64 0
-  store i32 %12, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !3522, !noalias !3524
+  store i32 %.val11.i.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.i, align 8, !alias.scope !3522, !noalias !3524
   %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.i = getelementptr inbounds i8, ptr %.sroa.5.0.i.i.lcssa, i64 -4
-  store i32 %11, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.i, align 4, !alias.scope !3522, !noalias !3524
+  store i32 %.val12.i.i, ptr %.sroa.6.0..sroa.0.0.lcssa.sroa_idx.i.i, align 4, !alias.scope !3522, !noalias !3524
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i)
   br label %_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort11insert_tailNtNtCs5MAO5oZTZb8_16ruff_diagnostics4edit4EditNCINvMNtCscdodAO9FK5_5alloc5sliceSB18_11sort_by_keyTNtNtCs2MoD74u7shA_14ruff_text_size4size8TextSizeB2I_ENCINvMNtB1c_3fixNtB3F_3Fix10safe_editsINtNtNtNtBa_4iter8adapters10filter_map9FilterMapINtNtB4g_3zip3ZipINtNtB4g_3map3MapINtNtB8_4iter12ArrayWindowsB2I_Kj2_ENCNvMs0_NtCs8w9c0syp1Hj_13ruff_notebook4cellNtB6d_11CellOffsets6ranges0EB5e_ENCNCNvMs0_NtNtCs8EvorvD8vmS_4ruff8commands6formatNtB7u_13FormatResults14to_diagnostics00EE0E0EB7y_.exit.i
 
 .loopexit.i:                                      ; preds = %.lr.ph302
   %lpad.loopexit31.i = landingpad { ptr, i32 }
           cleanup
-  %13 = extractelement <2 x i32> %10, i64 0
   br label %bb.s
 
 .loopexit.split-lp25.i:                           ; preds = %.lr.ph313
   %lpad.loopexit.split-lp.i = landingpad { ptr, i32 }
           cleanup
-  %14 = extractelement <2 x i32> %7, i64 0
   br label %bb.s
 
 bb.s:                                             ; preds = %.loopexit.split-lp25.i, %.loopexit.i
-  %.val11.i.lcssa.i = phi i32 [ %13, %.loopexit.i ], [ %14, %.loopexit.split-lp25.i ]
-  %.val12.i.lcssa.i = phi i32 [ %11, %.loopexit.i ], [ %8, %.loopexit.split-lp25.i ]
+  %.val11.i.lcssa.i = phi i32 [ %.val11.i.i, %.loopexit.i ], [ %.val11.i.1.i, %.loopexit.split-lp25.i ]
+  %.val12.i.lcssa.i = phi i32 [ %.val12.i.i, %.loopexit.i ], [ %.val12.i.1.i, %.loopexit.split-lp25.i ]
   %.sroa.5.0.i.lcssa20.i = phi ptr [ %.sroa.5.0.i.i299, %.loopexit.i ], [ %.sroa.5.0.i.1.i310, %.loopexit.split-lp25.i ] ; 2 uses
   %.sroa.0.0.i34.lcssa19.i = phi ptr [ %.sroa.0.0.i34.i300, %.loopexit.i ], [ %.sroa.0.0.i34.1.i311, %.loopexit.split-lp25.i ]
   %lpad.phi32.i = phi { ptr, i32 } [ %lpad.loopexit31.i, %.loopexit.i ], [ %lpad.loopexit.split-lp.i, %.loopexit.split-lp25.i ]

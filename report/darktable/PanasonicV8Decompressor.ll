@@ -205,12 +205,14 @@ bb.b:                                             ; preds = %.lr.ph, %bb.g
   %i.p = icmp samesign ult i64 %indvars.iv, %i.o
   call void @llvm.assume(i1 %i.p)
   %i.q = load ptr, ptr %i.e, align 8, !tbaa !113
-  %i.r = getelementptr inbounds nuw [16 x i8], ptr %i.q, i64 %indvars.iv ; 3 uses
+  %i.r = getelementptr inbounds nuw [16 x i8], ptr %i.q, i64 %indvars.iv ; 4 uses
   %.sroa.01.0.copyload = load i32, ptr %i.r, align 4, !tbaa !29 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 4
   %.sroa.5.0.copyload = load i32, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !29 ; 2 uses
-  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.r, i64 8
-  %i.s = load <2 x i32>, ptr %.sroa.6.0..sroa_idx.a, align 4, !tbaa !29 ; 3 uses
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 8
+  %.sroa.6.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.r, i64 12
+  %.sroa.7.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx.a, align 4, !tbaa !29 ; 2 uses
+  %i.s = load <2 x i32>, ptr %.sroa.6.0..sroa_idx, align 4, !tbaa !29 ; 2 uses
   %i.t = load ptr, ptr %0, align 8, !tbaa !35     ; 5 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 592
   %i.v = load i32, ptr %i.u, align 8, !tbaa !107, !noalias !171
@@ -224,8 +226,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.g
   %i.ad = ashr i32 %i.ac, 1                       ; 5 uses
   %i.ae = icmp sge i32 %i.ad, %i.y
   call void @llvm.assume(i1 %i.ae)
-  %5 = extractelement <2 x i32> %i.s, i64 1       ; 2 uses
-  %i.af = icmp ne i32 %5, 0
+  %i.af = icmp ne i32 %.sroa.7.0.copyload, 0
   call void @llvm.assume(i1 %i.af)
   %i.ag = icmp sgt i32 %.sroa.01.0.copyload, -1
   call void @llvm.assume(i1 %i.ag)
@@ -234,7 +235,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.g
   call void @llvm.assume(i1 %i.ai)
   %i.aj = icmp samesign ult i32 %.sroa.5.0.copyload, %i.aa
   call void @llvm.assume(i1 %i.aj)
-  %i.ak = mul nuw nsw i32 %i.ad, %5               ; 2 uses
+  %i.ak = mul nuw nsw i32 %i.ad, %.sroa.7.0.copyload ; 2 uses
   %i.al = icmp sgt i32 %i.ak, -1
   call void @llvm.assume(i1 %i.al)
   %i.am = icmp sge i32 %i.ad, %i.ah

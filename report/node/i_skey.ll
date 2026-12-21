@@ -61,6 +61,7 @@ bb.a:
   %.070.3 = getelementptr i8, ptr %1, i64 128
   %i.ap = getelementptr i8, ptr %1, i64 136
   %i.aq = getelementptr i8, ptr %1, i64 144
+  %2 = getelementptr i8, ptr %1, i64 148
   %i.ar = getelementptr i8, ptr %1, i64 152
   %.070.4 = getelementptr i8, ptr %1, i64 160
   %i.as = zext i8 %i.o to i32                     ; 2 uses
@@ -196,31 +197,36 @@ bb.a:
   %i.et = and <8 x i32> %i.er, splat (i32 65024)
   %i.eu = shufflevector <8 x i32> %i.es, <8 x i32> poison, <8 x i32> <i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 0>
   %i.ev = or <8 x i32> %i.et, %i.eu               ; 6 uses
+  %3 = extractelement <8 x i32> %i.ev, i64 3      ; 2 uses
+  %4 = extractelement <8 x i32> %i.ev, i64 2      ; 2 uses
   %i.ew = shufflevector <8 x i32> %i.ev, <8 x i32> poison, <2 x i32> <i32 6, i32 7>
   store <2 x i32> %i.ew, ptr %.070.3, align 4, !tbaa !10
   %i.ex = shufflevector <8 x i32> %i.ev, <8 x i32> poison, <2 x i32> <i32 0, i32 1>
   store <2 x i32> %i.ex, ptr %i.ap, align 4, !tbaa !10
-  %2 = shufflevector <8 x i32> %i.ev, <8 x i32> poison, <2 x i32> <i32 2, i32 3>
-  store <2 x i32> %2, ptr %i.aq, align 4, !tbaa !10
+  store i32 %4, ptr %i.aq, align 4, !tbaa !10
+  store i32 %3, ptr %2, align 4, !tbaa !10
   %i.ey = shufflevector <8 x i32> %i.ev, <8 x i32> poison, <2 x i32> <i32 4, i32 5>
   store <2 x i32> %i.ey, ptr %i.ar, align 4, !tbaa !10
   %i.ez = shl nuw nsw <8 x i32> %i.es, splat (i32 9)
   %i.fa = lshr <8 x i32> %i.ev, splat (i32 7)     ; 3 uses
+  %5 = lshr i32 %3, 7
+  %6 = lshr i32 %4, 7
   %i.fb = and <8 x i32> %i.ez, splat (i32 65024)
   %i.fc = or <8 x i32> %i.fb, %i.fa               ; 4 uses
   store <8 x i32> %i.fc, ptr %.070.4, align 4, !tbaa !10
   %.070.5 = getelementptr i8, ptr %1, i64 192
   %i.fd = getelementptr i8, ptr %1, i64 200
-  %3 = shufflevector <8 x i32> %i.ev, <8 x i32> poison, <2 x i32> <i32 1, i32 2>
-  %i.fe = shl nuw nsw <2 x i32> %3, splat (i32 2)
+  %7 = shufflevector <8 x i32> %i.fa, <8 x i32> poison, <2 x i32> <i32 1, i32 4> ; 2 uses
+  %8 = insertelement <2 x i32> %7, i32 %6, i64 1
+  %i.fe = shl nuw nsw <2 x i32> %8, splat (i32 9)
   %i.ff = shufflevector <8 x i32> %i.fc, <8 x i32> poison, <2 x i32> <i32 2, i32 3>
   %i.fg = lshr <2 x i32> %i.ff, splat (i32 7)
   %i.fh = and <2 x i32> %i.fe, splat (i32 65024)
   %i.fi = or <2 x i32> %i.fg, %i.fh
   store <2 x i32> %i.fi, ptr %.070.5, align 4, !tbaa !10
   %i.fj = getelementptr i8, ptr %1, i64 208
-  %4 = shufflevector <8 x i32> %i.fa, <8 x i32> poison, <2 x i32> <i32 3, i32 4>
-  %i.fk = shl nuw nsw <2 x i32> %4, splat (i32 9)
+  %9 = insertelement <2 x i32> %7, i32 %5, i64 0
+  %i.fk = shl nuw nsw <2 x i32> %9, splat (i32 9)
   %i.fl = shufflevector <8 x i32> %i.fc, <8 x i32> poison, <2 x i32> <i32 4, i32 5>
   %i.fm = lshr <2 x i32> %i.fl, splat (i32 7)
   %i.fn = and <2 x i32> %i.fk, splat (i32 65024)

@@ -202,24 +202,25 @@ bb.i:                                             ; preds = %bb.f, %bb.c
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 64, !dbg !3314 ; 3 uses
   store ptr %i.l, ptr %i.ac, align 8, !dbg !3314, !alias.scope !3279
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 72, !dbg !3314 ; 3 uses
-  %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !3314 ; 2 uses
+  %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 80, !dbg !3314
   store <2 x i64> %i.w, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3314, !alias.scope !3279
-  %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !3314 ; 2 uses
+  %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 88, !dbg !3314 ; 3 uses
   store i64 %.sroa.5.sroa.5.0.i, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3314, !alias.scope !3279
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !3302, !noalias !3279
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !dbg !3317 ; 6 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8, !dbg !3317
-  %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !3317 ; 2 uses
-  %.sroa.615.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !3317
-  %2 = load <2 x i64>, ptr %.sroa.615.0..sroa_idx.a, align 8, !dbg !3317 ; 3 uses
+  %.sroa.615.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16, !dbg !3317
+  %.sroa.6.0.copyload = load i64, ptr %.sroa.615.0..sroa_idx, align 8, !dbg !3317 ; 2 uses
+  %2 = load <2 x i64>, ptr %.sroa.6.0..sroa_idx, align 8, !dbg !3317 ; 2 uses
+  %.sroa.615.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !3317
+  %.sroa.7.0.copyload = load i64, ptr %.sroa.615.0..sroa_idx.a, align 8, !dbg !3317 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3281), !dbg !3318
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3282), !dbg !3318
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3283), !dbg !3318
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3284), !dbg !3319
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3285), !dbg !3319
   %.not.i.i = icmp eq ptr %.sroa.0.0.copyload, null, !dbg !3320
-  %3 = extractelement <2 x i64> %2, i64 0         ; 2 uses
-  %.not2.i.i = icmp eq i64 %3, %i.f
+  %.not2.i.i = icmp eq i64 %.sroa.6.0.copyload, %i.f
   %or.cond = select i1 %.not.i.i, i1 true, i1 %.not2.i.i, !dbg !3321, !prof !3287
   br i1 %or.cond, label %bb.j, label %bb.n, !dbg !3321, !prof !3287
 
@@ -250,10 +251,10 @@ bb.o:                                             ; preds = %bb.m
   %i.ai = landingpad { ptr, i32 }
           cleanup
   store ptr %.sroa.0.0.copyload, ptr %i.ac, align 8, !dbg !3331, !alias.scope !3290
-  store i64 %.sroa.6.0.copyload, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
-  store i64 %3, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
-  %4 = extractelement <2 x i64> %2, i64 1, !dbg !3331
-  store i64 %4, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
+  %3 = extractelement <2 x i64> %2, i64 0, !dbg !3331
+  store i64 %3, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
+  store i64 %.sroa.6.0.copyload, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
+  store i64 %.sroa.7.0.copyload, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
   br label %.body.i, !dbg !3332
 
 bb.p:                                             ; preds = %bb.n
@@ -296,8 +297,8 @@ bb.u:                                             ; preds = %.body.i
 
 bb.v:                                             ; preds = %bb.m, %bb.l, %bb.k, %bb.j
   store ptr %.sroa.0.0.copyload, ptr %i.ac, align 8, !dbg !3331, !alias.scope !3290
-  store i64 %.sroa.6.0.copyload, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
-  store <2 x i64> %2, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
+  store <2 x i64> %2, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
+  store i64 %.sroa.7.0.copyload, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !dbg !3331, !alias.scope !3290
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.c, ptr noundef nonnull align 8 dereferenceable(96) %i.b, i64 96, i1 false), !dbg !3343, !alias.scope !3294
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !3344
   tail call void @_RNvCs9MrPpZx4smZ_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #22, !dbg !3345, !noalias !3295

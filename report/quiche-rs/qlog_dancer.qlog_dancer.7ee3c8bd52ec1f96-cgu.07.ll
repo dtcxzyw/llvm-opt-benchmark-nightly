@@ -204,7 +204,7 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 3 uses
   %.sroa.637.0..sroa_idx38.i.i = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses
   %.sroa.843.0..sroa_idx44.i.i = getelementptr inbounds nuw i8, ptr %1, i64 88 ; 4 uses
-  %.sroa.946.0..sroa_idx47.i.i = getelementptr inbounds nuw i8, ptr %1, i64 92
+  %.sroa.946.0..sroa_idx47.i.i = getelementptr inbounds nuw i8, ptr %1, i64 92 ; 4 uses
   %.pre.i.i = load ptr, ptr %i.b, align 8, !dbg !43465, !alias.scope !43132
   %i.k = icmp eq ptr %.pre.i.i, null, !dbg !43465
     #dbg_value(ptr %i.b, !43153, !DIExpression(), !42808)
@@ -262,7 +262,7 @@ bb.e:                                             ; preds = %bb.d
     #dbg_value(ptr %1, !43191, !DIExpression(DW_OP_plus_uconst, 32, DW_OP_stack_value), !42887)
   %i.p = load ptr, ptr %i.e, align 8, !dbg !43479, !alias.scope !43255, !nonnull !3895, !noundef !3895
     #dbg_value(ptr poison, !43192, !DIExpression(), !42888)
-  %i.q = load ptr, ptr %i.f, align 8, !dbg !43480, !alias.scope !43255, !nonnull !3895, !noundef !3895 ; 3 uses
+  %i.q = load ptr, ptr %i.f, align 8, !dbg !43480, !alias.scope !43255, !nonnull !3895, !noundef !3895 ; 4 uses
   %i.r = icmp eq ptr %i.q, %i.p, !dbg !43480
   br i1 %i.r, label %.loopexit21.i, label %bb.f, !dbg !43481
 
@@ -273,27 +273,29 @@ bb.f:                                             ; preds = %bb.e
     #dbg_value(ptr %i.q, !43256, !DIExpression(), !42893)
   %i.s = getelementptr inbounds nuw i8, ptr %i.q, i64 8, !dbg !43482
   store ptr %i.s, ptr %i.f, align 8, !dbg !43483, !alias.scope !43255
-  %2 = load <2 x i32>, ptr %i.q, align 4, !dbg !43484, !noalias !43261 ; 4 uses
-    #dbg_value(i32 poison, !43264, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42902)
-    #dbg_value(i32 poison, !43264, !DIExpression(DW_OP_LLVM_fragment, 64, 32), !42902)
+  %2 = load i32, ptr %i.q, align 4, !dbg !43484, !noalias !43261, !noundef !3895 ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.q, i64 4, !dbg !43484
+  %4 = load i32, ptr %3, align 4, !dbg !43484, !noalias !43261, !noundef !3895 ; 3 uses
+    #dbg_value(i32 %2, !43264, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42902)
+    #dbg_value(i32 %4, !43264, !DIExpression(DW_OP_LLVM_fragment, 64, 32), !42902)
     #dbg_value(i32 1, !43264, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42902)
     #dbg_value(ptr %1, !43270, !DIExpression(), !42902)
     #dbg_value(ptr %1, !43273, !DIExpression(), !42905)
-    #dbg_value(i32 poison, !43271, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42906)
-    #dbg_value(i32 poison, !43271, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42906)
-    #dbg_value(i32 poison, !43276, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42905)
-    #dbg_value(i32 poison, !43276, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42905)
+    #dbg_value(i32 %2, !43271, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42906)
+    #dbg_value(i32 %4, !43271, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42906)
+    #dbg_value(i32 %2, !43276, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42905)
+    #dbg_value(i32 %4, !43276, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42905)
   %.val.i.i.i.peel.i = load ptr, ptr %i.g, align 8, !dbg !43485, !alias.scope !43279, !nonnull !3895, !noundef !3895
   %.val5.i.i.i.peel.i = load i64, ptr %i.h, align 8, !dbg !43485, !alias.scope !43279, !noundef !3895 ; 5 uses
     #dbg_value(ptr poison, !43280, !DIExpression(), !42924)
     #dbg_value(ptr poison, !43283, !DIExpression(), !42925)
     #dbg_value(ptr poison, !43312, !DIExpression(), !42928)
     #dbg_value(ptr poison, !43304, !DIExpression(DW_OP_deref, DW_OP_LLVM_fragment, 0, 64), !42929)
-    #dbg_value(i32 poison, !43307, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42929)
-    #dbg_value(i32 poison, !43307, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42929)
+    #dbg_value(i32 %2, !43307, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42929)
+    #dbg_value(i32 %4, !43307, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42929)
     #dbg_value(i64 8, !43281, !DIExpression(), !42930)
-    #dbg_value(i32 poison, !43305, !DIExpression(), !42931)
-    #dbg_value(i32 poison, !43306, !DIExpression(), !42931)
+    #dbg_value(i32 %2, !43305, !DIExpression(), !42931)
+    #dbg_value(i32 %4, !43306, !DIExpression(), !42931)
     #dbg_value(ptr poison, !43314, !DIExpression(), !42935)
     #dbg_value(ptr %.val.i.i.i.peel.i, !43319, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !42939)
     #dbg_value(i64 %.val5.i.i.i.peel.i, !43319, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !42939)
@@ -372,8 +374,8 @@ _RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsaTqK
     #dbg_value(ptr %i.w, !43130, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !42985)
     #dbg_value(i64 %i.v, !43130, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !42985)
     #dbg_value(ptr %i.aa, !43130, !DIExpression(DW_OP_LLVM_fragment, 192, 64), !42985)
-    #dbg_value(i32 poison, !43130, !DIExpression(DW_OP_LLVM_fragment, 256, 32), !42985)
-    #dbg_value(i32 poison, !43130, !DIExpression(DW_OP_LLVM_fragment, 288, 32), !42985)
+    #dbg_value(i32 %2, !43130, !DIExpression(DW_OP_LLVM_fragment, 256, 32), !42985)
+    #dbg_value(i32 %4, !43130, !DIExpression(DW_OP_LLVM_fragment, 288, 32), !42985)
     #dbg_value(ptr %i.b, !9735, !DIExpression(), !42987)
   %i.ac = load ptr, ptr %i.b, align 8, !dbg !43500, !alias.scope !43362, !noundef !3895
   %i.ad = icmp eq ptr %i.ac, null, !dbg !43500
@@ -390,9 +392,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8
   store ptr %i.w, ptr %i.d, align 8, !dbg !43502, !alias.scope !43364
   store i64 %i.v, ptr %.sroa.637.0..sroa_idx38.i.i, align 8, !dbg !43502, !alias.scope !43364
   store ptr %i.aa, ptr %i.c, align 8, !dbg !43502, !alias.scope !43364
-  store <2 x i32> %2, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
-  %3 = extractelement <2 x i32> %2, i64 0, !dbg !43469
-  %4 = extractelement <2 x i32> %2, i64 1, !dbg !43469
+  store i32 %2, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
+  store i32 %4, ptr %.sroa.946.0..sroa_idx47.i.i, align 4, !dbg !43502, !alias.scope !43364
   br i1 %.not.i.i.i.i.i.i.peel.i, label %.lr.ph, label %.loopexit.i, !dbg !43469
 
 .lr.ph:                                           ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i
@@ -417,15 +418,10 @@ common.resume.i.i:                                ; preds = %bb.q, %bb.p, %.loop
   store ptr null, ptr %i.b, align 8, !dbg !43472, !alias.scope !43132
   br label %common.resume.i.i, !dbg !43503
 
-.loopexit.i.loopexit:                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i
-  %5 = extractelement <2 x i32> %7, i64 1, !dbg !43469
-  %6 = extractelement <2 x i32> %7, i64 0, !dbg !43469
-  br label %.loopexit.i, !dbg !43504
-
-.loopexit.i:                                      ; preds = %.loopexit.i.loopexit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i, %._crit_edge28.i
-  %.val5.i.i.i.i.i = phi i32 [ %.val5.i.i.i.i.pre.i, %._crit_edge28.i ], [ %4, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %5, %.loopexit.i.loopexit ], !dbg !43470
-  %.val.i.i.i.i.i = phi i32 [ %.val.i.i.i.i.pre.i, %._crit_edge28.i ], [ %3, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %6, %.loopexit.i.loopexit ], !dbg !43470
-  %.lcssa.i = phi ptr [ %i.m, %._crit_edge28.i ], [ %i.w, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %i.ao, %.loopexit.i.loopexit ], !dbg !43468 ; 2 uses
+.loopexit.i:                                      ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i, %._crit_edge28.i
+  %.val5.i.i.i.i.i = phi i32 [ %.val5.i.i.i.i.pre.i, %._crit_edge28.i ], [ %4, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %7, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i ], !dbg !43470
+  %.val.i.i.i.i.i = phi i32 [ %.val.i.i.i.i.pre.i, %._crit_edge28.i ], [ %2, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %5, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i ], !dbg !43470
+  %.lcssa.i = phi ptr [ %i.m, %._crit_edge28.i ], [ %i.w, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.peel.i ], [ %i.ao, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i ], !dbg !43468 ; 2 uses
     #dbg_value(ptr %.lcssa.i, !43182, !DIExpression(), !42995)
     #dbg_value(ptr %.lcssa.i, !43183, !DIExpression(), !42996)
     #dbg_value(ptr %.lcssa.i, !43189, !DIExpression(), !42824)
@@ -477,7 +473,7 @@ bb.j:                                             ; preds = %bb.i
     #dbg_value(ptr %1, !43191, !DIExpression(DW_OP_plus_uconst, 32, DW_OP_stack_value), !42887)
   %i.ag = load ptr, ptr %i.e, align 8, !dbg !43479, !alias.scope !43386, !nonnull !3895, !noundef !3895
     #dbg_value(ptr poison, !43192, !DIExpression(), !42888)
-  %i.ah = load ptr, ptr %i.f, align 8, !dbg !43480, !alias.scope !43386, !nonnull !3895, !noundef !3895 ; 3 uses
+  %i.ah = load ptr, ptr %i.f, align 8, !dbg !43480, !alias.scope !43386, !nonnull !3895, !noundef !3895 ; 4 uses
   %i.ai = icmp eq ptr %i.ah, %i.ag, !dbg !43480
   br i1 %i.ai, label %.loopexit21.i, label %bb.k, !dbg !43481
 
@@ -488,27 +484,29 @@ bb.k:                                             ; preds = %bb.j
     #dbg_value(ptr %i.ah, !43256, !DIExpression(), !42893)
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ah, i64 8, !dbg !43482
   store ptr %i.aj, ptr %i.f, align 8, !dbg !43483, !alias.scope !43386
-  %7 = load <2 x i32>, ptr %i.ah, align 4, !dbg !43484, !noalias !43387 ; 4 uses
-    #dbg_value(i32 poison, !43264, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42902)
-    #dbg_value(i32 poison, !43264, !DIExpression(DW_OP_LLVM_fragment, 64, 32), !42902)
+  %5 = load i32, ptr %i.ah, align 4, !dbg !43484, !noalias !43387, !noundef !3895 ; 3 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.ah, i64 4, !dbg !43484
+  %7 = load i32, ptr %6, align 4, !dbg !43484, !noalias !43387, !noundef !3895 ; 3 uses
+    #dbg_value(i32 %5, !43264, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42902)
+    #dbg_value(i32 %7, !43264, !DIExpression(DW_OP_LLVM_fragment, 64, 32), !42902)
     #dbg_value(i32 1, !43264, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42902)
     #dbg_value(ptr %1, !43270, !DIExpression(), !42902)
     #dbg_value(ptr %1, !43273, !DIExpression(), !42905)
-    #dbg_value(i32 poison, !43271, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42906)
-    #dbg_value(i32 poison, !43271, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42906)
-    #dbg_value(i32 poison, !43276, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42905)
-    #dbg_value(i32 poison, !43276, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42905)
+    #dbg_value(i32 %5, !43271, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42906)
+    #dbg_value(i32 %7, !43271, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42906)
+    #dbg_value(i32 %5, !43276, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42905)
+    #dbg_value(i32 %7, !43276, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42905)
   %.val.i.i.i.i = load ptr, ptr %i.g, align 8, !dbg !43485, !alias.scope !43388, !nonnull !3895, !noundef !3895
   %.val5.i.i.i.i = load i64, ptr %i.h, align 8, !dbg !43485, !alias.scope !43388, !noundef !3895 ; 5 uses
     #dbg_value(ptr poison, !43280, !DIExpression(), !42924)
     #dbg_value(ptr poison, !43283, !DIExpression(), !42925)
     #dbg_value(ptr poison, !43312, !DIExpression(), !42928)
     #dbg_value(ptr poison, !43304, !DIExpression(DW_OP_deref, DW_OP_LLVM_fragment, 0, 64), !42929)
-    #dbg_value(i32 poison, !43307, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42929)
-    #dbg_value(i32 poison, !43307, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42929)
+    #dbg_value(i32 %5, !43307, !DIExpression(DW_OP_LLVM_fragment, 0, 32), !42929)
+    #dbg_value(i32 %7, !43307, !DIExpression(DW_OP_LLVM_fragment, 32, 32), !42929)
     #dbg_value(i64 8, !43281, !DIExpression(), !42930)
-    #dbg_value(i32 poison, !43305, !DIExpression(), !42931)
-    #dbg_value(i32 poison, !43306, !DIExpression(), !42931)
+    #dbg_value(i32 %5, !43305, !DIExpression(), !42931)
+    #dbg_value(i32 %7, !43306, !DIExpression(), !42931)
     #dbg_value(ptr poison, !43314, !DIExpression(), !42935)
     #dbg_value(ptr %.val.i.i.i.i, !43319, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !42939)
     #dbg_value(i64 %.val5.i.i.i.i, !43319, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !42939)
@@ -595,8 +593,8 @@ _RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsaTqK
     #dbg_value(ptr %i.ao, !43130, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !42985)
     #dbg_value(i64 %i.am, !43130, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !42985)
     #dbg_value(ptr %i.as, !43130, !DIExpression(DW_OP_LLVM_fragment, 192, 64), !42985)
-    #dbg_value(i32 poison, !43130, !DIExpression(DW_OP_LLVM_fragment, 256, 32), !42985)
-    #dbg_value(i32 poison, !43130, !DIExpression(DW_OP_LLVM_fragment, 288, 32), !42985)
+    #dbg_value(i32 %5, !43130, !DIExpression(DW_OP_LLVM_fragment, 256, 32), !42985)
+    #dbg_value(i32 %7, !43130, !DIExpression(DW_OP_LLVM_fragment, 288, 32), !42985)
     #dbg_value(ptr %i.b, !9735, !DIExpression(), !42987)
   %i.au = load ptr, ptr %i.b, align 8, !dbg !43500, !alias.scope !43362, !noundef !3895
   %i.av = icmp eq ptr %i.au, null, !dbg !43500
@@ -694,14 +692,16 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8
 bb.q:                                             ; preds = %.loopexit.split-lp24.i, %.loopexit23.i
   %.lcssa18.i = phi ptr [ %i.as, %.loopexit23.i ], [ %i.aa, %.loopexit.split-lp24.i ], !dbg !43496
   %.lcssa17.i = phi ptr [ %i.ao, %.loopexit23.i ], [ %i.w, %.loopexit.split-lp24.i ], !dbg !43489 ; 2 uses
+  %.lcssa16.i = phi i32 [ %5, %.loopexit23.i ], [ %2, %.loopexit.split-lp24.i ], !dbg !43484
+  %.lcssa14.i = phi i32 [ %7, %.loopexit23.i ], [ %4, %.loopexit.split-lp24.i ], !dbg !43484
   %.lcssa12.i = phi i64 [ %i.am, %.loopexit23.i ], [ %i.v, %.loopexit.split-lp24.i ], !dbg !43488
   %lpad.phi27.i = phi { ptr, i32 } [ %lpad.loopexit25.i, %.loopexit23.i ], [ %lpad.loopexit.split-lp26.i, %.loopexit.split-lp24.i ]
-  %8 = phi <2 x i32> [ %7, %.loopexit23.i ], [ %2, %.loopexit.split-lp24.i ], !dbg !43484
   store ptr %.lcssa17.i, ptr %i.b, align 8, !dbg !43502, !alias.scope !43364
   store ptr %.lcssa17.i, ptr %i.d, align 8, !dbg !43502, !alias.scope !43364
   store i64 %.lcssa12.i, ptr %.sroa.637.0..sroa_idx38.i.i, align 8, !dbg !43502, !alias.scope !43364
   store ptr %.lcssa18.i, ptr %i.c, align 8, !dbg !43502, !alias.scope !43364
-  store <2 x i32> %8, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
+  store i32 %.lcssa16.i, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
+  store i32 %.lcssa14.i, ptr %.sroa.946.0..sroa_idx47.i.i, align 4, !dbg !43502, !alias.scope !43364
   br label %common.resume.i.i, !dbg !43525
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB2w_4Rect10split_gridIBY_INtNtNtB4_5slice4iter4IterlENCINvMs7_B2w_INtB2w_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB2A_5coord5ShiftE20split_by_breakpointsllRSlB6e_E0EIBY_B3B_NCB45_s_0EEs2_00EEECsaTqK2fWTXJW_11qlog_dancer.exit.i.i: ; preds = %bb.m, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsaTqK2fWTXJW_11qlog_dancer.exit.i.i.i.i.i.i.i._crit_edge
@@ -709,7 +709,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8
   store ptr %i.ao, ptr %i.d, align 8, !dbg !43502, !alias.scope !43364
   store i64 %i.am, ptr %.sroa.637.0..sroa_idx38.i.i, align 8, !dbg !43502, !alias.scope !43364
   store ptr %i.as, ptr %i.c, align 8, !dbg !43502, !alias.scope !43364
-  store <2 x i32> %7, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
+  store i32 %5, ptr %.sroa.843.0..sroa_idx44.i.i, align 8, !dbg !43502, !alias.scope !43364
+  store i32 %7, ptr %.sroa.946.0..sroa_idx47.i.i, align 4, !dbg !43502, !alias.scope !43364
     #dbg_value(ptr %i.b, !43153, !DIExpression(), !42808)
     #dbg_value(ptr %i.b, !43145, !DIExpression(), !42809)
     #dbg_value(ptr %i.b, !43163, !DIExpression(), !42813)
@@ -718,7 +719,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtNtNtB4_4iter8
     #dbg_value(i64 1, !43185, !DIExpression(), !42824)
     #dbg_value(ptr %i.b, !43191, !DIExpression(DW_OP_plus_uconst, 8, DW_OP_stack_value), !42827)
     #dbg_value(ptr poison, !43192, !DIExpression(), !42836)
-  br i1 %.not.i.i.i.i.i.i.i, label %.lr.ph, label %.loopexit.i.loopexit, !dbg !43469, !llvm.loop !43056
+  br i1 %.not.i.i.i.i.i.i.i, label %.lr.ph, label %.loopexit.i, !dbg !43469, !llvm.loop !43056
 
 bb.r:                                             ; preds = %.loopexit.i, %_RNvYNvYINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB1U_4Rect10split_gridIB6_INtNtNtBe_5slice4iter4IterlENCINvMs7_B1U_INtB1U_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB1Y_5coord5ShiftE20split_by_breakpointsllRSlB5C_E0EIB6_B2Z_NCB3t_s_0EEs2_00ENtNtNtBc_6traits8iterator8Iterator4nextINtNtNtBe_3ops8function6FnOnceTQB5_EE9call_onceCsaTqK2fWTXJW_11qlog_dancer.exit.i5.i.i
   %.sroa.13.0.ph = phi i32 [ %.val5.i.i.i7.i.i, %_RNvYNvYINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTllEENCNCINvMNtNtCs4bweDUTR8gt_8plotters7drawing4areaNtB1U_4Rect10split_gridIB6_INtNtNtBe_5slice4iter4IterlENCINvMs7_B1U_INtB1U_11DrawingAreaNtNtCs29sfksKwgjx_15plotters_bitmap6bitmap13BitMapBackendNtNtB1Y_5coord5ShiftE20split_by_breakpointsllRSlB5C_E0EIB6_B2Z_NCB3t_s_0EEs2_00ENtNtNtBc_6traits8iterator8Iterator4nextINtNtNtBe_3ops8function6FnOnceTQB5_EE9call_onceCsaTqK2fWTXJW_11qlog_dancer.exit.i5.i.i ], [ %.val5.i.i.i.i.i, %.loopexit.i ]

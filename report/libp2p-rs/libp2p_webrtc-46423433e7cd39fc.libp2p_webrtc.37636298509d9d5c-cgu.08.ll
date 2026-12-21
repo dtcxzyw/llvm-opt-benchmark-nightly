@@ -205,7 +205,7 @@ bb.a:
   %i.w = alloca [64 x i8], align 8                ; 11 uses
   %i.x = alloca [80 x i8], align 8                ; 13 uses
   %i.y = alloca [80 x i8], align 8                ; 11 uses
-  %i.z = alloca [40 x i8], align 8                ; 7 uses
+  %i.z = alloca [40 x i8], align 8                ; 8 uses
   %i.aa = alloca [48 x i8], align 8               ; 28 uses
   %i.ab = alloca [40 x i8], align 8               ; 13 uses
   %i.ac = alloca [6 x i8], align 2                ; 9 uses
@@ -223,12 +223,13 @@ bb.a:
   %.sroa.59.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 3
   %.sroa.611.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 4
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.z, i64 8
-  %.sroa.6.i.sroa.7.0..sroa_idx109 = getelementptr inbounds nuw i8, ptr %i.z, i64 16
-  %.sroa.6.i.sroa.8.0..sroa_idx113 = getelementptr inbounds nuw i8, ptr %i.z, i64 24
+  %2 = getelementptr inbounds nuw i8, ptr %i.z, i64 8
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.z, i64 16
+  %.sroa.6.i.sroa.7.0..sroa_idx109 = getelementptr inbounds nuw i8, ptr %i.z, i64 24
+  %.sroa.6.i.sroa.8.0..sroa_idx113 = getelementptr inbounds nuw i8, ptr %i.z, i64 32
   %.sroa.6.i.sroa.7.0..sroa_idx111 = getelementptr inbounds nuw i8, ptr %i.aa, i64 8 ; 4 uses
   %.sroa.6.i.sroa.8.0..sroa_idx115 = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 4 uses
-  %.sroa.6.i.sroa.9.0..sroa_idx119 = getelementptr inbounds nuw i8, ptr %i.aa, i64 24 ; 3 uses
+  %.sroa.6.i.sroa.9.0..sroa_idx119 = getelementptr inbounds nuw i8, ptr %i.aa, i64 24 ; 4 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aa, i64 40
   %i.al = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -441,22 +442,22 @@ bb.i:                                             ; preds = %bb.h
 .noexc26:                                         ; preds = %bb.i
   %i.bf = load i64, ptr %i.z, align 8, !range !269, !noalias !267, !noundef !8 ; 2 uses
   %.not228.i = icmp eq i64 %i.bf, -1
+  %.sroa.6.i.sroa.0.0.copyload107 = load ptr, ptr %2, align 8, !noalias !267 ; 2 uses
   %.sroa.6.i.sroa.0.0.copyload107.a = load ptr, ptr %i.ai, align 8, !noalias !267 ; 2 uses
-  %.sroa.6.i.sroa.7.0.copyload110 = load ptr, ptr %.sroa.6.i.sroa.7.0..sroa_idx109, align 8, !noalias !267 ; 2 uses
-  %2 = load <2 x i64>, ptr %.sroa.6.i.sroa.8.0..sroa_idx113, align 8, !noalias !267 ; 3 uses
+  %.sroa.6.i.sroa.8.0.copyload114 = load i64, ptr %.sroa.6.i.sroa.7.0..sroa_idx109, align 8, !noalias !267 ; 2 uses
+  %.sroa.6.i.sroa.9.0.copyload118 = load i64, ptr %.sroa.6.i.sroa.8.0..sroa_idx113, align 8, !noalias !267 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !267
   br i1 %.not228.i, label %bb.j, label %.thread305
 
 .thread305:                                       ; preds = %.noexc26
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !267
-  %3 = extractelement <2 x i64> %2, i64 0
-  %4 = extractelement <2 x i64> %2, i64 1
   br label %.loopexit.sink.split
 
 bb.j:                                             ; preds = %.noexc26
-  store ptr %.sroa.6.i.sroa.0.0.copyload107.a, ptr %i.aa, align 8, !noalias !267
-  store ptr %.sroa.6.i.sroa.7.0.copyload110, ptr %.sroa.6.i.sroa.7.0..sroa_idx111, align 8, !noalias !267
-  store <2 x i64> %2, ptr %.sroa.6.i.sroa.8.0..sroa_idx115, align 8, !noalias !267
+  store ptr %.sroa.6.i.sroa.0.0.copyload107, ptr %i.aa, align 8, !noalias !267
+  store ptr %.sroa.6.i.sroa.0.0.copyload107.a, ptr %.sroa.6.i.sroa.7.0..sroa_idx111, align 8, !noalias !267
+  store i64 %.sroa.6.i.sroa.8.0.copyload114, ptr %.sroa.6.i.sroa.8.0..sroa_idx115, align 8, !noalias !267
+  store i64 %.sroa.6.i.sroa.9.0.copyload118, ptr %.sroa.6.i.sroa.9.0..sroa_idx119, align 8, !noalias !267
   store ptr %1, ptr %i.aj, align 8, !noalias !267
   store i64 %i.bd, ptr %i.ak, align 8, !noalias !267
   switch i8 %.sroa.5142.0.copyload.i, label %bb.k [
@@ -859,10 +860,10 @@ bb.dn:                                            ; preds = %bb.aa
 
 .loopexit.sink.split:                             ; preds = %bb.h, %bb.g, %.thread305
   %.sroa.0.2295.ph = phi i64 [ %i.bf, %.thread305 ], [ %i.ba, %bb.g ], [ -9223372036854775744, %bb.h ]
-  %.sroa.46.2294.ph = phi ptr [ %.sroa.6.i.sroa.7.0.copyload110, %.thread305 ], [ %.sroa.46.14.copyload, %bb.g ], [ undef, %bb.h ]
-  %.sroa.54.2293.ph = phi i64 [ %3, %.thread305 ], [ %.sroa.54.14.copyload, %bb.g ], [ undef, %bb.h ]
-  %.sroa.58.2292.ph = phi i64 [ %4, %.thread305 ], [ %.sroa.58.14.copyload, %bb.g ], [ undef, %bb.h ]
-  %.sroa.24.2291.ph = phi ptr [ %.sroa.6.i.sroa.0.0.copyload107.a, %.thread305 ], [ %i.bb, %bb.g ], [ undef, %bb.h ]
+  %.sroa.46.2294.ph = phi ptr [ %.sroa.6.i.sroa.0.0.copyload107.a, %.thread305 ], [ %.sroa.46.14.copyload, %bb.g ], [ undef, %bb.h ]
+  %.sroa.54.2293.ph = phi i64 [ %.sroa.6.i.sroa.8.0.copyload114, %.thread305 ], [ %.sroa.54.14.copyload, %bb.g ], [ undef, %bb.h ]
+  %.sroa.58.2292.ph = phi i64 [ %.sroa.6.i.sroa.9.0.copyload118, %.thread305 ], [ %.sroa.58.14.copyload, %bb.g ], [ undef, %bb.h ]
+  %.sroa.24.2291.ph = phi ptr [ %.sroa.6.i.sroa.0.0.copyload107, %.thread305 ], [ %i.bb, %bb.g ], [ undef, %bb.h ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !267
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)

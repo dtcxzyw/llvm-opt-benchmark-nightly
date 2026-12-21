@@ -204,7 +204,7 @@ bb.a:
   %i.b = load i32, ptr %i.a, align 4, !tbaa !32   ; 2 uses
   %i.c = add nsw i32 %i.b, 1                      ; 2 uses
   store i32 %i.c, ptr %i.a, align 4, !tbaa !32
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 20 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 22 uses
   %i.e = load i32, ptr %i.d, align 8, !tbaa !30   ; 2 uses
   %i.f = add nsw i32 %i.e, 1
   store i32 %i.f, ptr %i.d, align 8, !tbaa !30
@@ -518,7 +518,7 @@ bb.z:                                             ; preds = %._crit_edge, %_ZN4a
   br label %bb.aa
 
 bb.aa:                                            ; preds = %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i, %.lr.ph.i
-  %i.dh = phi i32 [ %i.cw, %.lr.ph.i ], [ %3, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i ] ; 2 uses
+  %i.dh = phi i32 [ %i.cw, %.lr.ph.i ], [ %1, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i ] ; 2 uses
   %.val6.i.i27 = load ptr, ptr %0, align 8, !tbaa !27
   %.val7.i.i28 = load i32, ptr %i.df, align 4, !tbaa !31 ; 2 uses
   %i.di = sext i32 %.val7.i.i28 to i64
@@ -559,18 +559,19 @@ bb.ae:                                            ; preds = %bb.ad
   br label %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i
 
 _ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i: ; preds = %bb.ae, %bb.ad
-  %1 = load <2 x i32>, ptr %i.a, align 4, !tbaa !34 ; 3 uses
-  %2 = add nsw <2 x i32> %1, splat (i32 1)
-  store <2 x i32> %2, ptr %i.a, align 4, !tbaa !34
-  %3 = extractelement <2 x i32> %1, i64 0         ; 2 uses
-  %4 = icmp sgt <2 x i32> %1, <i32 255, i32 131071> ; 2 uses
-  %5 = extractelement <2 x i1> %4, i64 0
-  %6 = extractelement <2 x i1> %4, i64 1
+  %1 = load i32, ptr %i.a, align 4, !tbaa !32     ; 4 uses
+  %2 = add nsw i32 %1, 1
+  store i32 %2, ptr %i.a, align 4, !tbaa !32
+  %3 = load i32, ptr %i.d, align 8, !tbaa !30     ; 2 uses
+  %4 = add nsw i32 %3, 1
+  store i32 %4, ptr %i.d, align 8, !tbaa !30
+  %5 = icmp sgt i32 %1, 255
+  %6 = icmp sgt i32 %3, 131071
   %or.cond.i.i30 = select i1 %5, i1 true, i1 %6
   br i1 %or.cond.i.i30, label %_ZN4absl12lts_2026052618debugging_internalL12ParseAbiTagsEPNS1_5StateE.exit, label %bb.aa
 
 _ZN4absl12lts_2026052618debugging_internalL12ParseAbiTagsEPNS1_5StateE.exit: ; preds = %bb.aa, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i, %bb.z, %.preheader.i, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.thread.i
-  %i.dq = phi i32 [ %i.cw, %bb.z ], [ %.pre.i29, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.thread.i ], [ %i.cw, %.preheader.i ], [ %i.dh, %bb.aa ], [ %3, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i ]
+  %i.dq = phi i32 [ %i.cw, %bb.z ], [ %.pre.i29, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.thread.i ], [ %i.cw, %.preheader.i ], [ %i.dh, %bb.aa ], [ %1, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i ]
   %.2.i = phi i1 [ false, %bb.z ], [ false, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.thread.i ], [ true, %.preheader.i ], [ true, %_ZN4absl12lts_2026052618debugging_internalL11MaybeAppendEPNS1_5StateEPKc.exit19.i ], [ true, %bb.aa ]
   %i.dr = add nsw i32 %i.dq, -1                   ; 2 uses
   store i32 %i.dr, ptr %i.a, align 4, !tbaa !32

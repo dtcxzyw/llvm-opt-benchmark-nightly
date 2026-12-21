@@ -202,13 +202,14 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream7flattenINtB5_7FlattenINtNtB9_4once4OnceNCNvXsk_NtNtCsdrBSO4t3gk1_22influxdb3_test_helpers12object_store4mockNtB1D_9MockStoreNtCs1LivM9IBWqb_12object_store11ObjectStore13delete_streams_0EINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB3X_6result6ResultNtNtB2U_4path4PathNtB2U_5ErrorENtNtB3X_6marker4SendEL_EEEB4X_9poll_nextB1H_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noundef nonnull align 8 %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !105 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 7 uses
+  %i.a = alloca [24 x i8], align 8                ; 8 uses
   %.sroa.5 = alloca [64 x i8], align 8            ; 2 uses
   %i.b = alloca [72 x i8], align 8                ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 288 ; 8 uses
   %.sroa.5.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = getelementptr i8, ptr %1, i64 296        ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  %i.d = getelementptr i8, ptr %1, i64 296        ; 4 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.pre = load ptr, ptr %i.c, align 8
   %i.f = icmp eq ptr %.pre, null
   br label %bb.b
@@ -237,16 +238,17 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.v
 
 bb.f:                                             ; preds = %bb.d
-  %i.k = load ptr, ptr %i.e, align 8, !noundef !7
+  %i.k = load ptr, ptr %3, align 8, !noundef !7   ; 3 uses
   %.not12 = icmp eq ptr %i.k, null
   br i1 %.not12, label %bb.l, label %bb.g
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtCs4NRVxsYgnAr_4core6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB2d_5ErrorENtNtB1C_6marker4SendEL_ENtNtNtB1C_3ops4drop4Drop4dropCsdrBSO4t3gk1_22influxdb3_test_helpers.exit5.i.i.i: ; preds = %bb.k, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   br label %common.resume
 
 bb.g:                                             ; preds = %bb.f
-  %3 = load <2 x ptr>, ptr %i.e, align 8          ; 2 uses
+  %4 = load ptr, ptr %i.e, align 8, !nonnull !7, !noundef !7 ; 2 uses
   %.val20 = load ptr, ptr %i.c, align 8, !noundef !7 ; 4 uses
   %.val21 = load ptr, ptr %i.d, align 8           ; 6 uses
   %i.l = icmp eq ptr %.val20, null
@@ -293,7 +295,8 @@ common.resume:                                    ; preds = %_RNvXs8_NtCscdodAO9
   resume { ptr, i32 } %common.resume.op
 
 _RNvMs5_NtCs4NRVxsYgnAr_4core3pinINtB5_3PinQINtNtB7_6option6OptionIBv_INtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB7_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB2U_5ErrorENtNtB7_6marker4SendEL_EEEE3setCsdrBSO4t3gk1_22influxdb3_test_helpers.exit16: ; preds = %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i.i.i.i, %bb.j, %bb.g
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %.backedge
 
@@ -384,13 +387,14 @@ bb.v:                                             ; preds = %bb.e, %bb.n, %bb.m
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream7flattenINtB5_7FlattenINtNtB9_4once4OnceNCNvXsk_NtNtCsdrBSO4t3gk1_22influxdb3_test_helpers12object_store4mockNtB1D_9MockStoreNtCs1LivM9IBWqb_12object_store11ObjectStore16list_with_offsets_0EINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB40_6result6ResultNtB2U_10ObjectMetaNtB2U_5ErrorENtNtB40_6marker4SendEL_EEEB50_9poll_nextB1H_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([96 x i8]) align 8 captures(none) dereferenceable(96) %0, ptr noundef nonnull align 8 %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !107 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 7 uses
+  %i.a = alloca [24 x i8], align 8                ; 8 uses
   %.sroa.5 = alloca [88 x i8], align 8            ; 2 uses
   %i.b = alloca [96 x i8], align 8                ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 288 ; 8 uses
   %.sroa.5.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = getelementptr i8, ptr %1, i64 296        ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  %i.d = getelementptr i8, ptr %1, i64 296        ; 4 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.pre = load ptr, ptr %i.c, align 8
   %i.f = icmp eq ptr %.pre, null
   br label %bb.b
@@ -419,16 +423,17 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.v
 
 bb.f:                                             ; preds = %bb.d
-  %i.k = load ptr, ptr %i.e, align 8, !noundef !7
+  %i.k = load ptr, ptr %3, align 8, !noundef !7   ; 3 uses
   %.not12 = icmp eq ptr %i.k, null
   br i1 %.not12, label %bb.l, label %bb.g
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtCs4NRVxsYgnAr_4core6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2b_5ErrorENtNtB1C_6marker4SendEL_ENtNtNtB1C_3ops4drop4Drop4dropCsdrBSO4t3gk1_22influxdb3_test_helpers.exit5.i.i.i: ; preds = %bb.k, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   br label %common.resume
 
 bb.g:                                             ; preds = %bb.f
-  %3 = load <2 x ptr>, ptr %i.e, align 8          ; 2 uses
+  %4 = load ptr, ptr %i.e, align 8, !nonnull !7, !noundef !7 ; 2 uses
   %.val20 = load ptr, ptr %i.c, align 8, !noundef !7 ; 4 uses
   %.val21 = load ptr, ptr %i.d, align 8           ; 6 uses
   %i.l = icmp eq ptr %.val20, null
@@ -475,7 +480,8 @@ common.resume:                                    ; preds = %_RNvXs8_NtCscdodAO9
   resume { ptr, i32 } %common.resume.op
 
 _RNvMs5_NtCs4NRVxsYgnAr_4core3pinINtB5_3PinQINtNtB7_6option6OptionIBv_INtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB7_6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2S_5ErrorENtNtB7_6marker4SendEL_EEEE3setCsdrBSO4t3gk1_22influxdb3_test_helpers.exit16: ; preds = %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i.i.i.i, %bb.j, %bb.g
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %.backedge
 
@@ -566,13 +572,14 @@ bb.v:                                             ; preds = %bb.e, %bb.n, %bb.m
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream7flattenINtB5_7FlattenINtNtB9_4once4OnceNCNvXsk_NtNtCsdrBSO4t3gk1_22influxdb3_test_helpers12object_store4mockNtB1D_9MockStoreNtCs1LivM9IBWqb_12object_store11ObjectStore4lists_0EINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB3N_6result6ResultNtB2U_10ObjectMetaNtB2U_5ErrorENtNtB3N_6marker4SendEL_EEEB4N_9poll_nextB1H_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([96 x i8]) align 8 captures(none) dereferenceable(96) %0, ptr noundef nonnull align 8 %1, ptr noalias noundef align 8 dereferenceable(32) %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !108 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 7 uses
+  %i.a = alloca [24 x i8], align 8                ; 8 uses
   %.sroa.5 = alloca [88 x i8], align 8            ; 2 uses
   %i.b = alloca [96 x i8], align 8                ; 7 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 288 ; 8 uses
   %.sroa.5.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.d = getelementptr i8, ptr %1, i64 296        ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
+  %i.d = getelementptr i8, ptr %1, i64 296        ; 4 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.pre = load ptr, ptr %i.c, align 8
   %i.f = icmp eq ptr %.pre, null
   br label %bb.b
@@ -601,16 +608,17 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.v
 
 bb.f:                                             ; preds = %bb.d
-  %i.k = load ptr, ptr %i.e, align 8, !noundef !7
+  %i.k = load ptr, ptr %3, align 8, !noundef !7   ; 3 uses
   %.not12 = icmp eq ptr %i.k, null
   br i1 %.not12, label %bb.l, label %bb.g
 
 _RNvXs8_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtCs4NRVxsYgnAr_4core6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2b_5ErrorENtNtB1C_6marker4SendEL_ENtNtNtB1C_3ops4drop4Drop4dropCsdrBSO4t3gk1_22influxdb3_test_helpers.exit5.i.i.i: ; preds = %bb.k, %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   br label %common.resume
 
 bb.g:                                             ; preds = %bb.f
-  %3 = load <2 x ptr>, ptr %i.e, align 8          ; 2 uses
+  %4 = load ptr, ptr %i.e, align 8, !nonnull !7, !noundef !7 ; 2 uses
   %.val20 = load ptr, ptr %i.c, align 8, !noundef !7 ; 4 uses
   %.val21 = load ptr, ptr %i.d, align 8           ; 6 uses
   %i.l = icmp eq ptr %.val20, null
@@ -657,7 +665,8 @@ common.resume:                                    ; preds = %_RNvXs8_NtCscdodAO9
   resume { ptr, i32 } %common.resume.op
 
 _RNvMs5_NtCs4NRVxsYgnAr_4core3pinINtB5_3PinQINtNtB7_6option6OptionIBv_INtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB7_6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2S_5ErrorENtNtB7_6marker4SendEL_EEEE3setCsdrBSO4t3gk1_22influxdb3_test_helpers.exit16: ; preds = %_RNvXs_NtCscdodAO9FK5_5alloc5allocNtB4_6GlobalNtNtCs4NRVxsYgnAr_4core5alloc9Allocator10deallocate.exit.i.i.i.i, %bb.j, %bb.g
-  store <2 x ptr> %3, ptr %i.c, align 8
+  store ptr %i.k, ptr %i.c, align 8
+  store ptr %4, ptr %i.d, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %.backedge
 

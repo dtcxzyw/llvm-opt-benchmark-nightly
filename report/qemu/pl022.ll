@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.a
   %i.u = load i32, ptr %i.t, align 4              ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 1120 ; 3 uses
   %i.w = load i32, ptr %i.v, align 16             ; 3 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 1128
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 1128 ; 3 uses
   %.not38 = icmp eq i32 %i.u, 0
   %.pre48 = load i32, ptr %i.x, align 8           ; 3 uses
   br i1 %.not38, label %.loopexit, label %.lr.ph
@@ -254,18 +254,19 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   store i16 %i.as, ptr %i.au, align 2
   %i.av = add i32 %.0223997, 1
   %i.aw = and i32 %i.av, 7                        ; 3 uses
-  %1 = load <2 x i32>, ptr %i.t, align 4
-  %2 = add <2 x i32> %1, <i32 -1, i32 1>          ; 3 uses
-  store <2 x i32> %2, ptr %i.t, align 4
-  %3 = extractelement <2 x i32> %2, i64 0         ; 2 uses
-  %.not = icmp eq i32 %3, 0
-  %4 = extractelement <2 x i32> %2, i64 1         ; 3 uses
+  %1 = load i32, ptr %i.t, align 4
+  %2 = add i32 %1, -1                             ; 3 uses
+  store i32 %2, ptr %i.t, align 4
+  %3 = load i32, ptr %i.x, align 8
+  %4 = add i32 %3, 1                              ; 4 uses
+  store i32 %4, ptr %i.x, align 8
+  %.not = icmp eq i32 %2, 0
   br i1 %.not, label %.loopexit, label %bb.g, !llvm.loop !8
 
 .critedge:                                        ; preds = %bb.g, %.lr.ph
   %.lcssa92 = phi i32 [ %.pre48, %.lr.ph ], [ %4, %bb.g ]
   %.02239.lcssa = phi i32 [ %i.w, %.lr.ph ], [ %i.aw, %bb.g ]
-  %.lcssa = phi i32 [ %i.u, %.lr.ph ], [ %3, %bb.g ]
+  %.lcssa = phi i32 [ %i.u, %.lr.ph ], [ %2, %bb.g ]
   %.fr = freeze i32 %.lcssa                       ; 2 uses
   store i32 %.02239.lcssa, ptr %i.v, align 16
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 1100

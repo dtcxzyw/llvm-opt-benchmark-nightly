@@ -205,30 +205,44 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs
   %i.cz = getelementptr inbounds nuw i8, ptr %i.ac, i64 24 ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %i.af, i64 16 ; 3 uses
   %i.db = getelementptr inbounds nuw i8, ptr %i.af, i64 8 ; 3 uses
-  %i.dc = getelementptr inbounds nuw i8, ptr %i.af, i64 36 ; 2 uses
-  %i.dd = getelementptr inbounds nuw i8, ptr %i.af, i64 24 ; 4 uses
-  %i.de = getelementptr inbounds nuw i8, ptr %i.af, i64 26 ; 2 uses
-  %i.df = getelementptr inbounds nuw i8, ptr %i.af, i64 28 ; 2 uses
-  %i.dg = getelementptr inbounds nuw i8, ptr %i.af, i64 30 ; 2 uses
-  %i.dh = getelementptr inbounds nuw i8, ptr %i.af, i64 32 ; 3 uses
-  %i.di = getelementptr inbounds nuw i8, ptr %i.af, i64 34 ; 3 uses
-  %.sroa.15340.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.af, i64 38
+  %i.dc = getelementptr inbounds nuw i8, ptr %i.af, i64 36 ; 3 uses
+  %i.dd = getelementptr inbounds nuw i8, ptr %i.af, i64 24 ; 3 uses
+  %i.de = getelementptr inbounds nuw i8, ptr %i.af, i64 26 ; 4 uses
+  %i.df = getelementptr inbounds nuw i8, ptr %i.af, i64 28 ; 4 uses
+  %i.dg = getelementptr inbounds nuw i8, ptr %i.af, i64 30 ; 4 uses
+  %i.dh = getelementptr inbounds nuw i8, ptr %i.af, i64 32 ; 4 uses
+  %i.di = getelementptr inbounds nuw i8, ptr %i.af, i64 34 ; 4 uses
+  %.sroa.15340.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.af, i64 38 ; 2 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %i.bc, i64 496
   br label %bb.z
 
 bb.z:                                             ; preds = %.noexc136, %.lr.ph.i
+  %.sroa.15340.0 = phi i16 [ undef, %.lr.ph.i ], [ %.sroa.13355.0.copyload, %.noexc136 ]
+  %.sroa.14335.0 = phi i16 [ 0, %.lr.ph.i ], [ %i.fd, %.noexc136 ]
+  %.sroa.13330.0 = phi i16 [ undef, %.lr.ph.i ], [ %.sroa.11353.0.copyload, %.noexc136 ]
+  %.sroa.12325.0 = phi i16 [ 0, %.lr.ph.i ], [ %.sroa.10352.0.copyload, %.noexc136 ]
+  %.sroa.11320.0 = phi i16 [ undef, %.lr.ph.i ], [ %.sroa.9351.0.copyload, %.noexc136 ]
+  %.sroa.10315.0 = phi i16 [ 0, %.lr.ph.i ], [ %.sroa.8350.0.copyload, %.noexc136 ]
+  %.sroa.9310.0 = phi i16 [ undef, %.lr.ph.i ], [ %.sroa.6348.0.copyload.a, %.noexc136 ]
+  %.sroa.8305.0 = phi i16 [ 0, %.lr.ph.i ], [ %.sroa.6348.0.copyload, %.noexc136 ]
   %.sroa.7300.0 = phi i64 [ 0, %.lr.ph.i ], [ %i.fb, %.noexc136 ]
   %.sroa.6295.0 = phi ptr [ inttoptr (i64 2 to ptr), %.lr.ph.i ], [ %.sroa.4346.0.copyload, %.noexc136 ]
   %.sroa.0292.0 = phi i64 [ 0, %.lr.ph.i ], [ %.sroa.0345.0.copyload, %.noexc136 ]
   %.sroa.0.010.i = phi ptr [ %i.cp, %.lr.ph.i ], [ %i.dk, %.noexc136 ] ; 7 uses
   %.sroa.2.09.i = phi i16 [ 0, %.lr.ph.i ], [ %i.gd, %.noexc136 ] ; 2 uses
-  %3 = phi <8 x i16> [ <i16 0, i16 undef, i16 0, i16 undef, i16 0, i16 undef, i16 0, i16 undef>, %.lr.ph.i ], [ %13, %.noexc136 ]
   %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0.010.i, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.af), !noalias !2932
   store i64 %.sroa.0292.0, ptr %i.af, align 8, !noalias !2933
   store ptr %.sroa.6295.0, ptr %i.db, align 8, !noalias !2933
   store i64 %.sroa.7300.0, ptr %i.da, align 8, !noalias !2933
-  store <8 x i16> %3, ptr %i.dd, align 8, !noalias !2933
+  store i16 %.sroa.8305.0, ptr %i.dd, align 8, !noalias !2933
+  store i16 %.sroa.9310.0, ptr %i.de, align 2, !noalias !2933
+  store i16 %.sroa.10315.0, ptr %i.df, align 4, !noalias !2933
+  store i16 %.sroa.11320.0, ptr %i.dg, align 2, !noalias !2933
+  store i16 %.sroa.12325.0, ptr %i.dh, align 8, !noalias !2933
+  store i16 %.sroa.13330.0, ptr %i.di, align 2, !noalias !2933
+  store i16 %.sroa.14335.0, ptr %i.dc, align 4, !noalias !2933
+  store i16 %.sroa.15340.0, ptr %.sroa.15340.0..sroa_idx, align 2, !noalias !2933
   call void @llvm.experimental.noalias.scope.decl(metadata !2934)
   call void @llvm.experimental.noalias.scope.decl(metadata !2935)
   store i16 %.sroa.2.09.i, ptr %i.cu, align 8, !noalias !2932
@@ -437,7 +451,9 @@ _RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6ta
   br i1 %.sroa.06.0.i.i.i.i, label %bb.aw, label %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge
 
 _RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge: ; preds = %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i
-  %4 = load <4 x i16>, ptr %i.dd, align 8, !alias.scope !2970, !noalias !2971
+  %.sroa.7349.0.copyload.pre = load i16, ptr %i.de, align 2, !alias.scope !2970, !noalias !2971
+  %.sroa.8350.0.copyload.pre = load i16, ptr %i.df, align 4, !alias.scope !2970, !noalias !2971
+  %.sroa.9351.0.copyload.pre = load i16, ptr %i.dg, align 2, !alias.scope !2970, !noalias !2971
   %.sroa.10352.0.copyload.pre = load i16, ptr %i.dh, align 8, !alias.scope !2970, !noalias !2971
   %.sroa.11353.0.copyload.pre = load i16, ptr %i.di, align 2, !alias.scope !2970, !noalias !2971
   br label %_RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i
@@ -491,8 +507,6 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %.sroa.315.0.i.i.i.i.i = phi i16 [ %i.fu, %bb.bb ], [ %.sroa.012.0.i.i.i.i.i, %bb.ba ] ; 2 uses
   store i16 1, ptr %i.dh, align 8, !alias.scope !2969, !noalias !2932
   store i16 %.sroa.315.0.i.i.i.i.i, ptr %i.di, align 2, !alias.scope !2969, !noalias !2932
-  %5 = insertelement <4 x i16> <i16 1, i16 poison, i16 1, i16 poison>, i16 %.sroa.3.0.i.i.i.i.i, i64 1
-  %6 = insertelement <4 x i16> %5, i16 %.sroa.38.0.i.i.i.i.i, i64 3
   br label %_RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i
 
 bb.bd:                                            ; preds = %bb.au, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshxhuDJfZv4T_6fontbe13orchestration9AnyWorkIdEBF_.exit.i.i.i.i
@@ -510,8 +524,10 @@ bb.bd:                                            ; preds = %bb.au, %_RINvNtCsf3
 _RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i: ; preds = %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge, %bb.bc
   %.sroa.11353.0.copyload = phi i16 [ %.sroa.315.0.i.i.i.i.i, %bb.bc ], [ %.sroa.11353.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
   %.sroa.10352.0.copyload = phi i16 [ 1, %bb.bc ], [ %.sroa.10352.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
-  %.sroa.6348.0.copyload.a = phi i16 [ 1, %bb.bc ], [ %.sroa.6348.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ]
-  %7 = phi <4 x i16> [ %6, %bb.bc ], [ %4, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 4 uses
+  %.sroa.9351.0.copyload = phi i16 [ %.sroa.38.0.i.i.i.i.i, %bb.bc ], [ %.sroa.9351.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
+  %.sroa.8350.0.copyload = phi i16 [ 1, %bb.bc ], [ %.sroa.8350.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
+  %.sroa.6348.0.copyload.a = phi i16 [ %.sroa.3.0.i.i.i.i.i, %bb.bc ], [ %.sroa.7349.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
+  %.sroa.6348.0.copyload = phi i16 [ 1, %bb.bc ], [ %.sroa.6348.0.copyload.pre, %_RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs6WnK4nVnpEz_11write_fonts6tables4hmtx10LongMetricE8push_mutCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i._RNvMs0_NtCshxhuDJfZv4T_6fontbe18metrics_and_limitsNtB5_14MetricsBuilder6update.exit.i.i.i.i_crit_edge ] ; 2 uses
   %.sroa.0345.0.copyload = load i64, ptr %i.af, align 8, !alias.scope !2970, !noalias !2971 ; 2 uses
   %.sroa.4346.0.copyload = load ptr, ptr %i.db, align 8, !alias.scope !2970, !noalias !2971 ; 2 uses
   %.sroa.13355.0.copyload = load i16, ptr %.sroa.15340.0..sroa_idx, align 2, !alias.scope !2970, !noalias !2971 ; 2 uses
@@ -543,32 +559,20 @@ bb.bf:                                            ; preds = %.thread5.i.i.i.i, %
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af), !noalias !2932
   %i.gd = add i16 %.sroa.2.09.i, 1
   %i.ge = icmp eq ptr %i.dk, %i.cs
-  %8 = insertelement <8 x i16> poison, i16 %.sroa.10352.0.copyload, i64 4
-  %9 = insertelement <8 x i16> %8, i16 %.sroa.11353.0.copyload, i64 5
-  %10 = insertelement <8 x i16> %9, i16 %i.fd, i64 6
-  %11 = insertelement <8 x i16> %10, i16 %.sroa.13355.0.copyload, i64 7
-  %12 = shufflevector <4 x i16> %7, <4 x i16> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
-  %13 = shufflevector <8 x i16> %12, <8 x i16> %11, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
-  br i1 %i.ge, label %.loopexit441.loopexit, label %bb.z
+  br i1 %i.ge, label %.loopexit441, label %bb.z
 
-.loopexit441.loopexit:                            ; preds = %.noexc136
-  %14 = extractelement <4 x i16> %7, i64 3
-  %15 = extractelement <4 x i16> %7, i64 2
-  %16 = extractelement <4 x i16> %7, i64 1
-  br label %.loopexit441
-
-.loopexit441:                                     ; preds = %.loopexit441.loopexit, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135
-  %.sroa.15340.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.13355.0.copyload, %.loopexit441.loopexit ]
-  %.sroa.14335.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %i.fd, %.loopexit441.loopexit ]
-  %.sroa.13330.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.11353.0.copyload, %.loopexit441.loopexit ]
-  %.sroa.12325.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.10352.0.copyload, %.loopexit441.loopexit ]
-  %.sroa.11320.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %14, %.loopexit441.loopexit ]
-  %.sroa.10315.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %15, %.loopexit441.loopexit ]
-  %.sroa.9310.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %16, %.loopexit441.loopexit ]
-  %.sroa.8305.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.6348.0.copyload.a, %.loopexit441.loopexit ]
-  %.sroa.7300.1 = phi i64 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %i.fb, %.loopexit441.loopexit ]
-  %.sroa.6295.1 = phi ptr [ inttoptr (i64 2 to ptr), %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.4346.0.copyload, %.loopexit441.loopexit ]
-  %.sroa.0292.1 = phi i64 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.0345.0.copyload, %.loopexit441.loopexit ]
+.loopexit441:                                     ; preds = %.noexc136, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135
+  %.sroa.15340.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.13355.0.copyload, %.noexc136 ]
+  %.sroa.14335.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %i.fd, %.noexc136 ]
+  %.sroa.13330.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.11353.0.copyload, %.noexc136 ]
+  %.sroa.12325.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.10352.0.copyload, %.noexc136 ]
+  %.sroa.11320.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.9351.0.copyload, %.noexc136 ]
+  %.sroa.10315.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.8350.0.copyload, %.noexc136 ]
+  %.sroa.9310.1 = phi i16 [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.6348.0.copyload.a, %.noexc136 ]
+  %.sroa.8305.1 = phi i16 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.6348.0.copyload, %.noexc136 ]
+  %.sroa.7300.1 = phi i64 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %i.fb, %.noexc136 ]
+  %.sroa.6295.1 = phi ptr [ inttoptr (i64 2 to ptr), %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.4346.0.copyload, %.noexc136 ]
+  %.sroa.0292.1 = phi i64 [ 0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc4sync3ArcNtNtCs3v5ql5U6hxj_6fontir2ir13GlobalMetricsEECshxhuDJfZv4T_6fontbe.exit135 ], [ %.sroa.0345.0.copyload, %.noexc136 ]
   store i64 %.sroa.0292.1, ptr %i.ao, align 8, !noalias !2976
   %.sroa.6295.0..sroa_idx298 = getelementptr inbounds nuw i8, ptr %i.ao, i64 8
   store ptr %.sroa.6295.1, ptr %.sroa.6295.0..sroa_idx298, align 8, !noalias !2976

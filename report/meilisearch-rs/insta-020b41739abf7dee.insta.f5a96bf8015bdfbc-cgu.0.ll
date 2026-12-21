@@ -205,7 +205,7 @@ bb.oy:                                            ; preds = %.body67.thread, %"_
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_ZN5insta7runtime20detect_snapshot_name17h5280a42ad0dee962E(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %1, i64 noundef %2, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %3, i64 noundef %4, i1 noundef zeroext %5, i1 noundef zeroext %6) unnamed_addr #0 personality ptr @rust_eh_personality !guid !16870 {
 bb.a:
-  %i.a = alloca [64 x i8], align 8                ; 14 uses
+  %i.a = alloca [64 x i8], align 8                ; 15 uses
   %i.b = alloca [24 x i8], align 8                ; 9 uses
   %i.c = alloca [64 x i8], align 8                ; 15 uses
   %i.d = alloca [24 x i8], align 8                ; 9 uses
@@ -608,6 +608,7 @@ bb.dr:                                            ; preds = %bb.dq
   %i.tk = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 2 uses
   %.sroa.858.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %.sroa.858.sroa.6.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
+  %.sroa.858.sroa.7.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24 ; 2 uses
   %.sroa.861.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 2 uses
   %.sroa.964.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 2 uses
   %.sroa.1170.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 56
@@ -616,8 +617,8 @@ bb.dr:                                            ; preds = %bb.dq
 ._crit_edge.i.i.i184:                             ; preds = %bb.et, %bb.dr
   %.sroa.20.0.lcssa.i.i.i185 = phi i64 [ %.sroa.1024.0.copyload.i.i.i, %bb.dr ], [ %.sroa.1170.0.copyload72.i.i.i, %bb.et ]
   %.sroa.16.0.lcssa.i.i.i186 = phi ptr [ %.sroa.923.0.copyload.i.i.i, %bb.dr ], [ %.sroa.1067.0.i.i.i, %bb.et ] ; 3 uses
-  %.sroa.913.0.lcssa.i.i.i187 = phi i64 [ %.sroa.7.sroa.6.0.copyload.i.i.i170, %bb.dr ], [ %11, %bb.et ]
-  %.sroa.9.0.lcssa.i.i.i188 = phi i64 [ %.sroa.7.sroa.5.0.copyload.i.i.i168, %bb.dr ], [ %10, %bb.et ]
+  %.sroa.913.0.lcssa.i.i.i187 = phi i64 [ %.sroa.7.sroa.6.0.copyload.i.i.i170, %bb.dr ], [ %.sroa.858.sroa.7.0.i.i.i, %bb.et ]
+  %.sroa.9.0.lcssa.i.i.i188 = phi i64 [ %.sroa.7.sroa.5.0.copyload.i.i.i168, %bb.dr ], [ %.sroa.858.sroa.6.0.i.i.i, %bb.et ]
   %.sroa.8.0.lcssa.i.i.i189 = phi ptr [ %.sroa.7.sroa.0.0.copyload.i.i.i166, %bb.dr ], [ %.sroa.858.sroa.0.0.i.i.i, %bb.et ] ; 5 uses
   %.sroa.03.0.lcssa.i.i.i190 = phi i64 [ %.sroa.018.0.copyload.i.i.i, %bb.dr ], [ %.sroa.055.0.i.i.i, %bb.et ] ; 5 uses
   %i.tl = load ptr, ptr %i.oz, align 8, !alias.scope !16968, !noalias !16998, !noundef !31 ; 4 uses
@@ -700,8 +701,8 @@ bb.ec:                                            ; preds = %bb.et, %.lr.ph.i.i.
   %i.tz = phi ptr [ %i.th, %.lr.ph.i.i.i172 ], [ %i.aav, %bb.et ] ; 13 uses
   %.sroa.03.0203.i.i.i = phi i64 [ %.sroa.018.0.copyload.i.i.i, %.lr.ph.i.i.i172 ], [ %.sroa.055.0.i.i.i, %bb.et ] ; 8 uses
   %.sroa.8.0202.i.i.i = phi ptr [ %.sroa.7.sroa.0.0.copyload.i.i.i166, %.lr.ph.i.i.i172 ], [ %.sroa.858.sroa.0.0.i.i.i, %bb.et ] ; 8 uses
-  %.sroa.9.0201.i.i.i = phi i64 [ %.sroa.7.sroa.5.0.copyload.i.i.i168, %.lr.ph.i.i.i172 ], [ %10, %bb.et ] ; 6 uses
-  %.sroa.913.0200.i.i.i = phi i64 [ %.sroa.7.sroa.6.0.copyload.i.i.i170, %.lr.ph.i.i.i172 ], [ %11, %bb.et ] ; 6 uses
+  %.sroa.9.0201.i.i.i = phi i64 [ %.sroa.7.sroa.5.0.copyload.i.i.i168, %.lr.ph.i.i.i172 ], [ %.sroa.858.sroa.6.0.i.i.i, %bb.et ] ; 6 uses
+  %.sroa.913.0200.i.i.i = phi i64 [ %.sroa.7.sroa.6.0.copyload.i.i.i170, %.lr.ph.i.i.i172 ], [ %.sroa.858.sroa.7.0.i.i.i, %bb.et ] ; 6 uses
   %.sroa.10.0199.i.i.i = phi ptr [ %.sroa.721.0.copyload.i.i.i, %.lr.ph.i.i.i172 ], [ %.sroa.861.0.i.i.i, %bb.et ]
   %.sroa.13.0198.i.i.i = phi i64 [ %.sroa.822.0.copyload.i.i.i, %.lr.ph.i.i.i172 ], [ %.sroa.964.0.i.i.i, %bb.et ] ; 2 uses
   %.sroa.16.0197.i.i.i = phi ptr [ %.sroa.923.0.copyload.i.i.i, %.lr.ph.i.i.i172 ], [ %.sroa.1067.0.i.i.i, %bb.et ] ; 3 uses
@@ -1104,14 +1105,16 @@ bb.eq:                                            ; preds = %bb.ek
 
 "_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i": ; preds = %.lr.ph.i.i51.i.i.i.i197.prol.loopexit, %.lr.ph.i.i51.i.i.i.i197, %_ZN5alloc11collections5btree4node12slice_insert17h4d20bc0ce5880705E.exit.i50.i.i.i.i
   %.sroa.858.sroa.0.0.copyload.i.i.i = load ptr, ptr %.sroa.858.0..sroa_idx.i.i.i, align 8, !noalias !17032
-  %7 = load <2 x i64>, ptr %.sroa.858.sroa.6.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
+  %.sroa.858.sroa.6.0.copyload.i.i.i = load i64, ptr %.sroa.858.sroa.6.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
+  %.sroa.858.sroa.7.0.copyload.i.i.i = load i64, ptr %.sroa.858.sroa.7.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
   %.sroa.861.0.copyload.i.i.i = load ptr, ptr %.sroa.861.0..sroa_idx.i.i.i, align 8, !noalias !17032
   %.sroa.964.0.copyload.i.i.i = load i64, ptr %.sroa.964.0..sroa_idx.i.i.i, align 8, !noalias !17032
   br label %bb.es
 
 "_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i": ; preds = %.lr.ph.i.i43.i.i.i.i203.prol.loopexit, %.lr.ph.i.i43.i.i.i.i203, %_ZN5alloc11collections5btree4node12slice_insert17h4d20bc0ce5880705E.exit.i42.i.i.i.i
   %.sroa.858.sroa.0.0.copyload115.i.i.i = load ptr, ptr %.sroa.858.0..sroa_idx.i.i.i, align 8, !noalias !17032
-  %8 = load <2 x i64>, ptr %.sroa.858.sroa.6.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
+  %.sroa.858.sroa.6.0.copyload116.i.i.i = load i64, ptr %.sroa.858.sroa.6.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
+  %.sroa.858.sroa.7.0.copyload117.i.i.i = load i64, ptr %.sroa.858.sroa.7.0..sroa.858.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !17032
   %.sroa.964.0.copyload66.i.i.i = load i64, ptr %.sroa.964.0..sroa_idx.i.i.i, align 8, !noalias !17032
   %.sroa.1067.0.copyload69.i.i.i = load ptr, ptr %i.tk, align 8, !noalias !17032
   br label %bb.es
@@ -1136,7 +1139,8 @@ bb.es:                                            ; preds = %"_ZN5alloc11collect
   %.sroa.964.0.i.i.i = phi i64 [ %.sroa.964.0.copyload.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %.sroa.964.0.copyload66.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ]
   %.sroa.861.0.i.i.i = phi ptr [ %.sroa.861.0.copyload.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %i.wl, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ] ; 3 uses
   %.sroa.858.sroa.0.0.i.i.i = phi ptr [ %.sroa.858.sroa.0.0.copyload.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %.sroa.858.sroa.0.0.copyload115.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ] ; 2 uses
-  %9 = phi <2 x i64> [ %7, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %8, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ] ; 2 uses
+  %.sroa.858.sroa.6.0.i.i.i = phi i64 [ %.sroa.858.sroa.6.0.copyload.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %.sroa.858.sroa.6.0.copyload116.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ] ; 2 uses
+  %.sroa.858.sroa.7.0.i.i.i = phi i64 [ %.sroa.858.sroa.7.0.copyload.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit55.i.i.i.i" ], [ %.sroa.858.sroa.7.0.copyload117.i.i.i, %"_ZN5alloc11collections5btree4node214Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Mut$C$K$C$V$C$alloc..collections..btree..node..marker..Internal$GT$$C$alloc..collections..btree..node..marker..Edge$GT$10insert_fit17h926cbe931dce5152E.exit47.i.i.i.i" ] ; 2 uses
   %.sroa.055.0.i.i.i = load i64, ptr %i.a, align 8, !noalias !17032 ; 3 uses
   %.sroa.1170.0.copyload72.i.i.i = load i64, ptr %.sroa.1170.0..sroa_idx.i.i.i, align 8, !noalias !17032 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !17009
@@ -1148,8 +1152,6 @@ bb.et:                                            ; preds = %bb.es
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.861.0.i.i.i), "nonnull"(ptr %.sroa.1067.0.i.i.i) ]
   %i.aav = load ptr, ptr %.sroa.861.0.i.i.i, align 8, !noalias !16997, !noundef !31 ; 2 uses
   %.not.i.i.i.i183 = icmp eq ptr %i.aav, null
-  %10 = extractelement <2 x i64> %9, i64 0        ; 2 uses
-  %11 = extractelement <2 x i64> %9, i64 1        ; 2 uses
   br i1 %.not.i.i.i.i183, label %._crit_edge.i.i.i184, label %bb.ec
 
 bb.eu:                                            ; preds = %bb.dx

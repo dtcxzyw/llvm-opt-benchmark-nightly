@@ -206,47 +206,57 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal fastcc void @RC2_cbc_encrypt(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(none) %1, i64 noundef range(i64 1, 65537) %2, ptr nofree noundef readonly captures(none) %3, ptr nofree noundef captures(none) %4, i32 noundef %5) unnamed_addr #2 {
 bb.a:
-  %i.a = alloca [2 x i32], align 8                ; 16 uses
+  %i.a = alloca [2 x i32], align 4                ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %.not = icmp eq i32 %5, 0
-  %6 = load <2 x i32>, ptr %4, align 1            ; 6 uses
+  %6 = load i32, ptr %4, align 1                  ; 4 uses
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
+  %8 = load i32, ptr %7, align 1                  ; 4 uses
   %i.b = icmp samesign ugt i64 %2, 7              ; 2 uses
-  br i1 %.not, label %bb.j, label %bb.b
+  br i1 %.not, label %19, label %9
 
-bb.b:                                             ; preds = %bb.a
-  %7 = extractelement <2 x i32> %6, i64 0
-  %8 = extractelement <2 x i32> %6, i64 1
-  br i1 %i.b, label %.lr.ph, label %._crit_edge.thread
+9:                                                ; preds = %bb.a
+  br i1 %i.b, label %bb.b, label %._crit_edge.thread
+
+bb.b:                                             ; preds = %9
+  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
+  br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph
-  %.0.in262 = phi i64 [ %.0, %.lr.ph ], [ %2, %bb.b ] ; 2 uses
-  %.0239259 = phi ptr [ %i.c, %.lr.ph ], [ %0, %bb.b ] ; 2 uses
-  %.0247258 = phi ptr [ %i.d, %.lr.ph ], [ %1, %bb.b ] ; 2 uses
-  %9 = phi <2 x i32> [ %12, %.lr.ph ], [ %6, %bb.b ]
+  %.0.in262 = phi i64 [ %2, %bb.b ], [ %.0, %.lr.ph ] ; 2 uses
+  %.0229261 = phi i32 [ %8, %bb.b ], [ %18, %.lr.ph ]
+  %.0231260 = phi i32 [ %6, %bb.b ], [ %16, %.lr.ph ]
+  %.0239259 = phi ptr [ %0, %bb.b ], [ %i.c, %.lr.ph ] ; 3 uses
+  %.0247258 = phi ptr [ %1, %bb.b ], [ %i.d, %.lr.ph ] ; 3 uses
   %.0 = add nsw i64 %.0.in262, -8                 ; 3 uses
+  %11 = load i32, ptr %.0239259, align 1
+  %12 = getelementptr inbounds nuw i8, ptr %.0239259, i64 4
+  %13 = load i32, ptr %12, align 1
   %i.c = getelementptr inbounds nuw i8, ptr %.0239259, i64 8 ; 2 uses
-  %10 = load <2 x i32>, ptr %.0239259, align 1
-  %11 = xor <2 x i32> %10, %9
-  store <2 x i32> %11, ptr %i.a, align 8, !tbaa !17
+  %14 = xor i32 %11, %.0231260
+  %15 = xor i32 %13, %.0229261
+  store i32 %14, ptr %i.a, align 4, !tbaa !17
+  store i32 %15, ptr %10, align 4, !tbaa !17
   call fastcc void @RC2_encrypt(ptr noundef %i.a, ptr noundef %3)
-  %12 = load <2 x i32>, ptr %i.a, align 8, !tbaa !17 ; 4 uses
-  store <2 x i32> %12, ptr %.0247258, align 1
+  %16 = load i32, ptr %i.a, align 4, !tbaa !17    ; 4 uses
+  store i32 %16, ptr %.0247258, align 1
+  %17 = getelementptr inbounds nuw i8, ptr %.0247258, i64 4
+  %18 = load i32, ptr %10, align 4, !tbaa !17     ; 4 uses
+  store i32 %18, ptr %17, align 1
   %i.d = getelementptr inbounds nuw i8, ptr %.0247258, i64 8 ; 2 uses
   %i.e = icmp samesign ugt i64 %.0.in262, 15
   br i1 %i.e, label %.lr.ph, label %._crit_edge, !llvm.loop !31
 
 ._crit_edge:                                      ; preds = %.lr.ph
   %.not257 = icmp eq i64 %.0, 0
-  %13 = extractelement <2 x i32> %12, i64 0       ; 2 uses
-  %14 = extractelement <2 x i32> %12, i64 1       ; 2 uses
   br i1 %.not257, label %bb.r, label %._crit_edge.thread
 
-._crit_edge.thread:                               ; preds = %bb.b, %._crit_edge
-  %.0.in.lcssa301 = phi i64 [ %.0, %._crit_edge ], [ %2, %bb.b ] ; 2 uses
-  %.0229.lcssa300 = phi i32 [ %14, %._crit_edge ], [ %8, %bb.b ] ; 5 uses
-  %.0231.lcssa299 = phi i32 [ %13, %._crit_edge ], [ %7, %bb.b ]
-  %.0239.lcssa298 = phi ptr [ %i.c, %._crit_edge ], [ %0, %bb.b ]
-  %.0247.lcssa297 = phi ptr [ %i.d, %._crit_edge ], [ %1, %bb.b ] ; 2 uses
+._crit_edge.thread:                               ; preds = %9, %._crit_edge
+  %.0.in.lcssa301 = phi i64 [ %.0, %._crit_edge ], [ %2, %9 ] ; 2 uses
+  %.0229.lcssa300 = phi i32 [ %18, %._crit_edge ], [ %8, %9 ] ; 5 uses
+  %.0231.lcssa299 = phi i32 [ %16, %._crit_edge ], [ %6, %9 ]
+  %.0239.lcssa298 = phi ptr [ %i.c, %._crit_edge ], [ %0, %9 ]
+  %.0247.lcssa297 = phi ptr [ %i.d, %._crit_edge ], [ %1, %9 ] ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %.0239.lcssa298, i64 %.0.in.lcssa301 ; 7 uses
   switch i64 %.0.in.lcssa301, label %default.unreachable [
     i64 1, label %bb.i
@@ -328,59 +338,67 @@ bb.i:                                             ; preds = %bb.h, %._crit_edge.
   %i.ak = zext i8 %i.aj to i32
   %i.al = or i32 %.2237, %i.ak
   %i.am = xor i32 %i.al, %.0231.lcssa299
-  store i32 %i.am, ptr %i.a, align 8, !tbaa !17
+  store i32 %i.am, ptr %i.a, align 4, !tbaa !17
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
   store i32 %.6, ptr %i.an, align 4, !tbaa !17
   call fastcc void @RC2_encrypt(ptr noundef %i.a, ptr noundef %3)
-  %i.ao = load i32, ptr %i.a, align 8, !tbaa !17  ; 2 uses
+  %i.ao = load i32, ptr %i.a, align 4, !tbaa !17  ; 2 uses
   store i32 %i.ao, ptr %.0247.lcssa297, align 1
   %i.ap = getelementptr inbounds nuw i8, ptr %.0247.lcssa297, i64 4
   %i.aq = load i32, ptr %i.an, align 4, !tbaa !17 ; 2 uses
   store i32 %i.aq, ptr %i.ap, align 1
   br label %bb.r
 
-bb.j:                                             ; preds = %bb.a
-  %15 = extractelement <2 x i32> %6, i64 0
-  %16 = extractelement <2 x i32> %6, i64 1
-  br i1 %i.b, label %.lr.ph273, label %._crit_edge274.thread
+19:                                               ; preds = %bb.a
+  br i1 %i.b, label %bb.j, label %._crit_edge274.thread
+
+bb.j:                                             ; preds = %19
+  %20 = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
+  br label %.lr.ph273
 
 .lr.ph273:                                        ; preds = %bb.j, %.lr.ph273
-  %.1.in271 = phi i64 [ %.1, %.lr.ph273 ], [ %2, %bb.j ] ; 2 uses
-  %.8268 = phi ptr [ %i.ar, %.lr.ph273 ], [ %0, %bb.j ] ; 2 uses
-  %.1248267 = phi ptr [ %i.as, %.lr.ph273 ], [ %1, %bb.j ] ; 2 uses
-  %17 = phi <2 x i32> [ %18, %.lr.ph273 ], [ %6, %bb.j ]
+  %.1.in271 = phi i64 [ %2, %bb.j ], [ %.1, %.lr.ph273 ] ; 2 uses
+  %.0225270 = phi i32 [ %8, %bb.j ], [ %22, %.lr.ph273 ]
+  %.0227269 = phi i32 [ %6, %bb.j ], [ %21, %.lr.ph273 ]
+  %.8268 = phi ptr [ %0, %bb.j ], [ %23, %.lr.ph273 ] ; 3 uses
+  %.1248267 = phi ptr [ %1, %bb.j ], [ %i.as, %.lr.ph273 ] ; 3 uses
   %.1 = add nsw i64 %.1.in271, -8                 ; 3 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %.8268, i64 8 ; 2 uses
-  %18 = load <2 x i32>, ptr %.8268, align 1       ; 4 uses
-  store <2 x i32> %18, ptr %i.a, align 8, !tbaa !17
+  %21 = load i32, ptr %.8268, align 1             ; 4 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %.8268, i64 4
+  store i32 %21, ptr %i.a, align 4, !tbaa !17
+  %22 = load i32, ptr %i.ar, align 1              ; 4 uses
+  %23 = getelementptr inbounds nuw i8, ptr %.8268, i64 8 ; 2 uses
+  store i32 %22, ptr %20, align 4, !tbaa !17
   call fastcc void @RC2_decrypt(ptr noundef %i.a, ptr noundef %3)
-  %19 = load <2 x i32>, ptr %i.a, align 8, !tbaa !17
-  %20 = xor <2 x i32> %19, %17
-  store <2 x i32> %20, ptr %.1248267, align 1
+  %24 = load i32, ptr %i.a, align 4, !tbaa !17
+  %25 = xor i32 %24, %.0227269
+  %26 = load i32, ptr %20, align 4, !tbaa !17
+  %27 = xor i32 %26, %.0225270
+  store i32 %25, ptr %.1248267, align 1
+  %28 = getelementptr inbounds nuw i8, ptr %.1248267, i64 4
+  store i32 %27, ptr %28, align 1
   %i.as = getelementptr inbounds nuw i8, ptr %.1248267, i64 8 ; 2 uses
   %i.at = icmp samesign ugt i64 %.1.in271, 15
   br i1 %i.at, label %.lr.ph273, label %._crit_edge274, !llvm.loop !32
 
 ._crit_edge274:                                   ; preds = %.lr.ph273
   %.not256 = icmp eq i64 %.1, 0
-  %21 = extractelement <2 x i32> %18, i64 0       ; 2 uses
-  %22 = extractelement <2 x i32> %18, i64 1       ; 2 uses
   br i1 %.not256, label %bb.r, label %._crit_edge274.thread
 
-._crit_edge274.thread:                            ; preds = %bb.j, %._crit_edge274
-  %.1.in.lcssa312 = phi i64 [ %.1, %._crit_edge274 ], [ %2, %bb.j ] ; 2 uses
-  %.0225.lcssa311 = phi i32 [ %22, %._crit_edge274 ], [ %16, %bb.j ]
-  %.0227.lcssa310 = phi i32 [ %21, %._crit_edge274 ], [ %15, %bb.j ]
-  %.8.lcssa309 = phi ptr [ %i.ar, %._crit_edge274 ], [ %0, %bb.j ] ; 2 uses
-  %.1248.lcssa308 = phi ptr [ %i.as, %._crit_edge274 ], [ %1, %bb.j ]
+._crit_edge274.thread:                            ; preds = %19, %._crit_edge274
+  %.1.in.lcssa312 = phi i64 [ %.1, %._crit_edge274 ], [ %2, %19 ] ; 2 uses
+  %.0225.lcssa311 = phi i32 [ %22, %._crit_edge274 ], [ %8, %19 ]
+  %.0227.lcssa310 = phi i32 [ %21, %._crit_edge274 ], [ %6, %19 ]
+  %.8.lcssa309 = phi ptr [ %23, %._crit_edge274 ], [ %0, %19 ] ; 2 uses
+  %.1248.lcssa308 = phi ptr [ %i.as, %._crit_edge274 ], [ %1, %19 ]
   %i.au = load i32, ptr %.8.lcssa309, align 1     ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.8.lcssa309, i64 4
-  store i32 %i.au, ptr %i.a, align 8, !tbaa !17
+  store i32 %i.au, ptr %i.a, align 4, !tbaa !17
   %i.aw = load i32, ptr %i.av, align 1            ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.a, i64 4 ; 2 uses
   store i32 %i.aw, ptr %i.ax, align 4, !tbaa !17
   call fastcc void @RC2_decrypt(ptr noundef %i.a, ptr noundef %3)
-  %i.ay = load i32, ptr %i.a, align 8, !tbaa !17
+  %i.ay = load i32, ptr %i.a, align 4, !tbaa !17
   %i.az = xor i32 %i.ay, %.0227.lcssa310          ; 4 uses
   %i.ba = load i32, ptr %i.ax, align 4, !tbaa !17
   %i.bb = xor i32 %i.ba, %.0225.lcssa311          ; 3 uses
@@ -449,11 +467,10 @@ bb.q:                                             ; preds = %._crit_edge274.thre
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %._crit_edge274, %bb.i, %._crit_edge
-  %.1228.sink = phi i32 [ %13, %._crit_edge ], [ %i.ao, %bb.i ], [ %i.au, %bb.q ], [ %21, %._crit_edge274 ]
-  %.1226.sink = phi i32 [ %14, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.aw, %bb.q ], [ %22, %._crit_edge274 ]
-  %23 = getelementptr inbounds nuw i8, ptr %4, i64 4
+  %.1228.sink = phi i32 [ %16, %._crit_edge ], [ %i.ao, %bb.i ], [ %i.au, %bb.q ], [ %21, %._crit_edge274 ]
+  %.1226.sink = phi i32 [ %18, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.aw, %bb.q ], [ %22, %._crit_edge274 ]
   store i32 %.1228.sink, ptr %4, align 1
-  store i32 %.1226.sink, ptr %23, align 1
+  store i32 %.1226.sink, ptr %7, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret void
 }

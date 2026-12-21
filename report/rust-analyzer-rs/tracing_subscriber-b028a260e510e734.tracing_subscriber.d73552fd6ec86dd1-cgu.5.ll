@@ -204,11 +204,11 @@ bb.d:                                             ; preds = %_RNvYNCNKNvNtCsaMQb
   tail call void @llvm.experimental.noalias.scope.decl(metadata !117)
   %i.n = load i64, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, align 8, !range !10, !alias.scope !118, !noalias !115, !noundef !6
   %i.o = trunc nuw i64 %i.n to i1
-  %.val.i.i.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !118, !noalias !115, !nonnull !6, !noundef !6 ; 3 uses
-  %.val1.i.i.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 16), align 8, !alias.scope !118, !noalias !115 ; 3 uses
+  %1 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !118, !noalias !115 ; 3 uses
   br i1 %i.o, label %bb.e, label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 bb.e:                                             ; preds = %bb.d
+  %.val.i.i.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !118, !noalias !115, !nonnull !6, !noundef !6
   %i.p = atomicrmw add ptr %.val.i.i.i.i, i64 1 monotonic, align 8, !noalias !119
   %i.q = icmp slt i64 %i.p, 0
   br i1 %i.q, label %bb.f, label %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i
@@ -218,7 +218,8 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i: ; preds = %bb.e
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1.i.i.i.i) ]
+  %2 = extractelement <2 x ptr> %1, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %2) ]
   br label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 bb.g:                                             ; preds = %_RNvYNCNKNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher13CURRENT_STATE00INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTINtNtB1c_6option6OptionQIB1R_NtB8_5StateEEEE9call_onceCsity1gTxgZvF_18tracing_subscriber.exit.thread.i
@@ -257,17 +258,16 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k, %bb.j
   %i.z = phi i64 [ %i.w, %bb.j ], [ %.pre.i.i, %bb.k ]
-  %.sroa.0.0.i.i6.i.i = phi ptr [ %i.v, %bb.j ], [ %_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH._RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE.i.i.i.i, %bb.k ] ; 2 uses
+  %.sroa.0.0.i.i6.i.i = phi ptr [ %i.v, %bb.j ], [ %_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH._RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE.i.i.i.i, %bb.k ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !124)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !125)
   %i.aa = trunc nuw i64 %i.z to i1
-  %1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i6.i.i, i64 8
-  %.val.i.i7.i.i = load ptr, ptr %1, align 8, !alias.scope !123, !noalias !115, !nonnull !6, !noundef !6 ; 2 uses
-  %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i6.i.i, i64 16
-  %.val1.i.i8.i.i = load ptr, ptr %i.ab, align 8, !alias.scope !123, !noalias !115 ; 2 uses
+  %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i6.i.i, i64 8 ; 2 uses
+  %3 = load <2 x ptr>, ptr %i.ab, align 8, !alias.scope !123, !noalias !115 ; 2 uses
   br i1 %i.aa, label %bb.m, label %bb.o
 
 bb.m:                                             ; preds = %bb.l
+  %.val.i.i7.i.i = load ptr, ptr %i.ab, align 8, !alias.scope !123, !noalias !115, !nonnull !6, !noundef !6
   %i.ac = atomicrmw add ptr %.val.i.i7.i.i, i64 1 monotonic, align 8, !noalias !126
   %i.ad = icmp slt i64 %i.ac, 0
   br i1 %i.ad, label %bb.n, label %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i12.i.i
@@ -277,7 +277,8 @@ bb.n:                                             ; preds = %bb.m
   unreachable
 
 _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i12.i.i: ; preds = %bb.m
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1.i.i8.i.i) ]
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   br label %bb.o
 
 bb.o:                                             ; preds = %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i12.i.i, %bb.l
@@ -293,11 +294,11 @@ bb.o:                                             ; preds = %_RNvXsu_NtCsbSS6DM8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !128)
   %i.ag = load i64, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH, align 8, !range !10, !alias.scope !129, !noundef !6
   %i.ah = trunc nuw i64 %i.ag to i1
-  %.val.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH, i64 8), align 8, !alias.scope !129, !nonnull !6, !noundef !6 ; 3 uses
-  %.val1.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH, i64 16), align 8, !alias.scope !129 ; 3 uses
+  %5 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH, i64 8), align 8, !alias.scope !129 ; 3 uses
   br i1 %i.ah, label %bb.p, label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 bb.p:                                             ; preds = %.split2
+  %.val.i.i = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher15GLOBAL_DISPATCH, i64 8), align 8, !alias.scope !129, !nonnull !6, !noundef !6
   %i.ai = atomicrmw add ptr %.val.i.i, i64 1 monotonic, align 8, !noalias !130
   %i.aj = icmp slt i64 %i.ai, 0
   br i1 %i.aj, label %bb.q, label %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i
@@ -307,7 +308,8 @@ bb.q:                                             ; preds = %bb.p
   unreachable
 
 _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i: ; preds = %bb.p
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1.i.i) ]
+  %6 = extractelement <2 x ptr> %5, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %6) ]
   br label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 .split:                                           ; preds = %bb.b
@@ -315,11 +317,11 @@ _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10
   tail call void @llvm.experimental.noalias.scope.decl(metadata !132)
   %i.ak = load i64, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, align 8, !range !10, !alias.scope !133, !noundef !6
   %i.al = trunc nuw i64 %i.ak to i1
-  %.val.i.i3 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !133, !nonnull !6, !noundef !6 ; 3 uses
-  %.val1.i.i4 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 16), align 8, !alias.scope !133 ; 3 uses
+  %7 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !133 ; 3 uses
   br i1 %i.al, label %bb.r, label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 bb.r:                                             ; preds = %.split
+  %.val.i.i3 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !133, !nonnull !6, !noundef !6
   %i.am = atomicrmw add ptr %.val.i.i3, i64 1 monotonic, align 8, !noalias !134
   %i.an = icmp slt i64 %i.am, 0
   br i1 %i.an, label %bb.s, label %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8
@@ -329,18 +331,16 @@ bb.s:                                             ; preds = %bb.r
   unreachable
 
 _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8: ; preds = %bb.r
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1.i.i4) ]
+  %8 = extractelement <2 x ptr> %7, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %8) ]
   br label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 _RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16: ; preds = %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8, %.split, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i, %.split2, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i, %bb.o, %bb.d, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15, %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit
   %.sroa.0.0.ph.sink = phi i64 [ 0, %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit ], [ 0, %.split2 ], [ 0, %bb.d ], [ 1, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15 ], [ 1, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i ], [ %.sroa.0.0.i.i9.i.i, %bb.o ], [ 1, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i ], [ 1, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8 ], [ 0, %.split ]
-  %.sroa.6.0.ph.sink = phi ptr [ %.val.i.i10, %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit ], [ %.val.i.i, %.split2 ], [ %.val.i.i.i.i, %bb.d ], [ %.val.i.i10, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15 ], [ %.val.i.i.i.i, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i ], [ %.val.i.i7.i.i, %bb.o ], [ %.val.i.i, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i ], [ %.val.i.i3, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8 ], [ %.val.i.i3, %.split ]
-  %.sroa.7.0.ph.sink = phi ptr [ %.val1.i.i11, %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit ], [ %.val1.i.i, %.split2 ], [ %.val1.i.i.i.i, %bb.d ], [ %.val1.i.i11, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15 ], [ %.val1.i.i.i.i, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i ], [ %.val1.i.i8.i.i, %bb.o ], [ %.val1.i.i, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i ], [ %.val1.i.i4, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8 ], [ %.val1.i.i4, %.split ]
+  %9 = phi <2 x ptr> [ %10, %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit ], [ %5, %.split2 ], [ %1, %bb.d ], [ %10, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15 ], [ %1, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i.i.i ], [ %3, %bb.o ], [ %5, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i ], [ %7, %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i8 ], [ %7, %.split ]
   store i64 %.sroa.0.0.ph.sink, ptr %0, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.6.0.ph.sink, ptr %.sroa.6.0..sroa_idx, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.7.0.ph.sink, ptr %.sroa.7.0..sroa_idx, align 8
+  store <2 x ptr> %9, ptr %.sroa.6.0..sroa_idx, align 8
   ret void
 
 _RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit: ; preds = %_RNvYNCNKNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher13CURRENT_STATE00INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTINtNtB1c_6option6OptionQIB1R_NtB8_5StateEEEE9call_onceCsity1gTxgZvF_18tracing_subscriber.exit.i
@@ -348,11 +348,11 @@ _RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12t
   tail call void @llvm.experimental.noalias.scope.decl(metadata !136)
   %i.ao = load i64, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, align 8, !range !10, !alias.scope !137, !noundef !6
   %i.ap = trunc nuw i64 %i.ao to i1
-  %.val.i.i10 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !137, !nonnull !6, !noundef !6 ; 3 uses
-  %.val1.i.i11 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 16), align 8, !alias.scope !137 ; 3 uses
+  %10 = load <2 x ptr>, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !137 ; 3 uses
   br i1 %i.ap, label %bb.t, label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 
 bb.t:                                             ; preds = %_RINvMs2_NtNtCscAsMj0W7j8b_3std6thread5localINtB6_8LocalKeyNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher5StateE8try_withNCINvBW_11get_defaultNtBW_8DispatchNvYB2d_NtNtCshzWfHUSfYae_4core5clone5Clone5cloneE0B2d_ECsity1gTxgZvF_18tracing_subscriber.exit
+  %.val.i.i10 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtCsaMQbKjKCVRW_12tracing_core10dispatcher4NONE, i64 8), align 8, !alias.scope !137, !nonnull !6, !noundef !6
   %i.aq = atomicrmw add ptr %.val.i.i10, i64 1 monotonic, align 8, !noalias !138
   %i.ar = icmp slt i64 %i.aq, 0
   br i1 %i.ar, label %bb.u, label %_RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15
@@ -362,7 +362,8 @@ bb.u:                                             ; preds = %bb.t
   unreachable
 
 _RNvXsu_NtCsbSS6DM8SDEO_5alloc4syncINtB5_3ArcDNtNtCsaMQbKjKCVRW_12tracing_core10subscriber10SubscriberNtNtCshzWfHUSfYae_4core6marker4SyncNtB1D_4SendEL_ENtNtB1F_5clone5Clone5cloneCsity1gTxgZvF_18tracing_subscriber.exit.i.i15: ; preds = %bb.t
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1.i.i11) ]
+  %11 = extractelement <2 x ptr> %10, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %11) ]
   br label %_RNvYNvYNtNtCsaMQbKjKCVRW_12tracing_core10dispatcher8DispatchNtNtCshzWfHUSfYae_4core5clone5Clone5cloneINtNtNtB10_3ops8function5FnMutTRB5_EE8call_mutCsity1gTxgZvF_18tracing_subscriber.exit16
 }
 

@@ -205,10 +205,10 @@ bb.m:                                             ; preds = %bb.h
   br label %bb.q
 
 bb.n:                                             ; preds = %.noexc.i
-  %i.ar = getelementptr inbounds nuw [16 x i8], ptr %i.h, i64 %.sroa.013.0.i
-  %7 = load <2 x double>, ptr %i.ar, align 8, !noalias !2420 ; 3 uses
-  %8 = extractelement <2 x double> %7, i64 1      ; 2 uses
-  %9 = extractelement <2 x double> %7, i64 0      ; 2 uses
+  %i.ar = getelementptr inbounds nuw [16 x i8], ptr %i.h, i64 %.sroa.013.0.i ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
+  %8 = load double, ptr %7, align 8, !noalias !2420, !noundef !4 ; 2 uses
+  %9 = load double, ptr %i.ar, align 8, !noalias !2420, !noundef !4 ; 2 uses
   %i.as = add nuw nsw i64 %.sroa.013.0.i, 1       ; 2 uses
   %i.at = getelementptr inbounds nuw [24 x i8], ptr %i.al, i64 %i.as
   %i.au = getelementptr inbounds nuw i8, ptr %i.ad, i64 184
@@ -316,7 +316,7 @@ bb.t:                                             ; preds = %.thread, %bb.r
   br label %bb.bl
 
 ._crit_edge:                                      ; preds = %bb.bk, %bb.s
-  %i.ca = phi double [ %8, %bb.s ], [ %12, %bb.bk ] ; 2 uses
+  %i.ca = phi double [ %8, %bb.s ], [ %14, %bb.bk ] ; 2 uses
   %i.cb = phi double [ %9, %bb.s ], [ %13, %bb.bk ] ; 2 uses
   %.sroa.0.0 = phi i64 [ %.sroa.0.i.sroa.0.0.copyload, %bb.s ], [ %.sroa.0.i23.sroa.0.0.copyload, %bb.bk ]
   %.lcssa181 = phi i64 [ 0, %bb.s ], [ %i.dd, %bb.bk ] ; 2 uses
@@ -443,15 +443,14 @@ bb.ag:                                            ; preds = %bb.af
   unreachable
 
 bb.ah:                                            ; preds = %.lr.ph, %bb.bk
-  %.sroa.11.1 = phi double [ %8, %.lr.ph ], [ %12, %bb.bk ] ; 3 uses
-  %.sroa.9.1 = phi double [ %9, %.lr.ph ], [ %13, %bb.bk ] ; 3 uses
+  %.sroa.11.1 = phi double [ %8, %.lr.ph ], [ %14, %bb.bk ] ; 4 uses
+  %.sroa.9.1 = phi double [ %9, %.lr.ph ], [ %13, %bb.bk ] ; 4 uses
   %.sroa.0.1 = phi i64 [ %.sroa.0.i.sroa.0.0.copyload, %.lr.ph ], [ %.sroa.0.i23.sroa.0.0.copyload, %bb.bk ]
   %i.cy = phi ptr [ %i.bv, %.lr.ph ], [ %i.kx, %bb.bk ] ; 26 uses
   %i.cz = phi ptr [ %i.h, %.lr.ph ], [ %i.cy, %bb.bk ]
   %i.da = phi i64 [ %i.ac, %.lr.ph ], [ %i.dd, %bb.bk ]
   %i.db = phi ptr [ %i.ad, %.lr.ph ], [ %i.fz, %bb.bk ] ; 2 uses
   %i.dc = phi i1 [ %i.bx, %.lr.ph ], [ true, %bb.bk ]
-  %10 = phi <2 x double> [ %7, %.lr.ph ], [ %11, %bb.bk ]
   %i.dd = add i64 %i.da, 1                        ; 4 uses
   %i.de = getelementptr inbounds nuw i8, ptr %i.cz, i64 448
   %i.df = load i16, ptr %i.de, align 8, !noalias !2429 ; 4 uses
@@ -512,8 +511,10 @@ bb.an:                                            ; preds = %bb.am
   %i.dw = getelementptr inbounds nuw [16 x i8], ptr %i.cy, i64 %i.do
   %i.dx = shl nuw nsw i64 %i.dt, 4
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.dw, ptr nonnull align 8 %i.dv, i64 %i.dx, i1 false), !alias.scope !2438, !noalias !2439
-  %i.dy = getelementptr inbounds nuw [16 x i8], ptr %i.cy, i64 %i.dg
-  store <2 x double> %10, ptr %i.dy, align 8, !alias.scope !2438, !noalias !2439
+  %i.dy = getelementptr inbounds nuw [16 x i8], ptr %i.cy, i64 %i.dg ; 2 uses
+  store double %.sroa.9.1, ptr %i.dy, align 8, !alias.scope !2438, !noalias !2439
+  %10 = getelementptr inbounds nuw i8, ptr %i.dy, i64 8
+  store double %.sroa.11.1, ptr %10, align 8, !alias.scope !2438, !noalias !2439
   %i.dz = getelementptr inbounds nuw i8, ptr %i.cy, i64 456 ; 2 uses
   %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.dz, i64 %i.do
   %i.eb = getelementptr inbounds nuw [8 x i8], ptr %i.dz, i64 %i.dg
@@ -674,21 +675,19 @@ bb.av:                                            ; preds = %bb.at
 
 bb.aw:                                            ; preds = %.noexc.i26
   %i.gm = getelementptr inbounds nuw [16 x i8], ptr %i.cy, i64 %.sroa.06.0.i
-  %11 = load <2 x double>, ptr %i.gm, align 8, !noalias !2445 ; 4 uses
-  %12 = extractelement <2 x double> %11, i64 1    ; 2 uses
-  %13 = extractelement <2 x double> %11, i64 0    ; 2 uses
   %i.gn = add nuw nsw i64 %.sroa.06.0.i, 1        ; 2 uses
   %i.go = getelementptr inbounds nuw [24 x i8], ptr %i.gh, i64 %i.gn
   %i.gp = getelementptr inbounds nuw i8, ptr %i.fz, i64 184
   %i.gq = mul nuw nsw i64 %i.gf, 24
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.gp, ptr nonnull readonly align 8 %i.go, i64 %i.gq, i1 false), !alias.scope !2446, !noalias !2447
   %i.gr = getelementptr inbounds nuw [16 x i8], ptr %i.cy, i64 %i.gn
   %i.gs = shl nuw nsw i64 %i.gf, 4
+  %11 = trunc nuw nsw i64 %.sroa.06.0.i to i16
+  %12 = load <2 x double>, ptr %i.gm, align 8, !noalias !2445 ; 3 uses
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.gp, ptr nonnull readonly align 8 %i.go, i64 %i.gq, i1 false), !alias.scope !2446, !noalias !2447
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 dereferenceable(456) %i.fz, ptr nonnull readonly align 8 %i.gr, i64 %i.gs, i1 false), !alias.scope !2448, !noalias !2447
-  %14 = trunc nuw nsw i64 %.sroa.06.0.i to i16
-  store i16 %14, ptr %i.dh, align 2, !noalias !2445
+  store i16 %11, ptr %i.dh, align 2, !noalias !2445
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.b, ptr noundef nonnull align 8 dereferenceable(24) %i.a, i64 24, i1 false), !noalias !2449
-  store <2 x double> %11, ptr %i.bw, align 8, !alias.scope !2443, !noalias !2442
+  store <2 x double> %12, ptr %i.bw, align 8, !alias.scope !2443, !noalias !2442
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2445
   %i.gt = load i16, ptr %i.gb, align 2, !noalias !2442, !noundef !4 ; 3 uses
   %i.gu = zext i16 %i.gt to i64
@@ -967,6 +966,8 @@ bb.bk:                                            ; preds = %.loopexit
   %i.kw = getelementptr inbounds nuw i8, ptr %i.cy, i64 176
   %i.kx = load ptr, ptr %i.kw, align 8, !noalias !2429, !noundef !4 ; 2 uses
   %.not.i = icmp eq ptr %i.kx, null
+  %13 = extractelement <2 x double> %12, i64 0    ; 2 uses
+  %14 = extractelement <2 x double> %12, i64 1    ; 2 uses
   br i1 %.not.i, label %._crit_edge, label %bb.ah
 
 .loopexit76:                                      ; preds = %.loopexit, %.thread71

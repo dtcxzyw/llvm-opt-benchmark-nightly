@@ -202,7 +202,7 @@ bb.a:
   %.sroa.0.sroa.0.0.copyload = load i64, ptr %i.j, align 8
   %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 2 uses
   %i.k = load <4 x i32>, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8
-  %.sroa.0.sroa.4.0.copyload = load i32, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.0.sroa.4.0.copyload = load i32, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8
   %.sroa.0.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %.sroa.0.sroa.8.0.copyload = load ptr, ptr %.sroa.0.sroa.8.0..sroa_idx, align 8 ; 3 uses
   %.sroa.0.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 32
@@ -213,7 +213,7 @@ bb.a:
 
 .lr.ph.i.i.i:                                     ; preds = %bb.a
   %.sroa.4.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 2 uses
-  %.sroa.10.8..sroa.4.0..sroa_idx.i.sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 12
+  %.sroa.10.8..sroa.4.0..sroa_idx.i.sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   %i.l = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -224,9 +224,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.ae, %.lr.ph.i.i.i
-  %.sroa.5.0.copyload.i59.i.i.i = phi i32 [ %.sroa.0.sroa.4.0.copyload, %.lr.ph.i.i.i ], [ %7, %bb.ae ] ; 2 uses
   %.sroa.0.0.copyload.i58.i.i.i = phi i64 [ %.sroa.0.sroa.0.0.copyload, %.lr.ph.i.i.i ], [ %.sroa.02.0.copyload3, %bb.ae ] ; 2 uses
-  %i.p = phi <4 x i32> [ %i.k, %.lr.ph.i.i.i ], [ %i.ar, %bb.ae ] ; 5 uses
+  %i.p = phi <4 x i32> [ %i.k, %.lr.ph.i.i.i ], [ %i.ar, %bb.ae ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !1438
   call void @llvm.experimental.noalias.scope.decl(metadata !1439)
   call void @llvm.experimental.noalias.scope.decl(metadata !1440)
@@ -252,9 +251,10 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.v = add nuw i32 %i.t, 1
   store i32 %i.v, ptr %i.s, align 4, !noalias !1441
-  store i32 %.sroa.5.0.copyload.i59.i.i.i, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i, align 8, !alias.scope !1442, !noalias !1438
-  %5 = shufflevector <4 x i32> %i.p, <4 x i32> poison, <2 x i32> <i32 1, i32 2>
-  store <2 x i32> %5, ptr %.sroa.10.8..sroa.4.0..sroa_idx.i.sroa_idx.i.i.i.i, align 4, !alias.scope !1442, !noalias !1438
+  %5 = shufflevector <4 x i32> %i.p, <4 x i32> poison, <2 x i32> <i32 0, i32 1>
+  store <2 x i32> %5, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i, align 8, !alias.scope !1442, !noalias !1438
+  %6 = extractelement <4 x i32> %i.p, i64 2
+  store i32 %6, ptr %.sroa.10.8..sroa.4.0..sroa_idx.i.sroa_idx.i.i.i.i, align 8, !alias.scope !1442, !noalias !1438
   %i.w = ptrtoint ptr %.val.i.i.i.i.i to i64
   %i.x = insertelement <4 x i32> %i.p, i32 undef, i64 3
   br label %bb.q
@@ -264,10 +264,11 @@ bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !1441
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !1441
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !1441
-  %6 = trunc nuw i32 %.sroa.5.0.copyload.i59.i.i.i to i1
+  %7 = bitcast <4 x i32> %i.p to <128 x i1>
+  %8 = extractelement <128 x i1> %7, i64 0
   %i.y = extractelement <4 x i32> %i.p, i64 1     ; 2 uses
   %.not94.i.i.i.i.i = icmp ne i32 %i.y, 0
-  %.not9.not.i.i.i.i.i = select i1 %6, i1 %.not94.i.i.i.i.i, i1 false
+  %.not9.not.i.i.i.i.i = select i1 %8, i1 %.not94.i.i.i.i.i, i1 false
   br i1 %.not9.not.i.i.i.i.i, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
@@ -373,8 +374,7 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBG_9HirFileIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ItemEECs8Xq8PKFYOms_3hir.exit15.i.i.i.i.i, %bb.h, %bb.e
   %.sroa.02.0.copyload3 = phi i64 [ %.sroa.02.0.copyload3.pre, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBG_9HirFileIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ItemEECs8Xq8PKFYOms_3hir.exit15.i.i.i.i.i ], [ undef, %bb.h ], [ %i.w, %bb.e ] ; 3 uses
-  %i.ar = phi <4 x i32> [ %i.ak, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBG_9HirFileIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ItemEECs8Xq8PKFYOms_3hir.exit15.i.i.i.i.i ], [ <i32 2, i32 undef, i32 undef, i32 undef>, %bb.h ], [ %i.x, %bb.e ] ; 2 uses
-  %7 = extractelement <4 x i32> %i.ar, i64 0      ; 4 uses
+  %i.ar = phi <4 x i32> [ %i.ak, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBG_9HirFileIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ItemEECs8Xq8PKFYOms_3hir.exit15.i.i.i.i.i ], [ <i32 2, i32 undef, i32 undef, i32 undef>, %bb.h ], [ %i.x, %bb.e ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !1438
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !1445
   store i64 %.sroa.0.0.copyload.i58.i.i.i, ptr %i.i, align 8, !noalias !1445
@@ -546,7 +546,8 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtB1j_9HirFileIdINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEIB1f_B24_NtNtNtNtB33_3ast9generated5nodes4ExprEuINtNtNtBa_3ops12control_flow11ControlFlowTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtNtCsileJQcQObtj_7hir_def10expr_store5scope9ScopeDataEIB5k_NtNtB5T_3hir4ExprEEENCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_fors_0NCIB2_B3R_B6I_uB4D_NCB79_s0_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8find_map5checkB6I_B5i_NCB79_s1_0E0E0E0B7d_.exit.thread28.i.i.i.i, %_RNCINvNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map19filter_map_try_foldINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtB1j_9HirFileIdINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEEIB1f_B24_NtNtNtNtB33_3ast9generated5nodes4ExprEuINtNtNtBa_3ops12control_flow11ControlFlowTINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtNtCsileJQcQObtj_7hir_def10expr_store5scope9ScopeDataEIB5k_NtNtB5T_3hir4ExprEEENCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_fors_0NCIB2_B3R_B6I_uB4D_NCB79_s0_0NCINvNvNtNtNtB8_6traits8iterator8Iterator8find_map5checkB6I_B5i_NCB79_s1_0E0E0E0B7d_.exit.thread.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !1445
-  %.not.i.i.i.i = icmp eq i32 %7, 2
+  %9 = extractelement <4 x i32> %i.ar, i64 0
+  %.not.i.i.i.i = icmp eq i32 %9, 2
   br i1 %.not.i.i.i.i, label %.thread, label %bb.b
 
 .loopexit.split-lp.loopexit.split-lp:             ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtBG_9HirFileIdNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4ExprEECs8Xq8PKFYOms_3hir.exit17.sink.split.i.i.i.i.i.i.i, %_RNCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_for0B5_.exit.thread.i.i.i.i, %bb.aa
@@ -557,7 +558,8 @@ bb.ae:                                            ; preds = %_RNCINvNtNtNtCshzWf
 .body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp, %bb.s, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECs8Xq8PKFYOms_3hir.exit.sink.split.i.i.i.i.i.i.i.i.i, %bb.ab, %bb.ac
   %eh.lpad-body = phi { ptr, i32 } [ %i.aw, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9YieldExprECs8Xq8PKFYOms_3hir.exit.sink.split.i.i.i.i.i.i.i.i.i ], [ %i.aw, %bb.s ], [ %lpad.thr_comm.split-lp.i.i.i.i, %bb.ac ], [ %lpad.thr_comm.split-lp.i.i.i.i, %bb.ab ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
   %i.cc = inttoptr i64 %.sroa.02.0.copyload3 to ptr ; 3 uses
-  %i.cd = icmp eq i32 %7, 2
+  %10 = extractelement <4 x i32> %i.ar, i64 0
+  %i.cd = icmp eq i32 %10, 2
   br i1 %i.cd, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapIBC_INtNtBG_10take_while9TakeWhileINtNtNtBI_7sources10successors10SuccessorsINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtB2G_9HirFileIdINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEENCNvMsl_B2E_IB2C_B3r_RB3H_E21ancestors_with_macros0ENCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_for0ENCB66_s_0ENCB66_s0_0EEB6a_.exit, label %bb.af
 
 bb.af:                                            ; preds = %.body
@@ -597,7 +599,8 @@ bb.ai:                                            ; preds = %_RINvXs0_NtNtNtCshz
   %storemerge = phi i32 [ 1, %bb.ah ], [ 0, %_RINvXs0_NtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_mapINtB6_9FilterMapINtNtB8_10take_while9TakeWhileINtNtNtBa_7sources10successors10SuccessorsINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtB2q_9HirFileIdINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEENCNvMsl_B2o_IB2m_B3b_RB3r_E21ancestors_with_macros0ENCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_for0ENCB5Q_s_0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvB6_19filter_map_try_foldIB2m_B3b_NtNtNtNtB4a_3ast9generated5nodes4ExprEINtCsbq3eHDLgq0Z_8la_arena3IdxNtNtCsileJQcQObtj_7hir_def3hir4ExprEuINtNtNtBc_3ops12control_flow11ControlFlowTIB8M_NtNtNtB9j_10expr_store5scope9ScopeDataEB8L_EENCB5Q_s0_0NCINvNvB6P_8find_map5checkB8L_Bav_NCB5Q_s1_0E0E0B9Q_EB5U_.exit.thread20 ]
   store i32 %storemerge, ptr %0, align 4
   %i.cn = inttoptr i64 %.sroa.02.0.copyload3 to ptr ; 3 uses
-  %i.co = icmp eq i32 %7, 2
+  %11 = extractelement <4 x i32> %i.ar, i64 0
+  %i.co = icmp eq i32 %11, 2
   br i1 %i.co, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtB4_4iter8adapters10filter_map9FilterMapIBC_INtNtBG_10take_while9TakeWhileINtNtNtBI_7sources10successors10SuccessorsINtNtCs33K2ylI4knu_10hir_expand5files13InFileWrapperNtB2G_9HirFileIdINtNtCs9GitHPCrz2Q_5rowan3api10SyntaxNodeNtNtCsjJXvCMGntp8_6syntax11syntax_node12RustLanguageEENCNvMsl_B2E_IB2C_B3r_RB3H_E21ancestors_with_macros0ENCNvNtCs8Xq8PKFYOms_3hir15source_analyzer9scope_for0ENCB66_s_0ENCB66_s0_0EEB6a_.exit12, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai

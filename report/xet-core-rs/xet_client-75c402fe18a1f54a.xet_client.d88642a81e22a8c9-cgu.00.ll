@@ -205,7 +205,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsG258MDvU3F_3std11collections4
 define internal void @_RNCNvXsm_NtNtNtCsiAynQAjgDuT_10xet_client10cas_client10simulation12local_clientNtB7_11LocalClientNtNtB9_17deletion_controls25DeletionControlableClient21list_shards_with_tags0Bd_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([40 x i8]) align 8 captures(none) dereferenceable(40) %0, ptr nofree noundef nonnull align 8 captures(none) %1, ptr noalias nofree readnone align 8 captures(none) %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 2 uses
-  %i.b = alloca [40 x i8], align 8                ; 8 uses
+  %i.b = alloca [40 x i8], align 8                ; 9 uses
   %i.c = alloca [24 x i8], align 8                ; 14 uses
   %i.d = alloca [32 x i8], align 8                ; 11 uses
   %i.e = alloca [40 x i8], align 8                ; 10 uses
@@ -290,6 +290,7 @@ _RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtCs31YAwBA1Al
   %i.t = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.865.sroa.8.0..sroa_idx74 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.865.sroa.9.0..sroa_idx77 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  %.sroa.865.sroa.10.0..sroa_idx80 = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   br label %_RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsiAynQAjgDuT_10xet_client.exit
 
 _RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsiAynQAjgDuT_10xet_client.exit: ; preds = %_RNvXs4_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEENtNtNtNtCskKLDkoKarTP_4core4iter6traits8iterator8Iterator4nextCsiAynQAjgDuT_10xet_client.exit.lr.ph, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsG258MDvU3F_3std4path7PathBufECsiAynQAjgDuT_10xet_client.exit
@@ -366,7 +367,8 @@ bb.k:                                             ; preds = %bb.j
   %.not.i16 = icmp eq i64 %i.y, -1
   %.sroa.865.sroa.0.0.copyload72 = load i64, ptr %i.t, align 8, !alias.scope !3119 ; 2 uses
   %.sroa.865.sroa.8.0.copyload75 = load ptr, ptr %.sroa.865.sroa.8.0..sroa_idx74, align 8, !alias.scope !3119 ; 2 uses
-  %3 = load <2 x i64>, ptr %.sroa.865.sroa.9.0..sroa_idx77, align 8, !alias.scope !3119 ; 3 uses
+  %.sroa.865.sroa.9.0.copyload78 = load i64, ptr %.sroa.865.sroa.9.0..sroa_idx77, align 8, !alias.scope !3119 ; 2 uses
+  %.sroa.865.sroa.10.0.copyload81 = load i64, ptr %.sroa.865.sroa.10.0..sroa_idx80, align 8, !alias.scope !3119 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br i1 %.not.i16, label %bb.l, label %bb.s
 
@@ -387,14 +389,16 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.l, %bb.m
   %i.ad = load ptr, ptr %i.k, align 8, !alias.scope !3120, !nonnull !20, !noundef !20
-  %i.ae = getelementptr inbounds nuw [64 x i8], ptr %i.ad, i64 %i.z ; 4 uses
+  %i.ae = getelementptr inbounds nuw [64 x i8], ptr %i.ad, i64 %i.z ; 5 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ae, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
-  %.sroa.587.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ae, i64 32
-  store i64 %.sroa.865.sroa.0.0.copyload72, ptr %.sroa.587.0..sroa_idx.a, align 8
-  %.sroa.688.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 40
-  store ptr %.sroa.865.sroa.8.0.copyload75, ptr %.sroa.688.0..sroa_idx, align 8
-  %.sroa.789.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 48
-  store <2 x i64> %3, ptr %.sroa.789.0..sroa_idx, align 8
+  %.sroa.587.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 32
+  store i64 %.sroa.865.sroa.0.0.copyload72, ptr %.sroa.587.0..sroa_idx, align 8
+  %.sroa.587.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ae, i64 40
+  store ptr %.sroa.865.sroa.8.0.copyload75, ptr %.sroa.587.0..sroa_idx.a, align 8
+  %.sroa.688.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 48
+  store i64 %.sroa.865.sroa.9.0.copyload78, ptr %.sroa.688.0..sroa_idx, align 8
+  %.sroa.789.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 56
+  store i64 %.sroa.865.sroa.10.0.copyload81, ptr %.sroa.789.0..sroa_idx, align 8
   %i.af = add i64 %i.z, 1
   store i64 %i.af, ptr %i.l, align 8, !alias.scope !3120
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsiAynQAjgDuT_10xet_client(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c)
@@ -466,15 +470,13 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsG258MDvU3F_3std4path7PathBufECsiAy
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsG258MDvU3F_3std4path7PathBufECsiAynQAjgDuT_10xet_client.exit23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %4 = extractelement <2 x i64> %3, i64 0
-  %5 = extractelement <2 x i64> %3, i64 1
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.aa, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25
-  %.sroa.4.sroa.5.1 = phi i64 [ %4, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.840.sroa.9.0.copyload52, %bb.aa ]
+  %.sroa.4.sroa.5.1 = phi i64 [ %.sroa.865.sroa.9.0.copyload78, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.840.sroa.9.0.copyload52, %bb.aa ]
   %.sroa.4.sroa.4.1 = phi ptr [ %.sroa.865.sroa.8.0.copyload75, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.840.sroa.8.0.copyload50, %bb.aa ]
   %.sroa.4.sroa.0.1 = phi i64 [ %.sroa.865.sroa.0.0.copyload72, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.840.sroa.0.0.copyload48, %bb.aa ]
-  %.sroa.5.1 = phi i64 [ %5, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.10.0.copyload43, %bb.aa ]
+  %.sroa.5.1 = phi i64 [ %.sroa.865.sroa.10.0.copyload81, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %.sroa.10.0.copyload43, %bb.aa ]
   %.sroa.0.1 = phi i64 [ %i.y, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashNtNtCsG258MDvU3F_3std4path7PathBufEEECsiAynQAjgDuT_10xet_client.exit25 ], [ %i.n, %bb.aa ]
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecTNtNtNtCs31YAwBA1AlL_19xet_core_structures10merklehash9data_hash8DataHashAhj20_EENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsiAynQAjgDuT_10xet_client(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.f)
           to label %bb.x unwind label %bb.w

@@ -142,7 +142,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %i.bk = phi i32 [ %.pre103.i, %bb.n ], [ %i.bb, %bb.m ] ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 5 uses
   store i32 1, ptr %i.bl, align 8, !tbaa !40
-  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 308 ; 4 uses
+  %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 308 ; 6 uses
   store i32 1, ptr %i.bm, align 4, !tbaa !41
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 2 uses
   %i.bo = icmp sgt i32 %i.bk, 0
@@ -154,18 +154,19 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i.preheader, %bb.r
   %i.bq = phi i32 [ %i.ca, %bb.r ], [ %i.bk, %.lr.ph.i.preheader ]
-  %.096.i = phi ptr [ %i.cc, %bb.r ], [ %i.bp, %.lr.ph.i.preheader ] ; 3 uses
-  %.08595.i.a = phi i32 [ %i.cb, %bb.r ], [ 0, %.lr.ph.i.preheader ]
-  %2 = phi <2 x i32> [ %6, %bb.r ], [ splat (i32 1), %.lr.ph.i.preheader ]
+  %2 = phi i32 [ %7, %bb.r ], [ 1, %.lr.ph.i.preheader ]
+  %.08595.i.a = phi i32 [ %..i, %bb.r ], [ 1, %.lr.ph.i.preheader ]
+  %.096.i = phi ptr [ %i.cc, %bb.r ], [ %i.bp, %.lr.ph.i.preheader ] ; 4 uses
+  %.08595.i = phi i32 [ %i.cb, %bb.r ], [ 0, %.lr.ph.i.preheader ]
   %i.br = getelementptr inbounds nuw i8, ptr %.096.i, i64 8 ; 2 uses
-  %i.bs = load i32, ptr %i.br, align 8, !tbaa !44
+  %i.bs = load i32, ptr %i.br, align 8, !tbaa !44 ; 2 uses
   %i.bt = add i32 %i.bs, -5
   %or.cond.i = icmp ult i32 %i.bt, -4
   br i1 %or.cond.i, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %.lr.ph.i
   %i.bu = getelementptr inbounds nuw i8, ptr %.096.i, i64 12
-  %i.bv = load i32, ptr %i.bu, align 4, !tbaa !45
+  %i.bv = load i32, ptr %i.bu, align 4, !tbaa !45 ; 2 uses
   %i.bw = add i32 %i.bv, -5
   %or.cond94.i = icmp ult i32 %i.bw, -4
   br i1 %or.cond94.i, label %bb.q, label %bb.r
@@ -176,24 +177,31 @@ bb.q:                                             ; preds = %bb.p, %.lr.ph.i
   store i32 16, ptr %i.by, align 8, !tbaa !37
   %i.bz = load ptr, ptr %i.bx, align 8, !tbaa !38
   tail call void %i.bz(ptr noundef nonnull %0) #5, !inline_history !67
-  %3 = load <2 x i32>, ptr %i.bl, align 8, !tbaa !7
+  %.pre104.i = load i32, ptr %i.bl, align 8, !tbaa !40
+  %.pre105.i = load i32, ptr %i.br, align 8, !tbaa !44
+  %.pre106.i = load i32, ptr %i.bm, align 4, !tbaa !41
+  %.phi.trans.insert107.i = getelementptr inbounds nuw i8, ptr %.096.i, i64 12
+  %.pre108.i = load i32, ptr %.phi.trans.insert107.i, align 4, !tbaa !45
   %.pre109.i = load i32, ptr %i.ba, align 4, !tbaa !32
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
   %i.ca = phi i32 [ %i.bq, %bb.p ], [ %.pre109.i, %bb.q ] ; 3 uses
-  %4 = phi <2 x i32> [ %2, %bb.p ], [ %3, %bb.q ]
-  %5 = load <2 x i32>, ptr %i.br, align 8, !tbaa !7
-  %6 = tail call <2 x i32> @llvm.smax.v2i32(<2 x i32> %4, <2 x i32> %5) ; 3 uses
-  store <2 x i32> %6, ptr %i.bl, align 8, !tbaa !7
-  %i.cb = add nuw nsw i32 %.08595.i.a, 1          ; 2 uses
+  %3 = phi i32 [ %i.bv, %bb.p ], [ %.pre108.i, %bb.q ]
+  %4 = phi i32 [ %2, %bb.p ], [ %.pre106.i, %bb.q ]
+  %5 = phi i32 [ %i.bs, %bb.p ], [ %.pre105.i, %bb.q ]
+  %6 = phi i32 [ %.08595.i.a, %bb.p ], [ %.pre104.i, %bb.q ]
+  %..i = tail call i32 @llvm.smax.i32(i32 %6, i32 %5) ; 2 uses
+  store i32 %..i, ptr %i.bl, align 8, !tbaa !40
+  %7 = tail call i32 @llvm.smax.i32(i32 %4, i32 %3) ; 3 uses
+  store i32 %7, ptr %i.bm, align 4, !tbaa !41
+  %i.cb = add nuw nsw i32 %.08595.i, 1            ; 2 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %.096.i, i64 96
   %i.cd = icmp slt i32 %i.cb, %i.ca
   br i1 %i.cd, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !68
 
 ._crit_edge.i:                                    ; preds = %bb.r
   %i.ce = icmp sgt i32 %i.ca, 0
-  %7 = extractelement <2 x i32> %6, i64 1
   br i1 %i.ce, label %.lr.ph100.i.preheader, label %initial_setup.exit
 
 .lr.ph100.i.preheader:                            ; preds = %._crit_edge.i
@@ -596,11 +604,11 @@ declare i64 @jdiv_round_up(i64 noundef, i64 noundef) local_unnamed_addr #2
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #3
 
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #3
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #3
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

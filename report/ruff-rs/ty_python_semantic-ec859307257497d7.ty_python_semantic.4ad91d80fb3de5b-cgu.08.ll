@@ -205,10 +205,10 @@ bb.a:
   %i.a = alloca [56 x i8], align 8                ; 4 uses
   %i.b = alloca [16 x i8], align 4                ; 4 uses
   %i.c = alloca [16 x i8], align 4                ; 4 uses
-  %i.d = alloca [56 x i8], align 8                ; 10 uses
+  %i.d = alloca [56 x i8], align 8                ; 13 uses
   %i.e = alloca [56 x i8], align 8                ; 7 uses
   %i.f = alloca [16 x i8], align 4                ; 4 uses
-  %i.g = alloca [48 x i8], align 8                ; 12 uses
+  %i.g = alloca [48 x i8], align 8                ; 15 uses
   %i.h = alloca [16 x i8], align 4                ; 4 uses
   %i.i = alloca [32 x i8], align 4                ; 4 uses
   %i.j = alloca [32 x i8], align 4                ; 7 uses
@@ -226,7 +226,7 @@ bb.a:
   %i.v = alloca [16 x i8], align 4                ; 4 uses
   %i.w = alloca [16 x i8], align 4                ; 4 uses
   %i.x = alloca [16 x i8], align 4                ; 4 uses
-  %i.y = alloca [64 x i8], align 8                ; 14 uses
+  %i.y = alloca [64 x i8], align 8                ; 17 uses
   %.sroa.6529.sroa.13 = alloca [12 x i8], align 8 ; 7 uses
   %.sroa.7526.sroa.10 = alloca [12 x i8], align 8 ; 7 uses
   %.sroa.13 = alloca [12 x i8], align 8           ; 7 uses
@@ -629,21 +629,30 @@ _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_pyth
   %.sroa.7622.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   %.sroa.8623.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 32
   %.sroa.10625.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 52
+  %.sroa.11626.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 53
+  %.sroa.12627.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 54
+  %.sroa.13628.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.y, i64 55
   %.sroa.6529.sroa.7.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.sroa.6529.sroa.9.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %.sroa.6529.sroa.11.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 32
   %.sroa.6529.sroa.13.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 40
   %.sroa.6529.sroa.15.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 52
+  %.sroa.6529.sroa.17.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 53
+  %.sroa.6529.sroa.19.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 54
+  %.sroa.6529.sroa.21.0..sroa.6529.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 55
   br label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit
 
 _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit: ; preds = %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph, %bb.aq
+  %.sroa.17.0 = phi i8 [ undef, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.21.0.copyload, %bb.aq ]
+  %.sroa.16.0 = phi i8 [ 1, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.19.0.copyload, %bb.aq ]
+  %.sroa.15.0 = phi i8 [ 0, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.17.0.copyload, %bb.aq ]
+  %.sroa.14.0756 = phi i8 [ 1, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.15.0.copyload, %bb.aq ]
   %.sroa.12.0 = phi ptr [ %2, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.11.0.copyload, %bb.aq ]
   %.sroa.11.0 = phi ptr [ %1, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.9.0.copyload, %bb.aq ]
   %.sroa.10.0 = phi i64 [ 0, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.7.0.copyload, %bb.aq ]
   %.sroa.7.0755 = phi ptr [ inttoptr (i64 8 to ptr), %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.6529.sroa.0.0.copyload, %bb.aq ]
   %.sroa.0.0 = phi i64 [ 0, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %.sroa.0528.0.copyload, %bb.aq ]
   %.sroa.0418.0603 = phi ptr [ %i.io, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %i.iu, %bb.aq ] ; 3 uses
-  %6 = phi <4 x i8> [ <i8 1, i8 0, i8 1, i8 undef>, %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit.lr.ph ], [ %8, %bb.aq ]
   %i.iu = getelementptr inbounds nuw i8, ptr %.sroa.0418.0603, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7526.sroa.10)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6529.sroa.13)
@@ -654,7 +663,10 @@ _RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_pyth
   store i64 %.sroa.10.0, ptr %.sroa.6.0..sroa_idx, align 8, !noalias !15246
   store ptr %.sroa.11.0, ptr %.sroa.7622.0..sroa_idx, align 8, !noalias !15246
   store ptr %.sroa.12.0, ptr %.sroa.8623.0..sroa_idx, align 8, !noalias !15246
-  store <4 x i8> %6, ptr %.sroa.10625.0..sroa_idx, align 4, !noalias !15246
+  store i8 %.sroa.14.0756, ptr %.sroa.10625.0..sroa_idx, align 4, !noalias !15246
+  store i8 %.sroa.15.0, ptr %.sroa.11626.0..sroa_idx, align 1, !noalias !15246
+  store i8 %.sroa.16.0, ptr %.sroa.12627.0..sroa_idx, align 2, !noalias !15246
+  store i8 %.sroa.17.0, ptr %.sroa.13628.0..sroa_idx, align 1, !noalias !15246
   store ptr %.sroa.0418.0603, ptr %i.is, align 8, !noalias !15246
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !15247
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !15247
@@ -689,7 +701,13 @@ bb.ak:                                            ; preds = %_RNCNvMs3_NtNtCsoTR
   %.sroa.7750.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6529.sroa.13, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7750.0..sroa_idx, i64 12, i1 false), !noalias !15254
   %.sroa.8751.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 44
-  %7 = load <4 x i8>, ptr %.sroa.8751.0..sroa_idx, align 4, !noalias !15247
+  %.sroa.8751.0.copyload = load i8, ptr %.sroa.8751.0..sroa_idx, align 4, !noalias !15247
+  %.sroa.9752.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 45
+  %.sroa.9752.0.copyload = load i8, ptr %.sroa.9752.0..sroa_idx, align 1, !noalias !15247
+  %.sroa.10753.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 46
+  %.sroa.10753.0.copyload = load i8, ptr %.sroa.10753.0..sroa_idx, align 2, !noalias !15247
+  %.sroa.11754.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 47
+  %.sroa.11754.0.copyload = load i8, ptr %.sroa.11754.0..sroa_idx, align 1, !noalias !15247
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionElementENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBM_(ptr noalias noundef nonnull align 8 dereferenceable(56) %i.e)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i unwind label %bb.al, !noalias !15247, !inline_history !15108
 
@@ -727,7 +745,10 @@ bb.an:                                            ; preds = %_RNCNvMs3_NtNtCsoTR
   %.sroa.6529.sroa.9.0.copyload = load ptr, ptr %.sroa.6529.sroa.9.0..sroa.6529.0..sroa_idx.sroa_idx, align 8, !noalias !15254 ; 3 uses
   %.sroa.6529.sroa.11.0.copyload = load ptr, ptr %.sroa.6529.sroa.11.0..sroa.6529.0..sroa_idx.sroa_idx, align 8, !noalias !15254 ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6529.sroa.13, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6529.sroa.13.0..sroa.6529.0..sroa_idx.sroa_idx, i64 12, i1 false), !noalias !15254
-  %8 = load <4 x i8>, ptr %.sroa.6529.sroa.15.0..sroa.6529.0..sroa_idx.sroa_idx, align 4, !noalias !15254 ; 6 uses
+  %.sroa.6529.sroa.15.0.copyload = load i8, ptr %.sroa.6529.sroa.15.0..sroa.6529.0..sroa_idx.sroa_idx, align 4, !noalias !15254 ; 3 uses
+  %.sroa.6529.sroa.17.0.copyload = load i8, ptr %.sroa.6529.sroa.17.0..sroa.6529.0..sroa_idx.sroa_idx, align 1, !noalias !15254 ; 3 uses
+  %.sroa.6529.sroa.19.0.copyload = load i8, ptr %.sroa.6529.sroa.19.0..sroa.6529.0..sroa_idx.sroa_idx, align 2, !noalias !15254 ; 3 uses
+  %.sroa.6529.sroa.21.0.copyload = load i8, ptr %.sroa.6529.sroa.21.0..sroa.6529.0..sroa_idx.sroa_idx, align 1, !noalias !15254 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !15247
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !15247
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !15247
@@ -753,7 +774,7 @@ bb.aq:                                            ; preds = %bb.an
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.13, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7526.sroa.10, i64 12, i1 false), !noalias !15246
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7526.sroa.10)
   %i.je = icmp eq ptr %i.iu, %i.iq
-  br i1 %i.je, label %.loopexit772.loopexit, label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit
+  br i1 %i.je, label %.loopexit772, label %_RNvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB6_4IterNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeENtNtNtNtBa_4iter6traits8iterator8Iterator4nextBT_.exit
 
 common.resume:                                    ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.dj, %.thread567, %bb.ao, %bb.al
   %common.resume.op = phi { ptr, i32 } [ %lpad.thr_comm.split-lp, %bb.ao ], [ %i.ja, %bb.al ], [ %.pn.pn570, %.thread567 ], [ %lpad.loopexit.split-lp826, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn577, %bb.dj ]
@@ -1156,11 +1177,14 @@ bb.cd:                                            ; preds = %bb.ca
   br label %bb.az
 
 .loopexit:                                        ; preds = %bb.an, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i
+  %.sroa.6529.sroa.21.0 = phi i8 [ %.sroa.11754.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.21.0.copyload, %bb.an ]
+  %.sroa.6529.sroa.19.0 = phi i8 [ %.sroa.10753.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.19.0.copyload, %bb.an ]
+  %.sroa.6529.sroa.17.0 = phi i8 [ %.sroa.9752.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.17.0.copyload, %bb.an ]
+  %.sroa.6529.sroa.15.0 = phi i8 [ %.sroa.8751.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.15.0.copyload, %bb.an ]
   %.sroa.6529.sroa.11.0 = phi ptr [ %.sroa.6749.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.11.0.copyload, %bb.an ]
   %.sroa.6529.sroa.9.0 = phi ptr [ %.sroa.5748.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.9.0.copyload, %bb.an ]
   %.sroa.6529.sroa.7.0 = phi i64 [ %.sroa.4747.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.7.0.copyload, %bb.an ]
   %.sroa.6529.sroa.0.0 = phi ptr [ %.sroa.0746.0.copyload, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %.sroa.6529.sroa.0.0.copyload, %bb.an ]
-  %9 = phi <4 x i8> [ %7, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types13set_theoretic7builder12UnionBuilderEBJ_.exit.i.i ], [ %8, %bb.an ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7526.sroa.10, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.6529.sroa.13, i64 12, i1 false), !alias.scope !15257, !noalias !15246
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6529.sroa.13)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7417.sroa.10, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7526.sroa.10, i64 12, i1 false), !noalias !15283
@@ -1178,26 +1202,25 @@ bb.cd:                                            ; preds = %bb.ca
   %.sroa.6723.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr %.sroa.6529.sroa.11.0, ptr %.sroa.6723.0..sroa_idx, align 4
   %.sroa.8725.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store <4 x i8> %9, ptr %.sroa.8725.0..sroa_idx, align 4
+  store i8 %.sroa.6529.sroa.15.0, ptr %.sroa.8725.0..sroa_idx, align 4
+  %.sroa.9726.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 45
+  store i8 %.sroa.6529.sroa.17.0, ptr %.sroa.9726.0..sroa_idx, align 1
+  %.sroa.10727.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 46
+  store i8 %.sroa.6529.sroa.19.0, ptr %.sroa.10727.0..sroa_idx, align 2
+  %.sroa.11728.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 47
+  store i8 %.sroa.6529.sroa.21.0, ptr %.sroa.11728.0..sroa_idx, align 1
   br label %bb.ce
 
-.loopexit772.loopexit:                            ; preds = %bb.aq
-  %10 = extractelement <4 x i8> %8, i64 3
-  %11 = extractelement <4 x i8> %8, i64 2
-  %12 = extractelement <4 x i8> %8, i64 1
-  %13 = extractelement <4 x i8> %8, i64 0
-  br label %.loopexit772
-
-.loopexit772:                                     ; preds = %.loopexit772.loopexit, %bb.aj
-  %.sroa.17.1 = phi i8 [ undef, %bb.aj ], [ %10, %.loopexit772.loopexit ]
-  %.sroa.16.1 = phi i8 [ 1, %bb.aj ], [ %11, %.loopexit772.loopexit ]
-  %.sroa.15.1 = phi i8 [ 0, %bb.aj ], [ %12, %.loopexit772.loopexit ]
-  %.sroa.14.1 = phi i8 [ 1, %bb.aj ], [ %13, %.loopexit772.loopexit ]
-  %.sroa.12.1 = phi ptr [ %2, %bb.aj ], [ %.sroa.6529.sroa.11.0.copyload, %.loopexit772.loopexit ]
-  %.sroa.11.1 = phi ptr [ %1, %bb.aj ], [ %.sroa.6529.sroa.9.0.copyload, %.loopexit772.loopexit ]
-  %.sroa.10.1 = phi i64 [ 0, %bb.aj ], [ %.sroa.6529.sroa.7.0.copyload, %.loopexit772.loopexit ]
-  %.sroa.7.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.aj ], [ %.sroa.6529.sroa.0.0.copyload, %.loopexit772.loopexit ]
-  %.sroa.0.1 = phi i64 [ 0, %bb.aj ], [ %.sroa.0528.0.copyload, %.loopexit772.loopexit ]
+.loopexit772:                                     ; preds = %bb.aq, %bb.aj
+  %.sroa.17.1 = phi i8 [ undef, %bb.aj ], [ %.sroa.6529.sroa.21.0.copyload, %bb.aq ]
+  %.sroa.16.1 = phi i8 [ 1, %bb.aj ], [ %.sroa.6529.sroa.19.0.copyload, %bb.aq ]
+  %.sroa.15.1 = phi i8 [ 0, %bb.aj ], [ %.sroa.6529.sroa.17.0.copyload, %bb.aq ]
+  %.sroa.14.1 = phi i8 [ 1, %bb.aj ], [ %.sroa.6529.sroa.15.0.copyload, %bb.aq ]
+  %.sroa.12.1 = phi ptr [ %2, %bb.aj ], [ %.sroa.6529.sroa.11.0.copyload, %bb.aq ]
+  %.sroa.11.1 = phi ptr [ %1, %bb.aj ], [ %.sroa.6529.sroa.9.0.copyload, %bb.aq ]
+  %.sroa.10.1 = phi i64 [ 0, %bb.aj ], [ %.sroa.6529.sroa.7.0.copyload, %bb.aq ]
+  %.sroa.7.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.aj ], [ %.sroa.6529.sroa.0.0.copyload, %bb.aq ]
+  %.sroa.0.1 = phi i64 [ 0, %bb.aj ], [ %.sroa.0528.0.copyload, %bb.aq ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7417.sroa.10, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.13, i64 12, i1 false), !noalias !15283
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.13)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.591.sroa.9, ptr noundef nonnull align 8 dereferenceable(12) %.sroa.7417.sroa.10, i64 12, i1 false)

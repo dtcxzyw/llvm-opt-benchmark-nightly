@@ -205,29 +205,30 @@ bb.a:
 
 .epil.preheader:                                  ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph
   %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next.1, %._crit_edge.loopexit.unr-lcssa ]
-  %.epil.init = phi <2 x i32> [ zeroinitializer, %.lr.ph ], [ %18, %._crit_edge.loopexit.unr-lcssa ]
+  %.086121.epil.init = phi i32 [ 0, %.lr.ph ], [ %.187.1, %._crit_edge.loopexit.unr-lcssa ]
+  %.088120.epil.init = phi i32 [ 0, %.lr.ph ], [ %spec.select.1, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod188 = trunc i32 %i.d to i1
   tail call void @llvm.assume(i1 %lcmp.mod188)
   %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %indvars.iv.epil.init
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !225
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 32
-  %i.k = load i32, ptr %i.j, align 8, !tbaa !227
-  %1 = insertelement <2 x i32> poison, i32 %i.k, i64 0
-  %2 = shufflevector <2 x i32> %1, <2 x i32> poison, <2 x i32> zeroinitializer
-  %3 = icmp eq <2 x i32> %2, <i32 2, i32 1>
-  %4 = zext <2 x i1> %3 to <2 x i32>
-  %5 = add nuw nsw <2 x i32> %.epil.init, %4
+  %i.k = load i32, ptr %i.j, align 8, !tbaa !227  ; 2 uses
+  %1 = icmp eq i32 %i.k, 1
+  %2 = zext i1 %1 to i32
+  %spec.select.epil = add nuw nsw i32 %.088120.epil.init, %2
+  %3 = icmp eq i32 %i.k, 2
+  %4 = zext i1 %3 to i32
+  %.187.epil = add nuw nsw i32 %.086121.epil.init, %4
   br label %._crit_edge.loopexit
 
 ._crit_edge.loopexit:                             ; preds = %._crit_edge.loopexit.unr-lcssa, %.epil.preheader
-  %.lcssa186 = phi <2 x i32> [ %18, %._crit_edge.loopexit.unr-lcssa ], [ %5, %.epil.preheader ] ; 2 uses
-  %6 = extractelement <2 x i32> %.lcssa186, i64 0
-  %i.l = icmp ne i32 %6, 0
-  %7 = extractelement <2 x i32> %.lcssa186, i64 1
+  %spec.select.lcssa = phi i32 [ %spec.select.1, %._crit_edge.loopexit.unr-lcssa ], [ %spec.select.epil, %.epil.preheader ]
+  %.187.lcssa = phi i32 [ %.187.1, %._crit_edge.loopexit.unr-lcssa ], [ %.187.epil, %.epil.preheader ]
+  %i.l = icmp ne i32 %.187.lcssa, 0
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
-  %.088.lcssa = phi i32 [ 0, %bb.a ], [ %7, %._crit_edge.loopexit ] ; 2 uses
+  %.088.lcssa = phi i32 [ 0, %bb.a ], [ %spec.select.lcssa, %._crit_edge.loopexit ] ; 2 uses
   %.086.lcssa = phi i1 [ false, %bb.a ], [ %i.l, %._crit_edge.loopexit ] ; 2 uses
   %i.m = icmp ne i32 %.088.lcssa, 0
   %or.cond = select i1 %i.m, i1 true, i1 %.086.lcssa
@@ -235,27 +236,30 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.b, %.lr.ph.new
   %indvars.iv = phi i64 [ 0, %.lr.ph.new ], [ %indvars.iv.next.1, %bb.b ] ; 3 uses
-  %8 = phi <2 x i32> [ zeroinitializer, %.lr.ph.new ], [ %18, %bb.b ]
+  %.086121 = phi i32 [ 0, %.lr.ph.new ], [ %.187.1, %bb.b ]
+  %.088120 = phi i32 [ 0, %.lr.ph.new ], [ %spec.select.1, %bb.b ]
   %niter = phi i64 [ 0, %.lr.ph.new ], [ %niter.next.1, %bb.b ]
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %indvars.iv
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !225
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 32
-  %i.q = load i32, ptr %i.p, align 8, !tbaa !227
-  %9 = insertelement <2 x i32> poison, i32 %i.q, i64 0
-  %10 = shufflevector <2 x i32> %9, <2 x i32> poison, <2 x i32> zeroinitializer
-  %11 = icmp eq <2 x i32> %10, <i32 2, i32 1>
-  %12 = zext <2 x i1> %11 to <2 x i32>
-  %13 = add nuw nsw <2 x i32> %8, %12
+  %i.q = load i32, ptr %i.p, align 8, !tbaa !227  ; 2 uses
+  %5 = icmp eq i32 %i.q, 1
+  %6 = zext i1 %5 to i32
+  %spec.select = add nuw nsw i32 %.088120, %6
+  %7 = icmp eq i32 %i.q, 2
+  %8 = zext i1 %7 to i32
+  %.187 = add nuw nsw i32 %.086121, %8
   %i.r = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %indvars.iv
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !225
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 32
-  %i.v = load i32, ptr %i.u, align 8, !tbaa !227
-  %14 = insertelement <2 x i32> poison, i32 %i.v, i64 0
-  %15 = shufflevector <2 x i32> %14, <2 x i32> poison, <2 x i32> zeroinitializer
-  %16 = icmp eq <2 x i32> %15, <i32 2, i32 1>
-  %17 = zext <2 x i1> %16 to <2 x i32>
-  %18 = add nuw nsw <2 x i32> %13, %17            ; 3 uses
+  %i.v = load i32, ptr %i.u, align 8, !tbaa !227  ; 2 uses
+  %9 = icmp eq i32 %i.v, 1
+  %10 = zext i1 %9 to i32
+  %spec.select.1 = add nuw nsw i32 %spec.select, %10 ; 3 uses
+  %11 = icmp eq i32 %i.v, 2
+  %12 = zext i1 %11 to i32
+  %.187.1 = add nuw nsw i32 %.187, %12            ; 3 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter

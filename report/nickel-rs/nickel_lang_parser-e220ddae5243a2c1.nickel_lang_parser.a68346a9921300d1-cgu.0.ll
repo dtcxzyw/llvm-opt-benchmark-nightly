@@ -205,9 +205,10 @@ bb.an:                                            ; preds = %.lr.ph, %.noexc46
   %.sroa.6.sroa.0.0.copyload.i.i = load i32, ptr %.sroa.6.0..sroa_idx2.i.i, align 4, !noalias !10540 ; 2 uses
   %.sroa.6.sroa.4.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 8
   %.sroa.6.sroa.4.0.copyload.i.i = load i64, ptr %.sroa.6.sroa.4.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540 ; 4 uses
-  %.sroa.6.sroa.5.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 16 ; 2 uses
-  %6 = load <2 x ptr>, ptr %.sroa.6.sroa.5.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540
-  %.sroa.6.sroa.5.0.copyload.i.i.a = load ptr, ptr %.sroa.6.sroa.5.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540 ; 3 uses
+  %.sroa.6.sroa.5.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 16
+  %.sroa.6.sroa.5.0.copyload.i.i = load ptr, ptr %.sroa.6.sroa.5.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540 ; 4 uses
+  %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 24
+  %.sroa.6.sroa.5.0.copyload.i.i.a = load ptr, ptr %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540 ; 2 uses
   %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 32
   %.sroa.6.sroa.7.0.copyload.i.i = load i64, ptr %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540 ; 2 uses
   %.sroa.6.sroa.8.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 40 ; 2 uses
@@ -219,9 +220,7 @@ bb.an:                                            ; preds = %.lr.ph, %.noexc46
 
 bb.ao:                                            ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17hb9d0379b79eece93E.exit.i.i"
   %.sroa.6.sroa.8.0.copyload.i.i = load i64, ptr %.sroa.6.sroa.8.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540
-  %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx2.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.eu, i64 24
-  %.sroa.6.sroa.6.0.copyload.i.i = load ptr, ptr %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx2.sroa_idx.i.i, align 8, !noalias !10540
-  %i.ey = ptrtoint ptr %.sroa.6.sroa.5.0.copyload.i.i.a to i64 ; 2 uses
+  %i.ey = ptrtoint ptr %.sroa.6.sroa.5.0.copyload.i.i to i64 ; 2 uses
   %.sroa.9.0.extract.trunc.i.i = trunc i64 %i.ey to i8
   %.sroa.9.1.extract.shift.i.i = lshr i64 %i.ey, 8
   %.sroa.9.1.extract.trunc.i.i = trunc nuw i64 %.sroa.9.1.extract.shift.i.i to i56
@@ -244,8 +243,8 @@ bb.ap:                                            ; preds = %.loopexit.split-lp,
   br i1 %i.ez, label %.body104, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.sroa.5.0.copyload.i.i.a) ]
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6.sroa.5.0.copyload.i.i.a, i64 noundef %.sroa.6.sroa.4.0.copyload.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #54, !noalias !10541
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.sroa.5.0.copyload.i.i) ]
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6.sroa.5.0.copyload.i.i, i64 noundef %.sroa.6.sroa.4.0.copyload.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #54, !noalias !10541
   br label %.body104
 
 bb.ar:                                            ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17hb9d0379b79eece93E.exit.i.i"
@@ -289,7 +288,9 @@ bb.at:                                            ; preds = %.noexc7.i.i.i
   unreachable
 
 "_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i": ; preds = %.noexc7.i.i.i, %.noexc6.i.i.i
-  %.sroa.0.0.i.i.i.i.i103 = phi ptr [ %i.fn, %.noexc6.i.i.i ], [ %i.fo, %.noexc7.i.i.i ] ; 7 uses
+  %.sroa.0.0.i.i.i.i.i103 = phi ptr [ %i.fn, %.noexc6.i.i.i ], [ %i.fo, %.noexc7.i.i.i ] ; 8 uses
+  %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i103, i64 24
+  store ptr %.sroa.6.sroa.5.0.copyload.i.i.a, ptr %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i, align 4, !noalias !10544
   %.sroa.14.24..sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i103, i64 32
   store i64 %.sroa.6.sroa.7.0.copyload.i.i, ptr %.sroa.14.24..sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.sroa_idx.i.i, align 4, !noalias !10544
   %.sroa.15.24..sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i103, i64 40
@@ -300,7 +301,7 @@ bb.at:                                            ; preds = %.noexc7.i.i.i
   %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i103, i64 8
   store i64 %.sroa.6.sroa.4.0.copyload.i.i, ptr %.sroa.4.sroa.4.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !10542
   %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i.i.i.i103, i64 16
-  store <2 x ptr> %6, ptr %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !10544
+  store ptr %.sroa.6.sroa.5.0.copyload.i.i, ptr %.sroa.4.sroa.5.0..sroa.4.0..sroa_idx.sroa_idx.i.i.i, align 8, !noalias !10542
   br label %.noexc46
 
 bb.au:                                            ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17hb9d0379b79eece93E.exit.i.i", %bb.an
@@ -315,7 +316,7 @@ bb.au:                                            ; preds = %"_ZN103_$LT$alloc..
 .noexc46:                                         ; preds = %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i", %bb.ao
   %.sroa.12.0.i = phi i64 [ %.sroa.6.sroa.8.0.copyload.i.i, %bb.ao ], [ undef, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
   %.sroa.11.0.i = phi i64 [ %.sroa.6.sroa.7.0.copyload.i.i, %bb.ao ], [ 1, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
-  %.sroa.10.0.i = phi ptr [ %.sroa.6.sroa.6.0.copyload.i.i, %bb.ao ], [ %.sroa.0.0.i.i.i.i.i103, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
+  %.sroa.10.0.i = phi ptr [ %.sroa.6.sroa.5.0.copyload.i.i.a, %bb.ao ], [ %.sroa.0.0.i.i.i.i.i103, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
   %.sroa.9.0.i = phi i56 [ %.sroa.9.1.extract.trunc.i.i, %bb.ao ], [ undef, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
   %.sroa.8.0.i = phi i8 [ %.sroa.9.0.extract.trunc.i.i, %bb.ao ], [ 4, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
   %.sroa.7.0.i = phi i64 [ %.sroa.6.sroa.4.0.copyload.i.i, %bb.ao ], [ undef, %"_ZN4core3ptr132drop_in_place$LT$core..iter..sources..once..Once$LT$nickel_lang_parser..ast..StringChunk$LT$nickel_lang_parser..ast..Ast$GT$$GT$$GT$17hdb000800512d3c8fE.exit14.i.i.i" ]
@@ -718,8 +719,8 @@ bb.h:                                             ; preds = %bb.g
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_ZN18nickel_lang_parser7grammar11__action47217h731cc2c3a2fb9a1bE(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(200) %0, ptr nofree noundef nonnull align 8 captures(none) %1, ptr noalias noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(40) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !11252 {
 bb.a:
-  %i.a = alloca [400 x i8], align 8               ; 14 uses
-  %i.b = alloca [200 x i8], align 8               ; 13 uses
+  %i.a = alloca [400 x i8], align 8               ; 15 uses
+  %i.b = alloca [200 x i8], align 8               ; 14 uses
   %.sroa.6 = alloca [96 x i8], align 8            ; 5 uses
   %.sroa.9 = alloca [48 x i8], align 8            ; 5 uses
   %.sroa.12 = alloca [6 x i8], align 2            ; 5 uses
@@ -755,6 +756,7 @@ bb.a:
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.66.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 120
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 128
   %.sroa.921.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 176
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 184
@@ -764,6 +766,7 @@ bb.a:
   %.sroa.6.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.66.0..sroa_idx7 = getelementptr inbounds nuw i8, ptr %i.b, i64 104
   %.sroa.7.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %i.b, i64 112
+  %.sroa.8.0..sroa_idx15 = getelementptr inbounds nuw i8, ptr %i.b, i64 120
   %.sroa.9.0..sroa_idx19 = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   %.sroa.921.0..sroa_idx22 = getelementptr inbounds nuw i8, ptr %i.b, i64 176
   %.sroa.10.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %i.b, i64 184
@@ -774,13 +777,14 @@ bb.a:
 
 bb.b:                                             ; preds = %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i", %.lr.ph.i
   %.sroa.921.0 = phi ptr [ null, %.lr.ph.i ], [ %.sroa.921.0.copyload23, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.8.0 = phi i64 [ -9223372036854775806, %.lr.ph.i ], [ %.sroa.8.0.copyload16, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.7.0 = phi i64 [ 0, %.lr.ph.i ], [ %.sroa.7.0.copyload12, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %.sroa.66.0 = phi ptr [ inttoptr (i64 8 to ptr), %.lr.ph.i ], [ %.sroa.66.0.copyload8, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %.sroa.01.0 = phi i64 [ 18, %.lr.ph.i ], [ %.sroa.01.0.copyload2, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %.sroa.10.0 = phi i64 [ undef, %.lr.ph.i ], [ %.sroa.10.0.copyload27, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %.sroa.1030.0 = phi i8 [ 0, %.lr.ph.i ], [ %.sroa.1030.0.copyload32, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %.sroa.11.0 = phi i8 [ 0, %.lr.ph.i ], [ %.sroa.11.0.copyload36, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   %i.j = phi ptr [ %.sroa.2.0.copyload, %.lr.ph.i ], [ %i.k, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ] ; 2 uses
-  %3 = phi <2 x i64> [ <i64 0, i64 -9223372036854775806>, %.lr.ph.i ], [ %6, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !11257
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %i.i, ptr noundef nonnull align 8 dereferenceable(200) %i.j, i64 200, i1 false), !noalias !11257
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 200 ; 3 uses
@@ -788,7 +792,8 @@ bb.b:                                             ; preds = %"_ZN18nickel_lang_p
   store i64 %.sroa.01.0, ptr %i.a, align 8, !noalias !11258
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, i64 96, i1 false), !noalias !11258
   store ptr %.sroa.66.0, ptr %.sroa.66.0..sroa_idx, align 8, !noalias !11258
-  store <2 x i64> %3, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !11258
+  store i64 %.sroa.7.0, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !11258
+  store i64 %.sroa.8.0, ptr %.sroa.8.0..sroa_idx, align 8, !noalias !11258
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9, i64 48, i1 false), !noalias !11258
   store ptr %.sroa.921.0, ptr %.sroa.921.0..sroa_idx, align 8, !noalias !11258
   store i64 %.sroa.10.0, ptr %.sroa.10.0..sroa_idx, align 8, !noalias !11258
@@ -798,20 +803,15 @@ bb.b:                                             ; preds = %"_ZN18nickel_lang_p
   invoke void @"_ZN18nickel_lang_parser5utils118_$LT$impl$u20$nickel_lang_parser..combine..CombineAlloc$u20$for$u20$nickel_lang_parser..ast..record..FieldMetadata$GT$7combine17h5264f74a0be6ec0dE"(ptr noalias noundef nonnull sret([200 x i8]) align 8 captures(address) dereferenceable(200) %i.b, ptr noundef nonnull align 8 %1, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(200) %i.a, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(200) %i.i)
           to label %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" unwind label %bb.d, !noalias !11257
 
-"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit": ; preds = %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i"
-  %4 = extractelement <2 x i64> %6, i64 1
-  %5 = extractelement <2 x i64> %6, i64 0
-  br label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i"
-
-"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i": ; preds = %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit", %bb.a
-  %.sroa.921.1 = phi ptr [ null, %bb.a ], [ %.sroa.921.0.copyload23, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.8.1 = phi i64 [ -9223372036854775806, %bb.a ], [ %4, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.7.1 = phi i64 [ 0, %bb.a ], [ %5, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.66.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.a ], [ %.sroa.66.0.copyload8, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.01.1 = phi i64 [ 18, %bb.a ], [ %.sroa.01.0.copyload2, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.10.1 = phi i64 [ undef, %bb.a ], [ %.sroa.10.0.copyload27, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.1030.1 = phi i8 [ 0, %bb.a ], [ %.sroa.1030.0.copyload32, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.11.1 = phi i8 [ 0, %bb.a ], [ %.sroa.11.0.copyload36, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
+"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i": ; preds = %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i", %bb.a
+  %.sroa.921.1 = phi ptr [ null, %bb.a ], [ %.sroa.921.0.copyload23, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.8.1 = phi i64 [ -9223372036854775806, %bb.a ], [ %.sroa.8.0.copyload16, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.7.1 = phi i64 [ 0, %bb.a ], [ %.sroa.7.0.copyload12, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.66.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.a ], [ %.sroa.66.0.copyload8, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.01.1 = phi i64 [ 18, %bb.a ], [ %.sroa.01.0.copyload2, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.10.1 = phi i64 [ undef, %bb.a ], [ %.sroa.10.0.copyload27, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.1030.1 = phi i8 [ 0, %bb.a ], [ %.sroa.1030.0.copyload32, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
+  %.sroa.11.1 = phi i8 [ 0, %bb.a ], [ %.sroa.11.0.copyload36, %"_ZN18nickel_lang_parser7grammar11__action47228_$u7b$$u7b$closure$u7d$$u7d$17h38c4c81d9eaf2db2E.exit.i" ]
   store i64 %.sroa.01.1, ptr %0, align 8, !alias.scope !11259
   %.sroa.6.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx5, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, i64 96, i1 false), !alias.scope !11259
@@ -853,7 +853,8 @@ bb.d:                                             ; preds = %bb.b
   %.sroa.01.0.copyload2 = load i64, ptr %i.b, align 8, !noalias !11258 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx4, i64 96, i1 false), !noalias !11258
   %.sroa.66.0.copyload8 = load ptr, ptr %.sroa.66.0..sroa_idx7, align 8, !noalias !11258 ; 2 uses
-  %6 = load <2 x i64>, ptr %.sroa.7.0..sroa_idx11, align 8, !noalias !11258 ; 3 uses
+  %.sroa.7.0.copyload12 = load i64, ptr %.sroa.7.0..sroa_idx11, align 8, !noalias !11258 ; 2 uses
+  %.sroa.8.0.copyload16 = load i64, ptr %.sroa.8.0..sroa_idx15, align 8, !noalias !11258 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9.0..sroa_idx19, i64 48, i1 false), !noalias !11258
   %.sroa.921.0.copyload23 = load ptr, ptr %.sroa.921.0..sroa_idx22, align 8, !noalias !11258 ; 2 uses
   %.sroa.10.0.copyload27 = load i64, ptr %.sroa.10.0..sroa_idx26, align 8, !noalias !11258 ; 2 uses
@@ -862,7 +863,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.12, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.12.0..sroa_idx39, i64 6, i1 false), !noalias !11258
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !11257
   %.not.i = icmp eq ptr %i.k, %i.e
-  br i1 %.not.i, label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit", label %bb.b
+  br i1 %.not.i, label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i", label %bb.b
 
 "_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h6d3013e61331b6a0E.exit": ; preds = %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i", %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)
@@ -1265,8 +1266,8 @@ bb.k:                                             ; preds = %bb.j
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_ZN18nickel_lang_parser7grammar11__action48117hbd779cc1afc1e96cE(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(200) %0, ptr nofree noundef nonnull align 8 captures(none) %1, ptr noalias noundef nonnull readonly align 8 captures(none) dead_on_return dereferenceable(40) %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !11374 {
 bb.a:
-  %i.a = alloca [400 x i8], align 8               ; 14 uses
-  %i.b = alloca [200 x i8], align 8               ; 13 uses
+  %i.a = alloca [400 x i8], align 8               ; 15 uses
+  %i.b = alloca [200 x i8], align 8               ; 14 uses
   %.sroa.6 = alloca [96 x i8], align 8            ; 5 uses
   %.sroa.9 = alloca [48 x i8], align 8            ; 5 uses
   %.sroa.12 = alloca [6 x i8], align 2            ; 5 uses
@@ -1302,6 +1303,7 @@ bb.a:
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.66.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 112
+  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 120
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 128
   %.sroa.921.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 176
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 184
@@ -1311,6 +1313,7 @@ bb.a:
   %.sroa.6.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.66.0..sroa_idx7 = getelementptr inbounds nuw i8, ptr %i.b, i64 104
   %.sroa.7.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %i.b, i64 112
+  %.sroa.8.0..sroa_idx15 = getelementptr inbounds nuw i8, ptr %i.b, i64 120
   %.sroa.9.0..sroa_idx19 = getelementptr inbounds nuw i8, ptr %i.b, i64 128
   %.sroa.921.0..sroa_idx22 = getelementptr inbounds nuw i8, ptr %i.b, i64 176
   %.sroa.10.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %i.b, i64 184
@@ -1321,13 +1324,14 @@ bb.a:
 
 bb.b:                                             ; preds = %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i", %.lr.ph.i
   %.sroa.921.0 = phi ptr [ null, %.lr.ph.i ], [ %.sroa.921.0.copyload23, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.8.0 = phi i64 [ -9223372036854775806, %.lr.ph.i ], [ %.sroa.8.0.copyload16, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.7.0 = phi i64 [ 0, %.lr.ph.i ], [ %.sroa.7.0.copyload12, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %.sroa.66.0 = phi ptr [ inttoptr (i64 8 to ptr), %.lr.ph.i ], [ %.sroa.66.0.copyload8, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %.sroa.01.0 = phi i64 [ 18, %.lr.ph.i ], [ %.sroa.01.0.copyload2, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %.sroa.10.0 = phi i64 [ undef, %.lr.ph.i ], [ %.sroa.10.0.copyload27, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %.sroa.1030.0 = phi i8 [ 0, %.lr.ph.i ], [ %.sroa.1030.0.copyload32, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %.sroa.11.0 = phi i8 [ 0, %.lr.ph.i ], [ %.sroa.11.0.copyload36, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   %i.j = phi ptr [ %.sroa.2.0.copyload, %.lr.ph.i ], [ %i.k, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ] ; 2 uses
-  %3 = phi <2 x i64> [ <i64 0, i64 -9223372036854775806>, %.lr.ph.i ], [ %6, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !11379
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %i.i, ptr noundef nonnull align 8 dereferenceable(200) %i.j, i64 200, i1 false), !noalias !11379
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 200 ; 3 uses
@@ -1335,7 +1339,8 @@ bb.b:                                             ; preds = %"_ZN18nickel_lang_p
   store i64 %.sroa.01.0, ptr %i.a, align 8, !noalias !11380
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, i64 96, i1 false), !noalias !11380
   store ptr %.sroa.66.0, ptr %.sroa.66.0..sroa_idx, align 8, !noalias !11380
-  store <2 x i64> %3, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !11380
+  store i64 %.sroa.7.0, ptr %.sroa.7.0..sroa_idx, align 8, !noalias !11380
+  store i64 %.sroa.8.0, ptr %.sroa.8.0..sroa_idx, align 8, !noalias !11380
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9, i64 48, i1 false), !noalias !11380
   store ptr %.sroa.921.0, ptr %.sroa.921.0..sroa_idx, align 8, !noalias !11380
   store i64 %.sroa.10.0, ptr %.sroa.10.0..sroa_idx, align 8, !noalias !11380
@@ -1345,20 +1350,15 @@ bb.b:                                             ; preds = %"_ZN18nickel_lang_p
   invoke void @"_ZN18nickel_lang_parser5utils118_$LT$impl$u20$nickel_lang_parser..combine..CombineAlloc$u20$for$u20$nickel_lang_parser..ast..record..FieldMetadata$GT$7combine17h5264f74a0be6ec0dE"(ptr noalias noundef nonnull sret([200 x i8]) align 8 captures(address) dereferenceable(200) %i.b, ptr noundef nonnull align 8 %1, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(200) %i.a, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(200) %i.i)
           to label %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" unwind label %bb.d, !noalias !11379
 
-"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit": ; preds = %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i"
-  %4 = extractelement <2 x i64> %6, i64 1
-  %5 = extractelement <2 x i64> %6, i64 0
-  br label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i"
-
-"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i": ; preds = %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit", %bb.a
-  %.sroa.921.1 = phi ptr [ null, %bb.a ], [ %.sroa.921.0.copyload23, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.8.1 = phi i64 [ -9223372036854775806, %bb.a ], [ %4, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.7.1 = phi i64 [ 0, %bb.a ], [ %5, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.66.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.a ], [ %.sroa.66.0.copyload8, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.01.1 = phi i64 [ 18, %bb.a ], [ %.sroa.01.0.copyload2, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.10.1 = phi i64 [ undef, %bb.a ], [ %.sroa.10.0.copyload27, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.1030.1 = phi i8 [ 0, %bb.a ], [ %.sroa.1030.0.copyload32, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
-  %.sroa.11.1 = phi i8 [ 0, %bb.a ], [ %.sroa.11.0.copyload36, %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit" ]
+"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i": ; preds = %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i", %bb.a
+  %.sroa.921.1 = phi ptr [ null, %bb.a ], [ %.sroa.921.0.copyload23, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.8.1 = phi i64 [ -9223372036854775806, %bb.a ], [ %.sroa.8.0.copyload16, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.7.1 = phi i64 [ 0, %bb.a ], [ %.sroa.7.0.copyload12, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.66.1 = phi ptr [ inttoptr (i64 8 to ptr), %bb.a ], [ %.sroa.66.0.copyload8, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.01.1 = phi i64 [ 18, %bb.a ], [ %.sroa.01.0.copyload2, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.10.1 = phi i64 [ undef, %bb.a ], [ %.sroa.10.0.copyload27, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.1030.1 = phi i8 [ 0, %bb.a ], [ %.sroa.1030.0.copyload32, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
+  %.sroa.11.1 = phi i8 [ 0, %bb.a ], [ %.sroa.11.0.copyload36, %"_ZN18nickel_lang_parser7grammar11__action48128_$u7b$$u7b$closure$u7d$$u7d$17hedb3ea0c4dfbc259E.exit.i" ]
   store i64 %.sroa.01.1, ptr %0, align 8, !alias.scope !11381
   %.sroa.6.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx5, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, i64 96, i1 false), !alias.scope !11381
@@ -1400,7 +1400,8 @@ bb.d:                                             ; preds = %bb.b
   %.sroa.01.0.copyload2 = load i64, ptr %i.b, align 8, !noalias !11380 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6, ptr noundef nonnull align 8 dereferenceable(96) %.sroa.6.0..sroa_idx4, i64 96, i1 false), !noalias !11380
   %.sroa.66.0.copyload8 = load ptr, ptr %.sroa.66.0..sroa_idx7, align 8, !noalias !11380 ; 2 uses
-  %6 = load <2 x i64>, ptr %.sroa.7.0..sroa_idx11, align 8, !noalias !11380 ; 3 uses
+  %.sroa.7.0.copyload12 = load i64, ptr %.sroa.7.0..sroa_idx11, align 8, !noalias !11380 ; 2 uses
+  %.sroa.8.0.copyload16 = load i64, ptr %.sroa.8.0..sroa_idx15, align 8, !noalias !11380 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9, ptr noundef nonnull align 8 dereferenceable(48) %.sroa.9.0..sroa_idx19, i64 48, i1 false), !noalias !11380
   %.sroa.921.0.copyload23 = load ptr, ptr %.sroa.921.0..sroa_idx22, align 8, !noalias !11380 ; 2 uses
   %.sroa.10.0.copyload27 = load i64, ptr %.sroa.10.0..sroa_idx26, align 8, !noalias !11380 ; 2 uses
@@ -1409,7 +1410,7 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.12, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.12.0..sroa_idx39, i64 6, i1 false), !noalias !11380
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !11379
   %.not.i = icmp eq ptr %i.k, %i.e
-  br i1 %.not.i, label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i.loopexit", label %bb.b
+  br i1 %.not.i, label %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i", label %bb.b
 
 "_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17hd8f8fa703b14b9e1E.exit": ; preds = %"_ZN4core3ptr77drop_in_place$LT$$u5b$nickel_lang_parser..ast..record..FieldMetadata$u5d$$GT$17h9505d1fbd257a3b1E.exit.i.i.i", %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)

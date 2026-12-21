@@ -202,10 +202,10 @@ bb.a:
   %i.c = alloca [8 x i8], align 8                 ; 4 uses
   %i.d = alloca [24 x i8], align 8                ; 6 uses
   %i.e = alloca [8 x i8], align 8                 ; 4 uses
-  %i.f = alloca [48 x i8], align 8                ; 8 uses
+  %i.f = alloca [48 x i8], align 8                ; 9 uses
   %i.g = alloca [48 x i8], align 8                ; 9 uses
   %i.h = alloca [24 x i8], align 8                ; 10 uses
-  %i.i = alloca [48 x i8], align 8                ; 11 uses
+  %i.i = alloca [48 x i8], align 8                ; 12 uses
   %i.j = alloca [48 x i8], align 8                ; 7 uses
   %i.k = alloca [40 x i8], align 8                ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
@@ -269,10 +269,12 @@ _RINvYINtNtNtCs3oUPovFnLWP_4core5slice4iter4IterNtNtCs1xwejQucwHj_5alloc6string6
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.ae = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  %.sroa.67.i.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %.sroa.67.i.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   %.sroa.436.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   %.sroa.436.sroa.4.0..sroa.436.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %.sroa.436.sroa.5.0..sroa.436.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 24
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 32
   %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.af = getelementptr inbounds nuw i8, ptr %i.k, i64 24
   %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -355,7 +357,8 @@ bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !165
   %i.ba = load i64, ptr %i.f, align 8, !range !14, !noalias !162, !noundef !5 ; 2 uses
   %.not35.i = icmp eq i64 %i.ba, -1
-  %3 = load <2 x i64>, ptr %i.ae, align 8, !noalias !162 ; 3 uses
+  %.sroa.67.i.sroa.0.0.copyload74 = load i64, ptr %i.ae, align 8, !noalias !162 ; 2 uses
+  %.sroa.67.i.sroa.7.0.copyload75 = load i64, ptr %.sroa.67.i.sroa.7.0..sroa_idx, align 8, !noalias !162 ; 2 uses
   %.sroa.67.i.sroa.9.0.copyload76 = load i64, ptr %.sroa.67.i.sroa.9.0..sroa_idx, align 8, !noalias !162 ; 2 uses
   br i1 %.not35.i, label %bb.m, label %bb.h
 
@@ -379,8 +382,6 @@ bb.j:                                             ; preds = %bb.i
   unreachable
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i: ; preds = %bb.h
-  %4 = extractelement <2 x i64> %3, i64 0
-  %5 = extractelement <2 x i64> %3, i64 1
   invoke void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h)
           to label %.noexc9 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !162
 
@@ -404,8 +405,8 @@ bb.l:                                             ; preds = %.noexc9, %.thread
 
 .noexc9:                                          ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i, %bb.d
   %.sroa.12.sroa.8.sroa.8.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.7.0.copyload61, %bb.d ], [ %.sroa.67.i.sroa.9.0.copyload76, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
-  %.sroa.12.sroa.8.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.0.0.copyload58, %bb.d ], [ %5, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
-  %.sroa.12.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.0.0.copyload51, %bb.d ], [ %4, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
+  %.sroa.12.sroa.8.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.0.0.copyload58, %bb.d ], [ %.sroa.67.i.sroa.7.0.copyload75, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
+  %.sroa.12.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.0.0.copyload51, %bb.d ], [ %.sroa.67.i.sroa.0.0.copyload74, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   %.sroa.7.0.ph = phi i64 [ %i.au, %bb.d ], [ %i.ba, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   %i.bg = phi <2 x i64> [ %i.av, %bb.d ], [ %i.bb, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !162
@@ -427,7 +428,8 @@ bb.m:                                             ; preds = %bb.g
   store i64 %.sroa.6.i.sroa.0.0.copyload51, ptr %i.i, align 8
   store i64 %.sroa.6.i.sroa.7.sroa.0.0.copyload58, ptr %.sroa.436.0..sroa_idx, align 8
   store i64 %.sroa.6.i.sroa.7.sroa.7.0.copyload61, ptr %.sroa.436.sroa.4.0..sroa.436.0..sroa_idx.sroa_idx, align 8
-  store <2 x i64> %3, ptr %.sroa.436.sroa.5.0..sroa.436.0..sroa_idx.sroa_idx, align 8
+  store i64 %.sroa.67.i.sroa.0.0.copyload74, ptr %.sroa.436.sroa.5.0..sroa.436.0..sroa_idx.sroa_idx, align 8
+  store i64 %.sroa.67.i.sroa.7.0.copyload75, ptr %.sroa.5.0..sroa_idx, align 8
   store i64 %.sroa.67.i.sroa.9.0.copyload76, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx, align 8
   invoke fastcc void @_RINvMs8_NtCskuiImRAV2ip_9elfshaker7packidxNtB6_8Snapshot13apply_changesNtB6_12FileEntryRefECs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef align 8 dereferenceable(40) %i.k, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.i)
           to label %bb.o unwind label %bb.n
@@ -576,11 +578,11 @@ bb.a:
   %i.o = alloca [8 x i8], align 8                 ; 4 uses
   %i.p = alloca [24 x i8], align 8                ; 6 uses
   %i.q = alloca [8 x i8], align 8                 ; 4 uses
-  %i.r = alloca [48 x i8], align 8                ; 8 uses
+  %i.r = alloca [48 x i8], align 8                ; 9 uses
   %i.s = alloca [48 x i8], align 8                ; 9 uses
   %i.t = alloca [24 x i8], align 8                ; 10 uses
   %.sroa.9 = alloca [24 x i8], align 8            ; 6 uses
-  %i.u = alloca [48 x i8], align 8                ; 13 uses
+  %i.u = alloca [48 x i8], align 8                ; 14 uses
   %i.v = alloca [48 x i8], align 8                ; 7 uses
   %i.w = alloca [40 x i8], align 8                ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w)
@@ -644,10 +646,12 @@ _RINvYINtNtNtCs3oUPovFnLWP_4core5slice4iter4IterNtNtCs1xwejQucwHj_5alloc6string6
   %i.ao = getelementptr inbounds nuw i8, ptr %i.n, i64 8
   %i.ap = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %i.aq = getelementptr inbounds nuw i8, ptr %i.r, i64 8
+  %.sroa.67.i.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 16
   %.sroa.67.i.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   %.sroa.453.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %.sroa.453.sroa.4.0..sroa.453.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %.sroa.453.sroa.5.0..sroa.453.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 24
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 32
   %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 40
   %i.ar = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.as = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
@@ -744,7 +748,8 @@ bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !219
   %i.bj = load i64, ptr %i.r, align 8, !range !14, !noalias !216, !noundef !5 ; 2 uses
   %.not35.i = icmp eq i64 %i.bj, -1
-  %3 = load <2 x i64>, ptr %i.aq, align 8, !noalias !216 ; 3 uses
+  %.sroa.67.i.sroa.0.0.copyload91 = load i64, ptr %i.aq, align 8, !noalias !216 ; 2 uses
+  %.sroa.67.i.sroa.7.0.copyload92 = load i64, ptr %.sroa.67.i.sroa.7.0..sroa_idx, align 8, !noalias !216 ; 2 uses
   %.sroa.67.i.sroa.9.0.copyload93 = load i64, ptr %.sroa.67.i.sroa.9.0..sroa_idx, align 8, !noalias !216 ; 2 uses
   br i1 %.not35.i, label %bb.m, label %bb.h
 
@@ -768,8 +773,6 @@ bb.j:                                             ; preds = %bb.i
   unreachable
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i: ; preds = %bb.h
-  %4 = extractelement <2 x i64> %3, i64 0
-  %5 = extractelement <2 x i64> %3, i64 1
   invoke void @_RNvXs1_NtCs1xwejQucwHj_5alloc7raw_vecINtB5_6RawVecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.t)
           to label %.noexc11 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !216
 
@@ -792,8 +795,8 @@ bb.l:                                             ; preds = %.noexc11, %bb.av, %
   ret void
 
 .noexc11:                                         ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i, %bb.d
-  %.sroa.12.sroa.8.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.0.0.copyload75, %bb.d ], [ %5, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
-  %.sroa.12.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.0.0.copyload68, %bb.d ], [ %4, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
+  %.sroa.12.sroa.8.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.0.0.copyload75, %bb.d ], [ %.sroa.67.i.sroa.7.0.copyload92, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
+  %.sroa.12.sroa.0.0.ph = phi i64 [ %.sroa.6.i.sroa.0.0.copyload68, %bb.d ], [ %.sroa.67.i.sroa.0.0.copyload91, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   %.sroa.12.sroa.8.sroa.8.0.ph = phi i64 [ %.sroa.6.i.sroa.7.sroa.7.0.copyload78, %bb.d ], [ %.sroa.67.i.sroa.9.0.copyload93, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   %.sroa.7.0.ph = phi i64 [ %i.bd, %bb.d ], [ %i.bj, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
   %i.bp = phi <2 x i64> [ %i.be, %bb.d ], [ %i.bk, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCskuiImRAV2ip_9elfshaker7packidx12FileEntryRefEECs7BtpbLEd5q3_9elfshaker.exit.i ]
@@ -818,7 +821,8 @@ bb.m:                                             ; preds = %bb.g
   store i64 %.sroa.6.i.sroa.0.0.copyload68, ptr %i.u, align 8
   store i64 %.sroa.6.i.sroa.7.sroa.0.0.copyload75, ptr %.sroa.453.0..sroa_idx, align 8
   store i64 %.sroa.6.i.sroa.7.sroa.7.0.copyload78, ptr %.sroa.453.sroa.4.0..sroa.453.0..sroa_idx.sroa_idx, align 8
-  store <2 x i64> %3, ptr %.sroa.453.sroa.5.0..sroa.453.0..sroa_idx.sroa_idx, align 8
+  store i64 %.sroa.67.i.sroa.0.0.copyload91, ptr %.sroa.453.sroa.5.0..sroa.453.0..sroa_idx.sroa_idx, align 8
+  store i64 %.sroa.67.i.sroa.7.0.copyload92, ptr %.sroa.5.0..sroa_idx, align 8
   store i64 %.sroa.67.i.sroa.9.0.copyload93, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx, align 8
   invoke fastcc void @_RINvMs8_NtCskuiImRAV2ip_9elfshaker7packidxNtB6_8Snapshot13apply_changesNtB6_12FileEntryRefECs7BtpbLEd5q3_9elfshaker(ptr noalias nofree noundef align 8 dereferenceable(40) %i.w, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.u)
           to label %bb.n unwind label %.loopexit.split-lp136.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

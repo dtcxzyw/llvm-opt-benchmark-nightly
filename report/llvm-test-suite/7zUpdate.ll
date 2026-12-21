@@ -205,7 +205,7 @@ _ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6
   br i1 %i.me, label %.preheader.i.preheader, label %bb.x, !llvm.loop !270
 
 .preheader.i.preheader:                           ; preds = %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit.i
-  %.sroa.71138.0..sroa_idx1139 = getelementptr inbounds nuw i8, ptr %i.gb, i64 4 ; 2 uses
+  %.sroa.71138.0..sroa_idx1139 = getelementptr inbounds nuw i8, ptr %i.gb, i64 4 ; 3 uses
   %.sroa.8.0..sroa_idx1143 = getelementptr inbounds nuw i8, ptr %i.gb, i64 8 ; 3 uses
   %i.mf = getelementptr inbounds nuw [12 x i8], ptr %i.gc, i64 %i.gd ; 4 uses
   %.sroa.01135.0.copyload1639 = load i32, ptr %i.mf, align 4, !tbaa !20 ; 3 uses
@@ -221,18 +221,18 @@ _ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6
   br i1 %i.mg, label %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i, label %.lr.ph.i21.i.preheader
 
 .lr.ph.i21.i.preheader:                           ; preds = %.preheader.i.preheader, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i
-  %.sroa.8.0.copyload1648 = phi i32 [ %.sroa.8.0.copyload.a, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.8.0.copyload1643, %.preheader.i.preheader ]
-  %.sroa.71138.0.copyload1647 = phi i32 [ %49, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.71138.0.copyload1641, %.preheader.i.preheader ] ; 3 uses
-  %.sroa.01135.0.copyload1646 = phi i32 [ %48, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.01135.0.copyload1639, %.preheader.i.preheader ] ; 3 uses
+  %.sroa.8.0.copyload1648 = phi i32 [ %.sroa.8.0.copyload, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.8.0.copyload1643, %.preheader.i.preheader ]
+  %.sroa.71138.0.copyload1647 = phi i32 [ %.sroa.8.0.copyload.a, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.71138.0.copyload1641, %.preheader.i.preheader ] ; 3 uses
+  %.sroa.01135.0.copyload1646 = phi i32 [ %.sroa.01135.0.copyload, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %.sroa.01135.0.copyload1639, %.preheader.i.preheader ] ; 3 uses
   %indvars.iv39.i1645 = phi i64 [ %indvars.iv.next40.i1649, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ], [ %i.gd, %.preheader.i.preheader ] ; 3 uses
   %indvars.iv.next40.i1649 = add nsw i64 %indvars.iv39.i1645, -1 ; 3 uses
   %i.mh = sext i32 %.sroa.01135.0.copyload1646 to i64
   br label %.lr.ph.i21.i
 
 _ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i: ; preds = %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i, %.preheader.i.preheader
-  %.sroa.01135.0.copyload.lcssa = phi i32 [ %.sroa.01135.0.copyload1639, %.preheader.i.preheader ], [ %48, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
-  %.sroa.71138.0.copyload.lcssa = phi i32 [ %.sroa.71138.0.copyload1641, %.preheader.i.preheader ], [ %49, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
-  %.sroa.8.0.copyload.lcssa = phi i32 [ %.sroa.8.0.copyload1643, %.preheader.i.preheader ], [ %.sroa.8.0.copyload.a, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
+  %.sroa.01135.0.copyload.lcssa = phi i32 [ %.sroa.01135.0.copyload1639, %.preheader.i.preheader ], [ %.sroa.01135.0.copyload, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
+  %.sroa.71138.0.copyload.lcssa = phi i32 [ %.sroa.71138.0.copyload1641, %.preheader.i.preheader ], [ %.sroa.8.0.copyload.a, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
+  %.sroa.8.0.copyload.lcssa = phi i32 [ %.sroa.8.0.copyload1643, %.preheader.i.preheader ], [ %.sroa.8.0.copyload, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.i ]
   store i32 %.sroa.01135.0.copyload.lcssa, ptr %i.gb, align 4, !tbaa !20
   store i32 %.sroa.71138.0.copyload.lcssa, ptr %.sroa.71138.0..sroa_idx1139, align 4, !tbaa !20
   store i32 %.sroa.8.0.copyload.lcssa, ptr %.sroa.8.0..sroa_idx1143, align 4, !tbaa !20
@@ -608,17 +608,18 @@ _ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6
   store i32 %.sroa.71138.0.copyload1647, ptr %.sroa.61130.0..sroa_idx1131, align 4, !tbaa !20
   %.sroa.7.0..sroa_idx1133 = getelementptr inbounds nuw i8, ptr %i.ry, i64 8
   store i32 %.sroa.8.0.copyload1648, ptr %.sroa.7.0..sroa_idx1133, align 4, !tbaa !20
-  %i.rz = getelementptr inbounds nuw [12 x i8], ptr %i.gc, i64 %indvars.iv.next40.i1649 ; 3 uses
-  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.rz, i64 8
+  %i.rz = getelementptr inbounds nuw [12 x i8], ptr %i.gc, i64 %indvars.iv.next40.i1649 ; 4 uses
+  %.sroa.01135.0.copyload = load i32, ptr %i.rz, align 4, !tbaa !20 ; 3 uses
+  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.rz, i64 4
   %.sroa.8.0.copyload.a = load i32, ptr %.sroa.8.0..sroa_idx.a, align 4, !tbaa !20 ; 3 uses
-  %46 = load <2 x i32>, ptr %i.rz, align 4, !tbaa !20 ; 3 uses
+  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.rz, i64 8
+  %.sroa.8.0.copyload = load i32, ptr %.sroa.8.0..sroa_idx, align 4, !tbaa !20 ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.rz, ptr noundef nonnull align 4 dereferenceable(12) %i.gb, i64 12, i1 false), !tbaa.struct !364
-  store <2 x i32> %46, ptr %i.gb, align 4, !tbaa !20
-  store i32 %.sroa.8.0.copyload.a, ptr %.sroa.8.0..sroa_idx1143, align 4, !tbaa !20
-  %47 = icmp slt i64 %indvars.iv39.i1645, 4
-  %48 = extractelement <2 x i32> %46, i64 0       ; 2 uses
-  %49 = extractelement <2 x i32> %46, i64 1       ; 2 uses
-  br i1 %47, label %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i, label %.lr.ph.i21.i.preheader, !llvm.loop !271
+  store i32 %.sroa.01135.0.copyload, ptr %i.gb, align 4, !tbaa !20
+  store i32 %.sroa.8.0.copyload.a, ptr %.sroa.71138.0..sroa_idx1139, align 4, !tbaa !20
+  store i32 %.sroa.8.0.copyload, ptr %.sroa.8.0..sroa_idx1143, align 4, !tbaa !20
+  %46 = icmp slt i64 %indvars.iv39.i1645, 4
+  br i1 %46, label %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i, label %.lr.ph.i21.i.preheader, !llvm.loop !271
 
 _ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE4SortEPFiPKS2_S5_PvES6_.exit: ; preds = %._crit_edge1635, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i, %.thread
   %.3445 = phi i64 [ 0, %.thread ], [ %.0442.lcssa, %_ZN13CRecordVectorIN8NArchive3N7z13CFolderRepackEE11SortRefDownEPS2_iiPFiPKS2_S6_PvES7_.exit28.thread.i ], [ %.0442.lcssa, %._crit_edge1635 ] ; 3 uses

@@ -202,8 +202,8 @@ bb.a:
   %i.r = alloca [24 x i8], align 8                ; 6 uses
   %i.s = alloca [32 x i8], align 8                ; 9 uses
   %i.t = alloca [32 x i8], align 8                ; 9 uses
-  %i.u = alloca [32 x i8], align 8                ; 8 uses
-  %i.v = alloca [24 x i8], align 8                ; 9 uses
+  %i.u = alloca [32 x i8], align 8                ; 9 uses
+  %i.v = alloca [24 x i8], align 8                ; 11 uses
   %i.w = alloca [32 x i8], align 8                ; 7 uses
   %i.x = alloca [8 x i8], align 8                 ; 4 uses
   %i.y = alloca [24 x i8], align 8                ; 4 uses
@@ -312,8 +312,10 @@ bb.a:
   %i.bu = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %i.bv = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.u, i64 8
+  %.sroa.686.i.sroa.7.0..sroa_idx247 = getelementptr inbounds nuw i8, ptr %i.u, i64 12
   %.sroa.686.i.sroa.8.0..sroa_idx251 = getelementptr inbounds nuw i8, ptr %i.u, i64 16 ; 2 uses
   %.sroa.686.i.sroa.9.0..sroa_idx255 = getelementptr inbounds nuw i8, ptr %i.u, i64 24 ; 2 uses
+  %.sroa.686.i.sroa.7.0..sroa_idx249 = getelementptr inbounds nuw i8, ptr %i.v, i64 4
   %.sroa.686.i.sroa.8.0..sroa_idx253 = getelementptr inbounds nuw i8, ptr %i.v, i64 8 ; 2 uses
   %.sroa.686.i.sroa.9.0..sroa_idx257 = getelementptr inbounds nuw i8, ptr %i.v, i64 16 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.r, i64 8
@@ -716,14 +718,12 @@ bb.bu:                                            ; preds = %bb.bt
 bb.bv:                                            ; preds = %bb.bt
   %i.gg = load b64, ptr %i.by, align 8, !noalias !96, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !96
-  %2 = bitcast i64 %i.ge to <2 x i32>
+  store i64 %i.ge, ptr %i.v, align 8, !noalias !96
   br label %bb.bw
 
 bb.bw:                                            ; preds = %bb.ca, %bb.bv
-  %storemerge761 = phi <2 x i32> [ %3, %bb.ca ], [ %2, %bb.bv ]
   %storemerge595 = phi b64 [ %.sroa.686.i.sroa.8.0.copyload252596, %bb.ca ], [ %i.gg, %bb.bv ]
   %storemerge = phi b64 [ %.sroa.686.i.sroa.9.0.copyload256594, %bb.ca ], [ 0, %bb.bv ]
-  store <2 x i32> %storemerge761, ptr %i.v, align 8, !noalias !96
   store b64 %storemerge595, ptr %.sroa.686.i.sroa.8.0..sroa_idx253, align 8, !noalias !96
   store b64 %storemerge, ptr %.sroa.686.i.sroa.9.0..sroa_idx257, align 8, !noalias !96
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !96
@@ -737,21 +737,22 @@ bb.bx:                                            ; preds = %bb.bu
 bb.by:                                            ; preds = %bb.bs
   %i.gi = load i64, ptr %i.u, align 8, !range !11, !noalias !96, !noundef !5 ; 2 uses
   %.not250.i = icmp eq i64 %i.gi, -1
-  %3 = load <2 x i32>, ptr %i.bw, align 8, !noalias !96 ; 3 uses
+  %.sroa.686.i.sroa.0.0.copyload245 = load i32, ptr %i.bw, align 8, !noalias !96 ; 2 uses
+  %.sroa.686.i.sroa.7.0.copyload248 = load i32, ptr %.sroa.686.i.sroa.7.0..sroa_idx247, align 4, !noalias !96 ; 2 uses
   br i1 %.not250.i, label %bb.ca, label %bb.bz
 
 bb.bz:                                            ; preds = %bb.by
   %.sroa.686.i.sroa.8.0.copyload = load i64, ptr %.sroa.686.i.sroa.8.0..sroa_idx251, align 8, !noalias !96
   %.sroa.686.i.sroa.9.0.copyload = load ptr, ptr %.sroa.686.i.sroa.9.0..sroa_idx255, align 8, !noalias !96
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !96
-  %4 = extractelement <2 x i32> %3, i64 0
-  %5 = extractelement <2 x i32> %3, i64 1
   br label %.loopexit
 
 bb.ca:                                            ; preds = %bb.by
   %.sroa.686.i.sroa.8.0.copyload252596 = load b64, ptr %.sroa.686.i.sroa.8.0..sroa_idx251, align 8, !noalias !96
   %.sroa.686.i.sroa.9.0.copyload256594 = load b64, ptr %.sroa.686.i.sroa.9.0..sroa_idx255, align 8, !noalias !96
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !96
+  store i32 %.sroa.686.i.sroa.0.0.copyload245, ptr %i.v, align 8, !noalias !96
+  store i32 %.sroa.686.i.sroa.7.0.copyload248, ptr %.sroa.686.i.sroa.7.0..sroa_idx249, align 4, !noalias !96
   br label %bb.bw
 
 bb.cb:                                            ; preds = %bb.ce, %bb.bw
@@ -826,8 +827,8 @@ bb.ci:                                            ; preds = %bb.cg, %bb.cd
 .loopexit:                                        ; preds = %bb.ap, %bb.bz, %bb.ci
   %.sroa.65.6 = phi ptr [ %.sroa.65.7, %bb.ci ], [ %.sroa.686.i.sroa.9.0.copyload, %bb.bz ], [ undef, %bb.ap ]
   %.sroa.60.6 = phi i64 [ %.sroa.60.7, %bb.ci ], [ %.sroa.686.i.sroa.8.0.copyload, %bb.bz ], [ undef, %bb.ap ]
-  %.sroa.53.6 = phi i32 [ %.sroa.53.7, %bb.ci ], [ %5, %bb.bz ], [ undef, %bb.ap ]
-  %.sroa.42.6 = phi i32 [ %.sroa.42.7, %bb.ci ], [ %4, %bb.bz ], [ undef, %bb.ap ]
+  %.sroa.53.6 = phi i32 [ %.sroa.53.7, %bb.ci ], [ %.sroa.686.i.sroa.7.0.copyload248, %bb.bz ], [ undef, %bb.ap ]
+  %.sroa.42.6 = phi i32 [ %.sroa.42.7, %bb.ci ], [ %.sroa.686.i.sroa.0.0.copyload245, %bb.bz ], [ undef, %bb.ap ]
   %.sroa.26.6 = phi i64 [ %.sroa.26.7, %bb.ci ], [ %i.gi, %bb.bz ], [ 0, %bb.ap ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !96
   br label %.loopexit349

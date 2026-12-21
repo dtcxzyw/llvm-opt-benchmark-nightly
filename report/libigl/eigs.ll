@@ -205,7 +205,7 @@ bb.a:
   %i.d = sdiv i64 %i.c, %2
   %.sroa.speculated81 = tail call i64 @llvm.smin.i64(i64 %1, i64 %i.d)
   %i.e = mul nsw i64 %.sroa.speculated81, %2      ; 3 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 104 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 104 ; 4 uses
   store i64 %i.e, ptr %i.f, align 8, !tbaa !202
   %i.g = getelementptr inbounds nuw i8, ptr %7, i64 160 ; 5 uses
   store i64 %i.e, ptr %i.g, align 8, !tbaa !203
@@ -468,14 +468,16 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.cm, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z, %bb.y, %bb.x, %.backedge
-  %i.cn = load i64, ptr %i.g, align 8, !tbaa !203
-  %i.co = sdiv i64 %i.cn, 2
-  store i64 %i.co, ptr %i.g, align 8, !tbaa !203
-  %8 = load <2 x i64>, ptr %i.j, align 8, !tbaa !161
-  %9 = sdiv <2 x i64> %8, splat (i64 2)           ; 2 uses
-  store <2 x i64> %9, ptr %i.j, align 8, !tbaa !161
-  %10 = extractelement <2 x i64> %9, i64 1        ; 2 uses
-  %i.cp = icmp slt i64 %10, %3
+  %i.cn = load i64, ptr %i.f, align 8, !tbaa !202
+  %i.co = sdiv i64 %i.cn, 2                       ; 3 uses
+  store i64 %i.co, ptr %i.f, align 8, !tbaa !202
+  %8 = load i64, ptr %i.g, align 8, !tbaa !203
+  %9 = sdiv i64 %8, 2
+  store i64 %9, ptr %i.g, align 8, !tbaa !203
+  %10 = load i64, ptr %i.j, align 8, !tbaa !204
+  %11 = sdiv i64 %10, 2
+  store i64 %11, ptr %i.j, align 8, !tbaa !204
+  %i.cp = icmp slt i64 %i.co, %3
   br i1 %i.cp, label %.loopexit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.z, %bb.aa
@@ -508,7 +510,7 @@ bb.af:                                            ; preds = %bb.ae
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.aa, %bb.af, %bb.b
-  %.0 = phi i64 [ %i.t, %bb.b ], [ 0, %bb.af ], [ %10, %bb.aa ]
+  %.0 = phi i64 [ %i.t, %bb.b ], [ 0, %bb.af ], [ %i.co, %bb.aa ]
   ret i64 %.0
 }
 

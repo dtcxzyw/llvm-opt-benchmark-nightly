@@ -49,65 +49,72 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.split.us.split.us:                         ; preds = %.lr.ph.split.us, %bb.h
   %.07798.us.us = phi i64 [ %i.ae, %bb.h ], [ 0, %.lr.ph.split.us ] ; 2 uses
-  %.07897.us.us.a = phi i32 [ %.3.us.us.2.a, %bb.h ], [ %i.f, %.lr.ph.split.us ] ; 4 uses
-  %7 = phi <2 x i32> [ %13, %bb.h ], [ zeroinitializer, %.lr.ph.split.us ] ; 2 uses
+  %.07897.us.us = phi i32 [ %.3.us.us.2, %bb.h ], [ %i.f, %.lr.ph.split.us ] ; 4 uses
+  %.07897.us.us.a = phi i32 [ %.3.us.us.2.a, %bb.h ], [ 0, %.lr.ph.split.us ] ; 2 uses
+  %.08193.us.us = phi i32 [ %.384.us.us.2, %bb.h ], [ 0, %.lr.ph.split.us ] ; 2 uses
   %i.g = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %.07798.us.us ; 3 uses
   %i.h = load i32, ptr %i.g, align 4, !tbaa !13
   %i.i = zext i32 %i.h to i64
   %i.j = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.i ; 2 uses
   %i.k = load i32, ptr %i.j, align 4, !tbaa !13
-  %i.l = sub i32 %.07897.us.us.a, %i.k
+  %i.l = sub i32 %.07897.us.us, %i.k
   %i.m = icmp ugt i32 %i.l, %3
   br i1 %i.m, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph.split.us.split.us
-  %i.n = add i32 %.07897.us.us.a, 1
-  store i32 %.07897.us.us.a, ptr %i.j, align 4, !tbaa !13
-  %8 = add <2 x i32> %7, splat (i32 1)
+  %i.n = add i32 %.07897.us.us, 1
+  store i32 %.07897.us.us, ptr %i.j, align 4, !tbaa !13
+  %7 = add i32 %.07897.us.us.a, 1
+  %8 = add i32 %.08193.us.us, 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.lr.ph.split.us.split.us
-  %.3.us.us.a = phi i32 [ %i.n, %bb.c ], [ %.07897.us.us.a, %.lr.ph.split.us.split.us ] ; 4 uses
-  %9 = phi <2 x i32> [ %8, %bb.c ], [ %7, %.lr.ph.split.us.split.us ] ; 2 uses
+  %.384.us.us = phi i32 [ %8, %bb.c ], [ %.08193.us.us, %.lr.ph.split.us.split.us ] ; 2 uses
+  %.3.us.us.a = phi i32 [ %7, %bb.c ], [ %.07897.us.us.a, %.lr.ph.split.us.split.us ] ; 2 uses
+  %.3.us.us = phi i32 [ %i.n, %bb.c ], [ %.07897.us.us, %.lr.ph.split.us.split.us ] ; 4 uses
   %i.o = getelementptr i8, ptr %i.g, i64 4
   %i.p = load i32, ptr %i.o, align 4, !tbaa !13
   %i.q = zext i32 %i.p to i64
   %i.r = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.q ; 2 uses
   %i.s = load i32, ptr %i.r, align 4, !tbaa !13
-  %i.t = sub i32 %.3.us.us.a, %i.s
+  %i.t = sub i32 %.3.us.us, %i.s
   %i.u = icmp ugt i32 %i.t, %3
   br i1 %i.u, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %i.v = add i32 %.3.us.us.a, 1
-  store i32 %.3.us.us.a, ptr %i.r, align 4, !tbaa !13
-  %10 = add <2 x i32> %9, splat (i32 1)
+  %i.v = add i32 %.3.us.us, 1
+  store i32 %.3.us.us, ptr %i.r, align 4, !tbaa !13
+  %9 = add i32 %.3.us.us.a, 1
+  %10 = add i32 %.384.us.us, 1
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %.3.us.us.1.a = phi i32 [ %i.v, %bb.e ], [ %.3.us.us.a, %bb.d ] ; 4 uses
-  %11 = phi <2 x i32> [ %10, %bb.e ], [ %9, %bb.d ] ; 2 uses
+  %.384.us.us.1 = phi i32 [ %10, %bb.e ], [ %.384.us.us, %bb.d ] ; 2 uses
+  %.3.us.us.1.a = phi i32 [ %9, %bb.e ], [ %.3.us.us.a, %bb.d ] ; 2 uses
+  %.3.us.us.1 = phi i32 [ %i.v, %bb.e ], [ %.3.us.us, %bb.d ] ; 4 uses
   %i.w = getelementptr i8, ptr %i.g, i64 8
   %i.x = load i32, ptr %i.w, align 4, !tbaa !13
   %i.y = zext i32 %i.x to i64
   %i.z = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %i.y ; 2 uses
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !13
-  %i.ab = sub i32 %.3.us.us.1.a, %i.aa
+  %i.ab = sub i32 %.3.us.us.1, %i.aa
   %i.ac = icmp ugt i32 %i.ab, %3
   br i1 %i.ac, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.ad = add i32 %.3.us.us.1.a, 1
-  store i32 %.3.us.us.1.a, ptr %i.z, align 4, !tbaa !13
-  %12 = add <2 x i32> %11, splat (i32 1)
+  %i.ad = add i32 %.3.us.us.1, 1
+  store i32 %.3.us.us.1, ptr %i.z, align 4, !tbaa !13
+  %11 = add i32 %.3.us.us.1.a, 1
+  %12 = add i32 %.384.us.us.1, 1
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %.3.us.us.2.a = phi i32 [ %i.ad, %bb.g ], [ %.3.us.us.1.a, %bb.f ]
-  %13 = phi <2 x i32> [ %12, %bb.g ], [ %11, %bb.f ] ; 3 uses
+  %.384.us.us.2 = phi i32 [ %12, %bb.g ], [ %.384.us.us.1, %bb.f ] ; 2 uses
+  %.3.us.us.2.a = phi i32 [ %11, %bb.g ], [ %.3.us.us.1.a, %bb.f ] ; 2 uses
+  %.3.us.us.2 = phi i32 [ %i.ad, %bb.g ], [ %.3.us.us.1, %bb.f ]
   %i.ae = add i64 %.07798.us.us, 3                ; 2 uses
   %i.af = icmp ult i64 %i.ae, %1
-  br i1 %i.af, label %.lr.ph.split.us.split.us, label %.preheader.loopexit138, !llvm.loop !19
+  br i1 %i.af, label %.lr.ph.split.us.split.us, label %.preheader, !llvm.loop !19
 
 .lr.ph.split.us.split:                            ; preds = %.lr.ph.split.us, %bb.p
   %.07798.us = phi i64 [ %i.bq, %bb.p ], [ 0, %.lr.ph.split.us ] ; 2 uses
@@ -196,15 +203,10 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %i.br = icmp ult i64 %i.bq, %1
   br i1 %i.br, label %.lr.ph.split.us.split, label %.preheader, !llvm.loop !19
 
-.preheader.loopexit138:                           ; preds = %bb.h
-  %14 = extractelement <2 x i32> %13, i64 1
-  %15 = extractelement <2 x i32> %13, i64 0
-  br label %.preheader
-
-.preheader:                                       ; preds = %bb.z, %bb.p, %.preheader.loopexit138, %bb.b
-  %.081.lcssa = phi i32 [ 0, %bb.b ], [ %15, %.preheader.loopexit138 ], [ %.384.us.2, %bb.p ], [ %.384.2, %bb.z ]
-  %.sroa.0.sroa.6.0.lcssa = phi i32 [ 0, %bb.b ], [ 0, %.preheader.loopexit138 ], [ %.sroa.0.sroa.6.1.us, %bb.p ], [ %.sroa.0.sroa.6.1, %bb.z ]
-  %.sroa.0.sroa.0.0.lcssa = phi i32 [ 0, %bb.b ], [ %14, %.preheader.loopexit138 ], [ %.sroa.0.sroa.0.2.us.2, %bb.p ], [ %.sroa.0.sroa.0.2.2, %bb.z ] ; 3 uses
+.preheader:                                       ; preds = %bb.z, %bb.h, %bb.p, %bb.b
+  %.081.lcssa = phi i32 [ 0, %bb.b ], [ %.384.us.2, %bb.p ], [ %.384.us.us.2, %bb.h ], [ %.384.2, %bb.z ]
+  %.sroa.0.sroa.6.0.lcssa = phi i32 [ 0, %bb.b ], [ %.sroa.0.sroa.6.1.us, %bb.p ], [ 0, %bb.h ], [ %.sroa.0.sroa.6.1, %bb.z ]
+  %.sroa.0.sroa.0.0.lcssa = phi i32 [ 0, %bb.b ], [ %.sroa.0.sroa.0.2.us.2, %bb.p ], [ %.3.us.us.2.a, %bb.h ], [ %.sroa.0.sroa.0.2.2, %bb.z ] ; 3 uses
   %.not111 = icmp eq i64 %2, 0
   br i1 %.not111, label %._crit_edge, label %.lr.ph108.preheader
 
