@@ -205,17 +205,17 @@ bb.c:                                             ; preds = %bb.b
   %i.q = mul nuw nsw i32 %i.p, 9
   %i.r = add nuw nsw i32 %i.q, 73
   %i.s = lshr i32 %i.r, 6
-  %narrow.i.i.i = add nuw nsw i32 %i.s, 2
+  %narrow.i.i.i = add nuw nsw i32 %i.s, 1
   %i.t = zext nneg i32 %narrow.i.i.i to i64
   br label %"_ZN92_$LT$hashbrown..map..Iter$LT$K$C$V$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold28_$u7b$$u7b$closure$u7d$$u7d$17h1656736a7dcbf1c4E.exit"
 
 "_ZN92_$LT$hashbrown..map..Iter$LT$K$C$V$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold28_$u7b$$u7b$closure$u7d$$u7d$17h1656736a7dcbf1c4E.exit": ; preds = %bb.b, %bb.c
-  %.sroa.0.0.i.i.i = phi i64 [ %i.t, %bb.c ], [ 1, %bb.b ]
+  %.sroa.0.0.i.i.i = phi i64 [ %i.t, %bb.c ], [ 0, %bb.b ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val.i) ]
   %i.u = load ptr, ptr %.val.i, align 8, !nonnull !24, !align !38, !noundef !24
   %.val8.i.i.i = load float, ptr %i.u, align 4, !noundef !24
   %i.v = fcmp oeq float %.val17, %.val8.i.i.i
-  %spec.select.i.i.i = select i1 %i.v, i64 0, i64 5
+  %spec.select.i.i.i = select i1 %i.v, i64 1, i64 6
   %i.w = add i64 %.sroa.0.0.i.i.i, %.sroa.02.0.ph
   %i.x = add i64 %i.w, %spec.select.i.i.i
   %i.y = add i64 %.sroa.0.0.ph, -1

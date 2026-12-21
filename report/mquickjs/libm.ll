@@ -204,7 +204,7 @@ bb.a:
   %.078 = select i1 %i.d, i32 %i.h, i32 %i.c      ; 2 uses
   %i.i = ashr i32 %.078, 20
   %i.j = select i1 %i.d, i32 -1076, i32 -1023
-  %i.k = add nsw i32 %i.j, %i.i                   ; 3 uses
+  %i.k = add nsw i32 %i.i, %i.j                   ; 3 uses
   %i.l = and i32 %.078, 1048575                   ; 4 uses
   %i.m = or disjoint i32 %i.l, 1072693248         ; 2 uses
   %i.n = icmp samesign ult i32 %i.l, 235663

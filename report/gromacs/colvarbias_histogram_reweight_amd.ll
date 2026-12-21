@@ -204,8 +204,8 @@ bb.z:                                             ; preds = %.loopexit
   br label %bb.ah
 
 bb.aa:                                            ; preds = %bb.s, %bb.r
-  %i.jy = icmp eq i32 %i.ae, 0
-  %i.jz = select i1 %i.jy, i32 1, i32 -1          ; 4 uses
+  %i.jy = icmp eq i32 %i.ae, 0                    ; 2 uses
+  %i.jz = select i1 %i.jy, i32 1, i32 -1          ; 3 uses
   %i.ka = getelementptr inbounds nuw i8, ptr %0, i64 320
   %i.kb = load i64, ptr %i.ka, align 8, !tbaa !82 ; 10 uses
   %.not2125.not.i.i61 = icmp eq i64 %i.kb, 0
@@ -215,8 +215,8 @@ bb.aa:                                            ; preds = %bb.s, %bb.r
   %i.kc = getelementptr inbounds nuw i8, ptr %0, i64 464
   %i.kd = load ptr, ptr %i.kc, align 8, !tbaa !75
   %i.ke = load double, ptr %i.kd, align 8, !tbaa !79 ; 3 uses
-  %reass.add = shl nsw i32 %i.jz, 1
-  %i.kf = add i32 %reass.add, %i.ae
+  %4 = select i1 %i.jy, i32 2, i32 -2
+  %i.kf = add i32 %4, %i.ae
   store i32 %i.kf, ptr %i.ad, align 4, !tbaa !70
   br label %.loopexit94
 

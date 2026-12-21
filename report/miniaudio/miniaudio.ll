@@ -205,9 +205,9 @@ bb.bu:                                            ; preds = %ma_dr_mp3_L3_read_s
   %i.zc = load i8, ptr %i.ny, align 1, !tbaa !119
   %i.zd = and i8 %i.zc, -32
   %i.ze = icmp eq i8 %i.zd, 96
-  %.neg.neg109.i.i = select i1 %i.ze, i32 2, i32 0
+  %.neg.neg109.i.i = select i1 %i.ze, i32 216, i32 214
   %reass.sub = sub nsw i32 %.neg.neg109.i.i, %i.zb
-  %i.zf = add nsw i32 %reass.sub, 258
+  %i.zf = add nsw i32 %reass.sub, 44
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.bv, %.loopexit.i.i

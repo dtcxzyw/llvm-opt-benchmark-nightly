@@ -204,7 +204,7 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 2
   %i.c = and i8 %i.b, -16
   %i.d = select i1 %2, i8 9, i8 1
-  %i.e = or disjoint i8 %i.d, %i.c
+  %i.e = or disjoint i8 %i.c, %i.d
   store i8 %i.e, ptr %i.a, align 2
   %i.f = load ptr, ptr %0, align 8, !tbaa !54
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 4
@@ -607,7 +607,7 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 2
   %i.c = and i8 %i.b, -16
   %i.d = select i1 %1, i8 11, i8 3
-  %i.e = or disjoint i8 %i.d, %i.c
+  %i.e = or disjoint i8 %i.c, %i.d
   store i8 %i.e, ptr %i.a, align 2
   %i.f = load ptr, ptr %0, align 8, !tbaa !54     ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 2
@@ -1010,7 +1010,7 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 2
   %i.c = and i8 %i.b, -16
   %i.d = select i1 %1, i8 10, i8 2
-  %i.e = or disjoint i8 %i.d, %i.c
+  %i.e = or disjoint i8 %i.c, %i.d
   store i8 %i.e, ptr %i.a, align 2
   %i.f = load ptr, ptr %0, align 8, !tbaa !54     ; 2 uses
   %i.g = load i16, ptr %i.f, align 4, !tbaa !47
@@ -1050,7 +1050,7 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 2
   %i.c = and i8 %i.b, -16
   %i.d = select i1 %1, i8 10, i8 2
-  %i.e = or disjoint i8 %i.d, %i.c
+  %i.e = or disjoint i8 %i.c, %i.d
   store i8 %i.e, ptr %i.a, align 2
   %i.f = load ptr, ptr %0, align 8, !tbaa !54     ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 2

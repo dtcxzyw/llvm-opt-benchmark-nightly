@@ -204,7 +204,6 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 1664
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !86
   %.not = icmp ne ptr %i.d, null                  ; 2 uses
-  %spec.select = select i1 %.not, i64 64, i64 0
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 4 uses
   %i.f = load i32, ptr %i.e, align 8, !tbaa !91   ; 3 uses
   %i.g = add i32 %i.f, -100
@@ -263,7 +262,8 @@ bb.h:                                             ; preds = %bb.g
   br label %.thread124
 
 bb.i:                                             ; preds = %bb.g
-  %i.ad = and i64 %spec.select, %i.aa
+  %1 = select i1 %.not, i64 64, i64 0
+  %i.ad = and i64 %1, %i.aa
   %.not17.i = icmp eq i64 %i.ad, 0
   br i1 %.not17.i, label %bb.k, label %bb.j
 

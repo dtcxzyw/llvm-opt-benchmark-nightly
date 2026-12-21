@@ -161,16 +161,16 @@ bb.e:                                             ; preds = %.noexc35, %.noexc32
   %.0.i.i = select i1 %i.v, i32 0, i32 %i.z
   %i.aa = load i8, ptr @_ZN5FFlag20LuauCodegenNoEcbDataE, align 8, !tbaa !44, !range !45, !noalias !56, !noundef !46
   %i.ab = trunc nuw i8 %i.aa to i1
-  %i.ac = select i1 %i.ab, i32 256, i32 176       ; 3 uses
-  %i.ad = add nuw nsw i32 %.0.i.i, %i.ac
-  %7 = or disjoint i32 %i.ad, 8                   ; 3 uses
-  %.sroa.5393.0.insert.ext.i = zext nneg i32 %7 to i64
+  %i.ac = select i1 %i.ab, i32 264, i32 184       ; 2 uses
+  %i.ad = add nuw nsw i32 %.0.i.i, %i.ac          ; 3 uses
+  %.sroa.5393.0.insert.ext.i = zext nneg i32 %i.ad to i64
   %.sroa.5393.0.insert.shift.i = shl nuw nsw i64 %.sroa.5393.0.insert.ext.i, 32
   %.sroa.0389.0.insert.insert.i = or disjoint i64 %.sroa.5393.0.insert.shift.i, 276856834 ; 2 uses
   invoke void @_ZN4Luau7CodeGen3X6418AssemblyBuilderX643subENS1_10OperandX64ES3_(ptr noundef nonnull align 8 dereferenceable(268) %5, i64 270827520, i64 %.sroa.0389.0.insert.insert.i)
           to label %.noexc36 unwind label %bb.bi, !noalias !56
 
 .noexc36:                                         ; preds = %bb.e
+  %7 = add nsw i32 %i.ac, -8                      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #10, !noalias !56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false), !tbaa !59, !noalias !56
   %i.ae = load i32, ptr %i.n, align 4, !tbaa !57, !noalias !56
@@ -223,7 +223,7 @@ bb.h:                                             ; preds = %_ZNSt6vectorIN4Luau
   %i.av = shl nuw nsw i64 %indvars.iv.i, 3
   %i.aw = or disjoint i64 %i.av, 5                ; 3 uses
   %i.ax = and i32 %.0160459.i, 255                ; 2 uses
-  %i.ay = add nuw nsw i32 %i.ax, %i.ac
+  %i.ay = add nuw nsw i32 %i.ax, %7
   %.sroa.21.0.insert.ext.i.i = zext nneg i32 %i.ay to i64
   %.sroa.21.0.insert.shift.i.i = shl nuw nsw i64 %.sroa.21.0.insert.ext.i.i, 32
   %.sroa.0376.0.insert.insert.i = or disjoint i64 %.sroa.21.0.insert.shift.i.i, 354713601
@@ -332,7 +332,7 @@ bb.p:                                             ; preds = %bb.o
   %i.cd = load ptr, ptr %i.b, align 8, !tbaa !55, !noalias !56
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 72
   %i.cf = load ptr, ptr %i.ce, align 8, !noalias !56
-  invoke void %i.cf(ptr noundef nonnull align 8 dereferenceable(8) %i.b, i32 noundef %i.ca, i32 noundef %7, i1 noundef zeroext true, ptr nonnull %2, i64 5, ptr noundef nonnull align 8 dereferenceable(24) %3)
+  invoke void %i.cf(ptr noundef nonnull align 8 dereferenceable(8) %i.b, i32 noundef %i.ca, i32 noundef %i.ad, i1 noundef zeroext true, ptr nonnull %2, i64 5, ptr noundef nonnull align 8 dereferenceable(24) %3)
           to label %bb.q unwind label %bb.s, !noalias !56, !inline_history !49
 
 bb.q:                                             ; preds = %bb.p
@@ -381,7 +381,7 @@ bb.u:                                             ; preds = %bb.o
   %i.ct = load ptr, ptr %i.b, align 8, !tbaa !55, !noalias !56
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 72
   %i.cv = load ptr, ptr %i.cu, align 8, !noalias !56
-  invoke void %i.cv(ptr noundef nonnull align 8 dereferenceable(8) %i.b, i32 noundef %i.ca, i32 noundef %7, i1 noundef zeroext false, ptr nonnull %4, i64 8, ptr noundef nonnull align 8 dereferenceable(24) %1)
+  invoke void %i.cv(ptr noundef nonnull align 8 dereferenceable(8) %i.b, i32 noundef %i.ca, i32 noundef %i.ad, i1 noundef zeroext false, ptr nonnull %4, i64 8, ptr noundef nonnull align 8 dereferenceable(24) %1)
           to label %bb.v unwind label %bb.w, !noalias !56, !inline_history !49
 
 bb.v:                                             ; preds = %bb.u
@@ -469,7 +469,7 @@ bb.aj:                                            ; preds = %bb.ai
   %.0161462.i = phi i32 [ 0, %.preheader.preheader.i ], [ %i.de, %bb.ak ]
   %i.db = shl nuw nsw i64 %indvars.iv467.i, 19
   %i.dc = and i32 %.0161462.i, 255                ; 2 uses
-  %i.dd = add nuw nsw i32 %i.dc, %i.ac
+  %i.dd = add nuw nsw i32 %i.dc, %7
   %.sroa.21.0.insert.ext.i189.i = zext nneg i32 %i.dd to i64
   %.sroa.21.0.insert.shift.i190.i = shl nuw nsw i64 %.sroa.21.0.insert.ext.i189.i, 32
   %.sroa.0247.0.insert.insert.i = or disjoint i64 %.sroa.21.0.insert.shift.i190.i, 354713601

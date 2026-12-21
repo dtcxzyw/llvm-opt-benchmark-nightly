@@ -202,6 +202,7 @@ bb.gq:                                            ; preds = %bb.gp
           to label %bb.gr unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.gr:                                            ; preds = %bb.gq
+  %58 = add i32 %i.tl, 132
   %i.tm = load ptr, ptr %i.mj, align 8, !tbaa !71 ; 3 uses
   %i.tn = getelementptr inbounds nuw i8, ptr %i.mg, i64 72 ; 4 uses
   %.not356428 = icmp eq ptr %i.tm, %i.tn
@@ -284,9 +285,8 @@ bb.gx:                                            ; preds = %bb.gw, %bb.gv
   %i.uk = load i64, ptr %i.uj, align 8, !tbaa !92
   %i.ul = and i64 %i.uk, 17129828352
   %.not.i.i252 = icmp eq i64 %i.ul, 0
-  %..i.i = select i1 %.not.i.i252, i32 4, i32 8
-  %58 = add i32 %i.tl, 136
-  %i.um = add i32 %58, %.sroa.0336.0.lcssa
+  %..i.i = select i1 %.not.i.i252, i32 8, i32 12
+  %i.um = add i32 %.sroa.0336.0.lcssa, %58
   %i.un = add i32 %i.um, %..i.i
   store i32 %i.un, ptr %39, align 4, !tbaa !732
   call void @llvm.lifetime.start.p0(ptr nonnull %55) #22
