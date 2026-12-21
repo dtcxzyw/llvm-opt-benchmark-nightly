@@ -1,0 +1,588 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/yoga/original/FlexLine?download=true
+inline.NumInlined: 434
+inline.NumDeleted: 191
+begin_hunk_0
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-pc-linux-gnu"
+
+%"struct.facebook::yoga::FlexLine" = type <{ %"class.std::vector", float, [4 x i8], i64, %"struct.facebook::yoga::FlexLineRunningLayout", [4 x i8] }>
+%"class.std::vector" = type { %"struct.std::_Vector_base" }
+%"struct.std::_Vector_base" = type { %"struct.std::_Vector_base<facebook::yoga::Node *, std::allocator<facebook::yoga::Node *>>::_Vector_impl" }
+%"struct.std::_Vector_base<facebook::yoga::Node *, std::allocator<facebook::yoga::Node *>>::_Vector_impl" = type { %"struct.std::_Vector_base<facebook::yoga::Node *, std::allocator<facebook::yoga::Node *>>::_Vector_impl_data" }
+%"struct.std::_Vector_base<facebook::yoga::Node *, std::allocator<facebook::yoga::Node *>>::_Vector_impl_data" = type { ptr, ptr, ptr }
+%"struct.facebook::yoga::FlexLineRunningLayout" = type { float, float, float, float, float }
+%"struct.facebook::yoga::LayoutableChildren<facebook::yoga::Node>::Iterator" = type { ptr, i64, %"class.std::forward_list" }
+%"class.std::forward_list" = type { %"struct.std::_Fwd_list_base" }
+%"struct.std::_Fwd_list_base" = type { %"struct.std::_Fwd_list_base<std::pair<const facebook::yoga::Node *, unsigned long>, std::allocator<std::pair<const facebook::yoga::Node *, unsigned long>>>::_Fwd_list_impl" }
+%"struct.std::_Fwd_list_base<std::pair<const facebook::yoga::Node *, unsigned long>, std::allocator<std::pair<const facebook::yoga::Node *, unsigned long>>>::_Fwd_list_impl" = type { %"struct.std::_Fwd_list_node_base" }
+%"struct.std::_Fwd_list_node_base" = type { ptr }
+
+$_ZN8facebook4yoga24boundAxisWithinMinAndMaxEPKNS0_4NodeENS0_9DirectionENS0_13FlexDirectionENS0_13FloatOptionalEff = comdat any
+
+$_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEi = comdat any
+
+$_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf = comdat any
+
+$_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE = comdat any
+
+$_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8Iterator4nextEv = comdat any
+
+$_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8Iterator17skipContentsNodesEv = comdat any
+
+@.str = private unnamed_addr constant [16 x i8] c"vector::reserve\00", align 1
+@.str.1 = private unnamed_addr constant [74 x i8] c"vector::_M_range_check: __n (which is %zu) >= this->size() (which is %zu)\00", align 1
+@.str.2 = private unnamed_addr constant [22 x i8] c"Invalid physical edge\00", align 1
+@.str.4 = private unnamed_addr constant [26 x i8] c"vector::_M_realloc_insert\00", align 1
+@switch.table._ZN8facebook4yoga17calculateFlexLineEPNS0_4NodeENS0_9DirectionEffffRNS0_18LayoutableChildrenIS1_E8IteratorEm = private unnamed_addr constant [4 x i8] c"\01\03\00\02", align 4
+@switch.table._ZN8facebook4yoga17calculateFlexLineEPNS0_4NodeENS0_9DirectionEffffRNS0_18LayoutableChildrenIS1_E8IteratorEm.1 = private unnamed_addr constant [4 x i8] c"\03\01\02\00", align 4
+
+; Function Attrs: mustprogress uwtable
+define hidden void @_ZN8facebook4yoga17calculateFlexLineEPNS0_4NodeENS0_9DirectionEffffRNS0_18LayoutableChildrenIS1_E8IteratorEm(ptr dead_on_unwind noalias nofree writable writeonly sret(%"struct.facebook::yoga::FlexLine") align 8 captures(none) %0, ptr noundef %1, i8 noundef zeroext %2, float noundef %3, float noundef %4, float noundef %5, float noundef %6, ptr noundef nonnull align 8 dereferenceable(24) %7, i64 noundef %8) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+bb.a:
+  %9 = alloca %"struct.facebook::yoga::LayoutableChildren<facebook::yoga::Node>::Iterator", align 8 ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 696
+  %i.b = getelementptr inbounds nuw i8, ptr %1, i64 704
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !14   ; 2 uses
+  %i.d = load ptr, ptr %i.a, align 8, !tbaa !15   ; 2 uses
+  %i.e = ptrtoint ptr %i.c to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  %i.g = sub i64 %i.e, %i.f                       ; 3 uses
+  %i.h = icmp ugt i64 %i.g, 9223372036854775800
+  br i1 %i.h, label %bb.b, label %bb.c
+
+bb.b:                                             ; preds = %bb.a
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str) #10
+          to label %.noexc unwind label %bb.m
+
+.noexc:                                           ; preds = %bb.b
+  unreachable
+
+bb.c:                                             ; preds = %bb.a
+  %.not = icmp eq ptr %i.c, %i.d
+  br i1 %.not, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit, label %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i
+
+_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i: ; preds = %bb.c
+  %i.i = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.g) #11
+          to label %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE13_M_deallocateEPS3_m.exit.i unwind label %bb.m ; 2 uses
+
+_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE13_M_deallocateEPS3_m.exit.i: ; preds = %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i
+  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.g
+  br label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit
+
+_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit: ; preds = %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE13_M_deallocateEPS3_m.exit.i, %bb.c
+  %.sroa.0151.6 = phi ptr [ %i.i, %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE13_M_deallocateEPS3_m.exit.i ], [ null, %bb.c ] ; 6 uses
+  %.sroa.22.6 = phi ptr [ %i.j, %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE13_M_deallocateEPS3_m.exit.i ], [ null, %bb.c ] ; 4 uses
+  %i.k = invoke noundef zeroext i8 @_ZN8facebook4yoga4Node16resolveDirectionENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(744) %1, i8 noundef zeroext %2)
+          to label %bb.d unwind label %bb.m       ; 2 uses
+
+bb.d:                                             ; preds = %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 3 uses
+  %i.m = load i32, ptr %i.l, align 8              ; 2 uses
+  %i.n = trunc i32 %i.m to i8
+  %i.o = lshr i8 %i.n, 2
+  %i.p = and i8 %i.o, 3                           ; 2 uses
+  %i.q = icmp eq i8 %i.k, 2
+  br i1 %i.q, label %bb.e, label %bb.g
+
+bb.e:                                             ; preds = %bb.d
+  switch i8 %i.p, label %bb.g [
+    i8 2, label %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit
+    i8 3, label %bb.f
+  ]
+
+bb.f:                                             ; preds = %bb.e
+  br label %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit
+
+bb.g:                                             ; preds = %bb.e, %bb.d
+  br label %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit
+
+_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit: ; preds = %bb.e, %bb.f, %bb.g
+  %.0.i = phi i8 [ %i.p, %bb.g ], [ 2, %bb.f ], [ 3, %bb.e ] ; 4 uses
+  %i.r = icmp ult i32 %i.m, 1073741824
+  %.not188 = icmp samesign ult i8 %.0.i, 2        ; 3 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %1, i64 145
+  %.val.i.i = load i16, ptr %i.s, align 1
+  %..i = select i1 %.not188, i64 87, i64 85
+  %i.t = getelementptr inbounds nuw i8, ptr %i.l, i64 %..i
+  %i.u = load i16, ptr %i.t, align 1, !tbaa !18   ; 2 uses
+  %i.v = and i16 %i.u, 7
+  %.not.i3.i = icmp eq i16 %i.v, 0
+  %.sroa.0.0.i5.i = select i1 %.not.i3.i, i16 %.val.i.i, i16 %i.u
+  %i.w = invoke float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.l, i16 %.sroa.0.0.i5.i, float noundef %6)
+          to label %bb.h unwind label %bb.m       ; 2 uses
+
+bb.h:                                             ; preds = %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit
+  %.sink.i.inv.i = fcmp ult float %i.w, 0.000000e+00
+  %i.x = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.y = load ptr, ptr %7, align 8, !tbaa !27     ; 2 uses
+  %.not.i244 = icmp ne ptr %i.y, null
+  %i.z = load i64, ptr %i.x, align 8              ; 2 uses
+  %i.aa = icmp ne i64 %i.z, 0
+  %i.ab = select i1 %.not.i244, i1 true, i1 %i.aa
+  br i1 %i.ab, label %.lr.ph, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit
+
+.lr.ph:                                           ; preds = %bb.h
+  %.0.i.i.i = zext i1 %.not188 to i32
+  %.0.i.i4.i = select i1 %.not188, i32 3, i32 2
+  %i.ac = getelementptr inbounds nuw i8, ptr %9, i64 16
+  %i.ad = zext nneg i8 %.0.i to i64
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._ZN8facebook4yoga17calculateFlexLineEPNS0_4NodeENS0_9DirectionEffffRNS0_18LayoutableChildrenIS1_E8IteratorEm, i64 %i.ad
+  %i.ae = zext nneg i8 %.0.i to i64
+  %switch.gep347 = getelementptr inbounds nuw i8, ptr @switch.table._ZN8facebook4yoga17calculateFlexLineEPNS0_4NodeENS0_9DirectionEffffRNS0_18LayoutableChildrenIS1_E8IteratorEm.1, i64 %i.ae
+  br label %bb.i
+
+bb.i:                                             ; preds = %.lr.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit
+  %i.af = phi i64 [ %i.z, %.lr.ph ], [ %i.de, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
+  %i.ag = phi ptr [ %i.y, %.lr.ph ], [ %i.dd, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 2 uses
+  %.066252 = phi ptr [ null, %.lr.ph ], [ %.268.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
+  %.069251 = phi i64 [ 0, %.lr.ph ], [ %.372.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
+  %.074250 = phi float [ 0.000000e+00, %.lr.ph ], [ %.377.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 5 uses
+  %.079249 = phi float [ 0.000000e+00, %.lr.ph ], [ %.382.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 5 uses
+  %.084248 = phi float [ 0.000000e+00, %.lr.ph ], [ %16, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.sroa.22.0247 = phi ptr [ %.sroa.22.6, %.lr.ph ], [ %.sroa.22.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 7 uses
+  %.sroa.14.0246 = phi ptr [ %.sroa.0151.6, %.lr.ph ], [ %.sroa.14.1.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 7 uses
+  %.sroa.0151.0245 = phi ptr [ %.sroa.0151.6, %.lr.ph ], [ %.sroa.0151.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 10 uses
+  %10 = phi <2 x float> [ zeroinitializer, %.lr.ph ], [ %15, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 696
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.ag, i64 704
+  %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !14
+  %i.ak = load ptr, ptr %i.ah, align 8, !tbaa !15 ; 2 uses
+  %i.al = ptrtoint ptr %i.aj to i64
+  %i.am = ptrtoint ptr %i.ak to i64
+  %i.an = sub i64 %i.al, %i.am
+  %i.ao = ashr exact i64 %i.an, 3                 ; 2 uses
+  %.not.i.i.i.i = icmp ult i64 %i.af, %i.ao
+  br i1 %.not.i.i.i.i, label %bb.k, label %bb.j
+
+bb.j:                                             ; preds = %bb.i
+  invoke void (ptr, ...) @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef nonnull @.str.1, i64 noundef %i.af, i64 noundef %i.ao) #10
+          to label %.noexc109 unwind label %.loopexit.split-lp.loopexit.split-lp
+
+.noexc109:                                        ; preds = %bb.j
+  unreachable
+
+bb.k:                                             ; preds = %bb.i
+  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.ak, i64 %i.af
+  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !28 ; 12 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.aq, i64 56 ; 7 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %i.aq, i64 60
+  %i.at = load i8, ptr %i.as, align 4
+  %i.au = and i8 %i.at, 12
+  %i.av = icmp eq i8 %i.au, 4
+  br i1 %i.av, label %bb.ac, label %bb.l
+
+bb.l:                                             ; preds = %bb.k
+  %i.aw = load i32, ptr %i.ar, align 8
+  %i.ax = and i32 %i.aw, 805306368
+  %i.ay = icmp eq i32 %i.ax, 536870912
+  br i1 %i.ay, label %bb.ac, label %switch.lookup
+
+bb.m:                                             ; preds = %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit, %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i, %bb.b, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit
+  %.sroa.0151.1 = phi ptr [ null, %bb.b ], [ %.sroa.0151.6, %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit ], [ %.sroa.0151.6, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit ], [ null, %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i ]
+  %.sroa.22.1 = phi ptr [ null, %bb.b ], [ %.sroa.22.6, %_ZN8facebook4yoga16resolveDirectionENS0_13FlexDirectionENS0_9DirectionE.exit ], [ %.sroa.22.6, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE7reserveEm.exit ], [ null, %_ZNSt12_Vector_baseIPN8facebook4yoga4NodeESaIS3_EE11_M_allocateEm.exit.i ]
+  %i.az = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133
+
+bb.n:                                             ; preds = %bb.ac
+  %i.ba = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133
+
+switch.lookup:                                    ; preds = %bb.l
+  %i.bb = icmp eq ptr %.066252, null
+  %spec.select = select i1 %i.bb, ptr %i.aq, ptr %.066252 ; 3 uses
+  %switch.load = load i8, ptr %switch.gep, align 1, !range !41, !noundef !42
+  %switch.ext = zext nneg i8 %switch.load to i32
+  %i.bc = invoke i16 @_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i32 noundef %switch.ext, i8 noundef zeroext %2)
+          to label %switch.lookup346 unwind label %.loopexit.split-lp.loopexit.split-lp
+
+switch.lookup346:                                 ; preds = %switch.lookup
+  %switch.load348 = load i8, ptr %switch.gep347, align 1, !range !41, !noundef !42
+  %switch.ext349 = zext nneg i8 %switch.load348 to i32
+  %i.bd = invoke i16 @_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i32 noundef %switch.ext349, i8 noundef zeroext %2)
+          to label %bb.o unwind label %.loopexit.split-lp.loopexit.split-lp
+
+bb.o:                                             ; preds = %switch.lookup346
+  %i.be = and i16 %i.bc, 7
+  %i.bf = icmp eq i16 %i.be, 4
+  %i.bg = zext i1 %i.bf to i64
+  %spec.select105 = add i64 %.069251, %i.bg
+  %i.bh = and i16 %i.bd, 7
+  %i.bi = icmp eq i16 %i.bh, 4
+  %i.bj = zext i1 %i.bi to i64
+  %spec.select106 = add i64 %spec.select105, %i.bj ; 3 uses
+  %i.bk = getelementptr inbounds nuw i8, ptr %i.aq, i64 672
+  store i64 %8, ptr %i.bk, align 8, !tbaa !90
+  %i.bl = invoke i16 @_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i32 noundef %.0.i.i.i, i8 noundef zeroext 1)
+          to label %.noexc115 unwind label %.loopexit.split-lp.loopexit.split-lp
+
+.noexc115:                                        ; preds = %bb.o
+  %i.bm = invoke float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i16 %i.bl, float noundef %5)
+          to label %.noexc116 unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
+
+.noexc116:                                        ; preds = %.noexc115
+  %.inv.i.i = fcmp ord float %i.bm, 0.000000e+00
+  %i.bn = select i1 %.inv.i.i, float %i.bm, float 0.000000e+00
+  %i.bo = invoke i16 @_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i32 noundef %.0.i.i4.i, i8 noundef zeroext 1)
+          to label %.noexc117 unwind label %.loopexit.split-lp.loopexit.split-lp
+
+.noexc117:                                        ; preds = %.noexc116
+  %i.bp = invoke float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.ar, i16 %i.bo, float noundef %5)
+          to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
+
+bb.p:                                             ; preds = %.noexc117
+  %.inv.i5.i = fcmp ord float %i.bp, 0.000000e+00
+  %i.bq = select i1 %.inv.i5.i, float %i.bp, float 0.000000e+00
+  %i.br = fadd float %i.bn, %i.bq                 ; 2 uses
+  %i.bs = icmp eq ptr %i.aq, %spec.select
+  %i.bt = select i1 %i.bs, i1 true, i1 %.sink.i.inv.i
+  %i.bu = select i1 %i.bt, float 0.000000e+00, float %i.w ; 2 uses
+  %i.bv = getelementptr inbounds nuw i8, ptr %i.aq, i64 340 ; 2 uses
+  %.sroa.0.0.copyload = load float, ptr %i.bv, align 4, !tbaa !91
+  %i.bw = invoke float @_ZN8facebook4yoga24boundAxisWithinMinAndMaxEPKNS0_4NodeENS0_9DirectionENS0_13FlexDirectionENS0_13FloatOptionalEff(ptr noundef nonnull %i.aq, i8 noundef zeroext %i.k, i8 noundef zeroext %.0.i, float %.sroa.0.0.copyload, float noundef %4, float noundef %3)
+          to label %bb.q unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
+
+bb.q:                                             ; preds = %bb.p
+  %11 = extractelement <2 x float> %10, i64 0
+  %i.bx = fadd float %11, %i.bw
+  %i.by = fadd float %i.br, %i.bx
+  %i.bz = fadd float %i.bu, %i.by
+  %i.ca = fcmp ule float %i.bz, %6
+  %or.cond.not191 = or i1 %i.r, %i.ca
+  %i.cb = icmp eq ptr %.sroa.0151.0245, %.sroa.14.0246
+  %or.cond187 = select i1 %or.cond.not191, i1 true, i1 %i.cb
+  br i1 %or.cond187, label %bb.r, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit
+
+bb.r:                                             ; preds = %bb.q
+  %i.cc = fadd float %i.br, %i.bw
+  %i.cd = fadd float %i.bu, %i.cc
+  %12 = insertelement <2 x float> poison, float %i.cd, i64 0
+  %13 = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> zeroinitializer
+  %14 = fadd <2 x float> %10, %13                 ; 2 uses
+  %i.ce = invoke noundef zeroext i1 @_ZN8facebook4yoga4Node14isNodeFlexibleEv(ptr noundef nonnull align 8 dereferenceable(744) %i.aq)
+          to label %bb.s unwind label %.loopexit.split-lp.loopexit.split-lp
+
+bb.s:                                             ; preds = %bb.r
+  br i1 %i.ce, label %bb.t, label %bb.w
+
+bb.t:                                             ; preds = %bb.s
+  %i.cf = invoke noundef float @_ZNK8facebook4yoga4Node15resolveFlexGrowEv(ptr noundef nonnull align 8 dereferenceable(744) %i.aq)
+          to label %bb.u unwind label %.loopexit.split-lp.loopexit.split-lp
+
+bb.u:                                             ; preds = %bb.t
+  %i.cg = invoke noundef float @_ZNK8facebook4yoga4Node17resolveFlexShrinkEv(ptr noundef nonnull align 8 dereferenceable(744) %i.aq)
+          to label %bb.v unwind label %.loopexit.split-lp.loopexit.split-lp
+
+bb.v:                                             ; preds = %bb.u
+  %i.ch = fadd float %.079249, %i.cf
+  %i.ci = fneg float %i.cg
+  %i.cj = load float, ptr %i.bv, align 4, !tbaa !92
+  %i.ck = call float @llvm.fmuladd.f32(float %i.ci, float %i.cj, float %.074250)
+  br label %bb.w
+
+.loopexit.split-lp.loopexit.split-lp:             ; preds = %bb.p, %_ZNKSt6vectorIPN8facebook4yoga4NodeESaIS3_EE12_M_check_lenEmPKc.exit.i.i, %.noexc117, %.noexc116, %.noexc115, %bb.o, %switch.lookup346, %switch.lookup, %bb.u, %bb.t, %bb.r, %bb.z, %bb.j
+  %lpad.loopexit.split-lp350 = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133
+
+bb.w:                                             ; preds = %bb.v, %bb.s
+  %.180 = phi float [ %i.ch, %bb.v ], [ %.079249, %bb.s ] ; 2 uses
+  %.175 = phi float [ %i.ck, %bb.v ], [ %.074250, %bb.s ] ; 2 uses
+  %.not.i119 = icmp eq ptr %.sroa.14.0246, %.sroa.22.0247
+  br i1 %.not.i119, label %bb.y, label %bb.x
+
+bb.x:                                             ; preds = %bb.w
+  store ptr %i.aq, ptr %.sroa.14.0246, align 8, !tbaa !28
+  %i.cl = getelementptr inbounds nuw i8, ptr %.sroa.14.0246, i64 8
+  br label %bb.ac
+
+bb.y:                                             ; preds = %bb.w
+  %i.cm = ptrtoint ptr %.sroa.22.0247 to i64
+  %i.cn = ptrtoint ptr %.sroa.0151.0245 to i64
+  %i.co = sub i64 %i.cm, %i.cn                    ; 6 uses
+  %i.cp = icmp eq i64 %i.co, 9223372036854775800
+  br i1 %i.cp, label %bb.z, label %_ZNKSt6vectorIPN8facebook4yoga4NodeESaIS3_EE12_M_check_lenEmPKc.exit.i.i
+
+bb.z:                                             ; preds = %bb.y
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.4) #10
+          to label %.noexc120 unwind label %.loopexit.split-lp.loopexit.split-lp
+
+.noexc120:                                        ; preds = %bb.z
+  unreachable
+
+_ZNKSt6vectorIPN8facebook4yoga4NodeESaIS3_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.y
+  %i.cq = ashr exact i64 %i.co, 3                 ; 3 uses
+  %.sroa.speculated.i.i.i = call i64 @llvm.umax.i64(i64 %i.cq, i64 1)
+  %i.cr = add nsw i64 %.sroa.speculated.i.i.i, %i.cq ; 2 uses
+  %i.cs = icmp ult i64 %i.cr, %i.cq
+  %i.ct = call i64 @llvm.umin.i64(i64 %i.cr, i64 1152921504606846975)
+  %i.cu = select i1 %i.cs, i64 1152921504606846975, i64 %i.ct ; 3 uses
+  %.not.i.i.i = icmp ne i64 %i.cu, 0
+  call void @llvm.assume(i1 %.not.i.i.i)
+  %i.cv = shl nuw nsw i64 %i.cu, 3
+  %i.cw = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cv) #11
+          to label %.noexc121 unwind label %.loopexit.split-lp.loopexit.split-lp ; 4 uses
+
+.noexc121:                                        ; preds = %_ZNKSt6vectorIPN8facebook4yoga4NodeESaIS3_EE12_M_check_lenEmPKc.exit.i.i
+  %i.cx = getelementptr inbounds i8, ptr %i.cw, i64 %i.co ; 2 uses
+  store ptr %i.aq, ptr %i.cx, align 8, !tbaa !28
+  %i.cy = icmp sgt i64 %i.co, 0
+  br i1 %i.cy, label %bb.aa, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
+
+bb.aa:                                            ; preds = %.noexc121
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.cw, ptr align 8 %.sroa.0151.0245, i64 %i.co, i1 false)
+  br label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
+
+_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i: ; preds = %bb.aa, %.noexc121
+  %i.cz = getelementptr inbounds nuw i8, ptr %i.cx, i64 8
+  %.not.i17.i.i = icmp eq ptr %.sroa.0151.0245, null
+  br i1 %.not.i17.i.i, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i, label %bb.ab
+
+bb.ab:                                            ; preds = %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0151.0245, i64 noundef %i.co) #12
+  br label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i
+
+_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i: ; preds = %bb.ab, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
+  %i.da = getelementptr inbounds nuw [8 x i8], ptr %i.cw, i64 %i.cu
+  br label %bb.ac
+
+bb.ac:                                            ; preds = %bb.k, %bb.l, %bb.x, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i
+  %.sroa.0151.2.ph = phi ptr [ %.sroa.0151.0245, %bb.x ], [ %i.cw, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.0151.0245, %bb.l ], [ %.sroa.0151.0245, %bb.k ] ; 3 uses
+  %.sroa.14.1.ph = phi ptr [ %i.cl, %bb.x ], [ %i.cz, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.14.0246, %bb.l ], [ %.sroa.14.0246, %bb.k ] ; 2 uses
+  %.sroa.22.2.ph = phi ptr [ %.sroa.22.0247, %bb.x ], [ %i.da, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.22.0247, %bb.l ], [ %.sroa.22.0247, %bb.k ] ; 3 uses
+  %.382.ph = phi float [ %.180, %bb.x ], [ %.180, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.079249, %bb.l ], [ %.079249, %bb.k ] ; 2 uses
+  %.377.ph = phi float [ %.175, %bb.x ], [ %.175, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.074250, %bb.l ], [ %.074250, %bb.k ] ; 2 uses
+  %.372.ph = phi i64 [ %spec.select106, %bb.x ], [ %spec.select106, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.069251, %bb.l ], [ %.069251, %bb.k ] ; 2 uses
+  %.268.ph = phi ptr [ %spec.select, %bb.x ], [ %spec.select, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.066252, %bb.l ], [ %.066252, %bb.k ]
+  %15 = phi <2 x float> [ %14, %bb.x ], [ %14, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %10, %bb.l ], [ %10, %bb.k ] ; 2 uses
+  %16 = extractelement <2 x float> %15, i64 1     ; 2 uses
+  invoke void @_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEi(ptr dead_on_unwind nonnull writable sret(%"struct.facebook::yoga::LayoutableChildren<facebook::yoga::Node>::Iterator") align 8 %9, ptr noundef nonnull align 8 dereferenceable(24) %7, i32 noundef 0)
+          to label %bb.ad unwind label %bb.n
+
+bb.ad:                                            ; preds = %bb.ac
+  %i.db = load ptr, ptr %i.ac, align 8, !tbaa !30 ; 2 uses
+  %.not12.i.i.i = icmp eq ptr %i.db, null
+  br i1 %.not12.i.i.i, label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit, label %.lr.ph.i.i.i
+
+.lr.ph.i.i.i:                                     ; preds = %bb.ad, %.lr.ph.i.i.i
+  %.013.i.i.i = phi ptr [ %i.dc, %.lr.ph.i.i.i ], [ %i.db, %bb.ad ] ; 2 uses
+  %i.dc = load ptr, ptr %.013.i.i.i, align 8, !tbaa !30 ; 2 uses
+  call void @_ZdlPvm(ptr noundef nonnull %.013.i.i.i, i64 noundef 24) #12
+  %.not.i.i.i122 = icmp eq ptr %i.dc, null
+  br i1 %.not.i.i.i122, label %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit, label %.lr.ph.i.i.i, !llvm.loop !0
+
+_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit: ; preds = %.lr.ph.i.i.i, %bb.ad
+  %i.dd = load ptr, ptr %7, align 8, !tbaa !27    ; 2 uses
+  %.not.i = icmp ne ptr %i.dd, null
+  %i.de = load i64, ptr %i.x, align 8             ; 2 uses
+  %i.df = icmp ne i64 %i.de, 0
+  %i.dg = select i1 %.not.i, i1 true, i1 %i.df
+  br i1 %i.dg, label %bb.i, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit, !llvm.loop !40
+
+_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit: ; preds = %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit, %bb.q, %bb.h
+  %.sroa.0151.0.lcssa = phi ptr [ %.sroa.0151.6, %bb.h ], [ %.sroa.0151.0245, %bb.q ], [ %.sroa.0151.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.sroa.14.0.lcssa = phi ptr [ %.sroa.0151.6, %bb.h ], [ %.sroa.14.0246, %bb.q ], [ %.sroa.14.1.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.sroa.22.0.lcssa = phi ptr [ %.sroa.22.6, %bb.h ], [ %.sroa.22.0247, %bb.q ], [ %.sroa.22.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.084.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.084248, %bb.q ], [ %16, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.079.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.079249, %bb.q ], [ %.382.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
+  %.074.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.074250, %bb.q ], [ %.377.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
+  %.473 = phi i64 [ 0, %bb.h ], [ %spec.select106, %bb.q ], [ %.372.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %i.dh = fcmp ogt float %.079.lcssa, 0.000000e+00
+  %i.di = fcmp olt float %.079.lcssa, 1.000000e+00
+  %or.cond3 = and i1 %i.dh, %i.di
+  %spec.store.select = select i1 %or.cond3, float 1.000000e+00, float %.079.lcssa
+  %i.dj = fcmp ogt float %.074.lcssa, 0.000000e+00
+  %i.dk = fcmp olt float %.074.lcssa, 1.000000e+00
+  %or.cond5 = and i1 %i.dj, %i.dk
+  %spec.store.select6 = select i1 %or.cond5, float 1.000000e+00, float %.074.lcssa
+  store ptr %.sroa.0151.0.lcssa, ptr %0, align 8, !tbaa !15
+  %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.sroa.14.0.lcssa, ptr %i.dl, align 8, !tbaa !14
+  %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store ptr %.sroa.22.0.lcssa, ptr %i.dm, align 8, !tbaa !93
+  %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store float %.084.lcssa, ptr %i.dn, align 8, !tbaa !96
+  %i.do = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i64 %.473, ptr %i.do, align 8, !tbaa !97
+  %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store float %spec.store.select, ptr %i.dp, align 8, !tbaa !98
+  %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 44
+  store float %spec.store.select6, ptr %i.dq, align 4, !tbaa !99
+  %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store <2 x float> zeroinitializer, ptr %i.dr, align 8, !tbaa !91
+  %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 56
+  store float 0.000000e+00, ptr %i.ds, align 8, !tbaa !100
+  ret void
+
+_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133: ; preds = %.loopexit.split-lp.loopexit.split-lp, %bb.n, %bb.m
+  %.sroa.0151.5 = phi ptr [ %.sroa.0151.1, %bb.m ], [ %.sroa.0151.2.ph, %bb.n ], [ %.sroa.0151.0245, %.loopexit.split-lp.loopexit.split-lp ] ; 3 uses
+  %.sroa.22.5 = phi ptr [ %.sroa.22.1, %bb.m ], [ %.sroa.22.2.ph, %bb.n ], [ %.sroa.22.0247, %.loopexit.split-lp.loopexit.split-lp ]
+  %.pn99.pn.pn.pn.pn = phi { ptr, i32 } [ %i.az, %bb.m ], [ %i.ba, %bb.n ], [ %lpad.loopexit.split-lp350, %.loopexit.split-lp.loopexit.split-lp ]
+  %.not.i.i.i134 = icmp eq ptr %.sroa.0151.5, null
+  br i1 %.not.i.i.i134, label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit135, label %bb.ae
+
+bb.ae:                                            ; preds = %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133
+  %i.dt = ptrtoint ptr %.sroa.22.5 to i64
+  %i.du = ptrtoint ptr %.sroa.0151.5 to i64
+  %i.dv = sub i64 %i.dt, %i.du
+  call void @_ZdlPvm(ptr noundef nonnull %.sroa.0151.5, i64 noundef %i.dv) #12
+  br label %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit135
+
+_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit135: ; preds = %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit133, %bb.ae
+  resume { ptr, i32 } %.pn99.pn.pn.pn.pn
+}
+
+declare i32 @__gxx_personality_v0(...)
+
+declare noundef zeroext i8 @_ZN8facebook4yoga4Node16resolveDirectionENS0_9DirectionE(ptr noundef nonnull align 8 dereferenceable(744), i8 noundef zeroext) local_unnamed_addr #1
+
+; Function Attrs: inlinehint mustprogress uwtable
+define linkonce_odr hidden float @_ZN8facebook4yoga24boundAxisWithinMinAndMaxEPKNS0_4NodeENS0_9DirectionENS0_13FlexDirectionENS0_13FloatOptionalEff(ptr noundef %0, i8 noundef zeroext %1, i8 noundef zeroext %2, float %3, float noundef %4, float noundef %5) local_unnamed_addr #2 comdat {
+bb.a:
+  %i.a = icmp ult i8 %2, 2
+  br i1 %i.a, label %bb.b, label %bb.g
+
+bb.b:                                             ; preds = %bb.a
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 10 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 153
+  %i.d = load i16, ptr %i.c, align 1, !tbaa !32   ; 2 uses
+  %i.e = and i16 %i.d, 7
+  %i.f = icmp eq i16 %i.e, 0
+  br i1 %i.f, label %_ZNK8facebook4yoga5Style20resolvedMinDimensionENS0_9DirectionENS0_9DimensionEff.exit, label %bb.c
+
+bb.c:                                             ; preds = %bb.b
+  %i.g = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %i.d, float noundef %4) ; 3 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %i.i = load i8, ptr %i.h, align 4
+  %i.j = and i8 %i.i, 16
+  %i.k = icmp ne i8 %i.j, 0
+  %i.l = fcmp ord float %i.g, 0.000000e+00
+  %or.cond.i = select i1 %i.k, i1 %i.l, i1 false
+  br i1 %or.cond.i, label %bb.d, label %_ZNK8facebook4yoga5Style20resolvedMinDimensionENS0_9DirectionENS0_9DimensionEff.exit
+
+bb.d:                                             ; preds = %bb.c
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 107 ; 2 uses
+  %i.n = load i16, ptr %i.m, align 1, !tbaa !18
+  %i.o = and i16 %i.n, 7
+  %.not.i3.i61 = icmp eq i16 %i.o, 0
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 119 ; 4 uses
+  %i.q = load i16, ptr %i.p, align 1
+  %i.r = and i16 %i.q, 7
+  %.not7.i.i62 = icmp eq i16 %i.r, 0
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 121 ; 2 uses
+  %spec.select.i.i63 = select i1 %.not7.i.i62, ptr %i.s, ptr %i.p
+  %.sroa.0.0.in.i.i64 = select i1 %.not.i3.i61, ptr %spec.select.i.i63, ptr %i.m
+  %.sroa.0.0.i4.i65 = load i16, ptr %.sroa.0.0.in.i.i64, align 1, !tbaa !32
+  %i.t = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i4.i65, float noundef %5)
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 125 ; 2 uses
+  %i.v = load i16, ptr %i.u, align 1, !tbaa !18
+  %i.w = and i16 %i.v, 7
+  %.not.i3.i = icmp eq i16 %i.w, 0
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 137 ; 4 uses
+  %i.y = load i16, ptr %i.x, align 1
+  %i.z = and i16 %i.y, 7
+  %.not7.i.i = icmp eq i16 %i.z, 0
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 139 ; 2 uses
+  %spec.select.i.i = select i1 %.not7.i.i, ptr %i.aa, ptr %i.x
+  %.sroa.0.0.in.i.i = select i1 %.not.i3.i, ptr %spec.select.i.i, ptr %i.u
+  %.sroa.0.0.i4.i = load i16, ptr %.sroa.0.0.in.i.i, align 1, !tbaa !32
+  %i.ab = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i4.i, float noundef 0.000000e+00)
+  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 111 ; 2 uses
+  %i.ad = load i16, ptr %i.ac, align 1, !tbaa !18
+  %i.ae = and i16 %i.ad, 7
+  %.not.i12.i54 = icmp eq i16 %i.ae, 0
+  %i.af = load i16, ptr %i.p, align 1
+  %i.ag = and i16 %i.af, 7
+  %.not7.i13.i55 = icmp eq i16 %i.ag, 0
+  %spec.select.i14.i56 = select i1 %.not7.i13.i55, ptr %i.s, ptr %i.p
+  %.sroa.0.0.in.i15.i57 = select i1 %.not.i12.i54, ptr %spec.select.i14.i56, ptr %i.ac
+  %.sroa.0.0.i16.i58 = load i16, ptr %.sroa.0.0.in.i15.i57, align 1, !tbaa !32
+  %i.ah = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i16.i58, float noundef %5)
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 129 ; 2 uses
+  %i.aj = load i16, ptr %i.ai, align 1, !tbaa !18
+  %i.ak = and i16 %i.aj, 7
+  %.not.i12.i = icmp eq i16 %i.ak, 0
+  %i.al = load i16, ptr %i.x, align 1
+  %i.am = and i16 %i.al, 7
+  %.not7.i13.i = icmp eq i16 %i.am, 0
+  %spec.select.i14.i = select i1 %.not7.i13.i, ptr %i.aa, ptr %i.x
+  %.sroa.0.0.in.i15.i = select i1 %.not.i12.i, ptr %spec.select.i14.i, ptr %i.ai
+  %.sroa.0.0.i16.i = load i16, ptr %.sroa.0.0.in.i15.i, align 1, !tbaa !32
+  %i.an = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i16.i, float noundef 0.000000e+00)
+  %i.ao = insertelement <4 x float> poison, float %i.t, i64 0
+  %i.ap = insertelement <4 x float> %i.ao, float %i.ab, i64 1
+  %i.aq = insertelement <4 x float> %i.ap, float %i.ah, i64 2
+  %i.ar = insertelement <4 x float> %i.aq, float %i.an, i64 3 ; 2 uses
+  %i.as = fcmp oge <4 x float> %i.ar, zeroinitializer
+  %i.at = select <4 x i1> %i.as, <4 x float> %i.ar, <4 x float> zeroinitializer ; 2 uses
+  %i.au = shufflevector <4 x float> %i.at, <4 x float> poison, <2 x i32> <i32 1, i32 2>
+  %i.av = shufflevector <4 x float> %i.at, <4 x float> poison, <2 x i32> <i32 0, i32 3>
+  %i.aw = fadd <2 x float> %i.au, %i.av           ; 2 uses
+  %shift = shufflevector <2 x float> %i.aw, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop = fadd <2 x float> %i.aw, %shift
+  %i.ax = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 2 uses
+  %i.ay = fcmp ord float %i.ax, 0.000000e+00
+  %.sroa.0.0.i = select i1 %i.ay, float %i.ax, float 0.000000e+00
+  %i.az = fadd float %i.g, %.sroa.0.0.i
+  br label %_ZNK8facebook4yoga5Style20resolvedMinDimensionENS0_9DirectionENS0_9DimensionEff.exit
+
+_ZNK8facebook4yoga5Style20resolvedMinDimensionENS0_9DirectionENS0_9DimensionEff.exit: ; preds = %bb.b, %bb.c, %bb.d
+  %.sroa.010.1.i = phi float [ +qnan, %bb.b ], [ %i.az, %bb.d ], [ %i.g, %bb.c ] ; 3 uses
+  %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 157
+  %i.bb = load i16, ptr %i.ba, align 1, !tbaa !32 ; 2 uses
+  %i.bc = and i16 %i.bb, 7
+  %i.bd = icmp eq i16 %i.bc, 0
+  br i1 %i.bd, label %_ZN8facebook4yogageENS0_13FloatOptionalES1_.exit.thread185, label %bb.e
+
+bb.e:                                             ; preds = %_ZNK8facebook4yoga5Style20resolvedMinDimensionENS0_9DirectionENS0_9DimensionEff.exit
+  %i.be = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %i.bb, float noundef %4) ; 3 uses
+  %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 60
+  %i.bg = load i8, ptr %i.bf, align 4
+  %i.bh = and i8 %i.bg, 16
+  %i.bi = icmp ne i8 %i.bh, 0
+  %i.bj = fcmp ord float %i.be, 0.000000e+00
+  %or.cond.i29 = select i1 %i.bi, i1 %i.bj, i1 false
+  br i1 %or.cond.i29, label %bb.f, label %_ZNK8facebook4yoga5Style20resolvedMaxDimensionENS0_9DirectionENS0_9DimensionEff.exit
+
+bb.f:                                             ; preds = %bb.e
+  %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 107 ; 2 uses
+  %i.bl = load i16, ptr %i.bk, align 1, !tbaa !18
+  %i.bm = and i16 %i.bl, 7
+  %.not.i3.i85 = icmp eq i16 %i.bm, 0
+  %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 119 ; 4 uses
+  %i.bo = load i16, ptr %i.bn, align 1
+  %i.bp = and i16 %i.bo, 7
+  %.not7.i.i86 = icmp eq i16 %i.bp, 0
+  %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 121 ; 2 uses
+  %spec.select.i.i87 = select i1 %.not7.i.i86, ptr %i.bq, ptr %i.bn
+  %.sroa.0.0.in.i.i88 = select i1 %.not.i3.i85, ptr %spec.select.i.i87, ptr %i.bk
+  %.sroa.0.0.i4.i89 = load i16, ptr %.sroa.0.0.in.i.i88, align 1, !tbaa !32
+  %i.br = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i4.i89, float noundef %5)
+  %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 125 ; 2 uses
+  %i.bt = load i16, ptr %i.bs, align 1, !tbaa !18
+  %i.bu = and i16 %i.bt, 7
+  %.not.i3.i79 = icmp eq i16 %i.bu, 0
+  %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 137 ; 4 uses
+  %i.bw = load i16, ptr %i.bv, align 1
+  %i.bx = and i16 %i.bw, 7
+  %.not7.i.i80 = icmp eq i16 %i.bx, 0
+  %i.by = getelementptr inbounds nuw i8, ptr %0, i64 139 ; 2 uses
+  %spec.select.i.i81 = select i1 %.not7.i.i80, ptr %i.by, ptr %i.bv
+  %.sroa.0.0.in.i.i82 = select i1 %.not.i3.i79, ptr %spec.select.i.i81, ptr %i.bs
+  %.sroa.0.0.i4.i83 = load i16, ptr %.sroa.0.0.in.i.i82, align 1, !tbaa !32
+  %i.bz = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i4.i83, float noundef 0.000000e+00)
+  %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 111 ; 2 uses
+  %i.cb = load i16, ptr %i.ca, align 1, !tbaa !18
+  %i.cc = and i16 %i.cb, 7
+  %.not.i12.i73 = icmp eq i16 %i.cc, 0
+  %i.cd = load i16, ptr %i.bn, align 1
+  %i.ce = and i16 %i.cd, 7
+  %.not7.i13.i74 = icmp eq i16 %i.ce, 0
+  %spec.select.i14.i75 = select i1 %.not7.i13.i74, ptr %i.bq, ptr %i.bn
+  %.sroa.0.0.in.i15.i76 = select i1 %.not.i12.i73, ptr %spec.select.i14.i75, ptr %i.ca
+  %.sroa.0.0.i16.i77 = load i16, ptr %.sroa.0.0.in.i15.i76, align 1, !tbaa !32
+  %i.cf = tail call float @_ZNK8facebook4yoga5Style7resolveENS0_16StyleValueHandleEf(ptr noundef nonnull align 8 dereferenceable(280) %i.b, i16 %.sroa.0.0.i16.i77, float noundef %5)
+  %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 129 ; 2 uses
+  %i.ch = load i16, ptr %i.cg, align 1, !tbaa !18
+end_hunk_0
