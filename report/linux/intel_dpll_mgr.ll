@@ -204,12 +204,12 @@ hsw_wrpll_get_budget_for_freq.exit.i.i:           ; preds = %bb.d
   br label %bb.i
 
 bb.i:                                             ; preds = %._crit_edge.i.i, %.preheader31.i.i
-  %indvars.iv56.i.i = phi i64 [ 14, %.preheader31.i.i ], [ %indvars.iv.next57.i.i, %._crit_edge.i.i ] ; 4 uses
+  %indvars.iv56.i.i = phi i64 [ 14, %.preheader31.i.i ], [ %indvars.iv.next57.i.i, %._crit_edge.i.i ] ; 6 uses
   %indvars.iv51.i.i = phi i64 [ 112, %.preheader31.i.i ], [ %indvars.iv.next52.i.i, %._crit_edge.i.i ] ; 2 uses
   %.sroa.15.047.i.i = phi i32 [ 0, %.preheader31.i.i ], [ %.sroa.15.1.lcssa.i.i, %._crit_edge.i.i ] ; 2 uses
   %.sroa.9.046.i.i = phi i32 [ 0, %.preheader31.i.i ], [ %.sroa.9.1.lcssa.i.i, %._crit_edge.i.i ] ; 2 uses
   %.sroa.0.045.i.i = phi i32 [ 0, %.preheader31.i.i ], [ %.sroa.0.1.lcssa.i.i, %._crit_edge.i.i ] ; 2 uses
-  %indvars58.i.i = trunc i64 %indvars.iv56.i.i to i32 ; 6 uses
+  %indvars58.i.i = trunc nuw nsw i64 %indvars.iv56.i.i to i32 ; 4 uses
   %.0.tr.i.i = trunc i64 %indvars.iv56.i.i to i16
   %.lhs.trunc.i.i = shl nuw nsw i16 %.0.tr.i.i, 3
   %i.u = udiv i16 %.lhs.trunc.i.i, 9
@@ -221,8 +221,9 @@ bb.i:                                             ; preds = %._crit_edge.i.i, %.
 
 .preheader.lr.ph.i.i:                             ; preds = %bb.i
   %i.x = udiv i64 %indvars.iv51.i.i, 9
-  %3 = mul nuw nsw i32 %indvars58.i.i, %indvars58.i.i
+  %3 = mul nuw nsw i64 %indvars.iv56.i.i, %indvars.iv56.i.i
   %i.y = zext nneg i32 %i.w to i64
+  %4 = trunc nuw nsw i64 %3 to i32
   br label %.preheader.i.i
 
 .loopexit.i.i:                                    ; preds = %hsw_wrpll_update_rnp.exit.i.i
@@ -297,7 +298,7 @@ bb.o:                                             ; preds = %bb.n
 bb.p:                                             ; preds = %bb.o
   %i.be = mul i32 %.sroa.15.235.i.i, %i.aa
   %i.bf = mul i32 %i.be, %.sroa.15.235.i.i
-  %i.bg = mul i32 %3, %.sroa.9.234.i.i
+  %i.bg = mul i32 %.sroa.9.234.i.i, %4
   %i.bh = icmp ugt i32 %i.bf, %i.bg
   br i1 %i.bh, label %bb.m, label %hsw_wrpll_update_rnp.exit.i.i
 

@@ -205,12 +205,13 @@ bb.d:                                             ; preds = %.loopexit105
   br label %bb.f
 
 bb.e:                                             ; preds = %.lr.ph, %bb.e
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.e ] ; 4 uses
   %i.aw = phi i32 [ %i.an, %.lr.ph ], [ %i.bc, %bb.e ]
-  %i.ax = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
+  %i.ax = trunc i64 %indvars.iv to i32
   %i.ay = xor i32 %i.ax, -1
   %i.az = add i32 %i.aw, %i.ay
-  %i.ba = select i1 %i.ap, i32 %i.ax, i32 %i.az
+  %6 = trunc nuw nsw i64 %indvars.iv to i32
+  %i.ba = select i1 %i.ap, i32 %6, i32 %i.az
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr %i.x, i64 %indvars.iv
   store i32 %i.ba, ptr %i.bb, align 4, !tbaa !51
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -225,12 +226,13 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
   br label %.loopexit100
 
 bb.f:                                             ; preds = %.lr.ph115, %bb.f
-  %indvars.iv141 = phi i64 [ 0, %.lr.ph115 ], [ %indvars.iv.next142, %bb.f ] ; 3 uses
+  %indvars.iv141 = phi i64 [ 0, %.lr.ph115 ], [ %indvars.iv.next142, %bb.f ] ; 4 uses
   %i.bf = phi i32 [ %i.at, %.lr.ph115 ], [ %i.bl, %bb.f ]
-  %i.bg = trunc nuw nsw i64 %indvars.iv141 to i32 ; 2 uses
+  %i.bg = trunc i64 %indvars.iv141 to i32
   %i.bh = xor i32 %i.bg, -1
   %i.bi = add i32 %i.bf, %i.bh
-  %i.bj = select i1 %i.av, i32 %i.bg, i32 %i.bi
+  %7 = trunc nuw nsw i64 %indvars.iv141 to i32
+  %i.bj = select i1 %i.av, i32 %7, i32 %i.bi
   %i.bk = getelementptr inbounds nuw [4 x i8], ptr %i.ah, i64 %indvars.iv141
   store i32 %i.bj, ptr %i.bk, align 4, !tbaa !51
   %indvars.iv.next142 = add nuw nsw i64 %indvars.iv141, 1 ; 2 uses

@@ -205,7 +205,7 @@ bb.a:
   br i1 %.not64, label %.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader57, %bb.b
-  %indvars.iv92 = phi i64 [ %indvars.iv.next93, %bb.b ], [ 1, %.preheader57 ] ; 2 uses
+  %indvars.iv92 = phi i32 [ %indvars.iv.next93, %bb.b ], [ 1, %.preheader57 ] ; 2 uses
   %indvars.iv89 = phi i32 [ %indvars.iv.next90, %bb.b ], [ 0, %.preheader57 ] ; 3 uses
   %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ 0, %.preheader57 ] ; 5 uses
   %i.c = phi ptr [ %i.h, %bb.b ], [ %i.b, %.preheader57 ]
@@ -221,7 +221,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !19   ; 2 uses
   %.not = icmp eq ptr %i.h, null
   %indvars.iv.next90 = add i32 %indvars.iv89, 1
-  %indvars.iv.next93 = add nuw i64 %indvars.iv92, 1
+  %indvars.iv.next93 = add nuw i32 %indvars.iv92, 1
   br i1 %.not, label %.thread, label %.lr.ph, !llvm.loop !38
 
 bb.c:                                             ; preds = %.lr.ph
@@ -330,16 +330,21 @@ middle.block:                                     ; preds = %vector.body
   %i.an = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %indvars.iv
   store ptr %i.e, ptr %i.an, align 8, !tbaa !19
   %.14368 = add nuw i64 %indvars.iv, 1
-  %i.ao = and i64 %.14368, 4294967295
+  %i.ao = and i64 %.14368, 4294967295             ; 2 uses
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ao ; 2 uses
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !19 ; 2 uses
   %.not5369 = icmp eq ptr %i.aq, null
-  br i1 %.not5369, label %.thread, label %.lr.ph72
+  br i1 %.not5369, label %.thread, label %.lr.ph72.preheader
 
-.lr.ph72:                                         ; preds = %._crit_edge, %bb.f
-  %indvars.iv95 = phi i64 [ %indvars.iv.next96, %bb.f ], [ %indvars.iv92, %._crit_edge ] ; 2 uses
-  %i.ar = phi ptr [ %i.ay, %bb.f ], [ %i.aq, %._crit_edge ]
-  %i.as = phi ptr [ %i.ax, %bb.f ], [ %i.ap, %._crit_edge ]
+.lr.ph72.preheader:                               ; preds = %._crit_edge
+  %1 = sext i32 %indvars.iv92 to i64
+  br label %.lr.ph72
+
+.lr.ph72:                                         ; preds = %.lr.ph72.preheader, %bb.f
+  %indvars.iv95 = phi i64 [ %1, %.lr.ph72.preheader ], [ %indvars.iv.next96, %bb.f ]
+  %i.ar = phi ptr [ %i.aq, %.lr.ph72.preheader ], [ %i.ay, %bb.f ]
+  %i.as = phi ptr [ %i.ap, %.lr.ph72.preheader ], [ %i.ax, %bb.f ]
+  %2 = phi i64 [ %i.ao, %.lr.ph72.preheader ], [ %indvars.iv.next96, %bb.f ]
   %i.at = tail call fastcc ptr @redact_arg(ptr noundef %i.ar) ; 2 uses
   %.not54 = icmp eq ptr %i.at, null
   br i1 %.not54, label %bb.e, label %bb.f
@@ -350,9 +355,9 @@ bb.e:                                             ; preds = %.lr.ph72
 
 bb.f:                                             ; preds = %.lr.ph72, %bb.e
   %i.av = phi ptr [ %i.au, %bb.e ], [ %i.at, %.lr.ph72 ]
-  %i.aw = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %indvars.iv95
+  %i.aw = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %2
   store ptr %i.av, ptr %i.aw, align 8, !tbaa !19
-  %indvars.iv.next96 = add nuw nsw i64 %indvars.iv95, 1 ; 2 uses
+  %indvars.iv.next96 = add nuw nsw i64 %indvars.iv95, 1 ; 3 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next96 ; 2 uses
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !19 ; 2 uses
   %.not53 = icmp eq ptr %i.ay, null

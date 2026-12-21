@@ -204,9 +204,9 @@ bb.be:                                            ; preds = %bb.bd
 
 ssh_debug_flush.exit70.1.i:                       ; preds = %bb.be, %bb.bd, %ssh_debug_flush.exit.1.i
   %.1.1.i = phi i32 [ 32, %ssh_debug_flush.exit.1.i ], [ %.063.1.i, %bb.bd ], [ %.063.1.i, %bb.be ]
-  %spec.select.1.i = call i32 @llvm.umax.i32(i32 %.1.i, i32 %.1.1.i) ; 5 uses
+  %spec.select.1.i = call i32 @llvm.umax.i32(i32 %.1.i, i32 %.1.1.i) ; 6 uses
   %i.rh = getelementptr i8, ptr %0, i64 736
-  %i.ri = zext nneg i32 %spec.select.1.i to i64   ; 3 uses
+  %i.ri = zext nneg i32 %spec.select.1.i to i64   ; 2 uses
   %i.rj = getelementptr i8, ptr %.0214, i64 8     ; 3 uses
   br label %bb.bf
 
@@ -315,8 +315,8 @@ bb.bl:                                            ; preds = %bb.bk
   %i.tr = getelementptr i8, ptr %i.tq, i64 %indvars.iv.i
   %i.ts = getelementptr i8, ptr %i.tr, i64 %i.th
   call void @gcry_md_write(ptr noundef %i.tp, ptr noundef %i.ts, i64 noundef %i.tg)
-  %i.tt = trunc nuw nsw i64 %indvars.iv.i to i32
-  %i.tu = sub nsw i32 %spec.select.1.i, %i.tt
+  %i.tt = trunc i64 %indvars.iv.i to i32
+  %i.tu = sub i32 %spec.select.1.i, %i.tt
   %i.tv = call i32 @llvm.umin.i32(i32 %i.rp, i32 %i.tu)
   %i.tw = load ptr, ptr %i.rm, align 8
   %i.tx = getelementptr i8, ptr %i.tw, i64 %indvars.iv.i
@@ -330,8 +330,9 @@ bb.bl:                                            ; preds = %bb.bk
 
 bb.bm:                                            ; preds = %bb.bl, %bb.bk
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, %i.tg ; 2 uses
-  %2 = icmp samesign ult i64 %indvars.iv.next.i, %i.ri
-  br i1 %2, label %bb.bk, label %ssh_derive_symmetric_key.exit.i, !llvm.loop !60
+  %2 = trunc nuw nsw i64 %indvars.iv.next.i to i32
+  %3 = icmp ugt i32 %spec.select.1.i, %2
+  br i1 %3, label %bb.bk, label %ssh_derive_symmetric_key.exit.i, !llvm.loop !60
 
 ssh_derive_symmetric_key.exit.i:                  ; preds = %bb.bm, %bb.bj
   call void @wmem_free(ptr noundef null, ptr noundef %i.rw)

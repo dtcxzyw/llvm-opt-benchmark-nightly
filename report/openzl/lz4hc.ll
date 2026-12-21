@@ -205,11 +205,16 @@ LZ4HC_sequencePrice.exit933:                      ; preds = %LZ4HC_literalsPrice
   br label %bb.dc
 
 bb.dc:                                            ; preds = %.lr.ph1926, %.loopexit
-  %indvars.iv2148 = phi i64 [ 1, %.lr.ph1926 ], [ %indvars.iv.next2149, %.loopexit ] ; 12 uses
-  %.03751925 = phi i32 [ %.sroa.0162.4.extract.trunc, %.lr.ph1926 ], [ %.4379.ph, %.loopexit ] ; 13 uses
+  %indvars.iv2148 = phi i64 [ 1, %.lr.ph1926 ], [ %indvars.iv.next2149, %.loopexit ] ; 11 uses
+  %.03751925 = phi i32 [ %.sroa.0162.4.extract.trunc, %.lr.ph1926 ], [ %.4379.ph, %.loopexit ] ; 14 uses
+  %indvars2150 = trunc nuw i64 %indvars.iv2148 to i32 ; 5 uses
   %i.zj = getelementptr inbounds nuw i8, ptr %.012981967, i64 %indvars.iv2148 ; 21 uses
   %i.zk = icmp ugt ptr %i.zj, %i.k
-  br i1 %i.zk, label %.thread1566, label %bb.dd
+  br i1 %i.zk, label %..thread1566.loopexit_crit_edge, label %bb.dd
+
+..thread1566.loopexit_crit_edge:                  ; preds = %bb.dc
+  %.pre2170 = zext nneg i32 %.03751925 to i64
+  br label %.thread1566
 
 bb.dd:                                            ; preds = %bb.dc
   %i.zl = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %indvars.iv2148 ; 3 uses
@@ -612,8 +617,7 @@ LZ4HC_InsertAndGetWiderMatch.exit.i466:           ; preds = %bb.gu, %bb.gf, %.th
   br i1 %.not.i476, label %LZ4HC_FindLongerMatch.exit682, label %.loopexit
 
 bb.gv:                                            ; preds = %bb.dg
-  %11 = trunc nuw nsw i64 %indvars.iv2148 to i32
-  %i.arb = sub nuw nsw i32 %.03751925, %11        ; 3 uses
+  %i.arb = sub nuw nsw i32 %.03751925, %indvars2150 ; 3 uses
   %i.arc = ptrtoint ptr %i.zj to i64
   %i.ard = sub i64 %i.arc, %i.br                  ; 2 uses
   %i.are = trunc i64 %i.ard to i32
@@ -1016,8 +1020,7 @@ bb.kj:                                            ; preds = %LZ4HC_FindLongerMat
   %.sroa.0104.4.extract.trunc = trunc nuw nsw i64 %.sroa.0104.4.extract.shift to i32 ; 2 uses
   %i.bin = lshr exact i64 %.sroa.03.sroa.4.0.insert.shift.i, 32
   %i.bio = icmp samesign ugt i64 %i.bin, %spec.store.select
-  %12 = trunc nuw nsw i64 %indvars.iv2148 to i32  ; 4 uses
-  %i.bip = add nsw i32 %12, %.sroa.0104.4.extract.trunc
+  %i.bip = add nsw i32 %indvars2150, %.sroa.0104.4.extract.trunc
   %i.biq = icmp sgt i32 %i.bip, 4095
   %or.cond = select i1 %i.bio, i1 true, i1 %i.biq
   br i1 %or.cond, label %bb.li, label %LZ4HC_literalsPrice.exit920
@@ -1044,7 +1047,7 @@ LZ4HC_literalsPrice.exit920:                      ; preds = %bb.kj
   %.pre = load i32, ptr %i.bje, align 4, !tbaa !104
   %i.bjf = icmp eq i32 %.pre, 1                   ; 2 uses
   %i.bjg = icmp sgt i64 %indvars.iv2148, %i.biz   ; 2 uses
-  %i.bjh = sub nsw i32 %12, %i.bit
+  %i.bjh = sub nsw i32 %indvars2150, %i.bit
   %i.bji = zext nneg i32 %i.bjh to i64
   %i.bjj = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %i.bji ; 2 uses
   %.not2933 = icmp eq i64 %.sroa.03.sroa.4.0.insert.shift.i, 17179869184
@@ -1055,6 +1058,7 @@ LZ4HC_literalsPrice.exit920:                      ; preds = %bb.kj
   %spec.select2521 = select i1 %i.biu, i32 %i.biy, i32 %i.bit
   %i.bjl = add nsw i32 %spec.select2521, 3        ; 2 uses
   %invariant.op3055 = add i32 1, %i.bjl
+  %11 = zext nneg i32 %i.bjk to i64
   %i.bjm = add nsw i64 %.sroa.0104.4.extract.shift, -1
   br label %bb.ky
 
@@ -1152,7 +1156,7 @@ bb.kp:                                            ; preds = %LZ4HC_literalsPrice
 
 .preheader.loopexit.peel.begin:                   ; preds = %.lr.ph1920, %bb.lh
   %i.blb = phi i64 [ 4, %.lr.ph1920 ], [ %indvars.iv.next2140, %bb.lh ] ; 7 uses
-  %i.blc = add nuw nsw i64 %i.blb, %indvars.iv2148 ; 3 uses
+  %i.blc = add nuw nsw i64 %i.blb, %indvars.iv2148 ; 4 uses
   br i1 %i.bjf, label %bb.ks, label %bb.kq
 
 bb.kq:                                            ; preds = %.preheader.loopexit.peel.begin
@@ -1202,9 +1206,9 @@ bb.kv:                                            ; preds = %LZ4HC_sequencePrice
   %.0344.peel = phi i32 [ %i.bls, %LZ4HC_sequencePrice.exit929.peel ], [ %i.bli, %LZ4HC_sequencePrice.exit.peel ] ; 2 uses
   %.0343.peel = phi i32 [ %i.bit, %LZ4HC_sequencePrice.exit929.peel ], [ 0, %LZ4HC_sequencePrice.exit.peel ]
   %i.blt = add nuw nsw i32 %.03751925, 3
-  %13 = trunc nuw i64 %i.blc to i32               ; 2 uses
-  %14 = icmp slt i32 %i.blt, %13
-  br i1 %14, label %bb.kx, label %bb.kw
+  %12 = zext nneg i32 %i.blt to i64
+  %13 = icmp samesign ugt i64 %i.blc, %12
+  br i1 %13, label %bb.kx, label %bb.kw
 
 bb.kw:                                            ; preds = %bb.kv
   %i.blu = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %i.blc
@@ -1215,7 +1219,8 @@ bb.kw:                                            ; preds = %bb.kv
 
 bb.kx:                                            ; preds = %bb.kw, %bb.kv
   %i.blx = icmp eq i64 %i.blb, %.sroa.0104.4.extract.shift
-  %i.bly = tail call i32 @llvm.smax.i32(i32 %.03751925, i32 %13)
+  %14 = trunc nsw i64 %i.blc to i32
+  %i.bly = tail call i32 @llvm.smax.i32(i32 %.03751925, i32 %14)
   %.2377.peel = select i1 %i.blx, i32 %i.bly, i32 %.03751925
   %i.blz = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %i.blc ; 4 uses
   %i.bma = getelementptr inbounds nuw i8, ptr %i.blz, i64 8
@@ -1315,9 +1320,8 @@ LZ4HC_sequencePrice.exit:                         ; preds = %bb.lc, %bb.ld
 bb.le:                                            ; preds = %LZ4HC_sequencePrice.exit, %LZ4HC_sequencePrice.exit929
   %.0344 = phi i32 [ %i.bni, %LZ4HC_sequencePrice.exit929 ], [ %i.bno, %LZ4HC_sequencePrice.exit ] ; 2 uses
   %.0343 = phi i32 [ %i.bit, %LZ4HC_sequencePrice.exit929 ], [ 0, %LZ4HC_sequencePrice.exit ]
-  %15 = trunc nuw i64 %i.bnb to i32
-  %16 = icmp slt i32 %i.bjk, %15
-  br i1 %16, label %bb.lg, label %bb.lf
+  %15 = icmp samesign ugt i64 %i.bnb, %11
+  br i1 %15, label %bb.lg, label %bb.lf
 
 bb.lf:                                            ; preds = %bb.le
   %i.bnp = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %i.bnb
@@ -1344,20 +1348,20 @@ bb.lh:                                            ; preds = %bb.lg, %bb.lf
   br i1 %exitcond2143.not, label %.preheader.loopexit.peel.begin, label %bb.ky, !llvm.loop !96
 
 bb.li:                                            ; preds = %bb.kj
-  %i.bnx = add nuw nsw i32 %12, 1
+  %i.bnx = add nuw nsw i32 %indvars2150, 1
   br label %bb.lj
 
 .loopexit:                                        ; preds = %LZ4HC_InsertAndGetWiderMatch.exit.i, %LZ4HC_InsertAndGetWiderMatch.exit.i466, %.preheader, %bb.df, %LZ4HC_FindLongerMatch.exit682, %bb.dg
   %.4379.ph = phi i32 [ %.03751925, %bb.df ], [ %.03751925, %bb.dg ], [ %.03751925, %LZ4HC_FindLongerMatch.exit682 ], [ %.1376.lcssa, %.preheader ], [ %.03751925, %LZ4HC_InsertAndGetWiderMatch.exit.i466 ], [ %.03751925, %LZ4HC_InsertAndGetWiderMatch.exit.i ] ; 3 uses
   %indvars.iv.next2149 = add nuw nsw i64 %indvars.iv2148, 1 ; 2 uses
-  %i.bny = zext nneg i32 %.4379.ph to i64
+  %i.bny = zext nneg i32 %.4379.ph to i64         ; 2 uses
   %i.bnz = icmp samesign ult i64 %indvars.iv.next2149, %i.bny
   br i1 %i.bnz, label %bb.dc, label %.thread1566, !llvm.loop !97
 
-.thread1566:                                      ; preds = %.loopexit, %bb.dc
-  %.0375.lcssa.ph = phi i32 [ %.4379.ph, %.loopexit ], [ %.03751925, %bb.dc ] ; 3 uses
-  %17 = zext nneg i32 %.0375.lcssa.ph to i64
-  %i.boa = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %17 ; 2 uses
+.thread1566:                                      ; preds = %.loopexit, %..thread1566.loopexit_crit_edge
+  %.pre2165.pre-phi = phi i64 [ %.pre2170, %..thread1566.loopexit_crit_edge ], [ %i.bny, %.loopexit ]
+  %.0375.lcssa.ph = phi i32 [ %.03751925, %..thread1566.loopexit_crit_edge ], [ %.4379.ph, %.loopexit ] ; 2 uses
+  %i.boa = getelementptr inbounds nuw [16 x i8], ptr %i.g, i64 %.pre2165.pre-phi ; 2 uses
   %i.bob = getelementptr inbounds nuw i8, ptr %i.boa, i64 8
   %i.boc = load i32, ptr %i.bob, align 4, !tbaa !104 ; 2 uses
   %i.bod = getelementptr inbounds nuw i8, ptr %i.boa, i64 4
@@ -1368,7 +1372,7 @@ bb.li:                                            ; preds = %bb.kj
 bb.lj:                                            ; preds = %bb.li, %.thread1566
   %.2389 = phi i32 [ %i.boc, %.thread1566 ], [ %.sroa.0104.4.extract.trunc, %bb.li ]
   %.2386 = phi i32 [ %i.boe, %.thread1566 ], [ %.22370.i.i.sink, %bb.li ]
-  %.1383 = phi i32 [ %i.bof, %.thread1566 ], [ %12, %bb.li ]
+  %.1383 = phi i32 [ %i.bof, %.thread1566 ], [ %indvars2150, %bb.li ]
   %.6381 = phi i32 [ %.0375.lcssa.ph, %.thread1566 ], [ %i.bnx, %bb.li ] ; 2 uses
   br label %bb.lk
 

@@ -95,7 +95,8 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph:                                           ; preds = %.preheader129
   %i.z = sext i32 %9 to i64
-  %i.aa = zext nneg i32 %2 to i64                 ; 2 uses
+  %10 = zext nneg i32 %2 to i64
+  %i.aa = zext nneg i32 %2 to i64
   br label %bb.h
 
 .preheader:                                       ; preds = %bb.f
@@ -125,7 +126,7 @@ bb.g:                                             ; preds = %.lr.ph135, %bb.g
 bb.h:                                             ; preds = %.lr.ph, %bb.h
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.h ] ; 4 uses
   %.1117131 = phi ptr [ %8, %.lr.ph ], [ %i.av, %bb.h ] ; 3 uses
-  %i.al = sub nuw nsw i64 %i.aa, %indvars.iv      ; 2 uses
+  %i.al = sub nuw nsw i64 %10, %indvars.iv        ; 2 uses
   %i.am = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv ; 2 uses
   %i.an = load double, ptr %i.am, align 8, !tbaa !12
   %i.ao = fmul double %3, %i.an

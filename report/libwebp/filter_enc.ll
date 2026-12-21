@@ -67,7 +67,7 @@ bb.a:
   %i.n = load i32, ptr %i.m, align 8, !tbaa !45   ; 4 uses
   %i.o = sub nsw i32 0, %i.n
   %i.p = icmp sgt i32 %i.n, 1
-  %1 = select i1 %i.p, i32 4, i32 1
+  %1 = select i1 %i.p, i64 4, i64 1
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 3 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !17
   %i.s = icmp eq ptr %i.r, null
@@ -92,12 +92,16 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.b
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  %2 = sext i32 %i.o to i64
+  %3 = sext i32 %i.l to i64
+  %4 = zext nneg i32 %i.n to i64
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.h
-  %.038 = phi i32 [ %i.o, %.lr.ph ], [ %4, %bb.h ] ; 2 uses
-  %2 = add nsw i32 %.038, %i.l                    ; 7 uses
-  %i.ae = add i32 %2, -64
+  %indvars.iv = phi i64 [ %2, %.lr.ph ], [ %indvars.iv.next, %bb.h ] ; 2 uses
+  %5 = add nsw i64 %indvars.iv, %3                ; 5 uses
+  %6 = trunc nsw i64 %5 to i32                    ; 3 uses
+  %i.ae = add i32 %6, -64
   %or.cond = icmp ult i32 %i.ae, -63
   br i1 %or.cond, label %bb.h, label %bb.d
 
@@ -112,15 +116,16 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.ak = icmp samesign ugt i32 %i.ai, 4
   %.0.v.i.i = select i1 %i.ak, i32 2, i32 1
-  %.0.i.i = lshr i32 %2, %.0.v.i.i
+  %.0.i.i = lshr i32 %6, %.0.v.i.i
   %i.al = sub nsw i32 9, %i.ai
   %spec.select.i.i = tail call i32 @llvm.smin.i32(i32 %.0.i.i, i32 %i.al)
   %i.am = tail call i32 @llvm.smax.i32(i32 %spec.select.i.i, i32 1)
   br label %GetILevel.exit.i
 
 GetILevel.exit.i:                                 ; preds = %bb.e, %bb.d
-  %.1.i.i = phi i32 [ %2, %bb.d ], [ %i.am, %bb.e ] ; 5 uses
-  %i.an = shl nuw nsw i32 %2, 1
+  %.1.i.i = phi i32 [ %6, %bb.d ], [ %i.am, %bb.e ] ; 5 uses
+  %.tr = trunc nsw i64 %5 to i32
+  %i.an = shl nsw i32 %.tr, 1
   %i.ao = add nuw nsw i32 %.1.i.i, %i.an          ; 6 uses
   %i.ap = load ptr, ptr %i.ad, align 8, !tbaa !49 ; 7 uses
   %i.aq = load ptr, ptr %i.w, align 8, !tbaa !47
@@ -140,8 +145,8 @@ bb.f:                                             ; preds = %GetILevel.exit.i
 bb.g:                                             ; preds = %GetILevel.exit.i
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ap, i64 24 ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.ap, i64 16 ; 2 uses
-  %i.ay = icmp samesign ugt i32 %2, 39
-  %i.az = icmp samesign ugt i32 %2, 14
+  %i.ay = icmp samesign ugt i64 %5, 39
+  %i.az = icmp samesign ugt i64 %5, 14
   %i.ba = zext i1 %i.az to i32
   %i.bb = select i1 %i.ay, i32 2, i32 %i.ba       ; 4 uses
   %i.bc = load ptr, ptr @VP8HFilter16i, align 8, !tbaa !40
@@ -160,16 +165,15 @@ DoFilter.exit:                                    ; preds = %bb.f, %bb.g
   %i.bi = tail call fastcc double @GetMBSSIM(ptr noundef %i.bg, ptr noundef %i.bh)
   %i.bj = load ptr, ptr %i.q, align 8, !tbaa !17
   %i.bk = getelementptr inbounds nuw [512 x i8], ptr %i.bj, i64 %i.i
-  %3 = zext nneg i32 %2 to i64
-  %i.bl = getelementptr inbounds nuw [8 x i8], ptr %i.bk, i64 %3 ; 2 uses
+  %i.bl = getelementptr inbounds nuw [8 x i8], ptr %i.bk, i64 %5 ; 2 uses
   %i.bm = load double, ptr %i.bl, align 8, !tbaa !19
   %i.bn = fadd double %i.bi, %i.bm
   store double %i.bn, ptr %i.bl, align 8, !tbaa !19
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.c, %DoFilter.exit
-  %4 = add nsw i32 %.038, %1                      ; 2 uses
-  %.not34 = icmp sgt i32 %4, %i.n
+  %indvars.iv.next = add nsw i64 %indvars.iv, %1  ; 2 uses
+  %.not34 = icmp sgt i64 %indvars.iv.next, %4
   br i1 %.not34, label %.loopexit, label %bb.c, !llvm.loop !43
 
 .loopexit:                                        ; preds = %bb.h, %bb.b, %bb.a

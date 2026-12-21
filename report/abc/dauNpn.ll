@@ -205,7 +205,7 @@ Vec_IntPush.exit437:                              ; preds = %vector.body, %.lr.p
   %.val428 = load ptr, ptr %i.ab, align 8, !tbaa !35
   %i.ct = getelementptr inbounds [4 x i8], ptr %.val428, i64 %indvars.iv554
   %i.cu = load i32, ptr %i.ct, align 4, !tbaa !29
-  %i.cv = and i32 %i.cu, 15                       ; 23 uses
+  %i.cv = and i32 %i.cu, 15                       ; 24 uses
   %i.cw = load i64, ptr %i.cs, align 8, !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 %i.cw, ptr %i.a, align 8, !tbaa !28
@@ -250,9 +250,10 @@ Dau_CountSymms2.exit.thread:                      ; preds = %.lr.ph506
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.dd = icmp slt i32 %i.cv, %0
   %or.cond = and i1 %.not419, %i.dd
-  %i.de = zext nneg i32 %i.cv to i64              ; 6 uses
+  %i.de = zext nneg i32 %i.cv to i64              ; 5 uses
   %i.df = getelementptr inbounds nuw [8 x i8], ptr @s_Truths6, i64 %i.de
   %i.dg = add nuw nsw i32 %i.cv, 1                ; 3 uses
+  %8 = zext nneg i32 %i.cv to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph500, %bb.p
@@ -381,7 +382,7 @@ bb.l:                                             ; preds = %bb.j, %bb.i, %bb.k
   %.7491 = phi i64 [ %.10, %.loopexit474 ], [ %.7491.ph, %.lr.ph494.preheader ] ; 2 uses
   %.not421 = icmp ne i64 %indvars.iv543, %indvars.iv549
   %.pre = add nuw nsw i64 %indvars.iv543, 1       ; 3 uses
-  %i.fz = icmp samesign ult i64 %.pre, %i.de
+  %i.fz = icmp samesign ult i64 %.pre, %8
   %or.cond628 = select i1 %.not421, i1 %i.fz, i1 false
   br i1 %or.cond628, label %.lr.ph489, label %.loopexit474
 

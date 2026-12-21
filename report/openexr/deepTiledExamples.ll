@@ -202,12 +202,17 @@ bb.w:                                             ; preds = %bb.v
   %i.by = icmp sgt i32 %4, 0
   %i.bz = icmp sgt i32 %3, 0
   %or.cond = and i1 %i.bz, %i.by
-  %wide.trip.count59.i = zext i32 %4 to i64       ; 2 uses
-  %wide.trip.count.i = zext i32 %3 to i64         ; 2 uses
-  br i1 %or.cond, label %.preheader87.split.us, label %.preheader87.split
+  %wide.trip.count59.i = zext nneg i32 %4 to i64
+  %wide.trip.count.i = zext nneg i32 %3 to i64
+  br i1 %or.cond, label %.preheader87.split.us.preheader, label %.preheader87.split
 
-.preheader87.split.us:                            ; preds = %.preheader87, %.split.us.us
-  %indvars.iv112 = phi i64 [ %indvars.iv.next113, %.split.us.us ], [ 0, %.preheader87 ] ; 4 uses
+.preheader87.split.us.preheader:                  ; preds = %.preheader87
+  %17 = zext nneg i32 %3 to i64
+  %18 = zext nneg i32 %4 to i64
+  br label %.preheader87.split.us
+
+.preheader87.split.us:                            ; preds = %.preheader87.split.us.preheader, %.split.us.us
+  %indvars.iv112 = phi i64 [ 0, %.preheader87.split.us.preheader ], [ %indvars.iv.next113, %.split.us.us ] ; 4 uses
   %i.ca = invoke noundef i32 @_ZNK7Imf_3_419DeepTiledOutputFile9numYTilesEi(ptr noundef nonnull align 8 dereferenceable(16) %12, i32 noundef 0)
           to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -217,7 +222,7 @@ bb.x:                                             ; preds = %.preheader87.split.
   br i1 %i.cc, label %.preheader83.us, label %.preheader82
 
 .preheader83.us:                                  ; preds = %bb.x
-  %i.cd = mul nuw nsw i64 %indvars.iv112, %wide.trip.count59.i
+  %i.cd = mul nuw nsw i64 %indvars.iv112, %18
   %i.ce = trunc nuw nsw i64 %indvars.iv112 to i32
   br label %bb.y
 
@@ -232,7 +237,7 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.ch, label %.lr.ph50.split.us.preheader.i.us.us, label %.split.us.us
 
 .lr.ph50.split.us.preheader.i.us.us:              ; preds = %bb.z
-  %i.ci = mul nuw nsw i64 %indvars.iv, %wide.trip.count.i
+  %i.ci = mul nuw nsw i64 %indvars.iv, %17
   br label %.lr.ph50.split.us.i.us.us
 
 .lr.ph50.split.us.i.us.us:                        ; preds = %.critedge.us.i.us.us, %.lr.ph50.split.us.preheader.i.us.us

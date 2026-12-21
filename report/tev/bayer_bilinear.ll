@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 192
   %i.q = load <2 x i16>, ptr %i.p, align 8, !tbaa !154 ; 3 uses
   %i.r = extractelement <2 x i16> %i.q, i64 1     ; 4 uses
-  %i.s = extractelement <2 x i16> %i.q, i64 0     ; 4 uses
+  %i.s = extractelement <2 x i16> %i.q, i64 0     ; 5 uses
   %i.t = icmp eq i16 %i.s, 0
   %i.u = icmp eq i16 %i.r, 0
   %or.cond = select i1 %i.t, i1 true, i1 %i.u
@@ -607,8 +607,9 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit112: ; p
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #16
   %i.fr = sub nsw i32 1, %i.dj
   %i.fs = sub nsw i32 1, %i.di
-  %i.ft = zext i16 %i.s to i64                    ; 2 uses
+  %i.ft = zext i16 %i.s to i64
   %wide.trip.count327 = zext i16 %i.r to i64
+  %wide.trip.count322 = zext i16 %i.s to i64
   br label %.preheader
 
 _ZNSt3__128__exception_guard_exceptionsINS_6vectorINS_5arrayINS1_INS_4pairIiiEENS_9allocatorIS4_EEEELm3EEENS5_IS8_EEE16__destroy_vectorEED2B8ne180100Ev.exit.i: ; preds = %.critedge98
@@ -743,7 +744,7 @@ bb.ar:                                            ; preds = %_ZNSt3__114__split_
 
 ._crit_edge286.split:                             ; preds = %._crit_edge
   %indvars.iv.next320 = add nuw nsw i64 %indvars.iv319, 1 ; 2 uses
-  %exitcond323.not = icmp eq i64 %indvars.iv.next320, %i.ft
+  %exitcond323.not = icmp eq i64 %indvars.iv.next320, %wide.trip.count322
   br i1 %exitcond323.not, label %._crit_edge290, label %bb.ao, !llvm.loop !58
 
 .lr.ph281:                                        ; preds = %.lr.ph281.preheader, %._crit_edge

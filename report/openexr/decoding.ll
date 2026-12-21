@@ -204,8 +204,8 @@ bb.m:                                             ; preds = %.lr.ph.split
 
 bb.n:                                             ; preds = %bb.m
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ai, i64 28
-  %i.ap = load i16, ptr %i.ao, align 4, !tbaa !76 ; 2 uses
-  %i.aq = sext i16 %i.ap to i32                   ; 4 uses
+  %i.ap = load i16, ptr %i.ao, align 4, !tbaa !76 ; 3 uses
+  %i.aq = sext i16 %i.ap to i32                   ; 3 uses
   switch i16 %i.ap, label %bb.o [
     i16 2, label %bb.p
     i16 4, label %bb.p
@@ -294,15 +294,14 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 
 bb.v:                                             ; preds = %bb.u
   %i.cc = icmp sgt i32 %.0162329, 0
-  %3 = trunc nuw nsw i64 %indvars.iv to i32
-  %4 = mul nsw i32 %3, %i.aq
-  %5 = sext i32 %4 to i64                         ; 2 uses
-  %i.cd = getelementptr inbounds i8, ptr %.0149333, i64 %5
+  %3 = zext nneg i16 %i.ap to i64
+  %4 = mul nuw nsw i64 %indvars.iv, %3            ; 2 uses
+  %i.cd = getelementptr inbounds nuw i8, ptr %.0149333, i64 %4
   %.not228 = icmp ne ptr %i.an, %i.cd
   %i.ce = select i1 %i.cc, i1 %.not228, i1 false
   %.1163 = select i1 %i.ce, i32 -1, i32 %.0162329 ; 2 uses
   %i.cf = icmp sgt i32 %.0158330, 0
-  %i.cg = sub nsw i64 0, %5
+  %i.cg = sub nsw i64 0, %4
   %i.ch = getelementptr inbounds i8, ptr %.0149333, i64 %i.cg
   %.not229 = icmp ne ptr %i.an, %i.ch
   %i.ci = select i1 %i.cf, i1 %.not229, i1 false
@@ -705,7 +704,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.d,
 define internal fastcc i32 @unpack_sample_table(ptr noundef nonnull %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !66   ; 4 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !66   ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.d = load i32, ptr %i.c, align 4, !tbaa !57   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 168
@@ -767,8 +766,9 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   br i1 %or.cond220, label %.lr.ph141.us.preheader, label %.thread114
 
 .lr.ph141.us.preheader:                           ; preds = %.preheader123
-  %i.u = zext nneg i32 %i.b to i64                ; 2 uses
+  %i.u = zext nneg i32 %i.b to i64
   %wide.trip.count191 = zext nneg i32 %i.d to i64
+  %wide.trip.count186 = zext nneg i32 %i.b to i64
   br label %.lr.ph141.us
 
 .lr.ph141.us:                                     ; preds = %.lr.ph141.us.preheader, %._crit_edge142.us
@@ -790,7 +790,7 @@ bb.d:                                             ; preds = %bb.c
   %i.z = sub nsw i32 %i.y, %.079138.us
   store i32 %i.z, ptr %i.x, align 4, !tbaa !30
   %indvars.iv.next184 = add nuw nsw i64 %indvars.iv183, 1 ; 2 uses
-  %exitcond187.not = icmp eq i64 %indvars.iv.next184, %i.u
+  %exitcond187.not = icmp eq i64 %indvars.iv.next184, %wide.trip.count186
   br i1 %exitcond187.not, label %._crit_edge142.us, label %bb.c, !llvm.loop !91
 
 ._crit_edge142.us:                                ; preds = %bb.d
@@ -804,8 +804,9 @@ bb.d:                                             ; preds = %bb.c
   br i1 %or.cond220, label %.lr.ph158.us.preheader, label %.thread119
 
 .lr.ph158.us.preheader:                           ; preds = %.preheader
-  %i.ac = zext nneg i32 %i.b to i64               ; 2 uses
+  %i.ac = zext nneg i32 %i.b to i64
   %wide.trip.count201 = zext nneg i32 %i.d to i64
+  %wide.trip.count196 = zext nneg i32 %i.b to i64
   br label %.lr.ph158.us
 
 .lr.ph158.us:                                     ; preds = %.lr.ph158.us.preheader, %._crit_edge159.us
@@ -817,7 +818,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.f
   %indvars.iv.next194 = add nuw nsw i64 %indvars.iv193, 1 ; 2 uses
-  %exitcond197.not = icmp eq i64 %indvars.iv.next194, %i.ac
+  %exitcond197.not = icmp eq i64 %indvars.iv.next194, %wide.trip.count196
   br i1 %exitcond197.not, label %._crit_edge159.us, label %bb.f, !llvm.loop !93
 
 bb.f:                                             ; preds = %.lr.ph158.us, %bb.e

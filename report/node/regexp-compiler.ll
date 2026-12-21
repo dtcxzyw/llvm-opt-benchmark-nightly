@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.r
 
 bb.r:                                             ; preds = %.preheader, %bb.s
-  %indvars.iv264 = phi i64 [ 1, %.preheader ], [ %indvars.iv.next265, %bb.s ] ; 2 uses
+  %indvars.iv264 = phi i32 [ 1, %.preheader ], [ %indvars.iv.next265, %bb.s ] ; 2 uses
   %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %bb.s ] ; 4 uses
   %i.cu = getelementptr inbounds nuw [8 x i8], ptr %i.cs, i64 %indvars.iv
   %i.cv = load i32, ptr %i.cu, align 4
@@ -215,7 +215,7 @@ bb.r:                                             ; preds = %.preheader, %bb.s
 bb.s:                                             ; preds = %bb.r
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.cw = icmp eq i64 %indvars.iv.next, %i.ct
-  %indvars.iv.next265 = add nuw nsw i64 %indvars.iv264, 1
+  %indvars.iv.next265 = add nuw i32 %indvars.iv264, 1
   br i1 %i.cw, label %.thread192, label %bb.r, !llvm.loop !117
 
 .thread192:                                       ; preds = %bb.s
@@ -268,13 +268,14 @@ bb.v:                                             ; preds = %bb.u, %bb.t
 
 .lr.ph:                                           ; preds = %bb.v
   %i.dx = getelementptr inbounds nuw i8, ptr %i.ci, i64 8
+  %5 = sext i32 %indvars.iv264 to i64
   %.pre288 = load ptr, ptr %i.cl, align 8
   br label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph, %bb.y
   %i.dy = phi i32 [ %i.dj, %.lr.ph ], [ %i.et, %bb.y ]
   %i.dz = phi ptr [ %.pre288, %.lr.ph ], [ %i.eu, %bb.y ] ; 2 uses
-  %indvars.iv267 = phi i64 [ %indvars.iv264, %.lr.ph ], [ %indvars.iv.next268, %bb.y ] ; 2 uses
+  %indvars.iv267 = phi i64 [ %5, %.lr.ph ], [ %indvars.iv.next268, %bb.y ] ; 2 uses
   %.0140230 = phi i32 [ %i.dv, %.lr.ph ], [ %.1141, %bb.y ] ; 2 uses
   %.0142229 = phi i32 [ %i.du, %.lr.ph ], [ %.1143, %bb.y ] ; 2 uses
   %i.ea = getelementptr inbounds nuw [8 x i8], ptr %i.dz, i64 %indvars.iv267
@@ -314,9 +315,9 @@ bb.y:                                             ; preds = %bb.w, %bb.x
   %.1143 = phi i32 [ %i.er, %bb.x ], [ %.0142229, %bb.w ] ; 2 uses
   %.1141 = phi i32 [ %i.es, %bb.x ], [ %.0140230, %bb.w ] ; 2 uses
   %indvars.iv.next268 = add nuw nsw i64 %indvars.iv267, 1 ; 2 uses
-  %5 = trunc nuw i64 %indvars.iv.next268 to i32
-  %6 = icmp sgt i32 %i.et, %5
-  br i1 %6, label %bb.w, label %._crit_edge, !llvm.loop !118
+  %6 = sext i32 %i.et to i64
+  %7 = icmp slt i64 %indvars.iv.next268, %6
+  br i1 %7, label %bb.w, label %._crit_edge, !llvm.loop !118
 
 ._crit_edge:                                      ; preds = %bb.y, %bb.v, %bb.p, %bb.q
   %.0142.lcssa.sink = phi i32 [ 0, %bb.p ], [ 0, %bb.q ], [ %i.du, %bb.v ], [ %.1143, %bb.y ]

@@ -204,18 +204,19 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !32 ; 2 uses
   %i.az = sext i32 %i.ay to i64                   ; 2 uses
   %i.ba = getelementptr inbounds i8, ptr %i.a, i64 %i.az
-  %indvars.iv152.tr = trunc nuw i64 %indvars.iv152 to i32
-  %2 = shl nuw i32 %indvars.iv152.tr, 1           ; 2 uses
-  %.not58.i = icmp sgt i32 %2, %i.aw
+  %2 = shl nuw nsw i64 %indvars.iv152, 1          ; 2 uses
+  %3 = sext i32 %i.aw to i64
+  %.not58.i = icmp sgt i64 %2, %3
   br i1 %.not58.i, label %pqdownheap.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph146
   %i.bb = trunc nuw nsw i64 %indvars.iv152 to i32
   %i.bc = getelementptr inbounds [4 x i8], ptr %i.c, i64 %i.az
+  %4 = trunc nuw nsw i64 %2 to i32
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.p, %.lr.ph.i
-  %.060.i = phi i32 [ %2, %.lr.ph.i ], [ %.0.i, %bb.p ] ; 7 uses
+  %.060.i = phi i32 [ %4, %.lr.ph.i ], [ %.0.i, %bb.p ] ; 7 uses
   %.04959.i = phi i32 [ %i.bb, %.lr.ph.i ], [ %.1.i, %bb.p ] ; 3 uses
   %i.bd = icmp slt i32 %.060.i, %i.aw
   br i1 %i.bd, label %bb.i, label %._crit_edge65.i

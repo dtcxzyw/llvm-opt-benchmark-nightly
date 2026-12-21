@@ -139,19 +139,23 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !28
   %i.c = load i32, ptr %1, align 4, !tbaa !30
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 6
-  %2 = add i32 %i.c, 1                            ; 2 uses
-  %i.e = icmp ult i32 %2, 256
+  %2 = zext i32 %i.c to i64
+  %indvars.iv.next23 = add nuw nsw i64 %2, 1      ; 2 uses
+  %indvars24 = trunc i64 %indvars.iv.next23 to i32 ; 2 uses
+  %i.e = icmp ult i32 %indvars24, 256
   br i1 %i.e, label %.lr.ph, label %.loopexit
 
 bb.b:                                             ; preds = %.lr.ph
-  %3 = add nuw nsw i32 %i.g, 1
-  %i.f = icmp ult i32 %i.g, 255
+  %indvars.iv.next = add i64 %indvars.iv.next25, 1 ; 2 uses
+  %indvars = trunc i64 %indvars.iv.next to i32    ; 2 uses
+  %i.f = icmp ult i32 %indvars, 256
   br i1 %i.f, label %.lr.ph, label %.loopexit, !llvm.loop !358
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
-  %i.g = phi i32 [ %3, %bb.b ], [ %2, %bb.a ]     ; 4 uses
-  %4 = zext nneg i32 %i.g to i64
-  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 %4
+  %i.g = phi i32 [ %indvars, %bb.b ], [ %indvars24, %bb.a ]
+  %indvars.iv.next25 = phi i64 [ %indvars.iv.next, %bb.b ], [ %indvars.iv.next23, %bb.a ] ; 2 uses
+  %3 = and i64 %indvars.iv.next25, 255
+  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 %3
   %i.i = load i8, ptr %i.h, align 1, !tbaa !29    ; 2 uses
   %.not = icmp eq i8 %i.i, 0
   br i1 %.not, label %bb.b, label %bb.c, !llvm.loop !358

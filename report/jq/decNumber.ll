@@ -205,6 +205,7 @@ bb.e:                                             ; preds = %bb.b
 
 .lr.ph131.preheader:                              ; preds = %.preheader
   %i.an = zext nneg i32 %.4 to i64
+  %1 = zext nneg i32 %i.d to i64
   br label %.lr.ph131
 
 .lr.ph131:                                        ; preds = %.lr.ph131.preheader, %.lr.ph131
@@ -217,16 +218,19 @@ bb.e:                                             ; preds = %bb.b
   %i.ar = load i32, ptr %i.aq, align 4, !tbaa !23
   %i.as = mul i32 %i.ar, %i.ap
   %i.at = add i32 %i.as, %.474128                 ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 3 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %.6129, i64 2 ; 2 uses
-  %1 = trunc nuw i64 %indvars.iv.next to i32      ; 2 uses
-  %2 = icmp sgt i32 %i.d, %1
-  br i1 %2, label %.lr.ph131, label %._crit_edge132, !llvm.loop !120
+  %2 = icmp samesign ult i64 %indvars.iv.next, %1
+  br i1 %2, label %.lr.ph131, label %._crit_edge132.loopexit, !llvm.loop !120
 
-._crit_edge132:                                   ; preds = %.lr.ph131, %.preheader
-  %.474.lcssa = phi i32 [ %.373, %.preheader ], [ %i.at, %.lr.ph131 ] ; 5 uses
-  %.6.lcssa = phi ptr [ %.569, %.preheader ], [ %i.au, %.lr.ph131 ]
-  %.5.lcssa = phi i32 [ %.4, %.preheader ], [ %1, %.lr.ph131 ]
+._crit_edge132.loopexit:                          ; preds = %.lr.ph131
+  %3 = trunc nuw nsw i64 %indvars.iv.next to i32
+  br label %._crit_edge132
+
+._crit_edge132:                                   ; preds = %._crit_edge132.loopexit, %.preheader
+  %.474.lcssa = phi i32 [ %.373, %.preheader ], [ %i.at, %._crit_edge132.loopexit ] ; 5 uses
+  %.6.lcssa = phi ptr [ %.569, %.preheader ], [ %i.au, %._crit_edge132.loopexit ]
+  %.5.lcssa = phi i32 [ %.4, %.preheader ], [ %3, %._crit_edge132.loopexit ]
   %i.av = icmp eq i32 %i.d, 10
   br i1 %i.av, label %bb.f, label %.thread115
 

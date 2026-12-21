@@ -194,10 +194,14 @@ bb.a:
   tail call void @lua_createtable(ptr noundef %0, i32 noundef %i.a, i32 noundef 1) #3
   tail call void @lua_rotate(ptr noundef %0, i32 noundef 1, i32 noundef 1) #3
   %i.b = icmp sgt i32 %i.a, 0
-  br i1 %i.b, label %.lr.ph.preheader, label %._crit_edge
+  br i1 %i.b, label %.lr.ph.preheader, label %.._crit_edge_crit_edge
+
+.._crit_edge_crit_edge:                           ; preds = %bb.a
+  %.pre = sext i32 %i.a to i64
+  br label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.a
-  %i.c = zext nneg i32 %i.a to i64
+  %i.c = zext nneg i32 %i.a to i64                ; 2 uses
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.lr.ph
@@ -207,9 +211,9 @@ bb.a:
   %i.d = icmp samesign ugt i64 %indvars.iv, 1
   br i1 %i.d, label %.lr.ph, label %._crit_edge
 
-._crit_edge:                                      ; preds = %.lr.ph, %bb.a
-  %1 = sext i32 %i.a to i64
-  tail call void @lua_pushinteger(ptr noundef %0, i64 noundef %1) #3
+._crit_edge:                                      ; preds = %.lr.ph, %.._crit_edge_crit_edge
+  %.pre-phi = phi i64 [ %.pre, %.._crit_edge_crit_edge ], [ %i.c, %.lr.ph ]
+  tail call void @lua_pushinteger(ptr noundef %0, i64 noundef %.pre-phi) #3
   tail call void @lua_setfield(ptr noundef %0, i32 noundef 1, ptr noundef nonnull @.str.16) #3
   ret i32 1
 }

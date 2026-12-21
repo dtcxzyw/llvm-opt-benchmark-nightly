@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.ab, label %.lr.ph198.preheader, label %._crit_edge199
 
 .lr.ph198.preheader:                              ; preds = %._crit_edge
-  %2 = zext i32 %.1195 to i64
+  %2 = sext i32 %.1195 to i64
   %.pre236 = load ptr, ptr %i.g, align 8, !tbaa !57
   br label %.lr.ph198
 
@@ -217,7 +217,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.ah, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %.lr.ph198
-  %i.ai = trunc nuw i64 %indvars.iv227 to i32
+  %i.ai = trunc nsw i64 %indvars.iv227 to i32
   %i.aj = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %1, ptr noundef nonnull @.str.43, i32 noundef %i.ai) #7 ; 0 uses
   %.pre = load ptr, ptr %i.g, align 8, !tbaa !57
   %.pre237 = load i32, ptr %i.h, align 8, !tbaa !36
@@ -227,8 +227,8 @@ bb.i:                                             ; preds = %.lr.ph198, %bb.h
   %i.ak = phi i32 [ %i.ac, %.lr.ph198 ], [ %.pre237, %bb.h ] ; 2 uses
   %i.al = phi ptr [ %i.ad, %.lr.ph198 ], [ %.pre, %bb.h ]
   %indvars.iv.next228 = add nuw nsw i64 %indvars.iv227, 1 ; 2 uses
-  %3 = trunc nuw i64 %indvars.iv.next228 to i32
-  %4 = icmp sgt i32 %i.ak, %3
+  %3 = sext i32 %i.ak to i64
+  %4 = icmp slt i64 %indvars.iv.next228, %3
   br i1 %4, label %.lr.ph198, label %._crit_edge199, !llvm.loop !84
 
 ._crit_edge199:                                   ; preds = %bb.i, %._crit_edge
@@ -631,7 +631,7 @@ bb.as:                                            ; preds = %bb.ar
   br label %ir_operands_count.exit
 
 ir_operands_count.exit:                           ; preds = %bb.ar, %bb.as
-  %.0.i = phi i32 [ %i.ge, %bb.as ], [ %i.ga, %bb.ar ] ; 13 uses
+  %.0.i = phi i32 [ %i.ge, %bb.as ], [ %i.ga, %bb.ar ] ; 14 uses
   %i.gf = icmp eq i8 %i.fv, 107
   br i1 %i.gf, label %bb.au, label %bb.at
 
@@ -690,9 +690,10 @@ bb.bb:                                            ; preds = %.thread450
 
 .lr.ph471:                                        ; preds = %bb.au, %bb.ax, %.thread450.thread
   %i.gr = sext i32 %.1346474 to i64               ; 2 uses
-  %i.gs = zext nneg i32 %.0.i to i64              ; 2 uses
-  %2 = shl nuw nsw i64 %i.gs, 2
-  %scevgep = getelementptr i8, ptr %.1342475, i64 %2 ; 2 uses
+  %i.gs = zext nneg i32 %.0.i to i64
+  %2 = shl nuw nsw i32 %.0.i, 2
+  %3 = zext nneg i32 %2 to i64
+  %scevgep = getelementptr i8, ptr %.1342475, i64 %3 ; 2 uses
   %.not525 = icmp eq i32 %.0.i, 1
   br i1 %.not525, label %._crit_edge472.peel.begin, label %.lr.ph471.split
 

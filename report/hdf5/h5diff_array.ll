@@ -204,7 +204,7 @@ bb.a:
   %7 = alloca %struct.H5O_info2_t, align 8        ; 4 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
   %i.d = alloca ptr, align 8                      ; 6 uses
-  %i.e = tail call i32 @H5Sget_simple_extent_ndims(i64 noundef %2) #15 ; 13 uses
+  %i.e = tail call i32 @H5Sget_simple_extent_ndims(i64 noundef %2) #15 ; 15 uses
   %i.f = tail call i32 @H5Sget_simple_extent_ndims(i64 noundef %3) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
@@ -511,7 +511,7 @@ bb.ac:                                            ; preds = %bb.p, %bb.s, %bb.r,
 bb.ad:                                            ; preds = %bb.ac, %bb.m, %bb.n, %bb.k, %bb.i
   %.4150 = phi i64 [ 0, %bb.m ], [ 0, %bb.n ], [ 0, %bb.k ], [ %.3149, %bb.ac ], [ 0, %bb.i ]
   %i.df = icmp sgt i64 %i.o, 0
-  %i.dg = zext i32 %i.e to i64                    ; 11 uses
+  %i.dg = zext i32 %i.e to i64                    ; 9 uses
   br i1 %i.df, label %bb.ae, label %._crit_edge272
 
 bb.ae:                                            ; preds = %bb.ad
@@ -589,15 +589,16 @@ bb.an:                                            ; preds = %bb.al
   br i1 %i.en, label %.preheader211.us.preheader, label %.loopexit
 
 .preheader211.us.preheader:                       ; preds = %.preheader211.lr.ph
+  %8 = zext nneg i32 %i.e to i64
   %min.iters.check = icmp ult i32 %i.e, 4
   %n.vec = and i64 %i.dg, 2147483644              ; 3 uses
   %cmp.n = icmp eq i64 %n.vec, %i.dg
   br label %.preheader211.us
 
 .preheader211.us:                                 ; preds = %.preheader211.us.preheader, %._crit_edge224.us
-  %indvars.iv256 = phi i64 [ %indvars.iv.next257, %._crit_edge224.us ], [ 0, %.preheader211.us.preheader ] ; 2 uses
-  %.0145226.us = phi i64 [ %spec.select.us.lcssa, %._crit_edge224.us ], [ 0, %.preheader211.us.preheader ] ; 2 uses
-  %i.eo = mul nuw nsw i64 %indvars.iv256, %i.dg   ; 2 uses
+  %indvars.iv256 = phi i64 [ 0, %.preheader211.us.preheader ], [ %indvars.iv.next257, %._crit_edge224.us ] ; 2 uses
+  %.0145226.us = phi i64 [ 0, %.preheader211.us.preheader ], [ %spec.select.us.lcssa, %._crit_edge224.us ] ; 2 uses
+  %i.eo = mul nuw nsw i64 %indvars.iv256, %8      ; 2 uses
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.preheader211.us
@@ -671,11 +672,12 @@ bb.ao:                                            ; preds = %._crit_edge227
 .preheader.lr.ph:                                 ; preds = %bb.ao
   call void (ptr, ...) @parallel_print(ptr noundef nonnull @.str.83) #15
   %exitcond.peel.not.i = icmp eq i32 %i.e, 1
+  %9 = zext nneg i32 %i.e to i64
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.preheader.lr.ph, %.critedge.us
-  %indvars.iv268 = phi i64 [ %indvars.iv.next269, %.critedge.us ], [ 0, %.preheader.lr.ph ] ; 3 uses
-  %i.fl = mul nuw nsw i64 %indvars.iv268, %i.dg   ; 4 uses
+  %indvars.iv268 = phi i64 [ 0, %.preheader.lr.ph ], [ %indvars.iv.next269, %.critedge.us ] ; 3 uses
+  %i.fl = mul nuw nsw i64 %indvars.iv268, %9      ; 4 uses
   br label %bb.aq
 
 bb.ap:                                            ; preds = %bb.aq

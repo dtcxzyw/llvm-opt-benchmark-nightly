@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %.thread, %.thread.t
   br label %bb.o
 
 .lr.ph105:                                        ; preds = %.thread, %.thread.thread
-  %.066.lcssa133138 = phi i32 [ %.066.lcssa.ph, %.thread ], [ 2, %.thread.thread ] ; 4 uses
+  %.066.lcssa133138 = phi i32 [ %.066.lcssa.ph, %.thread ], [ 2, %.thread.thread ] ; 5 uses
   %i.w = phi i32 [ %i.r, %.thread ], [ %i.t, %.thread.thread ] ; 2 uses
   %i.x = sdiv exact i32 %i.w, 3                   ; 2 uses
   %i.y = shl nsw i32 %i.x, 1
@@ -225,14 +225,14 @@ bb.f:                                             ; preds = %.thread, %.thread.t
 
 .lr.ph107:                                        ; preds = %.preheader
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %i.ah = zext i32 %.066.lcssa133138 to i64       ; 3 uses
+  %i.ah = zext nneg i32 %.066.lcssa133138 to i64
   %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %2 = add nuw nsw i32 %.066.lcssa133138, 1
-  %i.ak = zext i32 %2 to i64
-  %wide.trip.count121 = zext nneg i32 %i.x to i64
-  %invariant.gep = getelementptr inbounds nuw [8 x i8], ptr %i.ac, i64 %i.ah
-  %invariant.gep145 = getelementptr inbounds nuw [8 x i8], ptr %i.ac, i64 %i.ak
+  %2 = sext i32 %.066.lcssa133138 to i64          ; 2 uses
+  %i.ak = zext nneg i32 %i.x to i64
+  %invariant.gep = getelementptr [8 x i8], ptr %i.ac, i64 %2
+  %3 = sext i32 %.066.lcssa133138 to i64
+  %invariant.gep145 = getelementptr [8 x i8], ptr %i.ac, i64 %3
   br label %bb.h
 
 bb.g:                                             ; preds = %.lr.ph105, %bb.g
@@ -315,19 +315,20 @@ bb.n:                                             ; preds = %bb.j
   %i.bh = call ptr @createStringObjectFromLongLongWithSds(i64 noundef %i.bg) #12
   %i.bi = load ptr, ptr %i.ag, align 8, !tbaa !108
   %i.bj = getelementptr [8 x i8], ptr %i.bi, i64 %i.ar
-  %i.bk = getelementptr [8 x i8], ptr %i.bj, i64 %i.ah
+  %i.bk = getelementptr [8 x i8], ptr %i.bj, i64 %2
   %i.bl = getelementptr i8, ptr %i.bk, i64 16
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !75 ; 2 uses
   %i.bn = shl nuw nsw i64 %indvars.iv118, 1       ; 2 uses
-  %gep = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep, i64 %i.bn
+  %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.bn
   store ptr %i.bh, ptr %gep, align 8, !tbaa !75
-  %gep146 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep145, i64 %i.bn
-  store ptr %i.bm, ptr %gep146, align 8, !tbaa !75
+  %gep146 = getelementptr [8 x i8], ptr %invariant.gep145, i64 %i.bn
+  %4 = getelementptr i8, ptr %gep146, i64 8
+  store ptr %i.bm, ptr %4, align 8, !tbaa !75
   call void @incrRefCount(ptr noundef %i.bm) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   %indvars.iv.next119 = add nuw nsw i64 %indvars.iv118, 1 ; 2 uses
-  %exitcond122.not = icmp eq i64 %indvars.iv.next119, %wide.trip.count121
+  %exitcond122.not = icmp eq i64 %indvars.iv.next119, %i.ak
   br i1 %exitcond122.not, label %._crit_edge, label %bb.h, !llvm.loop !144
 
 ._crit_edge:                                      ; preds = %bb.n, %.preheader

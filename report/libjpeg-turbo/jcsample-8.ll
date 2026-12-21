@@ -204,7 +204,7 @@ bb.a:
   %i.o = load i32, ptr %i.n, align 4, !tbaa !39   ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 5 uses
   %i.q = load i32, ptr %i.p, align 4, !tbaa !38   ; 2 uses
-  %i.r = sdiv i32 %i.o, %i.q                      ; 3 uses
+  %i.r = sdiv i32 %i.o, %i.q                      ; 4 uses
   %i.s = mul nsw i32 %i.r, %i.m                   ; 4 uses
   %i.t = sdiv i32 %i.s, 2                         ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -311,7 +311,8 @@ expand_right_edge.exit:                           ; preds = %expand_right_edge.e
   br i1 %i.bh, label %.preheader.lr.ph.us.us.preheader, label %.lr.ph.split.split.us.split
 
 .preheader.lr.ph.us.us.preheader:                 ; preds = %.lr.ph.split.split.us
-  %i.bl = zext nneg i32 %i.r to i64               ; 2 uses
+  %4 = zext nneg i32 %i.r to i64
+  %i.bl = zext nneg i32 %i.r to i64
   %xtraiter112 = and i32 %i.m, 7                  ; 3 uses
   %i.bm = icmp ult i32 %i.m, 8
   %unroll_iter117 = and i32 %i.m, 2147483640
@@ -421,7 +422,7 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
   br i1 %exitcond88.not, label %._crit_edge.split.us.split.us.us.us, label %.preheader.us.us.us.us, !llvm.loop !84
 
 ._crit_edge.split.us.split.us.us.us:              ; preds = %._crit_edge56.split.us.us.us.us.us
-  %indvars.iv.next92 = add nuw nsw i64 %indvars.iv91, %i.bl
+  %indvars.iv.next92 = add nuw nsw i64 %indvars.iv91, %4
   %indvars.iv.next90 = add nuw nsw i64 %indvars.iv89, 1 ; 2 uses
   %i.di = load i32, ptr %i.p, align 4, !tbaa !38
   %i.dj = sext i32 %i.di to i64

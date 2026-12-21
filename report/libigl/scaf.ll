@@ -205,7 +205,7 @@ bb.a:
   %i.b = load i64, ptr %i.a, align 8, !tbaa !101
   %i.c = icmp eq i64 %i.b, 4
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !27   ; 6 uses
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !27   ; 7 uses
   %i.f = trunc i64 %i.e to i32
   %i.g = select i1 %i.c, i64 17179869184, i64 38654705664
   %sext = mul i64 %i.e, %i.g                      ; 2 uses
@@ -257,18 +257,19 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit: 
   %.idx61 = mul i64 %i.v, 24                      ; 4 uses
   %i.y = shl i64 %i.e, 1
   %i.z = mul i64 %i.e, 3
-  %i.aa = and i64 %i.e, 2147483647                ; 7 uses
-  %i.ab = and i64 %i.y, 4294967294
-  %i.ac = and i64 %i.z, 4294967295                ; 2 uses
+  %i.aa = and i64 %i.e, 2147483647
+  %4 = and i64 %i.y, 4294967294
+  %i.ab = and i64 %i.z, 4294967295                ; 2 uses
+  %i.ac = and i64 %i.e, 2147483647                ; 6 uses
   %invariant.gep = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %i.aa ; 7 uses
-  %invariant.gep66 = getelementptr [8 x i8], ptr %i.x, i64 %i.ab ; 7 uses
-  %invariant.gep68 = getelementptr [8 x i8], ptr %i.x, i64 %i.ac ; 5 uses
-  %min.iters.check = icmp samesign ult i64 %i.aa, 32
+  %invariant.gep66 = getelementptr [8 x i8], ptr %i.x, i64 %4 ; 7 uses
+  %invariant.gep68 = getelementptr [8 x i8], ptr %i.x, i64 %i.ab ; 5 uses
+  %min.iters.check = icmp samesign ult i64 %i.ac, 32
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph
-  %i.ad = shl nuw nsw i64 %i.aa, 3                ; 9 uses
-  %i.ae = add nuw nsw i64 %i.ac, %i.aa
+  %i.ad = shl nuw nsw i64 %i.ac, 3                ; 9 uses
+  %i.ae = add nuw nsw i64 %i.ab, %i.ac
   %i.af = shl nuw nsw i64 %i.ae, 3
   %i.ag = getelementptr i8, ptr %i.x, i64 %i.af   ; 3 uses
   %i.ah = getelementptr i8, ptr %i.r, i64 %i.ad   ; 2 uses
@@ -294,7 +295,7 @@ vector.memcheck:                                  ; preds = %.lr.ph
   %i.bb = getelementptr i8, ptr %i.t, i64 %i.az
   %i.bc = getelementptr i8, ptr %i.bb, i64 %i.ad  ; 3 uses
   %i.bd = getelementptr i8, ptr %i.t, i64 %i.ad   ; 4 uses
-  %i.be = mul nuw nsw i64 %i.aa, 24
+  %i.be = mul nuw nsw i64 %i.ac, 24
   %i.bf = getelementptr i8, ptr %i.x, i64 %i.be   ; 3 uses
   %i.bg = insertelement <8 x ptr> poison, ptr %i.x, i64 0
   %i.bh = shufflevector <8 x ptr> %i.bg, <8 x ptr> poison, <8 x i32> zeroinitializer
@@ -442,7 +443,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.ej, label %middle.block, label %vector.body, !llvm.loop !543
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %i.aa, %n.vec
+  %cmp.n = icmp eq i64 %i.ac, %n.vec
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %.lr.ph, %middle.block
@@ -501,7 +502,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %gep69 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep68, i64 %indvars.iv
   store double %i.fw, ptr %gep69, align 8, !tbaa !68
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.aa
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.ac
   br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !544
 }
 

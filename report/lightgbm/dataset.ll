@@ -205,11 +205,12 @@ bb.bg:                                            ; preds = %bb.bb, %bb.bc, %._c
   %i.kg = sub i64 %i.jw, %indvars.iv.next
   %i.kh = trunc i64 %i.kg to i32
   %i.ki = srem i32 %i.kf, %i.kh
-  %20 = zext nneg i32 %i.ki to i64
-  %21 = add nuw nsw i64 %indvars.iv.next, %20     ; 2 uses
+  %20 = trunc nuw nsw i64 %indvars.iv.next to i32
+  %21 = add nuw nsw i32 %i.ki, %20
   %i.kj = load ptr, ptr %0, align 8, !tbaa !276   ; 2 uses
   %i.kk = getelementptr inbounds nuw [24 x i8], ptr %i.kj, i64 %indvars.iv ; 3 uses
-  %i.kl = getelementptr inbounds nuw [24 x i8], ptr %i.kj, i64 %21 ; 3 uses
+  %22 = zext nneg i32 %21 to i64                  ; 2 uses
+  %i.kl = getelementptr inbounds nuw [24 x i8], ptr %i.kj, i64 %22 ; 3 uses
   %i.km = getelementptr inbounds nuw i8, ptr %i.kk, i64 16 ; 2 uses
   %i.kn = load ptr, ptr %i.km, align 8, !tbaa !202
   %i.ko = getelementptr inbounds nuw i8, ptr %i.kl, i64 16 ; 2 uses
@@ -222,7 +223,7 @@ bb.bg:                                            ; preds = %bb.bb, %bb.bc, %._c
   store ptr %i.kn, ptr %i.ko, align 8, !tbaa !202
   %i.ks = load ptr, ptr %17, align 8, !tbaa !208  ; 2 uses
   %i.kt = getelementptr inbounds nuw i8, ptr %i.ks, i64 %indvars.iv ; 2 uses
-  %i.ku = getelementptr inbounds nuw i8, ptr %i.ks, i64 %21 ; 2 uses
+  %i.ku = getelementptr inbounds nuw i8, ptr %i.ks, i64 %22 ; 2 uses
   %i.kv = load i8, ptr %i.kt, align 1, !tbaa !48
   %i.kw = load i8, ptr %i.ku, align 1, !tbaa !48
   store i8 %i.kw, ptr %i.kt, align 1, !tbaa !48

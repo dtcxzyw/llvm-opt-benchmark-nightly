@@ -84,7 +84,8 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph74:                                         ; preds = %.preheader
   %.not57 = icmp eq ptr %0, null
   %i.ac = zext nneg i32 %.150.lcssa to i64
-  %i.ad = zext i32 %3 to i64                      ; 2 uses
+  %4 = sext i32 %3 to i64
+  %i.ad = zext i32 %3 to i64
   br label %bb.g
 
 bb.c:                                             ; preds = %.lr.ph69, %bb.f
@@ -119,7 +120,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
 bb.g:                                             ; preds = %.lr.ph74, %bb.j
   %indvars.iv84 = phi i64 [ %i.ac, %.lr.ph74 ], [ %indvars.iv.next85, %bb.j ] ; 4 uses
   %.173 = phi double [ %.048.lcssa, %.lr.ph74 ], [ %i.as, %bb.j ]
-  %i.ap = sub nuw nsw i64 %i.ad, %indvars.iv84
+  %i.ap = sub nuw nsw i64 %4, %indvars.iv84
   %i.aq = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.ap
   %i.ar = load double, ptr %i.aq, align 8, !tbaa !13
   %i.as = fadd nsz double %.173, %i.ar            ; 2 uses

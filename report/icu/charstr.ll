@@ -202,21 +202,23 @@ bb.a:
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.c
-  %i.f = icmp sgt i32 %indvars.le, 0
+  %i.f = icmp sgt i64 %indvars.iv13, 1
   br i1 %i.f, label %bb.c, label %.split.loop.exit, !llvm.loop !20
 
 bb.c:                                             ; preds = %.lr.ph, %bb.b
-  %indvars.iv13 = phi i64 [ %i.e, %.lr.ph ], [ %indvars.iv.next, %bb.b ]
+  %indvars.iv13 = phi i64 [ %i.e, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv13, -1 ; 3 uses
-  %2 = and i64 %indvars.iv.next, 4294967295
-  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 %2
+  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv.next
   %i.h = load i8, ptr %i.g, align 1, !tbaa !19
   %i.i = icmp eq i8 %i.h, %1
-  %indvars.le = trunc i64 %indvars.iv.next to i32 ; 2 uses
-  br i1 %i.i, label %.split.loop.exit, label %bb.b, !llvm.loop !20
+  br i1 %i.i, label %.split.loop.exit11, label %bb.b, !llvm.loop !20
 
-.split.loop.exit:                                 ; preds = %bb.b, %bb.c, %bb.a
-  %i.j = phi i32 [ -1, %bb.a ], [ -1, %bb.b ], [ %indvars.le, %bb.c ]
+.split.loop.exit11:                               ; preds = %bb.c
+  %2 = trunc nuw nsw i64 %indvars.iv.next to i32
+  br label %.split.loop.exit
+
+.split.loop.exit:                                 ; preds = %bb.b, %bb.a, %.split.loop.exit11
+  %i.j = phi i32 [ %2, %.split.loop.exit11 ], [ -1, %bb.a ], [ -1, %bb.b ]
   ret i32 %i.j
 }
 

@@ -205,7 +205,7 @@ bb.an:                                            ; preds = %bb.am
 _ZN4CGAL6HandleD2Ev.exit297:                      ; preds = %_ZN4CGAL6HandleD2Ev.exit294, %bb.ai, %bb.aj, %bb.al, %bb.am, %bb.an
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #23
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.cz = load i64, ptr %i.cy, align 8, !tbaa !66 ; 2 uses
+  %i.cz = load i64, ptr %i.cy, align 8, !tbaa !66 ; 3 uses
   %i.da = trunc i64 %i.cz to i32                  ; 88 uses
   %i.db = shl nsw i32 %i.da, 1
   %i.dc = sext i32 %i.db to i64                   ; 3 uses
@@ -245,13 +245,14 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecis
   br i1 %i.dl, label %.preheader.preheader, label %_ZN5Eigen8internal28check_rows_cols_for_overflowILin1EE3runIlEEvT_S4_.exit.i.i.i
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.dn = and i64 %i.cz, 2147483647               ; 2 uses
+  %88 = and i64 %i.cz, 2147483647
+  %i.dn = and i64 %i.cz, 2147483647
   %wide.trip.count = and i64 %i.av, 2147483647
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
   %indvars.iv1488 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next1489, %._crit_edge ] ; 5 uses
-  %i.do = add nuw nsw i64 %indvars.iv1488, %i.dn
+  %i.do = add nuw nsw i64 %indvars.iv1488, %88
   br label %bb.ay
 
 _ZN5Eigen8internal28check_rows_cols_for_overflowILin1EE3runIlEEvT_S4_.exit.i.i.i: ; preds = %._crit_edge, %.preheader.lr.ph, %_ZN5Eigen15PlainObjectBaseINS_6MatrixIN4CGAL13Lazy_exact_ntIN5boost14multiprecision6numberINS5_8backends16rational_adaptorINS7_15cpp_int_backendILm0ELm0ELNS5_16cpp_integer_typeE1ELNS5_18cpp_int_check_typeE0ESaIyEEEEELNS5_26expression_template_optionE1EEEEELin1ELin1ELi1ELin1ELin1EEEE6resizeEll.exit.preheader
@@ -654,7 +655,7 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.as = load i64, ptr %i.ar, align 8, !tbaa !217 ; 2 uses
+  %i.as = load i64, ptr %i.ar, align 8, !tbaa !217 ; 3 uses
   %i.at = trunc i64 %i.as to i32                  ; 88 uses
   %i.au = shl nsw i32 %i.at, 1
   %i.av = sext i32 %i.au to i64                   ; 3 uses
@@ -698,8 +699,9 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %i.bj = load ptr, ptr %5, align 8, !tbaa !215   ; 5 uses
   %i.bk = load i64, ptr %i.bf, align 8, !tbaa !217 ; 4 uses
   %i.bl = load ptr, ptr %3, align 8, !tbaa !220   ; 7 uses
-  %i.bm = and i64 %i.as, 2147483647               ; 4 uses
-  %invariant.gep = getelementptr [8 x i8], ptr %i.bj, i64 %i.bm ; 5 uses
+  %84 = and i64 %i.as, 2147483647
+  %i.bm = and i64 %i.as, 2147483647               ; 3 uses
+  %invariant.gep = getelementptr [8 x i8], ptr %i.bj, i64 %84 ; 5 uses
   %wide.trip.count = and i64 %i.z, 2147483647     ; 6 uses
   %i.bn = shl nuw nsw i64 %wide.trip.count, 3     ; 3 uses
   %scevgep = getelementptr i8, ptr %i.bl, i64 %i.bn ; 2 uses
@@ -1102,7 +1104,7 @@ bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.an = load i64, ptr %i.am, align 8, !tbaa !217 ; 2 uses
+  %i.an = load i64, ptr %i.am, align 8, !tbaa !217 ; 3 uses
   %i.ao = trunc i64 %i.an to i32                  ; 88 uses
   %i.ap = shl nsw i32 %i.ao, 1
   %i.aq = sext i32 %i.ap to i64                   ; 3 uses
@@ -1144,8 +1146,9 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %i.bc = load i64, ptr %i.am, align 8, !tbaa !217 ; 4 uses
   %i.bd = load ptr, ptr %5, align 8, !tbaa !215   ; 5 uses
   %i.be = load i64, ptr %i.ba, align 8, !tbaa !217 ; 4 uses
-  %i.bf = and i64 %i.an, 2147483647               ; 4 uses
-  %invariant.gep = getelementptr [8 x i8], ptr %i.bd, i64 %i.bf ; 5 uses
+  %84 = and i64 %i.an, 2147483647
+  %i.bf = and i64 %i.an, 2147483647               ; 3 uses
+  %invariant.gep = getelementptr [8 x i8], ptr %i.bd, i64 %84 ; 5 uses
   %wide.trip.count = and i64 %i.z, 2147483647     ; 6 uses
   %i.bg = shl nuw nsw i64 %wide.trip.count, 3     ; 3 uses
   %scevgep = getelementptr i8, ptr %3, i64 %i.bg  ; 2 uses

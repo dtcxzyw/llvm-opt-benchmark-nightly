@@ -205,8 +205,8 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.bm, label %._crit_edge167, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.bn = lshr i32 %i.bl, 24
-  %i.bo = zext nneg i32 %i.bn to i64              ; 5 uses
+  %i.bn = lshr i32 %i.bl, 24                      ; 2 uses
+  %i.bo = zext nneg i32 %i.bn to i64              ; 4 uses
   %i.bp = getelementptr inbounds nuw [40 x i8], ptr %i.z, i64 %i.bo
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !39
   %i.br = zext nneg i32 %i.bl to i64
@@ -216,11 +216,12 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.bu, label %.preheader, label %bb.m
 
 .preheader:                                       ; preds = %bb.l
-  %i.bv = icmp samesign ult i64 %indvars.iv160, %i.bo
+  %2 = zext nneg i32 %i.bn to i64
+  %i.bv = icmp samesign ult i64 %indvars.iv160, %2
   br i1 %i.bv, label %.lr.ph141.preheader, label %.loopexit
 
 .lr.ph141.preheader:                              ; preds = %.preheader
-  %i.bw = sub nuw nsw i64 %i.bo, %indvars.iv160
+  %i.bw = sub nsw i64 %i.bo, %indvars.iv160
   %xtraiter = and i64 %i.bw, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph141.prol.loopexit, label %.lr.ph141.prol

@@ -202,7 +202,7 @@ bb.bc:                                            ; preds = %bb.bb
   br label %ir_operands_count.exit
 
 ir_operands_count.exit:                           ; preds = %bb.bb, %bb.bc
-  %.0.i = phi i32 [ %i.hf, %bb.bc ], [ %i.hb, %bb.bb ] ; 13 uses
+  %.0.i = phi i32 [ %i.hf, %bb.bc ], [ %i.hb, %bb.bb ] ; 14 uses
   %i.hg = icmp eq i8 %i.gw, 107
   br i1 %i.hg, label %bb.be, label %bb.bd
 
@@ -262,9 +262,10 @@ bb.bl:                                            ; preds = %.thread504
 
 .lr.ph525:                                        ; preds = %bb.be, %bb.bh, %.thread504.thread
   %i.hs = zext nneg i32 %.1367534 to i64          ; 2 uses
-  %i.ht = zext nneg i32 %.0.i to i64              ; 2 uses
-  %3 = shl nuw nsw i64 %i.ht, 2
-  %scevgep = getelementptr i8, ptr %.1363535, i64 %3 ; 2 uses
+  %i.ht = zext nneg i32 %.0.i to i64
+  %3 = shl nuw nsw i32 %.0.i, 2
+  %4 = zext nneg i32 %3 to i64
+  %scevgep = getelementptr i8, ptr %.1363535, i64 %4 ; 2 uses
   %.not598 = icmp eq i32 %.0.i, 1
   br i1 %.not598, label %._crit_edge526.peel.begin, label %.lr.ph525.split
 

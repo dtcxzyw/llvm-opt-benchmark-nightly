@@ -204,6 +204,8 @@ bb.i:                                             ; preds = %bb.e
   %i.bx = add nsw i32 %i.b, -2                    ; 2 uses
   %i.by = zext i32 %i.p to i64
   %i.bz = sext i32 %i.m to i64
+  %1 = sext i32 %i.bx to i64
+  %wide.trip.count260 = sext i32 %i.b to i64
   %i.ca = insertelement <2 x i16> poison, i16 %i.g, i64 0
   %i.cb = shufflevector <2 x i16> %i.ca, <2 x i16> poison, <2 x i32> zeroinitializer
   br label %bb.j
@@ -235,13 +237,17 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.cj = zext nneg i32 %.1187 to i64
   br label %.lr.ph
 
-.preheader206:                                    ; preds = %bb.o, %bb.l
-  %.2188.lcssa = phi i32 [ %.1187, %bb.l ], [ %2, %bb.o ] ; 2 uses
+.preheader206.loopexit:                           ; preds = %bb.o
+  %2 = trunc nsw i64 %indvars.iv.next255 to i32
+  br label %.preheader206
+
+.preheader206:                                    ; preds = %.preheader206.loopexit, %bb.l
+  %.2188.lcssa = phi i32 [ %.1187, %bb.l ], [ %2, %.preheader206.loopexit ] ; 2 uses
   %i.ck = icmp slt i32 %.2188.lcssa, %i.b
   br i1 %i.ck, label %.lr.ph220.preheader, label %._crit_edge221
 
 .lr.ph220.preheader:                              ; preds = %.preheader206
-  %1 = zext nneg i32 %.2188.lcssa to i64
+  %3 = sext i32 %.2188.lcssa to i64
   br label %.lr.ph220
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.o
@@ -278,13 +284,12 @@ bb.n:                                             ; preds = %.lr.ph
   br label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph, %bb.n, %bb.m
-  %indvars.iv.next255 = add nuw nsw i64 %indvars.iv254, 2 ; 2 uses
-  %2 = trunc nuw i64 %indvars.iv.next255 to i32   ; 2 uses
-  %.not199 = icmp slt i32 %i.bx, %2
-  br i1 %.not199, label %.preheader206, label %.lr.ph, !llvm.loop !36
+  %indvars.iv.next255 = add nuw nsw i64 %indvars.iv254, 2 ; 3 uses
+  %.not199 = icmp sgt i64 %indvars.iv.next255, %1
+  br i1 %.not199, label %.preheader206.loopexit, label %.lr.ph, !llvm.loop !36
 
 .lr.ph220:                                        ; preds = %.lr.ph220.preheader, %.lr.ph220
-  %indvars.iv257 = phi i64 [ %1, %.lr.ph220.preheader ], [ %indvars.iv.next258, %.lr.ph220 ] ; 3 uses
+  %indvars.iv257 = phi i64 [ %3, %.lr.ph220.preheader ], [ %indvars.iv.next258, %.lr.ph220 ] ; 3 uses
   %i.dc = getelementptr inbounds nuw [2 x i8], ptr %.4194222, i64 %indvars.iv257 ; 2 uses
   %i.dd = load i16, ptr %i.dc, align 2, !tbaa !12
   %i.de = tail call noundef i16 @llvm.bswap.i16(i16 %i.dd)
@@ -293,10 +298,9 @@ bb.o:                                             ; preds = %.lr.ph, %bb.n, %bb.
   %i.dh = tail call zeroext i16 @lv_color_16_16_mix(i16 noundef zeroext %i.f, i16 noundef zeroext %i.de, i8 noundef zeroext %i.dg) #5
   %i.di = tail call noundef i16 @llvm.bswap.i16(i16 %i.dh)
   store i16 %i.di, ptr %i.dc, align 2, !tbaa !12
-  %indvars.iv.next258 = add nuw nsw i64 %indvars.iv257, 1 ; 2 uses
-  %3 = trunc nuw i64 %indvars.iv.next258 to i32
-  %4 = icmp sgt i32 %i.b, %3
-  br i1 %4, label %.lr.ph220, label %._crit_edge221, !llvm.loop !37
+  %indvars.iv.next258 = add nsw i64 %indvars.iv257, 1 ; 2 uses
+  %exitcond261.not = icmp eq i64 %indvars.iv.next258, %wide.trip.count260
+  br i1 %exitcond261.not, label %._crit_edge221, label %.lr.ph220, !llvm.loop !37
 
 ._crit_edge221:                                   ; preds = %.lr.ph220, %.preheader206
   %i.dj = getelementptr inbounds nuw i8, ptr %.4194222, i64 %i.by

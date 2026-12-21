@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.q
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.q ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.q ] ; 4 uses
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %indvars.iv ; 4 uses
   %i.r = load i32, ptr %i.q, align 4, !tbaa !57   ; 6 uses
   %i.s = and i32 %i.r, 127
@@ -219,7 +219,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.q
   ]
 
 .preheader.preheader:                             ; preds = %bb.d
-  %i.t = trunc nuw nsw i64 %indvars.iv to i32     ; 2 uses
+  %i.t = trunc nuw nsw i64 %indvars.iv to i32
   br label %.preheader
 
 bb.e:                                             ; preds = %bb.d, %bb.d
@@ -304,7 +304,8 @@ bb.o:                                             ; preds = %.preheader.1
 
 finaltarget.exit:                                 ; preds = %bb.o, %.preheader.1, %.preheader
   %.09.lcssa.i = phi i32 [ %.0910.i, %.preheader ], [ %i.ax, %bb.o ], [ %i.aq, %.preheader.1 ]
-  %.neg.i = xor i32 %i.t, -1
+  %1 = trunc i64 %indvars.iv to i32
+  %.neg.i = xor i32 %1, -1
   %i.az = add i32 %.09.lcssa.i, %.neg.i           ; 2 uses
   %i.ba = add i32 %i.az, 16777215
   %or.cond.i = icmp ult i32 %i.ba, 33554432

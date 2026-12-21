@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   %i.bx = add nsw i32 %.1133, 1
   %i.by = sext i32 %.1133 to i64
   %i.bz = getelementptr inbounds [16 x i8], ptr %i.x, i64 %i.by ; 3 uses
-  %i.ca = trunc nuw nsw i64 %indvars.iv to i32
+  %i.ca = trunc i64 %indvars.iv to i32
   %i.cb = xor i32 %i.ca, -1
   store i32 %i.cb, ptr %i.bz, align 8, !tbaa !326
   %i.cc = zext nneg i32 %i.bv to i64
@@ -608,8 +608,9 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.q = add nsw i32 %5, -1
   %i.r = uitofp nneg i32 %i.q to float
-  %i.s = zext nneg i32 %5 to i64                  ; 2 uses
+  %i.s = zext nneg i32 %5 to i64
   %wide.trip.count205 = zext nneg i32 %6 to i64
+  %wide.trip.count = zext nneg i32 %5 to i64
   %i.t = insertelement <2 x float> poison, float %9, i64 0
   %i.u = shufflevector <2 x float> %i.t, <2 x float> poison, <2 x i32> zeroinitializer
   br label %.lr.ph
@@ -692,7 +693,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.cb = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.bz
   store float 1.000000e+00, ptr %i.cb, align 4, !tbaa !19
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.s
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !336
 
 ._crit_edge192.split:                             ; preds = %._crit_edge
@@ -876,8 +877,9 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.m = add nsw i32 %5, -1
   %i.n = uitofp nneg i32 %i.m to float
-  %i.o = zext nneg i32 %5 to i64                  ; 2 uses
+  %i.o = zext nneg i32 %5 to i64
   %wide.trip.count252 = zext nneg i32 %6 to i64
+  %wide.trip.count = zext nneg i32 %5 to i64
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %._crit_edge
@@ -936,7 +938,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.az = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.ax
   store float 1.000000e+00, ptr %i.az, align 4, !tbaa !19
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.o
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !340
 
 ._crit_edge239.split:                             ; preds = %._crit_edge
@@ -1339,6 +1341,7 @@ _ZN17btCollisionObjectnwEm.exit:                  ; preds = %._crit_edge112
 
 .lr.ph116:                                        ; preds = %.preheader
   %i.ak = load ptr, ptr %i.m, align 8, !tbaa !169 ; 6 uses
+  %7 = sext i32 %i.a to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph116, %bb.n
@@ -1422,8 +1425,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 bb.n:                                             ; preds = %bb.m
   %indvars.iv.next132 = add nuw nsw i64 %indvars.iv131, 3 ; 2 uses
-  %7 = trunc nuw i64 %indvars.iv.next132 to i32
-  %8 = icmp sgt i32 %i.a, %7
+  %8 = icmp slt i64 %indvars.iv.next132, %7
   br i1 %8, label %bb.e, label %._crit_edge117, !llvm.loop !368
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.h, %bb.j, %bb.l, %bb.m, %bb.c, %bb.b, %._crit_edge112, %bb.o

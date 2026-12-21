@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %.loopexit29
   br i1 %i.z, label %.lr.ph34.preheader, label %.loopexit
 
 .lr.ph34.preheader:                               ; preds = %bb.d
-  %5 = zext i32 %.123 to i64
+  %5 = sext i32 %.123 to i64
   br label %.lr.ph34
 
 .lr.ph34:                                         ; preds = %.lr.ph34.preheader, %.lr.ph34
@@ -213,18 +213,22 @@ bb.d:                                             ; preds = %.loopexit29
   %i.aa = load ptr, ptr %i.u, align 8, !tbaa !27
   %i.ab = add nuw nsw i32 %.133, 1                ; 2 uses
   %i.ac = tail call noundef ptr @_ZNK6icu_787UVector9elementAtEi(ptr noundef nonnull align 8 dereferenceable(40) %i.aa, i32 noundef %.133)
-  %indvars.iv.next41 = add nuw nsw i64 %indvars.iv40, 1 ; 2 uses
+  %indvars.iv.next41 = add nuw nsw i64 %indvars.iv40, 1 ; 3 uses
   %i.ad = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv40
   store ptr %i.ac, ptr %i.ad, align 8, !tbaa !47
   %i.ae = load i32, ptr %3, align 4, !tbaa !46
-  %6 = trunc nuw i64 %indvars.iv.next41 to i32    ; 2 uses
-  %7 = icmp sgt i32 %i.ae, %6
+  %6 = sext i32 %i.ae to i64
+  %7 = icmp slt i64 %indvars.iv.next41, %6
   %i.af = icmp slt i32 %i.ab, %i.y
   %i.ag = select i1 %7, i1 %i.af, i1 false
-  br i1 %i.ag, label %.lr.ph34, label %.loopexit, !llvm.loop !61
+  br i1 %i.ag, label %.lr.ph34, label %.loopexit.loopexit, !llvm.loop !61
 
-.loopexit:                                        ; preds = %.lr.ph34, %bb.d, %.loopexit29
-  %.3 = phi i32 [ %.123, %.loopexit29 ], [ %.123, %bb.d ], [ %6, %.lr.ph34 ]
+.loopexit.loopexit:                               ; preds = %.lr.ph34
+  %8 = trunc nsw i64 %indvars.iv.next41 to i32
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.d, %.loopexit29
+  %.3 = phi i32 [ %.123, %.loopexit29 ], [ %8, %.loopexit.loopexit ], [ %.123, %bb.d ]
   store i32 %.3, ptr %3, align 4, !tbaa !46
   br label %bb.e
 

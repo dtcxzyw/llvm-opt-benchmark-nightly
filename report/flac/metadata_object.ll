@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %.preheader
 bb.f:                                             ; preds = %bb.a
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
   %i.w = load i32, ptr %i.v, align 8, !tbaa !19   ; 3 uses
-  %i.x = zext i32 %1 to i64                       ; 3 uses
+  %i.x = zext i32 %1 to i64                       ; 2 uses
   %i.y = shl nuw nsw i64 %i.x, 4
   %i.z = icmp ugt i32 %1, 268435455
   br i1 %i.z, label %vorbiscomment_calculate_length_.exit, label %bb.g
@@ -278,7 +278,7 @@ bb.m:                                             ; preds = %bb.l
   br i1 %i.av, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %.lr.ph82
-  %i.aw = trunc nuw i64 %indvars.iv88 to i32
+  %i.aw = trunc nsw i64 %indvars.iv88 to i32
   %i.ax = add nuw nsw i32 %i.aw, 1
   store i32 %i.ax, ptr %i.v, align 8, !tbaa !19
   br label %vorbiscomment_calculate_length_.exit
@@ -290,8 +290,9 @@ bb.o:                                             ; preds = %.lr.ph82
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !22
   store i8 0, ptr %i.bb, align 1, !tbaa !19
   %indvars.iv.next89 = add nuw nsw i64 %indvars.iv88, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next89, %i.x
-  br i1 %exitcond.not, label %.critedge, label %.lr.ph82, !llvm.loop !106
+  %2 = trunc nsw i64 %indvars.iv.next89 to i32
+  %.not69 = icmp ugt i32 %1, %2
+  br i1 %.not69, label %.lr.ph82, label %.critedge, !llvm.loop !106
 
 .critedge:                                        ; preds = %bb.o, %bb.e, %bb.m, %bb.l
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 32

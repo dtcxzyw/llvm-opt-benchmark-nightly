@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   br label %.lr.ph133
 
 bb.g:                                             ; preds = %.lr.ph127, %bb.q
-  %indvars.iv141 = phi i64 [ 0, %.lr.ph127 ], [ %indvars.iv.next142, %bb.q ] ; 3 uses
+  %indvars.iv141 = phi i64 [ 0, %.lr.ph127 ], [ %indvars.iv.next142, %bb.q ] ; 4 uses
   %i.ce = phi i32 [ %i.bq, %.lr.ph127 ], [ %.pre, %bb.q ]
   %.076122 = phi i32 [ 0, %.lr.ph127 ], [ %.1, %bb.q ] ; 4 uses
   %i.cf = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv141
@@ -217,10 +217,11 @@ bb.g:                                             ; preds = %.lr.ph127, %bb.q
   store i64 %spec.store.select109, ptr %i.b, align 8, !tbaa !30
   %i.cj = load i32, ptr %i.bs, align 4, !tbaa !41
   %i.ck = icmp eq i32 %i.cj, 1
-  %i.cl = trunc nuw nsw i64 %indvars.iv141 to i32 ; 2 uses
+  %i.cl = trunc i64 %indvars.iv141 to i32
   %.neg = xor i32 %i.cl, -1
   %i.cm = add i32 %i.ce, %.neg
-  %.073 = select i1 %i.ck, i32 %i.cm, i32 %i.cl   ; 3 uses
+  %5 = trunc nuw nsw i64 %indvars.iv141 to i32
+  %.073 = select i1 %i.ck, i32 %i.cm, i32 %5      ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
   %i.cn = call fastcc i32 @extract_chunk_leader(ptr noundef %0, ptr noundef nonnull readonly %1, i32 noundef %.072.lcssa163, i64 noundef %spec.store.select109, ptr noundef nonnull %i.b, ptr noundef %3) ; 2 uses
   %.not.i = icmp eq i32 %i.cn, 0

@@ -204,10 +204,14 @@ bb.bts:                                           ; preds = %bb.btr
   %i.lgz = load ptr, ptr %i.lgy, align 8, !tbaa !223 ; 3 uses
   %i.lha = add i32 %.09034, -1                    ; 4 uses
   %i.lhb = icmp sgt i32 %i.lha, -1
-  br i1 %i.lhb, label %.lr.ph12120.preheader, label %._crit_edge12121
+  br i1 %i.lhb, label %.lr.ph12120.preheader, label %.._crit_edge12121_crit_edge
+
+.._crit_edge12121_crit_edge:                      ; preds = %bb.bts
+  %.pre13282 = sext i32 %i.lha to i64
+  br label %._crit_edge12121
 
 .lr.ph12120.preheader:                            ; preds = %bb.bts
-  %i.lhc = zext nneg i32 %i.lha to i64            ; 4 uses
+  %i.lhc = zext nneg i32 %i.lha to i64            ; 6 uses
   %i.lhd = and i64 %i.lhc, 1
   %lcmp.mod15223.not.not = icmp eq i64 %i.lhd, 0
   br i1 %lcmp.mod15223.not.not, label %.lr.ph12120.prol, label %.lr.ph12120.prol.loopexit
@@ -292,9 +296,9 @@ _PyStackRef_FromPyObjectNew.exit11412.1:          ; preds = %bb.bty, %bb.btx
   %i.lid = icmp sgt i64 %indvars.iv13211, 1
   br i1 %i.lid, label %.lr.ph12120, label %._crit_edge12121, !llvm.loop !111
 
-._crit_edge12121:                                 ; preds = %.lr.ph12120.prol.loopexit, %_PyStackRef_FromPyObjectNew.exit11412.1, %bb.bts
-  %6 = sext i32 %i.lha to i64
-  %i.lie = getelementptr [8 x i8], ptr %.4.val1003511564, i64 %6
+._crit_edge12121:                                 ; preds = %.lr.ph12120.prol.loopexit, %_PyStackRef_FromPyObjectNew.exit11412.1, %.._crit_edge12121_crit_edge
+  %.pre-phi13283 = phi i64 [ %.pre13282, %.._crit_edge12121_crit_edge ], [ %i.lhc, %_PyStackRef_FromPyObjectNew.exit11412.1 ], [ %i.lhc, %.lr.ph12120.prol.loopexit ]
+  %i.lie = getelementptr [8 x i8], ptr %.4.val1003511564, i64 %.pre-phi13283
   %i.lif = getelementptr i8, ptr %.4, i64 64      ; 2 uses
   store ptr %i.lie, ptr %i.lif, align 8, !tbaa !80
   %i.lig = and i64 %.sroa.0118.0.copyload, 1
@@ -346,10 +350,14 @@ bb.bud:                                           ; preds = %bb.buc
   %i.liy = getelementptr i8, ptr %i.lis, i64 32   ; 3 uses
   %i.liz = add i32 %.09034, -1                    ; 4 uses
   %i.lja = icmp sgt i32 %i.liz, -1
-  br i1 %i.lja, label %.lr.ph.preheader, label %._crit_edge
+  br i1 %i.lja, label %.lr.ph.preheader, label %.._crit_edge_crit_edge
+
+.._crit_edge_crit_edge:                           ; preds = %bb.bud
+  %.pre13284 = sext i32 %i.liz to i64
+  br label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.bud
-  %i.ljb = zext nneg i32 %i.liz to i64            ; 4 uses
+  %i.ljb = zext nneg i32 %i.liz to i64            ; 6 uses
   %i.ljc = and i64 %i.ljb, 1
   %lcmp.mod.not.not = icmp eq i64 %i.ljc, 0
   br i1 %lcmp.mod.not.not, label %.lr.ph.prol, label %.lr.ph.prol.loopexit
@@ -434,9 +442,9 @@ _PyStackRef_FromPyObjectNew.exit11417.1:          ; preds = %bb.buj, %bb.bui
   %i.lkc = icmp sgt i64 %indvars.iv, 1
   br i1 %i.lkc, label %.lr.ph, label %._crit_edge, !llvm.loop !112
 
-._crit_edge:                                      ; preds = %.lr.ph.prol.loopexit, %_PyStackRef_FromPyObjectNew.exit11417.1, %bb.bud
-  %7 = sext i32 %i.liz to i64
-  %i.lkd = getelementptr [8 x i8], ptr %.4.val1003511564, i64 %7
+._crit_edge:                                      ; preds = %.lr.ph.prol.loopexit, %_PyStackRef_FromPyObjectNew.exit11417.1, %.._crit_edge_crit_edge
+  %.pre-phi13285 = phi i64 [ %.pre13284, %.._crit_edge_crit_edge ], [ %i.ljb, %_PyStackRef_FromPyObjectNew.exit11417.1 ], [ %i.ljb, %.lr.ph.prol.loopexit ]
+  %i.lkd = getelementptr [8 x i8], ptr %.4.val1003511564, i64 %.pre-phi13285
   %i.lke = getelementptr i8, ptr %.4, i64 64      ; 2 uses
   store ptr %i.lkd, ptr %i.lke, align 8, !tbaa !80
   %i.lkf = and i64 %.sroa.0104.0.copyload, 1

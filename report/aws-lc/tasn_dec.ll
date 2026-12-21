@@ -202,7 +202,7 @@ bb.aj:                                            ; preds = %.lr.ph396
   br i1 %i.br, label %.lr.ph396, label %.loopexit.loopexit, !llvm.loop !29
 
 .loopexit.loopexit:                               ; preds = %bb.aj
-  %i.bs = trunc nuw i64 %indvars.iv.next426 to i32
+  %i.bs = trunc nsw i64 %indvars.iv.next426 to i32
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.ag, %.loopexit.loopexit, %._crit_edge432
@@ -521,20 +521,24 @@ bb.bz:                                            ; preds = %._crit_edge382
   br i1 %.not, label %.preheader, label %bb.ca
 
 .preheader:                                       ; preds = %bb.bo, %._crit_edge382.thread, %asn1_check_eoc.exit258, %bb.bz
-  %.2187368468 = phi i32 [ %.2187.lcssa, %bb.bz ], [ %i.ek, %._crit_edge382.thread ], [ %.2187.lcssa, %asn1_check_eoc.exit258 ], [ %i.du, %bb.bo ]
+  %.2187368468 = phi i32 [ %.2187.lcssa, %bb.bz ], [ %i.ek, %._crit_edge382.thread ], [ %.2187.lcssa, %asn1_check_eoc.exit258 ], [ %i.du, %bb.bo ] ; 2 uses
   %.2196371467 = phi ptr [ %.2196.lcssa, %bb.bz ], [ %.2196378, %._crit_edge382.thread ], [ %.2196.lcssa, %asn1_check_eoc.exit258 ], [ %.2196378, %bb.bo ]
-  %i.et = zext i32 %.2187368468 to i64            ; 2 uses
+  %i.et = zext nneg i32 %.2187368468 to i64
   %i.eu = load i64, ptr %i.cy, align 8, !tbaa !39
   %i.ev = icmp sgt i64 %i.eu, %i.et
-  br i1 %i.ev, label %.lr.ph391, label %._crit_edge392
+  br i1 %i.ev, label %.lr.ph391.preheader, label %._crit_edge392
+
+.lr.ph391.preheader:                              ; preds = %.preheader
+  %8 = sext i32 %.2187368468 to i64
+  br label %.lr.ph391
 
 bb.ca:                                            ; preds = %bb.bz
   call void @ERR_put_error(i32 noundef 12, i32 noundef 0, i32 noundef 168, ptr noundef nonnull @.str, i32 noundef 373) #6
   br label %.thread287
 
-.lr.ph391:                                        ; preds = %.preheader, %bb.cd
-  %indvars.iv421 = phi i64 [ %indvars.iv.next422, %bb.cd ], [ %i.et, %.preheader ]
-  %.3197389 = phi ptr [ %i.fb, %bb.cd ], [ %.2196371467, %.preheader ] ; 2 uses
+.lr.ph391:                                        ; preds = %.lr.ph391.preheader, %bb.cd
+  %indvars.iv421 = phi i64 [ %8, %.lr.ph391.preheader ], [ %indvars.iv.next422, %bb.cd ]
+  %.3197389 = phi ptr [ %.2196371467, %.lr.ph391.preheader ], [ %i.fb, %bb.cd ] ; 2 uses
   %i.ew = call ptr @asn1_do_adb(ptr noundef nonnull %0, ptr noundef %.3197389, i32 noundef 1) #6 ; 5 uses
   %i.ex = icmp eq ptr %i.ew, null
   br i1 %i.ex, label %.thread287, label %bb.cb

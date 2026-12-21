@@ -205,9 +205,13 @@ bb.b:                                             ; preds = %.lr.ph, %ps_hints_s
   %.02232 = phi i32 [ %2, %.lr.ph ], [ %i.ag, %ps_hints_stem.exit ] ; 2 uses
   %.02331 = phi i64 [ 0, %.lr.ph ], [ %i.l, %ps_hints_stem.exit ]
   %i.h = tail call i32 @llvm.umin.i32(i32 %.02232, i32 16) ; 3 uses
-  %i.i = shl nuw nsw i32 %i.h, 1
-  %wide.trip.count = zext nneg i32 %i.i to i64    ; 2 uses
+  %i.i = shl nuw nsw i32 %i.h, 1                  ; 2 uses
+  %wide.trip.count = zext nneg i32 %i.i to i64
   br label %bb.c
+
+.preheader:                                       ; preds = %bb.c
+  %4 = zext nneg i32 %i.i to i64
+  br label %.preheader.a
 
 bb.c:                                             ; preds = %bb.b, %bb.c
   %indvars.iv = phi i64 [ 0, %bb.b ], [ %indvars.iv.next, %bb.c ] ; 3 uses
@@ -221,10 +225,10 @@ bb.c:                                             ; preds = %bb.b, %bb.c
   store i64 %i.n, ptr %i.o, align 8, !tbaa !55
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %.preheader.a, label %bb.c, !llvm.loop !280
+  br i1 %exitcond.not, label %.preheader, label %bb.c, !llvm.loop !280
 
-.preheader.a:                                     ; preds = %bb.c, %.preheader.a
-  %indvars.iv37 = phi i64 [ %indvars.iv.next38, %.preheader.a ], [ 0, %bb.c ] ; 2 uses
+.preheader.a:                                     ; preds = %.preheader, %.preheader.a
+  %indvars.iv37 = phi i64 [ 0, %.preheader ], [ %indvars.iv.next38, %.preheader.a ] ; 2 uses
   %i.p = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv37 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8 ; 2 uses
   %i.r = load i64, ptr %i.q, align 8, !tbaa !55
@@ -232,7 +236,7 @@ bb.c:                                             ; preds = %bb.b, %bb.c
   %i.t = sub nsw i64 %i.r, %i.s
   store i64 %i.t, ptr %i.q, align 8, !tbaa !55
   %indvars.iv.next38 = add nuw nsw i64 %indvars.iv37, 2 ; 2 uses
-  %i.u = icmp samesign ult i64 %indvars.iv.next38, %wide.trip.count
+  %i.u = icmp samesign ult i64 %indvars.iv.next38, %4
   br i1 %i.u, label %.preheader.a, label %bb.d, !llvm.loop !281
 
 bb.d:                                             ; preds = %.preheader.a

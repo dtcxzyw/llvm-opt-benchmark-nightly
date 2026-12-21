@@ -205,17 +205,19 @@ bb.f:                                             ; preds = %bb.e
   %i.u = getelementptr inbounds nuw [10 x i8], ptr %i.s, i64 %i.m ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 6
   %i.w = load i16, ptr %i.v, align 2, !tbaa !740
+  %4 = zext i16 %i.w to i32
   %i.x = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.y = load i16, ptr %i.x, align 2, !tbaa !741
-  %4 = zext i16 %i.w to i64
-  %5 = add nuw nsw i64 %indvars.iv, %4            ; 2 uses
-  %6 = zext i16 %i.y to i64
-  %.not.i.wide = icmp samesign ult i64 %5, %6
+  %5 = zext i16 %i.y to i32
+  %6 = trunc nuw nsw i64 %indvars.iv to i32
+  %7 = add nuw nsw i32 %6, %4                     ; 2 uses
+  %.not.i.wide = icmp ult i32 %7, %5
   br i1 %.not.i.wide, label %_ZNK4llvm18InstrItineraryData15getOperandCycleEjj.exit, label %_ZNK4llvm18InstrItineraryData15getOperandCycleEjj.exit.thread
 
 _ZNK4llvm18InstrItineraryData15getOperandCycleEjj.exit: ; preds = %bb.f
   %i.z = load ptr, ptr %i.n, align 8, !tbaa !742
-  %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.z, i64 %5
+  %8 = zext nneg i32 %7 to i64
+  %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.z, i64 %8
   %i.ab = load i32, ptr %i.aa, align 4, !tbaa !55
   %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %.02436, i32 %i.ab)
   br label %_ZNK4llvm18InstrItineraryData15getOperandCycleEjj.exit.thread

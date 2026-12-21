@@ -205,15 +205,16 @@ bb.h:                                             ; preds = %_ZN20btAlignedObjec
 
 bb.i:                                             ; preds = %bb.h
   %.not.i.i184 = icmp eq i64 %indvars.iv, 0       ; 2 uses
-  %indvars.iv.tr = trunc nuw i64 %indvars.iv to i32
-  %i.cn = shl nuw i32 %indvars.iv.tr, 1
-  %i.co = select i1 %.not.i.i184, i32 1, i32 %i.cn ; 2 uses
-  %7 = zext i32 %i.co to i64                      ; 2 uses
+  %indvars.iv.tr = trunc nuw nsw i64 %indvars.iv to i32
+  %i.cn = shl nsw i32 %indvars.iv.tr, 1
+  %i.co = select i1 %.not.i.i184, i32 1, i32 %i.cn ; 3 uses
+  %7 = sext i32 %i.co to i64
   %i.cp = icmp samesign ult i64 %indvars.iv, %7
   br i1 %i.cp, label %bb.j, label %_Z8btSetMinIfEvRT_RKS0_.exit.i
 
 bb.j:                                             ; preds = %bb.i
-  %i.cq = shl nuw nsw i64 %7, 2
+  %8 = zext nneg i32 %i.co to i64
+  %i.cq = shl nuw nsw i64 %8, 2
   %i.cr = invoke noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %i.cq, i32 noundef 16)
           to label %_ZN20btAlignedObjectArrayIiE8allocateEi.exit.i.i187 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit ; 9 uses
 

@@ -204,7 +204,7 @@ bb.a:
   br i1 %.not, label %bb.g, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %spec.store.select = tail call i32 @llvm.umin.i32(i32 %2, i32 400) ; 3 uses
+  %spec.store.select = tail call i32 @llvm.umin.i32(i32 %2, i32 400) ; 4 uses
   %i.a = add nuw nsw i32 %spec.store.select, 1
   %i.b = zext nneg i32 %i.a to i64
   %i.c = tail call ptr @cli_max_malloc(i64 noundef %i.b) #9 ; 33 uses
@@ -223,7 +223,7 @@ bb.d:                                             ; preds = %bb.b
   br i1 %or.cond.not, label %bb.e, label %.critedge
 
 bb.e:                                             ; preds = %bb.d
-  %i.g = zext nneg i32 %spec.store.select to i64  ; 3 uses
+  %i.g = zext nneg i32 %spec.store.select to i64
   %i.h = sub nuw i64 %i.f, %i.d
   %spec.select.i = tail call i64 @llvm.umin.i64(i64 range(i64 0, 4294967296) %i.g, i64 %i.h) ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 104
@@ -239,7 +239,8 @@ fmap_readn.exit:                                  ; preds = %bb.e
   br i1 %i.m, label %iter.check, label %.critedge
 
 iter.check:                                       ; preds = %fmap_readn.exit
-  %umax = tail call i64 @llvm.umax.i64(i64 %i.g, i64 2)
+  %3 = zext nneg i32 %spec.store.select to i64    ; 2 uses
+  %umax = tail call i64 @llvm.umax.i64(i64 %3, i64 2)
   %i.n = add nsw i64 %umax, -1
   %i.o = lshr i64 %i.n, 1
   %i.p = add nuw nsw i64 %i.o, 1                  ; 4 uses
@@ -400,7 +401,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %i.dx = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.dw
   store i8 %i.dv, ptr %i.dx, align 1, !tbaa !18
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 2 ; 3 uses
-  %i.dy = icmp samesign ult i64 %indvars.iv.next, %i.g
+  %i.dy = icmp samesign ult i64 %indvars.iv.next, %3
   br i1 %i.dy, label %.preheader, label %bb.f, !llvm.loop !90
 
 bb.f:                                             ; preds = %.preheader

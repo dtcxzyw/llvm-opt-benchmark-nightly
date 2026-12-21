@@ -202,8 +202,8 @@ bb.o:                                             ; preds = %.lr.ph182, %bb.o
   %i.ei = load ptr, ptr %i.bg, align 8
   %i.ej = getelementptr [8 x i8], ptr %i.ei, i64 %i.ds
   %i.ek = load ptr, ptr %i.ej, align 8
-  %i.el = lshr i32 %i.eg, 28
-  %i.em = zext nneg i32 %i.el to i64              ; 3 uses
+  %i.el = lshr i32 %i.eg, 28                      ; 2 uses
+  %i.em = zext nneg i32 %i.el to i64              ; 2 uses
   %i.en = getelementptr [4 x i8], ptr %i.ek, i64 %i.em
   store i32 %i.eh, ptr %i.en, align 4
   %i.eo = zext nneg i32 %i.eh to i64
@@ -213,7 +213,8 @@ bb.o:                                             ; preds = %.lr.ph182, %bb.o
   %i.es = or i64 %i.er, %i.eo
   store i64 %i.es, ptr %i.eq, align 8
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %i.et = icmp samesign ult i64 %indvars.iv.next, %i.em
+  %1 = zext nneg i32 %i.el to i64
+  %i.et = icmp samesign ult i64 %indvars.iv.next, %1
   br i1 %i.et, label %bb.o, label %.loopexit, !llvm.loop !30
 
 .loopexit:                                        ; preds = %bb.o, %.preheader167, %.lr.ph186

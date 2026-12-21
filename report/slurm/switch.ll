@@ -130,6 +130,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h
 .preheader:                                       ; preds = %bb.k
   %i.r = load i32, ptr @switch_context_cnt, align 4 ; 4 uses
   %i.s = load ptr, ptr @ops, align 8              ; 2 uses
+  %2 = sext i32 %i.r to i64
   %smax = call i32 @llvm.smax.i32(i32 %i.r, i32 0)
   %wide.trip.count = zext nneg i32 %smax to i64
   %exitcond57.not75 = icmp slt i32 %i.r, 1
@@ -141,29 +142,32 @@ bb.l:                                             ; preds = %bb.k
   unreachable
 
 bb.m:                                             ; preds = %._crit_edge
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv77, 1
+  %indvars.iv.next = add nuw i32 %indvars.iv76, 1
   %exitcond57.not = icmp eq i64 %indvars.iv.next55, %wide.trip.count
   br i1 %exitcond57.not, label %.loopexit, label %.lr.ph78, !llvm.loop !10
 
 .lr.ph78:                                         ; preds = %.preheader, %bb.m
-  %indvars.iv77 = phi i64 [ %indvars.iv.next, %bb.m ], [ 1, %.preheader ] ; 2 uses
+  %indvars.iv76 = phi i32 [ %indvars.iv.next, %bb.m ], [ 1, %.preheader ] ; 2 uses
   %indvars.iv5476 = phi i64 [ %indvars.iv.next55, %bb.m ], [ 0, %.preheader ] ; 4 uses
   %indvars.iv.next55 = add nuw nsw i64 %indvars.iv5476, 1 ; 3 uses
-  %2 = trunc nuw i64 %indvars.iv.next55 to i32
-  %3 = icmp sgt i32 %i.r, %2
+  %3 = icmp slt i64 %indvars.iv.next55, %2
   %i.u = getelementptr inbounds nuw [184 x i8], ptr %i.s, i64 %indvars.iv5476
   %i.v = load ptr, ptr %i.u, align 8
   %i.w = load i32, ptr %i.v, align 4              ; 4 uses
-  br i1 %3, label %.lr.ph, label %._crit_edge
+  br i1 %3, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %.lr.ph78
+  %4 = sext i32 %indvars.iv76 to i64
+  br label %.lr.ph
 
 bb.n:                                             ; preds = %.lr.ph
-  %indvars.iv.next52 = add nuw nsw i64 %indvars.iv51, 1 ; 2 uses
+  %indvars.iv.next52 = add nsw i64 %indvars.iv51, 1 ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next52 to i32
   %exitcond.not = icmp eq i32 %i.r, %lftr.wideiv
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11
 
-.lr.ph:                                           ; preds = %.lr.ph78, %bb.n
-  %indvars.iv51 = phi i64 [ %indvars.iv.next52, %bb.n ], [ %indvars.iv77, %.lr.ph78 ] ; 3 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.n
+  %indvars.iv51 = phi i64 [ %indvars.iv.next52, %bb.n ], [ %4, %.lr.ph.preheader ] ; 3 uses
   %i.x = getelementptr inbounds nuw [184 x i8], ptr %i.s, i64 %indvars.iv51
   %i.y = load ptr, ptr %i.x, align 8
   %i.z = load i32, ptr %i.y, align 4

@@ -202,21 +202,22 @@ bb.j:                                             ; preds = %bb.i, %bb.d
 .lr.ph:                                           ; preds = %bb.j
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !16
+  %3 = zext nneg i32 %.pr to i64
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph, %bb.l
-  %3 = phi i32 [ %.pr, %.lr.ph ], [ %5, %bb.l ]   ; 3 uses
-  %4 = zext nneg i32 %3 to i64
-  %i.al = getelementptr i8, ptr %i.ak, i64 %4
+  %indvars.iv = phi i64 [ %3, %.lr.ph ], [ %indvars.iv.next, %bb.l ] ; 3 uses
+  %i.al = getelementptr i8, ptr %i.ak, i64 %indvars.iv
   %i.am = getelementptr i8, ptr %i.al, i64 -1
   %i.an = load i8, ptr %i.am, align 1, !tbaa !14  ; 3 uses
   %i.ao = icmp eq i8 %i.an, 0
   br i1 %i.ao, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %5 = add nsw i32 %3, -1                         ; 2 uses
-  store i32 %5, ptr %0, align 8, !tbaa !12
-  %i.ap = icmp sgt i32 %3, 1
+  %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
+  %4 = trunc nuw nsw i64 %indvars.iv.next to i32
+  store i32 %4, ptr %0, align 8, !tbaa !12
+  %i.ap = icmp sgt i64 %indvars.iv, 1
   br i1 %i.ap, label %bb.k, label %.critedge, !llvm.loop !21
 
 bb.m:                                             ; preds = %bb.k

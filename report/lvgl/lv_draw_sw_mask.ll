@@ -205,34 +205,37 @@ bb.ag:                                            ; preds = %mask_mix.exit.i, %b
 bb.ah:                                            ; preds = %bb.ag, %.thread134.i
   %i.cm = phi i32 [ %i.bs, %bb.ag ], [ %i.bl, %.thread134.i ] ; 3 uses
   %.0100136.i = phi i32 [ %i.br, %bb.ag ], [ 255, %.thread134.i ]
-  %.097.i = phi i32 [ %i.cl, %bb.ag ], [ %i.bl, %.thread134.i ]
+  %.097.i = phi i32 [ %i.cl, %bb.ag ], [ %i.bl, %.thread134.i ] ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %4, i64 56 ; 2 uses
+  %5 = sext i32 %.097.i to i64
+  %6 = sext i32 %3 to i64                         ; 2 uses
+  %7 = add i32 %.097.i, 1
+  %smax.i = tail call i32 @llvm.smax.i32(i32 %3, i32 %7)
   %.pre.i = load i32, ptr %i.cn, align 8, !tbaa !28
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.an, %bb.ah
-  %i.co = phi i32 [ %.pre.i, %bb.ah ], [ %i.dh, %bb.an ] ; 3 uses
-  %.1101.i = phi i32 [ %.0100136.i, %bb.ah ], [ %i.di, %bb.an ] ; 4 uses
-  %.198.i = phi i32 [ %.097.i, %bb.ah ], [ %6, %bb.an ] ; 5 uses
-  %i.cp = icmp sgt i32 %.1101.i, %i.co
+  %i.co = phi i32 [ %i.dh, %bb.an ], [ %.pre.i, %bb.ah ] ; 3 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.an ], [ %5, %bb.ah ] ; 7 uses
+  %.198.i = phi i32 [ %i.di, %bb.an ], [ %.0100136.i, %bb.ah ] ; 5 uses
+  %i.cp = icmp sgt i32 %.198.i, %i.co
   br i1 %i.cp, label %bb.aj, label %bb.ao
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.cq = icmp sgt i32 %.198.i, -1
-  %i.cr = icmp slt i32 %.198.i, %3
+  %i.cq = icmp sgt i64 %indvars.iv.i, -1
+  %i.cr = icmp slt i64 %indvars.iv.i, %6
   %or.cond128.i = and i1 %i.cq, %i.cr
   br i1 %or.cond128.i, label %bb.ak, label %bb.an
 
 bb.ak:                                            ; preds = %bb.aj
   %i.cs = lshr i32 %i.co, 1
-  %i.ct = sub i32 %.1101.i, %i.cs
+  %i.ct = sub i32 %.198.i, %i.cs
   %i.cu = trunc i32 %i.ct to i8
   %i.cv = load i8, ptr %i.j, align 4
   %i.cw = shl i8 %i.cv, 6
   %sext137.i = ashr i8 %i.cw, 7
   %.1.i = xor i8 %sext137.i, %i.cu                ; 3 uses
-  %5 = zext nneg i32 %.198.i to i64
-  %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 %5 ; 2 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv.i ; 2 uses
   %i.cy = load i8, ptr %i.cx, align 1, !tbaa !29  ; 2 uses
   %i.cz = zext i8 %.1.i to i32
   %i.da = icmp ugt i8 %.1.i, -4
@@ -258,36 +261,34 @@ mask_mix.exit130.i:                               ; preds = %bb.am, %bb.al, %bb.
 
 bb.an:                                            ; preds = %mask_mix.exit130.i, %bb.aj
   %i.dh = phi i32 [ %.pre142.i, %mask_mix.exit130.i ], [ %i.co, %bb.aj ] ; 2 uses
-  %i.di = sub nsw i32 %.1101.i, %i.dh             ; 2 uses
-  %6 = add nsw i32 %.198.i, 1                     ; 3 uses
-  %.not119.i = icmp slt i32 %6, %3
-  br i1 %.not119.i, label %bb.ai, label %bb.ao, !llvm.loop !58
+  %i.di = sub nsw i32 %.198.i, %i.dh
+  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, 1 ; 2 uses
+  %.not119.i = icmp slt i64 %indvars.iv.next.i, %6
+  br i1 %.not119.i, label %bb.ai, label %bb.as, !llvm.loop !58
 
-bb.ao:                                            ; preds = %bb.an, %bb.ai
-  %.2102.i = phi i32 [ %i.di, %bb.an ], [ %.1101.i, %bb.ai ] ; 2 uses
-  %.299.i = phi i32 [ %6, %bb.an ], [ %.198.i, %bb.ai ] ; 5 uses
-  %7 = icmp slt i32 %.299.i, %3
-  %i.dj = icmp sgt i32 %.299.i, -1
-  %or.cond.i = and i1 %7, %i.dj
-  %.pre73 = load i8, ptr %i.j, align 4            ; 2 uses
+bb.ao:                                            ; preds = %bb.ai
+  %8 = trunc nsw i64 %indvars.iv.i to i32         ; 3 uses
+  %9 = icmp sgt i32 %3, %8
+  %i.dj = icmp sgt i64 %indvars.iv.i, -1
+  %or.cond.i = and i1 %i.dj, %9
   br i1 %or.cond.i, label %bb.ap, label %bb.as
 
 bb.ap:                                            ; preds = %bb.ao
   %i.dk = getelementptr inbounds nuw i8, ptr %4, i64 44
   %i.dl = load i32, ptr %i.dk, align 4, !tbaa !26
-  %i.dm = mul nsw i32 %i.dl, %.2102.i
+  %i.dm = mul nsw i32 %i.dl, %.198.i
   %i.dn = lshr i32 %i.dm, 10
-  %i.do = mul i32 %i.dn, %.2102.i
+  %i.do = mul i32 %i.dn, %.198.i
   %i.dp = lshr i32 %i.do, 9
   %i.dq = load i32, ptr %i.ag, align 8, !tbaa !25
   %.lobit138.i = ashr i32 %i.dq, 31
   %.2139.i = xor i32 %i.dp, %.lobit138.i
   %.2.i = trunc i32 %.2139.i to i8
-  %i.dr = shl i8 %.pre73, 6
+  %10 = load i8, ptr %i.j, align 4
+  %i.dr = shl i8 %10, 6
   %sext140.i = ashr i8 %i.dr, 7
   %.3.i = xor i8 %sext140.i, %.2.i                ; 3 uses
-  %8 = zext nneg i32 %.299.i to i64
-  %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 %8 ; 2 uses
+  %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 %indvars.iv.i ; 2 uses
   %i.dt = load i8, ptr %i.ds, align 1, !tbaa !29  ; 2 uses
   %i.du = zext i8 %.3.i to i32
   %i.dv = icmp ugt i8 %.3.i, -4
@@ -308,12 +309,12 @@ bb.ar:                                            ; preds = %bb.aq
 mask_mix.exit132.i:                               ; preds = %bb.ar, %bb.aq, %bb.ap
   %.0.i131.i = phi i8 [ %i.eb, %bb.ar ], [ %i.dt, %bb.ap ], [ 0, %bb.aq ]
   store i8 %.0.i131.i, ptr %i.ds, align 1, !tbaa !29
-  %.pre = load i8, ptr %i.j, align 4
   br label %bb.as
 
-bb.as:                                            ; preds = %mask_mix.exit132.i, %bb.ao
-  %9 = phi i8 [ %.pre, %mask_mix.exit132.i ], [ %.pre73, %bb.ao ]
-  %i.ec = and i8 %9, 2
+bb.as:                                            ; preds = %bb.an, %mask_mix.exit132.i, %bb.ao
+  %.299156.i = phi i32 [ %8, %bb.ao ], [ %8, %mask_mix.exit132.i ], [ %smax.i, %bb.an ] ; 2 uses
+  %11 = load i8, ptr %i.j, align 4
+  %i.ec = and i8 %11, 2
   %.not121.i = icmp eq i8 %i.ec, 0
   br i1 %.not121.i, label %bb.aw, label %bb.at
 
@@ -331,8 +332,8 @@ bb.av:                                            ; preds = %bb.au
   br label %line_mask_flat.exit
 
 bb.aw:                                            ; preds = %bb.as
-  %i.eg = add nsw i32 %.299.i, 1                  ; 3 uses
-  %i.eh = icmp slt i32 %.299.i, -1
+  %i.eg = add nsw i32 %.299156.i, 1               ; 3 uses
+  %i.eh = icmp slt i32 %.299156.i, -1
   br i1 %i.eh, label %line_mask_flat.exit, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw

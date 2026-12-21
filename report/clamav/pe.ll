@@ -205,14 +205,14 @@ bb.hp:                                            ; preds = %bb.ho
   %i.yl = load i32, ptr %.26761002, align 1, !tbaa !39
   %i.ym = and i32 %i.yl, 65535
   %i.yn = add nuw nsw i32 %i.ym, 3
-  %i.yo = and i32 %i.yn, 131068                   ; 8 uses
+  %i.yo = and i32 %i.yn, 131068                   ; 9 uses
   %i.yp = icmp ugt i32 %i.yo, %.06661003
   %i.yq = icmp samesign ult i32 %i.yo, 17
   %or.cond22 = select i1 %i.yp, i1 true, i1 %i.yq
   br i1 %or.cond22, label %.thread938, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.lr.ph1005
-  %i.yr = zext nneg i32 %i.yo to i64              ; 2 uses
+  %i.yr = zext nneg i32 %i.yo to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %bb.hs
@@ -299,7 +299,8 @@ bb.ia:                                            ; preds = %bb.hz, %bb.hw
 
 bb.ib:                                            ; preds = %bb.hu, %bb.ia, %bb.hv, %.loopexit
   %.1667 = sub nuw nsw i32 %.06661003, %i.yo      ; 2 uses
-  %.3677 = getelementptr inbounds nuw i8, ptr %.26761002, i64 %i.yr
+  %.pn = zext nneg i32 %i.yo to i64
+  %.3677 = getelementptr inbounds nuw i8, ptr %.26761002, i64 %.pn
   %i.zs = icmp ugt i32 %.1667, 6
   br i1 %i.zs, label %.lr.ph1005, label %.thread913
 

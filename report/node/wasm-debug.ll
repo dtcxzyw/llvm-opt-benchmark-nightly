@@ -202,6 +202,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.bg = getelementptr inbounds nuw i8, ptr %6, i64 48
   %i.bh = getelementptr inbounds nuw i8, ptr %6, i64 64 ; 2 uses
   %i.bi = zext nneg i32 %i.r to i64
+  %7 = add nuw i32 %.043, 1
   br label %bb.n
 
 ._crit_edge:                                      ; preds = %bb.w, %bb.m
@@ -210,7 +211,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   br label %bb.x
 
 bb.n:                                             ; preds = %.lr.ph58, %bb.w
-  %indvars.iv = phi i64 [ %i.bi, %.lr.ph58 ], [ %indvars.iv.next, %bb.w ] ; 3 uses
+  %indvars.iv = phi i64 [ %i.bi, %.lr.ph58 ], [ %indvars.iv.next, %bb.w ] ; 2 uses
   %i.bj = load ptr, ptr %i.f, align 8
   %i.bk = getelementptr inbounds nuw [32 x i8], ptr %i.bj, i64 %indvars.iv ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 16 ; 2 uses
@@ -343,10 +344,10 @@ _ZN2v88internal4wasm7DecoderD2Ev.exit:            ; preds = %.loopexit, %_ZNKSt7
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.n, %_ZN2v88internal4wasm7DecoderD2Ev.exit
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %i.df = trunc nuw i64 %indvars.iv to i32
-  %.not49.not = icmp sgt i32 %.043, %i.df
-  br i1 %.not49.not, label %bb.n, label %._crit_edge, !llvm.loop !108
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %i.df = trunc i64 %indvars.iv.next to i32
+  %exitcond.not = icmp eq i32 %7, %i.df
+  br i1 %exitcond.not, label %._crit_edge, label %bb.n, !llvm.loop !108
 
 bb.x:                                             ; preds = %bb.g, %bb.l, %._crit_edge, %bb.a, %bb.b, %bb.d, %bb.e, %bb.f
   %.2 = phi i1 [ false, %bb.a ], [ false, %bb.f ], [ false, %bb.e ], [ false, %bb.d ], [ false, %bb.b ], [ false, %bb.g ], [ true, %._crit_edge ], [ false, %bb.l ]

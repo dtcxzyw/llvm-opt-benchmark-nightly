@@ -68,8 +68,8 @@ bb.b:                                             ; preds = %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 212
   %i.p = load i32, ptr %i.o, align 4, !tbaa !28
   %.not41 = icmp eq i32 %i.p, 0
-  %spec.select = select i1 %.not41, i32 %i.l, i32 %i.n ; 3 uses
-  %i.q = sdiv i32 %i.h, %spec.select              ; 2 uses
+  %spec.select = select i1 %.not41, i32 %i.l, i32 %i.n ; 4 uses
+  %i.q = sdiv i32 %i.h, %spec.select              ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !43
   tail call void @_ZN4ncnn3Mat11create_likeERKS0_PNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %2, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef %i.s)
@@ -104,13 +104,15 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat5empty
   br i1 %i.aj, label %.preheader.preheader, label %_ZNK4ncnn3Mat5emptyEv.exit.thread
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
-  %i.am = zext nneg i32 %spec.select to i64       ; 2 uses
-  %i.an = zext nneg i32 %i.q to i64               ; 2 uses
+  %4 = zext nneg i32 %spec.select to i64
+  %5 = zext nneg i32 %i.q to i64
+  %i.am = zext nneg i32 %spec.select to i64
+  %i.an = zext nneg i32 %i.q to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
   %indvars.iv77 = phi i64 [ 0, %.preheader.preheader ], [ %indvars.iv.next78, %._crit_edge ] ; 3 uses
-  %i.ao = mul nuw nsw i64 %indvars.iv77, %i.an
+  %i.ao = mul nuw nsw i64 %indvars.iv77, %5
   br label %.noexc
 
 ._crit_edge:                                      ; preds = %.noexc
@@ -121,7 +123,7 @@ bb.c:                                             ; preds = %_ZNK4ncnn3Mat5empty
 .noexc:                                           ; preds = %.preheader, %.noexc
   %indvars.iv = phi i64 [ 0, %.preheader ], [ %indvars.iv.next, %.noexc ] ; 3 uses
   %i.ap = add nuw nsw i64 %indvars.iv, %i.ao
-  %i.aq = mul nuw nsw i64 %indvars.iv, %i.am
+  %i.aq = mul nuw nsw i64 %indvars.iv, %4
   %i.ar = add nuw nsw i64 %i.aq, %indvars.iv77
   %i.as = load ptr, ptr %2, align 8, !tbaa !44, !noalias !47
   %i.at = load i64, ptr %i.v, align 8, !tbaa !45, !noalias !47

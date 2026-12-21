@@ -204,26 +204,28 @@ bb.a:
   br i1 %.not.not25, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.c = sub nsw i32 %2, %i.b
+  %i.c = sub i32 %2, %i.b
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %3 = sext i32 %i.c to i64
+  %4 = sext i32 %2 to i64
   br label %bb.b
 
 ._crit_edge:                                      ; preds = %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit, %bb.a
   ret ptr %i.a
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit
-  %.017.in26 = phi i32 [ %i.c, %.lr.ph ], [ %.01727, %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit ] ; 2 uses
-  %.01727 = add nsw i32 %.017.in26, 1             ; 4 uses
-  %i.e = icmp sgt i32 %.017.in26, -2
+  %indvars.iv = phi i64 [ %3, %.lr.ph ], [ %indvars.iv.next, %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit ] ; 2 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 4 uses
+  %i.e = icmp sgt i64 %indvars.iv, -2
   %i.f = load i32, ptr @total_size, align 4
-  %.not = icmp slt i32 %.01727, %i.f
+  %5 = sext i32 %i.f to i64
+  %.not = icmp slt i64 %indvars.iv.next, %5
   %or.cond = select i1 %i.e, i1 %.not, i1 false
   br i1 %or.cond, label %bb.c, label %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit
 
 bb.c:                                             ; preds = %bb.b
-  %3 = zext nneg i32 %.01727 to i64
   %i.g = load ptr, ptr %1, align 8, !tbaa !62
-  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %3
+  %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %indvars.iv.next
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !33
   %i.j = tail call noundef ptr @_ZN5faiss11clone_indexEPKNS_5IndexE(ptr noundef %i.i) ; 7 uses
   %i.k = invoke noundef ptr @_ZN5faiss6ivflib17extract_index_ivfEPNS_5IndexE(ptr noundef %i.a)
@@ -255,7 +257,7 @@ _ZNKSt14default_deleteIN5faiss5IndexEEclEPS1_.exit.i: ; preds = %bb.f
   br label %_ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit
 
 _ZNSt10unique_ptrIN5faiss5IndexESt14default_deleteIS1_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN5faiss5IndexEEclEPS1_.exit.i, %bb.f, %bb.b
-  %.not.not = icmp slt i32 %.01727, %2
+  %.not.not = icmp slt i64 %indvars.iv.next, %4
   br i1 %.not.not, label %bb.b, label %._crit_edge, !llvm.loop !130
 
 bb.g:                                             ; preds = %bb.c, %bb.e, %bb.d
@@ -658,13 +660,15 @@ bb.i:                                             ; preds = %bb.d
   br label %_ZNSt6vectorIfSaIfEED2Ev.exit96
 
 bb.j:                                             ; preds = %.lr.ph209, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit
-  %12 = phi i32 [ %i.k, %.lr.ph209 ], [ %i.fs, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit ] ; 2 uses
-  %.014208 = phi i32 [ 0, %.lr.ph209 ], [ %14, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit ] ; 4 uses
-  %.not.not200 = icmp sgt i32 %12, 0
+  %indvars.iv282 = phi i64 [ 0, %.lr.ph209 ], [ %indvars.iv.next283, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit ] ; 4 uses
+  %.014208 = phi i32 [ %i.k, %.lr.ph209 ], [ %i.fs, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit ] ; 2 uses
+  %.not.not200 = icmp sgt i32 %.014208, 0
   br i1 %.not.not200, label %.lr.ph.preheader, label %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit
 
 .lr.ph.preheader:                                 ; preds = %bb.j
-  %i.aw = sub nsw i32 %.014208, %12
+  %12 = trunc nuw nsw i64 %indvars.iv282 to i32
+  %i.aw = sub nsw i32 %12, %.014208
+  %13 = sext i32 %i.aw to i64
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit
@@ -676,21 +680,21 @@ bb.j:                                             ; preds = %.lr.ph209, %_ZNSt6v
   br i1 %i.bb, label %bb.bg, label %bb.r
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit
-  %.0.in204 = phi i32 [ %.0205, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ], [ %i.aw, %.lr.ph.preheader ] ; 2 uses
-  %.sroa.16.0203 = phi ptr [ %.sroa.16.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ], [ null, %.lr.ph.preheader ] ; 5 uses
-  %.sroa.11.0202 = phi ptr [ %.sroa.11.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ], [ null, %.lr.ph.preheader ] ; 4 uses
-  %.sroa.0105.0201 = phi ptr [ %.sroa.0105.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ], [ null, %.lr.ph.preheader ] ; 7 uses
-  %.0205 = add nsw i32 %.0.in204, 1               ; 4 uses
-  %i.bc = icmp sgt i32 %.0.in204, -2
+  %indvars.iv = phi i64 [ %13, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ] ; 2 uses
+  %.sroa.16.0203 = phi ptr [ null, %.lr.ph.preheader ], [ %.sroa.16.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ] ; 5 uses
+  %.sroa.11.0202 = phi ptr [ null, %.lr.ph.preheader ], [ %.sroa.11.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ] ; 4 uses
+  %.sroa.0105.0201 = phi ptr [ null, %.lr.ph.preheader ], [ %.sroa.0105.1, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit ] ; 7 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 4 uses
+  %i.bc = icmp sgt i64 %indvars.iv, -2
   %i.bd = load i32, ptr @total_size, align 4
-  %.not = icmp slt i32 %.0205, %i.bd
+  %14 = sext i32 %i.bd to i64
+  %.not = icmp slt i64 %indvars.iv.next, %14
   %or.cond = select i1 %i.bc, i1 %.not, i1 false
   br i1 %or.cond, label %bb.k, label %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit
 
 bb.k:                                             ; preds = %.lr.ph
-  %13 = zext nneg i32 %.0205 to i64
   %i.be = load ptr, ptr %2, align 8, !tbaa !62
-  %i.bf = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %13
+  %i.bf = getelementptr inbounds nuw [8 x i8], ptr %i.be, i64 %indvars.iv.next
   %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !33
   %i.bh = invoke noundef ptr @_ZN5faiss6ivflib17extract_index_ivfEPNS_5IndexE(ptr noundef %i.bg)
           to label %bb.l unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -761,7 +765,7 @@ _ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit: ; preds = %
   %.sroa.0105.1 = phi ptr [ %.sroa.0105.0201, %.lr.ph ], [ %i.bv, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.0105.0201, %bb.m ] ; 9 uses
   %.sroa.11.1 = phi ptr [ %.sroa.11.0202, %.lr.ph ], [ %i.bz, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %i.bk, %bb.m ] ; 3 uses
   %.sroa.16.1 = phi ptr [ %.sroa.16.0203, %.lr.ph ], [ %i.ca, %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.16.0203, %bb.m ] ; 5 uses
-  %.not.not = icmp slt i32 %.0205, %.014208
+  %.not.not = icmp slt i64 %indvars.iv.next, %indvars.iv282
   br i1 %.not.not, label %.lr.ph, label %._crit_edge, !llvm.loop !156
 
 bb.r:                                             ; preds = %._crit_edge
@@ -785,7 +789,8 @@ bb.u:                                             ; preds = %bb.t
 
 bb.v:                                             ; preds = %bb.u
   %i.ce = load ptr, ptr %1, align 8, !tbaa !33
-  %i.cf = invoke noundef ptr @_Z17make_merged_indexPKN5faiss5IndexERKSt6vectorISt10unique_ptrIS0_St14default_deleteIS0_EESaIS7_EEi(ptr noundef %i.ce, ptr noundef nonnull align 8 dereferenceable(24) %2, i32 noundef %.014208)
+  %15 = trunc nuw nsw i64 %indvars.iv282 to i32
+  %i.cf = invoke noundef ptr @_Z17make_merged_indexPKN5faiss5IndexERKSt6vectorISt10unique_ptrIS0_St14default_deleteIS0_EESaIS7_EEi(ptr noundef %i.ce, ptr noundef nonnull align 8 dereferenceable(24) %2, i32 noundef %15)
           to label %bb.w unwind label %bb.ac      ; 7 uses
 
 bb.w:                                             ; preds = %bb.v
@@ -1167,11 +1172,12 @@ bb.bh:                                            ; preds = %bb.bg
   br label %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit
 
 _ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit: ; preds = %bb.j, %bb.bg, %bb.bh
-  %14 = add nuw nsw i32 %.014208, 1               ; 2 uses
+  %indvars.iv.next283 = add nuw nsw i64 %indvars.iv282, 1 ; 2 uses
   %i.fr = load i32, ptr @total_size, align 4, !tbaa !16
   %i.fs = load i32, ptr @window_size, align 4, !tbaa !16 ; 2 uses
   %i.ft = add nsw i32 %i.fs, %i.fr
-  %i.fu = icmp slt i32 %14, %i.ft
+  %16 = sext i32 %i.ft to i64
+  %i.fu = icmp slt i64 %indvars.iv.next283, %16
   br i1 %i.fu, label %bb.j, label %._crit_edge210, !llvm.loop !161
 
 bb.bi:                                            ; preds = %_ZN7testing7MessageD2Ev.exit73, %bb.as

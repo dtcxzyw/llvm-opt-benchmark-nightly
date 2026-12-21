@@ -205,11 +205,12 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
 
 .lr.ph137.split.us.preheader:                     ; preds = %.lr.ph137
   %i.ai = load i32, ptr %3, align 4, !tbaa !12
-  %i.aj = zext nneg i32 %0 to i64                 ; 3 uses
+  %i.aj = zext nneg i32 %0 to i64
   %wide.trip.count171 = zext nneg i32 %1 to i64
-  %xtraiter = and i64 %i.aj, 3                    ; 3 uses
+  %wide.trip.count166 = zext nneg i32 %0 to i64   ; 2 uses
+  %xtraiter = and i64 %wide.trip.count166, 3      ; 3 uses
   %i.ak = icmp ult i32 %0, 4
-  %unroll_iter = and i64 %i.aj, 2147483644
+  %unroll_iter = and i64 %wide.trip.count166, 2147483644
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod56 = icmp ne i64 %xtraiter, 0
   br label %.lr.ph137.split.us

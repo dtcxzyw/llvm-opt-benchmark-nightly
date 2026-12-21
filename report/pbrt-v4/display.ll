@@ -205,8 +205,8 @@ bb.e:                                             ; preds = %.lr.ph131, %.crited
   %i.ej = load i32, ptr %i.dh, align 4, !tbaa !33
   %.sroa.speculated92 = call i32 @llvm.smin.i32(i32 %i.ej, i32 %i.ee) ; 3 uses
   %i.ek = sub nsw i32 %.sroa.speculated92, %.060134 ; 2 uses
-  %indvars.iv.next152 = add nuw nsw i64 %indvars.iv151, 128 ; 2 uses
-  %i.el = trunc nuw i64 %indvars.iv.next152 to i32 ; 2 uses
+  %indvars.iv.next152 = add nuw nsw i64 %indvars.iv151, 128 ; 3 uses
+  %i.el = trunc nsw i64 %indvars.iv.next152 to i32
   %.sroa.speculated = call i32 @llvm.smin.i32(i32 %i.ei, i32 %i.el) ; 2 uses
   %i.em = trunc nuw nsw i64 %indvars.iv151 to i32 ; 2 uses
   %i.en = sub nsw i32 %.sroa.speculated, %i.em    ; 2 uses
@@ -408,7 +408,8 @@ bb.m:                                             ; preds = %bb.l, %_ZN4pbrt10Ha
   %i.ih = phi ptr [ %i.fj, %_ZNKSt8functionIFvN4pbrt7Bounds2IiEEN4pstd4spanINS4_IfEEEEEEclES2_S6_.exit ], [ %i.ia, %bb.m ] ; 2 uses
   %indvars.iv.next154 = add nsw i64 %indvars.iv153, 1 ; 2 uses
   %i.ii = load i32, ptr %i.dg, align 8, !tbaa !210 ; 3 uses
-  %.not68 = icmp sgt i32 %i.ii, %i.el
+  %4 = sext i32 %i.ii to i64
+  %.not68 = icmp slt i64 %indvars.iv.next152, %4
   br i1 %.not68, label %bb.e, label %.critedge73.loopexit, !llvm.loop !207
 
 bb.n:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
