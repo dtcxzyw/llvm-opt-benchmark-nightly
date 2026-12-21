@@ -82,7 +82,7 @@ bb.a:
   %i.l = shl nuw i32 1, %i.k
   %i.m = getelementptr inbounds nuw i8, ptr %11, i64 1088
   %i.n = load i32, ptr %i.m, align 8, !tbaa !15
-  %i.o = sub i32 32, %7
+  %i.o = sub nuw i32 32, %7
   %i.p = mul i32 %i.h, %5                         ; 3 uses
   %.not112 = icmp eq i32 %4, 0
   %.not = icmp eq i32 %9, 0

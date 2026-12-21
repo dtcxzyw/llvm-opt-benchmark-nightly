@@ -205,6 +205,7 @@ bb.fn:                                            ; preds = %_ZL12delaunayHullP9
   br label %.lr.ph516.i
 
 ._crit_edge517.i:                                 ; preds = %bb.fs
+  %8 = extractelement <4 x float> %i.bvn, i64 0
   %i.bqw = fcmp ugt float %8, %4
   %i.bqx = icmp ne i32 %.4.i321, -1
   %or.cond.not.i = select i1 %i.bqw, i1 %i.bqx, i1 false
@@ -213,8 +214,7 @@ bb.fn:                                            ; preds = %_ZL12delaunayHullP9
 .lr.ph516.i:                                      ; preds = %.lr.ph516.i.preheader, %bb.fs
   %indvars.iv601.i = phi i64 [ %indvars.iv.next602.i, %bb.fs ], [ 0, %.lr.ph516.i.preheader ] ; 3 uses
   %.0217514.i = phi i32 [ %.4.i321, %bb.fs ], [ -1, %.lr.ph516.i.preheader ] ; 3 uses
-  %.0218513.i = phi float [ %8, %bb.fs ], [ 0.000000e+00, %.lr.ph516.i.preheader ]
-  %i.bqy = phi <4 x float> [ %i.bvn, %bb.fs ], [ zeroinitializer, %.lr.ph516.i.preheader ] ; 3 uses
+  %i.bqy = phi <4 x float> [ %i.bvn, %bb.fs ], [ zeroinitializer, %.lr.ph516.i.preheader ] ; 4 uses
   %.idx702.i = shl nuw nsw i64 %indvars.iv601.i, 4
   %i.bqz = getelementptr inbounds nuw i8, ptr %.sroa.32.11, i64 %.idx702.i ; 4 uses
   %i.bra = getelementptr inbounds nuw i8, ptr %i.bqz, i64 12
@@ -364,7 +364,8 @@ _ZL13distToTriMeshPKfS0_iPKii.exit.i:             ; preds = %_ZL9distPtTriPKfS0_
   %i.bvj = select <4 x i1> %i.bve, <4 x float> %i.bvh, <4 x float> %i.bvi ; 2 uses
   %i.bvk = extractelement <4 x float> %i.bvj, i64 0 ; 2 uses
   %i.bvl = fcmp uge float %i.bvk, 0.000000e+00
-  %i.bvm = fcmp ogt float %i.bvk, %.0218513.i
+  %9 = extractelement <4 x float> %i.bqy, i64 0
+  %i.bvm = fcmp ogt float %i.bvk, %9
   %or.cond.i332 = select i1 %i.bvl, i1 %i.bvm, i1 false
   br i1 %or.cond.i332, label %bb.fr, label %bb.fs
 
@@ -374,7 +375,6 @@ bb.fr:                                            ; preds = %_ZL13distToTriMeshP
 bb.fs:                                            ; preds = %bb.fr, %_ZL13distToTriMeshPKfS0_iPKii.exit.i, %bb.fo, %.lr.ph516.i
   %.4.i321 = phi i32 [ %.0217514.i, %.lr.ph516.i ], [ %.0217514.i, %bb.fo ], [ %i.brd, %bb.fr ], [ %.0217514.i, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 3 uses
   %i.bvn = phi <4 x float> [ %i.bqy, %.lr.ph516.i ], [ %i.bqy, %bb.fo ], [ %i.bvj, %bb.fr ], [ %i.bqy, %_ZL13distToTriMeshPKfS0_iPKii.exit.i ] ; 5 uses
-  %8 = extractelement <4 x float> %i.bvn, i64 0   ; 2 uses
   %indvars.iv.next602.i = add nuw nsw i64 %indvars.iv601.i, 1 ; 2 uses
   %exitcond605.not.i = icmp eq i64 %indvars.iv.next602.i, %wide.trip.count604.i
   br i1 %exitcond605.not.i, label %._crit_edge517.i, label %.lr.ph516.i
