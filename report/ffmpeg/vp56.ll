@@ -205,11 +205,10 @@ vp56_decode_4mv.exit.i.i:                         ; preds = %bb.fr, %bb.fq, %bb.
   %i.bfq = sext i32 %i.bfp to i64
   %i.bfr = getelementptr inbounds [8 x i8], ptr %i.bfm, i64 %i.bfq
   %i.bfs = getelementptr inbounds nuw i8, ptr %i.bfr, i64 4
-  %9 = load i32, ptr %i.aik, align 4, !tbaa !71   ; 2 uses
+  %9 = load <2 x i16>, ptr %i.aik, align 4, !tbaa !71 ; 2 uses
   %i.bft = add <2 x i16> %i.bfl, %i.bfh
-  %.cast = bitcast i32 %9 to <2 x i16>
-  %i.bfu = add <2 x i16> %i.bft, %.cast           ; 2 uses
-  store i32 %9, ptr %i.bfs, align 4, !tbaa !71
+  %i.bfu = add <2 x i16> %i.bft, %9               ; 2 uses
+  store <2 x i16> %9, ptr %i.bfs, align 4, !tbaa !71
   %i.bfv = sext <2 x i16> %i.bfu to <2 x i32>
   %i.bfw = icmp sgt <2 x i16> %i.bfu, zeroinitializer
   %i.bfx = select <2 x i1> %i.bfw, <2 x i32> splat (i32 2), <2 x i32> splat (i32 1)

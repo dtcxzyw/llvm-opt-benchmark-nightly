@@ -202,14 +202,13 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.m, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #15
-  %13 = load i64, ptr %5, align 8, !tbaa !26      ; 2 uses
-  store i64 %13, ptr %6, align 8, !tbaa !26
+  %13 = load b64, ptr %5, align 8, !tbaa !26      ; 3 uses
+  store b64 %13, ptr %6, align 8, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #15
-  %.sroa.01.0.copyload.i.i17.cast = inttoptr i64 %13 to ptr ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1), !noalias !67
   call void @llvm.lifetime.start.p0(ptr nonnull %2), !noalias !67
-  store ptr %.sroa.01.0.copyload.i.i17.cast, ptr %1, align 8, !noalias !67
-  store ptr %.sroa.01.0.copyload.i.i17.cast, ptr %2, align 8, !noalias !67
+  store b64 %13, ptr %1, align 8, !noalias !67
+  store b64 %13, ptr %2, align 8, !noalias !67
   %i.ab = call noundef nonnull align 1 ptr @_ZNK4absl12lts_2026052613time_internal4cctz9time_zone14effective_implEv(ptr noundef nonnull align 8 dereferenceable(8) %1), !noalias !67
   %i.ac = call noundef nonnull align 1 ptr @_ZNK4absl12lts_2026052613time_internal4cctz9time_zone14effective_implEv(ptr noundef nonnull align 8 dereferenceable(8) %2), !noalias !67
   %i.ad = icmp eq ptr %i.ab, %i.ac

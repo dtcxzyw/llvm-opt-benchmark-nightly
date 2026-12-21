@@ -205,21 +205,19 @@ bb.f:                                             ; preds = %._crit_edge245, %bb
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #34
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 216
   %.sroa.0211.0.vec.extract216 = extractelement <2 x float> %.sroa.0211.1, i64 0
-  %16 = load i64, ptr %i.q, align 8, !tbaa !141   ; 4 uses
+  %16 = load <2 x float>, ptr %i.q, align 8, !tbaa !141 ; 4 uses
   %i.r = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 5532
   %i.t = getelementptr inbounds nuw i8, ptr %10, i64 4
-  %.cast = bitcast i64 %16 to <2 x float>
   %i.u = insertelement <2 x float> %.sroa.0211.1, float %.sroa.0211.4.vec.extract219.pre-phi, i64 1
-  %i.v = fadd <2 x float> %i.u, %.cast            ; 3 uses
-  store i64 %16, ptr %10, align 8, !tbaa !141
+  %i.v = fadd <2 x float> %i.u, %16               ; 3 uses
+  store <2 x float> %16, ptr %10, align 8, !tbaa !141
   store <2 x float> %i.v, ptr %i.r, align 8, !tbaa !141
-  %17 = bitcast i64 %16 to <2 x float>
   %.val155 = load float, ptr %i.s, align 4, !tbaa !144
   %i.w = getelementptr i8, ptr %i.a, i64 5536
   %i.x = insertelement <2 x float> poison, float %.val155, i64 0
   %i.y = insertelement <2 x float> %i.x, float %i.p, i64 1 ; 2 uses
-  %i.z = fadd <2 x float> %i.y, %17               ; 10 uses
+  %i.z = fadd <2 x float> %i.y, %16               ; 10 uses
   %i.aa = fsub <2 x float> %i.v, %i.y             ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #34
   %.sroa.052.0.vec.extract = extractelement <2 x float> %i.i, i64 0 ; 2 uses
@@ -236,7 +234,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   %i.af = phi float [ %i.ae, %bb.g ], [ 0.000000e+00, %bb.f ]
   %i.ag = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.af, i64 0
   %i.ah = fadd <2 x float> %i.v, %i.ag
-  store i64 %16, ptr %11, align 8, !tbaa !141
+  store <2 x float> %16, ptr %11, align 8, !tbaa !141
   %i.ai = getelementptr inbounds nuw i8, ptr %11, i64 8
   store <2 x float> %i.ah, ptr %i.ai, align 8, !tbaa !141
   call void @_ZN5ImGui8ItemSizeERK6ImRectf(ptr noundef nonnull align 4 dereferenceable(16) %11, float noundef %i.p)

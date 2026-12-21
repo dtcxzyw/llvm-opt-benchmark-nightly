@@ -205,9 +205,8 @@ bb.u:                                             ; preds = %.loopexit244
 
 bb.v:                                             ; preds = %.loopexit244
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #20
-  call void @llvm.experimental.noalias.scope.decl(metadata !470)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %20, i8 0, i64 16, i1 false), !tbaa !33, !alias.scope !470
-  %i.ho = load i64, ptr %.sroa.gep235, align 8, !tbaa !35, !noalias !470 ; 2 uses
+  %i.ho = load i64, ptr %.sroa.gep235, align 8, !tbaa !35 ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i64 %i.ho, 0
   br i1 %.not.i.i.i.i.i.i.i.i, label %.loopexit242, label %thread-pre-split.i.i.i.i.i.i.i
 
@@ -610,9 +609,8 @@ bb.p:                                             ; preds = %.loopexit222
 
 bb.q:                                             ; preds = %.loopexit222
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #20
-  call void @llvm.experimental.noalias.scope.decl(metadata !565)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %17, i8 0, i64 16, i1 false), !tbaa !33, !alias.scope !565
-  %i.hj = load i64, ptr %i.m, align 8, !tbaa !90, !noalias !565 ; 2 uses
+  %i.hj = load i64, ptr %i.m, align 8, !tbaa !90  ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i64 %i.hj, 0
   br i1 %.not.i.i.i.i.i.i.i.i, label %.loopexit218, label %thread-pre-split.i.i.i.i.i.i.i
 
@@ -1015,9 +1013,8 @@ bb.q:                                             ; preds = %.loopexit207
 
 bb.r:                                             ; preds = %.loopexit207
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #20
-  call void @llvm.experimental.noalias.scope.decl(metadata !709)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %17, i8 0, i64 16, i1 false), !tbaa !33, !alias.scope !709
-  %i.hf = load i64, ptr %i.n, align 8, !tbaa !35, !noalias !709 ; 2 uses
+  %i.hf = load i64, ptr %i.n, align 8, !tbaa !35  ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i64 %i.hf, 0
   br i1 %.not.i.i.i.i.i.i.i.i, label %.loopexit205, label %thread-pre-split.i.i.i.i.i.i.i
 
@@ -1420,9 +1417,8 @@ bb.r:                                             ; preds = %.loopexit213
 
 bb.s:                                             ; preds = %.loopexit213
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #20
-  call void @llvm.experimental.noalias.scope.decl(metadata !835)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %16, i8 0, i64 16, i1 false), !tbaa !33, !alias.scope !835
-  %i.iv = load i64, ptr %i.l, align 8, !tbaa !86, !noalias !835 ; 2 uses
+  %i.iv = load i64, ptr %i.l, align 8, !tbaa !86  ; 2 uses
   %.not.i.i.i.i.i.i.i.i107 = icmp eq i64 %i.iv, 0
   br i1 %.not.i.i.i.i.i.i.i.i107, label %.loopexit212, label %thread-pre-split.i.i.i.i.i.i.i108
 
@@ -1825,13 +1821,15 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !1578, !nonnull !60, !align !61 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %3 = load i64, ptr %i.e, align 8
-  %i.f = inttoptr i64 %3 to ptr                   ; 3 uses
+  %3 = load b64, ptr %i.e, align 8                ; 2 uses
+  %.cast = bitcast b64 %3 to i64
+  %i.f = inttoptr i64 %.cast to ptr               ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.j = load i64, ptr %i.i, align 8, !tbaa !90   ; 6 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  %.cast16 = bitcast b64 %3 to ptr
+  %i.k = getelementptr inbounds nuw i8, ptr %.cast16, i64 8
   %i.l = load i64, ptr %i.k, align 8, !tbaa !90   ; 6 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.n = load i64, ptr %i.m, align 8, !tbaa !35

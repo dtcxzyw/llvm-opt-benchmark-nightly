@@ -205,14 +205,12 @@ bb.a:
   %i.j = getelementptr i8, ptr %i.i, i64 -44
   %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 216 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.c, i64 240 ; 3 uses
-  %0 = load i64, ptr %i.j, align 4, !tbaa !77     ; 8 uses
-  %1 = bitcast i64 %0 to <2 x float>              ; 4 uses
+  %0 = load <2 x float>, ptr %i.j, align 4, !tbaa !77 ; 12 uses
   %i.m = getelementptr i8, ptr %i.i, i64 -36
   %i.n = load <2 x float>, ptr %i.l, align 4, !tbaa !77 ; 4 uses
-  %.cast = bitcast i64 %0 to <2 x float>          ; 2 uses
-  store i64 %0, ptr %i.k, align 8, !tbaa !77
-  %i.o = fcmp oge <2 x float> %i.n, %.cast
-  %i.p = select <2 x i1> %i.o, <2 x float> %i.n, <2 x float> %.cast ; 9 uses
+  store <2 x float> %0, ptr %i.k, align 8, !tbaa !77
+  %i.o = fcmp oge <2 x float> %i.n, %0
+  %i.p = select <2 x i1> %i.o, <2 x float> %i.n, <2 x float> %0 ; 9 uses
   %i.q = load <2 x float>, ptr %i.m, align 4, !tbaa !77 ; 2 uses
   %i.r = fcmp oge <2 x float> %i.q, %i.n
   %i.s = select <2 x i1> %i.r, <2 x float> %i.q, <2 x float> %i.n ; 3 uses
@@ -239,11 +237,10 @@ bb.a:
   %i.ai = lshr i64 %i.ab, 32
   %i.aj = trunc nuw i64 %i.ai to i32
   %i.ak = bitcast i32 %i.aj to float              ; 2 uses
-  %2 = trunc i64 %0 to i32
-  %3 = bitcast i32 %2 to float
-  %4 = lshr i64 %0, 32
-  %5 = trunc nuw i64 %4 to i32                    ; 3 uses
-  %i.al = bitcast i32 %5 to float
+  %1 = extractelement <2 x float> %0, i64 0
+  %bc = bitcast <2 x float> %0 to <2 x i32>
+  %2 = extractelement <2 x i32> %bc, i64 1        ; 3 uses
+  %i.al = bitcast i32 %2 to float
   %i.am = bitcast i32 %i.v to float
   br i1 %i.ah, label %bb.b, label %bb.c
 
@@ -264,17 +261,17 @@ bb.d:                                             ; preds = %bb.c
   %i.at = fcmp oge float %i.as, %i.ad
   %i.au = select i1 %i.at, float %i.as, float %i.ad ; 3 uses
   store float %i.au, ptr %i.ae, align 8, !tbaa !704
-  %.sroa.067.0.vec.extract = extractelement <2 x float> %1, i64 0 ; 3 uses
-  %.sroa.067.4.vec.extract = extractelement <2 x float> %1, i64 1 ; 3 uses
+  %.sroa.067.0.vec.extract = extractelement <2 x float> %0, i64 0 ; 3 uses
+  %.sroa.067.4.vec.extract = extractelement <2 x float> %0, i64 1 ; 3 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.c, i64 147
   %i.aw = load i8, ptr %i.av, align 1, !tbaa !658, !range !218, !noundef !219
   %i.ax = trunc nuw i8 %i.aw to i1
   br i1 %i.ax, label %_ZN5ImGui8ItemSizeERK6ImVec2f.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %foldExtExtBinop = fsub <2 x float> %i.p, %1
+  %foldExtExtBinop = fsub <2 x float> %i.p, %0
   %i.ay = extractelement <2 x float> %foldExtExtBinop, i64 1 ; 2 uses
-  %foldExtExtBinop100 = fsub <2 x float> %i.p, %1
+  %foldExtExtBinop100 = fsub <2 x float> %i.p, %0
   %i.az = extractelement <2 x float> %foldExtExtBinop100, i64 0
   %i.ba = getelementptr inbounds nuw i8, ptr %i.c, i64 260
   %i.bb = fadd float %i.ay, 0.000000e+00
@@ -283,7 +280,7 @@ bb.e:                                             ; preds = %bb.d
   %i.be = getelementptr inbounds nuw i8, ptr %i.c, i64 224
   %i.bf = getelementptr inbounds nuw i8, ptr %i.c, i64 220 ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.c, i64 228
-  store i32 %5, ptr %i.bg, align 4, !tbaa !270
+  store i32 %2, ptr %i.bg, align 4, !tbaa !270
   %i.bh = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.bi = load float, ptr %i.bh, align 8, !tbaa !416
   %i.bj = fadd float %i.bi, %i.am
@@ -300,7 +297,7 @@ bb.e:                                             ; preds = %bb.d
   %i.bt = fptosi float %i.bs to i32
   %i.bu = sitofp i32 %i.bt to float               ; 2 uses
   store float %i.bu, ptr %i.bf, align 4, !tbaa !262
-  %i.bv = fadd float %i.az, %3                    ; 3 uses
+  %i.bv = fadd float %i.az, %1                    ; 3 uses
   store float %i.bv, ptr %i.be, align 8, !tbaa !708
   %i.bw = fsub float %i.bu, %i.br
   %i.bx = insertelement <2 x float> poison, float %i.bv, i64 0
@@ -327,7 +324,7 @@ _ZN5ImGui8SameLineEff.exit.i:                     ; preds = %bb.e
   %i.cj = load float, ptr %i.ci, align 4, !tbaa !710
   %i.ck = fadd float %i.bv, %i.cj
   store float %i.ck, ptr %i.k, align 8, !tbaa !706
-  store i32 %5, ptr %i.bf, align 4, !tbaa !262
+  store i32 %2, ptr %i.bf, align 4, !tbaa !262
   %i.cl = getelementptr inbounds nuw i8, ptr %i.c, i64 264
   %i.cm = load i64, ptr %i.cl, align 8, !tbaa !77
   store i64 %i.cm, ptr %i.aa, align 8, !tbaa !77
@@ -338,11 +335,11 @@ _ZN5ImGui8ItemSizeERK6ImVec2f.exit:               ; preds = %bb.d, %bb.e, %_ZN5I
   %i.cn = getelementptr inbounds nuw i8, ptr %i.a, i64 7368 ; 2 uses
   store i32 0, ptr %i.cn, align 8, !tbaa !392
   %i.co = getelementptr inbounds nuw i8, ptr %i.a, i64 7380 ; 2 uses
-  store i64 %0, ptr %i.co, align 4, !tbaa !77
+  store <2 x float> %0, ptr %i.co, align 4, !tbaa !77
   %.sroa.11.0..sroa_idx76 = getelementptr inbounds nuw i8, ptr %i.a, i64 7388 ; 2 uses
   store <2 x float> %i.p, ptr %.sroa.11.0..sroa_idx76, align 4, !tbaa !77
   %i.cp = getelementptr inbounds nuw i8, ptr %i.a, i64 7396
-  store i64 %0, ptr %i.cp, align 4, !tbaa !77
+  store <2 x float> %0, ptr %i.cp, align 4, !tbaa !77
   %.sroa.11.0..sroa_idx78 = getelementptr inbounds nuw i8, ptr %i.a, i64 7404
   store <2 x float> %i.p, ptr %.sroa.11.0..sroa_idx78, align 4, !tbaa !77
   %i.cq = getelementptr inbounds nuw i8, ptr %i.a, i64 7344
@@ -480,7 +477,7 @@ bb.k:                                             ; preds = %.thread88, %bb.j
 .thread86:                                        ; preds = %.thread86.sink.split, %.thread87, %.thread88, %.thread, %bb.j
   %i.fb = phi i1 [ false, %bb.j ], [ false, %.thread ], [ false, %.thread87 ], [ false, %.thread88 ], [ %.ph, %.thread86.sink.split ]
   %i.fc = phi i1 [ false, %bb.j ], [ false, %.thread ], [ false, %.thread87 ], [ false, %.thread88 ], [ %.ph96, %.thread86.sink.split ]
-  store i64 %0, ptr %i.co, align 4, !tbaa !77
+  store <2 x float> %0, ptr %i.co, align 4, !tbaa !77
   store <2 x float> %i.p, ptr %.sroa.11.0..sroa_idx76, align 4, !tbaa !77
   %i.fd = getelementptr i8, ptr %i.i, i64 -3
   %i.fe = load i8, ptr %i.fd, align 1, !tbaa !738, !range !218, !noundef !219
