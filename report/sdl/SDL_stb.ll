@@ -205,16 +205,17 @@ bb.a:
   br i1 %or.cond, label %.preheader.preheader, label %._crit_edge16.split
 
 .preheader.preheader:                             ; preds = %bb.a
-  %i.c = zext nneg i32 %4 to i64                  ; 7 uses
+  %i.c = zext nneg i32 %4 to i64
   %wide.trip.count21 = zext nneg i32 %3 to i64
+  %wide.trip.count = zext nneg i32 %4 to i64      ; 6 uses
   %min.iters.check = icmp ult i32 %4, 4
   %min.iters.check24 = icmp ult i32 %4, 32
-  %i.d = and i64 %i.c, 28
-  %n.vec = and i64 %i.c, 2147483616               ; 4 uses
-  %cmp.n = icmp eq i64 %n.vec, %i.c
+  %i.d = and i64 %wide.trip.count, 28
+  %n.vec = and i64 %wide.trip.count, 2147483616   ; 4 uses
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
   %min.epilog.iters.check = icmp eq i64 %i.d, 0
-  %n.vec25 = and i64 %i.c, 2147483644             ; 3 uses
-  %cmp.n30 = icmp eq i64 %n.vec25, %i.c
+  %n.vec25 = and i64 %wide.trip.count, 2147483644 ; 3 uses
+  %cmp.n30 = icmp eq i64 %n.vec25, %wide.trip.count
   br label %iter.check
 
 iter.check:                                       ; preds = %.preheader.preheader, %._crit_edge
@@ -275,7 +276,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %gep = getelementptr inbounds nuw i8, ptr %invariant.gep, i64 %indvars.iv
   store i8 %.pre, ptr %gep, align 1
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.c
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %vec.epilog.scalar.ph, !llvm.loop !114
 
 ._crit_edge:                                      ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
@@ -678,33 +679,37 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   %.0113.i = phi i32 [ %i.lk, %._crit_edge108.i ], [ 0, %.preheader.i81.preheader ] ; 3 uses
   %.075112.i = phi i32 [ %i.lj, %._crit_edge108.i ], [ 1, %.preheader.i81.preheader ] ; 5 uses
   %.2111.i = phi i32 [ %.3.lcssa.i, %._crit_edge108.i ], [ %i.hn, %.preheader.i81.preheader ] ; 2 uses
-  %.385110.i = phi i32 [ %.4.lcssa.i, %._crit_edge108.i ], [ %.385110.i.ph, %.preheader.i81.preheader ] ; 5 uses
+  %.385110.i = phi i32 [ %.4.lcssa.i, %._crit_edge108.i ], [ %.385110.i.ph, %.preheader.i81.preheader ] ; 4 uses
   %i.kk = icmp sgt i32 %.385110.i, -1
   br i1 %i.kk, label %.lr.ph99.preheader.i, label %.critedge.i
 
 .lr.ph99.preheader.i:                             ; preds = %.preheader.i81
+  %7 = zext nneg i32 %.385110.i to i64
   %i.kl = add nuw i32 %.385110.i, 1
   br label %.lr.ph99.i
 
 .lr.ph99.i:                                       ; preds = %bb.u, %.lr.ph99.preheader.i
-  %.198.i = phi i32 [ %i.kq, %bb.u ], [ 0, %.lr.ph99.preheader.i ] ; 3 uses
-  %.497.i = phi i32 [ %8, %bb.u ], [ %.385110.i, %.lr.ph99.preheader.i ] ; 3 uses
-  %7 = zext nneg i32 %.497.i to i64
-  %i.km = getelementptr inbounds nuw [4 x i8], ptr %.03953.us.i.lcssa, i64 %7
+  %indvars.iv118.i = phi i64 [ %7, %.lr.ph99.preheader.i ], [ %indvars.iv.next119.i, %bb.u ] ; 4 uses
+  %.497.i = phi i32 [ 0, %.lr.ph99.preheader.i ], [ %i.kq, %bb.u ] ; 2 uses
+  %i.km = getelementptr inbounds nuw [4 x i8], ptr %.03953.us.i.lcssa, i64 %indvars.iv118.i
   %i.kn = load i16, ptr %i.km, align 4
   %i.ko = zext i16 %i.kn to i32
   %i.kp = icmp eq i32 %.0113.i, %i.ko
-  br i1 %i.kp, label %bb.u, label %.critedge.i
+  br i1 %i.kp, label %bb.u, label %.critedge.loopexit.split.loop.exit140.i
 
 bb.u:                                             ; preds = %.lr.ph99.i
-  %i.kq = add nuw i32 %.198.i, 1
-  %8 = add nsw i32 %.497.i, -1
-  %exitcond118.not.i = icmp eq i32 %.198.i, %.385110.i
-  br i1 %exitcond118.not.i, label %.critedge.i, label %.lr.ph99.i, !llvm.loop !338
+  %i.kq = add nuw nsw i32 %.497.i, 1
+  %indvars.iv.next119.i = add nsw i64 %indvars.iv118.i, -1
+  %8 = icmp sgt i64 %indvars.iv118.i, 0
+  br i1 %8, label %.lr.ph99.i, label %.critedge.i, !llvm.loop !338
 
-.critedge.i:                                      ; preds = %bb.u, %.lr.ph99.i, %.preheader.i81
-  %.4.lcssa.i = phi i32 [ %.385110.i, %.preheader.i81 ], [ %.497.i, %.lr.ph99.i ], [ -1, %bb.u ]
-  %.1.lcssa.i = phi i32 [ 0, %.preheader.i81 ], [ %.198.i, %.lr.ph99.i ], [ %i.kl, %bb.u ] ; 6 uses
+.critedge.loopexit.split.loop.exit140.i:          ; preds = %.lr.ph99.i
+  %9 = trunc nuw nsw i64 %indvars.iv118.i to i32
+  br label %.critedge.i
+
+.critedge.i:                                      ; preds = %bb.u, %.critedge.loopexit.split.loop.exit140.i, %.preheader.i81
+  %.4.lcssa.i = phi i32 [ %.385110.i, %.preheader.i81 ], [ %9, %.critedge.loopexit.split.loop.exit140.i ], [ -1, %bb.u ]
+  %.1.lcssa.i = phi i32 [ 0, %.preheader.i81 ], [ %.497.i, %.critedge.loopexit.split.loop.exit140.i ], [ %i.kl, %bb.u ] ; 6 uses
   %i.kr = icmp sgt i32 %.075112.i, %.1.lcssa.i
   br i1 %i.kr, label %.lr.ph107.i, label %._crit_edge108.i
 

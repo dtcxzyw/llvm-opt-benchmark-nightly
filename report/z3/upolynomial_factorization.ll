@@ -204,8 +204,8 @@ _ZNK11upolynomial12core_manager7factors16distinct_factorsEv.exit: ; preds = %bb.
 
 bb.c:                                             ; preds = %._crit_edge85, %_ZNK11upolynomial12core_manager7factors16distinct_factorsEv.exit
   %.039 = phi i1 [ %1, %_ZNK11upolynomial12core_manager7factors16distinct_factorsEv.exit ], [ false, %._crit_edge85 ]
-  %i.m = load i32, ptr %i.g, align 8, !tbaa !85   ; 4 uses
-  %i.n = add i32 %i.m, -1                         ; 3 uses
+  %i.m = load i32, ptr %i.g, align 8, !tbaa !85   ; 5 uses
+  %i.n = add nsw i32 %i.m, -1                     ; 2 uses
   br i1 %.039, label %.preheader, label %bb.d
 
 .preheader:                                       ; preds = %bb.c
@@ -215,62 +215,63 @@ bb.c:                                             ; preds = %._crit_edge85, %_ZN
   br i1 %i.o, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.preheader
-  %i.p = zext i32 %i.n to i64                     ; 3 uses
-  %xtraiter = and i64 %i.p, 3                     ; 2 uses
+  %i.p = zext nneg i32 %i.m to i64                ; 3 uses
+  %2 = add nuw nsw i64 %i.p, 3
+  %xtraiter = and i64 %2, 3                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.prol.loopexit, label %.prol.preheader
 
 .prol.preheader:                                  ; preds = %.lr.ph, %.prol.preheader
-  %indvars.iv.prol.a = phi i64 [ %indvars.iv.next.prol, %.prol.preheader ], [ %i.p, %.lr.ph ] ; 2 uses
+  %indvars.iv.prol.a = phi i64 [ %indvars.iv.prol, %.prol.preheader ], [ %i.p, %.lr.ph ]
   %prol.iter = phi i64 [ %prol.iter.next, %.prol.preheader ], [ 0, %.lr.ph ]
-  %i.q = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %indvars.iv.prol.a ; 2 uses
+  %indvars.iv.prol = add nsw i64 %indvars.iv.prol.a, -1 ; 3 uses
+  %i.q = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %indvars.iv.prol ; 2 uses
   %i.r = load i32, ptr %i.q, align 4, !tbaa !36
   %i.s = zext i32 %i.r to i64
   %i.t = getelementptr inbounds nuw i8, ptr %.pre102, i64 %i.s
   store i8 0, ptr %i.t, align 1, !tbaa !89
   store i32 %.0.i.i, ptr %i.q, align 4, !tbaa !36
-  %indvars.iv.next.prol = add nsw i64 %indvars.iv.prol.a, -1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
   br i1 %prol.iter.cmp.not, label %.prol.loopexit, label %.prol.preheader, !llvm.loop !139
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %.lr.ph
-  %indvars.iv.unr = phi i64 [ %i.p, %.lr.ph ], [ %indvars.iv.next.prol, %.prol.preheader ]
+  %indvars.iv.unr = phi i64 [ %i.p, %.lr.ph ], [ %indvars.iv.prol, %.prol.preheader ]
   %i.u = add nsw i32 %i.m, -2
   %i.v = icmp ult i32 %i.u, 3
   br i1 %i.v, label %._crit_edge.loopexit, label %.lr.ph.new
 
 .lr.ph.new:                                       ; preds = %.prol.loopexit, %.lr.ph.new
-  %indvars.iv = phi i64 [ %indvars.iv.next.3, %.lr.ph.new ], [ %indvars.iv.unr, %.prol.loopexit ] ; 6 uses
-  %i.w = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %indvars.iv ; 2 uses
-  %i.x = load i32, ptr %i.w, align 4, !tbaa !36
+  %indvars.iv = phi i64 [ %indvars.iv.3, %.lr.ph.new ], [ %indvars.iv.unr, %.prol.loopexit ] ; 5 uses
+  %i.w = getelementptr [4 x i8], ptr %.pre, i64 %indvars.iv
+  %3 = getelementptr i8, ptr %i.w, i64 -4         ; 2 uses
+  %i.x = load i32, ptr %3, align 4, !tbaa !36
   %i.y = zext i32 %i.x to i64
   %i.z = getelementptr inbounds nuw i8, ptr %.pre102, i64 %i.y
   store i8 0, ptr %i.z, align 1, !tbaa !89
-  store i32 %.0.i.i, ptr %i.w, align 4, !tbaa !36
+  store i32 %.0.i.i, ptr %3, align 4, !tbaa !36
   %i.aa = getelementptr [4 x i8], ptr %.pre, i64 %indvars.iv
-  %i.ab = getelementptr i8, ptr %i.aa, i64 -4     ; 2 uses
+  %i.ab = getelementptr i8, ptr %i.aa, i64 -8     ; 2 uses
   %i.ac = load i32, ptr %i.ab, align 4, !tbaa !36
   %i.ad = zext i32 %i.ac to i64
   %i.ae = getelementptr inbounds nuw i8, ptr %.pre102, i64 %i.ad
   store i8 0, ptr %i.ae, align 1, !tbaa !89
   store i32 %.0.i.i, ptr %i.ab, align 4, !tbaa !36
   %i.af = getelementptr [4 x i8], ptr %.pre, i64 %indvars.iv
-  %i.ag = getelementptr i8, ptr %i.af, i64 -8     ; 2 uses
+  %i.ag = getelementptr i8, ptr %i.af, i64 -12    ; 2 uses
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !36
   %i.ai = zext i32 %i.ah to i64
   %i.aj = getelementptr inbounds nuw i8, ptr %.pre102, i64 %i.ai
   store i8 0, ptr %i.aj, align 1, !tbaa !89
   store i32 %.0.i.i, ptr %i.ag, align 4, !tbaa !36
-  %2 = getelementptr [4 x i8], ptr %.pre, i64 %indvars.iv
-  %3 = getelementptr i8, ptr %2, i64 -12          ; 2 uses
-  %i.ak = load i32, ptr %3, align 4, !tbaa !36
+  %indvars.iv.3 = add nsw i64 %indvars.iv, -4     ; 2 uses
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %.pre, i64 %indvars.iv.3 ; 2 uses
+  %i.ak = load i32, ptr %4, align 4, !tbaa !36
   %i.al = zext i32 %i.ak to i64
   %i.am = getelementptr inbounds nuw i8, ptr %.pre102, i64 %i.al
   store i8 0, ptr %i.am, align 1, !tbaa !89
-  store i32 %.0.i.i, ptr %3, align 4, !tbaa !36
-  %indvars.iv.next.3 = add nsw i64 %indvars.iv, -4
-  %i.an = icmp sgt i64 %indvars.iv, 4
+  store i32 %.0.i.i, ptr %4, align 4, !tbaa !36
+  %i.an = icmp sgt i64 %indvars.iv, 5
   br i1 %i.an, label %.lr.ph.new, label %._crit_edge.loopexit, !llvm.loop !140
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph.new, %.prol.loopexit

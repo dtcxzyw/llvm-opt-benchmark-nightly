@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %trace_megasas_dcmd_
   %.val = load i32, ptr %i.w, align 16
   %i.x = trunc i32 %.val to i1
   %i.y = tail call i32 @llvm.umin.i32(i32 %i.v, i32 64)
-  %spec.store.select = select i1 %i.x, i32 0, i32 %i.y ; 5 uses
+  %spec.store.select = select i1 %i.x, i32 0, i32 %i.y ; 6 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 266216
   %.05065 = load ptr, ptr %i.z, align 8           ; 3 uses
   %.not66 = icmp eq ptr %.05065, null
@@ -213,8 +213,9 @@ bb.i:                                             ; preds = %trace_megasas_dcmd_
 
 .lr.ph:                                           ; preds = %bb.i
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 11
-  %i.ab = zext nneg i32 %spec.store.select to i64 ; 2 uses
-  %3 = add nuw nsw i64 %i.ab, 11                  ; 2 uses
+  %narrow = add nuw nsw i32 %spec.store.select, 11
+  %i.ab = zext nneg i32 %narrow to i64            ; 2 uses
+  %wide.trip.count = zext nneg i32 %spec.store.select to i64
   %i.ac = getelementptr inbounds nuw i8, ptr %.05065, i64 16
   %i.ad = load ptr, ptr %i.ac, align 8
   %i.ae = tail call ptr @object_dynamic_cast_assert(ptr noundef %i.ad, ptr noundef nonnull @.str.63, ptr noundef nonnull @.str.64, i32 noundef 68, ptr noundef nonnull @__func__.SCSI_DEVICE) #16
@@ -225,7 +226,7 @@ bb.j:                                             ; preds = %.lr.ph83
   %i.af = getelementptr inbounds nuw i8, ptr %.050, i64 16
   %i.ag = load ptr, ptr %i.af, align 8
   %i.ah = tail call ptr @object_dynamic_cast_assert(ptr noundef %i.ag, ptr noundef nonnull @.str.63, ptr noundef nonnull @.str.64, i32 noundef 68, ptr noundef nonnull @__func__.SCSI_DEVICE) #16
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.ab
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph83, !llvm.loop !31
 
 .lr.ph83:                                         ; preds = %.lr.ph, %bb.j
@@ -251,7 +252,7 @@ bb.j:                                             ; preds = %.lr.ph83
 
 ._crit_edge:                                      ; preds = %bb.j, %.lr.ph, %._crit_edge.loopexit.split.loop.exit76, %bb.i
   %.046.lcssa = phi i32 [ 0, %bb.i ], [ %indvars.le, %._crit_edge.loopexit.split.loop.exit76 ], [ %spec.store.select, %.lr.ph ], [ %spec.store.select, %bb.j ] ; 2 uses
-  %.045.lcssa = phi i64 [ 11, %bb.i ], [ %i.an, %._crit_edge.loopexit.split.loop.exit76 ], [ %3, %.lr.ph ], [ %3, %bb.j ] ; 3 uses
+  %.045.lcssa = phi i64 [ 11, %bb.i ], [ %i.an, %._crit_edge.loopexit.split.loop.exit76 ], [ %i.ab, %.lr.ph ], [ %i.ab, %bb.j ] ; 3 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %2, i64 4
   store i32 %.046.lcssa, ptr %i.ap, align 4
   %i.aq = trunc i64 %.045.lcssa to i32

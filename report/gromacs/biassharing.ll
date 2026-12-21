@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph219, %_ZNSt6v
 bb.c:                                             ; preds = %bb.b
   %i.t = load ptr, ptr %3, align 8, !tbaa !57
   %i.u = getelementptr inbounds nuw [4 x i8], ptr %i.t, i64 %indvars.iv257
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !30   ; 8 uses
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !30   ; 9 uses
   %i.w = icmp eq i32 %i.v, 1
   br i1 %i.w, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %bb.d
 
@@ -254,9 +254,10 @@ bb.e:                                             ; preds = %_ZNSt6vectorIiSaIiE
 
 .lr.ph:                                           ; preds = %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i, %bb.e
   %i.av = load i32, ptr %i.ae, align 4, !tbaa !30
-  %i.aw = zext nneg i32 %i.v to i64               ; 6 uses
+  %i.aw = zext nneg i32 %i.v to i64               ; 5 uses
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %i.aw
-  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %i.aw
+  %14 = zext nneg i32 %i.v to i64
+  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %14
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.n

@@ -205,10 +205,15 @@ bb.bk:                                            ; preds = %bb.bj, %.lr.ph190.i
   %i.oz = getelementptr inbounds nuw i8, ptr %i.b, i64 604
   %i.pa = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   %wide.trip.count232.i.i = zext i32 %i.ox to i64
+  %3 = sext i32 %.0135.lcssa270.i.i to i64
   br label %bb.bo
 
-.preheader170.i.i:                                ; preds = %.critedge.i.i, %.loopexit172.i.i
-  %.0144.lcssa.i.i = phi i32 [ %.0135.lcssa270.i.i, %.loopexit172.i.i ], [ %.3147.i.i, %.critedge.i.i ] ; 4 uses
+.preheader170.i.loopexit.i:                       ; preds = %.critedge.i.i
+  %.3147.i.le.i = trunc nsw i64 %.3147.in.i.i to i32
+  br label %.preheader170.i.i
+
+.preheader170.i.i:                                ; preds = %.preheader170.i.loopexit.i, %.loopexit172.i.i
+  %.0144.lcssa.i.i = phi i32 [ %.0135.lcssa270.i.i, %.loopexit172.i.i ], [ %.3147.i.le.i, %.preheader170.i.loopexit.i ] ; 4 uses
   br i1 %.0139.lcssa269.i.i, label %.preheader.i164.i, label %.preheader169.lr.ph.i.i
 
 .preheader169.lr.ph.i.i:                          ; preds = %.preheader170.i.i
@@ -273,16 +278,15 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bl, %.pr
 
 bb.bo:                                            ; preds = %.critedge.i.i, %.lr.ph199.i.i
   %indvars.iv228.i.i = phi i64 [ 1, %.lr.ph199.i.i ], [ %indvars.iv.next229.i.i, %.critedge.i.i ] ; 2 uses
-  %.0144196.i.i = phi i32 [ %.0135.lcssa270.i.i, %.lr.ph199.i.i ], [ %.3147.i.i, %.critedge.i.i ]
+  %.0144196.i.i = phi i64 [ %3, %.lr.ph199.i.i ], [ %.3147.in.i.i, %.critedge.i.i ] ; 2 uses
   %i.pt = getelementptr inbounds nuw [4 x i8], ptr %i.oz, i64 %indvars.iv228.i.i
   %i.pu = load i32, ptr %i.pt, align 4, !tbaa !44
   %i.pv = and i32 %i.pu, 65535
-  %3 = zext i32 %.0144196.i.i to i64              ; 2 uses
-  %umax.i.i = tail call i64 @llvm.umax.i64(i64 %3, i64 64)
+  %umax.i.i = tail call i64 @llvm.umax.i64(i64 %.0144196.i.i, i64 64)
   br label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bu, %bb.bo
-  %indvars.iv223.i.i = phi i64 [ %indvars.iv.next224.i.i, %bb.bu ], [ %3, %bb.bo ] ; 6 uses
+  %indvars.iv223.i.i = phi i64 [ %indvars.iv.next224.i.i, %bb.bu ], [ %.0144196.i.i, %bb.bo ] ; 6 uses
   %.0131.i.i = phi i32 [ %i.qo, %bb.bu ], [ %i.pv, %bb.bo ] ; 4 uses
   %i.pw = icmp samesign ult i32 %.0131.i.i, 32768
   br i1 %i.pw, label %.critedge.i.i, label %bb.bq
@@ -331,11 +335,10 @@ bb.bu:                                            ; preds = %bb.bs
   br i1 %i.qp, label %.critedge.i.i, label %bb.bp
 
 .critedge.i.i:                                    ; preds = %bb.bu, %bb.br, %bb.bq, %bb.bp
-  %.3147.in.i.i = phi i64 [ %indvars.iv223.i.i, %bb.bp ], [ %indvars.iv223.i.i, %bb.bq ], [ %indvars.iv223.i.i, %bb.br ], [ %indvars.iv.next224.i.i, %bb.bu ]
-  %.3147.i.i = trunc i64 %.3147.in.i.i to i32     ; 2 uses
+  %.3147.in.i.i = phi i64 [ %indvars.iv223.i.i, %bb.bp ], [ %indvars.iv223.i.i, %bb.bq ], [ %indvars.iv223.i.i, %bb.br ], [ %indvars.iv.next224.i.i, %bb.bu ] ; 2 uses
   %indvars.iv.next229.i.i = add nuw nsw i64 %indvars.iv228.i.i, 1 ; 2 uses
   %exitcond233.not.i.i = icmp eq i64 %indvars.iv.next229.i.i, %wide.trip.count232.i.i
-  br i1 %exitcond233.not.i.i, label %.preheader170.i.i, label %bb.bo, !llvm.loop !75
+  br i1 %exitcond233.not.i.i, label %.preheader170.i.loopexit.i, label %bb.bo, !llvm.loop !75
 
 .preheader.i164.i:                                ; preds = %..loopexit_crit_edge.us.i.i, %.preheader170.i.i
   %.not212.i.i = icmp eq i32 %.0144.lcssa.i.i, 0

@@ -205,10 +205,9 @@ b2RecGrowFrameHits.exit:                          ; preds = %b2RecGrowFrameQueri
   tail call void @llvm.assume(i1 %lcmp.mod38)
   %i.au = load ptr, ptr %i.ab, align 8, !tbaa !89
   %i.av = load i32, ptr %i.x, align 8, !tbaa !99
-  %4 = trunc nuw nsw i64 %indvars.iv.epil.init to i32
-  %5 = add nsw i32 %i.av, %4
-  %6 = sext i32 %5 to i64
-  %i.aw = getelementptr inbounds [60 x i8], ptr %i.au, i64 %6
+  %4 = sext i32 %i.av to i64
+  %5 = getelementptr [60 x i8], ptr %i.au, i64 %indvars.iv.epil.init
+  %i.aw = getelementptr [60 x i8], ptr %5, i64 %4
   %i.ax = getelementptr inbounds nuw [60 x i8], ptr %2, i64 %indvars.iv.epil.init
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.aw, ptr noundef nonnull align 4 dereferenceable(60) %i.ax, i64 60, i1 false), !tbaa.struct !431
   br label %._crit_edge
@@ -227,19 +226,17 @@ b2RecGrowFrameHits.exit:                          ; preds = %b2RecGrowFrameQueri
   %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.1, %.lr.ph ]
   %i.bc = load ptr, ptr %i.ab, align 8, !tbaa !89
   %i.bd = load i32, ptr %i.x, align 8, !tbaa !99
-  %7 = trunc nuw nsw i64 %indvars.iv to i32
-  %8 = add nsw i32 %i.bd, %7
-  %9 = sext i32 %8 to i64
-  %i.be = getelementptr inbounds [60 x i8], ptr %i.bc, i64 %9
+  %6 = sext i32 %i.bd to i64
+  %7 = getelementptr [60 x i8], ptr %i.bc, i64 %indvars.iv
+  %i.be = getelementptr [60 x i8], ptr %7, i64 %6
   %i.bf = getelementptr inbounds nuw [60 x i8], ptr %2, i64 %indvars.iv
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.be, ptr noundef nonnull align 4 dereferenceable(60) %i.bf, i64 60, i1 false), !tbaa.struct !431
   %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 2 uses
   %i.bg = load ptr, ptr %i.ab, align 8, !tbaa !89
   %i.bh = load i32, ptr %i.x, align 8, !tbaa !99
-  %10 = trunc nuw nsw i64 %indvars.iv.next to i32
-  %11 = add nsw i32 %i.bh, %10
-  %12 = sext i32 %11 to i64
-  %i.bi = getelementptr inbounds [60 x i8], ptr %i.bg, i64 %12
+  %8 = sext i32 %i.bh to i64
+  %9 = getelementptr [60 x i8], ptr %i.bg, i64 %indvars.iv.next
+  %i.bi = getelementptr [60 x i8], ptr %9, i64 %8
   %i.bj = getelementptr inbounds nuw [60 x i8], ptr %2, i64 %indvars.iv.next
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(60) %i.bi, ptr noundef nonnull align 4 dereferenceable(60) %i.bj, i64 60, i1 false), !tbaa.struct !431
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses

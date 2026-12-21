@@ -205,8 +205,8 @@ bb.a:
   %i.b = and i32 %i.a, 1
   %.not = icmp eq i32 %i.b, 0
   %i.c = select i1 %.not, i32 15, i32 7           ; 6 uses
-  %i.d = add i32 %4, -1                           ; 11 uses
-  %i.e = add i32 %5, -1                           ; 12 uses
+  %i.d = add i32 %4, -1                           ; 12 uses
+  %i.e = add i32 %5, -1                           ; 13 uses
   %i.f = icmp slt i32 %i.d, %i.c
   %i.g = select i1 %i.f, i64 64, i64 0
   %i.h = icmp slt i32 %i.e, %i.c
@@ -380,7 +380,7 @@ bb.p:                                             ; preds = %pcmp_val.exit149.us
 .lr.ph294:                                        ; preds = %.preheader
   %i.bp = and i8 %3, 3                            ; 2 uses
   %i.bq = icmp sgt i32 %i.e, -1
-  %6 = zext i32 %i.e to i64                       ; 13 uses
+  %6 = sext i32 %i.e to i64                       ; 13 uses
   %i.br = zext nneg i32 %i.d to i64
   %i.bs = add nuw nsw i64 %6, 1                   ; 8 uses
   %min.iters.check501 = icmp ult i32 %i.e, 7      ; 4 uses
@@ -680,7 +680,7 @@ bb.v:                                             ; preds = %bb.a
   %i.ft = sub i32 %i.c, %i.fs
   %notmask = shl nsw i32 -1, %i.ft
   %i.fu = xor i32 %notmask, -1
-  %i.fv = tail call i32 @llvm.smin.i32(i32 %i.d, i32 %i.e) ; 3 uses
+  %i.fv = tail call i32 @llvm.smin.i32(i32 %i.d, i32 %i.e) ; 2 uses
   %i.fw = sub i32 %i.fs, %i.fv
   %i.fx = shl i32 %i.fu, %i.fw                    ; 2 uses
   %i.fy = icmp sgt i32 %i.fv, -1
@@ -688,11 +688,12 @@ bb.v:                                             ; preds = %bb.a
 
 .lr.ph233:                                        ; preds = %bb.v
   %i.fz = and i8 %3, 3
-  %7 = zext nneg i32 %i.fv to i64
+  %7 = tail call i32 @llvm.smin.i32(i32 %i.e, i32 %i.d)
+  %smin336 = sext i32 %7 to i64
   br label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph233, %pcmp_val.exit155
-  %indvars.iv336 = phi i64 [ %7, %.lr.ph233 ], [ %indvars.iv.next337, %pcmp_val.exit155 ] ; 10 uses
+  %indvars.iv336 = phi i64 [ %smin336, %.lr.ph233 ], [ %indvars.iv.next337, %pcmp_val.exit155 ] ; 10 uses
   %.4231 = phi i32 [ %i.fx, %.lr.ph233 ], [ %i.hb, %pcmp_val.exit155 ]
   %i.ga = shl i32 %.4231, 1
   switch i8 %i.fz, label %.unreachabledefault389 [

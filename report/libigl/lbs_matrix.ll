@@ -78,7 +78,7 @@ bb.a:
   %i.h = trunc i64 %i.g to i32                    ; 2 uses
   %i.i = shl i64 %i.e, 32                         ; 2 uses
   %i.j = ashr exact i64 %i.i, 32                  ; 3 uses
-  %i.k = add nsw i32 %i.c, 1                      ; 2 uses
+  %i.k = add nsw i32 %i.c, 1                      ; 3 uses
   %i.l = mul nsw i32 %i.k, %i.h                   ; 2 uses
   %i.m = sext i32 %i.l to i64                     ; 3 uses
   %i.n = icmp eq i64 %i.i, 0
@@ -117,8 +117,9 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
 
 .lr.ph.preheader:                                 ; preds = %.lr.ph88
   %i.ac = and i64 %.fr90, 2147483647
-  %i.ad = zext nneg i32 %i.k to i64               ; 6 uses
+  %i.ad = zext nneg i32 %i.k to i64               ; 5 uses
   %wide.trip.count100 = and i64 %i.g, 2147483647
+  %wide.trip.count = zext nneg i32 %i.k to i64
   %i.ae = shl nuw nsw i64 %i.ad, 3
   %i.af = shl nuw nsw i64 %i.ad, 3
   %i.ag = shl nuw nsw i64 %i.ad, 3
@@ -521,7 +522,7 @@ middle.block158:                                  ; preds = %vector.body153
 
 _ZN5Eigen5BlockINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEaSINS_13CwiseBinaryOpINS_8internal17scalar_product_opIddEEKNS1_IdLin1ELi1ELi0ELin1ELi1EEEKNS0_IKS2_Lin1ELi1ELb1EEEEEEERS3_RKNS_9DenseBaseIT_EE.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i, %.lr.ph48.i.i.i.i.i.i.i.i, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.i, %middle.block174, %middle.block158, %middle.block, %bb.h, %.preheader.i.i.i.i.i.i.i.i, %._crit_edge.i.i.i.i.i.i.i.i.i.i
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.ad
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge, label %bb.d, !llvm.loop !74
 }
 
@@ -537,7 +538,7 @@ declare i32 @__gxx_personality_v0(...)
 define dso_local void @_ZN3igl17lbs_matrix_columnERKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEES4_RNS0_12SparseMatrixIdLi0EiEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1, ptr noundef nonnull align 8 dereferenceable(72) %2) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 3 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !13   ; 8 uses
   %i.e = trunc i64 %i.d to i32
@@ -567,8 +568,9 @@ bb.a:
 .preheader50.us.preheader:                        ; preds = %.preheader50.lr.ph
   %i.t = and i64 %i.d, 2147483647
   %i.u = add nuw nsw i64 %i.d, 1
-  %i.v = and i64 %i.b, 2147483647                 ; 2 uses
+  %i.v = and i64 %i.b, 2147483647
   %wide.trip.count78 = and i64 %i.d, 2147483647
+  %wide.trip.count73 = and i64 %i.b, 2147483647
   %wide.trip.count68 = and i64 %i.g, 2147483647
   %wide.trip.count = and i64 %i.u, 4294967295
   br label %.preheader50.us
@@ -629,7 +631,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 ._crit_edge54.us:                                 ; preds = %._crit_edge.us
   %indvars.iv.next71 = add nuw nsw i64 %indvars.iv70, 1 ; 2 uses
-  %exitcond74.not = icmp eq i64 %indvars.iv.next71, %i.v
+  %exitcond74.not = icmp eq i64 %indvars.iv.next71, %wide.trip.count73
   br i1 %exitcond74.not, label %._crit_edge56.us, label %.preheader49.us, !llvm.loop !85
 
 ._crit_edge56.us:                                 ; preds = %._crit_edge54.us
@@ -1032,7 +1034,7 @@ bb.d:                                             ; preds = %bb.a, %._crit_edge
 define dso_local void @_ZN3igl17lbs_matrix_columnERKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEES4_RS2_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1, ptr noundef nonnull align 8 dereferenceable(24) %2) local_unnamed_addr #2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 3 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 4 uses
   %i.c = trunc i64 %i.b to i32
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = load i64, ptr %i.d, align 8, !tbaa !13   ; 8 uses
@@ -1085,8 +1087,9 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE6resizeEll.exi
   %i.ad = load i64, ptr %i.y, align 8, !tbaa !14
   %i.ae = and i64 %i.e, 2147483647
   %i.af = add nuw nsw i64 %i.e, 1
-  %i.ag = and i64 %i.b, 2147483647                ; 2 uses
+  %i.ag = and i64 %i.b, 2147483647
   %wide.trip.count77 = and i64 %i.e, 2147483647
+  %wide.trip.count72 = and i64 %i.b, 2147483647
   %wide.trip.count67 = and i64 %i.h, 2147483647
   %wide.trip.count = and i64 %i.af, 4294967295
   br label %.preheader49.us
@@ -1147,7 +1150,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 ._crit_edge53.us:                                 ; preds = %._crit_edge.us
   %indvars.iv.next70 = add nuw nsw i64 %indvars.iv69, 1 ; 2 uses
-  %exitcond73.not = icmp eq i64 %indvars.iv.next70, %i.ag
+  %exitcond73.not = icmp eq i64 %indvars.iv.next70, %wide.trip.count72
   br i1 %exitcond73.not, label %._crit_edge55.us, label %.preheader48.us, !llvm.loop !110
 
 ._crit_edge55.us:                                 ; preds = %._crit_edge53.us
@@ -1163,7 +1166,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 define dso_local void @_ZN3igl17lbs_matrix_columnERKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEES4_RKNS1_IiLin1ELin1ELi0ELin1ELin1EEERNS0_12SparseMatrixIdLi0EiEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %1, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(72) %3) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 3 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !14   ; 4 uses
   %i.c = trunc i64 %i.b to i32
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.e = load i64, ptr %i.d, align 8, !tbaa !13   ; 4 uses
@@ -1355,8 +1358,9 @@ _ZNK5Eigen9DenseBaseINS_6MatrixIiLin1ELin1ELi0ELin1ELin1EEEE8maxCoeffEv.exit: ; 
 
 .preheader52.us.preheader:                        ; preds = %.preheader52.lr.ph
   %i.cb = and i64 %i.e, 2147483647
-  %i.cc = and i64 %i.b, 2147483647                ; 2 uses
+  %i.cc = and i64 %i.b, 2147483647
   %wide.trip.count88 = and i64 %i.e, 2147483647
+  %wide.trip.count83 = and i64 %i.b, 2147483647
   %wide.trip.count78 = and i64 %i.bp, 2147483647
   %wide.trip.count = zext i32 %i.bt to i64
   br label %.preheader52.us
@@ -1431,7 +1435,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 ._crit_edge60.us:                                 ; preds = %._crit_edge.us
   %indvars.iv.next81 = add nuw nsw i64 %indvars.iv80, 1 ; 2 uses
-  %exitcond84.not = icmp eq i64 %indvars.iv.next81, %i.cc
+  %exitcond84.not = icmp eq i64 %indvars.iv.next81, %wide.trip.count83
   br i1 %exitcond84.not, label %._crit_edge62.us, label %.preheader51.us, !llvm.loop !119
 
 ._crit_edge62.us:                                 ; preds = %._crit_edge60.us

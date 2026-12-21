@@ -204,7 +204,7 @@ bb.a:
   br i1 %i.h, label %.preheader.lr.ph, label %._crit_edge100
 
 .preheader.lr.ph:                                 ; preds = %bb.a
-  %i.i = load i32, ptr %0, align 8, !tbaa !23     ; 7 uses
+  %i.i = load i32, ptr %0, align 8, !tbaa !23     ; 8 uses
   %i.j = icmp sgt i32 %i.i, 0
   %i.k = sub nsw i32 0, %i.e
   %i.l = add nsw i32 %i.g, -1
@@ -246,11 +246,12 @@ bb.a:
   br label %.preheader.us
 
 .preheader.us.us109.preheader:                    ; preds = %.preheader.lr.ph.split.us.split
-  %i.ac = zext nneg i32 %i.i to i64               ; 4 uses
+  %i.ac = zext nneg i32 %i.i to i64
   %wide.trip.count136 = zext nneg i32 %i.g to i64
+  %wide.trip.count131 = zext nneg i32 %i.i to i64 ; 3 uses
   %min.iters.check = icmp ult i32 %i.i, 4
-  %n.vec = and i64 %i.ac, 2147483644              ; 3 uses
-  %cmp.n = icmp eq i64 %n.vec, %i.ac
+  %n.vec = and i64 %wide.trip.count131, 2147483644 ; 3 uses
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count131
   br label %.preheader.us.us109
 
 .preheader.us.us109:                              ; preds = %.preheader.us.us109.preheader, %._crit_edge93.split.split.us.us.us
@@ -284,7 +285,7 @@ middle.block:                                     ; preds = %vector.body
   %.sroa.5.0..sroa_idx43.us96.us.us = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   store float 0.000000e+00, ptr %.sroa.5.0..sroa_idx43.us96.us.us, align 4, !tbaa !15
   %indvars.iv.next129 = add nuw nsw i64 %indvars.iv128, 1 ; 2 uses
-  %exitcond132.not = icmp eq i64 %indvars.iv.next129, %i.ac
+  %exitcond132.not = icmp eq i64 %indvars.iv.next129, %wide.trip.count131
   br i1 %exitcond132.not, label %._crit_edge93.split.split.us.us.us, label %.lr.ph84.us.us.us, !llvm.loop !42
 
 ._crit_edge93.split.split.us.us.us:               ; preds = %.lr.ph84.us.us.us, %middle.block

@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %spec.store.select135 = phi i32 [ %spec.store.select134, %bb.b ], [ %spec.store.select, %bb.c ] ; 6 uses
+  %spec.store.select135 = phi i32 [ %spec.store.select134, %bb.b ], [ %spec.store.select, %bb.c ] ; 7 uses
   %i.s = phi ptr [ %i.j, %bb.b ], [ %i.o, %bb.c ] ; 25 uses
   %i.t = phi ptr [ %i.i, %bb.b ], [ %2, %bb.c ]   ; 26 uses
   %.0125 = phi ptr [ %i.m, %bb.b ], [ %i.p, %bb.c ] ; 17 uses
@@ -552,14 +552,15 @@ vector.body:                                      ; preds = %vector.body, %vecto
 
 .preheader139.preheader:                          ; preds = %.preheader140
   %i.jh = zext nneg i32 %1 to i64                 ; 3 uses
-  %i.ji = zext nneg i32 %spec.store.select135 to i64 ; 8 uses
+  %i.ji = zext nneg i32 %spec.store.select135 to i64
   %wide.trip.count186 = zext i32 %i.c to i64      ; 3 uses
-  %i.jj = add nuw nsw i64 %i.ji, %wide.trip.count186
+  %wide.trip.count181 = zext nneg i32 %spec.store.select135 to i64 ; 7 uses
+  %i.jj = add nuw nsw i64 %wide.trip.count181, %wide.trip.count186
   %i.jk = shl nuw nsw i64 %i.jj, 2
   %i.jl = add nsw i64 %i.jk, -4                   ; 2 uses
   %scevgep = getelementptr i8, ptr %i.s, i64 %i.jl ; 2 uses
   %scevgep272 = getelementptr i8, ptr %i.t, i64 %i.jl ; 2 uses
-  %i.jm = mul nuw nsw i64 %i.ji, %wide.trip.count186
+  %i.jm = mul nuw nsw i64 %wide.trip.count181, %wide.trip.count186
   %i.jn = shl i64 %i.jm, 2                        ; 2 uses
   %scevgep273 = getelementptr i8, ptr %.0124, i64 %i.jn ; 3 uses
   %scevgep274 = getelementptr i8, ptr %.0125, i64 %i.jn ; 3 uses
@@ -585,7 +586,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %bound1294 = icmp ult ptr %i.s, %scevgep273
   %found.conflict295 = and i1 %bound0293, %bound1294
   %conflict.rdx296 = or i1 %conflict.rdx292, %found.conflict295
-  %n.vec298 = and i64 %i.ji, 2147483640           ; 9 uses
+  %n.vec298 = and i64 %wide.trip.count181, 2147483640 ; 9 uses
   %i.jo = icmp eq i64 %n.vec298, 8
   %i.jp = icmp eq i64 %n.vec298, 16
   %i.jq = icmp eq i64 %n.vec298, 24
@@ -593,10 +594,10 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.js = icmp eq i64 %n.vec298, 40
   %i.jt = icmp eq i64 %n.vec298, 48
   %i.ju = icmp eq i64 %n.vec298, 56
-  %cmp.n307 = icmp eq i64 %n.vec298, %i.ji
-  %xtraiter342 = and i64 %i.ji, 1
+  %cmp.n307 = icmp eq i64 %n.vec298, %wide.trip.count181
+  %xtraiter342 = and i64 %wide.trip.count181, 1
   %lcmp.mod343.not = icmp eq i64 %xtraiter342, 0
-  %i.jv = add nsw i64 %i.ji, -1
+  %i.jv = add nsw i64 %wide.trip.count181, -1
   br label %.preheader139
 
 scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
@@ -985,7 +986,7 @@ scalar.ph275:                                     ; preds = %scalar.ph275.prol.l
   %i.px = getelementptr inbounds nuw [4 x i8], ptr %.0124, i64 %i.pt
   store float %i.pw, ptr %i.px, align 4, !tbaa !17
   %indvars.iv.next179.1 = add nuw nsw i64 %indvars.iv178, 2 ; 2 uses
-  %exitcond182.not.1 = icmp eq i64 %indvars.iv.next179.1, %i.ji
+  %exitcond182.not.1 = icmp eq i64 %indvars.iv.next179.1, %wide.trip.count181
   br i1 %exitcond182.not.1, label %._crit_edge, label %scalar.ph275, !llvm.loop !142
 
 ._crit_edge:                                      ; preds = %scalar.ph275.prol.loopexit, %scalar.ph275, %middle.block306

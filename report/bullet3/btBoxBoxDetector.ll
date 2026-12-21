@@ -205,34 +205,36 @@ bb.bl:                                            ; preds = %bb.bk, %bb.bj
 
 bb.bm:                                            ; preds = %bb.bl
   %i.zc = fcmp ogt float %i.za, %i.yy             ; 2 uses
-  %. = select i1 %i.zc, i64 1, i64 2
+  %. = select i1 %i.zc, i32 1, i32 2
   %.761 = select i1 %i.zc, i32 2, i32 1
   br label %.loopexit982
 
 bb.bn:                                            ; preds = %bb.bl
   %i.zd = fcmp ogt float %i.yz, %i.yy             ; 3 uses
-  %.762 = select i1 %i.zd, i64 0, i64 2
+  %.762 = select i1 %i.zd, i32 0, i32 2
   %.764 = select i1 %i.zd, i32 2, i32 1
   %i.ze = zext i1 %i.zd to i64
   br label %.loopexit982
 
 .loopexit982:                                     ; preds = %bb.bn, %bb.bm
-  %.0658 = phi i64 [ %., %bb.bm ], [ %.762, %bb.bn ] ; 5 uses
+  %.0658 = phi i32 [ %., %bb.bm ], [ %.762, %bb.bn ] ; 2 uses
   %.0657 = phi i64 [ 0, %bb.bm ], [ %i.ze, %bb.bn ] ; 5 uses
   %.0656 = phi i32 [ %.761, %bb.bm ], [ %.764, %bb.bn ] ; 2 uses
-  %i.zf = getelementptr inbounds nuw [4 x i8], ptr %18, i64 %.0658
+  %27 = zext nneg i32 %.0658 to i64               ; 2 uses
+  %i.zf = getelementptr inbounds nuw [4 x i8], ptr %18, i64 %27
   %i.zg = load float, ptr %i.zf, align 4, !tbaa !18
   %i.zh = fcmp olt float %i.zg, 0.000000e+00
-  %i.zi = getelementptr inbounds nuw [4 x i8], ptr %.0659965, i64 %.0658
+  %i.zi = getelementptr inbounds nuw [4 x i8], ptr %.0659965, i64 %27
   %i.zj = load float, ptr %i.zi, align 4, !tbaa !18 ; 2 uses
   %i.zk = fneg float %i.zj
   %.sink1133 = select i1 %i.zh, float %i.zj, float %i.zk ; 2 uses
-  %i.zl = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %.0658
+  %28 = zext nneg i32 %.0658 to i64               ; 3 uses
+  %i.zl = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %28
   %i.zm = load float, ptr %i.zl, align 4, !tbaa !18
   %i.zn = load <2 x float>, ptr %.0661961, align 4, !tbaa !18
   %i.zo = load <2 x float>, ptr %.0662959, align 4, !tbaa !18
   %i.zp = fsub <2 x float> %i.zn, %i.zo
-  %i.zq = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %.0658
+  %i.zq = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %28
   %i.zr = getelementptr inbounds nuw i8, ptr %i.zq, i64 16
   %i.zs = load float, ptr %i.zr, align 4, !tbaa !18
   %i.zt = insertelement <2 x float> poison, float %.sink1133, i64 0
@@ -245,7 +247,7 @@ bb.bn:                                            ; preds = %bb.bl
   %i.aaa = getelementptr inbounds nuw i8, ptr %.0662959, i64 8
   %i.aab = load float, ptr %i.aaa, align 4, !tbaa !18
   %i.aac = fsub float %i.zz, %i.aab
-  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %.0658
+  %i.aad = getelementptr inbounds nuw [4 x i8], ptr %.0663957, i64 %28
   %i.aae = getelementptr inbounds nuw i8, ptr %i.aad, i64 32
   %i.aaf = load float, ptr %i.aae, align 4, !tbaa !18
   %i.aag = tail call float @llvm.fmuladd.f32(float %.sink1133, float %i.aaf, float %i.aac) ; 2 uses

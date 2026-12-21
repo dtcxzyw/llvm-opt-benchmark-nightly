@@ -206,12 +206,12 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not, label %.critedge.thread146, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.r = tail call fastcc noundef i32 @_ZN5boost8charconv6detail3ryuL22generic_to_chars_fixedENS2_20floating_decimal_128EPcli(ptr noundef nonnull byval(%"struct.boost::charconv::detail::ryu::floating_decimal_128") align 16 %0, ptr noundef %1, i64 noundef %2, i32 noundef %4) #14 ; 5 uses
+  %i.r = tail call fastcc noundef i32 @_ZN5boost8charconv6detail3ryuL22generic_to_chars_fixedENS2_20floating_decimal_128EPcli(ptr noundef nonnull byval(%"struct.boost::charconv::detail::ryu::floating_decimal_128") align 16 %0, ptr noundef %1, i64 noundef %2, i32 noundef %4) #14 ; 6 uses
   %i.s = icmp sgt i32 %i.r, 0
   br i1 %i.s, label %bb.q, label %_ZN5boost8charconv6detail3ryuL16copy_special_strEPclNS2_20floating_decimal_128E.exit
 
 bb.q:                                             ; preds = %bb.p
-  %i.t = zext nneg i32 %i.r to i64                ; 2 uses
+  %i.t = zext nneg i32 %i.r to i64
   %i.u = getelementptr i8, ptr %1, i64 %i.t
   %i.v = getelementptr i8, ptr %i.u, i64 -1
   %i.w = load i8, ptr %i.v, align 1, !tbaa !20
@@ -220,14 +220,18 @@ bb.q:                                             ; preds = %bb.p
 
 .preheader151.preheader:                          ; preds = %bb.q
   %.not213 = icmp eq i32 %i.r, 1
-  br i1 %.not213, label %_ZN5boost8charconv6detail3ryuL16copy_special_strEPclNS2_20floating_decimal_128E.exit, label %.lr.ph212.a
+  br i1 %.not213, label %_ZN5boost8charconv6detail3ryuL16copy_special_strEPclNS2_20floating_decimal_128E.exit, label %.lr.ph212
+
+.lr.ph212:                                        ; preds = %.preheader151.preheader
+  %5 = zext nneg i32 %i.r to i64
+  br label %.lr.ph212.a
 
 .preheader151:                                    ; preds = %.lr.ph212.a
   %i.y = icmp sgt i64 %indvars.iv211, 2
   br i1 %i.y, label %.lr.ph212.a, label %_ZN5boost8charconv6detail3ryuL16copy_special_strEPclNS2_20floating_decimal_128E.exit, !llvm.loop !31
 
-.lr.ph212.a:                                      ; preds = %.preheader151.preheader, %.preheader151
-  %indvars.iv211 = phi i64 [ %indvars.iv.next, %.preheader151 ], [ %i.t, %.preheader151.preheader ] ; 3 uses
+.lr.ph212.a:                                      ; preds = %.lr.ph212, %.preheader151
+  %indvars.iv211 = phi i64 [ %5, %.lr.ph212 ], [ %indvars.iv.next, %.preheader151 ] ; 3 uses
   %indvars.iv.next = add nsw i64 %indvars.iv211, -1 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 %indvars.iv.next
   %i.aa = load i8, ptr %i.z, align 1, !tbaa !20

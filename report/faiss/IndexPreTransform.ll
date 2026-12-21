@@ -119,37 +119,40 @@ bb.a:
   %i.i = load ptr, ptr %i.f, align 8, !tbaa !29   ; 2 uses
   %i.j = ptrtoint ptr %i.h to i64
   %i.k = ptrtoint ptr %i.i to i64
-  %i.l = sub i64 %i.j, %i.k
-  %3 = lshr i64 %i.l, 3                           ; 2 uses
-  %4 = trunc i64 %3 to i32                        ; 2 uses
-  br i1 %i.e, label %bb.b, label %.loopexit
+  %i.l = sub i64 %i.j, %i.k                       ; 2 uses
+  br i1 %i.e, label %.lr.ph73, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %5 = icmp sgt i32 %4, 0
-  br i1 %5, label %.lr.ph73, label %.loopexit
+  %3 = lshr exact i64 %i.l, 3
+  %4 = trunc i64 %3 to i32
+  br label %.loopexit
 
-.lr.ph73:                                         ; preds = %bb.b
-  %6 = and i64 %3, 2147483647
-  br label %bb.d
+.lr.ph73:                                         ; preds = %bb.a
+  %5 = shl i64 %i.l, 29
+  %6 = ashr i64 %5, 32                            ; 2 uses
+  %7 = icmp sgt i64 %6, 0
+  br i1 %7, label %bb.d, label %.loopexit
 
 bb.c:                                             ; preds = %bb.d
-  %i.m = icmp sgt i32 %8, 0
+  %i.m = icmp sgt i64 %indvars.iv71, 1
   br i1 %i.m, label %bb.d, label %.loopexit, !llvm.loop !78
 
 bb.d:                                             ; preds = %.lr.ph73, %bb.c
-  %indvars.iv71 = phi i64 [ %6, %.lr.ph73 ], [ %indvars.iv.next, %bb.c ]
+  %indvars.iv71 = phi i64 [ %indvars.iv.next, %bb.c ], [ %6, %.lr.ph73 ] ; 2 uses
   %indvars.iv.next = add nsw i64 %indvars.iv71, -1 ; 3 uses
-  %7 = and i64 %indvars.iv.next, 4294967295
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %7
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %indvars.iv.next
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !32
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load i8, ptr %i.p, align 8, !tbaa !34, !range !26, !noundef !27
   %i.r = trunc nuw i8 %i.q to i1
-  %8 = trunc i64 %indvars.iv.next to i32          ; 2 uses
-  br i1 %i.r, label %bb.c, label %.loopexit, !llvm.loop !78
+  br i1 %i.r, label %bb.c, label %.loopexit.loopexit.split.loop.exit, !llvm.loop !78
 
-.loopexit:                                        ; preds = %bb.c, %bb.d, %bb.b, %bb.a
-  %.1 = phi i32 [ 0, %bb.b ], [ %4, %bb.a ], [ 0, %bb.c ], [ %8, %bb.d ] ; 3 uses
+.loopexit.loopexit.split.loop.exit:               ; preds = %bb.d
+  %8 = trunc nuw nsw i64 %indvars.iv.next to i32
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %bb.c, %.lr.ph73, %.loopexit.loopexit.split.loop.exit, %bb.b
+  %.1 = phi i32 [ %4, %bb.b ], [ %8, %.loopexit.loopexit.split.loop.exit ], [ 0, %.lr.ph73 ], [ 0, %bb.c ] ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   %i.t = load i8, ptr %i.s, align 8, !tbaa !35, !range !26, !noundef !27
   %i.u = trunc nuw i8 %i.t to i1

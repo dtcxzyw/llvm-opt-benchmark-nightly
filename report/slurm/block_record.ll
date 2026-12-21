@@ -202,22 +202,25 @@ bb.bb:                                            ; preds = %.lr.ph143, %bb.ba
   %i.gf = phi i16 [ %.pre, %.preheader.lr.ph ], [ %i.il, %._crit_edge149 ] ; 2 uses
   %indvars.iv175 = phi i64 [ 0, %.preheader.lr.ph ], [ %indvars.iv.next176, %._crit_edge149 ] ; 6 uses
   %.084152 = phi i32 [ %i.gb, %.preheader.lr.ph ], [ %.1.lcssa, %._crit_edge149 ] ; 2 uses
-  %indvars177 = trunc i64 %indvars.iv175 to i32   ; 2 uses
   %i.gg = icmp ugt i16 %i.gf, 1
-  br i1 %i.gg, label %.lr.ph148.a, label %._crit_edge149
+  br i1 %i.gg, label %.lr.ph148, label %._crit_edge149
 
-.lr.ph148.a:                                      ; preds = %.preheader, %bb.bi
-  %indvars.iv172 = phi i64 [ %indvars.iv.next173, %bb.bi ], [ 1, %.preheader ] ; 6 uses
-  %.1147 = phi i32 [ %.3, %bb.bi ], [ %.084152, %.preheader ] ; 7 uses
+.lr.ph148:                                        ; preds = %.preheader
+  %1 = trunc nuw nsw i64 %indvars.iv175 to i32    ; 2 uses
+  br label %.lr.ph148.a
+
+.lr.ph148.a:                                      ; preds = %.lr.ph148, %bb.bi
+  %indvars.iv172 = phi i64 [ 1, %.lr.ph148 ], [ %indvars.iv.next173, %bb.bi ] ; 6 uses
+  %.1147 = phi i32 [ %.084152, %.lr.ph148 ], [ %.3, %bb.bi ] ; 7 uses
   %i.gh = getelementptr inbounds nuw [4 x i8], ptr %i.gd, i64 %indvars.iv172 ; 2 uses
   %i.gi = load i32, ptr %i.gh, align 4            ; 2 uses
-  %i.gj = urem i32 %indvars177, %i.gi
+  %i.gj = urem i32 %1, %i.gi
   %.not111 = icmp eq i32 %i.gj, 0
   br i1 %.not111, label %bb.bc, label %bb.bg
 
 bb.bc:                                            ; preds = %.lr.ph148.a
   %i.gk = load i32, ptr %i.cd, align 8
-  %i.gl = sub nsw i32 %i.gk, %indvars177          ; 2 uses
+  %i.gl = sub nsw i32 %i.gk, %1                   ; 2 uses
   %i.gm = icmp ugt i32 %i.gi, %i.gl
   br i1 %i.gm, label %bb.bd, label %bb.bf
 

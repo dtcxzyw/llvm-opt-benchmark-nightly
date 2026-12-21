@@ -204,6 +204,7 @@ bb.ai:                                            ; preds = %getunicode.exit143
 .lr.ph:                                           ; preds = %bb.ai
   %i.et = sub nsw i32 %.014.i, %i.u
   %i.eu = and i64 %i.t, 255
+  %2 = add nuw nsw i32 %i.ah, 1
   br label %bb.ak
 
 bb.aj:                                            ; preds = %bb.ai
@@ -214,7 +215,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 bb.ak:                                            ; preds = %.lr.ph, %addpair.exit153
   %indvars.iv = phi i64 [ %i.eu, %.lr.ph ], [ %indvars.iv.next, %addpair.exit153 ] ; 5 uses
-  %i.ex = trunc nuw i64 %indvars.iv to i32        ; 2 uses
+  %i.ex = trunc nsw i64 %indvars.iv to i32
   %i.ey = add nsw i32 %i.et, %i.ex                ; 3 uses
   %i.ez = icmp slt i32 %i.ey, 65535
   br i1 %i.ez, label %.preheader.i144, label %addpair.exit153
@@ -264,9 +265,10 @@ bb.an:                                            ; preds = %._crit_edge.i151
   br label %addpair.exit153
 
 addpair.exit153:                                  ; preds = %bb.am, %bb.ak, %._crit_edge.thread.i145
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %.not127.not = icmp sgt i32 %i.ah, %i.ex
-  br i1 %.not127.not, label %bb.ak, label %getunicode.exit163.thread.preheader, !llvm.loop !20
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %lftr.wideiv = trunc i64 %indvars.iv.next to i32
+  %exitcond.not = icmp eq i32 %2, %lftr.wideiv
+  br i1 %exitcond.not, label %getunicode.exit163.thread.preheader, label %bb.ak, !llvm.loop !20
 
 .critedge133:                                     ; preds = %.critedge133.backedge, %.critedge133.preheader
   %.3190 = phi ptr [ %.0187340346, %.critedge133.preheader ], [ %i.gt, %.critedge133.backedge ] ; 8 uses

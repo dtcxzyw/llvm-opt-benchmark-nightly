@@ -205,7 +205,8 @@ bb.a:
 
 .preheader164.lr.ph:                              ; preds = %bb.a
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 5 uses
-  %i.ar = zext nneg i32 %i.a to i64               ; 4 uses
+  %4 = zext nneg i16 %2 to i64
+  %i.ar = zext nneg i32 %i.a to i64               ; 3 uses
   %xtraiter = and i64 %i.ar, 3                    ; 3 uses
   %i.as = icmp ult i16 %2, 4
   %unroll_iter = and i64 %i.ar, 32764
@@ -215,7 +216,7 @@ bb.a:
 
 .preheader164:                                    ; preds = %.preheader164.lr.ph, %._crit_edge
   %indvars.iv194 = phi i64 [ 0, %.preheader164.lr.ph ], [ %indvars.iv.next195, %._crit_edge ] ; 2 uses
-  %i.at = mul nuw nsw i64 %indvars.iv194, %i.ar   ; 5 uses
+  %i.at = mul nuw nsw i64 %indvars.iv194, %4      ; 5 uses
   br i1 %i.as, label %.epil.preheader, label %.preheader164.new
 
 .preheader163:                                    ; preds = %._crit_edge, %bb.a

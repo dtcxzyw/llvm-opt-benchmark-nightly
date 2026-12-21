@@ -98,7 +98,7 @@ bb.j:                                             ; preds = %bb.i
   br label %_ZNSt6vectorIdSaIdEED2Ev.exit331
 
 _ZNKSt6vectorIdSaIdEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.i
-  %i.o = add nuw nsw i32 %11, 1                   ; 8 uses
+  %i.o = add nuw nsw i32 %11, 1                   ; 9 uses
   %i.p = shl nuw nsw i32 %i.o, 2                  ; 3 uses
   %i.q = zext nneg i32 %i.p to i64                ; 14 uses
   %i.r = shl nuw nsw i64 %i.q, 3                  ; 3 uses
@@ -251,20 +251,21 @@ bb.ad:                                            ; preds = %.thread526, %bb.aa
   %i.bg = fdiv double %.sink, %i.bf               ; 3 uses
   %i.bh = shl nuw nsw i32 %i.o, 1
   %i.bi = mul nuw nsw i32 %i.o, 3
-  %i.bj = zext nneg i32 %i.o to i64               ; 9 uses
-  %i.bk = zext nneg i32 %i.bh to i64              ; 2 uses
-  %i.bl = zext nneg i32 %i.bi to i64              ; 3 uses
+  %i.bj = zext nneg i32 %i.o to i64               ; 2 uses
+  %13 = zext nneg i32 %i.bh to i64                ; 2 uses
+  %i.bk = zext nneg i32 %i.bi to i64              ; 3 uses
+  %i.bl = zext nneg i32 %i.o to i64               ; 7 uses
   %min.iters.check = icmp ult i32 %11, 3
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph
-  %i.bm = sub nsw i64 %i.bl, %i.bj
+  %i.bm = sub nsw i64 %i.bk, %i.bl
   %i.bn = and i64 %i.bm, 2305843009213693950
   %diff.check555 = icmp eq i64 %i.bn, 0
   br i1 %diff.check555, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.bj, 32766                   ; 3 uses
+  %n.vec = and i64 %i.bl, 32766                   ; 3 uses
   %broadcast.splatinsert = insertelement <2 x double> poison, double %.0229529, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert557 = insertelement <2 x double> poison, double %i.bg, i64 0
@@ -296,12 +297,12 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.bw = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.bt
   store <2 x double> %i.bv, ptr %i.bw, align 8, !tbaa !14
   %i.bx = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bo, <2 x double> %broadcast.splat558, <2 x double> %broadcast.splat564)
-  %i.by = add nuw nsw i64 %index, %i.bk           ; 2 uses
+  %i.by = add nuw nsw i64 %index, %13             ; 2 uses
   %i.bz = getelementptr inbounds nuw [8 x i8], ptr %i.v, i64 %i.by
   store <2 x double> %i.bx, ptr %i.bz, align 8, !tbaa !14
   %i.ca = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.by
   store <2 x double> %broadcast.splat566, ptr %i.ca, align 8, !tbaa !14
-  %i.cb = add nuw nsw i64 %index, %i.bl           ; 2 uses
+  %i.cb = add nuw nsw i64 %index, %i.bk           ; 2 uses
   %i.cc = getelementptr inbounds nuw [8 x i8], ptr %i.v, i64 %i.cb
   store <2 x double> %broadcast.splat560, ptr %i.cc, align 8, !tbaa !14
   %i.cd = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bp, <2 x double> %broadcast.splat, <2 x double> %broadcast.splat566)
@@ -313,7 +314,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.cf, label %middle.block, label %vector.body, !llvm.loop !25
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %i.bj
+  %cmp.n = icmp eq i64 %n.vec, %i.bl
   br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %.lr.ph, %middle.block
@@ -349,11 +350,11 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.cy = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.cs
   %i.cz = extractelement <2 x double> %i.cw, i64 1
   store double %i.cz, ptr %i.cy, align 8, !tbaa !14
-  %i.da = add nuw nsw i64 %indvars.iv, %i.bk      ; 2 uses
+  %i.da = add nuw nsw i64 %indvars.iv, %13        ; 2 uses
   %i.db = getelementptr inbounds nuw [8 x i8], ptr %i.v, i64 %i.da
   %i.dc = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.da
   store double %5, ptr %i.dc, align 8, !tbaa !14
-  %i.dd = add nuw nsw i64 %indvars.iv, %i.bl      ; 2 uses
+  %i.dd = add nuw nsw i64 %indvars.iv, %i.bk      ; 2 uses
   %i.de = getelementptr inbounds nuw [8 x i8], ptr %i.v, i64 %i.dd
   %i.df = insertelement <2 x double> poison, double %i.co, i64 0
   %i.dg = insertelement <2 x double> %i.df, double %i.cp, i64 1
@@ -365,7 +366,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.dk = extractelement <2 x double> %i.dh, i64 1
   store double %i.dk, ptr %i.dj, align 8, !tbaa !14
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.bj
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.bl
   br i1 %exitcond.not, label %._crit_edge, label %scalar.ph, !llvm.loop !26
 
 bb.ae:                                            ; preds = %._crit_edge
@@ -768,13 +769,13 @@ bb.aw:                                            ; preds = %_ZL10simple_maxPKdi
   %i.ju = sub i64 %.sroa.0381.1410427429.ph572, %.sroa.0.0415425431.ph571
   %diff.check576 = icmp ugt i64 %i.ju, -32
   %or.cond593 = or i1 %min.iters.check574, %diff.check576
-  %n.vec578 = and i64 %i.bj, 32764                ; 3 uses
+  %n.vec578 = and i64 %i.bl, 32764                ; 3 uses
   %broadcast.splatinsert581 = insertelement <2 x double> poison, double %.0229529, i64 0
   %broadcast.splat582 = shufflevector <2 x double> %broadcast.splatinsert581, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert583 = insertelement <2 x double> poison, double %3, i64 0
   %broadcast.splat584 = shufflevector <2 x double> %broadcast.splatinsert583, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %cmp.n591 = icmp eq i64 %n.vec578, %i.bj
-  %xtraiter659 = and i64 %i.bj, 1
+  %cmp.n591 = icmp eq i64 %n.vec578, %i.bl
+  %xtraiter659 = and i64 %i.bl, 1
   %lcmp.mod660.not = icmp eq i64 %xtraiter659, 0
   br label %.lr.ph497
 
@@ -1177,7 +1178,7 @@ bb.j:                                             ; preds = %bb.i
   br label %_ZNSt6vectorIdSaIdEED2Ev.exit667
 
 bb.k:                                             ; preds = %bb.i
-  %i.o = add nuw nsw i32 %15, 1                   ; 12 uses
+  %i.o = add nuw nsw i32 %15, 1                   ; 13 uses
   %i.p = icmp eq i32 %2, 1
   br i1 %i.p, label %bb.l, label %bb.m
 
@@ -1380,7 +1381,8 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   %.not = xor i1 %i.k, true
   %or.cond8 = or i1 %.1424, %.not                 ; 2 uses
   %i.bx = icmp samesign ult i32 %15, 2            ; 4 uses
-  %i.by = zext nneg i32 %i.o to i64               ; 14 uses
+  %17 = zext nneg i32 %i.o to i64                 ; 9 uses
+  %i.by = zext nneg i32 %i.o to i64               ; 5 uses
   %i.bz = zext nneg i32 %i.bv to i64              ; 3 uses
   %i.ca = zext nneg i32 %i.bw to i64              ; 3 uses
   %i.cb = call i32 @llvm.umax.i32(i32 %15, i32 2)
@@ -1391,7 +1393,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   %i.cg = add i64 %i.cc, %i.aw
   %i.ch = sub i64 %i.cg, %i.ce                    ; 2 uses
   %i.ci = sub nsw i64 %i.cc, %i.ce                ; 2 uses
-  %i.cj = shl nuw nsw i64 %i.by, 3                ; 10 uses
+  %i.cj = shl nuw nsw i64 %17, 3                  ; 10 uses
   %i.ck = sub i64 %i.cd, %i.cj                    ; 2 uses
   %i.cl = add i64 %i.cj, %i.aw
   %i.cm = sub i64 %i.ce, %i.cl                    ; 2 uses
@@ -1501,12 +1503,12 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
   %lcmp.mod1771.not = icmp eq i64 %xtraiter1769, 0
   %lcmp.mod1773 = trunc i64 %i.cz to i1
   %min.iters.check = icmp ult i32 %15, 3
-  %n.vec = and i64 %i.by, 32764                   ; 3 uses
+  %n.vec = and i64 %17, 32764                     ; 3 uses
   %broadcast.splatinsert1196 = insertelement <2 x double> poison, double %.04321140, i64 0
   %broadcast.splat1197 = shufflevector <2 x double> %broadcast.splatinsert1196, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %broadcast.splatinsert1198 = insertelement <2 x double> poison, double %3, i64 0
   %broadcast.splat1199 = shufflevector <2 x double> %broadcast.splatinsert1198, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
-  %cmp.n = icmp eq i64 %n.vec, %i.by
+  %cmp.n = icmp eq i64 %n.vec, %17
   %xtraiter1776 = and i64 %i.by, 1
   %lcmp.mod1777.not = icmp eq i64 %xtraiter1776, 0
   br label %.lr.ph.preheader
@@ -1909,7 +1911,7 @@ middle.block1397:                                 ; preds = %vector.body1392
   %i.vk = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %i.vc
   store double %i.si, ptr %i.vk, align 8, !tbaa !14
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %exitcond.not = icmp eq i64 %indvars.iv.next, %i.by
+  %exitcond.not = icmp eq i64 %indvars.iv.next, %17
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !72
 
 bb.at:                                            ; preds = %._crit_edge
@@ -2312,7 +2314,7 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
   br i1 %i.agv, label %._crit_edge997, label %scalar.ph
 
 ._crit_edge997:                                   ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
-  %i.agw = invoke i64 @proj_trans_generic(ptr noundef nonnull %1, i32 noundef %2, ptr noundef nonnull %.sroa.0845.2890, i64 noundef 8, i64 noundef %i.by, ptr noundef nonnull %.sroa.0807.2897, i64 noundef 8, i64 noundef %i.by, ptr noundef nonnull %i.aj, i64 noundef 8, i64 noundef %i.by, ptr noundef null, i64 noundef 0, i64 noundef 0)
+  %i.agw = invoke i64 @proj_trans_generic(ptr noundef nonnull %1, i32 noundef %2, ptr noundef nonnull %.sroa.0845.2890, i64 noundef 8, i64 noundef %17, ptr noundef nonnull %.sroa.0807.2897, i64 noundef 8, i64 noundef %17, ptr noundef nonnull %i.aj, i64 noundef 8, i64 noundef %17, ptr noundef null, i64 noundef 0, i64 noundef 0)
           to label %.lr.ph1000 unwind label %.thread953.loopexit ; 0 uses
 
 scalar.ph:                                        ; preds = %scalar.ph.prol.loopexit, %scalar.ph
@@ -2337,7 +2339,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.ahi = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %indvars.iv.next1075
   store double %i.si, ptr %i.ahi, align 8, !tbaa !14
   %indvars.iv.next1075.1 = add nuw nsw i64 %indvars.iv1074, 2 ; 2 uses
-  %exitcond1078.not.1 = icmp eq i64 %indvars.iv.next1075.1, %i.by
+  %exitcond1078.not.1 = icmp eq i64 %indvars.iv.next1075.1, %17
   br i1 %exitcond1078.not.1, label %._crit_edge997, label %scalar.ph, !llvm.loop !79
 
 ._crit_edge1001:                                  ; preds = %bb.ce
@@ -2394,7 +2396,7 @@ bb.cd:                                            ; preds = %bb.cc
 
 bb.ce:                                            ; preds = %.lr.ph1000, %bb.cc, %bb.cd
   %indvars.iv.next1080 = add nuw nsw i64 %indvars.iv1079, 1 ; 2 uses
-  %exitcond1083.not = icmp eq i64 %indvars.iv.next1080, %i.by
+  %exitcond1083.not = icmp eq i64 %indvars.iv.next1080, %17
   br i1 %exitcond1083.not, label %._crit_edge1001, label %.lr.ph1000, !llvm.loop !81
 
 .loopexit:                                        ; preds = %._crit_edge1001, %bb.cb

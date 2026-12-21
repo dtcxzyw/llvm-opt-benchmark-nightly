@@ -205,7 +205,7 @@ bb.cr:                                            ; preds = %bb.cq
   br label %add_op.exit216
 
 bb.cs:                                            ; preds = %bb.cq
-  %i.pp = sext i32 %i.ph to i64
+  %i.pp = sext i32 %i.ph to i64                   ; 6 uses
   %i.pq = shl nsw i64 %i.pp, 2
   %i.pr = tail call noalias ptr @malloc(i64 noundef %i.pq) #26 ; 10 uses
   %.not184 = icmp eq ptr %i.pr, null
@@ -224,23 +224,26 @@ bb.ct:                                            ; preds = %bb.cs
   br i1 %i.py, label %.lr.ph462.preheader, label %add_op.exit216
 
 .lr.ph462.preheader:                              ; preds = %bb.ct
-  %i.pz = zext nneg i32 %i.ph to i64              ; 10 uses
-  %min.iters.check = icmp ult i32 %i.ph, 8
+  %i.pz = zext nneg i32 %i.ph to i64              ; 6 uses
+  %min.iters.check = icmp ult i32 %i.ph, 12
   br i1 %min.iters.check, label %.lr.ph462.preheader1511, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph462.preheader
   %i.qa = shl nuw nsw i64 %i.pz, 2                ; 2 uses
-  %i.qb = getelementptr i8, ptr %i.pr, i64 %i.qa
-  %i.qc = getelementptr i8, ptr %i.px, i64 %i.qa
+  %3 = getelementptr i8, ptr %i.pr, i64 %i.qa
+  %4 = shl nuw nsw i64 %i.pp, 2                   ; 2 uses
+  %5 = sub nsw i64 %4, %i.qa
+  %i.qb = getelementptr i8, ptr %i.px, i64 %5
+  %i.qc = getelementptr i8, ptr %i.px, i64 %4
   %bound0 = icmp ult ptr %i.pr, %i.qc
-  %bound1 = icmp ult ptr %i.px, %i.qb
+  %bound1 = icmp ult ptr %i.qb, %3
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %.lr.ph462.preheader1511, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.pz, 2147483640              ; 3 uses
-  %3 = and i64 %i.pz, 7
-  %invariant.gep = getelementptr [4 x i8], ptr %i.px, i64 %i.pz
+  %n.vec = and i64 %i.pz, 2147483640              ; 4 uses
+  %6 = sub nsw i64 %i.pp, %n.vec
+  %invariant.gep = getelementptr [4 x i8], ptr %i.px, i64 %i.pp
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
@@ -266,7 +269,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %add_op.exit216, label %.lr.ph462.preheader1511
 
 .lr.ph462.preheader1511:                          ; preds = %vector.memcheck, %.lr.ph462.preheader, %middle.block
-  %indvars.iv528.ph = phi i64 [ %i.pz, %vector.memcheck ], [ %i.pz, %.lr.ph462.preheader ], [ %3, %middle.block ] ; 2 uses
+  %indvars.iv528.ph = phi i64 [ %i.pp, %vector.memcheck ], [ %i.pp, %.lr.ph462.preheader ], [ %6, %middle.block ] ; 2 uses
   %indvars.iv.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.lr.ph462.preheader ], [ %n.vec, %middle.block ] ; 3 uses
   %xtraiter = and i64 %i.pz, 3                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0

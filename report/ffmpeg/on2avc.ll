@@ -205,7 +205,7 @@ define internal fastcc void @twiddle(ptr nofree noundef readonly captures(none) 
 bb.a:
   %i.a = load ptr, ptr %8, align 8, !tbaa !53
   %i.b = zext nneg i32 %4 to i64                  ; 12 uses
-  %wide.trip.count.i = zext nneg i32 %6 to i64    ; 5 uses
+  %wide.trip.count.i = zext nneg i32 %6 to i64    ; 4 uses
   %xtraiter = and i64 %wide.trip.count.i, 1
   %i.c = icmp eq i32 %6, 1
   %unroll_iter = and i64 %wide.trip.count.i, 30
@@ -358,9 +358,10 @@ pretwiddle.exit:                                  ; preds = %bb.d
   %i.bk = add nsw i32 %4, -1
   %i.bl = add nsw i32 %2, -1
   %i.bm = zext nneg i32 %2 to i64
+  %9 = zext nneg i32 %6 to i64
   %narrow = add nuw i16 %i.ab, 1
   %wide.trip.count85 = zext i16 %narrow to i64
-  %invariant.gep92 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %wide.trip.count.i
+  %invariant.gep92 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %9
   %i.bn = getelementptr [4 x i8], ptr %1, i64 %i.bm ; 2 uses
   %n.vec125 = and i64 %i.b, 124                   ; 3 uses
   %cmp.n140 = icmp eq i64 %n.vec125, %i.b

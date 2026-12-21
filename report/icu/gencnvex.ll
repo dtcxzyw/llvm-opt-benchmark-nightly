@@ -161,9 +161,9 @@ bb.d:                                             ; preds = %.lr.ph.i.i, %.lr.ph
   br i1 %i.s, label %.lr.ph37.preheader.i.i, label %makeToUTable.exit
 
 .lr.ph37.preheader.i.i:                           ; preds = %._crit_edge.i.i
-  %3 = zext i32 %.029.lcssa.i.i to i64            ; 5 uses
-  %wide.trip.count.i = zext i32 %i.j to i64       ; 3 uses
-  %i.t = sub nsw i64 %wide.trip.count.i, %3
+  %3 = sext i32 %.029.lcssa.i.i to i64            ; 5 uses
+  %wide.trip.count44.i.i = sext i32 %i.j to i64   ; 3 uses
+  %i.t = sub nsw i64 %wide.trip.count44.i.i, %3
   %xtraiter = and i64 %i.t, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph37.i.i.prol.loopexit, label %.lr.ph37.i.i.prol
@@ -196,7 +196,7 @@ bb.e:                                             ; preds = %.lr.ph37.i.i.prol, 
   %.1.i.i.lcssa.unr = phi i32 [ poison, %.lr.ph37.preheader.i.i ], [ %.1.i.i.prol, %.lr.ph37.i.i.prol.loopexit.unr-lcssa ]
   %indvars.iv41.i.i.unr = phi i64 [ %3, %.lr.ph37.preheader.i.i ], [ %indvars.iv.next42.i.i.prol, %.lr.ph37.i.i.prol.loopexit.unr-lcssa ]
   %.035.i.i.unr = phi i32 [ %.029.lcssa.i.i, %.lr.ph37.preheader.i.i ], [ %.1.i.i.prol, %.lr.ph37.i.i.prol.loopexit.unr-lcssa ]
-  %i.ad = add nsw i64 %wide.trip.count.i, -1
+  %i.ad = add nsw i64 %wide.trip.count44.i.i, -1
   %i.ae = icmp eq i64 %i.ad, %3
   br i1 %i.ae, label %makeToUTable.exit, label %.lr.ph37.i.i
 
@@ -245,7 +245,7 @@ bb.g:                                             ; preds = %.lr.ph37.i.i.1, %.l
 bb.h:                                             ; preds = %bb.g, %.lr.ph37.i.i.1
   %.1.i.i.1 = phi i32 [ %i.av, %bb.g ], [ %.1.i.i, %.lr.ph37.i.i.1 ] ; 2 uses
   %indvars.iv.next42.i.i.1 = add nuw nsw i64 %indvars.iv41.i.i, 2 ; 2 uses
-  %exitcond.not.i.1 = icmp eq i64 %indvars.iv.next42.i.i.1, %wide.trip.count.i
+  %exitcond.not.i.1 = icmp eq i64 %indvars.iv.next42.i.i.1, %wide.trip.count44.i.i
   br i1 %exitcond.not.i.1, label %makeToUTable.exit, label %.lr.ph37.i.i, !llvm.loop !52
 
 makeToUTable.exit:                                ; preds = %bb.d, %.lr.ph37.i.i.prol.loopexit, %bb.h, %._crit_edge.i.i
@@ -648,7 +648,7 @@ bb.i:                                             ; preds = %.epil.preheader
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit.epilog-lcssa, %._crit_edge.loopexit.unr-lcssa, %bb.c
-  %.0109.lcssa = phi i32 [ 1, %bb.c ], [ %spec.select.1, %._crit_edge.loopexit.unr-lcssa ], [ %spec.select.epil, %._crit_edge.loopexit.epilog-lcssa ] ; 3 uses
+  %.0109.lcssa = phi i32 [ 1, %bb.c ], [ %spec.select.1, %._crit_edge.loopexit.unr-lcssa ], [ %spec.select.epil, %._crit_edge.loopexit.epilog-lcssa ] ; 4 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !18
   %i.cb = add nuw nsw i32 %.0109.lcssa, 1         ; 2 uses
@@ -718,14 +718,15 @@ bb.n:                                             ; preds = %bb.l, %bb.m
 ._crit_edge138:                                   ; preds = %bb.n, %._crit_edge
   %i.dg = load i32, ptr %i.ci, align 4, !tbaa !30
   %i.dh = add nsw i32 %4, 1                       ; 3 uses
-  %i.di = zext i32 %.0109.lcssa to i64            ; 2 uses
+  %6 = sext i32 %.0109.lcssa to i64
+  %i.di = zext i32 %.0109.lcssa to i64
   br label %bb.o
 
 bb.o:                                             ; preds = %._crit_edge138, %bb.y
   %indvars.iv149 = phi i64 [ 0, %._crit_edge138 ], [ %indvars.iv.next150, %bb.y ] ; 3 uses
   %.0107141 = phi i32 [ %i.dg, %._crit_edge138 ], [ %i.dm, %bb.y ] ; 3 uses
   %indvars.iv.next150 = add nuw nsw i64 %indvars.iv149, 1 ; 4 uses
-  %i.dj = icmp samesign ult i64 %indvars.iv.next150, %i.di
+  %i.dj = icmp samesign ult i64 %indvars.iv.next150, %6
   br i1 %i.dj, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o

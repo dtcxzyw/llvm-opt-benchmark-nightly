@@ -205,9 +205,9 @@ declare void @endpath(ptr noundef, ptr noundef, i32 noundef, ptr noundef, i1 nou
 define internal fastcc ptr @neighbor(ptr nofree readonly captures(none) %.16.val.264.val, ptr nofree readonly captures(none) %.16.val1, ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1, i32 noundef range(i32 -1, 2) %2) unnamed_addr #9 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %.16.val1, i64 364
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !81   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !81   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.16.val1, i64 280
-  %.0212 = add nsw i32 %i.b, %2                   ; 2 uses
+  %.0212 = add nsw i32 %i.b, %2
   %i.d = icmp sgt i32 %.0212, -1
   br i1 %i.d, label %.lr.ph, label %.critedge
 
@@ -220,17 +220,20 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %.not5.i = icmp eq ptr %1, null
   %i.k = icmp ne ptr %0, null
+  %3 = sext i32 %i.b to i64
+  %4 = sext i32 %2 to i64                         ; 2 uses
+  %5 = add nsw i64 %3, %4
+  %6 = sext i32 %i.i to i64
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %.backedge
-  %.0213 = phi i32 [ %.0212, %.lr.ph ], [ %.021, %.backedge ] ; 3 uses
-  %i.l = icmp slt i32 %.0213, %i.i
+  %indvars.iv = phi i64 [ %5, %.lr.ph ], [ %indvars.iv.next, %.backedge ] ; 3 uses
+  %i.l = icmp slt i64 %indvars.iv, %6
   br i1 %i.l, label %bb.c, label %.critedge
 
 bb.c:                                             ; preds = %bb.b
   %i.m = load ptr, ptr %i.j, align 8, !tbaa !76
-  %3 = zext nneg i32 %.0213 to i64
-  %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %3
+  %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.m, i64 %indvars.iv
   %i.o = load ptr, ptr %i.n, align 8, !tbaa !54   ; 12 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !22   ; 7 uses
@@ -454,8 +457,8 @@ bb.u:                                             ; preds = %bb.t
   br i1 %not..not64.1.i, label %.backedge, label %.critedge
 
 .backedge:                                        ; preds = %bb.p, %bb.n, %bb.h, %.split
-  %.021 = add nsw i32 %.0213, %2                  ; 2 uses
-  %i.fa = icmp sgt i32 %.021, -1
+  %indvars.iv.next = add nsw i64 %indvars.iv, %4  ; 2 uses
+  %i.fa = icmp sgt i64 %indvars.iv.next, -1
   br i1 %i.fa, label %bb.b, label %.critedge, !llvm.loop !324
 
 .critedge:                                        ; preds = %bb.b, %.backedge, %bb.d, %.split, %bb.e, %.thread.i, %bb.o, %bb.r, %bb.q, %bb.t, %bb.s, %bb.u, %bb.c, %bb.a

@@ -205,10 +205,14 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.i = load i32, ptr %i.h, align 8, !tbaa !214  ; 3 uses
   %.05592 = add i32 %i.i, -1                      ; 3 uses
   %i.j = icmp sgt i32 %.05592, -1
-  br i1 %i.j, label %.lr.ph.preheader, label %._crit_edge
+  br i1 %i.j, label %.lr.ph.preheader, label %.._crit_edge_crit_edge
+
+.._crit_edge_crit_edge:                           ; preds = %bb.c
+  %.pre = sext i32 %.05592 to i64
+  br label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.c
-  %i.k = zext nneg i32 %.05592 to i64
+  %i.k = zext nneg i32 %.05592 to i64             ; 2 uses
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.e
@@ -237,9 +241,9 @@ bb.e:                                             ; preds = %.lr.ph, %.lr.ph
   %i.p = trunc nuw nsw i64 %indvars.iv to i32
   br i1 %i.o, label %.lr.ph, label %._crit_edge, !llvm.loop !427
 
-._crit_edge:                                      ; preds = %bb.e, %bb.c
-  %7 = sext i32 %.05592 to i64
-  %i.q = getelementptr [48 x i8], ptr %i.d, i64 %7
+._crit_edge:                                      ; preds = %bb.e, %.._crit_edge_crit_edge
+  %.pre-phi = phi i64 [ %.pre, %.._crit_edge_crit_edge ], [ %i.k, %bb.e ]
+  %i.q = getelementptr [48 x i8], ptr %i.d, i64 %.pre-phi
   %i.r = getelementptr i8, ptr %i.q, i64 40
   %i.s = load i32, ptr %i.r, align 8, !tbaa !291
   %i.t = icmp ne i32 %i.s, 2

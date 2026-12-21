@@ -203,8 +203,9 @@ bb.a:
 
 .preheader93.preheader:                           ; preds = %.preheader93.lr.ph
   %i.g = zext nneg i32 %5 to i64
-  %i.h = zext nneg i32 %6 to i64                  ; 3 uses
+  %i.h = zext nneg i32 %6 to i64                  ; 2 uses
   %wide.trip.count135 = zext nneg i32 %5 to i64
+  %wide.trip.count130 = zext nneg i32 %6 to i64
   br label %.preheader93
 
 .preheader93:                                     ; preds = %.preheader93.preheader, %._crit_edge113
@@ -371,7 +372,7 @@ bb.d:                                             ; preds = %._crit_edge110
 
 bb.e:                                             ; preds = %._crit_edge110, %bb.d, %bb.b
   %indvars.iv.next128 = add nuw nsw i64 %indvars.iv127, 1 ; 2 uses
-  %exitcond131.not = icmp eq i64 %indvars.iv.next128, %i.h
+  %exitcond131.not = icmp eq i64 %indvars.iv.next128, %wide.trip.count130
   br i1 %exitcond131.not, label %._crit_edge113, label %bb.b, !llvm.loop !368
 
 ._crit_edge113:                                   ; preds = %bb.e

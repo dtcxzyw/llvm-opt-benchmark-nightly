@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %.lr.ph284
   %i.ik = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.12, i32 noundef %i.ij) ; 0 uses
   %i.il = getelementptr inbounds nuw i8, ptr %i.ih, i64 4
   %i.im = load float, ptr %i.il, align 4, !tbaa !35
-  %i.in = fptosi float %i.im to i32               ; 2 uses
+  %i.in = fptosi float %i.im to i32               ; 3 uses
   %i.io = getelementptr inbounds nuw i8, ptr %i.ih, i64 8
   %i.ip = load float, ptr %i.io, align 4, !tbaa !35
   %i.iq = fptosi float %i.ip to i32               ; 3 uses
@@ -216,8 +216,9 @@ bb.aa:                                            ; preds = %.lr.ph284
   br i1 %i.is, label %.preheader.us.preheader, label %.preheader
 
 .preheader.us.preheader:                          ; preds = %.preheader.lr.ph
-  %i.it = zext nneg i32 %i.in to i64              ; 2 uses
+  %i.it = zext nneg i32 %i.in to i64
   %wide.trip.count327 = zext nneg i32 %i.iq to i64
+  %wide.trip.count322 = zext nneg i32 %i.in to i64
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.preheader.us.preheader, %._crit_edge.us
@@ -245,7 +246,7 @@ bb.ad:                                            ; preds = %bb.ab
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
   %indvars.iv.next320 = add nuw nsw i64 %indvars.iv319, 1 ; 2 uses
-  %exitcond323.not = icmp eq i64 %indvars.iv.next320, %i.it
+  %exitcond323.not = icmp eq i64 %indvars.iv.next320, %wide.trip.count322
   br i1 %exitcond323.not, label %._crit_edge.us, label %bb.ab, !llvm.loop !146
 
 ._crit_edge.us:                                   ; preds = %bb.ae

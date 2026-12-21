@@ -204,7 +204,7 @@ bb.a:
   %i.o = load i32, ptr %i.n, align 4, !tbaa !37   ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.q = load i32, ptr %i.p, align 4, !tbaa !36   ; 5 uses
-  %i.r = sdiv i32 %i.o, %i.q                      ; 3 uses
+  %i.r = sdiv i32 %i.o, %i.q                      ; 4 uses
   %i.s = mul nsw i32 %i.r, %i.m                   ; 2 uses
   %i.t = sdiv i32 %i.s, 2
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -328,8 +328,9 @@ expand_right_edge.exit:                           ; preds = %._crit_edge.i, %bb.
   br i1 %i.az, label %.preheader.lr.ph.us.us.preheader, label %.lr.ph.split.split.us.split
 
 .preheader.lr.ph.us.us.preheader:                 ; preds = %.lr.ph.split.split.us
-  %i.bd = zext nneg i32 %i.r to i64               ; 2 uses
+  %i.bd = zext nneg i32 %i.r to i64
   %wide.trip.count102 = zext nneg i32 %i.q to i64
+  %wide.trip.count92 = zext nneg i32 %i.r to i64
   %xtraiter = and i32 %i.m, 7                     ; 3 uses
   %i.be = icmp ult i32 %i.m, 8
   %unroll_iter = and i32 %i.m, 2147483640
@@ -424,7 +425,7 @@ bb.b:                                             ; preds = %bb.b, %.epil.prehea
 ._crit_edge.us.us.us.us.us:                       ; preds = %bb.b, %._crit_edge.us.us.us.us.us.unr-lcssa
   %.lcssa = phi i64 [ %i.cp, %._crit_edge.us.us.us.us.us.unr-lcssa ], [ %i.ct, %bb.b ] ; 2 uses
   %indvars.iv.next90 = add nuw nsw i64 %indvars.iv89, 1 ; 2 uses
-  %exitcond93.not = icmp eq i64 %indvars.iv.next90, %i.bd
+  %exitcond93.not = icmp eq i64 %indvars.iv.next90, %wide.trip.count92
   br i1 %exitcond93.not, label %._crit_edge56.split.us.us.us.us.us, label %.lr.ph.us.us.us.us.us, !llvm.loop !123
 
 ._crit_edge56.split.us.us.us.us.us:               ; preds = %._crit_edge.us.us.us.us.us

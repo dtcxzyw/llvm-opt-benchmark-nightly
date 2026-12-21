@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %bb.q
   store i32 %2, ptr %i.b, align 4, !tbaa !70
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #25
-  %i.aw = call noundef i32 @_ZN3re210runetocharEPcPKi(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a) ; 5 uses
+  %i.aw = call noundef i32 @_ZN3re210runetocharEPcPKi(ptr noundef nonnull %i.c, ptr noundef nonnull %i.a) ; 6 uses
   %i.ax = call noundef i32 @_ZN3re210runetocharEPcPKi(ptr noundef nonnull %i.d, ptr noundef nonnull %i.b) ; 0 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.az = load i8, ptr %i.ay, align 8, !tbaa !60, !range !66, !noundef !67
@@ -256,20 +256,26 @@ bb.w:                                             ; preds = %.critedge85
   br i1 %i.bb, label %bb.x, label %.loopexit
 
 bb.x:                                             ; preds = %bb.w
-  %i.bm = add nsw i32 %i.aw, -1                   ; 2 uses
-  %i.bn = zext nneg i32 %i.bm to i64              ; 3 uses
-  %.phi.trans.insert149 = getelementptr inbounds nuw i8, ptr %i.d, i64 %i.bn
-  %.pre150 = load i8, ptr %.phi.trans.insert149, align 1, !tbaa !38
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.bn
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !38
-  %4 = call noundef i32 @_ZN3re28Compiler20CachedRuneByteSuffixEhhbi(ptr noundef nonnull align 8 dereferenceable(228) %0, i8 noundef zeroext %.pre, i8 noundef zeroext %.pre150, i1 noundef zeroext false, i32 noundef 0) ; 2 uses
-  %.not176 = icmp eq i32 %i.bm, 0
-  br i1 %.not176, label %.loopexit, label %.lr.ph121.peel.next
+  %i.bm = add nsw i32 %i.aw, -1
+  %i.bn = zext nneg i32 %i.aw to i64
+  %4 = zext nneg i32 %i.bm to i64                 ; 3 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 %4
+  %.phi.trans.insert148 = getelementptr inbounds nuw i8, ptr %i.d, i64 %4
+  br label %.lr.ph121
 
-.lr.ph121.peel.next:                              ; preds = %bb.x, %bb.aa
-  %indvars.iv.in = phi i64 [ %indvars.iv, %bb.aa ], [ %i.bn, %bb.x ] ; 2 uses
-  %.2118 = phi i32 [ %.3, %bb.aa ], [ %4, %bb.x ] ; 2 uses
-  %indvars.iv = add nsw i64 %indvars.iv.in, -1    ; 4 uses
+.lr.ph121:                                        ; preds = %bb.x, %bb.aa
+  %indvars.iv.in = phi i64 [ %i.bn, %bb.x ], [ %indvars.iv, %bb.aa ] ; 2 uses
+  %.2118 = phi i32 [ 0, %bb.x ], [ %.3, %bb.aa ]  ; 2 uses
+  %indvars.iv = add nsw i64 %indvars.iv.in, -1    ; 5 uses
+  %5 = icmp eq i64 %indvars.iv, %4
+  br i1 %5, label %.lr.ph121._crit_edge, label %.lr.ph121.peel.next
+
+.lr.ph121._crit_edge:                             ; preds = %.lr.ph121
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !38
+  %.pre149 = load i8, ptr %.phi.trans.insert148, align 1, !tbaa !38
+  br label %bb.y
+
+.lr.ph121.peel.next:                              ; preds = %.lr.ph121
   %i.bo = getelementptr inbounds nuw i8, ptr %i.c, i64 %indvars.iv
   %i.bp = load i8, ptr %i.bo, align 1, !tbaa !38  ; 3 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.d, i64 %indvars.iv
@@ -279,8 +285,10 @@ bb.x:                                             ; preds = %bb.w
   %or.cond4 = and i1 %i.bt, %i.bs
   br i1 %or.cond4, label %bb.y, label %bb.z
 
-bb.y:                                             ; preds = %.lr.ph121.peel.next
-  %i.bu = call noundef i32 @_ZN3re28Compiler20CachedRuneByteSuffixEhhbi(ptr noundef nonnull align 8 dereferenceable(228) %0, i8 noundef zeroext %i.bp, i8 noundef zeroext %i.br, i1 noundef zeroext false, i32 noundef %.2118)
+bb.y:                                             ; preds = %.lr.ph121._crit_edge, %.lr.ph121.peel.next
+  %6 = phi i8 [ %.pre149, %.lr.ph121._crit_edge ], [ %i.br, %.lr.ph121.peel.next ]
+  %7 = phi i8 [ %.pre, %.lr.ph121._crit_edge ], [ %i.bp, %.lr.ph121.peel.next ]
+  %i.bu = call noundef i32 @_ZN3re28Compiler20CachedRuneByteSuffixEhhbi(ptr noundef nonnull align 8 dereferenceable(228) %0, i8 noundef zeroext %7, i8 noundef zeroext %6, i1 noundef zeroext false, i32 noundef %.2118)
   br label %bb.aa
 
 bb.z:                                             ; preds = %.lr.ph121.peel.next
@@ -290,10 +298,10 @@ bb.z:                                             ; preds = %.lr.ph121.peel.next
 bb.aa:                                            ; preds = %bb.y, %bb.z
   %.3 = phi i32 [ %i.bu, %bb.y ], [ %i.bv, %bb.z ] ; 2 uses
   %i.bw = icmp samesign ugt i64 %indvars.iv.in, 1
-  br i1 %i.bw, label %.lr.ph121.peel.next, label %.loopexit, !llvm.loop !167
+  br i1 %i.bw, label %.lr.ph121, label %.loopexit, !llvm.loop !167
 
-.loopexit:                                        ; preds = %bb.aa, %bb.v, %bb.x, %bb.s, %bb.w, %.preheader
-  %.4 = phi i32 [ %.1, %bb.v ], [ 0, %.preheader ], [ 0, %bb.w ], [ %i.be, %bb.s ], [ %4, %bb.x ], [ %.3, %bb.aa ] ; 3 uses
+.loopexit:                                        ; preds = %bb.aa, %bb.v, %bb.s, %bb.w, %.preheader
+  %.4 = phi i32 [ %.1, %bb.v ], [ 0, %.preheader ], [ 0, %bb.w ], [ %i.be, %bb.s ], [ %.3, %bb.aa ] ; 3 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 104
   %i.by = load i8, ptr %i.bx, align 8, !tbaa !58, !range !66, !noundef !67
   %i.bz = trunc nuw i8 %i.by to i1
@@ -696,7 +704,7 @@ attributes #28 = { cold }
 !164 = !{!"_ZTSSt8ios_base", !19, i64 8, !19, i64 16, !159, i64 24, !160, i64 28, !160, i64 32, !161, i64 40, !162, i64 48, !10, i64 64, !11, i64 192, !163, i64 200, !91, i64 208}
 !165 = !{!164, !160, i64 32}
 !166 = distinct !{!166, !68, !101}
-!167 = distinct !{!167, !68, !101}
+!167 = distinct !{!167, !68}
 !168 = distinct !{!168, !68}
 !169 = distinct !{!169, !68}
 !170 = distinct !{!170, !68}

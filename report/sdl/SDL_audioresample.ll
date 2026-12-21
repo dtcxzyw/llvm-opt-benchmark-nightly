@@ -110,7 +110,7 @@ BesselI0.exit.i.i:                                ; preds = %.preheader
 bb.b:                                             ; preds = %BesselI0.exit32.i.i, %BesselI0.exit.i.i
   %indvars.iv.i.i = phi i64 [ 1, %BesselI0.exit.i.i ], [ %indvars.iv.next.i.i, %BesselI0.exit32.i.i ] ; 6 uses
   %i.br = mul nuw nsw i64 %indvars.iv.i.i, %indvars.iv.i.i
-  %i.bs = trunc nuw i64 %i.br to i32
+  %i.bs = trunc nuw nsw i64 %i.br to i32
   %i.bt = uitofp nneg i32 %i.bs to float
   %i.bu = fsub float 1.440000e+04, %i.bt
   %i.bv = fdiv float %i.bu, 1.440000e+04
@@ -513,23 +513,24 @@ define internal void @ResampleFrame_Generic(ptr nofree noundef readonly captures
   br i1 %i.dj, label %.preheader.preheader, label %._crit_edge
 
 .preheader.preheader:                             ; preds = %.preheader32
-  %i.dk = zext nneg i32 %4 to i64                 ; 13 uses
-  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %i.dk ; 2 uses
-  %.idx = shl nuw nsw i64 %i.dk, 3                ; 2 uses
+  %5 = zext nneg i32 %4 to i64                    ; 12 uses
+  %i.dk = zext nneg i32 %4 to i64
+  %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %5 ; 2 uses
+  %.idx = shl nuw nsw i64 %5, 3                   ; 2 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 %.idx ; 2 uses
-  %.idx41 = mul nuw nsw i64 %i.dk, 12             ; 2 uses
+  %.idx41 = mul nuw nsw i64 %5, 12                ; 2 uses
   %i.dm = getelementptr inbounds nuw i8, ptr %0, i64 %.idx41 ; 2 uses
-  %.idx42 = shl nuw nsw i64 %i.dk, 4              ; 2 uses
+  %.idx42 = shl nuw nsw i64 %5, 4                 ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %0, i64 %.idx42 ; 2 uses
-  %.idx43 = mul nuw nsw i64 %i.dk, 20             ; 2 uses
+  %.idx43 = mul nuw nsw i64 %5, 20                ; 2 uses
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 %.idx43 ; 2 uses
-  %.idx44 = mul nuw nsw i64 %i.dk, 24             ; 2 uses
+  %.idx44 = mul nuw nsw i64 %5, 24                ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 %.idx44 ; 2 uses
-  %.idx45 = mul nuw nsw i64 %i.dk, 28             ; 2 uses
+  %.idx45 = mul nuw nsw i64 %5, 28                ; 2 uses
   %i.dq = getelementptr inbounds nuw i8, ptr %0, i64 %.idx45 ; 2 uses
-  %.idx46 = shl nuw nsw i64 %i.dk, 5              ; 2 uses
+  %.idx46 = shl nuw nsw i64 %5, 5                 ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 %.idx46 ; 2 uses
-  %.idx47 = mul nuw nsw i64 %i.dk, 36             ; 2 uses
+  %.idx47 = mul nuw nsw i64 %5, 36                ; 2 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 %.idx47 ; 2 uses
   %min.iters.check = icmp ult i32 %4, 12
   br i1 %min.iters.check, label %.preheader.preheader109, label %vector.memcheck
@@ -559,7 +560,7 @@ vector.memcheck:                                  ; preds = %.preheader.preheade
   %i.eb = sub i64 %.idx, %i.dt
   %diff.check76 = icmp ugt i64 %i.eb, -16
   %conflict.rdx77 = or i1 %conflict.rdx75, %diff.check76
-  %i.ec = shl nuw nsw i64 %i.dk, 2
+  %i.ec = shl nuw nsw i64 %5, 2
   %i.ed = sub i64 %i.ec, %i.dt
   %diff.check78 = icmp ugt i64 %i.ed, -16
   %conflict.rdx79 = or i1 %conflict.rdx77, %diff.check78
@@ -569,7 +570,7 @@ vector.memcheck:                                  ; preds = %.preheader.preheade
   br i1 %conflict.rdx81, label %.preheader.preheader109, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.dk, 2147483644              ; 3 uses
+  %n.vec = and i64 %5, 2147483644                 ; 3 uses
   %broadcast.splatinsert = insertelement <4 x float> poison, float %i.n, i64 0
   %broadcast.splat = shufflevector <4 x float> %broadcast.splatinsert, <4 x float> poison, <4 x i32> zeroinitializer
   %broadcast.splatinsert82 = insertelement <4 x float> poison, float %i.y, i64 0
@@ -631,7 +632,7 @@ vector.body:                                      ; preds = %vector.body, %vecto
   br i1 %i.fa, label %middle.block, label %vector.body, !llvm.loop !8
 
 middle.block:                                     ; preds = %vector.body
-  %cmp.n = icmp eq i64 %n.vec, %i.dk
+  %cmp.n = icmp eq i64 %n.vec, %5
   br i1 %cmp.n, label %._crit_edge, label %.preheader.preheader109
 
 .preheader.preheader109:                          ; preds = %vector.memcheck, %.preheader.preheader, %middle.block

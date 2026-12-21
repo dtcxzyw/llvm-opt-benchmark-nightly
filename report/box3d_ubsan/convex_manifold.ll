@@ -204,8 +204,8 @@ bb.fu:                                            ; preds = %bb.fs
 
 ._crit_edge7908:                                  ; preds = %b3GetHullEdges.exit749.._crit_edge7908_crit_edge, %._crit_edge7908.loopexit
   %.pre-phi14037 = phi i64 [ %.pre, %b3GetHullEdges.exit749.._crit_edge7908_crit_edge ], [ %i.ry, %._crit_edge7908.loopexit ] ; 6 uses
-  %.0454.lcssa = phi i32 [ 0, %b3GetHullEdges.exit749.._crit_edge7908_crit_edge ], [ %i.xh, %._crit_edge7908.loopexit ] ; 2 uses
-  %i.xi = zext i32 %.0454.lcssa to i64            ; 15 uses
+  %.0454.lcssa = phi i32 [ 0, %b3GetHullEdges.exit749.._crit_edge7908_crit_edge ], [ %i.xh, %._crit_edge7908.loopexit ] ; 3 uses
+  %i.xi = zext nneg i32 %.0454.lcssa to i64       ; 14 uses
   %i.xj = shl nuw nsw i64 %i.xi, 2                ; 13 uses
   %i.xk = add i64 %i.xj, %.pre-phi14037, !nosanitize !9 ; 2 uses
   %.not542 = icmp ult i64 %i.xk, %.pre-phi14037, !nosanitize !9
@@ -392,6 +392,7 @@ b3StoreW.exit761:                                 ; preds = %b3StoreW.exit760
   %.promoted8120 = load i32, ptr %i.zn, align 4
   %.promoted8125 = load float, ptr %i.zl, align 4
   %.promoted8130 = load float, ptr %i.zk, align 4
+  %6 = sext i32 %.0454.lcssa to i64
   %wide.trip.count14035 = zext nneg i32 %i.yx to i64
   %.sroa.2.0..sroa_idx.promoted19282 = load float, ptr %.sroa.2.0..sroa_idx, align 4
   %.sroa.3.0..sroa_idx.promoted19285 = load float, ptr %.sroa.3.0..sroa_idx, align 4
@@ -794,7 +795,7 @@ bb.ie:                                            ; preds = %b3StoreW.exit774.sp
   %.us-phi80808091 = phi float [ %.us-phi80808092, %bb.hw ], [ %.us-phi80808092, %b3LoadW.exit773 ], [ %.us-phi8080, %.split8075.us ]
   %.us-phi80818088 = phi float [ %.us-phi80818089, %bb.hw ], [ %.us-phi80818089, %b3LoadW.exit773 ], [ %.us-phi8081, %.split8075.us ]
   %indvars.iv.next14029 = add nuw nsw i64 %indvars.iv14028, 4 ; 2 uses
-  %i.aje = icmp samesign ult i64 %indvars.iv.next14029, %i.xi
+  %i.aje = icmp samesign ult i64 %indvars.iv.next14029, %6
   br i1 %i.aje, label %bb.hi, label %._crit_edge8086.loopexit, !llvm.loop !102
 
 ._crit_edge8086.loopexit:                         ; preds = %.thread

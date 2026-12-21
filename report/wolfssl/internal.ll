@@ -205,10 +205,10 @@ bb.f:                                             ; preds = %bb.c, %bb.b
 
 .loopexit295.thread:                              ; preds = %.lr.ph.i, %.loopexit295
   %indvars.iv.i.lcssa288318 = phi i64 [ %indvars.iv.ph.i, %.loopexit295 ], [ %indvars.iv.i, %.lr.ph.i ] ; 6 uses
-  %indvars42.le.i = trunc i64 %indvars.iv.i.lcssa288318 to i32 ; 6 uses
   %i.z = zext i32 %.01937.ph.i.ph to i64
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 %i.z ; 4 uses
-  %i.ab = sub i32 %indvars42.le.i, %.01937.ph.i.ph
+  %5 = trunc i64 %indvars.iv.i.lcssa288318 to i32 ; 6 uses
+  %i.ab = sub i32 %5, %.01937.ph.i.ph
   %i.ac = icmp ult i32 %i.ab, 4
   br i1 %i.ac, label %.loopexit55.i.thread, label %bb.g
 
@@ -255,7 +255,7 @@ LabelIsALabel.exit.i:                             ; preds = %bb.i
 
 .loopexit55.i.thread:                             ; preds = %..loopexit55.i.thread_crit_edge, %.loopexit295.thread, %bb.g, %bb.h, %bb.i, %LabelIsALabel.exit.i
   %indvars.iv.i.lcssa288317 = phi i64 [ %indvars.iv.ph.i, %..loopexit55.i.thread_crit_edge ], [ %indvars.iv.i.lcssa288318, %.loopexit295.thread ], [ %indvars.iv.i.lcssa288318, %bb.g ], [ %indvars.iv.i.lcssa288318, %bb.h ], [ %indvars.iv.i.lcssa288318, %bb.i ], [ %indvars.iv.i.lcssa288318, %LabelIsALabel.exit.i ]
-  %.pre-phi = phi i32 [ %.pre, %..loopexit55.i.thread_crit_edge ], [ %indvars42.le.i, %.loopexit295.thread ], [ %indvars42.le.i, %bb.g ], [ %indvars42.le.i, %bb.h ], [ %indvars42.le.i, %bb.i ], [ %indvars42.le.i, %LabelIsALabel.exit.i ]
+  %.pre-phi = phi i32 [ %.pre, %..loopexit55.i.thread_crit_edge ], [ %5, %.loopexit295.thread ], [ %5, %bb.g ], [ %5, %bb.h ], [ %5, %bb.i ], [ %5, %LabelIsALabel.exit.i ]
   %i.av = add i32 %.pre-phi, 1
   %indvars.iv.next.i171 = add nuw nsw i64 %indvars.iv.i.lcssa288317, 1 ; 2 uses
   %exitcond.not.i172 = icmp eq i64 %indvars.iv.next.i171, %wide.trip.count.i
@@ -658,6 +658,10 @@ bb.p:                                             ; preds = %bb.o, %bb.n
   %i.ar = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
   %i.as = load i8, ptr %i.ar, align 8, !tbaa !283
   %i.at = getelementptr inbounds nuw i8, ptr %i.ai, i64 17
+  %4 = zext nneg i32 %.099.i to i64               ; 2 uses
+  %5 = add nsw i64 %4, -1
+  %6 = and i64 %5, -2
+  %7 = add nuw nsw i64 %6, 2
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.s, %.lr.ph.i
@@ -676,16 +680,16 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.r, %bb.q
   %indvars.iv.next180.i = add nuw nsw i64 %indvars.iv179.i, 2 ; 2 uses
-  %indvars.i = trunc i64 %indvars.iv.next180.i to i32 ; 2 uses
-  %4 = icmp sgt i32 %.099.i, %indvars.i
-  br i1 %4, label %bb.q, label %._crit_edge.i, !llvm.loop !484
+  %8 = icmp samesign ult i64 %indvars.iv.next180.i, %4
+  br i1 %8, label %bb.q, label %._crit_edge.loopexit.split.loop.exit.i, !llvm.loop !484
 
-._crit_edge.loopexit.split.loop.exit.i:           ; preds = %bb.r
-  %i.bb = trunc nuw nsw i64 %indvars.iv179.i to i32
+._crit_edge.loopexit.split.loop.exit.i:           ; preds = %bb.s, %bb.r
+  %.078.lcssa.ph.in.i = phi i64 [ %7, %bb.s ], [ %indvars.iv179.i, %bb.r ]
+  %i.bb = trunc i64 %.078.lcssa.ph.in.i to i32
   br label %._crit_edge.i
 
-._crit_edge.i:                                    ; preds = %bb.s, %._crit_edge.loopexit.split.loop.exit.i, %bb.p
-  %.078.lcssa.i = phi i32 [ 0, %bb.p ], [ %i.bb, %._crit_edge.loopexit.split.loop.exit.i ], [ %indvars.i, %bb.s ]
+._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.split.loop.exit.i, %bb.p
+  %.078.lcssa.i = phi i32 [ 0, %bb.p ], [ %i.bb, %._crit_edge.loopexit.split.loop.exit.i ]
   %.not116.i = icmp eq i32 %.078.lcssa.i, %.099.i
   br i1 %.not116.i, label %bb.t, label %.thread137.i
 

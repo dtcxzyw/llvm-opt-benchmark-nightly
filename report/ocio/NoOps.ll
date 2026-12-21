@@ -202,7 +202,7 @@ bb.ae:                                            ; preds = %bb.w
 
 bb.af:                                            ; preds = %._crit_edge.thread, %._crit_edge
   %i.dl = phi ptr [ %i.ax, %._crit_edge.thread ], [ %i.cm, %._crit_edge ] ; 7 uses
-  %.226.i135138144 = phi i32 [ 0, %._crit_edge.thread ], [ %.226.i, %._crit_edge ] ; 4 uses
+  %.226.i135138144 = phi i32 [ 0, %._crit_edge.thread ], [ %.226.i, %._crit_edge ] ; 5 uses
   %.018.lcssa42.i134139142 = phi i32 [ %.1.i, %._crit_edge.thread ], [ %.018.lcssa42.i, %._crit_edge ] ; 4 uses
   %i.dm = load ptr, ptr %i.a, align 8, !tbaa !44
   %i.dn = load ptr, ptr %3, align 8, !tbaa !45    ; 2 uses
@@ -336,7 +336,7 @@ bb.as:                                            ; preds = %bb.ar, %bb.an
   br label %.body
 
 bb.at:                                            ; preds = %bb.af
-  %i.ev = zext nneg i32 %.226.i135138144 to i64   ; 2 uses
+  %i.ev = zext nneg i32 %.226.i135138144 to i64
   %i.ew = getelementptr inbounds nuw [16 x i8], ptr %i.dn, i64 %i.ev ; 2 uses
   %.val = load ptr, ptr %i.ew, align 8, !tbaa !49 ; 2 uses
   %i.ex = getelementptr i8, ptr %i.ew, i64 8
@@ -440,14 +440,20 @@ bb.bi:                                            ; preds = %bb.bh
 
 _ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit: ; preds = %bb.at, %bb.au, %bb.bi
   %.not47100 = icmp sgt i32 %.226.i135138144, %.018.lcssa42.i134139142
-  br i1 %.not47100, label %.preheader94, label %.lr.ph102
+  br i1 %.not47100, label %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit..preheader94_crit_edge, label %.lr.ph102
+
+_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit..preheader94_crit_edge: ; preds = %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit
+  %.pre = add nsw i32 %.018.lcssa42.i134139142, 1
+  br label %.preheader94
 
 .lr.ph102:                                        ; preds = %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit
   %i.fz = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %11 = zext nneg i32 %.226.i135138144 to i64
+  %12 = add nuw i32 %.018.lcssa42.i134139142, 1   ; 2 uses
   br label %bb.bj
 
-.preheader94:                                     ; preds = %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74, %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit
-  %.0103 = add nsw i32 %.018.lcssa42.i134139142, 1 ; 2 uses
+.preheader94:                                     ; preds = %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74, %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit..preheader94_crit_edge
+  %.0103.pre-phi = phi i32 [ %.pre, %_ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt10shared_ptrINS_2OpEE.exit..preheader94_crit_edge ], [ %12, %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74 ] ; 2 uses
   %i.ga = load ptr, ptr %i.a, align 8, !tbaa !44
   %i.gb = load ptr, ptr %3, align 8, !tbaa !45    ; 2 uses
   %i.gc = ptrtoint ptr %i.ga to i64
@@ -455,16 +461,16 @@ _ZN16OpenColorIO_v2_512_GLOBAL__N_116GetGpuAllocationERNS_14AllocationDataERKSt1
   %i.ge = sub i64 %i.gc, %i.gd
   %i.gf = lshr exact i64 %i.ge, 4
   %i.gg = trunc i64 %i.gf to i32
-  %i.gh = icmp slt i32 %.0103, %i.gg
+  %i.gh = icmp slt i32 %.0103.pre-phi, %i.gg
   br i1 %i.gh, label %.lr.ph105, label %._crit_edge106
 
 .lr.ph105:                                        ; preds = %.preheader94
   %i.gi = getelementptr inbounds nuw i8, ptr %10, i64 8
-  %i.gj = sext i32 %.0103 to i64
+  %i.gj = sext i32 %.0103.pre-phi to i64
   br label %bb.bw
 
 bb.bj:                                            ; preds = %.lr.ph102, %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74
-  %indvars.iv114 = phi i64 [ %i.ev, %.lr.ph102 ], [ %indvars.iv.next115, %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74 ] ; 3 uses
+  %indvars.iv114 = phi i64 [ %11, %.lr.ph102 ], [ %indvars.iv.next115, %_ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #23
   %i.gk = load ptr, ptr %3, align 8, !tbaa !45
   %i.gl = getelementptr inbounds nuw [16 x i8], ptr %i.gk, i64 %indvars.iv114
@@ -530,10 +536,10 @@ bb.br:                                            ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZNSt12__shared_ptrIN16OpenColorIO_v2_52OpELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit74: ; preds = %bb.bl, %bb.bn, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i72, %bb.br
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
-  %indvars.iv.next115 = add nuw nsw i64 %indvars.iv114, 1
-  %i.hg = trunc nuw i64 %indvars.iv114 to i32
-  %.not47.not = icmp sgt i32 %.018.lcssa42.i134139142, %i.hg
-  br i1 %.not47.not, label %bb.bj, label %.preheader94, !llvm.loop !126
+  %indvars.iv.next115 = add nuw nsw i64 %indvars.iv114, 1 ; 2 uses
+  %i.hg = trunc i64 %indvars.iv.next115 to i32
+  %exitcond117.not = icmp eq i32 %12, %i.hg
+  br i1 %exitcond117.not, label %.preheader94, label %bb.bj, !llvm.loop !126
 
 bb.bs:                                            ; preds = %bb.bj
   %i.hh = landingpad { ptr, i32 }

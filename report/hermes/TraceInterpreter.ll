@@ -205,6 +205,7 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
   %i.be = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.bf = getelementptr inbounds nuw i8, ptr %9, i64 40
   %i.bg = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 4 uses
+  %18 = sext i32 %i.at to i64
   br label %bb.j
 
 ._crit_edge:                                      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit63, %.loopexit90
@@ -244,7 +245,7 @@ bb.i:                                             ; preds = %_ZNSt12_Vector_base
   br label %bb.bs
 
 bb.j:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit63
-  %.025104 = phi i32 [ %i.at, %.lr.ph ], [ %19, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit63 ] ; 3 uses
+  %indvars.iv = phi i64 [ %18, %.lr.ph ], [ %indvars.iv.next, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit63 ] ; 3 uses
   %i.bq = invoke noundef zeroext i1 @_ZN6hermes2vm15instrumentation10PerfEvents5beginEv()
           to label %bb.k unwind label %bb.af      ; 0 uses
 
@@ -433,13 +434,12 @@ bb.ad:                                            ; preds = %bb.ac
   unreachable
 
 _ZNSt3mapISt5arrayIhLm20EESt10shared_ptrIKN8facebook3jsi6BufferEESt4lessIS1_ESaISt4pairIKS1_S7_EEED2Ev.exit: ; preds = %bb.ac
-  %i.dl = icmp sgt i32 %.025104, -1
+  %i.dl = icmp sgt i64 %indvars.iv, -1
   br i1 %i.dl, label %bb.ae, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
 
 bb.ae:                                            ; preds = %_ZNSt3mapISt5arrayIhLm20EESt10shared_ptrIKN8facebook3jsi6BufferEESt4lessIS1_ESaISt4pairIKS1_S7_EEED2Ev.exit
-  %18 = zext nneg i32 %.025104 to i64
   %i.dm = load ptr, ptr %11, align 8, !tbaa !239
-  %i.dn = getelementptr inbounds nuw [32 x i8], ptr %i.dm, i64 %18
+  %i.dn = getelementptr inbounds nuw [32 x i8], ptr %i.dm, i64 %indvars.iv
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.dn, ptr noundef nonnull align 8 dereferenceable(32) %14)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit unwind label %bb.ai
 
@@ -491,9 +491,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i61
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit63: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i61
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #35
-  %19 = add nsw i32 %.025104, 1                   ; 2 uses
+  %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %i.ea = load i32, ptr %i.o, align 8, !tbaa !237
-  %i.eb = icmp slt i32 %19, %i.ea
+  %19 = sext i32 %i.ea to i64
+  %i.eb = icmp slt i64 %indvars.iv.next, %19
   br i1 %i.eb, label %bb.j, label %._crit_edge, !llvm.loop !454
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.ai, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i, %bb.ah, %bb.ag

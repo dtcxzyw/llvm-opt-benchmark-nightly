@@ -205,26 +205,24 @@ bb.bx:                                            ; preds = %bb.bc
   br i1 %.not26.i, label %.split.us.i, label %.preheader.split.preheader.i
 
 .preheader.split.preheader.i:                     ; preds = %.preheader.i
-  %i.pa = mul nuw nsw i64 %indvars.iv.i, 3        ; 2 uses
-  %2 = add nuw nsw i64 %i.pa, 4294967293
-  %3 = and i64 %2, 4294967295
-  %i.pb = getelementptr inbounds nuw i8, ptr @_ZZL10mixbox_lutvE12decompressed, i64 %3 ; 3 uses
+  %i.pa = mul nuw nsw i64 %indvars.iv.i, 3
+  %2 = getelementptr i8, ptr @_ZZL10mixbox_lutvE12decompressed, i64 %i.pa ; 7 uses
+  %i.pb = getelementptr i8, ptr %2, i64 -3
   %i.pc = load i8, ptr %i.pb, align 1, !tbaa !10
-  %4 = getelementptr inbounds nuw i8, ptr @_ZZL10mixbox_lutvE12decompressed, i64 %i.pa ; 4 uses
-  %i.pd = load i8, ptr %4, align 1, !tbaa !10
+  %i.pd = load i8, ptr %2, align 1, !tbaa !10
   %i.pe = add i8 %i.pc, -127
   %i.pf = add i8 %i.pe, %i.pd
-  store i8 %i.pf, ptr %4, align 1, !tbaa !10
-  %i.pg = getelementptr inbounds nuw i8, ptr %i.pb, i64 1
+  store i8 %i.pf, ptr %2, align 1, !tbaa !10
+  %i.pg = getelementptr i8, ptr %2, i64 -2
   %i.ph = load i8, ptr %i.pg, align 1, !tbaa !10
-  %i.pi = getelementptr inbounds nuw i8, ptr %4, i64 1 ; 2 uses
+  %i.pi = getelementptr inbounds nuw i8, ptr %2, i64 1 ; 2 uses
   %i.pj = load i8, ptr %i.pi, align 1, !tbaa !10
   %i.pk = add i8 %i.ph, -127
   %i.pl = add i8 %i.pk, %i.pj
   store i8 %i.pl, ptr %i.pi, align 1, !tbaa !10
-  %i.pm = getelementptr inbounds nuw i8, ptr %i.pb, i64 2
+  %i.pm = getelementptr i8, ptr %2, i64 -1
   %i.pn = load i8, ptr %i.pm, align 1, !tbaa !10
-  %i.po = getelementptr inbounds nuw i8, ptr %4, i64 2 ; 2 uses
+  %i.po = getelementptr inbounds nuw i8, ptr %2, i64 2 ; 2 uses
   %i.pp = load i8, ptr %i.po, align 1, !tbaa !10
   %i.pq = add i8 %i.pn, -127
   %i.pr = add i8 %i.pq, %i.pp

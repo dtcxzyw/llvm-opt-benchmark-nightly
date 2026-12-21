@@ -11,18 +11,18 @@ target triple = "x86_64-pc-linux-gnu"
 define dso_local ptr @fftw_mktensor_rowmajor(i32 noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call ptr @fftw_mktensor(i32 noundef %0) #3 ; 2 uses
-  %i.b = add i32 %0, -1                           ; 4 uses
+  %i.b = add i32 %0, -1                           ; 3 uses
   %or.cond = icmp ult i32 %i.b, 2147483646
   br i1 %or.cond, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = sext i32 %4 to i64                       ; 3 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 6 uses
-  %i.e = zext nneg i32 %i.b to i64                ; 5 uses
+  %i.c = sext i32 %4 to i64
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 7 uses
+  %i.e = zext nneg i32 %i.b to i64                ; 2 uses
   %i.f = getelementptr inbounds nuw [24 x i8], ptr %i.d, i64 %i.e ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store i64 %i.c, ptr %i.g, align 8, !tbaa !15
-  %i.h = sext i32 %5 to i64                       ; 3 uses
+  %i.h = sext i32 %5 to i64
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   store i64 %i.h, ptr %i.i, align 8, !tbaa !16
   %i.j = getelementptr inbounds nuw [4 x i8], ptr %1, i64 %i.e
@@ -33,14 +33,21 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not, label %.loopexit, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.b
-  %xtraiter = and i64 %i.e, 3                     ; 2 uses
+  %6 = zext nneg i32 %0 to i64
+  %7 = add nsw i64 %6, -1                         ; 4 uses
+  %.phi.trans.insert = getelementptr inbounds nuw [24 x i8], ptr %i.d, i64 %7 ; 2 uses
+  %.phi.trans.insert36 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert, i64 8
+  %.pre = load i64, ptr %.phi.trans.insert36, align 8, !tbaa !15 ; 2 uses
+  %.phi.trans.insert37 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert, i64 16
+  %.pre38 = load i64, ptr %.phi.trans.insert37, align 8, !tbaa !16 ; 2 uses
+  %xtraiter = and i64 %7, 3                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol
 
 .lr.ph.prol:                                      ; preds = %.lr.ph.preheader, %.lr.ph.prol
-  %i.m = phi i64 [ %i.x, %.lr.ph.prol ], [ %i.h, %.lr.ph.preheader ]
-  %i.n = phi i64 [ %i.r, %.lr.ph.prol ], [ %i.c, %.lr.ph.preheader ]
-  %indvars.iv.prol = phi i64 [ %indvars.iv.next.prol, %.lr.ph.prol ], [ %i.e, %.lr.ph.preheader ] ; 3 uses
+  %i.m = phi i64 [ %i.x, %.lr.ph.prol ], [ %.pre38, %.lr.ph.preheader ]
+  %i.n = phi i64 [ %i.r, %.lr.ph.prol ], [ %.pre, %.lr.ph.preheader ]
+  %indvars.iv.prol = phi i64 [ %indvars.iv.next.prol, %.lr.ph.prol ], [ %7, %.lr.ph.preheader ] ; 3 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.prol ], [ 0, %.lr.ph.preheader ]
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %2, i64 %indvars.iv.prol
   %i.p = load i32, ptr %i.o, align 4, !tbaa !9
@@ -65,10 +72,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %prol.iter.cmp.not, label %.lr.ph.prol.loopexit, label %.lr.ph.prol, !llvm.loop !11
 
 .lr.ph.prol.loopexit:                             ; preds = %.lr.ph.prol, %.lr.ph.preheader
-  %.unr = phi i64 [ %i.h, %.lr.ph.preheader ], [ %i.x, %.lr.ph.prol ]
-  %.unr36 = phi i64 [ %i.c, %.lr.ph.preheader ], [ %i.r, %.lr.ph.prol ]
-  %indvars.iv.unr = phi i64 [ %i.e, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
-  %i.ac = icmp ult i32 %i.b, 4
+  %.unr = phi i64 [ %.pre38, %.lr.ph.preheader ], [ %i.x, %.lr.ph.prol ]
+  %.unr36 = phi i64 [ %.pre, %.lr.ph.preheader ], [ %i.r, %.lr.ph.prol ]
+  %indvars.iv.unr = phi i64 [ %7, %.lr.ph.preheader ], [ %indvars.iv.next.prol, %.lr.ph.prol ]
+  %8 = add nsw i32 %0, -2
+  %i.ac = icmp ult i32 %8, 3
   br i1 %i.ac, label %.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.prol.loopexit, %.lr.ph

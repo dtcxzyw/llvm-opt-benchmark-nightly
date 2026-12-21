@@ -205,7 +205,7 @@ ir_bitqueue_pop.exit:                             ; preds = %bb.b
   %i.y = shl i32 %.020.i, 6                       ; 2 uses
   %i.z = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.s, i1 true) ; 6 uses
   %i.aa = trunc nuw nsw i64 %i.z to i32
-  %i.ab = or disjoint i32 %i.y, %i.aa             ; 11 uses
+  %i.ab = or disjoint i32 %i.y, %i.aa             ; 13 uses
   %i.ac = add i64 %i.s, -1
   %i.ad = and i64 %i.ac, %i.s
   store i64 %i.ad, ptr %.019.i, align 8, !tbaa !48
@@ -215,7 +215,7 @@ ir_bitqueue_pop.exit:                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %ir_bitqueue_pop.exit
   %i.af = load ptr, ptr %0, align 8, !tbaa !50    ; 8 uses
-  %i.ag = zext nneg i32 %i.ab to i64              ; 21 uses
+  %i.ag = zext nneg i32 %i.ab to i64              ; 19 uses
   %i.ah = getelementptr inbounds nuw [16 x i8], ptr %i.af, i64 %i.ag ; 23 uses
   %i.ai = load i8, ptr %i.ah, align 8, !tbaa !51  ; 8 uses
   %i.aj = zext i8 %i.ai to i64
@@ -618,8 +618,9 @@ bb.ch:                                            ; preds = %bb.cg
 
 .preheader455:                                    ; preds = %bb.ch
   %i.mz = lshr i32 %i.mu, 2                       ; 2 uses
+  %4 = zext nneg i32 %i.ab to i64
   %wide.trip.count = zext nneg i32 %i.mz to i64   ; 2 uses
-  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.ag ; 9 uses
+  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %4 ; 9 uses
   %xtraiter = and i64 %wide.trip.count, 7         ; 3 uses
   %i.na = add nsw i32 %i.mz, -1
   %i.nb = icmp ult i32 %i.na, 7
@@ -1022,8 +1023,9 @@ bb.em:                                            ; preds = %ir_is_dead_load_ex.
 
 .preheader:                                       ; preds = %bb.em
   %i.zb = lshr i32 %i.yz, 2                       ; 2 uses
+  %5 = zext nneg i32 %i.ab to i64
   %wide.trip.count535 = zext nneg i32 %i.zb to i64 ; 2 uses
-  %invariant.gep609 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %i.ag ; 9 uses
+  %invariant.gep609 = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %5 ; 9 uses
   %xtraiter636 = and i64 %wide.trip.count535, 7   ; 3 uses
   %i.zc = add nsw i32 %i.zb, -1
   %i.zd = icmp ult i32 %i.zc, 7

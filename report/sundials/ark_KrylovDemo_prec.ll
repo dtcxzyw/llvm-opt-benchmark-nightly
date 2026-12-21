@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %6, i64 88
   %i.t = load i32, ptr %i.s, align 8, !tbaa !32   ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %6, i64 92
-  %i.v = load i32, ptr %i.u, align 4, !tbaa !33   ; 2 uses
+  %i.v = load i32, ptr %i.u, align 4, !tbaa !33   ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %6, i64 96
   %i.x = load i32, ptr %i.w, align 8, !tbaa !102  ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %6, i64 100
@@ -244,8 +244,9 @@ bb.b:                                             ; preds = %bb.a
   %i.ax = icmp sgt i32 %i.aw, 0
   %i.ay = zext i32 %i.aw to i64                   ; 15 uses
   %i.az = shl nuw nsw i64 %i.ay, 3
-  %i.ba = zext nneg i32 %i.v to i64               ; 4 uses
+  %i.ba = zext nneg i32 %i.v to i64               ; 2 uses
   %wide.trip.count171 = zext nneg i32 %i.x to i64 ; 2 uses
+  %wide.trip.count166 = zext nneg i32 %i.v to i64 ; 2 uses
   %wide.trip.count161 = zext nneg i32 %i.p to i64 ; 12 uses
   br i1 %i.ax, label %.lr.ph.us.preheader, label %.lr.ph.preheader
 
@@ -644,7 +645,7 @@ scalar.ph201:                                     ; preds = %scalar.ph201.prol.l
 
 ._crit_edge117.split.us.us.us:                    ; preds = %._crit_edge.us.us.us
   %indvars.iv.next164 = add nuw nsw i64 %indvars.iv163, 1 ; 2 uses
-  %exitcond167.not = icmp eq i64 %indvars.iv.next164, %i.ba
+  %exitcond167.not = icmp eq i64 %indvars.iv.next164, %wide.trip.count166
   br i1 %exitcond167.not, label %._crit_edge.split126.us.us, label %.lr.ph116.us.us
 
 ._crit_edge.split126.us.us:                       ; preds = %._crit_edge117.split.us.us.us
@@ -795,7 +796,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 
 ._crit_edge117.split.split.us:                    ; preds = %._crit_edge.us123
   %indvars.iv.next144 = add nuw nsw i64 %indvars.iv143, 1 ; 2 uses
-  %exitcond147.not = icmp eq i64 %indvars.iv.next144, %i.ba
+  %exitcond147.not = icmp eq i64 %indvars.iv.next144, %wide.trip.count166
   br i1 %exitcond147.not, label %._crit_edge.split126, label %.lr.ph116
 
 ._crit_edge.split126:                             ; preds = %._crit_edge117.split.split.us

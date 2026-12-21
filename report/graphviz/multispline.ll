@@ -205,10 +205,10 @@ bb.bp:                                            ; preds = %addTri.exit255.i, %
 
 ._crit_edge310.i:                                 ; preds = %bb.bp, %addTri.exit236.i
   %.0216.lcssa.i = phi i32 [ 1, %addTri.exit236.i ], [ %.1217.i, %bb.bp ] ; 5 uses
-  %.0214.lcssa.i = phi i32 [ 1, %addTri.exit236.i ], [ %.1215.i, %bb.bp ] ; 2 uses
-  %15 = add nsw i32 %.0214.lcssa.i, -1            ; 2 uses
-  %16 = sext i32 %15 to i64
-  %17 = getelementptr inbounds [16 x i8], ptr %i.jk, i64 %16 ; 2 uses
+  %.0214.lcssa.i = phi i32 [ 1, %addTri.exit236.i ], [ %.1215.i, %bb.bp ] ; 3 uses
+  %15 = sext i32 %.0214.lcssa.i to i64
+  %16 = getelementptr [16 x i8], ptr %i.jk, i64 %15 ; 2 uses
+  %17 = getelementptr i8, ptr %16, i64 -16
   %i.pe = load i32, ptr %17, align 8, !tbaa !155
   %i.pf = sext i32 %.0216.lcssa.i to i64
   %i.pg = getelementptr [16 x i8], ptr %i.jj, i64 %i.pf ; 2 uses
@@ -233,7 +233,7 @@ addTri.exit256.i:                                 ; preds = %._crit_edge310.i
   store ptr %i.pi, ptr %i.pp, align 8, !tbaa !156
   store ptr %i.pj, ptr %i.ph, align 8, !tbaa !154
   %i.pq = load i32, ptr %i.pn, align 8, !tbaa !155
-  %i.pr = getelementptr inbounds nuw i8, ptr %17, i64 8 ; 2 uses
+  %i.pr = getelementptr i8, ptr %16, i64 -8       ; 2 uses
   %i.ps = load ptr, ptr %i.pr, align 8, !tbaa !154
   %i.pt = tail call noalias dereferenceable_or_null(16) ptr @calloc(i64 noundef 1, i64 noundef range(i64 4, 81) 16) #19 ; 5 uses
   %i.pu = icmp eq ptr %i.pt, null
@@ -328,7 +328,7 @@ gv_calloc.exit267.i:                              ; preds = %gv_calloc.exit262.i
   br label %bb.bx
 
 ._crit_edge318.i:                                 ; preds = %bb.bx, %gv_calloc.exit267.i
-  %.0218.lcssa.i = phi i64 [ 1, %gv_calloc.exit267.i ], [ %indvars.iv.next338.i, %bb.bx ]
+  %.0218.lcssa.i = phi i64 [ 1, %gv_calloc.exit267.i ], [ %indvars.iv.next338.i, %bb.bx ] ; 2 uses
   %.pn.lcssa.i = phi ptr [ %i.qy, %gv_calloc.exit267.i ], [ %.0212316.i, %bb.bx ]
   %.0212.lcssa.i = phi ptr [ %.0212313.i, %gv_calloc.exit267.i ], [ %.0212.i, %bb.bx ] ; 2 uses
   store double %.sroa.0.0.copyload, ptr %.0212.lcssa.i, align 8, !tbaa !32
@@ -341,7 +341,8 @@ gv_calloc.exit267.i:                              ; preds = %gv_calloc.exit262.i
   %i.rf = getelementptr inbounds nuw i8, ptr %11, i64 16
   %i.rg = getelementptr inbounds nuw i8, ptr %11, i64 20
   %i.rh = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ri = zext nneg i32 %15 to i64
+  %i.ri = zext nneg i32 %.0214.lcssa.i to i64     ; 2 uses
+  %18 = add i64 %.0218.lcssa.i, %i.ri
   br label %bb.by
 
 bb.bx:                                            ; preds = %bb.bx, %.lr.ph317.i
@@ -377,15 +378,16 @@ bb.bx:                                            ; preds = %bb.bx, %.lr.ph317.i
 
 bb.by:                                            ; preds = %bb.by, %.lr.ph326.i
   %indvars.iv344.i = phi i64 [ %.0218.lcssa.i, %.lr.ph326.i ], [ %indvars.iv.next345.i, %bb.by ]
-  %indvars.iv342.i.a = phi i64 [ %i.ri, %.lr.ph326.i ], [ %indvars.iv.next343.i, %bb.by ] ; 3 uses
+  %indvars.iv342.i.a = phi i64 [ %i.ri, %.lr.ph326.i ], [ %indvars.iv342.i, %bb.by ]
   %.0212.pn323.i = phi ptr [ %.0212.lcssa.i, %.lr.ph326.i ], [ %.1.i, %bb.by ]
+  %indvars.iv342.i = add nsw i64 %indvars.iv342.i.a, -1 ; 2 uses
   %.1.i = getelementptr inbounds nuw i8, ptr %.0212.pn323.i, i64 16 ; 2 uses
-  %indvars.iv.next345.i = add nuw nsw i64 %indvars.iv344.i, 1 ; 3 uses
-  %i.rv = getelementptr inbounds nuw [16 x i8], ptr %i.jk, i64 %indvars.iv342.i.a ; 3 uses
+  %indvars.iv.next345.i = add nuw nsw i64 %indvars.iv344.i, 1 ; 4 uses
+  %i.rv = getelementptr inbounds nuw [16 x i8], ptr %i.jk, i64 %indvars.iv342.i ; 3 uses
   %i.rw = load i32, ptr %i.rv, align 8, !tbaa !155
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #18
   store i32 %i.rw, ptr %i.rf, align 8, !tbaa !158
-  %i.rx = trunc nuw i64 %indvars.iv.next345.i to i32
+  %i.rx = trunc nsw i64 %indvars.iv.next345.i to i32
   store i32 %i.rx, ptr %i.rg, align 4, !tbaa !159
   %i.ry = load ptr, ptr %i.qa, align 8, !tbaa !47
   %i.rz = call ptr %i.ry(ptr noundef nonnull %i.qa, ptr noundef nonnull %11, i32 noundef 1) #18, !inline_history !101 ; 0 uses
@@ -399,8 +401,7 @@ bb.by:                                            ; preds = %bb.by, %.lr.ph326.i
   %i.sf = load ptr, ptr %i.se, align 8, !tbaa !154
   %i.sg = getelementptr inbounds nuw [8 x i8], ptr %i.qz, i64 %indvars.iv.next345.i
   store ptr %i.sf, ptr %i.sg, align 8, !tbaa !160
-  %indvars.iv.next343.i = add nsw i64 %indvars.iv342.i.a, -1
-  %.not397.i = icmp eq i64 %indvars.iv342.i.a, 0
+  %.not397.i = icmp eq i64 %indvars.iv.next345.i, %18
   br i1 %.not397.i, label %.preheader.i, label %bb.by, !llvm.loop !103
 
 ._crit_edge329.i:                                 ; preds = %mapTri.exit.i, %.preheader.i

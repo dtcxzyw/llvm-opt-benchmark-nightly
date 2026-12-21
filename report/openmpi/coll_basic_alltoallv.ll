@@ -36,7 +36,7 @@ bb.b:                                             ; preds = %bb.a
   br label %ompi_comm_remote_size.exit
 
 ompi_comm_remote_size.exit:                       ; preds = %bb.a, %bb.b
-  %i.h = phi i32 [ %i.g, %bb.b ], [ 0, %bb.a ]    ; 4 uses
+  %i.h = phi i32 [ %i.g, %bb.b ], [ 0, %bb.a ]    ; 5 uses
   %i.i = getelementptr i8, ptr %3, i64 48
   %.val65 = load i64, ptr %i.i, align 8, !tbaa !52
   %i.j = getelementptr i8, ptr %3, i64 56
@@ -64,7 +64,8 @@ ompi_comm_remote_size.exit:                       ; preds = %bb.a, %bb.b
   br label %.lr.ph
 
 .lr.ph100.preheader:                              ; preds = %bb.j
-  %i.v = zext nneg i32 %i.h to i64                ; 2 uses
+  %10 = zext nneg i32 %i.h to i64
+  %i.v = zext nneg i32 %i.h to i64
   br label %.lr.ph100
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.j
@@ -153,7 +154,7 @@ bb.k:                                             ; preds = %.lr.ph100
   %i.bd = getelementptr inbounds i8, ptr %0, i64 %i.bc
   %i.be = load ptr, ptr getelementptr inbounds nuw (i8, ptr @mca_pml, i64 88), align 8, !tbaa !74
   %i.bf = zext nneg i32 %i.ax to i64
-  %i.bg = add nuw nsw i64 %indvars.iv107, %i.v    ; 2 uses
+  %i.bg = add nuw nsw i64 %indvars.iv107, %10     ; 2 uses
   %i.bh = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.bg
   %i.bi = trunc nuw nsw i64 %indvars.iv107 to i32
   %i.bj = tail call i32 %i.be(ptr noundef %i.bd, i64 noundef %i.bf, ptr noundef %3, i32 noundef %i.bi, i32 noundef -14, i32 noundef 4, ptr noundef %8, ptr noundef nonnull %i.bh) #2 ; 2 uses
