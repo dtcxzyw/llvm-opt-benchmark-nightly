@@ -204,8 +204,8 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.v = icmp ult ptr %i.u, %i.t
   br i1 %i.v, label %select.unfold, label %_ZNSt8_Rb_treeIPK6AstVarS2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE17_M_insert_unique_IRKS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.g, %._crit_edge.thread.i.i, %bb.c
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.h, %bb.c ], [ %.019.lcssa28.i.i, %bb.g ] ; 3 uses
+select.unfold:                                    ; preds = %bb.g, %bb.c, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.h, %bb.c ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.g ] ; 3 uses
   %i.w = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.w, label %_ZNSt8_Rb_treeIPK6AstVarS2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IRKS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i.i, label %bb.h
 

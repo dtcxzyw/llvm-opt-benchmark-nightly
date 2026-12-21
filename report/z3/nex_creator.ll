@@ -204,9 +204,9 @@ bb.t:                                             ; preds = %_ZNKSt8functionIFbP
   %i.bu = extractvalue { ptr, ptr } %i.bs, 1
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.s, %bb.l, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15, %bb.t, %bb.p, %bb.m, %bb.i, %bb.f, %bb.e
-  %.sroa.038.2 = phi ptr [ %i.aa, %bb.f ], [ null, %bb.e ], [ %spec.select, %bb.l ], [ %spec.select40, %bb.s ], [ %i.ay, %bb.m ], [ %i.al, %bb.i ], [ %1, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %i.bt, %bb.t ], [ null, %bb.p ]
-  %.sroa.12.2 = phi ptr [ %i.ab, %bb.f ], [ %i.y, %bb.e ], [ %spec.select39, %bb.l ], [ %spec.select41, %bb.s ], [ %i.az, %bb.m ], [ %i.al, %bb.i ], [ null, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %i.bu, %bb.t ], [ %i.bg, %bb.p ]
+bb.u:                                             ; preds = %bb.t, %bb.p, %bb.s, %bb.m, %bb.i, %bb.l, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15, %bb.f, %bb.e
+  %.sroa.038.2 = phi ptr [ %i.aa, %bb.f ], [ null, %bb.e ], [ %1, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %spec.select, %bb.l ], [ %i.ay, %bb.m ], [ %i.al, %bb.i ], [ %i.bt, %bb.t ], [ null, %bb.p ], [ %spec.select40, %bb.s ]
+  %.sroa.12.2 = phi ptr [ %i.ab, %bb.f ], [ %i.y, %bb.e ], [ null, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %spec.select39, %bb.l ], [ %i.az, %bb.m ], [ %i.al, %bb.i ], [ %i.bu, %bb.t ], [ %i.bg, %bb.p ], [ %spec.select41, %bb.s ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.038.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -609,9 +609,9 @@ bb.t:                                             ; preds = %_ZNKSt8functionIFbP
   %i.bu = extractvalue { ptr, ptr } %i.bs, 1
   br label %bb.u
 
-bb.u:                                             ; preds = %bb.s, %bb.l, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15, %bb.t, %bb.p, %bb.m, %bb.i, %bb.f, %bb.e
-  %.sroa.038.2 = phi ptr [ %i.aa, %bb.f ], [ null, %bb.e ], [ %spec.select, %bb.l ], [ %spec.select40, %bb.s ], [ %i.ay, %bb.m ], [ %i.al, %bb.i ], [ %1, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %i.bt, %bb.t ], [ null, %bb.p ]
-  %.sroa.12.2 = phi ptr [ %i.ab, %bb.f ], [ %i.y, %bb.e ], [ %spec.select39, %bb.l ], [ %spec.select41, %bb.s ], [ %i.az, %bb.m ], [ %i.al, %bb.i ], [ null, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %i.bu, %bb.t ], [ %i.bg, %bb.p ]
+bb.u:                                             ; preds = %bb.t, %bb.p, %bb.s, %bb.m, %bb.i, %bb.l, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15, %bb.f, %bb.e
+  %.sroa.038.2 = phi ptr [ %i.aa, %bb.f ], [ null, %bb.e ], [ %1, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %spec.select, %bb.l ], [ %i.ay, %bb.m ], [ %i.al, %bb.i ], [ %i.bt, %bb.t ], [ null, %bb.p ], [ %spec.select40, %bb.s ]
+  %.sroa.12.2 = phi ptr [ %i.ab, %bb.f ], [ %i.y, %bb.e ], [ null, %_ZNKSt8functionIFbPKN3nla3nexES3_EEclES3_S3_.exit15 ], [ %spec.select39, %bb.l ], [ %i.az, %bb.m ], [ %i.al, %bb.i ], [ %i.bu, %bb.t ], [ %i.bg, %bb.p ], [ %spec.select41, %bb.s ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.038.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

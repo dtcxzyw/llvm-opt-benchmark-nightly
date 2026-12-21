@@ -205,8 +205,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.u = icmp slt i32 %i.t, %i.s
   br i1 %i.u, label %select.unfold, label %_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE17_M_insert_unique_IRKiNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIiESt23_Rb_tree_const_iteratorIiEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.g, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.v = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.v, label %_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE10_M_insert_IRKiNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIiEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i, label %bb.g
 
@@ -609,9 +609,9 @@ bb.m:                                             ; preds = %bb.l
   %spec.select41 = select i1 %i.aq, ptr %1, ptr %i.ak
   br label %_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE23_M_get_insert_equal_posERKi.exit
 
-_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE23_M_get_insert_equal_posERKi.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.j, %bb.d, %bb.m, %bb.i, %bb.k, %bb.l, %bb.g, %bb.c
-  %.sroa.038.2 = phi ptr [ %spec.select40, %bb.m ], [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.l ], [ null, %bb.e ], [ %i.u, %bb.g ], [ %spec.select, %bb.i ], [ null, %bb.d ], [ null, %bb.j ], [ null, %.lr.ph.i10 ]
-  %.sroa.11.2 = phi ptr [ %spec.select41, %bb.m ], [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ null, %bb.l ], [ %.0710.i, %bb.e ], [ %i.u, %bb.g ], [ %spec.select39, %bb.i ], [ %i.a, %bb.d ], [ %i.a, %bb.j ], [ %.0710.i11, %.lr.ph.i10 ]
+_ZNSt8_Rb_treeIiiSt9_IdentityIiESt4lessIiESaIiEE23_M_get_insert_equal_posERKi.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.k, %bb.l, %bb.m, %bb.g, %bb.i, %bb.j, %bb.d, %bb.c
+  %.sroa.038.2 = phi ptr [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.e ], [ null, %bb.d ], [ %spec.select, %bb.i ], [ %i.u, %bb.g ], [ null, %bb.j ], [ null, %bb.l ], [ %spec.select40, %bb.m ], [ null, %.lr.ph.i10 ]
+  %.sroa.11.2 = phi ptr [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ %.0710.i, %bb.e ], [ %i.a, %bb.d ], [ %spec.select39, %bb.i ], [ %i.u, %bb.g ], [ %i.a, %bb.j ], [ null, %bb.l ], [ %spec.select41, %bb.m ], [ %.0710.i11, %.lr.ph.i10 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.038.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.11.2, 1
   ret { ptr, ptr } %.fca.1.insert
@@ -1014,8 +1014,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.u = icmp slt i32 %i.t, %i.s
   br i1 %i.u, label %select.unfold, label %_ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE17_M_insert_unique_IRKS8_NSE_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS8_ESt23_Rb_tree_const_iteratorIS8_EOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.g, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.v = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.v, label %_ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE10_M_insert_IRKS8_NSE_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS8_EPSt18_Rb_tree_node_baseSM_OT_RT0_.exit.i.i, label %bb.g
 
@@ -1418,9 +1418,9 @@ bb.m:                                             ; preds = %bb.l
   %spec.select41 = select i1 %i.aq, ptr %1, ptr %i.ak
   br label %_ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE23_M_get_insert_equal_posERS1_.exit
 
-_ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE23_M_get_insert_equal_posERS1_.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.j, %bb.d, %bb.m, %bb.i, %bb.k, %bb.l, %bb.g, %bb.c
-  %.sroa.038.2 = phi ptr [ %spec.select40, %bb.m ], [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.l ], [ null, %bb.e ], [ %i.u, %bb.g ], [ %spec.select, %bb.i ], [ null, %bb.d ], [ null, %bb.j ], [ null, %.lr.ph.i10 ]
-  %.sroa.11.2 = phi ptr [ %spec.select41, %bb.m ], [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ null, %bb.l ], [ %.0710.i, %bb.e ], [ %i.u, %bb.g ], [ %spec.select39, %bb.i ], [ %i.a, %bb.d ], [ %i.a, %bb.j ], [ %.0710.i11, %.lr.ph.i10 ]
+_ZNSt8_Rb_treeIiSt4pairIKiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt10_Select1stIS8_ESt4lessIiESaIS8_EE23_M_get_insert_equal_posERS1_.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.k, %bb.l, %bb.m, %bb.g, %bb.i, %bb.j, %bb.d, %bb.c
+  %.sroa.038.2 = phi ptr [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.e ], [ null, %bb.d ], [ %spec.select, %bb.i ], [ %i.u, %bb.g ], [ null, %bb.j ], [ null, %bb.l ], [ %spec.select40, %bb.m ], [ null, %.lr.ph.i10 ]
+  %.sroa.11.2 = phi ptr [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ %.0710.i, %bb.e ], [ %i.a, %bb.d ], [ %spec.select39, %bb.i ], [ %i.u, %bb.g ], [ %i.a, %bb.j ], [ null, %bb.l ], [ %spec.select41, %bb.m ], [ %.0710.i11, %.lr.ph.i10 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.038.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.11.2, 1
   ret { ptr, ptr } %.fca.1.insert

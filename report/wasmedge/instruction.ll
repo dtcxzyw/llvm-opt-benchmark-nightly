@@ -205,15 +205,15 @@ bb.a:
   %62 = alloca %"class.cxx20::expected.297", align 8 ; 7 uses
   %63 = alloca %"class.cxx20::expected.111", align 4 ; 6 uses
   %64 = alloca %"class.cxx20::expected.0", align 4 ; 66 uses
+  %65 = ptrtoint ptr %1 to i64                    ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #20
   store ptr %1, ptr %18, align 8, !tbaa !85
   %i.c = getelementptr inbounds nuw i8, ptr %18, i64 8
-  %.cast = ptrtoint ptr %1 to i64                 ; 2 uses
-  store i64 %.cast, ptr %i.c, align 8, !tbaa !302
+  store i64 %65, ptr %i.c, align 8, !tbaa !302
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #20
   store ptr %1, ptr %19, align 8, !tbaa !87
   %i.d = getelementptr inbounds nuw i8, ptr %19, i64 8
-  store i64 %.cast, ptr %i.d, align 8, !tbaa !302
+  store i64 %65, ptr %i.d, align 8, !tbaa !302
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #20
   store ptr %1, ptr %20, align 8, !tbaa !90
   %i.e = getelementptr inbounds nuw i8, ptr %20, i64 8
@@ -221,7 +221,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %20, i64 24
   store ptr %1, ptr %i.f, align 8, !tbaa !302
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %20, i64 32
-  store ptr %1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !302
+  store i64 %65, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !302
   %i.g = getelementptr inbounds nuw i8, ptr %20, i64 40
   store ptr %2, ptr %i.g, align 8, !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #20

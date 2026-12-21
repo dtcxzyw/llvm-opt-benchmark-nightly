@@ -202,9 +202,9 @@ bb.m:                                             ; preds = %bb.l
   %spec.select41 = select i1 %i.aq, ptr %1, ptr %i.ak
   br label %_ZNSt8_Rb_treeIdSt4pairIKdP11rlc_segmentESt10_Select1stIS4_ESt4lessIdESaIS4_EE23_M_get_insert_equal_posERS1_.exit
 
-_ZNSt8_Rb_treeIdSt4pairIKdP11rlc_segmentESt10_Select1stIS4_ESt4lessIdESaIS4_EE23_M_get_insert_equal_posERS1_.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.j, %bb.d, %bb.m, %bb.i, %bb.k, %bb.l, %bb.g, %bb.c
-  %.sroa.038.2 = phi ptr [ %spec.select40, %bb.m ], [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.l ], [ null, %bb.e ], [ %i.u, %bb.g ], [ %spec.select, %bb.i ], [ null, %bb.d ], [ null, %bb.j ], [ null, %.lr.ph.i10 ]
-  %.sroa.11.2 = phi ptr [ %spec.select41, %bb.m ], [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ null, %bb.l ], [ %.0710.i, %bb.e ], [ %i.u, %bb.g ], [ %spec.select39, %bb.i ], [ %i.a, %bb.d ], [ %i.a, %bb.j ], [ %.0710.i11, %.lr.ph.i10 ]
+_ZNSt8_Rb_treeIdSt4pairIKdP11rlc_segmentESt10_Select1stIS4_ESt4lessIdESaIS4_EE23_M_get_insert_equal_posERS1_.exit: ; preds = %.lr.ph.i10, %bb.e, %bb.k, %bb.l, %bb.m, %bb.g, %bb.i, %bb.j, %bb.d, %bb.c
+  %.sroa.038.2 = phi ptr [ null, %bb.c ], [ null, %bb.k ], [ null, %bb.e ], [ null, %bb.d ], [ %spec.select, %bb.i ], [ %i.u, %bb.g ], [ null, %bb.j ], [ null, %bb.l ], [ %spec.select40, %bb.m ], [ null, %.lr.ph.i10 ]
+  %.sroa.11.2 = phi ptr [ %i.f, %bb.c ], [ %i.ai, %bb.k ], [ %.0710.i, %bb.e ], [ %i.a, %bb.d ], [ %spec.select39, %bb.i ], [ %i.u, %bb.g ], [ %i.a, %bb.j ], [ null, %bb.l ], [ %spec.select41, %bb.m ], [ %.0710.i11, %.lr.ph.i10 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.038.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.11.2, 1
   ret { ptr, ptr } %.fca.1.insert

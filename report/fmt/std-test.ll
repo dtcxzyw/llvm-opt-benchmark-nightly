@@ -205,8 +205,8 @@ _ZNKSt4lessISt10error_codeEclERKS0_S3_.exit5.i.i: ; preds = %bb.f
   %i.an = icmp slt i32 %i.al, %i.am
   br i1 %i.an, label %bb.g, label %_ZNSt8_Rb_treeISt10error_codeSt4pairIKS0_iESt10_Select1stIS3_ESt4lessIS0_ESaIS3_EE17_M_insert_unique_IRKS3_NS9_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS3_ESt23_Rb_tree_const_iteratorIS3_EOT_RT0_.exit.i
 
-bb.g:                                             ; preds = %._crit_edge.thread.i.i, %bb.b, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit.i, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit5.i.i, %._crit_edge.i.thread.i
-  %.sroa.12.2.i.ph = phi ptr [ %.020.lcssa33.i.i, %._crit_edge.i.thread.i ], [ %.020.lcssa33.i.i, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit5.i.i ], [ %i.g, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit.i ], [ %i.g, %bb.b ], [ %.020.lcssa34.i.i, %._crit_edge.thread.i.i ] ; 4 uses
+bb.g:                                             ; preds = %._crit_edge.i.thread.i, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit.i, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit5.i.i, %._crit_edge.thread.i.i, %bb.b
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.b ], [ %.020.lcssa34.i.i, %._crit_edge.thread.i.i ], [ %.020.lcssa33.i.i, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit5.i.i ], [ %i.g, %_ZNKSt4lessISt10error_codeEclERKS0_S3_.exit.i ], [ %.020.lcssa33.i.i, %._crit_edge.i.thread.i ] ; 4 uses
   %i.ao = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.ao, label %_ZNSt8_Rb_treeISt10error_codeSt4pairIKS0_iESt10_Select1stIS3_ESt4lessIS0_ESaIS3_EE10_M_insert_IRKS3_NS9_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS3_EPSt18_Rb_tree_node_baseSH_OT_RT0_.exit.i.i, label %bb.h
 

@@ -205,8 +205,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.t = icmp slt i64 %i.s, %i.r
   br i1 %i.t, label %select.unfold, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE17_M_insert_unique_IRlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlESt23_Rb_tree_const_iteratorIlEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.f, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.f, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.u = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.u, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE10_M_insert_IRlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlEPSt18_Rb_tree_node_baseSC_OT_RT0_.exit.i.i, label %bb.g
 
@@ -609,8 +609,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.u = icmp slt i64 %i.t, %i.s
   br i1 %i.u, label %select.unfold, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE17_M_insert_unique_IRKlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlESt23_Rb_tree_const_iteratorIlEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.g, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.v = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.v, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE10_M_insert_IRKlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i, label %bb.g
 
@@ -724,8 +724,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.t = fcmp olt float %i.s, %i.r
   br i1 %i.t, label %select.unfold, label %_ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE17_M_insert_unique_IRfNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIfESt23_Rb_tree_const_iteratorIfEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.f, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.f, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.u = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.u, label %_ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRfNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIfEPSt18_Rb_tree_node_baseSC_OT_RT0_.exit.i.i, label %bb.g
 
@@ -842,8 +842,8 @@ bb.f:                                             ; preds = %bb.e, %._crit_edge.
   %i.u = fcmp olt float %i.t, %i.s
   br i1 %i.u, label %select.unfold, label %_ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE17_M_insert_unique_IRKfNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIfESt23_Rb_tree_const_iteratorIfEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.f, %._crit_edge.thread.i.i, %bb.b
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.g, %bb.b ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
+select.unfold:                                    ; preds = %bb.f, %bb.b, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.b ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.f ] ; 3 uses
   %i.v = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.v, label %_ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRKfNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIfEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i, label %bb.g
 

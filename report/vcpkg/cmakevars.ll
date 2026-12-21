@@ -205,9 +205,9 @@ bb.o:                                             ; preds = %_ZNKSt4lessIN5vcpkg
   %i.cp = extractvalue { ptr, ptr } %i.cn, 1
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.n, %bb.i, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39, %bb.o, %bb.l, %bb.j, %bb.g, %bb.e, %bb.d
-  %.sroa.070.2 = phi ptr [ %i.v, %bb.e ], [ null, %bb.d ], [ %spec.select, %bb.i ], [ %spec.select72, %bb.n ], [ %i.bf, %bb.j ], [ %i.al, %bb.g ], [ %1, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39 ], [ %i.co, %bb.o ], [ null, %bb.l ]
-  %.sroa.12.2 = phi ptr [ %i.w, %bb.e ], [ %i.t, %bb.d ], [ %spec.select71, %bb.i ], [ %spec.select73, %bb.n ], [ %i.bg, %bb.j ], [ %i.al, %bb.g ], [ null, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39 ], [ %i.cp, %bb.o ], [ %i.bu, %bb.l ]
+bb.p:                                             ; preds = %bb.o, %bb.l, %bb.n, %bb.j, %bb.g, %bb.i, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39, %bb.e, %bb.d
+  %.sroa.070.2 = phi ptr [ %i.v, %bb.e ], [ null, %bb.d ], [ %1, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39 ], [ %spec.select, %bb.i ], [ %i.bf, %bb.j ], [ %i.al, %bb.g ], [ %i.co, %bb.o ], [ null, %bb.l ], [ %spec.select72, %bb.n ]
+  %.sroa.12.2 = phi ptr [ %i.w, %bb.e ], [ %i.t, %bb.d ], [ null, %_ZNKSt4lessIN5vcpkg7TripletEEclERKS1_S4_.exit39 ], [ %spec.select71, %bb.i ], [ %i.bg, %bb.j ], [ %i.al, %bb.g ], [ %i.cp, %bb.o ], [ %i.bu, %bb.l ], [ %spec.select73, %bb.n ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

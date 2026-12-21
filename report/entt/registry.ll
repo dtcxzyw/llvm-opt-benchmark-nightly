@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %6 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !2733 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !2733 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -222,11 +222,11 @@ _ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortIiZN8Registry8
 
 .lr.ph27:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %3, align 8, !tbaa !273
-  store i64 %i.e, ptr %4, align 8, !tbaa !273
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %3, align 8, !tbaa !273
+  store ptr %i.b, ptr %4, align 8, !tbaa !273
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h
@@ -390,9 +390,9 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
 
 .lr.ph43:                                         ; preds = %.lr.ph, %bb.b
   %.02342 = phi i64 [ %i.ci, %bb.b ], [ %2, %.lr.ph ]
-  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 3 uses
+  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 2 uses
   %i.u = phi i64 [ %i.cj, %bb.b ], [ %i.b, %.lr.ph ] ; 2 uses
-  %i.v = inttoptr i64 %i.t to ptr                 ; 2 uses
+  %i.v = inttoptr i64 %i.t to ptr                 ; 3 uses
   %i.w = inttoptr i64 %i.u to ptr                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -402,7 +402,7 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
   %i.y = ashr exact i64 %i.x, 2
   %.neg.i = sdiv i64 %i.y, -2
   %i.z = getelementptr inbounds [4 x i8], ptr %i.v, i64 %.neg.i
-  store i64 %i.t, ptr %4, align 8, !tbaa !273, !noalias !2747
+  store ptr %i.v, ptr %4, align 8, !tbaa !273, !noalias !2747
   %i.aa = getelementptr inbounds i8, ptr %i.v, i64 -4 ; 3 uses
   store ptr %i.aa, ptr %5, align 8, !tbaa !273, !alias.scope !2748, !noalias !2747
   %i.ab = ptrtoint ptr %i.z to i64
@@ -805,7 +805,7 @@ bb.a:
   %5 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %6 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3161 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3161 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -822,11 +822,11 @@ _ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortIiSt4lessIvES0
 
 .lr.ph27:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %3, align 8, !tbaa !273
-  store i64 %i.e, ptr %4, align 8, !tbaa !273
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %3, align 8, !tbaa !273
+  store ptr %i.b, ptr %4, align 8, !tbaa !273
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h
@@ -990,9 +990,9 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
 
 .lr.ph43:                                         ; preds = %.lr.ph, %bb.b
   %.02342 = phi i64 [ %i.ci, %bb.b ], [ %2, %.lr.ph ]
-  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 3 uses
+  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 2 uses
   %i.u = phi i64 [ %i.cj, %bb.b ], [ %i.b, %.lr.ph ] ; 2 uses
-  %i.v = inttoptr i64 %i.t to ptr                 ; 2 uses
+  %i.v = inttoptr i64 %i.t to ptr                 ; 3 uses
   %i.w = inttoptr i64 %i.u to ptr                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -1002,7 +1002,7 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
   %i.y = ashr exact i64 %i.x, 2
   %.neg.i = sdiv i64 %i.y, -2
   %i.z = getelementptr inbounds [4 x i8], ptr %i.v, i64 %.neg.i
-  store i64 %i.t, ptr %4, align 8, !tbaa !273, !noalias !3175
+  store ptr %i.v, ptr %4, align 8, !tbaa !273, !noalias !3175
   %i.aa = getelementptr inbounds i8, ptr %i.v, i64 -4 ; 3 uses
   store ptr %i.aa, ptr %5, align 8, !tbaa !273, !alias.scope !3176, !noalias !3175
   %i.ab = ptrtoint ptr %i.z to i64
@@ -1405,7 +1405,7 @@ bb.a:
   %5 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %6 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3218 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3218 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -1422,11 +1422,11 @@ _ZNK4entt8std_sortclIZNS_14basic_registryINS_6entityESaIS3_EE4sortIjSt4lessIvES0
 
 .lr.ph27:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %3, align 8, !tbaa !273
-  store i64 %i.e, ptr %4, align 8, !tbaa !273
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %3, align 8, !tbaa !273
+  store ptr %i.b, ptr %4, align 8, !tbaa !273
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h
@@ -1590,9 +1590,9 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
 
 .lr.ph43:                                         ; preds = %.lr.ph, %bb.b
   %.02342 = phi i64 [ %i.ci, %bb.b ], [ %2, %.lr.ph ]
-  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 3 uses
+  %i.t = phi i64 [ %i.cl, %bb.b ], [ %i.a, %.lr.ph ] ; 2 uses
   %i.u = phi i64 [ %i.cj, %bb.b ], [ %i.b, %.lr.ph ] ; 2 uses
-  %i.v = inttoptr i64 %i.t to ptr                 ; 2 uses
+  %i.v = inttoptr i64 %i.t to ptr                 ; 3 uses
   %i.w = inttoptr i64 %i.u to ptr                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
@@ -1602,7 +1602,7 @@ _ZSt14__partial_sortISt16reverse_iteratorIN9__gnu_cxx17__normal_iteratorIPN4entt
   %i.y = ashr exact i64 %i.x, 2
   %.neg.i = sdiv i64 %i.y, -2
   %i.z = getelementptr inbounds [4 x i8], ptr %i.v, i64 %.neg.i
-  store i64 %i.t, ptr %4, align 8, !tbaa !273, !noalias !3232
+  store ptr %i.v, ptr %4, align 8, !tbaa !273, !noalias !3232
   %i.aa = getelementptr inbounds i8, ptr %i.v, i64 -4 ; 3 uses
   store ptr %i.aa, ptr %5, align 8, !tbaa !273, !alias.scope !3233, !noalias !3232
   %i.ab = ptrtoint ptr %i.z to i64
@@ -2005,7 +2005,7 @@ bb.a:
   %4 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %5 = alloca %"class.std::reverse_iterator.935", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3275 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !273, !noalias !3275 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -2022,11 +2022,11 @@ _ZNK4entt8std_sortclISt4lessIvEJETkSt22random_access_iteratorSt16reverse_iterato
 
 .lr.ph25:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %2, align 8, !tbaa !273
-  store i64 %i.e, ptr %3, align 8, !tbaa !273
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %2, align 8, !tbaa !273
+  store ptr %i.b, ptr %3, align 8, !tbaa !273
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h

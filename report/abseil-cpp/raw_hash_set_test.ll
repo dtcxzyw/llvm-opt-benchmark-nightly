@@ -205,8 +205,8 @@ bb.v:                                             ; preds = %bb.p, %bb.i
   br i1 %.not.i, label %_ZNSt8_Rb_treeImSt4pairIKmN4absl12lts_2026052618container_internal12_GLOBAL__N_110ProbeStatsEESt10_Select1stIS7_ESt4lessImESaIS7_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS7_E.exit.i.i, label %.thread.i
 
 .thread.i:                                        ; preds = %bb.v, %bb.u, %._crit_edge.thread.i54.i.i, %bb.r, %bb.n, %._crit_edge.thread.i33.i.i, %bb.k, %bb.g, %._crit_edge.thread.i.i.i, %bb.d
-  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %bb.v ], [ %.010.lcssa19.i25.i.i, %bb.n ], [ %.010.lcssa19.i.i.i, %bb.g ], [ %spec.select22.i.i, %bb.k ], [ %.010.lcssa20.i55.i.i, %._crit_edge.thread.i54.i.i ], [ %.010.lcssa20.i34.i.i, %._crit_edge.thread.i33.i.i ], [ %.010.lcssa20.i.i.i, %._crit_edge.thread.i.i.i ], [ %spec.select24.i.i, %bb.r ], [ %i.p, %bb.d ], [ %.010.lcssa19.i46.i.i, %bb.u ] ; 3 uses
-  %.sroa.021.2.i9.i = phi ptr [ %.sroa.021.2.i.i, %bb.v ], [ null, %bb.n ], [ null, %bb.g ], [ %spec.select.i.i, %bb.k ], [ null, %._crit_edge.thread.i54.i.i ], [ null, %._crit_edge.thread.i33.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ %spec.select23.i.i, %bb.r ], [ null, %bb.d ], [ null, %bb.u ]
+  %.sroa.12.2.i10.i = phi ptr [ %.sroa.12.2.i.i, %bb.v ], [ %.010.lcssa19.i25.i.i, %bb.n ], [ %.010.lcssa19.i.i.i, %bb.g ], [ %i.p, %bb.d ], [ %.010.lcssa20.i55.i.i, %._crit_edge.thread.i54.i.i ], [ %spec.select24.i.i, %bb.r ], [ %spec.select22.i.i, %bb.k ], [ %.010.lcssa20.i34.i.i, %._crit_edge.thread.i33.i.i ], [ %.010.lcssa20.i.i.i, %._crit_edge.thread.i.i.i ], [ %.010.lcssa19.i46.i.i, %bb.u ] ; 3 uses
+  %.sroa.021.2.i9.i = phi ptr [ %.sroa.021.2.i.i, %bb.v ], [ null, %bb.n ], [ null, %bb.g ], [ null, %bb.d ], [ null, %._crit_edge.thread.i54.i.i ], [ %spec.select23.i.i, %bb.r ], [ %spec.select.i.i, %bb.k ], [ null, %._crit_edge.thread.i33.i.i ], [ null, %._crit_edge.thread.i.i.i ], [ null, %bb.u ]
   %.not.i.i11.i = icmp ne ptr %.sroa.021.2.i9.i, null
   %i.bm = icmp eq ptr %.sroa.12.2.i10.i, %i.b
   %or.cond.i.i.i = select i1 %.not.i.i11.i, i1 true, i1 %i.bm
@@ -228,7 +228,7 @@ bb.x:                                             ; preds = %bb.w, %.thread.i
   br label %_ZNSt8_Rb_treeImSt4pairIKmN4absl12lts_2026052618container_internal12_GLOBAL__N_110ProbeStatsEESt10_Select1stIS7_ESt4lessImESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit
 
 _ZNSt8_Rb_treeImSt4pairIKmN4absl12lts_2026052618container_internal12_GLOBAL__N_110ProbeStatsEESt10_Select1stIS7_ESt4lessImESaIS7_EE12_M_drop_nodeEPSt13_Rb_tree_nodeIS7_E.exit.i.i: ; preds = %bb.v, %bb.u, %bb.o, %bb.n, %bb.g
-  %.sroa.01.0.ph.i = phi ptr [ %.sroa.021.2.i.i, %bb.v ], [ %.sroa.01.0.i26.i.i, %bb.n ], [ %.sroa.01.0.i.i.i, %bb.g ], [ %.sroa.01.0.i47.i.i, %bb.u ], [ %.08.lcssa.i.i.i18, %bb.o ]
+  %.sroa.01.0.ph.i = phi ptr [ %.sroa.021.2.i.i, %bb.v ], [ %.sroa.01.0.i.i.i, %bb.g ], [ %.sroa.01.0.i47.i.i, %bb.u ], [ %.sroa.01.0.i26.i.i, %bb.n ], [ %.08.lcssa.i.i.i18, %bb.o ]
   tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef 88) #44
   br label %_ZNSt8_Rb_treeImSt4pairIKmN4absl12lts_2026052618container_internal12_GLOBAL__N_110ProbeStatsEESt10_Select1stIS7_ESt4lessImESaIS7_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS1_EESI_IJEEEEESt17_Rb_tree_iteratorIS7_ESt23_Rb_tree_const_iteratorIS7_EDpOT_.exit
 

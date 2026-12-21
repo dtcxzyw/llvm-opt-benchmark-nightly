@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %"class.std::reverse_iterator.225", align 8 ; 5 uses
   %5 = alloca %"class.std::reverse_iterator.225", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !113, !noalias !2913 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !113, !noalias !2913 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -222,11 +222,11 @@ _ZNK4entt8std_sortclISt4lessIvEJETkSt22random_access_iteratorSt16reverse_iterato
 
 .lr.ph25:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %2, align 8, !tbaa !113
-  store i64 %i.e, ptr %3, align 8, !tbaa !113
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %2, align 8, !tbaa !113
+  store ptr %i.b, ptr %3, align 8, !tbaa !113
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h
@@ -629,7 +629,7 @@ bb.a:
   %4 = alloca %"class.std::reverse_iterator.231", align 8 ; 5 uses
   %5 = alloca %"class.std::reverse_iterator.231", align 8 ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !113, !noalias !2956 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !113, !noalias !2956 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
@@ -646,11 +646,11 @@ _ZNK4entt8std_sortclISt4lessIvEJETkSt22random_access_iteratorSt16reverse_iterato
 
 .lr.ph25:                                         ; preds = %bb.a
   %.idx = shl nsw i64 %1, 2
-  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx
-  %i.e = ptrtoint ptr %i.b to i64                 ; 2 uses
-  %i.f = ptrtoint ptr %i.d to i64                 ; 2 uses
-  store i64 %i.f, ptr %2, align 8, !tbaa !113
-  store i64 %i.e, ptr %3, align 8, !tbaa !113
+  %i.d = getelementptr inbounds i8, ptr %i.b, i64 %.idx ; 2 uses
+  %i.e = ptrtoint ptr %i.b to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  store ptr %i.d, ptr %2, align 8, !tbaa !113
+  store ptr %i.b, ptr %3, align 8, !tbaa !113
   %i.g = tail call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %1, i1 true)
   %i.h = shl nuw nsw i64 %i.g, 1
   %i.i = sub nuw nsw i64 126, %i.h

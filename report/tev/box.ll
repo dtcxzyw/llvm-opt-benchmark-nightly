@@ -205,23 +205,23 @@ middle.block201:                                  ; preds = %vector.body192
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.x, %.lr.ph.i.i.i.prol
-  %.sroa.027.0.i.i.i.prol = phi ptr [ %i.gy, %.lr.ph.i.i.i.prol ], [ %.sroa.0.0.i.i.i.prol, %bb.x ]
-  %.sroa.0.0.i.i.i.prol = phi ptr [ %i.ha, %.lr.ph.i.i.i.prol ], [ %.sroa.0.1.i.i.i.prol, %bb.x ] ; 5 uses
-  %i.hb = load i32, ptr %.sroa.0.0.i.i.i.prol, align 2
-  store i32 %i.hb, ptr %.sroa.027.0.i.i.i.prol, align 2
-  %i.hc = ptrtoint ptr %.sroa.0.0.i.i.i.prol to i64
+  %.sroa.027.0.i.i.i.prol = phi ptr [ %i.ha, %.lr.ph.i.i.i.prol ], [ %.sroa.0.1.i.i.i.prol, %bb.x ] ; 5 uses
+  %.sroa.0.0.i.i.i.prol = phi ptr [ %i.gy, %.lr.ph.i.i.i.prol ], [ %.sroa.027.0.i.i.i.prol, %bb.x ]
+  %i.hb = load i32, ptr %.sroa.027.0.i.i.i.prol, align 2
+  store i32 %i.hb, ptr %.sroa.0.0.i.i.i.prol, align 2
+  %i.hc = ptrtoint ptr %.sroa.027.0.i.i.i.prol to i64
   %i.hd = sub i64 %i.fa, %i.hc
   %i.he = ashr exact i64 %i.hd, 2                 ; 2 uses
   %i.hf = icmp slt i64 %i.ez, %i.he
-  %6 = getelementptr inbounds i8, ptr %.sroa.0.0.i.i.i.prol, i64 %i.ey
-  %7 = sub nsw i64 %i.ez, %i.he
-  %8 = getelementptr inbounds [4 x i8], ptr %.sroa.016.0, i64 %7
-  %.sroa.0.1.i.i.i.prol = select i1 %i.hf, ptr %6, ptr %8 ; 2 uses
+  %6 = sub nsw i64 %i.ez, %i.he
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %.sroa.016.0, i64 %6
+  %8 = getelementptr inbounds i8, ptr %.sroa.027.0.i.i.i.prol, i64 %i.ey
+  %.sroa.0.1.i.i.i.prol = select i1 %i.hf, ptr %8, ptr %7 ; 2 uses
   %.not39.i.i.i.prol = icmp eq ptr %.sroa.0.1.i.i.i.prol, %i.gy
   br i1 %.not39.i.i.i.prol, label %.lr.ph.i.i.i.prol.loopexit.unr-lcssa, label %bb.x, !llvm.loop !2938
 
 .lr.ph.i.i.i.prol.loopexit.unr-lcssa:             ; preds = %bb.x
-  store i32 %i.gz, ptr %.sroa.0.0.i.i.i.prol, align 2
+  store i32 %i.gz, ptr %.sroa.027.0.i.i.i.prol, align 2
   br label %.lr.ph.i.i.i.prol.loopexit
 
 .lr.ph.i.i.i.prol.loopexit:                       ; preds = %.lr.ph.i.i.i.prol.loopexit.unr-lcssa, %.lr.ph.preheader.i.i.i
@@ -241,46 +241,46 @@ bb.x:                                             ; preds = %bb.x, %.lr.ph.i.i.i
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.y, %.lr.ph.i.i.i
-  %.sroa.027.0.i.i.i = phi ptr [ %i.hi, %.lr.ph.i.i.i ], [ %.sroa.0.0.i.i.i, %bb.y ]
-  %.sroa.0.0.i.i.i = phi ptr [ %i.hk, %.lr.ph.i.i.i ], [ %.sroa.0.1.i.i.i, %bb.y ] ; 5 uses
-  %i.hl = load i32, ptr %.sroa.0.0.i.i.i, align 2
-  store i32 %i.hl, ptr %.sroa.027.0.i.i.i, align 2
-  %i.hm = ptrtoint ptr %.sroa.0.0.i.i.i to i64
+  %.sroa.027.0.i.i.i = phi ptr [ %i.hk, %.lr.ph.i.i.i ], [ %.sroa.0.1.i.i.i, %bb.y ] ; 5 uses
+  %.sroa.0.0.i.i.i = phi ptr [ %i.hi, %.lr.ph.i.i.i ], [ %.sroa.027.0.i.i.i, %bb.y ]
+  %i.hl = load i32, ptr %.sroa.027.0.i.i.i, align 2
+  store i32 %i.hl, ptr %.sroa.0.0.i.i.i, align 2
+  %i.hm = ptrtoint ptr %.sroa.027.0.i.i.i to i64
   %i.hn = sub i64 %i.fa, %i.hm
   %i.ho = ashr exact i64 %i.hn, 2                 ; 2 uses
   %i.hp = icmp slt i64 %i.ez, %i.ho
-  %9 = getelementptr inbounds i8, ptr %.sroa.0.0.i.i.i, i64 %i.ey
-  %10 = sub nsw i64 %i.ez, %i.ho
-  %11 = getelementptr inbounds [4 x i8], ptr %.sroa.016.0, i64 %10
-  %.sroa.0.1.i.i.i = select i1 %i.hp, ptr %9, ptr %11 ; 2 uses
+  %9 = sub nsw i64 %i.ez, %i.ho
+  %10 = getelementptr inbounds nuw [4 x i8], ptr %.sroa.016.0, i64 %9
+  %11 = getelementptr inbounds i8, ptr %.sroa.027.0.i.i.i, i64 %i.ey
+  %.sroa.0.1.i.i.i = select i1 %i.hp, ptr %11, ptr %10 ; 2 uses
   %.not39.i.i.i = icmp eq ptr %.sroa.0.1.i.i.i, %i.hi
   br i1 %.not39.i.i.i, label %.lr.ph.i.i.i.1, label %bb.y, !llvm.loop !2938
 
 .lr.ph.i.i.i.1:                                   ; preds = %bb.y
-  store i32 %i.hj, ptr %.sroa.0.0.i.i.i, align 2
+  store i32 %i.hj, ptr %.sroa.027.0.i.i.i, align 2
   %i.hq = getelementptr inbounds i8, ptr %.sroa.030.041.i.i.i, i64 -8 ; 6 uses
   %i.hr = load i32, ptr %i.hq, align 2
   %i.hs = getelementptr inbounds i8, ptr %i.hq, i64 %i.ey
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.z, %.lr.ph.i.i.i.1
-  %.sroa.027.0.i.i.i.1 = phi ptr [ %i.hq, %.lr.ph.i.i.i.1 ], [ %.sroa.0.0.i.i.i.1, %bb.z ]
-  %.sroa.0.0.i.i.i.1 = phi ptr [ %i.hs, %.lr.ph.i.i.i.1 ], [ %.sroa.0.1.i.i.i.1, %bb.z ] ; 5 uses
-  %i.ht = load i32, ptr %.sroa.0.0.i.i.i.1, align 2
-  store i32 %i.ht, ptr %.sroa.027.0.i.i.i.1, align 2
-  %i.hu = ptrtoint ptr %.sroa.0.0.i.i.i.1 to i64
+  %.sroa.027.0.i.i.i.1 = phi ptr [ %i.hs, %.lr.ph.i.i.i.1 ], [ %.sroa.0.1.i.i.i.1, %bb.z ] ; 5 uses
+  %.sroa.0.0.i.i.i.1 = phi ptr [ %i.hq, %.lr.ph.i.i.i.1 ], [ %.sroa.027.0.i.i.i.1, %bb.z ]
+  %i.ht = load i32, ptr %.sroa.027.0.i.i.i.1, align 2
+  store i32 %i.ht, ptr %.sroa.0.0.i.i.i.1, align 2
+  %i.hu = ptrtoint ptr %.sroa.027.0.i.i.i.1 to i64
   %i.hv = sub i64 %i.fa, %i.hu
   %i.hw = ashr exact i64 %i.hv, 2                 ; 2 uses
   %i.hx = icmp slt i64 %i.ez, %i.hw
-  %12 = getelementptr inbounds i8, ptr %.sroa.0.0.i.i.i.1, i64 %i.ey
-  %13 = sub nsw i64 %i.ez, %i.hw
-  %14 = getelementptr inbounds [4 x i8], ptr %.sroa.016.0, i64 %13
-  %.sroa.0.1.i.i.i.1 = select i1 %i.hx, ptr %12, ptr %14 ; 2 uses
+  %12 = sub nsw i64 %i.ez, %i.hw
+  %13 = getelementptr inbounds nuw [4 x i8], ptr %.sroa.016.0, i64 %12
+  %14 = getelementptr inbounds i8, ptr %.sroa.027.0.i.i.i.1, i64 %i.ey
+  %.sroa.0.1.i.i.i.1 = select i1 %i.hx, ptr %14, ptr %13 ; 2 uses
   %.not39.i.i.i.1 = icmp eq ptr %.sroa.0.1.i.i.i.1, %i.hq
   br i1 %.not39.i.i.i.1, label %bb.aa, label %bb.z, !llvm.loop !2938
 
 bb.aa:                                            ; preds = %bb.z
-  store i32 %i.hr, ptr %.sroa.0.0.i.i.i.1, align 2
+  store i32 %i.hr, ptr %.sroa.027.0.i.i.i.1, align 2
   %.not.i.i.i.1 = icmp eq ptr %i.hq, %.sroa.016.0
   br i1 %.not.i.i.i.1, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !2939
 
