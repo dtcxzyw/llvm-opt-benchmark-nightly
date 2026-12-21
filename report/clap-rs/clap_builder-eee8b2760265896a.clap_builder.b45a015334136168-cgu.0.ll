@@ -205,9 +205,10 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = load i64, ptr %i.h, align 8, !alias.scope !12729 ; 2 uses
+  %3 = load b64, ptr %i.h, align 8, !alias.scope !12729 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64
   %i.k = load i64, ptr %i.i, align 8, !alias.scope !12729 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast18.i = bitcast b64 %3 to ptr
   %i.l = load i32, ptr %i.j, align 4, !range !51, !alias.scope !12729
   switch i32 %i.g, label %default.unreachable [
     i32 0, label %.lr.ph.i.split.us.i
@@ -252,7 +253,7 @@ bb.b:                                             ; preds = %.lr.ph.i.split.us10
 _RNCINvMs4_NtCsfu0rQaTkGUu_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.i.us.i: ; preds = %bb.b
   %i.ab = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.ac = load ptr, ptr %i.ab, align 8, !alias.scope !12732, !noalias !12734, !nonnull !10, !noundef !10
-  %bcmp.i.i.i.us.i = tail call i32 @bcmp(ptr nonnull %i.ac, ptr nonnull %.cast.i, i64 %i.k), !noalias !12735
+  %bcmp.i.i.i.us.i = tail call i32 @bcmp(ptr nonnull %i.ac, ptr nonnull %.cast18.i, i64 %i.k), !noalias !12735
   %i.ad = icmp eq i32 %bcmp.i.i.i.us.i, 0
   br i1 %i.ad, label %.split.us.i, label %_RNCINvMs4_NtCsfu0rQaTkGUu_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us11.i
 
@@ -272,7 +273,7 @@ _RNCINvMs4_NtCsfu0rQaTkGUu_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE
 .split5.i.us.i:                                   ; preds = %.lr.ph.i.split.us14.i
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !12732, !noalias !12734, !noundef !10
-  %i.al = icmp eq i64 %i.ak, %3
+  %i.al = icmp eq i64 %i.ak, %.cast.i
   br i1 %i.al, label %.split.us.i, label %_RNCINvMs4_NtCsfu0rQaTkGUu_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i
 
 _RNCINvMs4_NtCsfu0rQaTkGUu_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i: ; preds = %.split5.i.us.i, %.lr.ph.i.split.us14.i
@@ -675,7 +676,7 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !12732 = !{!12727}
 !12733 = !{!12723}
 !12734 = !{!12726, !12725, !12720, !12721}
-!12735 = !{!12727, !12723, !12726, !12725, !12720, !12721}
+!12735 = !{!12727, !12723, !12726, !12725}
 !12736 = !{!12720, !12721}
 !12737 = distinct !{!12737, i1 true, !"_RNvXs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3strNtNtCs4wP2HXfJTCR_5alloc6string6StringINtNtCsj6eKBz9Db1c_4core7convert4FromNtB5_3StrE4from"}
 !12738 = distinct !{!12738, !12737, !"_RNvXs2_NtNtCsfu0rQaTkGUu_12clap_builder7builder3strNtNtCs4wP2HXfJTCR_5alloc6string6StringINtNtCsj6eKBz9Db1c_4core7convert4FromNtB5_3StrE4from: argument 0"}

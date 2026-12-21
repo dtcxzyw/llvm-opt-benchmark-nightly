@@ -41,6 +41,7 @@ $_ZN2v88internal16CallOptimization26AnalyzePossibleApiFunctionINS0_12LocalIsolat
 ; Function Attrs: mustprogress nounwind uwtable
 define weak_odr hidden void @_ZN2v88internal16CallOptimizationC2INS0_7IsolateEEEPT_NS0_6HandleINS0_6ObjectEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr %2) unnamed_addr #0 comdat($_ZN2v88internal16CallOptimizationC5INS0_7IsolateEEEPT_NS0_6HandleINS0_6ObjectEEE) align 2 !guid !11 {
 bb.a:
+  %.sroa.06.i = alloca ptr, align 8               ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -62,6 +63,8 @@ _ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %bb.a
   br i1 %i.n, label %bb.b, label %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit
 
 bb.b:                                             ; preds = %_ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.06.i)
+  store ptr %2, ptr %.sroa.06.i, align 8
   %i.o = load ptr, ptr @_ZN2v88internal12IsolateGroup22default_isolate_group_E, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 10688
   %i.q = add i64 %i.e, 23
@@ -88,7 +91,7 @@ _ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.e
   %i.ae = inttoptr i64 %i.ad to ptr
   %i.af = load i16, ptr %i.ae, align 2
   %.not.i.i = icmp eq i16 %i.af, 104
-  br i1 %.not.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a, label %bb.d
+  br i1 %.not.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i
   %i.ag = add i64 %i.e, 31
@@ -98,7 +101,7 @@ bb.d:                                             ; preds = %_ZNK2v88internal10J
   %i.ak = inttoptr i64 %i.aj to ptr
   %i.al = load atomic volatile i64, ptr %i.ak acquire, align 8
   %.not.i.i.i = icmp eq i64 %i.al, 446676598784
-  br i1 %.not.i.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a, label %bb.e
+  br i1 %.not.i.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.am = add i64 %i.ai, 7
@@ -116,12 +119,17 @@ _ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i: ; pre
   %i.av = load atomic volatile i16, ptr %i.au monotonic, align 2
   %i.aw = add i16 %i.av, -177
   %i.ax = icmp ult i16 %i.aw, -4
-  br i1 %i.ax, label %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
+  br i1 %i.ax, label %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
 
 _ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i: ; preds = %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %bb.e
-  %3 = ptrtoint ptr %2 to i64
-  store i64 %3, ptr %0, align 8
-  tail call void @_ZN2v88internal16CallOptimization26AnalyzePossibleApiFunctionINS0_7IsolateEEEvPT_NS0_12DirectHandleINS0_10JSFunctionEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr nonnull %2)
+  %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i = load b64, ptr %.sroa.06.i, align 8 ; 2 uses
+  store b64 %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i, ptr %0, align 8
+  %.sroa.0.0.copyload.cast.i = bitcast b64 %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i to ptr
+  tail call void @_ZN2v88internal16CallOptimization26AnalyzePossibleApiFunctionINS0_7IsolateEEEvPT_NS0_12DirectHandleINS0_10JSFunctionEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr %.sroa.0.0.copyload.cast.i)
+  br label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
+
+_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit: ; preds = %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i, %bb.d, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.06.i)
   br label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
 
 _ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %_ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit
@@ -187,13 +195,14 @@ bb.j:                                             ; preds = %_ZN2v88internal6han
   store i8 %i.cf, ptr %i.d, align 1
   br label %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
 
-_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a: ; preds = %bb.a, %bb.j, %bb.f, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %bb.d, %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i, %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit
+_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a: ; preds = %bb.a, %bb.j, %bb.f, %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit, %_ZN2v88internal16CallOptimization10InitializeINS0_7IsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
 define weak_odr hidden void @_ZN2v88internal16CallOptimizationC2INS0_12LocalIsolateEEEPT_NS0_6HandleINS0_6ObjectEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr %2) unnamed_addr #0 comdat($_ZN2v88internal16CallOptimizationC5INS0_12LocalIsolateEEEPT_NS0_6HandleINS0_6ObjectEEE) align 2 !guid !12 {
 bb.a:
+  %.sroa.06.i = alloca ptr, align 8               ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -215,6 +224,8 @@ _ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %bb.a
   br i1 %i.n, label %bb.b, label %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit
 
 bb.b:                                             ; preds = %_ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.06.i)
+  store ptr %2, ptr %.sroa.06.i, align 8
   %i.o = load ptr, ptr @_ZN2v88internal12IsolateGroup22default_isolate_group_E, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 10688
   %i.q = add i64 %i.e, 23
@@ -241,7 +252,7 @@ _ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.e
   %i.ae = inttoptr i64 %i.ad to ptr
   %i.af = load i16, ptr %i.ae, align 2
   %.not.i.i = icmp eq i16 %i.af, 104
-  br i1 %.not.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a, label %bb.d
+  br i1 %.not.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i
   %i.ag = add i64 %i.e, 31
@@ -251,7 +262,7 @@ bb.d:                                             ; preds = %_ZNK2v88internal10J
   %i.ak = inttoptr i64 %i.aj to ptr
   %i.al = load atomic volatile i64, ptr %i.ak acquire, align 8
   %.not.i.i.i = icmp eq i64 %i.al, 446676598784
-  br i1 %.not.i.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a, label %bb.e
+  br i1 %.not.i.i.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.am = add i64 %i.ai, 7
@@ -269,12 +280,17 @@ _ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i: ; pre
   %i.av = load atomic volatile i16, ptr %i.au monotonic, align 2
   %i.aw = add i16 %i.av, -177
   %i.ax = icmp ult i16 %i.aw, -4
-  br i1 %i.ax, label %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
+  br i1 %i.ax, label %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
 
 _ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i: ; preds = %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %bb.e
-  %3 = ptrtoint ptr %2 to i64
-  store i64 %3, ptr %0, align 8
-  tail call void @_ZN2v88internal16CallOptimization26AnalyzePossibleApiFunctionINS0_12LocalIsolateEEEvPT_NS0_12DirectHandleINS0_10JSFunctionEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr nonnull %2)
+  %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i = load b64, ptr %.sroa.06.i, align 8 ; 2 uses
+  store b64 %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i, ptr %0, align 8
+  %.sroa.0.0.copyload.cast.i = bitcast b64 %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..i to ptr
+  tail call void @_ZN2v88internal16CallOptimization26AnalyzePossibleApiFunctionINS0_12LocalIsolateEEEvPT_NS0_12DirectHandleINS0_10JSFunctionEEE(ptr noundef nonnull align 8 dereferenceable(26) %0, ptr noundef %1, ptr %.sroa.0.0.copyload.cast.i)
+  br label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
+
+_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit: ; preds = %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i, %bb.d, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.06.i)
   br label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
 
 _ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %_ZN2v88internal12IsJSFunctionENS0_6TaggedINS0_6ObjectEEE.exit
@@ -357,7 +373,7 @@ bb.m:                                             ; preds = %_ZN2v88internal6han
   store i8 %i.cj, ptr %i.d, align 1
   br label %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a
 
-_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a: ; preds = %bb.a, %bb.m, %bb.f, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.thread11.i, %_ZNK2v88internal10JSFunction11is_compiledENS0_17IsolateForSandboxE.exit.i, %bb.d, %_ZNK2v88internal10JSFunction4codeENS0_17IsolateForSandboxENS_14AcquireLoadTagE.exit.i.i, %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit
+_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit.a: ; preds = %bb.a, %bb.m, %bb.f, %_ZN2v88internal22IsFunctionTemplateInfoENS0_6TaggedINS0_6ObjectEEE.exit, %_ZN2v88internal16CallOptimization10InitializeINS0_12LocalIsolateEEEvPT_NS0_6HandleINS0_10JSFunctionEEE.exit
   ret void
 }
 

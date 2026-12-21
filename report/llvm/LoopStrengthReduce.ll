@@ -205,24 +205,26 @@ _ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.thread.i.i.i: ; preds = %._c
   br label %bb.gi
 
 .lr.ph.preheader.i.i.i.i:                         ; preds = %._crit_edge.i.i114
-  %46 = ptrtoint ptr %.val.i79.i.i to i64
+  %46 = bitcast ptr %.val.i79.i.i to b64
   br label %.lr.ph.i.i.i.i116
 
 .lr.ph.i.i.i.i116:                                ; preds = %.lr.ph.i.i.i.i116, %.lr.ph.preheader.i.i.i.i
-  %47 = phi i64 [ %48, %.lr.ph.i.i.i.i116 ], [ %46, %.lr.ph.preheader.i.i.i.i ] ; 2 uses
+  %47 = phi b64 [ %50, %.lr.ph.i.i.i.i116 ], [ %46, %.lr.ph.preheader.i.i.i.i ] ; 2 uses
   %.05.i.i.i.i117 = phi i32 [ %spec.select.i.i.i.i, %.lr.ph.i.i.i.i116 ], [ 0, %.lr.ph.preheader.i.i.i.i ]
-  %i.amh = inttoptr i64 %47 to ptr
+  %.cast3.i.i.i.i = bitcast b64 %47 to i64
+  %i.amh = inttoptr i64 %.cast3.i.i.i.i to ptr
   %i.ami = load i64, ptr %i.amh, align 8, !tbaa !133
   %i.amj = icmp eq i64 %i.ami, 4101
   %i.amk = zext i1 %i.amj to i32
   %spec.select.i.i.i.i = add i32 %.05.i.i.i.i117, %i.amk ; 2 uses
+  %.cast4.i.i.i.i = bitcast b64 %47 to ptr
   %i.aml = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %13) #22
   %i.amm = zext i32 %i.aml to i64
-  %.idx.i.i.i.i = shl nuw nsw i64 %i.amm, 3
-  %48 = add nuw i64 %.idx.i.i.i.i, %47            ; 3 uses
-  store i64 %48, ptr %13, align 8
-  %.cast.i.i.i.i = inttoptr i64 %48 to ptr
-  %.not.i.i81.i.i = icmp eq ptr %i.amg, %.cast.i.i.i.i
+  %48 = getelementptr inbounds nuw [8 x i8], ptr %.cast4.i.i.i.i, i64 %i.amm ; 2 uses
+  %49 = ptrtoint ptr %48 to i64                   ; 2 uses
+  store i64 %49, ptr %13, align 8
+  %.not.i.i81.i.i = icmp eq ptr %i.amg, %48
+  %50 = bitcast i64 %49 to b64
   br i1 %.not.i.i81.i.i, label %_ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.i.i.i, label %.lr.ph.i.i.i.i116
 
 _ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.i.i.i: ; preds = %.lr.ph.i.i.i.i116
@@ -625,8 +627,8 @@ _ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1
   br i1 %.not.i.i.i.i232, label %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.thread21.i.i.i.i, label %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.thread.i.i.i.i
 
 _ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.thread.i.i.i.i: ; preds = %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.i.i.i.i, %bb.gb, %bb.ga, %._crit_edge.thread.i118.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit90.thread.i.i.i.i.i, %bb.fu, %bb.ft, %._crit_edge.thread.i72.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit44.thread.i.i.i.i.i, %bb.fk, %bb.fj, %._crit_edge.thread.i.i.i.i.i.i, %bb.fg, %bb.ff
-  %.sroa.12.2.i18.i.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i.i, %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.i.i.i.i ], [ %.010.lcssa33.i107.i.i.i.i.i, %bb.gb ], [ %.010.lcssa33.i107.i.i.i.i.i, %bb.ga ], [ %.010.lcssa34.i119.i.i.i.i.i, %._crit_edge.thread.i118.i.i.i.i.i ], [ %.010.lcssa33.i61.i.i.i.i.i, %bb.ft ], [ %.010.lcssa34.i73.i.i.i.i.i, %._crit_edge.thread.i72.i.i.i.i.i ], [ %.010.lcssa33.i.i.i.i.i.i, %bb.fj ], [ %.010.lcssa34.i.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i.i ], [ %.010.lcssa33.i61.i.i.i.i.i, %bb.fu ], [ %i.aee, %bb.fg ], [ %.010.lcssa33.i.i.i.i.i.i, %bb.fk ], [ %spec.select49.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit90.thread.i.i.i.i.i ], [ %i.aee, %bb.ff ], [ %spec.select44.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit44.thread.i.i.i.i.i ] ; 4 uses
-  %.sroa.021.2.i17.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.i.i.i.i ], [ null, %bb.gb ], [ null, %bb.ga ], [ null, %._crit_edge.thread.i118.i.i.i.i.i ], [ null, %bb.ft ], [ null, %._crit_edge.thread.i72.i.i.i.i.i ], [ null, %bb.fj ], [ null, %._crit_edge.thread.i.i.i.i.i.i ], [ null, %bb.fu ], [ null, %bb.fg ], [ null, %bb.fk ], [ %spec.select48.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit90.thread.i.i.i.i.i ], [ null, %bb.ff ], [ %spec.select.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit44.thread.i.i.i.i.i ]
+  %.sroa.12.2.i18.i.i.i.i = phi ptr [ %.sroa.12.2.i.i.i.i.i, %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.i.i.i.i ], [ %.010.lcssa33.i107.i.i.i.i.i, %bb.gb ], [ %.010.lcssa33.i107.i.i.i.i.i, %bb.ga ], [ %.010.lcssa34.i119.i.i.i.i.i, %._crit_edge.thread.i118.i.i.i.i.i ], [ %spec.select49.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit90.thread.i.i.i.i.i ], [ %.010.lcssa33.i61.i.i.i.i.i, %bb.ft ], [ %.010.lcssa34.i73.i.i.i.i.i, %._crit_edge.thread.i72.i.i.i.i.i ], [ %spec.select44.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit44.thread.i.i.i.i.i ], [ %.010.lcssa33.i.i.i.i.i.i, %bb.fj ], [ %.010.lcssa34.i.i.i.i.i.i, %._crit_edge.thread.i.i.i.i.i.i ], [ %.010.lcssa33.i61.i.i.i.i.i, %bb.fu ], [ %.010.lcssa33.i.i.i.i.i.i, %bb.fk ], [ %i.aee, %bb.ff ], [ %i.aee, %bb.fg ] ; 4 uses
+  %.sroa.021.2.i17.i.i.i.i = phi ptr [ %.sroa.021.2.i.i.i.i.i, %_ZNSt8_Rb_treeIN12_GLOBAL__N_19ImmediateESt4pairIKS1_PKN4llvm4SCEVEESt10_Select1stIS8_ENS0_23KeyOrderTargetImmediateESaIS8_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS8_ERS3_.exit.i.i.i.i ], [ null, %bb.gb ], [ null, %bb.ga ], [ null, %._crit_edge.thread.i118.i.i.i.i.i ], [ %spec.select48.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit90.thread.i.i.i.i.i ], [ null, %bb.ft ], [ null, %._crit_edge.thread.i72.i.i.i.i.i ], [ %spec.select.i.i.i.i.i, %_ZNK12_GLOBAL__N_123KeyOrderTargetImmediateclERKNS_9ImmediateES3_.exit44.thread.i.i.i.i.i ], [ null, %bb.fj ], [ null, %._crit_edge.thread.i.i.i.i.i.i ], [ null, %bb.fu ], [ null, %bb.fk ], [ null, %bb.ff ], [ null, %bb.fg ]
   %.not.i.i8.i.i.i.i = icmp ne ptr %.sroa.021.2.i17.i.i.i.i, null
   %i.ahb = icmp eq ptr %.sroa.12.2.i18.i.i.i.i, %i.ade
   %or.cond.i.i.i.i.i.i = select i1 %.not.i.i8.i.i.i.i, i1 true, i1 %i.ahb
@@ -1029,7 +1031,7 @@ bb.io:                                            ; preds = %bb.im
   br i1 %or.cond46.i528.i, label %_ZNSt8_Rb_treeISt4pairImN12_GLOBAL__N_19ImmediateEES3_St9_IdentityIS3_ENS1_25KeyOrderSizeTAndImmediateESaIS3_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS3_ERKS3_.exit.thread.i.i.i.i.i.i, label %_ZNSt8_Rb_treeISt4pairImN12_GLOBAL__N_19ImmediateEES3_St9_IdentityIS3_ENS1_25KeyOrderSizeTAndImmediateESaIS3_EE17_M_insert_unique_IS3_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS3_ESt23_Rb_tree_const_iteratorIS3_EOT_RT0_.exit.i.i.i.i.i
 
 _ZNSt8_Rb_treeISt4pairImN12_GLOBAL__N_19ImmediateEES3_St9_IdentityIS3_ENS1_25KeyOrderSizeTAndImmediateESaIS3_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS3_ERKS3_.exit.thread.i.i.i.i.i.i: ; preds = %bb.io, %bb.in, %.split42.i518.i, %._crit_edge.thread.i530.i, %bb.ih, %bb.ig, %.split.i.i.i.i.i.i.i
-  %.sroa.12.2.i8.i.i.i.i.i.i = phi ptr [ %i.azn, %bb.ig ], [ %i.azn, %bb.ih ], [ %i.azn, %.split.i.i.i.i.i.i.i ], [ %.031.lcssa59.i515.i, %bb.io ], [ %.031.lcssa59.i515.i, %bb.in ], [ %.031.lcssa59.i515.i, %.split42.i518.i ], [ %.031.lcssa60.i531.i, %._crit_edge.thread.i530.i ] ; 5 uses
+  %.sroa.12.2.i8.i.i.i.i.i.i = phi ptr [ %i.azn, %.split.i.i.i.i.i.i.i ], [ %i.azn, %bb.ig ], [ %i.azn, %bb.ih ], [ %.031.lcssa59.i515.i, %bb.io ], [ %.031.lcssa59.i515.i, %bb.in ], [ %.031.lcssa59.i515.i, %.split42.i518.i ], [ %.031.lcssa60.i531.i, %._crit_edge.thread.i530.i ] ; 5 uses
   %i.bbf = icmp eq ptr %.sroa.12.2.i8.i.i.i.i.i.i, %i.zt
   br i1 %i.bbf, label %_ZNSt8_Rb_treeISt4pairImN12_GLOBAL__N_19ImmediateEES3_St9_IdentityIS3_ENS1_25KeyOrderSizeTAndImmediateESaIS3_EE10_M_insert_IS3_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS3_EPSt18_Rb_tree_node_baseSE_OT_RT0_.exit.i.i.i.i.i.i, label %bb.ip
 
@@ -1432,8 +1434,8 @@ bb.g:                                             ; preds = %bb.f, %._crit_edge.
   %i.u = icmp slt i64 %i.t, %i.s
   br i1 %i.u, label %select.unfold, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE17_M_insert_unique_IlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlESt23_Rb_tree_const_iteratorIlEOT_RT0_.exit.i
 
-select.unfold:                                    ; preds = %bb.g, %._crit_edge.thread.i.i, %bb.c
-  %.sroa.12.2.i.ph = phi ptr [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %i.g, %bb.c ], [ %.019.lcssa28.i.i, %bb.g ] ; 3 uses
+select.unfold:                                    ; preds = %bb.g, %bb.c, %._crit_edge.thread.i.i
+  %.sroa.12.2.i.ph = phi ptr [ %i.g, %bb.c ], [ %.019.lcssa29.i.i, %._crit_edge.thread.i.i ], [ %.019.lcssa28.i.i, %bb.g ] ; 3 uses
   %i.v = icmp eq ptr %.sroa.12.2.i.ph, %i.a
   br i1 %i.v, label %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE10_M_insert_IlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlEPSt18_Rb_tree_node_baseSB_OT_RT0_.exit.i.i, label %bb.h
 

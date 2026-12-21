@@ -205,24 +205,25 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.i: ; preds = %bb.n
   call void %i.ib(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.93") align 8 %3, ptr noundef nonnull align 8 dereferenceable(48) %i.hy, i64 %.sroa.0.0.copyload.i96.i) #19, !noalias !272, !inline_history !240
   %i.ic = load i8, ptr %i.ar, align 8, !noalias !272
   %i.id = trunc i8 %i.ic to i1
-  %14 = load i64, ptr %3, align 8
+  %14 = load b64, ptr %3, align 8                 ; 2 uses
   %i.ie = load i64, ptr %i.as, align 8
-  %.sink.i98.i = inttoptr i64 %14 to ptr          ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19, !noalias !272
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   br i1 %i.id, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i104.i, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit109.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i104.i: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.i
+  %.cast.le.i = bitcast b64 %14 to i64
+  %15 = inttoptr i64 %.cast.le.i to ptr
   %i.if = extractvalue { ptr, i64 } %i.hx, 1
   %i.ig = extractvalue { ptr, i64 } %i.hx, 0
-  store ptr %.sink.i98.i, ptr %2, align 8, !tbaa !79, !alias.scope !273
+  store ptr %15, ptr %2, align 8, !tbaa !79, !alias.scope !273
   call void @_ZN4llvm11reportErrorENS_5ErrorENS_9StringRefE(ptr nofree noundef nonnull align 8 dereferenceable(8) %2, ptr %i.ig, i64 %i.if) #21
   unreachable
 
 _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit109.i:  ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  store ptr %.sink.i98.i, ptr %1, align 8, !tbaa !81
+  store b64 %14, ptr %1, align 8, !tbaa !81
   store i64 %i.ie, ptr %.sroa.4.0..sroa_idx.i106.i, align 8, !tbaa !82
   %i.ih = load ptr, ptr %i.hw, align 8, !tbaa !52
   %i.ii = getelementptr inbounds nuw i8, ptr %i.ih, i64 304

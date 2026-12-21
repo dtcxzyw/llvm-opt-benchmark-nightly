@@ -205,9 +205,10 @@ bb.l:                                             ; preds = %bb.k
   %i.ih = load i64, ptr %i.dq, align 8, !range !24, !alias.scope !4822
   %.fr50.i.i.i = freeze i64 %i.ih
   %.not.i.i.i = icmp eq i64 %.fr50.i.i.i, -9223372036854775808
-  %8 = load i64, ptr %i.dv, align 8, !alias.scope !4822 ; 2 uses
+  %8 = load b64, ptr %i.dv, align 8, !alias.scope !4822 ; 2 uses
+  %.cast.i.i.i = bitcast b64 %8 to i64
   %.val2.i.i.i.i.i.i.i = load i64, ptr %i.dw, align 8, !alias.scope !4822 ; 2 uses
-  %.val.i.i.i.i.cast.i.i.i = inttoptr i64 %8 to ptr
+  %.val.i.i.i.i.cast.i.i.i = bitcast b64 %8 to ptr
   br i1 %.not.i.i.i, label %.split.i.i.i, label %.split.us44.i.i.i
 
 .split.us44.i.i.i:                                ; preds = %.noexc, %bb.n
@@ -297,7 +298,7 @@ bb.n:                                             ; preds = %._crit_edge.split.u
 "_ZN9hashbrown3raw21RawTable$LT$T$C$A$GT$4find28_$u7b$$u7b$closure$u7d$$u7d$17h3de96602e7bad486E.exit.i.i.i": ; preds = %.lr.ph.i.i.i
   %i.jp = getelementptr inbounds i8, ptr %i.jl, i64 -24
   %i.jq = load i64, ptr %i.jp, align 8, !alias.scope !4828, !noalias !4829, !noundef !18
-  %i.jr = icmp eq i64 %8, %i.jq
+  %i.jr = icmp eq i64 %i.jq, %.cast.i.i.i
   br i1 %i.jr, label %"_ZN9hashbrown3map28HashMap$LT$K$C$V$C$S$C$A$GT$9get_inner17h0c04a3a66f4ef0d2E.exit.i", label %"_ZN9hashbrown3raw21RawTable$LT$T$C$A$GT$4find28_$u7b$$u7b$closure$u7d$$u7d$17h3de96602e7bad486E.exit.thread.i.i.i", !prof !4834
 
 ._crit_edge.split.i.i.i:                          ; preds = %"_ZN9hashbrown3raw21RawTable$LT$T$C$A$GT$4find28_$u7b$$u7b$closure$u7d$$u7d$17h3de96602e7bad486E.exit.thread.i.i.i", %.split.i.i.i
@@ -700,7 +701,7 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !4830 = !{!"branch_weights", i32 1073205, i32 2146410443}
 !4831 = !{!"branch_weights", i32 2146410443, i32 1073205}
 !4832 = !{!4545, !4544}
-!4833 = !{!4547, !4540, !4546, !4538, !4536, !4542, !4531, !4532, !4528, !4529, !4526}
+!4833 = !{!4547, !4540, !4546, !4538, !4536, !4542, !4531, !4532}
 !4834 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 !4835 = !{!4526, !4521, !4522}
 !4836 = !{!4526, !4521}

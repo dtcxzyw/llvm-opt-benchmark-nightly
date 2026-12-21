@@ -205,8 +205,9 @@ bb.c:                                             ; preds = %bb.b
   %i.p = load i8, ptr %i.o, align 8, !tbaa !23, !range !26, !noundef !27
   %i.q = trunc nuw i8 %i.p to i1
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %2 = load i64, ptr %i.r, align 8                ; 4 uses
-  %.cast.i = inttoptr i64 %2 to ptr               ; 3 uses
+  %2 = load b64, ptr %i.r, align 8                ; 2 uses
+  %.cast.i = bitcast b64 %2 to i64                ; 3 uses
+  %.cast17.i = bitcast b64 %2 to ptr              ; 3 uses
   %i.s = zext nneg i32 %i.n to i64                ; 8 uses
   br i1 %i.q, label %.lr.ph.split.us.i.preheader, label %.lr.ph.split.i.preheader
 
@@ -244,7 +245,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %.lr.ph.split.us.i
   %i.ad = zext nneg i32 %i.ab to i64
-  %i.ae = getelementptr inbounds nuw i8, ptr %.cast.i, i64 %i.ad
+  %i.ae = getelementptr inbounds nuw i8, ptr %.cast17.i, i64 %i.ad
   %i.af = load i8, ptr %i.ae, align 1, !tbaa !25
   %i.ag = sext i8 %i.af to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i
@@ -262,7 +263,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i: ; preds = %bb
 
 bb.e:                                             ; preds = %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i
   %i.am = zext nneg i32 %i.ak to i64
-  %i.an = getelementptr inbounds nuw i8, ptr %.cast.i, i64 %i.am
+  %i.an = getelementptr inbounds nuw i8, ptr %.cast17.i, i64 %i.am
   %i.ao = load i8, ptr %i.an, align 1, !tbaa !25
   %i.ap = sext i8 %i.ao to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i.1
@@ -285,7 +286,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i.1: ; preds = %
   %or.cond.i.i = icmp ugt i32 %i.at, 15
   %i.au = shl nuw nsw i32 %i.at, 2
   %i.av = zext nneg i32 %i.au to i64
-  %i.aw = lshr i64 %2, %i.av
+  %i.aw = lshr i64 %.cast.i, %i.av
   %i.ax = and i64 %i.aw, 15
   %i.ay = select i1 %or.cond.i.i, i64 0, i64 %i.ax
   %i.az = add i64 %i.ay, %i.ar
@@ -295,7 +296,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i.1: ; preds = %
   %or.cond.i.i.1 = icmp ugt i32 %i.bc, 15
   %i.bd = shl nuw nsw i32 %i.bc, 2
   %i.be = zext nneg i32 %i.bd to i64
-  %i.bf = lshr i64 %2, %i.be
+  %i.bf = lshr i64 %.cast.i, %i.be
   %i.bg = and i64 %i.bf, 15
   %i.bh = select i1 %or.cond.i.i.1, i64 0, i64 %i.bg
   %i.bi = add i64 %i.bh, %i.ba                    ; 3 uses
@@ -313,8 +314,9 @@ bb.f:                                             ; preds = %bb.b
   %i.bl = load i8, ptr %i.bk, align 8, !tbaa !23, !range !26, !noundef !27
   %i.bm = trunc nuw i8 %i.bl to i1
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %3 = load i64, ptr %i.bn, align 8               ; 4 uses
-  %.cast.i6 = inttoptr i64 %3 to ptr              ; 3 uses
+  %3 = load b64, ptr %i.bn, align 8               ; 2 uses
+  %.cast.i6 = bitcast b64 %3 to i64               ; 3 uses
+  %.cast17.i7 = bitcast b64 %3 to ptr             ; 3 uses
   %i.bo = zext nneg i32 %i.bj to i64              ; 8 uses
   br i1 %i.bm, label %.lr.ph.split.us.i13.preheader, label %.lr.ph.split.i7.preheader
 
@@ -352,7 +354,7 @@ bb.f:                                             ; preds = %bb.b
 
 bb.g:                                             ; preds = %.lr.ph.split.us.i13
   %i.bz = zext nneg i32 %i.bx to i64
-  %i.ca = getelementptr inbounds nuw i8, ptr %.cast.i6, i64 %i.bz
+  %i.ca = getelementptr inbounds nuw i8, ptr %.cast17.i7, i64 %i.bz
   %i.cb = load i8, ptr %i.ca, align 1, !tbaa !25
   %i.cc = sext i8 %i.cb to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18
@@ -370,7 +372,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18: ; preds = %
 
 bb.h:                                             ; preds = %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18
   %i.ci = zext nneg i32 %i.cg to i64
-  %i.cj = getelementptr inbounds nuw i8, ptr %.cast.i6, i64 %i.ci
+  %i.cj = getelementptr inbounds nuw i8, ptr %.cast17.i7, i64 %i.ci
   %i.ck = load i8, ptr %i.cj, align 1, !tbaa !25
   %i.cl = sext i8 %i.ck to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18.1
@@ -393,7 +395,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18.1: ; preds =
   %or.cond.i.i10 = icmp ugt i32 %i.cp, 15
   %i.cq = shl nuw nsw i32 %i.cp, 2
   %i.cr = zext nneg i32 %i.cq to i64
-  %i.cs = lshr i64 %3, %i.cr
+  %i.cs = lshr i64 %.cast.i6, %i.cr
   %i.ct = and i64 %i.cs, 15
   %i.cu = select i1 %or.cond.i.i10, i64 0, i64 %i.ct
   %i.cv = add i64 %i.cu, %i.cn
@@ -403,7 +405,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18.1: ; preds =
   %or.cond.i.i10.1 = icmp ugt i32 %i.cy, 15
   %i.cz = shl nuw nsw i32 %i.cy, 2
   %i.da = zext nneg i32 %i.cz to i64
-  %i.db = lshr i64 %3, %i.da
+  %i.db = lshr i64 %.cast.i6, %i.da
   %i.dc = and i64 %i.db, 15
   %i.dd = select i1 %or.cond.i.i10.1, i64 0, i64 %i.dc
   %i.de = add i64 %i.dd, %i.cw                    ; 3 uses
@@ -432,7 +434,7 @@ _ZNK6icu_786number4impl15DecimalQuantity6toLongEb.exit.loopexit.unr-lcssa: ; pre
 
 bb.i:                                             ; preds = %.lr.ph.split.us.i.epil.preheader
   %i.dk = zext nneg i32 %i.di to i64
-  %i.dl = getelementptr inbounds nuw i8, ptr %.cast.i, i64 %i.dk
+  %i.dl = getelementptr inbounds nuw i8, ptr %.cast17.i, i64 %i.dk
   %i.dm = load i8, ptr %i.dl, align 1, !tbaa !25
   %i.dn = sext i8 %i.dm to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i.epil
@@ -458,7 +460,7 @@ _ZNK6icu_786number4impl15DecimalQuantity6toLongEb.exit.loopexit111.unr-lcssa: ; 
   %or.cond.i.i.epil = icmp ugt i32 %i.ds, 15
   %i.dt = shl nuw nsw i32 %i.ds, 2
   %i.du = zext nneg i32 %i.dt to i64
-  %i.dv = lshr i64 %2, %i.du
+  %i.dv = lshr i64 %.cast.i, %i.du
   %i.dw = and i64 %i.dv, 15
   %i.dx = select i1 %or.cond.i.i.epil, i64 0, i64 %i.dw
   %i.dy = add i64 %i.dx, %i.dq
@@ -484,7 +486,7 @@ _ZNK6icu_786number4impl15DecimalQuantity6toLongEb.exit.loopexit113.unr-lcssa: ; 
 
 bb.j:                                             ; preds = %.lr.ph.split.us.i13.epil.preheader
   %i.ee = zext nneg i32 %i.ec to i64
-  %i.ef = getelementptr inbounds nuw i8, ptr %.cast.i6, i64 %i.ee
+  %i.ef = getelementptr inbounds nuw i8, ptr %.cast17.i7, i64 %i.ee
   %i.eg = load i8, ptr %i.ef, align 1, !tbaa !25
   %i.eh = sext i8 %i.eg to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i18.epil
@@ -510,7 +512,7 @@ _ZNK6icu_786number4impl15DecimalQuantity6toLongEb.exit.loopexit115.unr-lcssa: ; 
   %or.cond.i.i10.epil = icmp ugt i32 %i.em, 15
   %i.en = shl nuw nsw i32 %i.em, 2
   %i.eo = zext nneg i32 %i.en to i64
-  %i.ep = lshr i64 %3, %i.eo
+  %i.ep = lshr i64 %.cast.i6, %i.eo
   %i.eq = and i64 %i.ep, 15
   %i.er = select i1 %or.cond.i.i10.epil, i64 0, i64 %i.eq
   %i.es = add i64 %i.er, %i.ek
@@ -538,10 +540,11 @@ bb.k:                                             ; preds = %bb.a
   %i.fd = load i8, ptr %i.fc, align 8, !tbaa !23, !range !26, !noundef !27
   %i.fe = trunc nuw i8 %i.fd to i1
   %i.ff = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %4 = load i64, ptr %i.ff, align 8               ; 2 uses
+  %4 = load b64, ptr %i.ff, align 8               ; 2 uses
+  %.cast.i26 = bitcast b64 %4 to i64
   %i.fg = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.fh = load i32, ptr %i.fg, align 8
-  %.cast.i25 = inttoptr i64 %4 to ptr
+  %.cast23.i = bitcast b64 %4 to ptr
   br i1 %i.fe, label %.lr.ph.split.us.i28, label %.lr.ph.split.i26
 
 .lr.ph.split.us.i28:                              ; preds = %.lr.ph.i24, %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i31
@@ -556,7 +559,7 @@ bb.k:                                             ; preds = %bb.a
 
 bb.l:                                             ; preds = %.lr.ph.split.us.i28
   %i.fl = zext nneg i32 %i.fj to i64
-  %i.fm = getelementptr inbounds nuw i8, ptr %.cast.i25, i64 %i.fl
+  %i.fm = getelementptr inbounds nuw i8, ptr %.cast23.i, i64 %i.fl
   %i.fn = load i8, ptr %i.fm, align 1, !tbaa !25
   %i.fo = sext i8 %i.fn to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i31
@@ -578,7 +581,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i31: ; preds = %
   %or.cond.i.i27 = icmp ugt i32 %i.fv, 15
   %i.fw = shl nuw nsw i32 %i.fv, 2
   %i.fx = zext nneg i32 %i.fw to i64
-  %i.fy = lshr i64 %4, %i.fx
+  %i.fy = lshr i64 %.cast.i26, %i.fx
   %i.fz = and i64 %i.fy, 15
   %i.ga = select i1 %or.cond.i.i27, i64 0, i64 %i.fz
   %i.gb = add nuw i64 %i.ga, %i.fu                ; 3 uses
@@ -607,10 +610,11 @@ bb.m:                                             ; preds = %bb.a
   %i.gn = load i8, ptr %i.gm, align 8, !tbaa !23, !range !26, !noundef !27
   %i.go = trunc nuw i8 %i.gn to i1
   %i.gp = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %5 = load i64, ptr %i.gp, align 8               ; 2 uses
+  %5 = load b64, ptr %i.gp, align 8               ; 2 uses
+  %.cast.i37 = bitcast b64 %5 to i64
   %i.gq = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.gr = load i32, ptr %i.gq, align 8
-  %.cast.i36 = inttoptr i64 %5 to ptr
+  %.cast23.i38 = bitcast b64 %5 to ptr
   br i1 %i.go, label %.lr.ph.split.us.i44, label %.lr.ph.split.i37
 
 .lr.ph.split.us.i44:                              ; preds = %.lr.ph.i35, %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i49
@@ -625,7 +629,7 @@ bb.m:                                             ; preds = %bb.a
 
 bb.n:                                             ; preds = %.lr.ph.split.us.i44
   %i.gv = zext nneg i32 %i.gt to i64
-  %i.gw = getelementptr inbounds nuw i8, ptr %.cast.i36, i64 %i.gv
+  %i.gw = getelementptr inbounds nuw i8, ptr %.cast23.i38, i64 %i.gv
   %i.gx = load i8, ptr %i.gw, align 1, !tbaa !25
   %i.gy = sext i8 %i.gx to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i49
@@ -647,7 +651,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.i49: ; preds = %
   %or.cond.i.i40 = icmp ugt i32 %i.hf, 15
   %i.hg = shl nuw nsw i32 %i.hf, 2
   %i.hh = zext nneg i32 %i.hg to i64
-  %i.hi = lshr i64 %5, %i.hh
+  %i.hi = lshr i64 %.cast.i37, %i.hh
   %i.hj = and i64 %i.hi, 15
   %i.hk = select i1 %or.cond.i.i40, i64 0, i64 %i.hj
   %i.hl = add nuw i64 %i.hk, %i.he                ; 3 uses
@@ -753,8 +757,9 @@ bb.a:
   %i.l = load i8, ptr %i.k, align 8, !tbaa !23, !range !26, !noundef !27
   %i.m = trunc nuw i8 %i.l to i1
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %2 = load i64, ptr %i.n, align 8                ; 4 uses
-  %.cast = inttoptr i64 %2 to ptr                 ; 3 uses
+  %2 = load b64, ptr %i.n, align 8                ; 2 uses
+  %.cast = bitcast b64 %2 to i64                  ; 3 uses
+  %.cast17 = bitcast b64 %2 to ptr                ; 3 uses
   %i.o = zext nneg i32 %.014 to i64               ; 8 uses
   br i1 %i.m, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
 
@@ -792,7 +797,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.split.us
   %i.z = zext nneg i32 %i.x to i64
-  %i.aa = getelementptr inbounds nuw i8, ptr %.cast, i64 %i.z
+  %i.aa = getelementptr inbounds nuw i8, ptr %.cast17, i64 %i.z
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !25
   %i.ac = sext i8 %i.ab to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us
@@ -810,7 +815,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us: ; preds = %bb.b
 
 bb.c:                                             ; preds = %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us
   %i.ai = zext nneg i32 %i.ag to i64
-  %i.aj = getelementptr inbounds nuw i8, ptr %.cast, i64 %i.ai
+  %i.aj = getelementptr inbounds nuw i8, ptr %.cast17, i64 %i.ai
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !25
   %i.al = sext i8 %i.ak to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.1
@@ -843,7 +848,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.1: ; preds = %bb
 
 bb.d:                                             ; preds = %.lr.ph.split.us.epil.preheader
   %i.as = zext nneg i32 %i.aq to i64
-  %i.at = getelementptr inbounds nuw i8, ptr %.cast, i64 %i.as
+  %i.at = getelementptr inbounds nuw i8, ptr %.cast17, i64 %i.as
   %i.au = load i8, ptr %i.at, align 1, !tbaa !25
   %i.av = sext i8 %i.au to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.epil
@@ -869,7 +874,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.epil: ; preds = 
   %or.cond.i.epil = icmp ugt i32 %i.ba, 15
   %i.bb = shl nuw nsw i32 %i.ba, 2
   %i.bc = zext nneg i32 %i.bb to i64
-  %i.bd = lshr i64 %2, %i.bc
+  %i.bd = lshr i64 %.cast, %i.bc
   %i.be = and i64 %i.bd, 15
   %i.bf = select i1 %or.cond.i.epil, i64 0, i64 %i.be
   %i.bg = add i64 %i.bf, %i.ay
@@ -894,7 +899,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.epil: ; preds = 
   %or.cond.i = icmp ugt i32 %i.bn, 15
   %i.bo = shl nuw nsw i32 %i.bn, 2
   %i.bp = zext nneg i32 %i.bo to i64
-  %i.bq = lshr i64 %2, %i.bp
+  %i.bq = lshr i64 %.cast, %i.bp
   %i.br = and i64 %i.bq, 15
   %i.bs = select i1 %or.cond.i, i64 0, i64 %i.br
   %i.bt = add i64 %i.bs, %i.bl
@@ -904,7 +909,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us.epil: ; preds = 
   %or.cond.i.1 = icmp ugt i32 %i.bw, 15
   %i.bx = shl nuw nsw i32 %i.bw, 2
   %i.by = zext nneg i32 %i.bx to i64
-  %i.bz = lshr i64 %2, %i.by
+  %i.bz = lshr i64 %.cast, %i.by
   %i.ca = and i64 %i.bz, 15
   %i.cb = select i1 %or.cond.i.1, i64 0, i64 %i.ca
   %i.cc = add i64 %i.cb, %i.bu                    ; 3 uses
@@ -934,10 +939,11 @@ bb.a:
   %i.i = load i8, ptr %i.h, align 8, !tbaa !23, !range !26, !noundef !27
   %i.j = trunc nuw i8 %i.i to i1
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %2 = load i64, ptr %i.k, align 8                ; 2 uses
+  %2 = load b64, ptr %i.k, align 8                ; 2 uses
+  %.cast = bitcast b64 %2 to i64
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.m = load i32, ptr %i.l, align 8
-  %.cast = inttoptr i64 %2 to ptr
+  %.cast23 = bitcast b64 %2 to ptr
   br i1 %i.j, label %.lr.ph.split.us, label %.lr.ph.split
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph, %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us
@@ -952,7 +958,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.split.us
   %i.q = zext nneg i32 %i.o to i64
-  %i.r = getelementptr inbounds nuw i8, ptr %.cast, i64 %i.q
+  %i.r = getelementptr inbounds nuw i8, ptr %.cast23, i64 %i.q
   %i.s = load i8, ptr %i.r, align 1, !tbaa !25
   %i.t = sext i8 %i.s to i64
   br label %_ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us
@@ -974,7 +980,7 @@ _ZNK6icu_786number4impl15DecimalQuantity11getDigitPosEi.exit.us: ; preds = %bb.b
   %or.cond.i = icmp ugt i32 %i.aa, 15
   %i.ab = shl nuw nsw i32 %i.aa, 2
   %i.ac = zext nneg i32 %i.ab to i64
-  %i.ad = lshr i64 %2, %i.ac
+  %i.ad = lshr i64 %.cast, %i.ac
   %i.ae = and i64 %i.ad, 15
   %i.af = select i1 %or.cond.i, i64 0, i64 %i.ae
   %i.ag = add nuw i64 %i.af, %i.z                 ; 3 uses

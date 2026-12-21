@@ -205,11 +205,10 @@ bb.bf:                                            ; preds = %bb.be
   br label %.body
 
 bb.bg:                                            ; preds = %_ZN6iguana7skip_wsIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvOT_SE_.exit.i40
-  %.ptr1234 = getelementptr inbounds nuw i8, ptr %.lcssa616, i64 1 ; 5 uses
+  %.ptr1234 = getelementptr inbounds nuw i8, ptr %.lcssa616, i64 1 ; 6 uses
   store ptr %.ptr1234, ptr %6, align 8, !tbaa !72
   %i.gb = load i8, ptr %.lcssa616, align 1, !tbaa !28
   %.not.i94 = icmp eq i8 %i.gb, 34
-  %12 = ptrtoint ptr %.ptr1234 to i64             ; 2 uses
   br i1 %.not.i94, label %.noexc55, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i235, !prof !62
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i235: ; preds = %bb.bg
@@ -272,6 +271,7 @@ bb.bm:                                            ; preds = %bb.bj
   unreachable
 
 .noexc55:                                         ; preds = %bb.bg
+  %12 = ptrtoint ptr %.ptr1234 to i64
   %i.go = sub i64 %i.cq, %12
   %i.gp = icmp sgt i64 %i.go, 6
   br i1 %i.gp, label %bb.bn, label %.thread428, !prof !62
@@ -359,7 +359,7 @@ bb.bq:                                            ; preds = %._crit_edge
   br i1 %i.hj, label %bb.br, label %bb.cm, !prof !60
 
 bb.br:                                            ; preds = %.noexc56
-  store i64 %12, ptr %6, align 8, !tbaa !73
+  store ptr %.ptr1234, ptr %6, align 8, !tbaa !73
   %i.hk = load i8, ptr @_ZGVZN6iguana6detail7get_keyIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEDaOT_SF_E10static_keyB5cxx11, align 8
   %i.hl = icmp eq i8 %i.hk, 0
   br i1 %i.hl, label %bb.bs, label %bb.bt, !prof !119
@@ -378,19 +378,21 @@ bb.bt:                                            ; preds = %bb.bs, %bb.br
   store i64 0, ptr %i.ho, align 8, !tbaa !34
   %i.hp = load ptr, ptr %i.hn, align 8, !tbaa !35
   store i8 0, ptr %i.hp, align 1, !tbaa !28
-  %storemerge.i127687 = load i64, ptr %6, align 8 ; 2 uses
-  %.cast688 = inttoptr i64 %storemerge.i127687 to ptr ; 3 uses
+  %storemerge.i127443691 = load b64, ptr %6, align 8 ; 2 uses
+  %.cast444693 = bitcast b64 %storemerge.i127443691 to ptr ; 3 uses
   %i.hq = load ptr, ptr %7, align 8, !tbaa !73    ; 3 uses
-  %.not443689 = icmp ugt ptr %i.hq, %.cast688
+  %.not443689 = icmp ugt ptr %i.hq, %.cast444693
   br i1 %.not443689, label %.lr.ph692, label %.noexc57
 
 .lr.ph692:                                        ; preds = %bb.bt, %.noexc138
-  %i.hr = phi ptr [ %.cast, %.noexc138 ], [ %.cast688, %bb.bt ] ; 4 uses
+  %i.hr = phi ptr [ %.cast444, %.noexc138 ], [ %.cast444693, %bb.bt ] ; 5 uses
   %i.hs = phi ptr [ %i.ju, %.noexc138 ], [ %i.hq, %bb.bt ] ; 4 uses
-  %storemerge.i127690 = phi i64 [ %storemerge.i127, %.noexc138 ], [ %storemerge.i127687, %bb.bt ] ; 3 uses
-  %i.ht = inttoptr i64 %storemerge.i127690 to ptr ; 2 uses
-  %i.hu = ptrtoint ptr %i.hs to i64
-  %i.hv = sub i64 %i.hu, %storemerge.i127690
+  %storemerge.i127.cast695.in = phi b64 [ %storemerge.i127443, %.noexc138 ], [ %storemerge.i127443691, %bb.bt ]
+  %storemerge.i127.cast695 = bitcast b64 %storemerge.i127.cast695.in to i64 ; 2 uses
+  %i.ht = inttoptr i64 %storemerge.i127.cast695 to ptr ; 2 uses
+  %13 = ptrtoint ptr %i.hs to i64
+  %i.hu = ptrtoint ptr %i.hr to i64
+  %i.hv = sub i64 %13, %i.hu
   %i.hw = icmp sgt i64 %i.hv, 6
   br i1 %i.hw, label %bb.bu, label %.thread429, !prof !62
 
@@ -462,7 +464,7 @@ _ZN6iguana25skip_till_escape_or_qouteIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__c
   %i.it = phi ptr [ %i.il, %bb.bv ], [ %i.in, %.lr.ph685 ], [ %i.in, %.lr.ph685 ]
   %i.iu = icmp eq i8 %i.is, 34
   %i.iv = ptrtoint ptr %i.it to i64
-  %i.iw = sub i64 %i.iv, %storemerge.i127690      ; 2 uses
+  %i.iw = sub i64 %i.iv, %storemerge.i127.cast695 ; 2 uses
   br i1 %i.iu, label %bb.by, label %bb.bz
 
 bb.by:                                            ; preds = %_ZN6iguana25skip_till_escape_or_qouteIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvOT_SE_.exit.i
@@ -568,15 +570,15 @@ bb.cl:                                            ; preds = %bb.cc
   br label %.noexc138
 
 .noexc138:                                        ; preds = %.invoke1402, %.noexc184, %.noexc177
-  %storemerge.i127 = load i64, ptr %6, align 8    ; 2 uses
-  %.cast = inttoptr i64 %storemerge.i127 to ptr   ; 3 uses
+  %storemerge.i127443 = load b64, ptr %6, align 8 ; 2 uses
+  %.cast444 = bitcast b64 %storemerge.i127443 to ptr ; 3 uses
   %i.ju = load ptr, ptr %7, align 8, !tbaa !73    ; 3 uses
-  %.not443 = icmp ugt ptr %i.ju, %.cast
+  %.not443 = icmp ugt ptr %i.ju, %.cast444
   br i1 %.not443, label %.lr.ph692, label %.noexc57, !llvm.loop !104
 
 .noexc57:                                         ; preds = %.noexc138, %bb.bt, %.noexc136
   %.pre1025 = phi ptr [ %.pre1025.pre, %.noexc136 ], [ %i.hq, %bb.bt ], [ %i.ju, %.noexc138 ]
-  %i.jv = phi ptr [ %i.iz, %.noexc136 ], [ %.cast688, %bb.bt ], [ %.cast, %.noexc138 ]
+  %i.jv = phi ptr [ %i.iz, %.noexc136 ], [ %.cast444693, %bb.bt ], [ %.cast444, %.noexc138 ]
   %i.jw = load ptr, ptr %i.hn, align 8, !tbaa !35
   %i.jx = load i64, ptr %i.ho, align 8, !tbaa !34
   br label %.noexc11
@@ -979,11 +981,10 @@ bb.hl:                                            ; preds = %bb.hk
   br label %.body
 
 bb.hm:                                            ; preds = %_ZN6iguana7skip_wsIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvOT_SE_.exit.i27
-  %.ptr1247 = getelementptr inbounds nuw i8, ptr %.lcssa565, i64 1 ; 5 uses
+  %.ptr1247 = getelementptr inbounds nuw i8, ptr %.lcssa565, i64 1 ; 6 uses
   store ptr %.ptr1247, ptr %6, align 8, !tbaa !72
   %i.aal = load i8, ptr %.lcssa565, align 1, !tbaa !28
   %.not.i104 = icmp eq i8 %i.aal, 34
-  %13 = ptrtoint ptr %.ptr1247 to i64             ; 2 uses
   br i1 %.not.i104, label %.noexc36, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i274, !prof !62
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i274: ; preds = %bb.hm
@@ -1046,7 +1047,8 @@ bb.hs:                                            ; preds = %bb.hp
   unreachable
 
 .noexc36:                                         ; preds = %bb.hm
-  %i.aay = sub i64 %i.yj, %13
+  %14 = ptrtoint ptr %.ptr1247 to i64
+  %i.aay = sub i64 %i.yj, %14
   %i.aaz = icmp sgt i64 %i.aay, 6
   br i1 %i.aaz, label %bb.ht, label %.thread440, !prof !62
 
@@ -1126,7 +1128,7 @@ bb.hw:                                            ; preds = %.thread440._crit_ed
   br i1 %i.abq, label %bb.hx, label %bb.iy, !prof !60
 
 bb.hx:                                            ; preds = %.noexc37
-  store i64 %13, ptr %6, align 8, !tbaa !73
+  store ptr %.ptr1247, ptr %6, align 8, !tbaa !73
   %i.abr = load i8, ptr @_ZGVZN6iguana6detail7get_keyIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEDaOT_SF_E10static_keyB5cxx11, align 8
   %i.abs = icmp eq i8 %i.abr, 0
   br i1 %i.abs, label %bb.hy, label %bb.hz, !prof !119
@@ -1143,19 +1145,21 @@ bb.hz:                                            ; preds = %bb.hy, %bb.hx
   store i64 0, ptr %i.kk, align 8, !tbaa !34
   %i.abu = load ptr, ptr %i.kj, align 8, !tbaa !35
   store i8 0, ptr %i.abu, align 1, !tbaa !28
-  %storemerge.i139853 = load i64, ptr %6, align 8 ; 2 uses
-  %.cast460854 = inttoptr i64 %storemerge.i139853 to ptr ; 3 uses
+  %storemerge.i139463859 = load b64, ptr %6, align 8 ; 2 uses
+  %.cast464861 = bitcast b64 %storemerge.i139463859 to ptr ; 3 uses
   %i.abv = load ptr, ptr %7, align 8, !tbaa !73   ; 2 uses
-  %.not461855 = icmp ugt ptr %i.abv, %.cast460854
+  %.not461855 = icmp ugt ptr %i.abv, %.cast464861
   br i1 %.not461855, label %.lr.ph858, label %.noexc38
 
 .lr.ph858:                                        ; preds = %bb.hz, %.noexc155
-  %i.abw = phi ptr [ %.cast460, %.noexc155 ], [ %.cast460854, %bb.hz ] ; 4 uses
+  %i.abw = phi ptr [ %.cast464, %.noexc155 ], [ %.cast464861, %bb.hz ] ; 5 uses
   %i.abx = phi ptr [ %i.aey, %.noexc155 ], [ %i.abv, %bb.hz ] ; 4 uses
-  %storemerge.i139856 = phi i64 [ %storemerge.i139, %.noexc155 ], [ %storemerge.i139853, %bb.hz ] ; 4 uses
-  %i.aby = inttoptr i64 %storemerge.i139856 to ptr ; 4 uses
-  %i.abz = ptrtoint ptr %i.abx to i64
-  %i.aca = sub i64 %i.abz, %storemerge.i139856
+  %storemerge.i139.cast863.in = phi b64 [ %storemerge.i139463, %.noexc155 ], [ %storemerge.i139463859, %bb.hz ]
+  %storemerge.i139.cast863 = bitcast b64 %storemerge.i139.cast863.in to i64 ; 3 uses
+  %i.aby = inttoptr i64 %storemerge.i139.cast863 to ptr ; 4 uses
+  %15 = ptrtoint ptr %i.abx to i64
+  %i.abz = ptrtoint ptr %i.abw to i64
+  %i.aca = sub i64 %15, %i.abz
   %i.acb = icmp sgt i64 %i.aca, 6
   br i1 %i.acb, label %bb.ia, label %.thread441, !prof !62
 
@@ -1227,7 +1231,7 @@ _ZN6iguana25skip_till_escape_or_qouteIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__c
   %i.acy = phi ptr [ %i.acq, %bb.ib ], [ %i.acs, %.lr.ph851 ], [ %i.acs, %.lr.ph851 ]
   %i.acz = icmp eq i8 %i.acx, 34
   %i.ada = ptrtoint ptr %i.acy to i64             ; 2 uses
-  %i.adb = sub i64 %i.ada, %storemerge.i139856    ; 6 uses
+  %i.adb = sub i64 %i.ada, %storemerge.i139.cast863 ; 6 uses
   br i1 %i.acz, label %bb.ie, label %bb.if
 
 bb.ie:                                            ; preds = %_ZN6iguana25skip_till_escape_or_qouteIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvOT_SE_.exit.i142
@@ -1267,7 +1271,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   br i1 %.not.i.i284, label %bb.ik, label %bb.ig
 
 bb.ig:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i
-  %.not8.i.i = icmp eq i64 %storemerge.i139856, %i.ada
+  %.not8.i.i = icmp eq i64 %i.ada, %storemerge.i139.cast863
   br i1 %.not8.i.i, label %.noexc154, label %bb.ih
 
 bb.ih:                                            ; preds = %bb.ig
@@ -1418,14 +1422,14 @@ bb.ix:                                            ; preds = %bb.in
   br label %.noexc155
 
 .noexc155:                                        ; preds = %.invoke, %.noexc169, %.noexc164, %.noexc162
-  %storemerge.i139 = load i64, ptr %6, align 8    ; 2 uses
-  %.cast460 = inttoptr i64 %storemerge.i139 to ptr ; 3 uses
+  %storemerge.i139463 = load b64, ptr %6, align 8 ; 2 uses
+  %.cast464 = bitcast b64 %storemerge.i139463 to ptr ; 3 uses
   %i.aey = load ptr, ptr %7, align 8, !tbaa !73   ; 2 uses
-  %.not461 = icmp ugt ptr %i.aey, %.cast460
+  %.not461 = icmp ugt ptr %i.aey, %.cast464
   br i1 %.not461, label %.lr.ph858, label %.noexc38, !llvm.loop !104
 
 .noexc38:                                         ; preds = %.noexc155, %bb.hz, %.noexc153
-  %i.aez = phi ptr [ %i.ade, %.noexc153 ], [ %.cast460854, %bb.hz ], [ %.cast460, %.noexc155 ]
+  %i.aez = phi ptr [ %i.ade, %.noexc153 ], [ %.cast464861, %bb.hz ], [ %.cast464, %.noexc155 ]
   %i.afa = load ptr, ptr %i.kj, align 8, !tbaa !35
   %i.afb = load i64, ptr %i.kk, align 8, !tbaa !34
   br label %.noexc21
@@ -1828,10 +1832,10 @@ _ZN6iguana5matchIJLc34EERN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_st
   store i64 0, ptr %i.bk, align 8, !tbaa !34
   %i.bl = load ptr, ptr %i.b, align 8, !tbaa !35
   store i8 0, ptr %i.bl, align 1, !tbaa !28
-  %storemerge.i98 = load i64, ptr %i.d, align 8   ; 2 uses
-  %.cast99 = inttoptr i64 %storemerge.i98 to ptr  ; 2 uses
+  %storemerge.i6299 = load b64, ptr %i.d, align 8 ; 2 uses
+  %.cast101 = bitcast b64 %storemerge.i6299 to ptr ; 2 uses
   %i.bm = load ptr, ptr %i.f, align 8, !tbaa !73  ; 2 uses
-  %.not100 = icmp ugt ptr %i.bm, %.cast99
+  %.not100 = icmp ugt ptr %i.bm, %.cast101
   br i1 %.not100, label %.lr.ph102, label %_ZN6iguana6detail14from_json_implILb0ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT0_EEiE4typeELi0EEEvRSF_OT1_SK_.exit
 
 .lr.ph102:                                        ; preds = %_ZN6iguana5matchIJLc34EERN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvOT0_SE_.exit.i
@@ -1839,12 +1843,14 @@ _ZN6iguana5matchIJLc34EERN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_st
   br label %bb.y
 
 bb.y:                                             ; preds = %.lr.ph102, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i
-  %i.bo = phi ptr [ %.cast99, %.lr.ph102 ], [ %.cast, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i ] ; 4 uses
+  %i.bo = phi ptr [ %.cast101, %.lr.ph102 ], [ %.cast, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i ] ; 5 uses
   %i.bp = phi ptr [ %i.bm, %.lr.ph102 ], [ %i.hl, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i ] ; 4 uses
-  %storemerge.i101 = phi i64 [ %storemerge.i98, %.lr.ph102 ], [ %storemerge.i, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i ] ; 5 uses
-  %i.bq = inttoptr i64 %storemerge.i101 to ptr    ; 6 uses
-  %i.br = ptrtoint ptr %i.bp to i64
-  %i.bs = sub i64 %i.br, %storemerge.i101
+  %storemerge.i.cast103.in = phi b64 [ %storemerge.i6299, %.lr.ph102 ], [ %storemerge.i62, %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i ]
+  %storemerge.i.cast103 = bitcast b64 %storemerge.i.cast103.in to i64 ; 4 uses
+  %i.bq = inttoptr i64 %storemerge.i.cast103 to ptr ; 6 uses
+  %3 = ptrtoint ptr %i.bp to i64
+  %i.br = ptrtoint ptr %i.bo to i64
+  %i.bs = sub i64 %3, %i.br
   %i.bt = icmp sgt i64 %i.bs, 6
   br i1 %i.bt, label %bb.z, label %.thread, !prof !62
 
@@ -1926,7 +1932,7 @@ _ZN6iguana25skip_till_escape_or_qouteIRN9__gnu_cxx17__normal_iteratorIPKcNSt7__c
   %i.cs = phi ptr [ %i.ci, %bb.aa ], [ %i.cl, %.lr.ph97 ], [ %i.cl, %.lr.ph97 ]
   %i.ct = icmp eq i8 %i.cr, 34
   %i.cu = ptrtoint ptr %i.cs to i64               ; 3 uses
-  %i.cv = sub i64 %i.cu, %storemerge.i101         ; 9 uses
+  %i.cv = sub i64 %i.cu, %storemerge.i.cast103    ; 9 uses
   %i.cw = load i64, ptr %i.bk, align 8, !tbaa !34 ; 9 uses
   %i.cx = sub i64 9223372036854775807, %i.cw
   %i.cy = icmp ult i64 %i.cx, %i.cv               ; 2 uses
@@ -1960,7 +1966,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i: ; pr
   br i1 %.not.i.i4, label %bb.ak, label %bb.ag
 
 bb.ag:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i
-  %.not8.i.i = icmp eq i64 %storemerge.i101, %i.cu
+  %.not8.i.i = icmp eq i64 %i.cu, %storemerge.i.cast103
   br i1 %.not8.i.i, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
@@ -2019,7 +2025,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i7: ; p
   br i1 %.not.i.i8, label %bb.ar, label %bb.an
 
 bb.an:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i7
-  %.not8.i.i9 = icmp eq i64 %storemerge.i101, %i.cu
+  %.not8.i.i9 = icmp eq i64 %i.cu, %storemerge.i.cast103
   br i1 %.not8.i.i9, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit12, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
@@ -2338,8 +2344,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit39: ; pred
   br label %_ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i
 
 _ZN6iguana6detail12parse_escapeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT_EEiE4typeELi0EEEvRSF_OT0_SK_.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit39, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit34, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit29, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit24, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit19, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc.exit, %bb.ba
-  %storemerge.i = load i64, ptr %i.d, align 8     ; 2 uses
-  %.cast = inttoptr i64 %storemerge.i to ptr      ; 2 uses
+  %storemerge.i62 = load b64, ptr %i.d, align 8   ; 2 uses
+  %.cast = bitcast b64 %storemerge.i62 to ptr     ; 2 uses
   %i.hl = load ptr, ptr %i.f, align 8, !tbaa !73  ; 2 uses
   %.not = icmp ugt ptr %i.hl, %.cast
   br i1 %.not, label %bb.y, label %_ZN6iguana6detail14from_json_implILb0ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN9__gnu_cxx17__normal_iteratorIPKcS7_EETnNSt9enable_ifIX8string_vIT0_EEiE4typeELi0EEEvRSF_OT1_SK_.exit, !llvm.loop !160

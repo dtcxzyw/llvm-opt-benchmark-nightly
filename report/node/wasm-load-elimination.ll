@@ -204,10 +204,11 @@ _ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19F
   %.sink.i = phi ptr [ %0, %bb.g ], [ %..i, %bb.h ], [ %spec.select.i, %_ZNKSt3mapIPN2v88internal8compiler4NodeENS2_19WasmLoadElimination19FieldOrElementValueESt4lessIS4_ENS1_13ZoneAllocatorISt4pairIKS4_S6_EEEE4findERSB_.exit.i ], [ %0, %_ZNKSt8_Rb_treeIPN2v88internal8compiler4NodeESt4pairIKS4_NS2_19WasmLoadElimination19FieldOrElementValueEESt10_Select1stIS9_ESt4lessIS4_ENS1_13ZoneAllocatorIS9_EEE14_M_lower_boundEPKSt13_Rb_tree_nodeIS9_EPKSt18_Rb_tree_node_baseRS6_.exit.i.i.i ], [ %0, %bb.a ], [ %0, %.thread.i ], [ %0, %bb.f ]
   %i.bm = getelementptr inbounds nuw i8, ptr %.sink.i, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
-  %6 = load i64, ptr %i.bm, align 8
+  %6 = load ptr, ptr %i.bm, align 8
   %i.bn = load i64, ptr %2, align 8               ; 2 uses
   store i64 %i.bn, ptr %5, align 8
-  %.not = icmp eq i64 %6, %i.bn
+  %.cast = inttoptr i64 %i.bn to ptr
+  %.not = icmp eq ptr %6, %.cast
   br i1 %.not, label %bb.v, label %bb.i
 
 bb.i:                                             ; preds = %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15GetFocusedValueEPKNSA_11FocusedTreeERKS4_.exit

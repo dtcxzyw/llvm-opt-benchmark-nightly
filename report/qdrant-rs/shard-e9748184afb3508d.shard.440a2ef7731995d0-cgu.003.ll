@@ -202,10 +202,11 @@ bb.a:
   %i.l = add i64 %i.j, -9223372036854775807
   %i.m = select i1 %i.k, i64 %i.l, i64 0          ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %3 = load i64, ptr %i.n, align 8, !alias.scope !1356 ; 3 uses
+  %3 = load b64, ptr %i.n, align 8, !alias.scope !1356 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64                ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.p = load i64, ptr %i.o, align 8, !alias.scope !1356 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast37.i = bitcast b64 %3 to ptr
   br label %bb.c
 
 bb.b:                                             ; preds = %_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBW_5types15ExtendedPointIdNtB2r_11ScoredPointEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1J_NtNtB1O_12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard.exit
@@ -262,20 +263,20 @@ bb.f:                                             ; preds = %bb.d
 .split25.i:                                       ; preds = %bb.d
   %i.aj = getelementptr inbounds i8, ptr %i.z, i64 -80
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !1363, !noalias !1364, !noundef !12
-  %i.al = icmp eq i64 %i.ak, %3
+  %i.al = icmp eq i64 %i.ak, %.cast.i
   br i1 %i.al, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBY_5types15ExtendedPointIdNtB2t_11ScoredPointEEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtB1Q_12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 .split.i:                                         ; preds = %bb.f
   %i.am = getelementptr inbounds i8, ptr %i.z, i64 -80
   %i.an = load ptr, ptr %i.am, align 8, !alias.scope !1363, !noalias !1364, !nonnull !12, !noundef !12
-  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast.i, i64 %i.p), !noalias !1365
+  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast37.i, i64 %i.p), !noalias !1365
   %i.ao = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.ao, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBY_5types15ExtendedPointIdNtB2t_11ScoredPointEEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtB1Q_12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBY_5types15ExtendedPointIdNtB2t_11ScoredPointEEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtB1Q_12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.i: ; preds = %bb.d
   %i.ap = getelementptr inbounds i8, ptr %i.z, i64 -80
   %i.aq = load i64, ptr %i.ap, align 8, !alias.scope !1363, !noalias !1364, !noundef !12
-  %i.ar = icmp eq i64 %i.aq, %3
+  %i.ar = icmp eq i64 %i.aq, %.cast.i
   br i1 %i.ar, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBY_5types15ExtendedPointIdNtB2t_11ScoredPointEEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtB1Q_12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 ._crit_edge.i:                                    ; preds = %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdINtNtCsyIGusAaLFh_5ahash8hash_map8AHashMapNtNtBY_5types15ExtendedPointIdNtB2t_11ScoredPointEEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtB1Q_12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, %bb.c
@@ -370,10 +371,11 @@ bb.a:
   %i.l = add i64 %i.j, -9223372036854775807
   %i.m = select i1 %i.k, i64 %i.l, i64 0          ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %3 = load i64, ptr %i.n, align 8, !alias.scope !1382 ; 3 uses
+  %3 = load b64, ptr %i.n, align 8, !alias.scope !1382 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64                ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.p = load i64, ptr %i.o, align 8, !alias.scope !1382 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast37.i = bitcast b64 %3 to ptr
   br label %bb.c
 
 bb.b:                                             ; preds = %_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBW_5types11ScoredPointEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1J_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard.exit
@@ -430,20 +432,20 @@ bb.f:                                             ; preds = %bb.d
 .split25.i:                                       ; preds = %bb.d
   %i.aj = getelementptr inbounds i8, ptr %i.z, i64 -224
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !1389, !noalias !1390, !noundef !12
-  %i.al = icmp eq i64 %i.ak, %3
+  %i.al = icmp eq i64 %i.ak, %.cast.i
   br i1 %i.al, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBY_5types11ScoredPointEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 .split.i:                                         ; preds = %bb.f
   %i.am = getelementptr inbounds i8, ptr %i.z, i64 -224
   %i.an = load ptr, ptr %i.am, align 8, !alias.scope !1389, !noalias !1390, !nonnull !12, !noundef !12
-  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast.i, i64 %i.p), !noalias !1391
+  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast37.i, i64 %i.p), !noalias !1391
   %i.ao = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.ao, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBY_5types11ScoredPointEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBY_5types11ScoredPointEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.i: ; preds = %bb.d
   %i.ap = getelementptr inbounds i8, ptr %i.z, i64 -224
   %i.aq = load i64, ptr %i.ap, align 8, !alias.scope !1389, !noalias !1390, !noundef !12
-  %i.ar = icmp eq i64 %i.aq, %3
+  %i.ar = icmp eq i64 %i.aq, %.cast.i
   br i1 %i.ar, label %bb.h, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBY_5types11ScoredPointEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 ._crit_edge.i:                                    ; preds = %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBY_5types11ScoredPointEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_B1L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, %bb.c
@@ -547,10 +549,11 @@ bb.c:                                             ; preds = %bb.a
   %i.m = add i64 %i.k, -9223372036854775807
   %i.n = select i1 %i.l, i64 %i.m, i64 0          ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %3 = load i64, ptr %i.o, align 8, !alias.scope !1408 ; 3 uses
+  %3 = load b64, ptr %i.o, align 8, !alias.scope !1408 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64                ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.q = load i64, ptr %i.p, align 8, !alias.scope !1408 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast37.i = bitcast b64 %3 to ptr
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.h, %bb.c
@@ -601,20 +604,20 @@ bb.g:                                             ; preds = %bb.e
 .split25.i:                                       ; preds = %bb.e
   %i.aj = getelementptr inbounds i8, ptr %i.z, i64 -16
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !1415, !noalias !1416, !noundef !12
-  %i.al = icmp eq i64 %i.ak, %3
+  %i.al = icmp eq i64 %i.ak, %.cast.i
   br i1 %i.al, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 .split.i:                                         ; preds = %bb.g
   %i.am = getelementptr inbounds i8, ptr %i.z, i64 -16
   %i.an = load ptr, ptr %i.am, align 8, !alias.scope !1415, !noalias !1416, !nonnull !12, !noundef !12
-  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast.i, i64 %i.q), !noalias !1417
+  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull %i.an, ptr nonnull %.cast37.i, i64 %i.q), !noalias !1417
   %i.ao = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.ao, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 _RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.i: ; preds = %bb.e
   %i.ap = getelementptr inbounds i8, ptr %i.z, i64 -16
   %i.aq = load i64, ptr %i.ap, align 8, !alias.scope !1415, !noalias !1416, !noundef !12
-  %i.ar = icmp eq i64 %i.aq, %3
+  %i.ar = icmp eq i64 %i.aq, %.cast.i
   br i1 %i.ar, label %bb.i, label %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, !prof !28
 
 ._crit_edge.i:                                    ; preds = %_RNCINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB8_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtBa_11rustc_entryINtNtBa_3map7HashMapBS_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0E0Cs5QaNqjAn6vc_5shard.exit.thread.i, %bb.d
@@ -1017,7 +1020,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !1362 = !{!1351}
 !1363 = !{!1351, !1349}
 !1364 = !{!1353, !1344, !1345, !1341, !1342}
-!1365 = !{!1351, !1354, !1349, !1353, !1344, !1345, !1341, !1342}
+!1365 = !{!1351, !1354, !1349, !1353, !1344, !1345}
 !1366 = distinct !{!1366, i1 true, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBW_5types11ScoredPointEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1J_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard"}
 !1367 = distinct !{!1367, !1366, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBW_5types11ScoredPointEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1J_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard: argument 0"}
 !1368 = distinct !{!1368, !1366, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIdNtNtBW_5types11ScoredPointEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_B1J_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard: argument 1"}
@@ -1043,7 +1046,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !1388 = !{!1377}
 !1389 = !{!1377, !1375}
 !1390 = !{!1379, !1370, !1371, !1367, !1368}
-!1391 = !{!1377, !1380, !1375, !1379, !1370, !1371, !1367, !1368}
+!1391 = !{!1377, !1380, !1375, !1379, !1370, !1371}
 !1392 = distinct !{!1392, i1 true, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard"}
 !1393 = distinct !{!1393, !1392, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard: argument 0"}
 !1394 = distinct !{!1394, !1392, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTNtNtNtCs607s0NAIaWN_7segment10data_types6groups7GroupIduEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapBQ_uNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard: argument 1"}
@@ -1069,7 +1072,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !1414 = !{!1403}
 !1415 = !{!1403, !1401}
 !1416 = !{!1405, !1396, !1397, !1393, !1394}
-!1417 = !{!1403, !1406, !1401, !1405, !1396, !1397, !1393, !1394}
+!1417 = !{!1403, !1406, !1401, !1405, !1396, !1397}
 !1418 = distinct !{!1418, i1 true, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTjINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapjBR_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard"}
 !1419 = distinct !{!1419, !1418, !"_RINvMs6_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_8RawTableTjINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE4findNCNvMNtB8_11rustc_entryINtNtB8_3map7HashMapjBR_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateE11rustc_entry0ECs5QaNqjAn6vc_5shard: argument 0"}
 !1420 = distinct !{!1420, i1 true, !"_RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner10find_inner"}

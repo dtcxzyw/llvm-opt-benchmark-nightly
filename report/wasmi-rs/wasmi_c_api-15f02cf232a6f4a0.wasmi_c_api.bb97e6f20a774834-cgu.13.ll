@@ -202,23 +202,24 @@ bb.a:
   %i.a = alloca [12 x i8], align 4                ; 4 uses
   %i.b = load i8, ptr %1, align 8, !range !13, !noundef !4 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.0.0.copyload = load i64, ptr %i.c, align 8 ; 3 uses
+  %.sroa.0.0.copyload8 = load b64, ptr %i.c, align 8 ; 2 uses
+  %.sroa.0.0.copyload.cast = bitcast b64 %.sroa.0.0.copyload8 to i64 ; 3 uses
   %switch = icmp ult i8 %i.b, 4
-  %i.d = icmp eq i64 %.sroa.0.0.copyload, 0
+  %.cast = bitcast b64 %.sroa.0.0.copyload8 to ptr ; 2 uses
+  %i.d = icmp eq ptr %.cast, null
   %or.cond = select i1 %switch, i1 true, i1 %i.d
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a, %bb.e
-  %.sroa.57.0 = phi i64 [ %.sroa.0.0.copyload, %bb.a ], [ %i.h, %bb.e ]
+  %.sroa.57.0 = phi i64 [ %.sroa.0.0.copyload.cast, %bb.a ], [ %i.h, %bb.e ]
   store i8 %i.b, ptr %0, align 8
   %.sroa.57.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.57.0, ptr %.sroa.57.0..sroa_idx, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.a
-  %.cast = inttoptr i64 %.sroa.0.0.copyload to ptr ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, ptr noundef nonnull align 4 dereferenceable(12) %.cast, i64 12, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, ptr noundef nonnull align 4 dereferenceable(12) %.cast, i64 12, i1 false)
   tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #12, !noalias !476
   %i.e = tail call noundef align 4 dereferenceable_or_null(12) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 12, 57) 12, i64 noundef range(i64 4, 9) 4) #12, !noalias !476 ; 3 uses
   %i.f = icmp eq ptr %i.e, null
@@ -234,14 +235,22 @@ bb.d:                                             ; preds = %bb.c
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.a: ; preds = %bb.d
   %i.g = landingpad { ptr, i32 }
           cleanup
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.cast, i64 noundef 12, i64 noundef 4) #12, !noalias !477
-  resume { ptr, i32 } %i.g
+  %2 = icmp eq i64 %.sroa.0.0.copyload.cast, 0
+  br i1 %2, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit, label %3
+
+3:                                                ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.a
+  %4 = inttoptr i64 %.sroa.0.0.copyload.cast to ptr
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %4, i64 noundef 12, i64 noundef 4) #12, !noalias !477
+  br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit
 
 bb.e:                                             ; preds = %bb.c
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.e, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.a, i64 12, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.h = ptrtoint ptr %i.e to i64
   br label %bb.b
+
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit: ; preds = %3, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.a
+  resume { ptr, i32 } %i.g
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
@@ -644,24 +653,25 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !605)
   %i.b = load i8, ptr %1, align 8, !range !13, !alias.scope !605, !noundef !4 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.0.0.copyload.i = load i64, ptr %i.c, align 8, !alias.scope !605 ; 3 uses
+  %.sroa.0.0.copyload8.i = load b64, ptr %i.c, align 8, !alias.scope !605 ; 2 uses
+  %.sroa.0.0.copyload.cast.i = bitcast b64 %.sroa.0.0.copyload8.i to i64 ; 3 uses
   %switch.i = icmp ult i8 %i.b, 4
-  %i.d = icmp eq i64 %.sroa.0.0.copyload.i, 0
+  %.cast.i = bitcast b64 %.sroa.0.0.copyload8.i to ptr ; 2 uses
+  %i.d = icmp eq ptr %.cast.i, null
   %or.cond.i = select i1 %switch.i, i1 true, i1 %i.d
   br i1 %or.cond.i, label %_RNvXs_NtCsg6ypMx2A1Am_11wasmi_c_api3valNtB4_10wasm_val_tNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %.cast.i = inttoptr i64 %.sroa.0.0.copyload.i to ptr ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, ptr noundef nonnull align 4 dereferenceable(12) %.cast.i, i64 12, i1 false), !noalias !606
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #12, !noalias !607
-  %i.e = tail call noundef align 4 dereferenceable_or_null(12) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 12, 57) 12, i64 noundef range(i64 4, 9) 4) #12, !noalias !607 ; 3 uses
+  call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.a, ptr noundef nonnull align 4 dereferenceable(12) %.cast.i, i64 12, i1 false)
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #12, !noalias !606
+  %i.e = tail call noundef align 4 dereferenceable_or_null(12) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 12, 57) 12, i64 noundef range(i64 4, 9) 4) #12, !noalias !606 ; 3 uses
   %i.f = icmp eq ptr %i.e, null
   br i1 %i.f, label %bb.c, label %bb.d, !prof !12
 
 bb.c:                                             ; preds = %bb.b
   invoke void @_RNvNtCsexYYUdYSQU6_5alloc5alloc18handle_alloc_error(i64 noundef 4, i64 noundef 12) #20
-          to label %.noexc.i unwind label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.i, !noalias !607
+          to label %.noexc.i unwind label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.i, !noalias !606
 
 .noexc.i:                                         ; preds = %bb.c
   unreachable
@@ -669,18 +679,26 @@ bb.c:                                             ; preds = %bb.b
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.i: ; preds = %bb.c
   %i.g = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.cast.i, i64 noundef 12, i64 noundef 4) #12, !noalias !608
-  tail call void @_RNvNtCskKLDkoKarTP_4core9panicking19panic_cannot_unwind() #17
-  unreachable
+  %2 = icmp eq i64 %.sroa.0.0.copyload.cast.i, 0
+  br i1 %2, label %.body, label %3
+
+3:                                                ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.i
+  %4 = inttoptr i64 %.sroa.0.0.copyload.cast.i to ptr
+  tail call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %4, i64 noundef 12, i64 noundef 4) #12, !noalias !607
+  br label %.body
 
 bb.d:                                             ; preds = %bb.b
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.e, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.a, i64 12, i1 false), !noalias !606
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.e, ptr noundef nonnull readonly align 4 dereferenceable(12) %i.a, i64 12, i1 false), !noalias !608
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.h = ptrtoint ptr %i.e to i64
   br label %_RNvXs_NtCsg6ypMx2A1Am_11wasmi_c_api3valNtB4_10wasm_val_tNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit
 
+.body:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsg6ypMx2A1Am_11wasmi_c_api3val10wasm_val_tEBF_.exit.i, %3
+  tail call void @_RNvNtCskKLDkoKarTP_4core9panicking19panic_cannot_unwind() #17
+  unreachable
+
 _RNvXs_NtCsg6ypMx2A1Am_11wasmi_c_api3valNtB4_10wasm_val_tNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit: ; preds = %bb.d, %bb.a
-  %.sroa.57.0.i = phi i64 [ %.sroa.0.0.copyload.i, %bb.a ], [ %i.h, %bb.d ]
+  %.sroa.57.0.i = phi i64 [ %.sroa.0.0.copyload.cast.i, %bb.a ], [ %i.h, %bb.d ]
   store i8 %i.b, ptr %0, align 8
   %.sroa.41.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.57.0.i, ptr %.sroa.41.0..sroa_idx, align 8
@@ -1011,6 +1029,9 @@ declare void @_RNvMNtNtCsefoF4u9kbII_5wasmi6memory2tyNtB2_10MemoryType3new(ptr d
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #16
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #6
 
 attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -1414,9 +1435,9 @@ begin_hunk_2_@llvm.experimental.noalias.scope.decl/@llvm.memmove.p0.p0.i64
 !603 = distinct !{!603, i1 true, !"_RNvXNtCsg6ypMx2A1Am_11wasmi_c_api3valNtB2_10wasm_val_tNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop"}
 !604 = distinct !{!604, !603, !"_RNvXNtCsg6ypMx2A1Am_11wasmi_c_api3valNtB2_10wasm_val_tNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop: argument 0"}
 !605 = !{!599}
-!606 = !{!600, !599}
-!607 = !{!602, !600, !599}
-!608 = !{!604, !600, !599}
+!606 = !{!602, !600, !599}
+!607 = !{!604, !600, !599}
+!608 = !{!600, !599}
 !609 = distinct !{!609, i1 true, !"_RNvXNtCsg6ypMx2A1Am_11wasmi_c_api3valNtB2_10wasm_val_tNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop"}
 !610 = distinct !{!610, !609, !"_RNvXNtCsg6ypMx2A1Am_11wasmi_c_api3valNtB2_10wasm_val_tNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop: argument 0"}
 !611 = !{!610}

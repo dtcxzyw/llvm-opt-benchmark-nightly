@@ -202,9 +202,11 @@ _ZN12v8_inspector8String16D2Ev.exit26:            ; preds = %_ZN12v8_inspector8S
   %i.bv = load ptr, ptr %8, align 8
   %i.bw = load ptr, ptr %i.bv, align 8
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 8
-  %18 = load i64, ptr %i.bx, align 8              ; 2 uses
-  %i.by = inttoptr i64 %18 to ptr                 ; 2 uses
-  %.not53 = icmp eq i64 %18, 0
+  %18 = load b64, ptr %i.bx, align 8              ; 2 uses
+  %.cast = bitcast b64 %18 to i64
+  %i.by = inttoptr i64 %.cast to ptr              ; 2 uses
+  %.cast53 = bitcast b64 %18 to ptr
+  %.not53 = icmp eq ptr %.cast53, null
   br i1 %.not53, label %bb.l, label %bb.i
 
 bb.i:                                             ; preds = %_ZN12v8_inspector8String16D2Ev.exit26

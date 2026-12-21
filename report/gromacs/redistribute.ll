@@ -205,7 +205,7 @@ _ZNSt12_Vector_baseIiN3gmx30DefaultInitializationAllocatorIiSaIiEEEE13_M_dealloc
 
 .noexc364:                                        ; preds = %bb.ck, %_ZNSt12_Vector_baseIiN3gmx30DefaultInitializationAllocatorIiSaIiEEEE13_M_deallocateEPim.exit42.i.i429, %bb.ci
   %i.aai = phi i32 [ %i.yd, %bb.ci ], [ %.pre778.pre, %_ZNSt12_Vector_baseIiN3gmx30DefaultInitializationAllocatorIiSaIiEEEE13_M_deallocateEPim.exit42.i.i429 ], [ %i.yd, %bb.ck ]
-  %i.aaj = phi ptr [ %i.yi, %bb.ci ], [ %i.zb, %_ZNSt12_Vector_baseIiN3gmx30DefaultInitializationAllocatorIiSaIiEEEE13_M_deallocateEPim.exit42.i.i429 ], [ %i.yi, %bb.ck ] ; 12 uses
+  %i.aaj = phi ptr [ %i.yi, %bb.ci ], [ %i.zb, %_ZNSt12_Vector_baseIiN3gmx30DefaultInitializationAllocatorIiSaIiEEEE13_M_deallocateEPim.exit42.i.i429 ], [ %i.yi, %bb.ck ] ; 13 uses
   %.not.i.i.i362 = icmp eq ptr %i.aaj, null       ; 2 uses
   %i.aak = getelementptr inbounds nuw [4 x i8], ptr %i.aaj, i64 %i.yg ; 3 uses
   %spec.select.i.i.i = select i1 %.not.i.i.i362, ptr null, ptr %i.aak ; 11 uses
@@ -411,8 +411,8 @@ bb.cw:                                            ; preds = %.lr.ph617, %bb.em
   %.0250615 = phi i32 [ 0, %.lr.ph617 ], [ %.3253, %bb.em ] ; 4 uses
   %.1282614 = phi i32 [ %.0281633, %.lr.ph617 ], [ %.2283, %bb.em ] ; 3 uses
   %i.adr = shl nuw nsw i64 %indvars.iv746, 1      ; 3 uses
-  %15 = getelementptr inbounds nuw [4 x i8], ptr %i.aaj, i64 %i.adr
-  %16 = getelementptr inbounds nuw i8, ptr %15, i64 4 ; 2 uses
+  %15 = or disjoint i64 %i.adr, 1                 ; 2 uses
+  %16 = getelementptr inbounds nuw [4 x i8], ptr %i.aaj, i64 %15
   %i.ads = load i32, ptr %16, align 4, !tbaa !168 ; 3 uses
   %i.adt = sext i32 %.0250615 to i64
   %i.adu = getelementptr [12 x i8], ptr %i.aci, i64 %i.adt ; 18 uses
@@ -500,6 +500,7 @@ bb.df:                                            ; preds = %bb.da, %bb.db, %bb.
   %i.afg = getelementptr inbounds nuw i8, ptr %.pre780, i64 36
   %i.afh = getelementptr inbounds nuw i8, ptr %.pre780, i64 164 ; 2 uses
   %i.afi = load ptr, ptr %i.h, align 8
+  %17 = getelementptr inbounds nuw [4 x i8], ptr %i.aaj, i64 %15
   br label %bb.dg
 
 bb.dg:                                            ; preds = %.lr.ph611, %bb.dq
@@ -662,7 +663,7 @@ bb.dl:                                            ; preds = %.loopexit
 bb.dm:                                            ; preds = %.loopexit, %bb.dl
   %.pn = phi i32 [ %spec.select477, %bb.dl ], [ %i.aga, %.loopexit ]
   %.1247 = or i32 %i.agd, %.pn                    ; 2 uses
-  store i32 %.1247, ptr %16, align 4, !tbaa !168
+  store i32 %.1247, ptr %17, align 4, !tbaa !168
   br label %bb.dn
 
 bb.dn:                                            ; preds = %._crit_edge801, %bb.di, %bb.dk, %bb.dm

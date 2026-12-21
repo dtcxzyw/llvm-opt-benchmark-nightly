@@ -204,7 +204,7 @@ _ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIP
 _ZNSt6vectorIlSaIlEE9push_backERKl.exit:          ; preds = %_ZNSt6vectorIlSaIlEE17_M_realloc_insertIJRKlEEEvN9__gnu_cxx17__normal_iteratorIPlS1_EEDpOT_.exit.i, %bb.m, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit24
   store ptr null, ptr %i.b, align 8, !tbaa !179
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 1096
-  %3 = load ptr, ptr %i.dc, align 8, !tbaa !186, !noalias !216
+  %3 = load b64, ptr %i.dc, align 8, !tbaa !186, !noalias !216
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 712
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 3 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 4 uses
@@ -212,8 +212,12 @@ _ZNSt6vectorIlSaIlEE9push_backERKl.exit:          ; preds = %_ZNSt6vectorIlSaIlE
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit.backedge, %_ZNSt6vectorIlSaIlEE9push_backERKl.exit
-  %.sroa.044.0 = phi ptr [ %3, %_ZNSt6vectorIlSaIlEE9push_backERKl.exit ], [ %i.dh, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit.backedge ]
-  %i.dh = getelementptr inbounds i8, ptr %.sroa.044.0, i64 -4 ; 2 uses
+  %.sroa.044.0..sroa.044.0..sroa.044.0. = phi b64 [ %3, %_ZNSt6vectorIlSaIlEE9push_backERKl.exit ], [ %7, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit.backedge ] ; 2 uses
+  %4 = bitcast b64 %.sroa.044.0..sroa.044.0..sroa.044.0. to i64
+  %.cast1.i = bitcast b64 %.sroa.044.0..sroa.044.0..sroa.044.0. to ptr
+  %5 = getelementptr inbounds i8, ptr %.cast1.i, i64 -4
+  %6 = inttoptr i64 %4 to ptr
+  %i.dh = getelementptr inbounds i8, ptr %6, i64 -4
   %i.di = load i32, ptr %i.dh, align 4, !tbaa !14 ; 2 uses
   %i.dj = tail call noundef i32 @llvm.abs.i32(i32 %i.di, i1 true)
   %i.dk = zext nneg i32 %i.dj to i64              ; 2 uses
@@ -221,6 +225,7 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %_ZNSt6vectorIiSaIiE
   %i.dm = getelementptr inbounds nuw [6 x i8], ptr %i.dl, i64 %i.dk
   %i.dn = load i16, ptr %i.dm, align 1
   %i.do = trunc i16 %i.dn to i1
+  %7 = bitcast ptr %5 to b64
   br i1 %i.do, label %bb.r, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit.backedge
 
 bb.r:                                             ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit

@@ -202,7 +202,8 @@ _ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exi
 
 _ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread: ; preds = %._ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread_crit_edge, %_ZN2v88internal12IsJSReceiverENS0_6TaggedINS0_6ObjectEEE.exit, %bb.a
   %i.m = phi i64 [ %.pre, %._ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread_crit_edge ], [ %i.a, %bb.a ], [ %i.a, %_ZN2v88internal12IsJSReceiverENS0_6TaggedINS0_6ObjectEEE.exit ] ; 4 uses
-  %.sroa.0144.0.a = phi ptr [ %i.j, %._ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread_crit_edge ], [ %2, %bb.a ], [ %2, %_ZN2v88internal12IsJSReceiverENS0_6TaggedINS0_6ObjectEEE.exit ] ; 3 uses
+  %.sroa.0144.0.a = phi ptr [ %i.j, %._ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread_crit_edge ], [ %2, %bb.a ], [ %2, %_ZN2v88internal12IsJSReceiverENS0_6TaggedINS0_6ObjectEEE.exit ]
+  %.sroa.0144.0 = ptrtoint ptr %.sroa.0144.0.a to i64 ; 3 uses
   %i.n = trunc i64 %i.m to i1
   br i1 %i.n, label %_ZN2v88internal8IsBigIntENS0_6TaggedINS0_6ObjectEEE.exit, label %_ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit.thread
 
@@ -223,7 +224,7 @@ bb.c:                                             ; preds = %_ZN2v88internal8IsB
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.w, ptr %i.x, align 8
   %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.0144.0.a, ptr %.sroa.22.0..sroa_idx, align 8
+  store i64 %.sroa.0144.0, ptr %.sroa.22.0..sroa_idx, align 8
   br label %bb.bv
 
 _ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %_ZN2v88internal8IsBigIntENS0_6TaggedINS0_6ObjectEEE.exit
@@ -249,8 +250,8 @@ bb.e:                                             ; preds = %bb.d
   br label %_ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit
 
 _ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit: ; preds = %bb.d, %bb.e
-  %.0.i.i.i = phi ptr [ %i.ak, %bb.e ], [ %i.ag, %bb.d ] ; 3 uses
-  %i.al = ptrtoint ptr %.0.i.i.i to i64
+  %.0.i.i.i = phi ptr [ %i.ak, %bb.e ], [ %i.ag, %bb.d ] ; 2 uses
+  %i.al = ptrtoint ptr %.0.i.i.i to i64           ; 2 uses
   %i.am = add i64 %i.al, 8
   %i.an = inttoptr i64 %i.am to ptr
   store ptr %i.an, ptr %i.af, align 8
@@ -259,7 +260,8 @@ _ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit: ; 
 
 _ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit.thread: ; preds = %_ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread, %_ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit, %_ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit
   %i.ao = phi i64 [ %i.ae, %_ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit ], [ %i.m, %_ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit ], [ %i.m, %_ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread ] ; 5 uses
-  %.sroa.0144.1 = phi ptr [ %.0.i.i.i, %_ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit ], [ %.sroa.0144.0.a, %_ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit ], [ %.sroa.0144.0.a, %_ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread ] ; 5 uses
+  %.sroa.0144.1 = phi i64 [ %i.al, %_ZN2v88internal7Oddball8ToNumberEPNS0_7IsolateENS0_12DirectHandleIS1_EE.exit ], [ %.sroa.0144.0, %_ZN2v88internal9IsOddballENS0_6TaggedINS0_6ObjectEEE.exit ], [ %.sroa.0144.0, %_ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit.thread ] ; 3 uses
+  %8 = inttoptr i64 %.sroa.0144.1 to ptr          ; 3 uses
   %i.ap = and i64 %i.ao, 1
   %i.aq = icmp eq i64 %i.ap, 0
   br i1 %i.aq, label %bb.f, label %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit
@@ -291,7 +293,7 @@ _ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit: ; preds = %bb.f, %bb
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.bc, ptr %i.bd, align 8
   %.sroa.22.0..sroa_idx124 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.0144.1, ptr %.sroa.22.0..sroa_idx124, align 8
+  store i64 %.sroa.0144.1, ptr %.sroa.22.0..sroa_idx124, align 8
   br label %bb.bv
 
 _ZN2v88internal8IsStringENS0_6TaggedINS0_6ObjectEEE.exit: ; preds = %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit
@@ -311,11 +313,12 @@ _ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i: ; preds = %_ZN2v88in
   br i1 %i.bn, label %_ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322, label %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit
 
 _ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit: ; preds = %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i
-  %i.bo = tail call ptr @_ZN2v88internal6Object15ConvertToNumberINS0_6HandleEQsr3stdE16is_convertible_vIT_IS1_ENS0_12DirectHandleIS1_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES5_(ptr noundef nonnull %1, ptr nonnull %.sroa.0144.1) #22 ; 3 uses
+  %i.bo = tail call ptr @_ZN2v88internal6Object15ConvertToNumberINS0_6HandleEQsr3stdE16is_convertible_vIT_IS1_ENS0_12DirectHandleIS1_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES5_(ptr noundef nonnull %1, ptr nonnull %8) #22 ; 3 uses
   %i.bp = icmp eq ptr %i.bo, null
   br i1 %i.bp, label %bb.h, label %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge
 
 _ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge: ; preds = %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit
+  %9 = ptrtoint ptr %i.bo to i64
   %.pre334.a = load i64, ptr %i.bo, align 8
   br label %_ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322
 
@@ -325,9 +328,9 @@ bb.h:                                             ; preds = %_ZN2v88internal6Obj
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bq, i8 0, i64 16, i1 false)
   br label %bb.bv
 
-_ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322: ; preds = %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge, %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i
+_ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322: ; preds = %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i, %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge
   %i.br = phi i64 [ %.pre334.a, %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge ], [ %i.ao, %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i ] ; 3 uses
-  %.sroa.07.0.i319325 = phi ptr [ %i.bo, %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge ], [ %.sroa.0144.1, %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i ]
+  %10 = phi i64 [ %9, %_ZN2v88internal6Object8ToNumberIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS5_EEEEENS4_INS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE9MaybeTypeEPNS0_7IsolateES6_.exit._ZNK2v88internal11MaybeHandleINS0_5UnionIJNS0_3SmiENS0_10HeapNumberEEEEE8ToHandleINS0_6ObjectEEEbPNS0_6HandleIT_EE.exit.thread322_crit_edge ], [ %.sroa.0144.1, %_ZN2v88internal8IsNumberENS0_6TaggedINS0_6ObjectEEE.exit.i ]
   %i.bs = and i64 %i.br, 1
   %i.bt = icmp eq i64 %i.bs, 0
   br i1 %i.bt, label %bb.i, label %bb.j
@@ -351,7 +354,7 @@ _ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit79: ; preds = %bb.i, %
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.ca, ptr %i.cb, align 8
   %.sroa.22.0..sroa_idx126 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.07.0.i319325, ptr %.sroa.22.0..sroa_idx126, align 8
+  store i64 %10, ptr %.sroa.22.0..sroa_idx126, align 8
   br label %bb.bv
 
 bb.k:                                             ; preds = %_ZN2v88internal8IsStringENS0_6TaggedINS0_6ObjectEEE.exit
@@ -390,7 +393,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %i.cy = tail call ptr @_ZN2v88internal6String11SlowFlattenINS0_6HandleEQsr3stdE16is_convertible_vIT_IS1_ENS0_12DirectHandleIS1_EEEEES5_PNS0_7IsolateES4_INS0_10ConsStringEENS0_14AllocationTypeE(ptr noundef nonnull %1, ptr nonnull %.sroa.0144.1, i8 noundef zeroext 0)
+  %i.cy = tail call ptr @_ZN2v88internal6String11SlowFlattenINS0_6HandleEQsr3stdE16is_convertible_vIT_IS1_ENS0_12DirectHandleIS1_EEEEES5_PNS0_7IsolateES4_INS0_10ConsStringEENS0_14AllocationTypeE(ptr noundef nonnull %1, ptr nonnull %8, i8 noundef zeroext 0)
   br label %_ZN2v88internal6String7FlattenIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS1_EEEEES4_IS1_EPNS0_7IsolateES6_NS0_14AllocationTypeE.exit.i
 
 bb.o:                                             ; preds = %.thread.i, %bb.l
@@ -430,7 +433,7 @@ _ZN2v88internal6HandleINS0_6StringEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit.i: ;
   br label %_ZN2v88internal6String7FlattenIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS1_EEEEES4_IS1_EPNS0_7IsolateES6_NS0_14AllocationTypeE.exit.i
 
 _ZN2v88internal6String7FlattenIS1_NS0_6HandleEQsr3stdE16is_convertible_vIT0_IT_ENS0_12DirectHandleIS1_EEEEES4_IS1_EPNS0_7IsolateES6_NS0_14AllocationTypeE.exit.i: ; preds = %_ZN2v88internal6HandleINS0_6StringEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit.i, %bb.n, %bb.k
-  %.sroa.039.1.i = phi ptr [ %i.cy, %bb.n ], [ %.0.i.i.i81, %_ZN2v88internal6HandleINS0_6StringEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit.i ], [ %.sroa.0144.1, %bb.k ] ; 4 uses
+  %.sroa.039.1.i = phi ptr [ %i.cy, %bb.n ], [ %.0.i.i.i81, %_ZN2v88internal6HandleINS0_6StringEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit.i ], [ %8, %bb.k ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #22
   %i.do = load i64, ptr %.sroa.039.1.i, align 8
@@ -739,8 +742,8 @@ bb.ao:                                            ; preds = %bb.an
   br label %_ZN2v88internal6HandleINS0_3SmiEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit
 
 _ZN2v88internal6HandleINS0_3SmiEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit: ; preds = %bb.an, %bb.ao
-  %.0.i.i = phi ptr [ %i.hy, %bb.ao ], [ %i.hu, %bb.an ] ; 3 uses
-  %i.hz = ptrtoint ptr %.0.i.i to i64
+  %.0.i.i = phi ptr [ %i.hy, %bb.ao ], [ %i.hu, %bb.an ] ; 2 uses
+  %i.hz = ptrtoint ptr %.0.i.i to i64             ; 2 uses
   %i.ia = add i64 %i.hz, 8
   %i.ib = inttoptr i64 %i.ia to ptr
   store ptr %i.ib, ptr %i.ht, align 8
@@ -749,7 +752,7 @@ _ZN2v88internal6HandleINS0_3SmiEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit: ; pred
   %i.ic = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double 0.000000e+00, ptr %i.ic, align 8
   %.sroa.22.0..sroa_idx128 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.0.i.i, ptr %.sroa.22.0..sroa_idx128, align 8
+  store i64 %i.hz, ptr %.sroa.22.0..sroa_idx128, align 8
   br label %bb.bv
 
 bb.ap:                                            ; preds = %_ZN2v88internal12_GLOBAL__N_130TrimWhiteSpaceOrLineTerminatorEPNS0_7IsolateENS0_6HandleINS0_6StringEEE.exit
@@ -957,11 +960,12 @@ _ZN2v88internal7Isolate15clear_exceptionEv.exit:  ; preds = %bb.bp, %bb.bq
 
 _ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit: ; preds = %bb.bo, %_ZN2v88internal7Isolate15clear_exceptionEv.exit, %bb.bn
   %.sink = phi ptr [ %i.kg, %_ZN2v88internal7Isolate15clear_exceptionEv.exit ], [ %i.jy, %bb.bn ], [ %i.jz, %bb.bo ]
+  %11 = ptrtoint ptr %.sink to i64
   store i8 1, ptr %0, align 8
   %i.kh = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.jw, ptr %i.kh, align 8
   %.sroa.22.0..sroa_idx132 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sink, ptr %.sroa.22.0..sroa_idx132, align 8
+  store i64 %11, ptr %.sroa.22.0..sroa_idx132, align 8
   switch i16 %.0.i70, label %.critedge [
     i16 120, label %bb.bv
     i16 111, label %bb.bv
@@ -978,11 +982,12 @@ _ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit: ; preds = %bb.bo, %_ZN
 
 bb.br:                                            ; preds = %.critedge
   %i.kk = getelementptr inbounds nuw i8, ptr %1, i64 1936
+  %12 = ptrtoint ptr %i.kk to i64
   store i8 1, ptr %0, align 8, !alias.scope !410
   %i.kl = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.ki, ptr %i.kl, align 8
   %.sroa.22.0..sroa_idx136 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.kk, ptr %.sroa.22.0..sroa_idx136, align 8
+  store i64 %12, ptr %.sroa.22.0..sroa_idx136, align 8
   br label %bb.bv
 
 bb.bs:                                            ; preds = %.critedge
@@ -994,19 +999,21 @@ bb.bt:                                            ; preds = %bb.bs
   %i.ko = fcmp olt double %i.ki, 0.000000e+00
   %.sroa.22.0.v.a = select i1 %i.ko, i64 1976, i64 1960
   %.sroa.22.0.a = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.22.0.v.a
+  %.sroa.22.0 = ptrtoint ptr %.sroa.22.0.a to i64
   store i8 1, ptr %0, align 8, !alias.scope !411
   %i.kp = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.ki, ptr %i.kp, align 8
   %.sroa.22.0..sroa_idx138 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.22.0.a, ptr %.sroa.22.0..sroa_idx138, align 8
+  store i64 %.sroa.22.0, ptr %.sroa.22.0..sroa_idx138, align 8
   br label %bb.bv
 
 bb.bu:                                            ; preds = %bb.bs
+  %13 = ptrtoint ptr %.sroa.07.0.i80 to i64
   store i8 1, ptr %0, align 8, !alias.scope !412
   %i.kq = getelementptr inbounds nuw i8, ptr %0, i64 8
   store double %i.ki, ptr %i.kq, align 8
   %.sroa.22.0..sroa_idx140 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.sroa.07.0.i80, ptr %.sroa.22.0..sroa_idx140, align 8
+  store i64 %13, ptr %.sroa.22.0..sroa_idx140, align 8
   br label %bb.bv
 
 bb.bv:                                            ; preds = %bb.c, %_ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit, %bb.h, %_ZN2v88internal6Object11NumberValueENS0_6TaggedIS1_EE.exit79, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %_ZNK2v88internal11MaybeHandleINS0_6BigIntEE5CheckEv.exit, %bb.bu, %bb.bt, %bb.br, %_ZN2v88internal6HandleINS0_3SmiEEC2ENS0_6TaggedIS2_EEPNS0_7IsolateE.exit, %_ZNK2v88internal11MaybeHandleINS0_6ObjectEE8ToHandleIS2_EEbPNS0_6HandleIT_EE.exit
@@ -1409,9 +1416,9 @@ bb.m:                                             ; preds = %_ZNKSt4lessIvEclIRK
   %i.bw = extractvalue { ptr, ptr } %i.bu, 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.l, %bb.h, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36, %bb.m, %bb.j, %bb.i, %bb.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit, %bb.d
-  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ %spec.select, %bb.h ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %spec.select74, %bb.l ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %1, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %i.bv, %bb.m ], [ null, %bb.j ]
-  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %spec.select73, %bb.h ], [ %i.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %spec.select75, %bb.l ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ]
+bb.n:                                             ; preds = %bb.m, %bb.j, %bb.l, %bb.i, %bb.f, %bb.h, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit, %bb.d
+  %.sroa.066.2 = phi ptr [ %i.s, %bb.d ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ %1, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %spec.select, %bb.h ], [ %i.az, %bb.i ], [ %i.aj, %bb.f ], [ %i.bv, %bb.m ], [ null, %bb.j ], [ %spec.select74, %bb.l ]
+  %.sroa.12.2 = phi ptr [ %i.t, %bb.d ], [ %i.f, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit ], [ null, %_ZNKSt4lessIvEclIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEDTltclsr3stdE7forwardIT_Efp_Eclsr3stdE7forwardIT0_Efp0_EEOSA_OSB_.exit36 ], [ %spec.select73, %bb.h ], [ %i.ba, %bb.i ], [ %i.aj, %bb.f ], [ %i.bw, %bb.m ], [ %i.bf, %bb.j ], [ %spec.select75, %bb.l ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.066.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

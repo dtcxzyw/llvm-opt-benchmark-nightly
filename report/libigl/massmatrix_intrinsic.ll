@@ -205,9 +205,11 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 7 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.g, i8 0, i64 16, i1 false), !tbaa !22
-  %4 = load i64, ptr %i.h, align 8
-  %i.i = inttoptr i64 %4 to ptr                   ; 3 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 3 uses
+  %4 = load b64, ptr %i.h, align 8                ; 2 uses
+  %.cast.i.i.i.i.i.i.i.i.i.i.i.i = bitcast b64 %4 to i64
+  %i.i = inttoptr i64 %.cast.i.i.i.i.i.i.i.i.i.i.i.i to ptr ; 4 uses
+  %.cast18.i.i.i.i.i.i.i.i.i.i.i.i = bitcast b64 %4 to ptr
+  %i.j = getelementptr inbounds nuw i8, ptr %.cast18.i.i.i.i.i.i.i.i.i.i.i.i, i64 8
   %i.k = load i64, ptr %i.j, align 8, !tbaa !60   ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %3, i64 32
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %i.k, 0
@@ -224,7 +226,11 @@ bb.b:                                             ; preds = %thread-pre-split.i.
   %i.m = sdiv i64 %.pr.i.i.i.i.i.i.i.i.i.i.i.i, 2
   %i.n = shl nsw i64 %i.m, 1                      ; 7 uses
   %i.o = icmp sgt i64 %.pr.i.i.i.i.i.i.i.i.i.i.i.i, 1
-  br i1 %i.o, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i
+  br i1 %i.o, label %.lr.ph.i.preheader.i.i.i.i.i.i.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i
+
+.lr.ph.i.preheader.i.i.i.i.i.i.i.i.i.i.i.i:       ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
+  br label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
 
 ._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i:            ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.b
   %i.p = icmp slt i64 %i.n, %.pr.i.i.i.i.i.i.i.i.i.i.i.i
@@ -232,7 +238,8 @@ bb.b:                                             ; preds = %thread-pre-split.i.
 
 .lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i:               ; preds = %._crit_edge.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.q = load ptr, ptr %i.i, align 8, !tbaa !59, !noalias !1637 ; 5 uses
-  %i.r = load i64, ptr %i.j, align 8, !tbaa !60   ; 6 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
+  %i.r = load i64, ptr %6, align 8, !tbaa !60     ; 6 uses
   %.idx.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = shl i64 %i.r, 4 ; 5 uses
   %i.s = sub i64 %.pr.i.i.i.i.i.i.i.i.i.i.i.i, %i.n ; 3 uses
   %min.iters.check = icmp ult i64 %i.s, 14
@@ -342,12 +349,12 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %exitcond.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1 = icmp eq i64 %i.bt, %.pr.i.i.i.i.i.i.i.i.i.i.i.i
   br i1 %exitcond.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.1, label %_ZN5Eigen8internal9evaluatorINS_13CwiseBinaryOpINS0_18scalar_quotient_opIddEEKNS_12ArrayWrapperINS_6MatrixIdLin1ELi3ELi0ELin1ELi3EEEEEKNS_9ReplicateINS_16PartialReduxExprIS8_NS0_10member_sumIddEELi1EEELi1ELi3EEEEEEC2ERKSH_.exit, label %scalar.ph, !llvm.loop !1623
 
-.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i:                 ; preds = %bb.b, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
-  %.011.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.cf, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %bb.b ] ; 3 uses
+.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i:                 ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i, %.lr.ph.i.preheader.i.i.i.i.i.i.i.i.i.i.i.i
+  %.011.i.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %i.cf, %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ 0, %.lr.ph.i.preheader.i.i.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %.pre.i.i.i.i.i.i.i, i64 %.011.i.i.i.i.i.i.i.i.i.i.i.i.i
   %i.bv = load ptr, ptr %i.i, align 8, !tbaa !59
   %i.bw = getelementptr inbounds nuw [8 x i8], ptr %i.bv, i64 %.011.i.i.i.i.i.i.i.i.i.i.i.i.i ; 3 uses
-  %i.bx = load i64, ptr %i.j, align 8, !tbaa !60  ; 2 uses
+  %i.bx = load i64, ptr %5, align 8, !tbaa !60    ; 2 uses
   %i.by = load <2 x double>, ptr %i.bw, align 1, !tbaa !22
   %i.bz = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.bx
   %i.ca = load <2 x double>, ptr %i.bz, align 1, !tbaa !22

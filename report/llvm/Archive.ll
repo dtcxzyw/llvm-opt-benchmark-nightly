@@ -202,6 +202,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.v, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.b
+  %14 = inttoptr i64 %i.w to ptr
   store ptr null, ptr %2, align 8, !tbaa !61, !noalias !500
   br label %bb.c
 
@@ -219,11 +220,15 @@ _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i:     ; preds = %bb.b
   call void %i.af(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %3, ptr noundef nonnull align 8 dereferenceable(16) %i.x, i64 noundef %i.ac) #21, !noalias !498, !inline_history !106
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.ah = load i8, ptr %i.ag, align 8, !noalias !498
-  %i.ai = trunc i8 %i.ah to i1                    ; 2 uses
-  %14 = load i64, ptr %3, align 8
+  %i.ai = trunc i8 %i.ah to i1                    ; 3 uses
+  %15 = load b64, ptr %3, align 8                 ; 2 uses
+  %.cast = bitcast b64 %15 to i64
+  %16 = inttoptr i64 %.cast to ptr
+  %.sroa.028.0.copyload.cast = bitcast b64 %15 to ptr
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %3, i64 8
   %.sroa.9.0.copyload = load i64, ptr %.sroa.9.0..sroa_idx, align 8
   %.sroa.9.0 = select i1 %i.ai, i64 undef, i64 %.sroa.9.0.copyload
+  %.sroa.028.1 = select i1 %i.ai, ptr %16, ptr %.sroa.028.0.copyload.cast
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21, !noalias !498
   %.pre.i = load i8, ptr %i.t, align 8, !noalias !498
   br label %bb.c
@@ -231,9 +236,8 @@ _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i:     ; preds = %bb.b
 bb.c:                                             ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i
   %.sroa.10.1 = phi i1 [ true, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %i.ai, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
   %.sroa.9.1 = phi i64 [ undef, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.9.0, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 7 uses
-  %.sroa.028.2.in = phi i64 [ %i.w, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %14, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 2 uses
+  %.sroa.028.2 = phi ptr [ %14, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.028.1, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 6 uses
   %i.aj = phi i8 [ %i.u, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.pre.i, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
-  %.sroa.028.2 = inttoptr i64 %.sroa.028.2.in to ptr ; 5 uses
   %i.ak = trunc i8 %i.aj to i1
   br i1 %i.ak, label %bb.d, label %_ZNK4llvm6object7Archive5Child7getNameEv.exit
 
@@ -278,7 +282,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
   %i.aw = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 6 uses
   store ptr %i.aw, ptr %6, align 8, !tbaa !47
-  %i.ax = icmp eq i64 %.sroa.028.2.in, 0
+  %i.ax = icmp eq ptr %.sroa.028.2, null
   %i.ay = icmp ne i64 %.sroa.9.1, 0
   %or.cond.i.i.i = and i1 %i.ay, %i.ax
   br i1 %or.cond.i.i.i, label %bb.g, label %bb.h
@@ -681,6 +685,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; pr
   br i1 %i.as, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
+  %17 = inttoptr i64 %i.at to ptr
   store ptr null, ptr %5, align 8, !tbaa !61, !noalias !590
   br label %bb.d
 
@@ -698,21 +703,24 @@ _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i:     ; preds = %_ZNSt7__cxx1112basi
   call void %i.bc(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %6, ptr noundef nonnull align 8 dereferenceable(16) %i.au, i64 noundef %i.az) #21, !noalias !588, !inline_history !106
   %i.bd = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.be = load i8, ptr %i.bd, align 8, !noalias !588
-  %i.bf = trunc i8 %i.be to i1                    ; 2 uses
-  %17 = load i64, ptr %6, align 8
+  %i.bf = trunc i8 %i.be to i1                    ; 3 uses
+  %18 = load b64, ptr %6, align 8                 ; 2 uses
+  %.cast = bitcast b64 %18 to i64
+  %19 = inttoptr i64 %.cast to ptr
+  %.sroa.044.0.copyload.cast = bitcast b64 %18 to ptr
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 8
   %.sroa.9.0.copyload = load i64, ptr %.sroa.9.0..sroa_idx, align 8
   %.sroa.9.0 = select i1 %i.bf, i64 undef, i64 %.sroa.9.0.copyload
+  %.sroa.044.1 = select i1 %i.bf, ptr %19, ptr %.sroa.044.0.copyload.cast
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #21, !noalias !588
   %.pre.i = load i8, ptr %i.aq, align 8, !noalias !588
   br label %bb.d
 
 bb.d:                                             ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i
   %.sroa.9.1 = phi i64 [ undef, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.9.0, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
-  %.sroa.044.2.in = phi i64 [ %i.at, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %17, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
+  %.sroa.044.2 = phi ptr [ %17, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.044.1, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 2 uses
   %.sroa.10.1 = phi i1 [ true, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %i.bf, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
   %i.bg = phi i8 [ %i.ar, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.pre.i, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
-  %.sroa.044.2 = inttoptr i64 %.sroa.044.2.in to ptr ; 2 uses
   %i.bh = trunc i8 %i.bg to i1
   br i1 %i.bh, label %bb.e, label %_ZNK4llvm6object7Archive5Child7getNameEv.exit
 
@@ -987,6 +995,7 @@ bb.a:
   br i1 %i.h, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, label %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.a
+  %11 = inttoptr i64 %i.i to ptr
   store ptr null, ptr %7, align 8, !tbaa !61, !noalias !618
   br label %bb.b
 
@@ -1004,21 +1013,24 @@ _ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i:     ; preds = %bb.a
   call void %i.r(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %8, ptr noundef nonnull align 8 dereferenceable(16) %i.j, i64 noundef %i.o) #21, !noalias !616, !inline_history !106
   %i.s = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.t = load i8, ptr %i.s, align 8, !noalias !616
-  %i.u = trunc i8 %i.t to i1                      ; 2 uses
-  %11 = load i64, ptr %8, align 8
+  %i.u = trunc i8 %i.t to i1                      ; 3 uses
+  %12 = load b64, ptr %8, align 8                 ; 2 uses
+  %.cast = bitcast b64 %12 to i64
+  %13 = inttoptr i64 %.cast to ptr
+  %.sroa.025.0.copyload.cast = bitcast b64 %12 to ptr
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 8
   %.sroa.9.0.copyload = load i64, ptr %.sroa.9.0..sroa_idx, align 8
+  %.sroa.025.1 = select i1 %i.u, ptr %13, ptr %.sroa.025.0.copyload.cast
   %.sroa.9.0 = select i1 %i.u, i64 undef, i64 %.sroa.9.0.copyload
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #21, !noalias !616
   %.pre.i = load i8, ptr %i.f, align 8, !noalias !616
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i
-  %.sroa.025.2.in = phi i64 [ %i.i, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %11, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
+  %.sroa.025.2 = phi ptr [ %11, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.025.1, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 3 uses
   %.sroa.9.1 = phi i64 [ undef, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sroa.9.0, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ] ; 2 uses
   %.sroa.10.1 = phi i1 [ true, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %i.u, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
   %i.v = phi i8 [ %i.g, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.pre.i, %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit.i ]
-  %.sroa.025.2 = inttoptr i64 %.sroa.025.2.in to ptr ; 3 uses
   %i.w = trunc i8 %i.v to i1
   br i1 %i.w, label %bb.c, label %_ZNK4llvm6object7Archive5Child7getNameEv.exit
 

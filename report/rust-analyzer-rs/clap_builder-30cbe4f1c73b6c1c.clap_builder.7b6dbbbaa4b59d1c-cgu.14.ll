@@ -202,9 +202,10 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %3 = load i64, ptr %i.h, align 8, !alias.scope !232 ; 2 uses
+  %3 = load b64, ptr %i.h, align 8, !alias.scope !232 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64
   %i.k = load i64, ptr %i.i, align 8, !alias.scope !232 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast18.i = bitcast b64 %3 to ptr
   %i.l = load i32, ptr %i.j, align 4, !range !13, !alias.scope !232
   switch i32 %i.g, label %default.unreachable [
     i32 0, label %.lr.ph.i.split.us.i
@@ -249,7 +250,7 @@ bb.b:                                             ; preds = %.lr.ph.i.split.us10
 _RNCINvMs4_NtCsaB0tVqiIPBo_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.i.us.i: ; preds = %bb.b
   %i.ab = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.ac = load ptr, ptr %i.ab, align 8, !alias.scope !235, !noalias !237, !nonnull !5, !noundef !5
-  %bcmp.i.i.i.us.i = tail call i32 @bcmp(ptr nonnull %i.ac, ptr nonnull %.cast.i, i64 %i.k), !noalias !238
+  %bcmp.i.i.i.us.i = tail call i32 @bcmp(ptr nonnull %i.ac, ptr nonnull %.cast18.i, i64 %i.k), !noalias !238
   %i.ad = icmp eq i32 %bcmp.i.i.i.us.i, 0
   br i1 %i.ad, label %.split.us.i, label %_RNCINvMs4_NtCsaB0tVqiIPBo_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us11.i
 
@@ -269,7 +270,7 @@ _RNCINvMs4_NtCsaB0tVqiIPBo_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE
 .split5.i.us.i:                                   ; preds = %.lr.ph.i.split.us14.i
   %i.aj = getelementptr inbounds nuw i8, ptr %i.af, i64 8
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !235, !noalias !237, !noundef !5
-  %i.al = icmp eq i64 %i.ak, %3
+  %i.al = icmp eq i64 %i.ak, %.cast.i
   br i1 %i.al, label %.split.us.i, label %_RNCINvMs4_NtCsaB0tVqiIPBo_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i
 
 _RNCINvMs4_NtCsaB0tVqiIPBo_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i: ; preds = %.split5.i.us.i, %.lr.ph.i.split.us14.i
@@ -672,7 +673,7 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !235 = !{!229}
 !236 = !{!225}
 !237 = !{!228, !227, !222, !223}
-!238 = !{!229, !225, !228, !227, !222, !223}
+!238 = !{!229, !225, !228, !227}
 !239 = !{!222, !223}
 !240 = !{i64 7212868584573596689}
 !241 = !{i64 -7600953063634145365}

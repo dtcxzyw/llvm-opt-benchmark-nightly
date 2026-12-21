@@ -175,7 +175,7 @@ bb.a:
   %3 = alloca %"class.llvm::Expected.30", align 8 ; 21 uses
   %4 = alloca %"class.llvm::object::DXContainer", align 8 ; 17 uses
   %5 = alloca %"class.llvm::Expected.151", align 8 ; 5 uses
-  %6 = alloca %"class.std::unique_ptr.2", align 8 ; 4 uses
+  %6 = alloca %"class.std::unique_ptr.2", align 8 ; 5 uses
   %7 = alloca %"class.llvm::yaml::Output", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8, !noalias !47
   call void @_ZN4llvm6object11DXContainer6createENS_15MemoryBufferRefE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.30") align 8 %3, ptr noundef nonnull byval(%"class.llvm::MemoryBufferRef") align 8 %2) #8
@@ -186,6 +186,7 @@ bb.a:
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.a
   %i.d = load i64, ptr %3, align 8, !tbaa !49, !noalias !50
+  %8 = inttoptr i64 %i.d to ptr
   store ptr null, ptr %3, align 8, !tbaa !49, !noalias !50
   br label %bb.i
 
@@ -196,7 +197,12 @@ _ZN4llvm8ExpectedISt10unique_ptrINS_15DXContainerYAML6ObjectESt14default_deleteI
   call void @_ZN4llvm15DXContainerYAML15fromDXContainerERNS_6object11DXContainerE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.151") align 8 %5, ptr noundef nonnull align 8 dereferenceable(1352) %4) #8, !noalias !47
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.f = load i8, ptr %i.e, align 8, !noalias !47
-  %8 = load i64, ptr %5, align 8
+  %9 = trunc i8 %i.f to i1                        ; 2 uses
+  %10 = load b64, ptr %5, align 8                 ; 2 uses
+  %.cast = bitcast b64 %10 to i64
+  %11 = inttoptr i64 %.cast to ptr
+  %.cast11 = bitcast b64 %10 to ptr
+  %.sink.i = select i1 %9, ptr %11, ptr %.cast11
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #8, !noalias !47
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 1320 ; 2 uses
   %i.h = load i8, ptr %i.g, align 8, !tbaa !12, !range !13, !noalias !47, !noundef !14
@@ -305,14 +311,12 @@ bb.h:                                             ; preds = %_ZNSt14_Optional_ba
 _ZN4llvm6object11DXContainerD2Ev.exit.i:          ; preds = %bb.h, %_ZNSt14_Optional_baseIN4llvm6object7DirectX14PSVRuntimeInfoELb0ELb0EED2Ev.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #8, !noalias !47
   %.pre.i = load i8, ptr %i.a, align 8, !noalias !47
-  %9 = trunc i8 %i.f to i1
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZN4llvm6object11DXContainerD2Ev.exit.i, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i
   %.sroa.8.1 = phi i1 [ true, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %9, %_ZN4llvm6object11DXContainerD2Ev.exit.i ]
-  %.sroa.03.1.in = phi i64 [ %i.d, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %8, %_ZN4llvm6object11DXContainerD2Ev.exit.i ] ; 2 uses
+  %.sroa.03.1 = phi ptr [ %8, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.sink.i, %_ZN4llvm6object11DXContainerD2Ev.exit.i ] ; 4 uses
   %i.as = phi i8 [ %i.b, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %.pre.i, %_ZN4llvm6object11DXContainerD2Ev.exit.i ]
-  %.sroa.03.1 = inttoptr i64 %.sroa.03.1.in to ptr ; 4 uses
   %i.at = trunc i8 %i.as to i1
   br i1 %i.at, label %bb.r, label %bb.j
 
@@ -461,18 +465,20 @@ bb.t:                                             ; preds = %bb.s
   %i.cq = load ptr, ptr %i.cp, align 8
   call void %i.cq(ptr noundef nonnull align 8 dereferenceable(128) %7) #8, !inline_history !46
   call void @_ZN4llvm4yaml6Output18postflightDocumentEv(ptr noundef nonnull align 8 dereferenceable(128) %7) #8
+  %.pre = load ptr, ptr %6, align 8, !tbaa !57
   br label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.t, %bb.s
+  %12 = phi ptr [ %.pre, %bb.t ], [ %.sroa.03.1, %bb.s ] ; 2 uses
   call void @_ZN4llvm4yaml6Output12endDocumentsEv(ptr noundef nonnull align 8 dereferenceable(128) %7) #8
   store ptr null, ptr %0, align 8, !tbaa !54
   call void @_ZN4llvm4yaml6OutputD1Ev(ptr noundef nonnull align 8 dead_on_return(128) dereferenceable(128) %7) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #8
-  %.not.i = icmp eq i64 %.sroa.03.1.in, 0
+  %.not.i = icmp eq ptr %12, null
   br i1 %.not.i, label %_ZNSt10unique_ptrIN4llvm15DXContainerYAML6ObjectESt14default_deleteIS2_EED2Ev.exit, label %bb.u
 
 bb.u:                                             ; preds = %_ZN4llvm5ErrorD2Ev.exit
-  call void @_ZNKSt14default_deleteIN4llvm15DXContainerYAML6ObjectEEclEPS2_(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull %.sroa.03.1)
+  call void @_ZNKSt14default_deleteIN4llvm15DXContainerYAML6ObjectEEclEPS2_(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull %12)
   br label %_ZNSt10unique_ptrIN4llvm15DXContainerYAML6ObjectESt14default_deleteIS2_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm15DXContainerYAML6ObjectESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN4llvm5ErrorD2Ev.exit, %bb.u

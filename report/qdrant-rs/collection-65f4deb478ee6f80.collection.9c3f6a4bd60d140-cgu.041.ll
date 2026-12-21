@@ -89,16 +89,17 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
 
 bb.d:                                             ; preds = %.split12, %.split11, %switch.lookup.i.i.i.i, %.split, %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit
   %.sroa.439.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.439.0.copyload = load i64, ptr %.sroa.439.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.431.0.copyload = load b64, ptr %.sroa.439.0..sroa_idx, align 8 ; 3 uses
   %.sroa.540.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.540.0.copyload = load i128, ptr %.sroa.540.0..sroa_idx, align 16 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc = trunc i64 %.sroa.439.0.copyload to i8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %1, ptr noundef nonnull align 16 dereferenceable(32) %i.a, i64 32, i1 false)
   %i.an = icmp eq ptr %i.a, %0
   br i1 %i.an, label %.split15._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d
-  %.8..cast = inttoptr i64 %.sroa.439.0.copyload to ptr
+  %2 = bitcast b64 %.sroa.431.0.copyload to i64   ; 2 uses
+  %.sroa.5.0.extract.trunc = trunc i64 %2 to i8
+  %.8..cast = bitcast b64 %.sroa.431.0.copyload to ptr
   %.sroa.7.16.extract.trunc = trunc i128 %.sroa.540.0.copyload to i64 ; 2 uses
   br label %bb.f
 
@@ -147,8 +148,8 @@ bb.h:                                             ; preds = %bb.g
 .split14:                                         ; preds = %bb.g
   %i.bd = getelementptr inbounds i8, ptr %.sroa.0.017, i64 -24
   %i.be = load i64, ptr %i.bd, align 8, !alias.scope !53, !noundef !5
-  %2 = icmp slt i64 %.sroa.439.0.copyload, %i.be
-  br i1 %2, label %.backedge, label %.split15._crit_edge
+  %3 = icmp sgt i64 %i.be, %2
+  br i1 %3, label %.backedge, label %.split15._crit_edge
 
 .split15:                                         ; preds = %bb.g
   %i.bf = getelementptr inbounds i8, ptr %.sroa.0.017, i64 -16
@@ -159,7 +160,7 @@ bb.h:                                             ; preds = %bb.g
 switch.lookup.i.i.i.i9:                           ; preds = %bb.g
   %i.bi = getelementptr inbounds i8, ptr %.sroa.0.017, i64 -24
   %i.bj = load i8, ptr %i.bi, align 8, !range !6, !alias.scope !53, !noundef !5
-  %i.bk = icmp samesign ugt i8 %i.bj, %.sroa.5.sroa.0.0.extract.trunc
+  %i.bk = icmp samesign ugt i8 %i.bj, %.sroa.5.0.extract.trunc
   br i1 %i.bk, label %.backedge, label %.split15._crit_edge
 
 _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12: ; preds = %bb.f
@@ -175,7 +176,7 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
   %.sroa.0.0.lcssa = phi ptr [ %i.a, %bb.d ], [ %.sroa.0.017, %.split15 ], [ %.sroa.0.017, %.split14 ], [ %.sroa.0.017, %switch.lookup.i.i.i.i9 ], [ %.sroa.0.017, %.split13 ], [ %.sroa.0.017, %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12 ], [ %i.ao, %.backedge ] ; 3 uses
   store i64 %i.b, ptr %.sroa.0.0.lcssa, align 16, !noalias !55
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa, i64 8
-  store i64 %.sroa.439.0.copyload, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx, align 8, !noalias !55
+  store b64 %.sroa.431.0.copyload, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx, align 8, !noalias !55
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa, i64 16
   store i128 %.sroa.540.0.copyload, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx, align 16, !noalias !55
   br label %bb.e
@@ -578,16 +579,17 @@ switch.lookup.i.i.i.i.i32.1:                      ; preds = %bb.h
 
 bb.i:                                             ; preds = %.split.i.1, %.split11.i.1, %.split12.i.1, %switch.lookup.i.i.i.i.i32.1, %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit.i30.1
   %.sroa.439.0..sroa_idx.i.1 = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  %.sroa.439.0.copyload.i.1 = load i64, ptr %.sroa.439.0..sroa_idx.i.1, align 8 ; 4 uses
+  %.sroa.431.0.copyload.i.1 = load b64, ptr %.sroa.439.0..sroa_idx.i.1, align 8 ; 3 uses
   %.sroa.540.0..sroa_idx.i.1 = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   %.sroa.540.0.copyload.i.1 = load i128, ptr %.sroa.540.0..sroa_idx.i.1, align 16 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc.i.1 = trunc i64 %.sroa.439.0.copyload.i.1 to i8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.n, ptr noundef nonnull align 16 dereferenceable(32) %i.o, i64 32, i1 false)
   %i.bb = icmp eq i64 %.sroa.05.045.1, 1
   br i1 %i.bb, label %.split15._crit_edge.i.1, label %.lr.ph.i31.1
 
 .lr.ph.i31.1:                                     ; preds = %bb.i
-  %.8..cast.i.1 = inttoptr i64 %.sroa.439.0.copyload.i.1 to ptr
+  %5 = bitcast b64 %.sroa.431.0.copyload.i.1 to i64 ; 2 uses
+  %.sroa.5.0.extract.trunc.i.1 = trunc i64 %5 to i8
+  %.8..cast.i.1 = bitcast b64 %.sroa.431.0.copyload.i.1 to ptr
   %.sroa.7.16.extract.trunc.i.1 = trunc i128 %.sroa.540.0.copyload.i.1 to i64 ; 2 uses
   br label %bb.j
 
@@ -620,7 +622,7 @@ bb.k:                                             ; preds = %bb.j
 switch.lookup.i.i.i.i9.i.1:                       ; preds = %bb.k
   %i.bj = getelementptr inbounds i8, ptr %.sroa.0.017.i.1, i64 -24
   %i.bk = load i8, ptr %i.bj, align 8, !range !6, !alias.scope !2706, !noundef !5
-  %i.bl = icmp samesign ugt i8 %i.bk, %.sroa.5.sroa.0.0.extract.trunc.i.1
+  %i.bl = icmp samesign ugt i8 %i.bk, %.sroa.5.0.extract.trunc.i.1
   br i1 %i.bl, label %.backedge.i.1, label %.split15._crit_edge.i.1
 
 .split15.i.1:                                     ; preds = %bb.k
@@ -632,8 +634,8 @@ switch.lookup.i.i.i.i9.i.1:                       ; preds = %bb.k
 .split14.i.1:                                     ; preds = %bb.k
   %i.bp = getelementptr inbounds i8, ptr %.sroa.0.017.i.1, i64 -24
   %i.bq = load i64, ptr %i.bp, align 8, !alias.scope !2706, !noundef !5
-  %5 = icmp slt i64 %.sroa.439.0.copyload.i.1, %i.bq
-  br i1 %5, label %.backedge.i.1, label %.split15._crit_edge.i.1
+  %6 = icmp sgt i64 %i.bq, %5
+  br i1 %6, label %.backedge.i.1, label %.split15._crit_edge.i.1
 
 .split13.i.1:                                     ; preds = %bb.k
   %i.br = getelementptr inbounds i8, ptr %.sroa.0.017.i.1, i64 -24
@@ -658,7 +660,7 @@ switch.lookup.i.i.i.i9.i.1:                       ; preds = %bb.k
   %.sroa.0.0.lcssa.i.1 = phi ptr [ %i.o, %bb.i ], [ %i.k, %.backedge.i.1 ], [ %.sroa.0.017.i.1, %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12.i.1 ], [ %.sroa.0.017.i.1, %.split13.i.1 ], [ %.sroa.0.017.i.1, %switch.lookup.i.i.i.i9.i.1 ], [ %.sroa.0.017.i.1, %.split14.i.1 ], [ %.sroa.0.017.i.1, %.split15.i.1 ] ; 3 uses
   store i64 %i.p, ptr %.sroa.0.0.lcssa.i.1, align 16, !noalias !2708
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1, i64 8
-  store i64 %.sroa.439.0.copyload.i.1, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1, align 8, !noalias !2708
+  store b64 %.sroa.431.0.copyload.i.1, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i.1, align 8, !noalias !2708
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.1 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i.1, i64 16
   store i128 %.sroa.540.0.copyload.i.1, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i.1, align 16, !noalias !2708
   br label %_RINvNtNtNtNtCskKLDkoKarTP_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNvYB18_NtNtBa_3cmp10PartialOrd2ltECsPYQCUnoTxQ_10collection.exit.1
@@ -982,16 +984,17 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
 
 bb.aa:                                            ; preds = %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit.i30, %switch.lookup.i.i.i.i.i32, %.split12.i, %.split11.i, %.split.i
   %.sroa.439.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ge, i64 8
-  %.sroa.439.0.copyload.i = load i64, ptr %.sroa.439.0..sroa_idx.i, align 8 ; 4 uses
+  %.sroa.431.0.copyload.i = load b64, ptr %.sroa.439.0..sroa_idx.i, align 8 ; 3 uses
   %.sroa.540.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ge, i64 16
   %.sroa.540.0.copyload.i = load i128, ptr %.sroa.540.0..sroa_idx.i, align 16 ; 3 uses
-  %.sroa.5.sroa.0.0.extract.trunc.i = trunc i64 %.sroa.439.0.copyload.i to i8
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.ge, ptr noundef nonnull align 16 dereferenceable(32) %i.gf, i64 32, i1 false)
   %i.hs = icmp eq i64 %.sroa.05.045, 1
   br i1 %i.hs, label %.split15._crit_edge.i, label %.lr.ph.i31
 
 .lr.ph.i31:                                       ; preds = %bb.aa
-  %.8..cast.i = inttoptr i64 %.sroa.439.0.copyload.i to ptr
+  %7 = bitcast b64 %.sroa.431.0.copyload.i to i64 ; 2 uses
+  %.sroa.5.0.extract.trunc.i = trunc i64 %7 to i8
+  %.8..cast.i = bitcast b64 %.sroa.431.0.copyload.i to ptr
   %.sroa.7.16.extract.trunc.i = trunc i128 %.sroa.540.0.copyload.i to i64 ; 2 uses
   br label %bb.ab
 
@@ -1037,8 +1040,8 @@ bb.ac:                                            ; preds = %bb.ab
 .split14.i:                                       ; preds = %bb.ac
   %i.ii = getelementptr inbounds i8, ptr %.sroa.0.017.i, i64 -24
   %i.ij = load i64, ptr %i.ii, align 8, !alias.scope !2750, !noundef !5
-  %6 = icmp slt i64 %.sroa.439.0.copyload.i, %i.ij
-  br i1 %6, label %.backedge.i, label %.split15._crit_edge.i
+  %8 = icmp sgt i64 %i.ij, %7
+  br i1 %8, label %.backedge.i, label %.split15._crit_edge.i
 
 .split15.i:                                       ; preds = %bb.ac
   %i.ik = getelementptr inbounds i8, ptr %.sroa.0.017.i, i64 -16
@@ -1049,7 +1052,7 @@ bb.ac:                                            ; preds = %bb.ab
 switch.lookup.i.i.i.i9.i:                         ; preds = %bb.ac
   %i.in = getelementptr inbounds i8, ptr %.sroa.0.017.i, i64 -24
   %i.io = load i8, ptr %i.in, align 8, !range !6, !alias.scope !2750, !noundef !5
-  %i.ip = icmp samesign ugt i8 %i.io, %.sroa.5.sroa.0.0.extract.trunc.i
+  %i.ip = icmp samesign ugt i8 %i.io, %.sroa.5.0.extract.trunc.i
   br i1 %i.ip, label %.backedge.i, label %.split15._crit_edge.i
 
 _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12.i: ; preds = %bb.ab
@@ -1065,7 +1068,7 @@ _RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoK
   %.sroa.0.0.lcssa.i = phi ptr [ %i.gf, %bb.aa ], [ %2, %.backedge.i ], [ %.sroa.0.017.i, %_RNvYNvYNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNtNtCskKLDkoKarTP_4core3cmp10PartialOrd2ltINtNtNtB16_3ops8function5FnMutTRB5_B2d_EE8call_mutCsPYQCUnoTxQ_10collection.exit12.i ], [ %.sroa.0.017.i, %.split13.i ], [ %.sroa.0.017.i, %switch.lookup.i.i.i.i9.i ], [ %.sroa.0.017.i, %.split14.i ], [ %.sroa.0.017.i, %.split15.i ] ; 3 uses
   store i64 %i.gg, ptr %.sroa.0.0.lcssa.i, align 16, !noalias !2708
   %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i, i64 8
-  store i64 %.sroa.439.0.copyload.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !2708
+  store b64 %.sroa.431.0.copyload.i, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !2708
   %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.lcssa.i, i64 16
   store i128 %.sroa.540.0.copyload.i, ptr %.sroa.7.0..sroa.0.0.lcssa.sroa_idx.i, align 16, !noalias !2708
   br label %_RINvNtNtNtNtCskKLDkoKarTP_4core5slice4sort6shared9smallsort11insert_tailNtNtNtCs607s0NAIaWN_7segment10data_types6facets10FacetValueNvYB18_NtNtBa_3cmp10PartialOrd2ltECsPYQCUnoTxQ_10collection.exit

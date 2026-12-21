@@ -206,13 +206,15 @@ bb.a:
   br i1 %i.e, label %bb.b, label %.loopexit
 
 bb.b:                                             ; preds = %bb.a
-  %9 = load i64, ptr %6, align 8
-  %i.f = inttoptr i64 %9 to ptr                   ; 3 uses
+  %9 = load b64, ptr %6, align 8                  ; 2 uses
+  %.cast = bitcast b64 %9 to i64
+  %i.f = inttoptr i64 %.cast to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
-  %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 96
+  %.cast30 = bitcast b64 %9 to ptr                ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %.cast30, i64 96
   %i.h = load i32, ptr %i.g, align 4, !tbaa !120
   %i.i = zext i32 %i.h to i64
-  %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 72
+  %i.j = getelementptr inbounds nuw i8, ptr %.cast30, i64 72
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !124
   %i.l = getelementptr inbounds nuw [32 x i8], ptr %i.k, i64 %i.i
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 24
@@ -250,7 +252,7 @@ _ZNK4mlir5Value13getDefiningOpINS_6vector15TransferWriteOpEEET_v.exit.thread: ; 
   %i.u = load ptr, ptr %2, align 8, !tbaa !83
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 40
   %i.w = load ptr, ptr %i.v, align 8
-  call void %i.w(ptr noundef nonnull align 8 dereferenceable(40) %2, ptr noundef nonnull %.sroa.029.035.lcssa) #27, !inline_history !3570
+  call void %i.w(ptr noundef nonnull align 8 dereferenceable(40) %2, ptr noundef %.sroa.029.035.lcssa) #27, !inline_history !3570
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.029.035.lcssa, i64 44
   %i.y = load i32, ptr %i.x, align 4              ; 2 uses
   %.not.i.i.i.i.i.i = icmp ugt i32 %i.y, 16777215

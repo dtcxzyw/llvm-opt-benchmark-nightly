@@ -204,33 +204,35 @@ _ZN5video9SMaterialD2Ev.exit:                     ; preds = %_ZN5video14SMateria
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local noundef ptr @_ZNK5scene5SMesh13getMeshBufferERKN5video9SMaterialE(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(127) %1) unnamed_addr #0 comdat align 2 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !194, !noalias !652
-  br label %2
+  %2 = load ptr, ptr %i.b, align 8, !tbaa !194, !noalias !652 ; 2 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !194, !noalias !653
+  %.not9 = icmp eq ptr %2, %i.c
+  br i1 %.not9, label %.loopexit, label %bb.b
 
-2:                                                ; preds = %bb.b, %bb.a
-  %.sroa.05.0 = phi ptr [ %i.c, %bb.a ], [ %i.d, %bb.b ] ; 2 uses
-  %3 = load ptr, ptr %i.a, align 8, !tbaa !194, !noalias !653
-  %.not = icmp eq ptr %.sroa.05.0, %3
-  br i1 %.not, label %.loopexit, label %bb.b
-
-bb.b:                                             ; preds = %2
-  %i.d = getelementptr inbounds i8, ptr %.sroa.05.0, i64 -8 ; 3 uses
+bb.b:                                             ; preds = %bb.a, %3
+  %.sroa.05.0.in10 = phi ptr [ %i.d, %3 ], [ %2, %bb.a ]
+  %i.d = getelementptr inbounds i8, ptr %.sroa.05.0.in10, i64 -8 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !182  ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !64
   %i.g = load ptr, ptr %i.f, align 8
   %i.h = tail call noundef nonnull align 8 dereferenceable(127) ptr %i.g(ptr noundef nonnull align 8 dereferenceable(8) %i.e)
   %i.i = tail call noundef zeroext i1 @_ZNK5video9SMaterialneERKS0_(ptr noundef nonnull align 8 dereferenceable(127) %i.h, ptr noundef nonnull align 8 dereferenceable(127) %1)
-  br i1 %i.i, label %2, label %bb.c, !llvm.loop !651
+  br i1 %i.i, label %3, label %bb.c
+
+3:                                                ; preds = %bb.b
+  %4 = load ptr, ptr %i.a, align 8, !tbaa !194, !noalias !653
+  %.not = icmp eq ptr %i.d, %4
+  br i1 %.not, label %.loopexit, label %bb.b, !llvm.loop !651
 
 bb.c:                                             ; preds = %bb.b
   %i.j = load ptr, ptr %i.d, align 8, !tbaa !182
   br label %.loopexit
 
-.loopexit:                                        ; preds = %2, %bb.c
-  %4 = phi ptr [ %i.j, %bb.c ], [ null, %2 ]
-  ret ptr %4
+.loopexit:                                        ; preds = %3, %bb.a, %bb.c
+  %5 = phi ptr [ %i.j, %bb.c ], [ null, %bb.a ], [ null, %3 ]
+  ret ptr %5
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -633,9 +635,9 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bm, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeIiSt4pairIKiPN5scene5IMeshEESt10_Select1stIS5_ESt4lessIiESaIS5_EE24_M_get_insert_unique_posERS1_.exit
 
-_ZNSt8_Rb_treeIiSt4pairIKiPN5scene5IMeshEESt10_Select1stIS5_ESt4lessIiESaIS5_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.u, %._crit_edge.thread.i47, %bb.n, %._crit_edge.thread.i27, %bb.g, %._crit_edge.thread.i, %bb.r, %bb.k, %bb.o, %bb.p, %bb.i, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.p ], [ %spec.select, %bb.k ], [ null, %bb.c ], [ %spec.select72, %bb.r ], [ null, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ %1, %bb.o ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select.i21, %bb.n ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.au, %bb.p ], [ %spec.select71, %bb.k ], [ %i.f, %bb.c ], [ %spec.select73, %bb.r ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ null, %bb.o ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select21.i22, %bb.n ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeIiSt4pairIKiPN5scene5IMeshEESt10_Select1stIS5_ESt4lessIiESaIS5_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.p, %bb.r, %._crit_edge.thread.i47, %bb.u, %bb.i, %bb.k, %._crit_edge.thread.i27, %bb.n, %bb.g, %._crit_edge.thread.i, %bb.o, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.o ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select.i21, %bb.n ], [ %spec.select72, %bb.r ], [ null, %bb.p ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.o ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select71, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select21.i22, %bb.n ], [ %spec.select73, %bb.r ], [ %i.au, %bb.p ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

@@ -205,10 +205,13 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.i: ; preds = %bb.lx, %bb.lw
   %i.blm = load ptr, ptr %i.bll, align 8, !noalias !1091
   call void %i.blm(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.749") align 8 %128, ptr noundef nonnull align 8 dereferenceable(48) %i.blj, i64 %.sroa.0.0.copyload.i124.i) #26, !noalias !1091, !inline_history !842
   %i.bln = load i8, ptr %i.bek, align 8, !noalias !1091
-  %i.blo = trunc i8 %i.bln to i1
-  %191 = load i64, ptr %128, align 8              ; 3 uses
+  %i.blo = trunc i8 %i.bln to i1                  ; 2 uses
+  %191 = load b64, ptr %128, align 8              ; 2 uses
+  %.cast.i = bitcast b64 %191 to i64
+  %192 = inttoptr i64 %.cast.i to ptr             ; 2 uses
+  %.cast466.i = bitcast b64 %191 to ptr           ; 11 uses
   %i.blp = load i64, ptr %i.bel, align 8          ; 2 uses
-  %.sink.i.i = inttoptr i64 %191 to ptr           ; 20 uses
+  %.sink.i.i = select i1 %i.blo, ptr %192, ptr %.cast466.i ; 11 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %128) #26, !noalias !1091
   %i.blq = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %2) #26 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %126)
@@ -218,7 +221,7 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.i: ; preds = %bb.lx, %bb.lw
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit.i
   %i.blr = extractvalue { ptr, i64 } %i.blq, 1
   %i.bls = extractvalue { ptr, i64 } %i.blq, 0
-  store ptr %.sink.i.i, ptr %126, align 8, !tbaa !103, !alias.scope !1092
+  store ptr %192, ptr %126, align 8, !tbaa !103, !alias.scope !1092
   store ptr @.str, ptr %127, align 8, !tbaa !108
   %i.blt = getelementptr inbounds nuw i8, ptr %127, i64 8
   store i64 0, ptr %i.blt, align 8, !tbaa !109
@@ -412,11 +415,11 @@ _ZN4llvmeqENS_9StringRefES0_.exit150.i:           ; preds = %_ZN4llvmeqENS_9Stri
 
 bb.mo:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit150.i
   %i.boy = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4outsEv() #26 ; 3 uses
-  %.not.i.i151.i = icmp eq i64 %191, 0
+  %.not.i.i151.i = icmp eq ptr %.cast466.i, null
   br i1 %.not.i.i151.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i, label %_ZN4llvm9StringRefC2EPKc.exit.i.i
 
 _ZN4llvm9StringRefC2EPKc.exit.i.i:                ; preds = %bb.mo
-  %i.boz = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sink.i.i) #26 ; 5 uses
+  %i.boz = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.cast466.i) #26 ; 5 uses
   %i.bpa = getelementptr inbounds nuw i8, ptr %i.boy, i64 24
   %i.bpb = load ptr, ptr %i.bpa, align 8, !tbaa !90
   %i.bpc = getelementptr inbounds nuw i8, ptr %i.boy, i64 32 ; 3 uses
@@ -428,7 +431,7 @@ _ZN4llvm9StringRefC2EPKc.exit.i.i:                ; preds = %bb.mo
   br i1 %i.bph, label %bb.mp, label %bb.mq
 
 bb.mp:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i
-  %i.bpi = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.boy, ptr noundef nonnull %.sink.i.i, i64 noundef %i.boz) #26 ; 0 uses
+  %i.bpi = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.boy, ptr noundef nonnull %.cast466.i, i64 noundef %i.boz) #26 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i
 
 bb.mq:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i
@@ -436,7 +439,7 @@ bb.mq:                                            ; preds = %_ZN4llvm9StringRefC
   br i1 %.not.i2.i152.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i, label %bb.mr
 
 bb.mr:                                            ; preds = %bb.mq
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bpd, ptr nonnull align 1 %.sink.i.i, i64 %i.boz, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bpd, ptr nonnull align 1 %.cast466.i, i64 %i.boz, i1 false)
   %i.bpj = load ptr, ptr %i.bpc, align 8, !tbaa !91
   %i.bpk = getelementptr inbounds nuw i8, ptr %i.bpj, i64 %i.boz
   store ptr %i.bpk, ptr %i.bpc, align 8, !tbaa !91
@@ -502,15 +505,19 @@ bb.ms:                                            ; preds = %_ZN4llvmeqENS_9Stri
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(44) %i.beq, i8 0, i64 44, i1 false), !tbaa !65
   call void @llvm.lifetime.start.p0(ptr nonnull %124)
   %i.bqs = and i64 %i.blp, 4294967295
-  %i.bqt = getelementptr inbounds nuw i8, ptr %.sink.i.i, i64 %i.bqs
+  %i.bqt = getelementptr inbounds nuw i8, ptr %.cast466.i, i64 %i.bqs
   %.not.i163.i = icmp eq i32 %i.blu, 0
-  br i1 %.not.i163.i, label %_ZN12_GLOBAL__N_115DisassembleInfoD2Ev.exit.i.i, label %.lr.ph.i.i.a
+  br i1 %.not.i163.i, label %_ZN12_GLOBAL__N_115DisassembleInfoD2Ev.exit.i.i, label %.lr.ph.i.i
 
-.lr.ph.i.i.a:                                     ; preds = %bb.ms, %_ZN4llvm11raw_ostreamlsEPKc.exit24.i.i
-  %.030.i.i = phi ptr [ %i.bsq, %_ZN4llvm11raw_ostreamlsEPKc.exit24.i.i ], [ %.sink.i.i, %bb.ms ] ; 4 uses
+.lr.ph.i.i:                                       ; preds = %bb.ms
+  %193 = ptrtoint ptr %.cast466.i to i64
+  br label %.lr.ph.i.i.a
+
+.lr.ph.i.i.a:                                     ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit24.i.i, %.lr.ph.i.i
+  %.030.i.i = phi ptr [ %.cast466.i, %.lr.ph.i.i ], [ %i.bsq, %_ZN4llvm11raw_ostreamlsEPKc.exit24.i.i ] ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(20) %124, i8 0, i64 20, i1 false)
   %i.bqu = ptrtoint ptr %.030.i.i to i64
-  %i.bqv = sub i64 %i.bqu, %191
+  %i.bqv = sub i64 %i.bqu, %193
   %i.bqw = trunc i64 %i.bqv to i32                ; 2 uses
   %i.bqx = sub i32 %i.blu, %i.bqw                 ; 2 uses
   %i.bqy = icmp ult i32 %i.bqx, 20
@@ -683,7 +690,7 @@ _ZN4llvmeqENS_9StringRefES0_.exit158.thread.i:    ; preds = %_ZN4llvmeqENS_9Stri
   ]
 
 bb.nf:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit158.thread.i
-  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.sink.i.i, i32 noundef %i.blu, i64 noundef %i.blz)
+  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.cast466.i, i32 noundef %i.blu, i64 noundef %i.blz)
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i
 
 bb.ng:                                            ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit158.thread.i
@@ -1086,9 +1093,12 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit.i.i: ; preds = %bb.rb, %bb.ra
   %i.cto = load ptr, ptr %i.ctn, align 8, !noalias !1114
   call void %i.cto(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected.749") align 8 %83, ptr noundef nonnull align 8 dereferenceable(48) %i.ctl, i64 %.sroa.0.0.copyload.i177.i.i) #26, !noalias !1114, !inline_history !922
   %i.ctp = load i8, ptr %i.bfw, align 8, !noalias !1114
-  %i.ctq = trunc i8 %i.ctp to i1
-  %192 = load i64, ptr %83, align 8
-  %.sink.i.i.i.a = inttoptr i64 %192 to ptr       ; 5 uses
+  %i.ctq = trunc i8 %i.ctp to i1                  ; 2 uses
+  %194 = load b64, ptr %83, align 8               ; 2 uses
+  %.cast.i.i = bitcast b64 %194 to i64
+  %.sink.i.i.i.a = inttoptr i64 %.cast.i.i to ptr ; 2 uses
+  %.cast372.i.i = bitcast b64 %194 to ptr         ; 4 uses
+  %.sink.i.i.i = select i1 %i.ctq, ptr %.sink.i.i.i.a, ptr %.cast372.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %83) #26, !noalias !1114
   %i.ctr = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %2) #26 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %81)
@@ -1123,7 +1133,7 @@ bb.rc:                                            ; preds = %_ZN4llvm8ExpectedIN
 
 .lr.ph364.i.i:                                    ; preds = %bb.rc, %bb.rf
   %.0362.i.i = phi i64 [ %i.cul, %bb.rf ], [ %i.ctv, %bb.rc ] ; 2 uses
-  %i.ctx = getelementptr inbounds nuw i8, ptr %.sink.i.i.i.a, i64 %.0362.i.i
+  %i.ctx = getelementptr inbounds nuw i8, ptr %.sink.i.i.i, i64 %.0362.i.i
   %i.cty = load i8, ptr %i.ctx, align 1, !tbaa !65 ; 2 uses
   %.not.i210.i = icmp eq i8 %i.cty, 0
   br i1 %.not.i210.i, label %.critedge.i209.i, label %bb.rf
@@ -1162,7 +1172,7 @@ bb.rf:                                            ; preds = %.lr.ph364.i.i
 
 bb.rg:                                            ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit191.i.i
   %i.cum = sub i64 %.0318.i.i, %i.cqw
-  %i.cun = getelementptr inbounds nuw i8, ptr %.sink.i.i.i.a, i64 %i.cum
+  %i.cun = getelementptr inbounds nuw i8, ptr %.cast372.i.i, i64 %i.cum
   %i.cuo = load i32, ptr %i.cun, align 1          ; 2 uses
   %i.cup = load i32, ptr %i.bet, align 8, !tbaa !147
   switch i32 %i.cup, label %_ZNK4llvm6object6Binary14isLittleEndianEv.exit195.thread.i.i [
@@ -1186,7 +1196,7 @@ _ZNK4llvm6object6Binary14isLittleEndianEv.exit195.thread.i.i: ; preds = %_ZNK4ll
 
 bb.rh:                                            ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit191.i.i
   %i.cur = sub i64 %.0318.i.i, %i.cqw
-  %i.cus = getelementptr inbounds nuw i8, ptr %.sink.i.i.i.a, i64 %i.cur
+  %i.cus = getelementptr inbounds nuw i8, ptr %.cast372.i.i, i64 %i.cur
   %.0.copyload.i.i = load double, ptr %i.cus, align 1 ; 2 uses
   %i.cut = bitcast double %.0.copyload.i.i to i64 ; 2 uses
   %i.cuu = trunc i64 %i.cut to i32                ; 2 uses
@@ -1215,7 +1225,7 @@ _ZNK4llvm6object6Binary14isLittleEndianEv.exit196.thread.i.i: ; preds = %_ZNK4ll
 
 bb.ri:                                            ; preds = %_ZN4llvm8ExpectedINS_9StringRefEED2Ev.exit191.i.i
   %i.cva = sub i64 %.0318.i.i, %i.cqw
-  %i.cvb = getelementptr inbounds nuw i8, ptr %.sink.i.i.i.a, i64 %i.cva ; 4 uses
+  %i.cvb = getelementptr inbounds nuw i8, ptr %.cast372.i.i, i64 %i.cva ; 4 uses
   %i.cvc = load i32, ptr %i.cvb, align 1          ; 2 uses
   %i.cvd = getelementptr inbounds nuw i8, ptr %i.cvb, i64 4
   %i.cve = load i32, ptr %i.cvd, align 1          ; 2 uses
@@ -1618,7 +1628,7 @@ bb.tg:                                            ; preds = %_ZN4llvm11raw_ostre
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit296.i
 
 _ZN4llvm11raw_ostreamlsEPKc.exit296.i:            ; preds = %bb.tg, %bb.tf
-  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.sink.i.i, i32 noundef %i.blu, i64 noundef %i.blz)
+  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.cast466.i, i32 noundef %i.blu, i64 noundef %i.blz)
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i
 
 bb.th:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit142.i
@@ -1649,7 +1659,7 @@ bb.tk:                                            ; preds = %bb.ti
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i
 
 bb.tl:                                            ; preds = %bb.th
-  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.sink.i.i, i32 noundef %i.blu, i64 noundef %i.blz)
+  call fastcc void @_ZL22DumpRawSectionContentsPN4llvm6object15MachOObjectFileEPKcjm(ptr noundef nonnull %2, ptr noundef %.cast466.i, i32 noundef %i.blu, i64 noundef %i.blz)
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit168.i
 
 _ZN4llvm11raw_ostreamlsEPKc.exit168.i:            ; preds = %bb.tl, %bb.tk, %bb.tj, %_ZN4llvm11raw_ostreamlsEPKc.exit296.i, %_ZL26DumpInitTermPointerSectionPN4llvm6object15MachOObjectFileERKNS0_10SectionRefEPKcjmPNS_8DenseMapImNS_9StringRefENS_12DenseMapInfoImvEENS_6detail12DenseMapPairImS9_EEEEb.exit.i, %_ZL25DumpLiteralPointerSectionPN4llvm6object15MachOObjectFileERKNS0_10SectionRefEPKcjmb.exit.i, %_ZL20DumpLiteral16SectionPN4llvm6object15MachOObjectFileEPKcjmb.exit.i, %_ZL19DumpLiteral8SectionPN4llvm6object15MachOObjectFileEPKcjmb.exit.i, %_ZL19DumpLiteral4SectionPN4llvm6object15MachOObjectFileEPKcjmb.exit.i, %_ZL18DumpCstringSectionPN4llvm6object15MachOObjectFileEPKcjmb.exit.i, %bb.ni, %bb.nh, %bb.nf, %_ZL19DumpProtocolSectionPN4llvm6object15MachOObjectFileEPKcjj.exit.i, %bb.mr, %bb.mq, %bb.mp, %bb.mo, %bb.mm, %_ZN4llvmeqENS_9StringRefES0_.exit123.i, %bb.lu, %_ZN4llvmeqENS_9StringRefES0_.exit.i196, %bb.lt
@@ -2052,8 +2062,7 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %bb.i, %bb.h
   %i.dt = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.du = load i8, ptr %i.dt, align 8, !noalias !2247
   %i.dv = trunc i8 %i.du to i1
-  %13 = load i64, ptr %8, align 8
-  %.sink.i = inttoptr i64 %13 to ptr              ; 2 uses
+  %13 = load b64, ptr %8, align 8                 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #26, !noalias !2247
   %i.dw = load ptr, ptr %i.g, align 8, !tbaa !263
   %i.dx = call { ptr, i64 } @_ZNK4llvm6object6Binary11getFileNameEv(ptr noundef nonnull align 8 dereferenceable(48) %i.dw) #26 ; 2 uses
@@ -2062,9 +2071,11 @@ _ZNK4llvm6object10SectionRef11getContentsEv.exit: ; preds = %bb.i, %bb.h
   br i1 %i.dv, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, label %.thread90
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast = bitcast b64 %13 to i64
+  %14 = inttoptr i64 %.cast to ptr
   %i.dy = extractvalue { ptr, i64 } %i.dx, 1
   %i.dz = extractvalue { ptr, i64 } %i.dx, 0
-  store ptr %.sink.i, ptr %6, align 8, !tbaa !103, !alias.scope !2248
+  store ptr %14, ptr %6, align 8, !tbaa !103, !alias.scope !2248
   store ptr @.str, ptr %7, align 8, !tbaa !108
   %i.ea = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 0, ptr %i.ea, align 8, !tbaa !109
@@ -2072,11 +2083,12 @@ _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ;
   unreachable
 
 .thread90:                                        ; preds = %_ZNK4llvm6object10SectionRef11getContentsEv.exit
+  %.cast111 = bitcast b64 %13 to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.eb = load i32, ptr %1, align 4, !tbaa !175
   %i.ec = zext i32 %i.eb to i64
-  %i.ed = getelementptr inbounds nuw i8, ptr %.sink.i, i64 %i.ec
+  %i.ed = getelementptr inbounds nuw i8, ptr %.cast111, i64 %i.ec
   br label %.thread96
 
 .thread:                                          ; preds = %bb.i, %.lr.ph.split
@@ -2479,9 +2491,9 @@ bb.u:                                             ; preds = %bb.t, %._crit_edge.
   %spec.select21.i42 = select i1 %i.bm, ptr %.019.lcssa28.i39, ptr null
   br label %_ZNSt8_Rb_treeImSt4pairIKmN4llvm6object9SymbolRefEESt10_Select1stIS5_ESt4lessImESaIS5_EE24_M_get_insert_unique_posERS1_.exit
 
-_ZNSt8_Rb_treeImSt4pairIKmN4llvm6object9SymbolRefEESt10_Select1stIS5_ESt4lessImESaIS5_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.u, %._crit_edge.thread.i47, %bb.n, %._crit_edge.thread.i27, %bb.g, %._crit_edge.thread.i, %bb.r, %bb.k, %bb.o, %bb.p, %bb.i, %bb.c
-  %.sroa.070.2 = phi ptr [ null, %bb.p ], [ %spec.select, %bb.k ], [ null, %bb.c ], [ %spec.select72, %bb.r ], [ null, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ %1, %bb.o ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select.i21, %bb.n ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
-  %.sroa.12.2 = phi ptr [ %i.au, %bb.p ], [ %spec.select71, %bb.k ], [ %i.f, %bb.c ], [ %spec.select73, %bb.r ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %i.ab, %bb.i ], [ null, %bb.o ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select21.i22, %bb.n ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
+_ZNSt8_Rb_treeImSt4pairIKmN4llvm6object9SymbolRefEESt10_Select1stIS5_ESt4lessImESaIS5_EE24_M_get_insert_unique_posERS1_.exit: ; preds = %bb.p, %bb.r, %._crit_edge.thread.i47, %bb.u, %bb.i, %bb.k, %._crit_edge.thread.i27, %bb.n, %bb.g, %._crit_edge.thread.i, %bb.o, %bb.c
+  %.sroa.070.2 = phi ptr [ %1, %bb.o ], [ null, %bb.c ], [ null, %._crit_edge.thread.i ], [ null, %._crit_edge.thread.i27 ], [ %spec.select.i, %bb.g ], [ %spec.select, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select.i21, %bb.n ], [ %spec.select72, %bb.r ], [ null, %bb.p ], [ %spec.select.i41, %bb.u ], [ null, %._crit_edge.thread.i47 ]
+  %.sroa.12.2 = phi ptr [ null, %bb.o ], [ %i.f, %bb.c ], [ %.019.lcssa29.i, %._crit_edge.thread.i ], [ %.019.lcssa29.i28, %._crit_edge.thread.i27 ], [ %spec.select21.i, %bb.g ], [ %spec.select71, %bb.k ], [ %i.ab, %bb.i ], [ %spec.select21.i22, %bb.n ], [ %spec.select73, %bb.r ], [ %i.au, %bb.p ], [ %spec.select21.i42, %bb.u ], [ %.019.lcssa29.i48, %._crit_edge.thread.i47 ]
   %.fca.0.insert = insertvalue { ptr, ptr } poison, ptr %.sroa.070.2, 0
   %.fca.1.insert = insertvalue { ptr, ptr } %.fca.0.insert, ptr %.sroa.12.2, 1
   ret { ptr, ptr } %.fca.1.insert

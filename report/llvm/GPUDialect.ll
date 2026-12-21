@@ -205,12 +205,12 @@ bb.d:                                             ; preds = %bb.c
   br label %.critedge
 
 bb.e:                                             ; preds = %bb.d
-  %i.ad = load i64, ptr %3, align 8, !tbaa !135   ; 3 uses
-  %7 = inttoptr i64 %i.ad to ptr                  ; 2 uses
+  %i.ad = load i64, ptr %3, align 8, !tbaa !135   ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #31
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #31
   store i64 %i.ad, ptr %4, align 8, !tbaa !135
-  %i.ae = load ptr, ptr %7, align 8, !tbaa !176
+  %.sroa.0.0.copyload.i.cast = inttoptr i64 %i.ad to ptr
+  %i.ae = load ptr, ptr %.sroa.0.0.copyload.i.cast, align 8, !tbaa !176
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 144
   %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.af, align 8, !tbaa !101
   %i.ag = load atomic i8, ptr @_ZGVZN4mlir6detail14TypeIDResolverINS_3gpu13MMAMatrixTypeEvE13resolveTypeIDEvE2id acquire, align 8
@@ -284,7 +284,8 @@ _ZN4mlir14OperationState8addTypesEN4llvm8ArrayRefINS_4TypeEEE.exit: ; preds = %b
   %.pre.i.i = load i32, ptr %i.ay, align 8, !tbaa !124
   %i.bi = add i32 %.pre.i.i, 1
   store i32 %i.bi, ptr %i.ay, align 8, !tbaa !124
-  %i.bj = getelementptr inbounds nuw i8, ptr %7, i64 24
+  %.sroa.0.0.copyload.i46.cast = inttoptr i64 %i.ad to ptr
+  %i.bj = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i46.cast, i64 24
   %.sroa.0.0.copyload.i47 = load ptr, ptr %i.bj, align 8, !tbaa !135
   %i.bk = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.bl = load ptr, ptr %0, align 8, !tbaa !75

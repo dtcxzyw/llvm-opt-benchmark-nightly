@@ -202,10 +202,11 @@ bb.a:
   %.fr.i = freeze i64 %i.k
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.66.0.in.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = load i64, ptr %i.l, align 8, !alias.scope !482 ; 3 uses
+  %3 = load b64, ptr %i.l, align 8, !alias.scope !482 ; 3 uses
+  %.cast.i = bitcast b64 %3 to i64
   %.sroa.66.0.i.i.i.i = load i64, ptr %.sroa.66.0.in.i.i.i.i, align 8, !alias.scope !482 ; 2 uses
-  %.sroa.04.0.i.i.i.cast.i = inttoptr i64 %3 to ptr
-  %4 = trunc i64 %3 to i32
+  %.sroa.04.0.i.i.i.cast.i = bitcast b64 %3 to ptr
+  %4 = bitextract i32, b64 %3, i32 0
   switch i64 %.fr.i, label %.loopexit [
     i64 0, label %.lr.ph.i.split.us.i
     i64 1, label %.lr.ph.i.split.us10.i
@@ -275,7 +276,7 @@ _RNCINvMs4_NtCsdjW2DEjcQy2_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE
 .split6.i.us.i:                                   ; preds = %.lr.ph.i.split.us14.i
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   %i.aj = load i64, ptr %i.ai, align 8, !alias.scope !485, !noalias !487, !noundef !6
-  %i.ak = icmp eq i64 %i.aj, %3
+  %i.ak = icmp eq i64 %i.aj, %.cast.i
   br i1 %i.ak, label %.split.us.i, label %_RNCINvMs4_NtCsdjW2DEjcQy2_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i
 
 _RNCINvMs4_NtCsdjW2DEjcQy2_12clap_builder7mkeymapNtB8_7MKeyMap3getNtB8_7KeyTypeE0Ba_.exit.thread.i.us15.i: ; preds = %.split6.i.us.i, %.lr.ph.i.split.us14.i
@@ -678,7 +679,7 @@ begin_hunk_1_@llvm.umax.i64
 !485 = !{!479}
 !486 = !{!475}
 !487 = !{!478, !477, !472, !473}
-!488 = !{!479, !475, !478, !477, !472, !473}
+!488 = !{!479, !475, !478, !477}
 !489 = !{!472, !473}
 !490 = !{i64 5270023711632106122}
 !491 = distinct !{!491, i1 true, !"_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String4push"}

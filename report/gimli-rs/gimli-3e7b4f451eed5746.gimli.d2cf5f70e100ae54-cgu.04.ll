@@ -205,9 +205,10 @@ bb.b:                                             ; preds = %bb.a
   %i.u = icmp slt i64 %i.t, 0
   %i.v = add i64 %i.t, -9223372036854775807
   %i.w = select i1 %i.u, i64 %i.v, i64 0          ; 2 uses
-  %3 = load i64, ptr %i.q, align 8, !alias.scope !421 ; 3 uses
+  %3 = load b64, ptr %i.q, align 8, !alias.scope !421 ; 2 uses
+  %.cast.i = bitcast b64 %3 to i64                ; 2 uses
   %i.x = load i64, ptr %i.r, align 8, !alias.scope !421 ; 2 uses
-  %.cast.i = inttoptr i64 %3 to ptr
+  %.cast19.i = bitcast b64 %3 to ptr
   %.val.i.i.i.i.i.i = load i64, ptr %i.s, align 8, !alias.scope !421
   br label %bb.c
 
@@ -266,20 +267,20 @@ bb.g:                                             ; preds = %bb.e
 .split3.i.i.i.i.i.i:                              ; preds = %bb.e
   %i.as = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.at = load i64, ptr %i.as, align 8, !alias.scope !430, !noalias !431, !noundef !7
-  %i.au = icmp eq i64 %3, %i.at
+  %i.au = icmp eq i64 %i.at, %.cast.i
   br i1 %i.au, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.i.i, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.thread.i.i, !prof !432
 
 .split.i.i.i.i.i.i:                               ; preds = %bb.g
   %i.av = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.aw = load ptr, ptr %i.av, align 8, !alias.scope !430, !noalias !431, !nonnull !7, !noundef !7
-  %bcmp.i.i.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull %.cast.i, ptr nonnull %i.aw, i64 %i.x), !noalias !433
+  %bcmp.i.i.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull %.cast19.i, ptr nonnull %i.aw, i64 %i.x), !noalias !433
   %i.ax = icmp eq i32 %bcmp.i.i.i.i.i.i.i, 0
   br i1 %i.ax, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.i.i, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.thread.i.i, !prof !432
 
 _RNvXsl_NtNtCsi68uqYEhoRA_5gimli5write4lineNtB5_10LineStringNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit.i.i.i.i.i.i: ; preds = %bb.e
   %i.ay = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   %i.az = load i64, ptr %i.ay, align 8, !alias.scope !430, !noalias !431, !noundef !7
-  %i.ba = icmp eq i64 %3, %i.az
+  %i.ba = icmp eq i64 %i.az, %.cast.i
   br i1 %i.ba, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.i.i, label %_RNCINvMs6_NtCsiHO4aZxHxup_9hashbrown3rawINtB8_8RawTablejE4findNCINvNtCsbbt5GHOb4oK_8indexmap5inner10equivalentTNtNtNtCsi68uqYEhoRA_5gimli5write4line10LineStringNtB1N_11DirectoryIdENtB1N_8FileInfoB1K_E0E0B1R_.exit.thread.i.i, !prof !432
 
 bb.h:                                             ; preds = %.lr.ph.i.i
@@ -682,7 +683,7 @@ begin_hunk_1_@llvm.memset.p0.i64
 !430 = !{!409, !407, !405}
 !431 = !{!411, !403, !398, !396, !399, !392, !393, !394}
 !432 = !{!"branch_weights", i32 2146410443, i32 1073205}
-!433 = !{!414, !409, !413, !407, !412, !405, !411, !403, !398, !396, !399, !392, !393, !394}
+!433 = !{!414, !409, !413, !407, !412, !405, !411, !403, !398, !396, !399}
 !434 = !{!407, !405}
 !435 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 !436 = !{!392, !393, !394}
