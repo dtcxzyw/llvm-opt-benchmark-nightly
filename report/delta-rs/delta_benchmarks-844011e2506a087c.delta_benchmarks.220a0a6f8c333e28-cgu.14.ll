@@ -205,11 +205,10 @@ _RNvXs23_NtNtCs8VI8w5SIoU4_15datafusion_expr12logical_plan4planNtB6_7AnalyzeNtNt
   br label %bb.pm
 
 bb.fd:                                            ; preds = %bb.a
-  %i.oy = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.val2 = load ptr, ptr %i.oy, align 8, !nonnull !25, !noundef !25 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.val3 = load ptr, ptr %2, align 16             ; 2 uses
-  %i.oz = atomicrmw add ptr %.val2, i64 1 monotonic, align 8
+  %i.oy = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %2 = load <2 x ptr>, ptr %i.oy, align 8         ; 2 uses
+  %.val3 = load ptr, ptr %i.oy, align 8, !nonnull !25, !noundef !25
+  %i.oz = atomicrmw add ptr %.val3, i64 1 monotonic, align 8
   %i.pa = icmp slt i64 %i.oz, 0
   br i1 %i.pa, label %bb.fe, label %_RNvXs29_NtNtCs8VI8w5SIoU4_15datafusion_expr12logical_plan4planNtB6_9ExtensionNtNtCsbvkFyIu7lgC_4core5clone5Clone5clone.exit
 
@@ -218,11 +217,10 @@ bb.fe:                                            ; preds = %bb.fd
   unreachable
 
 _RNvXs29_NtNtCs8VI8w5SIoU4_15datafusion_expr12logical_plan4planNtB6_9ExtensionNtNtCsbvkFyIu7lgC_4core5clone5Clone5clone.exit: ; preds = %bb.fd
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val3) ]
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.val2, ptr %3, align 8
-  %i.pb = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %.val3, ptr %i.pb, align 16
+  %3 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
+  %i.pb = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store <2 x ptr> %2, ptr %i.pb, align 8
   store i64 28, ptr %0, align 16
   br label %bb.pm
 

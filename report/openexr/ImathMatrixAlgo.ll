@@ -205,7 +205,7 @@ define weak_odr void @_ZN9Imath_3_29jacobiSVDIdEEvRKNS_8Matrix33IT_EERS3_RNS_4Ve
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.c = load double, ptr %i.b, align 8, !tbaa !9 ; 3 uses
+  %i.c = load double, ptr %i.b, align 8, !tbaa !9 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.e = load <2 x double>, ptr %0, align 8, !tbaa !9 ; 3 uses
   %i.f = extractelement <2 x double> %i.e, i64 0  ; 2 uses
@@ -214,10 +214,10 @@ bb.a:
   %i.i = extractelement <2 x double> %i.h, i64 0  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %6 = load <2 x double>, ptr %i.j, align 8, !tbaa !9 ; 5 uses
-  %i.l = load double, ptr %i.k, align 8, !tbaa !9
+  %6 = load double, ptr %i.j, align 8, !tbaa !9   ; 2 uses
+  %i.l = load double, ptr %i.k, align 8, !tbaa !9 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.n = load double, ptr %i.m, align 8, !tbaa !9 ; 3 uses
+  %i.n = load double, ptr %i.m, align 8, !tbaa !9 ; 2 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.p = load double, ptr %i.o, align 8, !tbaa !9 ; 2 uses
   store double 1.000000e+00, ptr %1, align 8, !tbaa !9
@@ -247,8 +247,7 @@ bb.a:
   %i.ac = tail call noundef double @llvm.fabs.f64(double %i.i) ; 2 uses
   %i.ad = fcmp olt double %.sroa.speculated24.i.i, %i.ac
   %.sroa.speculated20.i.i = select i1 %i.ad, double %i.ac, double %.sroa.speculated24.i.i ; 2 uses
-  %7 = extractelement <2 x double> %6, i64 0
-  %i.ae = tail call noundef double @llvm.fabs.f64(double %7) ; 2 uses
+  %i.ae = tail call noundef double @llvm.fabs.f64(double %6) ; 2 uses
   %i.af = fcmp olt double %.sroa.speculated20.i.i, %i.ae
   %.sroa.speculated16.i.i = select i1 %i.af, double %i.ae, double %.sroa.speculated20.i.i ; 2 uses
   %i.ag = tail call noundef double @llvm.fabs.f64(double %i.l) ; 2 uses
@@ -271,12 +270,10 @@ bb.a:
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
-  %i.av = insertelement <2 x double> %6, double %i.c, i64 0
-  %i.aw = insertelement <2 x double> poison, double %i.n, i64 0
-  %8 = shufflevector <2 x double> %i.aw, <2 x double> %6, <2 x i32> <i32 0, i32 2>
-  %i.ax = insertelement <2 x double> %6, double %i.c, i64 0
-  %9 = shufflevector <2 x double> %6, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
-  %i.ay = insertelement <2 x double> %9, double %i.n, i64 0
+  %i.av = insertelement <2 x double> poison, double %i.c, i64 0
+  %i.aw = insertelement <2 x double> %i.av, double %i.l, i64 1
+  %i.ax = insertelement <2 x double> poison, double %i.n, i64 0
+  %i.ay = insertelement <2 x double> %i.ax, double %6, i64 1
   %i.az = shufflevector <2 x double> %i.h, <2 x double> %i.e, <2 x i32> <i32 0, i32 2>
   %i.ba = shufflevector <2 x double> %i.h, <2 x double> %i.e, <2 x i32> <i32 1, i32 3>
   br label %bb.b
@@ -287,14 +284,11 @@ bb.b:                                             ; preds = %bb.h, %.preheader12
   %i.bb = phi double [ %i.i, %.preheader129.i ], [ %i.sj, %bb.h ] ; 3 uses
   %i.bc = phi double [ %i.g, %.preheader129.i ], [ %i.sd, %bb.h ] ; 5 uses
   %.082.i = phi i32 [ 0, %.preheader129.i ], [ %i.bi, %bb.h ] ; 2 uses
-  %10 = phi <2 x double> [ %i.av, %.preheader129.i ], [ %i.sb, %bb.h ]
-  %11 = phi <2 x double> [ %8, %.preheader129.i ], [ zeroinitializer, %bb.h ] ; 2 uses
-  %i.bd = phi <2 x double> [ %i.ax, %.preheader129.i ], [ %i.sb, %bb.h ]
-  %i.be = phi <2 x double> [ %i.ay, %.preheader129.i ], [ zeroinitializer, %bb.h ]
+  %i.bd = phi <2 x double> [ %i.aw, %.preheader129.i ], [ %i.sb, %bb.h ]
+  %i.be = phi <2 x double> [ %i.ay, %.preheader129.i ], [ zeroinitializer, %bb.h ] ; 3 uses
   %i.bf = phi <2 x double> [ %i.az, %.preheader129.i ], [ %i.su, %bb.h ] ; 2 uses
   %i.bg = phi <2 x double> [ %i.ba, %.preheader129.i ], [ %i.sv, %bb.h ] ; 3 uses
-  %12 = shufflevector <2 x double> %i.bd, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.bh = shufflevector <2 x double> %10, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %i.bh = shufflevector <2 x double> %i.bd, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 3 uses
   %i.bi = add nuw nsw i32 %.082.i, 1
   %i.bj = extractelement <2 x double> %i.bg, i64 0 ; 5 uses
   %i.bk = fadd double %i.bj, %.sroa.0.1           ; 2 uses
@@ -386,7 +380,7 @@ bb.d:                                             ; preds = %.thread.i.i, %bb.c
   %i.dt = shufflevector <2 x double> %i.ds, <2 x double> poison, <2 x i32> zeroinitializer
   %i.du = fmul <2 x double> %i.bg, %i.dt
   %i.dv = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bf, <2 x double> %i.do, <2 x double> %i.du) ; 2 uses
-  %i.dw = fneg <2 x double> %11
+  %i.dw = fneg <2 x double> %i.be
   %i.dx = shufflevector <2 x double> %i.dk, <2 x double> poison, <2 x i32> <i32 1, i32 0>
   %i.dy = insertelement <2 x double> %i.bg, double %i.dq, i64 1
   %i.dz = fmul <2 x double> %i.dx, %i.dy
@@ -426,7 +420,7 @@ bb.d:                                             ; preds = %.thread.i.i, %bb.c
   %i.fh = insertelement <2 x double> %i.eb, double %.0119128.i.i, i64 0
   %i.fi = fmul <2 x double> %i.be, %i.fh
   %i.fj = shufflevector <2 x double> %i.eu, <2 x double> %i.ew, <2 x i32> <i32 0, i32 2>
-  %i.fk = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.fj, <2 x double> %12, <2 x double> %i.fi)
+  %i.fk = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.fj, <2 x double> %i.bh, <2 x double> %i.fi)
   %i.fl = shufflevector <2 x double> %i.ew, <2 x double> %i.eb, <2 x i32> <i32 0, i32 3> ; 3 uses
   %i.fm = fmul <2 x double> %i.fl, %i.eh
   %i.fn = shufflevector <2 x double> %i.eb, <2 x double> %i.ew, <2 x i32> <i32 1, i32 2> ; 3 uses
@@ -482,7 +476,7 @@ _ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi0ELi1ELi2EEEbRNS_8Matrix3
   %.sroa.33.2 = phi double [ %i.hb, %bb.d ], [ %i.bj, %.thread134.i.i ] ; 5 uses
   %.sroa.0.2 = phi double [ %i.ha, %bb.d ], [ %.sroa.0.1, %.thread134.i.i ] ; 5 uses
   %.1130.i.i = phi i1 [ true, %bb.d ], [ false, %.thread134.i.i ]
-  %i.hc = phi <2 x double> [ %i.fk, %bb.d ], [ %11, %.thread134.i.i ] ; 3 uses
+  %i.hc = phi <2 x double> [ %i.fk, %bb.d ], [ %i.be, %.thread134.i.i ] ; 3 uses
   %i.hd = phi <2 x double> [ %i.fg, %bb.d ], [ %i.bh, %.thread134.i.i ] ; 4 uses
   %i.he = fadd double %.sroa.66.1, %.sroa.0.2     ; 2 uses
   %i.hf = extractelement <2 x double> %i.hd, i64 0 ; 3 uses
@@ -842,7 +836,7 @@ _ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix3
 
 bb.h:                                             ; preds = %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.i, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.thread.i
   %i.sa = phi <2 x double> [ %i.pq, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.thread.i ], [ %i.rz, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.i ] ; 3 uses
-  %i.sb = phi <2 x double> [ %i.pw, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.thread.i ], [ zeroinitializer, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.i ] ; 4 uses
+  %i.sb = phi <2 x double> [ %i.pw, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.thread.i ], [ zeroinitializer, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.i ] ; 3 uses
   %i.sc = phi <2 x double> [ %i.pu, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.thread.i ], [ %i.mt, %_ZN9Imath_3_212_GLOBAL__N_122twoSidedJacobiRotationIdLi1ELi2ELi0EEEbRNS_8Matrix33IT_EES5_S5_S3_.exit.i ] ; 4 uses
   %i.sd = extractelement <2 x double> %i.sc, i64 0 ; 3 uses
   %i.se = tail call noundef double @llvm.fabs.f64(double %i.sd)
@@ -1245,26 +1239,26 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 12 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 5 uses
   %i.w = load <2 x double>, ptr %i.s, align 8, !tbaa !9 ; 3 uses
-  %4 = extractelement <2 x double> %i.w, i64 1
-  %5 = extractelement <2 x double> %i.w, i64 0    ; 2 uses
   %i.x = load <2 x double>, ptr %i.u, align 8, !tbaa !9 ; 3 uses
-  %6 = extractelement <2 x double> %i.x, i64 1
-  %7 = extractelement <2 x double> %i.x, i64 0
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 13 uses
   %i.z = load double, ptr %i.y, align 8, !tbaa !9
   %i.aa = fcmp one double %i.r, 0.000000e+00
   %i.ab = tail call noundef double @llvm.fabs.f64(double %i.r)
   %.sroa.speculated.i = select i1 %i.aa, double %i.ab, double 0.000000e+00 ; 2 uses
-  %i.ac = tail call noundef double @llvm.fabs.f64(double %5) ; 2 uses
+  %4 = extractelement <2 x double> %i.w, i64 0
+  %i.ac = tail call noundef double @llvm.fabs.f64(double %4) ; 2 uses
   %i.ad = fcmp olt double %.sroa.speculated.i, %i.ac
   %.sroa.speculated.121.i = select i1 %i.ad, double %i.ac, double %.sroa.speculated.i ; 2 uses
-  %i.ae = tail call noundef double @llvm.fabs.f64(double %4) ; 2 uses
+  %5 = extractelement <2 x double> %i.w, i64 1
+  %i.ae = tail call noundef double @llvm.fabs.f64(double %5) ; 2 uses
   %i.af = fcmp olt double %.sroa.speculated.121.i, %i.ae
   %.sroa.speculated.222.i = select i1 %i.af, double %i.ae, double %.sroa.speculated.121.i ; 2 uses
-  %i.ag = tail call noundef double @llvm.fabs.f64(double %7) ; 2 uses
+  %6 = extractelement <2 x double> %i.x, i64 0
+  %i.ag = tail call noundef double @llvm.fabs.f64(double %6) ; 2 uses
   %i.ah = fcmp olt double %.sroa.speculated.222.i, %i.ag
   %.sroa.speculated.1.i = select i1 %i.ah, double %i.ag, double %.sroa.speculated.222.i ; 2 uses
-  %i.ai = tail call noundef double @llvm.fabs.f64(double %6) ; 2 uses
+  %7 = extractelement <2 x double> %i.x, i64 1
+  %i.ai = tail call noundef double @llvm.fabs.f64(double %7) ; 2 uses
   %i.aj = fcmp olt double %.sroa.speculated.1.i, %i.ai
   %.sroa.speculated.1.1.i = select i1 %i.aj, double %i.ai, double %.sroa.speculated.1.i ; 2 uses
   %i.ak = tail call noundef double @llvm.fabs.f64(double %i.z) ; 2 uses
@@ -1290,11 +1284,10 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit
-  %8 = phi double [ %10, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ %5, %.preheader ]
   %i.ba = phi double [ %i.px, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ %i.r, %.preheader ] ; 2 uses
   %.048 = phi i32 [ %i.bd, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ 0, %.preheader ] ; 2 uses
   %i.bb = phi <2 x double> [ %i.pz, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ %i.x, %.preheader ] ; 3 uses
-  %i.bc = phi <2 x double> [ %i.py, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ %i.w, %.preheader ] ; 3 uses
+  %i.bc = phi <2 x double> [ %i.py, %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit ], [ %i.w, %.preheader ] ; 4 uses
   %i.bd = add nuw nsw i32 %.048, 1
   %i.be = load double, ptr %0, align 8, !tbaa !9  ; 3 uses
   %i.bf = load double, ptr %i.ao, align 8, !tbaa !9 ; 2 uses
@@ -1308,6 +1301,7 @@ bb.b:                                             ; preds = %.preheader, %_ZN9Im
 
 bb.c:                                             ; preds = %bb.b
   store double 0.000000e+00, ptr %i.q, align 8, !tbaa !9
+  %8 = extractelement <2 x double> %i.bc, i64 0
   br label %_ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi0ELi1ELi2ELi3EdEEbRNS_8Matrix44IT3_EES5_RNS_4Vec4IS3_EES3_.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -1710,25 +1704,25 @@ _ZN9Imath_3_212_GLOBAL__N_114jacobiRotationILi2ELi3ELi0ELi1EdEEbRNS_8Matrix44IT3
   store double %i.pw, ptr %i.n, align 8, !tbaa !9
   %i.px = load double, ptr %i.q, align 8, !tbaa !9 ; 3 uses
   %i.py = load <2 x double>, ptr %i.s, align 8, !tbaa !9 ; 3 uses
-  %9 = extractelement <2 x double> %i.py, i64 1
-  %10 = extractelement <2 x double> %i.py, i64 0  ; 2 uses
   %i.pz = load <2 x double>, ptr %i.u, align 8, !tbaa !9 ; 3 uses
-  %11 = extractelement <2 x double> %i.pz, i64 1
-  %12 = extractelement <2 x double> %i.pz, i64 0
   %i.qa = load double, ptr %i.y, align 8, !tbaa !9
   %i.qb = fcmp one double %i.px, 0.000000e+00
   %i.qc = tail call noundef double @llvm.fabs.f64(double %i.px)
   %.sroa.speculated.i62 = select i1 %i.qb, double %i.qc, double 0.000000e+00 ; 2 uses
-  %i.qd = tail call noundef double @llvm.fabs.f64(double %10) ; 2 uses
+  %9 = extractelement <2 x double> %i.py, i64 0
+  %i.qd = tail call noundef double @llvm.fabs.f64(double %9) ; 2 uses
   %i.qe = fcmp olt double %.sroa.speculated.i62, %i.qd
   %.sroa.speculated.121.i63 = select i1 %i.qe, double %i.qd, double %.sroa.speculated.i62 ; 2 uses
-  %i.qf = tail call noundef double @llvm.fabs.f64(double %9) ; 2 uses
+  %10 = extractelement <2 x double> %i.py, i64 1
+  %i.qf = tail call noundef double @llvm.fabs.f64(double %10) ; 2 uses
   %i.qg = fcmp olt double %.sroa.speculated.121.i63, %i.qf
   %.sroa.speculated.222.i64 = select i1 %i.qg, double %i.qf, double %.sroa.speculated.121.i63 ; 2 uses
-  %i.qh = tail call noundef double @llvm.fabs.f64(double %12) ; 2 uses
+  %11 = extractelement <2 x double> %i.pz, i64 0
+  %i.qh = tail call noundef double @llvm.fabs.f64(double %11) ; 2 uses
   %i.qi = fcmp olt double %.sroa.speculated.222.i64, %i.qh
   %.sroa.speculated.1.i65 = select i1 %i.qi, double %i.qh, double %.sroa.speculated.222.i64 ; 2 uses
-  %i.qj = tail call noundef double @llvm.fabs.f64(double %11) ; 2 uses
+  %12 = extractelement <2 x double> %i.pz, i64 1
+  %i.qj = tail call noundef double @llvm.fabs.f64(double %12) ; 2 uses
   %i.qk = fcmp olt double %.sroa.speculated.1.i65, %i.qj
   %.sroa.speculated.1.1.i66 = select i1 %i.qk, double %i.qj, double %.sroa.speculated.1.i65 ; 2 uses
   %i.ql = tail call noundef double @llvm.fabs.f64(double %i.qa) ; 2 uses

@@ -202,21 +202,19 @@ bb.a:
   %i.a = alloca [96 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.a, ptr noundef nonnull align 8 dereferenceable(96) %2, i64 96, i1 false)
-  %.val = load ptr, ptr %1, align 8, !nonnull !35, !noundef !35 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.val1 = load ptr, ptr %3, align 8              ; 2 uses
+  %3 = load <2 x ptr>, ptr %1, align 8            ; 2 uses
+  %.val1 = load ptr, ptr %1, align 8, !nonnull !35, !noundef !35
   tail call void @llvm.experimental.noalias.scope.decl(metadata !17898)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !17899)
-  %i.b = atomicrmw add ptr %.val, i64 1 monotonic, align 8, !noalias !17900
+  %i.b = atomicrmw add ptr %.val1, i64 1 monotonic, align 8, !noalias !17900
   %i.c = icmp slt i64 %i.b, 0
   br i1 %i.c, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val1) ]
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %.val, ptr %4, align 8, !alias.scope !17898
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %.val1, ptr %i.d, align 8, !alias.scope !17898
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store <2 x ptr> %3, ptr %i.d, align 8, !alias.scope !17898
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i8 0, ptr %i.e, align 8, !alias.scope !17898

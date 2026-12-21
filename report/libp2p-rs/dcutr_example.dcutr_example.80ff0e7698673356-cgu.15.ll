@@ -204,21 +204,19 @@ bb.m:                                             ; preds = %bb.d
 bb.n:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.a, ptr noundef nonnull align 8 dereferenceable(56) %i.b, i64 56, i1 false)
-  %.sroa.018.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
-  %.sroa.519.0..sroa.0.0.2.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.519.0.copyload = load ptr, ptr %.sroa.519.0..sroa.0.0.2.sroa_idx, align 8 ; 2 uses
+  %3 = load <2 x ptr>, ptr %1, align 8            ; 2 uses
+  %.sroa.519.0.copyload = load ptr, ptr %1, align 8
   store ptr null, ptr %1, align 8
-  %.not28 = icmp eq ptr %.sroa.018.0.copyload, null
+  %.not28 = icmp eq ptr %.sroa.519.0.copyload, null
   br i1 %.not28, label %bb.p, label %bb.o, !prof !13
 
 bb.o:                                             ; preds = %bb.n
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.519.0.copyload) ]
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(56) %i.b, i64 56, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %.sroa.413.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store ptr %.sroa.018.0.copyload, ptr %.sroa.413.0..sroa_idx, align 8
-  %.sroa.514.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 64
-  store ptr %.sroa.519.0.copyload, ptr %.sroa.514.0..sroa_idx, align 8
+  store <2 x ptr> %3, ptr %.sroa.413.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputuNtNtB4_6marker4SendEL_EEECsb4DWTO89qhm_13dcutr_example.exit
 

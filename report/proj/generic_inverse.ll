@@ -187,14 +187,13 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j
   %i.ds = extractelement <2 x double> %i.dh, i64 0
   %i.dt = fneg double %i.ds
-  %i.du = insertelement <4 x double> poison, double %i.dt, i64 2
+  %6 = shufflevector <2 x double> %i.dm, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.du = insertelement <4 x double> %6, double %i.dt, i64 2
   %i.dv = shufflevector <2 x double> %i.dh, <2 x double> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %6 = shufflevector <4 x double> %i.du, <4 x double> %i.dv, <4 x i32> <i32 poison, i32 poison, i32 2, i32 5>
-  %7 = shufflevector <2 x double> %i.dm, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %8 = shufflevector <4 x double> %7, <4 x double> %6, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
+  %7 = shufflevector <4 x double> %i.du, <4 x double> %i.dv, <4 x i32> <i32 0, i32 1, i32 2, i32 5>
   %i.dw = insertelement <4 x double> poison, double %i.dq, i64 0
   %i.dx = shufflevector <4 x double> %i.dw, <4 x double> poison, <4 x i32> zeroinitializer
-  %i.dy = fdiv <4 x double> %8, %i.dx
+  %i.dy = fdiv <4 x double> %7, %i.dx
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.j, %bb.k, %bb.i

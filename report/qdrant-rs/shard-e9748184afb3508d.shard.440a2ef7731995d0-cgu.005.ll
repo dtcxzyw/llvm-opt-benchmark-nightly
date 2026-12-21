@@ -204,10 +204,9 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit
   %i.h = phi ptr [ %i.e, %.lr.ph ], [ %i.q, %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit ] ; 2 uses
   %i.i = phi ptr [ %i.f, %.lr.ph ], [ %i.p, %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit ] ; 5 uses
-  %.sroa.4.016 = phi ptr [ %2, %.lr.ph ], [ %.pn16.i.i, %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit ] ; 8 uses
-  %.sroa.010.0.copyload = load ptr, ptr %i.i, align 8 ; 2 uses
-  %.sroa.411.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  %.sroa.411.0.copyload = load ptr, ptr %.sroa.411.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.4.016 = phi ptr [ %2, %.lr.ph ], [ %.pn16.i.i, %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit ] ; 7 uses
+  %4 = load <2 x ptr>, ptr %i.i, align 8          ; 2 uses
+  %.sroa.411.0.copyload = load ptr, ptr %i.i, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 3 uses
   %.sroa.612.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 24
@@ -221,7 +220,7 @@ bb.b:                                             ; preds = %.lr.ph, %_RNCINvNtN
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1174
   store i64 %.sroa.5.0.copyload, ptr %i.a, align 8, !noalias !1175
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.16..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8, i64 16, i1 false)
-  %.not.i.i.i = icmp eq ptr %.sroa.010.0.copyload, null
+  %.not.i.i.i = icmp eq ptr %.sroa.411.0.copyload, null
   br i1 %.not.i.i.i, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
@@ -254,7 +253,8 @@ bb.f:                                             ; preds = %_RINvNtCskKLDkoKarT
   br label %.body.i.i
 
 bb.g:                                             ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.411.0.copyload) ]
+  %5 = extractelement <2 x ptr> %4, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5) ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1174
   %.not.i.i = icmp eq i64 %.sroa.5.0.copyload, -1
   br i1 %.not.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters7inspect16inspect_try_foldTINtNtBa_6option6OptionINtNtCsexYYUdYSQU6_5alloc4sync3ArcDNtNtNtCs5QaNqjAn6vc_5shard10optimizers17segment_optimizer16SegmentOptimizerNtNtBa_6marker4SendNtB3i_4SyncEL_EEINtNtB1z_3vec3VecjEEINtNtB3S_13in_place_drop11InPlaceDropTB1u_B3P_EEINtNtBa_6result6ResultB49_zENCNvB25_18plan_optimizations0NCINvNtB6_10filter_map19filter_map_try_foldB17_B4K_B49_B4V_NCB5p_s_0NCINvNtB3S_16in_place_collect24write_in_place_with_dropB4K_E0E0E0B29_.exit, label %bb.h
@@ -262,9 +262,7 @@ bb.g:                                             ; preds = %bb.b
 bb.h:                                             ; preds = %bb.g
   %.sroa.811.16..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.4.016, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.811.16..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8, i64 16, i1 false)
-  store ptr %.sroa.010.0.copyload, ptr %.sroa.4.016, align 8, !noalias !1173
-  %.sroa.69.16..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.4.016, i64 8
-  store ptr %.sroa.411.0.copyload, ptr %.sroa.69.16..sroa_idx.i.i, align 8, !noalias !1173
+  store <2 x ptr> %4, ptr %.sroa.4.016, align 8, !noalias !1173
   %.sroa.710.16..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %.sroa.4.016, i64 16
   store i64 %.sroa.5.0.copyload, ptr %.sroa.710.16..sroa_idx.i.i, align 8, !noalias !1173
   %i.n = getelementptr inbounds nuw i8, ptr %.sroa.4.016, i64 40

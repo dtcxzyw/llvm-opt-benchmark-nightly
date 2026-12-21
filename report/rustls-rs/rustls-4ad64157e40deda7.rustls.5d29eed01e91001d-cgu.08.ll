@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %_RNvMs5_NtNtNtCsaKJ
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.r = load i8, ptr %i.q, align 8, !range !13, !noundef !5 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.t = load ptr, ptr %i.s, align 8, !nonnull !5, !align !12, !noundef !5 ; 12 uses
+  %i.t = load ptr, ptr %i.s, align 8, !nonnull !5, !align !12, !noundef !5 ; 11 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 56 ; 2 uses
   %i.v = load i64, ptr %i.u, align 8, !noundef !5
@@ -210,22 +210,21 @@ bb.e:                                             ; preds = %_RNvMs5_NtNtNtCsaKJ
   br i1 %.not, label %bb.f, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxDNtNtNtCs7ZUl82OSlxp_6rustls6server11server_conn15ProducesTicketsEL_EEB1h_.exit
 
 bb.f:                                             ; preds = %bb.e
-  %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 24 ; 2 uses
-  %2 = load ptr, ptr %i.w, align 8, !noundef !5   ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 32
-  %i.x = load ptr, ptr %3, align 8                ; 2 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 24 ; 3 uses
+  %2 = load <2 x ptr>, ptr %i.w, align 8          ; 2 uses
+  %i.x = load ptr, ptr %i.w, align 8, !noundef !5
   store ptr null, ptr %i.w, align 8
-  %.not45 = icmp eq ptr %2, null                  ; 2 uses
+  %.not45 = icmp eq ptr %i.x, null                ; 2 uses
   br i1 %.not45, label %bb.n, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.x) ]
+  %3 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %3) ]
   %i.y = getelementptr inbounds nuw i8, ptr %i.t, i64 8 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !nonnull !5, !noundef !5 ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.t, i64 16 ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.t, i64 16
   %i.ab = load ptr, ptr %i.aa, align 8, !nonnull !5, !align !12, !noundef !5 ; 2 uses
-  store ptr %2, ptr %i.y, align 8
-  store ptr %i.x, ptr %i.aa, align 8
+  store <2 x ptr> %2, ptr %i.y, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %i.t, i64 40 ; 3 uses
   %.val72 = load ptr, ptr %i.ac, align 8, !noundef !5 ; 4 uses
   %i.ad = getelementptr i8, ptr %i.t, i64 48      ; 3 uses

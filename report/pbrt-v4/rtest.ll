@@ -202,11 +202,9 @@ bb.ce:                                            ; preds = %_ZStlsISt11char_tra
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit170 unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit174.thread352.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit170: ; preds = %bb.ce
-  %i.mn = load i16, ptr %i.ih, align 4, !tbaa !42 ; 4 uses
+  %i.mn = load i16, ptr %i.ih, align 4, !tbaa !42 ; 3 uses
   %.sroa.0296.0.extract.trunc = trunc i16 %i.mn to i8 ; 3 uses
   %.sroa.11.0.extract.shift = lshr i16 %i.mn, 8   ; 3 uses
-  %5 = bitcast i16 %i.mn to <2 x i8>
-  %6 = shufflevector <2 x i8> %5, <2 x i8> poison, <2 x i32> <i32 1, i32 0>
   %.sroa.11.0.extract.trunc = trunc nuw i16 %.sroa.11.0.extract.shift to i8 ; 2 uses
   %i.mo = load ptr, ptr %i.r, align 8, !tbaa !19
   %i.mp = getelementptr inbounds nuw i8, ptr %i.mo, i64 48
@@ -240,9 +238,8 @@ bb.cg:                                            ; preds = %bb.cf
   br i1 %i.nj, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.cg, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %.sroa.11.0372 = phi i8 [ %10, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.11.0.extract.trunc, %bb.cg ]
-  %.sroa.0296.0371 = phi i8 [ %9, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.0296.0.extract.trunc, %bb.cg ]
-  %7 = phi <2 x i8> [ %8, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %6, %bb.cg ]
+  %.sroa.11.0372 = phi i8 [ %.sroa.11.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.11.0.extract.trunc, %bb.cg ] ; 2 uses
+  %.sroa.0296.0371 = phi i8 [ %spec.select354, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ %.sroa.0296.0.extract.trunc, %bb.cg ] ; 2 uses
   %.sroa.11.0.insert.ext309 = zext i8 %.sroa.11.0372 to i16
   %.sroa.11.0.insert.shift310 = shl nuw i16 %.sroa.11.0.insert.ext309, 8
   %.sroa.0296.0.insert.ext302 = zext i8 %.sroa.0296.0371 to i16
@@ -287,13 +284,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: 
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.ck, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
-  %8 = call <2 x i8> @llvm.usub.sat.v2i8(<2 x i8> %7, <2 x i8> splat (i8 1)) ; 4 uses
-  %9 = extractelement <2 x i8> %8, i64 1          ; 2 uses
-  %10 = extractelement <2 x i8> %8, i64 0         ; 2 uses
-  %11 = icmp sgt <2 x i8> %8, zeroinitializer     ; 2 uses
-  %12 = extractelement <2 x i1> %11, i64 0
-  %13 = extractelement <2 x i1> %11, i64 1
-  %i.nz = select i1 %13, i1 true, i1 %12
+  %spec.select354 = call i8 @llvm.usub.sat.i8(i8 %.sroa.0296.0371, i8 1) ; 3 uses
+  %.sroa.11.1 = call i8 @llvm.usub.sat.i8(i8 %.sroa.11.0372, i8 1) ; 3 uses
+  %5 = icmp sgt i8 %spec.select354, 0
+  %6 = icmp sgt i8 %.sroa.11.1, 0
+  %i.nz = select i1 %5, i1 true, i1 %6
   br i1 %i.nz, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !97
 
 bb.cl:                                            ; preds = %bb.cj
@@ -310,11 +305,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i17
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit174.thread
 
 ._crit_edge.loopexit:                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.of = zext i8 %10 to i16
+  %i.of = zext i8 %.sroa.11.1 to i16
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.cg
-  %.sroa.0296.0.lcssa = phi i8 [ %.sroa.0296.0.extract.trunc, %bb.cg ], [ %9, %._crit_edge.loopexit ]
+  %.sroa.0296.0.lcssa = phi i8 [ %.sroa.0296.0.extract.trunc, %bb.cg ], [ %spec.select354, %._crit_edge.loopexit ]
   %.sroa.11.0.lcssa = phi i16 [ %.sroa.11.0.extract.shift, %bb.cg ], [ %i.of, %._crit_edge.loopexit ]
   %i.og = load ptr, ptr %i.r, align 8, !tbaa !19
   %i.oh = getelementptr inbounds nuw i8, ptr %i.og, i64 144
@@ -717,7 +712,7 @@ declare i64 @llvm.smin.i64(i64, i64) #18
 declare i64 @llvm.umin.i64(i64, i64) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x i8> @llvm.usub.sat.v2i8(<2 x i8>, <2 x i8>) #18
+declare i8 @llvm.usub.sat.i8(i8, i8) #18
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

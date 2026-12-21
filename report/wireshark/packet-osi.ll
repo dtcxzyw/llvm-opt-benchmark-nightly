@@ -187,8 +187,8 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %.lr.ph93, %._crit_edge
   %.05891 = phi i32 [ %i.h, %.lr.ph93 ], [ %i.j, %._crit_edge ] ; 2 uses
-  %.06190 = phi i32 [ 0, %.lr.ph93 ], [ %9, %._crit_edge ] ; 3 uses
-  %.06289 = phi i32 [ 0, %.lr.ph93 ], [ %8, %._crit_edge ] ; 3 uses
+  %.06190 = phi i32 [ 0, %.lr.ph93 ], [ %6, %._crit_edge ] ; 3 uses
+  %.06289 = phi i32 [ 0, %.lr.ph93 ], [ %5, %._crit_edge ] ; 3 uses
   %.06788 = phi ptr [ %i.g, %.lr.ph93 ], [ %.269, %._crit_edge ] ; 4 uses
   %.07187 = phi i32 [ %2, %.lr.ph93 ], [ %i.ap, %._crit_edge ] ; 3 uses
   %i.j = add i32 %.05891, -1
@@ -282,18 +282,15 @@ bb.e:                                             ; preds = %.lr.ph93, %._crit_e
   %.269 = getelementptr i8, ptr %.168.lcssa, i64 %.269.idx
   %i.ao = select i1 %.not79, i32 %i.am, i32 0
   %.2 = add i32 %i.ao, %.1.lcssa
-  %5 = insertelement <2 x i32> poison, i32 %.163.lcssa, i64 0
-  %6 = insertelement <2 x i32> %5, i32 %.2, i64 1
-  %7 = urem <2 x i32> %6, splat (i32 255)         ; 2 uses
+  %5 = urem i32 %.163.lcssa, 255                  ; 2 uses
+  %6 = urem i32 %.2, 255                          ; 2 uses
   %i.ap = sub i32 %.172, %.060                    ; 2 uses
   %.not = icmp eq i32 %i.ap, 0
-  %8 = extractelement <2 x i32> %7, i64 0         ; 2 uses
-  %9 = extractelement <2 x i32> %7, i64 1         ; 2 uses
   br i1 %.not, label %._crit_edge94, label %bb.e, !llvm.loop !11
 
 ._crit_edge94:                                    ; preds = %._crit_edge, %bb.d
-  %.062.lcssa = phi i32 [ 0, %bb.d ], [ %8, %._crit_edge ] ; 2 uses
-  %.061.lcssa = phi i32 [ 0, %bb.d ], [ %9, %._crit_edge ] ; 2 uses
+  %.062.lcssa = phi i32 [ 0, %bb.d ], [ %5, %._crit_edge ] ; 2 uses
+  %.061.lcssa = phi i32 [ 0, %bb.d ], [ %6, %._crit_edge ] ; 2 uses
   %i.aq = sub i32 %2, %i.f
   %i.ar = mul i32 %.062.lcssa, %i.aq              ; 2 uses
   %i.as = add nuw nsw i32 %.061.lcssa, %.062.lcssa

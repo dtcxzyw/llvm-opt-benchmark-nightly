@@ -134,15 +134,15 @@ bb.h:                                             ; preds = %_ZN8facebook4yoga16
 bb.i:                                             ; preds = %.lr.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit
   %i.af = phi i64 [ %i.z, %.lr.ph ], [ %i.de, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
   %i.ag = phi ptr [ %i.y, %.lr.ph ], [ %i.dd, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 2 uses
+  %.063253 = phi float [ 0.000000e+00, %.lr.ph ], [ %.265.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
   %.066252 = phi ptr [ null, %.lr.ph ], [ %.268.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
   %.069251 = phi i64 [ 0, %.lr.ph ], [ %.372.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
   %.074250 = phi float [ 0.000000e+00, %.lr.ph ], [ %.377.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 5 uses
   %.079249 = phi float [ 0.000000e+00, %.lr.ph ], [ %.382.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 5 uses
-  %.084248 = phi float [ 0.000000e+00, %.lr.ph ], [ %16, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.084248 = phi float [ 0.000000e+00, %.lr.ph ], [ %.286.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
   %.sroa.22.0247 = phi ptr [ %.sroa.22.6, %.lr.ph ], [ %.sroa.22.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 7 uses
   %.sroa.14.0246 = phi ptr [ %.sroa.0151.6, %.lr.ph ], [ %.sroa.14.1.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 7 uses
   %.sroa.0151.0245 = phi ptr [ %.sroa.0151.6, %.lr.ph ], [ %.sroa.0151.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 10 uses
-  %10 = phi <2 x float> [ zeroinitializer, %.lr.ph ], [ %15, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 4 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 696
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ag, i64 704
   %i.aj = load ptr, ptr %i.ai, align 8, !tbaa !14
@@ -244,8 +244,7 @@ bb.p:                                             ; preds = %.noexc117
           to label %bb.q unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.q:                                             ; preds = %bb.p
-  %11 = extractelement <2 x float> %10, i64 0
-  %i.bx = fadd float %11, %i.bw
+  %i.bx = fadd float %.063253, %i.bw
   %i.by = fadd float %i.br, %i.bx
   %i.bz = fadd float %i.bu, %i.by
   %i.ca = fcmp ule float %i.bz, %6
@@ -256,10 +255,9 @@ bb.q:                                             ; preds = %bb.p
 
 bb.r:                                             ; preds = %bb.q
   %i.cc = fadd float %i.br, %i.bw
-  %i.cd = fadd float %i.bu, %i.cc
-  %12 = insertelement <2 x float> poison, float %i.cd, i64 0
-  %13 = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> zeroinitializer
-  %14 = fadd <2 x float> %10, %13                 ; 2 uses
+  %i.cd = fadd float %i.bu, %i.cc                 ; 2 uses
+  %10 = fadd float %.063253, %i.cd                ; 2 uses
+  %11 = fadd float %.084248, %i.cd                ; 2 uses
   %i.ce = invoke noundef zeroext i1 @_ZN8facebook4yoga4Node14isNodeFlexibleEv(ptr noundef nonnull align 8 dereferenceable(744) %i.aq)
           to label %bb.s unwind label %.loopexit.split-lp.loopexit.split-lp
 
@@ -351,12 +349,12 @@ bb.ac:                                            ; preds = %bb.k, %bb.l, %bb.x,
   %.sroa.0151.2.ph = phi ptr [ %.sroa.0151.0245, %bb.x ], [ %i.cw, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.0151.0245, %bb.l ], [ %.sroa.0151.0245, %bb.k ] ; 3 uses
   %.sroa.14.1.ph = phi ptr [ %i.cl, %bb.x ], [ %i.cz, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.14.0246, %bb.l ], [ %.sroa.14.0246, %bb.k ] ; 2 uses
   %.sroa.22.2.ph = phi ptr [ %.sroa.22.0247, %bb.x ], [ %i.da, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.sroa.22.0247, %bb.l ], [ %.sroa.22.0247, %bb.k ] ; 3 uses
+  %.286.ph = phi float [ %11, %bb.x ], [ %11, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.084248, %bb.l ], [ %.084248, %bb.k ] ; 2 uses
   %.382.ph = phi float [ %.180, %bb.x ], [ %.180, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.079249, %bb.l ], [ %.079249, %bb.k ] ; 2 uses
   %.377.ph = phi float [ %.175, %bb.x ], [ %.175, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.074250, %bb.l ], [ %.074250, %bb.k ] ; 2 uses
   %.372.ph = phi i64 [ %spec.select106, %bb.x ], [ %spec.select106, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.069251, %bb.l ], [ %.069251, %bb.k ] ; 2 uses
   %.268.ph = phi ptr [ %spec.select, %bb.x ], [ %spec.select, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.066252, %bb.l ], [ %.066252, %bb.k ]
-  %15 = phi <2 x float> [ %14, %bb.x ], [ %14, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %10, %bb.l ], [ %10, %bb.k ] ; 2 uses
-  %16 = extractelement <2 x float> %15, i64 1     ; 2 uses
+  %.265.ph = phi float [ %10, %bb.x ], [ %10, %_ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EE17_M_realloc_insertIJRKS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i ], [ %.063253, %bb.l ], [ %.063253, %bb.k ]
   invoke void @_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorppEi(ptr dead_on_unwind nonnull writable sret(%"struct.facebook::yoga::LayoutableChildren<facebook::yoga::Node>::Iterator") align 8 %9, ptr noundef nonnull align 8 dereferenceable(24) %7, i32 noundef 0)
           to label %bb.ad unwind label %bb.n
 
@@ -384,7 +382,7 @@ _ZNSt6vectorIPN8facebook4yoga4NodeESaIS3_EED2Ev.exit: ; preds = %_ZN8facebook4yo
   %.sroa.0151.0.lcssa = phi ptr [ %.sroa.0151.6, %bb.h ], [ %.sroa.0151.0245, %bb.q ], [ %.sroa.0151.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
   %.sroa.14.0.lcssa = phi ptr [ %.sroa.0151.6, %bb.h ], [ %.sroa.14.0246, %bb.q ], [ %.sroa.14.1.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
   %.sroa.22.0.lcssa = phi ptr [ %.sroa.22.6, %bb.h ], [ %.sroa.22.0247, %bb.q ], [ %.sroa.22.2.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
-  %.084.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.084248, %bb.q ], [ %16, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
+  %.084.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.084248, %bb.q ], [ %.286.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]
   %.079.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.079249, %bb.q ], [ %.382.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
   %.074.lcssa = phi float [ 0.000000e+00, %bb.h ], [ %.074250, %bb.q ], [ %.377.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ] ; 3 uses
   %.473 = phi i64 [ 0, %bb.h ], [ %spec.select106, %bb.q ], [ %.372.ph, %_ZN8facebook4yoga18LayoutableChildrenINS0_4NodeEE8IteratorD2Ev.exit ]

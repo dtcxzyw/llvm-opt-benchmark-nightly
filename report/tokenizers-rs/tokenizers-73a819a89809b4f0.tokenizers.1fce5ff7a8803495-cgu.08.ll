@@ -205,28 +205,27 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs1i_NtCsgQfI1edjipl_9hashbrown3mapINtB7_7HashMapReuNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtNtCs4NRVxsYgnAr_4core4iter6traits7collect6ExtendTBP_uEE6extendINtNtNtB1P_8adapters3map3MapINtNtB2U_10filter_map9FilterMapINtNtB2U_5chain5ChainINtNtNtB1R_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB47_ENCNvMsf_B4A_NtB4A_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtB9_3setINtB6H_7HashSetBP_BS_EIB1J_BP_E6extendB3h_E0EEB4E_(ptr noalias noundef align 8 dereferenceable(64) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(40) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !659 {
 bb.a:
-  %i.a = alloca [40 x i8], align 8                ; 8 uses
+  %i.a = alloca [40 x i8], align 8                ; 6 uses
   %.sroa.0.0.copyload10 = load i64, ptr %1, align 8, !alias.scope !660
-  %.sroa.4.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.4.0.copyload12 = load ptr, ptr %.sroa.4.0..sroa_idx11, align 8, !alias.scope !660 ; 2 uses
-  %.sroa.6.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.6.0.copyload15 = load ptr, ptr %.sroa.6.0..sroa_idx14, align 8, !alias.scope !660 ; 3 uses
-  %.sroa.8.0..sroa_idx16 = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %.sroa.8.0.copyload17 = load ptr, ptr %.sroa.8.0..sroa_idx16, align 8, !alias.scope !660 ; 2 uses
-  %.sroa.10.0..sroa_idx19 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.sroa.10.0.copyload20 = load ptr, ptr %.sroa.10.0..sroa_idx19, align 8, !alias.scope !660 ; 2 uses
+  %.sroa.4.0..sroa_idx11 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %2 = load <2 x ptr>, ptr %.sroa.4.0..sroa_idx11, align 8, !alias.scope !660 ; 3 uses
+  %.sroa.6.0.copyload15 = load ptr, ptr %.sroa.4.0..sroa_idx11, align 8, !alias.scope !660
+  %.sroa.8.0..sroa_idx16 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %3 = load <2 x ptr>, ptr %.sroa.8.0..sroa_idx16, align 8, !alias.scope !660 ; 2 uses
+  %.sroa.10.0.copyload20 = load ptr, ptr %.sroa.8.0..sroa_idx16, align 8, !alias.scope !660
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = load i64, ptr %i.b, align 8, !noundef !7
   %i.d = icmp eq i64 %i.c, 0
-  %.not.i.i.i = icmp eq ptr %.sroa.4.0.copyload12, null ; 2 uses
-  %.not8.i.i.i = icmp eq ptr %.sroa.8.0.copyload17, null ; 4 uses
+  %.not.i.i.i = icmp eq ptr %.sroa.6.0.copyload15, null ; 2 uses
+  %.not8.i.i.i = icmp eq ptr %.sroa.10.0.copyload20, null ; 4 uses
   br i1 %i.d, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
   br i1 %.not.i.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.copyload15) ]
+  %4 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   br i1 %.not8.i.i.i, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit.sink.split
 
 bb.d:                                             ; preds = %bb.b
@@ -236,14 +235,16 @@ bb.e:                                             ; preds = %bb.a
   br i1 %.not.i.i.i, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.copyload15) ]
+  %5 = extractelement <2 x ptr> %2, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %5) ]
   br i1 %.not8.i.i.i, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit.sink.split
 
 bb.g:                                             ; preds = %bb.e
   br i1 %.not8.i.i.i, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit.sink.split
 
 _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit.sink.split: ; preds = %bb.f, %bb.g, %bb.c, %bb.d
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.10.0.copyload20) ]
+  %6 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %6) ]
   br label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit
 
 _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit: ; preds = %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_5chain5ChainINtNtNtBb_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1K_ENCNvMsf_B2c_NtB2c_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4j_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB52_E6extendBW_E0ENtNtB5Z_8iterator8Iterator9size_hintB2g_.exit.sink.split, %bb.g, %bb.f, %bb.d, %bb.c
@@ -252,13 +253,9 @@ _RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_ma
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 %.sroa.0.0.copyload10, ptr %i.a, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store ptr %.sroa.4.0.copyload12, ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr %.sroa.6.0.copyload15, ptr %.sroa.6.0..sroa_idx, align 8
+  store <2 x ptr> %2, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store ptr %.sroa.8.0.copyload17, ptr %.sroa.8.0..sroa_idx, align 8
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 32
-  store ptr %.sroa.10.0.copyload20, ptr %.sroa.10.0..sroa_idx, align 8
+  store <2 x ptr> %3, ptr %.sroa.8.0..sroa_idx, align 8
   call void @_RINvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB6_3MapINtNtB8_10filter_map9FilterMapINtNtB8_5chain5ChainINtNtNtBc_5slice4iter4IterNtNtNtCs2JiOgHzbbc7_10tokenizers10processors8template5PieceEB1L_ENCNvMsf_B2d_NtB2d_25TemplateProcessingBuilder8validates2_0ENCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB4k_7HashSetReNtNtCsiTTz6JxaXqu_5ahash12random_state11RandomStateEINtNtNtBa_6traits7collect6ExtendB53_E6extendBX_E0ENtNtB60_8iterator8Iterator4folduNCINvNvB6J_8for_each4callTB53_uENCINvXs1i_NtB4m_3mapINtB7V_7HashMapB53_uB55_EIB5W_B7E_E6extendBN_E0E0EB2h_(ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(40) %i.a, ptr noalias noundef nonnull align 8 dereferenceable(64) %0)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   ret void

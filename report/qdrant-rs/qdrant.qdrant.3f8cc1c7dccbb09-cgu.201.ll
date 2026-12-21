@@ -202,7 +202,6 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = load ptr, ptr %1, align 8, !noundef !6
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b, !prof !8
 
@@ -235,19 +234,18 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %4 = load ptr, ptr %1, align 8, !noundef !6     ; 2 uses
-  %i.h = load ptr, ptr %3, align 8                ; 2 uses
+  %3 = load <2 x ptr>, ptr %1, align 8            ; 2 uses
+  %i.h = load ptr, ptr %1, align 8, !noundef !6
   store ptr null, ptr %1, align 8
-  %.not17 = icmp eq ptr %4, null
+  %.not17 = icmp eq ptr %i.h, null
   br i1 %.not17, label %bb.i, label %bb.h, !prof !8
 
 bb.h:                                             ; preds = %bb.g
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.h) ]
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   store i64 0, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %4, ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.58.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.h, ptr %.sroa.58.0..sroa_idx, align 8
+  store <2 x ptr> %3, ptr %.sroa.4.0..sroa_idx, align 8
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g

@@ -204,7 +204,6 @@ begin_hunk_0
 @.str.211 = private unnamed_addr constant [25 x i8] c"invalid repetition count\00", align 1
 @reopcode_info = internal unnamed_addr constant [38 x %struct.REOpCode] [%struct.REOpCode { i8 1 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 3 }, %struct.REOpCode { i8 4 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 3 }, %struct.REOpCode { i8 6 }, %struct.REOpCode { i8 10 }, %struct.REOpCode { i8 10 }, %struct.REOpCode { i8 10 }, %struct.REOpCode { i8 10 }, %struct.REOpCode { i8 6 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 1 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 3 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 5 }, %struct.REOpCode { i8 2 }, %struct.REOpCode { i8 2 }], align 16
 @.str.212 = private unnamed_addr constant [33 x i8] c"extraneous characters at the end\00", align 1
-@.str.213 = private unnamed_addr constant [20 x i8] c"opcode < REOP_COUNT\00", align 1
 @__PRETTY_FUNCTION__.re_compute_register_count = private unnamed_addr constant [62 x i8] c"int re_compute_register_count(JSParseState *, uint8_t *, int)\00", align 1
 @.str.214 = private unnamed_addr constant [26 x i8] c"(pos + len) <= bc_buf_len\00", align 1
 @.str.215 = private unnamed_addr constant [26 x i8] c"too many regexp registers\00", align 1
@@ -607,28 +606,20 @@ bb.e:                                             ; preds = %bb.c
   %.04559.i = phi i32 [ %.146.i, %bb.u ], [ 0, %bb.e ] ; 12 uses
   %i.bu = sext i32 %.04361.i to i64
   %i.bv = getelementptr inbounds i8, ptr %i.bq, i64 %i.bu ; 7 uses
-  %i.bw = load i8, ptr %i.bv, align 1, !tbaa !51  ; 3 uses
+  %i.bw = load i8, ptr %i.bv, align 1, !tbaa !51  ; 2 uses
   %i.bx = zext i8 %i.bw to i64
   %i.by = getelementptr inbounds nuw i8, ptr @reopcode_info, i64 %i.bx
   %i.bz = load i8, ptr %i.by, align 1, !tbaa !167
   %i.ca = zext i8 %i.bz to i32                    ; 9 uses
-  %2 = icmp ult i8 %i.bw, 38
-  br i1 %2, label %4, label %3
-
-3:                                                ; preds = %.lr.ph.i
-  tail call void @__assert_fail(ptr noundef nonnull @.str.213, ptr noundef nonnull @.str.2, i32 noundef 16837, ptr noundef nonnull @__PRETTY_FUNCTION__.re_compute_register_count) #27
-  unreachable
-
-4:                                                ; preds = %.lr.ph.i
-  %5 = add nsw i32 %.04361.i, %i.ca
-  %.not.i = icmp sgt i32 %5, %i.bs
+  %2 = add nsw i32 %.04361.i, %i.ca
+  %.not.i = icmp sgt i32 %2, %i.bs
   br i1 %.not.i, label %bb.f, label %bb.g
 
-bb.f:                                             ; preds = %4
+bb.f:                                             ; preds = %.lr.ph.i
   tail call void @__assert_fail(ptr noundef nonnull @.str.214, ptr noundef nonnull @.str.2, i32 noundef 16838, ptr noundef nonnull @__PRETTY_FUNCTION__.re_compute_register_count) #27
   unreachable
 
-bb.g:                                             ; preds = %4
+bb.g:                                             ; preds = %.lr.ph.i
   switch i8 %i.bw, label %bb.u [
     i8 27, label %bb.h
     i8 36, label %bb.h

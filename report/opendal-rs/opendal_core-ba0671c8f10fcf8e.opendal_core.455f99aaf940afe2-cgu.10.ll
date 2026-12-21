@@ -202,19 +202,18 @@ define void @_RNvXs1_NtNtCs5XgW7KoffLW_12opendal_core5types4copyNtB5_6CopierNtNt
 bb.a:
   %i.a = alloca [104 x i8], align 16              ; 6 uses
   %i.b = alloca [88 x i8], align 8                ; 9 uses
-  %i.c = alloca [40 x i8], align 8                ; 7 uses
+  %i.c = alloca [40 x i8], align 16               ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.e = load i8, ptr %i.d, align 8, !range !29, !noundef !18
   %i.f = trunc nuw i8 %i.e to i1
   br i1 %i.f, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 3 uses
-  %3 = load ptr, ptr %i.g, align 8, !noundef !18  ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.h = load ptr, ptr %4, align 8                ; 2 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 4 uses
+  %3 = load <2 x ptr>, ptr %i.g, align 8          ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !noundef !18
   store ptr null, ptr %i.g, align 8
-  %.not = icmp eq ptr %3, null
+  %.not = icmp eq ptr %i.h, null
   br i1 %.not, label %bb.n, label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -222,13 +221,12 @@ bb.c:                                             ; preds = %bb.a
   br label %bb.q
 
 bb.d:                                             ; preds = %bb.b
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.h) ]
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  store ptr %3, ptr %i.c, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store ptr %i.h, ptr %5, align 8
+  store <2 x ptr> %3, ptr %i.c, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  store i8 0, ptr %i.i, align 8
+  store i8 0, ptr %i.i, align 16
   tail call void @_RNvCs1njKG4L9aB3_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #24, !noalias !2168
   %i.j = tail call noundef align 8 dereferenceable_or_null(40) ptr @_RNvCs1njKG4L9aB3_7___rustc12___rust_alloc(i64 noundef range(i64 16, 1257) 40, i64 noundef range(i64 8, 129) 8) #24, !noalias !2168 ; 5 uses
   %i.k = icmp eq ptr %i.j, null
@@ -258,7 +256,7 @@ common.resume:                                    ; preds = %.body, %.body36, %b
   resume { ptr, i32 } %common.resume.op
 
 _RNvMNtCs6i54tJFfzR_5alloc5boxedINtB2_3BoxNCNvXs1_NtNtCs5XgW7KoffLW_12opendal_core5types4copyNtBL_6CopierNtNtCsagCT4lbS8Em_12futures_core6stream6Stream9poll_next0E3newBP_.exit: ; preds = %bb.d
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.j, ptr noundef nonnull align 8 dereferenceable(40) %i.c, i64 40, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.j, ptr noundef nonnull align 16 dereferenceable(40) %i.c, i64 40, i1 false)
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 3 uses
   %.val28 = load ptr, ptr %i.n, align 8, !noundef !18 ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 3 uses

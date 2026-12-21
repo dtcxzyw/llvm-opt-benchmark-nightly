@@ -205,11 +205,10 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.j, label %bb.d, label %_RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringRNtNtNtCs8frGy5WneL6_4fish3env3var6EnvVarENCINvMNtCs1xwejQucwHj_5alloc5sliceSB18_11sort_by_keyB19_NCNvMNtB28_20env_universal_commonNtB3G_12EnvUniversal19serialize_with_vars0E0EB28_.exit
 
 bb.d:                                             ; preds = %.lr.ph
-  %4 = load ptr, ptr %.sroa.0.07, align 8, !nonnull !10, !align !13, !noundef !10 ; 4 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.sroa.0.07, i64 8
-  %i.k = load ptr, ptr %5, align 8, !nonnull !10, !align !13, !noundef !10 ; 2 uses
-  %i.l = getelementptr i8, ptr %4, i64 8
-  %i.m = getelementptr i8, ptr %4, i64 16
+  %4 = load <2 x ptr>, ptr %.sroa.0.07, align 8   ; 2 uses
+  %i.k = load ptr, ptr %.sroa.0.07, align 8, !nonnull !10, !align !13, !noundef !10 ; 3 uses
+  %i.l = getelementptr i8, ptr %i.k, i64 8
+  %i.m = getelementptr i8, ptr %i.k, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.0.07, ptr noundef nonnull align 8 dereferenceable(16) %i.d, i64 16, i1 false)
   %i.n = icmp eq ptr %i.d, %0
   br i1 %i.n, label %._crit_edge21, label %.lr.ph20
@@ -237,18 +236,17 @@ bb.f:                                             ; preds = %.lr.ph20
   br i1 %i.t, label %bb.e, label %._crit_edge21
 
 ._crit_edge21:                                    ; preds = %bb.e, %bb.f, %bb.d
-  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i18, %bb.f ] ; 2 uses
-  store ptr %4, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !1180
-  %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.lcssa, i64 8
-  store ptr %i.k, ptr %.sroa.5.0..sroa.0.0.lcssa.sroa_idx.i, align 8, !noalias !1180
+  %.sroa.0.0.i.lcssa = phi ptr [ %0, %bb.d ], [ %0, %bb.e ], [ %.sroa.0.0.i18, %bb.f ]
+  store <2 x ptr> %4, ptr %.sroa.0.0.i.lcssa, align 8, !noalias !1180
   br label %_RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringRNtNtNtCs8frGy5WneL6_4fish3env3var6EnvVarENCINvMNtCs1xwejQucwHj_5alloc5sliceSB18_11sort_by_keyB19_NCNvMNtB28_20env_universal_commonNtB3G_12EnvUniversal19serialize_with_vars0E0EB28_.exit
 
 bb.g:                                             ; preds = %.lr.ph20
   %i.u = landingpad { ptr, i32 }
           cleanup
-  store ptr %4, ptr %.sroa.0.0.i18, align 8, !noalias !1181
+  store ptr %i.k, ptr %.sroa.0.0.i18, align 8, !noalias !1181
   %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i18, i64 8
-  store ptr %i.k, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !noalias !1181
+  %5 = extractelement <2 x ptr> %4, i64 1
+  store ptr %5, ptr %.sroa.5.0..sroa.0.0.lcssa6.sroa_idx.i, align 8, !noalias !1181
   resume { ptr, i32 } %i.u
 
 _RINvNtNtNtNtCs3oUPovFnLWP_4core5slice4sort6shared9smallsort11insert_tailTRNtNtCslLGyqsphxMB_10widestring9utfstring11Utf32StringRNtNtNtCs8frGy5WneL6_4fish3env3var6EnvVarENCINvMNtCs1xwejQucwHj_5alloc5sliceSB18_11sort_by_keyB19_NCNvMNtB28_20env_universal_commonNtB3G_12EnvUniversal19serialize_with_vars0E0EB28_.exit: ; preds = %.lr.ph, %._crit_edge21

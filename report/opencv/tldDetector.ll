@@ -202,11 +202,11 @@ _ZSt8_DestroyIPN2cv5Rect_IdEES2_EvT_S4_RSaIT0_E.exit.i.i: ; preds = %bb.a
 _ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_DestroyIPN2cv5Rect_IdEES2_EvT_S4_RSaIT0_E.exit.i.i
   %i.e = phi ptr [ %i.d, %bb.a ], [ %i.b, %_ZSt8_DestroyIPN2cv5Rect_IdEES2_EvT_S4_RSaIT0_E.exit.i.i ]
   %i.f = sitofp <2 x i32> %i.a to <2 x double>    ; 4 uses
-  %7 = extractelement <2 x double> %i.f, i64 1    ; 4 uses
-  %8 = extractelement <2 x double> %i.f, i64 0    ; 3 uses
   %i.g = sitofp i32 %1 to double                  ; 4 uses
   %i.h = sitofp i32 %0 to double                  ; 4 uses
+  %7 = extractelement <2 x double> %i.f, i64 1    ; 3 uses
   %i.i = fcmp olt double %7, %i.g
+  %8 = extractelement <2 x double> %i.f, i64 0    ; 2 uses
   %i.j = fcmp olt double %8, %i.h
   %i.k = select i1 %i.i, i1 %i.j, i1 false
   br i1 %i.k, label %.preheader61.lr.ph, label %._crit_edge69
@@ -223,16 +223,16 @@ _ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_Destro
 .preheader61:                                     ; preds = %.preheader61.lr.ph, %bb.m
   %i.r = phi ptr [ %i.b, %.preheader61.lr.ph ], [ %i.ab, %bb.m ] ; 3 uses
   %i.s = phi ptr [ %i.e, %.preheader61.lr.ph ], [ %i.ac, %bb.m ] ; 3 uses
-  %.04067 = phi double [ %8, %.preheader61.lr.ph ], [ %11, %bb.m ] ; 5 uses
-  %.04165 = phi double [ %7, %.preheader61.lr.ph ], [ %i.cc, %bb.m ] ; 6 uses
-  %9 = phi <2 x double> [ %i.f, %.preheader61.lr.ph ], [ %i.cb, %bb.m ] ; 2 uses
-  %i.t = fadd double %.04067, 0.000000e+00
+  %9 = phi <2 x double> [ %i.f, %.preheader61.lr.ph ], [ %i.cb, %bb.m ] ; 7 uses
+  %10 = extractelement <2 x double> %9, i64 0     ; 3 uses
+  %i.t = fadd double %10, 0.000000e+00
   %i.u = fadd double %i.t, 1.000000e+00
   %i.v = fcmp ugt double %i.u, %i.g
   br i1 %i.v, label %._crit_edge64, label %.preheader.lr.ph
 
 .preheader.lr.ph:                                 ; preds = %.preheader61
-  %i.w = fadd double %.04165, 0.000000e+00
+  %11 = extractelement <2 x double> %9, i64 1     ; 3 uses
+  %i.w = fadd double %11, 0.000000e+00
   %i.x = fadd double %i.w, 1.000000e+00
   %i.y = fcmp ugt double %i.x, %i.h
   br i1 %i.y, label %._crit_edge64, label %.preheader.preheader
@@ -254,8 +254,8 @@ _ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE5clearEv.exit: ; preds = %bb.a, %_ZSt8_Destro
   br i1 %4, label %bb.g, label %._crit_edge69
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit
-  %i.ad = tail call double @llvm.fmuladd.f64(double %.04067, double 1.000000e-01, double %.03963) ; 2 uses
-  %i.ae = fadd double %.04067, %i.ad
+  %i.ad = tail call double @llvm.fmuladd.f64(double %10, double 1.000000e-01, double %.03963) ; 2 uses
+  %i.ae = fadd double %10, %i.ad
   %i.af = fadd double %i.ae, 1.000000e+00
   %i.ag = fcmp ugt double %i.af, %i.g
   br i1 %i.ag, label %._crit_edge64, label %.preheader, !llvm.loop !107
@@ -264,7 +264,7 @@ bb.b:                                             ; preds = %.preheader, %_ZNSt6
   %.pre76 = phi ptr [ %.pre, %.preheader ], [ %.pre75, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ]
   %i.ah = phi ptr [ %i.z, %.preheader ], [ %i.bd, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ] ; 6 uses
   %i.ai = phi ptr [ %.pre, %.preheader ], [ %i.be, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ] ; 5 uses
-  %i.aj = phi ptr [ %i.aa, %.preheader ], [ %i.bf, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ] ; 6 uses
+  %i.aj = phi ptr [ %i.aa, %.preheader ], [ %i.bf, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ] ; 5 uses
   %.03862 = phi double [ 0.000000e+00, %.preheader ], [ %i.bg, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit ] ; 3 uses
   %.not.i.i53 = icmp eq ptr %i.aj, %i.ai
   br i1 %.not.i.i53, label %bb.d, label %bb.c
@@ -274,9 +274,7 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
   store double %.03862, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !71
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 16
-  store double %.04067, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !71
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 24
-  store double %.04165, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !71
+  store <2 x double> %9, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !71
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 32 ; 2 uses
   store ptr %i.ak, ptr %i.c, align 8, !tbaa !117
   br label %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit
@@ -303,14 +301,12 @@ _ZNKSt6vectorIN2cv5Rect_IdEESaIS2_EE12_M_check_lenEmPKc.exit.i.i.i: ; preds = %b
   tail call void @llvm.assume(i1 %.not.i.i.i.i)
   %i.au = shl nuw nsw i64 %i.at, 5
   %i.av = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.au) #22 ; 6 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.an ; 4 uses
-  store double %.03963, ptr %10, align 8, !tbaa !71
-  %.sroa.5.0..sroa_idx55.a = getelementptr inbounds nuw i8, ptr %10, i64 8
-  store double %.03862, ptr %.sroa.5.0..sroa_idx55.a, align 8, !tbaa !71
-  %.sroa.6.0..sroa_idx57.a = getelementptr inbounds nuw i8, ptr %10, i64 16
-  store double %.04067, ptr %.sroa.6.0..sroa_idx57.a, align 8, !tbaa !71
-  %.sroa.7.0..sroa_idx59 = getelementptr inbounds nuw i8, ptr %10, i64 24
-  store double %.04165, ptr %.sroa.7.0..sroa_idx59, align 8, !tbaa !71
+  %.sroa.5.0..sroa_idx55.a = getelementptr inbounds nuw i8, ptr %i.av, i64 %i.an ; 3 uses
+  store double %.03963, ptr %.sroa.5.0..sroa_idx55.a, align 8, !tbaa !71
+  %.sroa.6.0..sroa_idx57.a = getelementptr inbounds nuw i8, ptr %.sroa.5.0..sroa_idx55.a, i64 8
+  store double %.03862, ptr %.sroa.6.0..sroa_idx57.a, align 8, !tbaa !71
+  %.sroa.7.0..sroa_idx59 = getelementptr inbounds nuw i8, ptr %.sroa.5.0..sroa_idx55.a, i64 16
+  store <2 x double> %9, ptr %.sroa.7.0..sroa_idx59, align 8, !tbaa !71
   %.not10.i.i.i.i.i.i = icmp eq ptr %i.ah, %i.ai
   br i1 %.not10.i.i.i.i.i.i, label %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit22.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -348,14 +344,15 @@ _ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE9push_backEOS2_.exit: ; preds = %bb.c, %_ZNSt
   %i.bd = phi ptr [ %i.ah, %bb.c ], [ %i.av, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ] ; 3 uses
   %i.be = phi ptr [ %i.ai, %bb.c ], [ %i.bc, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ]
   %i.bf = phi ptr [ %i.ak, %bb.c ], [ %i.ay, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE17_M_realloc_insertIJS2_EEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_.exit.i.i ] ; 3 uses
-  %i.bg = tail call double @llvm.fmuladd.f64(double %.04165, double 1.000000e-01, double %.03862) ; 2 uses
-  %i.bh = fadd double %.04165, %i.bg
+  %i.bg = tail call double @llvm.fmuladd.f64(double %11, double 1.000000e-01, double %.03862) ; 2 uses
+  %i.bh = fadd double %11, %i.bg
   %i.bi = fadd double %i.bh, 1.000000e+00
   %i.bj = fcmp ugt double %i.bi, %i.h
   br i1 %i.bj, label %._crit_edge, label %bb.b, !llvm.loop !112
 
 bb.g:                                             ; preds = %._crit_edge64
-  %i.bk = fcmp ugt double %.04165, %7
+  %12 = extractelement <2 x double> %9, i64 1
+  %i.bk = fcmp ugt double %12, %7
   br i1 %i.bk, label %bb.l, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -407,11 +404,11 @@ bb.l:                                             ; preds = %bb.g
 
 bb.m:                                             ; preds = %bb.h, %bb.l
   %i.cb = phi <2 x double> [ %i.bt, %bb.h ], [ %i.ca, %bb.l ] ; 3 uses
-  %i.cc = extractelement <2 x double> %i.cb, i64 1 ; 2 uses
-  %11 = extractelement <2 x double> %i.cb, i64 0  ; 2 uses
-  %12 = fcmp olt double %i.cc, %i.g
-  %i.cd = fcmp olt double %11, %i.h
-  %i.ce = select i1 %12, i1 %i.cd, i1 false
+  %i.cc = extractelement <2 x double> %i.cb, i64 1
+  %13 = fcmp olt double %i.cc, %i.g
+  %14 = extractelement <2 x double> %i.cb, i64 0
+  %i.cd = fcmp olt double %14, %i.h
+  %i.ce = select i1 %13, i1 %i.cd, i1 false
   br i1 %i.ce, label %.preheader61, label %._crit_edge69, !llvm.loop !113
 
 ._crit_edge69:                                    ; preds = %bb.m, %._crit_edge64, %_ZNSt6vectorIN2cv5Rect_IdEESaIS2_EE5clearEv.exit

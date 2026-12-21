@@ -204,7 +204,7 @@ bb.l:                                             ; preds = %bb.f
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef range(i8 -1, 13) i8 @_RNvMs5_NtNtNtCskxN0Kp1MEon_2h25proto7streams7streamsINtB5_9StreamRefNtNtCs1eA6bChxBZF_5bytes5bytes5BytesE9send_dataCskeugdADtBsi_12pingora_core(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %1, i1 noundef zeroext %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
+  %i.a = alloca [32 x i8], align 16               ; 6 uses
   %i.b = alloca [40 x i8], align 8                ; 5 uses
   %i.c = alloca [16 x i8], align 8                ; 4 uses
   %i.d = alloca [16 x i8], align 8                ; 5 uses
@@ -336,9 +336,8 @@ bb.o:                                             ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   %i.aw = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   %i.ax = getelementptr inbounds nuw i8, ptr %i.v, i64 448
-  %.sroa.029.0.copyload = load ptr, ptr %1, align 8 ; 5 uses
-  %.sroa.530.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.530.0.copyload = load ptr, ptr %.sroa.530.0..sroa_idx, align 8 ; 3 uses
+  %3 = load <2 x ptr>, ptr %1, align 8            ; 3 uses
+  %.sroa.530.0.copyload = load ptr, ptr %1, align 8 ; 4 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load i64, ptr %.sroa.7.0..sroa_idx, align 8 ; 3 uses
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -357,11 +356,9 @@ bb.p:                                             ; preds = %bb.o
   %i.bc = getelementptr inbounds nuw i8, ptr %i.bb, i64 300
   %i.bd = load i32, ptr %i.bc, align 4, !noalias !1418, !noundef !12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1419
-  store ptr %.sroa.029.0.copyload, ptr %i.a, align 8, !noalias !1420
-  %.sroa.5.0..sroa_idx6.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store ptr %.sroa.530.0.copyload, ptr %.sroa.5.0..sroa_idx6.i, align 8, !noalias !1420
+  store <2 x ptr> %3, ptr %i.a, align 16, !noalias !1420
   %.sroa.6.0..sroa_idx8.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i64 %.sroa.7.0.copyload, ptr %.sroa.6.0..sroa_idx8.i, align 8, !noalias !1420
+  store i64 %.sroa.7.0.copyload, ptr %.sroa.6.0..sroa_idx8.i, align 16, !noalias !1420
   %.sroa.7.0..sroa_idx10.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store ptr %.sroa.9.0.copyload, ptr %.sroa.7.0..sroa_idx10.i, align 8, !noalias !1420
   invoke void @_RNvMNtNtCskxN0Kp1MEon_2h25frame4dataNtB2_4Data3newCskeugdADtBsi_12pingora_core(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.b, i32 noundef %i.bd, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.a)
@@ -389,10 +386,11 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p
   %lpad.thr_comm.split-lp.i.i = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.029.0.copyload) ]
-  %i.bk = getelementptr inbounds nuw i8, ptr %.sroa.029.0.copyload, i64 32
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.530.0.copyload) ]
+  %i.bk = getelementptr inbounds nuw i8, ptr %.sroa.530.0.copyload, i64 32
   %i.bl = load ptr, ptr %i.bk, align 8, !noalias !1423, !nonnull !12, !noundef !12
-  invoke void %i.bl(ptr noundef %.sroa.9.0.copyload, ptr noundef %.sroa.530.0.copyload, i64 noundef %.sroa.7.0.copyload)
+  %4 = extractelement <2 x ptr> %3, i64 1
+  invoke void %i.bl(ptr noundef %.sroa.9.0.copyload, ptr noundef %4, i64 noundef %.sroa.7.0.copyload)
           to label %.body16 unwind label %bb.r, !noalias !1423, !inline_history !1400
 
 bb.r:                                             ; preds = %bb.q
@@ -404,10 +402,11 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.o
   %lpad.thr_comm.split-lp.i = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.029.0.copyload) ]
-  %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.029.0.copyload, i64 32
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.530.0.copyload) ]
+  %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.530.0.copyload, i64 32
   %i.bo = load ptr, ptr %i.bn, align 8, !noalias !1424, !nonnull !12, !noundef !12
-  invoke void %i.bo(ptr noundef %.sroa.9.0.copyload, ptr noundef %.sroa.530.0.copyload, i64 noundef %.sroa.7.0.copyload)
+  %5 = extractelement <2 x ptr> %3, i64 1
+  invoke void %i.bo(ptr noundef %.sroa.9.0.copyload, ptr noundef %5, i64 noundef %.sroa.7.0.copyload)
           to label %.body16 unwind label %bb.t, !noalias !1424, !inline_history !1407
 
 bb.t:                                             ; preds = %bb.s

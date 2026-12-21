@@ -202,9 +202,7 @@ bb.a:
   %i.bz = insertelement <2 x float> %i.by, float %i.am, i64 1
   %i.ca = fdiv <2 x float> %i.bz, %i.bw
   %i.cb = fsub <2 x float> splat (float 1.000000e+00), %i.ca
-  %i.cc = select <2 x i1> %i.bx, <2 x float> %i.cb, <2 x float> zeroinitializer ; 3 uses
-  %4 = extractelement <2 x float> %i.cc, i64 1    ; 2 uses
-  %5 = extractelement <2 x float> %i.cc, i64 0    ; 2 uses
+  %i.cc = select <2 x i1> %i.bx, <2 x float> %i.cb, <2 x float> zeroinitializer ; 2 uses
   %i.cd = add nsw i32 %1, -1
   %i.ce = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !17
@@ -222,11 +220,8 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ] ; 5 uses
-  %.03961 = phi float [ %4, %.lr.ph ], [ %.04060, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ]
-  %.04060 = phi float [ %4, %.lr.ph ], [ %6, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ]
-  %.04159 = phi float [ %5, %.lr.ph ], [ %.04258, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ]
-  %.04258 = phi float [ %5, %.lr.ph ], [ %7, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ]
-  %i.cm = phi <2 x float> [ %i.cc, %.lr.ph ], [ %i.fp, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ]
+  %4 = phi <2 x float> [ %i.cc, %.lr.ph ], [ %i.fp, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ] ; 2 uses
+  %i.cm = phi <2 x float> [ %i.cc, %.lr.ph ], [ %4, %_ZN7Imf_3_47RgbaYca12_GLOBAL__N_110desaturateERKNS_4RgbaEfRKN9Imath_3_24Vec3IfEERS2_.exit ] ; 2 uses
   %i.cn = icmp samesign ult i64 %indvars.iv, %i.ci
   br i1 %i.cn, label %bb.c, label %bb.d
 
@@ -313,13 +308,14 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %i.fp = phi <2 x float> [ %i.fo, %bb.c ], [ %i.cm, %bb.b ] ; 3 uses
-  %6 = extractelement <2 x float> %i.fp, i64 1    ; 2 uses
-  %7 = extractelement <2 x float> %i.fp, i64 0    ; 2 uses
-  %8 = fadd float %.04159, %7
-  %9 = fadd float %.03961, %8
-  %10 = fadd float %6, %9
-  %i.fq = fmul float %10, 2.500000e-01            ; 2 uses
+  %i.fp = phi <2 x float> [ %i.fo, %bb.c ], [ %4, %bb.b ] ; 3 uses
+  %foldExtExtBinop = fadd <2 x float> %i.cm, %i.fp
+  %shift = shufflevector <2 x float> %i.cm, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop83 = fadd <2 x float> %shift, %foldExtExtBinop
+  %shift85 = shufflevector <2 x float> %i.fp, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop86 = fadd <2 x float> %shift85, %foldExtExtBinop83
+  %5 = extractelement <2 x float> %foldExtExtBinop86, i64 0
+  %i.fq = fmul float %5, 2.500000e-01             ; 2 uses
   %i.fr = fcmp olt float %i.fq, 1.000000e+00
   %.sroa.speculated54 = select i1 %i.fr, float %i.fq, float 1.000000e+00 ; 2 uses
   %i.fs = getelementptr inbounds nuw [8 x i8], ptr %i.cf, i64 %indvars.iv ; 6 uses

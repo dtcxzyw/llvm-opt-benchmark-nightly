@@ -205,7 +205,7 @@ bb.a:
   %i.aq = alloca [20 x i8], align 4               ; 5 uses
   %i.ar = alloca [16 x i8], align 8               ; 7 uses
   %i.as = alloca [16 x i8], align 8               ; 5 uses
-  %i.at = alloca [304 x i8], align 8              ; 6 uses
+  %i.at = alloca [304 x i8], align 8              ; 5 uses
   %i.au = alloca [40 x i8], align 8               ; 13 uses
   %i.av = alloca [328 x i8], align 8              ; 4 uses
   %i.aw = alloca [16 x i8], align 8               ; 5 uses
@@ -608,20 +608,19 @@ bb.ga:                                            ; preds = %bb.fy, %bb.fy, %bb.
 
 bb.gb:                                            ; preds = %bb.fz, %bb.fy, %bb.m, %bb.hs, %bb.ga
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.33)
-  %i.yw = getelementptr inbounds nuw i8, ptr %1, i64 32
+  %i.yw = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fp)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(288) %i.fp, ptr noundef nonnull align 8 dereferenceable(288) %i.fu, i64 288, i1 false)
-  %.val160 = load ptr, ptr %i.yw, align 8, !nonnull !80, !align !86, !noundef !80 ; 12 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %.val161 = load ptr, ptr %3, align 8            ; 2 uses
+  %3 = load <2 x ptr>, ptr %i.yw, align 8         ; 2 uses
+  %.val161 = load ptr, ptr %i.yw, align 8, !nonnull !80, !align !86, !noundef !80 ; 12 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !35850)
   call void @llvm.experimental.noalias.scope.decl(metadata !35851)
-  %i.yx = cmpxchg ptr %.val160, i32 0, i32 1 acquire monotonic, align 4, !noalias !35852
+  %i.yx = cmpxchg ptr %.val161, i32 0, i32 1 acquire monotonic, align 4, !noalias !35852
   %i.yy = extractvalue { i32, i1 } %i.yx, 1
   br i1 %i.yy, label %bb.gd, label %bb.gc, !prof !89
 
 bb.gc:                                            ; preds = %bb.gb
-  call void @_RNvMNtNtNtNtCs5Xr050g3D4S_3std3sys4sync5mutex5futexNtB2_5Mutex14lock_contended(ptr noundef nonnull align 8 %.val160) #45, !noalias !35852
+  call void @_RNvMNtNtNtNtCs5Xr050g3D4S_3std3sys4sync5mutex5futexNtB2_5Mutex14lock_contended(ptr noundef nonnull align 8 %.val161) #45, !noalias !35852
   br label %bb.gd
 
 bb.gd:                                            ; preds = %bb.gc, %bb.gb
@@ -638,14 +637,14 @@ bb.ge:                                            ; preds = %bb.gd
 
 _RNvMs5_NtNtNtCs5Xr050g3D4S_3std4sync6poison5mutexINtB5_5MutexNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerE4lockCsa7TLgTh0CeG_9ssmanager.exit.i192: ; preds = %bb.ge, %bb.gd
   %.sroa.01.0.i.i.i193 = phi i8 [ %i.ze, %bb.ge ], [ 0, %bb.gd ] ; 2 uses
-  %i.zf = getelementptr inbounds nuw i8, ptr %.val160, i64 4 ; 2 uses
+  %i.zf = getelementptr inbounds nuw i8, ptr %.val161, i64 4 ; 2 uses
   %i.zg = load atomic i8, ptr %i.zf monotonic, align 4, !noalias !35852
   %.not.i.i.not.i194 = icmp eq i8 %i.zg, 0
   br i1 %.not.i.i.not.i194, label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtNtCs5Xr050g3D4S_3std4sync6poison5mutex10MutexGuardNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerEINtBM_11PoisonErrorBH_EE6unwrapCsa7TLgTh0CeG_9ssmanager.exit.i195, label %bb.gf, !prof !89
 
 bb.gf:                                            ; preds = %_RNvMs5_NtNtNtCs5Xr050g3D4S_3std4sync6poison5mutexINtB5_5MutexNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerE4lockCsa7TLgTh0CeG_9ssmanager.exit.i192
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bo), !noalias !35853
-  store ptr %.val160, ptr %i.bo, align 8, !noalias !35853
+  store ptr %.val161, ptr %i.bo, align 8, !noalias !35853
   %i.zh = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   store i8 %.sroa.01.0.i.i.i193, ptr %i.zh, align 8, !noalias !35853
   call void @_RNvNtCsf3Ta7LF998c_4core6result13unwrap_failed(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1055, i64 noundef 43, ptr noundef nonnull %i.bo, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @1064, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1286) #55, !noalias !35854
@@ -653,8 +652,9 @@ bb.gf:                                            ; preds = %_RNvMs5_NtNtNtCs5Xr
 
 _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtNtCs5Xr050g3D4S_3std4sync6poison5mutex10MutexGuardNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerEINtBM_11PoisonErrorBH_EE6unwrapCsa7TLgTh0CeG_9ssmanager.exit.i195: ; preds = %_RNvMs5_NtNtNtCs5Xr050g3D4S_3std4sync6poison5mutexINtB5_5MutexNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerE4lockCsa7TLgTh0CeG_9ssmanager.exit.i192
   %i.zi = trunc nuw i8 %.sroa.01.0.i.i.i193 to i1
-  %i.zj = getelementptr inbounds nuw i8, ptr %.val160, i64 8 ; 2 uses
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val161) ]
+  %i.zj = getelementptr inbounds nuw i8, ptr %.val161, i64 8 ; 2 uses
+  %4 = extractelement <2 x ptr> %3, i64 1
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %4) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !35855)
   call void @llvm.experimental.noalias.scope.decl(metadata !35856)
   call void @llvm.experimental.noalias.scope.decl(metadata !35857)
@@ -666,7 +666,7 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtNtCs5Xr050g3D4S_3std4sync6p
   %i.zl = getelementptr inbounds nuw i8, ptr %i.fp, i64 276
   %.val146.i.i = load i32, ptr %i.zl, align 4, !alias.scope !35860, !noundef !80 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bm), !noalias !35859
-  %i.zm = getelementptr inbounds nuw i8, ptr %.val160, i64 464 ; 5 uses
+  %i.zm = getelementptr inbounds nuw i8, ptr %.val161, i64 464 ; 5 uses
   call void @_RNvMNtNtNtCs2dlyTE5y14r_2h25proto7streams5storeNtB2_5Store8find_mut(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.bm, ptr noalias nofree noundef nonnull align 8 dereferenceable(112) %i.zm, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %i.bn) #45, !noalias !35861
   %i.zn = load ptr, ptr %i.bm, align 8, !noalias !35859, !noundef !80
   %.not.i.i196 = icmp eq ptr %i.zn, null
@@ -675,8 +675,9 @@ _RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtNtCs5Xr050g3D4S_3std4sync6p
 bb.gg:                                            ; preds = %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultINtNtNtNtCs5Xr050g3D4S_3std4sync6poison5mutex10MutexGuardNtNtNtNtCs2dlyTE5y14r_2h25proto7streams7streams5InnerEINtBM_11PoisonErrorBH_EE6unwrapCsa7TLgTh0CeG_9ssmanager.exit.i195
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bl), !noalias !35859
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bl, ptr noundef nonnull align 8 dereferenceable(16) %i.bm, i64 16, i1 false), !noalias !35859
-  %i.zo = getelementptr inbounds nuw i8, ptr %.val160, i64 128 ; 3 uses
-  %i.zp = getelementptr inbounds nuw i8, ptr %.val160, i64 280 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, <2 x ptr> %3, <2 x i64> <i64 128, i64 0>
+  %i.zo = getelementptr inbounds nuw i8, ptr %.val161, i64 128 ; 2 uses
+  %i.zp = getelementptr inbounds nuw i8, ptr %.val161, i64 280 ; 2 uses
   %.val140.i.i = load i32, ptr %i.zp, align 8, !alias.scope !35856, !noalias !35858, !noundef !80
   %.val141.i.i = load i32, ptr %i.bn, align 4, !noalias !35859, !noundef !80
   %i.zq = icmp ugt i32 %.val141.i.i, %.val140.i.i
@@ -907,9 +908,9 @@ bb.hd:                                            ; preds = %bb.hb
 bb.he:                                            ; preds = %bb.hd
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aw), !noalias !35859
   call void @llvm.lifetime.start.p0(ptr nonnull %i.av), !noalias !35859
-  %i.abc = getelementptr inbounds nuw i8, ptr %.val160, i64 396
+  %i.abc = getelementptr inbounds nuw i8, ptr %.val161, i64 396
   %.val143.i.i = load i32, ptr %i.abc, align 4, !alias.scope !35856, !noalias !35858, !noundef !80
-  %i.abd = getelementptr inbounds nuw i8, ptr %.val160, i64 268
+  %i.abd = getelementptr inbounds nuw i8, ptr %.val161, i64 268
   %.val144.i.i = load i32, ptr %i.abd, align 4, !alias.scope !35856, !noalias !35858, !noundef !80
   call void @_RNvMNtNtNtCs2dlyTE5y14r_2h25proto7streams6streamNtB2_6Stream3new(ptr noalias nofree noundef nonnull sret([328 x i8]) align 8 captures(none) dereferenceable(328) %i.av, i32 noundef %.val146.i.i, i32 noundef %.val143.i.i, i32 noundef %.val144.i.i) #45, !noalias !35861
   call void @_RNvMNtNtNtCs2dlyTE5y14r_2h25proto7streams5storeNtB2_5Store6insert(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.aw, ptr noalias nofree noundef nonnull align 8 dereferenceable(112) %i.zm, i32 noundef %.val146.i.i, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(328) %i.av) #45, !noalias !35861
@@ -917,10 +918,8 @@ bb.he:                                            ; preds = %bb.hd
   call void @llvm.lifetime.start.p0(ptr nonnull %i.au), !noalias !35859
   call void @llvm.lifetime.start.p0(ptr nonnull %i.at), !noalias !35859
   %i.abe = getelementptr inbounds nuw i8, ptr %i.at, i64 288
-  store ptr %i.zo, ptr %i.abe, align 8, !noalias !35859
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(288) %i.at, ptr noundef nonnull readonly align 8 dereferenceable(288) %i.fp, i64 288, i1 false), !noalias !35864
-  %4 = getelementptr inbounds nuw i8, ptr %i.at, i64 296
-  store ptr %.val161, ptr %4, align 8, !noalias !35859
+  store <2 x ptr> %5, ptr %i.abe, align 8, !noalias !35859
   call fastcc void @_RINvMs_NtNtNtCs2dlyTE5y14r_2h25proto7streams6countsNtB5_6Counts10transitionNCINvMs0_NtB7_7streamsNtB1k_5Inner17recv_push_promiseNtNtCsknai52m1gBp_5bytes5bytes5BytesE0INtNtCsf3Ta7LF998c_4core6result6ResultINtNtB2J_6option6OptionNtNtB7_5store3KeyENtNtB9_5error5ErrorEECsa7TLgTh0CeG_9ssmanager(ptr noalias nofree noundef align 8 captures(address) dereferenceable(40) %i.au, ptr noalias nofree noundef nonnull align 8 dereferenceable(576) %i.zj, ptr noalias nofree noundef align 8 captures(address) dereferenceable(16) %i.aw, ptr noalias nofree noundef align 8 captures(address) dereferenceable(304) %i.at) #45, !noalias !35861
   call void @llvm.lifetime.end.p0(ptr nonnull %i.at), !noalias !35859
   %i.abf = load i8, ptr %i.au, align 8, !range !104, !noalias !35859, !noundef !80 ; 2 uses
@@ -1078,12 +1077,12 @@ bb.hq:                                            ; preds = %bb.hp
   br label %_RNvMNtNtCs5Xr050g3D4S_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i198
 
 _RNvMNtNtCs5Xr050g3D4S_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i198: ; preds = %bb.hq, %bb.hp, %bb.ho, %_RINvMs0_NtNtNtCs2dlyTE5y14r_2h25proto7streams7streamsNtB6_5Inner17recv_push_promiseNtNtCsknai52m1gBp_5bytes5bytes5BytesECsa7TLgTh0CeG_9ssmanager.exit.i
-  %i.acg = atomicrmw xchg ptr %.val160, i32 0 release, align 4, !noalias !35858
+  %i.acg = atomicrmw xchg ptr %.val161, i32 0 release, align 4, !noalias !35858
   %i.ach = icmp eq i32 %i.acg, 2
   br i1 %i.ach, label %bb.hr, label %_RNvMs_NtNtNtCs2dlyTE5y14r_2h25proto7streams7streamsINtB4_10DynStreamsNtNtCsknai52m1gBp_5bytes5bytes5BytesE17recv_push_promiseCsa7TLgTh0CeG_9ssmanager.exit, !prof !92
 
 bb.hr:                                            ; preds = %_RNvMNtNtCs5Xr050g3D4S_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i198
-  call void @_RNvMNtNtNtNtCs5Xr050g3D4S_3std3sys4sync5mutex5futexNtB2_5Mutex4wake(ptr noundef nonnull align 4 %.val160) #45, !noalias !35858
+  call void @_RNvMNtNtNtNtCs5Xr050g3D4S_3std3sys4sync5mutex5futexNtB2_5Mutex4wake(ptr noundef nonnull align 4 %.val161) #45, !noalias !35858
   br label %_RNvMs_NtNtNtCs2dlyTE5y14r_2h25proto7streams7streamsINtB4_10DynStreamsNtNtCsknai52m1gBp_5bytes5bytes5BytesE17recv_push_promiseCsa7TLgTh0CeG_9ssmanager.exit
 
 _RNvMs_NtNtNtCs2dlyTE5y14r_2h25proto7streams7streamsINtB4_10DynStreamsNtNtCsknai52m1gBp_5bytes5bytes5BytesE17recv_push_promiseCsa7TLgTh0CeG_9ssmanager.exit: ; preds = %_RNvMNtNtCs5Xr050g3D4S_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i198, %bb.hr
@@ -1486,7 +1485,7 @@ bb.a:
   %i.f = alloca [32 x i8], align 8                ; 7 uses
   %i.g = alloca [56 x i8], align 8                ; 7 uses
   %i.h = alloca [32 x i8], align 8                ; 7 uses
-  %i.i = alloca [40 x i8], align 16               ; 8 uses
+  %i.i = alloca [40 x i8], align 16               ; 9 uses
   %.sroa.0.0.copyload = load i64, ptr %1, align 8 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %.val = load ptr, ptr %0, align 8               ; 8 uses
@@ -1564,7 +1563,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   br i1 %i.x, label %bb.f, label %bb.k
 
 bb.f:                                             ; preds = %bb.e
-  %i.y = load <2 x i64>, ptr %i.i, align 16, !noalias !38863 ; 3 uses
+  %i.y = load <2 x i64>, ptr %i.i, align 16, !noalias !38863 ; 2 uses
+  %.sroa.05.0.copyload.i = load i64, ptr %i.i, align 16, !noalias !38863 ; 2 uses
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %i.z = load <2 x i64>, ptr %.sroa.7.0..sroa_idx.i, align 16, !noalias !38863 ; 3 uses
   %.sroa.9.0.copyload.i = load i64, ptr %i.v, align 16, !noalias !38863 ; 2 uses
@@ -1618,13 +1618,12 @@ _RNvMs5_NtNtCsczhfDQ1qNkX_5tokio4sync5watchINtB5_6SenderNtNtCs76ztbv0Lvtx_12noti
   br label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultuINtNtNtNtCsczhfDQ1qNkX_5tokio4sync5watch5error9SendErrorNtNtCs76ztbv0Lvtx_12notify_types5event5EventEE6expectCsa7TLgTh0CeG_9ssmanager.exit.i
 
 _RNvMs5_NtNtCsczhfDQ1qNkX_5tokio4sync5watchINtB5_6SenderNtNtCs76ztbv0Lvtx_12notify_types5event5EventE4sendCsa7TLgTh0CeG_9ssmanager.exit.i: ; preds = %bb.f
-  %2 = extractelement <2 x i64> %i.y, i64 0       ; 2 uses
-  %.not.i.i = icmp eq i64 %2, -1
+  %.not.i.i = icmp eq i64 %.sroa.05.0.copyload.i, -1
   br i1 %.not.i.i, label %_RNvMNtCsf3Ta7LF998c_4core6resultINtB2_6ResultuINtNtNtNtCsczhfDQ1qNkX_5tokio4sync5watch5error9SendErrorNtNtCs76ztbv0Lvtx_12notify_types5event5EventEE6expectCsa7TLgTh0CeG_9ssmanager.exit.i, label %bb.j, !prof !38868
 
 bb.j:                                             ; preds = %_RNvMs5_NtNtCsczhfDQ1qNkX_5tokio4sync5watchINtB5_6SenderNtNtCs76ztbv0Lvtx_12notify_types5event5EventE4sendCsa7TLgTh0CeG_9ssmanager.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !38869
-  store i64 %2, ptr %i.c, align 8, !noalias !38863
+  store i64 %.sroa.05.0.copyload.i, ptr %i.c, align 8, !noalias !38863
   %.sroa.63.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.aq = extractelement <2 x i64> %i.y, i64 1
   store i64 %i.aq, ptr %.sroa.63.0..sroa_idx4.i, align 8, !noalias !38863

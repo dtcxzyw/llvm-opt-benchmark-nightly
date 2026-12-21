@@ -204,17 +204,14 @@ bb.a:                                             ; preds = %.lr.ph, %.backedge
   %i.p = getelementptr inbounds i8, ptr %.val8.i, i64 %indvars.iv
   %i.q = load i8, ptr %i.p, align 1, !tbaa !14    ; 2 uses
   %i.r = icmp ne i8 %i.q, 10
-  %i.s = icmp samesign ult i64 %.09.i.idx, 999    ; 2 uses
+  %i.s = icmp samesign ult i64 %.09.i.idx, 999
   %i.t = select i1 %i.r, i1 %i.s, i1 false
-  br i1 %i.t, label %.lr.ph.i, label %BacManReadBacLine.exit, !llvm.loop !0
+  br i1 %i.t, label %.lr.ph.i, label %.backedge, !llvm.loop !0
 
-BacManReadBacLine.exit:                           ; preds = %.lr.ph.i
+.backedge:                                        ; preds = %.lr.ph.i
+  %i.u = trunc nsw i64 %indvars.iv.next to i32    ; 2 uses
   %.ptr50.le = getelementptr inbounds nuw i8, ptr %i.b, i64 %.09.i.add
   store i8 0, ptr %.ptr50.le, align 1, !tbaa !14
-  br i1 %i.s, label %.backedge, label %.critedge2
-
-.backedge:                                        ; preds = %BacManReadBacLine.exit
-  %i.u = trunc nsw i64 %indvars.iv.next to i32    ; 2 uses
   %.pre = load i8, ptr %i.b, align 16, !tbaa !14
   %i.v = icmp eq i8 %.pre, 35
   br i1 %i.v, label %bb.a, label %._crit_edge
@@ -353,7 +350,7 @@ BacManReadBacLine.exit36.thread:                  ; preds = %Bac_ManNtk.exit
   %i.bl = getelementptr inbounds i8, ptr %.val8.i30, i64 %indvars.iv75
   %i.bm = load i8, ptr %i.bl, align 1, !tbaa !14  ; 2 uses
   %i.bn = icmp ne i8 %i.bm, 10
-  %i.bo = icmp samesign ult i64 %.09.i34.idx, 999 ; 2 uses
+  %i.bo = icmp samesign ult i64 %.09.i34.idx, 999
   %i.bp = select i1 %i.bn, i1 %i.bo, i1 false
   br i1 %i.bp, label %.lr.ph.i33, label %BacManReadBacLine.exit36, !llvm.loop !0
 
@@ -361,13 +358,17 @@ BacManReadBacLine.exit36:                         ; preds = %.lr.ph.i33
   %i.bq = trunc nsw i64 %indvars.iv.next76 to i32
   %.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.09.i34.add
   store i8 0, ptr %.ptr, align 1, !tbaa !14
-  br i1 %i.bo, label %bb.c, label %.critedge2.sink.split
+  br label %bb.c
 
-bb.c:                                             ; preds = %BacManReadBacLine.exit36.thread, %BacManReadBacLine.exit36
-  %.lcssa5962 = phi i32 [ %i.bf, %BacManReadBacLine.exit36.thread ], [ %i.bq, %BacManReadBacLine.exit36 ] ; 2 uses
+bb.c:                                             ; preds = %BacManReadBacLine.exit36, %BacManReadBacLine.exit36.thread
+  %.lcssa5962 = phi i32 [ %i.bq, %BacManReadBacLine.exit36 ], [ %i.bf, %BacManReadBacLine.exit36.thread ] ; 2 uses
   %i.br = call i32 @BacManReadBacNameAndNums(ptr noundef nonnull %i.b, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, ptr noundef nonnull %i.h)
   %.not27 = icmp eq i32 %i.br, 0
-  br i1 %.not27, label %.critedge2.sink.split, label %bb.d
+  br i1 %.not27, label %1, label %bb.d
+
+1:                                                ; preds = %bb.c
+  call fastcc void @Bac_ManFree(ptr noundef nonnull %i.y)
+  br label %.critedge2
 
 bb.d:                                             ; preds = %bb.c
   %i.bs = load ptr, ptr %i.ag, align 8, !tbaa !30
@@ -577,12 +578,8 @@ Bac_ManNtk.exit44:                                ; preds = %.critedge.preheader
   %.not25.not = icmp slt i64 %indvars.iv80, %i.eo
   br i1 %.not25.not, label %Bac_ManNtk.exit44, label %.critedge2, !llvm.loop !47
 
-.critedge2.sink.split:                            ; preds = %bb.c, %BacManReadBacLine.exit36
-  call fastcc void @Bac_ManFree(ptr noundef nonnull %i.y)
-  br label %.critedge2
-
-.critedge2:                                       ; preds = %BacManReadBacLine.exit, %Bac_ManNtk.exit44, %.critedge2.sink.split, %Bac_ManAlloc.exit, %.critedge.preheader, %._crit_edge
-  %.023 = phi ptr [ %i.y, %Bac_ManAlloc.exit ], [ %i.y, %Bac_ManNtk.exit44 ], [ null, %.critedge2.sink.split ], [ null, %._crit_edge ], [ %i.y, %.critedge.preheader ], [ null, %BacManReadBacLine.exit ]
+.critedge2:                                       ; preds = %Bac_ManNtk.exit44, %Bac_ManAlloc.exit, %.critedge.preheader, %._crit_edge, %1
+  %.023 = phi ptr [ null, %._crit_edge ], [ null, %1 ], [ %i.y, %.critedge.preheader ], [ %i.y, %Bac_ManAlloc.exit ], [ %i.y, %Bac_ManNtk.exit44 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #19

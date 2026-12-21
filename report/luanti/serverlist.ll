@@ -202,10 +202,8 @@ bb.fp:                                            ; preds = %bb.fo, %bb.fn
   br label %.loopexit.split-lp.loopexit.split-lp
 
 bb.fq:                                            ; preds = %bb.dy
-  %61 = icmp eq i32 %0, 1
   %i.mr = fcmp nsz une float %5, 0.000000e+00
-  %or.cond = and i1 %61, %i.mr
-  br i1 %or.cond, label %bb.fr, label %.thread452
+  br i1 %i.mr, label %bb.fr, label %.thread452
 
 bb.fr:                                            ; preds = %bb.fq
   call void @llvm.lifetime.start.p0(ptr nonnull %52) #18

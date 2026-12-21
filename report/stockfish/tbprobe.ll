@@ -205,32 +205,31 @@ bb.f:                                             ; preds = %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph.i.i.preheader.i.i.i
   %.01321.i.i.i.i.i = phi ptr [ %.013.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ %.01317.i.i.i.i.i, %.lr.ph.i.i.preheader.i.i.i ] ; 2 uses
-  %.020.i.i.i.i.i = phi ptr [ %i.dp, %.lr.ph.i.i.i.i.i ], [ %i.cw, %.lr.ph.i.i.preheader.i.i.i ] ; 6 uses
+  %.020.i.i.i.i.i = phi ptr [ %i.dp, %.lr.ph.i.i.i.i.i ], [ %i.cw, %.lr.ph.i.i.preheader.i.i.i ] ; 8 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.01321.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(72) %.020.i.i.i.i.i, i64 44, i1 false)
-  %i.dk = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 120
-  %i.dl = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 48 ; 2 uses
-  %10 = load <2 x ptr>, ptr %i.dl, align 8, !tbaa !276 ; 3 uses
-  store <2 x ptr> %10, ptr %i.dk, align 8, !tbaa !276
+  %10 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 120
+  %11 = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 48 ; 2 uses
+  %12 = load ptr, ptr %11, align 8, !tbaa !264    ; 2 uses
+  store ptr %12, ptr %10, align 8, !tbaa !264
+  %i.dk = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 128
+  %i.dl = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 56
+  %13 = load ptr, ptr %i.dl, align 8, !tbaa !464  ; 2 uses
+  store ptr %13, ptr %i.dk, align 8, !tbaa !464
   %i.dm = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 136
   %i.dn = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 64
   %i.do = load ptr, ptr %i.dn, align 8, !tbaa !275 ; 2 uses
   store ptr %i.do, ptr %i.dm, align 8, !tbaa !275
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dl, i8 0, i64 24, i1 false), !tbaa !276
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !tbaa !276
   %i.dp = getelementptr inbounds nuw i8, ptr %.020.i.i.i.i.i, i64 72 ; 2 uses
   %.013.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %.01321.i.i.i.i.i, i64 72 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %.013.i.i.i.i.i, %i.da
-  br i1 %.not.i.i.i.i.i, label %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit, label %.lr.ph.i.i.i.i.i, !llvm.loop !457
+  br i1 %.not.i.i.i.i.i, label %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !457
 
-_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit: ; preds = %.lr.ph.i.i.i.i.i
-  %11 = extractelement <2 x ptr> %10, i64 1
-  %12 = extractelement <2 x ptr> %10, i64 0
-  br label %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i
-
-_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i: ; preds = %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit, %bb.f
-  %i.dq = phi ptr [ %i.dj, %bb.f ], [ %i.do, %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit ]
-  %i.dr = phi ptr [ %i.dg, %bb.f ], [ %11, %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit ]
-  %i.ds = phi ptr [ %i.dd, %bb.f ], [ %12, %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit ]
-  %.0.lcssa.i.i.i.i.i = phi ptr [ %i.cw, %bb.f ], [ %i.dp, %_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i.loopexit ] ; 2 uses
+_ZSt29__uninitialized_construct_bufIPN9Stockfish6Search8RootMoveEN9__gnu_cxx17__normal_iteratorIS3_St6vectorIS2_SaIS2_EEEEEvT_SA_T0_.exit.i.i.i: ; preds = %.lr.ph.i.i.i.i.i, %bb.f
+  %i.dq = phi ptr [ %i.dj, %bb.f ], [ %i.do, %.lr.ph.i.i.i.i.i ]
+  %i.dr = phi ptr [ %i.dg, %bb.f ], [ %13, %.lr.ph.i.i.i.i.i ]
+  %i.ds = phi ptr [ %i.dd, %bb.f ], [ %12, %.lr.ph.i.i.i.i.i ]
+  %.0.lcssa.i.i.i.i.i = phi ptr [ %i.cw, %bb.f ], [ %i.dp, %.lr.ph.i.i.i.i.i ] ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.cl, ptr noundef nonnull align 8 dereferenceable(72) %.0.lcssa.i.i.i.i.i, i64 44, i1 false)
   %i.dt = getelementptr inbounds nuw i8, ptr %.0.lcssa.i.i.i.i.i, i64 48
   store ptr %i.ds, ptr %i.dc, align 8, !tbaa !264
