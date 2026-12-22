@@ -202,7 +202,7 @@ bb.o:                                             ; preds = %bb.n
   %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !54 ; 2 uses
   %i.bm = load i32, ptr %i.bj, align 8, !tbaa !54
   %i.bn = zext i32 %i.bm to i64                   ; 2 uses
-  %i.bo = load ptr, ptr %i.b, align 8, !tbaa !356 ; 8 uses
+  %i.bo = load ptr, ptr %i.b, align 8, !tbaa !356 ; 7 uses
   %i.bp = load ptr, ptr %i.c, align 8, !tbaa !79
   %.not.i.i = icmp eq ptr %i.bo, %i.bp
   br i1 %.not.i.i, label %bb.q, label %bb.p
@@ -212,9 +212,7 @@ bb.p:                                             ; preds = %bb.o
   %.sroa.549.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   store i64 %i.bn, ptr %.sroa.549.0..sroa_idx, align 8, !tbaa !64
   %.sroa.652.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
-  store i8 0, ptr %.sroa.652.0..sroa_idx, align 8, !tbaa !106
-  %.sroa.755.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bo, i64 17
-  store i8 0, ptr %.sroa.755.0..sroa_idx, align 1, !tbaa !106
+  store i16 0, ptr %.sroa.652.0..sroa_idx, align 8
   %i.bq = load ptr, ptr %i.b, align 8, !tbaa !356
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 24
   store ptr %i.br, ptr %i.b, align 8, !tbaa !356
@@ -243,14 +241,12 @@ _ZNKSt6vectorIN7msgpack2v113object_parser4elemESaIS3_EE12_M_check_lenEmPKc.exit.
   tail call void @llvm.assume(i1 %.not.i.i.i.i)
   %i.cc = mul nuw nsw i64 %i.cb, 24
   %i.cd = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cc) #29 ; 5 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.cd, i64 %i.bv ; 4 uses
-  store ptr %i.bl, ptr %2, align 8, !tbaa !54
-  %.sroa.549.0..sroa_idx50.a = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 %i.bn, ptr %.sroa.549.0..sroa_idx50.a, align 8, !tbaa !64
-  %.sroa.652.0..sroa_idx53.a = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i8 0, ptr %.sroa.652.0..sroa_idx53.a, align 8, !tbaa !106
-  %.sroa.755.0..sroa_idx56 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  store i8 0, ptr %.sroa.755.0..sroa_idx56, align 1, !tbaa !106
+  %.sroa.549.0..sroa_idx50.a = getelementptr inbounds nuw i8, ptr %i.cd, i64 %i.bv ; 3 uses
+  store ptr %i.bl, ptr %.sroa.549.0..sroa_idx50.a, align 8, !tbaa !54
+  %.sroa.652.0..sroa_idx53.a = getelementptr inbounds nuw i8, ptr %.sroa.549.0..sroa_idx50.a, i64 8
+  store i64 %i.bn, ptr %.sroa.652.0..sroa_idx53.a, align 8, !tbaa !64
+  %.sroa.755.0..sroa_idx56 = getelementptr inbounds nuw i8, ptr %.sroa.549.0..sroa_idx50.a, i64 16
+  store i16 0, ptr %.sroa.755.0..sroa_idx56, align 8
   %.not10.i.i.i.i.i.i = icmp eq ptr %i.bs, %i.bo
   br i1 %.not10.i.i.i.i.i.i, label %_ZNSt6vectorIN7msgpack2v113object_parser4elemESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i.i, label %.lr.ph.i.i.i.i.i.i
 
@@ -300,7 +296,7 @@ bb.u:                                             ; preds = %bb.t
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !54 ; 2 uses
   %i.ct = load i32, ptr %i.cq, align 8, !tbaa !54
   %i.cu = zext i32 %i.ct to i64                   ; 2 uses
-  %i.cv = load ptr, ptr %i.b, align 8, !tbaa !356 ; 8 uses
+  %i.cv = load ptr, ptr %i.b, align 8, !tbaa !356 ; 7 uses
   %i.cw = load ptr, ptr %i.c, align 8, !tbaa !79
   %.not.i.i23 = icmp eq ptr %i.cv, %i.cw
   br i1 %.not.i.i23, label %bb.w, label %bb.v
@@ -310,9 +306,7 @@ bb.v:                                             ; preds = %bb.u
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 8
   store i64 %i.cu, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !64
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 16
-  store i8 1, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !106
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 17
-  store i8 1, ptr %.sroa.7.0..sroa_idx, align 1, !tbaa !106
+  store i16 257, ptr %.sroa.6.0..sroa_idx, align 8
   %i.cx = load ptr, ptr %i.b, align 8, !tbaa !356
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cx, i64 24
   store ptr %i.cy, ptr %i.b, align 8, !tbaa !356
@@ -341,14 +335,12 @@ _ZNKSt6vectorIN7msgpack2v113object_parser4elemESaIS3_EE12_M_check_lenEmPKc.exit.
   tail call void @llvm.assume(i1 %.not.i.i.i.i26)
   %i.dj = mul nuw nsw i64 %i.di, 24
   %i.dk = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dj) #29 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.dk, i64 %i.dc ; 4 uses
-  store ptr %i.cs, ptr %3, align 8, !tbaa !54
-  %.sroa.5.0..sroa_idx40.a = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store i64 %i.cu, ptr %.sroa.5.0..sroa_idx40.a, align 8, !tbaa !64
-  %.sroa.6.0..sroa_idx42.a = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store i8 1, ptr %.sroa.6.0..sroa_idx42.a, align 8, !tbaa !106
-  %.sroa.7.0..sroa_idx44 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 1, ptr %.sroa.7.0..sroa_idx44, align 1, !tbaa !106
+  %.sroa.5.0..sroa_idx40.a = getelementptr inbounds nuw i8, ptr %i.dk, i64 %i.dc ; 3 uses
+  store ptr %i.cs, ptr %.sroa.5.0..sroa_idx40.a, align 8, !tbaa !54
+  %.sroa.6.0..sroa_idx42.a = getelementptr inbounds nuw i8, ptr %.sroa.5.0..sroa_idx40.a, i64 8
+  store i64 %i.cu, ptr %.sroa.6.0..sroa_idx42.a, align 8, !tbaa !64
+  %.sroa.7.0..sroa_idx44 = getelementptr inbounds nuw i8, ptr %.sroa.5.0..sroa_idx40.a, i64 16
+  store i16 257, ptr %.sroa.7.0..sroa_idx44, align 8
   %.not10.i.i.i.i.i.i27 = icmp eq ptr %i.cz, %i.cv
   br i1 %.not10.i.i.i.i.i.i27, label %_ZNSt6vectorIN7msgpack2v113object_parser4elemESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit22.i.i.i32, label %.lr.ph.i.i.i.i.i.i28
 

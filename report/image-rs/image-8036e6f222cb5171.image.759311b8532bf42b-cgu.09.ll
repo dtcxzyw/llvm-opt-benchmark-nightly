@@ -205,9 +205,8 @@ _RNvMs2_NtCsvKatKEpids_3gif6readerINtB5_7DecoderINtNtNtCsj6eKBz9Db1c_4core2io6cu
   %i.ez = getelementptr inbounds nuw i8, ptr %i.g, i64 444 ; 4 uses
   store i8 0, ptr %i.ez, align 4, !alias.scope !1519, !noalias !1517
   %i.fa = getelementptr inbounds nuw i8, ptr %i.g, i64 440 ; 2 uses
-  store i16 0, ptr %i.fa, align 8, !alias.scope !1519, !noalias !1517
-  %i.fb = getelementptr inbounds nuw i8, ptr %i.g, i64 442 ; 2 uses
-  store i16 0, ptr %i.fb, align 2, !alias.scope !1519, !noalias !1517
+  %i.fb = getelementptr inbounds nuw i8, ptr %i.g, i64 442
+  store i32 0, ptr %i.fa, align 8, !alias.scope !1519, !noalias !1517
   %i.fc = getelementptr inbounds nuw i8, ptr %i.g, i64 320
   store i64 -1, ptr %i.fc, align 8, !alias.scope !1519, !noalias !1517
   %.sroa.04.sroa.5.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 344
@@ -610,7 +609,7 @@ bb.i:                                             ; preds = %.thread19, %bb.c
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7encoder18written_pixel_info(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) %0, i8 noundef range(i8 0, 29) %1, i8 %2, ptr noalias nofree noundef readonly captures(address_is_null) %3, i64 %4) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 5 uses
+  %i.a = alloca [32 x i8], align 8                ; 4 uses
   switch i8 %1, label %bb.b [
     i8 14, label %bb.c
     i8 15, label %bb.d
@@ -619,9 +618,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store i8 0, ptr %0, align 8
-  %.sroa.428.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 8, ptr %.sroa.428.0..sroa_idx, align 1
+  store i16 2048, ptr %0, align 8
   %.sroa.630.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i8 4, ptr %.sroa.630.0..sroa_idx, align 8
   %.sroa.630.sroa.4.0..sroa.630.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 33
@@ -661,9 +658,7 @@ bb.g:                                             ; preds = %bb.a, %bb.i, %bb.f,
 
 bb.h:                                             ; preds = %bb.d, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  store i8 8, ptr %5, align 1
-  store i8 0, ptr %i.a, align 8
+  store i16 2048, ptr %i.a, align 8
   %.sroa.672.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @_RINvMs0_NtCsa5QsYiPB8Gl_5image5errorNtB6_13EncodingError3newReEB8_(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %.sroa.672.0..sroa_idx, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @72, i64 noundef 40)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -1066,7 +1061,7 @@ bb.a:
   %i.r = alloca [32 x i8], align 8                ; 7 uses
   %i.s = alloca [24 x i8], align 8                ; 4 uses
   %.sroa.479.i = alloca [31 x i8], align 1        ; 4 uses
-  %i.t = alloca [32 x i8], align 8                ; 6 uses
+  %i.t = alloca [32 x i8], align 8                ; 5 uses
   %i.u = alloca [32 x i8], align 8                ; 6 uses
   %i.v = alloca [24 x i8], align 8                ; 4 uses
   %i.w = alloca [40 x i8], align 8                ; 11 uses
@@ -1469,9 +1464,7 @@ bb.am:                                            ; preds = %bb.ak
 
 bb.an:                                            ; preds = %bb.am
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !1824
-  %4 = getelementptr inbounds nuw i8, ptr %i.t, i64 1
-  store i8 2, ptr %4, align 1, !noalias !1824
-  store i8 0, ptr %i.t, align 8, !noalias !1824
+  store i16 512, ptr %i.t, align 8, !noalias !1824
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !1824
   store ptr %i.cw, ptr %i.r, align 8, !noalias !1824
   %.sroa.4168.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8
@@ -1874,9 +1867,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define internal void @_RNvYINtNtNtCsa5QsYiPB8Gl_5image6codecs3gif10GifDecoderINtNtNtCsj6eKBz9Db1c_4core2io6cursor6CursorRShEENtNtNtB9_2io7decoder12ImageDecoder11orientationB9_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([64 x i8]) align 8 captures(none) dereferenceable(64) initializes((0, 2)) %0, ptr noalias nofree readnone align 8 captures(none) %1) unnamed_addr #8 personality ptr @rust_eh_personality {
 bb.a:
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 255, ptr %0, align 8
   ret void
 }
 

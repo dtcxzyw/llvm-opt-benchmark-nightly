@@ -204,12 +204,13 @@ _ZN4ncnn3MatD2Ev.exit455:                         ; preds = %.thread1111
   %i.xt = and i64 %i.xs, -16
   %i.xu = call range(i64 1, 65) i64 @llvm.cttz.i64(i64 %.0258, i1 true)
   %i.xv = lshr i64 %i.xt, %i.xu
-  %.sroa.301906.52.vec.insert = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.xp, i64 1
+  %.sroa.301906.52.vec.insert = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.xp, i64 1
+  %.sroa.301903.48.vecblend = shufflevector <4 x i32> %.sroa.301906.52.vec.insert, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   br label %bb.fh
 
 bb.fh:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit455, %.thread1111
   %.sroa.471932.0 = phi i32 [ 1, %_ZN4ncnn3MatD2Ev.exit455 ], [ 0, %.thread1111 ]
-  %.sroa.301906.0 = phi <4 x i32> [ %.sroa.301906.52.vec.insert, %_ZN4ncnn3MatD2Ev.exit455 ], [ zeroinitializer, %.thread1111 ]
+  %.sroa.301906.0 = phi <4 x i32> [ %.sroa.301903.48.vecblend, %_ZN4ncnn3MatD2Ev.exit455 ], [ zeroinitializer, %.thread1111 ]
   %.sroa.521934.0 = phi i64 [ %i.xv, %_ZN4ncnn3MatD2Ev.exit455 ], [ 0, %.thread1111 ]
   %.sroa.181901.0 = phi i32 [ %.2261, %_ZN4ncnn3MatD2Ev.exit455 ], [ 0, %.thread1111 ]
   %.sroa.131900.0 = phi i64 [ %.0258, %_ZN4ncnn3MatD2Ev.exit455 ], [ 0, %.thread1111 ]
@@ -524,14 +525,15 @@ _ZN4ncnn3MatD2Ev.exit445:                         ; preds = %.thread1118
   %i.ado = and i64 %i.adn, -16
   %i.adp = call range(i64 1, 65) i64 @llvm.cttz.i64(i64 %.0, i1 true)
   %i.adq = lshr i64 %i.ado, %i.adp
-  %.sroa.30.52.vec.insert.a = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.adk, i64 1
+  %.sroa.30.52.vec.insert.a = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.adk, i64 1
+  %.sroa.30.48.vecblend = shufflevector <4 x i32> %.sroa.30.52.vec.insert.a, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   br label %bb.gf
 
 bb.gf:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit445, %.thread1118
   %.sroa.13.0 = phi i64 [ %.0, %_ZN4ncnn3MatD2Ev.exit445 ], [ 0, %.thread1118 ]
   %.sroa.521889.0 = phi i64 [ %i.adq, %_ZN4ncnn3MatD2Ev.exit445 ], [ 0, %.thread1118 ]
   %.sroa.47.0 = phi i32 [ 1, %_ZN4ncnn3MatD2Ev.exit445 ], [ 0, %.thread1118 ]
-  %.sroa.30.0 = phi <4 x i32> [ %.sroa.30.52.vec.insert.a, %_ZN4ncnn3MatD2Ev.exit445 ], [ zeroinitializer, %.thread1118 ]
+  %.sroa.30.0 = phi <4 x i32> [ %.sroa.30.48.vecblend, %_ZN4ncnn3MatD2Ev.exit445 ], [ zeroinitializer, %.thread1118 ]
   %.sroa.18.0 = phi i32 [ %.2, %_ZN4ncnn3MatD2Ev.exit445 ], [ 0, %.thread1118 ]
   br i1 %i.adh, label %_ZN4ncnn3MatD2Ev.exit443, label %bb.gg
 
@@ -934,12 +936,13 @@ _ZN4ncnn3MatD2Ev.exit413:                         ; preds = %.thread1000
   %i.re = and i64 %i.rd, -16
   %i.rf = call range(i64 1, 65) i64 @llvm.cttz.i64(i64 %.0242, i1 true)
   %i.rg = lshr i64 %i.re, %i.rf
-  %.sroa.301651.52.vec.insert = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.ra, i64 1
+  %.sroa.301651.52.vec.insert = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.ra, i64 1
+  %.sroa.301648.48.vecblend = shufflevector <4 x i32> %.sroa.301651.52.vec.insert, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   br label %bb.dm
 
 bb.dm:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit413, %.thread1000
   %.sroa.471677.0 = phi i32 [ 1, %_ZN4ncnn3MatD2Ev.exit413 ], [ 0, %.thread1000 ]
-  %.sroa.301651.0 = phi <4 x i32> [ %.sroa.301651.52.vec.insert, %_ZN4ncnn3MatD2Ev.exit413 ], [ zeroinitializer, %.thread1000 ]
+  %.sroa.301651.0 = phi <4 x i32> [ %.sroa.301648.48.vecblend, %_ZN4ncnn3MatD2Ev.exit413 ], [ zeroinitializer, %.thread1000 ]
   %.sroa.521679.0 = phi i64 [ %i.rg, %_ZN4ncnn3MatD2Ev.exit413 ], [ 0, %.thread1000 ]
   %.sroa.181646.0 = phi i32 [ %.2245, %_ZN4ncnn3MatD2Ev.exit413 ], [ 0, %.thread1000 ]
   %.sroa.131645.0 = phi i64 [ %.0242, %_ZN4ncnn3MatD2Ev.exit413 ], [ 0, %.thread1000 ]
@@ -1254,14 +1257,15 @@ _ZN4ncnn3MatD2Ev.exit403:                         ; preds = %.thread1007
   %i.wz = and i64 %i.wy, -16
   %i.xa = call range(i64 1, 65) i64 @llvm.cttz.i64(i64 %.0, i1 true)
   %i.xb = lshr i64 %i.wz, %i.xa
-  %.sroa.30.52.vec.insert.a = insertelement <4 x i32> <i32 1, i32 poison, i32 1, i32 1>, i32 %i.wv, i64 1
+  %.sroa.30.52.vec.insert.a = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %i.wv, i64 1
+  %.sroa.30.48.vecblend = shufflevector <4 x i32> %.sroa.30.52.vec.insert.a, <4 x i32> <i32 poison, i32 poison, i32 1, i32 1>, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   br label %bb.ek
 
 bb.ek:                                            ; preds = %_ZN4ncnn3MatD2Ev.exit403, %.thread1007
   %.sroa.13.0 = phi i64 [ %.0, %_ZN4ncnn3MatD2Ev.exit403 ], [ 0, %.thread1007 ]
   %.sroa.521634.0 = phi i64 [ %i.xb, %_ZN4ncnn3MatD2Ev.exit403 ], [ 0, %.thread1007 ]
   %.sroa.47.0 = phi i32 [ 1, %_ZN4ncnn3MatD2Ev.exit403 ], [ 0, %.thread1007 ]
-  %.sroa.30.0 = phi <4 x i32> [ %.sroa.30.52.vec.insert.a, %_ZN4ncnn3MatD2Ev.exit403 ], [ zeroinitializer, %.thread1007 ]
+  %.sroa.30.0 = phi <4 x i32> [ %.sroa.30.48.vecblend, %_ZN4ncnn3MatD2Ev.exit403 ], [ zeroinitializer, %.thread1007 ]
   %.sroa.18.0 = phi i32 [ %.2, %_ZN4ncnn3MatD2Ev.exit403 ], [ 0, %.thread1007 ]
   br i1 %i.ws, label %_ZN4ncnn3MatD2Ev.exit401, label %bb.el
 

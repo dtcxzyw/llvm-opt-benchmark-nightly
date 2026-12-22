@@ -202,7 +202,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsfG
 define void @_RNvCsfG1pxJcRFT5_4raft14default_logger(ptr dead_on_unwind noalias nofree noundef writable sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [72 x i8], align 8                ; 14 uses
+  %i.b = alloca [72 x i8], align 8                ; 12 uses
   %i.c = alloca [40 x i8], align 8                ; 8 uses
   %i.d = alloca [8 x i8], align 8                 ; 8 uses
   %i.e = load atomic i32, ptr getelementptr inbounds nuw (i8, ptr @_RNvNvCsfG1pxJcRFT5_4raft14default_logger18LOGGER_INITIALIZED, i64 32) acquire, align 8
@@ -261,15 +261,11 @@ bb.g:                                             ; preds = %bb.e
   %.sroa.513.sroa.6.0..sroa.513.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   store i64 %i.n, ptr %.sroa.513.sroa.6.0..sroa.513.0..sroa_idx.sroa_idx, align 8
   %.sroa.513.sroa.7.0..sroa.513.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store i32 58, ptr %.sroa.513.sroa.7.0..sroa.513.0..sroa_idx.sroa_idx, align 8
-  %.sroa.513.sroa.8.0..sroa.513.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 52
-  store i32 58, ptr %.sroa.513.sroa.8.0..sroa.513.0..sroa_idx.sroa_idx, align 4
+  store i64 249108103226, ptr %.sroa.513.sroa.7.0..sroa.513.0..sroa_idx.sroa_idx, align 8
   %.sroa.513.sroa.9.0..sroa.513.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 56
   store i8 1, ptr %.sroa.513.sroa.9.0..sroa.513.0..sroa_idx.sroa_idx, align 8
   %.sroa.614.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store i8 1, ptr %.sroa.614.0..sroa_idx, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 65
-  store i8 0, ptr %.sroa.7.0..sroa_idx, align 1
+  store i16 1, ptr %.sroa.614.0..sroa_idx, align 8
   %i.o = invoke fastcc { ptr, i64 } @_RNvMsf_NtNtCskKLDkoKarTP_4core3str4iterINtB5_13SplitInternalcE9next_backCsfG1pxJcRFT5_4raft(ptr noalias nofree noundef align 8 dereferenceable(72) %i.b)
           to label %bb.h unwind label %bb.c       ; 2 uses
 
@@ -672,10 +668,8 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 114
   store i8 0, ptr %i.c, align 2
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store i8 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 80
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 113
-  store i8 0, ptr %2, align 1
+  store i16 0, ptr %i.d, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.f, i8 0, i64 16, i1 false), !alias.scope !99

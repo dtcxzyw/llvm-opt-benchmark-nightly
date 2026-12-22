@@ -205,7 +205,7 @@ _RINvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB7_4IterNtNtNtCsileJQcQObtj_7hir_
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs0_NtNtNtCshzWfHUSfYae_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4IterNtNtNtCsileJQcQObtj_7hir_def3hir11format_args14FormatArgumentENCNvMNtNtNtB1t_10expr_store5lower11format_argsNtB2u_13ExprCollector24collect_format_args_impls_0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB3W_8for_each4callINtCsbq3eHDLgq0Z_8la_arena3IdxNtB1r_4ExprENCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB5O_3VecB4Z_E14extend_trustedBN_E0E0EB1t_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !2244 {
 bb.a:
-  %i.a = alloca [48 x i8], align 16               ; 7 uses
+  %i.a = alloca [48 x i8], align 16               ; 6 uses
   %i.b = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = load ptr, ptr %i.c, align 8, !nonnull !6, !noundef !6 ; 2 uses
@@ -226,7 +226,6 @@ bb.b:                                             ; preds = %bb.a
   %i.k = lshr exact i64 %i.j, 5
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 4
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 9
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b
@@ -237,8 +236,7 @@ bb.c:                                             ; preds = %bb.d, %bb.b
   %.val15.i = load i32, ptr %i.o, align 4, !noalias !2245, !noundef !6
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2246
   store i32 %.val15.i, ptr %i.l, align 4, !noalias !2246
-  store i8 1, ptr %i.m, align 8, !noalias !2246
-  store i8 0, ptr %2, align 1, !noalias !2246
+  store i16 1, ptr %i.m, align 8, !noalias !2246
   store i32 23, ptr %i.a, align 16, !noalias !2246
   %i.p = invoke noundef i32 @_RNvMs3_NtNtCsileJQcQObtj_7hir_def10expr_store5lowerNtB5_13ExprCollector20alloc_expr_desugared(ptr noalias nofree noundef nonnull align 8 dereferenceable(1120) %i.f, ptr noalias nofree noundef nonnull align 16 captures(address) dereferenceable(48) %i.a)
           to label %bb.d unwind label %bb.e, !noalias !2246
@@ -641,12 +639,13 @@ define internal fastcc void @_RNvMs_NtNtCsileJQcQObtj_7hir_def5attrs4docsNtB4_4D
   br label %bb.a
 
 bb.a:                                             ; preds = %.lr.ph, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit
+  %.sroa.1483.0 = phi i16 [ 1, %.lr.ph ], [ %.sroa.1483.1, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 2 uses
   %.lcssa4558 = phi i64 [ 0, %.lr.ph ], [ %.lcssa4556, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 3 uses
   %.sroa.3.054 = phi i32 [ %4, %.lr.ph ], [ %.sroa.3.1, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 3 uses
-  %.lcssa394853 = phi i64 [ 0, %.lr.ph ], [ %.lcssa3947, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 5 uses
+  %.lcssa394853 = phi i64 [ 0, %.lr.ph ], [ %.lcssa3947, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 3 uses
   %..i5152 = phi i64 [ %.promoted49, %.lr.ph ], [ %..i5071, %_RNvMs_NtCsbSS6DM8SDEO_5alloc3vecINtB4_3VechE15append_elementsCsileJQcQObtj_7hir_def.exit ] ; 3 uses
   %i.i = icmp ult i64 %2, %.lcssa4558
-  br i1 %i.i, label %_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i, label %.lr.ph.split.i.i
+  br i1 %i.i, label %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.i.i:                                 ; preds = %bb.a, %bb.e
   %i.j = phi i64 [ %i.y, %bb.e ], [ %.lcssa4558, %bb.a ] ; 5 uses
@@ -686,7 +685,7 @@ _RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i: ; preds = %._crit_edge
   %.merged.i.i.i = phi { i64, i64 } [ %i.p, %._crit_edge.i.i.i ], [ %i.n, %bb.b ] ; 2 uses
   %i.u = extractvalue { i64, i64 } %.merged.i.i.i, 0
   %i.v = trunc nuw i64 %i.u to i1
-  br i1 %i.v, label %bb.d, label %_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i
+  br i1 %i.v, label %bb.d, label %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i
 
 bb.d:                                             ; preds = %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i
   %i.w = extractvalue { i64, i64 } %.merged.i.i.i, 1 ; 3 uses
@@ -698,7 +697,7 @@ bb.d:                                             ; preds = %_RNvNtNtCshzWfHUSfY
   br i1 %or.cond.i.i.not, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.f, %bb.d
-  br i1 %.not12.i.i, label %_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i, label %.lr.ph.split.i.i
+  br i1 %.not12.i.i, label %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i, label %.lr.ph.split.i.i
 
 bb.f:                                             ; preds = %bb.d
   %i.aa = add i64 %i.j, %i.w                      ; 2 uses
@@ -707,11 +706,18 @@ bb.f:                                             ; preds = %bb.d
   %i.ac = icmp eq i8 %lhsc, 10
   br i1 %i.ac, label %_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i, label %bb.e
 
-_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i: ; preds = %bb.a, %bb.e, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i, %bb.f
-  %.lcssa4556 = phi i64 [ %i.y, %bb.f ], [ %.lcssa4558, %bb.a ], [ %2, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ %i.y, %bb.e ]
-  %.lcssa3947 = phi i64 [ %i.y, %bb.f ], [ %.lcssa394853, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ %.lcssa394853, %bb.e ], [ %.lcssa394853, %bb.a ]
-  %6 = phi i1 [ false, %bb.f ], [ true, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ true, %bb.e ], [ true, %bb.a ]
-  %.pn = phi i64 [ %i.aa, %bb.f ], [ %2, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ %2, %bb.e ], [ %2, %bb.a ]
+_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i: ; preds = %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i, %bb.e, %bb.a
+  %.lcssa4557 = phi i64 [ %.lcssa4558, %bb.a ], [ %2, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ %i.y, %bb.e ]
+  %.sroa.1483.65.insert.mask = and i16 %.sroa.1483.0, 255
+  %.sroa.1483.65.insert.insert = or disjoint i16 %.sroa.1483.65.insert.mask, 256
+  br label %_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i
+
+_RNvXs_NtNtCshzWfHUSfYae_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i: ; preds = %bb.f, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i
+  %.sroa.1483.1 = phi i16 [ %.sroa.1483.65.insert.insert, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i ], [ %.sroa.1483.0, %bb.f ]
+  %.lcssa4556 = phi i64 [ %.lcssa4557, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i ], [ %i.y, %bb.f ]
+  %.lcssa3947 = phi i64 [ %.lcssa394853, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i ], [ %i.y, %bb.f ]
+  %6 = phi i1 [ true, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i ], [ false, %bb.f ]
+  %.pn = phi i64 [ %2, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsileJQcQObtj_7hir_def.exit.i ], [ %i.aa, %bb.f ]
   %.sroa.4.1.i.ph = sub nuw i64 %.pn, %.lcssa394853 ; 3 uses
   %.sroa.0.1.i.ph = getelementptr inbounds nuw i8, ptr %1, i64 %.lcssa394853
   %i.ad = load i64, ptr %i.d, align 8, !noundef !6 ; 2 uses

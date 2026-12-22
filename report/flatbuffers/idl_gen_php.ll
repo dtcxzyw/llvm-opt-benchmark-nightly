@@ -202,23 +202,19 @@ declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #11
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN11flatbuffers3php12PhpGeneratorC2ERKNS_6ParserERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESC_(ptr noundef nonnull align 8 dereferenceable(128) %0, ptr noundef nonnull align 8 dereferenceable(1936) %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %3) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
   store ptr %i.a, ptr %4, align 8, !tbaa !12
-  store i8 92, ptr %i.a, align 8, !tbaa !13
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 1, ptr %i.b, align 8, !tbaa !20
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 17
-  store i8 0, ptr %7, align 1, !tbaa !13
+  store i16 92, ptr %i.a, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
   store ptr %i.c, ptr %5, align 8, !tbaa !12
-  store i8 92, ptr %i.c, align 8, !tbaa !13
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !20
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 17
-  store i8 0, ptr %8, align 1, !tbaa !13
+  store i16 92, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 6 uses
   store ptr %i.e, ptr %6, align 8, !tbaa !12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.e, ptr noundef nonnull align 1 dereferenceable(3) @.str.2, i64 3, i1 false)
@@ -621,11 +617,9 @@ _ZN11flatbuffers19StringToIntegerImplIlEEbPT_PKcib.exit.thread: ; preds = %bb.t,
 bb.u:                                             ; preds = %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.de, ptr %0, align 8, !tbaa !12
-  store i8 48, ptr %i.de, align 8, !tbaa !13
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.df, align 8, !tbaa !20
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %6, align 1, !tbaa !13
+  store i16 48, ptr %i.de, align 8
   br label %bb.y
 
 bb.v:                                             ; preds = %.thread

@@ -188,15 +188,13 @@ declare void @crypto_core_keccak1600_extract_bytes(ptr noundef, ptr noundef, i64
 ; Function Attrs: nounwind ssp uwtable
 define hidden noundef i32 @turboshake128_ref(ptr noundef %0, i64 noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #0 {
 bb.a:
-  %4 = alloca %struct.turboshake128_state_internal_, align 16 ; 9 uses
+  %4 = alloca %struct.turboshake128_state_internal_, align 16 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #4
   call void @crypto_core_keccak1600_init(ptr noundef nonnull %4) #4
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 224 ; 4 uses
-  store i64 0, ptr %5, align 16
-  %i.a = getelementptr inbounds nuw i8, ptr %4, i64 232
-  store i8 0, ptr %i.a, align 8
-  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 233
-  store i8 31, ptr %i.b, align 1
+  %i.a = getelementptr inbounds nuw i8, ptr %4, i64 224 ; 4 uses
+  store i64 0, ptr %i.a, align 16
+  %i.b = getelementptr inbounds nuw i8, ptr %4, i64 232
+  store i16 7936, ptr %i.b, align 8
   %.not30.i = icmp eq i64 %3, 0
   br i1 %.not30.i, label %turboshake128_ref_update.exit, label %.lr.ph.i
 
@@ -208,7 +206,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph.i
   call void @crypto_core_keccak1600_permute_12(ptr noundef nonnull %4) #4
-  store i64 0, ptr %5, align 16
+  store i64 0, ptr %i.a, align 16
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.i
@@ -218,9 +216,9 @@ bb.c:                                             ; preds = %bb.b, %.lr.ph.i
   %spec.select.i = call i64 @llvm.umin.i64(i64 %i.f, i64 %i.g) ; 3 uses
   %i.h = getelementptr i8, ptr %2, i64 %.02529.i
   call void @crypto_core_keccak1600_xor_bytes(ptr noundef nonnull %4, ptr noundef %i.h, i64 noundef %i.e, i64 noundef %spec.select.i) #4
-  %i.i = load i64, ptr %5, align 16
+  %i.i = load i64, ptr %i.a, align 16
   %i.j = add i64 %i.i, %spec.select.i             ; 2 uses
-  store i64 %i.j, ptr %5, align 16
+  store i64 %i.j, ptr %i.a, align 16
   %i.k = add i64 %spec.select.i, %.02529.i        ; 2 uses
   %i.l = icmp ult i64 %i.k, %3
   br i1 %i.l, label %.lr.ph.i, label %turboshake128_ref_update.exit, !llvm.loop !0

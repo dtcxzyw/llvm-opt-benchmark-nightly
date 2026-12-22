@@ -204,7 +204,7 @@ bb.a:
 define internal fastcc noundef nonnull align 8 ptr @_RNCINvXs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer13serializationINtB8_16TokenizerVisitorNtNtBc_6models12ModelWrapperNtNtBc_11normalizers17NormalizerWrapperNtNtBc_14pre_tokenizers19PreTokenizerWrapperNtNtBc_10processors20PostProcessorWrapperNtNtBc_8decoders14DecoderWrapperENtNtCsboAIIHEtPkY_10serde_core2de7Visitor9visit_mapINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB5i_4read7StrReadEE0Bc_(ptr noundef nonnull %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(80) %1) unnamed_addr #6 personality ptr @rust_eh_personality !guid !2434 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
   %i.e = alloca [16 x i8], align 8                ; 3 uses
@@ -219,12 +219,8 @@ bb.a:
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !2435
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2435
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 1610612768, ptr %2, align 8, !noalias !2435
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !2435
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !2435
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store i64 1610612768, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !2435
   store ptr %i.c, ptr %i.b, align 8, !noalias !2435
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @73, ptr %i.g, align 8, !noalias !2435
@@ -324,7 +320,7 @@ bb.n:                                             ; preds = %.body
 define internal fastcc noundef nonnull align 8 ptr @_RNCINvXs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer13serializationINtB8_16TokenizerVisitorNtNtBc_6models12ModelWrapperNtNtBc_11normalizers17NormalizerWrapperNtNtBc_14pre_tokenizers19PreTokenizerWrapperNtNtBc_10processors20PostProcessorWrapperNtNtBc_8decoders14DecoderWrapperENtNtCsboAIIHEtPkY_10serde_core2de7Visitor9visit_mapINtNtCs5PtHgSLqj5O_10serde_json2de9MapAccessNtNtB5i_4read7StrReadEEs0_0Bc_(ptr noundef nonnull %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(80) %1) unnamed_addr #6 personality ptr @rust_eh_personality !guid !2441 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [24 x i8], align 8                ; 4 uses
   %i.e = alloca [16 x i8], align 8                ; 3 uses
@@ -339,12 +335,8 @@ bb.a:
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !2442
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2442
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 1610612768, ptr %2, align 8, !noalias !2442
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !2442
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !2442
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store i64 1610612768, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !2442
   store ptr %i.c, ptr %i.b, align 8, !noalias !2442
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @73, ptr %i.g, align 8, !noalias !2442

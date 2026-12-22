@@ -205,45 +205,41 @@ define void @_RNvXs5_NtNtCsdftwklc2oBO_7similar4text11abstractioneNtB5_11Diffabl
 bb.a:
   %i.a = alloca [192 x i8], align 8               ; 7 uses
   %i.b = alloca [24 x i8], align 8                ; 9 uses
-  %i.c = alloca [192 x i8], align 8               ; 26 uses
+  %i.c = alloca [192 x i8], align 8               ; 24 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 176
-  store ptr %1, ptr %3, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 184
-  store i64 %2, ptr %i.d, align 8
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 176
+  store ptr %1, ptr %i.d, align 8
+  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 184
+  store i64 %2, ptr %.sroa.5.0..sroa_idx.a, align 8
   store i64 0, ptr %i.c, align 8
-  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i64 0, ptr %.sroa.5.0..sroa_idx.a, align 8
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  store i64 0, ptr %.sroa.7.0..sroa_idx, align 8
-  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 48
+  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 0, ptr %.sroa.9.0..sroa_idx.a, align 8
-  %.sroa.10.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  store i64 %2, ptr %.sroa.10.0..sroa_idx.a, align 8
-  %.sroa.11.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 64
-  store i32 0, ptr %.sroa.11.0..sroa_idx.a, align 8
-  %.sroa.11.sroa.4.0..sroa.11.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 68
-  store i32 0, ptr %.sroa.11.sroa.4.0..sroa.11.0..sroa_idx.sroa_idx, align 4
-  %.sroa.11.sroa.5.0..sroa.11.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  store i8 2, ptr %.sroa.11.sroa.5.0..sroa.11.0..sroa_idx.sroa_idx.a, align 8
-  %.sroa.12.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 76
-  store <4 x i8> <i8 1, i8 0, i8 4, i8 -1>, ptr %.sroa.12.0..sroa_idx.a, align 4
-  %.sroa.16.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 80
-  store i8 -1, ptr %.sroa.16.0..sroa_idx.a, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 88
-  store i64 0, ptr %i.e, align 8
-  %.sroa.53.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 104
+  %.sroa.10.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 32
+  store i64 0, ptr %.sroa.10.0..sroa_idx.a, align 8
+  %.sroa.11.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 48
+  store i64 0, ptr %.sroa.11.0..sroa_idx.a, align 8
+  %.sroa.11.sroa.4.0..sroa.11.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 56
+  store i64 %2, ptr %.sroa.11.sroa.4.0..sroa.11.0..sroa_idx.sroa_idx, align 8
+  %.sroa.11.sroa.5.0..sroa.11.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 64
+  store i64 0, ptr %.sroa.11.sroa.5.0..sroa.11.0..sroa_idx.sroa_idx.a, align 8
+  %.sroa.12.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 72
+  store i8 2, ptr %.sroa.12.0..sroa_idx.a, align 8
+  %.sroa.16.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 76
+  store <4 x i8> <i8 1, i8 0, i8 4, i8 -1>, ptr %.sroa.16.0..sroa_idx.a, align 4
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 80
+  store i8 -1, ptr %i.e, align 8
+  %.sroa.53.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 88
   store i64 0, ptr %.sroa.53.0..sroa_idx.a, align 8
-  %.sroa.75.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 120
+  %.sroa.75.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 104
   store i64 0, ptr %.sroa.75.0..sroa_idx.a, align 8
-  %.sroa.97.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 136
-  store i64 %2, ptr %.sroa.97.0..sroa_idx.a, align 8
-  %.sroa.108.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 144
+  %.sroa.97.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 120
+  store i64 0, ptr %.sroa.97.0..sroa_idx.a, align 8
+  %.sroa.108.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 136
   store i64 %2, ptr %.sroa.108.0..sroa_idx.a, align 8
-  %.sroa.119.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 152
-  store i32 0, ptr %.sroa.119.0..sroa_idx.a, align 8
-  %.sroa.119.sroa.4.0..sroa.119.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 156
-  store i32 0, ptr %.sroa.119.sroa.4.0..sroa.119.0..sroa_idx.sroa_idx, align 4
+  %.sroa.119.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 144
+  store i64 %2, ptr %.sroa.119.0..sroa_idx.a, align 8
+  %.sroa.119.sroa.4.0..sroa.119.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 152
+  store i64 0, ptr %.sroa.119.sroa.4.0..sroa.119.0..sroa_idx.sroa_idx, align 8
   %.sroa.119.sroa.5.0..sroa.119.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 160
   store i8 2, ptr %.sroa.119.sroa.5.0..sroa.119.0..sroa_idx.sroa_idx, align 8
   %.sroa.1210.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 164
@@ -390,15 +386,13 @@ define void @_RNvXs5_NtNtCsdftwklc2oBO_7similar4text11abstractioneNtB5_11Diffabl
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 9 uses
-  %i.c = alloca [24 x i8], align 8                ; 8 uses
+  %i.c = alloca [24 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store ptr %1, ptr %i.c, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 %2, ptr %3, align 8
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i8 -1, ptr %i.d, align 8
-  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 17
-  store i8 -1, ptr %i.e, align 1
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  store i64 %2, ptr %i.d, align 8
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  store i16 -1, ptr %i.e, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !11054)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !11055
   %i.f = call fastcc { ptr, i64 } @_RNvXs5_NtCs96hDHc8Uzvz_20unicode_segmentation4wordNtB5_11UWordBoundsNtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator4next(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c) #40, !noalias !11054 ; 2 uses

@@ -205,9 +205,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit:        ; preds = %bb.a
   store ptr %1, ptr %i.f, align 8, !tbaa !17
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.o, align 8, !tbaa !23
-  store i32 65536, ptr %i.l, align 8, !tbaa !19
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %6, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.l, align 8
   %i.p = tail call i32 @LZ4_compressBound(i32 noundef %3) #17
   %i.q = icmp slt i32 %4, %i.p
   %..i = zext i1 %i.q to i32
@@ -247,7 +245,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 define i32 @LZ4_compress_HC(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #1 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 13 uses
+  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 12 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.c, label %bb.b
 
@@ -278,9 +276,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i:      ; preds = %bb.b
   store ptr %0, ptr %i.g, align 8, !tbaa !17
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 262160
   store ptr %0, ptr %i.p, align 8, !tbaa !23
-  store i32 65536, ptr %i.m, align 8, !tbaa !19
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 262172
-  store i32 65536, ptr %5, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.m, align 8
   %i.q = tail call i32 @LZ4_compressBound(i32 noundef %2) #17
   %i.r = icmp slt i32 %3, %i.q
   %..i.i = zext i1 %i.r to i32
@@ -326,9 +322,7 @@ LZ4HC_init_internal.exit:                         ; preds = %bb.a
   store ptr %1, ptr %i.e, align 8, !tbaa !17
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.i, align 8, !tbaa !23
-  store i32 65536, ptr %i.g, align 8, !tbaa !19
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %6, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.g, align 8
   %i.j = icmp slt i32 %5, 1
   %i.k = tail call i32 @llvm.umin.i32(i32 %5, i32 12)
   %i.l = trunc nuw nsw i32 %i.k to i16
@@ -731,7 +725,7 @@ define i32 @LZ4_compressHC(ptr noundef %0, ptr noundef %1, i32 noundef %2) local
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = tail call i32 @LZ4_compressBound(i32 noundef %2) #17 ; 2 uses
-  %i.c = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 13 uses
+  %i.c = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 12 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %LZ4_compress_HC.exit, label %bb.b
 
@@ -758,9 +752,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i.i:    ; preds = %bb.b
   store ptr %0, ptr %i.h, align 8, !tbaa !17
   %i.m = getelementptr inbounds nuw i8, ptr %i.c, i64 262160
   store ptr %0, ptr %i.m, align 8, !tbaa !23
-  store i32 65536, ptr %i.j, align 8, !tbaa !19
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 262172
-  store i32 65536, ptr %3, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.j, align 8
   %i.n = tail call i32 @LZ4_compressBound(i32 noundef %2) #17
   %i.o = icmp slt i32 %i.b, %i.n
   %..i.i.i = zext i1 %i.o to i32
@@ -782,7 +774,7 @@ LZ4_compress_HC.exit:                             ; preds = %bb.a, %LZ4_compress
 define i32 @LZ4_compressHC_limitedOutput(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #1 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 13 uses
+  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 12 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %LZ4_compress_HC.exit, label %bb.b
 
@@ -809,9 +801,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i.i:    ; preds = %bb.b
   store ptr %0, ptr %i.g, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 262160
   store ptr %0, ptr %i.l, align 8, !tbaa !23
-  store i32 65536, ptr %i.i, align 8, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 262172
-  store i32 65536, ptr %4, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.i, align 8
   %i.m = tail call i32 @LZ4_compressBound(i32 noundef %2) #17
   %i.n = icmp slt i32 %3, %i.m
   %..i.i.i = zext i1 %i.n to i32
@@ -834,7 +824,7 @@ define i32 @LZ4_compressHC2(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = tail call i32 @LZ4_compressBound(i32 noundef %2) #17 ; 2 uses
-  %i.c = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 13 uses
+  %i.c = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 12 uses
   %i.d = icmp eq ptr %i.c, null
   br i1 %i.d, label %LZ4_compress_HC.exit, label %bb.b
 
@@ -865,9 +855,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i.i:    ; preds = %bb.b
   store ptr %0, ptr %i.h, align 8, !tbaa !17
   %i.q = getelementptr inbounds nuw i8, ptr %i.c, i64 262160
   store ptr %0, ptr %i.q, align 8, !tbaa !23
-  store i32 65536, ptr %i.n, align 8, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 262172
-  store i32 65536, ptr %4, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.n, align 8
   %i.r = tail call i32 @LZ4_compressBound(i32 noundef %2) #17
   %i.s = icmp slt i32 %i.b, %i.r
   %..i.i.i = zext i1 %i.s to i32
@@ -889,7 +877,7 @@ LZ4_compress_HC.exit:                             ; preds = %bb.a, %LZ4_compress
 define i32 @LZ4_compressHC2_limitedOutput(ptr noundef %0, ptr noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #1 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 13 uses
+  %i.b = tail call noalias dereferenceable_or_null(262200) ptr @malloc(i64 noundef 262200) #18 ; 12 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %LZ4_compress_HC.exit, label %bb.b
 
@@ -920,9 +908,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i.i:    ; preds = %bb.b
   store ptr %0, ptr %i.g, align 8, !tbaa !17
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 262160
   store ptr %0, ptr %i.p, align 8, !tbaa !23
-  store i32 65536, ptr %i.m, align 8, !tbaa !19
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 262172
-  store i32 65536, ptr %5, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.m, align 8
   %i.q = tail call i32 @LZ4_compressBound(i32 noundef %2) #17
   %i.r = icmp slt i32 %3, %i.q
   %..i.i.i = zext i1 %i.r to i32
@@ -969,9 +955,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i:      ; preds = %bb.a
   store ptr %1, ptr %i.g, align 8, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.l, align 8, !tbaa !23
-  store i32 65536, ptr %i.i, align 8, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %4, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.i, align 8
   %i.m = tail call i32 @LZ4_compressBound(i32 noundef %3) #17
   %i.n = icmp slt i32 %i.b, %i.m
   %..i.i = zext i1 %i.n to i32
@@ -1012,9 +996,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i:      ; preds = %bb.a
   store ptr %1, ptr %i.f, align 8, !tbaa !17
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.k, align 8, !tbaa !23
-  store i32 65536, ptr %i.h, align 8, !tbaa !19
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %5, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.h, align 8
   %i.l = tail call i32 @LZ4_compressBound(i32 noundef %3) #17
   %i.m = icmp slt i32 %4, %i.l
   %..i.i = zext i1 %i.m to i32
@@ -1060,9 +1042,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i:      ; preds = %bb.a
   store ptr %1, ptr %i.g, align 8, !tbaa !17
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.p, align 8, !tbaa !23
-  store i32 65536, ptr %i.m, align 8, !tbaa !19
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %5, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.m, align 8
   %i.q = tail call i32 @LZ4_compressBound(i32 noundef %3) #17
   %i.r = icmp slt i32 %i.b, %i.q
   %..i.i = zext i1 %i.r to i32
@@ -1107,9 +1087,7 @@ LZ4_compress_HC_extStateHC_fastReset.exit.i:      ; preds = %bb.a
   store ptr %1, ptr %i.f, align 8, !tbaa !17
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.o, align 8, !tbaa !23
-  store i32 65536, ptr %i.l, align 8, !tbaa !19
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %6, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.l, align 8
   %i.p = tail call i32 @LZ4_compressBound(i32 noundef %3) #17
   %i.q = icmp slt i32 %4, %i.p
   %..i.i = zext i1 %i.q to i32
@@ -1180,9 +1158,7 @@ LZ4HC_init_internal.exit:                         ; preds = %bb.a
   store ptr %1, ptr %i.e, align 8, !tbaa !17
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 262160
   store ptr %1, ptr %i.i, align 8, !tbaa !23
-  store i32 65536, ptr %i.g, align 8, !tbaa !19
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 262172
-  store i32 65536, ptr %2, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.g, align 8
   br label %LZ4_initStreamHC.exit.thread
 
 LZ4_initStreamHC.exit.thread:                     ; preds = %bb.a, %LZ4HC_init_internal.exit
@@ -1193,7 +1169,7 @@ LZ4_initStreamHC.exit.thread:                     ; preds = %bb.a, %LZ4HC_init_i
 ; Function Attrs: mustprogress nofree nounwind willreturn memory(write, argmem: none, inaccessiblemem: readwrite, target_mem: none) uwtable
 define noalias noundef ptr @LZ4_createHC(ptr noundef %0) local_unnamed_addr #8 {
 bb.a:
-  %i.a = tail call noalias dereferenceable_or_null(262200) ptr @calloc(i64 noundef 1, i64 noundef 262200) #19 ; 9 uses
+  %i.a = tail call noalias dereferenceable_or_null(262200) ptr @calloc(i64 noundef 1, i64 noundef 262200) #19 ; 8 uses
   %i.b = icmp eq ptr %i.a, null
   br i1 %i.b, label %LZ4_createStreamHC.exit.thread, label %LZ4HC_init_internal.exit
 
@@ -1209,9 +1185,7 @@ LZ4HC_init_internal.exit:                         ; preds = %bb.a
   store ptr %0, ptr %i.f, align 8, !tbaa !17
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 262160
   store ptr %0, ptr %i.h, align 8, !tbaa !23
-  store i32 65536, ptr %i.d, align 8, !tbaa !19
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 262172
-  store i32 65536, ptr %1, align 4, !tbaa !24
+  store i64 281474976776192, ptr %i.d, align 8
   br label %LZ4_createStreamHC.exit.thread
 
 LZ4_createStreamHC.exit.thread:                   ; preds = %bb.a, %LZ4HC_init_internal.exit

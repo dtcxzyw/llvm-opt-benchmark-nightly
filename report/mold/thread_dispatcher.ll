@@ -205,13 +205,11 @@ bb.a:
   store ptr null, ptr %i.y, align 8, !tbaa !143
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 124
-  store i8 1, ptr %i.aa, align 4, !tbaa !144
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 144
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ab, i8 0, i64 16, i1 false), !tbaa !83
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 176
-  store i64 8, ptr %i.ac, align 8, !tbaa !145
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 125
-  store i8 4, ptr %3, align 1, !tbaa !146
+  store i64 8, ptr %i.ac, align 8, !tbaa !144
+  store i16 1025, ptr %i.aa, align 4
   tail call void @_ZN3tbb6detail2r110initializeERNS0_2d118task_group_contextE(ptr noundef nonnull align 8 dereferenceable(128) %i.z)
   %i.ad = load ptr, ptr @__itt_sync_create_ptr__3_0, align 8, !tbaa !86 ; 2 uses
   %.not = icmp eq ptr %i.ad, null
@@ -220,8 +218,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.ae = load ptr, ptr %i.s, align 8, !tbaa !141
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 40
-  %i.ag = load ptr, ptr @_ZN3tbb6detail2r118SyncType_SchedulerE, align 8, !tbaa !148
-  %i.ah = load ptr, ptr @_ZN3tbb6detail2r120SyncObj_ContextsListE, align 8, !tbaa !148
+  %i.ag = load ptr, ptr @_ZN3tbb6detail2r118SyncType_SchedulerE, align 8, !tbaa !146
+  %i.ah = load ptr, ptr @_ZN3tbb6detail2r120SyncObj_ContextsListE, align 8, !tbaa !146
   invoke void %i.ad(ptr noundef nonnull %i.af, ptr noundef %i.ag, ptr noundef %i.ah, i32 noundef 2)
           to label %bb.c unwind label %bb.d
 
@@ -282,8 +280,8 @@ declare void @llvm.x86.sse2.pause() #11
 define linkonce_odr hidden noundef zeroext i1 @_ZNK3tbb6detail2d118delegated_functionIZNS1_8rw_mutex4lockEvEUlvE_EclEv(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #5 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !150, !nonnull !48, !align !117
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !152
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !148, !nonnull !48, !align !117
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !150
   %i.d = load atomic i64, ptr %i.c monotonic, align 8
   %i.e = and i64 %i.d, -3
   %.not.i = icmp eq i64 %i.e, 0
@@ -381,7 +379,7 @@ bb.e:                                             ; preds = %bb.b, %bb.d
   call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1
   %prol.iter.cmp.not = icmp eq i32 %prol.iter, 0
-  br i1 %prol.iter.cmp.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i, label %.lr.ph.i.i.i.prol, !llvm.loop !153
+  br i1 %prol.iter.cmp.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i, label %.lr.ph.i.i.i.prol, !llvm.loop !151
 
 _ZN3tbb6detail2d013machine_pauseEi.exit.i.i:      ; preds = %.lr.ph.i.i.i.prol
   %i.k = load atomic i64, ptr %0 monotonic, align 8
@@ -395,7 +393,7 @@ _ZN3tbb6detail2d013machine_pauseEi.exit.i.i:      ; preds = %.lr.ph.i.i.i.prol
   call void @llvm.x86.sse2.pause()
   %prol.iter.next.1 = add i32 %prol.iter.1, 1     ; 2 uses
   %prol.iter.cmp.1.not = icmp eq i32 %prol.iter.next.1, 2
-  br i1 %prol.iter.cmp.1.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.1, label %.lr.ph.i.i.i.prol.1, !llvm.loop !153
+  br i1 %prol.iter.cmp.1.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.1, label %.lr.ph.i.i.i.prol.1, !llvm.loop !151
 
 _ZN3tbb6detail2d013machine_pauseEi.exit.i.i.1:    ; preds = %.lr.ph.i.i.i.prol.1
   %i.n = load atomic i64, ptr %0 monotonic, align 8
@@ -409,7 +407,7 @@ _ZN3tbb6detail2d013machine_pauseEi.exit.i.i.1:    ; preds = %.lr.ph.i.i.i.prol.1
   call void @llvm.x86.sse2.pause()
   %prol.iter.next.2 = add i32 %prol.iter.2, 1     ; 2 uses
   %prol.iter.cmp.2.not = icmp eq i32 %prol.iter.next.2, 4
-  br i1 %prol.iter.cmp.2.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.2, label %.lr.ph.i.i.i.prol.2, !llvm.loop !153
+  br i1 %prol.iter.cmp.2.not, label %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.2, label %.lr.ph.i.i.i.prol.2, !llvm.loop !151
 
 _ZN3tbb6detail2d013machine_pauseEi.exit.i.i.2:    ; preds = %.lr.ph.i.i.i.prol.2
   %i.q = load atomic i64, ptr %0 monotonic, align 8
@@ -470,7 +468,7 @@ _ZN3tbb6detail2d013machine_pauseEi.exit.i.i.4:    ; preds = %.lr.ph.i.i.i.4
   %i.af = add nuw nsw i32 %.020.i.i, 1
   %i.ag = icmp samesign ugt i32 %.020.i.i, 62
   %.not11.i.i = select i1 %.not.i13.i.i, i1 true, i1 %i.ag
-  br i1 %.not11.i.i, label %_ZN3tbb6detail2d021timed_spin_wait_untilIZNS0_2d18rw_mutex11lock_sharedEvEUlvE_EEbT_.exit.i, label %.lr.ph.i.i, !llvm.loop !154
+  br i1 %.not11.i.i, label %_ZN3tbb6detail2d021timed_spin_wait_untilIZNS0_2d18rw_mutex11lock_sharedEvEUlvE_EEbT_.exit.i, label %.lr.ph.i.i, !llvm.loop !152
 
 _ZN3tbb6detail2d021timed_spin_wait_untilIZNS0_2d18rw_mutex11lock_sharedEvEUlvE_EEbT_.exit.i: ; preds = %.lr.ph.i.i
   br i1 %.not.i13.i.i, label %_ZN3tbb6detail2d124adaptive_wait_on_addressIZNS1_8rw_mutex11lock_sharedEvEUlvE_EEvPvT_m.exit, label %bb.f
@@ -486,7 +484,7 @@ bb.f:                                             ; preds = %_ZN3tbb6detail2d021
 _ZN3tbb6detail2d124adaptive_wait_on_addressIZNS1_8rw_mutex11lock_sharedEvEUlvE_EEvPvT_m.exit: ; preds = %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i, %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.1, %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.2, %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.3, %bb.e, %_ZN3tbb6detail2d013machine_pauseEi.exit.i.i.4, %_ZN3tbb6detail2d021timed_spin_wait_untilIZNS0_2d18rw_mutex11lock_sharedEvEUlvE_EEbT_.exit.i, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #11
-  br label %bb.b, !llvm.loop !155
+  br label %bb.b, !llvm.loop !153
 
 _ZN3tbb6detail2d18rw_mutex15try_lock_sharedEv.exit: ; preds = %bb.c
   ret void
@@ -502,11 +500,11 @@ bb.a:
 define linkonce_odr hidden noundef zeroext i1 @_ZNK3tbb6detail2d118delegated_functionIZNS1_8rw_mutex11lock_sharedEvEUlvE_EclEv(ptr noundef nonnull align 8 dereferenceable(16) %0) unnamed_addr #5 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !157, !nonnull !48, !align !117 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !160
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !155, !nonnull !48, !align !117 ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !158
   %i.d = load atomic i64, ptr %i.c monotonic, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !161, !nonnull !48, !align !117
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !159, !nonnull !48, !align !117
   %i.g = load i64, ptr %i.f, align 8, !tbaa !119
   %i.h = and i64 %i.g, %i.d
   %.not.i = icmp eq i64 %i.h, 0
@@ -686,22 +684,20 @@ attributes #16 = { builtin nounwind }
 !141 = !{!115, !102, i64 88}
 !142 = !{!115, !103, i64 96}
 !143 = !{!115, !21, i64 104}
-!144 = !{!114, !104, i64 12}
-!145 = !{!114, !113, i64 64}
-!146 = !{!13, !13, i64 0}
-!147 = !{!"p1 omnipotent char", !21, i64 0}
-!148 = !{!147, !147, i64 0}
-!149 = !{!"_ZTSN3tbb6detail2d118delegated_functionIZNS1_8rw_mutex4lockEvEUlvE_EE", !118, i64 0, !21, i64 8}
-!150 = !{!149, !21, i64 8}
-!151 = !{!"_ZTSZN3tbb6detail2d18rw_mutex4lockEvEUlvE_", !90, i64 0}
-!152 = !{!151, !90, i64 0}
-!153 = distinct !{!153, !85}
-!154 = distinct !{!154, !82}
-!155 = distinct !{!155, !82}
-!156 = !{!"_ZTSN3tbb6detail2d118delegated_functionIZNS1_8rw_mutex11lock_sharedEvEUlvE_EE", !118, i64 0, !21, i64 8}
-!157 = !{!156, !21, i64 8}
-!158 = !{!"p1 long", !21, i64 0}
-!159 = !{!"_ZTSZN3tbb6detail2d18rw_mutex11lock_sharedEvEUlvE_", !90, i64 0, !158, i64 8}
-!160 = !{!159, !90, i64 0}
-!161 = !{!159, !158, i64 8}
+!144 = !{!114, !113, i64 64}
+!145 = !{!"p1 omnipotent char", !21, i64 0}
+!146 = !{!145, !145, i64 0}
+!147 = !{!"_ZTSN3tbb6detail2d118delegated_functionIZNS1_8rw_mutex4lockEvEUlvE_EE", !118, i64 0, !21, i64 8}
+!148 = !{!147, !21, i64 8}
+!149 = !{!"_ZTSZN3tbb6detail2d18rw_mutex4lockEvEUlvE_", !90, i64 0}
+!150 = !{!149, !90, i64 0}
+!151 = distinct !{!151, !85}
+!152 = distinct !{!152, !82}
+!153 = distinct !{!153, !82}
+!154 = !{!"_ZTSN3tbb6detail2d118delegated_functionIZNS1_8rw_mutex11lock_sharedEvEUlvE_EE", !118, i64 0, !21, i64 8}
+!155 = !{!154, !21, i64 8}
+!156 = !{!"p1 long", !21, i64 0}
+!157 = !{!"_ZTSZN3tbb6detail2d18rw_mutex11lock_sharedEvEUlvE_", !90, i64 0, !156, i64 8}
+!158 = !{!157, !90, i64 0}
+!159 = !{!157, !156, i64 8}
 end_hunk_0

@@ -204,9 +204,7 @@ _RNCINvNvMsg_NtNtNtCs3oUPovFnLWP_4core4iter8adapters7flattenINtBa_13FlattenCompa
   br i1 %.not14.i.i.i, label %.thread101, label %.lr.ph.i.i.i
 
 bb.d:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
-  store i8 1, ptr %0, align 8
+  store i16 1, ptr %0, align 8
   br label %bb.z
 
 .thread97.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph, %bb.o, %bb.u, %.thread101
@@ -262,9 +260,7 @@ bb.g:                                             ; preds = %bb.e
   br label %.thread101
 
 bb.h:                                             ; preds = %bb.e
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 3, ptr %4, align 1
-  store i8 1, ptr %0, align 8
+  store i16 769, ptr %0, align 8
   br label %bb.z
 
 bb.i:                                             ; preds = %.thread101
@@ -667,9 +663,7 @@ scalar.ph.preheader:                              ; preds = %.preheader, %middle
   br label %scalar.ph
 
 bb.c:                                             ; preds = %bb.a
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %7, align 1
-  store i8 1, ptr %0, align 8
+  store i16 1, ptr %0, align 8
   br label %bb.m
 
 bb.d:                                             ; preds = %bb.b
@@ -747,9 +741,7 @@ _RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
   br i1 %i.aj, label %_RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit.thread, label %_RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit
 
 bb.f:                                             ; preds = %bb.d
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %8, align 1
-  store i8 1, ptr %0, align 8
+  store i16 257, ptr %0, align 8
   br label %bb.m
 
 _RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit: ; preds = %_RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit.prol.loopexit, %_RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit
@@ -813,9 +805,7 @@ _RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit
   br i1 %i.bs, label %_RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit.thread34, label %_RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit.thread
 
 _RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit.thread34: ; preds = %bb.g, %_RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %9, align 1
-  store i8 1, ptr %0, align 8
+  store i16 257, ptr %0, align 8
   br label %bb.m
 
 _RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit.thread: ; preds = %bb.e, %bb.h, %_RNvXs3_NtNtNtCs3oUPovFnLWP_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4iter4IterjEIBX_dEEINtB5_7ZipImplBW_B1o_E4nextCs8lmMd0ZksV9_6statrs.exit.thread, %_RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit, %_RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterjENtNtNtNtBb_4iter6traits8iterator8Iterator4foldjNCINvXsM_NtBW_5accumjINtB1M_3SumRjE3sumBF_E0ECs8lmMd0ZksV9_6statrs.exit
@@ -863,9 +853,7 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtCs8lmMd0ZksV9_6statrs12distr
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.i
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 2, ptr %10, align 1
-  store i8 1, ptr %0, align 8
+  store i16 513, ptr %0, align 8
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.c, %bb.f, %_RNvXs4_NtCs3u8M9drud7n_6approx11relative_eqdNtB5_10RelativeEq11relative_eq.exit.thread34, %bb.l, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultNtNtNtCs8lmMd0ZksV9_6statrs12distribution11chi_squared10ChiSquaredNtNtBL_5gamma10GammaErrorE6expectBN_.exit

@@ -51,22 +51,19 @@ $_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = comdat any
 ; Function Attrs: mustprogress norecurse uwtable
 define dso_local noundef i32 @main() local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #6, !noalias !18 ; 9 uses
-  %0 = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 5 uses
-  store i32 1, ptr %0, align 8, !tbaa !20, !noalias !21
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 2 uses
-  store i32 1, ptr %i.b, align 4, !tbaa !22, !noalias !21
-  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceIiSaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.a, align 8, !tbaa !10, !noalias !21
+  %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #6, !noalias !18 ; 8 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 5 uses
+  store i64 4294967297, ptr %i.b, align 8, !noalias !19
+  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceIiSaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.a, align 8, !tbaa !10, !noalias !19
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 123, ptr %i.c, align 8, !tbaa !11, !noalias !21
-  %i.d = load atomic i64, ptr %0 acquire, align 8 ; 2 uses
+  store i32 123, ptr %i.c, align 8, !tbaa !11, !noalias !19
+  %i.d = load atomic i64, ptr %i.b acquire, align 8 ; 2 uses
   %i.e = icmp eq i64 %i.d, 4294967297
   %i.f = trunc i64 %i.d to i32                    ; 2 uses
   br i1 %i.e, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  store i32 0, ptr %0, align 8, !tbaa !20
-  store i32 0, ptr %i.b, align 4, !tbaa !22
+  store i64 0, ptr %i.b, align 8
   %i.g = load ptr, ptr %i.a, align 8, !tbaa !10
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.i = load ptr, ptr %i.h, align 8
@@ -84,17 +81,17 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.n = add nsw i32 %i.f, -1
-  store i32 %i.n, ptr %0, align 8, !tbaa !11
+  store i32 %i.n, ptr %i.b, align 8, !tbaa !11
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i.i.i
 
 bb.e:                                             ; preds = %bb.c
-  %i.o = atomicrmw volatile add ptr %0, i32 -1 acq_rel, align 4
+  %i.o = atomicrmw volatile add ptr %i.b, i32 -1 acq_rel, align 4
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i.i.i
 
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.e, %bb.d
   %.0.i.i.i.i.i.i.i.i.i.i.i = phi i32 [ %i.f, %bb.d ], [ %i.o, %bb.e ]
   %i.p = icmp eq i32 %.0.i.i.i.i.i.i.i.i.i.i.i, 1
-  br i1 %i.p, label %bb.f, label %_ZZN3pro2v46detail9conv_metaINS0_5proxyI13DefaultFacadeEENS1_16destroy_dispatchEDoFvvEEC1ISt10shared_ptrIiEEESt15in_place_type_tIT_EENUlRS5_E_8__invokeESF_.exit, !prof !23
+  br i1 %i.p, label %bb.f, label %_ZZN3pro2v46detail9conv_metaINS0_5proxyI13DefaultFacadeEENS1_16destroy_dispatchEDoFvvEEC1ISt10shared_ptrIiEEESt15in_place_type_tIT_EENUlRS5_E_8__invokeESF_.exit, !prof !20
 
 bb.f:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i.i.i.i
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.a) #7
@@ -112,7 +109,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !10
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !24
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !21
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !12
   %.not.i = icmp eq i8 %i.e, 0
@@ -137,7 +134,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !10
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !24
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !21
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -182,7 +179,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !28   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !25   ; 3 uses
   %i.e = icmp eq ptr %i.d, @_ZTSSt19_Sp_make_shared_tag
   br i1 %i.e, label %_ZNKSt9type_infoeqERKS_.exit.thread, label %bb.c
 
@@ -244,14 +241,11 @@ attributes #8 = { builtin nounwind }
 !16 = distinct !{!16, !15, !"_ZSt18__allocate_guardedISaISt23_Sp_counted_ptr_inplaceIiSaIvELN9__gnu_cxx12_Lock_policyE2EEEESt15__allocated_ptrIT_ERS7_: argument 0"}
 !17 = distinct !{null, null, null, null, null, null, null, null, null, null, null, null, null, null}
 !18 = !{!16, !14}
-!19 = !{!"_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !6, i64 8, !6, i64 12}
-!20 = !{!19, !6, i64 8}
-!21 = !{!14}
-!22 = !{!19, !6, i64 12}
-!23 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!24 = distinct !{null}
-!25 = !{!"any pointer", !5, i64 0}
-!26 = !{!"p1 omnipotent char", !25, i64 0}
-!27 = !{!"_ZTSSt9type_info", !26, i64 8}
-!28 = !{!27, !26, i64 8}
+!19 = !{!14}
+!20 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!21 = distinct !{null}
+!22 = !{!"any pointer", !5, i64 0}
+!23 = !{!"p1 omnipotent char", !22, i64 0}
+!24 = !{!"_ZTSSt9type_info", !23, i64 8}
+!25 = !{!24, !23, i64 8}
 end_hunk_0

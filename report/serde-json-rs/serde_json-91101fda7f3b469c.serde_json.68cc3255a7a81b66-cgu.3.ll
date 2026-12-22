@@ -204,8 +204,8 @@ bb.a:
   %i.k = alloca [24 x i8], align 8                ; 7 uses
   %i.l = alloca [16 x i8], align 8                ; 4 uses
   %i.m = alloca [16 x i8], align 8                ; 4 uses
-  %i.n = alloca [24 x i8], align 8                ; 5 uses
-  %i.o = alloca [24 x i8], align 8                ; 5 uses
+  %i.n = alloca [24 x i8], align 8                ; 4 uses
+  %i.o = alloca [24 x i8], align 8                ; 4 uses
   %i.p = alloca [24 x i8], align 8                ; 4 uses
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !720)
@@ -482,18 +482,14 @@ bb.ae:                                            ; preds = %bb.al, %.thread26, 
 
 _RNvMs3_NtCs8ZPNfZ0ciAA_10serde_json2deINtB5_12DeserializerNtNtB7_4read7StrReadE11parse_identB7_.exit30: ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
-  %2 = getelementptr inbounds nuw i8, ptr %i.o, i64 1
-  store i8 1, ptr %2, align 1
-  store i8 0, ptr %i.o, align 8
+  store i16 256, ptr %i.o, align 8
   %i.cd = call noundef nonnull align 8 ptr @_RNvXs6_NtCs8ZPNfZ0ciAA_10serde_json5errorNtB5_5ErrorNtNtCsdnjrqM8ey3e_10serde_core2de5Error12invalid_type(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.o, ptr noundef nonnull %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @0)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   br label %bb.ae
 
 _RNvMs3_NtCs8ZPNfZ0ciAA_10serde_json2deINtB5_12DeserializerNtNtB7_4read7StrReadE11parse_identB7_.exit38: ; preds = %bb.y
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
-  %3 = getelementptr inbounds nuw i8, ptr %i.n, i64 1
-  store i8 0, ptr %3, align 1
-  store i8 0, ptr %i.n, align 8
+  store i16 0, ptr %i.n, align 8
   %i.ce = call noundef nonnull align 8 ptr @_RNvXs6_NtCs8ZPNfZ0ciAA_10serde_json5errorNtB5_5ErrorNtNtCsdnjrqM8ey3e_10serde_core2de5Error12invalid_type(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.n, ptr noundef nonnull %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @0)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   br label %bb.ae

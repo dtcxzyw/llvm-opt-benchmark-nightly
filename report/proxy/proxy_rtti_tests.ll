@@ -202,7 +202,7 @@ _ZN3pro2v45proxyIN23proxy_rtti_tests_detail10TestFacadeEED2EvQooeqsrT_15destruct
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN49ProxyRttiTests_TestIndirectCast_Move_Succeed_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 7 uses
+  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 6 uses
   %2 = alloca %"class.std::optional.113", align 8 ; 9 uses
   %3 = alloca %"class.std::vector", align 8       ; 11 uses
   %4 = alloca %"class.pro::v4::proxy", align 8    ; 11 uses
@@ -286,10 +286,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
   store i8 0, ptr %i.q, align 8, !tbaa !67, !noalias !118
   call void @llvm.lifetime.start.p0(ptr nonnull %1), !noalias !118
   store ptr @_ZTISt6vectorIiSaIiEE, ptr %1, align 8, !noalias !118
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 0, ptr %.sroa.4.0..sroa_idx, align 8, !noalias !118
-  %.sroa.5105.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 0, ptr %.sroa.5105.0..sroa_idx, align 1, !noalias !118
+  %.sroa.5105.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 0, ptr %.sroa.5105.0..sroa_idx, align 8, !noalias !118
   %.sroa.7107.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %2, ptr %.sroa.7107.0..sroa_idx, align 8, !noalias !118
   invoke void @_ZN3pro2v46detail18reinterpret_invokeINS1_13allocated_ptrISt6vectorIiSaIiEESaIvEEEN23proxy_rtti_tests_detail10TestFacadeELb0ELNS1_14qualifier_typeE2ENS1_19proxy_cast_dispatchEvJNS1_18proxy_cast_contextEEEET4_NS1_20add_qualifier_traitsINSt11conditionalIXT1_ENS0_5proxyIT0_EENS0_23proxy_indirect_accessorISI_EEE4typeEXT2_EE4typeEDpOT5_(ptr noundef nonnull align 1 dereferenceable(1) %4, ptr noundef nonnull align 8 dereferenceable(24) %1)
@@ -692,7 +690,7 @@ bb.au:                                            ; preds = %.body27
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN46ProxyRttiTests_TestIndirectCast_Move_Fail_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 7 uses
+  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 6 uses
   %2 = alloca %"class.std::optional.162", align 8 ; 9 uses
   %3 = alloca %"class.pro::v4::proxy", align 8    ; 10 uses
   %4 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
@@ -727,10 +725,8 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %bb.a
   store i8 0, ptr %i.g, align 8, !tbaa !134, !noalias !132
   call void @llvm.lifetime.start.p0(ptr nonnull %1), !noalias !132
   store ptr @_ZTISt6vectorIdSaIdEE, ptr %1, align 8, !noalias !132
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 0, ptr %.sroa.4.0..sroa_idx, align 8, !noalias !132
-  %.sroa.561.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 0, ptr %.sroa.561.0..sroa_idx, align 1, !noalias !132
+  %.sroa.561.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 0, ptr %.sroa.561.0..sroa_idx, align 8, !noalias !132
   %.sroa.763.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   store ptr %2, ptr %.sroa.763.0..sroa_idx, align 8, !noalias !132
   invoke void @_ZN3pro2v46detail18reinterpret_invokeINS1_13allocated_ptrISt6vectorIiSaIiEESaIvEEEN23proxy_rtti_tests_detail10TestFacadeELb0ELNS1_14qualifier_typeE2ENS1_19proxy_cast_dispatchEvJNS1_18proxy_cast_contextEEEET4_NS1_20add_qualifier_traitsINSt11conditionalIXT1_ENS0_5proxyIT0_EENS0_23proxy_indirect_accessorISI_EEE4typeEXT2_EE4typeEDpOT5_(ptr noundef nonnull align 1 dereferenceable(1) %3, ptr noundef nonnull align 8 dereferenceable(24) %1)

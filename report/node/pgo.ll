@@ -204,18 +204,16 @@ bb.j:                                             ; preds = %_ZN2v88internal4was
   %i.av = add nsw i64 %i.aq, -16                  ; 2 uses
   %i.aw = lshr exact i64 %i.av, 4
   %i.ax = add nuw nsw i64 %i.aw, 1
-  %xtraiter = and i64 %i.ax, 3                    ; 2 uses
+  %xtraiter = and i64 %i.ax, 7                    ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.prol.loopexit, label %.prol.preheader
 
 .prol.preheader:                                  ; preds = %bb.j, %.prol.preheader
-  %i.ay = phi ptr [ %i.bb, %.prol.preheader ], [ %i.at, %bb.j ] ; 5 uses
+  %i.ay = phi ptr [ %i.bb, %.prol.preheader ], [ %i.at, %bb.j ] ; 4 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.prol.preheader ], [ 0, %bb.j ]
   store i32 -1, ptr %i.ay, align 8, !noalias !65
-  %3 = getelementptr inbounds nuw i8, ptr %i.ay, i64 4
-  store i8 0, ptr %3, align 4, !noalias !65
-  %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 5
-  store i8 0, ptr %i.az, align 1, !noalias !65
+  %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 4
+  store i16 0, ptr %i.az, align 4, !noalias !65
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
   store i64 0, ptr %i.ba, align 8, !noalias !65
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ay, i64 16 ; 2 uses
@@ -225,43 +223,59 @@ bb.j:                                             ; preds = %_ZN2v88internal4was
 
 .prol.loopexit:                                   ; preds = %.prol.preheader, %bb.j
   %.unr = phi ptr [ %i.at, %bb.j ], [ %i.bb, %.prol.preheader ]
-  %i.bc = icmp ult i64 %i.av, 48
+  %i.bc = icmp ult i64 %i.av, 112
   br i1 %i.bc, label %_ZN2v84base11OwnedVectorINS_8internal4wasm16CallSiteFeedbackEE15NewForOverwriteEm.exit, label %.new
 
 .new:                                             ; preds = %.prol.loopexit, %.new
-  %i.bd = phi ptr [ %i.bt, %.new ], [ %.unr, %.prol.loopexit ] ; 17 uses
+  %i.bd = phi ptr [ %i.bt, %.new ], [ %.unr, %.prol.loopexit ] ; 25 uses
   store i32 -1, ptr %i.bd, align 8, !noalias !65
-  %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 4
-  store i8 0, ptr %i.be, align 4, !noalias !65
-  %i.bf = getelementptr inbounds nuw i8, ptr %i.bd, i64 5
-  store i8 0, ptr %i.bf, align 1, !noalias !65
-  %i.bg = getelementptr inbounds nuw i8, ptr %i.bd, i64 8
+  %3 = getelementptr inbounds nuw i8, ptr %i.bd, i64 4
+  store i16 0, ptr %3, align 4, !noalias !65
+  %4 = getelementptr inbounds nuw i8, ptr %i.bd, i64 8
+  store i64 0, ptr %4, align 8, !noalias !65
+  %5 = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
+  store i32 -1, ptr %5, align 8, !noalias !65
+  %6 = getelementptr inbounds nuw i8, ptr %i.bd, i64 20
+  store i16 0, ptr %6, align 4, !noalias !65
+  %7 = getelementptr inbounds nuw i8, ptr %i.bd, i64 24
+  store i64 0, ptr %7, align 8, !noalias !65
+  %8 = getelementptr inbounds nuw i8, ptr %i.bd, i64 32
+  store i32 -1, ptr %8, align 8, !noalias !65
+  %9 = getelementptr inbounds nuw i8, ptr %i.bd, i64 36
+  store i16 0, ptr %9, align 4, !noalias !65
+  %10 = getelementptr inbounds nuw i8, ptr %i.bd, i64 40
+  store i64 0, ptr %10, align 8, !noalias !65
+  %i.be = getelementptr inbounds nuw i8, ptr %i.bd, i64 48
+  store i32 -1, ptr %i.be, align 8, !noalias !65
+  %i.bf = getelementptr inbounds nuw i8, ptr %i.bd, i64 52
+  store i16 0, ptr %i.bf, align 4, !noalias !65
+  %i.bg = getelementptr inbounds nuw i8, ptr %i.bd, i64 56
   store i64 0, ptr %i.bg, align 8, !noalias !65
-  %i.bh = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
+  %i.bh = getelementptr inbounds nuw i8, ptr %i.bd, i64 64
   store i32 -1, ptr %i.bh, align 8, !noalias !65
-  %i.bi = getelementptr inbounds nuw i8, ptr %i.bd, i64 20
-  store i8 0, ptr %i.bi, align 4, !noalias !65
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.bd, i64 21
-  store i8 0, ptr %i.bj, align 1, !noalias !65
-  %i.bk = getelementptr inbounds nuw i8, ptr %i.bd, i64 24
-  store i64 0, ptr %i.bk, align 8, !noalias !65
-  %i.bl = getelementptr inbounds nuw i8, ptr %i.bd, i64 32
-  store i32 -1, ptr %i.bl, align 8, !noalias !65
-  %i.bm = getelementptr inbounds nuw i8, ptr %i.bd, i64 36
-  store i8 0, ptr %i.bm, align 4, !noalias !65
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.bd, i64 37
-  store i8 0, ptr %i.bn, align 1, !noalias !65
-  %i.bo = getelementptr inbounds nuw i8, ptr %i.bd, i64 40
-  store i64 0, ptr %i.bo, align 8, !noalias !65
-  %i.bp = getelementptr inbounds nuw i8, ptr %i.bd, i64 48
-  store i32 -1, ptr %i.bp, align 8, !noalias !65
-  %i.bq = getelementptr inbounds nuw i8, ptr %i.bd, i64 52
-  store i8 0, ptr %i.bq, align 4, !noalias !65
-  %i.br = getelementptr inbounds nuw i8, ptr %i.bd, i64 53
-  store i8 0, ptr %i.br, align 1, !noalias !65
-  %i.bs = getelementptr inbounds nuw i8, ptr %i.bd, i64 56
+  %i.bi = getelementptr inbounds nuw i8, ptr %i.bd, i64 68
+  store i16 0, ptr %i.bi, align 4, !noalias !65
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.bd, i64 72
+  store i64 0, ptr %i.bj, align 8, !noalias !65
+  %i.bk = getelementptr inbounds nuw i8, ptr %i.bd, i64 80
+  store i32 -1, ptr %i.bk, align 8, !noalias !65
+  %i.bl = getelementptr inbounds nuw i8, ptr %i.bd, i64 84
+  store i16 0, ptr %i.bl, align 4, !noalias !65
+  %i.bm = getelementptr inbounds nuw i8, ptr %i.bd, i64 88
+  store i64 0, ptr %i.bm, align 8, !noalias !65
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.bd, i64 96
+  store i32 -1, ptr %i.bn, align 8, !noalias !65
+  %i.bo = getelementptr inbounds nuw i8, ptr %i.bd, i64 100
+  store i16 0, ptr %i.bo, align 4, !noalias !65
+  %i.bp = getelementptr inbounds nuw i8, ptr %i.bd, i64 104
+  store i64 0, ptr %i.bp, align 8, !noalias !65
+  %i.bq = getelementptr inbounds nuw i8, ptr %i.bd, i64 112
+  store i32 -1, ptr %i.bq, align 8, !noalias !65
+  %i.br = getelementptr inbounds nuw i8, ptr %i.bd, i64 116
+  store i16 0, ptr %i.br, align 4, !noalias !65
+  %i.bs = getelementptr inbounds nuw i8, ptr %i.bd, i64 120
   store i64 0, ptr %i.bs, align 8, !noalias !65
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.bd, i64 64 ; 2 uses
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.bd, i64 128 ; 2 uses
   %i.bu = icmp eq ptr %i.bt, %i.au
   br i1 %i.bu, label %_ZN2v84base11OwnedVectorINS_8internal4wasm16CallSiteFeedbackEE15NewForOverwriteEm.exit, label %.new
 
@@ -376,7 +390,7 @@ _ZN2v84base11OwnedVectorIjED2Ev.exit:             ; preds = %_ZNKSt14default_del
   br i1 %i.cx, label %._crit_edge159, label %.lr.ph158
 
 .lr.ph155:                                        ; preds = %_ZN2v84base11OwnedVectorINS_8internal4wasm16CallSiteFeedbackEED2Ev.exit, %_ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit
-  %.061154 = phi ptr [ %i.fx, %_ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit ], [ %i.ck, %_ZN2v84base11OwnedVectorINS_8internal4wasm16CallSiteFeedbackEED2Ev.exit ] ; 5 uses
+  %.061154 = phi ptr [ %i.fx, %_ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit ], [ %i.ck, %_ZN2v84base11OwnedVectorINS_8internal4wasm16CallSiteFeedbackEED2Ev.exit ] ; 4 uses
   %i.dd = load ptr, ptr %i.d, align 8             ; 4 uses
   %i.de = load ptr, ptr %i.f, align 8
   %i.df = icmp ult ptr %i.dd, %i.de
@@ -580,9 +594,7 @@ _ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit.sink.split: ; preds = %_ZN2v88in
   %i.fv = getelementptr inbounds nuw i8, ptr %.061154, i64 8
   store i64 %.sink, ptr %i.fv, align 8
   %i.fw = getelementptr inbounds nuw i8, ptr %.061154, i64 4
-  store i8 0, ptr %i.fw, align 4
-  %4 = getelementptr inbounds nuw i8, ptr %.061154, i64 5
-  store i8 0, ptr %4, align 1
+  store i16 0, ptr %i.fw, align 4
   br label %_ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit
 
 _ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit:  ; preds = %_ZN2v88internal4wasm16CallSiteFeedbackD2Ev.exit.sink.split, %_ZN2v88internal4wasm7Decoder12consume_i32vEPKc.exit

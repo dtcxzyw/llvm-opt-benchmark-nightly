@@ -204,12 +204,10 @@ bb.f:                                             ; preds = %bb.a
   %i.m = select i1 %.not, i32 %2, i32 %4
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 %i.m, ptr %i.n, align 8, !tbaa !138
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 1, ptr %7, align 4, !tbaa !139
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 1, ptr %i.o, align 8, !tbaa !140
+  store i32 1, ptr %i.o, align 8, !tbaa !139
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store i32 0, ptr %i.p, align 8, !tbaa !141
+  store i64 4294967296, ptr %i.p, align 8
   %i.q = sub nsw i32 %3, %5
   store i32 %i.b, ptr %i.a, align 4, !tbaa !120
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 4
@@ -254,7 +252,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 %1, ptr %i.b, align 4, !tbaa !139
+  store i32 %1, ptr %i.b, align 4, !tbaa !140
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -263,7 +261,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 %2, ptr %i.d, align 8, !tbaa !140
+  store i32 %2, ptr %i.d, align 8, !tbaa !139
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -666,9 +664,9 @@ stbtt_GetGlyphHMetrics.exit:                      ; preds = %bb.j, %bb.i
   %.sink338 = load i8, ptr %.sink338.in, align 1, !tbaa !37
   %i.eq = zext i8 %.sink338 to i16
   %i.er = or disjoint i16 %.sink, %i.eq
-  %i.es = load i32, ptr %i.d, align 8, !tbaa !140 ; 4 uses
+  %i.es = load i32, ptr %i.d, align 8, !tbaa !139 ; 4 uses
   %i.et = load <2 x i32>, ptr %i.c, align 4, !tbaa !39
-  %i.eu = load i32, ptr %i.c, align 4, !tbaa !139 ; 4 uses
+  %i.eu = load i32, ptr %i.c, align 4, !tbaa !140 ; 4 uses
   %i.ev = uitofp <2 x i32> %i.et to <2 x float>
   %i.ew = fmul <2 x float> %i.cq, %i.ev           ; 3 uses
   %i.ex = load i32, ptr %i.l, align 4, !tbaa !56
@@ -689,9 +687,9 @@ bb.k:                                             ; preds = %stbtt_GetGlyphHMetr
   %.pre.pre = load i32, ptr %i.cr, align 4, !tbaa !128
   %.pre260.pre = load i32, ptr %i.dm, align 4, !tbaa !129
   %.pre261.pre = load i32, ptr %i.cu, align 4, !tbaa !126
-  %.pre262.pre = load i32, ptr %i.c, align 4, !tbaa !139 ; 2 uses
+  %.pre262.pre = load i32, ptr %i.c, align 4, !tbaa !140 ; 2 uses
   %.pre263.pre = load i32, ptr %i.cw, align 4, !tbaa !127
-  %.pre264.pre = load i32, ptr %i.d, align 8, !tbaa !140 ; 2 uses
+  %.pre264.pre = load i32, ptr %i.d, align 8, !tbaa !139 ; 2 uses
   %.pre302 = uitofp i32 %.pre262.pre to float
   %.pre303 = fmul float %i.bm, %.pre302
   %.pre304 = uitofp i32 %.pre264.pre to float
@@ -826,7 +824,7 @@ stbtt_GetGlyphBitmapBox.exit:                     ; preds = %bb.m, %bb.l, %bb.q,
   %i.ii = add i32 %i.ht, 1
   %i.ij = sub i32 %i.ii, %i.hs
   call void @stbtt_MakeGlyphBitmapSubpixel(ptr noundef nonnull %1, ptr noundef %i.if, i32 noundef %i.ih, i32 noundef %i.ij, i32 noundef %i.ic, float noundef %.pre-phi297, float noundef %.pre-phi301, float noundef 0.000000e+00, float noundef 0.000000e+00, i32 noundef %i.di)
-  %i.ik = load i32, ptr %i.c, align 4, !tbaa !139 ; 9 uses
+  %i.ik = load i32, ptr %i.c, align 4, !tbaa !140 ; 9 uses
   %i.il = icmp ugt i32 %i.ik, 1
   %.pre266.pre279 = load i32, ptr %i.cr, align 4, !tbaa !128 ; 3 uses
   %.pre268.pre281 = load i32, ptr %i.dm, align 4, !tbaa !129 ; 3 uses
@@ -1187,7 +1185,7 @@ bb.u:                                             ; preds = %stbtt__h_prefilter.
   %.pre270 = phi i32 [ %.pre270.pre, %stbtt__h_prefilter.exit ], [ %.pre270.pre283, %stbtt_GetGlyphBitmapBox.exit ] ; 4 uses
   %.pre268 = phi i32 [ %.pre268.pre, %stbtt__h_prefilter.exit ], [ %.pre268.pre281, %stbtt_GetGlyphBitmapBox.exit ] ; 3 uses
   %.pre266 = phi i32 [ %.pre266.pre, %stbtt__h_prefilter.exit ], [ %.pre266.pre279, %stbtt_GetGlyphBitmapBox.exit ] ; 3 uses
-  %i.pc = load i32, ptr %i.d, align 8, !tbaa !140 ; 10 uses
+  %i.pc = load i32, ptr %i.d, align 8, !tbaa !139 ; 10 uses
   %i.pd = icmp ugt i32 %i.pc, 1
   br i1 %i.pd, label %bb.v, label %bb.x
 
@@ -1590,8 +1588,8 @@ attributes #31 = { nounwind willreturn memory(read) }
 !136 = !{!132, !31, i64 56}
 !137 = !{!132, !28, i64 28}
 !138 = !{!132, !28, i64 24}
-!139 = !{!132, !28, i64 36}
-!140 = !{!132, !28, i64 40}
+!139 = !{!132, !28, i64 40}
+!140 = !{!132, !28, i64 36}
 !141 = !{!132, !28, i64 32}
 !142 = !{!"", !58, i64 0, !28, i64 4, !114, i64 8, !28, i64 16, !31, i64 24, !27, i64 32, !27, i64 33}
 !143 = !{!142, !58, i64 0}

@@ -205,14 +205,12 @@ bb.dt:                                            ; preds = %.lr.ph.i.i.i.i
 
 .loopexit.i.i:                                    ; preds = %.lr.ph.i.i.i.i, %..loopexit_crit_edge21.i.i.i.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit297
   %i.ve = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #39
-          to label %.noexc299 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
+          to label %.noexc299 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
 .noexc299:                                        ; preds = %.loopexit.i.i
   store ptr null, ptr %i.ve, align 8, !tbaa !306
   %i.vf = getelementptr inbounds nuw i8, ptr %i.ve, i64 8
-  store i32 -1, ptr %i.vf, align 8, !tbaa !318
-  %16 = getelementptr inbounds nuw i8, ptr %i.ve, i64 12
-  store i32 0, ptr %16, align 4, !tbaa !319
+  store i64 4294967295, ptr %i.vf, align 8
   %i.vg = invoke ptr @_ZNSt10_HashtableIiSt4pairIKijESaIS2_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS4_18_Mod_range_hashingENS4_20_Default_ranged_hashENS4_20_Prime_rehash_policyENS4_17_Hashtable_traitsILb0ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNS4_10_Hash_nodeIS2_Lb0EEEm(ptr noundef nonnull align 8 dereferenceable(56) %i.tc, i64 noundef %i.uq, i64 noundef -1, ptr noundef nonnull %i.ve, i64 noundef 1)
           to label %.loopexit569 unwind label %_ZNSt10_HashtableIiSt4pairIKijESaIS2_ENSt8__detail10_Select1stESt8equal_toIiESt4hashIiENS4_18_Mod_range_hashingENS4_20_Default_ranged_hashENS4_20_Prime_rehash_policyENS4_17_Hashtable_traitsILb0ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit22.i.i
 

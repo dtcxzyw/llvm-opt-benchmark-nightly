@@ -69,7 +69,7 @@ $_ZTVN3pro2v414bad_proxy_castE = comdat any
 define dso_local noundef i32 @main() local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 .noexc2:
   %0 = alloca %"class.std::optional", align 4     ; 5 uses
-  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 7 uses
+  %1 = alloca %"struct.pro::v4::detail::proxy_cast_context", align 8 ; 6 uses
   %2 = alloca %"class.pro::v4::proxy", align 8    ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #10
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -88,26 +88,24 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit: ; preds = %bb.a
   store i8 0, ptr %i.d, align 4, !tbaa !14
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #10
   store ptr @_ZTIi, ptr %1, align 8, !tbaa !41
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store i8 0, ptr %3, align 8, !tbaa !42
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 9
-  store i8 0, ptr %i.e, align 1, !tbaa !43
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i16 0, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store ptr %0, ptr %i.f, align 8, !tbaa !44
+  store ptr %0, ptr %i.f, align 8, !tbaa !42
   %i.g = load ptr, ptr %2, align 8, !tbaa !16
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !46
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !44
   invoke void %i.i(ptr noundef nonnull align 1 dereferenceable(1) %2, ptr noundef nonnull byval(%"struct.pro::v4::detail::proxy_cast_context") align 8 %1)
           to label %.noexc5 unwind label %bb.e, !inline_history !35
 
 .noexc5:                                          ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit
-  %i.j = load i8, ptr %i.d, align 4, !tbaa !14, !range !47, !noundef !17
+  %i.j = load i8, ptr %i.d, align 4, !tbaa !14, !range !45, !noundef !17
   %i.k = trunc nuw i8 %i.j to i1
-  br i1 %i.k, label %bb.b, label %.invoke, !prof !48
+  br i1 %i.k, label %bb.b, label %.invoke, !prof !46
 
 .invoke:                                          ; preds = %.noexc5
   %i.l = call ptr @__cxa_allocate_exception(i64 8) #10 ; 2 uses
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.l, align 8, !tbaa !50
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN3pro2v414bad_proxy_castE, i64 16), ptr %i.l, align 8, !tbaa !48
   invoke void @__cxa_throw(ptr nonnull %i.l, ptr nonnull @_ZTIN3pro2v414bad_proxy_castE, ptr nonnull @_ZNSt8bad_castD2Ev) #11
           to label %.cont unwind label %bb.e
 
@@ -131,7 +129,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit8: ; preds = %bb.c
   br i1 %.not.i.i, label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit, label %bb.d
 
 bb.d:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit8
-  %i.q = load ptr, ptr %i.p, align 8, !tbaa !52
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !50
   call void %i.q(ptr noundef nonnull align 8 dereferenceable(24) %2) #10, !inline_history !36
   br label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit
 
@@ -147,7 +145,7 @@ bb.e:                                             ; preds = %.invoke, %bb.c, %_Z
   br i1 %.not.i.i9, label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit10, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !52
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !50
   call void %i.t(ptr noundef nonnull align 8 dereferenceable(24) %2) #10, !inline_history !36
   br label %_ZN3pro2v45proxyI9RttiAwareED2EvQooeqsrT_15destructibilityLNS0_16constraint_levelE1EeqsrS4_15destructibilityLS5_2E.exit10
 
@@ -469,7 +467,7 @@ bb.d:                                             ; preds = %_ZNKSt9type_infoeqE
   br label %_ZZN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEOEEC1INS1_12observer_ptrIRiRKiOiOSF_EEEESt15in_place_type_tIT_EENKUlOS7_S9_E_clESN_S9_.exit
 
 _ZZN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEOEEC1INS1_12observer_ptrIRiRKiOiOSF_EEEESt15in_place_type_tIT_EENKUlOS7_S9_E_clESN_S9_.exit: ; preds = %bb.b, %_ZNKSt9type_infoeqERKS_.exit.i.i.i.i.i, %bb.d
-  store ptr null, ptr %0, align 8, !tbaa !55
+  store ptr null, ptr %0, align 8, !tbaa !53
   ret void
 }
 
@@ -560,18 +558,16 @@ attributes #12 = { builtin nounwind }
 !39 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
 !40 = !{!"_ZTSN3pro2v46detail18proxy_cast_contextE", !39, i64 0, !12, i64 8, !12, i64 9, !9, i64 16}
 !41 = !{!40, !39, i64 0}
-!42 = !{!40, !12, i64 8}
-!43 = !{!40, !12, i64 9}
-!44 = !{!40, !9, i64 16}
-!45 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEE", !9, i64 0}
-!46 = !{!45, !9, i64 0}
-!47 = !{i8 0, i8 2}
-!48 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!49 = !{!"vtable pointer", !4, i64 0}
-!50 = !{!49, !49, i64 0}
-!51 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEE", !9, i64 0}
-!52 = !{!51, !9, i64 0}
-!53 = !{!"p1 _ZTSN3pro2v46detail14composite_metaIJNS1_9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS3_IS8_S9_KFvSA_REEENS3_IS8_S9_FvSA_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEE", !9, i64 0}
-!54 = !{!"_ZTSN3pro2v46detail22meta_ptr_indirect_implINS1_14composite_metaIJNS1_9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS4_IS9_SA_KFvSB_REEENS4_IS9_SA_FvSB_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEEEE", !53, i64 0}
-!55 = !{!54, !53, i64 0}
+!42 = !{!40, !9, i64 16}
+!43 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorI9RttiAwareEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEE", !9, i64 0}
+!44 = !{!43, !9, i64 0}
+!45 = !{i8 0, i8 2}
+!46 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!47 = !{!"vtable pointer", !4, i64 0}
+!48 = !{!47, !47, i64 0}
+!49 = !{!"_ZTSN3pro2v46detail9conv_metaINS0_5proxyI9RttiAwareEENS1_16destroy_dispatchEDoFvvEEE", !9, i64 0}
+!50 = !{!49, !9, i64 0}
+!51 = !{!"p1 _ZTSN3pro2v46detail14composite_metaIJNS1_9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS3_IS8_S9_KFvSA_REEENS3_IS8_S9_FvSA_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEE", !9, i64 0}
+!52 = !{!"_ZTSN3pro2v46detail22meta_ptr_indirect_implINS1_14composite_metaIJNS1_9conv_metaINS0_23proxy_indirect_accessorINS0_15observer_facadeI9RttiAwareEEEENS1_19proxy_cast_dispatchEFvNS1_18proxy_cast_contextEREEENS4_IS9_SA_KFvSB_REEENS4_IS9_SA_FvSB_OEEENS1_15reflection_metaILb0ENS1_22proxy_typeid_reflectorEEEEEEEE", !51, i64 0}
+!53 = !{!52, !51, i64 0}
 end_hunk_0

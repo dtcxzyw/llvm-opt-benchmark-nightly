@@ -202,20 +202,18 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit10: ; preds = %bb.
 define noundef zeroext i1 @_ZN3g2o11PropertyMap19updateMapFromStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr nofree noundef nonnull readonly align 8 captures(address) dereferenceable(48) %0, ptr noundef nonnull align 8 dereferenceable(32) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.std::vector", align 8       ; 10 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %4 = alloca %"class.std::vector", align 8       ; 11 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
   store ptr %i.a, ptr %3, align 8, !tbaa !15
-  store i8 44, ptr %i.a, align 8, !tbaa !21
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1, ptr %i.b, align 8, !tbaa !19
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 0, ptr %8, align 1, !tbaa !21
+  store i16 44, ptr %i.a, align 8
   invoke void @_ZN3g2o8strSplitERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_(ptr dead_on_unwind nonnull writable sret(%"class.std::vector") align 8 %2, ptr noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %bb.b unwind label %bb.d
 
@@ -239,9 +237,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.b,
   br i1 %.not89, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %9 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 17
+  %i.j = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 6 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -326,20 +323,19 @@ bb.e:                                             ; preds = %.lr.ph, %_ZNSt6vect
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.al = getelementptr inbounds nuw [32 x i8], ptr %i.ak, i64 %.086
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
-  store ptr %9, ptr %5, align 8, !tbaa !15
-  store i8 61, ptr %9, align 8, !tbaa !21
-  store i64 1, ptr %i.j, align 8, !tbaa !19
-  store i8 0, ptr %i.k, align 1, !tbaa !21
+  store ptr %i.j, ptr %5, align 8, !tbaa !15
+  store i64 1, ptr %i.k, align 8, !tbaa !19
+  store i16 61, ptr %i.j, align 8
   invoke void @_ZN3g2o8strSplitERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_(ptr dead_on_unwind nonnull writable sret(%"class.std::vector") align 8 %4, ptr noundef nonnull align 8 dereferenceable(32) %i.al, ptr noundef nonnull align 8 dereferenceable(32) %5)
           to label %bb.f unwind label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.am = load ptr, ptr %5, align 8, !tbaa !18    ; 2 uses
-  %i.an = icmp eq ptr %i.am, %9
+  %i.an = icmp eq ptr %i.am, %i.j
   br i1 %i.an, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit34, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i32
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i32: ; preds = %bb.f
-  %i.ao = load i64, ptr %9, align 8, !tbaa !21
+  %i.ao = load i64, ptr %i.j, align 8, !tbaa !21
   %i.ap = add i64 %i.ao, 1
   call void @_ZdlPvm(ptr noundef %i.am, i64 noundef %i.ap) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit34
@@ -358,11 +354,11 @@ bb.g:                                             ; preds = %bb.e
   %i.av = landingpad { ptr, i32 }
           cleanup
   %i.aw = load ptr, ptr %5, align 8, !tbaa !18    ; 2 uses
-  %i.ax = icmp eq ptr %i.aw, %9
+  %i.ax = icmp eq ptr %i.aw, %i.j
   br i1 %i.ax, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i35
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i35: ; preds = %bb.g
-  %i.ay = load i64, ptr %9, align 8, !tbaa !21
+  %i.ay = load i64, ptr %i.j, align 8, !tbaa !21
   %i.az = add i64 %i.ay, 1
   call void @_ZdlPvm(ptr noundef %i.aw, i64 noundef %i.az) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37

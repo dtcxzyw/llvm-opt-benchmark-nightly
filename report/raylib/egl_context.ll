@@ -202,7 +202,7 @@ declare void @_glfwPlatformFreeModule(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define hidden range(i32 0, 2) i32 @_glfwCreateContextEGL(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [40 x i32], align 16              ; 19 uses
+  %i.a = alloca [40 x i32], align 16              ; 18 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
@@ -502,9 +502,7 @@ bb.af:                                            ; preds = %bb.ad
   br i1 %or.cond5, label %bb.ag, label %bb.ah
 
 bb.ag:                                            ; preds = %bb.af
-  store i32 12445, ptr %i.a, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i32 12425, ptr %3, align 4
+  store i64 53364968665245, ptr %i.a, align 16
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af
@@ -516,11 +514,9 @@ bb.ah:                                            ; preds = %bb.ag, %bb.af
 
 bb.ai:                                            ; preds = %bb.ah
   %i.cp = zext nneg i32 %.8 to i64
-  %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.cp ; 2 uses
-  store i32 12422, ptr %i.cq, align 8
+  %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.cp
   %i.cr = add nuw nsw i32 %.8, 2
-  %4 = getelementptr inbounds nuw i8, ptr %i.cq, i64 4
-  store i32 12421, ptr %4, align 4
+  store i64 53347788796038, ptr %i.cq, align 8
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah

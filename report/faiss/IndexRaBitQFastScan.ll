@@ -205,9 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 184
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !tbaa !69
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 208
-  store i8 8, ptr %i.c, align 8, !tbaa !74
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 209
-  store i8 0, ptr %1, align 1, !tbaa !75
+  store i16 8, ptr %i.c, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.a
@@ -258,9 +256,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 4 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !tbaa !69
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
-  store i8 8, ptr %i.e, align 8, !tbaa !74
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 209
-  store i8 0, ptr %8, align 1, !tbaa !75
+  store i16 8, ptr %i.e, align 8
   %i.f = icmp sgt i64 %1, 0
   br i1 %i.f, label %bb.l, label %bb.c
 
@@ -663,9 +659,8 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 3 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, i8 0, i64 24, i1 false), !tbaa !69
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
-  store i8 8, ptr %i.h, align 8, !tbaa !74
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 209 ; 2 uses
-  store i8 0, ptr %i.i, align 1, !tbaa !75
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 209
+  store i16 8, ptr %i.h, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.k = load i32, ptr %i.j, align 8, !tbaa !26   ; 3 uses
   %i.l = icmp sgt i32 %i.k, 0

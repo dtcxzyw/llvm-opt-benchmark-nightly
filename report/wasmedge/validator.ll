@@ -205,8 +205,8 @@ bb.a:
   %i.b = alloca i32, align 4                      ; 6 uses
   %i.c = alloca i32, align 4                      ; 6 uses
   %9 = alloca %class.anon.355, align 8            ; 8 uses
-  %10 = alloca %"class.WasmEdge::ValType", align 4 ; 7 uses
-  %11 = alloca %"class.WasmEdge::ValType", align 4 ; 7 uses
+  %10 = alloca %"class.WasmEdge::ValType", align 4 ; 6 uses
+  %11 = alloca %"class.WasmEdge::ValType", align 4 ; 6 uses
   store ptr %0, ptr %7, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 4 uses
   store i64 %1, ptr %i.d, align 8
@@ -230,13 +230,11 @@ bb.a:
   br i1 %.not29133, label %.critedge31, label %.lr.ph136
 
 .lr.ph136:                                        ; preds = %bb.a
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 1
-  %13 = getelementptr inbounds nuw i8, ptr %10, i64 2
-  %i.j = getelementptr inbounds nuw i8, ptr %10, i64 3
-  %i.k = getelementptr inbounds nuw i8, ptr %10, i64 4
-  %i.l = getelementptr inbounds nuw i8, ptr %11, i64 1
-  %i.m = getelementptr inbounds nuw i8, ptr %11, i64 2
-  %i.n = getelementptr inbounds nuw i8, ptr %11, i64 3
+  %i.j = getelementptr inbounds nuw i8, ptr %10, i64 1
+  %i.k = getelementptr inbounds nuw i8, ptr %10, i64 2
+  %i.l = getelementptr inbounds nuw i8, ptr %10, i64 4
+  %i.m = getelementptr inbounds nuw i8, ptr %11, i64 1
+  %i.n = getelementptr inbounds nuw i8, ptr %11, i64 2
   %i.o = getelementptr inbounds nuw i8, ptr %11, i64 4
   br label %bb.b
 
@@ -297,16 +295,14 @@ bb.e:                                             ; preds = %.lr.ph
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
   %i.at = getelementptr inbounds nuw [4 x i8], ptr %i.ae, i64 %indvars.iv
   %i.au = load i32, ptr %i.at, align 4, !tbaa !97
-  store i8 0, ptr %12, align 1, !tbaa !26
-  store i8 100, ptr %13, align 2, !tbaa !26
   store i8 0, ptr %i.j, align 1, !tbaa !26
-  store i32 %i.au, ptr %i.k, align 4, !tbaa !26
+  store i16 100, ptr %i.k, align 2
+  store i32 %i.au, ptr %i.l, align 4, !tbaa !26
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #19
   %i.av = getelementptr inbounds nuw [4 x i8], ptr %i.al, i64 %indvars.iv
   %i.aw = load i32, ptr %i.av, align 4, !tbaa !97
-  store i8 0, ptr %i.l, align 1, !tbaa !26
-  store i8 100, ptr %i.m, align 2, !tbaa !26
-  store i8 0, ptr %i.n, align 1, !tbaa !26
+  store i8 0, ptr %i.m, align 1, !tbaa !26
+  store i16 100, ptr %i.n, align 2
   store i32 %i.aw, ptr %i.o, align 4, !tbaa !26
   %i.ax = call noundef zeroext i1 @_ZZN8WasmEdge3AST11TypeMatcher14isRecTypeEqualEN5cxx204spanIKPKNS0_7SubTypeELm18446744073709551615EEEjS8_jjENKUlRKNS_7ValTypeESB_E_clESB_SB_(ptr noundef nonnull align 8 dereferenceable(40) %9, ptr noundef nonnull align 4 dereferenceable(8) %10, ptr noundef nonnull align 4 dereferenceable(8) %11)
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #19

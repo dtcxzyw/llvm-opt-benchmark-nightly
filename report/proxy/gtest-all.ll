@@ -205,17 +205,15 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #55
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #55
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
   store ptr %i.c, ptr %4, align 8, !tbaa !74
-  store i8 46, ptr %i.c, align 8, !tbaa !80
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !78
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 17
-  store i8 0, ptr %6, align 1, !tbaa !80
+  store i16 46, ptr %i.c, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !752)
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #55, !noalias !752 ; 2 uses
   %i.f = icmp ugt i64 %i.e, 4611686018427387902
@@ -618,7 +616,7 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 6 uses
   %1 = alloca %"class.std::vector.105", align 8   ; 9 uses
   %2 = alloca %"class.testing::internal::(anonymous namespace)::UnitTestFilter", align 16 ; 14 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 17 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
@@ -674,11 +672,9 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.z, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, label %bb.d
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %bb.c
-  store i8 42, ptr %i.aa, align 8, !tbaa !80
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1, ptr %i.ab, align 8, !tbaa !78
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !80
+  store i16 42, ptr %i.aa, align 8
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.c
@@ -1081,7 +1077,7 @@ bb.a:
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -1484,11 +1480,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #55
   %i.gg = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 6 uses
   store ptr %i.gg, ptr %10, align 8, !tbaa !74
-  store i8 48, ptr %i.gg, align 8, !tbaa !80
   %i.gh = getelementptr inbounds nuw i8, ptr %10, i64 8
   store i64 1, ptr %i.gh, align 8, !tbaa !78
-  %20 = getelementptr inbounds nuw i8, ptr %10, i64 17
-  store i8 0, ptr %20, align 1, !tbaa !80
+  store i16 48, ptr %i.gg, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull align 8 dereferenceable(32) %10)
           to label %bb.p unwind label %bb.ae
 
@@ -1891,19 +1885,19 @@ define dso_local void @_ZN7testing8internal24XmlUnitTestResultPrinter31OutputXml
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
@@ -2005,11 +1999,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #55
   %i.ag = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
   store ptr %i.ag, ptr %7, align 8, !tbaa !74
-  store i8 49, ptr %i.ag, align 8, !tbaa !80
   %i.ah = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.ah, align 8, !tbaa !78
-  %26 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %26, align 1, !tbaa !80
+  store i16 49, ptr %i.ag, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %bb.c unwind label %bb.n
 
@@ -2069,11 +2061,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #55
   %i.ba = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 6 uses
   store ptr %i.ba, ptr %10, align 8, !tbaa !74
-  store i8 49, ptr %i.ba, align 8, !tbaa !80
   %i.bb = getelementptr inbounds nuw i8, ptr %10, i64 8
   store i64 1, ptr %i.bb, align 8, !tbaa !78
-  %27 = getelementptr inbounds nuw i8, ptr %10, i64 17
-  store i8 0, ptr %27, align 1, !tbaa !80
+  store i16 49, ptr %i.ba, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %8, ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull align 8 dereferenceable(32) %10)
           to label %bb.d unwind label %bb.o
 
@@ -2133,11 +2123,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #55
   %i.bu = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 6 uses
   store ptr %i.bu, ptr %13, align 8, !tbaa !74
-  store i8 48, ptr %i.bu, align 8, !tbaa !80
   %i.bv = getelementptr inbounds nuw i8, ptr %13, i64 8
   store i64 1, ptr %i.bv, align 8, !tbaa !78
-  %28 = getelementptr inbounds nuw i8, ptr %13, i64 17
-  store i8 0, ptr %28, align 1, !tbaa !80
+  store i16 48, ptr %i.bu, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %11, ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull align 8 dereferenceable(32) %13)
           to label %bb.e unwind label %bb.p
 
@@ -2197,11 +2185,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #55
   %i.co = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 6 uses
   store ptr %i.co, ptr %16, align 8, !tbaa !74
-  store i8 48, ptr %i.co, align 8, !tbaa !80
   %i.cp = getelementptr inbounds nuw i8, ptr %16, i64 8
   store i64 1, ptr %i.cp, align 8, !tbaa !78
-  %29 = getelementptr inbounds nuw i8, ptr %16, i64 17
-  store i8 0, ptr %29, align 1, !tbaa !80
+  store i16 48, ptr %i.co, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %14, ptr noundef nonnull align 8 dereferenceable(32) %15, ptr noundef nonnull align 8 dereferenceable(32) %16)
           to label %bb.f unwind label %bb.q
 
@@ -2261,11 +2247,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #55
   %i.di = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 6 uses
   store ptr %i.di, ptr %19, align 8, !tbaa !74
-  store i8 48, ptr %i.di, align 8, !tbaa !80
   %i.dj = getelementptr inbounds nuw i8, ptr %19, i64 8
   store i64 1, ptr %i.dj, align 8, !tbaa !78
-  %30 = getelementptr inbounds nuw i8, ptr %19, i64 17
-  store i8 0, ptr %30, align 1, !tbaa !80
+  store i16 48, ptr %i.di, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %17, ptr noundef nonnull align 8 dereferenceable(32) %18, ptr noundef nonnull align 8 dereferenceable(32) %19)
           to label %bb.g unwind label %bb.r
 
@@ -2668,7 +2652,7 @@ bb.a:
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -3071,11 +3055,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #55
   %i.je = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
   store ptr %i.je, ptr %14, align 8, !tbaa !74
-  store i8 48, ptr %i.je, align 8, !tbaa !80
   %i.jf = getelementptr inbounds nuw i8, ptr %14, i64 8
   store i64 1, ptr %i.jf, align 8, !tbaa !78
-  %20 = getelementptr inbounds nuw i8, ptr %14, i64 17
-  store i8 0, ptr %20, align 1, !tbaa !80
+  store i16 48, ptr %i.je, align 8
   invoke void @_ZN7testing8internal24XmlUnitTestResultPrinter18OutputXmlAttributeEPSoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_SA_(ptr noundef nonnull %0, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %13, ptr noundef nonnull align 8 dereferenceable(32) %14)
           to label %bb.ac unwind label %bb.ar
 

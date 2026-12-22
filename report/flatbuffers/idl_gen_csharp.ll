@@ -204,7 +204,7 @@ define linkonce_odr dso_local void @_ZN11flatbuffers6csharp15CSharpGeneratorC2ER
   %4 = alloca %"struct.std::__detail::_AllocNode", align 8 ; 4 uses
   %i.a = alloca i64, align 8                      ; 6 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
-  %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
+  %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 1616
@@ -227,11 +227,9 @@ bb.b:                                             ; preds = %._crit_edge.i.i, %b
   store i8 0, ptr %.sroa.sel, align 8, !tbaa !20
   %i.h = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 6 uses
   store ptr %i.h, ptr %6, align 8, !tbaa !21
-  store i8 46, ptr %i.h, align 8, !tbaa !20
   %i.i = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 1, ptr %i.i, align 8, !tbaa !22
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !20
+  store i16 46, ptr %i.h, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
   store ptr %i.j, ptr %7, align 8, !tbaa !21
   store i16 29539, ptr %i.j, align 8
@@ -634,7 +632,7 @@ begin_hunk_1_@_ZNK11flatbuffers6csharp15CSharpGenerator9GenStructERNS_9StructDef
   %327 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %328 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %329 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %330 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %330 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %331 = alloca [2 x %"class.std::__cxx11::basic_string"], align 16 ; 20 uses
   %332 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %333 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
@@ -1037,11 +1035,9 @@ bb.anp:                                           ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.start.p0(ptr nonnull %330) #27
   %i.ksg = getelementptr inbounds nuw i8, ptr %330, i64 16 ; 6 uses
   store ptr %i.ksg, ptr %330, align 8, !tbaa !21
-  store i8 111, ptr %i.ksg, align 8, !tbaa !20
   %i.ksh = getelementptr inbounds nuw i8, ptr %330, i64 8
   store i64 1, ptr %i.ksh, align 8, !tbaa !22
-  %361 = getelementptr inbounds nuw i8, ptr %330, i64 17
-  store i8 0, ptr %361, align 1, !tbaa !20
+  store i16 111, ptr %i.ksg, align 8
   invoke void @_ZNK11flatbuffers6csharp15CSharpGenerator18GenOffsetConstructERKNS_9StructDefERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %329, ptr noundef nonnull align 8 dereferenceable(192) %0, ptr noundef nonnull align 8 dereferenceable(336) %1, ptr noundef nonnull align 8 dereferenceable(32) %330)
           to label %bb.anq unwind label %bb.anz
 
@@ -1444,11 +1440,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29: ; preds = %_ZN
 bb.n:                                             ; preds = %bb.c, %bb.b
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.cd, ptr %0, align 8, !tbaa !21
-  store i8 48, ptr %i.cd, align 8, !tbaa !20
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.ce, align 8, !tbaa !22
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %7, align 1, !tbaa !20
+  store i16 48, ptr %i.cd, align 8
   br label %bb.p
 
 bb.o:                                             ; preds = %bb.a

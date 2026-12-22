@@ -205,15 +205,13 @@ bb.e:                                             ; preds = %bb.c
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !28
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 96
   %i.h = load i32, ptr %i.g, align 8, !tbaa !43
-  %i.i = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 20, i64 noundef %i.d) #12 ; 7 uses
+  %i.i = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 20, i64 noundef %i.d) #12 ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 12
   store i32 %i.h, ptr %i.j, align 4, !tbaa !18
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 10
-  store i8 0, ptr %i.k, align 2, !tbaa !17
   %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   store i64 %2, ptr %i.l, align 8, !tbaa !15
-  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 11
-  store i8 -1, ptr %3, align 1, !tbaa !14
+  store i16 -256, ptr %i.k, align 2
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 32 ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 24
   store ptr %i.m, ptr %i.n, align 8, !tbaa !16
@@ -257,15 +255,13 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 96
   %i.e = load i32, ptr %i.d, align 8, !tbaa !43
-  %i.f = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 20, i64 noundef %i.a) #12 ; 7 uses
+  %i.f = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 20, i64 noundef %i.a) #12 ; 6 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 12
   store i32 %i.e, ptr %i.g, align 4, !tbaa !18
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 10
-  store i8 0, ptr %i.h, align 2, !tbaa !17
   %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 16
   store i64 %1, ptr %i.i, align 8, !tbaa !15
-  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 11
-  store i8 -1, ptr %2, align 1, !tbaa !14
+  store i16 -256, ptr %i.h, align 2
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 32 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   store ptr %i.j, ptr %i.k, align 8, !tbaa !16
@@ -568,15 +564,13 @@ bb.j:                                             ; preds = %bb.h
   %i.af = add nuw nsw i64 %i.x, 33
   %i.ag = getelementptr inbounds nuw i8, ptr %i.e, i64 96
   %i.ah = load i32, ptr %i.ag, align 8, !tbaa !43
-  %i.ai = tail call ptr @luaC_newobj(ptr noundef nonnull %0, i8 noundef zeroext 20, i64 noundef %i.af) #12 ; 7 uses
+  %i.ai = tail call ptr @luaC_newobj(ptr noundef nonnull %0, i8 noundef zeroext 20, i64 noundef %i.af) #12 ; 6 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 12
   store i32 %i.ah, ptr %i.aj, align 4, !tbaa !18
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ai, i64 10
-  store i8 0, ptr %i.ak, align 2, !tbaa !17
   %i.al = getelementptr inbounds nuw i8, ptr %i.ai, i64 16
   store i64 %i.x, ptr %i.al, align 8, !tbaa !15
-  %2 = getelementptr inbounds nuw i8, ptr %i.ai, i64 11
-  store i8 -1, ptr %2, align 1, !tbaa !14
+  store i16 -256, ptr %i.ak, align 2
   %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 32 ; 3 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.ai, i64 24
   store ptr %i.am, ptr %i.an, align 8, !tbaa !16

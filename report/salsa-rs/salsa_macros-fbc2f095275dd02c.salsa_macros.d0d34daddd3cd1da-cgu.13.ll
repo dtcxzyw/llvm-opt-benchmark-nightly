@@ -204,7 +204,7 @@ _RNvNtCs4NRVxsYgnAr_4core3ptr25swap_nonoverlapping_bytesCshVzvyy7iigg_12salsa_ma
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvNtCshVzvyy7iigg_12salsa_macros5debug11dump_tokensNtCsRujiHMkeh3_11proc_macro25IdentEB4_(ptr nofree writeonly sret([32 x i8]) align 8 captures(none) %0, ptr nofree readonly align 8 captures(none) %1, ptr align 8 %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !48 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 8 uses
+  %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
   %i.c = alloca [16 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
@@ -321,11 +321,7 @@ bb.r:                                             ; preds = %bb.p
   %.sroa.33.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.33.0..sroa_idx.i.i, align 8, !noalias !50
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 1610612768, ptr %i.w, align 8, !noalias !50
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 20
-  store i16 0, ptr %.sroa.2.0..sroa_idx.i.i, align 4, !noalias !50
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 22
-  store i16 0, ptr %.sroa.3.0..sroa_idx.i.i, align 2, !noalias !50
+  store i64 1610612768, ptr %i.w, align 8, !noalias !50
   store ptr %i.b, ptr %i.a, align 8, !noalias !50
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @99, ptr %i.x, align 8, !noalias !50
@@ -422,7 +418,7 @@ bb.aj:                                            ; preds = %.body
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvNtCshVzvyy7iigg_12salsa_macros5debug11dump_tokensNtNtCscdodAO9FK5_5alloc6string6StringEB4_(ptr nofree writeonly sret([32 x i8]) align 8 captures(none) %0, ptr nofree readonly align 8 captures(none) %1, ptr align 8 %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !55 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 8 uses
+  %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
   %i.c = alloca [16 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
@@ -539,11 +535,7 @@ bb.r:                                             ; preds = %bb.p
   %.sroa.33.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.33.0..sroa_idx.i.i, align 8, !noalias !57
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 1610612768, ptr %i.w, align 8, !noalias !57
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 20
-  store i16 0, ptr %.sroa.2.0..sroa_idx.i.i, align 4, !noalias !57
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 22
-  store i16 0, ptr %.sroa.3.0..sroa_idx.i.i, align 2, !noalias !57
+  store i64 1610612768, ptr %i.w, align 8, !noalias !57
   store ptr %i.b, ptr %i.a, align 8, !noalias !57
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @99, ptr %i.x, align 8, !noalias !57
@@ -640,9 +632,9 @@ bb.aj:                                            ; preds = %.body
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvNtCshVzvyy7iigg_12salsa_macros5debug11dump_tokensRNtCsRujiHMkeh3_11proc_macro25IdentEB4_(ptr nofree writeonly sret([32 x i8]) align 8 captures(none) %0, ptr align 8 %1, ptr align 8 %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !66 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 8 uses
+  %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 8 uses
+  %i.c = alloca [24 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 8 uses
   %i.e = alloca [16 x i8], align 8                ; 6 uses
   %i.f = alloca [24 x i8], align 8                ; 7 uses
@@ -682,11 +674,7 @@ bb.b:                                             ; preds = %.noexc
   %.sroa.33.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store i64 0, ptr %.sroa.33.0..sroa_idx.i.i.i, align 8, !noalias !68
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i32 1610612768, ptr %i.o, align 8, !noalias !68
-  %.sroa.2.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 20
-  store i16 0, ptr %.sroa.2.0..sroa_idx.i.i.i, align 4, !noalias !68
-  %.sroa.3.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 22
-  store i16 0, ptr %.sroa.3.0..sroa_idx.i.i.i, align 2, !noalias !68
+  store i64 1610612768, ptr %i.o, align 8, !noalias !68
   store ptr %i.d, ptr %i.c, align 8, !noalias !68
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @99, ptr %i.p, align 8, !noalias !68
@@ -779,11 +767,7 @@ bb.o:                                             ; preds = %bb.m
   %.sroa.33.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.33.0..sroa_idx.i.i, align 8, !noalias !70
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 1610612768, ptr %i.ac, align 8, !noalias !70
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 20
-  store i16 0, ptr %.sroa.2.0..sroa_idx.i.i, align 4, !noalias !70
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 22
-  store i16 0, ptr %.sroa.3.0..sroa_idx.i.i, align 2, !noalias !70
+  store i64 1610612768, ptr %i.ac, align 8, !noalias !70
   store ptr %i.b, ptr %i.a, align 8, !noalias !70
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @99, ptr %i.ad, align 8, !noalias !70
@@ -880,7 +864,7 @@ bb.ag:                                            ; preds = %.body
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvNtCshVzvyy7iigg_12salsa_macros5debug11dump_tokensReEB4_(ptr nofree writeonly sret([32 x i8]) align 8 captures(none) %0, ptr %1, i64 %2, ptr align 8 %3) unnamed_addr #1 personality ptr @rust_eh_personality !guid !75 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 8 uses
+  %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
   %i.c = alloca [16 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
@@ -984,11 +968,7 @@ bb.l:                                             ; preds = %bb.j
   %.sroa.33.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   store i64 0, ptr %.sroa.33.0..sroa_idx.i.i, align 8, !noalias !77
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i32 1610612768, ptr %i.w, align 8, !noalias !77
-  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 20
-  store i16 0, ptr %.sroa.2.0..sroa_idx.i.i, align 4, !noalias !77
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 22
-  store i16 0, ptr %.sroa.3.0..sroa_idx.i.i, align 2, !noalias !77
+  store i64 1610612768, ptr %i.w, align 8, !noalias !77
   store ptr %i.b, ptr %i.a, align 8, !noalias !77
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @99, ptr %i.x, align 8, !noalias !77

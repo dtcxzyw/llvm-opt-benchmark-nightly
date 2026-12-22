@@ -205,7 +205,7 @@ _ZN4pugi12xml_document5resetEv.exit:              ; preds = %.lr.ph22.i.i, %._cr
 ; Function Attrs: mustprogress uwtable
 define void @_ZNK4pugi12xml_document4saveERNS_10xml_writerEPKcjNS_12xml_encodingE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(208) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef %2, i32 noundef %3, i32 noundef %4) local_unnamed_addr #6 align 2 {
 bb.a:
-  %5 = alloca %"class.pugi::impl::(anonymous namespace)::xml_buffered_writer", align 8 ; 19 uses
+  %5 = alloca %"class.pugi::impl::(anonymous namespace)::xml_buffered_writer", align 8 ; 18 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #49
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 10240
   store ptr %1, ptr %i.a, align 8, !tbaa !153
@@ -236,9 +236,7 @@ _ZN4pugi4impl12_GLOBAL__N_119xml_buffered_writerC2ERNS_10xml_writerENS_12xml_enc
   br i1 %or.cond, label %_ZN4pugi4impl12_GLOBAL__N_119xml_buffered_writer5writeEccc.exit, label %bb.b
 
 _ZN4pugi4impl12_GLOBAL__N_119xml_buffered_writer5writeEccc.exit: ; preds = %_ZN4pugi4impl12_GLOBAL__N_119xml_buffered_writerC2ERNS_10xml_writerENS_12xml_encodingE.exit
-  store i8 -17, ptr %5, align 8, !tbaa !90
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 1
-  store i8 -69, ptr %6, align 1, !tbaa !90
+  store i16 -17425, ptr %5, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 2
   store i8 -65, ptr %i.i, align 2, !tbaa !90
   store i64 3, ptr %i.b, align 8, !tbaa !155
@@ -641,15 +639,13 @@ bb.t:                                             ; preds = %bb.q
   br label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i.i
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i.i: ; preds = %bb.t, %bb.p
-  %.1.i.i.i.i = phi ptr [ %i.ca, %bb.p ], [ %i.ch, %bb.t ] ; 7 uses
+  %.1.i.i.i.i = phi ptr [ %i.ca, %bb.p ], [ %i.ch, %bb.t ] ; 6 uses
   store i8 20, ptr %.1.i.i.i.i, align 8, !tbaa !250
   %i.ci = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 1
   %i.cj = trunc i32 %i.bs to i8
   store i8 %i.cj, ptr %i.ci, align 1, !tbaa !251
-  %1 = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 2
-  store i8 0, ptr %1, align 2, !tbaa !253
-  %i.ck = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 3
-  store i8 0, ptr %i.ck, align 1, !tbaa !252
+  %i.ck = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 2
+  store i16 0, ptr %i.ck, align 2
   %i.cl = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 8
   %i.cm = getelementptr inbounds nuw i8, ptr %.1.i.i.i.i, i64 32
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cl, i8 0, i64 24, i1 false), !tbaa !254
@@ -1052,15 +1048,13 @@ bb.s:                                             ; preds = %bb.m, %bb.l
   br label %.critedge
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeENS1_10ast_type_tENS_16xpath_value_typeEPNS1_14xpath_ast_nodeES6_.exit: ; preds = %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i, %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i55
-  %.1.i.i.i.sink99 = phi ptr [ %.1.i.i.i, %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i ], [ %.1.i.i.i56, %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i55 ] ; 8 uses
+  %.1.i.i.i.sink99 = phi ptr [ %.1.i.i.i, %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i ], [ %.1.i.i.i56, %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i55 ] ; 7 uses
   %.sroa.022.4.extract.shift41.sink = lshr i64 %.sroa.022.075, 32
   %i.bv = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 1
   %i.bw = trunc i64 %.sroa.022.4.extract.shift41.sink to i8
   store i8 %i.bw, ptr %i.bv, align 1, !tbaa !251
-  %3 = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 2
-  store i8 0, ptr %3, align 2, !tbaa !253
-  %i.bx = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 3
-  store i8 0, ptr %i.bx, align 1, !tbaa !252
+  %i.bx = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 2
+  store i16 0, ptr %i.bx, align 2
   %i.by = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 8
   store ptr %.03573, ptr %i.by, align 8, !tbaa !247
   %i.bz = getelementptr inbounds nuw i8, ptr %.1.i.i.i.sink99, i64 16
@@ -1463,16 +1457,14 @@ bb.f:                                             ; preds = %bb.c
   br label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit: ; preds = %bb.f, %bb.b
-  %.1.i.i = phi ptr [ %i.h, %bb.b ], [ %i.o, %bb.f ] ; 8 uses
+  %.1.i.i = phi ptr [ %i.h, %bb.b ], [ %i.o, %bb.f ] ; 7 uses
   %i.p = trunc i32 %0 to i8
   store i8 %i.p, ptr %.1.i.i, align 8, !tbaa !250
   %i.q = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 1
   %i.r = trunc i32 %1 to i8
   store i8 %i.r, ptr %i.q, align 1, !tbaa !251
-  %4 = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 2
-  store i8 0, ptr %4, align 2, !tbaa !253
-  %i.s = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 3
-  store i8 0, ptr %i.s, align 1, !tbaa !252
+  %i.s = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 2
+  store i16 0, ptr %i.s, align 2
   %i.t = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 8
   store ptr %2, ptr %i.t, align 8, !tbaa !247
   %i.u = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 16
@@ -1875,15 +1867,13 @@ bb.ci:                                            ; preds = %bb.cf
   br label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i381
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i381: ; preds = %bb.ci, %bb.ce
-  %.1.i.i.i382 = phi ptr [ %i.kb, %bb.ce ], [ %i.ki, %bb.ci ] ; 7 uses
+  %.1.i.i.i382 = phi ptr [ %i.kb, %bb.ce ], [ %i.ki, %bb.ci ] ; 6 uses
   %i.kj = select i1 %i.jt, i8 29, i8 30
   store i8 %i.kj, ptr %.1.i.i.i382, align 8, !tbaa !250
-  %2 = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 1
-  store i8 3, ptr %2, align 1, !tbaa !251
-  %i.kk = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 2
-  store i8 0, ptr %i.kk, align 2, !tbaa !253
-  %i.kl = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 3
-  store i8 0, ptr %i.kl, align 1, !tbaa !252
+  %i.kk = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 1
+  store i8 3, ptr %i.kk, align 1, !tbaa !251
+  %i.kl = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 2
+  store i16 0, ptr %i.kl, align 2
   %i.km = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 8
   store ptr %.0.val1, ptr %i.km, align 8, !tbaa !247
   %i.kn = getelementptr inbounds nuw i8, ptr %.1.i.i.i382, i64 16
@@ -2263,15 +2253,13 @@ bb.ds:                                            ; preds = %bb.dp
   br label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i456
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i456: ; preds = %bb.ds, %bb.do
-  %.1.i.i.i457 = phi ptr [ %i.pd, %bb.do ], [ %i.pk, %bb.ds ] ; 7 uses
+  %.1.i.i.i457 = phi ptr [ %i.pd, %bb.do ], [ %i.pk, %bb.ds ] ; 6 uses
   %i.pl = select i1 %i.ov, i8 31, i8 32
   store i8 %i.pl, ptr %.1.i.i.i457, align 8, !tbaa !250
-  %3 = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 1
-  store i8 3, ptr %3, align 1, !tbaa !251
-  %i.pm = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 2
-  store i8 0, ptr %i.pm, align 2, !tbaa !253
-  %i.pn = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 3
-  store i8 0, ptr %i.pn, align 1, !tbaa !252
+  %i.pm = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 1
+  store i8 3, ptr %i.pm, align 1, !tbaa !251
+  %i.pn = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 2
+  store i16 0, ptr %i.pn, align 2
   %i.po = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 8
   store ptr %.0.val1, ptr %i.po, align 8, !tbaa !247
   %i.pp = getelementptr inbounds nuw i8, ptr %.1.i.i.i457, i64 16
@@ -2349,15 +2337,13 @@ bb.ea:                                            ; preds = %bb.dx
   br label %_ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i470
 
 _ZN4pugi4impl12_GLOBAL__N_112xpath_parser10alloc_nodeEv.exit.i470: ; preds = %bb.ea, %bb.dw
-  %.1.i.i.i471 = phi ptr [ %i.qf, %bb.dw ], [ %i.qm, %bb.ea ] ; 7 uses
+  %.1.i.i.i471 = phi ptr [ %i.qf, %bb.dw ], [ %i.qm, %bb.ea ] ; 6 uses
   %i.qn = select i1 %i.px, i8 40, i8 41
   store i8 %i.qn, ptr %.1.i.i.i471, align 8, !tbaa !250
-  %4 = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 1
-  store i8 2, ptr %4, align 1, !tbaa !251
-  %i.qo = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 2
-  store i8 0, ptr %i.qo, align 2, !tbaa !253
-  %i.qp = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 3
-  store i8 0, ptr %i.qp, align 1, !tbaa !252
+  %i.qo = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 1
+  store i8 2, ptr %i.qo, align 1, !tbaa !251
+  %i.qp = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 2
+  store i16 0, ptr %i.qp, align 2
   %i.qq = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 8
   store ptr %.0.val1, ptr %i.qq, align 8, !tbaa !247
   %i.qr = getelementptr inbounds nuw i8, ptr %.1.i.i.i471, i64 16
@@ -2760,10 +2746,8 @@ bb.bz:                                            ; preds = %bb.bw
   br label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz, %bb.bv
-  %.1.i.i.i98 = phi ptr [ %i.ki, %bb.bv ], [ %i.kp, %bb.bz ] ; 8 uses
-  store i8 56, ptr %.1.i.i.i98, align 8, !tbaa !250
-  %2 = getelementptr inbounds nuw i8, ptr %.1.i.i.i98, i64 1
-  store i8 1, ptr %2, align 1, !tbaa !251
+  %.1.i.i.i98 = phi ptr [ %i.ki, %bb.bv ], [ %i.kp, %bb.bz ] ; 7 uses
+  store i16 312, ptr %.1.i.i.i98, align 8
   %i.kq = getelementptr inbounds nuw i8, ptr %.1.i.i.i98, i64 2
   store i8 %.231148.ph, ptr %i.kq, align 2, !tbaa !253
   %i.kr = getelementptr inbounds nuw i8, ptr %.1.i.i.i98, i64 3

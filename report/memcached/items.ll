@@ -204,15 +204,13 @@ bb.s:                                             ; preds = %bb.r
   %i.ca = shl nuw nsw i32 %i.br, 2
   %i.cb = and i32 %i.ca, 8
   %i.cc = zext nneg i32 %i.cb to i64
-  %5 = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.cc ; 5 uses
-  %i.cd = getelementptr inbounds nuw i8, ptr %5, i64 28
-  store i32 0, ptr %i.cd, align 4, !tbaa !26
-  %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 24
-  store i32 0, ptr %i.ce, align 8, !tbaa !26
-  %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, i8 0, i64 16, i1 false), !tbaa !54
+  %i.cd = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.cc ; 4 uses
+  %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 24
+  store i64 0, ptr %i.ce, align 8
+  %i.cf = getelementptr inbounds nuw i8, ptr %i.cd, i64 16
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.cd, i8 0, i64 16, i1 false), !tbaa !54
   store ptr %.065, ptr %i.cf, align 8, !tbaa !32
-  %i.cg = getelementptr inbounds nuw i8, ptr %5, i64 41
+  %i.cg = getelementptr inbounds nuw i8, ptr %i.cd, i64 41
   store i8 %.062, ptr %i.cg, align 1, !tbaa !33
   br label %bb.t
 

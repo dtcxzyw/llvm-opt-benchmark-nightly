@@ -171,9 +171,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 304
   store ptr null, ptr %i.b, align 8, !tbaa !52
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 312
-  store i8 0, ptr %i.c, align 8, !tbaa !53
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 313
-  store i8 0, ptr %4, align 1, !tbaa !54
+  store i16 0, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 320
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.d, i8 0, i64 32, i1 false), !tbaa !28
   store ptr getelementptr inbounds nuw inrange(-24, 16) (i8, ptr @_ZTCN5nglog10LogMessage9LogStreamE0_So, i64 24), ptr %0, align 8, !tbaa !10
@@ -329,7 +327,7 @@ bb.a:
   %1 = alloca %"class.nglog::LogMessageFatal", align 8 ; 5 uses
   %i.a = load ptr, ptr @_ZN5nglogL31g_program_invocation_short_nameE, align 8, !tbaa !13
   %.not = icmp eq ptr %i.a, null
-  br i1 %.not, label %.critedge, label %bb.b, !prof !55
+  br i1 %.not, label %.critedge, label %bb.b, !prof !53
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
@@ -429,7 +427,7 @@ bb.b:                                             ; preds = %.lr.ph.i
   %spec.select.i.i = select i1 %i.l, ptr %i.b, ptr @.str.12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #25
   %i.m = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 1024, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.11, i32 noundef 18, ptr noundef %i.j, ptr noundef nonnull %spec.select.i.i) #25 ; 0 uses
-  %i.n = load ptr, ptr @stderr, align 8, !tbaa !57
+  %i.n = load ptr, ptr @stderr, align 8, !tbaa !55
   %i.o = call i32 @fileno(ptr noundef %i.n) #25
   %i.p = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.c) #26
   %i.q = call i64 @write(i32 noundef %i.o, ptr noundef nonnull readonly %i.c, i64 noundef %i.p) ; 0 uses
@@ -440,7 +438,7 @@ bb.b:                                             ; preds = %.lr.ph.i
 bb.c:                                             ; preds = %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
   %i.r = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.a, i64 noundef 100, ptr noundef nonnull @.str.14, ptr noundef nonnull @.str.11, i32 noundef 18, ptr noundef %i.j) #25 ; 0 uses
-  %i.s = load ptr, ptr @stderr, align 8, !tbaa !57
+  %i.s = load ptr, ptr @stderr, align 8, !tbaa !55
   %i.t = call i32 @fileno(ptr noundef %i.s) #25
   %i.u = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %i.a) #26
   %i.v = call i64 @write(i32 noundef %i.t, ptr noundef nonnull readonly %i.a, i64 noundef %i.u) ; 0 uses
@@ -478,7 +476,7 @@ bb.a:
   %0 = alloca %"class.nglog::LogMessageFatal", align 8 ; 5 uses
   %i.a = load ptr, ptr @_ZN5nglogL31g_program_invocation_short_nameE, align 8, !tbaa !13
   %.not = icmp eq ptr %i.a, null
-  br i1 %.not, label %bb.b, label %.critedge, !prof !58
+  br i1 %.not, label %bb.b, label %.critedge, !prof !56
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
@@ -565,7 +563,7 @@ bb.b:                                             ; preds = %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #25
   %i.o = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %i.c, i64 noundef 1024, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.11, i32 noundef 18, ptr noundef nonnull %i.l, ptr noundef nonnull %spec.select.i.i) #25 ; 0 uses
   invoke fastcc void @_ZN5nglogL18DebugWriteToStringEPKcPv(ptr noundef nonnull %i.c, ptr noundef nonnull %0)
-          to label %.noexc3 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !callees !59, !inline_history !60
+          to label %.noexc3 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !callees !57, !inline_history !58
 
 .noexc3:                                          ; preds = %.noexc2
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #25
@@ -604,7 +602,7 @@ bb.e:                                             ; preds = %.noexc4, %.noexc3
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i, %.noexc2, %bb.b, %bb.d, %bb.a
   %lpad.loopexit.split-lp12 = landingpad { ptr, i32 }
           cleanup
-  %i.v = load ptr, ptr %0, align 8, !tbaa !61     ; 2 uses
+  %i.v = load ptr, ptr %0, align 8, !tbaa !59     ; 2 uses
   %i.w = icmp eq ptr %i.v, %i.e
   br i1 %i.w, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
@@ -713,9 +711,9 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVSt15basic_streambufIcSt11char_traitsIcEE, i64 16), ptr %i.f, align 8, !tbaa !10
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 64
-  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.g) #25, !inline_history !62
-  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #25, !inline_history !62
-  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(88) %i.d, i64 noundef 352) #29, !inline_history !63
+  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.g) #25, !inline_history !60
+  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #25, !inline_history !60
+  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(88) %i.d, i64 noundef 352) #29, !inline_history !61
   ret void
 }
 
@@ -852,7 +850,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
-  store ptr null, ptr %i.a, align 8, !tbaa !65
+  store ptr null, ptr %i.a, align 8, !tbaa !63
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(1024) %i.b, i8 0, i64 1024, i1 false)
   %i.i = tail call i32 @geteuid() #25             ; 2 uses
@@ -864,7 +862,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %or.cond.i.i.i, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %i.n = load ptr, ptr %0, align 8, !tbaa !67
+  %i.n = load ptr, ptr %0, align 8, !tbaa !65
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
@@ -982,19 +980,17 @@ attributes #29 = { builtin nounwind }
 !50 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !11, i64 0}
 !51 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !45, i64 0, !46, i64 216, !5, i64 224, !27, i64 225, !47, i64 232, !48, i64 240, !49, i64 248, !50, i64 256}
 !52 = !{!51, !46, i64 216}
-!53 = !{!51, !5, i64 224}
-!54 = !{!51, !27, i64 225}
-!55 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!56 = !{!"p1 _ZTS8_IO_FILE", !11, i64 0}
-!57 = !{!56, !56, i64 0}
-!58 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!59 = distinct !{ptr @_ZN5nglogL18DebugWriteToStringEPKcPv, null}
-!60 = distinct !{null, null}
-!61 = !{!37, !12, i64 0}
-!62 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev, ptr @_ZN5nglog10LogMessage9LogStreamD1Ev}
-!63 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev}
-!64 = !{!"p1 _ZTS6passwd", !11, i64 0}
-!65 = !{!64, !64, i64 0}
-!66 = !{!"_ZTS6passwd", !12, i64 0, !12, i64 8, !6, i64 16, !6, i64 20, !12, i64 24, !12, i64 32, !12, i64 40}
-!67 = !{!66, !12, i64 0}
+!53 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!54 = !{!"p1 _ZTS8_IO_FILE", !11, i64 0}
+!55 = !{!54, !54, i64 0}
+!56 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!57 = distinct !{ptr @_ZN5nglogL18DebugWriteToStringEPKcPv, null}
+!58 = distinct !{null, null}
+!59 = !{!37, !12, i64 0}
+!60 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev, ptr @_ZN5nglog10LogMessage9LogStreamD1Ev}
+!61 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev}
+!62 = !{!"p1 _ZTS6passwd", !11, i64 0}
+!63 = !{!62, !62, i64 0}
+!64 = !{!"_ZTS6passwd", !12, i64 0, !12, i64 8, !6, i64 16, !6, i64 20, !12, i64 24, !12, i64 32, !12, i64 40}
+!65 = !{!64, !12, i64 0}
 end_hunk_0

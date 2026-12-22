@@ -21,15 +21,13 @@ bb.a:
   store i32 0, ptr %i.d, align 8, !tbaa !33
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @BrotliInitBitReader(ptr noundef nonnull %i.e) #4
-  store i32 0, ptr %0, align 8, !tbaa !34
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 772 ; 2 uses
   %i.g = load i32, ptr %i.f, align 4
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i64 0, ptr %i.h, align 8, !tbaa !35
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 0, ptr %4, align 4, !tbaa !36
+  store i64 0, ptr %i.h, align 8, !tbaa !34
+  store i64 0, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 88
-  store i32 0, ptr %i.i, align 8, !tbaa !37
+  store i32 0, ptr %i.i, align 8, !tbaa !35
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 424
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 744
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 256
@@ -47,16 +45,16 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.q, i8 0, i64 16, i1 false), !tbaa !23
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.r, i8 0, i64 16, i1 false), !tbaa !23
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, i8 0, i64 16, i1 false), !tbaa !24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.k, i8 0, i64 28, i1 false), !tbaa !38
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.k, i8 0, i64 28, i1 false), !tbaa !36
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.n, i8 0, i64 16, i1 false), !tbaa !25
   store i32 %i.t, ptr %i.f, align 4
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 96
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store <4 x i32> <i32 16, i32 15, i32 11, i32 4>, ptr %i.v, align 8, !tbaa !39
-  store <4 x i32> zeroinitializer, ptr %i.u, align 8, !tbaa !39
+  store <4 x i32> <i32 16, i32 15, i32 11, i32 4>, ptr %i.v, align 8, !tbaa !37
+  store <4 x i32> zeroinitializer, ptr %i.u, align 8, !tbaa !37
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 440
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i8 0, i64 16, i1 false), !tbaa !23
-  store i64 63, ptr %i.w, align 8, !tbaa !40
+  store i64 63, ptr %i.w, align 8, !tbaa !38
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 808
   store ptr null, ptr %i.x, align 8, !tbaa !26
   %i.y = tail call ptr @BrotliSharedDictionaryCreateInstance(ptr noundef %1, ptr noundef %2, ptr noundef %3) #4 ; 2 uses
@@ -87,7 +85,7 @@ declare ptr @BrotliSharedDictionaryCreateInstance(ptr noundef, ptr noundef, ptr 
 define hidden void @BrotliDecoderStateMetablockBegin(ptr nofree noundef writeonly captures(none) initializes((132, 136), (160, 200), (208, 224), (232, 248), (280, 304), (312, 384), (408, 424), (716, 717), (784, 800)) %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 132
-  store i32 0, ptr %i.a, align 4, !tbaa !41
+  store i32 0, ptr %i.a, align 4, !tbaa !39
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 280
   store i64 16777216, ptr %i.b, align 8, !tbaa !24
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288
@@ -109,7 +107,7 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 784
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 408
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 716
-  store i8 0, ptr %i.m, align 4, !tbaa !42
+  store i8 0, ptr %i.m, align 4, !tbaa !40
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 232
@@ -174,37 +172,37 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 792 ; 2 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !28
-  tail call void %i.b(ptr noundef %i.d, ptr noundef %i.f) #4, !inline_history !43
+  tail call void %i.b(ptr noundef %i.d, ptr noundef %i.f) #4, !inline_history !41
   store ptr null, ptr %i.e, align 8, !tbaa !28
   %i.g = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.h = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 784 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !29
-  tail call void %i.g(ptr noundef %i.h, ptr noundef %i.j) #4, !inline_history !43
+  tail call void %i.g(ptr noundef %i.h, ptr noundef %i.j) #4, !inline_history !41
   store ptr null, ptr %i.i, align 8, !tbaa !29
   %i.k = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.l = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 408 ; 2 uses
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !22
-  tail call void %i.k(ptr noundef %i.l, ptr noundef %i.n) #4, !inline_history !43
+  tail call void %i.k(ptr noundef %i.l, ptr noundef %i.n) #4, !inline_history !41
   store ptr null, ptr %i.m, align 8, !tbaa !22
   %i.o = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.p = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !30
-  tail call void %i.o(ptr noundef %i.p, ptr noundef %i.r) #4, !inline_history !43
+  tail call void %i.o(ptr noundef %i.p, ptr noundef %i.r) #4, !inline_history !41
   store ptr null, ptr %i.q, align 8, !tbaa !30
   %i.s = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.t = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !31
-  tail call void %i.s(ptr noundef %i.t, ptr noundef %i.v) #4, !inline_history !43
+  tail call void %i.s(ptr noundef %i.t, ptr noundef %i.v) #4, !inline_history !41
   store ptr null, ptr %i.u, align 8, !tbaa !31
   %i.w = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.x = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 2 uses
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !32
-  tail call void %i.w(ptr noundef %i.x, ptr noundef %i.z) #4, !inline_history !43
+  tail call void %i.w(ptr noundef %i.x, ptr noundef %i.z) #4, !inline_history !41
   store ptr null, ptr %i.y, align 8, !tbaa !32
   %i.aa = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.ab = load ptr, ptr %i.c, align 8, !tbaa !20
@@ -225,9 +223,9 @@ bb.a:
   %i.ak = load ptr, ptr %i.a, align 8, !tbaa !19
   %i.al = load ptr, ptr %i.c, align 8, !tbaa !20
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 2 uses
-  %i.an = load ptr, ptr %i.am, align 8, !tbaa !44
+  %i.an = load ptr, ptr %i.am, align 8, !tbaa !42
   tail call void %i.ak(ptr noundef %i.al, ptr noundef %i.an) #4
-  store ptr null, ptr %i.am, align 8, !tbaa !44
+  store ptr null, ptr %i.am, align 8, !tbaa !42
   ret void
 }
 
@@ -246,19 +244,19 @@ bb.a:
   %i.f = tail call ptr %i.c(ptr noundef %i.e, i64 noundef %reass.mul) #4 ; 3 uses
   %i.g = trunc i64 %2 to i16
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i16 %i.g, ptr %i.h, align 8, !tbaa !45
+  store i16 %i.g, ptr %i.h, align 8, !tbaa !43
   %i.i = trunc i64 %3 to i16
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i16 %i.i, ptr %i.j, align 2, !tbaa !46
+  store i16 %i.i, ptr %i.j, align 2, !tbaa !44
   %i.k = trunc i64 %4 to i16
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 20
-  store i16 %i.k, ptr %i.l, align 4, !tbaa !47
-  store ptr %i.f, ptr %1, align 8, !tbaa !48
+  store i16 %i.k, ptr %i.l, align 4, !tbaa !45
+  store ptr %i.f, ptr %1, align 8, !tbaa !46
   %i.m = icmp ne ptr %i.f, null                   ; 2 uses
   %i.n = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %4
   %i.o = select i1 %i.m, ptr %i.n, ptr null
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.o, ptr %i.p, align 8, !tbaa !49
+  store ptr %i.o, ptr %i.p, align 8, !tbaa !47
   %i.q = zext i1 %i.m to i32
   ret i32 %i.q
 }
@@ -310,20 +308,18 @@ attributes #4 = { nounwind }
 !31 = !{!17, !12, i64 208}
 !32 = !{!17, !12, i64 232}
 !33 = !{!17, !5, i64 128}
-!34 = !{!17, !5, i64 0}
-!35 = !{!17, !8, i64 80}
-!36 = !{!17, !5, i64 4}
-!37 = !{!17, !5, i64 88}
-!38 = !{!4, !4, i64 0}
-!39 = !{!5, !5, i64 0}
-!40 = !{!17, !8, i64 440}
-!41 = !{!17, !5, i64 132}
-!42 = !{!17, !4, i64 716}
-!43 = !{ptr @BrotliDecoderStateCleanupAfterMetablock}
-!44 = !{!17, !9, i64 256}
-!45 = !{!14, !13, i64 16}
-!46 = !{!14, !13, i64 18}
-!47 = !{!14, !13, i64 20}
-!48 = !{!14, !12, i64 0}
-!49 = !{!14, !9, i64 8}
+!34 = !{!17, !8, i64 80}
+!35 = !{!17, !5, i64 88}
+!36 = !{!4, !4, i64 0}
+!37 = !{!5, !5, i64 0}
+!38 = !{!17, !8, i64 440}
+!39 = !{!17, !5, i64 132}
+!40 = !{!17, !4, i64 716}
+!41 = !{ptr @BrotliDecoderStateCleanupAfterMetablock}
+!42 = !{!17, !9, i64 256}
+!43 = !{!14, !13, i64 16}
+!44 = !{!14, !13, i64 18}
+!45 = !{!14, !13, i64 20}
+!46 = !{!14, !12, i64 0}
+!47 = !{!14, !9, i64 8}
 end_hunk_0

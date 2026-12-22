@@ -204,7 +204,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !138  ; 8 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !138  ; 7 uses
   %.not.i.i.i = icmp eq ptr %i.d, null
   br i1 %.not.i.i.i, label %_ZNSt12__shared_ptrIN5arrow12StatusDetailELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i, label %bb.c
 
@@ -216,9 +216,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.g, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  store i32 0, ptr %i.e, align 8, !tbaa !140
-  %1 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  store i32 0, ptr %1, align 4, !tbaa !141
+  store i64 0, ptr %i.e, align 8
   %i.i = load ptr, ptr %i.d, align 8, !tbaa !51
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %i.k = load ptr, ptr %i.j, align 8
@@ -274,12 +272,12 @@ bb.i:                                             ; preds = %_ZN5arrow6Status5St
 }
 
 ; Function Attrs: mustprogress noinline nounwind uwtable
-define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #17 comdat align 2 personality ptr @__gxx_personality_v0 !guid !143 {
+define linkonce_odr void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #17 comdat align 2 personality ptr @__gxx_personality_v0 !guid !140 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !51
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #25, !inline_history !142
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #25, !inline_history !139
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !41
   %.not.i = icmp eq i8 %i.e, 0
@@ -304,7 +302,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !51
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #25, !inline_history !142
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #25, !inline_history !139
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -501,9 +499,6 @@ attributes #27 = { nounwind willreturn memory(read) }
 !136 = distinct !{null, null, null, null}
 !137 = !{i64 -4520811060228539852}
 !138 = !{!62, !61, i64 0}
-!139 = !{!"_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !5, i64 8, !5, i64 12}
-!140 = !{!139, !5, i64 8}
-!141 = !{!139, !5, i64 12}
-!142 = distinct !{null}
-!143 = !{i64 -227505617863360783}
+!139 = distinct !{null}
+!140 = !{i64 -227505617863360783}
 end_hunk_0

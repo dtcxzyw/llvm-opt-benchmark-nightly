@@ -89,18 +89,17 @@ bb.b:                                             ; preds = %bb.a
   tail call void @uv__io_stop(ptr noundef nonnull %0, ptr noundef nonnull %i.d, i32 noundef 1) #9
   %i.e = load i32, ptr %i.a, align 8
   %i.f = tail call i32 @uv__close(i32 noundef %i.e) #9 ; 0 uses
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 556 ; 4 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 556 ; 2 uses
   %i.h = load i32, ptr %i.g, align 4
   %i.i = tail call i32 @uv__close(i32 noundef %i.h) #9 ; 0 uses
-  store i32 -1, ptr %i.a, align 8
-  store i32 -1, ptr %i.g, align 4
+  store i64 -1, ptr %i.a, align 8
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %.019 = load ptr, ptr %i.j, align 8             ; 2 uses
   %.not20 = icmp eq ptr %.019, %i.j
   br i1 %.not20, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.d
-  %.021 = phi ptr [ %.0, %bb.d ], [ %.019, %bb.b ] ; 4 uses
+  %.021 = phi ptr [ %.0, %bb.d ], [ %.019, %bb.b ] ; 3 uses
   %i.k = getelementptr inbounds i8, ptr %.021, i64 -16
   %i.l = load i32, ptr %i.k, align 8
   %.not18 = icmp eq i32 %i.l, 16
@@ -108,9 +107,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.lr.ph
   %i.m = getelementptr inbounds nuw i8, ptr %.021, i64 112
-  store i32 0, ptr %i.m, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %.021, i64 116
-  store i32 0, ptr %1, align 4
+  store i64 0, ptr %i.m, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph, %bb.c
@@ -139,8 +136,7 @@ bb.f:                                             ; preds = %bb.e
   %i.s = tail call i32 @uv__close(i32 noundef %i.r) #9 ; 0 uses
   %i.t = load i32, ptr %i.g, align 4
   %i.u = tail call i32 @uv__close(i32 noundef %i.t) #9 ; 0 uses
-  store i32 -1, ptr %i.a, align 8
-  store i32 -1, ptr %i.g, align 4
+  store i64 -1, ptr %i.a, align 8
   br label %uv__signal_loop_once_init.exit
 
 uv__signal_loop_once_init.exit:                   ; preds = %bb.f, %bb.e, %._crit_edge.thread, %._crit_edge, %bb.a
@@ -543,9 +539,7 @@ bb.e:                                             ; preds = %bb.a, %bb.c
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 104
   store i32 0, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 144
-  store i32 0, ptr %i.v, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 148
-  store i32 0, ptr %2, align 4
+  store i64 0, ptr %i.v, align 8
   br label %uv__signal_loop_once_init.exit
 
 uv__signal_loop_once_init.exit:                   ; preds = %bb.d, %bb.b, %bb.e

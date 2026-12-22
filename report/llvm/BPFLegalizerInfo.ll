@@ -29,55 +29,59 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.idx.i = phi i64 [ 8, %bb.a ], [ %.add.i.2, %bb.b ] ; 4 uses
-  %.ptr.i = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 6 uses
+  %.idx.i = phi i64 [ 8, %bb.a ], [ %.add.i.2, %bb.b ] ; 5 uses
+  %.ptr.i = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 5 uses
   store i32 0, ptr %.ptr.i, align 8, !tbaa !25
   %i.a = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 4
   store i8 0, ptr %i.a, align 4, !tbaa !26
-  %i.b = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 8
-  %i.c = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 24
-  store ptr %i.c, ptr %i.b, align 8, !tbaa !11
-  %i.d = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 16
-  store i32 0, ptr %i.d, align 8, !tbaa !12
-  %i.e = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 20
-  store i32 2, ptr %i.e, align 4, !tbaa !27
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 6 uses
-  %.ptr.i.1 = getelementptr inbounds nuw i8, ptr %i.f, i64 168
-  store i32 0, ptr %.ptr.i.1, align 8, !tbaa !25
-  %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 172
-  store i8 0, ptr %i.g, align 4, !tbaa !26
-  %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 176
-  %i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 192
-  store ptr %i.i, ptr %i.h, align 8, !tbaa !11
-  %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 184
-  store i32 0, ptr %i.j, align 8, !tbaa !12
-  %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 188
-  store i32 2, ptr %i.k, align 4, !tbaa !27
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 6 uses
-  %.ptr.i.2 = getelementptr inbounds nuw i8, ptr %i.l, i64 336
-  store i32 0, ptr %.ptr.i.2, align 8, !tbaa !25
-  %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 340
-  store i8 0, ptr %i.m, align 4, !tbaa !26
-  %i.n = getelementptr inbounds nuw i8, ptr %i.l, i64 344
-  %2 = getelementptr inbounds nuw i8, ptr %i.l, i64 360
-  store ptr %2, ptr %i.n, align 8, !tbaa !11
-  %i.o = getelementptr inbounds nuw i8, ptr %i.l, i64 352
-  store i32 0, ptr %i.o, align 8, !tbaa !12
-  %i.p = getelementptr inbounds nuw i8, ptr %i.l, i64 356
-  store i32 2, ptr %i.p, align 4, !tbaa !27
-  %.add.i.2 = add nuw nsw i64 %.idx.i, 504        ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 8
+  %i.b = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 24
+  store ptr %i.b, ptr %2, align 8, !tbaa !11
+  %i.c = getelementptr inbounds nuw i8, ptr %.ptr.i, i64 16
+  store i64 8589934592, ptr %i.c, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 5 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 168
+  store i32 0, ptr %i.d, align 8, !tbaa !25
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 172
+  store i8 0, ptr %i.e, align 4, !tbaa !26
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 176
+  %.ptr.i.1 = getelementptr inbounds nuw i8, ptr %3, i64 192
+  store ptr %.ptr.i.1, ptr %i.f, align 8, !tbaa !11
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 184
+  store i64 8589934592, ptr %i.g, align 8
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 5 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 336
+  store i32 0, ptr %i.i, align 8, !tbaa !25
+  %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 340
+  store i8 0, ptr %i.j, align 4, !tbaa !26
+  %4 = getelementptr inbounds nuw i8, ptr %i.h, i64 344
+  %i.k = getelementptr inbounds nuw i8, ptr %i.h, i64 360
+  store ptr %i.k, ptr %4, align 8, !tbaa !11
+  %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 352
+  store i64 8589934592, ptr %i.l, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 %.idx.i ; 5 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %5, i64 504
+  store i32 0, ptr %i.m, align 8, !tbaa !25
+  %i.n = getelementptr inbounds nuw i8, ptr %5, i64 508
+  store i8 0, ptr %i.n, align 4, !tbaa !26
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 512
+  %i.o = getelementptr inbounds nuw i8, ptr %5, i64 528
+  store ptr %i.o, ptr %6, align 8, !tbaa !11
+  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 520
+  store i64 8589934592, ptr %i.p, align 8
+  %.add.i.2 = add nuw nsw i64 %.idx.i, 672        ; 2 uses
   %i.q = icmp eq i64 %.add.i.2, 46376
   br i1 %i.q, label %_ZN4llvm13LegalizerInfoC2Ev.exit, label %bb.b
 
 _ZN4llvm13LegalizerInfoC2Ev.exit:                 ; preds = %bb.b
-  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm16BPFLegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !14
+  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm16BPFLegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !13
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN4llvm13LegalizerInfoD2Ev(ptr noundef nonnull align 8 dead_on_return(46376) dereferenceable(46376) %0) unnamed_addr #1 comdat align 2 {
 bb.a:
-  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm13LegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !14
+  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm13LegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !13
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm15LegalizeRuleSetD2Ev.exit, %bb.a
@@ -87,7 +91,7 @@ bb.b:                                             ; preds = %_ZN4llvm15LegalizeR
   %i.a = getelementptr inbounds nuw i8, ptr %.ptr1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !11   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.ptr1, i64 16
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !12   ; 2 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !14   ; 2 uses
   %.not4.i.i.i = icmp eq i32 %i.d, 0
   br i1 %.not4.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseINS_12LegalizeRuleELb0EE13destroy_rangeEPS1_S3_.exit.i.i, label %.lr.ph.i.preheader.i.i
 
@@ -107,7 +111,7 @@ bb.b:                                             ; preds = %_ZN4llvm15LegalizeR
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
   %i.j = getelementptr inbounds i8, ptr %.05.i.i.i, i64 -32 ; 2 uses
-  %i.k = tail call noundef zeroext i1 %i.i(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %i.j, i32 noundef 3) #6, !inline_history !28 ; 0 uses
+  %i.k = tail call noundef zeroext i1 %i.i(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %i.j, i32 noundef 3) #6, !inline_history !27 ; 0 uses
   br label %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i
 
 _ZNSt14_Function_baseD2Ev.exit.i.i.i.i:           ; preds = %bb.c, %.lr.ph.i.i.i
@@ -117,7 +121,7 @@ _ZNSt14_Function_baseD2Ev.exit.i.i.i.i:           ; preds = %bb.c, %.lr.ph.i.i.i
   br i1 %.not.i1.i.i.i.i, label %_ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i
-  %i.n = tail call noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(72) %i.g, ptr noundef nonnull align 8 dereferenceable(72) %i.g, i32 noundef 3) #6, !inline_history !28 ; 0 uses
+  %i.n = tail call noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(72) %i.g, ptr noundef nonnull align 8 dereferenceable(72) %i.g, i32 noundef 3) #6, !inline_history !27 ; 0 uses
   br label %_ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i
 
 _ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i:            ; preds = %bb.d, %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i
@@ -149,7 +153,7 @@ bb.f:                                             ; preds = %_ZN4llvm15LegalizeR
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN4llvm16BPFLegalizerInfoD0Ev(ptr noundef nonnull align 8 dereferenceable(46376) %0) unnamed_addr #2 comdat align 2 {
 bb.a:
-  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm13LegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !14
+  store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN4llvm13LegalizerInfoE, i64 16), ptr %0, align 8, !tbaa !13
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZN4llvm15LegalizeRuleSetD2Ev.exit.i, %bb.a
@@ -159,7 +163,7 @@ bb.b:                                             ; preds = %_ZN4llvm15LegalizeR
   %i.a = getelementptr inbounds nuw i8, ptr %.ptr1.i, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !11   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %.ptr1.i, i64 16
-  %i.d = load i32, ptr %i.c, align 8, !tbaa !12   ; 2 uses
+  %i.d = load i32, ptr %i.c, align 8, !tbaa !14   ; 2 uses
   %.not4.i.i.i.i = icmp eq i32 %i.d, 0
   br i1 %.not4.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseINS_12LegalizeRuleELb0EE13destroy_rangeEPS1_S3_.exit.i.i.i, label %.lr.ph.i.preheader.i.i.i
 
@@ -179,7 +183,7 @@ bb.b:                                             ; preds = %_ZN4llvm15LegalizeR
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i.i
   %i.j = getelementptr inbounds i8, ptr %.05.i.i.i.i, i64 -32 ; 2 uses
-  %i.k = tail call noundef zeroext i1 %i.i(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %i.j, i32 noundef 3) #6, !inline_history !29 ; 0 uses
+  %i.k = tail call noundef zeroext i1 %i.i(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %i.j, i32 noundef 3) #6, !inline_history !28 ; 0 uses
   br label %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i.i
 
 _ZNSt14_Function_baseD2Ev.exit.i.i.i.i.i:         ; preds = %bb.c, %.lr.ph.i.i.i.i
@@ -189,7 +193,7 @@ _ZNSt14_Function_baseD2Ev.exit.i.i.i.i.i:         ; preds = %bb.c, %.lr.ph.i.i.i
   br i1 %.not.i1.i.i.i.i.i, label %_ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i.i, label %bb.d
 
 bb.d:                                             ; preds = %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i.i
-  %i.n = tail call noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(72) %i.g, ptr noundef nonnull align 8 dereferenceable(72) %i.g, i32 noundef 3) #6, !inline_history !29 ; 0 uses
+  %i.n = tail call noundef zeroext i1 %i.m(ptr noundef nonnull align 8 dereferenceable(72) %i.g, ptr noundef nonnull align 8 dereferenceable(72) %i.g, i32 noundef 3) #6, !inline_history !28 ; 0 uses
   br label %_ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i.i
 
 _ZN4llvm12LegalizeRuleD2Ev.exit.i.i.i.i:          ; preds = %bb.d, %_ZNSt14_Function_baseD2Ev.exit.i.i.i.i.i
@@ -264,9 +268,9 @@ attributes #7 = { builtin nounwind }
 !9 = !{!"any pointer", !5, i64 0}
 !10 = !{!"_ZTSN4llvm15SmallVectorBaseIjEE", !9, i64 0, !6, i64 8, !6, i64 12}
 !11 = !{!10, !9, i64 0}
-!12 = !{!10, !6, i64 8}
-!13 = !{!"vtable pointer", !4, i64 0}
-!14 = !{!13, !13, i64 0}
+!12 = !{!"vtable pointer", !4, i64 0}
+!13 = !{!12, !12, i64 0}
+!14 = !{!10, !6, i64 8}
 !15 = !{!"_ZTSSt14_Function_base", !5, i64 0, !9, i64 16}
 !16 = !{!15, !9, i64 16}
 !17 = !{!"llvm.loop.mustprogress"}
@@ -279,7 +283,6 @@ attributes #7 = { builtin nounwind }
 !24 = !{!"_ZTSN4llvm15LegalizeRuleSetE", !6, i64 0, !18, i64 4, !23, i64 8}
 !25 = !{!24, !6, i64 0}
 !26 = !{!24, !18, i64 4}
-!27 = !{!10, !6, i64 12}
-!28 = distinct !{null, null, null, null, null}
-!29 = distinct !{ptr @_ZN4llvm13LegalizerInfoD2Ev, null, null, null, null, null}
+!27 = distinct !{null, null, null, null, null}
+!28 = distinct !{ptr @_ZN4llvm13LegalizerInfoD2Ev, null, null, null, null, null}
 end_hunk_0

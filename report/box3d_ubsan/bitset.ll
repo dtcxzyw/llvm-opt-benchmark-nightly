@@ -80,9 +80,7 @@ bb.c:                                             ; preds = %bb.a
   %i.i = zext i32 %i.h to i64
   %i.j = shl nuw nsw i64 %i.i, 3
   tail call void @b3Free(ptr noundef %i.g, i64 noundef %i.j) #5
-  store i32 0, ptr %i.f, align 8, !tbaa !16
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %1, align 4, !tbaa !17
+  store i64 0, ptr %i.f, align 8
   store ptr null, ptr %0, align 8, !tbaa !15
   ret void
 }
@@ -90,7 +88,7 @@ bb.c:                                             ; preds = %bb.a
 declare void @b3Free(ptr noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3SetBitCountAndClear(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !18 {
+define hidden void @b3SetBitCountAndClear(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !17 {
 bb.a:
   %i.a = zext i32 %1 to i64
   %i.b = add nuw nsw i64 %i.a, 63
@@ -118,9 +116,7 @@ b3DestroyBitSet.exit:                             ; preds = %bb.c
   %i.n = zext nneg i32 %i.k to i64
   %i.o = shl nuw nsw i64 %i.n, 3
   tail call void @b3Free(ptr noundef %i.m, i64 noundef %i.o) #5
-  store i32 0, ptr %i.j, align 8, !tbaa !16
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %2, align 4, !tbaa !17
+  store i64 0, ptr %i.j, align 8
   store ptr null, ptr %0, align 8, !tbaa !15
   %i.p = lshr i32 %1, 1
   %i.q = add i32 %i.p, %1
@@ -144,7 +140,7 @@ b3CreateBitSet.exit:                              ; preds = %b3DestroyBitSet.exi
 
 ._crit_edge:                                      ; preds = %b3CreateBitSet.exit, %bb.c
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %i.d, ptr %i.w, align 4, !tbaa !17
+  store i32 %i.d, ptr %i.w, align 4, !tbaa !18
   %i.x = load ptr, ptr %0, align 8, !tbaa !15     ; 2 uses
   %.not = icmp eq ptr %i.x, null, !nosanitize !9
   br i1 %.not, label %bb.e, label %bb.f, !prof !10, !nosanitize !9
@@ -163,7 +159,7 @@ bb.f:                                             ; preds = %._crit_edge
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #4
 
 ; Function Attrs: nounwind uwtable
-define hidden void @b3GrowBitSet(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !18 {
+define hidden void @b3GrowBitSet(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 !func_sanitize !17 {
 bb.a:
   %i.a = icmp ne ptr %0, null, !nosanitize !9
   %i.b = ptrtoint ptr %0 to i64, !nosanitize !9   ; 2 uses
@@ -240,7 +236,7 @@ bb.l:                                             ; preds = %bb.j
 
 bb.m:                                             ; preds = %bb.l, %bb.c
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 %1, ptr %i.aa, align 4, !tbaa !17
+  store i32 %1, ptr %i.aa, align 4, !tbaa !18
   ret void
 }
 
@@ -260,7 +256,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !17   ; 2 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !18   ; 2 uses
   %.not = icmp eq i32 %i.g, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
@@ -382,8 +378,8 @@ attributes #6 = { noreturn nounwind }
 !14 = !{!"b3BitSet", !13, i64 0, !6, i64 8, !6, i64 12}
 !15 = !{!14, !13, i64 0}
 !16 = !{!14, !6, i64 8}
-!17 = !{!14, !6, i64 12}
-!18 = !{i32 -1056584962, i32 -235573774}
+!17 = !{i32 -1056584962, i32 -235573774}
+!18 = !{!14, !6, i64 12}
 !19 = !{i32 -1056584962, i32 218820098}
 !20 = !{i32 -1056584962, i32 566416299}
 !21 = !{!13, !13, i64 0}

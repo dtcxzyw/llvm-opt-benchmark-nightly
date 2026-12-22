@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.e
 define void @_RNvNtCs1H4IRjoHvx7_30lance_namespace_reqwest_client4apis17parse_deep_object(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2, ptr noalias noundef readonly align 8 captures(none) dereferenceable(32) %3) unnamed_addr #3 personality ptr @rust_eh_personality !guid !783 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [32 x i8], align 8                ; 7 uses
   %i.e = alloca [24 x i8], align 8                ; 6 uses
@@ -280,8 +280,6 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.5170.0..sroa_idx171 = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %.sroa.6173.0..sroa_idx174 = getelementptr inbounds nuw i8, ptr %i.f, i64 16
@@ -684,9 +682,7 @@ _RINvMNtCscI6d9CVNmLh_4core6optionINtB3_6OptionReE11map_or_elseNtNtCs40k4W9msRzi
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.42.0..sroa_idx.i, align 8, !noalias !804
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !804
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !804
-  store i32 1610612768, ptr %i.ap, align 8, !noalias !804
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !804
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !804
+  store i64 1610612768, ptr %i.ap, align 8, !noalias !804
   store ptr %i.c, ptr %i.b, align 8, !noalias !804
   store ptr @160, ptr %i.aq, align 8, !noalias !804
   %i.fj = invoke noundef zeroext i1 @_RNvXs_NtCs5QD3CVEMyfH_10serde_json5valueNtB4_5ValueNtNtCscI6d9CVNmLh_4core3fmt7Display3fmt(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.cu, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b)

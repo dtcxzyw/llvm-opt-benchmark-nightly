@@ -204,10 +204,9 @@ bb.y:                                             ; preds = %bb.x
   br label %.body
 
 ._crit_edge124:                                   ; preds = %bb.y, %bb.w
-  %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 2932 ; 3 uses
-  store i32 0, ptr %i.cd, align 4, !tbaa !188
+  %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 2932 ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 2928 ; 3 uses
-  store i32 0, ptr %i.ce, align 8, !tbaa !189
+  store i64 0, ptr %i.ce, align 8
   %.not101125 = icmp eq ptr %i.bx, %.sroa.18.0.lcssa158
   br i1 %.not101125, label %._crit_edge129, label %.lr.ph128
 
@@ -222,7 +221,7 @@ bb.y:                                             ; preds = %bb.x
   br i1 %i.ck, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %.lr.ph128
-  store i32 %i.cj, ptr %i.ce, align 8, !tbaa !189
+  store i32 %i.cj, ptr %i.ce, align 8, !tbaa !188
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %.lr.ph128
@@ -233,7 +232,7 @@ bb.aa:                                            ; preds = %bb.z, %.lr.ph128
   br i1 %i.co, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
-  store i32 %i.cn, ptr %i.cd, align 4, !tbaa !188
+  store i32 %i.cn, ptr %i.cd, align 4, !tbaa !189
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
@@ -263,8 +262,8 @@ _ZN7CaDiCaL12erase_vectorIPNS_6ClauseEEEvRSt6vectorIT_SaIS4_EE.exit: ; preds = %
 bb.af:                                            ; preds = %_ZN7CaDiCaL12erase_vectorIPNS_6ClauseEEEvRSt6vectorIT_SaIS4_EE.exit
   %i.cs = getelementptr inbounds nuw i8, ptr %0, i64 4656
   %i.ct = load i64, ptr %i.cs, align 8, !tbaa !169
-  %i.cu = load i32, ptr %i.ce, align 8, !tbaa !189
-  %i.cv = load i32, ptr %i.cd, align 4, !tbaa !188
+  %i.cu = load i32, ptr %i.ce, align 8, !tbaa !188
+  %i.cv = load i32, ptr %i.cd, align 4, !tbaa !189
   invoke void (ptr, ptr, i64, ptr, ...) @_ZN7CaDiCaL8Internal5phaseEPKclS2_z(ptr noundef nonnull align 8 dereferenceable(7288) %i.cr, ptr noundef nonnull @.str, i64 noundef %i.ct, ptr noundef nonnull @.str.2, i32 noundef %i.cu, i32 noundef %i.cv)
           to label %bb.ah unwind label %bb.ag
 
@@ -667,8 +666,8 @@ attributes #16 = { builtin nounwind }
 !185 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !186 = !{!158, !9, i64 3632}
 !187 = !{!158, !13, i64 4664}
-!188 = !{!158, !9, i64 2932}
-!189 = !{!158, !9, i64 2928}
+!188 = !{!158, !9, i64 2928}
+!189 = !{!158, !9, i64 2932}
 !190 = !{!158, !9, i64 6600}
 !191 = !{!158, !9, i64 3608}
 !192 = !{!158, !9, i64 3620}

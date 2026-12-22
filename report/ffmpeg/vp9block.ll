@@ -204,9 +204,9 @@ scalar.ph1311:                                    ; preds = %scalar.ph1311.prol.
   %i.dqf = getelementptr inbounds nuw i8, ptr %i.c, i64 44 ; 3 uses
   %wide.trip.count1749.i = zext nneg i32 %..i to i64 ; 7 uses
   %i.dqg = add nsw i64 %wide.trip.count1749.i, -1 ; 2 uses
-  %xtraiter1532 = and i64 %wide.trip.count1749.i, 3 ; 3 uses
-  %i.dqh = icmp samesign ult i32 %..i, 4
-  %unroll_iter = and i64 %wide.trip.count1749.i, 252
+  %xtraiter1532 = and i64 %wide.trip.count1749.i, 7 ; 3 uses
+  %i.dqh = icmp samesign ult i32 %..i, 8
+  %unroll_iter = and i64 %wide.trip.count1749.i, 248
   %lcmp.mod1533.not = icmp eq i64 %xtraiter1532, 0
   %lcmp.mod1534 = icmp ne i64 %xtraiter1532, 0
   %xtraiter1535 = and i64 %wide.trip.count1749.i, 1
@@ -230,7 +230,7 @@ bb.nv:                                            ; preds = %.loopexit.i, %.lr.p
   %i.dqo = add i32 %i.dqn, %2
   %i.dqp = load ptr, ptr %i.dqa, align 8, !tbaa !242
   %i.dqq = sext i32 %i.dqo to i64
-  %i.dqr = getelementptr inbounds [12 x i8], ptr %i.dqp, i64 %i.dqq ; 11 uses
+  %i.dqr = getelementptr inbounds [12 x i8], ptr %i.dqp, i64 %i.dqq ; 15 uses
   %i.dqs = load i8, ptr %i.aee, align 1, !tbaa !223
   %.not1403.i = icmp eq i8 %i.dqs, 0
   br i1 %.not1403.i, label %bb.nw, label %.preheader1570.i
@@ -242,30 +242,34 @@ bb.nv:                                            ; preds = %.loopexit.i, %.lr.p
   br i1 %i.dqh, label %.lr.ph1690.i.epil.preheader, label %.lr.ph1690.i
 
 .lr.ph1690.i:                                     ; preds = %.lr.ph1690.i.preheader, %.lr.ph1690.i
-  %indvars.iv1746.i = phi i64 [ %indvars.iv.next1747.i.3, %.lr.ph1690.i ], [ 0, %.lr.ph1690.i.preheader ] ; 5 uses
+  %indvars.iv1746.i = phi i64 [ %indvars.iv.next1747.i.3, %.lr.ph1690.i ], [ 0, %.lr.ph1690.i.preheader ] ; 9 uses
   %niter = phi i64 [ %niter.next.3, %.lr.ph1690.i ], [ 0, %.lr.ph1690.i.preheader ]
-  %i.dqt = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i ; 2 uses
+  %i.dqt = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
   %i.dqu = getelementptr inbounds nuw i8, ptr %i.dqt, i64 8
-  %8 = getelementptr inbounds nuw i8, ptr %i.dqt, i64 9
-  store i8 -1, ptr %8, align 1, !tbaa !13
-  store i8 -1, ptr %i.dqu, align 4, !tbaa !13
-  %i.dqv = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i ; 2 uses
-  %i.dqw = getelementptr inbounds nuw i8, ptr %i.dqv, i64 20
-  %9 = getelementptr inbounds nuw i8, ptr %i.dqv, i64 21
-  store i8 -1, ptr %9, align 1, !tbaa !13
-  store i8 -1, ptr %i.dqw, align 4, !tbaa !13
-  %i.dqx = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i ; 2 uses
-  %i.dqy = getelementptr inbounds nuw i8, ptr %i.dqx, i64 32
-  %10 = getelementptr inbounds nuw i8, ptr %i.dqx, i64 33
-  store i8 -1, ptr %10, align 1, !tbaa !13
-  store i8 -1, ptr %i.dqy, align 4, !tbaa !13
-  %i.dqz = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i ; 2 uses
-  %i.dra = getelementptr inbounds nuw i8, ptr %i.dqz, i64 44
-  %11 = getelementptr inbounds nuw i8, ptr %i.dqz, i64 45
-  store i8 -1, ptr %11, align 1, !tbaa !13
-  store i8 -1, ptr %i.dra, align 4, !tbaa !13
-  %indvars.iv.next1747.i.3 = add nuw nsw i64 %indvars.iv1746.i, 4 ; 2 uses
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
+  store i16 -1, ptr %i.dqu, align 4
+  %8 = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 20
+  store i16 -1, ptr %9, align 4
+  %i.dqv = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %i.dqw = getelementptr inbounds nuw i8, ptr %i.dqv, i64 32
+  store i16 -1, ptr %i.dqw, align 4
+  %10 = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %11 = getelementptr inbounds nuw i8, ptr %10, i64 44
+  store i16 -1, ptr %11, align 4
+  %i.dqx = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %i.dqy = getelementptr inbounds nuw i8, ptr %i.dqx, i64 56
+  store i16 -1, ptr %i.dqy, align 4
+  %12 = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %13 = getelementptr inbounds nuw i8, ptr %12, i64 68
+  store i16 -1, ptr %13, align 4
+  %i.dqz = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %i.dra = getelementptr inbounds nuw i8, ptr %i.dqz, i64 80
+  store i16 -1, ptr %i.dra, align 4
+  %14 = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i
+  %15 = getelementptr inbounds nuw i8, ptr %14, i64 92
+  store i16 -1, ptr %15, align 4
+  %indvars.iv.next1747.i.3 = add nuw nsw i64 %indvars.iv1746.i, 8 ; 2 uses
+  %niter.next.3 = add i64 %niter, 8               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
   br i1 %niter.ncmp.3, label %.loopexit.i.loopexit1487.unr-lcssa, label %.lr.ph1690.i, !llvm.loop !40
 
@@ -391,11 +395,9 @@ bb.nw:                                            ; preds = %bb.nv
 .lr.ph1690.i.epil:                                ; preds = %.lr.ph1690.i.epil, %.lr.ph1690.i.epil.preheader
   %indvars.iv1746.i.epil = phi i64 [ %indvars.iv.next1747.i.epil, %.lr.ph1690.i.epil ], [ %indvars.iv1746.i.epil.init, %.lr.ph1690.i.epil.preheader ] ; 2 uses
   %epil.iter = phi i64 [ %epil.iter.next, %.lr.ph1690.i.epil ], [ 0, %.lr.ph1690.i.epil.preheader ]
-  %i.dsr = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i.epil ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.dsr, i64 8
-  %i.dss = getelementptr inbounds nuw i8, ptr %i.dsr, i64 9
-  store i8 -1, ptr %i.dss, align 1, !tbaa !13
-  store i8 -1, ptr %12, align 4, !tbaa !13
+  %i.dsr = getelementptr inbounds nuw [12 x i8], ptr %i.dqr, i64 %indvars.iv1746.i.epil
+  %i.dss = getelementptr inbounds nuw i8, ptr %i.dsr, i64 8
+  store i16 -1, ptr %i.dss, align 4
   %indvars.iv.next1747.i.epil = add nuw nsw i64 %indvars.iv1746.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter1532

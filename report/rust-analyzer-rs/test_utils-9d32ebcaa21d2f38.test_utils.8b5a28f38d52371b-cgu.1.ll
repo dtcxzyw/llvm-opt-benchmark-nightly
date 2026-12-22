@@ -202,6 +202,7 @@ bb.d:                                             ; preds = %bb.f
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit133
 
 bb.e:                                             ; preds = %.lr.ph, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit128
+  %.sroa.14577.0 = phi i16 [ 0, %.lr.ph ], [ %.sroa.14577.1, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit128 ] ; 2 uses
   %.pre.i2.i = phi i64 [ 0, %.lr.ph ], [ %.pre.i2.i372, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit128 ] ; 4 uses
   %.promoted = phi i64 [ 0, %.lr.ph ], [ %.promoted.i.i370, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit128 ] ; 3 uses
   %.sroa.038.0296 = phi i32 [ 0, %.lr.ph ], [ %i.su, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtNtCsuAhG64lL82_9text_size4size8TextSizejEEECsbXLDOPgjE5X_10test_utils.exit128 ] ; 2 uses
@@ -269,10 +270,13 @@ bb.j:                                             ; preds = %bb.h
 
 _RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i: ; preds = %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i, %bb.i, %bb.e
   %.promoted.i.i368 = phi i64 [ %.promoted, %bb.e ], [ %2, %_RNvNtNtCshzWfHUSfYae_4core5slice6memchr6memchr.exit.i.i ], [ %i.bp, %bb.i ]
+  %.sroa.14577.65.insert.mask = and i16 %.sroa.14577.0, 255
+  %.sroa.14577.65.insert.insert = or disjoint i16 %.sroa.14577.65.insert.mask, 256
   %.not.i3.i.not = icmp eq i64 %2, %.pre.i2.i
   br i1 %.not.i3.i.not, label %._crit_edge, label %select.unfold
 
 select.unfold:                                    ; preds = %bb.j, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i
+  %.sroa.14577.1 = phi i16 [ %.sroa.14577.65.insert.insert, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i ], [ %.sroa.14577.0, %bb.j ]
   %i.bu = phi i1 [ true, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i ], [ false, %bb.j ]
   %.pre.i2.i372 = phi i64 [ %.pre.i2.i, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i ], [ %i.bp, %bb.j ]
   %.promoted.i.i370 = phi i64 [ %.promoted.i.i368, %_RNvMsf_NtNtCshzWfHUSfYae_4core3str4iterINtB5_13SplitInternalcE7get_endCsbXLDOPgjE5X_10test_utils.exit.i ], [ %i.bp, %bb.j ]

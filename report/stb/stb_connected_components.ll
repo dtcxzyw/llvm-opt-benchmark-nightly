@@ -204,7 +204,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.kq = sext i32 %2 to i64
   %i.kr = getelementptr inbounds [139392 x i8], ptr %i.kp, i64 %i.kq
   %i.ks = sext i32 %1 to i64
-  %i.kt = getelementptr inbounds [4356 x i8], ptr %i.kr, i64 %i.ks ; 6 uses
+  %i.kt = getelementptr inbounds [4356 x i8], ptr %i.kr, i64 %i.ks ; 14 uses
   %i.ku = trunc i32 %.9317 to i8
   %i.kv = getelementptr inbounds nuw i8, ptr %i.kt, i64 2
   store i8 %i.ku, ptr %i.kv, align 2, !tbaa !13
@@ -332,7 +332,6 @@ bb.an:                                            ; preds = %bb.am
   br i1 %i.mn, label %.lr.ph, label %.preheader347
 
 .lr.ph:                                           ; preds = %bb.an
-  %4 = getelementptr inbounds nuw i8, ptr %i.kt, i64 4 ; 9 uses
   %wide.trip.count = zext nneg i32 %.12 to i64    ; 2 uses
   %xtraiter = and i64 %wide.trip.count, 7         ; 3 uses
   %i.mo = icmp ult i32 %.12, 8
@@ -355,11 +354,9 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %bb.ao, %.epil.preheader
   %indvars.iv420.epil = phi i64 [ %indvars.iv420.epil.init, %.epil.preheader ], [ %indvars.iv.next421.epil, %bb.ao ] ; 2 uses
   %epil.iter = phi i64 [ 0, %.epil.preheader ], [ %epil.iter.next, %bb.ao ]
-  %i.mp = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420.epil ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.mp, i64 4
-  store i8 0, ptr %5, align 4, !tbaa !18
-  %i.mq = getelementptr inbounds nuw i8, ptr %i.mp, i64 5
-  store i8 0, ptr %i.mq, align 1, !tbaa !23
+  %i.mp = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420.epil
+  %i.mq = getelementptr inbounds nuw i8, ptr %i.mp, i64 8
+  store i16 0, ptr %i.mq, align 4
   %indvars.iv.next421.epil = add nuw nsw i64 %indvars.iv420.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
@@ -475,46 +472,30 @@ bb.ao:                                            ; preds = %bb.ao, %.epil.prehe
 bb.ap:                                            ; preds = %bb.ap, %.lr.ph.new
   %indvars.iv420 = phi i64 [ 0, %.lr.ph.new ], [ %indvars.iv.next421.7, %bb.ap ] ; 9 uses
   %niter = phi i64 [ 0, %.lr.ph.new ], [ %niter.next.7, %bb.ap ]
-  %i.of = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.of, i64 4
-  store i8 0, ptr %6, align 4, !tbaa !18
-  %i.og = getelementptr inbounds nuw i8, ptr %i.of, i64 5
-  store i8 0, ptr %i.og, align 1, !tbaa !23
-  %i.oh = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.oh, i64 12
-  store i8 0, ptr %7, align 4, !tbaa !18
-  %i.oi = getelementptr inbounds nuw i8, ptr %i.oh, i64 13
-  store i8 0, ptr %i.oi, align 1, !tbaa !23
-  %i.oj = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.oj, i64 20
-  store i8 0, ptr %8, align 4, !tbaa !18
-  %i.ok = getelementptr inbounds nuw i8, ptr %i.oj, i64 21
-  store i8 0, ptr %i.ok, align 1, !tbaa !23
-  %i.ol = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.ol, i64 28
-  store i8 0, ptr %9, align 4, !tbaa !18
-  %i.om = getelementptr inbounds nuw i8, ptr %i.ol, i64 29
-  store i8 0, ptr %i.om, align 1, !tbaa !23
-  %i.on = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.on, i64 36
-  store i8 0, ptr %10, align 4, !tbaa !18
-  %i.oo = getelementptr inbounds nuw i8, ptr %i.on, i64 37
-  store i8 0, ptr %i.oo, align 1, !tbaa !23
-  %i.op = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %11 = getelementptr inbounds nuw i8, ptr %i.op, i64 44
-  store i8 0, ptr %11, align 4, !tbaa !18
-  %i.oq = getelementptr inbounds nuw i8, ptr %i.op, i64 45
-  store i8 0, ptr %i.oq, align 1, !tbaa !23
-  %i.or = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.or, i64 52
-  store i8 0, ptr %12, align 4, !tbaa !18
-  %i.os = getelementptr inbounds nuw i8, ptr %i.or, i64 53
-  store i8 0, ptr %i.os, align 1, !tbaa !23
-  %i.ot = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv420 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.ot, i64 60
-  store i8 0, ptr %13, align 4, !tbaa !18
-  %i.ou = getelementptr inbounds nuw i8, ptr %i.ot, i64 61
-  store i8 0, ptr %i.ou, align 1, !tbaa !23
+  %i.of = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.og = getelementptr inbounds nuw i8, ptr %i.of, i64 8
+  store i16 0, ptr %i.og, align 4
+  %i.oh = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.oi = getelementptr inbounds nuw i8, ptr %i.oh, i64 16
+  store i16 0, ptr %i.oi, align 4
+  %i.oj = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.ok = getelementptr inbounds nuw i8, ptr %i.oj, i64 24
+  store i16 0, ptr %i.ok, align 4
+  %i.ol = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.om = getelementptr inbounds nuw i8, ptr %i.ol, i64 32
+  store i16 0, ptr %i.om, align 4
+  %i.on = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.oo = getelementptr inbounds nuw i8, ptr %i.on, i64 40
+  store i16 0, ptr %i.oo, align 4
+  %i.op = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.oq = getelementptr inbounds nuw i8, ptr %i.op, i64 48
+  store i16 0, ptr %i.oq, align 4
+  %i.or = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.os = getelementptr inbounds nuw i8, ptr %i.or, i64 56
+  store i16 0, ptr %i.os, align 4
+  %i.ot = getelementptr inbounds nuw [8 x i8], ptr %i.kt, i64 %indvars.iv420
+  %i.ou = getelementptr inbounds nuw i8, ptr %i.ot, i64 64
+  store i16 0, ptr %i.ou, align 4
   %indvars.iv.next421.7 = add nuw nsw i64 %indvars.iv420, 8 ; 2 uses
   %niter.next.7 = add i64 %niter, 8               ; 2 uses
   %niter.ncmp.7 = icmp eq i64 %niter.next.7, %unroll_iter

@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %_ZN7testing18Polymo
   store i64 %i.s, ptr %i.r, align 8, !noalias !16
   store ptr %i.p, ptr %i.q, align 8, !alias.scope !16
   store ptr getelementptr inbounds nuw inrange(-16, 32) (i8, ptr @_ZTVN7testing7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE, i64 16), ptr %0, align 8, !alias.scope !16
-  %i.t = load ptr, ptr %i.d, align 8              ; 8 uses
+  %i.t = load ptr, ptr %i.d, align 8              ; 7 uses
   %.not.i.i.i.i = icmp eq ptr %i.t, null
   br i1 %.not.i.i.i.i, label %_ZN7testing18PolymorphicMatcherINS_8internal19MatchesRegexMatcherEED2Ev.exit, label %bb.f
 
@@ -216,9 +216,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.w, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  store i32 0, ptr %i.u, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 12
-  store i32 0, ptr %3, align 4
+  store i64 0, ptr %i.u, align 8
   %i.y = load ptr, ptr %i.t, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 16
   %i.aa = load ptr, ptr %i.z, align 8
@@ -621,7 +619,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN7testing8internal2REC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %bb.f
   call void @llvm.experimental.noalias.scope.decl(metadata !23)
   %i.x = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #28
-          to label %bb.l unwind label %bb.h, !noalias !23 ; 10 uses
+          to label %bb.l unwind label %bb.h, !noalias !23 ; 9 uses
 
 bb.h:                                             ; preds = %_ZN7testing8internal2REC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.y = landingpad { ptr, i32 }
@@ -651,9 +649,7 @@ bb.k:                                             ; preds = %bb.h
 
 bb.l:                                             ; preds = %_ZN7testing8internal2REC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.ae = getelementptr inbounds nuw i8, ptr %i.x, i64 8 ; 7 uses
-  store i32 1, ptr %i.ae, align 8, !noalias !23
-  %3 = getelementptr inbounds nuw i8, ptr %i.x, i64 12 ; 2 uses
-  store i32 1, ptr %3, align 4, !noalias !23
+  store i64 4294967297, ptr %i.ae, align 8, !noalias !23
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.x, align 8, !noalias !23
   %i.af = getelementptr inbounds nuw i8, ptr %i.x, i64 16
   store ptr %i.b, ptr %i.af, align 8, !noalias !23
@@ -682,8 +678,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   br i1 %i.al, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %bb.o
-  store i32 0, ptr %i.ae, align 8, !noalias !23
-  store i32 0, ptr %3, align 4, !noalias !23
+  store i64 0, ptr %i.ae, align 8, !noalias !23
   %i.an = load ptr, ptr %i.x, align 8, !noalias !23
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 16
   %i.ap = load ptr, ptr %i.ao, align 8, !noalias !23
@@ -779,7 +774,7 @@ bb.u:                                             ; preds = %_ZNKSt7__cxx1112bas
 define linkonce_odr dso_local void @_ZN7testing18PolymorphicMatcherINS_8internal19MatchesRegexMatcherEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %0) unnamed_addr #6 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8              ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8              ; 7 uses
   %.not.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i, label %_ZN7testing8internal19MatchesRegexMatcherD2Ev.exit, label %bb.b
 
@@ -791,9 +786,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 0, ptr %1, align 4
+  store i64 0, ptr %i.c, align 8
   %i.g = load ptr, ptr %i.b, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.i = load ptr, ptr %i.h, align 8
@@ -924,7 +917,7 @@ define linkonce_odr dso_local void @_ZN7testing18PolymorphicMatcherINS_8internal
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN7testing18PolymorphicMatcherINS_8internal19MatchesRegexMatcherEE15MonomorphicImplIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE, i64 16), ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8              ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8              ; 7 uses
   %.not.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i, label %_ZN7testing8internal19MatchesRegexMatcherD2Ev.exit, label %bb.b
 
@@ -936,9 +929,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 0, ptr %1, align 4
+  store i64 0, ptr %i.c, align 8
   %i.g = load ptr, ptr %i.b, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.i = load ptr, ptr %i.h, align 8
@@ -981,7 +972,7 @@ define linkonce_odr dso_local void @_ZN7testing18PolymorphicMatcherINS_8internal
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN7testing18PolymorphicMatcherINS_8internal19MatchesRegexMatcherEE15MonomorphicImplIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE, i64 16), ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8              ; 8 uses
+  %i.b = load ptr, ptr %i.a, align 8              ; 7 uses
   %.not.i.i.i.i = icmp eq ptr %i.b, null
   br i1 %.not.i.i.i.i, label %_ZN7testing18PolymorphicMatcherINS_8internal19MatchesRegexMatcherEE15MonomorphicImplIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit, label %bb.b
 
@@ -993,9 +984,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.c, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
-  store i32 0, ptr %1, align 4
+  store i64 0, ptr %i.c, align 8
   %i.g = load ptr, ptr %i.b, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.i = load ptr, ptr %i.h, align 8

@@ -204,12 +204,10 @@ bb.c:                                             ; preds = %bb.a
   %.sink = phi i32 [ %i.r, %.split.us ], [ %.sink.ph, %.split.us.preheader64 ]
   %i.n = load ptr, ptr %0, align 8, !tbaa !23
   %i.o = sext i32 %.sink to i64
-  %i.p = getelementptr inbounds [16 x i8], ptr %i.n, i64 %i.o ; 3 uses
+  %i.p = getelementptr inbounds [16 x i8], ptr %i.n, i64 %i.o ; 2 uses
   store ptr %1, ptr %i.p, align 8, !tbaa !25
-  %.sroa.42.0..sroa_idx.us = getelementptr inbounds nuw i8, ptr %i.p, i64 8
-  store i32 0, ptr %.sroa.42.0..sroa_idx.us, align 8, !tbaa !12
-  %.sroa.53.0..sroa_idx.us = getelementptr inbounds nuw i8, ptr %i.p, i64 12
-  store i32 0, ptr %.sroa.53.0..sroa_idx.us, align 4
+  %.sroa.53.0..sroa_idx.us = getelementptr inbounds nuw i8, ptr %i.p, i64 8
+  store i64 0, ptr %.sroa.53.0..sroa_idx.us, align 8
   %i.q = load i32, ptr %i.h, align 8, !tbaa !21
   %i.r = add nsw i32 %i.q, 1                      ; 3 uses
   store i32 %i.r, ptr %i.h, align 8, !tbaa !21
