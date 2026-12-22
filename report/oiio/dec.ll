@@ -204,44 +204,53 @@ define internal void @TransformDC_C(ptr noalias nofree noundef readonly captures
 define internal void @TransformAC3_C(ptr noalias nofree noundef readonly captures(none) %0, ptr noalias nofree noundef captures(none) %1) #3 !guid !46 {
 bb.a:
   %i.a = load i16, ptr %0, align 2, !tbaa !36
-  %2 = sext i16 %i.a to i32
-  %3 = add nsw i32 %2, 4                          ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load i16, ptr %i.b, align 2, !tbaa !36
-  %4 = sext i16 %i.c to i32                       ; 3 uses
-  %5 = mul nsw i32 %4, 35468
-  %6 = ashr i32 %5, 16                            ; 2 uses
-  %7 = mul nsw i32 %4, 20091
-  %8 = ashr i32 %7, 16
-  %9 = add nsw i32 %8, %4                         ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %11 = load i16, ptr %10, align 2, !tbaa !36
-  %i.d = sext i16 %11 to i32                      ; 3 uses
-  %12 = mul nsw i32 %i.d, 20091
-  %13 = add nsw i32 %9, %3                        ; 4 uses
+  %i.c = load i16, ptr %i.b, align 2, !tbaa !36   ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 2
+  %3 = load i16, ptr %2, align 2, !tbaa !36       ; 2 uses
+  %4 = sext i16 %3 to i32                         ; 2 uses
+  %5 = insertelement <2 x i16> poison, i16 %i.c, i64 0
+  %6 = insertelement <2 x i16> %5, i16 %3, i64 1
+  %7 = tail call <2 x i16> @llvm.smulh.v2i16(<2 x i16> %6, <2 x i16> splat (i16 20091)) ; 2 uses
+  %8 = extractelement <2 x i16> %7, i64 0
+  %i.d = sext i16 %8 to i32
+  %9 = extractelement <2 x i16> %7, i64 1
+  %10 = sext i16 %9 to i32
   %i.e = load <4 x i8>, ptr %1, align 1, !tbaa !37
   %i.f = zext <4 x i8> %i.e to <4 x i32>
-  %14 = add nsw i32 %6, %3                        ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.h = load <4 x i8>, ptr %i.g, align 1, !tbaa !37
   %i.i = zext <4 x i8> %i.h to <4 x i32>
-  %15 = sub nsw i32 %3, %6                        ; 4 uses
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
   %i.k = load <4 x i8>, ptr %i.j, align 1, !tbaa !37
   %i.l = zext <4 x i8> %i.k to <4 x i32>
-  %16 = sub nsw i32 %3, %9                        ; 4 uses
-  %17 = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 2 uses
-  %i.m = mul nsw i32 %i.d, 35468
-  %i.n = ashr i32 %i.m, 16                        ; 8 uses
-  %18 = ashr i32 %12, 16
-  %i.o = add nsw i32 %18, %i.d                    ; 8 uses
-  %i.p = add nsw i32 %13, %i.o
-  %i.q = add nsw i32 %13, %i.n
-  %i.r = sub nsw i32 %13, %i.n
-  %i.s = sub nsw i32 %13, %i.o
-  %19 = insertelement <4 x i32> poison, i32 %i.p, i64 0
-  %20 = insertelement <4 x i32> %19, i32 %i.q, i64 1
-  %i.t = insertelement <4 x i32> %20, i32 %i.r, i64 2
+  %11 = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 2 uses
+  %12 = sext i16 %i.a to i32
+  %13 = add nsw i32 %12, 4                        ; 4 uses
+  %14 = sext i16 %i.c to i32                      ; 2 uses
+  %i.m = mul nsw i32 %14, 35468
+  %i.n = ashr i32 %i.m, 16                        ; 2 uses
+  %15 = add nsw i32 %i.d, %14                     ; 2 uses
+  %i.o = add nsw i32 %15, %13                     ; 3 uses
+  %i.p = add nsw i32 %i.n, %13                    ; 3 uses
+  %16 = sub nsw i32 %13, %i.n                     ; 3 uses
+  %17 = sub nsw i32 %13, %15                      ; 3 uses
+  %18 = mul nsw i32 %4, 35468
+  %19 = ashr i32 %18, 16                          ; 5 uses
+  %i.q = add nsw i32 %10, %4                      ; 5 uses
+  %i.r = sub nsw i32 %i.o, %19
+  %i.s = sub nsw i32 %i.o, %i.q
+  %20 = insertelement <8 x i32> poison, i32 %i.o, i64 0
+  %21 = insertelement <8 x i32> %20, i32 %i.p, i64 2
+  %22 = insertelement <8 x i32> %21, i32 %16, i64 4
+  %23 = insertelement <8 x i32> %22, i32 %17, i64 6
+  %24 = shufflevector <8 x i32> %23, <8 x i32> poison, <8 x i32> <i32 0, i32 0, i32 2, i32 2, i32 4, i32 4, i32 6, i32 6>
+  %25 = insertelement <8 x i32> poison, i32 %i.q, i64 0
+  %26 = insertelement <8 x i32> %25, i32 %19, i64 1
+  %27 = shufflevector <8 x i32> %26, <8 x i32> poison, <8 x i32> <i32 0, i32 1, i32 0, i32 1, i32 0, i32 1, i32 0, i32 1>
+  %28 = add nsw <8 x i32> %24, %27                ; 4 uses
+  %29 = shufflevector <8 x i32> %28, <8 x i32> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.t = insertelement <4 x i32> %29, i32 %i.r, i64 2
   %i.u = insertelement <4 x i32> %i.t, i32 %i.s, i64 3
   %i.v = ashr <4 x i32> %i.u, splat (i32 3)
   %i.w = add nsw <4 x i32> %i.v, %i.f
@@ -249,13 +258,10 @@ bb.a:
   %i.y = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.x, <4 x i32> splat (i32 255))
   %i.z = trunc nuw <4 x i32> %i.y to <4 x i8>
   store <4 x i8> %i.z, ptr %1, align 1, !tbaa !37
-  %21 = add nsw i32 %i.o, %14
-  %22 = add nsw i32 %14, %i.n
-  %i.aa = sub nsw i32 %14, %i.n
-  %i.ab = sub nsw i32 %14, %i.o
-  %23 = insertelement <4 x i32> poison, i32 %21, i64 0
-  %24 = insertelement <4 x i32> %23, i32 %22, i64 1
-  %i.ac = insertelement <4 x i32> %24, i32 %i.aa, i64 2
+  %i.aa = sub nsw i32 %i.p, %19
+  %i.ab = sub nsw i32 %i.p, %i.q
+  %30 = shufflevector <8 x i32> %28, <8 x i32> poison, <4 x i32> <i32 2, i32 3, i32 poison, i32 poison>
+  %i.ac = insertelement <4 x i32> %30, i32 %i.aa, i64 2
   %i.ad = insertelement <4 x i32> %i.ac, i32 %i.ab, i64 3
   %i.ae = ashr <4 x i32> %i.ad, splat (i32 3)
   %i.af = add nsw <4 x i32> %i.ae, %i.i
@@ -263,13 +269,10 @@ bb.a:
   %i.ah = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.ag, <4 x i32> splat (i32 255))
   %i.ai = trunc nuw <4 x i32> %i.ah to <4 x i8>
   store <4 x i8> %i.ai, ptr %i.g, align 1, !tbaa !37
-  %25 = add nsw i32 %i.o, %15
-  %26 = add nsw i32 %15, %i.n
-  %i.aj = sub nsw i32 %15, %i.n
-  %i.ak = sub nsw i32 %15, %i.o
-  %27 = insertelement <4 x i32> poison, i32 %25, i64 0
-  %28 = insertelement <4 x i32> %27, i32 %26, i64 1
-  %i.al = insertelement <4 x i32> %28, i32 %i.aj, i64 2
+  %i.aj = sub nsw i32 %16, %19
+  %i.ak = sub nsw i32 %16, %i.q
+  %31 = shufflevector <8 x i32> %28, <8 x i32> poison, <4 x i32> <i32 4, i32 5, i32 poison, i32 poison>
+  %i.al = insertelement <4 x i32> %31, i32 %i.aj, i64 2
   %i.am = insertelement <4 x i32> %i.al, i32 %i.ak, i64 3
   %i.an = ashr <4 x i32> %i.am, splat (i32 3)
   %i.ao = add nsw <4 x i32> %i.an, %i.l
@@ -277,14 +280,11 @@ bb.a:
   %i.aq = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.ap, <4 x i32> splat (i32 255))
   %i.ar = trunc nuw <4 x i32> %i.aq to <4 x i8>
   store <4 x i8> %i.ar, ptr %i.j, align 1, !tbaa !37
-  %29 = add nsw i32 %16, %i.o
-  %30 = add nsw i32 %16, %i.n
-  %i.as = sub nsw i32 %16, %i.n
-  %i.at = load <4 x i8>, ptr %17, align 1, !tbaa !37
+  %i.as = sub nsw i32 %17, %19
+  %i.at = load <4 x i8>, ptr %11, align 1, !tbaa !37
   %i.au = zext <4 x i8> %i.at to <4 x i32>
-  %i.av = sub nsw i32 %16, %i.o
-  %31 = insertelement <4 x i32> poison, i32 %29, i64 0
-  %32 = insertelement <4 x i32> %31, i32 %30, i64 1
+  %i.av = sub nsw i32 %17, %i.q
+  %32 = shufflevector <8 x i32> %28, <8 x i32> poison, <4 x i32> <i32 6, i32 7, i32 poison, i32 poison>
   %i.aw = insertelement <4 x i32> %32, i32 %i.as, i64 2
   %i.ax = insertelement <4 x i32> %i.aw, i32 %i.av, i64 3
   %i.ay = ashr <4 x i32> %i.ax, splat (i32 3)
@@ -292,7 +292,7 @@ bb.a:
   %i.ba = tail call <4 x i32> @llvm.smax.v4i32(<4 x i32> %i.az, <4 x i32> zeroinitializer)
   %i.bb = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.ba, <4 x i32> splat (i32 255))
   %i.bc = trunc nuw <4 x i32> %i.bb to <4 x i8>
-  store <4 x i8> %i.bc, ptr %17, align 1, !tbaa !37
+  store <4 x i8> %i.bc, ptr %11, align 1, !tbaa !37
   ret void
 }
 
@@ -695,116 +695,114 @@ define internal fastcc void @TransformOne_C(ptr noalias nofree noundef readonly 
 .preheader.preheader:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %2 = load i16, ptr %i.b, align 2, !tbaa !36
-  %3 = sext i16 %2 to i32                         ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %4 = mul nsw i32 %3, 20091
-  %5 = ashr i32 %4, 16
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 18
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 10
-  %6 = load i16, ptr %i.f, align 2, !tbaa !36
-  %7 = sext i16 %6 to i32                         ; 3 uses
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 26
-  %9 = mul nsw i32 %7, 20091
-  %10 = ashr i32 %9, 16
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 20
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %13 = load i16, ptr %12, align 2, !tbaa !36
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 22
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 14
-  %18 = load i16, ptr %17, align 2, !tbaa !36
-  %i.h = sext i16 %18 to i32                      ; 3 uses
-  %19 = getelementptr inbounds nuw i8, ptr %0, i64 30
-  %20 = mul nsw i32 %i.h, 20091
-  %21 = ashr i32 %20, 16
-  %i.i = sext i16 %13 to i32                      ; 3 uses
-  %22 = mul nsw i32 %i.i, 20091
-  %23 = ashr i32 %22, 16
-  %24 = add nsw i32 %23, %i.i
-  %25 = load <4 x i8>, ptr %1, align 1, !tbaa !37
-  %26 = zext <4 x i8> %25 to <4 x i32>
-  %27 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
-  %28 = load <4 x i8>, ptr %27, align 1, !tbaa !37
-  %29 = zext <4 x i8> %28 to <4 x i32>
-  %30 = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
-  %i.j = mul nsw i32 %3, 35468
-  %31 = load i16, ptr %i.c, align 2, !tbaa !36
-  %i.k = sext i16 %31 to i32                      ; 3 uses
-  %32 = mul nsw i32 %i.k, 20091
-  %33 = ashr i32 %32, 16
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 2
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 18
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 6
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 22
+  %5 = load <4 x i8>, ptr %1, align 1, !tbaa !37
+  %6 = zext <4 x i8> %5 to <4 x i32>
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
+  %8 = load <4 x i8>, ptr %7, align 1, !tbaa !37
+  %9 = zext <4 x i8> %8 to <4 x i32>
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
+  %10 = load <4 x i16>, ptr %i.b, align 2, !tbaa !36 ; 5 uses
+  %11 = extractelement <4 x i16> %10, i64 0
+  %12 = sext i16 %11 to i32                       ; 2 uses
+  %13 = load <4 x i16>, ptr %i.c, align 2, !tbaa !36 ; 5 uses
+  %14 = shufflevector <4 x i16> %10, <4 x i16> %13, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %15 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %14, <8 x i16> splat (i16 20091)) ; 8 uses
+  %16 = extractelement <8 x i16> %15, i64 0
+  %i.h = sext i16 %16 to i32
+  %17 = extractelement <4 x i16> %10, i64 1
+  %18 = sext i16 %17 to i32                       ; 2 uses
+  %19 = extractelement <8 x i16> %15, i64 1
+  %i.i = sext i16 %19 to i32
+  %20 = extractelement <4 x i16> %10, i64 3
+  %21 = sext i16 %20 to i32                       ; 2 uses
+  %22 = extractelement <8 x i16> %15, i64 3
+  %23 = sext i16 %22 to i32
+  %24 = extractelement <4 x i16> %10, i64 2
+  %25 = sext i16 %24 to i32                       ; 2 uses
+  %26 = extractelement <8 x i16> %15, i64 2
+  %27 = sext i16 %26 to i32
+  %28 = add nsw i32 %27, %25
+  %i.j = mul nsw i32 %12, 35468
+  %29 = extractelement <4 x i16> %13, i64 0
+  %i.k = sext i16 %29 to i32                      ; 2 uses
+  %30 = extractelement <8 x i16> %15, i64 4
+  %31 = sext i16 %30 to i32
   %i.l = mul nsw i32 %i.k, 35468
-  %i.m = mul nsw i32 %7, 35468
-  %34 = load i16, ptr %8, align 2, !tbaa !36
-  %i.n = sext i16 %34 to i32                      ; 3 uses
-  %35 = mul nsw i32 %i.n, 20091
-  %36 = ashr i32 %35, 16
+  %i.m = mul nsw i32 %18, 35468
+  %32 = extractelement <4 x i16> %13, i64 1
+  %i.n = sext i16 %32 to i32                      ; 2 uses
+  %33 = extractelement <8 x i16> %15, i64 5
+  %34 = sext i16 %33 to i32
   %i.o = mul nsw i32 %i.n, 35468
-  %37 = load i16, ptr %14, align 2, !tbaa !36
-  %i.p = sext i16 %37 to i32                      ; 3 uses
-  %38 = mul nsw i32 %i.p, 20091
-  %39 = ashr i32 %38, 16
+  %35 = extractelement <4 x i16> %13, i64 2
+  %i.p = sext i16 %35 to i32                      ; 2 uses
+  %36 = extractelement <8 x i16> %15, i64 6
+  %37 = sext i16 %36 to i32
   %i.q = mul nsw i32 %i.p, 35468
-  %i.r = mul nsw i32 %i.h, 35468
-  %40 = load i16, ptr %19, align 2, !tbaa !36
-  %i.s = sext i16 %40 to i32                      ; 3 uses
-  %41 = mul nsw i32 %i.s, 20091
-  %42 = ashr i32 %41, 16
+  %i.r = mul nsw i32 %21, 35468
+  %38 = extractelement <4 x i16> %13, i64 3
+  %i.s = sext i16 %38 to i32                      ; 2 uses
+  %39 = extractelement <8 x i16> %15, i64 7
+  %40 = sext i16 %39 to i32
   %i.t = mul nsw i32 %i.s, 35468
-  %i.u = mul nsw i32 %i.i, 35468
+  %i.u = mul nsw i32 %25, 35468
   %i.v = ashr i32 %i.q, 16
   %i.w = ashr i32 %i.j, 16
-  %i.x = add nsw i32 %33, %i.k
+  %i.x = add nsw i32 %31, %i.k
   %i.y = sub nsw i32 %i.w, %i.x                   ; 2 uses
   %i.z = ashr i32 %i.m, 16
-  %i.aa = add nsw i32 %36, %i.n
+  %i.aa = add nsw i32 %34, %i.n
   %i.ab = sub nsw i32 %i.z, %i.aa                 ; 2 uses
-  %i.ac = add nsw i32 %39, %i.p
+  %i.ac = add nsw i32 %37, %i.p
   %i.ad = ashr i32 %i.r, 16
-  %i.ae = add nsw i32 %42, %i.s
+  %i.ae = add nsw i32 %40, %i.s
   %i.af = sub nsw i32 %i.ad, %i.ae                ; 2 uses
   %i.ag = ashr i32 %i.u, 16
   %i.ah = sub nsw i32 %i.ag, %i.ac                ; 2 uses
-  %i.ai = load <4 x i8>, ptr %30, align 1, !tbaa !37
+  %i.ai = load <4 x i8>, ptr %i.g, align 1, !tbaa !37
   %i.aj = zext <4 x i8> %i.ai to <4 x i32>
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 2 uses
-  %i.al = add nsw i32 %5, %3
-  %i.am = add nsw i32 %10, %7
-  %i.an = add nsw i32 %21, %i.h
-  %i.ao = load i16, ptr %0, align 2, !tbaa !36
+  %i.al = add nsw i32 %i.h, %12
+  %i.am = add nsw i32 %i.i, %18
+  %i.an = add nsw i32 %23, %21
+  %i.ao = load i16, ptr %i.d, align 2, !tbaa !36
   %i.ap = sext i16 %i.ao to i32                   ; 2 uses
-  %i.aq = load i16, ptr %i.d, align 2, !tbaa !36
+  %i.aq = load i16, ptr %i.e, align 2, !tbaa !36
   %i.ar = sext i16 %i.aq to i32                   ; 2 uses
-  %i.as = load i16, ptr %11, align 2, !tbaa !36
-  %43 = sext i16 %i.as to i32                     ; 2 uses
-  %i.at = load i16, ptr %i.g, align 2, !tbaa !36
-  %44 = sext i16 %i.at to i32                     ; 2 uses
-  %i.au = load i16, ptr %15, align 2, !tbaa !36
+  %i.as = load i16, ptr %i.f, align 2, !tbaa !36
+  %i.at = load i16, ptr %4, align 2, !tbaa !36
+  %i.au = load i16, ptr %0, align 2, !tbaa !36
   %i.av = sext i16 %i.au to i32                   ; 2 uses
-  %45 = load i16, ptr %16, align 2, !tbaa !36
   %i.aw = load i16, ptr %i.a, align 2, !tbaa !36
   %i.ax = sext i16 %i.aw to i32                   ; 2 uses
-  %i.ay = add nsw i32 %i.ax, %i.ap                ; 2 uses
+  %i.ay = add nsw i32 %i.ax, %i.av                ; 2 uses
   %i.az = ashr i32 %i.l, 16
   %i.ba = add nsw i32 %i.al, %i.az                ; 2 uses
   %i.bb = add nsw i32 %i.ba, %i.ay
   %i.bc = sub nsw i32 %i.ay, %i.ba
-  %i.bd = load i16, ptr %i.e, align 2, !tbaa !36
+  %41 = load i16, ptr %2, align 2, !tbaa !36
+  %42 = sext i16 %41 to i32                       ; 2 uses
+  %i.bd = load i16, ptr %3, align 2, !tbaa !36
   %i.be = sext i16 %i.bd to i32                   ; 2 uses
-  %i.bf = add nsw i32 %i.be, %i.ar                ; 2 uses
+  %i.bf = add nsw i32 %i.be, %42                  ; 2 uses
   %i.bg = ashr i32 %i.o, 16
   %i.bh = add nsw i32 %i.am, %i.bg                ; 2 uses
   %i.bi = add nsw i32 %i.bh, %i.bf                ; 3 uses
   %i.bj = sub nsw i32 %i.bf, %i.bh                ; 3 uses
-  %i.bk = add nsw i32 %44, %43                    ; 2 uses
-  %i.bl = add nsw i32 %24, %i.v                   ; 2 uses
+  %i.bk = add nsw i32 %i.ar, %i.ap                ; 2 uses
+  %i.bl = add nsw i32 %28, %i.v                   ; 2 uses
   %i.bm = add nsw i32 %i.bl, %i.bk                ; 2 uses
   %i.bn = sub nsw i32 %i.bk, %i.bl                ; 2 uses
-  %i.bo = sext i16 %45 to i32                     ; 2 uses
-  %i.bp = add nsw i32 %i.bo, %i.av                ; 2 uses
+  %43 = sext i16 %i.as to i32                     ; 2 uses
+  %i.bo = sext i16 %i.at to i32                   ; 2 uses
+  %i.bp = add nsw i32 %i.bo, %43                  ; 2 uses
   %i.bq = ashr i32 %i.t, 16
   %i.br = add nsw i32 %i.an, %i.bq                ; 2 uses
   %i.bs = add nsw i32 %i.br, %i.bp                ; 3 uses
@@ -833,21 +831,21 @@ define internal fastcc void @TransformOne_C(ptr noalias nofree noundef readonly 
   %i.cp = insertelement <4 x i32> %i.co, i32 %i.cl, i64 2
   %i.cq = insertelement <4 x i32> %i.cp, i32 %i.cm, i64 3
   %i.cr = ashr <4 x i32> %i.cq, splat (i32 3)
-  %i.cs = add nsw <4 x i32> %i.cr, %26
+  %i.cs = add nsw <4 x i32> %i.cr, %6
   %i.ct = tail call <4 x i32> @llvm.smax.v4i32(<4 x i32> %i.cs, <4 x i32> zeroinitializer)
   %i.cu = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.ct, <4 x i32> splat (i32 255))
   %i.cv = trunc nuw <4 x i32> %i.cu to <4 x i8>
   store <4 x i8> %i.cv, ptr %1, align 1, !tbaa !37
-  %i.cw = sub nsw i32 %43, %44                    ; 2 uses
-  %i.cx = sub nsw i32 %i.ap, %i.ax                ; 2 uses
+  %i.cw = sub nsw i32 %i.ap, %i.ar                ; 2 uses
+  %i.cx = sub nsw i32 %i.av, %i.ax                ; 2 uses
   %i.cy = add nsw i32 %i.y, %i.cx
   %i.cz = sub nsw i32 %i.cx, %i.y
-  %i.da = sub nsw i32 %i.ar, %i.be                ; 2 uses
+  %i.da = sub nsw i32 %42, %i.be                  ; 2 uses
   %i.db = add nsw i32 %i.ab, %i.da                ; 3 uses
   %i.dc = sub nsw i32 %i.da, %i.ab                ; 3 uses
   %i.dd = add nsw i32 %i.ah, %i.cw                ; 2 uses
   %i.de = sub nsw i32 %i.cw, %i.ah                ; 2 uses
-  %i.df = sub nsw i32 %i.av, %i.bo                ; 2 uses
+  %i.df = sub nsw i32 %43, %i.bo                  ; 2 uses
   %i.dg = add nsw i32 %i.af, %i.df                ; 3 uses
   %i.dh = sub nsw i32 %i.df, %i.af                ; 3 uses
   %i.di = add nsw i32 %i.cy, 4                    ; 2 uses
@@ -874,11 +872,11 @@ define internal fastcc void @TransformOne_C(ptr noalias nofree noundef readonly 
   %i.ed = insertelement <4 x i32> %i.ec, i32 %i.dz, i64 2
   %i.ee = insertelement <4 x i32> %i.ed, i32 %i.ea, i64 3
   %i.ef = ashr <4 x i32> %i.ee, splat (i32 3)
-  %i.eg = add nsw <4 x i32> %i.ef, %29
+  %i.eg = add nsw <4 x i32> %i.ef, %9
   %i.eh = tail call <4 x i32> @llvm.smax.v4i32(<4 x i32> %i.eg, <4 x i32> zeroinitializer)
   %i.ei = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.eh, <4 x i32> splat (i32 255))
   %i.ej = trunc nuw <4 x i32> %i.ei to <4 x i8>
-  store <4 x i8> %i.ej, ptr %27, align 1, !tbaa !37
+  store <4 x i8> %i.ej, ptr %7, align 1, !tbaa !37
   %i.ek = add nsw i32 %i.cz, 4                    ; 2 uses
   %i.el = add nsw i32 %i.ek, %i.de                ; 2 uses
   %i.em = sub nsw i32 %i.ek, %i.de                ; 2 uses
@@ -907,7 +905,7 @@ define internal fastcc void @TransformOne_C(ptr noalias nofree noundef readonly 
   %i.fj = tail call <4 x i32> @llvm.smax.v4i32(<4 x i32> %i.fi, <4 x i32> zeroinitializer)
   %i.fk = tail call <4 x i32> @llvm.umin.v4i32(<4 x i32> %i.fj, <4 x i32> splat (i32 255))
   %i.fl = trunc nuw <4 x i32> %i.fk to <4 x i8>
-  store <4 x i8> %i.fl, ptr %30, align 1, !tbaa !37
+  store <4 x i8> %i.fl, ptr %i.g, align 1, !tbaa !37
   %i.fm = add nsw i32 %i.bc, 4                    ; 2 uses
   %i.fn = add nsw i32 %i.fm, %i.bn                ; 2 uses
   %i.fo = sub nsw i32 %i.fm, %i.bn                ; 2 uses
@@ -1310,6 +1308,9 @@ declare <4 x i32> @llvm.smax.v4i32(<4 x i32>, <4 x i32>) #11
 declare <4 x i32> @llvm.umin.v4i32(<4 x i32>, <4 x i32>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x i16> @llvm.smulh.v2i16(<2 x i16>, <2 x i16>) #11
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.vector.reduce.add.v16i16(<16 x i16>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -1320,6 +1321,9 @@ declare <8 x i32> @llvm.smax.v8i32(<8 x i32>, <8 x i32>) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i32> @llvm.umin.v8i32(<8 x i32>, <8 x i32>) #11
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <8 x i16> @llvm.smulh.v8i16(<8 x i16>, <8 x i16>) #11
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

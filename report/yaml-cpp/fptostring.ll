@@ -202,24 +202,22 @@ bb.c:                                             ; preds = %bb.b
   %i.v = lshr i64 %i.o, 24
   %i.w = add i64 %i.v, %i.o
   %i.x = lshr i64 %i.w, %i.s
+  %2 = trunc i64 %i.x to i32
   %i.y = and i32 %i.b, -2
   %i.z = icmp ne i32 %i.y, 2
   %i.aa = zext i1 %i.z to i32
   %spec.select = add i32 %i.u, %i.aa              ; 2 uses
-  %2 = and i64 %i.x, 4294967295
-  %3 = mul nuw nsw i64 %2, 429496730
-  %4 = lshr i64 %3, 32
-  %5 = trunc nuw nsw i64 %4 to i32                ; 3 uses
-  %i.ab = mul nuw i32 %5, 10
+  %3 = tail call noundef i32 @llvm.umulh.i32(i32 %2, i32 429496730) ; 3 uses
+  %i.ab = mul i32 %3, 10
   %.not117 = icmp ult i32 %i.ab, %spec.select
   br i1 %.not117, label %bb.d, label %_ZN4YAML3jkj9dragonbox28remove_trailing_zeros_traitsINS1_6policy13trailing_zero8remove_tENS1_16ieee754_binary32EjiE21remove_trailing_zerosERjRi.exit
 
 _ZN4YAML3jkj9dragonbox28remove_trailing_zeros_traitsINS1_6policy13trailing_zero8remove_tENS1_16ieee754_binary32EjiE21remove_trailing_zerosERjRi.exit: ; preds = %bb.c
-  %i.ac = mul i32 %5, 184254097                   ; 2 uses
+  %i.ac = mul i32 %3, 184254097                   ; 2 uses
   %i.ad = tail call i32 @llvm.fshl.i32(i32 %i.ac, i32 %i.ac, i32 28) ; 2 uses
   %i.ae = icmp ult i32 %i.ad, 429497              ; 2 uses
   %spec.select183 = select i1 %i.ae, i64 2, i64 0
-  %spec.select184 = select i1 %i.ae, i32 %i.ad, i32 %5 ; 2 uses
+  %spec.select184 = select i1 %i.ae, i32 %i.ad, i32 %3 ; 2 uses
   %i.af = mul i32 %spec.select184, 42949673       ; 2 uses
   %i.ag = tail call i32 @llvm.fshl.i32(i32 %i.af, i32 %i.af, i32 30) ; 2 uses
   %i.ah = icmp ult i32 %i.ag, 42949673            ; 2 uses
@@ -620,6 +618,9 @@ declare i64 @llvm.umulh.i64(i64, i64) #8
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #10
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.fshl.i32(i32, i32, i32) #8

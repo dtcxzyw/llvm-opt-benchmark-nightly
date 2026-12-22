@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/grpc/original/hrss?download=true
 inline.NumInlined: 307
 inline.NumDeleted: 65
-loop-unroll.NumCompletelyUnrolled: 44
-loop-unroll.NumUnrolled: 64
+loop-unroll.NumCompletelyUnrolled: 49
+loop-unroll.NumUnrolled: 69
 begin_hunk_0_@HRSS_poly3_invert:bb.a
   %i.pr = or <2 x i64> %i.pq, %i.pp
   %i.ps = shl <2 x i64> %i.ln, splat (i64 63)
@@ -204,7 +204,7 @@ bb.a:
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = sub i64 0, %i.j
   %i.l = and i64 %i.k, 31                         ; 3 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 59 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 65 uses
   %.not86 = icmp eq ptr %i.i, null
   br i1 %.not86, label %bb.b, label %vector.memcheck
 
@@ -224,51 +224,108 @@ vector.memcheck:                                  ; preds = %bb.a
   %bound0 = icmp ult ptr %i.q, %i.t
   %bound1 = icmp ult ptr %2, %i.s
   %found.conflict = and i1 %bound0, %bound1
-  br i1 %found.conflict, label %scalar.ph.preheader, label %vector.body
+  br i1 %found.conflict, label %scalar.ph.a, label %vector.body
 
 vector.body:                                      ; preds = %vector.memcheck, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.memcheck ] ; 3 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %2, i64 %index
-  %wide.load.a = load <8 x i8>, ptr %i.u, align 1, !tbaa !25, !alias.scope !89 ; 2 uses
-  %i.v = zext <8 x i8> %wide.load.a to <8 x i16>
-  %7 = zext <8 x i8> %wide.load.a to <8 x i32>
-  %8 = mul nuw nsw <8 x i32> %7, splat (i32 21845)
-  %9 = lshr <8 x i32> %8, splat (i32 16)
-  %10 = trunc nuw nsw <8 x i32> %9 to <8 x i16>
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 %index ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %wide.load = load <8 x i8>, ptr %7, align 1, !tbaa !25, !alias.scope !89
+  %wide.load.a = load <8 x i8>, ptr %i.u, align 1, !tbaa !25, !alias.scope !89
+  %i.v = zext <8 x i8> %wide.load to <8 x i16>    ; 2 uses
+  %8 = zext <8 x i8> %wide.load.a to <8 x i16>    ; 2 uses
+  %9 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %i.v, <8 x i16> splat (i16 21845))
+  %10 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %8, <8 x i16> splat (i16 21845))
+  %11 = mul nsw <8 x i16> %9, splat (i16 -3)
   %i.w = mul nsw <8 x i16> %10, splat (i16 -3)
-  %i.x = add nsw <8 x i16> %i.w, %i.v             ; 3 uses
+  %12 = add nsw <8 x i16> %11, %i.v               ; 3 uses
+  %i.x = add nsw <8 x i16> %i.w, %8               ; 3 uses
+  %13 = ashr <8 x i16> %12, splat (i16 1)
   %i.y = ashr <8 x i16> %i.x, splat (i16 1)
+  %14 = and <8 x i16> %13, %12
   %i.z = and <8 x i16> %i.y, %i.x
-  %i.aa = add <8 x i16> %i.z, splat (i16 -1)
+  %15 = add nsw <8 x i16> %14, splat (i16 -1)
+  %i.aa = add nsw <8 x i16> %i.z, splat (i16 -1)
+  %16 = and <8 x i16> %15, %12                    ; 2 uses
   %i.ab = and <8 x i16> %i.aa, %i.x               ; 2 uses
+  %17 = lshr <8 x i16> %16, splat (i16 1)
   %i.ac = lshr <8 x i16> %i.ab, splat (i16 1)
+  %18 = xor <8 x i16> %17, splat (i16 1)
   %i.ad = xor <8 x i16> %i.ac, splat (i16 1)
+  %19 = add nsw <8 x i16> %18, splat (i16 -1)
   %i.ae = add nsw <8 x i16> %i.ad, splat (i16 -1)
+  %20 = or <8 x i16> %19, %16
   %i.af = or <8 x i16> %i.ae, %i.ab
-  %i.ag = getelementptr inbounds nuw [2 x i8], ptr %i.q, i64 %index
-  store <8 x i16> %i.af, ptr %i.ag, align 2, !tbaa !25, !alias.scope !90, !noalias !89
-  %index.next = add nuw i64 %index, 8             ; 2 uses
-  %i.ah = icmp eq i64 %index.next, 696
+  %i.ag = getelementptr inbounds nuw [2 x i8], ptr %i.q, i64 %index ; 2 uses
+  %21 = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
+  store <8 x i16> %20, ptr %i.ag, align 2, !tbaa !25, !alias.scope !90, !noalias !89
+  store <8 x i16> %i.af, ptr %21, align 2, !tbaa !25, !alias.scope !90, !noalias !89
+  %index.next = add nuw i64 %index, 16            ; 2 uses
+  %i.ah = icmp eq i64 %index.next, 688
   br i1 %i.ah, label %scalar.ph.preheader, label %vector.body, !llvm.loop !79
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck
-  %.010.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ 696, %vector.body ]
-  br label %scalar.ph.a
+scalar.ph.preheader:                              ; preds = %vector.body
+  %22 = getelementptr inbounds nuw i8, ptr %2, i64 688
+  %wide.load185 = load <4 x i8>, ptr %22, align 1, !tbaa !25, !alias.scope !89
+  %23 = zext <4 x i8> %wide.load185 to <4 x i16>  ; 2 uses
+  %24 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %23, <4 x i16> splat (i16 21845))
+  %25 = mul nsw <4 x i16> %24, splat (i16 -3)
+  %26 = add nsw <4 x i16> %25, %23                ; 3 uses
+  %27 = ashr <4 x i16> %26, splat (i16 1)
+  %28 = and <4 x i16> %27, %26
+  %29 = add nsw <4 x i16> %28, splat (i16 -1)
+  %30 = and <4 x i16> %29, %26                    ; 2 uses
+  %31 = lshr <4 x i16> %30, splat (i16 1)
+  %32 = xor <4 x i16> %31, splat (i16 1)
+  %33 = add nsw <4 x i16> %32, splat (i16 -1)
+  %34 = or <4 x i16> %33, %30
+  %35 = getelementptr inbounds nuw i8, ptr %i.m, i64 6944
+  store <4 x i16> %34, ptr %35, align 2, !tbaa !25, !alias.scope !90, !noalias !89
+  %36 = getelementptr inbounds nuw i8, ptr %2, i64 692
+  %wide.load185.1 = load <4 x i8>, ptr %36, align 1, !tbaa !25, !alias.scope !89
+  %37 = zext <4 x i8> %wide.load185.1 to <4 x i16> ; 2 uses
+  %38 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %37, <4 x i16> splat (i16 21845))
+  %39 = mul nsw <4 x i16> %38, splat (i16 -3)
+  %40 = add nsw <4 x i16> %39, %37                ; 3 uses
+  %41 = ashr <4 x i16> %40, splat (i16 1)
+  %42 = and <4 x i16> %41, %40
+  %43 = add nsw <4 x i16> %42, splat (i16 -1)
+  %44 = and <4 x i16> %43, %40                    ; 2 uses
+  %45 = lshr <4 x i16> %44, splat (i16 1)
+  %46 = xor <4 x i16> %45, splat (i16 1)
+  %47 = add nsw <4 x i16> %46, splat (i16 -1)
+  %48 = or <4 x i16> %47, %44
+  %49 = getelementptr inbounds nuw i8, ptr %i.m, i64 6952
+  store <4 x i16> %48, ptr %49, align 2, !tbaa !25, !alias.scope !90, !noalias !89
+  %50 = getelementptr inbounds nuw i8, ptr %2, i64 696
+  %wide.load185.2 = load <4 x i8>, ptr %50, align 1, !tbaa !25, !alias.scope !89
+  %51 = zext <4 x i8> %wide.load185.2 to <4 x i16> ; 2 uses
+  %52 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %51, <4 x i16> splat (i16 21845))
+  %53 = mul nsw <4 x i16> %52, splat (i16 -3)
+  %54 = add nsw <4 x i16> %53, %51                ; 3 uses
+  %55 = ashr <4 x i16> %54, splat (i16 1)
+  %56 = and <4 x i16> %55, %54
+  %57 = add nsw <4 x i16> %56, splat (i16 -1)
+  %58 = and <4 x i16> %57, %54                    ; 2 uses
+  %59 = lshr <4 x i16> %58, splat (i16 1)
+  %60 = xor <4 x i16> %59, splat (i16 1)
+  %61 = add nsw <4 x i16> %60, splat (i16 -1)
+  %62 = or <4 x i16> %61, %58
+  %63 = getelementptr inbounds nuw i8, ptr %i.m, i64 6960
+  store <4 x i16> %62, ptr %63, align 2, !tbaa !25, !alias.scope !90, !noalias !89
+  br label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i
 
-scalar.ph.a:                                      ; preds = %scalar.ph.preheader, %scalar.ph.a
-  %.010.i.i = phi i64 [ %i.aw, %scalar.ph.a ], [ %.010.i.i.ph, %scalar.ph.preheader ] ; 3 uses
+scalar.ph.a:                                      ; preds = %vector.memcheck, %scalar.ph.a
+  %.010.i.i = phi i64 [ %i.aw, %scalar.ph.a ], [ 0, %vector.memcheck ] ; 3 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 %.010.i.i
-  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !25  ; 2 uses
-  %i.ak = zext i8 %i.aj to i16
-  %11 = zext i8 %i.aj to i32
-  %12 = mul nuw nsw i32 %11, 21845
-  %13 = lshr i32 %12, 16
-  %14 = trunc nuw nsw i32 %13 to i16
-  %i.al = mul nsw i16 %14, -3
+  %i.aj = load i8, ptr %i.ai, align 1, !tbaa !25
+  %i.ak = zext i8 %i.aj to i16                    ; 2 uses
+  %64 = tail call i16 @llvm.smulh.i16(i16 %i.ak, i16 21845)
+  %i.al = mul nsw i16 %64, -3
   %i.am = add nsw i16 %i.al, %i.ak                ; 3 uses
   %i.an = ashr i16 %i.am, 1
   %i.ao = and i16 %i.an, %i.am
-  %i.ap = add i16 %i.ao, -1
+  %i.ap = add nsw i16 %i.ao, -1
   %i.aq = and i16 %i.ap, %i.am                    ; 2 uses
   %i.ar = lshr i16 %i.aq, 1
   %i.as = xor i16 %i.ar, 1
@@ -280,7 +337,7 @@ scalar.ph.a:                                      ; preds = %scalar.ph.preheader
   %exitcond.not.i.i = icmp eq i64 %i.aw, 700
   br i1 %exitcond.not.i.i, label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i, label %scalar.ph.a, !llvm.loop !80
 
-_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i: ; preds = %scalar.ph.a
+_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i: ; preds = %scalar.ph.a, %scalar.ph.preheader
   %i.ax = getelementptr inbounds nuw i8, ptr %i.m, i64 6968
   store i64 0, ptr %i.ax, align 8
   %.pre.i = load i16, ptr %i.q, align 8, !tbaa !25
@@ -408,11 +465,8 @@ bb.d:                                             ; preds = %bb.f, %_ZL22poly_sh
   %i.ea = load i16, ptr %i.dz, align 2, !tbaa !25
   %i.eb = shl i16 %i.ea, 3
   %i.ec = ashr exact i16 %i.eb, 3                 ; 2 uses
-  %15 = sext i16 %i.ec to i32
-  %16 = mul nsw i32 %15, 21845
-  %17 = lshr i32 %16, 16
-  %18 = trunc nuw i32 %17 to i16
-  %i.ed = mul i16 %18, -3
+  %65 = tail call i16 @llvm.smulh.i16(i16 %i.ec, i16 21845)
+  %i.ed = mul i16 %65, -3
   %i.ee = add i16 %i.ed, %i.ec                    ; 3 uses
   %i.ef = ashr i16 %i.ee, 1
   %i.eg = and i16 %i.ef, %i.ee
@@ -463,51 +517,108 @@ _ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit: ; preds = %bb.f
   %bound0197 = icmp ult ptr %i.fa, %i.p
   %bound1198 = icmp ult ptr %i.fb, %i.fd
   %found.conflict199 = and i1 %bound0197, %bound1198
-  br i1 %found.conflict199, label %scalar.ph195.preheader, label %vector.body201
+  br i1 %found.conflict199, label %scalar.ph195, label %vector.body201
 
 vector.body201:                                   ; preds = %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit, %vector.body201
   %index202 = phi i64 [ %index.next204, %vector.body201 ], [ 0, %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit ] ; 3 uses
-  %i.fe = getelementptr inbounds nuw i8, ptr %i.fb, i64 %index202
-  %wide.load203 = load <8 x i8>, ptr %i.fe, align 1, !tbaa !25, !alias.scope !91 ; 2 uses
-  %i.ff = zext <8 x i8> %wide.load203 to <8 x i16>
-  %19 = zext <8 x i8> %wide.load203 to <8 x i32>
-  %20 = mul nuw nsw <8 x i32> %19, splat (i32 21845)
-  %21 = lshr <8 x i32> %20, splat (i32 16)
-  %22 = trunc nuw nsw <8 x i32> %21 to <8 x i16>
-  %i.fg = mul nsw <8 x i16> %22, splat (i16 -3)
-  %i.fh = add nsw <8 x i16> %i.fg, %i.ff          ; 3 uses
+  %66 = getelementptr inbounds nuw i8, ptr %i.fb, i64 %index202 ; 2 uses
+  %i.fe = getelementptr inbounds nuw i8, ptr %66, i64 8
+  %wide.load208 = load <8 x i8>, ptr %66, align 1, !tbaa !25, !alias.scope !91
+  %wide.load203 = load <8 x i8>, ptr %i.fe, align 1, !tbaa !25, !alias.scope !91
+  %i.ff = zext <8 x i8> %wide.load208 to <8 x i16> ; 2 uses
+  %67 = zext <8 x i8> %wide.load203 to <8 x i16>  ; 2 uses
+  %68 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %i.ff, <8 x i16> splat (i16 21845))
+  %69 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %67, <8 x i16> splat (i16 21845))
+  %70 = mul nsw <8 x i16> %68, splat (i16 -3)
+  %i.fg = mul nsw <8 x i16> %69, splat (i16 -3)
+  %71 = add nsw <8 x i16> %70, %i.ff              ; 3 uses
+  %i.fh = add nsw <8 x i16> %i.fg, %67            ; 3 uses
+  %72 = ashr <8 x i16> %71, splat (i16 1)
   %i.fi = ashr <8 x i16> %i.fh, splat (i16 1)
+  %73 = and <8 x i16> %72, %71
   %i.fj = and <8 x i16> %i.fi, %i.fh
-  %i.fk = add <8 x i16> %i.fj, splat (i16 -1)
+  %74 = add nsw <8 x i16> %73, splat (i16 -1)
+  %i.fk = add nsw <8 x i16> %i.fj, splat (i16 -1)
+  %75 = and <8 x i16> %74, %71                    ; 2 uses
   %i.fl = and <8 x i16> %i.fk, %i.fh              ; 2 uses
+  %76 = lshr <8 x i16> %75, splat (i16 1)
   %i.fm = lshr <8 x i16> %i.fl, splat (i16 1)
+  %77 = xor <8 x i16> %76, splat (i16 1)
   %i.fn = xor <8 x i16> %i.fm, splat (i16 1)
+  %78 = add nsw <8 x i16> %77, splat (i16 -1)
   %i.fo = add nsw <8 x i16> %i.fn, splat (i16 -1)
+  %79 = or <8 x i16> %78, %75
   %i.fp = or <8 x i16> %i.fo, %i.fl
-  %i.fq = getelementptr inbounds nuw [2 x i8], ptr %i.fa, i64 %index202
-  store <8 x i16> %i.fp, ptr %i.fq, align 2, !tbaa !25, !alias.scope !92, !noalias !91
-  %index.next204 = add nuw i64 %index202, 8       ; 2 uses
-  %i.fr = icmp eq i64 %index.next204, 696
+  %i.fq = getelementptr inbounds nuw [2 x i8], ptr %i.fa, i64 %index202 ; 2 uses
+  %80 = getelementptr inbounds nuw i8, ptr %i.fq, i64 16
+  store <8 x i16> %79, ptr %i.fq, align 2, !tbaa !25, !alias.scope !92, !noalias !91
+  store <8 x i16> %i.fp, ptr %80, align 2, !tbaa !25, !alias.scope !92, !noalias !91
+  %index.next204 = add nuw i64 %index202, 16      ; 2 uses
+  %i.fr = icmp eq i64 %index.next204, 688
   br i1 %i.fr, label %scalar.ph195.preheader, label %vector.body201, !llvm.loop !85
 
-scalar.ph195.preheader:                           ; preds = %vector.body201, %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit
-  %.010.i.i50.ph = phi i64 [ 0, %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit ], [ 696, %vector.body201 ]
-  br label %scalar.ph195
+scalar.ph195.preheader:                           ; preds = %vector.body201
+  %81 = getelementptr inbounds nuw i8, ptr %2, i64 1388
+  %wide.load219 = load <4 x i8>, ptr %81, align 1, !tbaa !25, !alias.scope !91
+  %82 = zext <4 x i8> %wide.load219 to <4 x i16>  ; 2 uses
+  %83 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %82, <4 x i16> splat (i16 21845))
+  %84 = mul nsw <4 x i16> %83, splat (i16 -3)
+  %85 = add nsw <4 x i16> %84, %82                ; 3 uses
+  %86 = ashr <4 x i16> %85, splat (i16 1)
+  %87 = and <4 x i16> %86, %85
+  %88 = add nsw <4 x i16> %87, splat (i16 -1)
+  %89 = and <4 x i16> %88, %85                    ; 2 uses
+  %90 = lshr <4 x i16> %89, splat (i16 1)
+  %91 = xor <4 x i16> %90, splat (i16 1)
+  %92 = add nsw <4 x i16> %91, splat (i16 -1)
+  %93 = or <4 x i16> %92, %89
+  %94 = getelementptr inbounds nuw i8, ptr %i.m, i64 8352
+  store <4 x i16> %93, ptr %94, align 8, !tbaa !25, !alias.scope !92, !noalias !91
+  %95 = getelementptr inbounds nuw i8, ptr %2, i64 1392
+  %wide.load219.1 = load <4 x i8>, ptr %95, align 1, !tbaa !25, !alias.scope !91
+  %96 = zext <4 x i8> %wide.load219.1 to <4 x i16> ; 2 uses
+  %97 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %96, <4 x i16> splat (i16 21845))
+  %98 = mul nsw <4 x i16> %97, splat (i16 -3)
+  %99 = add nsw <4 x i16> %98, %96                ; 3 uses
+  %100 = ashr <4 x i16> %99, splat (i16 1)
+  %101 = and <4 x i16> %100, %99
+  %102 = add nsw <4 x i16> %101, splat (i16 -1)
+  %103 = and <4 x i16> %102, %99                  ; 2 uses
+  %104 = lshr <4 x i16> %103, splat (i16 1)
+  %105 = xor <4 x i16> %104, splat (i16 1)
+  %106 = add nsw <4 x i16> %105, splat (i16 -1)
+  %107 = or <4 x i16> %106, %103
+  %108 = getelementptr inbounds nuw i8, ptr %i.m, i64 8360
+  store <4 x i16> %107, ptr %108, align 8, !tbaa !25, !alias.scope !92, !noalias !91
+  %109 = getelementptr inbounds nuw i8, ptr %2, i64 1396
+  %wide.load219.2 = load <4 x i8>, ptr %109, align 1, !tbaa !25, !alias.scope !91
+  %110 = zext <4 x i8> %wide.load219.2 to <4 x i16> ; 2 uses
+  %111 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %110, <4 x i16> splat (i16 21845))
+  %112 = mul nsw <4 x i16> %111, splat (i16 -3)
+  %113 = add nsw <4 x i16> %112, %110             ; 3 uses
+  %114 = ashr <4 x i16> %113, splat (i16 1)
+  %115 = and <4 x i16> %114, %113
+  %116 = add nsw <4 x i16> %115, splat (i16 -1)
+  %117 = and <4 x i16> %116, %113                 ; 2 uses
+  %118 = lshr <4 x i16> %117, splat (i16 1)
+  %119 = xor <4 x i16> %118, splat (i16 1)
+  %120 = add nsw <4 x i16> %119, splat (i16 -1)
+  %121 = or <4 x i16> %120, %117
+  %122 = getelementptr inbounds nuw i8, ptr %i.m, i64 8368
+  store <4 x i16> %121, ptr %122, align 8, !tbaa !25, !alias.scope !92, !noalias !91
+  br label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i52
 
-scalar.ph195:                                     ; preds = %scalar.ph195.preheader, %scalar.ph195
-  %.010.i.i50 = phi i64 [ %i.gg, %scalar.ph195 ], [ %.010.i.i50.ph, %scalar.ph195.preheader ] ; 3 uses
+scalar.ph195:                                     ; preds = %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit, %scalar.ph195
+  %.010.i.i50 = phi i64 [ %i.gg, %scalar.ph195 ], [ 0, %_ZL15poly3_from_polyP5poly3PKN12_GLOBAL__N_14polyE.exit ] ; 3 uses
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fb, i64 %.010.i.i50
-  %i.ft = load i8, ptr %i.fs, align 1, !tbaa !25  ; 2 uses
-  %i.fu = zext i8 %i.ft to i16
-  %23 = zext i8 %i.ft to i32
-  %24 = mul nuw nsw i32 %23, 21845
-  %25 = lshr i32 %24, 16
-  %26 = trunc nuw nsw i32 %25 to i16
-  %i.fv = mul nsw i16 %26, -3
+  %i.ft = load i8, ptr %i.fs, align 1, !tbaa !25
+  %i.fu = zext i8 %i.ft to i16                    ; 2 uses
+  %123 = tail call i16 @llvm.smulh.i16(i16 %i.fu, i16 21845)
+  %i.fv = mul nsw i16 %123, -3
   %i.fw = add nsw i16 %i.fv, %i.fu                ; 3 uses
   %i.fx = ashr i16 %i.fw, 1
   %i.fy = and i16 %i.fx, %i.fw
-  %i.fz = add i16 %i.fy, -1
+  %i.fz = add nsw i16 %i.fy, -1
   %i.ga = and i16 %i.fz, %i.fw                    ; 2 uses
   %i.gb = lshr i16 %i.ga, 1
   %i.gc = xor i16 %i.gb, 1
@@ -519,7 +630,7 @@ scalar.ph195:                                     ; preds = %scalar.ph195.prehea
   %exitcond.not.i.i51 = icmp eq i64 %i.gg, 700
   br i1 %exitcond.not.i.i51, label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i52, label %scalar.ph195, !llvm.loop !86
 
-_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i52: ; preds = %scalar.ph195
+_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i52: ; preds = %scalar.ph195, %scalar.ph195.preheader
   %i.gh = getelementptr inbounds nuw i8, ptr %i.m, i64 8376
   store i64 0, ptr %i.gh, align 8
   %.pre.i53 = load i16, ptr %i.fa, align 8, !tbaa !25
@@ -922,7 +1033,7 @@ bb.a:
   %i.f = ptrtoint ptr %i.e to i64
   %i.g = sub i64 0, %i.f
   %i.h = and i64 %i.g, 31                         ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 21 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 27 uses
   %.not54 = icmp eq ptr %i.e, null
   br i1 %.not54, label %bb.b, label %vector.memcheck
 
@@ -939,51 +1050,108 @@ vector.memcheck:                                  ; preds = %bb.a
   %bound0 = icmp ult ptr %i.k, %i.n
   %bound1 = icmp ult ptr %3, %i.m
   %found.conflict = and i1 %bound0, %bound1
-  br i1 %found.conflict, label %scalar.ph.preheader, label %vector.body
+  br i1 %found.conflict, label %scalar.ph, label %vector.body
 
 vector.body:                                      ; preds = %vector.memcheck, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %vector.memcheck ] ; 3 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %3, i64 %index
-  %wide.load.a = load <8 x i8>, ptr %i.o, align 1, !tbaa !25, !alias.scope !103 ; 2 uses
-  %i.p = zext <8 x i8> %wide.load.a to <8 x i16>
-  %4 = zext <8 x i8> %wide.load.a to <8 x i32>
-  %5 = mul nuw nsw <8 x i32> %4, splat (i32 21845)
-  %6 = lshr <8 x i32> %5, splat (i32 16)
-  %7 = trunc nuw nsw <8 x i32> %6 to <8 x i16>
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 %index ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %wide.load = load <8 x i8>, ptr %4, align 1, !tbaa !25, !alias.scope !103
+  %wide.load.a = load <8 x i8>, ptr %i.o, align 1, !tbaa !25, !alias.scope !103
+  %i.p = zext <8 x i8> %wide.load to <8 x i16>    ; 2 uses
+  %5 = zext <8 x i8> %wide.load.a to <8 x i16>    ; 2 uses
+  %6 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %i.p, <8 x i16> splat (i16 21845))
+  %7 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %5, <8 x i16> splat (i16 21845))
+  %8 = mul nsw <8 x i16> %6, splat (i16 -3)
   %i.q = mul nsw <8 x i16> %7, splat (i16 -3)
-  %i.r = add nsw <8 x i16> %i.q, %i.p             ; 3 uses
+  %9 = add nsw <8 x i16> %8, %i.p                 ; 3 uses
+  %i.r = add nsw <8 x i16> %i.q, %5               ; 3 uses
+  %10 = ashr <8 x i16> %9, splat (i16 1)
   %i.s = ashr <8 x i16> %i.r, splat (i16 1)
+  %11 = and <8 x i16> %10, %9
   %i.t = and <8 x i16> %i.s, %i.r
-  %i.u = add <8 x i16> %i.t, splat (i16 -1)
+  %12 = add nsw <8 x i16> %11, splat (i16 -1)
+  %i.u = add nsw <8 x i16> %i.t, splat (i16 -1)
+  %13 = and <8 x i16> %12, %9                     ; 2 uses
   %i.v = and <8 x i16> %i.u, %i.r                 ; 2 uses
+  %14 = lshr <8 x i16> %13, splat (i16 1)
   %i.w = lshr <8 x i16> %i.v, splat (i16 1)
+  %15 = xor <8 x i16> %14, splat (i16 1)
   %i.x = xor <8 x i16> %i.w, splat (i16 1)
+  %16 = add nsw <8 x i16> %15, splat (i16 -1)
   %i.y = add nsw <8 x i16> %i.x, splat (i16 -1)
+  %17 = or <8 x i16> %16, %13
   %i.z = or <8 x i16> %i.y, %i.v
-  %i.aa = getelementptr inbounds nuw [2 x i8], ptr %i.k, i64 %index
-  store <8 x i16> %i.z, ptr %i.aa, align 2, !tbaa !25, !alias.scope !104, !noalias !103
-  %index.next = add nuw i64 %index, 8             ; 2 uses
-  %i.ab = icmp eq i64 %index.next, 696
+  %i.aa = getelementptr inbounds nuw [2 x i8], ptr %i.k, i64 %index ; 2 uses
+  %18 = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
+  store <8 x i16> %17, ptr %i.aa, align 2, !tbaa !25, !alias.scope !104, !noalias !103
+  store <8 x i16> %i.z, ptr %18, align 2, !tbaa !25, !alias.scope !104, !noalias !103
+  %index.next = add nuw i64 %index, 16            ; 2 uses
+  %i.ab = icmp eq i64 %index.next, 688
   br i1 %i.ab, label %scalar.ph.preheader, label %vector.body, !llvm.loop !96
 
-scalar.ph.preheader:                              ; preds = %vector.body, %vector.memcheck
-  %.010.i.ph = phi i64 [ 0, %vector.memcheck ], [ 696, %vector.body ]
-  br label %scalar.ph
+scalar.ph.preheader:                              ; preds = %vector.body
+  %19 = getelementptr inbounds nuw i8, ptr %3, i64 688
+  %wide.load61 = load <4 x i8>, ptr %19, align 1, !tbaa !25, !alias.scope !103
+  %20 = zext <4 x i8> %wide.load61 to <4 x i16>   ; 2 uses
+  %21 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %20, <4 x i16> splat (i16 21845))
+  %22 = mul nsw <4 x i16> %21, splat (i16 -3)
+  %23 = add nsw <4 x i16> %22, %20                ; 3 uses
+  %24 = ashr <4 x i16> %23, splat (i16 1)
+  %25 = and <4 x i16> %24, %23
+  %26 = add nsw <4 x i16> %25, splat (i16 -1)
+  %27 = and <4 x i16> %26, %23                    ; 2 uses
+  %28 = lshr <4 x i16> %27, splat (i16 1)
+  %29 = xor <4 x i16> %28, splat (i16 1)
+  %30 = add nsw <4 x i16> %29, splat (i16 -1)
+  %31 = or <4 x i16> %30, %27
+  %32 = getelementptr inbounds nuw i8, ptr %i.i, i64 6944
+  store <4 x i16> %31, ptr %32, align 2, !tbaa !25, !alias.scope !104, !noalias !103
+  %33 = getelementptr inbounds nuw i8, ptr %3, i64 692
+  %wide.load61.1 = load <4 x i8>, ptr %33, align 1, !tbaa !25, !alias.scope !103
+  %34 = zext <4 x i8> %wide.load61.1 to <4 x i16> ; 2 uses
+  %35 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %34, <4 x i16> splat (i16 21845))
+  %36 = mul nsw <4 x i16> %35, splat (i16 -3)
+  %37 = add nsw <4 x i16> %36, %34                ; 3 uses
+  %38 = ashr <4 x i16> %37, splat (i16 1)
+  %39 = and <4 x i16> %38, %37
+  %40 = add nsw <4 x i16> %39, splat (i16 -1)
+  %41 = and <4 x i16> %40, %37                    ; 2 uses
+  %42 = lshr <4 x i16> %41, splat (i16 1)
+  %43 = xor <4 x i16> %42, splat (i16 1)
+  %44 = add nsw <4 x i16> %43, splat (i16 -1)
+  %45 = or <4 x i16> %44, %41
+  %46 = getelementptr inbounds nuw i8, ptr %i.i, i64 6952
+  store <4 x i16> %45, ptr %46, align 2, !tbaa !25, !alias.scope !104, !noalias !103
+  %47 = getelementptr inbounds nuw i8, ptr %3, i64 696
+  %wide.load61.2 = load <4 x i8>, ptr %47, align 1, !tbaa !25, !alias.scope !103
+  %48 = zext <4 x i8> %wide.load61.2 to <4 x i16> ; 2 uses
+  %49 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %48, <4 x i16> splat (i16 21845))
+  %50 = mul nsw <4 x i16> %49, splat (i16 -3)
+  %51 = add nsw <4 x i16> %50, %48                ; 3 uses
+  %52 = ashr <4 x i16> %51, splat (i16 1)
+  %53 = and <4 x i16> %52, %51
+  %54 = add nsw <4 x i16> %53, splat (i16 -1)
+  %55 = and <4 x i16> %54, %51                    ; 2 uses
+  %56 = lshr <4 x i16> %55, splat (i16 1)
+  %57 = xor <4 x i16> %56, splat (i16 1)
+  %58 = add nsw <4 x i16> %57, splat (i16 -1)
+  %59 = or <4 x i16> %58, %55
+  %60 = getelementptr inbounds nuw i8, ptr %i.i, i64 6960
+  store <4 x i16> %59, ptr %60, align 2, !tbaa !25, !alias.scope !104, !noalias !103
+  br label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %scalar.ph
-  %.010.i = phi i64 [ %i.aq, %scalar.ph ], [ %.010.i.ph, %scalar.ph.preheader ] ; 3 uses
+scalar.ph:                                        ; preds = %vector.memcheck, %scalar.ph
+  %.010.i = phi i64 [ %i.aq, %scalar.ph ], [ 0, %vector.memcheck ] ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 %.010.i
-  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !25  ; 2 uses
-  %i.ae = zext i8 %i.ad to i16
-  %8 = zext i8 %i.ad to i32
-  %9 = mul nuw nsw i32 %8, 21845
-  %10 = lshr i32 %9, 16
-  %11 = trunc nuw nsw i32 %10 to i16
-  %i.af = mul nsw i16 %11, -3
+  %i.ad = load i8, ptr %i.ac, align 1, !tbaa !25
+  %i.ae = zext i8 %i.ad to i16                    ; 2 uses
+  %61 = tail call i16 @llvm.smulh.i16(i16 %i.ae, i16 21845)
+  %i.af = mul nsw i16 %61, -3
   %i.ag = add nsw i16 %i.af, %i.ae                ; 3 uses
   %i.ah = ashr i16 %i.ag, 1
   %i.ai = and i16 %i.ah, %i.ag
-  %i.aj = add i16 %i.ai, -1
+  %i.aj = add nsw i16 %i.ai, -1
   %i.ak = and i16 %i.aj, %i.ag                    ; 2 uses
   %i.al = lshr i16 %i.ak, 1
   %i.am = xor i16 %i.al, 1
@@ -995,7 +1163,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %exitcond.not.i = icmp eq i64 %i.aq, 700
   br i1 %exitcond.not.i, label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit, label %scalar.ph, !llvm.loop !97
 
-_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit: ; preds = %scalar.ph
+_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit: ; preds = %scalar.ph, %scalar.ph.preheader
   %i.ar = getelementptr inbounds nuw i8, ptr %i.i, i64 6968
   store i64 0, ptr %i.ar, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %i.i, i64 6976 ; 5 uses
@@ -1006,51 +1174,108 @@ _ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit: ; preds = %scalar.ph
   %bound065 = icmp ult ptr %i.as, %i.aw
   %bound166 = icmp ult ptr %i.at, %i.av
   %found.conflict67 = and i1 %bound065, %bound166
-  br i1 %found.conflict67, label %scalar.ph63.preheader, label %vector.body69
+  br i1 %found.conflict67, label %scalar.ph63, label %vector.body69
 
 vector.body69:                                    ; preds = %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit, %vector.body69
   %index70 = phi i64 [ %index.next72, %vector.body69 ], [ 0, %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit ] ; 3 uses
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.at, i64 %index70
-  %wide.load71 = load <8 x i8>, ptr %i.ax, align 1, !tbaa !25, !alias.scope !105 ; 2 uses
-  %i.ay = zext <8 x i8> %wide.load71 to <8 x i16>
-  %12 = zext <8 x i8> %wide.load71 to <8 x i32>
-  %13 = mul nuw nsw <8 x i32> %12, splat (i32 21845)
-  %14 = lshr <8 x i32> %13, splat (i32 16)
-  %15 = trunc nuw nsw <8 x i32> %14 to <8 x i16>
-  %i.az = mul nsw <8 x i16> %15, splat (i16 -3)
-  %i.ba = add nsw <8 x i16> %i.az, %i.ay          ; 3 uses
+  %62 = getelementptr inbounds nuw i8, ptr %i.at, i64 %index70 ; 2 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %62, i64 8
+  %wide.load76 = load <8 x i8>, ptr %62, align 1, !tbaa !25, !alias.scope !105
+  %wide.load71 = load <8 x i8>, ptr %i.ax, align 1, !tbaa !25, !alias.scope !105
+  %i.ay = zext <8 x i8> %wide.load76 to <8 x i16> ; 2 uses
+  %63 = zext <8 x i8> %wide.load71 to <8 x i16>   ; 2 uses
+  %64 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %i.ay, <8 x i16> splat (i16 21845))
+  %65 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %63, <8 x i16> splat (i16 21845))
+  %66 = mul nsw <8 x i16> %64, splat (i16 -3)
+  %i.az = mul nsw <8 x i16> %65, splat (i16 -3)
+  %67 = add nsw <8 x i16> %66, %i.ay              ; 3 uses
+  %i.ba = add nsw <8 x i16> %i.az, %63            ; 3 uses
+  %68 = ashr <8 x i16> %67, splat (i16 1)
   %i.bb = ashr <8 x i16> %i.ba, splat (i16 1)
+  %69 = and <8 x i16> %68, %67
   %i.bc = and <8 x i16> %i.bb, %i.ba
-  %i.bd = add <8 x i16> %i.bc, splat (i16 -1)
+  %70 = add nsw <8 x i16> %69, splat (i16 -1)
+  %i.bd = add nsw <8 x i16> %i.bc, splat (i16 -1)
+  %71 = and <8 x i16> %70, %67                    ; 2 uses
   %i.be = and <8 x i16> %i.bd, %i.ba              ; 2 uses
+  %72 = lshr <8 x i16> %71, splat (i16 1)
   %i.bf = lshr <8 x i16> %i.be, splat (i16 1)
+  %73 = xor <8 x i16> %72, splat (i16 1)
   %i.bg = xor <8 x i16> %i.bf, splat (i16 1)
+  %74 = add nsw <8 x i16> %73, splat (i16 -1)
   %i.bh = add nsw <8 x i16> %i.bg, splat (i16 -1)
+  %75 = or <8 x i16> %74, %71
   %i.bi = or <8 x i16> %i.bh, %i.be
-  %i.bj = getelementptr inbounds nuw [2 x i8], ptr %i.as, i64 %index70
-  store <8 x i16> %i.bi, ptr %i.bj, align 2, !tbaa !25, !alias.scope !106, !noalias !105
-  %index.next72 = add nuw i64 %index70, 8         ; 2 uses
-  %i.bk = icmp eq i64 %index.next72, 696
+  %i.bj = getelementptr inbounds nuw [2 x i8], ptr %i.as, i64 %index70 ; 2 uses
+  %76 = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
+  store <8 x i16> %75, ptr %i.bj, align 2, !tbaa !25, !alias.scope !106, !noalias !105
+  store <8 x i16> %i.bi, ptr %76, align 2, !tbaa !25, !alias.scope !106, !noalias !105
+  %index.next72 = add nuw i64 %index70, 16        ; 2 uses
+  %i.bk = icmp eq i64 %index.next72, 688
   br i1 %i.bk, label %scalar.ph63.preheader, label %vector.body69, !llvm.loop !101
 
-scalar.ph63.preheader:                            ; preds = %vector.body69, %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit
-  %.010.i38.ph = phi i64 [ 0, %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit ], [ 696, %vector.body69 ]
-  br label %scalar.ph63
+scalar.ph63.preheader:                            ; preds = %vector.body69
+  %77 = getelementptr inbounds nuw i8, ptr %3, i64 1388
+  %wide.load87 = load <4 x i8>, ptr %77, align 1, !tbaa !25, !alias.scope !105
+  %78 = zext <4 x i8> %wide.load87 to <4 x i16>   ; 2 uses
+  %79 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %78, <4 x i16> splat (i16 21845))
+  %80 = mul nsw <4 x i16> %79, splat (i16 -3)
+  %81 = add nsw <4 x i16> %80, %78                ; 3 uses
+  %82 = ashr <4 x i16> %81, splat (i16 1)
+  %83 = and <4 x i16> %82, %81
+  %84 = add nsw <4 x i16> %83, splat (i16 -1)
+  %85 = and <4 x i16> %84, %81                    ; 2 uses
+  %86 = lshr <4 x i16> %85, splat (i16 1)
+  %87 = xor <4 x i16> %86, splat (i16 1)
+  %88 = add nsw <4 x i16> %87, splat (i16 -1)
+  %89 = or <4 x i16> %88, %85
+  %90 = getelementptr inbounds nuw i8, ptr %i.i, i64 8352
+  store <4 x i16> %89, ptr %90, align 8, !tbaa !25, !alias.scope !106, !noalias !105
+  %91 = getelementptr inbounds nuw i8, ptr %3, i64 1392
+  %wide.load87.1 = load <4 x i8>, ptr %91, align 1, !tbaa !25, !alias.scope !105
+  %92 = zext <4 x i8> %wide.load87.1 to <4 x i16> ; 2 uses
+  %93 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %92, <4 x i16> splat (i16 21845))
+  %94 = mul nsw <4 x i16> %93, splat (i16 -3)
+  %95 = add nsw <4 x i16> %94, %92                ; 3 uses
+  %96 = ashr <4 x i16> %95, splat (i16 1)
+  %97 = and <4 x i16> %96, %95
+  %98 = add nsw <4 x i16> %97, splat (i16 -1)
+  %99 = and <4 x i16> %98, %95                    ; 2 uses
+  %100 = lshr <4 x i16> %99, splat (i16 1)
+  %101 = xor <4 x i16> %100, splat (i16 1)
+  %102 = add nsw <4 x i16> %101, splat (i16 -1)
+  %103 = or <4 x i16> %102, %99
+  %104 = getelementptr inbounds nuw i8, ptr %i.i, i64 8360
+  store <4 x i16> %103, ptr %104, align 8, !tbaa !25, !alias.scope !106, !noalias !105
+  %105 = getelementptr inbounds nuw i8, ptr %3, i64 1396
+  %wide.load87.2 = load <4 x i8>, ptr %105, align 1, !tbaa !25, !alias.scope !105
+  %106 = zext <4 x i8> %wide.load87.2 to <4 x i16> ; 2 uses
+  %107 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %106, <4 x i16> splat (i16 21845))
+  %108 = mul nsw <4 x i16> %107, splat (i16 -3)
+  %109 = add nsw <4 x i16> %108, %106             ; 3 uses
+  %110 = ashr <4 x i16> %109, splat (i16 1)
+  %111 = and <4 x i16> %110, %109
+  %112 = add nsw <4 x i16> %111, splat (i16 -1)
+  %113 = and <4 x i16> %112, %109                 ; 2 uses
+  %114 = lshr <4 x i16> %113, splat (i16 1)
+  %115 = xor <4 x i16> %114, splat (i16 1)
+  %116 = add nsw <4 x i16> %115, splat (i16 -1)
+  %117 = or <4 x i16> %116, %113
+  %118 = getelementptr inbounds nuw i8, ptr %i.i, i64 8368
+  store <4 x i16> %117, ptr %118, align 8, !tbaa !25, !alias.scope !106, !noalias !105
+  br label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit40
 
-scalar.ph63:                                      ; preds = %scalar.ph63.preheader, %scalar.ph63
-  %.010.i38 = phi i64 [ %i.bz, %scalar.ph63 ], [ %.010.i38.ph, %scalar.ph63.preheader ] ; 3 uses
+scalar.ph63:                                      ; preds = %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit, %scalar.ph63
+  %.010.i38 = phi i64 [ %i.bz, %scalar.ph63 ], [ 0, %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit ] ; 3 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.at, i64 %.010.i38
-  %i.bm = load i8, ptr %i.bl, align 1, !tbaa !25  ; 2 uses
-  %i.bn = zext i8 %i.bm to i16
-  %16 = zext i8 %i.bm to i32
-  %17 = mul nuw nsw i32 %16, 21845
-  %18 = lshr i32 %17, 16
-  %19 = trunc nuw nsw i32 %18 to i16
-  %i.bo = mul nsw i16 %19, -3
+  %i.bm = load i8, ptr %i.bl, align 1, !tbaa !25
+  %i.bn = zext i8 %i.bm to i16                    ; 2 uses
+  %119 = tail call i16 @llvm.smulh.i16(i16 %i.bn, i16 21845)
+  %i.bo = mul nsw i16 %119, -3
   %i.bp = add nsw i16 %i.bo, %i.bn                ; 3 uses
   %i.bq = ashr i16 %i.bp, 1
   %i.br = and i16 %i.bq, %i.bp
-  %i.bs = add i16 %i.br, -1
+  %i.bs = add nsw i16 %i.br, -1
   %i.bt = and i16 %i.bs, %i.bp                    ; 2 uses
   %i.bu = lshr i16 %i.bt, 1
   %i.bv = xor i16 %i.bu, 1
@@ -1062,7 +1287,7 @@ scalar.ph63:                                      ; preds = %scalar.ph63.prehead
   %exitcond.not.i39 = icmp eq i64 %i.bz, 700
   br i1 %exitcond.not.i39, label %_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit40, label %scalar.ph63, !llvm.loop !102
 
-_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit40: ; preds = %scalar.ph63
+_ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit40: ; preds = %scalar.ph63, %scalar.ph63.preheader
   %i.ca = getelementptr inbounds nuw i8, ptr %i.i, i64 8376
   store i64 0, ptr %i.ca, align 8
   %i.cb = getelementptr inbounds nuw i8, ptr %i.i, i64 8384 ; 3 uses
@@ -1465,33 +1690,105 @@ vec.epilog.vector.body:                           ; preds = %vector.body
 
 vector.ph88:                                      ; preds = %bb.a
   %i.jn = getelementptr inbounds nuw i8, ptr %0, i64 1400
-  %i.jo = load i16, ptr %i.jn, align 8, !tbaa !25 ; 6 uses
+  %i.jo = load i16, ptr %i.jn, align 8, !tbaa !25 ; 3 uses
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.jo, i64 0
-  %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer
+  %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
   br label %vector.body89
 
-vector.body89:                                    ; preds = %vector.body89, %vector.ph88
+vector.body89:                                    ; preds = %vector.ph88, %vector.body89
   %index90 = phi i64 [ 0, %vector.ph88 ], [ %index.next91, %vector.body89 ] ; 2 uses
-  %i.jp = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index90 ; 2 uses
-  %wide.load.a = load <8 x i16>, ptr %i.jp, align 2, !tbaa !25
-  %i.jq = sub <8 x i16> %wide.load.a, %broadcast.splat ; 2 uses
-  %2 = sext <8 x i16> %i.jq to <8 x i32>
-  %3 = mul nsw <8 x i32> %2, splat (i32 21845)
-  %4 = lshr <8 x i32> %3, splat (i32 16)
-  %5 = trunc nuw <8 x i32> %4 to <8 x i16>
+  %i.jp = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index90 ; 3 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.jp, i64 16 ; 2 uses
+  %wide.load = load <8 x i16>, ptr %i.jp, align 2, !tbaa !25
+  %wide.load.a = load <8 x i16>, ptr %2, align 2, !tbaa !25
+  %i.jq = sub <8 x i16> %wide.load, %broadcast.splat ; 2 uses
+  %3 = sub <8 x i16> %wide.load.a, %broadcast.splat ; 2 uses
+  %4 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %i.jq, <8 x i16> splat (i16 21845))
+  %5 = tail call <8 x i16> @llvm.smulh.v8i16(<8 x i16> %3, <8 x i16> splat (i16 21845))
+  %6 = mul <8 x i16> %4, splat (i16 -3)
   %i.jr = mul <8 x i16> %5, splat (i16 -3)
-  %i.js = add <8 x i16> %i.jr, %i.jq              ; 3 uses
+  %7 = add <8 x i16> %6, %i.jq                    ; 3 uses
+  %i.js = add <8 x i16> %i.jr, %3                 ; 3 uses
+  %8 = ashr <8 x i16> %7, splat (i16 1)
   %i.jt = ashr <8 x i16> %i.js, splat (i16 1)
+  %9 = and <8 x i16> %8, %7
   %i.ju = and <8 x i16> %i.jt, %i.js
+  %10 = add <8 x i16> %9, splat (i16 -1)
   %i.jv = add <8 x i16> %i.ju, splat (i16 -1)
+  %11 = and <8 x i16> %10, %7                     ; 2 uses
   %i.jw = and <8 x i16> %i.jv, %i.js              ; 2 uses
+  %12 = lshr <8 x i16> %11, splat (i16 1)
   %i.jx = lshr <8 x i16> %i.jw, splat (i16 1)
+  %13 = sub nsw <8 x i16> zeroinitializer, %12
   %i.jy = sub nsw <8 x i16> zeroinitializer, %i.jx
+  %14 = or <8 x i16> %11, %13
   %i.jz = or <8 x i16> %i.jw, %i.jy
-  store <8 x i16> %i.jz, ptr %i.jp, align 2, !tbaa !25
-  %index.next91 = add nuw i64 %index90, 8         ; 2 uses
-  %i.ka = icmp eq i64 %index.next91, 696
-  br i1 %i.ka, label %scalar.ph, label %vector.body89, !llvm.loop !108
+  store <8 x i16> %14, ptr %i.jp, align 2, !tbaa !25
+  store <8 x i16> %i.jz, ptr %2, align 2, !tbaa !25
+  %index.next91 = add nuw i64 %index90, 16        ; 2 uses
+  %i.ka = icmp eq i64 %index.next91, 688
+  br i1 %i.ka, label %vec.epilog.vector.body102, label %vector.body89, !llvm.loop !108
+
+vec.epilog.vector.body102:                        ; preds = %vector.body89
+  %broadcast.splatinsert100 = insertelement <4 x i16> poison, i16 %i.jo, i64 0
+  %broadcast.splat101 = shufflevector <4 x i16> %broadcast.splatinsert100, <4 x i16> poison, <4 x i32> zeroinitializer ; 3 uses
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 1376 ; 2 uses
+  %wide.load104 = load <4 x i16>, ptr %15, align 16, !tbaa !25
+  %16 = sub <4 x i16> %wide.load104, %broadcast.splat101 ; 2 uses
+  %17 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %16, <4 x i16> splat (i16 21845))
+  %18 = mul <4 x i16> %17, splat (i16 -3)
+  %19 = add <4 x i16> %18, %16                    ; 3 uses
+  %20 = ashr <4 x i16> %19, splat (i16 1)
+  %21 = and <4 x i16> %20, %19
+  %22 = add <4 x i16> %21, splat (i16 -1)
+  %23 = and <4 x i16> %22, %19                    ; 2 uses
+  %24 = lshr <4 x i16> %23, splat (i16 1)
+  %25 = sub nsw <4 x i16> zeroinitializer, %24
+  %26 = or <4 x i16> %23, %25
+  store <4 x i16> %26, ptr %15, align 16, !tbaa !25
+  %27 = getelementptr inbounds nuw i8, ptr %0, i64 1384 ; 2 uses
+  %wide.load104.1 = load <4 x i16>, ptr %27, align 8, !tbaa !25
+  %28 = sub <4 x i16> %wide.load104.1, %broadcast.splat101 ; 2 uses
+  %29 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %28, <4 x i16> splat (i16 21845))
+  %30 = mul <4 x i16> %29, splat (i16 -3)
+  %31 = add <4 x i16> %30, %28                    ; 3 uses
+  %32 = ashr <4 x i16> %31, splat (i16 1)
+  %33 = and <4 x i16> %32, %31
+  %34 = add <4 x i16> %33, splat (i16 -1)
+  %35 = and <4 x i16> %34, %31                    ; 2 uses
+  %36 = lshr <4 x i16> %35, splat (i16 1)
+  %37 = sub nsw <4 x i16> zeroinitializer, %36
+  %38 = or <4 x i16> %35, %37
+  store <4 x i16> %38, ptr %27, align 8, !tbaa !25
+  %39 = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
+  %wide.load104.2 = load <4 x i16>, ptr %39, align 16, !tbaa !25
+  %40 = sub <4 x i16> %wide.load104.2, %broadcast.splat101 ; 2 uses
+  %41 = tail call <4 x i16> @llvm.smulh.v4i16(<4 x i16> %40, <4 x i16> splat (i16 21845))
+  %42 = mul <4 x i16> %41, splat (i16 -3)
+  %43 = add <4 x i16> %42, %40                    ; 3 uses
+  %44 = ashr <4 x i16> %43, splat (i16 1)
+  %45 = and <4 x i16> %44, %43
+  %46 = add <4 x i16> %45, splat (i16 -1)
+  %47 = and <4 x i16> %46, %43                    ; 2 uses
+  %48 = lshr <4 x i16> %47, splat (i16 1)
+  %49 = sub nsw <4 x i16> zeroinitializer, %48
+  %50 = or <4 x i16> %47, %49
+  store <4 x i16> %50, ptr %39, align 16, !tbaa !25
+  %51 = getelementptr inbounds nuw i8, ptr %0, i64 1400 ; 2 uses
+  %52 = load i16, ptr %51, align 8, !tbaa !25
+  %53 = sub i16 %52, %i.jo                        ; 2 uses
+  %54 = tail call i16 @llvm.smulh.i16(i16 %53, i16 21845)
+  %.neg.i = mul i16 %54, -3
+  %55 = add i16 %.neg.i, %53                      ; 3 uses
+  %56 = ashr i16 %55, 1
+  %57 = and i16 %56, %55
+  %58 = add i16 %57, -1
+  %59 = and i16 %58, %55                          ; 2 uses
+  %60 = lshr i16 %59, 1
+  %61 = sub nsw i16 0, %60
+  %62 = or i16 %59, %61                           ; 2 uses
+  store i16 %62, ptr %51, align 8, !tbaa !25
+  br label %vector.body96
 
 bb.a:                                             ; preds = %bb.a, %vec.epilog.vector.body
   %.05570 = phi i64 [ 3, %vec.epilog.vector.body ], [ %i.la, %bb.a ] ; 4 uses
@@ -1526,8 +1823,8 @@ bb.a:                                             ; preds = %bb.a, %vec.epilog.v
   %exitcond.not.1 = icmp eq i64 %i.la, 701
   br i1 %exitcond.not.1, label %vector.ph88, label %bb.a, !llvm.loop !109
 
-vector.body96:                                    ; preds = %vector.body96.1, %scalar.ph
-  %index97 = phi i64 [ 0, %scalar.ph ], [ %index.next102.1, %vector.body96.1 ] ; 4 uses
+vector.body96:                                    ; preds = %vector.body96.1, %vec.epilog.vector.body102
+  %index97 = phi i64 [ 0, %vec.epilog.vector.body102 ], [ %index.next102.1, %vector.body96.1 ] ; 4 uses
   %i.lb = sub nuw nsw i64 700, %index97
   %i.lc = getelementptr [2 x i8], ptr %0, i64 %i.lb ; 4 uses
   %i.ld = getelementptr i8, ptr %i.lc, i64 -16
@@ -1582,99 +1879,11 @@ vec.epilog.vector.body109:                        ; preds = %vector.body96
   %i.lz = sub <4 x i16> %wide.load111.2, %wide.load112.2
   store <4 x i16> %i.lz, ptr %i.ly, align 2, !tbaa !25
   %i.ma = load i16, ptr %0, align 16, !tbaa !25
-  %i.mb = sub i16 %85, %i.ma
+  %i.mb = sub i16 %62, %i.ma
   store i16 %i.mb, ptr %0, align 16, !tbaa !25
   %i.mc = getelementptr inbounds nuw i8, ptr %0, i64 1402
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mc, i8 0, i64 6, i1 false)
   ret void
-
-scalar.ph:                                        ; preds = %vector.body89
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1392 ; 2 uses
-  %7 = load i16, ptr %6, align 16, !tbaa !25
-  %8 = sub i16 %7, %i.jo                          ; 2 uses
-  %9 = sext i16 %8 to i32
-  %10 = mul nsw i32 %9, 21845
-  %11 = lshr i32 %10, 16
-  %12 = trunc nuw i32 %11 to i16
-  %13 = mul i16 %12, -3
-  %14 = add i16 %13, %8                           ; 3 uses
-  %15 = ashr i16 %14, 1
-  %16 = and i16 %15, %14
-  %17 = add i16 %16, -1
-  %18 = and i16 %17, %14                          ; 2 uses
-  %19 = lshr i16 %18, 1
-  %20 = sub nsw i16 0, %19
-  %21 = or i16 %18, %20
-  store i16 %21, ptr %6, align 16, !tbaa !25
-  %22 = getelementptr inbounds nuw i8, ptr %0, i64 1394 ; 2 uses
-  %23 = load i16, ptr %22, align 2, !tbaa !25
-  %24 = sub i16 %23, %i.jo                        ; 2 uses
-  %25 = sext i16 %24 to i32
-  %26 = mul nsw i32 %25, 21845
-  %27 = lshr i32 %26, 16
-  %28 = trunc nuw i32 %27 to i16
-  %29 = mul i16 %28, -3
-  %30 = add i16 %29, %24                          ; 3 uses
-  %31 = ashr i16 %30, 1
-  %32 = and i16 %31, %30
-  %33 = add i16 %32, -1
-  %34 = and i16 %33, %30                          ; 2 uses
-  %35 = lshr i16 %34, 1
-  %36 = sub nsw i16 0, %35
-  %37 = or i16 %34, %36
-  store i16 %37, ptr %22, align 2, !tbaa !25
-  %38 = getelementptr inbounds nuw i8, ptr %0, i64 1396 ; 2 uses
-  %39 = load i16, ptr %38, align 4, !tbaa !25
-  %40 = sub i16 %39, %i.jo                        ; 2 uses
-  %41 = sext i16 %40 to i32
-  %42 = mul nsw i32 %41, 21845
-  %43 = lshr i32 %42, 16
-  %44 = trunc nuw i32 %43 to i16
-  %45 = mul i16 %44, -3
-  %46 = add i16 %45, %40                          ; 3 uses
-  %47 = ashr i16 %46, 1
-  %48 = and i16 %47, %46
-  %49 = add i16 %48, -1
-  %50 = and i16 %49, %46                          ; 2 uses
-  %51 = lshr i16 %50, 1
-  %52 = sub nsw i16 0, %51
-  %53 = or i16 %50, %52
-  store i16 %53, ptr %38, align 4, !tbaa !25
-  %54 = getelementptr inbounds nuw i8, ptr %0, i64 1398 ; 2 uses
-  %55 = load i16, ptr %54, align 2, !tbaa !25
-  %56 = sub i16 %55, %i.jo                        ; 2 uses
-  %57 = sext i16 %56 to i32
-  %58 = mul nsw i32 %57, 21845
-  %59 = lshr i32 %58, 16
-  %60 = trunc nuw i32 %59 to i16
-  %61 = mul i16 %60, -3
-  %62 = add i16 %61, %56                          ; 3 uses
-  %63 = ashr i16 %62, 1
-  %64 = and i16 %63, %62
-  %65 = add i16 %64, -1
-  %66 = and i16 %65, %62                          ; 2 uses
-  %67 = lshr i16 %66, 1
-  %68 = sub nsw i16 0, %67
-  %69 = or i16 %66, %68
-  store i16 %69, ptr %54, align 2, !tbaa !25
-  %70 = getelementptr inbounds nuw i8, ptr %0, i64 1400 ; 2 uses
-  %71 = load i16, ptr %70, align 8, !tbaa !25
-  %72 = sub i16 %71, %i.jo                        ; 2 uses
-  %73 = sext i16 %72 to i32
-  %74 = mul nsw i32 %73, 21845
-  %75 = lshr i32 %74, 16
-  %76 = trunc nuw i32 %75 to i16
-  %77 = mul i16 %76, -3
-  %78 = add i16 %77, %72                          ; 3 uses
-  %79 = ashr i16 %78, 1
-  %80 = and i16 %79, %78
-  %81 = add i16 %80, -1
-  %82 = and i16 %81, %78                          ; 2 uses
-  %83 = lshr i16 %82, 1
-  %84 = sub nsw i16 0, %83
-  %85 = or i16 %82, %84                           ; 2 uses
-  store i16 %85, ptr %70, align 8, !tbaa !25
-  br label %vector.body96
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
@@ -2077,11 +2286,8 @@ bb.i:                                             ; preds = %bb.k, %_ZL8poly_mul
   %i.gn = load i16, ptr %i.gm, align 2, !tbaa !25
   %i.go = shl i16 %i.gn, 3
   %i.gp = ashr exact i16 %i.go, 3                 ; 2 uses
-  %4 = sext i16 %i.gp to i32
-  %5 = mul nsw i32 %4, 21845
-  %6 = lshr i32 %5, 16
-  %7 = trunc nuw i32 %6 to i16
-  %i.gq = mul i16 %7, -3
+  %4 = call i16 @llvm.smulh.i16(i16 %i.gp, i16 21845)
+  %i.gq = mul i16 %4, -3
   %i.gr = add i16 %i.gq, %i.gp                    ; 3 uses
   %i.gs = ashr i16 %i.gr, 1
   %i.gt = and i16 %i.gs, %i.gr
@@ -2484,10 +2690,19 @@ bb.j:                                             ; preds = %bb.j, %.lr.ph606
 declare i64 @llvm.fshl.i64(i64, i64, i64) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i16 @llvm.smulh.i16(i16, i16) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.bitreverse.i64(i64) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i64> @llvm.bitreverse.v2i64(<2 x i64>) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <8 x i16> @llvm.smulh.v8i16(<8 x i16>, <8 x i16>) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x i16> @llvm.smulh.v4i16(<4 x i16>, <4 x i16>) #8
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.vector.reduce.add.v8i16(<8 x i16>) #8
