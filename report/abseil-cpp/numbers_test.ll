@@ -204,10 +204,10 @@ bb.b:                                             ; preds = %._crit_edge.i
 bb.c:                                             ; preds = %._crit_edge.i, %.noexc35
   %.093.idx241.i = phi i64 [ 0, %.noexc35 ], [ %.093.add.i, %._crit_edge.i ] ; 2 uses
   %.093.ptr.i = getelementptr inbounds nuw i8, ptr @constinit.660, i64 %.093.idx241.i
-  %i.v = load double, ptr %.093.ptr.i, align 8, !tbaa !77 ; 3 uses
+  %i.v = load double, ptr %.093.ptr.i, align 8, !tbaa !77
   %i.w = fptrunc double %i.v to float             ; 5 uses
   %i.x = fcmp une float %i.w, 0.000000e+00
-  br i1 %i.x, label %.lr.ph.i, label %.preheader212.i
+  br i1 %i.x, label %.lr.ph.i, label %.preheader.i
 
 .lr.ph.i:                                         ; preds = %bb.c, %bb.g
   %storemerge230.i = phi float [ %i.ap, %bb.g ], [ %i.w, %bb.c ] ; 5 uses
@@ -277,10 +277,6 @@ bb.g:                                             ; preds = %.noexc.i, %bb.e
   %i.aq = fcmp une float %i.ap, 0.000000e+00
   br i1 %i.aq, label %.lr.ph.i, label %.lr.ph234.i, !llvm.loop !2283
 
-.preheader212.i:                                  ; preds = %bb.k, %bb.c
-  %12 = fcmp olt double %i.v, f0x47DC363CB0000000
-  br i1 %12, label %.lr.ph237.i, label %.preheader.i
-
 .lr.ph234.i:                                      ; preds = %bb.g, %bb.k
   %storemerge103232.i = phi float [ %i.bi, %bb.k ], [ %i.w, %bb.g ] ; 5 uses
   %.02022.i.i.i110.i = load ptr, ptr %i.o, align 8, !tbaa !153 ; 2 uses
@@ -347,14 +343,13 @@ _ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRKfNS5_11_Alloc_nod
 bb.k:                                             ; preds = %.noexc133.i, %bb.i
   %i.bi = fmul float %storemerge103232.i, 5.000000e-01 ; 2 uses
   %i.bj = fcmp une float %i.bi, 0.000000e+00
-  br i1 %i.bj, label %.lr.ph234.i, label %.preheader212.i, !llvm.loop !2284
+  br i1 %i.bj, label %.lr.ph234.i, label %.preheader.i, !llvm.loop !2284
 
-.preheader.i:                                     ; preds = %bb.o, %.preheader212.i
-  %13 = fcmp olt double %i.v, f0x47B691CA30000000
-  br i1 %13, label %.lr.ph240.i, label %._crit_edge.i
+.preheader.i:                                     ; preds = %bb.k, %bb.c
+  br label %.lr.ph237.i
 
-.lr.ph237.i:                                      ; preds = %.preheader212.i, %bb.o
-  %storemerge104235.i = phi float [ %i.cb, %bb.o ], [ %i.w, %.preheader212.i ] ; 5 uses
+.lr.ph237.i:                                      ; preds = %.preheader.i, %bb.o
+  %storemerge104235.i = phi float [ %i.cb, %bb.o ], [ %i.w, %.preheader.i ] ; 5 uses
   %.02022.i.i.i135.i = load ptr, ptr %i.o, align 8, !tbaa !153 ; 2 uses
   %.not23.i.i.i136.i = icmp eq ptr %.02022.i.i.i135.i, null
   br i1 %.not23.i.i.i136.i, label %._crit_edge.thread.i.i.i153.i, label %.lr.ph.i.i.i137.i
@@ -419,15 +414,15 @@ _ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRKfNS5_11_Alloc_nod
 bb.o:                                             ; preds = %.noexc158.i, %bb.m
   %i.cb = fmul nnan float %storemerge104235.i, 2.000000e+00 ; 2 uses
   %i.cc = fcmp olt float %i.cb, 1.500000e+38
-  br i1 %i.cc, label %.lr.ph237.i, label %.preheader.i, !llvm.loop !2285
+  br i1 %i.cc, label %.lr.ph237.i, label %.lr.ph240.i, !llvm.loop !2285
 
-._crit_edge.i:                                    ; preds = %bb.s, %.preheader.i
+._crit_edge.i:                                    ; preds = %bb.s
   %.093.add.i = add nuw nsw i64 %.093.idx241.i, 8 ; 2 uses
   %.not.i = icmp eq i64 %.093.add.i, 32
   br i1 %.not.i, label %bb.b, label %bb.c
 
-.lr.ph240.i:                                      ; preds = %.preheader.i, %bb.s
-  %storemerge105238.i = phi float [ %i.cu, %bb.s ], [ %i.w, %.preheader.i ] ; 5 uses
+.lr.ph240.i:                                      ; preds = %bb.o, %bb.s
+  %storemerge105238.i = phi float [ %i.cu, %bb.s ], [ %i.w, %bb.o ] ; 5 uses
   %.02022.i.i.i160.i = load ptr, ptr %i.o, align 8, !tbaa !153 ; 2 uses
   %.not23.i.i.i161.i = icmp eq ptr %.02022.i.i.i160.i, null
   br i1 %.not23.i.i.i161.i, label %._crit_edge.thread.i.i.i178.i, label %.lr.ph.i.i.i162.i
@@ -830,10 +825,10 @@ bb.o:                                             ; preds = %._crit_edge.i
 bb.p:                                             ; preds = %._crit_edge.i, %.noexc80
   %.093.idx242.i = phi i64 [ 0, %.noexc80 ], [ %.093.add.i, %._crit_edge.i ] ; 2 uses
   %.093.ptr.i = getelementptr inbounds nuw i8, ptr @constinit.660, i64 %.093.idx242.i
-  %i.z = load double, ptr %.093.ptr.i, align 8, !tbaa !77 ; 3 uses
+  %i.z = load double, ptr %.093.ptr.i, align 8, !tbaa !77
   %i.aa = fptrunc double %i.z to float            ; 5 uses
   %i.ab = fcmp une float %i.aa, 0.000000e+00
-  br i1 %i.ab, label %.lr.ph.i, label %.preheader213.i
+  br i1 %i.ab, label %.lr.ph.i, label %.preheader.i
 
 .lr.ph.i:                                         ; preds = %bb.p, %bb.t
   %storemerge231.i = phi float [ %i.at, %bb.t ], [ %i.aa, %bb.p ] ; 5 uses
@@ -903,10 +898,6 @@ bb.t:                                             ; preds = %.noexc.i, %bb.r
   %i.au = fcmp une float %i.at, 0.000000e+00
   br i1 %i.au, label %.lr.ph.i, label %.lr.ph235.i, !llvm.loop !2314
 
-.preheader213.i:                                  ; preds = %bb.x, %bb.p
-  %14 = fcmp olt double %i.z, f0x47DC363CB0000000
-  br i1 %14, label %.lr.ph238.i, label %.preheader.i
-
 .lr.ph235.i:                                      ; preds = %bb.t, %bb.x
   %storemerge104233.i = phi float [ %i.bm, %bb.x ], [ %i.aa, %bb.t ] ; 5 uses
   %.02022.i.i.i111.i = load ptr, ptr %i.r, align 8, !tbaa !153 ; 2 uses
@@ -973,14 +964,13 @@ _ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRKfNS5_11_Alloc_nod
 bb.x:                                             ; preds = %.noexc134.i, %bb.v
   %i.bm = fmul float %storemerge104233.i, 5.000000e-01 ; 2 uses
   %i.bn = fcmp une float %i.bm, 0.000000e+00
-  br i1 %i.bn, label %.lr.ph235.i, label %.preheader213.i, !llvm.loop !2315
+  br i1 %i.bn, label %.lr.ph235.i, label %.preheader.i, !llvm.loop !2315
 
-.preheader.i:                                     ; preds = %bb.ab, %.preheader213.i
-  %15 = fcmp olt double %i.z, f0x47B691CA30000000
-  br i1 %15, label %.lr.ph241.i, label %._crit_edge.i
+.preheader.i:                                     ; preds = %bb.x, %bb.p
+  br label %.lr.ph238.i
 
-.lr.ph238.i:                                      ; preds = %.preheader213.i, %bb.ab
-  %storemerge105236.i = phi float [ %i.cf, %bb.ab ], [ %i.aa, %.preheader213.i ] ; 5 uses
+.lr.ph238.i:                                      ; preds = %.preheader.i, %bb.ab
+  %storemerge105236.i = phi float [ %i.cf, %bb.ab ], [ %i.aa, %.preheader.i ] ; 5 uses
   %.02022.i.i.i136.i = load ptr, ptr %i.r, align 8, !tbaa !153 ; 2 uses
   %.not23.i.i.i137.i = icmp eq ptr %.02022.i.i.i136.i, null
   br i1 %.not23.i.i.i137.i, label %._crit_edge.thread.i.i.i154.i, label %.lr.ph.i.i.i138.i
@@ -1045,15 +1035,15 @@ _ZNSt8_Rb_treeIffSt9_IdentityIfESt4lessIfESaIfEE10_M_insert_IRKfNS5_11_Alloc_nod
 bb.ab:                                            ; preds = %.noexc159.i, %bb.z
   %i.cf = fmul nnan float %storemerge105236.i, 2.000000e+00 ; 2 uses
   %i.cg = fcmp olt float %i.cf, 1.500000e+38
-  br i1 %i.cg, label %.lr.ph238.i, label %.preheader.i, !llvm.loop !2316
+  br i1 %i.cg, label %.lr.ph238.i, label %.lr.ph241.i, !llvm.loop !2316
 
-._crit_edge.i:                                    ; preds = %bb.af, %.preheader.i
+._crit_edge.i:                                    ; preds = %bb.af
   %.093.add.i = add nuw nsw i64 %.093.idx242.i, 8 ; 2 uses
   %.not.i = icmp eq i64 %.093.add.i, 32
   br i1 %.not.i, label %bb.o, label %bb.p
 
-.lr.ph241.i:                                      ; preds = %.preheader.i, %bb.af
-  %storemerge106239.i = phi float [ %i.cy, %bb.af ], [ %i.aa, %.preheader.i ] ; 5 uses
+.lr.ph241.i:                                      ; preds = %bb.ab, %bb.af
+  %storemerge106239.i = phi float [ %i.cy, %bb.af ], [ %i.aa, %bb.ab ] ; 5 uses
   %.02022.i.i.i161.i = load ptr, ptr %i.r, align 8, !tbaa !153 ; 2 uses
   %.not23.i.i.i162.i = icmp eq ptr %.02022.i.i.i161.i, null
   br i1 %.not23.i.i.i162.i, label %._crit_edge.thread.i.i.i179.i, label %.lr.ph.i.i.i163.i

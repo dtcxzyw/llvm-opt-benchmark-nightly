@@ -205,7 +205,7 @@ _ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicy
   %.sroa.9.042 = phi ptr [ %.sroa.6.0.i.i.ph, %.lr.ph ], [ %.sroa.9.1, %_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN3upb9generator10FieldClassEEENS1_10StringHashENS1_8StringEqESaISt4pairIKS9_SC_EEE8iterator21skip_empty_or_deletedEv.exit.i.i ] ; 6 uses
   %i.ad = load ptr, ptr %.sroa.9.042, align 8, !tbaa !33 ; 15 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.9.042, i64 8 ; 3 uses
-  %i.af = load i64, ptr %i.ae, align 8, !tbaa !36 ; 10 uses
+  %i.af = load i64, ptr %i.ae, align 8, !tbaa !36 ; 9 uses
   %i.ag = icmp ult i64 %i.af, 6
   br i1 %i.ag, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.1.i, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.i
 
@@ -289,6 +289,7 @@ _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_
   br i1 %i.bt, label %_ZN3upb9generator12_GLOBAL__N_111HasConflictESt17basic_string_viewIcSt11char_traitsIcEERKN4absl12lts_2025051213flat_hash_mapINSt7__cxx1112basic_stringIcS4_SaIcEEENS0_10FieldClassENS7_18container_internal10StringHashENSE_8StringEqESaISt4pairIKSC_SD_EEEE.exit, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.2.i
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.2.i: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.1.i, %bb.e, %.noexc21, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.1.i, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.i
+  %7 = phi i1 [ true, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.1.i ], [ false, %bb.e ], [ false, %.noexc21 ], [ false, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.1.i ], [ true, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.i ]
   %i.bu = load i32, ptr %i.ad, align 1
   %i.bv = icmp ne i32 %i.bu, 1600414817
   %i.bw = zext i1 %i.bv to i32
@@ -319,7 +320,6 @@ bb.f:                                             ; preds = %.noexc22
   br i1 %.not18.2.i, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.2.i, label %bb.j
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.2.i: ; preds = %bb.f, %.noexc22, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.2.i
-  %7 = icmp ult i64 %i.af, 7
   br i1 %7, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.4.i, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.3.i
 
 _ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.3.i: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread24.2.i

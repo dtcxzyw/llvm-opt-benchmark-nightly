@@ -204,16 +204,12 @@ _ZN4llvmeqENS_9StringRefES0_.exit.thread35.preheader: ; preds = %_ZN4llvmpLERNSt
 _ZN4llvmeqENS_9StringRefES0_.exit.thread35:       ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread35.preheader, %bb.i
   %.0.idx60 = phi i64 [ %.0.add, %bb.i ], [ 0, %_ZN4llvmeqENS_9StringRefES0_.exit.thread35.preheader ] ; 2 uses
   %.0.ptr61 = getelementptr inbounds nuw i8, ptr @_ZZN12lldb_private4ansi23FormatAnsiTerminalCodesB5cxx11EN4llvm9StringRefEbE14g_color_tokens, i64 %.0.idx60 ; 2 uses
-  %i.s = load ptr, ptr %.0.ptr61, align 16, !tbaa !538 ; 3 uses
-  %.not.i21 = icmp eq ptr %i.s, null
-  br i1 %.not.i21, label %_ZN4llvm9StringRef13consume_frontES0_.exit, label %_ZN4llvm9StringRefC2EPKc.exit
-
-_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread35
-  %5 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.s) #29 ; 4 uses
+  %i.s = load ptr, ptr %.0.ptr61, align 16, !tbaa !538 ; 2 uses
+  %5 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.s) #29 ; 5 uses
   %.not.i.i = icmp ult i64 %.sroa.9.0, %5
   br i1 %.not.i.i, label %bb.i, label %bb.f
 
-bb.f:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit
+bb.f:                                             ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread35
   %i.t = icmp eq i64 %5, 0
   br i1 %i.t, label %_ZN4llvm9StringRef13consume_frontES0_.exit, label %_ZNK4llvm9StringRef11starts_withES0_.exit.i
 
@@ -222,10 +218,9 @@ _ZNK4llvm9StringRef11starts_withES0_.exit.i:      ; preds = %bb.f
   %i.u = icmp eq i32 %bcmp.i.i, 0
   br i1 %i.u, label %_ZN4llvm9StringRef13consume_frontES0_.exit, label %bb.i
 
-_ZN4llvm9StringRef13consume_frontES0_.exit:       ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread35, %bb.f, %_ZNK4llvm9StringRef11starts_withES0_.exit.i
-  %.sroa.0.0.i3941 = phi i64 [ 0, %bb.f ], [ %5, %_ZNK4llvm9StringRef11starts_withES0_.exit.i ], [ 0, %_ZN4llvmeqENS_9StringRefES0_.exit.thread35 ] ; 2 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.6.0, i64 %.sroa.0.0.i3941 ; 2 uses
-  %i.w = sub nuw i64 %.sroa.9.0, %.sroa.0.0.i3941 ; 4 uses
+_ZN4llvm9StringRef13consume_frontES0_.exit:       ; preds = %bb.f, %_ZNK4llvm9StringRef11starts_withES0_.exit.i
+  %i.v = getelementptr inbounds nuw i8, ptr %.sroa.6.0, i64 %5 ; 2 uses
+  %i.w = sub nuw i64 %.sroa.9.0, %5               ; 4 uses
   br i1 %3, label %bb.g, label %.thread50
 
 bb.g:                                             ; preds = %_ZN4llvm9StringRef13consume_frontES0_.exit
@@ -247,7 +242,7 @@ bb.h:                                             ; preds = %bb.g
   store i64 %i.w, ptr %i.a, align 8, !tbaa !65
   br label %bb.k
 
-bb.i:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit, %_ZNK4llvm9StringRef11starts_withES0_.exit.i
+bb.i:                                             ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread35, %_ZNK4llvm9StringRef11starts_withES0_.exit.i
   %.0.add = add nuw nsw i64 %.0.idx60, 16         ; 2 uses
   %.not.not = icmp eq i64 %.0.add, 672
   br i1 %.not.not, label %.critedge, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread35

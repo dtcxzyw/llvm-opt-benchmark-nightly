@@ -205,9 +205,9 @@ bb.k:                                             ; preds = %"_ZN4llvm7find_ifIR
   ret void
 
 bb.l:                                             ; preds = %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread, %"_ZN4llvm7find_ifIRKSt6vectorINS_15CalleeSavedInfoESaIS2_EEZNKS_20HexagonFrameLowering23insertCFIInstructionsAtERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEE3$_0EEDaOT_T0_.exit.thread"
-  %.0.idx265 = phi i64 [ 0, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread ], [ %.0.add, %"_ZN4llvm7find_ifIRKSt6vectorINS_15CalleeSavedInfoESaIS2_EEZNKS_20HexagonFrameLowering23insertCFIInstructionsAtERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEE3$_0EEDaOT_T0_.exit.thread" ] ; 2 uses
+  %.0.idx265 = phi i64 [ 0, %_ZNK4llvm19TargetFrameLowering5hasFPERKNS_15MachineFunctionE.exit.thread ], [ %.0.add, %"_ZN4llvm7find_ifIRKSt6vectorINS_15CalleeSavedInfoESaIS2_EEZNKS_20HexagonFrameLowering23insertCFIInstructionsAtERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEE3$_0EEDaOT_T0_.exit.thread" ] ; 3 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @_ZZNK4llvm20HexagonFrameLowering23insertCFIInstructionsAtERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEE10RegsToMove, i64 %.0.idx265
-  %i.fj = load i16, ptr %.0.ptr, align 2, !tbaa !278 ; 6 uses
+  %i.fj = load i16, ptr %.0.ptr, align 2, !tbaa !278 ; 5 uses
   %.val = load ptr, ptr %i.eg, align 8, !tbaa !367 ; 4 uses
   %.val94 = load ptr, ptr %i.eh, align 8, !tbaa !367 ; 3 uses
   %i.fk = ptrtoint ptr %.val94 to i64             ; 2 uses
@@ -355,8 +355,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   %.092 = phi i64 [ %i.gu, %bb.x ], [ %i.hb, %bb.y ] ; 2 uses
   %i.hc = add nsw i64 %.092, -8                   ; 2 uses
   %i.hd = zext i16 %i.fj to i32                   ; 3 uses
-  %16 = add i16 %i.fj, -73
-  %or.cond = icmp ult i16 %16, -16
+  %or.cond = icmp samesign ult i64 %.0.idx265, 32
   br i1 %or.cond, label %_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit151, label %_ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit186
 
 _ZN4llvm7BuildMIERNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEERKNS_10MIMetadataERKNS_11MCInstrDescE.exit151: ; preds = %bb.z

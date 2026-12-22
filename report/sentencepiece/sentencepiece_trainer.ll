@@ -205,27 +205,16 @@ bb.bb:                                            ; preds = %_ZNSt7__cxx1112basi
 bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %.016.idx41.i = phi i64 [ 0, %bb.ba ], [ %.016.add.i, %bb.bb ] ; 2 uses
   %.016.ptr.i = getelementptr inbounds nuw i8, ptr @_ZN13sentencepiece12_GLOBAL__N_115kNormalizerKeysE, i64 %.016.idx41.i
-  %i.fd = load ptr, ptr %.016.ptr.i, align 8, !tbaa !19 ; 6 uses
+  %i.fd = load ptr, ptr %.016.ptr.i, align 8, !tbaa !19 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #30
   store ptr %i.fb, ptr %11, align 8, !tbaa !71
-  %36 = icmp eq ptr %i.fd, null
-  br i1 %36, label %.noexc.i263, label %37
-
-.noexc.i263:                                      ; preds = %bb.bc
-  invoke void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.114) #34
-          to label %.noexc264 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.noexc264:                                        ; preds = %.noexc.i263
-  unreachable
-
-37:                                               ; preds = %bb.bc
-  %38 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.fd) #30 ; 4 uses
+  %36 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.fd) #30 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
-  store i64 %38, ptr %i.b, align 8, !tbaa !77
-  %39 = icmp ugt i64 %38, 15
-  br i1 %39, label %.noexc.i.i, label %._crit_edge.i.i.i
+  store i64 %36, ptr %i.b, align 8, !tbaa !77
+  %37 = icmp ugt i64 %36, 15
+  br i1 %37, label %.noexc.i.i, label %._crit_edge.i.i.i
 
-.noexc.i.i:                                       ; preds = %37
+.noexc.i.i:                                       ; preds = %bb.bc
   %i.fe = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %11, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0)
           to label %.noexc265 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -235,9 +224,9 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   store i64 %i.ff, ptr %i.fb, align 8, !tbaa !43
   br label %._crit_edge.i.i.i
 
-._crit_edge.i.i.i:                                ; preds = %.noexc265, %37
-  %i.fg = phi ptr [ %i.fe, %.noexc265 ], [ %i.fb, %37 ] ; 2 uses
-  switch i64 %38, label %bb.be [
+._crit_edge.i.i.i:                                ; preds = %.noexc265, %bb.bc
+  %i.fg = phi ptr [ %i.fe, %.noexc265 ], [ %i.fb, %bb.bc ] ; 2 uses
+  switch i64 %36, label %bb.be [
     i64 1, label %bb.bd
     i64 0, label %bb.bf
   ]
@@ -248,7 +237,7 @@ bb.bd:                                            ; preds = %._crit_edge.i.i.i
   br label %bb.bf
 
 bb.be:                                            ; preds = %._crit_edge.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.fg, ptr nonnull align 1 %i.fd, i64 %38, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.fg, ptr nonnull align 1 %i.fd, i64 %36, i1 false)
   br label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be, %bb.bd, %._crit_edge.i.i.i
@@ -385,7 +374,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit278: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #30
   br label %common.resume
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc.i.i, %bb.bh, %.noexc.i263
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc.i.i, %bb.bh
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %.body266

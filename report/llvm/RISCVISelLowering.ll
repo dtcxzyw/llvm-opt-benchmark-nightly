@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/RISCVISelLowering?download=true
 inline.NumInlined: 26532
 inline.NumDeleted: 5750
-loop-unroll.NumCompletelyUnrolled: 411
+loop-unroll.NumCompletelyUnrolled: 412
 loop-unroll.NumRuntimeUnrolled: 13
 loop-unroll.NumUnrolled: 425
 begin_hunk_0
@@ -205,7 +205,6 @@ $_ZTVN4llvm2cl11OptionValueIiEE = comdat any
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE10BoolVecVTs = internal unnamed_addr constant [7 x i16] [i16 163, i16 164, i16 165, i16 166, i16 167, i16 168, i16 169], align 2
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE9IntVecVTs = internal unnamed_addr constant [22 x i16] [i16 170, i16 171, i16 172, i16 173, i16 174, i16 175, i16 176, i16 177, i16 178, i16 179, i16 180, i16 181, i16 182, i16 183, i16 184, i16 185, i16 186, i16 187, i16 189, i16 190, i16 191, i16 192], align 16
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE10BF16VecVTs = internal unnamed_addr constant [6 x i16] [i16 201, i16 202, i16 203, i16 204, i16 205, i16 206], align 2
-@_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE11VecTupleVTs = internal unnamed_addr constant [32 x i16] [i16 216, i16 217, i16 218, i16 219, i16 220, i16 221, i16 222, i16 223, i16 224, i16 225, i16 226, i16 227, i16 228, i16 229, i16 230, i16 231, i16 232, i16 233, i16 234, i16 235, i16 236, i16 237, i16 238, i16 239, i16 240, i16 241, i16 242, i16 243, i16 244, i16 245, i16 246, i16 247], align 16
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE9P32VecVTs = internal constant [2 x %"class.llvm::MVT"] [%"class.llvm::MVT" { i16 56 }, %"class.llvm::MVT" { i16 43 }], align 2
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE9P64VecVTs = internal constant [3 x %"class.llvm::MVT"] [%"class.llvm::MVT" { i16 71 }, %"class.llvm::MVT" { i16 58 }, %"class.llvm::MVT" { i16 47 }], align 2
 @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE25ZvfhminZvfbfminPromoteOps = internal unnamed_addr constant [33 x i32] [i32 295, i32 296, i32 301, i32 302, i32 99, i32 100, i32 101, i32 155, i32 102, i32 262, i32 284, i32 285, i32 290, i32 288, i32 289, i32 286, i32 287, i32 161, i32 222, i32 300, i32 299, i32 104, i32 105, i32 106, i32 107, i32 110, i32 109, i32 399, i32 402, i32 401, i32 404, i32 403, i32 160], align 16
@@ -584,7 +583,7 @@ bb.j:                                             ; preds = %.thread
   %i.ak = load i8, ptr %i.aj, align 8, !tbaa !205, !range !50, !noundef !51
   %i.al = trunc nuw i8 %i.ak to i1                ; 2 uses
   %i.am = select i1 %i.al, i16 8, i16 7           ; 2 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 12 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 10 uses
   %i.ao = zext nneg i16 %i.am to i64              ; 3 uses
   %i.ap = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %i.ao
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm27RISCVMCRegisterClassStorageE, i64 640), ptr %i.ap, align 8, !tbaa !206
@@ -987,7 +986,7 @@ bb.au:                                            ; preds = %bb.at
   %i.gz = and i16 %.promoted.i1016, 15
   %i.ha = or disjoint i16 %i.gz, 4368
   store i16 %i.ha, ptr %i.gy, align 4, !tbaa !217
-  %i.hb = getelementptr inbounds nuw i8, ptr %0, i64 6184 ; 78 uses
+  %i.hb = getelementptr inbounds nuw i8, ptr %0, i64 6184 ; 76 uses
   %i.hc = getelementptr inbounds nuw [537 x i8], ptr %i.hb, i64 %i.ao ; 72 uses
   %i.hd = getelementptr inbounds nuw i8, ptr %i.hc, i64 318
   store i8 4, ptr %i.hd, align 1, !tbaa !224
@@ -1390,17 +1389,13 @@ _ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14L
   %i.byj = getelementptr inbounds nuw i8, ptr %0, i64 502616 ; 2 uses
   %i.byk = getelementptr inbounds nuw i8, ptr %0, i64 502608 ; 10 uses
   %i.byl = getelementptr inbounds nuw i8, ptr %0, i64 502640 ; 4 uses
-  br label %18
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit
 
-18:                                               ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2206, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2206, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread
   %.0937.idx4635 = phi i64 [ 0, %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2206 ], [ %.0937.add, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread ] ; 2 uses
   %.0937.ptr = getelementptr inbounds nuw i8, ptr @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE10BoolVecVTs, i64 %.0937.idx4635
-  %19 = load i16, ptr %.0937.ptr, align 2, !tbaa !216 ; 7 uses
-  %.not.i2207 = icmp eq i16 %19, 0
-  br i1 %.not.i2207, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit
-
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit: ; preds = %18
-  %i.bym = zext i16 %19 to i64                    ; 6 uses
+  %18 = load i16, ptr %.0937.ptr, align 2, !tbaa !216 ; 6 uses
+  %i.bym = zext i16 %18 to i64                    ; 6 uses
   %i.byn = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %i.bym
   %i.byo = load ptr, ptr %i.byn, align 8, !tbaa !206
   %.not4546 = icmp eq ptr %i.byo, null
@@ -1495,7 +1490,7 @@ _ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14L
   %i.caj = getelementptr [2 x i8], ptr @_ZZNK4llvm3MVT23getVectorMinNumElementsEvE10NElemTable, i64 %i.bym
   %i.cak = getelementptr i8, ptr %i.caj, i64 -2
   %i.cal = load i16, ptr %i.cak, align 2, !tbaa !217 ; 2 uses
-  %i.cam = add i16 %19, -216
+  %i.cam = add i16 %18, -216
   %spec.select.i.i = icmp ult i16 %i.cam, -53
   %.sroa.0.0.extract.trunc.i = zext i16 %i.cal to i32 ; 2 uses
   br i1 %spec.select.i.i, label %bb.dy, label %bb.dx
@@ -1604,7 +1599,7 @@ bb.ea:                                            ; preds = %.lr.ph.i.i.i.i
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.i.i.i: ; preds = %bb.ea
   %i.caw = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i, i64 36
   %i.cax = load i16, ptr %i.caw, align 4, !tbaa !245
-  %i.cay = icmp ult i16 %i.cax, %19
+  %i.cay = icmp ult i16 %i.cax, %18
   br i1 %i.cay, label %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread.i.i.i.i, label %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread10.i.i.i.i
 
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread.i.i.i.i: ; preds = %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.i.i.i, %.lr.ph.i.i.i.i
@@ -1635,7 +1630,7 @@ bb.ec:                                            ; preds = %bb.eb
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i: ; preds = %bb.ec
   %i.cbe = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i, i64 36
   %i.cbf = load i16, ptr %i.cbe, align 4, !tbaa !245
-  %i.cbg = icmp ult i16 %19, %i.cbf
+  %i.cbg = icmp ult i16 %18, %i.cbf
   br i1 %i.cbg, label %.critedge.i, label %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEEixEOS4_.exit
 
 .critedge.i:                                      ; preds = %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i, %bb.eb, %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEE11lower_boundERS7_.exit.i, %.lr.ph.i2253
@@ -1714,7 +1709,7 @@ bb.ei:                                            ; preds = %.lr.ph.i.i.i.i.1
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.i.i.i.1: ; preds = %bb.ei
   %i.cch = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.1, i64 36
   %i.cci = load i16, ptr %i.cch, align 4, !tbaa !245
-  %i.ccj = icmp ult i16 %i.cci, %19
+  %i.ccj = icmp ult i16 %i.cci, %18
   br i1 %i.ccj, label %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread.i.i.i.i.1, label %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread10.i.i.i.i.1
 
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.thread.i.i.i.i.1: ; preds = %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.i.i.i.1, %.lr.ph.i.i.i.i.1
@@ -1745,7 +1740,7 @@ bb.ek:                                            ; preds = %bb.ej
 _ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.1: ; preds = %bb.ek
   %i.ccp = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i.1, i64 36
   %i.ccq = load i16, ptr %i.ccp, align 4, !tbaa !245
-  %i.ccr = icmp ult i16 %19, %i.ccq
+  %i.ccr = icmp ult i16 %18, %i.ccq
   br i1 %i.ccr, label %.critedge.i.1, label %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEEixEOS4_.exit.1
 
 .critedge.i.1:                                    ; preds = %_ZNKSt4lessISt4pairIjN4llvm3MVT15SimpleValueTypeEEEclERKS4_S7_.exit.i.1, %bb.ej, %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEE11lower_boundERS7_.exit.i.1, %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEEixEOS4_.exit
@@ -1804,20 +1799,16 @@ _ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEE
   store i16 %.sroa.04.0.i, ptr %i.cdm, align 2, !tbaa !216
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread: ; preds = %18, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit, %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEEixEOS4_.exit.1
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit, %_ZNSt3mapISt4pairIjN4llvm3MVT15SimpleValueTypeEES3_St4lessIS4_ESaIS0_IKS4_S3_EEEixEOS4_.exit.1
   %.0937.add = add nuw nsw i64 %.0937.idx4635, 2  ; 2 uses
   %.not959 = icmp eq i64 %.0937.add, 14
-  br i1 %.not959, label %.preheader4597, label %18
+  br i1 %.not959, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit
 
-.preheader4597:                                   ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread
   %.0938.idx4637 = phi i64 [ %.0938.add, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread ], [ 0, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit.thread ] ; 2 uses
   %.0938.ptr = getelementptr inbounds nuw i8, ptr @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE9IntVecVTs, i64 %.0938.idx4637
-  %20 = load i16, ptr %.0938.ptr, align 2, !tbaa !216 ; 4 uses
-  %.not.i2263 = icmp eq i16 %20, 0
-  br i1 %.not.i2263, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264
-
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264: ; preds = %.preheader4597
-  %i.cdn = zext i16 %20 to i64                    ; 7 uses
+  %19 = load i16, ptr %.0938.ptr, align 2, !tbaa !216 ; 3 uses
+  %i.cdn = zext i16 %19 to i64                    ; 7 uses
   %i.cdo = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %i.cdn
   %i.cdp = load ptr, ptr %i.cdo, align 8, !tbaa !206
   %.not4549 = icmp eq ptr %i.cdp, null
@@ -2020,7 +2011,7 @@ _ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14L
   %i.chb = getelementptr i8, ptr %i.cha, i64 -2
   store i32 33686018, ptr %i.cgz, align 1
   %i.chc = load i16, ptr %i.chb, align 2, !tbaa !217 ; 2 uses
-  %i.chd = add i16 %20, -216
+  %i.chd = add i16 %19, -216
   %spec.select.i.i2383 = icmp ult i16 %i.chd, -53
   %.sroa.0.0.extract.trunc.i2387 = zext i16 %i.chc to i32 ; 2 uses
   br i1 %spec.select.i.i2383, label %bb.ev, label %bb.eu
@@ -2166,7 +2157,7 @@ bb.ez:                                            ; preds = %bb.ey
   %i.chv = getelementptr [2 x i8], ptr @_ZZNK4llvm3MVT23getVectorMinNumElementsEvE10NElemTable, i64 %i.cdn
   %i.chw = getelementptr i8, ptr %i.chv, i64 -2
   %i.chx = load i16, ptr %i.chw, align 2, !tbaa !217 ; 2 uses
-  %i.chy = add i16 %20, -216
+  %i.chy = add i16 %19, -216
   %spec.select.i.i2408 = icmp ult i16 %i.chy, -53
   %.sroa.0.0.extract.trunc.i2412 = zext i16 %i.chx to i32 ; 2 uses
   br i1 %spec.select.i.i2408, label %bb.fb, label %bb.fa
@@ -2253,78 +2244,445 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2417.thread: ; preds = %
   store i32 0, ptr %i.cii, align 1
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread: ; preds = %.preheader4597, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2417.thread
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2417.thread
   %.0938.add = add nuw nsw i64 %.0938.idx4637, 2  ; 2 uses
   %.not960 = icmp eq i64 %.0938.add, 44
-  br i1 %.not960, label %.preheader4596, label %.preheader4597
+  br i1 %.not960, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264
 
-bb.fc:                                            ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a
-  %21 = load ptr, ptr %i.a, align 8, !tbaa !203, !nonnull !51, !align !204 ; 2 uses
-  %22 = getelementptr inbounds nuw i8, ptr %21, i64 542
-  %23 = load i8, ptr %22, align 2, !tbaa !253, !range !50, !noundef !51
-  %24 = trunc nuw i8 %23 to i1
-  br i1 %24, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431, label %bb.fj
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.preheader: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.31
+  %20 = getelementptr inbounds nuw i8, ptr %0, i64 1672
+  %21 = load ptr, ptr %20, align 8, !tbaa !206
+  %.not4555 = icmp eq ptr %21, null
+  br i1 %.not4555, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1, label %bb.fd
 
-.preheader4596:                                   ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a
-  %.0939.idx4638 = phi i64 [ %.0939.add.1, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a ], [ 0, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread ] ; 3 uses
-  %.0939.ptr = getelementptr inbounds nuw i8, ptr @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE11VecTupleVTs, i64 %.0939.idx4638
-  %25 = load i16, ptr %.0939.ptr, align 4, !tbaa !216 ; 2 uses
-  %.not.i2423 = icmp eq i16 %25, 0
-  br i1 %.not.i2423, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2264.thread
+  %22 = getelementptr inbounds nuw i8, ptr %0, i64 1840
+  %23 = load ptr, ptr %22, align 8, !tbaa !206
+  %.not4553 = icmp eq ptr %23, null
+  br i1 %.not4553, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a: ; preds = %.preheader4596
-  %26 = zext i16 %25 to i64                       ; 2 uses
-  %27 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %26
-  %i.cij = load ptr, ptr %27, align 8, !tbaa !206
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424
+  %24 = getelementptr inbounds nuw i8, ptr %0, i64 122492
+  store i8 4, ptr %24, align 4, !tbaa !224
+  %25 = getelementptr inbounds nuw i8, ptr %0, i64 122493
+  store i8 4, ptr %25, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424, %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429
+  %26 = getelementptr inbounds nuw i8, ptr %0, i64 1848
+  %27 = load ptr, ptr %26, align 8, !tbaa !206
+  %.not4553.1 = icmp eq ptr %27, null
+  br i1 %.not4553.1, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread
+  %28 = getelementptr inbounds nuw i8, ptr %0, i64 123029
+  store i8 4, ptr %28, align 1, !tbaa !224
+  %29 = getelementptr inbounds nuw i8, ptr %0, i64 123030
+  store i8 4, ptr %29, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread
+  %30 = getelementptr inbounds nuw i8, ptr %0, i64 1856
+  %31 = load ptr, ptr %30, align 8, !tbaa !206
+  %.not4553.2 = icmp eq ptr %31, null
+  br i1 %.not4553.2, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.2, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.2
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1
+  %32 = getelementptr inbounds nuw i8, ptr %0, i64 123566
+  store i8 4, ptr %32, align 2, !tbaa !224
+  %33 = getelementptr inbounds nuw i8, ptr %0, i64 123567
+  store i8 4, ptr %33, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.2
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.2: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.2, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1
+  %34 = getelementptr inbounds nuw i8, ptr %0, i64 1864
+  %35 = load ptr, ptr %34, align 8, !tbaa !206
+  %.not4553.3 = icmp eq ptr %35, null
+  br i1 %.not4553.3, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.3, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.3
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.2
+  %36 = getelementptr inbounds nuw i8, ptr %0, i64 124103
+  store i8 4, ptr %36, align 1, !tbaa !224
+  %37 = getelementptr inbounds nuw i8, ptr %0, i64 124104
+  store i8 4, ptr %37, align 8, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.3
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.3: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.3, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.2
+  %38 = getelementptr inbounds nuw i8, ptr %0, i64 1872
+  %39 = load ptr, ptr %38, align 8, !tbaa !206
+  %.not4553.4 = icmp eq ptr %39, null
+  br i1 %.not4553.4, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.4, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.4
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.4: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.3
+  %40 = getelementptr inbounds nuw i8, ptr %0, i64 124640
+  store i8 4, ptr %40, align 8, !tbaa !224
+  %41 = getelementptr inbounds nuw i8, ptr %0, i64 124641
+  store i8 4, ptr %41, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.4
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.4: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.4, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.3
+  %42 = getelementptr inbounds nuw i8, ptr %0, i64 1880
+  %43 = load ptr, ptr %42, align 8, !tbaa !206
+  %.not4553.5 = icmp eq ptr %43, null
+  br i1 %.not4553.5, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.5, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.5
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.5: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.4
+  %44 = getelementptr inbounds nuw i8, ptr %0, i64 125177
+  store i8 4, ptr %44, align 1, !tbaa !224
+  %45 = getelementptr inbounds nuw i8, ptr %0, i64 125178
+  store i8 4, ptr %45, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.5
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.5: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.5, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.4
+  %46 = getelementptr inbounds nuw i8, ptr %0, i64 1888
+  %47 = load ptr, ptr %46, align 8, !tbaa !206
+  %.not4553.6 = icmp eq ptr %47, null
+  br i1 %.not4553.6, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.6, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.6
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.6: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.5
+  %48 = getelementptr inbounds nuw i8, ptr %0, i64 125714
+  store i8 4, ptr %48, align 2, !tbaa !224
+  %49 = getelementptr inbounds nuw i8, ptr %0, i64 125715
+  store i8 4, ptr %49, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.6
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.6: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.6, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.5
+  %50 = getelementptr inbounds nuw i8, ptr %0, i64 1896
+  %51 = load ptr, ptr %50, align 8, !tbaa !206
+  %.not4553.7 = icmp eq ptr %51, null
+  br i1 %.not4553.7, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.7, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.7
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.7: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.6
+  %52 = getelementptr inbounds nuw i8, ptr %0, i64 126251
+  store i8 4, ptr %52, align 1, !tbaa !224
+  %53 = getelementptr inbounds nuw i8, ptr %0, i64 126252
+  store i8 4, ptr %53, align 4, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.7
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.7: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.7, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.6
+  %54 = getelementptr inbounds nuw i8, ptr %0, i64 1904
+  %55 = load ptr, ptr %54, align 8, !tbaa !206
+  %.not4553.8 = icmp eq ptr %55, null
+  br i1 %.not4553.8, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.8, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.8
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.8: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.7
+  %56 = getelementptr inbounds nuw i8, ptr %0, i64 126788
+  store i8 4, ptr %56, align 4, !tbaa !224
+  %57 = getelementptr inbounds nuw i8, ptr %0, i64 126789
+  store i8 4, ptr %57, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.8
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.8: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.8, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.7
+  %58 = getelementptr inbounds nuw i8, ptr %0, i64 1912
+  %59 = load ptr, ptr %58, align 8, !tbaa !206
+  %.not4553.9 = icmp eq ptr %59, null
+  br i1 %.not4553.9, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.9, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.9
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.9: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.8
+  %60 = getelementptr inbounds nuw i8, ptr %0, i64 127325
+  store i8 4, ptr %60, align 1, !tbaa !224
+  %61 = getelementptr inbounds nuw i8, ptr %0, i64 127326
+  store i8 4, ptr %61, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.9
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.9: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.9, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.8
+  %62 = getelementptr inbounds nuw i8, ptr %0, i64 1920
+  %63 = load ptr, ptr %62, align 8, !tbaa !206
+  %.not4553.10 = icmp eq ptr %63, null
+  br i1 %.not4553.10, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.10, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.10
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.10: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.9
+  %64 = getelementptr inbounds nuw i8, ptr %0, i64 127862
+  store i8 4, ptr %64, align 2, !tbaa !224
+  %65 = getelementptr inbounds nuw i8, ptr %0, i64 127863
+  store i8 4, ptr %65, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.10
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.10: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.10, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.9
+  %66 = getelementptr inbounds nuw i8, ptr %0, i64 1928
+  %67 = load ptr, ptr %66, align 8, !tbaa !206
+  %.not4553.11 = icmp eq ptr %67, null
+  br i1 %.not4553.11, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.11, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.11
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.11: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.10
+  %68 = getelementptr inbounds nuw i8, ptr %0, i64 128399
+  store i8 4, ptr %68, align 1, !tbaa !224
+  %69 = getelementptr inbounds nuw i8, ptr %0, i64 128400
+  store i8 4, ptr %69, align 8, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.11
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.11: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.11, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.10
+  %70 = getelementptr inbounds nuw i8, ptr %0, i64 1936
+  %71 = load ptr, ptr %70, align 8, !tbaa !206
+  %.not4553.12 = icmp eq ptr %71, null
+  br i1 %.not4553.12, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.12, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.12
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.12: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.11
+  %72 = getelementptr inbounds nuw i8, ptr %0, i64 128936
+  store i8 4, ptr %72, align 8, !tbaa !224
+  %73 = getelementptr inbounds nuw i8, ptr %0, i64 128937
+  store i8 4, ptr %73, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.12
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.12: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.12, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.11
+  %74 = getelementptr inbounds nuw i8, ptr %0, i64 1944
+  %75 = load ptr, ptr %74, align 8, !tbaa !206
+  %.not4553.13 = icmp eq ptr %75, null
+  br i1 %.not4553.13, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.13, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.13
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.13: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.12
+  %76 = getelementptr inbounds nuw i8, ptr %0, i64 129473
+  store i8 4, ptr %76, align 1, !tbaa !224
+  %77 = getelementptr inbounds nuw i8, ptr %0, i64 129474
+  store i8 4, ptr %77, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.13
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.13: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.13, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.12
+  %78 = getelementptr inbounds nuw i8, ptr %0, i64 1952
+  %79 = load ptr, ptr %78, align 8, !tbaa !206
+  %.not4553.14 = icmp eq ptr %79, null
+  br i1 %.not4553.14, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.14, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.14
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.14: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.13
+  %80 = getelementptr inbounds nuw i8, ptr %0, i64 130010
+  store i8 4, ptr %80, align 2, !tbaa !224
+  %81 = getelementptr inbounds nuw i8, ptr %0, i64 130011
+  store i8 4, ptr %81, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.14
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.14: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.14, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.13
+  %82 = getelementptr inbounds nuw i8, ptr %0, i64 1960
+  %83 = load ptr, ptr %82, align 8, !tbaa !206
+  %.not4553.15 = icmp eq ptr %83, null
+  br i1 %.not4553.15, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.15, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.15
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.15: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.14
+  %84 = getelementptr inbounds nuw i8, ptr %0, i64 130547
+  store i8 4, ptr %84, align 1, !tbaa !224
+  %85 = getelementptr inbounds nuw i8, ptr %0, i64 130548
+  store i8 4, ptr %85, align 4, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.15
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.15: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.15, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.14
+  %86 = getelementptr inbounds nuw i8, ptr %0, i64 1968
+  %87 = load ptr, ptr %86, align 8, !tbaa !206
+  %.not4553.16 = icmp eq ptr %87, null
+  br i1 %.not4553.16, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.16, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.16
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.16: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.15
+  %88 = getelementptr inbounds nuw i8, ptr %0, i64 131084
+  store i8 4, ptr %88, align 4, !tbaa !224
+  %89 = getelementptr inbounds nuw i8, ptr %0, i64 131085
+  store i8 4, ptr %89, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.16
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.16: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.16, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.15
+  %90 = getelementptr inbounds nuw i8, ptr %0, i64 1976
+  %91 = load ptr, ptr %90, align 8, !tbaa !206
+  %.not4553.17 = icmp eq ptr %91, null
+  br i1 %.not4553.17, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.17, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.17
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.17: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.16
+  %92 = getelementptr inbounds nuw i8, ptr %0, i64 131621
+  store i8 4, ptr %92, align 1, !tbaa !224
+  %93 = getelementptr inbounds nuw i8, ptr %0, i64 131622
+  store i8 4, ptr %93, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.17
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.17: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.17, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.16
+  %94 = getelementptr inbounds nuw i8, ptr %0, i64 1984
+  %95 = load ptr, ptr %94, align 8, !tbaa !206
+  %.not4553.18 = icmp eq ptr %95, null
+  br i1 %.not4553.18, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.18, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.18
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.18: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.17
+  %96 = getelementptr inbounds nuw i8, ptr %0, i64 132158
+  store i8 4, ptr %96, align 2, !tbaa !224
+  %97 = getelementptr inbounds nuw i8, ptr %0, i64 132159
+  store i8 4, ptr %97, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.18
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.18: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.18, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.17
+  %98 = getelementptr inbounds nuw i8, ptr %0, i64 1992
+  %99 = load ptr, ptr %98, align 8, !tbaa !206
+  %.not4553.19 = icmp eq ptr %99, null
+  br i1 %.not4553.19, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.19, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.19
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.19: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.18
+  %100 = getelementptr inbounds nuw i8, ptr %0, i64 132695
+  store i8 4, ptr %100, align 1, !tbaa !224
+  %101 = getelementptr inbounds nuw i8, ptr %0, i64 132696
+  store i8 4, ptr %101, align 8, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.19
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.19: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.19, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.18
+  %102 = getelementptr inbounds nuw i8, ptr %0, i64 2000
+  %103 = load ptr, ptr %102, align 8, !tbaa !206
+  %.not4553.20 = icmp eq ptr %103, null
+  br i1 %.not4553.20, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.20, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.20
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.20: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.19
+  %104 = getelementptr inbounds nuw i8, ptr %0, i64 133232
+  store i8 4, ptr %104, align 8, !tbaa !224
+  %105 = getelementptr inbounds nuw i8, ptr %0, i64 133233
+  store i8 4, ptr %105, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.20
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.20: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.20, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.19
+  %106 = getelementptr inbounds nuw i8, ptr %0, i64 2008
+  %107 = load ptr, ptr %106, align 8, !tbaa !206
+  %.not4553.21 = icmp eq ptr %107, null
+  br i1 %.not4553.21, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.21, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.21
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.21: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.20
+  %108 = getelementptr inbounds nuw i8, ptr %0, i64 133769
+  store i8 4, ptr %108, align 1, !tbaa !224
+  %109 = getelementptr inbounds nuw i8, ptr %0, i64 133770
+  store i8 4, ptr %109, align 2, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.21
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.21: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.21, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.20
+  %110 = getelementptr inbounds nuw i8, ptr %0, i64 2016
+  %111 = load ptr, ptr %110, align 8, !tbaa !206
+  %.not4553.22 = icmp eq ptr %111, null
+  br i1 %.not4553.22, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.22, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.22
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.22: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.21
+  %112 = getelementptr inbounds nuw i8, ptr %0, i64 134306
+  store i8 4, ptr %112, align 2, !tbaa !224
+  %113 = getelementptr inbounds nuw i8, ptr %0, i64 134307
+  store i8 4, ptr %113, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.22
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.22: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.22, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.21
+  %114 = getelementptr inbounds nuw i8, ptr %0, i64 2024
+  %115 = load ptr, ptr %114, align 8, !tbaa !206
+  %.not4553.23 = icmp eq ptr %115, null
+  br i1 %.not4553.23, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.23, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.23
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.23: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.22
+  %116 = getelementptr inbounds nuw i8, ptr %0, i64 134843
+  store i8 4, ptr %116, align 1, !tbaa !224
+  %117 = getelementptr inbounds nuw i8, ptr %0, i64 134844
+  store i8 4, ptr %117, align 4, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.23
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.23: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.23, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.22
+  %118 = getelementptr inbounds nuw i8, ptr %0, i64 2032
+  %119 = load ptr, ptr %118, align 8, !tbaa !206
+  %.not4553.24 = icmp eq ptr %119, null
+  br i1 %.not4553.24, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.24, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.24
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.24: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.23
+  %120 = getelementptr inbounds nuw i8, ptr %0, i64 135380
+  store i8 4, ptr %120, align 4, !tbaa !224
+  %121 = getelementptr inbounds nuw i8, ptr %0, i64 135381
+  store i8 4, ptr %121, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.24
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.24: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.24, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.23
+  %122 = getelementptr inbounds nuw i8, ptr %0, i64 2040
+  %123 = load ptr, ptr %122, align 8, !tbaa !206
+  %.not4553.25 = icmp eq ptr %123, null
+  br i1 %.not4553.25, label %.preheader4596, label %bb.fc
+
+bb.fc:                                            ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.24
+  %124 = getelementptr inbounds nuw i8, ptr %0, i64 135917
+  store i8 4, ptr %124, align 1, !tbaa !224
+  %125 = getelementptr inbounds nuw i8, ptr %0, i64 135918
+  store i8 4, ptr %125, align 2, !tbaa !224
+  br label %.preheader4596
+
+.preheader4596:                                   ; preds = %bb.fc, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.24
+  %.0939.ptr = getelementptr inbounds nuw i8, ptr %0, i64 2048
+  %126 = load ptr, ptr %.0939.ptr, align 8, !tbaa !206
+  %.not.i2423 = icmp eq ptr %126, null
+  br i1 %.not.i2423, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.26
+
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.26: ; preds = %.preheader4596
+  %127 = getelementptr inbounds nuw i8, ptr %0, i64 136454
+  store i8 4, ptr %127, align 2, !tbaa !224
+  %128 = getelementptr inbounds nuw i8, ptr %0, i64 136455
+  store i8 4, ptr %128, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.26, %.preheader4596
+  %129 = getelementptr inbounds nuw i8, ptr %0, i64 2056
+  %i.cij = load ptr, ptr %129, align 8, !tbaa !206
   %.not4553.a = icmp eq ptr %i.cij, null
-  br i1 %.not4553.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.a
+  br i1 %.not4553.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.27, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.a
 
 _ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.a: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a
-  %28 = getelementptr inbounds nuw [537 x i8], ptr %i.hb, i64 %26 ; 2 uses
-  %i.cik = getelementptr inbounds nuw i8, ptr %28, i64 316
+  %i.cik = getelementptr inbounds nuw i8, ptr %0, i64 136991
   store i8 4, ptr %i.cik, align 1, !tbaa !224
-  %i.cil = getelementptr inbounds nuw i8, ptr %28, i64 317
-  store i8 4, ptr %i.cil, align 1, !tbaa !224
-  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a
+  %i.cil = getelementptr inbounds nuw i8, ptr %0, i64 136992
+  store i8 4, ptr %i.cil, align 8, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.27
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a: ; preds = %.preheader4596, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a, %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.a
-  %i.cim = getelementptr inbounds nuw i8, ptr @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE11VecTupleVTs, i64 %.0939.idx4638
-  %.0939.ptr.1 = getelementptr inbounds nuw i8, ptr %i.cim, i64 2
-  %29 = load i16, ptr %.0939.ptr.1, align 2, !tbaa !216 ; 2 uses
-  %.not.i2423.1 = icmp eq i16 %29, 0
-  br i1 %.not.i2423.1, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.27: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.a, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.a
+  %130 = getelementptr inbounds nuw i8, ptr %0, i64 2064
+  %131 = load ptr, ptr %130, align 8, !tbaa !206
+  %.not4553.28 = icmp eq ptr %131, null
+  br i1 %.not4553.28, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a
-  %30 = zext i16 %29 to i64                       ; 2 uses
-  %31 = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %30
-  %i.cin = load ptr, ptr %31, align 8, !tbaa !206
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.27
+  %i.cim = getelementptr inbounds nuw i8, ptr %0, i64 137528
+  store i8 4, ptr %i.cim, align 8, !tbaa !224
+  %132 = getelementptr inbounds nuw i8, ptr %0, i64 137529
+  store i8 4, ptr %132, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.27
+  %133 = getelementptr inbounds nuw i8, ptr %0, i64 2072
+  %i.cin = load ptr, ptr %133, align 8, !tbaa !206
   %.not4553.1.a = icmp eq ptr %i.cin, null
   br i1 %.not4553.1.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1.a
 
 _ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1.a: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1
-  %32 = getelementptr inbounds nuw [537 x i8], ptr %i.hb, i64 %30 ; 2 uses
-  %i.cio = getelementptr inbounds nuw i8, ptr %32, i64 316
+  %i.cio = getelementptr inbounds nuw i8, ptr %0, i64 138065
   store i8 4, ptr %i.cio, align 1, !tbaa !224
-  %i.cip = getelementptr inbounds nuw i8, ptr %32, i64 317
-  store i8 4, ptr %i.cip, align 1, !tbaa !224
+  %i.cip = getelementptr inbounds nuw i8, ptr %0, i64 138066
+  store i8 4, ptr %i.cip, align 2, !tbaa !224
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1.a, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.a
-  %.0939.add.1 = add nuw nsw i64 %.0939.idx4638, 4 ; 2 uses
-  %.not961.1 = icmp eq i64 %.0939.add.1, 64
-  br i1 %.not961.1, label %bb.fc, label %.preheader4596
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.1.a, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.1
+  %134 = getelementptr inbounds nuw i8, ptr %0, i64 2080
+  %135 = load ptr, ptr %134, align 8, !tbaa !206
+  %.not961.1 = icmp eq ptr %135, null
+  br i1 %.not961.1, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.30
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431: ; preds = %bb.fc
-  %i.ciq = getelementptr inbounds nuw i8, ptr %0, i64 1672
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.30: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a
+  %136 = getelementptr inbounds nuw i8, ptr %0, i64 138602
+  store i8 4, ptr %136, align 2, !tbaa !224
+  %137 = getelementptr inbounds nuw i8, ptr %0, i64 138603
+  store i8 4, ptr %137, align 1, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.30, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.1.a
+  %i.ciq = getelementptr inbounds nuw i8, ptr %0, i64 2088
   %i.cir = load ptr, ptr %i.ciq, align 8, !tbaa !206
   %.not4555.a = icmp eq ptr %i.cir, null
-  br i1 %.not4555.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1, label %bb.fd
+  br i1 %.not4555.a, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.31, label %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.31
 
-bb.fd:                                            ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431
+_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.31: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431
+  %138 = getelementptr inbounds nuw i8, ptr %0, i64 139139
+  store i8 4, ptr %138, align 1, !tbaa !224
+  %139 = getelementptr inbounds nuw i8, ptr %0, i64 139140
+  store i8 4, ptr %139, align 4, !tbaa !224
+  br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.31
+
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.31: ; preds = %_ZN4llvm18TargetLoweringBase18setOperationActionENS_8ArrayRefIjEENS_3MVTENS0_14LegalizeActionE.exit2429.31, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431
+  %140 = load ptr, ptr %i.a, align 8, !tbaa !203, !nonnull !51, !align !204 ; 2 uses
+  %141 = getelementptr inbounds nuw i8, ptr %140, i64 542
+  %142 = load i8, ptr %141, align 2, !tbaa !253, !range !50, !noundef !51
+  %143 = trunc nuw i8 %142 to i1
+  br i1 %143, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.preheader, label %bb.fj
+
+bb.fd:                                            ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.preheader
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 195)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1: ; preds = %bb.fd, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.preheader, %bb.fd
   %i.cis = getelementptr inbounds nuw i8, ptr %0, i64 1680
   %i.cit = load ptr, ptr %i.cis, align 8, !tbaa !206
   %.not4555.1 = icmp eq ptr %i.cit, null
@@ -2334,7 +2692,7 @@ bb.fe:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 196)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.2
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1, %bb.fe
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.2: ; preds = %bb.fe, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.1
   %i.ciu = getelementptr inbounds nuw i8, ptr %0, i64 1688
   %i.civ = load ptr, ptr %i.ciu, align 8, !tbaa !206
   %.not4555.2 = icmp eq ptr %i.civ, null
@@ -2344,7 +2702,7 @@ bb.ff:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 197)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.3
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.2, %bb.ff
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.3: ; preds = %bb.ff, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.2
   %i.ciw = getelementptr inbounds nuw i8, ptr %0, i64 1696
   %i.cix = load ptr, ptr %i.ciw, align 8, !tbaa !206
   %.not4555.3 = icmp eq ptr %i.cix, null
@@ -2354,7 +2712,7 @@ bb.fg:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 198)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.4
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.4: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.3, %bb.fg
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.4: ; preds = %bb.fg, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.3
   %i.ciy = getelementptr inbounds nuw i8, ptr %0, i64 1704
   %i.ciz = load ptr, ptr %i.ciy, align 8, !tbaa !206
   %.not4555.4 = icmp eq ptr %i.ciz, null
@@ -2364,7 +2722,7 @@ bb.fh:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 199)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.5
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.5: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.4, %bb.fh
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.5: ; preds = %bb.fh, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2431.4
   %i.cja = getelementptr inbounds nuw i8, ptr %0, i64 1712
   %i.cjb = load ptr, ptr %i.cja, align 8, !tbaa !206
   %.not4555.5 = icmp eq ptr %i.cjb, null
@@ -2374,8 +2732,8 @@ bb.fi:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_2clENS_3MVTE"(ptr nonnull %0, i16 200)
   br label %.loopexit4593
 
-bb.fj:                                            ; preds = %bb.fc
-  %i.cjc = getelementptr inbounds nuw i8, ptr %21, i64 543
+bb.fj:                                            ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2424.thread.31
+  %i.cjc = getelementptr inbounds nuw i8, ptr %140, i64 543
   %i.cjd = load i8, ptr %i.cjc, align 1, !tbaa !214, !range !50, !noundef !51
   %i.cje = trunc nuw i8 %i.cjd to i1
   br i1 %i.cje, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433, label %.loopexit4593
@@ -2390,7 +2748,7 @@ bb.fk:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 195)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.1
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.1: ; preds = %bb.fk, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433, %bb.fk
   %i.cjh = getelementptr inbounds nuw i8, ptr %0, i64 1680
   %i.cji = load ptr, ptr %i.cjh, align 8, !tbaa !206
   %.not4554.1 = icmp eq ptr %i.cji, null
@@ -2400,7 +2758,7 @@ bb.fl:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 196)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.2
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.1, %bb.fl
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.2: ; preds = %bb.fl, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.1
   %i.cjj = getelementptr inbounds nuw i8, ptr %0, i64 1688
   %i.cjk = load ptr, ptr %i.cjj, align 8, !tbaa !206
   %.not4554.2 = icmp eq ptr %i.cjk, null
@@ -2410,7 +2768,7 @@ bb.fm:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 197)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.3
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.2, %bb.fm
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.3: ; preds = %bb.fm, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.2
   %i.cjl = getelementptr inbounds nuw i8, ptr %0, i64 1696
   %i.cjm = load ptr, ptr %i.cjl, align 8, !tbaa !206
   %.not4554.3 = icmp eq ptr %i.cjm, null
@@ -2420,7 +2778,7 @@ bb.fn:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 198)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.4
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.4: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.3, %bb.fn
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.4: ; preds = %bb.fn, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.3
   %i.cjn = getelementptr inbounds nuw i8, ptr %0, i64 1704
   %i.cjo = load ptr, ptr %i.cjn, align 8, !tbaa !206
   %.not4554.4 = icmp eq ptr %i.cjo, null
@@ -2430,7 +2788,7 @@ bb.fo:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 199)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.5
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.5: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.4, %bb.fo
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.5: ; preds = %bb.fo, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2433.4
   %i.cjp = getelementptr inbounds nuw i8, ptr %0, i64 1712
   %i.cjq = load ptr, ptr %i.cjp, align 8, !tbaa !206
   %.not4554.5 = icmp eq ptr %i.cjq, null
@@ -2445,17 +2803,13 @@ bb.fp:                                            ; preds = %_ZNK4llvm18TargetLo
   %i.cjs = getelementptr inbounds nuw i8, ptr %i.cjr, i64 539
   %i.cjt = load i8, ptr %i.cjs, align 1, !tbaa !254, !range !50, !noundef !51
   %i.cju = trunc nuw i8 %i.cjt to i1
-  br i1 %i.cju, label %.preheader4588, label %bb.fw
+  br i1 %i.cju, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435, label %bb.fw
 
-.preheader4588:                                   ; preds = %.loopexit4593, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435: ; preds = %.loopexit4593, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit"
   %.0942.idx4642 = phi i64 [ %.0942.add, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit" ], [ 0, %.loopexit4593 ] ; 2 uses
   %.0942.ptr = getelementptr inbounds nuw i8, ptr @_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEE10BF16VecVTs, i64 %.0942.idx4642
-  %33 = load i16, ptr %.0942.ptr, align 2, !tbaa !216 ; 4 uses
-  %.not.i2434 = icmp eq i16 %33, 0
-  br i1 %.not.i2434, label %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit", label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435
-
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435: ; preds = %.preheader4588
-  %i.cjv = zext i16 %33 to i64                    ; 7 uses
+  %144 = load i16, ptr %.0942.ptr, align 2, !tbaa !216 ; 3 uses
+  %i.cjv = zext i16 %144 to i64                   ; 7 uses
   %i.cjw = getelementptr inbounds nuw [8 x i8], ptr %i.an, i64 %i.cjv
   %i.cjx = load ptr, ptr %i.cjw, align 8, !tbaa !206
   %.not4557 = icmp eq ptr %i.cjx, null
@@ -2505,7 +2859,7 @@ bb.fq:                                            ; preds = %_ZNK4llvm18TargetLo
   store i8 0, ptr %i.cks, align 1, !tbaa !224
   %i.ckt = getelementptr inbounds nuw i8, ptr %i.cjy, i64 109
   store i8 0, ptr %i.ckt, align 1, !tbaa !224
-  %i.cku = zext i16 %33 to i32                    ; 2 uses
+  %i.cku = zext i16 %144 to i32                   ; 2 uses
   %i.ckv = shl nuw nsw i32 %i.cku, 2
   %i.ckw = and i32 %i.ckv, 28                     ; 2 uses
   %i.ckx = shl nuw i32 15, %i.ckw
@@ -2595,7 +2949,7 @@ bb.fq:                                            ; preds = %_ZNK4llvm18TargetLo
   %i.cmv = getelementptr inbounds nuw i8, ptr %i.cjy, i64 278
   %i.cmw = getelementptr inbounds nuw i8, ptr %i.cjy, i64 160
   store i8 2, ptr %i.cmw, align 1, !tbaa !224
-  %i.cmx = add i16 %33, -216                      ; 2 uses
+  %i.cmx = add i16 %144, -216                     ; 2 uses
   %spec.select.i.i.i = icmp ult i16 %i.cmx, 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.cmv, i8 2, i64 6, i1 false), !tbaa !224
   br i1 %spec.select.i.i.i, label %.thread.i, label %bb.fr
@@ -2933,10 +3287,10 @@ _ZN4llvm3MVT11getVectorVTES0_NS_12ElementCountE.exit.i: ; preds = %switch.lookup
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #34
   br label %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit"
 
-"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit": ; preds = %.preheader4588, %_ZN4llvm3MVT11getVectorVTES0_NS_12ElementCountE.exit.i, %_ZN4llvm19RISCVTargetLowering7getLMULENS_3MVTE.exit.preheader.i, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435
+"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_5clENS_3MVTE.exit": ; preds = %_ZN4llvm3MVT11getVectorVTES0_NS_12ElementCountE.exit.i, %_ZN4llvm19RISCVTargetLowering7getLMULENS_3MVTE.exit.preheader.i, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435
   %.0942.add = add nuw nsw i64 %.0942.idx4642, 2  ; 2 uses
   %.not965 = icmp eq i64 %.0942.add, 12
-  br i1 %.not965, label %.loopexit4589, label %.preheader4588
+  br i1 %.not965, label %.loopexit4589, label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2435
 
 bb.fw:                                            ; preds = %.loopexit4593
   %i.cqj = getelementptr inbounds nuw i8, ptr %i.cjr, i64 540
@@ -2954,7 +3308,7 @@ bb.fx:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 201)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.1
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.1: ; preds = %bb.fx, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440, %bb.fx
   %i.cqo = getelementptr inbounds nuw i8, ptr %0, i64 1728
   %i.cqp = load ptr, ptr %i.cqo, align 8, !tbaa !206
   %.not4556.1 = icmp eq ptr %i.cqp, null
@@ -2964,7 +3318,7 @@ bb.fy:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 202)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.2
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.1, %bb.fy
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.2: ; preds = %bb.fy, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.1
   %i.cqq = getelementptr inbounds nuw i8, ptr %0, i64 1736
   %i.cqr = load ptr, ptr %i.cqq, align 8, !tbaa !206
   %.not4556.2 = icmp eq ptr %i.cqr, null
@@ -2974,7 +3328,7 @@ bb.fz:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 203)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.3
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.2, %bb.fz
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.3: ; preds = %bb.fz, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.2
   %i.cqs = getelementptr inbounds nuw i8, ptr %0, i64 1744
   %i.cqt = load ptr, ptr %i.cqs, align 8, !tbaa !206
   %.not4556.3 = icmp eq ptr %i.cqt, null
@@ -2984,7 +3338,7 @@ bb.ga:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 204)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.4
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.4: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.3, %bb.ga
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.4: ; preds = %bb.ga, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.3
   %i.cqu = getelementptr inbounds nuw i8, ptr %0, i64 1752
   %i.cqv = load ptr, ptr %i.cqu, align 8, !tbaa !206
   %.not4556.4 = icmp eq ptr %i.cqv, null
@@ -2994,7 +3348,7 @@ bb.gb:                                            ; preds = %_ZNK4llvm18TargetLo
   call fastcc void @"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_4clENS_3MVTE"(ptr nonnull %0, i16 205)
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.5
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.5: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.4, %bb.gb
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.5: ; preds = %bb.gb, %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2440.4
   %i.cqw = getelementptr inbounds nuw i8, ptr %0, i64 1760
   %i.cqx = load ptr, ptr %i.cqw, align 8, !tbaa !206
   %.not4556.5 = icmp eq ptr %i.cqx, null
@@ -3035,7 +3389,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442: ; preds = %.loopex
   store <4 x i16> %i.crn, ptr %i.crk, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442
   %i.cro = getelementptr inbounds nuw i8, ptr %0, i64 1776
   %i.crp = load ptr, ptr %i.cro, align 8, !tbaa !206
   %.not4558.1 = icmp eq ptr %i.crp, null
@@ -3059,7 +3413,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1: ; preds = %_ZNK4
   store <4 x i16> %i.crz, ptr %i.crw, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.1"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.1", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.1
   %i.csa = getelementptr inbounds nuw i8, ptr %0, i64 1784
   %i.csb = load ptr, ptr %i.csa, align 8, !tbaa !206
   %.not4558.2 = icmp eq ptr %i.csb, null
@@ -3083,7 +3437,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2: ; preds = %_ZNK4
   store <4 x i16> %i.csl, ptr %i.csi, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.2"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.2", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.2
   %i.csm = getelementptr inbounds nuw i8, ptr %0, i64 1792
   %i.csn = load ptr, ptr %i.csm, align 8, !tbaa !206
   %.not4558.3 = icmp eq ptr %i.csn, null
@@ -3107,7 +3461,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3: ; preds = %_ZNK4
   store <4 x i16> %i.csx, ptr %i.csu, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.4
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.4: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.3"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.4: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit.preheader.3", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2442.3
   %i.csy = getelementptr inbounds nuw i8, ptr %0, i64 1800
   %i.csz = load ptr, ptr %i.csy, align 8, !tbaa !206
   %.not4558.4 = icmp eq ptr %i.csz, null
@@ -3171,7 +3525,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452: ; preds = %.loopex
   store i16 %i.cud, ptr %i.cua, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452
   %i.cue = getelementptr inbounds nuw i8, ptr %0, i64 1816
   %i.cuf = load ptr, ptr %i.cue, align 8, !tbaa !206
   %.not4559.1 = icmp eq ptr %i.cuf, null
@@ -3200,7 +3554,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1: ; preds = %_ZNK4
   store i16 %i.cut, ptr %i.cuq, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader.1"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader.1", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.1
   %i.cuu = getelementptr inbounds nuw i8, ptr %0, i64 1824
   %i.cuv = load ptr, ptr %i.cuu, align 8, !tbaa !206
   %.not4559.2 = icmp eq ptr %i.cuv, null
@@ -3229,7 +3583,7 @@ _ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2: ; preds = %_ZNK4
   store i16 %i.cvj, ptr %i.cvg, align 2, !tbaa !217
   br label %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.3
 
-_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.3: ; preds = %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2, %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader.2"
+_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.3: ; preds = %"_ZZN4llvm19RISCVTargetLoweringC1ERKNS_13TargetMachineERKNS_14RISCVSubtargetEENK3$_3clENS_3MVTENS_8ArrayRefINS8_15SimpleValueTypeEEE.exit2457.preheader.2", %_ZNK4llvm18TargetLoweringBase11isTypeLegalENS_3EVTE.exit2452.2
   %i.cvk = getelementptr inbounds nuw i8, ptr %0, i64 1832
   %i.cvl = load ptr, ptr %i.cvk, align 8, !tbaa !206
   %.not4559.3 = icmp eq ptr %i.cvl, null

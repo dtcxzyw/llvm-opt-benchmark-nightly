@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/X86AsmParser?download=true
 inline.NumInlined: 6472
 inline.NumDeleted: 1192
-loop-unroll.NumCompletelyUnrolled: 67
-loop-unroll.NumUnrolled: 67
+loop-unroll.NumCompletelyUnrolled: 68
+loop-unroll.NumUnrolled: 68
 begin_hunk_0_@_ZN12_GLOBAL__N_112X86AsmParser23matchAndEmitInstructionEN4llvm5SMLocERjRNS1_15SmallVectorImplISt10unique_ptrINS1_18MCParsedAsmOperandESt14default_deleteIS6_EEEERNS1_10MCStreamerERmb:bb.a
 
 _ZN4llvm9StringRefC2EPKc.exit.i:                  ; preds = %bb.h, %_ZN4llvm12StringSwitchIPKcS2_E4CaseENS_13StringLiteralES2_.exit65.thread.i
@@ -204,6 +204,7 @@ bb.w:                                             ; preds = %.lr.ph.i
   %i.fi = load ptr, ptr %i.fh, align 8, !tbaa !35
   %i.fj = getelementptr inbounds nuw i8, ptr %i.eu, i64 120 ; 2 uses
   %i.fk = load i32, ptr %i.fj, align 8, !tbaa !35
+  %.fr360389.i = freeze i32 %i.fk
   br label %.loopexit.i
 
 _ZN4llvm9StringRefC2EPKc.exit.i34:                ; preds = %.lr.ph.i
@@ -211,10 +212,11 @@ _ZN4llvm9StringRefC2EPKc.exit.i34:                ; preds = %.lr.ph.i
   %i.fm = getelementptr inbounds nuw i8, ptr %i.eu, i64 112 ; 5 uses
   %i.fn = load ptr, ptr %i.fm, align 8, !tbaa !35 ; 10 uses
   %i.fo = getelementptr inbounds nuw i8, ptr %i.eu, i64 120 ; 5 uses
-  %i.fp = load i32, ptr %i.fo, align 8, !tbaa !35 ; 3 uses
-  switch i32 %i.fp, label %.loopexit.i [
-    i32 4, label %_ZN4llvmeqENS_9StringRefES0_.exit.i
+  %i.fp = load i32, ptr %i.fo, align 8, !tbaa !35
+  %.fr360.i = freeze i32 %i.fp                    ; 3 uses
+  switch i32 %.fr360.i, label %.loopexit.i [
     i32 3, label %_ZN4llvmeqENS_9StringRefES0_.exit.1.i
+    i32 4, label %_ZN4llvmeqENS_9StringRefES0_.exit.i
   ]
 
 _ZN4llvmeqENS_9StringRefES0_.exit.i:              ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i34
@@ -283,14 +285,14 @@ _ZN4llvmeqENS_9StringRefES0_.exit.3.i:            ; preds = %_ZN4llvmeqENS_9Stri
   %i.ha = icmp eq i32 %i.gz, 0
   br i1 %i.ha, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread.i, label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.3.i, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i, %_ZN4llvm9StringRefC2EPKc.exit.i34, %._crit_edge.thread.i
-  %i.hb = phi i1 [ false, %._crit_edge.thread.i ], [ true, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ true, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 3 uses
-  %i.hc = phi i32 [ %i.fk, %._crit_edge.thread.i ], [ %i.fp, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fp, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ 3, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ 4, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 2 uses
-  %i.hd = phi ptr [ %i.fj, %._crit_edge.thread.i ], [ %i.fo, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fo, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fo, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ %i.fo, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 2 uses
-  %i.he = phi ptr [ %i.fi, %._crit_edge.thread.i ], [ %i.fn, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fn, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fn, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ %i.fn, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 3 uses
-  %i.hf = phi ptr [ %i.fh, %._crit_edge.thread.i ], [ %i.fm, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fm, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fm, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ %i.fm, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 2 uses
-  %.2385.i = phi ptr [ null, %._crit_edge.thread.i ], [ %i.ez, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.ez, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.ez, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ %i.ez, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 8 uses
-  %i.hg = phi ptr [ %i.et, %._crit_edge.thread.i ], [ %.pre.i, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.et, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.et, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ], [ %i.et, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ] ; 2 uses
+.loopexit.i:                                      ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i34, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i, %._crit_edge.thread.i
+  %i.hb = phi i1 [ true, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ false, %._crit_edge.thread.i ], [ true, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ true, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 3 uses
+  %i.hc = phi i32 [ %.fr360.i, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %.fr360389.i, %._crit_edge.thread.i ], [ %.fr360.i, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ 4, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ 3, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 2 uses
+  %i.hd = phi ptr [ %i.fo, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fj, %._crit_edge.thread.i ], [ %i.fo, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fo, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ %i.fo, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 2 uses
+  %i.he = phi ptr [ %i.fn, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fi, %._crit_edge.thread.i ], [ %i.fn, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fn, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ %i.fn, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 3 uses
+  %i.hf = phi ptr [ %i.fm, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.fh, %._crit_edge.thread.i ], [ %i.fm, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.fm, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ %i.fm, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 2 uses
+  %.2385.i = phi ptr [ %i.ez, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ null, %._crit_edge.thread.i ], [ %i.ez, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.ez, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ %i.ez, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 8 uses
+  %i.hg = phi ptr [ %i.et, %_ZN4llvm9StringRefC2EPKc.exit.i34 ], [ %i.et, %._crit_edge.thread.i ], [ %.pre.i, %_ZN12_GLOBAL__N_112X86AsmParser15getPointerWidthEv.exit.i ], [ %i.et, %_ZN4llvmeqENS_9StringRefES0_.exit.2.i ], [ %i.et, %_ZN4llvmeqENS_9StringRefES0_.exit.3.i ] ; 2 uses
   %i.hh = zext i32 %i.hc to i64                   ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #22
   %i.hi = getelementptr inbounds nuw i8, ptr %28, i64 16 ; 2 uses

@@ -204,7 +204,7 @@ _ZN4llvm9StringRefC2EPKc.exit.4:                  ; preds = %_ZN4llvm9StringRefC
     i64 1, label %_ZNK4llvm9StringRef11starts_withES0_.exit.thread30.8
   ]
 
-_ZNK4llvm9StringRef11starts_withES0_.exit.4:      ; preds = %_ZN4llvm9StringRefC2EPKc.exit.4, %_ZNK4llvm9StringRef11starts_withES0_.exit.3, %_ZN4llvm9StringRefC2EPKc.exit.3
+_ZNK4llvm9StringRef11starts_withES0_.exit.4:      ; preds = %_ZN4llvm9StringRefC2EPKc.exit.4, %_ZN4llvm9StringRefC2EPKc.exit.3, %_ZNK4llvm9StringRef11starts_withES0_.exit.3
   %i.ad = load i16, ptr %i.m, align 1
   %i.ae = xor i16 %i.ad, 22616
   %i.af = getelementptr i8, ptr %i.m, i64 2
@@ -259,7 +259,7 @@ _ZNK4llvm9StringRef11starts_withES0_.exit.thread30.8: ; preds = %_ZN4llvm9String
   br label %.thread31
 
 .thread31:                                        ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit.thread30.8, %_ZNK4llvm9StringRef11starts_withES0_.exit.8, %_ZNK4llvm9StringRef11starts_withES0_.exit.7, %_ZNK4llvm9StringRef11starts_withES0_.exit.6, %_ZNK4llvm9StringRef11starts_withES0_.exit.5, %_ZNK4llvm9StringRef11starts_withES0_.exit.4, %_ZNK4llvm9StringRef11starts_withES0_.exit.3, %_ZNK4llvm9StringRef11starts_withES0_.exit.2, %_ZNK4llvm9StringRef11starts_withES0_.exit.1, %_ZNK4llvm9StringRef11starts_withES0_.exit
-  %.not.not.lcssa = phi i1 [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.4 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.6 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.thread30.8 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.3 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.2 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.1 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.8 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.7 ], [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.5 ]
+  %.not.not.lcssa = phi i1 [ false, %_ZNK4llvm9StringRef11starts_withES0_.exit.thread30.8 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.7 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.6 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.1 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.8 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.5 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.2 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.3 ], [ true, %_ZNK4llvm9StringRef11starts_withES0_.exit.4 ]
   %i.bj = load atomic i8, ptr @_ZGVZN5clang6formatL16mayReflowContentEN4llvm9StringRefEE19kNumberedListRegexp acquire, align 8
   %i.bk = icmp eq i8 %i.bj, 0
   br i1 %i.bk, label %bb.a, label %bb.c, !prof !204
@@ -276,7 +276,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a, %.thread31
-  br i1 %.not.not.lcssa, label %bb.d, label %.thread32
+  br i1 %.not.not.lcssa, label %.thread32, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %.sroa.0.0.copyload = load ptr, ptr %3, align 8, !tbaa !141

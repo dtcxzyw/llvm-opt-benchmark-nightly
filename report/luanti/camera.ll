@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.3: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #25
   ret void
 
-.loopexit.split-lp:                               ; preds = %.noexc.i, %.noexc.i.3
+.loopexit.split-lp:                               ; preds = %.noexc.i.3, %.noexc.i
   %lpad.loopexit = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit27

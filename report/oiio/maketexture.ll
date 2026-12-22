@@ -205,11 +205,6 @@ _ZNK11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEcvNSt7__cxx1112bas
 bb.p:                                             ; preds = %_ZNK11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEcvNSt7__cxx1112basic_stringIcS3_SaIcEEEEv.exit
   br i1 %i.bf, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit, label %.loopexit
 
-16:                                               ; preds = %.noexc.i.i
-  %17 = landingpad { ptr, i32 }
-          cleanup
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64
-
 _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit: ; preds = %bb.p
   %i.bg = load ptr, ptr %3, align 8, !tbaa !422
   store ptr %i.bg, ptr %9, align 8, !tbaa !422
@@ -219,6 +214,11 @@ _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit: ; pred
   store i64 12, ptr %i.o, align 8, !tbaa !423
   %i.bi = invoke noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil11starts_withENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %9, ptr noundef nonnull dead_on_return %10)
           to label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit.1 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+16:                                               ; preds = %.noexc.i.i
+  %17 = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64
 
 _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit.1: ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit
   %i.bj = load ptr, ptr %3, align 8, !tbaa !422
@@ -311,16 +311,6 @@ _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit.9: ; pr
           to label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit43 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit43: ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit.9
-  %18 = or i1 %i.bl, %i.bi
-  %19 = or i1 %i.bo, %18
-  %20 = or i1 %i.br, %19
-  %21 = or i1 %i.bu, %20
-  %22 = or i1 %i.bx, %21
-  %23 = or i1 %i.ca, %22
-  %24 = or i1 %i.cd, %23
-  %25 = or i1 %i.cg, %24
-  %26 = select i1 %i.cj, i1 true, i1 %25
-  %spec.select.9 = select i1 %26, i32 2, i32 %.02495
   %i.ck = load ptr, ptr %3, align 8, !tbaa !422
   store ptr %i.ck, ptr %11, align 8, !tbaa !422
   %i.cl = load i64, ptr %i.h, align 8, !tbaa !423
@@ -371,6 +361,16 @@ _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit43.4: ; 
           to label %.loopexit.loopexit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .loopexit.loopexit:                               ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit43.4
+  %18 = or i1 %i.bl, %i.bi
+  %19 = or i1 %i.bo, %18
+  %20 = or i1 %i.br, %19
+  %21 = or i1 %i.bu, %20
+  %22 = or i1 %i.bx, %21
+  %23 = or i1 %i.ca, %22
+  %24 = or i1 %i.cd, %23
+  %25 = or i1 %i.cg, %24
+  %26 = select i1 %i.cj, i1 true, i1 %25
+  %spec.select.9 = select i1 %26, i32 2, i32 %.02495
   %i.cz = or i1 %i.cp, %i.cm
   %i.da = or i1 %i.cs, %i.cz
   %i.db = or i1 %i.cv, %i.da

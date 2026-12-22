@@ -205,7 +205,6 @@ $_ZTVN4llvm2cl11OptionValueIbEE = comdat any
 @.str.151 = private unnamed_addr constant [6 x i8] c"vcx3a\00", align 1
 @constinit.152 = private unnamed_addr constant [6 x ptr] [ptr @.str.146, ptr @.str.147, ptr @.str.148, ptr @.str.149, ptr @.str.150, ptr @.str.151], align 8
 @.str.153 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
-@.str.154 = private unnamed_addr constant [50 x i8] c"basic_string: construction from null is not valid\00", align 1
 @.str.171 = private unnamed_addr constant [3 x i8] c"sb\00", align 1
 @.str.184 = private unnamed_addr constant [10 x i8] c"apsr_nzcv\00", align 1
 @.str.190 = private unnamed_addr constant [46 x i8] c"conditional execution not supported in Thumb1\00", align 1
@@ -608,7 +607,7 @@ bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, i8 0, i64 16, i1 false), !tbaa !60
   store i32 8, ptr %i.ac, align 8, !tbaa !531
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 380 ; 4 uses
-  br label %7
+  br label %_ZN4llvm9StringRefC2EPKc.exit.i.i
 
 .preheader.i.i:                                   ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i
   %i.ae = getelementptr inbounds nuw i8, ptr %i.c, i64 404 ; 6 uses
@@ -620,23 +619,15 @@ bb.a:
   %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 5 uses
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  br label %11
+  br label %_ZN4llvm9StringRefC2EPKc.exit30.i.i
 
-7:                                                ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i, %bb.a
-  %.0.idx16.i.i = phi i64 [ 0, %bb.a ], [ %.0.add.i.i, %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i ] ; 2 uses
-  %.0.ptr.i.i = getelementptr inbounds nuw i8, ptr @constinit, i64 %.0.idx16.i.i
-  %8 = load ptr, ptr %.0.ptr.i.i, align 8, !tbaa !81 ; 5 uses
-  %.not.i.i.i = icmp eq ptr %8, null
-  br i1 %.not.i.i.i, label %_ZN4llvm9StringRefC2EPKc.exit.i.i, label %9
-
-9:                                                ; preds = %7
-  %10 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #29
-  br label %_ZN4llvm9StringRefC2EPKc.exit.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i:                ; preds = %9, %7
-  %.sroa.0.0.i.i.i = phi i64 [ %10, %9 ], [ 0, %7 ] ; 7 uses
-  %i.an = tail call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr %8, i64 %.sroa.0.0.i.i.i) #29
-  %i.ao = tail call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr %8, i64 %.sroa.0.0.i.i.i, i32 noundef %i.an) #29 ; 2 uses
+_ZN4llvm9StringRefC2EPKc.exit.i.i:                ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i, %bb.a
+  %.sroa.0.0.i.i.i = phi i64 [ 0, %bb.a ], [ %.0.add.i.i, %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i ] ; 2 uses
+  %.0.ptr.i.i = getelementptr inbounds nuw i8, ptr @constinit, i64 %.sroa.0.0.i.i.i
+  %7 = load ptr, ptr %.0.ptr.i.i, align 8, !tbaa !81 ; 4 uses
+  %8 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #29 ; 7 uses
+  %i.an = tail call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr nonnull %7, i64 %8) #29
+  %i.ao = tail call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr nonnull %7, i64 %8, i32 noundef %i.an) #29 ; 2 uses
   %i.ap = load ptr, ptr %i.z, align 8, !tbaa !116
   %i.aq = zext i32 %i.ao to i64
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.ap, i64 %i.aq ; 2 uses
@@ -645,20 +636,20 @@ _ZN4llvm9StringRefC2EPKc.exit.i.i:                ; preds = %9, %7
   br i1 %.not.i.i.i.i.i, label %bb.b, label %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i
 
 bb.b:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i
-  %i.at = add i64 %.sroa.0.0.i.i.i, 9
+  %i.at = add i64 %8, 9
   %i.au = tail call noalias noundef nonnull ptr @_ZN4llvm15allocate_bufferEmm(i64 noundef %i.at, i64 noundef 8) #29 ; 3 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 8 ; 2 uses
-  %.not.i.i.i.i.i.i.i = icmp eq i64 %.sroa.0.0.i.i.i, 0
+  %.not.i.i.i.i.i.i.i = icmp eq i64 %8, 0
   br i1 %.not.i.i.i.i.i.i.i, label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i.i.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.av, ptr align 1 %8, i64 %.sroa.0.0.i.i.i, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.av, ptr nonnull align 1 %7, i64 %8, i1 false)
   br label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i.i.i
 
 _ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i.i.i: ; preds = %bb.c, %bb.b
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 %.sroa.0.0.i.i.i
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 %8
   store i8 0, ptr %i.aw, align 1, !tbaa !60
-  store i64 %.sroa.0.0.i.i.i, ptr %i.au, align 8, !tbaa !120
+  store i64 %8, ptr %i.au, align 8, !tbaa !120
   store ptr %i.au, ptr %i.ar, align 8, !tbaa !118
   %i.ax = load i32, ptr %i.ad, align 4, !tbaa !121
   %i.ay = add i32 %i.ax, 1
@@ -667,25 +658,17 @@ _ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJE
   br label %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i
 
 _ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit.i.i: ; preds = %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i.i.i, %_ZN4llvm9StringRefC2EPKc.exit.i.i
-  %.0.add.i.i = add nuw nsw i64 %.0.idx16.i.i, 8  ; 2 uses
+  %.0.add.i.i = add nuw nsw i64 %.sroa.0.0.i.i.i, 8 ; 2 uses
   %.not.i.i = icmp eq i64 %.0.add.i.i, 96
-  br i1 %.not.i.i, label %.preheader.i.i, label %7
+  br i1 %.not.i.i, label %.preheader.i.i, label %_ZN4llvm9StringRefC2EPKc.exit.i.i
 
-11:                                               ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i, %.preheader.i.i
-  %.026.idx17.i.i = phi i64 [ 0, %.preheader.i.i ], [ %.026.add.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i ] ; 2 uses
-  %.026.ptr.i.i = getelementptr inbounds nuw i8, ptr @constinit.152, i64 %.026.idx17.i.i
-  %12 = load ptr, ptr %.026.ptr.i.i, align 8, !tbaa !81 ; 12 uses
-  %.not.i28.i.i = icmp eq ptr %12, null           ; 2 uses
-  br i1 %.not.i28.i.i, label %_ZN4llvm9StringRefC2EPKc.exit30.i.i, label %13
-
-13:                                               ; preds = %11
-  %14 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %12) #29
-  br label %_ZN4llvm9StringRefC2EPKc.exit30.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit30.i.i:              ; preds = %13, %11
-  %.sroa.0.0.i29.i.i = phi i64 [ %14, %13 ], [ 0, %11 ] ; 22 uses
-  %i.ba = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr %12, i64 %.sroa.0.0.i29.i.i) #29
-  %i.bb = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr %12, i64 %.sroa.0.0.i29.i.i, i32 noundef %i.ba) #29 ; 2 uses
+_ZN4llvm9StringRefC2EPKc.exit30.i.i:              ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i, %.preheader.i.i
+  %.sroa.0.0.i29.i.i = phi i64 [ 0, %.preheader.i.i ], [ %.026.add.i.i, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i ] ; 2 uses
+  %.026.ptr.i.i = getelementptr inbounds nuw i8, ptr @constinit.152, i64 %.sroa.0.0.i29.i.i
+  %9 = load ptr, ptr %.026.ptr.i.i, align 8, !tbaa !81 ; 11 uses
+  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %9) #29 ; 21 uses
+  %i.ba = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr nonnull %9, i64 %10) #29
+  %i.bb = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(48) %i.z, ptr nonnull %9, i64 %10, i32 noundef %i.ba) #29 ; 2 uses
   %i.bc = load ptr, ptr %i.z, align 8, !tbaa !116
   %i.bd = zext i32 %i.bb to i64
   %i.be = getelementptr inbounds nuw [8 x i8], ptr %i.bc, i64 %i.bd ; 2 uses
@@ -694,20 +677,20 @@ _ZN4llvm9StringRefC2EPKc.exit30.i.i:              ; preds = %13, %11
   br i1 %.not.i.i.i31.i.i, label %bb.d, label %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit38.i.i
 
 bb.d:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit30.i.i
-  %i.bg = add i64 %.sroa.0.0.i29.i.i, 9
+  %i.bg = add i64 %10, 9
   %i.bh = call noalias noundef nonnull ptr @_ZN4llvm15allocate_bufferEmm(i64 noundef %i.bg, i64 noundef 8) #29 ; 3 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.bh, i64 8 ; 2 uses
-  %.not.i.i.i.i.i36.i.i = icmp eq i64 %.sroa.0.0.i29.i.i, 0
+  %.not.i.i.i.i.i36.i.i = icmp eq i64 %10, 0
   br i1 %.not.i.i.i.i.i36.i.i, label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i37.i.i, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bi, ptr align 1 %12, i64 %.sroa.0.0.i29.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bi, ptr nonnull align 1 %9, i64 %10, i1 false)
   br label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i37.i.i
 
 _ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i37.i.i: ; preds = %bb.e, %bb.d
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 %.sroa.0.0.i29.i.i
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 %10
   store i8 0, ptr %i.bj, align 1, !tbaa !60
-  store i64 %.sroa.0.0.i29.i.i, ptr %i.bh, align 8, !tbaa !120
+  store i64 %10, ptr %i.bh, align 8, !tbaa !120
   store ptr %i.bh, ptr %i.be, align 8, !tbaa !118
   %i.bk = load i32, ptr %i.ad, align 4, !tbaa !121
   %i.bl = add i32 %i.bk, 1
@@ -716,8 +699,8 @@ _ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJE
   br label %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit38.i.i
 
 _ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit38.i.i: ; preds = %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i37.i.i, %_ZN4llvm9StringRefC2EPKc.exit30.i.i
-  %i.bn = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr %12, i64 %.sroa.0.0.i29.i.i) #29
-  %i.bo = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, ptr %12, i64 %.sroa.0.0.i29.i.i, i32 noundef %i.bn) #29 ; 2 uses
+  %i.bn = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr nonnull %9, i64 %10) #29
+  %i.bo = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(20) %i.ab, ptr nonnull %9, i64 %10, i32 noundef %i.bn) #29 ; 2 uses
   %i.bp = load ptr, ptr %i.ab, align 8, !tbaa !116
   %i.bq = zext i32 %i.bo to i64
   %i.br = getelementptr inbounds nuw [8 x i8], ptr %i.bp, i64 %i.bq ; 2 uses
@@ -726,20 +709,20 @@ _ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit38.i.i: ; pr
   br i1 %.not.i.i.i39.i.i, label %bb.f, label %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i
 
 bb.f:                                             ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit38.i.i
-  %i.bt = add i64 %.sroa.0.0.i29.i.i, 9
+  %i.bt = add i64 %10, 9
   %i.bu = call noalias noundef nonnull ptr @_ZN4llvm15allocate_bufferEmm(i64 noundef %i.bt, i64 noundef 8) #29 ; 3 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bu, i64 8 ; 2 uses
-  %.not.i.i.i.i.i44.i.i = icmp eq i64 %.sroa.0.0.i29.i.i, 0
+  %.not.i.i.i.i.i44.i.i = icmp eq i64 %10, 0
   br i1 %.not.i.i.i.i.i44.i.i, label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i45.i.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bv, ptr align 1 %12, i64 %.sroa.0.0.i29.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bv, ptr nonnull align 1 %9, i64 %10, i1 false)
   br label %_ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i45.i.i
 
 _ZN4llvm14StringMapEntryINS_17EmptyStringSetTagEE6createINS_15MallocAllocatorEJEEEPS2_NS_9StringRefERT_DpOT0_.exit.i.i.i45.i.i: ; preds = %bb.g, %bb.f
-  %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 %.sroa.0.0.i29.i.i
+  %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 %10
   store i8 0, ptr %i.bw, align 1, !tbaa !60
-  store i64 %.sroa.0.0.i29.i.i, ptr %i.bu, align 8, !tbaa !120
+  store i64 %10, ptr %i.bu, align 8, !tbaa !120
   store ptr %i.bu, ptr %i.br, align 8, !tbaa !118
   %i.bx = load i32, ptr %i.ae, align 4, !tbaa !121
   %i.by = add i32 %i.bx, 1
@@ -751,41 +734,32 @@ _ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i: ; pr
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #29
   store ptr %i.af, ptr %4, align 8, !tbaa !56
-  %15 = icmp ne i64 %.sroa.0.0.i29.i.i, 0
-  %or.cond.i.i.i.i.i = and i1 %.not.i28.i.i, %15
-  br i1 %or.cond.i.i.i.i.i, label %16, label %17
-
-16:                                               ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i
-  call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.154) #32
-  unreachable
-
-17:                                               ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #29
-  store i64 %.sroa.0.0.i29.i.i, ptr %i.b, align 8, !tbaa !59
-  %18 = icmp ugt i64 %.sroa.0.0.i29.i.i, 15       ; 2 uses
-  br i1 %18, label %bb.h, label %._crit_edge.i.i.i.i.i.i
+  store i64 %10, ptr %i.b, align 8, !tbaa !59
+  %11 = icmp ugt i64 %10, 15                      ; 2 uses
+  br i1 %11, label %bb.h, label %._crit_edge.i.i.i.i.i.i
 
-bb.h:                                             ; preds = %17
+bb.h:                                             ; preds = %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i
   %i.ca = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef 0) #29 ; 2 uses
   store ptr %i.ca, ptr %4, align 8, !tbaa !57
   %i.cb = load i64, ptr %i.b, align 8, !tbaa !59
   store i64 %i.cb, ptr %i.af, align 8, !tbaa !60
   br label %._crit_edge.i.i.i.i.i.i
 
-._crit_edge.i.i.i.i.i.i:                          ; preds = %bb.h, %17
-  %i.cc = phi ptr [ %i.ca, %bb.h ], [ %i.af, %17 ] ; 2 uses
-  switch i64 %.sroa.0.0.i29.i.i, label %bb.j [
+._crit_edge.i.i.i.i.i.i:                          ; preds = %bb.h, %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i
+  %i.cc = phi ptr [ %i.ca, %bb.h ], [ %i.af, %_ZN4llvm9StringSetINS_15MallocAllocatorEE6insertENS_9StringRefE.exit46.i.i ] ; 2 uses
+  switch i64 %10, label %bb.j [
     i64 1, label %bb.i
     i64 0, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit.i.i
   ]
 
 bb.i:                                             ; preds = %._crit_edge.i.i.i.i.i.i
-  %i.cd = load i8, ptr %12, align 1, !tbaa !60
+  %i.cd = load i8, ptr %9, align 1, !tbaa !60
   store i8 %i.cd, ptr %i.cc, align 1, !tbaa !60
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit.i.i
 
 bb.j:                                             ; preds = %._crit_edge.i.i.i.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cc, ptr align 1 %12, i64 %.sroa.0.0.i29.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cc, ptr nonnull align 1 %9, i64 %10, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit.i.i: ; preds = %bb.j, %bb.i, %._crit_edge.i.i.i.i.i.i
@@ -898,8 +872,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #29
   store ptr %i.aj, ptr %6, align 8, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
-  store i64 %.sroa.0.0.i29.i.i, ptr %i.a, align 8, !tbaa !59
-  br i1 %18, label %bb.o, label %._crit_edge.i.i.i.i60.i.i
+  store i64 %10, ptr %i.a, align 8, !tbaa !59
+  br i1 %11, label %bb.o, label %._crit_edge.i.i.i.i60.i.i
 
 bb.o:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i57.i.i
   %i.dr = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) #29 ; 2 uses
@@ -910,18 +884,18 @@ bb.o:                                             ; preds = %_ZNKSt7__cxx1112bas
 
 ._crit_edge.i.i.i.i60.i.i:                        ; preds = %bb.o, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i57.i.i
   %i.dt = phi ptr [ %i.dr, %bb.o ], [ %i.aj, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i57.i.i ] ; 2 uses
-  switch i64 %.sroa.0.0.i29.i.i, label %bb.q [
+  switch i64 %10, label %bb.q [
     i64 1, label %bb.p
     i64 0, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit61.i.i
   ]
 
 bb.p:                                             ; preds = %._crit_edge.i.i.i.i60.i.i
-  %i.du = load i8, ptr %12, align 1, !tbaa !60
+  %i.du = load i8, ptr %9, align 1, !tbaa !60
   store i8 %i.du, ptr %i.dt, align 1, !tbaa !60
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit61.i.i
 
 bb.q:                                             ; preds = %._crit_edge.i.i.i.i60.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.dt, ptr align 1 %12, i64 %.sroa.0.0.i29.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.dt, ptr nonnull align 1 %9, i64 %10, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit61.i.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IN4llvm9StringRefEvEERKT_RKS3_.exit61.i.i: ; preds = %bb.q, %bb.p, %._crit_edge.i.i.i.i60.i.i
@@ -1030,9 +1004,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit77.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i78.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #29
-  %.026.add.i.i = add nuw nsw i64 %.026.idx17.i.i, 8 ; 2 uses
+  %.026.add.i.i = add nuw nsw i64 %.sroa.0.0.i29.i.i, 8 ; 2 uses
   %.not27.i.i = icmp eq i64 %.026.add.i.i, 48
-  br i1 %.not27.i.i, label %_ZN12_GLOBAL__N_115ARMMnemonicSetsC2ERKN4llvm15MCSubtargetInfoE.exit.i, label %11
+  br i1 %.not27.i.i, label %_ZN12_GLOBAL__N_115ARMMnemonicSetsC2ERKN4llvm15MCSubtargetInfoE.exit.i, label %_ZN4llvm9StringRefC2EPKc.exit30.i.i
 
 _ZN12_GLOBAL__N_115ARMMnemonicSetsC2ERKN4llvm15MCSubtargetInfoE.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit80.i.i
   %i.fi = getelementptr inbounds nuw i8, ptr %i.c, i64 416
@@ -1434,9 +1408,6 @@ declare noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_st
 
 ; Function Attrs: noreturn
 declare void @_ZSt20__throw_length_errorPKc(ptr noundef) local_unnamed_addr #15
-
-; Function Attrs: noreturn
-declare void @_ZSt19__throw_logic_errorPKc(ptr noundef) local_unnamed_addr #15
 
 ; Function Attrs: nounwind
 declare void @_ZN4llvm17MCTargetAsmParserD2Ev(ptr noundef nonnull align 8 dead_on_return(104) dereferenceable(104)) unnamed_addr #16
@@ -1840,18 +1811,14 @@ _ZNK4llvm9StringRef11starts_withES0_.exit51.thread.preheader: ; preds = %bb.b, %
 
 _ZNK4llvm9StringRef11starts_withES0_.exit51.thread: ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread.preheader, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i"
   %.0110.i.i.i.i.i.i = phi i64 [ %i.dn, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i" ], [ 28, %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread.preheader ] ; 2 uses
-  %.029109.i.i.i.i.i.idx.i = phi i64 [ %.029109.i.i.i.i.i.add3.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i" ], [ 0, %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread.preheader ] ; 8 uses
+  %.029109.i.i.i.i.i.idx.i = phi i64 [ %.029109.i.i.i.i.i.add3.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i" ], [ 0, %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread.preheader ] ; 7 uses
   %.029109.i.i.i.i.i.ptr.i = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES2_.predicable_prefixes, i64 %.029109.i.i.i.i.i.idx.i
-  %.029.val39.i.i.i.i.i.i = load ptr, ptr %.029109.i.i.i.i.i.ptr.i, align 16, !tbaa !81 ; 3 uses
-  %.not.i.i.i.i.i.i.i.i.i = icmp eq ptr %.029.val39.i.i.i.i.i.i, null
-  br i1 %.not.i.i.i.i.i.i.i.i.i, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %_ZN4llvm9StringRefC2EPKc.exit.i.i.i.i.i.i.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i.i.i.i.i.i.i:    ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread
+  %.029.val39.i.i.i.i.i.i = load ptr, ptr %.029109.i.i.i.i.i.ptr.i, align 16, !tbaa !81 ; 2 uses
   %5 = tail call noundef i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.029.val39.i.i.i.i.i.i) #29 ; 3 uses
   %.not.i2.i.i.i.i.i.i.i.i = icmp ult i64 %2, %5
   br i1 %.not.i2.i.i.i.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i", label %bb.j
 
-bb.j:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i.i.i.i.i.i.i
+bb.j:                                             ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread
   %i.df = icmp eq i64 %5, 0
   br i1 %i.df, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i"
 
@@ -1860,19 +1827,15 @@ bb.j:                                             ; preds = %_ZN4llvm9StringRefC
   %i.dg = icmp eq i32 %bcmp.i.i.i.i.i.i.i.i.i, 0
   br i1 %i.dg, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i"
 
-"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i", %_ZN4llvm9StringRefC2EPKc.exit.i.i.i.i.i.i.i.i
-  %.029109.i.i.i.i.i.add1.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 8 ; 4 uses
+"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i", %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread
+  %.029109.i.i.i.i.i.add1.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 8 ; 3 uses
   %.ptr4.i = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES2_.predicable_prefixes, i64 %.029109.i.i.i.i.i.add1.i
-  %.val37.i.i.i.i.i.i = load ptr, ptr %.ptr4.i, align 8, !tbaa !81 ; 3 uses
-  %.not.i.i.i40.i.i.i.i.i.i = icmp eq ptr %.val37.i.i.i.i.i.i, null
-  br i1 %.not.i.i.i40.i.i.i.i.i.i, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %_ZN4llvm9StringRefC2EPKc.exit.i.i41.i.i.i.i.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i41.i.i.i.i.i.i:  ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i"
+  %.val37.i.i.i.i.i.i = load ptr, ptr %.ptr4.i, align 8, !tbaa !81 ; 2 uses
   %6 = tail call noundef i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.val37.i.i.i.i.i.i) #29 ; 3 uses
   %.not.i2.i.i42.i.i.i.i.i.i = icmp ult i64 %2, %6
   br i1 %.not.i2.i.i42.i.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i", label %bb.k
 
-bb.k:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i41.i.i.i.i.i.i
+bb.k:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i"
   %i.dh = icmp eq i64 %6, 0
   br i1 %i.dh, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i"
 
@@ -1881,19 +1844,15 @@ bb.k:                                             ; preds = %_ZN4llvm9StringRefC
   %i.di = icmp eq i32 %bcmp.i.i.i43.i.i.i.i.i.i, 0
   br i1 %i.di, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i"
 
-"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i", %_ZN4llvm9StringRefC2EPKc.exit.i.i41.i.i.i.i.i.i
-  %.029109.i.i.i.i.i.add2.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 16 ; 4 uses
+"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i"
+  %.029109.i.i.i.i.i.add2.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 16 ; 3 uses
   %.ptr6.i = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES2_.predicable_prefixes, i64 %.029109.i.i.i.i.i.add2.i
-  %.val35.i.i.i.i.i.i = load ptr, ptr %.ptr6.i, align 16, !tbaa !81 ; 3 uses
-  %.not.i.i.i45.i.i.i.i.i.i = icmp eq ptr %.val35.i.i.i.i.i.i, null
-  br i1 %.not.i.i.i45.i.i.i.i.i.i, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %_ZN4llvm9StringRefC2EPKc.exit.i.i46.i.i.i.i.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i46.i.i.i.i.i.i:  ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i"
+  %.val35.i.i.i.i.i.i = load ptr, ptr %.ptr6.i, align 16, !tbaa !81 ; 2 uses
   %7 = tail call noundef i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.val35.i.i.i.i.i.i) #29 ; 3 uses
   %.not.i2.i.i47.i.i.i.i.i.i = icmp ult i64 %2, %7
   br i1 %.not.i2.i.i47.i.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i", label %bb.l
 
-bb.l:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i46.i.i.i.i.i.i
+bb.l:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i"
   %i.dj = icmp eq i64 %7, 0
   br i1 %i.dj, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i"
 
@@ -1902,19 +1861,15 @@ bb.l:                                             ; preds = %_ZN4llvm9StringRefC
   %i.dk = icmp eq i32 %bcmp.i.i.i48.i.i.i.i.i.i, 0
   br i1 %i.dk, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i"
 
-"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i", %_ZN4llvm9StringRefC2EPKc.exit.i.i46.i.i.i.i.i.i
-  %.029109.i.i.i.i.i.add.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 24 ; 4 uses
+"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i"
+  %.029109.i.i.i.i.i.add.i = or disjoint i64 %.029109.i.i.i.i.i.idx.i, 24 ; 3 uses
   %.ptr.i = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES2_.predicable_prefixes, i64 %.029109.i.i.i.i.i.add.i
-  %.val33.i.i.i.i.i.i = load ptr, ptr %.ptr.i, align 8, !tbaa !81 ; 3 uses
-  %.not.i.i.i50.i.i.i.i.i.i = icmp eq ptr %.val33.i.i.i.i.i.i, null
-  br i1 %.not.i.i.i50.i.i.i.i.i.i, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %_ZN4llvm9StringRefC2EPKc.exit.i.i51.i.i.i.i.i.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i.i51.i.i.i.i.i.i:  ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i"
+  %.val33.i.i.i.i.i.i = load ptr, ptr %.ptr.i, align 8, !tbaa !81 ; 2 uses
   %8 = tail call noundef i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.val33.i.i.i.i.i.i) #29 ; 3 uses
   %.not.i2.i.i52.i.i.i.i.i.i = icmp ult i64 %2, %8
   br i1 %.not.i2.i.i52.i.i.i.i.i.i, label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i", label %bb.m
 
-bb.m:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i.i51.i.i.i.i.i.i
+bb.m:                                             ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i"
   %i.dl = icmp eq i64 %8, 0
   br i1 %i.dl, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i"
 
@@ -1923,14 +1878,14 @@ bb.m:                                             ; preds = %_ZN4llvm9StringRefC
   %i.dm = icmp eq i32 %bcmp.i.i.i53.i.i.i.i.i.i, 0
   br i1 %i.dm, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", label %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i"
 
-"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i", %_ZN4llvm9StringRefC2EPKc.exit.i.i51.i.i.i.i.i.i
+"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i": ; preds = %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i"
   %.029109.i.i.i.i.i.add3.i = add nuw nsw i64 %.029109.i.i.i.i.i.idx.i, 32
   %i.dn = add nsw i64 %.0110.i.i.i.i.i.i, -1
   %i.do = icmp samesign ugt i64 %.0110.i.i.i.i.i.i, 1
   br i1 %i.do, label %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread, label %"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit", !llvm.loop !751
 
-"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit": ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread, %bb.j, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i", %bb.k, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i", %bb.l, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i", %bb.m, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i"
-  %.028.i.i.i.i.i.idx.i = phi i64 [ %.029109.i.i.i.i.i.add2.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add2.i, %bb.l ], [ %.029109.i.i.i.i.i.add1.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.thread70.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add.i, %bb.m ], [ %.029109.i.i.i.i.i.idx.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add1.i, %bb.k ], [ %.029109.i.i.i.i.i.add2.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.thread71.i.i.i.i.i.i" ], [ 896, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add1.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.idx.i, %_ZNK4llvm9StringRef11starts_withES0_.exit51.thread ], [ %.029109.i.i.i.i.i.idx.i, %bb.j ], [ %.029109.i.i.i.i.i.add.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.thread72.i.i.i.i.i.i" ]
+"_ZN4llvm6any_ofIRA112_PKcZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableENS_9StringRefES7_E3$_0EEbOT_T0_.exit": ; preds = %bb.j, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i", %bb.k, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i", %bb.l, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i", %bb.m, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i", %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i"
+  %.028.i.i.i.i.i.idx.i = phi i64 [ %.029109.i.i.i.i.i.add2.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit49.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add2.i, %bb.l ], [ %.029109.i.i.i.i.i.idx.i, %bb.j ], [ %.029109.i.i.i.i.i.add.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add.i, %bb.m ], [ %.029109.i.i.i.i.i.idx.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit.i.i.i.i.i.i" ], [ %.029109.i.i.i.i.i.add1.i, %bb.k ], [ %.029109.i.i.i.i.i.add1.i, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit44.i.i.i.i.i.i" ], [ 896, %"_ZN9__gnu_cxx5__ops10_Iter_predIZN12_GLOBAL__N_112ARMAsmParser23isMnemonicVPTPredicableEN4llvm9StringRefES5_E3$_0EclIPPKcEEbT_.exit54.thread73.i.i.i.i.i.i" ]
   %i.dp = icmp ne i64 %.028.i.i.i.i.i.idx.i, 896
   br label %_ZN4llvmneENS_9StringRefES0_.exit.thread
 

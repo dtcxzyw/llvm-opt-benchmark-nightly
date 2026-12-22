@@ -205,9 +205,9 @@ bb.nv:                                            ; preds = %_ZN7testing7Message
   br label %bb.rd
 
 bb.nw:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit952, %_ZN7testing15AssertionResultD2Ev.exit1099
-  %.0176.idx2749 = phi i64 [ 0, %_ZN7testing15AssertionResultD2Ev.exit952 ], [ %.0176.add, %_ZN7testing15AssertionResultD2Ev.exit1099 ] ; 2 uses
+  %.0176.idx2749 = phi i64 [ 0, %_ZN7testing15AssertionResultD2Ev.exit952 ], [ %.0176.add, %_ZN7testing15AssertionResultD2Ev.exit1099 ] ; 3 uses
   %.0176.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.0176.idx2749
-  %i.aeq = load i32, ptr %.0176.ptr, align 4, !tbaa !95 ; 3 uses
+  %i.aeq = load i32, ptr %.0176.ptr, align 4, !tbaa !95 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %115) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
@@ -293,8 +293,9 @@ bb.ob:                                            ; preds = %_ZNKSt14default_del
   store i32 %i.aeq, ptr %i.c, align 4, !tbaa !95
   call void @llvm.lifetime.start.p0(ptr nonnull %116) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #25
-  %137 = icmp sgt i32 %i.aeq, 1
-  %i.afm = select i1 %137, i32 0, i32 20
+  %137 = add nsw i64 %.0176.idx2749, -24
+  %138 = icmp ult i64 %137, 25
+  %i.afm = select i1 %138, i32 0, i32 20
   store i32 %i.afm, ptr %i.v, align 4, !tbaa !95
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %117) #25

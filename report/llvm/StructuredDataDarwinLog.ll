@@ -204,7 +204,7 @@ declare noundef i64 @_ZNK4llvm9StringRef4findES0_m(ptr noundef nonnull align 8 d
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden noundef i32 @_ZNK19sddarwinlog_private13EnableOptions19MatchAttributeIndexEN4llvm9StringRefE(ptr noundef nonnull align 8 dereferenceable(168) %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 {
 bb.a:
-  %.fr34 = freeze i64 %2                          ; 6 uses
+  %.fr34 = freeze i64 %2
   switch i64 %.fr34, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread23.4 [
     i64 0, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread
     i64 8, label %_ZN4llvmeqENS_9StringRefES0_.exit
@@ -214,28 +214,54 @@ bb.a:
   ]
 
 _ZN4llvmeqENS_9StringRefES0_.exit:                ; preds = %bb.a
-  %bcmp.i = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.98, i64 %.fr34)
-  %i.a = icmp eq i32 %bcmp.i, 0
+  %3 = load i64, ptr %1, align 1
+  %4 = icmp ne i64 %3, 8751735933184009057
+  %5 = zext i1 %4 to i32
+  %i.a = icmp eq i32 %5, 0
   br i1 %i.a, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.2
 
 _ZN4llvmeqENS_9StringRefES0_.exit.1:              ; preds = %bb.a
-  %bcmp.i.1 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.49, i64 %.fr34)
-  %i.b = icmp eq i32 %bcmp.i.1, 0
+  %6 = load i64, ptr %1, align 1
+  %7 = xor i64 %6, 8751735933184009057
+  %8 = getelementptr i8, ptr %1, i64 6
+  %9 = load i64, ptr %8, align 1
+  %10 = xor i64 %9, 7955997317695109492
+  %11 = or i64 %7, %10
+  %12 = icmp ne i64 %11, 0
+  %13 = zext i1 %12 to i32
+  %i.b = icmp eq i32 %13, 0
   br i1 %i.b, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread23.4
 
 _ZN4llvmeqENS_9StringRefES0_.exit.2:              ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit
-  %bcmp.i.2 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.53, i64 %.fr34)
-  %i.c = icmp eq i32 %bcmp.i.2, 0
+  %14 = load i64, ptr %1, align 1
+  %15 = icmp ne i64 %14, 8751179515808735587
+  %16 = zext i1 %15 to i32
+  %i.c = icmp eq i32 %16, 0
   br i1 %i.c, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread23.4
 
 _ZN4llvmeqENS_9StringRefES0_.exit.3:              ; preds = %bb.a
-  %bcmp.i.3 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.56, i64 %.fr34)
-  %i.d = icmp eq i32 %bcmp.i.3, 0
+  %17 = load i32, ptr %1, align 1
+  %18 = xor i32 %17, 1936942445
+  %19 = getelementptr i8, ptr %1, i64 3
+  %20 = load i32, ptr %19, align 1
+  %21 = xor i32 %20, 1701273971
+  %22 = or i32 %18, %21
+  %23 = icmp ne i32 %22, 0
+  %24 = zext i1 %23 to i32
+  %i.d = icmp eq i32 %24, 0
   br i1 %i.d, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread23.4
 
 _ZN4llvmeqENS_9StringRefES0_.exit.4:              ; preds = %bb.a
-  %bcmp.i.4 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.51, i64 %.fr34)
-  %i.e = icmp eq i32 %bcmp.i.4, 0
+  %25 = load i64, ptr %1, align 1
+  %26 = xor i64 %25, 7310595060593227123
+  %27 = getelementptr i8, ptr %1, i64 8
+  %28 = load i8, ptr %27, align 1
+  %29 = zext i8 %28 to i64
+  %30 = xor i64 %29, 109
+  %31 = or i64 %26, %30
+  %32 = icmp ne i64 %31, 0
+  %33 = zext i1 %32 to i32
+  %i.e = icmp eq i32 %33, 0
   br i1 %i.e, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread23.4
 
 _ZN4llvmeqENS_9StringRefES0_.exit.thread23.4:     ; preds = %bb.a, %_ZN4llvmeqENS_9StringRefES0_.exit.2, %_ZN4llvmeqENS_9StringRefES0_.exit.1, %_ZN4llvmeqENS_9StringRefES0_.exit.3, %_ZN4llvmeqENS_9StringRefES0_.exit.4

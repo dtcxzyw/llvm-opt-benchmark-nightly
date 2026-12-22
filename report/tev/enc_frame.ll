@@ -205,18 +205,20 @@ bb.an:                                            ; preds = %.loopexit447
   br label %bb.bf
 
 bb.ao:                                            ; preds = %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit, %.loopexit447
-  %.0297.idx504 = phi i64 [ 0, %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit ], [ %.0297.add, %.loopexit447 ] ; 2 uses
+  %.0297.idx504 = phi i64 [ 0, %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit ], [ %.0297.add, %.loopexit447 ] ; 5 uses
   %.0297.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.124, i64 %.0297.idx504
-  %i.ars = load i32, ptr %.0297.ptr, align 4, !tbaa !296 ; 3 uses
+  %i.ars = load i32, ptr %.0297.ptr, align 4, !tbaa !296
   %i.art = sext i32 %i.ars to i64                 ; 11 uses
   %i.aru = load ptr, ptr %i.gh, align 8, !tbaa !1183
   %i.arv = load ptr, ptr %i.gg, align 8, !tbaa !572
   %i.arw = ptrtoint ptr %i.aru to i64
   %i.arx = ptrtoint ptr %i.arv to i64
   %i.ary = sub i64 %i.arw, %i.arx
-  %i.arz = icmp eq i64 %i.ary, 48
-  %26 = icmp ne i32 %i.ars, 1                     ; 2 uses
-  %or.cond = select i1 %i.arz, i1 %26, i1 false
+  %26 = icmp eq i64 %i.ary, 48
+  %27 = icmp eq i64 %.0297.idx504, 4              ; 2 uses
+  %i.arz = icmp eq i64 %.0297.idx504, 8
+  %28 = or i1 %27, %i.arz
+  %or.cond = and i1 %28, %26
   br i1 %or.cond, label %bb.ap, label %bb.ar
 
 bb.ap:                                            ; preds = %bb.ao
@@ -296,13 +298,13 @@ bb.ar:                                            ; preds = %bb.ao
   br i1 %.not512, label %.loopexit447, label %.lr.ph498
 
 .lr.ph498:                                        ; preds = %bb.ar
-  %27 = icmp eq i32 %i.ars, 0
   %i.atq = select i1 %27, ptr %i.ao, ptr %i.at    ; 2 uses
   %i.atr = getelementptr inbounds nuw [56 x i8], ptr %22, i64 %i.art
   %i.ats = getelementptr inbounds nuw i8, ptr %i.atr, i64 40
   %i.att = getelementptr inbounds nuw i8, ptr %i.atq, i64 40
   %i.atu = getelementptr inbounds nuw i8, ptr %i.atq, i64 16
   %i.atv = getelementptr inbounds nuw [4 x i8], ptr %15, i64 %i.art
+  %29 = icmp eq i64 %.0297.idx504, 0
   %i.atw = getelementptr inbounds nuw [8 x i8], ptr %i.j, i64 %i.art ; 4 uses
   %i.atx = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.art ; 2 uses
   %.idx437 = shl nsw i64 %i.art, 8                ; 2 uses
@@ -445,7 +447,7 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %bb.av, %bb.aw
   %.0290 = phi i32 [ %i.axa, %bb.aw ], [ %i.awx, %bb.av ] ; 3 uses
-  br i1 %26, label %.critedge315, label %bb.ay
+  br i1 %29, label %bb.ay, label %.critedge315
 
 bb.ay:                                            ; preds = %bb.ax
   %i.axb = add nsw i32 %.0290, 1024

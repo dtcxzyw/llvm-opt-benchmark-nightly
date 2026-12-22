@@ -204,8 +204,8 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
   br i1 %.not, label %.loopexit, label %.preheader
 
 .preheader:                                       ; preds = %bb.g
-  %i.aq = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 6 uses
-  %i.ar = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 2 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 5 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %11, i64 8
   %i.as = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 5 uses
   %i.at = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %6, i64 8
@@ -214,60 +214,48 @@ bb.g:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.h:                                             ; preds = %.preheader, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37
   %.0.idx57 = phi i64 [ 0, %.preheader ], [ %.0.add, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit37 ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit.35, i64 %.0.idx57 ; 2 uses
-  %.sroa.041.0.copyload = load ptr, ptr %.0.ptr, align 16, !tbaa !317 ; 3 uses
+  %.sroa.041.0.copyload = load ptr, ptr %.0.ptr, align 16, !tbaa !317 ; 2 uses
   %.sroa.4.0..0.ptr.sroa_idx = getelementptr inbounds nuw i8, ptr %.0.ptr, i64 8
   %.sroa.4.0.copyload = load i64, ptr %.sroa.4.0..0.ptr.sroa_idx, align 8, !tbaa !9 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #25
   call void @llvm.experimental.noalias.scope.decl(metadata !552)
-  %.not.i29 = icmp eq ptr %.sroa.041.0.copyload, null
   store ptr %i.aq, ptr %11, align 8, !tbaa !320, !alias.scope !552
-  br i1 %.not.i29, label %13, label %14
-
-13:                                               ; preds = %bb.h
-  store i64 0, ptr %i.ar, align 8, !tbaa !319, !alias.scope !552
-  store i8 0, ptr %i.aq, align 8, !tbaa !202, !alias.scope !552
-  br label %_ZNK4llvm9StringRef3strB5cxx11Ev.exit
-
-14:                                               ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25, !noalias !552
   store i64 %.sroa.4.0.copyload, ptr %i.a, align 8, !tbaa !9, !noalias !552
-  %15 = icmp ugt i64 %.sroa.4.0.copyload, 15
-  br i1 %15, label %bb.i, label %._crit_edge.i.i.i
+  %13 = icmp ugt i64 %.sroa.4.0.copyload, 15
+  br i1 %13, label %bb.i, label %._crit_edge.i.i.i
 
-bb.i:                                             ; preds = %14
+bb.i:                                             ; preds = %bb.h
   %i.av = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %11, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) #25 ; 2 uses
   store ptr %i.av, ptr %11, align 8, !tbaa !318, !alias.scope !552
   %i.aw = load i64, ptr %i.a, align 8, !tbaa !9, !noalias !552
   store i64 %i.aw, ptr %i.aq, align 8, !tbaa !202, !alias.scope !552
   br label %._crit_edge.i.i.i
 
-._crit_edge.i.i.i:                                ; preds = %bb.i, %14
-  %i.ax = phi ptr [ %i.av, %bb.i ], [ %i.aq, %14 ] ; 2 uses
+._crit_edge.i.i.i:                                ; preds = %bb.i, %bb.h
+  %i.ax = phi ptr [ %i.av, %bb.i ], [ %i.aq, %bb.h ] ; 2 uses
   switch i64 %.sroa.4.0.copyload, label %bb.k [
     i64 1, label %bb.j
-    i64 0, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
+    i64 0, label %_ZNK4llvm9StringRef3strB5cxx11Ev.exit
   ]
 
 bb.j:                                             ; preds = %._crit_edge.i.i.i
   %i.ay = load i8, ptr %.sroa.041.0.copyload, align 1, !tbaa !202
   store i8 %i.ay, ptr %i.ax, align 1, !tbaa !202
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
+  br label %_ZNK4llvm9StringRef3strB5cxx11Ev.exit
 
 bb.k:                                             ; preds = %._crit_edge.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ax, ptr nonnull align 1 %.sroa.041.0.copyload, i64 %.sroa.4.0.copyload, i1 false)
-  br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
-
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i: ; preds = %bb.k, %bb.j, %._crit_edge.i.i.i
-  %16 = load i64, ptr %i.a, align 8, !tbaa !9, !noalias !552 ; 2 uses
-  store i64 %16, ptr %i.ar, align 8, !tbaa !319, !alias.scope !552
-  %17 = load ptr, ptr %11, align 8, !tbaa !318, !alias.scope !552
-  %18 = getelementptr inbounds nuw i8, ptr %17, i64 %16
-  store i8 0, ptr %18, align 1, !tbaa !202
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25, !noalias !552
   br label %_ZNK4llvm9StringRef3strB5cxx11Ev.exit
 
-_ZNK4llvm9StringRef3strB5cxx11Ev.exit:            ; preds = %13, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
+_ZNK4llvm9StringRef3strB5cxx11Ev.exit:            ; preds = %bb.k, %bb.j, %._crit_edge.i.i.i
+  %14 = load i64, ptr %i.a, align 8, !tbaa !9, !noalias !552 ; 2 uses
+  store i64 %14, ptr %i.ar, align 8, !tbaa !319, !alias.scope !552
+  %15 = load ptr, ptr %11, align 8, !tbaa !318, !alias.scope !552
+  %16 = getelementptr inbounds nuw i8, ptr %15, i64 %14
+  store i8 0, ptr %16, align 1, !tbaa !202
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25, !noalias !552
   call void @llvm.experimental.noalias.scope.decl(metadata !553)
   %i.az = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %11, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @.str.37, i64 noundef 2) #25, !noalias !553 ; 6 uses
   store ptr %i.as, ptr %10, align 8, !tbaa !320, !alias.scope !553

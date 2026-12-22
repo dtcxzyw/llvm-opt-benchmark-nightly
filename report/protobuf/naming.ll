@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %_ZN4absl12lts_20250
   %i.al = icmp samesign ult i16 %.0.copyload.i.i.i, 4
   br i1 %i.al, label %.split.thread, label %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.1
 
-_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.1: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit, %.critedge46
+_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.1: ; preds = %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit, %_ZN4absl12lts_2025051210StartsWithESt17basic_string_viewIcSt11char_traitsIcEES4_.exit.thread, %.critedge46
   %i.am = load i32, ptr %i.f, align 1
   %i.an = icmp ne i32 %i.am, 1601397096
   %i.ao = zext i1 %i.an to i32

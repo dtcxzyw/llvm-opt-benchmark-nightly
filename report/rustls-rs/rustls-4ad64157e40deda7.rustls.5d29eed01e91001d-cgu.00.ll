@@ -204,8 +204,7 @@ bb.a:
   call void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.d, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.f = load i32, ptr %0, align 4, !range !28, !alias.scope !891
-  %.fr9 = freeze i32 %i.f
-  %i.g = trunc i32 %.fr9 to i1
+  %i.g = trunc nuw i32 %i.f to i1
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   br i1 %i.g, label %bb.b, label %.split.us.preheader.a
@@ -222,56 +221,56 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i16 25, ptr %i.c, align 2, !noalias !892
   invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k)
-          to label %.noexc unwind label %2, !noalias !891
+          to label %.noexc unwind label %bb.c, !noalias !891
 
 .noexc:                                           ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !892
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !892
   store i8 29, ptr %i.a, align 8, !noalias !892
   invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k)
-          to label %.noexc3 unwind label %2, !noalias !891
+          to label %.noexc3 unwind label %bb.c, !noalias !891
 
 .noexc3:                                          ; preds = %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !892
   %i.l = load ptr, ptr %i.i, align 8, !noalias !892, !nonnull !5, !align !18, !noundef !5
   invoke void @_RNvXs3_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecmNtB5_5Codec6encode(ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %i.h, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l)
-          to label %bb.d unwind label %bb.c
+          to label %2 unwind label %bb.d
 
-bb.c:                                             ; preds = %.noexc3
+2:                                                ; preds = %.noexc3
+  invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.b)
+          to label %.noexc4.us unwind label %bb.c
+
+.noexc4.us:                                       ; preds = %2
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !892
+  br label %.split8.us
+
+bb.c:                                             ; preds = %2, %.noexc, %bb.b
   %i.m = landingpad { ptr, i32 }
+          cleanup
+  br label %.body
+
+bb.d:                                             ; preds = %.noexc3
+  %3 = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.b)
           to label %.body unwind label %bb.e
 
-bb.d:                                             ; preds = %.noexc3
-  invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.b)
-          to label %.split8.us.loopexit unwind label %2
-
-bb.e:                                             ; preds = %bb.c
+bb.e:                                             ; preds = %bb.d
   %i.n = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCsj6eKBz9Db1c_4core9panicking16panic_in_cleanup() #23
   unreachable
 
-.split8.us:                                       ; preds = %.split.us.preheader.a, %.split8.us.loopexit
+.split8.us:                                       ; preds = %.split.us.preheader.a, %.noexc4.us
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   call void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.e)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   ret void
 
-2:                                                ; preds = %bb.d, %.noexc, %bb.b
-  %3 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body
-
-.body:                                            ; preds = %bb.c, %2
-  %eh.lpad-body = phi { ptr, i32 } [ %3, %2 ], [ %i.m, %bb.c ]
+.body:                                            ; preds = %bb.d, %bb.c
+  %eh.lpad-body = phi { ptr, i32 } [ %i.m, %bb.c ], [ %3, %bb.d ]
   invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.e)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs7ZUl82OSlxp_6rustls4msgs5codec20LengthPrefixedBufferEBH_.exit unwind label %bb.f
-
-.split8.us.loopexit:                              ; preds = %bb.d
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !892
-  br label %.split8.us
 
 bb.f:                                             ; preds = %.body
   %i.o = landingpad { ptr, i32 }
@@ -675,15 +674,9 @@ bb.a:
   call void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.d, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.f = load i64, ptr %0, align 8, !range !7, !alias.scope !980
-  %.fr = freeze i64 %i.f
-  %.not.i = icmp eq i64 %.fr, -2
+  %.not.i = icmp eq i64 %i.f, -2
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 32
   br i1 %.not.i, label %.split.us.preheader, label %bb.b
-
-.split.us.preheader:                              ; preds = %bb.a
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !980)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  br label %.split8.us
 
 bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 32
@@ -693,6 +686,11 @@ bb.b:                                             ; preds = %bb.a
   store i16 5, ptr %i.c, align 2, !noalias !981
   invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.i)
           to label %.noexc unwind label %bb.e, !noalias !980
+
+.split.us.preheader:                              ; preds = %bb.a
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !980)
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
+  br label %.split8.us
 
 .noexc:                                           ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !981
@@ -719,7 +717,11 @@ bb.c:                                             ; preds = %.noexc.i, %.noexc3
 
 _RNvXs1I_NtNtCs7ZUl82OSlxp_6rustls4msgs9handshakeNtB6_17CertificateStatusNtNtB8_5codec5Codec6encode.exit.i: ; preds = %.noexc.i
   invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.b)
-          to label %.split8.us.loopexit9 unwind label %bb.e
+          to label %.noexc4 unwind label %bb.e
+
+.noexc4:                                          ; preds = %_RNvXs1I_NtNtCs7ZUl82OSlxp_6rustls4msgs9handshakeNtB6_17CertificateStatusNtNtB8_5codec5Codec6encode.exit.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !981
+  br label %.split8.us
 
 bb.d:                                             ; preds = %bb.c
   %i.l = landingpad { ptr, i32 }
@@ -727,7 +729,7 @@ bb.d:                                             ; preds = %bb.c
   call void @_RNvNtCsj6eKBz9Db1c_4core9panicking16panic_in_cleanup() #23
   unreachable
 
-.split8.us:                                       ; preds = %.split8.us.loopexit9, %.split.us.preheader
+.split8.us:                                       ; preds = %.noexc4, %.split.us.preheader
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   call void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.e)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
@@ -742,10 +744,6 @@ bb.e:                                             ; preds = %_RNvXs1I_NtNtCs7ZUl
   %eh.lpad-body = phi { ptr, i32 } [ %i.m, %bb.e ], [ %i.k, %bb.c ]
   invoke void @_RNvXsb_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBufferNtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.e)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs7ZUl82OSlxp_6rustls4msgs5codec20LengthPrefixedBufferEBH_.exit unwind label %bb.f
-
-.split8.us.loopexit9:                             ; preds = %_RNvXs1I_NtNtCs7ZUl82OSlxp_6rustls4msgs9handshakeNtB6_17CertificateStatusNtNtB8_5codec5Codec6encode.exit.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !981
-  br label %.split8.us
 
 bb.f:                                             ; preds = %.body
   %i.n = landingpad { ptr, i32 }

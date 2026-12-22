@@ -3,6 +3,7 @@ inline.NumInlined: 147
 inline.NumDeleted: 69
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
+loop-unroll.NumUnrolledNotLatch: 1
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -72,7 +73,7 @@ bb.c:                                             ; preds = %_ZN4Luau26isAnalysi
   store i8 1, ptr %.08, align 8, !tbaa !16
   br label %_ZN4Luau26isAnalysisFlagExperimentalEPKc.exit.thread
 
-_ZN4Luau26isAnalysisFlagExperimentalEPKc.exit.thread: ; preds = %.critedge.i, %bb.b, %.critedge.1.i, %.lr.ph, %_ZN4Luau26isAnalysisFlagExperimentalEPKc.exit, %bb.c
+_ZN4Luau26isAnalysisFlagExperimentalEPKc.exit.thread: ; preds = %.critedge.i, %.critedge.1.i, %bb.b, %.lr.ph, %_ZN4Luau26isAnalysisFlagExperimentalEPKc.exit, %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %.08, i64 16
   %.0 = load ptr, ptr %i.m, align 8, !tbaa !11    ; 2 uses
   %.not = icmp eq ptr %.0, null

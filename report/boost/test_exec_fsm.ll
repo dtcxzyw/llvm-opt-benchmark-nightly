@@ -204,30 +204,15 @@ bb.he:                                            ; preds = %bb.hd
 
 bb.hf:                                            ; preds = %bb.he
   %i.sa = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.hg unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i: ; preds = %bb.hf
-  %98 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i.i = icmp eq ptr %98, null
-  br i1 %.not.i.i, label %bb.hg, label %105
-
-bb.hg:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i
-  %i.sb = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %99 = getelementptr i8, ptr %i.sb, i64 -24
-  %100 = load i64, ptr %99, align 8
-  %101 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %100 ; 2 uses
-  %102 = getelementptr inbounds nuw i8, ptr %101, i64 32
-  %103 = load i32, ptr %102, align 8, !tbaa !44
-  %104 = or i32 %103, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %101, i32 noundef %104)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit31.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-105:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i
-  %106 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %98) #32
-  %107 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %98, i64 noundef %106)
+bb.hg:                                            ; preds = %bb.hf
+  %i.sb = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %98 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.sb) #32
+  %99 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.sb, i64 noundef %98)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit31.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit31.i: ; preds = %105, %bb.hg
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit31.i: ; preds = %bb.hg
   %i.sc = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.sd = getelementptr i8, ptr %i.sc, i64 -24
   %i.se = load i64, ptr %i.sd, align 8
@@ -285,7 +270,7 @@ bb.hl:                                            ; preds = %bb.hb
           cleanup
   br label %bb.ke
 
-.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc99.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i, %.noexc97.i, %bb.hj, %105, %bb.hg, %bb.hf, %_ZNSt12__shared_ptrIN5boost5redis6detail11multiplexer4elemELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i75, %bb.hh
+.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc99.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i, %.noexc97.i, %bb.hj, %bb.hg, %bb.hf, %_ZNSt12__shared_ptrIN5boost5redis6detail11multiplexer4elemELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i75, %bb.hh
   %lpad.loopexit.split-lp585 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp.i
@@ -323,30 +308,15 @@ bb.hq:                                            ; preds = %bb.hp
 
 bb.hr:                                            ; preds = %bb.hq
   %i.sx = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.hs unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34.i: ; preds = %bb.hr
-  %108 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i35.i = icmp eq ptr %108, null
-  br i1 %.not.i35.i, label %bb.hs, label %115
-
-bb.hs:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34.i
-  %i.sy = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %109 = getelementptr i8, ptr %i.sy, i64 -24
-  %110 = load i64, ptr %109, align 8
-  %111 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %110 ; 2 uses
-  %112 = getelementptr inbounds nuw i8, ptr %111, i64 32
-  %113 = load i32, ptr %112, align 8, !tbaa !44
-  %114 = or i32 %113, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %111, i32 noundef %114)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-115:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit34.i
-  %116 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %108) #32
-  %117 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %108, i64 noundef %116)
+bb.hs:                                            ; preds = %bb.hr
+  %i.sy = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %100 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.sy) #32
+  %101 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.sy, i64 noundef %100)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38.i: ; preds = %115, %bb.hs
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38.i: ; preds = %bb.hs
   %i.sz = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.ta = getelementptr i8, ptr %i.sz, i64 -24
   %i.tb = load i64, ptr %i.ta, align 8
@@ -387,7 +357,7 @@ _ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i104.i: ; preds = %.noexc107.
   %i.to = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo5flushEv(ptr noundef nonnull align 8 dereferenceable(8) %i.tn)
           to label %_ZNSolsEPFRSoS_E.exit40.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc153.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i148.i, %.noexc151.i, %bb.ja, %155, %bb.iy, %bb.ix, %.noexc142.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i137.i, %.noexc140.i, %bb.is, %145, %bb.iq, %bb.ip, %.noexc131.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i126.i, %.noexc129.i, %bb.ij, %135, %bb.ih, %bb.ig, %.noexc120.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i115.i, %.noexc118.i, %bb.ib, %125, %bb.hz, %bb.hy, %.noexc109.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i104.i, %.noexc107.i, %bb.hu, %115, %bb.hs, %bb.hr, %_ZNSolsEPFRSoS_E.exit.i, %.invoke.i
+.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc153.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i148.i, %.noexc151.i, %bb.ja, %bb.iy, %bb.ix, %.noexc142.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i137.i, %.noexc140.i, %bb.is, %bb.iq, %bb.ip, %.noexc131.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i126.i, %.noexc129.i, %bb.ij, %bb.ih, %bb.ig, %.noexc120.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i115.i, %.noexc118.i, %bb.ib, %bb.hz, %bb.hy, %.noexc109.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i104.i, %.noexc107.i, %bb.hu, %bb.hs, %bb.hr, %_ZNSolsEPFRSoS_E.exit.i, %.invoke.i
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp163.i
@@ -417,30 +387,15 @@ bb.hx:                                            ; preds = %bb.hw
 
 bb.hy:                                            ; preds = %bb.hx
   %i.tr = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit42.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.hz unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit42.i: ; preds = %bb.hy
-  %118 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i43.i = icmp eq ptr %118, null
-  br i1 %.not.i43.i, label %bb.hz, label %125
-
-bb.hz:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit42.i
-  %i.ts = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %119 = getelementptr i8, ptr %i.ts, i64 -24
-  %120 = load i64, ptr %119, align 8
-  %121 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %120 ; 2 uses
-  %122 = getelementptr inbounds nuw i8, ptr %121, i64 32
-  %123 = load i32, ptr %122, align 8, !tbaa !44
-  %124 = or i32 %123, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %121, i32 noundef %124)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit46.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-125:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit42.i
-  %126 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %118) #32
-  %127 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %118, i64 noundef %126)
+bb.hz:                                            ; preds = %bb.hy
+  %i.ts = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %102 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ts) #32
+  %103 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.ts, i64 noundef %102)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit46.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit46.i: ; preds = %125, %bb.hz
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit46.i: ; preds = %bb.hz
   %i.tt = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.tu = getelementptr i8, ptr %i.tt, i64 -24
   %i.tv = load i64, ptr %i.tu, align 8
@@ -512,30 +467,15 @@ bb.if:                                            ; preds = %bb.ie
 
 bb.ig:                                            ; preds = %bb.if
   %i.um = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit50.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.ih unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit50.i: ; preds = %bb.ig
-  %128 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i51.i = icmp eq ptr %128, null
-  br i1 %.not.i51.i, label %bb.ih, label %135
-
-bb.ih:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit50.i
-  %i.un = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %129 = getelementptr i8, ptr %i.un, i64 -24
-  %130 = load i64, ptr %129, align 8
-  %131 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %130 ; 2 uses
-  %132 = getelementptr inbounds nuw i8, ptr %131, i64 32
-  %133 = load i32, ptr %132, align 8, !tbaa !44
-  %134 = or i32 %133, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %131, i32 noundef %134)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-135:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit50.i
-  %136 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %128) #32
-  %137 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %128, i64 noundef %136)
+bb.ih:                                            ; preds = %bb.ig
+  %i.un = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %104 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.un) #32
+  %105 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.un, i64 noundef %104)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54.i: ; preds = %135, %bb.ih
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit54.i: ; preds = %bb.ih
   %i.uo = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.up = getelementptr i8, ptr %i.uo, i64 -24
   %i.uq = load i64, ptr %i.up, align 8
@@ -630,30 +570,15 @@ bb.io:                                            ; preds = %bb.in
 
 bb.ip:                                            ; preds = %bb.io
   %i.vq = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit59.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.iq unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit59.i: ; preds = %bb.ip
-  %138 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i60.i = icmp eq ptr %138, null
-  br i1 %.not.i60.i, label %bb.iq, label %145
-
-bb.iq:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit59.i
-  %i.vr = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %139 = getelementptr i8, ptr %i.vr, i64 -24
-  %140 = load i64, ptr %139, align 8
-  %141 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %140 ; 2 uses
-  %142 = getelementptr inbounds nuw i8, ptr %141, i64 32
-  %143 = load i32, ptr %142, align 8, !tbaa !44
-  %144 = or i32 %143, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %141, i32 noundef %144)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit63.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-145:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit59.i
-  %146 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %138) #32
-  %147 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %138, i64 noundef %146)
+bb.iq:                                            ; preds = %bb.ip
+  %i.vr = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %106 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.vr) #32
+  %107 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.vr, i64 noundef %106)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit63.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit63.i: ; preds = %145, %bb.iq
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit63.i: ; preds = %bb.iq
   %i.vs = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.vt = getelementptr i8, ptr %i.vs, i64 -24
   %i.vu = load i64, ptr %i.vt, align 8
@@ -734,30 +659,15 @@ bb.iw:                                            ; preds = %_ZNKSt10__weak_ptrI
 
 bb.ix:                                            ; preds = %bb.iw
   %i.wr = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit68.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.iy unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit68.i: ; preds = %bb.ix
-  %148 = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 3 uses
-  %.not.i69.i = icmp eq ptr %148, null
-  br i1 %.not.i69.i, label %bb.iy, label %155
-
-bb.iy:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit68.i
-  %i.ws = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %149 = getelementptr i8, ptr %i.ws, i64 -24
-  %150 = load i64, ptr %149, align 8
-  %151 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %150 ; 2 uses
-  %152 = getelementptr inbounds nuw i8, ptr %151, i64 32
-  %153 = load i32, ptr %152, align 8, !tbaa !44
-  %154 = or i32 %153, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %151, i32 noundef %154)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit72.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-155:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit68.i
-  %156 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %148) #32
-  %157 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %148, i64 noundef %156)
+bb.iy:                                            ; preds = %bb.ix
+  %i.ws = load ptr, ptr %.0.ptr168.i, align 16, !tbaa !199 ; 2 uses
+  %108 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ws) #32
+  %109 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.ws, i64 noundef %108)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit72.i unwind label %.loopexit.split-lp163.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit72.i: ; preds = %155, %bb.iy
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit72.i: ; preds = %bb.iy
   %i.wt = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.wu = getelementptr i8, ptr %i.wt, i64 -24
   %i.wv = load i64, ptr %i.wu, align 8
@@ -1160,30 +1070,15 @@ bb.kj:                                            ; preds = %bb.ki
 
 bb.kk:                                            ; preds = %bb.kj
   %i.abf = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i97 unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.kl unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i97: ; preds = %bb.kk
-  %158 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i.i98 = icmp eq ptr %158, null
-  br i1 %.not.i.i98, label %bb.kl, label %165
-
-bb.kl:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i97
-  %i.abg = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %159 = getelementptr i8, ptr %i.abg, i64 -24
-  %160 = load i64, ptr %159, align 8
-  %161 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %160 ; 2 uses
-  %162 = getelementptr inbounds nuw i8, ptr %161, i64 32
-  %163 = load i32, ptr %162, align 8, !tbaa !44
-  %164 = or i32 %163, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %161, i32 noundef %164)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit33.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-165:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i97
-  %166 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %158) #32
-  %167 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %158, i64 noundef %166)
+bb.kl:                                            ; preds = %bb.kk
+  %i.abg = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %110 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.abg) #32
+  %111 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.abg, i64 noundef %110)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit33.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit33.i: ; preds = %165, %bb.kl
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit33.i: ; preds = %bb.kl
   %i.abh = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.abi = getelementptr i8, ptr %i.abh, i64 -24
   %i.abj = load i64, ptr %i.abi, align 8
@@ -1229,7 +1124,7 @@ bb.ko:                                            ; preds = %bb.kg
           cleanup
   br label %.body.i
 
-.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc134.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i129.i, %.noexc132.i, %bb.lw, %205, %bb.lu, %bb.lt, %.noexc123.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i118.i, %.noexc121.i, %bb.ll, %195, %bb.lj, %bb.li, %.noexc112.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i107.i, %.noexc110.i, %bb.ld, %185, %bb.lb, %bb.la, %.noexc101.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i96.i, %.noexc99.i119, %bb.kv, %175, %bb.kt, %bb.ks, %.noexc91.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i101, %.noexc89.i, %bb.kn, %165, %bb.kl, %bb.kk, %_ZNSt12__shared_ptrIN5boost5redis6detail11multiplexer4elemELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i93, %.invoke.i116
+.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc134.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i129.i, %.noexc132.i, %bb.lw, %bb.lu, %bb.lt, %.noexc123.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i118.i, %.noexc121.i, %bb.ll, %bb.lj, %bb.li, %.noexc112.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i107.i, %.noexc110.i, %bb.ld, %bb.lb, %bb.la, %.noexc101.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i96.i, %.noexc99.i119, %bb.kv, %bb.kt, %bb.ks, %.noexc91.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i.i101, %.noexc89.i, %bb.kn, %bb.kl, %bb.kk, %_ZNSt12__shared_ptrIN5boost5redis6detail11multiplexer4elemELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i93, %.invoke.i116
   %lpad.loopexit.split-lp538 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp.i95
@@ -1259,30 +1154,15 @@ bb.kr:                                            ; preds = %bb.kq
 
 bb.ks:                                            ; preds = %bb.kr
   %i.aca = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.kt unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36.i: ; preds = %bb.ks
-  %168 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i37.i = icmp eq ptr %168, null
-  br i1 %.not.i37.i, label %bb.kt, label %175
-
-bb.kt:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36.i
-  %i.acb = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %169 = getelementptr i8, ptr %i.acb, i64 -24
-  %170 = load i64, ptr %169, align 8
-  %171 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %170 ; 2 uses
-  %172 = getelementptr inbounds nuw i8, ptr %171, i64 32
-  %173 = load i32, ptr %172, align 8, !tbaa !44
-  %174 = or i32 %173, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %171, i32 noundef %174)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit40.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-175:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36.i
-  %176 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %168) #32
-  %177 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %168, i64 noundef %176)
+bb.kt:                                            ; preds = %bb.ks
+  %i.acb = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %112 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.acb) #32
+  %113 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.acb, i64 noundef %112)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit40.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit40.i: ; preds = %175, %bb.kt
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit40.i: ; preds = %bb.kt
   %i.acc = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.acd = getelementptr i8, ptr %i.acc, i64 -24
   %i.ace = load i64, ptr %i.acd, align 8
@@ -1354,30 +1234,15 @@ bb.kz:                                            ; preds = %bb.ky
 
 bb.la:                                            ; preds = %bb.kz
   %i.acv = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit44.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.lb unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit44.i: ; preds = %bb.la
-  %178 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i45.i = icmp eq ptr %178, null
-  br i1 %.not.i45.i, label %bb.lb, label %185
-
-bb.lb:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit44.i
-  %i.acw = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %179 = getelementptr i8, ptr %i.acw, i64 -24
-  %180 = load i64, ptr %179, align 8
-  %181 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %180 ; 2 uses
-  %182 = getelementptr inbounds nuw i8, ptr %181, i64 32
-  %183 = load i32, ptr %182, align 8, !tbaa !44
-  %184 = or i32 %183, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %181, i32 noundef %184)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit48.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-185:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit44.i
-  %186 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %178) #32
-  %187 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %178, i64 noundef %186)
+bb.lb:                                            ; preds = %bb.la
+  %i.acw = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %114 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.acw) #32
+  %115 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.acw, i64 noundef %114)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit48.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit48.i: ; preds = %185, %bb.lb
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit48.i: ; preds = %bb.lb
   %i.acx = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.acy = getelementptr i8, ptr %i.acx, i64 -24
   %i.acz = load i64, ptr %i.acy, align 8
@@ -1449,30 +1314,15 @@ bb.lh:                                            ; preds = %bb.lg
 
 bb.li:                                            ; preds = %bb.lh
   %i.adr = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit52.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.lj unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit52.i: ; preds = %bb.li
-  %188 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i53.i = icmp eq ptr %188, null
-  br i1 %.not.i53.i, label %bb.lj, label %195
-
-bb.lj:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit52.i
-  %i.ads = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %189 = getelementptr i8, ptr %i.ads, i64 -24
-  %190 = load i64, ptr %189, align 8
-  %191 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %190 ; 2 uses
-  %192 = getelementptr inbounds nuw i8, ptr %191, i64 32
-  %193 = load i32, ptr %192, align 8, !tbaa !44
-  %194 = or i32 %193, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %191, i32 noundef %194)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit56.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-195:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit52.i
-  %196 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %188) #32
-  %197 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %188, i64 noundef %196)
+bb.lj:                                            ; preds = %bb.li
+  %i.ads = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %116 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ads) #32
+  %117 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.ads, i64 noundef %116)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit56.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit56.i: ; preds = %195, %bb.lj
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit56.i: ; preds = %bb.lj
   %i.adt = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.adu = getelementptr i8, ptr %i.adt, i64 -24
   %i.adv = load i64, ptr %i.adu, align 8
@@ -1570,30 +1420,15 @@ bb.ls:                                            ; preds = %bb.lr
 
 bb.lt:                                            ; preds = %bb.ls
   %i.aeu = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit60.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.lu unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit60.i: ; preds = %bb.lt
-  %198 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i61.i = icmp eq ptr %198, null
-  br i1 %.not.i61.i, label %bb.lu, label %205
-
-bb.lu:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit60.i
-  %i.aev = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %199 = getelementptr i8, ptr %i.aev, i64 -24
-  %200 = load i64, ptr %199, align 8
-  %201 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %200 ; 2 uses
-  %202 = getelementptr inbounds nuw i8, ptr %201, i64 32
-  %203 = load i32, ptr %202, align 8, !tbaa !44
-  %204 = or i32 %203, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %201, i32 noundef %204)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit64.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-205:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit60.i
-  %206 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %198) #32
-  %207 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %198, i64 noundef %206)
+bb.lu:                                            ; preds = %bb.lt
+  %i.aev = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %118 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aev) #32
+  %119 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.aev, i64 noundef %118)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit64.i unwind label %.loopexit.split-lp.loopexit.split-lp.i94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit64.i: ; preds = %205, %bb.lu
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit64.i: ; preds = %bb.lu
   %i.aew = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.aex = getelementptr i8, ptr %i.aew, i64 -24
   %i.aey = load i64, ptr %i.aex, align 8
@@ -1724,30 +1559,15 @@ bb.me:                                            ; preds = %bb.md
 
 bb.mf:                                            ; preds = %bb.me
   %i.agc = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit70.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.mg unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit70.i: ; preds = %bb.mf
-  %208 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i71.i = icmp eq ptr %208, null
-  br i1 %.not.i71.i, label %bb.mg, label %215
-
-bb.mg:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit70.i
-  %i.agd = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %209 = getelementptr i8, ptr %i.agd, i64 -24
-  %210 = load i64, ptr %209, align 8
-  %211 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %210 ; 2 uses
-  %212 = getelementptr inbounds nuw i8, ptr %211, i64 32
-  %213 = load i32, ptr %212, align 8, !tbaa !44
-  %214 = or i32 %213, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %211, i32 noundef %214)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit74.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-215:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit70.i
-  %216 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %208) #32
-  %217 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %208, i64 noundef %216)
+bb.mg:                                            ; preds = %bb.mf
+  %i.agd = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %120 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.agd) #32
+  %121 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.agd, i64 noundef %120)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit74.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit74.i: ; preds = %215, %bb.mg
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit74.i: ; preds = %bb.mg
   %i.age = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.agf = getelementptr i8, ptr %i.age, i64 -24
   %i.agg = load i64, ptr %i.agf, align 8
@@ -1805,7 +1625,7 @@ bb.ml:                                            ; preds = %_ZNSt10unique_ptrIN
           cleanup
   br label %bb.mz
 
-.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc156.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i151.i, %.noexc154.i, %bb.mr, %225, %bb.mp, %bb.mo, %.noexc145.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i140.i, %.noexc143.i, %bb.mi, %215, %bb.mg, %bb.mf, %bb.mc, %.invoke345.i
+.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc156.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i151.i, %.noexc154.i, %bb.mr, %bb.mp, %bb.mo, %.noexc145.i, %_ZNKSt9basic_iosIcSt11char_traitsIcEE5widenEc.exit.i140.i, %.noexc143.i, %bb.mi, %bb.mg, %bb.mf, %bb.mc, %.invoke345.i
   %lpad.loopexit.split-lp540 = landingpad { ptr, i32 }
           cleanup
   br label %.loopexit.split-lp169.i
@@ -1828,30 +1648,15 @@ bb.mn:                                            ; preds = %_ZNSolsEPFRSoS_E.ex
 
 bb.mo:                                            ; preds = %bb.mn
   %i.agz = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull @.str.81, i64 noundef 29)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit78.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %bb.mp unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit78.i: ; preds = %bb.mo
-  %218 = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 3 uses
-  %.not.i79.i = icmp eq ptr %218, null
-  br i1 %.not.i79.i, label %bb.mp, label %225
-
-bb.mp:                                            ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit78.i
-  %i.aha = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
-  %219 = getelementptr i8, ptr %i.aha, i64 -24
-  %220 = load i64, ptr %219, align 8
-  %221 = getelementptr inbounds i8, ptr @_ZSt4cerr, i64 %220 ; 2 uses
-  %222 = getelementptr inbounds nuw i8, ptr %221, i64 32
-  %223 = load i32, ptr %222, align 8, !tbaa !44
-  %224 = or i32 %223, 1
-  invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE5clearESt12_Ios_Iostate(ptr noundef nonnull align 8 dereferenceable(264) %221, i32 noundef %224)
-          to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit82.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-225:                                              ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit78.i
-  %226 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %218) #32
-  %227 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %218, i64 noundef %226)
+bb.mp:                                            ; preds = %bb.mo
+  %i.aha = load ptr, ptr %.021.ptr222.i, align 16, !tbaa !204 ; 2 uses
+  %122 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.aha) #32
+  %123 = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cerr, ptr noundef nonnull %i.aha, i64 noundef %122)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit82.i unwind label %.loopexit.split-lp169.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit82.i: ; preds = %225, %bb.mp
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit82.i: ; preds = %bb.mp
   %i.ahb = load ptr, ptr @_ZSt4cerr, align 8, !tbaa !23
   %i.ahc = getelementptr i8, ptr %i.ahb, i64 -24
   %i.ahd = load i64, ptr %i.ahc, align 8

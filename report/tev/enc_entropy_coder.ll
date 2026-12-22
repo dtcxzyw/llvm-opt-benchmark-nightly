@@ -205,9 +205,9 @@ bb.l:                                             ; preds = %.lr.ph223
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.ao
-  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 2 uses
+  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 3 uses
   %.0125.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.4, i64 %.0125.idx220
-  %i.gf = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 3 uses
+  %i.gf = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 2 uses
   %i.gg = sext i32 %i.gf to i64                   ; 8 uses
   %i.gh = getelementptr inbounds [8 x i8], ptr %i.e, i64 %i.gg
   %i.gi = load i64, ptr %i.gh, align 8, !tbaa !51 ; 7 uses
@@ -610,7 +610,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZNK3jxl11BlockCtxMap7ContextEijmm.exit:          ; preds = %.lr.ph.i, %middle.block, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit
   %.0.lcssa.i = phi i64 [ 0, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit ], [ %i.pv, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
-  %i.qa = icmp ult i32 %i.gf, 2
+  %i.qa = icmp samesign ult i64 %.0125.idx220, 8
   %i.qb = xor i64 %i.gg, 1
   %i.qc = mul nsw i64 %i.qb, 13
   %i.qd = select i1 %i.qa, i64 %i.qc, i64 26
@@ -1013,9 +1013,9 @@ bb.l:                                             ; preds = %.lr.ph223
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.ao
-  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 2 uses
+  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 3 uses
   %.0125.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.4, i64 %.0125.idx220
-  %i.hi = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 3 uses
+  %i.hi = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 2 uses
   %i.hj = sext i32 %i.hi to i64                   ; 8 uses
   %i.hk = getelementptr inbounds [8 x i8], ptr %i.e, i64 %i.hj
   %i.hl = load i64, ptr %i.hk, align 8, !tbaa !51 ; 7 uses
@@ -1418,7 +1418,7 @@ vec.epilog.middle.block411:                       ; preds = %vec.epilog.vector.b
 
 _ZNK3jxl11BlockCtxMap7ContextEijmm.exit:          ; preds = %.lr.ph.i, %middle.block392, %vec.epilog.middle.block411, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit
   %.0.lcssa.i = phi i64 [ 0, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit ], [ %i.ql, %vec.epilog.middle.block411 ], [ %i.qc, %middle.block392 ], [ %spec.select.i, %.lr.ph.i ]
-  %i.qq = icmp ult i32 %i.hi, 2
+  %i.qq = icmp samesign ult i64 %.0125.idx220, 8
   %i.qr = xor i64 %i.hj, 1
   %i.qs = mul nsw i64 %i.qr, 13
   %i.qt = select i1 %i.qq, i64 %i.qs, i64 26
@@ -1821,9 +1821,9 @@ bb.l:                                             ; preds = %.lr.ph223
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.ao
-  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 2 uses
+  %.0125.idx220 = phi i64 [ 0, %bb.l ], [ %.0125.add, %bb.ao ] ; 3 uses
   %.0125.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.4, i64 %.0125.idx220
-  %i.gf = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 3 uses
+  %i.gf = load i32, ptr %.0125.ptr, align 4, !tbaa !28 ; 2 uses
   %i.gg = sext i32 %i.gf to i64                   ; 8 uses
   %i.gh = getelementptr inbounds [8 x i8], ptr %i.e, i64 %i.gg
   %i.gi = load i64, ptr %i.gh, align 8, !tbaa !51 ; 7 uses
@@ -2226,7 +2226,7 @@ middle.block:                                     ; preds = %vector.body
 
 _ZNK3jxl11BlockCtxMap7ContextEijmm.exit:          ; preds = %.lr.ph.i, %middle.block, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit
   %.0.lcssa.i = phi i64 [ 0, %_ZN3jxlL21PredictFromTopAndLeftEPKiS1_mi.exit ], [ %i.pv, %middle.block ], [ %spec.select.i, %.lr.ph.i ]
-  %i.qa = icmp ult i32 %i.gf, 2
+  %i.qa = icmp samesign ult i64 %.0125.idx220, 8
   %i.qb = xor i64 %i.gg, 1
   %i.qc = mul nsw i64 %i.qb, 13
   %i.qd = select i1 %i.qa, i64 %i.qc, i64 26
