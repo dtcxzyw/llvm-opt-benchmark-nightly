@@ -64,7 +64,7 @@ bb.a:
 define dso_local void @_ZN4llvm8exegesis24getValidationEventByNameENS_9StringRefE(ptr dead_on_unwind noalias nofree writable sret(%"class.llvm::Expected") align 8 captures(none) initializes((0, 4)) %0, ptr nofree readonly captures(none) %1, i64 %2) local_unnamed_addr #1 {
 bb.a:
   %3 = alloca %"class.llvm::Twine", align 8       ; 6 uses
-  %.fr30 = freeze i64 %2                          ; 9 uses
+  %.fr30 = freeze i64 %2
   switch i64 %.fr30, label %_ZN4llvm5ErrorD2Ev.exit [
     i64 24, label %_ZN4llvmeqENS_9StringRefES0_.exit.7
     i64 20, label %_ZN4llvmeqENS_9StringRefES0_.exit
@@ -74,43 +74,102 @@ bb.a:
   ]
 
 _ZN4llvmeqENS_9StringRefES0_.exit:                ; preds = %bb.a
-  %bcmp.i = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.1, i64 %.fr30)
-  %i.a = icmp eq i32 %bcmp.i, 0
+  %4 = load i128, ptr %1, align 1
+  %5 = xor i128 %4, 154717185289448672377233415266119151209
+  %6 = getelementptr i8, ptr %1, i64 16
+  %7 = load i32, ptr %6, align 1
+  %8 = zext i32 %7 to i128
+  %9 = xor i128 %8, 1684370025
+  %10 = or i128 %5, %9
+  %11 = icmp ne i128 %10, 0
+  %12 = zext i1 %11 to i32
+  %i.a = icmp eq i32 %12, 0
   br i1 %i.a, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.4
 
 _ZN4llvmeqENS_9StringRefES0_.exit.1:              ; preds = %bb.a
-  %bcmp.i.1 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.3, i64 %.fr30)
-  %i.b = icmp eq i32 %bcmp.i.1, 0
+  %13 = load i128, ptr %1, align 1
+  %14 = xor i128 %13, 145121540859765640896304509243512598892
+  %15 = getelementptr i8, ptr %1, i64 5
+  %16 = load i128, ptr %15, align 1
+  %17 = xor i128 %16, 153387983118948365360683281840402359137
+  %18 = or i128 %14, %17
+  %19 = icmp ne i128 %18, 0
+  %20 = zext i1 %19 to i32
+  %i.b = icmp eq i32 %20, 0
   br i1 %i.b, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.3
 
 _ZN4llvmeqENS_9StringRefES0_.exit.2:              ; preds = %bb.a
-  %bcmp.i.2 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.5, i64 %.fr30)
-  %i.c = icmp eq i32 %bcmp.i.2, 0
+  %21 = load i128, ptr %1, align 1
+  %22 = xor i128 %21, 60342002818093589230589254498987028844
+  %23 = getelementptr i8, ptr %1, i64 6
+  %24 = load i128, ptr %23, align 1
+  %25 = xor i128 %24, 153387983118948365380355014108557699171
+  %26 = or i128 %22, %25
+  %27 = icmp ne i128 %26, 0
+  %28 = zext i1 %27 to i32
+  %i.c = icmp eq i32 %28, 0
   br i1 %i.c, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.3:              ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.1
-  %bcmp.i.3 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.7, i64 %.fr30)
-  %i.d = icmp eq i32 %bcmp.i.3, 0
+  %29 = load i128, ptr %1, align 1
+  %30 = xor i128 %29, 145121540859765640896304509243512926572
+  %31 = getelementptr i8, ptr %1, i64 5
+  %32 = load i128, ptr %31, align 1
+  %33 = xor i128 %32, 153387983118948365360683281840402359137
+  %34 = or i128 %30, %33
+  %35 = icmp ne i128 %34, 0
+  %36 = zext i1 %35 to i32
+  %i.d = icmp eq i32 %36, 0
   br i1 %i.d, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvmeqENS_9StringRefES0_.exit.5
 
 _ZN4llvmeqENS_9StringRefES0_.exit.4:              ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit
-  %bcmp.i.4 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.9, i64 %.fr30)
-  %i.e = icmp eq i32 %bcmp.i.4, 0
+  %37 = load i128, ptr %1, align 1
+  %38 = xor i128 %37, 140135820576399626189435902404792181092
+  %39 = getelementptr i8, ptr %1, i64 16
+  %40 = load i32, ptr %39, align 1
+  %41 = zext i32 %40 to i128
+  %42 = xor i128 %41, 1936028531
+  %43 = or i128 %38, %42
+  %44 = icmp ne i128 %43, 0
+  %45 = zext i1 %44 to i32
+  %i.e = icmp eq i32 %45, 0
   br i1 %i.e, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.5:              ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.3
-  %bcmp.i.5 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.11, i64 %.fr30)
-  %i.f = icmp eq i32 %bcmp.i.5, 0
+  %46 = load i128, ptr %1, align 1
+  %47 = xor i128 %46, 145121562489064008229231930432067756388
+  %48 = getelementptr i8, ptr %1, i64 5
+  %49 = load i128, ptr %48, align 1
+  %50 = xor i128 %49, 153387983118948365380355014108557503604
+  %51 = or i128 %47, %50
+  %52 = icmp ne i128 %51, 0
+  %53 = zext i1 %52 to i32
+  %i.f = icmp eq i32 %53, 0
   br i1 %i.f, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.6:              ; preds = %bb.a
-  %bcmp.i.6 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.13, i64 %.fr30)
-  %i.g = icmp eq i32 %bcmp.i.6, 0
+  %54 = load i128, ptr %1, align 1
+  %55 = xor i128 %54, 60326304607222006833428793144605109865
+  %56 = getelementptr i8, ptr %1, i64 11
+  %57 = load i128, ptr %56, align 1
+  %58 = xor i128 %57, 153387983118948365360683281840352293933
+  %59 = or i128 %55, %58
+  %60 = icmp ne i128 %59, 0
+  %61 = zext i1 %60 to i32
+  %i.g = icmp eq i32 %61, 0
   br i1 %i.g, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.7:              ; preds = %bb.a
-  %bcmp.i.7 = tail call i32 @bcmp(ptr %1, ptr nonnull @.str.15, i64 %.fr30)
-  %i.h = icmp eq i32 %bcmp.i.7, 0
+  %62 = load i128, ptr %1, align 1
+  %63 = xor i128 %62, 148091859337991228982486406500777554530
+  %64 = getelementptr i8, ptr %1, i64 16
+  %65 = load i64, ptr %64, align 1
+  %66 = zext i64 %65 to i128
+  %67 = xor i128 %66, 8315179226536684910
+  %68 = or i128 %63, %67
+  %69 = icmp ne i128 %68, 0
+  %70 = zext i1 %69 to i32
+  %i.h = icmp eq i32 %70, 0
   br i1 %i.h, label %_ZN4llvmeqENS_9StringRefES0_.exit.thread, label %_ZN4llvm5ErrorD2Ev.exit
 
 _ZN4llvmeqENS_9StringRefES0_.exit.thread:         ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit, %_ZN4llvmeqENS_9StringRefES0_.exit.1, %_ZN4llvmeqENS_9StringRefES0_.exit.2, %_ZN4llvmeqENS_9StringRefES0_.exit.3, %_ZN4llvmeqENS_9StringRefES0_.exit.4, %_ZN4llvmeqENS_9StringRefES0_.exit.5, %_ZN4llvmeqENS_9StringRefES0_.exit.6, %_ZN4llvmeqENS_9StringRefES0_.exit.7
@@ -122,17 +181,17 @@ _ZN4llvmeqENS_9StringRefES0_.exit.thread:         ; preds = %_ZN4llvmeqENS_9Stri
   store i32 %.028.lcssa, ptr %0, align 8, !tbaa !20
   br label %bb.b
 
-_ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.a, %_ZN4llvmeqENS_9StringRefES0_.exit.2, %_ZN4llvmeqENS_9StringRefES0_.exit.4, %_ZN4llvmeqENS_9StringRefES0_.exit.5, %_ZN4llvmeqENS_9StringRefES0_.exit.6, %_ZN4llvmeqENS_9StringRefES0_.exit.7
-  %i.l = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #7, !noalias !21 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #8, !noalias !21
+_ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.a, %_ZN4llvmeqENS_9StringRefES0_.exit.4, %_ZN4llvmeqENS_9StringRefES0_.exit.5, %_ZN4llvmeqENS_9StringRefES0_.exit.2, %_ZN4llvmeqENS_9StringRefES0_.exit.6, %_ZN4llvmeqENS_9StringRefES0_.exit.7
+  %i.l = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #6, !noalias !21 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #7, !noalias !21
   %i.m = getelementptr inbounds nuw i8, ptr %3, i64 33
   store i8 1, ptr %i.m, align 1, !tbaa !24, !noalias !21
   store ptr @.str, ptr %3, align 8, !tbaa !25, !noalias !21
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i8 3, ptr %i.n, align 8, !tbaa !26, !noalias !21
-  %i.o = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3_V216generic_categoryEv() #9
-  call void @_ZN4llvm11StringErrorC1ERKNS_5TwineESt10error_code(ptr noundef nonnull align 8 dereferenceable(57) %i.l, ptr noundef nonnull align 8 dereferenceable(34) %3, i32 22, ptr nonnull %i.o) #8, !noalias !21
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #8, !noalias !21
+  %i.o = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3_V216generic_categoryEv() #8
+  call void @_ZN4llvm11StringErrorC1ERKNS_5TwineESt10error_code(ptr noundef nonnull align 8 dereferenceable(57) %i.l, ptr noundef nonnull align 8 dereferenceable(34) %3, i32 22, ptr nonnull %i.o) #7, !noalias !21
+  call void @llvm.lifetime.end.p0(ptr nonnull %3) #7, !noalias !21
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.q = load i8, ptr %i.p, align 8
   %i.r = or i8 %i.q, 1
@@ -158,19 +217,15 @@ declare void @_ZN4llvm11StringErrorC1ERKNS_5TwineESt10error_code(ptr noundef non
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(none)
 declare noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3_V216generic_categoryEv() local_unnamed_addr #5
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #6
-
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #3 = { nobuiltin allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nofree nosync nounwind willreturn memory(none) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
-attributes #7 = { builtin nounwind allocsize(0) }
-attributes #8 = { nounwind }
-attributes #9 = { nounwind willreturn memory(none) }
+attributes #6 = { builtin nounwind allocsize(0) }
+attributes #7 = { nounwind }
+attributes #8 = { nounwind willreturn memory(none) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}
