@@ -22,9 +22,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.c, i8 0, i64 28, i1 false), !tbaa !16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.d, i8 0, i64 28, i1 false), !tbaa !16
-  store i32 -1, ptr %i.f, align 8, !tbaa !22
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 -1, ptr %1, align 4, !tbaa !23
+  store i64 -1, ptr %i.f, align 8
   ret void
 }
 
@@ -61,7 +59,4 @@ attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 !18 = !{!"p1 _ZTSN4ncnn9AllocatorE", !9, i64 0}
 !19 = !{!"_ZTSN4ncnn3MatE", !9, i64 0, !17, i64 8, !13, i64 16, !6, i64 24, !18, i64 32, !6, i64 40, !6, i64 44, !6, i64 48, !6, i64 52, !6, i64 56, !13, i64 64}
 !20 = !{!19, !13, i64 64}
-!21 = !{!"_ZTSN4ncnn4BlobE", !14, i64 0, !6, i64 32, !6, i64 36, !19, i64 40}
-!22 = !{!21, !6, i64 32}
-!23 = !{!21, !6, i64 36}
 end_hunk_0

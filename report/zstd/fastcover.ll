@@ -204,7 +204,7 @@ bb.aa:                                            ; preds = %.lr.ph, %bb.ar
   %.1137236 = phi i64 [ %.0136242, %.lr.ph ], [ %.4140.ph, %bb.ar ] ; 4 uses
   %.0146234 = phi i32 [ %i.n, %.lr.ph ], [ %i.dy, %bb.ar ] ; 6 uses
   %.1149233 = phi i32 [ %.0148239, %.lr.ph ], [ %.2150.ph, %bb.ar ] ; 3 uses
-  %i.cp = call noalias dereferenceable_or_null(72) ptr @malloc(i64 noundef 72) #16 ; 17 uses
+  %i.cp = call noalias dereferenceable_or_null(72) ptr @malloc(i64 noundef 72) #16 ; 16 uses
   br i1 %i.bv, label %bb.ab, label %bb.ac
 
 bb.ab:                                            ; preds = %bb.aa
@@ -241,8 +241,6 @@ bb.af:                                            ; preds = %bb.ac
   store i32 %.sroa.6190.0.copyload, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !16
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cp, i64 40
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cp, i64 48
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cp, i64 52
-  store i32 0, ptr %.sroa.10.0..sroa_idx, align 4, !tbaa !16
   %.sroa.10.sroa.4.0..sroa.10.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.cp, i64 56
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %.sroa.10.sroa.4.0..sroa.10.0..sroa_idx.sroa_idx, ptr noundef nonnull align 4 dereferenceable(12) %.sroa.10.sroa.4, i64 12, i1 false), !tbaa.struct !68
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cp, i64 68
@@ -251,10 +249,10 @@ bb.af:                                            ; preds = %bb.ac
   store i32 %.0147240, ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !70
   store double %i.f, ptr %.sroa.8.0..sroa_idx, align 8, !tbaa !71
   store i32 %i.s, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !72
-  store i32 0, ptr %.sroa.9.0..sroa_idx, align 8, !tbaa !73
+  store i64 0, ptr %.sroa.9.0..sroa_idx, align 8
   %i.da = load i32, ptr %i.by, align 8, !tbaa !31
   %i.db = getelementptr inbounds nuw i8, ptr %i.cp, i64 60
-  store i32 %i.da, ptr %i.db, align 4, !tbaa !74
+  store i32 %i.da, ptr %i.db, align 4, !tbaa !73
   %i.dc = load i32, ptr %i.bz, align 4, !tbaa !35
   %i.dd = icmp eq i32 %.0146234, 0
   %or.cond.i = or i1 %i.dd, %i.co
@@ -374,7 +372,7 @@ bb.as:                                            ; preds = %._crit_edge245
 
 bb.at:                                            ; preds = %bb.as, %._crit_edge245
   %i.eg = getelementptr inbounds nuw i8, ptr %6, i64 160
-  %i.eh = load i64, ptr %i.eg, align 8, !tbaa !76 ; 2 uses
+  %i.eh = load i64, ptr %i.eg, align 8, !tbaa !75 ; 2 uses
   %i.ei = icmp ult i64 %i.eh, -119
   br i1 %i.ei, label %bb.av, label %bb.au
 
@@ -385,7 +383,7 @@ bb.au:                                            ; preds = %bb.at
 
 bb.av:                                            ; preds = %bb.at
   %i.ej = getelementptr inbounds nuw i8, ptr %6, i64 104
-  %i.ek = load i64, ptr %i.ej, align 8, !tbaa !77 ; 2 uses
+  %i.ek = load i64, ptr %i.ej, align 8, !tbaa !76 ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %6, i64 112
   %.sroa.5203.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 120
   %.sroa.7205.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 128
@@ -402,9 +400,9 @@ bb.av:                                            ; preds = %bb.at
   %i.eo = getelementptr inbounds nuw i8, ptr %5, i64 44
   %i.ep = getelementptr inbounds nuw i8, ptr %6, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.eo, ptr noundef nonnull align 8 dereferenceable(12) %i.ep, i64 12, i1 false)
-  store i32 %.sroa.8206.0.copyload, ptr %.sroa.8194.0..sroa_idx, align 4, !tbaa !78
+  store i32 %.sroa.8206.0.copyload, ptr %.sroa.8194.0..sroa_idx, align 4, !tbaa !77
   %i.eq = getelementptr inbounds nuw i8, ptr %6, i64 96
-  %i.er = load ptr, ptr %i.eq, align 8, !tbaa !79
+  %i.er = load ptr, ptr %i.eq, align 8, !tbaa !78
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %0, ptr align 1 %i.er, i64 %i.ek, i1 false)
   call void @COVER_best_destroy(ptr noundef nonnull %6) #12
   call void @POOL_free(ptr noundef %.0145) #12
@@ -441,7 +439,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !41     ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #12
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull align 8 dereferenceable(48) %i.b, i64 48, i1 false), !tbaa.struct !81
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull align 8 dereferenceable(48) %i.b, i64 48, i1 false), !tbaa.struct !80
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load i64, ptr %i.c, align 8, !tbaa !43   ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 68 ; 2 uses
@@ -501,7 +499,7 @@ bb.d:                                             ; preds = %bb.a
   %i.ao = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !30
   call void @COVER_selectDict(ptr dead_on_unwind nonnull writable sret(%struct.COVER_dictSelection) align 8 %3, ptr noundef nonnull %i.ah, i64 noundef %i.d, i64 noundef %i.ai, ptr noundef %i.aj, ptr noundef %i.al, i32 noundef %i.ag, i64 noundef %i.aa, i64 noundef %i.an, ptr noundef nonnull byval(%struct.ZDICT_cover_params_t) align 8 %1, ptr noundef %i.ap, i64 noundef -1) #12
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false), !tbaa.struct !83
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %3, i64 24, i1 false), !tbaa.struct !82
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #12
   %i.aq = call i32 @COVER_dictSelectionIsError(ptr noundef nonnull byval(%struct.COVER_dictSelection) align 8 %2) #12
   %.not = icmp ne i32 %i.aq, 0
@@ -662,15 +660,14 @@ attributes #16 = { nounwind allocsize(0) }
 !70 = !{!40, !5, i64 28}
 !71 = !{!40, !8, i64 40}
 !72 = !{!40, !5, i64 32}
-!73 = !{!40, !5, i64 48}
-!74 = !{!40, !5, i64 60}
-!75 = !{!"COVER_best_s", !4, i64 0, !4, i64 40, !22, i64 88, !17, i64 96, !22, i64 104, !14, i64 112, !22, i64 160}
-!76 = !{!75, !22, i64 160}
-!77 = !{!75, !22, i64 104}
-!78 = !{!10, !5, i64 36}
-!79 = !{!75, !17, i64 96}
-!80 = !{!8, !8, i64 0}
-!81 = !{i64 0, i64 4, !16, i64 4, i64 4, !16, i64 8, i64 4, !16, i64 12, i64 4, !16, i64 16, i64 8, !80, i64 24, i64 4, !16, i64 28, i64 4, !16, i64 32, i64 4, !16, i64 36, i64 4, !16, i64 40, i64 4, !16}
-!82 = !{!20, !20, i64 0}
-!83 = !{i64 0, i64 8, !82, i64 8, i64 8, !36, i64 16, i64 8, !36}
+!73 = !{!40, !5, i64 60}
+!74 = !{!"COVER_best_s", !4, i64 0, !4, i64 40, !22, i64 88, !17, i64 96, !22, i64 104, !14, i64 112, !22, i64 160}
+!75 = !{!74, !22, i64 160}
+!76 = !{!74, !22, i64 104}
+!77 = !{!10, !5, i64 36}
+!78 = !{!74, !17, i64 96}
+!79 = !{!8, !8, i64 0}
+!80 = !{i64 0, i64 4, !16, i64 4, i64 4, !16, i64 8, i64 4, !16, i64 12, i64 4, !16, i64 16, i64 8, !79, i64 24, i64 4, !16, i64 28, i64 4, !16, i64 32, i64 4, !16, i64 36, i64 4, !16, i64 40, i64 4, !16}
+!81 = !{!20, !20, i64 0}
+!82 = !{i64 0, i64 8, !81, i64 8, i64 8, !36, i64 16, i64 8, !36}
 end_hunk_0

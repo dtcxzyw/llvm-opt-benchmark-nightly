@@ -204,9 +204,7 @@ bb.f:                                             ; preds = %bb.d
           to label %bb.l unwind label %.thread98
 
 bb.g:                                             ; preds = %bb.d
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %5, align 1
-  store i8 1, ptr %0, align 8
+  store i16 257, ptr %0, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.s, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecdEECs8lmMd0ZksV9_6statrs.exit72, %bb.n, %bb.p, %bb.g, %bb.e
@@ -280,9 +278,7 @@ bb.o:                                             ; preds = %bb.m
           to label %bb.q unwind label %bb.cy
 
 bb.p:                                             ; preds = %bb.m
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %6, align 1
-  store i8 1, ptr %0, align 8
+  store i16 257, ptr %0, align 8
   br label %bb.h
 
 bb.q:                                             ; preds = %bb.o
@@ -299,9 +295,7 @@ bb.r:                                             ; preds = %_RINvXs2J_NtNtCs3oU
   br i1 %i.az, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r, %_RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4IterdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvNtNtCs8lmMd0ZksV9_6statrs11stats_tests7ks_test12ks_twosamples0_0EB1J_.exit
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %7, align 1
-  store i8 1, ptr %0, align 8
+  store i16 1, ptr %0, align 8
   br label %bb.h
 
 bb.t:                                             ; preds = %bb.r
@@ -704,9 +698,7 @@ _RNvNtNtCs8lmMd0ZksV9_6statrs11stats_tests7ks_test46twosample_schroer_and_trenkl
   br label %bb.bc
 
 bb.cq:                                            ; preds = %bb.ba
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 3, ptr %8, align 1
-  store i8 1, ptr %0, align 8
+  store i16 769, ptr %0, align 8
   invoke void @_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecdENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs8lmMd0ZksV9_6statrs(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k)
           to label %bb.cs unwind label %bb.cr
 
@@ -978,9 +970,7 @@ _RNvMs_NtNtCsbADZB03g5jP_8nalgebra4base12constructionINtNtB6_6matrix6MatrixdNtNt
   br label %bb.w
 
 bb.l:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 3, ptr %3, align 1
-  store i8 1, ptr %0, align 8
+  store i16 769, ptr %0, align 8
   br label %bb.as
 
 .loopexit110:                                     ; preds = %.backedge, %.backedge.us

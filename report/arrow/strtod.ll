@@ -202,16 +202,12 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define internal fastcc noundef i32 @_ZN14arrow_vendored17double_conversionL22CompareBufferWithDiyFpENS0_6VectorIKcEEiNS0_5DiyFpE(ptr %0, i32 %1, i32 noundef %2, i64 %3, i32 %4) unnamed_addr #0 !guid !28 {
 bb.a:
-  %5 = alloca %"class.arrow_vendored::double_conversion::Bignum", align 4 ; 8 uses
-  %6 = alloca %"class.arrow_vendored::double_conversion::Bignum", align 4 ; 8 uses
+  %5 = alloca %"class.arrow_vendored::double_conversion::Bignum", align 4 ; 7 uses
+  %6 = alloca %"class.arrow_vendored::double_conversion::Bignum", align 4 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #5
-  store i16 0, ptr %5, align 4, !tbaa !31
-  %7 = getelementptr inbounds nuw i8, ptr %5, i64 2
-  store i16 0, ptr %7, align 2, !tbaa !32
+  store i32 0, ptr %5, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
-  store i16 0, ptr %6, align 4, !tbaa !31
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 2
-  store i16 0, ptr %8, align 2, !tbaa !32
+  store i32 0, ptr %6, align 4
   call void @_ZN14arrow_vendored17double_conversion6Bignum19AssignDecimalStringENS0_6VectorIKcEE(ptr noundef nonnull align 4 dereferenceable(516) %5, ptr %0, i32 %1)
   call void @_ZN14arrow_vendored17double_conversion6Bignum12AssignUInt64Em(ptr noundef nonnull align 4 dereferenceable(516) %6, i64 noundef %3)
   %i.a = icmp sgt i32 %2, -1
@@ -247,7 +243,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef double @_ZN14arrow_vendored17double_conversion6StrtodENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !33 {
+define noundef double @_ZN14arrow_vendored17double_conversion6StrtodENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !29 {
 bb.a:
   %i.a = alloca double, align 8                   ; 4 uses
   %i.b = alloca [780 x i8], align 16              ; 5 uses
@@ -402,7 +398,7 @@ _ZN14arrow_vendored17double_conversion13StrtodTrimmedENS0_6VectorIKcEEi.exit: ; 
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef float @_ZN14arrow_vendored17double_conversion6StrtofENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !34 {
+define noundef float @_ZN14arrow_vendored17double_conversion6StrtofENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !30 {
 bb.a:
   %i.a = alloca [780 x i8], align 16              ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
@@ -483,7 +479,7 @@ _ZN14arrow_vendored17double_conversionL10TrimAndCutENS0_6VectorIKcEEiPciPS3_Pi.e
 }
 
 ; Function Attrs: mustprogress uwtable
-define noundef float @_ZN14arrow_vendored17double_conversion13StrtofTrimmedENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !35 {
+define noundef float @_ZN14arrow_vendored17double_conversion13StrtofTrimmedENS0_6VectorIKcEEi(ptr %0, i32 %1, i32 noundef %2) local_unnamed_addr #0 !guid !31 {
 bb.a:
   %i.a = alloca double, align 8                   ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #5
@@ -689,11 +685,7 @@ attributes #6 = { noreturn nounwind }
 !26 = !{}
 !27 = !{i32 -1734967296, i32 -100663295}
 !28 = !{i64 5941236947279020571}
-!29 = !{!"short", !6, i64 0}
-!30 = !{!"_ZTSN14arrow_vendored17double_conversion6BignumE", !29, i64 0, !29, i64 2, !6, i64 4}
-!31 = !{!30, !29, i64 0}
-!32 = !{!30, !29, i64 2}
-!33 = !{i64 -1901362310970135772}
-!34 = !{i64 2659237544904400472}
-!35 = !{i64 -6113516216436512525}
+!29 = !{i64 -1901362310970135772}
+!30 = !{i64 2659237544904400472}
+!31 = !{i64 -6113516216436512525}
 end_hunk_0

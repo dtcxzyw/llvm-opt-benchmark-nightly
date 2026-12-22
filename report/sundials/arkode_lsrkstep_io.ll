@@ -202,19 +202,17 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = load ptr, ptr %i.a, align 8, !tbaa !23   ; 7 uses
+  %i.c = load ptr, ptr %i.a, align 8, !tbaa !23   ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 28
   store i32 0, ptr %i.d, align 4, !tbaa !40
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 136
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 152
   store i64 25, ptr %i.f, align 8, !tbaa !41
   store <2 x double> <double 1.010000e+00, double f0x3FC3B13B13B13B14>, ptr %i.e, align 8, !tbaa !69
-  %1 = getelementptr inbounds nuw i8, ptr %i.c, i64 180
-  store i32 0, ptr %1, align 4, !tbaa !42
-  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 160
-  store i32 -1, ptr %i.g, align 8, !tbaa !46
-  %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 164
-  store i32 0, ptr %i.h, align 4, !tbaa !47
+  %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 180
+  store i32 0, ptr %i.g, align 4, !tbaa !42
+  %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 160
+  store i64 4294967295, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 188
   store i32 1, ptr %i.i, align 4, !tbaa !45
   %i.j = call i32 @arkReplaceAdaptController(ptr noundef %0, ptr noundef null, i32 noundef 1) #7

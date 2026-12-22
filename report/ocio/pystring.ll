@@ -205,9 +205,8 @@ bb.m:                                             ; preds = %bb.j
 define internal void @_GLOBAL__sub_I_pystring.cpp() #16 section ".text.startup" personality ptr @__gxx_personality_v0 {
 bb.a:
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL13forward_slashB5cxx11E, i64 16), ptr @_ZN8pystringL13forward_slashB5cxx11E, align 8, !tbaa !24
-  store i8 47, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL13forward_slashB5cxx11E, i64 16), align 8, !tbaa !21
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL13forward_slashB5cxx11E, i64 8), align 8, !tbaa !23
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL13forward_slashB5cxx11E, i64 17), align 1, !tbaa !21
+  store i16 47, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL13forward_slashB5cxx11E, i64 16), align 8
   %i.a = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL13forward_slashB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL20double_forward_slashB5cxx11E, i64 16), ptr @_ZN8pystringL20double_forward_slashB5cxx11E, align 8, !tbaa !24
   store i16 12079, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL20double_forward_slashB5cxx11E, i64 16), align 8
@@ -220,18 +219,16 @@ bb.a:
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL20triple_forward_slashB5cxx11E, i64 19), align 1, !tbaa !21
   %i.c = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL20triple_forward_slashB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL17double_back_slashB5cxx11E, i64 16), ptr @_ZN8pystringL17double_back_slashB5cxx11E, align 8, !tbaa !24
-  store i8 92, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL17double_back_slashB5cxx11E, i64 16), align 8, !tbaa !21
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL17double_back_slashB5cxx11E, i64 8), align 8, !tbaa !23
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL17double_back_slashB5cxx11E, i64 17), align 1, !tbaa !21
+  store i16 92, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL17double_back_slashB5cxx11E, i64 16), align 8
   %i.d = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL17double_back_slashB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL12empty_stringB5cxx11E, i64 16), ptr @_ZN8pystringL12empty_stringB5cxx11E, align 8, !tbaa !24
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL12empty_stringB5cxx11E, i64 8), align 8, !tbaa !23
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL12empty_stringB5cxx11E, i64 16), align 8, !tbaa !21
   %i.e = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL12empty_stringB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL3dotB5cxx11E, i64 16), ptr @_ZN8pystringL3dotB5cxx11E, align 8, !tbaa !24
-  store i8 46, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL3dotB5cxx11E, i64 16), align 8, !tbaa !21
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL3dotB5cxx11E, i64 8), align 8, !tbaa !23
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL3dotB5cxx11E, i64 17), align 1, !tbaa !21
+  store i16 46, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL3dotB5cxx11E, i64 16), align 8
   %i.f = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL3dotB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL10double_dotB5cxx11E, i64 16), ptr @_ZN8pystringL10double_dotB5cxx11E, align 8, !tbaa !24
   store i16 11822, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL10double_dotB5cxx11E, i64 16), align 8
@@ -239,9 +236,8 @@ bb.a:
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL10double_dotB5cxx11E, i64 18), align 2, !tbaa !21
   %i.g = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL10double_dotB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL5colonB5cxx11E, i64 16), ptr @_ZN8pystringL5colonB5cxx11E, align 8, !tbaa !24
-  store i8 58, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL5colonB5cxx11E, i64 16), align 8, !tbaa !21
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL5colonB5cxx11E, i64 8), align 8, !tbaa !23
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL5colonB5cxx11E, i64 17), align 1, !tbaa !21
+  store i16 58, ptr getelementptr inbounds nuw (i8, ptr @_ZN8pystringL5colonB5cxx11E, i64 16), align 8
   %i.h = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZN8pystringL5colonB5cxx11E, ptr nonnull @__dso_handle) #24 ; 0 uses
   ret void
 }

@@ -200,11 +200,9 @@ bb.a:
   tail call void @_ZN4ncnn5LayerC2Ev(ptr noundef nonnull align 8 dereferenceable(208) %0)
   store ptr getelementptr inbounds nuw inrange(-16, 80) (i8, ptr @_ZTVN4ncnn8DeepCopyE, i64 16), ptr %0, align 8, !tbaa !13
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 1, ptr %i.a, align 8, !tbaa !40
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 0, ptr %1, align 1, !tbaa !41
+  store i16 1, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 11
-  store i8 1, ptr %i.b, align 1, !tbaa !42
+  store i8 1, ptr %i.b, align 1, !tbaa !40
   ret void
 }
 
@@ -296,7 +294,5 @@ attributes #11 = { noreturn nounwind }
 !37 = !{!"_ZTSSt12_Vector_baseIN4ncnn3MatESaIS1_EE", !36, i64 0}
 !38 = !{!"_ZTSSt6vectorIN4ncnn3MatESaIS1_EE", !37, i64 0}
 !39 = !{!"_ZTSN4ncnn5LayerE", !26, i64 8, !26, i64 9, !26, i64 10, !26, i64 11, !26, i64 12, !26, i64 13, !26, i64 14, !26, i64 15, !26, i64 16, !26, i64 17, !26, i64 18, !26, i64 19, !26, i64 20, !26, i64 21, !26, i64 22, !26, i64 23, !26, i64 24, !26, i64 25, !26, i64 26, !26, i64 27, !6, i64 28, !9, i64 32, !6, i64 40, !29, i64 48, !29, i64 80, !33, i64 112, !33, i64 136, !38, i64 160, !38, i64 184}
-!40 = !{!39, !26, i64 8}
-!41 = !{!39, !26, i64 9}
-!42 = !{!39, !26, i64 11}
+!40 = !{!39, !26, i64 11}
 end_hunk_0

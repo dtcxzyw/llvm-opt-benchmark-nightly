@@ -67,8 +67,7 @@ bb.i:                                             ; preds = %bb.h
   br label %anim_mark_list_change.exit
 
 anim_mark_list_change.exit:                       ; preds = %bb.c, %bb.d, %bb.e, %bb.g, %bb.h, %bb.i
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @lv_global, i64 296), align 8, !tbaa !32
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @lv_global, i64 297), align 1, !tbaa !36
+  store i16 0, ptr getelementptr inbounds nuw (i8, ptr @lv_global, i64 296), align 8
   ret void
 }
 
@@ -471,12 +470,10 @@ bb.a:
 define void @lv_anim_init(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   tail call void @lv_memset(ptr noundef %0, i8 noundef zeroext 0, i64 noundef 136) #11
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 84
-  store i32 500, ptr %1, align 4, !tbaa !46
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i32 0, ptr %i.a, align 8, !tbaa !43
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 80
-  store i32 100, ptr %i.b, align 8, !tbaa !44
+  store i64 2147483648100, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 104
   store i32 1, ptr %i.c, align 8, !tbaa !52
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 64

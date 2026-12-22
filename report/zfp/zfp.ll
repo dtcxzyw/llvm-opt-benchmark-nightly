@@ -204,9 +204,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.1, ptr %i.o, align 4, !tbaa !37
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 64, ptr %i.p, align 8, !tbaa !38
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 -1074, ptr %5, align 4, !tbaa !39
+  store i64 -4612794875840, ptr %i.p, align 8
   %i.q = uitofp i32 %.1 to double
   %i.r = fdiv double %i.q, %i.c
   ret double %i.r
@@ -221,9 +219,7 @@ declare double @llvm.floor.f64(double) #14
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define noundef range(i32 0, 65) i32 @zfp_stream_set_precision(ptr nofree noundef writeonly captures(none) initializes((0, 16)) %0, i32 noundef %1) local_unnamed_addr #8 {
 bb.a:
-  store i32 1, ptr %0, align 8, !tbaa !36
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 16658, ptr %2, align 4, !tbaa !37
+  store i64 71545565216769, ptr %0, align 8
   %.not = icmp eq i32 %1, 0
   %i.a = tail call i32 @llvm.umin.i32(i32 %1, i32 64)
   %i.b = select i1 %.not, i32 64, i32 %i.a        ; 2 uses
@@ -253,9 +249,7 @@ bb.b:                                             ; preds = %bb.a
 .critedge:                                        ; preds = %bb.a, %bb.b
   %.sink = phi i32 [ %i.e, %bb.b ], [ -1074, %bb.a ]
   %i.g = phi double [ %i.f, %bb.b ], [ 0.000000e+00, %bb.a ]
-  store i32 1, ptr %0, align 8, !tbaa !36
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 16658, ptr %2, align 4, !tbaa !37
+  store i64 71545565216769, ptr %0, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 64, ptr %i.h, align 8, !tbaa !38
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 12

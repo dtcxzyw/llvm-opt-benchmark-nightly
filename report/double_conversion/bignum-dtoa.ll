@@ -10,10 +10,10 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: mustprogress uwtable
 define void @_ZN17double_conversion10BignumDtoaEdNS_14BignumDtoaModeEiNS_6VectorIcEEPiS3_(double noundef %0, i32 noundef %1, i32 noundef %2, ptr nofree captures(none) %3, i32 %4, ptr nofree noundef captures(none) %5, ptr nofree noundef captures(none) %6) local_unnamed_addr #0 {
 bb.a:
-  %7 = alloca %"class.double_conversion::Bignum", align 4 ; 40 uses
-  %8 = alloca %"class.double_conversion::Bignum", align 4 ; 28 uses
-  %9 = alloca %"class.double_conversion::Bignum", align 4 ; 21 uses
-  %10 = alloca %"class.double_conversion::Bignum", align 4 ; 15 uses
+  %7 = alloca %"class.double_conversion::Bignum", align 4 ; 39 uses
+  %8 = alloca %"class.double_conversion::Bignum", align 4 ; 27 uses
+  %9 = alloca %"class.double_conversion::Bignum", align 4 ; 20 uses
+  %10 = alloca %"class.double_conversion::Bignum", align 4 ; 14 uses
   %i.a = icmp eq i32 %1, 1
   br i1 %i.a, label %bb.b, label %bb.c
 
@@ -96,21 +96,13 @@ bb.e:                                             ; preds = %_ZN17double_convers
 
 bb.f:                                             ; preds = %_ZN17double_conversionL18NormalizedExponentEmi.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #5
-  store i16 0, ptr %7, align 4, !tbaa !14
-  %11 = getelementptr inbounds nuw i8, ptr %7, i64 2
-  store i16 0, ptr %11, align 2, !tbaa !15
+  store i32 0, ptr %7, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #5
-  store i16 0, ptr %8, align 4, !tbaa !14
-  %12 = getelementptr inbounds nuw i8, ptr %8, i64 2
-  store i16 0, ptr %12, align 2, !tbaa !15
+  store i32 0, ptr %8, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #5
-  store i16 0, ptr %9, align 4, !tbaa !14
-  %13 = getelementptr inbounds nuw i8, ptr %9, i64 2
-  store i16 0, ptr %13, align 2, !tbaa !15
+  store i32 0, ptr %9, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #5
-  store i16 0, ptr %10, align 4, !tbaa !14
-  %14 = getelementptr inbounds nuw i8, ptr %10, i64 2
-  store i16 0, ptr %14, align 2, !tbaa !15
+  store i32 0, ptr %10, align 4
   %i.au = icmp sgt i32 %.040, -1
   br i1 %i.au, label %bb.g, label %bb.i
 
@@ -480,7 +472,7 @@ bb.a:
   tail call void @_ZN17double_conversion6Bignum16MultiplyByUInt32Ej(ptr noundef nonnull align 4 dereferenceable(516) %2, i32 noundef 10)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !16
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !12
 
 .lr.ph36:                                         ; preds = %._crit_edge, %bb.b
   %i.o = phi i8 [ %i.v, %bb.b ], [ %.pre, %._crit_edge ]
@@ -499,7 +491,7 @@ bb.b:                                             ; preds = %.lr.ph36
   %i.v = add i8 %i.u, 1                           ; 2 uses
   store i8 %i.v, ptr %i.t, align 1, !tbaa !9
   %i.w = icmp sgt i32 %.034, 1
-  br i1 %i.w, label %.lr.ph36, label %._crit_edge37, !llvm.loop !17
+  br i1 %i.w, label %.lr.ph36, label %._crit_edge37, !llvm.loop !13
 
 ._crit_edge37.critedge:                           ; preds = %bb.a
   %i.x = tail call noundef zeroext i16 @_ZN17double_conversion6Bignum21DivideModuloIntBignumERKS0_(ptr noundef nonnull align 4 dereferenceable(516) %2, ptr noundef nonnull align 4 dereferenceable(516) %3)
@@ -584,10 +576,6 @@ attributes #6 = { noreturn nounwind }
 !9 = !{!4, !4, i64 0}
 !10 = !{!5, !5, i64 0}
 !11 = distinct !{!11, !8}
-!12 = !{!"short", !4, i64 0}
-!13 = !{!"_ZTSN17double_conversion6BignumE", !12, i64 0, !12, i64 2, !4, i64 4}
-!14 = !{!13, !12, i64 0}
-!15 = !{!13, !12, i64 2}
-!16 = distinct !{!16, !8}
-!17 = distinct !{!17, !8}
+!12 = distinct !{!12, !8}
+!13 = distinct !{!13, !8}
 end_hunk_0

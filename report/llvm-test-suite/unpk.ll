@@ -202,8 +202,7 @@ bb.a:
   tail call void @_ZNSt11_Deque_baseIPN2kc14impl_variablesESaIS2_EE17_M_initialize_mapEm(ptr noundef nonnull align 8 dereferenceable(80) @_ZL14variablesstack, i64 noundef 0)
   %i.i = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt5stackIPN2kc14impl_variablesESt5dequeIS2_SaIS2_EEED2Ev, ptr nonnull @_ZL14variablesstack, ptr nonnull @__dso_handle) #26 ; 0 uses
   store i32 126, ptr @view_gen_unparsedefs_default_c, align 4, !tbaa !1814
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @view_gen_unparsedefs_default_c, i64 4), align 4, !tbaa !1886
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @view_gen_unparsedefs_default_c, i64 5), align 1, !tbaa !1885
+  store i16 0, ptr getelementptr inbounds nuw (i8, ptr @view_gen_unparsedefs_default_c, i64 4), align 4
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_111gl_bindingsB5cxx11E, i64 8), align 8, !tbaa !3555
   store ptr null, ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_111gl_bindingsB5cxx11E, i64 16), align 8, !tbaa !1799
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_111gl_bindingsB5cxx11E, i64 8), ptr getelementptr inbounds nuw (i8, ptr @_ZN12_GLOBAL__N_111gl_bindingsB5cxx11E, i64 24), align 8, !tbaa !2142

@@ -204,7 +204,7 @@ bb.a:
     #dbg_value(ptr poison, !3451, !DIExpression(), !16189)
   %i.b = alloca [24 x i8], align 8                ; 7 uses
   %i.c = alloca [16 x i8], align 8                ; 5 uses
-  %i.d = alloca [16 x i8], align 4                ; 17 uses
+  %i.d = alloca [16 x i8], align 4                ; 16 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = alloca [4 x i8], align 4                 ; 4 uses
   %i.g = alloca [16 x i8], align 8                ; 5 uses
@@ -252,7 +252,6 @@ bb.b:                                             ; preds = %bb.a
     #dbg_value(i64 %i.p, !16459, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !16504)
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %.sroa.016.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 1 ; 7 uses
   %.sroa.016.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 2 ; 7 uses
   %.sroa.417.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 12
   %.sroa.518.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 13
@@ -633,44 +632,37 @@ bb.t:                                             ; preds = %bb.s
   br i1 %or.cond154.i, label %bb.ab, label %bb.ac, !dbg !16708
 
 bb.u:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16709, !alias.scope !16549
-  store i8 92, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16709, !alias.scope !16549
+  store i16 23644, ptr %i.d, align 4, !dbg !16709, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16709, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16710
 
 bb.v:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16711, !alias.scope !16549
-  store i8 110, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16711, !alias.scope !16549
+  store i16 28252, ptr %i.d, align 4, !dbg !16711, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16711, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16712
 
 bb.w:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16713, !alias.scope !16549
-  store i8 116, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16713, !alias.scope !16549
+  store i16 29788, ptr %i.d, align 4, !dbg !16713, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16713, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16714
 
 bb.x:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16715, !alias.scope !16549
-  store i8 114, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16715, !alias.scope !16549
+  store i16 29276, ptr %i.d, align 4, !dbg !16715, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16715, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16716
 
 bb.y:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16717, !alias.scope !16549
-  store i8 48, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16717, !alias.scope !16549
+  store i16 12380, ptr %i.d, align 4, !dbg !16717, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16717, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16718
 
 bb.z:                                             ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16719, !alias.scope !16549
-  store i8 34, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16719, !alias.scope !16549
+  store i16 8796, ptr %i.d, align 4, !dbg !16719, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16719, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16720
 
 bb.aa:                                            ; preds = %bb.s
-  store i8 92, ptr %i.d, align 4, !dbg !16721, !alias.scope !16549
-  store i8 39, ptr %.sroa.016.sroa.4.0..sroa_idx.i, align 1, !dbg !16721, !alias.scope !16549
+  store i16 10076, ptr %i.d, align 4, !dbg !16721, !alias.scope !16549
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i, align 2, !dbg !16721, !alias.scope !16549
   br label %_RNvMNtNtCsj6eKBz9Db1c_4core4char7methodsc16escape_debug_ext.exit, !dbg !16722
 

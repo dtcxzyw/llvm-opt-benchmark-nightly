@@ -178,7 +178,7 @@ bb.a:
   %4 = alloca %struct.TValue, align 8             ; 5 uses
   %5 = alloca %struct.TValue, align 8             ; 5 uses
   %6 = alloca %struct.TValue, align 8             ; 5 uses
-  %7 = alloca %struct.Table, align 8              ; 10 uses
+  %7 = alloca %struct.Table, align 8              ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #13
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 3 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !15   ; 11 uses
@@ -195,11 +195,9 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.e, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store ptr @dummynode_, ptr %8, align 8, !tbaa !20
-  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 11
-  store i8 0, ptr %i.f, align 1, !tbaa !22
-  store i8 64, ptr %i.d, align 2, !tbaa !23
+  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 24
+  store ptr @dummynode_, ptr %i.f, align 8, !tbaa !20
+  store i16 64, ptr %i.d, align 2
   br label %setnodevector.exit
 
 bb.e:                                             ; preds = %bb.c
@@ -255,34 +253,26 @@ bb.j:                                             ; preds = %bb.i, %bb.h
 bb.k:                                             ; preds = %bb.k, %.new
   %indvars.iv.i = phi i64 [ 0, %.new ], [ %indvars.iv.next.i.3, %bb.k ] ; 5 uses
   %niter = phi i64 [ 0, %.new ], [ %niter.next.3, %bb.k ]
-  %i.y = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.y, i64 12
-  store i32 0, ptr %9, align 4, !tbaa !18
-  %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 9
-  store i8 0, ptr %i.z, align 1, !tbaa !18
+  %i.y = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 2 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 12
+  store i32 0, ptr %i.z, align 4, !tbaa !18
   %i.aa = getelementptr inbounds nuw i8, ptr %i.y, i64 8
-  store i8 16, ptr %i.aa, align 8, !tbaa !18
-  %i.ab = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 3 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.ab, i64 36
-  store i32 0, ptr %10, align 4, !tbaa !18
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 33
-  store i8 0, ptr %i.ac, align 1, !tbaa !18
+  store i16 16, ptr %i.aa, align 8
+  %i.ab = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 2 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 36
+  store i32 0, ptr %i.ac, align 4, !tbaa !18
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ab, i64 32
-  store i8 16, ptr %i.ad, align 8, !tbaa !18
-  %i.ae = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 3 uses
-  %11 = getelementptr inbounds nuw i8, ptr %i.ae, i64 60
-  store i32 0, ptr %11, align 4, !tbaa !18
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 57
-  store i8 0, ptr %i.af, align 1, !tbaa !18
+  store i16 16, ptr %i.ad, align 8
+  %i.ae = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 2 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 60
+  store i32 0, ptr %i.af, align 4, !tbaa !18
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 56
-  store i8 16, ptr %i.ag, align 8, !tbaa !18
-  %i.ah = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 3 uses
-  %12 = getelementptr inbounds nuw i8, ptr %i.ah, i64 84
-  store i32 0, ptr %12, align 4, !tbaa !18
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 81
-  store i8 0, ptr %i.ai, align 1, !tbaa !18
+  store i16 16, ptr %i.ag, align 8
+  %i.ah = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 84
+  store i32 0, ptr %i.ai, align 4, !tbaa !18
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ah, i64 80
-  store i8 16, ptr %i.aj, align 8, !tbaa !18
+  store i16 16, ptr %i.aj, align 8
   %indvars.iv.next.i.3 = add nuw nsw i64 %indvars.iv.i, 4 ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
@@ -301,13 +291,11 @@ setnodevector.exit.loopexit.unr-lcssa:            ; preds = %bb.k
 bb.l:                                             ; preds = %bb.l, %.epil.preheader
   %indvars.iv.i.epil = phi i64 [ %indvars.iv.i.epil.init, %.epil.preheader ], [ %indvars.iv.next.i.epil, %bb.l ] ; 2 uses
   %epil.iter = phi i64 [ 0, %.epil.preheader ], [ %epil.iter.next, %bb.l ]
-  %i.ak = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i.epil ; 3 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.ak, i64 12
-  store i32 0, ptr %13, align 4, !tbaa !18
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 9
-  store i8 0, ptr %i.al, align 1, !tbaa !18
+  %i.ak = getelementptr inbounds nuw [24 x i8], ptr %.sink, i64 %indvars.iv.i.epil ; 2 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 12
+  store i32 0, ptr %i.al, align 4, !tbaa !18
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
-  store i8 16, ptr %i.am, align 8, !tbaa !18
+  store i16 16, ptr %i.am, align 8
   %indvars.iv.next.i.epil = add nuw nsw i64 %indvars.iv.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
@@ -688,19 +676,17 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: nounwind uwtable
 define hidden ptr @luaH_new(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 5, i64 noundef 48) #13 ; 7 uses
+  %i.a = tail call ptr @luaC_newobj(ptr noundef %0, i8 noundef zeroext 5, i64 noundef 48) #13 ; 6 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store ptr null, ptr %i.b, align 8, !tbaa !25
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 10
-  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store ptr null, ptr %i.c, align 8, !tbaa !21
-  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 0, ptr %i.d, align 4, !tbaa !15
-  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store ptr @dummynode_, ptr %i.e, align 8, !tbaa !20
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 11
-  store i8 0, ptr %i.f, align 1, !tbaa !22
-  store i8 127, ptr %1, align 2, !tbaa !23
+  %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 10
+  %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store ptr null, ptr %i.d, align 8, !tbaa !21
+  %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  store i32 0, ptr %i.e, align 4, !tbaa !15
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store ptr @dummynode_, ptr %i.f, align 8, !tbaa !20
+  store i16 127, ptr %i.c, align 2
   ret ptr %i.a
 }
 

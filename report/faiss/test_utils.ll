@@ -135,7 +135,7 @@ _ZNSt7__cxx119to_stringEi.exit:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %8 = alloca %"class.testing::AssertionResult", align 8 ; 9 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %10 = alloca %"class.testing::Message", align 8 ; 7 uses
@@ -250,23 +250,21 @@ bb.f:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i64 0, ptr %i.j, align 8, !tbaa !17, !noalias !48
   store i8 0, ptr %i.o, align 8, !tbaa !10, !noalias !48
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %12 = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
-  store ptr %12, ptr %7, align 8, !tbaa !14, !alias.scope !49
-  %i.af = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i64 1, ptr %i.af, align 8, !tbaa !17, !alias.scope !49
-  %i.ag = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %i.ag, align 1, !tbaa !10
-  store i8 48, ptr %12, align 8, !tbaa !10
+  %i.af = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
+  store ptr %i.af, ptr %7, align 8, !tbaa !14, !alias.scope !49
+  %i.ag = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i64 1, ptr %i.ag, align 8, !tbaa !17, !alias.scope !49
+  store i16 48, ptr %i.af, align 8
   invoke void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %bb.g unwind label %bb.l
 
 bb.g:                                             ; preds = %bb.f
   %i.ah = load ptr, ptr %7, align 8, !tbaa !18    ; 2 uses
-  %i.ai = icmp eq ptr %i.ah, %12
+  %i.ai = icmp eq ptr %i.ah, %i.af
   br i1 %i.ai, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i36: ; preds = %bb.g
-  %i.aj = load i64, ptr %12, align 8, !tbaa !10
+  %i.aj = load i64, ptr %i.af, align 8, !tbaa !10
   %i.ak = add i64 %i.aj, 1
   call void @_ZdlPvm(ptr noundef %i.ah, i64 noundef %i.ak) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -397,11 +395,11 @@ bb.l:                                             ; preds = %bb.f
   %i.bx = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.by = load ptr, ptr %7, align 8, !tbaa !18    ; 2 uses
-  %i.bz = icmp eq ptr %i.by, %12
+  %i.bz = icmp eq ptr %i.by, %i.af
   br i1 %i.bz, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit59, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i57
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i57: ; preds = %bb.l
-  %i.ca = load i64, ptr %12, align 8, !tbaa !10
+  %i.ca = load i64, ptr %i.af, align 8, !tbaa !10
   %i.cb = add i64 %i.ca, 1
   call void @_ZdlPvm(ptr noundef %i.by, i64 noundef %i.cb) #18
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit59

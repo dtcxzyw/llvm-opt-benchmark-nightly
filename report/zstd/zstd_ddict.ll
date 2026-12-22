@@ -47,23 +47,21 @@ bb.a:
   %i.n = load i32, ptr %i.m, align 8, !tbaa !16
   %.not = icmp eq i32 %i.n, 0
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 30000 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 30004 ; 2 uses
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  store i32 1, ptr %i.o, align 8, !tbaa !33
-  store i32 1, ptr %2, align 4, !tbaa !34
+  store i64 4294967297, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store ptr %i.p, ptr %0, align 8, !tbaa !35
+  store ptr %i.p, ptr %0, align 8, !tbaa !33
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 6184
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.q, ptr %i.r, align 8, !tbaa !36
+  store ptr %i.q, ptr %i.r, align 8, !tbaa !34
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 4128
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %i.s, ptr %i.t, align 8, !tbaa !37
+  store ptr %i.s, ptr %i.t, align 8, !tbaa !35
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 10288
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store ptr %i.u, ptr %i.v, align 8, !tbaa !38
+  store ptr %i.u, ptr %i.v, align 8, !tbaa !36
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 26676
   %i.x = load i32, ptr %i.w, align 4, !tbaa !17
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 26684
@@ -79,8 +77,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  store i32 0, ptr %i.o, align 8, !tbaa !33
-  store i32 0, ptr %2, align 4, !tbaa !34
+  store i64 0, ptr %i.o, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -90,10 +87,10 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 ; Function Attrs: nounwind uwtable
 define ptr @ZSTD_createDDict_advanced(ptr noundef %0, i64 noundef %1, i32 noundef %2, i32 noundef %3, ptr nofree noundef readonly byval(%struct.ZSTD_customMem) align 8 captures(none) %4) local_unnamed_addr #2 {
 bb.a:
-  %i.a = load ptr, ptr %4, align 8, !tbaa !42     ; 2 uses
+  %i.a = load ptr, ptr %4, align 8, !tbaa !40     ; 2 uses
   %.not = icmp eq ptr %i.a, null                  ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !43
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !41
   %.not13 = icmp eq ptr %i.c, null
   %i.d = xor i1 %.not, %.not13
   br i1 %i.d, label %ZSTD_freeDDict.exit, label %bb.b
@@ -104,7 +101,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
   %.val15 = load ptr, ptr %i.e, align 8
-  %i.f = tail call ptr %i.a(ptr noundef %.val15, i64 noundef 27352) #9, !inline_history !39
+  %i.f = tail call ptr %i.a(ptr noundef %.val15, i64 noundef 27352) #9, !inline_history !37
   br label %ZSTD_customMalloc.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -118,7 +115,7 @@ ZSTD_customMalloc.exit:                           ; preds = %bb.c, %bb.d
 
 bb.e:                                             ; preds = %ZSTD_customMalloc.exit
   %i.i = getelementptr inbounds nuw i8, ptr %.0.i, i64 27328 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr noundef nonnull align 8 dereferenceable(24) %4, i64 24, i1 false), !tbaa.struct !44
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr noundef nonnull align 8 dereferenceable(24) %4, i64 24, i1 false), !tbaa.struct !42
   %i.j = icmp ne i32 %2, 1
   %i.k = icmp ne ptr %0, null                     ; 2 uses
   %i.l = icmp ne i64 %1, 0
@@ -134,14 +131,14 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.j
 
 bb.g:                                             ; preds = %bb.e
-  %.val.i = load ptr, ptr %i.i, align 8, !tbaa !42 ; 2 uses
+  %.val.i = load ptr, ptr %i.i, align 8, !tbaa !40 ; 2 uses
   %.not.i.i = icmp eq ptr %.val.i, null
   br i1 %.not.i.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.o = getelementptr i8, ptr %.0.i, i64 27344
   %.val37.i = load ptr, ptr %i.o, align 8
-  %i.p = tail call ptr %.val.i(ptr noundef %.val37.i, i64 noundef range(i64 1, 0) %1) #9, !inline_history !40
+  %i.p = tail call ptr %.val.i(ptr noundef %.val37.i, i64 noundef range(i64 1, 0) %1) #9, !inline_history !38
   br label %ZSTD_customMalloc.exit.i
 
 bb.i:                                             ; preds = %bb.g
@@ -227,7 +224,7 @@ bb.p:                                             ; preds = %ZSTD_initDDict_inte
   br i1 %.not4.i8.i, label %ZSTD_customFree.exit.thread.i, label %ZSTD_customFree.exit.thread11.i
 
 ZSTD_customFree.exit.thread11.i:                  ; preds = %bb.p
-  tail call void %.sroa.3.0.copyload.i(ptr noundef %.sroa.5.0.copyload.i, ptr noundef nonnull %.pr) #9, !inline_history !41
+  tail call void %.sroa.3.0.copyload.i(ptr noundef %.sroa.5.0.copyload.i, ptr noundef nonnull %.pr) #9, !inline_history !39
   br label %bb.q
 
 ZSTD_customFree.exit.thread.i:                    ; preds = %bb.p
@@ -240,7 +237,7 @@ ZSTD_customFree.exit.i:                           ; preds = %ZSTD_initDDict_inte
 bb.q:                                             ; preds = %ZSTD_initDDict_internal.exit.thread.thread, %ZSTD_customFree.exit.i, %ZSTD_customFree.exit.thread11.i
   %.sroa.5.0.copyload.i35 = phi ptr [ %.sroa.5.0.copyload.i, %ZSTD_customFree.exit.i ], [ %.sroa.5.0.copyload.i, %ZSTD_customFree.exit.thread11.i ], [ %.sroa.5.0.copyload.i30, %ZSTD_initDDict_internal.exit.thread.thread ]
   %.sroa.3.0.copyload.i33 = phi ptr [ %.sroa.3.0.copyload.i, %ZSTD_customFree.exit.i ], [ %.sroa.3.0.copyload.i, %ZSTD_customFree.exit.thread11.i ], [ %.sroa.3.0.copyload.i28, %ZSTD_initDDict_internal.exit.thread.thread ]
-  tail call void %.sroa.3.0.copyload.i33(ptr noundef %.sroa.5.0.copyload.i35, ptr noundef nonnull %.0.i) #9, !inline_history !41
+  tail call void %.sroa.3.0.copyload.i33(ptr noundef %.sroa.5.0.copyload.i35, ptr noundef nonnull %.0.i) #9, !inline_history !39
   br label %ZSTD_freeDDict.exit
 
 bb.r:                                             ; preds = %ZSTD_initDDict_internal.exit.thread.thread, %ZSTD_customFree.exit.i, %ZSTD_customFree.exit.thread.i
@@ -278,7 +275,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %.not4.i8, label %ZSTD_customFree.exit.thread, label %ZSTD_customFree.exit.thread11
 
 ZSTD_customFree.exit.thread11:                    ; preds = %bb.c
-  tail call void %.sroa.3.0.copyload(ptr noundef %.sroa.5.0.copyload, ptr noundef nonnull %i.b) #9, !inline_history !45
+  tail call void %.sroa.3.0.copyload(ptr noundef %.sroa.5.0.copyload, ptr noundef nonnull %i.b) #9, !inline_history !43
   br label %bb.d
 
 ZSTD_customFree.exit.thread:                      ; preds = %bb.c
@@ -289,7 +286,7 @@ ZSTD_customFree.exit:                             ; preds = %bb.b
   br i1 %.not4.i8, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %ZSTD_customFree.exit.thread11, %ZSTD_customFree.exit
-  tail call void %.sroa.3.0.copyload(ptr noundef %.sroa.5.0.copyload, ptr noundef nonnull %0) #9, !inline_history !45
+  tail call void %.sroa.3.0.copyload(ptr noundef %.sroa.5.0.copyload, ptr noundef nonnull %0) #9, !inline_history !43
   br label %ZSTD_customFree.exit9
 
 bb.e:                                             ; preds = %ZSTD_customFree.exit.thread, %ZSTD_customFree.exit
@@ -512,17 +509,15 @@ attributes #10 = { nounwind allocsize(0) }
 !30 = !{!27, !8, i64 29904}
 !31 = !{!27, !8, i64 29912}
 !32 = !{!27, !8, i64 29888}
-!33 = !{!27, !5, i64 30000}
-!34 = !{!27, !5, i64 30004}
-!35 = !{!27, !8, i64 0}
-!36 = !{!27, !8, i64 8}
-!37 = !{!27, !8, i64 16}
-!38 = !{!27, !20, i64 24}
-!39 = distinct !{null}
-!40 = distinct !{null, null}
-!41 = distinct !{ptr @ZSTD_freeDDict, null}
-!42 = !{!11, !8, i64 0}
-!43 = !{!11, !8, i64 8}
-!44 = !{i64 0, i64 8, !18, i64 8, i64 8, !18, i64 16, i64 8, !18}
-!45 = distinct !{null}
+!33 = !{!27, !8, i64 0}
+!34 = !{!27, !8, i64 8}
+!35 = !{!27, !8, i64 16}
+!36 = !{!27, !20, i64 24}
+!37 = distinct !{null}
+!38 = distinct !{null, null}
+!39 = distinct !{ptr @ZSTD_freeDDict, null}
+!40 = !{!11, !8, i64 0}
+!41 = !{!11, !8, i64 8}
+!42 = !{i64 0, i64 8, !18, i64 8, i64 8, !18, i64 16, i64 8, !18}
+!43 = distinct !{null}
 end_hunk_0

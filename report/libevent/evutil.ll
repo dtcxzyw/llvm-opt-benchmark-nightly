@@ -204,11 +204,10 @@ bb.e:                                             ; preds = %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 0, ptr %i.i, align 4
-  store i16 2, ptr %4, align 4
   %i.j = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 2 uses
   store i32 16777343, ptr %i.j, align 4
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 2 ; 2 uses
-  store i16 0, ptr %i.k, align 2
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 2
+  store i32 2, ptr %4, align 4
   %i.l = call i32 @bind(i32 noundef %i.g, ptr nonnull %4, i32 noundef 16) #21
   %i.m = icmp eq i32 %i.l, -1
   br i1 %i.m, label %bb.t, label %bb.g
@@ -611,7 +610,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.b,
 ; Function Attrs: nounwind uwtable
 define ptr @evutil_new_addrinfo_(ptr noundef %0, i32 noundef %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #0 {
 bb.a:
-  %3 = alloca %struct.addrinfo, align 8           ; 7 uses
+  %3 = alloca %struct.addrinfo, align 8           ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8
   %i.c = icmp eq i32 %i.b, 0
@@ -626,17 +625,14 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #21
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %3, ptr noundef nonnull align 8 dereferenceable(48) %2, i64 48, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
-  store i32 1, ptr %4, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 2 uses
-  store i32 6, ptr %i.g, align 4
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
+  store i64 25769803777, ptr %i.g, align 8
   %i.h = call ptr @evutil_new_addrinfo_(ptr noundef %0, i32 noundef %1, ptr noundef nonnull %3) ; 6 uses
   %.not33 = icmp eq ptr %i.h, null
   br i1 %.not33, label %evutil_freeaddrinfo.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  store i32 2, ptr %4, align 8
-  store i32 17, ptr %i.g, align 4
+  store i64 73014444034, ptr %i.g, align 8
   %i.i = call ptr @evutil_new_addrinfo_(ptr noundef %0, i32 noundef %1, ptr noundef nonnull %3) ; 2 uses
   %.not34 = icmp eq ptr %i.i, null
   br i1 %.not34, label %bb.e, label %bb.i
@@ -1039,9 +1035,9 @@ bb.a:
   %i.d = alloca i32, align 4                      ; 4 uses
   %i.e = alloca i8, align 1                       ; 3 uses
   %i.f = alloca ptr, align 8                      ; 7 uses
-  %1 = alloca %struct.sockaddr_in, align 4        ; 6 uses
+  %1 = alloca %struct.sockaddr_in, align 4        ; 5 uses
   %2 = alloca %struct.sockaddr_in, align 4        ; 8 uses
-  %3 = alloca %struct.sockaddr_in6, align 4       ; 7 uses
+  %3 = alloca %struct.sockaddr_in6, align 4       ; 6 uses
   %4 = alloca %struct.sockaddr_in6, align 4       ; 8 uses
   %i.g = alloca i32, align 4                      ; 4 uses
   %i.h = alloca i32, align 4                      ; 4 uses
@@ -1177,9 +1173,7 @@ bb.l:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #21
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.al, i8 0, i64 12, i1 false)
-  store i16 2, ptr %1, align 4
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 2
-  store i16 13568, ptr %5, align 2
+  store i32 889192450, ptr %1, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #21
@@ -1228,9 +1222,7 @@ evutil_inet_pton.exit.i:                          ; preds = %bb.q, %bb.p, %bb.o,
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #21
   %i.bc = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %i.bc, i8 0, i64 24, i1 false)
-  store i16 10, ptr %3, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 2
-  store i16 13568, ptr %6, align 2
+  store i32 889192458, ptr %3, align 4
   %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.be = call i32 @evutil_inet_pton(i32 noundef 10, ptr noundef nonnull @.str.30, ptr noundef nonnull %i.bd) ; 0 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, i8 0, i64 16, i1 false)
@@ -1633,7 +1625,7 @@ bb.ab:                                            ; preds = %need_socktype_proto
 
 .lr.ph.i37:                                       ; preds = %bb.ab, %evutil_getaddrinfo_infer_protocols.exit.thread.i
   %.023.i = phi ptr [ %i.av, %evutil_getaddrinfo_infer_protocols.exit.thread.i ], [ %i.ak, %bb.ab ] ; 5 uses
-  %i.al = getelementptr inbounds nuw i8, ptr %.023.i, i64 12 ; 4 uses
+  %i.al = getelementptr inbounds nuw i8, ptr %.023.i, i64 12 ; 3 uses
   %i.am = load i32, ptr %i.al, align 4            ; 2 uses
   %.not.i.i = icmp eq i32 %i.am, 0
   %i.an = getelementptr inbounds nuw i8, ptr %.023.i, i64 8 ; 5 uses
@@ -1679,18 +1671,15 @@ bb.ai:                                            ; preds = %bb.af
   br label %evutil_getaddrinfo_infer_protocols.exit.thread.i
 
 bb.aj:                                            ; preds = %bb.ac
-  %i.ap = call ptr @event_mm_malloc_(i64 noundef 48) #21 ; 6 uses
+  %i.ap = call ptr @event_mm_malloc_(i64 noundef 48) #21 ; 5 uses
   %.not20.i = icmp eq ptr %i.ap, null
   br i1 %.not20.i, label %apply_socktype_protocol_hack.exit, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ap, ptr noundef nonnull align 8 dereferenceable(48) %.023.i, i64 48, i1 false)
-  store i32 1, ptr %i.an, align 8
-  store i32 6, ptr %i.al, align 4
+  store i64 25769803777, ptr %i.an, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
-  store i32 2, ptr %i.aq, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %i.ap, i64 12
-  store i32 17, ptr %5, align 4
+  store i64 73014444034, ptr %i.aq, align 8
   %i.ar = getelementptr inbounds nuw i8, ptr %.023.i, i64 40 ; 2 uses
   %i.as = load ptr, ptr %i.ar, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.ap, i64 40

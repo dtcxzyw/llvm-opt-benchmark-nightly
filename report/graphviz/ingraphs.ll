@@ -202,15 +202,13 @@ bb.c:                                             ; preds = %bb.b
   br label %new_ing.exit
 
 bb.d:                                             ; preds = %bb.b, %bb.a
-  %.sink36.i = phi ptr [ %i.a, %bb.b ], [ %0, %bb.a ] ; 9 uses
+  %.sink36.i = phi ptr [ %i.a, %bb.b ], [ %0, %bb.a ] ; 8 uses
   %.sink34.i = phi i8 [ 1, %bb.b ], [ 0, %bb.a ]
-  %3 = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 32
-  store i8 %.sink34.i, ptr %3, align 8, !tbaa !21
-  %i.c = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 12
-  store i32 0, ptr %i.c, align 4, !tbaa !11
+  %i.c = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 32
+  store i8 %.sink34.i, ptr %i.c, align 8, !tbaa !21
   store ptr %1, ptr %.sink36.i, align 8, !tbaa !12
   %i.d = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 8
-  store i32 0, ptr %i.d, align 8, !tbaa !13
+  store i64 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 36
   store i32 0, ptr %i.e, align 4, !tbaa !19
   %i.f = getelementptr inbounds nuw i8, ptr %.sink36.i, i64 16
@@ -314,15 +312,13 @@ bb.c:                                             ; preds = %bb.b
   br label %newIng.exit
 
 bb.d:                                             ; preds = %bb.b, %bb.a
-  %.sink36.i.i = phi ptr [ %i.a, %bb.b ], [ %0, %bb.a ] ; 8 uses
+  %.sink36.i.i = phi ptr [ %i.a, %bb.b ], [ %0, %bb.a ] ; 7 uses
   %.sink34.i.i = phi i8 [ 1, %bb.b ], [ 0, %bb.a ]
-  %2 = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 32
-  store i8 %.sink34.i.i, ptr %2, align 8, !tbaa !21
-  %i.c = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 12
-  store i32 0, ptr %i.c, align 4, !tbaa !11
+  %i.c = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 32
+  store i8 %.sink34.i.i, ptr %i.c, align 8, !tbaa !21
   store ptr %1, ptr %.sink36.i.i, align 8, !tbaa !12
   %i.d = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 8
-  store i32 0, ptr %i.d, align 8, !tbaa !13
+  store i64 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 36
   store i32 0, ptr %i.e, align 4, !tbaa !19
   %i.f = getelementptr inbounds nuw i8, ptr %.sink36.i.i, i64 16

@@ -201,9 +201,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.a, i8 0, i64 28, i1 false), !tbaa !21
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.b, i8 0, i64 28, i1 false), !tbaa !21
-  store i8 1, ptr %i.d, align 8, !tbaa !61
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 0, ptr %1, align 1, !tbaa !62
+  store i16 1, ptr %i.d, align 8
   ret void
 }
 
@@ -331,6 +329,4 @@ attributes #12 = { builtin nounwind }
 !58 = !{!"llvm.loop.unroll.runtime.disable"}
 !59 = !{!"_ZTSN4ncnn6OptionE", !23, i64 0, !23, i64 1, !23, i64 2, !23, i64 3, !7, i64 4, !15, i64 8, !15, i64 16, !7, i64 24, !23, i64 28, !23, i64 29, !23, i64 30, !23, i64 31, !23, i64 32, !23, i64 33, !23, i64 34, !23, i64 35, !23, i64 36, !23, i64 37, !23, i64 38, !23, i64 39, !7, i64 40, !23, i64 44, !23, i64 45, !23, i64 46, !23, i64 47, !6, i64 48, !23, i64 49, !23, i64 50, !23, i64 51, !23, i64 52, !23, i64 53, !23, i64 54, !23, i64 55, !23, i64 56, !23, i64 57, !23, i64 58, !23, i64 59, !23, i64 60, !23, i64 61, !23, i64 62, !23, i64 63}
 !60 = !{!59, !15, i64 8}
-!61 = !{!36, !23, i64 8}
-!62 = !{!36, !23, i64 9}
 end_hunk_0

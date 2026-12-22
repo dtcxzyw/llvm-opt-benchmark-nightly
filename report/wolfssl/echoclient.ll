@@ -204,7 +204,7 @@ declare ptr @wolfSSL_new(ptr noundef) local_unnamed_addr #4
 define internal fastcc void @tcp_connect(ptr nofree noundef nonnull captures(none) %0) unnamed_addr #5 {
 .split:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %1 = alloca %struct.sockaddr_in, align 4        ; 10 uses
+  %1 = alloca %struct.sockaddr_in, align 4        ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #14
   %i.b = load ptr, ptr @stderr, align 8, !tbaa !12
   %i.c = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.b, ptr noundef nonnull @.str.26, ptr noundef nonnull @.str.7, i32 noundef 11111) #16 ; 0 uses
@@ -231,9 +231,7 @@ bb.a:                                             ; preds = %.split
   %i.o = load i32, ptr %i.n, align 4, !tbaa !36
   %i.p = sext i32 %i.o to i64
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %i.j, ptr align 1 %i.m, i64 %i.p, i1 false)
-  store i16 2, ptr %1, align 4, !tbaa !39
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 2
-  store i16 26411, ptr %2, align 2, !tbaa !40
+  store i32 1730871298, ptr %1, align 4
   br label %build_addr.exit
 
 bb.b:                                             ; preds = %bb.a
@@ -241,12 +239,10 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %.split
-  store i16 2, ptr %1, align 4, !tbaa !39
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2
-  store i16 26411, ptr %3, align 2, !tbaa !40
+  store i32 1730871298, ptr %1, align 4
   %i.q = tail call i32 @inet_addr(ptr noundef nonnull @.str.7) #14
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i32 %i.q, ptr %i.r, align 4, !tbaa !41
+  store i32 %i.q, ptr %i.r, align 4, !tbaa !39
   br label %build_addr.exit
 
 build_addr.exit:                                  ; preds = %.critedge.i, %bb.c
@@ -542,7 +538,5 @@ attributes #20 = { cold }
 !36 = !{!34, !6, i64 20}
 !37 = !{!"in_addr", !6, i64 0}
 !38 = !{!"sockaddr_in", !32, i64 0, !32, i64 2, !37, i64 4, !5, i64 8}
-!39 = !{!38, !32, i64 0}
-!40 = !{!38, !32, i64 2}
-!41 = !{!38, !6, i64 4}
+!39 = !{!38, !6, i64 4}
 end_hunk_0

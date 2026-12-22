@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define void @stbte__compute_panel_locations(ptr nofree noundef captures(none) initializes((800872, 800876)) %0) local_unnamed_addr #7 {
 bb.a:
-  %i.a = alloca [4 x i32], align 16               ; 10 uses
+  %i.a = alloca [4 x i32], align 16               ; 9 uses
   %i.b = load i32, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5332), align 4, !tbaa !62 ; 6 uses
   %i.c = load i32, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5324), align 4, !tbaa !60 ; 3 uses
   %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5336), align 8, !tbaa !63 ; 10 uses
@@ -216,11 +216,9 @@ bb.a:
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 40), align 8, !tbaa !103
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 28), align 4, !tbaa !165
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 64), align 16, !tbaa !103
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 48), align 16, !tbaa !104
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 52), align 4, !tbaa !165
+  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 48), align 16
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 88), align 8, !tbaa !103
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 72), align 8, !tbaa !104
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 76), align 4, !tbaa !165
+  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @stbte__region, i64 72), align 8
   %i.f = sub nsw i32 %i.b, %i.c
   %i.g = sub nsw i32 %i.d, %i.e                   ; 9 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 800000
@@ -366,9 +364,7 @@ bb.v:                                             ; preds = %bb.u
   store i32 %i.e, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5392), align 8, !tbaa !106
   store i32 %i.f, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5380), align 4, !tbaa !107
   store i32 15, ptr getelementptr inbounds nuw (i8, ptr @stbte__ui, i64 5384), align 8, !tbaa !108
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i32 15, ptr %1, align 4, !tbaa !49
-  store i32 15, ptr %i.a, align 16, !tbaa !49
+  store i64 64424509455, ptr %i.a, align 16
   br label %.preheader.preheader
 
 bb.w:                                             ; preds = %bb.u

@@ -204,7 +204,7 @@ declare void @_ZN6ImPlot10PlotShadedIfEEvPKcPKT_S5_idiii(ptr noundef, ptr nounde
 define dso_local void @_ZN6ImPlot19Demo_MarkersAndTextEv() local_unnamed_addr #0 {
 bb.a:
   %0 = alloca %struct.ImVec2, align 8             ; 4 uses
-  %i.a = alloca [2 x i8], align 2                 ; 25 uses
+  %i.a = alloca [2 x i8], align 2                 ; 24 uses
   %i.b = alloca [2 x i8], align 2                 ; 65 uses
   %1 = alloca %struct.ImVec4, align 16            ; 40 uses
   %2 = alloca %struct.ImVec4, align 16            ; 40 uses
@@ -265,7 +265,7 @@ bb.h:                                             ; preds = %bb.g
   store i16 1025, ptr %i.a, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #20
   store i16 2826, ptr %i.b, align 2
-  %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 41 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 40 uses
   call void @_ZN5ImGui6PushIDEi(i32 noundef 0) #20
   %i.s = load float, ptr @_ZZN6ImPlot19Demo_MarkersAndTextEvE7mk_size, align 4, !tbaa !32
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
@@ -446,11 +446,8 @@ bb.h:                                             ; preds = %bb.g
   %i.by = load i8, ptr %i.r, align 1, !tbaa !48
   %i.bz = add i8 %i.by, -1
   store i8 %i.bz, ptr %i.r, align 1, !tbaa !48
-  store i8 6, ptr %i.a, align 2, !tbaa !48
-  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
-  store i8 9, ptr %9, align 1, !tbaa !48
-  store i8 10, ptr %i.b, align 2, !tbaa !48
-  store i8 11, ptr %i.r, align 1, !tbaa !48
+  store i16 2310, ptr %i.a, align 2
+  store i16 2826, ptr %i.b, align 2
   call void @_ZN5ImGui6PushIDEi(i32 noundef 0) #20
   %i.ca = load float, ptr @_ZZN6ImPlot19Demo_MarkersAndTextEvE7mk_size, align 4, !tbaa !32
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20

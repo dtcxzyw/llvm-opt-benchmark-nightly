@@ -205,19 +205,17 @@ bb.m:                                             ; preds = %_ZN11flatbuffers15v
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef zeroext i1 @_ZN11flatbuffers6VerifyERKN10reflection6SchemaERKNS0_6ObjectEPKhmjj(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef %2, i64 noundef %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #2 {
 bb.a:
-  %6 = alloca %"class.flatbuffers::VerifierTemplate", align 8 ; 12 uses
+  %6 = alloca %"class.flatbuffers::VerifierTemplate", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #20
   store ptr %2, ptr %6, align 8, !tbaa !86
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 %3, ptr %7, align 8, !tbaa !87
-  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i32 %4, ptr %i.a, align 8, !tbaa !14
-  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 20
-  store i32 %5, ptr %.sroa.43.0..sroa_idx.i.a, align 4, !tbaa !14
-  %.sroa.5.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i8 1, ptr %.sroa.5.0..sroa_idx.i.a, align 8, !tbaa !88
-  %.sroa.64.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 25
-  store i8 1, ptr %.sroa.64.0..sroa_idx.i, align 1, !tbaa !88
+  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 %3, ptr %i.a, align 8, !tbaa !87
+  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
+  store i32 %4, ptr %.sroa.43.0..sroa_idx.i.a, align 8, !tbaa !14
+  %.sroa.5.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 20
+  store i32 %5, ptr %.sroa.5.0..sroa_idx.i.a, align 4, !tbaa !14
+  %.sroa.64.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store i16 257, ptr %.sroa.64.0..sroa_idx.i, align 8
   %.sroa.75.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 32
   store i64 2147483647, ptr %.sroa.75.0..sroa_idx.i, align 8, !tbaa !16
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 40
@@ -620,19 +618,17 @@ _ZNK11flatbuffers5Table16VerifyTableStartILb0EEEbRNS_16VerifierTemplateIXT_EEE.e
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef zeroext i1 @_ZN11flatbuffers18VerifySizePrefixedERKN10reflection6SchemaERKNS0_6ObjectEPKhmjj(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef %2, i64 noundef %3, i32 noundef %4, i32 noundef %5) local_unnamed_addr #2 {
 bb.a:
-  %6 = alloca %"class.flatbuffers::VerifierTemplate", align 8 ; 12 uses
+  %6 = alloca %"class.flatbuffers::VerifierTemplate", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #20
   store ptr %2, ptr %6, align 8, !tbaa !86
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i64 %3, ptr %7, align 8, !tbaa !87
-  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store i32 %4, ptr %i.a, align 8, !tbaa !14
-  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 20
-  store i32 %5, ptr %.sroa.43.0..sroa_idx.i.a, align 4, !tbaa !14
-  %.sroa.5.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i8 1, ptr %.sroa.5.0..sroa_idx.i.a, align 8, !tbaa !88
-  %.sroa.64.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 25
-  store i8 1, ptr %.sroa.64.0..sroa_idx.i, align 1, !tbaa !88
+  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 %3, ptr %i.a, align 8, !tbaa !87
+  %.sroa.43.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
+  store i32 %4, ptr %.sroa.43.0..sroa_idx.i.a, align 8, !tbaa !14
+  %.sroa.5.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %6, i64 20
+  store i32 %5, ptr %.sroa.5.0..sroa_idx.i.a, align 4, !tbaa !14
+  %.sroa.64.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store i16 257, ptr %.sroa.64.0..sroa_idx.i, align 8
   %.sroa.75.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 32
   store i64 2147483647, ptr %.sroa.75.0..sroa_idx.i, align 8, !tbaa !16
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %6, i64 40

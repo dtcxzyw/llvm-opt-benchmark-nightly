@@ -41,13 +41,11 @@ bb.a:
   store ptr null, ptr %i.k, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 224
   store ptr null, ptr %i.l, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 236
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, i8 0, i64 32, i1 false)
-  store i32 -1, ptr %3, align 4
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 240
   store ptr null, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 232
-  store i32 0, ptr %i.n, align 8
+  store i64 -4294967296, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 192 ; 3 uses
   store ptr %i.o, ptr %i.o, align 8
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 200
@@ -450,7 +448,7 @@ uv__check_before_write.exit.thread:               ; preds = %bb.e, %bb.c, %bb.d,
 define internal fastcc i32 @uv__try_write(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef readonly captures(address_is_null) %3) unnamed_addr #0 {
 bb.a:
   %4 = alloca %struct.msghdr, align 8             ; 11 uses
-  %5 = alloca %union.uv__cmsg, align 8            ; 9 uses
+  %5 = alloca %union.uv__cmsg, align 8            ; 8 uses
   %i.a = tail call i32 @uv__getiovmax() #11
   %spec.select = tail call i32 @llvm.smin.i32(i32 %2, i32 %i.a) ; 3 uses
   %.not = icmp eq ptr %3, null
@@ -513,18 +511,16 @@ uv__handle_fd.exit:                               ; preds = %bb.d, %.sink.split.
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr %1, ptr %i.v, align 8
   %i.w = sext i32 %spec.select to i64
-  %6 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store i64 %i.w, ptr %6, align 8
-  %i.x = getelementptr inbounds nuw i8, ptr %4, i64 48
-  store i32 0, ptr %i.x, align 8
-  %i.y = getelementptr inbounds nuw i8, ptr %4, i64 32
-  store ptr %5, ptr %i.y, align 8
-  %i.z = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store i64 24, ptr %i.z, align 8
-  %i.aa = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i32 1, ptr %i.aa, align 8
-  %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 12
-  store i32 1, ptr %i.ab, align 4
+  %i.x = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store i64 %i.w, ptr %i.x, align 8
+  %i.y = getelementptr inbounds nuw i8, ptr %4, i64 48
+  store i32 0, ptr %i.y, align 8
+  %i.z = getelementptr inbounds nuw i8, ptr %4, i64 32
+  store ptr %5, ptr %i.z, align 8
+  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 40
+  store i64 24, ptr %i.aa, align 8
+  %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 4294967297, ptr %i.ab, align 8
   store i64 20, ptr %5, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i32 %.0.i, ptr %i.ac, align 8

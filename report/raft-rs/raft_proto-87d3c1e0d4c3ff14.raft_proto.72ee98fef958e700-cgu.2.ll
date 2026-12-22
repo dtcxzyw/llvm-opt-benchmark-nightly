@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.l
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef nonnull align 8 ptr @_RNvMs2_NtCslpwiOMB70Kp_8protobuf8repeatedINtB5_13RepeatedFieldNtNtNtCs9RMo4C3Dvu6_10raft_proto6protos7eraftpb5EntryE12push_defaultB14_(ptr noalias nofree noundef align 8 dereferenceable(32) %0) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [104 x i8], align 8               ; 14 uses
+  %i.a = alloca [104 x i8], align 8               ; 13 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.c = load i64, ptr %i.b, align 8, !noundef !4 ; 8 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -221,7 +221,6 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 96
-  store i8 0, ptr %i.i, align 8, !alias.scope !220
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 64
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, i8 0, i64 16, i1 false), !alias.scope !220
   store ptr @7, ptr %i.a, align 8, !alias.scope !220
@@ -234,8 +233,7 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store ptr inttoptr (i64 1 to ptr), ptr %.sroa.42.0..sroa_idx.i, align 8, !alias.scope !220
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 48
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 97
-  store i8 0, ptr %1, align 1, !alias.scope !220
+  store i16 0, ptr %i.i, align 8, !alias.scope !220
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.53.0..sroa_idx.i, i8 0, i64 16, i1 false), !alias.scope !220
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i8 0, i64 16, i1 false), !alias.scope !220
@@ -638,29 +636,27 @@ bb.a:
   %i.c = alloca [24 x i8], align 8                ; 6 uses
   %.sroa.13 = alloca [320 x i8], align 8          ; 5 uses
   %i.d = alloca [352 x i8], align 8               ; 12 uses
-  %i.e = alloca [112 x i8], align 8               ; 18 uses
+  %i.e = alloca [112 x i8], align 8               ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   store ptr %1, ptr %i.e, align 8
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  store i64 %2, ptr %.sroa.46.0..sroa_idx, align 8
-  %.sroa.57.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  store i64 0, ptr %.sroa.57.0..sroa_idx.a, align 8
-  %.sroa.68.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  store i64 %2, ptr %.sroa.68.0..sroa_idx.a, align 8
-  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 32
-  store i64 0, ptr %.sroa.7.0..sroa_idx.a, align 8
-  %.sroa.89.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 40
-  store i64 -1, ptr %.sroa.89.0..sroa_idx.a, align 8
-  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 48 ; 3 uses
-  store ptr %1, ptr %.sroa.9.0..sroa_idx.a, align 8
-  %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 56 ; 5 uses
-  store i64 %2, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8
-  %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 80 ; 5 uses
-  store i8 3, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 104
-  store i32 0, ptr %i.f, align 8
-  %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 108
-  store i32 100, ptr %i.g, align 4
+  %.sroa.57.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  store i64 %2, ptr %.sroa.57.0..sroa_idx.a, align 8
+  %.sroa.68.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 16
+  store i64 0, ptr %.sroa.68.0..sroa_idx.a, align 8
+  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  store i64 %2, ptr %.sroa.7.0..sroa_idx.a, align 8
+  %.sroa.89.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 32
+  store i64 0, ptr %.sroa.89.0..sroa_idx.a, align 8
+  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 40
+  store i64 -1, ptr %.sroa.9.0..sroa_idx.a, align 8
+  %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 48 ; 3 uses
+  store ptr %1, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8
+  %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.e, i64 56 ; 5 uses
+  store i64 %2, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8
+  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 80 ; 5 uses
+  store i8 3, ptr %i.f, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 104
+  store i64 429496729600, ptr %i.g, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.13)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !284
@@ -880,13 +876,13 @@ bb.q:                                             ; preds = %bb.o
 bb.r:                                             ; preds = %bb.q
   %i.ai = landingpad { ptr, i32 }
           cleanup                                 ; 3 uses
-  %i.aj = load i8, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !range !8, !alias.scope !289, !noundef !4 ; 2 uses
+  %i.aj = load i8, ptr %i.f, align 8, !range !8, !alias.scope !289, !noundef !4 ; 2 uses
   %i.ak = icmp samesign ult i8 %i.aj, 3
   br i1 %i.ak, label %bb.s, label %common.resume
 
 bb.s:                                             ; preds = %bb.r
   %.not.i.i = icmp eq i8 %i.aj, 2
-  %.val1.i.i = load i64, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
+  %.val1.i.i = load i64, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
   %i.al = icmp eq i64 %.val1.i.i, 0
   %or.cond81 = select i1 %.not.i.i, i1 true, i1 %i.al
   br i1 %or.cond81, label %common.resume, label %common.resume.sink.split
@@ -894,7 +890,7 @@ bb.s:                                             ; preds = %bb.r
 common.resume.sink.split:                         ; preds = %bb.s, %bb.x
   %.val1.i.i26.sink = phi i64 [ %.val1.i.i26, %bb.x ], [ %.val1.i.i, %bb.s ]
   %common.resume.op.ph = phi { ptr, i32 } [ %i.ap, %bb.x ], [ %i.ai, %bb.s ]
-  %.val.i.i27 = load ptr, ptr %.sroa.9.0..sroa_idx.a, align 8, !nonnull !4, !noundef !4
+  %.val.i.i27 = load ptr, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i27, i64 noundef range(i64 1, 0) %.val1.i.i26.sink, i64 noundef 1) #29, !noalias !4
   br label %common.resume
 
@@ -903,20 +899,20 @@ common.resume:                                    ; preds = %common.resume.sink.
   resume { ptr, i32 } %common.resume.op
 
 bb.t:                                             ; preds = %bb.q
-  %i.am = load i8, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !range !8, !alias.scope !290, !noundef !4 ; 2 uses
+  %i.am = load i8, ptr %i.f, align 8, !range !8, !alias.scope !290, !noundef !4 ; 2 uses
   %i.an = icmp samesign ult i8 %i.am, 3
   br i1 %i.an, label %bb.u, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24
 
 bb.u:                                             ; preds = %bb.t
   %.not.i.i.i.i = icmp eq i8 %i.am, 2
-  %.val1.i.i.i.i = load i64, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
+  %.val1.i.i.i.i = load i64, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
   %i.ao = icmp eq i64 %.val1.i.i.i.i, 0
   %or.cond83 = select i1 %.not.i.i.i.i, i1 true, i1 %i.ao
   br i1 %or.cond83, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24.sink.split
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24.sink.split: ; preds = %bb.u, %bb.z
   %.val1.i.i.i.i.sink = phi i64 [ %.val1.i.i.i.i22, %bb.z ], [ %.val1.i.i.i.i, %bb.u ]
-  %.val.i.i.i.i = load ptr, ptr %.sroa.9.0..sroa_idx.a, align 8, !nonnull !4, !noundef !4
+  %.val.i.i.i.i = load ptr, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i.i.i.i, i64 noundef range(i64 1, 0) %.val1.i.i.i.i.sink, i64 noundef 1) #29, !noalias !4
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24
 
@@ -932,25 +928,25 @@ bb.v:                                             ; preds = %bb.p, %bb.l
 bb.w:                                             ; preds = %bb.v
   %i.ap = landingpad { ptr, i32 }
           cleanup                                 ; 3 uses
-  %i.aq = load i8, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !range !8, !alias.scope !291, !noundef !4 ; 2 uses
+  %i.aq = load i8, ptr %i.f, align 8, !range !8, !alias.scope !291, !noundef !4 ; 2 uses
   %i.ar = icmp samesign ult i8 %i.aq, 3
   br i1 %i.ar, label %bb.x, label %common.resume
 
 bb.x:                                             ; preds = %bb.w
   %.not.i.i25 = icmp eq i8 %i.aq, 2
-  %.val1.i.i26 = load i64, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
+  %.val1.i.i26 = load i64, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
   %i.as = icmp eq i64 %.val1.i.i26, 0
   %or.cond = select i1 %.not.i.i25, i1 true, i1 %i.as
   br i1 %or.cond, label %common.resume, label %common.resume.sink.split
 
 bb.y:                                             ; preds = %bb.v
-  %i.at = load i8, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8, !range !8, !alias.scope !292, !noundef !4 ; 2 uses
+  %i.at = load i8, ptr %i.f, align 8, !range !8, !alias.scope !292, !noundef !4 ; 2 uses
   %i.au = icmp samesign ult i8 %i.at, 3
   br i1 %i.au, label %bb.z, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24
 
 bb.z:                                             ; preds = %bb.y
   %.not.i.i.i.i21 = icmp eq i8 %i.at, 2
-  %.val1.i.i.i.i22 = load i64, ptr %.sroa.9.sroa.4.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
+  %.val1.i.i.i.i22 = load i64, ptr %.sroa.9.sroa.6.0..sroa.9.0..sroa_idx.sroa_idx.a, align 8 ; 2 uses
   %i.av = icmp eq i64 %.val1.i.i.i.i22, 0
   %or.cond82 = select i1 %.not.i.i.i.i21, i1 true, i1 %i.av
   br i1 %or.cond82, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslpwiOMB70Kp_8protobuf18coded_input_stream16CodedInputStreamECs9RMo4C3Dvu6_10raft_proto.exit24.sink.split

@@ -204,7 +204,7 @@ define void @"_ZN4uuid3fmt89_$LT$impl$u20$core..convert..From$LT$uuid..Uuid$GT$$
 bb.a:
   %i.a = alloca [0 x i8], align 1
   %i.b = alloca [36 x i8], align 1                ; 4 uses
-  %i.c = alloca [24 x i8], align 8                ; 8 uses
+  %i.c = alloca [24 x i8], align 8                ; 6 uses
   %i.d = alloca [24 x i8], align 8                ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !105
   store i64 0, ptr %i.d, align 8, !noalias !105
@@ -213,12 +213,8 @@ bb.a:
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !105
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !105
-  %2 = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  store i32 -536870880, ptr %2, align 8, !noalias !105
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !105
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !105
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  store i64 3758096416, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !105
   store ptr %i.d, ptr %i.c, align 8, !noalias !105
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr @0, ptr %i.e, align 8, !noalias !105
@@ -621,9 +617,7 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.az
   %i.id = add i64 %.sroa.11.0187, %.sroa.082.0122134140
-  store i32 0, ptr %0, align 8
-  %.sroa.446.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 45, ptr %.sroa.446.0..sroa_idx, align 4
+  store i64 193273528320, ptr %0, align 8
   br label %bb.ax
 
 bb.bc:                                            ; preds = %bb.ba
@@ -1026,9 +1020,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.350.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 ptrtoint (ptr @64 to i64), ptr %.sroa.350.0..sroa_idx, align 16
   %.sroa.451.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 54, ptr %.sroa.451.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx52 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 0, ptr %.sroa.5.0..sroa_idx52, align 4
+  store i64 54, ptr %.sroa.451.0..sroa_idx, align 8
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a

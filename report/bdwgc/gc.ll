@@ -205,14 +205,12 @@ GC_new_kind_inner.exit:                           ; preds = %bb.n
   %i.t = add nuw nsw i32 %i.q, 1
   store i32 %i.t, ptr @GC_n_kinds, align 4
   %i.u = zext nneg i32 %i.q to i64
-  %i.v = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.u ; 6 uses
+  %i.v = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.u ; 5 uses
   store ptr %i.n, ptr %i.v, align 16
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.v, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false)
-  store i32 1, ptr %i.x, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.v, i64 28
-  store i32 1, ptr %2, align 4
+  store i64 4294967297, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 32
   store i32 0, ptr %i.y, align 16
   %i.z = getelementptr inbounds nuw i8, ptr %i.v, i64 40
@@ -233,16 +231,14 @@ GC_new_kind_inner.exit12:                         ; preds = %bb.p
   %i.ab = add nuw nsw i32 %i.q, 1
   store i32 %i.ab, ptr @GC_n_kinds, align 4
   %i.ac = zext nneg i32 %i.q to i64
-  %i.ad = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.ac ; 7 uses
+  %i.ad = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.ac ; 6 uses
   store ptr %i.n, ptr %i.ad, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
-  store ptr null, ptr %3, align 8
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
-  store i64 -21, ptr %i.ae, align 16
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
-  store i32 0, ptr %i.af, align 8
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.ad, i64 28
-  store i32 1, ptr %i.ag, align 4
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
+  store ptr null, ptr %i.ae, align 8
+  %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
+  store i64 -21, ptr %i.af, align 16
+  %i.ag = getelementptr inbounds nuw i8, ptr %i.ad, i64 24
+  store i64 4294967296, ptr %i.ag, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ad, i64 32
   store i32 0, ptr %i.ah, align 16
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ad, i64 40
@@ -276,16 +272,14 @@ GC_new_kind_inner.exit14:                         ; preds = %GC_new_free_list_in
   %i.ar = add nuw nsw i32 %i.am, 1
   store i32 %i.ar, ptr @GC_n_kinds, align 4
   %i.as = zext nneg i32 %i.am to i64
-  %i.at = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.as ; 7 uses
+  %i.at = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.as ; 6 uses
   store ptr %i.aj, ptr %i.at, align 16
-  %4 = getelementptr inbounds nuw i8, ptr %i.at, i64 8
-  store ptr null, ptr %4, align 8
-  %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 16
-  store i64 %i.aq, ptr %i.au, align 16
-  %i.av = getelementptr inbounds nuw i8, ptr %i.at, i64 24
-  store i32 0, ptr %i.av, align 8
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.at, i64 28
-  store i32 1, ptr %i.aw, align 4
+  %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 8
+  store ptr null, ptr %i.au, align 8
+  %i.av = getelementptr inbounds nuw i8, ptr %i.at, i64 16
+  store i64 %i.aq, ptr %i.av, align 16
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.at, i64 24
+  store i64 4294967296, ptr %i.aw, align 8
   %i.ax = getelementptr inbounds nuw i8, ptr %i.at, i64 32
   store i32 0, ptr %i.ax, align 16
   %i.ay = getelementptr inbounds nuw i8, ptr %i.at, i64 40
@@ -688,14 +682,12 @@ GC_new_kind_inner.exit:                           ; preds = %GC_new_free_list_in
   %i.p = add nuw nsw i32 %i.m, 1
   store i32 %i.p, ptr @GC_n_kinds, align 4
   %i.q = zext nneg i32 %i.m to i64
-  %i.r = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.q ; 6 uses
+  %i.r = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.q ; 5 uses
   store ptr %i.j, ptr %i.r, align 16
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 24
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.s, i8 0, i64 16, i1 false)
-  store i32 1, ptr %i.t, align 8
-  %0 = getelementptr inbounds nuw i8, ptr %i.r, i64 28
-  store i32 1, ptr %0, align 4
+  store i64 4294967297, ptr %i.t, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %i.r, i64 32 ; 2 uses
   store i32 0, ptr %i.u, align 16
   %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 40 ; 2 uses
@@ -1098,16 +1090,14 @@ GC_new_kind_inner.exit:                           ; preds = %GC_new_free_list_in
   %i.g = add nuw nsw i32 %i.d, 1
   store i32 %i.g, ptr @GC_n_kinds, align 4
   %i.h = zext nneg i32 %i.d to i64
-  %i.i = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.h ; 7 uses
+  %i.i = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.h ; 6 uses
   store ptr %i.a, ptr %i.i, align 16
-  %0 = getelementptr inbounds nuw i8, ptr %i.i, i64 8
-  store ptr null, ptr %0, align 8
-  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  store i64 -5, ptr %i.j, align 16
-  %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 24
-  store i32 1, ptr %i.k, align 8
-  %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 28
-  store i32 1, ptr %i.l, align 4
+  %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8
+  store ptr null, ptr %i.j, align 8
+  %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 16
+  store i64 -5, ptr %i.k, align 16
+  %i.l = getelementptr inbounds nuw i8, ptr %i.i, i64 24
+  store i64 4294967297, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 32
   store i32 0, ptr %i.m, align 16
   %i.n = getelementptr inbounds nuw i8, ptr %i.i, i64 40
@@ -1176,16 +1166,14 @@ GC_new_kind_inner.exit7:                          ; preds = %GC_new_free_list_in
   %i.ai = add nuw nsw i32 %i.ab, 1
   store i32 %i.ai, ptr @GC_n_kinds, align 4
   %i.aj = zext nneg i32 %i.ab to i64
-  %i.ak = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.aj ; 7 uses
+  %i.ak = getelementptr inbounds nuw [48 x i8], ptr @GC_obj_kinds, i64 %i.aj ; 6 uses
   store ptr %i.y, ptr %i.ak, align 16
-  %1 = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
-  store ptr null, ptr %1, align 8
-  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
-  store i64 %i.ah, ptr %i.al, align 16
-  %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 24
-  store i32 0, ptr %i.am, align 8
-  %i.an = getelementptr inbounds nuw i8, ptr %i.ak, i64 28
-  store i32 1, ptr %i.an, align 4
+  %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 8
+  store ptr null, ptr %i.al, align 8
+  %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 16
+  store i64 %i.ah, ptr %i.am, align 16
+  %i.an = getelementptr inbounds nuw i8, ptr %i.ak, i64 24
+  store i64 4294967296, ptr %i.an, align 8
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ak, i64 32
   store i32 0, ptr %i.ao, align 16
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ak, i64 40
@@ -1588,8 +1576,7 @@ bb.ad:                                            ; preds = %bb.ac
   br label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ac
-  store i32 5, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 232), align 8
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 236), align 4
+  store i64 4294967301, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 232), align 8
   br label %bb.ag
 
 bb.af:                                            ; preds = %.loopexit39.i
@@ -1682,8 +1669,7 @@ bb.ap:                                            ; preds = %bb.ao
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao
-  store i32 5, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 232), align 8
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 236), align 4
+  store i64 4294967301, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 232), align 8
   br label %bb.as
 
 bb.ar:                                            ; preds = %bb.an

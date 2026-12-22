@@ -204,31 +204,29 @@ define internal void @print_string_should_print_ascii() #8 {
 bb.a:
   %i.a = alloca [1024 x i8], align 16             ; 4 uses
   %0 = alloca %struct.printbuffer, align 8        ; 9 uses
-  %i.b = alloca [127 x i8], align 16              ; 15 uses
+  %i.b = alloca [127 x i8], align 16              ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   store <16 x i8> <i8 1, i8 2, i8 3, i8 4, i8 5, i8 6, i8 7, i8 8, i8 9, i8 10, i8 11, i8 12, i8 13, i8 14, i8 15, i8 16>, ptr %i.b, align 16, !tbaa !45
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store <16 x i8> <i8 17, i8 18, i8 19, i8 20, i8 21, i8 22, i8 23, i8 24, i8 25, i8 26, i8 27, i8 28, i8 29, i8 30, i8 31, i8 32>, ptr %1, align 16, !tbaa !45
-  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store <16 x i8> <i8 33, i8 34, i8 35, i8 36, i8 37, i8 38, i8 39, i8 40, i8 41, i8 42, i8 43, i8 44, i8 45, i8 46, i8 47, i8 48>, ptr %i.c, align 16, !tbaa !45
-  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 48
-  store <16 x i8> <i8 49, i8 50, i8 51, i8 52, i8 53, i8 54, i8 55, i8 56, i8 57, i8 58, i8 59, i8 60, i8 61, i8 62, i8 63, i8 64>, ptr %i.d, align 16, !tbaa !45
-  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 64
-  store <16 x i8> <i8 65, i8 66, i8 67, i8 68, i8 69, i8 70, i8 71, i8 72, i8 73, i8 74, i8 75, i8 76, i8 77, i8 78, i8 79, i8 80>, ptr %i.e, align 16, !tbaa !45
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 80
-  store <16 x i8> <i8 81, i8 82, i8 83, i8 84, i8 85, i8 86, i8 87, i8 88, i8 89, i8 90, i8 91, i8 92, i8 93, i8 94, i8 95, i8 96>, ptr %i.f, align 16, !tbaa !45
-  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 96
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 102, i8 103, i8 104, i8 105, i8 106, i8 107, i8 108, i8 109, i8 110, i8 111, i8 112>, ptr %i.g, align 16, !tbaa !45
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 112
-  store <8 x i8> <i8 113, i8 114, i8 115, i8 116, i8 117, i8 118, i8 119, i8 120>, ptr %i.h, align 16, !tbaa !45
-  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 120
-  store <4 x i8> <i8 121, i8 122, i8 123, i8 124>, ptr %i.i, align 8, !tbaa !45
-  %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 124
-  store i8 125, ptr %i.j, align 4, !tbaa !45
-  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 126
-  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 125
-  store i8 126, ptr %i.l, align 1, !tbaa !45
-  store i8 0, ptr %i.k, align 2, !tbaa !45
+  %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store <16 x i8> <i8 17, i8 18, i8 19, i8 20, i8 21, i8 22, i8 23, i8 24, i8 25, i8 26, i8 27, i8 28, i8 29, i8 30, i8 31, i8 32>, ptr %i.c, align 16, !tbaa !45
+  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 32
+  store <16 x i8> <i8 33, i8 34, i8 35, i8 36, i8 37, i8 38, i8 39, i8 40, i8 41, i8 42, i8 43, i8 44, i8 45, i8 46, i8 47, i8 48>, ptr %i.d, align 16, !tbaa !45
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 48
+  store <16 x i8> <i8 49, i8 50, i8 51, i8 52, i8 53, i8 54, i8 55, i8 56, i8 57, i8 58, i8 59, i8 60, i8 61, i8 62, i8 63, i8 64>, ptr %i.e, align 16, !tbaa !45
+  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 64
+  store <16 x i8> <i8 65, i8 66, i8 67, i8 68, i8 69, i8 70, i8 71, i8 72, i8 73, i8 74, i8 75, i8 76, i8 77, i8 78, i8 79, i8 80>, ptr %i.f, align 16, !tbaa !45
+  %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 80
+  store <16 x i8> <i8 81, i8 82, i8 83, i8 84, i8 85, i8 86, i8 87, i8 88, i8 89, i8 90, i8 91, i8 92, i8 93, i8 94, i8 95, i8 96>, ptr %i.g, align 16, !tbaa !45
+  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 96
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 102, i8 103, i8 104, i8 105, i8 106, i8 107, i8 108, i8 109, i8 110, i8 111, i8 112>, ptr %i.h, align 16, !tbaa !45
+  %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 112
+  store <8 x i8> <i8 113, i8 114, i8 115, i8 116, i8 117, i8 118, i8 119, i8 120>, ptr %i.i, align 16, !tbaa !45
+  %i.j = getelementptr inbounds nuw i8, ptr %i.b, i64 120
+  store <4 x i8> <i8 121, i8 122, i8 123, i8 124>, ptr %i.j, align 8, !tbaa !45
+  %i.k = getelementptr inbounds nuw i8, ptr %i.b, i64 124
+  %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 126
+  store i16 32381, ptr %i.k, align 4
+  store i8 0, ptr %i.l, align 2, !tbaa !45
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #28
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 24

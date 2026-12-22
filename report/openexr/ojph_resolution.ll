@@ -205,7 +205,7 @@ _ZNK4ojph5local9param_cod15packets_use_ephEv.exit.us: ; preds = %bb.w, %_ZNK4ojp
 
 _ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit: ; preds = %.lr.ph323, %_ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit
   %.0261322 = phi i32 [ %i.ma, %_ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit ], [ 0, %.lr.ph323 ] ; 2 uses
-  %.1321 = phi ptr [ %i.mb, %_ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit ], [ %.0263334, %.lr.ph323 ] ; 7 uses
+  %.1321 = phi ptr [ %i.mb, %_ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit ], [ %.0263334, %.lr.ph323 ] ; 6 uses
   %i.lr = load i32, ptr %i.hz, align 8, !tbaa !144
   %i.ls = shl i32 %.0261322, %i.lr
   %i.lt = add i32 %i.ls, %i.kc
@@ -215,12 +215,10 @@ _ZNK4ojph5local9param_cod19packets_may_use_sopEv.exit: ; preds = %.lr.ph323, %_Z
   %.sroa.0295.0.insert.ext = zext i32 %i.lv to i64
   %.sroa.0295.0.insert.insert = or disjoint i64 %.sroa.6.0.insert.shift, %.sroa.0295.0.insert.ext
   store i64 %.sroa.0295.0.insert.insert, ptr %i.lw, align 8, !tbaa !61
-  %13 = getelementptr inbounds nuw i8, ptr %.1321, i64 80
-  store ptr %i.kt, ptr %13, align 8, !tbaa !150
-  %i.lx = getelementptr inbounds nuw i8, ptr %.1321, i64 96
-  store i8 0, ptr %i.lx, align 8, !tbaa !151
-  %i.ly = getelementptr inbounds nuw i8, ptr %.1321, i64 97
-  store i8 0, ptr %i.ly, align 1, !tbaa !152
+  %i.lx = getelementptr inbounds nuw i8, ptr %.1321, i64 80
+  store ptr %i.kt, ptr %i.lx, align 8, !tbaa !150
+  %i.ly = getelementptr inbounds nuw i8, ptr %.1321, i64 96
+  store i16 0, ptr %i.ly, align 8
   store ptr %i.kv, ptr %.1321, align 8, !tbaa !153
   %i.lz = getelementptr inbounds nuw i8, ptr %.1321, i64 88
   store ptr null, ptr %i.lz, align 8, !tbaa !154

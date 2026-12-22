@@ -202,13 +202,11 @@ _ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integra
   %25 = alloca %"class.testing::Message", align 8 ; 7 uses
   %26 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #15
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 5 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
-  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 5 uses
-  store i32 3, ptr %1, align 8, !tbaa !44
-  store i32 1, ptr %2, align 8, !tbaa !44
-  store i32 4, ptr %i.h, align 4, !tbaa !44
-  store i32 2, ptr %i.i, align 4, !tbaa !44
+  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 4 uses
+  store i64 17179869187, ptr %1, align 8
+  store i64 8589934593, ptr %2, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #15
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %3)
   %i.j = load i8, ptr %3, align 8, !tbaa !32, !range !33, !noundef !34

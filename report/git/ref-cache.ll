@@ -202,12 +202,10 @@ bb.ay:                                            ; preds = %get_ref_dir.exit100
   %i.ex = phi i64 [ %i.el, %get_ref_dir.exit100._crit_edge ], [ %.pre151, %st_mult.exit ]
   %i.ey = phi ptr [ %.pre150, %get_ref_dir.exit100._crit_edge ], [ %i.eu, %st_mult.exit ]
   store i64 %.pre-phi, ptr %i.ct, align 8, !tbaa !45
-  %i.ez = getelementptr inbounds nuw [16 x i8], ptr %i.ey, i64 %i.ex ; 4 uses
+  %i.ez = getelementptr inbounds nuw [16 x i8], ptr %i.ey, i64 %i.ex ; 3 uses
   store ptr %i.ea, ptr %i.ez, align 8, !tbaa !49
-  %3 = getelementptr inbounds nuw i8, ptr %i.ez, i64 12
-  store i32 -1, ptr %3, align 4, !tbaa !48
   %i.fa = getelementptr inbounds nuw i8, ptr %i.ez, i64 8
-  store i32 0, ptr %i.fa, align 8, !tbaa !51
+  store i64 -4294967296, ptr %i.fa, align 8
   br i1 %.not90, label %bb.az, label %.critedge
 
 bb.az:                                            ; preds = %bb.ay

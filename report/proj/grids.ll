@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %i.o = getelementptr inbounds nuw i8, ptr %i.i, i64 72 ; 2 uses
   %i.p = invoke noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #34
-          to label %bb.d unwind label %bb.j       ; 17 uses
+          to label %bb.d unwind label %bb.j       ; 16 uses
 
 bb.d:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
@@ -217,9 +217,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.t = getelementptr inbounds nuw i8, ptr %i.p, i64 28
   store i8 0, ptr %i.t, align 4, !tbaa !73
   %i.u = getelementptr inbounds nuw i8, ptr %i.p, i64 40
-  store i32 3, ptr %i.u, align 8, !tbaa !75
-  %9 = getelementptr inbounds nuw i8, ptr %i.p, i64 44
-  store i32 3, ptr %9, align 4, !tbaa !76
+  store i64 12884901891, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.p, i64 48
   store i8 1, ptr %i.v, align 8, !tbaa !77
   %.sroa.58.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.p, i64 56
@@ -622,7 +620,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %i.o = getelementptr inbounds nuw i8, ptr %i.i, i64 72 ; 2 uses
   %i.p = invoke noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #34
-          to label %bb.d unwind label %bb.j       ; 17 uses
+          to label %bb.d unwind label %bb.j       ; 16 uses
 
 bb.d:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 8
@@ -634,9 +632,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.t = getelementptr inbounds nuw i8, ptr %i.p, i64 28
   store i8 0, ptr %i.t, align 4, !tbaa !73
   %i.u = getelementptr inbounds nuw i8, ptr %i.p, i64 40
-  store i32 3, ptr %i.u, align 8, !tbaa !75
-  %12 = getelementptr inbounds nuw i8, ptr %i.p, i64 44
-  store i32 3, ptr %12, align 4, !tbaa !76
+  store i64 12884901891, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %i.p, i64 48
   store i8 1, ptr %i.v, align 8, !tbaa !77
   %.sroa.58.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.p, i64 56
@@ -1039,7 +1035,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %i.p = getelementptr inbounds nuw i8, ptr %i.j, i64 72 ; 2 uses
   %i.q = invoke noalias noundef nonnull dereferenceable(144) ptr @_Znwm(i64 noundef 144) #34
-          to label %bb.d unwind label %bb.j       ; 17 uses
+          to label %bb.d unwind label %bb.j       ; 16 uses
 
 bb.d:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 8
@@ -1051,9 +1047,7 @@ bb.d:                                             ; preds = %_ZNSt7__cxx1112basi
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 28
   store i8 0, ptr %i.u, align 4, !tbaa !73
   %i.v = getelementptr inbounds nuw i8, ptr %i.q, i64 40
-  store i32 3, ptr %i.v, align 8, !tbaa !75
-  %7 = getelementptr inbounds nuw i8, ptr %i.q, i64 44
-  store i32 3, ptr %7, align 4, !tbaa !76
+  store i64 12884901891, ptr %i.v, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.q, i64 48
   store i8 1, ptr %i.w, align 8, !tbaa !77
   %.sroa.58.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.q, i64 56
@@ -1456,7 +1450,7 @@ define hidden void @_ZN5osgeo4proj20pj_generic_grid_initEP8PJconstsPKc(ptr dead_
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 6 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %4 = alloca %"class.std::vector.199", align 8   ; 10 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %6 = alloca %"class.std::vector.262", align 8   ; 13 uses
@@ -1465,11 +1459,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
   store ptr %i.c, ptr %3, align 8, !tbaa !67
-  store i8 115, ptr %i.c, align 8, !tbaa !73
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !71
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !73
+  store i16 115, ptr %i.c, align 8
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #31 ; 2 uses
   %i.f = icmp ugt i64 %i.e, 4611686018427387902
   br i1 %i.f, label %bb.b, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
@@ -1872,15 +1864,13 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %6 = alloca %"class.std::unique_ptr.183", align 8 ; 8 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
-  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #31
   %i.c = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 6 uses
   store ptr %i.c, ptr %8, align 8, !tbaa !67
-  store i8 115, ptr %i.c, align 8, !tbaa !73
   %i.d = getelementptr inbounds nuw i8, ptr %8, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !71
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !73
+  store i16 115, ptr %i.c, align 8
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #31 ; 2 uses
   %i.f = icmp ugt i64 %i.e, 4611686018427387902
   br i1 %i.f, label %bb.b, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i
@@ -2283,7 +2273,7 @@ define hidden void @_ZN5osgeo4proj13pj_vgrid_initEP8PJconstsPKc(ptr dead_on_unwi
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 6 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %4 = alloca %"class.std::vector.199", align 8   ; 10 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %6 = alloca %"class.std::vector.283", align 8   ; 13 uses
@@ -2292,11 +2282,9 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #31
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
   store ptr %i.c, ptr %3, align 8, !tbaa !67
-  store i8 115, ptr %i.c, align 8, !tbaa !73
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1, ptr %i.d, align 8, !tbaa !71
-  %9 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !73
+  store i16 115, ptr %i.c, align 8
   %i.e = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %2) #31 ; 2 uses
   %i.f = icmp ugt i64 %i.e, 4611686018427387902
   br i1 %i.f, label %bb.b, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i

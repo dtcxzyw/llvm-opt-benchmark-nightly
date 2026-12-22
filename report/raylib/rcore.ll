@@ -205,8 +205,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   store i8 1, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2718), align 2
   store i32 16843009, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2712), align 8
   store i32 32, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2732), align 4
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2725), align 1
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2724), align 4
+  store i16 257, ptr getelementptr inbounds nuw (i8, ptr @RLGL, i64 2724), align 4
   %i.f = load i32, ptr @GLAD_GL_KHR_texture_compression_astc_hdr, align 4
   %i.g = icmp ne i32 %i.f, 0
   %i.h = load i32, ptr @GLAD_GL_KHR_texture_compression_astc_ldr, align 4
@@ -609,8 +608,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1912), align 8
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1913), align 1
+  store i16 0, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1912), align 8
   ret void
 }
 
@@ -657,8 +655,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1912), align 8
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1913), align 1
+  store i16 257, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 1912), align 8
   ret void
 }
 
@@ -1061,7 +1058,7 @@ declare ptr @glfwSetCursorPosCallback(ptr noundef, ptr noundef) local_unnamed_ad
 ; Function Attrs: nounwind uwtable
 define internal void @MouseCursorPosCallback(ptr nofree readnone captures(none) %0, double noundef %1, double noundef %2) #0 {
 bb.a:
-  %3 = alloca %struct.GestureEvent, align 8       ; 7 uses
+  %3 = alloca %struct.GestureEvent, align 8       ; 6 uses
   %i.a = insertelement <2 x double> poison, double %1, i64 0
   %i.b = insertelement <2 x double> %i.a, double %2, i64 1
   %i.c = fptrunc <2 x double> %i.b to <2 x float> ; 3 uses
@@ -1070,9 +1067,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #56
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.d, i8 0, i64 96, i1 false)
-  store i32 2, ptr %3, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 1, ptr %4, align 4
+  store i64 4294967298, ptr %3, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.f = load <2 x i32>, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 28), align 4
   %i.g = sitofp <2 x i32> %i.f to <2 x float>
@@ -1475,7 +1470,7 @@ bb.e:                                             ; preds = %bb.a, %bb.d
 define void @TakeScreenshot(ptr noundef %0) local_unnamed_addr #25 {
 bb.a:
   %1 = alloca %struct.Vector2, align 8            ; 6 uses
-  %2 = alloca %struct.Image, align 8              ; 7 uses
+  %2 = alloca %struct.Image, align 8              ; 6 uses
   %i.a = alloca [4096 x i8], align 16             ; 8 uses
   %i.b = tail call ptr @strchr(ptr noundef nonnull dereferenceable(1) %0, i32 noundef 39) #57
   %.not = icmp eq ptr %i.b, null
@@ -1528,10 +1523,8 @@ bb.f:                                             ; preds = %GetWindowScaleDPI.e
   %i.t = fmul <2 x float> %.sroa.02.0, %i.s
   %i.u = fptosi <2 x float> %i.t to <2 x i32>
   store <2 x i32> %i.u, ptr %i.q, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store i32 1, ptr %3, align 8
-  %i.v = getelementptr inbounds nuw i8, ptr %2, i64 20
-  store i32 7, ptr %i.v, align 4
+  %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store i64 30064771073, ptr %i.v, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #56
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 4080
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.w, i8 0, i64 16, i1 false)
@@ -1934,8 +1927,7 @@ bb.b:                                             ; preds = %bb.a
   ]
 
 bb.c:                                             ; preds = %bb.b
-  store i8 46, ptr @GetDirectoryPath.dirPath, align 16
-  store i8 47, ptr getelementptr inbounds nuw (i8, ptr @GetDirectoryPath.dirPath, i64 1), align 1
+  store i16 12078, ptr @GetDirectoryPath.dirPath, align 16
   br label %.lr.ph.i.preheader
 
 .lr.ph.i.preheader:                               ; preds = %bb.b, %bb.b, %bb.c, %bb.a
@@ -2338,8 +2330,7 @@ bb.d:                                             ; preds = %.lr.ph
   br label %.loopexit
 
 bb.e:                                             ; preds = %bb.a
-  store i8 46, ptr @GetApplicationDirectory.appDir, align 16
-  store i8 47, ptr getelementptr inbounds nuw (i8, ptr @GetApplicationDirectory.appDir, i64 1), align 1
+  store i16 12078, ptr @GetApplicationDirectory.appDir, align 16
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.c, %bb.b, %bb.d, %bb.e
@@ -2742,7 +2733,7 @@ declare i64 @llvm.ctlz.i64(i64, i1 immarg) #31
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
 define internal fastcc void @sdefl_huff(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef range(i32 19, 289) %3, i32 noundef range(i32 7, 16) %4) unnamed_addr #53 {
 bb.a:
-  %i.a = alloca [16 x i32], align 16              ; 12 uses
+  %i.a = alloca [16 x i32], align 16              ; 11 uses
   %i.b = alloca [288 x i32], align 16             ; 13 uses
   %i.c = alloca [16 x i32], align 16              ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #56
@@ -3145,9 +3136,7 @@ bb.z:                                             ; preds = %._crit_edge.i, %sde
   br i1 %.not.i49, label %.new114, label %bb.z
 
 .new114:                                          ; preds = %._crit_edge.i
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i32 0, ptr %5, align 4
-  store i32 0, ptr %i.a, align 16
+  store i64 0, ptr %i.a, align 16
   %i.ih = add nsw i64 %i.gq, -1                   ; 2 uses
   %xtraiter116 = and i64 %i.ih, 3                 ; 3 uses
   %unroll_iter120 = and i64 %i.ih, -4

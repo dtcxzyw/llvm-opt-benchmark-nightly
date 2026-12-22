@@ -158,7 +158,7 @@ check_flag.exit84:                                ; preds = %bb.d
 
 bb.e:                                             ; preds = %bb.d
   %i.am = load ptr, ptr %i.x, align 8, !tbaa !52  ; 2 uses
-  %i.an = call noalias dereferenceable_or_null(2448) ptr @malloc(i64 noundef 2448) #13 ; 58 uses
+  %i.an = call noalias dereferenceable_or_null(2448) ptr @malloc(i64 noundef 2448) #13 ; 56 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 32
   %i.ap = call ptr @SUNDlsMat_newDenseMat(i64 noundef 6, i64 noundef 6) #11
   store ptr %i.ap, ptr %i.an, align 8, !tbaa !14
@@ -259,12 +259,10 @@ bb.e:                                             ; preds = %bb.d
   store <4 x i32> <i32 2, i32 36, i32 0, i32 3>, ptr %i.cp, align 8, !tbaa !23
   %i.cr = getelementptr inbounds nuw i8, ptr %i.an, i64 112
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.cq, i8 0, i64 12, i1 false), !tbaa !23
-  %2 = getelementptr inbounds nuw i8, ptr %i.an, i64 140
-  store i32 1, ptr %2, align 4, !tbaa !23
-  %i.cs = getelementptr inbounds nuw i8, ptr %i.an, i64 144
-  store i32 1, ptr %i.cs, align 8, !tbaa !23
-  %i.ct = getelementptr inbounds nuw i8, ptr %i.an, i64 148
-  store i32 1, ptr %i.ct, align 4, !tbaa !23
+  %i.cs = getelementptr inbounds nuw i8, ptr %i.an, i64 140
+  store i32 1, ptr %i.cs, align 4, !tbaa !23
+  %i.ct = getelementptr inbounds nuw i8, ptr %i.an, i64 144
+  store i64 4294967297, ptr %i.ct, align 8
   %i.cu = getelementptr inbounds nuw i8, ptr %i.an, i64 180
   store i32 4, ptr %i.cu, align 4, !tbaa !23
   %i.cv = getelementptr inbounds nuw i8, ptr %i.an, i64 152
@@ -273,9 +271,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.cv, i8 0, i64 12, i1 false), !tbaa !23
   %i.cx = getelementptr inbounds nuw i8, ptr %i.an, i64 164
   store <4 x i32> splat (i32 1), ptr %i.cx, align 4, !tbaa !23
-  store i32 1, ptr %i.cw, align 8, !tbaa !23
-  %3 = getelementptr inbounds nuw i8, ptr %i.an, i64 188
-  store i32 4, ptr %3, align 4, !tbaa !23
+  store i64 17179869185, ptr %i.cw, align 8
   %puts.i = call i32 @puts(ptr nonnull dereferenceable(1) @str) ; 0 uses
   %i.cy = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.18, i32 noundef 6) ; 0 uses
   %puts1.i = call i32 @puts(ptr nonnull dereferenceable(1) @str.1) ; 0 uses

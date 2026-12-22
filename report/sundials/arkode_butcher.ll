@@ -176,7 +176,7 @@ bb.a:
   br i1 %i.a, label %bb.n, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noalias dereferenceable_or_null(48) ptr @malloc(i64 noundef 48) #16 ; 15 uses
+  %i.b = tail call noalias dereferenceable_or_null(48) ptr @malloc(i64 noundef 48) #16 ; 14 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.n, label %bb.c
 
@@ -251,9 +251,7 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.k, %bb.j
-  store i32 0, ptr %i.b, align 8, !tbaa !19
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 4
-  store i32 0, ptr %2, align 4, !tbaa !20
+  store i64 0, ptr %i.b, align 8
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.b, %bb.a, %bb.m, %bb.l, %bb.i, %bb.g, %bb.f, %bb.d

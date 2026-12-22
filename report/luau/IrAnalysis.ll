@@ -205,7 +205,7 @@ _ZN4Luau7CodeGen5getOpERNS0_6IrInstEj.exit343.i.i.i: ; preds = %bb.ek, %bb.ej
   %.sroa.035.0.copyload.i.i.i = load i32, ptr %i.acc, align 4, !tbaa !35, !noalias !184
   %i.acd = lshr i32 %.sroa.035.0.copyload.i.i.i, 4 ; 2 uses
   %i.ace = trunc i32 %i.acd to i8                 ; 2 uses
-  %i.acf = load ptr, ptr %1, align 8, !tbaa !110, !noalias !184, !nonnull !66, !align !111 ; 7 uses
+  %i.acf = load ptr, ptr %1, align 8, !tbaa !110, !noalias !184, !nonnull !66, !align !111 ; 6 uses
   %i.acg = getelementptr inbounds nuw i8, ptr %i.acf, i64 32 ; 2 uses
   %i.ach = load i8, ptr %i.acg, align 8, !tbaa !71, !range !65, !noalias !184, !noundef !66
   %i.aci = trunc nuw i8 %i.ach to i1
@@ -313,9 +313,7 @@ bb.en:                                            ; preds = %_ZNSt6bitsetILm256E
   br i1 %exitcond.not.i.i.i.i.1, label %_ZN4Luau7CodeGen27BlockVmRegLiveInComputation10useVarargsEh.exit.i.i, label %_ZNKSt6bitsetILm256EE4testEm.exit.i.i96.i.i, !llvm.loop !2
 
 _ZN4Luau7CodeGen27BlockVmRegLiveInComputation10useVarargsEh.exit.i.i: ; preds = %_ZNKSt6bitsetILm256EE4testEm.exit.i.i96.i.i.prol.loopexit, %bb.en, %bb.em, %bb.el
-  store i8 0, ptr %i.acg, align 8, !tbaa !71, !noalias !184
-  %5 = getelementptr inbounds nuw i8, ptr %i.acf, i64 33
-  store i8 0, ptr %5, align 1, !tbaa !73, !noalias !184
+  store i16 0, ptr %i.acg, align 8, !noalias !184
   br label %.thread405.i.i.i
 
 .thread405.i.i.i:                                 ; preds = %_ZN4Luau7CodeGen27BlockVmRegLiveInComputation10useVarargsEh.exit.i.i, %_ZNSt6bitsetILm256EE3setEmb.exit.i100.i.i, %_ZNKSt6bitsetILm256EE4testEm.exit.i98.i.i, %_ZN4Luau7CodeGen5getOpERNS0_6IrInstEj.exit341.i.i.i, %_ZN4Luau7CodeGen27BlockVmRegLiveInComputation8maybeUseENS0_4IrOpE.exit104.i.i, %_ZN4Luau7CodeGen27BlockVmRegLiveInComputation3useENS0_4IrOpEi.exit108.i.i, %bb.dw, %_ZN4Luau7CodeGen5getOpERNS0_6IrInstEj.exit335.i.i.i
@@ -718,7 +716,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.h = trunc i32 %1 to i8                       ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.j = load ptr, ptr %0, align 8, !tbaa !110, !nonnull !66, !align !111 ; 7 uses
+  %i.j = load ptr, ptr %0, align 8, !tbaa !110, !nonnull !66, !align !111 ; 6 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 32 ; 2 uses
   %i.l = load i8, ptr %i.k, align 8, !tbaa !71, !range !65, !noundef !66
   %i.m = trunc nuw i8 %i.l to i1
@@ -828,9 +826,7 @@ bb.e:                                             ; preds = %_ZNSt6bitsetILm256E
   br i1 %exitcond.not.i.i.1, label %_ZN4Luau7CodeGen27BlockVmRegLiveInComputation10useVarargsEh.exit, label %_ZNKSt6bitsetILm256EE4testEm.exit.i.i, !llvm.loop !2
 
 _ZN4Luau7CodeGen27BlockVmRegLiveInComputation10useVarargsEh.exit: ; preds = %_ZNKSt6bitsetILm256EE4testEm.exit.i.i.prol.loopexit, %bb.e, %bb.c, %bb.d
-  store i8 0, ptr %i.k, align 8, !tbaa !71
-  %3 = getelementptr inbounds nuw i8, ptr %i.j, i64 33
-  store i8 0, ptr %3, align 1, !tbaa !73
+  store i16 0, ptr %i.k, align 8
   br label %.loopexit
 
 bb.f:                                             ; preds = %.lr.ph, %bb.h

@@ -204,13 +204,12 @@ bb.e:                                             ; preds = %_ZN4Luau6detail14De
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @_GLOBAL__sub_I_AssemblyBuilderX64.cpp() #15 section ".text.startup" {
 bb.a:
-  store i8 0, ptr @_ZN5FFlag19LuauCodegenRexWidthE, align 8, !tbaa !22
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 1), align 1, !tbaa !118
-  store ptr @.str, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 8), align 8, !tbaa !119
-  %i.a = load ptr, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !120
-  store ptr %i.a, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 16), align 8, !tbaa !121
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 24), align 8, !tbaa !122
-  store ptr @_ZN5FFlag19LuauCodegenRexWidthE, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !120
+  store i16 0, ptr @_ZN5FFlag19LuauCodegenRexWidthE, align 8
+  store ptr @.str, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 8), align 8, !tbaa !118
+  %i.a = load ptr, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !119
+  store ptr %i.a, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 16), align 8, !tbaa !120
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag19LuauCodegenRexWidthE, i64 24), align 8, !tbaa !121
+  store ptr @_ZN5FFlag19LuauCodegenRexWidthE, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !119
   ret void
 }
 
@@ -373,9 +372,8 @@ attributes #23 = { allocsize(0) }
 !115 = distinct !{!115, !75}
 !116 = !{!46, !46, i64 0}
 !117 = !{!86, !8, i64 8}
-!118 = !{!21, !19, i64 1}
-!119 = !{!21, !12, i64 8}
-!120 = !{!20, !20, i64 0}
-!121 = !{!21, !20, i64 16}
-!122 = !{!21, !8, i64 24}
+!118 = !{!21, !12, i64 8}
+!119 = !{!20, !20, i64 0}
+!120 = !{!21, !20, i64 16}
+!121 = !{!21, !8, i64 24}
 end_hunk_0

@@ -202,11 +202,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.e, ptr %0, align 8, !tbaa !18
-  store i8 39, ptr %i.e, align 8, !tbaa !15
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.f, align 8, !tbaa !14
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %7, align 1, !tbaa !15
+  store i16 39, ptr %i.e, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -244,131 +242,105 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !18
-  store i8 7, ptr %i.h, align 8, !tbaa !15
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.i, align 8, !tbaa !14
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %8, align 1, !tbaa !15
+  store i16 7, ptr %i.h, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.f:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.j, ptr %0, align 8, !tbaa !18
-  store i8 8, ptr %i.j, align 8, !tbaa !15
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.k, align 8, !tbaa !14
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !15
+  store i16 8, ptr %i.j, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.g:                                             ; preds = %bb.c, %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.l, ptr %0, align 8, !tbaa !18
-  store i8 9, ptr %i.l, align 8, !tbaa !15
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.m, align 8, !tbaa !14
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %10, align 1, !tbaa !15
+  store i16 9, ptr %i.l, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.h:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.n, ptr %0, align 8, !tbaa !18
-  store i8 10, ptr %i.n, align 8, !tbaa !15
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.o, align 8, !tbaa !14
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %11, align 1, !tbaa !15
+  store i16 10, ptr %i.n, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.i:                                             ; preds = %bb.c
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.p, ptr %0, align 8, !tbaa !18
-  store i8 11, ptr %i.p, align 8, !tbaa !15
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.q, align 8, !tbaa !14
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %12, align 1, !tbaa !15
+  store i16 11, ptr %i.p, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.j:                                             ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.r, ptr %0, align 8, !tbaa !18
-  store i8 12, ptr %i.r, align 8, !tbaa !15
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.s, align 8, !tbaa !14
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %13, align 1, !tbaa !15
+  store i16 12, ptr %i.r, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.k:                                             ; preds = %bb.c
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.t, ptr %0, align 8, !tbaa !18
-  store i8 13, ptr %i.t, align 8, !tbaa !15
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.u, align 8, !tbaa !14
-  %14 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %14, align 1, !tbaa !15
+  store i16 13, ptr %i.t, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.l:                                             ; preds = %bb.c
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.v, ptr %0, align 8, !tbaa !18
-  store i8 27, ptr %i.v, align 8, !tbaa !15
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.w, align 8, !tbaa !14
-  %15 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %15, align 1, !tbaa !15
+  store i16 27, ptr %i.v, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.m:                                             ; preds = %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.x, ptr %0, align 8, !tbaa !18
-  store i8 32, ptr %i.x, align 8, !tbaa !15
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.y, align 8, !tbaa !14
-  %16 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %16, align 1, !tbaa !15
+  store i16 32, ptr %i.x, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.n:                                             ; preds = %bb.c
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.z, ptr %0, align 8, !tbaa !18
-  store i8 34, ptr %i.z, align 8, !tbaa !15
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.aa, align 8, !tbaa !14
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %17, align 1, !tbaa !15
+  store i16 34, ptr %i.z, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.o:                                             ; preds = %bb.c
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.ab, ptr %0, align 8, !tbaa !18
-  store i8 39, ptr %i.ab, align 8, !tbaa !15
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.ac, align 8, !tbaa !14
-  %18 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %18, align 1, !tbaa !15
+  store i16 39, ptr %i.ab, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.p:                                             ; preds = %bb.c
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.ad, ptr %0, align 8, !tbaa !18
-  store i8 92, ptr %i.ad, align 8, !tbaa !15
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.ae, align 8, !tbaa !14
-  %19 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %19, align 1, !tbaa !15
+  store i16 92, ptr %i.ad, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.q:                                             ; preds = %bb.c
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.af, ptr %0, align 8, !tbaa !18
-  store i8 47, ptr %i.af, align 8, !tbaa !15
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.ag, align 8, !tbaa !14
-  %20 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %20, align 1, !tbaa !15
+  store i16 47, ptr %i.af, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EmcRKS3_.exit
 
 bb.r:                                             ; preds = %bb.c

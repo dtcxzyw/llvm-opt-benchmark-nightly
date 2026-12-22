@@ -202,57 +202,43 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond103.i.i, label %bb.j, label %bb.k
 
 bb.c:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.060.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 92, ptr %.sroa.060.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 23644, ptr %0, align 4, !alias.scope !200
   %.sroa.060.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.060.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.d:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.049.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 110, ptr %.sroa.049.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 28252, ptr %0, align 4, !alias.scope !200
   %.sroa.049.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.049.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.e:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.038.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 116, ptr %.sroa.038.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 29788, ptr %0, align 4, !alias.scope !200
   %.sroa.038.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.038.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.f:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.027.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 114, ptr %.sroa.027.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 29276, ptr %0, align 4, !alias.scope !200
   %.sroa.027.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.027.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.g:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.016.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 48, ptr %.sroa.016.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 12380, ptr %0, align 4, !alias.scope !200
   %.sroa.016.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.016.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.h:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.071.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 34, ptr %.sroa.071.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 8796, ptr %0, align 4, !alias.scope !200
   %.sroa.071.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.071.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit
 
 bb.i:                                             ; preds = %bb.a
-  store i8 92, ptr %0, align 4, !alias.scope !200
-  %.sroa.082.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 39, ptr %.sroa.082.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !200
+  store i16 10076, ptr %0, align 4, !alias.scope !200
   %.sroa.082.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   store i64 0, ptr %.sroa.082.sroa.5.0..sroa_idx.i.i, align 2, !alias.scope !200
   br label %_RNCNvMsn_NtNtCslLGyqsphxMB_10widestring6utfstr4iterINtB7_11EscapeDebugNtB7_10CharsUtf32E3new0Cs4RW8js5ES7g_4fish.exit

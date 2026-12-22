@@ -202,13 +202,11 @@ _ZN6hermes2vm13JSArrayBuffer20setExternalFinalizerERNS0_7RuntimeENS0_6HandleIS1_
 _ZN6hermes2vm13JSArrayBuffer20setExternalFinalizerERNS0_7RuntimeENS0_6HandleIS1_EENS4_INS0_11HermesValueEEE.exit.thread21: ; preds = %bb.e, %_ZN6hermes2vm13JSArrayBuffer20setExternalFinalizerERNS0_7RuntimeENS0_6HandleIS1_EENS4_INS0_11HermesValueEEE.exit
   %.sroa.0.0.copyload.i.i = load i64, ptr %1, align 8, !tbaa !31
   %i.x = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
-  %i.y = inttoptr i64 %i.x to ptr                 ; 4 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.y, i64 37
-  store i8 1, ptr %7, align 1, !tbaa !26
+  %i.y = inttoptr i64 %i.x to ptr                 ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 32
   store i32 %3, ptr %i.z, align 8, !tbaa !32
   %i.aa = getelementptr inbounds nuw i8, ptr %i.y, i64 36
-  store i8 1, ptr %i.aa, align 4, !tbaa !29
+  store i16 257, ptr %i.aa, align 4
   %i.ab = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   %i.ac = ptrtoint ptr %2 to i64
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 1512

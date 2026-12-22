@@ -141,7 +141,7 @@ check_retval.exit74:                              ; preds = %bb.b
   br label %bb.aq
 
 bb.c:                                             ; preds = %bb.b
-  %i.af = tail call noalias dereferenceable_or_null(2448) ptr @malloc(i64 noundef 2448) #12 ; 58 uses
+  %i.af = tail call noalias dereferenceable_or_null(2448) ptr @malloc(i64 noundef 2448) #12 ; 56 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.af, i64 32
   %i.ah = tail call ptr @SUNDlsMat_newDenseMat(i64 noundef 6, i64 noundef 6) #10
   store ptr %i.ah, ptr %i.af, align 8, !tbaa !14
@@ -244,12 +244,10 @@ bb.c:                                             ; preds = %bb.b
   store <4 x i32> <i32 2, i32 36, i32 0, i32 3>, ptr %i.cj, align 8, !tbaa !23
   %i.cl = getelementptr inbounds nuw i8, ptr %i.af, i64 112
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.ck, i8 0, i64 12, i1 false), !tbaa !23
-  %0 = getelementptr inbounds nuw i8, ptr %i.af, i64 140
-  store i32 1, ptr %0, align 4, !tbaa !23
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.af, i64 144
-  store i32 1, ptr %i.cm, align 8, !tbaa !23
-  %i.cn = getelementptr inbounds nuw i8, ptr %i.af, i64 148
-  store i32 1, ptr %i.cn, align 4, !tbaa !23
+  %i.cm = getelementptr inbounds nuw i8, ptr %i.af, i64 140
+  store i32 1, ptr %i.cm, align 4, !tbaa !23
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.af, i64 144
+  store i64 4294967297, ptr %i.cn, align 8
   %i.co = getelementptr inbounds nuw i8, ptr %i.af, i64 180
   store i32 4, ptr %i.co, align 4, !tbaa !23
   %i.cp = getelementptr inbounds nuw i8, ptr %i.af, i64 152
@@ -258,9 +256,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.cp, i8 0, i64 12, i1 false), !tbaa !23
   %i.cr = getelementptr inbounds nuw i8, ptr %i.af, i64 164
   store <4 x i32> splat (i32 1), ptr %i.cr, align 4, !tbaa !23
-  store i32 1, ptr %i.cq, align 8, !tbaa !23
-  %1 = getelementptr inbounds nuw i8, ptr %i.af, i64 188
-  store i32 4, ptr %1, align 4, !tbaa !23
+  store i64 17179869185, ptr %i.cq, align 8
   %puts.i = tail call i32 @puts(ptr nonnull dereferenceable(1) @str) ; 0 uses
   %i.cs = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.16, i32 noundef 6) ; 0 uses
   %puts1.i = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.1) ; 0 uses

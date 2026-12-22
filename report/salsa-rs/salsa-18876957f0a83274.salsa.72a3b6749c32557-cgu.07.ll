@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
   %i.b = alloca [32 x i8], align 8                ; 5 uses
   %i.c = alloca [56 x i8], align 8                ; 8 uses
-  %i.d = alloca [184 x i8], align 8               ; 14 uses
+  %i.d = alloca [184 x i8], align 8               ; 13 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.f = load i64, ptr %i.e, align 8, !noundef !4 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -268,15 +268,13 @@ _RNvMs_NtCsC8CapfvpQ1_5salsa12active_queryNtB4_11ActiveQuery3new.exit: ; preds =
   store i64 1, ptr %i.r, align 8, !alias.scope !296
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(184) %i.d, ptr noundef nonnull align 8 dereferenceable(56) %i.c, i64 56, i1 false), !noalias !297
   %i.s = getelementptr inbounds nuw i8, ptr %i.d, i64 180
-  store i8 0, ptr %i.s, align 4, !alias.scope !296
   %i.t = getelementptr inbounds nuw i8, ptr %i.d, i64 64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.t, ptr noundef nonnull align 8 dereferenceable(32) @25, i64 32, i1 false), !noalias !297
   %i.u = getelementptr inbounds nuw i8, ptr %i.d, i64 96
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.u, ptr noundef nonnull align 8 dereferenceable(32) @25, i64 32, i1 false), !noalias !297
   %i.v = getelementptr inbounds nuw i8, ptr %i.d, i64 128
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.v, ptr noundef nonnull align 8 dereferenceable(32) @25, i64 32, i1 false), !noalias !297
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 181
-  store i8 0, ptr %2, align 1, !alias.scope !296
+  store i16 0, ptr %i.s, align 4, !alias.scope !296
   %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 160
   store i64 %i.k, ptr %i.w, align 8, !alias.scope !296
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !298
@@ -322,17 +320,15 @@ bb.h:                                             ; preds = %bb.i, %_RNvMsF_NtCs
 bb.i:                                             ; preds = %bb.a
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8, !nonnull !4, !noundef !4
-  %i.aj = getelementptr inbounds nuw [184 x i8], ptr %i.ai, i64 %i.f ; 5 uses
+  %i.aj = getelementptr inbounds nuw [184 x i8], ptr %i.ai, i64 %i.f ; 4 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 168
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.ak, ptr noundef nonnull align 4 dereferenceable(12) %1, i64 12, i1 false)
-  %3 = getelementptr inbounds nuw i8, ptr %i.aj, i64 182
-  store i8 3, ptr %3, align 2
-  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 56
-  store i64 1, ptr %i.al, align 8
-  %i.am = getelementptr inbounds nuw i8, ptr %i.aj, i64 180
-  store i8 0, ptr %i.am, align 4
-  %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 181
-  store i8 0, ptr %i.an, align 1
+  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 182
+  store i8 3, ptr %i.al, align 2
+  %i.am = getelementptr inbounds nuw i8, ptr %i.aj, i64 56
+  store i64 1, ptr %i.am, align 8
+  %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 180
+  store i16 0, ptr %i.an, align 4
   br label %bb.h
 }
 

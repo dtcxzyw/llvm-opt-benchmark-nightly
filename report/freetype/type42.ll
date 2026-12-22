@@ -202,14 +202,12 @@ bb.bp:                                            ; preds = %bb.bo
   %i.ka = getelementptr inbounds nuw i8, ptr %i.k, i64 64
   %i.kb = load ptr, ptr %i.ka, align 8, !tbaa !205 ; 4 uses
   store ptr %1, ptr %8, align 8, !tbaa !206
-  %i.kc = getelementptr inbounds nuw i8, ptr %8, i64 12 ; 2 uses
-  store i16 3, ptr %i.kc, align 4, !tbaa !207
-  %i.kd = getelementptr inbounds nuw i8, ptr %8, i64 14 ; 5 uses
-  store i16 1, ptr %i.kd, align 2, !tbaa !208
+  %i.kc = getelementptr inbounds nuw i8, ptr %8, i64 12
+  %i.kd = getelementptr inbounds nuw i8, ptr %8, i64 14 ; 4 uses
   %i.ke = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 5 uses
-  store i32 1970170211, ptr %i.ke, align 8, !tbaa !209
+  store i64 281489831782755, ptr %i.ke, align 8
   %i.kf = getelementptr inbounds nuw i8, ptr %i.kb, i64 24 ; 2 uses
-  %i.kg = load ptr, ptr %i.kf, align 8, !tbaa !211
+  %i.kg = load ptr, ptr %i.kf, align 8, !tbaa !208
   %i.kh = call i32 @FT_CMap_New(ptr noundef %i.kg, ptr noundef null, ptr noundef nonnull %8, ptr noundef null) #13 ; 3 uses
   %.not141 = icmp eq i32 %i.kh, 0
   br i1 %.not141, label %bb.br, label %bb.bq
@@ -222,7 +220,7 @@ bb.bq:                                            ; preds = %bb.bp
   ]
 
 bb.br:                                            ; preds = %bb.bq, %bb.bq, %bb.bp
-  store i16 7, ptr %i.kc, align 4, !tbaa !207
+  store i16 7, ptr %i.kc, align 4, !tbaa !209
   %i.ki = getelementptr inbounds nuw i8, ptr %1, i64 544
   %i.kj = load i32, ptr %i.ki, align 8, !tbaa !171
   switch i32 %i.kj, label %.thread [
@@ -233,25 +231,25 @@ bb.br:                                            ; preds = %bb.bq, %bb.bq, %bb.
   ]
 
 bb.bs:                                            ; preds = %bb.br
-  store i32 1094995778, ptr %i.ke, align 8, !tbaa !209
-  store i16 0, ptr %i.kd, align 2, !tbaa !208
+  store i32 1094995778, ptr %i.ke, align 8, !tbaa !210
+  store i16 0, ptr %i.kd, align 2, !tbaa !211
   br label %bb.bw
 
 bb.bt:                                            ; preds = %bb.br
-  store i32 1094992453, ptr %i.ke, align 8, !tbaa !209
-  store i16 1, ptr %i.kd, align 2, !tbaa !208
+  store i32 1094992453, ptr %i.ke, align 8, !tbaa !210
+  store i16 1, ptr %i.kd, align 2, !tbaa !211
   %i.kk = getelementptr inbounds nuw i8, ptr %i.kb, i64 8
   br label %bb.bw
 
 bb.bu:                                            ; preds = %bb.br
-  store i32 1094992451, ptr %i.ke, align 8, !tbaa !209
-  store i16 2, ptr %i.kd, align 2, !tbaa !208
+  store i32 1094992451, ptr %i.ke, align 8, !tbaa !210
+  store i16 2, ptr %i.kd, align 2, !tbaa !211
   %i.kl = getelementptr inbounds nuw i8, ptr %i.kb, i64 16
   br label %bb.bw
 
 bb.bv:                                            ; preds = %bb.br
-  store i32 1818326065, ptr %i.ke, align 8, !tbaa !209
-  store i16 3, ptr %i.kd, align 2, !tbaa !208
+  store i32 1818326065, ptr %i.ke, align 8, !tbaa !210
+  store i16 3, ptr %i.kd, align 2, !tbaa !211
   br label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv, %bb.bu, %bb.bt, %bb.bs
@@ -654,11 +652,11 @@ begin_hunk_1_@llvm.bswap.i32
 !204 = !{!34, !20, i64 24}
 !205 = !{!65, !62, i64 64}
 !206 = !{!47, !46, i64 0}
-!207 = !{!47, !27, i64 12}
-!208 = !{!47, !27, i64 14}
-!209 = !{!47, !5, i64 8}
-!210 = !{!"T1_CMap_ClassesRec_", !48, i64 0, !48, i64 8, !48, i64 16, !48, i64 24}
-!211 = !{!210, !48, i64 24}
+!207 = !{!"T1_CMap_ClassesRec_", !48, i64 0, !48, i64 8, !48, i64 16, !48, i64 24}
+!208 = !{!207, !48, i64 24}
+!209 = !{!47, !27, i64 12}
+!210 = !{!47, !5, i64 8}
+!211 = !{!47, !27, i64 14}
 !212 = !{!48, !48, i64 0}
 !213 = !{!35, !21, i64 0}
 !214 = !{!35, !21, i64 8}

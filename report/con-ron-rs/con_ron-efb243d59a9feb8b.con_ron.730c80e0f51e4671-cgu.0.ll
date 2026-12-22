@@ -205,15 +205,13 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 7 uses
   %i.b = alloca [24 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
-  %i.d = alloca [96 x i8], align 16               ; 17 uses
+  %i.d = alloca [96 x i8], align 16               ; 16 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 96
   %i.f = load ptr, ptr %i.e, align 16, !nonnull !6, !align !14, !noundef !6
   %i.g = ptrtoint ptr %i.f to i64                 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 81
-  store i8 1, ptr %2, align 1
   %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 80 ; 3 uses
-  store i8 0, ptr %i.h, align 16
+  store i16 256, ptr %i.h, align 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %i.d, ptr noundef nonnull align 16 dereferenceable(80) %1, i64 80, i1 false)
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.j = load ptr, ptr %i.i, align 16, !nonnull !6, !align !14, !noundef !6 ; 8 uses
@@ -616,7 +614,7 @@ define void @_RNvNtCs9SoWnvuPPXN_7con_ron7modular11shell_quote(ptr dead_on_unwin
 bb.a:
   %i.a = alloca [4 x i8], align 4                 ; 10 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [72 x i8], align 8                ; 24 uses
+  %i.c = alloca [72 x i8], align 8                ; 23 uses
   %i.d = alloca [24 x i8], align 8                ; 11 uses
   %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = alloca [24 x i8], align 8                ; 8 uses
@@ -715,9 +713,7 @@ _RNvMs8_NtCs8bmpqCyVStp_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCs9SoW
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   store i64 %2, ptr %.sroa.11.0..sroa_idx, align 8, !noalias !4304
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 48
-  store i32 39, ptr %.sroa.12.0..sroa_idx, align 8, !noalias !4304
-  %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 52
-  store i32 39, ptr %.sroa.14.0..sroa_idx, align 4, !noalias !4304
+  store i64 167503724583, ptr %.sroa.12.0..sroa_idx, align 8, !noalias !4304
   %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 56
   store i8 1, ptr %.sroa.15.0..sroa_idx, align 8, !noalias !4304
   %.sroa.16178.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 64
@@ -1120,7 +1116,7 @@ bb.a:
   %i.j = alloca [16 x i8], align 8                ; 4 uses
   %i.k = alloca [16 x i8], align 8                ; 4 uses
   %i.l = alloca [72 x i8], align 8                ; 5 uses
-  %i.m = alloca [72 x i8], align 8                ; 16 uses
+  %i.m = alloca [72 x i8], align 8                ; 14 uses
   %i.n = alloca [24 x i8], align 8                ; 9 uses
   %i.o = alloca [80 x i8], align 8                ; 13 uses
   %i.p = alloca [8 x i8], align 8                 ; 4 uses
@@ -1296,10 +1292,8 @@ bb.l:                                             ; preds = %_RNvXNtNtCs8bmpqCyV
   %.sroa.515.sroa.5.0..sroa.515.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 32
   %.sroa.515.sroa.6.0..sroa.515.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 40
   %.sroa.515.sroa.7.0..sroa.515.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 48
-  %.sroa.515.sroa.8.0..sroa.515.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 52
   %.sroa.515.sroa.9.0..sroa.515.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 56
   %.sroa.616.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 64
-  %.sroa.717.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 65
   %.sroa.416.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %i.br = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
   %.sroa.420.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
@@ -1345,11 +1339,9 @@ bb.m:                                             ; preds = %.lr.ph, %bb.ai
   store i64 %i.cj, ptr %.sroa.515.sroa.4.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
   store i64 0, ptr %.sroa.515.sroa.5.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
   store i64 %i.cj, ptr %.sroa.515.sroa.6.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
-  store i32 10, ptr %.sroa.515.sroa.7.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
-  store i32 10, ptr %.sroa.515.sroa.8.0..sroa.515.0..sroa_idx.sroa_idx.i, align 4, !noalias !5482
+  store i64 42949672970, ptr %.sroa.515.sroa.7.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
   store i8 1, ptr %.sroa.515.sroa.9.0..sroa.515.0..sroa_idx.sroa_idx.i, align 8, !noalias !5482
-  store i8 0, ptr %.sroa.616.0..sroa_idx.i, align 8, !noalias !5482
-  store i8 0, ptr %.sroa.717.0..sroa_idx.i, align 1, !noalias !5482
+  store i16 0, ptr %.sroa.616.0..sroa_idx.i, align 8, !noalias !5482
   %i.ck = invoke fastcc { ptr, i64 } @_RNvXs1_NtNtNtCs7Pmzcgb9ET7_4core4iter8adapters6filterINtB5_6FilterNtNtNtBb_3str4iter5LinesNCNvNtCs9SoWnvuPPXN_7con_ron8schedule9passed_on0ENtNtNtB9_6traits8iterator8Iterator4nextB1w_(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.m)
           to label %.noexc unwind label %.thread185.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !5483 ; 2 uses
 
