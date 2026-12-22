@@ -205,11 +205,18 @@ bb.q:                                             ; preds = %bb.p
   %i.cf = load i8, ptr %i.ce, align 8
   %i.cg = and i8 %i.cf, 2
   %.not71 = icmp eq i8 %i.cg, 0
-  br i1 %.not71, label %.preheader.preheader, label %.critedge
+  br i1 %.not71, label %.preheader, label %.critedge
 
-.preheader.preheader:                             ; preds = %bb.q, %._crit_edge
-  %3 = phi i16 [ %4, %._crit_edge ], [ 343, %bb.q ]
-  %.037.idx7983 = phi i64 [ %.037.add, %._crit_edge ], [ 0, %bb.q ]
+.preheader:                                       ; preds = %bb.q, %._crit_edge
+  %.037.idx = phi i64 [ %.037.add, %._crit_edge ], [ 0, %bb.q ] ; 3 uses
+  switch i64 %.037.idx, label %.preheader.preheader [
+    i64 26, label %.critedge
+    i64 24, label %.critedge
+  ]
+
+.preheader.preheader:                             ; preds = %.preheader
+  %.037.ptr = getelementptr inbounds nuw i8, ptr @_ZN4llvmL20CSR_Altivec_SaveListE, i64 %.037.idx
+  %3 = load i16, ptr %.037.ptr, align 2, !tbaa !201
   %i.ch = zext i16 %3 to i32                      ; 2 uses
   tail call void @_ZNK4llvm18TargetRegisterInfo13markSuperRegsERNS_9BitVectorENS_10MCRegisterE(ptr noundef nonnull align 8 dereferenceable(316) %1, ptr noundef nonnull align 8 dereferenceable(68) %0, i32 %i.ch) #24
   %i.ci = tail call { ptr, i64 } @_ZNK4llvm14MCRegisterInfo18getCachedAliasesOfENS_10MCRegisterE(ptr noundef nonnull align 8 dereferenceable(240) %1, i32 %i.ch) #24 ; 2 uses
@@ -277,13 +284,10 @@ bb.q:                                             ; preds = %bb.p
   br i1 %.not72.1, label %._crit_edge, label %.lr.ph78.new, !llvm.loop !593
 
 ._crit_edge:                                      ; preds = %.prol.loopexit, %.lr.ph78.new, %.preheader.preheader
-  %.037.add = add nuw nsw i64 %.037.idx7983, 2    ; 2 uses
-  %.037.ptr = getelementptr inbounds nuw i8, ptr @_ZN4llvmL20CSR_Altivec_SaveListE, i64 %.037.add
-  %4 = load i16, ptr %.037.ptr, align 2, !tbaa !201 ; 2 uses
-  %.not42 = icmp eq i16 %4, 0
-  br i1 %.not42, label %.critedge, label %.preheader.preheader
+  %.037.add = add nuw nsw i64 %.037.idx, 2
+  br label %.preheader
 
-.critedge:                                        ; preds = %._crit_edge, %.loopexit, %bb.p, %bb.q
+.critedge:                                        ; preds = %.preheader, %.preheader, %.loopexit, %bb.p, %bb.q
   ret void
 }
 

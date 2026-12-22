@@ -205,12 +205,14 @@ bb.ac:                                            ; preds = %bb.ab
   %.sroa.7.0 = phi <2 x i64> [ %.sroa.7.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.5.0 = phi <2 x i64> [ %.sroa.5.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.0.0 = phi <2 x i64> [ %.sroa.0.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
-  %.0384.idx539 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 2 uses
+  %.0384.idx539 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 5 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx539
-  %i.ty = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.ty = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.tz = sext i32 %i.ty to i64                   ; 10 uses
-  %12 = icmp ne i32 %i.ty, 1                      ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %12, i1 false
+  %12 = icmp eq i64 %.0384.idx539, 4
+  %13 = icmp eq i64 %.0384.idx539, 8
+  %14 = or i1 %12, %13
+  %or.cond18 = and i1 %.0360, %14
   br i1 %or.cond18, label %bb.an, label %bb.ad
 
 bb.ad:                                            ; preds = %.preheader
@@ -401,7 +403,8 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit.thread: ; preds = %bb.af, %bb.ag, 
   br label %.loopexit
 
 bb.am:                                            ; preds = %bb.al, %bb.ak
-  br i1 %12, label %.loopexit.loopexit564, label %.preheader.preheader
+  %15 = icmp eq i64 %.0384.idx539, 0
+  br i1 %15, label %.preheader.preheader, label %.loopexit.loopexit564
 
 .preheader.preheader:                             ; preds = %bb.am
   %i.zf = load <2 x i64>, ptr %i.uo, align 16, !tbaa !222 ; 2 uses
@@ -804,12 +807,14 @@ bb.ac:                                            ; preds = %bb.ab
   %.sroa.7.0 = phi <4 x i64> [ %.sroa.7.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.5.0 = phi <4 x i64> [ %.sroa.5.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.0.0 = phi <4 x i64> [ %.sroa.0.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
-  %.0384.idx532 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 2 uses
+  %.0384.idx532 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 5 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx532
-  %i.tw = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.tw = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.tx = sext i32 %i.tw to i64                   ; 10 uses
-  %12 = icmp ne i32 %i.tw, 1                      ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %12, i1 false
+  %12 = icmp eq i64 %.0384.idx532, 4
+  %13 = icmp eq i64 %.0384.idx532, 8
+  %14 = or i1 %12, %13
+  %or.cond18 = and i1 %.0360, %14
   br i1 %or.cond18, label %bb.an, label %bb.ad
 
 bb.ad:                                            ; preds = %.preheader
@@ -944,7 +949,8 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit.thread: ; preds = %bb.af, %bb.ag, 
   br label %.loopexit
 
 bb.am:                                            ; preds = %bb.al, %bb.ak
-  br i1 %12, label %.loopexit.loopexit557, label %.preheader.preheader
+  %15 = icmp eq i64 %.0384.idx532, 0
+  br i1 %15, label %.preheader.preheader, label %.loopexit.loopexit557
 
 .preheader.preheader:                             ; preds = %bb.am
   %i.xh = load <4 x i64>, ptr %i.um, align 32, !tbaa !222 ; 2 uses
@@ -1347,12 +1353,14 @@ bb.ad:                                            ; preds = %bb.ac
   br label %.loopexit511
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ar
-  %.0384.idx539 = phi i64 [ 0, %bb.ad ], [ %.0384.add, %bb.ar ] ; 2 uses
+  %.0384.idx539 = phi i64 [ 0, %bb.ad ], [ %.0384.add, %bb.ar ] ; 5 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx539
-  %i.um = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.um = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.un = sext i32 %i.um to i64                   ; 10 uses
-  %12 = icmp ne i32 %i.um, 1                      ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %12, i1 false
+  %12 = icmp eq i64 %.0384.idx539, 4
+  %13 = icmp eq i64 %.0384.idx539, 8
+  %14 = or i1 %12, %13
+  %or.cond18 = and i1 %.0360, %14
   br i1 %or.cond18, label %bb.ar, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
@@ -1543,7 +1551,8 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit.thread: ; preds = %bb.ah, %bb.ai, 
   br label %.loopexit.sink.split
 
 bb.ao:                                            ; preds = %bb.an, %bb.am
-  br i1 %12, label %bb.ap, label %.preheader.preheader
+  %15 = icmp eq i64 %.0384.idx539, 0
+  br i1 %15, label %.preheader.preheader, label %bb.ap
 
 .preheader.preheader:                             ; preds = %bb.ao
   %i.zt = load <2 x i64>, ptr %i.vc, align 16, !tbaa !222 ; 2 uses
