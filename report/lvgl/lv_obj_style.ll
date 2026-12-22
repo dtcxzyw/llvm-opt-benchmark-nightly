@@ -204,19 +204,15 @@ get_selector_style_prop.exit.i:                   ; preds = %.lr.ph63.i.i, %bb.b
 lv_obj_get_style_opa.exit:                        ; preds = %get_selector_style_prop.exit.i, %.thread.i.i
   %.sroa.0.0.i.i = phi ptr [ %.sroa.0.0.copyload.i.i, %get_selector_style_prop.exit.i ], [ %i.p, %.thread.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #10
-  %i.q = ptrtoint ptr %.sroa.0.0.i.i to i64       ; 2 uses
-  %i.r = trunc i64 %i.q to i8                     ; 2 uses
+  %i.q = ptrtoint ptr %.sroa.0.0.i.i to i64
+  %i.r = trunc i64 %i.q to i8                     ; 3 uses
   %i.s = icmp ult i8 %i.r, 3
   br i1 %i.s, label %.loopexit, label %bb.g
 
 bb.g:                                             ; preds = %lv_obj_get_style_opa.exit
-  %4 = trunc i64 %i.q to i16
-  %5 = and i16 %4, 255
   %i.t = icmp ult i8 %i.r, -3
-  %6 = mul nuw i16 %5, 255
-  %7 = lshr i16 %6, 8
-  %8 = trunc nuw i16 %7 to i8
-  %.0 = select i1 %i.t, i8 %8, i8 -1              ; 2 uses
+  %4 = tail call i8 @llvm.umulh.i8(i8 %i.r, i8 -1)
+  %.0 = select i1 %i.t, i8 %4, i8 -1              ; 2 uses
   %.not = icmp eq i32 %1, 0
   br i1 %.not, label %bb.h, label %bb.i
 

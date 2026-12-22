@@ -205,12 +205,9 @@ bb.c:                                             ; preds = %.loopexit
 
 bb.d:                                             ; preds = %.preheader
   %i.bb = ptrtoint ptr %i.ba to i64               ; 2 uses
-  %3 = zext i64 %i.bb to i128
-  %4 = mul nuw i128 %3, 14181476777654086739
-  %5 = lshr i128 %4, 64
-  %6 = trunc nuw i128 %5 to i64
+  %3 = tail call i64 @llvm.umulh.i64(i64 %i.bb, i64 -4265267296055464877)
   %i.bc = mul i64 %i.bb, -4265267296055464877
-  %i.bd = xor i64 %i.bc, %6
+  %i.bd = xor i64 %3, %i.bc
   %i.be = mul i64 %i.bd, -4265267296055464877     ; 2 uses
   %i.bf = lshr i64 %i.be, 14
   %i.bg = and i64 %i.bf, 255
@@ -432,12 +429,9 @@ bb.q:                                             ; preds = %bb.i
 bb.r:                                             ; preds = %.lr.ph75
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26, !noalias !3230
   %i.ew = ptrtoint ptr %i.ev to i64               ; 2 uses
-  %7 = zext i64 %i.ew to i128
-  %8 = mul nuw i128 %7, 14181476777654086739
-  %9 = lshr i128 %8, 64
-  %10 = trunc nuw i128 %9 to i64
+  %4 = call i64 @llvm.umulh.i64(i64 %i.ew, i64 -4265267296055464877)
   %i.ex = mul i64 %i.ew, -4265267296055464877
-  %i.ey = xor i64 %i.ex, %10
+  %i.ey = xor i64 %4, %i.ex
   %i.ez = mul i64 %i.ey, -4265267296055464877     ; 2 uses
   %i.fa = lshr i64 %i.ez, 14
   %i.fb = and i64 %i.fa, 255
@@ -840,12 +834,9 @@ bb.r:                                             ; preds = %bb.p, %bb.q
   %i.dd = getelementptr i8, ptr %i.dc, i64 16     ; 2 uses
   %i.de = load ptr, ptr %i.dd, align 8, !tbaa !149
   %i.df = ptrtoint ptr %i.de to i64               ; 2 uses
-  %8 = zext i64 %i.df to i128
-  %9 = mul nuw i128 %8, 14181476777654086739
-  %10 = lshr i128 %9, 64
-  %11 = trunc nuw i128 %10 to i64
+  %8 = call i64 @llvm.umulh.i64(i64 %i.df, i64 -4265267296055464877)
   %i.dg = mul i64 %i.df, -4265267296055464877
-  %i.dh = xor i64 %i.dg, %11
+  %i.dh = xor i64 %8, %i.dg
   %i.di = mul i64 %i.dh, -4265267296055464877     ; 2 uses
   %i.dj = lshr i64 %i.di, 14
   %i.dk = and i64 %i.dj, 255
@@ -1184,12 +1175,9 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.b
   %i.s = ptrtoint ptr %i.e to i64                 ; 2 uses
-  %3 = zext i64 %i.s to i128
-  %4 = mul nuw i128 %3, 14181476777654086739
-  %5 = lshr i128 %4, 64
-  %6 = trunc nuw i128 %5 to i64
+  %3 = tail call i64 @llvm.umulh.i64(i64 %i.s, i64 -4265267296055464877)
   %i.t = mul i64 %i.s, -4265267296055464877
-  %i.u = xor i64 %i.t, %6
+  %i.u = xor i64 %3, %i.t
   %i.v = mul i64 %i.u, -4265267296055464877       ; 2 uses
   %i.w = lshr i64 %i.v, 14
   %i.x = and i64 %i.w, 255
@@ -1369,12 +1357,9 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.b
   %i.y = ptrtoint ptr %i.n to i64                 ; 2 uses
-  %4 = zext i64 %i.y to i128
-  %5 = mul nuw i128 %4, 14181476777654086739
-  %6 = lshr i128 %5, 64
-  %7 = trunc nuw i128 %6 to i64
+  %4 = call i64 @llvm.umulh.i64(i64 %i.y, i64 -4265267296055464877)
   %i.z = mul i64 %i.y, -4265267296055464877
-  %i.aa = xor i64 %i.z, %7
+  %i.aa = xor i64 %4, %i.z
   %i.ab = mul i64 %i.aa, -4265267296055464877     ; 2 uses
   %i.ac = lshr i64 %i.ab, 14
   %i.ad = and i64 %i.ac, 255
@@ -1775,6 +1760,9 @@ bb.a:
   %i.a = tail call align 8 ptr @llvm.threadlocal.address.p0(ptr align 8 @_ZN5folly15observer_detail15ObserverManager18DependencyRecorder20currentDependencies_E)
   ret ptr %i.a
 }
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umulh.i64(i64, i64) #34
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.usub.sat.i64(i64, i64) #34
