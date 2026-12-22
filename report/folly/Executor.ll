@@ -202,10 +202,8 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(40) %i.c, i64 40, i1 false), !tbaa.struct !26
   store ptr %i.c, ptr %0, align 8, !tbaa !28
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 1, ptr %i.d, align 8, !tbaa !29
   store ptr %1, ptr %i.a, align 8, !tbaa !30
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 9
-  store i8 1, ptr %4, align 1, !tbaa !51
+  store i16 257, ptr %i.d, align 8
   %i.e = icmp eq ptr %2, %3
   br i1 %i.e, label %bb.c, label %bb.b
 
@@ -374,5 +372,4 @@ attributes #25 = { cold noreturn nounwind }
 !48 = !{i64 0, i64 1, !22, i64 1, i64 1, !22, i64 8, i64 8, !23, i64 16, i64 8, !24, i64 24, i64 8, !24}
 !49 = !{!"_ZTSN5folly6detail36OptionalStorageTriviallyDestructibleINS_23ExecutorBlockingContextEEE", !8, i64 0, !16, i64 32}
 !50 = !{!49, !16, i64 32}
-!51 = !{!27, !16, i64 9}
 end_hunk_0

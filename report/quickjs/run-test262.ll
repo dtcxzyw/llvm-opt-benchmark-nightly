@@ -204,7 +204,7 @@ define internal fastcc i32 @eval_buf(ptr noundef %0, ptr noundef %1, i64 noundef
 bb.a:
   %10 = alloca %struct.timespec, align 8          ; 5 uses
   %11 = alloca %struct.timespec, align 8          ; 5 uses
-  %12 = alloca %struct.JSValue, align 8           ; 10 uses
+  %12 = alloca %struct.JSValue, align 8           ; 6 uses
   %i.a = alloca i32, align 4                      ; 8 uses
   %i.b = alloca i32, align 4                      ; 6 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
@@ -327,9 +327,7 @@ skip_comments.exit:                               ; preds = %.outer.backedge.i, 
   %i.am = trunc i64 %i.al to i32                  ; 4 uses
   store i32 %i.am, ptr %i.b, align 4, !tbaa !41
   store i32 %.023.ph.lcssa.i, ptr %i.a, align 4, !tbaa !41
-  store i32 0, ptr %12, align 8, !tbaa !27
-  %.sroa.2116.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 4
-  store i32 0, ptr %.sroa.2116.0..sroa_idx, align 4, !tbaa !27
+  store i64 0, ptr %12, align 8
   %.sroa.3117.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
   store i64 3, ptr %.sroa.3117.0..sroa_idx, align 8, !tbaa !43
   %i.an = trunc i32 %7 to i1                      ; 2 uses
@@ -449,7 +447,7 @@ bb.v:                                             ; preds = %skip_comments.exit,
 
 bb.w:                                             ; preds = %bb.v
   %i.ci = call { i64, i64 } @JS_GetException(ptr noundef %0) #39 ; 2 uses
-  %i.cj = extractvalue { i64, i64 } %i.ci, 0      ; 5 uses
+  %i.cj = extractvalue { i64, i64 } %i.ci, 0      ; 9 uses
   %i.ck = extractvalue { i64, i64 } %i.ci, 1      ; 9 uses
   store i64 %i.cj, ptr %12, align 8, !tbaa !27
   store i64 %i.ck, ptr %.sroa.3117.0..sroa_idx, align 8, !tbaa !43
@@ -546,6 +544,7 @@ bb.ai:                                            ; preds = %bb.v
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ae, %bb.ah, %bb.ag, %bb.af
+  %13 = phi i64 [ %i.cj, %bb.ae ], [ %i.cj, %bb.af ], [ %i.cj, %bb.ah ], [ 0, %bb.ai ], [ %i.cj, %bb.ag ] ; 3 uses
   %.promoted388 = phi i32 [ %.promoted383412, %bb.ae ], [ %.promoted383412, %bb.af ], [ %.promoted383412, %bb.ah ], [ %.023.ph.lcssa.i, %bb.ai ], [ %.promoted383412, %bb.ag ] ; 9 uses
   %i.dq = phi i64 [ %i.ck, %bb.ae ], [ %i.ck, %bb.af ], [ %i.ck, %bb.ah ], [ 3, %bb.ai ], [ %i.ck, %bb.ag ] ; 4 uses
   %.1230 = phi ptr [ %.0229, %bb.ae ], [ %.0229, %bb.af ], [ %.0229, %bb.ah ], [ null, %bb.ai ], [ %.0229, %bb.ag ]
@@ -568,7 +567,6 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %i.dy, label %.thread324, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %13 = load i64, ptr %12, align 8
   %i.dz = call { i64, i64 } @JS_ToString(ptr noundef %0, i64 %13, i64 %i.dq) #39 ; 2 uses
   %i.ea = extractvalue { i64, i64 } %i.dz, 0      ; 7 uses
   %i.eb = extractvalue { i64, i64 } %i.dz, 1      ; 7 uses
@@ -971,8 +969,7 @@ bb.bj:                                            ; preds = %.sink.split, %bb.ba
   br i1 %or.cond359, label %bb.bk, label %.thread347
 
 bb.bk:                                            ; preds = %bb.bj
-  %14 = load i64, ptr %12, align 8
-  %i.kh = call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %14, i64 %i.dq, ptr noundef nonnull @.str.128) #39 ; 2 uses
+  %i.kh = call { i64, i64 } @JS_GetPropertyStr(ptr noundef %0, i64 %13, i64 %i.dq, ptr noundef nonnull @.str.128) #39 ; 2 uses
   %i.ki = extractvalue { i64, i64 } %i.kh, 0      ; 2 uses
   %i.kj = extractvalue { i64, i64 } %i.kh, 1      ; 3 uses
   %trunc = trunc i64 %i.kj to i32
@@ -1023,8 +1020,7 @@ bb.bq:                                            ; preds = %bb.bp
 bb.br:                                            ; preds = %bb.bp, %bb.bq, %bb.bo
   %.3 = phi i32 [ %i.km, %bb.bq ], [ 0, %bb.bp ], [ %.2, %bb.bo ]
   call void @JS_FreeCString(ptr noundef %0, ptr noundef %.1230) #39
-  %15 = load i64, ptr %12, align 8
-  call void @JS_FreeValue(ptr noundef %0, i64 %15, i64 %i.dq) #39
+  call void @JS_FreeValue(ptr noundef %0, i64 %13, i64 %i.dq) #39
   call void @JS_FreeValue(ptr noundef %0, i64 %.sroa.0131.4, i64 %.sroa.17.4) #39
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #39
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #39
@@ -1427,8 +1423,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   br label %bb.h
 
 ._crit_edge:                                      ; preds = %bb.s, %bb.g
@@ -1502,7 +1497,7 @@ js_mutex_unlock.exit:                             ; preds = %js_cond_signal.exit
   %i.au = load i32, ptr %i.ad, align 8, !tbaa !65
   %.sroa.0.0.insert.ext.i = zext i32 %i.au to i64
   store i64 %.sroa.0.0.insert.ext.i, ptr %i.ac, align 16, !tbaa !27
-  store i64 0, ptr %.sroa.46.0..sroa_idx, align 8, !tbaa !43
+  store i64 0, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !43
   %i.av = load i64, ptr %i.w, align 8
   %i.aw = load i64, ptr %i.x, align 8
   %i.ax = call { i64, i64 } @JS_Call(ptr noundef nonnull %i.f, i64 %i.av, i64 %i.aw, i64 0, i64 3, i32 noundef 2, ptr noundef nonnull %1) #39 ; 2 uses
@@ -1512,7 +1507,7 @@ js_mutex_unlock.exit:                             ; preds = %js_cond_signal.exit
   %i.bb = load i64, ptr %.sroa.48.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.ba, i64 %i.bb) #39
   %i.bc = load i64, ptr %i.ac, align 16
-  %i.bd = load i64, ptr %.sroa.46.0..sroa_idx, align 8
+  %i.bd = load i64, ptr %.sroa.2.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.bc, i64 %i.bd) #39
   %i.be = and i64 %i.az, 4294967295
   %i.bf = icmp eq i64 %i.be, 6
@@ -1527,8 +1522,7 @@ bb.r:                                             ; preds = %bb.q, %js_mutex_unl
   %i.bg = load i64, ptr %i.w, align 8
   %i.bh = load i64, ptr %i.x, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.bg, i64 %i.bh) #39
-  store i32 0, ptr %i.w, align 8, !tbaa !27
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !27
+  store i64 0, ptr %i.w, align 8
   store i64 3, ptr %i.x, align 8, !tbaa !43
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #39
   br label %bb.s

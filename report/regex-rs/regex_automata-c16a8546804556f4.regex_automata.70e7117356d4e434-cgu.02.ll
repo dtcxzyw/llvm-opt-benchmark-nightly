@@ -204,7 +204,7 @@ bb.a:
   %i.c = alloca [168 x i8], align 8               ; 6 uses
   %i.d = alloca [64 x i8], align 8                ; 7 uses
   %i.e = alloca [72 x i8], align 8                ; 6 uses
-  %i.f = alloca [120 x i8], align 8               ; 17 uses
+  %i.f = alloca [120 x i8], align 8               ; 16 uses
     #dbg_declare(ptr %i.d, !9134, !DIExpression(), !9140)
     #dbg_declare(ptr %i.b, !9141, !DIExpression(), !9147)
     #dbg_declare(ptr %i.a, !9148, !DIExpression(), !9154)
@@ -239,16 +239,14 @@ bb.a:
   %.sroa.1243.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 80, !dbg !9192
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.1041.0..sroa_idx, i8 0, i64 16, i1 false), !dbg !9192
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.1243.0..sroa_idx, align 8, !dbg !9192
-  %.sroa.1344.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 88, !dbg !9192
-  store i64 0, ptr %.sroa.1344.0..sroa_idx, align 8, !dbg !9192
-  %.sroa.1445.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 96, !dbg !9192
-  store i32 0, ptr %.sroa.1445.0..sroa_idx.a, align 8, !dbg !9192
-  %.sroa.16.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 104, !dbg !9192
-  store i64 0, ptr %.sroa.16.0..sroa_idx.a, align 8, !dbg !9192
-  %.sroa.17.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 112, !dbg !9192
-  store i8 0, ptr %.sroa.17.0..sroa_idx.a, align 8, !dbg !9192
-  %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 113, !dbg !9192
-  store i8 0, ptr %.sroa.18.0..sroa_idx, align 1, !dbg !9192
+  %.sroa.1445.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 88, !dbg !9192
+  store i64 0, ptr %.sroa.1445.0..sroa_idx.a, align 8, !dbg !9192
+  %.sroa.16.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 96, !dbg !9192
+  store i32 0, ptr %.sroa.16.0..sroa_idx.a, align 8, !dbg !9192
+  %.sroa.17.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.f, i64 104, !dbg !9192
+  store i64 0, ptr %.sroa.17.0..sroa_idx.a, align 8, !dbg !9192
+  %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 112, !dbg !9192
+  store i16 0, ptr %.sroa.18.0..sroa_idx, align 8, !dbg !9192
   %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 114, !dbg !9192
   store i8 10, ptr %.sroa.19.0..sroa_idx, align 2, !dbg !9192
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !dbg !9139

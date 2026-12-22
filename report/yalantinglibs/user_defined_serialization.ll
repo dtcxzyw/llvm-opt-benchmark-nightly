@@ -118,15 +118,13 @@ _ZNSt6vectorIN13my_name_space7array2DESaIS1_EE12emplace_backIJiiEEERS1_DpOT_.exi
   store i32 114, ptr %i.c, align 4, !tbaa !18
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #16
   store i32 514, ptr %i.d, align 4, !tbaa !18
-  %i.g = load ptr, ptr %i.e, align 8, !tbaa !20   ; 6 uses
+  %i.g = load ptr, ptr %i.e, align 8, !tbaa !20   ; 5 uses
   %i.h = load ptr, ptr %i.f, align 8, !tbaa !21
   %.not.i11 = icmp eq ptr %i.g, %i.h
   br i1 %.not.i11, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt6vectorIN13my_name_space7array2DESaIS1_EE12emplace_backIJiiEEERS1_DpOT_.exit
-  store i32 114, ptr %i.g, align 8, !tbaa !14
-  %10 = getelementptr inbounds nuw i8, ptr %i.g, i64 4
-  store i32 514, ptr %10, align 4, !tbaa !15
+  store i64 2207613190258, ptr %i.g, align 8
   %i.i = call noalias dereferenceable_or_null(234384) ptr @calloc(i64 noundef 58596, i64 noundef 4) #17
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   store ptr %i.i, ptr %i.j, align 8, !tbaa !22

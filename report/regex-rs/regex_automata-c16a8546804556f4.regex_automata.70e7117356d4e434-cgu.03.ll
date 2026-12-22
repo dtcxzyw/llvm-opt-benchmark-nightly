@@ -204,7 +204,7 @@ bb.p:                                             ; preds = %bb.k, %bb.l, %_RNvM
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs1_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB5_3DFA11never_match(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([376 x i8]) align 8 captures(none) dereferenceable(376) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !5873 {
 bb.a:
-  %i.a = alloca [472 x i8], align 8               ; 10 uses
+  %i.a = alloca [472 x i8], align 8               ; 9 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
     #dbg_declare(ptr %i.b, !5897, !DIExpression(), !5899)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !5902
@@ -240,9 +240,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   store i64 2, ptr %i.a, align 8, !dbg !5905, !alias.scope !5901
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !5905
-  store i8 2, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5905, !alias.scope !5901
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 17, !dbg !5905
-  store i8 2, ptr %.sroa.6.0..sroa_idx.i, align 1, !dbg !5905, !alias.scope !5901
+  store i16 514, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5905, !alias.scope !5901
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 18, !dbg !5905
   store i8 2, ptr %.sroa.7.0..sroa_idx.i, align 2, !dbg !5905, !alias.scope !5901
   invoke void @_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB4_7Builder14build_from_nfa(ptr noalias nofree noundef nonnull sret([376 x i8]) align 8 captures(address) dereferenceable(376) %0, ptr noundef nonnull align 8 %i.a, ptr noundef nonnull %i.c)
@@ -274,7 +272,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3n
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs1_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB5_3DFA12always_match(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([376 x i8]) align 8 captures(none) dereferenceable(376) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !5916 {
 bb.a:
-  %i.a = alloca [472 x i8], align 8               ; 10 uses
+  %i.a = alloca [472 x i8], align 8               ; 9 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
     #dbg_declare(ptr %i.b, !5940, !DIExpression(), !5942)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !5945
@@ -310,9 +308,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.a
   store i64 2, ptr %i.a, align 8, !dbg !5948, !alias.scope !5944
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !5948
-  store i8 2, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5948, !alias.scope !5944
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 17, !dbg !5948
-  store i8 2, ptr %.sroa.6.0..sroa_idx.i, align 1, !dbg !5948, !alias.scope !5944
+  store i16 514, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5948, !alias.scope !5944
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 18, !dbg !5948
   store i8 2, ptr %.sroa.7.0..sroa_idx.i, align 2, !dbg !5948, !alias.scope !5944
   invoke void @_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB4_7Builder14build_from_nfa(ptr noalias nofree noundef nonnull sret([376 x i8]) align 8 captures(address) dereferenceable(376) %0, ptr noundef nonnull align 8 %i.a, ptr noundef nonnull %i.c)
@@ -344,7 +340,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3n
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs1_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB5_3DFA12new_from_nfa(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([376 x i8]) align 8 captures(none) dereferenceable(376) %0, ptr noundef nonnull %1) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !5958 {
 bb.a:
-  %i.a = alloca [472 x i8], align 8               ; 10 uses
+  %i.a = alloca [472 x i8], align 8               ; 9 uses
   %i.b = alloca [8 x i8], align 8                 ; 2 uses
   store ptr %1, ptr %i.b, align 8
     #dbg_declare(ptr %i.b, !5985, !DIExpression(), !5987)
@@ -356,9 +352,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   store i64 2, ptr %i.a, align 8, !dbg !5992, !alias.scope !5990
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !5992
-  store i8 2, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5992, !alias.scope !5990
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 17, !dbg !5992
-  store i8 2, ptr %.sroa.6.0..sroa_idx.i, align 1, !dbg !5992, !alias.scope !5990
+  store i16 514, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !5992, !alias.scope !5990
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 18, !dbg !5992
   store i8 2, ptr %.sroa.7.0..sroa_idx.i, align 2, !dbg !5992, !alias.scope !5990
   invoke void @_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata3dfa7onepassNtB4_7Builder14build_from_nfa(ptr noalias nofree noundef nonnull sret([376 x i8]) align 8 captures(address) dereferenceable(376) %0, ptr noundef nonnull align 8 %i.a, ptr noundef nonnull %1)
@@ -761,9 +755,7 @@ bb.a:
   tail call void @_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compilerNtB5_8Compiler3new(ptr noalias nofree noundef nonnull sret([448 x i8]) align 8 captures(none) dereferenceable(448) %i.a), !dbg !11946
   store i64 2, ptr %0, align 8, !dbg !11945
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !11945
-  store i8 2, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !11945
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 17, !dbg !11945
-  store i8 2, ptr %.sroa.6.0..sroa_idx, align 1, !dbg !11945
+  store i16 514, ptr %.sroa.5.0..sroa_idx, align 8, !dbg !11945
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 18, !dbg !11945
   store i8 2, ptr %.sroa.7.0..sroa_idx, align 2, !dbg !11945
   ret void, !dbg !11947

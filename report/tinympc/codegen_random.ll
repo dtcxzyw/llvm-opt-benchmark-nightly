@@ -205,25 +205,23 @@ bb.ag:                                            ; preds = %bb.af
   call void @free(ptr noundef %i.cn) #19
   %i.co = load ptr, ptr %i.b, align 8, !tbaa !42  ; 2 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 8
-  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !44 ; 3 uses
+  %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !44 ; 2 uses
   store <2 x double> splat (double 1.000000e-03), ptr %i.cq, align 8, !tbaa !24
-  %15 = getelementptr inbounds nuw i8, ptr %i.cq, i64 16
-  store i32 100, ptr %15, align 8, !tbaa !46
-  %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 20
-  store i32 1, ptr %i.cr, align 4, !tbaa !47
+  %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 16
+  store i64 4294967396, ptr %i.cr, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #19
   invoke void @_ZNSt10filesystem8absoluteERKNS_7__cxx114pathE(ptr dead_on_unwind nonnull writable sret(%"class.std::filesystem::__cxx11::path") align 8 %14, ptr noundef nonnull align 8 dereferenceable(40) @output_dir_relative)
           to label %bb.ah unwind label %bb.bd
 
 bb.ah:                                            ; preds = %bb.ag
-  call void @llvm.experimental.noalias.scope.decl(metadata !48)
-  call void @llvm.experimental.noalias.scope.decl(metadata !49)
-  %i.cs = load ptr, ptr %14, align 8, !tbaa !16, !noalias !50 ; 3 uses
+  call void @llvm.experimental.noalias.scope.decl(metadata !45)
+  call void @llvm.experimental.noalias.scope.decl(metadata !46)
+  %i.cs = load ptr, ptr %14, align 8, !tbaa !16, !noalias !47 ; 3 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %14, i64 8
-  %i.cu = load i64, ptr %i.ct, align 8, !tbaa !18, !noalias !50 ; 5 uses
+  %i.cu = load i64, ptr %i.ct, align 8, !tbaa !18, !noalias !47 ; 5 uses
   %i.cv = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 7 uses
-  store ptr %i.cv, ptr %13, align 8, !tbaa !12, !alias.scope !50
+  store ptr %i.cv, ptr %13, align 8, !tbaa !12, !alias.scope !47
   %i.cw = icmp eq ptr %i.cs, null
   %i.cx = icmp ne i64 %i.cu, 0
   %or.cond.i.i.i = and i1 %i.cw, %i.cx
@@ -237,8 +235,8 @@ bb.ah:                                            ; preds = %bb.ag
   unreachable
 
 bb.ai:                                            ; preds = %bb.ah
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19, !noalias !50
-  store i64 %i.cu, ptr %i.a, align 8, !tbaa !14, !noalias !50
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19, !noalias !47
+  store i64 %i.cu, ptr %i.a, align 8, !tbaa !14, !noalias !47
   %i.cy = icmp ugt i64 %i.cu, 15
   br i1 %i.cy, label %.noexc.i.i.i, label %._crit_edge.i.i.i.i
 
@@ -247,9 +245,9 @@ bb.ai:                                            ; preds = %bb.ah
           to label %.noexc83 unwind label %bb.be  ; 2 uses
 
 .noexc83:                                         ; preds = %.noexc.i.i.i
-  store ptr %i.cz, ptr %13, align 8, !tbaa !16, !alias.scope !50
-  %i.da = load i64, ptr %i.a, align 8, !tbaa !14, !noalias !50
-  store i64 %i.da, ptr %i.cv, align 8, !tbaa !17, !alias.scope !50
+  store ptr %i.cz, ptr %13, align 8, !tbaa !16, !alias.scope !47
+  %i.da = load i64, ptr %i.a, align 8, !tbaa !14, !noalias !47
+  store i64 %i.da, ptr %i.cv, align 8, !tbaa !17, !alias.scope !47
   br label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.noexc83, %bb.ai
@@ -269,13 +267,13 @@ bb.ak:                                            ; preds = %._crit_edge.i.i.i.i
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.ak, %bb.aj, %._crit_edge.i.i.i.i
-  %i.dd = load i64, ptr %i.a, align 8, !tbaa !14, !noalias !50 ; 2 uses
+  %i.dd = load i64, ptr %i.a, align 8, !tbaa !14, !noalias !47 ; 2 uses
   %i.de = getelementptr inbounds nuw i8, ptr %13, i64 8
-  store i64 %i.dd, ptr %i.de, align 8, !tbaa !18, !alias.scope !50
-  %i.df = load ptr, ptr %13, align 8, !tbaa !16, !alias.scope !50
+  store i64 %i.dd, ptr %i.de, align 8, !tbaa !18, !alias.scope !47
+  %i.df = load ptr, ptr %13, align 8, !tbaa !16, !alias.scope !47
   %i.dg = getelementptr inbounds nuw i8, ptr %i.df, i64 %i.dd
   store i8 0, ptr %i.dg, align 1, !tbaa !17
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19, !noalias !50
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19, !noalias !47
   %i.dh = load ptr, ptr %13, align 8, !tbaa !16
   %i.di = invoke i32 @tiny_codegen(ptr noundef nonnull %i.co, ptr noundef %i.dh, i32 noundef 0)
           to label %bb.am unwind label %bb.bf     ; 0 uses
@@ -678,7 +676,7 @@ _ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE7setZeroEv.exit: ; pr
   %i.ar = add nuw nsw i64 %.05.i.i.i.i.i.i.i.i, 4 ; 2 uses
   %niter.next.3 = add i64 %niter, 4               ; 2 uses
   %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %_ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.unr-lcssa, label %.lr.ph.i.i.i.i.i.i.i.i, !llvm.loop !51
+  br i1 %niter.ncmp.3, label %_ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.unr-lcssa, label %.lr.ph.i.i.i.i.i.i.i.i, !llvm.loop !48
 
 _ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.unr-lcssa: ; preds = %.lr.ph.i.i.i.i.i.i.i.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -702,7 +700,7 @@ _ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1E
   %i.ax = add nuw nsw i64 %.05.i.i.i.i.i.i.i.i.epil, 1
   %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %_ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit, label %.lr.ph.i.i.i.i.i.i.i.i.epil, !llvm.loop !52
+  br i1 %epil.iter.cmp.not, label %_ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit, label %.lr.ph.i.i.i.i.i.i.i.i.epil, !llvm.loop !49
 
 _ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit: ; preds = %_ZN5Eigen8DiagonalINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0EEaSINS1_IdLin1ELi1ELi0ELin1ELi1EEEEERS3_RKNS_9DenseBaseIT_EE.exit.loopexit.unr-lcssa, %.lr.ph.i.i.i.i.i.i.i.i.epil, %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE7setZeroEv.exit
   ret void
@@ -801,14 +799,11 @@ attributes #22 = { noreturn }
 !42 = !{!9, !9, i64 0}
 !43 = !{!"_ZTS10TinySolver", !9, i64 0, !9, i64 8, !9, i64 16, !9, i64 24}
 !44 = !{!43, !9, i64 8}
-!45 = !{!"_ZTS12TinySettings", !23, i64 0, !23, i64 8, !6, i64 16, !6, i64 20, !6, i64 24, !6, i64 28, !6, i64 32, !6, i64 36, !6, i64 40, !6, i64 44, !6, i64 48, !6, i64 52, !6, i64 56, !23, i64 64, !23, i64 72, !6, i64 80}
-!46 = !{!45, !6, i64 16}
-!47 = !{!45, !6, i64 20}
-!48 = !{!39}
-!49 = !{!41}
-!50 = !{!41, !39}
-!51 = distinct !{!51, !53}
-!52 = distinct !{!52, !54}
-!53 = !{!"llvm.loop.mustprogress"}
-!54 = !{!"llvm.loop.unroll.disable"}
+!45 = !{!39}
+!46 = !{!41}
+!47 = !{!41, !39}
+!48 = distinct !{!48, !50}
+!49 = distinct !{!49, !51}
+!50 = !{!"llvm.loop.mustprogress"}
+!51 = !{!"llvm.loop.unroll.disable"}
 end_hunk_1

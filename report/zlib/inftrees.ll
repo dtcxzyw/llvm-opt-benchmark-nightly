@@ -198,20 +198,16 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not212.14, label %bb.o, label %._crit_edge249
 
 bb.o:                                             ; preds = %bb.n
-  %i.bp = load ptr, ptr %3, align 8, !tbaa !21    ; 4 uses
+  %i.bp = load ptr, ptr %3, align 8, !tbaa !21    ; 3 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   store ptr %i.bq, ptr %3, align 8, !tbaa !21
-  store i8 64, ptr %i.bp, align 2, !tbaa !22
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 1
-  store i8 1, ptr %.sroa.11.0..sroa_idx, align 1, !tbaa !22
+  store i16 320, ptr %i.bp, align 2
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 2
   store i16 0, ptr %.sroa.14.0..sroa_idx, align 2, !tbaa !17
-  %i.br = load ptr, ptr %3, align 8, !tbaa !21    ; 4 uses
+  %i.br = load ptr, ptr %3, align 8, !tbaa !21    ; 3 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4
   store ptr %i.bs, ptr %3, align 8, !tbaa !21
-  store i8 64, ptr %i.br, align 2, !tbaa !22
-  %.sroa.11.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %i.br, i64 1
-  store i8 1, ptr %.sroa.11.0..sroa_idx21, align 1, !tbaa !22
+  store i16 320, ptr %i.br, align 2
   %.sroa.14.0..sroa_idx27 = getelementptr inbounds nuw i8, ptr %i.br, i64 2
   store i16 0, ptr %.sroa.14.0..sroa_idx27, align 2, !tbaa !17
   br label %.loopexit.sink.split
@@ -614,11 +610,9 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 104
   store ptr @lenfix, ptr %i.a, align 8, !tbaa !32
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 120
-  store i32 9, ptr %i.b, align 8, !tbaa !33
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 112
-  store ptr @distfix, ptr %i.c, align 8, !tbaa !34
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 124
-  store i32 5, ptr %1, align 4, !tbaa !35
+  store ptr @distfix, ptr %i.c, align 8, !tbaa !33
+  store i64 21474836489, ptr %i.b, align 8
   ret void
 }
 
@@ -679,7 +673,5 @@ attributes #6 = { nounwind }
 !30 = !{!"p1 omnipotent char", !8, i64 0}
 !31 = !{!"inflate_state", !27, i64 0, !5, i64 8, !5, i64 12, !5, i64 16, !5, i64 20, !5, i64 24, !5, i64 28, !28, i64 32, !28, i64 40, !29, i64 48, !5, i64 56, !5, i64 60, !5, i64 64, !5, i64 68, !30, i64 72, !28, i64 80, !5, i64 88, !5, i64 92, !5, i64 96, !5, i64 100, !8, i64 104, !8, i64 112, !5, i64 120, !5, i64 124, !5, i64 128, !5, i64 132, !5, i64 136, !5, i64 140, !8, i64 144, !4, i64 152, !4, i64 792, !4, i64 1368, !5, i64 7144, !5, i64 7148, !5, i64 7152}
 !32 = !{!31, !8, i64 104}
-!33 = !{!31, !5, i64 120}
-!34 = !{!31, !8, i64 112}
-!35 = !{!31, !5, i64 124}
+!33 = !{!31, !8, i64 112}
 end_hunk_1

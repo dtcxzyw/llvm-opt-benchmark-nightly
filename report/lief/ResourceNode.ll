@@ -205,8 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   tail call void @_ZN4LIEF6ObjectC2Ev(ptr noundef nonnull align 8 dereferenceable(8) @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID) #28
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 8), align 8, !tbaa !110
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 12), align 4, !tbaa !117
+  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 8), align 8
   store ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 32), ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 16), align 8, !tbaa !92
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 24), align 8, !tbaa !93
   store i16 0, ptr getelementptr inbounds nuw (i8, ptr @_ZZNK4LIEF2PE12ResourceNode11safe_get_atEmE7INVALID, i64 32), align 8, !tbaa !95

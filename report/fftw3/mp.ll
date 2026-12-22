@@ -141,7 +141,7 @@ define internal fastcc void @inv(ptr nofree noundef nonnull readonly captures(no
 bb.a:
   %2 = alloca [1 x %struct.anon], align 16        ; 10 uses
   %3 = alloca [1 x %struct.anon], align 16        ; 13 uses
-  %4 = alloca [1 x %struct.anon], align 16        ; 10 uses
+  %4 = alloca [1 x %struct.anon], align 16        ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
@@ -212,9 +212,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph38.i
 
 fromreal.exit:                                    ; preds = %bb.c, %bb.a, %._crit_edge.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, ptr noundef nonnull align 16 dereferenceable(24) @zero, i64 22, i1 false), !tbaa.struct !22
-  store i16 1, ptr %4, align 16, !tbaa !24
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 2
-  store i16 1, ptr %5, align 2, !tbaa !26
+  store i32 65537, ptr %4, align 16
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 22
   store i16 2, ptr %i.z, align 2, !tbaa !20
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 2
@@ -617,8 +615,8 @@ bb.a:
   %i.w = alloca [11 x i16], align 16              ; 30 uses
   %i.x = alloca [11 x i16], align 16              ; 30 uses
   %.sroa.0.i = alloca %struct.anon, align 16      ; 6 uses
-  %3 = alloca [1 x %struct.anon], align 16        ; 12 uses
-  %4 = alloca [1 x %struct.anon], align 16        ; 12 uses
+  %3 = alloca [1 x %struct.anon], align 16        ; 11 uses
+  %4 = alloca [1 x %struct.anon], align 16        ; 11 uses
   %5 = alloca [1 x %struct.anon], align 16        ; 15 uses
   %6 = alloca [1 x %struct.anon], align 16        ; 15 uses
   %7 = alloca [1 x %struct.anon], align 16        ; 5 uses
@@ -678,9 +676,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %exitcond.not.i, label %.preheader.lr.ph, label %.lr.ph.i, !llvm.loop !53
 
 .preheader.lr.ph:                                 ; preds = %bb.d
-  %13 = getelementptr inbounds nuw i8, ptr %3, i64 2
-  %14 = getelementptr inbounds nuw i8, ptr %3, i64 22
-  %i.al = getelementptr inbounds nuw i8, ptr %4, i64 2
+  %i.al = getelementptr inbounds nuw i8, ptr %3, i64 22
   %i.am = getelementptr inbounds nuw i8, ptr %4, i64 22
   %i.an = getelementptr inbounds nuw i8, ptr %9, i64 2 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %10, i64 2 ; 2 uses
@@ -1028,12 +1024,10 @@ bb.e:                                             ; preds = %.preheader, %._crit
 
 bb.f:                                             ; preds = %._crit_edge.i.loopexit, %bb.e
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %3, ptr noundef nonnull align 16 dereferenceable(24) @zero, i64 22, i1 false), !tbaa.struct !22
-  store i16 1, ptr %3, align 16, !tbaa !24
-  store i16 1, ptr %13, align 2, !tbaa !26
-  store i16 1, ptr %14, align 2, !tbaa !20
+  store i32 65537, ptr %3, align 16
+  store i16 1, ptr %i.al, align 2, !tbaa !20
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, ptr noundef nonnull align 16 dereferenceable(24) @zero, i64 22, i1 false), !tbaa.struct !22
-  store i16 1, ptr %4, align 16, !tbaa !24
-  store i16 1, ptr %i.al, align 2, !tbaa !26
+  store i32 65537, ptr %4, align 16
   store i16 0, ptr %i.am, align 2, !tbaa !20
   %i.dn = icmp sgt i32 %i.dg, 0
   br i1 %i.dn, label %.preheader.i, label %bb.i
@@ -1436,7 +1430,7 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, ptr noundef nonnull align 16 dereferenceable(24) @i32fac, i64 24, i1 false), !tbaa.struct !22
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(24) %2, ptr noundef nonnull align 16 dereferenceable(24) @i32fac, i64 24, i1 false), !tbaa.struct !22
   call fastcc void @mul(ptr noundef nonnull readonly %6, ptr noundef nonnull readonly %6, ptr noundef nonnull %3)
-  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 2 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %5, i64 2
   %i.q = getelementptr inbounds nuw i8, ptr %5, i64 22 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 2
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 4
@@ -1465,8 +1459,7 @@ bb.j:                                             ; preds = %sub.exit.i, %bb.i
   %i.al = add nuw nsw i32 %.08.i, 65535
   %i.am = mul nuw nsw i32 %i.al, %.08.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %5, ptr noundef nonnull align 16 dereferenceable(24) @zero, i64 22, i1 false), !tbaa.struct !22
-  store i16 1, ptr %5, align 16, !tbaa !24
-  store i16 1, ptr %i.p, align 2, !tbaa !26
+  store i32 65537, ptr %5, align 16
   %i.an = trunc i32 %i.am to i16
   store i16 %i.an, ptr %i.q, align 2, !tbaa !20
   call fastcc void @mul(ptr noundef nonnull %5, ptr noundef nonnull %4, ptr noundef nonnull %4)
@@ -1683,7 +1676,7 @@ bb.i:                                             ; preds = %bb.g
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %4, ptr noundef nonnull align 16 dereferenceable(24) @i31fac, i64 24, i1 false), !tbaa.struct !22
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(24) %2, ptr noundef nonnull align 16 dereferenceable(24) @i31fac, i64 24, i1 false), !tbaa.struct !22
   call fastcc void @mul(ptr noundef nonnull readonly %6, ptr noundef nonnull readonly %6, ptr noundef nonnull %3)
-  %i.r = getelementptr inbounds nuw i8, ptr %5, i64 2 ; 2 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %5, i64 2
   %i.s = getelementptr inbounds nuw i8, ptr %5, i64 22 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %4, i64 2
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 4
@@ -1712,8 +1705,7 @@ bb.j:                                             ; preds = %sub.exit.i, %bb.i
   %i.an = add nuw nsw i32 %.011.i, 65535
   %i.ao = mul nuw nsw i32 %i.an, %.011.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %5, ptr noundef nonnull align 16 dereferenceable(24) @zero, i64 22, i1 false), !tbaa.struct !22
-  store i16 1, ptr %5, align 16, !tbaa !24
-  store i16 1, ptr %i.r, align 2, !tbaa !26
+  store i32 65537, ptr %5, align 16
   %i.ap = trunc i32 %i.ao to i16
   store i16 %i.ap, ptr %i.s, align 2, !tbaa !20
   call fastcc void @mul(ptr noundef nonnull %5, ptr noundef nonnull %4, ptr noundef nonnull %4)

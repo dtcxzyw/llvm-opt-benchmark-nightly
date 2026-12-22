@@ -35,7 +35,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit
   %i.d = phi i64 [ %.promoted17, %.lr.ph ], [ %i.l, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ]
-  %i.e = phi ptr [ %.promoted, %.lr.ph ], [ %i.h, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 6 uses
+  %i.e = phi ptr [ %.promoted, %.lr.ph ], [ %i.h, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 5 uses
   %.sroa.01.116 = phi i64 [ %1, %.lr.ph ], [ %i.f, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 2 uses
   %i.f = add i64 %.sroa.01.116, -1                ; 2 uses
   %.not12 = icmp eq ptr %i.e, null
@@ -50,9 +50,7 @@ bb.c:                                             ; preds = %bb.b
   %i.h = load ptr, ptr %i.g, align 8, !noundef !4 ; 2 uses
   store ptr %i.h, ptr %i.b, align 8
   %.sroa.0.0.copyload = load i8, ptr %i.e, align 8
-  store i8 1, ptr %i.e, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 1
-  store i8 1, ptr %.sroa.4.0..sroa_idx, align 1
+  store i16 257, ptr %i.e, align 8
   %i.i = icmp eq i8 %.sroa.0.0.copyload, 2
   br i1 %i.i, label %bb.e, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit
 
@@ -175,7 +173,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit
-  %i.g = phi ptr [ %.promoted17, %.lr.ph ], [ %i.k, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 6 uses
+  %i.g = phi ptr [ %.promoted17, %.lr.ph ], [ %i.k, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 5 uses
   %.sroa.01.116 = phi i64 [ %i.e, %.lr.ph ], [ %i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ] ; 2 uses
   %i.h = phi i64 [ %i.c, %.lr.ph ], [ %i.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit ]
   %i.i = add i64 %.sroa.01.116, -1                ; 2 uses
@@ -191,9 +189,7 @@ bb.d:                                             ; preds = %bb.c
   %i.k = load ptr, ptr %i.j, align 8, !noundef !4 ; 2 uses
   store ptr %i.k, ptr %i.f, align 8
   %.sroa.0.0.copyload = load i8, ptr %i.g, align 8
-  store i8 1, ptr %i.g, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 1
-  store i8 0, ptr %.sroa.4.0..sroa_idx, align 1
+  store i16 1, ptr %i.g, align 8
   %i.l = icmp eq i8 %.sroa.0.0.copyload, 2
   br i1 %i.l, label %bb.f, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtCs3iPtYnXk70z_14event_listener5StateuEECsbDLrNlwBX3H_4smol.exit
 

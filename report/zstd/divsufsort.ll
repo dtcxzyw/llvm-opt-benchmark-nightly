@@ -204,16 +204,14 @@ bb.cr:                                            ; preds = %.loopexit595.i.i
 
 bb.cs:                                            ; preds = %.loopexit594.i.i
   %i.abs = sext i32 %.0445.ph.i.i to i64
-  %i.abt = getelementptr inbounds [32 x i8], ptr %5, i64 %i.abs ; 10 uses
+  %i.abt = getelementptr inbounds [32 x i8], ptr %5, i64 %i.abs ; 9 uses
   store ptr null, ptr %i.abt, align 16, !tbaa !103
-  %6 = getelementptr inbounds nuw i8, ptr %i.abt, i64 8
-  store ptr %.0165.i79.i, ptr %6, align 8, !tbaa !104
-  %i.abu = getelementptr inbounds nuw i8, ptr %i.abt, i64 16
-  store ptr %.0166.i78.i, ptr %i.abu, align 16, !tbaa !105
-  %i.abv = getelementptr inbounds nuw i8, ptr %i.abt, i64 24
-  store i32 0, ptr %i.abv, align 8, !tbaa !106
-  %i.abw = getelementptr inbounds nuw i8, ptr %i.abt, i64 28
-  store i32 0, ptr %i.abw, align 4, !tbaa !107
+  %i.abu = getelementptr inbounds nuw i8, ptr %i.abt, i64 8
+  store ptr %.0165.i79.i, ptr %i.abu, align 8, !tbaa !104
+  %i.abv = getelementptr inbounds nuw i8, ptr %i.abt, i64 16
+  store ptr %.0166.i78.i, ptr %i.abv, align 16, !tbaa !105
+  %i.abw = getelementptr inbounds nuw i8, ptr %i.abt, i64 24
+  store i64 0, ptr %i.abw, align 8
   %i.abx = getelementptr i8, ptr %i.abt, i64 32
   store ptr %i.uw, ptr %i.abx, align 16, !tbaa !103
   %i.aby = getelementptr i8, ptr %i.abt, i64 40

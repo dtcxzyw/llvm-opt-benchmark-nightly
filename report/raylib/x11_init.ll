@@ -204,15 +204,13 @@ initExtensions.exit:                              ; preds = %createKeyTablesX11.
 
 bb.hc:                                            ; preds = %initExtensions.exit
   %i.adr = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 138448), align 8
-  %i.ads = call ptr %i.adr(i32 noundef 16, i32 noundef 16) #12, !inline_history !12 ; 6 uses
+  %i.ads = call ptr %i.adr(i32 noundef 16, i32 noundef 16) #12, !inline_history !12 ; 5 uses
   %i.adt = icmp eq ptr %i.ads, null
   br i1 %i.adt, label %createHiddenCursor.exit, label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.hc
   %i.adu = getelementptr inbounds nuw i8, ptr %i.ads, i64 16
-  store i32 0, ptr %i.adu, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.ads, i64 20
-  store i32 0, ptr %3, align 4
+  store i64 0, ptr %i.adu, align 8
   %i.adv = getelementptr inbounds nuw i8, ptr %i.ads, i64 32
   %i.adw = load ptr, ptr %i.adv, align 8
   br label %vector.body

@@ -30,10 +30,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr null, ptr %i.b, align 8, !tbaa !15
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 -1, ptr %i.c, align 8, !tbaa !16
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 -1, ptr %1, align 4, !tbaa !17
-  store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV14btConcaveShape, i64 16), ptr %0, align 8, !tbaa !19
+  store i64 -1, ptr %i.c, align 8
+  store ptr getelementptr inbounds nuw inrange(-16, 136) (i8, ptr @_ZTV14btConcaveShape, i64 16), ptr %0, align 8, !tbaa !17
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32
   store float 0.000000e+00, ptr %i.d, align 8, !tbaa !13
   ret void
@@ -125,8 +123,6 @@ attributes #8 = { noreturn nounwind }
 !13 = !{!12, !11, i64 32}
 !14 = !{!10, !6, i64 8}
 !15 = !{!10, !9, i64 16}
-!16 = !{!10, !6, i64 24}
-!17 = !{!10, !6, i64 28}
-!18 = !{!"vtable pointer", !4, i64 0}
-!19 = !{!18, !18, i64 0}
+!16 = !{!"vtable pointer", !4, i64 0}
+!17 = !{!16, !16, i64 0}
 end_hunk_0

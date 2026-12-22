@@ -205,7 +205,7 @@ bb.ar:                                            ; preds = %bb.aq
   %i.cj = shl nuw nsw i64 %i.ci, 4
   %i.ck = add nuw nsw i64 %i.cj, 80               ; 2 uses
   %i.cl = invoke ptr @PyMem_Malloc(i64 noundef %i.ck)
-          to label %.noexc110.i unwind label %bb.at, !noalias !58 ; 20 uses
+          to label %.noexc110.i unwind label %bb.at, !noalias !58 ; 18 uses
 
 .noexc110.i:                                      ; preds = %bb.ar
   %.not.i109.i = icmp eq ptr %i.cl, null
@@ -225,9 +225,7 @@ _ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exi
   %i.cp = getelementptr inbounds nuw i8, ptr %i.cl, i64 32
   store ptr %i.co, ptr %i.cp, align 8, !noalias !58
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cl, i64 40
-  store i32 1, ptr %i.cq, align 8, !noalias !58
-  %.sroa.419.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cl, i64 44
-  store i32 0, ptr %.sroa.419.0..sroa_idx.i, align 4, !noalias !58
+  store i64 1, ptr %i.cq, align 8, !noalias !58
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cl, i64 48
   store i32 %i.ch, ptr %i.cr, align 8, !noalias !58
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cl, i64 52
@@ -295,9 +293,7 @@ bb.ay:                                            ; preds = %bb.au
   br i1 %exitcond.not.i, label %_ZNSt10unique_ptrIN8nanobind6detail26managed_dltensor_versionedEPFvPS2_EE5resetES3_.exit.i, label %bb.au, !llvm.loop !22
 
 _ZNSt10unique_ptrIN8nanobind6detail26managed_dltensor_versionedEPFvPS2_EE5resetES3_.exit.i: ; preds = %bb.ay, %_ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exit.i
-  store i32 1, ptr %i.cl, align 8, !noalias !58
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cl, i64 4
-  store i32 1, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !58
+  store i64 4294967297, ptr %i.cl, align 8, !noalias !58
   %i.dn = getelementptr inbounds nuw i8, ptr %i.cl, i64 8
   store ptr %i.bm, ptr %i.dn, align 8, !noalias !58
   %i.do = getelementptr inbounds nuw i8, ptr %i.cl, i64 16
@@ -700,7 +696,7 @@ bb.c:                                             ; preds = %bb.a
   %spec.select = tail call i32 @llvm.umax.i32(i32 %.sroa.2248.0.copyload, i32 1)
   %i.d = shl nuw nsw i64 %i.b, 4
   %i.e = add nuw nsw i64 %i.d, 80                 ; 2 uses
-  %i.f = tail call ptr @PyMem_Malloc(i64 noundef %i.e) ; 18 uses
+  %i.f = tail call ptr @PyMem_Malloc(i64 noundef %i.e) ; 17 uses
   %i.g = ptrtoaddr ptr %i.f to i64                ; 2 uses
   %.not.i = icmp eq ptr %i.f, null
   br i1 %.not.i, label %bb.d, label %_ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exit, !prof !3
@@ -1031,7 +1027,7 @@ bb.h:                                             ; preds = %bb.h, %.epil.prehea
 
 .loopexit:                                        ; preds = %.preheader99.prol.loopexit, %.preheader99, %.loopexit.loopexit141.unr-lcssa, %bb.h, %.loopexit.loopexit.unr-lcssa, %.preheader.epil, %middle.block137, %_ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exit
   %i.dm = invoke ptr @PyMem_Malloc(i64 noundef 40)
-          to label %.noexc unwind label %bb.n     ; 11 uses
+          to label %.noexc unwind label %bb.n     ; 10 uses
 
 .noexc:                                           ; preds = %.loopexit
   %.not.i67 = icmp eq ptr %i.dm, null
@@ -1042,9 +1038,7 @@ bb.i:                                             ; preds = %.noexc
   unreachable
 
 _ZN8nanobind6detail15scoped_pymallocINS0_14ndarray_handleEEC2Emm.exit: ; preds = %.noexc
-  store i32 1, ptr %i.f, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 4
-  store i32 1, ptr %.sroa.4.0..sroa_idx, align 4
+  store i64 4294967297, ptr %i.f, align 8
   %i.dn = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store ptr %i.dm, ptr %i.dn, align 8
   %i.do = getelementptr inbounds nuw i8, ptr %i.f, i64 16
@@ -1091,9 +1085,7 @@ _ZL11_Py_XNewRefP7_object.exit:                   ; preds = %bb.k, %bb.j, %_ZN8n
   %i.ee = getelementptr inbounds nuw i8, ptr %i.dm, i64 24
   store ptr null, ptr %i.ee, align 8
   %i.ef = getelementptr inbounds nuw i8, ptr %i.dm, i64 32
-  store i8 1, ptr %i.ef, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.dm, i64 33
-  store i8 0, ptr %2, align 1
+  store i16 1, ptr %i.ef, align 8
   %i.eg = getelementptr inbounds nuw i8, ptr %i.dm, i64 34
   store i8 0, ptr %i.eg, align 2
   %i.eh = getelementptr inbounds nuw i8, ptr %i.dm, i64 35
@@ -1147,7 +1139,7 @@ define noundef ptr @_ZN8nanobind6detail14ndarray_exportEPNS0_12nb_internalsEPNS0
 bb.a:
   %i.a = alloca [1 x ptr], align 8                ; 4 uses
   %5 = alloca [5 x %struct.PyType_Slot], align 16 ; 4 uses
-  %6 = alloca %struct.PyType_Spec, align 8        ; 8 uses
+  %6 = alloca %struct.PyType_Spec, align 8        ; 7 uses
   %i.b = alloca [2 x ptr], align 16               ; 5 uses
   %i.c = alloca [2 x ptr], align 16               ; 5 uses
   %7 = alloca %"class.nanobind::object", align 8  ; 6 uses
@@ -1287,10 +1279,8 @@ bb.s:                                             ; preds = %bb.r
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(80) %5, ptr noundef nonnull align 16 dereferenceable(80) @__const._ZN8nanobind6detailL13nb_ndarray_tpEPNS0_12nb_internalsE.slots, i64 80, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   store ptr @.str.33, ptr %6, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 32, ptr %8, align 8
-  %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 12
-  store i32 0, ptr %i.ak, align 4
+  %i.ak = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 32, ptr %i.ak, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %6, i64 16
   store i32 384, ptr %i.al, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %6, i64 24
@@ -1693,7 +1683,7 @@ bb.c:                                             ; preds = %bb.b
   br label %_ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEED2Ev.exit
 
 bb.d:                                             ; preds = %bb.b, %bb.a
-  %i.h = tail call ptr @PyMem_Malloc(i64 noundef 80) ; 8 uses
+  %i.h = tail call ptr @PyMem_Malloc(i64 noundef 80) ; 7 uses
   %.not.i = icmp eq ptr %i.h, null
   br i1 %.not.i, label %bb.e, label %_ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exit, !prof !3
 
@@ -1702,9 +1692,7 @@ bb.e:                                             ; preds = %bb.d
   unreachable
 
 _ZN8nanobind6detail15scoped_pymallocINS0_26managed_dltensor_versionedEEC2Emm.exit: ; preds = %bb.d
-  store i32 1, ptr %i.h, align 8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 4
-  store i32 1, ptr %.sroa.4.0..sroa_idx, align 4
+  store i64 4294967297, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 35
   %i.j = load i8, ptr %i.i, align 1, !range !4, !noundef !5
   %i.k = zext nneg i8 %i.j to i64

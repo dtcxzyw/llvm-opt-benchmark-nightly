@@ -202,9 +202,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.p, label %bb.g, label %bb.d, !prof !6
 
 bb.g:                                             ; preds = %bb.f
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 255, ptr %0, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.s, %bb.p, %bb.g
@@ -252,9 +250,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.aj, label %bb.p, label %bb.d, !prof !6
 
 bb.p:                                             ; preds = %bb.o
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.h
 
 bb.q:                                             ; preds = %bb.d
@@ -299,9 +295,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %bb.b
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %3, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 255, ptr %0, align 8
   br label %bb.g
 
 bb.d:                                             ; preds = %bb.a
@@ -323,9 +317,7 @@ bb.e:                                             ; preds = %bb.b, %bb.a, %bb.d
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %4, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e, %bb.c
@@ -352,15 +344,11 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 255, ptr %0, align 8
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c, %bb.b
@@ -763,15 +751,11 @@ bb.b:                                             ; preds = %bb.a
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.c:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1, !alias.scope !692
-  store i8 -1, ptr %0, align 8, !alias.scope !692
+  store i16 255, ptr %0, align 8, !alias.scope !692
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.d:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1, !alias.scope !692
-  store i8 -1, ptr %0, align 8, !alias.scope !692
+  store i16 511, ptr %0, align 8, !alias.scope !692
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 _RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit: ; preds = %bb.b, %bb.c, %bb.d
@@ -921,15 +905,11 @@ bb.b:                                             ; preds = %bb.a
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.c:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1, !alias.scope !704
-  store i8 -1, ptr %0, align 8, !alias.scope !704
+  store i16 255, ptr %0, align 8, !alias.scope !704
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.d:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1, !alias.scope !704
-  store i8 -1, ptr %0, align 8, !alias.scope !704
+  store i16 511, ptr %0, align 8, !alias.scope !704
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 _RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit: ; preds = %bb.b, %bb.c, %bb.d
@@ -958,15 +938,11 @@ bb.b:                                             ; preds = %bb.a
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.c:                                             ; preds = %bb.a
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 0, ptr %2, align 1, !alias.scope !707
-  store i8 -1, ptr %0, align 8, !alias.scope !707
+  store i16 255, ptr %0, align 8, !alias.scope !707
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 bb.d:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %3, align 1, !alias.scope !707
-  store i8 -1, ptr %0, align 8, !alias.scope !707
+  store i16 511, ptr %0, align 8, !alias.scope !707
   br label %_RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit
 
 _RINvXNvXs3m_NtNtCs6LlcditsbhK_5serde2de5implsNtBa_12OsStringKindNtBc_11Deserialize11deserializeNtB3_11KindVisitorNtBc_7Visitor9visit_u64NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker.exit: ; preds = %bb.b, %bb.c, %bb.d
@@ -1058,9 +1034,7 @@ _RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj
   %.sroa.99.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %.sroa.99.0..sroa_idx, align 8
   %.sroa.1010.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i8 0, ptr %.sroa.1010.0..sroa_idx, align 8
-  %.sroa.1111.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 57
-  store i8 0, ptr %.sroa.1111.0..sroa_idx, align 1
+  store i16 0, ptr %.sroa.1010.0..sroa_idx, align 8
   br label %bb.j
 
 bb.j:                                             ; preds = %_RNvMNtNtNtCsfwHX9XeyMnn_4zstd6stream3zio6writerINtB2_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechENtNtB6_3raw7EncoderE17new_with_capacityCskuiImRAV2ip_9elfshaker.exit, %bb.b

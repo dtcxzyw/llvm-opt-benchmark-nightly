@@ -205,9 +205,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 400
-  store i8 8, ptr %i.c, align 8, !tbaa !77
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 401
-  store i8 0, ptr %1, align 1, !tbaa !78
+  store i16 8, ptr %i.c, align 8
   ret void
 
 bb.c:                                             ; preds = %bb.a
@@ -244,9 +242,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 2 uses
-  store i8 8, ptr %i.d, align 8, !tbaa !77
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 401 ; 2 uses
-  store i8 0, ptr %12, align 1, !tbaa !78
+  store i16 8, ptr %i.d, align 8
   %.not = icmp eq i64 %2, 0
   br i1 %.not, label %bb.c, label %bb.k
 
@@ -508,8 +504,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit68: ; preds = %bb.
 bb.al:                                            ; preds = %bb.ac
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 272
   store i8 1, ptr %i.bu, align 8, !tbaa !153
-  store i8 8, ptr %i.d, align 8, !tbaa !77
-  store i8 0, ptr %12, align 1, !tbaa !78
+  store i16 8, ptr %i.d, align 8
   %i.bv = add i64 %2, 3
   %i.bw = lshr i64 %i.bv, 2                       ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 276
@@ -912,9 +907,8 @@ bb.a:
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 304
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.r, ptr noundef nonnull align 8 dereferenceable(24) %i.s, i64 24, i1 false)
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 2 uses
-  store i8 8, ptr %i.t, align 8, !tbaa !77
-  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 401 ; 2 uses
-  store i8 0, ptr %i.u, align 1, !tbaa !78
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 401
+  store i16 8, ptr %i.t, align 8
   %i.v = load i32, ptr %i.g, align 8, !tbaa !61   ; 2 uses
   %i.w = icmp sgt i32 %i.v, 0
   br i1 %i.w, label %bb.j, label %bb.b

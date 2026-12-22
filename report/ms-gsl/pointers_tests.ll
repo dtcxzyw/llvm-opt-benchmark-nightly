@@ -202,13 +202,11 @@ bb.a:                                             ; preds = %_ZNSt10unique_ptrIi
 _ZN7testing15AssertionResultD2Ev.exit181:         ; preds = %_ZNSt10unique_ptrIiSt14default_deleteIiEED2Ev.exit
   store i32 1, ptr %i.b, align 4, !noalias !22
   %i.d = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #15
-          to label %bb.b unwind label %_ZN3gsl8not_nullISt10unique_ptrIiSt14default_deleteIiEEED2Ev.exit216, !noalias !23 ; 9 uses
+          to label %bb.b unwind label %_ZN3gsl8not_nullISt10unique_ptrIiSt14default_deleteIiEEED2Ev.exit216, !noalias !23 ; 8 uses
 
 bb.b:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit181
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 5 uses
-  store i32 1, ptr %i.e, align 8, !noalias !24
-  %1 = getelementptr inbounds nuw i8, ptr %i.d, i64 12 ; 2 uses
-  store i32 1, ptr %1, align 4, !noalias !24
+  store i64 4294967297, ptr %i.e, align 8, !noalias !24
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt23_Sp_counted_ptr_inplaceIN12_GLOBAL__N_126NotMoveAssignableCustomPtrESaIvELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.d, align 8, !noalias !24
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store i32 0, ptr %i.f, align 8, !noalias !24
@@ -218,8 +216,7 @@ bb.b:                                             ; preds = %_ZN7testing15Assert
   br i1 %i.h, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  store i32 0, ptr %i.e, align 8
-  store i32 0, ptr %1, align 4
+  store i64 0, ptr %i.e, align 8
   %i.j = load ptr, ptr %i.d, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.l = load ptr, ptr %i.k, align 8

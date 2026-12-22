@@ -205,7 +205,7 @@ bb.bg:                                            ; preds = %bb.bf
   %i.dr = getelementptr inbounds nuw i8, ptr %i.dh, i64 4
   store i32 %i.dq, ptr %i.dr, align 4
   %i.ds = invoke noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #26
-          to label %bb.bh unwind label %bb.dr     ; 8 uses
+          to label %bb.bh unwind label %bb.dr     ; 7 uses
 
 bb.bh:                                            ; preds = %bb.bg
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.ds, i8 0, i64 32, i1 false)
@@ -230,9 +230,7 @@ bb.bk:                                            ; preds = %bb.bj, %bb.bi, %bb.
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIllENS_9robin_mapIllN8nanobind6detail10int64_hashESt8equal_toIlESaIS3_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSE_11ValueSelectES7_S9_SA_Lb0ESD_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.dw, align 8
   %i.dx = getelementptr inbounds nuw i8, ptr %i.ds, i64 40
   %i.dy = getelementptr inbounds nuw i8, ptr %i.ds, i64 72
-  store i8 0, ptr %i.dy, align 8
-  %23 = getelementptr inbounds nuw i8, ptr %i.ds, i64 73
-  store i8 0, ptr %23, align 1
+  store i16 0, ptr %i.dy, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dx, i8 0, i64 16, i1 false)
   %i.dz = getelementptr inbounds nuw i8, ptr %i.ds, i64 64
   store <2 x float> <float 0.000000e+00, float 5.000000e-01>, ptr %i.dz, align 8
@@ -241,7 +239,7 @@ bb.bk:                                            ; preds = %bb.bj, %bb.bi, %bb.
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dh, i64 88
   store ptr %i.ds, ptr %i.eb, align 8
   %i.ec = invoke noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #26
-          to label %bb.bl unwind label %bb.dr     ; 8 uses
+          to label %bb.bl unwind label %bb.dr     ; 7 uses
 
 bb.bl:                                            ; preds = %bb.bk
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.ec, i8 0, i64 32, i1 false)
@@ -266,9 +264,7 @@ bb.bo:                                            ; preds = %bb.bn, %bb.bm, %bb.
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIllENS_9robin_mapIllN8nanobind6detail10int64_hashESt8equal_toIlESaIS3_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSE_11ValueSelectES7_S9_SA_Lb0ESD_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.eg, align 8
   %i.eh = getelementptr inbounds nuw i8, ptr %i.ec, i64 40
   %i.ei = getelementptr inbounds nuw i8, ptr %i.ec, i64 72
-  store i8 0, ptr %i.ei, align 8
-  %24 = getelementptr inbounds nuw i8, ptr %i.ec, i64 73
-  store i8 0, ptr %24, align 1
+  store i16 0, ptr %i.ei, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.eh, i8 0, i64 16, i1 false)
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ec, i64 64
   store <2 x float> <float 0.000000e+00, float 5.000000e-01>, ptr %i.ej, align 8
@@ -671,9 +667,7 @@ bb.h:                                             ; preds = %bb.g
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIPKSt9type_infoPN8nanobind6detail9type_dataEENS_9robin_mapIS5_S9_NS7_17std_typeinfo_hashENS7_15std_typeinfo_eqESaISA_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESC_SD_SE_Lb0ESH_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.as, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.ax, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %7, align 1
+  store i16 0, ptr %i.ax, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aw, i8 0, i64 16, i1 false)
   br label %bb.i
 
@@ -688,9 +682,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.bb, align 8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.bc, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %8, align 1
+  store i16 0, ptr %i.bc, align 8
   %i.bd = load ptr, ptr %i.ay, align 8
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -18
   store i8 1, ptr %i.be, align 2
@@ -1012,9 +1004,7 @@ bb.h:                                             ; preds = %bb.g
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIllENS_9robin_mapIllN8nanobind6detail10int64_hashESt8equal_toIlESaIS3_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSE_11ValueSelectES7_S9_SA_Lb0ESD_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.as, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.ax, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %7, align 1
+  store i16 0, ptr %i.ax, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aw, i8 0, i64 16, i1 false)
   br label %bb.i
 
@@ -1029,9 +1019,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.bb, align 8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.bc, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %8, align 1
+  store i16 0, ptr %i.bc, align 8
   %i.bd = load ptr, ptr %i.ay, align 8
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -18
   store i8 1, ptr %i.be, align 2
@@ -1434,9 +1422,7 @@ bb.h:                                             ; preds = %bb.g
   store ptr @_ZZN3tsl17detail_robin_hash10robin_hashISt4pairIPvS3_ENS_9robin_mapIS3_S3_N8nanobind6detail8ptr_hashESt8equal_toIS3_ESaIS4_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSF_11ValueSelectES8_SA_SB_Lb0ESE_E23static_empty_bucket_ptrEvE12empty_bucket, ptr %i.as, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.ax, align 8
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %7, align 1
+  store i16 0, ptr %i.ax, align 8
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aw, i8 0, i64 16, i1 false)
   br label %bb.i
 
@@ -1451,9 +1437,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 0, ptr %i.bb, align 8
   %i.bc = getelementptr inbounds nuw i8, ptr %0, i64 72
-  store i8 0, ptr %i.bc, align 8
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 73
-  store i8 0, ptr %8, align 1
+  store i16 0, ptr %i.bc, align 8
   %i.bd = load ptr, ptr %i.ay, align 8
   %i.be = getelementptr inbounds i8, ptr %i.bd, i64 -18
   store i8 1, ptr %i.be, align 2

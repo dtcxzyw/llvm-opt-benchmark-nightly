@@ -204,9 +204,7 @@ switch.lookup:                                    ; preds = %_RNCNvMNtNtCs2g09Ig
   %.sroa.931.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 496, !dbg !94810
   store ptr %switch.load, ptr %.sroa.931.0..sroa_idx, align 16, !dbg !94810
   %.sroa.1032.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 504, !dbg !94810
-  store i32 0, ptr %.sroa.1032.0..sroa_idx, align 8, !dbg !94810
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 508, !dbg !94810
-  store i32 0, ptr %.sroa.11.0..sroa_idx, align 4, !dbg !94810
+  store i64 0, ptr %.sroa.1032.0..sroa_idx, align 8, !dbg !94810
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 512, !dbg !94810
   store i32 0, ptr %.sroa.12.0..sroa_idx, align 16, !dbg !94810
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 516, !dbg !94810

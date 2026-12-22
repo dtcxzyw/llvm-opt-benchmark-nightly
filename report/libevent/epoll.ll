@@ -195,23 +195,22 @@ bb.a:
   %5 = alloca %struct.event_change, align 4       ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
   store i32 %1, ptr %5, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i16 %2, ptr %6, align 4
-  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  store i8 0, ptr %i.a, align 4
-  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 7 ; 2 uses
-  store i8 0, ptr %i.b, align 1
+  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i16 %2, ptr %i.a, align 4
+  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  store i8 0, ptr %i.b, align 4
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 6 ; 2 uses
-  store i8 0, ptr %i.c, align 2
+  store i16 0, ptr %i.c, align 2
   %i.d = and i16 %3, 4
   %.not = icmp eq i16 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 7
   %i.e = trunc i16 %3 to i8
   %i.f = and i8 %i.e, 32
   %i.g = or disjoint i8 %i.f, 1
-  store i8 %i.g, ptr %i.b, align 1
+  store i8 %i.g, ptr %6, align 1
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -235,7 +234,7 @@ bb.f:                                             ; preds = %bb.e
   %i.m = trunc i16 %3 to i8
   %i.n = and i8 %i.m, 32
   %i.o = or disjoint i8 %i.n, 1
-  store i8 %i.o, ptr %i.a, align 4
+  store i8 %i.o, ptr %i.b, align 4
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -252,23 +251,22 @@ bb.a:
   %5 = alloca %struct.event_change, align 4       ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #7
   store i32 %1, ptr %5, align 4
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i16 %2, ptr %6, align 4
-  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  store i8 0, ptr %i.a, align 4
-  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 7 ; 2 uses
-  store i8 0, ptr %i.b, align 1
+  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i16 %2, ptr %i.a, align 4
+  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  store i8 0, ptr %i.b, align 4
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 6 ; 2 uses
-  store i8 0, ptr %i.c, align 2
+  store i16 0, ptr %i.c, align 2
   %i.d = and i16 %3, 4
   %.not = icmp eq i16 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 7
   %i.e = trunc i16 %3 to i8
   %i.f = and i8 %i.e, 32
   %i.g = or disjoint i8 %i.f, 2
-  store i8 %i.g, ptr %i.b, align 1
+  store i8 %i.g, ptr %6, align 1
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -291,7 +289,7 @@ bb.f:                                             ; preds = %bb.e
   %i.l = trunc i16 %3 to i8
   %i.m = and i8 %i.l, 32
   %i.n = or disjoint i8 %i.m, 2
-  store i8 %i.n, ptr %i.a, align 4
+  store i8 %i.n, ptr %i.b, align 4
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e

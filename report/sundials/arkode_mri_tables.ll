@@ -202,10 +202,8 @@ bb.j:                                             ; preds = %bb.a
   br label %bb.ae
 
 bb.k:                                             ; preds = %bb.a
-  %i.eg = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef 3, i32 noundef 1) #16 ; 8 uses
-  store i32 2, ptr %i.eg, align 8, !tbaa !13
-  %1 = getelementptr inbounds nuw i8, ptr %i.eg, i64 4
-  store i32 1, ptr %1, align 4, !tbaa !14
+  %i.eg = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef 3, i32 noundef 1) #16 ; 7 uses
+  store i64 4294967298, ptr %i.eg, align 8
   %i.eh = getelementptr inbounds nuw i8, ptr %i.eg, i64 24
   %i.ei = load ptr, ptr %i.eh, align 8, !tbaa !28
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ei, i64 8
@@ -608,10 +606,8 @@ bb.t:                                             ; preds = %bb.r
   br i1 %i.fb, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  %i.fc = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef 3, i32 noundef 1) #16 ; 8 uses
-  store i32 2, ptr %i.fc, align 8, !tbaa !13
-  %1 = getelementptr inbounds nuw i8, ptr %i.fc, i64 4
-  store i32 1, ptr %1, align 4, !tbaa !14
+  %i.fc = tail call ptr @ARKodeButcherTable_Alloc(i32 noundef 3, i32 noundef 1) #16 ; 7 uses
+  store i64 4294967298, ptr %i.fc, align 8
   %i.fd = getelementptr inbounds nuw i8, ptr %i.fc, i64 24
   %i.fe = load ptr, ptr %i.fd, align 8, !tbaa !28
   %i.ff = getelementptr inbounds nuw i8, ptr %i.fe, i64 8

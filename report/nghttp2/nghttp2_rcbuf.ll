@@ -12,7 +12,7 @@ target triple = "x86_64-pc-linux-gnu"
 define hidden range(i32 -901, 1) i32 @nghttp2_rcbuf_new(ptr nofree noundef writeonly captures(none) %0, i64 noundef %1, ptr noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = add i64 %1, 40
-  %i.b = tail call ptr @nghttp2_mem_malloc(ptr noundef %2, i64 noundef %i.a) #5 ; 9 uses
+  %i.b = tail call ptr @nghttp2_mem_malloc(ptr noundef %2, i64 noundef %i.a) #5 ; 8 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %bb.c, label %bb.b
 
@@ -30,9 +30,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i64 %1, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !18
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store i32 1, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !19
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 36
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  store i64 1, ptr %.sroa.5.0..sroa_idx, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -46,7 +44,7 @@ declare ptr @nghttp2_mem_malloc(ptr noundef, i64 noundef) local_unnamed_addr #1
 define hidden range(i32 -901, 1) i32 @nghttp2_rcbuf_new2(ptr nofree noundef captures(none) %0, ptr noundef %1, i64 noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
   %i.a = add i64 %2, 41
-  %i.b = tail call ptr @nghttp2_mem_malloc(ptr noundef %3, i64 noundef %i.a) #5 ; 9 uses
+  %i.b = tail call ptr @nghttp2_mem_malloc(ptr noundef %3, i64 noundef %i.a) #5 ; 8 uses
   %i.c = icmp eq ptr %i.b, null
   br i1 %i.c, label %nghttp2_rcbuf_new.exit, label %bb.b
 
@@ -65,16 +63,14 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   store i64 %i.d, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !18
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 32
-  store i32 1, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !19
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 36
-  store i32 0, ptr %.sroa.6.0..sroa_idx.i, align 4
+  store i64 1, ptr %.sroa.5.0..sroa_idx.i, align 8
   %i.i = load ptr, ptr %0, align 8, !tbaa !10     ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 24
-  store i64 %2, ptr %i.j, align 8, !tbaa !21
+  store i64 %2, ptr %i.j, align 8, !tbaa !20
   %i.k = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  %i.l = load ptr, ptr %i.k, align 8, !tbaa !22
+  %i.l = load ptr, ptr %i.k, align 8, !tbaa !21
   %i.m = tail call ptr @nghttp2_cpymem(ptr noundef %i.l, ptr noundef %1, i64 noundef %2) #5
-  store i8 0, ptr %i.m, align 1, !tbaa !26
+  store i8 0, ptr %i.m, align 1, !tbaa !25
   br label %nghttp2_rcbuf_new.exit
 
 nghttp2_rcbuf_new.exit:                           ; preds = %bb.a, %bb.b
@@ -88,8 +84,8 @@ declare ptr @nghttp2_cpymem(ptr noundef, ptr noundef, i64 noundef) local_unnamed
 define hidden void @nghttp2_rcbuf_del(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !23
-  %i.c = load ptr, ptr %0, align 8, !tbaa !24
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !22
+  %i.c = load ptr, ptr %0, align 8, !tbaa !23
   tail call void @nghttp2_mem_free2(ptr noundef %i.b, ptr noundef nonnull %0, ptr noundef %i.c) #5
   ret void
 }
@@ -100,13 +96,13 @@ declare void @nghttp2_mem_free2(ptr noundef, ptr noundef, ptr noundef) local_unn
 define void @nghttp2_rcbuf_incref(ptr nofree noundef captures(none) %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !25   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !24   ; 2 uses
   %i.c = icmp eq i32 %i.b, -1
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = add nuw nsw i32 %i.b, 1
-  store i32 %i.d, ptr %i.a, align 8, !tbaa !25
+  store i32 %i.d, ptr %i.a, align 8, !tbaa !24
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -121,7 +117,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !25   ; 3 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !24   ; 3 uses
   %i.d = icmp eq i32 %i.c, -1
   br i1 %i.d, label %bb.g, label %bb.c
 
@@ -135,14 +131,14 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.f = add nsw i32 %i.c, -1                     ; 2 uses
-  store i32 %i.f, ptr %i.b, align 8, !tbaa !25
+  store i32 %i.f, ptr %i.b, align 8, !tbaa !24
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !23
-  %i.j = load ptr, ptr %0, align 8, !tbaa !24
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !22
+  %i.j = load ptr, ptr %0, align 8, !tbaa !23
   tail call void @nghttp2_mem_free2(ptr noundef %i.i, ptr noundef nonnull %0, ptr noundef %i.j) #5
   br label %bb.g
 
@@ -157,9 +153,9 @@ declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) 
 define { ptr, i64 } @nghttp2_rcbuf_get_buf(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !22
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !21
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.d = load i64, ptr %i.c, align 8, !tbaa !21
+  %i.d = load i64, ptr %i.c, align 8, !tbaa !20
   %.fca.0.insert = insertvalue { ptr, i64 } poison, ptr %i.b, 0
   %.fca.1.insert = insertvalue { ptr, i64 } %.fca.0.insert, i64 %i.d, 1
   ret { ptr, i64 } %.fca.1.insert
@@ -169,7 +165,7 @@ bb.a:
 define range(i32 0, 2) i32 @nghttp2_rcbuf_is_static(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !25
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !24
   %i.c = icmp eq i32 %i.b, -1
   %i.d = zext i1 %i.c to i32
   ret i32 %i.d
@@ -206,12 +202,11 @@ attributes #6 = { noreturn nounwind }
 !16 = !{!15, !15, i64 0}
 !17 = !{!"long", !4, i64 0}
 !18 = !{!17, !17, i64 0}
-!19 = !{!5, !5, i64 0}
-!20 = !{!"nghttp2_rcbuf", !8, i64 0, !8, i64 8, !15, i64 16, !17, i64 24, !5, i64 32}
-!21 = !{!20, !17, i64 24}
-!22 = !{!20, !15, i64 16}
-!23 = !{!20, !8, i64 8}
-!24 = !{!20, !8, i64 0}
-!25 = !{!20, !5, i64 32}
-!26 = !{!4, !4, i64 0}
+!19 = !{!"nghttp2_rcbuf", !8, i64 0, !8, i64 8, !15, i64 16, !17, i64 24, !5, i64 32}
+!20 = !{!19, !17, i64 24}
+!21 = !{!19, !15, i64 16}
+!22 = !{!19, !8, i64 8}
+!23 = !{!19, !8, i64 0}
+!24 = !{!19, !5, i64 32}
+!25 = !{!4, !4, i64 0}
 end_hunk_0

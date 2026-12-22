@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.c
   %i.y = tail call ptr (...) @py_retval() #17
   %i.z = tail call i32 @py_list_len(ptr noundef %i.y) #17
   %i.aa = icmp slt i32 %i.x, %i.z
-  br i1 %i.aa, label %.lr.ph.peel.next, label %._crit_edge, !llvm.loop !33
+  br i1 %i.aa, label %.lr.ph.peel.next, label %._crit_edge, !llvm.loop !32
 
 bb.f:                                             ; preds = %bb.d, %._crit_edge, %bb.b
   ret void
@@ -552,7 +552,7 @@ bb.k:                                             ; preds = %bb.h, %bb.j
 bb.l:                                             ; preds = %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.k
   %.031.lcssa = phi ptr [ @dap_command_table, %bb.k ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 16), %bb.m ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 32), %bb.n ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 48), %bb.o ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 64), %bb.p ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 80), %bb.q ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 96), %bb.r ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 112), %bb.s ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 128), %bb.t ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 144), %bb.u ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 160), %bb.v ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 176), %bb.w ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 192), %bb.x ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 208), %bb.y ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 224), %bb.z ], [ getelementptr inbounds nuw (i8, ptr @dap_command_table, i64 240), %bb.aa ]
   %i.ae = getelementptr inbounds nuw i8, ptr %.031.lcssa, i64 8
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !36
+  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !35
   call void %i.af(ptr noundef nonnull %i.e, ptr noundef nonnull %1) #17
   br label %.loopexit
 
@@ -955,7 +955,7 @@ bb.a:
   %0 = alloca %struct.c11_sbuf, align 8           ; 6 uses
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
   %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.d = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.e = sub nsw i32 1024, %i.d
   %i.f = tail call i32 @c11_socket_recv(ptr noundef %i.b, ptr noundef %i.c, i32 noundef %i.e) #17 ; 3 uses
   %i.g = icmp eq i32 %i.f, 0
@@ -971,9 +971,9 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.h, label %bb.n, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %i.i = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.i = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.j = add nsw i32 %i.i, %i.f                   ; 2 uses
-  store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %bb.n, label %bb.e
 
@@ -1024,7 +1024,7 @@ c11_dap_read_content_length.exit:                 ; preds = %bb.i
 
 c11_dap_read_content_length.exit.thread:          ; preds = %bb.h, %bb.f, %c11_dap_read_content_length.exit.thread29, %c11_dap_read_content_length.exit
   %puts22 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.5) ; 0 uses
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
   br label %bb.n
 
@@ -1034,12 +1034,12 @@ bb.j:                                             ; preds = %c11_dap_read_conten
   %i.ab = zext nneg i32 %i.z to i64
   %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 %i.ab
   store ptr %i.ac, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.ad = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.ad = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.ae = sub nsw i32 %i.ad, %i.z
-  store i32 %i.ae, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.ae, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #17
   call void @c11_sbuf__ctor(ptr noundef nonnull %0) #17
-  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38 ; 2 uses
+  %i.af = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37 ; 2 uses
   %i.ag = icmp slt i32 %i.af, %i.w
   br i1 %i.ag, label %.lr.ph, label %._crit_edge
 
@@ -1048,7 +1048,7 @@ bb.j:                                             ; preds = %c11_dap_read_conten
   %.01634 = phi i32 [ %i.ak, %.backedge ], [ %i.w, %bb.j ]
   %i.ai = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
   call void @c11_sbuf__write_cstrn(ptr noundef nonnull %0, ptr noundef %i.ai, i32 noundef %i.ah) #17
-  %i.aj = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.aj = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.ak = sub nsw i32 %.01634, %i.aj              ; 3 uses
   %i.al = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
   %i.am = call i32 @c11_socket_recv(ptr noundef %i.al, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @server, i64 4), i32 noundef 1024) #17 ; 4 uses
@@ -1065,18 +1065,18 @@ bb.l:                                             ; preds = %.lr.ph
   br i1 %i.ao, label %..backedge_crit_edge, label %bb.m
 
 ..backedge_crit_edge:                             ; preds = %bb.l
-  %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %.pre = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   br label %.backedge
 
 bb.m:                                             ; preds = %bb.l
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  store i32 %i.am, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.am, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   br label %.backedge
 
 .backedge:                                        ; preds = %..backedge_crit_edge, %bb.m
   %i.ap = phi i32 [ %.pre, %..backedge_crit_edge ], [ %i.am, %bb.m ] ; 2 uses
   %i.aq = icmp sgt i32 %i.ak, %i.ap
-  br i1 %i.aq, label %.lr.ph, label %._crit_edge, !llvm.loop !37
+  br i1 %i.aq, label %.lr.ph, label %._crit_edge, !llvm.loop !36
 
 ._crit_edge:                                      ; preds = %.backedge, %bb.j
   %.016.lcssa = phi i32 [ %i.w, %bb.j ], [ %i.ak, %.backedge ] ; 3 uses
@@ -1086,9 +1086,9 @@ bb.m:                                             ; preds = %bb.l
   %i.at = sext i32 %.016.lcssa to i64
   %i.au = getelementptr inbounds i8, ptr %i.as, i64 %i.at ; 2 uses
   store ptr %i.au, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
-  %i.av = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  %i.av = load i32, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.aw = sub nsw i32 %i.av, %.016.lcssa          ; 2 uses
-  store i32 %i.aw, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !38
+  store i32 %i.aw, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1040), align 8, !tbaa !37
   %i.ax = sext i32 %i.aw to i64
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr align 1 %i.au, i64 %i.ax, i1 false)
   store ptr getelementptr inbounds nuw (i8, ptr @server, i64 4), ptr getelementptr inbounds nuw (i8, ptr @server, i64 1032), align 8, !tbaa !27
@@ -1182,8 +1182,7 @@ bb.b:                                             ; preds = %.lr.ph
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #17
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1065), align 1, !tbaa !12
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1067), align 1, !tbaa !31
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
+  store i16 257, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2
   br label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph
@@ -1198,7 +1197,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.c, %bb.b
   %i.r = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1064), align 8, !tbaa !14, !range !29, !noundef !30
   %i.s = icmp eq i8 %i.r, 0
-  br i1 %i.s, label %.lr.ph, label %.loopexit, !llvm.loop !39
+  br i1 %i.s, label %.lr.ph, label %.loopexit, !llvm.loop !38
 
 .loopexit:                                        ; preds = %bb.e, %bb.a, %bb.d
   ret void
@@ -1208,7 +1207,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
 define void @c11_dap_tracefunc(ptr noundef %0, i32 noundef %1) #0 {
 bb.a:
   tail call void @py_sys_settrace(ptr noundef null, i1 noundef zeroext false) #17
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !31
   %i.a = tail call i32 @c11_debugger_on_trace(ptr noundef %0, i32 noundef %1) #17
   switch i32 %i.a, label %bb.c [
     i32 1, label %bb.b
@@ -1239,7 +1238,7 @@ bb.e:                                             ; preds = %bb.a
 
 bb.f:                                             ; preds = %bb.e
   tail call void @py_sys_settrace(ptr noundef nonnull @c11_dap_tracefunc, i1 noundef zeroext false) #17
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
+  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !31
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
@@ -1252,10 +1251,10 @@ bb.g:                                             ; preds = %bb.e
   tail call fastcc void @c11_dap_handle_message()
   %i.e = tail call i32 @c11_debugger_should_keep_pause() #17
   %.not10 = icmp eq i32 %i.e, 0
-  br i1 %.not10, label %._crit_edge, label %.lr.ph, !llvm.loop !40
+  br i1 %.not10, label %._crit_edge, label %.lr.ph, !llvm.loop !39
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.g
-  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
+  store i8 1, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !31
   tail call void @py_sys_settrace(ptr noundef nonnull @c11_dap_tracefunc, i1 noundef zeroext false) #17
   br label %bb.h
 
@@ -1303,7 +1302,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.n = tail call i32 @c11_socket_close(ptr noundef %i.m) #17 ; 0 uses
   %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1064), align 8, !tbaa !14, !range !29
   %i.o = trunc nuw i8 %.pre to i1
-  br i1 %i.o, label %._crit_edge, label %.lr.ph, !llvm.loop !41
+  br i1 %i.o, label %._crit_edge, label %.lr.ph, !llvm.loop !40
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.b, %bb.a
   %i.p = load ptr, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1056), align 8, !tbaa !26
@@ -1351,7 +1350,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
 define range(i32 0, 3) i32 @py_debugger_status() local_unnamed_addr #13 {
 bb.a:
-  %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1067), align 1, !tbaa !31, !range !29, !noundef !30
+  %i.a = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1067), align 1, !tbaa !41, !range !29, !noundef !30
   %i.b = trunc nuw i8 %i.a to i1
   %i.c = load i8, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !range !29
   %i.d = trunc nuw i8 %i.c to i1
@@ -1365,7 +1364,7 @@ define void @py_debugger_exceptionbreakpoint(ptr noundef %0) local_unnamed_addr 
 bb.a:
   %1 = alloca %struct.c11_sbuf, align 8           ; 5 uses
   tail call void @py_sys_settrace(ptr noundef null, i1 noundef zeroext true) #17
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !32
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @server, i64 1066), align 2, !tbaa !31
   tail call void @c11_debugger_exception_on_trace(ptr noundef %0) #17
   br label %.loopexit
 
@@ -1505,16 +1504,16 @@ attributes #21 = { cold noreturn nounwind }
 !28 = !{!11, !8, i64 1048}
 !29 = !{i8 0, i8 2}
 !30 = !{}
-!31 = !{!11, !10, i64 1067}
-!32 = !{!11, !10, i64 1066}
-!33 = distinct !{!33, !15, !34}
-!34 = !{!"llvm.loop.peeled.count", i32 1}
-!35 = !{!"", !9, i64 0, !8, i64 8}
-!36 = !{!35, !8, i64 8}
-!37 = distinct !{!37, !15}
-!38 = !{!11, !5, i64 1040}
+!31 = !{!11, !10, i64 1066}
+!32 = distinct !{!32, !15, !33}
+!33 = !{!"llvm.loop.peeled.count", i32 1}
+!34 = !{!"", !9, i64 0, !8, i64 8}
+!35 = !{!34, !8, i64 8}
+!36 = distinct !{!36, !15}
+!37 = !{!11, !5, i64 1040}
+!38 = distinct !{!38, !15}
 !39 = distinct !{!39, !15}
 !40 = distinct !{!40, !15}
-!41 = distinct !{!41, !15}
+!41 = !{!11, !10, i64 1067}
 !42 = distinct !{!42, !15}
 end_hunk_1

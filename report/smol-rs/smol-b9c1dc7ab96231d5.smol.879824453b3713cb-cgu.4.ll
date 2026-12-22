@@ -202,8 +202,8 @@ bb.e:                                             ; preds = %bb.f, %bb.c
   store ptr %i.w, ptr %i.y, align 8, !noalias !158
   %i.z = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   store ptr null, ptr %i.z, align 8, !noalias !158
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.i, i64 225 ; 6 uses
-  %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.i, i64 201 ; 5 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.i, i64 225 ; 4 uses
+  %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.i, i64 201 ; 3 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.i, i64 224 ; 7 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.i, i64 216
   %i.ad = getelementptr inbounds nuw i8, ptr %i.i, i64 208 ; 2 uses
@@ -277,8 +277,7 @@ _RNvMs3_Csa9iXSdNszRG_14async_executorNtB5_8Executor5state.exit.i.i.i.i: ; preds
 
 .body.thread.i.i.i:                               ; preds = %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.body.i.i.i.i
   %.pn7.i.i.i.i = phi { ptr, i32 } [ %eh.lpad-body.i.i.i.i, %.body.i.i.i.i ], [ %lpad.loopexit.split-lp31, %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  store i8 0, ptr %i.ab, align 16, !noalias !159
-  store i8 2, ptr %i.aa, align 1, !noalias !159
+  store i16 512, ptr %i.ab, align 16, !noalias !159
   br label %.body44.i.i.i
 
 bb.i:                                             ; preds = %.backedge.i.i.i
@@ -454,8 +453,7 @@ bb.ab:                                            ; preds = %bb.y, %bb.w
 
 .body.i.i.i.i.i:                                  ; preds = %.loopexit.split-lp103.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.y, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCsa9iXSdNszRG_14async_executor6TickerECsbDLrNlwBX3H_4smol.exit.i.i.i.i.i.i, %bb.t, %bb.n
   %.pn9.pn.i.i.i.i.i = phi { ptr, i32 } [ %.pn.i.i.i.i.i.i, %bb.y ], [ %i.bg, %bb.n ], [ %.pn.i.i.i.i.i.i, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCsa9iXSdNszRG_14async_executor6TickerECsbDLrNlwBX3H_4smol.exit.i.i.i.i.i.i ], [ %i.bs, %bb.t ], [ %lpad.loopexit.split-lp33, %.loopexit.split-lp103.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
-  store i8 0, ptr %i.ae, align 8, !noalias !160
-  store i8 2, ptr %.phi.trans.insert.i.i.i.i, align 1, !noalias !160
+  store i16 512, ptr %i.ae, align 8, !noalias !160
   br label %.body.i.i.i.i
 
 bb.ac:                                            ; preds = %bb.r, %bb.q
@@ -469,8 +467,7 @@ bb.ac:                                            ; preds = %bb.r, %bb.q
           to label %.body.thread.i.i.i unwind label %bb.ae, !noalias !158
 
 bb.ad:                                            ; preds = %bb.aa, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtCsa9iXSdNszRG_14async_executor6TickerECsbDLrNlwBX3H_4smol.exit2.i.i.i.i.i.i
-  store i8 0, ptr %i.ae, align 8, !noalias !160
-  store i8 1, ptr %.phi.trans.insert.i.i.i.i, align 1, !noalias !160
+  store i16 256, ptr %i.ae, align 8, !noalias !160
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCINvMsb_Csa9iXSdNszRG_14async_executorNtBK_5State3runuINtNtNtB4_6future7pending7PendinguEE0ECsbDLrNlwBX3H_4smol(ptr noundef nonnull align 8 %i.i)
           to label %bb.aj unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !158
 
@@ -512,8 +509,7 @@ bb.ai:                                            ; preds = %bb.u
           to label %bb.au unwind label %.loopexit.split-lp108.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !158
 
 bb.aj:                                            ; preds = %bb.ad
-  store i8 0, ptr %i.ab, align 16, !noalias !159
-  store i8 1, ptr %i.aa, align 1, !noalias !159
+  store i16 256, ptr %i.ab, align 16, !noalias !159
   %i.ck = invoke noundef zeroext i1 @_RNvMCs2KJ8IamB81r_7parkingNtB2_6Parker12park_timeout(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %.sroa.01.0.i.i.i, i64 noundef 0, i32 noundef 0)
           to label %bb.ak unwind label %.loopexit.split-lp108.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !158 ; 0 uses
 

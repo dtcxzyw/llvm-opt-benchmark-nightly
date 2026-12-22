@@ -202,9 +202,7 @@ define hidden void @_ZN5osgeo4proj15SQLiteStatementC2EP12sqlite3_stmt(ptr nofree
 bb.a:
   store ptr %1, ptr %0, align 8, !tbaa !73
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i32 1, ptr %i.a, align 8, !tbaa !74
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  store i32 0, ptr %2, align 4, !tbaa !75
+  store i64 1, ptr %i.a, align 8
   ret void
 }
 
@@ -240,7 +238,7 @@ declare i32 @sqlite3_config(i32 noundef, ...) local_unnamed_addr #3
 ; Function Attrs: cold mustprogress nofree nounwind uwtable
 define internal void @_ZN5osgeo4projL22projSqlite3LogCallbackEPviPKc(ptr nofree readnone captures(none) %0, i32 noundef %1, ptr noundef %2) #13 {
 bb.a:
-  %i.a = load ptr, ptr @stderr, align 8, !tbaa !77
+  %i.a = load ptr, ptr @stderr, align 8, !tbaa !75
   %i.b = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.a, ptr noundef nonnull @.str.1, i32 noundef %1, ptr noundef %2) #28 ; 0 uses
   ret void
 }
@@ -290,7 +288,7 @@ bb.a:
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 16) #22, !inline_history !78
+  tail call void @_ZdlPvm(ptr noundef nonnull %i.b, i64 noundef 16) #22, !inline_history !76
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -305,7 +303,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i: ; preds = %bb.c
   %i.h = load i64, ptr %i.f, align 8, !tbaa !16
   %i.i = add i64 %i.h, 1
-  tail call void @_ZdlPvm(ptr noundef %i.e, i64 noundef %i.i) #22, !inline_history !79
+  tail call void @_ZdlPvm(ptr noundef %i.e, i64 noundef %i.i) #22, !inline_history !77
   br label %_ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev.exit
 
 _ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev.exit: ; preds = %bb.c, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
@@ -472,10 +470,8 @@ attributes #28 = { cold nounwind }
 !71 = !{!"p1 _ZTS12sqlite3_stmt", !10, i64 0}
 !72 = !{!"_ZTSN5osgeo4proj15SQLiteStatementE", !71, i64 0, !5, i64 8, !5, i64 12}
 !73 = !{!72, !71, i64 0}
-!74 = !{!72, !5, i64 8}
-!75 = !{!72, !5, i64 12}
-!76 = !{!"p1 _ZTS8_IO_FILE", !10, i64 0}
-!77 = !{!76, !76, i64 0}
-!78 = !{ptr @_ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev}
-!79 = !{ptr @_ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev, ptr @_ZN5osgeo4proj14pj_sqlite3_vfsD2Ev}
+!74 = !{!"p1 _ZTS8_IO_FILE", !10, i64 0}
+!75 = !{!74, !74, i64 0}
+!76 = !{ptr @_ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev}
+!77 = !{ptr @_ZN5osgeo4proj12_GLOBAL__N_120pj_sqlite3_customvfsD2Ev, ptr @_ZN5osgeo4proj14pj_sqlite3_vfsD2Ev}
 end_hunk_0

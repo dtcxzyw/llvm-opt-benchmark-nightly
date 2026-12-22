@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %randombytes_interna
 ; Function Attrs: nounwind ssp uwtable
 define internal void @randombytes_internal_random_stir() #1 {
 bb.a:
-  %0 = alloca %struct.pollfd, align 4             ; 9 uses
+  %0 = alloca %struct.pollfd, align 4             ; 8 uses
   %1 = alloca %struct.stat, align 8               ; 5 uses
   %i.a = alloca [16 x i8], align 16               ; 4 uses
   %2 = alloca %struct.timeval, align 8            ; 5 uses
@@ -277,10 +277,8 @@ bb.h:                                             ; preds = %.critedge.i
 
 bb.i:                                             ; preds = %bb.h
   store i32 %i.p, ptr %0, align 4
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i16 1, ptr %3, align 4
-  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 6
-  store i16 0, ptr %i.r, align 2
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i32 1, ptr %i.r, align 4
   %i.s = call i32 @poll(ptr noundef nonnull %0, i64 noundef 1, i32 noundef -1) #8 ; 2 uses
   %i.t = icmp slt i32 %i.s, 0
   br i1 %i.t, label %.lr.ph.i.i.i, label %.critedge.i.i.i

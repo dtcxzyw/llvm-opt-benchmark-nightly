@@ -205,11 +205,11 @@ bb.cg:                                            ; preds = %bb.cf
   store i32 %.0560.lcssa, ptr %i.vc, align 4, !tbaa !105
   %i.vd = getelementptr inbounds nuw i8, ptr %i.tv, i64 40 ; 5 uses
   store i32 %i.ry, ptr %i.vd, align 8, !tbaa !106
-  %i.ve = getelementptr inbounds nuw i8, ptr %i.tv, i64 44 ; 5 uses
+  %i.ve = getelementptr inbounds nuw i8, ptr %i.tv, i64 44 ; 4 uses
   store i32 0, ptr %i.ve, align 4, !tbaa !107
   %i.vf = getelementptr inbounds nuw i8, ptr %i.tv, i64 48 ; 5 uses
   store i32 %i.rz, ptr %i.vf, align 8, !tbaa !108
-  %i.vg = getelementptr inbounds nuw i8, ptr %i.tv, i64 52 ; 5 uses
+  %i.vg = getelementptr inbounds nuw i8, ptr %i.tv, i64 52 ; 4 uses
   store i32 0, ptr %i.vg, align 4, !tbaa !109
   br i1 %i.tf, label %.preheader.lr.ph, label %._crit_edge1046.split
 
@@ -612,8 +612,7 @@ bb.dt:                                            ; preds = %bb.ds, %bb.cp, %bb.
   br i1 %i.adx, label %bb.co, label %._crit_edge1041
 
 bb.du:                                            ; preds = %._crit_edge1046.split
-  store i32 0, ptr %i.ve, align 4, !tbaa !107
-  store i32 0, ptr %i.vd, align 8, !tbaa !106
+  store i64 0, ptr %i.vd, align 8
   br label %._crit_edge1046.split.thread
 
 ._crit_edge1046.split.thread:                     ; preds = %.preheader.lr.ph, %bb.du, %._crit_edge1046.split
@@ -623,8 +622,7 @@ bb.du:                                            ; preds = %._crit_edge1046.spl
   br i1 %i.aea, label %bb.dv, label %bb.dw
 
 bb.dv:                                            ; preds = %._crit_edge1046.split.thread
-  store i32 0, ptr %i.vg, align 4, !tbaa !109
-  store i32 0, ptr %i.vf, align 8, !tbaa !108
+  store i64 0, ptr %i.vf, align 8
   br label %bb.dw
 
 bb.dw:                                            ; preds = %bb.dv, %._crit_edge1046.split.thread

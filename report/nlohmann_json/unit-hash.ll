@@ -205,8 +205,8 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 5 uses
   %i.d = alloca i64, align 8                      ; 5 uses
   %i.e = alloca i8, align 1                       ; 5 uses
-  %1 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value", align 8 ; 22 uses
-  %2 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value", align 8 ; 17 uses
+  %1 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value", align 8 ; 21 uses
+  %2 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value", align 8 ; 16 uses
   %3 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl", align 8 ; 10 uses
   %4 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl", align 8 ; 8 uses
   %i.f = load i8, ptr %0, align 8, !tbaa !36      ; 2 uses
@@ -259,11 +259,9 @@ _ZNK8nlohmann16json_abi_v3_12_06detail15iteration_proxyINS1_9iter_implIKNS0_10ba
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.y, i8 0, i64 16, i1 false), !tbaa !32, !alias.scope !187
   store ptr %i.aa, ptr %i.z, align 8, !tbaa !39, !alias.scope !187
-  store i8 48, ptr %i.aa, align 8, !tbaa !30, !alias.scope !187
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 56
   store i64 1, ptr %i.ab, align 8, !tbaa !41, !alias.scope !187
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 65
-  store i8 0, ptr %5, align 1, !tbaa !30, !alias.scope !187
+  store i16 48, ptr %i.aa, align 8, !alias.scope !187
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 3 uses
   store ptr %i.ad, ptr %i.ac, align 8, !tbaa !39, !alias.scope !187
@@ -284,11 +282,9 @@ _ZNK8nlohmann16json_abi_v3_12_06detail15iteration_proxyINS1_9iter_implIKNS0_10ba
   %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 64 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ag, i8 0, i64 16, i1 false), !tbaa !32, !alias.scope !189
   store ptr %i.ai, ptr %i.ah, align 8, !tbaa !39, !alias.scope !189
-  store i8 48, ptr %i.ai, align 8, !tbaa !30, !alias.scope !189
   %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 56
   store i64 1, ptr %i.aj, align 8, !tbaa !41, !alias.scope !189
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 65
-  store i8 0, ptr %6, align 1, !tbaa !30, !alias.scope !189
+  store i16 48, ptr %i.ai, align 8, !alias.scope !189
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 80 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 96 ; 3 uses
   store ptr %i.al, ptr %i.ak, align 8, !tbaa !39, !alias.scope !189
@@ -691,8 +687,8 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 5 uses
   %i.d = alloca i64, align 8                      ; 5 uses
   %i.e = alloca i8, align 1                       ; 5 uses
-  %1 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value.164", align 8 ; 22 uses
-  %2 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value.164", align 8 ; 17 uses
+  %1 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value.164", align 8 ; 21 uses
+  %2 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iteration_proxy_value.164", align 8 ; 16 uses
   %3 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl.165", align 8 ; 10 uses
   %4 = alloca %"class.nlohmann::json_abi_v3_12_0::detail::iter_impl.165", align 8 ; 8 uses
   %i.f = load i8, ptr %0, align 8, !tbaa !68      ; 2 uses
@@ -747,11 +743,9 @@ _ZNK8nlohmann16json_abi_v3_12_06detail15iteration_proxyINS1_9iter_implIKNS0_10ba
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ab, i8 0, i64 16, i1 false), !tbaa !32, !alias.scope !286
   store ptr %i.ad, ptr %i.ac, align 8, !tbaa !39, !alias.scope !286
-  store i8 48, ptr %i.ad, align 8, !tbaa !30, !alias.scope !286
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 56
   store i64 1, ptr %i.ae, align 8, !tbaa !41, !alias.scope !286
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 65
-  store i8 0, ptr %5, align 1, !tbaa !30, !alias.scope !286
+  store i16 48, ptr %i.ad, align 8, !alias.scope !286
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 3 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 96 ; 3 uses
   store ptr %i.ag, ptr %i.af, align 8, !tbaa !39, !alias.scope !286
@@ -771,11 +765,9 @@ _ZNK8nlohmann16json_abi_v3_12_06detail15iteration_proxyINS1_9iter_implIKNS0_10ba
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 64 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ai, i8 0, i64 16, i1 false), !tbaa !32, !alias.scope !287
   store ptr %i.ak, ptr %i.aj, align 8, !tbaa !39, !alias.scope !287
-  store i8 48, ptr %i.ak, align 8, !tbaa !30, !alias.scope !287
   %i.al = getelementptr inbounds nuw i8, ptr %2, i64 56
   store i64 1, ptr %i.al, align 8, !tbaa !41, !alias.scope !287
-  %6 = getelementptr inbounds nuw i8, ptr %2, i64 65
-  store i8 0, ptr %6, align 1, !tbaa !30, !alias.scope !287
+  store i16 48, ptr %i.ak, align 8, !alias.scope !287
   %i.am = getelementptr inbounds nuw i8, ptr %2, i64 80 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 96 ; 3 uses
   store ptr %i.an, ptr %i.am, align 8, !tbaa !39, !alias.scope !287

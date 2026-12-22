@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %_ZNSt6vectorIiSaIiE
 
 bb.f:                                             ; preds = %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i, %.lr.ph.i.i.i
   %i.bn = phi ptr [ null, %.lr.ph.i.i.i ], [ %i.cm, %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i ] ; 5 uses
-  %i.bo = phi ptr [ null, %.lr.ph.i.i.i ], [ %i.co, %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i ] ; 9 uses
+  %i.bo = phi ptr [ null, %.lr.ph.i.i.i ], [ %i.co, %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i ] ; 8 uses
   %.058115.i.i.i = phi i64 [ 0, %.lr.ph.i.i.i ], [ %i.cp, %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i ] ; 3 uses
   %i.bp = phi ptr [ null, %.lr.ph.i.i.i ], [ %i.cn, %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i ] ; 8 uses
   %i.bq = mul i64 %.058115.i.i.i, %i.av           ; 2 uses
@@ -227,9 +227,7 @@ bb.g:                                             ; preds = %bb.f
   %.sroa.8.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 20
   store i32 %i.au, ptr %.sroa.8.0..sroa_idx.i.i.i, align 4, !tbaa !15, !noalias !512
   %.sroa.9.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 24
-  store i32 0, ptr %.sroa.9.0..sroa_idx.i.i.i, align 8, !tbaa !15, !noalias !512
-  %.sroa.10.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 28
-  store i32 0, ptr %.sroa.10.0..sroa_idx.i.i.i, align 4, !tbaa !15, !noalias !512
+  store i64 0, ptr %.sroa.9.0..sroa_idx.i.i.i, align 8, !noalias !512
   %.sroa.11.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bo, i64 32
   store i32 %i.bj, ptr %.sroa.11.0..sroa_idx.i.i.i, align 8, !tbaa !15, !noalias !512
   br label %_ZNSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE9push_backEOS3_.exit.i.i.i
@@ -262,18 +260,16 @@ _ZNKSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE12_M_check
           to label %.noexc70.i.i.i unwind label %.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !512 ; 5 uses
 
 .noexc70.i.i.i:                                   ; preds = %_ZNKSt6vectorIN5faiss13HCounterStateINS0_16HammingComputer4EEESaIS3_EE12_M_check_lenEmPKc.exit.i.i.i.i.i.i
-  %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 %i.bz ; 7 uses
+  %i.ci = getelementptr inbounds nuw i8, ptr %i.ch, i64 %i.bz ; 6 uses
   store ptr %i.br, ptr %i.ci, align 8, !tbaa !61, !noalias !512
-  %.sroa.6.0..sroa_idx81.i.i.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 8
-  store ptr %i.bt, ptr %.sroa.6.0..sroa_idx81.i.i.i, align 8, !tbaa !514, !noalias !512
-  %.sroa.7.0..sroa_idx83.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 16
-  store i32 %i.bw, ptr %.sroa.7.0..sroa_idx83.i.i.i.a, align 8, !tbaa !15, !noalias !512
-  %.sroa.8.0..sroa_idx85.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 20
-  store i32 %i.au, ptr %.sroa.8.0..sroa_idx85.i.i.i.a, align 4, !tbaa !15, !noalias !512
-  %.sroa.9.0..sroa_idx87.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 24
-  store i32 0, ptr %.sroa.9.0..sroa_idx87.i.i.i.a, align 8, !tbaa !15, !noalias !512
-  %.sroa.10.0..sroa_idx89.i.i.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 28
-  store i32 0, ptr %.sroa.10.0..sroa_idx89.i.i.i, align 4, !tbaa !15, !noalias !512
+  %.sroa.7.0..sroa_idx83.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 8
+  store ptr %i.bt, ptr %.sroa.7.0..sroa_idx83.i.i.i.a, align 8, !tbaa !514, !noalias !512
+  %.sroa.8.0..sroa_idx85.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 16
+  store i32 %i.bw, ptr %.sroa.8.0..sroa_idx85.i.i.i.a, align 8, !tbaa !15, !noalias !512
+  %.sroa.9.0..sroa_idx87.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.ci, i64 20
+  store i32 %i.au, ptr %.sroa.9.0..sroa_idx87.i.i.i.a, align 4, !tbaa !15, !noalias !512
+  %.sroa.10.0..sroa_idx89.i.i.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 24
+  store i64 0, ptr %.sroa.10.0..sroa_idx89.i.i.i, align 8, !noalias !512
   %.sroa.11.0..sroa_idx91.i.i.i = getelementptr inbounds nuw i8, ptr %i.ci, i64 32
   store i32 %i.bj, ptr %.sroa.11.0..sroa_idx91.i.i.i, align 8, !tbaa !15, !noalias !512
   %.not10.i.i.i.i.i.i.i.i.i = icmp eq ptr %i.bp, %i.bn

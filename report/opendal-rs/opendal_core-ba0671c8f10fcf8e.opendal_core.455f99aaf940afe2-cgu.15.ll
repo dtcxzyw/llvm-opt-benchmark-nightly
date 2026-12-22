@@ -205,11 +205,10 @@ bb.f:                                             ; preds = %.thread, %bb.e
   %i.y = phi ptr [ %i.ic, %.thread ], [ %i.x, %bb.e ] ; 7 uses
   %i.z = phi ptr [ %i.ib, %.thread ], [ %i.w, %bb.e ] ; 8 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 248
-  %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 249 ; 3 uses
-  store i8 0, ptr %i.ab, align 1, !noalias !1062
+  %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 249 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 240
   %i.ad = load ptr, ptr %i.ac, align 8, !noalias !1062, !nonnull !13, !align !20, !noundef !13 ; 2 uses
-  store i8 1, ptr %i.aa, align 8, !noalias !1062
+  store i16 1, ptr %i.aa, align 8, !noalias !1062
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 104 ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ae, ptr noundef nonnull align 8 dereferenceable(40) %i.z, i64 40, i1 false), !noalias !1062
   %i.af = invoke { ptr, i64 } @_RNvMs0_NtNtNtCs5XgW7KoffLW_12opendal_core3raw3oio5entryNtB5_5Entry4path(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %i.ae)
@@ -612,7 +611,7 @@ bb.a:
   %.sroa.036 = alloca [56 x i8], align 8          ; 4 uses
   %.sroa.9.sroa.8 = alloca [72 x i8], align 8     ; 9 uses
   %i.d = alloca [88 x i8], align 8                ; 8 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 177 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 177 ; 2 uses
   %i.f = load i8, ptr %i.e, align 1, !range !21, !noundef !13
   switch i8 %i.f, label %default.unreachable65 [
     i8 0, label %bb.b
@@ -1015,8 +1014,7 @@ bb.aq:                                            ; preds = %bb.ap
 bb.ar:                                            ; preds = %bb.au, %bb.as, %bb.e
   %.pn14 = phi { ptr, i32 } [ %i.cv, %bb.as ], [ %.pn11.pn, %bb.au ], [ %.pn11.pn, %bb.e ]
   %i.cu = getelementptr inbounds nuw i8, ptr %1, i64 176
-  store i8 0, ptr %i.cu, align 8
-  store i8 2, ptr %i.e, align 1
+  store i16 512, ptr %i.cu, align 8
   resume { ptr, i32 } %.pn14
 
 bb.as:                                            ; preds = %bb.aq, %bb.ao
@@ -1419,7 +1417,7 @@ bb.a:
   %i.d = alloca [40 x i8], align 8                ; 9 uses
   %i.e = alloca [88 x i8], align 8                ; 12 uses
   %.sroa.18.sroa.11 = alloca [40 x i8], align 8   ; 9 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 89 ; 3 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %1, i64 89 ; 2 uses
   %i.g = load i8, ptr %i.f, align 1, !range !21, !noundef !13
   switch i8 %i.g, label %default.unreachable76 [
     i8 0, label %bb.d
@@ -1438,8 +1436,7 @@ bb.b:                                             ; preds = %bb.a
 .body20:                                          ; preds = %bb.t, %bb.c, %bb.ao, %bb.am
   %.pn18 = phi { ptr, i32 } [ %.pn15.pn, %bb.am ], [ %.pn15.pn, %bb.ao ], [ %i.i, %bb.c ], [ %i.ai, %bb.t ]
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 88
-  store i8 0, ptr %i.h, align 8
-  store i8 2, ptr %i.f, align 1
+  store i16 512, ptr %i.h, align 8
   resume { ptr, i32 } %.pn18
 
 bb.c:                                             ; preds = %bb.u

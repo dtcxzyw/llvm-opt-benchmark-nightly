@@ -205,13 +205,11 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.o, label %bb.e, label %timeout_p.exit
 
 timeout_p.exit:                                   ; preds = %bb.d
-  store i32 1, ptr %i.d, align 8, !tbaa !49
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 252
-  store i32 1, ptr %4, align 4, !tbaa !32
+  store i64 4294967297, ptr %i.d, align 8
   br label %timeout_p.exit.thread
 
 bb.e:                                             ; preds = %bb.c, %bb.d, %bb.a
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 252 ; 6 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 252 ; 5 uses
   store i32 0, ptr %i.p, align 4, !tbaa !32
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 76
   %i.r = load ptr, ptr %1, align 8, !tbaa !51
@@ -284,8 +282,7 @@ timeout_p.exit80.thread96:                        ; preds = %bb.h, %bb.i, %bb.f
   br label %bb.j
 
 timeout_p.exit80:                                 ; preds = %bb.i
-  store i32 1, ptr %i.x, align 8, !tbaa !49
-  store i32 1, ptr %i.p, align 4, !tbaa !32
+  store i64 4294967297, ptr %i.x, align 8
   br label %.thread123
 
 .thread123:                                       ; preds = %bb.g, %timeout_p.exit80

@@ -202,7 +202,7 @@ bb.a:
   %i.bh = alloca [24 x i8], align 8               ; 5 uses
   %i.bi = alloca [16 x i8], align 8               ; 8 uses
   %i.bj = alloca [24 x i8], align 8               ; 7 uses
-  %i.bk = alloca [488 x i8], align 8              ; 21 uses
+  %i.bk = alloca [488 x i8], align 8              ; 20 uses
   %i.bl = alloca [24 x i8], align 8               ; 6 uses
   %i.bm = alloca [24 x i8], align 8               ; 4 uses
   %i.bn = alloca [24 x i8], align 8               ; 4 uses
@@ -382,7 +382,6 @@ bb.s:                                             ; preds = %bb.p
   %.sroa.04.sroa.6.0..sroa_idx22.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 424 ; 2 uses
   %.sroa.04.sroa.7.0..sroa_idx23.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 448 ; 2 uses
   %.sroa.3.0..sroa_idx5.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 472 ; 2 uses
-  %.sroa.4.0..sroa_idx7.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 473 ; 2 uses
   %.sroa.5.0..sroa_idx9.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 474 ; 2 uses
   %.sroa.611.0..sroa_idx12.i.i = getelementptr inbounds nuw i8, ptr %i.bk, i64 475 ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %i.n, i64 475
@@ -785,8 +784,7 @@ bb.cd:                                            ; preds = %bb.cc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.5.0..sroa_idx21.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.5.i.i, i64 24, i1 false), !noalias !17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.6.0..sroa_idx22.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.6.i.i, i64 24, i1 false), !noalias !17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.7.0..sroa_idx23.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.7.i.i, i64 24, i1 false), !noalias !17
-  store i8 0, ptr %.sroa.3.0..sroa_idx5.i.i, align 8, !noalias !17
-  store i8 0, ptr %.sroa.4.0..sroa_idx7.i.i, align 1, !noalias !17
+  store i16 0, ptr %.sroa.3.0..sroa_idx5.i.i, align 8, !noalias !17
   store i8 0, ptr %.sroa.5.0..sroa_idx9.i.i, align 2, !noalias !17
   store i8 %.sroa.02.0.i.i, ptr %.sroa.611.0..sroa_idx12.i.i, align 1, !noalias !17
   br label %.body.i
@@ -797,8 +795,7 @@ bb.ce:                                            ; preds = %bb.cc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.5.0..sroa_idx21.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.5.i.i, i64 24, i1 false), !noalias !17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.6.0..sroa_idx22.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.6.i.i, i64 24, i1 false), !noalias !17
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.7.0..sroa_idx23.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.04.sroa.7.i.i, i64 24, i1 false), !noalias !17
-  store i8 0, ptr %.sroa.3.0..sroa_idx5.i.i, align 8, !noalias !17
-  store i8 0, ptr %.sroa.4.0..sroa_idx7.i.i, align 1, !noalias !17
+  store i16 0, ptr %.sroa.3.0..sroa_idx5.i.i, align 8, !noalias !17
   store i8 0, ptr %.sroa.5.0..sroa_idx9.i.i, align 2, !noalias !17
   store i8 %.sroa.02.0.i.i, ptr %.sroa.611.0..sroa_idx12.i.i, align 1, !noalias !17
   store i64 -1, ptr %i.bg, align 8, !alias.scope !16, !noalias !13

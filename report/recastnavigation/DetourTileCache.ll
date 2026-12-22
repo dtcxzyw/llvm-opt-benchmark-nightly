@@ -204,7 +204,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !40   ; 13 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !40   ; 12 uses
   %.not = icmp eq ptr %i.e, null
   br i1 %.not, label %.thread, label %_ZNK11dtTileCache14getObstacleRefEPK19dtTileCacheObstacle.exit
 
@@ -216,10 +216,8 @@ _ZNK11dtTileCache14getObstacleRefEPK19dtTileCacheObstacle.exit: ; preds = %bb.b
   %i.i = load i16, ptr %i.h, align 8, !tbaa !43
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.e, i8 0, i64 112, i1 false)
   store i16 %i.i, ptr %i.h, align 8, !tbaa !43
-  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 99
-  store i8 1, ptr %4, align 1, !tbaa !58
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 98
-  store i8 1, ptr %i.j, align 2, !tbaa !62
+  store i16 257, ptr %i.j, align 2
   %i.k = load float, ptr %1, align 4, !tbaa !59
   store float %i.k, ptr %i.e, align 8, !tbaa !59
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -283,7 +281,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !40   ; 15 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !40   ; 14 uses
   %.not = icmp eq ptr %i.e, null
   br i1 %.not, label %.thread, label %_ZNK11dtTileCache14getObstacleRefEPK19dtTileCacheObstacle.exit
 
@@ -295,10 +293,8 @@ _ZNK11dtTileCache14getObstacleRefEPK19dtTileCacheObstacle.exit: ; preds = %bb.b
   %i.i = load i16, ptr %i.h, align 8, !tbaa !43
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.e, i8 0, i64 112, i1 false)
   store i16 %i.i, ptr %i.h, align 8, !tbaa !43
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 99
-  store i8 1, ptr %5, align 1, !tbaa !58
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 98
-  store i8 2, ptr %i.j, align 2, !tbaa !62
+  store i16 258, ptr %i.j, align 2
   %i.k = load float, ptr %1, align 4, !tbaa !59
   store float %i.k, ptr %i.e, align 8, !tbaa !59
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -407,7 +403,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 60
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 52
-  %i.e = load float, ptr %i.d, align 4, !tbaa !63 ; 3 uses
+  %i.e = load float, ptr %i.d, align 4, !tbaa !62 ; 3 uses
   %i.f = load <2 x i32>, ptr %i.c, align 4, !tbaa !53
   %i.g = sitofp <2 x i32> %i.f to <2 x float>     ; 2 uses
   %i.h = extractelement <2 x float> %i.g, i64 0
@@ -577,12 +573,12 @@ bb.g:                                             ; preds = %.lr.ph, %_Z15dtOver
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 28
   %i.cu = load float, ptr %i.ct, align 4, !tbaa !59
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cs, i64 52
-  %i.cw = load i8, ptr %i.cv, align 4, !tbaa !64
+  %i.cw = load i8, ptr %i.cv, align 4, !tbaa !63
   %i.cx = uitofp i8 %i.cw to float
   %i.cy = getelementptr inbounds nuw i8, ptr %i.cs, i64 36
   %i.cz = load float, ptr %i.cy, align 4, !tbaa !59
   %i.da = getelementptr inbounds nuw i8, ptr %i.cs, i64 53
-  %i.db = load i8, ptr %i.da, align 1, !tbaa !65
+  %i.db = load i8, ptr %i.da, align 1, !tbaa !64
   %i.dc = zext i8 %i.db to i32
   %i.dd = add nuw nsw i32 %i.dc, 1
   %i.de = uitofp nneg i32 %i.dd to float
@@ -596,14 +592,14 @@ bb.g:                                             ; preds = %.lr.ph, %_Z15dtOver
 
 bb.h:                                             ; preds = %bb.g
   %i.dl = getelementptr inbounds nuw i8, ptr %i.cs, i64 51
-  %i.dm = load i8, ptr %i.dl, align 1, !tbaa !66
+  %i.dm = load i8, ptr %i.dl, align 1, !tbaa !65
   %i.dn = zext i8 %i.dm to i32
   %i.do = add nuw nsw i32 %i.dn, 1
   %i.dp = uitofp nneg i32 %i.do to float
   %i.dq = getelementptr inbounds nuw i8, ptr %i.cs, i64 20
   %i.dr = load float, ptr %i.dq, align 4, !tbaa !59
   %i.ds = getelementptr inbounds nuw i8, ptr %i.cs, i64 50
-  %i.dt = load i8, ptr %i.ds, align 2, !tbaa !67
+  %i.dt = load i8, ptr %i.ds, align 2, !tbaa !66
   %i.du = uitofp i8 %i.dt to float
   %i.dv = insertelement <2 x float> poison, float %i.dp, i64 0
   %i.dw = insertelement <2 x float> %i.dv, float %i.du, i64 1
@@ -654,11 +650,11 @@ _Z15dtOverlapBoundsPKfS0_S0_S0_.exit.thread:      ; preds = %bb.i, %bb.j, %_Z15d
 define void @_ZNK11dtTileCache19calcTightTileBoundsEPK22dtTileCacheLayerHeaderPfS3_(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(912) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef writeonly captures(none) initializes((0, 12)) %2, ptr nofree noundef writeonly captures(none) initializes((0, 12)) %3) local_unnamed_addr #16 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 52
-  %i.b = load float, ptr %i.a, align 4, !tbaa !63 ; 4 uses
+  %i.b = load float, ptr %i.a, align 4, !tbaa !62 ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
   %i.d = load float, ptr %i.c, align 4, !tbaa !59
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 50
-  %i.f = load i8, ptr %i.e, align 2, !tbaa !67
+  %i.f = load i8, ptr %i.e, align 2, !tbaa !66
   %i.g = uitofp i8 %i.f to float
   %i.h = tail call float @llvm.fmuladd.f32(float %i.g, float %i.b, float %i.d)
   store float %i.h, ptr %2, align 4, !tbaa !59
@@ -669,14 +665,14 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 2 uses
   %i.m = load float, ptr %i.l, align 4, !tbaa !59
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 52
-  %i.o = load i8, ptr %i.n, align 4, !tbaa !64
+  %i.o = load i8, ptr %i.n, align 4, !tbaa !63
   %i.p = uitofp i8 %i.o to float
   %i.q = tail call float @llvm.fmuladd.f32(float %i.p, float %i.b, float %i.m)
   %i.r = getelementptr inbounds nuw i8, ptr %2, i64 8
   store float %i.q, ptr %i.r, align 4, !tbaa !59
   %i.s = load float, ptr %i.c, align 4, !tbaa !59
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 51
-  %i.u = load i8, ptr %i.t, align 1, !tbaa !66
+  %i.u = load i8, ptr %i.t, align 1, !tbaa !65
   %i.v = zext i8 %i.u to i32
   %i.w = add nuw nsw i32 %i.v, 1
   %i.x = uitofp nneg i32 %i.w to float
@@ -688,7 +684,7 @@ bb.a:
   store float %i.aa, ptr %i.ab, align 4, !tbaa !59
   %i.ac = load float, ptr %i.l, align 4, !tbaa !59
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 53
-  %i.ae = load i8, ptr %i.ad, align 1, !tbaa !65
+  %i.ae = load i8, ptr %i.ad, align 1, !tbaa !64
   %i.af = zext i8 %i.ae to i32
   %i.ag = add nuw nsw i32 %i.af, 1
   %i.ah = uitofp nneg i32 %i.ag to float
@@ -761,7 +757,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
   %i.ad = getelementptr inbounds nuw i8, ptr %i.x, i64 98
-  %i.ae = load i8, ptr %i.ad, align 2, !tbaa !62
+  %i.ae = load i8, ptr %i.ad, align 2, !tbaa !67
   switch i8 %i.ae, label %_ZNK11dtTileCache17getObstacleBoundsEPK19dtTileCacheObstaclePfS3_.exit [
     i8 0, label %bb.f
     i8 1, label %bb.g
@@ -1140,7 +1136,7 @@ bb.aa:                                            ; preds = %bb.z, %.loopexit99
 define void @_ZNK11dtTileCache17getObstacleBoundsEPK19dtTileCacheObstaclePfS3_(ptr nofree noundef nonnull readnone align 8 captures(none) dereferenceable(912) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef writeonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3) local_unnamed_addr #16 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 98
-  %i.b = load i8, ptr %i.a, align 2, !tbaa !62
+  %i.b = load i8, ptr %i.a, align 2, !tbaa !67
   switch i8 %i.b, label %bb.e [
     i8 0, label %bb.b
     i8 1, label %bb.c
@@ -1359,7 +1355,7 @@ bb.f:                                             ; preds = %.lr.ph.i
 
 _ZL8containsPKjij.exit:                           ; preds = %.lr.ph.i
   %i.bi = getelementptr inbounds nuw i8, ptr %i.az, i64 98
-  %i.bj = load i8, ptr %i.bi, align 2, !tbaa !62
+  %i.bj = load i8, ptr %i.bi, align 2, !tbaa !67
   switch i8 %i.bj, label %_ZL8containsPKjij.exit.thread [
     i8 0, label %bb.g
     i8 1, label %bb.h
@@ -1370,7 +1366,7 @@ bb.g:                                             ; preds = %_ZL8containsPKjij.e
   %i.bk = load ptr, ptr %3, align 8, !tbaa !105
   %i.bl = load ptr, ptr %i.as, align 8, !tbaa !49
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 20
-  %i.bn = load float, ptr %i.at, align 4, !tbaa !63
+  %i.bn = load float, ptr %i.at, align 4, !tbaa !62
   %i.bo = load float, ptr %i.ac, align 8, !tbaa !104
   %i.bp = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.bq = load float, ptr %i.bp, align 4, !tbaa !57
@@ -1383,7 +1379,7 @@ bb.h:                                             ; preds = %_ZL8containsPKjij.e
   %i.bu = load ptr, ptr %3, align 8, !tbaa !105
   %i.bv = load ptr, ptr %i.as, align 8, !tbaa !49
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 20
-  %i.bx = load float, ptr %i.at, align 4, !tbaa !63
+  %i.bx = load float, ptr %i.at, align 4, !tbaa !62
   %i.by = load float, ptr %i.ac, align 8, !tbaa !104
   %i.bz = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.ca = call noundef i32 @_Z13dtMarkBoxAreaR16dtTileCacheLayerPKfffS2_S2_h(ptr noundef nonnull align 8 dereferenceable(48) %i.bu, ptr noundef nonnull %i.bw, float noundef %i.bx, float noundef %i.by, ptr noundef nonnull %i.az, ptr noundef nonnull %i.bz, i8 noundef zeroext 0) #17 ; 0 uses
@@ -1393,7 +1389,7 @@ bb.i:                                             ; preds = %_ZL8containsPKjij.e
   %i.cb = load ptr, ptr %3, align 8, !tbaa !105
   %i.cc = load ptr, ptr %i.as, align 8, !tbaa !49
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 20
-  %i.ce = load float, ptr %i.at, align 4, !tbaa !63
+  %i.ce = load float, ptr %i.at, align 4, !tbaa !62
   %i.cf = load float, ptr %i.ac, align 8, !tbaa !104
   %i.cg = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.ch = getelementptr inbounds nuw i8, ptr %i.az, i64 24
@@ -1796,12 +1792,12 @@ attributes #18 = { noreturn nounwind }
 !59 = !{!15, !15, i64 0}
 !60 = !{!"_ZTSN11dtTileCache15ObstacleRequestE", !8, i64 0, !8, i64 4}
 !61 = !{!60, !8, i64 4}
-!62 = !{!42, !7, i64 98}
-!63 = !{!21, !15, i64 52}
-!64 = !{!50, !7, i64 52}
-!65 = !{!50, !7, i64 53}
-!66 = !{!50, !7, i64 51}
-!67 = !{!50, !7, i64 50}
+!62 = !{!21, !15, i64 52}
+!63 = !{!50, !7, i64 52}
+!64 = !{!50, !7, i64 53}
+!65 = !{!50, !7, i64 51}
+!66 = !{!50, !7, i64 50}
+!67 = !{!42, !7, i64 98}
 !68 = !{!42, !7, i64 100}
 !69 = !{!"bool", !7, i64 0}
 !70 = distinct !{!70, !72}

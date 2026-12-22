@@ -202,7 +202,7 @@ bb.r:                                             ; preds = %bb.q
 define internal fastcc noundef zeroext i1 @"_ZN73_$LT$proc_macro2..imp..Ident$u20$as$u20$core..cmp..PartialEq$LT$T$GT$$GT$2eq17h95d29691888da16aE"(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %0, ptr nofree readonly captures(address, read_provenance) %.0.val, i64 %.8.val) unnamed_addr #1 personality ptr @rust_eh_personality !guid !10599 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.0.val) ]
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -276,11 +276,7 @@ bb.i:                                             ; preds = %bb.a
   store i64 0, ptr %.sroa.53.0..sroa_idx.i.i, align 8, !noalias !10605
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !10605
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 -536870880, ptr %i.z, align 8, !noalias !10605
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i.i, align 4, !noalias !10605
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i.i, align 2, !noalias !10605
+  store i64 3758096416, ptr %i.z, align 8, !noalias !10605
   store ptr %i.c, ptr %i.b, align 8, !noalias !10605
   %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @263, ptr %i.aa, align 8, !noalias !10605
@@ -347,7 +343,7 @@ bb.o:                                             ; preds = %"_ZN77_$LT$alloc..s
 define internal fastcc void @"_ZN73_$LT$routes_macros..path..RequestBodyArg$u20$as$u20$syn..parse..Parse$GT$5parse17ha1707ae99ad27cdaE"(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([256 x i8]) align 8 captures(none) dereferenceable(256) %0, ptr noundef nonnull align 8 %1) unnamed_addr #1 personality ptr @rust_eh_personality !guid !10633 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [32 x i8], align 8                ; 5 uses
   %.sroa.631 = alloca [24 x i8], align 8          ; 6 uses
@@ -469,11 +465,7 @@ bb.j:                                             ; preds = %bb.h
   store i64 0, ptr %.sroa.53.0..sroa_idx.i.i.i, align 8, !noalias !10640
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !10640
   %i.al = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 -536870880, ptr %i.al, align 8, !noalias !10640
-  %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i.i.i, align 4, !noalias !10640
-  %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i.i.i, align 2, !noalias !10640
+  store i64 3758096416, ptr %i.al, align 8, !noalias !10640
   store ptr %i.c, ptr %i.b, align 8, !noalias !10640
   %i.am = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @263, ptr %i.am, align 8, !noalias !10640

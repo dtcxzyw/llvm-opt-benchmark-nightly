@@ -204,11 +204,7 @@ bb.k:                                             ; preds = %bb.d
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define void @_RNvXNtCsbaWXNhtWAp9_11foundations4addrNtB2_10ListenAddrNtNtCs3oUPovFnLWP_4core7default7Default7default(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) initializes((0, 8), (20, 30)) %0) unnamed_addr #6 !dbg !5328 {
 bb.a:
-  store i16 0, ptr %0, align 8, !dbg !5330
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 2, !dbg !5330
-  store i32 16777343, ptr %.sroa.5.0..sroa_idx, align 2, !dbg !5330
-  %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 6, !dbg !5330
-  store i16 0, ptr %.sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx, align 2, !dbg !5330
+  store i64 1099519950848, ptr %0, align 8, !dbg !5330
   %.sroa.5.sroa.6.sroa.4.0..sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20, !dbg !5330
   store i32 0, ptr %.sroa.5.sroa.6.sroa.4.0..sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.sroa_idx, align 4, !dbg !5330
   %.sroa.5.sroa.6.sroa.5.0..sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24, !dbg !5330

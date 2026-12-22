@@ -202,10 +202,8 @@ bb.a:
   store ptr %i.c, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i32 %2, ptr %i.e, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 44
-  store i32 0, ptr %3, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %i.f, align 8
+  store i64 0, ptr %i.f, align 8
   %i.g = and i32 %1, 15
   %i.h = zext nneg i32 %i.g to i64
   store i64 %i.h, ptr %0, align 8
@@ -354,10 +352,8 @@ bb.a:
   store ptr %i.c, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store i32 %3, ptr %i.e, align 8
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 44 ; 2 uses
-  store i32 0, ptr %5, align 4
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
-  store i32 0, ptr %i.f, align 8
+  store i64 0, ptr %i.f, align 8
   %i.g = and i32 %2, 15
   %i.h = zext nneg i32 %i.g to i64
   store i64 %i.h, ptr %1, align 8
@@ -371,8 +367,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.c, ptr %i.c, align 8
   store ptr %i.c, ptr %i.d, align 8
   store i32 -1, ptr %i.e, align 8
-  store i32 0, ptr %5, align 4
-  store i32 0, ptr %i.f, align 8
+  store i64 0, ptr %i.f, align 8
   store i64 0, ptr %1, align 8
   br label %bb.c
 

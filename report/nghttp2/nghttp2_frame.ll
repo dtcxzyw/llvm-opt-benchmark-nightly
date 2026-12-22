@@ -97,9 +97,7 @@ bb.a:
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %3, ptr %.sroa.4.0..sroa_idx, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx, align 2
   ret void
 }
 
@@ -114,9 +112,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.a, align 8, !tbaa !21
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -209,9 +205,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 %3, ptr %i.b, align 8, !tbaa !28
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -241,9 +235,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.a, align 8, !tbaa !31
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -277,9 +269,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %.not = icmp eq ptr %2, null
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -342,9 +332,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 %3, ptr %i.a, align 8, !tbaa !42
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 20
@@ -389,9 +377,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.a, align 8, !tbaa !86
   ret void
@@ -414,9 +400,7 @@ bb.a:
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 13
   store i8 %2, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !13
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i8 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !tbaa !13
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 15
-  store i8 0, ptr %.sroa.6.0..sroa_idx.i, align 1
+  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %4, ptr %i.a, align 8, !tbaa !44
   ret void

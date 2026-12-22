@@ -205,7 +205,7 @@ bb.fl:                                            ; preds = %bb.fk
 define void @_RNvMs0_NtNtCs5XgW7KoffLW_12opendal_core3raw4timeNtB5_9Timestamp16format_http_date(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, i64 noundef %1, i32 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality !guid !788 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = alloca [24 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 8 uses
   %i.d = alloca [128 x i8], align 8               ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -221,12 +221,8 @@ bb.a:
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store i64 0, ptr %.sroa.53.0..sroa_idx.i, align 8, !noalias !789
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !789
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i32 1610612768, ptr %3, align 8, !noalias !789
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 20
-  store i16 0, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !789
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 22
-  store i16 0, ptr %.sroa.5.0..sroa_idx.i, align 2, !noalias !789
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store i64 1610612768, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !789
   store ptr %i.c, ptr %i.b, align 8, !noalias !789
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr @56, ptr %i.g, align 8, !noalias !789

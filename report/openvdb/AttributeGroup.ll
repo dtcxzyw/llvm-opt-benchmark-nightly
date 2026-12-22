@@ -126,7 +126,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !53
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !50
 
 .lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %i.m, %.lr.ph.i.i.i.i.i.i.i.prol ]
@@ -218,7 +218,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !54
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !51
 
 .lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.preheader ], [ %i.j, %.lr.ph.i.i.i.i.i.i.i.prol ]
@@ -436,7 +436,7 @@ bb.o:                                             ; preds = %.lr.ph.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !55
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !52
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.ak, %.lr.ph.i.i.i.i.i.i.prol ]
@@ -563,7 +563,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.prol, !llvm.loop !56
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.i.prol, !llvm.loop !53
 
 .lr.ph.i.i.i.i.i.i.i.i.prol.loopexit:             ; preds = %.lr.ph.i.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i.i.i.preheader ], [ %i.m, %.lr.ph.i.i.i.i.i.i.i.i.prol ]
@@ -693,7 +693,7 @@ bb.a:
 
 .preheader:                                       ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 3 uses
-  %i.j = load i32, ptr %i.i, align 8, !tbaa !67
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !64
   %.not = icmp eq i32 %i.j, 0
   br i1 %.not, label %.loopexit, label %.lr.ph
 
@@ -711,9 +711,9 @@ bb.a:
   call void @_ZN7openvdb5v13_06points19TypedAttributeArrayIhNS1_10GroupCodecEE3setEjRKh(ptr noundef nonnull align 8 dereferenceable(40) %i.c, i32 noundef %.035.us, ptr noundef nonnull align 1 dereferenceable(1) %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #7
   %i.o = add nuw i32 %.035.us, 1                  ; 2 uses
-  %i.p = load i32, ptr %i.i, align 8, !tbaa !67
+  %i.p = load i32, ptr %i.i, align 8, !tbaa !64
   %i.q = icmp ult i32 %i.o, %i.p
-  br i1 %i.q, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !57
+  br i1 %i.q, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !54
 
 bb.b:                                             ; preds = %bb.a
   %i.r = tail call noundef zeroext i8 @_ZNK7openvdb5v13_06points19TypedAttributeArrayIhNS1_10GroupCodecEE3getEj(ptr noundef nonnull align 8 dereferenceable(40) %i.c, i32 noundef 0) ; 2 uses
@@ -755,7 +755,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter45.next = add i32 %prol.iter45, 1     ; 2 uses
   %prol.iter45.cmp.not = icmp eq i32 %prol.iter45.next, %xtraiter43
-  br i1 %prol.iter45.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !58
+  br i1 %prol.iter45.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !55
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.ad, %.lr.ph.i.i.i.i.i.i.prol ]
@@ -859,7 +859,7 @@ bb.j:                                             ; preds = %.lr.ph.i.i.i.i26
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i31.prol.loopexit, label %.lr.ph.i.i.i.i.i.i31.prol, !llvm.loop !59
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i31.prol.loopexit, label %.lr.ph.i.i.i.i.i.i31.prol, !llvm.loop !56
 
 .lr.ph.i.i.i.i.i.i31.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i31.prol, %.lr.ph.i.i.i.i.i.i31.preheader
   %.01.i.i.i.i.i.i32.unr = phi i32 [ %.sroa.0.02.i.i.i.i27, %.lr.ph.i.i.i.i.i.i31.preheader ], [ %i.az, %.lr.ph.i.i.i.i.i.i31.prol ]
@@ -935,9 +935,9 @@ _ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit5.i21: ; preds 
   call void @_ZN7openvdb5v13_06points19TypedAttributeArrayIhNS1_10GroupCodecEE3setEjRKh(ptr noundef nonnull align 8 dereferenceable(40) %i.c, i32 noundef %.035, ptr noundef nonnull align 1 dereferenceable(1) %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
   %i.bp = add nuw i32 %.035, 1                    ; 2 uses
-  %i.bq = load i32, ptr %i.i, align 8, !tbaa !67
+  %i.bq = load i32, ptr %i.i, align 8, !tbaa !64
   %i.br = icmp ult i32 %i.bp, %i.bq
-  br i1 %i.br, label %.lr.ph.split, label %.loopexit, !llvm.loop !57
+  br i1 %i.br, label %.lr.ph.split, label %.loopexit, !llvm.loop !54
 
 .loopexit.sink.split:                             ; preds = %_ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit.i25, %bb.h, %_ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit.i, %bb.c
   %.sink = phi i8 [ %i.u, %_ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit.i ], [ %i.u, %bb.c ], [ %i.aq, %bb.h ], [ %i.aq, %_ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit.i25 ]
@@ -983,7 +983,7 @@ bb.c:                                             ; preds = %.lr.ph
   %i.s = select i1 %.not.i, i32 1, i32 %i.q
   %i.t = mul i32 %i.s, %i.r
   %.not.not = icmp ult i32 %i.n, %i.t
-  br i1 %.not.not, label %.lr.ph, label %.critedge, !llvm.loop !68
+  br i1 %.not.not, label %.lr.ph, label %.critedge, !llvm.loop !65
 
 .lr.ph:                                           ; preds = %bb.b, %bb.c
   %.0511 = phi i32 [ %i.n, %bb.c ], [ 1, %bb.b ]  ; 2 uses
@@ -1024,7 +1024,7 @@ bb.e:                                             ; preds = %.lr.ph.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !69
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !66
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.ae, %.lr.ph.i.i.i.i.i.i.prol ]
@@ -1253,7 +1253,7 @@ bb.o:                                             ; preds = %.lr.ph.i.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !70
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !67
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i.i, %.lr.ph.i.i.i.i.i.i.preheader ], [ %i.ak, %.lr.ph.i.i.i.i.i.i.prol ]
@@ -1376,7 +1376,7 @@ _ZNSt10unique_ptrIA_hSt14default_deleteIS0_EE5resetIPhvEEvT_.exit: ; preds = %bb
 
 bb.c:                                             ; preds = %_ZNSt10unique_ptrIA_hSt14default_deleteIS0_EE5resetIPhvEEvT_.exit
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !46   ; 8 uses
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !46   ; 7 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.j, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, label %bb.d
 
@@ -1388,9 +1388,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.m, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  store i32 0, ptr %i.k, align 8, !tbaa !48
-  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 12
-  store i32 0, ptr %2, align 4, !tbaa !49
+  store i64 0, ptr %i.k, align 8
   %i.o = load ptr, ptr %i.j, align 8, !tbaa !38
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.q = load ptr, ptr %i.p, align 8
@@ -1408,7 +1406,7 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.f
   %i.v = add nsw i32 %i.n, -1
-  store i32 %i.v, ptr %i.k, align 8, !tbaa !50
+  store i32 %i.v, ptr %i.k, align 8, !tbaa !47
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i
 
 bb.h:                                             ; preds = %bb.f
@@ -1418,7 +1416,7 @@ bb.h:                                             ; preds = %bb.f
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i: ; preds = %bb.h, %bb.g
   %.0.i.i.i.i.i.i.i.i = phi i32 [ %i.n, %bb.g ], [ %i.w, %bb.h ]
   %i.x = icmp eq i32 %.0.i.i.i.i.i.i.i.i, 1
-  br i1 %i.x, label %bb.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, !prof !51
+  br i1 %i.x, label %bb.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, !prof !48
 
 bb.i:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i
   call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.j) #7
@@ -1481,16 +1479,16 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !38
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !71
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !68
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1, !tbaa !14
   %.not.i = icmp eq i8 %i.e, 0
   br i1 %.not.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = load i32, ptr %i.d, align 4, !tbaa !50   ; 2 uses
+  %i.f = load i32, ptr %i.d, align 4, !tbaa !47   ; 2 uses
   %i.g = add nsw i32 %i.f, -1
-  store i32 %i.g, ptr %i.d, align 4, !tbaa !50
+  store i32 %i.g, ptr %i.d, align 4, !tbaa !47
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i
 
 bb.c:                                             ; preds = %bb.a
@@ -1506,7 +1504,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8, !tbaa !38
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !71
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #7, !inline_history !68
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -1590,21 +1588,21 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.
 
 bb.d:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #7
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !76)
-  %i.g = load ptr, ptr %2, align 8, !tbaa !36, !noalias !76
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !73)
+  %i.g = load ptr, ptr %2, align 8, !tbaa !36, !noalias !73
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !tbaa !35, !noalias !76 ; 3 uses
+  %i.i = load i64, ptr %i.h, align 8, !tbaa !35, !noalias !73 ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
-  store ptr %i.j, ptr %3, align 8, !tbaa !32, !alias.scope !77
+  store ptr %i.j, ptr %3, align 8, !tbaa !32, !alias.scope !74
   %i.k = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
-  store i64 0, ptr %i.k, align 8, !tbaa !35, !alias.scope !77
-  store i8 0, ptr %i.j, align 8, !tbaa !14, !alias.scope !77
+  store i64 0, ptr %i.k, align 8, !tbaa !35, !alias.scope !74
+  store i8 0, ptr %i.j, align 8, !tbaa !14, !alias.scope !74
   %i.l = add i64 %i.i, 2
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm(ptr noundef nonnull align 8 dereferenceable(32) %3, i64 noundef %i.l)
           to label %bb.e unwind label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  %i.m = load i64, ptr %i.k, align 8, !tbaa !35, !alias.scope !77
+  %i.m = load i64, ptr %i.k, align 8, !tbaa !35, !alias.scope !74
   %i.n = and i64 %i.m, -2
   %i.o = icmp eq i64 %i.n, 4611686018427387902
   br i1 %i.o, label %.invoke.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
@@ -1614,7 +1612,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i unwind label %bb.f ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i
-  %i.q = load i64, ptr %i.k, align 8, !tbaa !35, !alias.scope !77
+  %i.q = load i64, ptr %i.k, align 8, !tbaa !35, !alias.scope !74
   %i.r = sub i64 4611686018427387903, %i.q
   %i.s = icmp ult i64 %i.r, %i.i
   br i1 %i.s, label %.invoke.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i
@@ -1633,7 +1631,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.ex
 bb.f:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i10.i.i, %.invoke.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i.i.i, %bb.d
   %i.u = landingpad { ptr, i32 }
           catch ptr null                          ; 2 uses
-  %i.v = load ptr, ptr %3, align 8, !tbaa !36, !alias.scope !77 ; 2 uses
+  %i.v = load ptr, ptr %3, align 8, !tbaa !36, !alias.scope !74 ; 2 uses
   %i.w = icmp eq ptr %i.v, %i.j
   br i1 %i.w, label %.body, label %.body.sink.split
 
@@ -1722,11 +1720,11 @@ bb.a:
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %bb.a
   %i.e = load i64, ptr %i.c, align 8, !tbaa !14
   %i.f = add i64 %i.e, 1
-  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #19, !inline_history !52
+  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #19, !inline_history !49
   br label %_ZN7openvdb5v13_09ExceptionD2Ev.exit
 
 _ZN7openvdb5v13_09ExceptionD2Ev.exit:             ; preds = %bb.a, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(40) %0) #7, !inline_history !52
+  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(40) %0) #7, !inline_history !49
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 40) #19
   ret void
 }
@@ -1752,11 +1750,11 @@ bb.a:
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %bb.a
   %i.e = load i64, ptr %i.c, align 8, !tbaa !14
   %i.f = add i64 %i.e, 1
-  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #19, !inline_history !52
+  tail call void @_ZdlPvm(ptr noundef %i.b, i64 noundef %i.f) #19, !inline_history !49
   br label %_ZN7openvdb5v13_09ExceptionD2Ev.exit
 
 _ZN7openvdb5v13_09ExceptionD2Ev.exit:             ; preds = %bb.a, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
-  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(40) %0) #7, !inline_history !52
+  tail call void @_ZNSt9exceptionD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(40) %0) #7, !inline_history !49
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 40) #19
   ret void
 }
@@ -1789,7 +1787,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !46   ; 8 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !46   ; 7 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.f, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, label %bb.d
 
@@ -1801,9 +1799,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.i, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  store i32 0, ptr %i.g, align 8, !tbaa !48
-  %1 = getelementptr inbounds nuw i8, ptr %i.f, i64 12
-  store i32 0, ptr %1, align 4, !tbaa !49
+  store i64 0, ptr %i.g, align 8
   %i.k = load ptr, ptr %i.f, align 8, !tbaa !38
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %i.m = load ptr, ptr %i.l, align 8
@@ -1821,7 +1817,7 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.f
   %i.r = add nsw i32 %i.j, -1
-  store i32 %i.r, ptr %i.g, align 8, !tbaa !50
+  store i32 %i.r, ptr %i.g, align 8, !tbaa !47
   br label %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i
 
 bb.h:                                             ; preds = %bb.f
@@ -1831,7 +1827,7 @@ bb.h:                                             ; preds = %bb.f
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i: ; preds = %bb.h, %bb.g
   %.0.i.i.i.i.i.i.i.i = phi i32 [ %i.j, %bb.g ], [ %i.s, %bb.h ]
   %i.t = icmp eq i32 %.0.i.i.i.i.i.i.i.i, 1
-  br i1 %i.t, label %bb.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, !prof !51
+  br i1 %i.t, label %bb.i, label %_ZNKSt14default_deleteIN7openvdb5v13_011compression10PageHandleEEclEPS3_.exit.i.i, !prof !48
 
 bb.i:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i.i
   tail call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.f) #7
@@ -1897,7 +1893,7 @@ bb.c:                                             ; preds = %.lr.ph.i.i.i
   tail call void @llvm.x86.sse2.pause()
   %prol.iter.next = add i32 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i32 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !78
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.prol, !llvm.loop !75
 
 .lr.ph.i.i.i.i.i.prol.loopexit:                   ; preds = %.lr.ph.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.preheader
   %.01.i.i.i.i.i.unr = phi i32 [ %.sroa.0.02.i.i.i, %.lr.ph.i.i.i.i.i.preheader ], [ %i.l, %.lr.ph.i.i.i.i.i.prol ]
@@ -1998,7 +1994,7 @@ _ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit10: ; preds = %
   %i.at = mul i32 %i.as, %i.ar
   %i.au = zext i32 %i.at to i64
   %i.av = icmp samesign ult i64 %indvars.iv.next, %i.au
-  br i1 %i.av, label %.lr.ph, label %.loopexit, !llvm.loop !79
+  br i1 %i.av, label %.lr.ph, label %.loopexit, !llvm.loop !76
 
 .loopexit:                                        ; preds = %.lr.ph, %.preheader, %_ZN3tbb6detail2d118unique_scoped_lockINS1_10spin_mutexEED2Ev.exit, %bb.a
   ret void
@@ -2082,37 +2078,34 @@ attributes #22 = { noreturn nounwind }
 !44 = !{!"p1 _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !11, i64 0}
 !45 = !{!"_ZTSSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE", !44, i64 0}
 !46 = !{!45, !44, i64 0}
-!47 = !{!"_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE", !8, i64 8, !8, i64 12}
-!48 = !{!47, !8, i64 8}
-!49 = !{!47, !8, i64 12}
-!50 = !{!8, !8, i64 0}
-!51 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!52 = !{ptr @_ZN7openvdb5v13_09ExceptionD2Ev}
+!47 = !{!8, !8, i64 0}
+!48 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!49 = !{ptr @_ZN7openvdb5v13_09ExceptionD2Ev}
+!50 = distinct !{!50, !17}
+!51 = distinct !{!51, !17}
+!52 = distinct !{!52, !17}
 !53 = distinct !{!53, !17}
-!54 = distinct !{!54, !17}
+!54 = distinct !{!54, !18}
 !55 = distinct !{!55, !17}
 !56 = distinct !{!56, !17}
-!57 = distinct !{!57, !18}
-!58 = distinct !{!58, !17}
-!59 = distinct !{!59, !17}
-!60 = !{!"_ZTSSt10_Head_baseILm0EPhLb0EE", !30, i64 0}
-!61 = !{!"_ZTSSt11_Tuple_implILm0EJPhSt14default_deleteIA_hEEE", !60, i64 0}
-!62 = !{!"_ZTSSt5tupleIJPhSt14default_deleteIA_hEEE", !61, i64 0}
-!63 = !{!"_ZTSSt15__uniq_ptr_implIhSt14default_deleteIA_hEE", !62, i64 0}
-!64 = !{!"_ZTSSt15__uniq_ptr_dataIhSt14default_deleteIA_hELb1ELb1EE", !63, i64 0}
-!65 = !{!"_ZTSSt10unique_ptrIA_hSt14default_deleteIS0_EE", !64, i64 0}
-!66 = !{!"_ZTSN7openvdb5v13_06points19TypedAttributeArrayIhNS1_10GroupCodecEEE", !28, i64 0, !65, i64 24, !8, i64 32, !8, i64 36}
-!67 = !{!66, !8, i64 32}
-!68 = distinct !{!68, !18}
-!69 = distinct !{!69, !17}
-!70 = distinct !{!70, !17}
-!71 = distinct !{null}
-!72 = distinct !{!72, i1 true, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_"}
-!73 = distinct !{!73, !72, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_: argument 0"}
-!74 = distinct !{!74, i1 true, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE"}
-!75 = distinct !{!75, !74, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE: argument 0"}
-!76 = !{!73}
-!77 = !{!75, !73}
-!78 = distinct !{!78, !17}
-!79 = distinct !{!79, !18}
+!57 = !{!"_ZTSSt10_Head_baseILm0EPhLb0EE", !30, i64 0}
+!58 = !{!"_ZTSSt11_Tuple_implILm0EJPhSt14default_deleteIA_hEEE", !57, i64 0}
+!59 = !{!"_ZTSSt5tupleIJPhSt14default_deleteIA_hEEE", !58, i64 0}
+!60 = !{!"_ZTSSt15__uniq_ptr_implIhSt14default_deleteIA_hEE", !59, i64 0}
+!61 = !{!"_ZTSSt15__uniq_ptr_dataIhSt14default_deleteIA_hELb1ELb1EE", !60, i64 0}
+!62 = !{!"_ZTSSt10unique_ptrIA_hSt14default_deleteIS0_EE", !61, i64 0}
+!63 = !{!"_ZTSN7openvdb5v13_06points19TypedAttributeArrayIhNS1_10GroupCodecEEE", !28, i64 0, !62, i64 24, !8, i64 32, !8, i64 36}
+!64 = !{!63, !8, i64 32}
+!65 = distinct !{!65, !18}
+!66 = distinct !{!66, !17}
+!67 = distinct !{!67, !17}
+!68 = distinct !{null}
+!69 = distinct !{!69, i1 true, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_"}
+!70 = distinct !{!70, !69, !"_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_: argument 0"}
+!71 = distinct !{!71, i1 true, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE"}
+!72 = distinct !{!72, !71, !"_ZSt12__str_concatINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEET_PKNS6_10value_typeENS6_9size_typeES9_SA_RKNS6_14allocator_typeE: argument 0"}
+!73 = !{!70}
+!74 = !{!72, !70}
+!75 = distinct !{!75, !17}
+!76 = distinct !{!76, !18}
 end_hunk_0

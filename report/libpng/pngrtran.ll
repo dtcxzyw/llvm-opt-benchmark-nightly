@@ -205,9 +205,7 @@ bb.hf:                                            ; preds = %bb.he
 ._crit_edge91.thread.i:                           ; preds = %.preheader.i232
   store i8 3, ptr %i.cdv, align 8, !tbaa !73
   %i.cea = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 1, ptr %i.cea, align 2, !tbaa !78
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 8, ptr %2, align 1, !tbaa !76
+  store i16 2049, ptr %i.cea, align 2
   br label %bb.hg
 
 .lr.ph90.i:                                       ; preds = %.lr.ph90.i, %.lr.ph90.i.preheader.new
@@ -334,9 +332,7 @@ bb.hi:                                            ; preds = %bb.hf
 ._crit_edge.thread.i:                             ; preds = %.preheader79.i
   store i8 3, ptr %i.cdv, align 8, !tbaa !73
   %i.cgt = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 1, ptr %i.cgt, align 2, !tbaa !78
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 8, ptr %3, align 1, !tbaa !76
+  store i16 2049, ptr %i.cgt, align 2
   br label %bb.hj
 
 .lr.ph86.i:                                       ; preds = %.lr.ph86.i, %.lr.ph86.i.preheader.new
@@ -739,9 +735,7 @@ bb.jf:                                            ; preds = %bb.je
   %i.das = getelementptr inbounds i8, ptr %.0197.lcssa.i, i64 -1
   store i8 %i.czm, ptr %i.das, align 1, !tbaa !26
   %i.dat = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 2, ptr %i.dat, align 2, !tbaa !78
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 16, ptr %4, align 1, !tbaa !76
+  store i16 4098, ptr %i.dat, align 2
   %i.dau = shl nuw nsw i64 %i.czr, 1
   br label %.sink.split.i265
 
@@ -819,9 +813,7 @@ bb.jg:                                            ; preds = %bb.je
 
 ._crit_edge253.i:                                 ; preds = %._crit_edge253.i.loopexit.unr-lcssa, %.lr.ph252.i.epil, %bb.jg
   %i.dbs = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 2, ptr %i.dbs, align 2, !tbaa !78
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 16, ptr %5, align 1, !tbaa !76
+  store i16 4098, ptr %i.dbs, align 2
   %i.dbt = shl nuw nsw i64 %i.czr, 1
   br label %.sink.split.i265
 
@@ -910,9 +902,7 @@ bb.ji:                                            ; preds = %bb.jh
   %i.ddb = getelementptr inbounds i8, ptr %.0193.lcssa.i, i64 -2
   store i8 %i.czl, ptr %i.ddb, align 1, !tbaa !26
   %i.ddc = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 2, ptr %i.ddc, align 2, !tbaa !78
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 32, ptr %6, align 1, !tbaa !76
+  store i16 8194, ptr %i.ddc, align 2
   %i.ddd = shl nuw nsw i64 %i.dbv, 2
   br label %.sink.split.i265
 
@@ -989,9 +979,7 @@ bb.jj:                                            ; preds = %bb.jh
 
 ._crit_edge240.i:                                 ; preds = %.lr.ph239.i.epil.preheader, %._crit_edge240.i.loopexit.unr-lcssa, %bb.jj
   %i.deg = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 2, ptr %i.deg, align 2, !tbaa !78
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 32, ptr %7, align 1, !tbaa !76
+  store i16 8194, ptr %i.deg, align 2
   %i.deh = shl nuw nsw i64 %i.dbv, 2
   br label %.sink.split.i265
 
@@ -1092,9 +1080,7 @@ bb.jm:                                            ; preds = %bb.jl
   %i.dfw = getelementptr inbounds i8, ptr %.0189.lcssa.i, i64 -1
   store i8 %i.czm, ptr %i.dfw, align 1, !tbaa !26
   %i.dfx = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 4, ptr %i.dfx, align 2, !tbaa !78
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 32, ptr %8, align 1, !tbaa !76
+  store i16 8196, ptr %i.dfx, align 2
   %i.dfy = shl nuw nsw i64 %i.del, 2
   br label %.sink.split.i265
 
@@ -1177,9 +1163,7 @@ bb.jn:                                            ; preds = %bb.jl
 
 ._crit_edge227.i:                                 ; preds = %.lr.ph226.i.epil.preheader, %._crit_edge227.i.loopexit.unr-lcssa, %bb.jn
   %i.dhh = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 4, ptr %i.dhh, align 2, !tbaa !78
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 32, ptr %9, align 1, !tbaa !76
+  store i16 8196, ptr %i.dhh, align 2
   %i.dhi = shl nuw nsw i64 %i.del, 2
   br label %.sink.split.i265
 
@@ -1240,9 +1224,7 @@ bb.jp:                                            ; preds = %bb.jo
   %i.dim = getelementptr inbounds i8, ptr %.0185.lcssa.i, i64 -2
   store i8 %i.czl, ptr %i.dim, align 1, !tbaa !26
   %i.din = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 4, ptr %i.din, align 2, !tbaa !78
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 64, ptr %10, align 1, !tbaa !76
+  store i16 16388, ptr %i.din, align 2
   %i.dio = shl nuw nsw i64 %i.dhk, 3
   br label %.sink.split.i265
 
@@ -1295,9 +1277,7 @@ bb.jq:                                            ; preds = %bb.jo
 
 ._crit_edge214.i:                                 ; preds = %.lr.ph213.i, %bb.jq
   %i.djo = getelementptr inbounds nuw i8, ptr %1, i64 18
-  store i8 4, ptr %i.djo, align 2, !tbaa !78
-  %11 = getelementptr inbounds nuw i8, ptr %1, i64 19
-  store i8 64, ptr %11, align 1, !tbaa !76
+  store i16 16388, ptr %i.djo, align 2
   %i.djp = shl nuw nsw i64 %i.dhk, 3
   br label %.sink.split.i265
 

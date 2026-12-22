@@ -153,7 +153,7 @@ bb.a:
   %i.d = alloca i32, align 4                      ; 9 uses
   %i.e = alloca i32, align 4                      ; 15 uses
   %5 = alloca %struct.FT_CharMapRec_, align 8     ; 15 uses
-  %6 = alloca %struct.FT_CharMapRec_, align 8     ; 7 uses
+  %6 = alloca %struct.FT_CharMapRec_, align 8     ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #17
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 184 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !33   ; 10 uses
@@ -556,12 +556,8 @@ bb.eg:                                            ; preds = %.critedge, %bb.ef, 
 bb.eh:                                            ; preds = %bb.dt, %bb.du, %bb.dv, %bb.dw, %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
   store ptr %1, ptr %6, align 8, !tbaa !153
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 1094995778, ptr %7, align 8, !tbaa !154
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 12
-  store i16 7, ptr %8, align 4, !tbaa !155
-  %i.zs = getelementptr inbounds nuw i8, ptr %6, i64 14
-  store i16 0, ptr %i.zs, align 2, !tbaa !156
+  %i.zs = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 31159766850, ptr %i.zs, align 8
   %i.zt = call i32 @FT_CMap_New(ptr noundef nonnull @bdf_cmap_class, ptr noundef null, ptr noundef nonnull %6, ptr noundef null) #17
   %i.zu = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.zv = load i32, ptr %i.zu, align 8, !tbaa !157
@@ -964,7 +960,7 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.co = load i64, ptr %i.ch, align 8, !tbaa !111
-  %i.cp = getelementptr inbounds nuw [24 x i8], ptr %i.cm, i64 %i.co ; 4 uses
+  %i.cp = getelementptr inbounds nuw [24 x i8], ptr %i.cm, i64 %i.co ; 3 uses
   %i.cq = call ptr @ft_mem_strdup(ptr noundef %i.cf, ptr noundef %1, ptr noundef nonnull %i.a) #17 ; 2 uses
   store ptr %i.cq, ptr %i.cp, align 8, !tbaa !112
   %i.cr = load i32, ptr %i.a, align 4, !tbaa !34  ; 2 uses
@@ -973,9 +969,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
-  store i32 1, ptr %i.cs, align 8, !tbaa !72
-  %3 = getelementptr inbounds nuw i8, ptr %i.cp, i64 12
-  store i32 0, ptr %3, align 4, !tbaa !209
+  store i64 1, ptr %i.cs, align 8
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cp, i64 16
   store ptr null, ptr %i.ct, align 8, !tbaa !43
   %i.cu = load i64, ptr %i.ch, align 8, !tbaa !111
@@ -1004,7 +998,7 @@ bb.p:                                             ; preds = %bb.o, %bb.k
 bb.q:                                             ; preds = %bb.p, %bb.j
   %.061 = phi ptr [ %i.ce, %bb.j ], [ %i.cz, %bb.p ]
   %i.da = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 5 uses
-  %i.db = load i64, ptr %i.da, align 8, !tbaa !210 ; 3 uses
+  %i.db = load i64, ptr %i.da, align 8, !tbaa !209 ; 3 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 3 uses
   %i.dd = load i64, ptr %i.dc, align 8, !tbaa !64
   %i.de = icmp eq i64 %i.db, %i.dd
@@ -1046,7 +1040,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   %.0 = phi ptr [ %i.dr, %bb.u ], [ %i.ds, %bb.v ] ; 2 uses
   %i.dt = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.du = load ptr, ptr %i.dt, align 8, !tbaa !66
-  %i.dv = load i64, ptr %i.da, align 8, !tbaa !210
+  %i.dv = load i64, ptr %i.da, align 8, !tbaa !209
   %i.dw = getelementptr inbounds nuw [24 x i8], ptr %i.du, i64 %i.dv ; 6 uses
   %i.dx = load ptr, ptr %.0, align 8, !tbaa !112  ; 6 uses
   store ptr %i.dx, ptr %i.dw, align 8, !tbaa !112
@@ -1187,16 +1181,16 @@ bdf_atoul_.exit96:                                ; preds = %.lr.ph.i91, %bb.ad,
 
 bb.ae:                                            ; preds = %._crit_edge, %bb.x, %bb.y, %bdf_atoul_.exit96, %bdf_atol_.exit89, %bb.w
   %i.gs = phi ptr [ %.pre, %._crit_edge ], [ %i.dx, %bb.x ], [ %i.dx, %bb.y ], [ %i.dx, %bdf_atoul_.exit96 ], [ %i.dx, %bdf_atol_.exit89 ], [ %i.dx, %bb.w ]
-  %i.gt = load i64, ptr %i.da, align 8, !tbaa !210
+  %i.gt = load i64, ptr %i.da, align 8, !tbaa !209
   %i.gu = load ptr, ptr %i.e, align 8, !tbaa !65
   %i.gv = call i32 @ft_hash_str_insert(ptr noundef %i.gs, i64 noundef %i.gt, ptr noundef %i.gu, ptr noundef %i.d) #17 ; 2 uses
   %.not74 = icmp eq i32 %i.gv, 0
   br i1 %.not74, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
-  %i.gw = load i64, ptr %i.da, align 8, !tbaa !210
+  %i.gw = load i64, ptr %i.da, align 8, !tbaa !209
   %i.gx = add i64 %i.gw, 1
-  store i64 %i.gx, ptr %i.da, align 8, !tbaa !210
+  store i64 %i.gx, ptr %i.da, align 8, !tbaa !209
   br label %bb.ag
 
 bb.ag:                                            ; preds = %bdf_create_property.exit.thread, %bb.e, %bb.ae, %bb.z, %bb.r, %bdf_atol_.exit, %bdf_atoul_.exit, %bb.d, %bb.c, %bb.b, %bb.af
@@ -1333,7 +1327,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   store i8 %storemerge, ptr %.02630, align 1, !tbaa !43
   %i.z = add nuw i64 %.02531, 1                   ; 2 uses
   %exitcond.not = icmp eq i64 %i.z, %spec.select
-  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !211
+  br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !210
 
 ._crit_edge.loopexit:                             ; preds = %bb.d
   %.pre = load i64, ptr %i.f, align 8, !tbaa !118
@@ -1368,7 +1362,7 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #4
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal noundef i32 @bdf_cmap_init(ptr nofree noundef captures(none) initializes((24, 40)) %0, ptr nofree readnone captures(none) %1) #10 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !212    ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !211    ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 264
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !63
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 88
@@ -1771,8 +1765,7 @@ begin_hunk_3_@llvm.smax.v4i16
 !206 = !{!85, !22, i64 30}
 !207 = !{!37, !22, i64 34}
 !208 = !{!85, !22, i64 48}
-!209 = !{!71, !11, i64 12}
-!210 = !{!51, !14, i64 136}
-!211 = distinct !{!211, !44}
-!212 = !{!120, !92, i64 0}
+!209 = !{!51, !14, i64 136}
+!210 = distinct !{!210, !44}
+!211 = !{!120, !92, i64 0}
 end_hunk_3
