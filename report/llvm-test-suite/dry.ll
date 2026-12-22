@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/dry?download=true
 inline.NumInlined: 12
 loop-unroll.NumCompletelyUnrolled: 1
-loop-unroll.NumUnrolled: 1
+loop-unroll.NumUnrolled: 2
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -31,13 +31,11 @@ bb.a:
   %i.b = tail call i64 @clock() #13               ; 0 uses
   %i.c = tail call noalias dereferenceable_or_null(56) ptr @malloc(i64 noundef 56) #14 ; 2 uses
   store ptr %i.c, ptr @PtrGlbNext, align 8, !tbaa !20
-  %i.d = tail call noalias dereferenceable_or_null(56) ptr @malloc(i64 noundef 56) #14 ; 6 uses
+  %i.d = tail call noalias dereferenceable_or_null(56) ptr @malloc(i64 noundef 56) #14 ; 5 uses
   store ptr %i.d, ptr @PtrGlb, align 8, !tbaa !20
   store ptr %i.c, ptr %i.d, align 8, !tbaa !22
-  %0 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store i32 0, ptr %0, align 8, !tbaa !28
-  %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  store i32 10001, ptr %i.e, align 4, !tbaa !29
+  %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
+  store i64 42953967927296, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   store i32 40, ptr %i.f, align 8, !tbaa !23
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 20
@@ -49,13 +47,25 @@ bb.a:
   store i32 5, ptr @IntGlob, align 4, !tbaa !7
   br label %select.unfold.i
 
-select.unfold.i:                                  ; preds = %bb.a, %select.unfold.i
+select.unfold.i:                                  ; preds = %select.unfold.i, %bb.a
   %.131 = phi i32 [ 0, %bb.a ], [ %i.o, %select.unfold.i ]
-  store i32 7, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 32), align 16, !tbaa !7
-  store i32 7, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 36), align 4, !tbaa !7
+  store i64 30064771079, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 32), align 16
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 152), align 8, !tbaa !7
-  store i32 8, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1664), align 16, !tbaa !7
-  store i32 8, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1668), align 4, !tbaa !7
+  store i64 34359738376, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1664), align 16
+  %0 = load i32, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1660), align 4, !tbaa !7
+  %1 = add nsw i32 %0, 1
+  store i32 %1, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1660), align 4, !tbaa !7
+  store i32 7, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 5744), align 16, !tbaa !7
+  %2 = load ptr, ptr @PtrGlb, align 8, !tbaa !20  ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store i32 5, ptr %3, align 8, !tbaa !23
+  %4 = load ptr, ptr %2, align 8, !tbaa !22       ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 16
+  store i32 5, ptr %5, align 8, !tbaa !23
+  store ptr %4, ptr %4, align 8, !tbaa !22
+  store i64 30064771079, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 32), align 16
+  store i32 8, ptr getelementptr inbounds nuw (i8, ptr @Array1Glob, i64 152), align 8, !tbaa !7
+  store i64 34359738376, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1664), align 16
   %i.i = load i32, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1660), align 4, !tbaa !7
   %i.j = add nsw i32 %i.i, 1
   store i32 %i.j, ptr getelementptr inbounds nuw (i8, ptr @Array2Glob, i64 1660), align 4, !tbaa !7
@@ -67,7 +77,7 @@ select.unfold.i:                                  ; preds = %bb.a, %select.unfol
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 16
   store i32 5, ptr %i.n, align 8, !tbaa !23
   store ptr %i.m, ptr %i.m, align 8, !tbaa !22
-  %i.o = add nuw nsw i32 %.131, 1                 ; 2 uses
+  %i.o = add nuw nsw i32 %.131, 2                 ; 2 uses
   %exitcond.not = icmp eq i32 %i.o, 100000000
   br i1 %exitcond.not, label %bb.b, label %select.unfold.i, !llvm.loop !26
 
@@ -83,7 +93,7 @@ declare i64 @clock() local_unnamed_addr #1
 declare noalias noundef ptr @malloc(i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc1(ptr nofree noundef captures(none) initializes((16, 20)) %0) local_unnamed_addr #3 !guid !31 {
+define dso_local i32 @Proc1(ptr nofree noundef captures(none) initializes((16, 20)) %0) local_unnamed_addr #3 !guid !29 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i32 5, ptr %i.a, align 8, !tbaa !23
@@ -95,7 +105,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc2(ptr nofree noundef captures(none) %0) local_unnamed_addr #4 !guid !32 {
+define dso_local i32 @Proc2(ptr nofree noundef captures(none) %0) local_unnamed_addr #4 !guid !30 {
 bb.a:
   %i.a = load i8, ptr @Char1Glob, align 1, !tbaa !24
   %i.b = icmp eq i8 %i.a, 65
@@ -114,9 +124,9 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc3(ptr nofree noundef writeonly captures(none) initializes((0, 8)) %0) local_unnamed_addr #5 !guid !33 {
+define dso_local i32 @Proc3(ptr nofree noundef writeonly captures(none) initializes((0, 8)) %0) local_unnamed_addr #5 !guid !31 {
 bb.a:
-  %i.a = load ptr, ptr @PtrGlb, align 8, !tbaa !20, !nonnull !34, !noundef !34
+  %i.a = load ptr, ptr @PtrGlb, align 8, !tbaa !20, !nonnull !32, !noundef !32
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !22
   store ptr %i.b, ptr %0, align 8, !tbaa !20
   %.pre = load i32, ptr @IntGlob, align 4, !tbaa !7
@@ -128,14 +138,14 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc4() local_unnamed_addr #6 !guid !35 {
+define dso_local i32 @Proc4() local_unnamed_addr #6 !guid !33 {
 bb.a:
   store i8 66, ptr @Char2Glob, align 1, !tbaa !24
   ret i32 undef
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc5() local_unnamed_addr #6 !guid !36 {
+define dso_local i32 @Proc5() local_unnamed_addr #6 !guid !34 {
 bb.a:
   store i8 65, ptr @Char1Glob, align 1, !tbaa !24
   store i32 0, ptr @BoolGlob, align 4, !tbaa !7
@@ -143,7 +153,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: write, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc6(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1) local_unnamed_addr #7 !guid !37 {
+define dso_local i32 @Proc6(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1) local_unnamed_addr #7 !guid !35 {
 bb.a:
   %.not = icmp eq i32 %0, 10001
   %spec.store.select = select i1 %.not, i32 10001, i32 10002
@@ -177,7 +187,7 @@ bb.e:                                             ; preds = %.sink.split, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define dso_local i32 @Proc7(i32 noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %2) local_unnamed_addr #8 !guid !38 {
+define dso_local i32 @Proc7(i32 noundef %0, i32 noundef %1, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %2) local_unnamed_addr #8 !guid !36 {
 bb.a:
   %i.a = add nsw i32 %0, 2
   %i.b = add nsw i32 %i.a, %1
@@ -186,7 +196,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local i32 @Proc8(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #3 !guid !39 {
+define dso_local i32 @Proc8(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1, i32 noundef %2, i32 noundef %3) local_unnamed_addr #3 !guid !37 {
 bb.a:
   %i.a = add nsw i32 %2, 5                        ; 4 uses
   %i.b = sext i32 %i.a to i64                     ; 5 uses
@@ -221,7 +231,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local noundef range(i32 0, 10001) i32 @Func1(i32 noundef %0, i32 noundef %1) local_unnamed_addr #9 !guid !40 {
+define dso_local noundef range(i32 0, 10001) i32 @Func1(i32 noundef %0, i32 noundef %1) local_unnamed_addr #9 !guid !38 {
 bb.a:
   %.not.unshifted = xor i32 %1, %0
   %.not.mask = and i32 %.not.unshifted, 255
@@ -231,7 +241,7 @@ bb.a:
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read) uwtable
-define dso_local range(i32 0, 2) i32 @Func2(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #10 !guid !42 {
+define dso_local range(i32 0, 2) i32 @Func2(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #10 !guid !40 {
 select.unfold.peel.next:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.b = load i8, ptr %i.a, align 1, !tbaa !24
@@ -241,7 +251,7 @@ select.unfold.peel.next:
   br label %select.unfold
 
 select.unfold:                                    ; preds = %select.unfold, %select.unfold.peel.next
-  br i1 %.not.i.not, label %select.unfold, label %.loopexit, !llvm.loop !41
+  br i1 %.not.i.not, label %select.unfold, label %.loopexit, !llvm.loop !39
 
 .loopexit:                                        ; preds = %select.unfold
   %i.e = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %0, ptr noundef nonnull dereferenceable(1) %1) #15
@@ -254,7 +264,7 @@ select.unfold:                                    ; preds = %select.unfold, %sel
 declare i32 @strcmp(ptr noundef captures(none), ptr noundef captures(none)) local_unnamed_addr #11
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define dso_local noundef range(i32 0, 2) i32 @Func3(i32 noundef %0) local_unnamed_addr #9 !guid !44 {
+define dso_local noundef range(i32 0, 2) i32 @Func3(i32 noundef %0) local_unnamed_addr #9 !guid !42 {
 bb.a:
   %i.a = icmp eq i32 %0, 10001
   %. = zext i1 %i.a to i32
@@ -311,23 +321,21 @@ attributes #15 = { nounwind willreturn memory(read) }
 !23 = !{!21, !6, i64 16}
 !24 = !{!5, !5, i64 0}
 !25 = !{i64 -2624081020897602054}
-!26 = distinct !{!26, !30}
+!26 = distinct !{!26, !28}
 !27 = !{i64 1764848427564165996}
-!28 = !{!21, !6, i64 8}
-!29 = !{!21, !6, i64 12}
-!30 = !{!"llvm.loop.mustprogress"}
-!31 = !{i64 -3943707241266792296}
-!32 = !{i64 -8641933483777627134}
-!33 = !{i64 5725486883118670606}
-!34 = !{}
-!35 = !{i64 -2943402542214770731}
-!36 = !{i64 5414685725598564535}
-!37 = !{i64 7697028796974426238}
-!38 = !{i64 -1015516053985260370}
-!39 = !{i64 5768360154462310671}
-!40 = !{i64 -349368912614489466}
-!41 = distinct !{!41, !43}
-!42 = !{i64 -5073472538241742513}
-!43 = !{!"llvm.loop.peeled.count", i32 1}
-!44 = !{i64 6372953123681944178}
+!28 = !{!"llvm.loop.mustprogress"}
+!29 = !{i64 -3943707241266792296}
+!30 = !{i64 -8641933483777627134}
+!31 = !{i64 5725486883118670606}
+!32 = !{}
+!33 = !{i64 -2943402542214770731}
+!34 = !{i64 5414685725598564535}
+!35 = !{i64 7697028796974426238}
+!36 = !{i64 -1015516053985260370}
+!37 = !{i64 5768360154462310671}
+!38 = !{i64 -349368912614489466}
+!39 = distinct !{!39, !41}
+!40 = !{i64 -5073472538241742513}
+!41 = !{!"llvm.loop.peeled.count", i32 1}
+!42 = !{i64 6372953123681944178}
 end_hunk_0
