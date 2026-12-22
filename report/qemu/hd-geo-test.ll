@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %g_strdup_inline.exit28
   %i.f = phi ptr [ %i.d, %g_strdup_inline.exit28 ], [ %i.e, %bb.b ] ; 2 uses
-  %6 = icmp samesign ult i32 %4, 2
-  br i1 %6, label %bb.d, label %g_strdup_inline.exit
+  %.not27 = icmp eq i32 %4, 2
+  br i1 %.not27, label %g_strdup_inline.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.g = zext nneg i32 %4 to i64

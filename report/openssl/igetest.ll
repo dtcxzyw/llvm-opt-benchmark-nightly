@@ -201,11 +201,11 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.a
 ; Function Attrs: nounwind uwtable
 define internal range(i32 0, 2) i32 @test_bi_ige_vectors(i32 noundef %0) #0 {
 bb.a:
-  %1 = alloca %struct.aes_key_st, align 4         ; 5 uses
-  %2 = alloca %struct.aes_key_st, align 4         ; 5 uses
+  %1 = alloca %struct.aes_key_st, align 4         ; 4 uses
+  %2 = alloca %struct.aes_key_st, align 4         ; 4 uses
   %i.a = alloca [64 x i8], align 16               ; 4 uses
   %i.b = sext i32 %0 to i64
-  %i.c = getelementptr inbounds [280 x i8], ptr @bi_ige_test_vectors, i64 %i.b ; 10 uses
+  %i.c = getelementptr inbounds [280 x i8], ptr @bi_ige_test_vectors, i64 %i.b ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
@@ -213,28 +213,16 @@ bb.a:
   %i.e = load i64, ptr %i.d, align 8, !tbaa !21   ; 5 uses
   %i.f = tail call i32 @test_size_t_le(ptr noundef nonnull @.str.10, i32 noundef 198, ptr noundef nonnull @.str.17, ptr noundef nonnull @.str.18, i64 noundef %i.e, i64 noundef 64) #4
   %.not = icmp eq i32 %i.f, 0
-  br i1 %.not, label %bb.d, label %3
+  br i1 %.not, label %bb.d, label %bb.b
 
-3:                                                ; preds = %bb.a
-  %4 = icmp ult i32 %0, 2
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 256
-  %6 = load i64, ptr %5, align 8, !tbaa !22
-  %.tr24 = trunc i64 %6 to i32
-  %7 = shl i32 %.tr24, 3                          ; 4 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
-  br i1 %4, label %9, label %12
-
-9:                                                ; preds = %3
-  %10 = call i32 @AES_set_encrypt_key(ptr noundef nonnull %i.c, i32 noundef %7, ptr noundef nonnull %1) #4 ; 0 uses
-  %11 = call i32 @AES_set_encrypt_key(ptr noundef nonnull %8, i32 noundef %7, ptr noundef nonnull %2) #4 ; 0 uses
-  br label %bb.b
-
-12:                                               ; preds = %3
-  %13 = call i32 @AES_set_decrypt_key(ptr noundef nonnull %i.c, i32 noundef %7, ptr noundef nonnull %1) #4 ; 0 uses
-  %14 = call i32 @AES_set_decrypt_key(ptr noundef nonnull %8, i32 noundef %7, ptr noundef nonnull %2) #4 ; 0 uses
-  br label %bb.b
-
-bb.b:                                             ; preds = %12, %9
+bb.b:                                             ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 256
+  %4 = load i64, ptr %3, align 8, !tbaa !22
+  %.tr = trunc i64 %4 to i32
+  %5 = shl i32 %.tr, 3                            ; 2 uses
+  %6 = call i32 @AES_set_encrypt_key(ptr noundef nonnull %i.c, i32 noundef %5, ptr noundef nonnull %1) #4 ; 0 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
+  %8 = call i32 @AES_set_encrypt_key(ptr noundef nonnull %7, i32 noundef %5, ptr noundef nonnull %2) #4 ; 0 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 128 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 64 ; 2 uses
   call void @AES_bi_ige_encrypt(ptr noundef nonnull %i.g, ptr noundef nonnull %i.a, i64 noundef %i.e, ptr noundef nonnull %1, ptr noundef nonnull %2, ptr noundef nonnull %i.h, i32 noundef 1) #4
@@ -245,8 +233,7 @@ bb.b:                                             ; preds = %12, %9
 
 bb.c:                                             ; preds = %bb.b
   call void @test_output_memory(ptr noundef nonnull @.str.27, ptr noundef nonnull %i.c, i64 noundef 32) #4
-  %15 = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  call void @test_output_memory(ptr noundef nonnull @.str.28, ptr noundef nonnull %15, i64 noundef 32) #4
+  call void @test_output_memory(ptr noundef nonnull @.str.28, ptr noundef nonnull %7, i64 noundef 32) #4
   call void @test_output_memory(ptr noundef nonnull @.str.23, ptr noundef nonnull %i.h, i64 noundef 64) #4
   call void @test_output_memory(ptr noundef nonnull @.str.24, ptr noundef nonnull %i.g, i64 noundef %i.e) #4
   br label %bb.d

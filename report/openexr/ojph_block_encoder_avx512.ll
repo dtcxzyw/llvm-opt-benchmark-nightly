@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.fw = shl <16 x i32> %i.ex, splat (i32 4)
   %i.fx = add <16 x i32> %i.fw, %i.fv
   %i.fy = or disjoint <16 x i32> %i.fu, %i.fx
-  %i.fz = call <16 x i32> @llvm.x86.avx512.mask.gather.dpi.512(<16 x i32> zeroinitializer, ptr nonnull readonly %.0102226.us, <16 x i32> %i.fy, <16 x i1> splat (i1 true), i32 4) ; 5 uses
+  %i.fz = call <16 x i32> @llvm.x86.avx512.mask.gather.dpi.512(<16 x i32> zeroinitializer, ptr nonnull %.0102226.us, <16 x i32> %i.fy, <16 x i1> splat (i1 true), i32 4) ; 5 uses
   %i.ga = icmp eq i64 %indvars.iv, %i.ah
   %i.gb = select i1 %i.ga, i32 %i.z, i32 0        ; 2 uses
   call void %.0100228.us(ptr noundef nonnull %9, ptr noundef nonnull align 64 dereferenceable(64) %i.h, ptr noundef nonnull align 64 dereferenceable(64) %i.g, <8 x i64> noundef %i.fi, i32 noundef %i.gb, <8 x i64> noundef <i64 8589934593, i64 17179869187, i64 25769803781, i64 34359738375, i64 42949672969, i64 51539607563, i64 60129542157, i64 15>), !callees !55

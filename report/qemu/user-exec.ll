@@ -205,7 +205,7 @@ cpu_mmu_lookup.exit:                              ; preds = %bb.d, %bb.e
   br i1 %or.cond.i, label %bb.f, label %bb.g, !prof !40
 
 bb.f:                                             ; preds = %cpu_mmu_lookup.exit
-  %i.aj = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.ad) #23, !srcloc !29
+  %i.aj = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.ad) #23, !srcloc !29
   %i.ak = bitcast <2 x i64> %i.aj to i128
   br label %load_atom_16.exit
 
@@ -608,7 +608,7 @@ bb.a:
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !23
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.c) #23, !srcloc !29
+  %i.f = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.c) #23, !srcloc !29
   %i.g = bitcast <2 x i64> %i.f to i128
   br label %load_atomic16_or_exit.exit
 
@@ -682,7 +682,7 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b, !prof !23
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %0) #23, !srcloc !29
+  %i.c = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %0) #23, !srcloc !29
   %i.d = bitcast <2 x i64> %i.c to i128
   br label %bb.j
 

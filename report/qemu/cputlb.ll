@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.o
   br i1 %.not.i.i.i.i, label %atomic16_read_rw.exit.i.i.i.i, label %bb.r, !prof !92
 
 bb.r:                                             ; preds = %bb.q
-  %i.bj = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.bg) #29, !srcloc !99
+  %i.bj = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.bg) #29, !srcloc !99
   %i.bk = bitcast <2 x i64> %i.bj to i128
   %extract.i.i = lshr i128 %i.bk, 56
   %extract.t.i.i = trunc i128 %extract.i.i to i16
@@ -466,7 +466,7 @@ bb.q:                                             ; preds = %bb.o
   br i1 %.not.i.i.i.i, label %atomic16_read_rw.exit.i.i.i.i, label %bb.r, !prof !92
 
 bb.r:                                             ; preds = %bb.q
-  %i.bv = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.bs) #29, !srcloc !99
+  %i.bv = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.bs) #29, !srcloc !99
   %i.bw = bitcast <2 x i64> %i.bv to i128
   br label %load_atom_extract_al16_or_exit.exit.i.i
 
@@ -732,7 +732,7 @@ bb.g:                                             ; preds = %bb.d
   br i1 %or.cond.i, label %bb.h, label %bb.i, !prof !189
 
 bb.h:                                             ; preds = %bb.g
-  %i.ad = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.v) #29, !srcloc !99
+  %i.ad = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.v) #29, !srcloc !99
   %i.ae = bitcast <2 x i64> %i.ad to i128
   br label %load_atom_16.exit
 
@@ -859,7 +859,7 @@ bb.o:                                             ; preds = %bb.i
   br i1 %.not.i.i, label %atomic16_read_rw.exit.i.i, label %bb.p, !prof !92
 
 bb.p:                                             ; preds = %bb.o
-  %i.dn = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.v) #29, !srcloc !99
+  %i.dn = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.v) #29, !srcloc !99
   %i.do = bitcast <2 x i64> %i.dn to i128
   br label %load_atom_16.exit
 
@@ -1262,7 +1262,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not.i.i.i, label %atomic16_read_rw.exit.i.i.i, label %bb.k, !prof !92
 
 bb.k:                                             ; preds = %bb.j
-  %i.ak = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.ah) #29, !srcloc !99
+  %i.ak = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.ah) #29, !srcloc !99
   %i.al = bitcast <2 x i64> %i.ak to i128
   br label %load_atom_extract_al16_or_exit.exit.i
 
@@ -1624,7 +1624,7 @@ bb.q:                                             ; preds = %bb.c
   br i1 %.not.i.i, label %atomic16_read_rw.exit.i.i, label %bb.r, !prof !92
 
 bb.r:                                             ; preds = %bb.q
-  %i.bg = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr readonly elementtype(i128) %i.bd) #29, !srcloc !99
+  %i.bg = tail call <2 x i64> asm "vmovdqa $1, $0", "=x,*m,~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i128) %i.bd) #29, !srcloc !99
   %i.bh = bitcast <2 x i64> %i.bg to i128
   br label %do_ld_whole_be16.exit
 

@@ -205,7 +205,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba, %._c
   store i8 0, ptr %i.ff, align 1, !tbaa !39
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #27
-  %54 = icmp ult i32 %i.dc, 2
+  %54 = icmp ne i32 %i.dc, 2
   %i.fg = zext i1 %54 to i8
   store i8 %i.fg, ptr %i.g, align 1, !tbaa !46
   %i.fh = invoke noundef nonnull align 4 dereferenceable(12) ptr @_ZNK7testing18WithParamInterfaceISt5tupleIJN11opencv_test13Conv1DParamIDES1_IJN2cv3dnn14dnn5_v202606057BackendENS6_6TargetEEEEEE8GetParamEv(ptr noundef nonnull align 8 dereferenceable(8) %i.s)
@@ -608,6 +608,14 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i: ; preds = %b
   %.not19.i = icmp eq i32 %.val, 0
   br i1 %.not19.i, label %bb.t, label %8
 
+8:                                                ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i
+  %9 = getelementptr inbounds nuw i8, ptr %i.u, i64 20
+  %10 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull @.str.90, i64 noundef 4) ; 0 uses
+  %11 = load i32, ptr %9, align 4, !tbaa !96
+  %12 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %1, i32 noundef %11) ; 0 uses
+  %.not38.not.i = icmp eq i32 %.val, 1
+  br i1 %.not38.not.i, label %bb.r, label %bb.s
+
 bb.q:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit61.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit59.i, %bb.o, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit57.i, %bb.n, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit55.i, %bb.m, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit53.i, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit51.i, %bb.l, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit.i, %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit.i, %bb.k
   %i.ba = landingpad { ptr, i32 }
           cleanup
@@ -625,15 +633,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i65
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit67.i: ; preds = %bb.q, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i65.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #27
   br label %bb.af
-
-8:                                                ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit64.i
-  %9 = getelementptr inbounds nuw i8, ptr %i.u, i64 20
-  %10 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull @.str.90, i64 noundef 4) ; 0 uses
-  %11 = load i32, ptr %9, align 4, !tbaa !96
-  %12 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSolsEi(ptr noundef nonnull align 8 dereferenceable(8) %1, i32 noundef %11) ; 0 uses
-  %13 = and i32 %.val, 1
-  %.not.i = icmp eq i32 %13, 0
-  br i1 %.not.i, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %8
   %i.bg = getelementptr inbounds nuw i8, ptr %i.u, i64 24
