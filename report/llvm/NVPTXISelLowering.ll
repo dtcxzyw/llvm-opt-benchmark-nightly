@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %bb.al
   %i.ahs = select i1 %i.ahr, i8 0, i8 2
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703: ; preds = %bb.ak, %bb.al, %bb.am
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703: ; preds = %bb.am, %bb.al, %bb.ak
   %i.aht = phi i8 [ 2, %bb.al ], [ 2, %bb.ak ], [ %i.ahs, %bb.am ] ; 2 uses
   %i.ahu = getelementptr inbounds nuw i8, ptr %0, i64 13425
   store i8 %i.aht, ptr %i.ahu, align 1, !tbaa !92
@@ -248,7 +248,7 @@ bb.an:                                            ; preds = %_ZNK4llvm18TargetLo
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.1
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.1: ; preds = %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703, %bb.an
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.1: ; preds = %bb.an, %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703
   %i.ain = getelementptr inbounds nuw i8, ptr %0, i64 13455
   store i8 0, ptr %i.ain, align 1, !tbaa !92
   %i.aio = getelementptr inbounds nuw i8, ptr %0, i64 13992
@@ -276,7 +276,7 @@ bb.ao:                                            ; preds = %_ZNK4llvm18TargetLo
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.2
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.2: ; preds = %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.1, %bb.ao
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.2: ; preds = %bb.ao, %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.1
   %i.aix = getelementptr inbounds nuw i8, ptr %0, i64 13452
   store i8 0, ptr %i.aix, align 4, !tbaa !92
   %i.aiy = getelementptr inbounds nuw i8, ptr %0, i64 13989
@@ -304,7 +304,7 @@ bb.ap:                                            ; preds = %_ZNK4llvm18TargetLo
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.3
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.3: ; preds = %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.2, %bb.ap
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.3: ; preds = %bb.ap, %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.2
   %i.ajh = getelementptr inbounds nuw i8, ptr %0, i64 13451
   store i8 0, ptr %i.ajh, align 1, !tbaa !92
   %i.aji = getelementptr inbounds nuw i8, ptr %0, i64 13988
@@ -332,7 +332,7 @@ bb.aq:                                            ; preds = %_ZNK4llvm18TargetLo
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.4
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.4: ; preds = %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.3, %bb.aq
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.4: ; preds = %bb.aq, %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.3
   %i.ajr = getelementptr inbounds nuw i8, ptr %0, i64 13454
   store i8 0, ptr %i.ajr, align 2, !tbaa !92
   %i.ajs = getelementptr inbounds nuw i8, ptr %0, i64 13991
@@ -360,7 +360,7 @@ bb.ar:                                            ; preds = %_ZNK4llvm18TargetLo
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #26
   br label %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.5
 
-_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.5: ; preds = %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.4, %bb.ar
+_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.5: ; preds = %bb.ar, %_ZNK4llvm18TargetLoweringBase18getOperationActionEjNS_3EVTE.exit703.4
   %i.akb = getelementptr inbounds nuw i8, ptr %0, i64 13450
   store i8 0, ptr %i.akb, align 2, !tbaa !92
   %i.akc = getelementptr inbounds nuw i8, ptr %0, i64 13987

@@ -120,14 +120,14 @@ _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us: ;
   store ptr @.str.9, ptr %4, align 8, !tbaa !29
   store i64 3, ptr %i.s, align 8, !tbaa !28
   %i.t = call noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil7iequalsENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %3, ptr noundef nonnull dead_on_return %4)
-  br i1 %i.t, label %.thread.a, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1
+  br i1 %i.t, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1
 
 _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1: ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false), !tbaa !37
   store ptr @.str.10, ptr %4, align 8, !tbaa !29
   store i64 4, ptr %i.s, align 8, !tbaa !28
   %i.u = call noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil7iequalsENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %3, ptr noundef nonnull dead_on_return %4)
-  br i1 %i.u, label %.thread.a, label %.loopexit
+  br i1 %i.u, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, label %.loopexit
 
 _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19: ; preds = %bb.b
   store ptr %i.q, ptr %3, align 8, !tbaa !29
@@ -136,28 +136,28 @@ _ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19: ; pr
   store ptr @.str.9, ptr %4, align 8, !tbaa !29
   store i64 3, ptr %i.s, align 8, !tbaa !28
   %i.w = call noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil7iequalsENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %3, ptr noundef nonnull dead_on_return %4)
-  br i1 %i.w, label %.thread.a, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1
+  br i1 %i.w, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, label %.thread.a
 
-.thread.a:                                        ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1
-  %.us-phi = phi i32 [ 1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1 ], [ 0, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us ], [ 0, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19 ], [ 1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1 ]
-  store i32 %.us-phi, ptr %i.a, align 4
-  store ptr @.str, ptr %5, align 8, !tbaa !29
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  store i64 10, ptr %6, align 8, !tbaa !28
-  %7 = call noundef zeroext i1 @_ZN11OpenImageIO4v3_13pvt13gpu_attributeENS0_17basic_string_viewIcSt11char_traitsIcEEENS0_8TypeDescEPKv(ptr noundef nonnull dead_on_return %5, i64 263, ptr noundef nonnull %i.a)
-  br label %.loopexit
-
-_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1: ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19
+.thread.a:                                        ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19
   store ptr %i.q, ptr %3, align 8, !tbaa !29
-  %8 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.q) #14
-  store i64 %8, ptr %i.r, align 8, !tbaa !28
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.q) #14
+  store i64 %6, ptr %i.r, align 8, !tbaa !28
   store ptr @.str.10, ptr %4, align 8, !tbaa !29
   store i64 4, ptr %i.s, align 8, !tbaa !28
-  %9 = call noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil7iequalsENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %3, ptr noundef nonnull dead_on_return %4)
-  br i1 %9, label %.thread.a, label %.loopexit
+  %7 = call noundef zeroext i1 @_ZN11OpenImageIO4v3_17Strutil7iequalsENS0_17basic_string_viewIcSt11char_traitsIcEEES5_(ptr noundef nonnull dead_on_return %3, ptr noundef nonnull dead_on_return %4)
+  br i1 %7, label %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, label %.loopexit
 
-.loopexit:                                        ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1, %.thread.a
-  %.2 = phi i1 [ %7, %.thread.a ], [ false, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1 ], [ false, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1 ]
+_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1: ; preds = %.thread.a, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us
+  %.us-phi = phi i32 [ 1, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1 ], [ 0, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us ], [ 0, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19 ], [ 1, %.thread.a ]
+  store i32 %.us-phi, ptr %i.a, align 4
+  store ptr @.str, ptr %5, align 8, !tbaa !29
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 10, ptr %8, align 8, !tbaa !28
+  %9 = call noundef zeroext i1 @_ZN11OpenImageIO4v3_13pvt13gpu_attributeENS0_17basic_string_viewIcSt11char_traitsIcEEENS0_8TypeDescEPKv(ptr noundef nonnull dead_on_return %5, i64 263, ptr noundef nonnull %i.a)
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1, %.thread.a, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1
+  %.2 = phi i1 [ %9, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.1 ], [ false, %.thread.a ], [ false, %_ZN11OpenImageIO4v3_117basic_string_viewIcSt11char_traitsIcEEC2EPKc.exit19.us.1 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   br label %bb.g
 

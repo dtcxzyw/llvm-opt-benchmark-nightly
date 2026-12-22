@@ -205,7 +205,7 @@ _ZNK4llvm9StringRef11starts_withES0_.exit:        ; preds = %_ZN4llvm9StringRefC
   %i.m = icmp eq i32 %i.l, 0
   br i1 %i.m, label %.thread34, label %_ZN4llvm9StringRefC2EPKc.exit.1
 
-_ZN4llvm9StringRefC2EPKc.exit.1:                  ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit, %_ZN4llvm9StringRefC2EPKc.exit
+_ZN4llvm9StringRefC2EPKc.exit.1:                  ; preds = %_ZN4llvm9StringRefC2EPKc.exit, %_ZNK4llvm9StringRef11starts_withES0_.exit
   %.sroa.0.0.copyload.i.i.i.1 = load ptr, ptr %i.a, align 8, !tbaa !68
   %.sroa.2.0.copyload.i.i.i.1 = load i64, ptr %.sroa.2.0..sroa_idx.i.i.i, align 8, !tbaa !69
   %i.n = tail call { ptr, i64 } @_ZNK4llvm10sampleprof15FunctionSamples11getFuncNameENS0_10FunctionIdE(ptr noundef nonnull align 8 dereferenceable(224) %1, ptr %.sroa.0.0.copyload.i.i.i.1, i64 %.sroa.2.0.copyload.i.i.i.1) ; 2 uses

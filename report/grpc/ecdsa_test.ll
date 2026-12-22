@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.m
   br label %bb.z
 
 bb.z:                                             ; preds = %_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev.exit812, %bb.y
-  %.0.idx2342 = phi i64 [ 0, %bb.y ], [ %.0.add, %_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev.exit812 ] ; 2 uses
+  %.0.idx2342 = phi i64 [ 0, %bb.y ], [ %.0.add, %_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev.exit812 ] ; 3 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @_ZZN28ECDSATest_BuiltinCurves_Test8TestBodyEvE7kCurves, i64 %.0.idx2342 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
   %i.db = getelementptr inbounds nuw i8, ptr %.0.ptr, i64 8
@@ -210,8 +210,7 @@ bb.z:                                             ; preds = %_ZNSt10unique_ptrI1
   call void @_ZN7testing11ScopedTraceC2EPKciS2_(ptr noundef nonnull align 1 dereferenceable(1) %9, ptr noundef nonnull @.str.2, i32 noundef 163, ptr noundef %i.dc)
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
   store ptr null, ptr %10, align 8, !tbaa !62
-  %104 = load i32, ptr %.0.ptr, align 16, !tbaa !107 ; 2 uses
-  %i.dd = icmp eq i32 %104, 709
+  %i.dd = icmp eq i64 %.0.idx2342, 64
   br i1 %i.dd, label %bb.aa, label %bb.ac
 
 bb.aa:                                            ; preds = %bb.z
@@ -226,6 +225,7 @@ bb.ab:                                            ; preds = %bb.aa
   br label %bb.ou
 
 bb.ac:                                            ; preds = %bb.z
+  %104 = load i32, ptr %.0.ptr, align 16, !tbaa !107
   %i.df = invoke ptr @EC_GROUP_new_by_curve_name(i32 noundef %104)
           to label %bb.ad unwind label %bb.as     ; 2 uses
 
