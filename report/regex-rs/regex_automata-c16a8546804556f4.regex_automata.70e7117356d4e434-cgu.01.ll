@@ -202,7 +202,7 @@ bb.a:
   %i.c = alloca [8 x i8], align 8                 ; 6 uses
   %i.d = alloca [448 x i8], align 8               ; 6 uses
   %i.e = alloca [128 x i8], align 8               ; 11 uses
-  %i.f = alloca [24 x i8], align 8                ; 12 uses
+  %i.f = alloca [24 x i8], align 8                ; 11 uses
   %i.g = alloca [104 x i8], align 8               ; 6 uses
   %i.h = alloca [104 x i8], align 8               ; 20 uses
   %i.i = alloca [16 x i8], align 8                ; 6 uses
@@ -605,9 +605,7 @@ bb.hg:                                            ; preds = %bb.gs
   %.sroa.034.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 19, !dbg !21180
   store i8 1, ptr %.sroa.034.sroa.8.0..sroa_idx.i, align 1, !dbg !21180, !alias.scope !20512, !noalias !20457
   %.sroa.034.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 20, !dbg !21180
-  store i8 0, ptr %.sroa.034.sroa.9.0..sroa_idx.i, align 4, !dbg !21180, !alias.scope !20512, !noalias !20457
-  %.sroa.4.0..sroa_idx35.i = getelementptr inbounds nuw i8, ptr %i.f, i64 21, !dbg !21180
-  store i8 2, ptr %.sroa.4.0..sroa_idx35.i, align 1, !dbg !21180, !alias.scope !20512, !noalias !20457
+  store i16 512, ptr %.sroa.034.sroa.9.0..sroa_idx.i, align 4, !dbg !21180, !alias.scope !20512, !noalias !20457
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !dbg !21181, !noalias !20457
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !dbg !21182, !noalias !20457
   invoke void @_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson8compilerNtB5_8Compiler3new(ptr noalias nofree noundef nonnull sret([448 x i8]) align 8 captures(none) dereferenceable(448) %i.d)

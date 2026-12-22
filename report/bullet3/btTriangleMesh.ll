@@ -164,20 +164,16 @@ bb.e:                                             ; preds = %_ZNK20btAlignedObje
   %.pre = load i8, ptr %i.y, align 8, !tbaa !53, !range !60
   %.pre2.i = load i32, ptr %i.f, align 4, !tbaa !18
   %i.aq = sext i32 %.pre2.i to i64
-  %i.ar = getelementptr inbounds [48 x i8], ptr %i.ab, i64 %i.aq ; 8 uses
+  %i.ar = getelementptr inbounds [48 x i8], ptr %i.ab, i64 %i.aq ; 6 uses
   store i32 0, ptr %i.ar, align 8, !tbaa !56
-  %.sroa.513.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
-  store ptr null, ptr %.sroa.513.0..sroa_idx, align 8, !tbaa !79
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 16
-  store i32 12, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !56
-  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 20
-  store i32 0, ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !56
-  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
-  store ptr null, ptr %.sroa.8.0..sroa_idx.a, align 8, !tbaa !79
-  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ar, i64 32
-  store i32 16, ptr %.sroa.9.0..sroa_idx.a, align 8, !tbaa !56
-  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 36
-  store i32 2, ptr %.sroa.10.0..sroa_idx, align 4, !tbaa !80
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
+  store ptr null, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !79
+  %.sroa.8.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ar, i64 16
+  store i64 12, ptr %.sroa.8.0..sroa_idx.a, align 8
+  %.sroa.9.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
+  store ptr null, ptr %.sroa.9.0..sroa_idx.a, align 8, !tbaa !79
+  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 32
+  store i64 8589934608, ptr %.sroa.10.0..sroa_idx, align 8
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 40
   store i32 0, ptr %.sroa.12.0..sroa_idx, align 8, !tbaa !80
   %i.as = load i32, ptr %i.f, align 4, !tbaa !18

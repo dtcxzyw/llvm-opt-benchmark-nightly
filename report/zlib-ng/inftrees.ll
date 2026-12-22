@@ -194,20 +194,16 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not214.14, label %bb.o, label %._crit_edge249
 
 bb.o:                                             ; preds = %bb.n
-  %i.bp = load ptr, ptr %3, align 8, !tbaa !21    ; 4 uses
+  %i.bp = load ptr, ptr %3, align 8, !tbaa !21    ; 3 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   store ptr %i.bq, ptr %3, align 8, !tbaa !21
-  store i8 64, ptr %i.bp, align 2, !tbaa !22
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 1
-  store i8 1, ptr %.sroa.11.0..sroa_idx, align 1, !tbaa !22
+  store i16 320, ptr %i.bp, align 2
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bp, i64 2
   store i16 0, ptr %.sroa.14.0..sroa_idx, align 2, !tbaa !16
-  %i.br = load ptr, ptr %3, align 8, !tbaa !21    ; 4 uses
+  %i.br = load ptr, ptr %3, align 8, !tbaa !21    ; 3 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4
   store ptr %i.bs, ptr %3, align 8, !tbaa !21
-  store i8 64, ptr %i.br, align 2, !tbaa !22
-  %.sroa.11.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %i.br, i64 1
-  store i8 1, ptr %.sroa.11.0..sroa_idx21, align 1, !tbaa !22
+  store i16 320, ptr %i.br, align 2
   %.sroa.14.0..sroa_idx27 = getelementptr inbounds nuw i8, ptr %i.br, i64 2
   store i16 0, ptr %.sroa.14.0..sroa_idx27, align 2, !tbaa !16
   br label %.loopexit.sink.split
@@ -558,7 +554,7 @@ bb.ak:                                            ; preds = %.backedge, %.outer
   %i.ic = load i16, ptr %i.ib, align 2, !tbaa !16 ; 2 uses
   %i.id = zext i16 %i.ic to i32                   ; 3 uses
   %.not216 = icmp samesign ugt i32 %.0232331, %i.id
-  br i1 %.not216, label %bb.am, label %bb.al, !prof !23
+  br i1 %.not216, label %bb.am, label %bb.al, !prof !22
 
 bb.al:                                            ; preds = %bb.ak
   %i.ie = sub nuw nsw i32 %i.id, %.0232331
@@ -589,9 +585,9 @@ bb.ao:                                            ; preds = %bb.ao, %bb.an
   %i.io = add i32 %i.in, %i.im
   %i.ip = zext i32 %i.io to i64
   %i.iq = getelementptr inbounds nuw [4 x i8], ptr %.0181.ph, i64 %i.ip ; 3 uses
-  store i8 %.sroa.0.0, ptr %i.iq, align 2, !tbaa !22
+  store i8 %.sroa.0.0, ptr %i.iq, align 2, !tbaa !23
   %.sroa.11.0..sroa_idx23 = getelementptr inbounds nuw i8, ptr %i.iq, i64 1
-  store i8 %i.hz, ptr %.sroa.11.0..sroa_idx23, align 1, !tbaa !22
+  store i8 %i.hz, ptr %.sroa.11.0..sroa_idx23, align 1, !tbaa !23
   %.sroa.14.0..sroa_idx29 = getelementptr inbounds nuw i8, ptr %i.iq, i64 2
   store i16 %.sroa.14.0, ptr %.sroa.14.0..sroa_idx29, align 2, !tbaa !16
   %.not217 = icmp eq i32 %i.in, 0
@@ -724,9 +720,9 @@ bb.az:                                            ; preds = %bb.as
 bb.ba:                                            ; preds = %bb.az
   %i.ku = zext i32 %.1187 to i64
   %i.kv = getelementptr inbounds nuw [4 x i8], ptr %.0181.ph, i64 %i.ku ; 3 uses
-  store i8 64, ptr %i.kv, align 2, !tbaa !22
+  store i8 64, ptr %i.kv, align 2, !tbaa !23
   %.sroa.11.0..sroa_idx25 = getelementptr inbounds nuw i8, ptr %i.kv, i64 1
-  store i8 %i.hz, ptr %.sroa.11.0..sroa_idx25, align 1, !tbaa !22
+  store i8 %i.hz, ptr %.sroa.11.0..sroa_idx25, align 1, !tbaa !23
   %.sroa.14.0..sroa_idx31 = getelementptr inbounds nuw i8, ptr %i.kv, i64 2
   store i16 0, ptr %.sroa.14.0..sroa_idx31, align 2, !tbaa !16
   br label %bb.bb
@@ -801,8 +797,8 @@ attributes #5 = { nounwind }
 !19 = !{!"llvm.loop.unroll.disable"}
 !20 = !{!"any pointer", !4, i64 0}
 !21 = !{!20, !20, i64 0}
-!22 = !{!4, !4, i64 0}
-!23 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!22 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!23 = !{!4, !4, i64 0}
 !24 = !{!"", !4, i64 0, !4, i64 1, !15, i64 2}
 !25 = !{!24, !4, i64 0}
 !26 = !{!24, !4, i64 1}

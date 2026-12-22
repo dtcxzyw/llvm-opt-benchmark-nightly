@@ -204,16 +204,12 @@ bb.a:
   %2 = alloca %struct.RhoBenchmarkResult, align 8 ; 5 uses
   %3 = alloca %"class.Eigen::Matrix", align 8     ; 11 uses
   %4 = alloca %"class.Eigen::Matrix", align 8     ; 11 uses
-  %i.a = load ptr, ptr %0, align 8, !tbaa !698    ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i32 0, ptr %5, align 4, !tbaa !700
-  store i32 0, ptr %i.a, align 8, !tbaa !701
+  %i.a = load ptr, ptr %0, align 8, !tbaa !698
+  store i64 0, ptr %i.a, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 17 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !17   ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.c, i64 1320
-  store i32 11, ptr %6, align 8, !tbaa !702
-  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 1324
-  store i32 0, ptr %i.d, align 4, !tbaa !95
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !17   ; 2 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 1320
+  store i64 11, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(264) %i.e, i8 0, i64 264, i1 false), !tbaa !47
@@ -223,11 +219,11 @@ bb.a:
   %i.i = load <2 x double>, ptr %i.h, align 8, !tbaa !46
   store <2 x double> %i.i, ptr %1, align 16, !tbaa !46
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 80
-  %i.k = load i32, ptr %i.j, align 8, !tbaa !703
+  %i.k = load i32, ptr %i.j, align 8, !tbaa !699
   %i.l = icmp ne i32 %i.k, 0
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.n = zext i1 %i.l to i8
-  store i8 %i.n, ptr %i.m, align 16, !tbaa !706
+  store i8 %i.n, ptr %i.m, align 16, !tbaa !702
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #20
   %i.o = getelementptr inbounds nuw i8, ptr %i.c, i64 184
@@ -630,7 +626,7 @@ middle.block651:                                  ; preds = %vector.body646
 _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit197: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i189.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i.i.i189, %middle.block651, %._crit_edge.i.i.i.i.i.i.i.i188, %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit181
   %i.pf = load ptr, ptr %i.f, align 8, !tbaa !85
   %i.pg = getelementptr inbounds nuw i8, ptr %i.pf, i64 16
-  %i.ph = load i32, ptr %i.pg, align 8, !tbaa !707
+  %i.ph = load i32, ptr %i.pg, align 8, !tbaa !703
   %.not110440 = icmp sgt i32 %i.ph, 0
   br i1 %.not110440, label %.lr.ph, label %.critedge
 
@@ -672,7 +668,7 @@ bb.ai:                                            ; preds = %bb.ah
   store i32 %i.pr, ptr %i.pp, align 4, !tbaa !95
   %i.ps = load ptr, ptr %i.f, align 8, !tbaa !85
   %i.pt = getelementptr inbounds nuw i8, ptr %i.ps, i64 56
-  %i.pu = load i32, ptr %i.pt, align 8, !tbaa !708
+  %i.pu = load i32, ptr %i.pt, align 8, !tbaa !704
   %.not102 = icmp eq i32 %i.pu, 0
   br i1 %.not102, label %bb.al, label %.loopexit431
 
@@ -698,7 +694,7 @@ bb.aj:                                            ; preds = %.loopexit431
 
 bb.ak:                                            ; preds = %bb.aj
   %i.qg = load ptr, ptr %i.pi, align 8, !tbaa !33
-  %i.qh = load double, ptr %i.pn, align 8, !tbaa !710
+  %i.qh = load double, ptr %i.pn, align 8, !tbaa !706
   invoke void @_Z32update_matrices_with_derivativesP9TinyCached(ptr noundef %i.qg, double noundef %i.qh)
           to label %._crit_edge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1061,13 +1057,13 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit289: ; preds = %.lr.ph.i
 
 bb.aw:                                            ; preds = %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit289
   %i.vk = getelementptr inbounds nuw i8, ptr %i.vj, i64 1320
-  store i32 1, ptr %i.vk, align 8, !tbaa !702
+  store i32 1, ptr %i.vk, align 8, !tbaa !707
   %i.vl = getelementptr inbounds nuw i8, ptr %i.vj, i64 1324
   %i.vm = load i32, ptr %i.vl, align 4, !tbaa !95
   %i.vn = load ptr, ptr %0, align 8, !tbaa !698   ; 5 uses
-  store i32 %i.vm, ptr %i.vn, align 8, !tbaa !701
+  store i32 %i.vm, ptr %i.vn, align 8, !tbaa !709
   %i.vo = getelementptr inbounds nuw i8, ptr %i.vn, i64 4
-  store i32 1, ptr %i.vo, align 4, !tbaa !700
+  store i32 1, ptr %i.vo, align 4, !tbaa !710
   %i.vp = getelementptr inbounds nuw i8, ptr %i.vj, i64 184
   %i.vq = getelementptr inbounds nuw i8, ptr %i.vn, i64 8 ; 2 uses
   %i.vr = load ptr, ptr %i.vp, align 8, !tbaa !34 ; 8 uses
@@ -1470,7 +1466,7 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit357: ; preds = %.lr.ph.i
   %i.agc = add nuw nsw i32 %.085441, 1            ; 2 uses
   %i.agd = load ptr, ptr %i.f, align 8, !tbaa !85
   %i.age = getelementptr inbounds nuw i8, ptr %i.agd, i64 16
-  %i.agf = load i32, ptr %i.age, align 8, !tbaa !707
+  %i.agf = load i32, ptr %i.age, align 8, !tbaa !703
   %.not110 = icmp slt i32 %i.agc, %i.agf
   br i1 %.not110, label %bb.ad, label %.critedge, !llvm.loop !691
 
@@ -1479,9 +1475,9 @@ _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSERKS1_.exit357: ; preds = %.lr.ph.i
   %i.agh = getelementptr inbounds nuw i8, ptr %i.agg, i64 1324
   %i.agi = load i32, ptr %i.agh, align 4, !tbaa !95
   %i.agj = load ptr, ptr %0, align 8, !tbaa !698  ; 5 uses
-  store i32 %i.agi, ptr %i.agj, align 8, !tbaa !701
+  store i32 %i.agi, ptr %i.agj, align 8, !tbaa !709
   %i.agk = getelementptr inbounds nuw i8, ptr %i.agj, i64 4
-  store i32 0, ptr %i.agk, align 4, !tbaa !700
+  store i32 0, ptr %i.agk, align 4, !tbaa !710
   %i.agl = getelementptr inbounds nuw i8, ptr %i.agg, i64 184
   %i.agm = getelementptr inbounds nuw i8, ptr %i.agj, i64 8 ; 2 uses
   %i.agn = load ptr, ptr %i.agl, align 8, !tbaa !34 ; 8 uses
@@ -1884,18 +1880,18 @@ begin_hunk_3_@llvm.assume
 !696 = distinct !{!696, !80}
 !697 = distinct !{!697, !73, !83}
 !698 = !{!16, !15, i64 0}
-!699 = !{!"_ZTS12TinySolution", !12, i64 0, !12, i64 4, !22, i64 8, !22, i64 32}
-!700 = !{!699, !12, i64 4}
-!701 = !{!699, !12, i64 0}
-!702 = !{!31, !12, i64 1320}
-!703 = !{!86, !12, i64 80}
-!704 = !{!"bool", !11, i64 0}
-!705 = !{!"_ZTS10RhoAdapter", !30, i64 0, !30, i64 8, !704, i64 16, !704, i64 17, !22, i64 24, !22, i64 48, !22, i64 72, !22, i64 96, !22, i64 120, !22, i64 144, !22, i64 168, !22, i64 192, !22, i64 216, !22, i64 240, !22, i64 264, !12, i64 288, !12, i64 292, !12, i64 296}
-!706 = !{!705, !704, i64 16}
-!707 = !{!86, !12, i64 16}
-!708 = !{!86, !12, i64 56}
-!709 = !{!"_ZTS18RhoBenchmarkResult", !12, i64 0, !30, i64 8, !30, i64 16, !30, i64 24, !30, i64 32, !30, i64 40, !30, i64 48}
-!710 = !{!709, !30, i64 16}
+!699 = !{!86, !12, i64 80}
+!700 = !{!"bool", !11, i64 0}
+!701 = !{!"_ZTS10RhoAdapter", !30, i64 0, !30, i64 8, !700, i64 16, !700, i64 17, !22, i64 24, !22, i64 48, !22, i64 72, !22, i64 96, !22, i64 120, !22, i64 144, !22, i64 168, !22, i64 192, !22, i64 216, !22, i64 240, !22, i64 264, !12, i64 288, !12, i64 292, !12, i64 296}
+!702 = !{!701, !700, i64 16}
+!703 = !{!86, !12, i64 16}
+!704 = !{!86, !12, i64 56}
+!705 = !{!"_ZTS18RhoBenchmarkResult", !12, i64 0, !30, i64 8, !30, i64 16, !30, i64 24, !30, i64 32, !30, i64 40, !30, i64 48}
+!706 = !{!705, !30, i64 16}
+!707 = !{!31, !12, i64 1320}
+!708 = !{!"_ZTS12TinySolution", !12, i64 0, !12, i64 4, !22, i64 8, !22, i64 32}
+!709 = !{!708, !12, i64 0}
+!710 = !{!708, !12, i64 4}
 !711 = !{!"_ZTSSt13_Ios_Fmtflags", !11, i64 0}
 !712 = !{!"_ZTSSt12_Ios_Iostate", !11, i64 0}
 !713 = !{!"p1 _ZTSNSt8ios_base14_Callback_listE", !15, i64 0}
@@ -1909,12 +1905,12 @@ begin_hunk_3_@llvm.assume
 !721 = !{!"p1 _ZTSSt5ctypeIcE", !15, i64 0}
 !722 = !{!"p1 _ZTSSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE", !15, i64 0}
 !723 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !15, i64 0}
-!724 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !718, i64 0, !719, i64 216, !11, i64 224, !704, i64 225, !720, i64 232, !721, i64 240, !722, i64 248, !723, i64 256}
+!724 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !718, i64 0, !719, i64 216, !11, i64 224, !700, i64 225, !720, i64 232, !721, i64 240, !722, i64 248, !723, i64 256}
 !725 = !{!724, !721, i64 240}
 !726 = !{!"_ZTSNSt6locale5facetE", !12, i64 8}
 !727 = !{!"p1 _ZTS15__locale_struct", !15, i64 0}
 !728 = !{!"p1 short", !15, i64 0}
-!729 = !{!"_ZTSSt5ctypeIcE", !726, i64 0, !727, i64 16, !704, i64 24, !26, i64 32, !26, i64 40, !728, i64 48, !11, i64 56, !11, i64 57, !11, i64 313, !11, i64 569}
+!729 = !{!"_ZTSSt5ctypeIcE", !726, i64 0, !727, i64 16, !700, i64 24, !26, i64 32, !26, i64 40, !728, i64 48, !11, i64 56, !11, i64 57, !11, i64 313, !11, i64 569}
 !730 = !{!729, !11, i64 56}
 !731 = distinct !{!731, i1 true, !"_ZNK5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE3rowEl"}
 !732 = distinct !{!732, !731, !"_ZNK5Eigen9DenseBaseINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE3rowEl: argument 0"}

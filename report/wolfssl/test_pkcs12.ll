@@ -202,7 +202,7 @@ declare void @wc_AesFree(ptr noundef) local_unnamed_addr #3
 ; Function Attrs: nounwind uwtable
 define dso_local range(i32 0, 2) i32 @test_wc_PKCS12_truncated_mac_bypass() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [28 x i8], align 16               ; 7 uses
+  %i.a = alloca [28 x i8], align 16               ; 6 uses
   %i.b = alloca [32 x i8], align 16               ; 4 uses
   %i.c = alloca [32 x i8], align 16               ; 5 uses
   %0 = alloca %struct.Hmac, align 16              ; 7 uses
@@ -218,12 +218,10 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
   store <16 x i8> <i8 0, i8 119, i8 0, i8 111, i8 0, i8 108, i8 0, i8 102, i8 0, i8 83, i8 0, i8 83, i8 0, i8 76, i8 0, i8 32>, ptr %i.a, align 16, !tbaa !20
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store <8 x i8> <i8 0, i8 116, i8 0, i8 101, i8 0, i8 115, i8 0, i8 116>, ptr %1, align 16, !tbaa !20
-  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i8 0, ptr %i.i, align 8, !tbaa !20
-  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 25
-  store i8 0, ptr %i.j, align 1, !tbaa !20
+  %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  store <8 x i8> <i8 0, i8 116, i8 0, i8 101, i8 0, i8 115, i8 0, i8 116>, ptr %i.i, align 16, !tbaa !20
+  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  store i16 0, ptr %i.j, align 8
   %i.k = call i32 @wc_PKCS12_PBKDF_ex(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, i32 noundef 26, ptr noundef nonnull @test_wc_PKCS12_truncated_mac_bypass.salt, i32 noundef 8, i32 noundef 1, i32 noundef 32, i32 noundef 6, i32 noundef 3, ptr noundef null) #8 ; 2 uses
   %i.l = icmp eq i32 %i.k, 0
   br i1 %i.l, label %.critedge, label %bb.b

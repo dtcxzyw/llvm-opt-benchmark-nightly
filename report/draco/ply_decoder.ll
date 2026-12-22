@@ -205,9 +205,9 @@ bb.a:
   %i.k = alloca i64, align 8                      ; 6 uses
   %i.l = alloca i64, align 8                      ; 5 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
-  %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 5 uses
+  %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -349,11 +349,9 @@ bb.h:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
   %i.aq = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
   store ptr %i.aq, ptr %4, align 8, !tbaa !27
-  store i8 120, ptr %i.aq, align 8, !tbaa !31
   %i.ar = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 1, ptr %i.ar, align 8, !tbaa !32
-  %38 = getelementptr inbounds nuw i8, ptr %4, i64 17
-  store i8 0, ptr %38, align 1, !tbaa !31
+  store i16 120, ptr %i.aq, align 8
   %i.as = getelementptr inbounds nuw i8, ptr %2, i64 80 ; 3 uses
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !44 ; 4 uses
   %i.au = getelementptr inbounds nuw i8, ptr %2, i64 72 ; 20 uses
@@ -452,11 +450,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   store ptr %i.bo, ptr %5, align 8, !tbaa !27
-  store i8 121, ptr %i.bo, align 8, !tbaa !31
   %i.bp = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 1, ptr %i.bp, align 8, !tbaa !32
-  %39 = getelementptr inbounds nuw i8, ptr %5, i64 17
-  store i8 0, ptr %39, align 1, !tbaa !31
+  store i16 121, ptr %i.bo, align 8
   br label %bb.l
 
 bb.l:                                             ; preds = %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i.i.i.i252, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i239
@@ -541,11 +537,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #15
   %i.cj = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 3 uses
   store ptr %i.cj, ptr %6, align 8, !tbaa !27
-  store i8 122, ptr %i.cj, align 8, !tbaa !31
   %i.ck = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 1, ptr %i.ck, align 8, !tbaa !32
-  %40 = getelementptr inbounds nuw i8, ptr %6, i64 17
-  store i8 0, ptr %40, align 1, !tbaa !31
+  store i16 122, ptr %i.cj, align 8
   br label %bb.o
 
 bb.o:                                             ; preds = %_ZNKSt4lessINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclERKS5_S8_.exit.i.i.i.i289, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i276

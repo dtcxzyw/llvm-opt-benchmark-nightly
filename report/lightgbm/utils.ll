@@ -76,12 +76,12 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #3
 define void @ArrowLayoutInit(ptr nofree noundef writeonly captures(none) initializes((0, 56)) %0, i32 noundef %1) local_unnamed_addr #6 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 11 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 8 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 16 uses
   store i32 %1, ptr %i.c, align 8, !tbaa !9
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   store <4 x i32> <i32 1, i32 5, i32 0, i32 2>, ptr %0, align 8, !tbaa !9
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 6 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 2 uses
   store i32 0, ptr %i.e, align 4, !tbaa !9
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   store i64 1, ptr %i.f, align 8, !tbaa !11
@@ -130,9 +130,8 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
-  store i32 0, ptr %0, align 8, !tbaa !9
   store i32 0, ptr %i.a, align 4, !tbaa !9
-  store i32 0, ptr %i.b, align 4, !tbaa !9
+  store i64 0, ptr %0, align 8
   store i32 0, ptr %i.c, align 8, !tbaa !9
   store i64 0, ptr %i.f, align 8, !tbaa !11
   br label %bb.x
@@ -192,19 +191,17 @@ bb.n:                                             ; preds = %bb.a
   br label %bb.x
 
 bb.o:                                             ; preds = %bb.a
-  store i32 2, ptr %0, align 8, !tbaa !9
   store i32 4, ptr %i.a, align 4, !tbaa !9
   store i64 8, ptr %i.f, align 8, !tbaa !11
-  store i32 3, ptr %i.b, align 4, !tbaa !9
+  store i64 12884901890, ptr %0, align 8
   store i32 8, ptr %i.c, align 8, !tbaa !9
   store i64 32, ptr %i.g, align 8, !tbaa !11
   br label %bb.x
 
 bb.p:                                             ; preds = %bb.a
-  store i32 2, ptr %0, align 8, !tbaa !9
   store i32 4, ptr %i.a, align 4, !tbaa !9
   store i64 8, ptr %i.f, align 8, !tbaa !11
-  store i32 0, ptr %i.b, align 4, !tbaa !9
+  store i64 2, ptr %0, align 8
   store i32 0, ptr %i.c, align 8, !tbaa !9
   br label %bb.x
 
@@ -218,18 +215,16 @@ bb.q:                                             ; preds = %bb.a, %bb.a
 
 bb.r:                                             ; preds = %bb.a
   store i32 4, ptr %i.b, align 4, !tbaa !9
-  store i32 10, ptr %i.c, align 8, !tbaa !9
   store i64 64, ptr %i.g, align 8, !tbaa !11
   store i32 5, ptr %i.d, align 8, !tbaa !9
-  store i32 14, ptr %i.e, align 4, !tbaa !9
+  store i64 60129542154, ptr %i.c, align 8
   br label %bb.x
 
 bb.s:                                             ; preds = %bb.a
   store i32 4, ptr %i.b, align 4, !tbaa !9
-  store i32 10, ptr %i.c, align 8, !tbaa !9
   store i64 64, ptr %i.g, align 8, !tbaa !11
   store i32 5, ptr %i.d, align 8, !tbaa !9
-  store i32 15, ptr %i.e, align 4, !tbaa !9
+  store i64 64424509450, ptr %i.c, align 8
   br label %bb.x
 
 bb.t:                                             ; preds = %bb.a
@@ -244,19 +239,17 @@ bb.u:                                             ; preds = %bb.a
 
 bb.v:                                             ; preds = %bb.a
   store i32 8, ptr %i.b, align 4, !tbaa !9
-  store i32 8, ptr %i.c, align 8, !tbaa !9
   store i64 32, ptr %i.g, align 8, !tbaa !11
   store i32 9, ptr %i.d, align 8, !tbaa !9
-  store i32 8, ptr %i.e, align 4, !tbaa !9
+  store i64 34359738376, ptr %i.c, align 8
   store i64 32, ptr %i.h, align 8, !tbaa !11
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.a
   store i32 8, ptr %i.b, align 4, !tbaa !9
-  store i32 10, ptr %i.c, align 8, !tbaa !9
   store i64 64, ptr %i.g, align 8, !tbaa !11
   store i32 9, ptr %i.d, align 8, !tbaa !9
-  store i32 10, ptr %i.e, align 4, !tbaa !9
+  store i64 42949672970, ptr %i.c, align 8
   store i64 64, ptr %i.h, align 8, !tbaa !11
   br label %bb.x
 

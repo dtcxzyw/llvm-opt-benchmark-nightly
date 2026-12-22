@@ -204,7 +204,7 @@ define internal fastcc i32 @eval_buf(ptr noundef %0, ptr noundef %1, i64 noundef
 bb.a:
   %10 = alloca %struct.timespec, align 8          ; 5 uses
   %11 = alloca %struct.timespec, align 8          ; 5 uses
-  %12 = alloca %struct.JSValue, align 8           ; 10 uses
+  %12 = alloca %struct.JSValue, align 8           ; 9 uses
   %i.a = alloca i32, align 4                      ; 8 uses
   %i.b = alloca i32, align 4                      ; 6 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
@@ -327,9 +327,7 @@ skip_comments.exit:                               ; preds = %.outer.backedge.i, 
   %i.am = trunc i64 %i.al to i32                  ; 4 uses
   store i32 %i.am, ptr %i.b, align 4, !tbaa !41
   store i32 %.023.ph.lcssa.i, ptr %i.a, align 4, !tbaa !41
-  store i32 0, ptr %12, align 8, !tbaa !27
-  %.sroa.2116.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 4
-  store i32 0, ptr %.sroa.2116.0..sroa_idx, align 4, !tbaa !27
+  store i64 0, ptr %12, align 8
   %.sroa.3117.0..sroa_idx = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
   store i64 3, ptr %.sroa.3117.0..sroa_idx, align 8, !tbaa !43
   %i.an = trunc i32 %7 to i1                      ; 2 uses
@@ -732,8 +730,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %.sroa.46.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   br label %bb.h
 
 ._crit_edge:                                      ; preds = %bb.s, %bb.g
@@ -807,7 +804,7 @@ js_mutex_unlock.exit:                             ; preds = %js_cond_signal.exit
   %i.au = load i32, ptr %i.ad, align 8, !tbaa !65
   %.sroa.0.0.insert.ext.i = zext i32 %i.au to i64
   store i64 %.sroa.0.0.insert.ext.i, ptr %i.ac, align 16, !tbaa !27
-  store i64 0, ptr %.sroa.46.0..sroa_idx, align 8, !tbaa !43
+  store i64 0, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !43
   %i.av = load i64, ptr %i.w, align 8
   %i.aw = load i64, ptr %i.x, align 8
   %i.ax = call { i64, i64 } @JS_Call(ptr noundef nonnull %i.f, i64 %i.av, i64 %i.aw, i64 0, i64 3, i32 noundef 2, ptr noundef nonnull %1) #39 ; 2 uses
@@ -817,7 +814,7 @@ js_mutex_unlock.exit:                             ; preds = %js_cond_signal.exit
   %i.bb = load i64, ptr %.sroa.48.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.ba, i64 %i.bb) #39
   %i.bc = load i64, ptr %i.ac, align 16
-  %i.bd = load i64, ptr %.sroa.46.0..sroa_idx, align 8
+  %i.bd = load i64, ptr %.sroa.2.0..sroa_idx, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.bc, i64 %i.bd) #39
   %i.be = and i64 %i.az, 4294967295
   %i.bf = icmp eq i64 %i.be, 6
@@ -832,8 +829,7 @@ bb.r:                                             ; preds = %bb.q, %js_mutex_unl
   %i.bg = load i64, ptr %i.w, align 8
   %i.bh = load i64, ptr %i.x, align 8
   call void @JS_FreeValue(ptr noundef nonnull %i.f, i64 %i.bg, i64 %i.bh) #39
-  store i32 0, ptr %i.w, align 8, !tbaa !27
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !27
+  store i64 0, ptr %i.w, align 8
   store i64 3, ptr %i.x, align 8, !tbaa !43
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #39
   br label %bb.s

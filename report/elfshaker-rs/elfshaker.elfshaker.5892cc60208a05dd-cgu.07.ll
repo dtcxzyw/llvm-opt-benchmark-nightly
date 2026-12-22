@@ -204,7 +204,6 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 576
   store ptr null, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 696
-  store i32 -1, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 272
   store i64 -1, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 296
@@ -250,8 +249,7 @@ bb.a:
   store i64 0, ptr %0, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 536
   store i64 -1, ptr %i.t, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 700
-  store i32 0, ptr %3, align 4
+  store i64 4294967295, ptr %i.d, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 704
   store i32 0, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 128
@@ -654,7 +652,7 @@ bb.a:
   %i.i = alloca [640 x i8], align 8               ; 8 uses
   %i.j = alloca [640 x i8], align 8               ; 6 uses
   %i.k = alloca [640 x i8], align 8               ; 7 uses
-  %i.l = alloca [712 x i8], align 8               ; 54 uses
+  %i.l = alloca [712 x i8], align 8               ; 53 uses
   %i.m = alloca [712 x i8], align 8               ; 7 uses
   %i.n = alloca [712 x i8], align 8               ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
@@ -667,7 +665,6 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %i.l, i64 576
   store ptr null, ptr %i.q, align 8, !alias.scope !366
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 696
-  store i32 -1, ptr %i.r, align 8, !alias.scope !366
   %i.s = getelementptr inbounds nuw i8, ptr %i.l, i64 272
   store i64 -1, ptr %i.s, align 8, !alias.scope !366
   %i.t = getelementptr inbounds nuw i8, ptr %i.l, i64 296
@@ -713,8 +710,7 @@ bb.a:
   store i64 0, ptr %i.l, align 8, !alias.scope !366
   %i.ah = getelementptr inbounds nuw i8, ptr %i.l, i64 536
   store i64 -1, ptr %i.ah, align 8, !alias.scope !366
-  %1 = getelementptr inbounds nuw i8, ptr %i.l, i64 700
-  store i32 0, ptr %1, align 4, !alias.scope !366
+  store i64 4294967295, ptr %i.r, align 8, !alias.scope !366
   %i.ai = getelementptr inbounds nuw i8, ptr %i.l, i64 704
   store i32 0, ptr %i.ai, align 8, !alias.scope !366
   %i.aj = getelementptr inbounds nuw i8, ptr %i.l, i64 128
@@ -1117,7 +1113,7 @@ bb.a:
   %i.u = alloca [640 x i8], align 8               ; 9 uses
   %i.v = alloca [640 x i8], align 8               ; 5 uses
   %i.w = alloca [640 x i8], align 8               ; 8 uses
-  %i.x = alloca [712 x i8], align 8               ; 54 uses
+  %i.x = alloca [712 x i8], align 8               ; 53 uses
   %i.y = alloca [712 x i8], align 8               ; 7 uses
   %i.z = alloca [712 x i8], align 8               ; 7 uses
   %i.aa = alloca [712 x i8], align 8              ; 7 uses
@@ -1136,7 +1132,6 @@ bb.a:
   %i.af = getelementptr inbounds nuw i8, ptr %i.x, i64 576
   store ptr null, ptr %i.af, align 8, !alias.scope !538
   %i.ag = getelementptr inbounds nuw i8, ptr %i.x, i64 696
-  store i32 -1, ptr %i.ag, align 8, !alias.scope !538
   %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 272
   store i64 -1, ptr %i.ah, align 8, !alias.scope !538
   %i.ai = getelementptr inbounds nuw i8, ptr %i.x, i64 296
@@ -1182,8 +1177,7 @@ bb.a:
   store i64 0, ptr %i.x, align 8, !alias.scope !538
   %i.aw = getelementptr inbounds nuw i8, ptr %i.x, i64 536
   store i64 -1, ptr %i.aw, align 8, !alias.scope !538
-  %1 = getelementptr inbounds nuw i8, ptr %i.x, i64 700
-  store i32 0, ptr %1, align 4, !alias.scope !538
+  store i64 4294967295, ptr %i.ag, align 8, !alias.scope !538
   %i.ax = getelementptr inbounds nuw i8, ptr %i.x, i64 704
   store i32 0, ptr %i.ax, align 8, !alias.scope !538
   %i.ay = getelementptr inbounds nuw i8, ptr %i.x, i64 128

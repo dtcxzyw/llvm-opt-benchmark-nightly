@@ -202,9 +202,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.b, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 0, ptr %i.c, align 8, !tbaa !49
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 25
-  store i8 1, ptr %4, align 1, !tbaa !40
+  store i16 256, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %3, ptr %i.d, align 4, !tbaa !44
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -247,9 +245,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.f, align 8, !tbaa !43
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 0, ptr %i.g, align 8, !tbaa !49
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 25
-  store i8 1, ptr %3, align 1, !tbaa !40
+  store i16 256, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %i.d, ptr %i.h, align 4, !tbaa !44
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -652,9 +648,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.b, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 0, ptr %i.c, align 8, !tbaa !49
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 25 ; 2 uses
-  store i8 1, ptr %i.d, align 1, !tbaa !40
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 25
+  store i16 256, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 1, ptr %i.e, align 4, !tbaa !44
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -757,9 +752,8 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.h, align 8, !tbaa !43
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 0, ptr %i.i, align 8, !tbaa !49
-  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 25 ; 2 uses
-  store i8 1, ptr %i.j, align 1, !tbaa !40
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 25
+  store i16 256, ptr %i.i, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 %i.f, ptr %i.k, align 4, !tbaa !44
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32

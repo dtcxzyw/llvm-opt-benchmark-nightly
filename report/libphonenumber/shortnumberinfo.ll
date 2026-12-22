@@ -94,7 +94,7 @@ $_ZN4absl7debian318container_internal12raw_hash_setINS1_17FlatHashSetPolicyINSt7
 ; Function Attrs: mustprogress uwtable
 define dso_local noundef zeroext i1 @_ZN4i18n12phonenumbers22LoadCompiledInMetadataEPNS0_23PhoneMetadataCollectionE(ptr noundef %0) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = alloca i64, align 8                      ; 5 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %3 = alloca %"class.i18n::phonenumbers::MetadataBytes", align 8 ; 8 uses
@@ -187,11 +187,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #21
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.ae, ptr %1, align 8, !tbaa !27
-  store i8 10, ptr %i.ae, align 8, !tbaa !32
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.af, align 8, !tbaa !33
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %5, align 1, !tbaa !32
+  store i16 10, ptr %i.ae, align 8
   %i.ag = load ptr, ptr %i.f, align 8, !tbaa !23
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
   %i.ai = load ptr, ptr %i.ah, align 8
@@ -291,7 +289,7 @@ declare i32 @__gxx_personality_v0(...)
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr dso_local void @_ZN4i18n12phonenumbers13LoggerHandlerD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %0) unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = load ptr, ptr %0, align 8, !tbaa !25     ; 3 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.d, label %bb.b
@@ -300,11 +298,9 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #21
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.b, ptr %1, align 8, !tbaa !27
-  store i8 10, ptr %i.b, align 8, !tbaa !32
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.c, align 8, !tbaa !33
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %2, align 1, !tbaa !32
+  store i16 10, ptr %i.b, align 8
   %i.d = load ptr, ptr %i.a, align 8, !tbaa !23
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.f = load ptr, ptr %i.e, align 8
@@ -345,7 +341,7 @@ define dso_local void @_ZN4i18n12phonenumbers15ShortNumberInfoC2Ev(ptr noundef n
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 6 uses
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.c = alloca i64, align 8                      ; 5 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %3 = alloca %"class.i18n::phonenumbers::PhoneMetadataCollection", align 8 ; 9 uses
@@ -465,11 +461,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #21
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   store ptr %i.al, ptr %1, align 8, !tbaa !27
-  store i8 10, ptr %i.al, align 8, !tbaa !32
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.am, align 8, !tbaa !33
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %6, align 1, !tbaa !32
+  store i16 10, ptr %i.al, align 8
   %i.an = load ptr, ptr %i.n, align 8, !tbaa !23
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 24
   %i.ap = load ptr, ptr %i.ao, align 8

@@ -14,7 +14,7 @@ define range(i32 0, 2) i32 @BIO_hexdump(ptr noundef %0, ptr nofree noundef reado
 bb.a:
   %i.a = alloca [5 x i8], align 4                 ; 8 uses
   %i.b = alloca [10 x i8], align 1                ; 17 uses
-  %4 = alloca %struct.hexdump_ctx, align 8        ; 18 uses
+  %4 = alloca %struct.hexdump_ctx, align 8        ; 17 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #4
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.c, i8 0, i64 40, i1 false)
@@ -43,8 +43,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 7
   %i.o = getelementptr inbounds nuw i8, ptr %i.b, i64 9
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %4, i64 25
+  %i.q = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.l, %.lr.ph.i
@@ -156,7 +155,7 @@ bb.i:                                             ; preds = %bb.h
   %..i.i = select i1 %or.cond.i.i, i8 46, i8 %i.bu
   %i.bw = load i32, ptr %i.g, align 4, !tbaa !18
   %i.bx = zext i32 %i.bw to i64
-  %i.by = getelementptr inbounds nuw i8, ptr %5, i64 %i.bx
+  %i.by = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.bx
   store i8 %..i.i, ptr %i.by, align 1, !tbaa !17
   %i.bz = load i32, ptr %i.g, align 4, !tbaa !18
   %i.ca = add i32 %i.bz, 1                        ; 3 uses
@@ -168,10 +167,9 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.cd, label %bb.j, label %bb.l
 
 bb.j:                                             ; preds = %bb.i
-  store i8 124, ptr %i.f, align 8, !tbaa !17
-  store i8 10, ptr %i.q, align 1, !tbaa !17
+  store i16 2684, ptr %i.f, align 8
   %i.ce = load ptr, ptr %4, align 8, !tbaa !14
-  %i.cf = call i32 @BIO_write(ptr noundef %i.ce, ptr noundef nonnull %5, i32 noundef 18) #4
+  %i.cf = call i32 @BIO_write(ptr noundef %i.ce, ptr noundef nonnull %i.q, i32 noundef 18) #4
   %i.cg = icmp slt i32 %i.cf, 0
   br i1 %i.cg, label %hexdump_write.exit.thread, label %bb.k
 

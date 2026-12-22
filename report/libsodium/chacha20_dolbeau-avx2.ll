@@ -16,7 +16,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind ssp uwtable
 define internal noundef i32 @stream_ref(ptr noundef %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef readonly captures(none) %3) #0 {
 bb.a:
-  %4 = alloca %struct.chacha_ctx, align 16        ; 9 uses
+  %4 = alloca %struct.chacha_ctx, align 16        ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   %.not = icmp eq i64 %1, 0
   br i1 %.not, label %bb.c, label %bb.b
@@ -26,10 +26,8 @@ bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.b = load <8 x i32>, ptr %3, align 1
   store <8 x i32> %i.b, ptr %i.a, align 16
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 48
-  store i32 0, ptr %5, align 16
-  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 52
-  store i32 0, ptr %i.c, align 4
+  %i.c = getelementptr inbounds nuw i8, ptr %4, i64 48
+  store i64 0, ptr %i.c, align 16
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.e = load <2 x i32>, ptr %2, align 1
   store <2 x i32> %i.e, ptr %i.d, align 8

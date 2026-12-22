@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
   br label %_ZN5draco42MeshPredictionSchemeGeometricNormalEncoderIiNS_62PredictionSchemeNormalOctahedronCanonicalizedEncodingTransformIiEENS_24MeshPredictionSchemeDataINS_24MeshAttributeCornerTableEEEEC2EPKNS_14PointAttributeERKS2_RKS5_.exit
 
 bb.f:                                             ; preds = %bb.a
-  %i.r = tail call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #18 ; 16 uses
+  %i.r = tail call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #18 ; 15 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store ptr %3, ptr %i.s, align 8, !tbaa !85
   %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 16
@@ -219,12 +219,10 @@ bb.f:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false), !tbaa !118
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.x, ptr noundef nonnull align 8 dereferenceable(32) %5, i64 32, i1 false), !tbaa.struct !110
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5draco48MeshPredictionSchemeGeometricNormalPredictorAreaIiNS_62PredictionSchemeNormalOctahedronCanonicalizedEncodingTransformIiEENS_24MeshPredictionSchemeDataINS_24MeshAttributeCornerTableEEEEE, i64 16), ptr %i.v, align 8, !tbaa !60
-  %7 = getelementptr inbounds nuw i8, ptr %i.r, i64 128
-  store i32 1, ptr %7, align 8, !tbaa !121
-  %i.y = getelementptr inbounds nuw i8, ptr %i.r, i64 136
-  store i32 -1, ptr %i.y, align 8, !tbaa !67
-  %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 140
-  store i32 -1, ptr %i.z, align 4, !tbaa !68
+  %i.y = getelementptr inbounds nuw i8, ptr %i.r, i64 128
+  store i32 1, ptr %i.y, align 8, !tbaa !121
+  %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 136
+  store i64 -1, ptr %i.z, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 144
   store i32 -1, ptr %i.aa, align 8, !tbaa !69
   %i.ab = getelementptr inbounds nuw i8, ptr %i.r, i64 148
@@ -309,7 +307,7 @@ bb.e:                                             ; preds = %bb.a
   br label %_ZN5draco42MeshPredictionSchemeGeometricNormalEncoderIiNS_62PredictionSchemeNormalOctahedronCanonicalizedEncodingTransformIiEENS_24MeshPredictionSchemeDataINS_11CornerTableEEEEC2EPKNS_14PointAttributeERKS2_RKS5_.exit
 
 bb.f:                                             ; preds = %bb.a
-  %i.r = tail call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #18 ; 16 uses
+  %i.r = tail call noalias noundef nonnull dereferenceable(216) ptr @_Znwm(i64 noundef 216) #18 ; 15 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store ptr %3, ptr %i.s, align 8, !tbaa !85
   %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 16
@@ -323,12 +321,10 @@ bb.f:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.w, i8 0, i64 16, i1 false), !tbaa !118
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.x, ptr noundef nonnull align 8 dereferenceable(32) %5, i64 32, i1 false), !tbaa.struct !123
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVN5draco48MeshPredictionSchemeGeometricNormalPredictorAreaIiNS_62PredictionSchemeNormalOctahedronCanonicalizedEncodingTransformIiEENS_24MeshPredictionSchemeDataINS_11CornerTableEEEEE, i64 16), ptr %i.v, align 8, !tbaa !60
-  %7 = getelementptr inbounds nuw i8, ptr %i.r, i64 128
-  store i32 1, ptr %7, align 8, !tbaa !125
-  %i.y = getelementptr inbounds nuw i8, ptr %i.r, i64 136
-  store i32 -1, ptr %i.y, align 8, !tbaa !67
-  %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 140
-  store i32 -1, ptr %i.z, align 4, !tbaa !68
+  %i.y = getelementptr inbounds nuw i8, ptr %i.r, i64 128
+  store i32 1, ptr %i.y, align 8, !tbaa !125
+  %i.z = getelementptr inbounds nuw i8, ptr %i.r, i64 136
+  store i64 -1, ptr %i.z, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 144
   store i32 -1, ptr %i.aa, align 8, !tbaa !69
   %i.ab = getelementptr inbounds nuw i8, ptr %i.r, i64 148

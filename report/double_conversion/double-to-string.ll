@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %.split58, %.split57
 define noundef zeroext i1 @_ZNK17double_conversion23DoubleToStringConverter7ToFixedEdiPNS_13StringBuilderE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %0, double noundef %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #5 align 2 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
-  %i.b = alloca [161 x i8], align 16              ; 8 uses
+  %i.b = alloca [161 x i8], align 16              ; 7 uses
   %i.c = alloca i32, align 4                      ; 7 uses
   %i.d = bitcast double %1 to i64                 ; 2 uses
   %i.e = and i64 %i.d, 9218868437227405312
@@ -278,9 +278,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ai, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store i8 48, ptr %i.b, align 16, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 0, ptr %4, align 1, !tbaa !19
+  store i16 48, ptr %i.b, align 16
   store i32 1, ptr %i.c, align 4, !tbaa !14
   store i32 1, ptr %i.a, align 4, !tbaa !14
   br label %_ZN17double_conversion23DoubleToStringConverter13DoubleToAsciiEdNS0_8DtoaModeEiPciPbPiS4_.exit
@@ -337,7 +335,7 @@ _ZNK17double_conversion23DoubleToStringConverter19HandleSpecialValuesEdPNS_13Str
 define noundef zeroext i1 @_ZNK17double_conversion23DoubleToStringConverter13ToExponentialEdiPNS_13StringBuilderE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %0, double noundef %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #5 align 2 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 9 uses
-  %i.b = alloca [122 x i8], align 16              ; 14 uses
+  %i.b = alloca [122 x i8], align 16              ; 12 uses
   %i.c = alloca i32, align 4                      ; 12 uses
   %i.d = bitcast double %1 to i64                 ; 2 uses
   %i.e = and i64 %i.d, 9218868437227405312
@@ -414,9 +412,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %i.ai, label %bb.j, label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  store i8 48, ptr %i.b, align 16, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 0, ptr %4, align 1, !tbaa !19
+  store i16 48, ptr %i.b, align 16
   store i32 1, ptr %i.c, align 4, !tbaa !14
   store i32 1, ptr %i.a, align 4, !tbaa !14
   br label %_ZN17double_conversion23DoubleToStringConverter13DoubleToAsciiEdNS0_8DtoaModeEiPciPbPiS4_.exit
@@ -440,9 +436,7 @@ bb.l:                                             ; preds = %bb.h
   br i1 %i.ao, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  store i8 48, ptr %i.b, align 16, !tbaa !19
-  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 0, ptr %5, align 1, !tbaa !19
+  store i16 48, ptr %i.b, align 16
   store i32 1, ptr %i.a, align 4, !tbaa !14
   br label %_ZN17double_conversion23DoubleToStringConverter13DoubleToAsciiEdNS0_8DtoaModeEiPciPbPiS4_.exit31
 
@@ -522,7 +516,7 @@ _ZNK17double_conversion23DoubleToStringConverter19HandleSpecialValuesEdPNS_13Str
 define noundef zeroext i1 @_ZNK17double_conversion23DoubleToStringConverter11ToPrecisionEdiPNS_13StringBuilderE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(48) %0, double noundef %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #5 align 2 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 6 uses
-  %i.b = alloca [121 x i8], align 16              ; 12 uses
+  %i.b = alloca [121 x i8], align 16              ; 11 uses
   %i.c = alloca i32, align 4                      ; 11 uses
   %i.d = bitcast double %1 to i64                 ; 2 uses
   %i.e = and i64 %i.d, 9218868437227405312
@@ -595,9 +589,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.ah, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  store i8 48, ptr %i.b, align 16, !tbaa !19
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i8 0, ptr %4, align 1, !tbaa !19
+  store i16 48, ptr %i.b, align 16
   store i32 1, ptr %i.c, align 4, !tbaa !14
   store i32 1, ptr %i.a, align 4, !tbaa !14
   br label %_ZN17double_conversion23DoubleToStringConverter13DoubleToAsciiEdNS0_8DtoaModeEiPciPbPiS4_.exit

@@ -202,8 +202,7 @@ sub_1:                                            ; preds = %sub_0
   br i1 %or.cond, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %.tail
-  store i8 45, ptr @get_outfilename.buffer, align 16, !tbaa !11
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @get_outfilename.buffer, i64 1), align 1, !tbaa !11
+  store i16 45, ptr @get_outfilename.buffer, align 16
   br label %bb.i
 
 bb.c:                                             ; preds = %.tail
@@ -504,10 +503,9 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.z
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #18
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8, !tbaa !144
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 44), align 4, !tbaa !145
+  store i64 0, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8
   %i.ae = call double @strtod(ptr noundef nonnull %2, ptr noundef nonnull %i.c) #18
-  store double %i.ae, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 48), align 8, !tbaa !146
+  store double %i.ae, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 48), align 8, !tbaa !144
   %.promoted = load ptr, ptr %i.c, align 8, !tbaa !29
   br label %bb.ab
 
@@ -524,19 +522,19 @@ bb.ab:                                            ; preds = %bb.aj, %bb.aa
   ]
 
 bb.ac:                                            ; preds = %bb.ab
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 36), align 4, !tbaa !147
+  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 36), align 4, !tbaa !145
   br label %bb.aj
 
 bb.ad:                                            ; preds = %bb.ab
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 36), align 4, !tbaa !147
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 36), align 4, !tbaa !145
   br label %bb.aj
 
 bb.ae:                                            ; preds = %bb.ab
-  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8, !tbaa !144
+  store i32 1, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8, !tbaa !146
   br label %bb.aj
 
 bb.af:                                            ; preds = %bb.ab
-  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8, !tbaa !144
+  store i32 2, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 40), align 8, !tbaa !146
   br label %bb.aj
 
 bb.ag:                                            ; preds = %bb.ab
@@ -549,7 +547,7 @@ bb.ag:                                            ; preds = %bb.ab
 bb.ah:                                            ; preds = %bb.ag
   %narrow = add nsw i8 %i.ai, -48
   %i.ak = zext nneg i8 %narrow to i32
-  store i32 %i.ak, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 44), align 4, !tbaa !145
+  store i32 %i.ak, ptr getelementptr inbounds nuw (i8, ptr @option_values, i64 44), align 4, !tbaa !147
   br label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ab, %bb.ag
@@ -952,10 +950,10 @@ attributes #22 = { cold noreturn nounwind }
 !141 = distinct !{null}
 !142 = distinct !{null}
 !143 = !{!21, !6, i64 32}
-!144 = !{!21, !6, i64 40}
-!145 = !{!21, !6, i64 44}
-!146 = !{!21, !12, i64 48}
-!147 = !{!21, !6, i64 36}
+!144 = !{!21, !12, i64 48}
+!145 = !{!21, !6, i64 36}
+!146 = !{!21, !6, i64 40}
+!147 = !{!21, !6, i64 44}
 !148 = !{!21, !6, i64 172}
 !149 = !{!21, !6, i64 168}
 !150 = !{!21, !6, i64 6308}

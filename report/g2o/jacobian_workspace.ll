@@ -23,31 +23,29 @@ define void @_ZN3g2o17JacobianWorkspaceC2Ev(ptr nofree noundef nonnull writeonly
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !11
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 -1, ptr %i.a, align 8, !tbaa !17
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 -1, ptr %1, align 4, !tbaa !18
+  store i64 -1, ptr %i.a, align 8
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
 define void @_ZN3g2o17JacobianWorkspaceD2Ev(ptr nofree noundef nonnull readonly align 8 captures(none) dead_on_return(32) dereferenceable(32) %0) unnamed_addr #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !19     ; 3 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !13     ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !20   ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !14   ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.a, %i.c
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.a, %.lr.ph.i.i.i
   %.05.i.i.i = phi ptr [ %i.e, %.lr.ph.i.i.i ], [ %i.a, %bb.a ] ; 2 uses
-  %i.d = load ptr, ptr %.05.i.i.i, align 8, !tbaa !24
+  %i.d = load ptr, ptr %.05.i.i.i, align 8, !tbaa !18
   tail call void @free(ptr noundef %i.d) #19
   %i.e = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.e, %i.c
   br i1 %.not.i.i.i, label %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i: ; preds = %.lr.ph.i.i.i
-  %.pr.i = load ptr, ptr %0, align 8, !tbaa !19
+  %.pr.i = load ptr, ptr %0, align 8, !tbaa !13
   br label %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exitthread-pre-split.i, %bb.a
@@ -57,7 +55,7 @@ _ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !26
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !20
   %i.i = ptrtoint ptr %i.h to i64
   %i.j = ptrtoint ptr %i.f to i64
   %i.k = sub i64 %i.i, %i.j
@@ -72,21 +70,21 @@ _ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EED2Ev.exit: ; preds 
 define noundef zeroext i1 @_ZN3g2o17JacobianWorkspace8allocateEv(ptr noundef nonnull align 8 dereferenceable(32) %0) local_unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !17   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !25   ; 2 uses
   %i.c = icmp slt i32 %i.b, 1
   br i1 %i.c, label %.loopexit, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
-  %i.e = load i32, ptr %i.d, align 4, !tbaa !18
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !26
   %i.f = icmp slt i32 %i.e, 1
   br i1 %i.f, label %.loopexit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.g = zext nneg i32 %i.b to i64                ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !20   ; 5 uses
-  %i.j = load ptr, ptr %0, align 8, !tbaa !19     ; 2 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !14   ; 5 uses
+  %i.j = load ptr, ptr %0, align 8, !tbaa !13     ; 2 uses
   %i.k = ptrtoint ptr %i.i to i64
   %i.l = ptrtoint ptr %i.j to i64
   %i.m = sub i64 %i.k, %i.l
@@ -111,14 +109,14 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.f, %.lr.ph.i.i.i.i
   %.05.i.i.i.i = phi ptr [ %i.t, %.lr.ph.i.i.i.i ], [ %i.r, %bb.f ] ; 2 uses
-  %i.s = load ptr, ptr %.05.i.i.i.i, align 8, !tbaa !24
+  %i.s = load ptr, ptr %.05.i.i.i.i, align 8, !tbaa !18
   tail call void @free(ptr noundef %i.s) #19
   %i.t = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i.i = icmp eq ptr %i.t, %i.i
   br i1 %.not.i.i.i.i, label %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !0
 
 _ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i.i: ; preds = %.lr.ph.i.i.i.i
-  store ptr %i.r, ptr %i.h, align 8, !tbaa !20
+  store ptr %i.r, ptr %i.h, align 8, !tbaa !14
   br label %_ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit
 
 _ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit: ; preds = %bb.d, %bb.e, %bb.f, %_ZSt8_DestroyIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_EvT_S4_RSaIT0_E.exit.i.i
@@ -129,7 +127,7 @@ _ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit: ; p
 
 .lr.ph:                                           ; preds = %_ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit, %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit
   %.sroa.04.09 = phi ptr [ %i.ai, %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit ], [ %i.v, %_ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit ] ; 5 uses
-  %i.w = load i32, ptr %i.d, align 4, !tbaa !18   ; 3 uses
+  %i.w = load i32, ptr %i.d, align 4, !tbaa !26   ; 3 uses
   %i.x = sext i32 %i.w to i64                     ; 4 uses
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.04.09, i64 8 ; 2 uses
   %i.z = load i64, ptr %i.y, align 8, !tbaa !27
@@ -137,7 +135,7 @@ _ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE6resizeEm.exit: ; p
   br i1 %.not.i.i3, label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit, label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph
-  %i.aa = load ptr, ptr %.sroa.04.09, align 8, !tbaa !24
+  %i.aa = load ptr, ptr %.sroa.04.09, align 8, !tbaa !18
   tail call void @free(ptr noundef %i.aa) #19
   %i.ab = icmp sgt i32 %i.w, 0
   br i1 %i.ab, label %bb.h, label %.sink.split.i.i
@@ -156,7 +154,7 @@ bb.i:                                             ; preds = %bb.h
 
 .sink.split.i.i:                                  ; preds = %bb.h, %bb.g
   %.sink.i.i = phi ptr [ %i.ad, %bb.h ], [ null, %bb.g ]
-  store ptr %.sink.i.i, ptr %.sroa.04.09, align 8, !tbaa !24
+  store ptr %.sink.i.i, ptr %.sroa.04.09, align 8, !tbaa !18
   br label %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit
 
 _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit: ; preds = %.lr.ph, %.sink.split.i.i
@@ -165,7 +163,7 @@ _ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit: 
   br i1 %i.ag, label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit, label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE11setConstantERKd.exit.loopexit.i
 
 _ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE11setConstantERKd.exit.loopexit.i: ; preds = %_ZN5Eigen15PlainObjectBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE6resizeEl.exit
-  %i.ah = load ptr, ptr %.sroa.04.09, align 8, !tbaa !24
+  %i.ah = load ptr, ptr %.sroa.04.09, align 8, !tbaa !18
   %.idx.i.i.i.i.i.i.i.i.i.i.i = shl nuw nsw i64 %i.x, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.ah, i8 0, i64 %.idx.i.i.i.i.i.i.i.i.i.i.i, i1 false), !tbaa !29
   br label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit
@@ -201,7 +199,7 @@ bb.a:
   br i1 %i.f, label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit, label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE11setConstantERKd.exit.loopexit.i
 
 _ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE11setConstantERKd.exit.loopexit.i: ; preds = %.lr.ph
-  %i.g = load ptr, ptr %.sroa.04.08, align 8, !tbaa !24
+  %i.g = load ptr, ptr %.sroa.04.08, align 8, !tbaa !18
   %.idx.i.i.i.i.i.i.i.i.i.i.i = shl nuw nsw i64 %i.e, 3
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.g, i8 0, i64 %.idx.i.i.i.i.i.i.i.i.i.i.i, i1 false), !tbaa !29
   br label %_ZN5Eigen9DenseBaseINS_6MatrixIdLin1ELi1ELi0ELin1ELi1EEEE7setZeroEv.exit
@@ -219,9 +217,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 -1, ptr %i.a, align 8, !tbaa !17
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 -1, ptr %3, align 4, !tbaa !18
+  store i64 -1, ptr %i.a, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -309,9 +305,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i32 -1, ptr %i.a, align 8, !tbaa !17
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 -1, ptr %3, align 4, !tbaa !18
+  store i64 -1, ptr %i.a, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -382,10 +376,10 @@ bb.a:
   %i.b = select i1 %3, i32 -1, i32 %.pre
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
   %.sroa.speculated4 = tail call i32 @llvm.smax.i32(i32 %1, i32 %i.b)
-  store i32 %.sroa.speculated4, ptr %i.c, align 8, !tbaa !17
+  store i32 %.sroa.speculated4, ptr %i.c, align 8, !tbaa !25
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 28
   %.sroa.speculated = tail call i32 @llvm.smax.i32(i32 %2, i32 %i.a)
-  store i32 %.sroa.speculated, ptr %i.d, align 4, !tbaa !18
+  store i32 %.sroa.speculated, ptr %i.d, align 4, !tbaa !26
   ret void
 }
 
@@ -405,14 +399,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !20   ; 5 uses
-  %i.c = load ptr, ptr %0, align 8, !tbaa !19     ; 5 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !14   ; 5 uses
+  %i.c = load ptr, ptr %0, align 8, !tbaa !13     ; 5 uses
   %i.d = ptrtoint ptr %i.b to i64                 ; 2 uses
   %i.e = ptrtoint ptr %i.c to i64                 ; 2 uses
   %i.f = sub i64 %i.d, %i.e                       ; 2 uses
   %i.g = ashr exact i64 %i.f, 4                   ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !26
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !20
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = sub i64 %i.j, %i.d
   %i.l = ashr exact i64 %i.k, 4                   ; 2 uses
@@ -428,7 +422,7 @@ _ZSt27__uninitialized_default_n_aIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEEmS2_E
   %i.p = shl nuw nsw i64 %1, 4                    ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr align 8 %i.b, i8 0, i64 %i.p, i1 false), !tbaa !92
   %scevgep.i.i.i = getelementptr i8, ptr %i.b, i64 %i.p
-  store ptr %scevgep.i.i.i, ptr %i.a, align 8, !tbaa !20
+  store ptr %scevgep.i.i.i, ptr %i.a, align 8, !tbaa !14
   br label %bb.f
 
 bb.c:                                             ; preds = %bb.b
@@ -457,7 +451,7 @@ _ZNKSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE12_M_check_lenEmPK
   tail call void @llvm.experimental.noalias.scope.decl(metadata !93)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !94)
   %i.x = load ptr, ptr %.0911.i.i.i, align 8, !tbaa !95, !alias.scope !94
-  store ptr %i.x, ptr %.012.i.i.i, align 8, !tbaa !24, !alias.scope !93
+  store ptr %i.x, ptr %.012.i.i.i, align 8, !tbaa !18, !alias.scope !93
   %i.y = getelementptr inbounds nuw i8, ptr %.012.i.i.i, i64 8
   %i.z = getelementptr inbounds nuw i8, ptr %.0911.i.i.i, i64 8
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !96, !alias.scope !94
@@ -473,18 +467,18 @@ _ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE11_S_relocateEPS2_S
   br i1 %.not.i36, label %_ZNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE13_M_deallocateEPS2_m.exit37, label %bb.e
 
 bb.e:                                             ; preds = %_ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit
-  %i.ad = load ptr, ptr %i.h, align 8, !tbaa !26
+  %i.ad = load ptr, ptr %i.h, align 8, !tbaa !20
   %i.ae = ptrtoint ptr %i.ad to i64
   %i.af = sub i64 %i.ae, %i.e
   tail call void @_ZdlPvm(ptr noundef nonnull %i.c, i64 noundef %i.af) #20
   br label %_ZNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE13_M_deallocateEPS2_m.exit37
 
 _ZNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE13_M_deallocateEPS2_m.exit37: ; preds = %_ZNSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE11_S_relocateEPS2_S5_S5_RS3_.exit, %bb.e
-  store ptr %i.u, ptr %0, align 8, !tbaa !19
+  store ptr %i.u, ptr %0, align 8, !tbaa !13
   %i.ag = getelementptr inbounds nuw [16 x i8], ptr %i.v, i64 %1
-  store ptr %i.ag, ptr %i.a, align 8, !tbaa !20
+  store ptr %i.ag, ptr %i.a, align 8, !tbaa !14
   %i.ah = getelementptr inbounds nuw [16 x i8], ptr %i.u, i64 %i.s
-  store ptr %i.ah, ptr %i.h, align 8, !tbaa !26
+  store ptr %i.ah, ptr %i.h, align 8, !tbaa !20
   br label %bb.f
 
 bb.f:                                             ; preds = %_ZSt27__uninitialized_default_n_aIPN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEEmS2_ET_S4_T0_RSaIT1_E.exit, %_ZNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE13_M_deallocateEPS2_m.exit37, %bb.a
@@ -562,7 +556,7 @@ attributes #24 = { builtin allocsize(0) }
 !llvm.ident = !{!3}
 !llvm.errno.tbaa = !{!8}
 
-!0 = distinct !{!0, !25}
+!0 = distinct !{!0, !19}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"uwtable", i32 2}
 !3 = !{!"Ubuntu clang version 24.0.0 (++20260802081851+e18c3ea02484-1~exp1~20260802082001.1761)"}
@@ -575,21 +569,21 @@ attributes #24 = { builtin allocsize(0) }
 !10 = !{!"p1 _ZTSN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEE", !9, i64 0}
 !11 = !{!10, !10, i64 0}
 !12 = !{!"_ZTSNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE17_Vector_impl_dataE", !10, i64 0, !10, i64 8, !10, i64 16}
-!13 = !{!"_ZTSNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE12_Vector_implE", !12, i64 0}
-!14 = !{!"_ZTSSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE", !13, i64 0}
-!15 = !{!"_ZTSSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE", !14, i64 0}
-!16 = !{!"_ZTSN3g2o17JacobianWorkspaceE", !15, i64 0, !6, i64 24, !6, i64 28}
-!17 = !{!16, !6, i64 24}
-!18 = !{!16, !6, i64 28}
-!19 = !{!12, !10, i64 0}
-!20 = !{!12, !10, i64 8}
-!21 = !{!"p1 double", !9, i64 0}
-!22 = !{!"long", !5, i64 0}
-!23 = !{!"_ZTSN5Eigen12DenseStorageIdLin1ELin1ELi1ELi0EEE", !21, i64 0, !22, i64 8}
-!24 = !{!23, !21, i64 0}
-!25 = !{!"llvm.loop.mustprogress"}
-!26 = !{!12, !10, i64 16}
-!27 = !{!23, !22, i64 8}
+!13 = !{!12, !10, i64 0}
+!14 = !{!12, !10, i64 8}
+!15 = !{!"p1 double", !9, i64 0}
+!16 = !{!"long", !5, i64 0}
+!17 = !{!"_ZTSN5Eigen12DenseStorageIdLin1ELin1ELi1ELi0EEE", !15, i64 0, !16, i64 8}
+!18 = !{!17, !15, i64 0}
+!19 = !{!"llvm.loop.mustprogress"}
+!20 = !{!12, !10, i64 16}
+!21 = !{!"_ZTSNSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE12_Vector_implE", !12, i64 0}
+!22 = !{!"_ZTSSt12_Vector_baseIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE", !21, i64 0}
+!23 = !{!"_ZTSSt6vectorIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEESaIS2_EE", !22, i64 0}
+!24 = !{!"_ZTSN3g2o17JacobianWorkspaceE", !23, i64 0, !6, i64 24, !6, i64 28}
+!25 = !{!24, !6, i64 24}
+!26 = !{!24, !6, i64 28}
+!27 = !{!17, !16, i64 8}
 !28 = !{!"double", !5, i64 0}
 !29 = !{!28, !28, i64 0}
 !30 = !{!"_ZTSN3g2o10HyperGraph17HyperGraphElementE"}
@@ -631,7 +625,7 @@ attributes #24 = { builtin allocsize(0) }
 !66 = !{!"_ZTSSt14_Rb_tree_color", !5, i64 0}
 !67 = !{!"p1 _ZTSSt18_Rb_tree_node_base", !9, i64 0}
 !68 = !{!"_ZTSSt18_Rb_tree_node_base", !66, i64 0, !67, i64 8, !67, i64 16, !67, i64 24}
-!69 = !{!"_ZTSSt15_Rb_tree_header", !68, i64 0, !22, i64 32}
+!69 = !{!"_ZTSSt15_Rb_tree_header", !68, i64 0, !16, i64 32}
 !70 = !{!"_ZTSNSt8_Rb_treeIPN3g2o10HyperGraph4EdgeES3_St9_IdentityIS3_ESt4lessIS3_ESaIS3_EE13_Rb_tree_implIS7_Lb1EEE", !65, i64 0, !69, i64 8}
 !71 = !{!"_ZTSSt8_Rb_treeIPN3g2o10HyperGraph4EdgeES3_St9_IdentityIS3_ESt4lessIS3_ESaIS3_EE", !70, i64 0}
 !72 = !{!"_ZTSSt3setIPN3g2o10HyperGraph4EdgeESt4lessIS3_ESaIS3_EE", !71, i64 0}
@@ -643,20 +637,20 @@ attributes #24 = { builtin allocsize(0) }
 !78 = !{!"_ZTSN3g2o16OptimizableGraph6VertexE", !73, i64 0, !39, i64 64, !74, i64 80, !38, i64 88, !6, i64 96, !75, i64 100, !75, i64 101, !6, i64 104, !6, i64 108, !76, i64 112, !77, i64 120}
 !79 = !{!78, !6, i64 104}
 !80 = !{!6, !6, i64 0}
-!81 = distinct !{!81, !25}
+!81 = distinct !{!81, !19}
 !82 = !{!"vtable pointer", !4, i64 0}
 !83 = !{!82, !82, i64 0}
-!84 = distinct !{!84, !25}
+!84 = distinct !{!84, !19}
 !85 = !{!69, !67, i64 16}
 !86 = !{!"p1 _ZTSN3g2o10HyperGraph4EdgeE", !9, i64 0}
 !87 = !{!86, !86, i64 0}
 !88 = distinct !{!88, i1 true, !"_ZSt19__relocate_object_aIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_SaIS2_EEvPT_PT0_RT1_"}
 !89 = distinct !{!89, !88, !"_ZSt19__relocate_object_aIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_SaIS2_EEvPT_PT0_RT1_: argument 0"}
 !90 = distinct !{!90, !88, !"_ZSt19__relocate_object_aIN5Eigen6MatrixIdLin1ELi1ELi0ELin1ELi1EEES2_SaIS2_EEvPT_PT0_RT1_: argument 1"}
-!91 = distinct !{!91, !25}
+!91 = distinct !{!91, !19}
 !92 = !{!5, !5, i64 0}
 !93 = !{!89}
 !94 = !{!90}
-!95 = !{!21, !21, i64 0}
-!96 = !{!22, !22, i64 0}
+!95 = !{!15, !15, i64 0}
+!96 = !{!16, !16, i64 0}
 end_hunk_0

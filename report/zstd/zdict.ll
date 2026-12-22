@@ -205,7 +205,7 @@ declare noundef i32 @fflush(ptr noundef captures(none)) local_unnamed_addr #8
 ; Function Attrs: nounwind uwtable
 define internal fastcc i64 @ZDICT_analyzeEntropy(ptr noundef %0, i64 noundef %1, i32 noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(none) %4, i32 noundef %5, ptr noundef %6, i64 noundef %7, i32 noundef %8) unnamed_addr #1 {
 bb.a:
-  %i.a = alloca [256 x i32], align 16             ; 145 uses
+  %i.a = alloca [256 x i32], align 16             ; 142 uses
   %i.b = alloca [257 x i64], align 16             ; 5 uses
   %i.c = alloca [31 x i32], align 16              ; 13 uses
   %i.d = alloca [31 x i16], align 16              ; 4 uses
@@ -608,22 +608,16 @@ vector.body377:                                   ; preds = %bb.r, %bb.q
   %i.oq = getelementptr inbounds nuw i8, ptr %i.a, i64 996
   store i32 2, ptr %i.oq, align 4, !tbaa !8
   %i.or = getelementptr inbounds nuw i8, ptr %i.a, i64 1000
-  store i32 2, ptr %i.or, align 8, !tbaa !8
-  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 1004
-  store i32 2, ptr %10, align 4, !tbaa !8
+  store i64 8589934594, ptr %i.or, align 8
   %i.os = getelementptr inbounds nuw i8, ptr %i.a, i64 1008
-  store i32 2, ptr %i.os, align 16, !tbaa !8
-  %11 = getelementptr inbounds nuw i8, ptr %i.a, i64 1012
-  store i32 2, ptr %11, align 4, !tbaa !8
+  store i64 8589934594, ptr %i.os, align 16
   %i.ot = getelementptr inbounds nuw i8, ptr %i.a, i64 1016
   store i32 2, ptr %i.ot, align 8, !tbaa !8
-  %12 = getelementptr inbounds nuw i8, ptr %i.a, i64 1020
-  store i32 2, ptr %12, align 4, !tbaa !8
   store i32 4, ptr %i.a, align 16, !tbaa !8
   %i.ou = getelementptr inbounds nuw i8, ptr %i.a, i64 1012
   store i32 1, ptr %i.ou, align 4, !tbaa !8
   %i.ov = getelementptr inbounds nuw i8, ptr %i.a, i64 1016
-  store i32 1, ptr %i.ov, align 8, !tbaa !8
+  store i64 8589934593, ptr %i.ov, align 8
   %i.ow = call i64 @HUF_buildCTable_wksp(ptr noundef nonnull %i.b, ptr noundef nonnull %i.a, i32 noundef 255, i32 noundef 11, ptr noundef nonnull %i.j, i64 noundef 4864) #16
   br label %.preheader.preheader
 

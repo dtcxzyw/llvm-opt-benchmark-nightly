@@ -205,7 +205,7 @@ bb.a:
   %105 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
   %106 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %107 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %108 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 10 uses
+  %108 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 9 uses
   %109 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %110 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %111 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -222,10 +222,10 @@ bb.a:
   %i.b = alloca ptr, align 8                      ; 5 uses
   %121 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %122 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %123 = alloca %"class.Catch::BinaryExpr", align 8 ; 10 uses
+  %123 = alloca %"class.Catch::BinaryExpr", align 8 ; 9 uses
   %124 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %125 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %126 = alloca %"class.Catch::BinaryExpr", align 8 ; 10 uses
+  %126 = alloca %"class.Catch::BinaryExpr", align 8 ; 9 uses
   %127 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %128 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %129 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -264,7 +264,7 @@ bb.a:
   %160 = alloca %"class.Catch::StringRef", align 8 ; 3 uses
   %161 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %162 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %163 = alloca %"class.Catch::BinaryExpr", align 8 ; 10 uses
+  %163 = alloca %"class.Catch::BinaryExpr", align 8 ; 9 uses
   %164 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %165 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %166 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -273,7 +273,7 @@ bb.a:
   %169 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
   %170 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %171 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %172 = alloca %"class.Catch::BinaryExpr", align 8 ; 10 uses
+  %172 = alloca %"class.Catch::BinaryExpr", align 8 ; 9 uses
   %173 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %174 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %175 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -282,7 +282,7 @@ bb.a:
   %178 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
   %179 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %180 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %181 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 10 uses
+  %181 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 9 uses
   %182 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %183 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %184 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -291,10 +291,10 @@ bb.a:
   %187 = alloca %"class.Catch::StringRef", align 8 ; 3 uses
   %188 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %189 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %190 = alloca %"class.Catch::BinaryExpr", align 8 ; 10 uses
+  %190 = alloca %"class.Catch::BinaryExpr", align 8 ; 9 uses
   %191 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %192 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %193 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 10 uses
+  %193 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 9 uses
   %194 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %195 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %196 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -305,7 +305,7 @@ bb.a:
   %i.f = alloca ptr, align 8                      ; 4 uses
   %200 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %201 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
-  %202 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 10 uses
+  %202 = alloca %"class.Catch::BinaryExpr.5", align 8 ; 9 uses
   %203 = alloca %"class.Catch::AssertionHandler", align 8 ; 8 uses
   %204 = alloca %"struct.Catch::SourceLineInfo", align 8 ; 5 uses
   %205 = alloca %"class.Catch::BinaryExpr.0", align 8 ; 10 uses
@@ -708,10 +708,8 @@ _ZN12rcVectorBaseI11IncrementorL11rcAllocHint1EE11resize_implElPKS0_.exit616: ; 
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %106, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %107, ptr nonnull @.str.27, i64 28, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %107) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %108) #14
-  %227 = getelementptr inbounds nuw i8, ptr %108, i64 8
-  store i8 1, ptr %227, align 8, !tbaa !51, !alias.scope !1229
-  %i.zv = getelementptr inbounds nuw i8, ptr %108, i64 9
-  store i8 1, ptr %i.zv, align 1, !tbaa !52, !alias.scope !1229
+  %i.zv = getelementptr inbounds nuw i8, ptr %108, i64 8
+  store i16 257, ptr %i.zv, align 8, !alias.scope !1229
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIllEE, i64 16), ptr %108, align 8, !tbaa !54, !alias.scope !1229
   %i.zw = getelementptr inbounds nuw i8, ptr %108, i64 16
   store i64 200, ptr %i.zw, align 8, !tbaa !1231, !alias.scope !1229
@@ -914,10 +912,8 @@ bb.be:                                            ; preds = %_ZN12rcVectorBaseI1
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %121, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %122, ptr nonnull @.str.29, i64 13, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %122) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %123) #14
-  %228 = getelementptr inbounds nuw i8, ptr %123, i64 8
-  store i8 1, ptr %228, align 8, !tbaa !51, !alias.scope !1236
-  %i.aco = getelementptr inbounds nuw i8, ptr %123, i64 9
-  store i8 1, ptr %i.aco, align 1, !tbaa !52, !alias.scope !1236
+  %i.aco = getelementptr inbounds nuw i8, ptr %123, i64 8
+  store i16 257, ptr %i.aco, align 8, !alias.scope !1236
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIliEE, i64 16), ptr %123, align 8, !tbaa !54, !alias.scope !1236
   %i.acp = getelementptr inbounds nuw i8, ptr %123, i64 16
   store i64 0, ptr %i.acp, align 8, !tbaa !1195, !alias.scope !1236
@@ -954,10 +950,8 @@ _ZN5Catch16AssertionHandlerD2Ev.exit375:          ; preds = %.lr.ph.preheader.i2
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %124, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %125, ptr nonnull @.str.30, i64 14, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %125) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %126) #14
-  %229 = getelementptr inbounds nuw i8, ptr %126, i64 8
-  store i8 1, ptr %229, align 8, !tbaa !51, !alias.scope !1237
-  %i.adb = getelementptr inbounds nuw i8, ptr %126, i64 9
-  store i8 1, ptr %i.adb, align 1, !tbaa !52, !alias.scope !1237
+  %i.adb = getelementptr inbounds nuw i8, ptr %126, i64 8
+  store i16 257, ptr %i.adb, align 8, !alias.scope !1237
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIliEE, i64 16), ptr %126, align 8, !tbaa !54, !alias.scope !1237
   %i.adc = getelementptr inbounds nuw i8, ptr %126, i64 16
   store i64 10, ptr %i.adc, align 8, !tbaa !1195, !alias.scope !1237
@@ -1360,10 +1354,8 @@ bb.bs:                                            ; preds = %_ZN5Catch16Assertio
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %161, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %162, ptr nonnull @.str.41, i64 13, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %162) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %163) #14
-  %230 = getelementptr inbounds nuw i8, ptr %163, i64 8
-  store i8 1, ptr %230, align 8, !tbaa !51, !alias.scope !1247
-  %i.ako = getelementptr inbounds nuw i8, ptr %163, i64 9
-  store i8 1, ptr %i.ako, align 1, !tbaa !52, !alias.scope !1247
+  %i.ako = getelementptr inbounds nuw i8, ptr %163, i64 8
+  store i16 257, ptr %i.ako, align 8, !alias.scope !1247
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIliEE, i64 16), ptr %163, align 8, !tbaa !54, !alias.scope !1247
   %i.akp = getelementptr inbounds nuw i8, ptr %163, i64 16
   store i64 5, ptr %i.akp, align 8, !tbaa !1195, !alias.scope !1247
@@ -1508,10 +1500,8 @@ bb.bv:                                            ; preds = %_ZN5Catch16Assertio
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %170, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %171, ptr nonnull @.str.44, i64 14, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %171) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %172) #14
-  %231 = getelementptr inbounds nuw i8, ptr %172, i64 8
-  store i8 1, ptr %231, align 8, !tbaa !51, !alias.scope !1250
-  %i.amk = getelementptr inbounds nuw i8, ptr %172, i64 9
-  store i8 1, ptr %i.amk, align 1, !tbaa !52, !alias.scope !1250
+  %i.amk = getelementptr inbounds nuw i8, ptr %172, i64 8
+  store i16 257, ptr %i.amk, align 8, !alias.scope !1250
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIliEE, i64 16), ptr %172, align 8, !tbaa !54, !alias.scope !1250
   %i.aml = getelementptr inbounds nuw i8, ptr %172, i64 16
   store i64 15, ptr %i.aml, align 8, !tbaa !1195, !alias.scope !1250
@@ -1687,10 +1677,8 @@ _ZN12rcVectorBaseIiL11rcAllocHint1EE7reserveEl.exit.i: ; preds = %.loopexit.i.i,
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %179, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %180, ptr nonnull @.str.47, i64 20, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %180) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %181) #14
-  %232 = getelementptr inbounds nuw i8, ptr %181, i64 8
-  store i8 1, ptr %232, align 8, !tbaa !51, !alias.scope !1253
-  %i.apj = getelementptr inbounds nuw i8, ptr %181, i64 9
-  store i8 1, ptr %i.apj, align 1, !tbaa !52, !alias.scope !1253
+  %i.apj = getelementptr inbounds nuw i8, ptr %181, i64 8
+  store i16 257, ptr %i.apj, align 8, !alias.scope !1253
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIllEE, i64 16), ptr %181, align 8, !tbaa !54, !alias.scope !1253
   %i.apk = getelementptr inbounds nuw i8, ptr %181, i64 16
   store i64 15, ptr %i.apk, align 8, !tbaa !1231, !alias.scope !1253
@@ -1846,10 +1834,8 @@ _ZN12rcVectorBaseIiL11rcAllocHint1EE7reserveEl.exit.i.i.i: ; preds = %.loopexit.
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %188, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %189, ptr nonnull @.str.50, i64 14, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %189) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %190) #14
-  %233 = getelementptr inbounds nuw i8, ptr %190, i64 8
-  store i8 1, ptr %233, align 8, !tbaa !51, !alias.scope !1255
-  %i.aro = getelementptr inbounds nuw i8, ptr %190, i64 9
-  store i8 1, ptr %i.aro, align 1, !tbaa !52, !alias.scope !1255
+  %i.aro = getelementptr inbounds nuw i8, ptr %190, i64 8
+  store i16 257, ptr %i.aro, align 8, !alias.scope !1255
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIliEE, i64 16), ptr %190, align 8, !tbaa !54, !alias.scope !1255
   %i.arp = getelementptr inbounds nuw i8, ptr %190, i64 16
   store i64 10, ptr %i.arp, align 8, !tbaa !1195, !alias.scope !1255
@@ -1886,10 +1872,8 @@ _ZN5Catch16AssertionHandlerD2Ev.exit472:          ; preds = %_ZN12rcVectorBaseIi
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %191, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %192, ptr nonnull @.str.51, i64 20, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %192) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %193) #14
-  %234 = getelementptr inbounds nuw i8, ptr %193, i64 8
-  store i8 1, ptr %234, align 8, !tbaa !51, !alias.scope !1256
-  %i.asb = getelementptr inbounds nuw i8, ptr %193, i64 9
-  store i8 1, ptr %i.asb, align 1, !tbaa !52, !alias.scope !1256
+  %i.asb = getelementptr inbounds nuw i8, ptr %193, i64 8
+  store i16 257, ptr %i.asb, align 8, !alias.scope !1256
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIllEE, i64 16), ptr %193, align 8, !tbaa !54, !alias.scope !1256
   %i.asc = getelementptr inbounds nuw i8, ptr %193, i64 16
   store i64 10, ptr %i.asc, align 8, !tbaa !1231, !alias.scope !1256
@@ -2056,10 +2040,8 @@ _ZN12rcVectorBaseIiL11rcAllocHint1EE7reserveEl.exit.i.i.i484: ; preds = %.loopex
   call void @_ZN5Catch16AssertionHandlerC1ENS_9StringRefERKNS_14SourceLineInfoES1_NS_17ResultDisposition5FlagsE(ptr noundef nonnull align 8 dereferenceable(72) %200, ptr nonnull @.str.5, i64 7, ptr noundef nonnull align 8 dereferenceable(16) %201, ptr nonnull @.str.54, i64 20, i32 noundef 1) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %201) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %202) #14
-  %235 = getelementptr inbounds nuw i8, ptr %202, i64 8
-  store i8 1, ptr %235, align 8, !tbaa !51, !alias.scope !1259
-  %i.auq = getelementptr inbounds nuw i8, ptr %202, i64 9
-  store i8 1, ptr %i.auq, align 1, !tbaa !52, !alias.scope !1259
+  %i.auq = getelementptr inbounds nuw i8, ptr %202, i64 8
+  store i16 257, ptr %i.auq, align 8, !alias.scope !1259
   store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTVN5Catch10BinaryExprIllEE, i64 16), ptr %202, align 8, !tbaa !54, !alias.scope !1259
   %i.aur = getelementptr inbounds nuw i8, ptr %202, i64 16
   store i64 10, ptr %i.aur, align 8, !tbaa !1231, !alias.scope !1259

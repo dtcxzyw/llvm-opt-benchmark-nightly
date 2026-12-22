@@ -205,9 +205,7 @@ bb.cz:                                            ; preds = %bb.cw, %bb.cx
   br label %bb.da
 
 .loopexit330:                                     ; preds = %bb.da, %bb.cy
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %5, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.db
 
 bb.da:                                            ; preds = %bb.dc, %bb.cz
@@ -610,9 +608,7 @@ bb.cz:                                            ; preds = %bb.cw, %bb.cx
   br label %.loopexit330
 
 .loopexit330:                                     ; preds = %.loopexit330.loopexit, %bb.cy
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %5, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.db
 
 bb.da:                                            ; preds = %bb.dc, %bb.cz
@@ -1015,9 +1011,7 @@ bb.ga:                                            ; preds = %bb.fw
   br i1 %.not139, label %.loopexit1341, label %bb.gc
 
 bb.gb:                                            ; preds = %bb.fw, %.loopexit1341
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %5, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.fz
 
 .loopexit1341:                                    ; preds = %_RINvMNtCsaXAyoiiLu3Y_9zune_jpeg9bitstreamNtB3_9BitStream6refillINtNtNtNtCslN0b76tEcC3_9zune_core10bytestream6reader14no_std_readers7ZCursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEECsa5QsYiPB8Gl_5image.exit.thread, %_RINvMNtCsaXAyoiiLu3Y_9zune_jpeg9bitstreamNtB3_9BitStream6refillINtNtNtNtCslN0b76tEcC3_9zune_core10bytestream6reader14no_std_readers7ZCursorINtNtCs4wP2HXfJTCR_5alloc3vec3VechEEECsa5QsYiPB8Gl_5image.exit232.thread, %bb.ga
@@ -1420,9 +1414,7 @@ bb.ga:                                            ; preds = %bb.fw
   br i1 %.not139, label %.loopexit1341, label %bb.gc
 
 bb.gb:                                            ; preds = %bb.fw, %.loopexit1341
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %5, align 1
-  store i8 -1, ptr %0, align 8
+  store i16 511, ptr %0, align 8
   br label %bb.fz
 
 .loopexit1341:                                    ; preds = %_RINvMNtCsaXAyoiiLu3Y_9zune_jpeg9bitstreamNtB3_9BitStream6refillINtNtNtNtCslN0b76tEcC3_9zune_core10bytestream6reader14no_std_readers7ZCursorRShEECsa5QsYiPB8Gl_5image.exit.thread, %_RINvMNtCsaXAyoiiLu3Y_9zune_jpeg9bitstreamNtB3_9BitStream6refillINtNtNtNtCslN0b76tEcC3_9zune_core10bytestream6reader14no_std_readers7ZCursorRShEECsa5QsYiPB8Gl_5image.exit232.thread, %bb.ga

@@ -202,7 +202,7 @@ bb.a:
   %27 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %28 = alloca %"class.testing::ScopedFakeTestPartResultReporter", align 8 ; 6 uses
   %29 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
-  %30 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %30 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.d = alloca ptr, align 8                      ; 5 uses
   %31 = alloca %"class.testing::Message", align 8 ; 7 uses
   %32 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -605,11 +605,10 @@ _ZNSt6vectorIN7testing14TestPartResultESaIS1_EED2Ev.exit328: ; preds = %_ZSt8_De
   br i1 %i.la, label %.preheader, label %bb.cl, !llvm.loop !221
 
 .preheader:                                       ; preds = %_ZNSt6vectorIN7testing14TestPartResultESaIS1_EED2Ev.exit328
-  %33 = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 6 uses
-  %i.lb = getelementptr inbounds nuw i8, ptr %27, i64 8
-  %i.lc = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 6 uses
-  %i.ld = getelementptr inbounds nuw i8, ptr %30, i64 8
-  %i.le = getelementptr inbounds nuw i8, ptr %30, i64 17
+  %i.lb = getelementptr inbounds nuw i8, ptr %27, i64 16 ; 6 uses
+  %i.lc = getelementptr inbounds nuw i8, ptr %27, i64 8
+  %i.ld = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 6 uses
+  %i.le = getelementptr inbounds nuw i8, ptr %30, i64 8
   %i.lf = getelementptr inbounds nuw i8, ptr %29, i64 8 ; 2 uses
   %i.lg = getelementptr inbounds nuw i8, ptr %25, i64 8
   %i.lh = getelementptr inbounds nuw i8, ptr %25, i64 16
@@ -620,19 +619,19 @@ bb.em:                                            ; preds = %.preheader, %_ZNSt6
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %25, i8 0, i64 24, i1 false), !tbaa !23
   call void @llvm.lifetime.start.p0(ptr nonnull %26) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %27) #25
-  store ptr %33, ptr %27, align 8, !tbaa !26
-  store i64 0, ptr %i.lb, align 8, !tbaa !29
-  store i8 0, ptr %33, align 8, !tbaa !30
+  store ptr %i.lb, ptr %27, align 8, !tbaa !26
+  store i64 0, ptr %i.lc, align 8, !tbaa !29
+  store i8 0, ptr %i.lb, align 8, !tbaa !30
   invoke void @_ZN7testing8internal20SingleFailureCheckerC1EPKNS_19TestPartResultArrayENS_14TestPartResult4TypeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(48) %26, ptr noundef nonnull %25, i32 noundef 1, ptr noundef nonnull align 8 dereferenceable(32) %27)
           to label %bb.en unwind label %bb.ez
 
 bb.en:                                            ; preds = %bb.em
   %i.li = load ptr, ptr %27, align 8, !tbaa !31   ; 2 uses
-  %i.lj = icmp eq ptr %i.li, %33
+  %i.lj = icmp eq ptr %i.li, %i.lb
   br i1 %i.lj, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit275, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i273
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i273: ; preds = %bb.en
-  %i.lk = load i64, ptr %33, align 8, !tbaa !30
+  %i.lk = load i64, ptr %i.lb, align 8, !tbaa !30
   %i.ll = add i64 %i.lk, 1
   call void @_ZdlPvm(ptr noundef %i.li, i64 noundef %i.ll) #27
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit275
@@ -662,10 +661,9 @@ bb.er:                                            ; preds = %bb.eq
 
 bb.es:                                            ; preds = %bb.er
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #25
-  store ptr %i.lc, ptr %30, align 8, !tbaa !26
-  store i8 98, ptr %i.lc, align 8, !tbaa !30
-  store i64 1, ptr %i.ld, align 8, !tbaa !29
-  store i8 0, ptr %i.le, align 1, !tbaa !30
+  store ptr %i.ld, ptr %30, align 8, !tbaa !26
+  store i64 1, ptr %i.le, align 8, !tbaa !29
+  store i16 98, ptr %i.ld, align 8
   %i.lp = invoke noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
           to label %bb.et unwind label %bb.fd
 
@@ -703,11 +701,11 @@ bb.ez:                                            ; preds = %bb.em
   %i.lr = landingpad { ptr, i32 }
           cleanup
   %i.ls = load ptr, ptr %27, align 8, !tbaa !31   ; 2 uses
-  %i.lt = icmp eq ptr %i.ls, %33
+  %i.lt = icmp eq ptr %i.ls, %i.lb
   br i1 %i.lt, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit282, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i280
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i280: ; preds = %bb.ez
-  %i.lu = load i64, ptr %33, align 8, !tbaa !30
+  %i.lu = load i64, ptr %i.lb, align 8, !tbaa !30
   %i.lv = add i64 %i.lu, 1
   call void @_ZdlPvm(ptr noundef %i.ls, i64 noundef %i.lv) #27
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit282
@@ -893,11 +891,11 @@ bb.fz:                                            ; preds = %bb.ft, %bb.fs
 bb.ga:                                            ; preds = %_ZN7testing15AssertionResultlsIA107_cEERS0_RKT_.exit, %bb.fv, %bb.fq
   %.7 = phi i1 [ false, %_ZN7testing15AssertionResultlsIA107_cEERS0_RKT_.exit ], [ false, %bb.fq ], [ %i.mx, %bb.fv ]
   %i.nl = load ptr, ptr %30, align 8, !tbaa !31   ; 2 uses
-  %i.nm = icmp eq ptr %i.nl, %i.lc
+  %i.nm = icmp eq ptr %i.nl, %i.ld
   br i1 %i.nm, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit293, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i291
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i291: ; preds = %bb.ga
-  %i.nn = load i64, ptr %i.lc, align 8, !tbaa !30
+  %i.nn = load i64, ptr %i.ld, align 8, !tbaa !30
   %i.no = add i64 %i.nn, 1
   call void @_ZdlPvm(ptr noundef %i.nl, i64 noundef %i.no) #27
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit293
@@ -909,11 +907,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit293: ; preds = %bb
 .body289:                                         ; preds = %bb.fy, %_ZN7testing7MessageD2Ev.exit5.i285, %bb.fz, %bb.fr
   %.pn159 = phi { ptr, i32 } [ %.pn155, %bb.fz ], [ %i.mu, %bb.fr ], [ %i.nk, %bb.fy ], [ %i.nf, %_ZN7testing7MessageD2Ev.exit5.i285 ]
   %i.np = load ptr, ptr %30, align 8, !tbaa !31   ; 2 uses
-  %i.nq = icmp eq ptr %i.np, %i.lc
+  %i.nq = icmp eq ptr %i.np, %i.ld
   br i1 %i.nq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit296, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i294
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i294: ; preds = %.body289
-  %i.nr = load i64, ptr %i.lc, align 8, !tbaa !30
+  %i.nr = load i64, ptr %i.ld, align 8, !tbaa !30
   %i.ns = add i64 %i.nr, 1
   call void @_ZdlPvm(ptr noundef %i.np, i64 noundef %i.ns) #27
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit296
@@ -1316,13 +1314,13 @@ bb.a:
   %11 = alloca %"class.testing::Message", align 8 ; 8 uses
   %12 = alloca %"class.testing::Message", align 8 ; 8 uses
   %13 = alloca %"class.testing::AssertionResult", align 8 ; 14 uses
-  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %15 = alloca %class.output_redirect, align 8    ; 7 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %17 = alloca %"class.testing::Message", align 8 ; 7 uses
   %18 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %19 = alloca %"class.testing::AssertionResult", align 8 ; 14 uses
-  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %21 = alloca %class.output_redirect, align 8    ; 7 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %23 = alloca %"class.testing::Message", align 8 ; 7 uses
@@ -1341,11 +1339,9 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #25
   %i.d = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
   store ptr %i.d, ptr %14, align 8, !tbaa !26
-  store i8 120, ptr %i.d, align 8, !tbaa !30
   %i.e = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 3 uses
   store i64 1, ptr %i.e, align 8, !tbaa !29
-  %25 = getelementptr inbounds nuw i8, ptr %14, i64 17
-  store i8 0, ptr %25, align 1, !tbaa !30
+  store i16 120, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #25
   %i.f = load ptr, ptr @stdout, align 8, !tbaa !58
   invoke void @_ZN15output_redirectC1EP8_IO_FILEb(ptr noundef nonnull align 8 dereferenceable(16) %15, ptr noundef %i.f, i1 noundef zeroext true)
@@ -1748,11 +1744,9 @@ bb.au:                                            ; preds = %bb.at
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #25
   %i.eh = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 6 uses
   store ptr %i.eh, ptr %20, align 8, !tbaa !26
-  store i8 120, ptr %i.eh, align 8, !tbaa !30
   %i.ei = getelementptr inbounds nuw i8, ptr %20, i64 8 ; 3 uses
   store i64 1, ptr %i.ei, align 8, !tbaa !29
-  %26 = getelementptr inbounds nuw i8, ptr %20, i64 17
-  store i8 0, ptr %26, align 1, !tbaa !30
+  store i16 120, ptr %i.eh, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #25
   %i.ej = load ptr, ptr @stdout, align 8, !tbaa !58
   invoke void @_ZN15output_redirectC1EP8_IO_FILEb(ptr noundef nonnull align 8 dereferenceable(16) %21, ptr noundef %i.ej, i1 noundef zeroext true)

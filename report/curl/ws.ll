@@ -202,7 +202,7 @@ bb.a:
   br i1 %i.h, label %bb.bp, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 5 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 4 uses
   %i.j = load i32, ptr %i.i, align 4, !tbaa !138
   switch i32 %i.j, label %bb.bp [
     i32 0, label %bb.c
@@ -217,11 +217,10 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store i32 0, ptr %i.k, align 8, !tbaa !109
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 36
-  store i32 0, ptr %i.l, align 4, !tbaa !110
+  store i32 0, ptr %i.l, align 4, !tbaa !109
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false), !tbaa !80
-  store i32 1, ptr %i.i, align 4, !tbaa !138
+  store i64 4294967296, ptr %i.k, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -240,7 +239,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br label %bb.e
 
 bb.e:                                             ; preds = %.backedge.i, %.lr.ph.i
-  %i.t = load i32, ptr %i.n, align 4, !tbaa !110  ; 3 uses
+  %i.t = load i32, ptr %i.n, align 4, !tbaa !109  ; 3 uses
   switch i32 %i.t, label %bb.ao [
     i32 0, label %bb.f
     i32 1, label %bb.ad
@@ -381,7 +380,7 @@ bb.ab:                                            ; preds = %bb.aa
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
-  store i32 1, ptr %i.n, align 4, !tbaa !110
+  store i32 1, ptr %i.n, align 4, !tbaa !109
   br label %.backedge.i
 
 .backedge.i:                                      ; preds = %bb.ap, %bb.an, %bb.am, %bb.ac
@@ -393,7 +392,7 @@ bb.ad:                                            ; preds = %bb.e
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !80
   store i8 %i.ak, ptr %i.o, align 1, !tbaa !80
   call void @Curl_bufq_skip(ptr noundef %2, i64 noundef 1) #7
-  store i32 2, ptr %i.n, align 4, !tbaa !110
+  store i32 2, ptr %i.n, align 4, !tbaa !109
   %i.al = load i8, ptr %i.o, align 1, !tbaa !80   ; 4 uses
   %.not.i = icmp sgt i8 %i.al, -1
   br i1 %.not.i, label %bb.af, label %bb.ae
@@ -451,19 +450,19 @@ bb.al:                                            ; preds = %bb.ak
   ]
 
 bb.am:                                            ; preds = %.thread85.i
-  store i32 4, ptr %i.q, align 8, !tbaa !109
+  store i32 4, ptr %i.q, align 8, !tbaa !110
   br label %.backedge.i
 
 bb.an:                                            ; preds = %.thread85.i
-  store i32 10, ptr %i.q, align 8, !tbaa !109
+  store i32 10, ptr %i.q, align 8, !tbaa !110
   br label %.backedge.i
 
 .thread131.i:                                     ; preds = %.thread85.i
-  store i32 2, ptr %i.q, align 8, !tbaa !109
+  store i32 2, ptr %i.q, align 8, !tbaa !110
   br label %bb.ar
 
 bb.ao:                                            ; preds = %bb.e
-  %.pre.i = load i32, ptr %i.q, align 8, !tbaa !109 ; 2 uses
+  %.pre.i = load i32, ptr %i.q, align 8, !tbaa !110 ; 2 uses
   %i.ar = icmp slt i32 %i.t, %.pre.i
   br i1 %i.ar, label %bb.ap, label %bb.aq
 
@@ -474,10 +473,10 @@ bb.ap:                                            ; preds = %bb.ao
   %i.av = getelementptr inbounds i8, ptr %i.r, i64 %i.au
   store i8 %i.at, ptr %i.av, align 1, !tbaa !80
   call void @Curl_bufq_skip(ptr noundef %2, i64 noundef 1) #7
-  %i.aw = load i32, ptr %i.n, align 4, !tbaa !110
+  %i.aw = load i32, ptr %i.n, align 4, !tbaa !109
   %i.ax = add nsw i32 %i.aw, 1                    ; 2 uses
-  store i32 %i.ax, ptr %i.n, align 4, !tbaa !110
-  %i.ay = load i32, ptr %i.q, align 8, !tbaa !109 ; 2 uses
+  store i32 %i.ax, ptr %i.n, align 4, !tbaa !109
+  %i.ay = load i32, ptr %i.q, align 8, !tbaa !110 ; 2 uses
   %i.az = icmp slt i32 %i.ax, %i.ay
   br i1 %i.az, label %.backedge.i, label %bb.aq
 
@@ -880,7 +879,7 @@ ws_enc_add_cntrl.exit:                            ; preds = %bb.b, %bb.a, %bb.l,
 define internal fastcc void @ws_dec_info(ptr nofree noundef nonnull readonly captures(none) %0, ptr noundef %1, ptr noundef %2) unnamed_addr #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 36
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !110  ; 3 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !109  ; 3 uses
   switch i32 %i.b, label %bb.h [
     i32 0, label %bb.u
     i32 1, label %bb.b
@@ -939,7 +938,7 @@ ws_frame_name_of_op.exit:                         ; preds = %bb.g, %switch.looku
 
 bb.h:                                             ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.t = load i32, ptr %i.s, align 8, !tbaa !109  ; 2 uses
+  %i.t = load i32, ptr %i.s, align 8, !tbaa !110  ; 2 uses
   %i.u = icmp slt i32 %i.b, %i.t
   %.not48 = icmp eq ptr %1, null                  ; 2 uses
   br i1 %i.u, label %bb.i, label %bb.o
@@ -1342,8 +1341,8 @@ attributes #8 = { nounwind willreturn memory(read) }
 !106 = !{!103, !10, i64 240}
 !107 = !{!103, !5, i64 256}
 !108 = !{!100, !10, i64 16}
-!109 = !{!100, !5, i64 40}
-!110 = !{!100, !5, i64 36}
+!109 = !{!100, !5, i64 36}
+!110 = !{!100, !5, i64 40}
 !111 = !{!100, !10, i64 8}
 !112 = !{!103, !10, i64 264}
 !113 = !{!103, !10, i64 72}

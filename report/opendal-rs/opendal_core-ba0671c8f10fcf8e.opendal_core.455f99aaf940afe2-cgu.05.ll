@@ -204,7 +204,7 @@ bb.a:
   %i.b = alloca [8 x i8], align 8                 ; 5 uses
   %i.c = alloca [40 x i8], align 8                ; 10 uses
   %i.d = alloca [40 x i8], align 8                ; 9 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 49 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %1, i64 49
   %i.f = load i8, ptr %i.e, align 1, !range !24, !noundef !11
   switch i8 %i.f, label %default.unreachable77 [
     i8 0, label %bb.b
@@ -217,8 +217,7 @@ default.unreachable77:                            ; preds = %bb.e, %bb.a
   unreachable
 
 .body:                                            ; preds = %bb.v, %.thread
-  store i8 0, ptr %i.as, align 8
-  store i8 2, ptr %i.e, align 1
+  store i16 512, ptr %i.as, align 8
   resume { ptr, i32 } %.pn15.pn
 
 bb.b:                                             ; preds = %bb.a
@@ -271,7 +270,6 @@ common.ret:                                       ; preds = %bb.s
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.sroa.5.0..sroa.3.0..sroa_idx4.sroa_idx, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1059
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1059
-  store i8 0, ptr %i.al, align 8
   store i64 -1, ptr %0, align 8
   %.sroa.3.0..sroa_idx4 = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.k, ptr %.sroa.3.0..sroa_idx4, align 8
@@ -279,7 +277,7 @@ common.ret:                                       ; preds = %bb.s
   store i64 %i.l, ptr %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx4.sroa_idx, align 8
   %.sroa.3.sroa.4.0..sroa.3.0..sroa_idx4.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.m, ptr %.sroa.3.sroa.4.0..sroa.3.0..sroa_idx4.sroa_idx, align 8
-  store i8 1, ptr %i.e, align 1
+  store i16 256, ptr %i.al, align 8
   ret void
 
 bb.h:                                             ; preds = %.thread78, %bb.e

@@ -204,12 +204,10 @@ bb.a:
 
 .lr.ph.i.prol:                                    ; preds = %.lr.ph.i.preheader
   %i.c = add nuw i64 %0, 1
-  %i.d = getelementptr inbounds nuw [128 x i8], ptr %.sroa.6.0.copyload, i64 %.sroa.4.0.copyload ; 4 uses
+  %i.d = getelementptr inbounds nuw [128 x i8], ptr %.sroa.6.0.copyload, i64 %.sroa.4.0.copyload ; 3 uses
   store i32 0, ptr %i.d, align 128, !noalias !140
-  %.sroa.43.0..sroa_idx.i.i.prol = getelementptr inbounds nuw i8, ptr %i.d, i64 4
-  store i8 0, ptr %.sroa.43.0..sroa_idx.i.i.prol, align 4, !noalias !140
-  %.sroa.54.0..sroa_idx.i.i.prol = getelementptr inbounds nuw i8, ptr %i.d, i64 5
-  store i8 0, ptr %.sroa.54.0..sroa_idx.i.i.prol, align 1, !noalias !140
+  %.sroa.54.0..sroa_idx.i.i.prol = getelementptr inbounds nuw i8, ptr %i.d, i64 4
+  store i16 0, ptr %.sroa.54.0..sroa_idx.i.i.prol, align 4, !noalias !140
   %.sroa.76.0..sroa_idx.i.i.prol = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store i32 0, ptr %.sroa.76.0..sroa_idx.i.i.prol, align 8, !noalias !140
   %i.e = add i64 %.sroa.4.0.copyload, 1           ; 2 uses
@@ -225,12 +223,10 @@ bb.a:
 .lr.ph.i:                                         ; preds = %.lr.ph.i.prol.loopexit, %.lr.ph.i
   %i.g = phi i64 [ %i.l, %.lr.ph.i ], [ %.unr, %.lr.ph.i.prol.loopexit ] ; 3 uses
   %.sroa.0.010.i = phi i64 [ %i.i, %.lr.ph.i ], [ %.sroa.0.010.i.unr, %.lr.ph.i.prol.loopexit ]
-  %i.h = getelementptr inbounds nuw [128 x i8], ptr %.sroa.6.0.copyload, i64 %i.g ; 4 uses
+  %i.h = getelementptr inbounds nuw [128 x i8], ptr %.sroa.6.0.copyload, i64 %i.g ; 3 uses
   store i32 0, ptr %i.h, align 128, !noalias !140
-  %.sroa.43.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 4
-  store i8 0, ptr %.sroa.43.0..sroa_idx.i.i, align 4, !noalias !140
-  %.sroa.54.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 5
-  store i8 0, ptr %.sroa.54.0..sroa_idx.i.i, align 1, !noalias !140
+  %.sroa.54.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 4
+  store i16 0, ptr %.sroa.54.0..sroa_idx.i.i, align 4, !noalias !140
   %.sroa.76.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store i32 0, ptr %.sroa.76.0..sroa_idx.i.i, align 8, !noalias !140
   %i.i = add nuw i64 %.sroa.0.010.i, 2            ; 2 uses

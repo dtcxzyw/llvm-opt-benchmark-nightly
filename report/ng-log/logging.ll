@@ -126,11 +126,9 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 304
   store ptr null, ptr %i.b, align 8, !tbaa !40
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 312
-  store i8 0, ptr %i.c, align 8, !tbaa !41
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 313
-  store i8 0, ptr %4, align 1, !tbaa !42
+  store i16 0, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 320
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.d, i8 0, i64 32, i1 false), !tbaa !43
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.d, i8 0, i64 32, i1 false), !tbaa !41
   store ptr getelementptr inbounds nuw inrange(-24, 16) (i8, ptr @_ZTCN5nglog10LogMessage9LogStreamE0_So, i64 24), ptr %0, align 8, !tbaa !9
   store ptr getelementptr inbounds nuw inrange(-24, 16) (i8, ptr @_ZTCN5nglog10LogMessage9LogStreamE0_So, i64 64), ptr %i.a, align 8, !tbaa !9
   invoke void @_ZNSt9basic_iosIcSt11char_traitsIcEE4initEPSt15basic_streambufIcS1_E(ptr noundef nonnull align 8 dereferenceable(264) %i.a, ptr noundef null)
@@ -487,9 +485,9 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store ptr getelementptr inbounds nuw inrange(-16, 112) (i8, ptr @_ZTVSt15basic_streambufIcSt11char_traitsIcEE, i64 16), ptr %i.f, align 8, !tbaa !9
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 64
-  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.g) #9, !inline_history !44
-  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #9, !inline_history !44
-  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(88) %i.d, i64 noundef 352) #10, !inline_history !45
+  tail call void @_ZNSt6localeD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %i.g) #9, !inline_history !42
+  tail call void @_ZNSt8ios_baseD2Ev(ptr noundef nonnull align 8 dead_on_return(264) dereferenceable(264) %i.e) #9, !inline_history !42
+  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(88) %i.d, i64 noundef 352) #10, !inline_history !43
   ret void
 }
 
@@ -614,9 +612,7 @@ attributes #10 = { builtin nounwind }
 !38 = !{!"p1 _ZTSSt7num_getIcSt19istreambuf_iteratorIcSt11char_traitsIcEEE", !10, i64 0}
 !39 = !{!"_ZTSSt9basic_iosIcSt11char_traitsIcEE", !32, i64 0, !33, i64 216, !4, i64 224, !34, i64 225, !35, i64 232, !36, i64 240, !37, i64 248, !38, i64 256}
 !40 = !{!39, !33, i64 216}
-!41 = !{!39, !4, i64 224}
-!42 = !{!39, !34, i64 225}
-!43 = !{!10, !10, i64 0}
-!44 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev, ptr @_ZN5nglog10LogMessage9LogStreamD1Ev}
-!45 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev}
+!41 = !{!10, !10, i64 0}
+!42 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev, ptr @_ZN5nglog10LogMessage9LogStreamD1Ev}
+!43 = !{ptr @_ZN5nglog10LogMessage9LogStreamD0Ev}
 end_hunk_0

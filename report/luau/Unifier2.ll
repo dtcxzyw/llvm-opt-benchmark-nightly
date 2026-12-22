@@ -204,13 +204,12 @@ bb.a:
   store ptr %i.a, ptr getelementptr inbounds nuw (i8, ptr @_ZN5DFInt25LuauUnifierRecursionLimitE, i64 16), align 8, !tbaa !508
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5DFInt25LuauUnifierRecursionLimitE, i64 24), align 8, !tbaa !509
   store ptr @_ZN5DFInt25LuauUnifierRecursionLimitE, ptr @_ZN4Luau6FValueIiE4listE, align 8, !tbaa !507
-  store i8 0, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, align 8, !tbaa !116
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 1), align 1, !tbaa !510
-  store ptr @.str.64, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 8), align 8, !tbaa !511
-  %i.b = load ptr, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !512
-  store ptr %i.b, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 16), align 8, !tbaa !513
-  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 24), align 8, !tbaa !514
-  store ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !512
+  store i16 0, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, align 8
+  store ptr @.str.64, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 8), align 8, !tbaa !510
+  %i.b = load ptr, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !511
+  store ptr %i.b, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 16), align 8, !tbaa !512
+  store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, i64 24), align 8, !tbaa !513
+  store ptr @_ZN5FFlag29LuauLimitUnificationRecursionE, ptr @_ZN4Luau6FValueIbE4listE, align 8, !tbaa !511
   ret void
 }
 
@@ -613,9 +612,8 @@ begin_hunk_1_@llvm.smin.i64
 !507 = !{!47, !47, i64 0}
 !508 = !{!48, !47, i64 16}
 !509 = !{!48, !16, i64 24}
-!510 = !{!115, !32, i64 1}
-!511 = !{!115, !46, i64 8}
-!512 = !{!114, !114, i64 0}
-!513 = !{!115, !114, i64 16}
-!514 = !{!115, !16, i64 24}
+!510 = !{!115, !46, i64 8}
+!511 = !{!114, !114, i64 0}
+!512 = !{!115, !114, i64 16}
+!513 = !{!115, !16, i64 24}
 end_hunk_1

@@ -204,20 +204,18 @@ bb.z:                                             ; preds = %bb.n, %areareduceB.
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, target_mem: none) uwtable
 define dso_local void @geod_polygonarea(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, i32 noundef %3, ptr nofree noundef writeonly captures(address_is_null) %4, ptr nofree noundef writeonly captures(address_is_null) %5) local_unnamed_addr #5 {
 bb.a:
-  %6 = alloca %struct.geod_polygon, align 8       ; 9 uses
+  %6 = alloca %struct.geod_polygon, align 8       ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 64
-  store i32 0, ptr %i.a, align 8, !tbaa !44
   %i.b = load double, ptr @NaN, align 8, !tbaa !10
   %i.c = insertelement <4 x double> poison, double %i.b, i64 0
   %i.d = shufflevector <4 x double> %i.c, <4 x double> poison, <4 x i32> zeroinitializer
   store <4 x double> %i.d, ptr %6, align 8, !tbaa !10
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 32
-  %i.e = getelementptr inbounds nuw i8, ptr %6, i64 68
-  store i32 0, ptr %i.e, align 4, !tbaa !45
+  %i.e = getelementptr inbounds nuw i8, ptr %6, i64 32
+  store i64 0, ptr %i.a, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 72
   store i32 0, ptr %i.f, align 8, !tbaa !46
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 32, i1 false), !tbaa !10
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.e, i8 0, i64 32, i1 false), !tbaa !10
   %i.g = icmp sgt i32 %3, 0
   br i1 %i.g, label %.lr.ph.preheader, label %._crit_edge
 

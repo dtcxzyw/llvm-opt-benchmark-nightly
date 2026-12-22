@@ -205,13 +205,11 @@ define linkonce_odr hidden void @_ZNSt14__shared_countILN9__gnu_cxx12_Lock_polic
 bb.a:
   store ptr null, ptr %0, align 8, !tbaa !2059
   %i.a = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #23
-          to label %bb.b unwind label %bb.c       ; 5 uses
+          to label %bb.b unwind label %bb.c       ; 4 uses
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i32 1, ptr %i.b, align 8, !tbaa !2060
-  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  store i32 1, ptr %2, align 4, !tbaa !2061
+  store i64 4294967297, ptr %i.b, align 8
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVSt15_Sp_counted_ptrIPN2cv3dnn19GridSampleLayerImplELN9__gnu_cxx12_Lock_policyE2EE, i64 16), ptr %i.a, align 8, !tbaa !43
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr %1, ptr %i.c, align 8, !tbaa !143
@@ -614,6 +612,4 @@ begin_hunk_1_@llvm.fmuladd.v4f32
 !2057 = !{!2030, !31, i64 200}
 !2058 = !{!2030, !33, i64 208}
 !2059 = !{!41, !40, i64 0}
-!2060 = !{!140, !10, i64 8}
-!2061 = !{!140, !10, i64 12}
 end_hunk_1

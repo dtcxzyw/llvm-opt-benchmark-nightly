@@ -19,11 +19,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false), !tbaa.struct !11
-  store i32 1, ptr %0, align 8, !tbaa !12
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4
+  store i64 1, ptr %0, align 8
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, i64 16, i1 false), !tbaa.struct !13
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, i64 16, i1 false), !tbaa.struct !12
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -46,11 +44,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false), !tbaa.struct !11
-  store i32 2, ptr %0, align 8, !tbaa !12
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 0, ptr %.sroa.2.0..sroa_idx, align 4
+  store i64 2, ptr %0, align 8
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, i64 16, i1 false), !tbaa.struct !13
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.3, i64 16, i1 false), !tbaa.struct !12
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -61,7 +57,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
 define hidden range(i32 0, 2) i32 @nghttp2_data_provider_wrap_contains_read_callback(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #3 {
 bb.a:
-  %i.a = load i32, ptr %0, align 8, !tbaa !23
+  %i.a = load i32, ptr %0, align 8, !tbaa !22
   %.off = add i32 %i.a, -1
   %switch = icmp ult i32 %.off, 2
   br i1 %switch, label %.sink.split, label %bb.b
@@ -145,7 +141,7 @@ bb.k:                                             ; preds = %bb.b
 
 bb.l:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %i.e = load i8, ptr %i.d, align 4, !tbaa !25
+  %i.e = load i8, ptr %i.d, align 4, !tbaa !24
   %i.f = icmp eq i8 %i.e, 0
   br i1 %i.f, label %bb.m, label %bb.n
 
@@ -220,53 +216,53 @@ bb.a:
 define hidden void @nghttp2_outbound_queue_push(ptr nofree noundef captures(none) %0, ptr noundef %1) local_unnamed_addr #8 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !17   ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !16   ; 2 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 144
-  store ptr %1, ptr %i.c, align 8, !tbaa !19
+  store ptr %1, ptr %i.c, align 8, !tbaa !18
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  store ptr %1, ptr %0, align 8, !tbaa !20
+  store ptr %1, ptr %0, align 8, !tbaa !19
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  store ptr %1, ptr %i.a, align 8, !tbaa !17
+  store ptr %1, ptr %i.a, align 8, !tbaa !16
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !21
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !20
   %i.f = add i64 %i.e, 1
-  store i64 %i.f, ptr %i.d, align 8, !tbaa !21
+  store i64 %i.f, ptr %i.d, align 8, !tbaa !20
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define hidden void @nghttp2_outbound_queue_pop(ptr nofree noundef captures(none) %0) local_unnamed_addr #9 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !20     ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !19     ; 2 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 144 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !19   ; 2 uses
-  store ptr %i.c, ptr %0, align 8, !tbaa !20
-  store ptr null, ptr %i.b, align 8, !tbaa !19
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !18   ; 2 uses
+  store ptr %i.c, ptr %0, align 8, !tbaa !19
+  store ptr null, ptr %i.b, align 8, !tbaa !18
   %.not8 = icmp eq ptr %i.c, null
   br i1 %.not8, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr null, ptr %i.d, align 8, !tbaa !17
+  store ptr null, ptr %i.d, align 8, !tbaa !16
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.f = load i64, ptr %i.e, align 8, !tbaa !21
+  %i.f = load i64, ptr %i.e, align 8, !tbaa !20
   %i.g = add i64 %i.f, -1
-  store i64 %i.g, ptr %i.e, align 8, !tbaa !21
+  store i64 %i.g, ptr %i.e, align 8, !tbaa !20
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.a, %bb.d
@@ -302,18 +298,17 @@ attributes #11 = { noreturn nounwind }
 !9 = !{!"any pointer", !4, i64 0}
 !10 = !{!9, !9, i64 0}
 !11 = !{i64 0, i64 8, !8, i64 8, i64 8, !10}
-!12 = !{!5, !5, i64 0}
-!13 = !{i64 0, i64 16, !8}
-!14 = !{!"p1 _ZTS21nghttp2_outbound_item", !9, i64 0}
-!15 = !{!"long", !4, i64 0}
-!16 = !{!"", !14, i64 0, !14, i64 8, !15, i64 16}
-!17 = !{!16, !14, i64 8}
-!18 = !{!"nghttp2_outbound_item", !4, i64 0, !4, i64 64, !4, i64 96, !15, i64 136, !14, i64 144, !4, i64 152}
-!19 = !{!18, !14, i64 144}
-!20 = !{!16, !14, i64 0}
-!21 = !{!16, !15, i64 16}
-!22 = !{!"nghttp2_data_provider_wrap", !5, i64 0, !4, i64 8}
-!23 = !{!22, !5, i64 0}
-!24 = !{!"", !4, i64 0}
-!25 = !{!24, !4, i64 0}
+!12 = !{i64 0, i64 16, !8}
+!13 = !{!"p1 _ZTS21nghttp2_outbound_item", !9, i64 0}
+!14 = !{!"long", !4, i64 0}
+!15 = !{!"", !13, i64 0, !13, i64 8, !14, i64 16}
+!16 = !{!15, !13, i64 8}
+!17 = !{!"nghttp2_outbound_item", !4, i64 0, !4, i64 64, !4, i64 96, !14, i64 136, !13, i64 144, !4, i64 152}
+!18 = !{!17, !13, i64 144}
+!19 = !{!15, !13, i64 0}
+!20 = !{!15, !14, i64 16}
+!21 = !{!"nghttp2_data_provider_wrap", !5, i64 0, !4, i64 8}
+!22 = !{!21, !5, i64 0}
+!23 = !{!"", !4, i64 0}
+!24 = !{!23, !4, i64 0}
 end_hunk_0

@@ -205,11 +205,9 @@ define void @_Z29printer_getFloatPrecisionFlagB5cxx11v(ptr dead_on_unwind noalia
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.a, ptr %0, align 8, !tbaa !30
-  store i8 50, ptr %i.a, align 8, !tbaa !35
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.b, align 8, !tbaa !36
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %1, align 1, !tbaa !35
+  store i16 50, ptr %i.a, align 8
   ret void
 }
 
@@ -244,11 +242,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.h, align 8, !tbaa !35
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.i, align 8, !tbaa !36
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %12, align 1, !tbaa !35
+  store i16 48, ptr %i.h, align 8
   br label %bb.cb
 
 bb.d:                                             ; preds = %bb.a
@@ -651,11 +647,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.h, align 8, !tbaa !35
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.i, align 8, !tbaa !36
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %13, align 1, !tbaa !35
+  store i16 48, ptr %i.h, align 8
   br label %bb.cb
 
 bb.d:                                             ; preds = %bb.a
@@ -1058,11 +1052,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.h, align 8, !tbaa !35
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.i, align 8, !tbaa !36
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %13, align 1, !tbaa !35
+  store i16 48, ptr %i.h, align 8
   br label %bb.cb
 
 bb.d:                                             ; preds = %bb.a
@@ -1465,11 +1457,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.g, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.g, align 8, !tbaa !35
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.h, align 8, !tbaa !36
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %10, align 1, !tbaa !35
+  store i16 48, ptr %i.g, align 8
   br label %bb.bk
 
 bb.d:                                             ; preds = %bb.a
@@ -1872,11 +1862,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.g, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.g, align 8, !tbaa !35
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.h, align 8, !tbaa !36
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %11, align 1, !tbaa !35
+  store i16 48, ptr %i.g, align 8
   br label %bb.bk
 
 bb.d:                                             ; preds = %bb.a
@@ -2279,11 +2267,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.g, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.g, align 8, !tbaa !35
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.h, align 8, !tbaa !36
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %11, align 1, !tbaa !35
+  store i16 48, ptr %i.g, align 8
   br label %bb.bk
 
 bb.d:                                             ; preds = %bb.a
@@ -2686,11 +2672,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.f, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.f, align 8, !tbaa !35
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.g, align 8, !tbaa !36
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %12, align 1, !tbaa !35
+  store i16 48, ptr %i.f, align 8
   br label %bb.bp
 
 .thread:                                          ; preds = %bb.a
@@ -3093,11 +3077,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.f, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.f, align 8, !tbaa !35
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.g, align 8, !tbaa !36
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %13, align 1, !tbaa !35
+  store i16 48, ptr %i.f, align 8
   br label %bb.bp
 
 .thread:                                          ; preds = %bb.a
@@ -3500,11 +3482,9 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store ptr %i.i, ptr %0, align 8, !tbaa !30
-  store i8 48, ptr %i.i, align 8, !tbaa !35
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.j, align 8, !tbaa !36
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %12, align 1, !tbaa !35
+  store i16 48, ptr %i.i, align 8
   br label %bb.bp
 
 .thread:                                          ; preds = %bb.a
@@ -3907,7 +3887,7 @@ define void @_Z12getBasisKetsB5cxx11xx(ptr dead_on_unwind noalias writable sret(
 bb.a:
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.a = icmp ugt i64 %2, 288230376151711743
@@ -3994,9 +3974,8 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
   %.lcssa = phi ptr [ %.lcssa.unr, %.lr.ph.i.i.i.i.i.prol.loopexit ], [ %i.w, %.lr.ph.i.i.i.i.i ]
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.lcssa, ptr %i.x, align 8, !tbaa !59
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 8 uses
-  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
-  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 17
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 8 uses
+  %i.z = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.ab = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 6 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 12 uses
@@ -4013,10 +3992,9 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt7__cx
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #29
-  store ptr %8, ptr %5, align 8, !tbaa !30
-  store i8 124, ptr %8, align 8, !tbaa !35
-  store i64 1, ptr %i.y, align 8, !tbaa !36
-  store i8 0, ptr %i.z, align 1, !tbaa !35
+  store ptr %i.y, ptr %5, align 8, !tbaa !30
+  store i64 1, ptr %i.z, align 8, !tbaa !36
+  store i16 124, ptr %i.y, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #29
   %i.aj = add nsw i64 %.0100, %1
   invoke void @_Z13printer_toStrIxENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEET_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %6, i64 noundef %i.aj)
@@ -4024,11 +4002,11 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNSt7__cx
 
 _Z5toStrIxENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEET_.exit: ; preds = %bb.b
   call void @llvm.experimental.noalias.scope.decl(metadata !715)
-  %i.ak = load i64, ptr %i.y, align 8, !tbaa !36, !noalias !715 ; 4 uses
+  %i.ak = load i64, ptr %i.z, align 8, !tbaa !36, !noalias !715 ; 4 uses
   %i.al = load i64, ptr %i.aa, align 8, !tbaa !36, !noalias !715 ; 4 uses
   %i.am = add i64 %i.al, %i.ak                    ; 2 uses
   %i.an = load ptr, ptr %5, align 8, !tbaa !34, !noalias !715 ; 2 uses
-  %i.ao = icmp eq ptr %i.an, %8
+  %i.ao = icmp eq ptr %i.an, %i.y
   br i1 %i.ao, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i: ; preds = %_Z5toStrIxENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEET_.exit
@@ -4037,7 +4015,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i: ; preds = %_Z5toStrIxENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEET_.exit
-  %i.aq = load i64, ptr %8, align 8, !tbaa !35, !noalias !715
+  %i.aq = load i64, ptr %i.y, align 8, !tbaa !35, !noalias !715
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i
@@ -4386,11 +4364,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit55, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i56
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
   %i.ep = load ptr, ptr %5, align 8, !tbaa !34    ; 2 uses
-  %i.eq = icmp eq ptr %i.ep, %8
+  %i.eq = icmp eq ptr %i.ep, %i.y
   br i1 %i.eq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i59: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58
-  %i.er = load i64, ptr %8, align 8, !tbaa !35
+  %i.er = load i64, ptr %i.y, align 8, !tbaa !35
   %i.es = add i64 %i.er, 1
   call void @_ZdlPvm(ptr noundef %i.ep, i64 noundef %i.es) #32
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit61
@@ -4454,11 +4432,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit70: ; preds = %_ZN
   %.pn.pn.pn = phi { ptr, i32 } [ %i.eu, %bb.s ], [ %.pn.pn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i68 ], [ %.pn.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit67 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
   %i.fh = load ptr, ptr %5, align 8, !tbaa !34    ; 2 uses
-  %i.fi = icmp eq ptr %i.fh, %8
+  %i.fi = icmp eq ptr %i.fh, %i.y
   br i1 %i.fi, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i71
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i71: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit70
-  %i.fj = load i64, ptr %8, align 8, !tbaa !35
+  %i.fj = load i64, ptr %i.y, align 8, !tbaa !35
   %i.fk = add i64 %i.fj, 1
   call void @_ZdlPvm(ptr noundef %i.fh, i64 noundef %i.fk) #32
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit73
@@ -4861,9 +4839,8 @@ bb.a:
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL18defaultTableIndentB5cxx11, i64 18), align 2, !tbaa !35
   %i.d = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL18defaultTableIndentB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL12LABEL_SUFFIXB5cxx11, i64 16), ptr @_ZL12LABEL_SUFFIXB5cxx11, align 8, !tbaa !30
-  store i8 58, ptr getelementptr inbounds nuw (i8, ptr @_ZL12LABEL_SUFFIXB5cxx11, i64 16), align 8, !tbaa !35
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZL12LABEL_SUFFIXB5cxx11, i64 8), align 8, !tbaa !36
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL12LABEL_SUFFIXB5cxx11, i64 17), align 1, !tbaa !35
+  store i16 58, ptr getelementptr inbounds nuw (i8, ptr @_ZL12LABEL_SUFFIXB5cxx11, i64 16), align 8
   %i.e = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL12LABEL_SUFFIXB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL10VDOTS_CHARB5cxx11, i64 16), ptr @_ZL10VDOTS_CHARB5cxx11, align 8, !tbaa !30
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_ZL10VDOTS_CHARB5cxx11, i64 16), ptr noundef nonnull align 1 dereferenceable(3) @.str.9, i64 3, i1 false)
@@ -4896,9 +4873,8 @@ bb.a:
   store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL16HEADER_DELIMITERB5cxx11, i64 18), align 2, !tbaa !35
   %i.k = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL16HEADER_DELIMITERB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL14IMAGINARY_UNITB5cxx11, i64 16), ptr @_ZL14IMAGINARY_UNITB5cxx11, align 8, !tbaa !30
-  store i8 105, ptr getelementptr inbounds nuw (i8, ptr @_ZL14IMAGINARY_UNITB5cxx11, i64 16), align 8, !tbaa !35
   store i64 1, ptr getelementptr inbounds nuw (i8, ptr @_ZL14IMAGINARY_UNITB5cxx11, i64 8), align 8, !tbaa !36
-  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @_ZL14IMAGINARY_UNITB5cxx11, i64 17), align 1, !tbaa !35
+  store i16 105, ptr getelementptr inbounds nuw (i8, ptr @_ZL14IMAGINARY_UNITB5cxx11, i64 16), align 8
   %i.l = tail call i32 @__cxa_atexit(ptr nonnull @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev, ptr nonnull @_ZL14IMAGINARY_UNITB5cxx11, ptr nonnull @__dso_handle) #29 ; 0 uses
   store ptr getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2eqB5cxx11E, i64 16), ptr @_ZN18printer_substrings2eqB5cxx11E, align 8, !tbaa !30
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_ZN18printer_substrings2eqB5cxx11E, i64 16), ptr noundef nonnull align 1 dereferenceable(3) @.str.23, i64 3, i1 false)

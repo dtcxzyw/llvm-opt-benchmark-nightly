@@ -204,9 +204,7 @@ bb.e:                                             ; preds = %_RINvNtCs4NRVxsYgnA
   %i.v = getelementptr inbounds i8, ptr %4, i64 -16
   store i64 %i.m, ptr %i.v, align 8
   %.sroa.416.0..sroa_idx = getelementptr inbounds i8, ptr %4, i64 -8
-  store i8 0, ptr %.sroa.416.0..sroa_idx, align 8
-  %.sroa.517.0..sroa_idx = getelementptr inbounds i8, ptr %4, i64 -7
-  store i8 0, ptr %.sroa.517.0..sroa_idx, align 1
+  store i16 0, ptr %.sroa.416.0..sroa_idx, align 8
   %.sroa.618.0..sroa_idx = getelementptr inbounds i8, ptr %4, i64 -6
   store i8 0, ptr %.sroa.618.0..sroa_idx, align 2
   store i32 0, ptr %0, align 8
@@ -312,9 +310,7 @@ bb.f:                                             ; preds = %bb.c
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.c
-  store i8 2, ptr %0, align 8
-  %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 1, ptr %.sroa.45.0..sroa_idx, align 1
+  store i16 258, ptr %0, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e, %bb.d
@@ -325,7 +321,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e,
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMNtNtCsC8CapfvpQ1_5salsa8function4syncNtB2_9SyncTable9try_claim(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([48 x i8]) align 8 captures(none) dereferenceable(48) %0, ptr noundef nonnull align 8 %1, ptr noundef nonnull align 8 %2, ptr noundef nonnull align 8 %3, i32 noundef range(i32 1, 0) %4, i32 noundef %5, i1 noundef zeroext %6) unnamed_addr #0 personality ptr @rust_eh_personality !guid !306 {
 bb.a:
-  %i.a = alloca [24 x i8], align 8                ; 9 uses
+  %i.a = alloca [24 x i8], align 8                ; 8 uses
   %i.b = alloca [24 x i8], align 8                ; 9 uses
   %i.c = alloca [8 x i8], align 8                 ; 5 uses
   %i.d = alloca [12 x i8], align 4                ; 6 uses
@@ -485,9 +481,7 @@ bb.u:                                             ; preds = %bb.e
   %i.aq = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %i.ao, ptr %i.aq, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  store i8 0, ptr %.sroa.4.0..sroa_idx, align 8
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 17
-  store i8 0, ptr %.sroa.5.0..sroa_idx, align 1
+  store i16 0, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 18
   store i8 0, ptr %.sroa.6.0..sroa_idx, align 2
   %i.ar = invoke noundef nonnull ptr @_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtCsC8CapfvpQ1_5salsa2id2IdNtNtNtBT_8function4sync9SyncStateEE14insert_no_growBT_(ptr noalias noundef nonnull align 8 dereferenceable(32) %.sroa.522.0.copyload, i64 noundef %.sroa.623.0.copyload, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.a)
@@ -890,7 +884,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.d
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ac, i64 8
   %i.ai = invoke noundef align 8 ptr @_RINvMs1_NtCsgQfI1edjipl_9hashbrown3mapINtB6_7HashMapNtNtCsC8CapfvpQ1_5salsa2id2IdNtNtNtBS_8function4sync9SyncStateNtCs3CTDFEpwZhE_10rustc_hash13FxBuildHasherE7get_mutBO_EBS_(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.ah, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(8) %i.b)
-          to label %bb.i unwind label %bb.g       ; 4 uses
+          to label %bb.i unwind label %bb.g       ; 3 uses
 
 bb.g:                                             ; preds = %bb.f
   %i.aj = landingpad { ptr, i32 }
@@ -909,9 +903,7 @@ bb.i:                                             ; preds = %bb.f
 
 bb.j:                                             ; preds = %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
-  store i8 1, ptr %i.am, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.ai, i64 9
-  store i8 1, ptr %2, align 1
+  store i16 257, ptr %i.am, align 8
   %i.an = load i64, ptr %i.ai, align 8, !noundef !8
   br label %bb.k
 
@@ -1314,9 +1306,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 712
-  store i8 0, ptr %i.j, align 8
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 713
-  store i8 0, ptr %1, align 1
+  store i16 0, ptr %i.j, align 8
   store i64 1, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %.sroa.4.0..sroa_idx, align 8

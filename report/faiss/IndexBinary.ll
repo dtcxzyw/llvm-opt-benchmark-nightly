@@ -202,11 +202,9 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 0, ptr %i.f, align 8, !tbaa !25
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i8 0, ptr %i.g, align 8, !tbaa !31
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 25
-  store i8 1, ptr %4, align 1, !tbaa !32
+  store i16 256, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 28
-  store i32 %2, ptr %i.h, align 4, !tbaa !33
+  store i32 %2, ptr %i.h, align 4, !tbaa !31
   %i.i = and i64 %1, 7
   %i.j = icmp eq i64 %i.i, 0
   br i1 %i.j, label %bb.j, label %bb.b
@@ -440,7 +438,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   %.0 = phi i64 [ %spec.store.select.i, %bb.e ], [ %i.f, %bb.d ], [ %i.f, %bb.c ] ; 2 uses
   %i.q = add nuw i64 %.0, 1                       ; 2 uses
   %i.r = icmp slt i64 %i.q, 0
-  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !34
+  br i1 %i.r, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit, !prof !32
 
 bb.g:                                             ; preds = %bb.f
   tail call void @_ZSt17__throw_bad_allocv() #22
@@ -572,7 +570,7 @@ _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.a
   %i.c = shl nuw nsw i64 %i.a, 2
   %i.d = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.c) #21 ; 5 uses
   %i.e = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.a ; 2 uses
-  store i32 0, ptr %i.d, align 4, !tbaa !35
+  store i32 0, ptr %i.d, align 4, !tbaa !33
   %i.f = add nsw i64 %i.a, -1                     ; 2 uses
   %i.g = icmp eq i64 %i.f, 0
   br i1 %i.g, label %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit, label %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i
@@ -580,7 +578,7 @@ _ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i: ; preds = %bb.a
 _ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i: ; preds = %.noexc10
   %i.h = getelementptr i8, ptr %i.d, i64 4
   %.idx.i.i.i.i.i.i.i = shl nuw nsw i64 %i.f, 2
-  tail call void @llvm.memset.p0.i64(ptr align 4 %i.h, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !35
+  tail call void @llvm.memset.p0.i64(ptr align 4 %i.h, i8 0, i64 %.idx.i.i.i.i.i.i.i, i1 false), !tbaa !33
   br label %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
 
 _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_S1_T0_RKT1_.exit.loopexit.i.i.i.i.i, %.noexc10, %_ZNSt6vectorIiSaIiEE17_S_check_init_lenEmRKS0_.exit.i
@@ -630,7 +628,7 @@ bb.a:
   %i.b = getelementptr inbounds i8, ptr %i.a, i64 -8
   %i.c = load ptr, ptr %i.b, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !37   ; 2 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !35   ; 2 uses
   %i.f = load i8, ptr %i.e, align 1, !tbaa !18
   %i.g = icmp eq i8 %i.f, 42
   %.idx.i = zext i1 %i.g to i64
@@ -710,11 +708,9 @@ attributes #23 = { builtin nounwind }
 !28 = distinct !{!28, !24}
 !29 = !{!15, !15, i64 0}
 !30 = !{!22, !6, i64 8}
-!31 = !{!22, !20, i64 24}
-!32 = !{!22, !20, i64 25}
-!33 = !{!22, !21, i64 28}
-!34 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!35 = !{!6, !6, i64 0}
-!36 = !{!"_ZTSSt9type_info", !12, i64 8}
-!37 = !{!36, !12, i64 8}
+!31 = !{!22, !21, i64 28}
+!32 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!33 = !{!6, !6, i64 0}
+!34 = !{!"_ZTSSt9type_info", !12, i64 8}
+!35 = !{!34, !12, i64 8}
 end_hunk_0

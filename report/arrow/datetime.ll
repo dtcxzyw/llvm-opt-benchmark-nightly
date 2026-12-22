@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.g = alloca i8, align 1                       ; 4 uses
   %8 = alloca %"class.std::allocator", align 1    ; 3 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
@@ -212,7 +212,7 @@ bb.a:
   %11 = alloca %"class.std::basic_ifstream", align 8 ; 54 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %16 = alloca %"class.std::__cxx11::basic_istringstream", align 8 ; 27 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
@@ -223,7 +223,7 @@ bb.a:
   %20 = alloca %"class.std::chrono::time_point", align 8 ; 5 uses
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %24 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %25 = alloca %"class.std::__cxx11::basic_istringstream", align 8 ; 18 uses
   %i.j = alloca i64, align 8                      ; 5 uses
@@ -231,10 +231,10 @@ bb.a:
   %27 = alloca %"class.std::chrono::time_point", align 8 ; 5 uses
   %28 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %29 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %30 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %30 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %31 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %32 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %33 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %33 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.k = alloca i8, align 1                       ; 4 uses
   %34 = alloca %"class.std::allocator", align 1   ; 3 uses
   %35 = alloca %"class.std::queue", align 8       ; 16 uses
@@ -637,11 +637,9 @@ bb.br:                                            ; preds = %bb.bp, %bb.bn, %_ZS
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #30, !noalias !425
   %i.im = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
   store ptr %i.im, ptr %14, align 8, !tbaa !110, !noalias !425
-  store i8 47, ptr %i.im, align 8, !tbaa !104, !noalias !425
   %i.in = getelementptr inbounds nuw i8, ptr %14, i64 8
   store i64 1, ptr %i.in, align 8, !tbaa !111, !noalias !425
-  %44 = getelementptr inbounds nuw i8, ptr %14, i64 17
-  store i8 0, ptr %44, align 1, !tbaa !104, !noalias !425
+  store i16 47, ptr %i.im, align 8, !noalias !425
   call void @llvm.experimental.noalias.scope.decl(metadata !426)
   %i.io = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, i64 8), align 8, !tbaa !111, !noalias !427
   %i.ip = load ptr, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, align 8, !tbaa !103, !noalias !427
@@ -1044,11 +1042,9 @@ bb.eh:                                            ; preds = %bb.ef, %bb.ed, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #30, !noalias !425
   %i.vp = getelementptr inbounds nuw i8, ptr %23, i64 16 ; 6 uses
   store ptr %i.vp, ptr %23, align 8, !tbaa !110, !noalias !425
-  store i8 47, ptr %i.vp, align 8, !tbaa !104, !noalias !425
   %i.vq = getelementptr inbounds nuw i8, ptr %23, i64 8
   store i64 1, ptr %i.vq, align 8, !tbaa !111, !noalias !425
-  %45 = getelementptr inbounds nuw i8, ptr %23, i64 17
-  store i8 0, ptr %45, align 1, !tbaa !104, !noalias !425
+  store i16 47, ptr %i.vp, align 8, !noalias !425
   call void @llvm.experimental.noalias.scope.decl(metadata !437)
   %i.vr = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, i64 8), align 8, !tbaa !111, !noalias !438
   %i.vs = load ptr, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, align 8, !tbaa !103, !noalias !438
@@ -1451,11 +1447,9 @@ bb.fw:                                            ; preds = %bb.fu, %bb.fs, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #30, !noalias !425
   %i.ado = getelementptr inbounds nuw i8, ptr %30, i64 16 ; 6 uses
   store ptr %i.ado, ptr %30, align 8, !tbaa !110, !noalias !425
-  store i8 47, ptr %i.ado, align 8, !tbaa !104, !noalias !425
   %i.adp = getelementptr inbounds nuw i8, ptr %30, i64 8
   store i64 1, ptr %i.adp, align 8, !tbaa !111, !noalias !425
-  %46 = getelementptr inbounds nuw i8, ptr %30, i64 17
-  store i8 0, ptr %46, align 1, !tbaa !104, !noalias !425
+  store i16 47, ptr %i.ado, align 8, !noalias !425
   call void @llvm.experimental.noalias.scope.decl(metadata !443)
   %i.adq = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, i64 8), align 8, !tbaa !111, !noalias !444
   %i.adr = load ptr, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, align 8, !tbaa !103, !noalias !444
@@ -1731,11 +1725,9 @@ bb.gp:                                            ; preds = %bb.gn, %bb.gl, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %33) #30, !noalias !425
   %i.agv = getelementptr inbounds nuw i8, ptr %33, i64 16 ; 6 uses
   store ptr %i.agv, ptr %33, align 8, !tbaa !110, !noalias !425
-  store i8 47, ptr %i.agv, align 8, !tbaa !104, !noalias !425
   %i.agw = getelementptr inbounds nuw i8, ptr %33, i64 8
   store i64 1, ptr %i.agw, align 8, !tbaa !111, !noalias !425
-  %47 = getelementptr inbounds nuw i8, ptr %33, i64 17
-  store i8 0, ptr %47, align 1, !tbaa !104, !noalias !425
+  store i16 47, ptr %i.agv, align 8, !noalias !425
   call void @llvm.experimental.noalias.scope.decl(metadata !447)
   %i.agx = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, i64 8), align 8, !tbaa !111, !noalias !448
   %i.agy = load ptr, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, align 8, !tbaa !103, !noalias !448
@@ -2138,11 +2130,9 @@ bb.ic:                                            ; preds = %bb.ia, %bb.hy, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #30, !noalias !454
   %i.app = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
   store ptr %i.app, ptr %7, align 8, !tbaa !110, !noalias !454
-  store i8 47, ptr %i.app, align 8, !tbaa !104, !noalias !454
   %i.apq = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.apq, align 8, !tbaa !111, !noalias !454
-  %48 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %48, align 1, !tbaa !104, !noalias !454
+  store i16 47, ptr %i.app, align 8, !noalias !454
   call void @llvm.experimental.noalias.scope.decl(metadata !457)
   %i.apr = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, i64 8), align 8, !tbaa !111, !noalias !458
   %i.aps = load ptr, ptr @_ZZN14arrow_vendored4dateL10get_tz_dirB5cxx11EvE6tz_dirB5cxx11, align 8, !tbaa !103, !noalias !458

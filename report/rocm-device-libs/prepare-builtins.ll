@@ -199,7 +199,7 @@ bb.a:
   %2 = alloca %"class.llvm::LLVMContext", align 8 ; 5 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   %4 = alloca %"class.llvm::ErrorOr", align 8     ; 8 uses
-  %5 = alloca %"class.llvm::Twine", align 8       ; 6 uses
+  %5 = alloca %"class.llvm::Twine", align 8       ; 5 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %7 = alloca %"class.llvm::Expected", align 8    ; 9 uses
   %8 = alloca %"class.llvm::MemoryBufferRef", align 8 ; 2 uses
@@ -219,10 +219,8 @@ bb.a:
   store i8 0, ptr %i.b, align 8, !tbaa !19
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
-  %14 = getelementptr inbounds nuw i8, ptr %5, i64 32
-  store i8 4, ptr %14, align 8, !tbaa !60
-  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 33
-  store i8 1, ptr %i.d, align 1, !tbaa !61
+  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 32
+  store i16 260, ptr %i.d, align 8
   store ptr getelementptr inbounds nuw (i8, ptr @_ZL13InputFilenameB5cxx11, i64 120), ptr %5, align 8, !tbaa !19
   call void @_ZN4llvm12MemoryBuffer7getFileERKNS_5TwineEbbbSt8optionalINS_5AlignEE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::ErrorOr") align 8 %4, ptr noundef nonnull align 8 dereferenceable(34) %5, i1 noundef zeroext false, i1 noundef zeroext true, i1 noundef zeroext false, i16 0) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #17
@@ -232,17 +230,17 @@ bb.a:
   br i1 %i.g, label %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit, label %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit.thread
 
 _ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit: ; preds = %bb.a
-  %.sroa.0.0.copyload.i = load i32, ptr %4, align 8, !tbaa !62 ; 2 uses
+  %.sroa.0.0.copyload.i = load i32, ptr %4, align 8, !tbaa !58 ; 2 uses
   %.not88 = icmp eq i32 %.sroa.0.0.copyload.i, 0
   br i1 %.not88, label %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit
   %.sroa.31.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %.sroa.31.0.copyload.i = load ptr, ptr %.sroa.31.0..sroa_idx.i, align 8, !tbaa !64 ; 2 uses
+  %.sroa.31.0.copyload.i = load ptr, ptr %.sroa.31.0..sroa_idx.i, align 8, !tbaa !60 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
-  %i.h = load ptr, ptr %.sroa.31.0.copyload.i, align 8, !tbaa !10, !noalias !65
+  %i.h = load ptr, ptr %.sroa.31.0.copyload.i, align 8, !tbaa !10, !noalias !61
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !noalias !65
+  %i.j = load ptr, ptr %i.i, align 8, !noalias !61
   call void %i.j(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %6, ptr noundef nonnull align 8 dereferenceable(8) %.sroa.31.0.copyload.i, i32 noundef %.sroa.0.0.copyload.i) #17, !inline_history !44
   %i.k = load ptr, ptr %3, align 8, !tbaa !18     ; 6 uses
   %i.l = icmp eq ptr %i.k, %i.b
@@ -332,7 +330,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNSt
 
 _ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit.thread: ; preds = %bb.a, %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %i.ai = load ptr, ptr %4, align 8, !tbaa !67
+  %i.ai = load ptr, ptr %4, align 8, !tbaa !63
   call void @_ZNK4llvm12MemoryBuffer15getMemBufferRefEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::MemoryBufferRef") align 8 %8, ptr noundef nonnull align 8 dereferenceable(24) %i.ai) #17
   %i.aj = getelementptr inbounds nuw i8, ptr %9, i64 32 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %9, i64 72 ; 2 uses
@@ -340,12 +338,12 @@ _ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8get
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %9, i8 0, i64 128, i1 false)
   call void @_ZN4llvm16parseBitcodeFileENS_15MemoryBufferRefERNS_11LLVMContextENS_15ParserCallbacksE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %7, ptr noundef nonnull byval(%"class.llvm::MemoryBufferRef") align 8 %8, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr nofreeobj noundef nonnull align 8 dereferenceable(128) %9) #17
   %i.am = getelementptr inbounds nuw i8, ptr %9, i64 80 ; 2 uses
-  %i.an = load i8, ptr %i.al, align 8, !tbaa !69, !range !21, !noundef !22
+  %i.an = load i8, ptr %i.al, align 8, !tbaa !65, !range !21, !noundef !22
   %i.ao = trunc nuw i8 %i.an to i1
   br i1 %i.ao, label %bb.h, label %_ZNSt14_Optional_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
 
 bb.h:                                             ; preds = %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit.thread
-  store i8 0, ptr %i.al, align 8, !tbaa !69
+  store i8 0, ptr %i.al, align 8, !tbaa !65
   %i.ap = getelementptr inbounds nuw i8, ptr %9, i64 96
   %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !13 ; 2 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.aq, null
@@ -357,12 +355,12 @@ bb.i:                                             ; preds = %bb.h
 
 _ZNSt14_Optional_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i: ; preds = %bb.i, %bb.h, %_ZNK4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEE8getErrorEv.exit.thread
   %i.as = getelementptr inbounds nuw i8, ptr %9, i64 40 ; 2 uses
-  %i.at = load i8, ptr %i.ak, align 8, !tbaa !71, !range !21, !noundef !22
+  %i.at = load i8, ptr %i.ak, align 8, !tbaa !67, !range !21, !noundef !22
   %i.au = trunc nuw i8 %i.at to i1
   br i1 %i.au, label %bb.j, label %_ZNSt14_Optional_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
 
 bb.j:                                             ; preds = %_ZNSt14_Optional_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
-  store i8 0, ptr %i.ak, align 8, !tbaa !71
+  store i8 0, ptr %i.ak, align 8, !tbaa !67
   %i.av = getelementptr inbounds nuw i8, ptr %9, i64 56
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !13 ; 2 uses
   %.not.i.i.i.i.i1.i = icmp eq ptr %i.aw, null
@@ -373,12 +371,12 @@ bb.k:                                             ; preds = %bb.j
   br label %_ZNSt14_Optional_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
 
 _ZNSt14_Optional_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i: ; preds = %bb.k, %bb.j, %_ZNSt14_Optional_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
-  %i.ay = load i8, ptr %i.aj, align 8, !tbaa !73, !range !21, !noundef !22
+  %i.ay = load i8, ptr %i.aj, align 8, !tbaa !69, !range !21, !noundef !22
   %i.az = trunc nuw i8 %i.ay to i1
   br i1 %i.az, label %bb.l, label %_ZN4llvm15ParserCallbacksD2Ev.exit
 
 bb.l:                                             ; preds = %_ZNSt14_Optional_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i
-  store i8 0, ptr %i.aj, align 8, !tbaa !73
+  store i8 0, ptr %i.aj, align 8, !tbaa !69
   %i.ba = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !13 ; 2 uses
   %.not.i.i.i.i.i2.i = icmp eq ptr %i.bb, null
@@ -390,24 +388,24 @@ bb.m:                                             ; preds = %bb.l
 
 _ZN4llvm15ParserCallbacksD2Ev.exit:               ; preds = %_ZNSt14_Optional_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEELb0ELb0EED2Ev.exit.i, %bb.l, %bb.m
   %i.bd = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %i.be = load i8, ptr %i.bd, align 8, !noalias !74 ; 2 uses
+  %i.be = load i8, ptr %i.bd, align 8, !noalias !70 ; 2 uses
   %i.bf = trunc i8 %i.be to i1
   br i1 %i.bf, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit, label %_ZN4llvm15ParserCallbacksD2Ev.exit._ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread_crit_edge
 
 _ZN4llvm15ParserCallbacksD2Ev.exit._ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread_crit_edge: ; preds = %_ZN4llvm15ParserCallbacksD2Ev.exit
-  %.pre = load ptr, ptr %7, align 8, !tbaa !76
+  %.pre = load ptr, ptr %7, align 8, !tbaa !72
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit: ; preds = %_ZN4llvm15ParserCallbacksD2Ev.exit
-  %i.bg = load i64, ptr %7, align 8, !tbaa !78, !noalias !74 ; 2 uses
-  store ptr null, ptr %7, align 8, !tbaa !78, !noalias !74
+  %i.bg = load i64, ptr %7, align 8, !tbaa !74, !noalias !70 ; 2 uses
+  store ptr null, ptr %7, align 8, !tbaa !74, !noalias !70
   %.not89 = icmp eq i64 %i.bg, 0
   br i1 %.not89, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit
   %i.bh = inttoptr i64 %i.bg to ptr
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #17
-  store ptr %i.bh, ptr %11, align 8, !tbaa !80
+  store ptr %i.bh, ptr %11, align 8, !tbaa !76
   call void @_ZN4llvm8toStringB5cxx11ENS_5ErrorE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %10, ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %11) #17
   %i.bi = load ptr, ptr %3, align 8, !tbaa !18    ; 6 uses
   %i.bj = icmp eq ptr %i.bi, %i.b
@@ -492,7 +490,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit21, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i22
-  %i.cg = load ptr, ptr %11, align 8, !tbaa !80   ; 3 uses
+  %i.cg = load ptr, ptr %11, align 8, !tbaa !76   ; 3 uses
   %i.ch = icmp eq ptr %i.cg, null
   br i1 %i.ch, label %_ZN4llvm5ErrorD2Ev.exit, label %bb.t
 
@@ -505,13 +503,13 @@ bb.t:                                             ; preds = %_ZNSt7__cxx1112basi
 
 _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit24, %bb.t
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #17
-  %.pr = load ptr, ptr %7, align 8, !tbaa !81
+  %.pr = load ptr, ptr %7, align 8, !tbaa !77
   %.pre112 = load i8, ptr %i.bd, align 8
   br label %_ZN4llvm5ErrorD2Ev.exit25
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread: ; preds = %_ZN4llvm15ParserCallbacksD2Ev.exit._ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread_crit_edge, %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit
   %i.cl = phi ptr [ %.pre, %_ZN4llvm15ParserCallbacksD2Ev.exit._ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread_crit_edge ], [ null, %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit ]
-  store ptr null, ptr %7, align 8, !tbaa !76
+  store ptr null, ptr %7, align 8, !tbaa !72
   br label %_ZN4llvm5ErrorD2Ev.exit25
 
 _ZN4llvm5ErrorD2Ev.exit25:                        ; preds = %_ZN4llvm5ErrorD2Ev.exit, %_ZN4llvm8ExpectedISt10unique_ptrINS_6ModuleESt14default_deleteIS2_EEE9takeErrorEv.exit.thread
@@ -551,7 +549,7 @@ bb.w:                                             ; preds = %_ZN4llvm8ExpectedIS
   br i1 %i.ct, label %_ZN4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.cu = load ptr, ptr %4, align 8, !tbaa !67    ; 3 uses
+  %i.cu = load ptr, ptr %4, align 8, !tbaa !63    ; 3 uses
   %.not.i.i = icmp eq ptr %i.cu, null
   br i1 %.not.i.i, label %_ZN4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit, label %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i.i
 
@@ -676,14 +674,14 @@ bb.aj:                                            ; preds = %bb.ah
 bb.ak:                                            ; preds = %_ZN4llvm7ErrorOrISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit
   %i.ev = getelementptr inbounds nuw i8, ptr %.1, i64 32
   %i.ew = getelementptr inbounds nuw i8, ptr %.1, i64 24 ; 2 uses
-  %.sroa.067.097 = load ptr, ptr %i.ev, align 8, !tbaa !84 ; 2 uses
+  %.sroa.067.097 = load ptr, ptr %i.ev, align 8, !tbaa !80 ; 2 uses
   %.not9098 = icmp eq ptr %.sroa.067.097, %i.ew
   br i1 %.not9098, label %._crit_edge, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %_ZN4llvm11GlobalValue10setLinkageENS0_12LinkageTypesE.exit, %bb.ak
   %i.ex = getelementptr inbounds nuw i8, ptr %.1, i64 16
   %i.ey = getelementptr inbounds nuw i8, ptr %.1, i64 8 ; 2 uses
-  %.sroa.061.0100 = load ptr, ptr %i.ex, align 8, !tbaa !84 ; 2 uses
+  %.sroa.061.0100 = load ptr, ptr %i.ex, align 8, !tbaa !80 ; 2 uses
   %.not91101 = icmp eq ptr %.sroa.061.0100, %i.ey
   br i1 %.not91101, label %._crit_edge105, label %.lr.ph104
 
@@ -714,14 +712,14 @@ _ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i: ; preds = %bb.am
 
 _ZN4llvm11GlobalValue10setLinkageENS0_12LinkageTypesE.exit: ; preds = %_ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i, %bb.am, %.lr.ph, %bb.al
   %i.fi = getelementptr inbounds nuw i8, ptr %.sroa.067.099, i64 8
-  %.sroa.067.0 = load ptr, ptr %i.fi, align 8, !tbaa !84 ; 2 uses
+  %.sroa.067.0 = load ptr, ptr %i.fi, align 8, !tbaa !80 ; 2 uses
   %.not90 = icmp eq ptr %.sroa.067.0, %i.ew
   br i1 %.not90, label %._crit_edge, label %.lr.ph, !llvm.loop !53
 
 ._crit_edge105:                                   ; preds = %_ZN4llvm11GlobalValue10setLinkageENS0_12LinkageTypesE.exit40, %._crit_edge
   %i.fj = getelementptr inbounds nuw i8, ptr %.1, i64 48
   %i.fk = getelementptr inbounds nuw i8, ptr %.1, i64 40 ; 2 uses
-  %.sroa.055.0106 = load ptr, ptr %i.fj, align 8, !tbaa !84 ; 2 uses
+  %.sroa.055.0106 = load ptr, ptr %i.fj, align 8, !tbaa !80 ; 2 uses
   %.not92107 = icmp eq ptr %.sroa.055.0106, %i.fk
   br i1 %.not92107, label %._crit_edge111, label %.lr.ph110
 
@@ -752,7 +750,7 @@ _ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i39: ; preds = %bb.ao
 
 _ZN4llvm11GlobalValue10setLinkageENS0_12LinkageTypesE.exit40: ; preds = %_ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i39, %bb.ao, %.lr.ph104, %bb.an
   %i.fu = getelementptr inbounds nuw i8, ptr %.sroa.061.0102, i64 8
-  %.sroa.061.0 = load ptr, ptr %i.fu, align 8, !tbaa !84 ; 2 uses
+  %.sroa.061.0 = load ptr, ptr %i.fu, align 8, !tbaa !80 ; 2 uses
   %.not91 = icmp eq ptr %.sroa.061.0, %i.ey
   br i1 %.not91, label %._crit_edge105, label %.lr.ph104, !llvm.loop !54
 
@@ -788,7 +786,7 @@ _ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i41: ; preds = %bb.aq
 
 _ZN4llvm11GlobalValue10setLinkageENS0_12LinkageTypesE.exit42: ; preds = %_ZNK4llvm11GlobalValue18isImplicitDSOLocalEv.exit.thread.i41, %bb.aq, %.lr.ph110, %bb.ap
   %i.gg = getelementptr inbounds nuw i8, ptr %.sroa.055.0108, i64 8
-  %.sroa.055.0 = load ptr, ptr %i.gg, align 8, !tbaa !84 ; 2 uses
+  %.sroa.055.0 = load ptr, ptr %i.gg, align 8, !tbaa !80 ; 2 uses
   %.not92 = icmp eq ptr %.sroa.055.0, %i.fk
   br i1 %.not92, label %._crit_edge111, label %.lr.ph110, !llvm.loop !55
 
@@ -817,25 +815,25 @@ bb.at:                                            ; preds = %bb.ar
 
 bb.au:                                            ; preds = %._crit_edge111
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #17
-  store i32 0, ptr %12, align 8, !tbaa !87
+  store i32 0, ptr %12, align 8, !tbaa !83
   %i.gt = getelementptr inbounds nuw i8, ptr %12, i64 8 ; 2 uses
   %i.gu = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3_V215system_categoryEv() #19
-  store ptr %i.gu, ptr %i.gt, align 8, !tbaa !88
+  store ptr %i.gu, ptr %i.gt, align 8, !tbaa !84
   %i.gv = call noalias noundef nonnull dereferenceable(152) ptr @_Znwm(i64 noundef 152) #20 ; 7 uses
   %i.gw = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZL14OutputFilenameB5cxx11, i64 120), align 8, !tbaa !18
   call void @_ZN4llvm14ToolOutputFileC1ENS_9StringRefERSt10error_codeNS_3sys2fs9OpenFlagsE(ptr noundef nonnull align 8 dereferenceable(152) %i.gv, ptr %i.gw, i64 %i.fv, ptr noundef nonnull align 8 dereferenceable(16) %12, i32 noundef 0) #17
-  %i.gx = load i32, ptr %12, align 8, !tbaa !87
+  %i.gx = load i32, ptr %12, align 8, !tbaa !83
   %.not93 = icmp eq i32 %i.gx, 0
   br i1 %.not93, label %bb.aw, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
   %i.gy = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4errsEv() #17
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #17
-  %i.gz = load ptr, ptr %i.gt, align 8, !tbaa !88, !noalias !89 ; 2 uses
-  %i.ha = load i32, ptr %12, align 8, !tbaa !87, !noalias !89
-  %i.hb = load ptr, ptr %i.gz, align 8, !tbaa !10, !noalias !89
+  %i.gz = load ptr, ptr %i.gt, align 8, !tbaa !84, !noalias !85 ; 2 uses
+  %i.ha = load i32, ptr %12, align 8, !tbaa !83, !noalias !85
+  %i.hb = load ptr, ptr %i.gz, align 8, !tbaa !10, !noalias !85
   %i.hc = getelementptr inbounds nuw i8, ptr %i.hb, i64 32
-  %i.hd = load ptr, ptr %i.hc, align 8, !noalias !89
+  %i.hd = load ptr, ptr %i.hc, align 8, !noalias !85
   call void %i.hd(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %13, ptr noundef nonnull align 8 dereferenceable(8) %i.gz, i32 noundef %i.ha) #17, !inline_history !44
   %i.he = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(48) %i.gy, ptr noundef nonnull align 8 dereferenceable(32) %13)
   %i.hf = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostreamlsEc(ptr noundef nonnull align 8 dereferenceable(48) %i.he, i8 noundef signext 10) ; 0 uses
@@ -846,18 +844,18 @@ bb.av:                                            ; preds = %bb.au
 
 bb.aw:                                            ; preds = %bb.au
   %i.hg = getelementptr inbounds nuw i8, ptr %i.gv, i64 144
-  %i.hh = load ptr, ptr %i.hg, align 8, !tbaa !98
+  %i.hh = load ptr, ptr %i.hg, align 8, !tbaa !94
   call void @_ZN4llvm18WriteBitcodeToFileERKNS_6ModuleERNS_11raw_ostreamEbPKNS_18ModuleSummaryIndexEbPSt5arrayIjLm5EE(ptr noundef nonnull align 8 dereferenceable(1440) %.1, ptr noundef nonnull align 8 dereferenceable(48) %i.hh, i1 noundef zeroext false, ptr noundef null, i1 noundef zeroext false, ptr noundef null) #17
   %i.hi = getelementptr inbounds nuw i8, ptr %i.gv, i64 32
-  store i8 1, ptr %i.hi, align 8, !tbaa !99
+  store i8 1, ptr %i.hi, align 8, !tbaa !95
   %i.hj = getelementptr inbounds nuw i8, ptr %i.gv, i64 136 ; 2 uses
-  %i.hk = load i8, ptr %i.hj, align 8, !tbaa !100, !range !21, !noundef !22
+  %i.hk = load i8, ptr %i.hj, align 8, !tbaa !96, !range !21, !noundef !22
   %i.hl = trunc nuw i8 %i.hk to i1
   br i1 %i.hl, label %bb.ax, label %_ZNSt10unique_ptrIN4llvm14ToolOutputFileESt14default_deleteIS1_EED2Ev.exit
 
 bb.ax:                                            ; preds = %bb.aw
   %i.hm = getelementptr inbounds nuw i8, ptr %i.gv, i64 40
-  store i8 0, ptr %i.hj, align 8, !tbaa !100
+  store i8 0, ptr %i.hj, align 8, !tbaa !96
   call void @_ZN4llvm14raw_fd_ostreamD1Ev(ptr noundef nonnull align 8 dead_on_return(96) dereferenceable(104) %i.hm) #17
   br label %_ZNSt10unique_ptrIN4llvm14ToolOutputFileESt14default_deleteIS1_EED2Ev.exit
 
@@ -1028,7 +1026,7 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
-  %i.b = load ptr, ptr %0, align 8, !tbaa !102, !nonnull !22 ; 3 uses
+  %i.b = load ptr, ptr %0, align 8, !tbaa !98, !nonnull !22 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 5 uses
   store ptr %i.c, ptr %2, align 8, !tbaa !23
   %i.d = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.b) #17 ; 4 uses
@@ -1242,54 +1240,50 @@ attributes #21 = { cold noreturn nounwind }
 !50 = distinct !{null}
 !51 = distinct !{null, null, null}
 !52 = distinct !{null, null, null}
-!53 = distinct !{!53, !85}
-!54 = distinct !{!54, !85}
-!55 = distinct !{!55, !85}
+!53 = distinct !{!53, !81}
+!54 = distinct !{!54, !81}
+!55 = distinct !{!55, !81}
 !56 = distinct !{!56, i1 true, !"_ZNKSt10error_code7messageB5cxx11Ev"}
 !57 = distinct !{!57, !56, !"_ZNKSt10error_code7messageB5cxx11Ev: argument 0"}
-!58 = !{!"_ZTSN4llvm5Twine8NodeKindE", !5, i64 0}
-!59 = !{!"_ZTSN4llvm5TwineE", !5, i64 0, !5, i64 16, !58, i64 32, !58, i64 33}
-!60 = !{!59, !58, i64 32}
-!61 = !{!59, !58, i64 33}
-!62 = !{!6, !6, i64 0}
-!63 = !{!"p1 _ZTSNSt3_V214error_categoryE", !11, i64 0}
-!64 = !{!63, !63, i64 0}
-!65 = !{!43}
-!66 = !{!"p1 _ZTSN4llvm12MemoryBufferE", !11, i64 0}
-!67 = !{!66, !66, i64 0}
-!68 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEEE", !5, i64 0, !20, i64 32}
+!58 = !{!6, !6, i64 0}
+!59 = !{!"p1 _ZTSNSt3_V214error_categoryE", !11, i64 0}
+!60 = !{!59, !59, i64 0}
+!61 = !{!43}
+!62 = !{!"p1 _ZTSN4llvm12MemoryBufferE", !11, i64 0}
+!63 = !{!62, !62, i64 0}
+!64 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFvPPN4llvm8MetadataEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEEE", !5, i64 0, !20, i64 32}
+!65 = !{!64, !20, i64 32}
+!66 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEEE", !5, i64 0, !20, i64 32}
+!67 = !{!66, !20, i64 32}
+!68 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEN4llvm9StringRefESA_EEE", !5, i64 0, !20, i64 32}
 !69 = !{!68, !20, i64 32}
-!70 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFvPN4llvm5ValueEjS0_IFPNS1_4TypeEjEES0_IFjjjEEEEE", !5, i64 0, !20, i64 32}
-!71 = !{!70, !20, i64 32}
-!72 = !{!"_ZTSSt22_Optional_payload_baseISt8functionIFSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEN4llvm9StringRefESA_EEE", !5, i64 0, !20, i64 32}
-!73 = !{!72, !20, i64 32}
-!74 = !{!49}
-!75 = !{!"p1 _ZTSN4llvm6ModuleE", !11, i64 0}
-!76 = !{!75, !75, i64 0}
-!77 = !{!"p1 _ZTSN4llvm13ErrorInfoBaseE", !11, i64 0}
-!78 = !{!77, !77, i64 0}
-!79 = !{!"_ZTSN4llvm5ErrorE", !77, i64 0}
-!80 = !{!79, !77, i64 0}
-!81 = !{!11, !11, i64 0}
-!82 = !{!"p1 _ZTSN4llvm15ilist_node_baseILb0EvEE", !11, i64 0}
-!83 = !{!"_ZTSN4llvm12ilist_detail18node_base_prevnextINS_15ilist_node_baseILb0EvEELb0EEE", !82, i64 0, !82, i64 8}
-!84 = !{!83, !82, i64 8}
-!85 = !{!"llvm.loop.mustprogress"}
-!86 = !{!"_ZTSSt10error_code", !6, i64 0, !63, i64 8}
-!87 = !{!86, !6, i64 0}
-!88 = !{!86, !63, i64 8}
-!89 = !{!57}
-!90 = !{!"_ZTSN4llvm16CleanupInstallerE", !17, i64 0, !20, i64 32}
-!91 = !{!"_ZTSSt22_Optional_payload_baseIN4llvm14raw_fd_ostreamEE", !5, i64 0, !20, i64 96}
-!92 = !{!"_ZTSSt17_Optional_payloadIN4llvm14raw_fd_ostreamELb1ELb0ELb0EE", !91, i64 0}
-!93 = !{!"_ZTSSt17_Optional_payloadIN4llvm14raw_fd_ostreamELb0ELb0ELb0EE", !92, i64 0}
-!94 = !{!"_ZTSSt14_Optional_baseIN4llvm14raw_fd_ostreamELb0ELb0EE", !93, i64 0}
-!95 = !{!"_ZTSSt8optionalIN4llvm14raw_fd_ostreamEE", !94, i64 0}
-!96 = !{!"p1 _ZTSN4llvm14raw_fd_ostreamE", !11, i64 0}
-!97 = !{!"_ZTSN4llvm14ToolOutputFileE", !90, i64 0, !95, i64 40, !96, i64 144}
-!98 = !{!97, !96, i64 144}
-!99 = !{!97, !20, i64 32}
-!100 = !{!91, !20, i64 96}
-!101 = !{!"_ZTSN4llvm2cl11initializerIA2_cEE", !14, i64 0}
-!102 = !{!101, !14, i64 0}
+!70 = !{!49}
+!71 = !{!"p1 _ZTSN4llvm6ModuleE", !11, i64 0}
+!72 = !{!71, !71, i64 0}
+!73 = !{!"p1 _ZTSN4llvm13ErrorInfoBaseE", !11, i64 0}
+!74 = !{!73, !73, i64 0}
+!75 = !{!"_ZTSN4llvm5ErrorE", !73, i64 0}
+!76 = !{!75, !73, i64 0}
+!77 = !{!11, !11, i64 0}
+!78 = !{!"p1 _ZTSN4llvm15ilist_node_baseILb0EvEE", !11, i64 0}
+!79 = !{!"_ZTSN4llvm12ilist_detail18node_base_prevnextINS_15ilist_node_baseILb0EvEELb0EEE", !78, i64 0, !78, i64 8}
+!80 = !{!79, !78, i64 8}
+!81 = !{!"llvm.loop.mustprogress"}
+!82 = !{!"_ZTSSt10error_code", !6, i64 0, !59, i64 8}
+!83 = !{!82, !6, i64 0}
+!84 = !{!82, !59, i64 8}
+!85 = !{!57}
+!86 = !{!"_ZTSN4llvm16CleanupInstallerE", !17, i64 0, !20, i64 32}
+!87 = !{!"_ZTSSt22_Optional_payload_baseIN4llvm14raw_fd_ostreamEE", !5, i64 0, !20, i64 96}
+!88 = !{!"_ZTSSt17_Optional_payloadIN4llvm14raw_fd_ostreamELb1ELb0ELb0EE", !87, i64 0}
+!89 = !{!"_ZTSSt17_Optional_payloadIN4llvm14raw_fd_ostreamELb0ELb0ELb0EE", !88, i64 0}
+!90 = !{!"_ZTSSt14_Optional_baseIN4llvm14raw_fd_ostreamELb0ELb0EE", !89, i64 0}
+!91 = !{!"_ZTSSt8optionalIN4llvm14raw_fd_ostreamEE", !90, i64 0}
+!92 = !{!"p1 _ZTSN4llvm14raw_fd_ostreamE", !11, i64 0}
+!93 = !{!"_ZTSN4llvm14ToolOutputFileE", !86, i64 0, !91, i64 40, !92, i64 144}
+!94 = !{!93, !92, i64 144}
+!95 = !{!93, !20, i64 32}
+!96 = !{!87, !20, i64 96}
+!97 = !{!"_ZTSN4llvm2cl11initializerIA2_cEE", !14, i64 0}
+!98 = !{!97, !14, i64 0}
 end_hunk_0

@@ -205,9 +205,9 @@ bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 16 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
+  %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %i.b = tail call ptr @_ZNKSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE4findERS7_(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(32) %1)
   %.not.i.i.not = icmp eq ptr %i.b, null
   br i1 %.not.i.i.not, label %bb.n, label %bb.b
@@ -345,11 +345,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
   %i.aw = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 3 uses
   store ptr %i.aw, ptr %5, align 8, !tbaa !17
-  store i8 45, ptr %i.aw, align 8, !tbaa !21
   %i.ax = getelementptr inbounds nuw i8, ptr %5, i64 8
   store i64 1, ptr %i.ax, align 8, !tbaa !20
-  %8 = getelementptr inbounds nuw i8, ptr %5, i64 17
-  store i8 0, ptr %8, align 1, !tbaa !21
+  store i16 45, ptr %i.aw, align 8
   %i.ay = icmp eq i64 %.pre, 1
   br i1 %i.ay, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit66, label %bb.h
 
@@ -374,11 +372,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit7
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
   %i.be = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 3 uses
   store ptr %i.be, ptr %7, align 8, !tbaa !17
-  store i8 43, ptr %i.be, align 8, !tbaa !21
   %i.bf = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.bf, align 8, !tbaa !20
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %9, align 1, !tbaa !21
+  store i16 43, ptr %i.be, align 8
   %i.bg = load ptr, ptr %3, align 8, !tbaa !23
   %lhsc112 = load i8, ptr %i.bg, align 1
   %rhsc113 = load i8, ptr %i.be, align 8
@@ -422,11 +418,9 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit7
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #27
   %i.bs = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
   store ptr %i.bs, ptr %7, align 8, !tbaa !17
-  store i8 43, ptr %i.bs, align 8, !tbaa !21
   %i.bt = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.bt, align 8, !tbaa !20
-  %10 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %10, align 1, !tbaa !21
+  store i16 43, ptr %i.bs, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87.thread121
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit87.thread121: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit75.thread105, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit75.thread105.thread

@@ -202,7 +202,7 @@ bb.a:
 define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN4YAMLlsERSoRKNS_5TokenE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(84) %1) local_unnamed_addr #1 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.b = load i32, ptr %i.a, align 4, !tbaa !33
   %i.c = zext i32 %i.b to i64
@@ -248,9 +248,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZStl
   br i1 %.not43, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 17
+  %i.w = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 5 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %3, i64 8
   br label %bb.c
 
 ._crit_edge:                                      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit33, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
@@ -274,11 +273,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit22: ; preds = %bb.
 bb.c:                                             ; preds = %.lr.ph, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit33
   %.sroa.038.044 = phi ptr [ %i.t, %.lr.ph ], [ %i.ai, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit33 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  store ptr %4, ptr %3, align 8, !tbaa !46
-  store i8 32, ptr %4, align 8, !tbaa !47
-  store i64 1, ptr %i.w, align 8, !tbaa !34
-  store i8 0, ptr %i.x, align 1, !tbaa !47
-  %i.ab = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %4, i64 noundef 1)
+  store ptr %i.w, ptr %3, align 8, !tbaa !46
+  store i64 1, ptr %i.x, align 8, !tbaa !34
+  store i16 32, ptr %i.w, align 8
+  %i.ab = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull %i.w, i64 noundef 1)
           to label %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit28 unwind label %bb.d
 
 _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit28: ; preds = %bb.c
@@ -290,7 +288,7 @@ _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic
 
 _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit30: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit28
   %i.ag = load ptr, ptr %3, align 8, !tbaa !35    ; 2 uses
-  %i.ah = icmp eq ptr %i.ag, %4
+  %i.ah = icmp eq ptr %i.ag, %i.w
   br i1 %i.ah, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit33, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i31
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i31: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit30
@@ -307,7 +305,7 @@ bb.d:                                             ; preds = %_ZStlsIcSt11char_tr
   %i.aj = landingpad { ptr, i32 }
           cleanup
   %i.ak = load ptr, ptr %3, align 8, !tbaa !35    ; 2 uses
-  %i.al = icmp eq ptr %i.ak, %4
+  %i.al = icmp eq ptr %i.ak, %i.w
   br i1 %i.al, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit36, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i34
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i34: ; preds = %bb.d

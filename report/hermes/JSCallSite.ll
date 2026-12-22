@@ -141,7 +141,7 @@ bb.c:                                             ; preds = %bb.a
   br label %_ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE0EEEPvj.exit.i.i.i.i
 
 _ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE0EEEPvj.exit.i.i.i.i: ; preds = %bb.c, %bb.b
-  %i.j = phi ptr [ %i.i, %bb.b ], [ %i.d, %bb.c ] ; 10 uses
+  %i.j = phi ptr [ %i.i, %bb.b ], [ %i.d, %bb.c ] ; 9 uses
   %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i = load i64, ptr %i.a, align 8, !tbaa !16 ; 2 uses
   %i.k = and i64 %.sroa.0.0.copyload.i.i.i.i.i.i.i.i.i, 281474976710655
   %.sroa.0.0.copyload.i.i.i4.i.i.i.i.i.i = load i64, ptr %i.b, align 8, !tbaa !16 ; 2 uses
@@ -191,9 +191,7 @@ _ZN6hermes2vm7Runtime10makeAFixedINS0_10JSCallSiteELNS0_12HasFinalizerE0ELNS0_9L
   store i64 %i.ah, ptr %i.ai, align 8, !tbaa !32
   store i32 503316520, ptr %i.j, align 8, !tbaa !33
   %.01320.i.ptr.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 32
-  store i32 14, ptr %.01320.i.ptr.i.i, align 8, !tbaa !6
-  %.01320.i.ptr.1.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 36
-  store i32 14, ptr %.01320.i.ptr.1.i.i, align 4, !tbaa !6
+  store i64 60129542158, ptr %.01320.i.ptr.i.i, align 8
   %i.aj = ptrtoint ptr %i.j to i64
   %i.ak = or i64 %i.aj, -281474976710656
   %.fca.1.insert = insertvalue { i32, i64 } { i32 1, i64 poison }, i64 %i.ak, 1

@@ -202,29 +202,29 @@ declare noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo9_M_insertIdEERSoT_
 ; Function Attrs: uwtable
 define internal void @_GLOBAL__sub_I_parser.cpp() #19 section ".text.startup" personality ptr @__gxx_personality_v0 {
 bb.a:
-  %0 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %0 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %1 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %i.a = alloca i32, align 4                      ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %i.c = alloca i32, align 4                      ; 5 uses
@@ -533,11 +533,9 @@ __cxx_global_var_init.exit:                       ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #25
   %i.bg = getelementptr inbounds nuw i8, ptr %19, i64 16 ; 6 uses
   store ptr %i.bg, ptr %19, align 8, !tbaa !43
-  store i8 33, ptr %i.bg, align 8, !tbaa !46
   %i.bh = getelementptr inbounds nuw i8, ptr %19, i64 8
   store i64 1, ptr %i.bh, align 8, !tbaa !45
-  %23 = getelementptr inbounds nuw i8, ptr %19, i64 17
-  store i8 0, ptr %23, align 1, !tbaa !46
+  store i16 33, ptr %i.bg, align 8
   %i.bi = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal7UnaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_19unary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %19)
           to label %bb.an unwind label %bb.ar
 
@@ -558,11 +556,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #25
   %i.bn = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 6 uses
   store ptr %i.bn, ptr %20, align 8, !tbaa !43
-  store i8 126, ptr %i.bn, align 8, !tbaa !46
   %i.bo = getelementptr inbounds nuw i8, ptr %20, i64 8
   store i64 1, ptr %i.bo, align 8, !tbaa !45
-  %24 = getelementptr inbounds nuw i8, ptr %20, i64 17
-  store i8 0, ptr %24, align 1, !tbaa !46
+  store i16 126, ptr %i.bn, align 8
   %i.bp = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal7UnaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_19unary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %20)
           to label %bb.ao unwind label %bb.as
 
@@ -583,11 +579,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #25
   %i.bu = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 6 uses
   store ptr %i.bu, ptr %21, align 8, !tbaa !43
-  store i8 43, ptr %i.bu, align 8, !tbaa !46
   %i.bv = getelementptr inbounds nuw i8, ptr %21, i64 8
   store i64 1, ptr %i.bv, align 8, !tbaa !45
-  %25 = getelementptr inbounds nuw i8, ptr %21, i64 17
-  store i8 0, ptr %25, align 1, !tbaa !46
+  store i16 43, ptr %i.bu, align 8
   %i.bw = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal7UnaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_19unary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %21)
           to label %bb.ap unwind label %bb.at
 
@@ -608,11 +602,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #25
   %i.cb = getelementptr inbounds nuw i8, ptr %22, i64 16 ; 6 uses
   store ptr %i.cb, ptr %22, align 8, !tbaa !43
-  store i8 45, ptr %i.cb, align 8, !tbaa !46
   %i.cc = getelementptr inbounds nuw i8, ptr %22, i64 8
   store i64 1, ptr %i.cc, align 8, !tbaa !45
-  %26 = getelementptr inbounds nuw i8, ptr %22, i64 17
-  store i8 0, ptr %26, align 1, !tbaa !46
+  store i16 45, ptr %i.cb, align 8
   %i.cd = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal7UnaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_19unary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %22)
           to label %bb.aq unwind label %bb.au
 
@@ -712,11 +704,9 @@ __cxx_global_var_init.1.exit:                     ; preds = %bb.aq, %_ZNKSt7__cx
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #25
   %i.dd = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   store ptr %i.dd, ptr %0, align 8, !tbaa !43
-  store i8 42, ptr %i.dd, align 8, !tbaa !46
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 1, ptr %i.de, align 8, !tbaa !45
-  %27 = getelementptr inbounds nuw i8, ptr %0, i64 17
-  store i8 0, ptr %27, align 1, !tbaa !46
+  store i16 42, ptr %i.dd, align 8
   %i.df = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %0)
           to label %bb.aw unwind label %bb.bp
 
@@ -737,11 +727,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #25
   %i.dk = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
   store ptr %i.dk, ptr %1, align 8, !tbaa !43
-  store i8 47, ptr %i.dk, align 8, !tbaa !46
   %i.dl = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 1, ptr %i.dl, align 8, !tbaa !45
-  %28 = getelementptr inbounds nuw i8, ptr %1, i64 17
-  store i8 0, ptr %28, align 1, !tbaa !46
+  store i16 47, ptr %i.dk, align 8
   %i.dm = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %1)
           to label %bb.ax unwind label %bb.bq
 
@@ -762,11 +750,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
   %i.dr = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
   store ptr %i.dr, ptr %2, align 8, !tbaa !43
-  store i8 37, ptr %i.dr, align 8, !tbaa !46
   %i.ds = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 1, ptr %i.ds, align 8, !tbaa !45
-  %29 = getelementptr inbounds nuw i8, ptr %2, i64 17
-  store i8 0, ptr %29, align 1, !tbaa !46
+  store i16 37, ptr %i.dr, align 8
   %i.dt = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.ay unwind label %bb.br
 
@@ -787,11 +773,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.dy = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 6 uses
   store ptr %i.dy, ptr %3, align 8, !tbaa !43
-  store i8 43, ptr %i.dy, align 8, !tbaa !46
   %i.dz = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 1, ptr %i.dz, align 8, !tbaa !45
-  %30 = getelementptr inbounds nuw i8, ptr %3, i64 17
-  store i8 0, ptr %30, align 1, !tbaa !46
+  store i16 43, ptr %i.dy, align 8
   %i.ea = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %bb.az unwind label %bb.bs
 
@@ -812,11 +796,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   %i.ef = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 6 uses
   store ptr %i.ef, ptr %4, align 8, !tbaa !43
-  store i8 45, ptr %i.ef, align 8, !tbaa !46
   %i.eg = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 1, ptr %i.eg, align 8, !tbaa !45
-  %31 = getelementptr inbounds nuw i8, ptr %4, i64 17
-  store i8 0, ptr %31, align 1, !tbaa !46
+  store i16 45, ptr %i.ef, align 8
   %i.eh = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %4)
           to label %bb.ba unwind label %bb.bt
 
@@ -887,11 +869,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
   %i.fc = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 6 uses
   store ptr %i.fc, ptr %7, align 8, !tbaa !43
-  store i8 62, ptr %i.fc, align 8, !tbaa !46
   %i.fd = getelementptr inbounds nuw i8, ptr %7, i64 8
   store i64 1, ptr %i.fd, align 8, !tbaa !45
-  %32 = getelementptr inbounds nuw i8, ptr %7, i64 17
-  store i8 0, ptr %32, align 1, !tbaa !46
+  store i16 62, ptr %i.fc, align 8
   %i.fe = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %7)
           to label %bb.bd unwind label %bb.bw
 
@@ -937,11 +917,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #25
   %i.fr = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 6 uses
   store ptr %i.fr, ptr %9, align 8, !tbaa !43
-  store i8 60, ptr %i.fr, align 8, !tbaa !46
   %i.fs = getelementptr inbounds nuw i8, ptr %9, i64 8
   store i64 1, ptr %i.fs, align 8, !tbaa !45
-  %33 = getelementptr inbounds nuw i8, ptr %9, i64 17
-  store i8 0, ptr %33, align 1, !tbaa !46
+  store i16 60, ptr %i.fr, align 8
   %i.ft = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %9)
           to label %bb.bf unwind label %bb.by
 
@@ -1062,11 +1040,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #25
   %i.he = getelementptr inbounds nuw i8, ptr %14, i64 16 ; 6 uses
   store ptr %i.he, ptr %14, align 8, !tbaa !43
-  store i8 38, ptr %i.he, align 8, !tbaa !46
   %i.hf = getelementptr inbounds nuw i8, ptr %14, i64 8
   store i64 1, ptr %i.hf, align 8, !tbaa !45
-  %34 = getelementptr inbounds nuw i8, ptr %14, i64 17
-  store i8 0, ptr %34, align 1, !tbaa !46
+  store i16 38, ptr %i.he, align 8
   %i.hg = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %14)
           to label %bb.bk unwind label %bb.cd
 
@@ -1087,11 +1063,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #25
   %i.hl = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 6 uses
   store ptr %i.hl, ptr %15, align 8, !tbaa !43
-  store i8 94, ptr %i.hl, align 8, !tbaa !46
   %i.hm = getelementptr inbounds nuw i8, ptr %15, i64 8
   store i64 1, ptr %i.hm, align 8, !tbaa !45
-  %35 = getelementptr inbounds nuw i8, ptr %15, i64 17
-  store i8 0, ptr %35, align 1, !tbaa !46
+  store i16 94, ptr %i.hl, align 8
   %i.hn = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %15)
           to label %bb.bl unwind label %bb.ce
 
@@ -1112,11 +1086,9 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #25
   %i.hs = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 6 uses
   store ptr %i.hs, ptr %16, align 8, !tbaa !43
-  store i8 124, ptr %i.hs, align 8, !tbaa !46
   %i.ht = getelementptr inbounds nuw i8, ptr %16, i64 8
   store i64 1, ptr %i.ht, align 8, !tbaa !45
-  %36 = getelementptr inbounds nuw i8, ptr %16, i64 17
-  store i8 0, ptr %36, align 1, !tbaa !46
+  store i16 124, ptr %i.hs, align 8
   %i.hu = invoke noundef nonnull align 4 dereferenceable(4) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN7jsonnet8internal8BinaryOpESt4lessIS5_ESaISt4pairIKS5_S8_EEEixEOS5_(ptr noundef nonnull align 8 dereferenceable(48) @_ZN7jsonnet8internal12_GLOBAL__N_110binary_mapB5cxx11E, ptr noundef nonnull align 8 dereferenceable(32) %16)
           to label %bb.bm unwind label %bb.cf
 

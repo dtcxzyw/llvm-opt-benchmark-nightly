@@ -205,9 +205,8 @@ bb.e:                                             ; preds = %bb.d
   %i.x = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.x, align 8, !tbaa !113
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4 ; 2 uses
-  store i8 1, ptr %i.y, align 4, !tbaa !115
-  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5 ; 2 uses
-  store i8 1, ptr %i.z, align 1, !tbaa !116
+  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5
+  store i16 257, ptr %i.y, align 4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 24
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 56
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 96
@@ -277,9 +276,8 @@ bb.m:                                             ; preds = %bb.l
   %i.au = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.au, align 8, !tbaa !113
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 4 ; 2 uses
-  store i8 1, ptr %i.av, align 4, !tbaa !115
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5 ; 2 uses
-  store i8 1, ptr %i.aw, align 1, !tbaa !116
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5
+  store i16 257, ptr %i.av, align 4
   %i.ax = getelementptr inbounds nuw i8, ptr %i.au, i64 24
   %i.ay = getelementptr inbounds nuw i8, ptr %i.au, i64 56
   %i.az = getelementptr inbounds nuw i8, ptr %i.au, i64 96
@@ -353,9 +351,8 @@ bb.t:                                             ; preds = %bb.l
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit: ; preds = %bb.t
   store i32 0, ptr %i.br, align 8, !tbaa !113
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4 ; 2 uses
-  store i8 1, ptr %i.bs, align 4, !tbaa !115
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 3 uses
-  store i8 1, ptr %i.bt, align 1, !tbaa !116
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 2 uses
+  store i16 257, ptr %i.bs, align 4
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   %i.bv = getelementptr inbounds nuw i8, ptr %i.br, i64 56 ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.br, i64 96
@@ -369,9 +366,8 @@ _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5reset
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit87: ; preds = %_ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit
   store i32 0, ptr %i.bx, align 8, !tbaa !113
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 4 ; 2 uses
-  store i8 1, ptr %i.by, align 4, !tbaa !115
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 3 uses
-  store i8 1, ptr %i.bz, align 1, !tbaa !116
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 2 uses
+  store i16 257, ptr %i.by, align 4
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bx, i64 24
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bx, i64 56 ; 3 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bx, i64 96
@@ -774,9 +770,8 @@ bb.e:                                             ; preds = %bb.d
   %i.x = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.x, align 8, !tbaa !113
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4 ; 2 uses
-  store i8 1, ptr %i.y, align 4, !tbaa !115
-  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5 ; 2 uses
-  store i8 1, ptr %i.z, align 1, !tbaa !116
+  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5
+  store i16 257, ptr %i.y, align 4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 24
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 56
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 96
@@ -846,9 +841,8 @@ bb.m:                                             ; preds = %bb.l
   %i.au = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.au, align 8, !tbaa !113
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 4 ; 2 uses
-  store i8 1, ptr %i.av, align 4, !tbaa !115
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5 ; 2 uses
-  store i8 1, ptr %i.aw, align 1, !tbaa !116
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5
+  store i16 257, ptr %i.av, align 4
   %i.ax = getelementptr inbounds nuw i8, ptr %i.au, i64 24
   %i.ay = getelementptr inbounds nuw i8, ptr %i.au, i64 56
   %i.az = getelementptr inbounds nuw i8, ptr %i.au, i64 96
@@ -922,9 +916,8 @@ bb.t:                                             ; preds = %bb.l
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit: ; preds = %bb.t
   store i32 0, ptr %i.br, align 8, !tbaa !113
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4 ; 2 uses
-  store i8 1, ptr %i.bs, align 4, !tbaa !115
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 3 uses
-  store i8 1, ptr %i.bt, align 1, !tbaa !116
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 2 uses
+  store i16 257, ptr %i.bs, align 4
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   %i.bv = getelementptr inbounds nuw i8, ptr %i.br, i64 56 ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.br, i64 96
@@ -938,9 +931,8 @@ _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5reset
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit87: ; preds = %_ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit
   store i32 0, ptr %i.bx, align 8, !tbaa !113
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 4 ; 2 uses
-  store i8 1, ptr %i.by, align 4, !tbaa !115
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 3 uses
-  store i8 1, ptr %i.bz, align 1, !tbaa !116
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 2 uses
+  store i16 257, ptr %i.by, align 4
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bx, i64 24
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bx, i64 56 ; 3 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bx, i64 96
@@ -1343,9 +1335,8 @@ bb.e:                                             ; preds = %bb.d
   %i.x = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.x, align 8, !tbaa !113
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 4 ; 2 uses
-  store i8 1, ptr %i.y, align 4, !tbaa !115
-  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5 ; 2 uses
-  store i8 1, ptr %i.z, align 1, !tbaa !116
+  %i.z = getelementptr inbounds nuw i8, ptr %i.x, i64 5
+  store i16 257, ptr %i.y, align 4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 24
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 56
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 96
@@ -1415,9 +1406,8 @@ bb.m:                                             ; preds = %bb.l
   %i.au = call noalias noundef nonnull dereferenceable(104) ptr @_Znwm(i64 noundef 104) #37 ; 9 uses
   store i32 0, ptr %i.au, align 8, !tbaa !113
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 4 ; 2 uses
-  store i8 1, ptr %i.av, align 4, !tbaa !115
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5 ; 2 uses
-  store i8 1, ptr %i.aw, align 1, !tbaa !116
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 5
+  store i16 257, ptr %i.av, align 4
   %i.ax = getelementptr inbounds nuw i8, ptr %i.au, i64 24
   %i.ay = getelementptr inbounds nuw i8, ptr %i.au, i64 56
   %i.az = getelementptr inbounds nuw i8, ptr %i.au, i64 96
@@ -1491,9 +1481,8 @@ bb.t:                                             ; preds = %bb.l
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit: ; preds = %bb.t
   store i32 0, ptr %i.br, align 8, !tbaa !113
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 4 ; 2 uses
-  store i8 1, ptr %i.bs, align 4, !tbaa !115
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 3 uses
-  store i8 1, ptr %i.bt, align 1, !tbaa !116
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 5 ; 2 uses
+  store i16 257, ptr %i.bs, align 4
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   %i.bv = getelementptr inbounds nuw i8, ptr %i.br, i64 56 ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.br, i64 96
@@ -1507,9 +1496,8 @@ _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5reset
 _ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit87: ; preds = %_ZNSt10unique_ptrIN8LightGBM19TrainingShareStatesESt14default_deleteIS1_EE5resetEPS1_.exit
   store i32 0, ptr %i.bx, align 8, !tbaa !113
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 4 ; 2 uses
-  store i8 1, ptr %i.by, align 4, !tbaa !115
-  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 3 uses
-  store i8 1, ptr %i.bz, align 1, !tbaa !116
+  %i.bz = getelementptr inbounds nuw i8, ptr %i.bx, i64 5 ; 2 uses
+  store i16 257, ptr %i.by, align 4
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bx, i64 24
   %i.cb = getelementptr inbounds nuw i8, ptr %i.bx, i64 56 ; 3 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bx, i64 96
