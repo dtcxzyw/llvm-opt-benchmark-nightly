@@ -205,28 +205,17 @@ bb.dfo:                                           ; preds = %.preheader12865, %_
   %.02615.idx13088 = phi i64 [ 0, %.preheader12865 ], [ %.02615.add, %_ZN8nlohmann16json_abi_v3_12_012json_pointerINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit9675 ] ; 2 uses
   %.02615.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.02615.idx13088
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
-  %i.kwu = load ptr, ptr %.02615.ptr, align 8, !tbaa !73 ; 5 uses
+  %i.kwu = load ptr, ptr %.02615.ptr, align 8, !tbaa !73 ; 4 uses
   store ptr %i.kwu, ptr %i.a, align 8, !tbaa !73
   call void @llvm.lifetime.start.p0(ptr nonnull %948) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %949) #29
   store ptr %i.kvd, ptr %949, align 8, !tbaa !38
-  %1341 = icmp eq ptr %i.kwu, null
-  br i1 %1341, label %1342, label %1343
+  %1341 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.kwu) #29 ; 8 uses
+  %1342 = icmp ugt i64 %1341, 15
+  br i1 %1342, label %bb.dfp, label %._crit_edge.i.i9608
 
-1342:                                             ; preds = %bb.dfo
-  invoke void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.325) #33
-          to label %.noexc9612 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.noexc9612:                                       ; preds = %1342
-  unreachable
-
-1343:                                             ; preds = %bb.dfo
-  %1344 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.kwu) #29 ; 8 uses
-  %1345 = icmp ugt i64 %1344, 15
-  br i1 %1345, label %bb.dfp, label %._crit_edge.i.i9608
-
-bb.dfp:                                           ; preds = %1343
-  %i.kwv = icmp slt i64 %1344, 0
+bb.dfp:                                           ; preds = %bb.dfo
+  %i.kwv = icmp slt i64 %1341, 0
   br i1 %i.kwv, label %.noexc.i9611, label %bb.dfq
 
 .noexc.i9611:                                     ; preds = %bb.dfp
@@ -237,7 +226,7 @@ bb.dfp:                                           ; preds = %1343
   unreachable
 
 bb.dfq:                                           ; preds = %bb.dfp
-  %i.kww = add nuw i64 %1344, 1                   ; 2 uses
+  %i.kww = add nuw i64 %1341, 1                   ; 2 uses
   %i.kwx = icmp slt i64 %i.kww, 0
   br i1 %i.kwx, label %.noexc11.i9610, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i9609, !prof !74
 
@@ -254,12 +243,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i9609
 
 .noexc9615:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i9609
   store ptr %i.kwy, ptr %949, align 8, !tbaa !47
-  store i64 %1344, ptr %i.kvd, align 8, !tbaa !42
+  store i64 %1341, ptr %i.kvd, align 8, !tbaa !42
   br label %._crit_edge.i.i9608
 
-._crit_edge.i.i9608:                              ; preds = %.noexc9615, %1343
-  %i.kwz = phi ptr [ %i.kwy, %.noexc9615 ], [ %i.kvd, %1343 ] ; 3 uses
-  switch i64 %1344, label %bb.dfs [
+._crit_edge.i.i9608:                              ; preds = %.noexc9615, %bb.dfo
+  %i.kwz = phi ptr [ %i.kwy, %.noexc9615 ], [ %i.kvd, %bb.dfo ] ; 3 uses
+  switch i64 %1341, label %bb.dfs [
     i64 1, label %bb.dfr
     i64 0, label %bb.dft
   ]
@@ -270,12 +259,12 @@ bb.dfr:                                           ; preds = %._crit_edge.i.i9608
   br label %bb.dft
 
 bb.dfs:                                           ; preds = %._crit_edge.i.i9608
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.kwz, ptr nonnull align 1 %i.kwu, i64 %1344, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.kwz, ptr nonnull align 1 %i.kwu, i64 %1341, i1 false)
   br label %bb.dft
 
 bb.dft:                                           ; preds = %bb.dfs, %bb.dfr, %._crit_edge.i.i9608
-  store i64 %1344, ptr %i.kve, align 8, !tbaa !41
-  %i.kxb = getelementptr inbounds nuw i8, ptr %i.kwz, i64 %1344
+  store i64 %1341, ptr %i.kve, align 8, !tbaa !41
+  %i.kxb = getelementptr inbounds nuw i8, ptr %i.kwz, i64 %1341
   store i8 0, ptr %i.kxb, align 1, !tbaa !42
   invoke void @_ZN8nlohmann16json_abi_v3_12_012json_pointerINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE5splitERKS7_(ptr dead_on_unwind nonnull writable sret(%"class.std::vector") align 8 dereferenceable(24) %948, ptr noundef nonnull align 8 dereferenceable(32) %949)
           to label %_ZN8nlohmann16json_abi_v3_12_012json_pointerINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEC2ERKS7_.exit9618 unwind label %bb.dgt
@@ -678,7 +667,7 @@ _ZN8nlohmann16json_abi_v3_12_012json_pointerINSt7__cxx1112basic_stringIcSt11char
   %.not = icmp eq i64 %.02615.add, 96
   br i1 %.not, label %.loopexit12866, label %bb.dfo
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i9609, %.noexc11.i9610, %.noexc.i9611, %1342
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i9609, %.noexc11.i9610, %.noexc.i9611
   %lpad.loopexit.split-lp15619 = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit9678

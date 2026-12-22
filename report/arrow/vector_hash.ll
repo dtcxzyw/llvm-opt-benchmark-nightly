@@ -205,13 +205,11 @@ bb.ck:                                            ; preds = %_ZN5arrow7compute12
   %.062.idx425.i = phi i64 [ 0, %.preheader.i ], [ %.062.add.i, %_ZN5arrow7compute12VectorKernelD2Ev.exit173.i ] ; 2 uses
   %.062.ptr426.i = getelementptr inbounds nuw i8, ptr @constinit.40, i64 %.062.idx425.i
   call void @llvm.lifetime.start.p0(ptr nonnull %105) #32
-  %i.ks = load i32, ptr %.062.ptr426.i, align 4, !tbaa !1116 ; 4 uses
-  %168 = icmp ult i32 %i.ks, 41
+  %i.ks = load i32, ptr %.062.ptr426.i, align 4, !tbaa !1116 ; 3 uses
   %switch.maskindex1332 = zext nneg i32 %i.ks to i64
   %switch.shifted1333 = lshr i64 1846869490687, %switch.maskindex1332
   %switch.lobit1334 = trunc i64 %switch.shifted1333 to i1
-  %or.cond1337 = select i1 %168, i1 %switch.lobit1334, i1 false
-  br i1 %or.cond1337, label %switch.lookup1331, label %.invoke
+  br i1 %switch.lobit1334, label %switch.lookup1331, label %.invoke
 
 switch.lookup1331:                                ; preds = %bb.ck
   %i.kt = zext nneg i32 %i.ks to i64
@@ -614,13 +612,11 @@ bb.rj:                                            ; preds = %_ZN5arrow7compute12
   %.062.idx425.i203 = phi i64 [ 0, %.preheader.i202 ], [ %.062.add.i264, %_ZN5arrow7compute12VectorKernelD2Ev.exit173.i263 ] ; 2 uses
   %.062.ptr426.i204 = getelementptr inbounds nuw i8, ptr @constinit.40, i64 %.062.idx425.i203
   call void @llvm.lifetime.start.p0(ptr nonnull %61) #32
-  %i.baf = load i32, ptr %.062.ptr426.i204, align 4, !tbaa !1116 ; 4 uses
-  %169 = icmp ult i32 %i.baf, 41
+  %i.baf = load i32, ptr %.062.ptr426.i204, align 4, !tbaa !1116 ; 3 uses
   %switch.maskindex1364 = zext nneg i32 %i.baf to i64
   %switch.shifted1365 = lshr i64 1846869490687, %switch.maskindex1364
   %switch.lobit1366 = trunc i64 %switch.shifted1365 to i1
-  %or.cond1369 = select i1 %169, i1 %switch.lobit1366, i1 false
-  br i1 %or.cond1369, label %switch.lookup1363, label %.invoke1289
+  br i1 %switch.lobit1366, label %switch.lookup1363, label %.invoke1289
 
 switch.lookup1363:                                ; preds = %bb.rj
   %i.bag = zext nneg i32 %i.baf to i64
@@ -1023,13 +1019,11 @@ bb.agl:                                           ; preds = %_ZN5arrow7compute12
   %.062.idx425.i635 = phi i64 [ 0, %.preheader.i634 ], [ %.062.add.i696, %_ZN5arrow7compute12VectorKernelD2Ev.exit173.i695 ] ; 2 uses
   %.062.ptr426.i636 = getelementptr inbounds nuw i8, ptr @constinit.40, i64 %.062.idx425.i635
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #32
-  %i.cpr = load i32, ptr %.062.ptr426.i636, align 4, !tbaa !1116 ; 4 uses
-  %170 = icmp ult i32 %i.cpr, 41
+  %i.cpr = load i32, ptr %.062.ptr426.i636, align 4, !tbaa !1116 ; 3 uses
   %switch.maskindex1396 = zext nneg i32 %i.cpr to i64
   %switch.shifted1397 = lshr i64 1846869490687, %switch.maskindex1396
   %switch.lobit1398 = trunc i64 %switch.shifted1397 to i1
-  %or.cond1401 = select i1 %170, i1 %switch.lobit1398, i1 false
-  br i1 %or.cond1401, label %switch.lookup1395, label %.invoke1291
+  br i1 %switch.lobit1398, label %switch.lookup1395, label %.invoke1291
 
 switch.lookup1395:                                ; preds = %bb.agl
   %i.cps = zext nneg i32 %i.cpr to i64

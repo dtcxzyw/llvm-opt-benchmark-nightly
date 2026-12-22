@@ -204,8 +204,7 @@ bb.a:
   call void @_Z12utf8_to_wideB5cxx11St17basic_string_viewIcSt11char_traitsIcEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %5, i64 %1, ptr %2)
   %i.a = load ptr, ptr %5, align 8, !tbaa !27
   %i.b = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 6 uses
-  %i.c = load i64, ptr %i.b, align 8, !tbaa !24   ; 3 uses
-  %8 = icmp eq i64 %i.c, 0
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !24   ; 2 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %.critedge
@@ -215,18 +214,15 @@ bb.b:                                             ; preds = %bb.a, %.critedge
   %.sroa.222.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.0.ptr, i64 8
   %.sroa.222.0.copyload = load ptr, ptr %.sroa.222.0..sroa_idx, align 8, !tbaa !98
   %.not.i.i = icmp eq i64 %i.c, %.sroa.021.0.copyload
-  br i1 %.not.i.i, label %.preheader.i.i, label %.critedge
-
-.preheader.i.i:                                   ; preds = %bb.b
-  br i1 %8, label %.loopexit.a, label %.lr.ph.i.i
+  br i1 %.not.i.i, label %.lr.ph.i.i, label %.critedge
 
 bb.c:                                             ; preds = %_Z10my_tolowerc.exit12.i.i
   %i.d = add nuw i64 %.0817.i.i, 1                ; 2 uses
   %exitcond.not.i.i = icmp eq i64 %i.d, %i.c
   br i1 %exitcond.not.i.i, label %.loopexit.a, label %.lr.ph.i.i, !llvm.loop !163
 
-.lr.ph.i.i:                                       ; preds = %.preheader.i.i, %bb.c
-  %.0817.i.i = phi i64 [ %i.d, %bb.c ], [ 0, %.preheader.i.i ] ; 3 uses
+.lr.ph.i.i:                                       ; preds = %bb.b, %bb.c
+  %.0817.i.i = phi i64 [ %i.d, %bb.c ], [ 0, %bb.b ] ; 3 uses
   %i.e = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.0817.i.i
   %i.f = load i32, ptr %i.e, align 4, !tbaa !26   ; 2 uses
   %i.g = trunc i32 %i.f to i8                     ; 2 uses
@@ -258,7 +254,7 @@ _Z10my_tolowerc.exit12.i.i:                       ; preds = %bb.e, %_Z10my_tolow
   %.not10.i.i = icmp eq i8 %.0.i.i.i, %.0.i11.i.i
   br i1 %.not10.i.i, label %bb.c, label %.critedge
 
-.loopexit.a:                                      ; preds = %.preheader.i.i, %bb.c
+.loopexit.a:                                      ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #2
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #2
   invoke void @_Z12utf8_to_wideB5cxx11St17basic_string_viewIcSt11char_traitsIcEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %7, i64 %3, ptr %4)

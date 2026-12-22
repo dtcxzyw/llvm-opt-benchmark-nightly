@@ -171,17 +171,13 @@ vector.body607:                                   ; preds = %vector.body599, %ve
 .lr.ph.4:                                         ; preds = %vector.body607
   %i.bm = getelementptr inbounds nuw i8, ptr %0, i64 136670
   store i16 16383, ptr %i.bm, align 2, !tbaa !75
-  br label %.preheader317
+  br label %iter.check
 
-.preheader317:                                    ; preds = %.lr.ph.4, %._crit_edge326
+iter.check:                                       ; preds = %.lr.ph.4, %._crit_edge326
   %indvars.iv420 = phi i64 [ %indvars.iv.next421, %._crit_edge326 ], [ 0, %.lr.ph.4 ] ; 3 uses
-  %.0232328 = phi i32 [ %.1233.lcssa, %._crit_edge326 ], [ 0, %.lr.ph.4 ] ; 2 uses
+  %.0232328 = phi i64 [ %indvars.iv.next417.lcssa, %._crit_edge326 ], [ 0, %.lr.ph.4 ]
   %1 = getelementptr inbounds nuw i8, ptr @_ZZN6LibRaw19kodak_radc_load_rawEvE3src, i64 %indvars.iv420 ; 2 uses
-  %2 = load i8, ptr %1, align 2, !tbaa !77        ; 2 uses
-  %.not378 = icmp ugt i8 %2, 8
-  br i1 %.not378, label %._crit_edge326, label %iter.check
-
-iter.check:                                       ; preds = %.preheader317
+  %2 = load i8, ptr %1, align 2, !tbaa !77
   %i.bn = zext nneg i8 %2 to i32                  ; 2 uses
   %i.bo = lshr i32 256, %i.bn                     ; 2 uses
   %i.bp = shl nuw nsw i32 %i.bn, 8
@@ -190,7 +186,8 @@ iter.check:                                       ; preds = %.preheader317
   %i.bs = zext i8 %i.br to i32
   %i.bt = or disjoint i32 %i.bp, %i.bs
   %i.bu = trunc nuw nsw i32 %i.bt to i16          ; 3 uses
-  %3 = sext i32 %.0232328 to i64                  ; 5 uses
+  %sext = shl i64 %.0232328, 32
+  %3 = ashr exact i64 %sext, 32                   ; 5 uses
   %i.bv = add nsw i32 %i.bo, -1                   ; 3 uses
   %i.bw = zext i32 %i.bv to i64
   %i.bx = add nuw nsw i64 %i.bw, 1                ; 5 uses
@@ -204,7 +201,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 vector.ph615:                                     ; preds = %vector.main.loop.iter.check
   %i.by = and i64 %i.bx, 12
   %n.vec = and i64 %i.bx, 8589934576              ; 5 uses
-  %i.bz = add nsw i64 %n.vec, %3                  ; 2 uses
+  %i.bz = add nsw i64 %3, %n.vec                  ; 2 uses
   %i.ca = trunc i64 %n.vec to i32
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.bu, i64 0
   %broadcast.splat = shufflevector <8 x i16> %broadcast.splatinsert, <8 x i16> poison, <8 x i32> zeroinitializer ; 2 uses
@@ -223,7 +220,7 @@ vector.body616:                                   ; preds = %vector.ph615, %vect
 
 middle.block619:                                  ; preds = %vector.body616
   %cmp.n = icmp eq i64 %i.bx, %n.vec
-  br i1 %cmp.n, label %._crit_edge326.loopexit, label %vec.epilog.iter.check
+  br i1 %cmp.n, label %._crit_edge326, label %vec.epilog.iter.check
 
 vec.epilog.iter.check:                            ; preds = %middle.block619
   %min.epilog.iters.check = icmp eq i64 %i.by, 0
@@ -232,7 +229,7 @@ vec.epilog.iter.check:                            ; preds = %middle.block619
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec620 = and i64 %i.bx, 8589934588           ; 4 uses
-  %i.cd = add nsw i64 %n.vec620, %3               ; 2 uses
+  %i.cd = add nsw i64 %3, %n.vec620               ; 2 uses
   %i.ce = trunc i64 %n.vec620 to i32
   %broadcast.splatinsert621 = insertelement <4 x i16> poison, i16 %i.bu, i64 0
   %broadcast.splat622 = shufflevector <4 x i16> %broadcast.splatinsert621, <4 x i16> poison, <4 x i32> zeroinitializer
@@ -249,7 +246,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n625 = icmp eq i64 %i.bx, %n.vec620
-  br i1 %cmp.n625, label %._crit_edge326.loopexit, label %vec.epilog.scalar.ph.preheader
+  br i1 %cmp.n625, label %._crit_edge326, label %vec.epilog.scalar.ph.preheader
 
 vec.epilog.scalar.ph.preheader:                   ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
   %indvars.iv416.ph = phi i64 [ %3, %iter.check ], [ %i.bz, %vec.epilog.iter.check ], [ %i.cd, %vec.epilog.middle.block ]
@@ -264,18 +261,13 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   store i16 %i.bu, ptr %i.cg, align 2, !tbaa !75
   %i.ch = add nuw nsw i32 %.1235323, 1            ; 2 uses
   %exitcond419.not = icmp eq i32 %i.ch, %i.bo
-  br i1 %exitcond419.not, label %._crit_edge326.loopexit, label %vec.epilog.scalar.ph, !llvm.loop !93
+  br i1 %exitcond419.not, label %._crit_edge326, label %vec.epilog.scalar.ph, !llvm.loop !93
 
-._crit_edge326.loopexit:                          ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block619
+._crit_edge326:                                   ; preds = %vec.epilog.scalar.ph, %middle.block619, %vec.epilog.middle.block
   %indvars.iv.next417.lcssa = phi i64 [ %i.cd, %vec.epilog.middle.block ], [ %i.bz, %middle.block619 ], [ %indvars.iv.next417, %vec.epilog.scalar.ph ]
-  %4 = trunc nsw i64 %indvars.iv.next417.lcssa to i32
-  br label %._crit_edge326
-
-._crit_edge326:                                   ; preds = %._crit_edge326.loopexit, %.preheader317
-  %.1233.lcssa = phi i32 [ %.0232328, %.preheader317 ], [ %4, %._crit_edge326.loopexit ]
   %indvars.iv.next421 = add nuw nsw i64 %indvars.iv420, 2
   %i.ci = icmp samesign ult i64 %indvars.iv420, 258
-  br i1 %i.ci, label %.preheader317, label %vector.body635, !llvm.loop !94
+  br i1 %i.ci, label %iter.check, label %vector.body635, !llvm.loop !94
 
 vector.body635:                                   ; preds = %._crit_edge326
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 381744

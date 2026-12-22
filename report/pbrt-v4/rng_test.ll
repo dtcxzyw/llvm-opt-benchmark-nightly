@@ -204,10 +204,9 @@ _ZNSt6vectorIfSaIfEED2Ev.exit:                    ; preds = %_ZN7testing15Assert
 bb.ba:                                            ; preds = %.preheader, %_ZN7testing15AssertionResultD2Ev.exit102
   %.0.idx169 = phi i64 [ 0, %.preheader ], [ %.0.add, %_ZN7testing15AssertionResultD2Ev.exit102 ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.0.idx169
-  %i.dv = load i32, ptr %.0.ptr, align 4, !tbaa !11 ; 2 uses
+  %i.dv = load i32, ptr %.0.ptr, align 4, !tbaa !11
   %i.dw = sext i32 %i.dv to i64                   ; 2 uses
-  %.not21.i74 = icmp eq i32 %i.dv, 0
-  br i1 %.not21.i74, label %.loopexit, label %.lr.ph.i76
+  br label %.lr.ph.i76
 
 .lr.ph.i76:                                       ; preds = %bb.ba, %bb.bc
   %.026.i77 = phi i64 [ %i.ee, %bb.bc ], [ %i.dw, %bb.ba ] ; 2 uses
@@ -233,22 +232,18 @@ bb.bc:                                            ; preds = %bb.bb, %.lr.ph.i76
   %i.ed = mul i64 %.01922.i81, %.01922.i81
   %i.ee = lshr i64 %.026.i77, 1                   ; 2 uses
   %.not.i85 = icmp eq i64 %i.ee, 0
-  br i1 %.not.i85, label %.loopexit.loopexit, label %.lr.ph.i76, !llvm.loop !1
+  br i1 %.not.i85, label %.loopexit, label %.lr.ph.i76, !llvm.loop !1
 
-.loopexit.loopexit:                               ; preds = %bb.bc
+.loopexit:                                        ; preds = %bb.bc
   %10 = mul i64 %.117.i83, -6844001482201196
-  %11 = add i64 %10, %.1.i84
-  br label %.loopexit
-
-.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.ba
-  %12 = phi i64 [ -6844001482201196, %bb.ba ], [ %11, %.loopexit.loopexit ] ; 3 uses
+  %11 = add i64 %10, %.1.i84                      ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #23
-  %i.ef = lshr i64 %12, 45
-  %i.eg = lshr i64 %12, 27
+  %i.ef = lshr i64 %11, 45
+  %i.eg = lshr i64 %11, 27
   %i.eh = xor i64 %i.ef, %i.eg
   %i.ei = trunc i64 %i.eh to i32                  ; 2 uses
-  %i.ej = lshr i64 %12, 59
+  %i.ej = lshr i64 %11, 59
   %i.ek = trunc nuw nsw i64 %i.ej to i32
   %i.el = call noundef i32 @llvm.fshr.i32(i32 %i.ei, i32 %i.ei, i32 %i.ek)
   %i.em = uitofp i32 %i.el to float

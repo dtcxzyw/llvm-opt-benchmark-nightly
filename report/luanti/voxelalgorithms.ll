@@ -204,9 +204,9 @@ bb.f:                                             ; preds = %bb.bp
   ret void
 
 bb.g:                                             ; preds = %bb.e, %bb.bp
-  %.0.idx521 = phi i64 [ 0, %bb.e ], [ %.0.add, %bb.bp ] ; 2 uses
+  %.0.idx521 = phi i64 [ 0, %bb.e ], [ %.0.add, %bb.bp ] ; 5 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @_ZN7voxalgoL5banksE, i64 %.0.idx521
-  %i.s = load i32, ptr %.0.ptr, align 4, !tbaa !120 ; 5 uses
+  %i.s = load i32, ptr %.0.ptr, align 4, !tbaa !120 ; 2 uses
   call void @_ZN7voxalgo10LightQueue5clearEv(ptr noundef nonnull align 8 dereferenceable(385) %i.f)
   call void @_ZN7voxalgo10LightQueue5clearEv(ptr noundef nonnull align 8 dereferenceable(385) %i.g)
   %i.t = load ptr, ptr %1, align 8, !tbaa !208    ; 4 uses
@@ -215,7 +215,7 @@ bb.g:                                             ; preds = %bb.e, %bb.bp
   br i1 %i.v, label %.lr.ph, label %._crit_edge515
 
 .lr.ph:                                           ; preds = %bb.g
-  %i.w = icmp eq i32 %i.s, 0
+  %i.w = icmp eq i64 %.0.idx521, 0
   br label %bb.h
 
 ._crit_edge:                                      ; preds = %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit
@@ -226,7 +226,7 @@ bb.g:                                             ; preds = %bb.e, %bb.bp
   %i.ab = icmp ugt i64 %i.aa, 1
   %i.ac = zext i1 %i.ab to i8
   %spec.select = add nuw nsw i8 %spec.select188, %i.ac ; 6 uses
-  %i.ad = icmp eq i32 %i.s, 0                     ; 11 uses
+  %i.ad = icmp eq i64 %.0.idx521, 0               ; 11 uses
   br label %bb.j
 
 bb.h:                                             ; preds = %.lr.ph, %_ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit
@@ -260,7 +260,7 @@ _ZNK7MapNode8getLightE9LightBank20ContentLightingFlags.exit: ; preds = %bb.h, %b
 
 ._crit_edge515:                                   ; preds = %.critedge, %bb.g
   call void @_ZN7voxalgo14unspread_lightEP3MapPK14NodeDefManager9LightBankRNS_10LightQueueES7_RSt3mapIN4core8vector3dIsEEP8MapBlockSt4lessISB_ESaISt4pairIKSB_SD_EEE(ptr noundef nonnull %0, ptr noundef %i.c, i32 noundef %i.s, ptr noundef nonnull align 8 dereferenceable(385) %i.f, ptr noundef nonnull align 8 dereferenceable(385) %i.g, ptr noundef nonnull align 8 dereferenceable(48) %2)
-  %i.ar = icmp eq i32 %i.s, 0
+  %i.ar = icmp eq i64 %.0.idx521, 0
   br label %bb.bq
 
 bb.j:                                             ; preds = %._crit_edge, %.critedge
@@ -663,7 +663,7 @@ _ZNSt6vectorIN7voxalgo13ChangingLightESaIS1_EE17_M_realloc_insertIJRN4core8vecto
   br label %_ZN7voxalgo10LightQueue4pushEhN4core8vector3dIsEES3_P8MapBlockh.exit
 
 _ZN7voxalgo10LightQueue4pushEhN4core8vector3dIsEES3_P8MapBlockh.exit: ; preds = %_ZNSt6vectorIN7voxalgo13ChangingLightESaIS1_EE17_M_realloc_insertIJRN4core8vector3dIsEES8_RP8MapBlockRhEEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i, %bb.an, %.loopexit
-  %.3171467 = phi i8 [ 0, %.loopexit ], [ %.3171466, %bb.an ], [ %.3171466, %_ZNSt6vectorIN7voxalgo13ChangingLightESaIS1_EE17_M_realloc_insertIJRN4core8vector3dIsEES8_RP8MapBlockRhEEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ] ; 3 uses
+  %.3171467 = phi i8 [ 0, %.loopexit ], [ %.3171466, %bb.an ], [ %.3171466, %_ZNSt6vectorIN7voxalgo13ChangingLightESaIS1_EE17_M_realloc_insertIJRN4core8vector3dIsEES8_RP8MapBlockRhEEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i ] ; 2 uses
   %i.lh = icmp ult i8 %.3171467, %i.cn
   br i1 %i.lh, label %bb.ar, label %bb.bj
 
@@ -988,10 +988,10 @@ _ZN7voxalgo10LightQueue4pushEhN4core8vector3dIsEES3_P8MapBlockh.exit260: ; preds
   br i1 %i.pq, label %bb.bd, label %.critedge, !llvm.loop !198
 
 bb.bj:                                            ; preds = %_ZN7voxalgo10LightQueue4pushEhN4core8vector3dIsEES3_P8MapBlockh.exit
-  %3 = icmp ugt i8 %.3171467, %i.cn
-  %4 = icmp eq i8 %.3171467, 15
-  %or.cond6 = and i1 %i.ad, %4
-  %or.cond522 = select i1 %3, i1 %or.cond6, i1 false
+  %3 = icmp eq i8 %.3171467, 15
+  %4 = icmp ult i8 %i.cn, 15
+  %or.cond6 = and i1 %3, %4
+  %or.cond522 = and i1 %i.ad, %or.cond6
   br i1 %or.cond522, label %.preheader477, label %.critedge
 
 .preheader477:                                    ; preds = %bb.bj
@@ -1394,9 +1394,9 @@ bb.a:                                             ; preds = %_ZN7voxalgo10LightQ
   ret void
 
 bb.b:                                             ; preds = %_ZN7voxalgo10LightQueueC2Em.exit, %_ZN7voxalgo10LightQueueC2Em.exit131
-  %.0108.idx289 = phi i64 [ 0, %_ZN7voxalgo10LightQueueC2Em.exit ], [ %.0108.add, %_ZN7voxalgo10LightQueueC2Em.exit131 ] ; 2 uses
+  %.0108.idx289 = phi i64 [ 0, %_ZN7voxalgo10LightQueueC2Em.exit ], [ %.0108.add, %_ZN7voxalgo10LightQueueC2Em.exit131 ] ; 4 uses
   %.0108.ptr = getelementptr inbounds nuw i8, ptr @_ZN7voxalgoL5banksE, i64 %.0108.idx289
-  %i.av = load i32, ptr %.0108.ptr, align 4, !tbaa !120 ; 5 uses
+  %i.av = load i32, ptr %.0108.ptr, align 4, !tbaa !120 ; 3 uses
   store i8 15, ptr %i.c, align 8, !tbaa !24
   %i.aw = load ptr, ptr %3, align 8, !tbaa !92    ; 2 uses
   %i.ax = load ptr, ptr %i.e, align 8, !tbaa !34
@@ -1719,8 +1719,8 @@ _ZSt8_DestroyIPN7voxalgo13ChangingLightES1_EvT_S3_RSaIT0_E.exit.i.i.15.i193: ; p
   br label %_ZN7voxalgo10LightQueue5clearEv.exit194
 
 _ZN7voxalgo10LightQueue5clearEv.exit194:          ; preds = %_ZNSt6vectorIN7voxalgo13ChangingLightESaIS1_EE5clearEv.exit.14.i190, %_ZSt8_DestroyIPN7voxalgo13ChangingLightES1_EvT_S3_RSaIT0_E.exit.i.i.15.i193
-  %i.di = icmp eq i32 %i.av, 1                    ; 3 uses
-  %i.dj = icmp eq i32 %i.av, 0                    ; 3 uses
+  %i.di = icmp eq i64 %.0108.idx289, 4            ; 3 uses
+  %i.dj = icmp eq i64 %.0108.idx289, 0            ; 3 uses
   %i.dk = select i1 %i.di, i64 11, i64 5
   br label %bb.d
 

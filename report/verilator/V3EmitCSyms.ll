@@ -205,32 +205,24 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %.025.idx97 = phi i64 [ 0, %bb.a ], [ %.025.add, %bb.b ] ; 2 uses
   %.025.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.025.idx97
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
-  %i.v = load ptr, ptr %.025.ptr, align 8, !tbaa !139 ; 4 uses
+  %i.v = load ptr, ptr %.025.ptr, align 8, !tbaa !139 ; 3 uses
   store ptr %i.g, ptr %2, align 8, !tbaa !38
-  %7 = icmp eq ptr %i.v, null
-  br i1 %7, label %.noexc, label %8
-
-.noexc:                                           ; preds = %bb.c
-  call void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.264) #25
-  unreachable
-
-8:                                                ; preds = %bb.c
-  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.v) #23 ; 4 uses
+  %7 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.v) #23 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #23
-  store i64 %9, ptr %i.f, align 8, !tbaa !50
-  %10 = icmp ugt i64 %9, 15
-  br i1 %10, label %.noexc.i, label %._crit_edge.i.i
+  store i64 %7, ptr %i.f, align 8, !tbaa !50
+  %8 = icmp ugt i64 %7, 15
+  br i1 %8, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.i:                                         ; preds = %8
+.noexc.i:                                         ; preds = %bb.c
   %i.w = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.f, i64 noundef 0) ; 2 uses
   store ptr %i.w, ptr %2, align 8, !tbaa !35
   %i.x = load i64, ptr %i.f, align 8, !tbaa !50
   store i64 %i.x, ptr %i.g, align 8, !tbaa !37
   br label %._crit_edge.i.i
 
-._crit_edge.i.i:                                  ; preds = %.noexc.i, %8
-  %i.y = phi ptr [ %i.w, %.noexc.i ], [ %i.g, %8 ] ; 2 uses
-  switch i64 %9, label %bb.e [
+._crit_edge.i.i:                                  ; preds = %.noexc.i, %bb.c
+  %i.y = phi ptr [ %i.w, %.noexc.i ], [ %i.g, %bb.c ] ; 2 uses
+  switch i64 %7, label %bb.e [
     i64 1, label %bb.d
     i64 0, label %bb.f
   ]
@@ -241,7 +233,7 @@ bb.d:                                             ; preds = %._crit_edge.i.i
   br label %bb.f
 
 bb.e:                                             ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.y, ptr nonnull align 1 %i.v, i64 %9, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.y, ptr nonnull align 1 %i.v, i64 %7, i1 false)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d, %._crit_edge.i.i

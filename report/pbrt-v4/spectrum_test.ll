@@ -205,13 +205,13 @@ bb.a:
   %2 = alloca %"class.testing::Message", align 8  ; 8 uses
   %3 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %4 = alloca %"class.testing::AssertionResult", align 8 ; 7 uses
-  %i.c = alloca float, align 4                    ; 5 uses
-  %i.d = alloca float, align 4                    ; 5 uses
+  %i.c = alloca float, align 4                    ; 4 uses
+  %i.d = alloca float, align 4                    ; 4 uses
   %5 = alloca %"class.testing::Message", align 8  ; 8 uses
   %6 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %7 = alloca %"class.testing::AssertionResult", align 8 ; 7 uses
-  %i.e = alloca float, align 4                    ; 5 uses
-  %i.f = alloca float, align 4                    ; 5 uses
+  %i.e = alloca float, align 4                    ; 4 uses
+  %i.f = alloca float, align 4                    ; 4 uses
   %8 = alloca %"class.testing::Message", align 8  ; 8 uses
   %9 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
@@ -220,7 +220,7 @@ bb.a:
 .preheader:                                       ; preds = %_ZN7testing15AssertionResultD2Ev.exit
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
-  br label %10
+  br label %bb.z
 
 bb.b:                                             ; preds = %bb.a, %_ZN7testing15AssertionResultD2Ev.exit
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %_ZN7testing15AssertionResultD2Ev.exit ] ; 2 uses
@@ -430,32 +430,28 @@ _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.t, %.noexc.i.i46
 bb.y:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit84
   ret void
 
-10:                                               ; preds = %.preheader, %_ZN7testing15AssertionResultD2Ev.exit84
+bb.z:                                             ; preds = %.preheader, %_ZN7testing15AssertionResultD2Ev.exit84
   %.0.idx90 = phi i64 [ 0, %.preheader ], [ %.0.add, %_ZN7testing15AssertionResultD2Ev.exit84 ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit, i64 %.0.idx90
-  %11 = load i32, ptr %.0.ptr, align 4, !tbaa !37 ; 2 uses
-  %12 = sitofp i32 %11 to float                   ; 5 uses
-  %13 = fpext nnan ninf float %12 to double
-  %14 = fdiv nnan double f0x3F67BD118CD3093D, %13
-  %15 = fmul nnan double %14, 1.000000e+09
-  %16 = fptrunc double %15 to float               ; 3 uses
-  %17 = fpext float %16 to double                 ; 2 uses
-  %18 = fmul nnan double %17, 1.010000e+00
-  %19 = fptrunc nnan double %18 to float
+  %10 = load i32, ptr %.0.ptr, align 4, !tbaa !37
+  %11 = sitofp i32 %10 to float                   ; 4 uses
+  %12 = fpext nnan ninf float %11 to double
+  %13 = fdiv nnan double f0x3F67BD118CD3093D, %12
+  %14 = fmul nnan double %13, 1.000000e+09
+  %15 = fptrunc double %14 to float               ; 2 uses
+  %16 = fpext float %15 to double                 ; 2 uses
+  %17 = fmul nnan double %16, 1.010000e+00
+  %18 = fptrunc nnan double %17 to float
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #21
-  %20 = icmp sgt i32 %11, 0                       ; 2 uses
-  br i1 %20, label %bb.z, label %_ZN4pbrt9BlackbodyEff.exit50
-
-bb.z:                                             ; preds = %10
-  %i.bx = fmul nnan double %17, f0x3FEFAE147AE147AE
+  %i.bx = fmul nnan double %16, f0x3FEFAE147AE147AE
   %i.by = fptrunc nnan double %i.bx to float
   %i.bz = fmul nnan float %i.by, f0x3089705F      ; 4 uses
   %i.ca = fmul float %i.bz, %i.bz                 ; 2 uses
   %i.cb = fmul float %i.ca, %i.ca
   %i.cc = fmul float %i.bz, %i.cb
   %i.cd = fmul nnan float %i.bz, f0x19858735
-  %i.ce = fmul float %i.cd, %12
+  %i.ce = fmul float %i.cd, %11
   %i.cf = fdiv float f0x1675E8FA, %i.ce
   %i.cg = fmul float %i.cf, f0x3FB8AA3B           ; 2 uses
   %i.ch = call noundef float @llvm.floor.f32(float %i.cg) ; 2 uses
@@ -495,20 +491,15 @@ bb.ac:                                            ; preds = %_ZN4pbrt7FastExpEf.
   call void @_ZN4pbrt8LogFatalIJRA11_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.44, i32 noundef 78, ptr noundef nonnull @.str.45, ptr noundef nonnull align 1 dereferenceable(11) @.str.46) #22
   unreachable
 
-_ZN4pbrt9BlackbodyEff.exit50:                     ; preds = %10
-  store float 0.000000e+00, ptr %i.c, align 4, !tbaa !13
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #21
-  br label %_ZN4pbrt9BlackbodyEff.exit54
-
 bb.ad:                                            ; preds = %_ZN4pbrt7FastExpEf.exit.i48
   store float %i.da, ptr %i.c, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #21
-  %i.dc = fmul nnan float %16, f0x3089705F        ; 4 uses
+  %i.dc = fmul nnan float %15, f0x3089705F        ; 4 uses
   %i.dd = fmul float %i.dc, %i.dc                 ; 2 uses
   %i.de = fmul float %i.dd, %i.dd
-  %i.df = fmul float %i.dc, %i.de
+  %i.df = fmul float %i.dc, %i.de                 ; 2 uses
   %i.dg = fmul nnan float %i.dc, f0x19858735
-  %i.dh = fmul float %i.dg, %12
+  %i.dh = fmul float %i.dg, %11
   %i.di = fdiv float f0x1675E8FA, %i.dh
   %i.dj = fmul float %i.di, f0x3FB8AA3B           ; 2 uses
   %i.dk = call noundef float @llvm.floor.f32(float %i.dj) ; 2 uses
@@ -517,11 +508,11 @@ bb.ad:                                            ; preds = %_ZN4pbrt7FastExpEf.
   %i.dn = call noundef float @llvm.fma.f32(float %i.dl, float f0x3DA00AC9, float f0x3E679A0B)
   %i.do = call noundef float @llvm.fma.f32(float %i.dl, float %i.dn, float f0x3F321004)
   %i.dp = call noundef float @llvm.fma.f32(float %i.dl, float %i.do, float 1.000000e+00)
-  %i.dq = bitcast float %i.dp to i32              ; 2 uses
+  %i.dq = bitcast float %i.dp to i32              ; 3 uses
   %i.dr = lshr i32 %i.dq, 23
   %i.ds = add i32 %i.dm, -127
-  %i.dt = add i32 %i.ds, %i.dr                    ; 3 uses
-  %i.du = icmp slt i32 %i.dt, -126
+  %i.dt = add i32 %i.ds, %i.dr                    ; 5 uses
+  %i.du = icmp slt i32 %i.dt, -126                ; 2 uses
   br i1 %i.du, label %_ZN4pbrt7FastExpEf.exit.i52, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
@@ -548,9 +539,8 @@ bb.ag:                                            ; preds = %_ZN4pbrt7FastExpEf.
   call void @_ZN4pbrt8LogFatalIJRA11_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.44, i32 noundef 78, ptr noundef nonnull @.str.45, ptr noundef nonnull align 1 dereferenceable(11) @.str.46) #22
   unreachable
 
-_ZN4pbrt9BlackbodyEff.exit54:                     ; preds = %_ZN4pbrt9BlackbodyEff.exit50, %_ZN4pbrt7FastExpEf.exit.i52
-  %.0.i51 = phi float [ 0.000000e+00, %_ZN4pbrt9BlackbodyEff.exit50 ], [ %i.ed, %_ZN4pbrt7FastExpEf.exit.i52 ]
-  store float %.0.i51, ptr %i.d, align 4, !tbaa !13
+_ZN4pbrt9BlackbodyEff.exit54:                     ; preds = %_ZN4pbrt7FastExpEf.exit.i52
+  store float %i.ed, ptr %i.d, align 4, !tbaa !13
   call void @_ZN7testing8internal11CmpHelperLTIffEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %4, ptr noundef nonnull @.str.7, ptr noundef nonnull @.str.8, ptr noundef nonnull align 4 dereferenceable(4) %i.c, ptr noundef nonnull align 4 dereferenceable(4) %i.d)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #21
@@ -692,46 +682,24 @@ _ZN7testing15AssertionResultD2Ev.exit65:          ; preds = %bb.av, %.noexc.i.i6
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #21
-  br i1 %20, label %21, label %_ZN4pbrt9BlackbodyEff.exit69
+  br i1 %i.du, label %_ZN4pbrt7FastExpEf.exit.i67, label %bb.ba
 
-21:                                               ; preds = %_ZN7testing15AssertionResultD2Ev.exit65
-  %22 = fmul nnan float %16, f0x3089705F          ; 4 uses
-  %23 = fmul float %22, %22                       ; 2 uses
-  %24 = fmul float %23, %23
-  %25 = fmul float %22, %24
-  %26 = fmul nnan float %22, f0x19858735
-  %27 = fmul float %26, %12
-  %28 = fdiv float f0x1675E8FA, %27
-  %29 = fmul float %28, f0x3FB8AA3B               ; 2 uses
-  %30 = call noundef float @llvm.floor.f32(float %29) ; 2 uses
-  %31 = fsub float %29, %30                       ; 3 uses
-  %32 = fptosi float %30 to i32
-  %33 = call noundef float @llvm.fma.f32(float %31, float f0x3DA00AC9, float f0x3E679A0B)
-  %34 = call noundef float @llvm.fma.f32(float %31, float %33, float f0x3F321004)
-  %35 = call noundef float @llvm.fma.f32(float %31, float %34, float 1.000000e+00)
-  %36 = bitcast float %35 to i32                  ; 2 uses
-  %37 = lshr i32 %36, 23
-  %38 = add i32 %32, -127
-  %39 = add i32 %38, %37                          ; 3 uses
-  %40 = icmp slt i32 %39, -126
-  br i1 %40, label %_ZN4pbrt7FastExpEf.exit.i67, label %bb.ba
-
-bb.ba:                                            ; preds = %21
-  %i.fh = icmp sgt i32 %39, 127
+bb.ba:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit65
+  %i.fh = icmp sgt i32 %i.dt, 127
   br i1 %i.fh, label %_ZN4pbrt7FastExpEf.exit.i67, label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba
-  %i.fi = and i32 %36, -2139095041
-  %i.fj = shl nsw i32 %39, 23
+  %i.fi = and i32 %i.dq, -2139095041
+  %i.fj = shl nsw i32 %i.dt, 23
   %i.fk = add nsw i32 %i.fj, 1065353216
   %i.fl = or i32 %i.fk, %i.fi
   %i.fm = bitcast i32 %i.fl to float
   %i.fn = fadd float %i.fm, -1.000000e+00
   br label %_ZN4pbrt7FastExpEf.exit.i67
 
-_ZN4pbrt7FastExpEf.exit.i67:                      ; preds = %bb.bb, %bb.ba, %21
-  %.0.i.i68 = phi float [ %i.fn, %bb.bb ], [ -1.000000e+00, %21 ], [ +inf, %bb.ba ]
-  %i.fo = fmul float %25, %.0.i.i68
+_ZN4pbrt7FastExpEf.exit.i67:                      ; preds = %bb.bb, %bb.ba, %_ZN7testing15AssertionResultD2Ev.exit65
+  %.0.i.i68 = phi float [ %i.fn, %bb.bb ], [ -1.000000e+00, %_ZN7testing15AssertionResultD2Ev.exit65 ], [ +inf, %bb.ba ]
+  %i.fo = fmul float %i.df, %.0.i.i68
   %i.fp = fdiv float f0x25095161, %i.fo           ; 2 uses
   %i.fq = fcmp uno float %i.fp, 0.000000e+00
   br i1 %i.fq, label %bb.bc, label %bb.bd
@@ -740,20 +708,15 @@ bb.bc:                                            ; preds = %_ZN4pbrt7FastExpEf.
   call void @_ZN4pbrt8LogFatalIJRA11_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.44, i32 noundef 78, ptr noundef nonnull @.str.45, ptr noundef nonnull align 1 dereferenceable(11) @.str.46) #22
   unreachable
 
-_ZN4pbrt9BlackbodyEff.exit69:                     ; preds = %_ZN7testing15AssertionResultD2Ev.exit65
-  store float 0.000000e+00, ptr %i.e, align 4, !tbaa !13
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #21
-  br label %_ZN4pbrt9BlackbodyEff.exit73
-
 bb.bd:                                            ; preds = %_ZN4pbrt7FastExpEf.exit.i67
   store float %i.fp, ptr %i.e, align 4, !tbaa !13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #21
-  %i.fr = fmul nnan float %19, f0x3089705F        ; 4 uses
+  %i.fr = fmul nnan float %18, f0x3089705F        ; 4 uses
   %i.fs = fmul float %i.fr, %i.fr                 ; 2 uses
   %i.ft = fmul float %i.fs, %i.fs
   %i.fu = fmul float %i.fr, %i.ft
   %i.fv = fmul nnan float %i.fr, f0x19858735
-  %i.fw = fmul float %i.fv, %12
+  %i.fw = fmul float %i.fv, %11
   %i.fx = fdiv float f0x1675E8FA, %i.fw
   %i.fy = fmul float %i.fx, f0x3FB8AA3B           ; 2 uses
   %i.fz = call noundef float @llvm.floor.f32(float %i.fy) ; 2 uses
@@ -793,9 +756,8 @@ bb.bg:                                            ; preds = %_ZN4pbrt7FastExpEf.
   call void @_ZN4pbrt8LogFatalIJRA11_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.44, i32 noundef 78, ptr noundef nonnull @.str.45, ptr noundef nonnull align 1 dereferenceable(11) @.str.46) #22
   unreachable
 
-_ZN4pbrt9BlackbodyEff.exit73:                     ; preds = %_ZN4pbrt9BlackbodyEff.exit69, %_ZN4pbrt7FastExpEf.exit.i71
-  %.0.i70 = phi float [ 0.000000e+00, %_ZN4pbrt9BlackbodyEff.exit69 ], [ %i.gs, %_ZN4pbrt7FastExpEf.exit.i71 ]
-  store float %.0.i70, ptr %i.f, align 4, !tbaa !13
+_ZN4pbrt9BlackbodyEff.exit73:                     ; preds = %_ZN4pbrt7FastExpEf.exit.i71
+  store float %i.gs, ptr %i.f, align 4, !tbaa !13
   call void @_ZN7testing8internal11CmpHelperGTIffEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %7, ptr noundef nonnull @.str.8, ptr noundef nonnull @.str.9, ptr noundef nonnull align 4 dereferenceable(4) %i.e, ptr noundef nonnull align 4 dereferenceable(4) %i.f)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #21
@@ -937,7 +899,7 @@ _ZN7testing15AssertionResultD2Ev.exit84:          ; preds = %bb.bv, %.noexc.i.i8
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #21
   %.0.add = add nuw nsw i64 %.0.idx90, 4          ; 2 uses
   %.not = icmp eq i64 %.0.add, 20
-  br i1 %.not, label %bb.y, label %10
+  br i1 %.not, label %bb.y, label %bb.z
 
 bb.ca:                                            ; preds = %bb.au, %bb.bu, %bb.s
   %.pn41.pn.pn = phi { ptr, i32 } [ %.pn41.pn, %bb.s ], [ %.pn37.pn, %bb.bu ], [ %.pn.pn, %bb.au ]

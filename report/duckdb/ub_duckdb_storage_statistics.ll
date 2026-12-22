@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %._crit_edge.i.i.1
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.an, ptr nonnull align 1 %i.ah, i64 %i.aj, i1 false)
   br label %.noexc.i51.1
 
-.noexc.i51.1:                                     ; preds = %bb.k, %bb.j, %._crit_edge.i.i.1
+.noexc.i51.1:                                     ; preds = %._crit_edge.i.i.1, %bb.j, %bb.k
   %i.ap = load i64, ptr %i.b, align 8, !tbaa !255 ; 2 uses
   store i64 %i.ap, ptr %i.ac, align 8, !tbaa !254
   %i.aq = load ptr, ptr %3, align 8, !tbaa !246
@@ -295,7 +295,7 @@ bb.q:                                             ; preds = %._crit_edge.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bf, ptr nonnull align 1 %i.af, i64 %i.bb, i1 false)
   br label %bb.r
 
-bb.r:                                             ; preds = %bb.q, %bb.p, %._crit_edge.i.i
+bb.r:                                             ; preds = %._crit_edge.i.i, %bb.p, %bb.q
   %i.bh = load i64, ptr %i.b, align 8, !tbaa !255 ; 2 uses
   store i64 %i.bh, ptr %i.ac, align 8, !tbaa !254
   %i.bi = load ptr, ptr %3, align 8, !tbaa !246
@@ -357,8 +357,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58
   call void @_ZdlPv(ptr noundef %i.br) #29
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit60
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit60: ; preds = %bb.t, %.loopexit65, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58
-  %.pn = phi { ptr, i32 } [ %i.bq, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58 ], [ %lpad.loopexit67, %.loopexit65 ], [ %i.bq, %bb.t ] ; 2 uses
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit60: ; preds = %bb.t, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58, %.loopexit65
+  %.pn = phi { ptr, i32 } [ %lpad.loopexit67, %.loopexit65 ], [ %i.bq, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i58 ], [ %i.bq, %bb.t ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #28
   %i.bt = load ptr, ptr %3, align 8, !tbaa !246   ; 2 uses
   %i.bu = icmp eq ptr %i.bt, %i.ab

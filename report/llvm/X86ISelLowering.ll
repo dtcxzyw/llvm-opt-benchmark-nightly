@@ -205,64 +205,46 @@ _ZNK4llvm12X86Subtarget19isTargetWindowsMSVCEv.exit.thread.preheader: ; preds = 
 bb.it:                                            ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1, %_ZNK4llvm12X86Subtarget19isTargetWindowsMSVCEv.exit.thread.preheader
   %.01205.idx3753 = phi i64 [ 0, %_ZNK4llvm12X86Subtarget19isTargetWindowsMSVCEv.exit.thread.preheader ], [ %.01205.add.1, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1 ] ; 4 uses
   %.01205.ptr = getelementptr inbounds nuw i8, ptr @constinit.24, i64 %.01205.idx3753
-  %i.dpn = load i32, ptr %.01205.ptr, align 4, !tbaa !375 ; 3 uses
-  br i1 %.not.i.i1616, label %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge, label %73
+  %i.dpn = load i32, ptr %.01205.ptr, align 4, !tbaa !375
+  %.pre4243 = zext i32 %i.dpn to i64              ; 2 uses
+  br i1 %.not.i.i1616, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit
 
-._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge: ; preds = %bb.it
-  %.pre4243 = zext i32 %i.dpn to i64
-  br label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread
-
-73:                                               ; preds = %bb.it
-  %.not.i7.i.i = icmp ult i32 %i.dpn, 537
-  br i1 %.not.i7.i.i, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577
-
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit: ; preds = %73
-  %74 = zext nneg i32 %i.dpn to i64               ; 2 uses
-  %i.dpo = getelementptr inbounds nuw i8, ptr %i.la, i64 %74
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit: ; preds = %bb.it
+  %i.dpo = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre4243
   %i.dpp = load i8, ptr %i.dpo, align 1, !tbaa !236
   %i.dpq = and i8 %i.dpp, -2
   %spec.select.i = icmp eq i8 %i.dpq, 2
   br i1 %spec.select.i, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577
 
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread: ; preds = %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit
-  %.pre-phi = phi i64 [ %.pre4243, %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge ], [ %74, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit ]
-  %i.dpr = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre-phi
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread: ; preds = %bb.it, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit
+  %i.dpr = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre4243
   store i8 1, ptr %i.dpr, align 1, !tbaa !236
   br label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577
 
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577: ; preds = %73, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577: ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit
   %.not1412 = icmp eq i64 %.01205.idx3753, 136
   br i1 %.not1412, label %.loopexit, label %bb.iu
 
 bb.iu:                                            ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577
   %i.dps = getelementptr inbounds nuw i8, ptr @constinit.24, i64 %.01205.idx3753
   %.01205.ptr.1 = getelementptr inbounds nuw i8, ptr %i.dps, i64 4
-  %i.dpt = load i32, ptr %.01205.ptr.1, align 4, !tbaa !375 ; 3 uses
-  br i1 %.not.i.i1616, label %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge.1, label %75
+  %i.dpt = load i32, ptr %.01205.ptr.1, align 4, !tbaa !375
+  %.pre4243.1 = zext i32 %i.dpt to i64            ; 2 uses
+  br i1 %.not.i.i1616, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1
 
-75:                                               ; preds = %bb.iu
-  %.not.i7.i.i.1 = icmp ult i32 %i.dpt, 537
-  br i1 %.not.i7.i.i.1, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1
-
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1: ; preds = %75
-  %76 = zext nneg i32 %i.dpt to i64               ; 2 uses
-  %i.dpu = getelementptr inbounds nuw i8, ptr %i.la, i64 %76
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1: ; preds = %bb.iu
+  %i.dpu = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre4243.1
   %i.dpv = load i8, ptr %i.dpu, align 1, !tbaa !236
   %i.dpw = and i8 %i.dpv, -2
   %spec.select.i.1 = icmp eq i8 %i.dpw, 2
   br i1 %spec.select.i.1, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1, label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1
 
-._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge.1: ; preds = %bb.iu
-  %.pre4243.1 = zext i32 %i.dpt to i64
-  br label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1
-
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1: ; preds = %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge.1, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1
-  %.pre-phi.1 = phi i64 [ %.pre4243.1, %._ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread_crit_edge.1 ], [ %76, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1 ]
-  %i.dpx = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre-phi.1
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1: ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1, %bb.iu
+  %i.dpx = getelementptr inbounds nuw i8, ptr %i.la, i64 %.pre4243.1
   store i8 1, ptr %i.dpx, align 1, !tbaa !236
   br label %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1
 
-_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1: ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1, %75
+_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread3577.1: ; preds = %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.thread.1, %_ZNK4llvm18TargetLoweringBase26isOperationExpandOrLibCallEjNS_3EVTE.exit.1
   %.01205.add.1 = add nuw nsw i64 %.01205.idx3753, 8
   br label %bb.it
 

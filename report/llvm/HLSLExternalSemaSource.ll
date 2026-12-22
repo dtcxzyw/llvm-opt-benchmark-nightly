@@ -204,7 +204,7 @@ _ZN5clang15IdentifierTable3getEN4llvm9StringRefENS_3tok9TokenKindE.exit.i: ; pre
   %i.cw = icmp eq ptr %i.cr, null
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cr, i64 72
   %spec.select1.i = select i1 %i.cw, ptr null, ptr %i.cx
-  br label %12
+  br label %_ZN4llvm9StringRefC2EPKc.exit.i
 
 ._crit_edge.loopexit.i:                           ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i
   %.pre102.i = load ptr, ptr %10, align 8, !tbaa !1103
@@ -356,25 +356,17 @@ bb.ab:                                            ; preds = %_ZN4llvm11SmallVect
   call void @free(ptr noundef %i.fg) #17
   br label %_ZL19buildAtomicOverloadRN5clang4SemaEPNS_13NamespaceDeclEN4llvm9StringRefES5_NS_8QualTypeENS_6LangASEb.exit
 
-12:                                               ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i, %.lr.ph.i
+_ZN4llvm9StringRefC2EPKc.exit.i:                  ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i, %.lr.ph.i
   %.0100.i = phi i32 [ 0, %.lr.ph.i ], [ %i.hm, %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i ] ; 2 uses
   %.sroa.7.099.i = phi ptr [ %i.cs, %.lr.ph.i ], [ %i.hx, %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i ] ; 2 uses
-  %.sroa.084.0.idx98.i = phi i64 [ 0, %.lr.ph.i ], [ %.sroa.084.0.add.i, %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i ] ; 2 uses
-  %.sroa.084.0.ptr.i = getelementptr inbounds nuw i8, ptr @__const._ZL19buildAtomicOverloadRN5clang4SemaEPNS_13NamespaceDeclEN4llvm9StringRefES5_NS_8QualTypeENS_6LangASEb.ParamNames, i64 %.sroa.084.0.idx98.i
-  %13 = load ptr, ptr %i.ap, align 8, !tbaa !1087, !nonnull !712, !align !713 ; 10 uses
-  %14 = load ptr, ptr %.sroa.084.0.ptr.i, align 8, !tbaa !1436 ; 6 uses
-  %.not.i65.i = icmp eq ptr %14, null
-  br i1 %.not.i65.i, label %_ZN4llvm9StringRefC2EPKc.exit.i, label %15
-
-15:                                               ; preds = %12
-  %16 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %14) #17
-  br label %_ZN4llvm9StringRefC2EPKc.exit.i
-
-_ZN4llvm9StringRefC2EPKc.exit.i:                  ; preds = %15, %12
-  %.sroa.0.0.i.i = phi i64 [ %16, %15 ], [ 0, %12 ] ; 9 uses
-  %i.fi = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr %14, i64 %.sroa.0.0.i.i) #17
-  %i.fj = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(112) %13, ptr %14, i64 %.sroa.0.0.i.i, i32 noundef %i.fi) #17 ; 2 uses
-  %i.fk = load ptr, ptr %13, align 8, !tbaa !1156
+  %.sroa.0.0.i.i = phi i64 [ 0, %.lr.ph.i ], [ %.sroa.084.0.add.i, %_ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i ] ; 2 uses
+  %.sroa.084.0.ptr.i = getelementptr inbounds nuw i8, ptr @__const._ZL19buildAtomicOverloadRN5clang4SemaEPNS_13NamespaceDeclEN4llvm9StringRefES5_NS_8QualTypeENS_6LangASEb.ParamNames, i64 %.sroa.0.0.i.i
+  %12 = load ptr, ptr %i.ap, align 8, !tbaa !1087, !nonnull !712, !align !713 ; 10 uses
+  %13 = load ptr, ptr %.sroa.084.0.ptr.i, align 8, !tbaa !1436 ; 5 uses
+  %14 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %13) #17 ; 9 uses
+  %i.fi = call noundef i32 @_ZN4llvm13StringMapImpl4hashENS_9StringRefE(ptr nonnull %13, i64 %14) #17
+  %i.fj = call noundef i32 @_ZN4llvm13StringMapImpl15LookupBucketForENS_9StringRefEj(ptr noundef nonnull align 8 dereferenceable(112) %12, ptr nonnull %13, i64 %14, i32 noundef %i.fi) #17 ; 2 uses
+  %i.fk = load ptr, ptr %12, align 8, !tbaa !1156
   %i.fl = zext i32 %i.fj to i64
   %i.fm = getelementptr inbounds nuw [8 x i8], ptr %i.fk, i64 %i.fl ; 2 uses
   %i.fn = load ptr, ptr %i.fm, align 8, !tbaa !1091 ; 2 uses
@@ -382,13 +374,13 @@ _ZN4llvm9StringRefC2EPKc.exit.i:                  ; preds = %15, %12
   br i1 %.not.i.i, label %bb.ac, label %_ZN4llvm9StringMapIPN5clang14IdentifierInfoENS_20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EEEE11try_emplaceIJDnEEESt4pairINS_17StringMapIterBaseIS3_Lb0EEEbENS_9StringRefEDpOT_.exit
 
 bb.ac:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i
-  %i.fo = getelementptr inbounds nuw i8, ptr %13, i64 24 ; 3 uses
-  %i.fp = and i64 %.sroa.0.0.i.i, -8
+  %i.fo = getelementptr inbounds nuw i8, ptr %12, i64 24 ; 3 uses
+  %i.fp = and i64 %14, -8
   %i.fq = add i64 %i.fp, 24                       ; 2 uses
   %i.fr = load ptr, ptr %i.fo, align 8, !tbaa !1082 ; 2 uses
   %i.fs = ptrtoint ptr %i.fr to i64
   %i.ft = add i64 %i.fq, %i.fs                    ; 2 uses
-  %i.fu = getelementptr inbounds nuw i8, ptr %13, i64 32
+  %i.fu = getelementptr inbounds nuw i8, ptr %12, i64 32
   %i.fv = load i64, ptr %i.fu, align 8, !tbaa !1083
   %i.fw = icmp ult i64 %i.ft, %i.fv
   br i1 %i.fw, label %bb.ad, label %bb.ae, !prof !1084
@@ -399,33 +391,33 @@ bb.ad:                                            ; preds = %bb.ac
   br label %_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE8AllocateEmm.exit.i.i.i.i
 
 bb.ae:                                            ; preds = %bb.ac
-  %i.fy = add i64 %.sroa.0.0.i.i, 17
+  %i.fy = add i64 %14, 17
   %i.fz = call noundef nonnull ptr @_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE12AllocateSlowEmmNS_5AlignE(ptr noundef nonnull align 8 dereferenceable(80) %i.fo, i64 noundef %i.fy, i64 noundef %i.fq, i8 3)
   br label %_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE8AllocateEmm.exit.i.i.i.i
 
 _ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE8AllocateEmm.exit.i.i.i.i: ; preds = %bb.ae, %bb.ad
   %.0.i.i.i.i.i.i41 = phi ptr [ %i.fr, %bb.ad ], [ %i.fz, %bb.ae ] ; 4 uses
   %i.ga = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i.i.i41, i64 16 ; 2 uses
-  %.not.i.i.i.i = icmp eq i64 %.sroa.0.0.i.i, 0
+  %.not.i.i.i.i = icmp eq i64 %14, 0
   br i1 %.not.i.i.i.i, label %_ZN4llvm14StringMapEntryIPN5clang14IdentifierInfoEE6createINS_20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EEEJDnEEEPS4_NS_9StringRefERT_DpOT0_.exit.i.i, label %bb.af
 
 bb.af:                                            ; preds = %_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE8AllocateEmm.exit.i.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ga, ptr align 1 %14, i64 %.sroa.0.0.i.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ga, ptr nonnull align 1 %13, i64 %14, i1 false)
   br label %_ZN4llvm14StringMapEntryIPN5clang14IdentifierInfoEE6createINS_20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EEEJDnEEEPS4_NS_9StringRefERT_DpOT0_.exit.i.i
 
 _ZN4llvm14StringMapEntryIPN5clang14IdentifierInfoEE6createINS_20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EEEJDnEEEPS4_NS_9StringRefERT_DpOT0_.exit.i.i: ; preds = %bb.af, %_ZN4llvm20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EE8AllocateEmm.exit.i.i.i.i
-  %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 %.sroa.0.0.i.i
+  %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 %14
   store i8 0, ptr %i.gb, align 1, !tbaa !1108
-  store i64 %.sroa.0.0.i.i, ptr %.0.i.i.i.i.i.i41, align 8, !tbaa !1158
+  store i64 %14, ptr %.0.i.i.i.i.i.i41, align 8, !tbaa !1158
   %i.gc = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i.i.i41, i64 8
   store ptr null, ptr %i.gc, align 8, !tbaa !1160
   store ptr %.0.i.i.i.i.i.i41, ptr %i.fm, align 8, !tbaa !1091
-  %i.gd = getelementptr inbounds nuw i8, ptr %13, i64 12 ; 2 uses
+  %i.gd = getelementptr inbounds nuw i8, ptr %12, i64 12 ; 2 uses
   %i.ge = load i32, ptr %i.gd, align 4, !tbaa !1161
   %i.gf = add i32 %i.ge, 1
   store i32 %i.gf, ptr %i.gd, align 4, !tbaa !1161
-  %i.gg = call noundef i32 @_ZN4llvm13StringMapImpl11RehashTableEj(ptr noundef nonnull align 8 dereferenceable(112) %13, i32 noundef %i.fj) #17
-  %i.gh = load ptr, ptr %13, align 8, !tbaa !1156
+  %i.gg = call noundef i32 @_ZN4llvm13StringMapImpl11RehashTableEj(ptr noundef nonnull align 8 dereferenceable(112) %12, i32 noundef %i.fj) #17
+  %i.gh = load ptr, ptr %12, align 8, !tbaa !1156
   %i.gi = zext i32 %i.gg to i64
   %i.gj = getelementptr inbounds nuw [8 x i8], ptr %i.gh, i64 %i.gi
   %.pre66 = load ptr, ptr %i.gj, align 8, !tbaa !1091
@@ -439,7 +431,7 @@ _ZN4llvm9StringMapIPN5clang14IdentifierInfoENS_20BumpPtrAllocatorImplINS_15Mallo
   br i1 %.not.i.i67.i, label %bb.ag, label %_ZN5clang11ParmVarDecl12setScopeInfoEjj.exit.i
 
 bb.ag:                                            ; preds = %_ZN4llvm9StringMapIPN5clang14IdentifierInfoENS_20BumpPtrAllocatorImplINS_15MallocAllocatorELm4096ELm4096ELm128ELm8EEEE11try_emplaceIJDnEEESt4pairINS_17StringMapIterBaseIS3_Lb0EEEbENS_9StringRefEDpOT_.exit
-  %i.gn = getelementptr inbounds nuw i8, ptr %13, i64 104
+  %i.gn = getelementptr inbounds nuw i8, ptr %12, i64 104
   %i.go = load ptr, ptr %i.gn, align 8, !tbaa !1097 ; 3 uses
   %.not22.i.i69.i = icmp eq ptr %i.go, null
   br i1 %.not22.i.i69.i, label %bb.ai, label %bb.ah
@@ -448,17 +440,17 @@ bb.ah:                                            ; preds = %bb.ag
   %i.gp = load ptr, ptr %i.go, align 8, !tbaa !1086
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gp, i64 16
   %i.gr = load ptr, ptr %i.gq, align 8
-  %i.gs = call noundef ptr %i.gr(ptr noundef nonnull align 8 dereferenceable(8) %i.go, ptr %14, i64 %.sroa.0.0.i.i) #17, !inline_history !1400 ; 3 uses
+  %i.gs = call noundef ptr %i.gr(ptr noundef nonnull align 8 dereferenceable(8) %i.go, ptr nonnull %13, i64 %14) #17, !inline_history !1400 ; 3 uses
   store ptr %i.gs, ptr %i.gl, align 8, !tbaa !1092
   %.not23.i.i70.i = icmp eq ptr %i.gs, null
   br i1 %.not23.i.i70.i, label %bb.ai, label %_ZN5clang11ParmVarDecl12setScopeInfoEjj.exit.i
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag
-  %i.gt = getelementptr inbounds nuw i8, ptr %13, i64 24 ; 3 uses
+  %i.gt = getelementptr inbounds nuw i8, ptr %12, i64 24 ; 3 uses
   %i.gu = load ptr, ptr %i.gt, align 8, !tbaa !1082 ; 2 uses
   %i.gv = ptrtoint ptr %i.gu to i64
   %i.gw = add i64 %i.gv, 24                       ; 2 uses
-  %i.gx = getelementptr inbounds nuw i8, ptr %13, i64 32
+  %i.gx = getelementptr inbounds nuw i8, ptr %12, i64 32
   %i.gy = load i64, ptr %i.gx, align 8, !tbaa !1083
   %i.gz = icmp ult i64 %i.gw, %i.gy
   br i1 %i.gz, label %bb.aj, label %bb.ak, !prof !1084
@@ -522,11 +514,11 @@ bb.am:                                            ; preds = %_ZN5clang11ParmVarD
 
 _ZN4llvm23SmallVectorTemplateBaseIPN5clang11ParmVarDeclELb1EE9push_backES3_.exit.i: ; preds = %bb.am, %bb.al
   %i.hx = getelementptr inbounds nuw i8, ptr %.sroa.7.099.i, i64 8 ; 2 uses
-  %.sroa.084.0.add.i = add nuw nsw i64 %.sroa.084.0.idx98.i, 8 ; 2 uses
+  %.sroa.084.0.add.i = add nuw nsw i64 %.sroa.0.0.i.i, 8 ; 2 uses
   %i.hy = icmp ne ptr %i.hx, %i.cv
   %i.hz = icmp ne i64 %.sroa.084.0.add.i, 24
   %.not3.i.i = select i1 %i.hy, i1 %i.hz, i1 false
-  br i1 %.not3.i.i, label %12, label %._crit_edge.loopexit.i
+  br i1 %.not3.i.i, label %_ZN4llvm9StringRefC2EPKc.exit.i, label %._crit_edge.loopexit.i
 
 _ZL19buildAtomicOverloadRN5clang4SemaEPNS_13NamespaceDeclEN4llvm9StringRefES5_NS_8QualTypeENS_6LangASEb.exit: ; preds = %_ZN4llvm11SmallVectorIPN5clang11ParmVarDeclELj3EED2Ev.exit.i, %bb.ab
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #17

@@ -205,7 +205,6 @@ $_ZTVN8nlohmann16json_abi_v3_12_06detail16invalid_iteratorE = comdat any
 @.str.98 = private unnamed_addr constant [17 x i8] c"[json.exception.\00", align 1
 @.str.99 = private unnamed_addr constant [3 x i8] c"] \00", align 1
 @_ZTVN8nlohmann16json_abi_v3_12_06detail9exceptionE = linkonce_odr dso_local constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIN8nlohmann16json_abi_v3_12_06detail9exceptionE, ptr @_ZN8nlohmann16json_abi_v3_12_06detail9exceptionD2Ev, ptr @_ZN8nlohmann16json_abi_v3_12_06detail9exceptionD0Ev, ptr @_ZNK8nlohmann16json_abi_v3_12_06detail9exception4whatEv] }, comdat, align 8
-@.str.100 = private unnamed_addr constant [50 x i8] c"basic_string: construction from null is not valid\00", align 1
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
 @.str.101 = private unnamed_addr constant [61 x i8] c"to serialize to BSON, top-level type must be object, but is \00", align 1
 @.str.102 = private unnamed_addr constant [52 x i8] c"BSON key cannot contain code point U+0000 (at byte \00", align 1
@@ -608,26 +607,15 @@ bb.f:                                             ; preds = %.preheader, %_ZNSt7
   %.071.idx1423 = phi i64 [ 0, %.preheader ], [ %.071.add, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit327 ] ; 2 uses
   %.071.ptr = getelementptr inbounds nuw i8, ptr @constinit.346, i64 %.071.idx1423
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #29
-  %i.cv = load ptr, ptr %.071.ptr, align 8, !tbaa !146 ; 4 uses
+  %i.cv = load ptr, ptr %.071.ptr, align 8, !tbaa !146 ; 3 uses
   store ptr %i.c, ptr %2, align 8, !tbaa !111
-  %63 = icmp eq ptr %i.cv, null
-  br i1 %63, label %64, label %65
-
-64:                                               ; preds = %bb.f
-  invoke void @_ZSt19__throw_logic_errorPKc(ptr noundef nonnull @.str.100) #34
-          to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
-.noexc:                                           ; preds = %64
-  unreachable
-
-65:                                               ; preds = %bb.f
-  %66 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.cv) #29 ; 4 uses
+  %63 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.cv) #29 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #29
-  store i64 %66, ptr %i.a, align 8, !tbaa !154
-  %67 = icmp ugt i64 %66, 15
-  br i1 %67, label %.noexc.i, label %._crit_edge.i.i
+  store i64 %63, ptr %i.a, align 8, !tbaa !154
+  %64 = icmp ugt i64 %63, 15
+  br i1 %64, label %.noexc.i, label %._crit_edge.i.i
 
-.noexc.i:                                         ; preds = %65
+.noexc.i:                                         ; preds = %bb.f
   %i.cw = invoke noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0)
           to label %.noexc142 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -637,9 +625,9 @@ bb.f:                                             ; preds = %.preheader, %_ZNSt7
   store i64 %i.cx, ptr %i.c, align 8, !tbaa !92
   br label %._crit_edge.i.i
 
-._crit_edge.i.i:                                  ; preds = %.noexc142, %65
-  %i.cy = phi ptr [ %i.cw, %.noexc142 ], [ %i.c, %65 ] ; 2 uses
-  switch i64 %66, label %bb.h [
+._crit_edge.i.i:                                  ; preds = %.noexc142, %bb.f
+  %i.cy = phi ptr [ %i.cw, %.noexc142 ], [ %i.c, %bb.f ] ; 2 uses
+  switch i64 %63, label %bb.h [
     i64 1, label %bb.g
     i64 0, label %bb.i
   ]
@@ -650,7 +638,7 @@ bb.g:                                             ; preds = %._crit_edge.i.i
   br label %bb.i
 
 bb.h:                                             ; preds = %._crit_edge.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cy, ptr nonnull align 1 %i.cv, i64 %66, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.cy, ptr nonnull align 1 %i.cv, i64 %63, i1 false)
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %._crit_edge.i.i
@@ -845,7 +833,7 @@ bb.v:                                             ; preds = %bb.u
   call void @__clang_call_terminate(ptr %i.en) #30, !inline_history !107
   unreachable
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc.i, %64
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc.i
   %lpad.loopexit.split-lp1520 = landingpad { ptr, i32 }
           cleanup
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit340
@@ -1248,8 +1236,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i33
   call void @_ZdlPv(ptr noundef %i.rx) #31
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit340
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit340: ; preds = %bb.hb, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i338
-  %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i338 ], [ %lpad.loopexit.split-lp1520, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.hb ]
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit340: ; preds = %bb.hb, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i338, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %lpad.loopexit.split-lp1520, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i338 ], [ %.pn118.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn.pn, %bb.hb ]
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #29
   br label %bb.hc
 
@@ -1651,9 +1639,6 @@ declare void @_ZNSt13runtime_errorD1Ev(ptr noundef nonnull align 8 dead_on_retur
 
 ; Function Attrs: nounwind
 declare noundef ptr @_ZNKSt13runtime_error4whatEv(ptr noundef nonnull align 8 dereferenceable(16)) unnamed_addr #4
-
-; Function Attrs: noreturn
-declare void @_ZSt19__throw_logic_errorPKc(ptr noundef) local_unnamed_addr #14
 
 declare noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32), ptr noundef nonnull align 8 dereferenceable(8), i64 noundef) local_unnamed_addr #0
 

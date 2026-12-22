@@ -204,9 +204,9 @@ bb.b:                                             ; preds = %bb.ba
   ret void
 
 bb.c:                                             ; preds = %bb.a, %bb.ba
-  %.013.idx42 = phi i64 [ 0, %bb.a ], [ %.013.add, %bb.ba ] ; 2 uses
+  %.013.idx42 = phi i64 [ 0, %bb.a ], [ %.013.add, %bb.ba ] ; 3 uses
   %.013.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN16Math_ErfInv_Test8TestBodyEv.xvl, i64 %.013.idx42
-  %i.g = load float, ptr %.013.ptr, align 4, !tbaa !37 ; 5 uses
+  %i.g = load float, ptr %.013.ptr, align 4, !tbaa !37 ; 4 uses
   %i.h = call noundef float @erff(float noundef %i.g) #25 ; 5 uses
   %i.i = fcmp olt float %i.h, 1.000000e+00
   br i1 %i.i, label %bb.d, label %bb.ba
@@ -257,7 +257,7 @@ _ZN4pbrt6ErfInvEf.exit:                           ; preds = %bb.g, %bb.h
   %.0.i = phi float [ %i.x, %bb.g ], [ %i.ag, %bb.h ]
   %i.ah = fmul float %i.h, %.0.i                  ; 2 uses
   store float %i.ah, ptr %i.a, align 4, !tbaa !37
-  %7 = fcmp oeq float %i.g, 0.000000e+00
+  %7 = icmp eq i64 %.013.idx42, 0
   br i1 %7, label %bb.i, label %bb.ac
 
 bb.i:                                             ; preds = %_ZN4pbrt6ErfInvEf.exit
@@ -660,24 +660,20 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
-  br label %6
+  br label %.noexc
 
 bb.b:                                             ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
   ret void
 
-6:                                                ; preds = %bb.a, %_ZNSt6vectorIiSaIiEED2Ev.exit
-  %.0.idx142 = phi i64 [ 0, %bb.a ], [ %.0.add, %_ZNSt6vectorIiSaIiEED2Ev.exit ] ; 2 uses
-  %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit.321, i64 %.0.idx142
+.noexc:                                           ; preds = %bb.a, %_ZNSt6vectorIiSaIiEED2Ev.exit
+  %.0.idx134 = phi i64 [ 0, %bb.a ], [ %.0.add, %_ZNSt6vectorIiSaIiEED2Ev.exit ] ; 2 uses
+  %.0.ptr = getelementptr inbounds nuw i8, ptr @constinit.321, i64 %.0.idx134
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
-  %7 = load i32, ptr %.0.ptr, align 4, !tbaa !34  ; 4 uses
-  store i32 %7, ptr %i.a, align 4, !tbaa !34
-  %.not.i.i.i.i = icmp eq i32 %7, 0
-  br i1 %.not.i.i.i.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %.noexc
-
-.noexc:                                           ; preds = %6
-  %i.i = mul nsw i32 %7, %7
-  %i.j = zext nneg i32 %i.i to i64                ; 4 uses
-  %i.k = shl nuw nsw i64 %i.j, 2
+  %6 = load i32, ptr %.0.ptr, align 4, !tbaa !34  ; 3 uses
+  store i32 %6, ptr %i.a, align 4, !tbaa !34
+  %i.i = mul nsw i32 %6, %6
+  %i.j = zext nneg i32 %i.i to i64                ; 2 uses
+  %i.k = shl nuw nsw i64 %i.j, 2                  ; 3 uses
   %i.l = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.k) #29 ; 6 uses
   store i32 0, ptr %i.l, align 4, !tbaa !34
   %i.m = add nsw i64 %i.j, -1                     ; 2 uses
@@ -694,7 +690,11 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_
   %.pr211 = load i32, ptr %i.a, align 4, !tbaa !34 ; 8 uses
   %i.p = mul i32 %.pr211, 60000                   ; 3 uses
   %i.q = icmp sgt i32 %.pr211, 0
-  br i1 %i.q, label %.preheader.preheader, label %._crit_edge140
+  br i1 %i.q, label %.preheader.preheader, label %._crit_edge126.split.thread
+
+._crit_edge126.split.thread:                      ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
 .preheader.preheader:                             ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
   %i.r = add nsw i32 %.pr211, -1                  ; 2 uses
@@ -793,21 +793,13 @@ _ZN4pbrt18PermutationElementEjjj.exit:            ; preds = %bb.d
   %exitcond.not = icmp eq i32 %i.cc, %.pr211
   br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !164
 
-._crit_edge140:                                   ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
-  br label %._crit_edge140.thread
-
-._crit_edge140.thread:                            ; preds = %._crit_edge137, %._crit_edge140
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge137, %._crit_edge126.split.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25
-  %.idx256 = shl nuw nsw i64 %i.j, 2
-  call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef %.idx256) #27
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
-
-_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %6, %._crit_edge140.thread
+  call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef %i.k) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
-  %.0.add = add nuw nsw i64 %.0.idx142, 4         ; 2 uses
+  %.0.add = add nuw nsw i64 %.0.idx134, 4         ; 2 uses
   %.not = icmp eq i64 %.0.add, 40
-  br i1 %.not, label %bb.b, label %6
+  br i1 %.not, label %bb.b, label %.noexc
 
 .lr.ph139.split:                                  ; preds = %._crit_edge134.split, %._crit_edge137
   %i.cd = phi i32 [ %.pr211, %._crit_edge134.split ], [ %i.cg, %._crit_edge137 ] ; 3 uses
@@ -828,7 +820,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %6, %._crit_edge140.
   %i.ci = add nsw i32 %i.ch, 1                    ; 3 uses
   store i32 %i.ci, ptr %i.b, align 4, !tbaa !34
   %i.cj = icmp slt i32 %i.ci, %i.cg
-  br i1 %i.cj, label %.lr.ph139.split, label %._crit_edge140.thread, !llvm.loop !165
+  br i1 %i.cj, label %.lr.ph139.split, label %_ZNSt6vectorIiSaIiEED2Ev.exit, !llvm.loop !165
 
 .lr.ph:                                           ; preds = %.lr.ph139.split, %_ZN7testing15AssertionResultD2Ev.exit68
   %i.ck = phi i32 [ %i.ft, %_ZN7testing15AssertionResultD2Ev.exit68 ], [ %i.cd, %.lr.ph139.split ] ; 2 uses
@@ -1152,8 +1144,7 @@ _ZN7testing15AssertionResultD2Ev.exit.thread:     ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25
-  %.idx = shl nuw nsw i64 %i.j, 2
-  call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef %.idx) #27
+  call void @_ZdlPvm(ptr noundef nonnull %i.l, i64 noundef %i.k) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   resume { ptr, i32 } %.pn.pn.pn.pn.pn
 }
@@ -1176,24 +1167,20 @@ bb.a:
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 7 uses
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 4 uses
-  br label %6
+  br label %.noexc
 
 bb.b:                                             ; preds = %_ZNSt6vectorIiSaIiEED2Ev.exit
   ret void
 
-6:                                                ; preds = %bb.a, %_ZNSt6vectorIiSaIiEED2Ev.exit
-  %.041.idx158 = phi i64 [ 0, %bb.a ], [ %.041.add, %_ZNSt6vectorIiSaIiEED2Ev.exit ] ; 2 uses
-  %.041.ptr = getelementptr inbounds nuw i8, ptr @constinit.321, i64 %.041.idx158
+.noexc:                                           ; preds = %bb.a, %_ZNSt6vectorIiSaIiEED2Ev.exit
+  %.041.idx148 = phi i64 [ 0, %bb.a ], [ %.041.add, %_ZNSt6vectorIiSaIiEED2Ev.exit ] ; 2 uses
+  %.041.ptr = getelementptr inbounds nuw i8, ptr @constinit.321, i64 %.041.idx148
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
-  %7 = load i32, ptr %.041.ptr, align 4, !tbaa !34 ; 4 uses
-  store i32 %7, ptr %i.a, align 4, !tbaa !34
-  %.not.i.i.i.i = icmp eq i32 %7, 0
-  br i1 %.not.i.i.i.i, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %.noexc
-
-.noexc:                                           ; preds = %6
-  %i.k = mul nsw i32 %7, %7
-  %i.l = zext nneg i32 %i.k to i64                ; 4 uses
-  %i.m = shl nuw nsw i64 %i.l, 2
+  %6 = load i32, ptr %.041.ptr, align 4, !tbaa !34 ; 3 uses
+  store i32 %6, ptr %i.a, align 4, !tbaa !34
+  %i.k = mul nsw i32 %6, %6
+  %i.l = zext nneg i32 %i.k to i64                ; 2 uses
+  %i.m = shl nuw nsw i64 %i.l, 2                  ; 3 uses
   %i.n = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.m) #29 ; 6 uses
   store i32 0, ptr %i.n, align 4, !tbaa !34
   %i.o = add nsw i64 %i.l, -1                     ; 2 uses
@@ -1210,7 +1197,11 @@ _ZNSt6vectorIiSaIiEEC2EmRKS0_.exit:               ; preds = %_ZSt6fill_nIPimiET_
   %.pr231 = load i32, ptr %i.a, align 4, !tbaa !34 ; 11 uses
   %i.r = mul i32 %.pr231, 60000                   ; 3 uses
   %i.s = icmp sgt i32 %.pr231, 0
-  br i1 %i.s, label %.preheader.preheader, label %._crit_edge156
+  br i1 %i.s, label %.preheader.preheader, label %._crit_edge140.split.thread
+
+._crit_edge140.split.thread:                      ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #25
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
 
 .preheader.preheader:                             ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
   %i.t = add nsw i32 %.pr231, -1                  ; 2 uses
@@ -1330,21 +1321,13 @@ bb.g:                                             ; preds = %_ZN4pbrt18Permutati
   %exitcond.not = icmp eq i32 %i.ci, %.pr231
   br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !171
 
-._crit_edge156:                                   ; preds = %_ZNSt6vectorIiSaIiEEC2EmRKS0_.exit
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #25
-  br label %._crit_edge156.thread
-
-._crit_edge156.thread:                            ; preds = %._crit_edge153, %._crit_edge156
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge153, %._crit_edge140.split.thread
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #25
-  %.idx280 = shl nuw nsw i64 %i.l, 2
-  call void @_ZdlPvm(ptr noundef nonnull %i.n, i64 noundef %.idx280) #27
-  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
-
-_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %6, %._crit_edge156.thread
+  call void @_ZdlPvm(ptr noundef nonnull %i.n, i64 noundef %i.m) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
-  %.041.add = add nuw nsw i64 %.041.idx158, 4     ; 2 uses
+  %.041.add = add nuw nsw i64 %.041.idx148, 4     ; 2 uses
   %.not = icmp eq i64 %.041.add, 40
-  br i1 %.not, label %bb.b, label %6
+  br i1 %.not, label %bb.b, label %.noexc
 
 .lr.ph155.split:                                  ; preds = %._crit_edge150.split, %._crit_edge153
   %i.cj = phi i32 [ %.pr231, %._crit_edge150.split ], [ %i.cm, %._crit_edge153 ] ; 3 uses
@@ -1365,7 +1348,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %6, %._crit_edge156.
   %i.co = add nsw i32 %i.cn, 1                    ; 3 uses
   store i32 %i.co, ptr %i.d, align 4, !tbaa !34
   %i.cp = icmp slt i32 %i.co, %i.cm
-  br i1 %i.cp, label %.lr.ph155.split, label %._crit_edge156.thread, !llvm.loop !172
+  br i1 %i.cp, label %.lr.ph155.split, label %_ZNSt6vectorIiSaIiEED2Ev.exit, !llvm.loop !172
 
 .lr.ph:                                           ; preds = %.lr.ph155.split, %_ZN7testing15AssertionResultD2Ev.exit79
   %i.cq = phi i32 [ %i.fz, %_ZN7testing15AssertionResultD2Ev.exit79 ], [ %i.cj, %.lr.ph155.split ] ; 2 uses
@@ -1700,8 +1683,7 @@ bb.am:                                            ; preds = %bb.e
 
 _ZNSt6vectorIiSaIiEED2Ev.exit81:                  ; preds = %.thread93, %bb.am
   %.pn5596 = phi { ptr, i32 } [ %.pn.pn.pn.pn.pn, %.thread93 ], [ %i.gb, %bb.am ]
-  %.idx = shl nuw nsw i64 %i.l, 2
-  call void @_ZdlPvm(ptr noundef nonnull %i.n, i64 noundef %.idx) #27
+  call void @_ZdlPvm(ptr noundef nonnull %i.n, i64 noundef %i.m) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   resume { ptr, i32 } %.pn5596
 }

@@ -204,7 +204,7 @@ _ZL22hasRecognizedNamespaceP8_xmlNode.exit:       ; preds = %.split.3.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20, !noalias !118
   br label %.critedge.sink.split
 
-_ZL22hasRecognizedNamespaceP8_xmlNode.exit.thread: ; preds = %.split.3.i.i, %.split.1.i.i, %.split.2.i.i, %.split.i.i, %_ZL22hasRecognizedNamespaceP8_xmlNode.exit
+_ZL22hasRecognizedNamespaceP8_xmlNode.exit.thread: ; preds = %.split.2.i.i, %.split.1.i.i, %.split.3.i.i, %.split.i.i, %_ZL22hasRecognizedNamespaceP8_xmlNode.exit
   tail call fastcc void @_ZL9treeMergeP8_xmlNodeS0_(ptr dead_on_unwind noalias nonnull writable align 8 %0, ptr noundef nonnull %i.y, ptr noundef nonnull %i.v)
   %i.ay = load ptr, ptr %0, align 8, !tbaa !43
   %.not = icmp eq ptr %i.ay, null
@@ -607,7 +607,7 @@ bb.ba:                                            ; preds = %_ZL16getChildWithNa
   %.not96 = icmp eq ptr %i.kb, null
   br i1 %.not96, label %.critedge, label %.critedge44
 
-_ZL22hasRecognizedNamespaceP8_xmlNode.exit.thread: ; preds = %.split.3.i.i, %.split.1.i.i, %.split.2.i.i, %.split.i.i77, %_ZL22hasRecognizedNamespaceP8_xmlNode.exit
+_ZL22hasRecognizedNamespaceP8_xmlNode.exit.thread: ; preds = %.split.2.i.i, %.split.1.i.i, %.split.3.i.i, %.split.i.i77, %_ZL22hasRecognizedNamespaceP8_xmlNode.exit
   tail call fastcc void @_ZL9treeMergeP8_xmlNodeS0_(ptr dead_on_unwind noalias nonnull writable align 8 %0, ptr noundef nonnull %.07.lcssa.i, ptr noundef nonnull %.033120)
   %i.kc = load ptr, ptr %0, align 8, !tbaa !43
   %.not95 = icmp eq ptr %i.kc, null
@@ -1010,9 +1010,10 @@ _ZL6searchPKhP8_xmlNode.exit:                     ; preds = %.split.us.i, %_ZL15
   br i1 %i.ad, label %.split26.us.i, label %_ZL16getPrefixForHrefPKh.exit
 
 .split26.us.i:                                    ; preds = %.split.4.i, %.split.3.i, %.split.2.i, %.split.1.i, %.split.i
-  %.010.ptr23.lcssa.i = phi ptr [ @_ZL17MtNsHrefsPrefixes, %.split.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL17MtNsHrefsPrefixes, i64 96), %.split.3.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL17MtNsHrefsPrefixes, i64 32), %.split.1.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL17MtNsHrefsPrefixes, i64 128), %.split.4.i ], [ getelementptr inbounds nuw (i8, ptr @_ZL17MtNsHrefsPrefixes, i64 64), %.split.2.i ]
-  %i.ae = getelementptr inbounds nuw i8, ptr %.010.ptr23.lcssa.i, i64 16
-  %i.af = load ptr, ptr %i.ae, align 8, !tbaa !45
+  %.010.idx23.lcssa.i = phi i64 [ 0, %.split.i ], [ 32, %.split.1.i ], [ 64, %.split.2.i ], [ 96, %.split.3.i ], [ 128, %.split.4.i ]
+  %4 = getelementptr inbounds nuw i8, ptr @_ZL17MtNsHrefsPrefixes, i64 %.010.idx23.lcssa.i
+  %i.ae = getelementptr inbounds nuw i8, ptr %4, i64 16
+  %i.af = load ptr, ptr %i.ae, align 16, !tbaa !45
   br label %_ZL16getPrefixForHrefPKh.exit
 
 _ZL16getPrefixForHrefPKh.exit:                    ; preds = %.loopexit, %.split.4.i, %.split26.us.i

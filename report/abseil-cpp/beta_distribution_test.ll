@@ -205,10 +205,8 @@ bb.ce:                                            ; preds = %bb.cc, %bb.cs
   %.promoted537549565 = phi i64 [ %.promoted546571588, %bb.cc ], [ %.promoted537547, %bb.cs ] ; 2 uses
   %.sroa.4.0..sroa_idx.i.i.promoted540553564 = phi i64 [ %.sroa.4.0..sroa_idx.i.i.promoted550576587, %bb.cc ], [ %.sroa.4.0..sroa_idx.i.i.promoted540551, %bb.cs ] ; 2 uses
   %.062.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_150BetaDistributionInterfaceTest_DegenerateCases_TestIfE8TestBodyEv.kLargeValues, i64 %.062.idx566
-  %i.me = load float, ptr %.062.ptr, align 4, !tbaa !220 ; 9 uses
-  %34 = fcmp oeq float %i.me, 0.000000e+00
-  %or.cond.i271 = or i1 %i.ma, %34
-  br i1 %or.cond.i271, label %bb.cf, label %bb.cg
+  %i.me = load float, ptr %.062.ptr, align 4, !tbaa !220 ; 8 uses
+  br i1 %i.ma, label %bb.cf, label %bb.cg
 
 bb.cf:                                            ; preds = %bb.ce
   %i.mf = fcmp oge float %i.lz, %i.me
@@ -388,7 +386,7 @@ bb.ct:                                            ; preds = %_ZN4absl12lts_20260
   %i.pl = fcmp one float %i.pk, +inf
   %i.pm = call float @llvm.fabs.f32(float %i.pj)
   %i.pn = fcmp one float %i.pm, +inf
-  %or.cond.i306 = and i1 %i.pl, %i.pn
+  %or.cond.i306 = select i1 %i.pl, i1 %i.pn, i1 false
   br i1 %or.cond.i306, label %bb.cu, label %.preheader657.backedge
 
 bb.cu:                                            ; preds = %.preheader657
@@ -778,8 +776,7 @@ bb.dt:                                            ; preds = %.preheader, %bb.du
   %.promoted599624641 = phi i64 [ %.promoted620, %.preheader ], [ %.promoted599621, %bb.du ] ; 2 uses
   %.sroa.4.0..sroa_idx.i.i.promoted603629640 = phi i64 [ %.sroa.4.0..sroa_idx.i.i.promoted625, %.preheader ], [ %.sroa.4.0..sroa_idx.i.i.promoted603626, %bb.du ] ; 2 uses
   %.060.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_150BetaDistributionInterfaceTest_DegenerateCases_TestIfE8TestBodyEv.kLargeValues, i64 %.060.idx642
-  %i.vd = load float, ptr %.060.ptr, align 4, !tbaa !220 ; 9 uses
-  %35 = fcmp oeq float %i.vd, 0.000000e+00
+  %i.vd = load float, ptr %.060.ptr, align 4, !tbaa !220 ; 8 uses
   %i.ve = fdiv float 1.000000e+00, %i.vd          ; 3 uses
   %i.vf = call float @llvm.fabs.f32(float %i.ve)
   %i.vg = fcmp oeq float %i.vf, +inf
@@ -799,8 +796,7 @@ bb.dv:                                            ; preds = %bb.dt, %bb.ej
   %.059.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.059.idx619
   %i.vh = load float, ptr %.059.ptr, align 4, !tbaa !220 ; 9 uses
   %i.vi = fcmp oeq float %i.vh, 0.000000e+00
-  %or.cond.i323 = or i1 %35, %i.vi
-  br i1 %or.cond.i323, label %bb.dw, label %bb.dx
+  br i1 %i.vi, label %bb.dw, label %bb.dx
 
 bb.dw:                                            ; preds = %bb.dv
   %i.vj = fcmp oge float %i.vd, %i.vh
@@ -1203,10 +1199,8 @@ bb.cg:                                            ; preds = %bb.ce, %bb.cs
   %.promoted562574590 = phi i64 [ %.promoted571596613, %bb.ce ], [ %.promoted562572, %bb.cs ] ; 2 uses
   %.sroa.4.0..sroa_idx.i.i.promoted565578589 = phi i64 [ %.sroa.4.0..sroa_idx.i.i.promoted575601612, %bb.ce ], [ %.sroa.4.0..sroa_idx.i.i.promoted565576, %bb.cs ] ; 2 uses
   %.062.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_150BetaDistributionInterfaceTest_DegenerateCases_TestIdE8TestBodyEv.kLargeValues, i64 %.062.idx591
-  %i.ma = load double, ptr %.062.ptr, align 8, !tbaa !101 ; 8 uses
-  %34 = fcmp oeq double %i.ma, 0.000000e+00
-  %or.cond.i274 = or i1 %i.lw, %34
-  br i1 %or.cond.i274, label %bb.ch, label %bb.ci
+  %i.ma = load double, ptr %.062.ptr, align 8, !tbaa !101 ; 7 uses
+  br i1 %i.lw, label %bb.ch, label %bb.ci
 
 bb.ch:                                            ; preds = %bb.cg
   %i.mb = fcmp oge double %i.lv, %i.ma
@@ -1609,8 +1603,7 @@ bb.dx:                                            ; preds = %.preheader, %bb.dy
   %.promoted624649666 = phi i64 [ %.promoted645, %.preheader ], [ %.promoted624646, %bb.dy ] ; 2 uses
   %.sroa.4.0..sroa_idx.i.i.promoted628654665 = phi i64 [ %.sroa.4.0..sroa_idx.i.i.promoted650, %.preheader ], [ %.sroa.4.0..sroa_idx.i.i.promoted628651, %bb.dy ] ; 2 uses
   %.060.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_150BetaDistributionInterfaceTest_DegenerateCases_TestIdE8TestBodyEv.kLargeValues, i64 %.060.idx667
-  %i.uw = load double, ptr %.060.ptr, align 8, !tbaa !101 ; 8 uses
-  %35 = fcmp oeq double %i.uw, 0.000000e+00
+  %i.uw = load double, ptr %.060.ptr, align 8, !tbaa !101 ; 7 uses
   %i.ux = fdiv double 1.000000e+00, %i.uw         ; 3 uses
   %i.uy = call double @llvm.fabs.f64(double %i.ux)
   %i.uz = fcmp oeq double %i.uy, +inf
@@ -1630,8 +1623,7 @@ bb.dz:                                            ; preds = %bb.dx, %bb.el
   %.059.ptr = getelementptr inbounds nuw i8, ptr %i.b, i64 %.059.idx644
   %i.va = load double, ptr %.059.ptr, align 8, !tbaa !101 ; 8 uses
   %i.vb = fcmp oeq double %i.va, 0.000000e+00
-  %or.cond.i327 = or i1 %35, %i.vb
-  br i1 %or.cond.i327, label %bb.ea, label %bb.eb
+  br i1 %i.vb, label %bb.ea, label %bb.eb
 
 bb.ea:                                            ; preds = %bb.dz
   %i.vc = fcmp oge double %i.uw, %i.va

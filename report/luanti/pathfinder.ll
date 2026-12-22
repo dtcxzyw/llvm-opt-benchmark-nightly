@@ -205,9 +205,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %.preheader, %.thread
   %.046116 = phi i1 [ false, %.preheader ], [ %.85493, %.thread ] ; 10 uses
-  %.056.idx115 = phi i64 [ 0, %.preheader ], [ %.056.add, %.thread ] ; 2 uses
+  %.056.idx115 = phi i64 [ 0, %.preheader ], [ %.056.add, %.thread ] ; 3 uses
   %.056.ptr = getelementptr inbounds nuw i8, ptr @_ZZN10Pathfinder19updateCostHeuristicEN4core8vector3dIsEES2_E10directions, i64 %.056.idx115 ; 3 uses
-  %.sroa.067.0.copyload = load i16, ptr %.056.ptr, align 2, !tbaa !30 ; 5 uses
+  %.sroa.067.0.copyload = load i16, ptr %.056.ptr, align 2, !tbaa !30 ; 3 uses
   %.sroa.7.0..056.ptr.sroa_idx = getelementptr inbounds nuw i8, ptr %.056.ptr, i64 2
   %.sroa.7.0.copyload = load i16, ptr %.sroa.7.0..056.ptr.sroa_idx, align 2, !tbaa !30
   %.sroa.10.0..056.ptr.sroa_idx = getelementptr inbounds nuw i8, ptr %.056.ptr, i64 4
@@ -222,25 +222,27 @@ bb.c:                                             ; preds = %.preheader, %.threa
 _ZNK4core8vector3dIsEneERKS1_.exit.thread:        ; preds = %bb.c
   %.sroa.10.0.insert.ext77 = zext i16 %.sroa.10.0.copyload to i48
   %.sroa.10.0.insert.shift78 = shl nuw i48 %.sroa.10.0.insert.ext77, 32
-  %6 = icmp sgt i16 %.sroa.067.0.copyload, 0
-  br i1 %6, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, label %bb.d
+  %6 = and i64 %.056.idx115, 9223372036854775790
+  switch i64 %6, label %bb.d [
+    i64 0, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit
+    i64 6, label %bb.f
+  ]
 
 bb.d:                                             ; preds = %_ZNK4core8vector3dIsEneERKS1_.exit.thread
-  %7 = icmp slt i16 %.sroa.067.0.copyload, 0
+  %7 = icmp sgt i16 %.sroa.10.0.copyload, 0
   br i1 %7, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %8 = icmp sgt i16 %.sroa.10.0.copyload, 0
-  br i1 %8, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, label %bb.f
+  %8 = icmp slt i16 %.sroa.10.0.copyload, 0
+  br i1 %8, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, label %.thread
 
-bb.f:                                             ; preds = %bb.e
-  %9 = icmp slt i16 %.sroa.10.0.copyload, 0
-  br i1 %9, label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, label %.thread
+bb.f:                                             ; preds = %_ZNK4core8vector3dIsEneERKS1_.exit.thread
+  br label %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit
 
-_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit: ; preds = %bb.f, %bb.e, %bb.d, %_ZNK4core8vector3dIsEneERKS1_.exit.thread
-  %.sroa.866.0.in = phi ptr [ %i.u, %bb.e ], [ %i.aa, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.x, %bb.d ], [ %i.r, %bb.f ]
-  %.sroa.14.0.in = phi ptr [ %i.t, %bb.e ], [ %i.z, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.w, %bb.d ], [ %i.q, %bb.f ]
-  %.sroa.0.0.in = phi ptr [ %i.s, %bb.e ], [ %i.y, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.v, %bb.d ], [ %i.p, %bb.f ]
+_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit: ; preds = %_ZNK4core8vector3dIsEneERKS1_.exit.thread, %bb.f, %bb.e, %bb.d
+  %.sroa.866.0.in = phi ptr [ %i.u, %bb.d ], [ %i.aa, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.r, %bb.e ], [ %i.x, %bb.f ]
+  %.sroa.14.0.in = phi ptr [ %i.t, %bb.d ], [ %i.z, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.q, %bb.e ], [ %i.w, %bb.f ]
+  %.sroa.0.0.in = phi ptr [ %i.s, %bb.d ], [ %i.y, %_ZNK4core8vector3dIsEneERKS1_.exit.thread ], [ %i.p, %bb.e ], [ %i.v, %bb.f ]
   %.sroa.0.0 = load i8, ptr %.sroa.0.0.in, align 4, !tbaa !162, !range !108, !noalias !222, !noundef !109
   %.sroa.866.0 = load i32, ptr %.sroa.866.0.in, align 4, !tbaa !170, !noalias !222
   %i.aj = trunc nuw i8 %.sroa.0.0 to i1
@@ -448,8 +450,8 @@ bb.y:                                             ; preds = %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #22
   br label %.loopexit
 
-.thread:                                          ; preds = %bb.c, %bb.f, %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, %.thread99
-  %.85493 = phi i1 [ %.046116, %bb.c ], [ %.450.ph, %.thread99 ], [ %.046116, %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit ], [ %.046116, %bb.f ] ; 2 uses
+.thread:                                          ; preds = %bb.c, %bb.e, %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit, %.thread99
+  %.85493 = phi i1 [ %.046116, %bb.c ], [ %.450.ph, %.thread99 ], [ %.046116, %_ZN12PathGridnode7getCostEN4core8vector3dIsEE.exit ], [ %.046116, %bb.e ] ; 2 uses
   %.056.add = add nuw nsw i64 %.056.idx115, 6     ; 2 uses
   %.not = icmp eq i64 %.056.add, 24
   br i1 %.not, label %.loopexit, label %bb.c

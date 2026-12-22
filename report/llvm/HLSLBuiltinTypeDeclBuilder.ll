@@ -204,26 +204,18 @@ _ZN5clang4Decl14getDeclContextEv.exit:            ; preds = %bb.b, %bb.c
   %i.aq = getelementptr inbounds nuw i8, ptr %6, i64 120
   %i.ar = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.as = getelementptr inbounds nuw i8, ptr %6, i64 56
-  br label %7
+  br label %_ZN4llvm9StringRefC2EPKc.exit
 
 bb.d:                                             ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58
   ret ptr %0
 
-7:                                                ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58
-  %.0.idx76 = phi i64 [ 0, %_ZN5clang4Decl14getDeclContextEv.exit ], [ %.0.add, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58 ] ; 2 uses
-  %.0.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN5clang4hlsl22BuiltinTypeDeclBuilder16addGatherMethodsEN4llvm4dxil17ResourceDimensionEb.Variants, i64 %.0.idx76 ; 2 uses
+_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58
+  %.sroa.0.0.i = phi i64 [ 0, %_ZN5clang4Decl14getDeclContextEv.exit ], [ %.0.add, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58 ] ; 2 uses
+  %.0.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN5clang4hlsl22BuiltinTypeDeclBuilder16addGatherMethodsEN4llvm4dxil17ResourceDimensionEb.Variants, i64 %.sroa.0.0.i ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
-  %8 = load ptr, ptr %.0.ptr, align 16, !tbaa !1396 ; 5 uses
-  %.not.i = icmp eq ptr %8, null                  ; 2 uses
-  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #14
-  br label %_ZN4llvm9StringRefC2EPKc.exit
-
-_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %7, %9
-  %.sroa.0.0.i = phi i64 [ %10, %9 ], [ 0, %7 ]
-  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr %8, i64 %.sroa.0.0.i, i64 %i.m, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
+  %7 = load ptr, ptr %.0.ptr, align 16, !tbaa !1396 ; 4 uses
+  %8 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #14
+  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull %7, i64 %8, i64 %i.m, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
   %i.at = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr nonnull @.str.41, i64 7, i64 %i.w, i32 noundef 0) ; 0 uses
   %i.au = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr nonnull @.str.30, i64 8, i64 %i.ac, i32 noundef 0) ; 0 uses
   %i.av = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder27accessHandleFieldOnResourceINS1_11PlaceHolderEEERS1_T_(ptr noundef nonnull align 8 dereferenceable(240) %5, i32 noundef 0)
@@ -307,24 +299,17 @@ bb.j:                                             ; preds = %_ZN4llvm11SmallVect
 _ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i: ; preds = %bb.j, %_ZN4llvm11SmallVectorIPN5clang9NamedDeclELj6EED2Ev.exit.i
   %i.bw = load ptr, ptr %i.ak, align 8, !tbaa !15 ; 2 uses
   %i.bx = icmp eq ptr %i.bw, %i.al
-  br i1 %i.bx, label %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit, label %bb.k
+  br i1 %i.bx, label %_ZN4llvm9StringRefC2EPKc.exit47, label %bb.k
 
 bb.k:                                             ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i
   call void @free(ptr noundef %i.bw) #14
-  br label %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit
-
-_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit: ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i, %bb.k
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
-  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit47, label %11
-
-11:                                               ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit
-  %12 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #14
   br label %_ZN4llvm9StringRefC2EPKc.exit47
 
-_ZN4llvm9StringRefC2EPKc.exit47:                  ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit, %11
-  %.sroa.0.0.i46 = phi i64 [ %12, %11 ], [ 0, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit ]
-  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr %8, i64 %.sroa.0.0.i46, i64 %i.m, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
+_ZN4llvm9StringRefC2EPKc.exit47:                  ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i, %bb.k
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
+  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #14
+  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull %7, i64 %9, i64 %i.m, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
   %i.by = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.41, i64 7, i64 %i.w, i32 noundef 0) ; 0 uses
   %i.bz = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.30, i64 8, i64 %i.ac, i32 noundef 0) ; 0 uses
   %i.ca = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.31, i64 6, i64 %i.ae, i32 noundef 0) ; 0 uses
@@ -417,9 +402,9 @@ bb.r:                                             ; preds = %_ZN4llvm11SmallVect
 
 _ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit58: ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i57, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #14
-  %.0.add = add nuw nsw i64 %.0.idx76, 16         ; 2 uses
+  %.0.add = add nuw nsw i64 %.sroa.0.0.i, 16      ; 2 uses
   %.not = icmp eq i64 %.0.add, 80
-  br i1 %.not, label %bb.d, label %7
+  br i1 %.not, label %bb.d, label %_ZN4llvm9StringRefC2EPKc.exit
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
@@ -784,26 +769,18 @@ _ZN5clang4Decl14getDeclContextEv.exit:            ; preds = %bb.b, %bb.c
   %i.as = getelementptr inbounds nuw i8, ptr %6, i64 120
   %i.at = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.au = getelementptr inbounds nuw i8, ptr %6, i64 56
-  br label %7
+  br label %_ZN4llvm9StringRefC2EPKc.exit
 
 bb.d:                                             ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68
   ret ptr %0
 
-7:                                                ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68
-  %.0.idx90 = phi i64 [ 0, %_ZN5clang4Decl14getDeclContextEv.exit ], [ %.0.add, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68 ] ; 2 uses
-  %.0.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN5clang4hlsl22BuiltinTypeDeclBuilder19addGatherCmpMethodsEN4llvm4dxil17ResourceDimensionEb.Variants, i64 %.0.idx90 ; 2 uses
+_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %_ZN5clang4Decl14getDeclContextEv.exit, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68
+  %.sroa.0.0.i = phi i64 [ 0, %_ZN5clang4Decl14getDeclContextEv.exit ], [ %.0.add, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68 ] ; 2 uses
+  %.0.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN5clang4hlsl22BuiltinTypeDeclBuilder19addGatherCmpMethodsEN4llvm4dxil17ResourceDimensionEb.Variants, i64 %.sroa.0.0.i ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
-  %8 = load ptr, ptr %.0.ptr, align 16, !tbaa !1405 ; 5 uses
-  %.not.i = icmp eq ptr %8, null                  ; 2 uses
-  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #14
-  br label %_ZN4llvm9StringRefC2EPKc.exit
-
-_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %7, %9
-  %.sroa.0.0.i = phi i64 [ %10, %9 ], [ 0, %7 ]
-  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr %8, i64 %.sroa.0.0.i, i64 %i.p, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
+  %7 = load ptr, ptr %.0.ptr, align 16, !tbaa !1405 ; 4 uses
+  %8 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #14
+  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull %7, i64 %8, i64 %i.p, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
   %i.av = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr nonnull @.str.41, i64 7, i64 %i.z, i32 noundef 0) ; 0 uses
   %i.aw = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr nonnull @.str.30, i64 8, i64 %i.ae, i32 noundef 0) ; 0 uses
   %i.ax = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %5, ptr nonnull @.str.56, i64 12, i64 %.sroa.0.0.copyload.i48, i32 noundef 0) ; 0 uses
@@ -891,24 +868,17 @@ bb.j:                                             ; preds = %_ZN4llvm11SmallVect
 _ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i: ; preds = %bb.j, %_ZN4llvm11SmallVectorIPN5clang9NamedDeclELj6EED2Ev.exit.i
   %i.bz = load ptr, ptr %i.am, align 8, !tbaa !15 ; 2 uses
   %i.ca = icmp eq ptr %i.bz, %i.an
-  br i1 %i.ca, label %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit, label %bb.k
+  br i1 %i.ca, label %_ZN4llvm9StringRefC2EPKc.exit56, label %bb.k
 
 bb.k:                                             ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i
   call void @free(ptr noundef %i.bz) #14
-  br label %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit
-
-_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit: ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i, %bb.k
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
-  br i1 %.not.i, label %_ZN4llvm9StringRefC2EPKc.exit56, label %11
-
-11:                                               ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit
-  %12 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %8) #14
   br label %_ZN4llvm9StringRefC2EPKc.exit56
 
-_ZN4llvm9StringRefC2EPKc.exit56:                  ; preds = %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit, %11
-  %.sroa.0.0.i55 = phi i64 [ %12, %11 ], [ 0, %_ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit ]
-  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr %8, i64 %.sroa.0.0.i55, i64 %i.p, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
+_ZN4llvm9StringRefC2EPKc.exit56:                  ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i, %bb.k
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
+  %9 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %7) #14
+  call void @_ZN5clang4hlsl24BuiltinTypeMethodBuilderC1ERNS0_22BuiltinTypeDeclBuilderEN4llvm9StringRefENS_8QualTypeEbbNS_12StorageClassE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull %7, i64 %9, i64 %i.p, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0) #14
   %i.cb = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.41, i64 7, i64 %i.z, i32 noundef 0) ; 0 uses
   %i.cc = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.30, i64 8, i64 %i.ae, i32 noundef 0) ; 0 uses
   %i.cd = call noundef nonnull align 8 dereferenceable(240) ptr @_ZN5clang4hlsl24BuiltinTypeMethodBuilder8addParamEN4llvm9StringRefENS_8QualTypeENS_21HLSLParamModifierAttr8SpellingE(ptr noundef nonnull align 8 dereferenceable(240) %6, ptr nonnull @.str.56, i64 12, i64 %.sroa.0.0.copyload.i48, i32 noundef 0) ; 0 uses
@@ -1005,9 +975,9 @@ bb.r:                                             ; preds = %_ZN4llvm11SmallVect
 
 _ZN5clang4hlsl24BuiltinTypeMethodBuilderD2Ev.exit68: ; preds = %_ZN4llvm11SmallVectorIPN5clang4StmtELj6EED2Ev.exit.i67, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #14
-  %.0.add = add nuw nsw i64 %.0.idx90, 16         ; 2 uses
+  %.0.add = add nuw nsw i64 %.sroa.0.0.i, 16      ; 2 uses
   %.not = icmp eq i64 %.0.add, 80
-  br i1 %.not, label %bb.d, label %7
+  br i1 %.not, label %bb.d, label %_ZN4llvm9StringRefC2EPKc.exit
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
