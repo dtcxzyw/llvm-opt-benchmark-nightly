@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %.loopexit
 
 bb.j:                                             ; preds = %.preheader80, %.loopexit
   %.05485 = phi i64 [ 0, %.preheader80 ], [ %i.y, %.loopexit ] ; 3 uses
-  %i.y = add nuw i64 %.05485, 1                   ; 3 uses
+  %i.y = add nuw nsw i64 %.05485, 1               ; 3 uses
   %i.z = trunc nuw nsw i64 %i.y to i32            ; 2 uses
   store i32 %i.z, ptr @_ZZN11VSpellCheck12editDistanceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_E8s_v_next, align 4, !tbaa !68
   %i.aa = getelementptr i8, ptr %i.r, i64 %.05485 ; 4 uses

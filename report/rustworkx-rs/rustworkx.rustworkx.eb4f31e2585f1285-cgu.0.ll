@@ -205,8 +205,7 @@ bb.y:                                             ; preds = %.loopexit206.i
   br i1 %.not181.i, label %.thread129, label %bb.ap
 
 bb.z:                                             ; preds = %.loopexit206.i, %bb.x
-  %or.cond2.not.i = phi i1 [ %i.ey, %bb.x ], [ true, %.loopexit206.i ]
-  %exitcond.not.i = phi i1 [ false, %bb.x ], [ true, %.loopexit206.i ]
+  %exitcond.not.i = phi i1 [ false, %bb.x ], [ true, %.loopexit206.i ] ; 2 uses
   %.sroa.0107.0351.i.sroa.phi = phi ptr [ %i.k, %bb.x ], [ %.sroa.0107.0351.i.sroa.gep112, %.loopexit206.i ]
   %.sroa.0107.0351.i.sroa.phi113 = phi ptr [ %.sroa.0116, %bb.x ], [ %.sroa.5117, %.loopexit206.i ] ; 4 uses
   %.sroa.0107.0351.i = phi i64 [ 0, %bb.x ], [ 1, %.loopexit206.i ] ; 2 uses
@@ -242,6 +241,7 @@ _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraph
 _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_NtB9_10UndirectedE18neighbors_directedCskcxRuJ53GpR_9rustworkx.exit.i: ; preds = %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_NtB9_10UndirectedE8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i.i, %bb.aa, %bb.z
   %.sroa.5.0.i.i.i = phi i32 [ %.sroa.5.0.copyload.i.i.i, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_NtB9_10UndirectedE8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ -1, %bb.z ], [ -1, %bb.aa ] ; 2 uses
   %.sroa.0.0.i.i.i = phi i32 [ %.sroa.0.0.copyload.i.i.i, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_NtB9_10UndirectedE8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ -1, %bb.z ], [ -1, %bb.aa ] ; 2 uses
+  %or.cond2.not.i = or i1 %exitcond.not.i, %i.ey
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fe, i64 88
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fe, i64 80
   %i.ft = xor i64 %.sroa.0107.0351.i, 1           ; 2 uses
@@ -644,8 +644,7 @@ bb.y:                                             ; preds = %.loopexit270.i
   br i1 %.not182.i, label %.thread128, label %bb.an
 
 bb.z:                                             ; preds = %.loopexit270.i, %bb.x
-  %or.cond2.not.i = phi i1 [ %i.fm, %bb.x ], [ true, %.loopexit270.i ]
-  %exitcond.not.i = phi i1 [ false, %bb.x ], [ true, %.loopexit270.i ]
+  %exitcond.not.i = phi i1 [ false, %bb.x ], [ true, %.loopexit270.i ] ; 2 uses
   %.sroa.0107.0389.i.sroa.phi = phi ptr [ %i.q, %bb.x ], [ %.sroa.0107.0389.i.sroa.gep105, %.loopexit270.i ]
   %.sroa.0107.0389.i.sroa.phi107 = phi ptr [ %.sroa.0110, %bb.x ], [ %.sroa.5111, %.loopexit270.i ] ; 5 uses
   %.sroa.0107.0389.i = phi i64 [ 0, %bb.x ], [ 1, %.loopexit270.i ] ; 2 uses
@@ -679,6 +678,7 @@ _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraph
 
 _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E18neighbors_directedCskcxRuJ53GpR_9rustworkx.exit.i: ; preds = %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i.i, %bb.aa, %bb.z
   %.sroa.0.0.i.i.i = phi i64 [ %i.gf, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ 4294967295, %bb.z ], [ 4294967295, %bb.aa ] ; 3 uses
+  %or.cond2.not.i = or i1 %exitcond.not.i, %i.fm
   %i.gg = getelementptr inbounds nuw i8, ptr %i.fs, i64 88
   %i.gh = getelementptr inbounds nuw i8, ptr %i.fs, i64 80
   %i.gi = xor i64 %.sroa.0107.0389.i, 1           ; 2 uses
@@ -939,8 +939,7 @@ bb.ao:                                            ; preds = %.loopexit266.i
   br i1 %.not185.i, label %.split393.us.i, label %bb.bd
 
 bb.ap:                                            ; preds = %.loopexit266.i, %bb.an
-  %or.cond.not.i = phi i1 [ %i.fm, %bb.an ], [ true, %.loopexit266.i ]
-  %exitcond505.not.i = phi i1 [ false, %bb.an ], [ true, %.loopexit266.i ]
+  %exitcond505.not.i = phi i1 [ false, %bb.an ], [ true, %.loopexit266.i ] ; 2 uses
   %.sroa.0109.0394.i.sroa.phi = phi ptr [ %i.q, %bb.an ], [ %.sroa.0107.0389.i.sroa.gep105, %.loopexit266.i ]
   %.sroa.0109.0394.i.sroa.phi112 = phi ptr [ %.sroa.0115, %bb.an ], [ %.sroa.6116, %.loopexit266.i ] ; 4 uses
   %.sroa.0109.0394.i = phi i64 [ 0, %bb.an ], [ 1, %.loopexit266.i ] ; 2 uses
@@ -973,6 +972,7 @@ _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraph
 
 _RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E18neighbors_directedCskcxRuJ53GpR_9rustworkx.exit269.i: ; preds = %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i265.i, %bb.aq, %bb.ap
   %.sroa.5.0.i.i260.i = phi i32 [ %.sroa.5.0.copyload.i.i268.i, %_RNvMs3_NtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graphINtB5_11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB1k_5types3any5PyAnyEB1f_E8get_nodeCskcxRuJ53GpR_9rustworkx.exit.i.i265.i ], [ -1, %bb.ap ], [ -1, %bb.aq ] ; 2 uses
+  %or.cond.not.i = or i1 %exitcond505.not.i, %i.fm
   %i.lf = getelementptr inbounds nuw i8, ptr %i.kt, i64 88
   %i.lg = getelementptr inbounds nuw i8, ptr %i.kt, i64 80
   %i.lh = getelementptr inbounds nuw i8, ptr %i.kt, i64 168
@@ -1375,7 +1375,7 @@ _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCskcxRuJ53GpR_9rustworkx.ex
   %i.bp = phi ptr [ %.pre.i, %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCskcxRuJ53GpR_9rustworkx.exit.i.i..noexc_crit_edge.i ], [ %i.bd, %bb.k ] ; 2 uses
   %i.bq = getelementptr inbounds nuw [8 x i8], ptr %i.bp, i64 %.sroa.19.0.copyload
   store i64 %i.bl, ptr %i.bq, align 8, !noalias !122581
-  %i.br = add i64 %.sroa.19.0.copyload, 1         ; 2 uses
+  %i.br = add nuw nsw i64 %.sroa.19.0.copyload, 1 ; 2 uses
   store i64 %i.br, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !122579, !noalias !122573
   br label %bb.h
 
@@ -1778,7 +1778,7 @@ _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCskcxRuJ53GpR_9rustworkx.ex
   %i.bm = phi ptr [ %.pre.i, %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCskcxRuJ53GpR_9rustworkx.exit.i.i..noexc_crit_edge.i ], [ %i.ba, %bb.k ] ; 2 uses
   %i.bn = getelementptr inbounds nuw [8 x i8], ptr %i.bm, i64 %.sroa.20.0.copyload
   store i64 %i.bi, ptr %i.bn, align 8, !noalias !123269
-  %i.bo = add i64 %.sroa.20.0.copyload, 1         ; 2 uses
+  %i.bo = add nuw nsw i64 %.sroa.20.0.copyload, 1 ; 2 uses
   store i64 %i.bo, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !123267, !noalias !123261
   br label %bb.h
 
