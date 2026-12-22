@@ -205,14 +205,14 @@ bb.a:                                             ; preds = %_ZNSt6vectorIiSaIiE
           to label %bb.aw unwind label %bb.az
 
 bb.b:                                             ; preds = %.noexc, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit
-  %.038.idx297 = phi i64 [ 0, %.noexc ], [ %.038.add, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit ] ; 2 uses
+  %.038.idx297 = phi i64 [ 0, %.noexc ], [ %.038.add, %_ZNSt6vectorIiSaIiEEC2EmRKiRKS0_.exit ] ; 3 uses
   %.038.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN20Sampling_Linear_Test8TestBodyEv.ranges, i64 %.038.idx297 ; 2 uses
-  %i.n = load i32, ptr %.038.ptr, align 8, !tbaa !25 ; 2 uses
+  %i.n = load i32, ptr %.038.ptr, align 8, !tbaa !25
   %i.o = sitofp i32 %i.n to float                 ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.038.ptr, i64 4
   %i.q = load i32, ptr %i.p, align 4, !tbaa !25
   %i.r = sitofp i32 %i.q to float                 ; 3 uses
-  %i.s = icmp eq i32 %i.n, 0
+  %i.s = icmp eq i64 %.038.idx297, 0
   %i.t = fadd nnan float %i.o, %i.r
   %i.u = fmul nnan float %i.o, %i.o
   %i.v = fmul nnan float %i.r, %i.r

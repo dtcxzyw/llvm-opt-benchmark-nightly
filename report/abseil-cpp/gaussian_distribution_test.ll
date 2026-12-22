@@ -205,9 +205,9 @@ bb.e:                                             ; preds = %_ZN4absl12lts_20260
   br i1 %or.cond, label %_ZN4absl12lts_2026052615random_internal13sequence_urbgC2ESt16initializer_listImE.exit252, label %.loopexit643
 
 _ZN4absl12lts_2026052615random_internal13sequence_urbgC2ESt16initializer_listImE.exit189: ; preds = %.preheader644, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit
-  %.0.idx702 = phi i64 [ 0, %.preheader644 ], [ %.0.add, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit ] ; 2 uses
+  %.0.idx702 = phi i64 [ 0, %.preheader644 ], [ %.0.add, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit ] ; 3 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_145GaussianDistributionTest_AlgorithmBounds_Test8TestBodyEv.kValues, i64 %.0.idx702
-  %i.bh = load i64, ptr %.0.ptr, align 8, !tbaa !48 ; 5 uses
+  %i.bh = load i64, ptr %.0.ptr, align 8, !tbaa !48 ; 4 uses
   %i.bi = and i64 %i.bh, -128
   %i.bj = or disjoint i64 %i.bi, %storemerge704
   %i.bk = call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #39 ; 9 uses
@@ -585,7 +585,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.aa, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #38
-  %.not173 = icmp sgt i64 %i.bh, -1
+  %.not173 = icmp samesign ult i64 %.0.idx702, 48
   br i1 %.not173, label %bb.aw, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit
@@ -951,9 +951,9 @@ _ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit249: ; preds = %b
   br label %bb.ml
 
 _ZN4absl12lts_2026052615random_internal13sequence_urbgC2ESt16initializer_listImE.exit252: ; preds = %bb.e, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit328
-  %.096.idx703 = phi i64 [ %.096.add, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit328 ], [ 0, %bb.e ] ; 2 uses
+  %.096.idx703 = phi i64 [ %.096.add, %_ZN4absl12lts_2026052615random_internal13sequence_urbgD2Ev.exit328 ], [ 0, %bb.e ] ; 3 uses
   %.096.ptr = getelementptr inbounds nuw i8, ptr @__const._ZN12_GLOBAL__N_145GaussianDistributionTest_AlgorithmBounds_Test8TestBodyEv.kExtraValues, i64 %.096.idx703
-  %i.kp = load i64, ptr %.096.ptr, align 8, !tbaa !48 ; 5 uses
+  %i.kp = load i64, ptr %.096.ptr, align 8, !tbaa !48 ; 4 uses
   %i.kq = and i64 %i.kp, -128
   %i.kr = or disjoint i64 %i.kq, %storemerge704
   %i.ks = call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #39 ; 9 uses
@@ -1331,7 +1331,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 
 _ZN7testing15AssertionResultD2Ev.exit278:         ; preds = %bb.ck, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i276
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #38
-  %.not156 = icmp sgt i64 %i.kp, -1
+  %.not156 = icmp samesign ult i64 %.096.idx703, 32
   br i1 %.not156, label %bb.dg, label %bb.cm
 
 bb.cm:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit278

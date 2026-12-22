@@ -204,9 +204,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %"_ZN4llvm6all_ofIRA2_KNS_13StringLiteralEZNKS_18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoEE3$_0EEbOT_T0_.exit.thread353"
   %indvars.iv = phi i64 [ 0, %bb.b ], [ %indvars.iv.next, %"_ZN4llvm6all_ofIRA2_KNS_13StringLiteralEZNKS_18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoEE3$_0EEbOT_T0_.exit.thread353" ] ; 3 uses
-  %.0180.idx375 = phi i64 [ 0, %bb.b ], [ %.0180.add, %"_ZN4llvm6all_ofIRA2_KNS_13StringLiteralEZNKS_18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoEE3$_0EEbOT_T0_.exit.thread353" ] ; 2 uses
+  %.0180.idx375 = phi i64 [ 0, %bb.b ], [ %.0180.add, %"_ZN4llvm6all_ofIRA2_KNS_13StringLiteralEZNKS_18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoEE3$_0EEbOT_T0_.exit.thread353" ] ; 3 uses
   %.0180.ptr = getelementptr inbounds nuw i8, ptr @__const._ZNK4llvm18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoE.InputRegs, i64 %.0180.idx375
-  %i.w = load i32, ptr %.0180.ptr, align 4, !tbaa !775 ; 3 uses
+  %i.w = load i32, ptr %.0180.ptr, align 4, !tbaa !775 ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.x = getelementptr inbounds nuw [32 x i8], ptr @_ZZNK4llvm18AMDGPUCallLowering17passSpecialInputsERNS_16MachineIRBuilderERNS_7CCStateERNS_15SmallVectorImplISt4pairINS_10MCRegisterENS_8RegisterEEEERNS_12CallLowering16CallLoweringInfoEE17ImplicitAttrNames, i64 %indvars.iv ; 4 uses
   %.1.val.i.i.i.i.i = load ptr, ptr %i.x, align 16, !tbaa !776 ; 2 uses
@@ -267,9 +267,9 @@ bb.h:                                             ; preds = %bb.g
   br label %bb.o
 
 bb.i:                                             ; preds = %bb.g
-  switch i32 %i.w, label %bb.n [
-    i32 16, label %bb.j
-    i32 6, label %bb.k
+  switch i64 %.0180.idx375, label %bb.n [
+    i64 8, label %bb.j
+    i64 28, label %bb.k
   ]
 
 bb.j:                                             ; preds = %bb.i

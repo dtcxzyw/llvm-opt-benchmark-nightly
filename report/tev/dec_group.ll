@@ -205,12 +205,12 @@ bb.ac:                                            ; preds = %bb.ab
   %.sroa.7.0 = phi <2 x i64> [ %.sroa.7.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.5.0 = phi <2 x i64> [ %.sroa.5.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.0.0 = phi <2 x i64> [ %.sroa.0.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
-  %.0384.idx539 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 2 uses
+  %.0384.idx539 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 3 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx539
-  %i.ty = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.ty = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.tz = sext i32 %i.ty to i64                   ; 10 uses
-  %i.ua = icmp ne i32 %i.ty, 1                    ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %i.ua, i1 false
+  %i.ua = icmp ne i64 %.0384.idx539, 0            ; 2 uses
+  %or.cond18 = and i1 %.0360, %i.ua
   br i1 %or.cond18, label %bb.an, label %bb.ad
 
 bb.ad:                                            ; preds = %.preheader
@@ -613,12 +613,12 @@ bb.ac:                                            ; preds = %bb.ab
   %.sroa.7.0 = phi <4 x i64> [ %.sroa.7.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.5.0 = phi <4 x i64> [ %.sroa.5.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
   %.sroa.0.0 = phi <4 x i64> [ %.sroa.0.2, %bb.an ], [ undef, %bb.ac ] ; 6 uses
-  %.0384.idx532 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 2 uses
+  %.0384.idx532 = phi i64 [ %.0384.add, %bb.an ], [ 0, %bb.ac ] ; 3 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx532
-  %i.tw = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.tw = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.tx = sext i32 %i.tw to i64                   ; 10 uses
-  %i.ty = icmp ne i32 %i.tw, 1                    ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %i.ty, i1 false
+  %i.ty = icmp ne i64 %.0384.idx532, 0            ; 2 uses
+  %or.cond18 = and i1 %.0360, %i.ty
   br i1 %or.cond18, label %bb.an, label %bb.ad
 
 bb.ad:                                            ; preds = %.preheader
@@ -1021,12 +1021,12 @@ bb.ad:                                            ; preds = %bb.ac
   br label %.loopexit511
 
 bb.ae:                                            ; preds = %bb.ad, %bb.ar
-  %.0384.idx539 = phi i64 [ 0, %bb.ad ], [ %.0384.add, %bb.ar ] ; 2 uses
+  %.0384.idx539 = phi i64 [ 0, %bb.ad ], [ %.0384.add, %bb.ar ] ; 3 uses
   %.0384.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.17, i64 %.0384.idx539
-  %i.um = load i32, ptr %.0384.ptr, align 4, !tbaa !23 ; 2 uses
+  %i.um = load i32, ptr %.0384.ptr, align 4, !tbaa !23
   %i.un = sext i32 %i.um to i64                   ; 10 uses
-  %i.uo = icmp ne i32 %i.um, 1                    ; 2 uses
-  %or.cond18 = select i1 %.0360, i1 %i.uo, i1 false
+  %i.uo = icmp ne i64 %.0384.idx539, 0            ; 2 uses
+  %or.cond18 = and i1 %.0360, %i.uo
   br i1 %or.cond18, label %bb.ar, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae

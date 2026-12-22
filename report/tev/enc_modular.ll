@@ -205,18 +205,18 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay, %bb.
   br label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba, %bb.ca
-  %.0176.idx431 = phi i64 [ 0, %bb.ba ], [ %.0176.add, %bb.ca ] ; 2 uses
+  %.0176.idx431 = phi i64 [ 0, %bb.ba ], [ %.0176.add, %bb.ca ] ; 3 uses
   %.0177430 = phi i64 [ 0, %bb.ba ], [ %.5182, %bb.ca ] ; 3 uses
   %.0184429 = phi float [ f0x7F7FFFFF, %bb.ba ], [ %.6190, %bb.ca ] ; 2 uses
   %.1192428 = phi i64 [ %.0191, %bb.ba ], [ %i.nf, %bb.ca ] ; 2 uses
   %.0176.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.45, i64 %.0176.idx431
-  %i.nd = load i32, ptr %.0176.ptr, align 4, !tbaa !220 ; 2 uses
+  %i.nd = load i32, ptr %.0176.ptr, align 4, !tbaa !220
   %i.ne = icmp eq i64 %.1192428, 0
   br i1 %i.ne, label %.thread374, label %bb.bc
 
 bb.bc:                                            ; preds = %bb.bb
   %i.nf = add nsw i64 %.1192428, -1
-  %i.ng = icmp eq i32 %i.nd, 0
+  %i.ng = icmp eq i64 %.0176.idx431, 0
   br i1 %i.ng, label %bb.bd, label %bb.bx
 
 bb.bd:                                            ; preds = %bb.bc
@@ -619,9 +619,9 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit:    ; preds = %bb.o
   br label %.lr.ph423
 
 .lr.ph423:                                        ; preds = %.preheader374.split, %._crit_edge424
-  %.0293.idx425 = phi i64 [ 0, %.preheader374.split ], [ %.0293.add, %._crit_edge424 ] ; 2 uses
+  %.0293.idx425 = phi i64 [ 0, %.preheader374.split ], [ %.0293.add, %._crit_edge424 ] ; 4 uses
   %.0293.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.53, i64 %.0293.idx425
-  %i.et = load i32, ptr %.0293.ptr, align 4, !tbaa !220 ; 3 uses
+  %i.et = load i32, ptr %.0293.ptr, align 4, !tbaa !220
   %i.eu = sext i32 %i.et to i64                   ; 4 uses
   %i.ev = getelementptr inbounds nuw [4 x i8], ptr %i.dy, i64 %i.eu
   %i.ew = load float, ptr %i.ev, align 4, !tbaa !147
@@ -632,9 +632,9 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit:    ; preds = %bb.o
   %i.fb = fmul float %i.fa, %i.l                  ; 2 uses
   %i.fc = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.eu
   %i.fd = load float, ptr %i.fc, align 4, !tbaa !147
-  %14 = icmp ult i32 %i.et, 2
+  %14 = icmp ne i64 %.0293.idx425, 8
   %i.fe = zext i1 %14 to i64
-  %i.ff = xor i64 %i.fe, %i.eu
+  %i.ff = xor i64 %i.eu, %i.fe
   %i.fg = getelementptr inbounds nuw [88 x i8], ptr %i.en, i64 %i.ff ; 2 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 40
   %i.fi = load ptr, ptr %i.fh, align 8, !tbaa !344 ; 2 uses
@@ -645,7 +645,7 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit:    ; preds = %bb.o
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 40
   %i.fo = load ptr, ptr %i.fn, align 8, !tbaa !344 ; 3 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.fo, i64 64) ]
-  %i.fp = icmp eq i32 %i.et, 1
+  %i.fp = icmp eq i64 %.0293.idx425, 0
   %i.fq = fmul float %i.fd, %i.eh
   %i.fr = xor i64 %i.fl, -1                       ; 2 uses
   %.pre.i314 = sub nsw i64 0, %i.fl               ; 4 uses
@@ -932,9 +932,9 @@ _ZNK3jxl22YCbCrChromaSubsampling5Is444Ev.exit327: ; preds = %bb.ad
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.preheader378, %_ZN3jxl8weighted5StateD2Ev.exit
-  %.0289.idx414 = phi i64 [ 0, %.preheader378 ], [ %.0289.add, %_ZN3jxl8weighted5StateD2Ev.exit ] ; 2 uses
+  %.0289.idx414 = phi i64 [ 0, %.preheader378 ], [ %.0289.add, %_ZN3jxl8weighted5StateD2Ev.exit ] ; 4 uses
   %.0289.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.53, i64 %.0289.idx414
-  %i.lk = load i32, ptr %.0289.ptr, align 4, !tbaa !220 ; 3 uses
+  %i.lk = load i32, ptr %.0289.ptr, align 4, !tbaa !220
   %i.ll = sext i32 %i.lk to i64                   ; 4 uses
   %i.lm = load ptr, ptr %i.kc, align 8, !tbaa !1001 ; 2 uses
   %i.ln = getelementptr inbounds nuw i8, ptr %i.lm, i64 60
@@ -966,12 +966,12 @@ bb.ae:                                            ; preds = %.preheader378, %_ZN
 .lr.ph412:                                        ; preds = %bb.ae
   %i.me = fmul float %i.lw, %i.ly
   %i.mf = fdiv float %i.me, %i.l
-  %15 = icmp ult i32 %i.lk, 2
+  %15 = icmp ne i64 %.0289.idx414, 8
   %i.mg = zext i1 %15 to i64
-  %i.mh = xor i64 %i.mg, %i.ll                    ; 2 uses
+  %i.mh = xor i64 %i.ll, %i.mg                    ; 2 uses
   %i.mi = getelementptr inbounds nuw [56 x i8], ptr %2, i64 %i.ll
   %i.mj = getelementptr inbounds nuw i8, ptr %i.mi, i64 40 ; 2 uses
-  %i.mk = icmp eq i32 %i.lk, 1
+  %i.mk = icmp eq i64 %.0289.idx414, 0
   %i.ml = fmul float %i.ma, %i.mf
   %i.mm = load i64, ptr %i.an, align 8, !tbaa !388 ; 3 uses
   br i1 %i.mk, label %.lr.ph412.split.us, label %.lr.ph412.split

@@ -204,11 +204,12 @@ _ZNK6hermes2vm10StringView3endEv.exit.i12:        ; preds = %_ZNK6hermes2vm10Str
   %i.nd = getelementptr inbounds nuw i8, ptr %7, i64 16
   store ptr %5, ptr %i.nd, align 8, !tbaa !214
   %i.ne = call fastcc noundef zeroext i1 @"_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEENK3$_0clEi"(ptr noundef nonnull align 8 dereferenceable(24) %6)
-  br i1 %i.ne, label %_ZN4llvh9StringRefC2EPKc.exit50.i, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
+  br i1 %i.ne, label %_ZN4llvh9StringRefC2EPKc.exit50.1.i.a, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
 
-_ZN4llvh9StringRefC2EPKc.exit50.1.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.i
+_ZN4llvh9StringRefC2EPKc.exit50.1.i.a:            ; preds = %_ZNK6hermes2vm10StringView3endEv.exit.i12
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.10, ptr %8, align 8
+  store ptr @.str.9, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.nf = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
@@ -216,7 +217,7 @@ _ZN4llvh9StringRefC2EPKc.exit50.1.i.a:            ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit50.2.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.1.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.11, ptr %8, align 8
+  store ptr @.str.10, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.ng = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
@@ -224,7 +225,7 @@ _ZN4llvh9StringRefC2EPKc.exit50.2.i.a:            ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit50.3.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.2.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.12, ptr %8, align 8
+  store ptr @.str.11, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.nh = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
@@ -232,7 +233,7 @@ _ZN4llvh9StringRefC2EPKc.exit50.3.i.a:            ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit50.4.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.3.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.13, ptr %8, align 8
+  store ptr @.str.12, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.ni = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
@@ -240,7 +241,7 @@ _ZN4llvh9StringRefC2EPKc.exit50.4.i.a:            ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit50.5.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.4.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.14, ptr %8, align 8
+  store ptr @.str.13, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.nj = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
@@ -248,20 +249,19 @@ _ZN4llvh9StringRefC2EPKc.exit50.5.i.a:            ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit50.6.i.a:            ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.5.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.15, ptr %8, align 8
+  store ptr @.str.14, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.nk = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
-  br i1 %i.nk, label %.preheader227.i, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
+  br i1 %i.nk, label %.preheader227.i, label %_ZN4llvh9StringRefC2EPKc.exit50.i
 
-_ZN4llvh9StringRefC2EPKc.exit50.i:                ; preds = %_ZNK6hermes2vm10StringView3endEv.exit.i12
-  %11 = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 7 uses
+_ZN4llvh9StringRefC2EPKc.exit50.i:                ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.6.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #19
-  store ptr @.str.9, ptr %8, align 8
+  store ptr @.str.15, ptr %8, align 8
   store i64 3, ptr %11, align 8
   %i.nl = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
-  br i1 %i.nl, label %.preheader227.i, label %_ZN4llvh9StringRefC2EPKc.exit50.1.i.a
+  br i1 %i.nl, label %.preheader227.i, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
 
 .preheader227.i:                                  ; preds = %_ZN4llvh9StringRefC2EPKc.exit50.i, %_ZN4llvh9StringRefC2EPKc.exit50.6.i.a, %_ZN4llvh9StringRefC2EPKc.exit50.5.i.a, %_ZN4llvh9StringRefC2EPKc.exit50.4.i.a, %_ZN4llvh9StringRefC2EPKc.exit50.3.i.a, %_ZN4llvh9StringRefC2EPKc.exit50.2.i.a, %_ZN4llvh9StringRefC2EPKc.exit50.1.i.a
   %i.nm = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 3 uses
@@ -664,11 +664,12 @@ _ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i: ; preds = %.thread212.
 
 bb.di:                                            ; preds = %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i
   %i.tx = call fastcc noundef zeroext i1 @"_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEENK3$_0clEi"(ptr noundef nonnull align 8 dereferenceable(24) %6)
-  br i1 %i.tx, label %_ZN4llvh9StringRefC2EPKc.exit.i, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
+  br i1 %i.tx, label %_ZN4llvh9StringRefC2EPKc.exit.1.i.a, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
 
-_ZN4llvh9StringRefC2EPKc.exit.1.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.i
+_ZN4llvh9StringRefC2EPKc.exit.1.i.a:              ; preds = %bb.di
+  %12 = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.29, ptr %9, align 8
+  store ptr @.str.28, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ty = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -676,7 +677,7 @@ _ZN4llvh9StringRefC2EPKc.exit.1.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.2.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.1.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.30, ptr %9, align 8
+  store ptr @.str.29, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.tz = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -684,7 +685,7 @@ _ZN4llvh9StringRefC2EPKc.exit.2.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.3.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.2.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.31, ptr %9, align 8
+  store ptr @.str.30, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ua = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -692,7 +693,7 @@ _ZN4llvh9StringRefC2EPKc.exit.3.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.4.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.3.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.32, ptr %9, align 8
+  store ptr @.str.31, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ub = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -700,7 +701,7 @@ _ZN4llvh9StringRefC2EPKc.exit.4.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.5.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.4.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.33, ptr %9, align 8
+  store ptr @.str.32, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.uc = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -708,7 +709,7 @@ _ZN4llvh9StringRefC2EPKc.exit.5.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.6.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.5.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.34, ptr %9, align 8
+  store ptr @.str.33, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ud = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -716,7 +717,7 @@ _ZN4llvh9StringRefC2EPKc.exit.6.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.7.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.6.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.35, ptr %9, align 8
+  store ptr @.str.34, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ue = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
@@ -724,30 +725,29 @@ _ZN4llvh9StringRefC2EPKc.exit.7.i.a:              ; preds = %_ZN4llvh9StringRefC
 
 _ZN4llvh9StringRefC2EPKc.exit.8.i.a:              ; preds = %_ZN4llvh9StringRefC2EPKc.exit.7.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.36, ptr %9, align 8
+  store ptr @.str.35, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.uf = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
-  br i1 %i.uf, label %bb.dj, label %.loopexit.i
+  br i1 %i.uf, label %bb.dj, label %_ZN4llvh9StringRefC2EPKc.exit.i
 
-_ZN4llvh9StringRefC2EPKc.exit.i:                  ; preds = %bb.di
-  %12 = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 9 uses
+_ZN4llvh9StringRefC2EPKc.exit.i:                  ; preds = %_ZN4llvh9StringRefC2EPKc.exit.8.i.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #19
-  store ptr @.str.28, ptr %9, align 8
+  store ptr @.str.36, ptr %9, align 8
   store i64 3, ptr %12, align 8
   %i.ug = call noundef zeroext i1 @_ZNK6hermes2vm10StringView6equalsIhEEbRKN4llvh8ArrayRefIT_EE(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %9)
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #19
-  br i1 %i.ug, label %bb.dj, label %_ZN4llvh9StringRefC2EPKc.exit.1.i.a
+  br i1 %i.ug, label %bb.dj, label %.loopexit.i
 
 bb.dj:                                            ; preds = %_ZN4llvh9StringRefC2EPKc.exit.i, %_ZN4llvh9StringRefC2EPKc.exit.8.i.a, %_ZN4llvh9StringRefC2EPKc.exit.7.i.a, %_ZN4llvh9StringRefC2EPKc.exit.6.i.a, %_ZN4llvh9StringRefC2EPKc.exit.5.i.a, %_ZN4llvh9StringRefC2EPKc.exit.4.i.a, %_ZN4llvh9StringRefC2EPKc.exit.3.i.a, %_ZN4llvh9StringRefC2EPKc.exit.2.i.a, %_ZN4llvh9StringRefC2EPKc.exit.1.i.a
-  %.037.ptr235.lcssa.i = phi ptr [ @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, %_ZN4llvh9StringRefC2EPKc.exit.i ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 16), %_ZN4llvh9StringRefC2EPKc.exit.1.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 32), %_ZN4llvh9StringRefC2EPKc.exit.2.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 48), %_ZN4llvh9StringRefC2EPKc.exit.3.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 64), %_ZN4llvh9StringRefC2EPKc.exit.4.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 80), %_ZN4llvh9StringRefC2EPKc.exit.5.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 96), %_ZN4llvh9StringRefC2EPKc.exit.6.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 112), %_ZN4llvh9StringRefC2EPKc.exit.7.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 128), %_ZN4llvh9StringRefC2EPKc.exit.8.i.a ]
+  %.037.ptr235.lcssa.i = phi ptr [ @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, %_ZN4llvh9StringRefC2EPKc.exit.1.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 16), %_ZN4llvh9StringRefC2EPKc.exit.2.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 32), %_ZN4llvh9StringRefC2EPKc.exit.3.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 48), %_ZN4llvh9StringRefC2EPKc.exit.4.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 64), %_ZN4llvh9StringRefC2EPKc.exit.5.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 80), %_ZN4llvh9StringRefC2EPKc.exit.6.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 96), %_ZN4llvh9StringRefC2EPKc.exit.7.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 112), %_ZN4llvh9StringRefC2EPKc.exit.8.i.a ], [ getelementptr inbounds nuw (i8, ptr @_ZZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheEE8knownTZs, i64 128), %_ZN4llvh9StringRefC2EPKc.exit.i ]
   %i.uh = getelementptr inbounds nuw i8, ptr %.037.ptr235.lcssa.i, i64 8
   %i.ui = load i32, ptr %i.uh, align 8, !tbaa !216 ; 2 uses
   store i32 %i.ui, ptr %i.g, align 4, !tbaa !6
   br label %.loopexit.i
 
-.loopexit.i:                                      ; preds = %bb.dj, %_ZN4llvh9StringRefC2EPKc.exit.8.i.a, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.thread.i, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.i
-  %i.uj = phi i32 [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.i ], [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.thread.i ], [ %i.ui, %bb.dj ], [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i ], [ 0, %_ZN4llvh9StringRefC2EPKc.exit.8.i.a ] ; 4 uses
+.loopexit.i:                                      ; preds = %bb.dj, %_ZN4llvh9StringRefC2EPKc.exit.i, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.thread.i, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.i
+  %i.uj = phi i32 [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.i ], [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit127.thread.i ], [ %i.ui, %bb.dj ], [ 0, %_ZNK6hermes2vm10StringView14const_iteratordeEv.exit129.i ], [ 0, %_ZN4llvh9StringRefC2EPKc.exit.i ] ; 4 uses
   %i.uk = load ptr, ptr %5, align 8, !tbaa !102   ; 2 uses
   %.not.i132.i19 = icmp eq ptr %i.uk, null
   br i1 %.not.i132.i19, label %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i, label %.split.i20
@@ -908,8 +908,8 @@ _ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i: ; preds = %bb.dt
   br i1 %i.wa, label %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i, label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
 
 _ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i: ; preds = %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit159.i, %.split279.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i, %.split284.i, %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i, %.split.i20
-  %i.wb = phi i32 [ 0, %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i ], [ 0, %.split.i20 ], [ %i.vj, %.split284.i ], [ %i.vj, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ %i.vj, %.split279.i ], [ %i.vj, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit159.i ]
-  %i.wc = phi i32 [ %i.uj, %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i ], [ %i.uj, %.split.i20 ], [ %i.vb, %.split284.i ], [ %i.vb, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ %i.vb, %.split279.i ], [ %i.vb, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit159.i ]
+  %i.wb = phi i32 [ 0, %.split.i20 ], [ %i.vj, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ 0, %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i ], [ %i.vj, %.split284.i ], [ %i.vj, %.split279.i ], [ %i.vj, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit159.i ]
+  %i.wc = phi i32 [ %i.uj, %.split.i20 ], [ %i.vb, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ %i.uj, %_ZNK6hermes2vm10StringView14const_iteratoreqERKS2_.exit134.i ], [ %i.vb, %.split284.i ], [ %i.vb, %.split279.i ], [ %i.vb, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit159.i ]
   %i.wd = load i32, ptr %i.a, align 4, !tbaa !6
   %i.we = sitofp i32 %i.wd to double
   %i.wf = load i32, ptr %i.b, align 4, !tbaa !6
@@ -940,8 +940,8 @@ _ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i: ; preds
   %.0.i173.i = select i1 %or.cond.i172.i, double %i.xc, double +qnan
   br label %_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit
 
-_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit: ; preds = %bb.cg, %_ZNK6hermes2vm10StringView3endEv.exit.i12, %_ZN4llvh9StringRefC2EPKc.exit50.6.i.a, %bb.ce, %bb.cf, %bb.ci, %.loopexit228.i, %bb.cl, %bb.cm, %bb.cn, %bb.co, %bb.cp, %bb.dg, %bb.dh, %bb.di, %bb.dk, %.thread213.i, %bb.dm, %.split216.i, %_ZNK6hermes2vm10StringView14const_iteratorgtERKS2_.exit.i25, %bb.do, %bb.dp, %bb.dr, %bb.ds, %.critedge.i22, %.split284.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i
-  %.2.i13 = phi double [ +qnan, %_ZNK6hermes2vm10StringView3endEv.exit.i12 ], [ +qnan, %.split284.i ], [ +qnan, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ %.0.i173.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i ], [ +qnan, %bb.di ], [ +qnan, %bb.dm ], [ +qnan, %.critedge.i22 ], [ +qnan, %bb.ds ], [ +qnan, %bb.dr ], [ +qnan, %bb.dp ], [ +qnan, %bb.do ], [ +qnan, %_ZNK6hermes2vm10StringView14const_iteratorgtERKS2_.exit.i25 ], [ +qnan, %_ZN4llvh9StringRefC2EPKc.exit50.6.i.a ], [ +qnan, %bb.cp ], [ +qnan, %bb.co ], [ +qnan, %bb.cn ], [ +qnan, %bb.cm ], [ +qnan, %bb.cl ], [ +qnan, %.loopexit228.i ], [ +qnan, %bb.ci ], [ +qnan, %bb.ce ], [ +qnan, %bb.cf ], [ +qnan, %.thread213.i ], [ %i.tp, %bb.dh ], [ +qnan, %bb.dg ], [ +qnan, %.split216.i ], [ +qnan, %bb.dk ], [ +qnan, %bb.cg ]
+_ZN6hermes2vmL11parseESDateENS0_10StringViewERNS0_20LocalTimeOffsetCacheE.exit: ; preds = %bb.cg, %_ZNK6hermes2vm10StringView3endEv.exit.i12, %_ZN4llvh9StringRefC2EPKc.exit50.i, %bb.ce, %bb.cf, %bb.ci, %.loopexit228.i, %bb.cl, %bb.cm, %bb.cn, %bb.co, %bb.cp, %bb.dg, %bb.dh, %bb.di, %bb.dk, %.thread213.i, %bb.dm, %.split216.i, %_ZNK6hermes2vm10StringView14const_iteratorgtERKS2_.exit.i25, %bb.do, %bb.dp, %bb.dr, %bb.ds, %.critedge.i22, %.split284.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i
+  %.2.i13 = phi double [ +qnan, %_ZNK6hermes2vm10StringView3endEv.exit.i12 ], [ +qnan, %.split284.i ], [ +qnan, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169.i ], [ %.0.i173.i, %_ZNK6hermes2vm10StringView14const_iteratorneERKS2_.exit169._crit_edge.i ], [ +qnan, %bb.di ], [ +qnan, %bb.dm ], [ +qnan, %.critedge.i22 ], [ +qnan, %bb.ds ], [ +qnan, %bb.dr ], [ +qnan, %bb.dp ], [ +qnan, %bb.do ], [ +qnan, %_ZNK6hermes2vm10StringView14const_iteratorgtERKS2_.exit.i25 ], [ +qnan, %_ZN4llvh9StringRefC2EPKc.exit50.i ], [ +qnan, %bb.cp ], [ +qnan, %bb.co ], [ +qnan, %bb.cn ], [ +qnan, %bb.cm ], [ +qnan, %bb.cl ], [ +qnan, %.loopexit228.i ], [ +qnan, %bb.ci ], [ +qnan, %bb.ce ], [ +qnan, %bb.cf ], [ +qnan, %.thread213.i ], [ %i.tp, %bb.dh ], [ +qnan, %bb.dg ], [ +qnan, %.split216.i ], [ +qnan, %bb.dk ], [ +qnan, %bb.cg ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19

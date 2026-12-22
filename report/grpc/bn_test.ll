@@ -204,9 +204,9 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.hr
 
 .preheader:                                       ; preds = %bb.n, %bb.hn
-  %.037.idx554 = phi i64 [ %.037.add, %bb.hn ], [ 0, %bb.n ] ; 2 uses
+  %.037.idx554 = phi i64 [ %.037.add, %bb.hn ], [ 0, %bb.n ] ; 5 uses
   %.037.ptr = getelementptr inbounds nuw i8, ptr @_ZZN12_GLOBAL__N_116BNTest_Rand_Test8TestBodyEvE4kTop, i64 %.037.idx554
-  %i.bv = load i32, ptr %.037.ptr, align 4, !tbaa !73 ; 4 uses
+  %i.bv = load i32, ptr %.037.ptr, align 4, !tbaa !73 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %15)
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #21
@@ -288,8 +288,8 @@ _ZN7testing7MessageD2Ev.exit12.i:                 ; preds = %_ZNKSt14default_del
 _ZN7testing11ScopedTraceC2IiEEPKciRKT_.exit:      ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, %_ZNKSt14default_deleteINSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %15)
-  %i.cr = icmp ne i32 %i.bv, 1                    ; 2 uses
-  %i.cs = icmp eq i32 %i.bv, -1                   ; 2 uses
+  %i.cr = icmp ne i64 %.037.idx554, 8             ; 2 uses
+  %i.cs = icmp eq i64 %.037.idx554, 0
   %i.ct = zext i1 %i.cs to i8                     ; 4 uses
   %i.cu = zext i1 %i.cr to i8                     ; 2 uses
   br label %bb.u
@@ -300,9 +300,9 @@ bb.t:                                             ; preds = %.preheader
   br label %.body
 
 bb.u:                                             ; preds = %_ZN7testing11ScopedTraceC2IiEEPKciRKT_.exit, %.thread506
-  %.036.idx553 = phi i64 [ 0, %_ZN7testing11ScopedTraceC2IiEEPKciRKT_.exit ], [ %.036.add, %.thread506 ] ; 2 uses
+  %.036.idx553 = phi i64 [ 0, %_ZN7testing11ScopedTraceC2IiEEPKciRKT_.exit ], [ %.036.add, %.thread506 ] ; 5 uses
   %.036.ptr = getelementptr inbounds nuw i8, ptr @_ZZN12_GLOBAL__N_116BNTest_Rand_Test8TestBodyEvE7kBottom, i64 %.036.idx553
-  %i.cw = load i32, ptr %.036.ptr, align 4, !tbaa !73 ; 5 uses
+  %i.cw = load i32, ptr %.036.ptr, align 4, !tbaa !73 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %13)
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #21
@@ -705,8 +705,8 @@ bb.de:                                            ; preds = %_ZN7testing15Assert
 bb.df:                                            ; preds = %bb.de
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #21
-  %61 = icmp eq i32 %i.cw, 0
-  %62 = select i1 %61, i1 %i.cs, i1 false
+  %61 = or i64 %.036.idx553, %.037.idx554
+  %62 = icmp eq i64 %61, 0
   %i.kc = zext i1 %62 to i8                       ; 2 uses
   store i8 %i.kc, ptr %i.f, align 1, !tbaa !118
   %i.kd = load i8, ptr %i.d, align 1, !tbaa !118, !range !77, !noalias !374, !noundef !78
@@ -920,8 +920,8 @@ bb.dx:                                            ; preds = %_ZN7testing7Message
 bb.dy:                                            ; preds = %bb.de
   call void @llvm.lifetime.start.p0(ptr nonnull %46) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #21
-  %i.lu = icmp eq i32 %i.cw, 0
-  %63 = select i1 %i.lu, i1 %i.cr, i1 false
+  %i.lu = icmp eq i64 %.036.idx553, 0
+  %63 = and i1 %i.cr, %i.lu
   %i.lv = zext i1 %63 to i8                       ; 2 uses
   store i8 %i.lv, ptr %i.g, align 1, !tbaa !118
   %i.lw = load i8, ptr %i.d, align 1, !tbaa !118, !range !77, !noalias !376, !noundef !78
@@ -1324,7 +1324,7 @@ bb.fi:                                            ; preds = %_ZN7testing7Message
 bb.fj:                                            ; preds = %bb.de
   call void @llvm.lifetime.start.p0(ptr nonnull %52) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #21
-  %i.pe = icmp eq i32 %i.cw, 0
+  %i.pe = icmp eq i64 %.036.idx553, 0
   %i.pf = zext i1 %i.pe to i8                     ; 2 uses
   store i8 %i.pf, ptr %i.i, align 1, !tbaa !118
   %i.pg = load i8, ptr %i.d, align 1, !tbaa !118, !range !77, !noalias !380, !noundef !78

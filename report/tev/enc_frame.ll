@@ -205,9 +205,9 @@ bb.an:                                            ; preds = %.loopexit447
   br label %bb.bf
 
 bb.ao:                                            ; preds = %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit, %.loopexit447
-  %.0297.idx504 = phi i64 [ 0, %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit ], [ %.0297.add, %.loopexit447 ] ; 2 uses
+  %.0297.idx504 = phi i64 [ 0, %_ZNSt3__16vectorImNS_9allocatorImEEE6resizeEm.exit ], [ %.0297.add, %.loopexit447 ] ; 4 uses
   %.0297.ptr = getelementptr inbounds nuw i8, ptr @.ref.tmp.124, i64 %.0297.idx504
-  %i.ars = load i32, ptr %.0297.ptr, align 4, !tbaa !296 ; 3 uses
+  %i.ars = load i32, ptr %.0297.ptr, align 4, !tbaa !296
   %i.art = sext i32 %i.ars to i64                 ; 11 uses
   %i.aru = load ptr, ptr %i.gh, align 8, !tbaa !1183
   %i.arv = load ptr, ptr %i.gg, align 8, !tbaa !572
@@ -215,8 +215,8 @@ bb.ao:                                            ; preds = %_ZNSt3__16vectorImN
   %i.arx = ptrtoint ptr %i.arv to i64
   %i.ary = sub i64 %i.arw, %i.arx
   %i.arz = icmp eq i64 %i.ary, 48
-  %i.asa = icmp ne i32 %i.ars, 1                  ; 2 uses
-  %or.cond = select i1 %i.arz, i1 %i.asa, i1 false
+  %i.asa = icmp ne i64 %.0297.idx504, 0           ; 2 uses
+  %or.cond = and i1 %i.asa, %i.arz
   br i1 %or.cond, label %bb.ap, label %bb.ar
 
 bb.ap:                                            ; preds = %bb.ao
@@ -296,7 +296,7 @@ bb.ar:                                            ; preds = %bb.ao
   br i1 %.not512, label %.loopexit447, label %.lr.ph498
 
 .lr.ph498:                                        ; preds = %bb.ar
-  %i.atr = icmp eq i32 %i.ars, 0
+  %i.atr = icmp eq i64 %.0297.idx504, 4
   %i.ats = select i1 %i.atr, ptr %i.ao, ptr %i.at ; 2 uses
   %i.att = getelementptr inbounds nuw [56 x i8], ptr %22, i64 %i.art
   %i.atu = getelementptr inbounds nuw i8, ptr %i.att, i64 40
